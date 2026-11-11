@@ -1,0 +1,436 @@
+[
+  {
+    "word": "fruity",
+    "why": "과일 맛·향을 뜻하는 형용사를 명사로 표시하여 예문 및 한국어 뜻과 품사가 어긋난다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/fruity"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "noun",
+        "to": "adjective"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "noun",
+        "to": "adjective"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "noun",
+        "to": "adjective"
+      }
+    ]
+  },
+  {
+    "word": "dispersal",
+    "why": "분산·산포를 뜻하는 명사인데 최상위 품사만 형용사로 잘못 저장되어 있다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/dispersal"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "adjective",
+        "to": "noun"
+      }
+    ]
+  },
+  {
+    "word": "redistribution",
+    "why": "이미 나뉜 자원 등을 다시 다르게 나누는 뜻의 재분배가 단순 분배로 축약되어 핵심 의미가 빠졌다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/redistribution"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "분배",
+        "to": "재분배"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "분배",
+        "to": "재분배"
+      }
+    ]
+  },
+  {
+    "word": "renegotiation",
+    "why": "다시 협상하는 일을 뜻하는 재협상을 단순 협상으로 표시하여 접두사 re-의 의미가 빠졌다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/renegotiate"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "협상",
+        "to": "재협상"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "협상",
+        "to": "재협상"
+      }
+    ]
+  },
+  {
+    "word": "handphone",
+    "why": "휴대 전화 뜻에 표제어 의미와 관계없는 문자열 'Piper SF'가 혼입되어 있다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/handphone"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "휴대 전화 (Piper SF)",
+        "to": "휴대 전화"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "휴대 전화 (Piper SF)",
+        "to": "휴대 전화"
+      }
+    ]
+  },
+  {
+    "word": "over-educated",
+    "why": "실용상 필요한 수준보다 교육을 많이 받았다는 뜻이며 박식한 척한다는 행위는 이 뜻에 포함되지 않는다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/overeducated"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "지나치게 교육받은, 박식한 척하는",
+        "to": "지나치게 교육받은"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "지나치게 교육받은, 박식한 척하는",
+        "to": "지나치게 교육받은"
+      }
+    ]
+  },
+  {
+    "word": "dispossession",
+    "why": "재산 박탈·퇴거의 뜻을 요약한 최상위 뜻에서 퇴거가 추출로 잘못 적혔다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/dispossession"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "재산 박탈, 강제 추출",
+        "to": "재산 박탈, 강제 퇴거"
+      }
+    ]
+  },
+  {
+    "word": "jumper",
+    "why": "미국식 jumper는 블라우스 위에 입는 소매 없는 원피스이며 점프슈트가 아니다. 세부 뜻은 이미 올바르다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/jumper"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "점퍼, 스웨터 (영국); 점프슈트 (미국)",
+        "to": "점퍼, 스웨터 (영국); 점퍼 드레스, 소매 없는 원피스 (미국)"
+      }
+    ]
+  },
+  {
+    "word": "doge",
+    "why": "역사적 도제는 베네치아·제노바 공화국의 최고 통치자로, 공국이라는 표기가 잘못되었다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/doge"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "도제(베네치아·제노바 공국의 최고 통치자); (인터넷) 시바견 밈",
+        "to": "도제(베네치아·제노바 공화국의 최고 통치자); (인터넷) 시바견 밈"
+      }
+    ]
+  },
+  {
+    "word": "gambier",
+    "why": "감비르 원료 식물 Uncaria gambir는 꼭두서니과(Rubiaceae)이며 우산이끼과 식물이 아니다.",
+    "sources": [
+      "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A60458896-2/general-information",
+      "https://mpns.science.kew.org/mpns-portal/drugDetail?drugName=gambier"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "감비르; 우산이끼과 식물에서 추출한 무두질·염색용 타닌",
+        "to": "감비르; 꼭두서니과 식물 Uncaria gambir에서 추출한 무두질·염색용 타닌"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "감비르; 우산이끼과 식물에서 추출한 무두질·염색용 타닌",
+        "to": "감비르; 꼭두서니과 식물 Uncaria gambir에서 추출한 무두질·염색용 타닌"
+      }
+    ]
+  },
+  {
+    "word": "arsenic",
+    "why": "비소는 준금속이며 원소의 분류를 비금속으로 적은 정의가 잘못되었다.",
+    "sources": [
+      "https://periodic-table.rsc.org/element/33/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(화학) 비소 — 원자번호 33의 독성 있는 회색 비금속 원소 (기호 As)",
+        "to": "(화학) 비소 — 원자번호 33의 독성 있는 회색 준금속 원소 (기호 As)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(화학) 비소 — 원자번호 33의 독성 있는 회색 비금속 원소 (기호 As)",
+        "to": "(화학) 비소 — 원자번호 33의 독성 있는 회색 준금속 원소 (기호 As)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(화학) 비소 — 원자번호 33의 독성 있는 회색 비금속 원소 (기호 As)",
+        "to": "(화학) 비소 — 원자번호 33의 독성 있는 회색 준금속 원소 (기호 As)"
+      }
+    ]
+  },
+  {
+    "word": "brasier",
+    "why": "brazier의 변형 철자로 숯불 화로를 뜻하는 말에 여성 속옷 브래지어의 번역이 혼입되어 있다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/brasier"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "브래지어 — 'brazier'의 옛 철자, 숯불 화로",
+        "to": "화로, 숯불 화로 — 'brazier'의 변형 철자"
+      }
+    ]
+  },
+  {
+    "word": "capsid",
+    "why": "캡시드는 바이러스 핵산을 둘러싼 단백질 껍질로, 별도의 바이러스 외피와 구별되어야 한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/capsid"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "캡시드, 바이러스 외피",
+        "to": "캡시드 — 바이러스의 유전 물질을 둘러싼 단백질 껍질"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "캡시드, 바이러스 외피",
+        "to": "캡시드 — 바이러스의 유전 물질을 둘러싼 단백질 껍질"
+      }
+    ]
+  },
+  {
+    "word": "corvus",
+    "why": "조류 학명 Corvus는 까마귓과(Corvidae)가 아니라 그 안에 속하는 속의 이름이다.",
+    "sources": [
+      "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=179724"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "까마귓과 (조류 속명); (고대 로마) 갈고리 사다리",
+        "to": "까마귀속 (조류 속명); (고대 로마) 갈고리 사다리"
+      }
+    ]
+  },
+  {
+    "word": "falchion",
+    "why": "중세의 폭넓은 외날 검을 단검으로 설명한 세부 뜻을 올바른 최상위 뜻과 맞춘다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/falchion"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "펄션, 중세 외날 단검",
+        "to": "펄션, 중세 외날 검"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "펄션, 중세 외날 단검",
+        "to": "펄션, 중세 외날 검"
+      }
+    ]
+  },
+  {
+    "word": "flashpoint",
+    "why": "외부 불꽃에 노출했을 때 증기가 불붙는 최저 온도인 인화점을 자연 발화 온도를 뜻하는 발화점과 구별한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/flash%20point"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "발화점; 일촉즉발의 지점",
+        "to": "인화점; 일촉즉발의 지점"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(물리) 발화점, 인화점",
+        "to": "(물리) 인화점"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(물리) 발화점, 인화점",
+        "to": "(물리) 인화점"
+      }
+    ]
+  },
+  {
+    "word": "fumitory",
+    "why": "푸미토리는 Fumaria속 식물이며 세부 뜻과 예문 번역에서 다른 속인 현호색속으로 옮긴 부분을 고친다. 과 수준의 옛 분류는 이번에 변경하지 않는다.",
+    "sources": [
+      "https://mpns.science.kew.org/mpns-portal/drugDetail?drugName=fumitory",
+      "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?lvl=sp&name=Fumaria~officinalis&page=nswfl"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+        "to": "Fumaria속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+        "to": "Fumaria속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "현호색류는 경작지나 산울타리를 따라 잡초로 흔히 나타난다.",
+        "to": "푸미토리는 경작지나 산울타리를 따라 잡초로 흔히 나타난다."
+      }
+    ]
+  },
+  {
+    "word": "transmembrane",
+    "why": "막관통 단백질을 설명하는 예문에서 세포막을 별개 구조인 세포벽으로 잘못 적었다.",
+    "sources": [
+      "https://www.rcsb.org/docs/general-help/membrane-protein-resources"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The transmembrane protein spans the cell wall from side to side.",
+        "to": "The transmembrane protein spans the cell membrane from side to side."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The transmembrane protein spans the cell wall from side to side.",
+        "to": "The transmembrane protein spans the cell membrane from side to side."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "그 막관통 단백질은 세포벽을 이쪽에서 저쪽까지 가로지른다.",
+        "to": "그 막관통 단백질은 세포막을 이쪽에서 저쪽까지 가로지른다."
+      }
+    ]
+  }
+]

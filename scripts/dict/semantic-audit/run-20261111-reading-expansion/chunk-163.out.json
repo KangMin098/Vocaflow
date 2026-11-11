@@ -1,0 +1,404 @@
+[
+  {
+    "word": "retrogression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rumination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satanic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scandalously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shamelessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sixpenny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snappishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sparely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stubbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supperless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tirelessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "touchingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turnstile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncontrollably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undemonstrative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underpaid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexamined",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfaltering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ungratefully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unguided",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uninfluenced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpaved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unseat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwatched",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "viewless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wanly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windswept",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recruitment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attribution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marchioness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifestyle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "batsman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mustang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chimpanzee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quasi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cottonwood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dairymaid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "procurator",
+    "verdict": "hold",
+    "why": "본디오 빌라도의 직책을 procurator라고 제시한 예문은 비문에서 확인되는 prefect와 역사적 직책 구분이 필요한지 일차 자료 확인이 필요하다."
+  },
+  {
+    "word": "duenna",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emendation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pathological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turnkey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fatherhood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fez",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appraisal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curvature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rebate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gander",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exploratory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handcart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "individualism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "standardize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ricks",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sloe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "methodological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "methodology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "byproduct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "militate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accordion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "correlative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snowdrop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bootlace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pawnshop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poulterer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teakettle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweetie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aqua",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disunion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derrick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hassock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conscription",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notecase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oblations",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mandatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cabaret",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "welt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tippet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orangutan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palanquin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blackmailer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mizzen",
+    "verdict": "hold",
+    "why": "mizzenmast를 돛대가 세 개 이상인 배로 한정하지만 ketch·yawl 같은 두 돛대 배의 뒷돛대에도 쓰는지 공식 항해 자료 확인이 필요하다."
+  },
+  {
+    "word": "aery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishcloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earthborn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landslip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morbidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partisanship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reliably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seniority",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upraise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tactile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swig",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bicker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rapids",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tartan",
+    "verdict": "no_obvious_issue"
+  }
+]

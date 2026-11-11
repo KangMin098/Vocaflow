@@ -1,0 +1,405 @@
+[
+  {
+    "word": "hotbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "provident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "criminality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "putrid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hothead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "somnolent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pilfer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cordage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keystone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inflexibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forefoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoarfrost",
+    "verdict": "hold",
+    "why": "대표·상세 뜻이 hoarfrost를 상고대와 병기하여 얼어붙은 안개로 생기는 rime와 수증기 승화 서리의 기상학적 차이를 확인한다."
+  },
+  {
+    "word": "prompter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquaintanceship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advisedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benevolently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "besprinkle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "betaken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "designedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discomposure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disputable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "famously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forwardness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inquisitiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mobilize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pettishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redbrick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reprobation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shamefacedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timeless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timorously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbelievers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncalled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncleanness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undutiful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unhesitating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uninformed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untutored",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wariness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zealously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benefice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moneylender",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flashlight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stellar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ammonia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sophist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "udder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astrologer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "publican",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "five",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bearskin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "okay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adaptability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spontaneity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mulatto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moccasin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calumniate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "socialist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flotilla",
+    "verdict": "hold",
+    "why": "대표·상세 뜻이 소형 군함 집단만으로 제시되어 예문과 노트의 민간 보트 선단도 포함하는지 실제 의미 범위를 확인한다."
+  },
+  {
+    "word": "truncheon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bc",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispersion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unacceptable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pulley",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dustbin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bluebell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mackintosh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shuttlecock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intermarriage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revolutionize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spanking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conservatism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coalesce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spool",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cad",
+    "verdict": "hold",
+    "why": "대표 영어 예문에서 컴퓨터 보조 설계 약자 cad가 소문자로 표시되어 표준 CAD 대문자를 확인한다."
+  },
+  {
+    "word": "sacerdotal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masthead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "busybody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gents",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hideousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "migratory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "savior",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ok",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paraphrase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superimpose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bogus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paraffin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "larch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pariah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seesaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "odium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charwoman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skullcap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disinherit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "globally",
+    "verdict": "no_obvious_issue"
+  }
+]

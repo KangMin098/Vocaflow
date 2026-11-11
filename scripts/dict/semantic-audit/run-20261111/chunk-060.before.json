@@ -1,0 +1,245 @@
+[
+  {
+    "word": "strawberry",
+    "meaning_ko": "딸기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They went to pick strawberries today.",
+        "meaning": "딸기",
+        "v_level": 2,
+        "example_ko": "그들은 오늘 딸기를 따러 갔다."
+      },
+      {
+        "pos": "adjective",
+        "example": "I'd like a large strawberry shake.",
+        "meaning": "딸기 맛의, 딸기가 들어간",
+        "v_level": 3,
+        "example_ko": "딸기 셰이크 큰 걸로 주세요."
+      },
+      {
+        "pos": "noun",
+        "example": "She has the best strawberry patch I've ever seen.",
+        "meaning": "딸기나무 — 딸기가 열리는 식물",
+        "v_level": 4,
+        "example_ko": "그녀의 딸기밭은 내가 본 것 중 가장 훌륭하다."
+      },
+      {
+        "pos": "noun",
+        "example": "The strawberry lipstick matched his outfit.",
+        "meaning": "딸기색 — 짙은 분홍빛 붉은색",
+        "v_level": 5,
+        "example_ko": "그 딸기색 립스틱은 그의 옷차림과 잘 어울렸다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B1",
+    "frequency_rank": 7051,
+    "example_en": "She placed a ripe strawberry on top of the bowl of vanilla ice cream.",
+    "synonyms": [
+      "strawberry mark",
+      "hemangioma simplex"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.973072+00",
+    "updated_at": "2026-10-24 15:15:41.036129+00",
+    "ngsl_sfi": "46.62",
+    "list_tags": [
+      "ngsl_1.2",
+      "kcurr2022_2"
+    ],
+    "ipa": "/stɹˈɔbˌɛɹi/",
+    "collocations": [
+      "fresh strawberry",
+      "strawberry jam",
+      "wild strawberry"
+    ],
+    "register": null,
+    "korean_learner_note": "`straw`(빨대·짚) 가 들어 있어 [ˈstrɔːbəri] 입니다. 복수는 y 를 i 로 바꿔 `strawberries`.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 46.62,
+        "rank": 7051
+      },
+      "freq_external_a": {
+        "lemma_band": "2k",
+        "total_freq": 655,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top2k",
+    "lemma_band": "2k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "strawberry",
+          "freq": 387
+        },
+        {
+          "form": "strawberries",
+          "freq": 268
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 2,
+        "examples": [
+          "They went to pick strawberries today."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기",
+        "sense_idx": 0,
+        "examples_ko": [
+          "그들은 오늘 딸기를 따러 갔다."
+        ]
+      },
+      {
+        "pos": "adjective",
+        "v_level": 3,
+        "examples": [
+          "I'd like a large strawberry shake."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기 맛의, 딸기가 들어간",
+        "sense_idx": 1,
+        "examples_ko": [
+          "딸기 셰이크 큰 걸로 주세요."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 4,
+        "examples": [
+          "She has the best strawberry patch I've ever seen."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기나무 — 딸기가 열리는 식물",
+        "sense_idx": 2,
+        "examples_ko": [
+          "그녀의 딸기밭은 내가 본 것 중 최고이다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 5,
+        "examples": [
+          "The strawberry lipstick matched his outfit."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기색 — 짙은 분홍빛 붉은색",
+        "sense_idx": 3,
+        "examples_ko": [
+          "딸기색 립스틱이 그의 옷차림과 어울렸다."
+        ]
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "adjective",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "1.00",
+    "v_level_rule_v1": 4,
+    "track_levels_rule_v1": {
+      "literary": 3,
+      "csat_korean": 10,
+      "conversational": 5,
+      "academic_english": 8,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels_rule_v1": {
+      "general": 3,
+      "academic": null,
+      "business": null,
+      "literature": 3,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 2,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 4,
+    "track_levels": {
+      "literary": 2,
+      "csat_korean": 2,
+      "conversational": 4,
+      "academic_english": 1,
+      "business_english": 2,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 4,
+      "academic": 1,
+      "business": 2,
+      "literature": 2,
+      "news_media": 1,
+      "science_tech": 1,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B1 과일",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 14:35:49.969541+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B1",
+    "cefrj_domain_tags": [
+      "Food and drink"
+    ],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "strawberries"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɔbɛɹi",
+    "derived_forms": null,
+    "related_terms": [
+      "birthmark",
+      "nevus",
+      "berry",
+      "herb",
+      "herbaceous plant",
+      "garden strawberry",
+      "cultivated strawberry",
+      "fragaria ananassa",
+      "wild strawberry",
+      "wood strawberry"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "none:d0830",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그녀는 바닐라 아이스크림 그릇 위에 잘 익은 딸기 하나를 올렸다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

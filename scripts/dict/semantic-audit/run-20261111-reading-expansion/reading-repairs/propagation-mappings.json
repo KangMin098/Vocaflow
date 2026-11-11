@@ -1,0 +1,44 @@
+[
+  {
+    "word": "mw",
+    "column": "example_en",
+    "from_value": "The new wind farm can produce up to fifty mw of power on a windy day.",
+    "to_value": "The new wind farm can produce up to fifty MW of power on a windy day."
+  },
+  {
+    "word": "sublieutenant",
+    "column": "meaning_ko",
+    "from_value": "부사관, 부중위",
+    "to_value": "해군 초급 장교 계급 (영국 등에서 lieutenant 바로 아래)"
+  },
+  {
+    "word": "tare",
+    "column": "meaning_ko",
+    "from_value": "풍량(용기 자체의 무게); 잡초, 가라지",
+    "to_value": "용기·포장의 무게; 잡초, 가라지"
+  },
+  {
+    "word": "tare",
+    "column": "meaning_ko",
+    "from_value": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+    "to_value": "내용물을 제외한 용기·포장 자체의 무게"
+  },
+  {
+    "word": "gravelly",
+    "column": "part_of_speech",
+    "from_value": "adverb",
+    "to_value": "adjective"
+  },
+  {
+    "word": "fireball",
+    "column": "meaning_ko",
+    "from_value": "불덩이; 운석",
+    "to_value": "불덩이; (천문) 화구, 매우 밝은 유성"
+  },
+  {
+    "word": "magma",
+    "column": "meaning_ko",
+    "from_value": "마그마, 용암",
+    "to_value": "마그마 (지하의 용융 암석)"
+  }
+]

@@ -1,0 +1,415 @@
+[
+  {
+    "word": "guest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "climb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "climbing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "violence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minister",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mouth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mannered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "square",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squared",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "occasion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "citizen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embryo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temperature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "domestic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belief",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "technical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrangement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prison",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "switch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transaction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corporate",
+    "verdict": "fix",
+    "why": "사무실에서 근무한다는 예문과 번역인데 in office는 관직 재임을 나타낸다. 근무 장소를 가리키도록 정관사를 보충한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/office",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/office"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The new corporate policy requires all employees to work in office.",
+        "to": "The new corporate policy requires all employees to work in the office."
+      }
+    ]
+  },
+  {
+    "word": "wood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wooded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "representative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capacity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "border",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assessment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "escape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "studio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relax",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relaxed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "afford",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawyer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suspect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suspected",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "description",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confidence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "industrial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perspective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indeed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naughty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "register",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "signal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leadership",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commitment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bright",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "literature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "victim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "division",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "secure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amaze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amazed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "device",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birthing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "label",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "root",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "factory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "channel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "investigate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recommendation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ranking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "west",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "friendly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "provision",
+    "verdict": "no_obvious_issue"
+  }
+]

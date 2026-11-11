@@ -1,0 +1,196 @@
+[
+  {
+    "word": "peaceful",
+    "verdict": "hold",
+    "why": "평온한 오후의 뜻과 예문은 일치한다. 사람의 평화 지향 성격을 배제하는 노트만 공식 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "thy",
+    "verdict": "hold",
+    "why": "소유 한정사 뜻과 예문은 맞다. thy와 thine의 역사·시적 분포를 자음·모음만으로 절대화할 수 있는지 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "beggar",
+    "verdict": "hold",
+    "why": "구걸하는 사람의 정의는 정확하지만 homeless person으로 일괄 대체하면 주거 유무와 구걸을 혼동한다. 두 용어의 일차 정의를 대조하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "forbidden",
+    "verdict": "fix",
+    "why": "Oxford는 forbid somebody from doing something을 정식 문형으로 제시한다. forbid와 prohibit를 from 사용 여부로 나눠 오답 처리한 노트를 허용 문형 안내로 교정한다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "동사 forbid는 forbid A to do 또는 forbid -ing 형태다. from을 쓰는 것은 prohibit·ban 쪽이라 forbid from은 어색하다.",
+        "to": "forbid someone to do와 forbid someone from doing이 모두 가능하다. 행위 자체를 목적어로 받는 forbid doing도 쓴다. forbidden은 forbid의 과거분사이며 ‘금지된’이라는 형용사로도 쓰인다."
+      }
+    ],
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/forbid"
+    ]
+  },
+  {
+    "word": "eldest",
+    "verdict": "hold",
+    "why": "형제 예문은 적절하지만 eldest의 대상을 형제자매에만 제한하는 노트는 다른 사람 집단의 용례 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "weariness",
+    "verdict": "hold",
+    "why": "피로의 불가산 기본 용법은 맞다. 특정 종류·양상의 피로를 한정하는 관사 용법까지 금지하는지는 실제 사전 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "absorbed",
+    "verdict": "hold",
+    "why": "absorbed in의 몰두 뜻은 맞지만 by를 물리적 흡수에만 한정한 노트는 동사의 주의 집중 뜻과 대조가 필요해 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "remnant",
+    "verdict": "hold",
+    "why": "남은 부분이라는 두 뜻과 예문은 일치한다. 음식에는 remnants를 쓸 수 없다는 절대적 구별은 공식 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "feebly",
+    "verdict": "hold",
+    "why": "노인의 약한 동작 예문은 맞다. feeble을 나이·병으로만 구분한 노트는 약한 논증·시도 용법을 검증할 때까지 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "amazing",
+    "verdict": "fix",
+    "why": "British Council의 분사형 형용사 설명은 감정을 느끼는 쪽과 감정을 일으키는 쪽을 구별하고 사람에게도 ing 형용사를 쓴다. amazing을 사물·상황에만 한정하는 듯한 안내를 원인자와 경험자의 구별로 교정한다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'-ing 형용사'는 사물·상황을 묘사한다. 사람이 느낀 감정은 'amazed(놀란)'이다.",
+        "to": "amazing은 놀라움을 일으키는 사람·사물·상황을 묘사한다. amazed는 놀라움을 느낀 쪽을 나타낸다. 따라서 an amazing person도 가능하다."
+      }
+    ],
+    "sources": [
+      "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing",
+      "https://dictionary.cambridge.org/us/dictionary/english/amazing"
+    ]
+  },
+  {
+    "word": "customary",
+    "verdict": "hold",
+    "why": "사회 관습 예문은 적절하다. 개인의 평소 행동에는 customary를 쓰지 않는다는 금지의 타당성을 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "avenge",
+    "verdict": "hold",
+    "why": "형의 죽음에 복수하는 예문은 맞다. avenge oneself 가능 여부와 revenge의 주체 범위를 사전으로 대조하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fleeting",
+    "verdict": "hold",
+    "why": "명사 앞 fleeting glimpse는 적절하다. 서술어 사용을 brief로만 바꾸라는 노트는 서술 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "generosity",
+    "verdict": "hold",
+    "why": "관대함의 일반 불가산 용법은 맞다. 한정된 특정 관대함을 나타내는 관사 용법까지 전면 금지할지는 공식 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pebble",
+    "verdict": "hold",
+    "why": "매끈한 작은 돌이라는 뜻과 예문은 맞다. stone과 rock의 범위를 크기 순서만으로 배타적으로 나눈 노트는 정의 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "regiment",
+    "verdict": "hold",
+    "why": "입력 노트의 두 IPA는 모두 첫 음절 강세여서 강세가 다르다는 자체 설명과 충돌한다. 명사·동사의 공식 발음을 확인한 뒤 최소 교정할 대상으로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "inexplicable",
+    "verdict": "hold",
+    "why": "불가해한이라는 뜻과 예문은 일치한다. 주강세를 plic에 둔 발음 안내와 inexplainable 배제는 공식 사전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "accursed",
+    "verdict": "hold",
+    "why": "제시 IPA의 음절 구분은 두 음절이라는 설명과 맞지 않는다. 두 발음형의 허용 여부를 공식 사전으로 확인할 때까지 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "luckily",
+    "verdict": "hold",
+    "why": "문장 처음의 luckily 예문은 맞다. 동사를 수식하는 용법을 전면 배제한 노트는 공식 문법·사전 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "handwriting",
+    "verdict": "hold",
+    "why": "필체의 기본 불가산 표기는 적절하다. 여러 구별되는 필체를 나타내는 복수형까지 금지할지는 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "speedy",
+    "verdict": "hold",
+    "why": "빠른 회복의 뜻과 예문은 맞다. speedy를 추상적 일에만 제한하는 노트는 차·주자 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "blackened",
+    "verdict": "hold",
+    "why": "blackened의 뜻과 예문은 맞다. black 자체가 동사가 아니라는 단정은 별도 동사 뜻이 있는지 공식 사전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "waft",
+    "verdict": "hold",
+    "why": "현재 예문의 냄새가 떠오는 자동사 뜻과 상세 뜻은 일치한다. 노트가 다른 필드 편집 평가를 노출하지만 의미 오류와 별개이므로 임의로 새 노트를 생성하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "illumination",
+    "verdict": "hold",
+    "why": "조명이라는 뜻과 예문은 적절하다. 장식 조명의 illuminations 용법과 지역·복수 표기를 확인하기 전 노트의 배제를 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "distasteful",
+    "verdict": "hold",
+    "why": "불쾌한 농담 예문은 적절하다. 도덕적 불쾌감에만 한정하고 실제 맛을 배제하는 노트는 사전의 의미 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

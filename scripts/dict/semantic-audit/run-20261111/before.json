@@ -1,0 +1,1981 @@
+[
+  {
+    "word": "bowerbird",
+    "archived": false,
+    "updated_at": "2026-09-06 01:55:28.702538+00",
+    "meaning_ko": "바우어새",
+    "example_en": "The male bowerbird decorated his nest with blue objects.",
+    "example_ko": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The male bowerbird decorated his nest with blue objects.",
+        "meaning": "바우어새, 정자새",
+        "example_ko": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "바우어새, 정자새",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "bower 는 구애하려고 나뭇가지로 지은 구조물이라 알을 낳는 둥지(nest)가 아니고, 호주 구어에서는 잡동사니를 모으는 사람도 뜻한다.",
+    "collocations": [
+      "a male bowerbird",
+      "the bowerbird's bower",
+      "satin bowerbirds"
+    ],
+    "synonyms": [
+      "catbird"
+    ],
+    "ipa": "ˈbaʊəbɜːd"
+  },
+  {
+    "word": "burglar",
+    "archived": false,
+    "updated_at": "2026-08-30 10:31:06.109357+00",
+    "meaning_ko": "주거 침입 절도범, 빈집털이범 — 폭력을 쓰는 강도(robber)와 다름",
+    "example_en": "The burglar broke into the house through a back window.",
+    "example_ko": "그 도둑은 뒷창문으로 집에 침입했다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The burglar broke into the house through a back window.",
+        "meaning": "강도, 빈집털이범",
+        "example_ko": "그 빈집털이범은 뒤쪽 창문으로 집에 침입했다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "강도, 빈집털이범",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "빈집에 몰래 드는 사람이 `burglar`, 사람을 위협해 빼앗으면 `robber`, 그냥 훔치면 `thief` 입니다.",
+    "collocations": [
+      "catch a burglar",
+      "burglar alarm",
+      "masked burglar"
+    ],
+    "synonyms": [
+      "thief",
+      "intruder"
+    ],
+    "ipa": "/bˈɝɡlɚ/"
+  },
+  {
+    "word": "castration",
+    "archived": false,
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "meaning_ko": "거세",
+    "example_en": "The vet recommended castration to reduce the male cat's aggressive behavior.",
+    "example_ko": "수의사는 수컷 고양이의 공격적인 행동을 줄이려면 중성화가 좋겠다고 권했다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The vet recommended castration to reduce the male cat's aggressive behavior.",
+        "meaning": "거세, 정관 절제",
+        "example_ko": "수의사는 수컷 고양이의 공격적인 행동을 줄이려면 거세를 하라고 권했다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "거세, 정관 절제",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "시술·과정을 말하는 명사다. 동작을 서술하려면 동사 castrate로 형태를 바꾼다.",
+    "collocations": [
+      "surgical castration",
+      "chemical castration",
+      "castration of animals"
+    ],
+    "synonyms": [
+      "expurgation",
+      "emasculation"
+    ],
+    "ipa": "/kˌæstɹˈeɪʃən/"
+  },
+  {
+    "word": "common",
+    "archived": false,
+    "updated_at": "2026-10-24 15:14:50.236751+00",
+    "meaning_ko": "흔한, 공통의; 보통의",
+    "example_en": "Colds are very common among children during the winter months.",
+    "example_ko": "겨울철에 감기는 아이들에게 아주 흔하다.",
+    "pos": "adjective",
+    "primary_pos": "adjective",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Sharks are common in these waters.",
+        "meaning": "흔한, 보통의",
+        "v_level": 1,
+        "example_ko": "이 해역에서는 상어가 흔하다."
+      },
+      {
+        "pos": "adjective",
+        "meaning": "공통의, 공동의",
+        "v_level": 2
+      },
+      {
+        "pos": "noun",
+        "example": "The children play football on the village common every evening.",
+        "meaning": "공유지, 공유 녹지",
+        "v_level": 7,
+        "example_ko": "아이들은 저녁마다 마을 공유지에서 축구를 한다."
+      },
+      {
+        "pos": "noun",
+        "meaning": "(문법) 보통명사 (common noun)",
+        "v_level": 7
+      }
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 1,
+        "examples": [
+          "Sharks are common in these waters."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "흔한, 공통의; 보통의",
+        "sense_idx": 0,
+        "examples_ko": [
+          "이 바다에는 상어가 흔하다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 3,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "공유지; 보통명사",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "have something in common 은 \"공통점이 있다\"는 굳은 표현으로 in 이 빠지지 않는다. common sense 는 상식이지 흔한 감각이 아니다.",
+    "collocations": [
+      "common noun",
+      "in common",
+      "common ground"
+    ],
+    "synonyms": [
+      "park",
+      "commons",
+      "green",
+      "usual",
+      "vernacular",
+      "vulgar",
+      "plebeian",
+      "unwashed",
+      "coarse",
+      "rough-cut"
+    ],
+    "ipa": "/kˈɑmən/"
+  },
+  {
+    "word": "corporate",
+    "archived": false,
+    "updated_at": "2026-09-01 05:07:34.242777+00",
+    "meaning_ko": "기업의",
+    "example_en": "The new corporate policy requires all employees to work in office.",
+    "example_ko": "새 회사 방침은 전 직원이 사무실에서 근무할 것을 요구한다.",
+    "pos": "adjective",
+    "primary_pos": "adjective",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The corporate logo appears on every product they sell.",
+        "meaning": "기업의",
+        "v_level": 5,
+        "example_ko": "그 기업의 로고는 그들이 파는 모든 제품에 찍혀 있다."
+      },
+      {
+        "pos": "adjective",
+        "example": "A company has a corporate identity separate from its owners.",
+        "meaning": "법인의",
+        "v_level": 6,
+        "example_ko": "회사는 소유주와 분리된 법인으로서의 인격을 지닌다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The failure was a corporate one, not the fault of one person.",
+        "meaning": "공동의, 집단의",
+        "v_level": 7,
+        "example_ko": "그 실패는 한 사람의 잘못이 아니라 집단 전체의 것이었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 5,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "기업의",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "법인의",
+        "sense_idx": 1
+      },
+      {
+        "pos": "adjective",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "공동의, 집단의",
+        "sense_idx": 2
+      }
+    ],
+    "korean_learner_note": "cooperate(협력하다)와 철자가 비슷하지만 다른 단어다. 기업 하나는 a corporation 이고 corporate 는 형용사로만 쓴다.",
+    "collocations": [
+      "corporate culture",
+      "corporate ladder",
+      "corporate tax"
+    ],
+    "synonyms": [
+      "bodied",
+      "corporal",
+      "embodied",
+      "incarnate",
+      "incorporated",
+      "collective"
+    ],
+    "ipa": "/kˈɔɹpɚət/"
+  },
+  {
+    "word": "dairy",
+    "archived": false,
+    "updated_at": "2026-10-24 15:14:53.278979+00",
+    "meaning_ko": "유제품; 낙농장",
+    "example_en": "He avoids dairy because he is lactose intolerant since childhood.",
+    "example_ko": "그는 어릴 때부터 유당을 소화하지 못해 유제품을 피한다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Go and fetch the butter from the dairy.",
+        "meaning": "유제품; 낙농장",
+        "v_level": 5,
+        "example_ko": "가서 낙농장에서 버터를 가져오너라."
+      },
+      {
+        "pos": "adjective",
+        "example": "Is this milk dairy or soy?",
+        "meaning": "유제품의, 낙농의",
+        "v_level": 5,
+        "example_ko": "이 우유는 유제품인가요, 두유인가요?"
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 5,
+        "examples": [
+          "Go and fetch the butter from the dairy."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "유제품; 낙농장",
+        "sense_idx": 0,
+        "examples_ko": [
+          "가서 낙농장에서 버터를 가져와라."
+        ]
+      },
+      {
+        "pos": "adjective",
+        "v_level": 5,
+        "examples": [
+          "Is this milk dairy or soy?"
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "유제품의, 낙농의",
+        "sense_idx": 1,
+        "examples_ko": [
+          "이 우유는 유제품이니, 두유니?"
+        ]
+      }
+    ],
+    "korean_learner_note": "철자 순서가 한 끗 다른 diary(일기)와 가장 많이 혼동되고, 발음도 [데어리] 와 [다이어리] 로 다르다.",
+    "collocations": [
+      "dairy product",
+      "dairy farm",
+      "dairy industry"
+    ],
+    "synonyms": [
+      "dairy farm"
+    ],
+    "ipa": "/dˈɛɹi/"
+  },
+  {
+    "word": "disliked",
+    "archived": false,
+    "updated_at": "2026-11-11 04:54:02.695697+00",
+    "meaning_ko": "dislike의 과거형/과거분사 (싫어했다); (형용사) 미움받는",
+    "example_en": "She disliked the cold weather.",
+    "example_ko": "그녀는 추운 날씨를 싫어했다.",
+    "pos": "verb",
+    "primary_pos": "verb",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "She disliked the smell of the fish market.",
+        "meaning": "dislike의 과거형/과거분사",
+        "v_level": 2,
+        "example_ko": "그녀는 생선 시장 냄새를 싫어했다."
+      },
+      {
+        "pos": "adjective",
+        "example": "He was the most disliked teacher in the whole school.",
+        "meaning": "싫어하는, 미움받는",
+        "v_level": 3,
+        "example_ko": "그는 학교 전체에서 가장 미움받는 선생님이었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "싫어하는, 미움받는",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "dislike의 과거형/과거분사",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "dislike 뒤에는 to부정사가 아니라 -ing 를 붙인다(dislike waiting). 일상 대화에서는 don't like 가 더 자연스럽다.",
+    "collocations": [
+      "widely disliked",
+      "intensely disliked",
+      "disliked by everyone",
+      "thoroughly disliked"
+    ],
+    "synonyms": [
+      "detested",
+      "hated"
+    ],
+    "ipa": "/dɪslˈaɪkt/"
+  },
+  {
+    "word": "dogfish",
+    "archived": false,
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "meaning_ko": "돔발상어",
+    "example_en": "The fishmonger had a fresh dogfish on ice that morning.",
+    "example_ko": "그날 아침 생선 장수는 얼음 위에 신선한 돔발상어를 올려 두었다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The fishmonger had a fresh dogfish on ice that morning.",
+        "meaning": "돔발상어, 돗돔",
+        "example_ko": "그날 아침 생선 장수의 좌판에는 얼음 위에 싱싱한 돔발상어가 놓여 있었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "돔발상어, 돗돔",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "dog가 들어가도 개와 관련된 물고기라는 뜻으로 직역하지 않으며 복수도 dogfish다.",
+    "collocations": [
+      "spiny dogfish",
+      "catch a dogfish",
+      "smoked dogfish"
+    ],
+    "synonyms": [
+      "bowfin",
+      "grindle",
+      "amia calva"
+    ],
+    "ipa": "/dˈɔɡfˌɪʃ/"
+  },
+  {
+    "word": "dunk",
+    "archived": false,
+    "updated_at": "2026-10-24 15:14:58.201187+00",
+    "meaning_ko": "(음식을 음료에) 살짝 담갔다 먹다, 잠깐 적시다",
+    "example_en": "He liked to dunk his biscuits in a cup of hot tea.",
+    "example_ko": "그는 비스킷을 뜨거운 차에 살짝 적셔 먹는 것을 좋아했다.",
+    "pos": "verb",
+    "primary_pos": "verb",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "I like to dunk my donut in my apple cider.",
+        "meaning": "(음식을 음료에) 살짝 담갔다 먹다, 잠깐 적시다",
+        "v_level": 6,
+        "example_ko": "나는 도넛을 사과 사이다에 살짝 적셔 먹는 걸 좋아한다."
+      },
+      {
+        "pos": "verb",
+        "example": "The center spun quickly and dunked the ball with authority.",
+        "meaning": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "v_level": 6,
+        "example_ko": "센터는 재빨리 몸을 돌려 힘차게 덩크슛을 꽂았다."
+      },
+      {
+        "pos": "noun",
+        "example": "The point guard threaded a pass with pinpoint precision to the power forward for an easy dunk.",
+        "meaning": "(농구) 덩크슛",
+        "v_level": 6,
+        "example_ko": "포인트가드가 파워포워드에게 정확한 패스를 찔러 넣어 손쉬운 덩크슛을 만들어 주었다."
+      },
+      {
+        "pos": "verb",
+        "example": "Fans on social media dunked on him for that awful tweet.",
+        "meaning": "(비격식) 조롱하다, 면박 주다 (dunk on ~ SNS에서 ~를 깎아내리다)",
+        "v_level": 9,
+        "example_ko": "SNS 이용자들은 그 형편없는 트윗을 두고 그를 마구 조롱했다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "v_level": 6,
+        "examples": [
+          "I like to dunk my donut in my apple cider."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음식을 음료에) 살짝 담갔다 먹다, 잠깐 적시다",
+        "sense_idx": 0,
+        "examples_ko": [
+          "나는 도넛을 사과 주스에 살짝 적셔 먹는 것을 좋아한다."
+        ]
+      },
+      {
+        "pos": "verb",
+        "v_level": 6,
+        "examples": [
+          "The center spun quickly and dunked the ball with authority."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "sense_idx": 1,
+        "examples_ko": [
+          "센터가 재빨리 돌아서 힘 있게 덩크슛을 꽂았다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [
+          "The point guard threaded a pass with pinpoint precision to the power forward for an easy dunk."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(농구) 덩크슛",
+        "sense_idx": 2,
+        "examples_ko": [
+          "포인트 가드가 파워 포워드에게 정확한 패스를 찔러 넣어 손쉬운 덩크슛을 만들었다."
+        ]
+      },
+      {
+        "pos": "verb",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(비격식) 조롱하다, 면박 주다 (dunk on ~ SNS에서 ~를 깎아내리다)",
+        "sense_idx": 3
+      }
+    ],
+    "korean_learner_note": "농구의 덩크슛과 과자를 음료에 적시는 것 둘 다입니다. 영국에서 dunk a biscuit in tea 는 아주 흔한 일상 표현입니다.",
+    "collocations": [
+      "dunk in coffee",
+      "dunk a biscuit",
+      "slam dunk"
+    ],
+    "synonyms": [
+      "dunk shot",
+      "stuff shot",
+      "dip",
+      "souse",
+      "plunge",
+      "douse"
+    ],
+    "ipa": "/dˈʌŋk/"
+  },
+  {
+    "word": "exacerbate",
+    "archived": false,
+    "updated_at": "2026-10-24 14:50:30.816139+00",
+    "meaning_ko": "악화시키다, 더 심해지게 하다",
+    "example_en": "Pouring cold water on the burn will only exacerbate the pain.",
+    "example_ko": "화상에 찬물을 부으면 통증만 더 심해질 뿐이다.",
+    "pos": "verb",
+    "primary_pos": "verb",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "Pouring cold water on the burn will only exacerbate the pain.",
+        "meaning": "(격식) (이미 나쁜 상황·병을) 악화시키다, 더 심해지게 하다",
+        "example_ko": "화상 부위에 찬물을 부으면 통증을 악화시킬 뿐이다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(격식) (이미 나쁜 상황·병을) 악화시키다, 더 심해지게 하다",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "exasperate(사람을 짜증 나게 하다)와 소리가 비슷해 뒤바뀐다. exacerbate 의 목적어는 사람이 아니라 상황·증상이다.",
+    "collocations": [
+      "exacerbate the problem",
+      "exacerbate tensions",
+      "further exacerbate"
+    ],
+    "synonyms": [
+      "worsen",
+      "aggravate",
+      "exasperate"
+    ],
+    "ipa": "/ɪɡzˈæsɚbˌeɪt/"
+  },
+  {
+    "word": "geocentric",
+    "archived": false,
+    "updated_at": "2026-10-24 14:50:52.270877+00",
+    "meaning_ko": "지구 중심의, 천동설의",
+    "example_en": "Ptolemy's geocentric model placed the Earth at the center of the universe.",
+    "example_ko": "프톨레마이오스의 천동설 모형은 지구를 우주의 중심에 두었다.",
+    "pos": "adjective",
+    "primary_pos": "adjective",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Every weather satellite follows a geocentric orbit around our planet.",
+        "meaning": "지구를 중심으로 하는, 천동설의 (반대: heliocentric)",
+        "v_level": 10,
+        "example_ko": "모든 기상 위성은 지구를 중심으로 도는 궤도를 따른다."
+      },
+      {
+        "pos": "adjective",
+        "meaning": "(경영·문화) 자국·자기 중심적 시각의",
+        "v_level": 11
+      }
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "지구를 중심으로 하는, 천동설의 (반대: heliocentric)",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(경영·문화) 자국·자기 중심적 시각의",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "천문학에서는 지구를 중심에 둔 배치를, 비유로는 인간 중심의 좁은 시각을 뜻해 갈리고, 맞은편 말은 heliocentric 이다.",
+    "collocations": [
+      "the geocentric model",
+      "a geocentric view",
+      "geocentric orbit"
+    ],
+    "synonyms": null,
+    "ipa": "/dʒˌioʊsˈɛntɹɪk/"
+  },
+  {
+    "word": "gizzard",
+    "archived": false,
+    "updated_at": "2026-10-24 14:50:53.685761+00",
+    "meaning_ko": "모이주머니, 사낭",
+    "example_en": "The bird grinds its food inside a muscular gizzard.",
+    "example_ko": "그 새는 근육질의 모래주머니 안에서 먹이를 간다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The bird grinds its food inside a muscular gizzard.",
+        "meaning": "(조류) 모래주머니, 사낭 (조류가 먹이를 갈아 소화시키는 근육질 위)",
+        "example_ko": "새는 근육질의 모이주머니 안에서 먹이를 잘게 간다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(조류) 모래주머니, 사낭 (조류가 먹이를 갈아 소화시키는 근육질 위)",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "사람에게는 없는 기관이라 사람 몸을 말할 때 쓰면 틀리고, 구어 stick in one's gizzard 는 '비위에 거슬리다' 라는 뜻이다.",
+    "collocations": [
+      "chicken gizzards",
+      "a muscular gizzard",
+      "gizzard stones"
+    ],
+    "synonyms": [
+      "ventriculus",
+      "gastric mill"
+    ],
+    "ipa": "/ɡˈɪzɚd/"
+  },
+  {
+    "word": "glacier",
+    "archived": false,
+    "updated_at": "2026-10-24 15:15:05.826887+00",
+    "meaning_ko": "빙하",
+    "example_en": "The glacier has been retreating steadily due to climate change.",
+    "example_ko": "그 빙하는 기후 변화로 꾸준히 후퇴하고 있다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They warned that the effects of glacier melting on water resources are becoming “increasingly serious” for China.",
+        "meaning": "빙하",
+        "v_level": 6,
+        "example_ko": "그들은 빙하가 녹는 것이 수자원에 미치는 영향이 중국에 '점점 심각해지고' 있다고 경고했다."
+      },
+      {
+        "pos": "noun",
+        "example": "You can ski down the glacier in both the winter and the summer.",
+        "meaning": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "v_level": 9,
+        "example_ko": "그 만년설 지대에서는 겨울에도 여름에도 스키를 탈 수 있다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [
+          "They warned that the effects of glacier melting on water resources are becoming “increasingly serious” for China."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "빙하",
+        "sense_idx": 0,
+        "examples_ko": [
+          "그들은 빙하가 녹아 수자원에 미치는 영향이 중국에 '점점 심각해지고' 있다고 경고했다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 9,
+        "examples": [
+          "You can ski down the glacier in both the winter and the summer."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "sense_idx": 1,
+        "examples_ko": [
+          "그 빙하에서는 겨울과 여름 모두 스키를 탈 수 있다."
+        ]
+      }
+    ],
+    "korean_learner_note": "영국 [ˈɡlæsiə], 미국 [ˈɡleɪʃər] 로 발음이 갈립니다. '글래시어' 로는 어느 쪽도 아니니 하나를 정해 익히세요.",
+    "collocations": [
+      "melting glacier",
+      "retreating glacier",
+      "glacier ice"
+    ],
+    "synonyms": null,
+    "ipa": "/ɡlˈeɪʃɚ/"
+  },
+  {
+    "word": "gnat",
+    "archived": false,
+    "updated_at": "2026-10-24 14:50:54.824289+00",
+    "meaning_ko": "각다귀, 작은 깔따구",
+    "example_en": "A cloud of gnats hovered above the pond in the evening light.",
+    "example_ko": "저녁 햇살 속에 각다귀 떼가 연못 위를 맴돌았다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A cloud of gnats hovered above the pond in the evening light.",
+        "meaning": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "example_ko": "저녁 빛 속에서 각다귀 떼가 연못 위를 맴돌았다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "첫 글자 g 는 소리 내지 않는다(냇/næt). gnaw, gnome 도 같은 유형이다.",
+    "collocations": [
+      "swarm of gnats",
+      "cloud of gnats",
+      "gnat bite"
+    ],
+    "synonyms": null,
+    "ipa": "/nˈæt/"
+  },
+  {
+    "word": "hand",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:00.964295+00",
+    "meaning_ko": "손; 도움; 일손; 시계 바늘; 카드 패",
+    "example_en": "Wash your hands before eating.",
+    "example_ko": "먹기 전에 손을 씻어라.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her hands are really strong.",
+        "meaning": "손 — 인체의 양 끝 관절 부위",
+        "v_level": 1,
+        "example_ko": "그녀의 손은 정말 힘이 세다."
+      },
+      {
+        "pos": "noun",
+        "example": "Bob gave Alice a hand to move the furniture.",
+        "meaning": "도움, 거듦 (give somebody a hand)",
+        "v_level": 2,
+        "example_ko": "밥은 앨리스가 가구를 옮기는 것을 거들어 주었다."
+      },
+      {
+        "pos": "noun",
+        "example": "Large farms need many farm hands.",
+        "meaning": "일손, 노동자 (farm hand 농장 일꾼)",
+        "v_level": 3,
+        "example_ko": "큰 농장에는 많은 농장 일꾼이 필요하다."
+      },
+      {
+        "pos": "noun",
+        "example": "The hour hand of the old clock had stopped at noon.",
+        "meaning": "시계 바늘 (the hour hand 시침)",
+        "v_level": 3,
+        "example_ko": "낡은 시계의 시침이 정오에 멈춰 있었다."
+      },
+      {
+        "pos": "noun",
+        "example": "She was dealt a strong hand and won the poker game.",
+        "meaning": "카드 게임에서 한 사람이 든 패",
+        "v_level": 4,
+        "example_ko": "그녀는 좋은 패를 받아 그 포커 판에서 이겼다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "손 — 인체의 양 끝 관절 부위",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "도움, 거듦 (give somebody a hand)",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "일손, 노동자 (farm hand 농장 일꾼)",
+        "sense_idx": 2
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "시계 바늘 (the hour hand 시침)",
+        "sense_idx": 3
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "카드 게임에서 한 사람이 든 패",
+        "sense_idx": 4
+      }
+    ],
+    "korean_learner_note": "'on the other hand'(반면에), 'give someone a hand'(도와주다) 등 관용 표현이 매우 많다.",
+    "collocations": [
+      "shake hands",
+      "hand in hand",
+      "give a hand",
+      "on the other hand"
+    ],
+    "synonyms": [
+      "helping hand",
+      "manus",
+      "mitt",
+      "paw",
+      "handwriting",
+      "script",
+      "deal",
+      "bridge player",
+      "hired hand",
+      "hired man"
+    ],
+    "ipa": "/hˈænd/"
+  },
+  {
+    "word": "hexagon",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:05.828198+00",
+    "meaning_ko": "육각형",
+    "example_en": "Each cell in the honeycomb forms a perfect hexagon.",
+    "example_ko": "벌집의 각 칸은 완벽한 육각형을 이룬다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Each cell in the honeycomb forms a perfect hexagon.",
+        "meaning": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "example_ko": "벌집의 방 하나하나가 완벽한 육각형을 이룬다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "명사뿐이라 hexagon shape 가 아니라 형용사형을 쓴 hexagonal shape 가 맞다. 강세는 첫 음절 hex 에 온다.",
+    "collocations": [
+      "regular hexagon",
+      "draw a hexagon",
+      "hexagon shape"
+    ],
+    "synonyms": null,
+    "ipa": "/hˈɛksəɡˌɑn/"
+  },
+  {
+    "word": "hog",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:07.143617+00",
+    "meaning_ko": "돼지; 욕심꾸러기 (구어)",
+    "example_en": "The farmer raised a hog in the barn behind his old wooden house.",
+    "example_ko": "농부는 낡은 목조 주택 뒤 헛간에서 돼지 한 마리를 길렀다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The farmer fattened a hog for the autumn market.",
+        "meaning": "돼지 — 특히 식용으로 키우는 다 자란 거세한 수퇘지 (미국식)",
+        "v_level": 9,
+        "example_ko": "농부는 가을 장에 내다 팔려고 돼지 한 마리를 살찌웠다."
+      },
+      {
+        "pos": "noun",
+        "example": "Since the latest upgrade, this program has turned into a CPU hog.",
+        "meaning": "(구어) 욕심꾸러기, 게걸스러운 사람 (whole hog 모든 것을 다 차지하다)",
+        "v_level": 10,
+        "example_ko": "최근 업데이트 이후로 이 프로그램은 CPU를 엄청 잡아먹는 골칫거리가 되었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "돼지 — 특히 식용으로 키우는 다 자란 거세한 수퇘지 (미국식)",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(구어) 욕심꾸러기, 게걸스러운 사람 (whole hog 모든 것을 다 차지하다)",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "미국에서 hog 는 다 자란 큰 돼지라 pig 와 크기가 다르다. 동사로 쓰면 독차지한다는 뜻이 된다 — hog the road.",
+    "collocations": [
+      "wild hog",
+      "fat hog",
+      "road hog"
+    ],
+    "synonyms": [
+      "pig",
+      "grunter",
+      "squealer",
+      "sus scrofa",
+      "hogget",
+      "hogg"
+    ],
+    "ipa": "/hˈɑɡ/"
+  },
+  {
+    "word": "if i were you",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:12.870541+00",
+    "meaning_ko": "내가 너라면",
+    "example_en": "If I were you, I would take the earlier train.",
+    "example_ko": "내가 너라면 더 이른 기차를 타겠다.",
+    "pos": "idiom",
+    "primary_pos": "idiom",
+    "meanings_ko": [
+      {
+        "pos": "idiom",
+        "example": "If I were you, I would take the earlier train.",
+        "meaning": "내가 너라면, 내 입장이라면",
+        "example_ko": "내가 너라면 더 이른 기차를 타겠다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "idiom",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "내가 너라면, 내 입장이라면",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "가정법이라 was 가 아니라 were 를 씁니다. 뒤에는 would 가 따라옵니다 — I would take…",
+    "collocations": [],
+    "synonyms": [
+      "in your place",
+      "were I you"
+    ],
+    "ipa": "/ˈɪf aɪ wˈɝ jˈu/"
+  },
+  {
+    "word": "in and of itself",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:15.370558+00",
+    "meaning_ko": "그 자체로",
+    "example_en": "Money, in and of itself, does not bring happiness.",
+    "example_ko": "돈 그 자체로는 행복을 가져다주지 않는다.",
+    "pos": "phrasal_verb",
+    "primary_pos": "phrasal_verb",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "Money, in and of itself, does not bring happiness.",
+        "meaning": "그 자체로",
+        "v_level": 10,
+        "example_ko": "돈은 그 자체로는 행복을 가져다주지 않는다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "phrasal verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "그 자체로",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "격식 있는 문어체로 앞뒤를 콤마로 끊어 넣습니다. 같은 뜻의 라틴어 per se 로 바꿔 쓸 수 있습니다.",
+    "collocations": [],
+    "synonyms": [
+      "intrinsically",
+      "per se"
+    ],
+    "ipa": "/ɪn ænd əv ɪtˈself/"
+  },
+  {
+    "word": "in contrast",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:15.405545+00",
+    "meaning_ko": "대조적으로",
+    "example_en": "His brother is shy; in contrast, he is very outgoing.",
+    "example_ko": "그의 형은 수줍음을 타지만, 그와 대조적으로 그는 매우 외향적이다.",
+    "pos": "phrasal_verb",
+    "primary_pos": "phrasal_verb",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "His brother is shy; in contrast, he is very outgoing.",
+        "meaning": "대조적으로",
+        "v_level": 6,
+        "example_ko": "그의 형은 수줍음이 많다. 그와 대조적으로 그는 매우 외향적이다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "phrasal verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "대조적으로",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "비교 대상을 밝힐 때는 to·with 를 붙입니다 — in contrast to last year. 문장 이음말로 쓸 때는 뒤에 콤마.",
+    "collocations": [
+      "in contrast to last year",
+      "in sharp contrast",
+      "by contrast"
+    ],
+    "synonyms": [
+      "conversely",
+      "on the other hand"
+    ],
+    "ipa": "/ɪn ˈkɑːntræst/"
+  },
+  {
+    "word": "in terms of",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:15.494181+00",
+    "meaning_ko": "~의 관점에서",
+    "example_en": "In terms of cost, this option is the most reasonable.",
+    "example_ko": "비용 면에서는 이 선택지가 가장 합리적이다.",
+    "pos": "phrasal_verb",
+    "primary_pos": "phrasal_verb",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "In terms of cost, this option is the most reasonable.",
+        "meaning": "~의 관점에서",
+        "v_level": 6,
+        "example_ko": "비용의 관점에서 보면 이 선택지가 가장 합리적이다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "phrasal verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "~의 관점에서",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "뒤에 명사나 -ing 만 옵니다 — in terms of cost(o) / in terms of it costs(x).",
+    "collocations": [
+      "in terms of cost",
+      "in terms of quality",
+      "in terms of size"
+    ],
+    "synonyms": [
+      "regarding",
+      "with respect to"
+    ],
+    "ipa": "/ɪn tɜːrmz əv/"
+  },
+  {
+    "word": "jay",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:28.446292+00",
+    "meaning_ko": "어치 (까치과 화려한 깃의 새)",
+    "example_en": "A bright blue jay landed on the feeder and scattered the smaller birds.",
+    "example_ko": "선명한 푸른 어치 한 마리가 모이통에 내려앉아 작은 새들을 흩어 버렸다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A bright blue jay landed on the feeder and scattered the smaller birds.",
+        "meaning": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까치과의 화려한 새",
+        "example_ko": "선명한 파란색 어치 한 마리가 모이통에 내려앉자 작은 새들이 흩어졌다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까치과의 화려한 새",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "무단횡단을 뜻하는 jaywalking 이 이 단어에서 왔다. 새 이야기가 아닌 자리에서도 마주친다.",
+    "collocations": [
+      "blue jay",
+      "jay feathers",
+      "noisy jay"
+    ],
+    "synonyms": [
+      "john jay"
+    ],
+    "ipa": "/dʒˈeɪ/"
+  },
+  {
+    "word": "kilowatt",
+    "archived": false,
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "meaning_ko": "킬로와트 (kW, 1,000 W)",
+    "example_en": "The new heater consumes about two kilowatt of power per hour.",
+    "example_ko": null,
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The new heater consumes about two kilowatt of power per hour.",
+        "meaning": "킬로와트 (kW) — 1,000 와트의 전력 단위",
+        "example_ko": "그 새 히터는 시간당 약 2킬로와트의 전력을 쓴다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "킬로와트 (kW) — 1,000 와트의 전력 단위",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "수 뒤에서는 two kilowatts처럼 복수형을 쓴다. 전력 단위 kW와 에너지 단위 kWh를 구별한다.",
+    "collocations": [
+      "one kilowatt",
+      "kilowatt hour",
+      "peak kilowatt"
+    ],
+    "synonyms": [
+      "kw"
+    ],
+    "ipa": "/kˈɪləwˌɑt/"
+  },
+  {
+    "word": "labial",
+    "archived": false,
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "meaning_ko": "입술의; (해부) 음순의",
+    "example_en": "In English, /p/ and /b/ are classified as a labial.",
+    "example_ko": null,
+    "pos": "adjective",
+    "primary_pos": "adjective",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The dentist noticed swelling on the labial surface of the front teeth.",
+        "meaning": "입술의; (해부) 음순의",
+        "v_level": 8,
+        "example_ko": "치과의사는 앞니의 입술 쪽 면이 부어 있는 것을 발견했다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The sounds /p/ and /m/ are labial consonants in English.",
+        "meaning": "(음성학) 입술로 조음하는, 순음의 (b, m, w 등)",
+        "v_level": 9,
+        "example_ko": "영어에서 /p/ 와 /m/ 은 입술로 조음하는 순음 자음이다."
+      },
+      {
+        "pos": "noun",
+        "example": "In this language every word begins with a labial such as /b/.",
+        "meaning": "(음성학) 순음, 입술소리",
+        "v_level": 9,
+        "example_ko": "이 언어에서는 모든 낱말이 /b/ 같은 순음으로 시작한다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "입술의; (해부) 음순의",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음성학) 입술로 조음하는, 순음의 (b, m, w 등)",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음성학) 순음, 입술소리",
+        "sense_idx": 2
+      }
+    ],
+    "korean_learner_note": "형용사이면 labial consonants처럼 명사를 꾸민다. 자음 하나를 뜻하는 명사 용법도 있어 관사와 수 일치를 살핀다.",
+    "collocations": [
+      "bilabial labial",
+      "voiced labial"
+    ],
+    "synonyms": [
+      "labial consonant"
+    ],
+    "ipa": "/ˈleɪbiəl/"
+  },
+  {
+    "word": "leaded",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:35.55893+00",
+    "meaning_ko": "납이 함유된 (휘발유·유리)",
+    "example_en": "Old cars used to run on leaded fuel before regulations changed.",
+    "example_ko": "규제가 바뀌기 전에는 옛날 차들이 유연 휘발유로 달렸다.",
+    "pos": "adjective",
+    "primary_pos": "adjective",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Leaded petrol was banned here more than twenty years ago.",
+        "meaning": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+        "v_level": 4,
+        "example_ko": "납이 든 휘발유는 20년도 더 전에 이곳에서 금지되었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "Sunlight came through the leaded windows of the old chapel.",
+        "meaning": "(유리·창문에) 납띠로 짜여진 (leaded glass 스테인드글라스)",
+        "v_level": 5,
+        "example_ko": "낡은 예배당의 납띠 창을 통해 햇빛이 들어왔다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(유리·창문에) 납띠로 짜여진 (leaded glass 스테인드글라스)",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "여기 lead 는 '납'이라 '레디드'로 발음합니다. '이끌다'의 과거형은 철자부터 다른 led.",
+    "collocations": [
+      "leaded petrol",
+      "leaded glass",
+      "leaded windows"
+    ],
+    "synonyms": null,
+    "ipa": "/lˈɛdɪd/"
+  },
+  {
+    "word": "limpet",
+    "archived": false,
+    "updated_at": "2026-10-24 14:51:38.902572+00",
+    "meaning_ko": "삿갓조개; 끈질기게 매달리는 사람",
+    "example_en": "A small limpet clung tightly to the rock as waves broke over it.",
+    "example_ko": "파도가 부서지는 동안 작은 삿갓조개가 바위에 단단히 붙어 있었다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A limpet gripped the rock so hard that we could not prise it off.",
+        "meaning": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+        "v_level": 10,
+        "example_ko": "삿갓조개가 바위를 어찌나 세게 붙들었는지 떼어낼 수 없었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The little boy clung to his mother like a limpet all afternoon.",
+        "meaning": "비유적으로 끈질기게 들러붙어 떨어지지 않는 사람",
+        "v_level": 11,
+        "example_ko": "그 어린 아이는 오후 내내 엄마에게 껌딱지처럼 달라붙어 있었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "비유적으로 끈질기게 들러붙어 떨어지지 않는 사람",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "바위에서 안 떨어지는 습성 때문에 cling like a limpet 처럼 사람에게 비유로 쓰고, 선체에 붙이는 폭탄을 limpet mine 이라 한다.",
+    "collocations": [
+      "common limpet",
+      "cling like a limpet",
+      "limpet shell"
+    ],
+    "synonyms": null,
+    "ipa": "/ˈlɪmpɪt/"
+  },
+  {
+    "word": "nonagon",
+    "archived": false,
+    "updated_at": "2026-10-24 14:52:07.384636+00",
+    "meaning_ko": "구각형",
+    "example_en": "A nonagon has nine equal sides.",
+    "example_ko": "구각형은 길이가 같은 변이 아홉 개다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A nonagon has nine equal sides.",
+        "meaning": "(수학) 구각형 — 변과 각이 9개인 다각형",
+        "example_ko": "구각형은 길이가 같은 아홉 개의 변을 가진다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(수학) 구각형 — 변과 각이 9개인 다각형",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "non- 이 부정 접두사처럼 보이지만 여기서는 라틴어 아홉이라, 아닌 것 이라는 뜻이 전혀 아니다.",
+    "collocations": [
+      "a regular nonagon",
+      "the sides of a nonagon",
+      "draw a nonagon"
+    ],
+    "synonyms": null,
+    "ipa": "/ˈnɑn.ə.ɡɑn/"
+  },
+  {
+    "word": "open",
+    "archived": false,
+    "updated_at": "2026-10-24 15:15:18.01041+00",
+    "meaning_ko": "열린, 개방된",
+    "example_en": "The shop is open every day from nine until eight in evening.",
+    "example_ko": null,
+    "pos": "adjective",
+    "primary_pos": "adjective",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Come in – the door's open.",
+        "meaning": "열린, 개방된",
+        "v_level": 1,
+        "example_ko": "들어와. 문 열려 있어."
+      },
+      {
+        "pos": "verb",
+        "example": "She opened the window to let in some fresh air.",
+        "meaning": "열다, 열리다; 개업하다",
+        "v_level": 1,
+        "example_ko": "그녀는 신선한 공기가 들어오도록 창문을 열었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The children slept in the open under a sky full of stars.",
+        "meaning": "(스포츠) 오픈전; (the open) 야외",
+        "v_level": 1,
+        "example_ko": "아이들은 별이 가득한 하늘 아래 야외에서 잤다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 1,
+        "examples": [
+          "Come in – the door's open."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "열린, 개방된",
+        "sense_idx": 0,
+        "examples_ko": [
+          "들어와, 문 열려 있어."
+        ]
+      },
+      {
+        "pos": "verb",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "열다, 열리다; 개업하다",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(스포츠) 오픈전; (the open) 야외",
+        "sense_idx": 2
+      }
+    ],
+    "korean_learner_note": "가게가 영업 중인 상태는 The shop is open 으로 형용사를 쓴다. is opened 라고 하면 누가 문을 여는 동작이 된다.",
+    "collocations": [
+      "open door",
+      "wide open",
+      "open space"
+    ],
+    "synonyms": [
+      "surface",
+      "outdoors",
+      "out-of-doors",
+      "open air",
+      "clear",
+      "open up",
+      "unfold",
+      "spread",
+      "spread out",
+      "afford"
+    ],
+    "ipa": "/ˈoʊpən/"
+  },
+  {
+    "word": "ovation",
+    "archived": false,
+    "updated_at": "2026-10-24 14:52:15.473955+00",
+    "meaning_ko": "기립박수, 큰 환호",
+    "example_en": "The soprano received a standing ovation after her aria.",
+    "example_ko": "그 소프라노는 아리아를 마친 뒤 기립박수를 받았다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The soprano received a standing ovation after her aria.",
+        "meaning": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "example_ko": "그 소프라노는 아리아를 마치고 기립박수를 받았다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "그냥 박수는 applause 이고 ovation 은 길게 이어지는 열광적 반응입니다. 일어서서 치면 a standing ovation 이라고 합니다.",
+    "collocations": [
+      "standing ovation",
+      "thunderous ovation",
+      "receive an ovation"
+    ],
+    "synonyms": [
+      "standing ovation"
+    ],
+    "ipa": "/oʊvˈeɪʃən/"
+  },
+  {
+    "word": "repercussion",
+    "archived": false,
+    "updated_at": "2026-09-01 05:12:26.945662+00",
+    "meaning_ko": "여파, 영향",
+    "example_en": "The decision had serious repercussion across the entire industry.",
+    "example_ko": null,
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The scandal had lasting repercussions for the mayor's career.",
+        "meaning": "여파, 영향",
+        "v_level": 8,
+        "example_ko": "그 추문은 시장의 정치 인생에 오래 남을 여파를 미쳤다."
+      },
+      {
+        "pos": "noun",
+        "example": "The drumbeat sent a low repercussion through the empty hall.",
+        "meaning": "반향, 되울림",
+        "v_level": 10,
+        "example_ko": "북소리가 텅 빈 홀에 낮은 울림을 퍼뜨렸다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "여파, 영향",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "v_level": 10,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "반향, 되울림",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "거의 항상 복수 repercussions 로 쓴다. serious repercussion 보다 serious repercussions 가 자연스럽다.",
+    "collocations": [
+      "serious repercussion",
+      "political repercussion",
+      "far-reaching repercussion"
+    ],
+    "synonyms": [
+      "recoil",
+      "rebound",
+      "backlash",
+      "reverberation"
+    ],
+    "ipa": "/ɹˌipɚkˈʌʃən/"
+  },
+  {
+    "word": "republic",
+    "archived": false,
+    "updated_at": "2026-10-24 14:52:57.274757+00",
+    "meaning_ko": "공화국",
+    "example_en": "France has been a republic since the revolution of 1789.",
+    "example_ko": "프랑스는 1789년 혁명 이후 공화국이었다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "France has been a republic since the revolution of 1789.",
+        "meaning": "공화국, 공화 정부",
+        "example_ko": "프랑스는 1789년 혁명 이후 줄곧 공화국이었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "공화국, 공화 정부",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "왕이 없는 정체가 republic, 국민이 결정권을 갖는 방식이 democracy 라 서로 다른 축이다. 왕이 있는 민주국가(영국)도 있다.",
+    "collocations": [
+      "democratic republic",
+      "banana republic",
+      "republic of"
+    ],
+    "synonyms": [
+      "democracy",
+      "commonwealth"
+    ],
+    "ipa": "/ɹipˈʌblək/"
+  },
+  {
+    "word": "robin",
+    "archived": false,
+    "updated_at": "2026-10-24 14:53:02.963885+00",
+    "meaning_ko": "로빈 (울새·홍방울새)",
+    "example_en": "A robin landed on the windowsill and started singing.",
+    "example_ko": "울새 한 마리가 창턱에 내려앉아 노래하기 시작했다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A robin landed on the windowsill and started singing.",
+        "meaning": "로빈 (영국에서는 가슴이 빨간 작은 울새 European robin; 미국에서는 더 큰 American robin = 흔한 정원 새)",
+        "example_ko": "울새 한 마리가 창턱에 내려앉더니 노래하기 시작했다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "로빈 (영국에서는 가슴이 빨간 작은 울새 European robin; 미국에서는 더 큰 American robin = 흔한 정원 새)",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "영국 robin 과 미국 robin 은 아예 다른 새입니다. 사람 이름 Robin 과 철자가 같아 대소문자로 갈라 보세요.",
+    "collocations": [
+      "a robin's nest",
+      "red-breasted robin",
+      "sing like a robin"
+    ],
+    "synonyms": [
+      "american robin",
+      "turdus migratorius",
+      "redbreast",
+      "robin redbreast",
+      "old world robin",
+      "erithacus rubecola"
+    ],
+    "ipa": "/ɹˈɑbən/"
+  },
+  {
+    "word": "rust",
+    "archived": false,
+    "updated_at": "2026-10-24 14:53:05.469355+00",
+    "meaning_ko": "(쇠에 생기는) 녹; 녹슬다",
+    "example_en": "The old gate had rusted over many years of neglect.",
+    "example_ko": "그 낡은 대문은 여러 해 동안 방치되어 녹슬었다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The rust on my bicycle chain made cycling to work very dangerous.",
+        "meaning": "(쇠에 생기는) 녹",
+        "v_level": 7,
+        "example_ko": "자전거 체인에 슨 녹 때문에 자전거로 출근하는 것이 매우 위험했다."
+      },
+      {
+        "pos": "verb",
+        "example": "The patio furniture had rusted in the wind-driven spray.",
+        "meaning": "녹슬다",
+        "v_level": 7,
+        "example_ko": "마당 가구가 바람에 실려 온 물보라를 맞아 녹슬어 있었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "She wore a rust sweater that matched the autumn leaves.",
+        "meaning": "녹슨, 적갈색의(rusty)",
+        "v_level": 8,
+        "example_ko": "그녀는 가을 낙엽과 어울리는 적갈색 스웨터를 입고 있었다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(쇠에 생기는) 녹",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "녹슬다",
+        "sense_idx": 1
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "녹슨, 적갈색의(rusty)",
+        "sense_idx": 2
+      }
+    ],
+    "korean_learner_note": "불가산이라 rusts 로 쓰지 않는다. 오래 안 써서 실력이 녹슬었다는 말도 my English is rusty 로 한다.",
+    "collocations": [
+      "covered in rust",
+      "prevent rust",
+      "a layer of rust",
+      "rust spots"
+    ],
+    "synonyms": [
+      "rust fungus",
+      "rusting",
+      "corrode",
+      "eat",
+      "rusty",
+      "rust-brown"
+    ],
+    "ipa": "/ɹˈʌst/"
+  },
+  {
+    "word": "salami",
+    "archived": false,
+    "updated_at": "2026-10-24 14:53:06.278724+00",
+    "meaning_ko": "살라미",
+    "example_en": "He sliced thin pieces of salami onto the wooden board.",
+    "example_ko": "그는 나무 도마 위에 살라미를 얇게 썰어 놓았다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He sliced thin pieces of salami onto the wooden board.",
+        "meaning": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 햄)",
+        "example_ko": "그는 살라미를 얇게 썰어 나무 도마 위에 올렸다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 햄)",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "salami 는 보통 불가산으로 다뤄 slices of salami 로 세고 salamis 는 잘 쓰지 않는다. salami tactics 는 조금씩 잘라 먹듯 단계적으로 밀어붙이는 전술을 뜻한다.",
+    "collocations": [
+      "sliced salami",
+      "spicy salami"
+    ],
+    "synonyms": null,
+    "ipa": "/səlˈɑmi/"
+  },
+  {
+    "word": "strawberry",
+    "archived": false,
+    "updated_at": "2026-10-24 15:15:41.036129+00",
+    "meaning_ko": "딸기",
+    "example_en": "She placed a ripe strawberry on top of the bowl of vanilla ice cream.",
+    "example_ko": "그녀는 바닐라 아이스크림 그릇 위에 잘 익은 딸기 하나를 올렸다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They went to pick strawberries today.",
+        "meaning": "딸기",
+        "v_level": 2,
+        "example_ko": "그들은 오늘 딸기를 따러 갔다."
+      },
+      {
+        "pos": "adjective",
+        "example": "I'd like a large strawberry shake.",
+        "meaning": "딸기 맛의, 딸기가 들어간",
+        "v_level": 3,
+        "example_ko": "딸기 셰이크 큰 걸로 주세요."
+      },
+      {
+        "pos": "noun",
+        "example": "She has the best strawberry patch I've ever seen.",
+        "meaning": "딸기나무 — 딸기가 열리는 식물",
+        "v_level": 4,
+        "example_ko": "그녀의 딸기밭은 내가 본 것 중 가장 훌륭하다."
+      },
+      {
+        "pos": "noun",
+        "example": "The strawberry lipstick matched his outfit.",
+        "meaning": "딸기색 — 짙은 분홍빛 붉은색",
+        "v_level": 5,
+        "example_ko": "그 딸기색 립스틱은 그의 옷차림과 잘 어울렸다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 2,
+        "examples": [
+          "They went to pick strawberries today."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기",
+        "sense_idx": 0,
+        "examples_ko": [
+          "그들은 오늘 딸기를 따러 갔다."
+        ]
+      },
+      {
+        "pos": "adjective",
+        "v_level": 3,
+        "examples": [
+          "I'd like a large strawberry shake."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기 맛의, 딸기가 들어간",
+        "sense_idx": 1,
+        "examples_ko": [
+          "딸기 셰이크 큰 걸로 주세요."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 4,
+        "examples": [
+          "She has the best strawberry patch I've ever seen."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기나무 — 딸기가 열리는 식물",
+        "sense_idx": 2,
+        "examples_ko": [
+          "그녀의 딸기밭은 내가 본 것 중 최고이다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 5,
+        "examples": [
+          "The strawberry lipstick matched his outfit."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "딸기색 — 짙은 분홍빛 붉은색",
+        "sense_idx": 3,
+        "examples_ko": [
+          "딸기색 립스틱이 그의 옷차림과 어울렸다."
+        ]
+      }
+    ],
+    "korean_learner_note": "`straw`(빨대·짚) 가 들어 있어 [ˈstrɔːbəri] 입니다. 복수는 y 를 i 로 바꿔 `strawberries`.",
+    "collocations": [
+      "fresh strawberry",
+      "strawberry jam",
+      "wild strawberry"
+    ],
+    "synonyms": [
+      "strawberry mark",
+      "hemangioma simplex"
+    ],
+    "ipa": "/stɹˈɔbˌɛɹi/"
+  },
+  {
+    "word": "triplet",
+    "archived": false,
+    "updated_at": "2026-10-24 14:53:51.077816+00",
+    "meaning_ko": "세쌍둥이 가운데 한 명",
+    "example_en": "She gave birth to triplets after a long and difficult pregnancy.",
+    "example_ko": "그녀는 길고 힘든 임신 끝에 세쌍둥이를 낳았다.",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "My cousin is a triplet, and her two brothers look identical.",
+        "meaning": "세쌍둥이 가운데 한 명",
+        "v_level": 5,
+        "example_ko": "내 사촌은 세쌍둥이 중 하나인데, 남동생 둘은 똑같이 생겼다."
+      },
+      {
+        "pos": "noun",
+        "example": "Count the triplet evenly so the three notes fit one beat.",
+        "meaning": "(음악) 셋잇단음표",
+        "v_level": 7,
+        "example_ko": "세 음이 한 박에 들어가도록 셋잇단음표를 고르게 세어라."
+      },
+      {
+        "pos": "noun",
+        "example": "Each record in the file is stored as a triplet of values.",
+        "meaning": "세 개 한 벌, 세 쌍",
+        "v_level": 6,
+        "example_ko": "파일의 각 레코드는 값 세 개가 한 묶음으로 저장된다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 5,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "세쌍둥이 가운데 한 명",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음악) 셋잇단음표",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "세 개 한 벌, 세 쌍",
+        "sense_idx": 2
+      }
+    ],
+    "korean_learner_note": "보통 세쌍둥이 전체를 가리켜 triplets 복수로 쓴다. 예문의 gave birth to a triplet 은 어색하고 gave birth to triplets 가 맞다.",
+    "collocations": [
+      "identical triplet",
+      "triplet brother",
+      "one of a triplet"
+    ],
+    "synonyms": [
+      "trio",
+      "triad",
+      "triple",
+      "three",
+      "iii",
+      "threesome",
+      "tierce",
+      "leash",
+      "troika",
+      "trine"
+    ],
+    "ipa": "/tɹˈɪplət/"
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "word": "cockcrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cognizant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congratulatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crookedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dampened",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "direful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doctrinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drinkable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embarkation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gentlefolks",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "getup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greenwood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horrifying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humankind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypocritically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inalienable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inapplicable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indecorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infamously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inquisitorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lingeringly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masterfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offshoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostracism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "particularity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profitless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proportionable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "queerness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refreshingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roguishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "semitransparent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slantwise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sociably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "southwestern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stoutish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sulkiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "throe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unadvised",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncannily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undefended",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unforgivable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unloved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrestrainedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unshaded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untidiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waggish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wetter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bunker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peppermint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "walrus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proselyte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vulnerability",
+    "verdict": "hold",
+    "why": "상단 예문은 어린이를 보호하는 대신 어린이의 취약함 자체를 보호해야 한다고 하여 의도한 의미와 목적어가 맞지 않는다."
+  },
+  {
+    "word": "mort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "codicil",
+    "verdict": "hold",
+    "why": "상세뜻에 공식 문서의 추가 조항·부록을 포함하면서 노트는 유언장 수정에만 쓰인다고 한정하여 다의어 설명이 충돌한다."
+  },
+  {
+    "word": "burdock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hussar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greenhorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disallow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stenographer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dockyard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watercress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cruet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yearling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonization",
+    "verdict": "hold",
+    "why": "신대륙 식민지화가 16세기에 시작됐다는 예문은 15세기 말부터 시작된 유럽 식민화 연대와 맞는지 일차 역사 자료 확인이 필요하다."
+  },
+  {
+    "word": "soviet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morphine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toffee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tourney",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "violoncello",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pipkin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preachment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cairn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plinth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timbrel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "differentiation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footbridge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wristwatch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "icon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hooligan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skimpy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cinch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paternoster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irascibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clothesline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confectionery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erasure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lonesomeness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phosphorus",
+    "verdict": "no_obvious_issue"
+  }
+]

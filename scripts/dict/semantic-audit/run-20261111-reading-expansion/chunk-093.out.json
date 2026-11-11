@@ -1,0 +1,412 @@
+[
+  {
+    "word": "building",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slowly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "men",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "directly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meeting",
+    "verdict": "hold",
+    "why": "노트가 meeting을 업무 회의로 한정하지만 상세 뜻에는 모임도 있고 업무 외 만남에도 쓰이므로 의미 범위를 확인해야 한다."
+  },
+  {
+    "word": "ought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "particularly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thanks",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "actually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entirely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "given",
+    "verdict": "hold",
+    "why": "노트는 '예문처럼 문두에 오면' 고려하면이라는 뜻이라고 하나 실제 예문의 given은 문두가 아닌 수동태 과거분사라 예문과 설명 연결을 확인해야 한다."
+  },
+  {
+    "word": "bent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beneath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carefully",
+    "verdict": "hold",
+    "why": "노트가 Carefully!라는 단독 주의 표현을 오답으로 단정하지만 조심스럽게 움직이도록 지시할 때 가능한 생략 표현이므로 사용 금지를 확인해야 한다."
+  },
+  {
+    "word": "careful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hearing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "growing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "closely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clearly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tired",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "completely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "going",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naturally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unable",
+    "verdict": "hold",
+    "why": "노트가 unable의 주어를 사람으로 한정하지만 시스템·기계 등도 unable to의 주어가 될 수 있으므로 문법 제한을 확인해야 한다."
+  },
+  {
+    "word": "useful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foolish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "running",
+    "verdict": "hold",
+    "why": "노트가 running water를 상수도 설비라는 뜻으로만 설명하지만 흐르는 물 자체를 가리키기도 하므로 용법 설명을 확인해야 한다."
+  },
+  {
+    "word": "felt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leading",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quietly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "passing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fairly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thirty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "groan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "famous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interesting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earlier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sitting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "importance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "making",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "murmur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "writing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farther",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laughter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slightly",
+    "verdict": "hold",
+    "why": "노트가 형용사·비교급 앞에서만 쓴다고 하지만 move slightly 같은 동사 수식도 가능하므로 부사 위치와 수식 범위 제한을 확인해야 한다."
+  },
+  {
+    "word": "deeply",
+    "verdict": "hold",
+    "why": "노트가 물리적 깊이에 deep만 쓰는 것으로 나누지만 dig deeply 등 deeply의 물리적 용법도 있으므로 이분법적 안내를 확인해야 한다."
+  },
+  {
+    "word": "expected",
+    "verdict": "hold",
+    "why": "노트가 than we expect를 어색하다고 단정하지만 시제·문맥에 따라 적절한 절이 될 수 있어 일반적 금지 여부를 확인해야 한다."
+  },
+  {
+    "word": "mighty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plainly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explanation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rapidly",
+    "verdict": "hold",
+    "why": "노트가 빨리 걷거나 말하는 뜻으로 rapidly를 쓰면 어색하다고 하지만 walk rapidly·speak rapidly도 정상 용례라 동사 제한을 확인해야 한다."
+  },
+  {
+    "word": "working",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hurried",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imagination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rising",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heavily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "softly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "properly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "french",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firmly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "safely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "partly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concerned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fourth",
+    "verdict": "hold",
+    "why": "노트가 서수 앞에 the를 붙인다고 단정하지만 실제 예문은 my fourth로 관사 없이 쓰이므로 소유 한정사 등과의 관계를 확인해야 한다."
+  },
+  {
+    "word": "solemn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accustom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lighted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "written",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "everybody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seriously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hasten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "owner",
+    "verdict": "no_obvious_issue"
+  }
+]

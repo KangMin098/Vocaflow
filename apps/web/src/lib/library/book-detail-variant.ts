@@ -6,6 +6,7 @@
 
 import type { DetailVariant } from '@/components/library/shared/NetflixDetailSheet'
 import type { PublishedBook } from './published-book'
+import { resolveBookCoverImageUrl } from './generated-book-covers'
 
 export interface DetailHandlers {
   /** 이미 해당 book 에 바인딩된 제외 핸들러 (enrolled 일 때만 footer 노출) */
@@ -41,7 +42,7 @@ export function toBookDetailVariant(
     wordSetCount: book.word_set_count,
     coverFrom: book.cover_from,
     coverTo: book.cover_to,
-    coverImageUrl: book.cover_image_url,
+    coverImageUrl: resolveBookCoverImageUrl(book),
     lexicalCoverage: book.lexical_coverage,
     isPictureBook: book.is_picture_book,
     userVLevel,

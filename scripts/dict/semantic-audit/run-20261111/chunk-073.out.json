@@ -1,0 +1,403 @@
+[
+  {
+    "word": "crumb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsuccessfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forearm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inaugurate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intranet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "syrup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baptism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "objectivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compliant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transformer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kilo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "readership",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skyscraper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aberration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acronym",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "altruism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amorphous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amphitheatre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antifreeze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atypical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "claustrophobia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contiguous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "credence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dermatology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discolour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emigrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engross",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "euthanasia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exterminate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geophysics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geriatric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gratuitous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hyperactive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illusory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impassive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impotence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insomnia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interminable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interweave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "juncture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "junta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "livery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locale",
+    "verdict": "hold",
+    "why": "영화 촬영 예문의 on locale가 표준적인 on location의 잘못된 대체인지 공식 사전 용례 확인이 필요하다. locale 자체의 장소 뜻은 정상이다."
+  },
+  {
+    "word": "malevolent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memento",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microbiology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microorganism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mishap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monogamy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obnoxious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "omelette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peruse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "philharmonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phonetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "physique",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "placate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "posthumous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pretext",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resonant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "secondhand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sonar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subterranean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suitor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supernova",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synchronize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tiresome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tripod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "veritable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parenthesis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proliferate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "semi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shunt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sucker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tummy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifeboat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schoolchild",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glider",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kinetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transistor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synagogue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interdisciplinary",
+    "verdict": "no_obvious_issue"
+  }
+]

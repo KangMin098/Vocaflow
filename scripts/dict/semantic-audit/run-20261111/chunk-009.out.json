@@ -1,0 +1,405 @@
+[
+  {
+    "word": "welcome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "welcoming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traditional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "judge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suddenly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "estimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "favourite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "difficulty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purchase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "independent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recommend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "survey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "majority",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rich",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "winding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exchange",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "budget",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appropriate",
+    "verdict": "hold",
+    "why": "대표 예문의 appropriate funds는 예산을 배정·책정한다는 뜻인데 요약에는 적절한·착복하다만 있다. 착복 뜻을 바꾸지 않고 배정 sense의 실제 원본 누락 여부를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "block",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "count",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "writer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "content",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "safe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mix",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mixed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "element",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "medical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telephone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "copy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "committee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "administration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "text",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ride",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "riding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heavy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conduct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equipment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "title",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extra",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "executive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expensive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sample",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sampling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deliver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "video",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weathering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "principle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "principled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "straight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appeal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wonderful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absolutely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "responsible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "negative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "band",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alternative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "software",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pairing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attitude",
+    "verdict": "no_obvious_issue"
+  }
+]

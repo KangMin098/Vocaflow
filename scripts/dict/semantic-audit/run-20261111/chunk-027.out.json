@@ -1,0 +1,408 @@
+[
+  {
+    "word": "insure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ashamed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "found",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thirst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "membrane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "utility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underground",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "founder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "script",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stimulus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maturation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absorb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delegate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assembly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dominant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superior",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diagnosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recession",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assault",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exploit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "echo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "residential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fertilization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maternal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "departure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outlet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "classify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "priest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "economist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "controversy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commander",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "render",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "execute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indicator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plasma",
+    "verdict": "hold",
+    "why": "물리 sense가 매우 높은 온도에서만 기체가 이온화된다고 읽힐 수 있다. 비열적 저온 플라스마까지 포괄하는 정의인지 1차 물리 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tobacco",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lease",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "architect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sacrifice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiritual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "composer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constitutional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defendant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carrier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overlook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feedback",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aggregate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puzzle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circuit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guidance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horror",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bargain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "testimony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desperate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cottage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inspector",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alliance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prayer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interface",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thereby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boyfriend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inspection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ceiling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "junior",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heaven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parliament",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prediction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scenario",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steam",
+    "verdict": "hold",
+    "why": "대표 예문 keep all of their nutrients는 찌면 모든 영양분이 보존된다는 단정이다. 단어 뜻 자체는 정상이며 실제 영양 손실을 고려한 예문 보정 여부를 확인할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "flee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "campus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "activate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terror",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "correspondent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conviction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agriculture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "identical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rabbit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "particle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "organ",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calculation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "summit",
+    "verdict": "no_obvious_issue"
+  }
+]

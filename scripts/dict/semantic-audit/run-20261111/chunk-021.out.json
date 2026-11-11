@@ -1,0 +1,402 @@
+[
+  {
+    "word": "bicycle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restriction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foundation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "republican",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "album",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wealth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fiscal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frightened",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breeding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brilliant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adviser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reverse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mirror",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "creative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agricultural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "competitor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alcohol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "festival",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vegetable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "van",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "planet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overcome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "web",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "depth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entrance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "log",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "logging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "god",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "portion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "substance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "independence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sugar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consult",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shadow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intervention",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "domain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dimension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jacket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regularly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ironing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broadcast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broadcasting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bread",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attorney",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alarm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disturbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sustain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poverty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crazy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parallel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gender",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gendered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sponsor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dealer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "button",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shareholder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discovery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resistance",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "word": "arguably",
+    "column": "meaning_ko",
+    "from_value": "거의 틀림없이",
+    "to_value": "논거를 들어 말하자면, ~라고 주장할 수 있게"
+  },
+  {
+    "word": "arguably",
+    "column": "meaning_ko",
+    "from_value": "거의 틀림없이, 주장하건대",
+    "to_value": "논거를 들어 말하자면, ~라고 주장할 수 있게"
+  },
+  {
+    "word": "intermittent",
+    "column": "meaning_ko",
+    "from_value": "일정 간격으로 끊겼다 이어지기를 반복하는 (intermittent rain)",
+    "to_value": "간헐적인, 끊겼다 이어지기를 반복하는 (intermittent rain)"
+  },
+  {
+    "word": "brandy",
+    "column": "meaning_ko",
+    "from_value": "브랜디, 과일주",
+    "to_value": "브랜디, 와인이나 과일 발효액을 증류한 술"
+  },
+  {
+    "word": "full-time",
+    "column": "meaning_ko",
+    "from_value": "전임의, 정규직의",
+    "to_value": "전임의, 전일제의"
+  },
+  {
+    "word": "infinitive",
+    "column": "meaning_ko",
+    "from_value": "(문법) 부정사 — to + 동사원형 형태; 부정법",
+    "to_value": "(문법) 부정사 — 동사원형을 쓰는 형태로, to가 붙거나 생략됨; 부정법"
+  },
+  {
+    "word": "polygamy",
+    "column": "meaning_ko",
+    "from_value": "일부다처제",
+    "to_value": "복혼, 동시에 배우자를 여럿 두는 혼인 형태"
+  },
+  {
+    "word": "husky",
+    "column": "example_en",
+    "from_value": "A team of husky pulled the sled across the frozen lake.",
+    "to_value": "A team of huskies pulled the sled across the frozen lake."
+  },
+  {
+    "word": "work from home",
+    "column": "example_en",
+    "from_value": "Since last year I work from home three days a week.",
+    "to_value": "Since last year I have worked from home three days a week."
+  },
+  {
+    "word": "dna",
+    "column": "meaning_ko",
+    "from_value": "디엔에이(DNA), 유전자",
+    "to_value": "디엔에이(DNA), 유전 정보를 담는 물질인 디옥시리보핵산"
+  },
+  {
+    "word": "chromosome",
+    "column": "example_en",
+    "from_value": "Each human cell contains 23 pairs of chromosomes carrying genetic code.",
+    "to_value": "Human chromosomes carry genetic information."
+  },
+  {
+    "word": "electron",
+    "column": "example_en",
+    "from_value": "Each electron orbits the nucleus of the atom at incredibly high speeds.",
+    "to_value": "An electron carries a negative electric charge."
+  },
+  {
+    "word": "phosphate",
+    "column": "meaning_ko",
+    "from_value": "인을 함유한 화합물, 비료·세제에 사용",
+    "to_value": "인산염 또는 인산 에스터; 비료·세제 등에 쓰임"
+  },
+  {
+    "word": "receptor",
+    "column": "meaning_ko",
+    "from_value": "(생물) 수용체 (호르몬·신경전달물질을 받아들이는 세포 표면의 단백질)",
+    "to_value": "(생물) 수용체 — 세포 내부나 표면에서 특정 물질과 결합하여 세포의 반응을 일으키는 분자"
+  },
+  {
+    "word": "luge",
+    "column": "meaning_ko",
+    "from_value": "루지 (1인용 썰매 종목)",
+    "to_value": "루지 (누워서 타는 썰매 경기)"
+  },
+  {
+    "word": "best-before date",
+    "column": "meaning_ko",
+    "from_value": "유통기한",
+    "to_value": "품질 유지 기한"
+  },
+  {
+    "word": "best-before date",
+    "column": "meaning_ko",
+    "from_value": "유통기한, 품질 유지 기한",
+    "to_value": "품질 유지 기한"
+  },
+  {
+    "word": "drop off",
+    "column": "example_en",
+    "from_value": "My lawyer said some of those charges will be dropped off.",
+    "to_value": "I will drop the children off at school."
+  }
+]

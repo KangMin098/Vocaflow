@@ -1,0 +1,245 @@
+[
+  {
+    "word": "licence",
+    "meaning_ko": "면허(증), 허가",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The restaurant lost its licence to sell alcohol last month.",
+        "meaning": "공식 허가, 면허증",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "an official document giving permission to do something",
+        "sense_ko": "공식 허가, 면허증",
+        "example_ko": "그 식당은 지난달 주류 판매 면허를 잃었다."
+      },
+      {
+        "pos": "verb",
+        "example": "Only two firms are licenced to import these medicines.",
+        "meaning": "허가하다, 인가하다",
+        "v_level": 7,
+        "examples": [],
+        "register": "formal",
+        "sense_en": "to give official permission for something",
+        "sense_ko": "허가하다, 인가하다",
+        "example_ko": "두 개 업체만이 이 의약품을 수입하도록 인가받았다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "A2",
+    "frequency_rank": 2500,
+    "example_en": "You need a licence to drive a car in this country.",
+    "synonyms": [
+      "license",
+      "permit",
+      "certify"
+    ],
+    "antonyms": [
+      "prohibition",
+      "ban"
+    ],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:33.048558+00",
+    "updated_at": "2026-10-24 14:51:37.817626+00",
+    "ngsl_sfi": null,
+    "list_tags": [
+      "kcurr2022_2"
+    ],
+    "ipa": "/lˈaɪsəns/",
+    "collocations": [
+      "driving licence",
+      "licence to",
+      "renew a licence"
+    ],
+    "register": null,
+    "korean_learner_note": "영국식은 명사 licence·동사 license, 미국식은 둘 다 license로 통일한다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "2k",
+        "total_freq": 9144,
+        "inflection_count": 12
+      }
+    },
+    "frequency_band": "top2k",
+    "lemma_band": "2k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "licence",
+          "freq": 4486
+        },
+        {
+          "form": "licenced",
+          "freq": 32
+        },
+        {
+          "form": "licences",
+          "freq": 925
+        },
+        {
+          "form": "licencing",
+          "freq": 20
+        },
+        {
+          "form": "license",
+          "freq": 346
+        },
+        {
+          "form": "licensed",
+          "freq": 1173
+        },
+        {
+          "form": "licensee",
+          "freq": 131
+        },
+        {
+          "form": "licensees",
+          "freq": 130
+        },
+        {
+          "form": "licenses",
+          "freq": 114
+        },
+        {
+          "form": "licensing",
+          "freq": 1703
+        },
+        {
+          "form": "unlicenced",
+          "freq": 1
+        },
+        {
+          "form": "unlicensed",
+          "freq": 83
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "an official document giving permission to do something",
+        "sense_ko": "공식 허가, 면허증",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "formal",
+        "sense_en": "to give official permission for something",
+        "sense_ko": "허가하다, 인가하다",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 5,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 5,
+      "academic_english": 8,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 2,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 6,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 4,
+      "conversational": 5,
+      "academic_english": 5,
+      "business_english": 6,
+      "general_proficiency": 6
+    },
+    "domain_levels": {
+      "general": 4,
+      "academic": 3,
+      "business": 5,
+      "literature": 2,
+      "news_media": 4,
+      "science_tech": 2,
+      "entertainment": 2,
+      "travel_culture": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "BrE spelling of license",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 01:59:21.6257+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "A2",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "licenced",
+      "licences",
+      "licencing"
+    ],
+    "homophones": [
+      "license"
+    ],
+    "rhyme_key": "-aɪsəns",
+    "derived_forms": [
+      "licentious",
+      "licensee"
+    ],
+    "related_terms": [
+      "legal document",
+      "legal instrument",
+      "official document",
+      "instrument",
+      "building permit",
+      "driver's license",
+      "driver's licence",
+      "driving license",
+      "driving licence",
+      "fishing license"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "homophones": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "이 나라에서 차를 운전하려면 면허가 필요하다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": "license"
+  }
+]

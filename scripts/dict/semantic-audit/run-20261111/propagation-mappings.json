@@ -1,0 +1,260 @@
+[
+  {
+    "word": "hand",
+    "column": "meaning_ko",
+    "from_value": "손 — 인체의 양 끝 관절 부위",
+    "to_value": "손 — 팔 끝에 있으며 손가락과 엄지로 물건을 잡거나 만지는 신체 부위"
+  },
+  {
+    "word": "open",
+    "column": "example_en",
+    "from_value": "The shop is open every day from nine until eight in evening.",
+    "to_value": "The shop is open every day from nine until eight in the evening."
+  },
+  {
+    "word": "leaded",
+    "column": "meaning_ko",
+    "from_value": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+    "to_value": "(휘발유·연료에) 납이 첨가된"
+  },
+  {
+    "word": "common",
+    "column": "part_of_speech",
+    "from_value": "noun",
+    "to_value": "adjective"
+  },
+  {
+    "word": "common",
+    "column": "meaning_ko",
+    "from_value": "(문법) 보통명사 (common noun)",
+    "to_value": "(문법) 보통의 (common noun: 보통명사)"
+  },
+  {
+    "word": "common",
+    "column": "meaning_ko",
+    "from_value": "공유지; 보통명사",
+    "to_value": "공유지"
+  },
+  {
+    "word": "corporate",
+    "column": "example_en",
+    "from_value": "The new corporate policy requires all employees to work in office.",
+    "to_value": "The new corporate policy requires all employees to work in the office."
+  },
+  {
+    "word": "in and of itself",
+    "column": "part_of_speech",
+    "from_value": "phrasal_verb",
+    "to_value": "idiom"
+  },
+  {
+    "word": "in and of itself",
+    "column": "part_of_speech",
+    "from_value": "phrasal verb",
+    "to_value": "idiom"
+  },
+  {
+    "word": "in contrast",
+    "column": "part_of_speech",
+    "from_value": "phrasal_verb",
+    "to_value": "idiom"
+  },
+  {
+    "word": "in contrast",
+    "column": "part_of_speech",
+    "from_value": "phrasal verb",
+    "to_value": "idiom"
+  },
+  {
+    "word": "in terms of",
+    "column": "part_of_speech",
+    "from_value": "phrasal_verb",
+    "to_value": "idiom"
+  },
+  {
+    "word": "in terms of",
+    "column": "part_of_speech",
+    "from_value": "phrasal verb",
+    "to_value": "idiom"
+  },
+  {
+    "word": "republic",
+    "column": "example_en",
+    "from_value": "France has been a republic since the revolution of 1789.",
+    "to_value": "The students discussed how a republic differs from a monarchy."
+  },
+  {
+    "word": "dairy",
+    "column": "example_en",
+    "from_value": "He avoids dairy because he is lactose intolerant since childhood.",
+    "to_value": "He avoids dairy because he has been lactose intolerant since childhood."
+  },
+  {
+    "word": "rust",
+    "column": "meaning_ko",
+    "from_value": "녹슨, 적갈색의(rusty)",
+    "to_value": "적갈색의, 녹빛의"
+  },
+  {
+    "word": "exacerbate",
+    "column": "example_en",
+    "from_value": "Pouring cold water on the burn will only exacerbate the pain.",
+    "to_value": "The delay will only exacerbate the problem."
+  },
+  {
+    "word": "glacier",
+    "column": "meaning_ko",
+    "from_value": "만년설 지대 — 연중 눈이 남아 있는 산지",
+    "to_value": "빙하"
+  },
+  {
+    "word": "strawberry",
+    "column": "meaning_ko",
+    "from_value": "딸기나무 — 딸기가 열리는 식물",
+    "to_value": "딸기 식물 — 딸기가 열리는 여러해살이풀"
+  },
+  {
+    "word": "burglar",
+    "column": "meaning_ko",
+    "from_value": "강도, 빈집털이범",
+    "to_value": "침입 절도범, 빈집털이범"
+  },
+  {
+    "word": "hog",
+    "column": "meaning_ko",
+    "from_value": "(구어) 욕심꾸러기, 게걸스러운 사람 (whole hog 모든 것을 다 차지하다)",
+    "to_value": "(구어) 욕심꾸러기, 게걸스러운 사람 (go the whole hog 어떤 일을 끝까지 철저히 하다)"
+  },
+  {
+    "word": "repercussion",
+    "column": "example_en",
+    "from_value": "The decision had serious repercussion across the entire industry.",
+    "to_value": "The decision had serious repercussions across the entire industry."
+  },
+  {
+    "word": "robin",
+    "column": "meaning_ko",
+    "from_value": "로빈 (울새·홍방울새)",
+    "to_value": "로빈, 울새"
+  },
+  {
+    "word": "ovation",
+    "column": "meaning_ko",
+    "from_value": "기립박수, 큰 환호",
+    "to_value": "열렬한 박수, 큰 환호"
+  },
+  {
+    "word": "ovation",
+    "column": "meaning_ko",
+    "from_value": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+    "to_value": "열렬한 박수·큰 환호 — 청중이 즐거움이나 찬성을 나타내며 크게 오래 치는 박수"
+  },
+  {
+    "word": "dunk",
+    "column": "meaning_ko",
+    "from_value": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+    "to_value": "(농구) 덩크슛하다 — 뛰어올라 공을 골대 위에서 아래로 직접 밀어 넣다"
+  },
+  {
+    "word": "triplet",
+    "column": "meaning_ko",
+    "from_value": "세 개 한 벌, 세 쌍",
+    "to_value": "세 개 한 벌, 세 개의 묶음"
+  },
+  {
+    "word": "jay",
+    "column": "meaning_ko",
+    "from_value": "어치 (까치과 화려한 깃의 새)",
+    "to_value": "어치 (까마귀과 화려한 깃의 새)"
+  },
+  {
+    "word": "jay",
+    "column": "meaning_ko",
+    "from_value": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까치과의 화려한 새",
+    "to_value": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까마귀과의 화려한 새"
+  },
+  {
+    "word": "salami",
+    "column": "meaning_ko",
+    "from_value": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 햄)",
+    "to_value": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 소시지)"
+  },
+  {
+    "word": "gizzard",
+    "column": "meaning_ko",
+    "from_value": "모이주머니, 사낭",
+    "to_value": "모래주머니, 사낭"
+  },
+  {
+    "word": "castration",
+    "column": "meaning_ko",
+    "from_value": "거세, 정관 절제",
+    "to_value": "거세"
+  },
+  {
+    "word": "labial",
+    "column": "example_en",
+    "from_value": "In English, /p/ and /b/ are classified as a labial.",
+    "to_value": "In English, /p/ and /b/ are classified as labials."
+  },
+  {
+    "word": "kilowatt",
+    "column": "example_en",
+    "from_value": "The new heater consumes about two kilowatt of power per hour.",
+    "to_value": "The new heater uses about two kilowatts of power."
+  },
+  {
+    "word": "hexagon",
+    "column": "meaning_ko",
+    "from_value": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+    "to_value": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·전통적인 흑백 축구공의 흰 패널)"
+  },
+  {
+    "word": "bowerbird",
+    "column": "example_en",
+    "from_value": "The male bowerbird decorated his nest with blue objects.",
+    "to_value": "The male bowerbird decorated his bower with blue objects."
+  },
+  {
+    "word": "geocentric",
+    "column": "meaning_ko",
+    "from_value": "(경영·문화) 자국·자기 중심적 시각의",
+    "to_value": "(경영) 세계 중심의 — 특정 국가에 치우치지 않고 세계적 관점을 취하는"
+  },
+  {
+    "word": "gnat",
+    "column": "meaning_ko",
+    "from_value": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+    "to_value": "각다귀, 작은 깔따구 — 작은 파리목 곤충"
+  },
+  {
+    "word": "limpet",
+    "column": "meaning_ko",
+    "from_value": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+    "to_value": "삿갓조개 — 원뿔형 껍데기가 있고 바위에 단단히 붙어 사는 조개"
+  },
+  {
+    "word": "nonagon",
+    "column": "example_en",
+    "from_value": "A nonagon has nine equal sides.",
+    "to_value": "A nonagon has nine sides."
+  },
+  {
+    "word": "dogfish",
+    "column": "meaning_ko",
+    "from_value": "돔발상어, 돗돔",
+    "to_value": "돔발상어"
+  },
+  {
+    "word": "disliked",
+    "column": "meaning_ko",
+    "from_value": "싫어하는, 미움받는",
+    "to_value": "미움받는, 사람들이 싫어하는"
+  },
+  {
+    "word": "if i were you",
+    "column": "meaning_ko",
+    "from_value": "내가 너라면, 내 입장이라면",
+    "to_value": "내가 너라면, 내가 네 입장이라면"
+  }
+]

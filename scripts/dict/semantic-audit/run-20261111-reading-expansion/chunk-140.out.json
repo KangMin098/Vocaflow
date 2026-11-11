@@ -1,0 +1,408 @@
+[
+  {
+    "word": "jocund",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carefree",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "culmination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "determinedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diffidently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disparagement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inextinguishable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irreverence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morosely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pompously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prominently",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 저명하게만 있으나 예문과 노트는 눈에 잘 띄게를 뜻하므로 해당 핵심 의미 수록을 확인한다."
+  },
+  {
+    "word": "questioningly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stumpy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thoughtlessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unimpeachable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excommunicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mendicant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prefect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dragoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shopman",
+    "verdict": "hold",
+    "why": "대표 영어 예문이 null이므로 실제 결손 여부를 확인한다."
+  },
+  {
+    "word": "sabre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subvert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freeman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dogcart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alibi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toilette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shotgun",
+    "verdict": "hold",
+    "why": "대표 영어 예문이 null이므로 실제 결손 여부를 확인한다."
+  },
+  {
+    "word": "designer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fabricate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "juniper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scapegoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trundle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lullaby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedrock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radish",
+    "verdict": "hold",
+    "why": "대표·상세 뜻이 빨간 서양 무로만 한정되어 한국 무·다이콘을 포함하는 radish의 일반 식물 범위와 맞는지 확인한다."
+  },
+  {
+    "word": "recitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tableland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disenchant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adulterate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pimple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohesion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rosette",
+    "verdict": "hold",
+    "why": "노트가 꽃이 아닌 리본 장식만으로 한정하지만 상세 뜻에는 건축·식물의 배열도 있어 범위 모순을 확인한다."
+  },
+  {
+    "word": "cologne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exemption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recapitulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "huff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fabrication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steersman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bravo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pander",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waterspout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pantaloons",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outbuilding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excrescence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "begat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civilize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fattening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intrinsically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trammel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlearned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watchword",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "further",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "credentials",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mediocre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concomitant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shorthand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quartz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "householder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scholastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "countermand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racehorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fathomless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shabbily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbelieving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misconception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iridescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tawdry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tedium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "touchstone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electrify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gossamer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slobber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puissant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malediction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egoism",
+    "verdict": "hold",
+    "why": "예문은 윤리적 이기주의인데 상세 철학 정의는 모든 행동의 실제 동기가 자기 이익이라는 심리적 이기주의만 제시하므로 이론 구별을 확인한다."
+  },
+  {
+    "word": "woebegone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheapness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distressful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "munificence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overslept",
+    "verdict": "no_obvious_issue"
+  }
+]

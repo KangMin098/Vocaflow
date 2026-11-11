@@ -1,0 +1,787 @@
+[
+  {
+    "word": "gerotranscendence",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "grubber",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hegemonic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "henge",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "heteronormativity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hyperspectral",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "infarction",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "myocardial infarction",
+        "cerebral infarction"
+      ]
+    }
+  },
+  {
+    "word": "interferometry",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "intersectionality",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "intracellular",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 intra-와 inter-를 한 글자 차이라고 하지만 철자상 마지막 두 글자가 달라 해당 비교 안내를 확인해야 한다."
+  },
+  {
+    "word": "intrapartum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "khagan",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "kirpan",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "kriging",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 krige라는 동사는 영어에 없다고 단정하지만 크리깅을 수행한다는 전문 동사 용례가 있는지 사전·지구통계 원전 확인이 필요하다."
+  },
+  {
+    "word": "lb",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "maltese",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Maltese dog",
+        "speak Maltese"
+      ]
+    }
+  },
+  {
+    "word": "mavis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a singing mavis",
+        "the mavis sings"
+      ]
+    }
+  },
+  {
+    "word": "medicare",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "melancholiac",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a gloomy melancholiac",
+        "a chronic melancholiac"
+      ]
+    }
+  },
+  {
+    "word": "moonfish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a large moonfish",
+        "a silvery moonfish"
+      ]
+    }
+  },
+  {
+    "word": "mowings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "grass mowings",
+        "fresh mowings"
+      ]
+    }
+  },
+  {
+    "word": "multicellular",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "multivariable",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "mutualism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "nanocellulose",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "neuropsychological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "niqab",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "non-fiction",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "non-parametric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "non-voting",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "nonacademic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "nondiscriminators",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "nursie",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dear nursie",
+        "my nursie"
+      ]
+    }
+  },
+  {
+    "word": "oilseeds",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pheophytin",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "phosphoenolpyruvate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pinkwashing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "polygonal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "preagricultural",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "prefrontal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "quarterfinal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "racialization",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "radiative",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "re-examine",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "reconsider",
+        "review"
+      ]
+    }
+  },
+  {
+    "word": "reassignment",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "reallocation",
+        "redeployment"
+      ]
+    }
+  },
+  {
+    "word": "redan",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a defensive redan",
+        "a fortified redan"
+      ]
+    }
+  },
+  {
+    "word": "redistributive",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "referral",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "salivary",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 거의 gland 앞에서만 쓴다고 제한하지만 salivary enzymes·salivary flow 등 일반적인 의학 결합이 있어 과도한 사용 제한인지 확인해야 한다."
+  },
+  {
+    "word": "saphead",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a stupid saphead",
+        "a foolish saphead"
+      ]
+    }
+  },
+  {
+    "word": "seismicity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "smouch",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "smouch an apple",
+        "smouch some money"
+      ]
+    }
+  },
+  {
+    "word": "sporadically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "occur sporadically",
+        "work sporadically"
+      ]
+    }
+  },
+  {
+    "word": "stabilise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈsteɪbəlaɪz/"
+    }
+  },
+  {
+    "word": "stockish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a stockish man",
+        "stockish silence"
+      ]
+    }
+  },
+  {
+    "word": "subtopic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "superconscious",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "tanyard",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "terry",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "terry cloth",
+        "terry towel"
+      ]
+    }
+  },
+  {
+    "word": "titration",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "topographic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "topographic map",
+        "topographic survey"
+      ]
+    }
+  },
+  {
+    "word": "transmembrane",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "예문은 transmembrane protein이 cell wall을 관통한다고 설명하지만 세포막과 세포벽은 다른 구조여서 막관통 뜻을 보여 주는 예문인지 확인해야 한다."
+  },
+  {
+    "word": "triose",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "trona",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "trypanosomes",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "twinkly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "twinkly eyes",
+        "twinkly lights"
+      ]
+    }
+  },
+  {
+    "word": "universalism",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 -ism이므로 관사 없이 쓴다고 단정하지만 접미사만으로 관사 사용을 금지할 수 없고 a universalism처럼 특정 입장을 가리킬 수도 있어 확인해야 한다."
+  },
+  {
+    "word": "vaginal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "viscosity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "high viscosity",
+        "dynamic viscosity"
+      ]
+    }
+  },
+  {
+    "word": "wheal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a red wheal",
+        "an itchy wheal"
+      ]
+    }
+  },
+  {
+    "word": "zoomer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "were",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "he",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "he said",
+        "he himself"
+      ]
+    },
+    "why": "상세 뜻에 he를 '아주, 매우'라는 구어 부사로 적었으나 대명사 외 해당 부사 용법이 실제 영어 뜻인지 사전 확인이 필요하다."
+  },
+  {
+    "word": "blogging",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "alps",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the Swiss Alps",
+        "the French Alps"
+      ]
+    }
+  },
+  {
+    "word": "chaired",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻의 실제 유의어를 두 개 확보하지 못했으며 표기 변형·상하위어만으로 수를 채우지 않아 보류한다."
+    }
+  },
+  {
+    "word": "defected",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "juxtapose",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "redesign",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 명사일 때 앞음절에 강세를 준다고 하지만 redesign 명사도 통상 뒤 -sign에 주강세가 있어 품사별 강세 설명을 확인해야 한다."
+  },
+  {
+    "word": "laminate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "masturbate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "masturbate in private",
+        "masturbate regularly"
+      ]
+    }
+  },
+  {
+    "word": "mongol",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Mongol warrior",
+        "the Mongol Empire"
+      ]
+    }
+  },
+  {
+    "word": "populist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "commodore",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "eave",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "homology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "mystique",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "aura",
+        "allure"
+      ]
+    }
+  },
+  {
+    "word": "phenomenology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "playoff",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "duodenal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "dropout",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "barrio",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "catchment",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "draconian",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "harsh",
+        "severe"
+      ]
+    }
+  },
+  {
+    "word": "expropriate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "immunology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "polaroid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "serotonin",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "synapse",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "typology",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "classification",
+        "taxonomy"
+      ]
+    }
+  }
+]

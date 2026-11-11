@@ -1,0 +1,303 @@
+[
+  {
+    "word": "infliction",
+    "verdict": "fix",
+    "why": "뜻이 한 글자 '가'로 잘려 의미를 전달하지 못한다. 고통·피해 등을 가하는 행위라는 사전 정의로 복원한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/infliction"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "가",
+        "to": "고통·피해 등을 가하는 행위"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "가",
+        "to": "고통·피해 등을 가하는 행위"
+      }
+    ]
+  },
+  {
+    "word": "stepchild",
+    "verdict": "fix",
+    "why": "배우자의 이전 관계에서 태어난 자녀를 입양 자녀와 동일시한 상세 뜻을 바로잡는다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/stepchild"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "의붓자식, 양자녀",
+        "to": "의붓자식 — 배우자의 이전 관계에서 태어난 자녀"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "의붓자식, 양자녀",
+        "to": "의붓자식 — 배우자의 이전 관계에서 태어난 자녀"
+      }
+    ]
+  },
+  {
+    "word": "duodecimo",
+    "verdict": "fix",
+    "why": "전지 한 장당 12장(24쪽)인 판형을 12쪽으로 잘못 설명했다. 장과 쪽을 구분한다.",
+    "sources": [
+      "https://internetshakespeare.uvic.ca/Library/SLT/literature/publishing/paper.html",
+      "https://www.merriam-webster.com/dictionary/twelvemo"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "십이절판(전지 한 장을 12쪽으로 접어 만든 작은 책 판형)",
+        "to": "십이절판(전지 한 장을 12장, 곧 24쪽으로 나누어 만든 작은 책 판형)"
+      }
+    ]
+  },
+  {
+    "word": "echelon",
+    "verdict": "fix",
+    "why": "계단식으로 옆과 뒤로 어긋나게 배치하는 제대형을 기하학적 사다리꼴로 오역했다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/echelon"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "군대의 사다리꼴 대형",
+        "to": "군대의 제대형 — 각 부대·기체가 옆으로 비껴 조금씩 뒤에 놓이는 계단식 대형"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "군대의 사다리꼴 대형",
+        "to": "군대의 제대형 — 각 부대·기체가 옆으로 비껴 조금씩 뒤에 놓이는 계단식 대형"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "군대의 사다리꼴 대형",
+        "to": "군대의 제대형 — 각 부대·기체가 옆으로 비껴 조금씩 뒤에 놓이는 계단식 대형"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "비행기들은 앞 기체보다 조금씩 뒤처진 사다리꼴 대형으로 날았다.",
+        "to": "비행기들은 앞 기체보다 옆으로 비껴 조금씩 뒤에 놓이는 제대형으로 날았다."
+      }
+    ]
+  },
+  {
+    "word": "adenosine",
+    "verdict": "fix",
+    "why": "리보스를 포함하는 아데노신 자체를 DNA·RNA·ATP 모두의 기본 단위로 단정했다. DNA의 당은 디옥시리보스이며 뉴클레오시드와 뉴클레오타이드를 구분해야 하므로 확실한 분자 구성 정의만 남긴다.",
+    "sources": [
+      "https://meshb.nlm.nih.gov/record/ui?ui=D000241",
+      "https://www.genome.gov/genetics-glossary/Nucleotide"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "아데닌과 리보스가 결합한 뉴클레오시드—DNA·RNA·ATP의 기본 단위",
+        "to": "아데닌과 리보스가 결합한 뉴클레오시드"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "아데닌과 리보스가 결합한 뉴클레오시드—DNA·RNA·ATP의 기본 단위",
+        "to": "아데닌과 리보스가 결합한 뉴클레오시드"
+      }
+    ]
+  },
+  {
+    "word": "buccal",
+    "verdict": "fix",
+    "why": "볼 안쪽을 가리키는 buccal을 혀 밑의 sublingual 부위와 혼동한 예문과 번역을 바로잡는다.",
+    "sources": [
+      "https://medlineplus.gov/druginfo/meds/a605002.html"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The medication is absorbed through the buccal mucosa under the tongue.",
+        "to": "The medication is absorbed through the buccal mucosa inside the cheek."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The medication is absorbed through the buccal mucosa under the tongue.",
+        "to": "The medication is absorbed through the buccal mucosa inside the cheek."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "그 약은 혀 밑의 구강 점막을 통해 흡수된다.",
+        "to": "그 약은 볼 안쪽의 협점막을 통해 흡수된다."
+      }
+    ]
+  },
+  {
+    "word": "dalmatics",
+    "verdict": "fix",
+    "why": "dalmatic은 장백의 자체가 아니라 부제가 장백의와 영대 위에 입는 별도의 전례복이다.",
+    "sources": [
+      "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "장백의들 (dalmatic 복수)",
+        "to": "달마티카들 (부제가 장백의 위에 입는 전례복, dalmatic의 복수형)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "장백의들 (dalmatic 복수)",
+        "to": "달마티카들 (부제가 장백의 위에 입는 전례복, dalmatic의 복수형)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "교회의 작은 곁방에는 장백의 두 벌이 곧 입을 수 있게 걸려 있었다.",
+        "to": "교회의 작은 곁방에는 달마티카 두 벌이 곧 입을 수 있게 걸려 있었다."
+      }
+    ]
+  },
+  {
+    "word": "nopal",
+    "verdict": "fix",
+    "why": "식용인 납작한 줄기를 잎으로 설명하고 선인장 전체가 가시 없다고 단정한 오류를 고친다.",
+    "sources": [
+      "https://www.nps.gov/colm/learn/nature/prickly-pear.htm",
+      "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2281"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "노팔 선인장(가시 없는 둥근 잎의 식용 선인장)",
+        "to": "노팔 — 부채선인장류의 식용 선인장과 그 납작한 줄기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "노팔; 부채선인장 속(Opuntia)의 식용 선인장 및 그 잎",
+        "to": "노팔 — 부채선인장 속(Opuntia)의 식용 선인장 및 그 납작한 줄기"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "노팔; 부채선인장 속(Opuntia)의 식용 선인장 및 그 잎",
+        "to": "노팔 — 부채선인장 속(Opuntia)의 식용 선인장 및 그 납작한 줄기"
+      }
+    ]
+  },
+  {
+    "word": "neutralise",
+    "verdict": "fix",
+    "why": "산에 약한 염기를 더하면 곧바로 맨손으로 만져도 안전하다고 단정한 예문을 중화 반응 자체만 서술하도록 바꾼다.",
+    "sources": [
+      "https://coop.ehs.cornell.edu/book/export/html/1305",
+      "https://edu.rsc.org/cpd/acids-and-bases/2000001.article"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Adding a mild base will neutralise the acid and make the solution safe to touch.",
+        "to": "A base can react with an acid to neutralise it."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Adding a mild base will neutralise the acid and make the solution safe to touch.",
+        "to": "A base can react with an acid to neutralise it."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "약한 염기를 넣으면 산이 중화되어 용액을 만져도 안전해진다.",
+        "to": "염기는 산과 반응하여 산을 중화할 수 있다."
+      }
+    ]
+  },
+  {
+    "word": "motet",
+    "verdict": "fix",
+    "why": "모테트를 중세·르네상스의 무반주 작품으로만 제한한 정의를 수정한다. 모차르트의 관현악 반주가 있는 독창 모테트도 존재한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/motet",
+      "https://kv.mozarteum.at/en/work/exsultate-jubilate-motet-in-f-for-soprano-and-orchestra-first-version-2625",
+      "https://www.laphil.com/works/exsultate-jubilate"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "모테트 — 중세·르네상스 시기 무반주 다성 합창곡",
+        "to": "모테트 — 주로 종교적 가사에 기초한 성악곡으로, 무반주 다성 합창곡이 대표적이다"
+      }
+    ]
+  }
+]

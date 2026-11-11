@@ -1,0 +1,247 @@
+[
+  {
+    "word": "immune",
+    "meaning_ko": "면역의, 면역력이 있는",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "I am immune to chicken pox.",
+        "meaning": "면역의, 면역력이 있는",
+        "v_level": 4,
+        "example_ko": "나는 수두에 면역이 있다."
+      },
+      {
+        "pos": "adjective",
+        "example": "As a diplomat, you are immune from prosecution.",
+        "meaning": "(~에) 영향받지 않는, 끄떡없는",
+        "v_level": 5,
+        "example_ko": "외교관이므로 당신은 기소의 영향을 받지 않는다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "B2",
+    "frequency_rank": 4125,
+    "example_en": "Vaccinated children are immune to most common childhood diseases.",
+    "synonyms": [
+      "resistant"
+    ],
+    "antonyms": [
+      "susceptible",
+      "vulnerable"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.749252+00",
+    "updated_at": "2026-10-24 15:15:08.864734+00",
+    "ngsl_sfi": "50.62",
+    "list_tags": [
+      "ngsl_1.2",
+      "nawl_1.2",
+      "ngsl_gr_1.0",
+      "bsl_1.20",
+      "fel_1.2",
+      "moel_1.0",
+      "csat-prep-core-2k",
+      "kcurr2022_0"
+    ],
+    "ipa": "/ˌɪmjˈun/",
+    "collocations": [
+      "immune system",
+      "immune response",
+      "immune to criticism"
+    ],
+    "register": null,
+    "korean_learner_note": "질병 면역은 immune to, 법적 책임을 면하는 것은 immune from 으로 전치사가 갈린다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 50.62,
+        "rank": 4125
+      },
+      "freq_external_a": {
+        "lemma_band": "3k",
+        "total_freq": 2011,
+        "inflection_count": 14
+      }
+    },
+    "frequency_band": "top3k",
+    "lemma_band": "3k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "immune",
+          "freq": 1011
+        },
+        {
+          "form": "immunisation",
+          "freq": 111
+        },
+        {
+          "form": "immunisations",
+          "freq": 11
+        },
+        {
+          "form": "immunise",
+          "freq": 23
+        },
+        {
+          "form": "immunised",
+          "freq": 51
+        },
+        {
+          "form": "immunising",
+          "freq": 14
+        },
+        {
+          "form": "immunities",
+          "freq": 66
+        },
+        {
+          "form": "immunity",
+          "freq": 635
+        },
+        {
+          "form": "immunization",
+          "freq": 42
+        },
+        {
+          "form": "immunizations",
+          "freq": 3
+        },
+        {
+          "form": "immunize",
+          "freq": 5
+        },
+        {
+          "form": "immunized",
+          "freq": 11
+        },
+        {
+          "form": "immunizing",
+          "freq": 3
+        },
+        {
+          "form": "immuno",
+          "freq": 25
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 4,
+        "examples": [
+          "I am immune to chicken pox."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "면역의, 면역력이 있는",
+        "sense_idx": 0,
+        "examples_ko": [
+          "나는 수두에 면역이 있다."
+        ]
+      },
+      {
+        "pos": "adjective",
+        "v_level": 5,
+        "examples": [
+          "As a diplomat, you are immune from prosecution."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(~에) 영향받지 않는, 끄떡없는",
+        "sense_idx": 1,
+        "examples_ko": [
+          "외교관인 당신은 기소를 면제받는다."
+        ]
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 7,
+      "conversational": 6,
+      "academic_english": 4,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": 4,
+      "academic": 2,
+      "business": 3,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": 4,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 6,
+    "track_levels": {
+      "csat_korean": 6,
+      "academic_english": 6,
+      "general_proficiency": 6
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 2,
+      "science_tech": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B2 over-tagged 의학/학술.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 00:59:19.481713+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-un",
+    "derived_forms": [
+      "immunisation",
+      "immunity",
+      "immunology"
+    ],
+    "related_terms": [
+      "person",
+      "individual",
+      "someone",
+      "somebody",
+      "mortal",
+      "soul",
+      "carrier",
+      "immune carrier"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "예방 접종을 받은 아이들은 흔한 소아 질병 대부분에 면역이 있다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

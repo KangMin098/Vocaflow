@@ -1,0 +1,407 @@
+[
+  {
+    "word": "harbourage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hitter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incommensurable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "individualist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingloriously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inharmonious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intelligibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interdependence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intoxicant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "localized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonconformist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "placable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "popery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purchasable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resiliency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schismatics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shopkeeping",
+    "verdict": "hold",
+    "why": "현재 입력의 대표 영어 예문이 null이므로 실제 예문 결손 여부를 확인한다."
+  },
+  {
+    "word": "snowbank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sprinklings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "straggly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sublunary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teetotum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thievery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transformative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unavowed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underpinning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uniqueness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vinedresser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wasteland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weatherbeaten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wheatfield",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rationale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disgruntled",
+    "verdict": "hold",
+    "why": "노트는 gruntled가 농담으로 만들어졌으므로 실제로 없다고 단정하는데 사전에 등재된 익살 용법과 충돌하는지 확인한다."
+  },
+  {
+    "word": "expatriate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vertebrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "directorate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lithograph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rebut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skimp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debenture",
+    "verdict": "hold",
+    "why": "상세 뜻과 노트가 무담보 채권만으로 한정되어 영국에서 담보부 회사채도 포함하는지 금융 원전 확인이 필요하다."
+  },
+  {
+    "word": "polarization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contraption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stigmatise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delimit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protectorate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spindly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sulphate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vegetative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pectoral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rebirth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bombastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "germane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mange",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outflank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watermark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zany",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kerb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toughen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arpeggio",
+    "verdict": "hold",
+    "why": "대표·상세 정의가 낮은 음부터의 상행 연주로만 한정되어 하행 아르페지오를 배제하는지 확인한다."
+  },
+  {
+    "word": "defamation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "viola",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "molt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunburn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oboe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cerulean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hieroglyph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poundage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "putrefy",
+    "verdict": "hold",
+    "why": "노트는 자동사라 목적어를 두지 않는다고 하지만 상세 뜻에는 썩게 하다의 타동사 뜻이 있어 모순을 확인한다."
+  },
+  {
+    "word": "cortege",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dragnet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haversack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salubrious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "screed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shakedown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unflattering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asinine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gobbet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harridan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illegitimacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ebullient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "machinist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quietism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fuzz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excursus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skirl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tootle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lachrymose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "popinjay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "culvert",
+    "verdict": "no_obvious_issue"
+  }
+]

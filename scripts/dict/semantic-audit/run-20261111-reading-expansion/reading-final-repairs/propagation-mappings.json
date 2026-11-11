@@ -1,0 +1,326 @@
+[
+  {
+    "word": "fruity",
+    "column": "part_of_speech",
+    "from_value": "noun",
+    "to_value": "adjective"
+  },
+  {
+    "word": "dispersal",
+    "column": "part_of_speech",
+    "from_value": "adjective",
+    "to_value": "noun"
+  },
+  {
+    "word": "redistribution",
+    "column": "meaning_ko",
+    "from_value": "분배",
+    "to_value": "재분배"
+  },
+  {
+    "word": "renegotiation",
+    "column": "meaning_ko",
+    "from_value": "협상",
+    "to_value": "재협상"
+  },
+  {
+    "word": "handphone",
+    "column": "meaning_ko",
+    "from_value": "휴대 전화 (Piper SF)",
+    "to_value": "휴대 전화"
+  },
+  {
+    "word": "over-educated",
+    "column": "meaning_ko",
+    "from_value": "지나치게 교육받은, 박식한 척하는",
+    "to_value": "지나치게 교육받은"
+  },
+  {
+    "word": "dispossession",
+    "column": "meaning_ko",
+    "from_value": "재산 박탈, 강제 추출",
+    "to_value": "재산 박탈, 강제 퇴거"
+  },
+  {
+    "word": "jumper",
+    "column": "meaning_ko",
+    "from_value": "점퍼, 스웨터 (영국); 점프슈트 (미국)",
+    "to_value": "점퍼, 스웨터 (영국); 점퍼 드레스, 소매 없는 원피스 (미국)"
+  },
+  {
+    "word": "doge",
+    "column": "meaning_ko",
+    "from_value": "도제(베네치아·제노바 공국의 최고 통치자); (인터넷) 시바견 밈",
+    "to_value": "도제(베네치아·제노바 공화국의 최고 통치자); (인터넷) 시바견 밈"
+  },
+  {
+    "word": "gambier",
+    "column": "meaning_ko",
+    "from_value": "감비르; 우산이끼과 식물에서 추출한 무두질·염색용 타닌",
+    "to_value": "감비르; 꼭두서니과 식물 Uncaria gambir에서 추출한 무두질·염색용 타닌"
+  },
+  {
+    "word": "arsenic",
+    "column": "meaning_ko",
+    "from_value": "(화학) 비소 — 원자번호 33의 독성 있는 회색 비금속 원소 (기호 As)",
+    "to_value": "(화학) 비소 — 원자번호 33의 독성 있는 회색 준금속 원소 (기호 As)"
+  },
+  {
+    "word": "brasier",
+    "column": "meaning_ko",
+    "from_value": "브래지어 — 'brazier'의 옛 철자, 숯불 화로",
+    "to_value": "화로, 숯불 화로 — 'brazier'의 변형 철자"
+  },
+  {
+    "word": "capsid",
+    "column": "meaning_ko",
+    "from_value": "캡시드, 바이러스 외피",
+    "to_value": "캡시드 — 바이러스의 유전 물질을 둘러싼 단백질 껍질"
+  },
+  {
+    "word": "corvus",
+    "column": "meaning_ko",
+    "from_value": "까마귓과 (조류 속명); (고대 로마) 갈고리 사다리",
+    "to_value": "까마귀속 (조류 속명); (고대 로마) 갈고리 사다리"
+  },
+  {
+    "word": "falchion",
+    "column": "meaning_ko",
+    "from_value": "펄션, 중세 외날 단검",
+    "to_value": "펄션, 중세 외날 검"
+  },
+  {
+    "word": "flashpoint",
+    "column": "meaning_ko",
+    "from_value": "발화점; 일촉즉발의 지점",
+    "to_value": "인화점; 일촉즉발의 지점"
+  },
+  {
+    "word": "flashpoint",
+    "column": "meaning_ko",
+    "from_value": "(물리) 발화점, 인화점",
+    "to_value": "(물리) 인화점"
+  },
+  {
+    "word": "fumitory",
+    "column": "meaning_ko",
+    "from_value": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+    "to_value": "Fumaria속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)"
+  },
+  {
+    "word": "transmembrane",
+    "column": "example_en",
+    "from_value": "The transmembrane protein spans the cell wall from side to side.",
+    "to_value": "The transmembrane protein spans the cell membrane from side to side."
+  },
+  {
+    "word": "grudgingly",
+    "column": "meaning_ko",
+    "from_value": "원하게",
+    "to_value": "마지못해"
+  },
+  {
+    "word": "eminently",
+    "column": "meaning_ko",
+    "from_value": "저명하게",
+    "to_value": "대단히, 매우"
+  },
+  {
+    "word": "precedence",
+    "column": "meaning_ko",
+    "from_value": "우선권, 선례",
+    "to_value": "우선권, 우선순위"
+  },
+  {
+    "word": "invocation",
+    "column": "meaning_ko",
+    "from_value": "발동",
+    "to_value": "기원, 기도; (권리 등의) 발동"
+  },
+  {
+    "word": "shipment",
+    "column": "meaning_ko",
+    "from_value": "선적",
+    "to_value": "선적, 발송; 선적·발송된 화물"
+  },
+  {
+    "word": "civilisation",
+    "column": "meaning_ko",
+    "from_value": "문명화",
+    "to_value": "문명, 문명화"
+  },
+  {
+    "word": "initiation",
+    "column": "meaning_ko",
+    "from_value": "개시",
+    "to_value": "개시; 입회, 입회식"
+  },
+  {
+    "word": "partaken",
+    "column": "meaning_ko",
+    "from_value": "참여한 (partake 과거분사)",
+    "to_value": "참여한; (음식·음료를) 먹거나 마신 (partake의 과거분사)"
+  },
+  {
+    "word": "starkly",
+    "column": "meaning_ko",
+    "from_value": "황량하게",
+    "to_value": "극명하게, 뚜렷하게; 황량하게"
+  },
+  {
+    "word": "quinsy",
+    "column": "meaning_ko",
+    "from_value": "편도 주위 농양, 후두 농양",
+    "to_value": "편도 주위 농양"
+  },
+  {
+    "word": "ged",
+    "column": "meaning_ko",
+    "from_value": "민물대구 (스코틀랜드 지역어); GED 검정고시",
+    "to_value": "파이크류 물고기 (스코틀랜드 지역어); GED 검정고시"
+  },
+  {
+    "word": "ged",
+    "column": "meaning_ko",
+    "from_value": "민물대구 (영국 스코틀랜드 지역어)",
+    "to_value": "파이크류 물고기 (스코틀랜드 지역어)"
+  },
+  {
+    "word": "mizzen",
+    "column": "meaning_ko",
+    "from_value": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+    "to_value": "(항해) 미즌마스트 — 돛대 셋 이상인 배의 선수에서 셋째 돛대; 케치·욜의 뒤쪽 작은 돛대"
+  },
+  {
+    "word": "cumin",
+    "column": "meaning_ko",
+    "from_value": "쿠민, 회향풀 향신료",
+    "to_value": "쿠민, 쿠민 씨 향신료"
+  },
+  {
+    "word": "heretic",
+    "column": "meaning_ko",
+    "from_value": "이단자, 이교자",
+    "to_value": "이단자; 통념에 반하는 사람"
+  },
+  {
+    "word": "roman",
+    "column": "example_en",
+    "from_value": "Many roman ruins are still visible in the south of France.",
+    "to_value": "Many Roman ruins are still visible in the south of France."
+  },
+  {
+    "word": "roman",
+    "column": "example_en",
+    "from_value": "The town still has a roman bridge across the river.",
+    "to_value": "The town still has a Roman bridge across the river."
+  },
+  {
+    "word": "roman",
+    "column": "example_en",
+    "from_value": "A wealthy roman could own hundreds of slaves.",
+    "to_value": "A wealthy Roman could own hundreds of slaves."
+  },
+  {
+    "word": "shortage",
+    "column": "example_en",
+    "from_value": "new blood vessels bud out from the already dilated vascular bed to make up the nutritional deficit",
+    "to_value": "The town faced a shortage of clean water after the storm."
+  },
+  {
+    "word": "vulnerability",
+    "column": "example_en",
+    "from_value": "The vulnerability of children must be protected.",
+    "to_value": "Children need protection because of their vulnerability."
+  },
+  {
+    "word": "infliction",
+    "column": "meaning_ko",
+    "from_value": "가",
+    "to_value": "고통·피해 등을 가하는 행위"
+  },
+  {
+    "word": "stepchild",
+    "column": "meaning_ko",
+    "from_value": "의붓자식, 양자녀",
+    "to_value": "의붓자식 — 배우자의 이전 관계에서 태어난 자녀"
+  },
+  {
+    "word": "duodecimo",
+    "column": "meaning_ko",
+    "from_value": "십이절판(전지 한 장을 12쪽으로 접어 만든 작은 책 판형)",
+    "to_value": "십이절판(전지 한 장을 12장, 곧 24쪽으로 나누어 만든 작은 책 판형)"
+  },
+  {
+    "word": "echelon",
+    "column": "meaning_ko",
+    "from_value": "군대의 사다리꼴 대형",
+    "to_value": "군대의 제대형 — 각 부대·기체가 옆으로 비껴 조금씩 뒤에 놓이는 계단식 대형"
+  },
+  {
+    "word": "adenosine",
+    "column": "meaning_ko",
+    "from_value": "아데닌과 리보스가 결합한 뉴클레오시드—DNA·RNA·ATP의 기본 단위",
+    "to_value": "아데닌과 리보스가 결합한 뉴클레오시드"
+  },
+  {
+    "word": "buccal",
+    "column": "example_en",
+    "from_value": "The medication is absorbed through the buccal mucosa under the tongue.",
+    "to_value": "The medication is absorbed through the buccal mucosa inside the cheek."
+  },
+  {
+    "word": "dalmatics",
+    "column": "meaning_ko",
+    "from_value": "장백의들 (dalmatic 복수)",
+    "to_value": "달마티카들 (부제가 장백의 위에 입는 전례복, dalmatic의 복수형)"
+  },
+  {
+    "word": "nopal",
+    "column": "meaning_ko",
+    "from_value": "노팔 선인장(가시 없는 둥근 잎의 식용 선인장)",
+    "to_value": "노팔 — 부채선인장류의 식용 선인장과 그 납작한 줄기"
+  },
+  {
+    "word": "nopal",
+    "column": "meaning_ko",
+    "from_value": "노팔; 부채선인장 속(Opuntia)의 식용 선인장 및 그 잎",
+    "to_value": "노팔 — 부채선인장 속(Opuntia)의 식용 선인장 및 그 납작한 줄기"
+  },
+  {
+    "word": "neutralise",
+    "column": "example_en",
+    "from_value": "Adding a mild base will neutralise the acid and make the solution safe to touch.",
+    "to_value": "A base can react with an acid to neutralise it."
+  },
+  {
+    "word": "motet",
+    "column": "meaning_ko",
+    "from_value": "모테트 — 중세·르네상스 시기 무반주 다성 합창곡",
+    "to_value": "모테트 — 주로 종교적 가사에 기초한 성악곡으로, 무반주 다성 합창곡이 대표적이다"
+  },
+  {
+    "word": "bacteriorhodopsin",
+    "column": "meaning_ko",
+    "from_value": "박테리오로돕신(빛을 받아 양성자를 퍼내는 세균 막단백질)",
+    "to_value": "박테리오로돕신(빛을 받아 양성자를 퍼내는 고세균의 막단백질)"
+  },
+  {
+    "word": "brownfield",
+    "column": "meaning_ko",
+    "from_value": "갈색 부지의",
+    "to_value": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+  },
+  {
+    "word": "brownfield",
+    "column": "meaning_ko",
+    "from_value": "갈색 부지의, 옛 산업 부지의",
+    "to_value": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+  },
+  {
+    "word": "bioplastic",
+    "column": "meaning_ko",
+    "from_value": "바이오플라스틱 (식물 등 생물 자원으로 만든 플라스틱)",
+    "to_value": "바이오플라스틱 (바이오 기반이거나 생분해성인 플라스틱, 또는 두 성질을 모두 갖춘 플라스틱)"
+  }
+]

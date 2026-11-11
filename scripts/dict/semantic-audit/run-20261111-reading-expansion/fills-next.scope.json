@@ -1,0 +1,14 @@
+{
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "completed_chunks": 52,
+  "judged_words": 5200,
+  "withheld_words": 326,
+  "rows": 2445,
+  "fields": {
+    "collocations": 2130,
+    "synonyms": 221,
+    "ipa": 94
+  },
+  "apply_sha256": "d8d27e18bb68f99270a0d3ebe3dbf1c36173568e8f650d7b8879a63965d8a9c9",
+  "rollback_sha256": "1c9b0d56dd64398c39a1c8196a688e1ff466d6dc8ca17a99a74ad7ace1fcf3e9"
+}

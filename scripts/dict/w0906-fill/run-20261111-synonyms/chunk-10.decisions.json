@@ -1,0 +1,392 @@
+[
+  {
+    "word": "rottweiler",
+    "decision": "skip",
+    "sense": "로트와일러 견종",
+    "why": "dog와 guard dog는 더 넓은 범주이며 사납다는 비유만으로 다른 견종을 동의어로 넣지 않는다."
+  },
+  {
+    "word": "technocrat",
+    "decision": "skip",
+    "sense": "기술관료",
+    "why": "expert와 bureaucrat는 각각 더 넓은 범주라 전문 관료라는 뜻의 정확한 두 동의어가 아니다."
+  },
+  {
+    "word": "terracotta",
+    "decision": "skip",
+    "sense": "붉은 점토 도기",
+    "why": "earthenware는 유약·다른 색도 포함하고 clay는 재료라 같은 도기명 둘로 채우지 않는다."
+  },
+  {
+    "word": "ventricular",
+    "decision": "skip",
+    "sense": "심실·뇌실의",
+    "why": "cardiac과 cerebral은 해당 기관 전체를 가리키므로 이 전문 형용사와 동일하지 않다."
+  },
+  {
+    "word": "xenophobia",
+    "decision": "skip",
+    "sense": "외국인 혐오",
+    "why": "racism과 nationalism은 다른 개념이고 fear와 hatred를 한 뜻으로 섞어 두 개로 채우지 않는다."
+  },
+  {
+    "word": "antioxidant",
+    "decision": "skip",
+    "sense": "항산화 물질",
+    "why": "vitamin과 preservative는 성분 유형·용도에서 다르므로 항산화제의 동의어가 아니다."
+  },
+  {
+    "word": "byte",
+    "decision": "skip",
+    "sense": "컴퓨터 정보 단위 바이트",
+    "why": "bit와 word는 다른 단위이고 octet 외의 두 번째 정확한 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "kayak",
+    "decision": "skip",
+    "sense": "카약",
+    "why": "canoe와 boat는 더 넓거나 다른 배 유형이므로 같은 기구 명칭으로 쓰지 않는다."
+  },
+  {
+    "word": "etiquette",
+    "decision": "fill",
+    "sense": "예법",
+    "why": "상황에 맞는 예의 바른 행동 방식이라는 같은 명사 뜻이다."
+  },
+  {
+    "word": "kiln",
+    "decision": "skip",
+    "sense": "도자기 등을 굽는 가마",
+    "why": "oven과 furnace는 넓은 장치명이라 특정 고온 소성 가마의 동의어 둘로 채우지 않는다."
+  },
+  {
+    "word": "clarinet",
+    "decision": "skip",
+    "sense": "클라리넷",
+    "why": "woodwind는 상위 악기군이며 다른 관악기는 같은 악기가 아니다."
+  },
+  {
+    "word": "crag",
+    "decision": "skip",
+    "sense": "험준한 바위",
+    "why": "rock은 상위 범주이고 cliff는 바위 하나와 범위가 달라 두 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "sonnet",
+    "decision": "skip",
+    "sense": "14행시 형식 소네트",
+    "why": "poem은 상위어이고 다른 시 형식은 동일한 형식이 아니다."
+  },
+  {
+    "word": "urn",
+    "decision": "skip",
+    "sense": "장식용 큰 항아리",
+    "why": "vase와 jar는 더 넓은 용기이며 유골함이라는 보조 뜻만으로 채우지 않는다."
+  },
+  {
+    "word": "vagina",
+    "decision": "skip",
+    "sense": "질",
+    "why": "vulva는 다른 신체 구조이고 birth canal은 맥락상 범위가 달라 생략한다."
+  },
+  {
+    "word": "tsunami",
+    "decision": "skip",
+    "sense": "쓰나미",
+    "why": "tidal wave는 조수와의 혼동을 만들며 sea wave는 상위 범주라 채우지 않는다."
+  },
+  {
+    "word": "pious",
+    "decision": "fill",
+    "sense": "독실한",
+    "why": "종교적 의무를 충실히 지키는 사람의 성향이라는 같은 형용사 뜻이다."
+  },
+  {
+    "word": "cutback",
+    "decision": "fill",
+    "sense": "삭감",
+    "why": "생산량·지출 등을 줄인다는 명사 뜻에 두 표현이 겹친다."
+  },
+  {
+    "word": "hyperactivity",
+    "decision": "fill",
+    "sense": "과잉활동",
+    "why": "정상 범위를 넘는 활동이라는 명사 뜻을 유지하며 특정 진단명으로 바꾸지 않는다."
+  },
+  {
+    "word": "smoky",
+    "decision": "fill",
+    "sense": "연기가 자욱한",
+    "why": "공기 중에 연기가 가득한 상태에 두 복합 형용사를 맞춘다. 훈제 향이라는 보조 뜻은 섞지 않는다."
+  },
+  {
+    "word": "historiography",
+    "decision": "skip",
+    "sense": "역사기술학·사학사",
+    "why": "history는 더 넓은 분야이고 historical writing은 연구 방법론 전체와 같지 않다."
+  },
+  {
+    "word": "crutch",
+    "decision": "skip",
+    "sense": "목발",
+    "why": "support는 상위어이고 walking stick은 다른 보행 보조 도구라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "toothpaste",
+    "decision": "skip",
+    "sense": "치약",
+    "why": "dentifrice는 가루 등도 포함할 수 있고 두 번째 같은 제형의 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "lemonade",
+    "decision": "skip",
+    "sense": "레모네이드",
+    "why": "soft drink는 상위 음료군이고 lemon juice는 원료로서 다른 음료다."
+  },
+  {
+    "word": "melodrama",
+    "decision": "skip",
+    "sense": "멜로드라마·신파",
+    "why": "drama는 상위 장르이고 theatrics는 행동 비유라 대표 장르 뜻의 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "negligent",
+    "decision": "fill",
+    "sense": "태만하고 부주의한",
+    "why": "주의 의무를 충분히 다하지 않았다는 같은 형용사 뜻이다."
+  },
+  {
+    "word": "daisy",
+    "decision": "skip",
+    "sense": "데이지",
+    "why": "flower는 상위어이고 특정 데이지 종의 이름을 전체 식물명과 동일시하지 않는다."
+  },
+  {
+    "word": "etymology",
+    "decision": "fill",
+    "sense": "단어의 어원·변천",
+    "why": "학문 전체가 아니라 주어진 단어의 유래와 역사라는 대표 뜻에 맞춘 두 명사구다."
+  },
+  {
+    "word": "preamble",
+    "decision": "fill",
+    "sense": "서문·머리말",
+    "why": "본문 앞에서 취지·배경을 소개하는 부분이라는 같은 명사 뜻이다."
+  },
+  {
+    "word": "slalom",
+    "decision": "skip",
+    "sense": "회전 경기",
+    "why": "skiing은 상위 종목이고 다른 스키 종목은 해당 경기의 동의어가 아니다."
+  },
+  {
+    "word": "wildfire",
+    "decision": "skip",
+    "sense": "산불",
+    "why": "forest fire는 가능하지만 bushfire는 식생·지역 용법 차이가 있어 두 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "stile",
+    "decision": "skip",
+    "sense": "울타리를 넘는 디딤 계단",
+    "why": "stairs와 gate는 구조·기능이 달라 같은 출입 장치명 둘로 쓰지 않는다."
+  },
+  {
+    "word": "perinatal",
+    "decision": "skip",
+    "sense": "출산 전후 주산기의",
+    "why": "prenatal과 postnatal은 각각 기간의 한쪽만 뜻하므로 합쳐진 시기의 동의어가 아니다."
+  },
+  {
+    "word": "abduction",
+    "decision": "fill",
+    "sense": "유괴·납치",
+    "why": "Cambridge가 명사 kidnap의 동의어로 abduction을 명시한다. kidnapping도 같은 납치 사건의 명사다."
+  },
+  {
+    "word": "steamboat",
+    "decision": "skip",
+    "sense": "소형 증기선",
+    "why": "steamer는 가능하지만 ship과 paddleboat는 크기·추진 방식이 달라 두 개를 채우지 않는다."
+  },
+  {
+    "word": "khaki",
+    "decision": "skip",
+    "sense": "카키색",
+    "why": "brown과 tan은 색 범위가 달라 같은 색명의 정확한 동의어 둘이 아니다."
+  },
+  {
+    "word": "buyout",
+    "decision": "fill",
+    "sense": "기업 매수",
+    "why": "회사를 사들여 지배권을 얻는 기업 거래의 명사 뜻에 맞춘다."
+  },
+  {
+    "word": "trilogy",
+    "decision": "skip",
+    "sense": "3부작",
+    "why": "series는 상위어이고 three-part work 외에 독립적인 두 번째 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "karate",
+    "decision": "skip",
+    "sense": "가라테",
+    "why": "martial art는 상위 종목군이며 judo는 다른 무술이다."
+  },
+  {
+    "word": "tortilla",
+    "decision": "skip",
+    "sense": "토르티야",
+    "why": "flatbread는 상위 음식군이고 wrap은 요리·사용 방식으로 같은 식품명은 아니다."
+  },
+  {
+    "word": "raisin",
+    "decision": "skip",
+    "sense": "건포도",
+    "why": "dried grape 외에 두 번째 확실한 동의어가 없으며 sultana와 currant는 특정 종류다."
+  },
+  {
+    "word": "aphid",
+    "decision": "skip",
+    "sense": "진딧물",
+    "why": "insect와 pest는 상위 범주라 특정 벌레 명칭의 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "undeniably",
+    "decision": "fill",
+    "sense": "부인할 수 없게",
+    "why": "부정하기 어려울 정도로 명백하다는 같은 부사 뜻이다."
+  },
+  {
+    "word": "equator",
+    "decision": "skip",
+    "sense": "적도",
+    "why": "tropic과 latitude는 다른 지리 개념이며 정확한 두 명칭이 없다."
+  },
+  {
+    "word": "hind",
+    "decision": "fill",
+    "sense": "뒤쪽의",
+    "why": "동물의 뒷다리처럼 뒤쪽 위치를 꾸미는 같은 형용사 뜻이다."
+  },
+  {
+    "word": "airliner",
+    "decision": "skip",
+    "sense": "여객기",
+    "why": "aircraft와 airplane은 상위 범주라 여객 운송이라는 뜻을 보존할 두 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "thermometer",
+    "decision": "skip",
+    "sense": "온도계",
+    "why": "thermostat는 조절 장치이고 temperature gauge 외에 정확한 두 번째 동의어가 없다."
+  },
+  {
+    "word": "biodiversity",
+    "decision": "skip",
+    "sense": "생물 다양성",
+    "why": "species diversity는 다양성의 한 측면이라 전체 개념의 동의어로 삼지 않는다."
+  },
+  {
+    "word": "probabilistic",
+    "decision": "skip",
+    "sense": "확률론적인",
+    "why": "statistical은 더 넓고 stochastic은 무작위 과정이라는 차이가 있어 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "ewe",
+    "decision": "skip",
+    "sense": "암양",
+    "why": "sheep은 성별을 한정하지 않는 상위어이고 lamb는 나이 범주가 달라 생략한다."
+  },
+  {
+    "word": "mussel",
+    "decision": "skip",
+    "sense": "홍합",
+    "why": "shellfish는 상위 분류이고 clam은 다른 조개 명칭이다."
+  },
+  {
+    "word": "thoroughfare",
+    "decision": "fill",
+    "sense": "주요 통행로·큰길",
+    "why": "사람과 차량이 오가는 주요 도로라는 명사 뜻에서 두 표현이 겹친다."
+  },
+  {
+    "word": "volt",
+    "decision": "skip",
+    "sense": "전압 단위 볼트",
+    "why": "전류·전력 단위인 ampere와 watt는 다른 물리량이므로 동의어가 아니다."
+  },
+  {
+    "word": "bookcase",
+    "decision": "skip",
+    "sense": "책장",
+    "why": "bookshelf와는 일부 겹치지만 cabinet은 더 넓어 두 정확한 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "sonata",
+    "decision": "skip",
+    "sense": "소나타",
+    "why": "composition은 상위어이고 concerto나 symphony는 다른 음악 형식이다."
+  },
+  {
+    "word": "badminton",
+    "decision": "skip",
+    "sense": "배드민턴",
+    "why": "racquet sport는 상위 종목군이며 shuttlecock은 경기 도구라 같지 않다."
+  },
+  {
+    "word": "billiards",
+    "decision": "skip",
+    "sense": "당구",
+    "why": "pool과 snooker는 특정 종목으로 규칙이 달라 상위 경기명과 동의어로 묶지 않는다."
+  },
+  {
+    "word": "triumphantly",
+    "decision": "fill",
+    "sense": "의기양양하게",
+    "why": "승리를 거둔 듯 자랑스럽게 기뻐하는 태도라는 같은 부사 뜻이다."
+  },
+  {
+    "word": "embankment",
+    "decision": "skip",
+    "sense": "둑길·제방",
+    "why": "bank는 가능하지만 levee와 dike는 방수 목적에 좁아 철도 둑까지 같은 범위로 채우지 않는다."
+  },
+  {
+    "word": "superhero",
+    "decision": "skip",
+    "sense": "슈퍼히어로",
+    "why": "hero는 상위어이고 개별 영웅 이름은 인물 사례이지 동의어가 아니다."
+  },
+  {
+    "word": "emerald",
+    "decision": "skip",
+    "sense": "에메랄드 보석",
+    "why": "green은 색깔이고 beryl은 상위 광물군이라 대표 보석 뜻의 동의어가 아니다."
+  },
+  {
+    "word": "tablecloth",
+    "decision": "skip",
+    "sense": "식탁보",
+    "why": "cloth는 재료·상위어이고 runner는 식탁보의 특정 형태라 두 개로 채우지 않는다."
+  },
+  {
+    "word": "cactus",
+    "decision": "skip",
+    "sense": "선인장",
+    "why": "succulent는 더 넓은 식물 범주이고 특정 선인장 종은 하위어다."
+  },
+  {
+    "word": "zebra",
+    "decision": "skip",
+    "sense": "얼룩말",
+    "why": "equine은 상위 분류이며 striped horse는 정확한 종 명칭의 동의어가 아니다."
+  },
+  {
+    "word": "anorexia",
+    "decision": "skip",
+    "sense": "거식증",
+    "why": "loss of appetite는 증상 범위가 넓고 다른 섭식장애 이름도 다르므로 생략한다."
+  }
+]

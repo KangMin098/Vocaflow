@@ -1,0 +1,403 @@
+[
+  {
+    "word": "siding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "term",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "age",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "low",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "process",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "public",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "often",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "train",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "training",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "possible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rather",
+    "verdict": "hold",
+    "why": "예문 Rather!는 영국 구어의 강한 동의를 나타내지만 현재 상세뜻 세 개에 그 용법이 없다. 예문 자체는 성립하므로 단순 오역이나 top뜻 오류로 확정하지 않고 대표 예문 적합성을 검토한다."
+  },
+  {
+    "word": "view",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "together",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consider",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "price",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parenting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "party",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "local",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "control",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "controlled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "product",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "story",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "care",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cause",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "water",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "send",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "base",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "probably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suggest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "past",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "power",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "test",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "center",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "return",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mother",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mothering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "walk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "value",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "office",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "record",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recording",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "force",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "light",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "develop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "developing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "share",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "answer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "figure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "letter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decided",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "language",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subject",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "class",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "development",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "town",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "half",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "food",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "break",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clearing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "future",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "either",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ago",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remains",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "top",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "win",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "color",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colored",
+    "verdict": "no_obvious_issue"
+  }
+]

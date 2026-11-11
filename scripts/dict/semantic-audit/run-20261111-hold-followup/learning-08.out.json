@@ -1,0 +1,197 @@
+[
+  {
+    "word": "incredibly",
+    "verdict": "hold",
+    "why": "incredible은 사물에만 쓴다는 노트는 뛰어난 사람 수식도 배제할 수 있다. incredulous와 의미를 구분하되 주어 규칙을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "advisable",
+    "verdict": "hold",
+    "why": "It is advisable to do만 허용한다는 노트는 다른 명사 주어·한정 수식 가능성을 배제한다. 품사별 문형 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "respectively",
+    "verdict": "hold",
+    "why": "문장 끝 위치만 허용하는 노트는 문장 내부 배치와 대조해야 한다. 나열 순서대로 대응한다는 핵심 의미는 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "warily",
+    "verdict": "hold",
+    "why": "한글 발음 안내가 실제 음절 수보다 길게 적힌 의심이 있다. warily·wearily의 영미 발음을 공식 음성 기호로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "infest",
+    "verdict": "hold",
+    "why": "수동태를 권하면서 주어를 해충으로만 한정한 노트는 장소 주어 구조와 충돌한다. 능동·수동 각각의 문형을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "embittered",
+    "verdict": "hold",
+    "why": "사람에게만 쓴다는 제한이 관계·분쟁 수식을 배제할 수 있다. 비인간 명사로의 의미 확장을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "socially",
+    "verdict": "hold",
+    "why": "He is very social을 오답으로 단정한다. 사교적인 social의 사람 수식 어의와 sociable 권고를 구분할 근거가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "eaves",
+    "verdict": "hold",
+    "why": "단수 eave를 전면 금지했으나 개별 처마의 가산 형태가 인정되는지 확인하지 못했다. 복수 우세만으로 금지하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "seaweed",
+    "verdict": "hold",
+    "why": "여러 종류의 해조를 세는 seaweeds를 전면 금지할 수 있는지 확인해야 한다. 기본 물질명사 용법과 구분한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unwillingness",
+    "verdict": "hold",
+    "why": "A2 분류가 잘못됐다는 학습 노트는 편집 평가가 섞였다. 현 CEFR·말뭉치 등급과의 관계를 확인한 뒤 해당 문구를 고쳐야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pucker",
+    "verdict": "hold",
+    "why": "puckered에는 끝자음 중복이 없는데 겹친다고 설명한다. 현재 활용형 자체는 정상이며 규칙 설명의 보정이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ignominious",
+    "verdict": "hold",
+    "why": "강세를 min으로 안내한 것이 실제 발음의 nom과 맞는지 공식 발음 확인을 남긴다. 치욕스러운 뜻·예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chastisement",
+    "verdict": "hold",
+    "why": "명사의 첫음절 강세라는 노트와 표준 발음을 대조해야 한다. 동사·명사 발음 변이가 있을 수 있어 단정 교체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "intersect",
+    "verdict": "hold",
+    "why": "하나만 주어이면 with를 붙인다는 노트가 타동사 A intersects B를 배제하는지 확인해야 한다. 두 길 자동사 예문은 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tenacious",
+    "verdict": "hold",
+    "why": "동의어 비평 노트와 현재 원본의 실제 동의어를 함께 확인해야 한다. 기억·점착성의 정상 상세 뜻은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "leopard",
+    "verdict": "hold",
+    "why": "한국어에서도 치타·재규어와 표범은 구별되므로 다 표범이라고 부른다는 노트가 의심된다. 한국어 동물 이름의 일차 근거 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "arraign",
+    "verdict": "fix",
+    "why": "indict보다 이전 단계라고 한 순서를 바로잡는다. 미국 연방 절차에서는 indictment 또는 information을 제출한 뒤 법정에서 기소 내용을 듣고 답변한다.",
+    "sources": [
+      "https://www.nysd.uscourts.gov/criminal-case",
+      "https://www.uscourts.gov/glossary"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "법률 전문 용어로, 'indict'보다 더 초기 단계(법정 출두·답변)에 초점.",
+        "to": "미국 연방 형사 절차에서는 기소장(indictment·information)이 제출된 뒤 피고인이 법정에서 혐의를 듣고 유죄·무죄 답변을 하는 절차를 가리킨다."
+      }
+    ]
+  },
+  {
+    "word": "lugubrious",
+    "verdict": "hold",
+    "why": "강세 음절 gu를 luː라고 적어 g를 빠뜨린 의심이 있다. 영미 표준 발음과 한글 안내를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "rhythmic",
+    "verdict": "fix",
+    "why": "철자에는 i도 있는데 y만 모음 글자라고 하고 th를 묵음이라고 한 두 오류를 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/rhythmic",
+      "https://dictionary.cambridge.org/pronunciation/english/rhythmic"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자에 모음 글자가 y 뿐입니다. [리드믹]으로 소리 내고, 첫 th 는 발음하지 않습니다.",
+        "to": "rhythm에 -ic가 붙어 rhythmic이 되므로 끝부분의 i도 빠뜨리지 않는다. th는 묵음이 아니라 /ð/로 발음한다."
+      }
+    ]
+  },
+  {
+    "word": "obtrusive",
+    "verdict": "hold",
+    "why": "직접 대응형 obtrude·obtrusion 대신 intrude·intrusion을 안내한 노트는 어근 혼입 확인이 필요하다. 단순 동의 관계와 파생 관계를 구분한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "additionally",
+    "verdict": "hold",
+    "why": "문장 앞에서만 쓰고 끝에는 못 쓴다는 노트는 부사 위치를 과도하게 제한할 수 있다. 연결어·추가 방식의 용례 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mercantile",
+    "verdict": "hold",
+    "why": "tile 발음을 금지한 노트가 영미 표준 변이와 충돌할 수 있다. 둘 이상의 사전 발음 확인 전 자동 교체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hogshead",
+    "verdict": "hold",
+    "why": "용량이 국가·내용물별로 달라질 수 있는데 240~250L로 일률 제시한다. 통과 전통 단위 어의를 구분한 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "bespoke",
+    "verdict": "hold",
+    "why": "bespeak의 과거형과 speak의 과거형 spoke를 혼동한 노트가 의심된다. 맞춤 형용사 뜻은 정상이라 어형 설명 보정을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "internally",
+    "verdict": "hold",
+    "why": "몸속 의미에 형용사만 쓰는 것처럼 안내한다. bleeding internally 같은 부사 용례를 확인한 뒤 노트 범위를 고쳐야 한다.",
+    "changes": [],
+    "sources": []
+  }
+]

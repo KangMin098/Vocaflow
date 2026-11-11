@@ -1,0 +1,25 @@
+{
+  "exported_on": "2026-11-11",
+  "words": 11704,
+  "chunks": 118,
+  "chunk_size": 100,
+  "filter": "Published shared_word_sets excluding library_book/library_article; normalized shared_words.word equals non-archived shared_dictionary.word",
+  "order": "frequency_rank ASC NULLS LAST, word ASC",
+  "review_scope": "Triage headword/POS/top meaning/top example against all summarized meaning senses. Full originals and primary-source checks are required before any proposed correction.",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "db_writes": true,
+  "verdicts": {
+    "no_obvious_issue": 11579,
+    "hold": 89,
+    "fix": 36
+  },
+  "dictionary_rows": 36,
+  "dictionary_paths": 86,
+  "public_copy_rows": 171,
+  "public_copy_fields": 171,
+  "excluded_context_rows": 8,
+  "isolated_sql_tests_passed": 9,
+  "live_database_application": "approved exact SQL applied; 36/36 dictionary and 171/171 public copy rows verified; 8 excluded rows unchanged",
+  "apply_sha256": "3d2de9e000c0b3777c20c9e0c70e77b892db1a9562ef16975ca95eab613e8f0f",
+  "rollback_sha256": "e654f1394eea9e4b334790b70e03b872ae95a9b9f8d3aac155c4a9c83bfb2a21"
+}

@@ -1,0 +1,405 @@
+[
+  {
+    "word": "skepticism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconditional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facsimile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innocuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malleable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expletive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opalescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "factitious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incontestable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agonised",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anomalous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aptness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ferociously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fornication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heedlessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inconsequent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "righteously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ripeness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rosewood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stimulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunshiny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unevenly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfitness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cerebral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recalcitrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "testy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stilt",
+    "verdict": "hold",
+    "why": "노트가 예문이 on a tall stilt라고 지적하지만 현재 예문은 이미 on tall wooden stilts여서 없는 오류를 가리키는 설명을 확인해야 한다."
+  },
+  {
+    "word": "modicum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gravestone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opprobrium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watercourse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furtherance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gladsome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attractively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bashfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blandishments",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bristly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capitally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clearheaded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deplorably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detraction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disproportionately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "durability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exultingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forborne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fourfold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joviality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "learnedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "listlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maidenly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "premeditation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "problematical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sedately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timepiece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbutton",
+    "verdict": "hold",
+    "why": "노트가 unbutton은 목적어가 반드시 필요하다고 하지만 단추가 풀리다·풀 수 있다는 자동사 용법도 있어 품사·문형 제한을 확인해야 한다."
+  },
+  {
+    "word": "unemotional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfelt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unflinchingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ungentle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpremeditated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wilfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cruiser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gamekeeper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guillotine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rotate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obelisk",
+    "verdict": "hold",
+    "why": "상세 뜻은 오벨리스크의 사면이 정사각형이라고 하지만 정사각형인 것은 보통 단면이고 옆면은 길고 가늘어지므로 형상 정의를 확인해야 한다."
+  },
+  {
+    "word": "pillory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "utilitarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightdress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archangel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bowman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cutlass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steerage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tabulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inoculate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breakwater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decomposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remuneration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "selective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypnotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrabble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jurisprudence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "balsam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bishopric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "careen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dukedom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quarterly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodcutter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "counselling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demolition",
+    "verdict": "no_obvious_issue"
+  }
+]

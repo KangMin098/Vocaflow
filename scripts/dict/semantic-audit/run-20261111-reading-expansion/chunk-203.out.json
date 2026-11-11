@@ -1,0 +1,406 @@
+[
+  {
+    "word": "greengage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "groyne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hausfrau",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hetman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hogback",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hyaline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incipit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jetset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mangonel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "menhir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meso",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mezuzah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narcosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pardoner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parrotfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petro",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pharmacotherapy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punnet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quagga",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rogation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seriatim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tarsus",
+    "verdict": "hold",
+    "why": "발목뼈 집합의 한국어 해부학 용어를 '부근골'로 적어 '족근골'의 오타인지 확인이 필요하다."
+  },
+  {
+    "word": "telemedicine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tintype",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tondo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "velocipede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pussycat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toupee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "housebound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belvedere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "examinee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fulmar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bursary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electromagnetism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "argy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attaboy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awhirl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bioscope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canebrake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chicle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coati",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coltsfoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dovey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exoteric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gogo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goldcrest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypertrophied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jiff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mangold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melodeon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muskeg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peridot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quarterstaff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rattletrap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seadog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sneck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steading",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stereopticon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tractate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "platypus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "salat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backcloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defeatist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flycatcher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skua",
+    "verdict": "hold",
+    "why": "세부 정의에서 도둑갈매기를 갈매깃과로 분류하지만 별도 도둑갈매기과인지 현재 조류 분류 확인이 필요하다."
+  },
+  {
+    "word": "rapeseed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wheelhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oystercatcher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redshank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aneroid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chantey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dipso",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishabille",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dittany",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dominium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "droits",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farceur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farouche",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feculent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feminity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fosses",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fumitory",
+    "verdict": "hold",
+    "why": "세부 뜻의 '현호색속'은 fumitory의 Fumaria속과 다른 속일 수 있어 식물기관 확인이 필요하다."
+  },
+  {
+    "word": "gambier",
+    "verdict": "hold",
+    "why": "감비르의 원료 식물을 '우산이끼과'로 적은 부분은 Uncaria gambir의 분류와 맞지 않아 확인이 필요하다."
+  },
+  {
+    "word": "garfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gesta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "huckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hyla",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kampong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "larrikin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malefaction",
+    "verdict": "no_obvious_issue"
+  }
+]

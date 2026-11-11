@@ -1,0 +1,482 @@
+[
+  {
+    "word": "gnat",
+    "decision": "skip",
+    "sense": "각다귀와 작은 깔따구",
+    "why": "fly는 상위어이고 mosquito는 별도 곤충 무리여서 동의어로 채우지 않는다."
+  },
+  {
+    "word": "steeplechase",
+    "decision": "skip",
+    "sense": "장애물 경마",
+    "why": "육상 장애물 경주라는 보조 뜻은 제외하며 같은 경마 종목 표현 두 개가 없다."
+  },
+  {
+    "word": "yardage",
+    "decision": "skip",
+    "sense": "야드 단위 길이",
+    "why": "distance와 length는 야드라는 단위 조건이 없는 상위 개념이다."
+  },
+  {
+    "word": "parallelogram",
+    "decision": "skip",
+    "sense": "평행사변형",
+    "why": "사각형은 상위어이고 직사각형과 마름모는 하위 유형이다."
+  },
+  {
+    "word": "sundial",
+    "decision": "skip",
+    "sense": "해시계",
+    "why": "clock은 다른 시계도 포함하여 정확한 동의어가 아니다."
+  },
+  {
+    "word": "hypotension",
+    "decision": "skip",
+    "sense": "저혈압",
+    "why": "low blood pressure 외에 같은 상태의 독립적인 두 번째 표현을 확보하지 못했다."
+  },
+  {
+    "word": "almshouse",
+    "decision": "skip",
+    "sense": "자선 시설의 거처",
+    "why": "양로원 일반과 역사적 빈민 구호 주택의 범위가 달라 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "coot",
+    "decision": "skip",
+    "sense": "물닭",
+    "why": "다른 물새 이름이나 더 넓은 물새 분류로 대체하지 않는다."
+  },
+  {
+    "word": "guzzle",
+    "decision": "fill",
+    "sense": "음료를 벌컥벌컥 들이켜다",
+    "why": "많은 음료를 빠르고 거칠게 마신다는 동사 뜻으로 두 표현을 맞춘다."
+  },
+  {
+    "word": "hallucinate",
+    "decision": "skip",
+    "sense": "환각을 경험하다",
+    "why": "imagine은 실제 감각처럼 느끼는 환각과 다르고 AI의 오류 생성도 별도 뜻이다."
+  },
+  {
+    "word": "breaststroke",
+    "decision": "skip",
+    "sense": "평영",
+    "why": "수영의 특정 영법으로 다른 영법이나 swimming이라는 상위어는 제외한다."
+  },
+  {
+    "word": "marlin",
+    "decision": "skip",
+    "sense": "청새치",
+    "why": "swordfish는 다른 물고기이며 billfish는 더 넓은 분류다."
+  },
+  {
+    "word": "wetsuit",
+    "decision": "skip",
+    "sense": "잠수용 웻슈트",
+    "why": "dry suit는 구조가 다르고 diving suit는 더 넓은 장비 분류다."
+  },
+  {
+    "word": "covalent",
+    "decision": "skip",
+    "sense": "공유 결합의",
+    "why": "chemical은 너무 넓고 ionic은 다른 결합 방식을 뜻한다."
+  },
+  {
+    "word": "cravat",
+    "decision": "skip",
+    "sense": "크라바트",
+    "why": "tie와 neckwear는 다른 목 장식도 포함하여 정확한 두 동의어가 아니다."
+  },
+  {
+    "word": "instep",
+    "decision": "skip",
+    "sense": "발등과 신발의 해당 부분",
+    "why": "arch는 발바닥의 아치를 가리킬 수도 있어 같은 뜻 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "outspend",
+    "decision": "skip",
+    "sense": "상대보다 더 많이 지출하다",
+    "why": "spend는 비교 의미가 없고 outsplurge는 사용 확신이 없어 보류한다."
+  },
+  {
+    "word": "aperitif",
+    "decision": "skip",
+    "sense": "식전주",
+    "why": "alcoholic drink는 더 넓고 digestif는 식후주이므로 같은 뜻이 아니다."
+  },
+  {
+    "word": "woodworm",
+    "decision": "skip",
+    "sense": "목재를 갉는 갑충 유충",
+    "why": "termite는 다른 곤충이고 borer는 다른 종류의 천공 해충도 포함한다."
+  },
+  {
+    "word": "aileron",
+    "decision": "skip",
+    "sense": "항공기의 보조 날개",
+    "why": "flap과 rudder는 위치와 기능이 다른 조종면이다."
+  },
+  {
+    "word": "quicksand",
+    "decision": "skip",
+    "sense": "밟으면 빠지는 모래 늪",
+    "why": "swamp와 mud는 다른 지형이나 물질이므로 대체하지 않는다."
+  },
+  {
+    "word": "pesto",
+    "decision": "skip",
+    "sense": "바질 소스 페스토",
+    "why": "sauce는 상위어이고 다른 이탈리아 소스는 같은 음식이 아니다."
+  },
+  {
+    "word": "whitefly",
+    "decision": "skip",
+    "sense": "가루이",
+    "why": "fly와 pest는 상위 개념이며 정확한 두 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "guillemot",
+    "decision": "skip",
+    "sense": "바다오리",
+    "why": "auk는 더 넓은 분류이고 murre 하나만으로는 두 표현 조건을 충족하지 못한다."
+  },
+  {
+    "word": "summery",
+    "decision": "skip",
+    "sense": "여름 같은",
+    "why": "sunny와 warm은 여름 이외에도 해당하는 성질이라 같은 뜻이 아니다."
+  },
+  {
+    "word": "signalman",
+    "decision": "skip",
+    "sense": "철도 신호수",
+    "why": "통신병이라는 보조 뜻은 제외하고 같은 철도 직무 표현 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "freephone",
+    "decision": "skip",
+    "sense": "수신자 부담 전화",
+    "why": "toll-free number 외에 동일한 서비스를 가리키는 독립적인 표현 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "manageress",
+    "decision": "skip",
+    "sense": "여성 관리자",
+    "why": "manager는 남성도 포함하여 성별을 특정하는 대표 뜻과 같지 않다."
+  },
+  {
+    "word": "timeshare",
+    "decision": "skip",
+    "sense": "휴양지 분할 사용권",
+    "why": "holiday home은 사용권 구조를 포함하지 않고 공동 소유도 계약 형태가 다를 수 있다."
+  },
+  {
+    "word": "buttermilk",
+    "decision": "skip",
+    "sense": "버터 제조 뒤 남는 액체",
+    "why": "발효 우유 뜻과 구별하며 whey는 치즈 제조의 다른 부산물이다."
+  },
+  {
+    "word": "geochemistry",
+    "decision": "skip",
+    "sense": "지구화학",
+    "why": "chemistry와 geology는 각각 더 넓은 학문으로 이 분야와 같지 않다."
+  },
+  {
+    "word": "octagon",
+    "decision": "skip",
+    "sense": "팔각형",
+    "why": "polygon은 상위어이고 정팔각형은 더 좁은 유형이다."
+  },
+  {
+    "word": "sloop",
+    "decision": "skip",
+    "sense": "한 돛대의 특정 범선",
+    "why": "sailboat는 다른 구조도 포함하며 역사적 군함 뜻으로 채우지 않는다."
+  },
+  {
+    "word": "petrel",
+    "decision": "skip",
+    "sense": "바다제비",
+    "why": "storm petrel은 특정 하위 무리이고 seabird는 상위어이므로 제외한다."
+  },
+  {
+    "word": "decathlon",
+    "decision": "skip",
+    "sense": "육상 10종 경기",
+    "why": "athletics와 combined event는 다른 종목도 포함하는 상위 개념이다."
+  },
+  {
+    "word": "krill",
+    "decision": "skip",
+    "sense": "크릴",
+    "why": "shrimp와 비슷하게 생겼어도 같은 생물 분류가 아니므로 함께 넣지 않는다."
+  },
+  {
+    "word": "printmaking",
+    "decision": "skip",
+    "sense": "판화 제작",
+    "why": "printing은 일반 인쇄도 포함하고 engraving은 한 기법이므로 같은 뜻이 아니다."
+  },
+  {
+    "word": "curlew",
+    "decision": "skip",
+    "sense": "마도요",
+    "why": "wader는 상위어이고 다른 도요새는 별개의 새다."
+  },
+  {
+    "word": "altimeter",
+    "decision": "skip",
+    "sense": "고도계",
+    "why": "barometer는 기압계이고 일부 고도계의 측정 원리만 겹친다."
+  },
+  {
+    "word": "backfield",
+    "decision": "skip",
+    "sense": "미식축구의 뒤쪽 구역",
+    "why": "선수 집합이라는 보조 뜻을 제외하며 defense는 같은 구역명이 아니다."
+  },
+  {
+    "word": "biogas",
+    "decision": "skip",
+    "sense": "바이오가스",
+    "why": "methane은 주요 성분이지 혼합 기체 전체와 같은 뜻이 아니다."
+  },
+  {
+    "word": "cliffhanger",
+    "decision": "skip",
+    "sense": "긴장감을 남기는 결말",
+    "why": "suspense는 긴장 상태이고 thriller는 작품 유형이라 결말과 같은 뜻이 아니다."
+  },
+  {
+    "word": "voyager",
+    "decision": "skip",
+    "sense": "먼 곳의 항해자와 여행자",
+    "why": "sailor는 직업과 해상 활동에 한정되고 traveler는 더 넓어 두 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "baize",
+    "decision": "skip",
+    "sense": "베이즈 천",
+    "why": "felt는 다른 제조 방식의 천이고 cloth는 상위어이므로 대체하지 않는다."
+  },
+  {
+    "word": "replicator",
+    "decision": "skip",
+    "sense": "복제 장치와 복제자",
+    "why": "복사기와 생물학적 복제체는 용도가 달라 같은 뜻의 두 표현을 확정하지 않는다."
+  },
+  {
+    "word": "webcast",
+    "decision": "skip",
+    "sense": "인터넷 생방송",
+    "why": "broadcast는 전송 매체가 더 넓고 podcast는 생방송이 아닐 수 있다."
+  },
+  {
+    "word": "paraplegia",
+    "decision": "skip",
+    "sense": "하반신 마비",
+    "why": "paralysis는 다른 부위 마비도 포함하므로 정확한 두 동의어가 아니다."
+  },
+  {
+    "word": "tetrahedron",
+    "decision": "skip",
+    "sense": "사면체",
+    "why": "pyramid는 밑면 모양이 다른 경우도 포함하는 더 넓은 입체 유형이다."
+  },
+  {
+    "word": "touchline",
+    "decision": "skip",
+    "sense": "경기장의 측면선",
+    "why": "sideline 외에 동일한 측면 경계선의 두 번째 표현을 확보하지 못했다."
+  },
+  {
+    "word": "hermitage",
+    "decision": "skip",
+    "sense": "은둔자의 외딴 거처",
+    "why": "monastery는 공동체 수도원도 포함하고 hideaway는 은둔자 조건이 없어 보류한다."
+  },
+  {
+    "word": "infielder",
+    "decision": "skip",
+    "sense": "야구 내야수",
+    "why": "fielder는 외야수도 포함하고 각 포지션명은 하위 유형이다."
+  },
+  {
+    "word": "ionosphere",
+    "decision": "skip",
+    "sense": "전리층",
+    "why": "atmosphere는 전체 대기이며 개별 전리층 구역은 하위 부분이다."
+  },
+  {
+    "word": "earwig",
+    "decision": "skip",
+    "sense": "집게벌레",
+    "why": "곤충 이름으로 동사인 은근히 부추긴다는 보조 뜻을 적용하지 않는다."
+  },
+  {
+    "word": "limpet",
+    "decision": "skip",
+    "sense": "삿갓조개 또는 들러붙는 사람",
+    "why": "barnacle은 다른 생물이고 비유적 사람 뜻의 동의어 두 개도 확정하지 않는다."
+  },
+  {
+    "word": "eggnog",
+    "decision": "skip",
+    "sense": "에그노그",
+    "why": "milk punch와 범위가 항상 같지 않아 음료 이름 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "homograph",
+    "decision": "skip",
+    "sense": "동형이의어",
+    "why": "homophone은 소리가 같은 말이고 homonym은 사전별 범위가 달라 보류한다."
+  },
+  {
+    "word": "hurdler",
+    "decision": "skip",
+    "sense": "허들 선수",
+    "why": "runner는 다른 달리기 선수도 포함하므로 정확한 동의어가 아니다."
+  },
+  {
+    "word": "ludo",
+    "decision": "skip",
+    "sense": "루도 게임",
+    "why": "pachisi는 관련된 원형 게임이지 규칙이 같은 이름이 아니다."
+  },
+  {
+    "word": "nanosecond",
+    "decision": "skip",
+    "sense": "10억분의 1초",
+    "why": "짧은 시간이라는 비유 표현으로 물리적 시간 단위를 대신하지 않는다."
+  },
+  {
+    "word": "courtside",
+    "decision": "skip",
+    "sense": "코트 바로 옆의",
+    "why": "ringside는 권투 링 주변이며 다른 경기장 위치를 가리킨다."
+  },
+  {
+    "word": "quadriplegic",
+    "decision": "skip",
+    "sense": "사지마비의",
+    "why": "tetraplegic 외에 같은 범위의 독립적인 두 번째 형용사를 확보하지 못했다."
+  },
+  {
+    "word": "racquetball",
+    "decision": "skip",
+    "sense": "라켓볼",
+    "why": "squash는 경기장과 공 등이 다른 종목이므로 동의어로 넣지 않는다."
+  },
+  {
+    "word": "ahistorical",
+    "decision": "skip",
+    "sense": "역사 맥락을 무시한",
+    "why": "nonhistorical과 unhistorical의 무관함과 부정확함 뜻이 갈려 두 표현을 확정하지 않는다."
+  },
+  {
+    "word": "readmit",
+    "decision": "fill",
+    "sense": "병원에 재입원시키다",
+    "why": "대표 뜻에 명시된 재입원시키다에 맞춰 이전에 퇴원한 환자를 다시 병원에 입원시키는 두 동사 표현을 선택한다."
+  },
+  {
+    "word": "monotheism",
+    "decision": "skip",
+    "sense": "유일신 신앙",
+    "why": "유대교와 기독교 등은 하위 종교이며 theism은 더 넓은 신앙 개념이다."
+  },
+  {
+    "word": "railhead",
+    "decision": "skip",
+    "sense": "철도 종단의 환적 지점",
+    "why": "station과 terminus는 겹치는 경우가 있어도 같은 물류 지점 뜻을 보장하지 않는다."
+  },
+  {
+    "word": "triceps",
+    "decision": "skip",
+    "sense": "삼두근",
+    "why": "muscle은 상위어이고 biceps는 다른 근육이다."
+  },
+  {
+    "word": "centipede",
+    "decision": "skip",
+    "sense": "지네",
+    "why": "millipede는 노래기로 서로 다른 동물 무리다."
+  },
+  {
+    "word": "metonymy",
+    "decision": "skip",
+    "sense": "환유",
+    "why": "metaphor와 synecdoche는 구분되는 수사 개념이라 무조건 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "pedestrianization",
+    "decision": "skip",
+    "sense": "보행자 전용화",
+    "why": "철자 변형 하나를 별도 동의어처럼 세지 않고 같은 뜻 두 표현이 없어 보류한다."
+  },
+  {
+    "word": "stingray",
+    "decision": "skip",
+    "sense": "독침이 있는 가오리",
+    "why": "ray는 독침 없는 종류까지 포함하는 더 넓은 분류다."
+  },
+  {
+    "word": "monorail",
+    "decision": "skip",
+    "sense": "단일 궤도 열차",
+    "why": "train과 elevated railway는 다른 궤도 방식도 포함한다."
+  },
+  {
+    "word": "paraplegic",
+    "decision": "skip",
+    "sense": "하반신 마비의",
+    "why": "paralyzed는 다른 마비 부위도 포함하므로 정확한 두 형용사가 아니다."
+  },
+  {
+    "word": "predawn",
+    "decision": "skip",
+    "sense": "동트기 전의",
+    "why": "before dawn은 부사구이고 pre-dawn은 철자 변형이라 독립 동의어 두 개로 세지 않는다."
+  },
+  {
+    "word": "chiropractic",
+    "decision": "skip",
+    "sense": "척추 지압 요법",
+    "why": "osteopathy와 physiotherapy는 구별되는 치료 체계여서 함께 넣지 않는다."
+  },
+  {
+    "word": "speakerphone",
+    "decision": "skip",
+    "sense": "외부 스피커 통화 기능",
+    "why": "전화기 장치 뜻과 구별하며 hands-free는 다른 통화 방식도 포함한다."
+  },
+  {
+    "word": "wrasse",
+    "decision": "skip",
+    "sense": "놀래기",
+    "why": "개별 놀래기 종명과 fish라는 상위어를 동의어로 넣지 않는다."
+  },
+  {
+    "word": "acacia",
+    "decision": "skip",
+    "sense": "아카시아속 나무",
+    "why": "아까시나무는 다른 속이고 gum은 수지라는 별도 뜻이라 제외한다."
+  },
+  {
+    "word": "backgammon",
+    "decision": "skip",
+    "sense": "백개먼",
+    "why": "고유한 보드게임 이름으로 다른 말판 게임과 동일하지 않다."
+  },
+  {
+    "word": "librarianship",
+    "decision": "skip",
+    "sense": "사서학과 사서직",
+    "why": "library science 하나만으로는 두 동의어 조건을 충족하지 못하며 직업 뜻과도 구별한다."
+  }
+]

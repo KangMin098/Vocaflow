@@ -1,0 +1,25 @@
+{
+    "reviewer":  "GPT-6 (Codex)",
+    "inputSha256":  "b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3",
+    "id":  "r5-cm-teach-1",
+    "verdict":  "pass",
+    "facts":  {
+                  "ok":  true,
+                  "issues":  [
+
+                             ]
+              },
+    "language":  {
+                     "issues":  [
+
+                                ]
+                 },
+    "rights":  {
+                   "originalityRisk":  "low",
+                   "suspectedSource":  null,
+                   "reason":  "문장 0~6·선택지·teach 설명을 직접 재검토했다. 문장 5의 오류 확인·교정 행동은 Duke 외(2009)의 관찰과 부합하며, 연구 소재의 공통성만으로 문장 복제나 개작을 의심할 근거는 없다. 전 기출·출판물 일치 검사는 미실행이며 사람 원저작 확인 pending은 유지한다. [원논문 pp.317~318](https://blogs.ischool.berkeley.edu/i225s14/files/2014/04/Music-practice-Its-not-how-much-its-how.pdf)"
+               },
+    "requiredChanges":  [
+
+                        ]
+}

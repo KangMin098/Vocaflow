@@ -1,0 +1,405 @@
+[
+  {
+    "word": "showcase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "specialization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teammate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncrowned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "washtub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handbook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foyer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kilogram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maestro",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "procreate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whoosh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ignition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheik",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaporize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fulcrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ubiquity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puritan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confederation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abraded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soulful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gladiatorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appraiser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crotchety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lampshade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hashish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archiepiscopal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drainpipe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ratty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sandbar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dachshund",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cubbyhole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polecat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contretemps",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anatomize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blamelessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blotchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "captaincy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congealment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congruity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dismemberment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egoistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gallipot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genuflection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "halftime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inaccessibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interdiction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maximize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newsstand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primaeval",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "procuress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recuperation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replication",
+    "verdict": "hold",
+    "why": "예문은 실험의 반복·재현을 뜻하지만 대표·상세 뜻은 복제만 제시하므로 학술 문맥 의미를 확인한다."
+  },
+  {
+    "word": "seamless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sectional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shopgirls",
+    "verdict": "hold",
+    "why": "대표 영어 예문이 null이므로 실제 결손 여부를 확인한다."
+  },
+  {
+    "word": "speciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superintends",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sustainability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tablespoonful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thimbleful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpardonably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unremarkable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsystematic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wellbeing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wildfowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wobbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "workbag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hefty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marquee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overgrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whimsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispiriting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hiatus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vignette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baroque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "berate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fizzle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ricochet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "straightaway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grandpa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chapped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chevron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discontinuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mufti",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "olfactory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trafficker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fanfare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disproof",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "umber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arboreal",
+    "verdict": "hold",
+    "why": "노트가 나무 자체에 관련된 뜻을 배제하지만 상세 뜻은 나무의·나무가 우거진도 포함하므로 모순을 확인한다."
+  },
+  {
+    "word": "atavistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irredeemable",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,408 @@
+[
+  {
+    "word": "farmyard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guesswork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "talon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "violator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blotch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holidaymaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jasmine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strikeout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horticulture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cornea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incrementally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shrubbery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cranial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fizzy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helpline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheikh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bulldog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoplift",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "felicity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "larder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stubby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zoology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "augmentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bookmark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homeopathy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meteorology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quagmire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweatshop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toenail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cluck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "husk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shakily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toothache",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burgle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hyperlink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burr",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kiwi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apolitical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jubilant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jurisdictional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slurp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recessive",
+    "verdict": "hold",
+    "why": "대표 예문이 사람의 파란 눈을 단일 열성 유전자가 통제한다고 단정한다. 다유전자 형질을 단일 유전자 우열 예시로 설명한 오류 가능성이 있어 유전학 1차 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "repossess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surrealist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corona",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ischaemic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radiologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cacophony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duchess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lessor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipowner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slippage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auspicious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychopath",
+    "verdict": "hold",
+    "why": "요약 정의가 psychopath를 임상 진단 용어라고 명시한다. 실제 공식 진단명인지 관련 임상 개념인지 전문 원전 확인 전 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "catatonia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swordfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrhythmia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cirrhosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pizzeria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retriever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abdication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banknote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "implosion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joiner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meridian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perilously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puffin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schoolhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shortness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poolside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schwa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "varsity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cloudless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parasol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "queasy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "historicism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jogger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "musicologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sailboat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delicatessen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bullfight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "certitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flipper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transducer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlawfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carousel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flamingo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iffy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trowel",
+    "verdict": "no_obvious_issue"
+  }
+]

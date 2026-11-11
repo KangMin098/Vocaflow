@@ -1,0 +1,886 @@
+[
+  {
+    "word": "shallowness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the shallowness of water",
+        "intellectual shallowness"
+      ]
+    }
+  },
+  {
+    "word": "streaky",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "streaky bacon",
+        "streaky windows"
+      ]
+    }
+  },
+  {
+    "word": "subversion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "political subversion",
+        "acts of subversion"
+      ]
+    }
+  },
+  {
+    "word": "sugarplum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "terrifically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "terrifically good",
+        "terrifically excited"
+      ]
+    }
+  },
+  {
+    "word": "thickheaded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a thickheaded fool",
+        "feel thickheaded"
+      ]
+    }
+  },
+  {
+    "word": "tinderbox",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unconfined",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unconfined space",
+        "joy unconfined"
+      ]
+    }
+  },
+  {
+    "word": "unconvincing",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an unconvincing explanation",
+        "a wholly unconvincing excuse"
+      ]
+    }
+  },
+  {
+    "word": "uncounted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncounted millions",
+        "uncounted numbers"
+      ]
+    }
+  },
+  {
+    "word": "unenlightened",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unenlightened attitudes",
+        "an unenlightened policy"
+      ]
+    }
+  },
+  {
+    "word": "unrecorded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unrecorded history",
+        "previously unrecorded"
+      ]
+    }
+  },
+  {
+    "word": "unsurpassed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unsurpassed quality",
+        "unsurpassed beauty"
+      ]
+    }
+  },
+  {
+    "word": "versatility",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "adaptability",
+        "many-sidedness"
+      ]
+    }
+  },
+  {
+    "word": "victoriously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "triumphantly",
+        "exultantly"
+      ]
+    }
+  },
+  {
+    "word": "whereunto",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "whereunto he was called",
+        "whereunto shall we turn"
+      ]
+    }
+  },
+  {
+    "word": "bacterial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tum",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a full tum",
+        "rub his tum"
+      ]
+    }
+  },
+  {
+    "word": "sectary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a religious sectary",
+        "a dissenting sectary"
+      ]
+    }
+  },
+  {
+    "word": "thematic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nugget",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "lump",
+        "chunk"
+      ]
+    }
+  },
+  {
+    "word": "manikin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a medical manikin",
+        "a training manikin"
+      ]
+    }
+  },
+  {
+    "word": "alpha",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dilation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pupil dilation",
+        "cervical dilation"
+      ]
+    }
+  },
+  {
+    "word": "shrapnel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sabot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wooden sabot",
+        "a discarding sabot"
+      ]
+    }
+  },
+  {
+    "word": "bagpipes",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "roundhouse",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "screwdriver",
+    "verdict": "hold",
+    "why": "노트가 공구를 driver라고 하면 통하지 않는다고 단정한다. 공구 분야 driver의 실제 명사 뜻과 screwdriver의 약칭 용법을 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "basalt",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subsidize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "subsidize public transport",
+        "heavily subsidize"
+      ]
+    }
+  },
+  {
+    "word": "azalea",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gelding",
+    "verdict": "hold",
+    "why": "상세 뜻에는 거세한 다른 수컷 동물도 포함하지만 노트는 수말만 가리킨다고 제한한다. 주된 말 뜻과 일반 동물 뜻의 범위를 대조해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "oaf",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a clumsy oaf",
+        "a lumbering oaf"
+      ]
+    }
+  },
+  {
+    "word": "python",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shipwright",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a master shipwright",
+        "a skilled shipwright"
+      ]
+    }
+  },
+  {
+    "word": "fireball",
+    "verdict": "hold",
+    "why": "대표 뜻과 상세 뜻에 운석을 넣었지만 하늘을 가로지르는 예문은 밝은 유성 현상을 가리킨다. 유성·화구와 지상에 도달한 운석을 공식 자료로 구별해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "monopolist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a dominant monopolist",
+        "a powerful monopolist"
+      ]
+    }
+  },
+  {
+    "word": "towpath",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a canal towpath",
+        "walk along the towpath"
+      ]
+    }
+  },
+  {
+    "word": "blackleg",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "blackleg labor",
+        "a blackleg worker"
+      ]
+    }
+  },
+  {
+    "word": "cockade",
+    "verdict": "hold",
+    "why": "노트가 cock과 어원상 무관하다고 단정한다. 프랑스어 cocarde의 어원이 수탉의 볏과 관련되는지 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "turpitude",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "moral turpitude",
+        "an act of turpitude"
+      ]
+    }
+  },
+  {
+    "word": "divisional",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "eggcup",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a ceramic eggcup",
+        "a silver eggcup"
+      ]
+    }
+  },
+  {
+    "word": "familiarise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "fəˈmɪliəraɪz"
+    }
+  },
+  {
+    "word": "farmstead",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an isolated farmstead",
+        "a traditional farmstead"
+      ]
+    }
+  },
+  {
+    "word": "manorial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "reducible",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "symbolise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈsɪmbəlaɪz"
+    }
+  },
+  {
+    "word": "thumbscrew",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "contra",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pro and contra",
+        "contra the prevailing view"
+      ]
+    }
+  },
+  {
+    "word": "hickory",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hickory wood",
+        "hickory smoke"
+      ]
+    }
+  },
+  {
+    "word": "swag",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "promotional swag",
+        "a bag of swag"
+      ]
+    }
+  },
+  {
+    "word": "militarism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pax",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Pax Romana",
+        "Pax Britannica"
+      ]
+    }
+  },
+  {
+    "word": "bookkeeper",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "medlar",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a ripe medlar",
+        "a medlar tree"
+      ]
+    }
+  },
+  {
+    "word": "andiron",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a brass andiron",
+        "a wrought-iron andiron"
+      ]
+    }
+  },
+  {
+    "word": "bluestocking",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a learned bluestocking",
+        "a literary bluestocking"
+      ]
+    }
+  },
+  {
+    "word": "murderess",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "consistence",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "consistence of character",
+        "the consistence of paste"
+      ]
+    }
+  },
+  {
+    "word": "fosse",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a deep fosse",
+        "a defensive fosse"
+      ]
+    }
+  },
+  {
+    "word": "gamecock",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fighting gamecock",
+        "a proud gamecock"
+      ]
+    }
+  },
+  {
+    "word": "generalise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈdʒenərəlaɪz"
+    }
+  },
+  {
+    "word": "inkhorn",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "marrowbone",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "palmer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a holy palmer",
+        "an old palmer"
+      ]
+    }
+  },
+  {
+    "word": "philological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "restrictive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "limiting",
+        "constraining"
+      ]
+    }
+  },
+  {
+    "word": "refit",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "refurbish",
+        "reequip"
+      ]
+    }
+  },
+  {
+    "word": "heartburn",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "suffer from heartburn",
+        "severe heartburn"
+      ]
+    }
+  },
+  {
+    "word": "parquet",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "parquet flooring",
+        "oak parquet"
+      ]
+    }
+  },
+  {
+    "word": "conch",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sandalwood",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bitumen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "asphalt",
+        "mineral pitch"
+      ]
+    }
+  },
+  {
+    "word": "bumblebee",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a queen bumblebee",
+        "a bumblebee nest"
+      ]
+    }
+  },
+  {
+    "word": "baluster",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bamboozle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bamboozle the public",
+        "bamboozle out of money"
+      ]
+    }
+  },
+  {
+    "word": "flunkey",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a servile flunkey",
+        "a uniformed flunkey"
+      ]
+    }
+  },
+  {
+    "word": "toady",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a sycophantic toady",
+        "a court toady"
+      ]
+    }
+  },
+  {
+    "word": "squib",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "privity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "flintlock",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a flintlock musket",
+        "a flintlock pistol"
+      ]
+    }
+  },
+  {
+    "word": "mendacity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "untruthfulness",
+        "dishonesty"
+      ]
+    }
+  },
+  {
+    "word": "stamen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "freshet",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a spring freshet",
+        "a sudden freshet"
+      ]
+    }
+  },
+  {
+    "word": "bloodstain",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "deviltry",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mischief and deviltry",
+        "up to deviltry"
+      ]
+    }
+  },
+  {
+    "word": "doornail",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "explication",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "exposition",
+        "elucidation"
+      ]
+    }
+  },
+  {
+    "word": "extrication",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "vehicle extrication",
+        "the extrication of survivors"
+      ]
+    }
+  },
+  {
+    "word": "hindquarters",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "powerful hindquarters",
+        "a horse's hindquarters"
+      ]
+    }
+  },
+  {
+    "word": "irreversible",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "irrevocable",
+        "irretrievable"
+      ]
+    }
+  },
+  {
+    "word": "jugglers",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "morion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a steel morion",
+        "a crested morion"
+      ]
+    }
+  },
+  {
+    "word": "paintbox",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "realist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "should",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "transitional",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "intermediate",
+        "transitory"
+      ]
+    }
+  },
+  {
+    "word": "wooly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wooly hat",
+        "wooly thinking"
+      ]
+    }
+  }
+]

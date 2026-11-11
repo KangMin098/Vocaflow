@@ -1,0 +1,38 @@
+[
+  {
+    "word": "fern",
+    "sources": [
+      "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.mo?cntntsNo=12963&menuId=PS00376&totalSearchYn=Y",
+      "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A669577-1"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "양치류 (꽃 없이 포자로 번식하는 잎이 갈라진 식물 — 고사리·관음죽 등)",
+        "to": "양치류 (꽃 없이 포자로 번식하는 잎이 갈라진 식물 — 고사리 등)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "양치류 (꽃 없이 포자로 번식하는 잎이 갈라진 식물 — 고사리·관음죽 등)",
+        "to": "양치류 (꽃 없이 포자로 번식하는 잎이 갈라진 식물 — 고사리 등)"
+      }
+    ]
+  },
+  {
+    "word": "pyromania",
+    "sources": ["https://www.collinsdictionary.com/dictionary/english/pyromania"],
+    "changes": [
+      {"column":"meaning_ko","path":[],"from":"방화광, 방화벽","to":"병적인 방화 충동"},
+      {"column":"meanings_ko","path":["0","meaning"],"from":"(정신의학) 방화광, 방화벽 (불을 지르려는 충동을 억누르지 못하는 충동 조절 장애)","to":"(정신의학) 불을 지르려는 통제하기 힘든 충동"},
+      {"column":"senses","path":["0","sense_ko"],"from":"(정신의학) 방화광, 방화벽 (불을 지르려는 충동을 억누르지 못하는 충동 조절 장애)","to":"(정신의학) 불을 지르려는 통제하기 힘든 충동"}
+    ]
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "word": "have",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "come",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "but",
+    "verdict": "hold",
+    "why": "최상위 그러나 뜻은 표준 접속사인데 접속사 sense가 없다. 전문 SELECT에서는 문말 but 부사 예문이 있어 호주·스코틀랜드 방언의 유효성을 먼저 확인해야 하므로 해당 부사를 오류로 단정하지 않는다.",
+    "changes": [],
+    "sources": [
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/but"
+    ]
+  },
+  {
+    "word": "will",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "say",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "there",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "know",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "get",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "like",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "think",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "make",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "time",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "see",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "other",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "out",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "good",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "year",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "take",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "takings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "well",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "just",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "work",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "used",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "little",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "look",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "want",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "give",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "first",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "way",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "find",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "over",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "day",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "need",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "right",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "back",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "means",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "may",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "last",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "child",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "really",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "call",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "before",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "through",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "down",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "show",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "life",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "man",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "change",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "place",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "long",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "longing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "still",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "problem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "write",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "great",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "try",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "number",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "own",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "part",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "point",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "help",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "start",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "becoming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "country",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "old",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "school",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schooling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "late",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "high",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "different",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "begin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "off",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "end",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ending",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "live",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "while",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "world",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "week",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "play",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "home",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "never",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "course",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "house",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "report",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reporting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "group",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "case",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "book",
+    "verdict": "no_obvious_issue"
+  }
+]

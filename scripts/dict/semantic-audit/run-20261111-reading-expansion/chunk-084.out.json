@@ -1,0 +1,909 @@
+[
+  {
+    "word": "agraphia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "acquired agraphia",
+        "severe agraphia"
+      ]
+    }
+  },
+  {
+    "word": "atony",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uterine atony",
+        "gastric atony"
+      ]
+    }
+  },
+  {
+    "word": "benzol",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "crude benzol",
+        "benzol solvent"
+      ]
+    }
+  },
+  {
+    "word": "bombax",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Bombax ceiba",
+        "Bombax trees"
+      ]
+    }
+  },
+  {
+    "word": "bradawl",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "a sharp bradawl",
+        "use a bradawl"
+      ]
+    },
+    "why": "노트는 bradawl을 자리를 표시하는 공구로만 구분하지만 실제 나무에 나사·못용 작은 구멍을 뚫는 송곳이므로 천공 기능을 배제한 설명인지 확인해야 한다."
+  },
+  {
+    "word": "brasier",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "a glowing brasier",
+        "a charcoal brasier"
+      ]
+    },
+    "why": "대표 뜻의 '브래지어'는 화로를 뜻하는 brasier·brazier와 맞지 않으며 상세 뜻과 예문은 모두 숯불 화로다."
+  },
+  {
+    "word": "bumboat",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "chockful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chockful of books",
+        "chockful of surprises"
+      ]
+    }
+  },
+  {
+    "word": "cistus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pink cistus",
+        "cistus flowers"
+      ]
+    }
+  },
+  {
+    "word": "cittern",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Renaissance cittern",
+        "play the cittern"
+      ]
+    }
+  },
+  {
+    "word": "coition",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "human coition",
+        "during coition"
+      ]
+    }
+  },
+  {
+    "word": "colter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a plough colter",
+        "a sharp colter"
+      ]
+    }
+  },
+  {
+    "word": "conn",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "coss",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "one coss",
+        "several coss"
+      ]
+    }
+  },
+  {
+    "word": "cuttle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cuttle bone",
+        "a small cuttle"
+      ]
+    }
+  },
+  {
+    "word": "czarina",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the Russian czarina",
+        "the last czarina"
+      ]
+    }
+  },
+  {
+    "word": "dedans",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "derringer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "diene",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "diolefin",
+        "alkadiene"
+      ]
+    }
+  },
+  {
+    "word": "dolman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dolman sleeve",
+        "velvet dolman"
+      ]
+    }
+  },
+  {
+    "word": "eaux",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "escallop",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "an escallop shell",
+        "a carved escallop"
+      ]
+    },
+    "why": "예문의 escallop of veal은 얇은 고기 조각을 가리키는데 전체 상세 뜻에는 가리비·장식만 있어 실제 고기 뜻 또는 표제어 표기와의 관계 확인이 필요하다."
+  },
+  {
+    "word": "figwort",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "formol",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "dilute formol",
+        "formol solution"
+      ]
+    },
+    "why": "노트가 현대 표준 명칭으로 formaldehyde를 함께 제시하지만 원문 뜻은 그 수용액이므로 순수 포름알데히드와 수용액을 혼동할 설명인지 확인해야 한다."
+  },
+  {
+    "word": "frabjous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a frabjous day",
+        "a frabjous time"
+      ]
+    }
+  },
+  {
+    "word": "fretsaw",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "fretsaw blade",
+        "use a fretsaw"
+      ]
+    }
+  },
+  {
+    "word": "gane",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "gast",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gast the traveller",
+        "gast with fright"
+      ]
+    }
+  },
+  {
+    "word": "geoid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "gude",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "good",
+        "fine"
+      ]
+    }
+  },
+  {
+    "word": "hootch",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "homemade hootch",
+        "illicit hootch"
+      ]
+    }
+  },
+  {
+    "word": "infante",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "jujube",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "jujube fruit",
+        "jujube tree"
+      ]
+    }
+  },
+  {
+    "word": "lackaday",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "lamia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fearsome lamia",
+        "the mythical lamia"
+      ]
+    }
+  },
+  {
+    "word": "malefic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "malefic influence",
+        "malefic planet"
+      ]
+    }
+  },
+  {
+    "word": "mantelet",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a silk mantelet",
+        "a fur mantelet"
+      ]
+    }
+  },
+  {
+    "word": "marmoreal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "marmoreal beauty",
+        "marmoreal features"
+      ]
+    }
+  },
+  {
+    "word": "murrey",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "nosology",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "medical nosology",
+        "psychiatric nosology"
+      ]
+    }
+  },
+  {
+    "word": "oleum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "orchis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "early orchis",
+        "wild orchis"
+      ]
+    }
+  },
+  {
+    "word": "osculate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "osculate at a point",
+        "osculate each other"
+      ]
+    }
+  },
+  {
+    "word": "ouzel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ring ouzel",
+        "water ouzel"
+      ]
+    }
+  },
+  {
+    "word": "pacha",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the Turkish pacha",
+        "the ruling pacha"
+      ]
+    }
+  },
+  {
+    "word": "paeon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "parky",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a bit parky",
+        "rather parky outside"
+      ]
+    }
+  },
+  {
+    "word": "phylactery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a leather phylactery",
+        "wear a phylactery"
+      ]
+    }
+  },
+  {
+    "word": "picot",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "pontifex",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "psittacosis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "avian psittacosis",
+        "contract psittacosis"
+      ]
+    }
+  },
+  {
+    "word": "quartern",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "quartern loaf",
+        "a quartern of flour"
+      ]
+    }
+  },
+  {
+    "word": "quatorze",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "sackbut",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "salam",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "saveloy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "slubber",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "slubber the work",
+        "slubber over the details"
+      ]
+    }
+  },
+  {
+    "word": "sonatina",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "soth",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "in soth",
+        "the very soth"
+      ]
+    }
+  },
+  {
+    "word": "thali",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "vandyke",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a pointed vandyke",
+        "a neat vandyke"
+      ]
+    }
+  },
+  {
+    "word": "venter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "muscular venter",
+        "the muscle's venter"
+      ]
+    }
+  },
+  {
+    "word": "vulgate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "wireworm",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hyperinflation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "batik",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "sandpiper",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hydrology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "sepal",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 sepal과 petal을 한 글자 차이라고 하지만 s/p와 p/t 두 위치가 달라 철자 비교 안내를 확인해야 한다."
+  },
+  {
+    "word": "globalism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "absinth",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a glass of absinth",
+        "green absinth"
+      ]
+    }
+  },
+  {
+    "word": "airth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "allotrope",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "amative",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "amative poetry",
+        "amative passion"
+      ]
+    }
+  },
+  {
+    "word": "anacoluthon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an example of anacoluthon",
+        "use anacoluthon"
+      ]
+    }
+  },
+  {
+    "word": "ankylose",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ankylose a joint",
+        "ankylose over time"
+      ]
+    }
+  },
+  {
+    "word": "apodictic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "apodictic certainty",
+        "an apodictic assertion"
+      ]
+    }
+  },
+  {
+    "word": "apsis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the nearer apsis",
+        "the farther apsis"
+      ]
+    }
+  },
+  {
+    "word": "asafetida",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "asafetida powder",
+        "a pinch of asafetida"
+      ]
+    }
+  },
+  {
+    "word": "aureola",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a golden aureola",
+        "a radiant aureola"
+      ]
+    }
+  },
+  {
+    "word": "barcarole",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Venetian barcarole",
+        "a gentle barcarole"
+      ]
+    }
+  },
+  {
+    "word": "boscage",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dense boscage",
+        "shady boscage"
+      ]
+    }
+  },
+  {
+    "word": "brede",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an embroidered brede",
+        "a golden brede"
+      ]
+    }
+  },
+  {
+    "word": "brose",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "cachexia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cancer cachexia",
+        "severe cachexia"
+      ]
+    }
+  },
+  {
+    "word": "cachinnate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cachinnate loudly",
+        "cachinnate at the joke"
+      ]
+    }
+  },
+  {
+    "word": "cacodemon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a malicious cacodemon",
+        "a fearsome cacodemon"
+      ]
+    }
+  },
+  {
+    "word": "caoutchouc",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "natural caoutchouc",
+        "raw caoutchouc"
+      ]
+    }
+  },
+  {
+    "word": "catboat",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "catchpenny",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "catchpenny novels",
+        "catchpenny souvenirs"
+      ]
+    }
+  },
+  {
+    "word": "cayuse",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little cayuse",
+        "a tough cayuse"
+      ]
+    }
+  },
+  {
+    "word": "cerate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "white cerate",
+        "wax cerate"
+      ]
+    }
+  },
+  {
+    "word": "chichi",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a chichi restaurant",
+        "chichi boutiques"
+      ]
+    }
+  },
+  {
+    "word": "chirography",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "elegant chirography",
+        "beautiful chirography"
+      ]
+    }
+  },
+  {
+    "word": "choroid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "choroid layer",
+        "choroid inflammation"
+      ]
+    }
+  },
+  {
+    "word": "chrysalid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a butterfly chrysalid",
+        "a suspended chrysalid"
+      ]
+    }
+  },
+  {
+    "word": "cicatrix",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a surgical cicatrix",
+        "a healed cicatrix"
+      ]
+    }
+  },
+  {
+    "word": "cocos",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Cocos nucifera",
+        "the genus Cocos"
+      ]
+    }
+  },
+  {
+    "word": "corvus",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "Corvus corax",
+        "the genus Corvus"
+      ]
+    },
+    "why": "대표 뜻의 까마귓과는 과 수준 분류지만 Corvus는 까마귀속으로 상세 뜻·예문과 분류 계급이 다르다."
+  },
+  {
+    "word": "crenulate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "crenulate margin",
+        "crenulate leaves"
+      ]
+    }
+  }
+]

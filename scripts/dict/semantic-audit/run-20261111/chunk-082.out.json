@@ -1,0 +1,458 @@
+[
+  {
+    "word": "hallucination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jobless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skateboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tuft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "negativity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "secretarial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teapot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "balk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coinage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tangent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asterisk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endoscopic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mantelpiece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mulch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quarantine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greyhound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "louse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fiver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swimsuit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spaceship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constipation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whisker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inundate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stockbroker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thorny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waffle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hinterland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unqualified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whiteness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orbital",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ovation",
+    "verdict": "fix",
+    "why": "ovation은 청중의 열렬한 박수나 환호이며 일어서서 치는 것은 standing ovation이다. 기립을 필수 조건으로 만든 정의를 넓은 원뜻으로 바로잡고 기립박수 예문은 보존한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/ovation",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/ovation"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "기립박수, 큰 환호",
+        "to": "열렬한 박수, 큰 환호"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "to": "열렬한 박수·큰 환호 — 청중이 즐거움이나 찬성을 나타내며 크게 오래 치는 박수"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "to": "열렬한 박수·큰 환호 — 청중이 즐거움이나 찬성을 나타내며 크게 오래 치는 박수"
+      }
+    ]
+  },
+  {
+    "word": "ivy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multidisciplinary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nymph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "measles",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atrium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheekbone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psalm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunflower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boulevard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plumage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commons",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissociate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maroon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rescind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dunk",
+    "verdict": "fix",
+    "why": "Collins는 덩크슛을 뛰어올라 공을 골대 위에서 아래로 넣는 슛으로 설명하며 림 잡기를 필수 조건으로 두지 않는다. 정의에 추가된 림을 잡고라는 조건을 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/dunk",
+      "https://www.collinsdictionary.com/dictionary/english/dunk-shot"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "to": "(농구) 덩크슛하다 — 뛰어올라 공을 골대 위에서 아래로 직접 밀어 넣다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "to": "(농구) 덩크슛하다 — 뛰어올라 공을 골대 위에서 아래로 직접 밀어 넣다"
+      }
+    ]
+  },
+  {
+    "word": "pageant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "painstaking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pantry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cistern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contributory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maggot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grubby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "placenta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raffle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sledge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bailiff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bazaar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "septum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maniac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freestyle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consul",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "easel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pelt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perilous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "settee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snorkel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timeline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effigy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barbarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pessimism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allegory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duvet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eyelash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fricative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laurel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reddish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refuel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seafront",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surmount",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "counterpoint",
+    "verdict": "no_obvious_issue"
+  }
+]

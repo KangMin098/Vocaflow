@@ -1,0 +1,405 @@
+[
+  {
+    "word": "indecisive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chopstick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hummingbird",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kestrel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undercarriage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "litigate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rosary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aphasia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gallantry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "booby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repulsion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solstice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clitoris",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrivance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elegy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cicada",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dynamo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sycamore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "syncope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calligraphy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opportune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thereupon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wintertime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aerodrome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conservator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "croquet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instigator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "castrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hornet",
+    "verdict": "hold",
+    "why": "hornet은 말벌류를 가리키며 장수말벌은 특정 종(giant hornet)에 대응한다. top·상세뜻이 종 범위를 지나치게 좁히는지 생물학 일차출처 확인이 필요하다. 예문은 특정 종을 식별하지 않는다."
+  },
+  {
+    "word": "phylum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refraction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roulette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convocation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obstetrics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crofter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expressionism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eyeliner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flagstone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sleigh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trampoline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blogosphere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bulimia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vacationer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absinthe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aioli",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antedate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baobab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bibliophile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blackfly",
+    "verdict": "hold",
+    "why": "예문은 강가에서 사람을 괴롭히는 먹파리류(Simuliidae)로 보인다. 한국어 검정파리는 보통 다른 파리 분류군에 쓰이므로 검정파리 번역과 흑색 진딧물 보조뜻을 나눠 확인한다."
+  },
+  {
+    "word": "bluefish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bosun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chickadee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chigger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosmetology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "docudrama",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exothermic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "godhead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goshawk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hemophilia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypoallergenic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jacaranda",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macrobiotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macromolecule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nuthatch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obtrude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polymorphous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recuperative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrogress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roundworm",
+    "verdict": "hold",
+    "why": "회충·선충은 정상이나 상세뜻의 괄호는 모든 선충을 장내 기생충으로 한정한다. 비기생성 선충도 있으므로 회충 용법과 선충 전체 용법을 구별해 정의 범위를 확인한다."
+  },
+  {
+    "word": "satay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "secateurs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telegenic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ultraconservative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unicycle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broadsheet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coaxial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coriander",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightingale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "résumé",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biplane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inbox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nauseous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upswing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ejaculation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haiku",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "herder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overeat",
+    "verdict": "no_obvious_issue"
+  }
+]

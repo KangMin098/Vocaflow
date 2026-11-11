@@ -1,0 +1,213 @@
+[
+  {
+    "word": "principality",
+    "verdict": "fix",
+    "why": "Oxford는 principality를 prince가 통치하는 나라로 정의한다. duke에 해당하는 공작으로만 한정한 괄호를 prince로 명시하여 두 작위를 혼동하지 않게 한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/principality"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "공국 (공작이 다스리는 나라)",
+        "to": "공국 (prince가 통치하는 나라)"
+      }
+    ]
+  },
+  {
+    "word": "impurity",
+    "verdict": "hold",
+    "why": "현 예문은 물속 불순물 뜻이 정상이다. 도덕적 불순함을 배제한 노트의 별도 뜻 검증이 남아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hemlock",
+    "verdict": "hold",
+    "why": "소크라테스의 독과 솔송나무를 구별한 구조는 유지해야 한다. Conium과 Cicuta의 한국어 종명 대응을 기관 원전으로 확정하기 전에는 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "domesticated",
+    "verdict": "hold",
+    "why": "거위의 길들여짐 예문은 정상이나 가정생활에 익숙함을 배제한 노트가 상세 뜻과 충돌하여 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "infinitesimal",
+    "verdict": "hold",
+    "why": "수학 무한소의 양수 범위가 실수인지 초실수인지 명시되지 않았다. 초보 사전의 요약 관행과 수학 정의를 원전 대조하기 전에는 변경하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "capsize",
+    "verdict": "hold",
+    "why": "돌풍이 배를 뒤집었다는 상세 타동사 예문이 있어 노트의 자동사 한정이 불충분하다. 사전 문형 직접 확인이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "notary",
+    "verdict": "hold",
+    "why": "notary의 직무와 변호사 자격은 관할별로 달라 법조 전문가라는 정의를 단정 교정하지 않는다. 영미 차이의 공식 자격 근거가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "humouredly",
+    "verdict": "hold",
+    "why": "BrE humoredly 표기가 자체 노트의 미국식 설명과 충돌한다. 독립 humouredly와 합성 good-humouredly의 등재 범위를 확인한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "rosette",
+    "verdict": "hold",
+    "why": "돌 장미 무늬의 상세 뜻과 리본만이라는 노트가 충돌한다. 리본·식물 잎 배열 용법의 공식 근거 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "untying",
+    "verdict": "fix",
+    "why": "Oxford는 untying을 untie의 -ing형으로 제시하며 매듭이나 묶인 것을 푸는 타동사로 정의한다. 그녀가 신발끈을 푸는 예문에 필요한 능동 뜻을 추가하되 기존 풀어지는 뜻도 보존한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/untie"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "word": "enshrine",
+    "verdict": "hold",
+    "why": "규정에 권리를 명문화한다는 예문과 신성히 모시다 뜻 사이에 의미 범위 차이가 있다. 법적 보호 어의를 원전 확인 후 보완할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fealty",
+    "verdict": "hold",
+    "why": "진실에 대한 흔들리지 않는 헌신이라는 상세 예문이 있어 공개 맹세만이라는 노트는 지나치다. 독립 충성 뜻의 원전 확인이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "outlast",
+    "verdict": "hold",
+    "why": "사물의 지속 수명 예문은 정상이나 사람의 생존에 outlast를 배제할 근거가 확인되지 않아 노트 검토를 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "spect",
+    "verdict": "hold",
+    "why": "현 예문은 spect가 아닌 spec을 쓰고 축약 원어도 둘로 혼합되어 있다. 표제어의 고어·방언 가능성 검증 전에는 뜻을 추측하여 바꾸지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "defunct",
+    "verdict": "hold",
+    "why": "현 회사 예문은 정상이다. 사람의 죽음에 대한 고어 용법 배제의 정확성은 독립 사전 대조가 남아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "personification",
+    "verdict": "hold",
+    "why": "영문이 여성을 의인화의 대상으로 잡지만 번역은 정의를 여성으로 의인화했다고 옮긴다. personification of의 구문 근거 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shipboard",
+    "verdict": "hold",
+    "why": "shipboard romance의 일시성을 단어 자체의 독립 뜻으로 보기 어렵지만 관계의 실제 문맥은 정상이다. 삭제 없이 고칠 최소 경로를 원전으로 확인한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chronometer",
+    "verdict": "hold",
+    "why": "항해용 정밀 시계와 현대 인증 시계의 범위를 노트가 동일시한다. 역사적 chronometer 정의를 검증하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "stilt",
+    "verdict": "hold",
+    "why": "현 예문에는 이미 tall wooden stilts가 있어 노트의 on a tall stilt 지적이 낡았다. 사소한 참조 문구만의 수정은 이번 우선 확정 범위에서 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unbutton",
+    "verdict": "hold",
+    "why": "옷을 목적어로 하는 현재 예문은 맞지만 단추가 풀린다는 자동사 가능성을 노트가 배제한다. 공식 문형 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hoarfrost",
+    "verdict": "hold",
+    "why": "상고대와 흰서리의 기상학적 형성 차이를 원전 확인하지 못했다. 현 예문의 흰서리 묘사는 가능하여 과학 분류 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "biographical",
+    "verdict": "hold",
+    "why": "biographical과 bibliographical의 차이는 한 글자보다 많으므로 노트의 수량 표현이 의심된다. 뜻·예문은 정상이어서 철자 비교 교정은 후순위 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dropsy",
+    "verdict": "hold",
+    "why": "부종이라는 정의와 심부전으로 일괄 대응한 역사 예문의 범위가 다르다. 역사·의학 원전 확인 없이 현재 질병명으로 단정 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sickeningly",
+    "verdict": "fix",
+    "why": "기존 대표 예문은 표제어 없이 disgustingly만 쓰는 소문자 문장 조각이다. Oxford가 확인한 공포·역겨움의 정도 부사 뜻을 보여 주는 완결 예문으로 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/sickeningly"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "word": "coquet",
+    "verdict": "hold",
+    "why": "동사 시시덕거리다 예문은 정상이나 coquet 명사의 성별과 coquette 변형 관계가 불확실하다. 고어·이형 가능성을 보존하고 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

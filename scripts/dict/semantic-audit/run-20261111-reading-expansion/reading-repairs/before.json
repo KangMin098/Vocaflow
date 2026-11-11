@@ -1,0 +1,243 @@
+[
+  {
+    "word": "mw",
+    "pos": "abbreviation",
+    "primary_pos": "abbreviation",
+    "meaning_ko": "MW, 메가와트; 중파",
+    "example_en": "The new wind farm can produce up to fifty mw of power on a windy day.",
+    "example_ko": null,
+    "meanings_ko": [
+      {
+        "pos": "abbreviation",
+        "example": "The new solar farm will add 300 MW to the national grid.",
+        "meaning": "MW (megawatt) — 100만 와트 전력 단위",
+        "example_ko": "새 태양광 단지는 국가 전력망에 300메가와트를 더하게 된다."
+      },
+      {
+        "pos": "abbreviation",
+        "example": "You can hear the match commentary on MW as well as on FM.",
+        "meaning": "MW (medium wave) — 라디오 중파",
+        "example_ko": "그 경기 중계는 FM뿐 아니라 중파로도 들을 수 있다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "MW (megawatt) — 100만 와트 전력 단위",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "MW (medium wave) — 라디오 중파",
+        "sense_idx": 1
+      }
+    ],
+    "korean_learner_note": "메가와트는 대문자 MW, 밀리와트는 소문자 mW 로 백만 배 차이가 나므로 대소문자를 함부로 바꾸면 안 된다.",
+    "collocations": [],
+    "synonyms": null,
+    "ipa": null,
+    "updated_at": "2026-09-06 01:07:54.434931+00",
+    "archived": false,
+    "input_rn": 58
+  },
+  {
+    "word": "sublieutenant",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meaning_ko": "부사관, 부중위",
+    "example_en": "The young sublieutenant saluted and left the room.",
+    "example_ko": null,
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The young sublieutenant saluted and left the room.",
+        "meaning": "부사관, 부중위",
+        "v_level": 9,
+        "example_ko": "그 젊은 부중위는 경례를 하고 방을 나갔다."
+      }
+    ],
+    "senses": [],
+    "korean_learner_note": "해군 위관 계급이라 육군 계급으로 옮기면 틀리고, 영국식으로는 lieutenant 를 [lɛfˈtɛnənt] 로 읽는다.",
+    "collocations": [],
+    "synonyms": null,
+    "ipa": "ˌsʌbləˈtɛnənt",
+    "updated_at": "2026-09-06 01:34:00.698841+00",
+    "archived": false,
+    "input_rn": 365
+  },
+  {
+    "word": "tare",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meaning_ko": "풍량(용기 자체의 무게); 잡초, 가라지",
+    "example_en": "The cashier tared the scale before weighing the loose grain.",
+    "example_ko": null,
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Subtract the tare of the empty jar before recording the weight.",
+        "meaning": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "v_level": 11,
+        "example_ko": "무게를 기록하기 전에 빈 병 자체의 무게를 빼라."
+      },
+      {
+        "pos": "verb",
+        "example": "Place the bowl on the scale and tare it before adding flour.",
+        "meaning": "저울에 용기를 올린 뒤 0점을 맞추다",
+        "v_level": 11,
+        "example_ko": "그릇을 저울에 올리고 영점을 맞춘 다음 밀가루를 넣어라."
+      },
+      {
+        "pos": "noun",
+        "example": "In the parable the servants ask whether to pull up the tares.",
+        "meaning": "성경에 나오는 잡초, 가라지",
+        "v_level": 11,
+        "example_ko": "그 비유에서 종들은 가라지를 뽑아야 할지 묻는다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "용기·포장재의 무게를 뺀 자체 무게, 풍량",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "저울에 용기를 올린 뒤 0점을 맞추다",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "성경에 나오는 잡초, 가라지",
+        "sense_idx": 2
+      }
+    ],
+    "korean_learner_note": "동사로 '저울 0점 맞추다'는 실험실·요리에서 자주 쓰임.",
+    "collocations": [],
+    "synonyms": [
+      "darnel",
+      "bearded darnel",
+      "cheat",
+      "lolium temulentum"
+    ],
+    "ipa": "/tɛər/",
+    "updated_at": "2026-09-01 05:13:17.025744+00",
+    "archived": false,
+    "input_rn": 2893
+  },
+  {
+    "word": "gravelly",
+    "pos": "adverb",
+    "primary_pos": "adverb",
+    "meaning_ko": "자갈투성이의, 거친",
+    "example_en": "He spoke in a gravelly voice from years of smoking.",
+    "example_ko": null,
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "He spoke in a gravelly voice from years of smoking.",
+        "meaning": "자갈투성이의, 거친",
+        "v_level": 10,
+        "example_ko": "그는 오랜 흡연으로 갈라진 거친 목소리로 말했다."
+      }
+    ],
+    "senses": [],
+    "korean_learner_note": null,
+    "collocations": [],
+    "synonyms": [
+      "grating",
+      "rasping",
+      "raspy",
+      "rough",
+      "scratchy",
+      "pebbly",
+      "shingly"
+    ],
+    "ipa": "/ɡɹˈævəli/",
+    "updated_at": "2026-08-29 17:23:29.824126+00",
+    "archived": false,
+    "input_rn": 3937
+  },
+  {
+    "word": "fireball",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meaning_ko": "불덩이; 운석",
+    "example_en": "A bright fireball crossed the night sky and vanished behind the hills.",
+    "example_ko": null,
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A bright fireball crossed the night sky and vanished behind the hills.",
+        "meaning": "불덩이; 운석",
+        "v_level": 7,
+        "example_ko": "밝은 불덩이가 밤하늘을 가로지르더니 언덕 뒤로 사라졌다."
+      }
+    ],
+    "senses": [],
+    "korean_learner_note": null,
+    "collocations": [],
+    "synonyms": [
+      "powerhouse",
+      "human dynamo",
+      "ball of fire",
+      "bolide"
+    ],
+    "ipa": "/fˈaɪɚbˌɔl/",
+    "updated_at": "2026-09-01 05:08:29.268893+00",
+    "archived": false,
+    "input_rn": 4037
+  },
+  {
+    "word": "magma",
+    "pos": "noun",
+    "primary_pos": "noun",
+    "meaning_ko": "마그마, 용암",
+    "example_en": "Magma rises from deep within the Earth before erupting as lava.",
+    "example_ko": null,
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Magma rises from deep within the Earth before erupting as lava.",
+        "meaning": "마그마 (지하의 용융 암석)",
+        "example_ko": "마그마는 지구 깊은 곳에서 솟아올라 용암이 되어 분출한다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "n.",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "마그마 (지하의 용융 암석)",
+        "sense_idx": 0
+      }
+    ],
+    "korean_learner_note": "지표면 아래는 magma, 분출된 후는 lava — 구분 주의.",
+    "collocations": [
+      "magma chamber",
+      "molten magma",
+      "magma flow"
+    ],
+    "synonyms": null,
+    "ipa": "/mˈæɡmə/",
+    "updated_at": "2026-09-01 11:11:16.291992+00",
+    "archived": false,
+    "input_rn": 5588
+  }
+]

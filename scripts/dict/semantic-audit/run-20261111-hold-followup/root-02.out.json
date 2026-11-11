@@ -1,0 +1,266 @@
+[
+  {
+    "word": "malady",
+    "verdict": "hold",
+    "why": "질환의 문자적 뜻이 현재 상세에 있다. 비유 전용처럼 서술한 노트는 사전의 격식·문어 표시와 함께 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "crafty",
+    "verdict": "hold",
+    "why": "손재주 있는 상세 뜻을 노트가 부정한다. 현대 비격식 용법의 실제 등재를 확인한 뒤 기존 다의어를 보존해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "odor",
+    "verdict": "hold",
+    "why": "sweet odor 예문이 유효하더라도 노트의 대개 불쾌하다는 빈도 서술까지 틀렸다고 단정할 수 없어 정도·제한을 대조한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "weighty",
+    "verdict": "hold",
+    "why": "물리적 무게 뜻과 비유적 중대함이 상세에 공존한다. 물건에는 어색하다는 노트의 배제 범위를 공식 사전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "whereon",
+    "verdict": "hold",
+    "why": "틀린 뜻이라는 메타문장을 실제 conjunction 뜻으로 저장한 내부 충돌이 있으나 정상 역사적 용법 확인 없이 sense를 삭제·재창작하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "warlike",
+    "verdict": "hold",
+    "why": "전쟁 관련과 호전적 평가 뜻의 범위가 노트와 상충한다. 중립 뜻의 실제 등재를 원전 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "singly",
+    "verdict": "hold",
+    "why": "하나씩과 혼자서의 의미 범위를 구별하기 전 alone만 허용하는 노트의 변경을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "slander",
+    "verdict": "hold",
+    "why": "인쇄한 잡지 기사 예문과 말로 한 명예훼손 노트가 충돌한다. 법역·매체별 정의를 확인하고 예문을 안전하게 바꿀 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "undertone",
+    "verdict": "hold",
+    "why": "낮은 목소리가 in an undertone에서만이라는 구문 제한은 일반 소리 명사 용례와 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ordinarily",
+    "verdict": "hold",
+    "why": "평범하게라는 상세 예문은 정상 가능성이 높으나 빈도·방식 부사의 등재를 확인하기 전 해당 뜻을 제거하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "palpable",
+    "verdict": "hold",
+    "why": "실제 만져지는 덩이의 상세 의학 뜻과 물체에는 쓰지 않는다는 노트가 충돌해 전문 뜻을 보존하는 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "plod",
+    "verdict": "fix",
+    "why": "대표 동사 예문과 pos가 일치하도록 잘못된 primary_pos를 고치고, 실제 to plod를 명사라고 한 노트를 교체한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/plod"
+    ],
+    "changes": [
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "noun",
+        "to": "verb"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "동사 표제어지만 예문은 터덜터덜 걷는 길이라는 명사 용법이다. 동사로는 plod along·plod on 처럼 방향어와 함께 쓴다.",
+        "to": "대표 예문의 to plod는 '터덜터덜 걷다'라는 동사 용법이다. plod through the mud처럼 방향·장소 표현과 함께 쓰며, a plod는 무겁고 느린 걸음을 뜻하는 명사 용법이다."
+      }
+    ]
+  },
+  {
+    "word": "wrongly",
+    "verdict": "fix",
+    "why": "현재 spelled the word wrongly를 잘못 배제하는 동사 뒤 wrong 고정 규칙을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/wrongly"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "과거분사나 동사 앞에는 wrongly(wrongly accused), 동사 뒤에는 wrong(You guessed wrong)을 쓴다.",
+        "to": "'잘못, 부정확하게'라는 부사다. wrongly accused처럼 분사 앞에도, spell a word wrongly처럼 동사·목적어 뒤에도 쓸 수 있다. 동사 뒤에 온다는 이유만으로 반드시 wrong으로 바꾸지는 않는다."
+      }
+    ]
+  },
+  {
+    "word": "sash",
+    "verdict": "hold",
+    "why": "현재 창문 새시 상세 뜻이 유효한지 단독 명사와 sash window를 구별해 노트 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "systematic",
+    "verdict": "fix",
+    "why": "한 글자 차이라는 철자 수를 실제 두 글자 at 차이와 일치시킨다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/systematic"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "systemic(체계 전체에 퍼진)과 한 글자 차이로 뜻이 다르다. 빠짐없이 순서대로 하는 방식이 systematic.",
+        "to": "systemic(체계 전체에 퍼진)과 철자·뜻을 구별한다. systematic에서 at 두 글자를 빼면 systemic이 된다. systematic은 정해진 방법이나 계획에 따라 체계적으로 하는 것을 뜻한다."
+      }
+    ]
+  },
+  {
+    "word": "askance",
+    "verdict": "hold",
+    "why": "비스듬히 보는 상세 뜻과 부정하는 노트가 상충한다. 형용사 항목의 별도 유효성도 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "deuce",
+    "verdict": "fix",
+    "why": "테니스 40-40 점수를 배구에도 적용한 오류를 종목별로 구별하고, 공개 사본 전량 문맥에서 반복 확인한 카드·주사위·옛 구어의 악마 및 강조 용법을 대표 뜻에 보완한다.",
+    "sources": [
+      "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf",
+      "https://www.itftennis.com/en/about-us/organisation/tennis-glossary/",
+      "https://www.collinsdictionary.com/dictionary/english/deuce"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스(테니스·배구의 동점 상황); 2 끗 카드·주사위의 2; (옛 구어) 악마, 놀람·짜증·강조 표현"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황"
+      }
+    ]
+  },
+  {
+    "word": "collapsed",
+    "verdict": "hold",
+    "why": "정상 무너진 형용사는 보존한다. collapse의 의도적 타동사·수동태 용법을 공식 사전으로 대조해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "irritable",
+    "verdict": "hold",
+    "why": "현재 일시적 수면 부족·회의 예문은 유효하지만 노트는 타고난 성격만으로 한정한다. 성향·상태 구별의 공식 근거를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "richness",
+    "verdict": "hold",
+    "why": "부유함 상세 뜻과 이를 부정하는 노트가 상충한다. 부의 정도·풍요로움의 사용 범위를 원전 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "minutely",
+    "verdict": "hold",
+    "why": "세밀하게와 매분의 동형 발음·품사가 섞여 있다. 시간 뜻을 전면 부정하는 노트와 희귀 형용사 용례를 따로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pernicious",
+    "verdict": "hold",
+    "why": "서서히 해로운 일반 용법과 치명적 의학 뜻의 범위를 구별해야 하므로 즉각 피해 금지 노트를 추정으로 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "trusty",
+    "verdict": "hold",
+    "why": "사람과 물건 수식의 실제 범위를 확인해야 하며, 특혜 모범수 명사 뜻은 기존 그대로 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "continuance",
+    "verdict": "fix",
+    "why": "법원이 continuance를 허가한다는 실제 예문에 필요한 심리 연기 뜻을 기존 계속·지속과 함께 수록한다.",
+    "sources": [
+      "https://www.law.cornell.edu/wex/continuance"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "계속, 지속",
+        "to": "계속, 지속; (미국 법률) 심리·재판의 연기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "계속, 지속",
+        "to": "계속, 지속; (미국 법률) 심리·재판의 연기"
+      }
+    ]
+  },
+  {
+    "word": "spar",
+    "verdict": "fix",
+    "why": "실제 권투 동사 예문을 배의 활대 명사 예문으로 잘못 참조한 노트를 고친다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/spar"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "권투에서는 spar with ~ 로 with 를 붙인다. 예문처럼 배의 '활대'라는 전혀 다른 명사 뜻이 있어 문맥으로 갈라야 한다.",
+        "to": "대표 예문의 spar with a partner는 상대와 가볍게 치고받으며 권투 연습을 한다는 동사 용법이다. spar는 배의 돛대·활대에 쓰는 긴 원재나 항공기 날개보를 뜻하는 명사로도 쓰인다."
+      }
+    ]
+  }
+]

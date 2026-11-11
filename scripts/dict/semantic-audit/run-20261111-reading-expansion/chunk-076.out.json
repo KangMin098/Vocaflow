@@ -1,0 +1,859 @@
+[
+  {
+    "word": "underfund",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "finalist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fundraiser",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "opioid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "androgyne",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cha",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "creme",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "demystify",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "clarify",
+        "elucidate"
+      ]
+    }
+  },
+  {
+    "word": "disaggregate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "separate",
+        "break down"
+      ]
+    }
+  },
+  {
+    "word": "fiord",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "fjɔːd"
+    }
+  },
+  {
+    "word": "geezer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "microsystem",
+    "verdict": "hold",
+    "why": "정의에는 미세 전자·기계 시스템을 싣고 노트는 작은 기계 장치를 뜻하지 않는다고 단정하여 다의어 설명이 충돌한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "multisystem",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "naw",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "naw thanks",
+        "naw man"
+      ]
+    }
+  },
+  {
+    "word": "papillae",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "paternalistic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pheromone",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "propane",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "psychometric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "summate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "summate the scores",
+        "summate the values"
+      ]
+    }
+  },
+  {
+    "word": "zeta",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "resurface",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "reappear",
+        "reemerge"
+      ]
+    }
+  },
+  {
+    "word": "fundamentalism",
+    "verdict": "hold",
+    "why": "-ism이라는 형태만으로 관사 없이 쓴다고 단정한 노트는 특정 유형을 가리키는 용법을 배제할 수 있어 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "ambit",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "within the ambit",
+        "outside the ambit"
+      ]
+    }
+  },
+  {
+    "word": "aphrodisiac",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a natural aphrodisiac",
+        "a powerful aphrodisiac"
+      ]
+    }
+  },
+  {
+    "word": "arboretum",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a public arboretum",
+        "a university arboretum"
+      ]
+    }
+  },
+  {
+    "word": "atoll",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "desertification",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dichotomous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "binary",
+        "bipartite"
+      ]
+    }
+  },
+  {
+    "word": "entree",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "main entree",
+        "entree selection"
+      ]
+    }
+  },
+  {
+    "word": "grizzle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "grizzle about dinner",
+        "grizzle all night"
+      ]
+    }
+  },
+  {
+    "word": "impressionistic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "impressionistic account",
+        "impressionistic painting"
+      ]
+    }
+  },
+  {
+    "word": "ligand",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "linchpin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a crucial linchpin",
+        "the linchpin of defense"
+      ]
+    }
+  },
+  {
+    "word": "matte",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "matte finish",
+        "matte lipstick"
+      ]
+    }
+  },
+  {
+    "word": "nee",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ophthalmology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "palais",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dance palais",
+        "a public palais"
+      ]
+    }
+  },
+  {
+    "word": "parietal",
+    "verdict": "hold",
+    "why": "단독으로 쓰지 않는다는 노트가 별도 명사 뜻 두정골 및 서술 용법과 충돌할 수 있어 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "phenotypic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "phenotypic variation",
+        "phenotypic traits"
+      ]
+    }
+  },
+  {
+    "word": "randy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "feeling randy",
+        "a randy old man"
+      ]
+    }
+  },
+  {
+    "word": "reify",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "concretize",
+        "objectify"
+      ]
+    }
+  },
+  {
+    "word": "remediate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "remediate contaminated soil",
+        "remediate the site"
+      ]
+    }
+  },
+  {
+    "word": "reprise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a musical reprise",
+        "a brief reprise"
+      ]
+    }
+  },
+  {
+    "word": "salivate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "salivate over food",
+        "begin to salivate"
+      ]
+    }
+  },
+  {
+    "word": "saracen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "saute",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "saute the onions",
+        "saute in butter"
+      ]
+    }
+  },
+  {
+    "word": "socialite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subduct",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "supranational",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tensor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "thoracic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "thoracic surgery",
+        "thoracic cavity"
+      ]
+    }
+  },
+  {
+    "word": "trophic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "umpteen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "umpteen times",
+        "umpteen years"
+      ]
+    }
+  },
+  {
+    "word": "wizen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wizen with age",
+        "wizen in the sun"
+      ]
+    }
+  },
+  {
+    "word": "yesteryear",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the stars of yesteryear",
+        "the fashions of yesteryear"
+      ]
+    }
+  },
+  {
+    "word": "acetic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "analgesia",
+    "verdict": "hold",
+    "why": "anesthesia를 의식과 모든 감각의 전체 차단으로 단정한 노트는 국소마취·부위마취와 맞지 않아 공식 의학 자료 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "bicuspid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "upper bicuspid",
+        "lower bicuspid"
+      ]
+    }
+  },
+  {
+    "word": "butch",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a butch haircut",
+        "butch appearance"
+      ]
+    }
+  },
+  {
+    "word": "cantata",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a sacred cantata",
+        "a secular cantata"
+      ]
+    }
+  },
+  {
+    "word": "catharsis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "emotional catharsis",
+        "a sense of catharsis"
+      ]
+    }
+  },
+  {
+    "word": "chamomile",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chamomile tea",
+        "chamomile flowers"
+      ]
+    }
+  },
+  {
+    "word": "chem",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cinematographer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a renowned cinematographer",
+        "an experienced cinematographer"
+      ]
+    }
+  },
+  {
+    "word": "cornpone",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cornpone bread",
+        "homemade cornpone"
+      ]
+    }
+  },
+  {
+    "word": "counterclaim",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "disequilibrium",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "imbalance",
+        "instability"
+      ]
+    }
+  },
+  {
+    "word": "electrolysis",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gesso",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gizmo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "electronic gizmo",
+        "a handy gizmo"
+      ]
+    }
+  },
+  {
+    "word": "gnostic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hackle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hackle feathers",
+        "a hackle fly"
+      ]
+    }
+  },
+  {
+    "word": "hydrochloric",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "inertial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "insouciant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "insouciant shrug",
+        "insouciant attitude"
+      ]
+    }
+  },
+  {
+    "word": "intension",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the intension of concepts",
+        "intension and extension"
+      ]
+    }
+  },
+  {
+    "word": "interferometer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "jive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "jive music",
+        "talk jive"
+      ]
+    }
+  },
+  {
+    "word": "lexicography",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "litmus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "litmus paper",
+        "litmus test"
+      ]
+    }
+  },
+  {
+    "word": "littoral",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "littoral zone",
+        "littoral waters"
+      ]
+    }
+  },
+  {
+    "word": "lupus",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mig",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "obsidian",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "outmanoeuvre",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "outmanoeuvre political rivals",
+        "outmanoeuvre the opposition"
+      ]
+    }
+  },
+  {
+    "word": "piggyback",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ride piggyback",
+        "carry someone piggyback"
+      ]
+    }
+  },
+  {
+    "word": "pointe",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "poncho",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quadratic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "quadratic equation",
+        "quadratic function"
+      ]
+    }
+  },
+  {
+    "word": "rad",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "totally rad",
+        "a rad skateboard"
+      ]
+    }
+  },
+  {
+    "word": "scrotum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "slapstick",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "spanner",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "adjustable spanner",
+        "a ring spanner"
+      ]
+    }
+  },
+  {
+    "word": "sputum",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sputum sample",
+        "sputum culture"
+      ]
+    }
+  },
+  {
+    "word": "weft",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "weft threads",
+        "warp and weft"
+      ]
+    }
+  },
+  {
+    "word": "whammy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "double whammy",
+        "triple whammy"
+      ]
+    }
+  },
+  {
+    "word": "worrisome",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "worrisome trend",
+        "worrisome symptoms"
+      ]
+    }
+  },
+  {
+    "word": "reservist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "adenoid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "adenoid tissue",
+        "adenoid enlargement"
+      ]
+    }
+  }
+]

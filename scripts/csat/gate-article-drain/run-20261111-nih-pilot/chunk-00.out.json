@@ -1,0 +1,98 @@
+[
+  {
+    "id": "00dbd718-93d0-436a-85b2-df82f82ef7e0",
+    "source_updated_at": "2026-09-25 09:12:19.21466+00",
+    "body_sha256": "860762e611e1df4f91022c6929b88264bf2a202bdcb262edfffd539aca60b1fa",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "health",
+    "uses": [
+      "argument",
+      "structured",
+      "vocab"
+    ],
+    "why": "건강한 식사의 기본 원칙과 작은 변화의 실천 이유를 설명하며 특집 읽기를 권하는 목적이 본문 안에서 선다."
+  },
+  {
+    "id": "1092fc3f-0e9e-465f-94a7-a846a6f3c204",
+    "source_updated_at": "2026-09-25 09:12:21.399824+00",
+    "body_sha256": "612792ad79b9ad87cf462bb7d80d598d3727f35e5d7dd991a35183e4a6fe5595",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "reject",
+    "genre": "obsolete-fact",
+    "uses": [],
+    "why": "두 살부터 완두콩 크기의 불소치약을 권하는 대목은 현재 세 살 미만에 쌀알 크기를 권하는 CDC 지침과 달라 그대로 게시할 수 없다."
+  },
+  {
+    "id": "11e2f3db-5460-4e06-8f8c-88311c898d96",
+    "source_updated_at": "2026-09-25 09:12:22.022301+00",
+    "body_sha256": "cb5ae663472fcaacf2fe822815873ada1c99a5b3d6288adf36ca66ff2ee94f3e",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "health",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "두통의 개인차와 기록의 필요성을 연결하고 갑작스러운 심한 두통의 진료 경고까지 제시해 자족적인 건강 설명문이 된다."
+  },
+  {
+    "id": "18d6fafe-3768-448b-a132-a37e6f4022a9",
+    "source_updated_at": "2026-09-25 09:12:22.448088+00",
+    "body_sha256": "6dd8b8f816d7dee8207e15e2744396742e0122d9a657111d4507316ba4b0c851",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "food",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "세척과 분리 및 가열과 냉장의 이유를 식중독 예방이라는 한 목적 아래 연결해 음식 안전의 원칙을 독립적으로 설명한다."
+  },
+  {
+    "id": "366c2fc3-a70d-44e5-bc7b-e53aadfd11c2",
+    "source_updated_at": "2026-09-25 09:12:27.245212+00",
+    "body_sha256": "70acab4f964f1ea3febffdb410e516ad0aa742657ac173019220c22809b982db",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "food",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "영양소를 맞춘 두 식단의 교차 실험과 체중 변화 및 건강한 식품 접근의 한계를 차례로 설명해 연구 결과와 해석이 한 편으로 선다."
+  },
+  {
+    "id": "3bff41ac-80e3-47d7-9d0f-ff4b7797f8e1",
+    "source_updated_at": "2026-09-25 09:12:28.168238+00",
+    "body_sha256": "d8010e213b58c09816d0b80ff18442994813e59afb2b7e29ebf70b84bc222dc3",
+    "kind": "content",
+    "basis": "full",
+    "criteria_version": 6,
+    "verdict": "use",
+    "genre": "psychology",
+    "uses": [
+      "argument",
+      "structured",
+      "factual",
+      "vocab"
+    ],
+    "why": "현재 경험에 주의를 돌리는 마음챙김의 뜻을 연구 사례와 식사 및 일상 실천으로 확장해 건강 관련 가능성을 신중하게 설명한다."
+  }
+]

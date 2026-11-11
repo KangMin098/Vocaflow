@@ -1,7 +1,7 @@
 # J07 R5 1팩 — 사람 검수 시트 (2026-11-10 · 원자료에서 생성)
 
 > **상태: 미검수.** 모든 「제안 Gold」는 AI 가 만든 값이고, 결정란은 비어 있다. 사람이 기입하기 전에는 `human-reviewed` 로 기록하지 않는다.
-> 생성 입력: `apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json` · 파일 SHA-256 `682dfbd97fa8c2317315f3458d11d24033364afee980d78331c03da5563e2846` · 세트 `r5-central-meaning.v3` · TASK `r.central_meaning`. 문장·선택지 번호는 1부터(①~⑤), 괄호 안 raw index 는 0부터.
+> 생성 입력: `apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json` · 파일 SHA-256 `b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3` · 세트 `r5-central-meaning.v4.2` · TASK `r.central_meaning`. 문장·선택지 번호는 1부터(①~⑤), 괄호 안 raw index 는 0부터.
 > 해시 규약: body/gold 는 UTF-8 JSON 키 정렬 canonical(배열 순서 유지) SHA-256 — gold packet·manifest 와 같은 규약.
 
 ## 구분
@@ -26,7 +26,7 @@
 
 ### r5-cm-ind-1 — independent_check (평가)
 
-- 원자료 위치 `/items/3` · 지문 그룹 `r5cm-i1` · body canonical SHA-256 `66a0e4c6776869b433673871302db05e24e17841225d13139d6cb279131eb8f3` · gold canonical SHA-256 `ee52e461aec4926c657d30a2ecc5d44b205855a0280464d079b12164fac89946`
+- 원자료 위치 `/items/3` · 지문 그룹 `r5cm-i1` · body canonical SHA-256 `745c5faa0c4eed87757c98983a93dc75cc8c1c0c662c2d2333d57057b9361235` · gold canonical SHA-256 `e36a9becdfe6bcc199e0586958ae6215903afd6322f25a1a2a3c4023557b0bf9`
 
 **지문**
 
@@ -34,7 +34,7 @@
 2. The intention is good, but it may take away something valuable.
 3. Periods of boredom push children to invent their own games, stories, and projects.
 4. When nothing is provided, the mind starts to look for something to do, and that search is where creativity often begins.
-5. In one study, adults who first spent fifteen minutes copying numbers from a list later listed more uses for a paper cup than those who had not.
+5. In one study, adults who first spent fifteen minutes copying numbers from a list later listed more uses for a plastic cup than those who had not.
 6. A certain amount of unplanned, even dull, time is therefore something children need rather than something to be avoided.
 
 **발문** 다음 글의 요지로 가장 적절한 것은?
@@ -44,7 +44,7 @@
 - ① 아이들의 하루를 다양한 활동으로 채워 주어야 한다.
 - ② 지루한 반복 작업은 아이들의 집중력을 높인다.
 - ③ 아이들에게는 계획되지 않은 지루한 시간이 어느 정도 필요하다.
-- ④ 창의성은 타고난 재능보다 노력으로 길러진다.
+- ④ 창의성은 지루함을 견디는 참을성에서 생겨난다.
 - ⑤ 부모는 아이와 함께 놀이를 만들어야 한다.
 
 **제안 Gold (AI 작성 · 사람 미확정)**
@@ -52,15 +52,15 @@
 - 정답: ③ — 아이들에게는 계획되지 않은 지루한 시간이 어느 정도 필요하다.
 - 요지: 아이에게는 계획되지 않은 지루한 시간이 어느 정도 필요하다.
 - 주장 문장: 6번(raw 5) · 재진술: 없음
-- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 이견: 2번(raw 1) · 반대 견해: 1번(raw 0)
+- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 뒷받침 유보(골라도·안 골라도 채점 안 함): 2번(raw 1) · 반대 견해: 1번(raw 0)
 - 관계 확인: 5번(raw 4) = `example`
 
 **오답 설계 (gold.distractors 원문)**
 
 - ① `opposed_view` — 필자가 문제 삼는 부모의 행동(1번)을 그대로 권했다.
 - ② `distorted` — 실험(5번)의 결과(쓰임새를 더 많이 떠올림)를 집중력이 높아진 것으로 바꿨다.
-- ④ `off_text` — 재능과 노력의 비교는 글에 없다.
-- ⑤ `off_text` — 부모가 놀이를 만들어 주라는 말은 없다 — 오히려 아이가 스스로 만든다(3번).
+- ④ `distorted` — 빈 시간이 스스로 할 일을 찾게 해 창의성이 시작된다(4번)는 설명을, 지루함을 참고 견디는 태도가 창의성을 만든다는 다른 원인으로 바꿨다.
+- ⑤ `off_text` — 부모가 아이와 함께 놀이를 만들어 주라는 처방은 글에 없다 — 오히려 아이가 스스로 만든다(3번).
 
 **Gold 판정 (사람이 기입 · 비어 있음)**
 
@@ -82,7 +82,7 @@
 
 ### r5-cm-ind-2 — independent_check (평가)
 
-- 원자료 위치 `/items/4` · 지문 그룹 `r5cm-i2` · body canonical SHA-256 `4c0bc5ffcbda9310620faf3049ed3ac0d02081bf466d7ae9777e22e950912227` · gold canonical SHA-256 `548575cb5ad089792b5de6aa3f5a6bc6e4430cdc6f8cab84abbc1b8ed297bb87`
+- 원자료 위치 `/items/4` · 지문 그룹 `r5cm-i2` · body canonical SHA-256 `4c0bc5ffcbda9310620faf3049ed3ac0d02081bf466d7ae9777e22e950912227` · gold canonical SHA-256 `d316130ee9bc4c55322f6bc2cd0f2df62a9956b12530aaba497e92bd4d0f7b4c`
 
 **지문**
 
@@ -108,13 +108,13 @@
 - 정답: ② — 스스로 길을 찾지 않으면 주변 공간을 이해하는 힘이 줄어들 수 있다.
 - 요지: 길 안내 기기에 기대면 우리가 사는 곳을 이해하는 능력이 약해질 수 있다.
 - 주장 문장: 1번(raw 0) · 재진술: 없음
-- 뒷받침: 2번(raw 1), 3번(raw 2), 5번(raw 4), 6번(raw 5) · 이견: 없음 · 반대 견해: 4번(raw 3)
+- 뒷받침: 2번(raw 1), 3번(raw 2), 5번(raw 4), 6번(raw 5) · 뒷받침 유보(골라도·안 골라도 채점 안 함): 없음 · 반대 견해: 4번(raw 3)
 - 관계 확인: 4번(raw 3) = `opposed`
 
 **오답 설계 (gold.distractors 원문)**
 
 - ① `off_text` — 안전은 글에 나오지 않는다.
-- ③ `too_narrow` — 반론을 반박하는 근거 하나(5번)만 옮기고 ‘믿을 수 없다’로 단정해 과장했다.
+- ③ `distorted` — 반론을 반박하는 근거 하나(5번)만 옮기고 ‘믿을 수 없다’로 단정해 과장했다.
 - ④ `off_text` — 글은 지도를 직접 그리라는 방법이나 일반 기억력 향상이라는 목표를 제시하지 않는다. 길 안내 의존과 공간 이해에 관한 논의를 글에 없는 처방으로 바꿨다.
 - ⑤ `opposed_view` — 필자가 반박하는 생각(4번)이다.
 
@@ -138,14 +138,14 @@
 
 ### r5-cm-transfer-1 — transfer (평가)
 
-- 원자료 위치 `/items/5` · 지문 그룹 `r5cm-x1` · body canonical SHA-256 `b19885df5942c5a6521754e9d87f8040ff204be84f87f6385ff79075beddb67c` · gold canonical SHA-256 `1a0800018bc69ca3455343b1f7c4351dbd5eb46c8d9fa83569055aecdf2a8662`
+- 원자료 위치 `/items/5` · 지문 그룹 `r5cm-x1` · body canonical SHA-256 `24a905b6c355cb047543bfc1b5666fc3c450de2463bfd81a478baadbf07f2202` · gold canonical SHA-256 `dfad2fdf7fbd7667a2e5eaafc0ea976edb5cf618ebb6c89efd04b75691268fda`
 
 **지문**
 
 1. Imagine a group of shoppers who trust a drink more after seeing the word "natural" on its label.
-2. They treat the word as if it guaranteed that the drink were healthier or safer.
+2. They treat the word as if it were a guarantee of health or safety.
 3. The word alone, however, does not describe which ingredients are inside the drink.
-4. The imagined drink could still contain a long list of sweeteners and additives.
+4. Such a drink could still contain a long list of sweeteners and additives.
 5. The word, in short, tells buyers far less than they believe it does.
 6. Reading the list of ingredients is a much more reliable way to judge what is inside the package.
 
@@ -164,7 +164,7 @@
 - 정답: ② — The Empty Promise of the "Natural" Label
 - 요지: 'natural' 표시는 소비자가 믿는 것보다 훨씬 적은 것을 알려 준다.
 - 주장 문장: 5번(raw 4) · 재진술: 없음
-- 뒷받침: 3번(raw 2), 4번(raw 3) · 이견: 1번(raw 0), 6번(raw 5) · 반대 견해: 2번(raw 1)
+- 뒷받침: 3번(raw 2), 4번(raw 3) · 뒷받침 유보(골라도·안 골라도 채점 안 함): 1번(raw 0) · 반대 견해: 2번(raw 1)
 - 관계 확인: 4번(raw 3) = `example`
 
 **오답 설계 (gold.distractors 원문)**
@@ -194,7 +194,7 @@
 
 ### r5-cm-transfer-2 — transfer (평가)
 
-- 원자료 위치 `/items/6` · 지문 그룹 `r5cm-x2` · body canonical SHA-256 `a57379d8818abedbbd97021b7a859eb0c8071f147122d1f23550cb8504eca599` · gold canonical SHA-256 `83bc5d57a47751e48b17149409badc819eb727e3477591f76d0059467f0f3b6c`
+- 원자료 위치 `/items/6` · 지문 그룹 `r5cm-x2` · body canonical SHA-256 `61403562d698e1efba78090e0507a9555153f51f62e62e1b0a9bcf2de1539d4c` · gold canonical SHA-256 `52f14fe88a467ee78a5b6898ad73d0caba20678f51fb2787c422e155f6f1339a`
 
 **지문**
 
@@ -209,24 +209,24 @@
 
 **선택지**
 
-- ① the stress students feel before exams
+- ① why memorizing more material matters more than organizing ideas
 - ② the difficulty of explaining ideas in simple words
-- ③ how expecting to explain something can deepen your own understanding
+- ③ how expecting to explain something can deepen one's own understanding
 - ④ the best way for teachers to design tests
 - ⑤ why exams are a poor way to measure learning
 
 **제안 Gold (AI 작성 · 사람 미확정)**
 
-- 정답: ③ — how expecting to explain something can deepen your own understanding
+- 정답: ③ — how expecting to explain something can deepen one's own understanding
 - 요지: 남에게 설명할 준비를 하며 공부하면 더 깊이 배운다.
 - 주장 문장: 2번(raw 1) · 재진술: 6번(raw 5)
-- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 이견: 1번(raw 0) · 반대 견해: 없음
+- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 뒷받침 유보(골라도·안 골라도 채점 안 함): 없음 · 반대 견해: 없음
 - 관계 확인: 5번(raw 4) = `example`
 
 **오답 설계 (gold.distractors 원문)**
 
-- ① `off_text` — 시험 스트레스는 글에 없다.
-- ② `too_narrow` — 근거 하나(4번)를 주제로 삼았다.
+- ① `reversed` — 가르칠 준비는 생각을 순서 있게 조직하고 연결을 찾게 한다(3번)는 글을, 분량을 더 외우는 일이 조직화보다 중요하다는 반대 판단으로 뒤집었다.
+- ② `distorted` — 단순한 말로 설명할 때 이해의 빈틈이 드러난다(4번)는 근거를 설명이 어렵다는 진술로 바꿨다.
 - ④ `off_text` — 교사의 시험 설계는 글에 없다.
 - ⑤ `distorted` — 시험 대비와 가르칠 준비를 비교한 글을 시험 자체를 비판하는 글로 바꿨다.
 
@@ -250,7 +250,7 @@
 
 ### r5-cm-ind-3 — independent_check (평가)
 
-- 원자료 위치 `/items/9` · 지문 그룹 `r5cm-i3` · body canonical SHA-256 `c542bcb6cce123783711694baf5bd27f213c6271f87cd484fc6c4df255dca390` · gold canonical SHA-256 `5a313b22ec511ea616e95b2d81152b9e9c94c22e5e9ee11ce84f90e7751cc593`
+- 원자료 위치 `/items/9` · 지문 그룹 `r5cm-i3` · body canonical SHA-256 `79a3ed382361ccf5599b4853afbffebae1f570c6a42bdead7584f2fff57b0661` · gold canonical SHA-256 `12aa10c2032173c930bbe0cf2327bf26d6c0d10c049853cd987d4afae8216da5`
 
 **지문**
 
@@ -258,17 +258,17 @@
 2. Imagine a baker who memorizes the color of every bowl and the position of every spoon used to make a cake.
 3. When the kitchen is rearranged, those incidental details do not tell her which mixing and baking steps to follow.
 4. Remembering the order of the mixing and baking steps would still help her make the cake in the new kitchen.
-5. She need not forget the bowls and spoons; she can set them aside in thought while recalling the steps that matter.
+5. She need not forget the bowls and spoons; she can simply leave them in the background while recalling the steps that matter.
 6. Useful remembering, then, involves selecting information for the present task rather than reproducing every detail of a past scene.
 
 **발문** 다음 글의 요지로 가장 적절한 것은?
 
 **선택지**
 
-- ① 좋은 기억력은 모든 일을 정확하게 떠올리는 능력이다.
+- ① 좋은 기억력은 모든 세부를 정확하게 떠올리는 능력이다.
 - ② 기억은 현재 과제에 필요한 정보를 골라 쓸 때 더 유용해질 수 있다.
 - ③ 사람의 얼굴을 잘 기억하려면 반복해서 보아야 한다.
-- ④ 나이가 들수록 기억력이 떨어지는 것은 자연스럽다.
+- ④ 작업에 필요한 도구의 위치를 외우는 것이 요리 솜씨의 핵심이다.
 - ⑤ 기억을 정확하게 하려면 세부 사항에 집중해야 한다.
 
 **제안 Gold (AI 작성 · 사람 미확정)**
@@ -276,14 +276,14 @@
 - 정답: ② — 기억은 현재 과제에 필요한 정보를 골라 쓸 때 더 유용해질 수 있다.
 - 요지: 유용한 기억은 과거의 모든 세부를 그대로 재현하기보다 현재 과제에 맞는 정보를 선택해 쓰는 데 달려 있다.
 - 주장 문장: 6번(raw 5) · 재진술: 없음
-- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 이견: 2번(raw 1) · 반대 견해: 1번(raw 0)
+- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 뒷받침 유보(골라도·안 골라도 채점 안 함): 2번(raw 1) · 반대 견해: 1번(raw 0)
 - 관계 확인: 4번(raw 3) = `example`
 
 **오답 설계 (gold.distractors 원문)**
 
 - ① `opposed_view` — 필자가 반박하는 통념(1번)을 그대로 옮겼다.
 - ③ `off_text` — 같은 얼굴을 반복해서 보라는 방법은 글에 없다. 글은 제빵사의 가상 사례로 과제에 필요한 기억을 선택하는 일을 설명한다.
-- ④ `off_text` — 나이와 기억력의 관계는 글에 없다.
+- ④ `reversed` — 도구의 위치 같은 부수적 세부는 새 주방에서 도움이 안 된다(3번)고 했는데, 그것을 외우는 일을 핵심으로 뒤집었다.
 - ⑤ `distorted` — 세부에 주의를 기울여 정확한 회상을 높이라는 처방은 현재 과제에 맞춰 정보를 고르는 유용성의 논점을 다른 목표로 바꾼다.
 
 **Gold 판정 (사람이 기입 · 비어 있음)**
@@ -306,15 +306,15 @@
 
 ### r5-cm-ind-4 — independent_check (평가)
 
-- 원자료 위치 `/items/10` · 지문 그룹 `r5cm-i4` · body canonical SHA-256 `40ad4c5e7d5d6a243912410279a4c048dce656c545093658e709b862936fb2fd` · gold canonical SHA-256 `1964dbf57a9fed5c3ff1689e273c33f4601b86255215a38456b8b46f5d29d9f4`
+- 원자료 위치 `/items/10` · 지문 그룹 `r5cm-i4` · body canonical SHA-256 `a8aaa7cc808145bbcd6022c14a9781ae88bdc94f2a68523d8cab9c6adb35144e` · gold canonical SHA-256 `5bf39bdbc1fb2bd9d14d7ba43a847a8c328f59c63e987b6d463109e4121df071`
 
 **지문**
 
 1. A city that wants fewer traffic jams usually decides to build more roads.
 2. For a short while, driving does become faster on the new lanes.
 3. But the easier trips soon persuade more people to drive, and some who used to take the bus switch to their cars.
-4. Within a few years the new roads are as crowded as the old ones were.
-5. When one city closed a busy highway for repairs, many drivers simply chose other routes or other ways to travel, and overall traffic did not get worse.
+4. Within a few years the new roads are often as crowded as the old ones were.
+5. Imagine a city that closes a busy highway for repairs: many drivers would simply choose other routes or other ways to travel, and overall congestion need not get worse.
 6. Adding road space, then, tends to create more traffic rather than reduce it.
 
 **발문** 다음 글의 요지로 가장 적절한 것은?
@@ -324,7 +324,7 @@
 - ① 도로를 늘리면 교통 체증이 줄기보다 오히려 교통량이 늘어난다.
 - ② 도로 공사 기간에는 운전자들이 불편을 겪는다.
 - ③ 대중교통 요금을 낮추면 버스 이용자가 늘어난다.
-- ④ 새 도로는 처음 몇 년 동안 운전을 빠르게 해 준다.
+- ④ 새 도로는 잠시 동안 운전을 빠르게 해 준다.
 - ⑤ 도시는 교통 체증을 줄이기 위해 도로를 더 지어야 한다.
 
 **제안 Gold (AI 작성 · 사람 미확정)**
@@ -332,12 +332,12 @@
 - 정답: ① — 도로를 늘리면 교통 체증이 줄기보다 오히려 교통량이 늘어난다.
 - 요지: 도로 공간을 늘리면 교통이 줄기보다 오히려 더 많은 교통이 생긴다.
 - 주장 문장: 6번(raw 5) · 재진술: 없음
-- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 이견: 2번(raw 1) · 반대 견해: 1번(raw 0)
+- 뒷받침: 3번(raw 2), 4번(raw 3), 5번(raw 4) · 뒷받침 유보(골라도·안 골라도 채점 안 함): 2번(raw 1) · 반대 견해: 1번(raw 0)
 - 관계 확인: 3번(raw 2) = `reason`
 
 **오답 설계 (gold.distractors 원문)**
 
-- ② `off_text` — 공사 기간의 불편은 글이 다루지 않는다 — 5번은 오히려 교통이 나빠지지 않았다고 한다.
+- ② `off_text` — 공사 기간 운전자의 불편은 글이 다루지 않는다 — 글은 도로 용량이 바뀔 때 이용자가 어떻게 적응하는지를 말한다(5번).
 - ③ `off_text` — 버스 요금 이야기는 글에 없다.
 - ④ `too_narrow` — 잠깐 빨라진다는 부분(2번)만 떼어 내 결론처럼 만들었다.
 - ⑤ `opposed_view` — 필자가 문제 삼는 도시의 선택(1번)을 그대로 권했다.
@@ -366,16 +366,16 @@
 
 ### r5-cm-teach-1 — model_explanation (교수)
 
-- 원자료 위치 `/items/0` · 지문 그룹 `r5cm-t1` · body canonical SHA-256 `68dc5d1ed235452677d01eb49be550693b85c81f30093376b9764d9afda4e91c` · gold canonical SHA-256 `d4d407199b4a89c8da07786a43e6dd2acc227d1a830dc64dcfdb01f917036198`
+- 원자료 위치 `/items/0` · 지문 그룹 `r5cm-t1` · body canonical SHA-256 `035f61f9f9f8629bb3799b105ec7f1834a51e6a93c54a46b8356c39e06974faf` · gold canonical SHA-256 `d4d407199b4a89c8da07786a43e6dd2acc227d1a830dc64dcfdb01f917036198`
 
 **지문**
 
 1. Many learners treat errors during practice as signs that they are not yet ready to perform.
 2. They slow down, choose only easy tasks, and feel relieved when nothing goes wrong.
-3. Yet a practice session without mistakes usually teaches very little.
-4. In fact, errors made while practicing are among the most useful information a learner can get.
-5. Each mistake shows exactly where current skill ends, so attention can be directed to that point instead of being spread over what is already known.
-6. Researchers who study musicians, for example, find that the best performers spend most of their practice time on the passages they still play poorly.
+3. Yet a practice session that repeats only easy, familiar tasks without mistakes often teaches very little.
+4. In fact, errors made while practicing are some of the most useful information a learner can get.
+5. A mistake can show where current skill still falls short, so attention can be directed to that point instead of being spread over what is already known.
+6. Researchers who study musicians, for example, describe skilled performers stopping at the exact spot where an error occurs and working on that passage until it is played correctly.
 7. In other words, a mistake in practice is not a failure but a map of what to learn next.
 
 **발문** 다음 글의 요지로 가장 적절한 것은?
@@ -384,7 +384,7 @@
 
 - ① 연습 중의 실수는 다음에 배울 지점을 알려 주는 유용한 정보이다.
 - ② 실수를 줄이려면 쉬운 과제부터 차근차근 연습해야 한다.
-- ③ 뛰어난 음악가는 연습 시간의 대부분을 어려운 부분에 쓴다.
+- ③ 뛰어난 음악가는 틀린 곳에서 멈추고 그 부분을 바르게 연주할 때까지 연습한다.
 - ④ 연습의 양보다 실전 경험이 실력 향상에 더 중요하다.
 - ⑤ 학습자는 실수를 했을 때 감정을 잘 다스려야 한다.
 
@@ -403,14 +403,14 @@
 
 ### r5-cm-guided-1 — guided_practice (교수)
 
-- 원자료 위치 `/items/1` · 지문 그룹 `r5cm-p1` · body canonical SHA-256 `370d823765c1716e937633d3654249795c42255ae5f59bf3390ca333e6178963` · gold canonical SHA-256 `fd779eb465c83a3eb78f2fed06fe708e9e3ea5bb80315921f78acdd28ac92a18`
+- 원자료 위치 `/items/1` · 지문 그룹 `r5cm-p1` · body canonical SHA-256 `2352795cea27ce094488eb0525e4224fc0f9a63cad82706fd568d6e9dda59316` · gold canonical SHA-256 `fd779eb465c83a3eb78f2fed06fe708e9e3ea5bb80315921f78acdd28ac92a18`
 
 **지문**
 
 1. On a hot summer afternoon, the air above a parking lot can be several degrees warmer than the air in a nearby park.
 2. This difference is not simply a matter of shade.
 3. Trees also release water vapor through their leaves, and this process uses heat from the surrounding air.
-4. This cooling can therefore come from the use of heat to evaporate water as well as from blocked sunlight.
+4. Trees therefore cool the air both by blocking sunlight and by using heat to evaporate water.
 5. For this reason, planting trees can be a useful way for cities to cool outdoor spaces.
 6. Air conditioners, by contrast, cool the inside of buildings while pushing even more heat into the streets.
 7. A city that wants cooler summers should therefore think of its trees as part of its infrastructure, not as decoration.

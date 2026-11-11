@@ -1,0 +1,406 @@
+[
+  {
+    "word": "unregulated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intelligentsia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "syphilis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "castigate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mallard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cavort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corrosion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jaguar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dialectical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meaty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potsherd",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parsnip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arquebus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pistil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pelisse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenderfoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distrain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "committeth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crybaby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "descendent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imaginatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "individualized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonprofit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "normality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panegyrist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peeress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scapulary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoplifting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiritualist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stressors",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsurface",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunbonnet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transferable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "veldt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overtone",
+    "verdict": "hold",
+    "why": "상세 뜻이 배음을 기본음의 정수배 진동수로만 한정하여 비정수배 상음도 포함하는 overtone과 harmonic의 구별을 확인한다."
+  },
+  {
+    "word": "songwriter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proactive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annotate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lubricant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mitt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appellant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outgrowth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penultimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "secede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skitter",
+    "verdict": "hold",
+    "why": "노트가 사람의 빠른 움직임에 쓰는 용법을 배제하는데 실제 사전 용례 범위를 확인한다."
+  },
+  {
+    "word": "adoptive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bottleneck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hermetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forthright",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equivocate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patois",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decorator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dado",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obverse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tactician",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mummer",
+    "verdict": "hold",
+    "why": "상세 뜻에 별도 표제어 mum/mumm의 동사 뜻과 mummery의 명사 뜻이 섞여 있어 표제어 혼입 여부를 확인한다."
+  },
+  {
+    "word": "berserk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hosanna",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pustule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hosiery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confraternity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flambeau",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neurasthenia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concretely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "congener",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maladroit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "celebrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "douce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "licorice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transubstantiation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hobbledehoy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "damson",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ropy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beatification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chinchilla",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "actualize",
+    "verdict": "hold",
+    "why": "노트가 동사의 기원을 self-actualization 심리학 용어로 단정하여 실제 어원·시대 순서가 맞는지 확인한다."
+  },
+  {
+    "word": "aesthetically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "axiomatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bastinado",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boneless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bureaucratic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denieth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "directional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissolvent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fictional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galoshes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "globetrotter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gruffness",
+    "verdict": "no_obvious_issue"
+  }
+]

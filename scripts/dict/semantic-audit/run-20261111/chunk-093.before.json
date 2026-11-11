@@ -1,0 +1,360 @@
+[
+  {
+    "word": "psychopath",
+    "meaning_ko": "사이코패스, 정신병질자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The detective suspected the suspect was a psychopath with no remorse.",
+        "meaning": "사이코패스, 정신병질자 (공감 결여·반사회적 성향을 보이는 사람; 사용 주의 — 임상 진단 용어)",
+        "example_ko": "형사는 그 용의자가 뉘우침이라고는 없는 사이코패스라고 의심했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 16980,
+    "example_en": "The detective suspected the suspect was a psychopath with no remorse.",
+    "synonyms": [
+      "sociopath"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.827085+00",
+    "updated_at": "2026-10-24 14:52:43.983839+00",
+    "ngsl_sfi": "38.22",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/sˈaɪkoʊpˌæθ/",
+    "collocations": [
+      "dangerous psychopath",
+      "diagnosed psychopath",
+      "clinical psychopath"
+    ],
+    "register": null,
+    "korean_learner_note": "맨 앞 p 는 소리 내지 않아 '사이코패쓰'로 읽는다. 정식 의학 진단명은 아니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 38.22,
+        "rank": 16980
+      },
+      "freq_external_a": {
+        "lemma_band": "10k",
+        "total_freq": 152,
+        "inflection_count": 4
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "10k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "psychopath",
+          "freq": 61
+        },
+        {
+          "form": "psychopathic",
+          "freq": 61
+        },
+        {
+          "form": "psychopaths",
+          "freq": 28
+        },
+        {
+          "form": "psychopathy",
+          "freq": 2
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "사이코패스, 정신병질자 (공감 결여·반사회적 성향을 보이는 사람; 사용 주의 — 임상 진단 용어)",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "psych(정신)+path(질병) → 정신에 병이 있는 사람 → 사이코패스",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "psychopaths"
+    ],
+    "homophones": null,
+    "rhyme_key": "-aɪkoʊpæθ",
+    "derived_forms": [
+      "psychopathic",
+      "psychopathy"
+    ],
+    "related_terms": [
+      "neurotic",
+      "psychoneurotic",
+      "mental case"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "형사는 그 용의자가 양심의 가책이 없는 사이코패스라고 의심했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "recessive",
+    "meaning_ko": "(유전) 열성의 — 우성 유전자에 가려 겉으로 드러나지 않는",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Two carriers can pass a recessive trait on to their child.",
+        "meaning": "(유전) 열성의 — 우성 유전자에 가려 겉으로 드러나지 않는",
+        "v_level": 8,
+        "example_ko": "보인자 두 사람은 자녀에게 열성 형질을 물려줄 수 있다."
+      },
+      {
+        "pos": "noun",
+        "example": "In this cross, one seedling in four expresses the recessive.",
+        "meaning": "(유전) 열성 유전자",
+        "v_level": 8,
+        "example_ko": "이 교배에서는 네 개체 중 하나가 열성 유전자의 형질을 드러낸다."
+      },
+      {
+        "pos": "adjective",
+        "example": "He has a recessive chin that gives his profile a soft line.",
+        "meaning": "뒤로 물러나는, 후퇴하는",
+        "v_level": 9,
+        "example_ko": "그는 턱이 뒤로 들어가 있어 옆모습 선이 부드럽다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "C2",
+    "frequency_rank": 16894,
+    "example_en": "Blue eye colour is controlled by a recessive gene in humans.",
+    "synonyms": [
+      "recessive allele",
+      "recessionary"
+    ],
+    "antonyms": [
+      "dominant"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.979378+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "37.39",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/ɹəsˈɛsɪv/",
+    "collocations": [
+      "recessive gene",
+      "recessive trait",
+      "recessive allele"
+    ],
+    "register": null,
+    "korean_learner_note": "유전학의 열성은 유전자가 약하거나 열등하다는 가치 평가가 아니다. dominant와 짝으로 쓰인다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 37.39,
+        "rank": 16894
+      },
+      "freq_external_a": {
+        "lemma_band": "13k",
+        "total_freq": 84,
+        "inflection_count": 1
+      }
+    },
+    "frequency_band": "top15k",
+    "lemma_band": "13k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "recessive",
+          "freq": 84
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(유전) 열성의 — 우성 유전자에 가려 겉으로 드러나지 않는",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "v_level": 8,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(유전) 열성 유전자",
+        "sense_idx": 1
+      },
+      {
+        "pos": "adjective",
+        "v_level": 9,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "뒤로 물러나는, 후퇴하는",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "re(뒤로)+cess(ced,물러나다)+ive → 뒤로 물러나 숨는 → 열성의",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": "recede",
+    "spelling_variants": [],
+    "derivation_suffix": "-ive",
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-ɛsɪv",
+    "derived_forms": null,
+    "related_terms": [
+      "allele",
+      "allelomorph"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "사람의 파란 눈 색은 열성 유전자가 결정한다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

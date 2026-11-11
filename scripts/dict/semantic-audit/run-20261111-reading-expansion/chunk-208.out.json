@@ -1,0 +1,406 @@
+[
+  {
+    "word": "lightbulb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "linguistically",
+    "verdict": "hold",
+    "why": "언어학 관점이라는 뜻만 제시하지만 예문은 여러 언어·방언이 있다는 언어적 다양성이므로 원뜻 범위 보완 여부 확인이 필요하다."
+  },
+  {
+    "word": "literalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liveable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lovingkindness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loyalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lunchbox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "madam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malingerers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maneuverability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maniacally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "med",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memorably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memorization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metalworker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "michaelmas",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microaggression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microbiota",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midpoint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mismanage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misprints",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mistreatment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monochromatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moviemaking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mudslide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multi-racial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multiethnic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multipronged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "must",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neo-liberalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neuroplasticity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neurotically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neuroticism",
+    "verdict": "hold",
+    "why": "성격 5요인 중 신경성 성향을 노트·예문에서 다루는데 뜻은 신경증으로 되어 있어 진단명과 성격 특성의 혼동 여부를 확인해야 한다."
+  },
+  {
+    "word": "newish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nitroglycerin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-binary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-conflictual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-cooperation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-existent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-judgmental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-negotiable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-poisonous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-sectarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-specific",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-standard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-toxic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonconfrontive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nondenominational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonfarming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonindustrialized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonmarital",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonparticipatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonrestrictive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonsentient",
+    "verdict": "hold",
+    "why": "지각이 없다는 성질을 무생물의와 동일시한 정의는 지각 없는 생물도 포함할 수 있어 범위 확인이 필요하다."
+  },
+  {
+    "word": "nonsingular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonspecific",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nontrivial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonviolent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nowhere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "odourless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offbeat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oilsands",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oncologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "only",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ooh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "operationalizing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orientate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outcompete",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overabundant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overconfidence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overemphasize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overestimation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overlordship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overmatching",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overmedication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overprescribed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overtreatment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ownerless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paramountcy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pauperizes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peacekeeping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penetrative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pennorth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "percentile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "permissively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photomosaic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photopigment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photoprint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phototherapy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "physicality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pictureless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "placental",
+    "verdict": "hold",
+    "why": "placenta에서 placental로 바뀌면 강세가 뒤로 이동한다는 노트는 실제 두 발음의 주강세가 같은지 확인이 필요하다."
+  },
+  {
+    "word": "playback",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playbook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plenteousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plusses",
+    "verdict": "no_obvious_issue"
+  }
+]

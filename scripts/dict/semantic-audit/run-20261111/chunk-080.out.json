@@ -1,0 +1,403 @@
+[
+  {
+    "word": "billiards",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surmise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triumphantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embankment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goldfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mischievous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superhero",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broccoli",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emerald",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "languish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tablecloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cactus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "husky",
+    "verdict": "hold",
+    "why": "예문 A team of husky에서 가산명사 개 여러 마리라면 huskies가 필요한 것으로 보인다. 목소리·개 두 뜻은 상세뜻에 모두 있으므로 top와 보조뜻 차이는 오류로 삼지 않고 예문 수 일치만 확인한다."
+  },
+  {
+    "word": "zebra",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anorexia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hobble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mortuary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cedar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consumerism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hazy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "workhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "befriend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lavender",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landlady",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rudder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accreditation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "domino",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galley",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minimalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benefactor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peroxide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squatter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neurotransmitter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assessor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catheter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fodder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sullen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fortification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perseverance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masonry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quadruple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abrasion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adduce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anaesthetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asymptomatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autonomic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "billiard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brevity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cetacean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonoscopy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commandant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commandeer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contemporaneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cortical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "covariance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derogatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desegregate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disingenuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disjointed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dopamine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dyad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "easement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egregious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emaciate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endometrium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entreat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eosin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eugenic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "euphoric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exigency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extraneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fecund",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firsthand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foretell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geopolitics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "governess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "herbivore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heredity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypersensitive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypothermia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impetuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incredulity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "latino",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lieu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macrophage",
+    "verdict": "no_obvious_issue"
+  }
+]

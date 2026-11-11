@@ -1,0 +1,321 @@
+{
+  "status": "proposal_only_not_applied",
+  "scope": {
+    "table": "shared_words",
+    "column": "meaning_ko",
+    "rows": 7,
+    "personal_vocabularies": false
+  },
+  "snapshot_date": "2026-11-11",
+  "evidence": "SELECT of all seven IDs; exact equality against previous canonical batch old_values. Sources were independently checked during canonical semantic review; no SQL generated.",
+  "candidates": [
+    {
+      "before": {
+        "id": "1832adcb-da1a-45de-8fac-a163dacb8ce1",
+        "set_id": "1a79b476-138c-4085-b2d6-f1a746f4584f",
+        "word": "gyroscope",
+        "lemma": "gyroscope",
+        "meaning_ko": "자이로스코프 — 빠르게 회전하는 원반의 관성을 이용해 방향·자세를 측정하는 장치 (항공·항법·스마트폰 센서에 사용)",
+        "definitions_ko_full": null,
+        "part_of_speech": "noun",
+        "example_en": "A tiny gyroscope inside the phone detects changes in orientation.",
+        "source_sentence": "The whole body of the plane gave a fraction of an inch and then resisted my leaning weight with lazy power, just like a gyroscope.",
+        "title": "Short Fiction — Ch.25",
+        "category": "library_book",
+        "dictionary_current_top": "자이로스코프, 회전의",
+        "dictionary_current_meanings": [
+          {
+            "pos": "noun",
+            "example": "A tiny gyroscope inside the phone detects changes in orientation.",
+            "meaning": "자이로스코프 — 회전이나 자세 변화를 감지·측정하는 장치로, 항공·항법·스마트폰 등에 쓰인다",
+            "example_ko": "휴대폰 안의 작은 자이로스코프가 기기 방향이 바뀌는 것을 감지한다."
+          }
+        ]
+      },
+      "canonical_batch": "scripts/dict/w0906-fill/run-20261111-catalog/changes.json",
+      "old_canonical_top": "자이로스코프, 회전 의로계",
+      "copied_from": "old_values.meanings_ko[0].meaning",
+      "exact_old_copy": true,
+      "why": "옛 상세정의와 정확히 같다. 문학 원문의 기계식 자이로 문맥을 보존하면서 스마트폰까지 회전 원반으로 단정한 범용 설명을 이미 교정된 상세정의로 바꾸는 후보.",
+      "sources": [
+        "https://www.analog.com/en/resources/analog-dialogue/articles/imems-angular-rate-sensing-gyroscope.html",
+        "https://patents.google.com/patent/KR100450994B1/ko"
+      ],
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "path": [],
+          "from": "자이로스코프 — 빠르게 회전하는 원반의 관성을 이용해 방향·자세를 측정하는 장치 (항공·항법·스마트폰 센서에 사용)",
+          "to": "자이로스코프 — 회전이나 자세 변화를 감지·측정하는 장치로, 항공·항법·스마트폰 등에 쓰인다"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "d32e9875-9c4e-4da8-a6e2-e115b08fd2d8",
+        "set_id": "f28cfc83-2761-48df-902e-76d4adc17cfe",
+        "word": "gyroscope",
+        "lemma": null,
+        "meaning_ko": "자이로스코프, 회전 의로계",
+        "definitions_ko_full": null,
+        "part_of_speech": "noun",
+        "example_en": "A tiny gyroscope inside the phone detects changes in orientation.",
+        "source_sentence": null,
+        "title": "여행 주제 어휘",
+        "category": "themed",
+        "dictionary_current_top": "자이로스코프, 회전의",
+        "dictionary_current_meanings": [
+          {
+            "pos": "noun",
+            "example": "A tiny gyroscope inside the phone detects changes in orientation.",
+            "meaning": "자이로스코프 — 회전이나 자세 변화를 감지·측정하는 장치로, 항공·항법·스마트폰 등에 쓰인다",
+            "example_ko": "휴대폰 안의 작은 자이로스코프가 기기 방향이 바뀌는 것을 감지한다."
+          }
+        ]
+      },
+      "canonical_batch": "scripts/dict/w0906-fill/run-20261111-catalog/changes.json",
+      "old_canonical_top": "자이로스코프, 회전 의로계",
+      "copied_from": "old_values.meaning_ko",
+      "exact_old_copy": true,
+      "why": "기존 canonical top과 정확히 같은 오류 복제값이며 현재 예문·원문에서도 그 오류를 정당화하는 다른 뜻이 없다. 해당 뜻 칸만 현재 canonical top으로 교정하는 후보.",
+      "sources": [
+        "https://www.analog.com/en/resources/analog-dialogue/articles/imems-angular-rate-sensing-gyroscope.html",
+        "https://patents.google.com/patent/KR100450994B1/ko"
+      ],
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "path": [],
+          "from": "자이로스코프, 회전 의로계",
+          "to": "자이로스코프, 회전의"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "c1833519-bb5b-444c-862f-3d4bdc899aeb",
+        "set_id": "6176429f-7cff-478a-95d6-fb1804c5c73c",
+        "word": "hookworm",
+        "lemma": null,
+        "meaning_ko": "갈고리촌충, 십이지장충",
+        "definitions_ko_full": null,
+        "part_of_speech": "noun",
+        "example_en": "Children in the village were treated for hookworm infections.",
+        "source_sentence": null,
+        "title": "동물 주제 어휘",
+        "category": "themed",
+        "dictionary_current_top": "구충, 십이지장충",
+        "dictionary_current_meanings": [
+          {
+            "pos": "noun",
+            "example": "Children in the village were treated for hookworm infections.",
+            "meaning": "십이지장충 — 사람 장에 기생해 빈혈을 일으키는 갈고리 모양 입을 가진 기생충",
+            "example_ko": "그 마을 아이들은 십이지장충 감염 치료를 받았다."
+          }
+        ]
+      },
+      "canonical_batch": "scripts/dict/w0906-fill/run-20261111-catalog/changes.json",
+      "old_canonical_top": "갈고리촌충, 십이지장충",
+      "copied_from": "old_values.meaning_ko",
+      "exact_old_copy": true,
+      "why": "기존 canonical top과 정확히 같은 오류 복제값이며 현재 예문·원문에서도 그 오류를 정당화하는 다른 뜻이 없다. 해당 뜻 칸만 현재 canonical top으로 교정하는 후보.",
+      "sources": [
+        "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3434"
+      ],
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "path": [],
+          "from": "갈고리촌충, 십이지장충",
+          "to": "구충, 십이지장충"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "e9b54029-b3b8-410c-830a-ca884fd6f5b2",
+        "set_id": "6176429f-7cff-478a-95d6-fb1804c5c73c",
+        "word": "mayfly",
+        "lemma": null,
+        "meaning_ko": "하루살이 (실잠자리과)",
+        "definitions_ko_full": null,
+        "part_of_speech": "noun",
+        "example_en": "Trout were rising eagerly to the hatching mayfly.",
+        "source_sentence": null,
+        "title": "동물 주제 어휘",
+        "category": "themed",
+        "dictionary_current_top": "하루살이 (하루살이목 곤충)",
+        "dictionary_current_meanings": [
+          {
+            "pos": "noun",
+            "example": "Trout were rising eagerly to the hatching mayfly.",
+            "meaning": "하루살이 — 유충은 물속에서 살고 성충의 수명이 짧은 하루살이목 곤충",
+            "example_ko": "송어들이 부화하는 하루살이를 잡아먹으려고 힘차게 물 위로 솟구쳤다."
+          }
+        ]
+      },
+      "canonical_batch": "scripts/dict/w0906-fill/run-20261111-catalog/changes.json",
+      "old_canonical_top": "하루살이 (실잠자리과)",
+      "copied_from": "old_values.meaning_ko",
+      "exact_old_copy": true,
+      "why": "기존 canonical top과 정확히 같은 오류 복제값이며 현재 예문·원문에서도 그 오류를 정당화하는 다른 뜻이 없다. 해당 뜻 칸만 현재 canonical top으로 교정하는 후보.",
+      "sources": [
+        "https://genent.cals.ncsu.edu/insect-identification/order-ephemeroptera/"
+      ],
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "path": [],
+          "from": "하루살이 (실잠자리과)",
+          "to": "하루살이 (하루살이목 곤충)"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "120f44da-720b-4585-ba10-21747b73b518",
+        "set_id": "3b5f6015-3241-41b1-ab80-6694300e5849",
+        "word": "pyromania",
+        "lemma": null,
+        "meaning_ko": "방화광, 방화벽",
+        "definitions_ko_full": null,
+        "part_of_speech": "noun",
+        "example_en": "His pyromania led him to set several fires.",
+        "source_sentence": null,
+        "title": "건강 주제 어휘",
+        "category": "themed",
+        "dictionary_current_top": "병적인 방화 충동",
+        "dictionary_current_meanings": [
+          {
+            "pos": "noun",
+            "example": "His pyromania led him to set several fires.",
+            "meaning": "(정신의학) 불을 지르려는 통제하기 힘든 충동",
+            "example_ko": "그는 방화광이어서 여러 차례 불을 질렀다."
+          }
+        ]
+      },
+      "canonical_batch": "scripts/dict/w0906-fill/run-20261111-synonyms/changes.json",
+      "old_canonical_top": "방화광, 방화벽",
+      "copied_from": "old_values.meaning_ko",
+      "exact_old_copy": true,
+      "why": "기존 canonical top과 정확히 같은 오류 복제값이며 현재 예문·원문에서도 그 오류를 정당화하는 다른 뜻이 없다. 해당 뜻 칸만 현재 canonical top으로 교정하는 후보.",
+      "sources": [
+        "https://www.collinsdictionary.com/us/dictionary/english/pyromania"
+      ],
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "path": [],
+          "from": "방화광, 방화벽",
+          "to": "병적인 방화 충동"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "5ec6cb1b-8d77-4839-8196-a7549912c9f5",
+        "set_id": "cf1c7a5f-c825-471b-bd9b-686f0b12bdd8",
+        "word": "rhomboid",
+        "lemma": "rhomboid",
+        "meaning_ko": "부등변사각형, 장사방형; 마름모근",
+        "definitions_ko_full": null,
+        "part_of_speech": "noun",
+        "example_en": "The tile was cut into a rhomboid rather than a perfect rectangle.",
+        "source_sentence": "In the first course, there was a shoulder of mutton cut into an equilateral triangle, a piece of beef into a rhomboid, and a pudding into a cycloid.",
+        "title": "Gulliver’s Travels — Ch.18",
+        "category": "library_book",
+        "dictionary_current_top": "장사방형 — 인접한 변 길이가 다른 비스듬한 평행사변형; 마름모근",
+        "dictionary_current_meanings": [
+          {
+            "pos": "noun",
+            "example": "Each window pane was a rhomboid with two long and two short sides.",
+            "meaning": "장사방형 — 인접한 변 길이가 다르고 직각이 없는 평행사변형",
+            "v_level": 10,
+            "example_ko": "창유리는 저마다 긴 변 둘과 짧은 변 둘을 가진 비스듬한 평행사변형이었다."
+          },
+          {
+            "pos": "adjective",
+            "example": "The garden plot is rhomboid, so mowing the corners is awkward.",
+            "meaning": "장사방형의, 마름모 비슷한 모양의",
+            "v_level": 10,
+            "example_ko": "그 텃밭은 마름모꼴이라 모서리를 깎기가 성가시다."
+          },
+          {
+            "pos": "noun",
+            "meaning": "(해부) 마름모근 — 어깨뼈와 척추를 잇는 등 위쪽 근육",
+            "v_level": 10
+          }
+        ]
+      },
+      "canonical_batch": "scripts/dict/w0906-fill/run-20261111-catalog/changes.json",
+      "old_canonical_top": "부등변사각형, 장사방형; 마름모근",
+      "copied_from": "old_values.meaning_ko",
+      "exact_old_copy": true,
+      "why": "기존 canonical top과 정확히 같은 오류 복제값이며 현재 예문·원문에서도 그 오류를 정당화하는 다른 뜻이 없다. 해당 뜻 칸만 현재 canonical top으로 교정하는 후보.",
+      "sources": [
+        "https://www.collinsdictionary.com/dictionary/english/rhomboid"
+      ],
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "path": [],
+          "from": "부등변사각형, 장사방형; 마름모근",
+          "to": "장사방형 — 인접한 변 길이가 다른 비스듬한 평행사변형; 마름모근"
+        }
+      ]
+    },
+    {
+      "before": {
+        "id": "71b122e3-897f-4950-bc48-0e470fd4dd24",
+        "set_id": "1022859a-fb6c-4fb6-8c03-0d59453d23f5",
+        "word": "rhomboid",
+        "lemma": null,
+        "meaning_ko": "부등변사각형, 장사방형; 마름모근",
+        "definitions_ko_full": null,
+        "part_of_speech": "noun",
+        "example_en": "The tile was cut into a rhomboid rather than a perfect rectangle.",
+        "source_sentence": null,
+        "title": "외모 주제 어휘",
+        "category": "themed",
+        "dictionary_current_top": "장사방형 — 인접한 변 길이가 다른 비스듬한 평행사변형; 마름모근",
+        "dictionary_current_meanings": [
+          {
+            "pos": "noun",
+            "example": "Each window pane was a rhomboid with two long and two short sides.",
+            "meaning": "장사방형 — 인접한 변 길이가 다르고 직각이 없는 평행사변형",
+            "v_level": 10,
+            "example_ko": "창유리는 저마다 긴 변 둘과 짧은 변 둘을 가진 비스듬한 평행사변형이었다."
+          },
+          {
+            "pos": "adjective",
+            "example": "The garden plot is rhomboid, so mowing the corners is awkward.",
+            "meaning": "장사방형의, 마름모 비슷한 모양의",
+            "v_level": 10,
+            "example_ko": "그 텃밭은 마름모꼴이라 모서리를 깎기가 성가시다."
+          },
+          {
+            "pos": "noun",
+            "meaning": "(해부) 마름모근 — 어깨뼈와 척추를 잇는 등 위쪽 근육",
+            "v_level": 10
+          }
+        ]
+      },
+      "canonical_batch": "scripts/dict/w0906-fill/run-20261111-catalog/changes.json",
+      "old_canonical_top": "부등변사각형, 장사방형; 마름모근",
+      "copied_from": "old_values.meaning_ko",
+      "exact_old_copy": true,
+      "why": "기존 canonical top과 정확히 같은 오류 복제값이며 현재 예문·원문에서도 그 오류를 정당화하는 다른 뜻이 없다. 해당 뜻 칸만 현재 canonical top으로 교정하는 후보.",
+      "sources": [
+        "https://www.collinsdictionary.com/dictionary/english/rhomboid"
+      ],
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "path": [],
+          "from": "부등변사각형, 장사방형; 마름모근",
+          "to": "장사방형 — 인접한 변 길이가 다른 비스듬한 평행사변형; 마름모근"
+        }
+      ]
+    }
+  ]
+}

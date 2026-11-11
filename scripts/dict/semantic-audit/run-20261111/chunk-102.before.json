@@ -1,0 +1,479 @@
+[
+  {
+    "word": "acrophobia",
+    "meaning_ko": "고소공포증",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "His acrophobia kept him from climbing the tower with the others.",
+        "meaning": "높은 곳을 두려워하는 불안 장애",
+        "v_level": 10,
+        "example_ko": "고소공포증 때문에 그는 다른 사람들과 함께 탑에 오르지 못했다."
+      },
+      {
+        "pos": "adjective",
+        "meaning": "acrophobic: 고소공포증이 있는",
+        "v_level": 11
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": 25500,
+    "example_en": "Her acrophobia made the glass-floored skywalk unbearable.",
+    "synonyms": null,
+    "antonyms": [],
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:36.106094+00",
+    "updated_at": "2026-09-06 01:55:34.75596+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/ˌækrəˈfoʊbiə/",
+    "collocations": [
+      "suffer from acrophobia",
+      "severe acrophobia",
+      "acrophobia sufferers"
+    ],
+    "register": null,
+    "korean_learner_note": "acro-(높은 곳)와 agora-(광장)를 헷갈려 agoraphobia 와 뒤바꿔 쓰는 실수가 흔하다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "25k",
+        "total_freq": 2,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top25k",
+    "lemma_band": "25k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "acrophobia",
+          "freq": 1
+        },
+        {
+          "form": "acrophobic",
+          "freq": 1
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "높은 곳을 두려워하는 불안 장애",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "acrophobic: 고소공포증이 있는",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "adjective",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 10,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 5,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 11,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 3,
+      "business_english": 1,
+      "general_proficiency": 1
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 3,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L10 R9: archaic/jargon (rank>15000 or null, no tags) → V11 한국 사용 거의 X",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:24:27.016271+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "acro(높은 곳)+phob(두려움) → 높은 곳 두려움 → 고소공포증",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "modern_advanced",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-əʊbiə",
+    "derived_forms": [
+      "acrophobic"
+    ],
+    "related_terms": [
+      "simple phobia"
+    ],
+    "field_provenance": {
+      "ipa": "kaikki-unverified",
+      "synonyms": "cleared",
+      "t7_headword": "ok",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "고소공포증 때문에 그녀에게 바닥이 유리로 된 그 전망 다리는 견디기 힘들었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "luge",
+    "meaning_ko": "루지 (1인용 썰매 종목)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He has trained for the luge since he was twelve.",
+        "meaning": "루지 (1인용 썰매 종목)",
+        "v_level": 10,
+        "example_ko": "그는 열두 살 때부터 루지 종목을 위해 훈련해 왔다."
+      },
+      {
+        "pos": "verb",
+        "example": "They luged down the icy track at terrifying speed.",
+        "meaning": "루지를 타다, 루지로 활주하다",
+        "v_level": 10,
+        "example_ko": "그들은 얼음 트랙을 무서운 속도로 루지를 타고 내려갔다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 26844,
+    "example_en": "She won a bronze medal in the women's luge at the Winter Olympics.",
+    "synonyms": [
+      "toboggan"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.415557+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "30.46",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/lˈudʒ/",
+    "collocations": [
+      "luge track",
+      "Olympic luge"
+    ],
+    "register": null,
+    "korean_learner_note": "종목은 compete in the luge처럼 쓰며 bobsleigh·skeleton과 다른 썰매 경기다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 30.46,
+        "rank": 26844
+      },
+      "freq_external_a": {
+        "lemma_band": "19k",
+        "total_freq": 0,
+        "inflection_count": 1
+      }
+    },
+    "frequency_band": "top20k",
+    "lemma_band": "19k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "luge",
+          "freq": 0
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 10,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "루지 (1인용 썰매 종목)",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "v_level": 10,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "루지를 타다, 루지로 활주하다",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-udʒ",
+    "derived_forms": [
+      "luging"
+    ],
+    "related_terms": [
+      "sled",
+      "sledge",
+      "sleigh"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그녀는 동계 올림픽 여자 루지에서 동메달을 땄다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "woodlouse",
+    "meaning_ko": "공벌레",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She lifted the rock and a small woodlouse curled into a ball.",
+        "meaning": "건드리면 공처럼 몸을 둥글게 마는 작은 갑각류 절지동물",
+        "example_ko": "그녀가 돌을 들어 올리자 작은 공벌레 한 마리가 몸을 둥글게 말았다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 25458,
+    "example_en": "She lifted the rock and a small woodlouse curled into a ball.",
+    "synonyms": [
+      "wood louse",
+      "slater"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.481374+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "31.47",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/ˈwʊdlaʊs/",
+    "collocations": [
+      "tiny woodlouse",
+      "find a woodlouse",
+      "woodlouse under rocks"
+    ],
+    "register": null,
+    "korean_learner_note": "복수형은 woodlice로 불규칙하게 바뀌므로 woodlouses라고 쓰지 않는다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 31.47,
+        "rank": 25458
+      }
+    },
+    "frequency_band": "top25k",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "건드리면 공처럼 몸을 둥글게 마는 작은 갑각류 절지동물",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 0,
+      "conversational": 1,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 2
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 3,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step3: C2 jargon/archaic (rank>15000 or null, no specialty tag) → V10 한국 사용 거의 X, archaic/희귀 lexicon",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:10:26.84439+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "isopod",
+      "pill bug",
+      "sow bug"
+    ],
+    "field_provenance": {
+      "ipa": "kaikki-unverified",
+      "synonyms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그녀가 돌을 들어 올리자 작은 쥐며느리 한 마리가 공처럼 몸을 말았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

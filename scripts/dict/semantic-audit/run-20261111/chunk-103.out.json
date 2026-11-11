@@ -1,0 +1,429 @@
+[
+  {
+    "word": "rowan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diazepam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seedbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basketry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breastbone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fishbowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rummy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cribbage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helmsman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pasteurization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peekaboo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chequebook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chiropodist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eventuate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goods",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hyphenate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "licit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manhattan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mindfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reformatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sandpit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symbolist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windbreak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "godson",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "echolalia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exoskeleton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mumps",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aeronaut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flatfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heterodox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photocell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weblog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bellboy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bibliographer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cockeyed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conservancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "craw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "packhorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedbug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chickenpox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dartboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joinery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lungfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cuttlefish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goalkeeping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stowaway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underemployment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circumlocution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monoplane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pentathlon",
+    "verdict": "hold",
+    "why": "근대5종의 현재 종목을 승마로 고정한 설명은 최근 장애물 종목 전환과 어긋날 가능성이 있어 UIPM 공식 규정 확인이 필요하다."
+  },
+  {
+    "word": "rickets",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sputnik",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whitebait",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banyan",
+    "verdict": "hold",
+    "why": "반얀나무와 인도 보리수가 같은 수종인지, 벵갈고무나무와 보리수를 혼동한 것인지 식물학 일차자료 확인을 보류한다."
+  },
+  {
+    "word": "coelacanth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "couchette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dogfish",
+    "verdict": "fix",
+    "why": "Merriam-Webster는 dogfish를 소형 상어류로 정의한다. 국립수산과학원의 돗돔은 Stereolepis doederleini인 경골어류로 다른 분류군이므로 혼입된 돗돔만 제거하고 돔발상어는 보존한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/dogfish",
+      "https://www.nifs.go.kr/portal/bt/frctA/actionSpeciesSearchView.do?taxonId=11915"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "돔발상어, 돗돔",
+        "to": "돔발상어"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "돔발상어, 돗돔",
+        "to": "돔발상어"
+      }
+    ]
+  },
+  {
+    "word": "exoplanet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "griot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microlight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sprat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barrette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hayloft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "millipede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penumbra",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tench",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unblock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambitiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anthropomorphism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backslash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "megalomania",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parlous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roadhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shopaholic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turbot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backwash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burgundy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cowshed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effectuate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hexagram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incivility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nautilus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "printmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhomboid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scarab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "submariner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unambitious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accumulative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boatswain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genealogist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ampersand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lido",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trapezoid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elusively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lotto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meteoroid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microsecond",
+    "verdict": "no_obvious_issue"
+  }
+]

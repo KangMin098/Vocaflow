@@ -1,0 +1,1585 @@
+[
+  {
+    "word": "protein",
+    "pos": "noun",
+    "meaning_ko": "단백질",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Eggs are a good source of protein.",
+        "meaning": "단백질",
+        "example_ko": "달걀은 좋은 단백질 공급원이다."
+      }
+    ],
+    "example_en": "Eggs are a good source of protein.",
+    "cefr": "B2",
+    "rank": 1978,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "biking",
+    "pos": "noun",
+    "meaning_ko": "자전거 타기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Professional biking is plagued with controversies over drug use.",
+        "meaning": "자전거 타기",
+        "v_level": 3,
+        "example_ko": "프로 자전거 경기는 약물 사용을 둘러싼 논란에 시달려 왔다."
+      },
+      {
+        "pos": "verb",
+        "example": "Harley-Davidson fans have been biking up this highway in huge numbers this week, on their way to Sturgis.",
+        "meaning": "bike의 -ing형",
+        "v_level": 3,
+        "example_ko": "할리데이비슨 팬들이 이번 주 스터지스로 향하며 이 고속도로를 따라 엄청난 수로 오토바이를 몰고 있다."
+      }
+    ],
+    "example_en": "Mountain biking has become his favorite weekend activity over the past few years.",
+    "cefr": "A2",
+    "rank": 1979,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "fossil fuel",
+    "pos": "noun",
+    "meaning_ko": "화석 연료",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Coal is a fossil fuel, and burning it puts a lot of smoke into the air.",
+        "meaning": "화석 연료",
+        "example_ko": "석탄은 화석 연료여서, 태우면 많은 연기가 공기 중으로 나온다."
+      }
+    ],
+    "example_en": "Coal is a fossil fuel, and burning it puts a lot of smoke into the air.",
+    "cefr": "B2",
+    "rank": 1986,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hunted",
+    "pos": "adjective",
+    "meaning_ko": "쫓기는; 겁먹은",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "He wore a hunted expression whenever the phone rang.",
+        "meaning": "쫓기는, 겁먹은 표정의",
+        "v_level": 7,
+        "example_ko": "전화벨이 울릴 때마다 그의 얼굴에는 쫓기는 듯한 표정이 떠올랐다."
+      },
+      {
+        "pos": "verb",
+        "example": "Villagers hunted deer in these woods for many generations.",
+        "meaning": "hunt의 과거형",
+        "v_level": 4,
+        "example_ko": "마을 사람들은 여러 세대에 걸쳐 이 숲에서 사슴을 사냥했다."
+      }
+    ],
+    "example_en": "She had a hunted look in her eyes as she glanced nervously over her shoulder.",
+    "cefr": "B2",
+    "rank": 1998,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "roofing",
+    "pos": "noun",
+    "meaning_ko": "지붕 자재; 지붕 공사",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The storm tore the metal roofing off the old barn.",
+        "meaning": "지붕 자재",
+        "v_level": 6,
+        "example_ko": "폭풍이 낡은 헛간의 금속 지붕 자재를 뜯어 갔다."
+      },
+      {
+        "pos": "noun",
+        "example": "The roofing on the school hall will take about two weeks.",
+        "meaning": "지붕 잇기, 지붕 공사",
+        "v_level": 7,
+        "example_ko": "학교 강당의 지붕 공사는 2주쯤 걸릴 것이다."
+      }
+    ],
+    "example_en": "We bought enough roofing to cover the entire garage.",
+    "cefr": "B2",
+    "rank": 2016,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "tooth",
+    "pos": "noun",
+    "meaning_ko": "이",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The dentist pulled out my broken tooth this morning.",
+        "meaning": "이",
+        "v_level": 2,
+        "example_ko": "치과 의사가 오늘 아침 부러진 내 이를 뽑았다."
+      },
+      {
+        "pos": "noun",
+        "example": "One tooth of the old saw was bent and useless.",
+        "meaning": "(톱니바퀴·빗의) 톱니, 살",
+        "v_level": 4,
+        "example_ko": "낡은 톱의 톱니 하나가 휘어져 쓸 수 없었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The new law has real teeth, so companies now obey it.",
+        "meaning": "위력, 강제력",
+        "v_level": 7,
+        "example_ko": "새 법은 실질적인 강제력이 있어서 기업들이 이제 그것을 따른다."
+      }
+    ],
+    "example_en": "My little brother lost his first tooth last week.",
+    "cefr": "A1",
+    "rank": 2026,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "retail",
+    "pos": "noun",
+    "meaning_ko": "소매; 소매하다; 소매의",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She works in retail.",
+        "meaning": "소매, 소매업",
+        "v_level": 6,
+        "example_ko": "그녀는 소매업에 종사한다."
+      },
+      {
+        "pos": "verb",
+        "example": "The jacket retails for about eighty dollars in most stores.",
+        "meaning": "소매하다, 소매가로 팔리다",
+        "v_level": 7,
+        "example_ko": "그 재킷은 대부분의 가게에서 소매가 80달러쯤에 팔린다."
+      },
+      {
+        "pos": "adjective",
+        "example": "Retail prices have risen faster than wages this year.",
+        "meaning": "소매의",
+        "v_level": 7,
+        "example_ko": "올해 소매 가격은 임금보다 빠르게 올랐다."
+      }
+    ],
+    "example_en": "Many young people find their first jobs in retail or hospitality.",
+    "cefr": "B1",
+    "rank": 2037,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "zoned",
+    "pos": "adjective",
+    "meaning_ko": "용도 지정된; 멍한",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The old dockland was zoned for shops and flats last year.",
+        "meaning": "용도 지정된; 멍한",
+        "v_level": 6,
+        "example_ko": "옛 부두 지역은 작년에 상가와 아파트 용도로 지정되었다."
+      },
+      {
+        "pos": "verb",
+        "example": "Planners zoned the whole valley for farming and nothing else.",
+        "meaning": "zone의 과거형",
+        "v_level": 6,
+        "example_ko": "도시 계획가들은 그 계곡 전체를 오직 농업 용도로만 지정했다."
+      }
+    ],
+    "example_en": "This land is zoned for residential use only, not for factories.",
+    "cefr": "B2",
+    "rank": 2045,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "enterprising",
+    "pos": "adjective",
+    "meaning_ko": "진취적인",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Some enterprising students started a small business during summer break.",
+        "meaning": "진취적인, 모험적인",
+        "example_ko": "진취적인 몇몇 학생들이 여름방학 동안 작은 사업을 시작했다."
+      }
+    ],
+    "example_en": "Some enterprising students started a small business during summer break.",
+    "cefr": "B2",
+    "rank": 2051,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "owe",
+    "pos": "verb",
+    "meaning_ko": "빚지다; 덕분이다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "I owe Kevin five bucks which he lent to me last week.",
+        "meaning": "빚지다, (돈을) 갚을 의무가 있다",
+        "v_level": 5,
+        "example_ko": "나는 케빈에게 지난주에 빌린 5달러를 빚지고 있다."
+      },
+      {
+        "pos": "verb",
+        "example": "The record owes its success to the outstanding guitar solos.",
+        "meaning": "~덕분이다, ~에게 신세지다",
+        "v_level": 6,
+        "example_ko": "그 음반의 성공은 뛰어난 기타 솔로 덕분이다."
+      }
+    ],
+    "example_en": "I owe my friend twenty dollars.",
+    "cefr": "B1",
+    "rank": 2053,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "gated",
+    "pos": "adjective",
+    "meaning_ko": "출입 통제된",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "They live in a gated community on the outskirts of town.",
+        "meaning": "출입이 통제된, 게이트가 있는",
+        "example_ko": "그들은 도시 외곽의 출입이 통제되는 주택 단지에 산다."
+      }
+    ],
+    "example_en": "They live in a gated community on the outskirts of town.",
+    "cefr": "B2",
+    "rank": 2060,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "beer",
+    "pos": "noun",
+    "meaning_ko": "맥주",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "We shared a cold beer on the patio after the long hike.",
+        "meaning": "맥주",
+        "example_ko": "우리는 긴 등산을 마치고 테라스에서 시원한 맥주를 나눠 마셨다."
+      }
+    ],
+    "example_en": "We shared a cold beer on the patio after the long hike.",
+    "cefr": "A2",
+    "rank": 2062,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "devoted",
+    "pos": "adjective",
+    "meaning_ko": "헌신적인",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Her devoted brother visited the hospital every single evening.",
+        "meaning": "헌신적인",
+        "v_level": 6,
+        "example_ko": "헌신적인 그녀의 오빠는 저녁마다 하루도 빠짐없이 병원을 찾았다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The last chapter is devoted to the history of the port.",
+        "meaning": "(특정 용도에) 할애된, 바쳐진",
+        "v_level": 6,
+        "example_ko": "마지막 장은 그 항구의 역사에 할애되어 있다."
+      }
+    ],
+    "example_en": "She is a devoted mother who always puts her children's needs first.",
+    "cefr": "B2",
+    "rank": 2120,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "terrorist",
+    "pos": "noun",
+    "meaning_ko": "테러리스트",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The terrorist was jailed for life after a long trial.",
+        "meaning": "테러리스트, 테러범",
+        "v_level": 6,
+        "example_ko": "그 테러범은 긴 재판 끝에 종신형을 선고받았다."
+      },
+      {
+        "pos": "adjective",
+        "example": "Security was tightened after the terrorist attack on the station.",
+        "meaning": "테러의, 테러리스트의 (terrorist attack)",
+        "v_level": 6,
+        "example_ko": "역에서 일어난 테러 공격 이후 경비가 강화되었다."
+      }
+    ],
+    "example_en": "The terrorist was captured by police before the planned attack could occur.",
+    "cefr": "A2",
+    "rank": 2121,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "database",
+    "pos": "noun",
+    "meaning_ko": "데이터베이스",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The customer database contains personal information about thousands of loyal shoppers.",
+        "meaning": "데이터베이스, 자료 저장소",
+        "example_ko": "그 고객 데이터베이스에는 수천 명 단골손님의 개인 정보가 들어 있다."
+      }
+    ],
+    "example_en": "The customer database contains personal information about thousands of loyal shoppers.",
+    "cefr": "B2",
+    "rank": 2145,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "dividend",
+    "pos": "noun",
+    "meaning_ko": "배당금; 보상",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The bank paid a small dividend to every shareholder last quarter.",
+        "meaning": "배당금; 보상",
+        "v_level": 7,
+        "example_ko": "그 은행은 지난 분기에 모든 주주에게 소액의 배당금을 지급했다."
+      },
+      {
+        "pos": "noun",
+        "example": "In this division, the dividend is twelve and the divisor is four.",
+        "meaning": "(수학) 피제수",
+        "v_level": 9,
+        "example_ko": "이 나눗셈에서 피제수는 12이고 제수는 4이다."
+      }
+    ],
+    "example_en": "Shareholders received a generous dividend this year due to record company profits.",
+    "cefr": "B2",
+    "rank": 2160,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "logging",
+    "pos": "noun",
+    "meaning_ko": "벌목",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Illegal logging is destroying the rainforest quickly.",
+        "meaning": "벌목, 벌채",
+        "example_ko": "불법 벌목이 열대우림을 빠르게 파괴하고 있다."
+      }
+    ],
+    "example_en": "Illegal logging is destroying the rainforest quickly.",
+    "cefr": "B2",
+    "rank": 2226,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "ironing",
+    "pos": "noun",
+    "meaning_ko": "다림질",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She does the ironing every Sunday afternoon.",
+        "meaning": "다림질",
+        "example_ko": "그녀는 일요일 오후마다 다림질을 한다."
+      }
+    ],
+    "example_en": "She does the ironing every Sunday afternoon.",
+    "cefr": "B1",
+    "rank": 2259,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "gendered",
+    "pos": "adjective",
+    "meaning_ko": "성별화된, 특정 성에 결부된",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Many traditional toys are still strongly gendered in modern stores.",
+        "meaning": "성별에 따라 구분되거나 특정 성과 결부된",
+        "example_ko": "전통적인 장난감 상당수는 요즘 매장에서도 여전히 성별에 강하게 결부되어 있다."
+      }
+    ],
+    "example_en": "Many traditional toys are still strongly gendered in modern stores.",
+    "cefr": "B2",
+    "rank": 2280,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "spinning",
+    "pos": "noun",
+    "meaning_ko": "실 잣기, 스피닝 (운동)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She takes a spinning class three times a week at the gym.",
+        "meaning": "실 잣기, 방적; 스피닝 (자전거 실내 운동)",
+        "example_ko": "그녀는 헬스장에서 일주일에 세 번 스피닝 수업을 듣는다."
+      }
+    ],
+    "example_en": "She takes a spinning class three times a week at the gym.",
+    "cefr": "B2",
+    "rank": 2328,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "angling",
+    "pos": "noun",
+    "meaning_ko": "낚시",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He spent every Sunday angling by the peaceful river near home.",
+        "meaning": "낚시, 낚시질",
+        "example_ko": "그는 일요일마다 집 근처 고요한 강가에서 낚시를 하며 보냈다."
+      }
+    ],
+    "example_en": "He spent every Sunday angling by the peaceful river near home.",
+    "cefr": "B2",
+    "rank": 2338,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "geared",
+    "pos": "adjective",
+    "meaning_ko": "맞춰진, 적합하게 설계된",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "This course is geared toward beginners who need extra support.",
+        "meaning": "특정 목적·대상에 맞춰진, 적합하게 설계된",
+        "example_ko": "이 강좌는 도움이 더 필요한 초보자에게 맞춰져 있다."
+      }
+    ],
+    "example_en": "This course is geared toward beginners who need extra support.",
+    "cefr": "B2",
+    "rank": 2513,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "senator",
+    "pos": "noun",
+    "meaning_ko": "상원의원",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The senator gave a speech in Congress today.",
+        "meaning": "상원의원",
+        "example_ko": "그 상원의원은 오늘 의회에서 연설했다."
+      }
+    ],
+    "example_en": "The senator gave a speech in Congress today.",
+    "cefr": "B2",
+    "rank": 2514,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "partnership",
+    "pos": "noun",
+    "meaning_ko": "동업; 합자 회사",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Our school works in close partnership with the local library.",
+        "meaning": "동업, 협력 관계",
+        "v_level": 5,
+        "example_ko": "우리 학교는 지역 도서관과 긴밀한 협력 관계로 일한다."
+      },
+      {
+        "pos": "noun",
+        "example": "The two lawyers set up a partnership and opened a small office.",
+        "meaning": "합자 회사, 파트너십",
+        "v_level": 6,
+        "example_ko": "두 변호사는 합자 회사를 세우고 작은 사무소를 열었다."
+      }
+    ],
+    "example_en": "They formed a partnership to launch their new design studio.",
+    "cefr": "B2",
+    "rank": 2527,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "potted",
+    "pos": "adjective",
+    "meaning_ko": "화분에 심은; 요약된; 병조림한",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Granny waters her potted plants on the windowsill every day.",
+        "meaning": "화분에 심은",
+        "v_level": 6,
+        "example_ko": "할머니는 창턱에 놓인 화분 식물에 매일 물을 주신다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The guide gave us a potted history of the old castle.",
+        "meaning": "(책 등이) 요약된",
+        "v_level": 9,
+        "example_ko": "안내인은 우리에게 그 오래된 성의 역사를 간추려 들려주었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "We ate potted meat and dry biscuits on the long train journey.",
+        "meaning": "병에 담아 보존한",
+        "v_level": 8,
+        "example_ko": "우리는 긴 기차 여행 동안 병조림 고기와 마른 비스킷을 먹었다."
+      }
+    ],
+    "example_en": "She arranged several potted plants along the sunny windowsill.",
+    "cefr": "C1",
+    "rank": 2550,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "cowed",
+    "pos": "adjective",
+    "meaning_ko": "겁먹은",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The cowed witnesses refused to speak openly about what they had seen.",
+        "meaning": "겁먹은, 위축된",
+        "example_ko": "겁먹은 목격자들은 자신들이 본 것을 터놓고 말하기를 거부했다."
+      }
+    ],
+    "example_en": "The cowed witnesses refused to speak openly about what they had seen.",
+    "cefr": "B2",
+    "rank": 2551,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "guitar",
+    "pos": "noun",
+    "meaning_ko": "기타",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He plays the guitar in a band.",
+        "meaning": "기타(악기)",
+        "example_ko": "그는 밴드에서 기타를 친다."
+      }
+    ],
+    "example_en": "He plays the guitar in a band.",
+    "cefr": "A1",
+    "rank": 2589,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "ski",
+    "pos": "noun",
+    "meaning_ko": "스키",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "One of my skis broke on the icy slope.",
+        "meaning": "스키",
+        "v_level": 2,
+        "example_ko": "얼어붙은 비탈에서 내 스키 한 짝이 부러졌다."
+      },
+      {
+        "pos": "verb",
+        "example": "We ski in the mountains every winter with our cousins.",
+        "meaning": "스키를 타다",
+        "v_level": 2,
+        "example_ko": "우리는 겨울마다 사촌들과 산에서 스키를 탄다."
+      }
+    ],
+    "example_en": "He waxed his ski before heading down the snowy slope.",
+    "cefr": "A2",
+    "rank": 2594,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hopefully",
+    "pos": "adverb",
+    "meaning_ko": "바라건대",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "Hopefully, the rain will stop before our picnic this afternoon.",
+        "meaning": "바라건대, 잘되면",
+        "example_ko": "바라건대 오늘 오후 소풍 전에 비가 그쳤으면 좋겠다."
+      }
+    ],
+    "example_en": "Hopefully, the rain will stop before our picnic this afternoon.",
+    "cefr": "B1",
+    "rank": 2615,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "spokesman",
+    "pos": "noun",
+    "meaning_ko": "대변인",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A spokesman for the company denied all allegations of fraud.",
+        "meaning": "대변인(남성)",
+        "example_ko": "그 회사의 대변인은 사기 의혹을 모두 부인했다."
+      }
+    ],
+    "example_en": "A spokesman for the company denied all allegations of fraud.",
+    "cefr": "B2",
+    "rank": 2646,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "uncle",
+    "pos": "noun",
+    "meaning_ko": "삼촌",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "My father's younger brother, my uncle, lives in Busan.",
+        "meaning": "삼촌",
+        "v_level": 2,
+        "example_ko": "아버지의 남동생인 삼촌은 부산에 산다."
+      },
+      {
+        "pos": "noun",
+        "example": "On my mother's side I have one uncle and two aunts.",
+        "meaning": "외삼촌, 고모부, 이모부",
+        "v_level": 2,
+        "example_ko": "어머니 쪽으로는 외삼촌 한 분과 이모 두 분이 계신다."
+      }
+    ],
+    "example_en": "My uncle visits us every Christmas.",
+    "cefr": "A1",
+    "rank": 2694,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "verb",
+    "pos": "noun",
+    "meaning_ko": "동사",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "In this sentence, 'run' is the main verb.",
+        "meaning": "동사(문법)",
+        "example_ko": "이 문장에서 'run' 이 본동사다."
+      }
+    ],
+    "example_en": "In this sentence, 'run' is the main verb.",
+    "cefr": "A2",
+    "rank": 2700,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sheep",
+    "pos": "noun",
+    "meaning_ko": "양",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The farmer keeps two hundred sheep on the hillside.",
+        "meaning": "양",
+        "v_level": 2,
+        "example_ko": "그 농부는 산비탈에서 양 이백 마리를 기른다."
+      },
+      {
+        "pos": "noun",
+        "example": "Voters who follow the crowd like sheep rarely question anything.",
+        "meaning": "맹종하는 사람",
+        "v_level": 7,
+        "example_ko": "양처럼 군중을 맹종하는 유권자는 좀처럼 무엇도 의심하지 않는다."
+      }
+    ],
+    "example_en": "The shepherd watched over the sheep.",
+    "cefr": "A1",
+    "rank": 2710,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "leather",
+    "pos": "noun",
+    "meaning_ko": "가죽",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The saddle is made of thick brown leather.",
+        "meaning": "가죽",
+        "v_level": 3,
+        "example_ko": "그 안장은 두꺼운 갈색 가죽으로 만들어졌다."
+      },
+      {
+        "pos": "noun",
+        "example": "The shop sells fine leathers from small Italian workshops.",
+        "meaning": "가죽 제품",
+        "v_level": 4,
+        "example_ko": "그 가게는 이탈리아의 작은 공방에서 만든 좋은 가죽 제품을 판다."
+      }
+    ],
+    "example_en": "He bought a new leather jacket for the winter.",
+    "cefr": "A2",
+    "rank": 2733,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "refugee",
+    "pos": "noun",
+    "meaning_ko": "난민",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The refugee family found safety in a neighboring country.",
+        "meaning": "난민, 망명자",
+        "example_ko": "그 난민 가족은 이웃 나라에서 안전한 곳을 찾았다."
+      }
+    ],
+    "example_en": "The refugee family found safety in a neighboring country.",
+    "cefr": "B2",
+    "rank": 2736,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "monthly",
+    "pos": "adjective",
+    "meaning_ko": "매월의; 매월; 월간지",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "It's time give the dog its monthly bath.",
+        "meaning": "매월의, 월간의",
+        "v_level": 4,
+        "example_ko": "개에게 월례 목욕을 시켜 줄 때다."
+      },
+      {
+        "pos": "adverb",
+        "example": "Rent must be paid monthly.",
+        "meaning": "매월, 한 달에 한 번",
+        "v_level": 4,
+        "example_ko": "집세는 매월 내야 한다."
+      },
+      {
+        "pos": "noun",
+        "example": "He subscribes to a photography monthly published in London.",
+        "meaning": "월간지",
+        "v_level": 6,
+        "example_ko": "그는 런던에서 발행되는 사진 월간지를 구독한다."
+      }
+    ],
+    "example_en": "The team holds a monthly meeting to review project progress.",
+    "cefr": "B1",
+    "rank": 2738,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "democrat",
+    "pos": "noun",
+    "meaning_ko": "민주주의자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He remained a firm democrat even under military rule.",
+        "meaning": "민주주의자",
+        "v_level": 7,
+        "example_ko": "그는 군사 통치 아래에서도 확고한 민주주의자로 남았다."
+      },
+      {
+        "pos": "noun",
+        "example": "She has voted as a Democrat in every recent election.",
+        "meaning": "(미) 민주당원",
+        "v_level": 7,
+        "example_ko": "그녀는 최근 선거마다 민주당원으로서 투표했다."
+      }
+    ],
+    "example_en": "He is a lifelong democrat who strongly believes in popular elections.",
+    "cefr": "B2",
+    "rank": 2783,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "solar",
+    "pos": "adjective",
+    "meaning_ko": "태양의; 태양 에너지의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The solar eclipse lasted for about three minutes at noon.",
+        "meaning": "태양의",
+        "v_level": 5,
+        "example_ko": "일식은 정오에 약 3분 동안 계속되었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "They installed solar panels on the roof to cut electricity bills.",
+        "meaning": "태양 에너지의",
+        "v_level": 5,
+        "example_ko": "그들은 전기 요금을 줄이려고 지붕에 태양광 패널을 설치했다."
+      }
+    ],
+    "example_en": "The new house runs entirely on solar power from rooftop panels.",
+    "cefr": "B2",
+    "rank": 2796,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "residential",
+    "pos": "adjective",
+    "meaning_ko": "주거의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "New shops are not allowed in this quiet residential street.",
+        "meaning": "주거의",
+        "v_level": 6,
+        "example_ko": "이 조용한 주거지 거리에는 새 상점이 들어설 수 없다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The school runs a residential course where students stay for a week.",
+        "meaning": "숙식이 제공되는, 합숙형의",
+        "v_level": 8,
+        "example_ko": "그 학교는 학생들이 일주일간 머무는 합숙 과정을 운영한다."
+      }
+    ],
+    "example_en": "They bought a small house in a quiet residential area.",
+    "cefr": "B1",
+    "rank": 2923,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "thereby",
+    "pos": "adverb",
+    "meaning_ko": "그렇게 함으로써",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "He saved money carefully, thereby securing a comfortable retirement.",
+        "meaning": "그렇게 함으로써, 그로 인해",
+        "example_ko": "그는 돈을 알뜰히 모았고, 그렇게 함으로써 편안한 노후를 확보했다."
+      }
+    ],
+    "example_en": "He saved money carefully, thereby securing a comfortable retirement.",
+    "cefr": "C1",
+    "rank": 3041,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "brick",
+    "pos": "noun",
+    "meaning_ko": "벽돌",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "This wall is made of bricks.",
+        "meaning": "벽돌",
+        "v_level": 6,
+        "example_ko": "이 벽은 벽돌로 지어졌다."
+      },
+      {
+        "pos": "verb",
+        "example": "The workers bricked up the old doorway last summer.",
+        "meaning": "벽돌로 쌓다, 벽돌로 막다",
+        "v_level": 6,
+        "example_ko": "인부들은 지난여름에 오래된 출입구를 벽돌로 막았다."
+      }
+    ],
+    "example_en": "The old chimney was built from red brick over a century ago.",
+    "cefr": "B1",
+    "rank": 3049,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "campus",
+    "pos": "noun",
+    "meaning_ko": "교정",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Cherry trees line the paths across the whole campus.",
+        "meaning": "교정",
+        "v_level": 5,
+        "example_ko": "벚나무가 교정 곳곳의 길을 따라 늘어서 있다."
+      },
+      {
+        "pos": "noun",
+        "example": "Life on campus changed her more than any class did.",
+        "meaning": "대학 (생활 전반)",
+        "v_level": 5,
+        "example_ko": "대학 생활은 어떤 수업보다도 그녀를 많이 변화시켰다."
+      },
+      {
+        "pos": "noun",
+        "example": "The software firm built a new campus with six office buildings.",
+        "meaning": "(기업의) 사옥 단지",
+        "v_level": 7,
+        "example_ko": "그 소프트웨어 회사는 사무동 여섯 채로 이루어진 새 사옥 단지를 지었다."
+      }
+    ],
+    "example_en": "The university campus has a beautiful library at its very center.",
+    "cefr": "A2",
+    "rank": 3061,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "actress",
+    "pos": "noun",
+    "meaning_ko": "여배우",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The young actress won an award for her debut performance.",
+        "meaning": "여배우, 여자 배우",
+        "example_ko": "그 젊은 여배우는 데뷔 연기로 상을 받았다."
+      }
+    ],
+    "example_en": "The young actress won an award for her debut performance.",
+    "cefr": "B1",
+    "rank": 3143,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sandwich",
+    "pos": "noun",
+    "meaning_ko": "샌드위치",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He made a chicken sandwich and wrapped it in foil.",
+        "meaning": "샌드위치",
+        "v_level": 4,
+        "example_ko": "그는 닭고기 샌드위치를 만들어 은박지로 쌌다."
+      },
+      {
+        "pos": "verb",
+        "example": "The short meeting was sandwiched between two long flights.",
+        "meaning": "사이에 끼우다, 끼워 넣다",
+        "v_level": 4,
+        "example_ko": "그 짧은 회의는 긴 비행 두 편 사이에 끼여 있었다."
+      }
+    ],
+    "example_en": "He ate a ham and cheese sandwich for lunch at his desk.",
+    "cefr": "A1",
+    "rank": 3174,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "antibody",
+    "pos": "noun",
+    "meaning_ko": "항체",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The vaccine helps the body produce an antibody against the virus.",
+        "meaning": "항체",
+        "example_ko": "그 백신은 몸이 바이러스에 맞서는 항체를 만들도록 돕는다."
+      }
+    ],
+    "example_en": "The vaccine helps the body produce an antibody against the virus.",
+    "cefr": "C2",
+    "rank": 3177,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "politically",
+    "pos": "adverb",
+    "meaning_ko": "정치적으로",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "The region remains politically unstable after the recent elections.",
+        "meaning": "정치적으로",
+        "example_ko": "그 지역은 최근 선거 이후에도 정치적으로 불안정한 상태다."
+      }
+    ],
+    "example_en": "The region remains politically unstable after the recent elections.",
+    "cefr": "B2",
+    "rank": 3186,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "parish",
+    "pos": "noun",
+    "meaning_ko": "교구",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The old church serves a parish of about four hundred families.",
+        "meaning": "교구",
+        "v_level": 8,
+        "example_ko": "그 오래된 교회는 400가구쯤 되는 교구를 맡고 있다."
+      },
+      {
+        "pos": "noun",
+        "example": "The whole parish gathered to celebrate the harvest festival.",
+        "meaning": "교구민 전체",
+        "v_level": 9,
+        "example_ko": "교구민 전체가 추수 감사 축제를 기리려고 모였다."
+      },
+      {
+        "pos": "noun",
+        "example": "The parish council voted to repair the village footpaths.",
+        "meaning": "(영국의) 최소 지방 행정 구역",
+        "v_level": 9,
+        "example_ko": "그 지방 행정 구역 의회는 마을 오솔길을 보수하기로 의결했다."
+      }
+    ],
+    "example_en": "The priest serves a small rural parish in the northern countryside.",
+    "cefr": "C1",
+    "rank": 3300,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hungry",
+    "pos": "adjective",
+    "meaning_ko": "배고픈",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "My kids go to bed hungry every night because I haven’t got much money for food.",
+        "meaning": "배고픈",
+        "v_level": 2,
+        "example_ko": "먹을 것 살 돈이 넉넉하지 않아서 우리 아이들은 매일 밤 배가 고픈 채로 잠자리에 든다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The young players are hungry for another win this season.",
+        "meaning": "갈망하는, 열망하는 (hungry for)",
+        "v_level": 3,
+        "example_ko": "그 어린 선수들은 이번 시즌 또 한 번의 승리를 갈망한다."
+      }
+    ],
+    "example_en": "I'm so hungry — let's have lunch!",
+    "cefr": "A1",
+    "rank": 3303,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "congressional",
+    "pos": "adjective",
+    "meaning_ko": "의회의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The new bill faces a tough congressional vote later this week.",
+        "meaning": "의회의, 미국 국회의",
+        "example_ko": "그 새 법안은 이번 주 후반에 힘겨운 의회 표결을 앞두고 있다."
+      }
+    ],
+    "example_en": "The new bill faces a tough congressional vote later this week.",
+    "cefr": "C1",
+    "rank": 3309,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "molecular",
+    "pos": "adjective",
+    "meaning_ko": "분자의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Scientists study the molecular structure of proteins using advanced microscopes.",
+        "meaning": "분자의, 분자적인",
+        "example_ko": "과학자들은 고성능 현미경으로 단백질의 분자 구조를 연구한다."
+      }
+    ],
+    "example_en": "Scientists study the molecular structure of proteins using advanced microscopes.",
+    "cefr": "C1",
+    "rank": 3380,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "mineral",
+    "pos": "noun",
+    "meaning_ko": "광물; 무기질",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Milk supplies calcium, a mineral that keeps our bones strong.",
+        "meaning": "광물; 무기질",
+        "v_level": 5,
+        "example_ko": "우유는 뼈를 튼튼하게 해 주는 무기질인 칼슘을 공급한다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The region is rich in mineral resources such as copper.",
+        "meaning": "광물의; 무기질의",
+        "v_level": 5,
+        "example_ko": "그 지역은 구리 같은 광물 자원이 풍부하다."
+      }
+    ],
+    "example_en": "Iron is an essential mineral that the human body needs daily.",
+    "cefr": "B1",
+    "rank": 3390,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "butter",
+    "pos": "noun",
+    "meaning_ko": "버터",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She melted a little butter in the pan before frying eggs.",
+        "meaning": "버터",
+        "v_level": 3,
+        "example_ko": "그녀는 달걀을 부치기 전에 팬에 버터를 조금 녹였다."
+      },
+      {
+        "pos": "verb",
+        "example": "Butter the bread lightly before you add the cheese.",
+        "meaning": "버터를 바르다",
+        "v_level": 3,
+        "example_ko": "치즈를 얹기 전에 빵에 버터를 살짝 발라라."
+      }
+    ],
+    "example_en": "She spread fresh butter on a warm slice of homemade bread.",
+    "cefr": "A1",
+    "rank": 3403,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "lung",
+    "pos": "noun",
+    "meaning_ko": "폐",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Smoking can cause serious damage to your lungs over many years.",
+        "meaning": "폐, 허파",
+        "example_ko": "흡연은 오랜 세월에 걸쳐 폐에 심각한 손상을 줄 수 있다."
+      }
+    ],
+    "example_en": "Smoking can cause serious damage to your lungs over many years.",
+    "cefr": "B1",
+    "rank": 3419,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "oxygen",
+    "pos": "noun",
+    "meaning_ko": "산소",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The patient was given oxygen to help him breathe more easily.",
+        "meaning": "산소",
+        "example_ko": "환자는 좀 더 편히 숨 쉴 수 있도록 산소를 공급받았다."
+      }
+    ],
+    "example_en": "The patient was given oxygen to help him breathe more easily.",
+    "cefr": "B1",
+    "rank": 3479,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "developer",
+    "pos": "noun",
+    "meaning_ko": "개발자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The developer fixed the bug in the app overnight.",
+        "meaning": "개발자",
+        "v_level": 6,
+        "example_ko": "그 개발자는 밤사이에 앱의 오류를 고쳤다."
+      },
+      {
+        "pos": "noun",
+        "example": "A developer bought the empty land and built forty houses on it.",
+        "meaning": "부동산 개발업자",
+        "v_level": 6,
+        "example_ko": "한 부동산 개발업자가 빈 땅을 사서 그 위에 주택 40채를 지었다."
+      },
+      {
+        "pos": "noun",
+        "example": "He poured the developer into the tray to bring out the image.",
+        "meaning": "(사진) 현상액",
+        "v_level": 9,
+        "example_ko": "그는 상이 드러나도록 쟁반에 현상액을 부었다."
+      }
+    ],
+    "example_en": "A software developer wrote the code that runs the entire payment system.",
+    "cefr": "B2",
+    "rank": 3497,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "civilian",
+    "pos": "noun",
+    "meaning_ko": "민간인",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Three civilians were apprehended by the soldiers and taken away in a military vehicle.",
+        "meaning": "군인·경찰이 아닌 일반 시민",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "a person who is not a member of the military or police",
+        "sense_ko": "군인·경찰이 아닌 일반 시민",
+        "example_ko": "민간인 세 명이 군인들에게 붙잡혀 군용 차량에 실려 갔다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The three detainees were actually army defectors wearing civilian clothing.",
+        "meaning": "민간의, 민간인의",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "relating to people not in the armed forces",
+        "sense_ko": "민간의, 민간인의",
+        "example_ko": "붙잡힌 세 사람은 사실 민간인 옷을 입은 탈영병이었다."
+      }
+    ],
+    "example_en": "Many civilians were evacuated from the conflict zone.",
+    "cefr": "B2",
+    "rank": 3500,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "criteria",
+    "pos": "noun",
+    "meaning_ko": "기준들 (criterion의 복수형)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Applicants must meet all the criteria listed in the job ad.",
+        "meaning": "판단·결정에 쓰이는 기준 (복수)",
+        "examples": [],
+        "register": "formal",
+        "sense_en": "standards used to judge or decide something (plural)",
+        "sense_ko": "판단·결정에 쓰이는 기준 (복수)",
+        "example_ko": "지원자는 채용 공고에 나열된 기준을 모두 충족해야 한다."
+      }
+    ],
+    "example_en": "Applicants must meet all the criteria listed in the job ad.",
+    "cefr": "B2",
+    "rank": 3500,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "gradual",
+    "pos": "adjective",
+    "meaning_ko": "점진적인, 서서히 진행되는",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "There was a gradual drop in temperature through the afternoon.",
+        "meaning": "갑작스럽지 않고 조금씩 일어나는",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "happening slowly over a long period",
+        "sense_ko": "갑작스럽지 않고 조금씩 일어나는",
+        "example_ko": "오후 내내 기온이 서서히 떨어졌다."
+      },
+      {
+        "pos": "adjective",
+        "example": "A gradual slope leads from the car park up to the temple.",
+        "meaning": "경사가 완만한",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "(of a slope) not steep",
+        "sense_ko": "경사가 완만한",
+        "example_ko": "주차장에서 절까지 완만한 비탈길이 이어진다."
+      }
+    ],
+    "example_en": "There has been a gradual improvement in her health.",
+    "cefr": "B2",
+    "rank": 3500,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "shrug",
+    "pos": "verb",
+    "meaning_ko": "으쓱하다, 어깨 으쓱",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "I asked him for an answer and he just shrugged.",
+        "meaning": "(어깨를) 으쓱하다",
+        "v_level": 7,
+        "example_ko": "내가 대답을 요구했지만 그는 그저 어깨를 으쓱했을 뿐이다."
+      },
+      {
+        "pos": "noun",
+        "example": "He dismissed my comment with a shrug.",
+        "meaning": "어깨를 으쓱함",
+        "v_level": 7,
+        "example_ko": "그는 어깨를 한 번 으쓱하고는 내 말을 흘려버렸다."
+      }
+    ],
+    "example_en": "He shrugged when I asked about his plans.",
+    "cefr": "B2",
+    "rank": 3500,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "syllable",
+    "pos": "noun",
+    "meaning_ko": "음절",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The teacher asked how many syllables the word banana has.",
+        "meaning": "음절",
+        "v_level": 4,
+        "example_ko": "선생님은 banana 라는 낱말이 몇 음절인지 물었다."
+      },
+      {
+        "pos": "noun",
+        "example": "He left the room without saying a single syllable.",
+        "meaning": "한마디, 일언반구",
+        "v_level": 8,
+        "example_ko": "그는 한마디도 하지 않고 방을 나갔다."
+      }
+    ],
+    "example_en": "She clapped once for each syllable of his name.",
+    "cefr": "B2",
+    "rank": 3562,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "salad",
+    "pos": "noun",
+    "meaning_ko": "샐러드",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "I had a green salad for lunch.",
+        "meaning": "샐러드",
+        "example_ko": "나는 점심으로 그린 샐러드를 먹었다."
+      }
+    ],
+    "example_en": "I had a green salad for lunch.",
+    "cefr": "A1",
+    "rank": 3576,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "midnight",
+    "pos": "noun",
+    "meaning_ko": "자정",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "We finally arrived home just before midnight after the long drive from the coast.",
+        "meaning": "자정, 밤 12시",
+        "example_ko": "우리는 해안에서 오래 운전해 돌아와 자정 직전에야 집에 도착했다."
+      }
+    ],
+    "example_en": "We finally arrived home just before midnight after the long drive from the coast.",
+    "cefr": "A2",
+    "rank": 3582,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "grandparent",
+    "pos": "noun",
+    "meaning_ko": "조부모",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Every summer the children visit their grandparent in the countryside.",
+        "meaning": "조부모, 할아버지나 할머니",
+        "example_ko": "아이들은 여름마다 시골에 계신 조부모를 찾아뵌다."
+      }
+    ],
+    "example_en": "Every summer the children visit their grandparent in the countryside.",
+    "cefr": "A1",
+    "rank": 3633,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "mainstream",
+    "pos": "noun",
+    "meaning_ko": "주류",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "These ideas were once far outside the mainstream of science.",
+        "meaning": "주류",
+        "v_level": 8,
+        "example_ko": "이런 생각들은 한때 과학의 주류에서 한참 벗어나 있었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "They often carry stories you won't find in the mainstream media.",
+        "meaning": "주류의, 대세의",
+        "v_level": 8,
+        "example_ko": "그들은 주류 언론에서는 볼 수 없는 기사를 자주 싣는다."
+      }
+    ],
+    "example_en": "Electric cars are slowly entering the mainstream of the auto industry.",
+    "cefr": "C1",
+    "rank": 3643,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "silk",
+    "pos": "noun",
+    "meaning_ko": "비단",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She wrapped the gift in a square of red silk.",
+        "meaning": "비단",
+        "v_level": 5,
+        "example_ko": "그녀는 붉은 비단 한 장으로 선물을 감쌌다."
+      },
+      {
+        "pos": "noun",
+        "example": "The farmers sell raw silk to the weaving factories in the valley.",
+        "meaning": "명주실, 생사",
+        "v_level": 6,
+        "example_ko": "농부들은 골짜기의 직조 공장에 생사를 판다."
+      },
+      {
+        "pos": "noun",
+        "example": "Merchants carried silks and spices along the old road.",
+        "meaning": "비단옷, 실크 제품",
+        "v_level": 6,
+        "example_ko": "상인들은 옛 길을 따라 비단 제품과 향신료를 실어 날랐다."
+      }
+    ],
+    "example_en": "The dress was made of pure silk imported from China.",
+    "cefr": "B1",
+    "rank": 3685,
+    "need": [
+      "synonyms"
+    ]
+  }
+]

@@ -1,0 +1,547 @@
+[
+  {
+    "word": "fledge",
+    "meaning_ko": "(새가) 날 깃털이 나다, 둥지를 떠나다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "The young swallows fledge in early summer and leave the nest.",
+        "meaning": "새가 날 수 있을 만큼 깃이 자라다",
+        "v_level": 10,
+        "example_ko": "새끼 제비들은 초여름에 깃이 다 자라 둥지를 떠난다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The fledgling studio is not yet a fully fledged film company.",
+        "meaning": "(fledgling 형태로) 신참의, 초보의",
+        "v_level": 9,
+        "example_ko": "그 신생 스튜디오는 아직 어엿한 영화사는 아니다."
+      }
+    ],
+    "pos": "verb",
+    "cefr_level": "C1",
+    "frequency_rank": 7500,
+    "example_en": "The young hawks fledge about six weeks after hatching.",
+    "synonyms": [
+      "feather",
+      "flight"
+    ],
+    "antonyms": [
+      "regress",
+      "stunt"
+    ],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:33.584697+00",
+    "updated_at": "2026-10-24 14:50:40.951965+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/flˈɛdʒ/",
+    "collocations": [
+      "fully fledged",
+      "newly fledged chicks"
+    ],
+    "register": null,
+    "korean_learner_note": "실제 사용은 'fledgling'(신생·초보) 형태가 훨씬 흔하며, 동사 단독 사용은 드묾.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "7k",
+        "total_freq": 433,
+        "inflection_count": 9
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "7k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "fledge",
+          "freq": 4
+        },
+        {
+          "form": "fledged",
+          "freq": 221
+        },
+        {
+          "form": "fledgeling",
+          "freq": 15
+        },
+        {
+          "form": "fledgelings",
+          "freq": 5
+        },
+        {
+          "form": "fledges",
+          "freq": 1
+        },
+        {
+          "form": "fledging",
+          "freq": 9
+        },
+        {
+          "form": "fledgling",
+          "freq": 151
+        },
+        {
+          "form": "fledglings",
+          "freq": 26
+        },
+        {
+          "form": "unfledged",
+          "freq": 1
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "새가 날 수 있을 만큼 깃이 자라다",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(fledgling 형태로) 신참의, 초보의",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "verb",
+    "pos_set": [
+      "adjective",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.65",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 6,
+      "csat_korean": 2,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 2,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 4,
+      "business": 1,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 ornithology/metaphor",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 11:05:18.489873+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "fledged",
+      "fledges",
+      "fledging"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɛdʒ",
+    "derived_forms": null,
+    "related_terms": [
+      "grow",
+      "develop",
+      "produce",
+      "get",
+      "acquire",
+      "decorate",
+      "adorn",
+      "grace",
+      "ornament",
+      "embellish"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "어린 매들은 부화한 지 약 6주 뒤에 깃이 다 자라 날 수 있게 된다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "phosphate",
+    "meaning_ko": "인산염",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Excess phosphate from fertilisers can pollute nearby rivers.",
+        "meaning": "인을 함유한 화합물, 비료·세제에 사용",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "a salt or compound of phosphoric acid",
+        "sense_ko": "인을 함유한 화합물, 비료·세제에 사용",
+        "example_ko": "비료에서 흘러나온 과다한 인산염은 인근 하천을 오염시킬 수 있다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": 7500,
+    "example_en": "Excess phosphate from fertilisers can pollute nearby rivers.",
+    "synonyms": [
+      "orthophosphate",
+      "inorganic phosphate"
+    ],
+    "antonyms": [],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:33.701749+00",
+    "updated_at": "2026-10-24 14:52:27.693227+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/fˈɑsfeɪt/",
+    "collocations": [
+      "phosphate fertiliser",
+      "phosphate levels",
+      "calcium phosphate"
+    ],
+    "register": null,
+    "korean_learner_note": "화학 전문어 — 환경·농업 텍스트에 자주 등장",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "7k",
+        "total_freq": 648,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "7k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "phosphate",
+          "freq": 528
+        },
+        {
+          "form": "phosphates",
+          "freq": 120
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "a salt or compound of phosphoric acid",
+        "sense_ko": "인을 함유한 화합물, 비료·세제에 사용",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.65",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 4,
+      "conversational": 2,
+      "academic_english": 9,
+      "business_english": 4,
+      "general_proficiency": 4
+    },
+    "domain_levels": {
+      "general": 1,
+      "academic": 4,
+      "business": 2,
+      "literature": 1,
+      "news_media": 2,
+      "science_tech": 5,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "화학 specific",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 11:43:47.265679+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "phosphate ← phōs(빛)+phóros(나르다, phérō) → '빛을 내는' 원소 인(phosphorus)의 염 → 인산염",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "phosphates"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɑsfeɪt",
+    "derived_forms": null,
+    "related_terms": [
+      "soft drink",
+      "salt",
+      "calcium phosphate",
+      "sodium phosphate",
+      "sodium orthophosphate"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "비료에서 나온 과도한 인산염은 근처 강을 오염시킬 수 있다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "prostate",
+    "meaning_ko": "전립선",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The doctor found a small lump on his prostate.",
+        "meaning": "전립선(남성 생식기관의 한 부분)",
+        "v_level": 10,
+        "example_ko": "의사는 그의 전립선에서 작은 혹을 발견했다."
+      },
+      {
+        "pos": "adjective",
+        "example": "Prostate cancer is common among men over sixty.",
+        "meaning": "전립선의",
+        "v_level": 10,
+        "example_ko": "전립선암은 예순이 넘은 남성에게 흔하다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": 7500,
+    "example_en": "Men over fifty should have regular prostate examinations.",
+    "synonyms": [
+      "prostate gland",
+      "prostatic"
+    ],
+    "antonyms": [],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:33.701749+00",
+    "updated_at": "2026-10-24 14:52:42.853439+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/pɹˈɑstˌeɪt/",
+    "collocations": [
+      "prostate cancer",
+      "prostate gland",
+      "prostate examination"
+    ],
+    "register": null,
+    "korean_learner_note": "prostrate(엎드린)와 철자·발음이 비슷하나 의미가 전혀 다름에 유의.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "7k",
+        "total_freq": 162,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "7k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "prostate",
+          "freq": 161
+        },
+        {
+          "form": "prostates",
+          "freq": 1
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "전립선(남성 생식기관의 한 부분)",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "전립선의",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "adjective",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.65",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 3,
+      "conversational": 3,
+      "academic_english": 9,
+      "business_english": 3,
+      "general_proficiency": 5
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 4,
+      "business": 1,
+      "literature": 1,
+      "news_media": 3,
+      "science_tech": 5,
+      "entertainment": 1,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "의학 specific",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 11:48:35.255225+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "prostate ← pro(앞에)+hístēmi(서다; stand·status의 sta) → 방광 앞에 자리해 서 있는 샘 → 전립선",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "prostates"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɑsteɪt",
+    "derived_forms": [
+      "prostatic"
+    ],
+    "related_terms": [
+      "endocrine gland",
+      "endocrine",
+      "ductless gland"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "50세가 넘은 남성은 정기적으로 전립선 검사를 받아야 한다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

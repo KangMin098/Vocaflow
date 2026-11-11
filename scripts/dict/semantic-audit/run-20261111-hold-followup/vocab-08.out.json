@@ -1,0 +1,184 @@
+[
+  {
+    "word": "blankly",
+    "verdict": "hold",
+    "why": "stare/look에만 결합한다는 노트의 부사 수식 범위를 공식 용례로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unprepared",
+    "verdict": "hold",
+    "why": "unprepared to 부정사 구문을 공식 사전으로 확인하지 않아 for 전용 제한을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "slyly",
+    "verdict": "hold",
+    "why": "slily의 표준 변이 여부를 사전으로 확인하지 않아 오철이라는 노트는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "delightfully",
+    "verdict": "hold",
+    "why": "delight in 자동사 용법이 있지만 일반 I delight의 생략 문맥과 노트 범위 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fleece",
+    "verdict": "hold",
+    "why": "양털과 합성 플리스 소재의 구별은 섬유·사전 자료 확인이 필요하며 정상 다의어는 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sadden",
+    "verdict": "hold",
+    "why": "사람 주어를 배제한 노트는 과도한 제한 후보이나 실제 인칭 주어의 공식 용례 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "philosophic",
+    "verdict": "hold",
+    "why": "philosophical과 philosophic의 현대 사용역 차이를 공식 사전으로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unnecessarily",
+    "verdict": "fix",
+    "why": "실제 철자에는 s가 둘인데 s가 하나라고 가르치는 노트의 글자 수만 고친다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "n 은 둘, c 는 하나, s 도 하나입니다. unneccessarily 처럼 c 를 겹쳐 쓰는 실수가 아주 잦습니다.",
+        "to": "n은 둘, c는 하나, s는 둘이다. unnecessarily에서 c를 겹쳐 unneccessarily로 적지 않도록 주의한다."
+      }
+    ],
+    "sources": ["https://www.merriam-webster.com/dictionary/unnecessarily"]
+  },
+  {
+    "word": "hubbub",
+    "verdict": "hold",
+    "why": "교통·기계 소음의 비유 확장과 katzenjammer의 다의어를 확인하지 않아 노트의 배제 범위는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sensitiveness",
+    "verdict": "hold",
+    "why": "드문 명사 변이와 비표준의 차이를 공식 사전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "truthfully",
+    "verdict": "hold",
+    "why": "문장 서두의 솔직히 말하면 용법은 사전 예문 확인 전 단정 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "amass",
+    "verdict": "hold",
+    "why": "사람과 물건 목적어의 실제 용례를 확인하지 않아 대상 제한 노트를 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "monsieur",
+    "verdict": "hold",
+    "why": "프랑스어와 영어 차용 발음의 차이 및 자음 발음을 공식 음성으로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "kerchief",
+    "verdict": "hold",
+    "why": "handkerchief와 kerchief의 어원 방향은 역사 사전 확인 전 수정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "maul",
+    "verdict": "hold",
+    "why": "현재 곰 공격 예문은 정상이나 인간 간 공격·학대의 범위를 사전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "beau",
+    "verdict": "hold",
+    "why": "영어식 복수의 z와 프랑스어식 발음 변이를 구별하는 공식 발음 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "indescribably",
+    "verdict": "hold",
+    "why": "형용사만 수식한다는 제한은 일반 부사 수식 범위와 용례를 확인하지 않아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "executor",
+    "verdict": "hold",
+    "why": "exe-CU-tor와 두 번째 음절의 자기모순은 실제 법률·일반 뜻의 강세 변이를 함께 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "misadventure",
+    "verdict": "hold",
+    "why": "사고사와 경미한 해프닝 제한이 충돌하나 법률·일반 뜻의 사전 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "undiminished",
+    "verdict": "hold",
+    "why": "diminution의 -tion에 sh가 있다는 발음 후보는 공식 사전 음성·기호 대조가 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sentient",
+    "verdict": "hold",
+    "why": "센티언트와 센션트의 표준 지역 발음 차이를 확인하지 않아 어느 변이도 배제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fastness",
+    "verdict": "hold",
+    "why": "빠름의 사전 의미와 견고함 어원의 연결을 확인하지 않아 정상 요새 뜻은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "reversion",
+    "verdict": "hold",
+    "why": "revert와 reverse가 같은 동사라는 노트는 오기 후보이나 형태 관계의 사전 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "inhospitable",
+    "verdict": "hold",
+    "why": "두 번째 음절 주강세 후보는 공식 발음 자료 확인 전 수정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "all",
+    "verdict": "hold",
+    "why": "all day와 all the water처럼 단수·불가산을 받는 구문도 있지만 사람 단수 every/each와의 구별까지 공식 문법 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  }
+]

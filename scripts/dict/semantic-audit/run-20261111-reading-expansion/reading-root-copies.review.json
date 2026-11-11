@@ -1,0 +1,14 @@
+[
+  {
+    "id": "5e16cdd7-a706-4dc3-a9c7-c6d96e9e611b",
+    "decision": "propagate",
+    "why": "Eastlands의 기존 개발 부지에 경기장을 재개발하는 문맥으로 brownfield의 재개발 부지 뜻이다. 독립 vocab 검수 수용.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "갈색 부지의",
+        "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+      }
+    ]
+  }
+]

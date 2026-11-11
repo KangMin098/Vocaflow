@@ -1,0 +1,838 @@
+[
+  {
+    "word": "depressingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "dismally",
+        "gloomily"
+      ]
+    }
+  },
+  {
+    "word": "devaluation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "dialectically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "directorship",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "disaccord",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "in disaccord",
+        "disaccord between the parties"
+      ]
+    }
+  },
+  {
+    "word": "disarmingly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "disparting",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "disparting clouds",
+        "disparting mist"
+      ]
+    }
+  },
+  {
+    "word": "dispossession",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "dispossession of land",
+        "forced dispossession"
+      ]
+    },
+    "why": "대표 뜻의 '강제 추출'은 재산 박탈·퇴거라는 상세 뜻 및 예문과 맞지 않는 오역으로 보인다."
+  },
+  {
+    "word": "dogfight",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fierce dogfight",
+        "an aerial dogfight"
+      ]
+    }
+  },
+  {
+    "word": "doorplate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "dottle",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "doughy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "doughy bread",
+        "a doughy texture"
+      ]
+    }
+  },
+  {
+    "word": "dowerless",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 dower와 dowry를 혼용할 수 없다고 단정하지만 dower에는 지참금 뜻도 있으므로 dowerless의 해당 뜻과 모순되는 배제 설명을 확인해야 한다."
+  },
+  {
+    "word": "droopy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "droopy eyelids",
+        "droopy leaves"
+      ]
+    }
+  },
+  {
+    "word": "dynamical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/daɪˈnæmɪkəl/"
+    }
+  },
+  {
+    "word": "earthwards",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "earthward",
+        "downwards"
+      ]
+    }
+  },
+  {
+    "word": "electrification",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "electrolytic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "electrolytic cell",
+        "electrolytic refining"
+      ]
+    }
+  },
+  {
+    "word": "ensigncy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "entertainingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌentəˈteɪnɪŋli/"
+    }
+  },
+  {
+    "word": "entryway",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "narrow entryway",
+        "front entryway"
+      ]
+    }
+  },
+  {
+    "word": "environmentally",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 environment friendly를 형태 오류로 단정하지만 environment-friendly라는 형용사 결합도 쓰이므로 단정적 오답 처리를 확인해야 한다."
+  },
+  {
+    "word": "epidemical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "epidemical disease",
+        "epidemical fever"
+      ]
+    }
+  },
+  {
+    "word": "ergonomic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "evangel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the Christian evangel",
+        "an evangel of peace"
+      ]
+    }
+  },
+  {
+    "word": "excogitate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "excogitate a plan",
+        "excogitate a solution"
+      ]
+    }
+  },
+  {
+    "word": "exhumation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "exhumation of a body",
+        "order an exhumation"
+      ]
+    }
+  },
+  {
+    "word": "expulsive",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "extra-sized",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "extra-sized coat",
+        "extra-sized bed"
+      ]
+    }
+  },
+  {
+    "word": "eyot",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "a river eyot",
+        "a small eyot"
+      ]
+    },
+    "why": "노트의 에이엇·아이엇이라는 발음 안내는 통상 eyot의 단음절 /eɪt/와 맞지 않아 표준 발음 확인이 필요하다."
+  },
+  {
+    "word": "factually",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "farfalle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "farfalle pasta",
+        "farfalle with pesto"
+      ]
+    }
+  },
+  {
+    "word": "fascines",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "featherhead",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a foolish featherhead",
+        "a silly featherhead"
+      ]
+    }
+  },
+  {
+    "word": "fishbone",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 fishbone diagram을 뼈와 무관하다고 설명하지만 도표의 물고기 뼈 같은 모양에서 붙은 명칭이므로 설명을 확인해야 한다."
+  },
+  {
+    "word": "fishnet",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "fishnet stockings",
+        "a torn fishnet"
+      ]
+    }
+  },
+  {
+    "word": "flightless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "foxhunter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "fruitlessness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈfruːtləsnəs/"
+    }
+  },
+  {
+    "word": "gatehouse",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "generational",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "geophysicist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "grandmama",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dear Grandmama",
+        "my grandmama"
+      ]
+    }
+  },
+  {
+    "word": "graspers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "greedy graspers",
+        "selfish graspers"
+      ]
+    }
+  },
+  {
+    "word": "grimacings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "strange grimacings",
+        "grotesque grimacings"
+      ]
+    }
+  },
+  {
+    "word": "gurglings",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hagiographer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a medieval hagiographer",
+        "the saint's hagiographer"
+      ]
+    }
+  },
+  {
+    "word": "handphone",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "my handphone",
+        "a new handphone"
+      ]
+    },
+    "why": "대표 뜻과 상세 뜻에 붙은 '(Piper SF)'는 휴대 전화의 어휘 뜻에 속하지 않는 출처 잔여물로 보인다."
+  },
+  {
+    "word": "haphazardly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "arranged haphazardly",
+        "scattered haphazardly"
+      ]
+    }
+  },
+  {
+    "word": "hatcheries",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "heliograph",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hiccupy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hierarchically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hindsight",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "hooknose",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a prominent hooknose",
+        "a large hooknose"
+      ]
+    }
+  },
+  {
+    "word": "horseboys",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "young horseboys",
+        "the stable's horseboys"
+      ]
+    }
+  },
+  {
+    "word": "hulloa",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "hybridity",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    },
+    "why": "노트가 생물학적 잡종에 hybridity 대신 hybridization을 써야 한다고 설명하지만 잡종 상태와 교잡 과정은 구별되며 hybridity 자체도 생물학에서 쓰이는지 확인해야 한다."
+  },
+  {
+    "word": "hyperdrive",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "imperishableness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the imperishableness of art",
+        "spiritual imperishableness"
+      ]
+    }
+  },
+  {
+    "word": "inclusivity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "industrialist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "injector",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "inspirational",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "inspiring",
+        "motivating"
+      ]
+    }
+  },
+  {
+    "word": "intensively",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "intergenerational",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "intermezzo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "orchestral intermezzo",
+        "piano intermezzo"
+      ]
+    }
+  },
+  {
+    "word": "interprovincial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "introverted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an introverted person",
+        "an introverted personality"
+      ]
+    }
+  },
+  {
+    "word": "italian",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "italicize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "italicize the title",
+        "italicize foreign words"
+      ]
+    }
+  },
+  {
+    "word": "jaggy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈdʒæɡi/"
+    }
+  },
+  {
+    "word": "jailbreak",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a daring jailbreak",
+        "attempt a jailbreak"
+      ]
+    }
+  },
+  {
+    "word": "kiddy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little kiddy",
+        "a happy kiddy"
+      ]
+    }
+  },
+  {
+    "word": "kombucha",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "latchstring",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "latitudinarianism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "religious latitudinarianism",
+        "theological latitudinarianism"
+      ]
+    }
+  },
+  {
+    "word": "liberalize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "liberalize trade",
+        "liberalize the economy"
+      ]
+    }
+  },
+  {
+    "word": "lifesaving",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "linkage",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "genetic linkage",
+        "a direct linkage"
+      ]
+    }
+  },
+  {
+    "word": "magnification",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "high magnification",
+        "optical magnification"
+      ]
+    }
+  },
+  {
+    "word": "masonic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "messianic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "methodized",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "methodized notes",
+        "a methodized account"
+      ]
+    }
+  },
+  {
+    "word": "microplastic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "microscopy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "mid-air",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "mid-career",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "mid-life",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻의 실제 유의어를 두 개 확보하지 못했으며 표기 변형·상하위어만으로 수를 채우지 않아 보류한다."
+    }
+  },
+  {
+    "word": "minimally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "slightly",
+        "marginally"
+      ]
+    }
+  },
+  {
+    "word": "misdirect",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "misdirect the audience",
+        "misdirect resources"
+      ]
+    }
+  },
+  {
+    "word": "morganatic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "morganatic marriage",
+        "a morganatic union"
+      ]
+    }
+  },
+  {
+    "word": "movers",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "multiyear",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "mumping",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 학습용 결합 두 개를 확신하기 어려워 보류한다."
+    }
+  },
+  {
+    "word": "myopic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a myopic view",
+        "myopic vision"
+      ]
+    }
+  },
+  {
+    "word": "nationhood",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "neurocognitive",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "neurotrophic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  },
+  {
+    "word": "noddies",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 유의어 두 개를 확보하지 못해 보류한다."
+    }
+  }
+]

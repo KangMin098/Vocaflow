@@ -1,0 +1,416 @@
+[
+  {
+    "word": "spoiler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blitz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "testosterone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cloister",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dosage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drugstore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snowy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wasp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masculinity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manifold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microbe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "destabilize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buttock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dormitory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "occupancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chauffeur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scuttle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spasm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cookery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curfew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legislate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renaissance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whimper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "robin",
+    "verdict": "fix",
+    "why": "Merriam-Webster는 robin을 유럽의 울새와 북미의 지빠귀류로, redpoll은 되새과 새로 구분한다. 대표 뜻에서 다른 새인 홍방울새를 제거하고 기존 로빈·울새 표기를 보존한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/robin",
+      "https://www.merriam-webster.com/dictionary/redpoll"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "로빈 (울새·홍방울새)",
+        "to": "로빈, 울새"
+      }
+    ]
+  },
+  {
+    "word": "mixer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spinach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baseman",
+    "verdict": "hold",
+    "why": "대표 뜻은 1·2·3루를 지키는 루수로 정확하지만 meanings의 내야수는 유격수까지 포함해 더 넓다. 동일 범위로 고칠 공식 사전 근거 확인을 보류한다."
+  },
+  {
+    "word": "funk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meteorite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dredge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smirk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outcry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polytechnic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raspberry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beech",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drizzle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nicotine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synergy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corroborate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mockery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abduct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midfield",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pendant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reggae",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strife",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coda",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "postnatal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scoff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surreal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cashier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evergreen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circumference",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conservationist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atheist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boardroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mercenary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parsley",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epilepsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eyeball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "graffiti",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concerto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persecute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lunge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transatlantic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trespass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "venerable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backfire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upmarket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rotor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "digestive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gambler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insecticide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mindful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abject",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admiralty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aegis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aeronautics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alias",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arbitrage",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,393 @@
+[
+  {
+    "word": "glucose",
+    "decision": "skip",
+    "sense": "포도당",
+    "why": "dextrose와 grape sugar는 자연계의 D형과 연결되는 명칭이므로 입체이성질체 범위를 별도 확정하지 않고 보류했다."
+  },
+  {
+    "word": "literacy",
+    "decision": "skip",
+    "sense": "읽고 쓰는 능력",
+    "why": "reading ability와 writing ability는 각각 능력의 한 부분이어서 읽고 쓰는 능력 전체의 두 동의어가 아니다."
+  },
+  {
+    "word": "magistrate",
+    "decision": "skip",
+    "sense": "치안 판사",
+    "why": "judge와 justice는 더 넓은 판사 범주라 특정 치안·즉결 판사를 정확히 두 개로 대체하지 않았다."
+  },
+  {
+    "word": "managerial",
+    "decision": "fill",
+    "sense": "경영의, 관리의",
+    "why": "조직을 운영하고 관리하는 직무와 관련된 형용사 의미가 겹친다."
+  },
+  {
+    "word": "referendum",
+    "decision": "skip",
+    "sense": "국민 투표",
+    "why": "plebiscite 외의 popular vote는 일반 선거도 포함하므로 같은 투표 방식의 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "inland",
+    "decision": "fill",
+    "sense": "내륙의",
+    "why": "해안이 아닌 육지 안쪽의 위치라는 형용사 뜻에 맞췄다."
+  },
+  {
+    "word": "helmet",
+    "decision": "skip",
+    "sense": "헬멧",
+    "why": "hard hat은 안전모의 특정 종류이고 headgear는 상위어이므로 같은 뜻으로 묶지 않았다."
+  },
+  {
+    "word": "sightsee",
+    "decision": "fill",
+    "sense": "관광하다, 구경 다니다",
+    "why": "흥미로운 장소를 돌아보는 동사 행동이라는 뜻으로 두 표현을 선정했다."
+  },
+  {
+    "word": "umbrella",
+    "decision": "skip",
+    "sense": "우산",
+    "why": "brolly 외에 parasol은 햇빛용으로 한정되어 비를 막는 우산의 두 대체어로 채우지 않았다."
+  },
+  {
+    "word": "microscope",
+    "decision": "skip",
+    "sense": "현미경",
+    "why": "장치의 부품이나 확대경 일반은 현미경과 다르며 같은 명칭 두 개가 부족하다."
+  },
+  {
+    "word": "flour",
+    "decision": "skip",
+    "sense": "밀가루",
+    "why": "powder는 분말 일반이고 meal은 제분 정도·재료가 달라 밀가루와 같게 넣지 않았다."
+  },
+  {
+    "word": "causal",
+    "decision": "fill",
+    "sense": "인과 관계의, 원인이 되는",
+    "why": "원인과 결과의 관계를 나타내는 형용사 의미로 두 표현을 선정했다."
+  },
+  {
+    "word": "kidney",
+    "decision": "skip",
+    "sense": "신장",
+    "why": "기관의 상위어와 다른 신체 부위는 신장의 동의어가 아니며 별도 두 이름이 부족하다."
+  },
+  {
+    "word": "cocktail",
+    "decision": "skip",
+    "sense": "칵테일, 혼합주",
+    "why": "mixed drink 외에 같은 혼합주 범위의 두 번째 대체어를 확신하지 못했다."
+  },
+  {
+    "word": "lightning",
+    "decision": "skip",
+    "sense": "번개",
+    "why": "thunder는 소리이고 flash는 빛 일반이라 번개의 동의어로 채우지 않았다."
+  },
+  {
+    "word": "selfish",
+    "decision": "fill",
+    "sense": "이기적인, 자기 본위의",
+    "why": "다른 사람보다 자신의 이익과 관점을 앞세우는 성향을 공통으로 나타낸다."
+  },
+  {
+    "word": "accountable",
+    "decision": "fill",
+    "sense": "책임이 있는, 해명할 의무가 있는",
+    "why": "결정이나 행위에 대해 설명하고 책임져야 한다는 형용사 의미다."
+  },
+  {
+    "word": "optional",
+    "decision": "fill",
+    "sense": "선택적인, 임의의",
+    "why": "의무가 아니라 선택에 맡겨져 있다는 형용사 뜻에 맞췄다."
+  },
+  {
+    "word": "geometry",
+    "decision": "skip",
+    "sense": "기하학; 기하학적 형태·배치",
+    "why": "수학 분야와 물체 구조는 다른 뜻이며 같은 의미의 별도 명칭 두 개가 부족하다."
+  },
+  {
+    "word": "monastery",
+    "decision": "skip",
+    "sense": "수도원",
+    "why": "abbey와 priory는 위계·운영 형태가 다른 수도원 종류라 상위 개념 전체의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "adore",
+    "decision": "fill",
+    "sense": "아주 좋아하다, 흠모하다",
+    "why": "사람이나 대상을 매우 사랑하고 소중히 여긴다는 동사 뜻이다."
+  },
+  {
+    "word": "airways",
+    "decision": "skip",
+    "sense": "기도; 항공로",
+    "why": "기도의 특정 부위나 항공로는 다른 범위·의미라 숨길의 동의어로 섞지 않았다."
+  },
+  {
+    "word": "baptist",
+    "decision": "skip",
+    "sense": "침례교도, 침례교 신자",
+    "why": "Christian은 더 넓은 종교 집단이고 다른 교파는 다른 신앙 정체성이라 동의어가 아니다."
+  },
+  {
+    "word": "cassette",
+    "decision": "skip",
+    "sense": "카세트(테이프)",
+    "why": "tape는 내용물일 수 있고 cartridge는 더 넓은 교체용 통이라 같은 물건 이름 두 개가 부족하다."
+  },
+  {
+    "word": "coefficient",
+    "decision": "skip",
+    "sense": "계수(係數)",
+    "why": "factor는 더 넓은 인수이고 constant는 변하지 않는 값 일반이므로 계수와 동일시하지 않았다."
+  },
+  {
+    "word": "conclusive",
+    "decision": "fill",
+    "sense": "최종적으로 입증하는, 단정적인",
+    "why": "증거가 의문을 해결하고 결론을 확정한다는 형용사 의미로 선정했다."
+  },
+  {
+    "word": "dissatisfy",
+    "decision": "fill",
+    "sense": "불만족하게 하다",
+    "why": "기대나 요구에 못 미쳐 상대를 만족시키지 못한다는 타동사 뜻이 겹친다."
+  },
+  {
+    "word": "generals",
+    "decision": "skip",
+    "sense": "장군들",
+    "why": "officers는 더 넓은 장교 계층이고 특정 장군 계급은 하위 구분이라 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "indict",
+    "decision": "fill",
+    "sense": "기소하다, 고발하다",
+    "why": "범죄 혐의에 대해 정식으로 공소를 제기한다는 법적 동사구 뜻에 한정했다."
+  },
+  {
+    "word": "mattress",
+    "decision": "skip",
+    "sense": "매트리스",
+    "why": "bed는 침대 전체이고 pad는 더 넓은 덧대는 물건이라 매트리스와 같은 이름으로 넣지 않았다."
+  },
+  {
+    "word": "pending",
+    "decision": "fill",
+    "sense": "미결의, 계류 중인",
+    "why": "사안에 대한 결론이나 처리가 아직 내려지지 않았다는 형용사 뜻이다."
+  },
+  {
+    "word": "plains",
+    "decision": "fill",
+    "sense": "평원, 평야, 평지",
+    "why": "넓고 평평하게 펼쳐진 지형을 가리키며 특정 초원 종류로 좁히지 않았다."
+  },
+  {
+    "word": "shark",
+    "decision": "skip",
+    "sense": "상어; 사기꾼, 남을 등쳐먹는 사람",
+    "why": "상어의 종류나 물고기의 상위 분류는 동의어가 아니며 사기꾼 보조 뜻으로 대표 상어 뜻을 채우지 않았다."
+  },
+  {
+    "word": "nephew",
+    "decision": "skip",
+    "sense": "조카",
+    "why": "son과 cousin은 다른 친족 관계이며 남자 조카의 독립 대체 이름 두 개가 없다."
+  },
+  {
+    "word": "technician",
+    "decision": "skip",
+    "sense": "기술자",
+    "why": "engineer와 specialist는 업무·자격 범위가 다를 수 있어 기술자의 동의어 두 개로 확정하지 않았다."
+  },
+  {
+    "word": "occupational",
+    "decision": "fill",
+    "sense": "직업의, 직업상의",
+    "why": "직장이나 직무와 관련된다는 동일한 형용사 의미다."
+  },
+  {
+    "word": "workstation",
+    "decision": "skip",
+    "sense": "워크스테이션",
+    "why": "대표 뜻인 컴퓨터 워크스테이션과 작업 공간은 다른 용법이라 work area·work space를 제외했다."
+  },
+  {
+    "word": "vase",
+    "decision": "skip",
+    "sense": "꽃병",
+    "why": "jar와 pot은 목적과 모양이 다른 용기여서 꽃병의 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "insulin",
+    "decision": "skip",
+    "sense": "인슐린",
+    "why": "hormone은 상위 물질군이고 당뇨 약물 일반도 인슐린과 같지 않아 대체하지 않았다."
+  },
+  {
+    "word": "nitrogen",
+    "decision": "skip",
+    "sense": "질소",
+    "why": "gas는 상위 상태이고 다른 원소는 다른 물질이라 질소의 동의어가 아니다."
+  },
+  {
+    "word": "steak",
+    "decision": "skip",
+    "sense": "스테이크",
+    "why": "beef는 재료 일반이고 cutlet은 손질·요리 형태가 달라 스테이크와 같은 뜻으로 넣지 않았다."
+  },
+  {
+    "word": "wheelchair",
+    "decision": "skip",
+    "sense": "휠체어",
+    "why": "chair는 상위어이고 mobility aid는 다른 보조 장비도 포함하므로 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "heroics",
+    "decision": "fill",
+    "sense": "영웅적 행위",
+    "why": "위험 속에서 보이는 용기 있는 행동이라는 명사 뜻에 맞췄고 객기 의미와 섞지 않았다."
+  },
+  {
+    "word": "algebra",
+    "decision": "skip",
+    "sense": "대수학",
+    "why": "mathematics는 상위 학문이고 arithmetic은 다른 분야라 대수학과 동의어로 묶지 않았다."
+  },
+  {
+    "word": "shopper",
+    "decision": "fill",
+    "sense": "쇼핑객, 손님",
+    "why": "물건을 사거나 살 물건을 고르는 사람이라는 명사 의미로 선정했다."
+  },
+  {
+    "word": "visa",
+    "decision": "skip",
+    "sense": "비자",
+    "why": "permit는 더 넓은 허가이고 passport는 별도 문서라 사증의 동의어 두 개가 부족하다."
+  },
+  {
+    "word": "genome",
+    "decision": "skip",
+    "sense": "게놈",
+    "why": "DNA는 구성 물질이고 gene은 일부 단위라 유전체 전체와 같지 않다."
+  },
+  {
+    "word": "keyword",
+    "decision": "skip",
+    "sense": "키워드, 핵심어",
+    "why": "검색어·예약어와 핵심어를 섞지 않고 철자 분리형 외에 대표 뜻의 독립 대체어 두 개를 확신하지 못했다."
+  },
+  {
+    "word": "wartime",
+    "decision": "skip",
+    "sense": "전시, 전쟁 중인 시기",
+    "why": "전쟁의 기간을 나타내는 시간 명사로 war는 사건 자체이며 별도 동의 명칭 두 개가 부족하다."
+  },
+  {
+    "word": "conditional",
+    "decision": "fill",
+    "sense": "조건부의, 조건적인",
+    "why": "다른 조건의 충족에 달려 있다는 형용사 뜻으로 두 표현을 선정했다."
+  },
+  {
+    "word": "canoe",
+    "decision": "skip",
+    "sense": "카누",
+    "why": "kayak은 다른 배 형태이고 boat는 상위어라 카누의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "porch",
+    "decision": "skip",
+    "sense": "현관, 입구에 지붕을 씌운 부분",
+    "why": "veranda와 verandah는 같은 말의 철자 변형이며 현관 지붕 구조와도 범위 차이가 있어 두 개로 채우지 않았다."
+  },
+  {
+    "word": "continental",
+    "decision": "skip",
+    "sense": "대륙의; (영) 유럽 대륙(식)의",
+    "why": "European은 유럽 밖 대륙 뜻을 놓치고 continental breakfast는 고정 식사 용법이라 두 형용사를 확정하지 않았다."
+  },
+  {
+    "word": "legislator",
+    "decision": "fill",
+    "sense": "입법자",
+    "why": "법을 만드는 사람이라는 명사 의미로 맞췄으며 특정 의회 계급명은 넣지 않았다."
+  },
+  {
+    "word": "viability",
+    "decision": "fill",
+    "sense": "실행 가능성, 성립 가능성",
+    "why": "사업이나 계획을 현실적으로 수행할 수 있다는 추상 명사 뜻이다."
+  },
+  {
+    "word": "princess",
+    "decision": "skip",
+    "sense": "공주, 왕녀",
+    "why": "royal은 더 넓은 왕족이고 queen은 다른 지위라 공주의 동의어 두 개가 아니다."
+  },
+  {
+    "word": "thriller",
+    "decision": "skip",
+    "sense": "스릴러 (소설·영화)",
+    "why": "suspense film과 suspense story는 매체별 하위 종류여서 소설·영화 전체를 포괄하는 동의어로 채우지 않았다."
+  },
+  {
+    "word": "bipolar",
+    "decision": "skip",
+    "sense": "양극의, 양극성의",
+    "why": "양극 구조와 정신의학 용법은 서로 다른 뜻이며 관련 질환명으로 형용사 결손을 채우지 않았다."
+  },
+  {
+    "word": "electorate",
+    "decision": "fill",
+    "sense": "유권자 집단",
+    "why": "투표할 권리가 있는 사람들의 집단이라는 명사 뜻으로 선정했다."
+  },
+  {
+    "word": "hay",
+    "decision": "skip",
+    "sense": "건초",
+    "why": "straw는 수확 뒤의 줄기이고 fodder는 다른 사료도 포함해 건초의 동의어가 아니다."
+  },
+  {
+    "word": "sponsorship",
+    "decision": "fill",
+    "sense": "후원, 협찬",
+    "why": "활동이나 단체에 재정적·실질적 지원을 제공한다는 명사 뜻이다."
+  },
+  {
+    "word": "peninsula",
+    "decision": "skip",
+    "sense": "반도",
+    "why": "cape는 더 좁은 지형일 수 있고 island는 다른 지형이라 반도의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "armchair",
+    "decision": "skip",
+    "sense": "안락의자",
+    "why": "recliner는 뒤로 젖히는 특정 의자이고 chair는 상위어이므로 안락의자의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "physicist",
+    "decision": "skip",
+    "sense": "물리학자",
+    "why": "scientist는 상위 직업이고 물리학 세부 분야 전문가는 하위 직업이라 같은 범위의 대체어 두 개가 없다."
+  },
+  {
+    "word": "dinosaur",
+    "decision": "skip",
+    "sense": "공룡",
+    "why": "동물 분류의 다른 명칭이 부족하며 fossil과 relic이라는 보조 비유로 대표 공룡 뜻을 채우지 않았다."
+  }
+]
+

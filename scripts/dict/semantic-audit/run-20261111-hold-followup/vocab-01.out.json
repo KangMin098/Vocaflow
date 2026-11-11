@@ -1,0 +1,271 @@
+[
+  {
+    "word": "preferment",
+    "verdict": "hold",
+    "why": "선호의 뜻을 가진 옛 용법이 있을 수 있어 promotion 뜻만으로 예문을 잘못이라고 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "homicide",
+    "verdict": "hold",
+    "why": "피해자 뜻이 사건의 환유인지 실제 사전 뜻인지 확인하지 못했다. 법률의 정상 행위 뜻과 수사반 뜻은 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unattended",
+    "verdict": "fix",
+    "why": "지켜보거나 돌봄을 받지 않는 상태를 돌보지 않는 주체처럼 번역했다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "곁에 없는, 돌보지 않는",
+        "to": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "곁에 없는, 돌보지 않는",
+        "to": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/unattended"
+    ]
+  },
+  {
+    "word": "condolence",
+    "verdict": "hold",
+    "why": "대표 예문의 card of condolence는 단수 명사가 명사 앞에만 온다는 노트와 충돌하나 단수 용례 근거 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "scholarly",
+    "verdict": "hold",
+    "why": "현재 품사는 adjective로 예문과 맞아 품사 표기가 어긋났다는 노트는 낡은 평가다. 노트의 절대적 부사 배제까지 함께 검증하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "snowflake",
+    "verdict": "hold",
+    "why": "눈송이의 모든 형태가 육각형이라는 보편 명제는 기상기관의 결정 형태 자료 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gory",
+    "verdict": "hold",
+    "why": "gory details의 정상 비유 뜻이 이미 있어 피가 보이는 장면만이라는 노트는 제한적이나 원전 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "egoism",
+    "verdict": "hold",
+    "why": "윤리적 이기주의와 심리적 이기주의의 철학적 구분은 전문 원전 확인이 필요하므로 기존 설명을 임의 대체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "radish",
+    "verdict": "hold",
+    "why": "대표 예문에는 빨간 서양 무 뜻이 자연스럽다. 한국 무를 포함한 일반 식물 범위와 통용 번역은 별도 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shotgun",
+    "verdict": "hold",
+    "why": "대표 예문 null 결손은 실제지만 상세 뜻에 올바른 예문이 있다. 새 값 생성은 이번 기존 텍스트 교정 범위에 포함하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "darkling",
+    "verdict": "hold",
+    "why": "drakle는 darkle 오기 후보지만 동사 파생형을 설명한 모델과 해당 철자의 역사적 용례 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unskilful",
+    "verdict": "fix",
+    "why": "영국식 표제어에 미국식 unskillful을 BrE로 표시한 지역 철자 안내를 고친다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/unskilful"
+    ]
+  },
+  {
+    "word": "interrogatory",
+    "verdict": "hold",
+    "why": "명사와 형용사 상세 뜻은 정상 문형이다. 명사로만 설명한 노트의 범위는 사전 대조를 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "sedge",
+    "verdict": "hold",
+    "why": "sedgy임을 명시한 파생어 설명을 단독 형용사 의미 오류로 자동 판단하지 않는다. 표시 계약 확인이 남았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cadet",
+    "verdict": "no_change",
+    "why": "Every cadet는 특정 학교·과정의 생도 전원을 지칭할 수 있다. 예문은 전 세계 모든 학교의 보편 규정이라고 명시하지 않아 기간 자체를 사실 오류로 바꿀 근거가 없다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "naturalize",
+    "verdict": "hold",
+    "why": "시민권을 얻는 자동사 용법과 노트의 수동태 제한은 충돌 가능성이 있으나 공식 사전 문형 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "qualitative",
+    "verdict": "hold",
+    "why": "quantitative와 한 글자 차이라는 노트는 실제 철자와 다르지만 용어의 질적·양적 뜻은 정상이며 제한된 확정 수정에서는 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "boathouse",
+    "verdict": "hold",
+    "why": "배를 띄운 채 보관하는 구조만이라는 노트의 일반화는 육상 보관 시설 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "keynote",
+    "verdict": "hold",
+    "why": "주요 강연자라는 명사 뜻이 직함의 환유로 허용되는지 확인되지 않아 정상 기조 연설 뜻은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tween",
+    "verdict": "hold",
+    "why": "정의마다 연령 범위가 조금씩 달라 8~13과 8~12의 차이만으로 한쪽을 오류라고 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "goldfinch",
+    "verdict": "hold",
+    "why": "유럽종과 북미종의 외형이 섞인 설명은 공식 조류 자료 확인이 필요하며 한국어 종명도 함께 점검해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "obelisk",
+    "verdict": "fix",
+    "why": "오벨리스크는 사면의 가늘어지는 기둥이며 각각의 옆면이 정사각형이라는 정의는 형상과 맞지 않는다.",
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ],
+    "sources": [
+      "https://www.getty.edu/vow/AATFullDisplay?find=&logic=null&note=&subjectid=300007021"
+    ]
+  },
+  {
+    "word": "cad",
+    "verdict": "fix",
+    "why": "컴퓨터 보조 설계의 약자는 CAD로 대문자 표기하며 현재 두 예문의 cad는 잘못된 표기다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Engineers use cad software to draft precise mechanical drawings.",
+        "to": "Engineers use CAD software to draft precise mechanical drawings."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Engineers use cad software to draft precise mechanical drawings.",
+        "to": "Engineers use CAD software to draft precise mechanical drawings."
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/cad"
+    ]
+  },
+  {
+    "word": "inclemency",
+    "verdict": "hold",
+    "why": "현재 예문의 날씨 뜻은 정상이다. 형용사를 날씨에만 한정하는 노트는 문어 냉혹함의 용례 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "competency",
+    "verdict": "fix",
+    "why": "현대 사전과 NIST의 직무 역량 용례에 쓰이는 단어를 고어로 표시한 시대 정보를 제거한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ],
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/competency",
+      "https://csrc.nist.gov/glossary/term/Competency"
+    ]
+  }
+]

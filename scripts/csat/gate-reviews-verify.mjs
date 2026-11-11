@@ -13,7 +13,7 @@
 
 import fs from 'node:fs'
 
-import { HARMFUL, UNFIT, SOURCE_USES } from './gate-rules.mjs'
+import { HARMFUL, UNFIT, SOURCE_USES, CRITERIA_VERSION } from './gate-rules.mjs'
 import { retainProblems } from './retain-record.mjs'
 
 // ⚠️ **적재기와 같은 집합을 써야 한다.** 여기 손으로 적어 두었더니 `poetry-drama` 가 빠져 있었고,
@@ -23,7 +23,7 @@ const BLOCKED = new Set([...HARMFUL, ...UNFIT, 'poetry-drama'])
 // `uses` 는 2026-09-23 에 더한 일곱째 키 — **이 원문으로 어떤 교재를 만들 수 있는가**.
 // 그 전에 끝난 판정 파일에는 없으므로 **없어도 통과시키되**, 채운 비율을 출력에 찍는다
 // (조용히 비어 있으면 전량을 다시 읽어야 하는 것을 나중에야 알게 된다).
-const KEYS = ['id', 'verdict', 'genre', 'why', 'source_updated_at', 'body_sha256', 'uses', 'basis', 'kind']
+const KEYS = ['id', 'verdict', 'genre', 'why', 'source_updated_at', 'body_sha256', 'uses', 'basis', 'kind', 'criteria_version']
 // 보관 판정(`kind:"retain"` · docs/source-check/criteria.md §3)의 키 — 규칙은 retain-record.mjs 가 적재기와 함께 쓴다.
 const RETAIN_KEYS = ['id', 'kind', 'basis', 'source_updated_at', 'body_sha256', 'retention', 'hold_reason', 'genre', 'why', 'slots', 'processing', 'uses', 'criteria_version', 'round']
 const pairs = process.argv.slice(2)
@@ -56,6 +56,8 @@ for (let i = 0; i < pairs.length; i += 2) {
       whyCount.set(r.why, (whyCount.get(r.why) ?? 0) + 1)
       continue
     }
+    // Legacy records have no version; only explicit, supported versions carry provenance.
+    if (Object.hasOwn(r, 'criteria_version') && (!Number.isInteger(r.criteria_version) || r.criteria_version < 1 || r.criteria_version > CRITERIA_VERSION)) problems.push(`${at} criteria_version must be an integer in 1..${CRITERIA_VERSION}: ${r.criteria_version}`)
     if (!['use', 'narrative', 'reject'].includes(r.verdict)) problems.push(`${at} verdict 값이 아니다: ${r.verdict}`)
     if (typeof r.genre !== 'string' || !r.genre) problems.push(`${at} genre 없음`)
     if (typeof r.why !== 'string' || r.why.trim().length < 10) problems.push(`${at} why 가 10자 미만`)

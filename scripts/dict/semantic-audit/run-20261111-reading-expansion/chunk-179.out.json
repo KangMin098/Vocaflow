@@ -1,0 +1,407 @@
+[
+  {
+    "word": "psychoanalyst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "septic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jobbing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prehensile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manhunt",
+    "verdict": "hold",
+    "why": "노트가 실종자 수색을 배제하고 도주범만으로 한정하지만 상세 뜻은 실종자도 포함하므로 확인한다."
+  },
+  {
+    "word": "oratorio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aconite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calabash",
+    "verdict": "hold",
+    "why": "대표·상세 뜻이 조롱박을 나무 열매로 제시하여 덩굴성 박과 식물과 별개 calabash tree의 열매가 혼합됐는지 확인한다."
+  },
+  {
+    "word": "liquorice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oddment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prebend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invalidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manatee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raccoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bejewelled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fastener",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "troubleshoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sepia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deadbeat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hardtack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "integument",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plunger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stopwatch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entendre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exiguous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naiad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ultima",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bilge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inamorata",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mephitic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shallop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tragicomedy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vittles",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "durn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "murrain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "samphire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canonization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mousy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strainer",
+    "verdict": "hold",
+    "why": "노트는 부엌 그물망만으로 한정하지만 상세 뜻에 기계·급류 용법도 있어 확인한다."
+  },
+  {
+    "word": "osprey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aglitter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farinaceous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incommodious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jennet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reincarnate",
+    "verdict": "hold",
+    "why": "예문은 영혼이 스스로 환생하는 자동사인데 대표·상세 뜻은 환생시키다의 타동사만 제시하므로 용법 방향을 확인한다."
+  },
+  {
+    "word": "boozy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shamrock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engrain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farthingale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haviour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hazed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malapert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fortuitously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nectarine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tamarind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flyaway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playgoer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jetsam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disembarkation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pugnaciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corncrake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redeemer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-reading",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-tremble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-trembling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abjuration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abolitionist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aflutter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aftertime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alpine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anesthetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astoundingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attenuation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baccy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bachelorhood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backslider",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bashaws",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beamingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birthrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bituminous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bombast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "botanise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bowlful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cataclysmic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caveman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centralization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "childcare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "choky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chromo",
+    "verdict": "hold",
+    "why": "예문 a cheap chromo는 인쇄 그림 한 점을 뜻하지만 대표·상세 뜻은 인쇄 과정만으로 제시하여 결과물 의미가 누락됐는지 확인한다."
+  },
+  {
+    "word": "clumpy",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "word": "spooky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "starkly",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻에 황량하게만 제시하지만 예문 starkly different는 극명하게·완전히 다르게를 뜻하여 필요한 강조 의미가 빠졌다."
+  },
+  {
+    "word": "strategically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suntanned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "takeoff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terraced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unanticipated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unassailed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncomplainingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undiscoverable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfathomed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unforced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unforgiven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmodified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unobtainable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unproved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unquestioningly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreasonableness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsanitary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsung",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untended",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untwine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwomanly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uppish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "venality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "villainously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vitriol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weaponless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wonderland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wormy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boomerang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caregiver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fixation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "positivism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muskrat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hopper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ecclesia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soybean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rationalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflexive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prioress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "empiricism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doodle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mangrove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "luff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horticultural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toxin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "winch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snippet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rabies",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vita",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hidalgo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "esplanade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disarmament",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "documentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "logo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rationalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "violinist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reborn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "culpa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gondolier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caballero",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mantilla",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slacker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exorcist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prorogue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gopher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shortbread",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allocation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bookstore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phallic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refashion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sandhills",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spec",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caveat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legitimize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tertiary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyanide",
+    "verdict": "hold",
+    "why": "상세뜻에서 청산가리에 시안화나트륨과 시안화칼륨을 함께 대응시키지만 노트는 potassium cyanide로 구별한다. 한국어 물질명 범위를 공식 자료로 확인해야 한다."
+  },
+  {
+    "word": "pliers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pergola",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dawg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mastodon",
+    "verdict": "hold",
+    "why": "대표뜻에서 마스토돈을 코끼리과로 분류하지만 매머드와 다른 Mammutidae 계통인지 공식 고생물 자료 확인이 필요하다."
+  },
+  {
+    "word": "kipper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acrostic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archeology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colliery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eradication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exorcize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piquet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reclamation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regulatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "standardization",
+    "verdict": "no_obvious_issue"
+  }
+]

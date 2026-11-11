@@ -1,0 +1,325 @@
+[
+  {
+    "word": "needlepoint",
+    "verdict": "hold",
+    "why": "자수 외에 뾰족한 끝·가산 작품 뜻도 입력에 있어 노트의 전면 배제와 충돌한다. 공식 사전의 뜻 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "nosocomial",
+    "verdict": "fix",
+    "why": "Collins는 병원·의료시설에서 발생하거나 획득된 감염을 설명한다. 질병을 일으키는 성질과 혼동되는 병원성이라는 번역을 원내 발생·획득으로 명시하고 세 경로를 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "병원에서 감염된, 병원성의",
+        "to": "병원 내에서 발생하거나 획득된, 원내 감염의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+        "to": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+        "to": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의"
+      }
+    ],
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/nosocomial"
+    ]
+  },
+  {
+    "word": "oxy",
+    "verdict": "hold",
+    "why": "산소 관련 결합 요소와 독립 형용사의 경계가 불명확하다. 별도 oxycodone 속어 뜻은 보존하고 독립 용법 원전 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "pedophilia",
+    "verdict": "fix",
+    "why": "APA는 사춘기 이전 아동에 관한 지속적인 성적 환상·행동의 임상 개념으로 정의하며 UNICEF 지침도 임상 상태와 성범죄 행위의 동일시를 경계한다. 용어 자체를 범죄라고 한 예문·번역·노트를 정의에 맞게 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The law treats pedophilia as a serious crime.",
+        "to": "Pedophilia involves sexual interest in prepubescent children."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The law treats pedophilia as a serious crime.",
+        "to": "Pedophilia involves sexual interest in prepubescent children."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "법은 소아성애를 중대한 범죄로 다룬다.",
+        "to": "소아성애는 사춘기 이전 아동에 대한 성적 관심을 수반한다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "영국식 철자는 paedophilia 입니다. -philia 가 붙었다고 단순히 좋아함으로 옮기면 안 되며 범죄를 가리킵니다.",
+        "to": "영국식 철자는 paedophilia다. 사춘기 이전 아동에 대한 성적 관심을 가리키는 말이며, 그 용어 자체를 실제 성범죄 행위와 동일시하지 않는다."
+      }
+    ],
+    "sources": [
+      "https://dictionary.apa.org/pedophilia",
+      "https://www.unicef.org/media/66731/file/Terminology-guidelines.pdf"
+    ]
+  },
+  {
+    "word": "phosphine",
+    "verdict": "hold",
+    "why": "금성 검출을 확정하는 예문은 관측 재분석과 논쟁을 반영하지 않는다. 최신 일차 관측 자료 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "potass",
+    "verdict": "hold",
+    "why": "대표 뜻은 탄산칼륨인데 노트는 칼륨 원소의 옛말이라고 한다. 역사 화학 용어 원전 없이는 어느 설명을 고칠지 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "re-conducting",
+    "verdict": "hold",
+    "why": "다시 인도한다는 분사형과 reconduct가 없다는 노트가 충돌한다. 고어·하이픈 표기의 공식 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ribulose",
+    "verdict": "fix",
+    "why": "ChEBI는 ribulose와 그 bisphosphate 유도체를 별도 화합물로 구별하고 EMBL-EBI의 효소 설명은 CO₂ 고정의 수용체를 RuBP로 명시한다. 리불로스 자체를 그 수용체라고 한 두 정의의 괄호만 바로잡는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+        "to": "리불로스 (탄소 다섯 개짜리 당)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+        "to": "리불로스 (탄소 다섯 개짜리 당)"
+      }
+    ],
+    "sources": [
+      "https://www.ebi.ac.uk/chebi/CHEBI:17173",
+      "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/907/"
+    ]
+  },
+  {
+    "word": "sassafras",
+    "verdict": "hold",
+    "why": "향나무가 단순히 향기 나는 나무인지 분류명을 뜻하는지 모호하고 상업 제품의 인공 향 단정도 추가 검증이 필요하다. 해당 문구를 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "seconders",
+    "verdict": "no_change",
+    "why": "문제의 상세 뜻 자체가 second의 뜻이며 seconder에는 없는 용법이라고 명시한다. 별도 표제어 뜻을 무표지로 인정한 설명이 아니므로 현행 비교 설명을 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shortwave",
+    "verdict": "hold",
+    "why": "대표 형용사와 예문은 일치하지만 붙여 쓴 명사 용법을 배제하는 노트는 별도 확인이 필요하다. 띄어쓰기 규칙을 확정하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "siliceous",
+    "verdict": "fix",
+    "why": "Collins의 정의는 silica를 포함하거나 그 성질을 띤다는 뜻이다. 상세 뜻에 이미 정확히 풀어 쓴 실리카·이산화규소를 대표 뜻에도 적용해 원소 규소와의 동일시를 없앤다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "규소(실리카)를 함유한, 규질의",
+        "to": "실리카(이산화규소)를 함유한, 규질의"
+      }
+    ],
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/siliceous"
+    ]
+  },
+  {
+    "word": "sonocutters",
+    "verdict": "hold",
+    "why": "음파 절단기라는 번역은 예문에만 있고 뜻은 복수형 안내에 그친다. 소설 고유 조어의 실제 원문 기능 없이 새로운 정의를 추정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "stabile",
+    "verdict": "hold",
+    "why": "정지 조각과 안정된 형용사라는 두 뜻은 입력에 명시되어 있다. stable과 무관하다는 어원 단정은 역사 사전 확인이 필요해 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "symbiosis",
+    "verdict": "hold",
+    "why": "상호 이익 관계는 일상 사전에서 사용하는 공생의 뜻일 수 있다. 생물학의 넓은 정의만으로 기존 뜻을 오류로 단정하지 않고 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "terabyte",
+    "verdict": "fix",
+    "why": "NIST는 십진 SI 접두사와 이진 tebi 접두사를 구별한다. 1,024GB와 1조 바이트를 같은 값으로 병기한 두 상세 뜻을 십진 TB의 1,000GB·1조 바이트로 통일한다.",
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+        "to": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+        "to": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)"
+      }
+    ],
+    "sources": [
+      "https://pml.nist.gov/cuu/Units/binary.html",
+      "https://www.nist.gov/pml/special-publication-330/sp-330-section-3"
+    ]
+  },
+  {
+    "word": "topless",
+    "verdict": "hold",
+    "why": "자동차 예문과 번역은 지붕 없는 뜻인데 정의에는 사람의 상의 탈의 뜻만 있다. 공식 사전의 비인체 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "uncompetitive",
+    "verdict": "hold",
+    "why": "경쟁력 없다는 뜻과 예문은 일치한다. 경쟁심 부족 뜻을 배제한 노트의 범위만 사전 확인이 필요하므로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "urticaria",
+    "verdict": "hold",
+    "why": "알레르기로 생긴 두드러기 예문은 정의와 일치한다. 정의의 원인 한정이 사전적 요약으로 허용되는지 의료 원전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "zenithal",
+    "verdict": "fix",
+    "why": "USGS의 천정은 관측자 머리 바로 위 지점이며 NOAA는 정오의 천정각이 위도에 따라 달라진다고 설명한다. 태양이 매 정오 천정에 온다는 예문을 실제 천정 위치를 설명하는 문장으로 교정하고 번역을 맞춘다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The sun reaches its zenithal position at solar noon.",
+        "to": "The sun is in a zenithal position when it is directly overhead."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The sun reaches its zenithal position at solar noon.",
+        "to": "The sun is in a zenithal position when it is directly overhead."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "태양은 정오에 하늘 꼭대기인 천정에 이른다.",
+        "to": "태양이 관측자의 머리 바로 위에 있을 때 천정에 있다고 한다."
+      }
+    ],
+    "sources": [
+      "https://www.usgs.gov/glossary/landsat-glossary",
+      "https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf"
+    ]
+  },
+  {
+    "word": "carefully",
+    "verdict": "hold",
+    "why": "Be careful이라는 안내는 맞지만 Carefully라는 생략 지시까지 오답으로 단정할 근거는 없다. 실제 독립 지시 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "deeply",
+    "verdict": "hold",
+    "why": "감정의 깊이와 물리적 깊이를 두 부사에 전적으로 나눈 노트는 상세 물리적 용법과 충돌한다. 공식 사전의 deeply 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "built",
+    "verdict": "hold",
+    "why": "기본 과거형은 맞지만 well-built를 건물에 쓰지 못한다는 노트는 범위 확인이 필요하다. 고어 builded와 현대 기본형도 구별해 검증 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "listening",
+    "verdict": "fix",
+    "why": "Oxford는 Listen!과 목적어 없는 listening 예문을 명시한다. 듣는 대상을 말할 때 to로 잇는 규칙과 동작 자체를 단독으로 말하는 경우를 구별해 시험 영역에서만 단독 사용 가능하다는 잘못된 제한을 없앤다.",
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "listen 은 자동사라 항상 listen to ~ 로 to 를 붙인다. 시험 영역 이름일 때만 목적어 없이 listening 으로 쓴다.",
+        "to": "듣는 대상을 밝힐 때는 listen to music처럼 to를 쓴다. 대상 없이 Listen!이나 I'm listening처럼 말할 수도 있다. listening은 듣기 활동·능력을 가리키는 명사로도 쓴다."
+      }
+    ],
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/listen_1"
+    ]
+  },
+  {
+    "word": "mingle",
+    "verdict": "hold",
+    "why": "상세 예문은 냄새가 섞이는 뜻인데 노트는 물질에는 mix만 자연스럽다고 한다. 공식 사전의 물리적 혼합 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

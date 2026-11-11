@@ -1,0 +1,404 @@
+[
+  {
+    "word": "bolo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boondoggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canoodle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divertissement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epiphyte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ethmoid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fenugreek",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genitourinary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gnomic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homeopath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macadamia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muley",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pekinese",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rabbiting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scintilla",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tranship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tyrannosaur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vitrine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intransigent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fictionalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canola",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arsonist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unelected",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "controversially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bender",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "servo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "byelection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cinchona",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "croton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crypto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cryptogram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "durum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "henpeck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "justiciar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "latifundium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lovage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pyromaniac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reticle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saltine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simpatico",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sociobiological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tragicomic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windjammer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slinky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tailgate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oregano",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exacerbation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cannibalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tricycle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ammoniac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chancre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cochineal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coiffeur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fissiparous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gadolinium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galumph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grampus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grosbeak",
+    "verdict": "hold",
+    "why": "대표 뜻이 grosbeak을 핀치과로 제한하지만 예문의 rose-breasted grosbeak은 다른 과일 수 있어 조류 분류 원전 확인이 필요하다."
+  },
+  {
+    "word": "katydid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lenticular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lilium",
+    "verdict": "hold",
+    "why": "학명상 속명을 뜻하는 예문에서 lilium을 소문자로 제시하여 속명 첫 글자를 대문자로 쓰라는 노트와 충돌한다."
+  },
+  {
+    "word": "malus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mids",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milfoil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "musicale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nacre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phragmite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "planisphere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quavery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scandium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teasel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temblor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncoordinated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circularity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iguana",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underbelly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neurosurgeon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maisonette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playpen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tarragon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agrimony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apotropaic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodroot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caladium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "euonymus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eurythmic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gastro",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gentil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gite",
+    "verdict": "no_obvious_issue"
+  }
+]

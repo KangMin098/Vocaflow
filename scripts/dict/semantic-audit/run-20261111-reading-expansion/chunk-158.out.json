@@ -1,0 +1,407 @@
+[
+  {
+    "word": "unpeopled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrewarded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untarnished",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whitely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodcut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swineherd",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "motorboat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "observational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hawser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proletariat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corpuscle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brindle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lectern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chaffinch",
+    "verdict": "hold",
+    "why": "대표 뜻 되새가 chaffinch와 brambling의 종별 한국어 이름을 혼동한 것인지 조류 원전을 확인한다."
+  },
+  {
+    "word": "id",
+    "verdict": "hold",
+    "why": "예문의 신분증 id는 노트의 대문자 ID 안내와 충돌하므로 실제 표준 약자 표기를 확인한다."
+  },
+  {
+    "word": "ordination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tadpole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anklet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bangle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idealize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lotion",
+    "verdict": "hold",
+    "why": "노트가 두 종류·제품을 가리키는 two lotions까지 배제하므로 가산 용법도 허용되는지 확인한다."
+  },
+  {
+    "word": "cubicle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antagonize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harpsichord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gauzy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honorary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tramcar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tranquillize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mastermind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whorl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spats",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spoor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satirist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liniment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plantain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monosyllabic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pivotal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jumper",
+    "verdict": "hold",
+    "why": "대표 뜻은 미국 jumper를 점프슈트로 번역하지만 상세 뜻은 소매 없는 원피스라 두 옷 종류를 혼동했는지 확인한다."
+  },
+  {
+    "word": "exude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bovine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alkali",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bison",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tyro",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gimme",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emetic",
+    "verdict": "hold",
+    "why": "예문은 아이페칵을 중독 시 사용하는 구토제로 일반화하여 현행 의료 권고에서 적절한 역사·사용 범위인지 확인한다."
+  },
+  {
+    "word": "fennel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "multiform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psalter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blameable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elocution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawbreaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stewardship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telepathic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unorganized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adequacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overlay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "platinum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypnotise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repertory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bromide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swashbuckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subtraction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ligature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sleeveless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "isthmus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "befoul",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demerit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sibyl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anticipatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capriciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disunite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embracement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "experimentally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hastiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joyousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lecher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smelly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suitability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrighteous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "italic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "succinct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purvey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soggy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liquidate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conundrum",
+    "verdict": "no_obvious_issue"
+  }
+]

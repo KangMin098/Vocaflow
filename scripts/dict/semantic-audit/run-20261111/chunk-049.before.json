@@ -1,0 +1,227 @@
+[
+  {
+    "word": "rust",
+    "meaning_ko": "(쇠에 생기는) 녹; 녹슬다",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The rust on my bicycle chain made cycling to work very dangerous.",
+        "meaning": "(쇠에 생기는) 녹",
+        "v_level": 7,
+        "example_ko": "자전거 체인에 슨 녹 때문에 자전거로 출근하는 것이 매우 위험했다."
+      },
+      {
+        "pos": "verb",
+        "example": "The patio furniture had rusted in the wind-driven spray.",
+        "meaning": "녹슬다",
+        "v_level": 7,
+        "example_ko": "마당 가구가 바람에 실려 온 물보라를 맞아 녹슬어 있었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "She wore a rust sweater that matched the autumn leaves.",
+        "meaning": "녹슨, 적갈색의(rusty)",
+        "v_level": 8,
+        "example_ko": "그녀는 가을 낙엽과 어울리는 적갈색 스웨터를 입고 있었다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 5500,
+    "example_en": "The old gate had rusted over many years of neglect.",
+    "synonyms": [
+      "rust fungus",
+      "rusting",
+      "corrode",
+      "eat",
+      "rusty",
+      "rust-brown"
+    ],
+    "antonyms": [],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:33.436245+00",
+    "updated_at": "2026-10-24 14:53:05.469355+00",
+    "ngsl_sfi": null,
+    "list_tags": [
+      "csat-prep-core-2k",
+      "kice-csat-13y"
+    ],
+    "ipa": "/ɹˈʌst/",
+    "collocations": [
+      "covered in rust",
+      "prevent rust",
+      "a layer of rust",
+      "rust spots"
+    ],
+    "register": null,
+    "korean_learner_note": "불가산이라 rusts 로 쓰지 않는다. 오래 안 써서 실력이 녹슬었다는 말도 my English is rusty 로 한다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "5k",
+        "total_freq": 1055,
+        "inflection_count": 8
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "5k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "rust",
+          "freq": 400
+        },
+        {
+          "form": "rusted",
+          "freq": 111
+        },
+        {
+          "form": "rustier",
+          "freq": 1
+        },
+        {
+          "form": "rustiest",
+          "freq": 1
+        },
+        {
+          "form": "rustiness",
+          "freq": 9
+        },
+        {
+          "form": "rusting",
+          "freq": 108
+        },
+        {
+          "form": "rusts",
+          "freq": 12
+        },
+        {
+          "form": "rusty",
+          "freq": 413
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(쇠에 생기는) 녹",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "녹슬다",
+        "sense_idx": 1
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "녹슨, 적갈색의(rusty)",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "adjective",
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.65",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 6,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "polysemy",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "literary": 6,
+      "csat_korean": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels": {
+      "general": 2,
+      "literature": 2,
+      "science_tech": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B2 csat-core 일상/문학.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 01:09:05.187092+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "rusted",
+      "rusting",
+      "rusts"
+    ],
+    "homophones": null,
+    "rhyme_key": "-əst",
+    "derived_forms": [
+      "rusty"
+    ],
+    "related_terms": [
+      "fungus",
+      "flax rust",
+      "flax rust fungus",
+      "melampsora lini",
+      "blister rust",
+      "cronartium ribicola",
+      "wheat rust",
+      "puccinia graminis",
+      "apple rust",
+      "cedar-apple rust"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그 낡은 대문은 여러 해 동안 방치되어 녹슬었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

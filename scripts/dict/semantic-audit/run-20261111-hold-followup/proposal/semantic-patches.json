@@ -1,0 +1,2453 @@
+[
+  {
+    "word": "meeting",
+    "why": "업무 회의만으로 뜻을 제한하고 hold/have를 약속 자체와 연결한 설명을 일반 만남과 회의 구문으로 구별한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/meeting"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한국어 \"미팅\"의 이성 소개 자리라는 뜻은 없다. 영어 meeting 은 업무 회의이며, 약속은 hold 나 have 와 짝을 이룬다.",
+        "to": "업무 회의뿐 아니라 일반적인 모임·만남에도 쓴다. have/hold a meeting은 회의를 열다는 뜻이며, 사람을 만날 약속은 문맥에 따라 appointment나 plans to meet로 표현한다."
+      }
+    ]
+  },
+  {
+    "word": "given",
+    "why": "문두에 없는 대표 수동태 예문을 문두 전치사 예문이라고 설명한 참조 오류를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/given"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "예문처럼 문두에 오면 전치사처럼 '~를 고려하면'이라는 뜻이 된다. give 의 과거형은 gave 이고 given 은 과거분사다.",
+        "to": "대표 예문의 was given은 give의 과거분사로, 무엇을 받았다는 수동태이다. Given the rain처럼 이유·상황을 앞세우면 '~을 고려하면'이라는 전치사 용법이다. give의 과거형은 gave다."
+      }
+    ]
+  },
+  {
+    "word": "rapidly",
+    "why": "사람이 말하거나 움직이는 동작에는 부사를 쓸 수 없다고 한 배타적 제한을 완화한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/rapidly"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "변화·증가·성장의 속도에 어울린다. 사람이 빨리 걷거나 말한다는 뜻으로 쓰면 어색하고 그때는 quickly·fast를 쓴다.",
+        "to": "빠른 변화·증가·성장을 말할 때 자주 쓴다. 동작이 빠르다는 뜻으로도 쓰므로 speak rapidly처럼 말하는 속도를 나타낼 수도 있다."
+      }
+    ]
+  },
+  {
+    "word": "fourth",
+    "why": "현재 my fourth 예문과 충돌하는 서수 앞 the 필수 규칙을 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/fourth",
+      "https://dictionary.cambridge.org/grammar/british-grammar/be"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "forth(앞으로)와 발음이 같아 철자를 섞기 쉽다. 서수라 앞에 the 를 붙이고, 4분의 1이라는 뜻으로도 쓴다.",
+        "to": "forth(앞으로)와 발음이 같아 철자를 구별해야 한다. the fourth floor처럼 the와 쓰기도 하지만 my fourth coffee처럼 소유 한정사 뒤에서는 the를 함께 쓰지 않는다. fourth는 4분의 1이라는 명사 뜻도 있다."
+      }
+    ]
+  },
+  {
+    "word": "mistaken",
+    "why": "정상 상세 예문 mistaken belief를 배제하던 사람·사물 이분법을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/mistaken"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "사람이 틀렸을 때는 I was mistaken 이고, 사물이 틀렸을 때는 wrong 을 쓴다. mistaken about + 대상 구조이며 mistake 는 명사·동사로 형태가 다르다.",
+        "to": "사람이 잘못 알고 있을 때 be mistaken about ~을 쓴다. a mistaken belief처럼 생각·판단이 잘못됐다는 뜻으로 명사를 꾸밀 수도 있다. mistake는 명사와 동사로도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "flying",
+    "why": "날 수 있는 특성을 전면 배제한 설명을 공식 학습사전의 정의에 맞춘다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/learner-english/flying"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'나는 중인'이지 '날 수 있는'이 아니다. 비행 자체는 flight 로 a two-hour flight 처럼 쓴다.",
+        "to": "날고 있는 상태뿐 아니라 flying insects처럼 날아다니는 종류나 날 수 있는 특성을 나타내기도 한다. 비행 자체는 flight라 하며 a two-hour flight처럼 쓴다."
+      }
+    ]
+  },
+  {
+    "word": "suspicious",
+    "why": "사람이면 의심하는 쪽이라는 제한이 수상한 사람 용법을 배제하지 않도록 한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/suspicious"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "방향이 둘이다 — 사람이 주어면 '의심하는'(suspicious of him), 사물이 주어면 '수상한'(a suspicious package). 문맥으로 갈라 읽어야 한다.",
+        "to": "'수상한'과 '의심하는' 두 방향으로 쓰인다. suspicious of ~는 '~을 의심하는' 뜻이며, a suspicious person처럼 사람 자체가 수상하다는 뜻도 가능하므로 문맥으로 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "understood",
+    "why": "현재 대표 예문에 존재하지 않는 the understood provisos를 인용한 낡은 참조를 교체한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/understood"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "예문의 the understood provisos 는 '말하지 않아도 통하는(암묵의)'이라는 형용사 쓰임이라 '이해했다'는 과거형 풀이와 어긋난다.",
+        "to": "understand의 과거형·과거분사다. 대표 예문의 She understood는 '그녀가 이해했다'라는 과거형이다. it was understood that ~는 문맥에 따라 '~하기로 서로 양해되어 있었다'라는 뜻도 된다."
+      }
+    ]
+  },
+  {
+    "word": "suitable",
+    "why": "현재 suitable for the occasion과 충돌하는 상황=to 고정 규칙을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/suitable"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "용도·대상은 suitable for, 상황은 suitable to 로 받는다. 전치사 없이 명사를 바로 붙이지 않는다.",
+        "to": "적합한 대상·용도·상황을 말할 때 suitable for ~를 자주 쓴다. suitable to ~도 가능하며, 상황이면 반드시 to를 써야 하는 것은 아니다. a suitable dress처럼 명사 앞에서도 쓸 수 있다."
+      }
+    ]
+  },
+  {
+    "word": "telling",
+    "why": "현재분사의 뜻을 영어 표제어 자체로 반복해 전달하지 못한 대표 한국어 뜻을 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/tell"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "telling; (형용사) 의미심장한, 많은 것을 말해 주는",
+        "to": "말하는, 이야기하는 (tell의 현재분사); (형용사) 의미심장한, 많은 것을 말해 주는"
+      }
+    ]
+  },
+  {
+    "word": "lo",
+    "why": "보라라는 고풍스러운 감탄사 용법을 부사로 표시한 품사와 현대 용례 전면 부정 노트를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/lo?topic=expressions-of-surprise",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/lo"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "성경·고문에 나오는 감탄사로 현대 영어에서는 쓰지 않는다. 유일하게 남은 형태가 lo and behold 다.",
+        "to": "'보라, 자' 하고 주의를 끄는 고풍스러운 감탄사다. 성경·문학적 문체에서 볼 수 있으며, 현대에는 lo and behold라는 표현에서도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "victorious",
+    "why": "현재 명사 앞 수식 예문과 충돌하는 서술 형용사 한정 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/victorious"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'이기다'는 win이고 victorious는 be victorious in·over 형태의 서술 형용사다. 승리라는 명사는 victory.",
+        "to": "승리했다는 뜻의 형용사로, the victorious team처럼 명사 앞에서도 쓰고 emerge victorious처럼 서술적으로도 쓴다. 승리라는 명사는 victory다."
+      }
+    ]
+  },
+  {
+    "word": "recount",
+    "why": "붙여 쓰면 이야기하다만 된다는 철자별 의미의 잘못된 배타적 구분을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/recount"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "붙여 쓴 recount 는 '자세히 이야기하다', 하이픈을 넣은 re-count 는 '다시 세다'로 강세와 뜻이 갈린다.",
+        "to": "recount는 '자세히 이야기하다'와 '다시 세다' 두 동사 뜻이 있다. 다시 세다는 뜻을 re-count로 구별해 적기도 하지만, 붙여 쓴 recount에도 그 뜻이 있다. 재검표를 뜻하는 명사 용법도 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "usage",
+    "why": "water usage의 정상적인 사용량 뜻을 배제한 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/example/english/water-usage"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "쓰는 행위·사용량은 use 이고, 관습적으로 굳은 쓰임새·어법이 usage 다 — water use 와 English usage 를 비교해 보면 갈린다.",
+        "to": "언어의 쓰임·어법뿐 아니라 사용이나 사용량도 뜻한다. English usage는 영어 어법, water usage는 물 사용·사용량을 가리킨다. use와 일부 의미가 겹치므로 뜻을 철저히 이분하지 않는다."
+      }
+    ]
+  },
+  {
+    "word": "furnace",
+    "why": "공기를 데우는 난방용 furnace를 물을 데우는 boiler와 같은 보일러로 번역한 뜻과 예문 번역을 고친다.",
+    "sources": [
+      "https://www.regulations.doe.gov/product-lookup/furnaces-and-boilers"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "금속을 녹이는 용광로; 건물 난방용 보일러; 비유적으로 매우 뜨거운 장소",
+        "to": "금속을 녹이는 용광로; 건물 난방용 온풍기; 비유적으로 매우 뜨거운 장소"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "건물 난방용 보일러",
+        "to": "건물 난방용 온풍기"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "건물 난방용 보일러",
+        "to": "건물 난방용 온풍기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "냉난방 공조 서비스에는 난방 보일러 정비가 포함된다.",
+        "to": "냉난방 공조 서비스에는 난방 온풍기 정비가 포함된다."
+      }
+    ]
+  },
+  {
+    "word": "stupefy",
+    "why": "멍한 상태를 명한 상태로 잘못 적은 한국어 오타를 기존 대표 뜻·예문 번역과 일치시킨다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/stupefy"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+        "to": "충격·약물로 정신을 잃거나 멍한 상태로 만들다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+        "to": "충격·약물로 정신을 잃거나 멍한 상태로 만들다"
+      }
+    ]
+  },
+  {
+    "word": "freshly",
+    "why": "갓 구운이라는 현재 예문 뜻이 없는 신선하게 단독 번역에 시간 뜻을 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/freshly",
+      "https://www.oxfordlearnersdictionaries.com/definition/english/freshly"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "신선하게",
+        "to": "신선하게; 갓, 최근에"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "신선하게",
+        "to": "신선하게; 갓, 최근에"
+      }
+    ]
+  },
+  {
+    "word": "seriousness",
+    "why": "현재 예문과 한국어 번역이 가리키는 상황의 심각성을 뜻풀이에 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/seriousness"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "진지함",
+        "to": "진지함; 심각성, 중대함"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "진지함",
+        "to": "진지함; 심각성, 중대함"
+      }
+    ]
+  },
+  {
+    "word": "grammar",
+    "why": "정상 가산 문법책과 여러 체계의 복수형까지 금지한 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/grammar"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "끝을 -er 로 적는 grammer 는 아주 흔한 철자 실수다. 셀 수 없어 grammars 로 쓰지 않는다.",
+        "to": "철자는 grammar이며 grammer로 적지 않도록 주의한다. 문법이라는 추상적 뜻은 보통 불가산이지만, 문법책이나 구별되는 문법 체계를 셀 때는 a grammar·grammars도 가능하다."
+      }
+    ]
+  },
+  {
+    "word": "plod",
+    "why": "대표 동사 예문과 pos가 일치하도록 잘못된 primary_pos를 고치고, 실제 to plod를 명사라고 한 노트를 교체한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/plod"
+    ],
+    "changes": [
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "noun",
+        "to": "verb"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "동사 표제어지만 예문은 터덜터덜 걷는 길이라는 명사 용법이다. 동사로는 plod along·plod on 처럼 방향어와 함께 쓴다.",
+        "to": "대표 예문의 to plod는 '터덜터덜 걷다'라는 동사 용법이다. plod through the mud처럼 방향·장소 표현과 함께 쓰며, a plod는 무겁고 느린 걸음을 뜻하는 명사 용법이다."
+      }
+    ]
+  },
+  {
+    "word": "wrongly",
+    "why": "현재 spelled the word wrongly를 잘못 배제하는 동사 뒤 wrong 고정 규칙을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/wrongly"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "과거분사나 동사 앞에는 wrongly(wrongly accused), 동사 뒤에는 wrong(You guessed wrong)을 쓴다.",
+        "to": "'잘못, 부정확하게'라는 부사다. wrongly accused처럼 분사 앞에도, spell a word wrongly처럼 동사·목적어 뒤에도 쓸 수 있다. 동사 뒤에 온다는 이유만으로 반드시 wrong으로 바꾸지는 않는다."
+      }
+    ]
+  },
+  {
+    "word": "systematic",
+    "why": "한 글자 차이라는 철자 수를 실제 두 글자 at 차이와 일치시킨다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/systematic"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "systemic(체계 전체에 퍼진)과 한 글자 차이로 뜻이 다르다. 빠짐없이 순서대로 하는 방식이 systematic.",
+        "to": "systemic(체계 전체에 퍼진)과 철자·뜻을 구별한다. systematic에서 at 두 글자를 빼면 systemic이 된다. systematic은 정해진 방법이나 계획에 따라 체계적으로 하는 것을 뜻한다."
+      }
+    ]
+  },
+  {
+    "word": "deuce",
+    "why": "테니스 40-40 점수를 배구에도 적용한 오류를 종목별로 구별하고, 공개 사본 전량 문맥에서 반복 확인한 카드·주사위·옛 구어의 악마 및 강조 용법을 대표 뜻에 보완한다.",
+    "sources": [
+      "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf",
+      "https://www.itftennis.com/en/about-us/organisation/tennis-glossary/",
+      "https://www.collinsdictionary.com/dictionary/english/deuce"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스(테니스·배구의 동점 상황); 2 끗 카드·주사위의 2; (옛 구어) 악마, 놀람·짜증·강조 표현"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+        "to": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황"
+      }
+    ]
+  },
+  {
+    "word": "continuance",
+    "why": "법원이 continuance를 허가한다는 실제 예문에 필요한 심리 연기 뜻을 기존 계속·지속과 함께 수록한다.",
+    "sources": [
+      "https://www.law.cornell.edu/wex/continuance"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "계속, 지속",
+        "to": "계속, 지속; (미국 법률) 심리·재판의 연기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "계속, 지속",
+        "to": "계속, 지속; (미국 법률) 심리·재판의 연기"
+      }
+    ]
+  },
+  {
+    "word": "spar",
+    "why": "실제 권투 동사 예문을 배의 활대 명사 예문으로 잘못 참조한 노트를 고친다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/spar"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "권투에서는 spar with ~ 로 with 를 붙인다. 예문처럼 배의 '활대'라는 전혀 다른 명사 뜻이 있어 문맥으로 갈라야 한다.",
+        "to": "대표 예문의 spar with a partner는 상대와 가볍게 치고받으며 권투 연습을 한다는 동사 용법이다. spar는 배의 돛대·활대에 쓰는 긴 원재나 항공기 날개보를 뜻하는 명사로도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "austerity",
+    "why": "국가의 austerity measures는 긴축 정책인데 뜻이 엄격함만으로 표시되어 경제 의미가 빠졌다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/austerity"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "엄격함",
+        "to": "엄격함, 검소함; (경제) 긴축, 긴축 정책"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "엄격함",
+        "to": "엄격함, 검소함; (경제) 긴축, 긴축 정책"
+      }
+    ]
+  },
+  {
+    "word": "prevalence",
+    "why": "질환의 prevalence는 특정 시점·기간의 유병 비율을 나타내며 현재 뜻에는 역학의 유병률 뜻이 빠졌다.",
+    "sources": [
+      "https://www.cdc.gov/nchs/hus/sources-definitions/prevalence.htm"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "보급, 유행",
+        "to": "보급, 유행; (역학) 유병률"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "보급, 유행",
+        "to": "보급, 유행; (역학) 유병률"
+      }
+    ]
+  },
+  {
+    "word": "unattended",
+    "why": "지켜보거나 돌봄을 받지 않는 상태를 돌보지 않는 주체처럼 번역했다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/unattended"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "곁에 없는, 돌보지 않는",
+        "to": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "곁에 없는, 돌보지 않는",
+        "to": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+      }
+    ]
+  },
+  {
+    "word": "unskilful",
+    "why": "영국식 표제어에 미국식 unskillful을 BrE로 표시한 지역 철자 안내를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/unskilful"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "word": "obelisk",
+    "why": "오벨리스크는 사면의 가늘어지는 기둥이며 각각의 옆면이 정사각형이라는 정의는 형상과 맞지 않는다.",
+    "sources": [
+      "https://www.getty.edu/vow/AATFullDisplay?find=&logic=null&note=&subjectid=300007021"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "word": "cad",
+    "why": "컴퓨터 보조 설계의 약자는 CAD로 대문자 표기하며 현재 두 예문의 cad는 잘못된 표기다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/cad"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Engineers use cad software to draft precise mechanical drawings.",
+        "to": "Engineers use CAD software to draft precise mechanical drawings."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Engineers use cad software to draft precise mechanical drawings.",
+        "to": "Engineers use CAD software to draft precise mechanical drawings."
+      }
+    ]
+  },
+  {
+    "word": "competency",
+    "why": "현대 사전과 NIST의 직무 역량 용례에 쓰이는 단어를 고어로 표시한 시대 정보를 제거한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/competency",
+      "https://csrc.nist.gov/glossary/term/Competency"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ]
+  },
+  {
+    "word": "asphodel",
+    "why": "Asphodelus의 공식 분류는 Asphodelaceae이며 수선화과라는 대표 뜻을 올바른 속·과로 고친다. 상세 뜻의 옛 백합과 분류는 보존한다.",
+    "sources": [
+      "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A24018-1/general-information"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "수선화과의 식물; (그리스 신화) 황천의 꽃",
+        "to": "아스포델속(Asphodelus)의 식물 (아스포델과); (그리스 신화) 황천의 꽃"
+      }
+    ]
+  },
+  {
+    "word": "haut",
+    "why": "의상 차용구의 올바른 철자는 haute couture이다. 표제어 haut 자체와 haut monde는 유지한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/haute-couture?topic=clothing-general-words"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "프랑스어 차용어로 단독 사용은 드물고 'haut couture', 'haut monde' 등 합성 표현에서 주로 쓰인다.",
+        "to": "프랑스어 차용어로 haut monde 같은 표현에 쓰인다. 고급 맞춤 의상은 haute couture로 적어 haut와 철자를 구별한다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "고급의, 상류의 (주로 'haut monde', 'haut couture'처럼 합성어로 쓰임)",
+        "to": "고급의, 상류의 (주로 'haut monde' 같은 표현에 쓰임; 고급 맞춤 의상은 'haute couture')"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "고급의, 상류의 (주로 'haut monde', 'haut couture'처럼 합성어로 쓰임)",
+        "to": "고급의, 상류의 (주로 'haut monde' 같은 표현에 쓰임; 고급 맞춤 의상은 'haute couture')"
+      }
+    ]
+  },
+  {
+    "word": "inorganic",
+    "why": "무기물은 탄소가 전혀 없는 물질에만 한정되지 않으며 무기 탄소와 이산화탄소가 존재한다.",
+    "sources": [
+      "https://gcos.wmo.int/site/global-climate-observing-system-gcos/essential-climate-variables/inorganic-carbon"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "화학에서 '탄소 화합물이 아닌'이라는 뜻입니다. 농산물이 유기농이 아니라는 말은 non-organic 이라고 해야 통합니다.",
+        "to": "무기물에도 이산화탄소처럼 탄소를 포함한 물질이 있다. 농산물이 유기농이 아니라는 뜻은 non-organic으로 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "clobber",
+    "why": "세게 때리거나 완패시키는 동사에 차갑고 축축하다는 다른 단어의 학습 노트가 혼입되었다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/clobber_1"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "불쾌한 느낌의 차갑고 축축함. 단순한 '젖은(wet)'과 다름.",
+        "to": "비격식 표현으로 세게 때리거나 경기에서 크게 이기는 것을 뜻한다. got clobbered는 크게 당하거나 완패했다는 수동 표현이다."
+      }
+    ]
+  },
+  {
+    "word": "between",
+    "why": "between은 두 대상에만 한정되지 않고 개별 관계가 분명한 셋 이상에도 쓸 수 있어 둘/셋 규칙을 고친다.",
+    "sources": [
+      "https://style.mla.org/choosing-between/"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'between'은 둘 사이, 'among'은 셋 이상.",
+        "to": "between은 개별 대상 사이의 관계를 나타내어 셋 이상에도 쓸 수 있다. among은 집단 속에 있거나 포함된 관계에 흔히 쓴다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(둘) 사이에",
+        "to": "사이에"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(둘) 사이에",
+        "to": "사이에"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(둘) 사이에",
+        "to": "사이에"
+      }
+    ]
+  },
+  {
+    "word": "reintegration",
+    "why": "이전 상태의 통합으로 되돌리는 reintegration의 재- 의미가 뜻에서 빠져 군인의 사회 복귀 예문과 연결되지 않는다.",
+    "sources": [
+      "https://www.ahdictionary.com/word/search.html?q=reintegrate"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "통합",
+        "to": "재통합, 재편입"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "통합",
+        "to": "재통합, 재편입"
+      }
+    ]
+  },
+  {
+    "word": "commensurable",
+    "why": "정의상 두 수의 비가 유리수이면 통약 가능하므로 12와 19를 통약 불가능이라고 한 비교 절을 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/commensurable"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example"
+        ],
+        "from": "The numbers 12 and 18 are commensurable, as both are divisible by 6, while 12 and 19 are incommensurable.",
+        "to": "The numbers 12 and 18 are commensurable, as both are divisible by 6."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하지만, 12와 19는 통약 불가능하다.",
+        "to": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하다."
+      }
+    ]
+  },
+  {
+    "word": "nato",
+    "why": "북대서양조약기구의 공식 약자 NATO를 문장 안에서 소문자로 적은 예문만 고친다.",
+    "sources": [
+      "https://nato.int/en/about-us/organization/founding-treaty"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Several nato countries sent tents and blankets after the earthquake.",
+        "to": "Several NATO countries sent tents and blankets after the earthquake."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Several nato countries sent tents and blankets after the earthquake.",
+        "to": "Several NATO countries sent tents and blankets after the earthquake."
+      }
+    ]
+  },
+  {
+    "word": "nineteen",
+    "why": "ninety에는 e가 남아 있는데 e가 빠진다고 가르치는 철자 노트를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/ninety"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "nine 의 e 를 그대로 두지만 ninth(아홉 번째) 와 ninety(90) 에서는 e 가 빠진다. nineth(x)·ninty(x).",
+        "to": "nineteen과 ninety에는 nine의 e가 남는다. ninth에서는 e가 빠지므로 nineth와 ninty로 적지 않도록 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "pleasanter",
+    "why": "공식 사전이 정상 비교급 pleasanter를 제시하므로 현대 표준이 아니며 시험 답은 다른 형태라는 부정확한 안내를 고친다.",
+    "sources": [
+      "https://scrabble.merriam.com/finder/pleasant"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "문어·구식 비교급이다. 현대 표준은 more pleasant 이고 시험 답도 그쪽이다.",
+        "to": "pleasant의 비교급으로 pleasanter와 more pleasant를 모두 쓸 수 있다. 어느 형태를 고를지는 문맥과 문장의 리듬에 따라 달라진다."
+      }
+    ]
+  },
+  {
+    "word": "unnecessarily",
+    "why": "실제 철자에는 s가 둘인데 s가 하나라고 가르치는 노트의 글자 수만 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/unnecessarily"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "n 은 둘, c 는 하나, s 도 하나입니다. unneccessarily 처럼 c 를 겹쳐 쓰는 실수가 아주 잦습니다.",
+        "to": "n은 둘, c는 하나, s는 둘이다. unnecessarily에서 c를 겹쳐 unneccessarily로 적지 않도록 주의한다."
+      }
+    ]
+  },
+  {
+    "word": "midstream",
+    "why": "강의 상류·중류·하류 중 중류가 아니라 양쪽 강둑 사이 물살의 한가운데를 뜻한다. 가장 깊다는 조건도 정의에서 요구되지 않는다. 비유적 진행 중간 뜻은 보존한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/midstream?topic=points-in-time"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "word": "bookkeeping",
+    "why": "bookkeeping에는 k가 두 개 연속으로 있다. 세 개라는 노트는 실제 표제어 철자와 모순된다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/bookkeeping"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "book 과 keeping 이 붙어 k 가 세 개 연달아 온다. 영어에서 보기 드문 철자다.",
+        "to": "book과 keeping이 이어지며 k가 두 개 연속으로 온다. bookkeeping에는 oo, kk, ee가 차례로 이어지므로 철자를 확인한다."
+      }
+    ]
+  },
+  {
+    "word": "disgruntled",
+    "why": "Merriam-Webster는 gruntled를 비격식이며 흔히 익살스러운 형용사로 등재한다. 익살스러운 말이라는 점과 실제 없는 말이라는 주장을 구분해야 한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/gruntled"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "반대말 `gruntled` 는 농담으로 만들어진 말이라 실제로는 없습니다. 회사 문맥에서 `a disgruntled employee` 로 자주 나옵니다.",
+        "to": "gruntled도 만족한·기분 좋은이라는 뜻의 비격식적이고 흔히 익살스러운 말로 쓰인다. 회사 문맥에서는 a disgruntled employee처럼 불만을 품은 직원을 말할 때 자주 만난다."
+      }
+    ]
+  },
+  {
+    "word": "explainable",
+    "why": "unexplainable은 표준 사전에 등재된 형용사이다. inexplicable만 표준 부정형이라는 노트가 정상 단어를 오답으로 학습하게 한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/unexplainable"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "부정형을 unexplainable 로 만들기 쉽지만 표준은 inexplicable 이다. 격식 글에서는 explicable 을 쓴다.",
+        "to": "설명할 수 없다는 뜻으로 unexplainable과 inexplicable을 모두 쓸 수 있다. unexplainable도 사전에 등재된 단어이므로 잘못된 형태로 보지 않는다."
+      }
+    ]
+  },
+  {
+    "word": "defuse",
+    "why": "노트는 퍼뜨리다라는 동사 diffuse에 형용사의 s 발음을 붙였다. 사전은 동사 끝소리를 z, 형용사를 s로 구분한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/diffuse"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'diffuse(퍼뜨리다, /dɪˈfjuːs/)'와 발음·철자가 매우 비슷하니 주의.",
+        "to": "동사 diffuse(퍼뜨리다)는 /dɪˈfjuːz/로 끝소리가 z이다. 형용사 diffuse의 끝소리는 s이므로 품사에 따른 발음 차이와 철자를 함께 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "insemination",
+    "why": "insemination은 임신을 위해 정액·정자를 생식 기관에 넣는 행위이며 난자와 정자의 결합 자체인 fertilization과 구별된다. 관용적인 인공 수정 번역은 유지하면서 주입 행위를 명시한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/inseminate",
+      "https://www.nhs.uk/tests-and-treatments/intrauterine-insemination-iui/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "수정, 인공 수정",
+        "to": "정액·정자 주입, 인공 수정"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "수정, 인공 수정",
+        "to": "정액·정자 주입, 인공 수정"
+      }
+    ]
+  },
+  {
+    "word": "tarsus",
+    "why": "발목뼈의 한자 해부학 명칭은 족근골이다. 부근골은 오타이므로 해당 뜻을 복제한 세 경로만 고치고 눈꺼풀·곤충·조류의 다른 뜻은 보존한다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=200201&flNm=%5B%EB%B3%84%ED%91%9C%5D+%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88+%EC%9E%A5%EC%95%A0%EB%93%B1%EA%B8%89+%ED%8C%90%EC%A0%95%EA%B8%B0%EC%A4%80&flSeq=161320353"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+        "to": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+        "to": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+        "to": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합"
+      }
+    ]
+  },
+  {
+    "word": "cringe",
+    "why": "Cambridge가 동사 cringe의 두려움·민망함 뜻과 비격식 형용사를 모두 명시한다. 형용사 예문이 든 둘째 행의 뜻·품사와 노트를 맞추되, 원래 민망함의 동사 뜻은 대표 뜻과 기존 첫 동사 행에 보존해 대표 예문도 설명한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/cringe"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "pos"
+        ],
+        "from": "verb",
+        "to": "adjective"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+        "to": "(비격식) 몹시 민망한, 오글거리는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "pos"
+        ],
+        "from": "verb",
+        "to": "adjective"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+        "to": "(비격식) 몹시 민망한, 오글거리는"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한국에서 쓰는 크린지와 달리 기본 품사는 동사다. 형용사로 쓰려면 cringeworthy 이고 전치사는 at 이다.",
+        "to": "기본적으로 동사지만 비격식 영어에서는 cringe 자체를 ‘오글거리는’이라는 형용사로도 쓴다. cringe at은 민망함·두려움의 대상을 잇는다."
+      },
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      }
+    ]
+  },
+  {
+    "word": "magnificently",
+    "why": "Oxford는 훌륭하여 칭찬받을 만하게라는 수행 평가 뜻을 명시한다. 웅장함 뜻을 보존하면서 연주 예문에 맞는 훌륭함 뜻·번역과 배타적 노트를 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/magnificently"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "어젯밤 관현악단은 웅장하게 연주했다.",
+        "to": "어젯밤 관현악단은 훌륭하게 연주했다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "크고 웅장한 것에 어울립니다. 작고 예쁜 것에 쓰면 과장으로 들리니 beautifully 를 쓰세요.",
+        "to": "건물·풍경의 장엄함뿐 아니라 공연이나 일의 솜씨가 훌륭함을 칭찬할 때도 쓴다. play magnificently는 훌륭하게 연주한다는 뜻이다."
+      }
+    ]
+  },
+  {
+    "word": "calve",
+    "why": "Oxford 발음은 calve /kɑːv, kæv/, 복수 calves /kɑːvz, kævz/로 끝의 /z/가 다르다. 동음이라는 노트만 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/calve",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/calves"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자의 l 은 소리 나지 않아 [카브] 로 읽고, calf(송아지)의 복수 calves 와 발음이 같다.",
+        "to": "l은 묵음이다. calve는 영국식 /kɑːv/, 미국식 /kæv/이며, calf의 복수 calves에는 끝에 /z/가 더해져 두 말이 동음은 아니다."
+      }
+    ]
+  },
+  {
+    "word": "abiding",
+    "why": "Oxford는 abiding을 지속되는 뜻, law-abiding을 법을 지키는 뜻으로 구별한다. 지속되는 뜻의 예로 law-abiding을 든 상세 정의와 미러에서 해당 잘못된 괄호만 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/abiding",
+      "https://www.oxfordlearnersdictionaries.com/definition/english/law-abiding"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "word": "bloodthirsty",
+    "why": "Oxford는 thirsty를 마실 것이 필요한 상태로 정의한다. 배가 고프다는 번역과 bloodthirsty가 thirsty와 무관하다는 노트만 바로잡는다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/thirsty",
+      "https://www.collinsdictionary.com/dictionary/english/bloodthirsty"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한 단어로 붙여 쓴다 — blood thirsty(x). 배가 고프다는 뜻의 thirsty 와는 무관하고 사람·군중에 쓴다.",
+        "to": "한 단어로 붙여 쓴다. thirsty는 ‘목마른’이며 bloodthirsty는 피를 갈망하듯 폭력·살육을 좋아한다는 뜻이다. 배고픈 것은 hungry다."
+      }
+    ]
+  },
+  {
+    "word": "reminiscent",
+    "why": "Oxford는 reminiscent of를 무언가를 연상시키는 뜻, 별도로 과거를 회상하는 뜻으로 구별한다. 냄새가 휴가를 떠올리게 하는 현 예문에 맞는 뜻을 보완하고 회상 뜻도 보존한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/reminiscent"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "word": "waylaid",
+    "why": "Oxford waylay는 말하거나 공격하려고 가는 사람을 붙잡는 뜻을 모두 인정한다. 기자들이 가수를 붙든 예문에 필요한 비폭력 뜻을 기존 매복 공격 뜻에 추가한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/waylay"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "word": "principality",
+    "why": "Oxford는 principality를 prince가 통치하는 나라로 정의한다. duke에 해당하는 공작으로만 한정한 괄호를 prince로 명시하여 두 작위를 혼동하지 않게 한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/principality"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "공국 (공작이 다스리는 나라)",
+        "to": "공국 (prince가 통치하는 나라)"
+      }
+    ]
+  },
+  {
+    "word": "untying",
+    "why": "Oxford는 untying을 untie의 -ing형으로 제시하며 매듭이나 묶인 것을 푸는 타동사로 정의한다. 그녀가 신발끈을 푸는 예문에 필요한 능동 뜻을 추가하되 기존 풀어지는 뜻도 보존한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/untie"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "word": "sickeningly",
+    "why": "기존 대표 예문은 표제어 없이 disgustingly만 쓰는 소문자 문장 조각이다. Oxford가 확인한 공포·역겨움의 정도 부사 뜻을 보여 주는 완결 예문으로 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/sickeningly"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "word": "invalidism",
+    "why": "상태 명사 invalidism을 사람인 만성 질환자로 옮긴 부분이 Merriam-Webster의 만성 병약 상태 정의와 다르다. 예문에 맞게 상태로 통일하고 사람을 가리키는 뜻을 제거한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/invalidism"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ]
+  },
+  {
+    "word": "did",
+    "why": "Cambridge는 do의 본동사와 조동사를 구별하고 조동사의 의문·부정·강조 용법을 모두 싣는다. 본동사 did가 homework를 받는 입력 예문과 충돌하는 항상 동사원형이라는 안내를 조동사에 한정하고 상세 뜻의 강조 용법도 명시한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/do"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "did 뒤에는 반드시 동사원형입니다 — Did you go?(o) / Did you went?(x).",
+        "to": "조동사 did로 의문·부정·강조를 나타낼 때 함께 쓰는 동사는 원형이다: Did you go? 본동사 did는 did her homework처럼 명사를 목적어로 받을 수 있다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(의문문/부정문 과거 조동사)",
+        "to": "(의문문·부정문·강조의 과거 조동사)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(의문문/부정문 과거 조동사)",
+        "to": "(의문문·부정문·강조의 과거 조동사)"
+      }
+    ]
+  },
+  {
+    "word": "firebugging",
+    "why": "Collins의 firebug는 고의로 재산에 불을 지르는 사람이다. 입력의 연쇄 헛간 방화 문맥과 한국어 번역도 방화 행위이므로 행위명에 섞인 방화벽을 제거한다. 표제어의 파생형·품사는 바꾸지 않는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/firebug"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "방화하기, 방화벽 (속어)",
+        "to": "방화하기 (속어)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "방화하기, 방화벽 (속어)",
+        "to": "방화하기 (속어)"
+      }
+    ]
+  },
+  {
+    "word": "nosocomial",
+    "why": "Collins는 병원·의료시설에서 발생하거나 획득된 감염을 설명한다. 질병을 일으키는 성질과 혼동되는 병원성이라는 번역을 원내 발생·획득으로 명시하고 세 경로를 맞춘다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/nosocomial"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "병원에서 감염된, 병원성의",
+        "to": "병원 내에서 발생하거나 획득된, 원내 감염의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+        "to": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+        "to": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의"
+      }
+    ]
+  },
+  {
+    "word": "pedophilia",
+    "why": "APA는 사춘기 이전 아동에 관한 지속적인 성적 환상·행동의 임상 개념으로 정의하며 UNICEF 지침도 임상 상태와 성범죄 행위의 동일시를 경계한다. 용어 자체를 범죄라고 한 예문·번역·노트를 정의에 맞게 교정한다.",
+    "sources": [
+      "https://dictionary.apa.org/pedophilia",
+      "https://www.unicef.org/media/66731/file/Terminology-guidelines.pdf"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The law treats pedophilia as a serious crime.",
+        "to": "Pedophilia involves sexual interest in prepubescent children."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The law treats pedophilia as a serious crime.",
+        "to": "Pedophilia involves sexual interest in prepubescent children."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "법은 소아성애를 중대한 범죄로 다룬다.",
+        "to": "소아성애는 사춘기 이전 아동에 대한 성적 관심을 수반한다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "영국식 철자는 paedophilia 입니다. -philia 가 붙었다고 단순히 좋아함으로 옮기면 안 되며 범죄를 가리킵니다.",
+        "to": "영국식 철자는 paedophilia다. 사춘기 이전 아동에 대한 성적 관심을 가리키는 말이며, 그 용어 자체를 실제 성범죄 행위와 동일시하지 않는다."
+      }
+    ]
+  },
+  {
+    "word": "ribulose",
+    "why": "ChEBI는 ribulose와 그 bisphosphate 유도체를 별도 화합물로 구별하고 EMBL-EBI의 효소 설명은 CO₂ 고정의 수용체를 RuBP로 명시한다. 리불로스 자체를 그 수용체라고 한 두 정의의 괄호만 바로잡는다.",
+    "sources": [
+      "https://www.ebi.ac.uk/chebi/CHEBI:17173",
+      "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/907/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+        "to": "리불로스 (탄소 다섯 개짜리 당)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+        "to": "리불로스 (탄소 다섯 개짜리 당)"
+      }
+    ]
+  },
+  {
+    "word": "siliceous",
+    "why": "Collins의 정의는 silica를 포함하거나 그 성질을 띤다는 뜻이다. 상세 뜻에 이미 정확히 풀어 쓴 실리카·이산화규소를 대표 뜻에도 적용해 원소 규소와의 동일시를 없앤다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/siliceous"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "규소(실리카)를 함유한, 규질의",
+        "to": "실리카(이산화규소)를 함유한, 규질의"
+      }
+    ]
+  },
+  {
+    "word": "terabyte",
+    "why": "NIST는 십진 SI 접두사와 이진 tebi 접두사를 구별한다. 1,024GB와 1조 바이트를 같은 값으로 병기한 두 상세 뜻을 십진 TB의 1,000GB·1조 바이트로 통일한다.",
+    "sources": [
+      "https://pml.nist.gov/cuu/Units/binary.html",
+      "https://www.nist.gov/pml/special-publication-330/sp-330-section-3"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+        "to": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+        "to": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)"
+      }
+    ]
+  },
+  {
+    "word": "zenithal",
+    "why": "USGS의 천정은 관측자 머리 바로 위 지점이며 NOAA는 정오의 천정각이 위도에 따라 달라진다고 설명한다. 태양이 매 정오 천정에 온다는 예문을 실제 천정 위치를 설명하는 문장으로 교정하고 번역을 맞춘다.",
+    "sources": [
+      "https://www.usgs.gov/glossary/landsat-glossary",
+      "https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The sun reaches its zenithal position at solar noon.",
+        "to": "The sun is in a zenithal position when it is directly overhead."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The sun reaches its zenithal position at solar noon.",
+        "to": "The sun is in a zenithal position when it is directly overhead."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "태양은 정오에 하늘 꼭대기인 천정에 이른다.",
+        "to": "태양이 관측자의 머리 바로 위에 있을 때 천정에 있다고 한다."
+      }
+    ]
+  },
+  {
+    "word": "listening",
+    "why": "Oxford는 Listen!과 목적어 없는 listening 예문을 명시한다. 듣는 대상을 말할 때 to로 잇는 규칙과 동작 자체를 단독으로 말하는 경우를 구별해 시험 영역에서만 단독 사용 가능하다는 잘못된 제한을 없앤다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/listen_1"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "listen 은 자동사라 항상 listen to ~ 로 to 를 붙인다. 시험 영역 이름일 때만 목적어 없이 listening 으로 쓴다.",
+        "to": "듣는 대상을 밝힐 때는 listen to music처럼 to를 쓴다. 대상 없이 Listen!이나 I'm listening처럼 말할 수도 있다. listening은 듣기 활동·능력을 가리키는 명사로도 쓴다."
+      }
+    ]
+  },
+  {
+    "word": "forbidden",
+    "why": "Oxford는 forbid somebody from doing something을 정식 문형으로 제시한다. forbid와 prohibit를 from 사용 여부로 나눠 오답 처리한 노트를 허용 문형 안내로 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/forbid"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "동사 forbid는 forbid A to do 또는 forbid -ing 형태다. from을 쓰는 것은 prohibit·ban 쪽이라 forbid from은 어색하다.",
+        "to": "forbid someone to do와 forbid someone from doing이 모두 가능하다. 행위 자체를 목적어로 받는 forbid doing도 쓴다. forbidden은 forbid의 과거분사이며 ‘금지된’이라는 형용사로도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "amazing",
+    "why": "British Council의 분사형 형용사 설명은 감정을 느끼는 쪽과 감정을 일으키는 쪽을 구별하고 사람에게도 ing 형용사를 쓴다. amazing을 사물·상황에만 한정하는 듯한 안내를 원인자와 경험자의 구별로 교정한다.",
+    "sources": [
+      "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing",
+      "https://dictionary.cambridge.org/us/dictionary/english/amazing"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'-ing 형용사'는 사물·상황을 묘사한다. 사람이 느낀 감정은 'amazed(놀란)'이다.",
+        "to": "amazing은 놀라움을 일으키는 사람·사물·상황을 묘사한다. amazed는 놀라움을 느낀 쪽을 나타낸다. 따라서 an amazing person도 가능하다."
+      }
+    ]
+  },
+  {
+    "word": "unlearn",
+    "why": "Oxford는 이미 배운 것, 특히 잘못된 습관을 의식적으로 버리는 동사로 정의한다. 입력의 나쁜 연주 습관 예문에 맞게 단순 기억 삭제로 읽히는 두 정의를 학습·습관의 탈피로 구체화한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/unlearn"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "word": "beetroot",
+    "why": "Oxford의 beetroot는 먹는 둥근 짙은 붉은 뿌리이고 Cambridge의 sugar beet는 설탕을 얻는 흰 뿌리 식물이다. 샐러드 예문에 맞게 사탕무라는 혼입을 제거하고 세 정의를 비트의 식용 뿌리로 맞춘다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/beetroot",
+      "https://dictionary.cambridge.org/dictionary/english/sugar-beet"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "비트, 사탕무 뿌리",
+        "to": "비트, 붉은 비트의 식용 뿌리"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ]
+  },
+  {
+    "word": "giardiasis",
+    "why": "NHS는 지아르디아증의 항생제 치료를 설명하고 CDC도 metronidazole 등을 효과적인 약으로 명시한다. 원충 감염이라는 이유로 항생제가 듣지 않는다고 한 노트의 인과적 단정을 바로잡고 처방·용량 권고는 추가하지 않는다.",
+    "sources": [
+      "https://www.nhs.uk/conditions/giardiasis/",
+      "https://www.cdc.gov/giardia/hcp/clinical-care/"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs] 로 읽고, 세균이 아니라 원충 감염이라 일반 항생제가 듣지 않는다.",
+        "to": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs]로 읽는다. 원충 감염이지만 일부 항생제가 치료에 쓰이므로 항생제가 전혀 듣지 않는다고 단정하면 안 된다."
+      }
+    ]
+  },
+  {
+    "word": "patients",
+    "verdict": "fix",
+    "why": "복수 patients는 형용사 patient와 끝의 s와 /s/가 달라 동철자·동음이라는 노트를 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/patient"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "형용사 'patient(인내심 있는)'와 발음·철자가 같으니 문맥으로 구분한다.",
+        "to": "patients는 명사 patient의 복수형이다. 형용사 patient(인내심 있는)와 달리 끝에 s가 붙고 /s/ 소리도 난다."
+      }
+    ]
+  },
+  {
+    "word": "insignificance",
+    "verdict": "fix",
+    "why": "작은 무의미함이라는 small insignificance가 한국어 번역의 '하찮게 느껴졌다'를 전달하지 못한다. 작게 느껴졌다는 의미의 자체 예문으로 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/insignificance"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "word": "graven",
+    "verdict": "fix",
+    "why": "graven은 grave의 과거분사이며 engrave의 과거분사 engraved와 혼동한 설명을 두 거울 필드에서 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/graven"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "engrave의 과거분사형 (고어): 새기다",
+        "to": "grave의 과거분사형: 새겨진, 조각된"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "engrave의 과거분사형 (고어): 새기다",
+        "to": "grave의 과거분사형: 새겨진, 조각된"
+      }
+    ]
+  },
+  {
+    "word": "plaint",
+    "verdict": "fix",
+    "why": "민사 소송 문서를 형사 절차의 고소장으로 옮긴 상세 뜻과 번역을 소장으로 구별한다. 일반 한탄 뜻은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/plaint"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(문어) 한탄, 비탄; (법률) 고소장",
+        "to": "(문어) 한탄, 비탄; (법률) 소장"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(영국 법률) 민사 소송의 고소장",
+        "to": "(영국 법률) 민사 소송의 소장"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(영국 법률) 민사 소송의 고소장",
+        "to": "(영국 법률) 민사 소송의 소장"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "서기는 고소장에 도장을 찍고 심리 날짜를 정했다.",
+        "to": "서기는 소장에 도장을 찍고 심리 날짜를 정했다."
+      }
+    ]
+  },
+  {
+    "word": "si",
+    "verdict": "fix",
+    "why": "국가들의 단위 제도 채택 의지를 근거 없이 비교한 낡은 예문을 SI의 과학적 사용을 보여 주는 자체 예문으로 바꾼다.",
+    "sources": [
+      "https://www.nist.gov/pml/owm/metric-si/si-units"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Today the United States is the only country in the world not totally committed to the Systeme International d'Unites",
+        "to": "Scientists use SI units to report their measurements."
+      }
+    ]
+  },
+  {
+    "word": "butchery",
+    "verdict": "fix",
+    "why": "learn butchery는 가게나 학살이 아니라 정육·도축 기술이다. 기존 정상 뜻을 보존하며 예문에 필요한 핵심 뜻과 노트를 일치시킨다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/butchery"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "학살, 푸줏간",
+        "to": "정육·도축 기술; 학살; 푸줏간"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "학살, 푸줏간",
+        "to": "정육·도축 기술; 학살; 푸줏간"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "butcher(정육점 주인)에서 왔지만 실제로는 '무자비한 학살'이라는 비난에 훨씬 자주 쓴다. 가게는 the butcher's 라고 한다.",
+        "to": "정육·도축 기술과 무자비한 학살이라는 뜻을 구별한다. learn butchery에서는 고기를 손질하는 기술을 뜻한다."
+      }
+    ]
+  },
+  {
+    "word": "catholic",
+    "verdict": "fix",
+    "why": "가톨릭 신자를 가리키는 예문의 고유 종교 명칭을 Catholic으로 대문자 표기한다. 표제어 정규화와 보편적인 뜻은 유지한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/Catholic"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "She was raised as a devout catholic in a small village.",
+        "to": "She was raised as a devout Catholic in a small village."
+      }
+    ]
+  },
+  {
+    "word": "prominently",
+    "verdict": "fix",
+    "why": "사진이 전시된 위치를 저명하게라고만 옮긴 뜻에 '눈에 잘 띄게'를 제시해 현재 예문·번역과 맞춘다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/prominently"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "word": "predominantly",
+    "verdict": "fix",
+    "why": "predominantly residential은 대부분 주거용이라는 비중을 나타낸다. 우세하게라는 뜻을 보존하며 기본 뜻을 함께 제시한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/predominantly",
+      "https://www.collinsdictionary.com/dictionary/english/predominantly"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "word": "acceptation",
+    "verdict": "fix",
+    "why": "낱말의 통용되는 의미라는 예문 뜻이 기존 풀이에서 빠져 있다. 받아들임이라는 정상 옛뜻을 보존하며 통용 의미를 명시한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/acceptation"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "acceptance(받아들임)와 헷갈리기 쉬운데, 이쪽은 낱말이 통용되는 뜻·용법을 가리키는 옛 어휘론 용어다.",
+        "to": "이 예문에서는 낱말의 통용되는 뜻을 가리킨다. 격식·옛 용법으로 acceptance처럼 받아들임을 뜻하기도 한다."
+      }
+    ]
+  },
+  {
+    "word": "brougham",
+    "verdict": "fix",
+    "why": "브로엄을 1인용으로 제한한 상세 뜻은 두 명 또는 네 명이 타는 마차라는 사전 정의와 맞지 않는다. 승차 인원 제한을 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/brougham"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "마부석이 노출된 1인용 폐쇄형 4륜 마차",
+        "to": "마부석이 앞쪽 외부에 있는 폐쇄형 4륜 마차"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "마부석이 노출된 1인용 폐쇄형 4륜 마차",
+        "to": "마부석이 앞쪽 외부에 있는 폐쇄형 4륜 마차"
+      }
+    ]
+  },
+  {
+    "word": "immodesty",
+    "verdict": "fix",
+    "why": "immodesty를 단순 경솔·무례로만 설명해 겸손의 결여와 정숙하지 못함이라는 핵심 뜻을 놓쳤다. 대표·상세 풀이를 구체화한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/immodesty"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "파티에서 보인 그의 경솔한 언행에 친구들조차 고개를 돌렸다.",
+        "to": "파티에서 보인 그의 겸손하지 못한 태도에 친구들조차 고개를 돌렸다."
+      }
+    ]
+  },
+  {
+    "word": "impermeable",
+    "verdict": "fix",
+    "why": "모든 콘크리트가 물을 통과시키지 않는다는 예문은 투수성을 가진 콘크리트를 배제한다. 재료 일반화 대신 막의 특성을 나타내는 자체 예문으로 교정하고 전치사·의복 용법을 배타적으로 금지한 노트도 완화한다.",
+    "sources": [
+      "https://www.concrete.org/frequentlyaskedquestions/faqid/661.aspx",
+      "https://www.merriam-webster.com/dictionary/impermeable"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Concrete is impermeable to water.",
+        "to": "The membrane is impermeable to water."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Concrete is impermeable to water.",
+        "to": "The membrane is impermeable to water."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "콘크리트는 물이 스며들지 않는다.",
+        "to": "그 막은 물을 통과시키지 않는다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "전치사 to 가 고정이라 for 나 by 를 쓰면 틀리고, 옷의 방수는 이 낱말이 아니라 waterproof 로 말한다.",
+        "to": "impermeable to water처럼 전치사 to와 자주 함께 쓴다. 재료가 물이나 기체를 통과시키지 않는 성질을 나타낸다."
+      }
+    ]
+  },
+  {
+    "word": "chi",
+    "verdict": "fix",
+    "why": "기 에너지 뜻의 chi는 /tʃiː/이며 그리스 문자 chi의 /kaɪ/·/kiː/와 다르다. 키라고만 읽으라는 잘못된 안내를 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/chi"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "발음이 키다. 알파벳 이름처럼 치라고 읽으면 안 통하고, 같은 말을 qi 로 적기도 한다.",
+        "to": "기(氣)를 뜻하는 chi는 /tʃiː/로 읽어 '치'에 가깝다. 그리스 문자 chi와 발음을 구분하며, 기는 qi로 적기도 한다."
+      }
+    ]
+  },
+  {
+    "word": "milkweed",
+    "verdict": "fix",
+    "why": "모나크 애벌레 먹이 식물은 Asclepias속이다. 다른 속인 박주가리속으로 옮긴 분류 오류를 학명으로 바로잡는다.",
+    "sources": [
+      "https://www.fws.gov/story/spreading-milkweed-not-myths"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "밀크위드, 박주가리속 식물",
+        "to": "밀크위드, Asclepias속 식물"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 박주가리속 식물, 모나크 나비 애벌레의 핵심 먹이",
+        "to": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 Asclepias속 식물, 모나크 나비 애벌레의 핵심 먹이"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 박주가리속 식물, 모나크 나비 애벌레의 핵심 먹이",
+        "to": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 Asclepias속 식물, 모나크 나비 애벌레의 핵심 먹이"
+      }
+    ]
+  },
+  {
+    "word": "redshift",
+    "verdict": "fix",
+    "why": "적색편이는 관측 파장이 길어지는 이동이며 천체가 반드시 눈에 붉게 보인다는 뜻은 아니다. 기존 영문 정의와 노트에 맞춰 세 상세 거울 풀이를 고친다.",
+    "sources": [
+      "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+        "to": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+        "to": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+        "to": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상"
+      }
+    ]
+  },
+  {
+    "word": "alimony",
+    "verdict": "fix",
+    "why": "정기 배우자 부양비를 손해배상 성격의 위자료로만 이해하게 하는 번역을 현재 이혼 후 월 지급 예문에 맞춰 구별한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/alimony"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "위자료",
+        "to": "이혼 후 배우자 부양비"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "위자료, 이혼 부양 수당",
+        "to": "이혼 후 배우자 부양비"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "위자료, 이혼 부양 수당",
+        "to": "이혼 후 배우자 부양비"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "법원은 그에게 전처에게 매달 위자료를 지급하라고 명령했다.",
+        "to": "법원은 그에게 전처에게 매달 배우자 부양비를 지급하라고 명령했다."
+      }
+    ]
+  },
+  {
+    "word": "electuary",
+    "verdict": "fix",
+    "why": "꿀 등에 약을 개어 만든 반죽 제형을 물약으로 설명한 오류를 고친다. 처방·복용 조언은 추가하지 않는다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/electuary"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "전약, 꿀 등에 개어 만든 옛 물약",
+        "to": "전약 — 약을 꿀 등에 개어 만든 반죽 형태의 옛 약제"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "전약, 꿀 등에 개어 만든 옛 물약",
+        "to": "전약 — 약을 꿀 등에 개어 만든 반죽 형태의 옛 약제"
+      }
+    ]
+  },
+  {
+    "word": "kris",
+    "verdict": "fix",
+    "why": "크리스에는 곧은 칼날도 있어 물결 모양만 가능하다는 뜻·노트를 교정한다.",
+    "sources": [
+      "https://collections.peabody.harvard.edu/objects/details/83401?ctx=d0849f2ece72465a24dab50c136ab3fa162f9986&idx=70",
+      "https://www.muzeumazji.pl/maip/uploads/2025/06/eng_ok_indonezja_online.pdf"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "크리스(말레이·인도네시아의 물결무늬 단검)",
+        "to": "크리스 — 말레이·인도네시아 지역의 전통 단검"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+        "to": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+        "to": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "사람 이름 Kris 와 철자가 같아 문장 첫머리에서는 오해하기 쉽고, 칼날이 물결 모양인 단검만 가리킨다.",
+        "to": "사람 이름 Kris와 철자가 같아 문맥으로 구분한다. 크리스 단검에는 물결 모양의 칼날뿐 아니라 곧은 칼날도 있다."
+      }
+    ]
+  },
+  {
+    "word": "coreopsis",
+    "verdict": "fix",
+    "why": "Coreopsis에는 일년생도 있으므로 속 전체를 다년초로 한정한 두 거울 풀이를 고친다.",
+    "sources": [
+      "https://ask.ifas.ufl.edu/publication/FP143"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+        "to": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+        "to": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물"
+      }
+    ]
+  },
+  {
+    "word": "neuroticism",
+    "verdict": "fix",
+    "why": "성격 차원인 현재 예문에 필요한 신경증적 성향 뜻을 명시한다. APA가 인정하는 옛 신경증 의미도 보존하여 다의어를 지우지 않는다.",
+    "sources": [
+      "https://dictionary.apa.org/neuroticism",
+      "https://www.ncbi.nlm.nih.gov/mesh/2023435"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "신경증, 신경과민",
+        "to": "신경증적 성향; 신경증, 신경과민"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "신경증, 신경과민",
+        "to": "신경증적 성향; 신경증, 신경과민"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "신경과민이 심한 탓에 그녀는 아주 사소한 일로 며칠씩 걱정했다.",
+        "to": "신경증적 성향이 높은 그녀는 아주 사소한 일로도 며칠씩 걱정했다."
+      }
+    ]
+  },
+  {
+    "word": "arraign",
+    "verdict": "fix",
+    "why": "indict보다 이전 단계라고 한 순서를 바로잡는다. 미국 연방 절차에서는 indictment 또는 information을 제출한 뒤 법정에서 기소 내용을 듣고 답변한다.",
+    "sources": [
+      "https://www.nysd.uscourts.gov/criminal-case",
+      "https://www.uscourts.gov/glossary"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "법률 전문 용어로, 'indict'보다 더 초기 단계(법정 출두·답변)에 초점.",
+        "to": "미국 연방 형사 절차에서는 기소장(indictment·information)이 제출된 뒤 피고인이 법정에서 혐의를 듣고 유죄·무죄 답변을 하는 절차를 가리킨다."
+      }
+    ]
+  },
+  {
+    "word": "rhythmic",
+    "verdict": "fix",
+    "why": "철자에는 i도 있는데 y만 모음 글자라고 하고 th를 묵음이라고 한 두 오류를 고친다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/rhythmic",
+      "https://dictionary.cambridge.org/pronunciation/english/rhythmic"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자에 모음 글자가 y 뿐입니다. [리드믹]으로 소리 내고, 첫 th 는 발음하지 않습니다.",
+        "to": "rhythm에 -ic가 붙어 rhythmic이 되므로 끝부분의 i도 빠뜨리지 않는다. th는 묵음이 아니라 /ð/로 발음한다."
+      }
+    ]
+  },
+  {
+    "word": "lotus",
+    "verdict": "fix",
+    "why": "현재 연꽃 Nelumbo를 수련과로 분류한 오류를 속 이름으로 바로잡으며 신화의 열매 뜻은 유지한다.",
+    "sources": [
+      "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2257"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "연꽃, 연 (Nelumbo속의 수생식물)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "연꽃, 연 (Nelumbo속의 수생식물)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "연꽃, 연 (Nelumbo속의 수생식물)"
+      }
+    ]
+  },
+  {
+    "word": "warthog",
+    "verdict": "fix",
+    "why": "흑멧돼지는 혹멧돼지의 오기이다. 공식 야생동물 자료의 한국어 이름과 맞춰 대표 뜻과 예문 번역만 고친다.",
+    "sources": [
+      "https://mcee.go.kr/niwdc/web/index.do?menuId=51"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "흑멧돼지",
+        "to": "혹멧돼지"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "흑멧돼지 한 마리가 먼지 이는 사바나를 가로질러 종종걸음으로 달려갔다.",
+        "to": "혹멧돼지 한 마리가 먼지 이는 사바나를 가로질러 종종걸음으로 달려갔다."
+      }
+    ]
+  }
+]

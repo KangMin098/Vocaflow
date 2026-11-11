@@ -1,0 +1,902 @@
+[
+  {
+    "word": "tousled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tousled hair",
+        "a tousled head"
+      ]
+    }
+  },
+  {
+    "word": "insignia",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "emblems",
+        "badges"
+      ]
+    }
+  },
+  {
+    "word": "eatable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "perfectly eatable",
+        "eatable food"
+      ]
+    }
+  },
+  {
+    "word": "improbability",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the improbability of success",
+        "sheer improbability"
+      ]
+    }
+  },
+  {
+    "word": "lee",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "in the lee",
+        "the lee side"
+      ]
+    }
+  },
+  {
+    "word": "nominally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "ostensibly",
+        "in name"
+      ]
+    }
+  },
+  {
+    "word": "provocative",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "inflammatory",
+        "incendiary"
+      ]
+    }
+  },
+  {
+    "word": "bran",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "obtuse",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an obtuse angle",
+        "deliberately obtuse"
+      ]
+    }
+  },
+  {
+    "word": "incognito",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "anonymously",
+        "undercover"
+      ]
+    }
+  },
+  {
+    "word": "apoplectic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "furious",
+        "enraged"
+      ]
+    }
+  },
+  {
+    "word": "failings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "shortcomings",
+        "weaknesses"
+      ]
+    }
+  },
+  {
+    "word": "pestilential",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pestilential air",
+        "pestilential disease"
+      ]
+    }
+  },
+  {
+    "word": "tyrannous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tyrannous rule",
+        "a tyrannous ruler"
+      ]
+    }
+  },
+  {
+    "word": "appreciable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "noticeable",
+        "perceptible"
+      ]
+    }
+  },
+  {
+    "word": "hoar",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hoar frost",
+        "a hoar head"
+      ]
+    }
+  },
+  {
+    "word": "assiduously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "diligently",
+        "industriously"
+      ]
+    }
+  },
+  {
+    "word": "confoundedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "kənˈfaʊndɪdli"
+    }
+  },
+  {
+    "word": "fetching",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a fetching smile",
+        "a fetching outfit"
+      ]
+    }
+  },
+  {
+    "word": "hurtful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hurtful remarks",
+        "hurtful words"
+      ]
+    }
+  },
+  {
+    "word": "hysterically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "frenetically",
+        "frantically"
+      ]
+    }
+  },
+  {
+    "word": "imprudently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "rashly",
+        "unwisely"
+      ]
+    }
+  },
+  {
+    "word": "inattention",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "inattentiveness",
+        "heedlessness"
+      ]
+    }
+  },
+  {
+    "word": "quaintly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unvarying",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ʌnˈveəriɪŋ"
+    }
+  },
+  {
+    "word": "lapped",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "restrained",
+        "suppressed"
+      ]
+    }
+  },
+  {
+    "word": "niggardly",
+    "verdict": "hold",
+    "why": "noun 항목이 niggard의 뜻을 niggardly 표제 아래 수록하고 있다. 실제 파생어 설명인지 표제어 자체의 명사 의미인지 공식 사전과 표시 계약 대조가 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "craftily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈkrɑːftɪli"
+    }
+  },
+  {
+    "word": "extensively",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "widely",
+        "broadly"
+      ]
+    }
+  },
+  {
+    "word": "fatherless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "internally",
+    "verdict": "hold",
+    "why": "노트가 몸속 의미는 형용사 internal로만 표현하는 듯 설명하지만 bleeding internally 같은 부사 용법도 가능하다. 실제 설명 범위 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "lamely",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unconvincingly",
+        "feebly"
+      ]
+    }
+  },
+  {
+    "word": "mutely",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈmjuːtli"
+    }
+  },
+  {
+    "word": "tremblingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "speak tremblingly",
+        "reach tremblingly"
+      ]
+    }
+  },
+  {
+    "word": "unsaid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "leave unsaid",
+        "remain unsaid"
+      ]
+    }
+  },
+  {
+    "word": "dioxide",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lioness",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "glen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mirage",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antelope",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pessimist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tidal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cuckold",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a jealous cuckold",
+        "an unsuspecting cuckold"
+      ]
+    }
+  },
+  {
+    "word": "mantel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wooden mantel",
+        "a fireplace mantel"
+      ]
+    }
+  },
+  {
+    "word": "cupola",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "knavery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tricks and knavery",
+        "acts of knavery"
+      ]
+    }
+  },
+  {
+    "word": "libel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cymbal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "surplice",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "christening",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "baptism",
+        "baptismal ceremony"
+      ]
+    }
+  },
+  {
+    "word": "seduction",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the art of seduction",
+        "a scene of seduction"
+      ]
+    }
+  },
+  {
+    "word": "litany",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "plotter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a secret plotter",
+        "a political plotter"
+      ]
+    }
+  },
+  {
+    "word": "nowise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "nowise different",
+        "nowise inferior"
+      ]
+    }
+  },
+  {
+    "word": "smuggling",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "parishioner",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "similitude",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a striking similitude",
+        "a similitude between"
+      ]
+    }
+  },
+  {
+    "word": "draggle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "draggle through mud",
+        "draggle the skirts"
+      ]
+    }
+  },
+  {
+    "word": "sprite",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a woodland sprite",
+        "a mischievous sprite"
+      ]
+    }
+  },
+  {
+    "word": "wrack",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wrack with pain",
+        "wrack with sobs"
+      ]
+    }
+  },
+  {
+    "word": "disheveled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "disheveled hair",
+        "a disheveled appearance"
+      ]
+    }
+  },
+  {
+    "word": "oilcloth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "valueless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "worthless",
+        "useless"
+      ]
+    }
+  },
+  {
+    "word": "dispraise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a word of dispraise",
+        "praise and dispraise"
+      ]
+    }
+  },
+  {
+    "word": "fairyland",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a magical fairyland",
+        "a winter fairyland"
+      ]
+    }
+  },
+  {
+    "word": "incongruity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a striking incongruity",
+        "the incongruity of appearances"
+      ]
+    }
+  },
+  {
+    "word": "lascivious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a lascivious smile",
+        "lascivious thoughts"
+      ]
+    }
+  },
+  {
+    "word": "ministration",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gentle ministration",
+        "the ministration of care"
+      ]
+    }
+  },
+  {
+    "word": "dross",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "metallic dross",
+        "skim off the dross"
+      ]
+    }
+  },
+  {
+    "word": "obsequy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a solemn obsequy",
+        "a funeral obsequy"
+      ]
+    }
+  },
+  {
+    "word": "submissively",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "səbˈmɪsɪvli"
+    }
+  },
+  {
+    "word": "thatched",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unfavourable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ʌnˈfeɪvərəbəl"
+    }
+  },
+  {
+    "word": "whitening",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "tooth whitening",
+        "skin whitening"
+      ]
+    }
+  },
+  {
+    "word": "corrugate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "furrow",
+        "ridge"
+      ]
+    }
+  },
+  {
+    "word": "loquacious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a loquacious guest",
+        "a loquacious guide"
+      ]
+    }
+  },
+  {
+    "word": "remiss",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "remiss in duty",
+        "remiss of me"
+      ]
+    }
+  },
+  {
+    "word": "deathlike",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈdeθlaɪk"
+    }
+  },
+  {
+    "word": "mealtime",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "semicircular",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tactfully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "diplomatically",
+        "discreetly"
+      ]
+    }
+  },
+  {
+    "word": "ticklish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ticklish feet",
+        "a ticklish problem"
+      ]
+    }
+  },
+  {
+    "word": "ugli",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ugli fruit",
+        "a ripe ugli"
+      ]
+    }
+  },
+  {
+    "word": "unrelenting",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unrelenting pressure",
+        "unrelenting heat"
+      ]
+    }
+  },
+  {
+    "word": "complicity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "collusion",
+        "connivance"
+      ]
+    }
+  },
+  {
+    "word": "bedraggled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a bedraggled puppy",
+        "wet and bedraggled"
+      ]
+    }
+  },
+  {
+    "word": "aslant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "fall aslant",
+        "aslant the room"
+      ]
+    }
+  },
+  {
+    "word": "reverential",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a reverential tone",
+        "reverential silence"
+      ]
+    }
+  },
+  {
+    "word": "sidewise",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "move sidewise",
+        "a sidewise glance"
+      ]
+    }
+  },
+  {
+    "word": "stoical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a stoical acceptance",
+        "remain stoical"
+      ]
+    }
+  },
+  {
+    "word": "tartly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "sharply",
+        "acerbically"
+      ]
+    }
+  },
+  {
+    "word": "pickaxe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wield a pickaxe",
+        "a pickaxe handle"
+      ]
+    }
+  },
+  {
+    "word": "flagon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "goldsmith",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a skilled goldsmith",
+        "a master goldsmith"
+      ]
+    }
+  },
+  {
+    "word": "wend",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "proceed",
+        "go"
+      ]
+    }
+  },
+  {
+    "word": "hotter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "poniard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a jeweled poniard",
+        "draw a poniard"
+      ]
+    }
+  },
+  {
+    "word": "satchel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "exaction",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "extortion",
+        "extortionate demand"
+      ]
+    }
+  }
+]

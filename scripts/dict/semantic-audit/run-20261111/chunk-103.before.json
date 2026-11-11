@@ -1,0 +1,159 @@
+[
+  {
+    "word": "dogfish",
+    "meaning_ko": "돔발상어",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The fishmonger had a fresh dogfish on ice that morning.",
+        "meaning": "돔발상어, 돗돔",
+        "example_ko": "그날 아침 생선 장수의 좌판에는 얼음 위에 싱싱한 돔발상어가 놓여 있었다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": 28624,
+    "example_en": "The fishmonger had a fresh dogfish on ice that morning.",
+    "synonyms": [
+      "bowfin",
+      "grindle",
+      "amia calva"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.481374+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": "19.71",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/dˈɔɡfˌɪʃ/",
+    "collocations": [
+      "spiny dogfish",
+      "catch a dogfish",
+      "smoked dogfish"
+    ],
+    "register": null,
+    "korean_learner_note": "dog가 들어가도 개와 관련된 물고기라는 뜻으로 직역하지 않으며 복수도 dogfish다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 19.71,
+        "rank": 28624
+      },
+      "freq_external_a": {
+        "lemma_band": "17k",
+        "total_freq": 28,
+        "inflection_count": 1
+      }
+    },
+    "frequency_band": "top20k",
+    "lemma_band": "17k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "dogfish",
+          "freq": 28
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "돔발상어, 돗돔",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 10,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 2,
+      "conversational": 2,
+      "academic_english": 4,
+      "business_english": 2,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 4,
+      "business": 1,
+      "literature": 3,
+      "news_media": 1,
+      "science_tech": 4,
+      "entertainment": 1,
+      "travel_culture": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 rare fish",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 10:59:00.023375+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-ɔɡfɪʃ",
+    "derived_forms": null,
+    "related_terms": [
+      "shark",
+      "smooth dogfish",
+      "spiny dogfish",
+      "ganoid",
+      "ganoid fish"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그날 아침 생선 장수는 얼음 위에 신선한 돔발상어를 올려 두었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

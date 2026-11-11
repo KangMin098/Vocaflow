@@ -1,0 +1,405 @@
+[
+  {
+    "word": "artisanal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assertiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "at",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attendee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attunements",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auditable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autobiographic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autotrophic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avoidant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awanting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "babysitting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backslidden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backslide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bacteriological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banditry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barrowful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedsore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beggarman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "begrudgingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "behind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bellyache",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benignance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benzoquinone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bev",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biographic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biosynthesis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birdseed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birr",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bisulphate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blabber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blackletter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blindworms",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodsucker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bobbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bootlegging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "borderless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brahmin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brassard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breakups",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breastfed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breastpin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "british",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brussels",
+    "verdict": "hold",
+    "why": "방울양배추를 언제나 복수 Brussels sprouts로만 쓴다는 상세 뜻·노트는 단수 한 개체 표현도 가능한지 확인해야 한다."
+  },
+  {
+    "word": "bryony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buddhist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buildout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bunkhouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bureaucratize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bureaucratized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bystreet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bystreets",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calfskins",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calligrapher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calligraphic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cannibalistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cardinalship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carryover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cartoonist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "casemate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catchall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charismatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chatbot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheerleader",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheesecloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "childrearing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chimeric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chubbiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chuffed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circulatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "classifiable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "classless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "claustrophobic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "climatologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clothespin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clunky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "co-ed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "co-opted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cobwebby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohabitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohabitated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohabitators",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cohesiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coldblooded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonizer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "combust",
+    "verdict": "hold",
+    "why": "combust를 자동사로만 한정하며 타동 용법을 배제한 학습 노트는 공식 사전의 목적어 허용 여부 확인이 필요하다."
+  },
+  {
+    "word": "committest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commodified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communalistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compartmentalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complementarity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conceptualization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confirmable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connector",
+    "verdict": "hold",
+    "why": "학습 노트가 사람을 이어 주는 사람이라는 connector 용법을 전면 배제하므로 사람 의미의 존재를 원전 확인해야 한다."
+  },
+  {
+    "word": "conservatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrastingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cooperatively",
+    "verdict": "no_obvious_issue"
+  }
+]

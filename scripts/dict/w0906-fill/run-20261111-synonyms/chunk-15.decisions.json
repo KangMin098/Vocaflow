@@ -1,0 +1,483 @@
+[
+  {
+    "word": "dale",
+    "decision": "fill",
+    "sense": "골짜기, 계곡",
+    "why": "산이나 언덕 사이의 낮은 지형이라는 명사 뜻으로 두 표현을 선정했다."
+  },
+  {
+    "word": "cornerback",
+    "decision": "skip",
+    "sense": "코너백",
+    "why": "다른 미식축구 수비 포지션과 선수 일반은 역할 범위가 달라 코너백의 동의어가 아니다."
+  },
+  {
+    "word": "hoe",
+    "decision": "skip",
+    "sense": "호미, 괭이",
+    "why": "호미와 괭이는 문화권별 형태가 다르고 다른 경작 도구는 같은 물건이 아니어서 두 명칭을 확정하지 않았다."
+  },
+  {
+    "word": "whirlwind",
+    "decision": "skip",
+    "sense": "회오리바람, 선풍",
+    "why": "tornado와 dust devil은 특정 회오리 형태로 좁고 vortex는 액체도 포함해 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "homestead",
+    "decision": "skip",
+    "sense": "농가와 그 부속 토지를 합한 자작 농가 부지",
+    "why": "집 일반이나 농장 전체는 부속 토지·자작 부지라는 범위를 보존하지 않아 두 개로 채우지 않았다."
+  },
+  {
+    "word": "cocoon",
+    "decision": "skip",
+    "sense": "고치(누에)",
+    "why": "chrysalis는 번데기 자체이고 nest는 다른 구조라 고치의 동의어로 넣지 않았다."
+  },
+  {
+    "word": "mutiny",
+    "decision": "skip",
+    "sense": "반란, 항명 (군사·해상)",
+    "why": "rebellion은 정권 대상 반란도 포함하고 insubordination은 개인 불복종도 포함해 군사·해상 항명의 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "godfather",
+    "decision": "fill",
+    "sense": "마피아 두목",
+    "why": "조직범죄 집단의 우두머리라는 저장된 명사 뜻이며 종교 대부 의미와 섞지 않았다."
+  },
+  {
+    "word": "deregulate",
+    "decision": "fill",
+    "sense": "규제를 철폐하다",
+    "why": "산업 등의 정부 규제를 없애는 타동사 의미로 두 표현을 선정했다."
+  },
+  {
+    "word": "reputedly",
+    "decision": "fill",
+    "sense": "전하는 바에 따르면",
+    "why": "직접 확정하지 않고 다른 사람의 말이나 평판을 전달하는 부사 뜻이다."
+  },
+  {
+    "word": "pauper",
+    "decision": "fill",
+    "sense": "극빈자, 빈민",
+    "why": "재산이나 돈이 거의 없어 극도로 가난한 사람이라는 명사 뜻에 맞췄다."
+  },
+  {
+    "word": "acorn",
+    "decision": "skip",
+    "sense": "도토리",
+    "why": "다른 견과류나 씨앗 전체는 참나무 열매인 도토리의 동의어가 아니다."
+  },
+  {
+    "word": "quack",
+    "decision": "skip",
+    "sense": "꽥꽥(오리 울음소리)",
+    "why": "다른 동물 울음이나 의사 사칭의 보조 뜻은 대표 오리 울음의 동의어가 아니다."
+  },
+  {
+    "word": "ravine",
+    "decision": "skip",
+    "sense": "협곡",
+    "why": "gorge와 gully는 규모·형성 범위가 달라 좁고 깊은 협곡의 동일한 두 대체어로 확정하지 않았다."
+  },
+  {
+    "word": "melatonin",
+    "decision": "skip",
+    "sense": "멜라토닌(수면 주기를 조절하는 호르몬)",
+    "why": "호르몬은 상위 물질군이고 다른 수면 관련 약물은 성분이 달라 동의어로 넣지 않았다."
+  },
+  {
+    "word": "neuroscience",
+    "decision": "skip",
+    "sense": "신경과학",
+    "why": "신경학 임상 분야와 심리학은 신경과학 전체와 범위가 달라 두 대체 명칭을 확정하지 않았다."
+  },
+  {
+    "word": "retrovirus",
+    "decision": "skip",
+    "sense": "레트로바이러스",
+    "why": "virus는 상위 분류이고 HIV는 특정 종이라 레트로바이러스 전체와 동의어가 아니다."
+  },
+  {
+    "word": "quorum",
+    "decision": "skip",
+    "sense": "의사정족수",
+    "why": "다수결의 과반과 의사정족수는 다른 개념이므로 관련 수량 표현을 대체어로 넣지 않았다."
+  },
+  {
+    "word": "paddock",
+    "decision": "skip",
+    "sense": "마장·패독 — 말을 풀어 놓고 운동시키는 작은 울타리 친 풀밭",
+    "why": "pasture는 넓은 목초지도 포함하고 stable은 건물이라 말 운동용 울타리 풀밭과 같은 두 동의어가 아니다."
+  },
+  {
+    "word": "yew",
+    "decision": "skip",
+    "sense": "주목 — 붉은 열매와 짙은 녹색 잎이 특징인 오래 사는 침엽수",
+    "why": "다른 침엽수나 나무 일반은 주목과 같은 식물을 가리키지 않는다."
+  },
+  {
+    "word": "sprinkler",
+    "decision": "skip",
+    "sense": "(화재용) 스프링클러 — 열에 반응해 천장에서 물을 뿌리는 소화 장치",
+    "why": "물뿌리개 일반과 정원 살수기는 화재용 자동 소화 장치와 달라 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "martini",
+    "decision": "skip",
+    "sense": "마티니 (진·베르무트 칵테일)",
+    "why": "cocktail은 상위 음료이고 다른 칵테일은 배합이 달라 같은 술 이름 두 개가 없다."
+  },
+  {
+    "word": "syllabic",
+    "decision": "skip",
+    "sense": "음절의, 음절에 관한; 음절 단위로 이루어진",
+    "why": "syllable-based 외에 같은 음절 단위의 형용사 두 개를 확신하지 못해 관련 언어학 용어를 넣지 않았다."
+  },
+  {
+    "word": "countdown",
+    "decision": "skip",
+    "sense": "카운트다운",
+    "why": "타이머는 장치이고 count는 셈 일반이라 역으로 세는 절차의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "peacekeeper",
+    "decision": "skip",
+    "sense": "평화유지군 병사 — 분쟁 지역에서 평화 유지 임무를 맡은 군인",
+    "why": "soldier는 다른 임무도 포함하고 중재자는 군인이 아닐 수 있어 평화유지군 병사와 같은 두 직군명이 부족하다."
+  },
+  {
+    "word": "vertebra",
+    "decision": "skip",
+    "sense": "척추뼈",
+    "why": "spine은 척추 전체이고 bone은 뼈 일반이라 척추뼈 하나의 두 동의어가 아니다."
+  },
+  {
+    "word": "marmalade",
+    "decision": "skip",
+    "sense": "마멀레이드",
+    "why": "jam은 다른 과일도 포함하고 jelly는 제법이 달라 해당 잼의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "scone",
+    "decision": "skip",
+    "sense": "스콘",
+    "why": "biscuit과 bun은 조리·지역 구분이 달라 같은 음식 이름 두 개로 확정하지 않았다."
+  },
+  {
+    "word": "deciduous",
+    "decision": "skip",
+    "sense": "낙엽성의, 해마다 잎이 지는 (상록수 evergreen의 반대)",
+    "why": "leaf-shedding 외에 non-evergreen은 식물의 분류 범위를 다르게 넓힐 수 있어 두 형용사로 확정하지 않았다."
+  },
+  {
+    "word": "rectum",
+    "decision": "skip",
+    "sense": "직장",
+    "why": "bowel은 장 전체를 가리킬 수 있고 anus는 다른 구조라 직장과 같은 기관명이 아니다."
+  },
+  {
+    "word": "photosynthesis",
+    "decision": "skip",
+    "sense": "광합성",
+    "why": "태양 에너지 활용 일반이나 화학 합성은 다른 과정이라 광합성의 두 동의어가 없다."
+  },
+  {
+    "word": "sidebar",
+    "decision": "skip",
+    "sense": "(컴퓨터·웹) 사이드바 — 화면 한쪽에 놓인 메뉴·정보 패널",
+    "why": "대표 뜻은 화면 측면 패널이며 예문의 별도 기사 상자라는 보조 뜻으로 결손을 채우지 않았다."
+  },
+  {
+    "word": "starboard",
+    "decision": "skip",
+    "sense": "우현 (배의 오른쪽)",
+    "why": "right side는 기준 대상이 없으면 선체 방향을 보존하지 않고 port는 반대쪽이라 두 명칭으로 쓰지 않았다."
+  },
+  {
+    "word": "rodeo",
+    "decision": "skip",
+    "sense": "로데오 — 소·말 위에서 버티는 기술을 겨루는 북미의 경기",
+    "why": "말 타기나 소몰이는 경기 전체보다 좁고 서커스는 다른 행사라 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "geranium",
+    "decision": "skip",
+    "sense": "제라늄",
+    "why": "pelargonium과의 원예·분류 용법을 확인하지 않아 서로 다른 속 이름을 동의어로 묶지 않았다."
+  },
+  {
+    "word": "bronchitis",
+    "decision": "skip",
+    "sense": "기관지염",
+    "why": "폐렴과 천식은 다른 질환이고 염증은 상위 병리 개념이라 동의어가 아니다."
+  },
+  {
+    "word": "pantheon",
+    "decision": "skip",
+    "sense": "(한 민족·종교의) 모든 신들, 신들의 무리",
+    "why": "대표 뜻은 한 집단의 모든 신이며 예문의 위대한 인물 집합이라는 보조 뜻으로 채우지 않았다."
+  },
+  {
+    "word": "averse",
+    "decision": "fill",
+    "sense": "꺼리는",
+    "why": "특정 행동이나 대상을 내켜 하지 않는 형용사 뜻으로 맞췄다."
+  },
+  {
+    "word": "histamine",
+    "decision": "skip",
+    "sense": "히스타민 (알레르기 매개 물질)",
+    "why": "다른 알레르기 매개 물질이나 호르몬 일반은 같은 성분이 아니므로 대체하지 않았다."
+  },
+  {
+    "word": "freehold",
+    "decision": "skip",
+    "sense": "(부동산) 완전 소유권 — 기간 제한 없이 영구적으로 소유하는 권리",
+    "why": "fee simple은 법역별 권리 범위가 다를 수 있어 완전 소유권과 같은 두 법률 명칭으로 확정하지 않았다."
+  },
+  {
+    "word": "inflatable",
+    "decision": "skip",
+    "sense": "부풀릴 수 있는, 공기 주입식의; (명사) 공기 주입식 튜브·보트·매트",
+    "why": "공기를 넣을 수 있는 성질과 튜브·보트 등 개별 물건은 다른 뜻이라 두 동의어로 묶지 않았다."
+  },
+  {
+    "word": "unanimity",
+    "decision": "fill",
+    "sense": "만장일치",
+    "why": "참여자 전원이 같은 의견이라는 명사 뜻이며 다수의 합의만으로 범위를 넓히지 않았다."
+  },
+  {
+    "word": "interstellar",
+    "decision": "skip",
+    "sense": "성간의 (별과 별 사이의)",
+    "why": "interplanetary는 행성 사이이고 cosmic은 우주 전반이라 별 사이의 의미와 범위가 다르다."
+  },
+  {
+    "word": "thrush",
+    "decision": "skip",
+    "sense": "개똥지빠귀, 칸디다증",
+    "why": "새와 곰팡이 감염은 별개 의미이며 다른 새나 다른 감염 질환명으로 결손을 채우지 않았다."
+  },
+  {
+    "word": "scythe",
+    "decision": "skip",
+    "sense": "낫, 큰 낫",
+    "why": "sickle은 작은 낫으로 형태·사용 방식이 다르고 농기구는 상위어라 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "condor",
+    "decision": "skip",
+    "sense": "콘도르",
+    "why": "vulture는 다른 독수리류도 포함하고 콘도르의 특정 종은 하위어라 같은 범위의 두 명칭이 없다."
+  },
+  {
+    "word": "cataract",
+    "decision": "skip",
+    "sense": "(의학) 백내장 — 눈의 수정체가 흐려져 시력이 떨어지는 병",
+    "why": "대표 뜻은 수정체 혼탁 질환이며 폭포라는 보조 뜻이나 다른 안질환명으로 채우지 않았다."
+  },
+  {
+    "word": "diphthong",
+    "decision": "skip",
+    "sense": "이중모음",
+    "why": "vowel은 상위 소리 분류이고 두 모음이 분리되는 hiatus는 다른 현상이라 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "empress",
+    "decision": "skip",
+    "sense": "여제 — 제국을 다스리는 여성 군주",
+    "why": "queen은 다른 군주 지위이고 군주의 배우자는 별도 역할이라 여제의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "aorta",
+    "decision": "skip",
+    "sense": "대동맥",
+    "why": "artery는 다른 동맥도 포함하고 혈관 전체는 더 넓어 대동맥의 동의어가 아니다."
+  },
+  {
+    "word": "crescendo",
+    "decision": "skip",
+    "sense": "(음악) 크레셴도 — 점점 세게 연주하라는 지시",
+    "why": "대표 뜻은 점점 크게 하라는 음악 지시이며 절정이라는 보조 의미로 두 대체어를 채우지 않았다."
+  },
+  {
+    "word": "agoraphobia",
+    "decision": "skip",
+    "sense": "광장공포증",
+    "why": "다른 불안장애나 공포증은 진단 범위가 다르므로 관련 질환명으로 대체하지 않았다."
+  },
+  {
+    "word": "intramural",
+    "decision": "skip",
+    "sense": "교내의, 같은 학교·기관 안에서 이루어지는",
+    "why": "internal은 기관의 행정 내부도 포함하고 다른 학교의 교내 활동과 구별되는 형용사 두 개가 부족하다."
+  },
+  {
+    "word": "telemetry",
+    "decision": "skip",
+    "sense": "원격 측정(법), 텔레메트리",
+    "why": "remote sensing은 대상과 통신 과정이 다를 수 있어 원격 측정의 두 전문 명칭으로 확정하지 않았다."
+  },
+  {
+    "word": "triplicate",
+    "decision": "fill",
+    "sense": "세 부의, 삼중의",
+    "why": "수량이나 구조가 셋이라는 형용사 뜻이며 제출 행위 자체와 섞지 않았다."
+  },
+  {
+    "word": "zooplankton",
+    "decision": "skip",
+    "sense": "동물성 플랑크톤",
+    "why": "plankton은 식물성도 포함하고 개별 동물군은 하위 종류라 동의어로 넣지 않았다."
+  },
+  {
+    "word": "gallows",
+    "decision": "skip",
+    "sense": "교수대 — 교수형을 집행하기 위해 세운 나무 틀",
+    "why": "gibbet은 처형·시체 전시 구조의 범위가 다를 수 있어 같은 교수대의 두 명칭으로 확정하지 않았다."
+  },
+  {
+    "word": "frieze",
+    "decision": "skip",
+    "sense": "(건축·미술) 프리즈 — 벽 윗부분을 따라 띠 모양으로 두른 조각·그림 장식",
+    "why": "장식 일반이나 벽화 전체는 띠 모양의 특정 건축 장식과 달라 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "creole",
+    "decision": "skip",
+    "sense": "크리올어 — 피진에서 발달해 모어로 자리 잡은 혼성 언어",
+    "why": "pidgin은 모어화 단계가 다르고 혼성 언어 일반은 범위가 넓어 같은 언어 유형으로 넣지 않았다."
+  },
+  {
+    "word": "ombudsman",
+    "decision": "skip",
+    "sense": "옴부즈맨, 민원 조사관",
+    "why": "investigator는 조사관 전체이고 mediator는 다른 역할이라 민원 조사관의 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "thistle",
+    "decision": "skip",
+    "sense": "엉겅퀴",
+    "why": "다른 가시 식물이나 잡초 일반은 같은 식물 이름이 아니어서 두 동의어가 없다."
+  },
+  {
+    "word": "thyme",
+    "decision": "skip",
+    "sense": "타임",
+    "why": "다른 허브나 향신료 일반은 타임과 다른 재료이므로 대체어로 쓰지 않았다."
+  },
+  {
+    "word": "bodice",
+    "decision": "skip",
+    "sense": "(원피스의) 상반신 몸판",
+    "why": "corset은 다른 의류이고 torso는 신체 부분이라 원피스 몸판의 동의어로 넣지 않았다."
+  },
+  {
+    "word": "stencil",
+    "decision": "skip",
+    "sense": "스텐실, 형판 — 무늬를 찍어 내려고 구멍을 뚫은 얇은 판",
+    "why": "저장된 뜻은 형판이라는 명사인데 품사와 예문은 동사라 이를 해소하지 않고 임의의 동의어를 넣지 않았다."
+  },
+  {
+    "word": "fang",
+    "decision": "skip",
+    "sense": "(육식 동물의) 송곳니",
+    "why": "tooth는 다른 치아도 포함하고 tusk는 다른 구조의 엄니라 동의어 두 개로 쓰지 않았다."
+  },
+  {
+    "word": "dispossess",
+    "decision": "skip",
+    "sense": "(재산·집·땅을) 빼앗다, 강제로 몰아내다",
+    "why": "evict는 거처 퇴거로 좁고 deprive는 재산 외 권리도 포함해 같은 박탈 동작의 두 대체어로 확정하지 않았다."
+  },
+  {
+    "word": "frigate",
+    "decision": "skip",
+    "sense": "호위함",
+    "why": "warship은 다른 함정도 포함하고 destroyer는 다른 함급이라 호위함의 동의어가 아니다."
+  },
+  {
+    "word": "hypothalamus",
+    "decision": "skip",
+    "sense": "시상하부 (뇌)",
+    "why": "뇌 전체와 다른 뇌 부위는 다른 구조이며 같은 부위의 별도 명칭 두 개가 없다."
+  },
+  {
+    "word": "dispensation",
+    "decision": "fill",
+    "sense": "특별 면제, 특별 허가",
+    "why": "일반 규칙이나 의무에서 예외적으로 벗어나도록 허락하는 명사 뜻이다."
+  },
+  {
+    "word": "misjudge",
+    "decision": "skip",
+    "sense": "잘못 판단하다",
+    "why": "misestimate는 수량·정도 추정으로 좁고 miscalculate는 계산으로 좁아 판단 오류 전반의 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "mauve",
+    "decision": "skip",
+    "sense": "연보라색",
+    "why": "lilac과 lavender는 색조 범위가 다를 수 있어 같은 색의 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "solute",
+    "decision": "skip",
+    "sense": "용질",
+    "why": "용액은 혼합물 전체이고 용매는 다른 성분 역할이라 용질의 동의어가 아니다."
+  },
+  {
+    "word": "incisor",
+    "decision": "skip",
+    "sense": "앞니, 절치",
+    "why": "tooth는 상위 치아 분류이고 canine은 다른 치아라 앞니의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "starling",
+    "decision": "skip",
+    "sense": "찌르레기 (새)",
+    "why": "다른 새나 새 일반은 찌르레기와 같은 생물 분류를 가리키지 않는다."
+  },
+  {
+    "word": "theism",
+    "decision": "skip",
+    "sense": "유신론",
+    "why": "deism과 pantheism은 신 개념이 다르고 religion은 종교 전반이라 유신론의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "phonetics",
+    "decision": "skip",
+    "sense": "음성학",
+    "why": "phonology는 다른 분석 층위의 학문이고 linguistics는 상위어라 동의어가 아니다."
+  },
+  {
+    "word": "surrealist",
+    "decision": "skip",
+    "sense": "초현실주의자",
+    "why": "artist는 다른 화가도 포함하고 추상화가는 다른 예술 경향이므로 같은 인물 범주의 두 명칭이 부족하다."
+  },
+  {
+    "word": "duchess",
+    "decision": "skip",
+    "sense": "공작 부인",
+    "why": "noblewoman은 다른 작위도 포함하고 female duke는 독자 작위 보유자일 수 있어 공작 부인의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "weightless",
+    "decision": "skip",
+    "sense": "무중력의",
+    "why": "massless는 질량이 없는 상태이고 gravity-free는 중력 부재를 단정해 무중력 감각과 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "surrealism",
+    "decision": "skip",
+    "sense": "초현실주의",
+    "why": "추상주의나 환상 예술 전반은 다른 사조 범위이므로 같은 예술 사조의 두 명칭으로 쓰지 않았다."
+  }
+]
+

@@ -16,7 +16,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 
-import { hardReject, purposeOf, decide, PURPOSE_RULE, RULES_VERSION, CODES_VERSION, HARMFUL, UNFIT, SOURCE_USES } from './gate-rules.mjs'
+import { hardReject, purposeOf, decide, PURPOSE_RULE, RULES_VERSION, CODES_VERSION, HARMFUL, UNFIT, SOURCE_USES, CRITERIA_VERSION } from './gate-rules.mjs'
 import { retainProblems, retainRecord } from './retain-record.mjs'
 import { curlFetch } from './lib-curl-fetch.mjs'
 import { track } from './drain-run.mjs'
@@ -48,6 +48,7 @@ if (inputIndex >= 0) {
       if (!Number.isFinite(Date.parse(r.source_updated_at)) || !/^[a-f0-9]{64}$/.test(r.body_sha256 ?? '')) throw new Error('Review must record revision and full-body SHA256')
       continue
     }
+    if (Object.hasOwn(r, 'criteria_version') && (!Number.isInteger(r.criteria_version) || r.criteria_version < 1 || r.criteria_version > CRITERIA_VERSION)) throw new Error(`Content criteria_version must be an integer in 1..${CRITERIA_VERSION}: ${r.criteria_version}`)
     if (!['use','narrative','reject'].includes(r.verdict) || typeof r.genre !== 'string' || typeof r.why !== 'string' || r.why.trim().length < 10) throw new Error('Incomplete content judgment')
     if (r.verdict !== 'reject' && blockedGenres.has(r.genre)) throw new Error('Verdict/genre contradiction')
     if (!Number.isFinite(Date.parse(r.source_updated_at)) || !/^[a-f0-9]{64}$/.test(r.body_sha256 ?? '')) throw new Error('Review must record revision and full-body SHA256')
@@ -94,6 +95,8 @@ if (inputIndex >= 0) {
       : { v: 2, rv: RULES_VERSION, cv: CODES_VERSION, ...decision, purpose, verdict: review.verdict, genre: review.genre, why: review.why, codes, by: 'chunk-llm',
         // 있을 때만 담는다 — 없는 키를 `undefined` 로 넣으면 jsonb 비교가 매번 「변경」으로 보인다.
         ...(review.uses ? { uses: review.uses } : {}),
+        // Preserve explicit provenance only; never infer a version for legacy judgments.
+        ...(Object.hasOwn(review, 'criteria_version') ? { criteria_version: review.criteria_version } : {}),
         // 내용 판정이 보관 판정을 지우지 않는다.
         ...(previous?.retain ? { retain: previous.retain } : {}) }
     // 비교는 시각을 빼고 한다 — 같은 판정을 다시 넣으면 변경 0(재실행 안전).

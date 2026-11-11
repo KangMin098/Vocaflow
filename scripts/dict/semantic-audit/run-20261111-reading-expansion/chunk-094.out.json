@@ -1,0 +1,414 @@
+[
+  {
+    "word": "apparently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "built",
+    "verdict": "hold",
+    "why": "well-built를 사람 체격에만 쓰고 건물에는 쓰지 않는다는 노트는 잘 지어진 건물 용례와 충돌하여 사전 확인이 필요하다."
+  },
+  {
+    "word": "tumble",
+    "verdict": "hold",
+    "why": "tumble이 목적어를 받지 못한다고 단정한 노트는 굴리다·넘어뜨리다의 타동사 용법을 배제하여 사전 확인이 필요하다."
+  },
+  {
+    "word": "hanging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scarcely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "walking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "closer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mistaken",
+    "verdict": "hold",
+    "why": "대표뜻에 잘못된을 싣고도 사물이 틀렸을 때 mistaken을 쓸 수 없다고 한 노트는 mistaken belief 같은 용법과 충돌한다."
+  },
+  {
+    "word": "crowded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lightly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preparation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anybody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wretched",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splendid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "talking",
+    "verdict": "hold",
+    "why": "talk가 자동사여서 목적어를 받지 못한다는 노트는 talk business·talk politics 등의 타동사 용법을 배제한다."
+  },
+  {
+    "word": "hidden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hastily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "children",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "somebody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flying",
+    "verdict": "hold",
+    "why": "flying을 날 수 있는 뜻이 아니라고 배제한 노트는 flying insects·flying animals 등의 분류적 용법 확인이 필요하다."
+  },
+  {
+    "word": "evidently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extremely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eagerly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "behold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "observation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stupid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terms",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shortly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invisible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfortunate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feeble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "closed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helpless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fearful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gasp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strangely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thinking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teeth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astonishment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "listening",
+    "verdict": "hold",
+    "why": "목적어 없는 listen을 시험 영역 이름일 때만 가능하다고 한 노트는 Listen!·I am listening 같은 독립 용법을 배제한다."
+  },
+  {
+    "word": "dancing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "official",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquaint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trembling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "candle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flutter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wandering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sharply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "happily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hundred",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uneasy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bitterly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awaken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handkerchief",
+    "verdict": "hold",
+    "why": "복수형에서 f를 v로 바꾸지 않는다고 단정했지만 handkerchieves도 인정되는지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "limited",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farewell",
+    "verdict": "hold",
+    "why": "상세뜻에 작별 감탄사를 포함하면서 실제 작별 인사로는 쓰지 않는다고 한 노트는 문어·격식 인사 용법을 부정한다."
+  },
+  {
+    "word": "getting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steadily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goodbye",
+    "verdict": "hold",
+    "why": "goodbye를 영영 헤어지는 느낌으로만 듣고 일상 작별에는 쓰지 않는다고 한 노트는 일반적인 인사 용법과 맞지 않아 확인이 필요하다."
+  },
+  {
+    "word": "driven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contented",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mingle",
+    "verdict": "hold",
+    "why": "물질이 섞일 때 mingle은 자연스럽지 않다는 노트는 냄새·색·액체 등이 섞이는 사전 용법을 배제한다."
+  },
+  {
+    "word": "taken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "approaching",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loudly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ignorance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smiling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quiver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cunning",
+    "verdict": "hold",
+    "why": "cunning을 칭찬으로 쓸 수 없다고 단정한 노트는 기발한 계획·솜씨를 긍정적으로 평가하는 용법을 배제한다."
+  },
+  {
+    "word": "wholly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swiftly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "howl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goodness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breathing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roughly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amazement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reproach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comparison",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "despite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calmly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shriek",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gathering",
+    "verdict": "hold",
+    "why": "gathering을 규모가 작고 비격식인 모임으로 제한한 노트는 large gathering·formal gathering 등의 용법을 배제한다."
+  },
+  {
+    "word": "dumb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assurance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curiously",
+    "verdict": "no_obvious_issue"
+  }
+]

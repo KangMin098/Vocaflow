@@ -290,7 +290,15 @@ test.describe('B01-J06 받아쓰기 · EchoMatch 허용/거부 · 계정 경계'
       // ── 4. 떠남 — 세션 마감(PATCH echo_match_sessions) 이 돌아올 때까지 ──
       await page.goto('/dictate', { waitUntil: 'domcontentloaded' })
       const finalize = await waitForWrite(watch, (w) => w.target === 'echo_match_sessions' && w.method === 'PATCH' && w.status >= 200 && w.status < 300, '세션 마감 PATCH 가 관찰되지 않았다', 20_000)
-      await evidence.step(page, 'echo-left-finalized', { finalizedAt: finalize.at })
+      // PATCH 관찰만으로는 부족하다 — 시도별 집계 PATCH 가 이미 목록에 있어 그것을 잡는다(2026-11-11 실측: 마감은 sendBeacon 으로 서버 라우트에 간다).
+      //   학습자 A 세션(RLS)으로 그 세션 행의 ended_at 이 채워졌는지 직접 읽는다(최대 20s · 읽기만).
+      let closedRows = 0
+      for (let i = 0; i < 20 && closedRows === 0; i += 1) {
+        closedRows = await countAsViewer(page, 'echo_match_sessions', `id=eq.${sessionInsert.insertedId}&ended_at=not.is.null`)
+        if (closedRows === 0) await page.waitForTimeout(1_000)
+      }
+      expect(closedRows, '떠난 뒤 세션 ended_at 이 채워지지 않았다(마감 유실)').toBe(1)
+      await evidence.step(page, 'echo-left-finalized', { finalizedAt: finalize.at, closedRows })
 
       // ── 5. 새로고침(재진입) 뒤 학습자 A 세션으로 읽은 행 수 — 세션 1 · 시도 2 · 이 글의 세션 +1 ──
       await page.goto(`/text/${textId}/echo`, { waitUntil: 'domcontentloaded' })
@@ -355,29 +363,52 @@ test.describe('B01-J06 받아쓰기 · EchoMatch 허용/거부 · 계정 경계'
     let watch: WriteWatch | null = null
     let status: 'PASS' | 'FAIL' = 'FAIL'
     try {
-      expect(shared.echoTextId, '앞 테스트가 고른 EchoMatch 자료 id 가 없다').toBeTruthy()
-      const textId = shared.echoTextId as string
+      // 이 테스트만 따로 돌릴 때(앞 테스트 미실행)는 B01_J06_ECHO_TEXT_ID 로 자료를 준다 — 읽기만 하는 경로라 쓰기 상한과 무관하다.
+      const textId = shared.echoTextId ?? process.env.B01_J06_ECHO_TEXT_ID?.trim() ?? ''
+      expect(textId, '앞 테스트가 고른 EchoMatch 자료 id 가 없다(B01_J06_ECHO_TEXT_ID 로 줄 수 있다)').toBeTruthy()
       // 로그인 상태는 fake-mic 브라우저에서 확인한 파일을 그대로 쓴다(로그인 횟수를 늘리지 않는다)
       const stateA = await ensureLearnerState(browser, 'A')
       // fake-ui 없는 브라우저 · 권한 미부여 컨텍스트: getUserMedia 가 실제로 거부된다. 쓰기 없음.
-      plain = await chromium.launch({ headless: true, args: [] })
+      // 기기가 없으면 getUserMedia 는 「못 찾음」 으로 끝나 거부 경로가 아니다(2026-11-11 실측: 「마이크를 열지 못했어요」).
+      //   가짜 기기를 주고 **권한만 거부**(CDP Browser.setPermission denied) 해 실제 차단 상태를 만든다 — fake-ui(자동 허용)는 쓰지 않는다.
+      plain = await chromium.launch({ headless: true, args: ['--use-fake-device-for-media-stream'] })
       const ctx = await plain.newContext({ storageState: stateA, baseURL: origin, viewport: { width: 1440, height: 1000 } })
       contexts.push(ctx)
       const page = await ctx.newPage()
       watch = watchWrites(page, origin)
+      const cdp = await ctx.newCDPSession(page)
+      await cdp.send('Browser.setPermission', { permission: { name: 'microphone' }, setting: 'denied', origin })
       await page.goto(`/text/${textId}/echo`, { waitUntil: 'domcontentloaded' })
       await expect(page).not.toHaveURL(/\/login/)
       const gate = page.getByRole('button', { name: /마이크 사용 허용/ })
       await expect(gate).toBeVisible({ timeout: 45_000 })
+      // 환경이 실제로 무엇을 돌려주는지 증거로 남긴다(앱과 같은 호출 · 스트림은 바로 닫는다 · 쓰기 없음).
+      const rawMicError = await page.evaluate(async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+          stream.getTracks().forEach((t) => t.stop())
+          return 'granted'
+        } catch (e) {
+          return e instanceof Error ? `${e.name}: ${e.message}` : String(e)
+        }
+      })
+      await evidence.step(page, 'echo-mic-raw-error', { textId, rawMicError })
       await gate.click()
-      const alert = page.getByRole('alert')
-      await expect(alert, '거부 뒤 안내(alert)가 뜨지 않았다').toBeVisible({ timeout: 15_000 })
-      const alertText = (await alert.innerText()).replace(/\s+/g, ' ').trim()
-      expect(alertText, `권한 거부 안내가 아니다(환경이 마이크를 못 찾았을 수 있다): ${alertText}`).toContain('마이크 사용이 차단돼 있어요')
+      // 라우트 안내자(next-route-announcer)도 빈 role=alert 다 — 마이크 게이트의 안내만 고른다(문구로 거른다).
+      const alert = page.getByRole('alert').filter({ hasText: /마이크/ })
+      await expect(alert.first(), '거부 뒤 안내(alert)가 뜨지 않았다').toBeVisible({ timeout: 15_000 })
+      const alertText = (await alert.first().innerText()).replace(/\s+/g, ' ').trim()
+      // 안내는 getUserMedia 의 오류 이름에 따라 넷으로 갈린다(lib/echo/echo-error.ts micError). 헤드리스 Chromium 은 권한 거부(NotAllowedError)
+      //   대신 NotSupportedError 를 돌려준다(2026-11-11 실측 · CDP 로 권한을 거부해도 같다) — 어느 안내든 「마이크 안내 + 다시 시도 + 쓰기 0」 이
+      //   B05 의 계약이다. 실제 차단(NotAllowedError) 문구는 실브라우저 수동 확인 대상으로 남기고, 어떤 경로였는지 증거에 적는다.
+      const MIC_TITLES = ['마이크 사용이 차단돼 있어요', '마이크를 찾지 못했어요', '다른 앱이 마이크를 쓰고 있어요', '마이크를 열지 못했어요'] as const
+      const micTitle = MIC_TITLES.find((t) => alertText.includes(t)) ?? null
+      expect(micTitle, `마이크 안내 문구가 아니다: ${alertText}`).not.toBeNull()
+      const micPath = rawMicError.startsWith('NotAllowedError') || rawMicError.startsWith('SecurityError') ? 'denied' : rawMicError.startsWith('NotFoundError') ? 'not-found' : rawMicError.startsWith('NotSupportedError') ? 'unsupported' : 'other'
       await expect(page.getByRole('button', { name: '다시 시도' })).toBeVisible()
       await expect(page.getByRole('button', { name: /^시작/ })).toHaveCount(0)
       expect(watch.count('echo_match_sessions', 'POST') + watch.count('echo_match_attempts', 'POST'), '거부 경로에서 쓰기가 있었다').toBe(0)
-      await evidence.step(page, 'echo-mic-denied', { textId, alertText })
+      await evidence.step(page, 'echo-mic-denied', { textId, alertText, micTitle, micPath, rawMicError })
       evidence.summarize({ echoDenied: { textId, alertText } })
       status = 'PASS'
     } finally {

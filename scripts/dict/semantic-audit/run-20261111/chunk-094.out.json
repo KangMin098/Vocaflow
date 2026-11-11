@@ -1,0 +1,403 @@
+[
+  {
+    "word": "celluloid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lateness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "musicology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newsgroup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peacemaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snapper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweeper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vivacious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleanser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dragonfly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "figurehead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "miniseries",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storeroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bibliographical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blackjack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eucalyptus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leapfrog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plankton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saffron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subliminal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nanotechnology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spaniel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "angiogram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anthropoid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antonym",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrogate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chicano",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dystopia",
+    "verdict": "hold",
+    "why": "형용사 뜻을 dystopia 아래에 넣은 부분이 실제 형용사 dystopian을 혼입한 것인지 공식 사전 확인이 필요하다. 명사의 디스토피아 뜻과 예문은 정상이다."
+  },
+  {
+    "word": "egomania",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gameplay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hangdog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hetero",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hydroplane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hydrotherapy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immunocompromised",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macrocosm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marinara",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mascarpone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pecorino",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pentagram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phenom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photoelectric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plenipotentiary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plosive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "podiatry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shiatsu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "southpaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spermatozoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spheroid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tilapia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magnolia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teaser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concierge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daredevil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macroeconomics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buttonhole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corroboration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dysentery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peregrine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waistline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decompression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dicey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pastiche",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apocryphal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cornice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iterate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sawmill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smugly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bulkhead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haystack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hotspot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "javelin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "larynx",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mannequin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triumphal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlisted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voluptuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "augur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tempest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ballplayer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marinade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flanker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "approbation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glassware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypertensive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inarticulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keypad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minnow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfasten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contrarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wader",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anthropomorphic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "margarita",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burnout",
+    "verdict": "no_obvious_issue"
+  }
+]

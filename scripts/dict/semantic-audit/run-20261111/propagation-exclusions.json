@@ -1,0 +1,76 @@
+[
+  {
+    "id": "0a430fa1-871f-4c63-96da-f45719ae790a",
+    "word": "ovation",
+    "decision": "context_hold",
+    "why": "Marius the Epicurean의 황제 귀환과 행렬을 준비하는 고대로마 문맥이다. 소규모 개선식이라는 별도 역사적 뜻이 있어 현대 청중의 박수 정의를 자동 전파하지 않는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/ovation"
+    ]
+  },
+  {
+    "id": "28223cfe-72fa-4935-b9cb-55a222cc5932",
+    "word": "ovation",
+    "decision": "context_hold",
+    "why": "Hudibras 원문이 Romans call'd ovation이라고 고대로마의 명칭을 직접 지칭한다. 고대 개선식 뜻을 현대 청중의 박수 정의로 자동 교정하지 않는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/ovation"
+    ]
+  },
+  {
+    "id": "f8678057-44af-4627-b0af-fd7fbbc7214a",
+    "word": "jay",
+    "decision": "context_hold",
+    "why": "Peter and Wendy에서 You dunderheaded little jay라고 사람에게 하는 모욕이다. 바보나 얼간이라는 별도 뜻이며 조류의 과 분류를 고친 정의를 자동 전파하면 문맥 뜻이 맞지 않는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/jay"
+    ]
+  },
+  {
+    "id": "27fda49c-25f5-462e-81ab-e48ca910299d",
+    "word": "jay",
+    "decision": "context_hold",
+    "why": "Cymbeline의 Some jay of Italy는 화려하게 꾸민 여성에 대한 비하 표현이다. Crystal의 해당 대사 주석이 이 옛뜻을 명시하므로 조류 정의를 자동 전파하지 않는다.",
+    "sources": [
+      "https://www.shakespeareswords.com/Public/Play.aspx?Act=3&Scene=4&WorkId=7"
+    ]
+  },
+  {
+    "id": "29646a9b-45a6-41af-943c-e95d044dcb3d",
+    "word": "jay",
+    "decision": "context_hold",
+    "why": "Progress and Poverty 원문은 독립 표제어 jay가 아니라 닭을 잡아먹는 jay-hawk 복합어이다. 해당 복합어의 정확한 역사적 지시 대상을 확인하지 못했으므로 어치의 과 분류 교정을 자동 전파하지 않는다. 출처의 현대 Jayhawk 설명만으로 이 원문의 뜻을 확정하지 않는다.",
+    "sources": [
+      "https://www.progress.org/wiki/progress-and-poverty-full-text/",
+      "https://exhibits.lib.ku.edu/exhibits/show/jayhawk/origin-of-the-term"
+    ]
+  },
+  {
+    "id": "aa1f4e91-d770-4c64-918e-054cd9f2b1dd",
+    "word": "jay",
+    "decision": "context_hold",
+    "why": "In Search of Lost Time의 저장된 출처 문장이 300자에서 잘려 jay가 나타나는 부분을 확인할 수 없다. 새와 사람을 가리키는 별도 뜻이 모두 존재하므로 해당 문맥의 뜻을 확정하기 전 조류 정의를 자동 전파하지 않는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/jay"
+    ]
+  },
+  {
+    "id": "be650c1c-b36a-40a6-a453-01243f17cebf",
+    "word": "rust",
+    "decision": "context_hold",
+    "why": "Armed with Madness 원문의 rust tin flower-box가 녹슨 재질을 나타내는지 적갈색을 나타내는지 확정하지 못했다. 사전의 rust 형용사 색상 뜻은 확인했으나 원문 문맥의 의미까지 확인한 것은 아니므로 색상만 남기는 자동 전파를 보류한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/rust"
+    ]
+  },
+  {
+    "id": "1ba3b259-dbc3-4976-9298-2e337be5f1bb",
+    "word": "limpet",
+    "decision": "context_hold",
+    "why": "The Viaduct Murder에서 War Office에 근무하던 자신을 limpet라고 부르는 사람에 대한 비유이다. 실제 조개를 설명하는 정의만 자동 전파하지 않고 문맥별 뜻 교정은 보류한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/limpet",
+      "https://www.ssc.education.ed.ac.uk/BSL/marine/limpetd.html"
+    ]
+  }
+]

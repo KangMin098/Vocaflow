@@ -1,0 +1,292 @@
+[
+  {
+    "word": "accommodating",
+    "verdict": "hold",
+    "why": "later room이 늦은 체크인용 방인지 더 나중의 객실인지 불명확하다. 현재 번역을 기준으로 영어를 임의 재창작하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "niggardly",
+    "verdict": "no_change",
+    "why": "의심했던 noun 항목은 뜻에 niggard라고 원형을 명시하고 예문도 그 파생 관계를 보여 준다. 표제어 자체 명사라고 바꾸거나 설명을 삭제할 근거가 없다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "butchery",
+    "verdict": "fix",
+    "why": "learn butchery는 가게나 학살이 아니라 정육·도축 기술이다. 기존 정상 뜻을 보존하며 예문에 필요한 핵심 뜻과 노트를 일치시킨다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/butchery"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "학살, 푸줏간",
+        "to": "정육·도축 기술; 학살; 푸줏간"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "학살, 푸줏간",
+        "to": "정육·도축 기술; 학살; 푸줏간"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "butcher(정육점 주인)에서 왔지만 실제로는 '무자비한 학살'이라는 비난에 훨씬 자주 쓴다. 가게는 the butcher's 라고 한다.",
+        "to": "정육·도축 기술과 무자비한 학살이라는 뜻을 구별한다. learn butchery에서는 고기를 손질하는 기술을 뜻한다."
+      }
+    ]
+  },
+  {
+    "word": "humanly",
+    "verdict": "hold",
+    "why": "humanly possible에서만 쓴다는 노트가 과도해 보인다. 인간적 관점이라는 다른 부사 용법의 사전 근거를 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "persuasively",
+    "verdict": "hold",
+    "why": "설득력과 실제 설득 성공을 동일시한 노트는 결과 함의 대조가 필요하다. 현재 주장 예문 자체는 성공 여부를 말하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "catholic",
+    "verdict": "fix",
+    "why": "가톨릭 신자를 가리키는 예문의 고유 종교 명칭을 Catholic으로 대문자 표기한다. 표제어 정규화와 보편적인 뜻은 유지한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/Catholic"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "She was raised as a devout catholic in a small village.",
+        "to": "She was raised as a devout Catholic in a small village."
+      }
+    ]
+  },
+  {
+    "word": "prominently",
+    "verdict": "fix",
+    "why": "사진이 전시된 위치를 저명하게라고만 옮긴 뜻에 '눈에 잘 띄게'를 제시해 현재 예문·번역과 맞춘다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/prominently"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "word": "prong",
+    "verdict": "hold",
+    "why": "예문은 이미 one of the prongs로 정상인데 노트는 존재하지 않는 단수 오류를 비평한다. 현재 문법 규칙은 보존하고 낡은 편집 문구의 후속 교정을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "shopman",
+    "verdict": "hold",
+    "why": "fresh 원본에도 대표·상세 영어 예문이 없다. 실제 결손이지만 이번에는 신규 예문 생성 범위가 아니므로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ai",
+    "verdict": "hold",
+    "why": "예문의 인공지능 약어가 ai로 되어 노트의 AI 표기와 충돌한다. 표제어 정규화는 보존하고 예문 대문자 교정 후보로 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "loudness",
+    "verdict": "hold",
+    "why": "시끄러움은 부정 평가가 있지만 현 예문은 두통을 일으킨 큰 소리여서 맞는다. 일반적인 소리 크기 뜻의 확장은 사전 대조 후 판단한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fop",
+    "verdict": "no_change",
+    "why": "형용사 뜻은 foppish라는 별도 파생형을 명시하고 예문도 foppish를 쓴다. 명사 fop의 뜻을 오역한 것으로 보아 이 설명을 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "peroration",
+    "verdict": "hold",
+    "why": "장황한 독립 연설이라는 상세 뜻과 마무리 부분만이라는 노트가 충돌한다. 어의별 사용 범위 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tortoiseshell",
+    "verdict": "hold",
+    "why": "고양이 뜻을 삼색 고양이로 옮긴 것이 calico와 혼동될 수 있다. 동물 털무늬 표준 설명과 한국어 대응을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lifeblood",
+    "verdict": "hold",
+    "why": "노트가 실제 피 뜻을 전면 부정한다. 문자적 생명의 피라는 역사적 어의를 확인하지 않고 삭제·확장하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "predominantly",
+    "verdict": "fix",
+    "why": "predominantly residential은 대부분 주거용이라는 비중을 나타낸다. 우세하게라는 뜻을 보존하며 기본 뜻을 함께 제시한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/predominantly",
+      "https://www.collinsdictionary.com/dictionary/english/predominantly"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "word": "acceptation",
+    "verdict": "fix",
+    "why": "낱말의 통용되는 의미라는 예문 뜻이 기존 풀이에서 빠져 있다. 받아들임이라는 정상 옛뜻을 보존하며 통용 의미를 명시한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/acceptation"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "acceptance(받아들임)와 헷갈리기 쉬운데, 이쪽은 낱말이 통용되는 뜻·용법을 가리키는 옛 어휘론 용어다.",
+        "to": "이 예문에서는 낱말의 통용되는 뜻을 가리킨다. 격식·옛 용법으로 acceptance처럼 받아들임을 뜻하기도 한다."
+      }
+    ]
+  },
+  {
+    "word": "dunce",
+    "verdict": "hold",
+    "why": "dunce cap에서 유래했다는 설명은 인명에서 온 어원과 순서가 뒤바뀐 의심이 있다. 공식 어원 근거를 확보하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tripe",
+    "verdict": "hold",
+    "why": "위라는 해부학적 정의는 정확하지만 곱창류라는 넓은 음식 범주 병기가 혼동될 수 있다. 한국어 식재료 명칭의 대응 근거를 더 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "vis",
+    "verdict": "hold",
+    "why": "독립 vis와 vis-à-vis 구성 요소의 품사 처리 경계 문제이다. 구성 요소라는 기존 명시를 보존하고 행·어의 삭제 없이 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "oat",
+    "verdict": "hold",
+    "why": "단수는 명사 앞에서만 가능하다는 노트와 a single oat 예문이 충돌한다. 곡물 개체의 가산성 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "brougham",
+    "verdict": "fix",
+    "why": "브로엄을 1인용으로 제한한 상세 뜻은 두 명 또는 네 명이 타는 마차라는 사전 정의와 맞지 않는다. 승차 인원 제한을 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/brougham"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "마부석이 노출된 1인용 폐쇄형 4륜 마차",
+        "to": "마부석이 앞쪽 외부에 있는 폐쇄형 4륜 마차"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "마부석이 노출된 1인용 폐쇄형 4륜 마차",
+        "to": "마부석이 앞쪽 외부에 있는 폐쇄형 4륜 마차"
+      }
+    ]
+  },
+  {
+    "word": "flotilla",
+    "verdict": "hold",
+    "why": "작은 군함으로 제한된 뜻은 민간 보트 대표 예문과 맞지 않는다. 함대·선단·비유적 떼 어의를 보존하는 최소 수정 근거가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "underclothe",
+    "verdict": "hold",
+    "why": "동사 underclothe와 명사 underclothes의 형태 혼입이 의심된다. 표제어를 바꾸거나 어의를 새로 만들 수 없어 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "desperado",
+    "verdict": "hold",
+    "why": "절박한 사람이라는 상세 뜻을 노트가 부정한다. 역사적 어의와 서부 무법자 뜻의 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  }
+]

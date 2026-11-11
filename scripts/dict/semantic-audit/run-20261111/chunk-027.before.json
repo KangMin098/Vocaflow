@@ -1,0 +1,385 @@
+[
+  {
+    "word": "plasma",
+    "meaning_ko": "혈장 (의학); 플라스마 (물리)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The hospital stores donated plasma in a freezer for emergencies.",
+        "meaning": "(의학) 혈장 — 혈액에서 적·백혈구·혈소판을 제외한 누런 액체 부분",
+        "v_level": 7,
+        "example_ko": "그 병원은 기증받은 혈장을 응급 상황에 대비해 냉동고에 보관한다."
+      },
+      {
+        "pos": "noun",
+        "example": "Lightning and stars are made of plasma, the fourth state of matter.",
+        "meaning": "(물리) 플라스마 — 기체가 매우 높은 온도에서 이온화된 제4의 물질 상태 (별·번개·형광등)",
+        "v_level": 8,
+        "example_ko": "번개와 별은 물질의 네 번째 상태인 플라스마로 이루어져 있다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 2988,
+    "example_en": "Doctors separated the plasma from the donated blood samples.",
+    "synonyms": [
+      "plasm",
+      "blood plasma"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.805384+00",
+    "updated_at": "2026-10-24 14:52:31.101221+00",
+    "ngsl_sfi": "49.68",
+    "list_tags": [
+      "ngsl_1.2",
+      "ngsl_gr_1.0"
+    ],
+    "ipa": "/plˈæzmə/",
+    "collocations": [
+      "blood plasma",
+      "plasma screen",
+      "plasma cell"
+    ],
+    "register": null,
+    "korean_learner_note": "의학의 혈장과 물리학의 플라스마가 같은 단어라 문맥으로 갈립니다. 보통 불가산으로 씁니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 49.68,
+        "rank": 2988
+      },
+      "freq_external_a": {
+        "lemma_band": "5k",
+        "total_freq": 989,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "5k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "plasma",
+          "freq": 979
+        },
+        {
+          "form": "plasmas",
+          "freq": 10
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(의학) 혈장 — 혈액에서 적·백혈구·혈소판을 제외한 누런 액체 부분",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(물리) 플라스마 — 기체가 매우 높은 온도에서 이온화된 제4의 물질 상태 (별·번개·형광등)",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": 4,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "academic_english": 7
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 2,
+      "science_tech": 3
+    },
+    "skill_level": 4,
+    "claude_reasoning": "B2 ngsl 학술 다의어.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 01:05:52.901734+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "plas(빚다·형성하다=Greek plássō) → 빚어 만들어진 물질 → 플라스마·혈장",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "plasmas"
+    ],
+    "homophones": null,
+    "rhyme_key": "-æzmə",
+    "derived_forms": null,
+    "related_terms": [
+      "extracellular fluid",
+      "ecf",
+      "state of matter",
+      "state",
+      "interplanetary gas",
+      "chalcedony",
+      "calcedony"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "의사들은 기증받은 혈액 표본에서 혈장을 분리했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "steam",
+    "meaning_ko": "증기, 김; 찌다, 김을 내다",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Steam rose from the kettle and clouded the kitchen window.",
+        "meaning": "증기, 김 — 물이 끓어 생기는 기체",
+        "v_level": 7,
+        "example_ko": "주전자에서 김이 올라와 부엌 창문을 뿌옇게 만들었다."
+      },
+      {
+        "pos": "verb",
+        "example": "The best way to cook artichokes is to steam them.",
+        "meaning": "찌다, 김을 내다; 증기로 나아가다",
+        "v_level": 8,
+        "example_ko": "아티초크를 요리하는 가장 좋은 방법은 찌는 것이다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B1",
+    "frequency_rank": 3058,
+    "example_en": "You should steam the vegetables to keep all of their nutrients.",
+    "synonyms": [
+      "steam clean",
+      "steamer"
+    ],
+    "antonyms": [
+      "freeze"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.973072+00",
+    "updated_at": "2026-10-24 15:15:40.120234+00",
+    "ngsl_sfi": "52.91",
+    "list_tags": [
+      "ngsl_1.2",
+      "ngsl_gr_1.0",
+      "bsl_1.20",
+      "kcurr2022_2"
+    ],
+    "ipa": "/stˈim/",
+    "collocations": [
+      "steam vegetables",
+      "steam open",
+      "steam ahead"
+    ],
+    "register": null,
+    "korean_learner_note": "불가산이라 steams 로 쓰지 않는다. let off steam 은 쌓인 감정을 푼다는 관용구.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 52.91,
+        "rank": 3058
+      },
+      "freq_external_a": {
+        "lemma_band": "2k",
+        "total_freq": 3795,
+        "inflection_count": 5
+      }
+    },
+    "frequency_band": "top2k",
+    "lemma_band": "2k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "steam",
+          "freq": 3010
+        },
+        {
+          "form": "steamed",
+          "freq": 233
+        },
+        {
+          "form": "steaming",
+          "freq": 402
+        },
+        {
+          "form": "steams",
+          "freq": 34
+        },
+        {
+          "form": "steamy",
+          "freq": 116
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "증기, 김 — 물이 끓어 생기는 기체",
+        "sense_idx": 0
+      },
+      {
+        "pos": "verb",
+        "v_level": 8,
+        "examples": [
+          "The best way to cook artichokes is to steam them."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "찌다, 김을 내다; 증기로 나아가다",
+        "sense_idx": 1,
+        "examples_ko": [
+          "아티초크를 요리하는 가장 좋은 방법은 찌는 것이다."
+        ]
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun",
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": 6,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": 4,
+      "literature": 4,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 8,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 3,
+      "conversational": 3,
+      "academic_english": 4,
+      "business_english": 4,
+      "general_proficiency": 4
+    },
+    "domain_levels": {
+      "general": 4,
+      "academic": 4,
+      "business": 4,
+      "literature": 4,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 verb 산업/격식체 — V8",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:05:19.241933+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B1",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "steamed",
+      "steams"
+    ],
+    "homophones": null,
+    "rhyme_key": "-im",
+    "derived_forms": [
+      "steamer"
+    ],
+    "related_terms": [
+      "vapor",
+      "vapour",
+      "live steam",
+      "cook",
+      "clean",
+      "make clean",
+      "anger",
+      "see red",
+      "travel",
+      "go"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "cefr_level": "cefrj-wordlist-1.6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "채소의 영양소를 모두 지키려면 쪄야 한다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

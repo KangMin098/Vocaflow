@@ -1,0 +1,408 @@
+[
+  {
+    "word": "euphemistically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explainable",
+    "verdict": "hold",
+    "why": "노트가 unexplainable을 비표준처럼 배제하므로 실제 표준 사전 등재 여부를 확인한다."
+  },
+  {
+    "word": "fascinatingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fatalistically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firepower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "floppy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foretop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freebooting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "funders",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gassing",
+    "verdict": "hold",
+    "why": "대표·상세 품사는 명사만 있고 예문은 gas의 동사 진행형이므로 수록 품사 범위를 확인한다."
+  },
+  {
+    "word": "grandniece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gratulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grillroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guidepost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gunstock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hatful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homogenous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honeybee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impeccability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incinerator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inebriety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inexpiable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infeasible",
+    "verdict": "hold",
+    "why": "노트가 수학에서도 원리상 불가능을 제외하고 현실 사정만의 문제라고 한정하여 수학의 해 부재 용법과 맞는지 확인한다."
+  },
+  {
+    "word": "investigative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invincibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inviolability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "killjoy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kinfolk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kobolds",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lineup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "livable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malleability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "messmates",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mishandle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monolithic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mousey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "munificently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muscularity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mustachio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutinously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-committally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonconforming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "normalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oceanic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "organizers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "otherness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overabundance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overfill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overindulgence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overlong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overstatement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panicked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penetratingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "planner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plunderers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "postmeridian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pre-established",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prewar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proselyting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pulseless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quivery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raggedly",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 누덕누덕하게만 있는데 예문은 불규칙한 호흡을 나타내고 노트도 고르지 않게로 설명하므로 핵심 예문 뜻 수록을 확인한다."
+  },
+  {
+    "word": "re-reading",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reclose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recommit",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 다시 저지르다·재회부하다만 있으나 예문과 노트는 다시 헌신하다를 명시하므로 핵심 뜻 누락을 확인한다."
+  },
+  {
+    "word": "reconquest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relievo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relocation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resonantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "responders",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resurgent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retelling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rethink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retouched",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reversible",
+    "verdict": "hold",
+    "why": "예문이 의류의 양면 사용을 뜻하지만 대표·상세 뜻에 양면의 용법이 명시되지 않아 실제 전체 의미를 확인한다."
+  },
+  {
+    "word": "revictual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rewrote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhymester",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "runlets",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saleable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scathingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scholiast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shapelessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shuddery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sinneth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sneaky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snubby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solemnised",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiceries",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squiggly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stirrest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stuccoed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suggestibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunstruck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supernaturally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superscribe",
+    "verdict": "no_obvious_issue"
+  }
+]

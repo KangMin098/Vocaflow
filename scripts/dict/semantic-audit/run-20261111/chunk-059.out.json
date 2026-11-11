@@ -1,0 +1,474 @@
+[
+  {
+    "word": "locker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metropolitan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homelessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ratify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diabetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exacerbate",
+    "verdict": "fix",
+    "why": "NHS는 시원한 흐르는 물로 화상을 식히도록 권고하고 NHS Scotland는 cold water로 통증이 멎을 때까지 식히라고 명시한다. ice·iced water와 구별 없이 cold water가 통증을 악화시킬 뿐이라는 현재 예문은 일반 단정으로 잘못됐다. 뜻은 보존하고 비의료 예문으로 교체한다.",
+    "sources": [
+      "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "https://www.nhsinform.scot/tests-and-treatments/first-aid/burns-first-aid/",
+      "https://www.nhsinform.scot/illnesses-and-conditions/injuries/skin-injuries/burns-and-scalds"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Pouring cold water on the burn will only exacerbate the pain.",
+        "to": "The delay will only exacerbate the problem."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "Pouring cold water on the burn will only exacerbate the pain.",
+        "to": "The delay will only exacerbate the problem."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "화상 부위에 찬물을 부으면 통증을 악화시킬 뿐이다.",
+        "to": "지연은 문제를 악화시킬 뿐이다."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "화상에 찬물을 부으면 통증만 더 심해질 뿐이다.",
+        "to": "지연은 문제를 악화시킬 뿐이다."
+      }
+    ]
+  },
+  {
+    "word": "waiver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firefighter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glamorous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissertation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hawk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reef",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "semester",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conquest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glacier",
+    "verdict": "fix",
+    "why": "NSIDC는 glacier를 육지에서 형성된 얼음 덩어리로 정의한다. 스키를 탈 수 있다는 문장은 만년설 지대라는 별개 뜻을 만들지 않는다. 두 번째 뜻의 잘못된 눈 지대 정의와 그 예문 번역만 기존 빙하 뜻으로 맞춘다.",
+    "sources": [
+      "https://nsidc.org/learn/cryosphere-glossary/glacier",
+      "https://nsidc.org/learn/parts-cryosphere/glaciers"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          1,
+          "meaning"
+        ],
+        "from": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "to": "빙하"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          1,
+          "example_ko"
+        ],
+        "from": "그 만년설 지대에서는 겨울에도 여름에도 스키를 탈 수 있다.",
+        "to": "그 빙하에서는 겨울에도 여름에도 스키를 탈 수 있다."
+      },
+      {
+        "column": "senses",
+        "path": [
+          1,
+          "sense_ko"
+        ],
+        "from": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "to": "빙하"
+      }
+    ]
+  },
+  {
+    "word": "hepatitis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fixture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trendy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coastline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mortal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aquarium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indicative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "navigation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ecology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cockpit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gloss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rumble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "battlefield",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inflection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lightweight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mainframe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrospective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capsule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preface",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "necklace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embargo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anecdote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lava",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ineffective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excavate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orphan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ref",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ammunition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eclipse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rehearse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obstruction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleanse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "augment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genetics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prophet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synthesize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breadth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fluent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sideline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persuasive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sidewalk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anthropology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "delta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "porter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lobbyist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pamphlet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parachute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patronage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marsh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bibliography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underscore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deterioration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renovate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calculus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evaporate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freelance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hassle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spokeswoman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incremental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dorm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pharmacist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vocational",
+    "verdict": "no_obvious_issue"
+  }
+]

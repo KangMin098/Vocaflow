@@ -1,0 +1,919 @@
+[
+  {
+    "word": "rend",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rend the air",
+        "rend one's clothes"
+      ]
+    }
+  },
+  {
+    "word": "vividly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "graphically",
+        "strikingly"
+      ]
+    }
+  },
+  {
+    "word": "peacefully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "tranquilly",
+        "serenely"
+      ]
+    }
+  },
+  {
+    "word": "fragrant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "aromatic",
+        "sweet-smelling"
+      ]
+    }
+  },
+  {
+    "word": "nobly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "honorably",
+        "magnanimously"
+      ]
+    }
+  },
+  {
+    "word": "whichever",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sharpened",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "honed",
+        "whetted"
+      ]
+    }
+  },
+  {
+    "word": "affliction",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "suffering",
+        "distress"
+      ]
+    }
+  },
+  {
+    "word": "schoolboy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "strung",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "동일한 대표 뜻과 품사를 엄격하게 공유하는 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "whereupon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "whereupon he left",
+        "whereupon she replied"
+      ]
+    }
+  },
+  {
+    "word": "indifferently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "apathetically",
+        "unconcernedly"
+      ]
+    }
+  },
+  {
+    "word": "objected",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "protested",
+        "demurred"
+      ]
+    }
+  },
+  {
+    "word": "steed",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "balls",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "frivolous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "trivial",
+        "unimportant"
+      ]
+    }
+  },
+  {
+    "word": "doth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "relatives",
+    "verdict": "hold",
+    "fills": {
+      "synonyms": [
+        "kinsfolk",
+        "kin"
+      ]
+    },
+    "why": "노트가 친척을 보통 부모·형제 밖으로 제한한다. 일반적인 relative는 혈연이나 혼인으로 연결된 사람을 뜻하므로 배제 설명의 범위를 확인해야 한다."
+  },
+  {
+    "word": "piteous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈpɪtiəs/"
+    }
+  },
+  {
+    "word": "smote",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "struck",
+        "hit"
+      ]
+    }
+  },
+  {
+    "word": "expressly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "explicitly",
+        "specifically"
+      ]
+    }
+  },
+  {
+    "word": "mournfully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "sorrowfully",
+        "sorrowingly"
+      ]
+    }
+  },
+  {
+    "word": "vouchsafe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "grant",
+        "bestow"
+      ]
+    }
+  },
+  {
+    "word": "canopy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "african",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "furnace",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "미국 주택의 공기식 난방기를 보일러로 풀이한 대표·상세 뜻과 물을 데우는 boiler와 구별하는 노트가 충돌한다. 설비 뜻의 한국어 대응 확인이 필요하다."
+  },
+  {
+    "word": "assuredly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "certainly",
+        "definitely"
+      ]
+    }
+  },
+  {
+    "word": "innocently",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "naively",
+        "artlessly"
+      ]
+    }
+  },
+  {
+    "word": "ho",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "land ho",
+        "ho ho ho"
+      ]
+    }
+  },
+  {
+    "word": "righteous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "virtuous",
+        "upright"
+      ]
+    }
+  },
+  {
+    "word": "suspiciously",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shawl",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "twentieth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "neighboring",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "adjacent",
+        "adjoining"
+      ]
+    }
+  },
+  {
+    "word": "stealthily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "furtively",
+        "sneakily"
+      ]
+    }
+  },
+  {
+    "word": "withal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "and withal",
+        "but withal"
+      ]
+    }
+  },
+  {
+    "word": "seconds",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "spun",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "rotated",
+        "revolved"
+      ]
+    }
+  },
+  {
+    "word": "wistfully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "longingly",
+        "yearningly"
+      ]
+    }
+  },
+  {
+    "word": "healing",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "recovery",
+        "recuperation"
+      ]
+    }
+  },
+  {
+    "word": "swine",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "pigs",
+        "hogs"
+      ]
+    }
+  },
+  {
+    "word": "elegance",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "grace",
+        "refinement"
+      ]
+    }
+  },
+  {
+    "word": "verily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "truly",
+        "indeed"
+      ]
+    }
+  },
+  {
+    "word": "stiffened",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "tensed",
+        "rigidified"
+      ]
+    }
+  },
+  {
+    "word": "witty",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "clever",
+        "quick-witted"
+      ]
+    }
+  },
+  {
+    "word": "selfishness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "egotism",
+        "self-centeredness"
+      ]
+    }
+  },
+  {
+    "word": "inconvenient",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "troublesome",
+        "awkward"
+      ]
+    }
+  },
+  {
+    "word": "footman",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "grammar",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 grammars라는 복수를 금지하지만 상세 뜻에 가산인 문법책이 제시된다. 언어별 문법 체계의 복수도 가능하므로 가산성 설명을 확인해야 한다."
+  },
+  {
+    "word": "outrageous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "outrageous behavior",
+        "outrageous prices"
+      ]
+    }
+  },
+  {
+    "word": "absurdly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "ridiculously",
+        "preposterously"
+      ]
+    }
+  },
+  {
+    "word": "unobserved",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌʌnəbˈzɜːvd/"
+    }
+  },
+  {
+    "word": "disobey",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "defy",
+        "flout"
+      ]
+    }
+  },
+  {
+    "word": "stow",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "pack",
+        "store"
+      ]
+    }
+  },
+  {
+    "word": "granite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chaste",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "pure",
+        "virtuous"
+      ]
+    }
+  },
+  {
+    "word": "countrymen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "compatriots",
+        "fellow citizens"
+      ]
+    }
+  },
+  {
+    "word": "loveliness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "loveliness of the landscape",
+        "sheer loveliness"
+      ]
+    }
+  },
+  {
+    "word": "friendliness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "amiability",
+        "affability"
+      ]
+    }
+  },
+  {
+    "word": "dejected",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "downcast",
+        "dispirited"
+      ]
+    }
+  },
+  {
+    "word": "foreseen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "anticipated",
+        "predicted"
+      ]
+    }
+  },
+  {
+    "word": "defiant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "defiant attitude",
+        "defiant gesture"
+      ]
+    }
+  },
+  {
+    "word": "mice",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "courtier",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "redouble",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "intensify",
+        "increase"
+      ]
+    }
+  },
+  {
+    "word": "sallow",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sallow complexion",
+        "sallow skin"
+      ]
+    }
+  },
+  {
+    "word": "grassy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "grass-covered",
+        "grass-grown"
+      ]
+    }
+  },
+  {
+    "word": "stoutly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "firmly",
+        "resolutely"
+      ]
+    }
+  },
+  {
+    "word": "anon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "soon",
+        "shortly"
+      ]
+    }
+  },
+  {
+    "word": "susceptible",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "vulnerable",
+        "prone"
+      ]
+    }
+  },
+  {
+    "word": "contemptible",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "despicable",
+        "disdainable"
+      ]
+    }
+  },
+  {
+    "word": "undertaken",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "handsomely",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "generously",
+        "liberally"
+      ]
+    }
+  },
+  {
+    "word": "familiarly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "intimately",
+        "informally"
+      ]
+    }
+  },
+  {
+    "word": "roses",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gateway",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "entrance",
+        "portal"
+      ]
+    }
+  },
+  {
+    "word": "forgetfulness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "absent-mindedness",
+        "obliviousness"
+      ]
+    }
+  },
+  {
+    "word": "rambling",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rambling speech",
+        "rambling house"
+      ]
+    }
+  },
+  {
+    "word": "undergone",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "experienced",
+        "endured"
+      ]
+    }
+  },
+  {
+    "word": "farthing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "maim",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "mutilate",
+        "cripple"
+      ]
+    }
+  },
+  {
+    "word": "leant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "leaned",
+        "inclined"
+      ]
+    }
+  },
+  {
+    "word": "deepened",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "intensified",
+        "heightened"
+      ]
+    }
+  },
+  {
+    "word": "fortitude",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "resilience",
+        "endurance"
+      ]
+    }
+  },
+  {
+    "word": "foretold",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "prophesied",
+        "predicted"
+      ]
+    }
+  },
+  {
+    "word": "matron",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sundry",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "various",
+        "assorted"
+      ]
+    }
+  },
+  {
+    "word": "misunderstood",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "misinterpreted",
+        "misapprehended"
+      ]
+    }
+  },
+  {
+    "word": "wretchedness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "utter wretchedness",
+        "human wretchedness"
+      ]
+    }
+  },
+  {
+    "word": "joyously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈdʒɔɪəsli/"
+    }
+  },
+  {
+    "word": "unaccustomed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unused",
+        "unhabituated"
+      ]
+    }
+  },
+  {
+    "word": "creditor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chasm",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "gulf",
+        "abyss"
+      ]
+    }
+  },
+  {
+    "word": "sill",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "forsooth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다."
+    }
+  },
+  {
+    "word": "piteously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "pitifully",
+        "pathetically"
+      ]
+    }
+  },
+  {
+    "word": "fixedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "steadily",
+        "unwaveringly"
+      ]
+    }
+  },
+  {
+    "word": "intimately",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "know intimately",
+        "intimately acquainted"
+      ]
+    }
+  },
+  {
+    "word": "aghast",
+    "verdict": "hold",
+    "fills": {
+      "synonyms": [
+        "appalled",
+        "horrified"
+      ]
+    },
+    "why": "노트가 gh가 묵음이라고 하지만 제시 발음에는 g가 포함된다. h만 묵음인 것인지 설명과 발음 기호의 일관성을 확인해야 한다."
+  },
+  {
+    "word": "contentedly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 겹치는 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  }
+]

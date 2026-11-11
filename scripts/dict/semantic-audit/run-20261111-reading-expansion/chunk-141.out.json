@@ -1,0 +1,406 @@
+[
+  {
+    "word": "perverseness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pityingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "postmark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predominance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "starlit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlatch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreliable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raucous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "botch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insoluble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "craggy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sylvan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coppice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phlegmatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "setter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stentorian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "porcupine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stringy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gusty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "choleric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clamoring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ignominiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indelicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jokingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "measureless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pointless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ribbed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truthfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untying",
+    "verdict": "hold",
+    "why": "대표 뜻과 상세 뜻이 풀어지는이라는 피동·자동 의미지만 예문은 그녀가 신발끈을 푸는 타동사 진행형이어서 한역 방향을 확인해야 한다."
+  },
+  {
+    "word": "unwashed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unworthiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quiescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfulfilled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inclement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrelieved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indisputably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poignancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sisterhood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlovely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downhearted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complaisant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appropriately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "audaciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beatitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bigoted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brusquely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caressingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coarsely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dictatorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greediness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humouredly",
+    "verdict": "hold",
+    "why": "대표 뜻과 상세 뜻의 'BrE humoredly'는 영국식 humouredly·미국식 humoredly라는 노트 설명과 반대로 표시되어 철자 지역 정보를 확인해야 한다."
+  },
+  {
+    "word": "invisibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mimicry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recurrent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regrettable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "volubly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wordy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ai",
+    "verdict": "hold",
+    "why": "영문 예문이 인공지능 약어를 소문자 ai로 적었으나 노트의 표준 표기는 AI여서 학습 예문의 대문자 표기 확인이 필요하다."
+  },
+  {
+    "word": "repository",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poacher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tiara",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snowball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overdone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorceress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "realisation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rehabilitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "franchise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heterogeneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obviate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storyteller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scullion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tribal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retaliate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstruse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinafore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arbitrarily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enshrine",
+    "verdict": "hold",
+    "why": "예문과 노트는 권리를 규정에 명문화하고 보장한다는 뜻인데 대표 뜻과 상세 뜻은 신성히 모시다뿐이므로 법적 보호 의미 전달을 확인해야 한다."
+  },
+  {
+    "word": "goggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intersection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "township",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antiquarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decamp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "approximation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confederacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diplomatist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potentiality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gripe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palisade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tinder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firebrand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parsonage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steamship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dandle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extermination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhumanity",
+    "verdict": "no_obvious_issue"
+  }
+]

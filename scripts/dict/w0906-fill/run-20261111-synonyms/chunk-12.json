@@ -1,0 +1,1791 @@
+[
+  {
+    "word": "grow up",
+    "pos": "phrasal_verb",
+    "meaning_ko": "자라다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "What do you want to be when you grow up?",
+        "meaning": "자라다, 어른이 되다",
+        "example_ko": "너는 커서 무엇이 되고 싶니?"
+      }
+    ],
+    "example_en": "What do you want to be when you grow up?",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 1,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "how",
+    "pos": "adverb",
+    "meaning_ko": "어떻게, 얼마나",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "How do you solve this puzzle? –Sorry, I can't remember how.",
+        "meaning": "방법이나 수단을 묻는",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "in what way or manner",
+        "sense_ko": "방법이나 수단을 묻는",
+        "example_ko": "이 퍼즐 어떻게 푸는 거야? — 미안, 방법이 기억나지 않아."
+      },
+      {
+        "pos": "adverb",
+        "example": "The gauge indicated how hot the oven was.",
+        "meaning": "정도나 양을 묻는",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "to what degree or extent",
+        "sense_ko": "정도나 양을 묻는",
+        "example_ko": "계기는 오븐이 얼마나 뜨거운지를 알려 주었다."
+      }
+    ],
+    "example_en": "How do you spell your name?",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 1,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "liked",
+    "pos": "verb",
+    "meaning_ko": "좋아했다 (like의 과거형)",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "She liked the movie very much.",
+        "meaning": "like의 과거·과거분사형",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "past tense of like",
+        "sense_ko": "like의 과거·과거분사형",
+        "example_ko": "그녀는 그 영화를 아주 좋아했다."
+      }
+    ],
+    "example_en": "She liked the movie very much.",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 1,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "pencil",
+    "pos": "noun",
+    "meaning_ko": "연필",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "I sharpened my pencil before the writing test.",
+        "meaning": "연필",
+        "v_level": 1,
+        "example_ko": "나는 쓰기 시험 전에 연필을 깎았다."
+      },
+      {
+        "pos": "verb",
+        "example": "Let's pencil the meeting in for next Tuesday.",
+        "meaning": "연필로 쓰다; (일정을) 잠정적으로 잡다",
+        "v_level": 1,
+        "example_ko": "회의는 일단 다음 주 화요일로 잡아 두자."
+      }
+    ],
+    "example_en": "Please write your name with a pencil.",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 1,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "when",
+    "pos": "adverb",
+    "meaning_ko": "언제",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "When will they arrive?",
+        "meaning": "언제 (의문)",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "at what time",
+        "sense_ko": "언제 (의문)",
+        "example_ko": "그들은 언제 도착해?"
+      },
+      {
+        "pos": "conjunction",
+        "example": "Love is when you can't get enough of someone.",
+        "meaning": "~할 때",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "at or during the time that",
+        "sense_ko": "~할 때",
+        "example_ko": "사랑이란 어떤 사람이 아무리 곁에 있어도 모자라게 느껴지는 때다."
+      }
+    ],
+    "example_en": "When are you planning to arrive at the airport?",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 1,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "where",
+    "pos": "adverb",
+    "meaning_ko": "어디에",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "Where does your cousin live these days?",
+        "meaning": "어디에, 어디서",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "in or to what place",
+        "sense_ko": "어디에, 어디서",
+        "example_ko": "네 사촌은 요즘 어디에 사니?"
+      },
+      {
+        "pos": "conjunction",
+        "example": "Stay where you are.",
+        "meaning": "~하는 곳에",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "in or to the place at which",
+        "sense_ko": "~하는 곳에",
+        "example_ko": "있는 자리에 그대로 있어."
+      }
+    ],
+    "example_en": "Where did you leave your keys this morning?",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 1,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "would",
+    "pos": "verb",
+    "meaning_ko": "~할 것이다 (과거 추측·정중 요청)",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "On my first day at University, I met the woman who would become my wife.",
+        "meaning": "~할 것이다 (will의 과거형)",
+        "v_level": 1,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "past form of will, used in reported speech and conditionals",
+        "sense_ko": "~할 것이다 (will의 과거형)",
+        "example_ko": "대학 첫날에 나는 훗날 아내가 될 여자를 만났다."
+      },
+      {
+        "pos": "verb",
+        "example": "I would ask you all to sit down.",
+        "meaning": "~해 주시겠어요? (정중한 요청)",
+        "v_level": 2,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "used to make polite requests or offers",
+        "sense_ko": "~해 주시겠어요? (정중한 요청)",
+        "example_ko": "여러분 모두 자리에 앉아 주시겠습니까?"
+      }
+    ],
+    "example_en": "I would like a cup of coffee, please.",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 1,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "july",
+    "pos": "noun",
+    "meaning_ko": "7월",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "We are planning a family trip to the coast in July.",
+        "meaning": "7월",
+        "example_ko": "우리는 7월에 해안으로 가족 여행을 갈 계획이다."
+      }
+    ],
+    "example_en": "We are planning a family trip to the coast in July.",
+    "cefr": "A1",
+    "rank": 16159,
+    "v_level": 2,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "asleep",
+    "pos": "adjective",
+    "meaning_ko": "잠든",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The baby is finally asleep.",
+        "meaning": "잠든, 자고 있는",
+        "example_ko": "아기가 드디어 잠들었다."
+      }
+    ],
+    "example_en": "The baby is finally asleep.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 2,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "disliked",
+    "pos": "verb",
+    "meaning_ko": "dislike의 과거형/과거분사 (싫어했다); (형용사) 미움받는",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "She disliked the smell of the fish market.",
+        "meaning": "dislike의 과거형/과거분사",
+        "v_level": 2,
+        "example_ko": "그녀는 생선 시장 냄새를 싫어했다."
+      },
+      {
+        "pos": "adjective",
+        "example": "He was the most disliked teacher in the whole school.",
+        "meaning": "싫어하는, 미움받는",
+        "v_level": 3,
+        "example_ko": "그는 학교 전체에서 가장 미움받는 선생님이었다."
+      }
+    ],
+    "example_en": "She disliked the cold weather.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 2,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sir",
+    "pos": "noun",
+    "meaning_ko": "선생님, 경 (호칭)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Excuse me, sir, do you know the way to the art museum?",
+        "meaning": "선생님 (남자에 대한 정중한 호칭)",
+        "v_level": 2,
+        "example_ko": "실례합니다, 선생님. 미술관 가는 길을 아시나요?"
+      },
+      {
+        "pos": "noun",
+        "example": "Just be careful. He gets whingy now if you don't address him as Sir John.",
+        "meaning": "경, 기사 작위",
+        "v_level": 6,
+        "example_ko": "조심해. 요즘은 존 경이라고 부르지 않으면 그가 징징댄다니까."
+      }
+    ],
+    "example_en": "Yes, sir, the meeting starts at nine.",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 2,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "yards",
+    "pos": "noun",
+    "meaning_ko": "야드 (길이 단위, 약 0.91m); 마당들",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The finish line was only fifty yards away.",
+        "meaning": "야드 (약 0.91m)",
+        "v_level": 3,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "units of length equal to 3 feet",
+        "sense_ko": "야드 (약 0.91m)",
+        "example_ko": "결승선은 50야드밖에 떨어져 있지 않았다."
+      },
+      {
+        "pos": "noun",
+        "example": "Children played in the back yards all through the summer.",
+        "meaning": "마당, 뜰",
+        "v_level": 2,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": "enclosed areas next to a building",
+        "sense_ko": "마당, 뜰",
+        "example_ko": "아이들은 여름 내내 뒷마당에서 놀았다."
+      }
+    ],
+    "example_en": "The store is just a few yards down the road.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 2,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "goods",
+    "pos": "noun",
+    "meaning_ko": "상품, 물품, 재화",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The shop sells electrical goods at very low prices.",
+        "meaning": "상품, 물품, 재화",
+        "v_level": 3,
+        "example_ko": "그 가게는 전기 제품을 아주 싼값에 판다."
+      },
+      {
+        "pos": "noun",
+        "example": "A goods train rumbled slowly through the station without stopping.",
+        "meaning": "(영국) 화물 (여객이 아닌 운송 화물; goods train 화물 열차)",
+        "v_level": 5,
+        "example_ko": "화물 열차가 역에 서지 않고 천천히 덜컹거리며 지나갔다."
+      },
+      {
+        "pos": "noun",
+        "example": "The new striker really delivered the goods on Saturday.",
+        "meaning": "(the goods) 진짜 실력·자질; 결정적 증거 (deliver/have the goods)",
+        "v_level": 6,
+        "example_ko": "새 공격수는 토요일에 정말로 제 실력을 보여 주었다."
+      }
+    ],
+    "example_en": "The store sells a variety of goods.",
+    "cefr": "B1",
+    "rank": 27386,
+    "v_level": 3,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hotlink",
+    "pos": "noun",
+    "meaning_ko": "핫링크",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Click the hotlink to open the article in your browser.",
+        "meaning": "핫링크, 직접 연결 링크",
+        "example_ko": "핫링크를 누르면 브라우저에서 기사가 열린다."
+      }
+    ],
+    "example_en": "Click the hotlink to open the article in your browser.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 3,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "medically",
+    "pos": "adverb",
+    "meaning_ko": "의학적으로",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "The patient is medically stable now.",
+        "meaning": "의학적으로",
+        "v_level": 3,
+        "example_ko": "그 환자는 이제 의학적으로 안정된 상태다."
+      }
+    ],
+    "example_en": "The patient is medically stable now.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 3,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "preventable",
+    "pos": "adjective",
+    "meaning_ko": "예방할 수 있는",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Most road accidents are preventable.",
+        "meaning": "예방할 수 있는",
+        "v_level": 3,
+        "example_ko": "도로 사고는 대부분 예방할 수 있다."
+      }
+    ],
+    "example_en": "Most road accidents are preventable.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 3,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "textual",
+    "pos": "adjective",
+    "meaning_ko": "본문의, 텍스트의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Textual analysis reveals the book's hidden meaning.",
+        "meaning": "본문의, 텍스트의",
+        "v_level": 3,
+        "example_ko": "본문 분석은 그 책에 숨은 의미를 드러낸다."
+      }
+    ],
+    "example_en": "Textual analysis reveals the book's hidden meaning.",
+    "cefr": "A1",
+    "rank": null,
+    "v_level": 3,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "apostrophe",
+    "pos": "noun",
+    "meaning_ko": "(문장 부호) 아포스트로피 (')",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Students often put the apostrophe in the wrong place in plurals.",
+        "meaning": "(문장 부호) 아포스트로피 (')",
+        "v_level": 6,
+        "example_ko": "학생들은 복수형에 아포스트로피를 엉뚱한 자리에 넣는 일이 잦다."
+      },
+      {
+        "pos": "noun",
+        "example": "The poem opens with an apostrophe to the west wind.",
+        "meaning": "(수사법) 돈호법 — 그 자리에 없는 사람·사물에게 말을 거는 표현 기법",
+        "v_level": 10,
+        "example_ko": "그 시는 서풍에게 말을 거는 돈호법으로 시작한다."
+      }
+    ],
+    "example_en": "Don't forget the apostrophe in contractions like \"it's\" and \"don't\".",
+    "cefr": "B2",
+    "rank": 16479,
+    "v_level": 4,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "convenience store",
+    "pos": "noun",
+    "meaning_ko": "편의점",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "I bought milk and bread at the convenience store near the station.",
+        "meaning": "편의점",
+        "example_ko": "나는 역 근처 편의점에서 우유와 빵을 샀다."
+      }
+    ],
+    "example_en": "I bought milk and bread at the convenience store near the station.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 4,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "ice cube",
+    "pos": "noun",
+    "meaning_ko": "얼음 조각",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The new freezer in our kitchen makes round ice cubes!",
+        "meaning": "얼음 조각, 각얼음",
+        "example_ko": "우리 집 부엌의 새 냉동고는 동그란 얼음을 만들어 준다!"
+      }
+    ],
+    "example_en": "The new freezer in our kitchen makes round ice cubes!",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 4,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "tortoise",
+    "pos": "noun",
+    "meaning_ko": "거북이",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The tortoise slowly made its way across the garden path.",
+        "meaning": "거북이, 육지 거북",
+        "example_ko": "거북이가 정원 길을 느릿느릿 가로질러 갔다."
+      }
+    ],
+    "example_en": "The tortoise slowly made its way across the garden path.",
+    "cefr": "B2",
+    "rank": 12276,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "paintbrush",
+    "pos": "noun",
+    "meaning_ko": "붓",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She dipped her paintbrush into the bright yellow paint.",
+        "meaning": "붓, 페인트솔",
+        "example_ko": "그녀는 붓을 샛노란 물감에 담갔다."
+      }
+    ],
+    "example_en": "She dipped her paintbrush into the bright yellow paint.",
+    "cefr": "B2",
+    "rank": 16030,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hyperlink",
+    "pos": "noun",
+    "meaning_ko": "하이퍼링크",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Click the hyperlink to go to the next page.",
+        "meaning": "하이퍼링크",
+        "v_level": 5,
+        "example_ko": "다음 쪽으로 가려면 하이퍼링크를 클릭하세요."
+      },
+      {
+        "pos": "verb",
+        "example": "The editor hyperlinked every source mentioned in the article.",
+        "meaning": "하이퍼링크로 연결하다",
+        "v_level": 5,
+        "example_ko": "편집자는 기사에 언급된 모든 출처를 하이퍼링크로 연결했다."
+      }
+    ],
+    "example_en": "Click the hyperlink below to read the full article on our website.",
+    "cefr": "B1",
+    "rank": 16814,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "jogger",
+    "pos": "noun",
+    "meaning_ko": "조깅하는 사람",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A jogger passed us on the riverside path every morning.",
+        "meaning": "조깅하는 사람",
+        "v_level": 4,
+        "example_ko": "매일 아침 강변 길에서 조깅하는 사람이 우리를 앞질러 갔다."
+      },
+      {
+        "pos": "noun",
+        "example": "He wore grey joggers and a hoodie to the gym.",
+        "meaning": "조거 팬츠 — 발목이 좁아지는 운동복 바지 (주로 joggers)",
+        "v_level": 6,
+        "example_ko": "그는 회색 조거 팬츠에 후드티를 입고 체육관에 갔다."
+      },
+      {
+        "pos": "noun",
+        "example": "He laced up his joggers and set off around the park.",
+        "meaning": "조깅화, 러닝화",
+        "v_level": 6,
+        "example_ko": "그는 조깅화 끈을 매고 공원을 한 바퀴 돌러 나섰다."
+      }
+    ],
+    "example_en": "An early-morning jogger waved as she passed our front gate.",
+    "cefr": "B1",
+    "rank": 17205,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "unfasten",
+    "pos": "verb",
+    "meaning_ko": "풀다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "Please unfasten your seatbelt only after the plane has stopped.",
+        "meaning": "풀다, 끄르다",
+        "example_ko": "비행기가 완전히 멈춘 뒤에 안전벨트를 풀어 주십시오."
+      }
+    ],
+    "example_en": "Please unfasten your seatbelt only after the plane has stopped.",
+    "cefr": "B1",
+    "rank": 17877,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "chopstick",
+    "pos": "noun",
+    "meaning_ko": "젓가락",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He picked up a single grain of rice with one chopstick to show off.",
+        "meaning": "젓가락",
+        "example_ko": "그는 재주를 뽐내려고 젓가락 한 짝으로 밥알 하나를 집어 올렸다."
+      }
+    ],
+    "example_en": "He picked up a single grain of rice with one chopstick to show off.",
+    "cefr": "B2",
+    "rank": 18032,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "answerphone",
+    "pos": "noun",
+    "meaning_ko": "자동 응답기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Please leave a message on the answerphone after the beep.",
+        "meaning": "자동 응답기",
+        "example_ko": "삐 소리가 난 뒤 자동 응답기에 메시지를 남겨 주세요."
+      }
+    ],
+    "example_en": "Please leave a message on the answerphone after the beep.",
+    "cefr": "B1",
+    "rank": 19577,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "adventure game",
+    "pos": "noun",
+    "meaning_ko": "어드벤처 게임",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He spent the whole weekend playing an adventure game on his computer.",
+        "meaning": "어드벤처 게임, 모험 게임",
+        "example_ko": "그는 주말 내내 컴퓨터로 어드벤처 게임을 했다."
+      }
+    ],
+    "example_en": "He spent the whole weekend playing an adventure game on his computer.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "be dressed up",
+    "pos": "phrasal_verb",
+    "meaning_ko": "차려입고 있다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "The children had been dressed up as animals for the school play.",
+        "meaning": "차려입고 있다, 정장하고 있다",
+        "example_ko": "아이들은 학예회를 위해 동물 차림으로 차려입고 있었다."
+      }
+    ],
+    "example_en": "The children had been dressed up as animals for the school play.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "be sold out",
+    "pos": "phrasal_verb",
+    "meaning_ko": "매진되다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "The concert has been sold out for weeks, so we could not get tickets.",
+        "meaning": "매진되다, 다 팔리다",
+        "example_ko": "그 공연은 몇 주 전부터 매진이라 우리는 표를 구하지 못했다."
+      }
+    ],
+    "example_en": "The concert has been sold out for weeks, so we could not get tickets.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "bungee jump",
+    "pos": "noun",
+    "meaning_ko": "번지점프",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She did her first bungee jump from a bridge over the river.",
+        "meaning": "번지점프",
+        "example_ko": "그녀는 강 위 다리에서 첫 번지점프를 했다."
+      }
+    ],
+    "example_en": "She did her first bungee jump from a bridge over the river.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "bungee jumping",
+    "pos": "noun",
+    "meaning_ko": "번지점핑",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Bungee jumping is not allowed here without a trained guide.",
+        "meaning": "번지점핑",
+        "example_ko": "이곳에서는 훈련된 안내인 없이 번지점핑을 할 수 없다."
+      }
+    ],
+    "example_en": "Bungee jumping is not allowed here without a trained guide.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "check-in",
+    "pos": "noun",
+    "meaning_ko": "체크인",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The hotel check-in takes only a few minutes.",
+        "meaning": "체크인, 탑승 수속",
+        "example_ko": "호텔 체크인은 몇 분이면 끝난다."
+      }
+    ],
+    "example_en": "The hotel check-in takes only a few minutes.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "check-up",
+    "pos": "noun",
+    "meaning_ko": "건강 검진",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The doctor said my yearly check-up was completely normal.",
+        "meaning": "건강 검진, 점검",
+        "example_ko": "의사는 내 연례 건강 검진 결과가 아무 이상 없다고 했다."
+      }
+    ],
+    "example_en": "The doctor said my yearly check-up was completely normal.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "e-ticket",
+    "pos": "noun",
+    "meaning_ko": "전자 티켓",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "I showed my e-ticket on my phone at the gate.",
+        "meaning": "전자 티켓, 이티켓",
+        "example_ko": "나는 게이트에서 휴대폰으로 전자 티켓을 보여 줬다."
+      }
+    ],
+    "example_en": "I showed my e-ticket on my phone at the gate.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "error message",
+    "pos": "noun",
+    "meaning_ko": "오류 메시지",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "An error message appeared and then the screen went blank.",
+        "meaning": "오류 메시지",
+        "example_ko": "오류 메시지가 뜨더니 화면이 까맣게 꺼졌다."
+      }
+    ],
+    "example_en": "An error message appeared and then the screen went blank.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "every other",
+    "pos": "idiom",
+    "meaning_ko": "하나 걸러",
+    "meanings_ko": [
+      {
+        "pos": "idiom",
+        "example": "The bus runs every other hour on a Sunday.",
+        "meaning": "하나 걸러, 격일·격주의",
+        "example_ko": "그 버스는 일요일에 두 시간에 한 번씩 다닌다."
+      }
+    ],
+    "example_en": "The bus runs every other hour on a Sunday.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "extreme sport",
+    "pos": "noun",
+    "meaning_ko": "익스트림 스포츠",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Base-jumping is called an extreme sport, but I think it should be called an insane sport.",
+        "meaning": "익스트림 스포츠, 극한 스포츠",
+        "example_ko": "베이스점프는 익스트림 스포츠라고 불리지만, 나는 미친 스포츠라고 불러야 한다고 생각한다."
+      }
+    ],
+    "example_en": "Base-jumping is called an extreme sport, but I think it should be called an insane sport.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "fitness centre",
+    "pos": "noun",
+    "meaning_ko": "피트니스 센터",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The fitness centre opens at six in the morning.",
+        "meaning": "피트니스 센터, 헬스장",
+        "example_ko": "그 피트니스 센터는 아침 여섯 시에 문을 연다."
+      }
+    ],
+    "example_en": "The fitness centre opens at six in the morning.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "friend request",
+    "pos": "noun",
+    "meaning_ko": "친구 요청",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She sent me a friend request after we met at the concert.",
+        "meaning": "친구 요청(SNS)",
+        "example_ko": "그녀는 우리가 콘서트에서 만난 뒤에 나에게 친구 요청을 보냈다."
+      }
+    ],
+    "example_en": "She sent me a friend request after we met at the concert.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "full-time",
+    "pos": "adjective",
+    "meaning_ko": "전임의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "She left her part-time job for a full-time post at the library.",
+        "meaning": "전임의, 정규직의",
+        "example_ko": "그녀는 시간제 일을 그만두고 도서관 전임 자리로 옮겼다."
+      }
+    ],
+    "example_en": "She left her part-time job for a full-time post at the library.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "gaily",
+    "pos": "adverb",
+    "meaning_ko": "명랑하게, 화려하게",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "The children laughed gaily at the puppet show.",
+        "meaning": "명랑하게, 화려하게",
+        "v_level": 5,
+        "example_ko": "아이들은 인형극을 보며 명랑하게 웃었다."
+      }
+    ],
+    "example_en": "The children laughed gaily at the puppet show.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "games console",
+    "pos": "noun",
+    "meaning_ko": "게임기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He saved for a year to buy a games console.",
+        "meaning": "게임기, 게임 콘솔",
+        "example_ko": "그는 게임기를 사려고 일 년 동안 돈을 모았다."
+      }
+    ],
+    "example_en": "He saved for a year to buy a games console.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "global warming",
+    "pos": "noun",
+    "meaning_ko": "지구 온난화",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Global warming is melting the ice at both poles.",
+        "meaning": "지구 온난화",
+        "example_ko": "지구 온난화로 양극의 얼음이 녹고 있다."
+      }
+    ],
+    "example_en": "Global warming is melting the ice at both poles.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "go round",
+    "pos": "phrasal_verb",
+    "meaning_ko": "돌다",
+    "meanings_ko": [
+      {
+        "pos": "phrasal_verb",
+        "example": "You can't go round stealing from unlocked cars!",
+        "meaning": "돌다, 둘러보다",
+        "example_ko": "잠기지 않은 차를 돌아다니며 털고 다니면 안 되지!"
+      }
+    ],
+    "example_en": "You can't go round stealing from unlocked cars!",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "half hour",
+    "pos": "noun",
+    "meaning_ko": "30분",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The bus to town leaves every half hour.",
+        "meaning": "30분, 반 시간",
+        "example_ko": "시내로 가는 버스는 30분마다 출발한다."
+      }
+    ],
+    "example_en": "The bus to town leaves every half hour.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "horse riding",
+    "pos": "noun",
+    "meaning_ko": "승마",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She takes a horse riding lesson at the farm on Sundays.",
+        "meaning": "승마, 말타기",
+        "example_ko": "그녀는 일요일마다 농장에서 승마 강습을 받는다."
+      }
+    ],
+    "example_en": "She takes a horse riding lesson at the farm on Sundays.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "i know",
+    "pos": "idiom",
+    "meaning_ko": "알고 있어요",
+    "meanings_ko": [
+      {
+        "pos": "idiom",
+        "example": "I know, the queue is long, but the food here is worth the wait.",
+        "meaning": "알고 있어요, 그러게요",
+        "example_ko": "알아, 줄이 길지. 그래도 여기 음식은 기다릴 만해."
+      }
+    ],
+    "example_en": "I know, the queue is long, but the food here is worth the wait.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "middle finger",
+    "pos": "noun",
+    "meaning_ko": "중지",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He caught his middle finger in the car door and had to see a nurse.",
+        "meaning": "중지, 가운뎃손가락",
+        "example_ko": "그는 차 문에 중지가 끼어서 간호사에게 가야 했다."
+      }
+    ],
+    "example_en": "He caught his middle finger in the car door and had to see a nurse.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "middle name",
+    "pos": "noun",
+    "meaning_ko": "중간 이름",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "I go by David but it's my middle name; my full name is William David Mason.",
+        "meaning": "중간 이름",
+        "example_ko": "저는 데이비드로 통하지만 그건 중간 이름이고, 본명은 윌리엄 데이비드 메이슨입니다."
+      }
+    ],
+    "example_en": "I go by David but it's my middle name; my full name is William David Mason.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "mineral water",
+    "pos": "noun",
+    "meaning_ko": "생수",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He ordered a bottle of mineral water with ice and lemon.",
+        "meaning": "생수, 미네랄 워터",
+        "example_ko": "그는 얼음과 레몬을 넣은 생수 한 병을 주문했다."
+      }
+    ],
+    "example_en": "He ordered a bottle of mineral water with ice and lemon.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "mountain biking",
+    "pos": "noun",
+    "meaning_ko": "산악자전거 타기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Mountain biking down that rocky hill takes strong arms and very good brakes.",
+        "meaning": "산악자전거 타기",
+        "example_ko": "저 바위투성이 언덕을 산악자전거로 내려가려면 튼튼한 팔과 아주 좋은 브레이크가 필요하다."
+      }
+    ],
+    "example_en": "Mountain biking down that rocky hill takes strong arms and very good brakes.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "national park",
+    "pos": "noun",
+    "meaning_ko": "국립공원",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "We camped for three nights in the national park beside the lake.",
+        "meaning": "국립공원",
+        "example_ko": "우리는 호수 옆 국립공원에서 사흘 밤을 야영했다."
+      }
+    ],
+    "example_en": "We camped for three nights in the national park beside the lake.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "physical education",
+    "pos": "noun",
+    "meaning_ko": "체육",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "We have physical education twice a week in the school hall.",
+        "meaning": "체육",
+        "example_ko": "우리는 학교 강당에서 일주일에 두 번 체육 수업을 한다."
+      }
+    ],
+    "example_en": "We have physical education twice a week in the school hall.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "plant pot",
+    "pos": "noun",
+    "meaning_ko": "화분",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She moved the plant pot onto the sunny windowsill.",
+        "meaning": "화분",
+        "example_ko": "그녀는 화분을 볕이 잘 드는 창턱으로 옮겼다."
+      }
+    ],
+    "example_en": "She moved the plant pot onto the sunny windowsill.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "playing card",
+    "pos": "noun",
+    "meaning_ko": "트럼프 카드",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A single playing card lay face down on the table.",
+        "meaning": "트럼프 카드, 놀이 카드",
+        "example_ko": "트럼프 카드 한 장이 탁자 위에 엎어진 채 놓여 있었다."
+      }
+    ],
+    "example_en": "A single playing card lay face down on the table.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "road trip",
+    "pos": "noun",
+    "meaning_ko": "자동차 여행",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "On their road trip they found a gem of a classic diner.",
+        "meaning": "자동차 여행, 로드 트립",
+        "example_ko": "그들은 자동차 여행 중에 보석 같은 고전풍 식당을 하나 발견했다."
+      }
+    ],
+    "example_en": "On their road trip they found a gem of a classic diner.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "round trip",
+    "pos": "noun",
+    "meaning_ko": "왕복 여행",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Margaret purchased a single round trip ticket to and from Chicago, as it was cheaper than buying two one-way tickets.",
+        "meaning": "왕복 여행",
+        "example_ko": "마거릿은 편도 표를 두 장 사는 것보다 싸서 시카고를 오가는 왕복 표를 한 장 샀다."
+      }
+    ],
+    "example_en": "Margaret purchased a single round trip ticket to and from Chicago, as it was cheaper than buying two one-way tickets.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sandcastle",
+    "pos": "noun",
+    "meaning_ko": "모래성",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The children built a huge sandcastle on the beach.",
+        "meaning": "모래성",
+        "example_ko": "아이들은 해변에 커다란 모래성을 쌓았다."
+      }
+    ],
+    "example_en": "The children built a huge sandcastle on the beach.",
+    "cefr": "C1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "search engine",
+    "pos": "noun",
+    "meaning_ko": "검색 엔진",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Type the name into a search engine and see what comes up.",
+        "meaning": "검색 엔진",
+        "example_ko": "그 이름을 검색 엔진에 입력해서 무엇이 나오는지 보아라."
+      }
+    ],
+    "example_en": "Type the name into a search engine and see what comes up.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "soft drink",
+    "pos": "noun",
+    "meaning_ko": "청량음료",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "If you'd like a soft drink, we have cola and lemonade.",
+        "meaning": "청량음료, 탄산음료",
+        "example_ko": "청량음료를 드시고 싶으면 콜라와 레모네이드가 있습니다."
+      }
+    ],
+    "example_en": "If you'd like a soft drink, we have cola and lemonade.",
+    "cefr": "A2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "solar system",
+    "pos": "noun",
+    "meaning_ko": "태양계",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The solar system has eight planets moving around the sun.",
+        "meaning": "태양계",
+        "example_ko": "태양계에는 태양 둘레를 도는 행성이 여덟 개 있다."
+      }
+    ],
+    "example_en": "The solar system has eight planets moving around the sun.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "stats",
+    "pos": "noun",
+    "meaning_ko": "통계",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The coach studied the stats before the big game.",
+        "meaning": "통계(statistics 약어)",
+        "example_ko": "감독은 큰 경기를 앞두고 통계를 살펴보았다."
+      }
+    ],
+    "example_en": "The coach studied the stats before the big game.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "text-message",
+    "pos": "verb",
+    "meaning_ko": "문자를 보내다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "Please text-message me when you get home so I know you are safe.",
+        "meaning": "문자를 보내다, 문자 메시지를 보내다",
+        "example_ko": "집에 도착하면 네가 무사한 걸 알 수 있게 문자를 보내 줘."
+      }
+    ],
+    "example_en": "Please text-message me when you get home so I know you are safe.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "time off",
+    "pos": "noun",
+    "meaning_ko": "휴식 시간",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "I've got some time off next week, so maybe we could meet up then?",
+        "meaning": "휴식 시간, 휴가",
+        "example_ko": "다음 주에 휴식 시간이 좀 있으니 그때 만날 수 있을까?"
+      }
+    ],
+    "example_en": "I've got some time off next week, so maybe we could meet up then?",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "tree house",
+    "pos": "noun",
+    "meaning_ko": "나무 집",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They built a tree house out of old boards in the tall oak.",
+        "meaning": "나무 집, 트리 하우스",
+        "example_ko": "그들은 낡은 널빤지로 키 큰 참나무 위에 나무 집을 지었다."
+      }
+    ],
+    "example_en": "They built a tree house out of old boards in the tall oak.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "work experience",
+    "pos": "noun",
+    "meaning_ko": "근무 경력",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The applicant had impressive grades, but no relevant work experience.",
+        "meaning": "근무 경력, 직장 경험",
+        "example_ko": "그 지원자는 성적은 훌륭했지만 관련 근무 경력이 없었다."
+      }
+    ],
+    "example_en": "The applicant had impressive grades, but no relevant work experience.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "work from home",
+    "pos": "idiom",
+    "meaning_ko": "재택근무하다",
+    "meanings_ko": [
+      {
+        "pos": "idiom",
+        "example": "Since last year I work from home three days a week.",
+        "meaning": "재택근무하다, 집에서 일하다",
+        "example_ko": "작년부터 나는 일주일에 사흘 재택근무를 한다."
+      }
+    ],
+    "example_en": "Since last year I work from home three days a week.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 5,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "pandemic",
+    "pos": "noun",
+    "meaning_ko": "팬데믹, 세계적 유행병",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The pandemic spread to every continent within a few months.",
+        "meaning": "팬데믹, 세계적 유행병",
+        "v_level": 6,
+        "example_ko": "그 세계적 유행병은 몇 달 만에 모든 대륙으로 퍼졌다."
+      },
+      {
+        "pos": "adjective",
+        "example": "Health officials warned that the new flu could become pandemic.",
+        "meaning": "전 세계적으로 유행하는",
+        "v_level": 6,
+        "example_ko": "보건 당국은 새 독감이 전 세계적으로 유행할 수 있다고 경고했다."
+      }
+    ],
+    "example_en": "The pandemic changed the way millions of people work.",
+    "cefr": "B2",
+    "rank": 12429,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "stepmother",
+    "pos": "noun",
+    "meaning_ko": "계모",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her stepmother welcomed her warmly into the new family from the very first day.",
+        "meaning": "계모, 의붓 어머니",
+        "example_ko": "계모는 첫날부터 그녀를 새 가족으로 따뜻하게 맞아 주었다."
+      }
+    ],
+    "example_en": "Her stepmother welcomed her warmly into the new family from the very first day.",
+    "cefr": "B2",
+    "rank": 13471,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "handball",
+    "pos": "noun",
+    "meaning_ko": "핸드볼 — 두 팀이 손으로 공을 주고받아 상대 골에 던져 넣는 구기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She plays handball for the university team twice a week.",
+        "meaning": "핸드볼 — 두 팀이 손으로 공을 주고받아 상대 골에 던져 넣는 구기",
+        "v_level": 5,
+        "example_ko": "그녀는 일주일에 두 번 대학 팀에서 핸드볼을 한다."
+      },
+      {
+        "pos": "noun",
+        "example": "The referee awarded a penalty for handball inside the box.",
+        "meaning": "(축구) 핸드볼 반칙 — 골키퍼 외 선수가 손·팔로 공을 건드리는 반칙",
+        "v_level": 6,
+        "example_ko": "심판은 페널티 구역 안에서 나온 핸드볼 반칙에 페널티킥을 선언했다."
+      }
+    ],
+    "example_en": "Our school team won the regional handball championship.",
+    "cefr": "B1",
+    "rank": 15028,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "judo",
+    "pos": "noun",
+    "meaning_ko": "유도",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She has practised judo since she was seven years old.",
+        "meaning": "유도(스포츠)",
+        "example_ko": "그녀는 일곱 살 때부터 유도를 해 왔다."
+      }
+    ],
+    "example_en": "She has practised judo since she was seven years old.",
+    "cefr": "B2",
+    "rank": 15028,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "scoreboard",
+    "pos": "noun",
+    "meaning_ko": "점수판",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The electronic scoreboard flashed the final result to the crowd.",
+        "meaning": "점수판, 스코어보드",
+        "example_ko": "전광 점수판이 관중에게 최종 결과를 번쩍 띄웠다."
+      }
+    ],
+    "example_en": "The electronic scoreboard flashed the final result to the crowd.",
+    "cefr": "B2",
+    "rank": 15937,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "helpline",
+    "pos": "noun",
+    "meaning_ko": "상담 전화",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "You can call the 24-hour helpline if you need confidential support.",
+        "meaning": "상담 전화, 헬프라인",
+        "example_ko": "비밀이 보장되는 도움이 필요하면 24시간 상담 전화로 연락하면 된다."
+      }
+    ],
+    "example_en": "You can call the 24-hour helpline if you need confidential support.",
+    "cefr": "B2",
+    "rank": 16634,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "inbox",
+    "pos": "noun",
+    "meaning_ko": "받은 편지함",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The kids, my ex, my parents, the job, bills — my inbox is full.",
+        "meaning": "받은 편지함",
+        "v_level": 4,
+        "example_ko": "아이들, 전 배우자, 부모님, 직장, 청구서 — 내 받은 편지함은 꽉 차 있다."
+      },
+      {
+        "pos": "noun",
+        "example": "A stack of unsigned reports sat in the inbox on his desk.",
+        "meaning": "처리할 서류를 넣어 두는 서류함",
+        "v_level": 7,
+        "example_ko": "결재가 나지 않은 보고서 뭉치가 그의 책상 서류함에 쌓여 있었다."
+      },
+      {
+        "pos": "verb",
+        "example": "I just inboxed you the presentation.",
+        "meaning": "상대의 받은 편지함으로 메시지를 보내다",
+        "v_level": 7,
+        "example_ko": "방금 발표 자료를 너한테 메시지로 보냈어."
+      }
+    ],
+    "example_en": "I have over a hundred unread messages in my inbox.",
+    "cefr": "B2",
+    "rank": 18543,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "spacesuit",
+    "pos": "noun",
+    "meaning_ko": "우주복",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The astronaut zipped up her spacesuit before stepping outside the station.",
+        "meaning": "우주복",
+        "example_ko": "우주비행사는 정거장 밖으로 나서기 전에 우주복의 지퍼를 채웠다."
+      }
+    ],
+    "example_en": "The astronaut zipped up her spacesuit before stepping outside the station.",
+    "cefr": "B2",
+    "rank": 20117,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "waterski",
+    "pos": "verb",
+    "meaning_ko": "수상스키를 타다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "She learned to waterski on the lake during her summer holiday in Italy.",
+        "meaning": "수상스키를 타다",
+        "example_ko": "그녀는 이탈리아에서 여름휴가를 보내는 동안 호수에서 수상스키를 배웠다."
+      }
+    ],
+    "example_en": "She learned to waterski on the lake during her summer holiday in Italy.",
+    "cefr": "B2",
+    "rank": 21362,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "art history",
+    "pos": "noun",
+    "meaning_ko": "미술사",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She studies art history and knows the story behind every famous picture.",
+        "meaning": "미술사",
+        "example_ko": "그녀는 미술사를 공부해서 유명한 그림마다 그 뒷이야기를 알고 있다."
+      }
+    ],
+    "example_en": "She studies art history and knows the story behind every famous picture.",
+    "cefr": "B1",
+    "rank": null,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "boarding school",
+    "pos": "noun",
+    "meaning_ko": "기숙학교",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She went to a boarding school by the sea when she was twelve.",
+        "meaning": "기숙학교",
+        "example_ko": "그녀는 열두 살에 바닷가에 있는 기숙학교에 들어갔다."
+      }
+    ],
+    "example_en": "She went to a boarding school by the sea when she was twelve.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "bullet point",
+    "pos": "noun",
+    "meaning_ko": "글머리 기호",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Write each idea as a short bullet point on the page.",
+        "meaning": "글머리 기호, 항목 기호",
+        "example_ko": "생각마다 짧은 글머리 기호 항목으로 종이에 적어라."
+      }
+    ],
+    "example_en": "Write each idea as a short bullet point on the page.",
+    "cefr": "B2",
+    "rank": null,
+    "v_level": 6,
+    "need": [
+      "synonyms"
+    ]
+  }
+]

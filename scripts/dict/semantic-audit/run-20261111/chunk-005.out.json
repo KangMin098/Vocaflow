@@ -1,0 +1,402 @@
+[
+  {
+    "word": "aware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complete",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conversation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "depend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "general",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "involve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "member",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "normal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obvious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "particular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photograph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "touch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "current",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "century",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evidence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leader",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "street",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "former",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wife",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prepare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discuss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voiced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "president",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "court",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "police",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "policing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "store",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knowledge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laugh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "source",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "employee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "managed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "article",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fasting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foreign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surprise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "factor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pretty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "related",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "financial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "financials",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "miss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "art",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "campaign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "private",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "page",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "summer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drinking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opinion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "park",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "represent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "key",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manager",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "international",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wonder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "structure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "section",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exactly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "worker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "press",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "necessary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "region",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "growth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "respect",
+    "verdict": "no_obvious_issue"
+  }
+]

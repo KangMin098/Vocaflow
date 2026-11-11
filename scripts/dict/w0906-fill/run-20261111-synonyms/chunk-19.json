@@ -1,0 +1,1810 @@
+[
+  {
+    "word": "gnat",
+    "pos": "noun",
+    "meaning_ko": "각다귀, 작은 깔따구",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A cloud of gnats hovered above the pond in the evening light.",
+        "meaning": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "example_ko": "저녁 빛 속에서 각다귀 떼가 연못 위를 맴돌았다."
+      }
+    ],
+    "example_en": "A cloud of gnats hovered above the pond in the evening light.",
+    "cefr": "C2",
+    "rank": 20565,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "steeplechase",
+    "pos": "noun",
+    "meaning_ko": "장애물 경마 — 들판이나 장애물 코스를 달리는 경마",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her horse jumped every fence and won the steeplechase by two lengths.",
+        "meaning": "장애물 경마 — 들판이나 장애물 코스를 달리는 경마",
+        "v_level": 9,
+        "example_ko": "그녀의 말은 장애물을 모두 뛰어넘어 두 마신 차로 장애물 경마에서 우승했다."
+      },
+      {
+        "pos": "noun",
+        "example": "He fell at the water jump in the 3,000-metre steeplechase final.",
+        "meaning": "(육상) 장애물 경주 — 3000m 트랙에서 허들과 물웅덩이를 넘는 종목",
+        "v_level": 8,
+        "example_ko": "그는 3,000미터 장애물 경주 결승에서 물웅덩이 구간을 넘다가 넘어졌다."
+      },
+      {
+        "pos": "verb",
+        "example": "He steeplechased at the national meet for three straight seasons.",
+        "meaning": "장애물 경주에 참가하다",
+        "v_level": 10,
+        "example_ko": "그는 세 시즌 연속으로 전국 대회 장애물 경주에 출전했다."
+      }
+    ],
+    "example_en": "He won the 3,000-metre steeplechase at the national championships.",
+    "cefr": "C2",
+    "rank": 20565,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "yardage",
+    "pos": "noun",
+    "meaning_ko": "야드 길이, 야드 단위 거리",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The quarterback gained impressive yardage on the opening drive.",
+        "meaning": "천·코스 등을 야드 단위로 잰 길이",
+        "example_ko": "그 쿼터백은 첫 공격 시리즈에서 인상적인 전진 야드를 벌었다."
+      }
+    ],
+    "example_en": "The quarterback gained impressive yardage on the opening drive.",
+    "cefr": "C2",
+    "rank": 20565,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "parallelogram",
+    "pos": "noun",
+    "meaning_ko": "평행사변형",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A rectangle is a special kind of parallelogram with four right angles.",
+        "meaning": "(수학) 평행사변형 — 마주 보는 두 쌍의 변이 서로 평행한 사각형",
+        "example_ko": "직사각형은 네 각이 모두 직각인 특수한 평행사변형이다."
+      }
+    ],
+    "example_en": "A rectangle is a special kind of parallelogram with four right angles.",
+    "cefr": "C2",
+    "rank": 20684,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sundial",
+    "pos": "noun",
+    "meaning_ko": "해시계",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "An old sundial stood in the center of the herb garden.",
+        "meaning": "막대 그림자의 위치로 시간을 나타내는 옛날 시계",
+        "example_ko": "허브 정원 한가운데에 오래된 해시계가 서 있었다."
+      }
+    ],
+    "example_en": "An old sundial stood in the center of the herb garden.",
+    "cefr": "B1",
+    "rank": 20751,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hypotension",
+    "pos": "noun",
+    "meaning_ko": "저혈압",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The patient fainted because of sudden hypotension.",
+        "meaning": "(의학) 저혈압 — 동맥 혈압이 정상 기준치보다 지속적으로 낮은 상태",
+        "example_ko": "그 환자는 갑작스러운 저혈압 때문에 기절했다."
+      }
+    ],
+    "example_en": "The patient fainted because of sudden hypotension.",
+    "cefr": "C2",
+    "rank": 20801,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "almshouse",
+    "pos": "noun",
+    "meaning_ko": "양로원",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The medieval almshouse still stands beside the church.",
+        "meaning": "양로원, 자선 빈민원",
+        "example_ko": "그 중세 양로원은 아직도 교회 옆에 서 있다."
+      }
+    ],
+    "example_en": "The medieval almshouse still stands beside the church.",
+    "cefr": "C2",
+    "rank": 20969,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "coot",
+    "pos": "noun",
+    "meaning_ko": "물닭",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A pair of coots glided across the pond.",
+        "meaning": "물닭, 큰물닭",
+        "example_ko": "물닭 한 쌍이 연못 위를 미끄러져 갔다."
+      }
+    ],
+    "example_en": "A pair of coots glided across the pond.",
+    "cefr": "C2",
+    "rank": 20969,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "guzzle",
+    "pos": "verb",
+    "meaning_ko": "벌컥벌컥 들이켜다, 게걸스레 먹다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "The boys guzzled cold lemonade straight from the jug.",
+        "meaning": "음료를 벌컥벌컥 들이켜다, 음식을 게걸스럽게 먹다",
+        "v_level": 10,
+        "example_ko": "아이들은 주전자째로 차가운 레모네이드를 벌컥벌컥 들이켰다."
+      },
+      {
+        "pos": "verb",
+        "example": "This car just guzzles petrol.",
+        "meaning": "(차량이) 연료를 많이 소비하다",
+        "v_level": 11,
+        "example_ko": "이 차는 기름을 엄청나게 잡아먹는다."
+      }
+    ],
+    "example_en": "He guzzled the entire bottle of soda in one go.",
+    "cefr": "C2",
+    "rank": 20969,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hallucinate",
+    "pos": "verb",
+    "meaning_ko": "환각을 보다; (AI가) 사실과 다른 답을 만들어내다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "Days without sleep made her hallucinate voices in the empty hallway.",
+        "meaning": "실재하지 않는 것을 보거나 듣는 환각을 경험하다",
+        "v_level": 10,
+        "example_ko": "며칠씩 잠을 못 자자 그녀는 텅 빈 복도에서 목소리가 들리는 환각을 겪었다."
+      },
+      {
+        "pos": "verb",
+        "example": "The chatbot hallucinated a court case that had never existed.",
+        "meaning": "(AI 분야) 인공지능이 근거 없는 거짓 정보를 사실인 양 생성해내다",
+        "v_level": 11,
+        "example_ko": "그 챗봇은 존재한 적도 없는 판례를 사실인 양 지어냈다."
+      }
+    ],
+    "example_en": "The high fever made him hallucinate strange shapes on the wall.",
+    "cefr": "C2",
+    "rank": 20969,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "breaststroke",
+    "pos": "noun",
+    "meaning_ko": "평영",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She won the gold medal in the 200-meter breaststroke.",
+        "meaning": "평영",
+        "example_ko": "그녀는 200미터 평영에서 금메달을 땄다."
+      }
+    ],
+    "example_en": "She won the gold medal in the 200-meter breaststroke.",
+    "cefr": "C2",
+    "rank": 21018,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "marlin",
+    "pos": "noun",
+    "meaning_ko": "청새치",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The old fisherman fought the giant marlin for three days.",
+        "meaning": "청새치 — 길고 뾰족한 윗턱이 특징인 대형 바닷물고기, 스포츠 낚시에서 인기 (헤밍웨이 '노인과 바다' 의 그 물고기)",
+        "example_ko": "늙은 어부는 사흘 동안 거대한 청새치와 싸웠다."
+      }
+    ],
+    "example_en": "The old fisherman fought the giant marlin for three days.",
+    "cefr": "C2",
+    "rank": 21018,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "wetsuit",
+    "pos": "noun",
+    "meaning_ko": "잠수복",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He zipped up his wetsuit before paddling out into the cold waves.",
+        "meaning": "잠수복, 웻슈트",
+        "example_ko": "그는 잠수복 지퍼를 올리고 차가운 파도 속으로 노를 저어 나갔다."
+      }
+    ],
+    "example_en": "He zipped up his wetsuit before paddling out into the cold waves.",
+    "cefr": "C1",
+    "rank": 21126,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "covalent",
+    "pos": "adjective",
+    "meaning_ko": "공유 결합의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Water molecules are held together by covalent bonds between hydrogen and oxygen atoms.",
+        "meaning": "공유 결합의(화학)",
+        "example_ko": "물 분자는 수소 원자와 산소 원자 사이의 공유 결합으로 묶여 있다."
+      }
+    ],
+    "example_en": "Water molecules are held together by covalent bonds between hydrogen and oxygen atoms.",
+    "cefr": "C2",
+    "rank": 21293,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "cravat",
+    "pos": "noun",
+    "meaning_ko": "크라바트",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He wore a silk cravat with his blazer at the garden party.",
+        "meaning": "크라바트, 남성용 목수건",
+        "example_ko": "그는 가든파티에서 블레이저에 실크 크라바트를 매고 있었다."
+      }
+    ],
+    "example_en": "He wore a silk cravat with his blazer at the garden party.",
+    "cefr": "C2",
+    "rank": 21293,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "instep",
+    "pos": "noun",
+    "meaning_ko": "발등; 신발 발등 부분",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The boot pressed uncomfortably against his instep.",
+        "meaning": "발등 — 발의 윗면 아치 부분",
+        "v_level": 10,
+        "example_ko": "그 부츠는 발등을 불편하게 눌렀다."
+      },
+      {
+        "pos": "noun",
+        "example": "The shoemaker widened the instep so the strap would sit flat.",
+        "meaning": "신발의 발등을 덮는 부분",
+        "v_level": 11,
+        "example_ko": "구두장이는 끈이 평평하게 놓이도록 신발의 발등 부분을 넓혔다."
+      }
+    ],
+    "example_en": "The new shoes felt tight across the instep but loose at the heel.",
+    "cefr": "C2",
+    "rank": 21293,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "outspend",
+    "pos": "verb",
+    "meaning_ko": "~보다 더 많이 지출하다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "The incumbent candidate managed to outspend her challenger by nearly three to one.",
+        "meaning": "경쟁자·상대보다 더 많은 돈을 지출하다 (outspend rivals)",
+        "example_ko": "현직 후보는 도전자보다 거의 세 배나 많은 돈을 썼다."
+      }
+    ],
+    "example_en": "The incumbent candidate managed to outspend her challenger by nearly three to one.",
+    "cefr": "C2",
+    "rank": 21293,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "aperitif",
+    "pos": "noun",
+    "meaning_ko": "식전주",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They sipped a chilled aperitif on the terrace while waiting for dinner to be served.",
+        "meaning": "식전주, 아페리티프",
+        "example_ko": "그들은 저녁 식사가 차려지기를 기다리며 테라스에서 차가운 식전주를 홀짝였다."
+      }
+    ],
+    "example_en": "They sipped a chilled aperitif on the terrace while waiting for dinner to be served.",
+    "cefr": "C2",
+    "rank": 21362,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "woodworm",
+    "pos": "noun",
+    "meaning_ko": "좀벌레, 나무좀",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The antique cabinet was riddled with woodworm and needed urgent treatment.",
+        "meaning": "가구·목재 속을 갉아 구멍을 내는 작은 갑충의 애벌레",
+        "example_ko": "그 골동품 캐비닛은 나무좀이 잔뜩 슬어 급히 방충 처리가 필요했다."
+      }
+    ],
+    "example_en": "The antique cabinet was riddled with woodworm and needed urgent treatment.",
+    "cefr": "C2",
+    "rank": 21362,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "aileron",
+    "pos": "noun",
+    "meaning_ko": "보조 날개",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The pilot adjusted the aileron to keep the aircraft level during the strong crosswind.",
+        "meaning": "보조 날개, 에일러론",
+        "example_ko": "조종사는 강한 측풍 속에서 기체를 수평으로 유지하려고 보조 날개를 조작했다."
+      }
+    ],
+    "example_en": "The pilot adjusted the aileron to keep the aircraft level during the strong crosswind.",
+    "cefr": "C2",
+    "rank": 21419,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "quicksand",
+    "pos": "noun",
+    "meaning_ko": "유사, 모래 늪",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The hiker stepped into quicksand and had to be pulled out by his companions.",
+        "meaning": "유사(流沙), 모래 늪 (밟으면 빠져드는 모래 지대); (비유) 빠져나오기 힘든 위험한 상황",
+        "example_ko": "그 등산객은 유사에 발을 디뎠다가 일행에게 끌어올려져야 했다."
+      }
+    ],
+    "example_en": "The hiker stepped into quicksand and had to be pulled out by his companions.",
+    "cefr": "C2",
+    "rank": 21473,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "pesto",
+    "pos": "noun",
+    "meaning_ko": "페스토 (이탈리아 바질 소스)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She tossed the warm pasta with homemade pesto and a sprinkle of pine nuts.",
+        "meaning": "페스토 — 바질·잣·마늘·올리브유·파르메산 치즈를 절구에 빻아 만든 이탈리아 제노바식 녹색 소스",
+        "example_ko": "그녀는 따뜻한 파스타에 직접 만든 페스토를 버무리고 잣을 뿌렸다."
+      }
+    ],
+    "example_en": "She tossed the warm pasta with homemade pesto and a sprinkle of pine nuts.",
+    "cefr": "C2",
+    "rank": 21522,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "whitefly",
+    "pos": "noun",
+    "meaning_ko": "가루이",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The greenhouse tomatoes were infested with whitefly that weakened the plants.",
+        "meaning": "잎 뒷면에 붙어 즙을 빨아 먹는 흰 가루 같은 작은 해충",
+        "example_ko": "온실의 토마토에 가루이가 들끓어 작물이 약해졌다."
+      }
+    ],
+    "example_en": "The greenhouse tomatoes were infested with whitefly that weakened the plants.",
+    "cefr": "C2",
+    "rank": 21522,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "guillemot",
+    "pos": "noun",
+    "meaning_ko": "바다오리 (북극권 잠수성 바닷새)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A colony of guillemot nested on the steep cliffs above the rocky shore.",
+        "meaning": "바다오리 — 북대서양·북극권에 서식하는 검은빛 잠수성 바닷새",
+        "example_ko": "바위 해안 위 가파른 절벽에 바다오리 무리가 둥지를 틀고 있었다."
+      }
+    ],
+    "example_en": "A colony of guillemot nested on the steep cliffs above the rocky shore.",
+    "cefr": "C2",
+    "rank": 21578,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "summery",
+    "pos": "adjective",
+    "meaning_ko": "여름 같은",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "She wore a light, summery dress that fluttered in the warm breeze.",
+        "meaning": "여름 분위기가 나는, 가볍고 화창한",
+        "example_ko": "그녀는 따뜻한 바람에 하늘거리는 가볍고 여름다운 원피스를 입고 있었다."
+      }
+    ],
+    "example_en": "She wore a light, summery dress that fluttered in the warm breeze.",
+    "cefr": "C2",
+    "rank": 21578,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "signalman",
+    "pos": "noun",
+    "meaning_ko": "(철도) 신호수 — 철도의 신호기와 분기기를 조작하는 사람",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The signalman pulled the lever to switch the train onto the branch line.",
+        "meaning": "(철도) 신호수 — 철도의 신호기와 분기기를 조작하는 사람",
+        "v_level": 9,
+        "example_ko": "신호수가 레버를 당겨 열차를 지선으로 넘겼다."
+      },
+      {
+        "pos": "noun",
+        "example": "As a signalman in the army, he relayed radio messages between the front and headquarters.",
+        "meaning": "(군대) 통신병 — 신호·통신을 담당하는 군인",
+        "v_level": 9,
+        "example_ko": "그는 군 통신병으로서 전선과 사령부 사이에서 무전을 중계했다."
+      },
+      {
+        "pos": "noun",
+        "example": "The crane operator lifted the beam only when the signalman gave the hand signal.",
+        "meaning": "(하역) 신호수 — 크레인·리깅 작업을 수신호로 유도하는 사람",
+        "v_level": 10,
+        "example_ko": "크레인 기사는 신호수가 수신호를 보낼 때에만 보를 들어 올렸다."
+      }
+    ],
+    "example_en": "The signalman waved his flag to warn the approaching train of the closed track ahead.",
+    "cefr": "C2",
+    "rank": 21638,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "freephone",
+    "pos": "noun",
+    "meaning_ko": "수신자 부담 전화 (영국)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Customers can reach our support team on a freephone number around the clock.",
+        "meaning": "(영국) 수신자 부담 전화, 프리폰 (걸 때 무료이고 수신자가 통화료를 부담하는 전화 서비스, 미국식은 toll-free)",
+        "example_ko": "고객은 하루 24시간 수신자 부담 번호로 저희 지원팀에 연락할 수 있습니다."
+      }
+    ],
+    "example_en": "Customers can reach our support team on a freephone number around the clock.",
+    "cefr": "C2",
+    "rank": 21698,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "manageress",
+    "pos": "noun",
+    "meaning_ko": "여성 관리자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The manageress greeted every guest personally as they entered the boutique hotel.",
+        "meaning": "여성 관리자, 여자 매니저",
+        "example_ko": "여성 지배인은 부티크 호텔에 들어서는 손님 한 사람 한 사람을 직접 맞이했다."
+      }
+    ],
+    "example_en": "The manageress greeted every guest personally as they entered the boutique hotel.",
+    "cefr": "C1",
+    "rank": 21698,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "timeshare",
+    "pos": "noun",
+    "meaning_ko": "타임셰어, 휴양지 분할 소유권",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They bought a timeshare in Florida that lets them stay there two weeks each year.",
+        "meaning": "휴가용 숙소를 여러 사람이 일정 기간씩 나누어 쓰는 권리",
+        "example_ko": "그들은 해마다 2주씩 머물 수 있는 플로리다의 타임셰어를 샀다."
+      }
+    ],
+    "example_en": "They bought a timeshare in Florida that lets them stay there two weeks each year.",
+    "cefr": "C2",
+    "rank": 21698,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "buttermilk",
+    "pos": "noun",
+    "meaning_ko": "버터밀크 — 우유에서 버터를 만들고 남은 액체",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "After churning the cream into butter, she poured the buttermilk into a jug.",
+        "meaning": "버터밀크 — 우유에서 버터를 만들고 남은 액체",
+        "v_level": 8,
+        "example_ko": "크림을 저어 버터를 만든 뒤 그녀는 남은 버터밀크를 주전자에 부었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The recipe needs cultured buttermilk for that slightly sour tang.",
+        "meaning": "발효 버터밀크 — 우유를 발효시켜 만든 시큼한 유제품",
+        "v_level": 9,
+        "example_ko": "그 조리법은 살짝 시큼한 맛을 내기 위해 발효 버터밀크를 쓴다."
+      },
+      {
+        "pos": "noun",
+        "example": "The walls were painted a soft buttermilk that warmed the whole room.",
+        "meaning": "버터밀크색 — 버터밀크 같은 연한 노란색",
+        "v_level": 10,
+        "example_ko": "벽은 방 전체를 따뜻해 보이게 하는 은은한 버터밀크색으로 칠해져 있었다."
+      }
+    ],
+    "example_en": "The recipe calls for a cup of buttermilk to make the pancakes light and fluffy.",
+    "cefr": "C2",
+    "rank": 21780,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "geochemistry",
+    "pos": "noun",
+    "meaning_ko": "지구화학",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Her research in geochemistry focuses on trace elements in volcanic rocks.",
+        "meaning": "지구화학",
+        "example_ko": "그녀의 지구화학 연구는 화산암 속 미량 원소에 초점을 맞추고 있다."
+      }
+    ],
+    "example_en": "Her research in geochemistry focuses on trace elements in volcanic rocks.",
+    "cefr": "C1",
+    "rank": 21780,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "octagon",
+    "pos": "noun",
+    "meaning_ko": "팔각형",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A stop sign in the United States is shaped like a red octagon.",
+        "meaning": "(수학) 팔각형 — 변과 각이 8개인 다각형 (정지 표지판 모양)",
+        "example_ko": "미국의 정지 표지판은 빨간 팔각형 모양이다."
+      }
+    ],
+    "example_en": "A stop sign in the United States is shaped like a red octagon.",
+    "cefr": "C2",
+    "rank": 21780,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "sloop",
+    "pos": "noun",
+    "meaning_ko": "슬루프 — 돛대가 하나이고 앞돛이 하나인 소형 범선",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They bought a small sloop with one mast and sailed it around the island.",
+        "meaning": "슬루프 — 돛대가 하나이고 앞돛이 하나인 소형 범선",
+        "v_level": 10,
+        "example_ko": "그들은 돛대가 하나뿐인 작은 슬루프를 사서 섬을 한 바퀴 돌았다."
+      },
+      {
+        "pos": "noun",
+        "example": "The navy sent a sloop of war carrying twenty guns on a single deck.",
+        "meaning": "(역사) 슬루프 — 프리깃보다 작고 대포를 한 갑판에만 실은 범선형 군함",
+        "v_level": 11,
+        "example_ko": "해군은 갑판 하나에 대포 스무 문을 실은 슬루프형 군함을 보냈다."
+      }
+    ],
+    "example_en": "They sailed across the bay in a small wooden sloop with a single white sail.",
+    "cefr": "C2",
+    "rank": 21845,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "petrel",
+    "pos": "noun",
+    "meaning_ko": "바다제비, 페트럴",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A lone petrel skimmed the waves far from any shore.",
+        "meaning": "바다제비 — 폭풍이 다가와도 먼바다 위를 날아다니는 작은 바닷새 (storm petrel)",
+        "example_ko": "바다제비 한 마리가 뭍에서 멀리 떨어진 바다에서 파도 위를 스치듯 날았다."
+      }
+    ],
+    "example_en": "A lone petrel skimmed the waves far from any shore.",
+    "cefr": "C2",
+    "rank": 21975,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "decathlon",
+    "pos": "noun",
+    "meaning_ko": "10종 경기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He won the gold medal in the decathlon at the Olympics.",
+        "meaning": "10종 경기 (육상 10개 종목을 이틀에 걸쳐 겨루는 남자 경기)",
+        "example_ko": "그는 올림픽 10종 경기에서 금메달을 땄다."
+      }
+    ],
+    "example_en": "He won the gold medal in the decathlon at the Olympics.",
+    "cefr": "C2",
+    "rank": 22118,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "krill",
+    "pos": "noun",
+    "meaning_ko": "크릴 (작은 새우 모양 갑각류)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Blue whales feed almost entirely on krill in Antarctic waters.",
+        "meaning": "크릴 — 남극 등 차가운 바다에 무리를 이루어 사는 작은 새우 모양 갑각류, 고래·물고기의 핵심 먹이",
+        "example_ko": "흰긴수염고래는 남극 바다에서 거의 크릴만 먹고 산다."
+      }
+    ],
+    "example_en": "Blue whales feed almost entirely on krill in Antarctic waters.",
+    "cefr": "C2",
+    "rank": 22118,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "printmaking",
+    "pos": "noun",
+    "meaning_ko": "판화 제작",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She studied printmaking at art school for three years.",
+        "meaning": "판화 제작, 판화 기법 (목판화·동판화·실크스크린 등)",
+        "example_ko": "그녀는 미술 학교에서 3년 동안 판화를 공부했다."
+      }
+    ],
+    "example_en": "She studied printmaking at art school for three years.",
+    "cefr": "C2",
+    "rank": 22118,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "curlew",
+    "pos": "noun",
+    "meaning_ko": "마도요",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A curlew called mournfully across the marshland at dusk.",
+        "meaning": "마도요 (긴 부리를 가진 도요새과 새)",
+        "example_ko": "해 질 녘 마도요 한 마리가 습지 너머에서 구슬프게 울었다."
+      }
+    ],
+    "example_en": "A curlew called mournfully across the marshland at dusk.",
+    "cefr": "C2",
+    "rank": 22268,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "altimeter",
+    "pos": "noun",
+    "meaning_ko": "고도계",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The pilot glanced at the altimeter to confirm their cruising height.",
+        "meaning": "고도계",
+        "example_ko": "조종사는 순항 고도를 확인하려고 고도계를 힐끗 보았다."
+      }
+    ],
+    "example_en": "The pilot glanced at the altimeter to confirm their cruising height.",
+    "cefr": "C2",
+    "rank": 22334,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "backfield",
+    "pos": "noun",
+    "meaning_ko": "(미식축구) 백필드 — 스크리미지 라인 뒤쪽 구역",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The quarterback stayed in the backfield and waited for a receiver to break free.",
+        "meaning": "(미식축구) 백필드 — 스크리미지 라인 뒤쪽 구역",
+        "v_level": 9,
+        "example_ko": "쿼터백은 스크리미지 라인 뒤쪽 구역에 머물며 리시버가 풀려나기를 기다렸다."
+      },
+      {
+        "pos": "noun",
+        "example": "Injuries left the team with an inexperienced backfield for the playoff game.",
+        "meaning": "(미식축구) 백필드 진 — 그 구역에 자리 잡는 선수들",
+        "v_level": 9,
+        "example_ko": "부상 탓에 그 팀은 플레이오프 경기에 경험 없는 백필드 진으로 나서게 되었다."
+      }
+    ],
+    "example_en": "The quarterback dropped back into the backfield to scan for open receivers.",
+    "cefr": "C2",
+    "rank": 22334,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "biogas",
+    "pos": "noun",
+    "meaning_ko": "바이오가스",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The farm produces biogas from animal manure to power its generators.",
+        "meaning": "바이오가스, 생물 가스",
+        "example_ko": "그 농장은 가축 분뇨로 바이오가스를 만들어 발전기를 돌린다."
+      }
+    ],
+    "example_en": "The farm produces biogas from animal manure to power its generators.",
+    "cefr": "C2",
+    "rank": 22334,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "cliffhanger",
+    "pos": "noun",
+    "meaning_ko": "손에 땀을 쥐는 결말",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The season finale ended on a cliffhanger that left fans desperate for more.",
+        "meaning": "손에 땀을 쥐는 결말, 클리프행어",
+        "example_ko": "시즌 최종회는 다음 이야기가 애타게 궁금해지는 결말로 끝났다."
+      }
+    ],
+    "example_en": "The season finale ended on a cliffhanger that left fans desperate for more.",
+    "cefr": "C2",
+    "rank": 22334,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "voyager",
+    "pos": "noun",
+    "meaning_ko": "항해자, 여행자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Ancient Polynesian voyagers crossed vast stretches of ocean guided by the stars.",
+        "meaning": "먼 곳을 항해하거나 모험적인 여행을 하는 사람",
+        "example_ko": "고대 폴리네시아의 항해자들은 별을 길잡이 삼아 드넓은 바다를 건넜다."
+      }
+    ],
+    "example_en": "Ancient Polynesian voyagers crossed vast stretches of ocean guided by the stars.",
+    "cefr": "C2",
+    "rank": 22490,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "baize",
+    "pos": "noun",
+    "meaning_ko": "베이즈 천",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The snooker table was covered with smooth green baize.",
+        "meaning": "베이즈 천, 당구·카드 테이블 천",
+        "example_ko": "그 당구대는 매끄러운 녹색 베이즈 천으로 덮여 있었다."
+      }
+    ],
+    "example_en": "The snooker table was covered with smooth green baize.",
+    "cefr": "C2",
+    "rank": 22634,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "replicator",
+    "pos": "noun",
+    "meaning_ko": "복제기, 복제자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "In the show, the replicator could produce any meal on command.",
+        "meaning": "복제 장치, 복제기 (DNA 등 자기 복제하는 분자·시스템; SF에서는 물질 복제기)",
+        "example_ko": "그 드라마에서 복제기는 명령만 하면 어떤 음식이든 만들어 낼 수 있었다."
+      }
+    ],
+    "example_en": "In the show, the replicator could produce any meal on command.",
+    "cefr": "C2",
+    "rank": 22634,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "webcast",
+    "pos": "noun",
+    "meaning_ko": "웹캐스트, 인터넷 생방송",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Thousands of members watched the annual conference webcast from home.",
+        "meaning": "웹캐스트, 인터넷 생방송",
+        "v_level": 10,
+        "example_ko": "수천 명의 회원이 집에서 연례 학회 웹캐스트를 시청했다."
+      },
+      {
+        "pos": "verb",
+        "example": "The university will webcast the graduation ceremony live on Saturday.",
+        "meaning": "인터넷으로 생중계하다",
+        "v_level": 10,
+        "example_ko": "그 대학은 토요일에 졸업식을 인터넷으로 생중계할 예정이다."
+      }
+    ],
+    "example_en": "The keynote speech was made available as a free webcast.",
+    "cefr": "C2",
+    "rank": 22634,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "paraplegia",
+    "pos": "noun",
+    "meaning_ko": "하반신 마비",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The accident left him with paraplegia, but he regained independence through rehabilitation.",
+        "meaning": "(의학) 하반신 마비 — 척수 손상 등으로 허리 아래 두 다리의 운동·감각이 마비된 상태",
+        "example_ko": "그 사고로 그는 하반신 마비가 되었지만, 재활을 거쳐 다시 혼자 생활할 수 있게 되었다."
+      }
+    ],
+    "example_en": "The accident left him with paraplegia, but he regained independence through rehabilitation.",
+    "cefr": "C2",
+    "rank": 22712,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "tetrahedron",
+    "pos": "noun",
+    "meaning_ko": "사면체",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A regular tetrahedron has four equal triangular faces.",
+        "meaning": "네 개의 삼각형 면으로 이루어진 입체 도형",
+        "example_ko": "정사면체는 크기가 같은 삼각형 면 네 개로 이루어진다."
+      }
+    ],
+    "example_en": "A regular tetrahedron has four equal triangular faces.",
+    "cefr": "C2",
+    "rank": 22712,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "touchline",
+    "pos": "noun",
+    "meaning_ko": "터치라인, 측면 선",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The coach paced nervously along the touchline as the match wore on.",
+        "meaning": "축구·럭비 경기장에서 길게 그어진 양쪽 사이드라인",
+        "example_ko": "경기가 길어지자 감독은 터치라인을 따라 초조하게 서성였다."
+      }
+    ],
+    "example_en": "The coach paced nervously along the touchline as the match wore on.",
+    "cefr": "C2",
+    "rank": 22798,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hermitage",
+    "pos": "noun",
+    "meaning_ko": "은둔자가 머무는 외딴 거처, 암자",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A hermit lived for forty years in a stone hermitage above the valley.",
+        "meaning": "은둔자가 머무는 외딴 거처, 암자",
+        "v_level": 9,
+        "example_ko": "한 은둔 수도자가 계곡 위 돌로 지은 암자에서 사십 년을 살았다."
+      },
+      {
+        "pos": "noun",
+        "example": "He calls the cabin in the woods his own hermitage.",
+        "meaning": "홀로 지내는 은신처, 은둔처",
+        "v_level": 9,
+        "example_ko": "그는 숲속 오두막을 자기만의 은둔처라고 부른다."
+      },
+      {
+        "pos": "noun",
+        "example": "After a long hermitage, the writer returned to public life.",
+        "meaning": "은둔해 지내는 기간",
+        "v_level": 10,
+        "example_ko": "긴 은둔 생활을 마치고 그 작가는 다시 세상에 나왔다."
+      }
+    ],
+    "example_en": "The monk spent his final years in a remote mountain hermitage.",
+    "cefr": "C2",
+    "rank": 22871,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "infielder",
+    "pos": "noun",
+    "meaning_ko": "내야수 (야구)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "As a quick infielder, he turned several double plays during the game.",
+        "meaning": "(야구) 내야수 — 1·2·3루수, 유격수 등 내야를 지키는 야수",
+        "example_ko": "발 빠른 내야수인 그는 그 경기에서 병살을 여러 번 만들어 냈다."
+      }
+    ],
+    "example_en": "As a quick infielder, he turned several double plays during the game.",
+    "cefr": "C2",
+    "rank": 22955,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "ionosphere",
+    "pos": "noun",
+    "meaning_ko": "전리층",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Shortwave radio signals bounce off the ionosphere to reach distant continents.",
+        "meaning": "(대기) 전리층 — 지상 약 60~1000km 상공의 이온화된 대기층, 단파 라디오 전파를 반사함",
+        "example_ko": "단파 무선 신호는 전리층에 반사되어 먼 대륙까지 도달한다."
+      }
+    ],
+    "example_en": "Shortwave radio signals bounce off the ionosphere to reach distant continents.",
+    "cefr": "C2",
+    "rank": 22955,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "earwig",
+    "pos": "noun",
+    "meaning_ko": "집게벌레",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "An earwig crawled out of the damp log when he turned it over.",
+        "meaning": "집게벌레",
+        "v_level": 8,
+        "example_ko": "그가 젖은 통나무를 뒤집자 집게벌레 한 마리가 기어 나왔다."
+      },
+      {
+        "pos": "verb",
+        "example": "His rivals earwigged the king until he distrusted his own ministers.",
+        "meaning": "귓속말로 은근히 부추기다, 꾀어 넘기다",
+        "v_level": 11,
+        "example_ko": "정적들이 왕에게 계속 귀엣말을 넣어 자기 대신들까지 의심하게 만들었다."
+      }
+    ],
+    "example_en": "She lifted the flowerpot and an earwig scurried out from under the rim.",
+    "cefr": "C2",
+    "rank": 23021,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "limpet",
+    "pos": "noun",
+    "meaning_ko": "삿갓조개; 끈질기게 매달리는 사람",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A limpet gripped the rock so hard that we could not prise it off.",
+        "meaning": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+        "v_level": 10,
+        "example_ko": "삿갓조개가 바위를 어찌나 세게 붙들었는지 떼어낼 수 없었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The little boy clung to his mother like a limpet all afternoon.",
+        "meaning": "비유적으로 끈질기게 들러붙어 떨어지지 않는 사람",
+        "v_level": 11,
+        "example_ko": "그 어린 아이는 오후 내내 엄마에게 껌딱지처럼 달라붙어 있었다."
+      }
+    ],
+    "example_en": "A small limpet clung tightly to the rock as waves broke over it.",
+    "cefr": "C2",
+    "rank": 23174,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "eggnog",
+    "pos": "noun",
+    "meaning_ko": "에그노그",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Grandma always served homemade eggnog dusted with nutmeg on Christmas Eve.",
+        "meaning": "에그노그 (달걀·우유·설탕·향신료에 럼·브랜디를 섞어 만드는 진한 음료, 미국·영어권 크리스마스 전통 음료)",
+        "example_ko": "할머니는 크리스마스이브마다 육두구를 뿌린 수제 에그노그를 내주셨다."
+      }
+    ],
+    "example_en": "Grandma always served homemade eggnog dusted with nutmeg on Christmas Eve.",
+    "cefr": "C2",
+    "rank": 23273,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "homograph",
+    "pos": "noun",
+    "meaning_ko": "동형이의어",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "\"Lead\" the metal and \"lead\" the verb are a homograph pair.",
+        "meaning": "동형이의어, 철자가 같은 다른 뜻 단어",
+        "example_ko": "금속을 뜻하는 lead 와 동사 lead 는 동형이의어 한 쌍이다."
+      }
+    ],
+    "example_en": "\"Lead\" the metal and \"lead\" the verb are a homograph pair.",
+    "cefr": "C1",
+    "rank": 23273,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "hurdler",
+    "pos": "noun",
+    "meaning_ko": "허들 선수",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The Olympic hurdler cleared every barrier with effortless rhythm.",
+        "meaning": "(육상) 허들 선수 — 장애물을 뛰어넘으며 달리는 종목의 선수",
+        "example_ko": "그 올림픽 허들 선수는 흐트러짐 없는 리듬으로 모든 허들을 넘었다."
+      }
+    ],
+    "example_en": "The Olympic hurdler cleared every barrier with effortless rhythm.",
+    "cefr": "C2",
+    "rank": 23347,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "ludo",
+    "pos": "noun",
+    "meaning_ko": "루도 (영국 말 옮기기 보드 게임)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "On rainy afternoons the family gathered to play ludo at the kitchen table.",
+        "meaning": "(영국) 루도 — 주사위를 굴려 자기 말을 골인시키는 단순한 보드 게임 (인도 파치시에서 유래)",
+        "example_ko": "비 오는 오후면 가족들은 부엌 식탁에 모여 앉아 루도를 했다."
+      }
+    ],
+    "example_en": "On rainy afternoons the family gathered to play ludo at the kitchen table.",
+    "cefr": "C2",
+    "rank": 23347,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "nanosecond",
+    "pos": "noun",
+    "meaning_ko": "나노초 (ns)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The processor can execute an instruction in less than a nanosecond.",
+        "meaning": "나노초 (ns) — 10억분의 1초, 컴퓨터·전자공학 시간 단위",
+        "example_ko": "그 프로세서는 명령 하나를 1나노초도 안 되는 시간에 처리할 수 있다."
+      }
+    ],
+    "example_en": "The processor can execute an instruction in less than a nanosecond.",
+    "cefr": "C2",
+    "rank": 23347,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "courtside",
+    "pos": "adjective",
+    "meaning_ko": "코트 바로 옆의 (경기장 맨 앞줄의)",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "They had courtside seats.",
+        "meaning": "코트 바로 옆의 (경기장 맨 앞줄의)",
+        "v_level": 7,
+        "example_ko": "그들은 코트 바로 옆 좌석표를 갖고 있었다."
+      },
+      {
+        "pos": "noun",
+        "example": "A row of photographers knelt at the courtside during the final.",
+        "meaning": "코트 옆자리, 경기장 가장자리 구역",
+        "v_level": 7,
+        "example_ko": "결승전 내내 사진기자들이 코트 가장자리에 줄지어 무릎을 꿇고 있었다."
+      },
+      {
+        "pos": "adverb",
+        "example": "They sat courtside and could hear every squeak of the shoes.",
+        "meaning": "코트 바로 옆에서",
+        "v_level": 7,
+        "example_ko": "그들은 코트 바로 옆에 앉아 신발 끌리는 소리까지 다 들을 수 있었다."
+      }
+    ],
+    "example_en": "They had courtside seats for the championship final.",
+    "cefr": "C1",
+    "rank": 23494,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "quadriplegic",
+    "pos": "adjective",
+    "meaning_ko": "사지마비의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "A diving accident left her quadriplegic at nineteen.",
+        "meaning": "사지마비의",
+        "v_level": 10,
+        "example_ko": "다이빙 사고로 그녀는 열아홉에 사지가 마비되었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The gym was rebuilt so that quadriplegics could train there too.",
+        "meaning": "사지마비 환자",
+        "v_level": 10,
+        "example_ko": "체육관은 사지마비 환자도 그곳에서 운동할 수 있도록 다시 지어졌다."
+      }
+    ],
+    "example_en": "After the accident he was left quadriplegic but determined to live independently.",
+    "cefr": "C2",
+    "rank": 23661,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "racquetball",
+    "pos": "noun",
+    "meaning_ko": "라켓볼",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They booked a court at the gym for a quick game of racquetball.",
+        "meaning": "라켓볼 (벽으로 둘러싸인 코트에서 라켓으로 공을 치는 실내 스포츠)",
+        "example_ko": "그들은 라켓볼을 한 판 치려고 체육관 코트를 예약했다."
+      }
+    ],
+    "example_en": "They booked a court at the gym for a quick game of racquetball.",
+    "cefr": "C2",
+    "rank": 23661,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "ahistorical",
+    "pos": "adjective",
+    "meaning_ko": "비역사적인",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Critics called the film's depiction of the war strangely ahistorical.",
+        "meaning": "비역사적인, 역사 맥락을 무시한",
+        "example_ko": "평론가들은 그 영화가 전쟁을 묘사한 방식이 이상하리만치 비역사적이라고 지적했다."
+      }
+    ],
+    "example_en": "Critics called the film's depiction of the war strangely ahistorical.",
+    "cefr": "C2",
+    "rank": 23841,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "readmit",
+    "pos": "verb",
+    "meaning_ko": "재입학시키다, 재입원시키다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "The hospital had to readmit the patient after his fever returned.",
+        "meaning": "재입학·재입원·재가입을 허락하다 (학교·병원·단체에 다시 받아들임)",
+        "example_ko": "열이 다시 오르는 바람에 병원은 그 환자를 재입원시켜야 했다."
+      }
+    ],
+    "example_en": "The hospital had to readmit the patient after his fever returned.",
+    "cefr": "C2",
+    "rank": 23923,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "monotheism",
+    "pos": "noun",
+    "meaning_ko": "일신교, 유일신 신앙",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Judaism, Christianity, and Islam are the three major religions founded on monotheism.",
+        "meaning": "(종교) 일신교 — 유일한 하나의 신만을 믿는 신앙 (유대교·기독교·이슬람교가 대표적)",
+        "example_ko": "유대교, 기독교, 이슬람교는 유일신 신앙 위에 세워진 3대 종교다."
+      }
+    ],
+    "example_en": "Judaism, Christianity, and Islam are the three major religions founded on monotheism.",
+    "cefr": "C2",
+    "rank": 24009,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "railhead",
+    "pos": "noun",
+    "meaning_ko": "철도 종단점 — 화물·승객을 싣고 내리거나 다른 운송수단으로 옮기는 철도 지점",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Grain from the whole valley is trucked to the railhead each autumn.",
+        "meaning": "철도 종단점 — 화물·승객을 싣고 내리거나 다른 운송수단으로 옮기는 철도 지점",
+        "v_level": 10,
+        "example_ko": "골짜기 전체에서 난 곡물은 가을마다 트럭으로 철도 종단점까지 옮겨진다."
+      },
+      {
+        "pos": "noun",
+        "example": "By August the railhead had reached the far side of the desert.",
+        "meaning": "(건설 중인 철도에서) 레일이 깔린 최전방 지점",
+        "v_level": 10,
+        "example_ko": "8월이 되자 레일이 깔린 최전방 지점이 사막 건너편까지 닿았다."
+      },
+      {
+        "pos": "noun",
+        "example": "The wheel rides on a narrow strip of the railhead.",
+        "meaning": "레일의 윗면(두부)",
+        "v_level": 11,
+        "example_ko": "바퀴는 레일 윗면의 좁은 띠 위를 구른다."
+      },
+      {
+        "pos": "noun",
+        "example": "Ammunition was stacked at the railhead and moved forward by night.",
+        "meaning": "(군사) 철도 노선 끝의 점령 거점 — 병력·물자를 계속 전방으로 보내는 기점",
+        "v_level": 11,
+        "example_ko": "탄약은 철도 거점에 쌓였다가 밤에 전방으로 옮겨졌다."
+      }
+    ],
+    "example_en": "Supplies were unloaded at the railhead and trucked into the mountains.",
+    "cefr": "C2",
+    "rank": 24009,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "triceps",
+    "pos": "noun",
+    "meaning_ko": "삼두근",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He felt his triceps burn after the third set of dips.",
+        "meaning": "위팔 뒤쪽에 있는 머리가 셋으로 갈라진 큰 근육",
+        "example_ko": "딥스 세 번째 세트를 마치자 삼두근이 타는 듯이 아팠다."
+      }
+    ],
+    "example_en": "He felt his triceps burn after the third set of dips.",
+    "cefr": "C2",
+    "rank": 24009,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "centipede",
+    "pos": "noun",
+    "meaning_ko": "지네",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A long centipede scurried across the bathroom floor and disappeared under the tub.",
+        "meaning": "지네",
+        "example_ko": "긴 지네 한 마리가 욕실 바닥을 가로질러 달려가더니 욕조 밑으로 사라졌다."
+      }
+    ],
+    "example_en": "A long centipede scurried across the bathroom floor and disappeared under the tub.",
+    "cefr": "C2",
+    "rank": 24098,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "metonymy",
+    "pos": "noun",
+    "meaning_ko": "환유 (수사법)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Using 'the White House' to mean the U.S. president is a classic example of metonymy.",
+        "meaning": "(수사학) 환유 — 어떤 사물을 그것과 밀접한 다른 것으로 대신 표현하는 비유법 ('the crown' 으로 왕권을 가리키는 식)",
+        "example_ko": "'백악관' 으로 미국 대통령을 가리키는 것은 환유의 전형적인 예다."
+      }
+    ],
+    "example_en": "Using 'the White House' to mean the U.S. president is a classic example of metonymy.",
+    "cefr": "C2",
+    "rank": 24183,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "pedestrianization",
+    "pos": "noun",
+    "meaning_ko": "보행자 전용화 (영국식 철자)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The pedestrianization of the old town boosted local cafés and reduced air pollution.",
+        "meaning": "(영국 철자) 보행자 전용화 — 차량을 통제해 거리를 보행자만 이용할 수 있도록 만드는 일",
+        "example_ko": "구시가지를 보행자 전용으로 바꾸자 동네 카페가 살아나고 대기 오염이 줄었다."
+      }
+    ],
+    "example_en": "The pedestrianization of the old town boosted local cafés and reduced air pollution.",
+    "cefr": "C2",
+    "rank": 24267,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "stingray",
+    "pos": "noun",
+    "meaning_ko": "노랑가오리",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Divers spotted a large stingray gliding along the sandy bottom of the lagoon.",
+        "meaning": "꼬리에 독침이 있는 납작한 몸의 가오리류",
+        "example_ko": "다이버들은 큰 노랑가오리 한 마리가 석호의 모래 바닥을 따라 미끄러지듯 지나가는 것을 보았다."
+      }
+    ],
+    "example_en": "Divers spotted a large stingray gliding along the sandy bottom of the lagoon.",
+    "cefr": "C2",
+    "rank": 24267,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "monorail",
+    "pos": "noun",
+    "meaning_ko": "모노레일 (한 줄 궤도 열차)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Visitors can take the monorail from the airport directly to the theme park.",
+        "meaning": "모노레일 — 단 하나의 레일 위 또는 아래에서 운행되는 고가식 열차",
+        "example_ko": "방문객은 공항에서 모노레일을 타고 테마파크까지 곧장 갈 수 있다."
+      }
+    ],
+    "example_en": "Visitors can take the monorail from the airport directly to the theme park.",
+    "cefr": "C2",
+    "rank": 24360,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "paraplegic",
+    "pos": "adjective",
+    "meaning_ko": "하반신 마비의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "A diving accident left him paraplegic at the age of nineteen.",
+        "meaning": "하반신 마비의",
+        "v_level": 10,
+        "example_ko": "다이빙 사고로 그는 열아홉 살에 하반신이 마비되었다."
+      },
+      {
+        "pos": "noun",
+        "example": "The gym was redesigned so that paraplegics could use every machine.",
+        "meaning": "하반신 마비 환자",
+        "v_level": 10,
+        "example_ko": "그 체육관은 하반신 마비 환자들도 모든 기구를 쓸 수 있도록 새로 설계되었다."
+      }
+    ],
+    "example_en": "After the accident he was left paraplegic but soon competed in wheelchair marathons.",
+    "cefr": "C2",
+    "rank": 24360,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "predawn",
+    "pos": "adjective",
+    "meaning_ko": "새벽 전의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The soldiers gathered for a predawn briefing before the operation began.",
+        "meaning": "새벽 전의, 동트기 전의",
+        "example_ko": "병사들은 작전 개시에 앞서 동트기 전 브리핑을 받으러 모였다."
+      }
+    ],
+    "example_en": "The soldiers gathered for a predawn briefing before the operation began.",
+    "cefr": "C2",
+    "rank": 24360,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "chiropractic",
+    "pos": "noun",
+    "meaning_ko": "카이로프랙틱, 척추 지압 요법",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He studied chiropractic for four years before opening his own clinic.",
+        "meaning": "카이로프랙틱, 척추 지압 요법",
+        "v_level": 10,
+        "example_ko": "그는 4년간 카이로프랙틱을 공부한 뒤 자기 병원을 열었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "Her insurance now covers twelve chiropractic sessions a year.",
+        "meaning": "척추 지압의",
+        "v_level": 10,
+        "example_ko": "그녀의 보험은 이제 연간 열두 번의 척추 지압 치료를 보장한다."
+      }
+    ],
+    "example_en": "She tried chiropractic to relieve the chronic pain in her lower back.",
+    "cefr": "C2",
+    "rank": 24453,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "speakerphone",
+    "pos": "noun",
+    "meaning_ko": "스피커폰 기능 — 수화기 대신 외부 스피커로 통화 소리를 내보내는 기능",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Please take me off speakerphone; I can hardly hear you.",
+        "meaning": "스피커폰 기능 — 수화기 대신 외부 스피커로 통화 소리를 내보내는 기능",
+        "v_level": 5,
+        "example_ko": "스피커폰 좀 꺼 줘. 소리가 거의 안 들려."
+      },
+      {
+        "pos": "noun",
+        "example": "The meeting room has a speakerphone in the middle of the table.",
+        "meaning": "스피커폰 — 핸즈프리 통화를 위해 수화기와 별도로 마이크와 스피커를 갖춘 전화기",
+        "v_level": 5,
+        "example_ko": "회의실 탁자 한가운데에는 스피커폰 한 대가 놓여 있다."
+      }
+    ],
+    "example_en": "She put the call on speakerphone so everyone in the room could hear.",
+    "cefr": "C2",
+    "rank": 24539,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "wrasse",
+    "pos": "noun",
+    "meaning_ko": "놀래기",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Divers spotted a brilliantly colored wrasse weaving through the coral.",
+        "meaning": "화려한 색을 띠는 산호초·바위 사이의 식용 바닷물고기",
+        "example_ko": "잠수부들은 산호 사이를 헤집고 다니는 화려한 빛깔의 놀래기를 발견했다."
+      }
+    ],
+    "example_en": "Divers spotted a brilliantly colored wrasse weaving through the coral.",
+    "cefr": "C2",
+    "rank": 24539,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "acacia",
+    "pos": "noun",
+    "meaning_ko": "아카시아 나무 (아카시아속의 관목·교목)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Giraffes stretched their necks to reach the thorny acacia leaves.",
+        "meaning": "아카시아 나무 (아카시아속의 관목·교목)",
+        "v_level": 7,
+        "example_ko": "기린들이 목을 뻗어 가시 돋친 아카시아 잎을 따 먹었다."
+      },
+      {
+        "pos": "noun",
+        "example": "Korean beekeepers gather most of their honey from acacia in late May.",
+        "meaning": "아까시나무 — 흔히 '아카시아'라 불리는 Robinia pseudoacacia",
+        "v_level": 8,
+        "example_ko": "한국의 양봉가들은 꿀의 대부분을 5월 말 아까시나무에서 얻는다."
+      },
+      {
+        "pos": "noun",
+        "example": "The syrup is thickened with acacia collected from the dried sap of the tree.",
+        "meaning": "아라비아고무 — 아카시아에서 얻는 굳힌 수지",
+        "v_level": 9,
+        "example_ko": "그 시럽은 나무의 마른 진에서 얻은 아라비아고무로 걸쭉하게 만든다."
+      }
+    ],
+    "example_en": "A lone acacia stood on the savanna, its branches spread like an umbrella.",
+    "cefr": "C2",
+    "rank": 24724,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "backgammon",
+    "pos": "noun",
+    "meaning_ko": "백개먼",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They spent the rainy afternoon playing backgammon by the fire.",
+        "meaning": "백개먼(보드게임)",
+        "example_ko": "그들은 비 오는 오후를 난롯가에서 백개먼을 두며 보냈다."
+      }
+    ],
+    "example_en": "They spent the rainy afternoon playing backgammon by the fire.",
+    "cefr": "C2",
+    "rank": 24836,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  },
+  {
+    "word": "librarianship",
+    "pos": "noun",
+    "meaning_ko": "사서학; 사서직",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "She earned a master's degree in librarianship before joining the city library.",
+        "meaning": "사서학 — 도서관 운영·정보 관리에 관한 학문 분야, 또는 사서로서의 직업",
+        "example_ko": "그녀는 사서학 석사 학위를 받고 시립 도서관에 들어갔다."
+      }
+    ],
+    "example_en": "She earned a master's degree in librarianship before joining the city library.",
+    "cefr": "C2",
+    "rank": 24836,
+    "v_level": 10,
+    "need": [
+      "synonyms"
+    ]
+  }
+]

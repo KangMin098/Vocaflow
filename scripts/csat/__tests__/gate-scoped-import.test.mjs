@@ -8,8 +8,10 @@ import http from 'node:http'
 import crypto from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { CRITERIA_VERSION } from '../gate-rules.mjs'
 
-test('scoped importer previews, preserves other JSON keys, uses CAS, and resumes without rewrites', async t => {
+for (const criteriaVersion of [undefined, 1, CRITERIA_VERSION]) {
+test(`scoped importer preserves content criteria version ${criteriaVersion ?? 'legacy'} and resumes without rewrites`, async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'csat-gate-test-'))
   fs.mkdirSync(path.join(dir, 'apps/web'), { recursive: true })
   fs.writeFileSync(path.join(dir, 'apps/web/.env.local'), '')
@@ -30,6 +32,7 @@ test('scoped importer previews, preserves other JSON keys, uses CAS, and resumes
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   t.after(() => { server.close(); fs.rmSync(dir, { recursive: true, force: true }) })
   const review = { id: row.id, source_updated_at: row.updated_at, body_sha256: crypto.createHash('sha256').update(row.content).digest('hex'), verdict: 'reject', genre: 'reference', why: 'The whole text is a frequency table rather than prose.' }
+  if (criteriaVersion !== undefined) review.criteria_version = criteriaVersion
   const input = path.join(dir, 'review.json')
   const run = async (commit = false, exportName = null) => {
     fs.writeFileSync(input, JSON.stringify([review]))
@@ -60,9 +63,20 @@ test('scoped importer previews, preserves other JSON keys, uses CAS, and resumes
   assert.equal(writes, 1)
   assert.deepEqual(row.csat_fit.answer, { correct: 2 })
   assert.equal(row.status, 'ready')
+  assert.equal(row.csat_fit.gate.criteria_version, criteriaVersion)
+  assert.equal(Object.hasOwn(row.csat_fit.gate, 'criteria_version'), criteriaVersion !== undefined)
   assert.match((await run(false, 'already-judged.json')).output, /"exported":0/)
   assert.match((await run(true)).output, /"changed":0/)
   assert.equal(writes, 1)
+  for (const invalid of [null, 0, -1, 1.5, '6', CRITERIA_VERSION + 1]) {
+    review.criteria_version = invalid
+    const rejected = await run(true)
+    assert.notEqual(rejected.code, 0)
+    assert.match(rejected.output, /Content criteria_version/)
+    assert.equal(writes, 1, 'invalid versions never write')
+  }
+  if (criteriaVersion === undefined) delete review.criteria_version
+  else review.criteria_version = criteriaVersion
   review.why += ' A changed judgment.'
   assert.notEqual((await run(true)).code, 0) // stale review
   review.source_updated_at = row.updated_at
@@ -74,3 +88,4 @@ test('scoped importer previews, preserves other JSON keys, uses CAS, and resumes
   assert.notEqual((await run(true)).code, 0)
   assert.equal(writes, 1)
 })
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "word": "year-round",
+    "meaning_ko": "연중 내내의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "The greenhouse lets us grow fresh herbs year-round.",
+        "meaning": "연중 내내의, 일년 내내의",
+        "example_ko": "온실 덕분에 우리는 연중 내내 신선한 허브를 기를 수 있다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "C1",
+    "frequency_rank": null,
+    "example_en": "The greenhouse lets us grow fresh herbs year-round.",
+    "synonyms": [
+      "year-around"
+    ],
+    "antonyms": [
+      "seasonal"
+    ],
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:54.757145+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/jˌɪɹ-ɹˈaʊnd/",
+    "collocations": [
+      "year-round sunshine",
+      "year-round availability"
+    ],
+    "register": null,
+    "korean_learner_note": "명사 앞에서는 year-round access처럼 쓴다. all year round라는 부사구와 형태를 구별한다.",
+    "frequency_sources": {},
+    "frequency_band": "compound",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "연중 내내의, 일년 내내의",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 8,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "csat_korean": 7,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels": {
+      "general": 2,
+      "business": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 formal.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 00:02:18.005292+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-hyphen-composed",
+      "antonyms": "wordnet+existing",
+      "synonyms": "wordnet-3.1"
+    },
+    "example_ko": "그 온실 덕분에 우리는 일 년 내내 신선한 허브를 기를 수 있다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

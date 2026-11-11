@@ -1,0 +1,406 @@
+[
+  {
+    "word": "arrondissement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glycine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tansy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obstetric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorghum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annulment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suntan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offstage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carburettor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crematorium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hippo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diddly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pumpernickel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ranchero",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shuffleboard",
+    "verdict": "hold",
+    "why": "대표·상세 정의가 긴 막대로 원반을 미는 방식으로만 한정되어 노트가 언급한 탁자형의 손으로 미는 방식을 포함하는지 확인한다."
+  },
+  {
+    "word": "siskin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chickpea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ellipsis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ohm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cutie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cineraria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loquat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misfeasance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "semiquaver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skedaddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gazebo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palliasse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mailman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingoing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "papaya",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canvasser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stagehand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aureate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encomiast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fauces",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nepenthe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abovementioned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acclimatize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "achievable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asymmetrical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "billycock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centrist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "christmas",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "classy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compaction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contemplator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convincingness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "croupe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyclonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deformation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deindustrialization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discriminator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discriminatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downwind",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "externality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "familial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fecundate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grainy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "graphical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "institutionalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insurgency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intellectualize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "justiciary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lubrication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "menstruation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mercantilism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "microbiome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moralism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutuality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newsvendor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nullah",
+    "verdict": "hold",
+    "why": "뜻이 우기에만 물이 흐르는 마른 개울로 단정되어 상시 수로·배수로도 포함하는지 남아시아 용례 원전 확인이 필요하다."
+  },
+  {
+    "word": "nutcracker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obsessive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "owlet",
+    "verdict": "hold",
+    "why": "노트가 다른 종 이름으로 쓰이지 않는다고 단정하지만 작은 올빼미류의 종 이름에도 owlet을 쓰는지 확인한다."
+  },
+  {
+    "word": "pilothouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pimply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "porosity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precipitance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predefined",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preteen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prototypical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "raftsman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "re-create",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relatedness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "renegotiate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retiree",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reusable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roomie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seafloor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sidearm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sidestep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sulfide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "superconsciousness",
+    "verdict": "hold",
+    "why": "뜻의 psychology 분류와 노트의 임상 심리학에서 쓰지 않는다는 한정 사이에 전문 분야 표기가 적절한지 확인한다."
+  }
+]

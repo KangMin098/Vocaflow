@@ -1,0 +1,122 @@
+[
+  {
+    "word": "managing director",
+    "meaning_ko": "전무이사",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The managing director answered questions from the staff for an hour.",
+        "meaning": "전무이사, 상무이사",
+        "example_ko": "전무이사가 한 시간 동안 직원들의 질문에 답했다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": null,
+    "example_en": "The managing director answered questions from the staff for an hour.",
+    "synonyms": [
+      "director",
+      "manager"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": false,
+    "created_at": "2026-05-04 17:19:54.460218+00",
+    "updated_at": "2026-11-11 04:52:47.167504+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "ˌmænɪdʒɪŋ dəˈrektə",
+    "collocations": [
+      "appoint a managing director",
+      "deputy managing director"
+    ],
+    "register": null,
+    "korean_learner_note": "영국 기업의 최고 경영자로 미국 CEO 에 해당합니다. 우리 '전무'와 직급이 같지 않습니다.",
+    "frequency_sources": {},
+    "frequency_band": "phrase",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "전무이사, 상무이사",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "collocation",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "business_english": 7
+    },
+    "domain_levels": {
+      "business": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "전무이사.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 13:12:45.638531+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": null,
+    "derived_forms": null,
+    "related_terms": [
+      "administrator",
+      "decision maker",
+      "bank manager",
+      "district manager",
+      "manageress"
+    ],
+    "field_provenance": {
+      "synonyms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "전무이사는 한 시간 동안 직원들의 질문에 답했다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

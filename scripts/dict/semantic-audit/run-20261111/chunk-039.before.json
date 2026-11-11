@@ -1,0 +1,206 @@
+[
+  {
+    "word": "absurd",
+    "meaning_ko": "터무니없는, 어이없는, 불합리한",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "It is absurd to blame the weather for your poor grades.",
+        "meaning": "터무니없는, 어이없는, 불합리한",
+        "v_level": 5,
+        "example_ko": "성적이 나쁜 것을 날씨 탓으로 돌리는 건 터무니없다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The play shows an absurd world where nothing has meaning.",
+        "meaning": "부조리한, 무의미한 (삶에 합리적 질서가 없는)",
+        "v_level": 7,
+        "example_ko": "그 연극은 아무것도 의미를 갖지 않는 부조리한 세계를 보여 준다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "B2",
+    "frequency_rank": 4500,
+    "example_en": "It is absurd to expect rain in the desert.",
+    "synonyms": [
+      "the absurd",
+      "cockeyed",
+      "derisory",
+      "idiotic",
+      "laughable",
+      "ludicrous",
+      "nonsensical",
+      "preposterous",
+      "ridiculous"
+    ],
+    "antonyms": [
+      "reasonable",
+      "sensible",
+      "logical",
+      "rational"
+    ],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-11 22:41:40.756639+00",
+    "updated_at": "2026-09-01 05:06:22.663744+00",
+    "ngsl_sfi": null,
+    "list_tags": [
+      "csat-prep-core-2k",
+      "kcurr2022_0",
+      "kice-csat-13y"
+    ],
+    "ipa": "/əbsˈɝd/",
+    "collocations": [
+      "utterly absurd",
+      "absurd idea",
+      "patently absurd"
+    ],
+    "register": null,
+    "korean_learner_note": "단순히 '이상한'이 아니라 웃길 만큼 말이 안 된다는 강한 판단이다. It's absurd to... 형태로 자주 쓴다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "4k",
+        "total_freq": 1419,
+        "inflection_count": 7
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "4k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "absurd",
+          "freq": 931
+        },
+        {
+          "form": "absurder",
+          "freq": 1
+        },
+        {
+          "form": "absurdest",
+          "freq": 2
+        },
+        {
+          "form": "absurdities",
+          "freq": 56
+        },
+        {
+          "form": "absurdity",
+          "freq": 246
+        },
+        {
+          "form": "absurdly",
+          "freq": 183
+        },
+        {
+          "form": "absurdness",
+          "freq": 0
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 5,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "터무니없는, 어이없는, 불합리한",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "부조리한, 무의미한 (삶에 합리적 질서가 없는)",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.75",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": 4,
+      "csat_korean": 6,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": 3,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "literary": 7,
+      "csat_korean": 7
+    },
+    "domain_levels": {
+      "general": 2,
+      "literature": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B2 csat-core formal.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 00:18:42.814046+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "absurd → ab(벗어난)+surdus(귀먹은·음이 안 맞는) → 가락이 어긋나 귀에 거슬리는 → 터무니없는",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "B2",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "absurder",
+      "absurdest"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɚd",
+    "derived_forms": [
+      "absurdity",
+      "absurdly",
+      "absurdness"
+    ],
+    "related_terms": [
+      "situation",
+      "state of affairs"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "사막에서 비를 기대하는 것은 터무니없는 일이다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

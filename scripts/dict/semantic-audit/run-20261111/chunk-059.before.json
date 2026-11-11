@@ -1,0 +1,376 @@
+[
+  {
+    "word": "exacerbate",
+    "meaning_ko": "악화시키다, 더 심해지게 하다",
+    "meanings_ko": [
+      {
+        "pos": "verb",
+        "example": "Pouring cold water on the burn will only exacerbate the pain.",
+        "meaning": "(격식) (이미 나쁜 상황·병을) 악화시키다, 더 심해지게 하다",
+        "example_ko": "화상 부위에 찬물을 부으면 통증을 악화시킬 뿐이다."
+      }
+    ],
+    "pos": "verb",
+    "cefr_level": "C2",
+    "frequency_rank": 6869,
+    "example_en": "Pouring cold water on the burn will only exacerbate the pain.",
+    "synonyms": [
+      "worsen",
+      "aggravate",
+      "exasperate"
+    ],
+    "antonyms": [
+      "alleviate",
+      "ease"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.787851+00",
+    "updated_at": "2026-10-24 14:50:30.816139+00",
+    "ngsl_sfi": "46.60",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/ɪɡzˈæsɚbˌeɪt/",
+    "collocations": [
+      "exacerbate the problem",
+      "exacerbate tensions",
+      "further exacerbate"
+    ],
+    "register": null,
+    "korean_learner_note": "exasperate(사람을 짜증 나게 하다)와 소리가 비슷해 뒤바뀐다. exacerbate 의 목적어는 사람이 아니라 상황·증상이다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 46.6,
+        "rank": 6869
+      },
+      "freq_external_a": {
+        "lemma_band": "5k",
+        "total_freq": 657,
+        "inflection_count": 5
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "5k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "exacerbate",
+          "freq": 137
+        },
+        {
+          "form": "exacerbated",
+          "freq": 410
+        },
+        {
+          "form": "exacerbates",
+          "freq": 40
+        },
+        {
+          "form": "exacerbating",
+          "freq": 44
+        },
+        {
+          "form": "exacerbation",
+          "freq": 26
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "verb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(격식) (이미 나쁜 상황·병을) 악화시키다, 더 심해지게 하다",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "verb",
+    "pos_set": [
+      "verb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "exacerbate → 라틴어 ex(완전히)+acerbus(쓰라린·모진) → 더욱 쓰라리게 만들다 → 악화시키다",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "exacerbated",
+      "exacerbates",
+      "exacerbating"
+    ],
+    "homophones": null,
+    "rhyme_key": "-æsɚbeɪt",
+    "derived_forms": [
+      "exacerbation"
+    ],
+    "related_terms": [
+      "change",
+      "alter",
+      "modify",
+      "irritate",
+      "inflame",
+      "degrade",
+      "cheapen",
+      "anger"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "화상에 찬물을 부으면 통증만 더 심해질 뿐이다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "glacier",
+    "meaning_ko": "빙하",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "They warned that the effects of glacier melting on water resources are becoming “increasingly serious” for China.",
+        "meaning": "빙하",
+        "v_level": 6,
+        "example_ko": "그들은 빙하가 녹는 것이 수자원에 미치는 영향이 중국에 '점점 심각해지고' 있다고 경고했다."
+      },
+      {
+        "pos": "noun",
+        "example": "You can ski down the glacier in both the winter and the summer.",
+        "meaning": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "v_level": 9,
+        "example_ko": "그 만년설 지대에서는 겨울에도 여름에도 스키를 탈 수 있다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 6884,
+    "example_en": "The glacier has been retreating steadily due to climate change.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.090275+00",
+    "updated_at": "2026-10-24 15:15:05.826887+00",
+    "ngsl_sfi": "45.98",
+    "list_tags": [
+      "ngsl_1.2",
+      "csat-prep-core-2k",
+      "csat-prep-ext-1.8k",
+      "ebs-voca-1306"
+    ],
+    "ipa": "/ɡlˈeɪʃɚ/",
+    "collocations": [
+      "melting glacier",
+      "retreating glacier",
+      "glacier ice"
+    ],
+    "register": null,
+    "korean_learner_note": "영국 [ˈɡlæsiə], 미국 [ˈɡleɪʃər] 로 발음이 갈립니다. '글래시어' 로는 어느 쪽도 아니니 하나를 정해 익히세요.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 45.98,
+        "rank": 6884
+      },
+      "freq_external_a": {
+        "lemma_band": "6k",
+        "total_freq": 384,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "6k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "glacier",
+          "freq": 241
+        },
+        {
+          "form": "glaciers",
+          "freq": 143
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [
+          "They warned that the effects of glacier melting on water resources are becoming “increasingly serious” for China."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "빙하",
+        "sense_idx": 0,
+        "examples_ko": [
+          "그들은 빙하가 녹아 수자원에 미치는 영향이 중국에 '점점 심각해지고' 있다고 경고했다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 9,
+        "examples": [
+          "You can ski down the glacier in both the winter and the summer."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "sense_idx": 1,
+        "examples_ko": [
+          "그 빙하에서는 겨울과 여름 모두 스키를 탈 수 있다."
+        ]
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": 4,
+      "csat_korean": 7,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": 4,
+      "academic": null,
+      "business": null,
+      "literature": 3,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "csat_korean": 7,
+      "academic_english": 7
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 2,
+      "news_media": 2,
+      "science_tech": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B2 ngsl+csat-core+ext 학술/news.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 00:52:41.178741+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "glacies(얼음) → 얼음 덩어리 → 빙하",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "glaciers"
+    ],
+    "homophones": null,
+    "rhyme_key": "-eɪʃɚ",
+    "derived_forms": [
+      "glacial",
+      "glaciate"
+    ],
+    "related_terms": [
+      "ice mass",
+      "alpine glacier",
+      "alpine type of glacier",
+      "continental glacier",
+      "piedmont glacier",
+      "piedmont type of glacier"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "none:d0830",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그 빙하는 기후 변화로 꾸준히 후퇴하고 있다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

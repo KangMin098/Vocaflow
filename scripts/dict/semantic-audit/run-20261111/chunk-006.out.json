@@ -1,0 +1,402 @@
+[
+  {
+    "word": "catch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skilled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attempt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "son",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "medium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "average",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stocking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "management",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "character",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "establish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "final",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "economy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "function",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yesterday",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "image",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "size",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "behaviour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "addition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "determine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "determined",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "authority",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "station",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "failed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "environment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "production",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contract",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "player",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "significant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "series",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "direct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "success",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tomorrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "director",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "review",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "race",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recognize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "window",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windowing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "department",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tree",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "college",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "argue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "board",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holiday",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "church",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "machine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "achieve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "item",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "season",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "floor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flooring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stuff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stuffed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stuffing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "method",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "analysis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "election",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hotel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "club",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clubbing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "movie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doctor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discussion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "challenge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "challenging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "statement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "link",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "links",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "introduce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advantage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advantaged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "married",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "striking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mile",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "approved_sha256": "4507d6dfe24225eb6a7d5b1b53f4273f8e0d56b8657b9f21fea852e7e998556d",
+  "approval_reference": "2026-11-11 current conversation: 해당 SQL 적용 승인; exact 4507d6dfe24225eb6a7d5b1b53f4273f8e0d56b8657b9f21fea852e7e998556d",
+  "dictionary_words": 6,
+  "dictionary_paths": 14,
+  "public_copy_rows": 20,
+  "public_copy_fields": 28,
+  "excluded_public_rows": 7,
+  "verified": [
+    {
+      "kind": "dictionary",
+      "expected": 6,
+      "verified": 6
+    },
+    {
+      "kind": "public_copies",
+      "expected": 20,
+      "verified": 20
+    }
+  ],
+  "excluded_unchanged": [
+    {
+      "expected": 7,
+      "unchanged": 7
+    }
+  ],
+  "checkpoints": [
+    {
+      "phase": "after",
+      "measured_at": "2026-11-11 06:45:31.585729+00",
+      "note": "6 dictionary rows and 20 public copies updated; verify expected values"
+    },
+    {
+      "phase": "before",
+      "measured_at": "2026-11-11 06:45:12.081192+00",
+      "note": "6 dictionary semantic repairs and 20 reviewed public copies"
+    }
+  ],
+  "health_diff": [
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "csat_items",
+      "before_value": "0.13",
+      "after_value": null,
+      "delta": null,
+      "pct": null,
+      "status": "disappeared"
+    },
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "library_seed_catalog",
+      "before_value": null,
+      "after_value": "0.42",
+      "delta": null,
+      "pct": null,
+      "status": "appeared"
+    },
+    {
+      "axis": "cron",
+      "metric": "cron_stale_max_hours",
+      "subject": null,
+      "before_value": "85.75",
+      "after_value": "85.76",
+      "delta": "0.01",
+      "pct": "0.01",
+      "status": "changed"
+    }
+  ],
+  "health_diff_note": "37 metrics unchanged; normal bloat sample rotation and existing cron age +0.01h. No new abnormal measured change attributed to the batch.",
+  "isolated_tests_passed": 9,
+  "independent_review": "vocab content and library all 27 copy contexts/SQL: no blocker"
+}

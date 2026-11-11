@@ -1,0 +1,120 @@
+{
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "approved_sha256": "4a25a28e8bd6aa33e8adcd36a58e94803d107f46dc621fa6fae1762c15a1c8c8",
+  "approval_reference": "2026-11-11 current conversation explicit user approval of exact SQL SHA",
+  "rollback_sha256": "fea211e378a3cb94c7c077a306b5af31f616f10ed6d3f451e940ac5ffdf8af48",
+  "prepared_commit": "fa6b5dc79",
+  "dictionary_words": 100,
+  "dictionary_paths": 201,
+  "public_copy_rows": 432,
+  "public_copy_fields": 504,
+  "excluded_copy_rows": 324,
+  "verification_method": "Exact jsonb_each / IS DISTINCT FROM equality for context and new target values, and all selected original fields for excluded copies",
+  "verification": {
+    "dictionary": [
+      {
+        "expected_rows": 100,
+        "exact_matches": 100
+      }
+    ],
+    "copies": [
+      {
+        "expected_rows": 432,
+        "exact_matches": 432
+      }
+    ],
+    "excluded": [
+      {
+        "expected_rows": 324,
+        "exact_unchanged": 324
+      }
+    ],
+    "checkpoints": [
+      {
+        "label": "dict-hold-followup-20261111",
+        "phase": "before",
+        "measured_at": "2026-11-11 08:38:55.476129+00",
+        "note": "100 dictionary semantic repairs and 432 reviewed public copies"
+      },
+      {
+        "label": "dict-hold-followup-20261111",
+        "phase": "after",
+        "measured_at": "2026-11-11 08:39:11.356459+00",
+        "note": "100 dictionary rows and 432 public copies updated; verify expected values"
+      }
+    ],
+    "health": [
+      {
+        "axis": "capacity",
+        "metric": "bloat_sampled_pct",
+        "subject": "topic_word_stats",
+        "before_value": "0.46",
+        "after_value": null,
+        "delta": null,
+        "pct": null,
+        "status": "disappeared"
+      },
+      {
+        "axis": "capacity",
+        "metric": "bloat_sampled_pct",
+        "subject": "db_health_metrics",
+        "before_value": null,
+        "after_value": "0.24",
+        "delta": null,
+        "pct": null,
+        "status": "appeared"
+      },
+      {
+        "axis": "latency",
+        "metric": "slow_stmt_count",
+        "subject": null,
+        "before_value": "60",
+        "after_value": "61",
+        "delta": "1",
+        "pct": "1.67",
+        "status": "changed"
+      },
+      {
+        "axis": "capacity",
+        "metric": "table_size_mb",
+        "subject": "shared_dictionary",
+        "before_value": "238.9",
+        "after_value": "239.0",
+        "delta": "0.1",
+        "pct": "0.04",
+        "status": "changed"
+      },
+      {
+        "axis": "capacity",
+        "metric": "stats_counter_age_min",
+        "subject": null,
+        "before_value": "39885",
+        "after_value": "39886",
+        "delta": "1",
+        "pct": "0.00",
+        "status": "changed"
+      },
+      {
+        "axis": "capacity",
+        "metric": "db_size_mb",
+        "subject": null,
+        "before_value": "6368.8",
+        "after_value": "6368.9",
+        "delta": "0.1",
+        "pct": "0.00",
+        "status": "changed"
+      }
+    ]
+  },
+  "health_interpretation": "34 unchanged metrics; bloat sample rotated tables; slow_stmt_count increased by one, dictionary and database size by 0.1 MB, stats counter age by one minute. Observations do not establish causality or resolve pre-existing findings.",
+  "isolated_sql_tests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "reused_from_prepared_commit": true
+  },
+  "remaining_hold_words": 928,
+  "specific_suspicions_refuted": 23,
+  "rollback_executed_live": false
+}

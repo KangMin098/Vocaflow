@@ -1,0 +1,483 @@
+[
+  {
+    "word": "general secretary",
+    "decision": "skip",
+    "sense": "사무총장",
+    "why": "secretary-general과는 겹치지만 사무직 전체나 다른 간부 직위는 범위가 달라 두 개로 채우지 않았다."
+  },
+  {
+    "word": "genetically modified",
+    "decision": "fill",
+    "sense": "유전자 변형의",
+    "why": "유전적 구성을 바꾼 생물이라는 형용사 뜻에 맞췄으며 육종 일반이나 유기농과 섞지 않았다."
+  },
+  {
+    "word": "global heating",
+    "decision": "skip",
+    "sense": "지구 가열",
+    "why": "global warming 외에 planetary warming은 지구 이외 행성에도 쓰일 수 있어 같은 지구 현상 명칭 두 개로 확정하지 않았다."
+  },
+  {
+    "word": "hate mail",
+    "decision": "skip",
+    "sense": "악성 메일",
+    "why": "spam은 원치 않는 광고도 포함하고 threat는 협박으로 좁아 악성 메시지와 같은 범위의 두 표현이 부족하다."
+  },
+  {
+    "word": "hearing dog",
+    "decision": "skip",
+    "sense": "청각 도우미견",
+    "why": "assistance dog는 다른 보조견도 포함해 청각 도우미견의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "impatiently",
+    "decision": "skip",
+    "sense": "조급하게, 짜증나게",
+    "why": "restlessly와 irritably는 불안·분노 자체도 뜻하므로 조급한 태도와 같은 두 부사로 확정하지 않았다."
+  },
+  {
+    "word": "learning difficulty",
+    "decision": "skip",
+    "sense": "학습 장애",
+    "why": "learning disability는 국가별 진단·교육 범위가 달라 확인 없이 두 동의어로 묶지 않았다."
+  },
+  {
+    "word": "leisure centre",
+    "decision": "skip",
+    "sense": "여가 센터",
+    "why": "레저 시설의 구성에 따라 수영장·체육관과 범위가 달라 같은 시설 이름 두 개를 확정하지 않았다."
+  },
+  {
+    "word": "life-changing",
+    "decision": "skip",
+    "sense": "인생을 바꾸는",
+    "why": "life-altering 외에 transformative는 인생 이외의 변화도 포함해 같은 범위의 두 형용사로 확정하지 않았다."
+  },
+  {
+    "word": "local call",
+    "decision": "skip",
+    "sense": "시내 통화",
+    "why": "국내 통화는 더 넓은 구역이고 짧은 통화는 길이 기준이어서 시내 통화의 동의어가 아니다."
+  },
+  {
+    "word": "low-paid",
+    "decision": "fill",
+    "sense": "저임금의",
+    "why": "일자리나 노동의 급여 수준이 낮다는 형용사 뜻으로 선정했다."
+  },
+  {
+    "word": "mechanical engineering",
+    "decision": "skip",
+    "sense": "기계공학",
+    "why": "기계학과 공학은 상위·인접 학문이라 해당 전공의 별도 동의 명칭 두 개가 없다."
+  },
+  {
+    "word": "non-disabled",
+    "decision": "skip",
+    "sense": "비장애의",
+    "why": "able-bodied는 정신·인지 장애를 배제하지 않아 모든 비장애 상태와 같은 말로 넣지 않았다."
+  },
+  {
+    "word": "off-duty",
+    "decision": "skip",
+    "sense": "비번의",
+    "why": "not on duty 외에 off work는 휴직·비고용 상태도 포함할 수 있어 엄격히 같은 두 표현으로 확정하지 않았다."
+  },
+  {
+    "word": "oil paint",
+    "decision": "skip",
+    "sense": "유화 물감",
+    "why": "paint는 다른 재료도 포함하고 oil painting은 작품·행위라 유화 물감과 동의어가 아니다."
+  },
+  {
+    "word": "on ice",
+    "decision": "fill",
+    "sense": "보류된",
+    "why": "계획이나 활동을 당장 진행하지 않고 미뤄 둔 상태라는 관용적 뜻이다."
+  },
+  {
+    "word": "pessimistically",
+    "decision": "fill",
+    "sense": "비관적으로",
+    "why": "좋지 않은 결과를 예상하는 태도라는 부사 의미로 맞췄다."
+  },
+  {
+    "word": "ring in",
+    "decision": "fill",
+    "sense": "전화로 알리다",
+    "why": "전화로 소식이나 정보를 전달한다는 동사구 뜻으로 선정했다."
+  },
+  {
+    "word": "sea fish",
+    "decision": "fill",
+    "sense": "바닷물고기",
+    "why": "바다에서 사는 물고기라는 동일한 명사구 뜻이며 개별 어종은 넣지 않았다."
+  },
+  {
+    "word": "term time",
+    "decision": "skip",
+    "sense": "학기 중",
+    "why": "school term과 academic term은 학기 구간 전체라 방학과 대비하는 학기 중 시간과 같은 범위인지 확정하지 않았다."
+  },
+  {
+    "word": "term-time",
+    "decision": "skip",
+    "sense": "학기 중의",
+    "why": "교내라는 위치와 수업 중이라는 시간은 학기 중과 다르며 같은 형용사 두 개가 부족하다."
+  },
+  {
+    "word": "thought experiment",
+    "decision": "skip",
+    "sense": "사고 실험",
+    "why": "가정이나 일반 실험은 사고만으로 수행하는 방식과 달라 같은 뜻의 두 명칭을 확정하지 않았다."
+  },
+  {
+    "word": "wave machine",
+    "decision": "skip",
+    "sense": "파도 풀 기계",
+    "why": "파도풀 전체와 파도 발생기는 다른 시설·장치이고 다른 발생기의 이름 두 개가 부족하다."
+  },
+  {
+    "word": "placenta",
+    "decision": "skip",
+    "sense": "태반",
+    "why": "장기 일반과 태반의 일부는 같은 기관명이 아니므로 동의어로 넣지 않았다."
+  },
+  {
+    "word": "wheeze",
+    "decision": "skip",
+    "sense": "쌕쌕거리다, 씨근거리다",
+    "why": "gasp와 pant는 숨의 양상·소리가 달라 쌕쌕거리는 호흡의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "ligament",
+    "decision": "skip",
+    "sense": "인대 (해부)",
+    "why": "tendon은 근육과 뼈를 잇는 별도 구조이고 tissue는 상위어라 동의어가 아니다."
+  },
+  {
+    "word": "falcon",
+    "decision": "skip",
+    "sense": "매",
+    "why": "hawk는 다른 맹금 분류도 포함하고 개별 매 종은 하위어여서 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "bathe",
+    "decision": "fill",
+    "sense": "목욕하다",
+    "why": "몸을 씻는 목욕 행동을 나타내는 실제 동사구 두 개이며 수영 의미와 섞지 않았다."
+  },
+  {
+    "word": "porridge",
+    "decision": "skip",
+    "sense": "죽",
+    "why": "oatmeal은 귀리죽으로 좁고 gruel은 묽기·조리 형태가 달라 죽 전체의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "tulip",
+    "decision": "skip",
+    "sense": "튤립",
+    "why": "꽃 일반이나 다른 구근식물은 튤립과 다른 범주이므로 같은 이름 두 개로 쓰지 않았다."
+  },
+  {
+    "word": "homonym",
+    "decision": "skip",
+    "sense": "동음이의어",
+    "why": "homophone과 homograph는 소리·철자의 조건이 달라 확인 없이 같은 용어로 묶지 않았다."
+  },
+  {
+    "word": "dynamite",
+    "decision": "skip",
+    "sense": "다이너마이트",
+    "why": "explosive는 상위 물질군이고 TNT는 다른 폭약이라 같은 물질명으로 넣지 않았다."
+  },
+  {
+    "word": "colt",
+    "decision": "skip",
+    "sense": "수망아지, 어린 수말",
+    "why": "foal은 암컷도 포함하고 stallion은 성체도 포함하므로 어린 수말과 같은 두 동의어가 아니다."
+  },
+  {
+    "word": "kicker",
+    "decision": "skip",
+    "sense": "(미식축구) 키커 — 필드골·킥오프 등 발로 공을 차는 전문 포지션 선수",
+    "why": "축구 선수 일반과 미식축구의 다른 포지션은 키커와 역할이 달라 동의어가 아니다."
+  },
+  {
+    "word": "antler",
+    "decision": "skip",
+    "sense": "사슴뿔",
+    "why": "horn은 구조가 다른 뿔도 포함하고 사슴뿔의 부분명은 하위어라 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "frontline",
+    "decision": "skip",
+    "sense": "최전선의, 최일선의",
+    "why": "frontmost는 공간상 가장 앞이라는 뜻이고 first-line은 우선 치료에도 쓰여 최전선의 두 동의어를 확정하지 않았다."
+  },
+  {
+    "word": "stratosphere",
+    "decision": "skip",
+    "sense": "성층권",
+    "why": "atmosphere는 상위 대기권이고 다른 대기층은 별개 구간이라 동의어가 아니다."
+  },
+  {
+    "word": "beret",
+    "decision": "skip",
+    "sense": "베레모",
+    "why": "모자 일반이나 다른 모자 형태는 베레모와 같은 물건을 가리키지 않는다."
+  },
+  {
+    "word": "oblong",
+    "decision": "skip",
+    "sense": "직사각형의, 길쭉한",
+    "why": "rectangular와 elongated는 각각 사각형·길쭉함의 범위가 달라 같은 모양의 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "matinee",
+    "decision": "skip",
+    "sense": "마티네 (낮 공연)",
+    "why": "낮 공연에는 영화도 포함될 수 있어 afternoon show 외에 같은 범위의 별도 명칭 두 개가 부족하다."
+  },
+  {
+    "word": "lockout",
+    "decision": "skip",
+    "sense": "(노사) 직장 폐쇄 (사용자가 노동자의 출입을 막아 사업장을 닫는 조치)",
+    "why": "strike는 노동자 쪽 파업이고 closure는 일반 폐쇄라 사용자 조치의 동의어로 넣지 않았다."
+  },
+  {
+    "word": "premiership",
+    "decision": "skip",
+    "sense": "총리직, 프리미어리그",
+    "why": "prime ministership 외에 경기 리그 명칭은 다른 뜻이라 같은 직위의 두 대체어가 부족하다."
+  },
+  {
+    "word": "megawatt",
+    "decision": "skip",
+    "sense": "메가와트 (MW, 10⁶ W)",
+    "why": "다른 전력 단위는 크기가 다르고 power는 물리량 일반이라 해당 단위의 동의어가 아니다."
+  },
+  {
+    "word": "midlife",
+    "decision": "fill",
+    "sense": "중년",
+    "why": "성인기 중간 시기라는 동일한 생애 단계의 명사구다."
+  },
+  {
+    "word": "hypertext",
+    "decision": "skip",
+    "sense": "하이퍼텍스트",
+    "why": "text는 일반 글이고 hyperlink는 연결 요소라 하이퍼텍스트 전체와 같지 않다."
+  },
+  {
+    "word": "centigrade",
+    "decision": "skip",
+    "sense": "섭씨의 (= Celsius)",
+    "why": "Celsius 외에 같은 온도 눈금의 별도 형용사 두 개를 확신하지 못했다."
+  },
+  {
+    "word": "daringly",
+    "decision": "fill",
+    "sense": "대담하게",
+    "why": "위험이나 반대를 두려워하지 않고 행동하는 방식이라는 부사 뜻이다."
+  },
+  {
+    "word": "british sign language",
+    "decision": "skip",
+    "sense": "영국 수화",
+    "why": "sign language는 상위 언어 유형이고 다른 지역 수화는 다른 언어라 동의어가 아니다."
+  },
+  {
+    "word": "compelling",
+    "decision": "fill",
+    "sense": "설득력 있는",
+    "why": "이유나 증거가 상대를 납득시키는 힘을 갖는다는 형용사 뜻이다."
+  },
+  {
+    "word": "health anxiety",
+    "decision": "skip",
+    "sense": "건강 염려증",
+    "why": "hypochondria는 진단·임상 범위가 다를 수 있어 일반 건강 불안과 같은 두 명칭으로 확정하지 않았다."
+  },
+  {
+    "word": "hillwalking",
+    "decision": "skip",
+    "sense": "산행",
+    "why": "hiking은 평지 활동도 포함할 수 있어 산행의 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "impotent",
+    "decision": "fill",
+    "sense": "무력한",
+    "why": "상황을 바꾸거나 원하는 결과를 내지 못하는 형용사 뜻이며 성기능 의미는 제외했다."
+  },
+  {
+    "word": "obliged",
+    "decision": "fill",
+    "sense": "의무가 있는",
+    "why": "규정이나 책임 때문에 어떤 일을 해야 하는 상태라는 형용사 의미다."
+  },
+  {
+    "word": "overtourism",
+    "decision": "skip",
+    "sense": "과잉 관광",
+    "why": "관광 전체와 혼잡은 원인·결과 범위가 달라 과잉 관광의 독립 대체 이름 두 개가 없다."
+  },
+  {
+    "word": "polygamy",
+    "decision": "skip",
+    "sense": "일부다처제",
+    "why": "polygyny는 남편 한 명의 여러 아내로 좁고 복수혼 일반과 차이가 있어 저장 뜻만으로 두 동의어를 넣지 않았다."
+  },
+  {
+    "word": "traumatic",
+    "decision": "fill",
+    "sense": "충격적인",
+    "why": "강한 정신적 고통이나 충격을 주는 경험이라는 형용사 뜻이며 신체 외상 관련 뜻은 제외했다."
+  },
+  {
+    "word": "maggot",
+    "decision": "skip",
+    "sense": "구더기",
+    "why": "larva는 다른 곤충 유충도 포함해 파리 유충의 두 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "bailiff",
+    "decision": "skip",
+    "sense": "집행관",
+    "why": "sheriff는 다른 법집행 역할이고 officer는 상위어라 집행관과 같은 두 직함으로 확정하지 않았다."
+  },
+  {
+    "word": "consul",
+    "decision": "skip",
+    "sense": "영사",
+    "why": "ambassador는 다른 외교 직위이고 diplomat는 상위 직군이라 영사와 동의어가 아니다."
+  },
+  {
+    "word": "easel",
+    "decision": "skip",
+    "sense": "이젤, 화판 받침대",
+    "why": "stand는 물건 받침 일반이고 drawing board는 그림판이라 이젤과 같은 장치 이름으로 쓰지 않았다."
+  },
+  {
+    "word": "overdraft",
+    "decision": "skip",
+    "sense": "당좌 대월",
+    "why": "loan은 다른 대출도 포함하고 debt는 상위 채무라 당좌 대월의 두 동의어로 채우지 않았다."
+  },
+  {
+    "word": "chariot",
+    "decision": "skip",
+    "sense": "전차",
+    "why": "tank는 현대 기갑 차량이고 carriage는 다른 탈것도 포함해 고대 전차의 동의어로 넣지 않았다."
+  },
+  {
+    "word": "encore",
+    "decision": "skip",
+    "sense": "앙코르 (공연 후 추가로 하는 연주·공연)",
+    "why": "repetition은 반복 일반이고 curtain call은 인사 절차라 추가 연주·공연과 같은 말이 아니다."
+  },
+  {
+    "word": "outfielder",
+    "decision": "skip",
+    "sense": "외야수 (야구)",
+    "why": "다른 수비 포지션은 역할이 다르고 player는 상위어라 외야수의 동의어가 아니다."
+  },
+  {
+    "word": "trimester",
+    "decision": "skip",
+    "sense": "3개월, 학기",
+    "why": "quarter는 연중 분기이고 trimester는 임신·삼분할 학기의 구간으로도 쓰여 같은 범위의 두 대체어로 확정하지 않았다."
+  },
+  {
+    "word": "cranberry",
+    "decision": "skip",
+    "sense": "크랜베리",
+    "why": "berry는 상위 과일 분류이고 다른 베리류는 다른 식물이라 같은 이름 두 개로 쓰지 않았다."
+  },
+  {
+    "word": "forlorn",
+    "decision": "fill",
+    "sense": "쓸쓸한, 처량한",
+    "why": "혼자 남겨져 외롭고 슬픈 상태라는 형용사 뜻으로 선정했다."
+  },
+  {
+    "word": "custard",
+    "decision": "skip",
+    "sense": "커스터드",
+    "why": "크림과 푸딩은 재료·조리 형태가 달라 커스터드 전체의 두 동의어가 아니다."
+  },
+  {
+    "word": "gymnast",
+    "decision": "skip",
+    "sense": "체조 선수",
+    "why": "athlete는 상위 직군이고 acrobat는 다른 기술·직업 범위라 체조 선수의 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "terrier",
+    "decision": "skip",
+    "sense": "테리어",
+    "why": "다른 견종과 개 일반은 해당 견종군의 동의어가 아니다."
+  },
+  {
+    "word": "winger",
+    "decision": "skip",
+    "sense": "윙어, 측면 공격수",
+    "why": "forward는 다른 공격 포지션도 포함하고 다른 구기 종목은 역할이 달라 두 동의어로 확정하지 않았다."
+  },
+  {
+    "word": "chromatic",
+    "decision": "skip",
+    "sense": "색채의, 색에 관한",
+    "why": "대표 뜻은 색채 관련이며 예문의 반음계 용법이나 다색의 하위 뜻으로 결손을 채우지 않았다."
+  },
+  {
+    "word": "horoscope",
+    "decision": "skip",
+    "sense": "별자리 운세, 호로스코프",
+    "why": "점성술 학문과 별자리 자체는 운세 내용과 달라 같은 뜻의 두 대체어를 확정하지 않았다."
+  },
+  {
+    "word": "meritocracy",
+    "decision": "skip",
+    "sense": "능력주의 사회, 실력주의",
+    "why": "능력주의 원리와 그 사회 체제를 섞지 않고 같은 뜻의 독립 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "multilingual",
+    "decision": "fill",
+    "sense": "여러 언어를 사용·이해할 수 있는",
+    "why": "여러 언어를 사용하는 형용사 뜻이며 사전의 multilingual 대응 정의를 확인했다."
+  },
+  {
+    "word": "thermonuclear",
+    "decision": "skip",
+    "sense": "초고온에서 일어나는 핵융합 반응의, 열핵의",
+    "why": "nuclear는 핵분열도 포함하고 fusion은 명사여서 열핵의 두 형용사로 넣지 않았다."
+  },
+  {
+    "word": "pancreas",
+    "decision": "skip",
+    "sense": "췌장",
+    "why": "gland는 상위 기관이고 다른 소화기관은 별개 구조라 동의어가 아니다."
+  },
+  {
+    "word": "nebula",
+    "decision": "skip",
+    "sense": "성운 (천문)",
+    "why": "cloud는 일반 구름이고 galaxy는 다른 천체 구조라 성운의 같은 이름 두 개가 부족하다."
+  },
+  {
+    "word": "mascara",
+    "decision": "skip",
+    "sense": "마스카라",
+    "why": "화장품 일반이나 아이라이너는 다른 제품이라 마스카라의 두 동의어로 넣지 않았다."
+  },
+  {
+    "word": "euphemism",
+    "decision": "skip",
+    "sense": "완곡어",
+    "why": "indirect expression과 mild expression은 완곡 대체가 아닌 표현도 포함해 두 동의어로 확정하지 않았다."
+  }
+]
+

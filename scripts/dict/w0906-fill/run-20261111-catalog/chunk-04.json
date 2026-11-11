@@ -1,0 +1,962 @@
+[
+  {
+    "word": "turban",
+    "pos": "noun",
+    "meaning_ko": "터번 — 긴 천을 머리에 여러 번 감아 쓰는 머리쓰개",
+    "example_en": "He wore a brightly coloured turban wrapped neatly around his head.",
+    "cefr": "C2",
+    "v_level": 8,
+    "rank": 13786,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "inoculation",
+    "pos": "noun",
+    "meaning_ko": "(의학) 예방접종 — 백신·항원을 넣어 면역을 만드는 일",
+    "example_en": "Children receive an inoculation against measles before starting school.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13836,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "picker",
+    "pos": "noun",
+    "meaning_ko": "(과일·꽃을) 따는 사람 (cherry picker)",
+    "example_en": "The farm hires extra fruit pickers during the strawberry harvest each summer.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13853,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "taco",
+    "pos": "noun",
+    "meaning_ko": "타코",
+    "example_en": "We grabbed a quick taco from the food truck before heading to the concert.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13870,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "shoddy",
+    "pos": "adjective",
+    "meaning_ko": "조잡한, 부실한 (제품·솜씨가 형편없는)",
+    "example_en": "The customer demanded a refund because of the shoddy workmanship of the furniture.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13883,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "damper",
+    "pos": "noun",
+    "meaning_ko": "흥을 깨는 것 (put a damper on ~의 김을 빼다)",
+    "example_en": "The bad weather put a damper on our plans for a picnic in the park.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13897,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "ventilate",
+    "pos": "verb",
+    "meaning_ko": "(방·건물을) 환기시키다, 신선한 공기를 통하게 하다",
+    "example_en": "Open the windows to ventilate the room after painting the walls.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13897,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "antenatal",
+    "pos": "adjective",
+    "meaning_ko": "출산 전의",
+    "example_en": "She attends antenatal classes once a week to prepare for the birth.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13927,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "rectory",
+    "pos": "noun",
+    "meaning_ko": "교구 사제관",
+    "example_en": "The old rectory next to the church has been converted into a charming guesthouse.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13927,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "integrative",
+    "pos": "adjective",
+    "meaning_ko": "통합적인",
+    "example_en": "The clinic offers an integrative approach that combines conventional and alternative therapies.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13947,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "robustness",
+    "pos": "noun",
+    "meaning_ko": "견고함",
+    "example_en": "The team tested the robustness of the new software under heavy traffic conditions.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 13947,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "adjournment",
+    "pos": "noun",
+    "meaning_ko": "휴회",
+    "example_en": "The judge announced a brief adjournment for lunch.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13959,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "harem",
+    "pos": "noun",
+    "meaning_ko": "하렘 — 전통 이슬람 가옥에서 외간 남자의 출입이 금지된 여성 거처",
+    "example_en": "The sultan's harem was located in a secluded wing of the palace.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13979,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "shortstop",
+    "pos": "noun",
+    "meaning_ko": "유격수",
+    "example_en": "The shortstop dove to catch a sharp grounder up the middle.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13979,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "scrum",
+    "pos": "noun",
+    "meaning_ko": "(럭비) 스크럼 — 양 팀 포워드들이 어깨를 맞대고 공을 다투는 대형",
+    "example_en": "The two teams locked into a tight scrum near the goal line.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 13996,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "spoof",
+    "pos": "verb",
+    "meaning_ko": "(가볍게) 패러디하다, 풍자하다",
+    "example_en": "The comedians decided to spoof the popular reality show in their new sketch.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14013,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "crochet",
+    "pos": "noun",
+    "meaning_ko": "코바늘 뜨개질",
+    "example_en": "She learned crochet from her grandmother and made a blanket as a gift.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14024,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "actuary",
+    "pos": "noun",
+    "meaning_ko": "보험계리사",
+    "example_en": "As an actuary, she calculated insurance risks for major life policies.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14040,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "medley",
+    "pos": "noun",
+    "meaning_ko": "메들리 (모음곡); 잡탕; (수영) 혼영",
+    "example_en": "The band closed the concert with a medley of their greatest hits.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14040,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "underclass",
+    "pos": "noun",
+    "meaning_ko": "하위 계층, 빈곤층",
+    "example_en": "Critics warned that the policy would create a permanent urban underclass.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14040,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "hooker",
+    "pos": "noun",
+    "meaning_ko": "매춘부 (구어, 사용 주의); (럭비) 후커 포지션",
+    "example_en": "The hooker won three crucial scrums in the second half of the match.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14058,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "leech",
+    "pos": "noun",
+    "meaning_ko": "거머리 — 다른 동물의 피를 빨아먹는 환형동물",
+    "example_en": "A leech attached itself to his leg as he waded through the swamp.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14058,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "renege",
+    "pos": "verb",
+    "meaning_ko": "약속을 어기다",
+    "example_en": "The company tried to renege on its promise to raise wages.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14058,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "anorexic",
+    "pos": "adjective",
+    "meaning_ko": "거식증의, 거식증을 앓는",
+    "example_en": "The clinic specializes in helping anorexics regain a healthy relationship with food.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14075,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "lessee",
+    "pos": "noun",
+    "meaning_ko": "임차인 (법률)",
+    "example_en": "As the lessee, she was responsible for maintaining the apartment in good condition.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14075,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "pennant",
+    "pos": "noun",
+    "meaning_ko": "페넌트 (긴 삼각 깃발)",
+    "example_en": "A bright red pennant fluttered from the top of the mast.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14111,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "scald",
+    "pos": "verb",
+    "meaning_ko": "(끓는 물·증기에) 데다, 화상을 입히다",
+    "example_en": "Be careful not to scald yourself when you pour the boiling water.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14111,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "escalator",
+    "pos": "noun",
+    "meaning_ko": "에스컬레이터",
+    "example_en": "Take the escalator to the second floor and turn left.",
+    "cefr": "A2",
+    "v_level": 8,
+    "rank": 14130,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "dermatologist",
+    "pos": "noun",
+    "meaning_ko": "피부과 의사",
+    "example_en": "A dermatologist can recommend the best treatment for persistent acne.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14150,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "florist",
+    "pos": "noun",
+    "meaning_ko": "꽃집 주인, 플로리스트 — 꽃을 파는 사람",
+    "example_en": "The florist arranged a beautiful bouquet of lilies and roses.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 14150,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "caviar",
+    "pos": "noun",
+    "meaning_ko": "캐비아",
+    "example_en": "They served small toasts topped with caviar and crème fraîche.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14193,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "turntable",
+    "pos": "noun",
+    "meaning_ko": "턴테이블 — 레코드판을 올려 회전시키는 원반; 전축",
+    "example_en": "He carefully placed the vinyl on the turntable and lowered the needle.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14193,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "cobweb",
+    "pos": "noun",
+    "meaning_ko": "거미줄, 거미집 (특히 오래되어 먼지가 낀)",
+    "example_en": "A delicate cobweb shimmered in the morning sunlight by the window.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14212,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "extraterrestrial",
+    "pos": "adjective",
+    "meaning_ko": "외계의, 지구 밖의",
+    "example_en": "The film depicts a peaceful extraterrestrial visiting Earth to learn about humanity.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14212,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "trawl",
+    "pos": "noun",
+    "meaning_ko": "저인망으로 물고기를 잡다",
+    "example_en": "A quick trawl through the archives produced several useful documents for the report.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14236,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "derby",
+    "pos": "noun",
+    "meaning_ko": "더비 — 같은 지역 라이벌 팀 간의 경기",
+    "example_en": "The local derby always draws a huge crowd of passionate supporters from both sides.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14256,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "trill",
+    "pos": "noun",
+    "meaning_ko": "(음악) 트릴 — 인접한 두 음을 빠르게 번갈아 내는 꾸밈음",
+    "example_en": "The singer ended the aria with a delicate trill that echoed through the concert hall.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14275,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "hammock",
+    "pos": "noun",
+    "meaning_ko": "해먹",
+    "example_en": "He spent the lazy afternoon swinging gently in a hammock between two palm trees.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 14295,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "splatter",
+    "pos": "verb",
+    "meaning_ko": "(액체를) 튀기다, 흩뿌리다",
+    "example_en": "Raindrops began to splatter against the windshield as the storm intensified.",
+    "cefr": "B2",
+    "v_level": 9,
+    "rank": 14295,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "newt",
+    "pos": "noun",
+    "meaning_ko": "영원, 도롱뇽",
+    "example_en": "A small newt slipped beneath a rock at the edge of the garden pond.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14315,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "pussy",
+    "pos": "noun",
+    "meaning_ko": "고양이 (애칭)",
+    "example_en": "The little girl gently stroked the pussy curled up on her grandmother's lap.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14338,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "thermostat",
+    "pos": "noun",
+    "meaning_ko": "온도 조절 장치",
+    "example_en": "He adjusted the thermostat to keep the house at a comfortable temperature overnight.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14338,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "cauldron",
+    "pos": "noun",
+    "meaning_ko": "큰 솥, 가마솥",
+    "example_en": "The witch stirred a bubbling cauldron filled with strange herbs and dark liquid.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14352,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "lentil",
+    "pos": "noun",
+    "meaning_ko": "렌즈콩",
+    "example_en": "She simmered red lentil soup with garlic and cumin for dinner.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 14378,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "pylon",
+    "pos": "noun",
+    "meaning_ko": "송전탑, 철탑 — 고압 전선을 지탱하는 탑",
+    "example_en": "High-voltage wires stretched between the steel pylons across the valley.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 14378,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "capacitor",
+    "pos": "noun",
+    "meaning_ko": "축전기",
+    "example_en": "The engineer replaced a faulty capacitor on the circuit board.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14411,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "probate",
+    "pos": "noun",
+    "meaning_ko": "(법률) 유언 검인 — 법원이 유언장의 효력을 확인하는 절차",
+    "example_en": "The will went through probate before the assets could be distributed.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14424,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "dun",
+    "pos": "adjective",
+    "meaning_ko": "칙칙한 회갈색의, 누런 갈색의",
+    "example_en": "A dun pony grazed quietly in the corner of the misty field.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14458,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "polygon",
+    "pos": "noun",
+    "meaning_ko": "다각형",
+    "example_en": "A hexagon is a polygon with six straight sides and six angles.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14458,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "yeoman",
+    "pos": "noun",
+    "meaning_ko": "(역사) 자영농 — 자기 땅을 부치던 영국의 자유민 농민",
+    "example_en": "In the sixteenth century, a yeoman owned modest land and answered to no lord.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14458,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "millet",
+    "pos": "noun",
+    "meaning_ko": "수수, 기장 (잡곡)",
+    "example_en": "In many parts of West Africa, millet is the staple grain eaten daily.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14477,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "volition",
+    "pos": "noun",
+    "meaning_ko": "의지 — 스스로 선택하고 결정하는 능력 (of one's own volition 자기 의지로)",
+    "example_en": "She left the company of her own volition, without any pressure from management.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14477,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "hernia",
+    "pos": "noun",
+    "meaning_ko": "탈장, 헤르니아",
+    "example_en": "He needed surgery after lifting a heavy crate gave him a painful hernia.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14499,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "anathema",
+    "pos": "noun",
+    "meaning_ko": "몹시 싫어하는 것, 질색인 것",
+    "example_en": "Censorship is anathema to most journalists working in a free society.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14547,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "splurge",
+    "pos": "noun",
+    "meaning_ko": "돈을 펑펑 쓰다, 흥청망청 쓰다",
+    "example_en": "She treated herself to a splurge on designer shoes after the promotion.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14560,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "wimp",
+    "pos": "noun",
+    "meaning_ko": "겁쟁이",
+    "example_en": "Don't be such a wimp — the water is not even that cold.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14560,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "ballerina",
+    "pos": "noun",
+    "meaning_ko": "발레리나",
+    "example_en": "The young ballerina spun gracefully across the stage during her solo.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14607,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "incision",
+    "pos": "noun",
+    "meaning_ko": "절개, 절개 부위 (의학)",
+    "example_en": "The surgeon made a small incision just below the patient's ribcage.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14625,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "opportunist",
+    "pos": "noun",
+    "meaning_ko": "기회주의자",
+    "example_en": "Police described the burglary as an opportunist crime by someone passing by.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14625,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "ballast",
+    "pos": "noun",
+    "meaning_ko": "(배·기구의) 바닥짐 — 안정을 위해 싣는 무거운 짐",
+    "example_en": "Sandbags were added as ballast to keep the hot-air balloon stable.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14646,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "earthworm",
+    "pos": "noun",
+    "meaning_ko": "지렁이",
+    "example_en": "After the rain, an earthworm wriggled across the wet pavement.",
+    "cefr": "C1",
+    "v_level": 9,
+    "rank": 14646,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "nullify",
+    "pos": "verb",
+    "meaning_ko": "(법·계약을) 법적으로 무효로 만들다",
+    "example_en": "The court moved to nullify the contract due to fraud.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14667,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "jurist",
+    "pos": "noun",
+    "meaning_ko": "법학자, 법률 전문가",
+    "example_en": "The eminent jurist published a treatise on constitutional law.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14680,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "unfaithful",
+    "pos": "adjective",
+    "meaning_ko": "(배우자·연인을 두고) 바람을 피우는, 외도하는",
+    "example_en": "He confessed that he had been unfaithful to his wife for years.",
+    "cefr": "C2",
+    "v_level": 7,
+    "rank": 14680,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "expressionist",
+    "pos": "noun",
+    "meaning_ko": "표현주의자, 표현주의 화가",
+    "example_en": "Munch is regarded as a pioneering expressionist of the early twentieth century.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14714,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "airstrip",
+    "pos": "noun",
+    "meaning_ko": "활주로",
+    "example_en": "The small plane landed on a grassy airstrip in the jungle.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14756,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "couplet",
+    "pos": "noun",
+    "meaning_ko": "2행 연구",
+    "example_en": "The poem ends with a rhyming couplet that summarises its theme.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14776,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "montage",
+    "pos": "noun",
+    "meaning_ko": "(영화) 몽타주 장면 — 짧은 장면들을 이어 붙여 긴 시간·과정을 압축해 보여 주는 부분",
+    "example_en": "The film opens with a montage of childhood memories.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14776,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "senile",
+    "pos": "adjective",
+    "meaning_ko": "노망난, 노쇠한",
+    "example_en": "Her grandfather had become senile and no longer recognised the family.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14776,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "latterly",
+    "pos": "adverb",
+    "meaning_ko": "근래에, 최근에 (격식)",
+    "example_en": "Latterly she has shown a keen interest in classical music.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14801,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "cowardice",
+    "pos": "noun",
+    "meaning_ko": "비겁",
+    "example_en": "He was accused of cowardice for fleeing the battlefield.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14830,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "intercom",
+    "pos": "noun",
+    "meaning_ko": "인터폰",
+    "example_en": "The teacher's voice came through the intercom announcing the schedule change.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 14830,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "epiphany",
+    "pos": "noun",
+    "meaning_ko": "불현듯 찾아오는 깨달음의 순간, 통찰",
+    "example_en": "She had a sudden epiphany about her career path while walking by the river.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14876,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "geothermal",
+    "pos": "adjective",
+    "meaning_ko": "지열의",
+    "example_en": "Iceland produces much of its electricity from geothermal sources.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14895,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "neurosis",
+    "pos": "noun",
+    "meaning_ko": "신경증 (옛 정신의학 용어, 사용 주의)",
+    "example_en": "His childhood trauma developed into a debilitating neurosis.",
+    "cefr": "B2",
+    "v_level": 9,
+    "rank": 14895,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "scorpion",
+    "pos": "noun",
+    "meaning_ko": "전갈",
+    "example_en": "A small scorpion scurried across the desert sand.",
+    "cefr": "C1",
+    "v_level": 8,
+    "rank": 14895,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "upstage",
+    "pos": "adverb",
+    "meaning_ko": "(남의) 주목을 가로채다, 인기를 앗아 가다",
+    "example_en": "The actor moved upstage during his rival's monologue.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14895,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "eatery",
+    "pos": "noun",
+    "meaning_ko": "식당, 음식점",
+    "example_en": "This little eatery serves the best noodles in town.",
+    "cefr": "C2",
+    "v_level": 9,
+    "rank": 14916,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "iodine",
+    "pos": "noun",
+    "meaning_ko": "(화학) 요오드 (I) — 갑상선 호르몬 합성에 필요한 할로겐 원소",
+    "example_en": "The nurse swabbed the wound with iodine before applying the bandage.",
+    "cefr": "C2",
+    "v_level": 8,
+    "rank": 14916,
+    "need": [
+      "korean_learner_note"
+    ]
+  },
+  {
+    "word": "ventilator",
+    "pos": "noun",
+    "meaning_ko": "(의료) 인공호흡기 — 스스로 숨쉬기 힘든 환자의 폐에 공기를 넣고 빼 주는 장치",
+    "example_en": "The critically ill patient was placed on a ventilator overnight.",
+    "cefr": "C2",
+    "v_level": 8,
+    "rank": 14957,
+    "need": [
+      "korean_learner_note"
+    ]
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "word": "nag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrestling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perturbation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evasion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tarnish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mourner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "presentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protestation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ransack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rabble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adversity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blasphemy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confidant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "treasury",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emblem",
+    "verdict": "hold",
+    "why": "노트가 추상적 상징에는 emblem이 아니라 symbol을 쓴다고 나누지만 실제 예문은 평화의 표상이며 상세 뜻에도 상징하는 것이 있어 범위 제한과 충돌한다."
+  },
+  {
+    "word": "continuation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaulted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gossiping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topmost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "momentous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forcible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incomparable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruinous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untimely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sumptuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innermost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discordant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decisively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handiwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foothold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deftly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punctually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shrewdly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unnaturally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offhand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unholy",
+    "verdict": "hold",
+    "why": "예문과 노트는 an unholy mess라는 강조 용법인데 대표 뜻과 상세 뜻은 불경한이라는 종교 뜻만 있어 강조 의미 전달을 확인해야 한다."
+  },
+  {
+    "word": "awry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humbug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "balustrade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "combatant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "storehouse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "simplify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "northwest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imaginative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cessation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "booty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "culminate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indebted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rafter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bashful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbounded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "murky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verdure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desertion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dryly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsatisfied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vigilant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sustenance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perdition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "presumptuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impassable",
+    "verdict": "hold",
+    "why": "노트가 길·지형에만 쓰인다고 한정하지만 상세 뜻에 극복할 수 없는 난관도 포함되어 의미 범위를 확인해야 한다."
+  },
+  {
+    "word": "bulky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exceptionally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lighthearted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magnificently",
+    "verdict": "hold",
+    "why": "예문은 오케스트라가 훌륭하게 연주했다는 평가인데 대표 뜻과 상세 뜻은 웅장하게뿐이고 노트도 크기에만 제한하여 수행의 훌륭함 뜻을 확인해야 한다."
+  },
+  {
+    "word": "spotless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nimbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unanimously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wildness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devoutly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disdainful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appalled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corporal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exhale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replenish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vacation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanctify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "usefulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blaspheme",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "broil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proclamation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patriotism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "counsellor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orgy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hatchet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "espy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admonition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unveil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beaver",
+    "verdict": "no_obvious_issue"
+  }
+]

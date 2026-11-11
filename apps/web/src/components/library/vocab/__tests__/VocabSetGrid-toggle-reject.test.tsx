@@ -73,7 +73,10 @@ window.__act = window.__act || { calls: [], sub: 'ok', unsub: 'ok' }
 window.__pushed = []
 window.confirm = () => true
 const params = new URLSearchParams(window.location.search)
-createRoot(document.getElementById('root')).render(h('main', { style: { padding: 24 } },
+const props = (subbed) => ({ sets: ${JSON.stringify(SETS)}, subscribedIds: subbed, isLoggedIn: true, userVLevel: 0, recommended: [] })
+let root = createRoot(document.getElementById('root'))
+window.__remount = (subbed) => { root.unmount(); root = createRoot(document.getElementById('root')); root.render(h('main', { style: { padding: 24 } }, h(VocabSetGrid, props(subbed)))) }
+root.render(h('main', { style: { padding: 24 } },
   h(VocabSetGrid, { sets: ${JSON.stringify(SETS)}, subscribedIds: params.get('subbed') === 'all' ? ${JSON.stringify(SETS.map((x) => x.id))} : params.get('subbed') ? [${JSON.stringify(SETS[0].id)}] : [], isLoggedIn: true, userVLevel: 0, recommended: [] })))
 window.__ready = true`
 
@@ -323,4 +326,46 @@ describe.runIf(!!CSS)('(f) PC — 실제 앱 CSS 오류 상태 카드', () => {
       }
     }, 60_000)
   }
+})
+
+describe('기본(묶음 · 선반) 진입의 담기 성공 — 2026-11-11 실환경 J03 에서 토스트가 관찰되지 않아 잠근다', () => {
+  it('(j) 선반 「내 단어장에 추가」 성공 → 단추 「추가됨」 · 성공 토스트(role=status · 추가 완료) 1개 · 오류 없음', async () => {
+    await open({ sub: 'ok' }, false, true)
+    const title = await shelfTitle()
+    await shelfAction().click()
+    await page.waitForFunction(() => !document.querySelector('[data-vocab-action][disabled]'))
+    await page.waitForTimeout(80)
+    expect((await shelfAction().innerText()).trim()).toBe('추가됨')
+    expect(await groupedAlert().count()).toBe(0)
+    const toast = page.getByRole('status').filter({ hasText: '추가 완료' })
+    expect(await toast.count()).toBe(1)
+    expect(await toast.first().innerText()).toContain(title)
+    expect(await toastShown()).toBe(1)
+    expect(await calls()).toEqual(['sub'])
+  })
+})
+
+describe('담기 성공 토스트는 그리드 리마운트를 넘겨 살아남는다 — 2026-11-11 실브라우저 실측(revalidatePath 리마운트로 0.3초 만에 사라짐)', () => {
+  it('(k) 선반 담기 성공 → 리마운트(구독 반영된 props) → 토스트가 다시 떠 있고 단추는 「추가됨」 · 닫으면 다시 마운트해도 안 뜬다', async () => {
+    await open({ sub: 'ok' }, false, true)
+    await shelfAction().click()
+    await page.waitForFunction(() => !document.querySelector('[data-vocab-action][disabled]'))
+    await page.waitForTimeout(80)
+    expect(await toastShown()).toBe(1)
+    const subbed = [SETS[0].id]
+    await page.evaluate((ids) => { (window as unknown as { __remount: (s: string[]) => void }).__remount(ids) }, subbed)
+    await page.locator('[data-vocab-action]').first().waitFor()
+    await page.waitForTimeout(80)
+    expect(await toastShown(), '리마운트 뒤 토스트가 사라졌다').toBe(1)
+    expect(await page.getByRole('status').filter({ hasText: '추가 완료' }).count()).toBe(1)
+    expect((await shelfAction().innerText()).trim()).toBe('추가됨')
+    // 닫기 → 기억도 지워져 다음 리마운트에서 다시 뜨지 않는다
+    await page.getByRole('status').filter({ hasText: '추가 완료' }).getByRole('button').last().click()
+    await page.waitForTimeout(50)
+    expect(await toastShown()).toBe(0)
+    await page.evaluate((ids) => { (window as unknown as { __remount: (s: string[]) => void }).__remount(ids) }, subbed)
+    await page.locator('[data-vocab-action]').first().waitFor()
+    await page.waitForTimeout(80)
+    expect(await toastShown()).toBe(0)
+  })
 })

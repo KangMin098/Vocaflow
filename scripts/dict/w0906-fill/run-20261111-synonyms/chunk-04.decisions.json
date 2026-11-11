@@ -1,0 +1,392 @@
+[
+  {
+    "word": "entrepreneurial",
+    "decision": "skip",
+    "sense": "기업가적인",
+    "why": "enterprising은 가깝지만 두 번째 후보가 경영 일반이나 효율성으로 넓어져 보류한다."
+  },
+  {
+    "word": "socket",
+    "decision": "skip",
+    "sense": "전기 소켓·콘센트",
+    "why": "outlet은 벽 콘센트에는 맞지만 전구 소켓까지 대신할 독립 동의어 두 개를 확정하기 어렵다."
+  },
+  {
+    "word": "hub",
+    "decision": "fill",
+    "sense": "중심지·거점",
+    "why": "두 후보 모두 활동이나 교통이 모이는 중심이라는 명사 뜻으로 겹친다."
+  },
+  {
+    "word": "cardiac",
+    "decision": "skip",
+    "sense": "심장의",
+    "why": "heart-related는 가능하지만 다른 후보는 심혈관이나 순환기로 범위를 바꾸므로 보류한다."
+  },
+  {
+    "word": "blouse",
+    "decision": "skip",
+    "sense": "블라우스",
+    "why": "shirt와 top은 더 넓은 옷 분류여서 동의어로 채우지 않는다."
+  },
+  {
+    "word": "antigen",
+    "decision": "skip",
+    "sense": "항원",
+    "why": "면역 반응 관련어와 항체는 항원 자체의 동의어가 아니다."
+  },
+  {
+    "word": "morpheme",
+    "decision": "skip",
+    "sense": "형태소",
+    "why": "언어 단위라는 설명은 가능하지만 root·affix는 하위 유형이므로 제외한다."
+  },
+  {
+    "word": "ovary",
+    "decision": "skip",
+    "sense": "난소·씨방",
+    "why": "생식 기관이라는 상위어와 다른 생식기관을 동의어로 제시하지 않는다."
+  },
+  {
+    "word": "hillside",
+    "decision": "skip",
+    "sense": "언덕 비탈",
+    "why": "slope는 범위가 넓고 나머지 후보는 지형을 특정하거나 철자 변이여서 보류한다."
+  },
+  {
+    "word": "tasty",
+    "decision": "fill",
+    "sense": "맛있는",
+    "why": "음식의 좋은 맛을 나타내는 형용사 뜻에서 두 후보가 겹친다."
+  },
+  {
+    "word": "mosque",
+    "decision": "skip",
+    "sense": "이슬람 사원",
+    "why": "temple과 place of worship은 종교 범위가 달라 정확한 동의어 두 개가 아니다."
+  },
+  {
+    "word": "genus",
+    "decision": "skip",
+    "sense": "생물 분류의 속",
+    "why": "학습 화면에 대상 뜻 라벨이 없어 보조 뜻의 동의어가 대표 뜻에 붙을 수 있으므로 보류한다."
+  },
+  {
+    "word": "smuggle",
+    "decision": "skip",
+    "sense": "밀수하다·몰래 들여오다",
+    "why": "traffic은 거래 행위가 더 넓고 sneak은 불법 통관을 보장하지 않아 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "hamster",
+    "decision": "skip",
+    "sense": "햄스터",
+    "why": "rodent는 상위 분류이고 다른 설치류 이름은 같은 동물이 아니다."
+  },
+  {
+    "word": "ozone",
+    "decision": "skip",
+    "sense": "오존",
+    "why": "화학종 이름을 oxygen이나 다른 산소 분자의 이름으로 대체할 수 없다."
+  },
+  {
+    "word": "compartment",
+    "decision": "fill",
+    "sense": "공간을 나눈 구획",
+    "why": "전체 공간 속 분리된 부분이라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "ethnicity",
+    "decision": "skip",
+    "sense": "민족성·민족 집단",
+    "why": "race와 nationality는 동일 개념이 아니고 정확한 동의어 두 개를 확정하기 어렵다."
+  },
+  {
+    "word": "liberalism",
+    "decision": "skip",
+    "sense": "정치 사상인 자유주의",
+    "why": "학습 화면에 대상 뜻 라벨이 없어 보조 뜻의 동의어가 대표 뜻에 붙을 수 있으므로 보류한다."
+  },
+  {
+    "word": "reconsider",
+    "decision": "fill",
+    "sense": "재고하다",
+    "why": "앞선 판단이나 결정을 다시 검토한다는 동사 뜻이 일치한다."
+  },
+  {
+    "word": "respiratory",
+    "decision": "skip",
+    "sense": "호흡의·호흡기의",
+    "why": "pulmonary는 폐에 한정되므로 호흡기 전체의 동의어로 채우지 않는다."
+  },
+  {
+    "word": "interviewer",
+    "decision": "skip",
+    "sense": "면접관·인터뷰 진행자",
+    "why": "questioner는 넓고 interrogator는 심문 뉘앙스가 있어 정확한 두 후보를 확보하지 못했다."
+  },
+  {
+    "word": "paperwork",
+    "decision": "fill",
+    "sense": "처리해야 할 서류·문서",
+    "why": "서류 작업이라는 활동 대신 입력의 문서 집합 뜻으로 두 후보를 맞춘다."
+  },
+  {
+    "word": "receptionist",
+    "decision": "skip",
+    "sense": "접수원·안내원",
+    "why": "호텔의 desk clerk은 가능하지만 다른 업종까지 겹치는 독립 후보 두 개가 부족하다."
+  },
+  {
+    "word": "touchdown",
+    "decision": "skip",
+    "sense": "터치다운·착륙 순간",
+    "why": "landing 외에는 득점 일반이나 도착 일반으로 넓어져 같은 뜻 두 개를 만들지 않는다."
+  },
+  {
+    "word": "projector",
+    "decision": "skip",
+    "sense": "프로젝터·영사기",
+    "why": "영사기 종류나 장치 일반을 동의어로 넣지 않는다."
+  },
+  {
+    "word": "mosquito",
+    "decision": "skip",
+    "sense": "모기",
+    "why": "gnat 등 유사 곤충은 모기와 다른 분류이므로 제외한다."
+  },
+  {
+    "word": "clergy",
+    "decision": "fill",
+    "sense": "성직자 계층",
+    "why": "개인 성직자 이름이 아니라 종교 직무 담당자 집합을 나타내는 뜻으로 고른다."
+  },
+  {
+    "word": "hopeless",
+    "decision": "fill",
+    "sense": "가망 없는·절망적인",
+    "why": "희망이 보이지 않는 상황을 꾸미는 형용사 뜻에 맞춘다."
+  },
+  {
+    "word": "spreadsheet",
+    "decision": "skip",
+    "sense": "표 계산 프로그램·파일",
+    "why": "worksheet는 일부 쓰임만 겹치며 프로그램과 표 파일을 모두 대신하는 후보 두 개가 부족하다."
+  },
+  {
+    "word": "niece",
+    "decision": "skip",
+    "sense": "여자 조카",
+    "why": "nephew는 성별이 다르고 relative는 상위어이므로 넣지 않는다."
+  },
+  {
+    "word": "chemotherapy",
+    "decision": "skip",
+    "sense": "화학 요법·항암 치료",
+    "why": "cancer treatment는 다른 치료까지 포함하는 상위어라 동의어로 채우지 않는다."
+  },
+  {
+    "word": "brandy",
+    "decision": "skip",
+    "sense": "브랜디",
+    "why": "cognac은 한 종류이고 spirit은 상위 범주이므로 제외한다."
+  },
+  {
+    "word": "segregate",
+    "decision": "fill",
+    "sense": "집단·종류를 분리·격리하다",
+    "why": "분리 대상으로 나누거나 다른 집단과 떨어뜨리는 동사 뜻에서 겹친다."
+  },
+  {
+    "word": "motel",
+    "decision": "skip",
+    "sense": "모텔",
+    "why": "hotel은 더 넓고 motor hotel만으로는 두 개를 채울 수 없다."
+  },
+  {
+    "word": "biopsy",
+    "decision": "skip",
+    "sense": "생체·조직 검사",
+    "why": "검체 채취 방식이나 검사 일반을 동의어로 제시하지 않는다."
+  },
+  {
+    "word": "seafood",
+    "decision": "skip",
+    "sense": "해산물",
+    "why": "fish와 shellfish는 각각 일부만 가리키므로 동의어로 채우지 않는다."
+  },
+  {
+    "word": "borough",
+    "decision": "skip",
+    "sense": "자치구·행정구",
+    "why": "district는 범위가 더 넓고 municipality는 법적 단위가 달라 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "fungus",
+    "decision": "skip",
+    "sense": "균류·진균",
+    "why": "mushroom과 mold는 균류의 일부여서 일반 균류의 동의어가 아니다."
+  },
+  {
+    "word": "tattoo",
+    "decision": "skip",
+    "sense": "문신",
+    "why": "ink는 속어로 겹치지만 두 번째 후보가 문양 일반이나 시술 방식으로 바뀌어 보류한다."
+  },
+  {
+    "word": "borrower",
+    "decision": "skip",
+    "sense": "차용인",
+    "why": "debtor는 빚을 진 경로가 더 넓고 recipient는 물건을 받는 사람 일반이라 제외한다."
+  },
+  {
+    "word": "viral",
+    "decision": "skip",
+    "sense": "바이러스성의",
+    "why": "infectious와 contagious는 바이러스 이외 원인도 포함해 같은 뜻 두 개를 만들지 않는다."
+  },
+  {
+    "word": "genetically",
+    "decision": "skip",
+    "sense": "유전적으로",
+    "why": "biologically는 더 넓고 hereditarily는 유전적 전달에 치우쳐 보류한다."
+  },
+  {
+    "word": "convoy",
+    "decision": "skip",
+    "sense": "호송대·차량 행렬",
+    "why": "fleet은 호송을 전제하지 않고 escort는 호위 주체나 행위로 달라 보류한다."
+  },
+  {
+    "word": "slab",
+    "decision": "skip",
+    "sense": "두꺼운 평판·큼직한 덩어리",
+    "why": "sheet는 두께가 다르고 block과 chunk는 형태 조건을 놓쳐 보류한다."
+  },
+  {
+    "word": "barracks",
+    "decision": "skip",
+    "sense": "병영·막사",
+    "why": "군사 시설 일반이나 야영지는 병사 숙소와 같지 않아 보류한다."
+  },
+  {
+    "word": "briefcase",
+    "decision": "skip",
+    "sense": "서류용 가방",
+    "why": "bag은 상위어이고 attache case만으로 두 후보를 충족하지 못한다."
+  },
+  {
+    "word": "choreograph",
+    "decision": "fill",
+    "sense": "행사·움직임을 정교히 기획하다",
+    "why": "춤 제작 뜻 대신 입력의 비유적 행사 조율 뜻으로 맞춘다."
+  },
+  {
+    "word": "continuum",
+    "decision": "skip",
+    "sense": "점진적으로 이어지는 연속체",
+    "why": "sequence와 spectrum은 각각 순서·범위에 치우쳐 같은 뜻 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "disparity",
+    "decision": "fill",
+    "sense": "격차·불균형",
+    "why": "대상 사이의 고르지 못한 차이라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "epidemiology",
+    "decision": "skip",
+    "sense": "역학",
+    "why": "public health는 더 넓은 분야이므로 관련 학문명으로 채우지 않는다."
+  },
+  {
+    "word": "explicable",
+    "decision": "fill",
+    "sense": "설명·이해 가능한",
+    "why": "이유를 설명하여 이해할 수 있다는 형용사 뜻에 맞춘다."
+  },
+  {
+    "word": "firefight",
+    "decision": "fill",
+    "sense": "총격전",
+    "why": "총기를 주고받는 전투라는 명사 뜻에서 두 후보가 직접 겹친다."
+  },
+  {
+    "word": "hegemony",
+    "decision": "fill",
+    "sense": "패권·주도권",
+    "why": "다른 집단에 대한 우월한 지배 위치라는 뜻에서 겹친다."
+  },
+  {
+    "word": "holistic",
+    "decision": "skip",
+    "sense": "전체론적인",
+    "why": "integrated는 가깝지만 comprehensive는 단순히 광범위하다는 뜻도 커서 보류한다."
+  },
+  {
+    "word": "ibid",
+    "decision": "skip",
+    "sense": "같은 자료에서",
+    "why": "학술 인용 약호와 의미가 같은 독립 영어 표현 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "incise",
+    "decision": "fill",
+    "sense": "도구로 베거나 새기다",
+    "why": "칼이나 도구로 표면에 절단·새김을 가한다는 동사 뜻에서 겹친다."
+  },
+  {
+    "word": "lantern",
+    "decision": "skip",
+    "sense": "휴대용 등불",
+    "why": "lamp는 상위어이고 torch는 다른 형태를 포함하므로 보류한다."
+  },
+  {
+    "word": "mega",
+    "decision": "fill",
+    "sense": "구어의 거대한",
+    "why": "백만 배 접두사 뜻은 제외하고 입력의 크기 형용사 뜻에 맞춘다."
+  },
+  {
+    "word": "notate",
+    "decision": "skip",
+    "sense": "악보·기호로 기록하다",
+    "why": "학습 화면에 대상 뜻 라벨이 없어 보조 뜻의 동의어가 대표 뜻에 붙을 수 있으므로 보류한다."
+  },
+  {
+    "word": "outskirts",
+    "decision": "fill",
+    "sense": "변두리·외곽",
+    "why": "도시나 지역의 가장자리 부분이라는 명사 뜻에서 겹친다."
+  },
+  {
+    "word": "polymer",
+    "decision": "skip",
+    "sense": "중합체",
+    "why": "macromolecule은 완전히 같은 분류가 아니며 플라스틱은 일부만 가리킨다."
+  },
+  {
+    "word": "pyjamas",
+    "decision": "skip",
+    "sense": "잠옷",
+    "why": "nightwear와 sleepwear는 다른 잠옷 종류도 포함하는 상위어라 제외한다."
+  },
+  {
+    "word": "subdivide",
+    "decision": "skip",
+    "sense": "이미 나뉜 것을 더 작게 나누다",
+    "why": "divide는 추가 분할이라는 조건이 없고 독립된 정확한 후보 둘이 부족하다."
+  },
+  {
+    "word": "trafficked",
+    "decision": "skip",
+    "sense": "불법 거래한",
+    "why": "smuggled는 국경·몰래 반입에 치우치고 traded는 불법성을 잃어 보류한다."
+  },
+  {
+    "word": "tribune",
+    "decision": "skip",
+    "sense": "고대 로마의 호민관",
+    "why": "학습 화면에 대상 뜻 라벨이 없어 보조 뜻의 동의어가 대표 뜻에 붙을 수 있으므로 보류한다."
+  }
+]

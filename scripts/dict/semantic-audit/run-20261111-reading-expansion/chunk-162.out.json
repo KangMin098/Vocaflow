@@ -1,0 +1,407 @@
+[
+  {
+    "word": "chronically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disconcertingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dislocation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faultfinding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glaringly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hesitantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insubstantial",
+    "verdict": "hold",
+    "why": "노트가 양이 적은 식사라는 용법을 배제하는데 insubstantial meal의 사전 용법을 확인한다."
+  },
+  {
+    "word": "leafage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overdid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pontifical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rediscover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repressive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roommate",
+    "verdict": "hold",
+    "why": "노트가 방을 따로 쓰는 주택 동거인을 배제하지만 미국 영어의 roommate 범위와 맞는지 확인한다."
+  },
+  {
+    "word": "sidelight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spiderweb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spyglass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traitress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unequaled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ungraceful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uniquely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "usable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wryly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detailing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stressed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topography",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comfy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grumpy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "washer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erudite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leeway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diva",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dramatize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperilled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parsimonious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gyrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "workaday",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commissariat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opinionated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disrobe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leniency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aplomb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shoelace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airless",
+    "verdict": "hold",
+    "why": "노트는 공기가 없는 공간의 뜻을 부정하지만 상세 뜻에 진공의 뜻이 있어 내부 모순을 확인한다."
+  },
+  {
+    "word": "mignonette",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sibilant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waterline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cress",
+    "verdict": "hold",
+    "why": "샐러드용 cress를 냉이로만 정의한 식물 명칭이 정확한지 식물 원전 확인이 필요하다."
+  },
+  {
+    "word": "a-fishing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antisocial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anywhere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artistry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bacchanalian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baldly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleakly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodcurdling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boastfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "categorically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "complainingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consoler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constrainedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "countermine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cross-eyed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demarcation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devoir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disconnectedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discretionary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effortless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forebore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "groanings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guttering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hairbreadth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hatefully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heartsick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incongruously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inevitability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infiltration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inscrutably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interspace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "journalistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misstep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "northernmost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overflowings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peddlers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penetrable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "portentously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precipitancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recognisable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relighted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reminiscently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retaken",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 다시 잡힌 것으로 한정되지만 예문은 사진을 다시 촬영한 뜻이므로 해당 용법 수록을 확인한다."
+  }
+]

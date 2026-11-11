@@ -1,0 +1,406 @@
+[
+  {
+    "word": "sociable",
+    "verdict": "hold",
+    "why": "노트가 사람 성격에만 쓴다고 제한하지만 상세 뜻에 모임·자리의 화기애애함도 있어 사용 범위 안내를 확인해야 한다."
+  },
+  {
+    "word": "immaterial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diffidence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instructive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twofold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brittle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "despicable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "audibly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleanly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disorderly",
+    "verdict": "hold",
+    "why": "노트가 현재 품사 표시가 어긋났다고 지적하지만 입력의 pos와 상세 뜻은 모두 adjective이므로 이미 정상인 품사를 오류로 가리키는 문구를 확인해야 한다."
+  },
+  {
+    "word": "matted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wilfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incensed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wizard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chastise",
+    "verdict": "hold",
+    "why": "노트가 체벌이 아닌 말로만 꾸짖는다고 설명하지만 chastise에는 특히 역사적으로 육체적 벌을 주는 뜻도 있어 배타적 의미 제한을 확인해야 한다."
+  },
+  {
+    "word": "engulf",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reprimand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disparage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inducement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pique",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speckle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruminate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "advantageous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blindfold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caricature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spangle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppliant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "besought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pounding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "musty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flaunt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "initiative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "festive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metropolis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infatuation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indolence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impregnable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discomfiture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invariable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insatiable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cordiality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inexperience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insidious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matrimonial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absentminded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aspiring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beseeching",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ostentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "responsive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreasoning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "credulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shamefully",
+    "verdict": "hold",
+    "why": "노트가 shamefully와 shamelessly를 정반대라고 하지만 수치스러운 행동과 부끄러움 없는 태도는 동시에 성립할 수 있어 반의 관계 단정을 확인해야 한다."
+  },
+  {
+    "word": "shorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwholesome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amiably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defiantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tightened",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "participation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quoth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hector",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "memorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propensity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mustache",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evince",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banishment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potentially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tamper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drudge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insinuation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reparation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conciliate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misdeed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "denunciation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shortcoming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underlying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lineage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dislodge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beacon",
+    "verdict": "no_obvious_issue"
+  }
+]

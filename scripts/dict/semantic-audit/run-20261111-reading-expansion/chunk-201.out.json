@@ -1,0 +1,410 @@
+[
+  {
+    "word": "dogleg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electroplate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fishtail",
+    "verdict": "hold",
+    "why": "노트가 자동사만 가능하다고 하지만 상세 뜻에는 흔들리게 하다의 타동사도 있어 내부 모순을 확인한다."
+  },
+  {
+    "word": "goby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gonad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "methylene",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narwhal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "needlepoint",
+    "verdict": "hold",
+    "why": "노트가 바늘 끝이라는 뜻을 배제하지만 상세 뜻에 바늘 끝이 명시되어 있어 확인한다."
+  },
+  {
+    "word": "paraprofessional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scabies",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sessile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surefire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "telecommute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uptick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "viburnum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cotyledon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "synergistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repossession",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intransigence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "geodesic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "novella",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reclusive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autocorrelation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bouillabaisse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caesarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compadre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contraindicate",
+    "verdict": "hold",
+    "why": "예문 주어인 Pregnancy가 약물 사용의 금기를 시사하는 능동 타동사인데 대표 번역 금기시되다는 수동 뜻이라 용법 방향을 확인한다."
+  },
+  {
+    "word": "cummerbund",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cuneiform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decontrol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divestiture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doyenne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gherkin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gordian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guv",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impala",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kudu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mignon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mosh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ocelot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oxytocin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peritonitis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polymath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potentiometer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "probative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pruritus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puffball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quartier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scaremonger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tamale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tarpon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amoral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whinge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncontroversial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eggplant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chewy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shallot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newsworthy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hairdo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nirvana",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alyssum",
+    "verdict": "hold",
+    "why": "노트가 첫 음절 강세로 안내하는데 표준 alyssum의 강세 위치를 확인한다."
+  },
+  {
+    "word": "bassinet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bioscience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "butty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calamine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cardiorespiratory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carillon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equerries",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gabardine",
+    "verdict": "hold",
+    "why": "노트가 옷 종류 뜻을 배제하지만 상세 뜻에는 개버딘 외투·망토가 있어 확인한다."
+  },
+  {
+    "word": "knockoff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "louche",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "minestrone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shebang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terabyte",
+    "verdict": "hold",
+    "why": "상세 뜻의 1,024 기가바이트와 1조 바이트 병기가 십진 TB와 이진 단위의 구별을 흐리는지 공식 단위 원전 확인이 필요하다."
+  },
+  {
+    "word": "totting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vasopressin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bacteriophage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biodegradable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inhaler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vibrancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "provocatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symbiosis",
+    "verdict": "hold",
+    "why": "대표·상세 정의가 상호 이익만으로 한정되어 기생·편리공생도 포괄하는 생물학적 공생의 범위와 맞는지 확인한다."
+  },
+  {
+    "word": "groundnut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "submersible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reheat",
+    "verdict": "hold",
+    "why": "노트가 이미 조리된 음식만을 목적어로 허용하는데 일반 재가열 의미에 맞는 제한인지 확인한다."
+  },
+  {
+    "word": "substructure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fascia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "optician",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abnegate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambidextrous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aniline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banzai",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bejeweled",
+    "verdict": "no_obvious_issue"
+  }
+]

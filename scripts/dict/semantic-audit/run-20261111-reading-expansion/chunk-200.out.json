@@ -1,0 +1,405 @@
+[
+  {
+    "word": "crewcut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "declarative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decontaminate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electrophoresis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flashpoint",
+    "verdict": "hold",
+    "why": "인화점과 발화점을 함께 뜻풀이하여 외부 점화원 없이 발화하는 온도와 혼동될 수 있어 확인이 필요하다."
+  },
+  {
+    "word": "fudging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "groundswell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lamina",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masochistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matrilineal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maxima",
+    "verdict": "hold",
+    "why": "세부 뜻에서 maxima를 영어 maxim의 복수형으로 설명하는 부분은 실제 영어 복수 maxims와 맞지 않아 확인이 필요하다."
+  },
+  {
+    "word": "outage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overgrazed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patristic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phenol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shenanigan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "striate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "testes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wuthering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joystick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "checkout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subjunctive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aortic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "argon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "britches",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carboniferous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "classificatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cowrie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dolomite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ferrous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flatulent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gumbo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lasagne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neuroscientist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outplay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oversupply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sharia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snazzy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "souk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tellingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sleazy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egalitarianism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alfalfa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "internationalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "internationalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lyricist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bootleg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "committal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extrovert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vandalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allspice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "applicator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atomistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bummer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comedienne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conquistador",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "couloir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gastroenteritis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hectors",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "herringbone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incommunicado",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lieder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lignite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pintail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "piste",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pompom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "postpartum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruckus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scallion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppurate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "svelte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teleworking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whoopee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yodel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yogi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absenteeism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panache",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bouncy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symphonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "addendum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topsoil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saxophonist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anaphylaxis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apostolate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bigmouth",
+    "verdict": "hold",
+    "why": "세부 형용사 뜻이 별도 표제어 bigmouthed의 의미를 옮겨 적은 것으로 보이며 해당 형용사 용법 확인이 필요하다."
+  },
+  {
+    "word": "civvy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comfrey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coterminous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diorama",
+    "verdict": "no_obvious_issue"
+  }
+]

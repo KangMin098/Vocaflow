@@ -1,0 +1,3820 @@
+{
+  "candidates": [
+    {
+      "before": {
+        "id": "eccc5847-302f-42fb-83b0-6e87c6872af3",
+        "set_id": "33457661-819c-4eed-a104-02672fe2c69e",
+        "word": "dispersal",
+        "lemma": "dispersal",
+        "meaning_ko": "분산, 해산",
+        "example_en": "Wind helps in the dispersal of seeds from the trees.",
+        "part_of_speech": "adjective",
+        "definitions_ko_full": null,
+        "source_sentence": "Five features define the form of corporate cities: dispersal of population in suburbs, high-rise apartment buildings, isolated industrial parks, downtown cores of office towers, and suburban shopping malls."
+      },
+      "changes": [
+        {
+          "column": "part_of_speech",
+          "from": "adjective",
+          "to": "noun"
+        }
+      ],
+      "why": "인구가 교외로 분산되는 명사 뜻이 분명하고 현재 adjective는 사전의 잘못된 품사와 일치한다."
+    },
+    {
+      "before": {
+        "id": "b0eab77c-0f20-4b27-a181-9862f3394066",
+        "set_id": "0b1a2706-ef58-44a8-b5f2-91b52d7bdfda",
+        "word": "doge",
+        "lemma": "doge",
+        "meaning_ko": "도제(베네치아·제노바 공국의 최고 통치자); (인터넷) 시바견 밈",
+        "example_en": "The doge of Venice once held immense political and ceremonial power.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "In the midst of the waters, free, indigent, laborious, and inaccessible, they gradually coalesced into a republic; the first foundations of Venice were laid in the island of Rialto; and the annual election of the twelve tribunes was superseded by the permanent office of a duke or doge."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "도제(베네치아·제노바 공국의 최고 통치자); (인터넷) 시바견 밈",
+          "to": "도제(베네치아·제노바 공화국의 최고 통치자); (인터넷) 시바견 밈"
+        }
+      ],
+      "why": "베네치아가 공화국으로 성장하며 도제 직책을 둔 역사 문맥이고 현재 공국 오류 문자열이 사전 원값과 일치한다."
+    },
+    {
+      "before": {
+        "id": "9607796e-b0ff-4b85-b8a9-6422e767dc59",
+        "set_id": "1c7f7fa7-c8dc-43c6-b37b-99171cfa9cb9",
+        "word": "fumitory",
+        "lemma": "fumitory",
+        "meaning_ko": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+        "example_en": "Fumitory often appears as a weed in cultivated fields and along hedgerows.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The darnel, hemlock and rank fumitory"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+          "to": "Fumaria속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)"
+        }
+      ],
+      "why": "독보리·독미나리와 함께 열거된 실제 풀 fumitory로 Fumaria 식물 뜻이 맞고 현재 현호색속 오역이 상세 뜻의 오류 원값과 일치한다."
+    },
+    {
+      "before": {
+        "id": "a1ca9c9d-104b-4abe-b07a-b805acb0fbe3",
+        "set_id": "2599233d-67b2-4433-b4d2-ab5182766008",
+        "word": "over-educated",
+        "lemma": "over-educated",
+        "meaning_ko": "지나치게 교육받은, 박식한 척하는",
+        "example_en": "He felt over-educated for the simple job he had taken that summer.",
+        "part_of_speech": "adjective",
+        "definitions_ko_full": null,
+        "source_sentence": "And have we not decided that our rulers must neither be so uneducated as to have no fixed rule of life, nor so over-educated as to be unwilling to leave their paradise for the business of the world?"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "지나치게 교육받은, 박식한 척하는",
+          "to": "지나치게 교육받은"
+        }
+      ],
+      "why": "실무에 나오지 않을 정도로 교육이 과도한 통치자의 상태를 말하며 박식한 척하는 행위 뜻은 아니다. 오류 원값과 일치한다."
+    },
+    {
+      "before": {
+        "id": "a2bc793e-7037-4edd-9652-797cfd8293ad",
+        "set_id": "907965da-7470-4ab2-a647-04d0bc8fb128",
+        "word": "over-educated",
+        "lemma": "over-educated",
+        "meaning_ko": "지나치게 교육받은, 박식한 척하는",
+        "example_en": "He felt over-educated for the simple job he had taken that summer.",
+        "part_of_speech": "adjective",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I have heard, my dear friend, that a person can become over-educated; and although I have a high respect for brains, no matter how they may be arranged or classified, I begin to suspect that yours are slightly tangled."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "지나치게 교육받은, 박식한 척하는",
+          "to": "지나치게 교육받은"
+        }
+      ],
+      "why": "교육을 너무 받아 머리가 복잡해졌다는 문맥으로 과도한 교육 뜻이 맞고 박식한 척한다는 뜻은 아니다."
+    },
+    {
+      "before": {
+        "id": "51da5fe1-1a05-4b50-b737-56d85b1c8f98",
+        "set_id": "e0389030-bab3-4953-bfab-99308adca4a6",
+        "word": "redistribution",
+        "lemma": "redistribution",
+        "meaning_ko": "분배",
+        "example_en": "The redistribution of wealth is a complex social issue.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "So to grasp the total process of redistribution of matter and motion as to see simultaneously its several necessary results in their actual interdependence is scarcely possible."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "분배",
+          "to": "재분배"
+        }
+      ],
+      "why": "물질과 운동이 다시 나뉘어 배치되는 재분배 문맥이고 현재 분배 문자열이 사전 오류 원값과 일치한다."
+    },
+    {
+      "before": {
+        "id": "f758d466-6ddd-438d-b5eb-70009bbc7b6a",
+        "set_id": "fd830d40-7111-403f-b885-0b7dc2a21650",
+        "word": "renegotiation",
+        "lemma": "renegotiation",
+        "meaning_ko": "협상",
+        "example_en": "The renegotiation of the contract took several days.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "These arrangements would be subject to continual renegotiation."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "협상",
+          "to": "재협상"
+        }
+      ],
+      "why": "합의 사항을 지속적으로 다시 협상한다는 뜻이 명확하고 현재 협상 원값에 빠진 재-를 보완한다."
+    },
+    {
+      "before": {
+        "id": "2463eb4d-e28f-472e-81d0-25f571b241f8",
+        "set_id": "1db83cef-b47c-42d3-9c3e-b96d78548100",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The richest town in the world, the biggest port, the greatest manufacturing town, the Imperial city⁠--the centre of civilisation, the heart of the world!"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "도시를 문명의 중심으로 부르는 문맥으로 문명화 과정만을 뜻하지 않는다."
+    },
+    {
+      "before": {
+        "id": "25952ad5-5b44-458b-acd7-faea93b79779",
+        "set_id": "141b2f40-de61-4564-9b69-4e2308007a72",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Plato (Laws III 676 following) and Aristotle (Metaphysics XI 8, §§ 19, 20) may have been more right than we imagine in supposing that some forms of civilisation were discovered and lost several times over."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "발견되고 소실된 여러 형태의 문명이라는 사회·문화 뜻이 분명하다."
+    },
+    {
+      "before": {
+        "id": "270a072f-da38-4585-bcb8-fd8af846dcbc",
+        "set_id": "41854de4-f89e-47d9-804e-24fb5402c3fd",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Fain would we remain barbarians, if our claim to civilisation were to be based on the gruesome glory of war."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "야만인과 대조되는 문명의 상태를 논하여 문명 뜻 보완이 맞는다."
+    },
+    {
+      "before": {
+        "id": "2db33931-bddf-425c-97b1-83467d102cca",
+        "set_id": "8bcaabfc-7c13-4e2d-b31b-3d2d2c47267c",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Early the next morning (or early, that is, for Roger; say half-past ten), in a bleak spot somewhere beyond the bounds of civilisation, in short in Acton, Roger found himself parleying with a young woman in the offices of the Anglo-Eastern Perfumery Company."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "도시 밖을 문명 세계의 경계 너머로 비유한 문맥이다."
+    },
+    {
+      "before": {
+        "id": "348f371f-cd1d-4e87-9420-1082739bc589",
+        "set_id": "5f425a02-93ff-459f-84b1-735d87b18867",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "In short, the yet unfinished and unopened Railroad was in progress; and, from the very core of all this dire disorder, trailed smoothly away, upon its mighty course of civilisation and improvement."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "철도가 문명과 발전을 가져온다는 문맥이며 문명 뜻이 적용된다."
+    },
+    {
+      "before": {
+        "id": "50d49c94-13bf-4082-ad19-af3dc7f4e318",
+        "set_id": "8813e30d-a49a-4ce9-8ff0-c4de1f19e22f",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "While she was burning the furniture, and tearing down the pretty curtains in her unreasoning hate of those signs of civilisation, Almayer, cowed by these outbursts of savage nature, meditated in silence on the best way of getting rid of her."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "가구·커튼을 문명의 징표라고 지칭하여 문명 뜻 보완이 맞는다."
+    },
+    {
+      "before": {
+        "id": "52c673e9-264e-44a4-a88d-62209530be4c",
+        "set_id": "70977910-1200-4708-84ba-8e958e5939ba",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Evidently she had been unfit to live, without any strength of purpose, an easy prey to habits, one of the wrecks on which civilisation has been reared."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "문명이 사람들의 희생 위에 세워졌다는 사회적 문명 뜻이다."
+    },
+    {
+      "before": {
+        "id": "58d4d377-db46-452b-8d1a-4a677c32c5f9",
+        "set_id": "490d1104-49ba-4969-9c0d-4bc296de0807",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Fellows like those are forever talking of civilisation."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "문명에 관해 말하는 사람들을 지칭하여 일반 명사 문명 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "58d73d10-f64a-468f-bc07-9c1c055aee2b",
+        "set_id": "5991ce33-f685-4335-99e9-967d181b9d09",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Poverty, drunkenness, vice, all the horrors and terrors of our civilisation seized upon his mind, and urged him forward to new fields of action and new fields of thought."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "우리 문명의 빈곤·악덕을 열거하므로 사회·문화로서의 문명이다."
+    },
+    {
+      "before": {
+        "id": "675dd58f-3f07-4e64-9b25-3501c80d702e",
+        "set_id": "7b516563-ad47-4574-8db1-17e158fc2945",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "You had a feeling in that black and bitter night that civilisation, ashamed of its artificiality, cowered before the fury of elemental things."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "문명을 의인화해 자연의 힘과 대조하여 문명 뜻이 분명하다."
+    },
+    {
+      "before": {
+        "id": "711a3d43-c65b-412e-8e67-0ca933c5fbc0",
+        "set_id": "391a7eb8-2267-44d3-a1e1-132cab551374",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "A lot of interest Bangkok, or the ruins of a forgotten civilisation, would be to him."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "잊힌 문명의 유적을 뜻하므로 문명화만으로는 부족하다."
+    },
+    {
+      "before": {
+        "id": "7404107e-d15f-4b93-914f-f094b7309472",
+        "set_id": "4ac33360-18ba-47e1-8f8d-543b440ec9bd",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "A pair of wicker armchairs by the fireside invited one to warm one's hands at a grate full of gilt shavings; a great lamp swung above the table⁠--the kind of lamp which makes the light of civilisation across dark fields to one walking in the country."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "들판의 어둠과 대비되는 문명의 불빛이라는 비유로 문명 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "7c052b12-78a1-4e3a-a56b-bc8d9ee0b1c8",
+        "set_id": "1ed06d20-f1f6-4182-8ee7-2d001f5ca50a",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Already 700 out of the 1,000 millions of our race have perished, and the empires of civilisation have crumbled like sand-castles in a horror of anarchy."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "무너진 문명의 제국들을 말하여 문명·사회 체계 뜻이 분명하다."
+    },
+    {
+      "before": {
+        "id": "7c2662d1-8336-422b-8b5c-d5adb55d14c0",
+        "set_id": "497983c0-74f1-4b81-9de3-a5b06ea13c85",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "And this function is particularly important in our modern world, of which the whole civilisation is, to a much greater degree than the civilisation of Greece and Rome, mechanical and external, and tends constantly to become more so."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "현대 문명과 그리스·로마 문명을 비교하는 동일 뜻 문맥이다."
+    },
+    {
+      "before": {
+        "id": "8b86c133-b349-4914-bef4-dc3d8c860600",
+        "set_id": "f7101c3e-8027-4bee-8721-475a6310787c",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "You must persuade him to come back to civilisation."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "문명 세계로 돌아오라고 권하는 장소적 비유 문맥이다."
+    },
+    {
+      "before": {
+        "id": "982c8c14-3a93-475c-b9bd-347837fc6f4c",
+        "set_id": "0951b8bb-39cc-4dfd-9f42-3bddfde7984d",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Then Ernest sent his small stock of goods to Debenham's, gave up the house he had taken two and a half years previously, and returned to civilisation."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "집과 물건을 정리하고 문명 세계로 돌아왔다는 뜻이다."
+    },
+    {
+      "before": {
+        "id": "a4a424e8-7a66-4252-a2e1-aa569470d6be",
+        "set_id": "2f17430a-f51f-4b67-b3a3-431e86eb78f2",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "In the central portion of the great North American Continent there lies an arid and repulsive desert, which for many a long year served as a barrier against the advance of civilisation."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "사막이 문명의 진출을 막았다는 문명 확장 문맥이다."
+    },
+    {
+      "before": {
+        "id": "a6630e2f-5a9d-47b4-bc7a-c9271ddf8cfd",
+        "set_id": "47bad1e6-8674-40e0-ba34-46206b06aa9c",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Of course, as you know, we hadn't met for so long that we were practically strangers and she knew the ways of civilisation better than me, and I gave her a pretty free hand in setting up the establishment."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "문명 세계의 생활 방식을 안다는 사회·문화 뜻이다."
+    },
+    {
+      "before": {
+        "id": "ab339f0a-ec41-4225-9a2a-172d885f3094",
+        "set_id": "7c5dca57-4587-4fd4-b83e-8502b39f7055",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The spirit was braced by the thought that here, to the furthest eternity of civilisation more and more intricate, simple and strong souls would always find solace and repose."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "점점 복잡해지는 문명을 논하여 문명 뜻의 보완과 맞는다."
+    },
+    {
+      "before": {
+        "id": "acfb7336-5628-48d4-bf19-7c176d67329a",
+        "set_id": "9977e2f8-633c-4dc2-ac09-83007d2a65f4",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "They appeared to live in a crazy maze of plans, hopes, dangers, enterprises, ahead of civilisation, in the dark places of the sea; and their death was the only event of their fantastic existence that seemed to have a reasonable certitude of achievement."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "문명 세계 밖 바다의 위험한 생활과 대비하므로 문명 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "b8672326-8b08-46a6-ab77-1a659e11850d",
+        "set_id": "65ac9c48-65b5-4d43-b49f-b33d275d70e1",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "What is precious to us is civilisation; yes, yes, sir, its fruits are precious to us."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "문명의 결실이 귀중하다고 말하는 일반 문명 뜻이다."
+    },
+    {
+      "before": {
+        "id": "bdc03afc-15ef-4cd6-8542-c522d474299d",
+        "set_id": "1395b64c-f346-4b02-b03f-b930308ba868",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Comfort is the only thing our civilisation can give us."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "우리 문명이 제공하는 안락함이라는 사회적 문명 뜻이다."
+    },
+    {
+      "before": {
+        "id": "be0262a6-32aa-4431-8bda-3aef80ec5008",
+        "set_id": "a71cc0bb-2cb6-40ff-9ae4-25e748a4d1f7",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Still the future of civilisation lies, he thought, in the hands of young men like that; of young men such as he was, thirty years ago; with their love of abstract principles; getting books sent out to them all the way from London to a peak in the Himalayas; reading science; reading philosophy."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "젊은 세대에게 달린 문명의 미래를 논하여 문명 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "bfc8f826-5bb2-49f7-9c91-e997f8f5a66e",
+        "set_id": "59f4666f-2eef-478b-822f-3b7e49e6306d",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Marriage is, indeed, the first and most important institution of human existence⁠--the foundation of all civilisation and culture⁠--the root of church and state."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "결혼을 문명·문화의 토대라고 설명하는 문명 뜻 문맥이다."
+    },
+    {
+      "before": {
+        "id": "c9b39675-cd31-4b16-abbd-29edb303156d",
+        "set_id": "d7352b6c-c90f-4d40-9f32-eb32a48e717d",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "But this will be the end of our civilisation, when people will not work because work has become so intolerable to their senses, it nauseates them too much, they would rather starve."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "우리 문명의 종말을 예상하는 문장으로 사회적 문명 뜻이다."
+    },
+    {
+      "before": {
+        "id": "d9e65cc0-fc32-49c3-a886-4250a24918ae",
+        "set_id": "122f156f-5796-4d3d-94be-9e9fdcb4a1ed",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"How it happens that men here are ignorant of tools and arts, and have no civilisation, and yet contrive to be social in their habits and wise in their thoughts.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "도구·기술의 부재와 문명을 연결하여 문명 뜻 보완이 맞는다."
+    },
+    {
+      "before": {
+        "id": "e18c9810-d0d9-4e2a-b444-f889c077d84c",
+        "set_id": "bfb8f896-fb51-4475-8b7d-09b7afcc06ea",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Why am I here now, an outcast from civilisation, instead of being a happy man enjoying all the pleasures of London?"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "런던의 즐거움과 문명 세계에서의 추방을 대조한다."
+    },
+    {
+      "before": {
+        "id": "e291a9e5-4ca7-434d-9fa5-6bb965be8c25",
+        "set_id": "e11362ff-28dc-4dbe-a0e1-2193b1ece298",
+        "word": "civilisation",
+        "lemma": "civilisation",
+        "meaning_ko": "문명화",
+        "example_en": "Ancient Egyptian civilisation lasted thousands of years.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "It is a pathetic sight and a striking example of the complexity introduced into the emotions by a high state of civilisation, the sight of a fashionably dressed female in grief."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "문명화",
+          "to": "문명, 문명화"
+        }
+      ],
+      "why": "높은 문명 상태가 감정을 복잡하게 한다는 상태·문명 뜻이다."
+    },
+    {
+      "before": {
+        "id": "94c09606-235e-42b8-b443-c144a3b0f227",
+        "set_id": "e7c87d23-a721-4c2b-a741-3a4ee70d954a",
+        "word": "cumin",
+        "lemma": "cumin",
+        "meaning_ko": "쿠민, 회향풀 향신료",
+        "example_en": "Add a teaspoon of ground cumin to deepen the curry's flavor.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "One might even, if anxious to make a quintette, add yet another instrument⁠--the harp, mimicked with a sufficiently close approximation by the keen savour, the silvery note, clear and self-sufficing, of dry cumin."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "쿠민, 회향풀 향신료",
+          "to": "쿠민, 쿠민 씨 향신료"
+        }
+      ],
+      "why": "dry cumin의 향미를 악기에 비유하여 쿠민 향신료 뜻이 직접 확인된다."
+    },
+    {
+      "before": {
+        "id": "0758a04d-0636-421a-9b32-6520c2211097",
+        "set_id": "55c909d2-63ad-4056-adf6-105877c8fbbd",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Gilbert, having tried to please both sides, succeeded, as is usual and eminently right, in pleasing neither."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "eminently right가 옳음을 크게 강조하는 정도 부사이다."
+    },
+    {
+      "before": {
+        "id": "09501cd6-77e6-44c4-aa04-fdfca196834e",
+        "set_id": "037aebc6-5af2-456f-b2a4-aa4f9480006b",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Which proves that our language is eminently adapted for music,\" said Adrien."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "음악에 매우 적합하다는 eminently adapted의 강조 뜻이다."
+    },
+    {
+      "before": {
+        "id": "13fa56b9-f317-4107-816d-db66503ae566",
+        "set_id": "1cf457ef-e918-4e9d-b425-1e18fbfe6ab5",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "was not Aristides (I had rather instance in the Greeks than ourselves) banished his country for being eminently just?"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "매우 정의로웠다는 eminently just 문맥으로 저명함의 뜻이 아니다."
+    },
+    {
+      "before": {
+        "id": "1b323f8f-3c8c-4461-aad3-9e5efcfe8ad3",
+        "set_id": "cf18257a-f3b8-4f2c-ad96-a355ca2117cc",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Old Miss Fawley's fuel-house was dry, and eminently practicable; and she seemed willing to give the instrument standing-room there."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "실행하기에 매우 적절한 연료 창고를 묘사하는 정도 부사이다."
+    },
+    {
+      "before": {
+        "id": "291250ea-1cd0-4170-a1b6-e0f8749d3aaf",
+        "set_id": "ea9142b4-e6a7-4238-b1fe-171f52728ea9",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Mercy, mercy, unbounded mercy, was still my plea, though his repeated opposition of justice to it, in a manner silenced that plea: and what would I have given to have had rise in my mind, one good, eminently good action to have remembered him of, in order to combat his fears with it?"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "eminently good action은 매우 훌륭한 행동을 뜻한다."
+    },
+    {
+      "before": {
+        "id": "2a0e963e-eceb-474f-a08a-a1ab20753070",
+        "set_id": "8e968403-8799-4adf-86c6-222e7efbf260",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Harry, who as I have said was an eminently practical boy, suggested to Pharaoh that he should go and sit outside the skerm in the moonlight as a sort of bait, assuring him that he would have nothing to fear, as we should certainly kill the lioness before she killed him."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "eminently practical boy가 매우 실용적인 성향을 강조한다."
+    },
+    {
+      "before": {
+        "id": "409372d8-5641-4599-870c-bd6e45def351",
+        "set_id": "613699b7-baab-4fa2-8bcf-c367c64aec74",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Still, Niafer, it is eminently necessary for us to be placating the Philistines in all respects, in this delicate matter of your having a baby.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "매우 필요하다는 eminently necessary 문맥으로 정도 부사 교정이 맞는다."
+    },
+    {
+      "before": {
+        "id": "42c2fce6-4362-4213-8256-7af82ae22ff0",
+        "set_id": "2da60641-1727-4966-9d90-1b78b0285463",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "However this might be, he soon afterwards married Maria de Vellorno, a young lady eminently beautiful, but of a character very opposite to that of her predecessor."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "매우 아름다운 여성을 묘사하는 eminently beautiful 용례이다."
+    },
+    {
+      "before": {
+        "id": "5c738508-882f-46ac-8ff6-f6c7ef50f8d3",
+        "set_id": "be9a3a74-f88d-41a5-91e6-80e8e803a625",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "In reality, whatever may be thought of their conclusions, both the occasion and the purpose of scholastic speculations upon economic questions were eminently practical."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "학문적 사색의 목적이 매우 실용적이었다는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "639eec36-6a92-46a1-b69c-1c7828231fab",
+        "set_id": "b88d95f5-abc0-48c1-87cf-d03d331be59e",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Your method seems to me eminently creative⁠--he has already begun to try to improvise a little."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "방법이 매우 창조적이라는 eminently creative의 정도 뜻이다."
+    },
+    {
+      "before": {
+        "id": "7a2c65c7-208f-4691-9098-f20e57106741",
+        "set_id": "32ad7ced-65ea-4742-bdf3-685a84ee94e4",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Such was the feminine portion of the house-party at Redwold Towers, and it was to this party that John Vansittart had succeeded in making himself eminently agreeable."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "상대에게 매우 호감 있게 행동했다는 eminently agreeable 용례이다."
+    },
+    {
+      "before": {
+        "id": "7d5ae4d4-a9ed-4ad8-811f-3bba54b0ba03",
+        "set_id": "c378a260-2fc2-4bce-97fe-61a46f1490f5",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "And yet the tragedy by Pedro de Moya was eminently successful, though they had predicted its entire miscarriage."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "비극 작품이 매우 성공했다는 eminently successful의 강조 뜻이다."
+    },
+    {
+      "before": {
+        "id": "89fafd03-79b8-4572-a1c0-b78e0a0b3379",
+        "set_id": "6d7a7b49-2781-447c-b41e-1033aa0f9635",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Her mouth was small and rosy; and although her underlip, like that of all princes of the House of Austria, protruded slightly beyond the other, it was eminently lovely in its smile, but as profoundly disdainful in its contempt."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "미소가 매우 아름답다는 eminently lovely의 강조 용례이다."
+    },
+    {
+      "before": {
+        "id": "8cc8ca0f-6077-45a1-accb-e927b90d74ae",
+        "set_id": "96456c74-d334-4233-995c-054b5779d792",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Everything would be eminently satisfactory.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "모든 일이 매우 만족스럽다는 satisfactory의 정도 부사이다."
+    },
+    {
+      "before": {
+        "id": "8f5369e4-3653-4412-b7bf-ba8d5426ff37",
+        "set_id": "d17c99fe-5c6a-4852-8ea6-ea86644499d7",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "It is eminently undesirable that Japanese and Americans should attempt to live together in masses; any such attempt would be sure to result disastrously, and the farseeing statesmen of both countries should join to prevent it."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "undesirable의 정도를 강조한 용례로 좋고 나쁜 평가와 무관하게 매우라는 뜻이다."
+    },
+    {
+      "before": {
+        "id": "8ff22e60-7ffe-45c0-9734-5259fba2e76b",
+        "set_id": "afe74068-84b4-4c2d-9f7d-e355fbc3cdf6",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The lardy-cake eminently fulfilled these conditions; they put a trifle of sugar and spice in it, to set it going as it were, and the rest depended on the strength of the digestion."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "조건을 매우 충족했다는 fulfilled의 강한 정도 표현이다."
+    },
+    {
+      "before": {
+        "id": "985914c8-9cf6-4c89-ba02-7f96af782c42",
+        "set_id": "d91f38c2-66b5-4c19-b8c7-e78c8dbd7224",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "That the whole character and spirit of our religion are eminently and peculiarly peaceful, and that it is opposed, in all its principles, to carnage and devastation, cannot be disputed."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "종교의 성격이 매우 평화롭다고 강조하는 정도 부사이다."
+    },
+    {
+      "before": {
+        "id": "9f4aa70b-0154-4df0-8701-aef1beb7df84",
+        "set_id": "4f5d6dcf-2ae7-4f0a-9d96-380ed8ae741e",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "What \"the thing\" was, I never could find out, but it must have been something eminently dull and tiresome."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "무언가 매우 따분하고 지루했다고 묘사하는 강조 뜻이다."
+    },
+    {
+      "before": {
+        "id": "a2c2bbe6-00fc-4ef6-8d13-573f53e354ac",
+        "set_id": "b862cb4f-1ed2-4945-9aaf-7f1279046e73",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Only this degeneration, which was carried further after Tertullian's death by his pupil St. Cyprian, by Arnobius, by the muddy Lactantius, was eminently unattractive."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "매우 매력 없다는 unattractive의 정도를 강조한다."
+    },
+    {
+      "before": {
+        "id": "a2d2d8d8-c4d6-4077-bec9-6f7568c94bc7",
+        "set_id": "70f14a5c-7a2a-4c7d-a867-fea0817a33e1",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "He advised the chief officer what he had done with his charge, and that the contents of the parcel were eminently precious and delicate."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "물건이 매우 귀하고 섬세하다고 강조하는 정도 부사이다."
+    },
+    {
+      "before": {
+        "id": "a7a8ab32-ff02-49b6-8f81-a710e0f61b4a",
+        "set_id": "61d27af3-c71a-4ba7-9d72-afde9e79c708",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "But success in solving this problem is eminently a matter of approximation."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "문제 해결이 상당히 근사에 달렸다는 정도 강조 용례이다."
+    },
+    {
+      "before": {
+        "id": "ab94c7b7-3b49-4159-b650-37fb64cf76f9",
+        "set_id": "4a26dce3-3dce-4218-a1c5-99e1fd231095",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I will take lessons from her; she had managed to make a peer of France of that eminently ordinary person her husband, and a dullard into a power in the land."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "매우 평범한 남편이라는 ordinary의 강조 뜻이다."
+    },
+    {
+      "before": {
+        "id": "ac04c5b8-6e83-4ded-aae1-3332a7a5579e",
+        "set_id": "1e11293c-9a3b-49f3-bef9-52a07d7534ae",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I agree with you eminently,\" he writes, in a later letter, \"in your doctrine of filtration."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "의견에 매우 동의한다는 agree의 정도 강조 용례이다."
+    },
+    {
+      "before": {
+        "id": "bb632a93-b2a3-4a3e-b643-44f83e789851",
+        "set_id": "67c1a93f-22e5-45dd-8480-38bc49a1f56a",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "He had thought it rather a shrewd and clever stroke, he remembered, at the time⁠--a vengeance eminently just."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "복수가 매우 정당했다고 회고하는 just의 강조 용례이다."
+    },
+    {
+      "before": {
+        "id": "c2f2f4fe-1590-4a82-a00c-e703086681d2",
+        "set_id": "389add67-99c0-481c-a6c3-f90dc660385c",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "When this has been accomplished, God has done all that he ever does for a state which he desires to be eminently prosperous; He has done second best for a state in which there are two such rulers, and third best for a state in which there are three."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "국가가 매우 번성하기를 바란다는 prosperous의 강조 뜻이다."
+    },
+    {
+      "before": {
+        "id": "cadbd766-098f-4158-a5c4-78e088579b3f",
+        "set_id": "f16d117e-4ace-4f65-98f8-64be5f8445ff",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Their type was more that of the most robust Italians than any other; their manners also were eminently Italian, in their entire unconsciousness of self."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "행동 양식이 매우 이탈리아적이라고 성질을 강조하는 용례이다."
+    },
+    {
+      "before": {
+        "id": "d3f9b11d-fcd4-4aea-b024-d02a7dedb2e1",
+        "set_id": "b8d28bab-8bb3-4ddd-a549-57800327b71b",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The air, while somewhat more dense than Earth's and of a peculiar odor, was eminently breathable, and even though the vessel was motionless in space an almost-normal gravitation gave them a large fraction of their usual weight."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "공기가 충분히 호흡할 만하다는 breathable의 강한 강조이다."
+    },
+    {
+      "before": {
+        "id": "d4aa2949-b1ae-4936-baea-c8cb5ece8abe",
+        "set_id": "7c14e195-b3ae-4e00-9503-cfe5063ce0a1",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "When this has been accomplished, God has done all that he ever does for a state which he desires to be eminently prosperous; He has done second best for a state in which there are two such rulers, and third best for a state in which there are three."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "국가의 번영 정도를 강조하는 prosperous 용례이다."
+    },
+    {
+      "before": {
+        "id": "d6a767a1-ec7a-48e8-993e-8b96f2a0c302",
+        "set_id": "8bcaabec-d303-49cb-921c-69a7312d15cf",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "She was not very tall, but eminently graceful, with a small, oval face and slender, almost childlike figure, which appeared still more so above the wide hoops and draped panniers of the fashions of Molière's time."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "여성이 매우 우아했다는 graceful의 정도 부사 용례이다."
+    },
+    {
+      "before": {
+        "id": "d82693a9-23ce-4056-8c8a-a18fc2c860ca",
+        "set_id": "ea0557e2-9729-4b1b-bd59-6eee7c372a9a",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Now when Sir Henry had caught her eye and she had blushed so rosy red, I had seen that the incident had not escaped this man's notice, and what is more, that it was eminently disagreeable to him, for he bit his lip and his hand tightened on his sword-hilt."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "사건이 그에게 매우 불쾌했다는 disagreeable의 강조 뜻이다."
+    },
+    {
+      "before": {
+        "id": "da468984-95d0-44aa-aa6b-258c9cd0d3c4",
+        "set_id": "ac0606b2-9a19-46dc-8899-10a211b00653",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "It is eminently respectable, and likewise, in a general way, retainer-like."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "매우 점잖다는 respectable의 정도를 강조한다."
+    },
+    {
+      "before": {
+        "id": "df4f4695-984f-4637-9e80-e6dc3d9142f2",
+        "set_id": "afbd5eb9-4bad-4112-94a0-62b1b1451c09",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "But the great cause of the triumph of this theory is, that, instead of menacing any vested right or antagonizing any powerful interest, it is eminently soothing and reassuring to the classes who, wielding the power of wealth, largely dominate thought."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "지배 계급에게 매우 위안이 된다는 soothing의 강조 용례이다."
+    },
+    {
+      "before": {
+        "id": "e3b217c8-1704-4d54-aa34-1c4cf4db5f10",
+        "set_id": "d81400bc-d767-4a79-aefc-e1f4322764a3",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "It is an eminently practical document, meant for the use of practical men; not a thesis for philosophers, but a whip for tyrants; not a theory of government, but a program of action."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "문서가 매우 실용적이라고 강조하여 대단히 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "eaf48467-5d7f-413e-b28a-e6a290cf1ae8",
+        "set_id": "907965da-7470-4ab2-a647-04d0bc8fb128",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Still, it is a joke,\" declared the Woggle-Bug; firmly, \"and a joke derived from a play upon words is considered among educated people to be eminently proper.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "말장난 농담이 매우 적절하다는 proper의 정도 뜻이다."
+    },
+    {
+      "before": {
+        "id": "f1dc9a84-9c43-41f4-8edb-0fbb8ebbad04",
+        "set_id": "3113e270-198d-4f3b-b8a9-47b5d98f0b63",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "He was of a family of soldiers and sailors, nothing very grand, but eminently respectable, and he knew how to behave in the great world without bumptiousness or timidity."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "집안이 매우 점잖다는 respectable의 강조 뜻이다."
+    },
+    {
+      "before": {
+        "id": "f408ea24-d6a7-458d-b34c-b03fa6ab4dcd",
+        "set_id": "e9aa3cb6-d6ee-4754-bea6-7ceb43b48bd7",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "that the youth's earliest patron, companion, and friend, was a highly respected individual not entirely unconnected with the corn and seed trade, and whose eminently convenient and commodious business premises are situate within a hundred miles of the High Street."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "사업장이 매우 편리하고 넓다고 강조하는 정도 부사이다."
+    },
+    {
+      "before": {
+        "id": "fb6d8267-618e-441b-9831-6d63c3178221",
+        "set_id": "23718c85-567e-40c2-883b-c97aa52a2279",
+        "word": "eminently",
+        "lemma": "eminently",
+        "meaning_ko": "저명하게",
+        "example_en": "She is eminently qualified for the position.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "But straws show⁠ ⁠... and on the whole it's eminently satisfactory for all parties that this dignified solution has been reached.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "저명하게",
+          "to": "대단히, 매우"
+        }
+      ],
+      "why": "해결책이 당사자 모두에게 매우 만족스럽다고 평가하는 뜻이다."
+    },
+    {
+      "before": {
+        "id": "11f7d7ff-3a05-4966-b155-a76c6151c691",
+        "set_id": "77729d98-d3c3-439e-ba25-c3f3f97442c8",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I can't give you nothink only a paper-bag, like what we put the tortoises in,\" said the man grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "종이봉투만 줄 수 있다고 마지못해 말하는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "165b8ab6-f761-4d0c-aa6b-288c8b4ab121",
+        "set_id": "c8f0b5c7-8a91-4bfe-abd5-c413a26d0aee",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "His unkind mockery really sprang from jealousy, for he had fallen in love with Erik on the very first day, while the latter, in shy aloofness, half reluctant, half supercilious, just barely and grudgingly allowed himself to be loved."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "사랑받기를 마지못해 허용했다는 reluctant 문맥이 직접 있다."
+    },
+    {
+      "before": {
+        "id": "177c8be9-7ab5-4150-a863-b773977f50c7",
+        "set_id": "37f9c115-73da-49b6-b369-ca516eb22ac0",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Even Chief Collig grudgingly admitted that it had been a smart capture."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "영리한 체포였음을 마지못해 인정하는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "1ac48293-8787-405e-bee8-cd174bf9480d",
+        "set_id": "22ac6da7-f369-4f7f-979d-05689cfd8468",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I⁠--I⁠--well, I don't suppose he is, when you put it that way,\" Reddy admitted grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "상대 말에 마지못해 인정하는 admitted 용례이다."
+    },
+    {
+      "before": {
+        "id": "270d069c-b1d8-4fb6-814a-f787e251c8cb",
+        "set_id": "595d683d-4506-41d9-af71-11d823f0858e",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I suppose she has some good qualities,\" conceded Mr. Harrison grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "좋은 점을 마지못해 인정하는 conceded 용례이다."
+    },
+    {
+      "before": {
+        "id": "30626222-63d7-463a-8803-2e3f5085ca80",
+        "set_id": "4146defb-9b81-4a0e-be60-d5d0166f4ba9",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Like all males, he hated to confess ignorance by asking directions, but grudgingly he stopped at the door of a bedroom in which a probationer nurse was scrubbing the floor."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "길을 묻기 싫지만 마지못해 문 앞에 멈춘다는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "314ec185-0db4-4c64-a0e8-e2b303837081",
+        "set_id": "7eb553d3-b064-48f7-90b2-c71fb1905dab",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Mr. Smallweed glanced with a troubled eye at us and grudgingly nodded assent."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "동의의 고개를 마지못해 끄덕이는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "32d8394f-da1a-430f-b978-b1d3c409da2a",
+        "set_id": "389a93c5-50be-433b-ba1e-4fe19eb96153",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Do we accept it only in part and grudgingly, or heartily and altogether?"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "마지못해 받아들임과 기꺼운 수용을 직접 대조한다."
+    },
+    {
+      "before": {
+        "id": "350946ef-63ed-40af-b346-7dd7b73c2a3b",
+        "set_id": "40aae729-0ef8-45ee-96df-c1a1b2961def",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "They argued the matter for ten minutes longer and finally Mrs. Frederick agreed rather grudgingly that Valancy might go."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "외출을 마지못해 허락한 agreed 용례이다."
+    },
+    {
+      "before": {
+        "id": "35ae35d3-2130-415b-9f7a-87c343001a7d",
+        "set_id": "9e334f5f-1ae2-4b75-a55f-fca753d63ab9",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Then he opened the front door, very grudgingly, and looked round the corner."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "문을 마지못해 열어 주는 행위의 방식이다."
+    },
+    {
+      "before": {
+        "id": "3a1b8d1e-df8a-42f1-855b-6daea4f55057",
+        "set_id": "d4cb71ba-8e0e-4388-bc0d-d850d0b4101a",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Come into the kitchen,\" said Redhead grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "상대를 부엌으로 마지못해 부르는 말투이다."
+    },
+    {
+      "before": {
+        "id": "3c196d83-846f-42c2-92b7-80fca2ed05d9",
+        "set_id": "0120f61b-f9a1-4780-9076-ec3d421d490f",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The masters suffered it grudgingly, suspecting that it meant disaffection and future trouble."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "반발을 의심하면서 마지못해 용인하는 suffered 용례이다."
+    },
+    {
+      "before": {
+        "id": "4b4fffe5-d5f5-4113-8d0a-15fe14969889",
+        "set_id": "1e4cf63c-e186-43f1-81ac-70f5af5175c3",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The slightest order was received with a black look, and grudgingly and carelessly obeyed."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "명령을 마지못해 부주의하게 따르는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "606e43f7-d366-4bd7-a011-e957db201393",
+        "set_id": "2cbeca7d-f0ea-4276-9c47-68caf21c9f93",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The woman turned calm, lacklustre eyes on her, and silently pocketed the gold piece with a grudgingly muttered word of thanks."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "금화를 받고 마지못해 감사 인사를 중얼거리는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "62b55e71-14df-4a54-a1ec-5c2000504f18",
+        "set_id": "027c8773-a026-4875-b586-855e1896ae72",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Well, maybe I wouldn't,\" the Butcher admitted grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "마지못해 인정하는 admitted 용례가 직접 있다."
+    },
+    {
+      "before": {
+        "id": "62d4bd3e-4e1a-4660-8959-6caedf2d2ec4",
+        "set_id": "3a126371-3dd4-4914-8210-71abe76f5595",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "She was taught nothing, and only after long and busy days spent in running here and there at everybody's orders was she grudgingly allowed to go into the deserted schoolroom, with a pile of old books, and study alone at night."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "긴 노동 뒤에야 공부를 마지못해 허용하는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "6bafd0e6-c878-4a88-bc77-411604dc1579",
+        "set_id": "45cb1f2c-47eb-4ca8-91ec-37f204ce866b",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Guess you're right,\" agreed Foster, grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "네 말이 맞다고 마지못해 동의하는 agreed 용례이다."
+    },
+    {
+      "before": {
+        "id": "7cde69dc-310e-4b59-b088-cbe5869cf674",
+        "set_id": "f2b3d825-fa4c-49e9-8592-cd9c773061ff",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The parish priest of Varlungo lieth with mistress Belcolore and leaveth her a cloak of his in pledge; then, borrowing a mortar of her, he sendeth it back to her, demanding in return the cloak left by way of token, which the good woman grudgingly giveth him back."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "담보로 받은 망토를 마지못해 돌려주는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "834fc0c9-3669-40d4-a43a-3faf8b20b319",
+        "set_id": "f8c5f8c9-1fdc-4b7d-b947-da64f7793659",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "This time Theobald had made a great fuss about the extras, but had grudgingly passed them; it was another matter, however, with the character and the moral statistics, with which the bill concluded."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "추가 비용을 마지못해 승인하는 passed의 방식이다."
+    },
+    {
+      "before": {
+        "id": "86c3241b-2163-4735-8c66-8a7214b55480",
+        "set_id": "884d9252-838c-4ff4-a204-0b0e3357bdf9",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"That's better,\" said their aunt grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "상대가 낫다고 마지못해 인정하는 말투이다."
+    },
+    {
+      "before": {
+        "id": "8751d4ef-95cf-42b4-9c33-cf9dc22ac21c",
+        "set_id": "00755427-082b-4801-b55b-1df9dfe3bdd9",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "He nodded grudgingly, looking around."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "고개를 마지못해 끄덕이는 동작의 방식이다."
+    },
+    {
+      "before": {
+        "id": "87df5846-d73c-4df9-8c33-311449dda964",
+        "set_id": "81a0dd61-f37f-49b2-bb2a-612f8258f1bb",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "⁠ ⁠...\" She added grudgingly, \"Then he was supposed to be clever.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "영리하다는 평가를 마지못해 덧붙이는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "a8315577-3002-43d1-a80a-ddd2a2f9507b",
+        "set_id": "033be898-4bb0-4193-b48e-3544e36a5028",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "One of his generals was in disgrace all through his career; Napoleon made him a marshal grudgingly, and never sent him on service if he could help it."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "나폴레옹이 달가워하지 않으면서 원수로 임명한 문맥이다."
+    },
+    {
+      "before": {
+        "id": "c468a48e-03b9-48b8-8feb-236a60154a77",
+        "set_id": "96ed6f85-2402-43f8-b3dd-0375892f19ab",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "This was his character from an enemy; for, as my aunt observed, everything the man said commendably of him came grudgingly, with a must needs say⁠--to do him justice, etc. while the contrary was delivered with a free goodwill."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "적을 칭찬하는 말이 마지못해 나왔다는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "c58ed058-c8e9-4de7-ad95-f1d844aa0808",
+        "set_id": "fd9cfa13-8be6-4c14-996e-f921f25cc9e8",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "With this the doughty Pipchin produces a canvas bag; and tells her wages out to that day, and a month beyond it; and clutches the money tight, until a receipt for the same is duly signed, to the last upstroke; when she grudgingly lets it go."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "영수증에 서명한 뒤 돈을 마지못해 놓아주는 행위이다."
+    },
+    {
+      "before": {
+        "id": "c5aae789-fc1c-4357-b8fd-f11acb756a03",
+        "set_id": "e9af450b-36c5-4bcb-abb9-0120e83e6754",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The doors of Skuytercliff were rarely and grudgingly opened to visitors, and a chilly weekend was the most ever offered to the few thus privileged."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "방문자에게 집 문을 드물게 마지못해 열어 주는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "c9e2dbd9-b709-43ea-8cc0-7c958ce16f2c",
+        "set_id": "4cc913ad-844c-49dd-940a-19749fcf2bc7",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "I gave in rather grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "마지못해 굴복했다는 gave in의 직접 용례이다."
+    },
+    {
+      "before": {
+        "id": "d2f766ae-8080-4a92-b144-514a5017b88e",
+        "set_id": "02d986d6-1cdf-41e4-9f6b-156cb795c695",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "At any rate he grudgingly agreed to go with him by night to the Guildhall and investigate the hollow panel."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "함께 조사하러 가기를 마지못해 동의한 문맥이다."
+    },
+    {
+      "before": {
+        "id": "d9e3e055-7afa-41e8-b8e4-d00b4fe84d50",
+        "set_id": "ad95f751-f890-410e-9fec-8fb4bb8b50c6",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Yes,\" said Caroline grudgingly, \"I see that.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "알겠다고 마지못해 인정하는 대사이다."
+    },
+    {
+      "before": {
+        "id": "df7addf2-d1c1-4b57-9412-01af4e30672f",
+        "set_id": "cf61e285-8921-44c0-8932-5074bc23ad8f",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I'm damned if I want any Huns in my house,\" he growled; but gave in grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "혐오 발언에도 결국 마지못해 수용하는 gave in 용례이다."
+    },
+    {
+      "before": {
+        "id": "eefe2c27-ef46-44c8-9ac5-1bce96b57d59",
+        "set_id": "e0adf0b1-0c9a-42e2-b978-932c086472a3",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "The old man opened another bottle grudgingly, and handed it to the boy."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "술병을 마지못해 열어 건네주는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "f52ebe6c-1777-4c69-884f-017f0aba20bd",
+        "set_id": "44666a9d-32af-4586-ad7a-7cb44ce478d9",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "\"You're pretty,\" she said grudgingly, and Eunice flushed."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "예쁘다고 마지못해 인정하는 발화의 방식이다."
+    },
+    {
+      "before": {
+        "id": "f7df6d71-58f7-4d73-ae3e-e29937a01fec",
+        "set_id": "4fb10736-b534-4dfa-ab94-89bae07d579e",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "He would say that much, he added grudgingly and dropped his head over his papers again."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "그 정도는 인정하겠다고 마지못해 덧붙이는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "f831033f-29b5-4179-b22e-474802d2c91c",
+        "set_id": "aa2a4867-68e0-4de2-9b3c-ce024965c495",
+        "word": "grudgingly",
+        "lemma": "grudgingly",
+        "meaning_ko": "원하게",
+        "example_en": "He grudgingly admitted that she was right.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "He did not care whether they made way with alacrity, or grudgingly."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "원하게",
+          "to": "마지못해"
+        }
+      ],
+      "why": "기꺼이 비켜주는지 마지못해 비켜주는지를 대조한다."
+    },
+    {
+      "before": {
+        "id": "ab174b8e-b50e-48d5-9840-628332cfd21f",
+        "set_id": "339f5f89-6fc1-4d5e-a668-f3d80969513c",
+        "word": "initiation",
+        "lemma": "initiation",
+        "meaning_ko": "개시",
+        "example_en": "The new members underwent a short initiation ceremony.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "We'll get the boys together and have the initiation tonight, maybe.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "개시",
+          "to": "개시; 입회, 입회식"
+        }
+      ],
+      "why": "소년들을 모아 그날 밤 입회식을 치른다는 명시적인 의례 문맥이다."
+    },
+    {
+      "before": {
+        "id": "d51be5c4-a265-4317-b5ca-27613354ed7e",
+        "set_id": "960bf062-aa0a-4851-8297-6ead469f9f9a",
+        "word": "initiation",
+        "lemma": "initiation",
+        "meaning_ko": "개시",
+        "example_en": "The new members underwent a short initiation ceremony.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "For it was the vow taken by the candidates for initiation into the first degree of the ancient Mysteries of Dorimare."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "개시",
+          "to": "개시; 입회, 입회식"
+        }
+      ],
+      "why": "고대 비의 첫 단계 입회를 위한 후보자의 서약이 명시되어 입회 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "f4b78041-b92e-434d-ad92-72df9d8685ae",
+        "set_id": "b1063579-9595-4c4c-a5ea-121780068bca",
+        "word": "initiation",
+        "lemma": "initiation",
+        "meaning_ko": "개시",
+        "example_en": "The new members underwent a short initiation ceremony.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "24° 24′ W. I now, for the first time, felt at liberty, according to the old usage, to call myself a son of Neptune,56 and was very glad to be able to claim the title without the disagreeable initiation which so many have to go through."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "개시",
+          "to": "개시; 입회, 입회식"
+        }
+      ],
+      "why": "해왕성의 아들이 되는 항해 입문의 불쾌한 통과 의례를 말하여 입회식 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "0e5d0f8d-2502-4c7d-8d1e-3efcf035cab7",
+        "set_id": "1990b999-daab-4f2e-8152-8ec558b0af68",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "It reads like the argument to a great poem on the primitive state of the country and its inhabitants, and the reader imagines what in each case, with the invocation of the Muse, might be sung, and leaves off with suspended interest, as if the full account were to follow."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "시작 부분에서 뮤즈에게 청하는 invocation으로 영감의 기원 뜻이 분명하다."
+    },
+    {
+      "before": {
+        "id": "11256287-8718-4bc0-b496-99a4e8870fee",
+        "set_id": "4f701a2e-8ec3-4192-a95d-c5a1a6817471",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "It was an invocation to the Sun, and ran somewhat as follows:"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "태양에 바치는 invocation이라고 명시하여 기원·기도 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "361e6181-b1ad-4c20-91dc-033d90e9e3c8",
+        "set_id": "fbf1d5fd-77d6-4459-a870-bbd9c0519634",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Furthermore, to convince them of the excellence of his motive (and also to protect himself against the influence of evil spirits) he advanced repeating the words of an invocation which in his youth he had been accustomed to say daily in the temple, and thereupon Yan knew that the moment was at hand."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "사원에서 외던 말로 악령을 막으려는 기도를 반복하는 종교적 invocation이다."
+    },
+    {
+      "before": {
+        "id": "8313eb42-a819-4cd4-ae10-8951af844d7b",
+        "set_id": "1863d87d-20b7-445b-afbf-58224f5efb3e",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "He defied Heaven, made invocation to Lucifer, called God a contemptible scoundrel, an idiot, an imbecile, spat on the communion, did all he could to degrade with vile obscenities a Deity he hoped would damn him, while declaring, the better to defy Him, that he had no existence."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "Lucifer에게 기원하고 하느님을 모독하는 장면으로 신적 존재에 대한 기원 뜻이 분명하다."
+    },
+    {
+      "before": {
+        "id": "9c5a7dff-5254-48df-ae70-90628a23fd7c",
+        "set_id": "b1a5a656-cea8-41fc-9cb0-0239f0270948",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "To receive it from the hands of His Vicar, and from Pius IX, and after long invocation of the Holy Ghost, and not only without human influences, but in spite of manifold aria powerful human opposition, gives me the last strength for such a cross.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "성령에 오래 기원한 뒤 교황에게서 받았다는 종교적 invocation 문맥이다."
+    },
+    {
+      "before": {
+        "id": "d1d9dfc5-be12-4191-86d9-e2996acfbaee",
+        "set_id": "713720a8-7286-4e6f-938d-cc717347dd66",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "So without his usual divine invocation, Dom Manuel lay down upon the bronze floor of the hut, beneath one of the tall umbrellas, and he rolled up his russet cloak for a pillow."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "평소의 신적 기원 없이 누웠다는 divine invocation의 기도 뜻이다."
+    },
+    {
+      "before": {
+        "id": "e2b1b38b-6cd6-4634-acce-f60e7d1dd46f",
+        "set_id": "18cd2285-6ceb-41a8-bef3-8038ee1c4606",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "It was very much like prayer, though certainly there was no formal invocation, no consciousness of a Supreme Being⁠--other than Max Gottlieb."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "최고 존재에 대한 공식 기도가 없다는 prayer와의 직접 대조로 기원 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "f38b0190-d4f4-4baf-a041-6cfa4e9e8914",
+        "set_id": "daad1580-703c-4ec5-8619-811fb4ab00e1",
+        "word": "invocation",
+        "lemma": "invocation",
+        "meaning_ko": "발동",
+        "example_en": "The ceremony began with the invocation of the saints.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "No doubt she called them Popish images and talked of the invocation of saints.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "발동",
+          "to": "기원, 기도; (권리 등의) 발동"
+        }
+      ],
+      "why": "성인들에게 기원함이라는 invocation of saints가 직접 있어 동일 뜻 교정이다."
+    },
+    {
+      "before": {
+        "id": "325e07e6-1379-4ece-850d-dd7bfc6d4e44",
+        "set_id": "d4f6031a-e4bb-40e1-97d5-890289c977fe",
+        "word": "mizzen",
+        "lemma": "mizzen",
+        "meaning_ko": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+        "example_en": "The sailors trimmed the mizzen as the wind rose.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Finding it was likely to overblow, we took in our spritsail, and stood by to hand the foresail; but making foul weather, we looked the guns were all fast, and handed the mizzen."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+          "to": "(항해) 미즌 돛 — 미즌마스트에 다는 돛"
+        }
+      ],
+      "why": "spritsail·foresail을 걷는 것과 병렬로 handed the mizzen이라 하므로 돛 뜻이 확실하다. 기존 사전의 올바른 미즌 돛 뜻을 재사용하고 돛을 조정하는 현 예문은 보존한다."
+    },
+    {
+      "before": {
+        "id": "b83e9012-ac37-4687-86f3-dfa5c1631a8f",
+        "set_id": "9b478fe2-ae31-4766-b38f-f86845243ee0",
+        "word": "mizzen",
+        "lemma": "mizzen",
+        "meaning_ko": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+        "example_en": "The sailors trimmed the mizzen as the wind rose.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Fastened by chains to the mainmast were a number of grisly staghounds, who now began leaping and barking at me, and by the mizzen a huge puma was cramped in a little iron cage far too small even to give it turning room."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+          "to": "(항해) 미즌마스트 — 돛대 셋 이상인 배의 선수에서 셋째 돛대; 케치·욜의 뒤쪽 작은 돛대"
+        },
+        {
+          "column": "example_en",
+          "from": "The sailors trimmed the mizzen as the wind rose.",
+          "to": "A gull perched at the very top of the mizzen."
+        }
+      ],
+      "why": "mainmast에 개들이 묶이고 mizzen 옆에 퓨마 우리가 있다는 위치 문맥으로 돛대 뜻이다. 돛 조정 예문 대신 기존 사전의 돛대 꼭대기 갈매기 예문을 재사용한다."
+    },
+    {
+      "before": {
+        "id": "f4fcc16a-34ef-486c-ad67-cf2596ec078b",
+        "set_id": "83e0925d-ea76-4b2f-ba53-5a02d7d221e4",
+        "word": "mizzen",
+        "lemma": "mizzen",
+        "meaning_ko": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+        "example_en": "The sailors trimmed the mizzen as the wind rose.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "They had to cut down the mainmast, and, when morning came, the mizzen."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+          "to": "(항해) 미즌마스트 — 돛대 셋 이상인 배의 선수에서 셋째 돛대; 케치·욜의 뒤쪽 작은 돛대"
+        },
+        {
+          "column": "example_en",
+          "from": "The sailors trimmed the mizzen as the wind rose.",
+          "to": "A gull perched at the very top of the mizzen."
+        }
+      ],
+      "why": "mainmast를 베어 넘어뜨린 뒤 mizzen도 자른다고 병렬 서술하여 돛대 뜻이 확실하다. 기존 사전의 돛대 예문을 재사용한다."
+    },
+    {
+      "before": {
+        "id": "f5df7cb5-4bdd-4f9d-be9e-693df61fd455",
+        "set_id": "b523862a-765d-4fdc-b044-3922e67b1179",
+        "word": "mizzen",
+        "lemma": "mizzen",
+        "meaning_ko": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+        "example_en": "The sailors trimmed the mizzen as the wind rose.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "By break of day we come to within sight of the fleet, which was a very fine thing to behold, being above 100 ships, great and small; with the flagships of each squadron, distinguished by their several flags on their main, fore, or mizzen masts."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+          "to": "(항해) 미즌마스트 — 돛대 셋 이상인 배의 선수에서 셋째 돛대; 케치·욜의 뒤쪽 작은 돛대"
+        },
+        {
+          "column": "example_en",
+          "from": "The sailors trimmed the mizzen as the wind rose.",
+          "to": "A gull perched at the very top of the mizzen."
+        }
+      ],
+      "why": "main·fore·mizzen masts라고 돛대를 명시하므로 교정된 돛대 뜻과 기존 사전 돛대 예문을 함께 적용한다."
+    },
+    {
+      "before": {
+        "id": "9941e7b8-a8bb-4bcf-b7f7-8c356de3c060",
+        "set_id": "fd9cfa13-8be6-4c14-996e-f921f25cc9e8",
+        "word": "partaken",
+        "lemma": "partaken",
+        "meaning_ko": "참여한 (partake 과거분사)",
+        "example_en": "By the time we arrived, the guests had already partaken of the soup.",
+        "part_of_speech": "verb",
+        "definitions_ko_full": null,
+        "source_sentence": "The refreshment being produced, and very heartily partaken of, Mr. Towlinson's suggestion is, in effect, that Cook is going, and that if we are not true to ourselves, nobody will be true to us."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "참여한 (partake 과거분사)",
+          "to": "참여한; (음식·음료를) 먹거나 마신 (partake의 과거분사)"
+        }
+      ],
+      "why": "refreshment를 내놓자 사람들이 먹고 마셨다는 직접적인 섭취 문맥이다."
+    },
+    {
+      "before": {
+        "id": "aadf2fa7-d24a-46b9-a4fc-6cb9860a0031",
+        "set_id": "e406dd26-e4cf-4dd1-97c5-41be918a911d",
+        "word": "partaken",
+        "lemma": "partaken",
+        "meaning_ko": "참여한 (partake 과거분사)",
+        "example_en": "By the time we arrived, the guests had already partaken of the soup.",
+        "part_of_speech": "verb",
+        "definitions_ko_full": null,
+        "source_sentence": "But the meal did not constitute by any means the best of which Chichikov had ever partaken, seeing that some of the dishes were overcooked, and others were scarcely cooked at all."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "참여한 (partake 과거분사)",
+          "to": "참여한; (음식·음료를) 먹거나 마신 (partake의 과거분사)"
+        }
+      ],
+      "why": "Chichikov가 먹었던 식사의 품질을 비교하므로 음식 섭취 뜻이 분명하다."
+    },
+    {
+      "before": {
+        "id": "0ad24f4c-4b12-4b8b-aa68-26c10112942c",
+        "set_id": "ee520b1f-37cd-4158-8bb3-d5b017b2e0ef",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The reflection that this would be extremely good for her competed for precedence in his mind with the reflection that she would probably blame him for the failure, which would be unpleasant."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "두 생각이 마음속 우선순위를 다투는 문맥으로 선례가 아니다."
+    },
+    {
+      "before": {
+        "id": "0b22e67d-7814-411c-b793-6c181a580367",
+        "set_id": "d04780c1-d056-4ac2-a0ba-28fb794a8263",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "There were mercantile families in the district boasting twice the income, but the Keeldars, by virtue of their antiquity, and their distinction of lords of the manor, took the precedence of all."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "가문의 오래됨에 따른 사회적 우선 지위를 말하여 우선순위 교정이 맞는다."
+    },
+    {
+      "before": {
+        "id": "10e80e64-0b4e-4939-bd6e-b5ebb494c479",
+        "set_id": "ee9c66c9-6bfe-4c4f-861f-9b425ec464ad",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The Knight of the White Moon replied that it was a question of precedence of beauty; and briefly told him what he had said to Don Quixote, and how the conditions of the defiance agreed upon on both sides had been accepted."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "누가 더 아름다운가의 우선·우월 순위를 다투는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "19b2c6cf-074a-4598-8372-2be910327092",
+        "set_id": "4e89aaa6-80b7-4994-b7ee-8c3d8c9d75cd",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "At Mr. Jacob's academy life had not presented itself to him as a difficult problem; there were plenty of fellows to play with, and Tom being good at all active games⁠--fighting especially⁠--had that precedence among them which appeared to him inseparable from the personality of Tom Tulliver."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "학교 친구들 사이에서 Tom이 차지한 우선 지위·서열을 뜻한다."
+    },
+    {
+      "before": {
+        "id": "19c104cd-27bc-44de-bbf6-8f4b16d90cc6",
+        "set_id": "4fd5f817-9491-4079-9663-4a4115fef810",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "But that association is at present of a nature absolutely intolerable; the precedence is wrong, the association is upside down."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "우선순서가 뒤집혔다는 말로 순위 뜻이 직접 확인된다."
+    },
+    {
+      "before": {
+        "id": "22c4a909-8dcd-4523-87db-7fe7ce3d088a",
+        "set_id": "283384be-ebac-4e69-92ff-d64c3f8e1bb2",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "So she tossed her pretty head, and taking Don Pedro by the hand, she walked slowly down the steps towards a long pavilion of purple silk that had been erected at the end of the garden, the other children following in strict order of precedence, those who had the longest names going first."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "이름 길이 순으로 아이들이 따라가는 서열이 명시되어 있다."
+    },
+    {
+      "before": {
+        "id": "290759ca-5a23-46b9-8a9e-0d3b8078da6b",
+        "set_id": "6ca231e4-9490-40c9-b05c-662fda6bb65c",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "There we unpinned and shook ourselves, and arranged our features before the glass into a sweet and gracious company-face; and then, bowing backwards with \"After you, ma'am,\" we allowed Mrs. Forrester to take precedence up the narrow staircase that led to Miss Barker's drawing-room."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "계단에서 다른 사람을 먼저 가게 하는 우선권 뜻이다."
+    },
+    {
+      "before": {
+        "id": "38a84a53-2961-40c0-b0d1-9a095663dabd",
+        "set_id": "1e11293c-9a3b-49f3-bef9-52a07d7534ae",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"I do feel pleasure,\" he noted, \"in honour, precedence, elevation, the society of great people, and all this is very shameful and mean.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "명예·높은 지위와 병렬인 사회적 우선 지위이다."
+    },
+    {
+      "before": {
+        "id": "3ad06dc0-29dc-4636-a870-9c5254aa1b61",
+        "set_id": "a9846c9c-d4d2-41f2-8b65-523a781bb8c8",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"The information which the worthy Glump has given us,\" he said, \"might have been of considerable import at the present moment, but for that other design already referred to, which naturally takes precedence."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "다른 계획이 우선한다는 takes precedence의 직접 용례이다."
+    },
+    {
+      "before": {
+        "id": "440e4fc4-df10-4522-a184-96a5be5993bb",
+        "set_id": "a79c9ad9-7bf8-46b9-a9e3-fd6e61f4fa37",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"God has appointed one to receive it, and another's commandment may not take precedence of that."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "다른 명령이 먼저 우선할 수 없다는 명령의 우선순위 문맥이다."
+    },
+    {
+      "before": {
+        "id": "47ae6396-7b98-48c1-ad91-5560b29e5022",
+        "set_id": "b95aa570-21e9-4718-a2a3-b48363d85a1b",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Canada was the first officially declared multicultural society in which, as Prime Minister Pierre Trudeau declared in 1971, no culture would take precedence over any other."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "어느 문화도 다른 문화보다 우선하지 않는다는 우선권 뜻이다."
+    },
+    {
+      "before": {
+        "id": "54bb539c-3c29-4c39-a210-ba1829636c29",
+        "set_id": "c9902e25-4948-4742-b5d7-82dc5cd4315f",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The order of precedence having been mutually agreed upon while resting in the machiai, the guests one by one will enter noiselessly and take their seats, first making obeisance to the picture or flower arrangement on the tokonoma."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "다실 손님들의 입장·착석 순위를 미리 정하는 명시적 서열 문맥이다."
+    },
+    {
+      "before": {
+        "id": "5b62502e-135a-47ce-8c47-c2a88a4f29fb",
+        "set_id": "8ec5cd12-f163-4d0f-8b14-3d81a76b6527",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "On the plate which, in size and situation, took precedence of all the rest, I read, Mr. Turveydrop."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "문패가 크기와 위치에서 가장 앞선다는 우선순위·우위의 뜻이다."
+    },
+    {
+      "before": {
+        "id": "6072a8e5-3ddd-479c-8d54-cfbc70bb5d37",
+        "set_id": "3318b65a-8144-4ebf-a5e1-0a47c2129b67",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Indeed from this time forth, for months to come, school and lessons took precedence of everything else, and the proper growing of boys and girls was the uppermost thought."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "학교와 수업이 다른 일보다 우선한다는 문맥이다."
+    },
+    {
+      "before": {
+        "id": "608c8ca2-7102-4b83-bb0c-483fc98663ed",
+        "set_id": "97da5960-834f-404e-9a43-c6a2616da122",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Yes,\" answered the clerk, \"but you, the pastor, have the precedence, I will follow.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "목사를 먼저 보내겠다는 통행·예우상의 우선권이다."
+    },
+    {
+      "before": {
+        "id": "8dfe0ef4-cb4f-4299-9a61-3ca705fc8d3d",
+        "set_id": "5a1063bf-f2ef-4bda-8964-86c29ea696c6",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Here was a novel order of precedence for snubbed authority; such a thing it had never entered their minds to conceive."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "권위의 새로운 서열이라는 order of precedence가 직접 확인된다."
+    },
+    {
+      "before": {
+        "id": "9464341b-e564-4315-b5c6-d3891f1e46c4",
+        "set_id": "89b1c209-00db-43f2-8b22-d24a698de34b",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Sarah Pocket and Georgiana contended who should remain last; but Sarah was too knowing to be outdone, and ambled round Georgiana with that artful slipperiness that the latter was obliged to take precedence."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "두 여성이 서로 마지막에 가려다 한 사람이 먼저 가는 통행 우선순서이다."
+    },
+    {
+      "before": {
+        "id": "9470b97e-95c9-4bfd-b19f-a18f517e4964",
+        "set_id": "7a4d5693-5d83-4348-997c-915ab2373940",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": null,
+        "definitions_ko_full": null,
+        "source_sentence": "The Oratory of France claimed the precedence, since Philip de Neri was only a saint, while Bérulle was a cardinal."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "추기경과 성인의 지위를 근거로 주장하는 종교 조직의 서열 우선권이다."
+    },
+    {
+      "before": {
+        "id": "b5d79e85-83af-4d07-afda-84366c973298",
+        "set_id": "be7663d8-46f9-4818-937b-b021123ab5e9",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "They were examined in the previous order of precedence."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "심사 순서를 order of precedence로 표현하여 순위 뜻이 맞는다."
+    },
+    {
+      "before": {
+        "id": "b66664d4-b43d-4781-be27-6fed5047081e",
+        "set_id": "033ef873-07c9-4436-9718-f37a3aa48679",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "They were bound for London; they must have precedence of all traffic not similarly destined."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "런던행 교통에 우선권을 주는 직접적인 통행 순위 뜻이다."
+    },
+    {
+      "before": {
+        "id": "b7a16589-bc0a-4b4e-a11b-86cba7359f2e",
+        "set_id": "a1ca4f53-ad6e-4649-b881-14455769c4f9",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "After another contest for the honour of yielding precedence, Chichikov succeeded in making his way (in zigzag fashion) to the dining-room, where they found awaiting them a couple of youngsters."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "서로 길을 양보하는 예우상의 우선권 문맥이다."
+    },
+    {
+      "before": {
+        "id": "b9dc630d-9752-4bc7-a295-d85dd284eb93",
+        "set_id": "1aee8759-af62-496a-bc53-ebab57c4b4c9",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Yet she could not help feeling rather resentful at the way in which Gudrun and Gerald should assume a right over her, a precedence."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "다른 인물이 자신보다 앞선 권리를 갖는다는 사회적 우선 지위이다."
+    },
+    {
+      "before": {
+        "id": "c5fa6098-7527-4957-9cc6-0296d49be23d",
+        "set_id": "cd107748-b1ce-4340-82d8-3e7cd1370a4d",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Surely, surely, action takes precedence of repose!\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "휴식보다 행동이 우선한다는 중요성의 우선순위 문맥이다."
+    },
+    {
+      "before": {
+        "id": "c81c5c3e-dc59-462e-92bd-2779865bc81c",
+        "set_id": "062598b5-3067-4eef-bf10-b8a7be3c6edb",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "And why, then, should it not be allowed to me⁠--to me, I say, as a soldier⁠--to ply my trade in a church, whereas aforetime two holy fathers did for the mere sake of precedence cause such a bloodbath in a church32 that 'twas more like to a slaughterhouse than a holy place?"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "성직자들의 서열 다툼을 묻는 문맥으로 선례가 아니라 예우 우선권이다."
+    },
+    {
+      "before": {
+        "id": "d7600c38-6001-4d71-9bf3-ca6a564fffbf",
+        "set_id": "3b169f93-15f9-46ee-ba64-2cfd89716dbf",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "All the senses, like the family at Harlowe-place, in a confederacy against that which would animate, and give honour to the whole, were it allowed its proper precedence."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "정신적 요소에 마땅한 우선 지위를 허용한다는 뜻이다."
+    },
+    {
+      "before": {
+        "id": "dc355e95-fed8-4622-9647-4e0cd8dae991",
+        "set_id": "23da2119-88e1-4cd8-b7ac-797f7dbb2223",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"Desire\" of office, or precedence, \"ambition\": a name used also in the worse sense, for the reason before mentioned."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "관직이나 높은 서열에 대한 욕망을 야망으로 규정하는 우선 지위 뜻이다."
+    },
+    {
+      "before": {
+        "id": "e77abce7-e4c1-424b-9443-a438e8b1b1f1",
+        "set_id": "2c8feabc-3d0d-4925-8d83-53a92d98ad9a",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Ruby Gillis and Emma White, who had quarrelled over a point of precedence in their platform seats, no longer sat at the same desk, and a promising friendship of three years was broken up."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "무대 좌석의 선후 서열을 다투는 문맥으로 우선순위 뜻이다."
+    },
+    {
+      "before": {
+        "id": "f3ee54ad-5d0a-4103-b32f-fd73fa97de9e",
+        "set_id": "360f07fd-c8b5-4904-8836-80bcc5fbffac",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Here's a line or two from an editorial in the Oklahoma City Hatchet: 'There are times when the welfare of our race must take precedence over law."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "종족의 이익이 법보다 우선한다는 우선순위 구문이다."
+    },
+    {
+      "before": {
+        "id": "f5b8e33b-de56-4191-b396-558d949b6d11",
+        "set_id": "7170c916-f502-4c1f-a98f-26f30b3f0bef",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "His mother is angry at her loss of precedence among other women; she is disgusted at her husband's selfishness, and she expatiates to her son on the unmanliness and indolence of his father."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "다른 여성들 사이에서 자신의 우선 지위를 잃었다는 뜻이다."
+    },
+    {
+      "before": {
+        "id": "fd9931d2-53de-46b3-b5f9-130507fc4635",
+        "set_id": "7c0ae23a-b3b5-4bba-a468-d3942ccd5d6d",
+        "word": "precedence",
+        "lemma": "precedence",
+        "meaning_ko": "우선권, 선례",
+        "example_en": "Safety takes precedence over speed on every building site.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Take honourable precedence while I draw it forth.\""
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "우선권, 선례",
+          "to": "우선권, 우선순위"
+        }
+      ],
+      "why": "물건을 꺼내는 동안 상대에게 먼저 자리를 권하는 예우상의 우선권이다."
+    },
+    {
+      "before": {
+        "id": "ae08f539-33f8-4aaf-adde-a042f7eb031d",
+        "set_id": "97f9dfd3-8d24-40c6-9592-5ad7aa14f58a",
+        "word": "quinsy",
+        "lemma": "quinsy",
+        "meaning_ko": "편도 주위 농양, 후두 농양",
+        "example_en": "Before antibiotics, quinsy could be a life-threatening illness.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "But it was her own little girl that died, and Robin grew up and married, and though he died in his prime it was through a quinsy in his throat, and he always got on with our stepmother, and wouldn't hear a word against her."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "편도 주위 농양, 후두 농양",
+          "to": "편도 주위 농양"
+        }
+      ],
+      "why": "목의 quinsy로 사망했다는 질병 문맥이므로 후두 농양을 제거한 편도 주위 농양 교정이 맞는다."
+    },
+    {
+      "before": {
+        "id": "199141b5-7863-4466-b0b2-a43abdf0ed8d",
+        "set_id": "990db90f-7f1c-4b0f-919b-410ac917adf7",
+        "word": "starkly",
+        "lemma": "starkly",
+        "meaning_ko": "황량하게",
+        "example_en": "The two opinions are starkly different.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "It was confusing to find how starkly she discriminated between his caresses when he was absorbed in her and his hasty interest when he wanted to go to sleep."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "황량하게",
+          "to": "극명하게, 뚜렷하게; 황량하게"
+        }
+      ],
+      "why": "애무의 두 종류를 뚜렷하게 구별한다는 대비·명확함의 부사이다."
+    },
+    {
+      "before": {
+        "id": "27770713-10f0-44ff-a262-1506ba8e7d5f",
+        "set_id": "d38618f0-7701-4c82-bd55-e6f628149155",
+        "word": "starkly",
+        "lemma": "starkly",
+        "meaning_ko": "황량하게",
+        "example_en": "The two opinions are starkly different.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "Long before the pirate ship had come within extreme visibility range of the Triplanetary Fleet it lost its invisibility and was starkly outlined upon the lookout plates of the three fugitives."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "황량하게",
+          "to": "극명하게, 뚜렷하게; 황량하게"
+        }
+      ],
+      "why": "우주선의 윤곽이 화면에 뚜렷하게 나타났다는 명확함의 뜻이다."
+    },
+    {
+      "before": {
+        "id": "64399f09-5fce-44fc-b216-8f5d1d40ec82",
+        "set_id": "6b46049b-70f1-48e6-8bb0-e26aad231221",
+        "word": "starkly",
+        "lemma": "starkly",
+        "meaning_ko": "황량하게",
+        "example_en": "The two opinions are starkly different.",
+        "part_of_speech": "adverb",
+        "definitions_ko_full": null,
+        "source_sentence": "His narrow chest was arching convulsively, the ribs standing out starkly, as he sucked in oxygen to replace what he'd burned up running up twenty flights."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "황량하게",
+          "to": "극명하게, 뚜렷하게; 황량하게"
+        }
+      ],
+      "why": "갈비뼈가 두드러져 보인다는 standing out starkly의 뚜렷함 뜻이다."
+    },
+    {
+      "before": {
+        "id": "c93d02b8-dc96-49a2-8c65-00dad193d159",
+        "set_id": "03cb0616-27b6-474d-a926-ca3339eb7a5f",
+        "word": "dalmatics",
+        "lemma": "dalmatics",
+        "meaning_ko": "장백의들 (dalmatic 복수)",
+        "example_en": "Two dalmatics hung ready in the small side room of the church.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The halberds of the motley beadles clanked; and, a few moments later, a long procession of priests in chasubles, and deacons in dalmatics, marched gravely towards the condemned girl, as they drawled their song, spread out before her view and that of the crowd."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "장백의들 (dalmatic 복수)",
+          "to": "달마티카들 (부제가 장백의 위에 입는 전례복, dalmatic의 복수형)"
+        }
+      ],
+      "why": "원문은 장백의와 별개인 부제의 전례복을 명시한다. noun dalmatics를 장백의들로 옮긴 복제 뜻을 같은 전례복 뜻 안에서 고친다."
+    },
+    {
+      "before": {
+        "id": "d8ddce9b-18f8-4169-8815-db7306dbb303",
+        "set_id": "e87054d9-d10a-49fd-8181-6621e60f8b5f",
+        "word": "dalmatics",
+        "lemma": "dalmatics",
+        "meaning_ko": "장백의들 (dalmatic 복수)",
+        "example_en": "Two dalmatics hung ready in the small side room of the church.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "One morning, as he was gazing at his orange and blue walls, dreaming of ideal hangings made out of stoles of the Greek Church, of gold-fringed Russian dalmatics, of brocaded copes patterned with Slavonic lettering, adorned with precious stones from the Urals and rows of pearls, the doctor came in an"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "장백의들 (dalmatic 복수)",
+          "to": "달마티카들 (부제가 장백의 위에 입는 전례복, dalmatic의 복수형)"
+        }
+      ],
+      "why": "원문의 러시아 전례복·영대·망토 나열에서 dalmatics는 겉 전례복이다. 장백의 자체로 혼동한 noun 뜻만 고친다."
+    },
+    {
+      "before": {
+        "id": "060fd10e-ef2f-46cc-844f-79b6fb548ea5",
+        "set_id": "61d6a6ba-9768-41c5-a04b-60b8e28fea53",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The other plan depended for its success on the infliction of an open injury, while this reduced the transaction to a private understanding, of which no third person need have the remotest hint."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 open injury를 가하는 행위이며 noun과 동물에게 고통을 가하는 예문도 같은 가해 행위 뜻이다. 잘린 뜻만 복원한다."
+    },
+    {
+      "before": {
+        "id": "17ca8dde-bd03-400a-a24b-0d485ff6074d",
+        "set_id": "c36732eb-a371-4942-9222-271f75ace860",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The infliction of pain on a person whose state of mind is bad may, if the pain be not too intense, create a state of things that is better on the whole than if the evil state of mind had existed unpunished."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 infliction of pain은 고통을 가하는 행위를 직접 명시한다. noun 및 기존 예문과 일치하므로 잘린 뜻만 복원한다."
+    },
+    {
+      "before": {
+        "id": "1fc409b2-807c-4be4-97f8-03e26e7bbd0b",
+        "set_id": "d17c99fe-5c6a-4852-8ea6-ea86644499d7",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The jury in this case did their duty by recommending the infliction of the death penalty."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 사형을 가하는 행위이며 피해·벌을 가하는 명사 뜻이다. 한 글자로 잘린 복제 뜻을 복원한다."
+    },
+    {
+      "before": {
+        "id": "2ad71548-ed90-40a8-8960-046cbeaf1fa3",
+        "set_id": "c0833089-9e8c-4143-bd3d-c1de8c107f77",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "He professed to doubt whether, since that infliction, his flesh had been quite what it was before⁠--whether there was not something stony in its texture."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 신체에 손상이 남은 과거의 가해를 가리킨다. noun 및 기존 가해 행위 예문에 맞게 잘린 뜻을 복원한다."
+    },
+    {
+      "before": {
+        "id": "2fc3801b-90cf-428b-9c62-bd11cc7ff525",
+        "set_id": "5e22c7ec-5995-4b79-8d6f-0058694982b3",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "In part, due to the distinction between games and normal life, activities like the use of violence and the infliction of injury -- that would be punishable by law off the ice -- are events that are frequently celebrated (or at most deplored) when they occur on the ice."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 infliction of injury는 손상을 가하는 행위이고 품사는 noun이다. 기존 가해 행위 예문과 일치하므로 뜻 잘림만 복원한다."
+    },
+    {
+      "before": {
+        "id": "5d9f80a9-9181-455f-8ae2-cb630f163794",
+        "set_id": "389ad04b-9a4d-4349-9d4d-f40e502d3bed",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "⁠--Because the infliction of suffering produces the highest degree of happiness, because the injured party will get in exchange for his loss (including his vexation at his loss) an extraordinary counter-pleasure: the infliction of suffering⁠--a real feast, something that, as I have said, was all the"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 infliction of suffering이라는 고통을 가하는 행위를 반복한다. noun과 기존 예문에 맞게 잘린 뜻만 복원한다."
+    },
+    {
+      "before": {
+        "id": "6c9ff9db-2c21-466e-8861-3097b2562593",
+        "set_id": "6cbd8d1a-f383-47f4-a10b-72395f81597e",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The wound was small, but the point of the blade had touched the heart of the victim, who lay on his back, pale, fixed, dead, as if he had scarcely moved after the infliction of the blow."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 infliction of the blow는 타격을 가하는 행위이다. noun 및 기존 예문과 같은 가해 행위로 잘린 뜻을 복원한다."
+    },
+    {
+      "before": {
+        "id": "7614b12f-cdea-4a3b-b883-ca0205d4b57a",
+        "set_id": "7070d53e-6dbc-48c8-af01-db8a712861f8",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "For the crime of having a dark skin, my people suffer the pangs of hunger, the infliction of stripes, and the ignominy of brutal servitude."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 infliction of stripes는 채찍질을 가하는 행위이다. noun 뜻 잘림만 복원하며 출처 문장과 예문은 유지한다."
+    },
+    {
+      "before": {
+        "id": "980b6bcc-aa70-4479-b65a-9f59618b694a",
+        "set_id": "aa11ec90-862d-4949-bff2-9c6b9c938449",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The following term would be his last at Wrykyn, and, having won through so far without the infliction of a small brother, he disliked the prospect of not being allowed to finish as he had begun."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "동생을 부담으로 떠맡기는 비유적 infliction of a small brother이며 괴로운 것을 가하는 행위이다. 품사 noun과 잘린 뜻만 교정한다."
+    },
+    {
+      "before": {
+        "id": "9f5411b3-d5ed-40ea-9eda-dd75fdd3d076",
+        "set_id": "eb607422-c959-473d-8828-7b539425c052",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "\"And of your infliction,\" cried Elizabeth, with energy; \"You have\r\nreduced him to his present state of poverty--comparative poverty."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 상대를 빈곤에 빠뜨린 가해를 비난하는 infliction이다. 고통·피해를 가하는 noun 뜻과 일치하므로 잘린 값만 복원한다."
+    },
+    {
+      "before": {
+        "id": "9fb0978a-3018-4b37-b142-1402df5a3e16",
+        "set_id": "0ea33394-0e78-4643-aaa5-e809addb054b",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Beyond th' infliction of a witch;"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 마녀가 가하는 해악이라는 명사 infliction이다. 피해를 가하는 행위 범위 안에서 잘린 뜻을 복원한다."
+    },
+    {
+      "before": {
+        "id": "a69fff1f-f1f5-4c83-8683-2abda0626032",
+        "set_id": "3424f7e8-6481-4b17-a4d3-97a1b90bd10b",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "But in declared hostility, all infliction of evil is lawful."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 all infliction of evil은 해악을 가하는 행위를 직접 명시한다. noun 뜻 잘림만 복원한다."
+    },
+    {
+      "before": {
+        "id": "aaf11cd4-2a5d-43c4-ac54-cec0239bbd84",
+        "set_id": "3ec77ea7-c709-49a1-8fb9-f14591e00879",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Nor God's infliction, nor death's neighbourhood,"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 God's infliction은 신이 벌·고통을 가함을 가리킨다. 명사의 가해 행위 뜻을 복원하고 종교적 문맥 원문은 유지한다."
+    },
+    {
+      "before": {
+        "id": "ac2287be-d164-469e-a03f-ce93095cdf1e",
+        "set_id": "068b4771-eac4-4950-83bc-81cdc88d26e7",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Prosperous men take a little vengeance now and then, as they take a diversion, when it comes easily in their way, and is no hindrance to business; and such small unimpassioned revenges have an enormous effect in life, running through all degrees of pleasant infliction, blocking the fit men out of pl"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 pleasant infliction은 복수로 남에게 불편·피해를 주는 행위의 비유이다. 가해 행위라는 noun 의미를 유지하며 잘림만 교정한다."
+    },
+    {
+      "before": {
+        "id": "bdca4f04-7347-4a37-8737-e9d6ce80b8fd",
+        "set_id": "1d592997-56d1-417d-b708-d8c08a6ca545",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Anne herself felt a prick of conscience but it only served to increase her mental irritation, and the second reader class remember that lesson yet, as well as the unmerciful infliction of arithmetic that followed."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문 infliction of arithmetic은 벌처럼 산수 수업을 가하는 비유이다. 괴로운 일을 가하는 행위라는 noun 뜻과 일치한다."
+    },
+    {
+      "before": {
+        "id": "cd7af8a0-d903-4ca3-b5b4-69f6703cf0bc",
+        "set_id": "fc484abb-d80d-4383-a403-f692d413d14c",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "I could not do justice to this subject without noticing one part of the discipline of a ship, which has been very much discussed of late, and has brought out strong expressions of indignation from many⁠--I mean the infliction of corporal punishment."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 corporal punishment를 가하는 행위이다. noun과 기존 가해 예문에 맞게 잘린 뜻만 복원한다."
+    },
+    {
+      "before": {
+        "id": "ceaf88e0-6810-477e-ab34-192649c32d93",
+        "set_id": "2aa2455a-af53-41e1-8cde-4b34e21a13fc",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Is it not the carrying out of the law, the infliction of penalty assigned to offence?"
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 범죄에 배정된 penalty를 가하는 행위이다. noun 의미에 맞게 잘린 뜻을 복원한다."
+    },
+    {
+      "before": {
+        "id": "db70ae60-67c6-4034-ba22-c103a96ee435",
+        "set_id": "78d75e4c-76ad-4ab2-a615-35e79d9b8df3",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "I was terror-stricken, my voice stuck in my throat, and I was in the deepest distress; nevertheless I summoned up my strength as well as I could, and in a trembling and piteous voice I addressed such words to him as induced him to stay the infliction of a punishment so severe."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 severe punishment를 가하는 행위를 멈추게 했다는 뜻이다. noun과 기존 예문에 맞게 한 글자 뜻만 복원한다."
+    },
+    {
+      "before": {
+        "id": "fba0f6a6-2cbb-413c-ae8a-c3093d03aa90",
+        "set_id": "8c790af3-c2d1-4ed6-b1be-91c14b463bee",
+        "word": "infliction",
+        "lemma": "infliction",
+        "meaning_ko": "가",
+        "example_en": "The infliction of pain on animals is unacceptable.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "The judge was fully persuaded that the infliction of pain upon the weak and sickly was the only means of preventing weakness and sickliness from spreading, and that ten times the suffering now inflicted upon the accused was eventually warded off from others by the present apparent severity."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "가",
+          "to": "고통·피해 등을 가하는 행위"
+        }
+      ],
+      "why": "원문은 약자에게 pain을 가하는 행위를 명시한다. noun과 기존 예문이 같은 의미이므로 잘린 뜻만 복원한다."
+    },
+    {
+      "before": {
+        "id": "c42ad98c-fc2b-40ef-a4b1-992a85de3516",
+        "set_id": "6248384a-5bb4-48a2-b37f-098fd4fa1dea",
+        "word": "nopal",
+        "lemma": "nopal",
+        "meaning_ko": "노팔; 부채선인장 속(Opuntia)의 식용 선인장 및 그 잎",
+        "example_en": "In Mexico, nopal is grilled and served with eggs for breakfast.",
+        "part_of_speech": "noun",
+        "definitions_ko_full": null,
+        "source_sentence": "Crossing the strait⁠--The Mrima⁠--Dick's remark and Joe's proposition⁠--A recipe for coffee-making⁠--The Uzaramo⁠--The unfortunate Maizan⁠--Mount Duthumi⁠--The doctor's cards⁠--Night under a nopal."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "노팔; 부채선인장 속(Opuntia)의 식용 선인장 및 그 잎",
+          "to": "노팔 — 부채선인장 속(Opuntia)의 식용 선인장 및 그 납작한 줄기"
+        }
+      ],
+      "why": "원문은 노팔 아래에서 밤을 보낸다는 식물 의미이다. noun의 식용 선인장 뜻을 유지하며 줄기를 잎으로 부른 해부학 오류만 고친다."
+    },
+    {
+      "before": {
+        "id": "5e16cdd7-a706-4dc3-a9c7-c6d96e9e611b",
+        "set_id": "f1a28660-fda8-4996-a819-84ae3604e650",
+        "word": "brownfield",
+        "lemma": "brownfield",
+        "meaning_ko": "갈색 부지의",
+        "example_en": "The city plans to build homes on an old brownfield site.",
+        "part_of_speech": "adjective",
+        "definitions_ko_full": null,
+        "source_sentence": "Manchester City Council paid for a design for an 80,000 seat stadium on a brownfield site known as Eastlands."
+      },
+      "changes": [
+        {
+          "column": "meaning_ko",
+          "from": "갈색 부지의",
+          "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+        }
+      ],
+      "why": "Eastlands의 기존 개발 부지에 경기장을 재개발하는 문맥으로 brownfield의 재개발 부지 뜻이다. 독립 vocab 검수 수용."
+    }
+  ]
+}

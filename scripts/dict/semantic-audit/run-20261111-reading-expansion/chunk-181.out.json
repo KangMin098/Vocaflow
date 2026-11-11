@@ -1,0 +1,404 @@
+[
+  {
+    "word": "sycophancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "talebearer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toyshop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transcendence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transcendentalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transcontinental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ulcerated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unaccepted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undersign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unequipped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfalteringly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmoored",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpoetical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpunctuality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreconciled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsounded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsuspectingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untested",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwarrantably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warmish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whacked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facilitator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sinkhole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wetland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chimp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laird",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grille",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "folkways",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "khan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "integrator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mnemonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kraal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aristocratical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infestation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stakeholder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merchantable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predictor",
+    "verdict": "hold",
+    "why": "학습 노트가 사람을 뜻하는 predictor 용법을 전면 배제하므로 실제 예측자 뜻의 존재를 원전 확인할 필요가 있다."
+  },
+  {
+    "word": "titanium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subtropical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "orangery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patrolman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "automation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "categorization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plumcake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychopathic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prehistory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carrack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stepsister",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steamroller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nihilist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanitarium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boreal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baldhead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caffeine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "checklist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parallelism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stripy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweetbrier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teamwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virtuosity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nationalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filibuster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immunize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overdraw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burgh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burro",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antinomy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kris",
+    "verdict": "hold",
+    "why": "크리스 단검의 칼날을 물결 모양으로만 제한하는 정의·노트는 곧은 날의 전통 크리스도 포함하는지 원전 확인이 필요하다."
+  },
+  {
+    "word": "beaut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyclic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "industrialization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "none",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underrepresented",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsustainable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thyroid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incubator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tracer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electrostatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fungicide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tectonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backtrack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vigilante",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zeppelin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nuncio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lanyard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divisible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pawpaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colander",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archbishopric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gasometer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mealie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puttee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tipstaff",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,803 @@
+[
+  {
+    "word": "crepitate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "crepitate in the fire",
+        "crepitate underfoot"
+      ]
+    }
+  },
+  {
+    "word": "deadeye",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a real deadeye",
+        "a deadeye shooter"
+      ]
+    }
+  },
+  {
+    "word": "deracinate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "deracinate entire communities",
+        "deracinate the population"
+      ]
+    }
+  },
+  {
+    "word": "divagate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "divagate from the subject",
+        "divagate into anecdotes"
+      ]
+    }
+  },
+  {
+    "word": "divaricate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "divaricate sharply",
+        "divaricate widely"
+      ]
+    }
+  },
+  {
+    "word": "dst",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "DST begins",
+        "DST ends"
+      ]
+    }
+  },
+  {
+    "word": "dubbin",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "duodecimal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "duodecimal system",
+        "duodecimal notation"
+      ]
+    }
+  },
+  {
+    "word": "empennage",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "aircraft empennage",
+        "empennage structure"
+      ]
+    }
+  },
+  {
+    "word": "emption",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "right of emption",
+        "a contract of emption"
+      ]
+    }
+  },
+  {
+    "word": "encephalograph",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "estop",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "eurythmics",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Dalcroze eurythmics",
+        "eurythmics classes"
+      ]
+    }
+  },
+  {
+    "word": "eyry",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an eagle eyry",
+        "a mountain eyry"
+      ]
+    }
+  },
+  {
+    "word": "farcy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "frow",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gloam",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the evening gloam",
+        "in the gloam"
+      ]
+    }
+  },
+  {
+    "word": "harl",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hegira",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a long hegira",
+        "a personal hegira"
+      ]
+    }
+  },
+  {
+    "word": "kabbala",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Jewish kabbala",
+        "study the kabbala"
+      ]
+    }
+  },
+  {
+    "word": "macaronic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "materfamilias",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a formidable materfamilias",
+        "the family materfamilias"
+      ]
+    }
+  },
+  {
+    "word": "maund",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "merk",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "millenary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the town millenary",
+        "celebrate a millenary"
+      ]
+    }
+  },
+  {
+    "word": "monody",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a funeral monody",
+        "a mournful monody"
+      ]
+    }
+  },
+  {
+    "word": "muliebrity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "myosotis",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "blue myosotis",
+        "myosotis flowers"
+      ]
+    }
+  },
+  {
+    "word": "octette",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "string octette",
+        "chamber octette"
+      ]
+    }
+  },
+  {
+    "word": "ogive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pointed ogive",
+        "cumulative ogive"
+      ]
+    }
+  },
+  {
+    "word": "oxter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "under his oxter",
+        "beneath her oxter"
+      ]
+    }
+  },
+  {
+    "word": "pokery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "jiggery pokery",
+        "hokey pokery"
+      ]
+    }
+  },
+  {
+    "word": "roset",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "souchong",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lapsang souchong",
+        "souchong tea"
+      ]
+    }
+  },
+  {
+    "word": "spital",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a medieval spital",
+        "the old spital"
+      ]
+    }
+  },
+  {
+    "word": "triglyph",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "wurzel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mangel wurzel",
+        "wurzel crop"
+      ]
+    }
+  },
+  {
+    "word": "minesweeper",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stayer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hijab",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quiff",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "webcam",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "masseur",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "june",
+    "verdict": "hold",
+    "why": "상단 예문에서 달 이름 June을 소문자 june으로 적어 고유명사 대문자 원칙 및 노트와 충돌한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "stagecraft",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nougat",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "airworthiness",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "butterscotch",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "counterargument",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "rebuttal",
+        "objection"
+      ]
+    }
+  },
+  {
+    "word": "pentameter",
+    "verdict": "hold",
+    "why": "5보격을 항상 강약 두 음절 한 쌍 다섯 개로 설명한 노트는 삼음절 운각이나 변형이 가능한 일반 pentameter와 iambic pentameter를 혼동한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "hardtop",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "harrumph",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cagoule",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "onomatopoeia",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "voltmeter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "picaresque",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ptarmigan",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "commentate",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "laryngitis",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "plummy",
+    "verdict": "hold",
+    "why": "상세뜻에 자두 맛·색이라는 뜻을 싣고 노트는 맛과 무관하다고 단정하여 다의어 설명이 충돌한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "aftercare",
+    "verdict": "hold",
+    "why": "상세뜻에 제품·서비스의 고객 지원을 싣고 노트는 사람 돌봄에만 쓴다고 단정하여 다의어 설명이 충돌한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "colloquialism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rissole",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "scrapie",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "oxbow",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "crankshaft",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "a-packing",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "abruptious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "abruptious manner",
+        "abruptious reply"
+      ]
+    }
+  },
+  {
+    "word": "activator",
+    "verdict": "hold",
+    "why": "대표뜻에 작동 장치를 포함하면서 노트는 기기를 켜는 스위치에는 쓰지 않는다고 단정하여 적용 범위 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "actualization",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌæktʃuəlaɪˈzeɪʃən"
+    }
+  },
+  {
+    "word": "administratively",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "adornings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rich adornings",
+        "outward adornings"
+      ]
+    }
+  },
+  {
+    "word": "agriculturally",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "alchymists",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "alkalinity",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "androcentricism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anesthesiologists",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antemeridian",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "antemeridian hours",
+        "antemeridian time"
+      ]
+    }
+  },
+  {
+    "word": "anthropaphagi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anthropocenic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anthropologically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anti-bullying",
+    "verdict": "hold",
+    "why": "명사 앞에서만 쓸 수 있다며 서술 용법을 틀린 것으로 표시한 노트는 실제 생산적 형용사 용법 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "anti-communist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anti-cyberbullying",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anti-discrimination",
+    "verdict": "hold",
+    "why": "law·policy 같은 명사 앞에만 붙는다고 단정한 노트는 서술 용법을 과도하게 배제할 수 있어 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "anti-gay",
+    "verdict": "hold",
+    "why": "anti-LGBTQ나 homophobic을 중립적인 대체어라고 안내하지만 각각 대상 범위·평가가 달라 적절한 동의 표현인지 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "anti-miscegenation",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anti-nuclear",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anti-oil",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anti-polio",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anti-poverty",
+    "verdict": "hold",
+    "why": "명사 앞에서만 쓰며 서술어 자리는 틀리다고 표시한 노트는 실제 형용사 용법 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "anti-social",
+    "verdict": "hold",
+    "why": "상세뜻에 비사교적인 의미가 있는데 노트는 그 뜻이 아니라고 배제하여 다의어 설명이 충돌한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "anti-theft",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "anticyclone",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antifeminist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antinomianism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antipersonnel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antipope",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "antiwar",
+    "verdict": "hold",
+    "why": "He is antiwar가 어색하다고 한 노트는 흔한 서술 형용사 용법을 배제하므로 실제 사전 용례 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "applausive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an applausive crowd",
+        "applausive hands"
+      ]
+    }
+  }
+]

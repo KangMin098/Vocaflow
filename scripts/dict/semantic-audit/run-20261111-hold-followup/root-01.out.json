@@ -1,0 +1,347 @@
+[
+  {
+    "word": "undone",
+    "verdict": "hold",
+    "why": "하지 않은 뜻을 배제하면서 leave it undone은 손대지 않은 것으로 설명한다. do/undo 양쪽에서 온 동형 용법을 구별해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "apparition",
+    "verdict": "hold",
+    "why": "대표·상세 출현 뜻이 유령 전용 노트보다 넓다. appearance와의 교체 불가 설명 중 유효한 부분을 보존하려면 공식 뜻 범위를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "noiselessly",
+    "verdict": "hold",
+    "why": "현재 사람이 소리 없이 움직이는 예문은 유효하다. 기계에 쓰는 말이라는 노트의 사용 대상 제한만 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "tiptoe",
+    "verdict": "hold",
+    "why": "현재 명사·동사 두 항목은 정상이다. 복수형과 on tiptoe 관용구 제한을 구별하기 전 편집 메타 설명 교정을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "uproar",
+    "verdict": "hold",
+    "why": "항의 소동 외 요란한 소음 상세 뜻과 노트의 배타적 설명이 충돌해 일반 소란 용례를 공식 사전으로 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "unmoved",
+    "verdict": "hold",
+    "why": "물리적 미이동과 감정적 무동요가 현재 뜻에 함께 있다. 물리 의미 전면 배제 노트의 교정 범위 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "lo",
+    "verdict": "fix",
+    "why": "보라라는 고풍스러운 감탄사 용법을 부사로 표시한 품사와 현대 용례 전면 부정 노트를 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/lo?topic=expressions-of-surprise",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/lo"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "adverb",
+        "to": "interjection"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "성경·고문에 나오는 감탄사로 현대 영어에서는 쓰지 않는다. 유일하게 남은 형태가 lo and behold 다.",
+        "to": "'보라, 자' 하고 주의를 끄는 고풍스러운 감탄사다. 성경·문학적 문체에서 볼 수 있으며, 현대에는 lo and behold라는 표현에서도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "victorious",
+    "verdict": "fix",
+    "why": "현재 명사 앞 수식 예문과 충돌하는 서술 형용사 한정 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/victorious"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'이기다'는 win이고 victorious는 be victorious in·over 형태의 서술 형용사다. 승리라는 명사는 victory.",
+        "to": "승리했다는 뜻의 형용사로, the victorious team처럼 명사 앞에서도 쓰고 emerge victorious처럼 서술적으로도 쓴다. 승리라는 명사는 victory다."
+      }
+    ]
+  },
+  {
+    "word": "ye",
+    "verdict": "hold",
+    "why": "현대 방언 목적격과 고어 주격, the의 옛 표기가 섞여 있어 대표 예문만 보고 대명사 뜻을 바꾸지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "recount",
+    "verdict": "fix",
+    "why": "붙여 쓰면 이야기하다만 된다는 철자별 의미의 잘못된 배타적 구분을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/recount"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "붙여 쓴 recount 는 '자세히 이야기하다', 하이픈을 넣은 re-count 는 '다시 세다'로 강세와 뜻이 갈린다.",
+        "to": "recount는 '자세히 이야기하다'와 '다시 세다' 두 동사 뜻이 있다. 다시 세다는 뜻을 re-count로 구별해 적기도 하지만, 붙여 쓴 recount에도 그 뜻이 있다. 재검표를 뜻하는 명사 용법도 구별한다."
+      }
+    ]
+  },
+  {
+    "word": "relatives",
+    "verdict": "hold",
+    "why": "혈연·혼인 관계의 실제 범위와 일상 가족/친척 구별을 원전으로 확인하기 전 부모·형제 제외 노트 변경을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "usage",
+    "verdict": "fix",
+    "why": "water usage의 정상적인 사용량 뜻을 배제한 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/example/english/water-usage"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "쓰는 행위·사용량은 use 이고, 관습적으로 굳은 쓰임새·어법이 usage 다 — water use 와 English usage 를 비교해 보면 갈린다.",
+        "to": "언어의 쓰임·어법뿐 아니라 사용이나 사용량도 뜻한다. English usage는 영어 어법, water usage는 물 사용·사용량을 가리킨다. use와 일부 의미가 겹치므로 뜻을 철저히 이분하지 않는다."
+      }
+    ]
+  },
+  {
+    "word": "fruitless",
+    "verdict": "hold",
+    "why": "문자적 열매 없는 뜻의 존재를 확인한 뒤 비유 전용이라는 노트를 수정해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "furnace",
+    "verdict": "fix",
+    "why": "공기를 데우는 난방용 furnace를 물을 데우는 boiler와 같은 보일러로 번역한 뜻과 예문 번역을 고친다.",
+    "sources": [
+      "https://www.regulations.doe.gov/product-lookup/furnaces-and-boilers"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "금속을 녹이는 용광로; 건물 난방용 보일러; 비유적으로 매우 뜨거운 장소",
+        "to": "금속을 녹이는 용광로; 건물 난방용 온풍기; 비유적으로 매우 뜨거운 장소"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "건물 난방용 보일러",
+        "to": "건물 난방용 온풍기"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "건물 난방용 보일러",
+        "to": "건물 난방용 온풍기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "냉난방 공조 서비스에는 난방 보일러 정비가 포함된다.",
+        "to": "냉난방 공조 서비스에는 난방 온풍기 정비가 포함된다."
+      }
+    ]
+  },
+  {
+    "word": "stupefy",
+    "verdict": "fix",
+    "why": "멍한 상태를 명한 상태로 잘못 적은 한국어 오타를 기존 대표 뜻·예문 번역과 일치시킨다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/stupefy"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+        "to": "충격·약물로 정신을 잃거나 멍한 상태로 만들다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+        "to": "충격·약물로 정신을 잃거나 멍한 상태로 만들다"
+      }
+    ]
+  },
+  {
+    "word": "salutation",
+    "verdict": "hold",
+    "why": "현재 인사·경례 뜻과 편지 호칭 전용 노트가 상충한다. 격식 대면 인사 용례까지 원전 검증을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "flint",
+    "verdict": "hold",
+    "why": "flint의 미정질 석영과 한국어 차돌의 광물학적 대응은 일반 어휘만으로 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "freshly",
+    "verdict": "fix",
+    "why": "갓 구운이라는 현재 예문 뜻이 없는 신선하게 단독 번역에 시간 뜻을 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/freshly",
+      "https://www.oxfordlearnersdictionaries.com/definition/english/freshly"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "신선하게",
+        "to": "신선하게; 갓, 최근에"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "신선하게",
+        "to": "신선하게; 갓, 최근에"
+      }
+    ]
+  },
+  {
+    "word": "upside",
+    "verdict": "hold",
+    "why": "긍정적 측면과 윗면이 상세 뜻에 공존한다. 노트의 주된 쓰임 설명과 문자적 뜻 배제 범위를 구별해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "morbid",
+    "verdict": "hold",
+    "why": "심리 묘사와 의학적 질병의 뜻이 상세에 함께 있다. 임상적 의미를 잘못 제거하지 않도록 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "seriousness",
+    "verdict": "fix",
+    "why": "현재 예문과 한국어 번역이 가리키는 상황의 심각성을 뜻풀이에 보완한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/seriousness"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "진지함",
+        "to": "진지함; 심각성, 중대함"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "진지함",
+        "to": "진지함; 심각성, 중대함"
+      }
+    ]
+  },
+  {
+    "word": "ape",
+    "verdict": "hold",
+    "why": "대형이라는 일반 사전 풀이를 분류학적 배제로 단정할 수 없다. 긴팔원숭이를 실제로 제외하는 정의인지 공식 동물 분류와 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "fruitful",
+    "verdict": "hold",
+    "why": "상세 식물·땅의 결실 뜻과 물건 전면 배제 노트가 충돌한다. 비유·문자 용법을 구별한 원전 확인을 남긴다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "grammar",
+    "verdict": "fix",
+    "why": "정상 가산 문법책과 여러 체계의 복수형까지 금지한 설명을 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/grammar"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "끝을 -er 로 적는 grammer 는 아주 흔한 철자 실수다. 셀 수 없어 grammars 로 쓰지 않는다.",
+        "to": "철자는 grammar이며 grammer로 적지 않도록 주의한다. 문법이라는 추상적 뜻은 보통 불가산이지만, 문법책이나 구별되는 문법 체계를 셀 때는 a grammar·grammars도 가능하다."
+      }
+    ]
+  },
+  {
+    "word": "hearted",
+    "verdict": "hold",
+    "why": "kind hearted 예문과 하이픈 필수 노트가 맞지 않는다. 단독·합성 형태와 철자 변이를 확인하기 전 수정하지 않는다.",
+    "changes": [],
+    "sources": []
+  }
+]

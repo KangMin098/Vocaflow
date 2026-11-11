@@ -1,0 +1,210 @@
+[
+  {
+    "word": "triplet",
+    "meaning_ko": "세쌍둥이 가운데 한 명",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "My cousin is a triplet, and her two brothers look identical.",
+        "meaning": "세쌍둥이 가운데 한 명",
+        "v_level": 5,
+        "example_ko": "내 사촌은 세쌍둥이 중 하나인데, 남동생 둘은 똑같이 생겼다."
+      },
+      {
+        "pos": "noun",
+        "example": "Count the triplet evenly so the three notes fit one beat.",
+        "meaning": "(음악) 셋잇단음표",
+        "v_level": 7,
+        "example_ko": "세 음이 한 박에 들어가도록 셋잇단음표를 고르게 세어라."
+      },
+      {
+        "pos": "noun",
+        "example": "Each record in the file is stored as a triplet of values.",
+        "meaning": "세 개 한 벌, 세 쌍",
+        "v_level": 6,
+        "example_ko": "파일의 각 레코드는 값 세 개가 한 묶음으로 저장된다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C2",
+    "frequency_rank": 13106,
+    "example_en": "She gave birth to triplets after a long and difficult pregnancy.",
+    "synonyms": [
+      "trio",
+      "triad",
+      "triple",
+      "three",
+      "iii",
+      "threesome",
+      "tierce",
+      "leash",
+      "troika",
+      "trine"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.712067+00",
+    "updated_at": "2026-10-24 14:53:51.077816+00",
+    "ngsl_sfi": "40.87",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/tɹˈɪplət/",
+    "collocations": [
+      "identical triplet",
+      "triplet brother",
+      "one of a triplet"
+    ],
+    "register": null,
+    "korean_learner_note": "보통 세쌍둥이 전체를 가리켜 triplets 복수로 쓴다. 예문의 gave birth to a triplet 은 어색하고 gave birth to triplets 가 맞다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 40.87,
+        "rank": 13106
+      },
+      "freq_external_a": {
+        "lemma_band": "10k",
+        "total_freq": 135,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "10k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "triplet",
+          "freq": 58
+        },
+        {
+          "form": "triplets",
+          "freq": 77
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 5,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "세쌍둥이 가운데 한 명",
+        "sense_idx": 0
+      },
+      {
+        "pos": "noun",
+        "v_level": 7,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "(음악) 셋잇단음표",
+        "sense_idx": 1
+      },
+      {
+        "pos": "noun",
+        "v_level": 6,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "세 개 한 벌, 세 쌍",
+        "sense_idx": 2
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 9,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 10,
+      "academic_english": 9,
+      "business_english": 10,
+      "general_proficiency": 9
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 3,
+      "csat_korean": 0,
+      "conversational": 2,
+      "academic_english": 5,
+      "business_english": 3,
+      "general_proficiency": 3
+    },
+    "domain_levels": {
+      "general": 2,
+      "academic": 5,
+      "business": 3,
+      "literature": 3,
+      "news_media": 3,
+      "science_tech": 4,
+      "entertainment": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "L9 R8 Step4: C2 mid-rank academic (NGSL coverage rank≤15000) → V9 대학원/전문",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 15:11:44.983879+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "tri(셋)→셋이 한 벌인→세쌍둥이",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "triplets"
+    ],
+    "homophones": null,
+    "rhyme_key": "-ɪplət",
+    "derived_forms": null,
+    "related_terms": [
+      "set",
+      "trilogy",
+      "trimurti",
+      "triplicity",
+      "trigon",
+      "sibling",
+      "sib",
+      "digit",
+      "figure"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그녀는 길고 힘든 임신 끝에 세쌍둥이를 낳았다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

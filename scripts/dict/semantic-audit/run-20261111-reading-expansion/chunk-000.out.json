@@ -1,0 +1,1338 @@
+[
+  {
+    "word": "sundown",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "before sundown",
+        "at sundown"
+      ],
+      "synonyms": [
+        "sunset",
+        "nightfall"
+      ],
+      "ipa": "/ˈsʌndaʊn/"
+    }
+  },
+  {
+    "word": "adj",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "signboard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wooden signboard",
+        "shop signboard"
+      ],
+      "ipa": "/ˈsaɪnbɔːd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unwavering",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unwavering support",
+        "unwavering commitment"
+      ],
+      "synonyms": [
+        "steadfast",
+        "resolute"
+      ],
+      "ipa": "/ʌnˈweɪvərɪŋ/"
+    }
+  },
+  {
+    "word": "unrivalled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unrivalled quality",
+        "unrivalled expertise"
+      ],
+      "synonyms": [
+        "unmatched",
+        "unequalled"
+      ],
+      "ipa": "/ʌnˈraɪvəld/"
+    }
+  },
+  {
+    "word": "sweaty",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sweaty palms",
+        "sweaty clothes"
+      ],
+      "synonyms": [
+        "perspiring",
+        "sweating"
+      ],
+      "ipa": "/ˈsweti/"
+    }
+  },
+  {
+    "word": "whiplash",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "suffer whiplash",
+        "whiplash injury"
+      ],
+      "ipa": "/ˈwɪplæʃ/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "vol",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "unhurried",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unhurried pace",
+        "unhurried meal"
+      ],
+      "synonyms": [
+        "leisurely",
+        "relaxed"
+      ],
+      "ipa": "/ʌnˈhʌrid/"
+    }
+  },
+  {
+    "word": "unnoticeable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "almost unnoticeable",
+        "virtually unnoticeable"
+      ],
+      "synonyms": [
+        "imperceptible",
+        "inconspicuous"
+      ],
+      "ipa": "/ʌnˈnəʊtɪsəbəl/"
+    }
+  },
+  {
+    "word": "stargazing",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "go stargazing",
+        "stargazing trip"
+      ],
+      "ipa": "/ˈstɑːɡeɪzɪŋ/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uncaring",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncaring attitude",
+        "cold and uncaring"
+      ],
+      "synonyms": [
+        "indifferent",
+        "unconcerned"
+      ],
+      "ipa": "/ʌnˈkeərɪŋ/"
+    }
+  },
+  {
+    "word": "spiny",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spiny leaves",
+        "spiny stems"
+      ],
+      "synonyms": [
+        "prickly",
+        "thorny"
+      ],
+      "ipa": "/ˈspaɪni/"
+    }
+  },
+  {
+    "word": "semifinal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "reach the semifinal",
+        "win the semifinal"
+      ],
+      "ipa": "/ˌsemiˈfaɪnəl/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "skinless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "skinless chicken",
+        "skinless fillets"
+      ],
+      "ipa": "/ˈskɪnləs/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "snowman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "build a snowman",
+        "make a snowman"
+      ],
+      "ipa": "/ˈsnəʊmæn/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uncomplicated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncomplicated procedure",
+        "uncomplicated relationship"
+      ],
+      "synonyms": [
+        "simple",
+        "straightforward"
+      ],
+      "ipa": "/ʌnˈkɒmplɪkeɪtɪd/"
+    }
+  },
+  {
+    "word": "unsolvable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unsolvable problem",
+        "unsolvable puzzle"
+      ],
+      "synonyms": [
+        "insoluble",
+        "unresolvable"
+      ],
+      "ipa": "/ʌnˈsɒlvəbəl/"
+    }
+  },
+  {
+    "word": "unsportsmanlike",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unsportsmanlike conduct",
+        "unsportsmanlike behavior"
+      ],
+      "ipa": "/ˌʌnˈspɔːtsmənlaɪk/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subspace",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "linear subspace",
+        "vector subspace"
+      ],
+      "ipa": "/ˈsʌbspeɪs/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sociality",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "human sociality",
+        "primate sociality"
+      ],
+      "ipa": "/ˌsəʊʃiˈæləti/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "statistician",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "professional statistician",
+        "government statistician"
+      ],
+      "ipa": "/ˌstætɪˈstɪʃən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "substandard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "substandard housing",
+        "substandard work"
+      ],
+      "synonyms": [
+        "inferior",
+        "subpar"
+      ],
+      "ipa": "/ˌsʌbˈstændəd/"
+    }
+  },
+  {
+    "word": "untethered",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "untethered from reality",
+        "untethered balloon"
+      ],
+      "synonyms": [
+        "unbound",
+        "unattached"
+      ],
+      "ipa": "/ʌnˈteðəd/"
+    }
+  },
+  {
+    "word": "zipper",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "broken zipper",
+        "zipper pull"
+      ],
+      "ipa": "/ˈzɪpə/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "symbolization",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "symbolization of power",
+        "religious symbolization"
+      ],
+      "ipa": "/ˌsɪmbəlaɪˈzeɪʃən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "syncopation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rhythmic syncopation",
+        "jazz syncopation"
+      ],
+      "ipa": "/ˌsɪŋkəˈpeɪʃən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unaddressed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unaddressed concerns",
+        "unaddressed problems"
+      ],
+      "ipa": "/ˌʌnəˈdrest/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unexplainable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unexplainable events",
+        "unexplainable phenomenon"
+      ],
+      "synonyms": [
+        "inexplicable",
+        "unaccountable"
+      ],
+      "ipa": "/ˌʌnɪkˈspleɪnəbəl/"
+    }
+  },
+  {
+    "word": "unneeded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unneeded items",
+        "unneeded expenses"
+      ],
+      "synonyms": [
+        "unnecessary",
+        "superfluous"
+      ],
+      "ipa": "/ʌnˈniːdɪd/"
+    }
+  },
+  {
+    "word": "unstamped",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unstamped letter",
+        "unstamped envelope"
+      ],
+      "ipa": "/ʌnˈstæmpt/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "upwelling",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "coastal upwelling",
+        "ocean upwelling"
+      ],
+      "ipa": "/ˈʌpwelɪŋ/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "throwback",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "throwback to childhood",
+        "throwback to the past"
+      ],
+      "ipa": "/ˈθrəʊbæk/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shoebox",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "empty shoebox",
+        "cardboard shoebox"
+      ],
+      "ipa": "/ˈʃuːbɒks/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "songbook",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "children's songbook",
+        "traditional songbook"
+      ],
+      "ipa": "/ˈsɒŋbʊk/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sophisticate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "urban sophisticate",
+        "worldly sophisticate"
+      ],
+      "ipa": "/səˈfɪstɪkət/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stoplight",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "red stoplight",
+        "at the stoplight"
+      ],
+      "ipa": "/ˈstɒplaɪt/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "synchronization",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "data synchronization",
+        "clock synchronization"
+      ],
+      "ipa": "/ˌsɪŋkrənaɪˈzeɪʃən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "themself",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "express themself",
+        "prepare themself"
+      ],
+      "ipa": "/ðəmˈself/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "timeframe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "short timeframe",
+        "within the timeframe"
+      ],
+      "synonyms": [
+        "timescale",
+        "time span"
+      ],
+      "ipa": "/ˈtaɪmfreɪm/"
+    }
+  },
+  {
+    "word": "tropopause",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "above the tropopause",
+        "below the tropopause"
+      ],
+      "ipa": "/ˈtrɒpəpɔːz/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unpronounceable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unpronounceable name",
+        "virtually unpronounceable"
+      ],
+      "ipa": "/ˌʌnprəˈnaʊnsəbəl/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unrepresented",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unrepresented groups",
+        "unrepresented defendant"
+      ],
+      "ipa": "/ˌʌnreprɪˈzentɪd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "washboard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wooden washboard",
+        "washboard stomach"
+      ],
+      "ipa": "/ˈwɒʃbɔːd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "subculture",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "youth subculture",
+        "punk subculture"
+      ],
+      "ipa": "/ˈsʌbkʌltʃə/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "victimless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "victimless crime",
+        "supposedly victimless"
+      ],
+      "ipa": "/ˈvɪktɪmləs/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "spp",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "sulfate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "copper sulfate",
+        "sodium sulfate"
+      ],
+      "ipa": "/ˈsʌlfeɪt/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "triangulate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "triangulate data",
+        "triangulate the position"
+      ],
+      "ipa": "/traɪˈæŋɡjʊleɪt/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tryout",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "soccer tryout",
+        "attend a tryout"
+      ],
+      "synonyms": [
+        "audition",
+        "trial"
+      ],
+      "ipa": "/ˈtraɪaʊt/"
+    }
+  },
+  {
+    "word": "adv",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "amphisbene",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "batzen",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    },
+    "why": "역사 화폐의 복수형을 batzen만 가능하다고 단정한 노트는 사전의 허용 형태 확인이 필요하다."
+  },
+  {
+    "word": "becalfed",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    },
+    "why": "작중 조어라는 설명과 사전에 없다는 단정을 원문 및 역사 사전으로 확인하지 못했다."
+  },
+  {
+    "word": "heresiarchs",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "marmosettes",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "millisol",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "mw",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    },
+    "why": "노트의 MW와 mW 차이를 백만 배라고 한 부분은 단위 접두어와 맞지 않는다. 대문자 MW인 예문도 소문자 mw로 저장되어 있어 원자료 확인 후 함께 교정해야 한다."
+  },
+  {
+    "word": "niggeress",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "seismological",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "seismological research",
+        "seismological station"
+      ],
+      "ipa": "/ˌsaɪzməˈlɒdʒɪkəl/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "semi-precious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "semi-precious stones",
+        "semi-precious gems"
+      ],
+      "ipa": "/ˌsemiˈpreʃəs/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shootout",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "penalty shootout",
+        "police shootout"
+      ],
+      "ipa": "/ˈʃuːtaʊt/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "shortlist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "make the shortlist",
+        "on the shortlist"
+      ],
+      "ipa": "/ˈʃɔːtlɪst/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "singlehandedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "almost singlehandedly",
+        "singlehandedly saved the company"
+      ],
+      "synonyms": [
+        "unaided",
+        "alone"
+      ],
+      "ipa": "/ˌsɪŋɡəlˈhændɪdli/"
+    }
+  },
+  {
+    "word": "sociolinguist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "leading sociolinguist",
+        "professional sociolinguist"
+      ],
+      "ipa": "/ˌsəʊsiəʊˈlɪŋɡwɪst/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sociopathic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sociopathic behavior",
+        "sociopathic tendencies"
+      ],
+      "ipa": "/ˌsəʊsiəʊˈpæθɪk/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "solidigraphs",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    },
+    "why": "작중 입체사진을 현실에서는 hologram이라고 일반화한 노트는 입체사진과 홀로그램의 차이 및 작중 기술 확인이 필요하다."
+  },
+  {
+    "word": "spaghettification",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "spillway",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dam spillway",
+        "emergency spillway"
+      ],
+      "ipa": "/ˈspɪlweɪ/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "squishy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "squishy toy",
+        "squishy mud"
+      ],
+      "synonyms": [
+        "squashy",
+        "squelchy"
+      ],
+      "ipa": "/ˈskwɪʃi/"
+    }
+  },
+  {
+    "word": "stressor",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "environmental stressor",
+        "major stressor"
+      ],
+      "ipa": "/ˈstresə/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "stretchy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "stretchy fabric",
+        "stretchy jeans"
+      ],
+      "synonyms": [
+        "elastic",
+        "stretchable"
+      ],
+      "ipa": "/ˈstretʃi/"
+    }
+  },
+  {
+    "word": "subhuman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "subhuman conditions",
+        "subhuman treatment"
+      ],
+      "ipa": "/ˌsʌbˈhjuːmən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sugarcoat",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sugarcoat the truth",
+        "sugarcoat bad news"
+      ],
+      "synonyms": [
+        "gloss over",
+        "whitewash"
+      ],
+      "ipa": "/ˈʃʊɡəkəʊt/"
+    }
+  },
+  {
+    "word": "superphylum",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "suppl",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "synergize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈsɪnədʒaɪz/"
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "teleportation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "quantum teleportation",
+        "teleportation device"
+      ],
+      "ipa": "/ˌtelipɔːˈteɪʃən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "timescale",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "short timescale",
+        "geological timescale"
+      ],
+      "synonyms": [
+        "timeframe",
+        "time span"
+      ],
+      "ipa": "/ˈtaɪmskeɪl/"
+    }
+  },
+  {
+    "word": "torturous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "torturous journey",
+        "torturous ordeal"
+      ],
+      "synonyms": [
+        "agonizing",
+        "excruciating"
+      ],
+      "ipa": "/ˈtɔːtʃərəs/"
+    }
+  },
+  {
+    "word": "transcriptionist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "medical transcriptionist",
+        "professional transcriptionist"
+      ],
+      "ipa": "/trænˈskrɪpʃənɪst/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "transportable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "easily transportable",
+        "transportable equipment"
+      ],
+      "synonyms": [
+        "portable",
+        "movable"
+      ],
+      "ipa": "/trænˈspɔːtəbəl/"
+    }
+  },
+  {
+    "word": "travise",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "truckload",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "truckload of sand",
+        "truckload of supplies"
+      ],
+      "ipa": "/ˈtrʌkləʊd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unban",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unban an account",
+        "unban a player"
+      ],
+      "ipa": "/ˌʌnˈbæn/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uncensored",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncensored version",
+        "uncensored footage"
+      ],
+      "synonyms": [
+        "unexpurgated",
+        "unredacted"
+      ],
+      "ipa": "/ʌnˈsensəd/"
+    }
+  },
+  {
+    "word": "uncharacterized",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncharacterized protein",
+        "previously uncharacterized"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "unclog",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unclog the drain",
+        "unclog a sink"
+      ],
+      "synonyms": [
+        "unblock",
+        "clear"
+      ],
+      "ipa": "/ˌʌnˈklɒɡ/"
+    }
+  },
+  {
+    "word": "uncreative",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncreative thinking",
+        "dull and uncreative"
+      ],
+      "synonyms": [
+        "unimaginative",
+        "uninventive"
+      ],
+      "ipa": "/ˌʌnkriˈeɪtɪv/"
+    }
+  },
+  {
+    "word": "undead",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "army of undead",
+        "the restless undead"
+      ],
+      "ipa": "/ˌʌnˈded/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "underpayment",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "underpayment of wages",
+        "tax underpayment"
+      ],
+      "ipa": "/ˌʌndəˈpeɪmənt/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "understory",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "forest understory",
+        "dense understory"
+      ],
+      "ipa": "/ˈʌndəstɔːri/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unemployability",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다.",
+      "ipa": "약어·희귀형 또는 전문어의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "unhealed",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unhealed wounds",
+        "unhealed injury"
+      ],
+      "ipa": "/ʌnˈhiːld/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uninfected",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uninfected patients",
+        "uninfected cells"
+      ],
+      "ipa": "/ˌʌnɪnˈfektɪd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unlived",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unlived life",
+        "unlived years"
+      ],
+      "ipa": "/ʌnˈlɪvd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unpredicted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unpredicted events",
+        "unpredicted consequences"
+      ],
+      "synonyms": [
+        "unforeseen",
+        "unexpected"
+      ],
+      "ipa": "/ˌʌnprɪˈdɪktɪd/"
+    }
+  },
+  {
+    "word": "unquote",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌʌnˈkwəʊt/"
+    },
+    "skips": {
+      "collocations": "표제어를 포함하는 확실한 표준 연어 두 개를 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unreachable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unreachable destination",
+        "unreachable by phone"
+      ],
+      "synonyms": [
+        "inaccessible",
+        "unattainable"
+      ],
+      "ipa": "/ʌnˈriːtʃəbəl/"
+    }
+  },
+  {
+    "word": "unsaturated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unsaturated fat",
+        "unsaturated fatty acids"
+      ],
+      "ipa": "/ʌnˈsætʃəreɪtɪd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 유의어 두 개를 확보하지 못했다."
+    }
+  }
+]

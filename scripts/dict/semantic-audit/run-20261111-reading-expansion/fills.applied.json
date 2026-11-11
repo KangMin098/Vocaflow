@@ -1,0 +1,106 @@
+{
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "approved_sha256": "4fc2eb726a280da8f35990d44ef3fcbe3e496e3bfe55ec8a9739e69aa2780a7e",
+  "approval_reference": "2026-11-11 current conversation: 해당 SQL 적용 승인; exact SHA 4fc2eb726a280da8f35990d44ef3fcbe3e496e3bfe55ec8a9739e69aa2780a7e",
+  "dictionary_rows": 2791,
+  "filled_fields": {
+    "collocations": 1903,
+    "synonyms": 782,
+    "ipa": 441
+  },
+  "checkpoints": [
+    {
+      "phase": "after",
+      "measured_at": "2026-11-11 06:16:50.564136+00",
+      "note": "Reading gap values updated; verify exact targets"
+    },
+    {
+      "phase": "before",
+      "measured_at": "2026-11-11 06:16:25.644781+00",
+      "note": "Reviewed reading dictionary gap fields"
+    }
+  ],
+  "verification": [
+    {
+      "expected_rows": 2791,
+      "exact_verified": 2791
+    }
+  ],
+  "health_diff": [
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "library_chapter_quiz",
+      "before_value": "2.20",
+      "after_value": null,
+      "delta": null,
+      "pct": null,
+      "status": "disappeared"
+    },
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "pd_comic_panels",
+      "before_value": null,
+      "after_value": "1.32",
+      "delta": null,
+      "pct": null,
+      "status": "appeared"
+    },
+    {
+      "axis": "connections",
+      "metric": "conn_used_pct",
+      "subject": null,
+      "before_value": "20.0",
+      "after_value": "21.7",
+      "delta": "1.7",
+      "pct": "8.50",
+      "status": "changed"
+    },
+    {
+      "axis": "capacity",
+      "metric": "table_size_mb",
+      "subject": "db_health_metrics",
+      "before_value": "8.2",
+      "after_value": "8.3",
+      "delta": "0.1",
+      "pct": "1.22",
+      "status": "changed"
+    },
+    {
+      "axis": "cron",
+      "metric": "cron_stale_max_hours",
+      "subject": null,
+      "before_value": "85.27",
+      "after_value": "85.28",
+      "delta": "0.01",
+      "pct": "0.01",
+      "status": "changed"
+    },
+    {
+      "axis": "capacity",
+      "metric": "db_size_mb",
+      "subject": null,
+      "before_value": "6368.2",
+      "after_value": "6368.3",
+      "delta": "0.1",
+      "pct": "0.00",
+      "status": "changed"
+    }
+  ],
+  "health_diff_note": "34 metrics unchanged; sampled bloat subject rotated. Connections 20.0 to 21.7 percent, checkpoint table and DB size +0.1MB, cron stale age +0.01h. No new abnormal change attributed to this batch; preexisting cron staleness remains.",
+  "isolated_tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "independent_sql_review": "vocab_batches: no blocker",
+  "writes_excluded": [
+    "held/fix dictionary words",
+    "shared_words",
+    "personal vocabularies",
+    "publication state",
+    "schema",
+    "row insertion/deletion"
+  ]
+}

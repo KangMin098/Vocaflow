@@ -1,0 +1,411 @@
+[
+  {
+    "word": "existential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exodus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expedient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fervent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fixate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fledge",
+    "verdict": "hold",
+    "why": "fledge 아래 별도 파생어 fledgling의 신참 형용사 뜻이 들어 있다. 굴절형이 아닌 파생어 뜻을 원표제어 sense로 허용하는지 및 원본 내용 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "forage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gastrointestinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genital",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "governance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haemorrhage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hallmark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hardy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harmonise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "havoc",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hispanic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hitherto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horde",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hydraulic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypocrisy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hypocrite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impeccable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incongruous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inseparable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insolvent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inventive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inverse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leukaemia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ludicrous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "majestic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "makeshift",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maxim",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "messiah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misconduct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misfortune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misguided",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misplace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "molest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morphology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutilate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "negate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nomad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obliterate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outburst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overrun",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "panorama",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paramilitary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pellet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perceptible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perceptual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "permeate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perplex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phosphate",
+    "verdict": "hold",
+    "why": "인을 함유한 화합물이라는 정의는 인산염 이외 인 화합물까지 포함한다. 인산의 염·에스터 등 실제 범위로 좁힐 경로를 원본·화학 1차 정의로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "piston",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "platelet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "platoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pomp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "potency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prerogative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "primer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proficient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propriety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prostate",
+    "verdict": "hold",
+    "why": "대표 예문이 50세 넘는 모든 남성에게 정기 전립선 검사를 권한다. 검사 종류와 개별 의사결정 조건이 없으므로 최신 공공의료 원전 확인 전 의료 권고를 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "protrude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psyche",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychoanalyse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rejoice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repatriate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resolute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reverberate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rouble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sagebrush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sarcastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "savoury",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schema",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seclude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "socioeconomic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splendour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subconscious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "substrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supernatural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supersede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symposium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tantalise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taxonomy",
+    "verdict": "no_obvious_issue"
+  }
+]

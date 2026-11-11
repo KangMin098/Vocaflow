@@ -1,0 +1,393 @@
+[
+  {
+    "word": "chromosome",
+    "decision": "skip",
+    "sense": "염색체",
+    "why": "gene은 염색체의 일부이고 DNA는 구성 물질이라 염색체의 동의어로 넣지 않았다."
+  },
+  {
+    "word": "impeachment",
+    "decision": "skip",
+    "sense": "탄핵",
+    "why": "기소 일반이나 해임 결과는 탄핵 절차와 다르므로 관련 법률어 두 개로 채우지 않았다."
+  },
+  {
+    "word": "legislative",
+    "decision": "skip",
+    "sense": "입법의",
+    "why": "legal은 법 전반이고 parliamentary는 의회 전반이라 입법의 의미와 범위가 다르다."
+  },
+  {
+    "word": "specimen",
+    "decision": "fill",
+    "sense": "표본, 견본",
+    "why": "전체를 대표하도록 고른 개별 물체나 사례라는 명사 의미가 겹친다."
+  },
+  {
+    "word": "landlord",
+    "decision": "skip",
+    "sense": "집주인",
+    "why": "lessor 외에 소유와 임대 역할을 모두 같은 범위로 담는 두 번째 대체어가 부족하다."
+  },
+  {
+    "word": "historically",
+    "decision": "skip",
+    "sense": "역사적으로",
+    "why": "대표 뜻의 역사적 관점과 달리 formerly·previously는 과거 시점이라는 보조 뜻이어서 제외했다."
+  },
+  {
+    "word": "demographic",
+    "decision": "fill",
+    "sense": "인구 집단, 특정 계층",
+    "why": "특정 특징으로 구분되는 사람들의 집단이라는 명사 뜻에 맞췄다."
+  },
+  {
+    "word": "statutory",
+    "decision": "fill",
+    "sense": "법령에 의해 규정된",
+    "why": "법에 정해진 권리·의무나 조건이라는 형용사 의미로 선정했다."
+  },
+  {
+    "word": "syndrome",
+    "decision": "skip",
+    "sense": "증후군",
+    "why": "질병 하나나 증상 하나는 함께 나타나는 징후의 묶음과 같지 않아 대체어로 넣지 않았다."
+  },
+  {
+    "word": "elephant",
+    "decision": "skip",
+    "sense": "코끼리",
+    "why": "코끼리의 종류나 상위 포유류 명칭을 동의어로 넣지 않았다."
+  },
+  {
+    "word": "oven",
+    "decision": "skip",
+    "sense": "오븐",
+    "why": "stove와 cooker는 가열 기기 전체라 굽는 공간인 oven과 같지 않다."
+  },
+  {
+    "word": "soup",
+    "decision": "skip",
+    "sense": "수프",
+    "why": "broth와 stew는 수프의 종류 또는 별도 요리라 모든 수프의 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "electoral",
+    "decision": "skip",
+    "sense": "선거의",
+    "why": "political은 정치 전반이고 voting은 행위 자체라 선거의 뜻의 두 형용사를 확정하지 못했다."
+  },
+  {
+    "word": "bishop",
+    "decision": "skip",
+    "sense": "(종교) 주교",
+    "why": "priest는 다른 성직 위계이고 체스 말 이름은 별도 의미여서 동의어 두 개로 묶지 않았다."
+  },
+  {
+    "word": "sauce",
+    "decision": "skip",
+    "sense": "소스",
+    "why": "dressing과 gravy는 소스의 특정 종류이며 술이라는 보조 뜻으로 대표 소스 뜻의 결손을 채우지 않았다."
+  },
+  {
+    "word": "constituency",
+    "decision": "skip",
+    "sense": "선거구",
+    "why": "district는 선거구보다 넓고 electorate는 유권자 집단이라 서로 다른 뜻을 섞지 않았다."
+  },
+  {
+    "word": "cricket",
+    "decision": "skip",
+    "sense": "크리켓 (스포츠)",
+    "why": "메뚜기와 야구는 각각 다른 곤충·종목이라 크리켓의 동의어로 넣지 않았다."
+  },
+  {
+    "word": "positively",
+    "decision": "skip",
+    "sense": "긍정적으로",
+    "why": "대표 뜻은 긍정적인 방식이며 definitely·certainly는 확신을 강조하는 별개 뜻이므로 제외했다."
+  },
+  {
+    "word": "bee",
+    "decision": "skip",
+    "sense": "벌, 꿀벌",
+    "why": "wasp는 다른 곤충이고 honeybee는 벌의 하위 종류이므로 동의어 두 개로 채우지 않았다."
+  },
+  {
+    "word": "diabetes",
+    "decision": "skip",
+    "sense": "당뇨병",
+    "why": "diabetes mellitus 외에 같은 질환 범위를 가리키는 대체어 두 개를 확신하지 못했다."
+  },
+  {
+    "word": "trainee",
+    "decision": "skip",
+    "sense": "수습생",
+    "why": "apprentice는 특정 도제 관계이고 learner는 학습자 전반이라 수습생과 동의어로 묶지 않았다."
+  },
+  {
+    "word": "vitamin",
+    "decision": "skip",
+    "sense": "비타민",
+    "why": "nutrient는 상위 영양소 분류이고 비타민 개별 명칭은 하위 종류라 동의어가 아니다."
+  },
+  {
+    "word": "euro",
+    "decision": "skip",
+    "sense": "유로",
+    "why": "유럽 통화의 고유 명칭으로 currency는 상위어이고 다른 통화는 다른 대상이다."
+  },
+  {
+    "word": "architectural",
+    "decision": "skip",
+    "sense": "건축의",
+    "why": "structural은 구조 전반이고 building은 건축 활동도 뜻해 같은 범위의 두 형용사가 부족하다."
+  },
+  {
+    "word": "hurricane",
+    "decision": "skip",
+    "sense": "허리케인",
+    "why": "typhoon은 지역별 명칭이고 cyclone은 더 넓은 범주이므로 같은 지역 현상의 동의어 두 개로 확정하지 않았다."
+  },
+  {
+    "word": "enzyme",
+    "decision": "skip",
+    "sense": "효소",
+    "why": "catalyst는 무기 촉매도 포함하고 protein은 효소가 아닌 단백질도 포함하므로 동의어로 쓰지 않았다."
+  },
+  {
+    "word": "marble",
+    "decision": "skip",
+    "sense": "대리석",
+    "why": "대리석과 구슬은 서로 다른 뜻이며 stone은 더 넓은 분류라 같은 뜻의 두 개를 채우지 않았다."
+  },
+  {
+    "word": "cooker",
+    "decision": "skip",
+    "sense": "조리기구",
+    "why": "조리기구라는 대표 뜻에 stove·range라는 특정 가열 기기의 보조 뜻으로 억지 채우지 않았다."
+  },
+  {
+    "word": "horizontal",
+    "decision": "fill",
+    "sense": "수평의, 가로로 누운",
+    "why": "지면과 나란히 놓인 방향이라는 형용사 의미로 선정했다."
+  },
+  {
+    "word": "directory",
+    "decision": "skip",
+    "sense": "주소록",
+    "why": "인명부와 컴퓨터 폴더는 다른 뜻이며 한 의미의 별도 대체어 두 개를 확신하지 못했다."
+  },
+  {
+    "word": "hydrogen",
+    "decision": "skip",
+    "sense": "수소",
+    "why": "gas는 상태를 가리키는 상위어이고 proton은 입자라 수소와 동의어가 아니다."
+  },
+  {
+    "word": "ceramic",
+    "decision": "skip",
+    "sense": "세라믹의, 도자기의",
+    "why": "earthenware와 porcelain은 종류가 다르며 대표 형용사 뜻의 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "modem",
+    "decision": "skip",
+    "sense": "모뎀 (인터넷 신호 변환 장치)",
+    "why": "router는 기능이 다른 장치이고 통신 장비는 상위어이므로 같은 대상 이름으로 넣지 않았다."
+  },
+  {
+    "word": "prince",
+    "decision": "skip",
+    "sense": "왕자",
+    "why": "왕자와 군주는 다른 뜻이고 royal은 더 넓은 왕족이므로 한 뜻의 대체어 두 개가 없다."
+  },
+  {
+    "word": "whereby",
+    "decision": "fill",
+    "sense": "그것에 의해, 그 방법으로",
+    "why": "앞선 수단이나 방식을 이어 주는 관계 부사 표현으로 뜻이 겹친다."
+  },
+  {
+    "word": "behalf",
+    "decision": "skip",
+    "sense": "~을 대신하여, ~을 위하여",
+    "why": "독립 명사보다 고정 전치사구 안에서 기능하므로 interest나 representation을 단독 동의어로 채우지 않았다."
+  },
+  {
+    "word": "colonel",
+    "decision": "skip",
+    "sense": "대령",
+    "why": "officer는 더 넓은 장교 분류이고 다른 계급명은 다른 대상을 가리킨다."
+  },
+  {
+    "word": "congregate",
+    "decision": "fill",
+    "sense": "모이다, 집결하다",
+    "why": "사람들이 한 장소에 모인다는 동사 뜻으로 선정했다."
+  },
+  {
+    "word": "plead",
+    "decision": "fill",
+    "sense": "간청하다, 애원하다",
+    "why": "누군가에게 강하게 부탁하는 동사 뜻이며 법정 답변 의미와 섞지 않았다."
+  },
+  {
+    "word": "preoccupy",
+    "decision": "fill",
+    "sense": "사로잡다, 골몰하게 하다",
+    "why": "생각이나 관심이 사람의 정신을 차지하게 한다는 타동사 뜻이 겹친다."
+  },
+  {
+    "word": "sentencing",
+    "decision": "fill",
+    "sense": "형을 선고하는 절차",
+    "why": "유죄 여부 판결 일반과 구별되는 형량 선고 절차라는 명사적 활동을 나타낸다."
+  },
+  {
+    "word": "webs",
+    "decision": "fill",
+    "sense": "거미줄들",
+    "why": "거미가 짠 줄이라는 복수 명사 뜻에 한정했으며 인간관계망 의미는 넣지 않았다."
+  },
+  {
+    "word": "ion",
+    "decision": "skip",
+    "sense": "이온",
+    "why": "원자와 분자는 전하 유무가 달라 이온과 같지 않으며 같은 입자 이름 두 개가 부족하다."
+  },
+  {
+    "word": "banker",
+    "decision": "skip",
+    "sense": "은행원, 은행가",
+    "why": "금융업자나 투자자는 은행가와 역할 범위가 다르고 직원 전체도 은행원과 같지 않다."
+  },
+  {
+    "word": "monopoly",
+    "decision": "fill",
+    "sense": "독점",
+    "why": "한 주체가 시장이나 자원에 대한 통제권을 혼자 갖는 상태라는 뜻으로 선정했다."
+  },
+  {
+    "word": "sociology",
+    "decision": "skip",
+    "sense": "사회학",
+    "why": "social science는 사회학을 포함하는 상위 학문 범주라 동의어로 채우지 않았다."
+  },
+  {
+    "word": "vegetarian",
+    "decision": "skip",
+    "sense": "채식주의자",
+    "why": "vegan은 식생활 범위가 더 좁고 herbivore는 동물의 다른 보조 뜻이라 대표 채식주의자 뜻에 넣지 않았다."
+  },
+  {
+    "word": "follower",
+    "decision": "fill",
+    "sense": "추종자, 신봉자, 지지자",
+    "why": "사람이나 사상을 지지하며 따르는 사람이라는 명사 뜻이며 SNS 계정 관계는 제외했다."
+  },
+  {
+    "word": "theorem",
+    "decision": "skip",
+    "sense": "정리",
+    "why": "proposition은 증명 전 명제도 포함하므로 정리와 같지 않으며 두 대체 용어가 부족하다."
+  },
+  {
+    "word": "grandchild",
+    "decision": "skip",
+    "sense": "손주",
+    "why": "grandson과 granddaughter는 성별로 나뉘는 하위 관계라 손주의 동의어 두 개가 아니다."
+  },
+  {
+    "word": "ink",
+    "decision": "skip",
+    "sense": "잉크",
+    "why": "dye는 다른 착색 재료이고 pigment는 잉크의 일부일 수 있어 동일 물질명으로 넣지 않았다."
+  },
+  {
+    "word": "valve",
+    "decision": "skip",
+    "sense": "(액체·기체의) 밸브",
+    "why": "tap과 gate는 특정 밸브 구조이거나 별도 장치이며 심장 판막과도 같은 뜻이 아니다."
+  },
+  {
+    "word": "commissioner",
+    "decision": "skip",
+    "sense": "위원",
+    "why": "official과 administrator는 더 넓은 직책이라 특정 위원·청장 역할의 동의어 두 개로 묶지 않았다."
+  },
+  {
+    "word": "embassy",
+    "decision": "skip",
+    "sense": "대사관",
+    "why": "consulate는 기능이 다른 기관이고 mission은 더 넓은 사절단이라 대사관의 동의어로 묶지 않았다."
+  },
+  {
+    "word": "inhibitor",
+    "decision": "skip",
+    "sense": "억제제 (화학·의학)",
+    "why": "blocker와 suppressant는 작용 대상과 기전에 차이가 있을 수 있어 전문 물질명 두 개를 확정하지 않았다."
+  },
+  {
+    "word": "suburban",
+    "decision": "skip",
+    "sense": "교외의, 도시 근교의",
+    "why": "residential은 도심 주거지도 포함하고 rural은 농촌이므로 교외의 의미와 같지 않다."
+  },
+  {
+    "word": "autism",
+    "decision": "skip",
+    "sense": "자폐증",
+    "why": "질환·발달 특성의 고유 명칭으로 관련 장애명이나 증상을 동의어로 넣지 않았다."
+  },
+  {
+    "word": "barn",
+    "decision": "skip",
+    "sense": "헛간",
+    "why": "shed는 일반 창고이고 stable은 특정 축사라 모든 헛간과 동일한 대상을 가리키지는 않는다."
+  },
+  {
+    "word": "skull",
+    "decision": "skip",
+    "sense": "두개골",
+    "why": "cranium과 braincase는 아래턱뼈 포함 범위가 다를 수 있어 두개골의 동의어 두 개로 확정하지 않았다."
+  },
+  {
+    "word": "novelist",
+    "decision": "skip",
+    "sense": "소설가",
+    "why": "fiction writer는 단편 작가도 포함하고 author는 더 넓어 소설가와 같은 범위의 대체어 두 개가 부족하다."
+  },
+  {
+    "word": "cellular",
+    "decision": "skip",
+    "sense": "세포의",
+    "why": "세포 관련과 휴대전화 관련은 다른 뜻이며 microscopic은 세포보다 넓은 크기 개념이라 넣지 않았다."
+  },
+  {
+    "word": "ambulance",
+    "decision": "skip",
+    "sense": "구급차",
+    "why": "vehicle은 상위어이고 rescue vehicle은 다른 구조 차량도 포함해 구급차와 같지 않다."
+  },
+  {
+    "word": "indirectly",
+    "decision": "skip",
+    "sense": "간접적으로",
+    "why": "obliquely와 secondhand는 각각 표현 방식·전달 경로를 좁혀 모든 간접 영향에 맞는 동의어 두 개로 확정하지 않았다."
+  },
+  {
+    "word": "surveillance",
+    "decision": "fill",
+    "sense": "감시, 감찰",
+    "why": "사람이나 장소의 상태를 지속적으로 지켜보는 활동이라는 명사 의미가 겹친다."
+  },
+  {
+    "word": "skate",
+    "decision": "skip",
+    "sense": "스케이트",
+    "why": "스케이트판의 다른 장비 이름은 별개 물건이며 동사 활동과 명사 장비를 섞지 않았다."
+  }
+]
+

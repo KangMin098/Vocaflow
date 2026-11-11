@@ -1,0 +1,405 @@
+[
+  {
+    "word": "reasonableness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vertigo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frontage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prickle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woof",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overawe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disillusionment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inadequacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windfall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overcrowd",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lousy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warren",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assignation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turnpike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debonair",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "massy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dotage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blithely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imitative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overwhelmingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "understandable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heady",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "singe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "darkling",
+    "verdict": "hold",
+    "why": "상세뜻에서 관련 동사 철자를 drakle로 표기하여 darkle의 오기인지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "brownish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purplish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forelock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immodest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anthill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foretaste",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metamorphosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shortening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stainless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vainglory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "floral",
+    "verdict": "hold",
+    "why": "floral shop을 쓰지 않는 조합으로 단정한 노트는 실제 꽃집을 가리키는 결합의 사전·용례 확인이 필요하다."
+  },
+  {
+    "word": "entirety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forceful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "limbo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indelible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bludgeon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "limber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waylay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unctuous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chatty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tussle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vainglorious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purloin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seasickness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bareness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baseless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immovably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incautiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incompetence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "looker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "medicinal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overthrew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profitably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "respectably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thievish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unannounced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uneducated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpolished",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "washerwoman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "combustion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attractiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erstwhile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incisive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ribald",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dulcet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "graceless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lovesick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absentmindedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "authorship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concisely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crosswise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disintegration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lamentably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laughingstock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nothing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overheated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quizzically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenaciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toughness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unskilful",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻에 BrE unskillful이라고 표시하여 영국식 unskilful·미국식 unskillful을 설명하는 노트와 지역 표기가 충돌한다."
+  },
+  {
+    "word": "unsullied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uproarious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uselessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "digital",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elector",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bastion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cozen",
+    "verdict": "no_obvious_issue"
+  }
+]

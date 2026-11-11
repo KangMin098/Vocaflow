@@ -36,6 +36,7 @@ const API_DIR = join(process.cwd(), 'src', 'app', 'api')
 const PUBLIC: ReadonlyArray<{ route: string; why: string }> = [
   { route: 'analytics/event', why: '계측 수집 — 비로그인 방문자의 랜딩 이벤트를 받아야 한다' },
   { route: 'auth/callback', why: 'OAuth 콜백 — 로그인이 성립하기 전에 불린다' },
+  { route: 'echo/session-close', why: 'EchoMatch 세션 마감 beacon 수신구 — 관리자 가드 대상이 아니다. 쿠키 세션으로 사용자를 읽고(getUser 없으면 쓰기 0) RLS 아래 본인의 열린 세션 행만 update 한다. sendBeacon 은 헤더를 못 실어 토큰 가드를 둘 수 없다 · 본문은 모양 검증 · 항상 204' },
   { route: 'comics/pd/[slug]/info', why: '공개 만화 상세 정보 (비로그인 미리보기)' },
   { route: 'search', why: '공개 헤더 전역 검색(DD-68) — 요청자 세션으로 조회해 RLS 가 걸러 낸 만큼만 돌려준다(익명은 단어 묶음이 빈다)' },
   { route: 'fit', why: '공개 진단 — 가치 확인 앞에 로그인을 두지 않는다 (CLAUDE.md D1)' },

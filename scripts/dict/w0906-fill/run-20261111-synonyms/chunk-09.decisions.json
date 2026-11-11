@@ -1,0 +1,392 @@
+[
+  {
+    "word": "cove",
+    "decision": "skip",
+    "sense": "소규모의 만",
+    "why": "inlet과 일부 겹치지만 bay는 더 넓고 creek은 지역에 따라 달라 두 정확한 대체어를 확정하지 못했다."
+  },
+  {
+    "word": "penicillin",
+    "decision": "skip",
+    "sense": "페니실린",
+    "why": "antibiotic은 상위 약물군이며 다른 항생제 성분은 같은 물질이 아니다."
+  },
+  {
+    "word": "thirsty",
+    "decision": "skip",
+    "sense": "목마른, 갈증이 나는",
+    "why": "갈망한다는 보조 뜻의 eager와 avid는 대표 뜻과 달라 제외한다. 물리적 갈증의 동의어 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "fingernail",
+    "decision": "skip",
+    "sense": "손톱",
+    "why": "nail은 발톱도 포함하고 claw는 다른 신체 구조이므로 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "supervisory",
+    "decision": "skip",
+    "sense": "감독 업무에 관한",
+    "why": "managerial은 경영 역할까지 넓고 확실한 두 개의 같은 형용사 표현을 확보하지 못했다."
+  },
+  {
+    "word": "allusion",
+    "decision": "fill",
+    "sense": "간접적인 언급",
+    "why": "직접 인용이나 인과 암시와 구별하여 간접적으로 가리키는 언급이라는 명사 뜻에 맞춘다."
+  },
+  {
+    "word": "extradition",
+    "decision": "skip",
+    "sense": "범죄인 인도",
+    "why": "deportation과 expulsion은 다른 법적 절차이므로 관련성만으로 동의어를 채우지 않는다."
+  },
+  {
+    "word": "nave",
+    "decision": "skip",
+    "sense": "교회의 중앙 회중석 공간",
+    "why": "aisle은 측랑·통로이고 church는 건물 전체여서 정확한 대체어가 아니다."
+  },
+  {
+    "word": "saucepan",
+    "decision": "skip",
+    "sense": "소스팬 냄비",
+    "why": "pot와 pan은 더 넓은 조리 기구 범주라 특정 냄비의 동의어 두 개로 넣지 않는다."
+  },
+  {
+    "word": "sushi",
+    "decision": "skip",
+    "sense": "스시",
+    "why": "sashimi는 회이고 rice dish는 상위 범주라 이 요리의 동의어가 아니다."
+  },
+  {
+    "word": "hospice",
+    "decision": "skip",
+    "sense": "임종 환자 돌봄 시설",
+    "why": "hospital과 care home은 치료 대상과 기능이 더 넓어 같은 시설명 두 개로 채우지 않는다."
+  },
+  {
+    "word": "interviewee",
+    "decision": "fill",
+    "sense": "면접·인터뷰를 받는 사람",
+    "why": "질문받는 사람이라는 역할을 명시하는 표현 두 개로 골라 면접관까지 포함할 수 있는 participant와 구별한다."
+  },
+  {
+    "word": "earl",
+    "decision": "skip",
+    "sense": "영국의 백작",
+    "why": "count는 다른 국가의 대응 작위이며 nobleman은 상위 범주라 두 동일한 직함으로 채우지 않는다."
+  },
+  {
+    "word": "flagship",
+    "decision": "skip",
+    "sense": "대표 상품·간판 매장",
+    "why": "showpiece와 leading product는 범위가 달라 선박 뜻과 섞지 않고도 두 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "loch",
+    "decision": "skip",
+    "sense": "스코틀랜드의 호수",
+    "why": "lake 외에 lough는 다른 지역 표기·용법 확인이 필요하므로 두 개를 억지로 채우지 않는다."
+  },
+  {
+    "word": "ambient",
+    "decision": "skip",
+    "sense": "주위의",
+    "why": "surrounding은 가능하지만 atmospheric과 environmental은 뜻이 더 넓어 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "blogger",
+    "decision": "skip",
+    "sense": "블로그 운영자",
+    "why": "writer와 online journalist는 직업·매체 범위가 달라 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "onstage",
+    "decision": "skip",
+    "sense": "무대 위의",
+    "why": "theatrical은 연극 관련이라는 넓은 뜻이며 무대 위치를 보존하는 두 형용사를 확보하지 못했다."
+  },
+  {
+    "word": "paranoia",
+    "decision": "fill",
+    "sense": "상세뜻: 근거를 넘어선 지나친 의심",
+    "why": "의학 진단을 일반 불안과 바꾸지 않고 기존 일상 뜻의 과도한 의심을 두 명사구로 나타낸다."
+  },
+  {
+    "word": "microprocessor",
+    "decision": "skip",
+    "sense": "마이크로프로세서",
+    "why": "chip은 상위 범주이고 processor에는 다른 구현도 있어 동일한 전문 명칭 둘을 확보하지 못했다."
+  },
+  {
+    "word": "multicultural",
+    "decision": "skip",
+    "sense": "여러 문화의",
+    "why": "multiethnic은 민족 구성이며 cosmopolitan은 국제적 성격이라 같은 뜻으로 단정하지 않는다."
+  },
+  {
+    "word": "rooftop",
+    "decision": "skip",
+    "sense": "지붕의 윗면·옥상",
+    "why": "roof는 구조 전체이고 roof terrace는 이용 가능한 특정 공간이므로 둘을 동의어로 넣지 않는다."
+  },
+  {
+    "word": "pancreatic",
+    "decision": "skip",
+    "sense": "췌장에 관한",
+    "why": "소화기 전체 관련 형용사는 범위가 더 넓어 이 장기의 동의어가 아니다."
+  },
+  {
+    "word": "barrister",
+    "decision": "skip",
+    "sense": "영국 법정 변호사",
+    "why": "lawyer는 상위 직업이고 solicitor는 다른 법률 직역이므로 두 동의어가 아니다."
+  },
+  {
+    "word": "wafer",
+    "decision": "skip",
+    "sense": "얇은 웨이퍼 과자",
+    "why": "biscuit와 cookie는 더 넓은 과자 유형이고 반도체 뜻과도 섞지 않는다."
+  },
+  {
+    "word": "lymph",
+    "decision": "skip",
+    "sense": "림프액",
+    "why": "blood와 plasma는 다른 체액이며 fluid는 상위어라 채우지 않는다."
+  },
+  {
+    "word": "offline",
+    "decision": "fill",
+    "sense": "통신망에 연결되지 않은",
+    "why": "서버의 접속이 끊긴 상태를 두 형용사가 나타낸다. 현실 세계라는 다른 뜻은 섞지 않는다."
+  },
+  {
+    "word": "intermittent",
+    "decision": "fill",
+    "sense": "끊겼다 이어지는",
+    "why": "중간중간 끊겨 나타나는 소나기의 형용사 뜻에서 겹치는 두 표현이다."
+  },
+  {
+    "word": "aerospace",
+    "decision": "skip",
+    "sense": "항공우주 산업",
+    "why": "aviation은 항공 분야만이고 space industry는 우주 분야만이므로 전체 뜻의 동의어가 아니다."
+  },
+  {
+    "word": "testosterone",
+    "decision": "skip",
+    "sense": "테스토스테론",
+    "why": "androgen과 hormone은 상위 물질군이며 다른 성호르몬과 같지 않다."
+  },
+  {
+    "word": "curfew",
+    "decision": "skip",
+    "sense": "통행금지령",
+    "why": "lockdown과 travel ban은 제한 범위·시간이 달라 정확한 같은 조치명 두 개가 아니다."
+  },
+  {
+    "word": "baseman",
+    "decision": "skip",
+    "sense": "베이스를 담당하는 야구 내야수",
+    "why": "infielder는 다른 내야 위치도 포함해 더 넓고 특정 베이스 선수명은 하위 역할이다."
+  },
+  {
+    "word": "meteorite",
+    "decision": "skip",
+    "sense": "지표에 도달한 운석",
+    "why": "meteor와 meteoroid는 구별되는 대상을 가리키므로 관련 천체 명칭을 동의어로 넣지 않는다."
+  },
+  {
+    "word": "nicotine",
+    "decision": "skip",
+    "sense": "니코틴",
+    "why": "stimulant와 alkaloid는 상위 분류이며 해당 성분의 동의어가 아니다."
+  },
+  {
+    "word": "midfield",
+    "decision": "skip",
+    "sense": "경기장 중원",
+    "why": "center와 middle은 일반 위치이며 두 개의 같은 축구 구역 명칭을 확보하지 못했다."
+  },
+  {
+    "word": "reggae",
+    "decision": "skip",
+    "sense": "레게 음악",
+    "why": "ska와 rocksteady는 관련 장르지만 같은 장르의 동의어가 아니다."
+  },
+  {
+    "word": "autistic",
+    "decision": "skip",
+    "sense": "자폐 스펙트럼의",
+    "why": "neurodivergent는 더 넓은 범주이고 다른 진단명은 대체어가 아니다."
+  },
+  {
+    "word": "overboard",
+    "decision": "skip",
+    "sense": "배에서 물속으로",
+    "why": "해당 방향을 정확히 유지하는 두 개의 짧은 부사 대체어를 확보하지 못했다."
+  },
+  {
+    "word": "epilepsy",
+    "decision": "skip",
+    "sense": "뇌전증",
+    "why": "seizure는 증상이며 단발성 경련과 만성 질환을 동의어로 처리하지 않는다."
+  },
+  {
+    "word": "concerto",
+    "decision": "skip",
+    "sense": "협주곡",
+    "why": "symphony와 sonata는 다른 음악 형식이며 composition은 상위 범주다."
+  },
+  {
+    "word": "transatlantic",
+    "decision": "skip",
+    "sense": "대서양 횡단의",
+    "why": "international은 넓고 intercontinental은 다른 대륙 사이도 포함하므로 생략한다."
+  },
+  {
+    "word": "upmarket",
+    "decision": "skip",
+    "sense": "부사: 고급 시장 쪽으로",
+    "why": "upscale 한 개는 가능하지만 고가라는 형용사와 이동 방향의 부사를 섞어 두 개로 채우지 않는다."
+  },
+  {
+    "word": "digestive",
+    "decision": "skip",
+    "sense": "소화에 관한",
+    "why": "gastric은 위에 한정되고 digestible은 소화 가능한 것으로 뜻이 달라 생략한다."
+  },
+  {
+    "word": "admiralty",
+    "decision": "skip",
+    "sense": "영국 해군 본부",
+    "why": "navy는 조직 전체이며 ministry와 maritime law는 서로 다른 뜻이라 한 묶음으로 넣지 않는다."
+  },
+  {
+    "word": "ambulate",
+    "decision": "fill",
+    "sense": "걸어서 이동하다",
+    "why": "의학적 보행이라는 동사 뜻에서 두 걷기 동사가 겹친다."
+  },
+  {
+    "word": "arbitrage",
+    "decision": "skip",
+    "sense": "가격 차이를 이용하는 차익 거래",
+    "why": "trading과 speculation은 더 넓거나 다른 거래 방식이어서 동일어로 넣지 않는다."
+  },
+  {
+    "word": "autoimmune",
+    "decision": "skip",
+    "sense": "자가면역의",
+    "why": "immune과 allergic은 면역 관련이라는 연관만 있고 자기 조직 공격이라는 뜻을 보존하지 않는다."
+  },
+  {
+    "word": "dialysis",
+    "decision": "skip",
+    "sense": "치료로서 신장 투석",
+    "why": "filtration은 상위 과정이고 haemodialysis는 특정 투석 방식이라 둘을 동의어로 채우지 않는다."
+  },
+  {
+    "word": "diaspora",
+    "decision": "skip",
+    "sense": "국외에 흩어져 사는 민족 집단",
+    "why": "immigrants와 refugees는 구성 요건이 달라 두 같은 집단 명칭으로 쓰지 않는다."
+  },
+  {
+    "word": "displease",
+    "decision": "fill",
+    "sense": "불만스럽게 만들다",
+    "why": "대상을 불쾌하고 만족스럽지 않게 만든다는 타동사 뜻에 맞춘다."
+  },
+  {
+    "word": "emeritus",
+    "decision": "skip",
+    "sense": "퇴직 후 명예 직함을 가진",
+    "why": "retired는 명예 직함 유지를 보장하지 않고 honorary는 퇴직 여부를 뜻하지 않는다."
+  },
+  {
+    "word": "genera",
+    "decision": "skip",
+    "sense": "분류학의 속들",
+    "why": "species와 families는 다른 분류 단계이며 groups는 상위 일반어이므로 채우지 않는다."
+  },
+  {
+    "word": "gubernatorial",
+    "decision": "skip",
+    "sense": "주지사의",
+    "why": "governmental은 모든 정부 관련으로 더 넓어 정확한 두 형용사 동의어가 없다."
+  },
+  {
+    "word": "implacable",
+    "decision": "fill",
+    "sense": "누그러지지 않고 집요한",
+    "why": "타협·양보 없이 계속되는 적의 태도를 두 형용사가 나타낸다."
+  },
+  {
+    "word": "impunity",
+    "decision": "fill",
+    "sense": "처벌받지 않음",
+    "why": "법적 권한과 면책의 세부 차이를 섞지 않고 처벌에서 자유롭다는 명사 뜻을 보존한다."
+  },
+  {
+    "word": "kaleidoscope",
+    "decision": "skip",
+    "sense": "만화경·변화무쌍한 광경",
+    "why": "장난감 명칭과 광경 비유의 정확한 두 동의어를 같은 뜻 안에서 확보하지 못했다."
+  },
+  {
+    "word": "magnum",
+    "decision": "skip",
+    "sense": "대형 와인병",
+    "why": "bottle은 상위어이고 다른 병 규격명은 용량이 달라 생략한다."
+  },
+  {
+    "word": "metastasis",
+    "decision": "skip",
+    "sense": "암 병소의 전이",
+    "why": "spread와 dissemination은 비암성 확산도 포함해 두 정확한 전문 동의어로 채우지 않는다."
+  },
+  {
+    "word": "microcosm",
+    "decision": "skip",
+    "sense": "전체 특징을 담은 축소판",
+    "why": "miniature만으로 전체의 특징을 대표한다는 뜻이 유지되지 않아 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "microfilm",
+    "decision": "skip",
+    "sense": "축소 기록 필름",
+    "why": "film은 상위 매체이고 microfiche는 기록 형태가 달라 두 동의어로 넣지 않는다."
+  },
+  {
+    "word": "mores",
+    "decision": "fill",
+    "sense": "사회의 도덕적 관습·규범",
+    "why": "해당 집단의 행동 규범이라는 복수명사 뜻에 두 표현을 맞췄다."
+  },
+  {
+    "word": "nascent",
+    "decision": "fill",
+    "sense": "이제 막 생겨나는",
+    "why": "산업의 형성 초기라는 같은 형용사 뜻을 나타낸다."
+  },
+  {
+    "word": "ornithology",
+    "decision": "skip",
+    "sense": "조류학",
+    "why": "zoology는 상위 학문이고 birdwatching은 관찰 활동이라 같은 학문명 둘이 아니다."
+  },
+  {
+    "word": "parmesan",
+    "decision": "skip",
+    "sense": "파르메산 치즈",
+    "why": "cheese는 상위 식품군이고 유사한 다른 숙성 치즈는 같은 종류가 아니다."
+  },
+  {
+    "word": "psychedelic",
+    "decision": "fill",
+    "sense": "상세뜻: 환각을 일으키는",
+    "why": "앨범 색채의 비유와 섞지 않고 기존 첫 번째 약물 작용 뜻의 형용사 두 개를 선택했다."
+  }
+]

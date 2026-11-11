@@ -1,0 +1,403 @@
+[
+  {
+    "word": "introduction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "requirement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "north",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confirm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "senior",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "map",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "island",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "football",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footballing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "left",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "neighbour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "background",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traffic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trafficking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "improvement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consequence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reaction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lesson",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "funny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contribute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "failure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "schedule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bottom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adopt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "combine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mountain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waste",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wasted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marriage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ticket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colleague",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repeat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commercial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lady",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strength",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scheme",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "payment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brief",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bird",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demonstrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contribution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appreciate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chapter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "secret",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "novel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "union",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burnt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pleasure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suggestion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "critical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "promote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "employ",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "path",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engaged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flowering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crisis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "settle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aids",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kitchen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fresh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fresher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "safety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engineer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engineering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insurance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nurse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "divide",
+    "verdict": "hold",
+    "why": "top의 나눗셈은 보통 division에 대응한다. 상세뜻은 올바르게 수학의 나누다이며 noun 격차도 정상이다. 혼합 품사 자체를 오류로 삼지 않고 top의 나눗셈 부분만 사전 확인이 필요하다."
+  },
+  {
+    "word": "divided",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "length",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "investigation",
+    "verdict": "no_obvious_issue"
+  }
+]

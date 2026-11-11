@@ -1,0 +1,406 @@
+[
+  {
+    "word": "foxtrot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "actionable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "armlets",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barbwire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "categorize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "col",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cross-cultural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exciseman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fragmentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interagency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "organdie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pinhole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rationalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflexivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rem",
+    "verdict": "hold",
+    "why": "대표 예문이 수면 단계 약자 rem을 소문자로 쓰므로 표준 REM 대문자 표기를 확인한다."
+  },
+  {
+    "word": "revivalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surgically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tourism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apocalypse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detonate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equivalence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reshuffle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zombie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "showdown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oxidation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scuff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parenthood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emulsion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fiesta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outpace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proselytize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrounge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vitriolic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antithetical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "degenerative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hacienda",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upload",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "productively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proximate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parliamentarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "butte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concatenate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foetus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "personae",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stevedore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appetizer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "borage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dib",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faience",
+    "verdict": "hold",
+    "why": "예문은 고대 이집트 파이앙스인데 상세 뜻은 주석 유약 도자기만 제시하여 석영 기반 이집트 재료와의 구별을 확인한다."
+  },
+  {
+    "word": "hyper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bankroll",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egocentric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "porker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dentistry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archaism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cottontail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lollop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scutter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pumice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "floodplain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defamatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seascape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elision",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imprest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scandalmonger",
+    "verdict": "hold",
+    "why": "상세 뜻에 별도 단어 scandalmongering의 행위 뜻이 섞여 있어 표제어 혼입 여부를 확인한다."
+  },
+  {
+    "word": "vermeil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alimony",
+    "verdict": "hold",
+    "why": "대표 뜻 위자료가 이혼 후 정기 부양 수당과 손해배상을 혼동할 수 있어 실제 의미와 한국어 번역 범위를 확인한다."
+  },
+  {
+    "word": "risotto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recusant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crosier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malfeasance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headwaters",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fichu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gadabout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agnosticism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condenser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peaky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ammo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arousal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bagful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centimetre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conduction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confidentiality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cornelian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cracknel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dependability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dogmatist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "e-mail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "episodic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foredoom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greek",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gulley",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "implausible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infertile",
+    "verdict": "no_obvious_issue"
+  }
+]

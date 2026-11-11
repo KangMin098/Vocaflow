@@ -1,0 +1,403 @@
+[
+  {
+    "word": "mitochondrion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stylistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mercury",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adventurous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loathe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ministerial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contentious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpaid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yeast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birthplace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrogance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pastel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ridicule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bracelet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lobster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brighten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hunch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "validation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extinct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toxicity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clinician",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footpath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sewer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "addictive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electrode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reinforcement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "camel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maternity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intestine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clerical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "donut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clumsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "experimentation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chilly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "functionality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "graft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infinitive",
+    "verdict": "hold",
+    "why": "top와 상세뜻이 부정사를 to+동사원형 형태로 단정하여 bare infinitive(원형부정사)를 배제한다. 예문은 usually로 한정해 정상이다. 단순 뜻 추가가 아니라 정의 범위 확인이 필요하다."
+  },
+  {
+    "word": "latitude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brewery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crackdown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lowland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmarried",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boredom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bunk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unanimous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosmic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbearable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compatibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lighten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tanker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hacker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "berry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rainbow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clutter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "checkpoint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dizzy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "improvise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marshal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moonlight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dangerously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pigment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "franc",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brilliantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ramble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arsenal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conformity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gulp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stature",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "razor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upstream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brisk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palette",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "word": "cesspool",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "buckram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sylph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maunder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hobbyhorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punctilio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adaptive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aggressiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blessedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "determinant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frontal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "torchbearer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsaddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whalebone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abbreviate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scavenge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishwasher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compendium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disservice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prosody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communicable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opacity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unhinged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spittoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magnetize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ritualistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rasher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wastrel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annexation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "attestation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catastrophic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "credential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gosh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "idealization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "identically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inaccurately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incontestably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indefeasible",
+    "verdict": "hold",
+    "why": "대표·상세 뜻의 양도 불가가 무효화할 수 없음과 별개인 inalienable의 뜻을 혼입했는지 법률 사전을 확인한다."
+  },
+  {
+    "word": "informality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inspirer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invincibly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jailbird",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modernity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nationwide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pauperism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reassume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redistribution",
+    "verdict": "hold",
+    "why": "대표·상세 뜻이 재분배를 단순 분배로 제시하고 노트도 명확히 정정을 요구하므로 re- 의미 누락을 확인한다."
+  },
+  {
+    "word": "rootless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sauciness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "showily",
+    "verdict": "hold",
+    "why": "대표 예문에 표제어 showily 대신 flamboyantly가 들어 있어 실제 표제어의 용례로 적합한지 확인한다."
+  },
+  {
+    "word": "sightseeing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sixty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slantingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slatternly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subterraneous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trademark",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traitorously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transmigration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconfessed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unstrapped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vicariously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inescapable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "viscous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reflux",
+    "verdict": "hold",
+    "why": "노트가 acid reflux를 역류성 식도염으로 동일시하여 위산 역류 증상과 식도 염증 질환을 구별하는지 확인한다."
+  },
+  {
+    "word": "pep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deleterious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "macabre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tripartite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upkeep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arson",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ilk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midget",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slosh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "workable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissonance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blinder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supplicant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triumvirate",
+    "verdict": "hold",
+    "why": "노트가 고대 로마의 삼두정치를 한국사 개념으로 표기하여 역사 분야 지시가 정확한지 확인한다."
+  },
+  {
+    "word": "approachable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boxwood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hollyhock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hullabaloo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nuzzle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lovelorn",
+    "verdict": "no_obvious_issue"
+  }
+]

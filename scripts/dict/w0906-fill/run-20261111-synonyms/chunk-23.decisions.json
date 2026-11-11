@@ -1,0 +1,356 @@
+[
+  {
+    "word": "frankenfood",
+    "decision": "fill",
+    "sense": "유전자 변형 식품을 비난하는 말",
+    "why": "유전자 변형 식품이라는 지시 대상을 두 명사구가 보존한다. 원표현은 경멸적이지만 제시어는 중립적이라는 차이가 있다."
+  },
+  {
+    "word": "frenemy",
+    "decision": "skip",
+    "sense": "친구인 척하는 적",
+    "why": "enemy와 rival은 친구처럼 지낸다는 관계를 보장하지 않아 같은 인물명 둘이 아니다."
+  },
+  {
+    "word": "gigafactory",
+    "decision": "skip",
+    "sense": "대규모 배터리·전기차 공장",
+    "why": "factory는 상위 시설이고 megafactory는 생산품 범위를 보장하지 않아 정확한 두 명칭이 없다."
+  },
+  {
+    "word": "glamping",
+    "decision": "fill",
+    "sense": "호화로운 캠핑",
+    "why": "안락하고 호화롭게 꾸민 캠핑이라는 같은 활동 뜻을 두 명사구로 나타낸다."
+  },
+  {
+    "word": "gmo",
+    "decision": "skip",
+    "sense": "유전자 변형 생물체",
+    "why": "genetically modified organism 외에 food는 생물체 범위와 달라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "goldwasser",
+    "decision": "skip",
+    "sense": "금박이 든 골트바서 술",
+    "why": "liqueur는 상위 음료군이고 다른 허브 술 이름은 같은 술이 아니다."
+  },
+  {
+    "word": "grilse",
+    "decision": "skip",
+    "sense": "첫 회귀한 어린 연어",
+    "why": "salmon은 상위 분류이고 parr와 smolt는 다른 성장 단계라 동의어가 아니다."
+  },
+  {
+    "word": "grow on",
+    "decision": "fill",
+    "sense": "점점 마음에 들게 되다",
+    "why": "대상이 누군가에게 점차 매력적으로 느껴진다는 같은 동사구 뜻에 맞춘다."
+  },
+  {
+    "word": "growbag",
+    "decision": "skip",
+    "sense": "흙이 든 식물 재배 자루",
+    "why": "bag은 상위 용기이고 planter는 다른 형태도 포함해 두 같은 명칭을 확보하지 못했다."
+  },
+  {
+    "word": "hashtag",
+    "decision": "skip",
+    "sense": "해시태그",
+    "why": "hash와 pound sign은 기호 자체이며 tag는 상위 분류라 같은 기능명 둘이 아니다."
+  },
+  {
+    "word": "healthspan",
+    "decision": "skip",
+    "sense": "건강수명",
+    "why": "lifespan은 건강 상태를 구별하지 않고 longevity는 장수이므로 같은 개념의 동의어가 아니다."
+  },
+  {
+    "word": "helmswoman",
+    "decision": "skip",
+    "sense": "여성 키잡이",
+    "why": "helmsperson은 성별을 특정하지 않고 captain은 지휘 역할이라 동일한 두 직함이 아니다."
+  },
+  {
+    "word": "hendecagon",
+    "decision": "skip",
+    "sense": "십일각형",
+    "why": "undecagon 외에 같은 도형명 둘을 확보하지 못했으며 polygon은 상위어다."
+  },
+  {
+    "word": "hexahedron",
+    "decision": "skip",
+    "sense": "육면체",
+    "why": "cube는 특정한 육면체이고 polyhedron은 상위 도형이라 전체 개념과 동일하지 않다."
+  },
+  {
+    "word": "hiit",
+    "decision": "skip",
+    "sense": "고강도 인터벌 트레이닝",
+    "why": "interval training은 강도를 한정하지 않고 circuit training은 다른 훈련 방식이라 생략한다."
+  },
+  {
+    "word": "historiographical",
+    "decision": "skip",
+    "sense": "역사 서술 연구에 관한",
+    "why": "historical은 역사 일반에 관련된 더 넓은 뜻이라 같은 형용사의 동의어 둘이 아니다."
+  },
+  {
+    "word": "hoki",
+    "decision": "skip",
+    "sense": "뉴질랜드 호키 생선",
+    "why": "fish는 상위 분류이고 cod는 어종 차이를 확인하지 않고 같은 명칭으로 쓰지 않는다."
+  },
+  {
+    "word": "hungover",
+    "decision": "skip",
+    "sense": "숙취에 시달리는",
+    "why": "ill과 nauseous는 음주 원인을 보장하지 않고 drunk는 취한 상태라 정확한 동의어 둘이 아니다."
+  },
+  {
+    "word": "hydrospeed",
+    "decision": "skip",
+    "sense": "보드를 이용한 급류 타기",
+    "why": "rafting과 bodyboarding은 장비·환경이 달라 같은 종목이라고 단정하지 않는다."
+  },
+  {
+    "word": "inbounds",
+    "decision": "skip",
+    "sense": "경기 구역 안의",
+    "why": "onside는 다른 스포츠 위치 규칙이고 legal은 상위 개념이라 같은 상태의 동의어가 아니다."
+  },
+  {
+    "word": "kitesurfing",
+    "decision": "skip",
+    "sense": "카이트서핑",
+    "why": "windsurfing은 다른 장비의 종목이며 surfing은 상위·다른 활동 범위라 생략한다."
+  },
+  {
+    "word": "kleptomania",
+    "decision": "skip",
+    "sense": "절도 충동",
+    "why": "theft는 행위이고 greed는 일반 욕구라 특정 정신의학적 충동의 동의어가 아니다."
+  },
+  {
+    "word": "koi",
+    "decision": "skip",
+    "sense": "비단잉어",
+    "why": "carp는 상위 어류군이고 goldfish는 다른 물고기라 두 동의어가 아니다."
+  },
+  {
+    "word": "lanternfish",
+    "decision": "skip",
+    "sense": "랜턴피시",
+    "why": "fish는 상위어이고 anglerfish는 다른 발광 어류라 같은 분류명이 아니다."
+  },
+  {
+    "word": "lazarus",
+    "decision": "skip",
+    "sense": "라자로라는 성서 인물",
+    "why": "다른 성서 인물이나 survivor라는 일반 명칭은 고유 인물의 동의어가 아니다."
+  },
+  {
+    "word": "longboard",
+    "decision": "skip",
+    "sense": "긴 서핑·스케이트보드",
+    "why": "board는 상위 기구이고 skateboard는 길이를 한정하지 않아 두 같은 명칭이 아니다."
+  },
+  {
+    "word": "longboat",
+    "decision": "skip",
+    "sense": "롱보트",
+    "why": "boat는 상위어이고 lifeboat는 용도 분류가 달라 정확한 두 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "mahurat",
+    "decision": "skip",
+    "sense": "인도 영화의 첫 촬영 의식",
+    "why": "ceremony는 상위 행사이고 premiere는 상영 단계가 달라 같은 의식명이 아니다."
+  },
+  {
+    "word": "martian",
+    "decision": "skip",
+    "sense": "화성의",
+    "why": "planetary는 행성 전체로 더 넓고 alien은 다른 천체도 포함하므로 생략한다."
+  },
+  {
+    "word": "mbe",
+    "decision": "skip",
+    "sense": "영국 훈장 MBE",
+    "why": "OBE와 CBE는 다른 등급이고 honour는 상위어라 같은 명칭이 아니다."
+  },
+  {
+    "word": "misdial",
+    "decision": "fill",
+    "sense": "전화번호를 잘못 누르다",
+    "why": "전화번호 입력을 틀리게 한다는 같은 동사 뜻을 두 구문이 나타낸다."
+  },
+  {
+    "word": "née",
+    "decision": "skip",
+    "sense": "결혼 전 성씨가 그 이름인",
+    "why": "formerly는 이전 상태 전체로 더 넓고 born만으로 해당 성씨 관계를 정확히 대체할 둘이 없다."
+  },
+  {
+    "word": "noughties",
+    "decision": "skip",
+    "sense": "2000년대",
+    "why": "다른 시대 명칭과 섞지 않고 숫자 표기 변형만으로 두 독립 동의어를 채우지 않는다."
+  },
+  {
+    "word": "ocd",
+    "decision": "skip",
+    "sense": "강박장애",
+    "why": "obsessive-compulsive disorder 외에 anxiety disorder는 더 넓고 obsession은 증상이라 두 개를 채우지 않는다."
+  },
+  {
+    "word": "onomastics",
+    "decision": "skip",
+    "sense": "고유명사학",
+    "why": "name studies 외에 일반 linguistics는 상위 분야라 확실한 두 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "orienteering",
+    "decision": "skip",
+    "sense": "지도·나침반을 쓰는 경기",
+    "why": "navigation은 기술이고 hiking은 다른 활동이므로 같은 경기명 둘이 아니다."
+  },
+  {
+    "word": "orthorexia",
+    "decision": "skip",
+    "sense": "건강한 음식에 대한 강박",
+    "why": "healthy eating은 질환·강박을 뜻하지 않고 다른 섭식장애명은 다르므로 생략한다."
+  },
+  {
+    "word": "overgrown",
+    "decision": "fill",
+    "sense": "잡초가 우거진",
+    "why": "대표 뜻에 명시된 잡초가 무성하게 덮인 상태에 두 형용사를 맞췄다."
+  },
+  {
+    "word": "paddleboard",
+    "decision": "skip",
+    "sense": "패들보드",
+    "why": "board는 상위어이고 surfboard는 사용 방식이 달라 같은 장비명 둘로 쓰지 않는다."
+  },
+  {
+    "word": "pentahedron",
+    "decision": "skip",
+    "sense": "오면체",
+    "why": "polyhedron은 상위 도형이고 pyramid는 면 수가 고정되지 않아 동의어가 아니다."
+  },
+  {
+    "word": "pharming",
+    "decision": "skip",
+    "sense": "가짜 사이트로 유도하는 파밍",
+    "why": "phishing과 spoofing은 다른 공격 범주·방식이라 같은 보안 용어 둘이 아니다."
+  },
+  {
+    "word": "piñata",
+    "decision": "skip",
+    "sense": "사탕을 담아 깨는 피냐타",
+    "why": "container는 상위 물건이고 toy는 기능을 보장하지 않아 정확한 두 명칭이 없다."
+  },
+  {
+    "word": "prodigiously",
+    "decision": "fill",
+    "sense": "엄청나게",
+    "why": "매우 큰 정도나 양을 강조하는 같은 부사 뜻이다."
+  },
+  {
+    "word": "pyromania",
+    "decision": "skip",
+    "sense": "입력의 방화 관련 정신의학 용어",
+    "why": "대표 뜻에 방화벽이라는 이질적인 번역이 있어 별도 검토가 필요하다. 동의어를 넣어 오류를 덮지 않는다."
+  },
+  {
+    "word": "railcard",
+    "decision": "skip",
+    "sense": "철도 할인 카드",
+    "why": "ticket는 승차권이고 travel pass는 할인 여부·교통수단 범위가 달라 같은 카드명 둘이 아니다."
+  },
+  {
+    "word": "rebirthing",
+    "decision": "skip",
+    "sense": "리버싱 호흡 요법",
+    "why": "breathing exercise는 상위 활동이며 psychotherapy는 다른 치료 범위라 동일한 요법명이 아니다."
+  },
+  {
+    "word": "sidestroke",
+    "decision": "skip",
+    "sense": "횡영",
+    "why": "다른 수영 영법은 자세·동작이 달라 같은 영법의 동의어로 넣지 않는다."
+  },
+  {
+    "word": "sinologist",
+    "decision": "skip",
+    "sense": "중국학자",
+    "why": "historian은 더 넓고 linguist는 중국 전체 연구를 뜻하지 않아 같은 전문 직함이 아니다."
+  },
+  {
+    "word": "sinology",
+    "decision": "skip",
+    "sense": "중국학",
+    "why": "Chinese studies 외에 Asian studies는 상위 분야라 두 정확한 동의어가 없다."
+  },
+  {
+    "word": "superwoman",
+    "decision": "skip",
+    "sense": "매우 뛰어난 능력을 보이는 여성",
+    "why": "heroine은 역할이 다르고 capable person은 성별·특출함을 보존하지 않아 두 개를 채우지 않는다."
+  },
+  {
+    "word": "termly",
+    "decision": "skip",
+    "sense": "학기마다의",
+    "why": "annual은 주기가 다르고 semester-based는 학교 학기 체계가 제한돼 같은 형용사 둘로 쓰지 않는다."
+  },
+  {
+    "word": "tetrathlon",
+    "decision": "skip",
+    "sense": "4종 경기",
+    "why": "combined event는 상위 종목군이고 pentathlon은 종목 수가 다르므로 생략한다."
+  },
+  {
+    "word": "thermosphere",
+    "decision": "skip",
+    "sense": "대기의 열권",
+    "why": "atmosphere는 대기 전체이고 다른 대기층 이름은 같은 층이 아니다."
+  },
+  {
+    "word": "tiddlywinks",
+    "decision": "skip",
+    "sense": "티들리윙크스 놀이",
+    "why": "game은 상위어이고 counters는 도구라 해당 놀이의 동의어가 아니다."
+  },
+  {
+    "word": "toiletries",
+    "decision": "fill",
+    "sense": "세면·몸단장 용품",
+    "why": "씻고 몸을 가꾸는 데 쓰는 물품이라는 같은 집합명사 뜻에 두 관용 명사구를 맞췄다."
+  },
+  {
+    "word": "tombstoning",
+    "decision": "skip",
+    "sense": "높은 곳에서 물로 뛰어드는 활동",
+    "why": "diving은 상위 활동이고 cliff diving은 장소·자세 차이가 있어 두 정확한 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "trihedron",
+    "decision": "skip",
+    "sense": "삼면체",
+    "why": "polyhedron은 상위 도형이고 pyramid는 다른 구조라 같은 도형명 둘이 아니다."
+  },
+  {
+    "word": "unmute",
+    "decision": "skip",
+    "sense": "음소거를 해제하다",
+    "why": "enable audio는 장치 활성화까지 더 넓고 restore sound 외의 같은 조작 뜻을 확정하지 못했다."
+  },
+  {
+    "word": "upsell",
+    "decision": "skip",
+    "sense": "상위 상품·추가 구매를 권하다",
+    "why": "cross-sell은 다른 상품의 연계 판매이고 trade up은 구매자 행동이라 동일한 판매 동사 둘이 아니다."
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "word": "burlesque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vestry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "keepsake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waif",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snowflake",
+    "verdict": "hold",
+    "why": "예문이 모든 눈송이가 고유한 육각형 모양이라고 단정하지만 침상·기둥형·불규칙 결정과 눈송이의 복합 형태도 있어 보편 명제로 적절한지 기상기관 원전 확인이 필요하다."
+  },
+  {
+    "word": "abase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alienated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alienation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discolor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doorpost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swordsman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maritime",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marksman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topaz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unremitting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaiter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bonny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truculent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lineal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fearlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immobile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "membership",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misapprehension",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monstrously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perishable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spectacular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affluence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "besotted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concurrence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "churlish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grayish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barbarity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bereavement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proportionately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prostitution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tragical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precursor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brusque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disfavour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regretful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncharitable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corpulent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ascendency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chalky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dedication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishonorable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "newfound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resourceful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tumultuously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconventional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unformed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmanageable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unquestioned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vulgarly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palatable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melodramatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paraphernalia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overbearing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "torrid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overweening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstractedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aloofness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appealingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beggary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infernally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intimidated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irresolutely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obsequiously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pendent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persuasively",
+    "verdict": "hold",
+    "why": "노트가 persuasively를 쓰면 실제 설득 성공을 뜻한다고 하지만 설득력 있게 주장했어도 상대가 받아들이지 않을 수 있어 결과 함의 단정을 확인해야 한다."
+  },
+  {
+    "word": "remorselessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rottenness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seasonable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "solemnize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sullenness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unimaginative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unintentional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "youthfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notary",
+    "verdict": "hold",
+    "why": "상세 뜻이 notary를 법조 전문가로 정의하지만 특히 미국 notary public은 변호사 등 법률 전문가일 필요가 없어 국가별 직무와 자격 범위를 확인해야 한다."
+  },
+  {
+    "word": "buggy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inclusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "organisation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "structural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burgher",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cooper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cutlet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subaltern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undervalue",
+    "verdict": "no_obvious_issue"
+  }
+]

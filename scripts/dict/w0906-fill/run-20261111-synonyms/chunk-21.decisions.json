@@ -1,0 +1,482 @@
+[
+  {
+    "word": "hypocritical",
+    "decision": "fill",
+    "sense": "위선적인",
+    "why": "겉으로 도덕적인 체하지만 진심·행동이 다르다는 형용사 뜻에 맞춘다."
+  },
+  {
+    "word": "kettlebell",
+    "decision": "skip",
+    "sense": "케틀벨 운동 기구",
+    "why": "weight와 dumbbell은 상위 기구 또는 다른 모양의 기구라 같은 도구명이 아니다."
+  },
+  {
+    "word": "orthographic",
+    "decision": "skip",
+    "sense": "정서법의",
+    "why": "orthographical은 가능하지만 grammatical은 문법 전반으로 넓어 두 개를 채우지 않는다."
+  },
+  {
+    "word": "pragmatics",
+    "decision": "skip",
+    "sense": "언어학의 화용론",
+    "why": "semantics는 의미론으로 구별되며 linguistics는 상위 학문이라 동의어가 아니다."
+  },
+  {
+    "word": "semantics",
+    "decision": "skip",
+    "sense": "언어학의 의미론",
+    "why": "pragmatics와 lexicology는 다른 연구 분야라 같은 학문명으로 채우지 않는다."
+  },
+  {
+    "word": "zoological",
+    "decision": "skip",
+    "sense": "동물학의",
+    "why": "biological은 더 넓고 animal이라는 명사 수식은 학문 관련 뜻 전체를 보존하지 않는다."
+  },
+  {
+    "word": "chromatography",
+    "decision": "skip",
+    "sense": "크로마토그래피",
+    "why": "separation과 analysis는 상위 과정이며 특정 크로마토그래피 기법은 하위어다."
+  },
+  {
+    "word": "dysplasia",
+    "decision": "skip",
+    "sense": "이형성",
+    "why": "malformation과 abnormality는 범위가 다르고 정확한 같은 병리 상태명 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "emmy",
+    "decision": "skip",
+    "sense": "에미상",
+    "why": "award는 상위어이고 Oscar는 다른 분야의 상이라 고유 명칭의 동의어가 아니다."
+  },
+  {
+    "word": "grammy",
+    "decision": "skip",
+    "sense": "그래미상",
+    "why": "music award는 상위 범주이며 다른 상의 고유 명칭을 같은 뜻으로 넣지 않는다."
+  },
+  {
+    "word": "neuropathy",
+    "decision": "skip",
+    "sense": "신경병증",
+    "why": "neuralgia는 통증이고 nerve damage는 원인·상태 범위가 달라 두 전문 동의어를 확정하지 못했다."
+  },
+  {
+    "word": "sedition",
+    "decision": "skip",
+    "sense": "반란 선동",
+    "why": "rebellion은 반란 행위이고 incitement는 더 넓은 선동이라 정확한 동의어 둘로 채우지 않는다."
+  },
+  {
+    "word": "servile",
+    "decision": "fill",
+    "sense": "비굴하게 아첨하는",
+    "why": "상대에게 지나치게 굽실거리고 비위를 맞추는 같은 형용사 뜻이다."
+  },
+  {
+    "word": "servitude",
+    "decision": "fill",
+    "sense": "노예 상태·예속",
+    "why": "자유 없이 지배받으며 노역하는 상태라는 같은 명사 뜻이다."
+  },
+  {
+    "word": "archly",
+    "decision": "fill",
+    "sense": "짓궂고 능청스럽게",
+    "why": "놀리는 뜻을 은근히 담는 말투라는 같은 부사 뜻에 맞춘다."
+  },
+  {
+    "word": "byline",
+    "decision": "skip",
+    "sense": "기사의 기자명 표시 줄",
+    "why": "signature와 credit는 다른 표시 범위이며 정확한 두 기자명 줄 명칭이 없다."
+  },
+  {
+    "word": "hypotensive",
+    "decision": "skip",
+    "sense": "저혈압의",
+    "why": "weak와 dizzy는 증상일 뿐 혈압 상태를 뜻하지 않아 동의어로 넣지 않는다."
+  },
+  {
+    "word": "taxidermy",
+    "decision": "skip",
+    "sense": "박제술",
+    "why": "preservation은 상위 기술이고 embalming은 다른 보존 방식이라 같은 기술명이 아니다."
+  },
+  {
+    "word": "bifocal",
+    "decision": "skip",
+    "sense": "이중 초점의",
+    "why": "multifocal은 더 넓고 progressive는 다른 렌즈 구조라 같은 형용사 뜻으로 넣지 않는다."
+  },
+  {
+    "word": "brie",
+    "decision": "skip",
+    "sense": "브리 치즈",
+    "why": "cheese는 상위 식품군이고 camembert는 유사하지만 다른 치즈라 생략한다."
+  },
+  {
+    "word": "caddis",
+    "decision": "skip",
+    "sense": "날도래",
+    "why": "insect는 상위 분류이고 mayfly는 다른 곤충이라 같은 명칭이 아니다."
+  },
+  {
+    "word": "contraindication",
+    "decision": "skip",
+    "sense": "의학적 금기 사항",
+    "why": "warning은 일반 경고이고 side effect는 부작용이라 같은 개념의 동의어가 아니다."
+  },
+  {
+    "word": "cyclotron",
+    "decision": "skip",
+    "sense": "사이클로트론",
+    "why": "accelerator는 상위 장치군이고 synchrotron은 다른 가속 방식이라 같은 명칭이 아니다."
+  },
+  {
+    "word": "dimorphism",
+    "decision": "skip",
+    "sense": "종 내 두 형태가 나타남",
+    "why": "variation은 상위 현상이고 polymorphism은 형태 수 범위가 달라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "heterozygous",
+    "decision": "skip",
+    "sense": "이형 접합의",
+    "why": "hybrid와 mixed는 유전형의 해당 조건을 항상 보장하지 않아 생략한다."
+  },
+  {
+    "word": "homozygote",
+    "decision": "skip",
+    "sense": "동형 접합체",
+    "why": "organism은 상위어이고 heterozygote는 반대 유전형이라 같은 뜻이 아니다."
+  },
+  {
+    "word": "hydrodynamic",
+    "decision": "skip",
+    "sense": "유체·수력역학의",
+    "why": "hydraulic은 다른 기술 범위이고 aerodynamic은 공기 관련이라 동일한 형용사 둘이 아니다."
+  },
+  {
+    "word": "intracranial",
+    "decision": "skip",
+    "sense": "두개골 안의",
+    "why": "cerebral은 뇌 관련이고 neurological은 신경계 전체라 정확한 위치 형용사의 동의어가 아니다."
+  },
+  {
+    "word": "omnivore",
+    "decision": "skip",
+    "sense": "잡식 동물",
+    "why": "animal은 상위어이고 carnivore와 herbivore는 다른 먹이 분류라 생략한다."
+  },
+  {
+    "word": "paralympic",
+    "decision": "skip",
+    "sense": "패럴림픽의",
+    "why": "Olympic과 disabled는 각각 다른 대회·상태여서 같은 고유 대회 관련 형용사가 아니다."
+  },
+  {
+    "word": "reflexology",
+    "decision": "skip",
+    "sense": "반사 요법",
+    "why": "massage는 더 넓은 활동이고 foot massage도 해당 요법 전체와 같지 않다."
+  },
+  {
+    "word": "trident",
+    "decision": "skip",
+    "sense": "삼지창",
+    "why": "spear는 상위 무기이고 pitchfork는 다른 용도의 도구라 두 동의어가 아니다."
+  },
+  {
+    "word": "ultralight",
+    "decision": "fill",
+    "sense": "극도로 가벼운",
+    "why": "Collins의 무게가 매우 적다는 형용사 정의에 두 짧은 형용사구를 맞춘다. 항공기 명사 뜻은 섞지 않는다."
+  },
+  {
+    "word": "anthropocentric",
+    "decision": "fill",
+    "sense": "인간 중심적인",
+    "why": "인간을 중심 기준으로 둔다는 같은 학문적 형용사 뜻이다."
+  },
+  {
+    "word": "antipodes",
+    "decision": "skip",
+    "sense": "지구의 대척점",
+    "why": "opposite는 일반 위치이고 Australia는 지역 별칭일 뿐 전체 기하 개념의 동의어가 아니다."
+  },
+  {
+    "word": "barcode",
+    "decision": "skip",
+    "sense": "기계 판독용 바코드",
+    "why": "code는 상위어이고 QR code는 다른 부호 구조라 두 같은 명칭을 확보하지 못했다."
+  },
+  {
+    "word": "camembert",
+    "decision": "skip",
+    "sense": "카망베르 치즈",
+    "why": "brie는 다른 치즈이고 soft cheese는 상위 식품군이라 동의어가 아니다."
+  },
+  {
+    "word": "circumpolar",
+    "decision": "skip",
+    "sense": "극지 주변의",
+    "why": "polar는 극지 관련 전체이며 arctic은 북극에 한정되어 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "enamoured",
+    "decision": "fill",
+    "sense": "매료되어 푹 빠진",
+    "why": "강하게 마음을 빼앗긴 상태라는 같은 형용사 뜻을 나타낸다."
+  },
+  {
+    "word": "insectivore",
+    "decision": "skip",
+    "sense": "곤충을 먹는 동물",
+    "why": "carnivore는 더 넓은 먹이 분류이고 특정 동물 사례는 하위어다."
+  },
+  {
+    "word": "kabuki",
+    "decision": "skip",
+    "sense": "일본 전통극 가부키",
+    "why": "theatre는 상위 장르이고 noh는 다른 전통극이라 같은 명칭이 아니다."
+  },
+  {
+    "word": "microclimate",
+    "decision": "skip",
+    "sense": "좁은 지역의 독특한 기후",
+    "why": "climate는 상위 개념이고 weather는 시간 범위가 달라 두 동의어로 채우지 않는다."
+  },
+  {
+    "word": "naturopathy",
+    "decision": "skip",
+    "sense": "자연요법",
+    "why": "alternative medicine은 상위 범주이고 herbalism은 일부 요법이라 동일한 체계명이 아니다."
+  },
+  {
+    "word": "paraglider",
+    "decision": "skip",
+    "sense": "패러글라이딩 장비",
+    "why": "glider는 상위 기체이고 parachute는 구조·사용 방식이 달라 정확한 대체어가 아니다."
+  },
+  {
+    "word": "quadriplegia",
+    "decision": "skip",
+    "sense": "사지마비",
+    "why": "tetraplegia 외에 같은 범위의 확실한 전문 명칭 둘을 확보하지 못했으며 paraplegia는 다르다."
+  },
+  {
+    "word": "trattoria",
+    "decision": "skip",
+    "sense": "트라토리아 식당",
+    "why": "restaurant는 상위 시설이고 bistro는 다른 지역·문화의 업태라 두 동의어가 아니다."
+  },
+  {
+    "word": "angiogram",
+    "decision": "skip",
+    "sense": "혈관 조영 사진",
+    "why": "X-ray는 상위 영상군이고 angiography는 촬영 검사 과정이라 같은 사진명 둘이 아니다."
+  },
+  {
+    "word": "chicano",
+    "decision": "skip",
+    "sense": "멕시코계 미국인 치카노",
+    "why": "Latino는 더 넓은 집단이며 Mexican은 국적·이주 정체성 범위가 달라 생략한다."
+  },
+  {
+    "word": "dystopia",
+    "decision": "skip",
+    "sense": "끔찍한 반이상향 사회",
+    "why": "anti-utopia와는 쓰임 차이 확인이 필요하고 society는 상위어여서 두 개를 확정하지 못했다."
+  },
+  {
+    "word": "gameplay",
+    "decision": "skip",
+    "sense": "게임의 플레이 방식·경험",
+    "why": "gaming과 play는 더 넓은 활동이고 mechanics는 구성 요소여서 정확한 두 동의어가 아니다."
+  },
+  {
+    "word": "marinara",
+    "decision": "skip",
+    "sense": "마리나라 소스",
+    "why": "tomato sauce는 상위 소스군이며 다른 파스타 소스 이름은 같은 배합이 아니다."
+  },
+  {
+    "word": "mascarpone",
+    "decision": "skip",
+    "sense": "마스카르포네 치즈",
+    "why": "cream cheese와 cheese는 더 넓거나 다른 식품 유형이라 동의어로 넣지 않는다."
+  },
+  {
+    "word": "pecorino",
+    "decision": "skip",
+    "sense": "페코리노 치즈",
+    "why": "cheese는 상위어이고 parmesan은 다른 원료·전통의 치즈라 생략한다."
+  },
+  {
+    "word": "chickadee",
+    "decision": "skip",
+    "sense": "박새류",
+    "why": "bird는 상위어이고 tit와의 지역·종 범위를 확정하지 않고 두 동의어를 만들지 않는다."
+  },
+  {
+    "word": "chough",
+    "decision": "skip",
+    "sense": "붉은부리까마귀",
+    "why": "crow는 상위·유사 조류 명칭이고 다른 까마귀 종명은 동일어가 아니다."
+  },
+  {
+    "word": "hypoallergenic",
+    "decision": "skip",
+    "sense": "알레르기를 덜 일으키는",
+    "why": "nonallergenic은 알레르기를 일으키지 않는다는 더 강한 주장이라 같은 뜻으로 쓰지 않는다."
+  },
+  {
+    "word": "macrobiotic",
+    "decision": "skip",
+    "sense": "특정 자연식 식이요법의",
+    "why": "vegetarian과 whole-grain은 식재료·식습관의 일부만 나타내므로 전체 요법의 동의어가 아니다."
+  },
+  {
+    "word": "satay",
+    "decision": "skip",
+    "sense": "사테 요리",
+    "why": "skewer는 조리 도구·형태이고 kebab은 다른 요리라 같은 음식명 둘로 쓰지 않는다."
+  },
+  {
+    "word": "telegenic",
+    "decision": "skip",
+    "sense": "화면발이 잘 받는",
+    "why": "photogenic은 사진 전반이며 attractive는 상위 평가라 방송 적합성을 보존할 두 동의어가 없다."
+  },
+  {
+    "word": "ammeter",
+    "decision": "skip",
+    "sense": "전류계",
+    "why": "voltmeter는 다른 물리량을 재고 meter는 상위 장치명이라 같은 측정기명이 아니다."
+  },
+  {
+    "word": "biathlon",
+    "decision": "skip",
+    "sense": "바이애슬론",
+    "why": "skiing과 shooting은 구성 종목이지 복합 경기 전체의 동의어가 아니다."
+  },
+  {
+    "word": "contraflow",
+    "decision": "skip",
+    "sense": "역방향 통행",
+    "why": "counterflow 외에 정확한 같은 교통 운영 방식 명칭 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "drongo",
+    "decision": "fill",
+    "sense": "호주 비격식: 멍청이",
+    "why": "대표 뜻에 명시된 사람 비하 용법으로만 두 명사를 맞춘다. 새의 종명과 섞지 않는다."
+  },
+  {
+    "word": "epicycle",
+    "decision": "skip",
+    "sense": "천문학의 주전원",
+    "why": "circle은 상위 도형이고 orbit는 다른 궤도 개념이라 정확한 두 동의어가 아니다."
+  },
+  {
+    "word": "geode",
+    "decision": "skip",
+    "sense": "내부에 결정이 있는 정동",
+    "why": "rock은 상위 분류이고 crystal은 구성 물질이라 같은 암석 구조명이 아니다."
+  },
+  {
+    "word": "heliport",
+    "decision": "skip",
+    "sense": "헬리콥터 기지·헬기장",
+    "why": "helipad는 이착륙 패드로 범위가 더 좁고 airport는 다른 시설까지 포함한다."
+  },
+  {
+    "word": "hijra",
+    "decision": "skip",
+    "sense": "남아시아 제3성 공동체·구성원",
+    "why": "문화적 정체성을 일반 성별·성정체성 상위어로 치환하지 않는다. 예문은 다른 동형어 뜻일 수 있어 생략한다."
+  },
+  {
+    "word": "isotherm",
+    "decision": "skip",
+    "sense": "같은 온도를 잇는 선",
+    "why": "contour는 상위 도식이고 isobar는 기압선이라 같은 선 이름이 아니다."
+  },
+  {
+    "word": "latina",
+    "decision": "skip",
+    "sense": "라틴아메리카계 여성",
+    "why": "Latino는 성별을 포함하는 범위가 다르고 Hispanic은 계통 범위가 달라 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "malware",
+    "decision": "skip",
+    "sense": "악성 소프트웨어",
+    "why": "malicious software는 가능하지만 virus와 spyware는 하위 유형이라 두 개로 채우지 않는다."
+  },
+  {
+    "word": "metatarsal",
+    "decision": "skip",
+    "sense": "발허리뼈",
+    "why": "bone은 상위 신체 구조이고 tarsal은 다른 위치의 뼈라 동의어가 아니다."
+  },
+  {
+    "word": "polyhedron",
+    "decision": "skip",
+    "sense": "다면체",
+    "why": "solid는 상위 도형이고 cube는 특정 유형이라 전체 개념의 동의어가 아니다."
+  },
+  {
+    "word": "supermax",
+    "decision": "skip",
+    "sense": "초고도 보안 교도소",
+    "why": "maximum-security prison은 더 넓은 등급일 수 있어 다른 교도소 명칭과 동일시하지 않는다."
+  },
+  {
+    "word": "damselfly",
+    "decision": "skip",
+    "sense": "실잠자리",
+    "why": "dragonfly는 구별되는 곤충이고 insect는 상위 분류라 두 동의어가 아니다."
+  },
+  {
+    "word": "dojo",
+    "decision": "skip",
+    "sense": "일본 무술 수련장",
+    "why": "gym은 상위 시설이고 studio는 무술 전용을 보장하지 않아 같은 장소명 둘이 아니다."
+  },
+  {
+    "word": "dragster",
+    "decision": "skip",
+    "sense": "드래그 경주용 자동차",
+    "why": "race car는 상위 차량군이며 다른 경주차 유형은 같은 차량명이 아니다."
+  },
+  {
+    "word": "geocentric",
+    "decision": "skip",
+    "sense": "지구 중심적인",
+    "why": "Earth-centered 외에 planetary 등은 범위가 달라 두 정확한 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "gorgonzola",
+    "decision": "skip",
+    "sense": "고르곤졸라 치즈",
+    "why": "blue cheese는 상위 치즈군이고 다른 블루치즈 이름은 동일한 종류가 아니다."
+  },
+  {
+    "word": "heptathlon",
+    "decision": "skip",
+    "sense": "육상 7종 경기",
+    "why": "combined event는 상위 경기군이고 decathlon은 종목 수가 달라 생략한다."
+  },
+  {
+    "word": "peahen",
+    "decision": "skip",
+    "sense": "암공작",
+    "why": "peafowl은 성별을 특정하지 않는 상위어이고 peacock은 수컷이라 동의어가 아니다."
+  }
+]

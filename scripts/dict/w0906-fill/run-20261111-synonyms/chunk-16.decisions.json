@@ -1,0 +1,482 @@
+[
+  {
+    "word": "countess",
+    "decision": "skip",
+    "sense": "백작 부인",
+    "why": "다른 귀족 작위나 배우자 일반은 같은 신분 명칭이 아니다."
+  },
+  {
+    "word": "homestay",
+    "decision": "skip",
+    "sense": "홈스테이",
+    "why": "숙박 일반과 하숙은 현지 가정 체류 조건이 달라 보류한다."
+  },
+  {
+    "word": "zodiac",
+    "decision": "skip",
+    "sense": "황도 열두 별자리 구역",
+    "why": "별자리 일반과 황도대 전체는 대상 범위가 다르다."
+  },
+  {
+    "word": "netball",
+    "decision": "skip",
+    "sense": "네트볼",
+    "why": "농구는 다른 경기이며 동일 종목의 대체 명칭 둘이 없다."
+  },
+  {
+    "word": "midwinter",
+    "decision": "skip",
+    "sense": "한겨울",
+    "why": "겨울철 일반이나 동지는 한겨울 전체와 다른 기간이다."
+  },
+  {
+    "word": "sumo",
+    "decision": "skip",
+    "sense": "스모",
+    "why": "wrestling은 더 넓은 종목 분류이므로 제외한다."
+  },
+  {
+    "word": "semicolon",
+    "decision": "skip",
+    "sense": "세미콜론",
+    "why": "콜론 등 다른 구두점은 다른 기호라 제외한다."
+  },
+  {
+    "word": "spammer",
+    "decision": "skip",
+    "sense": "스팸 발송자",
+    "why": "메일 발신자 일반이나 마케팅 담당자는 더 넓은 역할이다."
+  },
+  {
+    "word": "birdwatcher",
+    "decision": "skip",
+    "sense": "탐조가",
+    "why": "birder 하나는 맞지만 ornithologist는 연구 직업이라 둘로 채우지 않는다."
+  },
+  {
+    "word": "all-day",
+    "decision": "fill",
+    "sense": "온종일의",
+    "why": "하루 전체에 걸쳐 계속되는 형용사 뜻이 겹친다."
+  },
+  {
+    "word": "all-you-can-eat",
+    "decision": "skip",
+    "sense": "양껏 먹을 수 있는",
+    "why": "buffet는 식사 형식이고 unlimited는 양 외의 제한도 포함해 보류한다."
+  },
+  {
+    "word": "allah",
+    "decision": "skip",
+    "sense": "알라",
+    "why": "God 한 단어 외에 동일 대상을 나타내는 영어 동의어 둘을 확정하지 않는다."
+  },
+  {
+    "word": "almond milk",
+    "decision": "skip",
+    "sense": "아몬드 우유",
+    "why": "식물성 음료 일반과 다른 견과류 음료는 같은 제품이 아니다."
+  },
+  {
+    "word": "anti-racism",
+    "decision": "skip",
+    "sense": "인종차별 반대",
+    "why": "평등 일반이나 인종 통합은 운동의 목적·결과로서 범위가 다르다."
+  },
+  {
+    "word": "anti-racist",
+    "decision": "skip",
+    "sense": "인종차별 반대의",
+    "why": "egalitarian은 더 넓은 평등주의라 두 후보를 확정하지 않는다."
+  },
+  {
+    "word": "ardently",
+    "decision": "fill",
+    "sense": "열렬히",
+    "why": "감정이나 열망을 강렬하게 드러내는 부사 뜻에서 겹친다."
+  },
+  {
+    "word": "be spoilt for choice",
+    "decision": "skip",
+    "sense": "선택지가 너무 많다",
+    "why": "3단어 이내로 같은 상태를 나타내는 독립 표현 둘을 확정하지 않는다."
+  },
+  {
+    "word": "best-before date",
+    "decision": "skip",
+    "sense": "품질 유지 기한",
+    "why": "유통·판매·안전 기한과 법적 의미가 달라 다른 날짜명을 섞지 않는다."
+  },
+  {
+    "word": "big bang",
+    "decision": "skip",
+    "sense": "우주 대폭발",
+    "why": "우주 기원 일반이나 폭발 일반은 특정 우주론과 다르다."
+  },
+  {
+    "word": "birdwatching",
+    "decision": "skip",
+    "sense": "조류 관찰",
+    "why": "birding 하나 외에 연구 활동을 섞지 않을 두 번째 명칭이 없다."
+  },
+  {
+    "word": "black hole",
+    "decision": "skip",
+    "sense": "블랙홀",
+    "why": "천체의 상위 분류나 다른 천체 이름은 동의어가 아니다."
+  },
+  {
+    "word": "black tea",
+    "decision": "skip",
+    "sense": "홍차",
+    "why": "다른 차 종류와 tea 일반은 같은 음료명이 아니다."
+  },
+  {
+    "word": "carbon capture and storage",
+    "decision": "skip",
+    "sense": "탄소 포집 저장",
+    "why": "CCS 외에 같은 공정 전체의 독립 대체어 둘이 없다."
+  },
+  {
+    "word": "carving knife",
+    "decision": "skip",
+    "sense": "고기 써는 칼",
+    "why": "knife는 상위어이고 다른 주방 칼은 기능이 다르다."
+  },
+  {
+    "word": "chain store",
+    "decision": "skip",
+    "sense": "체인점",
+    "why": "가맹점은 소유·운영 방식이 다르고 상점 일반은 더 넓다."
+  },
+  {
+    "word": "chief technology officer",
+    "decision": "skip",
+    "sense": "최고 기술 책임자",
+    "why": "CTO 하나 외에 같은 직책 명칭 둘을 확정하지 않는다."
+  },
+  {
+    "word": "citizen journalism",
+    "decision": "skip",
+    "sense": "시민 보도",
+    "why": "참여 언론·아마추어 보도와 시민성의 범위가 같지 않아 보류한다."
+  },
+  {
+    "word": "civil engineering",
+    "decision": "skip",
+    "sense": "토목공학",
+    "why": "건설 일반과 다른 공학 분야를 동의어로 넣지 않는다."
+  },
+  {
+    "word": "civil war",
+    "decision": "skip",
+    "sense": "내전",
+    "why": "rebellion은 내전보다 범위가 달라 두 후보를 확정하지 않는다."
+  },
+  {
+    "word": "daypack",
+    "decision": "skip",
+    "sense": "당일용 작은 배낭",
+    "why": "backpack은 더 넓고 rucksack도 크기·용도가 한정되지 않는다."
+  },
+  {
+    "word": "deaf-blind",
+    "decision": "skip",
+    "sense": "시청각 장애의",
+    "why": "deaf와 blind는 각각 한 감각만 나타내므로 동의어 둘이 아니다."
+  },
+  {
+    "word": "dethrone",
+    "decision": "fill",
+    "sense": "폐위시키다",
+    "why": "군주를 지위에서 물러나게 한다는 타동사 뜻에서 겹친다."
+  },
+  {
+    "word": "drive-through",
+    "decision": "skip",
+    "sense": "차량 이용 매장",
+    "why": "takeaway는 차량 이용을 전제하지 않고 다른 후보 둘을 확정하지 않는다."
+  },
+  {
+    "word": "emoji",
+    "decision": "skip",
+    "sense": "이모지",
+    "why": "emoticon은 문자 조합 표현도 가리켜 동일 기호 체계가 아니다."
+  },
+  {
+    "word": "en-suite",
+    "decision": "skip",
+    "sense": "객실 전용 욕실",
+    "why": "bathroom은 더 넓고 adjoining room은 다른 공간이라 보류한다."
+  },
+  {
+    "word": "energy drink",
+    "decision": "skip",
+    "sense": "에너지 음료",
+    "why": "sports drink는 목적·성분이 다르고 음료 일반은 더 넓다."
+  },
+  {
+    "word": "feelingly",
+    "decision": "fill",
+    "sense": "감정을 담아",
+    "why": "정서가 실린 표현 방식을 나타내는 부사·부사구로 맞춘다."
+  },
+  {
+    "word": "food hall",
+    "decision": "skip",
+    "sense": "푸드코트·식품 매장",
+    "why": "food court와 식품 소매 매장은 서로 다른 뜻이라 섞지 않는다."
+  },
+  {
+    "word": "for your liking",
+    "decision": "skip",
+    "sense": "취향에 맞게",
+    "why": "3단어 이내에서 같은 소유 대상과 취향을 보존하는 두 표현이 부족하다."
+  },
+  {
+    "word": "full professor",
+    "decision": "skip",
+    "sense": "정교수",
+    "why": "professor는 직급 범위가 더 넓고 다른 교수 직급은 별개다."
+  },
+  {
+    "word": "gamester",
+    "decision": "skip",
+    "sense": "도박꾼",
+    "why": "gambler 외의 오래된 명칭 두 개를 확실히 확인하지 못해 보류한다."
+  },
+  {
+    "word": "genetic code",
+    "decision": "skip",
+    "sense": "유전 부호",
+    "why": "DNA 자체나 유전체 전체는 유전 부호라는 대응 체계와 다르다."
+  },
+  {
+    "word": "graduate assistant",
+    "decision": "skip",
+    "sense": "대학원 조교",
+    "why": "teaching assistant는 맡은 업무가 제한되고 일반 assistant는 범위가 넓다."
+  },
+  {
+    "word": "green tea",
+    "decision": "skip",
+    "sense": "녹차",
+    "why": "다른 차 종류나 잎 원료는 같은 음료 이름이 아니다."
+  },
+  {
+    "word": "grimly",
+    "decision": "fill",
+    "sense": "엄숙하게",
+    "why": "웃음기 없이 무겁고 엄한 태도를 나타내는 부사 뜻으로 고른다."
+  },
+  {
+    "word": "heatwave",
+    "decision": "skip",
+    "sense": "폭염",
+    "why": "hot spell은 맞지만 warm spell은 강도가 달라 확실한 둘이 부족하다."
+  },
+  {
+    "word": "heavy industry",
+    "decision": "skip",
+    "sense": "중공업",
+    "why": "제조업 일반과 중공업 개별 업종은 같은 범주가 아니다."
+  },
+  {
+    "word": "hormonal",
+    "decision": "skip",
+    "sense": "호르몬의",
+    "why": "endocrine은 분비계 전체 관련으로 범위가 달라 보류한다."
+  },
+  {
+    "word": "indignantly",
+    "decision": "fill",
+    "sense": "분개하여",
+    "why": "부당하다고 여겨 화를 내는 태도를 나타내는 부사 뜻에서 겹친다."
+  },
+  {
+    "word": "interior design",
+    "decision": "skip",
+    "sense": "실내 디자인",
+    "why": "장식은 설계의 일부이며 건축 일반은 더 넓어 보류한다."
+  },
+  {
+    "word": "light industry",
+    "decision": "skip",
+    "sense": "경공업",
+    "why": "소비재 제조 전체와 개별 업종명은 정확히 같은 분류가 아니다."
+  },
+  {
+    "word": "living wage",
+    "decision": "skip",
+    "sense": "생활 가능한 임금",
+    "why": "minimum wage는 법정 최저액으로 다른 개념이다."
+  },
+  {
+    "word": "love interest",
+    "decision": "skip",
+    "sense": "연애 상대 인물",
+    "why": "lover는 실제 연인 관계를 전제할 수 있어 두 후보를 확정하지 않는다."
+  },
+  {
+    "word": "low-carbon",
+    "decision": "skip",
+    "sense": "저탄소의",
+    "why": "친환경 일반과 탄소중립은 각각 범위·목표 수준이 달라 제외한다."
+  },
+  {
+    "word": "loyalty card",
+    "decision": "skip",
+    "sense": "포인트·멤버십 카드",
+    "why": "membership card는 회원 확인만 할 수도 있어 두 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "magnetic compass",
+    "decision": "skip",
+    "sense": "자기 나침반",
+    "why": "compass는 다른 작동 방식도 포함하므로 두 후보로 채우지 않는다."
+  },
+  {
+    "word": "maiden name",
+    "decision": "skip",
+    "sense": "결혼 전 성",
+    "why": "birth name은 이름 전체를 포함할 수 있어 정확한 성씨 표현 둘이 부족하다."
+  },
+  {
+    "word": "management consultant",
+    "decision": "skip",
+    "sense": "경영 컨설턴트",
+    "why": "consultant는 상위 직업이고 business adviser는 자문 범위가 달라 보류한다."
+  },
+  {
+    "word": "market leader",
+    "decision": "skip",
+    "sense": "시장 선두 기업",
+    "why": "대기업은 시장 점유율 순위를 전제하지 않아 동의어로 넣지 않는다."
+  },
+  {
+    "word": "milk tea",
+    "decision": "skip",
+    "sense": "밀크티",
+    "why": "chai는 조리·향신료 범위가 달라 같은 차 이름 둘이 부족하다."
+  },
+  {
+    "word": "minimum wage",
+    "decision": "skip",
+    "sense": "최저 임금",
+    "why": "생활 임금과 평균 임금은 각각 다른 임금 기준이다."
+  },
+  {
+    "word": "mood swing",
+    "decision": "fill",
+    "sense": "기분 변동",
+    "why": "감정 상태가 바뀌거나 흔들리는 명사 뜻으로 두 표현을 맞춘다."
+  },
+  {
+    "word": "multi-skilling",
+    "decision": "skip",
+    "sense": "다기능 훈련",
+    "why": "교차 훈련과 재교육은 훈련 목적·방식이 달라 보류한다."
+  },
+  {
+    "word": "music therapy",
+    "decision": "skip",
+    "sense": "음악 치료",
+    "why": "음악 활동 일반과 다른 예술 치료는 동의어가 아니다."
+  },
+  {
+    "word": "neptune",
+    "decision": "skip",
+    "sense": "해왕성",
+    "why": "다른 천체명이나 행성 일반은 해왕성과 같은 대상이 아니다."
+  },
+  {
+    "word": "nervous breakdown",
+    "decision": "fill",
+    "sense": "정신적 와해",
+    "why": "심리적 기능이 무너지는 상태를 가리키는 통상 표현들로 맞춘다."
+  },
+  {
+    "word": "next up",
+    "decision": "skip",
+    "sense": "다음 차례는",
+    "why": "next는 가깝지만 이어질 대상 소개를 보존하는 두 표현이 부족하다."
+  },
+  {
+    "word": "non-resident",
+    "decision": "skip",
+    "sense": "비거주자",
+    "why": "foreigner는 국적 기준이고 visitor는 방문 여부라 같은 지위가 아니다."
+  },
+  {
+    "word": "oat milk",
+    "decision": "skip",
+    "sense": "귀리 우유",
+    "why": "곡물 음료 일반과 다른 식물성 우유는 같은 제품이 아니다."
+  },
+  {
+    "word": "oil painting",
+    "decision": "skip",
+    "sense": "유화",
+    "why": "painting은 상위어이고 다른 회화 매체는 기법이 다르다."
+  },
+  {
+    "word": "on sale",
+    "decision": "fill",
+    "sense": "판매 중인",
+    "why": "할인 뜻을 섞지 않고 구매 가능한 상태라는 대표 뜻에 맞춘다."
+  },
+  {
+    "word": "personality disorder",
+    "decision": "skip",
+    "sense": "성격 장애",
+    "why": "정신질환 일반이나 개별 성격 장애 유형은 동의어가 아니다."
+  },
+  {
+    "word": "post-war",
+    "decision": "skip",
+    "sense": "전후의",
+    "why": "postbellum 외에 철자 변형을 제외한 확실한 두 표현이 부족하다."
+  },
+  {
+    "word": "pre-order",
+    "decision": "skip",
+    "sense": "사전 주문",
+    "why": "advance order는 맞지만 사전 결제는 주문과 달라 두 후보를 확정하지 않는다."
+  },
+  {
+    "word": "pull date",
+    "decision": "skip",
+    "sense": "진열 마감일",
+    "why": "품질 유지 기한·소비 기한과 같지 않아 날짜명 둘을 섞지 않는다."
+  },
+  {
+    "word": "push-up",
+    "decision": "skip",
+    "sense": "팔굽혀펴기",
+    "why": "press-up 외에 같은 운동의 독립된 명칭 둘이 없다."
+  },
+  {
+    "word": "relatable",
+    "decision": "skip",
+    "sense": "공감되는",
+    "why": "familiar와 sympathetic은 각각 익숙함·동정의 다른 뜻이어서 보류한다."
+  },
+  {
+    "word": "replayable",
+    "decision": "skip",
+    "sense": "다시 플레이 가능한",
+    "why": "반복 가능한 일반 성질과 즐길 만함은 같은 뜻이 아니어서 보류한다."
+  },
+  {
+    "word": "rescue dog",
+    "decision": "skip",
+    "sense": "구조견",
+    "why": "탐지견은 임무가 더 넓고 반려견 일반도 동의어가 아니다."
+  },
+  {
+    "word": "research and development",
+    "decision": "skip",
+    "sense": "연구개발",
+    "why": "R and D 외에 같은 두 활동 전체를 담는 대체어 둘을 확정하지 않는다."
+  }
+]

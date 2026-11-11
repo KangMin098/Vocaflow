@@ -1,0 +1,411 @@
+[
+  {
+    "word": "languor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pallor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calmness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sinful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwelcome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helplessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "singly",
+    "verdict": "hold",
+    "why": "노트가 singly에는 혼자라는 뜻이 없다고 하지만 단독으로·혼자서라는 용법도 있어 의미 배제를 확인해야 한다."
+  },
+  {
+    "word": "tempered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sleepless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unforeseen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shapeless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incoherent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uppermost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traveler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "translation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honorable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clamour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "efface",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consort",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruffian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "footprint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shimmer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "munch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indiscretion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "destitute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capricious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ponderous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "audacity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fearless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intoxicated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plentiful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "listless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dreamily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "popularity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unintelligible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unhappily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shipwreck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deplore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enliven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "captivate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extricate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parchment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upbraid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prattle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "independently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "voluntarily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plod",
+    "verdict": "hold",
+    "why": "노트가 예문을 명사 용법이라고 설명하지만 실제 예문의 to plod는 동사이므로 예문과 품사 설명 연결을 확인해야 한다."
+  },
+  {
+    "word": "exaggeration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lowly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frosty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ninth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "madden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ordinarily",
+    "verdict": "hold",
+    "why": "노트가 평범하게라는 상세 뜻을 오답으로 배제하지만 ordinarily에는 보통의 방식으로라는 뜻도 있어 보조 뜻 제거 안내가 타당한지 확인해야 한다."
+  },
+  {
+    "word": "wrongly",
+    "verdict": "hold",
+    "why": "노트가 동사 뒤에는 wrong을 쓴다고 구분하지만 실제 예문은 spelled the word wrongly로 부사 wrongly가 뒤에 정상적으로 쓰여 어순 제한을 확인해야 한다."
+  },
+  {
+    "word": "smitten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expectant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pitiless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palpable",
+    "verdict": "hold",
+    "why": "노트가 만질 수 있는 물체에는 palpable을 쓰지 않는다고 배제하지만 상세 뜻에 만질 수 있는·촉진되는 뜻이 있어 의미 제한과 충돌한다."
+  },
+  {
+    "word": "complacency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "courteously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cask",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "systematic",
+    "verdict": "hold",
+    "why": "노트가 systematic과 systemic을 한 글자 차이라고 하지만 systematic에서 -at- 두 글자가 빠져 systemic이 되므로 철자 비교 설명을 확인해야 한다."
+  },
+  {
+    "word": "solicit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "labourer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swagger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nudge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clamor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sash",
+    "verdict": "hold",
+    "why": "노트가 창틀 뜻은 sash window로 붙여야 통한다고 하지만 상세 뜻의 창틀은 sash 단독으로도 지칭하므로 사용 제한을 확인해야 한다."
+  },
+  {
+    "word": "succumb",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muddle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unload",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mortality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precedent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meanness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanctity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illumination",
+    "verdict": "hold",
+    "why": "노트가 일루미네이션 장식은 illumination으로 통하지 않는다고 하지만 영국 영어의 illuminations는 장식 조명에 쓰여 지역·복수형을 포함한 설명 확인이 필요하다."
+  },
+  {
+    "word": "ferocity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indulgent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recital",
+    "verdict": "hold",
+    "why": "노트가 여러 사람이 함께 하는 공연은 recital이 아니라고 구분하지만 학생 발표회나 여러 연주자가 참여하는 recital도 있어 공연 인원에 따른 단정적 구분을 확인해야 한다."
+  },
+  {
+    "word": "diligence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glazed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overflowing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eminence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brutality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insufficient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fastidious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "detestable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dullness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "haven",
+    "verdict": "no_obvious_issue"
+  }
+]

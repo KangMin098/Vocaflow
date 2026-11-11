@@ -1,0 +1,403 @@
+[
+  {
+    "word": "limit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "locate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opposite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ordinary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pause",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "popular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "population",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "possess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prevent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "previous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purpose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "refer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "silence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "specific",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spread",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "string",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "survive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "threat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "typical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "various",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cloud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persuade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inspire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phenomenon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pupil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "false",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dynamic",
+    "verdict": "hold",
+    "why": "명사 dynamic은 변화에 작용하는 힘·요인을 뜻할 수 있으나 학문인 역학은 보통 dynamics이다. top와 noun 상세뜻의 역학만 별도 사전 확인이 필요하며 형용사·예문은 정상이다."
+  },
+  {
+    "word": "restore",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formula",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "routine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "classroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hero",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supporter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convert",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steady",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "metre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disaster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zoo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devoted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terrorist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vital",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fascinated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "external",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "depression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guilty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underlie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mommy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "satisfaction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incorporated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obligation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evaluate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "currency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "database",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "height",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turnover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "western",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expansion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muscle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "badly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boundary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dividend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ratio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "essay",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "withdraw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "withdrawn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disorder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furniture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symbol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apartment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demonstration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "analyst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "platform",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,341 @@
+[
+  {
+    "word": "brandy",
+    "meaning_ko": "브랜디",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "He poured a glass of brandy and warmed it gently by the fire.",
+        "meaning": "브랜디, 과일주",
+        "example_ko": "그는 브랜디를 한 잔 따라 불 옆에서 천천히 데웠다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "C1",
+    "frequency_rank": 6349,
+    "example_en": "He poured a glass of brandy and warmed it gently by the fire.",
+    "synonyms": null,
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.885463+00",
+    "updated_at": "2026-08-30 10:31:02.953406+00",
+    "ngsl_sfi": "46.15",
+    "list_tags": [
+      "ngsl_1.2"
+    ],
+    "ipa": "/bɹˈændi/",
+    "collocations": [
+      "glass of brandy",
+      "cherry brandy",
+      "brandy snifter"
+    ],
+    "register": null,
+    "korean_learner_note": "보통 불가산이지만 잔으로 셀 때는 two brandies 라고도 합니다. 네덜란드어에서 온 말입니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 46.15,
+        "rank": 6349
+      },
+      "freq_external_a": {
+        "lemma_band": "6k",
+        "total_freq": 888,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": "6k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "brandy",
+          "freq": 854
+        },
+        {
+          "form": "brandies",
+          "freq": 34
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "브랜디, 과일주",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": 6,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": null,
+      "literature": 4,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 8,
+    "track_levels": {
+      "literary": 7,
+      "csat_korean": 3,
+      "conversational": 4,
+      "academic_english": 4,
+      "business_english": 3,
+      "general_proficiency": 5
+    },
+    "domain_levels": {
+      "general": 3,
+      "academic": 3,
+      "business": 3,
+      "literature": 5,
+      "news_media": 2,
+      "science_tech": 2,
+      "entertainment": 3,
+      "travel_culture": 4
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 beverage",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 03:29:31.977393+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "brandies"
+    ],
+    "homophones": [
+      "brandi"
+    ],
+    "rhyme_key": "-ændi",
+    "derived_forms": null,
+    "related_terms": [
+      "liquor",
+      "spirits",
+      "booze",
+      "hard drink",
+      "hard liquor",
+      "john barleycorn",
+      "strong drink",
+      "eau de vie",
+      "applejack",
+      "calvados"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "cleared",
+      "homophones": "cmudict-0.7b",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그는 브랜디를 한 잔 따라 난롯가에서 살살 데웠다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  },
+  {
+    "word": "sensor",
+    "meaning_ko": "센서",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "The motion sensor automatically turns on the porch light at dusk.",
+        "meaning": "센서, 감지기",
+        "example_ko": "동작 감지 센서가 해 질 무렵이면 현관등을 자동으로 켠다."
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 6301,
+    "example_en": "The motion sensor automatically turns on the porch light at dusk.",
+    "synonyms": [
+      "detector",
+      "sensing element"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:56.05729+00",
+    "updated_at": "2026-10-24 14:53:11.485102+00",
+    "ngsl_sfi": "47.06",
+    "list_tags": [
+      "ngsl_1.2",
+      "bsl_1.20"
+    ],
+    "ipa": "/sˈɛnsɚ/",
+    "collocations": [
+      "motion sensor",
+      "temperature sensor",
+      "sensor array"
+    ],
+    "register": null,
+    "korean_learner_note": "-er 이 아니라 -or 로 끝납니다. censor(검열하다)와 발음이 같아 철자를 반드시 확인해야 합니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 47.06,
+        "rank": 6301
+      },
+      "freq_external_a": {
+        "lemma_band": "5k",
+        "total_freq": 410,
+        "inflection_count": 2
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "5k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "sensor",
+          "freq": 215
+        },
+        {
+          "form": "sensors",
+          "freq": 195
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "센서, 감지기",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 7,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": 4,
+      "academic": null,
+      "business": 3,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 6,
+    "track_levels": {
+      "literary": 4,
+      "csat_korean": 7,
+      "conversational": 6,
+      "academic_english": 7,
+      "business_english": 8,
+      "general_proficiency": 7
+    },
+    "domain_levels": {
+      "general": 3,
+      "academic": 4,
+      "business": 4,
+      "literature": 1,
+      "news_media": 3,
+      "science_tech": 5,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B2 기술",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 11:53:26.214382+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "sent(느끼다) → 느껴 감지하는 장치 → 센서",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": "sense",
+    "spelling_variants": [],
+    "derivation_suffix": "-or",
+    "word_register": "standard",
+    "inflected_forms": [
+      "sensors"
+    ],
+    "homophones": [
+      "censer",
+      "censor"
+    ],
+    "rhyme_key": "-ɛnsɚ",
+    "derived_forms": [
+      "sense"
+    ],
+    "related_terms": [
+      "device",
+      "metal detector",
+      "mine detector",
+      "photoelectric cell",
+      "photoconductive cell",
+      "photocell",
+      "electric eye",
+      "magic eye",
+      "trace detector"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "homophones": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "동작 감지기가 해 질 녘에 현관 등을 자동으로 켠다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

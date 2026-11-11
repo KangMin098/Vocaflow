@@ -1,0 +1,407 @@
+[
+  {
+    "word": "embezzlement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vendetta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elephantine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "penmanship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puritanical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effluvia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "majordomo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absolutism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jugular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sedulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toothsome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "washbasin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bonhomie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flotsam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coeval",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splenetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "makeweight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mordant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crinkly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consanguinity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cupid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nimbus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perjurer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apostolical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appropriateness",
+    "verdict": "hold",
+    "why": "노트는 appropriate의 형용사와 동사 강세가 다르다고 하지만 실제로 어말 모음만 달라지는지 확인한다."
+  },
+  {
+    "word": "bulbous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carrieth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cashbox",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chummy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crawly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deducible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deflection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disorganization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dispeopled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dreaminess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exhaustively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fireless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freethinking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fruity",
+    "verdict": "hold",
+    "why": "대표·상세 품사가 noun인데 뜻과 예문 및 노트 모두 형용사 용법이므로 실제 전체 원본 품사 경로를 확인한다."
+  },
+  {
+    "word": "graphically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hiking",
+    "verdict": "hold",
+    "why": "노트는 climbing을 암벽 오르기로만 한정하므로 산·계단 등 일반 용법을 배제하는지 확인한다."
+  },
+  {
+    "word": "inarticulately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inconveniently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ineffaceable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instructress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irrecoverably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "millimeter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mindless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nitre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonresistance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overly",
+    "verdict": "hold",
+    "why": "노트가 too와 달리 앞에서 형용사를 꾸민다고 하나 too도 같은 위치가 가능하므로 설명을 확인한다."
+  },
+  {
+    "word": "overseers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overshot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palliation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pressingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "protectingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puzzlement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quadrangular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reanimated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recapitulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remedial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remorsefully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruthlessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seasonably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "springes",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "succinctly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "symbolically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tallish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teasingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thinnish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unattached",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undamaged",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undiluted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unladylike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unphilosophical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unremembered",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "veritably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "implementation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preconception",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galactic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grandstand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lowed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brigantine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tautology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blueberry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corsair",
+    "verdict": "hold",
+    "why": "노트는 국가 허가가 있는 사략선으로 한정하지만 상세 뜻에 해적·해적선도 있어 배타적 정의를 확인한다."
+  },
+  {
+    "word": "archeological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artilleryman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homeland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaccinate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harpoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "robotic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hermaphrodite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "putter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catkin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harassment",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,409 @@
+[
+  {
+    "word": "flavourless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flowchart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "folktale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forensics",
+    "verdict": "hold",
+    "why": "노트가 명사 앞에서는 forensic만 허용한다고 하나 대표 예문은 Forensics experts로 제시하여 예문과 설명의 정합성을 확인한다."
+  },
+  {
+    "word": "frazzled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frictionless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frowst",
+    "verdict": "hold",
+    "why": "대표·상세 뜻의 콧가람이 표준 한국어 뜻풀이인지, 답답한 공기·후텁지근함의 오역인지 확인한다."
+  },
+  {
+    "word": "fruitsellers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frustratingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fungibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "funky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "futurologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galbanum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galvanization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garotte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaslighting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generalisability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genuflexion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "germanic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ghettoization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gibbosity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gilet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gismo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glasslike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goloptious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goofy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gormandising",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grabbled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gramme",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grandioseness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grannie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grantees",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grimoire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "groupable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guardrail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "habitualized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "habituation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hairwash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "halfgrown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hallucinatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handgrip",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 악수를 포함하는데 노트는 악수 뜻을 배제하여 실제 손잡기 용법을 확인한다."
+  },
+  {
+    "word": "hankie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harmonisation",
+    "verdict": "hold",
+    "why": "노트가 음악의 화성과 관계없다고 배제하므로 화음 붙이기·화성화의 음악 용법도 가능한지 확인한다."
+  },
+  {
+    "word": "hayrack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heartland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heelless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hemolysis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hepcat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hideaway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hieratical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "higgled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "highchair",
+    "verdict": "hold",
+    "why": "노트가 high chair로 띄면 유아용 의자가 아니라고 단정하여 표준 띄어쓰기 변이와 맞는지 확인한다."
+  },
+  {
+    "word": "highhandedness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hijacking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hindu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hodman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holmoak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homogamy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homogenously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "honeypot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hotdog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "http",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humoristic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "illegitimately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inauspiciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inbound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inconsolably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "individualize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indoctrination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inequitably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inerrant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "informational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingrown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instructional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interactivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intergenerationally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intermediation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "internment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interracial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intriguingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "iodoform",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irrationalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jackleg",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jihadism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "junker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kerbside",
+    "verdict": "hold",
+    "why": "노트가 영국 영어 curb를 동사로만 규정하는데 억제·제한의 명사도 있는지 확인한다."
+  },
+  {
+    "word": "kingcraft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kippah",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knicknacks",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "krone",
+    "verdict": "hold",
+    "why": "예문 ninety krone는 노트의 복수형 kroner 안내와 충돌하므로 수사 뒤 명사 형태를 확인한다."
+  },
+  {
+    "word": "lampless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landholders",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "landmass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "levodopa",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "liberalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lifebelt",
+    "verdict": "no_obvious_issue"
+  }
+]

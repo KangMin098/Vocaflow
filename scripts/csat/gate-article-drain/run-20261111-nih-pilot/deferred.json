@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1d34b1fa-5f27-461e-b707-3fdc5d6cafdb",
+    "title": "Preventing Shingles",
+    "source_updated_at": "2026-09-25 09:12:23.359997+00",
+    "body_sha256": "23ad8f79faf124b11aa3c2fde0a6ed35456cd6615607d1865ae332043f274a5b",
+    "status": "UNKNOWN",
+    "reason": "미국 판매·사용 중단과 FDA 승인·면허 상태는 같은 사실이 아니며, 두 백신이 승인되었다는 원문을 현재 이용 가능한 두 백신이라는 뜻으로 단정할 수 없어 판정을 생략한다."
+  },
+  {
+    "id": "25453181-71b6-453e-bf3d-6ccdb9391bad",
+    "title": "Tired or Wired?",
+    "source_updated_at": "2026-09-25 09:12:24.774916+00",
+    "body_sha256": "3356c41c5eb86c5da747d4032e5411a773cfce1bf53b0adc50a7036e103c0f50",
+    "status": "UNKNOWN",
+    "reason": "임신·수유 중 카페인 회피 권고 및 적응 기전의 현재 타당성이 전부 해소되지 않았고 용어 풀이 혼입도 남아 있어 판정을 생략한다."
+  },
+  {
+    "id": "37c3887c-5f42-42ca-a10b-2e47dbede888",
+    "title": "Shape Your Family’s Habits",
+    "source_updated_at": "2026-09-25 09:12:27.870393+00",
+    "body_sha256": "21d89a54bc4f180ff41075956d875c4efddd67f4f025b40fe9ba945faf102b67",
+    "status": "UNKNOWN",
+    "reason": "아동 화면 이용 시간의 연령별 적용과 장기 체중 연구 수치의 원전 확인이 해소되지 않아 판정을 생략한다."
+  },
+  {
+    "id": "383878ae-bdec-4d19-8a01-113164486bc7",
+    "title": "Communicating Clearly While Wearing a Face Covering",
+    "source_updated_at": "2026-09-25 09:12:27.892473+00",
+    "body_sha256": "16002d9130ac19de4aefa8b18b58aa44c48100b343063d2a31e189465768500d",
+    "status": "UNKNOWN",
+    "reason": "팬데믹 시기의 현재형 방역 전제와 투명 마스크 권고의 현행 적용 범위가 미해소여서 판정을 생략한다."
+  }
+]

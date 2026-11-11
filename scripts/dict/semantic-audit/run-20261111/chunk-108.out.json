@@ -1,0 +1,441 @@
+[
+  {
+    "word": "discontented",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discussion forum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disgusted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disliked",
+    "verdict": "fix",
+    "why": "형용사 disliked의 선생님 예문은 남들이 그를 싫어한다는 수동 뜻이다. 능동 뜻 싫어하는만 제거하여 이미 있는 미움받는으로 정렬한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/disliked"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "싫어하는, 미움받는",
+        "to": "미움받는, 사람들이 싫어하는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "싫어하는, 미움받는",
+        "to": "미움받는, 사람들이 싫어하는"
+      }
+    ]
+  },
+  {
+    "word": "disruptor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distract",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distraction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distressing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diving board",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dna",
+    "verdict": "hold",
+    "why": "DNA 자체를 유전자와 동의어처럼 기록했다. 유전자가 DNA의 기능 단위인 관계와 물질 전체 이름을 구분하는지 원본·유전학 원전 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "do up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dodgeball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dolphinarium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "double-decker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doubtingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downwardly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dozen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "draw up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dreadfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dress up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drinking chocolate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drive-through",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drop off",
+    "verdict": "hold",
+    "why": "법적 혐의가 철회될 것이라는 대표 예문에 be dropped off를 썼다. charges be dropped와 인계·감소 구동사를 혼동했을 수 있어 공식 사전과 원본 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "dry up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drysuit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dusty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "e-payment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "e-ticket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "e-wallet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "early warning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earnestly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eat out",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eat-in",
+    "verdict": "hold",
+    "why": "대표 예문의 eat-in kitchen은 식사 공간이 있는 부엌인데 뜻은 매장 식사용에만 한정되어 있다. 해당 건축 용법이 원본에 누락됐는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "eating disorder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "edwardian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egyptologist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "egyptology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elbump",
+    "verdict": "hold",
+    "why": "팔꿈치를 서로 부딪치는 인사인데 비접촉식 인사라고 정의했다. 접촉이 없는 인사와 손을 쓰지 않는 인사를 혼동한 경로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "electric eel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electrical engineering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electronic payment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elementary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elementary school",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "else",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embarrass",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emoji",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ems",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "en-suite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "encouragement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "end result",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endeavor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "energy drink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engraving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entrust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "envelope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "environ",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "equip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "error correction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "error message",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "erse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "especial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "establishment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "etruscan",
+    "verdict": "hold",
+    "why": "대표 예문은 Etruscan pottery 형용사 용법인데 요약에는 명사 에트루리아인·어만 있다. 정상 형용사 sense가 원본에도 누락됐는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "even",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "event manager",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "every other",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evitable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exact",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "example",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exceedingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excellent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excessively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exclamation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excuse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "executive director",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exercise bike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "existence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expectancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extreme sport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "factory shop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faddiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faddy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faithfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "false teeth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "falsehood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "family therapy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fantastic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "farm shop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "favorite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feelingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "felicitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fieldcraft",
+    "verdict": "no_obvious_issue"
+  }
+]

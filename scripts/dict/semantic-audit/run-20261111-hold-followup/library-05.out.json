@@ -1,0 +1,195 @@
+[
+  {
+    "word": "tradeswoman",
+    "verdict": "hold",
+    "why": "배선 수리 예문은 여성 기술직인데 정의는 여성 상인뿐이다. 상인 뜻을 보존하며 숙련 기능직 어의를 확인할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "verts",
+    "verdict": "hold",
+    "why": "vert를 개별 기술의 복수로 셀 수 있는지와 convert 축약은 각각 근거가 필요하다. 하위문화의 드문 정상 용법 가능성을 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "agnate",
+    "verdict": "hold",
+    "why": "cognate의 모계 한정과 로마법 상속 예문의 보편성은 시대별 제도 확인이 필요하다. 기존 부계 뜻은 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "anoxygenic",
+    "verdict": "hold",
+    "why": "모든 무산소성 광합성 세균의 전자공여체를 황으로 단정하는 예문은 범위가 과도할 수 있다. 미생물학 원전 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "arbuscular",
+    "verdict": "hold",
+    "why": "대표 예문이 이미 arbuscular fungi여서 mycorrhiza 앞에서만이라는 노트와 충돌한다. 일반 수지상 어의의 공식 확인이 남는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "bigmouth",
+    "verdict": "no_change",
+    "why": "형용사 뜻에 (bigmouthed)가 명시되고 예문도 bigmouthed fellow를 사용한다. 파생형을 표기한 설명 행이라 bigmouth 자체의 형용사라고 오판하여 제거하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "boff",
+    "verdict": "hold",
+    "why": "흥행 성공이라는 명사 뜻을 동사 boffed로 전용했을 가능성이 있다. 성적 속어의 정상 뜻을 보존하며 북미 동사 뜻을 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chelidonium",
+    "verdict": "hold",
+    "why": "옛 약초서 권고라고 역사 범위를 표시했지만 정의의 눈병 치료 언급은 효능으로 읽힐 수 있다. 의약·식물 원전 없이 현재 효능을 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "coll",
+    "verdict": "hold",
+    "why": "지형 col과 coll의 이형 관계가 확인되지 않았다. 고어·방언 가능성이 있어 표제어를 임의 수정하거나 정상 판정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "contraindicate",
+    "verdict": "hold",
+    "why": "임신이 약물 사용을 금기임으로 시사하는 능동 구문과 금기시되다는 수동 번역이 섞인다. 의학 용어의 문형을 원전 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "cyclospora",
+    "verdict": "hold",
+    "why": "채소 세척이 해당 기생충 위험을 줄인다는 일반화를 최신 보건 지침으로 검증해야 한다. 표제어 자체의 정의는 유지한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "diffraction",
+    "verdict": "hold",
+    "why": "회절·굴절의 뜻 구별은 맞지만 한 글자 차이라는 철자 설명은 부정확하다. 철자 비교만의 수정은 후순위 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "entrapment",
+    "verdict": "hold",
+    "why": "갇힘의 일반 뜻이 상세에 있고 노트는 법적 항변만 인정한다. 첫 예문의 법적 성립 단정도 관할 요건 확인 없이 바꾸지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "firebugging",
+    "verdict": "fix",
+    "why": "Collins의 firebug는 고의로 재산에 불을 지르는 사람이다. 입력의 연쇄 헛간 방화 문맥과 한국어 번역도 방화 행위이므로 행위명에 섞인 방화벽을 제거한다. 표제어의 파생형·품사는 바꾸지 않는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "방화하기, 방화벽 (속어)",
+        "to": "방화하기 (속어)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "방화하기, 방화벽 (속어)",
+        "to": "방화하기 (속어)"
+      }
+    ],
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/firebug"
+    ]
+  },
+  {
+    "word": "forefendings",
+    "verdict": "hold",
+    "why": "forefend 동사 자체의 복수라는 설명이 아니라 명사화 -ing의 복수여야 할 수 있다. 고어 파생형을 보존하고 어형 근거 확인을 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "friday",
+    "verdict": "hold",
+    "why": "대표 예문의 friday가 소문자인 반면 상세 예문은 Friday이다. 단수 Friday를 이번 주로만 한정한 노트도 있어 표기·시간 범위를 함께 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "glutamine",
+    "verdict": "hold",
+    "why": "glutamine과 glutamate의 끝 철자는 여러 글자가 다르며 glutamate를 MSG 자체로 동일시한 노트도 정밀 확인이 필요하다. 성분 효능은 추측 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gyrfalcon",
+    "verdict": "hold",
+    "why": "북극 매 Falco rusticolus와 송골매의 종명 대응이 다를 수 있다. 기관 자료의 학명·한국어 명칭을 확인하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "homepage",
+    "verdict": "hold",
+    "why": "휴대전화 앱을 옮기는 홈 화면과 웹사이트 홈페이지가 혼동된 예문이다. 공식 사전 뜻을 확인 후 현재 정의·예문의 최소 교정이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "intersectional",
+    "verdict": "hold",
+    "why": "현재 사회학 예문은 정상이다. 일반 교차 관련 형용사 뜻까지 배제하는 노트의 범위는 공식 사전 대조가 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ironfaced",
+    "verdict": "hold",
+    "why": "iron의 r 발음을 명사 품사로 구별하는 노트는 방언 차이와 혼동된다. 합성어의 허용 발음을 별도 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "leghorn",
+    "verdict": "hold",
+    "why": "흰 닭 예문은 정상이나 품종 전체를 흰색으로만 제한한 정의는 다른 색 계통을 빠뜨릴 수 있다. 축산 기관 분류 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "linguistically",
+    "verdict": "hold",
+    "why": "방언이 많은 지역은 언어적으로 다양하다는 뜻인데 정의·번역은 언어학 관점으로만 설명한다. 실제 관계 부사의 어의를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "maxima",
+    "verdict": "hold",
+    "why": "maximum 복수의 정상 뜻은 보존한다. maxim의 복수라는 둘째 행의 라틴어 맥락이 불명확하고 행 삭제는 범위 밖이므로 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "microsystem",
+    "verdict": "hold",
+    "why": "가족의 미시 체계 예문은 정상이나 상세 MEMS 뜻과 기계 부정 노트가 충돌한다. 기술·발달심리의 다의어를 확인하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

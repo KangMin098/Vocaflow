@@ -1,0 +1,409 @@
+[
+  {
+    "word": "spurn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eternally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nuts",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hindrance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gratification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overhear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "favourable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sewing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "austere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleverness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merciless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splashing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colossal",
+    "verdict": "hold",
+    "why": "colossal을 사람 몸집에는 쓰지 않는다고 제한한 노트는 아주 거대한 사람·체격을 표현하는 용례 확인이 필요하다."
+  },
+  {
+    "word": "hardness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recourse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leaden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tremulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glassy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precept",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "giggle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tavern",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deign",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tradesman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mystic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subtlety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wont",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nettle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "odor",
+    "verdict": "hold",
+    "why": "좋은 냄새를 표현하는 대표 예문을 제시하면서 노트는 중립적인 냄새가 아니라 불쾌한 냄새라고 배제하여 설명이 충돌한다."
+  },
+  {
+    "word": "myriad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jostle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bravery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suffocate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "justification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "degradation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wager",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weighty",
+    "verdict": "hold",
+    "why": "상세뜻에 물리적으로 무거운을 포함하면서 노트는 물건에 쓰면 어색하다고 배제하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "goodly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thickness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extraordinarily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crafty",
+    "verdict": "hold",
+    "why": "상세뜻에 손재주 있는을 포함하면서 노트는 그 뜻이 아니라고 배제하여 다의어 설명이 충돌한다."
+  },
+  {
+    "word": "intelligible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ferocious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bushy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heartless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soiled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bigger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scant",
+    "verdict": "hold",
+    "why": "scant를 명사 앞에서만 쓰는 것으로 제한한 노트는 Evidence is scant 같은 서술 용례 확인이 필요하다."
+  },
+  {
+    "word": "pallid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "noticeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alacrity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downcast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derision",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forgetful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unused",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canst",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shaggy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harbor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cleave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infamy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overcoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstraction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vista",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deliverance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishonest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aright",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thoughtless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warlike",
+    "verdict": "hold",
+    "why": "대표뜻에 중립적인 전쟁의 의미를 포함하면서 노트는 그 의미가 아니라고 한정하여 사전 의미 범위 확인이 필요하다."
+  },
+  {
+    "word": "willingness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uneven",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emptiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untrue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adoration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrupulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blackened",
+    "verdict": "hold",
+    "why": "black 자체는 동사가 아니라고 단정한 노트는 검게 칠하다·구두약을 바르다 등의 동사 black 용법과 충돌한다."
+  },
+  {
+    "word": "disapproval",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steadfast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inconceivable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astounded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disconcerted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steaming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suddenness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "usurp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bounty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "edifice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accessible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moderation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constraint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mangle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inadequate",
+    "verdict": "no_obvious_issue"
+  }
+]

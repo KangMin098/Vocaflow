@@ -1,0 +1,405 @@
+[
+  {
+    "word": "hibernation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "royalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trillion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grenadier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fjord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caulk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "huzza",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissemination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woodchopper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "payroll",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "optimum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milieu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kidnapper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "artiste",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "escarpment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bigot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clothier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knacker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epilogue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matchmaker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alpaca",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backsliding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beginneth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "expositor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misbehavior",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pollard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "portress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "randomly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whizz",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concurrent",
+    "verdict": "hold",
+    "why": "concurrent sentences를 병과형으로 번역한 노트는 여러 형을 동시에 집행하는 방식과 병과 자체를 혼동하는지 공식 법률 자료 확인이 필요하다."
+  },
+  {
+    "word": "horrific",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dorsal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amalgam",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proletarian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birdie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tomahawk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trefoil",
+    "verdict": "hold",
+    "why": "상세뜻의 클로버과라는 식물 과명은 통상 콩과와 맞지 않아 공식 식물 분류 자료 확인이 필요하다."
+  },
+  {
+    "word": "tussock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "architrave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upriver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "skinflint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "churchgoer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teamster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stonemason",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unyoke",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lappet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bullfrog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conformation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dooryard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "favoritism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mobilization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "omelet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resurgence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "padre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subjectivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tuber",
+    "verdict": "hold",
+    "why": "tuber를 줄기가 부푼 것에만 한정하고 고구마 같은 덩이뿌리는 아니라고 배제한 노트는 root tuber를 포함하는 일반 사전 범위 확인이 필요하다."
+  },
+  {
+    "word": "raincoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electrocute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "windshield",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doctrinaire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sapper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "canticle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chaser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midriff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nihilism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nisi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paterfamilias",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lampoon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kirtle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "purty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hierophant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "poleaxe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abridgment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affordable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bellpull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bumpy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cabalistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capitol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "centralize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "craftsmanship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duplication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emulous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "greeny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "growers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hemorrhage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hierarchical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "housecleaning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immediacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "popularize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retrospectively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sketchbook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tech",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tiepin",
+    "verdict": "no_obvious_issue"
+  }
+]

@@ -1,0 +1,179 @@
+[
+  {
+    "word": "terrapin",
+    "verdict": "hold",
+    "why": "북미 식용 거북과 민물·기수의 지역별 용법 범위는 동물기관 자료 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "upwardly",
+    "verdict": "hold",
+    "why": "upwardly mobile의 사회적 상승 의미가 문자적 위쪽으로의 확장이지만 대표 뜻과 한역의 충분성을 사전으로 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "aftercare",
+    "verdict": "hold",
+    "why": "제품 고객지원 뜻을 노트가 배제해 내부 충돌은 있으나 공식 사전의 지역별 용법을 아직 확인하지 않았다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "animaters",
+    "verdict": "hold",
+    "why": "옛 철자라는 안내가 있어 현대 표준으로 오인시키는지 단정하기 어렵다. animate 사람 명사 이형의 사전 근거를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "appy",
+    "verdict": "hold",
+    "why": "앱의 구어형은 신어·브랜드 또는 창작일 수 있어 공식 용례 확인 없이 happy 방언형으로 대체하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "backwave",
+    "verdict": "hold",
+    "why": "역풍과 파도의 한국어 의미는 다르나 backwave의 실제 희귀 용법 근거를 확인하지 않아 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "blastula",
+    "verdict": "hold",
+    "why": "포배와 포유류 배반포의 단계·상동 관계는 발생학 원전 확인이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "carita",
+    "verdict": "hold",
+    "why": "언어별 악센트·철자와 단체명 실재를 확인하지 않아 고유명사나 원어 의미를 추정 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "chunari",
+    "verdict": "hold",
+    "why": "의복명과 강가 의식의 실제 문화적 용례가 불확실해 원작·문화기관 근거 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "conservativism",
+    "verdict": "hold",
+    "why": "변형 철자 허용과 오타라는 노트의 충돌은 사전 표준성 표시를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "coupier",
+    "verdict": "hold",
+    "why": "croupier의 오기인지 문헌상 이형인지 원전 확인이 필요하며 표제어 자체는 이번에 변경하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "deflator",
+    "verdict": "hold",
+    "why": "공기 제거 장치 뜻의 실제 수록 여부를 확인하지 않아 경제 뜻은 정상으로 보존한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "endosymbiosis",
+    "verdict": "hold",
+    "why": "내부공생의 세포·몸 내부 범위와 상리공생 제한은 생물학 원전 검증이 필요하다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "extralocal",
+    "verdict": "hold",
+    "why": "서술어 금지라는 노트는 근거가 없지만 실제 전문 용례 확인 전 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "folkway",
+    "verdict": "hold",
+    "why": "법적 처벌과 비공식 사회적 제재의 구별이 필요하나 사회학 원전 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "formol",
+    "verdict": "hold",
+    "why": "수용액과 원물질의 명칭을 노트에서 혼동할 수 있으나 화학 원전 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gabardine",
+    "verdict": "hold",
+    "why": "옷감에서 외투·망토로 확장된 다의어를 노트가 배제하지만 공식 사전 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "grosbeak",
+    "verdict": "hold",
+    "why": "rose-breasted grosbeak의 과와 한국어 종명 대응이 필요하여 공식 조류 원전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "he",
+    "verdict": "hold",
+    "why": "아주·매우라는 부사 뜻은 근거가 없으나 해당 뜻을 삭제하거나 미확인 대체 뜻을 넣는 것은 이번 허용 범위가 아니다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "inseminate",
+    "verdict": "hold",
+    "why": "정자 주입과 임신 성립의 구분은 중요하나 번식·임상 공식 정의를 확인하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "introit",
+    "verdict": "no_change",
+    "why": "문제의 형용사 항목은 '(introital로)'라고 별도 파생형을 명시하고 예문도 introital을 사용한다. 정상 파생형 설명을 단독 품사 오류로 판단하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "krone",
+    "verdict": "hold",
+    "why": "MW가 복수 kroner를 제시하지만 같은 공식 페이지의 실제 예문에 수사 뒤 Danish krone도 보인다. 수사 뒤 무변화 용법까지 배제할 근거가 부족하다.",
+    "changes": [],
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/krone"
+    ]
+  },
+  {
+    "word": "lilium",
+    "verdict": "hold",
+    "why": "속명 Lilium 대문자 교정 후보이나 학명과 영어 보통명사 사용을 공식 식물 명명 규칙으로 확인할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mach",
+    "verdict": "hold",
+    "why": "Mach 2 대문자 표기와 무차원 비의 단위 설명을 공식 항공 자료로 함께 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "megaproject",
+    "verdict": "hold",
+    "why": "수조 원이라는 금액 범위는 대략적 예시일 수도 있어 필수 요건으로 읽히는지 학술 정의 확인을 남겨 둔다.",
+    "changes": [],
+    "sources": []
+  }
+]

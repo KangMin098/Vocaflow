@@ -1,0 +1,911 @@
+[
+  {
+    "word": "unpopular",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "disliked",
+        "unfavored"
+      ]
+    }
+  },
+  {
+    "word": "finery",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "depraved",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a depraved mind",
+        "depraved behavior"
+      ]
+    }
+  },
+  {
+    "word": "pearly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pearly white teeth",
+        "a pearly sheen"
+      ]
+    }
+  },
+  {
+    "word": "underwent",
+    "verdict": "hold",
+    "why": "노트가 underwent a hardship을 틀렸다고 단정하지만 undergo의 어려움·불쾌한 경험 용법과 충돌한다. 수술·변화·검사만으로 제한할 근거를 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "meditative",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a meditative mood",
+        "meditative music"
+      ]
+    }
+  },
+  {
+    "word": "unacquainted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unfamiliar",
+        "unversed"
+      ]
+    }
+  },
+  {
+    "word": "taciturn",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "uncommunicative",
+        "reticent"
+      ]
+    }
+  },
+  {
+    "word": "capacious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "roomy",
+        "spacious"
+      ]
+    }
+  },
+  {
+    "word": "wrathful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wrathful look",
+        "a wrathful god"
+      ]
+    }
+  },
+  {
+    "word": "dexterously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "handle dexterously",
+        "manipulate dexterously"
+      ]
+    }
+  },
+  {
+    "word": "unprotected",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "undefended",
+        "unguarded"
+      ]
+    }
+  },
+  {
+    "word": "you",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "susceptibility",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "susceptibility to infection",
+        "genetic susceptibility"
+      ]
+    }
+  },
+  {
+    "word": "supplicate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "implore",
+        "beseech"
+      ]
+    }
+  },
+  {
+    "word": "transgression",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a moral transgression",
+        "a minor transgression"
+      ]
+    }
+  },
+  {
+    "word": "deride",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "mock",
+        "ridicule"
+      ]
+    }
+  },
+  {
+    "word": "porcelain",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ditty",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "aforesaid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "aforementioned",
+        "above-mentioned"
+      ]
+    }
+  },
+  {
+    "word": "imprudence",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "indiscretion",
+        "rashness"
+      ]
+    }
+  },
+  {
+    "word": "biggest",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "largest",
+        "greatest"
+      ]
+    }
+  },
+  {
+    "word": "carrion",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "answerable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "accountable",
+        "responsible"
+      ]
+    }
+  },
+  {
+    "word": "slunk",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "crept",
+        "sneaked"
+      ]
+    }
+  },
+  {
+    "word": "spellbound",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hold someone spellbound",
+        "a spellbound audience"
+      ]
+    }
+  },
+  {
+    "word": "sunburnt",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈsʌnbɜːnt"
+    }
+  },
+  {
+    "word": "inveterate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an inveterate gambler",
+        "an inveterate liar"
+      ]
+    }
+  },
+  {
+    "word": "graven",
+    "verdict": "hold",
+    "why": "상세 동사 뜻이 graven을 engrave의 과거분사로 설명한다. grave라는 동사의 과거분사와 engrave의 규칙 과거분사를 혼동했는지 공식 사전 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "miraculously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "amazingly",
+        "astonishingly"
+      ]
+    }
+  },
+  {
+    "word": "unsteadily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ʌnˈstedɪli"
+    }
+  },
+  {
+    "word": "uphill",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an uphill struggle",
+        "a steep uphill climb"
+      ]
+    }
+  },
+  {
+    "word": "dubiously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "look dubiously",
+        "dubiously legal"
+      ]
+    }
+  },
+  {
+    "word": "favourably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈfeɪvərəbli"
+    }
+  },
+  {
+    "word": "priesthood",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "benumb",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "benumb the senses",
+        "benumb his fingers"
+      ]
+    }
+  },
+  {
+    "word": "confessor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "brocade",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "rowed",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nightcap",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "jarring",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "discordant",
+        "dissonant"
+      ]
+    }
+  },
+  {
+    "word": "dimness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈdɪmnəs"
+    }
+  },
+  {
+    "word": "civilly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "politely",
+        "courteously"
+      ]
+    }
+  },
+  {
+    "word": "couldst",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "outrun",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "outpace",
+        "outstrip"
+      ]
+    }
+  },
+  {
+    "word": "crossly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈkrɒsli"
+    }
+  },
+  {
+    "word": "overmuch",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌəʊvəˈmʌtʃ"
+    }
+  },
+  {
+    "word": "firstly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "firstly and secondly",
+        "firstly let us consider"
+      ]
+    }
+  },
+  {
+    "word": "resignedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "rɪˈzaɪnɪdli"
+    }
+  },
+  {
+    "word": "unhesitatingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "readily",
+        "unflinchingly"
+      ]
+    }
+  },
+  {
+    "word": "monsieur",
+    "verdict": "hold",
+    "why": "노트가 monsieur의 s를 묵음에 가깝다고 설명하나 영어 표준 발음에 s 계열 소리가 있는지 확인해야 한다. 불완전한 한글 독음을 그대로 확장하지 않는다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "hearthrug",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "travail",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "years of travail",
+        "much travail"
+      ]
+    }
+  },
+  {
+    "word": "hag",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an old hag",
+        "a wicked hag"
+      ]
+    }
+  },
+  {
+    "word": "enervate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "enervate the body",
+        "enervate the mind"
+      ]
+    }
+  },
+  {
+    "word": "recommence",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "resume",
+        "restart"
+      ]
+    }
+  },
+  {
+    "word": "madmen",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "lunatics",
+        "maniacs"
+      ]
+    }
+  },
+  {
+    "word": "amendment",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "revision",
+        "alteration"
+      ]
+    }
+  },
+  {
+    "word": "methodical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "systematic",
+        "orderly"
+      ]
+    }
+  },
+  {
+    "word": "savagery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "extreme savagery",
+        "acts of savagery"
+      ]
+    }
+  },
+  {
+    "word": "rudiment",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unmolested",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "undisturbed",
+        "untroubled"
+      ]
+    }
+  },
+  {
+    "word": "partook",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "restful",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a restful sleep",
+        "a restful holiday"
+      ]
+    }
+  },
+  {
+    "word": "undaunted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "remain undaunted",
+        "undaunted courage"
+      ]
+    }
+  },
+  {
+    "word": "undivided",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "undivided attention",
+        "undivided loyalty"
+      ]
+    }
+  },
+  {
+    "word": "strenuously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "vigorously",
+        "energetically"
+      ]
+    }
+  },
+  {
+    "word": "peremptorily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "order peremptorily",
+        "dismiss peremptorily"
+      ]
+    }
+  },
+  {
+    "word": "tenfold",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a tenfold increase",
+        "a tenfold rise"
+      ]
+    }
+  },
+  {
+    "word": "fag",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a real fag",
+        "smoke a fag"
+      ]
+    }
+  },
+  {
+    "word": "halfpenny",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a halfpenny coin",
+        "a copper halfpenny"
+      ]
+    }
+  },
+  {
+    "word": "bier",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gnash",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "grind",
+        "grit"
+      ]
+    }
+  },
+  {
+    "word": "handmaid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a young handmaid",
+        "a faithful handmaid"
+      ]
+    }
+  },
+  {
+    "word": "effeminate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "effeminate manners",
+        "an effeminate voice"
+      ]
+    }
+  },
+  {
+    "word": "repass",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "receptacle",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "container",
+        "vessel"
+      ]
+    }
+  },
+  {
+    "word": "armful",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "credulity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "gullibility",
+        "credulousness"
+      ]
+    }
+  },
+  {
+    "word": "hewn",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hewn stone",
+        "hewn from rock"
+      ]
+    }
+  },
+  {
+    "word": "hellish",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hellish conditions",
+        "a hellish nightmare"
+      ]
+    }
+  },
+  {
+    "word": "inconsiderate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inconsiderate behavior",
+        "an inconsiderate driver"
+      ]
+    }
+  },
+  {
+    "word": "evermore",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "forever and evermore",
+        "now and evermore"
+      ]
+    }
+  },
+  {
+    "word": "tanned",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "deeply tanned",
+        "tanned skin"
+      ]
+    }
+  },
+  {
+    "word": "obdurate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "remain obdurate",
+        "an obdurate refusal"
+      ]
+    }
+  },
+  {
+    "word": "indisposition",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a slight indisposition",
+        "temporary indisposition"
+      ]
+    }
+  },
+  {
+    "word": "infatuated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "infatuated with her",
+        "hopelessly infatuated"
+      ]
+    }
+  },
+  {
+    "word": "loyally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "faithfully",
+        "devotedly"
+      ]
+    }
+  },
+  {
+    "word": "unbound",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unfastened",
+        "untied"
+      ]
+    }
+  },
+  {
+    "word": "bloodshot",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "infallibly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unfailingly",
+        "unerringly"
+      ]
+    }
+  },
+  {
+    "word": "majestically",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "grandly",
+        "regally"
+      ]
+    }
+  },
+  {
+    "word": "nestling",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a hungry nestling",
+        "feed the nestling"
+      ]
+    }
+  },
+  {
+    "word": "obscurely",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "vaguely",
+        "ambiguously"
+      ]
+    }
+  },
+  {
+    "word": "presentable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "respectable",
+        "decent"
+      ]
+    }
+  },
+  {
+    "word": "sentimentality",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "excessive sentimentality",
+        "mawkish sentimentality"
+      ]
+    }
+  },
+  {
+    "word": "loophole",
+    "verdict": "hold",
+    "why": "노트가 loophole을 법·계약 규정의 허점에만 제한한다. 원래의 벽에 난 좁은 구멍 뜻과 일반적 탈출구 비유가 인정되는지 공식 사전 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "granddaughter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lichen",
+    "verdict": "hold",
+    "why": "대표 뜻의 이끼류와 상세 노트의 moss와 다른 지의류라는 설명이 충돌한다. 일반 번역 관행과 생물 분류를 구분하여 교정 필요 여부를 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "opium",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  }
+]

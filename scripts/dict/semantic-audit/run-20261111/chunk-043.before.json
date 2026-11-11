@@ -1,0 +1,200 @@
+[
+  {
+    "word": "dairy",
+    "meaning_ko": "유제품; 낙농장",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Go and fetch the butter from the dairy.",
+        "meaning": "유제품; 낙농장",
+        "v_level": 5,
+        "example_ko": "가서 낙농장에서 버터를 가져오너라."
+      },
+      {
+        "pos": "adjective",
+        "example": "Is this milk dairy or soy?",
+        "meaning": "유제품의, 낙농의",
+        "v_level": 5,
+        "example_ko": "이 우유는 유제품인가요, 두유인가요?"
+      }
+    ],
+    "pos": "noun",
+    "cefr_level": "B2",
+    "frequency_rank": 4760,
+    "example_en": "He avoids dairy because he is lactose intolerant since childhood.",
+    "synonyms": [
+      "dairy farm"
+    ],
+    "antonyms": null,
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:54.973072+00",
+    "updated_at": "2026-10-24 15:14:53.278979+00",
+    "ngsl_sfi": "49.59",
+    "list_tags": [
+      "ngsl_1.2",
+      "ngsl_gr_1.0",
+      "moel_1.0",
+      "kcurr2022_0",
+      "kice-csat-13y"
+    ],
+    "ipa": "/dˈɛɹi/",
+    "collocations": [
+      "dairy product",
+      "dairy farm",
+      "dairy industry"
+    ],
+    "register": null,
+    "korean_learner_note": "철자 순서가 한 끗 다른 diary(일기)와 가장 많이 혼동되고, 발음도 [데어리] 와 [다이어리] 로 다르다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 49.59,
+        "rank": 4760
+      },
+      "freq_external_a": {
+        "lemma_band": "5k",
+        "total_freq": 1080,
+        "inflection_count": 4
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "5k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "dairy",
+          "freq": 952
+        },
+        {
+          "form": "dairied",
+          "freq": 0
+        },
+        {
+          "form": "dairies",
+          "freq": 87
+        },
+        {
+          "form": "dairying",
+          "freq": 41
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 5,
+        "examples": [
+          "Go and fetch the butter from the dairy."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "유제품; 낙농장",
+        "sense_idx": 0,
+        "examples_ko": [
+          "가서 낙농장에서 버터를 가져와라."
+        ]
+      },
+      {
+        "pos": "adjective",
+        "v_level": 5,
+        "examples": [
+          "Is this milk dairy or soy?"
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "유제품의, 낙농의",
+        "sense_idx": 1,
+        "examples_ko": [
+          "이 우유는 유제품이니, 두유니?"
+        ]
+      }
+    ],
+    "primary_pos": "noun",
+    "pos_set": [
+      "adjective",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 6,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 10,
+      "conversational": 6,
+      "academic_english": 5,
+      "business_english": 7,
+      "general_proficiency": 6
+    },
+    "domain_levels_rule_v1": {
+      "general": 4,
+      "academic": null,
+      "business": null,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": 4,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 5,
+    "track_levels": {
+      "conversational": 5,
+      "business_english": 5,
+      "general_proficiency": 5
+    },
+    "domain_levels": {
+      "general": 2,
+      "business": 2,
+      "travel_culture": 2
+    },
+    "skill_level": 3,
+    "claude_reasoning": "B2 ngsl 일상/Biz.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 00:44:35.328637+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": [
+      "dairied",
+      "dairies",
+      "dairying"
+    ],
+    "homophones": [
+      "derry",
+      "dery"
+    ],
+    "rhyme_key": "-ɛɹi",
+    "derived_forms": null,
+    "related_terms": [
+      "farm"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "none:d0830",
+      "synonyms": "none:d0830",
+      "rhyme_key": "cmudict-0.7b",
+      "homophones": "cmudict-0.7b",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "cleared",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "그는 어릴 때부터 유당을 소화하지 못해 유제품을 피한다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

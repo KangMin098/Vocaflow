@@ -1,0 +1,117 @@
+[
+  {
+    "word": "gyroscope",
+    "meaning_ko": "자이로스코프, 회전 의로계",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "A tiny gyroscope inside the phone detects changes in orientation.",
+        "meaning": "자이로스코프 — 빠르게 회전하는 원반의 관성을 이용해 방향·자세를 측정하는 장치 (항공·항법·스마트폰 센서에 사용)",
+        "example_ko": "휴대폰 안의 작은 자이로스코프가 기기 방향이 바뀌는 것을 감지한다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "자이로스코프 — 빠르게 회전하는 원반의 관성을 이용해 방향·자세를 측정하는 장치 (항공·항법·스마트폰 센서에 사용)",
+        "sense_idx": 0
+      }
+    ],
+    "updated_at": "2026-10-24 14:50:59.998385+00"
+  },
+  {
+    "word": "hookworm",
+    "meaning_ko": "갈고리촌충, 십이지장충",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Children in the village were treated for hookworm infections.",
+        "meaning": "십이지장충 — 사람 장에 기생해 빈혈을 일으키는 갈고리 모양 입을 가진 기생충",
+        "example_ko": "그 마을 아이들은 십이지장충 감염 치료를 받았다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "십이지장충 — 사람 장에 기생해 빈혈을 일으키는 갈고리 모양 입을 가진 기생충",
+        "sense_idx": 0
+      }
+    ],
+    "updated_at": "2026-10-24 14:51:08.456439+00"
+  },
+  {
+    "word": "mayfly",
+    "meaning_ko": "하루살이 (실잠자리과)",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Trout were rising eagerly to the hatching mayfly.",
+        "meaning": "하루살이 — 성충으로 하루 정도밖에 살지 못하는 얇은 날개의 작은 곤충",
+        "example_ko": "송어들이 부화하는 하루살이를 잡아먹으려고 힘차게 물 위로 솟구쳤다."
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "하루살이 — 성충으로 하루 정도밖에 살지 못하는 얇은 날개의 작은 곤충",
+        "sense_idx": 0
+      }
+    ],
+    "updated_at": "2026-10-24 14:51:49.04491+00"
+  },
+  {
+    "word": "rhomboid",
+    "meaning_ko": "부등변사각형, 장사방형; 마름모근",
+    "meanings_ko": [
+      {
+        "pos": "noun",
+        "example": "Each window pane was a rhomboid with two long and two short sides.",
+        "meaning": "부등변사각형, 장사방형 — 마주 보는 변만 같은 평행사변형",
+        "v_level": 10,
+        "example_ko": "창유리는 저마다 긴 변 둘과 짧은 변 둘을 가진 부등변사각형이었다."
+      },
+      {
+        "pos": "adjective",
+        "example": "The garden plot is rhomboid, so mowing the corners is awkward.",
+        "meaning": "마름모꼴의, 부등변사각형의",
+        "v_level": 10,
+        "example_ko": "그 텃밭은 마름모꼴이라 모서리를 깎기가 성가시다."
+      },
+      {
+        "pos": "noun",
+        "meaning": "(해부) 마름모근 — 어깨뼈와 척추를 잇는 등 위쪽 근육",
+        "v_level": 10
+      }
+    ],
+    "senses": [
+      {
+        "pos": "noun",
+        "v_level": 10,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "부등변사각형, 장사방형; 마름모근",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "v_level": 10,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "마름모꼴의, 부등변사각형의",
+        "sense_idx": 1
+      }
+    ],
+    "updated_at": "2026-10-24 14:53:01.186764+00"
+  }
+]

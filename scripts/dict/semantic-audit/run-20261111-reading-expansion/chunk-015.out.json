@@ -1,0 +1,915 @@
+[
+  {
+    "word": "fumes",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "toxic fumes",
+        "exhaust fumes"
+      ]
+    }
+  },
+  {
+    "word": "hopelessness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "despair",
+        "despondency"
+      ]
+    }
+  },
+  {
+    "word": "noonday",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "noonday sun",
+        "noonday heat"
+      ]
+    }
+  },
+  {
+    "word": "perusal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "careful perusal",
+        "for your perusal"
+      ]
+    }
+  },
+  {
+    "word": "undoubted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unquestionable",
+        "indisputable"
+      ]
+    }
+  },
+  {
+    "word": "unguarded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unprotected",
+        "undefended"
+      ]
+    }
+  },
+  {
+    "word": "solicitous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "attentive",
+        "considerate"
+      ]
+    }
+  },
+  {
+    "word": "nearness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈnɪənəs/"
+    }
+  },
+  {
+    "word": "laughingly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "eyeglass",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "single eyeglass",
+        "eyeglass lens"
+      ]
+    }
+  },
+  {
+    "word": "chaplain",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "maidservant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "young maidservant",
+        "household maidservant"
+      ]
+    }
+  },
+  {
+    "word": "simper",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "simper at someone",
+        "simper and giggle"
+      ]
+    }
+  },
+  {
+    "word": "socially",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 사교적인 사람에게 He is very social을 오류라고 단정한다. social의 사람을 수식하는 정상 용례 여부를 공식 사전으로 확인해야 한다."
+  },
+  {
+    "word": "greetings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "salutations",
+        "regards"
+      ]
+    }
+  },
+  {
+    "word": "imploring",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "imploring glance",
+        "imploring eyes"
+      ]
+    }
+  },
+  {
+    "word": "trepidation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "apprehension",
+        "dread"
+      ]
+    }
+  },
+  {
+    "word": "emaciated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "emaciated body",
+        "emaciated prisoner"
+      ]
+    }
+  },
+  {
+    "word": "grievously",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "severely",
+        "gravely"
+      ]
+    }
+  },
+  {
+    "word": "hesitatingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈhezɪteɪtɪŋli/"
+    }
+  },
+  {
+    "word": "pitifully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "piteously",
+        "pathetically"
+      ]
+    }
+  },
+  {
+    "word": "exasperating",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "exasperating delay",
+        "exasperating habit"
+      ]
+    }
+  },
+  {
+    "word": "listlessly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "languidly",
+        "apathetically"
+      ]
+    }
+  },
+  {
+    "word": "mortally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "fatally",
+        "lethally"
+      ]
+    }
+  },
+  {
+    "word": "unkindness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unkindliness",
+        "meanness"
+      ]
+    }
+  },
+  {
+    "word": "pensively",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "thoughtfully",
+        "reflectively"
+      ]
+    }
+  },
+  {
+    "word": "sleepily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "drowsily",
+        "somnolently"
+      ]
+    }
+  },
+  {
+    "word": "whitened",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈwaɪtənd/"
+    }
+  },
+  {
+    "word": "pursuers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "chasers",
+        "trackers"
+      ]
+    }
+  },
+  {
+    "word": "brethren",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "durst",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tassel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "droll",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "comical",
+        "amusing"
+      ]
+    }
+  },
+  {
+    "word": "digression",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lengthy digression",
+        "brief digression"
+      ]
+    }
+  },
+  {
+    "word": "uninhabited",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unpopulated",
+        "unpeopled"
+      ]
+    }
+  },
+  {
+    "word": "aggrieved",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "resentful",
+        "indignant"
+      ]
+    }
+  },
+  {
+    "word": "exemplary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "exemplary behavior",
+        "exemplary service"
+      ]
+    }
+  },
+  {
+    "word": "nakedness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈneɪkɪdnəs/"
+    }
+  },
+  {
+    "word": "twere",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "as it twere",
+        "twere better"
+      ]
+    }
+  },
+  {
+    "word": "approvingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "approbatively",
+        "favorably"
+      ]
+    }
+  },
+  {
+    "word": "suchlike",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "smilingly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "indefatigable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "indefatigable campaigner",
+        "indefatigable efforts"
+      ]
+    }
+  },
+  {
+    "word": "clumsily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "awkwardly",
+        "ineptly"
+      ]
+    }
+  },
+  {
+    "word": "regretfully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "ruefully",
+        "remorsefully"
+      ]
+    }
+  },
+  {
+    "word": "unnecessarily",
+    "verdict": "hold",
+    "fills": {
+      "synonyms": [
+        "needlessly",
+        "gratuitously"
+      ]
+    },
+    "why": "노트가 unnecessarily에 s가 하나라고 설명하지만 실제 철자에는 s가 두 개이다. 철자 안내만 좁게 교정할 후보이다."
+  },
+  {
+    "word": "perpetuate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "prolong",
+        "sustain"
+      ]
+    }
+  },
+  {
+    "word": "rearrange",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "reorder",
+        "reorganize"
+      ]
+    }
+  },
+  {
+    "word": "coronet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bearers",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "carriers",
+        "porters"
+      ]
+    }
+  },
+  {
+    "word": "insensibly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "insensibly changed",
+        "insensibly passed"
+      ]
+    }
+  },
+  {
+    "word": "slink",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "sneak",
+        "creep"
+      ]
+    }
+  },
+  {
+    "word": "therewith",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "and therewith",
+        "together therewith"
+      ]
+    }
+  },
+  {
+    "word": "flay",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "skin",
+        "flense"
+      ]
+    }
+  },
+  {
+    "word": "theological",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sooth",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "truth",
+        "verity"
+      ]
+    }
+  },
+  {
+    "word": "quarrelsome",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "argumentative",
+        "contentious"
+      ]
+    }
+  },
+  {
+    "word": "inanimate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inanimate objects",
+        "inanimate matter"
+      ]
+    }
+  },
+  {
+    "word": "dregs",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dregs of coffee",
+        "dregs of society"
+      ]
+    }
+  },
+  {
+    "word": "emulation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "imitation",
+        "mimicry"
+      ]
+    }
+  },
+  {
+    "word": "girt",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "girded",
+        "belted"
+      ]
+    }
+  },
+  {
+    "word": "simile",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sprightly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "lively",
+        "energetic"
+      ]
+    }
+  },
+  {
+    "word": "materially",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "substantially",
+        "significantly"
+      ]
+    }
+  },
+  {
+    "word": "moodily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "sullenly",
+        "gloomily"
+      ]
+    }
+  },
+  {
+    "word": "thenceforth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어와 원뜻에 맞는 자연스러운 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "plainer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "simpler",
+        "less ornate"
+      ]
+    }
+  },
+  {
+    "word": "unkindly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spoke unkindly",
+        "treated unkindly"
+      ]
+    }
+  },
+  {
+    "word": "philosophically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "seaweed",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 seaweeds 복수를 전면 금지한다. 여러 종류의 해조를 가리키는 용법에서 복수가 가능한지 확인해야 한다."
+  },
+  {
+    "word": "oats",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "aptitude",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "talent",
+        "flair"
+      ]
+    }
+  },
+  {
+    "word": "grizzled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "gray-haired",
+        "gray"
+      ]
+    }
+  },
+  {
+    "word": "justifiable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "defensible",
+        "warrantable"
+      ]
+    }
+  },
+  {
+    "word": "steeped",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "imbued",
+        "saturated"
+      ]
+    }
+  },
+  {
+    "word": "faithless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈfeɪθləs/"
+    }
+  },
+  {
+    "word": "guiltless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "guiltless of wrongdoing",
+        "guiltless party"
+      ]
+    }
+  },
+  {
+    "word": "passersby",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "passers-by",
+        "passers"
+      ]
+    }
+  },
+  {
+    "word": "watchfulness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈwɒtʃfəlnəs/"
+    }
+  },
+  {
+    "word": "raindrop",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bareheaded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌbeəˈhedɪd/"
+    }
+  },
+  {
+    "word": "eaves",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    },
+    "why": "노트가 단수 eave를 전면 금지한다. 단수형을 허용하는 표준 사전의 어형을 확인하기 전 단정하기 어렵다."
+  },
+  {
+    "word": "mercifully",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "fortunately",
+        "thankfully"
+      ]
+    }
+  },
+  {
+    "word": "unbridled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unbridled enthusiasm",
+        "unbridled ambition"
+      ]
+    }
+  },
+  {
+    "word": "unceasingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ʌnˈsiːsɪŋli/"
+    }
+  },
+  {
+    "word": "uncompromising",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncompromising attitude",
+        "uncompromising stance"
+      ]
+    }
+  },
+  {
+    "word": "subtly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "delicately",
+        "finely"
+      ]
+    }
+  },
+  {
+    "word": "feverishly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "frantically",
+        "frenetically"
+      ]
+    }
+  },
+  {
+    "word": "musingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "looked musingly",
+        "said musingly"
+      ]
+    }
+  },
+  {
+    "word": "unaided",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unassisted",
+        "unsupported"
+      ]
+    }
+  },
+  {
+    "word": "unendurable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "unendurable pain",
+        "unendurable heat"
+      ]
+    }
+  },
+  {
+    "word": "boudoir",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "musket",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bayonet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "epistle",
+    "verdict": "hold",
+    "fills": {
+      "synonyms": [
+        "letter",
+        "missive"
+      ]
+    },
+    "why": "노트가 apostle과 한 글자 차이라고 하지만 epistle과 apostle은 첫 모음 및 중간 모음 두 글자가 다르다. 철자 비교 안내만 교정할 후보이다."
+  },
+  {
+    "word": "metaphysical",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "truthfully",
+    "verdict": "hold",
+    "fills": {
+      "synonyms": [
+        "honestly",
+        "veraciously"
+      ]
+    },
+    "why": "노트가 truthfully를 문장 서두의 솔직히 말하면이라는 용법으로 쓰지 않는다고 단정한다. 문장 부사 용례의 허용 범위 확인이 필요하다."
+  },
+  {
+    "word": "damask",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  },
+  {
+    "word": "importunity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "persistent importunity",
+        "relentless importunity"
+      ]
+    }
+  },
+  {
+    "word": "redd",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 확실한 동의어 두 개를 확보하지 못했다."
+    }
+  }
+]

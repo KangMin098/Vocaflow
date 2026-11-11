@@ -1,0 +1,406 @@
+[
+  {
+    "word": "predilection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexplored",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transpire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intricacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "portent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calico",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lacerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "serge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bewitching",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "densely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exuberance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faithfulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inadvertently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "passerby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disrespect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birthright",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girlhood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acuteness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "finality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbelievable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unclouded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "afield",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aflame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heartbroken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ungainly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overwrought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wonderment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stupefaction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conversational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heartfelt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indiscriminately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ravishing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relentlessly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reticent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unluckily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incorrigible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsympathetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thickset",
+    "verdict": "hold",
+    "why": "상세뜻에 식물 등이 빽빽한을 포함하면서 노트는 사람 체격에만 쓴다고 단정하여 의미 설명이 충돌한다."
+  },
+  {
+    "word": "evasively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indescribably",
+    "verdict": "hold",
+    "why": "indescribably가 동사를 꾸밀 수 없고 뒤에 반드시 형용사가 와야 한다는 노트는 실제 부사 용법 확인이 필요하다."
+  },
+  {
+    "word": "longingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ominously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trooper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lackey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predominate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conducive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sorcery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whiskey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "granary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gibbet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chimneypiece",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "titter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alcove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sputter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "screening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bemoan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "almanac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persecutor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coquetry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belittle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cobbler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodhound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "banister",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apprise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anvil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "computation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inefficient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ventilation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seaport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undulation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elucidate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tipsy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "victuals",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overreach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absolution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "daydream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debauchery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dunghill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embodiment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explicitly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "durable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "woolly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "guttural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mountainside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slovenly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jerky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "avidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "importantly",
+    "verdict": "hold",
+    "why": "동사를 꾸미지 않는다는 노트는 거드름 피우며·잘난 체하며라는 태도 부사 용법을 배제하는지 사전 확인이 필요하다."
+  },
+  {
+    "word": "intermingle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invocation",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻은 발동만 제시하지만 예문은 성인들에게 드리는 기원·호소를 가리켜 종교적인 핵심 의미가 전달되지 않는다."
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "approved_sha256": "d8d27e18bb68f99270a0d3ebe3dbf1c36173568e8f650d7b8879a63965d8a9c9",
+  "approval_reference": "2026-11-11 current conversation: 해당 SQL 적용 승인; exact SHA d8d27e18bb68f99270a0d3ebe3dbf1c36173568e8f650d7b8879a63965d8a9c9",
+  "dictionary_rows": 2445,
+  "filled_fields": {
+    "collocations": 2130,
+    "synonyms": 221,
+    "ipa": 94
+  },
+  "checkpoints": [
+    {
+      "phase": "after",
+      "measured_at": "2026-11-11 07:06:41.909227+00",
+      "note": "Reading gap values updated; verify exact targets"
+    },
+    {
+      "phase": "before",
+      "measured_at": "2026-11-11 07:06:24.76191+00",
+      "note": "Reviewed reading dictionary gap fields"
+    }
+  ],
+  "verification": [
+    {
+      "expected_rows": 2445,
+      "exact_verified": 2445
+    }
+  ],
+  "health_diff": [
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "vocabularies",
+      "before_value": "0.06",
+      "after_value": null,
+      "delta": null,
+      "pct": null,
+      "status": "disappeared"
+    },
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "proper_noun_forms",
+      "before_value": null,
+      "after_value": "2.77",
+      "delta": null,
+      "pct": null,
+      "status": "appeared"
+    },
+    {
+      "axis": "latency",
+      "metric": "slow_stmt_count",
+      "subject": null,
+      "before_value": "53",
+      "after_value": "54",
+      "delta": "1",
+      "pct": "1.89",
+      "status": "changed"
+    },
+    {
+      "axis": "capacity",
+      "metric": "table_size_mb",
+      "subject": "shared_dictionary",
+      "before_value": "238.8",
+      "after_value": "238.9",
+      "delta": "0.1",
+      "pct": "0.04",
+      "status": "changed"
+    }
+  ],
+  "health_diff_note": "36 metrics unchanged. Bloat sample subject rotated, dictionary +0.1MB, slow statement count +1. Preexisting cron staleness unchanged; no claim of overall DB health.",
+  "isolated_tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "independent_review": "library_batches: chesty mismatch excluded before final SQL; other 69 root fill fields and SQL structure accepted",
+  "writes_excluded": [
+    "held/fix dictionary words",
+    "shared_words",
+    "personal vocabularies",
+    "publication",
+    "schema",
+    "row insertion/deletion"
+  ]
+}

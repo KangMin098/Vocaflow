@@ -1,0 +1,74 @@
+{
+  "export_date": "2026-11-11",
+  "status": "APPROVED_BATCHES_APPLIED_REVIEW_HOLDS_REMAIN",
+  "words": 21125,
+  "chunks": 212,
+  "previously_reviewed_words_excluded": 11704,
+  "source": "Non-noise lemmas in published library_book_vocabularies plus exact dictionary words in published library_article_vocabularies; archived dictionary rows excluded",
+  "priority": "Missing requested fields first; then distinct published books/articles, occurrence count, frequency rank, word",
+  "gaps": {
+    "collocations": 4737,
+    "synonyms": 5040,
+    "ipa": 665,
+    "missing_any_words": 9283
+  },
+  "semantics": "Direct first-pass review plus source-verified corrections; no_obvious_issue is not exhaustive dictionary certification",
+  "fill_fields": [
+    "collocations",
+    "synonyms",
+    "ipa"
+  ],
+  "db_writes": true,
+  "work_allocation": {
+    "root": "SQL, aggregate verification, chunks086/089/092 (300 words), prior holds and six reading repairs",
+    "vocab_batches": {
+      "words": 9500,
+      "rule": "mod3=0 chunks000..210 plus transferred mod3=2 chunks140..209"
+    },
+    "library_batches": {
+      "words": 7025,
+      "rule": "mod3=1 chunks001..211"
+    },
+    "learning_batches": {
+      "words": 4300,
+      "rule": "mod3=2 chunks002..137 except root086/089/092"
+    },
+    "reason": "24 unstarted chunks reassigned after observed progress difference; existing outputs and SQL approvals preserved",
+    "concurrency_slots": 4,
+    "active_agents_including_root": 4
+  },
+  "applied_batches": [
+    "fills",
+    "prior-repairs",
+    "reading-repairs",
+    "fills-next",
+    "reading-final-repairs"
+  ],
+  "first_pass": {
+    "completed_chunks": 212,
+    "words": 21125,
+    "no_obvious_issue": 20020,
+    "hold": 1105,
+    "validation_failures": 0,
+    "raw_fill_fields": {
+      "collocations": 4121,
+      "synonyms": 1033,
+      "ipa": 551
+    },
+    "note": "Raw suggestions include held words excluded from DB plans. First-pass triage does not certify absence of all semantic errors."
+  },
+  "remaining_review_holds": {
+    "reading_expansion": 1051,
+    "prior_catalog": 73,
+    "note": "First-pass 1105 holds minus 54 source-verified repaired words. Prior catalog 73 holds remain separate. No exhaustive dictionary certification."
+  },
+  "applied_totals": {
+    "gap_words": 5236,
+    "gap_fields": 5571,
+    "semantic_words": 70,
+    "semantic_paths": 166,
+    "distinct_dictionary_words": 5306,
+    "public_copy_rows": 426,
+    "public_copy_fields": 445
+  }
+}

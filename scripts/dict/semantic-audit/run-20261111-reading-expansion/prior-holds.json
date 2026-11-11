@@ -1,0 +1,624 @@
+[
+  {
+    "chunk": "chunk-000.out",
+    "word": "but",
+    "verdict": "hold",
+    "why": "최상위 그러나 뜻은 표준 접속사인데 접속사 sense가 없다. 전문 SELECT에서는 문말 but 부사 예문이 있어 호주·스코틀랜드 방언의 유효성을 먼저 확인해야 하므로 해당 부사를 오류로 단정하지 않는다.",
+    "changes": [],
+    "sources": [
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/but"
+    ]
+  },
+  {
+    "chunk": "chunk-002.out",
+    "word": "rather",
+    "verdict": "hold",
+    "why": "예문 Rather!는 영국 구어의 강한 동의를 나타내지만 현재 상세뜻 세 개에 그 용법이 없다. 예문 자체는 성립하므로 단순 오역이나 top뜻 오류로 확정하지 않고 대표 예문 적합성을 검토한다."
+  },
+  {
+    "chunk": "chunk-003.out",
+    "word": "near",
+    "verdict": "hold",
+    "why": "대표 예문 near the station은 전치사 용법인데 요약 meanings에는 형용사·부사·동사만 있다. 전치사 sense가 원본에도 누락됐는지 확인 필요하며 기존 형용사 뜻 자체는 정상이다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-008.out",
+    "word": "operate",
+    "verdict": "hold",
+    "why": "top은 작동하다이지만 예문은 기계를 조작·작동시키는 타동사 용법이다. 상세뜻 운영하다가 있어 단어 전체 오류로 확정하지 않고 해당 top 번역 범위를 검토한다."
+  },
+  {
+    "chunk": "chunk-009.out",
+    "word": "appropriate",
+    "verdict": "hold",
+    "why": "대표 예문의 appropriate funds는 예산을 배정·책정한다는 뜻인데 요약에는 적절한·착복하다만 있다. 착복 뜻을 바꾸지 않고 배정 sense의 실제 원본 누락 여부를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-011.out",
+    "word": "divide",
+    "verdict": "hold",
+    "why": "top의 나눗셈은 보통 division에 대응한다. 상세뜻은 올바르게 수학의 나누다이며 noun 격차도 정상이다. 혼합 품사 자체를 오류로 삼지 않고 top의 나눗셈 부분만 사전 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-020.out",
+    "word": "dynamic",
+    "verdict": "hold",
+    "why": "명사 dynamic은 변화에 작용하는 힘·요인을 뜻할 수 있으나 학문인 역학은 보통 dynamics이다. top와 noun 상세뜻의 역학만 별도 사전 확인이 필요하며 형용사·예문은 정상이다."
+  },
+  {
+    "chunk": "chunk-022.out",
+    "word": "formation",
+    "verdict": "hold",
+    "why": "예문은 지구 형성이 수십억 년 걸렸다고 단정한다. 지구의 나이와 형성 기간을 혼동한 사실 오류 가능성이 있어 과학 일차자료 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-024.out",
+    "word": "licence",
+    "verdict": "hold",
+    "why": "명사 면허증 뜻은 정상이나 영국 철자 licence를 동사로도 기록했다. 현대 표준의 동사 license와 구식·변이 허용 범위를 원본·사전으로 확인할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-026.out",
+    "word": "density",
+    "verdict": "hold",
+    "why": "top·예문의 밀도는 정상이다. 마지막 상세뜻 (물리) 비중은 보통 specific gravity로 밀도 자체와 구별하므로 그 보조뜻만 별도 일차사전 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-027.out",
+    "word": "plasma",
+    "verdict": "hold",
+    "why": "물리 sense가 매우 높은 온도에서만 기체가 이온화된다고 읽힐 수 있다. 비열적 저온 플라스마까지 포괄하는 정의인지 1차 물리 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-027.out",
+    "word": "steam",
+    "verdict": "hold",
+    "why": "대표 예문 keep all of their nutrients는 찌면 모든 영양분이 보존된다는 단정이다. 단어 뜻 자체는 정상이며 실제 영양 손실을 고려한 예문 보정 여부를 확인할 필요가 있다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-028.out",
+    "word": "electrical",
+    "verdict": "hold",
+    "why": "meanings의 짜릿한·흥분되는 뜻이 electric의 용법을 electrical에 잘못 옮긴 것인지 공식 사전에서 확인할 필요가 있다."
+  },
+  {
+    "chunk": "chunk-028.out",
+    "word": "receptor",
+    "verdict": "hold",
+    "why": "수용체를 세포 표면 단백질로만 설명해 세포 안의 수용체를 배제할 가능성이 있다. 생물학 일차자료와 사전 정의 확인을 보류한다."
+  },
+  {
+    "chunk": "chunk-030.out",
+    "word": "vaccine",
+    "verdict": "hold",
+    "why": "컴퓨터 안티바이러스를 백신이라 부르는 한국어 용법을 영어 vaccine의 일반 뜻으로 옮긴 것일 수 있다. 전문에서 해당 sense와 영어 1차 사전 근거를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-032.out",
+    "word": "prior",
+    "verdict": "hold",
+    "why": "우선하는이라는 형용사 뜻은 성립하지만 그 옆 prior to는 보통 ~이전에를 뜻한다. 괄호 표현이 우선순위 용법을 뜻하는지 시간 전치를 뜻하는지 일차사전 대조가 필요하다. top·예문은 정상이다."
+  },
+  {
+    "chunk": "chunk-033.out",
+    "word": "electron",
+    "verdict": "hold",
+    "why": "대표 예문은 각 전자가 원자핵을 고속으로 공전한다고 단정하여 고전적 행성 모형을 사실처럼 제시한다. 전자 뜻은 정상이며 양자적 설명에 어긋나지 않는 예문으로 바꿀지 과학 1차 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-034.out",
+    "word": "chromosome",
+    "verdict": "hold",
+    "why": "Each human cell contains 23 pairs라는 예문은 생식세포와 적혈구 등 예외를 배제한다. 체세포로 한정하는 사실 교정의 일차 근거 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-035.out",
+    "word": "prosecution",
+    "verdict": "hold",
+    "why": "검찰 측은 정상이나 원고 측은 민사 plaintiff와 혼동될 수 있다. 형사 기소 측이라는 범위를 검토해야 하므로 해당 보조 번역만 보류한다."
+  },
+  {
+    "chunk": "chunk-036.out",
+    "word": "immune",
+    "verdict": "hold",
+    "why": "예방 접종한 아동은 일반적인 소아 질환 대부분에 면역이 있다고 무조건 단정한 예문이다. 접종 대상·완료·효과 조건을 생략하여 너무 넓을 수 있으므로 뜻은 유지하고 의학 1차 자료로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-037.out",
+    "word": "enzyme",
+    "verdict": "hold",
+    "why": "효소를 단백질 촉매로만 한정한 설명은 RNA 효소를 배제할 수 있다. 학습자 정의의 허용 범위와 생화학 일차자료 확인을 보류한다."
+  },
+  {
+    "chunk": "chunk-037.out",
+    "word": "marble",
+    "verdict": "hold",
+    "why": "명사 marble의 고기 지방 무늬 뜻이 실제 독립 용법인지, 보통 marbling인 것을 잘못 옮긴 것인지 공식 사전 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-041.out",
+    "word": "conspiracy",
+    "verdict": "hold",
+    "why": "음모·공모라는 top·예문은 정상이다. 상세뜻 음모론은 conspiracy theory와 구별할 필요가 있어 conspiracy 단독의 별도 사전 뜻으로 확인되기 전에는 수정 확정하지 않는다."
+  },
+  {
+    "chunk": "chunk-044.out",
+    "word": "induction",
+    "verdict": "hold",
+    "why": "세 번째 상세뜻은 (의학) 표제 아래 분만·마취와 전기 유도를 함께 넣었다. 전기 유도는 물리학 용법이므로 분야 표지를 나눌 필요가 있는지 검토한다. 귀납·입문 뜻과 예문은 정상이다."
+  },
+  {
+    "chunk": "chunk-045.out",
+    "word": "escort",
+    "verdict": "hold",
+    "why": "top 뜻의 매춘 도우미는 해당 sense의 유료 동반자를 성매매로만 단정할 수 있다. 요약 meanings에는 완곡한 유료 동반자로 더 넓게 정의되어 있어 공식 사전과 원본 비교 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-045.out",
+    "word": "fetus",
+    "verdict": "hold",
+    "why": "태아를 임신 8주 이후로 정의했는데 수정 후 8주와 마지막 생리 기준 임신 주수를 혼동했을 수 있다. 의학 1차 자료와 원본에서 기준 시점을 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-048.out",
+    "word": "conspicuous",
+    "verdict": "hold",
+    "why": "요약 뜻의 눈에 띄게 부족하거나 부재한은 conspicuous 단독보다 conspicuous by its absence 구문의 의미로 보인다. 실제 예문·구문 표기가 원본에 있는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-049.out",
+    "word": "larva",
+    "verdict": "hold",
+    "why": "나비가 유충으로 생애를 시작한다는 예문은 알 단계를 빠뜨린 사실 오류일 가능성이 있어 공식 생물학 자료 확인을 보류한다."
+  },
+  {
+    "chunk": "chunk-051.out",
+    "word": "arguably",
+    "verdict": "hold",
+    "why": "거의 틀림없이는 논거를 들어 주장할 수 있다는 arguably를 확실성 보장으로 오해시킬 수 있다. top과 meanings 모두 같은 번역이므로 공식 사전 원문과 비교 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-054.out",
+    "word": "brandy",
+    "verdict": "hold",
+    "why": "요약 뜻의 과일주는 과일 발효주와 혼동될 수 있다. brandy는 와인·과일 발효액의 증류주이므로 원본과 1차 사전 확인 후 증류 의미가 빠진 경로만 보정 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-056.out",
+    "word": "flux",
+    "verdict": "hold",
+    "why": "물리·공학 상세뜻이 단위 면적당 흐르는 양으로 한정되어 있다. flux와 flux density가 구별되는 분야가 있으므로 전 분야에 적용되는 정의인지 검토한다. 일반 유동 뜻과 예문은 정상이다."
+  },
+  {
+    "chunk": "chunk-063.out",
+    "word": "fledge",
+    "verdict": "hold",
+    "why": "fledge 아래 별도 파생어 fledgling의 신참 형용사 뜻이 들어 있다. 굴절형이 아닌 파생어 뜻을 원표제어 sense로 허용하는지 및 원본 내용 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-063.out",
+    "word": "phosphate",
+    "verdict": "hold",
+    "why": "인을 함유한 화합물이라는 정의는 인산염 이외 인 화합물까지 포함한다. 인산의 염·에스터 등 실제 범위로 좁힐 경로를 원본·화학 1차 정의로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-063.out",
+    "word": "prostate",
+    "verdict": "hold",
+    "why": "대표 예문이 50세 넘는 모든 남성에게 정기 전립선 검사를 권한다. 검사 종류와 개별 의사결정 조건이 없으므로 최신 공공의료 원전 확인 전 의료 권고를 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-064.out",
+    "word": "abbey",
+    "verdict": "hold",
+    "why": "수도원 교회 뜻을 대성당으로 적고 Westminster Abbey를 예로 든 부분이 주교좌 성당인 cathedral과 혼동된 것인지 공식 사전 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-065.out",
+    "word": "infinitive",
+    "verdict": "hold",
+    "why": "top와 상세뜻이 부정사를 to+동사원형 형태로 단정하여 bare infinitive(원형부정사)를 배제한다. 예문은 usually로 한정해 정상이다. 단순 뜻 추가가 아니라 정의 범위 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-066.out",
+    "word": "rainforest",
+    "verdict": "hold",
+    "why": "rainforest를 열대우림으로만 정의했는데 온대우림도 포함하는 말이다. 표제어의 전체 범위와 한국어 관용 번역 차이를 원본·공식 사전에서 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-068.out",
+    "word": "notch",
+    "verdict": "hold",
+    "why": "상세뜻의 실력 점검에 쓰던 표시에서 유래라는 어원 단정은 일반 notch의 새김눈 정의와 별개이며 근거가 불명확하다. 뜻 자체는 정상으로 두고 이 유래 주장만 확인한다."
+  },
+  {
+    "chunk": "chunk-068.out",
+    "word": "condescend",
+    "verdict": "hold",
+    "why": "top와 첫 상세뜻 겸손하게 ~하다가 현대 용법의 우월감·거드름 뉘앙스를 지울 수 있다. 예문은 참석하기를 몸 낮추는 일로 여긴다는 뜻이므로 단순 긍정적 겸손 번역의 적합성만 검토한다."
+  },
+  {
+    "chunk": "chunk-069.out",
+    "word": "picket",
+    "verdict": "hold",
+    "why": "시위 구호 푯말이라는 한국어 피켓을 영어 picket의 sense로 기록했다. 영어 placard와의 차이 및 picket의 실제 허용 뜻을 원본·공식 사전으로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-070.out",
+    "word": "bowler",
+    "verdict": "hold",
+    "why": "모자 뜻을 중절모로 적었으나 bowler는 둥근 산의 중산모를 뜻할 가능성이 있다. 한국어 모자 명칭과 공식 사전 정의 대조가 필요하다."
+  },
+  {
+    "chunk": "chunk-071.out",
+    "word": "hopelessly",
+    "verdict": "hold",
+    "why": "대표 예문 hopelessly in love는 걷잡을 수 없이·완전히 빠진다는 강조인데 top·상세뜻은 절망적으로·희망 없이만 제시한다. 정상적인 강조 용법이므로 단어 자체 오류로 단정하지 않고 번역·예문 대응을 보류한다."
+  },
+  {
+    "chunk": "chunk-072.out",
+    "word": "lager",
+    "verdict": "hold",
+    "why": "정의가 라거를 황금빛 맥주로 한정하여 다크 라거를 배제할 수 있다. 양조 방식 정의와 색상 제한의 실제 원본·사전 근거 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-073.out",
+    "word": "locale",
+    "verdict": "hold",
+    "why": "영화 촬영 예문의 on locale가 표준적인 on location의 잘못된 대체인지 공식 사전 용례 확인이 필요하다. locale 자체의 장소 뜻은 정상이다."
+  },
+  {
+    "chunk": "chunk-074.out",
+    "word": "dove",
+    "verdict": "hold",
+    "why": "비둘기 자체는 정상이나 top·첫 상세뜻이 흰빛의 작은 비둘기로 한정한다. dove는 반드시 흰색인 종만 뜻하지 않으므로 색 제한의 적합성을 확인한다. 흰 비둘기를 쓴 예문 자체는 정상이다."
+  },
+  {
+    "chunk": "chunk-075.out",
+    "word": "precondition",
+    "verdict": "hold",
+    "why": "보험 기왕증은 pre-existing condition인데 precondition 아래 독립 명사 뜻으로 들어 있다. 실제 사전에서 해당 단독 표제어 의미를 허용하는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-075.out",
+    "word": "intermittent",
+    "verdict": "hold",
+    "why": "요약 뜻이 일정 간격으로 반복한다고 한정하지만 간헐적 현상은 불규칙 간격도 포함한다. 원본 및 공식 사전 정의 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-076.out",
+    "word": "baseman",
+    "verdict": "hold",
+    "why": "대표 뜻은 1·2·3루를 지키는 루수로 정확하지만 meanings의 내야수는 유격수까지 포함해 더 넓다. 동일 범위로 고칠 공식 사전 근거 확인을 보류한다."
+  },
+  {
+    "chunk": "chunk-078.out",
+    "word": "paralysis",
+    "verdict": "hold",
+    "why": "근육·감각의 운동 능력이라는 정의는 감각에 운동 능력이 있는 것처럼 읽힌다. 마비의 운동 기능 소실과 감각 소실 구분을 원본·공식 의학 사전에서 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-080.out",
+    "word": "husky",
+    "verdict": "hold",
+    "why": "예문 A team of husky에서 가산명사 개 여러 마리라면 huskies가 필요한 것으로 보인다. 목소리·개 두 뜻은 상세뜻에 모두 있으므로 top와 보조뜻 차이는 오류로 삼지 않고 예문 수 일치만 확인한다."
+  },
+  {
+    "chunk": "chunk-085.out",
+    "word": "homonym",
+    "verdict": "hold",
+    "why": "두 bat 단어를 복수 주어로 두고 are a classic homonym이라고 하여 단수 보어와 의미상 어긋날 수 있다. homonyms 또는 example of homonymy로 고칠 문법 근거 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-089.out",
+    "word": "lockout",
+    "verdict": "hold",
+    "why": "노사·시스템 뜻은 정상이나 두 번째 상세뜻은 문이 잠겨 안에 못 들어가는 상태에 갇힘을 병기한다. lockout은 보통 바깥에 못 들어가는 상태이므로 안에 갇히는 lock-in과 혼동되는 표현만 확인한다."
+  },
+  {
+    "chunk": "chunk-089.out",
+    "word": "incapacity",
+    "verdict": "hold",
+    "why": "top의 자력 결함은 일반적으로 통용되는 번역인지 불명확하다. 상세뜻은 일·판단 능력을 갖추지 못한 상태로 정상이며 임의 오타 교정 없이 top의 해당 표현만 보류한다."
+  },
+  {
+    "chunk": "chunk-090.out",
+    "word": "excrete",
+    "verdict": "hold",
+    "why": "top 뜻에 분비해 내보내다가 남아 있어 secrete와 혼동될 수 있다. meanings의 노폐물 배설 정의는 정상이며 top만 최소 보정할지 원본·사전 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-093.out",
+    "word": "recessive",
+    "verdict": "hold",
+    "why": "대표 예문이 사람의 파란 눈을 단일 열성 유전자가 통제한다고 단정한다. 다유전자 형질을 단일 유전자 우열 예시로 설명한 오류 가능성이 있어 유전학 1차 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-093.out",
+    "word": "psychopath",
+    "verdict": "hold",
+    "why": "요약 정의가 psychopath를 임상 진단 용어라고 명시한다. 실제 공식 진단명인지 관련 임상 개념인지 전문 원전 확인 전 확정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-094.out",
+    "word": "dystopia",
+    "verdict": "hold",
+    "why": "형용사 뜻을 dystopia 아래에 넣은 부분이 실제 형용사 dystopian을 혼입한 것인지 공식 사전 확인이 필요하다. 명사의 디스토피아 뜻과 예문은 정상이다."
+  },
+  {
+    "chunk": "chunk-095.out",
+    "word": "hornet",
+    "verdict": "hold",
+    "why": "hornet은 말벌류를 가리키며 장수말벌은 특정 종(giant hornet)에 대응한다. top·상세뜻이 종 범위를 지나치게 좁히는지 생물학 일차출처 확인이 필요하다. 예문은 특정 종을 식별하지 않는다."
+  },
+  {
+    "chunk": "chunk-095.out",
+    "word": "blackfly",
+    "verdict": "hold",
+    "why": "예문은 강가에서 사람을 괴롭히는 먹파리류(Simuliidae)로 보인다. 한국어 검정파리는 보통 다른 파리 분류군에 쓰이므로 검정파리 번역과 흑색 진딧물 보조뜻을 나눠 확인한다."
+  },
+  {
+    "chunk": "chunk-095.out",
+    "word": "roundworm",
+    "verdict": "hold",
+    "why": "회충·선충은 정상이나 상세뜻의 괄호는 모든 선충을 장내 기생충으로 한정한다. 비기생성 선충도 있으므로 회충 용법과 선충 전체 용법을 구별해 정의 범위를 확인한다."
+  },
+  {
+    "chunk": "chunk-097.out",
+    "word": "hypoglycemia",
+    "verdict": "hold",
+    "why": "명사 hypoglycemia의 meanings에 별도 표제어 hypoglycemic을 괄호로 적고 형용사 뜻을 넣었다. 파생어 혼입인지 공식 사전과 실제 원본을 확인해야 한다."
+  },
+  {
+    "chunk": "chunk-099.out",
+    "word": "midge",
+    "verdict": "hold",
+    "why": "midge를 각다귀·깔따구라고 하면서 모두 흡혈하며 사람을 문다고 정의했다. 깔따구류에는 비흡혈 종류가 있고 각다귀와도 구별되어 곤충학 1차 자료·원본 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-100.out",
+    "word": "semicircle",
+    "verdict": "hold",
+    "why": "축구 페널티 아크를 반원과 같은 뜻으로 넣었지만 실제 아크는 반원 전체가 아니다. 축구 규칙과 공식 사전 용례 대조를 보류한다."
+  },
+  {
+    "chunk": "chunk-101.out",
+    "word": "mortem",
+    "verdict": "hold",
+    "why": "mortem 단독을 post-mortem의 일반적 단축형인 영어 명사로 제시한 근거가 불명확하다. 라틴어 형태 및 실제 영어 post-mortem과 구별할 일차사전 확인이 필요하며 임의 의미를 만들지 않는다."
+  },
+  {
+    "chunk": "chunk-102.out",
+    "word": "woodlouse",
+    "verdict": "hold",
+    "why": "woodlouse를 모두 공처럼 마는 공벌레로 정의했는데 공 모양으로 말지 않는 쥐며느리류도 포함할 수 있다. 곤충·절지동물 기관 자료로 실제 범위 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-102.out",
+    "word": "acrophobia",
+    "verdict": "hold",
+    "why": "명사 acrophobia 아래 다른 파생어 acrophobic의 형용사 뜻이 독립 sense로 포함되어 있다. 원본 및 파생어 처리 계약 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-102.out",
+    "word": "luge",
+    "verdict": "hold",
+    "why": "루지를 1인용 종목으로 한정했는데 2인승 루지 경기도 있다. 썰매와 경기 종목 뜻의 구분을 원본·공식 스포츠 정의로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-103.out",
+    "word": "pentathlon",
+    "verdict": "hold",
+    "why": "근대5종의 현재 종목을 승마로 고정한 설명은 최근 장애물 종목 전환과 어긋날 가능성이 있어 UIPM 공식 규정 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-103.out",
+    "word": "banyan",
+    "verdict": "hold",
+    "why": "반얀나무와 인도 보리수가 같은 수종인지, 벵갈고무나무와 보리수를 혼동한 것인지 식물학 일차자료 확인을 보류한다."
+  },
+  {
+    "chunk": "chunk-105.out",
+    "word": "barracouta",
+    "verdict": "hold",
+    "why": "barracouta와 barracuda는 다른 물고기인데 top과 뜻을 모두 꼬치고기로 기록했다. 남반구 barracouta의 종·한국명과 바라쿠다 구별을 1차 어류 기관으로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-105.out",
+    "word": "be dressed up",
+    "verdict": "hold",
+    "why": "대표 예문은 동물 의상을 입힌다는 뜻인데 뜻 요약은 차려입기·정장에 한정되어 있다. costume sense가 실제 full original에도 없는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-105.out",
+    "word": "best-before date",
+    "verdict": "hold",
+    "why": "품질 유지 기한과 유통기한을 같은 말로 적었다. best-before의 품질 기준과 판매·안전 날짜의 구분을 공식 식품기관·원본에서 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-105.out",
+    "word": "big bang",
+    "verdict": "hold",
+    "why": "대표 예문이 다세계 해석 때문에 현재 수많은 빅뱅이 일어난다는 주장으로 양자 다세계 해석과 우주론적 다중우주를 혼동했을 수 있다. 뜻 자체는 정상이며 물리 1차 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-105.out",
+    "word": "black hole",
+    "verdict": "hold",
+    "why": "대표 예문은 네트워크 blackhole list의 차단 용법인데 의미 요약에는 천문 블랙홀만 있다. 단어 뜻을 바꾸기 전 네트워크 sense의 실제 원본 누락 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-105.out",
+    "word": "blow up",
+    "verdict": "hold",
+    "why": "대표 예문의 blow the bubbles up the staircase는 거품을 계단 위로 불어 보내는 자유 결합으로 보이며 폭발·팽창 구동사 예시와 맞지 않는다. 다른 sense 예문이 원본에 있는지 확인 후 대표 예문 최소 보정 후보.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-108.out",
+    "word": "dna",
+    "verdict": "hold",
+    "why": "DNA 자체를 유전자와 동의어처럼 기록했다. 유전자가 DNA의 기능 단위인 관계와 물질 전체 이름을 구분하는지 원본·유전학 원전 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-108.out",
+    "word": "drop off",
+    "verdict": "hold",
+    "why": "법적 혐의가 철회될 것이라는 대표 예문에 be dropped off를 썼다. charges be dropped와 인계·감소 구동사를 혼동했을 수 있어 공식 사전과 원본 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-108.out",
+    "word": "eat-in",
+    "verdict": "hold",
+    "why": "대표 예문의 eat-in kitchen은 식사 공간이 있는 부엌인데 뜻은 매장 식사용에만 한정되어 있다. 해당 건축 용법이 원본에 누락됐는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-108.out",
+    "word": "elbump",
+    "verdict": "hold",
+    "why": "팔꿈치를 서로 부딪치는 인사인데 비접촉식 인사라고 정의했다. 접촉이 없는 인사와 손을 쓰지 않는 인사를 혼동한 경로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-108.out",
+    "word": "etruscan",
+    "verdict": "hold",
+    "why": "대표 예문은 Etruscan pottery 형용사 용법인데 요약에는 명사 에트루리아인·어만 있다. 정상 형용사 sense가 원본에도 누락됐는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-109.out",
+    "word": "for your liking",
+    "verdict": "hold",
+    "why": "too salty for your liking 예문은 취향에 맞게라기보다 취향으로 보아·취향에는이라는 판단 기준이다. 한국어 풀이의 적용 범위를 공식 사전에서 확인해야 한다."
+  },
+  {
+    "chunk": "chunk-109.out",
+    "word": "full-time",
+    "verdict": "hold",
+    "why": "정규직과 하루의 근무 시간인 전일제는 같지 않아 정규직의라는 뜻이 고용계약의 영구성을 잘못 포함할 수 있다. 공식 사전 정의 대조가 필요하다."
+  },
+  {
+    "chunk": "chunk-111.out",
+    "word": "managing director",
+    "verdict": "hold",
+    "why": "managing director는 특히 영국 회사의 최고 경영 책임자를 가리키는데 한국 직급 전무·상무만 기록했다. 회사·국가별 직급 대응이 달라 대표이사 뜻 누락 여부를 원본·공식 사전으로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "chunk": "chunk-113.out",
+    "word": "pay off",
+    "verdict": "hold",
+    "why": "대표 예문은 경비원에게 뇌물을 주어 매수했다는 용법으로 보이나 상세뜻은 빚 청산·성과만 있다. 실제로 성립하는 보조뜻이므로 기존 뜻 오류로 단정하지 않고 대표 예문 대응을 보류한다."
+  },
+  {
+    "chunk": "chunk-113.out",
+    "word": "play up",
+    "verdict": "hold",
+    "why": "예문 playing up at the old recreation ground는 장소 부사 up+at로 단순히 경기한다는 뜻일 가능성이 있다. 강조·말썽이라는 현재 구동사 뜻을 명확히 보여 주는지 확인하며 임의로 뜻을 변경하지 않는다."
+  },
+  {
+    "chunk": "chunk-113.out",
+    "word": "polygamy",
+    "verdict": "hold",
+    "why": "일부다처제는 polygyny에 정확히 대응하며 polygamy는 한 사람이 배우자 여러 명을 갖는 복혼 전체를 가리킬 수 있다. top와 상세뜻의 성별 범위가 좁아지는지 일차사전 확인이 필요하다."
+  },
+  {
+    "chunk": "chunk-113.out",
+    "word": "profit margin",
+    "verdict": "hold",
+    "why": "예문은 순이익/순매출=10%의 이익률을 설명하지만 top은 금액인 이윤만, 상세뜻도 이윤·이익률을 혼합한다. margin의 비율 뜻을 보존하는 최소 번역을 확인한다."
+  },
+  {
+    "chunk": "chunk-116.out",
+    "word": "work from home",
+    "verdict": "hold",
+    "why": "뜻은 정상이나 예문 Since last year I work는 과거부터 현재까지 이어지는 기간에 현재완료가 필요한 문맥으로 보인다. 용법 자체 오류로 삼지 않고 대표 예문의 시제만 검토한다."
+  },
+  {
+    "chunk": "chunk-117.out",
+    "word": "year-round",
+    "verdict": "hold",
+    "why": "대표 예문의 year-round는 동사 grow를 수식하는 부사인데 요약에는 형용사 뜻만 있다. 원본의 정상 부사 sense 누락 여부 확인 필요.",
+    "changes": [],
+    "sources": []
+  }
+]

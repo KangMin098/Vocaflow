@@ -1,0 +1,654 @@
+[
+  {
+    "word": "cringe",
+    "why": "Cambridge가 동사 cringe의 두려움·민망함 뜻과 비격식 형용사를 모두 명시한다. 형용사 예문이 든 둘째 행의 뜻·품사와 노트를 맞추되, 원래 민망함의 동사 뜻은 대표 뜻과 기존 첫 동사 행에 보존해 대표 예문도 설명한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/cringe"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "pos"
+        ],
+        "from": "verb",
+        "to": "adjective"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+        "to": "(비격식) 몹시 민망한, 오글거리는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "pos"
+        ],
+        "from": "verb",
+        "to": "adjective"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+        "to": "(비격식) 몹시 민망한, 오글거리는"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한국에서 쓰는 크린지와 달리 기본 품사는 동사다. 형용사로 쓰려면 cringeworthy 이고 전치사는 at 이다.",
+        "to": "기본적으로 동사지만 비격식 영어에서는 cringe 자체를 ‘오글거리는’이라는 형용사로도 쓴다. cringe at은 민망함·두려움의 대상을 잇는다."
+      },
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      }
+    ]
+  },
+  {
+    "word": "magnificently",
+    "why": "Oxford는 훌륭하여 칭찬받을 만하게라는 수행 평가 뜻을 명시한다. 웅장함 뜻을 보존하면서 연주 예문에 맞는 훌륭함 뜻·번역과 배타적 노트를 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/magnificently"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "어젯밤 관현악단은 웅장하게 연주했다.",
+        "to": "어젯밤 관현악단은 훌륭하게 연주했다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "크고 웅장한 것에 어울립니다. 작고 예쁜 것에 쓰면 과장으로 들리니 beautifully 를 쓰세요.",
+        "to": "건물·풍경의 장엄함뿐 아니라 공연이나 일의 솜씨가 훌륭함을 칭찬할 때도 쓴다. play magnificently는 훌륭하게 연주한다는 뜻이다."
+      }
+    ]
+  },
+  {
+    "word": "calve",
+    "why": "Oxford 발음은 calve /kɑːv, kæv/, 복수 calves /kɑːvz, kævz/로 끝의 /z/가 다르다. 동음이라는 노트만 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/calve",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/calves"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자의 l 은 소리 나지 않아 [카브] 로 읽고, calf(송아지)의 복수 calves 와 발음이 같다.",
+        "to": "l은 묵음이다. calve는 영국식 /kɑːv/, 미국식 /kæv/이며, calf의 복수 calves에는 끝에 /z/가 더해져 두 말이 동음은 아니다."
+      }
+    ]
+  },
+  {
+    "word": "abiding",
+    "why": "Oxford는 abiding을 지속되는 뜻, law-abiding을 법을 지키는 뜻으로 구별한다. 지속되는 뜻의 예로 law-abiding을 든 상세 정의와 미러에서 해당 잘못된 괄호만 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/abiding",
+      "https://www.oxfordlearnersdictionaries.com/definition/english/law-abiding"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "word": "bloodthirsty",
+    "why": "Oxford는 thirsty를 마실 것이 필요한 상태로 정의한다. 배가 고프다는 번역과 bloodthirsty가 thirsty와 무관하다는 노트만 바로잡는다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/thirsty",
+      "https://www.collinsdictionary.com/dictionary/english/bloodthirsty"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "한 단어로 붙여 쓴다 — blood thirsty(x). 배가 고프다는 뜻의 thirsty 와는 무관하고 사람·군중에 쓴다.",
+        "to": "한 단어로 붙여 쓴다. thirsty는 ‘목마른’이며 bloodthirsty는 피를 갈망하듯 폭력·살육을 좋아한다는 뜻이다. 배고픈 것은 hungry다."
+      }
+    ]
+  },
+  {
+    "word": "reminiscent",
+    "why": "Oxford는 reminiscent of를 무언가를 연상시키는 뜻, 별도로 과거를 회상하는 뜻으로 구별한다. 냄새가 휴가를 떠올리게 하는 현 예문에 맞는 뜻을 보완하고 회상 뜻도 보존한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/reminiscent"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "word": "waylaid",
+    "why": "Oxford waylay는 말하거나 공격하려고 가는 사람을 붙잡는 뜻을 모두 인정한다. 기자들이 가수를 붙든 예문에 필요한 비폭력 뜻을 기존 매복 공격 뜻에 추가한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/waylay"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "word": "principality",
+    "why": "Oxford는 principality를 prince가 통치하는 나라로 정의한다. duke에 해당하는 공작으로만 한정한 괄호를 prince로 명시하여 두 작위를 혼동하지 않게 한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/principality"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "공국 (공작이 다스리는 나라)",
+        "to": "공국 (prince가 통치하는 나라)"
+      }
+    ]
+  },
+  {
+    "word": "untying",
+    "why": "Oxford는 untying을 untie의 -ing형으로 제시하며 매듭이나 묶인 것을 푸는 타동사로 정의한다. 그녀가 신발끈을 푸는 예문에 필요한 능동 뜻을 추가하되 기존 풀어지는 뜻도 보존한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/untie"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "word": "sickeningly",
+    "why": "기존 대표 예문은 표제어 없이 disgustingly만 쓰는 소문자 문장 조각이다. Oxford가 확인한 공포·역겨움의 정도 부사 뜻을 보여 주는 완결 예문으로 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/sickeningly"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "word": "invalidism",
+    "why": "상태 명사 invalidism을 사람인 만성 질환자로 옮긴 부분이 Merriam-Webster의 만성 병약 상태 정의와 다르다. 예문에 맞게 상태로 통일하고 사람을 가리키는 뜻을 제거한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/invalidism"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ]
+  },
+  {
+    "word": "did",
+    "why": "Cambridge는 do의 본동사와 조동사를 구별하고 조동사의 의문·부정·강조 용법을 모두 싣는다. 본동사 did가 homework를 받는 입력 예문과 충돌하는 항상 동사원형이라는 안내를 조동사에 한정하고 상세 뜻의 강조 용법도 명시한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/do"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "did 뒤에는 반드시 동사원형입니다 — Did you go?(o) / Did you went?(x).",
+        "to": "조동사 did로 의문·부정·강조를 나타낼 때 함께 쓰는 동사는 원형이다: Did you go? 본동사 did는 did her homework처럼 명사를 목적어로 받을 수 있다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(의문문/부정문 과거 조동사)",
+        "to": "(의문문·부정문·강조의 과거 조동사)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(의문문/부정문 과거 조동사)",
+        "to": "(의문문·부정문·강조의 과거 조동사)"
+      }
+    ]
+  },
+  {
+    "word": "firebugging",
+    "why": "Collins의 firebug는 고의로 재산에 불을 지르는 사람이다. 입력의 연쇄 헛간 방화 문맥과 한국어 번역도 방화 행위이므로 행위명에 섞인 방화벽을 제거한다. 표제어의 파생형·품사는 바꾸지 않는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/firebug"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "방화하기, 방화벽 (속어)",
+        "to": "방화하기 (속어)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "방화하기, 방화벽 (속어)",
+        "to": "방화하기 (속어)"
+      }
+    ]
+  },
+  {
+    "word": "nosocomial",
+    "why": "Collins는 병원·의료시설에서 발생하거나 획득된 감염을 설명한다. 질병을 일으키는 성질과 혼동되는 병원성이라는 번역을 원내 발생·획득으로 명시하고 세 경로를 맞춘다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/nosocomial"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "병원에서 감염된, 병원성의",
+        "to": "병원 내에서 발생하거나 획득된, 원내 감염의"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+        "to": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+        "to": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의"
+      }
+    ]
+  },
+  {
+    "word": "pedophilia",
+    "why": "APA는 사춘기 이전 아동에 관한 지속적인 성적 환상·행동의 임상 개념으로 정의하며 UNICEF 지침도 임상 상태와 성범죄 행위의 동일시를 경계한다. 용어 자체를 범죄라고 한 예문·번역·노트를 정의에 맞게 교정한다.",
+    "sources": [
+      "https://dictionary.apa.org/pedophilia",
+      "https://www.unicef.org/media/66731/file/Terminology-guidelines.pdf"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The law treats pedophilia as a serious crime.",
+        "to": "Pedophilia involves sexual interest in prepubescent children."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The law treats pedophilia as a serious crime.",
+        "to": "Pedophilia involves sexual interest in prepubescent children."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "법은 소아성애를 중대한 범죄로 다룬다.",
+        "to": "소아성애는 사춘기 이전 아동에 대한 성적 관심을 수반한다."
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "영국식 철자는 paedophilia 입니다. -philia 가 붙었다고 단순히 좋아함으로 옮기면 안 되며 범죄를 가리킵니다.",
+        "to": "영국식 철자는 paedophilia다. 사춘기 이전 아동에 대한 성적 관심을 가리키는 말이며, 그 용어 자체를 실제 성범죄 행위와 동일시하지 않는다."
+      }
+    ]
+  },
+  {
+    "word": "ribulose",
+    "why": "ChEBI는 ribulose와 그 bisphosphate 유도체를 별도 화합물로 구별하고 EMBL-EBI의 효소 설명은 CO₂ 고정의 수용체를 RuBP로 명시한다. 리불로스 자체를 그 수용체라고 한 두 정의의 괄호만 바로잡는다.",
+    "sources": [
+      "https://www.ebi.ac.uk/chebi/CHEBI:17173",
+      "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/907/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+        "to": "리불로스 (탄소 다섯 개짜리 당)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+        "to": "리불로스 (탄소 다섯 개짜리 당)"
+      }
+    ]
+  },
+  {
+    "word": "siliceous",
+    "why": "Collins의 정의는 silica를 포함하거나 그 성질을 띤다는 뜻이다. 상세 뜻에 이미 정확히 풀어 쓴 실리카·이산화규소를 대표 뜻에도 적용해 원소 규소와의 동일시를 없앤다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/siliceous"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "규소(실리카)를 함유한, 규질의",
+        "to": "실리카(이산화규소)를 함유한, 규질의"
+      }
+    ]
+  },
+  {
+    "word": "terabyte",
+    "why": "NIST는 십진 SI 접두사와 이진 tebi 접두사를 구별한다. 1,024GB와 1조 바이트를 같은 값으로 병기한 두 상세 뜻을 십진 TB의 1,000GB·1조 바이트로 통일한다.",
+    "sources": [
+      "https://pml.nist.gov/cuu/Units/binary.html",
+      "https://www.nist.gov/pml/special-publication-330/sp-330-section-3"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+        "to": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+        "to": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)"
+      }
+    ]
+  },
+  {
+    "word": "zenithal",
+    "why": "USGS의 천정은 관측자 머리 바로 위 지점이며 NOAA는 정오의 천정각이 위도에 따라 달라진다고 설명한다. 태양이 매 정오 천정에 온다는 예문을 실제 천정 위치를 설명하는 문장으로 교정하고 번역을 맞춘다.",
+    "sources": [
+      "https://www.usgs.gov/glossary/landsat-glossary",
+      "https://www.ncei.noaa.gov/pub/data/noaa/isd-format-document.pdf"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The sun reaches its zenithal position at solar noon.",
+        "to": "The sun is in a zenithal position when it is directly overhead."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The sun reaches its zenithal position at solar noon.",
+        "to": "The sun is in a zenithal position when it is directly overhead."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "태양은 정오에 하늘 꼭대기인 천정에 이른다.",
+        "to": "태양이 관측자의 머리 바로 위에 있을 때 천정에 있다고 한다."
+      }
+    ]
+  },
+  {
+    "word": "listening",
+    "why": "Oxford는 Listen!과 목적어 없는 listening 예문을 명시한다. 듣는 대상을 말할 때 to로 잇는 규칙과 동작 자체를 단독으로 말하는 경우를 구별해 시험 영역에서만 단독 사용 가능하다는 잘못된 제한을 없앤다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/listen_1"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "listen 은 자동사라 항상 listen to ~ 로 to 를 붙인다. 시험 영역 이름일 때만 목적어 없이 listening 으로 쓴다.",
+        "to": "듣는 대상을 밝힐 때는 listen to music처럼 to를 쓴다. 대상 없이 Listen!이나 I'm listening처럼 말할 수도 있다. listening은 듣기 활동·능력을 가리키는 명사로도 쓴다."
+      }
+    ]
+  },
+  {
+    "word": "forbidden",
+    "why": "Oxford는 forbid somebody from doing something을 정식 문형으로 제시한다. forbid와 prohibit를 from 사용 여부로 나눠 오답 처리한 노트를 허용 문형 안내로 교정한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/forbid"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "동사 forbid는 forbid A to do 또는 forbid -ing 형태다. from을 쓰는 것은 prohibit·ban 쪽이라 forbid from은 어색하다.",
+        "to": "forbid someone to do와 forbid someone from doing이 모두 가능하다. 행위 자체를 목적어로 받는 forbid doing도 쓴다. forbidden은 forbid의 과거분사이며 ‘금지된’이라는 형용사로도 쓰인다."
+      }
+    ]
+  },
+  {
+    "word": "amazing",
+    "why": "British Council의 분사형 형용사 설명은 감정을 느끼는 쪽과 감정을 일으키는 쪽을 구별하고 사람에게도 ing 형용사를 쓴다. amazing을 사물·상황에만 한정하는 듯한 안내를 원인자와 경험자의 구별로 교정한다.",
+    "sources": [
+      "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing",
+      "https://dictionary.cambridge.org/us/dictionary/english/amazing"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'-ing 형용사'는 사물·상황을 묘사한다. 사람이 느낀 감정은 'amazed(놀란)'이다.",
+        "to": "amazing은 놀라움을 일으키는 사람·사물·상황을 묘사한다. amazed는 놀라움을 느낀 쪽을 나타낸다. 따라서 an amazing person도 가능하다."
+      }
+    ]
+  },
+  {
+    "word": "unlearn",
+    "why": "Oxford는 이미 배운 것, 특히 잘못된 습관을 의식적으로 버리는 동사로 정의한다. 입력의 나쁜 연주 습관 예문에 맞게 단순 기억 삭제로 읽히는 두 정의를 학습·습관의 탈피로 구체화한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/unlearn"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "word": "beetroot",
+    "why": "Oxford의 beetroot는 먹는 둥근 짙은 붉은 뿌리이고 Cambridge의 sugar beet는 설탕을 얻는 흰 뿌리 식물이다. 샐러드 예문에 맞게 사탕무라는 혼입을 제거하고 세 정의를 비트의 식용 뿌리로 맞춘다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/beetroot",
+      "https://dictionary.cambridge.org/dictionary/english/sugar-beet"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "비트, 사탕무 뿌리",
+        "to": "비트, 붉은 비트의 식용 뿌리"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ]
+  },
+  {
+    "word": "giardiasis",
+    "why": "NHS는 지아르디아증의 항생제 치료를 설명하고 CDC도 metronidazole 등을 효과적인 약으로 명시한다. 원충 감염이라는 이유로 항생제가 듣지 않는다고 한 노트의 인과적 단정을 바로잡고 처방·용량 권고는 추가하지 않는다.",
+    "sources": [
+      "https://www.nhs.uk/conditions/giardiasis/",
+      "https://www.cdc.gov/giardia/hcp/clinical-care/"
+    ],
+    "changes": [
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs] 로 읽고, 세균이 아니라 원충 감염이라 일반 항생제가 듣지 않는다.",
+        "to": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs]로 읽는다. 원충 감염이지만 일부 항생제가 치료에 쓰이므로 항생제가 전혀 듣지 않는다고 단정하면 안 된다."
+      }
+    ]
+  }
+]

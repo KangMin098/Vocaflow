@@ -1,0 +1,188 @@
+[
+  {
+    "word": "conspicuous",
+    "meaning_ko": "눈에 잘 띄는, 두드러진",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Her bright red coat made her conspicuous in the crowd.",
+        "meaning": "주의를 끌 만큼 분명히 보이는, 눈에 띄게 부족하거나 부재한",
+        "v_level": 9,
+        "example_ko": "밝은 빨간 코트 때문에 그녀는 인파 속에서 눈에 잘 띄었다."
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "C1",
+    "frequency_rank": 5500,
+    "example_en": "Her bright red coat made her conspicuous in the crowd.",
+    "synonyms": [
+      "blatant",
+      "blazing"
+    ],
+    "antonyms": [
+      "inconspicuous",
+      "hidden",
+      "subtle"
+    ],
+    "source": "ai-generated",
+    "verified": false,
+    "created_at": "2026-05-17 15:02:33.436245+00",
+    "updated_at": "2026-09-01 05:07:31.378413+00",
+    "ngsl_sfi": null,
+    "list_tags": [],
+    "ipa": "/kənspˈɪkjuəs/",
+    "collocations": [
+      "conspicuous consumption",
+      "conspicuous by his absence",
+      "highly conspicuous",
+      "a conspicuous position",
+      "feel conspicuous"
+    ],
+    "register": null,
+    "korean_learner_note": "눈에 띈다는 중립적 표현이라기보다 튀어서 곤란하다는 쪽으로 자주 쓴다. 없는 것이 되레 티 날 때 conspicuous by his absence 라 한다.",
+    "frequency_sources": {
+      "p5a_backfill": "2026-06-20T00:00:00Z",
+      "freq_external_a": {
+        "lemma_band": "5k",
+        "total_freq": 1105,
+        "inflection_count": 6
+      }
+    },
+    "frequency_band": "top5k",
+    "lemma_band": "5k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "conspicuous",
+          "freq": 749
+        },
+        {
+          "form": "conspicuously",
+          "freq": 225
+        },
+        {
+          "form": "conspicuousness",
+          "freq": 9
+        },
+        {
+          "form": "inconspicuous",
+          "freq": 101
+        },
+        {
+          "form": "inconspicuously",
+          "freq": 19
+        },
+        {
+          "form": "inconspicuousness",
+          "freq": 2
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "주의를 끌 만큼 분명히 보이는",
+        "sense_idx": 0
+      },
+      {
+        "pos": "adjective",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "눈에 띄게 부족하거나 부재한",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.65",
+    "v_level_rule_v1": 8,
+    "track_levels_rule_v1": {
+      "literary": 6,
+      "csat_korean": 10,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": null,
+      "academic": null,
+      "business": null,
+      "literature": 4,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 4,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 9,
+    "track_levels": {
+      "literary": 7,
+      "csat_korean": 4,
+      "conversational": 3,
+      "academic_english": 7,
+      "business_english": 4,
+      "general_proficiency": 4
+    },
+    "domain_levels": {
+      "general": 3,
+      "academic": 5,
+      "business": 3,
+      "literature": 5,
+      "news_media": 4,
+      "science_tech": 2,
+      "entertainment": 2,
+      "travel_culture": 1
+    },
+    "skill_level": 3,
+    "claude_reasoning": "C1 formal adj",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 10:39:27.940335+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "con(강조)+spec(보다) → 확 눈에 보이는 → 눈에 잘 띄는",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-ɪkjuəs",
+    "derived_forms": [
+      "conspicuously",
+      "conspicuousness",
+      "inconspicuous"
+    ],
+    "related_terms": [
+      "indiscreet"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1"
+    },
+    "example_ko": "새빨간 외투 때문에 그녀는 인파 속에서 눈에 띄었다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

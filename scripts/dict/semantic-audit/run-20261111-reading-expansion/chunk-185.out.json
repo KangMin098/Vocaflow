@@ -1,0 +1,405 @@
+[
+  {
+    "word": "barratry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "febrifuge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "kibe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mansuetude",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spineless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ebullience",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shivery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overconfident",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matriculation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "episcopacy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peeler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbridgeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lama",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corbel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antarctic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proofreader",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hirsute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fratricide",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nocturne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whippoorwill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "truculence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snowbound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filtrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shirty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissidence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-flying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "a-walking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "absorbingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstinent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstractness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accouterment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accusatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anarchical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "and",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apocalyptic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asprawl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auspice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "authorisation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ba",
+    "verdict": "hold",
+    "why": "예문이 학위 약자 ba를 소문자로 표기하여 노트의 BA 안내와 충돌하므로 확인한다."
+  },
+  {
+    "word": "backstory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bannisters",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barometric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belatedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "between",
+    "verdict": "hold",
+    "why": "대표·상세 뜻과 노트가 between을 두 대상에만 한정하여 셋 이상 개별 관계에도 쓰이는 표준 문법과 맞는지 확인한다."
+  },
+  {
+    "word": "biddable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blatantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bloodlust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boney",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boozer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breathy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brushy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bullheaded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cabstand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caloric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carvers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "casemates",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catacombs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chillingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chronologically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chrysolite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "citified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clapt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "climatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coincidentally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commercialization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "companionably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concurrently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conjoint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "continuer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conveyor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "copilot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "copsewood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosmopolitanism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "councilman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cowardliness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "credulously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dalmatic",
+    "verdict": "hold",
+    "why": "대표·상세 뜻이 dalmatic을 장백의로 번역하지만 노트는 부제가 입는 겉옷이라 설명하여 alb와 달마티카의 혼동인지 확인한다."
+  },
+  {
+    "word": "dammar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "definitively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "demonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desperateness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diarrhea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diffuseness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disentanglement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disjointedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissuasion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dolorously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doorframe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "droplet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dulness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effusiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elderliness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endpoint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enrolment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enslavers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entrail",
+    "verdict": "no_obvious_issue"
+  }
+]

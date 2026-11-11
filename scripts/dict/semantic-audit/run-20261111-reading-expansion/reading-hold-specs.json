@@ -1,0 +1,56 @@
+[
+  {
+    "word": "mw",
+    "why": "mega는 10^6, milli는 10^-3이므로 MW와 mW는 10^9배 차이다. 저장 키의 소문자 정규화는 유지하면서 실제 단위를 쓰는 예문과 노트의 계산을 고친다.",
+    "sources": ["https://www.nist.gov/pml/owm/metric-si-prefixes", "https://goldbook.iupac.org/indexes/prefixes"],
+    "targets": [
+      ["example_en", [], "The new wind farm can produce up to fifty MW of power on a windy day."],
+      ["korean_learner_note", [], "메가와트는 대문자 MW(100만 W), 밀리와트는 mW(0.001 W)입니다. 1 MW는 10억 mW이므로 대소문자를 구별해야 합니다."]
+    ]
+  },
+  {
+    "word": "sublieutenant",
+    "why": "부사관이 아닌 장교 계급이다. 국가별 계급 대응을 임의로 고정하지 않고 영국 해군에서 lieutenant 바로 아래인 초급 장교라는 범위를 쓴다.",
+    "sources": ["https://www.collinsdictionary.com/dictionary/english/sublieutenant", "https://www.gov.uk/government/publications/armed-forces-monthly-service-personnel-statistics-supplementary-documents/tri-service-glossary-of-terms-and-abbreviations", "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/royal-navy-commissioned-and-warrant-officers-further-research/"],
+    "targets": [
+      ["meaning_ko", [], "해군 초급 장교 계급 (영국 등에서 lieutenant 바로 아래)"],
+      ["meanings_ko", [0, "meaning"], "해군 초급 장교 계급 (영국 등에서 lieutenant 바로 아래)"],
+      ["meanings_ko", [0, "example_ko"], "그 젊은 해군 초급 장교는 경례를 하고 방을 나갔다."]
+    ]
+  },
+  {
+    "word": "tare",
+    "why": "용기·포장 자체의 무게를 내용물의 순중량과 반대로 설명했다. 풍량이라는 다른 뜻의 낱말도 제거하고 용기·포장 중량으로 명시한다.",
+    "sources": ["https://www.nist.gov/pml/owm/faqs/weighing-and-scales-faqs", "https://www.collinsdictionary.com/dictionary/english/tare"],
+    "targets": [
+      ["meaning_ko", [], "용기·포장의 무게; 잡초, 가라지"],
+      ["meanings_ko", [0, "meaning"], "내용물을 제외한 용기·포장 자체의 무게"],
+      ["senses", [0, "sense_ko"], "내용물을 제외한 용기·포장 자체의 무게"]
+    ]
+  },
+  {
+    "word": "gravelly",
+    "why": "자갈투성이의 땅이나 거친 목소리를 나타내는 형용사이며, 예문에서도 voice를 수식한다. 부사라는 품사 표기를 수정한다.",
+    "sources": ["https://dictionary.cambridge.org/us/dictionary/english/gravelly", "https://www.collinsdictionary.com/us/dictionary/english/gravelly"],
+    "targets": [
+      ["pos", [], "adjective"],
+      ["primary_pos", [], "adjective"],
+      ["meanings_ko", [0, "pos"], "adjective"]
+    ]
+  },
+  {
+    "word": "fireball",
+    "why": "천문학의 fireball은 매우 밝은 유성인 화구이며 지상에 도달한 운석을 뜻하는 meteorite와 구분한다.",
+    "sources": ["https://cneos.jpl.nasa.gov/fireballs/intro.html", "https://science.nasa.gov/solar-system/meteors-meteorites/"],
+    "targets": [
+      ["meaning_ko", [], "불덩이; (천문) 화구, 매우 밝은 유성"],
+      ["meanings_ko", [0, "meaning"], "불덩이; (천문) 화구, 매우 밝은 유성"]
+    ]
+  },
+  {
+    "word": "magma",
+    "why": "지표 아래의 용융 암석인 마그마와 지표로 분출한 용암을 구별한다. 상세 뜻과 예문에 이미 있는 구분을 대표 뜻에도 적용한다.",
+    "sources": ["https://www.usgs.gov/faqs/what-difference-between-magma-and-lava?items_per_page=6&page=1&qt-=", "https://www.nps.gov/subjects/geology/igneous.htm"],
+    "targets": [["meaning_ko", [], "마그마 (지하의 용융 암석)"]]
+  }
+]

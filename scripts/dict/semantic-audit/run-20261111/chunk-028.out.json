@@ -1,0 +1,404 @@
+[
+  {
+    "word": "coalition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mask",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girlfriend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "activist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frustrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "captain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "enthusiasm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cattle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matrix",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annoy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "queue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "treaty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "battery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "editorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vowel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "injection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appreciation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marker",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deputy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rebel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "medieval",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punishment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dump",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acceptance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "celebrity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drift",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toilet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "instant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "destination",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virtue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "decent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hardware",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "occasional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hobby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reinforce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "automatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "actress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "learner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consensus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "physician",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spectrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "withdrawal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "convict",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tense",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electrical",
+    "verdict": "hold",
+    "why": "meanings의 짜릿한·흥분되는 뜻이 electric의 용법을 electrical에 잘못 옮긴 것인지 공식 사전에서 확인할 필요가 있다."
+  },
+  {
+    "word": "bound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anniversary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sandwich",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antibody",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upgrade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "terminal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "investigator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homework",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intelligent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squeeze",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "communist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "politically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "effectiveness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comply",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rape",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsidiary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "molecule",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cotton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "administer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flame",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "receptor",
+    "verdict": "hold",
+    "why": "수용체를 세포 표면 단백질로만 설명해 세포 안의 수용체를 배제할 가능성이 있다. 생물학 일차자료와 사전 정의 확인을 보류한다."
+  },
+  {
+    "word": "valid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "processor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monument",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "policeman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assignment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pin",
+    "verdict": "no_obvious_issue"
+  }
+]

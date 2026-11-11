@@ -1,0 +1,840 @@
+[
+  {
+    "word": "decedent",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "표제어를 포함하는 자연스러운 연어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dramaturgy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "classical dramaturgy",
+        "modern dramaturgy"
+      ]
+    }
+  },
+  {
+    "word": "ephemeris",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "feoff",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "grant a feoff",
+        "a feudal feoff"
+      ]
+    }
+  },
+  {
+    "word": "ferrite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "formic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "frogmarch",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "manhandle",
+        "drag away"
+      ]
+    }
+  },
+  {
+    "word": "fusilier",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "galvanometer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gaskin",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "grana",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gryphon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a golden gryphon",
+        "a winged gryphon"
+      ]
+    }
+  },
+  {
+    "word": "gunnysack",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a burlap gunnysack",
+        "an old gunnysack"
+      ]
+    }
+  },
+  {
+    "word": "gyrfalcon",
+    "verdict": "hold",
+    "why": "Falco rusticolus를 송골매와 같은 종처럼 번역했지만 송골매는 별도 종으로 구별되므로 공식 생물 자료 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "humeri",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ichthyology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "keloid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "keloid scar",
+        "keloid formation"
+      ]
+    }
+  },
+  {
+    "word": "kimchi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lymphedema",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "manometer",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "manque",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "missa",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "muchacho",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hey muchacho",
+        "a young muchacho"
+      ]
+    }
+  },
+  {
+    "word": "multiverse",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ombre",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "orrery",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pimpernel",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "scarlet pimpernel",
+        "blue pimpernel"
+      ]
+    }
+  },
+  {
+    "word": "plumbago",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "blue plumbago",
+        "plumbago flowers"
+      ]
+    }
+  },
+  {
+    "word": "pneumonic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pneumonic plague",
+        "pneumonic infection"
+      ]
+    }
+  },
+  {
+    "word": "polyanthus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "polyanthus primrose",
+        "polyanthus flowers"
+      ]
+    }
+  },
+  {
+    "word": "polychromatic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "polychromatic light",
+        "polychromatic decoration"
+      ]
+    }
+  },
+  {
+    "word": "pompon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a woolen pompon",
+        "a red pompon"
+      ]
+    }
+  },
+  {
+    "word": "popover",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quadrillion",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "radiogram",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "send a radiogram",
+        "receive a radiogram"
+      ]
+    }
+  },
+  {
+    "word": "saddleback",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "saddleback ridge",
+        "saddleback roof"
+      ]
+    }
+  },
+  {
+    "word": "satrapy",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "scallywag",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little scallywag",
+        "a lovable scallywag"
+      ]
+    }
+  },
+  {
+    "word": "selectman",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sexpot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a Hollywood sexpot",
+        "a glamorous sexpot"
+      ]
+    }
+  },
+  {
+    "word": "spareribs",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "barbecued spareribs",
+        "pork spareribs"
+      ]
+    }
+  },
+  {
+    "word": "squirearchy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the local squirearchy",
+        "the English squirearchy"
+      ]
+    }
+  },
+  {
+    "word": "stabile",
+    "verdict": "hold",
+    "why": "stabile의 형용사 뜻을 안정된·고정된으로 싣고 노트는 stable과 어원·뜻이 다르다고 하여 파생 관계 확인이 필요하다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "sweetpea",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sweetpea flowers",
+        "sweetpea seeds"
+      ]
+    }
+  },
+  {
+    "word": "tarsier",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tiddly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "feeling tiddly",
+        "a little tiddly"
+      ]
+    }
+  },
+  {
+    "word": "trew",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "trotline",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "set a trotline",
+        "check the trotline"
+      ]
+    }
+  },
+  {
+    "word": "trug",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tweeze",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "uvula",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "wallah",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "wapiti",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a herd of wapiti",
+        "a bull wapiti"
+      ]
+    }
+  },
+  {
+    "word": "intravenously",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "monoculture",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "enchilada",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "braise",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "entrapment",
+    "verdict": "hold",
+    "why": "덫에 갇힌 상태라는 일반 뜻을 상세뜻에 포함하면서 노트는 그 뜻이 아니라고 단정하여 다의어 설명이 충돌한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "advowson",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "altazimuth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "aphelion",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "arbalest",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a heavy arbalest",
+        "load an arbalest"
+      ]
+    }
+  },
+  {
+    "word": "auric",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "auric chloride",
+        "auric salts"
+      ]
+    }
+  },
+  {
+    "word": "automat",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "backchat",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cheeky backchat",
+        "tolerate no backchat"
+      ]
+    }
+  },
+  {
+    "word": "bakelite",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "barm",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "barm yeast",
+        "barm bread"
+      ]
+    }
+  },
+  {
+    "word": "bewigged",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bibulous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a bibulous uncle",
+        "bibulous habits"
+      ]
+    }
+  },
+  {
+    "word": "biogenetic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "biostatistics",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "applied biostatistics",
+        "a course in biostatistics"
+      ]
+    }
+  },
+  {
+    "word": "bombe",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "bosky",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "bosky glen",
+        "bosky woods"
+      ]
+    }
+  },
+  {
+    "word": "buckaroo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a young buckaroo",
+        "a rodeo buckaroo"
+      ]
+    }
+  },
+  {
+    "word": "caduceus",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cambium",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "casuarina",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chiffchaff",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cinquefoil",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "shrubby cinquefoil",
+        "silver cinquefoil"
+      ]
+    }
+  },
+  {
+    "word": "confect",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "confect a story",
+        "confect an excuse"
+      ]
+    }
+  },
+  {
+    "word": "demijohn",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "dismast",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "extremum",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "local extremum",
+        "global extremum"
+      ]
+    }
+  },
+  {
+    "word": "faille",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "femoris",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "biceps femoris",
+        "rectus femoris"
+      ]
+    }
+  },
+  {
+    "word": "ferricyanide",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fice",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a little fice",
+        "a barking fice"
+      ]
+    }
+  },
+  {
+    "word": "fieldfare",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a flock of fieldfare",
+        "a wintering fieldfare"
+      ]
+    }
+  },
+  {
+    "word": "frit",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fusspot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a real fusspot",
+        "a fussy fusspot"
+      ]
+    }
+  },
+  {
+    "word": "gallimaufry",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a literary gallimaufry",
+        "a curious gallimaufry"
+      ]
+    }
+  },
+  {
+    "word": "gamba",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "viola da gamba",
+        "gamba player"
+      ]
+    }
+  },
+  {
+    "word": "gelt",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Hanukkah gelt",
+        "chocolate gelt"
+      ]
+    }
+  },
+  {
+    "word": "gloxinia",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hacendado",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hocus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hocus the drink",
+        "hocus the wine"
+      ]
+    }
+  },
+  {
+    "word": "homoeopath",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a qualified homoeopath",
+        "consult a homoeopath"
+      ]
+    }
+  },
+  {
+    "word": "hydrometer",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hydrometer reading",
+        "use a hydrometer"
+      ]
+    }
+  },
+  {
+    "word": "initio",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lucerne",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lucerne hay",
+        "lucerne seed"
+      ]
+    }
+  }
+]

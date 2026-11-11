@@ -1,0 +1,405 @@
+[
+  {
+    "word": "rope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "killer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "photographer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "syllable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "insect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trainer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subtle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recipe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "electron",
+    "verdict": "hold",
+    "why": "대표 예문은 각 전자가 원자핵을 고속으로 공전한다고 단정하여 고전적 행성 모형을 사실처럼 제시한다. 전자 뜻은 정상이며 양자적 설명에 어긋나지 않는 예문으로 바꿀지 과학 1차 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "salad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "documentary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fraud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midnight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adoption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vertical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "default",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bean",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "progressive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "painter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drawer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revolutionary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pulse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triumph",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formerly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cruise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disco",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "myth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bang",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "allowance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profitable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "entrepreneur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "innovative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thrust",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prevention",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "horizon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pursuit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "array",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acute",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harsh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transmit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "machinery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furnish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grandparent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conservation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "confess",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rubbish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inventory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plaintiff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mainstream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "projection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consciousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nasty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "embed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "isolation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "junction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "remedy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tomato",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helicopter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obstacle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boast",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humanity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "businessman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basket",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devastate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "casual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "palm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inherit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downstairs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intrigue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "silk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "colonial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accelerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spray",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trader",
+    "verdict": "no_obvious_issue"
+  }
+]

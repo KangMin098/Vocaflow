@@ -1,0 +1,406 @@
+[
+  {
+    "word": "readout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rebuttal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rechristened",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redirected",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rehabilitative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reivers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reorder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repairman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repeopled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "replaceable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repurposing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resettlement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resoundingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ritually",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "roomer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ructions",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rumbly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ruminatively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saddlecloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sandfly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sculptress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sedation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "semiprofessional",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 반전문가의로 제시되지만 노트는 생업과 병행하는 반프로 활동을 뜻하므로 전문 지식의 부족과 혼동할 번역인지 확인한다. 대표 예문도 null이다."
+  },
+  {
+    "word": "separator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sequential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shufflings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "signers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sinnest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sniffily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "someplace",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spanish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speckly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speedwell",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "squalour",
+    "verdict": "hold",
+    "why": "대표·상세 뜻은 영국·캐나다식 철자로 제시되지만 노트는 영국에서도 쓰지 않는 철자로 단정하여 상충하는 철자 정보를 확인한다."
+  },
+  {
+    "word": "stereoscopic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stiffnecked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stylishness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subjectivism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsidise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "succedaneum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppuration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tactically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "taillight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tangly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tautly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tautological",
+    "verdict": "hold",
+    "why": "노트는 비판적인 군더더기 표현만으로 한정하므로 논리학의 중립적 항진 용법을 배제하는지 확인한다."
+  },
+  {
+    "word": "telephonist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theatregoer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thistly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thumpingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toroidal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "traditionalist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transmigrate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transplantation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trickiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turbidity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twelve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ulsters",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unalarmed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unavailability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncaught",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncorded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncropped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undefeated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undersold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undiagnosed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undisclosed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undocumented",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexcelled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexecuted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unforeseeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unharassed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unhomelike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlikeliness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmanliness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmatchable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmethodical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unmown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unpredictability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrivaled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrobed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unroofed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unslaked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untrimmed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untrustworthiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unusable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "updraft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "upwardly",
+    "verdict": "hold",
+    "why": "예문 upwardly mobile은 사회적 상승을 나타내는데 대표·상세 뜻은 물리적 위쪽으로만 있어 해당 뜻 범위를 확인한다."
+  },
+  {
+    "word": "urbanization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verminous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vibrantly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waverer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "willies",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wingspan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "workhorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "esports",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sepsis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hipster",
+    "verdict": "no_obvious_issue"
+  }
+]

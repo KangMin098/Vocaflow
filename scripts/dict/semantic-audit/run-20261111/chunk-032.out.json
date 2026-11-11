@@ -1,0 +1,403 @@
+[
+  {
+    "word": "liberty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "literal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manipulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "meanwhile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mere",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "missile",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moreover",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "motive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naked",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nevertheless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "numerous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oblige",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obtain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oriented",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overwhelm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perceive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "persist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "phase",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "precise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prior",
+    "verdict": "hold",
+    "why": "우선하는이라는 형용사 뜻은 성립하지만 그 옆 prior to는 보통 ~이전에를 뜻한다. 괄호 표현이 우선순위 용법을 뜻하는지 시간 전치를 뜻하는지 일차사전 대조가 필요하다. top·예문은 정상이다."
+  },
+  {
+    "word": "privilege",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proceed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profound",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prominent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proportion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "province",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relieve",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reluctant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resemble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reside",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "respective",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "restrain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "resume",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rival",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rumour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scandal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scatter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scope",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shrug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "significance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sophisticated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "specify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subsequent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "substantial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sufficient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supreme",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tactic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "territory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thorough",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tremendous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "troop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ultimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undergo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vague",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "veteran",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vulnerable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "weave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whisper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "temple",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whale",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "darling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maturity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invention",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "psychology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chronic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "donor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legitimate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compliance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lonely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discharge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strand",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unemployed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "knit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "transmission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bundle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "correlate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diameter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suspicion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "harvest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legend",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sculpture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "medication",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vendor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "screw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thread",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warrant",
+    "verdict": "no_obvious_issue"
+  }
+]

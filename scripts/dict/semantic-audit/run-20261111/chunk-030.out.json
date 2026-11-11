@@ -1,0 +1,405 @@
+[
+  {
+    "word": "rhythm",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crush",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fighter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "steep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "span",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "constitution",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "infect",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "surge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "robot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nail",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lively",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "empirical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingredient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "molecular",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tribe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "halt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eager",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notebook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mineral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "practitioner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "civilization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redeem",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "violation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "verbal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engagement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "butter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "violate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dawn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spoil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thrill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scratch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "charter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sensible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "condemn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "translator",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lung",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "calcium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rational",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wisdom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "medal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retreat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assemble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consistently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "endorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prosecutor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fantasy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bench",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tunnel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diplomatic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vaccine",
+    "verdict": "hold",
+    "why": "컴퓨터 안티바이러스를 백신이라 부르는 한국어 용법을 영어 vaccine의 일반 뜻으로 옮긴 것일 수 있다. 전문에서 해당 sense와 영어 1차 사전 근거를 확인해야 한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "testify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "performer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "airplane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "strictly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petrol",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cathedral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "corruption",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "radiation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mild",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rubber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "crown",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tempt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "receipt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "elegant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "handsome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sympathy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plug",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oxygen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bacteria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "toss",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consultation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prospectus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scholarship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "realistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "offensive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "configuration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "punch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swell",
+    "verdict": "no_obvious_issue"
+  }
+]

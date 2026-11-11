@@ -1,0 +1,404 @@
+[
+  {
+    "word": "epicureanism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epidemiological",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "epilog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "escapist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "esophagus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eternalize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "euphonium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "evangelic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exculpatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "excursionist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "explainability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "facilitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fanlike",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "faultiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firedamp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foppishness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foragers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fragmentarily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fraternization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freakishly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "galoot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garroter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "girlies",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gnawings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gooey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gran",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gripsack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grumpiness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gulfweed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gushings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headmost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heartwarming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "holloaed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "houseleek",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hummocky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humpy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "identifiers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impulsivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inalterable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incentivize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incentivized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ineradicably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inexorability",
+    "verdict": "hold",
+    "why": "시간을 거스를 수 없다는 예문에 대응하는 불가항력·불변성의 뜻이 표제 뜻에 충분히 나타나는지 확인이 필요하다."
+  },
+  {
+    "word": "inflowing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interpersonal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interpretability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invariant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inwrought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "irresolvable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "itchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joylessness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legibility",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "localization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lodgement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malformations",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "manpower",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marginalized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "megalomaniac",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "midweek",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misaligned",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misalignment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misquote",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "misspelling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mobilisation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nightlife",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nighty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nippy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nodal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-communicable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-conventional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-governmental",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "non-profit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nonproductive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nosebag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "notepad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obligated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "onlooking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "otherworldliness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "outflow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "over-educated",
+    "verdict": "hold",
+    "why": "뜻에 포함된 '박식한 척하는'은 과도하게 교육받았다는 의미와 달라 사전 확인이 필요하다."
+  },
+  {
+    "word": "overemphasized",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overloud",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overseen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overtrained",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "payoff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perplexingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pockmarks",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polysyllable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pornographic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prattlings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pre-eminent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predictability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preferentially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prestigious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "propulsive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rapaciousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "re-entrance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "re-established",
+    "verdict": "no_obvious_issue"
+  }
+]

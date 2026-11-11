@@ -1,0 +1,409 @@
+[
+  {
+    "word": "disgusting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freshly",
+    "verdict": "hold",
+    "why": "예문의 freshly baked는 갓 구운·최근 구운이라는 시간 뜻인데 대표 뜻과 상세 뜻은 신선하게만 제시하여 실제 예문 의미 전달을 확인해야 한다."
+  },
+  {
+    "word": "regularity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inspiring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "relapse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "counterfeit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "billow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flannel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hey",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disfigure",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pathway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tatter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thereof",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "observance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morbid",
+    "verdict": "hold",
+    "why": "노트가 몸의 질병을 뜻하지 않는 심리 묘사로만 설명하지만 상세 뜻에는 의학적 질병의 뜻도 있어 제한을 확인해야 한다."
+  },
+  {
+    "word": "slit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astray",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "prodigious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foresight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seriousness",
+    "verdict": "hold",
+    "why": "예문과 노트는 상황의 심각성인데 대표 뜻과 상세 뜻은 진지함만 제시하여 해당 예문 뜻 누락을 확인해야 한다."
+  },
+  {
+    "word": "tolerable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ceaseless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conveniently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reproachfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hotly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lovingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ape",
+    "verdict": "hold",
+    "why": "대표 뜻과 상세 뜻이 유인원을 대형 영장류로만 정의하지만 긴팔원숭이 등 소형 유인원도 ape에 포함되므로 대형이라는 범위를 확인해야 한다."
+  },
+  {
+    "word": "plunder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sheath",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "splendor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disquiet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rustic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bondage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "marvelous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "survivor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "naught",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "removal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "oppression",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speedy",
+    "verdict": "hold",
+    "why": "노트가 차나 사람의 빠름에는 speedy를 쓰지 않는다고 구분하지만 a speedy car·a speedy runner도 가능한 용례여서 의미 제한을 확인해야 한다."
+  },
+  {
+    "word": "to",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annoying",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frankness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "respite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "industrious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exasperated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "indistinct",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reproof",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "morally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unimportant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uplifted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puzzling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inaccessible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shocking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "grasping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ram",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "annihilate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disengage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lumber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "omen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "drunkard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "falsely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "visage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deceit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wrought",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fruitful",
+    "verdict": "hold",
+    "why": "노트가 사람이나 물건 자체를 fruitful이라 하지 않는다고 하나 상세 뜻에는 열매를 맺는 식물·땅이 포함되어 배제 설명과 충돌한다."
+  },
+  {
+    "word": "monotony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ember",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "devout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frightfully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "possessor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "discord",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wondrous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "invincible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alternately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "favorable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "engrossed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admirably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fullness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "recognise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revolver",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aristocratic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "petticoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rumor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swoop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scourge",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tingle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "malady",
+    "verdict": "hold",
+    "why": "노트가 실제 병에는 malady를 쓰지 않는 것으로 구분하지만 대표 뜻과 상세 뜻은 실제 질환을 포함하므로 비유 전용이라는 설명을 확인해야 한다."
+  },
+  {
+    "word": "mitigate",
+    "verdict": "no_obvious_issue"
+  }
+]

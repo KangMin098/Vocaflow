@@ -1,0 +1,420 @@
+[
+  {
+    "word": "anteroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anti-racism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "anti-racist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antics",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antipathetic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antipode",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aparthotel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "appeasement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aramaic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ardently",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "army",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "arrive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "art history",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "as likely as not",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ascendancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ascot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asd",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ask",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "asleep",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assistance dog",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assistant referee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astonished",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astrobiology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "at risk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "at times",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "at-risk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auction house",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "audio",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "auspiciously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "australasia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "awake",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baby tooth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "back up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backcourt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backcrawl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "backward",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bakeshop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ballroom dancing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bangla",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bank holiday",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barbed wire",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barbie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bare",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bargaining power",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barracouta",
+    "verdict": "hold",
+    "why": "barracouta와 barracuda는 다른 물고기인데 top과 뜻을 모두 꼬치고기로 기록했다. 남반구 barracouta의 종·한국명과 바라쿠다 구별을 1차 어류 기관으로 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "barramundi",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basketwork",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bathing suit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "battlements",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bauhaus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "be dressed up",
+    "verdict": "hold",
+    "why": "대표 예문은 동물 의상을 입힌다는 뜻인데 뜻 요약은 차려입기·정장에 한정되어 있다. costume sense가 실제 full original에도 없는지 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "be sold out",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "be spoilt for choice",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "become",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "behave",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "behavioral",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "behind the times",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "belabor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benevolence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bengali",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "berliner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "best-before date",
+    "verdict": "hold",
+    "why": "품질 유지 기한과 유통기한을 같은 말로 적었다. best-before의 품질 기준과 판매·안전 날짜의 구분을 공식 식품기관·원본에서 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "between jobs",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bhadralok",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bhagwan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "biennially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "big bang",
+    "verdict": "hold",
+    "why": "대표 예문이 다세계 해석 때문에 현재 수많은 빅뱅이 일어난다는 주장으로 양자 다세계 해석과 우주론적 다중우주를 혼동했을 수 있다. 뜻 자체는 정상이며 물리 1차 자료 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "big toe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bikeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "billion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "birdwatching",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "black hole",
+    "verdict": "hold",
+    "why": "대표 예문은 네트워크 blackhole list의 차단 용법인데 의미 요약에는 천문 블랙홀만 있다. 단어 뜻을 바꾸기 전 네트워크 sense의 실제 원본 누락 확인 필요.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "black tea",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blank",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleeper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blog post",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blogroll",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blood group",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blood test",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blood type",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blow up",
+    "verdict": "hold",
+    "why": "대표 예문의 blow the bubbles up the staircase는 거품을 계단 위로 불어 보내는 자유 결합으로 보이며 폭발·팽창 구동사 예시와 맞지 않는다. 다른 sense 예문이 원본에 있는지 확인 후 대표 예문 최소 보정 후보.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "blueliner",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boarding school",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boardsailing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bodyboard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boil up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "boiling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bookmaking",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bookstall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "botnet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bouncing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bow to",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bowling ball",
+    "verdict": "no_obvious_issue"
+  }
+]

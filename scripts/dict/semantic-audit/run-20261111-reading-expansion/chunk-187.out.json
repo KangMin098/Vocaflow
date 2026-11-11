@@ -1,0 +1,405 @@
+[
+  {
+    "word": "takeaway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theatrically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theorizing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timescales",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tonality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tramlines",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trippingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unassuageable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unbruised",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uncomforted",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unconventionally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undecorated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "underprop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "understandably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uneatable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexploded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unexpurgated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unformulated",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ungenerously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unillumined",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unimaginably",
+    "verdict": "hold",
+    "why": "학습 노트가 동사 수식을 전면 금지하므로 정도 외 방식 부사 용법의 존재를 사전 원전으로 확인해야 한다."
+  },
+  {
+    "word": "unionism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unnailed",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrelentingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unrobe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsaved",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unshielded",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untapped",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "untorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uprear",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "versification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "waistcloth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wispy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "caribou",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fructose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chlorophyll",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cyanobacteria",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "interpretive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ageism",
+    "verdict": "hold",
+    "why": "직장 연령차별이 현재 불법이라는 예문은 관할·적용 범위 없는 법적 단정이므로 학습 예문에 적절한지 확인이 필요하다."
+  },
+  {
+    "word": "softball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sunspot",
+    "verdict": "hold",
+    "why": "학습 노트가 피부 반점 뜻을 전면 부정하므로 sunspot의 피부 관련 용례 존재를 원전 확인해야 한다."
+  },
+  {
+    "word": "avocado",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "modernization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accrete",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cross-sectional",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quasar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "capitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cayman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "subspecies",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "english",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melanoma",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headmistress",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rhodopsin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gerontology",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matador",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rickshaw",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dinar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imperialist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gringo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peacoat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glacis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acceptability",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pragmatism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narcissistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gestalt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bonanza",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "narcissism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "loggia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "debutant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swede",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quirt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fiacre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disenfranchisement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "legitimation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "normalization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ringmaster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contaminant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "plainsong",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "headlamp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "federative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fantasia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catbird",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cerium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emu",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forewoman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "campground",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cosmogenic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fertilisation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "laborsaving",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monarchist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stereotypical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "emir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "barman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "supersonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ultrasonic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pothole",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rancho",
+    "verdict": "no_obvious_issue"
+  }
+]

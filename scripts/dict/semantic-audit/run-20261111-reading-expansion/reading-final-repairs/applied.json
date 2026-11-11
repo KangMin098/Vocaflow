@@ -1,0 +1,102 @@
+{
+  "project_ref": "jajenrevcbmrpaliomxv",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
+  "approved_sha256": "3a2f2ac955e8fed07420b09b5ec2be2b4589e2e98bc22ad5f69379843f6e9b42",
+  "approval_reference": "2026-11-11 current conversation user explicitly approved exact SQL SHA 3a2f2ac955e8fed07420b09b5ec2be2b4589e2e98bc22ad5f69379843f6e9b42",
+  "rollback_sha256": "fbb113a1573cdf4f58274aa28e3e168c5aa456b2cffd46fb28ffb19d3f649154",
+  "dictionary_words": 48,
+  "dictionary_paths": 105,
+  "public_copy_rows": 181,
+  "public_copy_fields": 184,
+  "excluded_copy_rows": 194,
+  "verification_method": "Exact per-field JSONB equality via jsonb_each and IS DISTINCT FROM for every context and new target field, plus every selected original field in excluded copies",
+  "dictionary_verification": [
+    {
+      "expected_rows": 48,
+      "exact_verified": 48
+    }
+  ],
+  "public_copy_verification": [
+    {
+      "expected_rows": 181,
+      "exact_verified": 181
+    }
+  ],
+  "excluded_verification": [
+    {
+      "expected_excluded": 194,
+      "exact_unchanged": 194
+    }
+  ],
+  "checkpoints": [
+    {
+      "phase": "after",
+      "measured_at": "2026-11-11 07:21:14.725226+00",
+      "note": "48 dictionary rows and 181 public copies updated; verify expected values"
+    },
+    {
+      "phase": "before",
+      "measured_at": "2026-11-11 07:20:58.308258+00",
+      "note": "48 dictionary semantic repairs and 181 reviewed public copies"
+    }
+  ],
+  "health_diff": [
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "lexicon_source_tags",
+      "before_value": "0.00",
+      "after_value": null,
+      "delta": null,
+      "pct": null,
+      "status": "disappeared"
+    },
+    {
+      "axis": "capacity",
+      "metric": "bloat_sampled_pct",
+      "subject": "funnel_events",
+      "before_value": null,
+      "after_value": "0.01",
+      "delta": null,
+      "pct": null,
+      "status": "appeared"
+    },
+    {
+      "axis": "capacity",
+      "metric": "stats_counter_age_min",
+      "subject": null,
+      "before_value": "39807",
+      "after_value": "39808",
+      "delta": "1",
+      "pct": "0.00",
+      "status": "changed"
+    },
+    {
+      "axis": "capacity",
+      "metric": "db_size_mb",
+      "subject": null,
+      "before_value": "6368.4",
+      "after_value": "6368.5",
+      "delta": "0.1",
+      "pct": "0.00",
+      "status": "changed"
+    }
+  ],
+  "health_diff_note": "36 metrics unchanged. Sampled bloat subject rotated from lexicon_source_tags to funnel_events; stats counter age advanced one minute and total DB size increased 0.1MB. No claim that preexisting DB health issues are resolved.",
+  "isolated_tests": {
+    "passed": 9,
+    "failed": 0,
+    "note": "Reused exact approved SQL verification completed before application; live RLS/Auth not simulated."
+  },
+  "independent_content_review": "All 48 semantic words reviewed; library copies independently reviewed by learning agent; vocab/learning/root copies independently reviewed by root or vocab.",
+  "independent_sql_review": "vocab_batches accepted source/target CAS, ordered set/dictionary/copy locks, publication guard, exact row counts, atomic two-table updates and guarded rollback.",
+  "preserved": [
+    "194 excluded public copies",
+    "personal vocabulary",
+    "source originals",
+    "publication state",
+    "schema",
+    "dictionary row membership",
+    "unrelated copy metadata"
+  ]
+}

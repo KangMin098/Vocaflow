@@ -1,0 +1,406 @@
+[
+  {
+    "word": "reminder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "risky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thirdly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sympathetically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hysterical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mahogany",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "smartly",
+    "verdict": "hold",
+    "why": "상세뜻에 영리하게·똑똑하게를 포함하면서 노트는 그 의미로 쓰면 어색하다고 배제하여 설명이 충돌한다."
+  },
+  {
+    "word": "ironical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turmoil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dejection",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "comical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "magical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preparatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slyly",
+    "verdict": "hold",
+    "why": "slily를 틀린 철자처럼 배제한 노트는 인정되는 철자 변이인지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "thereabouts",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sharpness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uttermost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whimsical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vagabond",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "watchman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "formulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "runaway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assailant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "isle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slew",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clink",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "circus",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yelp",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "savour",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "masquerade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parapet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "overture",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gesticulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sovereignty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mischance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "exhortation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "assuage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mesh",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "betwixt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "realization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "southwest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cinder",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lusty",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "callous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affirmative",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unspoken",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "imaginable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pitiable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humane",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dint",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "variance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "withheld",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "immemorial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tremendously",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "opaque",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deepening",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impracticable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zest",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "downfall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ensuing",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lawless",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stealthy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rigidly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unoccupied",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwise",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whitewash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turret",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "snub",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bawl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whoop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bleat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swirl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hello",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mislead",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "intensify",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hillock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "commune",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inventor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jumble",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flick",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pestilence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "preoccupation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "thereto",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sweeten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inexperienced",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heaviness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ironically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eminently",
+    "verdict": "hold",
+    "why": "대표뜻과 상세뜻을 저명하게로만 제시했지만 예문의 eminently qualified는 매우·더할 나위 없이를 뜻하므로 학습자가 문장을 잘못 해석할 수 있다."
+  },
+  {
+    "word": "halting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "timely",
+    "verdict": "hold",
+    "why": "timely가 부사가 아니라고 단정한 노트는 제때라는 부사 용법이 인정되는지 공식 사전 확인이 필요하다."
+  },
+  {
+    "word": "stolid",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bluish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "urgency",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "rickety",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distinctness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unwittingly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sire",
+    "verdict": "no_obvious_issue"
+  }
+]

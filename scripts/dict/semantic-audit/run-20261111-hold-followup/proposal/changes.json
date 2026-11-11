@@ -1,0 +1,5077 @@
+[
+  {
+    "word": "abiding",
+    "revision": "2026-09-01 05:06:19.247443+00",
+    "context": {
+      "meaning_ko": "지속되는, 변함없는",
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "She has an abiding love for classical music.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "She has an abiding love for classical music.",
+          "meaning": "지속되는, 변함없는 (law-abiding 등)",
+          "example_ko": "그녀는 클래식 음악에 대한 변함없는 애정을 지니고 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "지속되는, 변함없는 (law-abiding 등)",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "She has an abiding love for classical music.",
+          "meaning": "지속되는, 변함없는",
+          "example_ko": "그녀는 클래식 음악에 대한 변함없는 애정을 지니고 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "지속되는, 변함없는",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "acceptation",
+    "revision": "2026-09-06 07:27:54.325418+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "In its older acceptation the word meant simply \"lucky\".",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "받아들임, 통념",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "In its older acceptation the word meant simply \"lucky\".",
+          "meaning": "받아들임, 통념",
+          "v_level": 10,
+          "example_ko": "그 단어는 예전의 뜻으로는 그저 \"운이 좋은\"이라는 의미였다."
+        }
+      ],
+      "korean_learner_note": "acceptance(받아들임)와 헷갈리기 쉬운데, 이쪽은 낱말이 통용되는 뜻·용법을 가리키는 옛 어휘론 용어다."
+    },
+    "new_values": {
+      "meaning_ko": "(낱말·개념의) 통용되는 의미; 받아들임, 통념",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "In its older acceptation the word meant simply \"lucky\".",
+          "meaning": "(낱말·개념의) 통용되는 의미; 받아들임, 통념",
+          "v_level": 10,
+          "example_ko": "그 단어는 예전의 뜻으로는 그저 \"운이 좋은\"이라는 의미였다."
+        }
+      ],
+      "korean_learner_note": "이 예문에서는 낱말의 통용되는 뜻을 가리킨다. 격식·옛 용법으로 acceptance처럼 받아들임을 뜻하기도 한다."
+    }
+  },
+  {
+    "word": "alimony",
+    "revision": "2026-08-29 16:46:26.22457+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The court ordered him to pay monthly alimony to his ex-wife.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "위자료",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The court ordered him to pay monthly alimony to his ex-wife.",
+          "meaning": "위자료, 이혼 부양 수당",
+          "example_ko": "법원은 그에게 전처에게 매달 위자료를 지급하라고 명령했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "위자료, 이혼 부양 수당",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "이혼 후 배우자 부양비",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The court ordered him to pay monthly alimony to his ex-wife.",
+          "meaning": "이혼 후 배우자 부양비",
+          "example_ko": "법원은 그에게 전처에게 매달 배우자 부양비를 지급하라고 명령했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "이혼 후 배우자 부양비",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "amazing",
+    "revision": "2026-09-01 05:06:33.510316+00",
+    "context": {
+      "meaning_ko": "놀라운",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The view from the mountain was amazing.",
+          "meaning": "놀라운, 굉장한",
+          "example_ko": "산에서 내려다본 경치는 놀라웠다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "놀라운, 굉장한",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The view from the mountain was amazing.",
+      "example_ko": "그 산에서 내려다본 경치는 놀라웠다."
+    },
+    "old_values": {
+      "korean_learner_note": "'-ing 형용사'는 사물·상황을 묘사한다. 사람이 느낀 감정은 'amazed(놀란)'이다."
+    },
+    "new_values": {
+      "korean_learner_note": "amazing은 놀라움을 일으키는 사람·사물·상황을 묘사한다. amazed는 놀라움을 느낀 쪽을 나타낸다. 따라서 an amazing person도 가능하다."
+    }
+  },
+  {
+    "word": "arraign",
+    "revision": "2026-08-29 17:30:16.871044+00",
+    "context": {
+      "meaning_ko": "(피고인을) 법정에 세워 기소 사실을 밝히고 답변을 요구하다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The man was arraigned in court and entered a not guilty plea.",
+          "meaning": "(피고인을) 법정에 세워 기소 사실을 밝히고 답변을 요구하다",
+          "v_level": 9,
+          "example_ko": "그 남자는 법정에 서서 기소 사실을 듣고 무죄를 주장했다."
+        },
+        {
+          "pos": "verb",
+          "example": "Critics arraigned the government for ignoring the warning signs.",
+          "meaning": "(비유) 비난하다, 문책하다, 따지다",
+          "v_level": 9,
+          "example_ko": "비평가들은 경고 신호를 무시했다며 정부를 문책했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(피고인을) 법정에 세워 기소 사실을 밝히고 답변을 요구하다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(비유) 비난하다, 문책하다, 따지다",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "The suspect was arraigned on charges of fraud.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "법률 전문 용어로, 'indict'보다 더 초기 단계(법정 출두·답변)에 초점."
+    },
+    "new_values": {
+      "korean_learner_note": "미국 연방 형사 절차에서는 기소장(indictment·information)이 제출된 뒤 피고인이 법정에서 혐의를 듣고 유죄·무죄 답변을 하는 절차를 가리킨다."
+    }
+  },
+  {
+    "word": "asphodel",
+    "revision": "2026-09-06 07:17:49.646393+00",
+    "context": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Tall asphodel grew all over the dry hillside in early summer.",
+          "meaning": "백합과의 다년생 식물로 흰 꽃이 핌",
+          "v_level": 11,
+          "example_ko": "초여름이면 키 큰 아스포델이 메마른 산비탈을 온통 뒤덮으며 자랐다."
+        },
+        {
+          "pos": "noun",
+          "example": "In the old poem the dead wander for ever through meadows of asphodel.",
+          "meaning": "문학에서 죽음·내세를 상징하는 꽃",
+          "v_level": 11,
+          "example_ko": "그 옛 시에서 죽은 이들은 아스포델 꽃이 핀 초원을 영원히 헤맨다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "백합과의 다년생 식물로 흰 꽃이 핌",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "문학에서 죽음·내세를 상징하는 꽃",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Fields of asphodel were said to grow in the underworld.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "수선화과의 식물; (그리스 신화) 황천의 꽃"
+    },
+    "new_values": {
+      "meaning_ko": "아스포델속(Asphodelus)의 식물 (아스포델과); (그리스 신화) 황천의 꽃"
+    }
+  },
+  {
+    "word": "austerity",
+    "revision": "2026-08-30 05:03:54.201717+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The country adopted strict austerity measures.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "엄격함",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The country adopted strict austerity measures.",
+          "meaning": "엄격함",
+          "v_level": 10,
+          "example_ko": "그 나라는 강도 높은 긴축 정책을 채택했다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "엄격함, 검소함; (경제) 긴축, 긴축 정책",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The country adopted strict austerity measures.",
+          "meaning": "엄격함, 검소함; (경제) 긴축, 긴축 정책",
+          "v_level": 10,
+          "example_ko": "그 나라는 강도 높은 긴축 정책을 채택했다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "beetroot",
+    "revision": "2026-09-01 05:06:52.343273+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "She added roasted beetroot to the salad for a splash of color.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "비트, 사탕무 뿌리",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "She added roasted beetroot to the salad for a splash of color.",
+          "meaning": "비트의 식용 뿌리, 붉은 사탕무",
+          "example_ko": "그녀는 색을 살리려고 구운 비트를 샐러드에 넣었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "비트의 식용 뿌리, 붉은 사탕무",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "비트, 붉은 비트의 식용 뿌리",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "She added roasted beetroot to the salad for a splash of color.",
+          "meaning": "비트의 식용 뿌리, 붉은 비트",
+          "example_ko": "그녀는 색을 살리려고 구운 비트를 샐러드에 넣었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "비트의 식용 뿌리, 붉은 비트",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "between",
+    "revision": "2026-08-30 10:26:19.76341+00",
+    "context": {
+      "meaning_ko": "~사이에",
+      "pos": "preposition",
+      "primary_pos": "preposition",
+      "example_en": "There is a small garden between the two houses.",
+      "example_ko": "두 집 사이에 작은 정원이 있다."
+    },
+    "old_values": {
+      "korean_learner_note": "'between'은 둘 사이, 'among'은 셋 이상.",
+      "meanings_ko": [
+        {
+          "pos": "preposition",
+          "example": "There is a small garden between the two houses.",
+          "meaning": "(둘) 사이에",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "at, into, or across the space separating two things",
+          "sense_ko": "(둘) 사이에",
+          "example_ko": "두 집 사이에 작은 정원이 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "preposition",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "at, into, or across the space separating two things",
+          "sense_ko": "(둘) 사이에",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "korean_learner_note": "between은 개별 대상 사이의 관계를 나타내어 셋 이상에도 쓸 수 있다. among은 집단 속에 있거나 포함된 관계에 흔히 쓴다.",
+      "meanings_ko": [
+        {
+          "pos": "preposition",
+          "example": "There is a small garden between the two houses.",
+          "meaning": "사이에",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "at, into, or across the space separating two things",
+          "sense_ko": "사이에",
+          "example_ko": "두 집 사이에 작은 정원이 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "preposition",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "at, into, or across the space separating two things",
+          "sense_ko": "사이에",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "bloodthirsty",
+    "revision": "2026-09-01 05:06:57.860104+00",
+    "context": {
+      "meaning_ko": "피에 굶주린, 잔혹한",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The bloodthirsty crowd cheered for the gladiators.",
+          "meaning": "피에 굶주린, 잔혹한",
+          "v_level": 8,
+          "example_ko": "피에 굶주린 군중이 검투사들에게 환호했다."
+        }
+      ],
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": null,
+      "example_en": "The bloodthirsty crowd cheered for the gladiators.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "한 단어로 붙여 쓴다 — blood thirsty(x). 배가 고프다는 뜻의 thirsty 와는 무관하고 사람·군중에 쓴다."
+    },
+    "new_values": {
+      "korean_learner_note": "한 단어로 붙여 쓴다. thirsty는 ‘목마른’이며 bloodthirsty는 피를 갈망하듯 폭력·살육을 좋아한다는 뜻이다. 배고픈 것은 hungry다."
+    }
+  },
+  {
+    "word": "bookkeeping",
+    "revision": "2026-09-01 05:06:59.630632+00",
+    "context": {
+      "meaning_ko": "부기, 회계 장부 정리",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "She does the bookkeeping for her father's bakery every Sunday.",
+          "meaning": "부기, 회계 장부 정리",
+          "v_level": 5,
+          "example_ko": "그녀는 일요일마다 아버지 빵집의 회계 장부를 정리한다."
+        },
+        {
+          "pos": "noun",
+          "example": "Most of the code is bookkeeping that tracks which files are open.",
+          "meaning": "(시스템·업무의) 관리 작업, 뒤처리·정리 작업",
+          "v_level": 6,
+          "example_ko": "그 코드의 대부분은 어떤 파일이 열려 있는지 추적하는 관리용 처리다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 5,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "부기, 회계 장부 정리",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(시스템·업무의) 관리 작업, 뒤처리·정리 작업",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Accurate bookkeeping is essential for any small business to track its finances.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "book 과 keeping 이 붙어 k 가 세 개 연달아 온다. 영어에서 보기 드문 철자다."
+    },
+    "new_values": {
+      "korean_learner_note": "book과 keeping이 이어지며 k가 두 개 연속으로 온다. bookkeeping에는 oo, kk, ee가 차례로 이어지므로 철자를 확인한다."
+    }
+  },
+  {
+    "word": "brougham",
+    "revision": "2026-09-06 07:17:44.009987+00",
+    "context": {
+      "meaning_ko": "브로엄(4륜 마차 또는 같은 이름의 자동차)",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "A black brougham waited at the curb to take her to the opera.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A hired brougham carried them through the foggy streets to the theatre.",
+          "meaning": "마부석이 노출된 1인용 폐쇄형 4륜 마차",
+          "example_ko": "세를 낸 사륜마차가 안개 낀 거리를 지나 그들을 극장으로 데려갔다."
+        },
+        {
+          "pos": "noun",
+          "example": "Early luxury cars came in a brougham body, leaving the chauffeur exposed.",
+          "meaning": "운전석이 개방된 초기 자동차 차체 형식",
+          "example_ko": "초기 고급 자동차에는 운전기사 자리가 밖으로 드러난 브로엄형 차체가 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "마부석이 노출된 1인용 폐쇄형 4륜 마차",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "운전석이 개방된 초기 자동차 차체 형식",
+          "sense_idx": 1
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A hired brougham carried them through the foggy streets to the theatre.",
+          "meaning": "마부석이 앞쪽 외부에 있는 폐쇄형 4륜 마차",
+          "example_ko": "세를 낸 사륜마차가 안개 낀 거리를 지나 그들을 극장으로 데려갔다."
+        },
+        {
+          "pos": "noun",
+          "example": "Early luxury cars came in a brougham body, leaving the chauffeur exposed.",
+          "meaning": "운전석이 개방된 초기 자동차 차체 형식",
+          "example_ko": "초기 고급 자동차에는 운전기사 자리가 밖으로 드러난 브로엄형 차체가 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "마부석이 앞쪽 외부에 있는 폐쇄형 4륜 마차",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "운전석이 개방된 초기 자동차 차체 형식",
+          "sense_idx": 1
+        }
+      ]
+    }
+  },
+  {
+    "word": "butchery",
+    "revision": "2026-09-01 05:07:05.861826+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "He learned butchery from his father and now runs the meat shop.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "학살, 푸줏간",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "He learned butchery from his father and now runs the meat shop.",
+          "meaning": "학살, 푸줏간",
+          "v_level": 9,
+          "example_ko": "그는 아버지에게서 고기 다루는 일을 배워 지금은 정육점을 운영한다."
+        }
+      ],
+      "korean_learner_note": "butcher(정육점 주인)에서 왔지만 실제로는 '무자비한 학살'이라는 비난에 훨씬 자주 쓴다. 가게는 the butcher's 라고 한다."
+    },
+    "new_values": {
+      "meaning_ko": "정육·도축 기술; 학살; 푸줏간",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "He learned butchery from his father and now runs the meat shop.",
+          "meaning": "정육·도축 기술; 학살; 푸줏간",
+          "v_level": 9,
+          "example_ko": "그는 아버지에게서 고기 다루는 일을 배워 지금은 정육점을 운영한다."
+        }
+      ],
+      "korean_learner_note": "정육·도축 기술과 무자비한 학살이라는 뜻을 구별한다. learn butchery에서는 고기를 손질하는 기술을 뜻한다."
+    }
+  },
+  {
+    "word": "cad",
+    "revision": "2026-09-01 05:07:06.87136+00",
+    "context": {
+      "meaning_ko": "컴퓨터 보조 설계",
+      "senses": [
+        {
+          "pos": "abbreviation",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "컴퓨터 보조 설계, CAD",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "abbreviation",
+      "primary_pos": "abbreviation",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "Engineers use cad software to draft precise mechanical drawings.",
+      "meanings_ko": [
+        {
+          "pos": "abbreviation",
+          "example": "Engineers use cad software to draft precise mechanical drawings.",
+          "meaning": "컴퓨터 보조 설계, CAD",
+          "example_ko": "엔지니어들은 정밀한 기계 도면을 그리는 데 컴퓨터 보조 설계(CAD) 소프트웨어를 쓴다."
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "Engineers use CAD software to draft precise mechanical drawings.",
+      "meanings_ko": [
+        {
+          "pos": "abbreviation",
+          "example": "Engineers use CAD software to draft precise mechanical drawings.",
+          "meaning": "컴퓨터 보조 설계, CAD",
+          "example_ko": "엔지니어들은 정밀한 기계 도면을 그리는 데 컴퓨터 보조 설계(CAD) 소프트웨어를 쓴다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "calve",
+    "revision": "2026-09-01 05:07:09.687859+00",
+    "context": {
+      "meaning_ko": "송아지를 낳다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The farmer could tell Bessie was about to calve.",
+          "meaning": "송아지를 낳다",
+          "v_level": 9,
+          "example_ko": "농부는 베시가 곧 송아지를 낳으리라는 것을 알 수 있었다."
+        },
+        {
+          "pos": "verb",
+          "example": "The glacier was starting to calve even as we watched.",
+          "meaning": "(빙하·빙산이) 갈라져 떨어지다",
+          "v_level": 9,
+          "example_ko": "우리가 지켜보는 동안에도 빙하가 갈라져 떨어지기 시작했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [
+            "The farmer could tell Bessie was about to calve."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "송아지를 낳다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [
+            "The glacier was starting to calve even as we watched."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(빙하·빙산이) 갈라져 떨어지다",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "The cow is due to calve next week.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "철자의 l 은 소리 나지 않아 [카브] 로 읽고, calf(송아지)의 복수 calves 와 발음이 같다."
+    },
+    "new_values": {
+      "korean_learner_note": "l은 묵음이다. calve는 영국식 /kɑːv/, 미국식 /kæv/이며, calf의 복수 calves에는 끝에 /z/가 더해져 두 말이 동음은 아니다."
+    }
+  },
+  {
+    "word": "catholic",
+    "revision": "2026-08-29 16:36:58.443921+00",
+    "context": {
+      "meaning_ko": "가톨릭 신자",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The wife of the Prime Minister is a Catholic.",
+          "meaning": "가톨릭 신자",
+          "v_level": 8,
+          "example_ko": "총리의 부인은 가톨릭 신자다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The Church of the Sacred Heart is a Catholic one.",
+          "meaning": "가톨릭의; 보편적인, 폭넓은",
+          "v_level": 8,
+          "example_ko": "성심 성당은 가톨릭 성당이다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 8,
+          "examples": [
+            "The wife of the Prime Minister is a Catholic."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "가톨릭 신자",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [
+            "The Church of the Sacred Heart is a Catholic one."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "가톨릭의; 보편적인, 폭넓은",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "She was raised as a devout catholic in a small village."
+    },
+    "new_values": {
+      "example_en": "She was raised as a devout Catholic in a small village."
+    }
+  },
+  {
+    "word": "chi",
+    "revision": "2026-09-01 05:07:17.034956+00",
+    "context": {
+      "meaning_ko": "기(氣) (몸을 흐른다고 여겨지는 생명 에너지)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The teacher said slow breathing helps the chi flow.",
+          "meaning": "기(氣) (몸을 흐른다고 여겨지는 생명 에너지)",
+          "v_level": 7,
+          "example_ko": "선생은 천천히 숨을 쉬면 기가 잘 흐른다고 말했다."
+        }
+      ],
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The teacher said slow breathing helps the chi flow.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "발음이 키다. 알파벳 이름처럼 치라고 읽으면 안 통하고, 같은 말을 qi 로 적기도 한다."
+    },
+    "new_values": {
+      "korean_learner_note": "기(氣)를 뜻하는 chi는 /tʃiː/로 읽어 '치'에 가깝다. 그리스 문자 chi와 발음을 구분하며, 기는 qi로 적기도 한다."
+    }
+  },
+  {
+    "word": "clobber",
+    "revision": "2026-09-01 05:07:22.875134+00",
+    "context": {
+      "meaning_ko": "세게 때리다; 완패시키다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "meaning": "세게 때리다, 후려치다",
+          "v_level": 9
+        },
+        {
+          "pos": "verb",
+          "example": "The champions clobbered us six to nothing in the semifinal.",
+          "meaning": "(경기에서) 완패시키다, 크게 이기다",
+          "v_level": 9,
+          "example_ko": "우승 후보 팀이 준결승에서 우리를 6대 0으로 완패시켰다."
+        },
+        {
+          "pos": "noun",
+          "example": "He turned up in his running clobber, ready for the race.",
+          "meaning": "(영국 비격식) 옷, 소지품, 장비",
+          "v_level": 9,
+          "example_ko": "그는 달리기 복장을 갖춰 입고 경주 준비를 마친 채 나타났다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "세게 때리다; 완패시키다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(영국 비격식) 옷, 소지품, 장비",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "Our team got clobbered 7-0 in the final.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "불쾌한 느낌의 차갑고 축축함. 단순한 '젖은(wet)'과 다름."
+    },
+    "new_values": {
+      "korean_learner_note": "비격식 표현으로 세게 때리거나 경기에서 크게 이기는 것을 뜻한다. got clobbered는 크게 당하거나 완패했다는 수동 표현이다."
+    }
+  },
+  {
+    "word": "commensurable",
+    "revision": "2026-09-06 07:04:43.65508+00",
+    "context": {
+      "meaning_ko": "같은 척도로 잴 수 있는, 통약(通約) 가능한",
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "같은 단위·기준으로 측정 가능한, 비교 가능한",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(수학) 두 수의 비가 유리수인, 통약 가능한",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The two quantities are commensurable only if they share a common unit of measurement.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "A yard and a foot are commensurable, as both may be measured by inches.",
+          "meaning": "같은 단위·기준으로 측정 가능한, 비교 가능한",
+          "v_level": 11,
+          "example_ko": "야드와 피트는 둘 다 인치로 잴 수 있으므로 같은 척도로 비교할 수 있다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The numbers 12 and 18 are commensurable, as both are divisible by 6, while 12 and 19 are incommensurable.",
+          "meaning": "(수학) 두 수의 비가 유리수인, 통약 가능한",
+          "v_level": 11,
+          "example_ko": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하지만, 12와 19는 통약 불가능하다."
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "A yard and a foot are commensurable, as both may be measured by inches.",
+          "meaning": "같은 단위·기준으로 측정 가능한, 비교 가능한",
+          "v_level": 11,
+          "example_ko": "야드와 피트는 둘 다 인치로 잴 수 있으므로 같은 척도로 비교할 수 있다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The numbers 12 and 18 are commensurable, as both are divisible by 6.",
+          "meaning": "(수학) 두 수의 비가 유리수인, 통약 가능한",
+          "v_level": 11,
+          "example_ko": "12와 18은 둘 다 6으로 나누어떨어지므로 통약 가능하다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "competency",
+    "revision": "2026-08-29 17:19:58.964811+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The court had to decide the competency of the young witness.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "자격, 능력 (고어 — competence)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The court had to decide the competency of the young witness.",
+          "meaning": "자격, 능력 (고어 — competence)",
+          "v_level": 8,
+          "example_ko": "법원은 그 어린 증인의 증언 자격을 판단해야 했다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "자격, 능력, 역량 (competence)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The court had to decide the competency of the young witness.",
+          "meaning": "자격, 능력, 역량 (competence)",
+          "v_level": 8,
+          "example_ko": "법원은 그 어린 증인의 증언 자격을 판단해야 했다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "continuance",
+    "revision": "2026-08-29 17:15:28.918417+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The court granted a continuance of the case.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "계속, 지속",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The court granted a continuance of the case.",
+          "meaning": "계속, 지속",
+          "v_level": 3,
+          "example_ko": "법원은 그 사건의 심리 연기를 허가했다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "계속, 지속; (미국 법률) 심리·재판의 연기",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The court granted a continuance of the case.",
+          "meaning": "계속, 지속; (미국 법률) 심리·재판의 연기",
+          "v_level": 3,
+          "example_ko": "법원은 그 사건의 심리 연기를 허가했다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "coreopsis",
+    "revision": "2026-09-01 05:07:34.057984+00",
+    "context": {
+      "meaning_ko": "기생초, 코레옵시스 (국화과 식물의 한 속)",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Bright yellow coreopsis bloomed all summer in the meadow.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Bright yellow coreopsis bloomed all summer in the meadow.",
+          "meaning": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+          "example_ko": "선명한 노란색 기생초가 여름 내내 초원에 피어 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Bright yellow coreopsis bloomed all summer in the meadow.",
+          "meaning": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물",
+          "example_ko": "선명한 노란색 기생초가 여름 내내 초원에 피어 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "cringe",
+    "revision": "2026-09-01 05:07:36.698217+00",
+    "context": {
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "He cringed as the bird collided with the window.",
+          "meaning": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+          "v_level": 8,
+          "example_ko": "새가 창문에 부딪히자 그는 움찔하며 몸을 움츠렸다."
+        },
+        {
+          "pos": "verb",
+          "example": "Brands trying to appeal to young people with memes is the most cringe thing ever.",
+          "meaning": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+          "v_level": 8,
+          "example_ko": "브랜드가 밈으로 젊은 층에 다가가려는 건 정말이지 제일 오글거리는 짓이다."
+        },
+        {
+          "pos": "verb",
+          "example": "The servants cringed before the angry landowner at every word.",
+          "meaning": "굽실거리다, 비굴하게 굴다",
+          "v_level": 9,
+          "example_ko": "하인들은 성난 지주 앞에서 말끝마다 굽실거렸다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 8,
+          "examples": [
+            "He cringed as the bird collided with the window."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 8,
+          "examples": [
+            "Brands trying to appeal to young people with memes is the most cringe thing ever."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+          "sense_idx": 1
+        },
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "굽실거리다, 비굴하게 굴다",
+          "sense_idx": 2
+        }
+      ],
+      "korean_learner_note": "한국에서 쓰는 크린지와 달리 기본 품사는 동사다. 형용사로 쓰려면 cringeworthy 이고 전치사는 at 이다.",
+      "meaning_ko": "(혐오·두려움에) 움찔하며 몸을 움츠리다"
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "He cringed as the bird collided with the window.",
+          "meaning": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다",
+          "v_level": 8,
+          "example_ko": "새가 창문에 부딪히자 그는 움찔하며 몸을 움츠렸다."
+        },
+        {
+          "pos": "adjective",
+          "example": "Brands trying to appeal to young people with memes is the most cringe thing ever.",
+          "meaning": "(비격식) 몹시 민망한, 오글거리는",
+          "v_level": 8,
+          "example_ko": "브랜드가 밈으로 젊은 층에 다가가려는 건 정말이지 제일 오글거리는 짓이다."
+        },
+        {
+          "pos": "verb",
+          "example": "The servants cringed before the angry landowner at every word.",
+          "meaning": "굽실거리다, 비굴하게 굴다",
+          "v_level": 9,
+          "example_ko": "하인들은 성난 지주 앞에서 말끝마다 굽실거렸다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 8,
+          "examples": [
+            "He cringed as the bird collided with the window."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [
+            "Brands trying to appeal to young people with memes is the most cringe thing ever."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(비격식) 몹시 민망한, 오글거리는",
+          "sense_idx": 1
+        },
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "굽실거리다, 비굴하게 굴다",
+          "sense_idx": 2
+        }
+      ],
+      "korean_learner_note": "기본적으로 동사지만 비격식 영어에서는 cringe 자체를 ‘오글거리는’이라는 형용사로도 쓴다. cringe at은 민망함·두려움의 대상을 잇는다.",
+      "meaning_ko": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+    }
+  },
+  {
+    "word": "defuse",
+    "revision": "2026-08-29 16:57:12.268843+00",
+    "context": {
+      "meaning_ko": "(긴장·위기를) 완화시키다, 뇌관을 제거하다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "Experts worked for hours to defuse the wartime bomb.",
+          "meaning": "폭탄의 뇌관을 제거하다",
+          "v_level": 9,
+          "example_ko": "전문가들은 전시에 떨어진 폭탄의 뇌관을 제거하느라 몇 시간을 애썼다."
+        },
+        {
+          "pos": "verb",
+          "example": "The diplomats are trying to defuse the escalating crisis.",
+          "meaning": "긴장·갈등 상황을 진정시키다",
+          "v_level": 9,
+          "example_ko": "외교관들은 고조되는 위기를 진정시키려 애쓰고 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "폭탄의 뇌관을 제거하다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "긴장·갈등 상황을 진정시키다",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "She tried to defuse the tense situation with a joke.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "'diffuse(퍼뜨리다, /dɪˈfjuːs/)'와 발음·철자가 매우 비슷하니 주의."
+    },
+    "new_values": {
+      "korean_learner_note": "동사 diffuse(퍼뜨리다)는 /dɪˈfjuːz/로 끝소리가 z이다. 형용사 diffuse의 끝소리는 s이므로 품사에 따른 발음 차이와 철자를 함께 구별한다."
+    }
+  },
+  {
+    "word": "deuce",
+    "revision": "2026-09-01 05:07:49.366841+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The match reached deuce in the final set.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The game went to deuce five times before she finally won.",
+          "meaning": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+          "v_level": 6,
+          "example_ko": "그 게임은 다섯 번이나 듀스까지 간 끝에 결국 그녀가 이겼다."
+        },
+        {
+          "pos": "noun",
+          "example": "He turned over a deuce of hearts and lost the hand.",
+          "meaning": "(카드) 2 끗 카드 — 점이 두 개인 카드",
+          "v_level": 7,
+          "example_ko": "그는 하트 2 끗 카드를 뒤집었고 그 판을 졌다."
+        },
+        {
+          "pos": "noun",
+          "example": "He rolled a deuce and moved his piece two squares forward.",
+          "meaning": "(주사위) 2의 눈, 2가 나온 면",
+          "v_level": 7,
+          "example_ko": "그는 주사위에서 2의 눈이 나와 말을 두 칸 앞으로 옮겼다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(카드) 2 끗 카드 — 점이 두 개인 카드",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(주사위) 2의 눈, 2가 나온 면",
+          "sense_idx": 2
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "듀스(테니스·배구의 동점 상황); 2 끗 카드·주사위의 2; (옛 구어) 악마, 놀람·짜증·강조 표현",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The game went to deuce five times before she finally won.",
+          "meaning": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황",
+          "v_level": 6,
+          "example_ko": "그 게임은 다섯 번이나 듀스까지 간 끝에 결국 그녀가 이겼다."
+        },
+        {
+          "pos": "noun",
+          "example": "He turned over a deuce of hearts and lost the hand.",
+          "meaning": "(카드) 2 끗 카드 — 점이 두 개인 카드",
+          "v_level": 7,
+          "example_ko": "그는 하트 2 끗 카드를 뒤집었고 그 판을 졌다."
+        },
+        {
+          "pos": "noun",
+          "example": "He rolled a deuce and moved his piece two squares forward.",
+          "meaning": "(주사위) 2의 눈, 2가 나온 면",
+          "v_level": 7,
+          "example_ko": "그는 주사위에서 2의 눈이 나와 말을 두 칸 앞으로 옮겼다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(카드) 2 끗 카드 — 점이 두 개인 카드",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(주사위) 2의 눈, 2가 나온 면",
+          "sense_idx": 2
+        }
+      ]
+    }
+  },
+  {
+    "word": "did",
+    "revision": "2026-08-30 05:39:01.73354+00",
+    "context": {
+      "meaning_ko": "do의 과거형",
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "She did her homework before dinner yesterday.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "did 뒤에는 반드시 동사원형입니다 — Did you go?(o) / Did you went?(x).",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "She did the dishes right after the guests left.",
+          "meaning": "did — do의 과거형 (했다)",
+          "v_level": 1,
+          "example_ko": "그녀는 손님들이 떠나자마자 설거지를 했다."
+        },
+        {
+          "pos": "auxiliary",
+          "example": "I never did like her much.",
+          "meaning": "(의문문/부정문 과거 조동사)",
+          "v_level": 2,
+          "example_ko": "나는 정말이지 그녀를 그다지 좋아한 적이 없다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "did — do의 과거형 (했다)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "auxiliary verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(의문문/부정문 과거 조동사)",
+          "sense_idx": 1
+        }
+      ]
+    },
+    "new_values": {
+      "korean_learner_note": "조동사 did로 의문·부정·강조를 나타낼 때 함께 쓰는 동사는 원형이다: Did you go? 본동사 did는 did her homework처럼 명사를 목적어로 받을 수 있다.",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "She did the dishes right after the guests left.",
+          "meaning": "did — do의 과거형 (했다)",
+          "v_level": 1,
+          "example_ko": "그녀는 손님들이 떠나자마자 설거지를 했다."
+        },
+        {
+          "pos": "auxiliary",
+          "example": "I never did like her much.",
+          "meaning": "(의문문·부정문·강조의 과거 조동사)",
+          "v_level": 2,
+          "example_ko": "나는 정말이지 그녀를 그다지 좋아한 적이 없다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "did — do의 과거형 (했다)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "auxiliary verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(의문문·부정문·강조의 과거 조동사)",
+          "sense_idx": 1
+        }
+      ]
+    }
+  },
+  {
+    "word": "disgruntled",
+    "revision": "2026-08-29 15:45:56.340248+00",
+    "context": {
+      "meaning_ko": "불만에 찬, 시무룩한",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "A disgruntled customer stood at the desk asking for his money back.",
+          "meaning": "불만에 찬, 시무룩한 (대접·결과가 마음에 들지 않아 짜증이 난)",
+          "example_ko": "불만에 찬 손님 하나가 카운터 앞에 서서 환불을 요구했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "불만에 찬, 시무룩한 (대접·결과가 마음에 들지 않아 짜증이 난)",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "A disgruntled customer stood at the desk asking for his money back.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "반대말 `gruntled` 는 농담으로 만들어진 말이라 실제로는 없습니다. 회사 문맥에서 `a disgruntled employee` 로 자주 나옵니다."
+    },
+    "new_values": {
+      "korean_learner_note": "gruntled도 만족한·기분 좋은이라는 뜻의 비격식적이고 흔히 익살스러운 말로 쓰인다. 회사 문맥에서는 a disgruntled employee처럼 불만을 품은 직원을 말할 때 자주 만난다."
+    }
+  },
+  {
+    "word": "electuary",
+    "revision": "2026-09-06 00:46:30.819497+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The healer mixed herbs into a sweet electuary.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "전약, 꿀 등에 개어 만든 옛 물약",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The healer mixed herbs into a sweet electuary.",
+          "meaning": "전약, 꿀 등에 개어 만든 옛 물약",
+          "v_level": 11,
+          "example_ko": "그 치료사는 약초를 개어 달콤한 전약을 만들었다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "전약 — 약을 꿀 등에 개어 만든 반죽 형태의 옛 약제",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The healer mixed herbs into a sweet electuary.",
+          "meaning": "전약 — 약을 꿀 등에 개어 만든 반죽 형태의 옛 약제",
+          "v_level": 11,
+          "example_ko": "그 치료사는 약초를 개어 달콤한 전약을 만들었다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "explainable",
+    "revision": "2026-09-01 05:08:20.794702+00",
+    "context": {
+      "meaning_ko": "설명할 수 있는",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The sudden drop in sales is not easily explainable.",
+          "meaning": "설명할 수 있는",
+          "v_level": 5,
+          "example_ko": "매출이 갑자기 떨어진 것은 쉽게 설명할 수 있는 일이 아니다."
+        }
+      ],
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The sudden drop in sales is not easily explainable.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "부정형을 unexplainable 로 만들기 쉽지만 표준은 inexplicable 이다. 격식 글에서는 explicable 을 쓴다."
+    },
+    "new_values": {
+      "korean_learner_note": "설명할 수 없다는 뜻으로 unexplainable과 inexplicable을 모두 쓸 수 있다. unexplainable도 사전에 등재된 단어이므로 잘못된 형태로 보지 않는다."
+    }
+  },
+  {
+    "word": "firebugging",
+    "revision": "2026-09-06 00:46:36.399261+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Police blamed a run of empty barn fires on firebugging by bored youths.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "방화하기, 방화벽 (속어)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Police blamed a run of empty barn fires on firebugging by bored youths.",
+          "meaning": "방화하기, 방화벽 (속어)",
+          "v_level": 10,
+          "example_ko": "경찰은 빈 헛간에서 잇달아 난 불을 심심풀이로 불을 지른 젊은이들 탓으로 돌렸다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "방화하기 (속어)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Police blamed a run of empty barn fires on firebugging by bored youths.",
+          "meaning": "방화하기 (속어)",
+          "v_level": 10,
+          "example_ko": "경찰은 빈 헛간에서 잇달아 난 불을 심심풀이로 불을 지른 젊은이들 탓으로 돌렸다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "flying",
+    "revision": "2026-09-01 05:08:30.655972+00",
+    "context": {
+      "meaning_ko": "비행하는",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The flying insects circled around the bright porch light all evening long.",
+          "meaning": "비행하는, 하늘을 나는",
+          "example_ko": "날아다니는 벌레들이 저녁 내내 밝은 현관 등 주위를 맴돌았다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "비행하는, 하늘을 나는",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The flying insects circled around the bright porch light all evening long.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "'나는 중인'이지 '날 수 있는'이 아니다. 비행 자체는 flight 로 a two-hour flight 처럼 쓴다."
+    },
+    "new_values": {
+      "korean_learner_note": "날고 있는 상태뿐 아니라 flying insects처럼 날아다니는 종류나 날 수 있는 특성을 나타내기도 한다. 비행 자체는 flight라 하며 a two-hour flight처럼 쓴다."
+    }
+  },
+  {
+    "word": "forbidden",
+    "revision": "2026-09-01 05:08:31.440071+00",
+    "context": {
+      "meaning_ko": "금지된",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Running by the pool is forbidden because the floor is slippery.",
+          "meaning": "금지된, 허락되지 않은",
+          "example_ko": "바닥이 미끄럽기 때문에 수영장 옆에서 뛰는 것은 금지되어 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "금지된, 허락되지 않은",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "Running by the pool is forbidden because the floor is slippery.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "동사 forbid는 forbid A to do 또는 forbid -ing 형태다. from을 쓰는 것은 prohibit·ban 쪽이라 forbid from은 어색하다."
+    },
+    "new_values": {
+      "korean_learner_note": "forbid someone to do와 forbid someone from doing이 모두 가능하다. 행위 자체를 목적어로 받는 forbid doing도 쓴다. forbidden은 forbid의 과거분사이며 ‘금지된’이라는 형용사로도 쓰인다."
+    }
+  },
+  {
+    "word": "fourth",
+    "revision": "2026-09-01 05:08:32.153475+00",
+    "context": {
+      "meaning_ko": "네 번째의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "He lives on the fourth floor of that old building.",
+          "meaning": "네 번째의, 제4의",
+          "v_level": 1,
+          "example_ko": "그는 저 낡은 건물 4층에 산다."
+        },
+        {
+          "pos": "noun",
+          "example": "Cut the cake into fourths and give one to each child.",
+          "meaning": "4분의 1",
+          "v_level": 2,
+          "example_ko": "케이크를 4분의 1씩 잘라 아이마다 하나씩 주어라."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "네 번째의, 제4의",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "4분의 1",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "This is my fourth coffee today.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "forth(앞으로)와 발음이 같아 철자를 섞기 쉽다. 서수라 앞에 the 를 붙이고, 4분의 1이라는 뜻으로도 쓴다."
+    },
+    "new_values": {
+      "korean_learner_note": "forth(앞으로)와 발음이 같아 철자를 구별해야 한다. the fourth floor처럼 the와 쓰기도 하지만 my fourth coffee처럼 소유 한정사 뒤에서는 the를 함께 쓰지 않는다. fourth는 4분의 1이라는 명사 뜻도 있다."
+    }
+  },
+  {
+    "word": "freshly",
+    "revision": "2026-09-01 05:08:32.640602+00",
+    "context": {
+      "senses": [],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "We enjoyed freshly baked bread for breakfast.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "신선하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "We enjoyed freshly baked bread for breakfast.",
+          "meaning": "신선하게",
+          "v_level": 3,
+          "example_ko": "우리는 아침으로 갓 구운 빵을 맛있게 먹었다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "신선하게; 갓, 최근에",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "We enjoyed freshly baked bread for breakfast.",
+          "meaning": "신선하게; 갓, 최근에",
+          "v_level": 3,
+          "example_ko": "우리는 아침으로 갓 구운 빵을 맛있게 먹었다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "furnace",
+    "revision": "2026-08-29 16:51:57.628129+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "In summer the small attic room becomes a furnace by midday.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "금속을 녹이는 용광로; 건물 난방용 보일러; 비유적으로 매우 뜨거운 장소",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Plans for the next phase include furnaces capable of inert atmospheres and partial vacuums.",
+          "meaning": "금속을 녹이는 용광로",
+          "v_level": 8,
+          "example_ko": "다음 단계 계획에는 불활성 분위기와 부분 진공을 만들 수 있는 용광로가 포함된다."
+        },
+        {
+          "pos": "noun",
+          "example": "HVAC services include furnace maintenance.",
+          "meaning": "건물 난방용 보일러",
+          "v_level": 7,
+          "example_ko": "냉난방 공조 서비스에는 난방 보일러 정비가 포함된다."
+        },
+        {
+          "pos": "noun",
+          "example": "The busy kitchen became a sweltering furnace.",
+          "meaning": "비유적으로 매우 뜨거운 장소",
+          "v_level": 9,
+          "example_ko": "분주한 주방은 숨이 막힐 만큼 뜨거운 용광로가 되었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "금속을 녹이는 용광로",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "건물 난방용 보일러",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "비유적으로 매우 뜨거운 장소",
+          "sense_idx": 2
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "금속을 녹이는 용광로; 건물 난방용 온풍기; 비유적으로 매우 뜨거운 장소",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Plans for the next phase include furnaces capable of inert atmospheres and partial vacuums.",
+          "meaning": "금속을 녹이는 용광로",
+          "v_level": 8,
+          "example_ko": "다음 단계 계획에는 불활성 분위기와 부분 진공을 만들 수 있는 용광로가 포함된다."
+        },
+        {
+          "pos": "noun",
+          "example": "HVAC services include furnace maintenance.",
+          "meaning": "건물 난방용 온풍기",
+          "v_level": 7,
+          "example_ko": "냉난방 공조 서비스에는 난방 온풍기 정비가 포함된다."
+        },
+        {
+          "pos": "noun",
+          "example": "The busy kitchen became a sweltering furnace.",
+          "meaning": "비유적으로 매우 뜨거운 장소",
+          "v_level": 9,
+          "example_ko": "분주한 주방은 숨이 막힐 만큼 뜨거운 용광로가 되었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "금속을 녹이는 용광로",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "건물 난방용 온풍기",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "비유적으로 매우 뜨거운 장소",
+          "sense_idx": 2
+        }
+      ]
+    }
+  },
+  {
+    "word": "giardiasis",
+    "revision": "2026-09-06 01:55:27.991792+00",
+    "context": {
+      "meaning_ko": "지아르디아증 — 람블편모충(Giardia) 감염으로 생기는 장 감염성 설사 질환",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Hikers who drink untreated stream water risk contracting giardiasis.",
+          "meaning": "람블편모충 감염에 의한 장관 감염증",
+          "example_ko": "정수하지 않은 계곡물을 마시는 등산객은 지아르디아증에 걸릴 위험이 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "람블편모충 감염에 의한 장관 감염증",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Hikers who drink untreated stream water risk contracting giardiasis.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs] 로 읽고, 세균이 아니라 원충 감염이라 일반 항생제가 듣지 않는다."
+    },
+    "new_values": {
+      "korean_learner_note": "철자대로 '기아르디아시스'가 아니라 [ˌdʒiːɑːrˈdaɪəsɪs]로 읽는다. 원충 감염이지만 일부 항생제가 치료에 쓰이므로 항생제가 전혀 듣지 않는다고 단정하면 안 된다."
+    }
+  },
+  {
+    "word": "given",
+    "revision": "2026-09-01 05:08:36.174696+00",
+    "context": {
+      "meaning_ko": "give의 과거분사 (주어진, 받은); (given that) ~을 고려하면",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "Each runner was given a bottle of water after the race.",
+          "meaning": "give의 과거분사 (주어진, 받은)",
+          "v_level": 1,
+          "example_ko": "경기가 끝난 뒤 주자마다 물 한 병씩을 받았다."
+        },
+        {
+          "pos": "preposition",
+          "example": "Given the heavy rain, we decided to postpone the picnic.",
+          "meaning": "~을 고려하면, ~을 감안하면 (given that ~)",
+          "v_level": 4,
+          "example_ko": "폭우를 고려해 우리는 소풍을 미루기로 했다."
+        },
+        {
+          "pos": "adjective",
+          "example": "Only ten people may enter the lab at any given time.",
+          "meaning": "정해진, 특정한 (at a given time)",
+          "v_level": 4,
+          "example_ko": "어느 시점이든 정해진 인원 열 명만 실험실에 들어갈 수 있다."
+        },
+        {
+          "pos": "noun",
+          "example": "In this office, working late is simply a given.",
+          "meaning": "(a given) 당연한 것, 기정사실",
+          "v_level": 6,
+          "example_ko": "이 사무실에서 늦게까지 일하는 것은 그냥 당연한 일이다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 1,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "give의 과거분사 (주어진, 받은)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "preposition",
+          "v_level": 4,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "~을 고려하면, ~을 감안하면 (given that ~)",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adjective",
+          "v_level": 4,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "정해진, 특정한 (at a given time)",
+          "sense_idx": 2
+        },
+        {
+          "pos": "noun",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(a given) 당연한 것, 기정사실",
+          "sense_idx": 3
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "Each student was given a new notebook on the first day.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "예문처럼 문두에 오면 전치사처럼 '~를 고려하면'이라는 뜻이 된다. give 의 과거형은 gave 이고 given 은 과거분사다."
+    },
+    "new_values": {
+      "korean_learner_note": "대표 예문의 was given은 give의 과거분사로, 무엇을 받았다는 수동태이다. Given the rain처럼 이유·상황을 앞세우면 '~을 고려하면'이라는 전치사 용법이다. give의 과거형은 gave다."
+    }
+  },
+  {
+    "word": "grammar",
+    "revision": "2026-08-29 16:34:34.220356+00",
+    "context": {
+      "meaning_ko": "문법",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "My teacher explained the grammar of the past tense today.",
+          "meaning": "문법",
+          "v_level": 2,
+          "example_ko": "선생님이 오늘 과거 시제의 문법을 설명해 주셨다."
+        },
+        {
+          "pos": "noun",
+          "example": "She keeps a Spanish grammar on the shelf above her desk.",
+          "meaning": "문법책",
+          "v_level": 4,
+          "example_ko": "그녀는 책상 위 선반에 스페인어 문법책을 놓아 둔다."
+        },
+        {
+          "pos": "noun",
+          "example": "Every art form has its own grammar of shape and colour.",
+          "meaning": "기본 규칙, 체계",
+          "v_level": 7,
+          "example_ko": "모든 예술 형식에는 형태와 색을 다루는 나름의 기본 규칙이 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 2,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "문법",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 4,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "문법책",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "기본 규칙, 체계",
+          "sense_idx": 2
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "English grammar can be tricky for beginners.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "끝을 -er 로 적는 grammer 는 아주 흔한 철자 실수다. 셀 수 없어 grammars 로 쓰지 않는다."
+    },
+    "new_values": {
+      "korean_learner_note": "철자는 grammar이며 grammer로 적지 않도록 주의한다. 문법이라는 추상적 뜻은 보통 불가산이지만, 문법책이나 구별되는 문법 체계를 셀 때는 a grammar·grammars도 가능하다."
+    }
+  },
+  {
+    "word": "graven",
+    "revision": "2026-08-30 01:15:12.465559+00",
+    "context": {
+      "meaning_ko": "새긴, 조각된",
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The commandment forbade the worship of any graven image.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "A graven inscription ran along the base of the monument.",
+          "meaning": "표면에 깊이 새겨진, 조각된 (문어체)",
+          "v_level": 11,
+          "example_ko": "기념비 받침을 따라 새겨진 명문이 이어져 있었다."
+        },
+        {
+          "pos": "verb",
+          "example": "The date had been graven into the stone by a careful hand.",
+          "meaning": "engrave의 과거분사형 (고어): 새기다",
+          "v_level": 11,
+          "example_ko": "그 날짜는 조심스러운 손길로 돌에 새겨져 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "표면에 깊이 새겨진, 조각된 (문어체)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "engrave의 과거분사형 (고어): 새기다",
+          "sense_idx": 1
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "A graven inscription ran along the base of the monument.",
+          "meaning": "표면에 깊이 새겨진, 조각된 (문어체)",
+          "v_level": 11,
+          "example_ko": "기념비 받침을 따라 새겨진 명문이 이어져 있었다."
+        },
+        {
+          "pos": "verb",
+          "example": "The date had been graven into the stone by a careful hand.",
+          "meaning": "grave의 과거분사형: 새겨진, 조각된",
+          "v_level": 11,
+          "example_ko": "그 날짜는 조심스러운 손길로 돌에 새겨져 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "표면에 깊이 새겨진, 조각된 (문어체)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "grave의 과거분사형: 새겨진, 조각된",
+          "sense_idx": 1
+        }
+      ]
+    }
+  },
+  {
+    "word": "haut",
+    "revision": "2026-09-06 07:04:40.485269+00",
+    "context": {
+      "meaning_ko": "고급의, 상류의 (프랑스어 차용)",
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "She moved easily through Paris's haut society circles.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "프랑스어 차용어로 단독 사용은 드물고 'haut couture', 'haut monde' 등 합성 표현에서 주로 쓰인다.",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "She moved easily through Paris's haut society circles.",
+          "meaning": "고급의, 상류의 (주로 'haut monde', 'haut couture'처럼 합성어로 쓰임)",
+          "example_ko": "그녀는 파리의 상류 사교계를 거리낌 없이 드나들었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "고급의, 상류의 (주로 'haut monde', 'haut couture'처럼 합성어로 쓰임)",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "korean_learner_note": "프랑스어 차용어로 haut monde 같은 표현에 쓰인다. 고급 맞춤 의상은 haute couture로 적어 haut와 철자를 구별한다.",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "She moved easily through Paris's haut society circles.",
+          "meaning": "고급의, 상류의 (주로 'haut monde' 같은 표현에 쓰임; 고급 맞춤 의상은 'haute couture')",
+          "example_ko": "그녀는 파리의 상류 사교계를 거리낌 없이 드나들었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "고급의, 상류의 (주로 'haut monde' 같은 표현에 쓰임; 고급 맞춤 의상은 'haute couture')",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "immodesty",
+    "revision": "2026-09-06 02:29:47.373719+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "His immodesty at the party made even his friends look away.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "경솔, 무례",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "His immodesty at the party made even his friends look away.",
+          "meaning": "경솔, 무례",
+          "v_level": 9,
+          "example_ko": "파티에서 보인 그의 경솔한 언행에 친구들조차 고개를 돌렸다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "겸손하지 못함, 자만; 정숙하지 못함",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "His immodesty at the party made even his friends look away.",
+          "meaning": "겸손하지 못함, 자만; 정숙하지 못함",
+          "v_level": 9,
+          "example_ko": "파티에서 보인 그의 겸손하지 못한 태도에 친구들조차 고개를 돌렸다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "impermeable",
+    "revision": "2026-09-06 02:29:47.452534+00",
+    "context": {
+      "meaning_ko": "침투할 수 없는, 불투과성의",
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "Concrete is impermeable to water.",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Concrete is impermeable to water.",
+          "meaning": "침투할 수 없는, 불투과성의",
+          "v_level": 10,
+          "example_ko": "콘크리트는 물이 스며들지 않는다."
+        }
+      ],
+      "korean_learner_note": "전치사 to 가 고정이라 for 나 by 를 쓰면 틀리고, 옷의 방수는 이 낱말이 아니라 waterproof 로 말한다."
+    },
+    "new_values": {
+      "example_en": "The membrane is impermeable to water.",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The membrane is impermeable to water.",
+          "meaning": "침투할 수 없는, 불투과성의",
+          "v_level": 10,
+          "example_ko": "그 막은 물을 통과시키지 않는다."
+        }
+      ],
+      "korean_learner_note": "impermeable to water처럼 전치사 to와 자주 함께 쓴다. 재료가 물이나 기체를 통과시키지 않는 성질을 나타낸다."
+    }
+  },
+  {
+    "word": "inorganic",
+    "revision": "2026-08-29 16:27:27.545989+00",
+    "context": {
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "Soil contains both inorganic minerals and decomposed plant matter.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "(화학) 무기의 — 탄소를 포함하지 않은",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Salt and water are inorganic compounds that contain no carbon.",
+          "meaning": "(화학) 무기의 — 탄소를 포함하지 않은",
+          "v_level": 7,
+          "example_ko": "소금과 물은 탄소를 포함하지 않는 무기 화합물이다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The rock samples were inorganic, with no trace of living matter.",
+          "meaning": "생물에서 유래하지 않은, 무생물의",
+          "v_level": 7,
+          "example_ko": "그 암석 표본은 무생물이어서 생명체의 흔적이 전혀 없었다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The company's inorganic growth came mainly from buying smaller rivals.",
+          "meaning": "자연스럽게 생겨난 것이 아닌, 인위적으로 유도된 (inorganic growth 인위적 성장)",
+          "v_level": 8,
+          "example_ko": "그 회사의 성장은 대부분 작은 경쟁사를 사들여 인위적으로 만든 것이었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(화학) 무기의 — 탄소를 포함하지 않은",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "생물에서 유래하지 않은, 무생물의",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "자연스럽게 생겨난 것이 아닌, 인위적으로 유도된 (inorganic growth 인위적 성장)",
+          "sense_idx": 2
+        }
+      ],
+      "korean_learner_note": "화학에서 '탄소 화합물이 아닌'이라는 뜻입니다. 농산물이 유기농이 아니라는 말은 non-organic 이라고 해야 통합니다."
+    },
+    "new_values": {
+      "meaning_ko": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Salt and water are inorganic compounds that contain no carbon.",
+          "meaning": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의",
+          "v_level": 7,
+          "example_ko": "소금과 물은 탄소를 포함하지 않는 무기 화합물이다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The rock samples were inorganic, with no trace of living matter.",
+          "meaning": "생물에서 유래하지 않은, 무생물의",
+          "v_level": 7,
+          "example_ko": "그 암석 표본은 무생물이어서 생명체의 흔적이 전혀 없었다."
+        },
+        {
+          "pos": "adjective",
+          "example": "The company's inorganic growth came mainly from buying smaller rivals.",
+          "meaning": "자연스럽게 생겨난 것이 아닌, 인위적으로 유도된 (inorganic growth 인위적 성장)",
+          "v_level": 8,
+          "example_ko": "그 회사의 성장은 대부분 작은 경쟁사를 사들여 인위적으로 만든 것이었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "생물에서 유래하지 않은, 무생물의",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "자연스럽게 생겨난 것이 아닌, 인위적으로 유도된 (inorganic growth 인위적 성장)",
+          "sense_idx": 2
+        }
+      ],
+      "korean_learner_note": "무기물에도 이산화탄소처럼 탄소를 포함한 물질이 있다. 농산물이 유기농이 아니라는 뜻은 non-organic으로 구별한다."
+    }
+  },
+  {
+    "word": "insemination",
+    "revision": "2026-09-06 02:29:48.13286+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Artificial insemination is common in cattle breeding.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "수정, 인공 수정",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Artificial insemination is common in cattle breeding.",
+          "meaning": "수정, 인공 수정",
+          "v_level": 10,
+          "example_ko": "소를 기를 때 인공 수정은 흔한 방법이다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "정액·정자 주입, 인공 수정",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Artificial insemination is common in cattle breeding.",
+          "meaning": "정액·정자 주입, 인공 수정",
+          "v_level": 10,
+          "example_ko": "소를 기를 때 인공 수정은 흔한 방법이다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "insignificance",
+    "revision": "2026-08-29 17:28:06.756666+00",
+    "context": {
+      "meaning_ko": "하찮음, 무의미",
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": null,
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "My problems seemed of small insignificance compared to hers.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "My problems seemed of small insignificance compared to hers.",
+          "meaning": "하찮음, 무의미",
+          "v_level": 9,
+          "example_ko": "내 문제는 그녀의 문제에 비하면 하찮게 느껴졌다."
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "My problems paled into insignificance compared to hers.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "My problems paled into insignificance compared to hers.",
+          "meaning": "하찮음, 무의미",
+          "v_level": 9,
+          "example_ko": "내 문제는 그녀의 문제에 비하면 하찮게 느껴졌다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "invalidism",
+    "revision": "2026-09-06 01:07:43.934285+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Years of invalidism kept the poet indoors, writing beside a small window.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "만성 질환자, 환자 신세",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Years of invalidism kept the poet indoors, writing beside a small window.",
+          "meaning": "만성 질환자, 환자 신세",
+          "v_level": 10,
+          "example_ko": "여러 해 병자 신세로 지낸 그 시인은 집 안에 머물며 작은 창가에서 글을 썼다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "만성적인 병약 상태, 환자 신세",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Years of invalidism kept the poet indoors, writing beside a small window.",
+          "meaning": "만성적인 병약 상태, 환자 신세",
+          "v_level": 10,
+          "example_ko": "여러 해 병자 신세로 지낸 그 시인은 집 안에 머물며 작은 창가에서 글을 썼다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "kris",
+    "revision": "2026-09-06 07:17:39.270451+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "A ceremonial kris was displayed in a velvet-lined case at the museum.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "크리스(말레이·인도네시아의 물결무늬 단검)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A ceremonial kris was displayed in a velvet-lined case at the museum.",
+          "meaning": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+          "example_ko": "박물관에는 의례용 크리스 단검이 벨벳을 댄 진열장에 전시되어 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+          "sense_idx": 0
+        }
+      ],
+      "korean_learner_note": "사람 이름 Kris 와 철자가 같아 문장 첫머리에서는 오해하기 쉽고, 칼날이 물결 모양인 단검만 가리킨다."
+    },
+    "new_values": {
+      "meaning_ko": "크리스 — 말레이·인도네시아 지역의 전통 단검",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A ceremonial kris was displayed in a velvet-lined case at the museum.",
+          "meaning": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다",
+          "example_ko": "박물관에는 의례용 크리스 단검이 벨벳을 댄 진열장에 전시되어 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다",
+          "sense_idx": 0
+        }
+      ],
+      "korean_learner_note": "사람 이름 Kris와 철자가 같아 문맥으로 구분한다. 크리스 단검에는 물결 모양의 칼날뿐 아니라 곧은 칼날도 있다."
+    }
+  },
+  {
+    "word": "listening",
+    "revision": "2026-08-30 05:41:23.191618+00",
+    "context": {
+      "meaning_ko": "듣는, 청취",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "meaning": "듣고 있다, 귀 기울이고 있다 (listen 의 현재분사)",
+          "v_level": 1
+        },
+        {
+          "pos": "adjective",
+          "example": "Any listening person can tell she's lying.",
+          "meaning": "듣는, 청취하는",
+          "v_level": 2,
+          "example_ko": "귀 기울여 듣고 있는 사람이라면 누구나 그녀가 거짓말한다는 걸 안다."
+        },
+        {
+          "pos": "noun",
+          "example": "You can improve your listening well by watching English-language films.",
+          "meaning": "청취",
+          "v_level": 1,
+          "example_ko": "영어 영화를 보면 듣기 실력을 잘 향상시킬 수 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "듣는, 청취하는",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "청취",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "She is listening to music in her room.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "listen 은 자동사라 항상 listen to ~ 로 to 를 붙인다. 시험 영역 이름일 때만 목적어 없이 listening 으로 쓴다."
+    },
+    "new_values": {
+      "korean_learner_note": "듣는 대상을 밝힐 때는 listen to music처럼 to를 쓴다. 대상 없이 Listen!이나 I'm listening처럼 말할 수도 있다. listening은 듣기 활동·능력을 가리키는 명사로도 쓴다."
+    }
+  },
+  {
+    "word": "lo",
+    "revision": "2026-08-29 15:45:48.533585+00",
+    "context": {
+      "meaning_ko": "보라",
+      "example_en": "Lo, the gates opened and a great light filled the hall.",
+      "example_ko": null
+    },
+    "old_values": {
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "Lo, the gates opened and a great light filled the hall.",
+          "meaning": "보라, 자(예스러운 감탄사)",
+          "example_ko": "보라, 문이 열리고 큰 빛이 홀을 가득 채웠다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adverb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "보라, 자(예스러운 감탄사)",
+          "sense_idx": 0
+        }
+      ],
+      "korean_learner_note": "성경·고문에 나오는 감탄사로 현대 영어에서는 쓰지 않는다. 유일하게 남은 형태가 lo and behold 다."
+    },
+    "new_values": {
+      "pos": "interjection",
+      "primary_pos": "interjection",
+      "meanings_ko": [
+        {
+          "pos": "interjection",
+          "example": "Lo, the gates opened and a great light filled the hall.",
+          "meaning": "보라, 자(예스러운 감탄사)",
+          "example_ko": "보라, 문이 열리고 큰 빛이 홀을 가득 채웠다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "interjection",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "보라, 자(예스러운 감탄사)",
+          "sense_idx": 0
+        }
+      ],
+      "korean_learner_note": "'보라, 자' 하고 주의를 끄는 고풍스러운 감탄사다. 성경·문학적 문체에서 볼 수 있으며, 현대에는 lo and behold라는 표현에서도 쓰인다."
+    }
+  },
+  {
+    "word": "lotus",
+    "revision": "2026-09-01 05:09:19.930602+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Pink lotuses bloomed across the temple pond at dawn.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "연꽃, 연 (수련과의 식물)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A white lotus opened slowly on the still pond.",
+          "meaning": "연꽃, 연 (수련과의 식물)",
+          "v_level": 5,
+          "example_ko": "흰 연꽃 한 송이가 잔잔한 연못 위에서 천천히 피어났다."
+        },
+        {
+          "pos": "noun",
+          "example": "The sailors ate the lotus and forgot their distant homes.",
+          "meaning": "(그리스 신화) 먹으면 나른해져 시름을 잊게 되는 전설의 열매",
+          "v_level": 9,
+          "example_ko": "선원들은 그 전설의 열매를 먹고 멀리 있는 고향을 잊어버렸다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 5,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "연꽃, 연 (수련과의 식물)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(그리스 신화) 먹으면 나른해져 시름을 잊게 되는 전설의 열매",
+          "sense_idx": 1
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "연꽃, 연 (Nelumbo속의 수생식물)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A white lotus opened slowly on the still pond.",
+          "meaning": "연꽃, 연 (Nelumbo속의 수생식물)",
+          "v_level": 5,
+          "example_ko": "흰 연꽃 한 송이가 잔잔한 연못 위에서 천천히 피어났다."
+        },
+        {
+          "pos": "noun",
+          "example": "The sailors ate the lotus and forgot their distant homes.",
+          "meaning": "(그리스 신화) 먹으면 나른해져 시름을 잊게 되는 전설의 열매",
+          "v_level": 9,
+          "example_ko": "선원들은 그 전설의 열매를 먹고 멀리 있는 고향을 잊어버렸다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 5,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "연꽃, 연 (Nelumbo속의 수생식물)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(그리스 신화) 먹으면 나른해져 시름을 잊게 되는 전설의 열매",
+          "sense_idx": 1
+        }
+      ]
+    }
+  },
+  {
+    "word": "magnificently",
+    "revision": "2026-09-01 05:09:58.342977+00",
+    "context": {
+      "senses": [],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "The orchestra played magnificently last night.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "웅장하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "The orchestra played magnificently last night.",
+          "meaning": "웅장하게",
+          "v_level": 7,
+          "example_ko": "어젯밤 관현악단은 웅장하게 연주했다."
+        }
+      ],
+      "korean_learner_note": "크고 웅장한 것에 어울립니다. 작고 예쁜 것에 쓰면 과장으로 들리니 beautifully 를 쓰세요."
+    },
+    "new_values": {
+      "meaning_ko": "훌륭하게, 장엄하게, 웅장하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "The orchestra played magnificently last night.",
+          "meaning": "훌륭하게, 장엄하게, 웅장하게",
+          "v_level": 7,
+          "example_ko": "어젯밤 관현악단은 훌륭하게 연주했다."
+        }
+      ],
+      "korean_learner_note": "건물·풍경의 장엄함뿐 아니라 공연이나 일의 솜씨가 훌륭함을 칭찬할 때도 쓴다. play magnificently는 훌륭하게 연주한다는 뜻이다."
+    }
+  },
+  {
+    "word": "meeting",
+    "revision": "2026-09-01 05:11:34.226059+00",
+    "context": {
+      "meaning_ko": "회의",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The meeting starts at 10 a.m.",
+          "meaning": "회의, 모임",
+          "example_ko": "회의는 오전 10시에 시작한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "회의, 모임",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The meeting starts at 10 a.m.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "한국어 \"미팅\"의 이성 소개 자리라는 뜻은 없다. 영어 meeting 은 업무 회의이며, 약속은 hold 나 have 와 짝을 이룬다."
+    },
+    "new_values": {
+      "korean_learner_note": "업무 회의뿐 아니라 일반적인 모임·만남에도 쓴다. have/hold a meeting은 회의를 열다는 뜻이며, 사람을 만날 약속은 문맥에 따라 appointment나 plans to meet로 표현한다."
+    }
+  },
+  {
+    "word": "midstream",
+    "revision": "2026-09-06 07:17:48.511119+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The boat was caught in midstream and began drifting rapidly downriver.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Some of the swimmers were caught midstream by the strong tide.",
+          "meaning": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+          "v_level": 9,
+          "example_ko": "수영하던 사람들 몇몇이 강 한가운데서 거센 물살에 휩쓸렸다."
+        },
+        {
+          "pos": "noun",
+          "example": "The company changed its plan in midstream and lost half its staff.",
+          "meaning": "진행 중간 — 일·연설이 한창 진행되고 있는 도중 (in midstream)",
+          "v_level": 9,
+          "example_ko": "그 회사는 일이 한창 진행되던 도중에 계획을 바꾸었고 직원 절반을 잃었다."
+        },
+        {
+          "pos": "adverb",
+          "example": "It is hard to change course midstream once the work has begun.",
+          "meaning": "한창 진행 중에, (하던 도중에 갑자기)",
+          "v_level": 9,
+          "example_ko": "일이 시작된 뒤에 하던 도중 방향을 바꾸기는 어렵다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [
+            "some of them got caught midstream by the tide"
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "진행 중간 — 일·연설이 한창 진행되고 있는 도중 (in midstream)",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adverb",
+          "v_level": 9,
+          "examples": [
+            "the most difficult thing in a fast game of rugby is to change course midstream"
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "한창 진행 중에, (하던 도중에 갑자기)",
+          "sense_idx": 2
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Some of the swimmers were caught midstream by the strong tide.",
+          "meaning": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부",
+          "v_level": 9,
+          "example_ko": "수영하던 사람들 몇몇이 강 한가운데서 거센 물살에 휩쓸렸다."
+        },
+        {
+          "pos": "noun",
+          "example": "The company changed its plan in midstream and lost half its staff.",
+          "meaning": "진행 중간 — 일·연설이 한창 진행되고 있는 도중 (in midstream)",
+          "v_level": 9,
+          "example_ko": "그 회사는 일이 한창 진행되던 도중에 계획을 바꾸었고 직원 절반을 잃었다."
+        },
+        {
+          "pos": "adverb",
+          "example": "It is hard to change course midstream once the work has begun.",
+          "meaning": "한창 진행 중에, (하던 도중에 갑자기)",
+          "v_level": 9,
+          "example_ko": "일이 시작된 뒤에 하던 도중 방향을 바꾸기는 어렵다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [
+            "some of them got caught midstream by the tide"
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "진행 중간 — 일·연설이 한창 진행되고 있는 도중 (in midstream)",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adverb",
+          "v_level": 9,
+          "examples": [
+            "the most difficult thing in a fast game of rugby is to change course midstream"
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "한창 진행 중에, (하던 도중에 갑자기)",
+          "sense_idx": 2
+        }
+      ]
+    }
+  },
+  {
+    "word": "milkweed",
+    "revision": "2026-09-01 05:11:40.446485+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Monarch caterpillars depend entirely on milkweed for food during their early stage.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "밀크위드, 박주가리속 식물",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Monarch caterpillars depend entirely on milkweed for food during their early stage.",
+          "meaning": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 박주가리속 식물, 모나크 나비 애벌레의 핵심 먹이",
+          "example_ko": "제왕나비 애벌레는 초기 단계에 먹이를 전적으로 밀크위드에 의존한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 박주가리속 식물, 모나크 나비 애벌레의 핵심 먹이",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "밀크위드, Asclepias속 식물",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Monarch caterpillars depend entirely on milkweed for food during their early stage.",
+          "meaning": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 Asclepias속 식물, 모나크 나비 애벌레의 핵심 먹이",
+          "example_ko": "제왕나비 애벌레는 초기 단계에 먹이를 전적으로 밀크위드에 의존한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 Asclepias속 식물, 모나크 나비 애벌레의 핵심 먹이",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "mistaken",
+    "revision": "2026-08-30 04:44:43.647642+00",
+    "context": {
+      "meaning_ko": "잘못된",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The article rests on a mistaken belief about the treaty.",
+          "meaning": "잘못된",
+          "v_level": 7,
+          "example_ko": "그 기사는 조약에 대한 잘못된 믿음에 근거하고 있다."
+        },
+        {
+          "pos": "adjective",
+          "example": "If you think I agreed to that, you are badly mistaken.",
+          "meaning": "(사람이) 잘못 알고 있는, 착각한 (you are mistaken)",
+          "v_level": 6,
+          "example_ko": "내가 거기 동의했다고 생각한다면 크게 잘못 알고 있는 것이다."
+        },
+        {
+          "pos": "adjective",
+          "example": "He was arrested through mistaken identity and released the same day.",
+          "meaning": "사람·사물을 잘못 알아본 (mistaken identity 오인)",
+          "v_level": 8,
+          "example_ko": "그는 다른 사람으로 오인되어 체포되었다가 그날로 풀려났다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "잘못된",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(사람이) 잘못 알고 있는, 착각한 (you are mistaken)",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adjective",
+          "v_level": 8,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "사람·사물을 잘못 알아본 (mistaken identity 오인)",
+          "sense_idx": 2
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "I was mistaken about the time of the meeting.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "사람이 틀렸을 때는 I was mistaken 이고, 사물이 틀렸을 때는 wrong 을 쓴다. mistaken about + 대상 구조이며 mistake 는 명사·동사로 형태가 다르다."
+    },
+    "new_values": {
+      "korean_learner_note": "사람이 잘못 알고 있을 때 be mistaken about ~을 쓴다. a mistaken belief처럼 생각·판단이 잘못됐다는 뜻으로 명사를 꾸밀 수도 있다. mistake는 명사와 동사로도 쓰인다."
+    }
+  },
+  {
+    "word": "nato",
+    "revision": "2026-08-29 17:28:22.220069+00",
+    "context": {
+      "meaning_ko": "북대서양 조약 기구",
+      "senses": [
+        {
+          "pos": "abbreviation",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "북대서양 조약 기구, NATO",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "abbreviation",
+      "primary_pos": "abbreviation",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "Several nato countries sent tents and blankets after the earthquake.",
+      "meanings_ko": [
+        {
+          "pos": "abbreviation",
+          "example": "Several nato countries sent tents and blankets after the earthquake.",
+          "meaning": "북대서양 조약 기구, NATO",
+          "example_ko": "북대서양 조약 기구 소속 여러 나라가 지진 이후 텐트와 담요를 보냈다."
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "Several NATO countries sent tents and blankets after the earthquake.",
+      "meanings_ko": [
+        {
+          "pos": "abbreviation",
+          "example": "Several NATO countries sent tents and blankets after the earthquake.",
+          "meaning": "북대서양 조약 기구, NATO",
+          "example_ko": "북대서양 조약 기구 소속 여러 나라가 지진 이후 텐트와 담요를 보냈다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "neuroticism",
+    "revision": "2026-09-06 02:43:54.706318+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "High neuroticism made her worry about very small things for days.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "신경증, 신경과민",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "High neuroticism made her worry about very small things for days.",
+          "meaning": "신경증, 신경과민",
+          "v_level": 9,
+          "example_ko": "신경과민이 심한 탓에 그녀는 아주 사소한 일로 며칠씩 걱정했다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "신경증적 성향; 신경증, 신경과민",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "High neuroticism made her worry about very small things for days.",
+          "meaning": "신경증적 성향; 신경증, 신경과민",
+          "v_level": 9,
+          "example_ko": "신경증적 성향이 높은 그녀는 아주 사소한 일로도 며칠씩 걱정했다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "nineteen",
+    "revision": "2026-09-01 05:11:52.726948+00",
+    "context": {
+      "meaning_ko": "19, 열아홉",
+      "meanings_ko": [
+        {
+          "pos": "determiner",
+          "example": "My brother is nineteen this year.",
+          "meaning": "19, 열아홉",
+          "v_level": 1,
+          "example_ko": "내 남동생은 올해 열아홉 살이다."
+        }
+      ],
+      "senses": [],
+      "pos": "determiner",
+      "primary_pos": "determiner",
+      "example_en": "My brother is nineteen this year.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "nine 의 e 를 그대로 두지만 ninth(아홉 번째) 와 ninety(90) 에서는 e 가 빠진다. nineth(x)·ninty(x)."
+    },
+    "new_values": {
+      "korean_learner_note": "nineteen과 ninety에는 nine의 e가 남는다. ninth에서는 e가 빠지므로 nineth와 ninty로 적지 않도록 구별한다."
+    }
+  },
+  {
+    "word": "nosocomial",
+    "revision": "2026-09-06 01:55:28.343223+00",
+    "context": {
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "Hand hygiene is the most effective measure to prevent nosocomial infections.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "병원에서 감염된, 병원성의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Hand hygiene is the most effective measure to prevent nosocomial infections.",
+          "meaning": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+          "example_ko": "손 위생은 병원 내 감염을 막는 가장 효과적인 방법이다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "병원 내에서 발생하거나 획득된, 원내 감염의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Hand hygiene is the most effective measure to prevent nosocomial infections.",
+          "meaning": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의",
+          "example_ko": "손 위생은 병원 내 감염을 막는 가장 효과적인 방법이다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "obelisk",
+    "revision": "2026-09-01 05:11:57.017775+00",
+    "context": {
+      "meaning_ko": "오벨리스크 (사면 기둥형 기념비)",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "A granite obelisk stands at the centre of the square as a war memorial.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A granite obelisk stands at the centre of the square as a war memorial.",
+          "meaning": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+          "example_ko": "광장 한가운데에 전쟁 기념물로 화강암 오벨리스크가 서 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A granite obelisk stands at the centre of the square as a war memorial.",
+          "meaning": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래",
+          "example_ko": "광장 한가운데에 전쟁 기념물로 화강암 오벨리스크가 서 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "patients",
+    "revision": "2026-08-29 15:45:43.641357+00",
+    "context": {
+      "meaning_ko": "환자들",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The doctor sees about thirty patients every day at the clinic.",
+          "meaning": "환자들 (patient의 복수형)",
+          "v_level": 2,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "people receiving medical treatment",
+          "sense_ko": "환자들 (patient의 복수형)",
+          "example_ko": "그 의사는 병원에서 매일 서른 명 정도의 환자를 진료한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": "people receiving medical treatment",
+          "sense_ko": "환자들 (patient의 복수형)",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The doctor sees about thirty patients every day at the clinic.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "형용사 'patient(인내심 있는)'와 발음·철자가 같으니 문맥으로 구분한다."
+    },
+    "new_values": {
+      "korean_learner_note": "patients는 명사 patient의 복수형이다. 형용사 patient(인내심 있는)와 달리 끝에 s가 붙고 /s/ 소리도 난다."
+    }
+  },
+  {
+    "word": "pedophilia",
+    "revision": "2026-09-01 05:12:07.373068+00",
+    "context": {
+      "meaning_ko": "소아성애",
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "The law treats pedophilia as a serious crime.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The law treats pedophilia as a serious crime.",
+          "meaning": "소아성애",
+          "v_level": 8,
+          "example_ko": "법은 소아성애를 중대한 범죄로 다룬다."
+        }
+      ],
+      "korean_learner_note": "영국식 철자는 paedophilia 입니다. -philia 가 붙었다고 단순히 좋아함으로 옮기면 안 되며 범죄를 가리킵니다."
+    },
+    "new_values": {
+      "example_en": "Pedophilia involves sexual interest in prepubescent children.",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Pedophilia involves sexual interest in prepubescent children.",
+          "meaning": "소아성애",
+          "v_level": 8,
+          "example_ko": "소아성애는 사춘기 이전 아동에 대한 성적 관심을 수반한다."
+        }
+      ],
+      "korean_learner_note": "영국식 철자는 paedophilia다. 사춘기 이전 아동에 대한 성적 관심을 가리키는 말이며, 그 용어 자체를 실제 성범죄 행위와 동일시하지 않는다."
+    }
+  },
+  {
+    "word": "plaint",
+    "revision": "2026-08-30 00:35:12.421801+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Her mournful plaint echoed through the empty halls.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "(문어) 한탄, 비탄; (법률) 고소장",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A low plaint rose from the mourners at the graveside.",
+          "meaning": "(문어) 한탄, 슬픈 호소",
+          "example_ko": "무덤가의 조문객들에게서 나지막한 한탄이 흘러나왔다."
+        },
+        {
+          "pos": "noun",
+          "example": "The clerk stamped the plaint and set a date for the hearing.",
+          "meaning": "(영국 법률) 민사 소송의 고소장",
+          "example_ko": "서기는 고소장에 도장을 찍고 심리 날짜를 정했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(문어) 한탄, 슬픈 호소",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(영국 법률) 민사 소송의 고소장",
+          "sense_idx": 1
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "(문어) 한탄, 비탄; (법률) 소장",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A low plaint rose from the mourners at the graveside.",
+          "meaning": "(문어) 한탄, 슬픈 호소",
+          "example_ko": "무덤가의 조문객들에게서 나지막한 한탄이 흘러나왔다."
+        },
+        {
+          "pos": "noun",
+          "example": "The clerk stamped the plaint and set a date for the hearing.",
+          "meaning": "(영국 법률) 민사 소송의 소장",
+          "example_ko": "서기는 소장에 도장을 찍고 심리 날짜를 정했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(문어) 한탄, 슬픈 호소",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(영국 법률) 민사 소송의 소장",
+          "sense_idx": 1
+        }
+      ]
+    }
+  },
+  {
+    "word": "pleasanter",
+    "revision": "2026-08-30 00:20:17.750798+00",
+    "context": {
+      "meaning_ko": "더 즐거운",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The weather is pleasanter today than yesterday.",
+          "meaning": "더 즐거운 (pleasant의 비교급)",
+          "example_ko": "오늘 날씨가 어제보다 더 좋다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "더 즐거운 (pleasant의 비교급)",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The weather is pleasanter today than yesterday.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "문어·구식 비교급이다. 현대 표준은 more pleasant 이고 시험 답도 그쪽이다."
+    },
+    "new_values": {
+      "korean_learner_note": "pleasant의 비교급으로 pleasanter와 more pleasant를 모두 쓸 수 있다. 어느 형태를 고를지는 문맥과 문장의 리듬에 따라 달라진다."
+    }
+  },
+  {
+    "word": "plod",
+    "revision": "2026-09-01 05:12:11.650188+00",
+    "context": {
+      "meaning_ko": "터덜터덜 무겁게 걷다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The soldiers plodded through deep mud toward the camp.",
+          "meaning": "터덜터덜 무겁게 걷다",
+          "v_level": 6,
+          "example_ko": "병사들은 깊은 진창을 터덜터덜 헤치며 야영지로 향했다."
+        },
+        {
+          "pos": "noun",
+          "example": "We started at a brisk walk and ended at a plod.",
+          "meaning": "무겁고 느린 걸음",
+          "v_level": 6,
+          "example_ko": "우리는 경쾌한 걸음으로 출발했지만 마지막에는 무겁고 느린 걸음이 되었다."
+        },
+        {
+          "pos": "verb",
+          "example": "On Sundays I keep plodding along at my job.",
+          "meaning": "(지루한 일을) 꾸준히 힘겹게 해 나가다",
+          "v_level": 7,
+          "example_ko": "일요일에도 나는 내 일을 꾸준히 힘겹게 이어 간다."
+        },
+        {
+          "pos": "noun",
+          "example": "A local plod stopped us to ask where we were going.",
+          "meaning": "(영국 구어) 평범한 순찰 경찰관 (PC Plod에서; 사용 주의)",
+          "v_level": 9,
+          "example_ko": "동네 순경 한 명이 우리를 세워 어디 가는 길이냐고 물었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "터덜터덜 무겁게 걷다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 6,
+          "examples": [
+            "We started at a brisk walk and ended at a plod."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "무겁고 느린 걸음",
+          "sense_idx": 1
+        },
+        {
+          "pos": "verb",
+          "v_level": 7,
+          "examples": [
+            "On Sundays I keep plodding along at my job."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(지루한 일을) 꾸준히 힘겹게 해 나가다",
+          "sense_idx": 2
+        },
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(영국 구어) 평범한 순찰 경찰관 (PC Plod에서; 사용 주의)",
+          "sense_idx": 3
+        }
+      ],
+      "pos": "verb",
+      "example_en": "The tired horse began to plod slowly up the muddy hill.",
+      "example_ko": null
+    },
+    "old_values": {
+      "primary_pos": "noun",
+      "korean_learner_note": "동사 표제어지만 예문은 터덜터덜 걷는 길이라는 명사 용법이다. 동사로는 plod along·plod on 처럼 방향어와 함께 쓴다."
+    },
+    "new_values": {
+      "primary_pos": "verb",
+      "korean_learner_note": "대표 예문의 to plod는 '터덜터덜 걷다'라는 동사 용법이다. plod through the mud처럼 방향·장소 표현과 함께 쓰며, a plod는 무겁고 느린 걸음을 뜻하는 명사 용법이다."
+    }
+  },
+  {
+    "word": "predominantly",
+    "revision": "2026-08-30 04:45:16.645228+00",
+    "context": {
+      "senses": [],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "The area is predominantly residential.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "우세하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "The area is predominantly residential.",
+          "meaning": "우세하게",
+          "v_level": 8,
+          "example_ko": "그 지역은 주로 주거 지역이다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "주로, 대부분; 우세하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "The area is predominantly residential.",
+          "meaning": "주로, 대부분; 우세하게",
+          "v_level": 8,
+          "example_ko": "그 지역은 주로 주거 지역이다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "prevalence",
+    "revision": "2026-08-30 00:20:26.510906+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The survey measured the prevalence of colds during the winter months.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "보급, 유행",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The survey measured the prevalence of colds during the winter months.",
+          "meaning": "보급, 유행",
+          "v_level": 7,
+          "example_ko": "그 조사는 겨울철에 감기가 얼마나 유행하는지를 측정했다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "보급, 유행; (역학) 유병률",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The survey measured the prevalence of colds during the winter months.",
+          "meaning": "보급, 유행; (역학) 유병률",
+          "v_level": 7,
+          "example_ko": "그 조사는 겨울철에 감기가 얼마나 유행하는지를 측정했다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "principality",
+    "revision": "2026-08-29 16:43:23.939152+00",
+    "context": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "Monaco is a small principality on the Mediterranean coast.",
+          "meaning": "공국",
+          "example_ko": "모나코는 지중해 연안의 작은 공국이다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "n.",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "공국",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "Monaco is a small principality on the Mediterranean coast.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "공국 (공작이 다스리는 나라)"
+    },
+    "new_values": {
+      "meaning_ko": "공국 (prince가 통치하는 나라)"
+    }
+  },
+  {
+    "word": "prominently",
+    "revision": "2026-08-30 00:20:28.868308+00",
+    "context": {
+      "senses": [],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "Her photograph was displayed prominently in the hall.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "저명하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "Her photograph was displayed prominently in the hall.",
+          "meaning": "저명하게",
+          "v_level": 7,
+          "example_ko": "그녀의 사진이 복도에서 눈에 잘 띄는 자리에 걸려 있었다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "눈에 잘 띄게, 두드러지게; 저명하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "Her photograph was displayed prominently in the hall.",
+          "meaning": "눈에 잘 띄게, 두드러지게; 저명하게",
+          "v_level": 7,
+          "example_ko": "그녀의 사진이 복도에서 눈에 잘 띄는 자리에 걸려 있었다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "rapidly",
+    "revision": "2026-09-01 05:12:20.908751+00",
+    "context": {
+      "meaning_ko": "빠르게, 신속히",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "The situation is changing rapidly.",
+          "meaning": "빠르게, 신속히",
+          "example_ko": "상황이 빠르게 변하고 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adverb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "빠르게, 신속히",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "The situation is changing rapidly.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "변화·증가·성장의 속도에 어울린다. 사람이 빨리 걷거나 말한다는 뜻으로 쓰면 어색하고 그때는 quickly·fast를 쓴다."
+    },
+    "new_values": {
+      "korean_learner_note": "빠른 변화·증가·성장을 말할 때 자주 쓴다. 동작이 빠르다는 뜻으로도 쓰므로 speak rapidly처럼 말하는 속도를 나타낼 수도 있다."
+    }
+  },
+  {
+    "word": "recount",
+    "revision": "2026-08-30 05:41:23.768223+00",
+    "context": {
+      "meaning_ko": "자세히 이야기하다; 다시 세다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The old man recounted the tale of how he caught the big fish.",
+          "meaning": "자세히 이야기하다, 이야기해 들려주다",
+          "v_level": 3,
+          "example_ko": "노인은 큰 물고기를 잡았던 이야기를 자세히 들려주었다."
+        },
+        {
+          "pos": "verb",
+          "meaning": "다시 세다, 재검표하다",
+          "v_level": 4
+        },
+        {
+          "pos": "noun",
+          "example": "The losing candidate asked for a recount of the votes.",
+          "meaning": "재검표, 재계산",
+          "v_level": 3,
+          "example_ko": "낙선한 후보는 표를 다시 세어 달라고 요구했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 3,
+          "examples": [
+            "The old man recounted the tale of how he caught the big fish."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "자세히 이야기하다; 다시 세다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 3,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "재검표, 재계산",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "Please recount the events of that night.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "붙여 쓴 recount 는 '자세히 이야기하다', 하이픈을 넣은 re-count 는 '다시 세다'로 강세와 뜻이 갈린다."
+    },
+    "new_values": {
+      "korean_learner_note": "recount는 '자세히 이야기하다'와 '다시 세다' 두 동사 뜻이 있다. 다시 세다는 뜻을 re-count로 구별해 적기도 하지만, 붙여 쓴 recount에도 그 뜻이 있다. 재검표를 뜻하는 명사 용법도 구별한다."
+    }
+  },
+  {
+    "word": "redshift",
+    "revision": "2026-09-06 03:05:44.64883+00",
+    "context": {
+      "meaning_ko": "(천문) 적색편이",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The galaxy's high redshift suggests it is moving away from us at great speed.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The galaxy's high redshift suggests it is moving away from us at great speed.",
+          "meaning": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+          "examples": [],
+          "register": "formal",
+          "sense_en": "the displacement of spectral lines toward longer wavelengths in light from receding objects",
+          "sense_ko": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+          "example_ko": "그 은하의 높은 적색편이는 은하가 우리에게서 매우 빠르게 멀어지고 있음을 시사한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "formal",
+          "sense_en": "the displacement of spectral lines toward longer wavelengths in light from receding objects",
+          "sense_ko": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The galaxy's high redshift suggests it is moving away from us at great speed.",
+          "meaning": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상",
+          "examples": [],
+          "register": "formal",
+          "sense_en": "the displacement of spectral lines toward longer wavelengths in light from receding objects",
+          "sense_ko": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상",
+          "example_ko": "그 은하의 높은 적색편이는 은하가 우리에게서 매우 빠르게 멀어지고 있음을 시사한다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "formal",
+          "sense_en": "the displacement of spectral lines toward longer wavelengths in light from receding objects",
+          "sense_ko": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "reintegration",
+    "revision": "2026-08-30 00:34:01.304157+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The reintegration of soldiers into civilian life takes time.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "통합",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The reintegration of soldiers into civilian life takes time.",
+          "meaning": "통합",
+          "v_level": 7,
+          "example_ko": "군인들이 민간인 생활에 다시 통합되는 데는 시간이 걸린다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "재통합, 재편입",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The reintegration of soldiers into civilian life takes time.",
+          "meaning": "재통합, 재편입",
+          "v_level": 7,
+          "example_ko": "군인들이 민간인 생활에 다시 통합되는 데는 시간이 걸린다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "reminiscent",
+    "revision": "2026-08-30 00:34:02.262496+00",
+    "context": {
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The smell of the kitchen was reminiscent of holidays at the seaside.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "추억을 떠올리는, 향수의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The smell of the kitchen was reminiscent of holidays at the seaside.",
+          "meaning": "추억을 떠올리는, 향수의",
+          "v_level": 7,
+          "example_ko": "부엌 냄새가 바닷가에서 보낸 휴가를 떠올리게 했다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "~을 연상시키는; 추억을 떠올리는, 향수의",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The smell of the kitchen was reminiscent of holidays at the seaside.",
+          "meaning": "~을 연상시키는; 추억을 떠올리는, 향수의",
+          "v_level": 7,
+          "example_ko": "부엌 냄새가 바닷가에서 보낸 휴가를 떠올리게 했다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "rhythmic",
+    "revision": "2026-08-30 00:34:06.291131+00",
+    "context": {
+      "meaning_ko": "율동적인, 리드미컬한",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The rhythmic clapping filled the room.",
+          "meaning": "율동적인, 리드미컬한",
+          "v_level": 7,
+          "example_ko": "율동적인 박수 소리가 방을 가득 채웠다."
+        }
+      ],
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The rhythmic clapping filled the room.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "철자에 모음 글자가 y 뿐입니다. [리드믹]으로 소리 내고, 첫 th 는 발음하지 않습니다."
+    },
+    "new_values": {
+      "korean_learner_note": "rhythm에 -ic가 붙어 rhythmic이 되므로 끝부분의 i도 빠뜨리지 않는다. th는 묵음이 아니라 /ð/로 발음한다."
+    }
+  },
+  {
+    "word": "ribulose",
+    "revision": "2026-09-06 01:33:54.912198+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The enzyme attaches carbon dioxide to ribulose bisphosphate.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The enzyme attaches carbon dioxide to ribulose bisphosphate.",
+          "meaning": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+          "example_ko": "그 효소는 이산화탄소를 리불로스 이인산에 붙인다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "리불로스 (탄소 다섯 개짜리 당)",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The enzyme attaches carbon dioxide to ribulose bisphosphate.",
+          "meaning": "리불로스 (탄소 다섯 개짜리 당)",
+          "example_ko": "그 효소는 이산화탄소를 리불로스 이인산에 붙인다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "seriousness",
+    "revision": "2026-09-01 05:12:45.166111+00",
+    "context": {
+      "senses": [],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The seriousness of the situation became clear.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "진지함",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The seriousness of the situation became clear.",
+          "meaning": "진지함",
+          "v_level": 2,
+          "example_ko": "상황의 심각함이 분명해졌다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "진지함; 심각성, 중대함",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The seriousness of the situation became clear.",
+          "meaning": "진지함; 심각성, 중대함",
+          "v_level": 2,
+          "example_ko": "상황의 심각함이 분명해졌다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "si",
+    "revision": "2026-09-01 05:16:23.812996+00",
+    "context": {
+      "meaning_ko": "국제단위계 (SI)",
+      "meanings_ko": [
+        {
+          "pos": "abbreviation",
+          "meaning": "(과학) 국제단위계 (SI, Système International d'Unités; 미터·킬로그램·초 등 국제 표준 단위 체계)"
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(과학) 국제단위계 (SI, Système International d'Unités; 미터·킬로그램·초 등 국제 표준 단위 체계)",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "abbreviation",
+      "primary_pos": "abbreviation",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "Today the United States is the only country in the world not totally committed to the Systeme International d'Unites"
+    },
+    "new_values": {
+      "example_en": "Scientists use SI units to report their measurements."
+    }
+  },
+  {
+    "word": "sickeningly",
+    "revision": "2026-09-06 02:44:09.733504+00",
+    "context": {
+      "meaning_ko": "역겹게, 메스껍게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "meaning": "역겹게, 메스껍게",
+          "v_level": 8
+        }
+      ],
+      "senses": [],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "the beggar was disgustingly filthy"
+    },
+    "new_values": {
+      "example_en": "The film included sickeningly violent scenes."
+    }
+  },
+  {
+    "word": "siliceous",
+    "revision": "2026-09-01 05:12:52.572654+00",
+    "context": {
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The siliceous shells of diatoms form a fine sediment on the seabed.",
+          "meaning": "실리카(이산화규소)를 포함하거나 그 성질을 띤",
+          "example_ko": "규조류의 규질 껍데기는 해저에 고운 퇴적물을 이룬다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "실리카(이산화규소)를 포함하거나 그 성질을 띤",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The siliceous shells of diatoms form a fine sediment on the seabed.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "규소(실리카)를 함유한, 규질의"
+    },
+    "new_values": {
+      "meaning_ko": "실리카(이산화규소)를 함유한, 규질의"
+    }
+  },
+  {
+    "word": "spar",
+    "revision": "2026-09-01 05:12:58.757683+00",
+    "context": {
+      "meaning_ko": "스파링하다, 연습 삼아 가볍게 치고받다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The two fighters spar every morning before breakfast.",
+          "meaning": "스파링하다, 연습 삼아 가볍게 치고받다",
+          "v_level": 9,
+          "example_ko": "두 선수는 아침 식사 전에 매일 스파링을 한다."
+        },
+        {
+          "pos": "verb",
+          "example": "The candidates sparred over taxes throughout the entire debate.",
+          "meaning": "말다툼하다, 옥신각신하다",
+          "v_level": 9,
+          "example_ko": "후보들은 토론 내내 세금 문제로 옥신각신했다."
+        },
+        {
+          "pos": "noun",
+          "example": "The crew tied a long wooden spar to the deck.",
+          "meaning": "(배의) 돛대·활대 등에 쓰는 굵고 긴 나무, 원재",
+          "v_level": 11,
+          "example_ko": "선원들이 긴 나무 원재를 갑판에 묶었다."
+        },
+        {
+          "pos": "noun",
+          "example": "Engineers checked the wing spar for cracks after the flight.",
+          "meaning": "(항공기 날개의) 날개보, 스파",
+          "v_level": 11,
+          "example_ko": "기술자들은 비행이 끝난 뒤 날개보에 균열이 있는지 점검했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "스파링하다, 연습 삼아 가볍게 치고받다",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "말다툼하다, 옥신각신하다",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 11,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(배의) 돛대·활대 등에 쓰는 굵고 긴 나무, 원재",
+          "sense_idx": 2
+        },
+        {
+          "pos": "noun",
+          "v_level": 11,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(항공기 날개의) 날개보, 스파",
+          "sense_idx": 3
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "The boxer will spar with a lighter partner before the title fight.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "권투에서는 spar with ~ 로 with 를 붙인다. 예문처럼 배의 '활대'라는 전혀 다른 명사 뜻이 있어 문맥으로 갈라야 한다."
+    },
+    "new_values": {
+      "korean_learner_note": "대표 예문의 spar with a partner는 상대와 가볍게 치고받으며 권투 연습을 한다는 동사 용법이다. spar는 배의 돛대·활대에 쓰는 긴 원재나 항공기 날개보를 뜻하는 명사로도 쓰인다."
+    }
+  },
+  {
+    "word": "stupefy",
+    "revision": "2026-09-01 05:13:10.506127+00",
+    "context": {
+      "meaning_ko": "멍하게 하다, 깜짝 놀라게 하다",
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "The sheer scale of the disaster seemed to stupefy everyone watching the news.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The sheer scale of the disaster seemed to stupefy everyone watching the news.",
+          "meaning": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+          "example_ko": "재난의 엄청난 규모는 뉴스를 지켜보는 모든 사람을 멍하게 만드는 듯했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "The sheer scale of the disaster seemed to stupefy everyone watching the news.",
+          "meaning": "충격·약물로 정신을 잃거나 멍한 상태로 만들다",
+          "example_ko": "재난의 엄청난 규모는 뉴스를 지켜보는 모든 사람을 멍하게 만드는 듯했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "충격·약물로 정신을 잃거나 멍한 상태로 만들다",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "suitable",
+    "revision": "2026-09-01 05:13:12.225091+00",
+    "context": {
+      "meaning_ko": "적합한, 알맞은",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "This dress is suitable for the occasion.",
+          "meaning": "적합한, 알맞은",
+          "v_level": 2,
+          "example_ko": "이 원피스는 그 자리에 적합하다."
+        }
+      ],
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "This dress is suitable for the occasion.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "용도·대상은 suitable for, 상황은 suitable to 로 받는다. 전치사 없이 명사를 바로 붙이지 않는다."
+    },
+    "new_values": {
+      "korean_learner_note": "적합한 대상·용도·상황을 말할 때 suitable for ~를 자주 쓴다. suitable to ~도 가능하며, 상황이면 반드시 to를 써야 하는 것은 아니다. a suitable dress처럼 명사 앞에서도 쓸 수 있다."
+    }
+  },
+  {
+    "word": "suspicious",
+    "revision": "2026-09-01 05:13:13.795779+00",
+    "context": {
+      "meaning_ko": "수상한, 의심스러운",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The neighbors reported a suspicious van parked outside all night.",
+          "meaning": "수상한, 의심스러운",
+          "v_level": 3,
+          "example_ko": "이웃들은 밤새 밖에 세워져 있던 수상한 승합차를 신고했다."
+        },
+        {
+          "pos": "adjective",
+          "example": "She grew suspicious of his excuses and checked the story herself.",
+          "meaning": "의심하는, 의심을 품은, 못 미더워하는",
+          "v_level": 4,
+          "example_ko": "그녀는 그의 변명이 못 미더워져 직접 사실을 확인했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "v_level": 3,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "수상한, 의심스러운",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 4,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "의심하는, 의심을 품은, 못 미더워하는",
+          "sense_idx": 1
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The security guard noticed a suspicious package left near the entrance.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "방향이 둘이다 — 사람이 주어면 '의심하는'(suspicious of him), 사물이 주어면 '수상한'(a suspicious package). 문맥으로 갈라 읽어야 한다."
+    },
+    "new_values": {
+      "korean_learner_note": "'수상한'과 '의심하는' 두 방향으로 쓰인다. suspicious of ~는 '~을 의심하는' 뜻이며, a suspicious person처럼 사람 자체가 수상하다는 뜻도 가능하므로 문맥으로 구별한다."
+    }
+  },
+  {
+    "word": "systematic",
+    "revision": "2026-09-01 05:13:15.476876+00",
+    "context": {
+      "meaning_ko": "체계적인",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "He took a systematic approach to solving the problem.",
+          "meaning": "체계적인",
+          "v_level": 2,
+          "example_ko": "그는 그 문제를 푸는 데 체계적인 방식을 택했다."
+        }
+      ],
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "He took a systematic approach to solving the problem.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "systemic(체계 전체에 퍼진)과 한 글자 차이로 뜻이 다르다. 빠짐없이 순서대로 하는 방식이 systematic."
+    },
+    "new_values": {
+      "korean_learner_note": "systemic(체계 전체에 퍼진)과 철자·뜻을 구별한다. systematic에서 at 두 글자를 빼면 systemic이 된다. systematic은 정해진 방법이나 계획에 따라 체계적으로 하는 것을 뜻한다."
+    }
+  },
+  {
+    "word": "tarsus",
+    "revision": "2026-09-06 07:17:54.507607+00",
+    "context": {
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The orthopedist explained that the fracture involved one of the bones of the tarsus.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The runner broke a bone in the tarsus during the race.",
+          "meaning": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+          "v_level": 9,
+          "example_ko": "그 주자는 경기 도중 발목뼈 하나가 부러졌다."
+        },
+        {
+          "pos": "noun",
+          "example": "The surgeon stitched the tarsus to restore the eyelid's shape.",
+          "meaning": "눈꺼풀 판 — 눈꺼풀 모양을 유지해 주는 단단한 결합 조직",
+          "v_level": 10,
+          "example_ko": "외과의는 눈꺼풀 모양을 되살리려고 눈꺼풀 판을 꿰맸다."
+        },
+        {
+          "pos": "noun",
+          "example": "A fly tastes sugar through hairs on its tarsus.",
+          "meaning": "(곤충·절지동물) 발마디 — 다리 맨 끝의 여러 작은 마디로 이루어져 발톱으로 끝나는 부분",
+          "v_level": 11,
+          "example_ko": "파리는 발마디에 난 털로 단맛을 느낀다."
+        },
+        {
+          "pos": "noun",
+          "example": "The bird's long tarsus lets it wade through deep water.",
+          "meaning": "(조류·파충류) 부척 — 다리의 정강이 아랫부분",
+          "v_level": 11,
+          "example_ko": "그 새는 긴 부척 덕분에 깊은 물속을 걸어 다닐 수 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 10,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "눈꺼풀 판 — 눈꺼풀 모양을 유지해 주는 단단한 결합 조직",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 11,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(곤충·절지동물) 발마디 — 다리 맨 끝의 여러 작은 마디로 이루어져 발톱으로 끝나는 부분",
+          "sense_idx": 2
+        },
+        {
+          "pos": "noun",
+          "v_level": 11,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(조류·파충류) 부척 — 다리의 정강이 아랫부분",
+          "sense_idx": 3
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The runner broke a bone in the tarsus during the race.",
+          "meaning": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+          "v_level": 9,
+          "example_ko": "그 주자는 경기 도중 발목뼈 하나가 부러졌다."
+        },
+        {
+          "pos": "noun",
+          "example": "The surgeon stitched the tarsus to restore the eyelid's shape.",
+          "meaning": "눈꺼풀 판 — 눈꺼풀 모양을 유지해 주는 단단한 결합 조직",
+          "v_level": 10,
+          "example_ko": "외과의는 눈꺼풀 모양을 되살리려고 눈꺼풀 판을 꿰맸다."
+        },
+        {
+          "pos": "noun",
+          "example": "A fly tastes sugar through hairs on its tarsus.",
+          "meaning": "(곤충·절지동물) 발마디 — 다리 맨 끝의 여러 작은 마디로 이루어져 발톱으로 끝나는 부분",
+          "v_level": 11,
+          "example_ko": "파리는 발마디에 난 털로 단맛을 느낀다."
+        },
+        {
+          "pos": "noun",
+          "example": "The bird's long tarsus lets it wade through deep water.",
+          "meaning": "(조류·파충류) 부척 — 다리의 정강이 아랫부분",
+          "v_level": 11,
+          "example_ko": "그 새는 긴 부척 덕분에 깊은 물속을 걸어 다닐 수 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 9,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 10,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "눈꺼풀 판 — 눈꺼풀 모양을 유지해 주는 단단한 결합 조직",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 11,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(곤충·절지동물) 발마디 — 다리 맨 끝의 여러 작은 마디로 이루어져 발톱으로 끝나는 부분",
+          "sense_idx": 2
+        },
+        {
+          "pos": "noun",
+          "v_level": 11,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(조류·파충류) 부척 — 다리의 정강이 아랫부분",
+          "sense_idx": 3
+        }
+      ]
+    }
+  },
+  {
+    "word": "telling",
+    "revision": "2026-09-01 05:13:26.341067+00",
+    "context": {
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "She spent the evening telling stories to her grandchildren.",
+          "meaning": "telling — tell의 현재분사 (말하면서)",
+          "v_level": 1,
+          "example_ko": "그녀는 저녁 내내 손주들에게 이야기를 들려주었다."
+        },
+        {
+          "pos": "adjective",
+          "example": "His silence at that moment was a telling detail.",
+          "meaning": "의미심장한, 많은 것을 말해 주는 (a telling detail)",
+          "v_level": 7,
+          "example_ko": "그 순간의 침묵은 많은 것을 말해 주는 대목이었다."
+        },
+        {
+          "pos": "noun",
+          "example": "There is no telling how long the repairs will take.",
+          "meaning": "말하기, 이야기함 (there is no telling ~ 알 도리가 없다)",
+          "v_level": 5,
+          "example_ko": "수리가 얼마나 걸릴지는 알 도리가 없다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 1,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "telling — tell의 현재분사 (말하면서)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "adjective",
+          "v_level": 7,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "의미심장한, 많은 것을 말해 주는 (a telling detail)",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 5,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "말하기, 이야기함 (there is no telling ~ 알 도리가 없다)",
+          "sense_idx": 2
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "She was telling her friends about her exciting summer trip.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "telling; (형용사) 의미심장한, 많은 것을 말해 주는"
+    },
+    "new_values": {
+      "meaning_ko": "말하는, 이야기하는 (tell의 현재분사); (형용사) 의미심장한, 많은 것을 말해 주는"
+    }
+  },
+  {
+    "word": "terabyte",
+    "revision": "2026-09-06 07:04:38.289969+00",
+    "context": {
+      "meaning_ko": "테라바이트(약 1조 바이트의 데이터 단위, 기호 TB)",
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "The new hard drive can store up to four terabytes of data.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The new hard drive can store up to four terabytes of data.",
+          "meaning": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+          "example_ko": "그 새 하드 드라이브는 최대 4테라바이트의 데이터를 저장할 수 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+          "sense_idx": 0
+        }
+      ]
+    },
+    "new_values": {
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "The new hard drive can store up to four terabytes of data.",
+          "meaning": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)",
+          "example_ko": "그 새 하드 드라이브는 최대 4테라바이트의 데이터를 저장할 수 있다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)",
+          "sense_idx": 0
+        }
+      ]
+    }
+  },
+  {
+    "word": "unattended",
+    "revision": "2026-08-30 00:48:29.142426+00",
+    "context": {
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "Do not leave your bag unattended anywhere in the station.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "곁에 없는, 돌보지 않는",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Do not leave your bag unattended anywhere in the station.",
+          "meaning": "곁에 없는, 돌보지 않는",
+          "v_level": 7,
+          "example_ko": "역 안 어디에서도 가방을 곁에서 떨어뜨려 놓지 마세요."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "지켜보는 사람이 없는, 돌봄을 받지 않는",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "Do not leave your bag unattended anywhere in the station.",
+          "meaning": "지켜보는 사람이 없는, 돌봄을 받지 않는",
+          "v_level": 7,
+          "example_ko": "역 안 어디에서도 가방을 곁에서 떨어뜨려 놓지 마세요."
+        }
+      ]
+    }
+  },
+  {
+    "word": "understood",
+    "revision": "2026-08-30 01:29:44.110355+00",
+    "context": {
+      "meaning_ko": "이해했다, 알아들었다 (understand의 과거·과거분사)",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "She understood the problem as soon as he drew the diagram.",
+          "meaning": "이해했다, 알아들었다 (understand의 과거·과거분사)",
+          "v_level": 1,
+          "example_ko": "그가 그림을 그려 주자 그녀는 곧바로 문제를 이해했다."
+        },
+        {
+          "pos": "verb",
+          "example": "I understood that the meeting had been moved to Friday.",
+          "meaning": "(~라고) 알고 있었다, 전해 들었다",
+          "v_level": 3,
+          "example_ko": "나는 회의가 금요일로 옮겨졌다고 알고 있었다."
+        },
+        {
+          "pos": "adjective",
+          "example": "It was understood between them that neither would mention the money.",
+          "meaning": "(말하지 않아도) 서로 양해된, 암묵적으로 합의된",
+          "v_level": 5,
+          "example_ko": "둘 다 돈 이야기는 꺼내지 않기로 서로 암묵적으로 양해되어 있었다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "verb",
+          "v_level": 1,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "이해했다, 알아들었다 (understand의 과거·과거분사)",
+          "sense_idx": 0
+        },
+        {
+          "pos": "verb",
+          "v_level": 3,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(~라고) 알고 있었다, 전해 들었다",
+          "sense_idx": 1
+        },
+        {
+          "pos": "adjective",
+          "v_level": 5,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "(말하지 않아도) 서로 양해된, 암묵적으로 합의된",
+          "sense_idx": 2
+        }
+      ],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "She understood the instructions at once and started the experiment.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "예문의 the understood provisos 는 '말하지 않아도 통하는(암묵의)'이라는 형용사 쓰임이라 '이해했다'는 과거형 풀이와 어긋난다."
+    },
+    "new_values": {
+      "korean_learner_note": "understand의 과거형·과거분사다. 대표 예문의 She understood는 '그녀가 이해했다'라는 과거형이다. it was understood that ~는 문맥에 따라 '~하기로 서로 양해되어 있었다'라는 뜻도 된다."
+    }
+  },
+  {
+    "word": "unlearn",
+    "revision": "2026-08-30 00:48:36.70065+00",
+    "context": {
+      "senses": [],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "He had to unlearn some bad habits before he could play the piece well.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "잊다, 기억을 지우다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "He had to unlearn some bad habits before he could play the piece well.",
+          "meaning": "잊다, 기억을 지우다",
+          "v_level": 8,
+          "example_ko": "그는 그 곡을 제대로 연주하기까지 몇 가지 나쁜 습관을 지워야 했다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "배운 지식·습관을 의식적으로 버리다",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "He had to unlearn some bad habits before he could play the piece well.",
+          "meaning": "배운 지식·습관을 의식적으로 버리다",
+          "v_level": 8,
+          "example_ko": "그는 그 곡을 제대로 연주하기까지 몇 가지 나쁜 습관을 지워야 했다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "unnecessarily",
+    "revision": "2026-08-30 00:48:37.668687+00",
+    "context": {
+      "meaning_ko": "불필요하게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "You are worrying unnecessarily about the test.",
+          "meaning": "불필요하게",
+          "v_level": 3,
+          "example_ko": "너는 시험을 두고 불필요하게 걱정하고 있어."
+        }
+      ],
+      "senses": [],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "You are worrying unnecessarily about the test.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "n 은 둘, c 는 하나, s 도 하나입니다. unneccessarily 처럼 c 를 겹쳐 쓰는 실수가 아주 잦습니다."
+    },
+    "new_values": {
+      "korean_learner_note": "n은 둘, c는 하나, s는 둘이다. unnecessarily에서 c를 겹쳐 unneccessarily로 적지 않도록 주의한다."
+    }
+  },
+  {
+    "word": "unskilful",
+    "revision": "2026-09-06 01:34:05.295975+00",
+    "context": {
+      "senses": [],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "My first attempt at baking bread was slow and unskilful.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "서툰, 미숙한 (BrE unskillful)",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "My first attempt at baking bread was slow and unskilful.",
+          "meaning": "서툰, 미숙한 (BrE unskillful)",
+          "v_level": 8,
+          "example_ko": "빵을 처음 구워 본 나의 시도는 더디고 서툴렀다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "My first attempt at baking bread was slow and unskilful.",
+          "meaning": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)",
+          "v_level": 8,
+          "example_ko": "빵을 처음 구워 본 나의 시도는 더디고 서툴렀다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "untying",
+    "revision": "2026-09-06 03:05:40.718092+00",
+    "context": {
+      "senses": [],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "She was untying her shoes when the phone rang.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "풀어지는",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "She was untying her shoes when the phone rang.",
+          "meaning": "풀어지는",
+          "v_level": 6,
+          "example_ko": "전화가 울렸을 때 그녀는 신발 끈을 풀고 있었다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "She was untying her shoes when the phone rang.",
+          "meaning": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)",
+          "v_level": 6,
+          "example_ko": "전화가 울렸을 때 그녀는 신발 끈을 풀고 있었다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "usage",
+    "revision": "2026-09-01 05:14:56.132958+00",
+    "context": {
+      "meaning_ko": "사용, 사용법",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "In prescriptive ideal, writers will optimize their usage.",
+          "meaning": "사용, 사용법",
+          "v_level": 4,
+          "example_ko": "규범주의적 이상에서 필자들은 자신의 언어 사용을 최적으로 다듬는다."
+        },
+        {
+          "pos": "noun",
+          "example": "In descriptive fact, word senses are established by usage.",
+          "meaning": "어법, 관용적 표현",
+          "v_level": 5,
+          "example_ko": "기술적 사실로 보면 낱말의 뜻은 실제 어법으로 정해진다."
+        },
+        {
+          "pos": "noun",
+          "example": "Long usage had made the ceremony part of village life.",
+          "meaning": "관습, 관례",
+          "v_level": 6,
+          "example_ko": "오랜 관례가 그 의식을 마을 생활의 일부로 만들어 놓았다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "noun",
+          "v_level": 4,
+          "examples": [
+            "In prescriptive ideal, writers will optimize their usage."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "사용, 사용법",
+          "sense_idx": 0
+        },
+        {
+          "pos": "noun",
+          "v_level": 5,
+          "examples": [
+            "In descriptive fact, word senses are established by usage."
+          ],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "어법, 관용적 표현",
+          "sense_idx": 1
+        },
+        {
+          "pos": "noun",
+          "v_level": 6,
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "관습, 관례",
+          "sense_idx": 2
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "English usage has changed over the years.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "쓰는 행위·사용량은 use 이고, 관습적으로 굳은 쓰임새·어법이 usage 다 — water use 와 English usage 를 비교해 보면 갈린다."
+    },
+    "new_values": {
+      "korean_learner_note": "언어의 쓰임·어법뿐 아니라 사용이나 사용량도 뜻한다. English usage는 영어 어법, water usage는 물 사용·사용량을 가리킨다. use와 일부 의미가 겹치므로 뜻을 철저히 이분하지 않는다."
+    }
+  },
+  {
+    "word": "victorious",
+    "revision": "2026-08-30 04:44:44.589185+00",
+    "context": {
+      "meaning_ko": "승리한, 우세한",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The victorious team paraded through the streets with the championship trophy.",
+          "meaning": "전투·경기에서 이겨 승리를 거둔",
+          "example_ko": "승리한 팀은 우승 트로피를 들고 거리를 행진했다."
+        }
+      ],
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "전투·경기에서 이겨 승리를 거둔",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_en": "The victorious team paraded through the streets with the championship trophy.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "'이기다'는 win이고 victorious는 be victorious in·over 형태의 서술 형용사다. 승리라는 명사는 victory."
+    },
+    "new_values": {
+      "korean_learner_note": "승리했다는 뜻의 형용사로, the victorious team처럼 명사 앞에서도 쓰고 emerge victorious처럼 서술적으로도 쓴다. 승리라는 명사는 victory다."
+    }
+  },
+  {
+    "word": "warthog",
+    "revision": "2026-09-06 01:55:23.845036+00",
+    "context": {
+      "senses": [
+        {
+          "pos": "noun",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "얼굴에 사마귀 같은 돌기와 굽은 송곳니가 있는 아프리카 멧돼지",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "noun",
+      "primary_pos": "noun",
+      "example_en": "A warthog trotted across the dusty savanna.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "흑멧돼지",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A warthog trotted across the dusty savanna.",
+          "meaning": "얼굴에 사마귀 같은 돌기와 굽은 송곳니가 있는 아프리카 멧돼지",
+          "example_ko": "흑멧돼지 한 마리가 먼지 이는 사바나를 가로질러 종종걸음으로 달려갔다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "혹멧돼지",
+      "meanings_ko": [
+        {
+          "pos": "noun",
+          "example": "A warthog trotted across the dusty savanna.",
+          "meaning": "얼굴에 사마귀 같은 돌기와 굽은 송곳니가 있는 아프리카 멧돼지",
+          "example_ko": "혹멧돼지 한 마리가 먼지 이는 사바나를 가로질러 종종걸음으로 달려갔다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "waylaid",
+    "revision": "2026-09-06 03:05:41.690506+00",
+    "context": {
+      "senses": [],
+      "pos": "verb",
+      "primary_pos": "verb",
+      "example_en": "A group of reporters waylaid the singer outside the concert hall.",
+      "example_ko": null
+    },
+    "old_values": {
+      "meaning_ko": "매복 공격한 (waylay 과거)",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "A group of reporters waylaid the singer outside the concert hall.",
+          "meaning": "매복 공격한 (waylay 과거)",
+          "v_level": 8,
+          "example_ko": "기자 무리가 공연장 밖에서 그 가수를 기다렸다가 붙들었다."
+        }
+      ]
+    },
+    "new_values": {
+      "meaning_ko": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)",
+      "meanings_ko": [
+        {
+          "pos": "verb",
+          "example": "A group of reporters waylaid the singer outside the concert hall.",
+          "meaning": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)",
+          "v_level": 8,
+          "example_ko": "기자 무리가 공연장 밖에서 그 가수를 기다렸다가 붙들었다."
+        }
+      ]
+    }
+  },
+  {
+    "word": "wrongly",
+    "revision": "2026-08-30 00:48:58.816437+00",
+    "context": {
+      "meaning_ko": "잘못, 그릇되게",
+      "meanings_ko": [
+        {
+          "pos": "adverb",
+          "example": "You have spelled the word wrongly.",
+          "meaning": "잘못, 그릇되게",
+          "v_level": 2,
+          "example_ko": "너는 그 단어의 철자를 잘못 썼다."
+        }
+      ],
+      "senses": [],
+      "pos": "adverb",
+      "primary_pos": "adverb",
+      "example_en": "You have spelled the word wrongly.",
+      "example_ko": null
+    },
+    "old_values": {
+      "korean_learner_note": "과거분사나 동사 앞에는 wrongly(wrongly accused), 동사 뒤에는 wrong(You guessed wrong)을 쓴다."
+    },
+    "new_values": {
+      "korean_learner_note": "'잘못, 부정확하게'라는 부사다. wrongly accused처럼 분사 앞에도, spell a word wrongly처럼 동사·목적어 뒤에도 쓸 수 있다. 동사 뒤에 온다는 이유만으로 반드시 wrong으로 바꾸지는 않는다."
+    }
+  },
+  {
+    "word": "zenithal",
+    "revision": "2026-09-06 07:17:54.982378+00",
+    "context": {
+      "meaning_ko": "천정의, 최고점의",
+      "senses": [
+        {
+          "pos": "adjective",
+          "examples": [],
+          "register": "neutral",
+          "sense_en": null,
+          "sense_ko": "천정(天頂)에 위치한; 최고조의, 절정의",
+          "sense_idx": 0
+        }
+      ],
+      "pos": "adjective",
+      "primary_pos": "adjective",
+      "example_ko": null
+    },
+    "old_values": {
+      "example_en": "The sun reaches its zenithal position at solar noon.",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The sun reaches its zenithal position at solar noon.",
+          "meaning": "천정(天頂)에 위치한; 최고조의, 절정의",
+          "example_ko": "태양은 정오에 하늘 꼭대기인 천정에 이른다."
+        }
+      ]
+    },
+    "new_values": {
+      "example_en": "The sun is in a zenithal position when it is directly overhead.",
+      "meanings_ko": [
+        {
+          "pos": "adjective",
+          "example": "The sun is in a zenithal position when it is directly overhead.",
+          "meaning": "천정(天頂)에 위치한; 최고조의, 절정의",
+          "example_ko": "태양이 관측자의 머리 바로 위에 있을 때 천정에 있다고 한다."
+        }
+      ]
+    }
+  }
+]

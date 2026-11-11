@@ -1,0 +1,248 @@
+[
+  {
+    "word": "common",
+    "meaning_ko": "흔한, 공통의; 보통의",
+    "meanings_ko": [
+      {
+        "pos": "adjective",
+        "example": "Sharks are common in these waters.",
+        "meaning": "흔한, 보통의",
+        "v_level": 1,
+        "example_ko": "이 해역에서는 상어가 흔하다."
+      },
+      {
+        "pos": "adjective",
+        "meaning": "공통의, 공동의",
+        "v_level": 2
+      },
+      {
+        "pos": "noun",
+        "example": "The children play football on the village common every evening.",
+        "meaning": "공유지, 공유 녹지",
+        "v_level": 7,
+        "example_ko": "아이들은 저녁마다 마을 공유지에서 축구를 한다."
+      },
+      {
+        "pos": "noun",
+        "meaning": "(문법) 보통명사 (common noun)",
+        "v_level": 7
+      }
+    ],
+    "pos": "adjective",
+    "cefr_level": "A2",
+    "frequency_rank": 567,
+    "example_en": "Colds are very common among children during the winter months.",
+    "synonyms": [
+      "park",
+      "commons",
+      "green",
+      "usual",
+      "vernacular",
+      "vulgar",
+      "plebeian",
+      "unwashed",
+      "coarse",
+      "rough-cut"
+    ],
+    "antonyms": [
+      "proper",
+      "uncommon",
+      "individual"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.015053+00",
+    "updated_at": "2026-10-24 15:14:50.236751+00",
+    "ngsl_sfi": "62.32",
+    "list_tags": [
+      "ngsl_1.2",
+      "ngsl_gr_1.0",
+      "kcurr2022_2",
+      "kice-csat-13y",
+      "kice-csat-core-4y"
+    ],
+    "ipa": "/kˈɑmən/",
+    "collocations": [
+      "common noun",
+      "in common",
+      "common ground"
+    ],
+    "register": null,
+    "korean_learner_note": "have something in common 은 \"공통점이 있다\"는 굳은 표현으로 in 이 빠지지 않는다. common sense 는 상식이지 흔한 감각이 아니다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 62.32,
+        "rank": 567
+      },
+      "freq_external_a": {
+        "lemma_band": "2k",
+        "total_freq": 24094,
+        "inflection_count": 8
+      }
+    },
+    "frequency_band": "top2k",
+    "lemma_band": "2k",
+    "inflections": {
+      "forms": [
+        {
+          "form": "common",
+          "freq": 20225
+        },
+        {
+          "form": "commoner",
+          "freq": 141
+        },
+        {
+          "form": "commoners",
+          "freq": 133
+        },
+        {
+          "form": "commonest",
+          "freq": 302
+        },
+        {
+          "form": "commonly",
+          "freq": 2562
+        },
+        {
+          "form": "commonness",
+          "freq": 7
+        },
+        {
+          "form": "uncommon",
+          "freq": 661
+        },
+        {
+          "form": "uncommonly",
+          "freq": 63
+        }
+      ],
+      "source": "freq_external_a"
+    },
+    "senses": [
+      {
+        "pos": "adjective",
+        "v_level": 1,
+        "examples": [
+          "Sharks are common in these waters."
+        ],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "흔한, 공통의; 보통의",
+        "sense_idx": 0,
+        "examples_ko": [
+          "이 바다에는 상어가 흔하다."
+        ]
+      },
+      {
+        "pos": "noun",
+        "v_level": 3,
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "공유지; 보통명사",
+        "sense_idx": 1
+      }
+    ],
+    "primary_pos": "adjective",
+    "pos_set": [
+      "adjective",
+      "noun"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "1.00",
+    "v_level_rule_v1": 4,
+    "track_levels_rule_v1": {
+      "literary": 2,
+      "csat_korean": 9,
+      "conversational": 2,
+      "academic_english": 8,
+      "business_english": 3,
+      "general_proficiency": 2
+    },
+    "domain_levels_rule_v1": {
+      "general": 2,
+      "academic": null,
+      "business": null,
+      "literature": 2,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 2,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 1,
+    "track_levels": {},
+    "domain_levels": {},
+    "skill_level": null,
+    "claude_reasoning": "Round 7 L4 Batch 1 (freq 28-852, n=200). Strict V1 = cefr A1-A2 only. V2 = A2 neutral + cefr B1 basic core forms. V3 = A2-B1 transition + cefr B1 derived (-ing/-ed/-er). V4 = cefr B1 domain (UK sports, tech, business plural, rare adj).",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-24 13:39:40.626791+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": null,
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": "A2",
+    "cefrj_domain_tags": [],
+    "base_word": null,
+    "spelling_variants": [],
+    "derivation_suffix": null,
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-ɑmən",
+    "derived_forms": [
+      "commonality",
+      "commonness",
+      "communal"
+    ],
+    "related_terms": [
+      "tract",
+      "piece of land",
+      "piece of ground",
+      "parcel of land",
+      "parcel",
+      "amusement park",
+      "funfair",
+      "pleasure ground",
+      "village green",
+      "central park"
+    ],
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "wordnet+existing",
+      "synonyms": "wordnet-3.1",
+      "rhyme_key": "cmudict-0.7b",
+      "t6_senses": "restructured:d0830-t6",
+      "t6_homonym": "audited:d0830-t6",
+      "derived_forms": "wordnet-3.1",
+      "related_terms": "wordnet-3.1",
+      "t6_senses_before": [
+        {
+          "pos": "adjective",
+          "example": "Sharks are common in these waters.",
+          "meaning": "흔한, 공통의; 보통의",
+          "v_level": 1,
+          "example_ko": "이 해역에서는 상어가 흔하다."
+        },
+        {
+          "pos": "noun",
+          "example": "The children play football on the village common every evening.",
+          "meaning": "공유지; 보통명사",
+          "v_level": 3,
+          "example_ko": "아이들은 저녁마다 마을 공유지에서 축구를 한다."
+        }
+      ]
+    },
+    "example_ko": "겨울철에 감기는 아이들에게 아주 흔하다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

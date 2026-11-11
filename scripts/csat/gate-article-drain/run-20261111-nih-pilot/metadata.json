@@ -1,0 +1,4194 @@
+{
+  "criteria_version": 6,
+  "selection": {
+    "source": "nih_news_in_health",
+    "status": "ready",
+    "v_levels": [
+      3,
+      4
+    ],
+    "cefr": [
+      "A1",
+      "A2",
+      "B1"
+    ],
+    "content_verdict": "absent",
+    "retention": "keep",
+    "required_age_slot": "mid",
+    "required_purpose_slot": "reading",
+    "order": "id asc",
+    "candidate_count": 57,
+    "selected_count": 20
+  },
+  "export_method": "MCP SELECT full content; local node crypto SHA256; no DB mutation",
+  "judgment_written": true,
+  "items": [
+    {
+      "id": "00dbd718-93d0-436a-85b2-df82f82ef7e0",
+      "title": "Healthy Eating Special Issue",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2019/11/healthy-eating-special-issue",
+      "status": "ready",
+      "word_count": 187,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 17,
+        "sent_p90": 22,
+        "clause_depth_p90": 2.6
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:19.371Z",
+            "by": "chunk-llm",
+            "why": "NIH 소식지가 건강식 특별호를 읽으라고 권하며 그 까닭(작은 변화로 질병 위험을 낮춘다, P1~P3)을 대는 안내문이라 목적 칸이 된다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "main_point"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "P2 「Still, the basic ideas」에서 Still 만 빼면 건강식 원칙 한 단락이 그대로 서고 portion 정도만 쉬운 말로 바꾼다.",
+              "sample": "Still, the basic ideas have been",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2019/11/healthy-eating-special-issue",
+            "year": 2019,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:19.21466+00",
+      "feed_id": null,
+      "body_sha256": "860762e611e1df4f91022c6929b88264bf2a202bdcb262edfffd539aca60b1fa",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 187어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "not-required",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 187어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "187어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "not-required",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "1092fc3f-0e9e-465f-94a7-a846a6f3c204",
+      "title": "Chew on This",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2013/02/chew",
+      "status": "ready",
+      "word_count": 626,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 20,
+        "sent_p90": 23,
+        "clause_depth_p90": 3
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:20.986Z",
+            "by": "chunk-llm",
+            "why": "젖니도 관리해야 하는 까닭(P1~P2)과 부모가 할 일(P3~P11)이 이어져 중등·고1 주제·빈칸 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "topic",
+                "content_match",
+                "blank"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "school",
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "P2 의 「젖니가 턱 성장과 영구치 자리를 이끈다」는 짧고 뜻이 분명해 빈칸으로 가공하기 쉬웠다.",
+              "sample": "Although baby teeth eventually fall out,",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2013/02/chew",
+            "year": 2013,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:21.399824+00",
+      "feed_id": null,
+      "body_sha256": "612792ad79b9ad87cf462bb7d80d598d3727f35e5d7dd991a35183e4a6fe5595",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 626어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 626어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "626어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "11e2f3db-5460-4e06-8f8c-88311c898d96",
+      "title": "What Can You Do About Headache Pain?",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2022/05/what-can-you-do-about-headache-pain",
+      "status": "ready",
+      "word_count": 239,
+      "article_v_level": 3,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 23,
+        "sent_p90": 21,
+        "clause_depth_p90": 4
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:22.225Z",
+            "by": "chunk-llm",
+            "why": "두통이 사람마다 다르고 기록이 원인·치료를 찾는 열쇠라는 짧은 안내(P1~P5)가 서 중등 주제·내용일치 칸이 된다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "topic",
+                "content_match"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "P3 의 두통 기록 요령은 무엇을 적을지 나열하지만 「왜 기록하나」 문장이 앞에 있어 한 단락으로 섰다.",
+              "sample": "Tracking your headaches can help your",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2022/05/what-can-you-do-about-headache-pain",
+            "year": 2022,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:22.022301+00",
+      "feed_id": null,
+      "body_sha256": "cb5ae663472fcaacf2fe822815873ada1c99a5b3d6288adf36ca66ff2ee94f3e",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V3 · 239어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V3 · 239어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "239어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "18d6fafe-3768-448b-a132-a37e6f4022a9",
+      "title": "Food Safety Tips",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2021/11/food-safety-tips",
+      "status": "ready",
+      "word_count": 236,
+      "article_v_level": 4,
+      "cefr_level": "A2",
+      "register": "expository",
+      "syntax_score": {
+        "score": 14,
+        "sent_p90": 16,
+        "clause_depth_p90": 3
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:22.226Z",
+            "by": "chunk-llm",
+            "why": "씻기·분리·익히기·식히기 네 단계를 차례로 풀어 쓴 안내(P1~P4)라 순서·내용일치 칸을 채운다.",
+            "basis": "full",
+            "genre": "food",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "order",
+                "content_match"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "school",
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "P2 「Next, be sure to separate」의 Next 만 빼면 분리 단계가 독립 단락이 되고 네 단계가 순서 문항으로 섰다.",
+              "sample": "Next, be sure to separate foods.",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2021/11/food-safety-tips",
+            "year": 2021,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:22.448088+00",
+      "feed_id": null,
+      "body_sha256": "6dd8b8f816d7dee8207e15e2744396742e0122d9a657111d4507316ba4b0c851",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 236어 · expository · A2"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 236어 · expository · A2"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "236어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "1d34b1fa-5f27-461e-b707-3fdc5d6cafdb",
+      "title": "Preventing Shingles",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2018/08/preventing-shingles",
+      "status": "ready",
+      "word_count": 173,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 9,
+        "sent_p90": 16,
+        "clause_depth_p90": 2
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:23.374Z",
+            "by": "chunk-llm",
+            "why": "수두를 앓은 사람의 대상포진 위험과 백신(P0~P4)을 짧게 설명해 중등·고1 내용일치 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "content_match",
+                "topic"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "school",
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "P1 의 수두 바이러스가 숨었다 다시 깬다는 설명은 인과가 단순해 초급 내용일치로 바로 쓰였다.",
+              "sample": "After you’ve had chickenpox, the virus",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2018/08/preventing-shingles",
+            "year": 2018,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:23.359997+00",
+      "feed_id": null,
+      "body_sha256": "23ad8f79faf124b11aa3c2fde0a6ed35456cd6615607d1865ae332043f274a5b",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 173어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "not-required",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 173어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "173어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "not-required",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "25453181-71b6-453e-bf3d-6ccdb9391bad",
+      "title": "Tired or Wired?",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2020/10/tired-or-wired",
+      "status": "ready",
+      "word_count": 634,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 20,
+        "sent_p90": 24,
+        "clause_depth_p90": 3
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:24.577Z",
+            "by": "chunk-llm",
+            "why": "카페인이 아데노신을 막아 잠을 쫓고 내성이 생기는 기제(P2~P5)와 개인차·주의점이 이어져 중등·고1 빈칸 칸이 선다.",
+            "basis": "full",
+            "genre": "science",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "topic",
+                "blank",
+                "order",
+                "content_match"
+              ],
+              "levels": [
+                "V4",
+                "V5"
+              ],
+              "platform": [],
+              "purposes": [
+                "school",
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "P4 의 카페인이 아데노신을 막고 몸이 적응한다는 순서는 인과가 둘로 딱 나뉘어 빈칸·순서 문항에 모두 맞았다.",
+              "sample": "Caffeine blocks adenosine from working on",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2020/10/tired-or-wired",
+            "year": 2020,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:24.774916+00",
+      "feed_id": null,
+      "body_sha256": "3356c41c5eb86c5da747d4032e5411a773cfce1bf53b0adc50a7036e103c0f50",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 634어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 634어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "634어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "366c2fc3-a70d-44e5-bc7b-e53aadfd11c2",
+      "title": "Highly Processed Foods Linked to Weight Gain",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2019/07/highly-processed-foods-linked-weight-gain",
+      "status": "ready",
+      "word_count": 242,
+      "article_v_level": 3,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 28,
+        "sent_p90": 28,
+        "clause_depth_p90": 4
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:26.873Z",
+            "by": "chunk-llm",
+            "why": "영양소를 맞춘 가공식·비가공식 교차 실험에서 가공식 쪽이 더 먹고 살쪘다는 결과(P1~P6)가 서 요지·빈칸 칸이 된다.",
+            "basis": "full",
+            "genre": "food",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "main_point",
+                "blank",
+                "summary"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [
+                "claim-evidence"
+              ],
+              "purposes": [
+                "mock",
+                "csat",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "P2 「영양소를 맞췄는데도」 단락은 실험의 핵심 통제를 담아 빈칸 추론 문항으로 가공했다.",
+              "sample": "Processed foods usually have a lot",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2019/07/highly-processed-foods-linked-weight-gain",
+            "year": 2019,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:27.245212+00",
+      "feed_id": null,
+      "body_sha256": "70acab4f964f1ea3febffdb410e516ad0aa742657ac173019220c22809b982db",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V3 · 242어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V3 · 242어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "242어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "37c3887c-5f42-42ca-a10b-2e47dbede888",
+      "title": "Shape Your Family’s Habits",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2018/07/shape-your-family-s-habits",
+      "status": "ready",
+      "word_count": 1191,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 28,
+        "sent_p90": 27,
+        "clause_depth_p90": 4
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:28.120Z",
+            "by": "chunk-llm",
+            "why": "부모와 함께한 체중 감량 집단이 10년 뒤에도 성과를 유지했다는 Epstein 연구 단락이 「부모가 아이 습관을 만든다」 논지를 받쳐 요지·주장·빈칸 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1",
+                "high2"
+              ],
+              "types": [
+                "main_point",
+                "claim",
+                "blank",
+                "content_match"
+              ],
+              "levels": [
+                "V4",
+                "V5"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "csat",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "연구 결과 단락은 앞 실험 설계 문장 한 줄만 붙이면 서고 maintained·comparison 정도만 바꾸면 V4에 맞으며, 끝의 요령 나열은 걷는다.",
+              "sample": "The researchers found that when obese",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2018/07/shape-your-family-s-habits",
+            "year": 2018,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:27.870393+00",
+      "feed_id": null,
+      "body_sha256": "21d89a54bc4f180ff41075956d875c4efddd67f4f025b40fe9ba945faf102b67",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 1191어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 1191어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "1191어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "383878ae-bdec-4d19-8a01-113164486bc7",
+      "title": "Communicating Clearly While Wearing a Face Covering",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2020/09/communicating-clearly-while-wearing-face-covering",
+      "status": "ready",
+      "word_count": 234,
+      "article_v_level": 3,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 10,
+        "sent_p90": 17,
+        "clause_depth_p90": 2
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:28.120Z",
+            "by": "chunk-llm",
+            "why": "마스크 착용 중 청각 장애인과 소통하도록 크게·또렷이 말하고 투명 마스크를 쓰라고 권하는 안내로 목적·요지 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "main_point",
+                "content_match"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "마지막 권유 단락이 입 모양 읽기라는 까닭까지 담아 혼자 서고, 맨 끝 「Learn more tips」 링크 문장만 걷으면 된다.",
+              "sample": "Face coverings can make communication challenging",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2020/09/communicating-clearly-while-wearing-face-covering",
+            "year": 2020,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:27.892473+00",
+      "feed_id": null,
+      "body_sha256": "16002d9130ac19de4aefa8b18b58aa44c48100b343063d2a31e189465768500d",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V3 · 234어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V3 · 234어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "234어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "3bff41ac-80e3-47d7-9d0f-ff4b7797f8e1",
+      "title": "Mindfulness Matters",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2012/01/mindfulness-matters",
+      "status": "ready",
+      "word_count": 611,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 24,
+        "sent_p90": 28,
+        "clause_depth_p90": 3
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:28.122Z",
+            "by": "chunk-llm",
+            "why": "「매 순간을 즐겨라」는 흔한 말이 건강에 근거가 있다는 도입과 마음챙김의 뜻·연구·실천이 이어져 주제·요지·빈칸 칸을 채운다.",
+            "basis": "full",
+            "genre": "psychology",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1",
+                "high2"
+              ],
+              "types": [
+                "topic",
+                "main_point",
+                "blank",
+                "content_match"
+              ],
+              "levels": [
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "csat",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "마음챙김 식사 예시 단락은 인용 하나만 줄이면 서고 attending 을 paying attention 으로 바꾸면 V4에 맞는다.",
+              "sample": "A major benefit of mindfulness is",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2012/01/mindfulness-matters",
+            "year": 2012,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:28.168238+00",
+      "feed_id": null,
+      "body_sha256": "d8010e213b58c09816d0b80ff18442994813e59afb2b7e29ebf70b84bc222dc3",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 611어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 611어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "611어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "3c71db92-797d-4246-b7ff-c852c1835c43",
+      "title": "Weather Extremes and Your Health",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2023/09/weather-extremes-your-health",
+      "status": "ready",
+      "word_count": 221,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 13,
+        "sent_p90": 18,
+        "clause_depth_p90": 2.3
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:28.122Z",
+            "by": "chunk-llm",
+            "why": "산불 연기가 아이 폐 기능을 해친다는 근거와 대기질 확인·창문 닫기 권유가 한 편 안에서 서서 목적·요지 칸을 채운다.",
+            "basis": "full",
+            "genre": "environment",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "main_point",
+                "content_match"
+              ],
+              "levels": [
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "어린이 취약성 단락은 떼어도 서고 vulnerable·toxins 두 개만 바꾸면 중등용이 되며, AirNow.gov 와 끝 링크 문장은 걷는다.",
+              "sample": "Children are especially vulnerable to wildfire",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2023/09/weather-extremes-your-health",
+            "year": 2023,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:28.191933+00",
+      "feed_id": null,
+      "body_sha256": "e78703c748d376c96f42c19b6b5b23642f5563077deba2002cfee4276f9ce917",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 221어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 221어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "221어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "4799d951-f615-440a-a48a-fe6e410af037",
+      "title": "Prevent Lead Exposure",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2018/09/prevent-lead-exposure",
+      "status": "ready",
+      "word_count": 221,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 10,
+        "sent_p90": 16,
+        "clause_depth_p90": 2
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:29.258Z",
+            "by": "chunk-llm",
+            "why": "납은 어떤 양도 안전하지 않다는 전제에서 페인트·수도관·도자기·장난감 경로와 아이 피해를 짧은 문장으로 이어 목적·내용 일치 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "elem",
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "content_match",
+                "order"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "휘발유·페인트 단락은 과거→현재 인과가 한 줄로 이어져 초등 최소선도 넘고 leaches 하나만 바꾸면 V3가 된다.",
+              "sample": "In the US, lead used to",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2018/09/prevent-lead-exposure",
+            "year": 2018,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:29.413215+00",
+      "feed_id": null,
+      "body_sha256": "b1fe13d78f43e0db6f40119ec436982cea9af14dd085e6b487316bbeb2081637",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 221어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 221어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "221어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "48855425-2527-43b9-a8ed-5439c16e6e86",
+      "title": "Delving Into Devices",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2022/02/delving-into-devices",
+      "status": "ready",
+      "word_count": 609,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 18,
+        "sent_p90": 21,
+        "clause_depth_p90": 3
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:29.258Z",
+            "by": "chunk-llm",
+            "why": "휴대 기기가 아이의 집행 기능·수면에 미치는 영향과 부모가 함께 비판적으로 보라는 권유로 논지가 서서 요지·주장·목적 칸을 채운다.",
+            "basis": "full",
+            "genre": "technology",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1",
+                "high2"
+              ],
+              "types": [
+                "main_point",
+                "claim",
+                "purpose",
+                "content_match"
+              ],
+              "levels": [
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "csat",
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "부모 추정치 단락은 「두 시간 쓰는데 3분의 1만 맞혔다」는 대조가 한 문단에 있어 바로 쓰이고 어휘도 V4 그대로다.",
+              "sample": "Parents may find it hard to",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2022/02/delving-into-devices",
+            "year": 2022,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:29.457259+00",
+      "feed_id": null,
+      "body_sha256": "33a731e142ba6f66ccfcfac4e566e1e4b1d3d5041ebd26ef039b4c982ec8338b",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 609어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 609어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "609어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "4d7ed6e2-7996-4cbb-9470-fbb29c25cca4",
+      "title": "Opioid Facts for Parents",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2020/04/opioid-facts-parents",
+      "status": "ready",
+      "word_count": 221,
+      "article_v_level": 3,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 11,
+        "sent_p90": 18,
+        "clause_depth_p90": 2
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:30.354Z",
+            "by": "chunk-llm",
+            "why": "NIH 가 부모에게 아이와 오피오이드 위험을 일찍 이야기하라고 권하고 중독 기전·청소년 취약성을 까닭으로 대는 안내라 목적·요지 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1",
+                "high2"
+              ],
+              "types": [
+                "purpose",
+                "main_point",
+                "content_match"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "중독 기전 단락은 짧고 인과가 분명해 떼기 쉬우며 consequences 정도만 풀면 중등용이고, 끝의 「Learn more」와 하이픈 깨진 conver-sation 은 고친다.",
+              "sample": "Opioids are among the most addictive",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2020/04/opioid-facts-parents",
+            "year": 2020,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:30.074235+00",
+      "feed_id": null,
+      "body_sha256": "fe966d554a8d0cc8776aec791344ad0d049c2eff029e915b99f253562b1da7f8",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V3 · 221어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V3 · 221어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "221어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "4d93a0ca-7915-44be-a1a3-29f30fd092f8",
+      "title": "Listen Safely When Summer Sounds Abound",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2011/06/listen-safely-when-summer-sounds-abound",
+      "status": "ready",
+      "word_count": 216,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 24,
+        "sent_p90": 28,
+        "clause_depth_p90": 3.1
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:30.354Z",
+            "by": "chunk-llm",
+            "why": "여름 소리(공연·불꽃놀이·잔디깎이)가 공장 소음만큼 크다는 대비로 청력 보호를 권하는 안내라 목적·요지 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "main_point",
+                "content_match"
+              ],
+              "levels": [
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "여름 활동 나열 단락은 But 뒤 경고로 요지가 서고 wreak havoc 만 바꾸면 되며, 끝의 캠페인 주소·전화번호 단락은 걷는다.",
+              "sample": "Attending summer concerts, watching a monster",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2011/06/listen-safely-when-summer-sounds-abound",
+            "year": 2011,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:30.106646+00",
+      "feed_id": null,
+      "body_sha256": "675639677f73f5136f7264ba571e2b50c29274b117a4dd4eed37f2f50a9e003a",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 216어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 216어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "216어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "4ddf701f-5c99-45e0-b636-b204f97bb7c2",
+      "title": "Grinding Your Teeth?",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2025/07/grinding-your-teeth",
+      "status": "ready",
+      "word_count": 205,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 10,
+        "sent_p90": 16,
+        "clause_depth_p90": 2
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:30.354Z",
+            "by": "chunk-llm",
+            "why": "이갈이의 정의·해·원인과 의사 상담 권유가 짧게 이어진 안내라 목적·내용 일치 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "content_match"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "원인 단락은 한 문장 유보 뒤 원인 목록이라 짧지만 앞 증상 단락과 합쳐야 문항 길이가 나오고 어휘는 이미 쉽다.",
+              "sample": "The causes of bruxism are not",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2025/07/grinding-your-teeth",
+            "year": 2025,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:30.136233+00",
+      "feed_id": null,
+      "body_sha256": "7efb1aa3ab41203cd45fdbf4f89319db647707612cb1e619533febff911f33b8",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 205어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 205어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "205어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "4e0f0a0e-4641-40a4-9648-44ed2eba3583",
+      "title": "Family Health Matters",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2019/10/family-health-matters",
+      "status": "ready",
+      "word_count": 645,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 20,
+        "sent_p90": 23,
+        "clause_depth_p90": 3
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:30.354Z",
+            "by": "chunk-llm",
+            "why": "일란성 쌍둥이가 같은 DNA 로 「자연 실험」이 된다는 논리와 유방암 위험 요인 연구가 이어져 주제·빈칸·순서 칸을 채운다.",
+            "basis": "full",
+            "genre": "science",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1",
+                "high2",
+                "high3"
+              ],
+              "types": [
+                "topic",
+                "blank",
+                "order",
+                "content_match"
+              ],
+              "levels": [
+                "V4",
+                "V5"
+              ],
+              "platform": [],
+              "purposes": [
+                "csat",
+                "mock",
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "자연 실험 단락은 「같은 것을 공유 → 커서 환경이 갈림 → 차이를 본다」 순서가 한 문단에 있어 순서·빈칸 모두 쉽다.",
+              "sample": "Identical twins make for a natural",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2019/10/family-health-matters",
+            "year": 2019,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:30.161055+00",
+      "feed_id": null,
+      "body_sha256": "7e2e58018fb1f3a5d465df4e1aa4d0502d03e64bc394d6eff6fcfa445437fa92",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 645어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 645어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "645어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "4f9b6e67-a401-4545-a042-2f1e0b9936cc",
+      "title": "Sidestep Sports Injuries",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2016/04/sidestep-sports-injuries",
+      "status": "ready",
+      "word_count": 173,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 10,
+        "sent_p90": 16,
+        "clause_depth_p90": 2
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:30.355Z",
+            "by": "chunk-llm",
+            "why": "운동을 권하면서 성장 중인 아이가 부상에 더 취약하다는 까닭과 보호 장비·준비운동·수분 섭취 권유를 대는 안내라 목적·내용 일치 칸을 채운다.",
+            "basis": "full",
+            "genre": "sports",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "elem",
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "content_match"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "아이 취약성 단락은 「어른의 축소판이 아니다 → 아직 자란다 → 다치기 쉽다」로 이어져 초등 최소선을 넘고, 포토노벨라 링크 문장은 걷는다.",
+              "sample": "Anyone who exercises should pay attention",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2016/04/sidestep-sports-injuries",
+            "year": 2016,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:30.248238+00",
+      "feed_id": null,
+      "body_sha256": "2d3dbd927992703bbae20b4bb2ba9fc202e1e1f5547d1292837d8c99b751cddb",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 173어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "not-required",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 173어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "173어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "not-required",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "52c8fee2-7185-42a2-b790-247a09ae0660",
+      "title": "Be Sweet to Your Feet",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2016/09/be-sweet-your-feet",
+      "status": "ready",
+      "word_count": 180,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 17,
+        "sent_p90": 16,
+        "clause_depth_p90": 3.5
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T08:53:32.840Z",
+            "by": "chunk-llm",
+            "why": "발 관리가 왜 필요한지와 운동·점검·청결 수칙을 권하는 짧은 안내가 서서 목적·요지 칸, 중등 읽기에 맞다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 7,
+            "slots": {
+              "ages": [
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "main_point",
+                "irrelevant"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "school",
+                "mock",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "짧아서 떼기는 쉬웠고 circulatory disorders 를 blood flow problems 로 바꾸니 V3 까지 내려갔다.",
+              "sample": "Foot problems are sometimes the first",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2016/09/be-sweet-your-feet",
+            "year": 2016,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 08:53:33.439488+00",
+      "feed_id": null,
+      "body_sha256": "e500f4d404800571a2d8c25cc0737e40e6d4b1e14fcc6b198ec755d9f028f321",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 180어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "not-required",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 180어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "180어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "not-required",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    },
+    {
+      "id": "546afb06-3d6b-40eb-875c-e512be33f8a9",
+      "title": "Pink Eye",
+      "source": "nih_news_in_health",
+      "source_url": "https://newsinhealth.nih.gov/2025/12/pink-eye",
+      "status": "ready",
+      "word_count": 206,
+      "article_v_level": 4,
+      "cefr_level": "B1",
+      "register": "expository",
+      "syntax_score": {
+        "score": 10,
+        "sent_p90": 16,
+        "clause_depth_p90": 2
+      },
+      "license_class": "public_domain",
+      "display_only": false,
+      "copyright_safe_in_kr": true,
+      "csat_fit": {
+        "gate": {
+          "retain": {
+            "at": "2026-09-25T09:12:30.356Z",
+            "by": "chunk-llm",
+            "why": "결막염의 원인·증상과 신생아 주의, 손 씻기·물건 나눠 쓰지 않기 권유가 이어진 짧은 안내라 목적·내용 일치 칸을 채운다.",
+            "basis": "full",
+            "genre": "health",
+            "round": 10,
+            "slots": {
+              "ages": [
+                "elem",
+                "mid",
+                "high1"
+              ],
+              "types": [
+                "purpose",
+                "content_match"
+              ],
+              "levels": [
+                "V3",
+                "V4"
+              ],
+              "platform": [],
+              "purposes": [
+                "mock",
+                "school",
+                "reading"
+              ]
+            },
+            "retention": "keep",
+            "processing": {
+              "note": "예방 단락은 「위생이 최선 → 손 씻기 → 눈 만지기 전 → 물건 공유 금지」로 이어져 초등 최소선도 넘고 끝의 링크 문장만 걷는다.",
+              "sample": "The best way to prevent pink",
+              "detachable": true,
+              "standsAlone": true,
+              "vocabAdjustable": true
+            },
+            "criteria_version": 5
+          }
+        },
+        "rights": {
+          "v": 1,
+          "class": "PD",
+          "license": "Public Domain",
+          "evidence": "none",
+          "attribution": {
+            "url": "https://newsinhealth.nih.gov/2025/12/pink-eye",
+            "year": 2025,
+            "author": "NIH News in Health (NIH Office of Communications and Public Liaison)"
+          },
+          "needsResolution": true
+        }
+      },
+      "updated_at": "2026-09-25 09:12:30.648212+00",
+      "feed_id": null,
+      "body_sha256": "7505a06f359f871b8b6840b91e1f2f17f183676833fced71183dbc33ffb59e8e",
+      "eligibility": {
+        "hypothesis": "use with prior retention genre only; not a content judgment",
+        "current": {
+          "grade": "unjudged",
+          "blockedBy": "judgement",
+          "reason": "내용 판정 미실시 — 아직 아무도 읽지 않았다",
+          "recoverable": true,
+          "axes": [
+            {
+              "axis": "legal",
+              "pass": true,
+              "detail": "public_domain — 파생 허용"
+            },
+            {
+              "axis": "safety",
+              "pass": true,
+              "detail": "철회·민감 소재 아님(제목 축)"
+            },
+            {
+              "axis": "gate",
+              "pass": true,
+              "detail": "게시 가능"
+            },
+            {
+              "axis": "analysis",
+              "pass": true,
+              "detail": "V4 · 206어 · expository · B1"
+            },
+            {
+              "axis": "judgement",
+              "pass": false,
+              "detail": "규칙만 통과 — 장르 판정 없음"
+            }
+          ],
+          "specVersion": 4,
+          "context": "learner",
+          "status": "review",
+          "blockers": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "warnings": [
+            "source_quality_unreviewed",
+            "vocabulary_unmeasured"
+          ],
+          "reasons": [
+            "content_unjudged",
+            "base_judgement",
+            "publication_gate_missing"
+          ],
+          "analysisStatus": "complete",
+          "contentStatus": "unjudged",
+          "cefrStatus": "within-band",
+          "excerptStatus": "missing",
+          "sourceQuality": "unreviewed"
+        },
+        "if_content_use": {
+          "purpose": "library",
+          "codes": [],
+          "decision": {
+            "publishable": true,
+            "blockedBy": null
+          },
+          "result": {
+            "grade": "usable",
+            "blockedBy": null,
+            "reason": "규격 안 — 어휘 축은 미측정",
+            "recoverable": true,
+            "axes": [
+              {
+                "axis": "legal",
+                "pass": true,
+                "detail": "public_domain — 파생 허용"
+              },
+              {
+                "axis": "safety",
+                "pass": true,
+                "detail": "철회·민감 소재 아님(제목 축)"
+              },
+              {
+                "axis": "gate",
+                "pass": true,
+                "detail": "게시 가능"
+              },
+              {
+                "axis": "analysis",
+                "pass": true,
+                "detail": "V4 · 206어 · expository · B1"
+              },
+              {
+                "axis": "judgement",
+                "pass": true,
+                "detail": "판정 use"
+              },
+              {
+                "axis": "format",
+                "pass": null,
+                "detail": "206어 — 길이는 원문 적격 기준이 아니다(유형별 발췌가 정한다)"
+              },
+              {
+                "axis": "vocabulary",
+                "pass": null,
+                "detail": "밖% 미측정"
+              }
+            ],
+            "specVersion": 4,
+            "context": "learner",
+            "status": "eligible",
+            "blockers": [],
+            "warnings": [
+              "source_quality_unreviewed",
+              "vocabulary_unmeasured"
+            ],
+            "reasons": [
+              "source_pass"
+            ],
+            "analysisStatus": "complete",
+            "contentStatus": "accepted",
+            "cefrStatus": "within-band",
+            "excerptStatus": "missing",
+            "sourceQuality": "unreviewed"
+          }
+        },
+        "resolved_blockers": [
+          "content_unjudged",
+          "base_judgement",
+          "publication_gate_missing"
+        ],
+        "remaining_blockers": []
+      }
+    }
+  ],
+  "eligibility_summary": {
+    "currently_clear": 0,
+    "if_use_clear": 20,
+    "remaining": []
+  },
+  "verification": {
+    "rows": 20,
+    "chunk_sizes": [
+      10,
+      10
+    ],
+    "full_body_sha256_matches_database": true,
+    "problems": [],
+    "existing_content_outputs": [],
+    "rights_check": "Stored article rights tags are preserved, not resolved by this preparation. All 20 have evidence:none and needsResolution:true despite public_domain columns.",
+    "judgment_files_written": true,
+    "db_writes": false,
+    "reviewed": 16,
+    "deferred": 4,
+    "disposition_coverage": 20,
+    "full_chunk_00_verifier_passed": false,
+    "full_chunk_01_verifier_passed": true,
+    "reason_chunk_00_incomplete": "Four sources remain UNKNOWN; the completeness failure is intentional and preserved."
+  },
+  "judgment_complete": false
+}

@@ -1,0 +1,427 @@
+[
+  {
+    "word": "skewer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eloquence",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fluff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lightness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shellfish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tentacle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaunt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mutiny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proviso",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "femur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consequential",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "godfather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hazel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "patriarch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nautical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "revulsion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deft",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eviction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "homonym",
+    "verdict": "hold",
+    "why": "두 bat 단어를 복수 주어로 두고 are a classic homonym이라고 하여 단수 보어와 의미상 어긋날 수 있다. homonyms 또는 example of homonymy로 고칠 문법 근거 확인이 필요하다."
+  },
+  {
+    "word": "truffle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "aboriginal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bisexual",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bream",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "giraffe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "triplet",
+    "verdict": "fix",
+    "why": "triplet의 묶음 뜻은 세 개로 된 한 벌이다. 세 쌍은 여섯 개를 뜻하므로 잘못된 수량 풀이만 바로잡는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/triplet"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "2",
+          "meaning"
+        ],
+        "from": "세 개 한 벌, 세 쌍",
+        "to": "세 개 한 벌, 세 개의 묶음"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "2",
+          "sense_ko"
+        ],
+        "from": "세 개 한 벌, 세 쌍",
+        "to": "세 개 한 벌, 세 개의 묶음"
+      }
+    ]
+  },
+  {
+    "word": "epithet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heron",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wart",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fastball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hulk",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bygone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diurnal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redecorate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "antipathy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "basil",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conifer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connoisseur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "moat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spleen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "armpit",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "admonish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "conqueror",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lodger",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "camaraderie",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "floodlight",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "burdensome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gloat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "zap",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deregulate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cobalt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "healer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ketchup",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monochrome",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "virtuoso",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wheelbarrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dynamite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lob",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scallop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "slouch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reputedly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "brazen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "soot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "getaway",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "swab",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "valentine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accolade",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pauper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acne",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acorn",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lenient",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "clipper",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concentric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leach",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amnesia",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "archer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hamstring",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collegiate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "duplex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "quack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ravine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "termite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breakout",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eddy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "turnip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stepmother",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "affectation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alsatian",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "apotheosis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "atelier",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "automaton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chinook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cognate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "derogate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doric",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "megaphone",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "melatonin",
+    "verdict": "no_obvious_issue"
+  }
+]

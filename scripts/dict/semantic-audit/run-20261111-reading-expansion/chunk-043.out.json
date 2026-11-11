@@ -1,0 +1,891 @@
+[
+  {
+    "word": "swat",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "slap",
+        "smack"
+      ]
+    }
+  },
+  {
+    "word": "overarching",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "overriding",
+        "all-embracing"
+      ]
+    }
+  },
+  {
+    "word": "tic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mica",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mica flakes",
+        "mica insulation"
+      ]
+    }
+  },
+  {
+    "word": "carafe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a carafe of wine",
+        "a glass carafe"
+      ]
+    }
+  },
+  {
+    "word": "equidistant",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gardenia",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "coastguard",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "peristyle",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fishwife",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "scream like a fishwife",
+        "a loud fishwife"
+      ]
+    }
+  },
+  {
+    "word": "posset",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "asphodel",
+    "verdict": "hold",
+    "why": "대표 뜻은 수선화과, 상세 뜻은 백합과로 서로 다른 과를 제시한다. 현재 분류와 옛 분류를 공식 식물 자료로 대조하여 실제 대상 식물을 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "coadjutor",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "assistant",
+        "helper"
+      ]
+    }
+  },
+  {
+    "word": "comestible",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "comestible goods",
+        "comestible products"
+      ]
+    }
+  },
+  {
+    "word": "fasce",
+    "verdict": "hold",
+    "why": "복수 fasces에서 s를 뺀 fasce를 단수 명사로 세운 것이 실제 영어 표제인지 불명확하다. 라틴어 복수 형태와 영어 명사의 단복수 계약을 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "cretonne",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hatband",
+    "verdict": "hold",
+    "why": "상세 뜻이 hatband를 모자 챙 둘레의 띠로 설명한다. 챙 자체가 아니라 모자의 몸통 아래 둘레를 두르는 장식인지 공식 정의로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "centrally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "in the center",
+        "in the middle"
+      ]
+    }
+  },
+  {
+    "word": "cony",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wild cony",
+        "a little cony"
+      ]
+    }
+  },
+  {
+    "word": "evocation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a vivid evocation",
+        "an evocation of childhood"
+      ]
+    }
+  },
+  {
+    "word": "goddaughter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "irreligion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "widespread irreligion",
+        "professed irreligion"
+      ]
+    }
+  },
+  {
+    "word": "mews",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pliancy",
+    "verdict": "hold",
+    "why": "대표 뜻은 물리적 유연성도 포함하지만 노트는 몸이 유연하다는 뜻으로 쓰면 안 된다고 제한한다. 재료·신체와 성격의 실제 어의 범위를 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "processional",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "processional music",
+        "a processional cross"
+      ]
+    }
+  },
+  {
+    "word": "pugnacity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "natural pugnacity",
+        "a reputation for pugnacity"
+      ]
+    }
+  },
+  {
+    "word": "rowlock",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a broken rowlock",
+        "a brass rowlock"
+      ]
+    }
+  },
+  {
+    "word": "topical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "current",
+        "timely"
+      ]
+    }
+  },
+  {
+    "word": "uncorrected",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "uncorrected proofs",
+        "an uncorrected error"
+      ]
+    }
+  },
+  {
+    "word": "wastebasket",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a paper wastebasket",
+        "an overflowing wastebasket"
+      ]
+    }
+  },
+  {
+    "word": "stratify",
+    "verdict": "hold",
+    "why": "노트가 stratum의 복수 stratums를 쓰지 않는다고 단정한다. 사전에서 strata 외에 정규 복수형도 인정하는지 공식 표제 확인이 필요하다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "radicalism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cocky",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "arrogant",
+        "conceited"
+      ]
+    }
+  },
+  {
+    "word": "trapeze",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "banshee",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "scream like a banshee",
+        "a wailing banshee"
+      ]
+    }
+  },
+  {
+    "word": "epaulette",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a gold epaulette",
+        "a military epaulette"
+      ]
+    }
+  },
+  {
+    "word": "ragtime",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ragtime music",
+        "ragtime piano"
+      ]
+    }
+  },
+  {
+    "word": "typhoon",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "backbite",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "backbite their neighbors",
+        "backbite each other"
+      ]
+    }
+  },
+  {
+    "word": "claptrap",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "political claptrap",
+        "utter claptrap"
+      ]
+    }
+  },
+  {
+    "word": "copperplate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "copperplate handwriting",
+        "copperplate engraving"
+      ]
+    }
+  },
+  {
+    "word": "douche",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a vaginal douche",
+        "a douche nozzle"
+      ]
+    }
+  },
+  {
+    "word": "macerate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "macerate fruit",
+        "macerate in wine"
+      ]
+    }
+  },
+  {
+    "word": "haut",
+    "verdict": "hold",
+    "why": "상세 뜻과 노트가 고급 패션 어구를 haut couture로 적었다. 정상 차용구 haute couture와 성 일치 형태를 혼동했는지 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "abeam",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "fricassee",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "harebell",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "blue harebell flowers",
+        "a delicate harebell"
+      ]
+    }
+  },
+  {
+    "word": "vender",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a street vender",
+        "a newspaper vender"
+      ]
+    }
+  },
+  {
+    "word": "crumpet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "aliment",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "daily aliment",
+        "spiritual aliment"
+      ]
+    }
+  },
+  {
+    "word": "lorgnette",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nankeen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "nard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pure nard",
+        "costly nard oil"
+      ]
+    }
+  },
+  {
+    "word": "rede",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wise rede",
+        "the rede of elders"
+      ]
+    }
+  },
+  {
+    "word": "acclivity",
+    "verdict": "hold",
+    "why": "adjective 항목에 acclivitous라는 다른 표제의 뜻을 넣었다. acclivity 자체 품사인지 파생어 설명인지 표시 계약과 사전 등재를 확인해야 한다.",
+    "skips": {
+      "collocations": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "beldam",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a wicked beldam",
+        "an old beldam"
+      ]
+    }
+  },
+  {
+    "word": "clodhopper",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a clumsy clodhopper",
+        "a country clodhopper"
+      ]
+    }
+  },
+  {
+    "word": "accurst",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an accurst place",
+        "an accurst ship"
+      ]
+    }
+  },
+  {
+    "word": "adjustable",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "arithmetician",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "byplay",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "comic byplay",
+        "amusing byplay"
+      ]
+    }
+  },
+  {
+    "word": "capitalistic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a capitalistic economy",
+        "capitalistic production"
+      ]
+    }
+  },
+  {
+    "word": "centrifugal",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chidden",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "chidden by his mother",
+        "gently chidden"
+      ]
+    }
+  },
+  {
+    "word": "fearfulness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈfɪəfəlnəs"
+    }
+  },
+  {
+    "word": "fractional",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "minute",
+        "negligible"
+      ]
+    }
+  },
+  {
+    "word": "headforemost",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "headfirst",
+        "headlong"
+      ]
+    }
+  },
+  {
+    "word": "inconveniency",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the inconveniency of travel",
+        "great inconveniency"
+      ]
+    }
+  },
+  {
+    "word": "lazar",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a poor lazar",
+        "a sick lazar"
+      ]
+    }
+  },
+  {
+    "word": "lictors",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "neighborly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a neighborly gesture",
+        "neighborly relations"
+      ]
+    }
+  },
+  {
+    "word": "numerically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pikestaff",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "refurnish",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "residuary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "rɪˈzɪdʒuəri"
+    }
+  },
+  {
+    "word": "sandbags",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "tidiness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈtaɪdɪnəs"
+    }
+  },
+  {
+    "word": "hypnosis",
+    "verdict": "hold",
+    "why": "정의가 최면을 의식이 흐려지는 상태로 단정한다. 집중된 주의와 암시 반응성을 설명하는 공식 심리학 정의와 일치하는지 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "inorganic",
+    "verdict": "hold",
+    "why": "화학 뜻을 탄소가 포함되지 않은 물질로 단정하여 이산화탄소·탄산염 같은 무기 탄소 화합물을 배제할 수 있다. 정상 입문 정의 범위를 공식 자료로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "swelter",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "animus",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "personal animus",
+        "racial animus"
+      ]
+    }
+  },
+  {
+    "word": "innards",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the engine's innards",
+        "inspect the innards"
+      ]
+    }
+  },
+  {
+    "word": "serrate",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a serrate margin",
+        "serrate leaves"
+      ]
+    }
+  },
+  {
+    "word": "presupposition",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "assumption",
+        "presumption"
+      ]
+    }
+  },
+  {
+    "word": "equatorial",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "auger",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an ice auger",
+        "an auger bit"
+      ]
+    }
+  },
+  {
+    "word": "pillbox",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a weekly pillbox",
+        "a pillbox hat"
+      ]
+    }
+  },
+  {
+    "word": "potpourri",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a potpourri of essays",
+        "a bowl of potpourri"
+      ]
+    }
+  },
+  {
+    "word": "roughshod",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ride roughshod over",
+        "run roughshod over"
+      ]
+    }
+  },
+  {
+    "word": "communicant",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "chatterbox",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a real chatterbox",
+        "a little chatterbox"
+      ]
+    }
+  },
+  {
+    "word": "lackadaisical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a lackadaisical attitude",
+        "a lackadaisical approach"
+      ]
+    }
+  },
+  {
+    "word": "barrelled",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "barrelled down the road",
+        "barrelled toward the exit"
+      ]
+    }
+  },
+  {
+    "word": "meretricious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "meretricious decoration",
+        "a meretricious style"
+      ]
+    }
+  },
+  {
+    "word": "coextensive",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "coextensive with the territory",
+        "roughly coextensive"
+      ]
+    }
+  },
+  {
+    "word": "ebon",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "ebon hair",
+        "an ebon throne"
+      ]
+    }
+  },
+  {
+    "word": "hotfoot",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hotfoot it home",
+        "hotfoot to the station"
+      ]
+    }
+  },
+  {
+    "word": "powwow",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "hold a powwow",
+        "a quick powwow"
+      ]
+    }
+  },
+  {
+    "word": "precocity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "musical precocity",
+        "intellectual precocity"
+      ]
+    }
+  },
+  {
+    "word": "caboose",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a railroad caboose",
+        "a red caboose"
+      ]
+    }
+  }
+]

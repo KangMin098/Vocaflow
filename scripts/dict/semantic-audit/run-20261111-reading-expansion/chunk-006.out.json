@@ -1,0 +1,1050 @@
+[
+  {
+    "word": "garishness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sheer garishness",
+        "garishness of the decor"
+      ],
+      "ipa": "/ˈɡeərɪʃnəs/"
+    }
+  },
+  {
+    "word": "gatlings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mounted gatlings",
+        "rapid-firing gatlings"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "geneticist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "medical geneticist",
+        "clinical geneticist"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gentlemanlike",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gentlemanlike manner",
+        "gentlemanlike behavior"
+      ],
+      "ipa": "/ˈdʒentəlmənlaɪk/"
+    }
+  },
+  {
+    "word": "handedly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "henny",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "insurrectionist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "armed insurrectionist",
+        "convicted insurrectionist"
+      ],
+      "ipa": "/ˌɪnsəˈrekʃənɪst/"
+    }
+  },
+  {
+    "word": "inter-generational",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "inter-generational conflict",
+        "inter-generational relations"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intercultural",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "intercultural communication",
+        "intercultural understanding"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "intrust",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "intrust the care",
+        "intrust the keys"
+      ],
+      "ipa": "/ɪnˈtrʌst/"
+    }
+  },
+  {
+    "word": "intuit",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "intuit the answer",
+        "intuit the meaning"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "joblessness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "rising joblessness",
+        "long-term joblessness"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "kinglike",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "kinglike dignity",
+        "kinglike manner"
+      ],
+      "ipa": "/ˈkɪŋlaɪk/"
+    }
+  },
+  {
+    "word": "landrail",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "languishings",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "levelly",
+    "verdict": "hold",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    },
+    "why": "代表 뜻의 평평하게와 예문 및 노트의 침착하게라는 뜻이 다르며 상세 뜻에도 예문 뜻이 없다. 다른 정상 용례와 사전의 다의어를 확인해야 한다."
+  },
+  {
+    "word": "literalism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈlɪtərəlɪzəm/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mainguard",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "manoeuver",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "maritally",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "maritally satisfied",
+        "maritally unhappy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "marrowless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "feeble",
+        "spiritless"
+      ]
+    },
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "meliorism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "meseems",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "microray",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mindedly",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "misbirth",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mocassin",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "soft mocassin",
+        "leather mocassin"
+      ]
+    },
+    "skips": {
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "muchness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "much of a muchness",
+        "all of a muchness"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-white",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-white voters",
+        "non-white population"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "petri",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "petri dish",
+        "petri dishes"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "possessiveness",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "extreme possessiveness",
+        "jealous possessiveness"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    },
+    "why": "노트의 s가 네 번이라는 철자 설명과 실제 possessiveness의 s 여섯 개가 맞지 않는다. 뜻은 정상이며 노트만 교정 후보이다."
+  },
+  {
+    "word": "pre-revolutionary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pre-revolutionary France",
+        "pre-revolutionary society"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "procreative",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "procreative capacity",
+        "procreative function"
+      ],
+      "ipa": "/ˈprəʊkrieɪtɪv/"
+    }
+  },
+  {
+    "word": "quarreller",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "habitual quarreller",
+        "notorious quarreller"
+      ],
+      "ipa": "/ˈkwɒrələ/"
+    }
+  },
+  {
+    "word": "quarte",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "quasi-legitimate",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "quasi-legitimate business",
+        "quasi-legitimate authority"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    },
+    "why": "노트가 quasi를 콰시로 읽으면 오류라고 단정하지만 허용되는 방언별 발음 범위를 확인해야 한다."
+  },
+  {
+    "word": "reformulation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌriːfɔːmjʊˈleɪʃən/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "reordering",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "reordering of chapters",
+        "reordering of priorities"
+      ],
+      "synonyms": [
+        "rearrangement",
+        "reorganization"
+      ]
+    }
+  },
+  {
+    "word": "salience",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "political salience",
+        "relative salience"
+      ],
+      "ipa": "/ˈseɪliəns/"
+    }
+  },
+  {
+    "word": "seatless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "senatorian",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "staggerings",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "starrily",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sudorific",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌsuːdəˈrɪfɪk/"
+    },
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "suffragist",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "women suffragists",
+        "leading suffragist"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sustainably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/səˈsteɪnəbli/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "swayings",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "gentle swayings",
+        "slow swayings"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "technocratic",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "technocratic government",
+        "technocratic approach"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "thereinto",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "traditionalism",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "religious traditionalism",
+        "cultural traditionalism"
+      ],
+      "ipa": "/trəˈdɪʃənəlɪzəm/"
+    },
+    "why": "노트가 ism이라는 형태만으로 불가산이라고 일반화한다. 해당 명사의 실제 가산성은 사전으로 별도 확인해야 한다."
+  },
+  {
+    "word": "transactional",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "transactional relationship",
+        "transactional data"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "unhurriedly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "leisurely",
+        "unhastily"
+      ],
+      "ipa": "/ʌnˈhʌrɪdli/"
+    }
+  },
+  {
+    "word": "windfairies",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "conventionary",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cryocoupler",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pappy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "my pappy",
+        "old pappy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "e-waste",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈiːweɪst/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "totemism",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈtəʊtəmɪzəm/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ethnosphere",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "plastid",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "plant plastid",
+        "plastid genome"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "principe",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "duro",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "silver duro",
+        "Spanish duro"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "coadjuteur",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "ecclesiasticism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "theopathic",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ens",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sorel",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "brail",
+    "verdict": "hold",
+    "fills": {
+      "collocations": [
+        "brail rope",
+        "brail the sail"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    },
+    "why": "노트가 brail과 점자 Braille의 발음이 다르다고 설명하지만 일반 영어에서는 동음어일 수 있어 사전 발음 대조가 필요하다."
+  },
+  {
+    "word": "detournement",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "hepcats",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "jazz hepcats",
+        "young hepcats"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hunny",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pot of hunny",
+        "hunny jar"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mincome",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "screwfish",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hoi",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "musique",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "musique concrète",
+        "musique concrete"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cauld",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cauld weather",
+        "cauld water"
+      ],
+      "synonyms": [
+        "cold",
+        "chilly"
+      ]
+    }
+  },
+  {
+    "word": "hogger",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "hog",
+        "monopolizer"
+      ]
+    },
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "bargewoman",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "carniculture",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "counter-insurgency",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "counter-insurgency operations",
+        "counter-insurgency strategy"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "counter-movement",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "political counter-movement",
+        "conservative counter-movement"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "cyberbullied",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈsaɪbəbʊlid/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "endogamous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "endogamous marriage",
+        "endogamous group"
+      ],
+      "ipa": "/enˈdɒɡəməs/"
+    }
+  },
+  {
+    "word": "epileptoid",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "figuration",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "musical figuration",
+        "social figuration"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "forefendings",
+    "verdict": "hold",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    },
+    "why": "forefendings는 명사화된 forefending의 복수인데 뜻은 forefend의 복수라고 설명하여 어형 정보 확인이 필요하다."
+  },
+  {
+    "word": "gump",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "fool",
+        "simpleton"
+      ]
+    },
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "interculturalism",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "interiorization",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "interiorization of norms",
+        "interiorization of values"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "lathery",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "lathery soap",
+        "lathery foam"
+      ],
+      "ipa": "/ˈlæðəri/"
+    }
+  },
+  {
+    "word": "micro-sociology",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "missage",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "mya",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "ipa": "이 표기형의 표준 발음을 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "neuroimaging",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˌnjʊərəʊˈɪmɪdʒɪŋ/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-visible",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "non-visible radiation",
+        "non-visible damage"
+      ],
+      "synonyms": [
+        "invisible",
+        "unseen"
+      ]
+    }
+  },
+  {
+    "word": "noticeboard",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "/ˈnəʊtɪsbɔːd/"
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "over-awe",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "intimidate",
+        "daunt"
+      ]
+    },
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다."
+    }
+  },
+  {
+    "word": "overrepresented",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "overrepresented in samples",
+        "overrepresented groups"
+      ]
+    },
+    "skips": {
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "palatines",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  },
+  {
+    "word": "photisms",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "collocations": "희귀형·전문어의 자연스러운 표준 연어 두 개를 확실히 확인하지 못했다.",
+      "synonyms": "대표 뜻과 품사가 같은 실제 유의어 두 개를 확실히 확보하지 못했다."
+    }
+  }
+]

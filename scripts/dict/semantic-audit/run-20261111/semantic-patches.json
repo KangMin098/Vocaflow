@@ -1,0 +1,1077 @@
+[
+  {
+    "word": "hand",
+    "verdict": "fix",
+    "why": "손은 팔 끝의 신체 부위이지 인체의 양 끝 관절 부위가 아니다.",
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "손 — 인체의 양 끝 관절 부위",
+        "to": "손 — 팔 끝에 있으며 손가락과 엄지로 물건을 잡거나 만지는 신체 부위"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "손 — 인체의 양 끝 관절 부위",
+        "to": "손 — 팔 끝에 있으며 손가락과 엄지로 물건을 잡거나 만지는 신체 부위"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/hand"
+    ]
+  },
+  {
+    "word": "open",
+    "verdict": "fix",
+    "why": "시간대 evening 앞의 정관사가 빠져 in evening이 된 비문을 in the evening으로 수정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The shop is open every day from nine until eight in evening.",
+        "to": "The shop is open every day from nine until eight in the evening."
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/in-on-and-at-time"
+    ]
+  },
+  {
+    "word": "leaded",
+    "verdict": "fix",
+    "why": "유연 휘발유의 납 첨가제를 사염화납으로 특정한 것은 잘못이다. 사전의 납 함유 정의로 최소 수정한다.",
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+        "to": "(휘발유·연료에) 납이 첨가된"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "휘발유에 사염화납이 첨가된 — 환경·건강 문제로 대부분 국가에서 사용 금지",
+        "to": "(휘발유·연료에) 납이 첨가된"
+      }
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/leaded",
+      "https://www.dictionary.com/browse/leaded"
+    ]
+  },
+  {
+    "word": "common",
+    "verdict": "fix",
+    "why": "Collins는 common의 문법 용법을 명사를 수식하는 형용사로 구분한다. common noun 전체를 common 단독의 명사 뜻으로 넣은 부분을 바로잡고 공유지라는 정상 명사 뜻은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/common",
+      "https://dictionary.cambridge.org/us/dictionary/english/common-noun?a=british"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "3",
+          "pos"
+        ],
+        "from": "noun",
+        "to": "adjective"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "3",
+          "meaning"
+        ],
+        "from": "(문법) 보통명사 (common noun)",
+        "to": "(문법) 보통의 (common noun: 보통명사)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "공유지; 보통명사",
+        "to": "공유지"
+      }
+    ]
+  },
+  {
+    "word": "corporate",
+    "verdict": "fix",
+    "why": "사무실에서 근무한다는 예문과 번역인데 in office는 관직 재임을 나타낸다. 근무 장소를 가리키도록 정관사를 보충한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/office",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/office"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The new corporate policy requires all employees to work in office.",
+        "to": "The new corporate policy requires all employees to work in the office."
+      }
+    ]
+  },
+  {
+    "word": "in and of itself",
+    "verdict": "fix",
+    "why": "동사 없이 이루어진 관용 표현을 구동사로 표시했다. 공식 사전·문법 자료의 표현 분류에 따라 품사 표시 네 경로만 idiom으로 바로잡는다.",
+    "sources": [
+      "https://www.dictionary.com/browse/in-and-of-itself"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal verb",
+        "to": "idiom"
+      }
+    ]
+  },
+  {
+    "word": "in contrast",
+    "verdict": "fix",
+    "why": "동사 없이 이루어진 관용 표현을 구동사로 표시했다. 공식 사전·문법 자료의 표현 분류에 따라 품사 표시 네 경로만 idiom으로 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/contrasts",
+      "https://our-languages.canada.ca/en/writing-tips-plus/in-contrast-to"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal verb",
+        "to": "idiom"
+      }
+    ]
+  },
+  {
+    "word": "in terms of",
+    "verdict": "fix",
+    "why": "동사 없이 이루어진 관용 표현을 구동사로 표시했다. 공식 사전·문법 자료의 표현 분류에 따라 품사 표시 네 경로만 idiom으로 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/in-terms-of?topic=topics-and-areas-of-interest"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal_verb",
+        "to": "idiom"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "phrasal verb",
+        "to": "idiom"
+      }
+    ]
+  },
+  {
+    "word": "republic",
+    "verdict": "fix",
+    "why": "프랑스가 1789년 이후 계속 공화국이었다는 예문은 최초 공화정 수립 시점과 이후 왕정·제정 복귀를 잘못 설명한다. 역사 연도를 단순 치환하지 않고 공화국을 사용하는 자체 학습 예문과 대응 번역으로 바꾼다.",
+    "sources": [
+      "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise",
+      "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/les-regimes-politiques-depuis-1789/"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "France has been a republic since the revolution of 1789.",
+        "to": "The students discussed how a republic differs from a monarchy."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "프랑스는 1789년 혁명 이후 공화국이었다.",
+        "to": "학생들은 공화국이 군주국과 어떻게 다른지 토론했다."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "France has been a republic since the revolution of 1789.",
+        "to": "The students discussed how a republic differs from a monarchy."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "프랑스는 1789년 혁명 이후 줄곧 공화국이었다.",
+        "to": "학생들은 공화국이 군주국과 어떻게 다른지 토론했다."
+      }
+    ]
+  },
+  {
+    "word": "dairy",
+    "verdict": "fix",
+    "why": "어린 시절부터 현재까지 지속된 상태를 since childhood와 나타내므로 단순 현재 is를 현재완료 has been으로 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/since",
+      "https://dictionary.cambridge.org/us/grammar/british-grammar/present-perfect-simple-i-have-worked"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "He avoids dairy because he is lactose intolerant since childhood.",
+        "to": "He avoids dairy because he has been lactose intolerant since childhood."
+      }
+    ]
+  },
+  {
+    "word": "rust",
+    "verdict": "fix",
+    "why": "색을 나타내는 rust의 형용사 용법은 정상이나 녹슨이라는 rusty의 뜻을 섞었다. 적갈색 스웨터 예문에 맞는 색 의미만 남긴다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/rust"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "2",
+          "meaning"
+        ],
+        "from": "녹슨, 적갈색의(rusty)",
+        "to": "적갈색의, 녹빛의"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "2",
+          "sense_ko"
+        ],
+        "from": "녹슨, 적갈색의(rusty)",
+        "to": "적갈색의, 녹빛의"
+      }
+    ]
+  },
+  {
+    "word": "exacerbate",
+    "verdict": "fix",
+    "why": "NHS는 시원한 흐르는 물로 화상을 식히도록 권고하고 NHS Scotland는 cold water로 통증이 멎을 때까지 식히라고 명시한다. ice·iced water와 구별 없이 cold water가 통증을 악화시킬 뿐이라는 현재 예문은 일반 단정으로 잘못됐다. 뜻은 보존하고 비의료 예문으로 교체한다.",
+    "sources": [
+      "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "https://www.nhsinform.scot/tests-and-treatments/first-aid/burns-first-aid/",
+      "https://www.nhsinform.scot/illnesses-and-conditions/injuries/skin-injuries/burns-and-scalds"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Pouring cold water on the burn will only exacerbate the pain.",
+        "to": "The delay will only exacerbate the problem."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "Pouring cold water on the burn will only exacerbate the pain.",
+        "to": "The delay will only exacerbate the problem."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "화상 부위에 찬물을 부으면 통증을 악화시킬 뿐이다.",
+        "to": "지연은 문제를 악화시킬 뿐이다."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "화상에 찬물을 부으면 통증만 더 심해질 뿐이다.",
+        "to": "지연은 문제를 악화시킬 뿐이다."
+      }
+    ]
+  },
+  {
+    "word": "glacier",
+    "verdict": "fix",
+    "why": "NSIDC는 glacier를 육지에서 형성된 얼음 덩어리로 정의한다. 스키를 탈 수 있다는 문장은 만년설 지대라는 별개 뜻을 만들지 않는다. 두 번째 뜻의 잘못된 눈 지대 정의와 그 예문 번역만 기존 빙하 뜻으로 맞춘다.",
+    "sources": [
+      "https://nsidc.org/learn/cryosphere-glossary/glacier",
+      "https://nsidc.org/learn/parts-cryosphere/glaciers"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          1,
+          "meaning"
+        ],
+        "from": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "to": "빙하"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          1,
+          "example_ko"
+        ],
+        "from": "그 만년설 지대에서는 겨울에도 여름에도 스키를 탈 수 있다.",
+        "to": "그 빙하에서는 겨울에도 여름에도 스키를 탈 수 있다."
+      },
+      {
+        "column": "senses",
+        "path": [
+          1,
+          "sense_ko"
+        ],
+        "from": "만년설 지대 — 연중 눈이 남아 있는 산지",
+        "to": "빙하"
+      }
+    ]
+  },
+  {
+    "word": "strawberry",
+    "verdict": "fix",
+    "why": "strawberry 식물은 나무가 아닌 여러해살이 초본이다. 딸기나무라는 잘못된 이름을 식물 뜻의 두 경로에서 바로잡는다.",
+    "sources": [
+      "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A30014957-2/general-information"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "2",
+          "meaning"
+        ],
+        "from": "딸기나무 — 딸기가 열리는 식물",
+        "to": "딸기 식물 — 딸기가 열리는 여러해살이풀"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "2",
+          "sense_ko"
+        ],
+        "from": "딸기나무 — 딸기가 열리는 식물",
+        "to": "딸기 식물 — 딸기가 열리는 여러해살이풀"
+      }
+    ]
+  },
+  {
+    "word": "burglar",
+    "verdict": "fix",
+    "why": "건물에 침입해 물건을 훔치는 절도범을 강도로 번역해 폭력이나 협박을 쓰는 robber와 혼동한다. 대표 뜻은 정확하므로 중첩 뜻 두 경로만 맞춘다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/burglar"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "강도, 빈집털이범",
+        "to": "침입 절도범, 빈집털이범"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "강도, 빈집털이범",
+        "to": "침입 절도범, 빈집털이범"
+      }
+    ]
+  },
+  {
+    "word": "hog",
+    "verdict": "fix",
+    "why": "go the whole hog는 무엇을 가능한 한 철저히 끝까지 한다는 관용구다. 모든 것을 차지한다는 잘못된 풀이를 해당 두 의미 경로에서 고친다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/go-the-whole-hog"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(구어) 욕심꾸러기, 게걸스러운 사람 (whole hog 모든 것을 다 차지하다)",
+        "to": "(구어) 욕심꾸러기, 게걸스러운 사람 (go the whole hog 어떤 일을 끝까지 철저히 하다)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(구어) 욕심꾸러기, 게걸스러운 사람 (whole hog 모든 것을 다 차지하다)",
+        "to": "(구어) 욕심꾸러기, 게걸스러운 사람 (go the whole hog 어떤 일을 끝까지 철저히 하다)"
+      }
+    ]
+  },
+  {
+    "word": "repercussion",
+    "verdict": "fix",
+    "why": "여파 뜻의 repercussion은 가산명사이며 보통 복수로 쓴다. 무관사 단수인 대표 예문을 정상 복수형으로 바로잡는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/repercussion"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The decision had serious repercussion across the entire industry.",
+        "to": "The decision had serious repercussions across the entire industry."
+      }
+    ]
+  },
+  {
+    "word": "robin",
+    "verdict": "fix",
+    "why": "Merriam-Webster는 robin을 유럽의 울새와 북미의 지빠귀류로, redpoll은 되새과 새로 구분한다. 대표 뜻에서 다른 새인 홍방울새를 제거하고 기존 로빈·울새 표기를 보존한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/robin",
+      "https://www.merriam-webster.com/dictionary/redpoll"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "로빈 (울새·홍방울새)",
+        "to": "로빈, 울새"
+      }
+    ]
+  },
+  {
+    "word": "ovation",
+    "verdict": "fix",
+    "why": "ovation은 청중의 열렬한 박수나 환호이며 일어서서 치는 것은 standing ovation이다. 기립을 필수 조건으로 만든 정의를 넓은 원뜻으로 바로잡고 기립박수 예문은 보존한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/ovation",
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/ovation"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "기립박수, 큰 환호",
+        "to": "열렬한 박수, 큰 환호"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "to": "열렬한 박수·큰 환호 — 청중이 즐거움이나 찬성을 나타내며 크게 오래 치는 박수"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "기립박수·큰 환호 — 청중이 일어서서 보내는 열렬한 박수 (a standing ovation)",
+        "to": "열렬한 박수·큰 환호 — 청중이 즐거움이나 찬성을 나타내며 크게 오래 치는 박수"
+      }
+    ]
+  },
+  {
+    "word": "dunk",
+    "verdict": "fix",
+    "why": "Collins는 덩크슛을 뛰어올라 공을 골대 위에서 아래로 넣는 슛으로 설명하며 림 잡기를 필수 조건으로 두지 않는다. 정의에 추가된 림을 잡고라는 조건을 제거한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/dunk",
+      "https://www.collinsdictionary.com/dictionary/english/dunk-shot"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "to": "(농구) 덩크슛하다 — 뛰어올라 공을 골대 위에서 아래로 직접 밀어 넣다"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "(농구) 덩크슛하다 — 림을 잡고 공을 위에서 내리꽂다",
+        "to": "(농구) 덩크슛하다 — 뛰어올라 공을 골대 위에서 아래로 직접 밀어 넣다"
+      }
+    ]
+  },
+  {
+    "word": "triplet",
+    "verdict": "fix",
+    "why": "triplet의 묶음 뜻은 세 개로 된 한 벌이다. 세 쌍은 여섯 개를 뜻하므로 잘못된 수량 풀이만 바로잡는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/triplet"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "2",
+          "meaning"
+        ],
+        "from": "세 개 한 벌, 세 쌍",
+        "to": "세 개 한 벌, 세 개의 묶음"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "2",
+          "sense_ko"
+        ],
+        "from": "세 개 한 벌, 세 쌍",
+        "to": "세 개 한 벌, 세 개의 묶음"
+      }
+    ]
+  },
+  {
+    "word": "jay",
+    "verdict": "fix",
+    "why": "Merriam-Webster는 jay를 crow family에 속하는 새로 명시한다. 까치과라는 잘못된 과 이름을 까마귀과로 바로잡고 어치라는 뜻과 기존 묘사는 보존한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/jay"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "어치 (까치과 화려한 깃의 새)",
+        "to": "어치 (까마귀과 화려한 깃의 새)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까치과의 화려한 새",
+        "to": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까마귀과의 화려한 새"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까치과의 화려한 새",
+        "to": "어치 — 푸른빛 나는 깃과 시끄러운 울음소리가 특징인 까마귀과의 화려한 새"
+      }
+    ]
+  },
+  {
+    "word": "salami",
+    "verdict": "fix",
+    "why": "Cambridge는 salami를 고기와 향신료로 만든 소시지로 정의한다. 같은 풀이 안에서 햄으로 다시 분류한 모순을 소시지로 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/salami"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 햄)",
+        "to": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 소시지)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 햄)",
+        "to": "살라미 (이탈리아식 건조 발효 소시지; 향신료를 넣어 숙성시킨 단단한 소시지)"
+      }
+    ]
+  },
+  {
+    "word": "gizzard",
+    "verdict": "fix",
+    "why": "University of Kentucky 양계 해부 자료는 crop을 식도에 연결된 임시 저장낭, gizzard를 먹이를 가는 근육질 위로 명확히 구별한다. 상세정의의 모래주머니와 맞춰 top·예문 번역의 모이주머니만 바로잡는다.",
+    "sources": [
+      "https://poultry.extension.org/articles/poultry-anatomy/avian-digestive-system/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "모이주머니, 사낭",
+        "to": "모래주머니, 사낭"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "새는 근육질의 모이주머니 안에서 먹이를 잘게 간다.",
+        "to": "새는 근육질의 모래주머니 안에서 먹이를 잘게 간다."
+      }
+    ]
+  },
+  {
+    "word": "castration",
+    "verdict": "fix",
+    "why": "거세와 정관 절제는 다른 수술이다. 정상 top 뜻을 보존하고 잘못 섞인 정관 절제 번역만 두 의미 경로에서 제거한다.",
+    "sources": [
+      "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/castration"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "거세, 정관 절제",
+        "to": "거세"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "거세, 정관 절제",
+        "to": "거세"
+      }
+    ]
+  },
+  {
+    "word": "labial",
+    "verdict": "fix",
+    "why": "/p/와 /b/ 두 자음을 단수 a labial로 함께 분류한 수 일치 오류다. 표제어 뜻은 보존하고 대표 예문의 명사만 복수형으로 고친다.",
+    "sources": [
+      "https://www.collinsdictionary.com/us/dictionary/english/labial"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "In English, /p/ and /b/ are classified as a labial.",
+        "to": "In English, /p/ and /b/ are classified as labials."
+      }
+    ]
+  },
+  {
+    "word": "kilowatt",
+    "verdict": "fix",
+    "why": "킬로와트는 전력이며 시간당 전력 소비량 단위가 아니다. 수량 뒤 복수형과 단위를 바로잡고 같은 예문의 한국어도 정합하게 수정한다.",
+    "sources": [
+      "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The new heater consumes about two kilowatt of power per hour.",
+        "to": "The new heater uses about two kilowatts of power."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The new heater consumes about two kilowatt of power per hour.",
+        "to": "The new heater uses about two kilowatts of power."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "그 새 히터는 시간당 약 2킬로와트의 전력을 쓴다.",
+        "to": "그 새 히터는 약 2킬로와트의 전력을 쓴다."
+      }
+    ]
+  },
+  {
+    "word": "hexagon",
+    "verdict": "fix",
+    "why": "전통적인 흑백 축구공의 검은 패널은 오각형이다. 육각형 정의의 예시에서 검은 무늬를 흰 패널로 바로잡는다.",
+    "sources": [
+      "https://www.adidas.com/us/go/campaign/trionda"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "to": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·전통적인 흑백 축구공의 흰 패널)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·축구공의 검은 무늬)",
+        "to": "(수학) 육각형 — 변과 각이 6개인 다각형 (벌집·전통적인 흑백 축구공의 흰 패널)"
+      }
+    ]
+  },
+  {
+    "word": "bowerbird",
+    "verdict": "fix",
+    "why": "Cornell Lab의 촬영 자료 해설은 수컷이 장식하는 bower가 둥지가 아니라 구애용 구조물이라고 명시한다. 예문의 nest와 그 한국어 번역만 bower·구애용 정자로 교정한다.",
+    "sources": [
+      "https://academy.allaboutbirds.org/female-satin-bowerbird-visiting-bower/"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The male bowerbird decorated his nest with blue objects.",
+        "to": "The male bowerbird decorated his bower with blue objects."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "The male bowerbird decorated his nest with blue objects.",
+        "to": "The male bowerbird decorated his bower with blue objects."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다.",
+        "to": "수컷 바우어새는 파란 물건들로 구애용 정자를 꾸몄다."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "수컷 바우어새는 파란 물건들로 둥지를 꾸몄다.",
+        "to": "수컷 바우어새는 파란 물건들로 구애용 정자를 꾸몄다."
+      }
+    ]
+  },
+  {
+    "word": "geocentric",
+    "verdict": "fix",
+    "why": "국제 인사관리 원논문은 ethnocentric의 본국 인력 우선과 geocentric의 출신국과 무관한 인재 선발을 구별한다. 경영 보조뜻의 자국·자기 중심은 반대 개념과 혼동한 번역이다. 천문학 뜻·예문은 보존한다.",
+    "sources": [
+      "https://research.wu.ac.at/ws/portalfiles/portal/18973379/Global_Staffing_OD_(31)_(JS_Ed)_Pr_mie.pdf",
+      "https://resources.workable.com/international-recruitment-policy"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          1,
+          "meaning"
+        ],
+        "from": "(경영·문화) 자국·자기 중심적 시각의",
+        "to": "(경영) 세계 중심의 — 특정 국가에 치우치지 않고 세계적 관점을 취하는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          1,
+          "sense_ko"
+        ],
+        "from": "(경영·문화) 자국·자기 중심적 시각의",
+        "to": "(경영) 세계 중심의 — 특정 국가에 치우치지 않고 세계적 관점을 취하는"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "천문학에서는 지구를 중심에 둔 배치를, 비유로는 인간 중심의 좁은 시각을 뜻해 갈리고, 맞은편 말은 heliocentric 이다.",
+        "to": "천문학에서는 지구 중심의 배치를 뜻한다. 경영에서는 특정 국가에 치우치지 않는 세계적 관점을 가리킨다."
+      }
+    ]
+  },
+  {
+    "word": "gnat",
+    "verdict": "fix",
+    "why": "Colorado State University 곤충학 자료는 fungus gnat 성충이 사람을 물지 않는다고 명시한다. gnat 전체를 사람을 무는 곤충으로 단정하는 제한만 제거하고 기존 번역·예문은 보존한다.",
+    "sources": [
+      "https://extension.colostate.edu/resource/fungus-gnats-as-houseplant-and-indoor-pests/"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "to": "각다귀, 작은 깔따구 — 작은 파리목 곤충"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "각다귀, 작은 깔따구 — 사람을 무는 작은 파리목 곤충",
+        "to": "각다귀, 작은 깔따구 — 작은 파리목 곤충"
+      }
+    ]
+  },
+  {
+    "word": "limpet",
+    "verdict": "fix",
+    "why": "Collins는 원뿔형 껍데기와 바위에 붙는 습성을 설명하고, 에든버러대 해양 용어집은 발로 부착한다고 설명한다. 갈고리 모양으로 붙는다는 잘못된 설명을 제거하고 껍데기의 원뿔형을 명확히 한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/limpet",
+      "https://www.ssc.education.ed.ac.uk/BSL/marine/limpetd.html"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+        "to": "삿갓조개 — 원뿔형 껍데기가 있고 바위에 단단히 붙어 사는 조개"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "삿갓조개 — 갈고리 모양으로 바위에 단단히 붙어 사는 원뿔형 조개",
+        "to": "삿갓조개 — 원뿔형 껍데기가 있고 바위에 단단히 붙어 사는 조개"
+      }
+    ]
+  },
+  {
+    "word": "nonagon",
+    "verdict": "fix",
+    "why": "Wolfram MathWorld는 구각형을 변이 아홉 개인 다각형, 같은 길이의 변을 갖는 특수형을 regular nonagon으로 구별한다. 일반 구각형의 모든 변 길이가 같다는 예문 단정에서 equal만 제거한다.",
+    "sources": [
+      "https://mathworld.wolfram.com/Nonagon.html",
+      "https://dictionary.cambridge.org/dictionary/english/nonagon"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "A nonagon has nine equal sides.",
+        "to": "A nonagon has nine sides."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example"
+        ],
+        "from": "A nonagon has nine equal sides.",
+        "to": "A nonagon has nine sides."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "example_ko"
+        ],
+        "from": "구각형은 길이가 같은 아홉 개의 변을 가진다.",
+        "to": "구각형은 아홉 개의 변을 가진다."
+      },
+      {
+        "column": "example_ko",
+        "path": [],
+        "from": "구각형은 길이가 같은 변이 아홉 개다.",
+        "to": "구각형은 아홉 개의 변을 가진다."
+      }
+    ]
+  },
+  {
+    "word": "dogfish",
+    "verdict": "fix",
+    "why": "Merriam-Webster는 dogfish를 소형 상어류로 정의한다. 국립수산과학원의 돗돔은 Stereolepis doederleini인 경골어류로 다른 분류군이므로 혼입된 돗돔만 제거하고 돔발상어는 보존한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/dogfish",
+      "https://www.nifs.go.kr/portal/bt/frctA/actionSpeciesSearchView.do?taxonId=11915"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "돔발상어, 돗돔",
+        "to": "돔발상어"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "돔발상어, 돗돔",
+        "to": "돔발상어"
+      }
+    ]
+  },
+  {
+    "word": "disliked",
+    "verdict": "fix",
+    "why": "형용사 disliked의 선생님 예문은 남들이 그를 싫어한다는 수동 뜻이다. 능동 뜻 싫어하는만 제거하여 이미 있는 미움받는으로 정렬한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/disliked"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "싫어하는, 미움받는",
+        "to": "미움받는, 사람들이 싫어하는"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "싫어하는, 미움받는",
+        "to": "미움받는, 사람들이 싫어하는"
+      }
+    ]
+  },
+  {
+    "word": "if i were you",
+    "verdict": "fix",
+    "why": "Cambridge Academic Content Dictionary는 상대방의 상황에 자신을 놓고 조언하는 표현으로 정의한다. 정상 top·예문을 보존하고 두 상세뜻의 내 입장이라면만 내가 네 입장이라면으로 바로잡는다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/if-i-were-you?topic=replacing-and-exchanging"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          0,
+          "meaning"
+        ],
+        "from": "내가 너라면, 내 입장이라면",
+        "to": "내가 너라면, 내가 네 입장이라면"
+      },
+      {
+        "column": "senses",
+        "path": [
+          0,
+          "sense_ko"
+        ],
+        "from": "내가 너라면, 내 입장이라면",
+        "to": "내가 너라면, 내가 네 입장이라면"
+      }
+    ]
+  }
+]

@@ -1,0 +1,407 @@
+[
+  {
+    "word": "breather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spook",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abstention",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frisky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sycophant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "defensible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leviathan",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "northerly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "racy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contradistinction",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hazelnut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disinter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incontrovertible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hornpipe",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "teat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bedridden",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "felicitation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wristband",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "perpetration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acquiescent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "retributive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "connubial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "seraphic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "agonize",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "amplification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bestowal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "coercive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "criminally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dishonestly",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dismission",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "distillation",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "eulogium",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "extravagancy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "heedful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "impoverishment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "inadequately",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ingenuousness",
+    "verdict": "hold",
+    "why": "노트는 ingenuousness와 ingeniousness를 거의 반대 뜻으로 단정하지만 천진함과 독창성은 반의 관계가 아니므로 설명을 확인한다."
+  },
+  {
+    "word": "interchangeable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "leakage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lees",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nationally",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obsequiousness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "obtuseness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "predisposition",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "profanely",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reconcilement",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "reorganization",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "repinings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sanctification",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sevenfold",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suppleness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "undiscerning",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unfavorably",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unhorse",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "uninhabitable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unlikeness",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unofficially",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unreflecting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "battleground",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "shard",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wishful",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "incarcerate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cheeky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "topographical",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "trove",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "astringent",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "stickler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "proboscis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "diplomatically",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "humorist",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acrimonious",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scrawny",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "feudalism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "beater",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chandler",
+    "verdict": "hold",
+    "why": "상세 뜻의 별도 항목에 파생어 chandlery의 뜻이 표제어 chandler 자체 뜻처럼 수록되어 있어 확인한다."
+  },
+  {
+    "word": "martinet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "badinage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "acrimony",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autocrat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "earsplitting",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tabby",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "unsmiling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "benison",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "carmine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "helter",
+    "verdict": "hold",
+    "why": "노트는 단독 사용이 거의 없다고 하나 예문에서 단독 부사로 사용하므로 실제 독립 용법을 확인한다."
+  },
+  {
+    "word": "skelter",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "milksop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "contusion",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "accordant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cupful",
+    "verdict": "hold",
+    "why": "노트가 cupsful을 배제하는데 사전에서 허용하는 복수형인지 확인한다."
+  },
+  {
+    "word": "declamatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "doggerel",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ambrosial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "baronial",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "begirt",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blameworthy",
+    "verdict": "hold",
+    "why": "노트가 -worthy 파생어 중 부정적 의미는 이 낱말만이라고 단정하므로 예외 여부를 확인한다."
+  },
+  {
+    "word": "boggy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "breastwork",
+    "verdict": "no_obvious_issue"
+  }
+]

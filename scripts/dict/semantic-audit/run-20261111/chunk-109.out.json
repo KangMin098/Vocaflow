@@ -1,0 +1,404 @@
+[
+  {
+    "word": "filing cabinet",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filipino",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "filmstrip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "financial year",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fire chief",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "firebreak",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fishing rod",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitness centre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitness test",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fives",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fizzer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flatcar",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fleabag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flemish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flower arranging",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "follow up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "followee",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "following",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "food hall",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "food truck",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foosball",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "for the time being",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "for your liking",
+    "verdict": "hold",
+    "why": "too salty for your liking 예문은 취향에 맞게라기보다 취향으로 보아·취향에는이라는 판단 기준이다. 한국어 풀이의 적용 범위를 공식 사전에서 확인해야 한다."
+  },
+  {
+    "word": "forename",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forever",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forget",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "forgive",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fortunate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frankenfood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frankenstein",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "freckled",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frenemy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frequent flyer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "friend request",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frighten",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "from time to time",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fulfill",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "full",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "full moon",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "full professor",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "full-time",
+    "verdict": "hold",
+    "why": "정규직과 하루의 근무 시간인 전일제는 같지 않아 정규직의라는 뜻이 고용계약의 영구성을 잘못 포함할 수 있다. 공식 사전 정의 대조가 필요하다."
+  },
+  {
+    "word": "fully",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "furnishings",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gage",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gaily",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gambling",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "game controller",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "game fish",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gamepad",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "games console",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gamester",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garbage can",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "garden centre",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gasoline",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gather",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "general secretary",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "generality",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genetic code",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genetic engineering",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genetically modified",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genitals",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "genset",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gentleman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "german",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "get away",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "get on",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "get over",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "get up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ghost",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "giant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gift card",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gigafactory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "give in",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "given name",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glamping",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gliding",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "global heating",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "global warming",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "glue",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gmo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go against",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go around",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go by",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go down",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go far",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go for",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go off",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go on",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go out",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go round",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go up",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "go with",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gogga",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goggles",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "golden age",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goldfish bowl",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goldwasser",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "goodie",
+    "verdict": "no_obvious_issue"
+  }
+]

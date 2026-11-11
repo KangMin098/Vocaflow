@@ -1,0 +1,177 @@
+[
+  {
+    "word": "yellowhammer",
+    "verdict": "hold",
+    "why": "유럽 멧새의 영문 정의는 예문과 맞다. 노랑촉새라는 한국어 종명 대응은 학명과 국내 공식 조류 목록 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "ates",
+    "verdict": "hold",
+    "why": "필리핀 과일이라는 뜻과 예문은 내부적으로 맞다. ates와 atis의 지역·철자 변이를 실제 차용어 사전에서 확인하기 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "blackcaps",
+    "verdict": "hold",
+    "why": "학자를 가리키는 예문은 입력 뜻과 맞다. blackcap의 새 종에 대한 한국어 명칭은 공식 학명 대응 없이 교정하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "broadness",
+    "verdict": "hold",
+    "why": "범위가 넓다는 예문과 뜻은 맞다. broadness를 물리적 폭에 쓰지 못한다는 노트는 정의·용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "castoffs",
+    "verdict": "hold",
+    "why": "복수형 표제어와 버린 물건·사람의 예문은 맞다. 일반 명사 castoff까지 늘 복수라고 제한하는지는 공식 가산성 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "conveyancer",
+    "verdict": "hold",
+    "why": "부동산 양도 업무 예문은 맞다. 변호사 자격의 필요 여부와 미국에 전혀 없다는 지역 제한은 관할별 공식 직명 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "delouse",
+    "verdict": "hold",
+    "why": "이 제거와 악성 코드 제거의 두 뜻은 예문과 맞다. delice라는 드문 이형을 금지할 수 있는지는 공식 사전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "evangelicalism",
+    "verdict": "hold",
+    "why": "복음주의의 의미와 예문은 맞다. ism 어미만으로 모든 관사를 배제한 노트는 한정·유형화 문법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "filigrane",
+    "verdict": "hold",
+    "why": "은 세공이라는 예문·번역은 맞다. 세금 세공은 細金을 뜻할 수도 있어 단순 오타로 확정하지 않고 filigrane의 영어 변이 및 한국어 세공 명칭 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "gastronome",
+    "verdict": "hold",
+    "why": "미식가 뜻과 예문은 일치한다. gastronomer가 쓰이지 않는다는 단정은 드문 형태의 사전 등재 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "hippocampus",
+    "verdict": "hold",
+    "why": "해마 구조와 기억 형성 예문은 일치한다. 영어식 복수 hippocampuses를 배제한 규칙은 공식 복수형 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "indivisibility",
+    "verdict": "hold",
+    "why": "인권의 불가분성 예문은 뜻과 맞다. 수학의 나눌 수 없음을 배제한 노트는 전문 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "mastectomy",
+    "verdict": "hold",
+    "why": "환자가 수술을 받는 예문은 정확하다. 집도의가 수술을 시행할 때도 do를 금지한다는 규칙은 주체 구분을 포함한 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "noire",
+    "verdict": "hold",
+    "why": "프랑스어 여성형을 일반 영어 누아르 장르 수식·가산 작품명으로 쓸 수 있는지 근거가 부족하다. 표제어·다의어를 삭제하지 않고 공식 영어 차용 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "predication",
+    "verdict": "hold",
+    "why": "설교·훈계 뜻과 예문이 명시되어 노트의 preaching과 다른 말이라는 문구가 불명확하다. 현대 주요 뜻과 역사 설교 뜻의 사전 범위 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "rei",
+    "verdict": "hold",
+    "why": "옛 화폐의 복수에서 단수를 역추론한 설명과 마오리 장식의 재료·형태는 서로 다른 원전 확인이 필요하다. 어느 뜻도 추측으로 삭제하지 않는다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "semolina",
+    "verdict": "hold",
+    "why": "듀럼밀 파스타 예문은 맞다. 옥수수에 semolina를 쓰지 못한다는 절대적 제한은 곡물 산업 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "taffy",
+    "verdict": "hold",
+    "why": "늘려 만드는 태피 뜻과 예문은 맞다. toffee와 같은 과자의 영미 명칭이라는 노트는 제조법과 사전의 지역 대응 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "traditionalism",
+    "verdict": "hold",
+    "why": "특정 전통주의를 한정한 a stubborn traditionalism 예문과 관사 불가라는 노트가 충돌한다. 추상명사의 유형 한정 용법 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "villein",
+    "verdict": "hold",
+    "why": "농노라는 뜻과 역사 예문은 맞다. villain과 발음이 다르다는 노트는 공식 두 발음 대조 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "analgesia",
+    "verdict": "hold",
+    "why": "무통 상태·진통 처치·진통제 뜻은 각 예문과 맞다. 마취 전체를 의식과 모든 감각 차단으로 설명한 노트는 국소·전신의 공식 의학 구분 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "anti-discrimination",
+    "verdict": "hold",
+    "why": "명사 앞 차별 금지의 뜻과 예문은 맞다. 서술 위치를 전면 배제할 수 있는지는 공식 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "antiwar",
+    "verdict": "hold",
+    "why": "반전 행진 예문은 정확하다. 사람의 반전 입장을 서술형으로 나타내면 어색하다는 노트는 공식 용례 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "baba",
+    "verdict": "hold",
+    "why": "럼 바바 케이크의 뜻과 예문은 맞다. 다른 언어에서 온 사람 호칭 뜻까지 배제할 수 있는지는 영어 차용어 사전 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  },
+  {
+    "word": "bayberry",
+    "verdict": "hold",
+    "why": "밀랍 초의 예문은 북미 관목 뜻에 맞고 상세 데이터는 월계수·서인도 나무의 다른 뜻도 구별한다. 북미 종과 한국 소귀나무의 학명 대응 확인 전 보류한다.",
+    "changes": [],
+    "sources": []
+  }
+]

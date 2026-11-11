@@ -1,0 +1,482 @@
+[
+  {
+    "word": "toner",
+    "decision": "skip",
+    "sense": "화장수 또는 인쇄용 분말",
+    "why": "서로 다른 두 용도의 토너에 공통으로 대응하는 동의어 두 개가 없다."
+  },
+  {
+    "word": "cleat",
+    "decision": "skip",
+    "sense": "신발 바닥의 돌기",
+    "why": "stud는 가능하지만 spike와 돌기의 형태 차이가 있어 두 표현을 확정하지 않는다."
+  },
+  {
+    "word": "historicism",
+    "decision": "skip",
+    "sense": "철학의 역사주의",
+    "why": "역사적 맥락을 중시하는 특정 관점이며 역사 연구 일반과 구별해야 한다."
+  },
+  {
+    "word": "musicologist",
+    "decision": "skip",
+    "sense": "음악학자",
+    "why": "musician은 연주자까지 포함하는 상위 개념이며 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "flamingo",
+    "decision": "skip",
+    "sense": "홍학",
+    "why": "물새의 특정 무리로 다른 새 이름이나 색채 뜻으로 채우지 않는다."
+  },
+  {
+    "word": "trowel",
+    "decision": "skip",
+    "sense": "미장용 흙손",
+    "why": "원예용 삽 뜻과 구별해야 하며 같은 미장 도구의 동의어 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "musicology",
+    "decision": "skip",
+    "sense": "음악학",
+    "why": "음악 이론과 음악사는 구성 분야이며 전체 학문과 같은 뜻이 아니다."
+  },
+  {
+    "word": "leapfrog",
+    "decision": "skip",
+    "sense": "등넘기 놀이",
+    "why": "놀이 이름이며 도약하거나 앞지른다는 동사 뜻을 적용하지 않는다."
+  },
+  {
+    "word": "plankton",
+    "decision": "skip",
+    "sense": "플랑크톤",
+    "why": "떠다니는 수생 생물의 집합으로 특정 종이나 미생물 전체와 같지 않다."
+  },
+  {
+    "word": "spaniel",
+    "decision": "skip",
+    "sense": "스패니얼 개",
+    "why": "개의 품종 무리이며 사냥개나 특정 스패니얼 품종으로 대체하지 않는다."
+  },
+  {
+    "word": "magnolia",
+    "decision": "skip",
+    "sense": "목련나무",
+    "why": "나무 이름이므로 꽃이나 크림색이라는 별도 뜻으로 채우지 않는다."
+  },
+  {
+    "word": "archery",
+    "decision": "skip",
+    "sense": "양궁",
+    "why": "활쏘기 종목의 확실한 영어 동의어 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "concierge",
+    "decision": "skip",
+    "sense": "호텔 콘시어지",
+    "why": "receptionist는 업무가 다른 직책이며 건물 관리인이라는 보조 뜻도 제외한다."
+  },
+  {
+    "word": "macroeconomics",
+    "decision": "skip",
+    "sense": "거시경제학",
+    "why": "경제학의 특정 분야이므로 economics라는 상위어를 넣지 않는다."
+  },
+  {
+    "word": "dysentery",
+    "decision": "skip",
+    "sense": "이질",
+    "why": "설사는 증상이고 이질과 동일한 질병명이 아니므로 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "javelin",
+    "decision": "skip",
+    "sense": "던지는 창 또는 창던지기",
+    "why": "spear 외에 같은 뜻의 두 번째 표현을 확정하지 못했다."
+  },
+  {
+    "word": "approbation",
+    "decision": "fill",
+    "sense": "승인과 인정",
+    "why": "긍정적으로 인정하거나 승인한다는 명사 뜻에 두 표현이 겹친다."
+  },
+  {
+    "word": "hypertensive",
+    "decision": "skip",
+    "sense": "고혈압의",
+    "why": "고혈압 상태와 혈압을 높이는 작용을 포괄하는 동의어 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "margarita",
+    "decision": "skip",
+    "sense": "테킬라 칵테일",
+    "why": "특정 칵테일 이름이며 tequila cocktail은 더 넓은 분류다."
+  },
+  {
+    "word": "hummingbird",
+    "decision": "skip",
+    "sense": "벌새",
+    "why": "새의 특정 무리로 정지 비행이라는 특징을 동의어로 만들지 않는다."
+  },
+  {
+    "word": "stork",
+    "decision": "skip",
+    "sense": "황새",
+    "why": "heron 등 비슷하게 생긴 새는 다른 무리이므로 대체하지 않는다."
+  },
+  {
+    "word": "aphasia",
+    "decision": "skip",
+    "sense": "실어증",
+    "why": "language disorder는 다른 언어 장애도 포함하므로 동일한 뜻이 아니다."
+  },
+  {
+    "word": "solstice",
+    "decision": "skip",
+    "sense": "하지 또는 동지",
+    "why": "하지와 동지는 각각 하위 사례이므로 두 동의어로 제시하지 않는다."
+  },
+  {
+    "word": "nit",
+    "decision": "skip",
+    "sense": "서캐와 어린 이",
+    "why": "머릿니 자체와 알은 구별되며 멍청이라는 보조 뜻도 대상이 아니다."
+  },
+  {
+    "word": "thereupon",
+    "decision": "fill",
+    "sense": "그 직후에",
+    "why": "어떤 사건이 일어난 직후라는 시간 부사 뜻으로 두 표현을 맞춘다."
+  },
+  {
+    "word": "croquet",
+    "decision": "skip",
+    "sense": "크로케",
+    "why": "고유한 잔디 경기이며 다른 구기 종목이나 도구 이름으로 대신하지 않는다."
+  },
+  {
+    "word": "filly",
+    "decision": "skip",
+    "sense": "암망아지",
+    "why": "foal은 수컷도 포함하고 mare는 성체도 포함하므로 정확한 동의어가 아니다."
+  },
+  {
+    "word": "finch",
+    "decision": "skip",
+    "sense": "되새류",
+    "why": "개별 핀치 종이나 작은 새라는 상위어를 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "hornet",
+    "decision": "skip",
+    "sense": "말벌의 특정 무리",
+    "why": "wasp는 더 넓은 분류이며 개별 종명도 같은 범위가 아니다."
+  },
+  {
+    "word": "phylum",
+    "decision": "skip",
+    "sense": "생물 분류의 문",
+    "why": "taxon은 모든 분류 단계를 포함하므로 이 특정 단계와 같지 않다."
+  },
+  {
+    "word": "expressionism",
+    "decision": "skip",
+    "sense": "표현주의",
+    "why": "특정 예술 사조이며 감정 표현이나 현대 미술 일반으로 대체하지 않는다."
+  },
+  {
+    "word": "eyeliner",
+    "decision": "skip",
+    "sense": "아이라이너",
+    "why": "눈 화장품 중 특정 제품이므로 mascara와 eye shadow는 다른 물건이다."
+  },
+  {
+    "word": "trampoline",
+    "decision": "skip",
+    "sense": "도약 기구",
+    "why": "rebounder는 특정 용도의 작은 기구를 가리킬 수 있어 두 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "blogosphere",
+    "decision": "skip",
+    "sense": "블로그 세계",
+    "why": "블로그 집합과 블로거 공동체의 범위가 달라 두 동의어를 확정하지 않는다."
+  },
+  {
+    "word": "biplane",
+    "decision": "skip",
+    "sense": "복엽기",
+    "why": "비행기의 특정 날개 구조이며 airplane이라는 상위어는 제외한다."
+  },
+  {
+    "word": "formalist",
+    "decision": "skip",
+    "sense": "형식주의자",
+    "why": "표제 품사는 형용사인데 대표 뜻은 사람을 가리키는 명사여서 먼저 정리가 필요하다."
+  },
+  {
+    "word": "haiku",
+    "decision": "skip",
+    "sense": "하이쿠",
+    "why": "일본의 특정 시 형식이므로 short poem이라는 상위 개념으로 채우지 않는다."
+  },
+  {
+    "word": "lacrosse",
+    "decision": "skip",
+    "sense": "라크로스",
+    "why": "고유한 경기 종목으로 다른 스틱 구기와 동일하지 않다."
+  },
+  {
+    "word": "microelectronic",
+    "decision": "skip",
+    "sense": "극소형 전자 회로의",
+    "why": "electronic은 소형화라는 조건을 빠뜨리므로 같은 뜻의 두 표현이 아니다."
+  },
+  {
+    "word": "clef",
+    "decision": "skip",
+    "sense": "음자리표",
+    "why": "기호의 특정 종류이며 treble clef와 bass clef는 하위 유형이다."
+  },
+  {
+    "word": "heterozygote",
+    "decision": "skip",
+    "sense": "이형 접합체",
+    "why": "hybrid와 범위가 항상 같지 않아 유전학 동의어 두 개를 확정하지 않는다."
+  },
+  {
+    "word": "vertebral",
+    "decision": "skip",
+    "sense": "척추의",
+    "why": "spinal은 가능하지만 같은 뜻의 독립적인 두 번째 형용사를 확보하지 못했다."
+  },
+  {
+    "word": "hardball",
+    "decision": "fill",
+    "sense": "협상에서 쓰는 강경 수법",
+    "why": "양보 없이 강하게 밀어붙이는 협상 전략이라는 명사 뜻으로 맞춘다."
+  },
+  {
+    "word": "dispensary",
+    "decision": "skip",
+    "sense": "조제실과 의무실",
+    "why": "pharmacy와 clinic은 기능이 일부 겹치지만 서로 같은 장소 뜻은 아니다."
+  },
+  {
+    "word": "mozzarella",
+    "decision": "skip",
+    "sense": "모차렐라 치즈",
+    "why": "특정 치즈 이름이며 fresh cheese는 다른 종류도 포함한다."
+  },
+  {
+    "word": "backstroke",
+    "decision": "skip",
+    "sense": "배영",
+    "why": "backcrawl 외에 동일한 영법을 나타내는 두 번째 동의어를 확보하지 못했다."
+  },
+  {
+    "word": "sunburst",
+    "decision": "skip",
+    "sense": "갑자기 쏟아지는 햇살",
+    "why": "sunshine은 갑작스럽게 구름을 뚫는다는 뜻을 빠뜨린다."
+  },
+  {
+    "word": "regatta",
+    "decision": "skip",
+    "sense": "보트 경주 대회",
+    "why": "boat race는 개별 경주일 수 있어 여러 경주로 이루어진 대회와 범위가 다르다."
+  },
+  {
+    "word": "autumnal",
+    "decision": "skip",
+    "sense": "가을의",
+    "why": "fall의 관형 용법 외에 같은 뜻의 두 독립 형용사를 확정하지 못했다."
+  },
+  {
+    "word": "timeout",
+    "decision": "skip",
+    "sense": "경기의 작전 시간",
+    "why": "break와 pause는 모든 중단을 포함하여 경기의 공식 작전 시간과 같지 않다."
+  },
+  {
+    "word": "hangman",
+    "decision": "skip",
+    "sense": "교수형 집행인",
+    "why": "executioner는 다른 방식의 사형 집행인도 포함하는 상위어다."
+  },
+  {
+    "word": "hexagon",
+    "decision": "skip",
+    "sense": "육각형",
+    "why": "polygon은 상위어이고 정육각형은 더 좁은 유형이므로 제외한다."
+  },
+  {
+    "word": "vasectomy",
+    "decision": "skip",
+    "sense": "정관 수술",
+    "why": "sterilization은 다른 불임 수술도 포함하여 같은 수술명이 아니다."
+  },
+  {
+    "word": "impressionism",
+    "decision": "skip",
+    "sense": "미술의 인상주의",
+    "why": "음악과 문학의 용법을 끌어오지 않고 해당 미술 사조의 동의어는 보류한다."
+  },
+  {
+    "word": "menopausal",
+    "decision": "skip",
+    "sense": "폐경기의",
+    "why": "중년이나 노화 일반과 같은 뜻이 아니며 정확한 두 형용사를 확보하지 못했다."
+  },
+  {
+    "word": "psychosomatic",
+    "decision": "skip",
+    "sense": "심리적 원인에 따른 신체 증상의",
+    "why": "psychological은 신체 증상 조건이 없어 정확한 대체어가 아니다."
+  },
+  {
+    "word": "sturgeon",
+    "decision": "skip",
+    "sense": "철갑상어",
+    "why": "물고기 분류명으로 캐비아를 생산한다는 특징이나 개별 종명은 제외한다."
+  },
+  {
+    "word": "chiropractor",
+    "decision": "skip",
+    "sense": "척추 교정사",
+    "why": "physiotherapist와 osteopath는 다른 전문 직종이므로 동의어로 쓰지 않는다."
+  },
+  {
+    "word": "gannet",
+    "decision": "skip",
+    "sense": "가넷 바닷새",
+    "why": "비유적인 대식가 뜻은 대표 뜻에 없고 다른 바닷새와도 구별한다."
+  },
+  {
+    "word": "middleweight",
+    "decision": "skip",
+    "sense": "미들급 체급",
+    "why": "체급 이름이며 선수나 중간 연차 직원이라는 보조 뜻을 사용하지 않는다."
+  },
+  {
+    "word": "propitious",
+    "decision": "fill",
+    "sense": "유리하고 좋은 징조가 있는",
+    "why": "일이 잘될 가능성을 높이는 상황이나 시기라는 형용사 뜻에 맞춘다."
+  },
+  {
+    "word": "canto",
+    "decision": "skip",
+    "sense": "장편시의 편",
+    "why": "section과 division은 일반적인 구획으로 시의 이 단위와 완전히 같지 않다."
+  },
+  {
+    "word": "factorial",
+    "decision": "skip",
+    "sense": "수학의 계승",
+    "why": "특정 연산 결과이며 product는 더 넓은 수학 개념이다."
+  },
+  {
+    "word": "weevil",
+    "decision": "skip",
+    "sense": "바구미",
+    "why": "beetle은 상위 분류이며 곡물 해충이라는 설명도 동일한 분류명이 아니다."
+  },
+  {
+    "word": "whelk",
+    "decision": "skip",
+    "sense": "쇠고둥",
+    "why": "sea snail은 다른 바다 고둥을 포함하므로 같은 범위의 동의어가 아니다."
+  },
+  {
+    "word": "stethoscope",
+    "decision": "skip",
+    "sense": "청진기",
+    "why": "의료 도구의 정확한 동의어 두 개를 확보하지 못했다."
+  },
+  {
+    "word": "pidgin",
+    "decision": "skip",
+    "sense": "피진어",
+    "why": "creole은 형성과 모어 사용 여부가 달라 같은 언어 유형이 아니다."
+  },
+  {
+    "word": "kingfisher",
+    "decision": "skip",
+    "sense": "물총새",
+    "why": "새의 특정 무리이며 다른 물가의 새 이름으로 대신하지 않는다."
+  },
+  {
+    "word": "seasonality",
+    "decision": "skip",
+    "sense": "계절성",
+    "why": "seasonal pattern과 seasonal variation은 양상과 변동을 가리켜 성질 자체와 완전히 같지 않다."
+  },
+  {
+    "word": "angiography",
+    "decision": "skip",
+    "sense": "혈관 조영술",
+    "why": "angiogram은 보통 결과 영상이므로 검사 방법의 동의어로 넣지 않는다."
+  },
+  {
+    "word": "plover",
+    "decision": "skip",
+    "sense": "물떼새",
+    "why": "wader는 더 넓은 새 분류이므로 정확한 동의어가 아니다."
+  },
+  {
+    "word": "interplanetary",
+    "decision": "skip",
+    "sense": "행성 간의",
+    "why": "interstellar는 항성 사이를 뜻하므로 대체할 수 없다."
+  },
+  {
+    "word": "anchovy",
+    "decision": "skip",
+    "sense": "멸치",
+    "why": "sardine은 다른 물고기이므로 흔한 식재료라는 이유로 함께 넣지 않는다."
+  },
+  {
+    "word": "aspen",
+    "decision": "skip",
+    "sense": "사시나무",
+    "why": "poplar는 더 넓은 나무 분류이며 개별 사시나무 종도 제외한다."
+  },
+  {
+    "word": "astrophysics",
+    "decision": "skip",
+    "sense": "천체물리학",
+    "why": "astronomy는 더 넓은 분야로 학문 범위가 같지 않다."
+  },
+  {
+    "word": "speedway",
+    "decision": "skip",
+    "sense": "오토바이 스피드웨이 경기",
+    "why": "경주장이나 고속도로라는 보조 뜻에 의존한 동의어는 제외한다."
+  },
+  {
+    "word": "goatee",
+    "decision": "skip",
+    "sense": "턱 끝의 염소수염",
+    "why": "beard는 수염 전체를 가리켜 이 형태와 범위가 다르다."
+  },
+  {
+    "word": "curable",
+    "decision": "skip",
+    "sense": "치유할 수 있는",
+    "why": "treatable은 치료 가능해도 완치를 보장하지 않아 같은 뜻으로 두 개를 채우지 않는다."
+  },
+  {
+    "word": "glottal",
+    "decision": "skip",
+    "sense": "성문에서 조음되는",
+    "why": "laryngeal은 후두 전체와 관련되므로 더 넓은 표현이다."
+  },
+  {
+    "word": "inadmissible",
+    "decision": "fill",
+    "sense": "받아들일 수 없는",
+    "why": "규정상 또는 일반적으로 허용되거나 수용될 수 없다는 형용사 뜻에 맞춘다."
+  }
+]

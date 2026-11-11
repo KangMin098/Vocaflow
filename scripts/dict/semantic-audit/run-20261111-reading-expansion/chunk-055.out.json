@@ -1,0 +1,871 @@
+[
+  {
+    "word": "crossfire",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "discrepant",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "discrepant results",
+        "discrepant accounts"
+      ]
+    }
+  },
+  {
+    "word": "dishwashing",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "dishwashing liquid",
+        "a dishwashing machine"
+      ]
+    }
+  },
+  {
+    "word": "disputatious",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a disputatious nature",
+        "a disputatious colleague"
+      ]
+    }
+  },
+  {
+    "word": "domestically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "downside",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "drawback",
+        "disadvantage"
+      ]
+    }
+  },
+  {
+    "word": "elongation",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "cell elongation",
+        "the elongation of shadows"
+      ]
+    }
+  },
+  {
+    "word": "elysium",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an earthly elysium",
+        "a peaceful elysium"
+      ]
+    }
+  },
+  {
+    "word": "engagingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ɪnˈɡeɪdʒɪŋli"
+    }
+  },
+  {
+    "word": "epochal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an epochal change",
+        "an epochal event"
+      ]
+    }
+  },
+  {
+    "word": "evenhanded",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "impartial",
+        "fair"
+      ]
+    }
+  },
+  {
+    "word": "exclamatory",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an exclamatory sentence",
+        "an exclamatory remark"
+      ]
+    }
+  },
+  {
+    "word": "faceless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "anonymous",
+        "impersonal"
+      ]
+    }
+  },
+  {
+    "word": "frenchified",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "frictional",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "grumpily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "reply grumpily",
+        "mutter grumpily"
+      ]
+    }
+  },
+  {
+    "word": "hanky",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a silk hanky",
+        "a clean hanky"
+      ]
+    }
+  },
+  {
+    "word": "hayfork",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "hysteric",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a male hysteric",
+        "a diagnosed hysteric"
+      ]
+    }
+  },
+  {
+    "word": "longtime",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "longstanding",
+        "long-term"
+      ]
+    }
+  },
+  {
+    "word": "mandragora",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "mandragora root",
+        "a mandragora plant"
+      ]
+    }
+  },
+  {
+    "word": "membranous",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a membranous layer",
+        "membranous tissue"
+      ]
+    }
+  },
+  {
+    "word": "milepost",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a road milepost",
+        "pass a milepost"
+      ]
+    }
+  },
+  {
+    "word": "militiamen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "morphological",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "morphological analysis",
+        "morphological differences"
+      ]
+    }
+  },
+  {
+    "word": "nastily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈnɑːstɪli"
+    }
+  },
+  {
+    "word": "naughtily",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈnɔːtɪli"
+    }
+  },
+  {
+    "word": "nestful",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-human",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "noncompliance",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "noncompliance with rules",
+        "persistent noncompliance"
+      ]
+    }
+  },
+  {
+    "word": "northeasterly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a northeasterly wind",
+        "a northeasterly direction"
+      ]
+    }
+  },
+  {
+    "word": "occidental",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "occidental culture",
+        "occidental art"
+      ]
+    }
+  },
+  {
+    "word": "odorless",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an odorless gas",
+        "colorless and odorless"
+      ]
+    }
+  },
+  {
+    "word": "opprest",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "the opprest people",
+        "the poor and opprest"
+      ]
+    }
+  },
+  {
+    "word": "ordinariness",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˈɔːdənərinəs"
+    }
+  },
+  {
+    "word": "orthographical",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "outgo",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "income and outgo",
+        "annual outgo"
+      ]
+    }
+  },
+  {
+    "word": "paradisiacal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a paradisiacal island",
+        "paradisiacal beauty"
+      ]
+    }
+  },
+  {
+    "word": "participatory",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "payday",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "persian",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "Persian poetry",
+        "a Persian cat"
+      ]
+    }
+  },
+  {
+    "word": "physiologically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "postwar",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pothook",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "producible",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pulverize",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "pulverize into powder",
+        "pulverize the rock"
+      ]
+    }
+  },
+  {
+    "word": "punchinello",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a painted punchinello",
+        "a comic punchinello"
+      ]
+    }
+  },
+  {
+    "word": "quickset",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "raspy",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a raspy voice",
+        "a raspy cough"
+      ]
+    }
+  },
+  {
+    "word": "reconducted",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "reconducted to the gate",
+        "politely reconducted"
+      ]
+    }
+  },
+  {
+    "word": "relational",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "reputably",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "live reputably",
+        "conduct himself reputably"
+      ]
+    }
+  },
+  {
+    "word": "rhetorically",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "sedimentary",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "sedimentary rock",
+        "sedimentary layers"
+      ]
+    }
+  },
+  {
+    "word": "sequestration",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "jury sequestration",
+        "carbon sequestration"
+      ]
+    }
+  },
+  {
+    "word": "sightedness",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "ipa": "표준 발음을 확신하지 못해 사전 대조 전에는 넣지 않는다."
+    }
+  },
+  {
+    "word": "sixfold",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "increase sixfold",
+        "a sixfold increase"
+      ]
+    }
+  },
+  {
+    "word": "skurrying",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "skurrying mice",
+        "skurrying feet"
+      ]
+    }
+  },
+  {
+    "word": "solidification",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "səˌlɪdɪfɪˈkeɪʃən"
+    }
+  },
+  {
+    "word": "somewhither",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "wander somewhither",
+        "go somewhither"
+      ]
+    }
+  },
+  {
+    "word": "specificity",
+    "verdict": "hold",
+    "why": "노트가 specificity의 두 c가 다르게 발음된다고 설명한다. 두 c 모두 같은 자음인지 공식 발음 표기와 대조해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "spousal",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "spousal support",
+        "spousal benefits"
+      ]
+    }
+  },
+  {
+    "word": "stoneware",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "straightforwardly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "explain straightforwardly",
+        "state straightforwardly"
+      ]
+    }
+  },
+  {
+    "word": "stumblingly",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "read stumblingly",
+        "speak stumblingly"
+      ]
+    }
+  },
+  {
+    "word": "submersion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "complete submersion",
+        "prolonged submersion"
+      ]
+    }
+  },
+  {
+    "word": "swordplay",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "skillful swordplay",
+        "a swordplay scene"
+      ]
+    }
+  },
+  {
+    "word": "tideless",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "traditionary",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "transfusion",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a blood transfusion",
+        "a plasma transfusion"
+      ]
+    }
+  },
+  {
+    "word": "uncompanionable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "unsociable",
+        "unfriendly"
+      ]
+    }
+  },
+  {
+    "word": "undifferentiated",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an undifferentiated mass",
+        "undifferentiated cells"
+      ]
+    }
+  },
+  {
+    "word": "unescapable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an unescapable fact",
+        "unescapable consequences"
+      ]
+    }
+  },
+  {
+    "word": "unethical",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "synonyms": [
+        "immoral",
+        "unscrupulous"
+      ]
+    }
+  },
+  {
+    "word": "unexperienced",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an unexperienced traveler",
+        "unexperienced difficulties"
+      ]
+    }
+  },
+  {
+    "word": "unrealistic",
+    "verdict": "hold",
+    "why": "노트가 unrealistic을 기대·목표·계획에만 쓴다고 제한한다. 비현실적 묘사·그림·인물 같은 정상 수식 용법도 있는지 공식 사전으로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "untractable",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "an untractable child",
+        "an untractable problem"
+      ]
+    }
+  },
+  {
+    "word": "visualized",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "clearly visualized",
+        "visualized data"
+      ]
+    }
+  },
+  {
+    "word": "washroom",
+    "verdict": "hold",
+    "why": "노트가 W.C.는 현대 영어권에서 거의 통하지 않는다고 단정한다. 실제 공중화장실 표지와 영국식 용례를 공식 자료로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "womenkind",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "all womenkind",
+        "his womenkind"
+      ]
+    }
+  },
+  {
+    "word": "latency",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "network latency",
+        "a latency period"
+      ]
+    }
+  },
+  {
+    "word": "mongoose",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "gamers",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "aureus",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "eaglet",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "attentional",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "ppm",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "magma",
+    "verdict": "hold",
+    "why": "대표 뜻에 용암을 포함했지만 상세 뜻·예문·노트는 지하 magma와 지표 lava를 구별한다. 대표 번역의 두 용어 혼입을 공식 지질 자료로 확인해야 한다.",
+    "skips": {
+      "synonyms": "원뜻·용법 검토 보류로 보완도 보류한다."
+    }
+  },
+  {
+    "word": "merman",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a mythical merman",
+        "a handsome merman"
+      ]
+    }
+  },
+  {
+    "word": "viewscreen",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "pluralist",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "soubrette",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "non-religious",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "whopper",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a whopper of a fish",
+        "tell a whopper"
+      ]
+    }
+  },
+  {
+    "word": "flitter",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "flitter around the light",
+        "flitter through the trees"
+      ]
+    }
+  },
+  {
+    "word": "moonflower",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "collocations": [
+        "a white moonflower",
+        "moonflower blossoms"
+      ]
+    }
+  },
+  {
+    "word": "outrigger",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "acceptor",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  },
+  {
+    "word": "collectivity",
+    "verdict": "no_obvious_issue",
+    "fills": {
+      "ipa": "ˌkɒlekˈtɪvɪti"
+    }
+  },
+  {
+    "word": "lire",
+    "verdict": "no_obvious_issue",
+    "skips": {
+      "synonyms": "원뜻과 품사가 일치하는 독립 유의어 두 개를 확실하게 확보하지 못했다."
+    }
+  }
+]

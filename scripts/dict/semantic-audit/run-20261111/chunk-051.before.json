@@ -1,0 +1,131 @@
+[
+  {
+    "word": "arguably",
+    "meaning_ko": "거의 틀림없이",
+    "meanings_ko": [
+      {
+        "pos": "adverb",
+        "example": "She is arguably the finest violinist of her generation.",
+        "meaning": "거의 틀림없이, 주장하건대",
+        "example_ko": "그녀는 거의 틀림없이 자기 세대 최고의 바이올리니스트다."
+      }
+    ],
+    "pos": "adverb",
+    "cefr_level": "C1",
+    "frequency_rank": 5849,
+    "example_en": "She is arguably the finest violinist of her generation.",
+    "synonyms": [
+      "probably",
+      "possibly"
+    ],
+    "antonyms": [
+      "certainly"
+    ],
+    "source": "imported",
+    "verified": true,
+    "created_at": "2026-05-04 17:19:55.138842+00",
+    "updated_at": "2026-08-30 10:20:22.549431+00",
+    "ngsl_sfi": "47.88",
+    "list_tags": [
+      "ngsl_1.2",
+      "bsl_1.20",
+      "kice-csat-13y"
+    ],
+    "ipa": "/ˈɑɹɡjuəbli/",
+    "collocations": [
+      "arguably the best",
+      "arguably the greatest",
+      "arguably true"
+    ],
+    "register": null,
+    "korean_learner_note": "argue 에서 왔지만 '논쟁적으로'가 아니라 '따져 봐도 그렇다고 할 만하다'는 조심스러운 단언이다. 최상급과 붙여 arguably the best 처럼 쓴다.",
+    "frequency_sources": {
+      "ngsl_1.2": {
+        "sfi": 47.88,
+        "rank": 5849
+      }
+    },
+    "frequency_band": "top10k",
+    "lemma_band": null,
+    "inflections": {},
+    "senses": [
+      {
+        "pos": "adverb",
+        "examples": [],
+        "register": "neutral",
+        "sense_en": null,
+        "sense_ko": "거의 틀림없이, 주장하건대",
+        "sense_idx": 0
+      }
+    ],
+    "primary_pos": "adverb",
+    "pos_set": [
+      "adverb"
+    ],
+    "ipa_uk": null,
+    "ipa_us": null,
+    "cefr_confidence": "0.95",
+    "v_level_rule_v1": 7,
+    "track_levels_rule_v1": {
+      "literary": null,
+      "csat_korean": 8,
+      "conversational": 9,
+      "academic_english": 7,
+      "business_english": 9,
+      "general_proficiency": 8
+    },
+    "domain_levels_rule_v1": {
+      "general": 5,
+      "academic": null,
+      "business": 4,
+      "literature": null,
+      "news_media": null,
+      "science_tech": null,
+      "entertainment": null,
+      "travel_culture": null
+    },
+    "skill_type": "single_word",
+    "skill_level_rule_v1": 3,
+    "vrl_calculated_at": "2026-05-23 10:31:49.435901+00",
+    "v_level": 7,
+    "track_levels": {
+      "academic_english": 7,
+      "business_english": 7
+    },
+    "domain_levels": {
+      "academic": 3
+    },
+    "skill_level": 3,
+    "claude_reasoning": "거의 틀림없이. 글쓰기 부사.",
+    "classified_by": "claude_code_opus_4_7",
+    "claude_classified_at": "2026-05-23 11:28:47.004241+00",
+    "audio_url": null,
+    "audio_url_uk": null,
+    "audio_url_us": null,
+    "image_url": null,
+    "mnemonic_ko": "arguably → argu(명백히 밝히다, 라틴 arguō←'밝은') → 논증으로 밝힐 수 있을 만큼 → 거의 틀림없이",
+    "last_quality_audit_at": null,
+    "cefrj_wordlist_band": null,
+    "cefrj_domain_tags": [],
+    "base_word": "argue",
+    "spelling_variants": [],
+    "derivation_suffix": "-ably",
+    "word_register": "standard",
+    "inflected_forms": null,
+    "homophones": null,
+    "rhyme_key": "-ɑɹɡjuəbli",
+    "derived_forms": null,
+    "related_terms": null,
+    "field_provenance": {
+      "ipa": "cmudict-0.7b",
+      "antonyms": "existing-denoised",
+      "synonyms": "cleared",
+      "rhyme_key": "cmudict-0.7b"
+    },
+    "example_ko": "그녀는 아마도 자기 세대 최고의 바이올리니스트일 것이다.",
+    "archived": false,
+    "archived_reason": null,
+    "archived_at": null,
+    "variant_of": null
+  }
+]

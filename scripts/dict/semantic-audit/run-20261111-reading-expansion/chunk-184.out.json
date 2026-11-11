@@ -1,0 +1,406 @@
+[
+  {
+    "word": "wisecrack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "playroom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "redevelop",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hustler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jittery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "catnip",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dolce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "necropolis",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "paleolithic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "risible",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "suzerain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cremate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spatula",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scriptural",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "positivity",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "adipose",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bellwether",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bushwhack",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "culotte",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "desideratum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dippy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hogwash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "merci",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "polysyllabic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "warlock",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "alliteration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "regurgitate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cordwood",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gibbous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "podgy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "spoilsport",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tilth",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "abattoir",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "autochthonous",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fitment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "gigot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lissom",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "parboil",
+    "verdict": "hold",
+    "why": "부분 조리라는 현대 뜻을 par-가 부분이라는 어원으로 설명한 노트는 어원과 조리 후속 단계의 필수성 모두 원전 확인이 필요하다."
+  },
+  {
+    "word": "revanche",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "whiffle",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "medicate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tweezers",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "mailbag",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "curler",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "cumin",
+    "verdict": "hold",
+    "why": "쿠민의 상세 뜻에 회향풀이 포함되어 fennel과 다른 향신료를 혼동한 것인지 식물 원전 확인이 필요하다."
+  },
+  {
+    "word": "newscaster",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "wizardry",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "blat",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "chiton",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "compo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "foreland",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "monstrance",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "nugatory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "numbskull",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pastern",
+    "verdict": "hold",
+    "why": "사람의 발등뼈에 해당한다는 학습 노트는 말의 근위·중간 지골 부위 설명과 맞는지 해부학 원전 확인이 필요하다."
+  },
+  {
+    "word": "plectrum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "puerperal",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "scut",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "concordant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "frostbite",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "realizable",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dissonant",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "bateau",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "consistory",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "etiolate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fiche",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jabot",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "collectivism",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sportsmanship",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "twitchy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "saleswoman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "joyride",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hoodlum",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "douceur",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fash",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "muniment",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "vervain",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "yellowhammer",
+    "verdict": "hold",
+    "why": "유럽 yellowhammer의 한국어 종명을 노랑촉새로 제시하여 노랑멧새 등 다른 종과의 혼동 여부를 조류 원전 확인해야 한다."
+  },
+  {
+    "word": "evangelistic",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "speedometer",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "matriculate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "dustman",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "campagna",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "celandine",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "flummery",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lateen",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "disassociate",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "maladministration",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "peachy",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "deliquesce",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "draff",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "hotch",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "pawky",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "sancta",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "theorbo",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "lowbrow",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "jobber",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "ibex",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "tenderloin",
+    "verdict": "no_obvious_issue"
+  },
+  {
+    "word": "fanatically",
+    "verdict": "no_obvious_issue"
+  }
+]
