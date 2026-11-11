@@ -1,0 +1,1833 @@
+[
+  {
+    "id": "008d50bc-c3a0-46fc-89f7-619fcc81620b",
+    "decision": "propagate",
+    "why": "abiding occupation은 계속되는 활동이므로 지속되는 뜻을 보존하며 무관한 law-abiding 괄호만 제거한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "id": "0a4ac6b2-4324-4bfa-8180-b384ee8847f6",
+    "decision": "exclude",
+    "why": "abiding place는 머물 거처를 뜻하여 지속되는 감정의 형용사 뜻과 다르다. 해당 거주 뜻은 이번 확정 패치에 없어 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "18a7a72d-a466-4b5b-a5c6-488804167238",
+    "decision": "propagate",
+    "why": "abiding hatred는 지속적인 증오를 뜻하여 지속되는 형용사 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "id": "32d4f2b5-e770-4e92-9d59-d4fcc7b01ec6",
+    "decision": "propagate",
+    "why": "abiding joy는 변함없이 이어지는 기쁨이라는 뜻이어서 지속되는 형용사 교정을 적용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "id": "3af0fe50-b3b4-42fa-a839-52c6c4fda0b4",
+    "decision": "exclude",
+    "why": "abiding place는 머무를 자리·거처라는 뜻으로 이번 지속성 형용사 교정과 문맥이 다르다.",
+    "changes": []
+  },
+  {
+    "id": "801b892e-3e6c-43ac-a44a-5cbf4bb96afa",
+    "decision": "propagate",
+    "why": "abiding concern은 계속되는 관심의 존재를 말하므로 지속되는 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "id": "a5433376-470e-4552-90fc-2d266008d518",
+    "decision": "exclude",
+    "why": "abiding place라는 거처의 명사구로 지속되는 감정·상태 뜻과 구별되어 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "e04c7200-cb60-408d-a0ef-be2d28c39350",
+    "decision": "propagate",
+    "why": "문장 끝은 잘렸지만 abiding felicity가 두 사람이 함께 느끼는 지속적인 행복임은 해당 절에서 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "지속되는, 변함없는 (law-abiding 등)",
+        "to": "지속되는, 변함없는"
+      }
+    ]
+  },
+  {
+    "id": "97493198-1ae6-42eb-9c42-129713fe5c82",
+    "decision": "propagate",
+    "why": "crimson beetroot는 진홍색의 식용 비트로 설탕 생산용 사탕무와 구별하는 번역 교정에 맞다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ]
+  },
+  {
+    "id": "9bf2d03c-4744-4d1b-ae00-8c27bc77facd",
+    "decision": "exclude",
+    "why": "원문이 길게 잘려 beetroot 자체가 나오지 않아 붉은 비트인지 다른 농작물 뜻인지 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "b0ed6012-7a32-4378-9790-1e43012214ea",
+    "decision": "propagate",
+    "why": "완두·채소·샐러드 작물 수확과 시장 공급 문맥의 beetroot이므로 식용 비트 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ]
+  },
+  {
+    "id": "bde787f1-1c08-4497-8d88-6ce5714e8898",
+    "decision": "exclude",
+    "why": "프랑스 광산 지대의 beetroot fields만으로 식용 붉은 비트인지 설탕용 사탕무인지 확정할 수 없어 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "ce9c2619-6dd0-4140-b6cf-e240754ef9f8",
+    "decision": "propagate",
+    "why": "햄·감자·채소와 함께 국에 담긴 beetroot로 식용 비트 문맥이 명확하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ]
+  },
+  {
+    "id": "eb287bdf-d99d-4af1-bfc9-1a3831d67512",
+    "decision": "propagate",
+    "why": "음식 목록에 red beetroot라고 명시하여 붉은 식용 비트 번역과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ]
+  },
+  {
+    "id": "f3e1c2b4-ecde-40a1-a64a-35f1584764a3",
+    "decision": "propagate",
+    "why": "생선 요리의 채소 장식으로 쓰는 beetroot이므로 식용 비트 뜻의 교정을 적용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "비트의 식용 뿌리, 붉은 사탕무",
+        "to": "비트의 식용 뿌리, 붉은 비트"
+      }
+    ]
+  },
+  {
+    "id": "020475c0-2fbc-4b1d-b029-cfa2a9e54a1c",
+    "decision": "propagate",
+    "why": "목덜미를 찌르는 칼에 비유한 두려움의 움츠림이므로 공포를 보존한 동사 통합 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      }
+    ]
+  },
+  {
+    "id": "09b23f40-eaf3-4bdc-91ce-0ddbb069f72d",
+    "decision": "exclude",
+    "why": "짧은 시구에서 bluster와 대조된 cringe는 비굴하게 굶일 수 있으나 구체적 상황이 없어 이번 통합 동사 뜻을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "0e5bda92-7636-427c-ac66-767758675f1e",
+    "decision": "propagate",
+    "why": "죽음 그 자체라는 위협 앞에서 움츠리는 행위로 두려움의 동사 뜻이 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      }
+    ]
+  },
+  {
+    "id": "0ea16f5f-83d7-4aa9-a4ed-2996e48e207d",
+    "decision": "propagate",
+    "why": "두 사람에게 굴복하고 배우·언론인·출판사에게 아첨하는 비교가 이어져 굽실거리다 뜻이 분명하다. 기존 사전의 해당 뜻·예문을 함께 재사용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "15cb1cc3-ed48-44b1-af5a-2999f9ffd578",
+    "decision": "propagate",
+    "why": "Moreau 앞으로 다가가 그를 찬양하는 기도문을 외우는 복종 행위이므로 기존 사전의 굽실거리다 뜻과 예문으로 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "305bbeeb-6942-4c80-981c-4d849c22fc08",
+    "decision": "propagate",
+    "why": "상대를 향해 다가온 뒤 whine and cringe하는 행동은 비굴하게 구는 뜻이 분명하여 기존 해당 사전 뜻과 예문을 재사용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "3a4b88a2-e882-4dbd-8aae-710238ee1cdb",
+    "decision": "propagate",
+    "why": "지배 세력 Gerns 앞에 여러 세대 동안 복종한다는 before 구문이므로 기존 굽실거리다 뜻과 예문으로 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "46669c1f-42e3-4021-b684-8f69a5a772cf",
+    "decision": "propagate",
+    "why": "obsequiously attended와 cringed to가 병렬로 주인의 비위를 맞추는 하인 행동을 설명하므로 기존 비굴하게 굴다 뜻·예문을 재사용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "555f8e16-e10a-42a0-be6a-c7d72b2cf0a9",
+    "decision": "exclude",
+    "why": "대상 동사가 cring에서 잘려 완전한 원문 용법과 목적어를 확인할 수 없어 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "5f87661a-197d-40af-8a6f-3a4024c23840",
+    "decision": "propagate",
+    "why": "상대를 즐겁게 해 주고 굽실거리는 것이 이득이었다는 행위 문맥이므로 기존 비굴하게 굴다 뜻과 예문을 함께 사용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "602b48ca-7563-4e62-a2fb-efd152dc1850",
+    "decision": "propagate",
+    "why": "Peter가 당연한 대우라 여기며 거만하게 대답하는 데 맞춰 그녀가 굽실거리는 관계가 분명해 기존 비굴하게 굴다 뜻·예문으로 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "62ce1338-65b1-4fc5-9608-2f0f9c318aba",
+    "decision": "propagate",
+    "why": "비열한 자의 왕관 앞에 복종하는 before 구문이므로 기존 사전의 굽실거리다 뜻·예문을 재사용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "648b39f1-0ee5-4fa7-af9e-93b6706e6e3a",
+    "decision": "exclude",
+    "why": "cringe his face라는 고어 타동사·표정 용법은 이번 확정된 자동사·형용사 교정 범위와 달라 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "86ae6366-d0f6-479c-9923-77d3fbe03044",
+    "decision": "exclude",
+    "why": "Peter의 움츠림과 발을 끄는 행동만으로 공포·민망함·비굴함 가운데 어느 뜻인지 확정되지 않아 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "9e49c9ae-96cf-48c2-b7a0-6614eb8daef0",
+    "decision": "propagate",
+    "why": "fight와 대조하여 몸을 낮춰 복종하는 행위를 설명하므로 기존 굽실거리다 뜻과 그 뜻의 예문을 재사용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "aa3c8b92-6495-44a1-98f8-ffb0998967ba",
+    "decision": "propagate",
+    "why": "아내에게 굽실거리고 분노를 종업원에게 푼다는 관계가 분명해 기존 비굴하게 굴다 뜻·예문으로 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "d12d770c-6a5d-4a25-85cf-3907fbd9f2af",
+    "decision": "exclude",
+    "why": "굴속에 움츠리는 짧은 시구만으로 두려움인지 구체적 자세인지 명확하지 않아 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "dd515a10-dc63-4205-9440-14769349cedd",
+    "decision": "exclude",
+    "why": "원문이 잘려 cringe 자체가 없어 문맥상 뜻을 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "ec614d53-b07b-477e-a37b-2292b2987ca5",
+    "decision": "propagate",
+    "why": "snob·obsequious라는 성격을 논하며 cringe 여부를 부정하는 문맥으로 비굴하게 굴다 뜻은 명확하여 기존 사전 뜻·예문으로 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "굽실거리다, 비굴하게 굴다"
+      },
+      {
+        "column": "example_en",
+        "from": "I still cringe whenever I remember the embarrassing joke I told at the wedding.",
+        "to": "The servants cringed before the angry landowner at every word."
+      }
+    ]
+  },
+  {
+    "id": "edd7a736-c984-4476-abad-5676f5a88aa6",
+    "decision": "propagate",
+    "why": "Anne의 살갗이 오래된 두려움으로 움츠린다고 명시하여 공포의 동사 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+        "to": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+      }
+    ]
+  },
+  {
+    "id": "5d4d527e-51e9-49dd-a834-5c8a8d8a52c7",
+    "decision": "propagate",
+    "why": "숲에 방화를 잘 해냈다는 firebugging 명사 문맥이므로 방화벽 혼입을 제거하는 교정과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "방화하기, 방화벽 (속어)",
+        "to": "방화하기 (속어)"
+      }
+    ]
+  },
+  {
+    "id": "2fba842d-78c9-40df-9848-98a10aaa1434",
+    "decision": "propagate",
+    "why": "기숙사의 병자들이 앓는 질환 상태를 invalidism으로 구별하므로 사람 자체와 상태를 분리한 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ]
+  },
+  {
+    "id": "674a3d4b-eeeb-4546-99fd-28acd327f007",
+    "decision": "propagate",
+    "why": "건강 악화·병약함을 귀부인의 변덕처럼 보았다는 문맥으로 병자 신세라는 상태 뜻이 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ]
+  },
+  {
+    "id": "78342c12-bed3-48d8-91ef-377571dc353b",
+    "decision": "propagate",
+    "why": "invalidism이 일상 업무를 방해할까 두려워한다는 문맥으로 사람 아닌 병약 상태에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ]
+  },
+  {
+    "id": "c9ce4aa1-9afe-4cb9-9d39-63823c94ce28",
+    "decision": "propagate",
+    "why": "수년간 마비로 침대에 누워 지냈다고 명시해 만성 병약 상태의 정의와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ]
+  },
+  {
+    "id": "d5c8fc67-35c7-4918-9d5e-bcfde04a0db5",
+    "decision": "propagate",
+    "why": "거의 일 년 동안의 병약 상태에서 회복했다고 명시하여 상태 명사의 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "만성 질환자, 환자 신세",
+        "to": "만성적인 병약 상태, 환자 신세"
+      }
+    ]
+  },
+  {
+    "id": "ed92f581-09b5-4cb3-a2c5-1f640186d82b",
+    "decision": "exclude",
+    "why": "원문이 잘려 invalidism이 나타나지 않아 실제 뜻을 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "0379f335-383f-49ae-b9ed-4fb3e0b912b0",
+    "decision": "propagate",
+    "why": "화려하게 차려입은 의복을 magnificently gowned로 묘사하여 훌륭하고 장엄한 외관 뜻에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "08f9ba86-a913-478e-a95f-642f500f9f85",
+    "decision": "propagate",
+    "why": "차려입은 모습의 화려함을 나타내므로 공연의 훌륭함도 포함하는 확정 부사 정의와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "0c2f676b-5046-4f1c-95c6-a0954233422a",
+    "decision": "propagate",
+    "why": "magnificently dressed라는 명사구가 화려한 옷차림을 분명히 설명한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "1e3b3fc0-104f-4167-b591-537d4d822af6",
+    "decision": "propagate",
+    "why": "일을 훌륭하게 해낸 솜씨를 평가하는 done so magnificently 문형이어서 확장된 정의에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "2e608bea-02e1-4489-8ec9-3f9242698f68",
+    "decision": "propagate",
+    "why": "도시가 장엄하게 펼쳐진 모습으로 기존 웅장하게 뜻을 보존하는 교정에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "36c0c407-3996-4586-a56e-2bff5ced4833",
+    "decision": "propagate",
+    "why": "성의 탑이 장엄하게 빛나는 풍경으로 확정 부사 뜻과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "3ab95ea1-de92-4efc-9ce4-525ea2309de8",
+    "decision": "propagate",
+    "why": "초상화의 훌륭하고 화려한 액자 장식을 뜻하여 확정 부사 범위와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "40bce782-8c34-47b9-933c-31c8eea1ed08",
+    "decision": "propagate",
+    "why": "키 큰 사람의 훌륭한 신체 비례를 칭찬하는 부사로 대표 뜻 보완에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "4657d193-2006-4336-814d-d17211b73b2f",
+    "decision": "propagate",
+    "why": "쇼팽 곡을 훌륭하게 연주하는 솜씨의 뜻으로 수정 정의 및 기존 연주 예문과 직접 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "509c479a-77ea-401b-a419-3fba568c98a7",
+    "decision": "propagate",
+    "why": "금속 몸체가 화려하게 빛나는 외관을 묘사하므로 확정 부사 뜻에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "566e9dab-d2fa-4290-b537-470b9f891245",
+    "decision": "propagate",
+    "why": "상대가 무시하는 행동을 훌륭하다고 평가하는 반어적 문맥으로 긍정 평가의 부사 뜻은 유지된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "587785f2-4eb3-4c10-9782-fd73f8094eb1",
+    "decision": "propagate",
+    "why": "담화 용어가 대단히 훌륭하게 유용하다는 강조로 장엄함에 한정하지 않는 정의 보완에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "5f5fad08-67c2-41f0-a691-ce19419b8d1e",
+    "decision": "propagate",
+    "why": "스스로 얼마나 훌륭하게 두각을 드러낼지를 평가하는 부사 뜻이 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "642c9fe5-45f6-40b6-83c1-e582d7c9db0c",
+    "decision": "propagate",
+    "why": "콧수염이 멋지고 인상적이라는 외관 묘사로 확정 정의의 훌륭하게 뜻에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "6e56359b-b0c0-4bb2-8434-b408a15647be",
+    "decision": "propagate",
+    "why": "좋음을 대단히 훌륭하게 강조하는 부사로 대표 뜻의 평가적 의미 보완과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "6f5f3bf3-dbf6-44bc-97af-c708a9ec5779",
+    "decision": "propagate",
+    "why": "결혼식이 성대하게 거행되었다는 문맥으로 장엄하게·웅장하게를 보존한 정의와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "6f8a22fe-9de8-4727-8a45-536388afbd7a",
+    "decision": "propagate",
+    "why": "대화를 훌륭하게 이어가고 있다고 자평하는 맥락으로 평가적 부사 뜻에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "7a9d8cd3-3f33-41bd-9de3-82af8395f66a",
+    "decision": "propagate",
+    "why": "전투에서 훌륭하게 싸운 활약을 평가하는 뜻이므로 솜씨를 칭찬하는 의미 보완에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "7bca684f-86a2-42d0-a384-bfadaa34fc94",
+    "decision": "propagate",
+    "why": "시련을 훌륭하게 이겨 냈다는 평가의 뜻으로 수정 정의와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "7eb9ee97-71c9-498e-8dc1-15c5aef60568",
+    "decision": "propagate",
+    "why": "사랑에 영광스럽고 장엄하게 자신을 맡기는 비유이며 확정 부사 범위에 들어간다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "813f7fea-a907-47cf-befb-64254939afce",
+    "decision": "propagate",
+    "why": "말·옷·머리 장식이 이어지는 장엄한 행차 묘사로 확정 부사 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "8c932b96-3b95-4ad3-b528-12fb67107008",
+    "decision": "propagate",
+    "why": "무덤의 장엄한 거대함을 강조하여 기존 웅장함을 보존하는 교정에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "8d8ff2e0-ebc9-41d8-8131-2a49d0dabac6",
+    "decision": "propagate",
+    "why": "충분한 고기를 공급받아 훌륭하게 지낸다는 fare magnificently의 뜻으로 평가적 의미 보완에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "9a2b72d7-c521-4217-9fd8-d5da51185189",
+    "decision": "propagate",
+    "why": "머리를 멋지고 화려하게 틀어 올린 외관 묘사로 확정 부사 뜻과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "9b64e16d-2156-4a5e-a1a5-5c51879245de",
+    "decision": "propagate",
+    "why": "사도가 진리를 훌륭하게 표현한다는 절이 완전하여 뒤가 잘려도 해당 부사 뜻은 명확하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "9eaa5e90-6333-459e-8103-21e218fc2561",
+    "decision": "propagate",
+    "why": "거처가 대단히 훌륭하고 호화롭다는 강조로 수정된 부사 정의와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "a6de9648-abbf-40a6-a935-d1393aa2016a",
+    "decision": "propagate",
+    "why": "금은 자수에 비유한 화려한 옷차림을 뜻하여 장엄한 외관의 의미에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "ac480b3f-c6cb-4943-82a7-cfa32df90221",
+    "decision": "propagate",
+    "why": "치아가 놀랄 만큼 훌륭하게 건강하다는 평가적 강조로 대표 뜻 보완과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "b449d75d-9961-4b80-b155-d3cb9efcb37a",
+    "decision": "exclude",
+    "why": "문장이 잘려 magnificently가 나오지 않아 실제 용법을 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "ca3bb281-ad51-4402-9aca-9a6659861560",
+    "decision": "propagate",
+    "why": "치아가 훌륭하게 하얗다는 외관에 대한 강조이며 확정 부사 뜻과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "d02e1838-1bbf-483d-b175-da5415a4e91b",
+    "decision": "propagate",
+    "why": "화음을 훌륭하게 유지하는 음악 솜씨를 말하므로 기존 연주 예문과도 일관된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "dab31997-3cfd-4f47-bbce-d307a27594e7",
+    "decision": "propagate",
+    "why": "행진하는 군중이 장엄하게 거리를 휩쓰는 모습으로 확정 부사 범위에 들어간다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "e2b29e79-4689-42b7-96d3-97cd023e8f1b",
+    "decision": "exclude",
+    "why": "길게 잘린 원문에 magnificently 자체가 없어 전파의 문맥 근거가 부족하다.",
+    "changes": []
+  },
+  {
+    "id": "eabbd6a9-483f-4072-a2a3-eec2a50fc205",
+    "decision": "propagate",
+    "why": "아름다운 새가 훌륭하게 노래한다는 절이 분명해 뒤의 잘림과 무관하게 연주·노래의 솜씨 뜻이 확인된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "f650ad60-577f-4e07-8159-0a69b5e698c9",
+    "decision": "propagate",
+    "why": "마차에 훌륭한 말들을 갖춘 magnificently horsed라는 수식은 명확하여 외관·인상 평가 뜻과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "fe792d4b-7027-41bd-be40-e2f0bb6dc192",
+    "decision": "propagate",
+    "why": "대의를 위해 장엄하게 죽는다는 부사 용법이 문장에 분명하다. 기존 품사 결손은 이번 교정 대상이 아니므로 보존한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "웅장하게",
+        "to": "훌륭하게, 장엄하게, 웅장하게"
+      }
+    ]
+  },
+  {
+    "id": "b8da399b-d42c-4633-a7fc-dc83578bcd3a",
+    "decision": "propagate",
+    "why": "금기를 열거한 문장에서 소아성애라는 주제는 확인되지만 범죄 성립을 설명하지 않는다. 사본의 잘못된 법적 단정 예문만 임상 용어 정의에 맞게 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "The law treats pedophilia as a serious crime.",
+        "to": "Pedophilia involves sexual interest in prepubescent children."
+      }
+    ]
+  },
+  {
+    "id": "ccbfe1fd-bf96-41a8-830b-7226b14f7019",
+    "decision": "propagate",
+    "why": "Sedan 공국과 prince의 칭호를 함께 명시하여 공작과 prince를 구별하는 확정 번역 교정과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "공국 (공작이 다스리는 나라)",
+        "to": "공국 (prince가 통치하는 나라)"
+      }
+    ]
+  },
+  {
+    "id": "05893fc2-8672-49cb-b0ed-d42c9727c3c7",
+    "decision": "propagate",
+    "why": "과거 일을 회상하는 말투라는 뜻으로 기존 추억의 의미를 보존하는 통합 정의에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "09d94501-1e87-470e-a33c-de53013d133b",
+    "decision": "propagate",
+    "why": "옛이야기를 하는 회상 기분을 명시하여 추억을 떠올리는 뜻을 보존한 교정과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "0ca46004-3dfe-4ea5-8483-515b5f0e2dbd",
+    "decision": "propagate",
+    "why": "옛 연인을 떠올리듯 이름을 말하는 회상 감정으로 기존 향수 의미가 유지된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "0f867d57-1bf5-484f-97b0-39b635ed4de8",
+    "decision": "propagate",
+    "why": "회상을 불러오는 종소리라는 시적 수식으로 연상시키는 뜻을 보완한 정의에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "166e21f5-27a3-46da-acf2-adcbccd1cf7c",
+    "decision": "propagate",
+    "why": "언덕을 보고 회상하게 되었다는 made him reminiscent의 경험자 용법으로 기존 뜻을 보존한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "1d9fb200-fcd4-4bd2-8c38-e3171f5679ab",
+    "decision": "propagate",
+    "why": "이름이 무언가를 떠올리게 하는 느낌을 준다는 문맥으로 연상시키는 의미 보완과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "4039b595-fbc7-49ce-98eb-41b57f442bbc",
+    "decision": "propagate",
+    "why": "옛 궁정 일을 말하며 짓는 회상 어린 미소로 기존 향수의 뜻이 보존된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "4b9c51d6-0283-4a04-9a47-9338cefb10ac",
+    "decision": "propagate",
+    "why": "크리켓의 옛 인물들을 떠올리며 쉬는 한숨이므로 기존 회상 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "58f5de4b-6571-4420-920b-a4a5e95e653a",
+    "decision": "propagate",
+    "why": "오 년 전 연회의 기억을 떠올리며 흡족해하는 뜻이 앞 절에서 분명하여 끝이 잘려도 의미 확인이 가능하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "656bef78-1562-4a05-a5b2-ac0f2d30d8f6",
+    "decision": "propagate",
+    "why": "미래를 예감함과 대조하여 과거를 회상하는 뜻을 부정하므로 기존 회상 의미를 보존한 정의와 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "696c7a8d-dfef-4d2c-b692-2fcce9aae291",
+    "decision": "propagate",
+    "why": "걸음걸이가 점원과 경보 선수를 연상시킨다고 비교하여 새로 보완한 인과적 연상 뜻과 직접 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "7e792edb-8577-4138-8451-44332f942657",
+    "decision": "propagate",
+    "why": "회상 어린 미소라는 명사구로 기존 추억의 뜻을 보존한 통합 정의와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "86da3ba5-ecba-4296-9e83-66b06c03b6a1",
+    "decision": "propagate",
+    "why": "눈빛에 회상의 열정이 빛난다는 묘사로 기존 회상 뜻이 유지된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "a0361d80-bfa1-4831-ae56-c9180bf3bfa3",
+    "decision": "propagate",
+    "why": "겔이 부드러운 치즈를 연상시킨다는 비교여서 연상시키는 뜻 보완에 직접 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "a2205756-e8dc-4913-bfd1-290bea178cc6",
+    "decision": "propagate",
+    "why": "얼굴이 온순한 불도그를 연상시킨다고 명시하므로 보완된 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "a633dbde-cef9-4ddd-9bc9-ea98701c08f0",
+    "decision": "propagate",
+    "why": "어떤 미술 작품도 연상시키지 않는다는 부정 비교로 새로 보완한 연상시키는 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "aa3a46de-d90b-4bd1-a775-05fd28feef97",
+    "decision": "propagate",
+    "why": "어두운 길이 무언가를 떠올리게 한다는 묘사로 회상·연상 두 뜻을 보존한 정의에 들어간다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "ac8bb053-47eb-40bf-ba66-b97c7adb3c87",
+    "decision": "propagate",
+    "why": "짧은 비명이 포메라니안 개를 연상시킨다는 명확한 비교여서 수정 정의와 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "fa06feef-665d-4482-a426-c306e7f67b00",
+    "decision": "propagate",
+    "why": "옛 일을 회상하며 사랑을 표현하는 문맥으로 기존 추억 뜻을 남긴 통합 정의와 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "fcc59731-3174-40d6-9917-c01afbd06295",
+    "decision": "propagate",
+    "why": "최근 읽거나 들은 것이 생각날 듯하다고 설명해 연상시키는 의미가 문맥에서 확인된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "추억을 떠올리는, 향수의",
+        "to": "~을 연상시키는; 추억을 떠올리는, 향수의"
+      }
+    ]
+  },
+  {
+    "id": "0e81ef0c-4c7c-4953-b1f7-ca064e84a22a",
+    "decision": "propagate",
+    "why": "몹시 혐오스러울 만큼 무감각하다는 비유적 강도로 현재 역겨움의 뜻과 일치해 예문 교체를 적용한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "1dde121c-1af6-478f-8a8a-3604175e6432",
+    "decision": "propagate",
+    "why": "수레가 뒤집힐까 메스껍고 무서운 소리를 표현하여 불쾌감을 주는 부사 뜻과 맞는다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "1eb9ba9e-25a1-4000-bcd9-fa2c39cf3e8f",
+    "decision": "propagate",
+    "why": "메스꺼울 정도로 뜨거운 물이라는 표현으로 불쾌함의 부사 뜻이 분명하다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "54ccab5f-b3f7-459b-8918-2d67973f8844",
+    "decision": "propagate",
+    "why": "썩은 악취가 역겨울 정도임을 표현하여 기존 뜻과 교정 예문의 불쾌한 강도에 맞는다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "64c5315d-6eee-4b7c-a060-bae9c726bbe3",
+    "decision": "propagate",
+    "why": "메스꺼울 정도의 지침을 강조하는 부사로 같은 불쾌감의 뜻에 해당한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "6c296e12-2e9d-4d91-bfe9-d6d3d996314c",
+    "decision": "propagate",
+    "why": "심장이 메스껍게 뛴다는 표현으로 부사의 신체적 불쾌감 뜻이 확인된다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "722a7c98-5507-46b7-b019-3b292532b5b9",
+    "decision": "propagate",
+    "why": "쓴맛과 역겨운 냄새의 병렬 표현으로 기존 역겹게 뜻이 분명하여 예문 교체와 일치한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "795414f0-5a39-4740-a8d6-33985bee4556",
+    "decision": "propagate",
+    "why": "자기 삶의 비극을 괴로울 정도로 의식하는 불쾌감의 강조이므로 같은 부사 뜻으로 판단한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "7ad99ced-46e9-40c1-b19a-877d2f4c6408",
+    "decision": "propagate",
+    "why": "끔찍하게 잘 알고 있다는 불쾌한 자각의 강조로 기존 역겨움·메스꺼움의 비유적 범위에 들어간다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "86174deb-2aec-4775-8b12-2561f8c17764",
+    "decision": "propagate",
+    "why": "스스로의 무지에 대한 불쾌감을 sickeningly로 강조하여 같은 부사 뜻을 사용한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "bd668dd8-3b9e-4235-9520-20079ad7c2f0",
+    "decision": "propagate",
+    "why": "방 안의 익숙함이 역겹게 느껴진다는 문맥이 냄새·밀폐된 공간 설명으로 확인된다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "cdaacb5d-8607-41f8-9a81-a78ef7ae2ff5",
+    "decision": "propagate",
+    "why": "끔찍한 오후의 불쾌함을 강조하는 용법으로 교정 예문의 역겨운 정도와 같은 뜻이다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "d7ad668a-a09a-42b9-a00a-c33bc1b3c7da",
+    "decision": "propagate",
+    "why": "자신의 감상적 태도가 역겨울 정도라고 자평하는 비유적 부사로 현재 정의와 맞는다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "ed99f0b2-1120-44d0-bac1-20d1cbc60da0",
+    "decision": "propagate",
+    "why": "딱정벌레가 소름 끼치게 바스락거리는 불쾌감을 나타내어 같은 부사 뜻에 해당한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "the beggar was disgustingly filthy",
+        "to": "The film included sickeningly violent scenes."
+      }
+    ]
+  },
+  {
+    "id": "05c2c140-55b6-4a93-9755-9051e1c0682b",
+    "decision": "propagate",
+    "why": "아이들이 나중에 버려야 할 잘못된 이야기를 처음부터 배우지 않게 하자는 뜻으로 학습 내용의 탈피에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "id": "0969ae1f-d858-4ebf-8159-aec9e1bd9fcd",
+    "decision": "propagate",
+    "why": "기존 지식을 버리고 처음부터 다시 배우자는 명령이 분명하여 의식적으로 배운 것을 버린다는 뜻과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "id": "1c9ac9d5-c22b-4622-ae15-fd7227fe2fee",
+    "decision": "propagate",
+    "why": "어떤 것을 버리는 대신 새로운 것을 배우라는 대조가 명확하다. 품사 결손은 보존하고 뜻만 교정한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "id": "35ac9d28-6720-4e87-9ba0-2e8e2a92749f",
+    "decision": "propagate",
+    "why": "남에게 고통을 주는 행동을 더 잘 즐기는 법을 배우며 버린다는 대조로 학습된 습관의 탈피 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "id": "4273d891-2b7e-4591-9da1-23ee22a1944d",
+    "decision": "exclude",
+    "why": "학교에서 고통을 받아 이성과 정신 능력을 잃는 비유는 의식적으로 학습·습관을 버리는 확정 정의와 달라 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "46e36f74-efd2-448a-bd9a-ed0449a0cc20",
+    "decision": "propagate",
+    "why": "익숙해진 행동을 재사회화 과정에서 버린다고 명시하여 학습된 습관의 탈피 뜻과 정확히 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "id": "5585cf96-a19d-40b6-84d9-67218bd58660",
+    "decision": "propagate",
+    "why": "우정을 따라붙는 미신을 오랜 수업처럼 버리는 과정이라고 명시하여 학습된 믿음의 탈피 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "id": "8d8f5442-5471-4334-a583-5469353042ab",
+    "decision": "exclude",
+    "why": "Unlearn은 공연·발표 곡의 고유 제목으로 사용되어 일반 동사의 사전 뜻을 문맥에 전파할 근거가 없다.",
+    "changes": []
+  },
+  {
+    "id": "930492ee-60ff-4a6c-8017-e6e92841b9d0",
+    "decision": "exclude",
+    "why": "unlearn it의 대명사 대상이 제시되지 않고 혼인 반대 발언만 있어 학습·습관의 탈피인지 사랑을 잊으라는 비유인지 불명확하다.",
+    "changes": []
+  },
+  {
+    "id": "a7828139-4ff8-4a7a-ac1f-a9c364dee34f",
+    "decision": "propagate",
+    "why": "스스로 버려야 할 것이 많다고 깨닫는 능동적 자기 성찰 표현으로 배운 것을 의식적으로 버리는 동사 뜻에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "잊다, 기억을 지우다",
+        "to": "배운 지식·습관을 의식적으로 버리다"
+      }
+    ]
+  },
+  {
+    "id": "db97019e-4bc1-440a-9b52-148276f3cae7",
+    "decision": "exclude",
+    "why": "생쥐의 조건화된 공포 반응 소거 실험으로 의식적으로 학습·습관을 버리는 확정 정의와 구별되므로 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "06159173-abfa-4567-8f84-55332c8146b6",
+    "decision": "propagate",
+    "why": "끈을 푸는 행동이 목적어 strings와 함께 명시되어 능동 분사 뜻 보완과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "id": "1369fcca-92d3-4814-8de4-a8070dc7d0cb",
+    "decision": "propagate",
+    "why": "담요의 네 귀퉁이 매듭을 직접 푸는 행동이어서 능동 분사 뜻을 보완하는 교정에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "id": "614eeeab-ce35-45ab-a4b7-3bde69bfc1be",
+    "decision": "propagate",
+    "why": "묶는 것과 매듭을 푸는 것을 대조하여 능동 untying의 뜻이 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "id": "7f741257-e386-4018-b9e2-c8a813547763",
+    "decision": "propagate",
+    "why": "묶인 말을 풀어 주는 타동사 행동으로 능동 분사 뜻 보완에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "id": "89a7765d-6a41-4a05-bc6a-37bdf0d642f6",
+    "decision": "propagate",
+    "why": "단단한 매듭을 풀 수 없게 되었다는 동작 명사적 ing 용법으로 푸는 행위라는 보완 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "풀어지는",
+        "to": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+      }
+    ]
+  },
+  {
+    "id": "0d8a4c2b-3058-44da-9485-15764f7eb697",
+    "decision": "propagate",
+    "why": "질문하려고 Mr Stelling을 기다렸다 붙잡는다고 목적을 밝혀 비폭력적 붙잡음의 보완 뜻과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "1251f024-ee00-48f0-adce-5d8ced428bd4",
+    "decision": "propagate",
+    "why": "Mr Weston을 찾아 붙잡고 나눈 면담을 보고하는 문맥으로 공격이 아닌 말 걸기 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "1bf32a37-4949-4c54-8d0c-82c7b8ed9b7f",
+    "decision": "propagate",
+    "why": "고용된 암살자들이 매복해 칼로 찌른다고 명시하여 기존 매복 공격 뜻을 보존한 교정과 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "1fc63eeb-33fd-4716-98fb-ac8b242d2d71",
+    "decision": "propagate",
+    "why": "도착하는 아이들을 붙잡아 표를 사는 문맥으로 공격하지 않고 붙잡는 뜻의 보완에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "2b5b3848-8d35-423e-93ad-359c9fcb8794",
+    "decision": "propagate",
+    "why": "호텔에서 전달자를 만나 붙잡혀 오래 돌아오지 못한다는 상황으로 비폭력적 붙잡음 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "3bc81ba7-3957-46fd-a4e5-08bdc37f6982",
+    "decision": "propagate",
+    "why": "집에서 나오는 화자를 붙잡아 자기 이야기를 털어놓는 문맥으로 말 걸기 목적이 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "486291c2-474f-4f9c-90d4-9cd41bb1871a",
+    "decision": "exclude",
+    "why": "원문이 잘려 waylaid 자체가 없어 문맥의 뜻을 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "4b3e8def-5f1f-4cb8-a186-08fd4e3660dd",
+    "decision": "propagate",
+    "why": "기계 파괴자들에게 매복 공격당하고 폭행당한 사람들이라 기존 공격 뜻을 보존하는 교정과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "4dcfa163-4b87-486d-8c32-e97fe39ac79f",
+    "decision": "propagate",
+    "why": "순경이 대령을 붙잡아 작은 목소리로 대화하는 절로 비폭력적 말 걸기 뜻이 확인된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "538905af-c16b-40af-a9c1-7e43d8983836",
+    "decision": "propagate",
+    "why": "조직의 복도를 지나는 이가 매복해 괴롭힘당하지 않게 하자는 비유로 공격·붙잡음 뜻을 보존한 정의에 들어간다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "5822fd37-af81-4fe9-9cfb-34cdb07de0d9",
+    "decision": "propagate",
+    "why": "Maddalena를 붙잡아 가게로 부른 뒤 아이 이야기를 하는 장면으로 비폭력적 말 걸기 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "5a2da381-cd7e-4573-b707-78d5ae40c44d",
+    "decision": "propagate",
+    "why": "곤봉을 든 하인들을 데리고 문에서 매복한 장면으로 기존 공격 뜻을 남긴 교정과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "5afb232f-fa5d-49ef-8cce-8a081625c9d7",
+    "decision": "exclude",
+    "why": "짧은 시구만으로 Odysseus가 공격당한 것인지 다른 식으로 붙잡힌 것인지 확정할 문맥이 부족하다.",
+    "changes": []
+  },
+  {
+    "id": "6e0d9ea1-d00b-4a29-9e85-b4f425a12a6c",
+    "decision": "propagate",
+    "why": "판매원이 지나가는 손님을 끈질긴 권유로 붙잡는다는 절이 분명하여 뒤의 잘림에도 비폭력적 붙잡음 뜻이 확인된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "6faa8ef7-b2ca-4d67-9c0f-b245cb4246f1",
+    "decision": "propagate",
+    "why": "기다렸다 토끼를 사냥해 죽이는 매복 공격 뜻으로 기존 공격 의미를 보존한 교정에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "73dee6e2-9feb-423c-bb8d-6fb58bc0aebb",
+    "decision": "propagate",
+    "why": "남편을 붙잡아 강제 징집하고 배에 보냈다는 문맥으로 붙잡음·공격 범위를 보존한 정의에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "885c6ea3-25af-4039-a765-1de224e9c67b",
+    "decision": "propagate",
+    "why": "Nashua로 가려다 Sabbath에 길이 막힌 사람들이라는 의인화 표현으로 가던 이를 붙잡는 의미가 확인된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "94dd3bc8-04ff-4b0d-8535-145b5855425d",
+    "decision": "propagate",
+    "why": "저택 하인들이 매복해 거의 죽도록 때린다는 문맥으로 기존 공격 뜻을 보존한 정의에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "a6872db2-976b-4ad0-8aec-2c13d53ab01a",
+    "decision": "propagate",
+    "why": "아이들을 문에서 붙잡고 새 교사에 대해 묻는 장면으로 말 걸기 목적의 보완 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "acb07504-79c3-4b3e-90bd-5ba398be8bfe",
+    "decision": "propagate",
+    "why": "늑대들이 장사하러 간 사람을 매복 공격했다는 이야기로 기존 공격 뜻이 유지된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "b8f68bd4-765d-459a-a7f2-77d5eb9bc1e2",
+    "decision": "propagate",
+    "why": "Jackson을 붙잡아 시를 쓰도록 위협하며 설득한 상황으로 공격보다 가던 사람을 붙잡는 보완 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "c114d98a-e053-49bf-964b-e8246578b621",
+    "decision": "propagate",
+    "why": "옛 지인이 다가와 돈을 빌려 달라며 붙잡을까 두려워하는 상황으로 비폭력적 말 걸기 뜻이 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "c9f3f4f0-71ab-4034-b9cd-8d5f24f91c12",
+    "decision": "propagate",
+    "why": "사교 모임에서 돌아다니는 그녀가 다른 사람에게 붙들리지 않게 돕는 장면으로 보완된 비폭력적 붙잡음 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "d15a7540-742a-4798-9c40-cd963274b98f",
+    "decision": "propagate",
+    "why": "집 뒤로 돌아 Jeff가 돌아오는 길에 붙잡고 격려하는 말을 전하므로 대화를 위한 붙잡음 뜻이 확인된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "dc4c1c20-f39c-4c8e-9fa4-d1a3deca0a44",
+    "decision": "propagate",
+    "why": "대사 부인이 팔을 잡고 말을 걸어 인사하러 가지 못한 상황으로 비폭력적 붙잡음 뜻이 직접 드러난다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "f3027026-7a08-4ce7-9ead-046c7366cb6c",
+    "decision": "propagate",
+    "why": "예배당으로 가는 전문가를 붙잡아 전날 본 일을 알리는 문맥으로 말 걸기 목적의 뜻에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "f8df00e4-b4df-47d9-8336-dc18951eca64",
+    "decision": "propagate",
+    "why": "폭력배들이 매복해 강탈하고 때렸다고 명시하여 기존 공격 뜻을 보존한 교정과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "매복 공격한 (waylay 과거)",
+        "to": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+      }
+    ]
+  },
+  {
+    "id": "654b9e00-e444-4e8b-a6e1-ee5033de7ba3",
+    "decision": "propagate",
+    "why": "머리 위 천상의 낙원과 발밑 지옥을 대조하는 zenithal·nadiral 공간 의미다. 천정에 위치한다는 뜻은 유지하고 사본의 잘못된 태양 정오 예문만 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "The sun reaches its zenithal position at solar noon.",
+        "to": "The sun is in a zenithal position when it is directly overhead."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1860 @@
+[
+  {
+    "id": "02449c70-6110-450f-a6e9-ff809644866a",
+    "decision": "propagate",
+    "why": "in the direct acceptation of the word는 낱말의 직접적 의미라는 noun 용례이다. 통용 의미를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "1ee864a0-e803-46a7-967f-0915632e5bec",
+    "decision": "exclude",
+    "why": "출처가 quarantine 설명 중 wor에서 잘려 acceptation이 남아 있지 않다. 실제 표제어 문맥을 확인하지 못했다.",
+    "changes": []
+  },
+  {
+    "id": "29a79ecb-2185-45c2-b25f-1423c70c067c",
+    "decision": "propagate",
+    "why": "modern acceptation of the word는 낱말의 현대적 의미이다. noun의 통용 의미를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "3e8a292f-8e53-4f68-aac7-b8683a9c164c",
+    "decision": "propagate",
+    "why": "present acceptation of the term은 의식이라는 용어의 현재 의미이다. 뜻 보완이 같은 실제 어의에 해당한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "55cfc9d5-fd6c-4070-8652-5ee756327951",
+    "decision": "propagate",
+    "why": "common acceptation of the words를 special sense와 직접 대비해 통용 의미임이 분명하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "623bb8fb-284e-42cb-a33f-ae21e063e8bf",
+    "decision": "exclude",
+    "why": "obtain the acceptation은 구원 안내자를 받아들이는 수용·승인 뜻이다. 낱말의 통용 의미를 앞세운 교정과 실제 어의가 다르고 현재 받아들임은 정상이다.",
+    "changes": []
+  },
+  {
+    "id": "6e6e4e6d-a8aa-4633-b05d-a13ff3265403",
+    "decision": "propagate",
+    "why": "beauty라는 말의 vulgar acceptation을 정의하는 문맥이므로 통용 의미를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "6eca6a28-db08-418c-80d6-bf3f00fe9d0e",
+    "decision": "propagate",
+    "why": "full acceptation of the word는 Scotchman이라는 말의 완전한 의미이다. noun 뜻 보완이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "9491e8c2-2022-4431-9478-0789d2bde5af",
+    "decision": "propagate",
+    "why": "ordinary acceptation of the term은 proof라는 용어의 통상 의미를 가리킨다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "97f83c0a-b894-4afe-ac9d-97d0a5958b80",
+    "decision": "propagate",
+    "why": "legal or business acceptation은 사용한 낱말의 법률·상업상 의미이다. 개념의 통용 의미를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "b3594de0-aab4-4641-819c-67b87d6cf795",
+    "decision": "propagate",
+    "why": "take the word in a partial acceptation은 낱말을 한정된 뜻으로 받아들이는 용례이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "b7c7eb88-c4a4-4922-877a-ea59d07248ad",
+    "decision": "propagate",
+    "why": "honour in the general acceptation of the word는 명예라는 말의 일반 의미이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "받아들임, 통념",
+        "to": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+      }
+    ]
+  },
+  {
+    "id": "c42ef206-ff7b-4cca-a9b3-3171753c49ce",
+    "decision": "exclude",
+    "why": "worthy of acceptation은 받아들일 가치가 있다는 수용 뜻이다. 현재 받아들임이 맞고 통용 어의 보완을 이 문맥에 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "cb2b7924-14ee-4e52-8d6c-a592cf2028a3",
+    "decision": "exclude",
+    "why": "성경 인용의 worthy of all acceptation은 말씀을 받아들임이라는 뜻이다. 낱말의 의미라는 실제 어의가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "deaa6d2d-84aa-45ed-bc8f-26a1a3769e79",
+    "decision": "exclude",
+    "why": "cheerful acceptation을 gratitude와 연결해 호의를 기쁘게 받아들임을 뜻한다. 현재 수용 뜻은 정상이므로 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "6e4955cf-73d5-406a-a2fc-450d618f2b36",
+    "decision": "propagate",
+    "why": "이혼하여 Fisher에게 alimony를 받는다는 문맥이 명확하다. 손해배상 위자료와 정기 배우자 부양비를 구별한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "위자료, 이혼 부양 수당",
+        "to": "이혼 후 배우자 부양비"
+      }
+    ]
+  },
+  {
+    "id": "86806231-0606-4518-b8c7-952145c263de",
+    "decision": "exclude",
+    "why": "They call it alimony만으로 이혼 후 지급인지 별거 중 부양인지 확인되지 않는다. 이번 이혼 후 부양비로 한정한 뜻을 확정 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "cb9dff17-0c7a-42e5-9b10-2912a10504f2",
+    "decision": "exclude",
+    "why": "turned her up to alimony라는 옛 관용구만으로 이혼 후 지급인지 별거 상태인지 확정하기 어렵다. 현재 뜻에 이혼 부양 수당이 있어 보류한다.",
+    "changes": []
+  },
+  {
+    "id": "0249d53c-8095-4882-8118-ff7b4be4b258",
+    "decision": "exclude",
+    "why": "출처는 가게 목록의 butchery여서 푸줏간 뜻이다. 현재 뜻에 이미 있고 새 정육 기술 뜻을 이 문맥에 추가하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "0268cef3-329c-4476-9ecd-99062552b52c",
+    "decision": "exclude",
+    "why": "three murders의 잔혹한 살해를 butchery로 부른다. 현재 학살 뜻은 맞으며 정육 기술 보완과 실제 어의가 다르다.",
+    "changes": []
+  },
+  {
+    "id": "20336b8c-1eb7-4925-9284-16ee97d621e5",
+    "decision": "exclude",
+    "why": "destroyed lives in wanton butchery는 무자비한 살육이다. 정육 기술 예문에 맞춘 추가 뜻은 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "265a23fb-b441-4d0d-8750-30687398cba5",
+    "decision": "exclude",
+    "why": "conquerors의 butcheries and depredations는 정복자의 학살이다. 현재 학살 뜻은 정상이다.",
+    "changes": []
+  },
+  {
+    "id": "35eb0e5b-a53e-4cbd-bd99-6033e325175c",
+    "decision": "exclude",
+    "why": "assassins와 fellow-barbarians의 살해 행위를 뜻한다. 정육·도축 기술이라는 추가 어의와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "3772377c-c399-4a87-926b-a0893772949c",
+    "decision": "exclude",
+    "why": "hideous butcheries는 끔찍한 살육을 가리킨다. 현재 학살 뜻이 이미 있어 기술 의미 보완 대상에서 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "587b8340-4603-412f-b36e-af48bb5316d9",
+    "decision": "exclude",
+    "why": "Caesar를 단검으로 죽인 피비린내 나는 살육이다. 고기 손질 기술 뜻을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "755c1530-cfdc-463a-b697-de09f78dc290",
+    "decision": "exclude",
+    "why": "all about a butchery만으로는 가게·학살·정육 작업 중 실제 뜻이 분명하지 않다. 문맥이 짧아 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "7c47827a-c218-4a79-ac3e-cd51516f32d7",
+    "decision": "exclude",
+    "why": "butchery of man by man은 사람에 의한 사람 살육이다. 기존 학살 뜻이 맞으므로 추가 기술 뜻은 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "8d27520a-b4a8-4eb6-a910-add21c993209",
+    "decision": "exclude",
+    "why": "Nero·Pedanius 사건의 terrible butchery는 학살이다. 현재 학살 뜻은 이미 정상이어서 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "a7a2af3d-6cb8-4300-ac4d-c74719c3864b",
+    "decision": "exclude",
+    "why": "this house is but a butchery는 살육 장소의 비유 또는 도살장이다. 정육을 배우는 기술 뜻과 일치한다고 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "b100161c-c897-4080-9917-a9fbd166c029",
+    "decision": "exclude",
+    "why": "사냥을 lowest part of butchery라 평가하는 도살·살육 문맥이다. 고기를 판매용으로 손질하는 기술로 확정하기 어려워 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "c54a0a2c-a23e-41f3-9617-53d18da03963",
+    "decision": "exclude",
+    "why": "집단 총살이 butchery가 되었다는 살육 뜻이다. 현재 학살 뜻을 유지한다.",
+    "changes": []
+  },
+  {
+    "id": "c5eb6156-8e5a-4919-aec2-cc70b330fdf8",
+    "decision": "exclude",
+    "why": "집단으로 때려 실신시킨 잔혹한 폭력을 뜻한다. 판매용 고기 손질 기술의 추가 뜻과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "cdfb3286-b83a-434a-9a57-a81bf6f38a2a",
+    "decision": "exclude",
+    "why": "짧은 운문 act the butchery만으로 세부 살육 상황은 불명확하다. 정육 기술을 뜻한다는 근거가 없다.",
+    "changes": []
+  },
+  {
+    "id": "cf9b96be-32f9-4115-91c3-706f410e88c9",
+    "decision": "exclude",
+    "why": "자살로 고통을 준다는 살해 행위의 문맥이다. 고기 손질 기술 추가는 하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "d2021cf4-5e11-4ae8-bad2-c37e0310e963",
+    "decision": "exclude",
+    "why": "ruthless piece of butchery는 무자비한 살육이다. 현재 학살 뜻과 맞는다.",
+    "changes": []
+  },
+  {
+    "id": "e9128e26-137a-4cd2-9051-b62f9205fc07",
+    "decision": "exclude",
+    "why": "Abbaye prison 밖 학살로 극장이 문을 닫았다는 문맥이다. 현재 학살 뜻에 정육 기술을 추가하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "f0d7ef1c-b018-4e09-b1f8-40ba29ae3456",
+    "decision": "exclude",
+    "why": "Nature의 mutual butchery는 상호 살육이다. 정육업 기술 뜻과 같다고 보지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "f9fef777-8106-4100-8fd6-ad2ad17839a1",
+    "decision": "exclude",
+    "why": "사람의 전투가 아닌 말의 학살이라고 직접 대조한다. 기술 의미 보완 대상이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "07560fb4-9a1a-43e6-a681-6f3baca3f492",
+    "decision": "propagate",
+    "why": "catholic church는 종교적 형용사이다. 명사 신자 예문 대신 기존 사전의 같은 형용사 예문을 재사용해 대문자 표기를 바로잡는다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "She was raised as a devout catholic in a small village.",
+        "to": "The Church of the Sacred Heart is a Catholic one."
+      }
+    ]
+  },
+  {
+    "id": "0780ed08-e52d-4ef0-8c7c-925593d56a7f",
+    "decision": "exclude",
+    "why": "most catholic philosophy는 가장 포괄적인 철학이라는 비종교 형용사이다. Catholic 신자 예문 대문자 교정을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "3bacf699-1b76-4496-9c3d-39b4b657ed36",
+    "decision": "exclude",
+    "why": "긴 인용이 표제어 출현 전에 잘렸다. catholic의 실제 뜻을 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "606805ea-ecad-4184-9e52-cdae3d3e4ac6",
+    "decision": "exclude",
+    "why": "catholic in their ideas는 생각이 폭넓다는 뜻이다. 종교 신자 예문 교정과 다른 어의이다.",
+    "changes": []
+  },
+  {
+    "id": "63fff8a0-fc47-4d74-b282-6f118bcfd573",
+    "decision": "exclude",
+    "why": "truly catholic benevolence는 보편적인 자애를 뜻한다. 종교 명칭으로 대문자화하거나 신자 예문을 재사용하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "69020d3b-e514-464a-ba0f-3dcdcf722592",
+    "decision": "exclude",
+    "why": "garden catholic은 보편적 정원의 문어적 비유로 보이며 특정 종교 형용사라고 확정할 근거가 없다.",
+    "changes": []
+  },
+  {
+    "id": "6ddd6562-19cf-4ebe-9dcb-0add8477b6df",
+    "decision": "exclude",
+    "why": "most catholic liar는 거짓말의 범위가 넓다는 비유이다. 가톨릭 신자 뜻으로 고치지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "80e3d444-bf5d-43a9-bca4-f2843dd05d4e",
+    "decision": "exclude",
+    "why": "출처가 길게 잘려 catholic이 나타나지 않는다. 실제 용례를 확인할 수 없어 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "95a02408-a1f1-4bda-97c1-a050608f3d8c",
+    "decision": "propagate",
+    "why": "seminaries of the catholic church는 종교적 형용사 Catholic이 확실하다. 기존 사전의 형용사 성당 예문을 재사용한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "She was raised as a devout catholic in a small village.",
+        "to": "The Church of the Sacred Heart is a Catholic one."
+      }
+    ]
+  },
+  {
+    "id": "975b6676-494c-4372-acbe-239f5897e4c2",
+    "decision": "exclude",
+    "why": "a catholic gesture는 팔을 넓게 펼친 포괄적 몸짓의 비유이다. 종교 명사 예문 교정과 어의가 다르다.",
+    "changes": []
+  },
+  {
+    "id": "9a6de4e2-8981-4747-ab07-e1a339bacaac",
+    "decision": "exclude",
+    "why": "We're very catholic만으로 종교 소속과 폭넓은 취향 중 어느 뜻인지 확정할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "a1e1c14d-db05-41fa-b4a3-a7e9353d5613",
+    "decision": "exclude",
+    "why": "Wagner부터 Offenbach까지의 catholic taste는 폭넓은 음악 취향이다. 종교 신자 예문은 적용하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "b032c8ff-f5ee-47b4-81b0-856054026306",
+    "decision": "exclude",
+    "why": "catholic uprising은 형용사인데 현재 뜻은 신자이고 품사도 없다. 종교적 봉기인지 보편적 봉기인지 짧은 문맥만으로 확정하지 않아 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "c5340f92-b958-4b50-8918-2e3c63624588",
+    "decision": "exclude",
+    "why": "The catholic has its conveniencies는 짧은 인용이라 종교인·보편적 속성의 명사화 중 의미가 불명확하다.",
+    "changes": []
+  },
+  {
+    "id": "c8dcb62a-8e20-4470-81c7-338975302ec6",
+    "decision": "exclude",
+    "why": "art and literature의 catholic taste는 폭넓은 취향이다. 종교적 대문자 교정과 다른 어의이다.",
+    "changes": []
+  },
+  {
+    "id": "e4070efb-7fcf-4dcc-957e-cecca6968776",
+    "decision": "exclude",
+    "why": "catholic in predatory tastes는 사냥 대상의 폭넓음이다. 종교 명사 예문을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "e509cee9-9ec3-421c-8f4e-8efd77ef93ed",
+    "decision": "exclude",
+    "why": "a very catholic stomach는 무엇이든 먹는 폭넓은 식성의 비유이다. Catholic 신자 예문과 다른 뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "e6a08570-428d-4a33-95ab-1ab2f31e4142",
+    "decision": "exclude",
+    "why": "all persons and dispositions에 맞는 catholic remedy는 보편적 해결책이다. 현재 종교 명칭 교정을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "f3c6cd12-5e7c-47d3-906b-ed3385f86d64",
+    "decision": "exclude",
+    "why": "gracious and catholic은 성품의 너그러움·포괄성을 나타낸다. 종교 어의라고 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "8e45d536-11cd-48ae-b282-290ec7a88ac4",
+    "decision": "propagate",
+    "why": "coreopsis를 식물 군락의 하나로 직접 명시한다. 특정 생육형을 단정하지 않고 기존 속 전체의 정의를 초본식물로 고친다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+        "to": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물"
+      }
+    ]
+  },
+  {
+    "id": "c283d45a-d286-4104-af1e-3605e663058f",
+    "decision": "exclude",
+    "why": "긴 원문이 coreopsis 출현 전에 잘렸다. 실제 식물 이름을 확인할 수 없어 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "0554e7d4-d470-4f9e-bfaa-e2865e1bb2ec",
+    "decision": "propagate",
+    "why": "황제 딸의 성적 품행이 정숙함을 벗어났다는 noun 문맥이다. 단순 경솔·무례 대신 정숙하지 못함을 명시한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "1a65d670-dba2-4ae9-8d26-41ad6b6eaf35",
+    "decision": "propagate",
+    "why": "practice of love의 성적 절제를 말하므로 정숙하지 못함 뜻이 적용된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "220a74e6-646b-4534-8362-94ced40a6bf0",
+    "decision": "propagate",
+    "why": "가장 아름다운 귀리 짚을 자랑하며 without immodesty라고 한다. 겸손하지 못함·자만이라는 실제 뜻에 맞춘다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "3956420b-2ab4-4573-ab36-721afd328eb0",
+    "decision": "propagate",
+    "why": "사람들 앞에서 매일 밤 만난다는 사실을 거리낌 없이 밝히는 태도이다. 정숙함·겸양의 결여라는 뜻을 명확히 한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "58744a89-0ff9-4530-80fb-7f08fa97807c",
+    "decision": "exclude",
+    "why": "원문이 immodesty 출현 전에 잘려 실제 의미를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "6ad04ae5-c1c9-4004-bf88-930395d4c276",
+    "decision": "propagate",
+    "why": "여성의 freedom을 정숙하지 못함으로 부르지는 않겠다는 성적 품행의 문맥이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "788b0bc6-2f9c-4e56-ae1a-35017a5b7b06",
+    "decision": "propagate",
+    "why": "monstrous effrontery와 병렬인 immodesty는 겸양 없이 뻔뻔함이다. 단순 경솔함보다 겸손·정숙함의 결여를 명확히 한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "8809756e-a9d6-4d7e-bda1-10c6d537d6f2",
+    "decision": "propagate",
+    "why": "가볍고 비치는 옷차림·드러난 어깨를 immodesty라고 한다. 정숙하지 못함이라는 뜻이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "96c06684-31d2-4fc0-8eac-f714c89acc97",
+    "decision": "propagate",
+    "why": "여아의 몸가짐·외적 행동 교육에서 immodesty를 경계하는 문맥이다. 정숙함의 결여를 명시한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "b6211190-4c23-4e05-bcde-bc24d3e53802",
+    "decision": "propagate",
+    "why": "bold without immodesty는 당당하지만 겸양·정숙함을 잃지 않는다는 성품 묘사이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "d9734e6c-82b5-474f-b554-5ebdefa4e634",
+    "decision": "propagate",
+    "why": "대학 가운·모자 없이 식사하러 나가는 몸가짐을 immodesty라고 부르는 맥락이다. 품위·겸양의 결여를 명확히 한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "ffcf0ce9-d9fc-4b61-b84a-b159f0b35cbc",
+    "decision": "propagate",
+    "why": "practice of love에서 정숙함을 지키라는 문맥으로, 정숙하지 못함이라는 뜻을 명시한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "경솔, 무례",
+        "to": "겸손하지 못함, 자만; 정숙하지 못함"
+      }
+    ]
+  },
+  {
+    "id": "1d34b53a-999c-48d1-b000-f3dafbb3abab",
+    "decision": "propagate",
+    "why": "냄새를 통과시키지 않는 캡슐이라는 물리적 불투과성이다. 같은 물리적 어의를 보여 주는 검증된 막 예문으로 콘크리트 일반화만 교체한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "Concrete is impermeable to water.",
+        "to": "The membrane is impermeable to water."
+      }
+    ]
+  },
+  {
+    "id": "1d7b5af0-e85b-49d1-a060-5c753055c101",
+    "decision": "exclude",
+    "why": "의식 세계가 신에게 닫혀 있는지 묻는 형이상학적 비유이다. 물질막의 물 불투과 예문과 실제 뜻이 다르다.",
+    "changes": []
+  },
+  {
+    "id": "28d55954-29c9-4524-a352-1d6cec5609b4",
+    "decision": "propagate",
+    "why": "유리를 만졌으나 관통할 수 없다는 물리적 불투과성이다. 같은 형용사 뜻의 막 예문으로 잘못된 콘크리트 단정을 교체한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "Concrete is impermeable to water.",
+        "to": "The membrane is impermeable to water."
+      }
+    ]
+  },
+  {
+    "id": "7de20c52-ee55-413e-958c-a53bc87baac8",
+    "decision": "exclude",
+    "why": "우주선이 붉은 장막을 통과하는 SF 문맥이며 빛의 불투명성인지 물질의 투과 불능인지 불명확하다. 물에 대한 막 예문을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "f8ced5b2-dc03-4d95-826e-5feafae98ec0",
+    "decision": "propagate",
+    "why": "젖은 표토 밑의 impermeable rock은 물리적 투수성에 관한 문맥이다. 같은 뜻의 막 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "Concrete is impermeable to water.",
+        "to": "The membrane is impermeable to water."
+      }
+    ]
+  },
+  {
+    "id": "fd215628-1a8a-4b66-9637-5e5552ca1f8f",
+    "decision": "exclude",
+    "why": "우주복이 not impermeable이라는 짧은 SF 대사만 있어 무엇의 투과를 말하는지 불분명하다. 액체막 예문 교정을 확정 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "00a0a80b-21af-47ca-92c7-9639220da76e",
+    "decision": "propagate",
+    "why": "다락방의 추위·초라함이 다른 즐거움에 비해 하찮아진다는 같은 상대적 중요성 뜻이다. 의미가 뒤집힌 복제 예문만 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "0aefd588-6e27-40a2-8583-79dbf4897b88",
+    "decision": "propagate",
+    "why": "아프리카 외 모든 장소·사물이 하찮다는 중요성 비교이다. 같은 noun 뜻의 정상 예문으로 교체한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "117f5d68-5a07-44b4-bffc-82d899699832",
+    "decision": "propagate",
+    "why": "개인의 사회적 중요성이 작다는 noun 뜻이다. 품사·뜻은 유지하고 부자연스러운 복제 예문을 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "1237f56c-e61f-46f6-92e6-ffde7a5ce6f0",
+    "decision": "exclude",
+    "why": "원문이 insignifican에서 잘려 표제어가 완전하게 남지 않았다. 실제 문맥 의미를 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "1912124c-b03c-45b1-9c53-06027dbed1b1",
+    "decision": "propagate",
+    "why": "misunderstanding이 cablegram에 비해 중요하지 않아졌다는 비교이다. paled into insignificance 예문과 같은 뜻이다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "1e30e94a-3fe7-4153-b38a-d073f4041e96",
+    "decision": "propagate",
+    "why": "시련·고통이 감동에 비해 하찮아졌다는 의미이다. 같은 중요성 소멸 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "2276afe5-db03-479e-b51f-1b653a1c9c62",
+    "decision": "propagate",
+    "why": "insignificance of life는 인생의 하찮음이라는 noun 뜻이다. 같은 하찮음의 복제 예문을 정상화한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "2588cd40-b7a9-468b-afca-b55e3ce87629",
+    "decision": "propagate",
+    "why": "타인들이 자신을 존중하지 않을 때 느끼는 미미함이다. noun 뜻을 유지하고 잘못된 예문만 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "28e93540-57c8-4e6a-9e82-9dce4a738572",
+    "decision": "propagate",
+    "why": "거대한 산 앞에서 자신의 하찮음을 느낀다는 상대적 미미함이다. 같은 noun 뜻의 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "2b426cd3-c7c6-4352-bce8-7afc0dd0e9d7",
+    "decision": "propagate",
+    "why": "장면이 기억에 비해 하찮아졌다는 faded into insignificance이다. 정상 상대 비교 예문으로 교체한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "2efd3d42-b35d-4759-aa3a-c91e42a340a3",
+    "decision": "propagate",
+    "why": "다른 분쟁이 더 중대한 문제 앞에서 작아졌다는 뜻이다. 새 예문과 같은 중요성 비교이다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "30860685-7480-4847-84a1-4dd72ce4ba02",
+    "decision": "propagate",
+    "why": "자신의 고민이 경관에 비해 사소함을 느끼는 noun 뜻이다. 같은 실제 뜻의 예문 교정이다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "362876e3-4e46-445c-9836-3ca53e35021a",
+    "decision": "exclude",
+    "why": "긴 원문이 insignificance 출현 전에 잘려 실제 의미를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "36459ed8-df2f-4182-b592-53fb8875bb9c",
+    "decision": "propagate",
+    "why": "개인의 소망이 왕권의 책무 앞에서 사소해진다는 비교이다. 같은 상대적 중요성 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "40c9a103-4d1d-4b66-a80a-0c3f65b984b9",
+    "decision": "propagate",
+    "why": "이 가정이 자신에게 중요하지 않음을 뜻한다. 하찮음·무의미라는 noun 뜻을 유지하며 예문만 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "4e36889e-1ee6-49f2-9a3b-db3e8df1e654",
+    "decision": "propagate",
+    "why": "다른 주제들이 중요성을 잃었다는 sank into insignificance이다. 같은 뜻의 정상 비교 예문을 사용한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "4fc23882-9752-40f5-a1de-75586107b15c",
+    "decision": "exclude",
+    "why": "긴 인용이 표제어 출현 전에 잘렸다. 발언자의 실제 insignificance 용례를 확인하지 못했다.",
+    "changes": []
+  },
+  {
+    "id": "56e0ab36-dfe9-4d3f-96f6-d3a7d7cdcaf1",
+    "decision": "propagate",
+    "why": "작고 눈에 덜 띄는 초라함을 긍정적으로 묘사하는 하찮음의 noun 뜻이다. 같은 일반 뜻의 복제 예문을 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "590252ab-ae37-455b-9811-8a862d8b5d30",
+    "decision": "propagate",
+    "why": "자신의 생활·주변 환경이 초라하고 미미하다는 뜻이다. noun 뜻은 유지하고 예문만 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "5a28f5e4-4cd3-4bbd-87a6-4b3419d4315f",
+    "decision": "exclude",
+    "why": "교통·함대에 관한 긴 문장이 표제어 출현 전에 잘렸다. 실제 insignificance 용례를 확인하지 못했다.",
+    "changes": []
+  },
+  {
+    "id": "5e810004-9b16-41b5-90ee-4a48de58aa5f",
+    "decision": "exclude",
+    "why": "궁정 인물들 묘사가 표제어 출현 전에 잘렸다. 실제 사용 의미를 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "660296ad-e919-4acb-ae28-661a60104ece",
+    "decision": "exclude",
+    "why": "장례 참석자들의 긴 목록이 표제어 출현 전에 잘렸다. 현재 사전 예문만으로 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "6c783db8-5fe2-4ada-8477-b2231f14361d",
+    "decision": "propagate",
+    "why": "사람의 낮은 지위·중요성을 이유로 자비를 베푼다는 noun 뜻이다. 같은 미미함 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "6df2eb5c-7ae3-4175-9058-68ec2f45af69",
+    "decision": "propagate",
+    "why": "하나의 깨달음이 다른 인상들의 중요성을 압도한다는 비교이다. 같은 뜻의 정상 예문으로 교체한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "6e2a3f64-1fb2-4596-9f34-f5399aa8e2e8",
+    "decision": "propagate",
+    "why": "광대한 우주 앞에서 허영이 하찮아진다는 중요성 비교이다. noun 뜻을 보존하고 예문만 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "745095ec-62aa-40a9-9088-f8cabdaacaa6",
+    "decision": "exclude",
+    "why": "small insignificance가 Bell이라는 인물 자체·초라한 외관을 지칭하는 문학적 환유이다. 추상적 중요성 비교 예문과 동일 의미라고 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "75be3431-e9db-439f-8707-5dbbbcc9551d",
+    "decision": "propagate",
+    "why": "인물이 사회적 중요성과 기억에서 사라진다는 noun 뜻이다. 같은 미미함을 나타내는 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "76465667-7720-4ee4-a941-8d49201f18f3",
+    "decision": "propagate",
+    "why": "새 사건으로 Cardiff Hill 사건이 사소해졌다는 비교이다. 정상 상대 비교 예문을 전파한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "78ebe95c-522a-4226-b814-19ffaeb8fc54",
+    "decision": "propagate",
+    "why": "Miss Tox의 사회적으로 보잘것없음 때문에 역할을 맡겼다는 noun 뜻이다. 뜻은 유지하고 잘못된 복제 예문만 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "78ffefdb-5656-41f6-a838-a8637220ce13",
+    "decision": "propagate",
+    "why": "철학적 논쟁이 검증 앞에서 무의미해진다는 noun 뜻이다. 같은 하찮음의 정상 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "7ed941b5-0506-4cb2-bd3f-1479a50586fd",
+    "decision": "propagate",
+    "why": "노동 지도자와의 점심 비평이 군대 동원 사실보다 사소하다는 직접 비교이다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "840f8280-dc89-439a-b11f-8434d6213aed",
+    "decision": "propagate",
+    "why": "거대한 맹수에 비해 외부 세계 고양잇과 동물이 미미해진다는 비교이다. 같은 상대적 미미함을 나타내는 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "87342ba2-b8a6-486e-97df-879e15357fe3",
+    "decision": "propagate",
+    "why": "다른 관찰에 비해 중요성이 작아진다는 falls into insignificance이다. 같은 실제 뜻의 예문을 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "880c2f39-bc96-4e48-8f9c-0aa626011894",
+    "decision": "propagate",
+    "why": "다른 사람을 흥미롭게 하지 못해 자신의 하찮음을 느낀다는 뜻이다. 같은 noun 뜻의 정상 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "8822dade-510a-4cf6-ac96-40e08b356d03",
+    "decision": "propagate",
+    "why": "전쟁 동기들이 얼마나 사소한지를 뜻한다. 뜻·품사는 유지하고 복제 예문만 정상화한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "9eed6183-de8f-434f-8664-ddafd8e9b64a",
+    "decision": "propagate",
+    "why": "이름을 남기려는 사람들의 사소한 존재감을 뜻한다. 중요성 없음이라는 같은 noun 뜻의 예문 교정이다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "ac3aa8fb-c233-417e-b753-ab7f89901bab",
+    "decision": "propagate",
+    "why": "상대 앞에서 느끼는 자신의 하찮음이라는 직접 비교이다. 정상 상대 비교 예문을 전파한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "c0582c95-08ee-4a6d-9132-f131b8f59a69",
+    "decision": "propagate",
+    "why": "its insignificance는 대상의 사소함을 뜻하는 완전한 noun 용례이다. 뜻은 유지하고 의미가 어긋난 복제 예문만 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "c9499e9c-4744-4f6b-97f3-dc8d6b6ff723",
+    "decision": "propagate",
+    "why": "장소 앞에서 인간이 하찮음을 느낀다는 뜻이다. 같은 중요성 비교를 나타내는 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "c9838296-e865-468a-80f2-b3ad7978b8fa",
+    "decision": "propagate",
+    "why": "교리가 개인을 보잘것없는 존재로 만든다는 noun 뜻이다. 하찮음 뜻을 유지하며 예문만 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "d74a458a-3806-4a51-a638-8c658cdccfba",
+    "decision": "propagate",
+    "why": "더 화려한 색 앞에서 차분한 색이 눈에 덜 띄는 상대적 미미함이다. 같은 일반 noun 뜻의 예문으로 고친다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "e18970a4-f7fa-46dd-b08d-9b7c317a5654",
+    "decision": "propagate",
+    "why": "만족감에 비해 희생이 사소해졌다는 직접 비교이다. 정상 비교 예문으로 교체한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "e81d1921-d199-4629-bda7-53d15effc55b",
+    "decision": "propagate",
+    "why": "영혼의 비참함·미미함이라는 noun 뜻이다. 현재 뜻을 유지하고 복제 예문만 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "e89736cd-e56c-4317-943e-2141958a42f8",
+    "decision": "exclude",
+    "why": "혼인 강요를 논하는 긴 문장이 표제어 출현 전에 잘렸다. 실제 사용 의미를 확인하지 못했다.",
+    "changes": []
+  },
+  {
+    "id": "e8aaab8c-6080-4ff3-b721-1d5e44fdf952",
+    "decision": "propagate",
+    "why": "다른 구혼자 앞에서 Collins의 존재감이 줄었다는 직접 비교이다. 같은 noun 뜻의 정상 예문을 전파한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "e94aad1f-cf56-4694-b1f9-35a595838d16",
+    "decision": "propagate",
+    "why": "다른 학생과 비교해 자신의 미미함을 강조하는 noun 용례이다. 상대 비교 예문과 의미가 같다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "ec261602-1204-4654-b223-4c62afa70d16",
+    "decision": "propagate",
+    "why": "더럽고 하찮은 인상이라는 품질 묘사이다. 하찮음 뜻은 유지하며 의미가 어긋난 예문만 정상화한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "f316d34c-b3d4-4d0f-9b31-9ce0683dc8fc",
+    "decision": "propagate",
+    "why": "안도감에 비해 다른 기쁨이 사소하다는 직접 비교이다. 새 예문과 같은 noun 뜻이다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "f57533d2-e7a4-489c-9b34-92382f656f5c",
+    "decision": "propagate",
+    "why": "her enjoyments의 사소함·보잘것없음이라는 noun 뜻이다. current meaning은 보존하고 복제 예문만 교정한다.",
+    "changes": [
+      {
+        "column": "example_en",
+        "from": "My problems seemed of small insignificance compared to hers.",
+        "to": "My problems paled into insignificance compared to hers."
+      }
+    ]
+  },
+  {
+    "id": "538ccd92-5b0b-4f22-9439-795b7435a202",
+    "decision": "propagate",
+    "why": "krises로 사람을 찌르는 단검을 명시한다. 칼날을 물결 모양·의례용으로만 한정하지 않는 같은 단검 뜻으로 고친다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+        "to": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다"
+      }
+    ]
+  },
+  {
+    "id": "d16d346b-7ac5-49f7-8f4c-eb5bc052b856",
+    "decision": "exclude",
+    "why": "Sulu kris는 필리핀의 지역형을 명시한다. 말레이·인도네시아 지역으로 한정한 기존 사전 정의를 그대로 전파하면 지리 범위 문제가 남아 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "16767291-fcae-4adc-bf94-4eecc56a5736",
+    "decision": "exclude",
+    "why": "blue lotus는 수련류도 가리키는 이름이다. 원문만으로 Nelumbo속이라 확정할 수 없어 분류 교정을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "1aef83d9-4c07-49da-876d-75c56e929d42",
+    "decision": "propagate",
+    "why": "먹으면 forgetful해지는 lotus라고 직접 묻는 문맥이다. 기존 상세 신화 열매 뜻과 해당 예문을 그대로 재사용해 식물 분류와 구별한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "(그리스 신화) 먹으면 나른해져 시름을 잊게 되는 전설의 열매"
+      },
+      {
+        "column": "example_en",
+        "from": "Pink lotuses bloomed across the temple pond at dawn.",
+        "to": "The sailors ate the lotus and forgot their distant homes."
+      }
+    ]
+  },
+  {
+    "id": "1c023c52-92a6-4ea4-b84e-b2f04ed70bc7",
+    "decision": "exclude",
+    "why": "향기를 먹고 산다는 lotus가 어느 수생 식물인지 불명확하다. Nelumbo속 한정 교정을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "2dc755d9-2019-43f7-be78-4176a9144dc8",
+    "decision": "exclude",
+    "why": "꽃병의 lotus blossoms만으로 연꽃과 수련류를 구분할 수 없다. 학명 확인 없이 속을 한정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "4839fd49-2b9b-458b-8269-0bfcb29adc86",
+    "decision": "exclude",
+    "why": "Nile의 lotus-flowers는 수련류일 가능성이 있어 Nelumbo속으로 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "55bab61d-0914-4846-b599-3c52c2bfdff9",
+    "decision": "exclude",
+    "why": "celestial lotus leaves는 상징적 묘사여서 실제 식물 분류를 확인할 수 없다. 속 한정 교정은 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "63c10c8d-711e-44a8-9ba4-36e00f3082c4",
+    "decision": "exclude",
+    "why": "긴 문장이 lotus 출현 전에 잘렸다. 실제 대상과 사용 의미가 남아 있지 않아 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "6829e7a9-dc32-4cf7-b918-b1db069c2d73",
+    "decision": "exclude",
+    "why": "thousand-petaled lotus는 동양 신비주의의 상징이다. 실제 Nelumbo 식물이라고 단정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "6ef51c45-fc1e-4e08-9082-177a06be9918",
+    "decision": "exclude",
+    "why": "my lotus flowers라는 짧은 표현만으로 수련과 Nelumbo를 구분할 수 없다. 분류 교정은 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "956001d8-938f-426c-8d54-89354d34421e",
+    "decision": "exclude",
+    "why": "lotus가 풀과 함께 자란다는 운문은 고대의 사료 식물명 등 다른 어의 가능성이 있다. Nelumbo를 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "b76c7b10-2277-4911-ab28-af21e67a8b49",
+    "decision": "exclude",
+    "why": "거울의 장식으로 그려진 lotus plants가 어느 수생 식물인지 불명확하다. 학명 한정을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "baea31f3-4286-48bc-959c-257094a5c39e",
+    "decision": "exclude",
+    "why": "lotus petal만으로 연꽃과 다른 lotus 통칭 식물을 구분할 수 없어 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "c7981f97-f57d-45dc-8c2d-4de5db524289",
+    "decision": "propagate",
+    "why": "lotus-eaters의 땅에서 먹은 뒤 모든 것을 잊는 신화를 직접 비유한다. 기존 사전의 전설 열매 뜻·예문을 재사용한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "연꽃, 연 (수련과의 식물)",
+        "to": "(그리스 신화) 먹으면 나른해져 시름을 잊게 되는 전설의 열매"
+      },
+      {
+        "column": "example_en",
+        "from": "Pink lotuses bloomed across the temple pond at dawn.",
+        "to": "The sailors ate the lotus and forgot their distant homes."
+      }
+    ]
+  },
+  {
+    "id": "da5519a4-2c24-4abe-9fa4-246ebe9bf03d",
+    "decision": "exclude",
+    "why": "Southern Sea를 보는 lotus leaves라는 시구만으로 식물 속을 확정할 수 없다. Nelumbo 한정 교정은 제외한다.",
+    "changes": []
+  },
+  {
+    "id": "08abb847-adaa-4e8f-bdfb-d4b8a0c72bf4",
+    "decision": "exclude",
+    "why": "낙타가 tamarisks·가시와 함께 먹는 Kipling의 milkweed는 다른 유액 식물 가능성이 있다. 모나크 먹이 Asclepias속으로 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "ce03ab96-bf95-4566-9036-c1f77dbe8a68",
+    "decision": "exclude",
+    "why": "단풍이 든 milkweed라는 식물 뜻은 보이지만 속을 직접 확인할 정보가 없다. Asclepias속 분류 교정을 자동 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "4bdf8c13-1a3f-4a10-b3cb-8be34b052a1a",
+    "decision": "exclude",
+    "why": "종교와 neuroticism을 함께 논하는 문맥은 신경증이라는 옛 뜻일 수 있다. 현재 신경증 뜻은 이미 있고 성격 5요인 뜻의 추가 전파 근거가 없다.",
+    "changes": []
+  },
+  {
+    "id": "0de6da90-464a-4cf1-932d-ab6ee1cf067c",
+    "decision": "propagate",
+    "why": "metropolitan areas에 주로 분포한다는 비중의 부사이다. 대부분·주로라는 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "1129036b-f636-47bb-8fab-722c9fe6fde8",
+    "decision": "propagate",
+    "why": "이민자가 주로 유럽에서 왔다는 비중 뜻이다. 같은 부사 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "2a066dd2-77e4-41ff-b80d-6b6f78e3427b",
+    "decision": "propagate",
+    "why": "가장 주로 드러나는 정신적 요소를 말한다. 두드러진 비중을 뜻하는 mostly·mainly 범위이므로 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "492c4eb3-b02e-4cc4-89fc-ef71b33ab55b",
+    "decision": "propagate",
+    "why": "차림이 대부분 칼·검·단검으로 이루어졌다는 비중이다. 주로·대부분 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "4980e485-b78a-4d06-8d5c-c0c7c4c45985",
+    "decision": "propagate",
+    "why": "상업 중심 도시의 다수가 가톨릭 도시였다는 구성 비중이다. 같은 부사 뜻 보완이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "56e41ce8-1d60-450b-a478-6088710b52b6",
+    "decision": "propagate",
+    "why": "모계 조상이 대부분 스코틀랜드계였다는 혈통 구성 비중이다. 대부분 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "797a2b8b-8fae-488e-8785-094bfd20697d",
+    "decision": "propagate",
+    "why": "영감이 주로 감각적이었다는 성격의 비중이다. 같은 mainly 뜻을 명확히 한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "99e51729-5153-4ec0-b52d-603d91c950b8",
+    "decision": "propagate",
+    "why": "성직자가 대부분 프랑스인이었다는 구성 비중이다. 주로·대부분 뜻을 추가한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "a0e26cc5-bd96-4f1a-9278-dda2f13e4782",
+    "decision": "propagate",
+    "why": "윤리학이 주로 한정된 행위군을 연구해 왔다는 연구 범위이다. 같은 mainly 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "e0b2e028-f4b9-467a-ac9c-ec9b4a26b7a6",
+    "decision": "exclude",
+    "why": "길게 잘린 원문에 predominantly가 나타나지 않는다. 실제 용례를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "e6d00fc3-c4a5-4ef5-8edd-699befee3f64",
+    "decision": "exclude",
+    "why": "added predominantly는 주도적·우세한 말투로 덧붙인다는 문어적 뜻일 수 있다. mostly라는 비중 뜻과 같다고 단정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "e82f8230-d346-461a-978a-b5f715440527",
+    "decision": "propagate",
+    "why": "중요한 핵심이 무엇인지 point being predominantly that으로 제시한다. 주로·우선적으로라는 부사 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "우세하게",
+        "to": "주로, 대부분; 우세하게"
+      }
+    ]
+  },
+  {
+    "id": "05085608-03cd-4a91-83e2-628769b6632c",
+    "decision": "propagate",
+    "why": "외모의 특징이 두드러진다는 뜻이다. 저명함과 다른 눈에 띄는 성질을 명시한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "0b65f241-e32b-40d2-80b6-165c05b988ab",
+    "decision": "exclude",
+    "why": "원문이 figuring pro에서 잘려 표제어가 완전하게 남지 않았다. 실제 뜻을 확정하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "0e8398c1-bcb4-4eea-a915-07862ad1d1c3",
+    "decision": "propagate",
+    "why": "나무 삽과 신발 바닥이 눈에 띄게 튀어나와 있다는 물리적 묘사이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "2db011e2-3901-4f86-849f-d350a6ddef2c",
+    "decision": "propagate",
+    "why": "종교 단체에서 유난히 두드러지게 활동한다는 뜻이다. 두드러지게를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "387fa081-e6c0-4cbd-9d88-0d72941a9d2e",
+    "decision": "propagate",
+    "why": "두려움을 너무 드러내지 않는다는 눈에 띄는 표현 정도의 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "4ed143f4-61c2-4f2c-bd17-41ac4cb73815",
+    "decision": "propagate",
+    "why": "경기에 눈에 띄는 역할로 참여했다는 뜻이다. 두드러진 활동을 나타내는 부사 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "5400c196-09be-486d-9613-84a1c1ee6ea9",
+    "decision": "propagate",
+    "why": "행위가 사람들의 관심 앞에 유난히 도드라진다는 뜻이다. 두드러지게를 명시한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "58ef380e-31d3-4575-a31f-809ab9f46e2f",
+    "decision": "propagate",
+    "why": "막대와 골프공을 방 안의 잘 보이는 곳에 놓는다는 뜻이다. 눈에 잘 띄게를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "5a298856-6329-4026-97a2-05d78ed554a3",
+    "decision": "propagate",
+    "why": "논의에서 원리가 두드러지게 제시된다는 뜻이다. 같은 conspicuous한 부사 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "5a8c952b-64a4-43a5-93b5-7ad08835f939",
+    "decision": "propagate",
+    "why": "몸값 요구에 한 사실을 유난히 강조해 넣었다는 뜻이다. 두드러지게를 명시한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "64b67cc1-4780-48dd-9370-87f75aa25c61",
+    "decision": "propagate",
+    "why": "이마가 더 도드라지게 솟아 보인다는 물리적 모양이다. 저명하게라는 어색한 번역을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "6700d607-a797-45bf-8902-9c4517d968e7",
+    "decision": "propagate",
+    "why": "설교에서 악마·술 등의 주제가 두드러진다는 뜻이다. 눈에 띄는 역할의 부사 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "6ddf769f-7316-4630-a417-fee34f46f879",
+    "decision": "propagate",
+    "why": "메달의 볼록한 모양이 지나치게 튀어나와 보인다는 뜻이다. 물리적 두드러짐 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "6e5ddf37-c3a3-473a-b9f4-4543e12fc5e8",
+    "decision": "propagate",
+    "why": "수력 통제 문제를 대중의 관심에 두드러지게 올렸다는 뜻이다. 같은 주목도의 부사 뜻을 명시한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "7c725839-c3ea-4287-9b06-d0716e3b9f4b",
+    "decision": "propagate",
+    "why": "집이 언덕 위에 눈에 잘 띄게 서 있다는 위치·모양의 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "aca00d64-fc7c-497e-818c-858a6ac6e0a7",
+    "decision": "propagate",
+    "why": "17번 선실이 중요하게 부각되는 이유를 묻는다. 두드러지게라는 주목도 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "c0108487-e3f8-4578-9a2a-6e4f534b2ebc",
+    "decision": "propagate",
+    "why": "누더기·상처를 눈에 띄게 드러낸다는 뜻이다. 같은 conspicuous한 부사 뜻을 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "ce0eb8da-f1cb-40e4-90ca-13408f81914c",
+    "decision": "propagate",
+    "why": "개신교 성장이 특히 두드러진 지역을 말한다. 저명하게만으로는 맞지 않아 두드러지게를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "저명하게",
+        "to": "눈에 잘 띄게, 두드러지게; 저명하게"
+      }
+    ]
+  },
+  {
+    "id": "a026762d-4f8f-4c79-a7de-b828054be681",
+    "decision": "propagate",
+    "why": "우주 팽창으로 먼 빛의 파장이 길어진다고 원문이 직접 정의한다. 같은 redshift의 정확한 정의로 고친다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+        "to": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상"
+      }
+    ]
+  },
+  {
+    "id": "a12134d0-0528-4b82-a639-8097061e07af",
+    "decision": "propagate",
+    "why": "초기 우주의 high redshift와 낮은 redshifts를 대비하는 천문학 용례이다. 같은 파장 이동 뜻을 고친다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+        "to": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상"
+      }
+    ]
+  },
+  {
+    "id": "10241adc-230c-47d7-a379-87b64962e17f",
+    "decision": "exclude",
+    "why": "프랑스어 si jeunesse savait 인용의 조건 표현이다. 과학 국제단위계 SI와 다른 형태이다.",
+    "changes": []
+  },
+  {
+    "id": "15b6fead-71ef-45e7-81de-600b7036064c",
+    "decision": "exclude",
+    "why": "프랑스어 si spécieux라는 정도 표현이다. 국제단위계 약어가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "16def917-542d-4d1c-98f9-1abc551c3b91",
+    "decision": "exclude",
+    "why": "프랑스어 je ne sais si의 조건·여부 표현이다. 과학 SI 예문 교정을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "1a6a6075-4267-40c8-a4c5-467c80c754e4",
+    "decision": "exclude",
+    "why": "이탈리아어 구절 parte si scema 안의 si이다. 국제단위계의 영어 명사가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "1fbd9737-a5b2-4561-9876-6aaa2bee3851",
+    "decision": "exclude",
+    "why": "이탈리아어 속담 si bagna의 대명사 구문이다. 과학 약어와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "21887bf6-b973-41a5-84b4-34f4c7cb6d69",
+    "decision": "exclude",
+    "why": "프랑스어 espoir si doux에서 정도를 나타낸다. 국제단위계와 무관하다.",
+    "changes": []
+  },
+  {
+    "id": "22faee35-920f-452f-8f3d-ed43163011ad",
+    "decision": "exclude",
+    "why": "프랑스 노래 C'est si bon의 정도 표현이다. 과학 SI가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "2381377f-f597-4a00-8ded-65ed03e953c2",
+    "decision": "exclude",
+    "why": "라틴어 Fortuna Sinonem 앞 si라는 접속 표현이다. 국제단위계가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "32a028e3-bb82-4811-b9cc-a329d93f5c3c",
+    "decision": "exclude",
+    "why": "라틴어 철학 구절 Non si est의 si이다. 과학 단위계로 해석하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "399eaa96-a726-4781-bf15-80873ca234f4",
+    "decision": "exclude",
+    "why": "프랑스어 si je parle bien이라는 여부·조건 구문이다. 국제단위계 약어가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "3bf3cb9a-c2a8-42e7-85b4-318398bb953c",
+    "decision": "exclude",
+    "why": "프랑스어 Dis si je ne suis pas의 조건·여부 표현이다. 과학 SI와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "4f687ff2-c1cc-446b-9fdd-80b1ccef3476",
+    "decision": "exclude",
+    "why": "라틴어 si rem tangimus 구절의 접속사이다. 국제단위계 뜻을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "745819c1-4ef1-48de-adbf-366fd3e8b8ec",
+    "decision": "exclude",
+    "why": "로마법 라틴 인용 si plus minusve의 접속사이다. 국제단위계와 다른 언어 요소이다.",
+    "changes": []
+  },
+  {
+    "id": "756fea28-94b3-40db-ba41-189747a3779c",
+    "decision": "exclude",
+    "why": "프랑스어 si j'aurais·si j'avais라는 문법을 논한다. 국제단위계 약어가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "77a5afaa-6ff1-4632-989a-96f7f66db96c",
+    "decision": "exclude",
+    "why": "라틴 인용 si quis suadente diabolo의 접속사이다. 과학 SI 뜻과 무관하다.",
+    "changes": []
+  },
+  {
+    "id": "78b1c065-b4b7-4792-9fbf-bc5958ff35b2",
+    "decision": "exclude",
+    "why": "프랑스어 Dieu sait si 문장 안의 si이다. 국제단위계 뜻을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "7abdf281-e264-4313-9530-19b4469e8a67",
+    "decision": "exclude",
+    "why": "라틴어 ut si mundus라는 비유·조건 표현이다. 과학 단위계가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "84c8dbdc-c25f-41a3-9d0a-cfe60e9f76e3",
+    "decision": "exclude",
+    "why": "이탈리아어 E pur si muove 인용의 si이다. 국제단위계와 다른 형태이다.",
+    "changes": []
+  },
+  {
+    "id": "850e49b2-b619-4867-b909-338197daf1ec",
+    "decision": "exclude",
+    "why": "라틴어 suam si sapientiam 구절의 접속사이다. 과학 SI가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "8a7e1003-868d-4df8-ab02-2d118343db2e",
+    "decision": "exclude",
+    "why": "라틴 운문 sua si bona·sua si mala 안의 접속사이다. 국제단위계 예문을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "8c935edd-87cf-4ea3-a606-6f402deeafa4",
+    "decision": "exclude",
+    "why": "라틴어 sua si bona nôrint 인용의 si이다. 과학 SI와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "9d87c071-e34a-4dc3-8317-c2f875e659b0",
+    "decision": "exclude",
+    "why": "프랑스어 pas si bête의 정도 표현이다. 과학 약어가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "9fa55d4f-c7d3-4906-915d-062bb0f2efa9",
+    "decision": "exclude",
+    "why": "이탈리아어 Si, si, cara라는 긍정 응답이다. 국제단위계와 무관하다.",
+    "changes": []
+  },
+  {
+    "id": "9fdfe63a-30a6-4a47-b689-f4359b8d3a77",
+    "decision": "exclude",
+    "why": "스페인어 si, Señor라는 긍정 응답이다. 과학 SI 예문 교정은 적용하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "b9ce46cb-672a-4199-a51c-4771ec8b640f",
+    "decision": "exclude",
+    "why": "긴 일기 원문이 si 출현 전에 잘렸고 국제단위계라는 근거가 전혀 없다.",
+    "changes": []
+  },
+  {
+    "id": "cab2bdd0-9df8-4720-8981-4dd140798389",
+    "decision": "exclude",
+    "why": "라틴 법률 구절 si rex의 조건 접속사이다. 과학 SI와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "d2fe09cb-d987-49af-87e5-7f7ed798eb9e",
+    "decision": "exclude",
+    "why": "프랑스어 intérieur si joli의 정도 표현이다. 국제단위계가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "d7f1a6d4-4335-4964-9bf1-7d23e1ec5c3f",
+    "decision": "exclude",
+    "why": "라틴 운문 si non datur ultra의 접속사이다. 과학 SI 예문을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "e846a39d-266b-41f8-aa02-488a28e4e81e",
+    "decision": "exclude",
+    "why": "프랑스어 grande dame russe si distinguée의 정도 표현이다. 국제단위계와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "fb6a19da-8b04-4f2e-ba75-948927057047",
+    "decision": "exclude",
+    "why": "프랑스어 si elle n'avoit point의 조건 접속사이다. 과학 SI가 아니다.",
+    "changes": []
+  }
+]

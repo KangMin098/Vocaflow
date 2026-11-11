@@ -1,0 +1,458 @@
+[
+  {
+    "word": "telling",
+    "column": "meaning_ko",
+    "from_value": "telling; (형용사) 의미심장한, 많은 것을 말해 주는",
+    "to_value": "말하는, 이야기하는 (tell의 현재분사); (형용사) 의미심장한, 많은 것을 말해 주는"
+  },
+  {
+    "word": "lo",
+    "column": "part_of_speech",
+    "from_value": "adverb",
+    "to_value": "interjection"
+  },
+  {
+    "word": "furnace",
+    "column": "meaning_ko",
+    "from_value": "금속을 녹이는 용광로; 건물 난방용 보일러; 비유적으로 매우 뜨거운 장소",
+    "to_value": "금속을 녹이는 용광로; 건물 난방용 온풍기; 비유적으로 매우 뜨거운 장소"
+  },
+  {
+    "word": "furnace",
+    "column": "meaning_ko",
+    "from_value": "건물 난방용 보일러",
+    "to_value": "건물 난방용 온풍기"
+  },
+  {
+    "word": "stupefy",
+    "column": "meaning_ko",
+    "from_value": "충격·약물로 정신을 잃거나 명한 상태로 만들다",
+    "to_value": "충격·약물로 정신을 잃거나 멍한 상태로 만들다"
+  },
+  {
+    "word": "freshly",
+    "column": "meaning_ko",
+    "from_value": "신선하게",
+    "to_value": "신선하게; 갓, 최근에"
+  },
+  {
+    "word": "seriousness",
+    "column": "meaning_ko",
+    "from_value": "진지함",
+    "to_value": "진지함; 심각성, 중대함"
+  },
+  {
+    "word": "plod",
+    "column": "part_of_speech",
+    "from_value": "noun",
+    "to_value": "verb"
+  },
+  {
+    "word": "deuce",
+    "column": "meaning_ko",
+    "from_value": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+    "to_value": "듀스(테니스·배구의 동점 상황); 2 끗 카드·주사위의 2; (옛 구어) 악마, 놀람·짜증·강조 표현"
+  },
+  {
+    "word": "deuce",
+    "column": "meaning_ko",
+    "from_value": "(테니스·배구) 듀스 — 40-40 동점, 연속 2점을 따야 이기는 상황",
+    "to_value": "듀스 — 테니스의 40-40, 배구의 보통 24-24(최종 5세트는 14-14)부터 두 점 차가 나야 이기는 동점 상황"
+  },
+  {
+    "word": "continuance",
+    "column": "meaning_ko",
+    "from_value": "계속, 지속",
+    "to_value": "계속, 지속; (미국 법률) 심리·재판의 연기"
+  },
+  {
+    "word": "austerity",
+    "column": "meaning_ko",
+    "from_value": "엄격함",
+    "to_value": "엄격함, 검소함; (경제) 긴축, 긴축 정책"
+  },
+  {
+    "word": "prevalence",
+    "column": "meaning_ko",
+    "from_value": "보급, 유행",
+    "to_value": "보급, 유행; (역학) 유병률"
+  },
+  {
+    "word": "unattended",
+    "column": "meaning_ko",
+    "from_value": "곁에 없는, 돌보지 않는",
+    "to_value": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+  },
+  {
+    "word": "unskilful",
+    "column": "meaning_ko",
+    "from_value": "서툰, 미숙한 (BrE unskillful)",
+    "to_value": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+  },
+  {
+    "word": "obelisk",
+    "column": "meaning_ko",
+    "from_value": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+    "to_value": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+  },
+  {
+    "word": "cad",
+    "column": "example_en",
+    "from_value": "Engineers use cad software to draft precise mechanical drawings.",
+    "to_value": "Engineers use CAD software to draft precise mechanical drawings."
+  },
+  {
+    "word": "competency",
+    "column": "meaning_ko",
+    "from_value": "자격, 능력 (고어 — competence)",
+    "to_value": "자격, 능력, 역량 (competence)"
+  },
+  {
+    "word": "asphodel",
+    "column": "meaning_ko",
+    "from_value": "수선화과의 식물; (그리스 신화) 황천의 꽃",
+    "to_value": "아스포델속(Asphodelus)의 식물 (아스포델과); (그리스 신화) 황천의 꽃"
+  },
+  {
+    "word": "haut",
+    "column": "meaning_ko",
+    "from_value": "고급의, 상류의 (주로 'haut monde', 'haut couture'처럼 합성어로 쓰임)",
+    "to_value": "고급의, 상류의 (주로 'haut monde' 같은 표현에 쓰임; 고급 맞춤 의상은 'haute couture')"
+  },
+  {
+    "word": "inorganic",
+    "column": "meaning_ko",
+    "from_value": "(화학) 무기의 — 탄소를 포함하지 않은",
+    "to_value": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+  },
+  {
+    "word": "between",
+    "column": "meaning_ko",
+    "from_value": "(둘) 사이에",
+    "to_value": "사이에"
+  },
+  {
+    "word": "reintegration",
+    "column": "meaning_ko",
+    "from_value": "통합",
+    "to_value": "재통합, 재편입"
+  },
+  {
+    "word": "commensurable",
+    "column": "example_en",
+    "from_value": "The numbers 12 and 18 are commensurable, as both are divisible by 6, while 12 and 19 are incommensurable.",
+    "to_value": "The numbers 12 and 18 are commensurable, as both are divisible by 6."
+  },
+  {
+    "word": "nato",
+    "column": "example_en",
+    "from_value": "Several nato countries sent tents and blankets after the earthquake.",
+    "to_value": "Several NATO countries sent tents and blankets after the earthquake."
+  },
+  {
+    "word": "midstream",
+    "column": "meaning_ko",
+    "from_value": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+    "to_value": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+  },
+  {
+    "word": "insemination",
+    "column": "meaning_ko",
+    "from_value": "수정, 인공 수정",
+    "to_value": "정액·정자 주입, 인공 수정"
+  },
+  {
+    "word": "tarsus",
+    "column": "meaning_ko",
+    "from_value": "발목뼈, 부근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합",
+    "to_value": "발목뼈, 족근골 — 발목과 발 윗부분을 이루는 7개 뼈의 집합"
+  },
+  {
+    "word": "cringe",
+    "column": "part_of_speech",
+    "from_value": "verb",
+    "to_value": "adjective"
+  },
+  {
+    "word": "cringe",
+    "column": "meaning_ko",
+    "from_value": "(민망해서) 오글거리다, 낯이 뜨거워지다",
+    "to_value": "(비격식) 몹시 민망한, 오글거리는"
+  },
+  {
+    "word": "cringe",
+    "column": "meaning_ko",
+    "from_value": "(혐오·두려움에) 움찔하며 몸을 움츠리다",
+    "to_value": "(혐오·두려움에) 움찔하며 몸을 움츠리다; (민망해서) 오글거리다, 낯이 뜨거워지다"
+  },
+  {
+    "word": "magnificently",
+    "column": "meaning_ko",
+    "from_value": "웅장하게",
+    "to_value": "훌륭하게, 장엄하게, 웅장하게"
+  },
+  {
+    "word": "abiding",
+    "column": "meaning_ko",
+    "from_value": "지속되는, 변함없는 (law-abiding 등)",
+    "to_value": "지속되는, 변함없는"
+  },
+  {
+    "word": "reminiscent",
+    "column": "meaning_ko",
+    "from_value": "추억을 떠올리는, 향수의",
+    "to_value": "~을 연상시키는; 추억을 떠올리는, 향수의"
+  },
+  {
+    "word": "waylaid",
+    "column": "meaning_ko",
+    "from_value": "매복 공격한 (waylay 과거)",
+    "to_value": "기다렸다가 붙잡은, 매복 공격한 (waylay의 과거·과거분사)"
+  },
+  {
+    "word": "principality",
+    "column": "meaning_ko",
+    "from_value": "공국 (공작이 다스리는 나라)",
+    "to_value": "공국 (prince가 통치하는 나라)"
+  },
+  {
+    "word": "untying",
+    "column": "meaning_ko",
+    "from_value": "풀어지는",
+    "to_value": "푸는, 풀고 있는; 풀어지는 (untie의 -ing형)"
+  },
+  {
+    "word": "sickeningly",
+    "column": "example_en",
+    "from_value": "the beggar was disgustingly filthy",
+    "to_value": "The film included sickeningly violent scenes."
+  },
+  {
+    "word": "invalidism",
+    "column": "meaning_ko",
+    "from_value": "만성 질환자, 환자 신세",
+    "to_value": "만성적인 병약 상태, 환자 신세"
+  },
+  {
+    "word": "did",
+    "column": "meaning_ko",
+    "from_value": "(의문문/부정문 과거 조동사)",
+    "to_value": "(의문문·부정문·강조의 과거 조동사)"
+  },
+  {
+    "word": "firebugging",
+    "column": "meaning_ko",
+    "from_value": "방화하기, 방화벽 (속어)",
+    "to_value": "방화하기 (속어)"
+  },
+  {
+    "word": "nosocomial",
+    "column": "meaning_ko",
+    "from_value": "병원에서 감염된, 병원성의",
+    "to_value": "병원 내에서 발생하거나 획득된, 원내 감염의"
+  },
+  {
+    "word": "nosocomial",
+    "column": "meaning_ko",
+    "from_value": "병원 내에서 발생하거나 획득된 (감염·질병); 병원성의, 원내 감염의",
+    "to_value": "병원 내에서 발생하거나 획득된 (감염·질병); 원내 감염의"
+  },
+  {
+    "word": "pedophilia",
+    "column": "example_en",
+    "from_value": "The law treats pedophilia as a serious crime.",
+    "to_value": "Pedophilia involves sexual interest in prepubescent children."
+  },
+  {
+    "word": "ribulose",
+    "column": "meaning_ko",
+    "from_value": "리불로스 (탄소 다섯 개짜리 당, 광합성의 이산화탄소 수용체)",
+    "to_value": "리불로스 (탄소 다섯 개짜리 당)"
+  },
+  {
+    "word": "siliceous",
+    "column": "meaning_ko",
+    "from_value": "규소(실리카)를 함유한, 규질의",
+    "to_value": "실리카(이산화규소)를 함유한, 규질의"
+  },
+  {
+    "word": "terabyte",
+    "column": "meaning_ko",
+    "from_value": "테라바이트 — 1,024 기가바이트(또는 1조 바이트)에 해당하는 데이터 용량 단위",
+    "to_value": "테라바이트 — 1,000 기가바이트, 즉 1조 바이트에 해당하는 데이터 용량 단위(기호 TB)"
+  },
+  {
+    "word": "zenithal",
+    "column": "example_en",
+    "from_value": "The sun reaches its zenithal position at solar noon.",
+    "to_value": "The sun is in a zenithal position when it is directly overhead."
+  },
+  {
+    "word": "unlearn",
+    "column": "meaning_ko",
+    "from_value": "잊다, 기억을 지우다",
+    "to_value": "배운 지식·습관을 의식적으로 버리다"
+  },
+  {
+    "word": "beetroot",
+    "column": "meaning_ko",
+    "from_value": "비트, 사탕무 뿌리",
+    "to_value": "비트, 붉은 비트의 식용 뿌리"
+  },
+  {
+    "word": "beetroot",
+    "column": "meaning_ko",
+    "from_value": "비트의 식용 뿌리, 붉은 사탕무",
+    "to_value": "비트의 식용 뿌리, 붉은 비트"
+  },
+  {
+    "word": "insignificance",
+    "column": "example_en",
+    "from_value": "My problems seemed of small insignificance compared to hers.",
+    "to_value": "My problems paled into insignificance compared to hers."
+  },
+  {
+    "word": "graven",
+    "column": "meaning_ko",
+    "from_value": "engrave의 과거분사형 (고어): 새기다",
+    "to_value": "grave의 과거분사형: 새겨진, 조각된"
+  },
+  {
+    "word": "plaint",
+    "column": "meaning_ko",
+    "from_value": "(문어) 한탄, 비탄; (법률) 고소장",
+    "to_value": "(문어) 한탄, 비탄; (법률) 소장"
+  },
+  {
+    "word": "plaint",
+    "column": "meaning_ko",
+    "from_value": "(영국 법률) 민사 소송의 고소장",
+    "to_value": "(영국 법률) 민사 소송의 소장"
+  },
+  {
+    "word": "si",
+    "column": "example_en",
+    "from_value": "Today the United States is the only country in the world not totally committed to the Systeme International d'Unites",
+    "to_value": "Scientists use SI units to report their measurements."
+  },
+  {
+    "word": "butchery",
+    "column": "meaning_ko",
+    "from_value": "학살, 푸줏간",
+    "to_value": "정육·도축 기술; 학살; 푸줏간"
+  },
+  {
+    "word": "catholic",
+    "column": "example_en",
+    "from_value": "She was raised as a devout catholic in a small village.",
+    "to_value": "She was raised as a devout Catholic in a small village."
+  },
+  {
+    "word": "prominently",
+    "column": "meaning_ko",
+    "from_value": "저명하게",
+    "to_value": "눈에 잘 띄게, 두드러지게; 저명하게"
+  },
+  {
+    "word": "predominantly",
+    "column": "meaning_ko",
+    "from_value": "우세하게",
+    "to_value": "주로, 대부분; 우세하게"
+  },
+  {
+    "word": "acceptation",
+    "column": "meaning_ko",
+    "from_value": "받아들임, 통념",
+    "to_value": "(낱말·개념의) 통용되는 의미; 받아들임, 통념"
+  },
+  {
+    "word": "brougham",
+    "column": "meaning_ko",
+    "from_value": "마부석이 노출된 1인용 폐쇄형 4륜 마차",
+    "to_value": "마부석이 앞쪽 외부에 있는 폐쇄형 4륜 마차"
+  },
+  {
+    "word": "immodesty",
+    "column": "meaning_ko",
+    "from_value": "경솔, 무례",
+    "to_value": "겸손하지 못함, 자만; 정숙하지 못함"
+  },
+  {
+    "word": "impermeable",
+    "column": "example_en",
+    "from_value": "Concrete is impermeable to water.",
+    "to_value": "The membrane is impermeable to water."
+  },
+  {
+    "word": "milkweed",
+    "column": "meaning_ko",
+    "from_value": "밀크위드, 박주가리속 식물",
+    "to_value": "밀크위드, Asclepias속 식물"
+  },
+  {
+    "word": "milkweed",
+    "column": "meaning_ko",
+    "from_value": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 박주가리속 식물, 모나크 나비 애벌레의 핵심 먹이",
+    "to_value": "밀크위드 — 줄기를 자르면 우유 같은 흰 즙이 나오는 Asclepias속 식물, 모나크 나비 애벌레의 핵심 먹이"
+  },
+  {
+    "word": "redshift",
+    "column": "meaning_ko",
+    "from_value": "멀어지는 천체의 빛 파장이 길어져 붉게 보이는 현상",
+    "to_value": "빛의 스펙트럼이 더 긴 파장 쪽으로 이동하는 현상"
+  },
+  {
+    "word": "alimony",
+    "column": "meaning_ko",
+    "from_value": "위자료",
+    "to_value": "이혼 후 배우자 부양비"
+  },
+  {
+    "word": "alimony",
+    "column": "meaning_ko",
+    "from_value": "위자료, 이혼 부양 수당",
+    "to_value": "이혼 후 배우자 부양비"
+  },
+  {
+    "word": "electuary",
+    "column": "meaning_ko",
+    "from_value": "전약, 꿀 등에 개어 만든 옛 물약",
+    "to_value": "전약 — 약을 꿀 등에 개어 만든 반죽 형태의 옛 약제"
+  },
+  {
+    "word": "kris",
+    "column": "meaning_ko",
+    "from_value": "크리스(말레이·인도네시아의 물결무늬 단검)",
+    "to_value": "크리스 — 말레이·인도네시아 지역의 전통 단검"
+  },
+  {
+    "word": "kris",
+    "column": "meaning_ko",
+    "from_value": "말레이·인도네시아 전통의 물결 모양 칼날을 가진 의례용 단검",
+    "to_value": "말레이·인도네시아 지역의 전통 단검으로, 칼날이 곧거나 물결 모양이다"
+  },
+  {
+    "word": "coreopsis",
+    "column": "meaning_ko",
+    "from_value": "국화과 기생초속 식물 — 노란·주황 꽃이 피는 다년초",
+    "to_value": "국화과 기생초속 식물 — 노란·주황 꽃 등이 피는 초본식물"
+  },
+  {
+    "word": "neuroticism",
+    "column": "meaning_ko",
+    "from_value": "신경증, 신경과민",
+    "to_value": "신경증적 성향; 신경증, 신경과민"
+  },
+  {
+    "word": "lotus",
+    "column": "meaning_ko",
+    "from_value": "연꽃, 연 (수련과의 식물)",
+    "to_value": "연꽃, 연 (Nelumbo속의 수생식물)"
+  },
+  {
+    "word": "warthog",
+    "column": "meaning_ko",
+    "from_value": "흑멧돼지",
+    "to_value": "혹멧돼지"
+  }
+]

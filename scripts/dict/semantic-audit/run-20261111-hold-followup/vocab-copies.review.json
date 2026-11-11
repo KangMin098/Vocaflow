@@ -1,0 +1,1280 @@
+[
+  {
+    "id": "01da91fe-9a04-4784-bd9c-42a5102c7bbf",
+    "decision": "exclude",
+    "why": "표제어가 나오기 전에 원문이 잘려 금융 긴축 의미를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "0b4b7d03-f281-4fe5-9c86-1ae1a974434c",
+    "decision": "exclude",
+    "why": "인물의 청결하고 엄격한 인상을 말하며 경제 긴축 뜻 보완 대상이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "258cd4de-d7b7-4bf5-9138-1224fd5ae116",
+    "decision": "exclude",
+    "why": "얼굴 표정의 엄격함으로 현재 뜻이 유효하다.",
+    "changes": []
+  },
+  {
+    "id": "37da61b1-e3ba-4e88-8558-1d6c3b83e30c",
+    "decision": "exclude",
+    "why": "은둔처 설명 뒤 원문이 잘려 austerity의 실제 용법이 없다.",
+    "changes": []
+  },
+  {
+    "id": "3b4625e3-8361-42c7-87d3-2bc7287d8d3f",
+    "decision": "exclude",
+    "why": "내면의 엄격함이라는 시구이며 금융 정책 문맥이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "3b521d37-51e5-4550-8199-86b045383701",
+    "decision": "exclude",
+    "why": "미국식 고통과 대비한 austerity의 대상을 특정하기 어려워 금융뜻을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "3d3a1e57-4887-4d8b-8e4f-3c66101e7151",
+    "decision": "exclude",
+    "why": "메시지 전달 지시에서 표제어가 나오기 전 잘려 의미를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "3dc23a16-4776-441f-b430-bd25be034b41",
+    "decision": "exclude",
+    "why": "노년의 엄격함을 술로 누그러뜨린다는 뜻으로 현재 뜻이 유효하다.",
+    "changes": []
+  },
+  {
+    "id": "3f38e7b2-21a3-4587-b9b4-ffc3a6b59099",
+    "decision": "exclude",
+    "why": "성직자의 금욕적 삶을 말하며 경제 긴축 정책이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "3fd638bc-d6b7-455c-bd70-d0a81c2dea4a",
+    "decision": "exclude",
+    "why": "검소한 생활의 뜻으로 읽히며 경제 긴축 예문의 대상 뜻과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "454802a6-6002-49a4-a519-eff2ade47507",
+    "decision": "exclude",
+    "why": "철학적 엄격함의 외양을 말하며 금융 정책 뜻이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "4d12636d-a059-4c0f-9454-c24c7a3d003b",
+    "decision": "exclude",
+    "why": "행동의 엄격함이라는 뜻으로 현 풀이가 유효하다.",
+    "changes": []
+  },
+  {
+    "id": "4e4e6e55-ce43-40e2-b82e-beb079517f8d",
+    "decision": "exclude",
+    "why": "정신의 차가운 엄격함이라는 미학적 묘사이다.",
+    "changes": []
+  },
+  {
+    "id": "53561ef9-0e6f-46e0-a07e-674d9b531c97",
+    "decision": "exclude",
+    "why": "복장과 태도의 엄숙한 인상을 뜻해 금융뜻 교정 대상이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "68ad1231-4273-44e4-b637-11ddcfe09b8b",
+    "decision": "exclude",
+    "why": "인용 단어 목록 도중 잘려 실제 austerity 용법이 보이지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "6afcbbd8-17bd-4ea6-b0cd-462d445f4fa8",
+    "decision": "exclude",
+    "why": "엄하게 말하는 태도이므로 현재 엄격함 뜻을 보존한다.",
+    "changes": []
+  },
+  {
+    "id": "6dc9ce7b-0e1e-411c-9358-2abd925537f6",
+    "decision": "exclude",
+    "why": "성직자 박해 시대의 종교적 엄격함으로 경제 정책 뜻이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "73bd1094-ca2f-4596-8257-0e615a9d3daf",
+    "decision": "exclude",
+    "why": "인물 성격의 완고하고 엄격한 상태를 말한다.",
+    "changes": []
+  },
+  {
+    "id": "7f1faf13-ecef-40b0-9f48-2ffe2880ce94",
+    "decision": "exclude",
+    "why": "복장과 나란히 놓인 짧은 시구라 금융 의미를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "83adfde7-6691-4599-9858-c1d57a4c4d8c",
+    "decision": "exclude",
+    "why": "노년의 엄격함을 술로 누그러뜨린다는 문맥으로 현재 뜻이 유효하다.",
+    "changes": []
+  },
+  {
+    "id": "84797d51-4c05-4100-9b31-8044163ba52f",
+    "decision": "exclude",
+    "why": "사람의 몸가짐과 태도의 엄격함을 뜻한다.",
+    "changes": []
+  },
+  {
+    "id": "874a7576-f6ae-4970-bc6e-2b74523884c9",
+    "decision": "exclude",
+    "why": "경비의 표정을 더 엄하게 했다는 뜻이므로 기존 풀이를 유지한다.",
+    "changes": []
+  },
+  {
+    "id": "9079ebde-bc34-441f-8a4b-7d889c07af9c",
+    "decision": "exclude",
+    "why": "종교 개혁의 금욕과 청빈 회복 문맥으로 금융 긴축 정책이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "90a489ad-a6e8-48ca-a243-df58770c99c1",
+    "decision": "exclude",
+    "why": "정욕의 유혹에 대한 엄격한 태도를 뜻한다.",
+    "changes": []
+  },
+  {
+    "id": "961821a5-554a-4007-a37d-f634bf224260",
+    "decision": "exclude",
+    "why": "발화 태도가 엄격하다는 의미이므로 경제 뜻 추가를 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "9cece3b3-8d0a-428a-a5c9-9b5a0db7ade8",
+    "decision": "exclude",
+    "why": "아름다움과 연결된 추상적 엄격함으로 정책 문맥이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "9d975308-3075-4359-9fdd-66894837d7f6",
+    "decision": "exclude",
+    "why": "복장과 나란히 놓인 짧은 시구로 정책 의미를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "a3d260ac-d389-40e5-af18-58f6957cc00b",
+    "decision": "exclude",
+    "why": "수도원에서 학식과 함께 높이 평가한 엄격한 삶이다.",
+    "changes": []
+  },
+  {
+    "id": "a7621222-938c-4fa4-82c1-311ee6aa1c13",
+    "decision": "exclude",
+    "why": "개혁가가 내세운 카토 같은 엄격함을 뜻한다.",
+    "changes": []
+  },
+  {
+    "id": "aabe6a8b-fae5-41af-8c8f-c46bbb563463",
+    "decision": "exclude",
+    "why": "웃음이 상대의 엄숙함을 깨뜨린다는 뜻으로 현재 풀이가 유효하다.",
+    "changes": []
+  },
+  {
+    "id": "b2dc1c23-63f2-4599-9578-d7d7c877c250",
+    "decision": "exclude",
+    "why": "양심의 엄격함이 완화된다는 뜻으로 금융 문맥이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "bc8dd736-54b5-449f-b7fd-5b6eed072371",
+    "decision": "exclude",
+    "why": "믿음·신념과 연결된 종교적 금욕 또는 엄격함이다.",
+    "changes": []
+  },
+  {
+    "id": "bf7e8a91-5730-4132-8f97-bae0d0a32ad4",
+    "decision": "exclude",
+    "why": "술을 마신 수도원장이 엄격한 표정을 가장한다는 뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "c3d98d50-8bf5-4d09-ae15-4136aa0ab768",
+    "decision": "exclude",
+    "why": "브라만의 종교적 금욕을 말하며 금융 긴축 정책이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "c8f0aaa5-daa1-4fc4-8631-f96cc49e81bf",
+    "decision": "exclude",
+    "why": "작가가 보이는 행동의 엄격함을 뜻한다.",
+    "changes": []
+  },
+  {
+    "id": "ce48006d-4d01-48ba-a750-b37395eecd21",
+    "decision": "exclude",
+    "why": "침울함과 엄격함을 대비하는 덕목 논의로 현 뜻이 유효하다.",
+    "changes": []
+  },
+  {
+    "id": "d296302e-7b53-4d41-a057-5d7c1e92bc45",
+    "decision": "exclude",
+    "why": "삶의 단조롭고 엄격한 분위기이며 금융 정책 뜻이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "dedab458-2640-417c-9400-ed1d6e848f56",
+    "decision": "exclude",
+    "why": "토끼 마술이 구경꾼의 엄숙함을 누그러뜨린다는 의미이다.",
+    "changes": []
+  },
+  {
+    "id": "f0ce6c2d-c9b0-4cc6-83ca-86aa184aa154",
+    "decision": "exclude",
+    "why": "클라라의 엄격함과 편협함을 놀리는 문맥이다.",
+    "changes": []
+  },
+  {
+    "id": "f96b9a90-4c3d-4090-86e7-e08f6e1ab833",
+    "decision": "exclude",
+    "why": "인물이 엄숙하고 슬픈 태도로 바라본다는 의미이다.",
+    "changes": []
+  },
+  {
+    "id": "f9a04f32-0f2f-49a4-bcb0-8e7d77105127",
+    "decision": "exclude",
+    "why": "수도사의 고행과 금욕이라는 종교적 의미이다.",
+    "changes": []
+  },
+  {
+    "id": "06526a3d-bc3b-40d4-a25c-ea7f8e8271e5",
+    "decision": "exclude",
+    "why": "사람을 비열한 놈이라 부르는 cad이며 CAD 설계 약자가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "08114b9f-f23f-4053-b6f6-30391c8063cc",
+    "decision": "exclude",
+    "why": "상대가 비열한 행동을 한다는 인칭 명사여서 설계 예문 교정을 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "10c6b466-efdc-421b-9a1e-62f1c02a88b6",
+    "decision": "exclude",
+    "why": "신사와 대비되는 비열한 사람이라는 명사이다.",
+    "changes": []
+  },
+  {
+    "id": "1a3ac3de-be53-46a8-bce5-2c4cd071de1e",
+    "decision": "exclude",
+    "why": "그녀가 자신을 비열한 사람으로 생각할까 걱정하는 뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "3847e21b-2907-40fd-a39a-75279a55051c",
+    "decision": "exclude",
+    "why": "유산을 받을 인물을 비열한 사람이라 부르는 문맥이다.",
+    "changes": []
+  },
+  {
+    "id": "3b81f077-f3ae-4c0f-b384-75559525aafc",
+    "decision": "exclude",
+    "why": "상대의 마음을 괴롭힌 비열한 사람이라는 자책이다.",
+    "changes": []
+  },
+  {
+    "id": "5773ba7a-9046-4318-9e6d-7367690cfd9f",
+    "decision": "exclude",
+    "why": "Cockney 인물을 비하하는 명사여서 CAD 의미와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "58c0781e-ec79-46cb-9d06-1f591731e0d4",
+    "decision": "exclude",
+    "why": "물건을 훔친 비열한 놈을 지칭하며 설계 약자가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "5b794466-26a0-400d-a94f-6dd68494d8ac",
+    "decision": "exclude",
+    "why": "비열한 행동을 했다는 뜻으로 컴퓨터설계 예문과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "636c22de-a9fe-4448-8757-6a1dd7ed7a02",
+    "decision": "exclude",
+    "why": "cad enough는 비열할 만큼이라는 사람 평가여서 CAD 대문자 교정은 부적절하다.",
+    "changes": []
+  },
+  {
+    "id": "851ec66f-bd72-4d7e-bae6-131077099f18",
+    "decision": "exclude",
+    "why": "Blake를 비열한 사람이라 부르는 문맥이다.",
+    "changes": []
+  },
+  {
+    "id": "ee9bc59d-d7db-47f9-9d7d-968ad0af3d64",
+    "decision": "exclude",
+    "why": "oaf와 나란히 쓰인 사람 비난 명사이며 설계 약자가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "04a41517-e107-4057-bd46-3ba949390b5f",
+    "decision": "exclude",
+    "why": "법원의 관할 권한이라는 뜻이므로 개인 자격·역량 보완을 그대로 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "29eac372-0644-4238-81c4-0fb93b450578",
+    "decision": "exclude",
+    "why": "검소하게 살아갈 재산·수입이라는 옛뜻이며 능력 뜻과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "47fbad68-f476-449d-9dd3-118861a6de57",
+    "decision": "exclude",
+    "why": "여성에게 필요한 적정 생활비·재산이라는 뜻으로 읽혀 자격 뜻과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "63d7ae5c-99a1-42b6-99a6-b7d2c8132453",
+    "decision": "propagate",
+    "why": "증언의 법적 자격·적격성을 논하는 부분이 원문에 명시되어 있으며 고어라는 잘못된 표지만 제거하는 새 풀이가 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ]
+  },
+  {
+    "id": "6b95e91d-f602-4912-85fb-1836c2b0a947",
+    "decision": "propagate",
+    "why": "배역을 수행할 능력을 뜻해 자격·능력의 정상 현대 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ]
+  },
+  {
+    "id": "82f30168-ecf9-4f3f-b8bc-678a7530e32e",
+    "decision": "propagate",
+    "why": "강연자의 능력에 대한 선입견을 뜻하므로 고어라는 표지를 제거한 풀이가 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ]
+  },
+  {
+    "id": "8476009b-8cee-46dc-b92d-bcbe8a8b94e6",
+    "decision": "exclude",
+    "why": "금의 적정 몫·재산이라는 뜻으로 능력 의미와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "aaed9a8e-8553-4462-8316-dcb1425b199d",
+    "decision": "propagate",
+    "why": "증인의 정신적 자격·능력을 말해 법정 증인 예문 및 교정 뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ]
+  },
+  {
+    "id": "c5a0cbaa-2e86-47e1-af1a-9e5295f4ec31",
+    "decision": "exclude",
+    "why": "규정의 충분함·효력을 평가하는 뜻이며 개인 자격·역량과 동일한지 불확실하다.",
+    "changes": []
+  },
+  {
+    "id": "cbdf66e5-4ab0-49ce-a8d5-61bff3d5d705",
+    "decision": "exclude",
+    "why": "natural competency만 있는 시구로 생활 수단인지 능력인지 판별할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "d002e6b3-399e-4045-a414-2ab340c9ba60",
+    "decision": "propagate",
+    "why": "사회계층과 관련된 학습 역량들을 뜻하며 현대 역량 뜻이 명확하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "자격, 능력 (고어 — competence)",
+        "to": "자격, 능력, 역량 (competence)"
+      }
+    ]
+  },
+  {
+    "id": "e4c6641b-a5fa-4c8f-af98-4e1fb996363d",
+    "decision": "exclude",
+    "why": "우아하게 살아갈 충분한 재산이라는 옛뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "f1120a10-b3a8-4249-8e7a-8fcc8ce274b1",
+    "decision": "exclude",
+    "why": "장원이 제공할 생활 수입·재산을 뜻해 능력 뜻과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "2028e07a-eb9f-4107-a199-a018a870be47",
+    "decision": "exclude",
+    "why": "비애를 비유적으로 무생물처럼 묘사한 용법이며 화학적 분류가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "2f546981-e5fb-42a5-b0b5-442feb1a7527",
+    "decision": "exclude",
+    "why": "학문의 위계에서 생물계와 무생물계를 나누는 뜻으로 화합물 분류와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "523c4abc-716f-490b-a25b-21a46f8b48ea",
+    "decision": "exclude",
+    "why": "미래 결정론에서 생명이 없는 물질을 논하며 화학 분류 뜻과 동일함이 불명확하다.",
+    "changes": []
+  },
+  {
+    "id": "535797e5-8527-409a-abdd-3b47ccdd9e8b",
+    "decision": "propagate",
+    "why": "inorganic chemistry가 명시된 무기화학 문맥으로 탄소 무포함이라는 잘못된 정의를 고치는 것이 유효하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      }
+    ]
+  },
+  {
+    "id": "54c844c5-1c88-42fa-bc0c-c37ea1098c0d",
+    "decision": "exclude",
+    "why": "유기계·무기계를 학문 분야로 대비하며 화합물 분류와 같은 뜻인지 불명확하다.",
+    "changes": []
+  },
+  {
+    "id": "b3dde33d-5996-4a53-9c1c-bd7d3153a208",
+    "decision": "propagate",
+    "why": "생물 발생 전의 무기 입자를 말하며 광물 예문 및 무기 물질 정의 교정과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(화학) 무기의 — 탄소를 포함하지 않은",
+        "to": "(화학) 무기의 — 유기 화합물로 분류되지 않는 물질의"
+      }
+    ]
+  },
+  {
+    "id": "baade4b8-7e7e-47b9-af25-aa3116f4e05d",
+    "decision": "exclude",
+    "why": "우주 공간에 생명이 없다고 여기는 뜻으로 화학 분류 정의와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "fb10cc62-abbf-490c-b0b7-c04e4b1244db",
+    "decision": "exclude",
+    "why": "집 안의 생물과 무생물 사물을 나누는 뜻으로 화학적 물질 분류가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "153e0fdf-0110-4aea-b2ab-4c2ac7c91b6b",
+    "decision": "propagate",
+    "why": "강 가운데서 물고기 등이 떠오르는 실제 하천 문맥으로 한가운데 뜻이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "2128c1c1-63f0-4b7f-b974-bed83bccd715",
+    "decision": "propagate",
+    "why": "강 가장자리와 대비한 물 중앙의 부유물을 말하므로 공간 뜻 교정이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "28dcf353-915e-4b7f-8e4a-bbc253fda87f",
+    "decision": "propagate",
+    "why": "물고기가 물살 가운데 머무는 실제 하천의 공간 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "2933a2df-26b5-412e-b67e-0527483d4408",
+    "decision": "propagate",
+    "why": "강둑에서 배를 밀어 강 가운데로 젓는 장면이 명확하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "36ec38d9-dfca-4591-b1a8-df820f202b97",
+    "decision": "propagate",
+    "why": "강 가운데의 배가 조수에 밀리는 장면이므로 교정 뜻이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "3761a85d-b4ff-40e8-bb8a-e81596f27b66",
+    "decision": "propagate",
+    "why": "강둑·샛강과 대비해 물 한가운데 떠 있는 대상을 말한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "5da2ad57-ca23-4fd7-bf5e-cc8ca35c784a",
+    "decision": "propagate",
+    "why": "카누가 강 가운데 떠내려가는 실제 하천 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "70169729-3be7-45e6-b2b7-51670fefb642",
+    "decision": "propagate",
+    "why": "다리 아래 강 가운데서 배가 가라앉는 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "732a8586-0b27-4a5c-a717-89a66e8b20aa",
+    "decision": "propagate",
+    "why": "inshore·backwater와 대비한 두 배의 위치이므로 강 한가운데 뜻이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "8ccb8608-411a-4485-bdd8-2900bee64fef",
+    "decision": "propagate",
+    "why": "도강 중 말이 강 가운데 도달한 장면으로 공간 뜻이 명확하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "8e7209f7-13ed-4d0d-b8c2-5f9c59292fa3",
+    "decision": "propagate",
+    "why": "카누를 바위에서 밀어 강 가운데로 나가는 장면이 절단 전에 명확하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "98ba3610-f962-468f-8216-377707c7294e",
+    "decision": "propagate",
+    "why": "노를 멈춘 강의 한가운데 위치를 뜻해 교정 풀이가 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "a8b4780f-8a5f-40da-b959-77d176900c5a",
+    "decision": "propagate",
+    "why": "강 가운데로 떠내려가는 통나무의 위치를 말한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "b819fe51-21fa-4452-9114-fa4f51c3135a",
+    "decision": "propagate",
+    "why": "뗏목을 강 가운데로 모는 실제 물길 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "c0f69ec1-8178-403d-9569-694d9af6ed1a",
+    "decision": "propagate",
+    "why": "두 인물이 물길 가운데서 다가오는 장면으로 공간 뜻이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "c7bb10a1-5001-48df-8713-43bf80dd070f",
+    "decision": "propagate",
+    "why": "물길 한가운데서 괴물을 마주친 위치를 뜻해 하천 공간 풀이가 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "f2167509-87cc-47ca-9bb9-d9601851b5b2",
+    "decision": "propagate",
+    "why": "잔잔한 물살 속 배의 강 가운데 위치로 깊이·최고 속도 조건 없이 교정하는 것이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "f56d6b5b-e671-40e1-a0f3-65e1f6e3b406",
+    "decision": "propagate",
+    "why": "카누 노를 젓는 대상이 강 가운데 있다는 실제 하천 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "(강의) 중류 — 강의 가장 깊고 빠른 한가운데",
+        "to": "(강의) 한가운데 — 강둑에서 떨어진 물살의 중심부"
+      }
+    ]
+  },
+  {
+    "id": "e25d9910-ebe6-4a62-a737-855672f7c8d6",
+    "decision": "exclude",
+    "why": "라틴어 in natos 구절이며 북대서양조약기구 NATO가 아니다.",
+    "changes": []
+  },
+  {
+    "id": "0cd681d0-e31b-4182-9de5-9416e27a8457",
+    "decision": "propagate",
+    "why": "기념비로 세운 화강암 오벨리스크가 명확하며 사각 옆면 오류 교정이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "23f67349-c024-4f5a-b0b2-8a3ed51bac12",
+    "decision": "exclude",
+    "why": "이스탄불 풍경 묘사 도중 잘려 표제어가 실제로 나타나지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "4d6eadbf-1414-4fc7-8337-e43d73a1d17d",
+    "decision": "propagate",
+    "why": "풍경 속 수직 구조물 오벨리스크를 말해 형상 정의 교정이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "59f273a3-cf77-44c8-bd18-e9116516fd5b",
+    "decision": "propagate",
+    "why": "이집트 상형문자가 새겨진 오벨리스크를 가리켜 원뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "77e36ab5-e76f-4e68-af71-ce71652bd829",
+    "decision": "propagate",
+    "why": "끝이 가늘어지는 바위를 오벨리스크 형상에 비유하므로 비교 대상의 정상 형상 정의를 교정할 수 있다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "916cdcc5-9cf1-433a-bce7-eba53aba710f",
+    "decision": "propagate",
+    "why": "가는 돌이 작은 오벨리스크와 닮았다는 비교로 원래 구조물 뜻이 유지된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "b9b2a43e-42ce-4010-92fe-2ce3193a9847",
+    "decision": "propagate",
+    "why": "경기장 조각상과 함께 놓인 오벨리스크 구조물을 말한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "d4f40c1c-c627-4a0b-a03e-00b38ec80cdc",
+    "decision": "propagate",
+    "why": "수도원 첨탑의 오벨리스크 같은 형상을 말하며 비교 대상의 구조물 정의가 유효하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "d95af0aa-4aed-4bea-9df0-72d4a86487ff",
+    "decision": "propagate",
+    "why": "신전·개선문과 함께 축소 재현된 오벨리스크로 원뜻의 모형이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "e5ee8e78-c005-42a5-bd13-d0050594de37",
+    "decision": "propagate",
+    "why": "ancient obelisk라는 구조물 지칭이 명확해 형상 오류만 교정할 수 있다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "ea979e46-8f50-40bc-b078-c93452f93a89",
+    "decision": "propagate",
+    "why": "콩코르드 광장의 룩소르 오벨리스크 실물을 말한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "f9624186-2434-4756-9510-e910aeddef9e",
+    "decision": "propagate",
+    "why": "끝이 뭉툭한 오벨리스크 위의 손을 말해 정상 구조물 뜻의 형상 교정이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "오벨리스크 — 사면이 정사각형이고 끝이 피라미드 모양인 길고 가는 돌기둥, 고대 이집트에서 유래",
+        "to": "오벨리스크 — 위로 갈수록 가늘어지는 사면의 돌기둥으로, 끝이 피라미드 모양이며 고대 이집트에서 유래"
+      }
+    ]
+  },
+  {
+    "id": "35390991-912e-4bfd-b2c6-1464f6895dc1",
+    "decision": "exclude",
+    "why": "범죄에 비소 중독 수법이 널리 퍼졌다는 뜻으로 인구집단의 질병 유병률 뜻이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "3a12ae5e-5148-449a-8fc6-505d41d0e011",
+    "decision": "exclude",
+    "why": "them의 지시 대상이 없어 질병 유병률인지 판별할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "3bf2b74d-8ab4-4a3a-a341-3bf30d6e0fe8",
+    "decision": "exclude",
+    "why": "인구와 식량 논의 도중 잘려 prevalence의 실제 대상이 보이지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "4c36835d-1a49-4242-abdf-3aaa94d7c0bc",
+    "decision": "exclude",
+    "why": "원칙이 널리 퍼지는 뜻으로 역학적 유병률이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "52025dc2-5082-4f98-90fd-f6aa590cb8c2",
+    "decision": "exclude",
+    "why": "고통·처벌 관행의 확산 문맥이며 질병 비율이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "600b19e4-7f58-445d-b2f3-8981e0caa8fb",
+    "decision": "exclude",
+    "why": "텍스트 항목의 출현 빈도를 조사하는 뜻으로 질병 유병률과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "70254b87-1576-4f92-ad5e-f48cb9e7d6cb",
+    "decision": "exclude",
+    "why": "악덕이 만연한다는 뜻이며 질병 비율 뜻 추가 대상이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "783bf5fa-8dfb-45ee-99b5-41793dd8ec41",
+    "decision": "exclude",
+    "why": "성적 문란의 만연 정도를 말하며 질병 유병률이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "7bf1cc80-0188-42d5-836b-cf17e6ea7090",
+    "decision": "exclude",
+    "why": "의견이 널리 받아들여진다는 뜻이므로 기존 일반 뜻을 보존한다.",
+    "changes": []
+  },
+  {
+    "id": "7fc70f1e-80b1-4183-8dce-7cd086ce0d80",
+    "decision": "exclude",
+    "why": "상류층 탐욕의 만연이라는 일반 뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "8b41374b-543b-46ba-a34b-2f02b75b0692",
+    "decision": "exclude",
+    "why": "여성 고등교육의 보급을 뜻하며 기존 보급 풀이가 유효하다.",
+    "changes": []
+  },
+  {
+    "id": "8c413cf9-3b22-443c-9712-92e8f49a6949",
+    "decision": "exclude",
+    "why": "공화정과 민주정 혼동에서 관념이 널리 퍼지는 뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "cf854fc9-fa59-4cff-bc98-43025054573f",
+    "decision": "exclude",
+    "why": "철학적 교설이 널리 퍼졌다는 일반 뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "de087763-db0d-41e1-a099-620266ec4cb3",
+    "decision": "propagate",
+    "why": "특정 질병이 포경선원에게 얼마나 흔한지 말해 역학적 유병률 보완이 실제 문맥에 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "보급, 유행",
+        "to": "보급, 유행; (역학) 유병률"
+      }
+    ]
+  },
+  {
+    "id": "e25ac93a-43f0-4bd9-a0d0-eaac7e37e25e",
+    "decision": "exclude",
+    "why": "특정 인물 부류의 득세·만연이라는 뜻으로 질병 비율이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "ec7cc3a2-2876-4e05-bc82-acdba0511b51",
+    "decision": "exclude",
+    "why": "잘 속는 성향이 널리 퍼졌다는 뜻이며 역학적 질병 비율이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "f270712b-089e-4c88-8a6c-afe26c354ef0",
+    "decision": "exclude",
+    "why": "농업 수익 비교 도중 원문이 잘려 표제어가 나타나지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "3a396893-edc7-497b-ab95-dfc2aa6dbdbc",
+    "decision": "propagate",
+    "why": "community reintegration은 사회로의 재편입이며 재통합 뜻이 원문·군인 복귀 예문과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "통합",
+        "to": "재통합, 재편입"
+      }
+    ]
+  },
+  {
+    "id": "d78ef02b-35cd-4916-8272-9476a20eb39c",
+    "decision": "exclude",
+    "why": "대퇴골 부상 설명 도중 잘려 tarsus의 실제 지칭 부위를 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "0b4c69a8-dc07-4b73-b2f9-b2dcd1197e08",
+    "decision": "exclude",
+    "why": "unattended to는 타인이 주의를 기울이지 않는다는 뜻으로 감시·돌봄 부재 뜻과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "11de002c-c5b7-4e68-84e4-a48edab99b23",
+    "decision": "exclude",
+    "why": "수행인 없이 서 있다는 뜻으로 보이며 감시·돌봄 부재와 같은 의미인지 불명확하다.",
+    "changes": []
+  },
+  {
+    "id": "1ad262c4-5b3f-41a0-899e-a5e718e5b106",
+    "decision": "exclude",
+    "why": "긴 문장이 표제어가 나오기 전에 잘려 실제 뜻을 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "433b7314-05cd-4627-8480-a67eb45d1f74",
+    "decision": "exclude",
+    "why": "혼자 여행하며 동행인이 없다는 뜻으로 감시·돌봄 부재 풀이와 구별한다.",
+    "changes": []
+  },
+  {
+    "id": "45f275ea-f622-4112-8aa9-c6e5d60d53b9",
+    "decision": "exclude",
+    "why": "혼자 목사관에 왔다는 동행인 부재 뜻으로 감시·돌봄 부재와 동일하지 않다.",
+    "changes": []
+  },
+  {
+    "id": "5658b5da-64c7-46a1-8b8e-9e68367879ad",
+    "decision": "propagate",
+    "why": "시신을 돌보거나 지켜보는 가족이 아무도 없는 상황으로 수동적 돌봄 부재라는 교정 뜻이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "곁에 없는, 돌보지 않는",
+        "to": "지켜보는 사람이 없는, 돌봄을 받지 않는"
+      }
+    ]
+  },
+  {
+    "id": "6716ec41-294c-405a-9a0c-2967a728e5d7",
+    "decision": "exclude",
+    "why": "unattended to는 분쟁 해결 방법을 고려·처리하지 않음이라는 용법으로 돌봄 대상의 방치와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "7bf96394-656f-4369-898a-2c0ee0f46b5d",
+    "decision": "exclude",
+    "why": "고모의 행동 묘사 도중 잘려 표제어가 나타나지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "7c5a9c50-4695-4160-a4b4-8069395e8bff",
+    "decision": "exclude",
+    "why": "여성들이 동행인 없이 거리를 다닌다는 뜻으로 감시·돌봄 부재 정의와 구별한다.",
+    "changes": []
+  },
+  {
+    "id": "8521c4ee-0b9a-4979-8a83-892a239bc140",
+    "decision": "exclude",
+    "why": "짧은 시구만으로 동행인 부재와 돌봄 방치 중 어느 뜻인지 판별할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "91f95343-e5ee-48a2-96e0-37294b73da24",
+    "decision": "exclude",
+    "why": "궁전에 혼자 들어가는 동행인 부재 뜻으로 감시·돌봄 부재와 구별한다.",
+    "changes": []
+  },
+  {
+    "id": "9326908b-3001-4487-b14f-39f1f2d9f206",
+    "decision": "exclude",
+    "why": "주교가 길을 잃고 혼자 있는 문맥으로 동행인 부재 뜻을 보존한다.",
+    "changes": []
+  },
+  {
+    "id": "c67a66b0-879c-4203-a5fe-67e28441843c",
+    "decision": "exclude",
+    "why": "여성에게 동행인이 없는지 묻는 말로 감시·돌봄 뜻과 구별한다.",
+    "changes": []
+  },
+  {
+    "id": "cc9347f3-7b30-4154-90dc-ca59a66a3781",
+    "decision": "exclude",
+    "why": "군대의 호위 없이 입성한다는 뜻으로 가방 방치 예문 및 돌봄 정의와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "e88a347d-fd76-45c7-9e32-8457b4efc777",
+    "decision": "exclude",
+    "why": "변장한 사람들에게 수행인이 없다는 뜻으로 읽혀 돌봄 부재 풀이를 그대로 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "15982ea9-9991-4d4a-b6c2-1d317cd3a744",
+    "decision": "propagate",
+    "why": "행동이 서투르지 않다는 형용사 뜻이며 영국식 철자 안내만 고치는 것이 유효하다. 비어 있는 품사는 추가하지 않는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "2fff3a25-31d5-4a00-a0be-c4e3b8609b9c",
+    "decision": "propagate",
+    "why": "미숙한 성경 해석이라는 형용사 뜻이 명확해 영미 철자 안내 교정이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "326781cb-5830-437e-ba7a-10324dce763e",
+    "decision": "exclude",
+    "why": "노동·무역 설명 뒤 잘려 표제어가 나타나지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "33914b1f-8726-44a0-afd3-ea7d0d47dd92",
+    "decision": "propagate",
+    "why": "Ned와 화자의 미숙함이라는 형용사 뜻이 명확해 철자 안내만 교정한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "35ffd9f1-e334-4420-9554-932b49053de6",
+    "decision": "propagate",
+    "why": "미숙한 사람들을 뜻하는 형용사의 명사적 용법이며 품사는 건드리지 않고 철자 안내만 고친다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "381deb7f-4194-4111-bac6-6203e48f52ef",
+    "decision": "propagate",
+    "why": "사람이 미숙하지만 용감하다는 뜻으로 같은 형용사 의미이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "3d89a60a-9da1-4165-bb93-2a7df62e1d64",
+    "decision": "propagate",
+    "why": "서투른 외과의라는 뜻이므로 영미 철자 안내 교정이 유효하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "5036bb35-73e8-429b-a11e-d942aa5ec3e9",
+    "decision": "propagate",
+    "why": "미숙한 구두 수선공이라는 뜻으로 원뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "5e59e6d0-279a-4013-8512-d9b81038d8bb",
+    "decision": "propagate",
+    "why": "미숙한 관객들이 웃는다는 명사적 형용사 용법이며 철자 안내만 교정한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "6c404a54-20b3-4454-821b-ba0588b4b106",
+    "decision": "propagate",
+    "why": "미숙한 손가락으로 피아노를 친다는 뜻이므로 같은 형용사 의미이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "808f6b58-d2fb-41a1-a86e-645e39a681eb",
+    "decision": "propagate",
+    "why": "왕의 미숙한 지휘 능력을 꾸미는 형용사로 원뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "815aa3aa-64b4-4673-bc31-b99e84d883a6",
+    "decision": "propagate",
+    "why": "미숙한 정원사라는 의미가 시구 안에 명시되어 있다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "87362f09-4906-4396-a491-0af6856e94a4",
+    "decision": "propagate",
+    "why": "미숙한 즉흥 연주·창작이라는 뜻으로 철자 안내 교정이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "8cf687fa-f952-4cef-8b93-29e13b831146",
+    "decision": "propagate",
+    "why": "서투른 체커 선수와 숙련자를 대비하므로 미숙한 뜻이 명확하다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "b2792252-62d7-4ff9-a671-59fdf8a3abe3",
+    "decision": "propagate",
+    "why": "미숙한 시술자의 서투른 행동을 말해 같은 형용사 뜻이다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "b4ef13d7-a187-4fc1-a074-18e8531279f7",
+    "decision": "propagate",
+    "why": "서투른 검술을 꾸미는 형용사로 원뜻과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "b7dee084-c72a-4eff-9106-8a3abff66d37",
+    "decision": "propagate",
+    "why": "도둑을 미숙한 가수에 비유하며 비교 대상의 서투른 뜻이 그대로 유지된다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  },
+  {
+    "id": "cf328899-9403-4f2c-81ab-d3649bed0c53",
+    "decision": "propagate",
+    "why": "미숙한 손이 저지른 도둑질이라는 뜻으로 철자 안내 교정이 맞는다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "서툰, 미숙한 (BrE unskillful)",
+        "to": "서툰, 미숙한 (영국식 unskilful; 미국식 unskillful)"
+      }
+    ]
+  }
+]

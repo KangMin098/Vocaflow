@@ -50,9 +50,23 @@ dump('propagation-exclusions.json', reviews.filter((row) => row.decision === 'ex
 const template = path.join(dir, '../run-20261111-reading-expansion/reading-final-repairs')
 for (const name of ['build-proposal.py', 'verify-sql-isolated.test.mjs']) {
   let source = fs.readFileSync(path.join(template, name), 'utf8')
+    .replace(/\r\n/g, '\n')
     .replaceAll('run-20261111-reading-expansion/reading-final-repairs/', 'run-20261111-hold-followup/proposal/')
     .replaceAll('dict-reading-final-repairs-20261111', 'dict-hold-followup-20261111')
-  if (name === 'build-proposal.py') source = source.replace("p=Path(__file__).parent", "p=Path(__file__).parent\nassert not (p/'applied.json').exists(), 'Applied SQL must remain immutable'")
+  if (name === 'build-proposal.py') {
+    source = source.replace("p=Path(__file__).parent", "p=Path(__file__).parent\nassert not (p/'applied.json').exists(), 'Applied SQL must remain immutable'")
+    // Top summaries and individual senses may legitimately diverge. These mappings
+    // are provenance only: the complete copy review is the sole write authority.
+    const mappingGuard = "  assert old is None or old['to_value']==c['to']\n  if old is None:mapping.append(item)"
+    assert(source.includes(mappingGuard))
+    source = source.replace(mappingGuard, '  if item not in mapping:mapping.append(item)')
+    const automatic = " changes=[]\n for m in mapping:\n  if row['word'].lower().strip()==m['word'] and row[m['column']]==m['from_value']:\n   changes.append({'column':m['column'],'from':m['from_value'],'to':m['to_value']})\n if row['id'] in manual:\n  overrides=manual[row['id']]['changes'];columns={c['column'] for c in overrides}\n  changes=overrides # Every final copy field requires its explicit context review"
+    assert(source.includes(automatic))
+    source = source.replace(automatic, " assert row['id'] in manual, 'Unreviewed public copy'\n changes=manual[row['id']]['changes']")
+    const partitionAnchor = "allrows.update({x['id']:x for x in load('propagation-extra.json')})"
+    assert(source.includes(partitionAnchor))
+    source = source.replace(partitionAnchor, partitionAnchor + "\nassert set(manual).isdisjoint(exclusions)\nassert set(allrows)==set(manual)|exclusions, 'Every copy needs an explicit disposition'")
+  }
   fs.writeFileSync(path.join(dest, name), source)
 }
 console.log(JSON.stringify({ dictionary_words: patches.length, paths: patches.reduce((n, row) => n + row.changes.length, 0), public_copies_reviewed: copies.length, copy_rows: reviews.filter((row) => row.decision === 'propagate').length, copy_fields: reviews.reduce((n, row) => n + row.changes.length, 0), excluded: reviews.filter((row) => row.decision === 'exclude').length }))
