@@ -24,6 +24,7 @@ import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 import { ComicBadge } from '@/components/comic/ComicBadge'
 import { bookCover } from '@/lib/library/book-cover'
 import { coverFitFor } from '@/lib/library/cover-fit'
+import { isGeneratedBookCover, resolveBookCoverImageUrl } from '@/lib/library/generated-book-covers'
 import { GradientBookCover } from '@/components/library/shared/GradientBookCover'
 import { countReadableChapters, judgeIPlusOne } from '@/lib/library/i-plus-one'
 import type { PublishedBook } from '@/lib/library/published-book'
@@ -43,8 +44,10 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
     coverFrom: book.cover_from,
     coverTo: book.cover_to,
   })
-  const coverImageUrl = book.cover_image_url ?? null
-  const coverFit = coverFitFor(book)
+  const coverImageUrl = resolveBookCoverImageUrl(book)
+  const coverFit = isGeneratedBookCover(book)
+    ? { objectFit: 'object-contain', blurBackdrop: true }
+    : coverFitFor(book)
   const fit = judgeIPlusOne(book.lexical_coverage, userVLevel, book.is_picture_book)
   // 책 라벨(p75)이 어려워도 그 안에 지금 읽을 수 있는 챕터가 있을 수 있다 —
   //   실측 2026-08-30, 책 단위 고1(V5) 은 2권인데 챕터로는 87권에 263개였다.

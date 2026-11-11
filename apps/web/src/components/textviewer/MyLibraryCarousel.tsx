@@ -21,6 +21,7 @@ import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { useScrollHint, scrollActiveIntoView } from '@/hooks/useScrollHint'
 import { bookCover, cefrToVLevel } from '@/lib/library/book-cover'
+import { isGeneratedBookCover, resolveBookCoverImageUrl } from '@/lib/library/generated-book-covers'
 import {
   MY_LIBRARY_TABS,
   MY_LIBRARY_VIEW_PARAM,
@@ -207,7 +208,7 @@ export function MyLibraryCarousel({
         progressPercent: t.progressPercent,
         coverFrom: t.coverGradient.from,
         coverTo: t.coverGradient.to,
-        coverImageUrl: t.coverImageUrl ?? null,
+        coverImageUrl: resolveBookCoverImageUrl({ id: t.bookId ?? t.id, title: t.title, cover_image_url: t.coverImageUrl }),
         // 개인화 — 진도·상태·레벨 권장
         lexicalCoverage: t.lexicalCoverage ?? null,
         isPictureBook: t.isPictureBook ?? false,
@@ -539,6 +540,8 @@ function BookCard({
   isCenter: boolean
   onClick: () => void
 }) {
+  const coverSource = { id: item.bookId ?? item.id, title: item.title, cover_image_url: item.coverImageUrl }
+  const coverImageUrl = resolveBookCoverImageUrl(coverSource)
   const cover = bookCover({
     title: item.title,
     bookVLevel: null,
@@ -554,11 +557,12 @@ function BookCard({
         from={cover.from}
         to={cover.to}
         isCenter={isCenter}
-        imageUrl={item.coverImageUrl ?? null}
+        imageUrl={coverImageUrl}
+        containImage={isGeneratedBookCover(coverSource)}
         imageAlt={`${item.title} 표지`}
         coverSlot={
           /* 그라디언트 표지 — 클로스바운드 클래식 풍 (실 표지엔 제목 박혀있어 미표시) */
-          !item.coverImageUrl ? (
+          !coverImageUrl ? (
             <GradientBookCover title={item.title} author={item.author} textTone={cover.textTone} />
           ) : null
         }
@@ -686,6 +690,7 @@ function CoverShell({
   coverSlot,
   imageUrl,
   imageAlt,
+  containImage = false,
 }: {
   from: string
   to: string
@@ -696,6 +701,7 @@ function CoverShell({
   /** 원천 표지 이미지 — 있으면 그라디언트 대신 실 표지 (portrait object-cover) */
   imageUrl?: string | null
   imageAlt?: string
+  containImage?: boolean
 }) {
   return (
     <div
@@ -713,7 +719,8 @@ function CoverShell({
     >
       {imageUrl ? (
         <>
-          <Image src={imageUrl} alt={imageAlt ?? ''} fill sizes="270px" className="object-cover" />
+          {containImage && <Image src={imageUrl} alt="" aria-hidden fill sizes="270px" className="scale-110 object-cover blur-xl" />}
+          <Image src={imageUrl} alt={imageAlt ?? ''} fill sizes="270px" className={containImage ? 'object-contain' : 'object-cover'} />
           <div
             aria-hidden
             className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35"

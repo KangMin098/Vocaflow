@@ -18,6 +18,7 @@ import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { bookCover } from '@/lib/library/book-cover'
 import { coverFitFor } from '@/lib/library/cover-fit'
+import { isGeneratedBookCover, resolveBookCoverImageUrl } from '@/lib/library/generated-book-covers'
 import { GradientBookCover } from '@/components/library/shared/GradientBookCover'
 import { judgeIPlusOne } from '@/lib/library/i-plus-one'
 import { unenrollBook } from '@/lib/library/enroll'
@@ -451,8 +452,10 @@ function CarouselBook({
     coverFrom: book.cover_from,
     coverTo: book.cover_to,
   })
-  const coverImageUrl = book.cover_image_url ?? null
-  const coverFit = coverFitFor(book)
+  const coverImageUrl = resolveBookCoverImageUrl(book)
+  const coverFit = isGeneratedBookCover(book)
+    ? { objectFit: 'object-contain', blurBackdrop: true }
+    : coverFitFor(book)
 
   const inner = (
     <div

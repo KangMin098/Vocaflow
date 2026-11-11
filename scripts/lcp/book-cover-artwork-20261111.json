@@ -1,0 +1,205 @@
+{
+  "schema": "vocaflow/book-cover-artwork@1",
+  "created_on": "2026-11-11",
+  "generator": "built-in image_gen; parallel production with three subagents",
+  "selection": {
+    "source": "https://www.gutenberg.org/browse/scores/top",
+    "source_statistics_date": "2026-11-09",
+    "window": "last 7 days",
+    "eligibility": "Existing published library_books only; no publication or ranking changes"
+  },
+  "previous_pilot": {
+    "date": "2026-10-18",
+    "books": [
+      "The Time Machine",
+      "A Christmas Carol"
+    ],
+    "delivery": "Local Netflix-style catalog pilot; absent from current main history",
+    "recovered_originals": "tmp/cover-recovery",
+    "last_preference": "Portrait 2:3 cards; landscape billboard, preview and detail"
+  },
+  "assets": [
+    {
+      "id": "ac506006-6147-4d23-8dba-72698eb7e9ae",
+      "title": "Pride and Prejudice",
+      "weekly_rank": 1,
+      "weekly_downloads": 56227,
+      "file": "apps/web/public/images/catalog-artwork/pride-and-prejudice-20261111.webp",
+      "prompt": "An original vertical 2:3 illustrated literary book cover for Pride and Prejudice by Jane Austen. Beautiful English garden with a winding path, a distant Regency manor and abundant roses. No people. Contemporary editorial gouache and screen print texture in deep forest green, coral and cream. Sophisticated appealing bookstore design, dramatic botanical composition, legible at thumbnail size. Large elegant cream serif title at top: PRIDE AND PREJUDICE. Small author name at bottom: JANE AUSTEN. Flat full bleed cover artwork, no mockup, no logo or watermark."
+    },
+    {
+      "id": "66b084a0-72a1-414a-98ea-3c27308772fc",
+      "title": "A Christmas Carol",
+      "weekly_rank": 24,
+      "weekly_downloads": 12879,
+      "file": "apps/web/public/images/catalog-artwork/a-christmas-carol-20261111.webp",
+      "prompt": "Create an original full bleed vertical 2:3 front cover illustration for Charles Dickens, A Christmas Carol. No mockup. An atmospheric Victorian London street at night, snow swirling around a glowing golden lantern, one tall townhouse with a warmly lit window, tiny silhouette of a man in top hat walking toward the light. Deep midnight blue contrasted with luminous amber gold and cranberry red. Contemporary editorial gouache illustration, textured printmaking, cinematic but inviting, sophisticated for teenage and adult readers. Original design, no film likenesses. Large beautiful legible serif title EXACTLY 'A CHRISTMAS CAROL' at top, smaller author EXACTLY 'CHARLES DICKENS' at bottom. No other text, logos, borders or watermark."
+    },
+    {
+      "id": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
+      "title": "Great Expectations",
+      "weekly_rank": 20,
+      "weekly_downloads": 13412,
+      "file": "apps/web/public/images/catalog-artwork/great-expectations-20261111.webp",
+      "prompt": "Create an original full bleed vertical 2:3 front book cover for Great Expectations by Charles Dickens. Contemporary editorial gouache and printmaking texture, beautifully designed for teenage and adult literary readers. Atmospheric empty Victorian estuary at dusk: reeds and reflective water in foreground, an old iron gate standing open beside a faded wedding veil caught on its metalwork, distant London silhouette and warm golden window lights across the mist. Strong striking memorable composition, teal ink, smoky plum, copper and cream. No people, no adaptation imagery. Large elegant very legible serif title EXACTLY 'GREAT EXPECTATIONS' in upper third. Smaller author EXACTLY 'CHARLES DICKENS' at bottom. Flat cover artwork, not mockup, no extra text, no watermark, no logos."
+    },
+    {
+      "id": "3ad17074-9702-47dc-9271-2c07508a429c",
+      "title": "The Adventures of Tom Sawyer",
+      "author": "Mark Twain",
+      "file": "apps/web/public/images/catalog-artwork/tom-sawyer-20261111.webp",
+      "prompt": "Create a premium fullbleed vertical 2:3 illustrated literary book cover, flat front art only, no mockup, no border. Exact large elegant readable English typography: \"THE ADVENTURES OF TOM SAWYER\", author \"MARK TWAIN\". A mischievous barefoot nineteenth century boy in straw hat on a sunny Mississippi riverbank, a wooden raft at water edge, steamboat distant, white picket fence foreground with a paintbrush. Cinematic richly textured painterly illustration, warm late summer golden sunlight against deep river teal and leaf greens, adventurous appealing to teenage and adult readers. Beautiful detailed scene, coherent historical clothing. Typography integrated in generous sky upper third, author bottom. Original composition, no existing edition imitation, no logos, no extra text. 1024x1536 portrait."
+    },
+    {
+      "id": "e086d401-26c7-4625-8164-f1b72bde59ba",
+      "title": "The Blue Castle",
+      "author": "L. M. Montgomery",
+      "file": "apps/web/public/images/catalog-artwork/the-blue-castle-20261111.webp",
+      "prompt": "Create a premium fullbleed vertical 2:3 illustrated literary book cover, flat front art only no mockup no border. Exact large elegant readable English typography: \"THE BLUE CASTLE\", author \"L. M. MONTGOMERY\". An independent young woman in an understated 1920s blue dress stands at a weathered wooden lakeside cabin dock in Canadian Muskoka, looking toward a tiny warmly lit forest island cabin across cobalt blue water at twilight; pine forests, reflected stars and delicate wildflowers foreground. The blue castle is her dream of freedom, DO NOT depict a medieval castle. Lush cinematic painterly literary illustration, moonlit cobalt, indigo and turquoise with amber light, hopeful romantic atmosphere appealing to teens and adult readers. Typography in sky upper third author bottom, original composition, no logos or other text. 1024x1536 portrait."
+    },
+    {
+      "id": "081c63b7-c6f4-4c77-bf4f-fd55b08a734e",
+      "title": "The Odyssey",
+      "author": "Homer",
+      "file": "apps/web/public/images/catalog-artwork/the-odyssey-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original learner-facing digital literary book cover. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: A tiny ancient Greek sailboat rides immense curling midnight-blue waves beneath a golden moon; a distant island silhouette and swarming stars. Epic longing and homecoming, lyrical rather than violent. Style: sophisticated contemporary editorial illustration with tactile gouache and elegant screenprinted grain, rich layered shapes, striking sophisticated composition appealing to teen and adult readers. Palette: deep ultramarine, warm antique gold, cream. Beautiful clearly legible large bespoke literary serif typography integrated into intentional negative space. Render exact title \"THE ODYSSEY\" and exact author \"HOMER\". Keep all typography well inside safe margins, readable at thumbnail size. No other words. Flat cover artwork filling the canvas, no book mockup, no borders, no publisher logos, no watermark. Original interpretation, do not imitate any existing edition cover."
+    },
+    {
+      "id": "0aa30fe1-f1b3-4f48-8777-e431b130f920",
+      "title": "The Adventures of Huckleberry Finn",
+      "author": "Mark Twain",
+      "file": "apps/web/public/images/catalog-artwork/huckleberry-finn-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original learner-facing digital literary book cover. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: A small timber raft with two tiny silhouetted travelers drifts along the wide Mississippi River at copper sunset, reeds frame the foreground, distant wooded riverbanks and luminous ripples. Friendship, freedom, and adventure. Style: sophisticated contemporary editorial illustration with tactile gouache and elegant screenprinted grain, rich layered shapes, striking sophisticated composition appealing to teen and adult readers. Palette: river teal, burnt copper, amber, dark ink. Beautiful clearly legible large bespoke literary serif typography integrated into intentional negative space. Render exact title \"HUCKLEBERRY FINN\" and exact author \"MARK TWAIN\". Keep all typography well inside safe margins, readable at thumbnail size. No other words. Flat cover artwork filling the canvas, no book mockup, no borders, no publisher logos, no watermark. Original interpretation, do not imitate any existing edition cover."
+    },
+    {
+      "id": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+      "title": "Anne of Green Gables",
+      "author": "L. M. Montgomery",
+      "file": "apps/web/public/images/catalog-artwork/anne-of-green-gables-20261111.webp",
+      "prompt": "Use case: illustration-story. Create an original finished full-bleed vertical 2:3 digital book cover at 1024x1536 for ANNE OF GREEN GABLES by L. M. MONTGOMERY. Lush flowering apple orchard surrounds a charming green-gabled farmhouse, winding footpath, emerald fields and cream-pink blossoms in warm afternoon light. Landscape only, no people. Sophisticated contemporary editorial gouache illustration with tactile printed grain, rich emerald green and coral pink. Elegant clearly legible literary serif title \"ANNE OF GREEN GABLES\" and author \"L. M. MONTGOMERY\" integrated into negative space with generous safe margins. No other words, no mockup, no publisher logo, no watermark. Original composition, do not copy any existing edition."
+    },
+    {
+      "id": "a545d48b-7ce5-49c1-8ea1-f1f61e33595e",
+      "title": "Treasure Island",
+      "author": "Robert Louis Stevenson",
+      "file": "apps/web/public/images/catalog-artwork/treasure-island-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover for a streaming-style book catalog. Create a polished ORIGINAL full-bleed vertical 2:3 book-cover illustration, flat artwork only. A small wooden sailing ship crossing a luminous turquoise bay towards a towering tropical island, foreground subtle antique treasure map and compass motifs, storm clouds parting over emerald cliffs. Adventure, sea salt, danger and discovery. Deep teal, antique gold, sunset coral. Sophisticated cinematic editorial illustration, tactile painterly details, striking thumbnail readability, rich dramatic light, appealing to Korean teen and adult English learners. Large impeccably legible refined display typography near the upper third, precise title text \"TREASURE ISLAND\". Small clean author typography near the bottom: \"ROBERT LOUIS STEVENSON\". Integrate typography thoughtfully with generous safe margins. No extra text, watermark, logos, badges, physical book mockup, borders or recognizable adaptations."
+    },
+    {
+      "id": "5dc12236-88c4-4bae-a8da-5babf31a7350",
+      "title": "The Time Machine",
+      "author": "H. G. Wells",
+      "file": "apps/web/public/images/catalog-artwork/the-time-machine-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover for a streaming-style book catalog. Create a polished ORIGINAL full-bleed vertical 2:3 book-cover illustration, flat artwork only. An intricate brass and glass Victorian time machine silhouetted inside a vast luminous clock aperture, beyond it a mysterious overgrown futuristic city under a violet celestial sky. Sweeping time currents, elegant scientific wonder, no people. Midnight indigo, amber brass and electric cyan. Sophisticated cinematic editorial illustration, tactile painterly details, striking thumbnail readability, rich dramatic light, appealing to Korean teen and adult English learners. Large impeccably legible refined display typography near the upper third, precise title text \"THE TIME MACHINE\". Small clean author typography near the bottom: \"H. G. WELLS\". Integrate typography thoughtfully with generous safe margins. No extra text, watermark, logos, badges, physical book mockup, borders or recognizable adaptations."
+    },
+    {
+      "id": "fa65783d-83f2-4707-a36a-3fca73e7c00f",
+      "title": "Through the Looking-Glass",
+      "author": "Lewis Carroll",
+      "file": "apps/web/public/images/catalog-artwork/through-the-looking-glass-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover for a streaming-style book catalog. Create a polished ORIGINAL full-bleed vertical 2:3 book-cover illustration, flat artwork only. A curious Victorian girl seen from behind stepping through a luminous antique mirror into a surreal landscape made of giant chess squares, distant red and white chess castles and impossible flowering trees. Sophisticated dreamlike wonder, no film-character resemblance. Ruby red, ivory, midnight blue and pale rose. Sophisticated cinematic editorial illustration, tactile painterly details, striking thumbnail readability, rich dramatic light, appealing to Korean teen and adult English learners. Large impeccably legible refined display typography near the upper third, precise title text \"THROUGH THE LOOKING-GLASS\". Small clean author typography near the bottom: \"LEWIS CARROLL\". Integrate typography thoughtfully with generous safe margins. No extra text, watermark, logos, badges, physical book mockup, borders or recognizable adaptations."
+    },
+    {
+      "id": "cc1086b0-6a2d-425b-8e73-bb2706484e97",
+      "title": "Cranford",
+      "author": "Elizabeth Gaskell",
+      "file": "apps/web/public/images/catalog-artwork/cranford-20261111.webp",
+      "prompt": "Create an original premium illustrated literary book cover, vertical portrait 2:3 1024x1536, flat front artwork fullbleed, no mockup or logo. Exact beautifully typeset large English title \"CRANFORD\", author \"ELIZABETH GASKELL\". A richly detailed charming mid nineteenth century English market village at late afternoon, Georgian brick cottages, a small tea table behind a warmly lit bay window, two mature Victorian women walking together with bonnets and shawls, gentle social comedy and female friendship. Warm rose brick, sage gardens, powder blue sky and creamy gold highlights. Painterly editorial illustration with delicate architectural details and cinematic light, appealing to adult and teenage readers. Elegant cream serif title upper third, author bottom, ample contrast and breathing room; do not imitate any existing cover, no extra text."
+    },
+    {
+      "id": "40b74f64-c3bc-4a95-9e52-3b19c9d77ee9",
+      "title": "Leviathan",
+      "author": "Thomas Hobbes",
+      "file": "apps/web/public/images/catalog-artwork/leviathan-20261111.webp",
+      "prompt": "Create an original premium illustrated philosophical book cover, vertical portrait 2:3 1024x1536, flat front artwork fullbleed no mockup no logo. Exact beautifully typeset large English title \"LEVIATHAN\", author \"THOMAS HOBBES\". An intellectually compelling symbolic scene: a monumental faceless human silhouette composed of hundreds of tiny golden silhouettes rises like an island above a misty seventeenth century coastal city, rays of light joining citizens and city into one political body. The silhouette has no weapon, no crown, no facial likeness. Deep midnight navy, antique gold and storm gray, finely textured painterly engraving atmosphere, sophisticated dramatic composition. Large readable gold serif title across upper third, author at bottom. Original modern interpretation of social contract and commonwealth, do not copy historic frontispiece or existing book editions. No additional text."
+    },
+    {
+      "id": "9124af41-6254-4b6e-b921-3c7a74cc4b97",
+      "title": "Twenty Years After",
+      "author": "Alexandre Dumas",
+      "file": "apps/web/public/images/catalog-artwork/twenty-years-after-20261111.webp",
+      "prompt": "Create an original premium illustrated adventure novel book cover, vertical portrait 2:3 1024x1536, flat front artwork fullbleed no mockup or logo. Exact beautifully typeset large English title \"TWENTY YEARS AFTER\", author \"ALEXANDRE DUMAS\". Four mature seventeenth century companions in travel-worn cloaks, broad hats and high boots walk along a rain-polished Paris street toward a distant stone bridge and warmly lit palace, their backs toward viewer, an enduring friendship reuniting amid intrigue. Rich cinematic painterly historical illustration, detailed lanterns, cobblestone reflections, blue dusk and burgundy cloaks with amber highlights. Adventurous and sophisticated, no combat or blood, no film likeness or existing cover imitation. Elegant legible cream serif title upper third, author bottom, balanced strong 2:3 composition, no extra text."
+    },
+    {
+      "id": "2ee87d41-2fd1-4017-9156-d5c861d17b1b",
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "file": "apps/web/public/images/catalog-artwork/les-miserables-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original learner-facing digital literary book cover. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: Rain-swept nineteenth-century Paris rooftops and a winding cobblestone street lit by one amber lantern, a tiny solitary adult silhouette, dawn glows through distant mist. Human resilience, hope, sweeping emotional atmosphere. Style: sophisticated contemporary editorial illustration with tactile gouache and elegant screenprinted grain, rich layered shapes, striking sophisticated composition appealing to teen and adult readers. Palette: midnight indigo, ochre gold, burgundy. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"LES MISÉRABLES\" and exact author \"VICTOR HUGO\". Keep all typography well inside safe margins, readable at thumbnail size. No other words. Flat cover artwork filling the canvas, no book mockup, no borders, no publisher logos, no watermark. Original interpretation, do not imitate any existing edition cover."
+    },
+    {
+      "id": "b7706416-107f-4758-9402-f90603c7310c",
+      "title": "A Study in Scarlet",
+      "author": "Arthur Conan Doyle",
+      "file": "apps/web/public/images/catalog-artwork/a-study-in-scarlet-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original learner-facing digital literary book cover. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: Victorian London street at dusk, an elegant magnifying-glass silhouette frames a mysterious warm-lit doorway, crimson light threads through fog and geometric gaslamp shadows. Intriguing cerebral detective mystery, no violence. Style: sophisticated contemporary editorial illustration with tactile gouache and elegant screenprinted grain, rich layered shapes, striking sophisticated composition appealing to teen and adult readers. Palette: scarlet red, charcoal black, antique cream. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"A STUDY IN SCARLET\" and exact author \"ARTHUR CONAN DOYLE\". Keep all typography well inside safe margins, readable at thumbnail size. No other words. Flat cover artwork filling the canvas, no book mockup, no borders, no publisher logos, no watermark. Original interpretation, do not imitate any existing edition cover."
+    },
+    {
+      "id": "c2db1c21-f462-4e86-bf2a-d36edcd89808",
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy",
+      "file": "apps/web/public/images/catalog-artwork/anna-karenina-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: original learner-facing digital literary book cover. Create one finished full-bleed vertical 2:3 cover at 1024x1536. Scene: An elegant nineteenth-century woman in a dark coat seen from behind standing safely inside a grand ornate railway station, softly falling snow visible beyond vast windows, distant train silhouette, rich patterned scarf. Evoke longing and social drama through architecture and winter light. Style: sophisticated contemporary editorial illustration with tactile gouache and elegant screenprinted grain, rich layered shapes, striking sophisticated composition appealing to teen and adult readers. Palette: deep forest green, wine red, ivory, muted gold. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"ANNA KARENINA\" and exact author \"LEO TOLSTOY\". Keep all typography well inside safe margins, readable at thumbnail size. No other words. Flat cover artwork filling the canvas, no book mockup, no borders, no publisher logos, no watermark. Original interpretation, do not imitate any existing edition cover."
+    },
+    {
+      "id": "31c64cfe-8fcf-413d-9ce0-7d04044277ab",
+      "title": "Gulliver’s Travels",
+      "author": "Jonathan Swift",
+      "file": "apps/web/public/images/catalog-artwork/gullivers-travels-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL sophisticated full-bleed vertical 2:3 cover illustration, flat artwork only, no physical book. A gigantic eighteenth-century traveler seen from behind seated on a sea cliff above a tiny intricate coastal kingdom, miniature sailing ships crossing a luminous turquoise harbor. Satirical wonder, epic scale, antique gold, ocean teal and warm parchment. Tactile painterly detail, polished cinematic lighting, memorable composition readable at thumbnail size, appealing to teen and adult English learners. Large precise elegant title text \"GULLIVER'S TRAVELS\" in the upper third, smaller author text \"JONATHAN SWIFT\" near bottom. Both must be spelled exactly, high contrast with generous safe margins. No other text, logos, watermark, badges, border, recognizable adaptations or actor likenesses."
+    },
+    {
+      "id": "3a27b0e4-45a5-42f4-9d73-c2efcc441362",
+      "title": "The Divine Comedy",
+      "author": "Dante Alighieri",
+      "file": "apps/web/public/images/catalog-artwork/the-divine-comedy-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL sophisticated full-bleed vertical 2:3 cover illustration, flat artwork only, no physical book. A lone medieval poet in a deep crimson robe standing at a vast spiral mountain rising from a dark celestial ocean toward radiant stars, visionary layers of shadow and heavenly gold, monumental luminous architecture far above. Profound literary journey, midnight indigo, ember red and luminous gold. Tactile painterly detail, polished cinematic lighting, memorable composition readable at thumbnail size, appealing to teen and adult English learners. Large precise elegant title text \"THE DIVINE COMEDY\" in the upper third, smaller author text \"DANTE ALIGHIERI\" near bottom. Both must be spelled exactly, high contrast with generous safe margins. No other text, logos, watermark, badges, border, recognizable adaptations or actor likenesses."
+    },
+    {
+      "id": "6affede9-b6c0-40c9-ac56-8909f692d701",
+      "title": "Dubliners",
+      "author": "James Joyce",
+      "file": "apps/web/public/images/catalog-artwork/dubliners-20261111.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL sophisticated full-bleed vertical 2:3 cover illustration, flat artwork only, no physical book. Atmospheric early twentieth century Dublin street at twilight after rain, elegant Georgian brick buildings, glowing gas lamps reflected on cobblestones, distant solitary figures and quiet shop windows, tender melancholy and ordinary human lives. Cinematic literary editorial illustration, slate blue, russet brick, amber light. Tactile painterly detail, polished cinematic lighting, memorable composition readable at thumbnail size, appealing to teen and adult English learners. Large precise elegant title text \"DUBLINERS\" in the upper third, smaller author text \"JAMES JOYCE\" near bottom. Both must be spelled exactly, high contrast with generous safe margins. No other text, logos, watermark, badges, border, recognizable adaptations or actor likenesses."
+    },
+    {
+      "id": "79dd722e-ed1b-4b8b-a977-cbb4ecc058ee",
+      "title": "Peter and Wendy",
+      "author": "J. M. Barrie",
+      "file": "apps/web/public/images/catalog-artwork/peter-and-wendy-20261111.webp",
+      "prompt": "Create one original premium illustrated book cover, fullbleed portrait 2:3. A moonlit Victorian nursery window opening onto an island in a starry sky; a small sailing ship among clouds, lush tropical forest, shimmering water. No characters, no franchise imagery. Contemporary editorial gouache and textured printmaking with sophisticated cinematic lighting, beautiful color and thumbnail-readable composition for teenage and adult English readers. Large perfectly legible literary serif title EXACTLY 'PETER AND WENDY' at top, small author EXACTLY 'J. M. BARRIE' at bottom with generous safe margins. Flat artwork only, no book mockup, logo, watermark, extra copy, borders or copying existing commercial covers."
+    },
+    {
+      "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
+      "title": "Don Quixote",
+      "author": "Miguel de Cervantes Saavedra",
+      "file": "apps/web/public/images/catalog-artwork/don-quixote-20261111.webp",
+      "prompt": "Create one original premium illustrated book cover, fullbleed portrait 2:3. Enormous rustic windmills above sunlit ochre Spanish hills, a winding road, a small distant rider on horseback with a tilted lance, an adventurous sky of sweeping clouds. Original designs. Contemporary editorial gouache and textured printmaking with sophisticated cinematic lighting, beautiful color and thumbnail-readable composition for teenage and adult English readers. Large perfectly legible literary serif title EXACTLY 'DON QUIXOTE' at top, small author EXACTLY 'MIGUEL DE CERVANTES' at bottom with generous safe margins. Flat artwork only, no book mockup, logo, watermark, extra copy, borders or copying existing commercial covers."
+    },
+    {
+      "id": "6636d829-0120-483d-b7ae-8aea25c10afb",
+      "title": "The Wealth of Nations",
+      "author": "Adam Smith",
+      "file": "apps/web/public/images/catalog-artwork/the-wealth-of-nations-20261111.webp",
+      "prompt": "Create one original premium fullbleed vertical 2:3 book cover. Title EXACTLY 'THE WEALTH OF NATIONS', author EXACTLY 'ADAM SMITH'. A bustling eighteenth-century harbor seen from above, sailing ships, warehouses, market stalls and interlocking golden trade routes, transformed into a sophisticated editorial print. Navy blue, warm ivory and copper. No people closeups. Contemporary editorial gouache illustration and refined textured printmaking, appealing to curious teenage and adult readers. Strong thumbnail-readable visual hierarchy, title large and beautifully typeset with generous safe margins, author smaller at bottom. Flat front cover only. No extra text, badges, logos, watermarks, borders or mockup. Do not copy an existing commercial cover."
+    },
+    {
+      "id": "8ac2ce0e-3762-4cf6-9b50-ff1eaaff0611",
+      "title": "Thus Spake Zarathustra",
+      "author": "Friedrich Nietzsche",
+      "file": "apps/web/public/images/catalog-artwork/thus-spake-zarathustra-20261111.webp",
+      "prompt": "Create one original premium fullbleed vertical 2:3 book cover. Title EXACTLY 'THUS SPAKE ZARATHUSTRA', author EXACTLY 'FRIEDRICH NIETZSCHE'. A solitary mountain path winding toward a blazing sunrise above layered Alpine peaks and a sea of clouds. Bold monumental silhouettes, plum black, burnt orange and golden cream. No human figure. Contemporary editorial gouache illustration and refined textured printmaking, appealing to curious teenage and adult readers. Strong thumbnail-readable visual hierarchy, title large and beautifully typeset with generous safe margins, author smaller at bottom. Flat front cover only. No extra text, badges, logos, watermarks, borders or mockup. Do not copy an existing commercial cover."
+    },
+    {
+      "id": "1486c4cb-0ac1-4147-8984-7607c1c525ee",
+      "title": "Tractatus Logico-Philosophicus",
+      "author": "Ludwig Wittgenstein",
+      "file": "apps/web/public/images/catalog-artwork/tractatus-logico-philosophicus-20261111.webp",
+      "prompt": "Create one original premium fullbleed vertical 2:3 book cover. Title EXACTLY 'TRACTATUS LOGICO-PHILOSOPHICUS', author EXACTLY 'LUDWIG WITTGENSTEIN'. An elegantly constructed architectural maze of thin intersecting lines, translucent planes, logical branching paths and a small doorway opening to a luminous sky. Thoughtful mathematical visual metaphor, ink blue, pale ivory and vermilion. Contemporary editorial gouache illustration and refined textured printmaking, appealing to curious teenage and adult readers. Strong thumbnail-readable visual hierarchy, title large and beautifully typeset with generous safe margins, author smaller at bottom. Flat front cover only. No extra text, badges, logos, watermarks, borders or mockup. Do not copy an existing commercial cover."
+    }
+  ],
+  "failed_titles": [
+    "The Wonderful Wizard of Oz",
+    "Winnie-the-Pooh"
+  ]
+}
