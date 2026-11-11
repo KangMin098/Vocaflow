@@ -25,6 +25,10 @@ import { Evidence, LIVE, LIVE_SKIP_REASON, VIEWPORT, firstInt, heroStat, openLea
 
 const FLASHCARD_LIMIT = 10
 const ARCADE = process.env.B01_J03_ARCADE !== '0'
+/** 재개 모드 — 앞선 승인 실행에서 담기(구독 +1 · 단어 담기)는 서버에 반영됐으나 토스트만 관찰하지 못했을 때, 같은 세트로 J03-3 이후를
+ *  이어 간다(새 구독 없음 · DB 쓰기는 평가·세션만). 담은 수는 Team Lead 의 SQL before/after 를 B01_J03_RESUME_IMPORTED 로 넘긴다. */
+const RESUME_SET = process.env.B01_J03_RESUME_SET?.trim() ?? ''
+const RESUME_IMPORTED = process.env.B01_J03_RESUME_IMPORTED ? Number(process.env.B01_J03_RESUME_IMPORTED) : null
 const WRITE_CAP = { user_word_set_subscriptions: 1, vocabularies_insert: 40, vocabularies_update: 10, learning_records: 10, scores: 1 } as const
 
 const FLIP_SUFFIX = ' — 카드 뒤집어 정답 확인'
@@ -178,6 +182,18 @@ test.describe('B01-J03 live — 세트 담기 → Flashcard 평가 → 저장 AC
     await ev.step('J03-1 공용 단어장 선반에서 아직 담지 않은 세트 1개 고르기', async () => {
       await page.goto('/library/vocab', { waitUntil: 'domcontentloaded' })
       await expect(shelf(page), '단어장 선반이 뜨지 않았다(기본 진입이 선반이 아니거나 발행 세트가 없다)').toBeVisible({ timeout: 20_000 })
+      if (RESUME_SET) {
+        const resumed = await findShelfTile(page, tileNamePattern(RESUME_SET, true))
+        if (!resumed) throw new Error(`재개 대상 세트 「${RESUME_SET}」 가 「· 추가됨」 표지로 보이지 않는다`)
+        shared.setTitle = RESUME_SET
+        shared.setTab = resumed.tab
+        shared.importedCount = RESUME_IMPORTED
+        await pointAt(page, resumed.tile, shared.setTitle)
+        await expect(shelfAction(page), '재개 대상의 담기 단추가 「추가됨」 이 아니다').toHaveText(/추가됨/)
+        ev.fact('set', { title: shared.setTitle, tab: shared.setTab, pickedBy: 'B01_J03_RESUME_SET — 앞선 승인 실행에서 담긴 세트(구독·단어 담기는 SQL 로 확인 · 토스트 미관찰)', importedCountSource: 'B01_J03_RESUME_IMPORTED(SQL before/after)' })
+        await ev.shot(page, 'vocab-library-before')
+        return
+      }
       const found = await findShelfTile(page, UNSUBSCRIBED_TILE)
       if (!found) throw new Error('담을 수 있는(미구독) 발행 세트가 어느 카테고리 선반에도 없다')
       const parsed = parseTileLabel((await found.tile.getAttribute('aria-label')) ?? '')
@@ -192,7 +208,8 @@ test.describe('B01-J03 live — 세트 담기 → Flashcard 평가 → 저장 AC
       await ev.shot(page, 'vocab-library-before')
     })
 
-    await ev.step('J03-2 「추가」 1회 — 담은 수 ≤ 40 · 「다시 담기」 표지 없음(부분 성공 아님)', async () => {
+    if (RESUME_SET) ev.skip('J03-2 「추가」 1회 — 담은 수 ≤ 40 · 「다시 담기」 표지 없음(부분 성공 아님)', `B01_J03_RESUME_SET — 앞선 승인 실행에서 서버 반영(구독 +1 · 단어 ${RESUME_IMPORTED ?? '?'}건) 확인 · 토스트 미관찰은 별도 기록`)
+    else await ev.step('J03-2 「추가」 1회 — 담은 수 ≤ 40 · 「다시 담기」 표지 없음(부분 성공 아님)', async () => {
       // 상단 캡션이 아직 고른 권을 가리키는지 확인한 뒤 누른다(담기 단추의 대상 = 캡션의 권).
       await expect(shelfHeading(page)).toHaveText(shared.setTitle)
       const addBtn = shelfAction(page)

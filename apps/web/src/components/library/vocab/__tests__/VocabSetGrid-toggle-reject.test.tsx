@@ -324,3 +324,20 @@ describe.runIf(!!CSS)('(f) PC — 실제 앱 CSS 오류 상태 카드', () => {
     }, 60_000)
   }
 })
+
+describe('기본(묶음 · 선반) 진입의 담기 성공 — 2026-11-11 실환경 J03 에서 토스트가 관찰되지 않아 잠근다', () => {
+  it('(j) 선반 「내 단어장에 추가」 성공 → 단추 「추가됨」 · 성공 토스트(role=status · 추가 완료) 1개 · 오류 없음', async () => {
+    await open({ sub: 'ok' }, false, true)
+    const title = await shelfTitle()
+    await shelfAction().click()
+    await page.waitForFunction(() => !document.querySelector('[data-vocab-action][disabled]'))
+    await page.waitForTimeout(80)
+    expect((await shelfAction().innerText()).trim()).toBe('추가됨')
+    expect(await groupedAlert().count()).toBe(0)
+    const toast = page.getByRole('status').filter({ hasText: '추가 완료' })
+    expect(await toast.count()).toBe(1)
+    expect(await toast.first().innerText()).toContain(title)
+    expect(await toastShown()).toBe(1)
+    expect(await calls()).toEqual(['sub'])
+  })
+})
