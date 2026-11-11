@@ -1,0 +1,1277 @@
+[
+  {
+    "word": "fruity",
+    "why": "과일 맛·향을 뜻하는 형용사를 명사로 표시하여 예문 및 한국어 뜻과 품사가 어긋난다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/fruity"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "noun",
+        "to": "adjective"
+      },
+      {
+        "column": "primary_pos",
+        "path": [],
+        "from": "noun",
+        "to": "adjective"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "pos"
+        ],
+        "from": "noun",
+        "to": "adjective"
+      }
+    ]
+  },
+  {
+    "word": "dispersal",
+    "why": "분산·산포를 뜻하는 명사인데 최상위 품사만 형용사로 잘못 저장되어 있다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/dispersal"
+    ],
+    "changes": [
+      {
+        "column": "pos",
+        "path": [],
+        "from": "adjective",
+        "to": "noun"
+      }
+    ]
+  },
+  {
+    "word": "redistribution",
+    "why": "이미 나뉜 자원 등을 다시 다르게 나누는 뜻의 재분배가 단순 분배로 축약되어 핵심 의미가 빠졌다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/redistribution"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "분배",
+        "to": "재분배"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "분배",
+        "to": "재분배"
+      }
+    ]
+  },
+  {
+    "word": "renegotiation",
+    "why": "다시 협상하는 일을 뜻하는 재협상을 단순 협상으로 표시하여 접두사 re-의 의미가 빠졌다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/renegotiate"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "협상",
+        "to": "재협상"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "협상",
+        "to": "재협상"
+      }
+    ]
+  },
+  {
+    "word": "handphone",
+    "why": "휴대 전화 뜻에 표제어 의미와 관계없는 문자열 'Piper SF'가 혼입되어 있다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/handphone"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "휴대 전화 (Piper SF)",
+        "to": "휴대 전화"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "휴대 전화 (Piper SF)",
+        "to": "휴대 전화"
+      }
+    ]
+  },
+  {
+    "word": "over-educated",
+    "why": "실용상 필요한 수준보다 교육을 많이 받았다는 뜻이며 박식한 척한다는 행위는 이 뜻에 포함되지 않는다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/overeducated"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "지나치게 교육받은, 박식한 척하는",
+        "to": "지나치게 교육받은"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "지나치게 교육받은, 박식한 척하는",
+        "to": "지나치게 교육받은"
+      }
+    ]
+  },
+  {
+    "word": "dispossession",
+    "why": "재산 박탈·퇴거의 뜻을 요약한 최상위 뜻에서 퇴거가 추출로 잘못 적혔다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/dispossession"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "재산 박탈, 강제 추출",
+        "to": "재산 박탈, 강제 퇴거"
+      }
+    ]
+  },
+  {
+    "word": "jumper",
+    "why": "미국식 jumper는 블라우스 위에 입는 소매 없는 원피스이며 점프슈트가 아니다. 세부 뜻은 이미 올바르다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/jumper"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "점퍼, 스웨터 (영국); 점프슈트 (미국)",
+        "to": "점퍼, 스웨터 (영국); 점퍼 드레스, 소매 없는 원피스 (미국)"
+      }
+    ]
+  },
+  {
+    "word": "doge",
+    "why": "역사적 도제는 베네치아·제노바 공화국의 최고 통치자로, 공국이라는 표기가 잘못되었다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/doge"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "도제(베네치아·제노바 공국의 최고 통치자); (인터넷) 시바견 밈",
+        "to": "도제(베네치아·제노바 공화국의 최고 통치자); (인터넷) 시바견 밈"
+      }
+    ]
+  },
+  {
+    "word": "gambier",
+    "why": "감비르 원료 식물 Uncaria gambir는 꼭두서니과(Rubiaceae)이며 우산이끼과 식물이 아니다.",
+    "sources": [
+      "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A60458896-2/general-information",
+      "https://mpns.science.kew.org/mpns-portal/drugDetail?drugName=gambier"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "감비르; 우산이끼과 식물에서 추출한 무두질·염색용 타닌",
+        "to": "감비르; 꼭두서니과 식물 Uncaria gambir에서 추출한 무두질·염색용 타닌"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "감비르; 우산이끼과 식물에서 추출한 무두질·염색용 타닌",
+        "to": "감비르; 꼭두서니과 식물 Uncaria gambir에서 추출한 무두질·염색용 타닌"
+      }
+    ]
+  },
+  {
+    "word": "arsenic",
+    "why": "비소는 준금속이며 원소의 분류를 비금속으로 적은 정의가 잘못되었다.",
+    "sources": [
+      "https://periodic-table.rsc.org/element/33/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(화학) 비소 — 원자번호 33의 독성 있는 회색 비금속 원소 (기호 As)",
+        "to": "(화학) 비소 — 원자번호 33의 독성 있는 회색 준금속 원소 (기호 As)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(화학) 비소 — 원자번호 33의 독성 있는 회색 비금속 원소 (기호 As)",
+        "to": "(화학) 비소 — 원자번호 33의 독성 있는 회색 준금속 원소 (기호 As)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(화학) 비소 — 원자번호 33의 독성 있는 회색 비금속 원소 (기호 As)",
+        "to": "(화학) 비소 — 원자번호 33의 독성 있는 회색 준금속 원소 (기호 As)"
+      }
+    ]
+  },
+  {
+    "word": "brasier",
+    "why": "brazier의 변형 철자로 숯불 화로를 뜻하는 말에 여성 속옷 브래지어의 번역이 혼입되어 있다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/brasier"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "브래지어 — 'brazier'의 옛 철자, 숯불 화로",
+        "to": "화로, 숯불 화로 — 'brazier'의 변형 철자"
+      }
+    ]
+  },
+  {
+    "word": "capsid",
+    "why": "캡시드는 바이러스 핵산을 둘러싼 단백질 껍질로, 별도의 바이러스 외피와 구별되어야 한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/capsid"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "캡시드, 바이러스 외피",
+        "to": "캡시드 — 바이러스의 유전 물질을 둘러싼 단백질 껍질"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "캡시드, 바이러스 외피",
+        "to": "캡시드 — 바이러스의 유전 물질을 둘러싼 단백질 껍질"
+      }
+    ]
+  },
+  {
+    "word": "corvus",
+    "why": "조류 학명 Corvus는 까마귓과(Corvidae)가 아니라 그 안에 속하는 속의 이름이다.",
+    "sources": [
+      "https://www.itis.gov/servlet/SingleRpt/SingleRpt?search_topic=TSN&search_value=179724"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "까마귓과 (조류 속명); (고대 로마) 갈고리 사다리",
+        "to": "까마귀속 (조류 속명); (고대 로마) 갈고리 사다리"
+      }
+    ]
+  },
+  {
+    "word": "falchion",
+    "why": "중세의 폭넓은 외날 검을 단검으로 설명한 세부 뜻을 올바른 최상위 뜻과 맞춘다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/falchion"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "펄션, 중세 외날 단검",
+        "to": "펄션, 중세 외날 검"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "펄션, 중세 외날 단검",
+        "to": "펄션, 중세 외날 검"
+      }
+    ]
+  },
+  {
+    "word": "flashpoint",
+    "why": "외부 불꽃에 노출했을 때 증기가 불붙는 최저 온도인 인화점을 자연 발화 온도를 뜻하는 발화점과 구별한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/flash%20point"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "발화점; 일촉즉발의 지점",
+        "to": "인화점; 일촉즉발의 지점"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(물리) 발화점, 인화점",
+        "to": "(물리) 인화점"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(물리) 발화점, 인화점",
+        "to": "(물리) 인화점"
+      }
+    ]
+  },
+  {
+    "word": "fumitory",
+    "why": "푸미토리는 Fumaria속 식물이며 세부 뜻과 예문 번역에서 다른 속인 현호색속으로 옮긴 부분을 고친다. 과 수준의 옛 분류는 이번에 변경하지 않는다.",
+    "sources": [
+      "https://mpns.science.kew.org/mpns-portal/drugDetail?drugName=fumitory",
+      "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?lvl=sp&name=Fumaria~officinalis&page=nswfl"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+        "to": "Fumaria속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+        "to": "Fumaria속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "현호색류는 경작지나 산울타리를 따라 잡초로 흔히 나타난다.",
+        "to": "푸미토리는 경작지나 산울타리를 따라 잡초로 흔히 나타난다."
+      }
+    ]
+  },
+  {
+    "word": "transmembrane",
+    "why": "막관통 단백질을 설명하는 예문에서 세포막을 별개 구조인 세포벽으로 잘못 적었다.",
+    "sources": [
+      "https://www.rcsb.org/docs/general-help/membrane-protein-resources"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The transmembrane protein spans the cell wall from side to side.",
+        "to": "The transmembrane protein spans the cell membrane from side to side."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The transmembrane protein spans the cell wall from side to side.",
+        "to": "The transmembrane protein spans the cell membrane from side to side."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "그 막관통 단백질은 세포벽을 이쪽에서 저쪽까지 가로지른다.",
+        "to": "그 막관통 단백질은 세포막을 이쪽에서 저쪽까지 가로지른다."
+      }
+    ]
+  },
+  {
+    "word": "grudgingly",
+    "why": "Oxford는 마지못해 행하는 방식을 뜻한다고 명시하며 기존 예문 번역도 마지못해이다. 원하게는 반대 방향의 잘못된 뜻이다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/us/definition/english/grudgingly"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "원하게",
+        "to": "마지못해"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "원하게",
+        "to": "마지못해"
+      }
+    ]
+  },
+  {
+    "word": "eminently",
+    "why": "Collins와 Cambridge는 형용사의 성질을 매우 강하게 강조하는 부사로 정의한다. 예문의 qualified는 저명하게가 아니라 대단히 충분한 자격을 갖췄다는 뜻이다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/eminently",
+      "https://dictionary.cambridge.org/us/dictionary/english/eminently"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "저명하게",
+        "to": "대단히, 매우"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "저명하게",
+        "to": "대단히, 매우"
+      }
+    ]
+  },
+  {
+    "word": "precedence",
+    "why": "Collins의 정의는 앞섬·우선순위·우선권이다. 선례라는 precedent의 뜻이 혼입되어 예문의 takes precedence 해석과도 맞지 않는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/precedence"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "우선권, 선례",
+        "to": "우선권, 우선순위"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "우선권, 선례",
+        "to": "우선권, 우선순위"
+      }
+    ]
+  },
+  {
+    "word": "invocation",
+    "why": "Collins는 신·성인에게 도움을 청하는 기원·기도를 핵심 뜻으로 확인한다. 성인들을 부르는 현 예문을 발동만으로 설명할 수 없으므로 정상적인 발동 뜻은 보존하며 기원 뜻을 함께 제시한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/invocation"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "발동",
+        "to": "기원, 기도; (권리 등의) 발동"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "발동",
+        "to": "기원, 기도; (권리 등의) 발동"
+      }
+    ]
+  },
+  {
+    "word": "shipment",
+    "why": "Collins는 운송 행위뿐 아니라 한 번에 보내는 화물 자체를 정의한다. 도착했다는 현 예문에 필요한 화물 뜻을 기존 선적 뜻과 함께 제시한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/shipment"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "선적",
+        "to": "선적, 발송; 선적·발송된 화물"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "선적",
+        "to": "선적, 발송; 선적·발송된 화물"
+      }
+    ]
+  },
+  {
+    "word": "civilisation",
+    "why": "Collins는 civilisation을 civilization의 영국식 철자로 확인하며 특정 시대·집단의 문명을 뜻한다. 고대 이집트 문명이라는 기존 예문에 필요한 문명 뜻을 문명화와 함께 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/civilization",
+      "https://www.collinsdictionary.com/dictionary/english/civilisation"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "문명화",
+        "to": "문명, 문명화"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "문명화",
+        "to": "문명, 문명화"
+      }
+    ]
+  },
+  {
+    "word": "initiation",
+    "why": "Collins는 개시 외에 단체의 회원이 되는 입회와 그 의식을 정의한다. 현재 입회식 예문에 맞는 뜻을 보완하되 개시 뜻도 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/initiation"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "개시",
+        "to": "개시; 입회, 입회식"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "개시",
+        "to": "개시; 입회, 입회식"
+      }
+    ]
+  },
+  {
+    "word": "partaken",
+    "why": "Cambridge는 partake의 과거분사를 partaken으로 제시하며 참여와 음식·음료를 먹고 마시는 두 뜻을 구별한다. 수프를 먹은 기존 예문에 필요한 뜻을 기존 참여 뜻에 추가한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/us/dictionary/english/partake"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "참여한 (partake 과거분사)",
+        "to": "참여한; (음식·음료를) 먹거나 마신 (partake의 과거분사)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "참여한 (partake 과거분사)",
+        "to": "참여한; (음식·음료를) 먹거나 마신 (partake의 과거분사)"
+      }
+    ]
+  },
+  {
+    "word": "starkly",
+    "why": "Oxford는 피할 수 없이 분명하게 드러나는 대비와 완전함의 부사 뜻을 확인한다. 극명히 다른 의견이라는 현 예문에 필요한 뜻을 기존 황량하게와 함께 제시한다.",
+    "sources": [
+      "https://www.oxfordlearnersdictionaries.com/definition/english/starkly"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "황량하게",
+        "to": "극명하게, 뚜렷하게; 황량하게"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "황량하게",
+        "to": "극명하게, 뚜렷하게; 황량하게"
+      }
+    ]
+  },
+  {
+    "word": "quinsy",
+    "why": "NHS는 편도와 인두 벽 사이의 농양을 quinsy로 설명한다. 후두 농양이라는 다른 부위가 섞인 뜻만 제거하고 편도 주위 농양을 보존한다.",
+    "sources": [
+      "https://www.nhs.uk/conditions/tonsillitis/"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "편도 주위 농양, 후두 농양",
+        "to": "편도 주위 농양"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "편도 주위 농양, 후두 농양",
+        "to": "편도 주위 농양"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "편도 주위 농양, 후두 농양",
+        "to": "편도 주위 농양"
+      }
+    ]
+  },
+  {
+    "word": "ged",
+    "why": "Collins는 스코틀랜드·잉글랜드 북부의 ged를 pike과 물고기로 정의한다. 민물대구는 다른 물고기이므로 해당 물고기 뜻만 파이크류로 바로잡고 GED 자격 뜻은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/ged"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "민물대구 (스코틀랜드 지역어); GED 검정고시",
+        "to": "파이크류 물고기 (스코틀랜드 지역어); GED 검정고시"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "민물대구 (영국 스코틀랜드 지역어)",
+        "to": "파이크류 물고기 (스코틀랜드 지역어)"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "민물대구 (영국 스코틀랜드 지역어)",
+        "to": "파이크류 물고기 (스코틀랜드 지역어)"
+      }
+    ]
+  },
+  {
+    "word": "mizzen",
+    "why": "Collins는 mizzenmast를 돛대 셋 이상 배에서는 선수에서 셋째, 케치·욜에서는 뒤쪽의 작은 돛대로 구별한다. 셋 이상 배의 무조건 가장 뒤쪽이라는 기존 제한을 두 경우에 맞춰 교정한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/mizzen",
+      "https://www.collinsdictionary.com/dictionary/english/mizzenmast"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+        "to": "(항해) 미즌마스트 — 돛대 셋 이상인 배의 선수에서 셋째 돛대; 케치·욜의 뒤쪽 작은 돛대"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+        "to": "(항해) 미즌마스트 — 돛대 셋 이상인 배의 선수에서 셋째 돛대; 케치·욜의 뒤쪽 작은 돛대"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "(항해) 미즌마스트 — 세 개 이상 돛대가 있는 배에서 가장 뒤쪽 돛대",
+        "to": "(항해) 미즌마스트 — 돛대 셋 이상인 배의 선수에서 셋째 돛대; 케치·욜의 뒤쪽 작은 돛대"
+      }
+    ]
+  },
+  {
+    "word": "cumin",
+    "why": "Collins는 cumin을 Cuminum cyminum과 그 향신료로 정의한다. 회향풀이라는 다른 향신료가 혼입된 상세 뜻을 쿠민 향신료로 한정하며 대표 뜻은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/cumin"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "쿠민, 회향풀 향신료",
+        "to": "쿠민, 쿠민 씨 향신료"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "쿠민, 회향풀 향신료",
+        "to": "쿠민, 쿠민 씨 향신료"
+      }
+    ]
+  },
+  {
+    "word": "heretic",
+    "why": "Collins는 특정 종교에 속하면서 그 정통 교리와 다른 믿음을 가진 사람을 heretic으로 정의한다. 다른 종교의 신자인 이교자와의 혼동을 대표 뜻에서 바로잡고 기존 상세 이단자·비유 뜻은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/heretic"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "이단자, 이교자",
+        "to": "이단자; 통념에 반하는 사람"
+      }
+    ]
+  },
+  {
+    "word": "roman",
+    "why": "Collins는 고대 로마·로마인 뜻의 Roman과 인쇄체 뜻의 roman을 구분한다. 고대 로마와 로마인을 뜻하는 세 예문의 대문자만 바로잡고 인쇄체 예문은 보존한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/roman"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Many roman ruins are still visible in the south of France.",
+        "to": "Many Roman ruins are still visible in the south of France."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The town still has a roman bridge across the river.",
+        "to": "The town still has a Roman bridge across the river."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example"
+        ],
+        "from": "A wealthy roman could own hundreds of slaves.",
+        "to": "A wealthy Roman could own hundreds of slaves."
+      }
+    ]
+  },
+  {
+    "word": "shortage",
+    "why": "Collins는 필요한 양이 모자란 상태와 shortage of 결합을 확인한다. 기존 대표 예문은 표제어가 없는 혈관 성장 문장으로 학습 예문 역할을 하지 못하므로 부족 뜻을 직접 보여 주는 자체 예문으로 바꾼다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/shortage"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "new blood vessels bud out from the already dilated vascular bed to make up the nutritional deficit",
+        "to": "The town faced a shortage of clean water after the storm."
+      }
+    ]
+  },
+  {
+    "word": "vulnerability",
+    "why": "Collins는 vulnerability를 쉽게 해를 입는 취약한 상태로 정의한다. 보호해야 할 대상을 취약함 자체로 둔 기존 예문과 번역을 아이들이 보호가 필요하다는 자체 예문으로 교정한다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/vulnerable"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The vulnerability of children must be protected.",
+        "to": "Children need protection because of their vulnerability."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The vulnerability of children must be protected.",
+        "to": "Children need protection because of their vulnerability."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "아이들의 취약함은 반드시 보호받아야 한다.",
+        "to": "아이들은 취약하기 때문에 보호가 필요하다."
+      }
+    ]
+  },
+  {
+    "word": "infliction",
+    "verdict": "fix",
+    "why": "뜻이 한 글자 '가'로 잘려 의미를 전달하지 못한다. 고통·피해 등을 가하는 행위라는 사전 정의로 복원한다.",
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/infliction"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "가",
+        "to": "고통·피해 등을 가하는 행위"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "가",
+        "to": "고통·피해 등을 가하는 행위"
+      }
+    ]
+  },
+  {
+    "word": "stepchild",
+    "verdict": "fix",
+    "why": "배우자의 이전 관계에서 태어난 자녀를 입양 자녀와 동일시한 상세 뜻을 바로잡는다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/stepchild"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "의붓자식, 양자녀",
+        "to": "의붓자식 — 배우자의 이전 관계에서 태어난 자녀"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "의붓자식, 양자녀",
+        "to": "의붓자식 — 배우자의 이전 관계에서 태어난 자녀"
+      }
+    ]
+  },
+  {
+    "word": "duodecimo",
+    "verdict": "fix",
+    "why": "전지 한 장당 12장(24쪽)인 판형을 12쪽으로 잘못 설명했다. 장과 쪽을 구분한다.",
+    "sources": [
+      "https://internetshakespeare.uvic.ca/Library/SLT/literature/publishing/paper.html",
+      "https://www.merriam-webster.com/dictionary/twelvemo"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "십이절판(전지 한 장을 12쪽으로 접어 만든 작은 책 판형)",
+        "to": "십이절판(전지 한 장을 12장, 곧 24쪽으로 나누어 만든 작은 책 판형)"
+      }
+    ]
+  },
+  {
+    "word": "echelon",
+    "verdict": "fix",
+    "why": "계단식으로 옆과 뒤로 어긋나게 배치하는 제대형을 기하학적 사다리꼴로 오역했다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/echelon"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "meaning"
+        ],
+        "from": "군대의 사다리꼴 대형",
+        "to": "군대의 제대형 — 각 부대·기체가 옆으로 비껴 조금씩 뒤에 놓이는 계단식 대형"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "군대의 사다리꼴 대형",
+        "to": "군대의 제대형 — 각 부대·기체가 옆으로 비껴 조금씩 뒤에 놓이는 계단식 대형"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "1",
+          "sense_ko"
+        ],
+        "from": "군대의 사다리꼴 대형",
+        "to": "군대의 제대형 — 각 부대·기체가 옆으로 비껴 조금씩 뒤에 놓이는 계단식 대형"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "1",
+          "example_ko"
+        ],
+        "from": "비행기들은 앞 기체보다 조금씩 뒤처진 사다리꼴 대형으로 날았다.",
+        "to": "비행기들은 앞 기체보다 옆으로 비껴 조금씩 뒤에 놓이는 제대형으로 날았다."
+      }
+    ]
+  },
+  {
+    "word": "adenosine",
+    "verdict": "fix",
+    "why": "리보스를 포함하는 아데노신 자체를 DNA·RNA·ATP 모두의 기본 단위로 단정했다. DNA의 당은 디옥시리보스이며 뉴클레오시드와 뉴클레오타이드를 구분해야 하므로 확실한 분자 구성 정의만 남긴다.",
+    "sources": [
+      "https://meshb.nlm.nih.gov/record/ui?ui=D000241",
+      "https://www.genome.gov/genetics-glossary/Nucleotide"
+    ],
+    "changes": [
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "아데닌과 리보스가 결합한 뉴클레오시드—DNA·RNA·ATP의 기본 단위",
+        "to": "아데닌과 리보스가 결합한 뉴클레오시드"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "아데닌과 리보스가 결합한 뉴클레오시드—DNA·RNA·ATP의 기본 단위",
+        "to": "아데닌과 리보스가 결합한 뉴클레오시드"
+      }
+    ]
+  },
+  {
+    "word": "buccal",
+    "verdict": "fix",
+    "why": "볼 안쪽을 가리키는 buccal을 혀 밑의 sublingual 부위와 혼동한 예문과 번역을 바로잡는다.",
+    "sources": [
+      "https://medlineplus.gov/druginfo/meds/a605002.html"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "The medication is absorbed through the buccal mucosa under the tongue.",
+        "to": "The medication is absorbed through the buccal mucosa inside the cheek."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "The medication is absorbed through the buccal mucosa under the tongue.",
+        "to": "The medication is absorbed through the buccal mucosa inside the cheek."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "그 약은 혀 밑의 구강 점막을 통해 흡수된다.",
+        "to": "그 약은 볼 안쪽의 협점막을 통해 흡수된다."
+      }
+    ]
+  },
+  {
+    "word": "dalmatics",
+    "verdict": "fix",
+    "why": "dalmatic은 장백의 자체가 아니라 부제가 장백의와 영대 위에 입는 별도의 전례복이다.",
+    "sources": [
+      "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "장백의들 (dalmatic 복수)",
+        "to": "달마티카들 (부제가 장백의 위에 입는 전례복, dalmatic의 복수형)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "장백의들 (dalmatic 복수)",
+        "to": "달마티카들 (부제가 장백의 위에 입는 전례복, dalmatic의 복수형)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "교회의 작은 곁방에는 장백의 두 벌이 곧 입을 수 있게 걸려 있었다.",
+        "to": "교회의 작은 곁방에는 달마티카 두 벌이 곧 입을 수 있게 걸려 있었다."
+      }
+    ]
+  },
+  {
+    "word": "nopal",
+    "verdict": "fix",
+    "why": "식용인 납작한 줄기를 잎으로 설명하고 선인장 전체가 가시 없다고 단정한 오류를 고친다.",
+    "sources": [
+      "https://www.nps.gov/colm/learn/nature/prickly-pear.htm",
+      "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2281"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "노팔 선인장(가시 없는 둥근 잎의 식용 선인장)",
+        "to": "노팔 — 부채선인장류의 식용 선인장과 그 납작한 줄기"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "노팔; 부채선인장 속(Opuntia)의 식용 선인장 및 그 잎",
+        "to": "노팔 — 부채선인장 속(Opuntia)의 식용 선인장 및 그 납작한 줄기"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "노팔; 부채선인장 속(Opuntia)의 식용 선인장 및 그 잎",
+        "to": "노팔 — 부채선인장 속(Opuntia)의 식용 선인장 및 그 납작한 줄기"
+      }
+    ]
+  },
+  {
+    "word": "neutralise",
+    "verdict": "fix",
+    "why": "산에 약한 염기를 더하면 곧바로 맨손으로 만져도 안전하다고 단정한 예문을 중화 반응 자체만 서술하도록 바꾼다.",
+    "sources": [
+      "https://coop.ehs.cornell.edu/book/export/html/1305",
+      "https://edu.rsc.org/cpd/acids-and-bases/2000001.article"
+    ],
+    "changes": [
+      {
+        "column": "example_en",
+        "path": [],
+        "from": "Adding a mild base will neutralise the acid and make the solution safe to touch.",
+        "to": "A base can react with an acid to neutralise it."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example"
+        ],
+        "from": "Adding a mild base will neutralise the acid and make the solution safe to touch.",
+        "to": "A base can react with an acid to neutralise it."
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "약한 염기를 넣으면 산이 중화되어 용액을 만져도 안전해진다.",
+        "to": "염기는 산과 반응하여 산을 중화할 수 있다."
+      }
+    ]
+  },
+  {
+    "word": "motet",
+    "verdict": "fix",
+    "why": "모테트를 중세·르네상스의 무반주 작품으로만 제한한 정의를 수정한다. 모차르트의 관현악 반주가 있는 독창 모테트도 존재한다.",
+    "sources": [
+      "https://www.merriam-webster.com/dictionary/motet",
+      "https://kv.mozarteum.at/en/work/exsultate-jubilate-motet-in-f-for-soprano-and-orchestra-first-version-2625",
+      "https://www.laphil.com/works/exsultate-jubilate"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "모테트 — 중세·르네상스 시기 무반주 다성 합창곡",
+        "to": "모테트 — 주로 종교적 가사에 기초한 성악곡으로, 무반주 다성 합창곡이 대표적이다"
+      }
+    ]
+  },
+  {
+    "word": "bacteriorhodopsin",
+    "why": "박테리오로돕신의 대표 생물인 Halobacterium은 세균이 아니라 고세균이다.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/gene/5953595",
+      "https://pdb101.rcsb.org/motm/27"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "박테리오로돕신(빛을 받아 양성자를 퍼내는 세균 막단백질)",
+        "to": "박테리오로돕신(빛을 받아 양성자를 퍼내는 고세균의 막단백질)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "박테리오로돕신(빛을 받아 양성자를 퍼내는 세균 막단백질)",
+        "to": "박테리오로돕신(빛을 받아 양성자를 퍼내는 고세균의 막단백질)"
+      }
+    ]
+  },
+  {
+    "word": "brownfield",
+    "why": "부지 색깔을 뜻하지 않는 개발 용어를 갈색 부지로 직역한 오류를 바로잡는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/brownfield",
+      "https://dictionary.cambridge.org/us/dictionary/english/brownfield"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "갈색 부지의",
+        "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "갈색 부지의, 옛 산업 부지의",
+        "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "갈색 부지의, 옛 산업 부지의",
+        "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "시는 예전에 산업 시설이 있던 갈색 부지에 주택을 지을 계획이다.",
+        "to": "시는 예전에 산업 시설이 있던 부지에 주택을 지을 계획이다."
+      }
+    ]
+  },
+  {
+    "word": "bioplastic",
+    "why": "바이오 기반과 생분해성은 별개의 성질이며 업계의 포괄적 bioplastic 용법에는 둘 중 하나 또는 양쪽을 갖는 재료가 포함된다.",
+    "sources": [
+      "https://www.european-bioplastics.org/bioplastics/",
+      "https://www.umsicht.fraunhofer.de/en/about-fraunhofer-umsicht/sustainability/glossary.html"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "바이오플라스틱 (식물 등 생물 자원으로 만든 플라스틱)",
+        "to": "바이오플라스틱 (바이오 기반이거나 생분해성인 플라스틱, 또는 두 성질을 모두 갖춘 플라스틱)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "바이오플라스틱 (식물 등 생물 자원으로 만든 플라스틱)",
+        "to": "바이오플라스틱 (바이오 기반이거나 생분해성인 플라스틱, 또는 두 성질을 모두 갖춘 플라스틱)"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'썩는 플라스틱'과 같은 말이 아니다 — 원료가 생물 자원이라는 뜻일 뿐이라 분해되지 않는 바이오플라스틱도 있다.",
+        "to": "업계에서는 바이오 기반이거나 생분해성인 플라스틱을 포괄해 부른다. 두 성질은 별개이므로 생물 자원으로 만들었다고 반드시 생분해되는 것은 아니며, 석유 원료로 만든 생분해성 플라스틱도 있다. 생분해 여부와 필요한 조건은 재료마다 확인해야 한다."
+      }
+    ]
+  }
+]

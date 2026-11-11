@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_NOT_APPROVED",
+  "dictionary_words": 48,
+  "dictionary_paths": 105,
+  "public_copy_rows": 181,
+  "public_copy_fields": 184,
+  "public_copies_reviewed": 375,
+  "excluded_copy_rows": 194,
+  "apply_sha256": "3a2f2ac955e8fed07420b09b5ec2be2b4589e2e98bc22ad5f69379843f6e9b42",
+  "rollback_sha256": "fbb113a1573cdf4f58274aa28e3e168c5aa456b2cffd46fb28ffb19d3f649154",
+  "isolated_tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "independent_content_review": "library reviewed vocab18; vocab reviewed library17 and learning10/root3; root reviewed learning/vocab/root copies; learning reviewed all151 library changed copies",
+  "independent_sql_review": "vocab: exact payloads/CAS/atomic counts/rollback accepted; set locks added before data-row locks; final delta excludes one buccal copy",
+  "source_context_guard": true,
+  "old_target_guard": true,
+  "atomic_two_table_update": true,
+  "publication_set_row_lock": "FOR SHARE ordered by set id",
+  "changes_excluded": [
+    "dictionary/word row insertion or deletion",
+    "schema",
+    "publication state",
+    "source originals",
+    "personal vocabulary",
+    "dictionary unrelated metadata",
+    "copy notes/definitions/pronunciation"
+  ],
+  "live_rls_auth_trigger_verification": "not simulated by isolated tests; no claim of live user acceptance"
+}

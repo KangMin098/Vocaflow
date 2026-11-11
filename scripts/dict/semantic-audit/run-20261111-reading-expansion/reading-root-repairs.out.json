@@ -1,0 +1,101 @@
+[
+  {
+    "word": "bacteriorhodopsin",
+    "why": "박테리오로돕신의 대표 생물인 Halobacterium은 세균이 아니라 고세균이다.",
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/gene/5953595",
+      "https://pdb101.rcsb.org/motm/27"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "박테리오로돕신(빛을 받아 양성자를 퍼내는 세균 막단백질)",
+        "to": "박테리오로돕신(빛을 받아 양성자를 퍼내는 고세균의 막단백질)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "박테리오로돕신(빛을 받아 양성자를 퍼내는 세균 막단백질)",
+        "to": "박테리오로돕신(빛을 받아 양성자를 퍼내는 고세균의 막단백질)"
+      }
+    ]
+  },
+  {
+    "word": "brownfield",
+    "why": "부지 색깔을 뜻하지 않는 개발 용어를 갈색 부지로 직역한 오류를 바로잡는다.",
+    "sources": [
+      "https://www.collinsdictionary.com/dictionary/english/brownfield",
+      "https://dictionary.cambridge.org/us/dictionary/english/brownfield"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "갈색 부지의",
+        "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "갈색 부지의, 옛 산업 부지의",
+        "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+      },
+      {
+        "column": "senses",
+        "path": [
+          "0",
+          "sense_ko"
+        ],
+        "from": "갈색 부지의, 옛 산업 부지의",
+        "to": "(부지가) 이전에 산업 시설 등으로 사용된, 재개발 대상인"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "example_ko"
+        ],
+        "from": "시는 예전에 산업 시설이 있던 갈색 부지에 주택을 지을 계획이다.",
+        "to": "시는 예전에 산업 시설이 있던 부지에 주택을 지을 계획이다."
+      }
+    ]
+  },
+  {
+    "word": "bioplastic",
+    "why": "바이오 기반과 생분해성은 별개의 성질이며 업계의 포괄적 bioplastic 용법에는 둘 중 하나 또는 양쪽을 갖는 재료가 포함된다.",
+    "sources": [
+      "https://www.european-bioplastics.org/bioplastics/",
+      "https://www.umsicht.fraunhofer.de/en/about-fraunhofer-umsicht/sustainability/glossary.html"
+    ],
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "path": [],
+        "from": "바이오플라스틱 (식물 등 생물 자원으로 만든 플라스틱)",
+        "to": "바이오플라스틱 (바이오 기반이거나 생분해성인 플라스틱, 또는 두 성질을 모두 갖춘 플라스틱)"
+      },
+      {
+        "column": "meanings_ko",
+        "path": [
+          "0",
+          "meaning"
+        ],
+        "from": "바이오플라스틱 (식물 등 생물 자원으로 만든 플라스틱)",
+        "to": "바이오플라스틱 (바이오 기반이거나 생분해성인 플라스틱, 또는 두 성질을 모두 갖춘 플라스틱)"
+      },
+      {
+        "column": "korean_learner_note",
+        "path": [],
+        "from": "'썩는 플라스틱'과 같은 말이 아니다 — 원료가 생물 자원이라는 뜻일 뿐이라 분해되지 않는 바이오플라스틱도 있다.",
+        "to": "업계에서는 바이오 기반이거나 생분해성인 플라스틱을 포괄해 부른다. 두 성질은 별개이므로 생물 자원으로 만들었다고 반드시 생분해되는 것은 아니며, 석유 원료로 만든 생분해성 플라스틱도 있다. 생분해 여부와 필요한 조건은 재료마다 확인해야 한다."
+      }
+    ]
+  }
+]

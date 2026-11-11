@@ -1,0 +1,314 @@
+[
+  {
+    "id": "65561cf0-5a65-4a33-8f9e-780a345004fa",
+    "decision": "exclude",
+    "why": "복용하는 독약 문맥으로 원소 비소와 비상·비소 화합물을 구별할 수 없어 원소 분류 교정을 자동 복제하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "7df216b6-dad5-4341-8550-749f3624f2fe",
+    "decision": "exclude",
+    "why": "죽음을 부르는 독약을 빗댄 문맥으로 원소와 화합물 중 어느 뜻인지 특정되지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "96be9da2-7593-4378-93de-152972959d57",
+    "decision": "exclude",
+    "why": "삼키는 독약 문맥으로 회색 원소 비소와 삼산화비소 뜻을 확정적으로 구별할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "a55f6f4f-2c06-4246-94e4-7fbaf3a1a925",
+    "decision": "exclude",
+    "why": "원문 문장이 tubercul에서 잘렸고 arsenic도 보이지 않아 해당 뜻을 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "ac99edb4-c2d0-4b93-8c1b-457d22cc9331",
+    "decision": "exclude",
+    "why": "yellow arsenic은 황색 비소 화합물 또는 그 모조품 문맥이고 문장도 끝이 잘려 회색 원소 정의를 전파할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "ba8c39a3-12a3-4904-89db-d8be8e779103",
+    "decision": "exclude",
+    "why": "비소 약제의 알약 문맥으로 원소인지 비소 화합물인지 확정할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "bb7515b7-e9ea-4ee7-90f4-8cf1ff94af08",
+    "decision": "exclude",
+    "why": "살해에 쓰는 독약 뜻이며 원소 비소와 비상 뜻이 구별되지 않아 분류 교정을 보류한다.",
+    "changes": []
+  },
+  {
+    "id": "cb03cb23-5c20-49b4-84df-5b97eb84d383",
+    "decision": "exclude",
+    "why": "독성 약제를 섞는 문맥이며 원문이 잘려 있고 원소·화합물의 뜻도 확정할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "cb903301-7ee2-47cb-8143-2c49ebd61170",
+    "decision": "exclude",
+    "why": "preparations of arsenic은 비소 함유 약제 문맥이고 원문도 잘려 원소 분류만 전파하기 어렵다.",
+    "changes": []
+  },
+  {
+    "id": "cc61d79d-11ac-4d35-8036-f86e8cc0ba38",
+    "decision": "exclude",
+    "why": "무언가에 비소가 있는지 묻는 짧은 문장으로 원소와 독성 화합물 뜻을 구별할 근거가 부족하다.",
+    "changes": []
+  },
+  {
+    "id": "cd4e314c-2b6b-4689-829d-c7c5e77f8c49",
+    "decision": "exclude",
+    "why": "white arsenic은 삼산화비소인 비상 뜻으로 회색 준금속 원소와 다른 뜻이다.",
+    "changes": []
+  },
+  {
+    "id": "dd05c28a-78a1-443d-9fd3-f5d94f44c791",
+    "decision": "exclude",
+    "why": "비소를 먹는 묘사만으로 원소와 비소 화합물 뜻을 구별할 수 없어 보류한다.",
+    "changes": []
+  },
+  {
+    "id": "e26e6e1c-5ff2-4187-bb03-9ec343fc25bb",
+    "decision": "exclude",
+    "why": "red arsenic을 다른 금속으로 바꾼다는 연금술 문맥으로 현대 회색 원소 정의와 같은 뜻인지 확정할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "d7c5fa49-bfca-4f74-b087-c23f4963dd78",
+    "decision": "exclude",
+    "why": "사람이 까마귀로 변한다는 생물 비교 문맥이나 현재 뜻은 이미 속의 학명으로 올바르며 교정 전 오류 문자열과 일치하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "0a079a59-8592-49b3-af00-f3d84961ae18",
+    "decision": "exclude",
+    "why": "소리의 분산이라는 명사 문맥이며 현재 품사가 이미 noun으로 오류 값 adjective와 일치하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "6583fdc8-34c9-410f-9195-b495d3940592",
+    "decision": "exclude",
+    "why": "식사하러 흩어지는 명사 뜻이고 현재 noun은 올바르다. 원문 끝도 잘려 있다.",
+    "changes": []
+  },
+  {
+    "id": "9ad09b1e-cf38-4c1b-9dee-3838fb09fcec",
+    "decision": "exclude",
+    "why": "관객이 떠나며 흩어지는 명사 문맥이며 현재 noun은 교정 대상 오류 값이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "a117ee91-9041-4592-a2c1-824e8938cb16",
+    "decision": "exclude",
+    "why": "원문 문장이 잘려 dispersal을 확인할 수 없고 현재 품사도 이미 noun이다.",
+    "changes": []
+  },
+  {
+    "id": "eccc5847-302f-42fb-83b0-6e87c6872af3",
+    "decision": "propagate",
+    "why": "인구가 교외로 분산되는 명사 뜻이 분명하고 현재 adjective는 사전의 잘못된 품사와 일치한다.",
+    "changes": [
+      {
+        "column": "part_of_speech",
+        "from": "adjective",
+        "to": "noun"
+      }
+    ]
+  },
+  {
+    "id": "55b80ebc-433c-4605-9e20-43782b131f12",
+    "decision": "exclude",
+    "why": "퇴거 통지 문맥과 현재 올바른 강제 퇴거 뜻이 맞으며 오류 문자열 강제 추출은 없다.",
+    "changes": []
+  },
+  {
+    "id": "b5ec3b36-bad1-42a5-8dd6-1f6600d19007",
+    "decision": "exclude",
+    "why": "토지 점유를 빼앗기는 뜻과 현재 뜻풀이가 맞으며 잘못된 강제 추출 문자열은 없다.",
+    "changes": []
+  },
+  {
+    "id": "3ed242f2-11f7-488e-996d-16ec2a72b99d",
+    "decision": "exclude",
+    "why": "도제의 집을 언급하는 역사 문맥이나 현재 뜻은 이미 공화국으로 올바르다.",
+    "changes": []
+  },
+  {
+    "id": "51953806-ab47-4b36-bd84-b937dab4cb13",
+    "decision": "exclude",
+    "why": "상원 지도자를 도제에 비유하는 문맥이나 현재 뜻은 공화국으로 이미 올바르며 원문 끝도 잘려 있다.",
+    "changes": []
+  },
+  {
+    "id": "b0eab77c-0f20-4b27-a181-9862f3394066",
+    "decision": "propagate",
+    "why": "베네치아가 공화국으로 성장하며 도제 직책을 둔 역사 문맥이고 현재 공국 오류 문자열이 사전 원값과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "도제(베네치아·제노바 공국의 최고 통치자); (인터넷) 시바견 밈",
+        "to": "도제(베네치아·제노바 공화국의 최고 통치자); (인터넷) 시바견 밈"
+      }
+    ]
+  },
+  {
+    "id": "63190b5b-7529-41d0-b797-6b9302debb0b",
+    "decision": "exclude",
+    "why": "원문이 닫는 따옴표에서 잘려 flashpoint가 나타나지 않으며 물리적 인화점과 비유적 갈등 지점 중 어느 뜻인지 확인할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "9607796e-b0ff-4b85-b8a9-6422e767dc59",
+    "decision": "propagate",
+    "why": "독보리·독미나리와 함께 열거된 실제 풀 fumitory로 Fumaria 식물 뜻이 맞고 현재 현호색속 오역이 상세 뜻의 오류 원값과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "현호색속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)",
+        "to": "Fumaria속 식물, 푸미토리(자줏빛 작은 꽃이 피는 들풀)"
+      }
+    ]
+  },
+  {
+    "id": "eba8fd65-3925-407a-ba46-a99296ae037f",
+    "decision": "exclude",
+    "why": "빈랑과 함께 쓰는 감비르 추출물 문맥이며 현재 뜻에는 교정 대상인 우산이끼과 오류가 없다.",
+    "changes": []
+  },
+  {
+    "id": "673d1c38-a97b-40dc-a7e4-465586949da0",
+    "decision": "exclude",
+    "why": "two-way로 전환하는 SF 통신기 문맥으로 현대 휴대 전화 뜻과 같다고 확정할 수 없어 Piper SF 삭제를 자동 복제하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "8787b69c-545a-475c-8dde-e6eac29929b6",
+    "decision": "exclude",
+    "why": "handphone을 집어 들었다는 짧은 문장만으로 현대 휴대 전화와 SF 통신기 뜻을 구별할 수 없다.",
+    "changes": []
+  },
+  {
+    "id": "001f38f0-4f63-40d5-a522-8b15b83c0bf9",
+    "decision": "exclude",
+    "why": "허들을 넘는 도약 선수 뜻으로 의복 의미와 다르며 사전 교정 대상의 점프슈트 문자열도 없다.",
+    "changes": []
+  },
+  {
+    "id": "0d09fb28-996d-4f59-b282-7da83c48c671",
+    "decision": "exclude",
+    "why": "옷을 입은 문맥이지만 현재 스웨터 뜻은 수정 대상 점프슈트 문자열과 일치하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "32a9c215-41ba-4398-b71b-5611e9deba67",
+    "decision": "exclude",
+    "why": "자연스러운 도약 능력을 말하는 jumper로 의복 뜻과 다르며 교정 전 오류 문자열도 없다.",
+    "changes": []
+  },
+  {
+    "id": "4754b82e-1f0b-4d7d-b21e-78f75466d3fe",
+    "decision": "exclude",
+    "why": "멀리뛰기 선수라는 사람 뜻이며 의복 교정 범위와 다르고 오류 원값도 없다.",
+    "changes": []
+  },
+  {
+    "id": "5c1524f3-6944-4d2b-a2ec-d4dfa22d4c1d",
+    "decision": "exclude",
+    "why": "입는 옷을 중첩해 부른 문맥이나 현재 스웨터 뜻에는 미국식 점프슈트 오류 문자열이 없다.",
+    "changes": []
+  },
+  {
+    "id": "65d712e8-85fa-469c-a73a-5d246ad5bd08",
+    "decision": "exclude",
+    "why": "불꽃색 의복을 입은 문맥이며 현재 뜻은 교정 대상의 미국식 점프슈트 문자열과 다르다.",
+    "changes": []
+  },
+  {
+    "id": "929abd80-a52c-433d-b6d9-991f6b7a3404",
+    "decision": "exclude",
+    "why": "옷을 물들이는 문맥이나 현재 스웨터 뜻은 교정 전 점프슈트 오류 값과 일치하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "c3f19967-5d68-45e7-9631-81355b80d9d1",
+    "decision": "exclude",
+    "why": "뜨개질하는 스웨터 뜻으로 현재 값이 올바르며 수정 대상 점프슈트 문자열이 없다.",
+    "changes": []
+  },
+  {
+    "id": "a1ca9c9d-104b-4abe-b07a-b805acb0fbe3",
+    "decision": "propagate",
+    "why": "실무에 나오지 않을 정도로 교육이 과도한 통치자의 상태를 말하며 박식한 척하는 행위 뜻은 아니다. 오류 원값과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "지나치게 교육받은, 박식한 척하는",
+        "to": "지나치게 교육받은"
+      }
+    ]
+  },
+  {
+    "id": "a2bc793e-7037-4edd-9652-797cfd8293ad",
+    "decision": "propagate",
+    "why": "교육을 너무 받아 머리가 복잡해졌다는 문맥으로 과도한 교육 뜻이 맞고 박식한 척한다는 뜻은 아니다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "지나치게 교육받은, 박식한 척하는",
+        "to": "지나치게 교육받은"
+      }
+    ]
+  },
+  {
+    "id": "1566ab7f-a006-426d-af52-50b9f993fbb0",
+    "decision": "exclude",
+    "why": "제삼자 데이터 라이선스의 redistribution은 자료 재배포 뜻이며 자원 재분배 교정과 같은 뜻이 아니다.",
+    "changes": []
+  },
+  {
+    "id": "45d260ec-244e-4e12-9481-eab597e64fbd",
+    "decision": "exclude",
+    "why": "자료를 다시 배포할 때의 라이선스 문맥으로 재배포 뜻이므로 자원 재분배를 자동 전파하지 않는다.",
+    "changes": []
+  },
+  {
+    "id": "51da5fe1-1a05-4b50-b737-56d85b1c8f98",
+    "decision": "propagate",
+    "why": "물질과 운동이 다시 나뉘어 배치되는 재분배 문맥이고 현재 분배 문자열이 사전 오류 원값과 일치한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "분배",
+        "to": "재분배"
+      }
+    ]
+  },
+  {
+    "id": "68715c69-1037-423d-85c7-506c6d3bdbf3",
+    "decision": "exclude",
+    "why": "데이터의 사용과 재배포 권리를 뜻해 자원의 재분배 의미와 다르다.",
+    "changes": []
+  },
+  {
+    "id": "a90422a3-f483-4557-a2c5-f3a755272e00",
+    "decision": "exclude",
+    "why": "제삼자 데이터 라이선스의 재배포 문맥으로 사전 자원 재분배 교정과 구별한다.",
+    "changes": []
+  },
+  {
+    "id": "f758d466-6ddd-438d-b5eb-70009bbc7b6a",
+    "decision": "propagate",
+    "why": "합의 사항을 지속적으로 다시 협상한다는 뜻이 명확하고 현재 협상 원값에 빠진 재-를 보완한다.",
+    "changes": [
+      {
+        "column": "meaning_ko",
+        "from": "협상",
+        "to": "재협상"
+      }
+    ]
+  }
+]
