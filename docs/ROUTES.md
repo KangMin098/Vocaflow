@@ -370,7 +370,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 
 ---
 
-## API Routes (30)
+## API Routes (31)
 
 ### `/api/search` (1 · 2026-09-21)
 
@@ -482,7 +482,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | `POST /api/admin/library/delete-seed-catalog` | seed catalog 정리 |
 | `POST /api/admin/library/backfill-covers` | cover_image_url backfill |
 
-### `/api/admin/csat/*` (2)
+### `/api/admin/csat/*` (3)
 
 2026-10-31 추가: `/admin/csat/learning-map` — 교육체계·학습 구성·개정/적용·운영 확인. `GET /api/admin/csat/learning-map`은 admin/curator 조회(선택 `?release=<uuid>` 과거판), `POST`는 active admin만 개정 생성·저장·검수·적용·복귀. 같은 출처·저장 revision·기준 적용판을 확인한다. 일반 학습자 접근은 401/403이다.
 
@@ -492,6 +492,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 |---|---|
 | `GET /api/admin/csat/items` | 문항 감사 802행 — 검수 통과와 별개로 여섯 칸(정답 근거·근거 인용·오답 배제·절차·어휘·시간)이 찼는지 판정한다. `?item=<id>` 는 그 문항의 분석 전문. 평가원 지문·선지 원문은 조회 컬럼에 없다 |
 | `GET /api/admin/csat/guide` | 기출 분석 → **학습 가이드 원천 자료**. `?format=json`(기본, 콘솔 탭이 읽는다) · `?format=md`(교재 집필용) · `&download=1`(파일로). 화면과 파일이 **같은 조회**에서 나온다. 평가원 지문 원문은 조회 컬럼에서 이미 빠져 있다 |
+| `POST /api/admin/csat/j07-human-decision` | **J07 사람 결정 기록**(2026-11-12) — 화면 `/admin/csat/j07-human-decision`(requireAdmin). 본문 정확히 `{confirm:true}`(아니면 400) · 같은 Origin(403) · JSON(415) · 256바이트(413). requireAdminApi 뒤 개발 검수/AI 계정 거부(403 `not_human_account`: env `J07_HUMAN_DENY_UIDS`·`J07_HUMAN_DENY_EMAILS` 목록, 이메일 `/story-dev\|lcp-story/i`, 이메일 없음). 팩 SHA `b16b1451…` 불일치 409 · 미등록 409. **관리자 쿠키 세션**으로 `content_human_decision_record` 를 `j07-c-bundle.ts` stageCalls('human') 인자(rights 8 + gold 6 · `human-reviewed`) 그대로 호출, 기록된 결정(철회 안 됨)은 건너뜀. 200 per-decision `results` · 실패 시 502 `partial`(이후 미시도). service_role 없음 · no-store |
 
 ### `/api/admin/articles/*` (21)
 
