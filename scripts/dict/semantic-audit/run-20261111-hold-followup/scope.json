@@ -1,5 +1,5 @@
 {
-  "status": "PREPARED_REVIEWED_AWAITING_DB_APPROVAL",
+  "status": "APPLIED_DB_VALUES_VERIFIED",
   "reviewed_words": 1051,
   "fix_words": 100,
   "fix_paths": 201,
@@ -12,11 +12,11 @@
     "learning": 325
   },
   "available_concurrency_slots": 4,
-  "db_writes": false,
+  "db_writes": true,
   "priority": "Learner-visible wrong meaning, POS and example first; harmful categorical grammar notes next.",
   "review_semantics": "Fix denotes the explicit source-backed paths only, not exhaustive certification of a word. No-change refutes the specific prior suspicion only. Unverified text and valid polysemy are retained.",
   "copy_candidate_scope": "Agent copy exports include published rows matching actual old changed values. Root separately reviewed all 234 rows of its potentially propagated headwords.",
-  "sql_status": "GENERATED_NOT_APPROVED_NOT_APPLIED",
+  "sql_status": "APPROVED_AND_APPLIED_EXACT_SHA",
   "public_copy_reviewed_rows": 756,
   "public_copy_update_rows": 432,
   "public_copy_update_fields": 504,
@@ -25,7 +25,7 @@
   "isolated_sql_tests": { "passed": 9, "failed": 0, "skipped": 0 },
   "independent_content_review": "All 100 dictionary patches and all 432 propagated copies accepted; root reviewed library dictionary patches and vocab copies, peers reviewed remaining disjoint scopes.",
   "independent_sql_review": "Accepted exact apply and rollback payloads, scope counts, manual-copy partition, source CAS, publication locks, atomic updates and guarded rollback.",
-  "live_db_verification": "NOT_RUN_PENDING_EXACT_SQL_APPROVAL",
+  "live_db_verification": "Dictionary 100/100 and public copies 432/432 exact; excluded copies 324/324 unchanged. Evidence: proposal/applied.json",
   "excluded": [
     "Personal vocabulary",
     "Source originals",
