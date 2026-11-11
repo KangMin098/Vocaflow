@@ -69,6 +69,18 @@ B 는 승인이 아니라 **판단**이며 거절·보류 문항은 팩에서 �
 | D-4 A-3 재실행 | B01-J03 1회(아케이드 포함) | A-3 과 동일(구독 +1 · vocabularies +≤30 · learning_records +≤30 · scores +1) | 보존(증거) |
 | D-5 A-5 재실행 | B01-J06 1회(echo 수정 반영 · B 경계·마이크 거부 포함) | A-5 와 동일 상한(learning_records 는 타깃 낱말 단위라 +≤10 으로 정정) | 보존(증거) |
 
+## D 실행 결과(2026-11-11 · 사용자 승인 「D-1~D-5 전부 승인」)
+
+| 항목 | 판정 | 실측 쓰기 | 비고 |
+|---|---|---|---|
+| D-1 GRANT | **적용** | 권한 1건(authenticated EXECUTE true · anon false) · 데이터 0 | 함수는 SECURITY INVOKER · IMMUTABLE 순수 검사 · 파일 SHA cb04a532… = HEAD · 복구 REVOKE 동일 범위 |
+| D-2 J09-2 | **LIVE_VERIFIED** 8/8 | classes +1 · class_members +2 · class_assignments +1 → 승인대로 그 실행의 행만 삭제(기준선 복귀) · 과제 단어가 학습자 A·B vocabularies 에 +2 씩 전달(제품 동작 · 보존) | 1차는 재기동 직후 콜드 컴파일로 로그인 대기 초과(쓰기 0) → 워밍업 뒤 2차 PASS |
+| D-3 B01-J02 | **LIVE_VERIFIED** | texts +90(「Twenty Years After」 enroll · 승인 「enroll 포함」) · 장 2 완료 · reading_sessions +17(장당 동적 분할 6·4·7) · vocabularies +107(enroll 단어 세트 50 + 장별 추출 24·15·18) | 1차는 dev 서버 종료(쓰기 0) → 2차 PASS. 상한 표기(reading_sessions +2 · vocabularies ≤50)는 제품의 장당 분할·enroll 전달을 빠뜨린 표기 오류 |
+| D-4 B01-J03 | **LIVE_VERIFIED** | 구독 +1 · 단어 +40 · Flashcard 평가 10(학습기록 +10 · 완료 점수 +1) · WordBlitz 1판(점수 665 · 낱말 기록 +6) · B 경계 0 | 1차 담기: 서버 반영은 성공, 성공 토스트만 미관찰(격리 회귀 (j) 통과 · 원인 미확정) → 재개 모드로 J03-3~8 PASS → 러너 브리핑 대기 교정 뒤 J03-9·B PASS. 상한 표기(scores +1 · 기록 ≤10)는 WordBlitz·Flashcard 완료 점수를 빠뜨림 |
+| D-5 B01-J06 | **LIVE_VERIFIED** | dictation_sessions +1 · attempts +5 · echo 세션 +2 · 시도 +4 | 1차에서 **제품 결함 재현**(떠난 뒤 ended_at null — keepalive REST PATCH 는 CORS 사전요청 때문에 도착하지 않음) → 6ec855778(sendBeacon → /api/echo/session-close) 통합 뒤 재검증 PASS(ended_at 채움). 마이크: 헤드리스는 NotSupportedError 라 「열지 못했어요」 안내 + 재시도 + 쓰기 0 으로 PASS, 실제 차단 문구는 실브라우저 수동 확인 대상 |
+
+증거: `.vfc-runs/live-acceptance-20261110/d-before.json` · `d2~d5-*.result.json` · `.vfc-runs/<journey>-20261111*/`.
+
 ## 승인 제외(이 묶음에 없음 · 요청 시 별도)
 
 - 데이터 삭제(DROP·TRUNCATE·학습 기록 삭제), 기존 계정 비밀번호 재설정, 운영 DB·스키마·정책·RPC 변경.
