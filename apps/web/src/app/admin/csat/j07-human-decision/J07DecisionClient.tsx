@@ -4,6 +4,8 @@
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+import type { J07TargetReview } from '@/lib/admin/j07-human-decision'
+
 export interface J07Row {
   key: string; ref: string; itemId: string; role: string
   kind: string; basis: string; scope: string; subject: string
@@ -17,6 +19,7 @@ const ERROR_TEXT: Record<string, string> = {
   set_revision_mismatch: '세트 revision 이 결정 대상과 달라요.',
   pack_invalid: '팩 파일 형식이 올바르지 않아요.',
   status_unavailable: '현재 기록 상태를 읽지 못했어요.',
+  unknown_set: '알 수 없는 대상(set)이에요 — 아래에서 대상을 골라 주세요.',
 }
 
 /** 서버 deniedHumanAccount 사유 — POST 가 403 not_human_account 로 거부하는 계정 */
@@ -27,7 +30,16 @@ const DENIED_TEXT: Record<string, string> = {
   email_unknown: '로그인 계정의 이메일을 확인할 수 없어 사람 결정을 기록할 수 없어요.',
 }
 
-export function J07DecisionClient({ rows, statusError, unregistered, denied = null }: { rows: J07Row[]; statusError: string | null; unregistered: string[]; denied?: string | null }) {
+/** 대상 선택(?set) — 화면 · API 가 같은 id 를 쓴다(lib/csat/authored/j07-c-bundle.ts J07_TARGETS) */
+const SETS: ReadonlyArray<{ id: string; label: string }> = [
+  { id: 'v4.2', label: 'v4.2 팩 8문항 · 14건' },
+  { id: 'teach1-v4.3', label: 'teach-1 v4.3 보충 · 1건' },
+]
+
+export function J07DecisionClient({ rows, statusError, unregistered, denied = null, set = 'v4.2', review = null }: {
+  rows: J07Row[]; statusError: string | null; unregistered: string[]; denied?: string | null
+  set?: string; review?: J07TargetReview | null
+}) {
   const router = useRouter()
   const [confirmed, setConfirmed] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -43,7 +55,7 @@ export function J07DecisionClient({ rows, statusError, unregistered, denied = nu
     setResults([])
     try {
       const res = await fetch('/api/admin/csat/j07-human-decision', {
-        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ confirm: true }),
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(set === 'v4.2' ? { confirm: true } : { confirm: true, set }),
       })
       const data = (await res.json().catch(() => ({}))) as {
         recorded?: number; skipped?: number; failed?: number; results?: Result[]; message?: string; error?: string
@@ -64,6 +76,23 @@ export function J07DecisionClient({ rows, statusError, unregistered, denied = nu
   const th = 'py-2 pr-3 font-[600]'
   return (
     <section className="flex flex-col gap-4">
+      <nav aria-label="결정 대상" data-testid="j07-set-selector" className="flex gap-2 text-[13px]">
+        {SETS.map((s) => (
+          <a key={s.id} href={s.id === 'v4.2' ? '?set=v4.2' : `?set=${s.id}`} aria-current={s.id === set ? 'page' : undefined}
+            className={`inline-flex min-h-[44px] items-center rounded-md border px-3 focus-visible:outline focus-visible:outline-2 ${s.id === set ? 'border-[var(--p)] font-[700] text-[var(--t1)]' : 'border-[var(--line)] text-[var(--t2)]'}`}>
+            {s.label}
+          </a>
+        ))}
+      </nav>
+      {review && (
+        <div data-testid="j07-review" className="flex flex-col gap-1 break-keep text-[13px] text-[var(--t1)]">
+          <p>바뀐 내용: {review.diffSummary} 근거 폴더 <code className="text-[12px]">{review.reviewDir}</code>(v4.3.diff · README.md)</p>
+          <ul className="list-disc pl-5 text-[var(--t2)]">
+            {review.verdicts.map((v) => <li key={v.agent}>AI 검수 {v.agent}({v.model}): {v.verdict} — {v.defects}</li>)}
+          </ul>
+          <p className="text-[12px] text-[var(--t2)]">AI 검수는 사람 결정을 대신하지 않아요 — 위 문구를 직접 보고 권리를 결정하세요.</p>
+        </div>
+      )}
       {denied && <p role="alert" data-testid="j07-denied" data-reason={denied} className="break-keep text-[13px] text-[#9C3A30]">{DENIED_TEXT[denied] ?? DENIED_TEXT.dev_account_email}</p>}
       {statusError && <p role="alert" className="break-keep text-[13px] text-[#9C3A30]">{ERROR_TEXT[statusError] ?? statusError}</p>}
       {unregistered.length > 0 && (
@@ -105,7 +134,7 @@ export function J07DecisionClient({ rows, statusError, unregistered, denied = nu
       <div>
         <button type="button" onClick={submit} disabled={disabled}
           className="min-h-[44px] rounded-md bg-[var(--p)] px-4 text-[13px] font-[700] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40">
-          {busy ? '기록 중…' : '사람 결정 14건 기록'}
+          {busy ? '기록 중…' : `사람 결정 ${rows.length}건 기록`}
         </button>
       </div>
       {message && <p role="status" className="break-keep text-[13px] text-[var(--t1)]">{message}</p>}

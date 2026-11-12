@@ -32,7 +32,7 @@
 - 새 세트 `apps/web/src/lib/knowledge/authored/r5-central-meaning.teach1-v4.3.json`(set `r5-central-meaning-teach1.v4.3` · sha256 `9c3824470ec676792e0ffc48ebf3314cbaca002a45b3e07f7b0943c934f82b66`) — 제안본 teach-1 본문·Gold 그대로, id `r5-cm-teach-1-v43` · 지문 묶음 `r5cm-t1-v43`. 결속 팩 v1.json 바이트 불변.
 - **정체성 결정**: DB `authored_item` 은 `ref` 가 PK 이고 `authored_item_register` 는 같은 ref 에 다른 body 를 주면 `23505 'register a new ref'` 로 거부한다(revision 행을 새로 만들거나 대체하지 않음 — 20261021175340 마이그레이션 L150-157). 그래서 v4.3 는 **새 ref `authored:r5-cm-teach-1-v43`**. 같은 문장 본문이라 passage_key 가 같고 역할군(instruction)이 같아 등록은 허용되며, 노출 묶음(`authored_group_refs`)도 v4.2 teach-1 과 한 묶음으로 계산된다.
 - 학습자 화면 중복 방지: `SUPPLEMENTAL_SETS['r5-central-meaning-teach1.v4.3'].replaces` → `SUPERSEDED_AUTHORED_REFS`(`authored:r5-cm-teach-1` → `-v43`). 공급 재고(`server.ts authoredStock`)와 `authoredItemsFor` 가 대체된 ref 를 뺀다 — v4.2 teach-1 이 나중에 승인돼도 학습자에게 나가지 않는다(authored-flow PGlite 시험이 둘 다 승인된 상태로 v4.3 하나만 공급됨을 확인).
-- 관리자 사람 결정 화면 `/admin/csat/j07-human-decision` 은 v4.2 팩 8문항 전용(`loadJ07Pack` 결속)이라 이 문항을 다루지 않는다 — 사람 결정은 아래 CLI `--stage human` 경로를 쓴다.
+- **사람 결정은 관리자 화면에서** `/admin/csat/j07-human-decision?set=teach1-v4.3` — 사람 본인 관리자 계정으로 로그인 → 바뀐 teach 문구 요약 · AI 검수 2건 판정 확인 → 「내가 직접 검토·결정했다」 체크 → 「사람 결정 1건 기록」(rights 1건 · 터미널 불필요). **register 가 먼저**다(미등록이면 화면이 막고 API 는 409). 개발 검수·AI 계정은 403. 아래 CLI `--stage human --commit` 은 대체 경로로 남는다(같은 인자).
 
 ## 실행 명령(저장소 루트 · 각 단계 dry-run 먼저 → 사용자 승인 → --commit)
 ```bash
@@ -42,7 +42,8 @@ FIT='r5-cm-teach-1-v43=ai_review:docs/final/review/j07-teach1-v43-20261112#codex
 $R --stage register                      # dry-run: authored_item_register 1행
 $R --stage register --commit             # 개발 검수 계정(VFC_STORY_DEV_REVIEWER) · authored_item +1
 $R --stage human                         # dry-run: rights 1행(gold 없음 — 교수 역할)
-J07_HUMAN_EMAIL=… J07_HUMAN_PASSWORD=… $R --stage human --commit   # 사람 본인 계정만 · content_human_decision +1
+# 사람 결정: 관리자 화면 /admin/csat/j07-human-decision?set=teach1-v4.3 (사람 본인 로그인 · 확인 체크 · 1건 기록)
+# (대체) J07_HUMAN_EMAIL=… J07_HUMAN_PASSWORD=… $R --stage human --commit   # content_human_decision +1
 $R --stage qualify --teaching-fit "$FIT"           # dry-run: D=pass(ai_review 근거) · method 'human_decisions+ai_teaching_fit_review(codex+claude)'
 $R --stage qualify --teaching-fit "$FIT" --commit  # fq_role_ok 미러 사전 거부 0 이어야 실행 · content_qualification +1
 $R --stage release                       # dry-run: content_release_approve public 1행
