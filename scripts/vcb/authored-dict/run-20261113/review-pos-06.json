@@ -1,0 +1,1998 @@
+[
+  {
+    "word": "absorb",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "(액체·열 등을) 빨아들이다",
+          "example_en": "The old towel in Mina's gym bag absorbed all the spilled orange juice.",
+          "example_ko": "미나의 운동 가방에 있던 낡은 수건이 쏟아진 오렌지 주스를 전부 빨아들였다."
+        }
+      ],
+      "example_en": "The old towel in Mina's gym bag absorbed all the spilled orange juice.",
+      "example_ko": "미나의 운동 가방에 있던 낡은 수건이 쏟아진 오렌지 주스를 전부 빨아들였다."
+    }
+  },
+  {
+    "word": "accept",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "(제안·선물 등을) 받아들이다",
+          "example_en": "Jisoo finally accepted the job offer from a small bakery in Busan.",
+          "example_ko": "지수는 마침내 부산의 작은 빵집에서 온 일자리 제안을 받아들였다."
+        }
+      ],
+      "example_en": "Jisoo finally accepted the job offer from a small bakery in Busan.",
+      "example_ko": "지수는 마침내 부산의 작은 빵집에서 온 일자리 제안을 받아들였다."
+    }
+  },
+  {
+    "word": "adult",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "다 자란 사람",
+          "example_en": "Tickets for the dinosaur museum cost twelve dollars for each adult.",
+          "example_ko": "공룡 박물관 입장권은 성인 한 명당 12달러이다."
+        },
+        {
+          "pos": "adjective",
+          "meaning_ko": "성인의, 다 자란",
+          "example_en": "The adult penguins stood guard while the chicks slept on the ice.",
+          "example_ko": "다 자란 펭귄들이 얼음 위에서 새끼들이 자는 동안 지키고 서 있었다."
+        }
+      ],
+      "example_en": "Tickets for the dinosaur museum cost twelve dollars for each adult.",
+      "example_ko": "공룡 박물관 입장권은 성인 한 명당 12달러이다."
+    }
+  },
+  {
+    "word": "advance",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "앞으로 나아가다, 진보하다",
+          "example_en": "The rescue team advanced slowly through the snowy mountain pass at dawn.",
+          "example_ko": "구조대는 새벽에 눈 덮인 산길을 천천히 나아갔다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "진보, 발전, 전진",
+          "example_en": "The new battery is a huge advance for electric bicycles in Seoul.",
+          "example_ko": "새 배터리는 서울의 전기 자전거에 큰 발전이다."
+        },
+        {
+          "pos": "adjective",
+          "meaning_ko": "사전의, 미리 하는",
+          "example_en": "We need advance tickets for the jazz concert in Daegu next Friday.",
+          "example_ko": "다음 주 금요일 대구 재즈 공연에는 미리 산 표가 필요하다."
+        }
+      ],
+      "example_en": "The rescue team advanced slowly through the snowy mountain pass at dawn.",
+      "example_ko": "구조대는 새벽에 눈 덮인 산길을 천천히 나아갔다."
+    }
+  },
+  {
+    "word": "agency",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "특정 서비스를 제공하는 회사",
+          "example_en": "Hana booked her trip to Jeju through a travel agency near her office.",
+          "example_ko": "하나는 사무실 근처 여행사를 통해 제주 여행을 예약했다."
+        }
+      ],
+      "example_en": "Hana booked her trip to Jeju through a travel agency near her office.",
+      "example_ko": "하나는 사무실 근처 여행사를 통해 제주 여행을 예약했다."
+    }
+  },
+  {
+    "word": "amount",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "(셀 수 없는 것의) 양",
+          "example_en": "Uncle Tae puts a surprising amount of sugar in his morning coffee.",
+          "example_ko": "태 삼촌은 아침 커피에 놀랄 만큼 많은 양의 설탕을 넣는다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "(합계가) ~에 달하다(amount to)",
+          "example_en": "The repair bill for Minho's scooter amounted to three hundred thousand won.",
+          "example_ko": "민호의 스쿠터 수리비는 합계 30만 원에 달했다."
+        }
+      ],
+      "example_en": "Uncle Tae puts a surprising amount of sugar in his morning coffee.",
+      "example_ko": "태 삼촌은 아침 커피에 놀랄 만큼 많은 양의 설탕을 넣는다."
+    }
+  },
+  {
+    "word": "aspect",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "어떤 것의 한 부분이나 특징",
+          "example_en": "The funniest aspect of the school play was the dancing cardboard tree.",
+          "example_ko": "학교 연극에서 가장 웃긴 부분은 춤추는 종이 상자 나무였다."
+        }
+      ],
+      "example_en": "The funniest aspect of the school play was the dancing cardboard tree.",
+      "example_ko": "학교 연극에서 가장 웃긴 부분은 춤추는 종이 상자 나무였다."
+    }
+  },
+  {
+    "word": "assert",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "강하게 말하다",
+          "example_en": "During the debate, Yuna asserted that school lunches should include more vegetables.",
+          "example_ko": "토론 중에 유나는 학교 급식에 채소가 더 많아야 한다고 강하게 말했다."
+        }
+      ],
+      "example_en": "During the debate, Yuna asserted that school lunches should include more vegetables.",
+      "example_ko": "토론 중에 유나는 학교 급식에 채소가 더 많아야 한다고 강하게 말했다."
+    }
+  },
+  {
+    "word": "bilateral",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "쌍방의, 양측의",
+          "example_en": "Korea and Vietnam signed a bilateral agreement on student exchanges last spring.",
+          "example_ko": "한국과 베트남은 지난봄 학생 교류에 관한 쌍방 협정에 서명했다."
+        }
+      ],
+      "example_en": "Korea and Vietnam signed a bilateral agreement on student exchanges last spring.",
+      "example_ko": "한국과 베트남은 지난봄 학생 교류에 관한 쌍방 협정에 서명했다."
+    }
+  },
+  {
+    "word": "bill",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "청구서, 계산서",
+          "example_en": "The bill for our pizza party came to eighty-two dollars.",
+          "example_ko": "우리 피자 파티 계산서는 82달러가 나왔다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(미국) 지폐",
+          "example_en": "Grandpa tucked a crisp twenty-dollar bill into my birthday card.",
+          "example_ko": "할아버지가 내 생일 카드에 빳빳한 20달러 지폐를 끼워 넣으셨다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(의회의) 법안",
+          "example_en": "Lawmakers debated the bill about banning plastic straws until midnight.",
+          "example_ko": "의원들은 플라스틱 빨대 금지 법안을 놓고 자정까지 토론했다."
+        }
+      ],
+      "example_en": "The bill for our pizza party came to eighty-two dollars.",
+      "example_ko": "우리 피자 파티 계산서는 82달러가 나왔다."
+    }
+  },
+  {
+    "word": "brain",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "뇌, 두뇌",
+          "example_en": "Octopuses have a brain shaped like a donut around their throat.",
+          "example_ko": "문어는 목구멍 둘레에 도넛 모양의 뇌를 가지고 있다."
+        }
+      ],
+      "example_en": "Octopuses have a brain shaped like a donut around their throat.",
+      "example_ko": "문어는 목구멍 둘레에 도넛 모양의 뇌를 가지고 있다."
+    }
+  },
+  {
+    "word": "breath",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "숨, 호흡",
+          "example_en": "Seojun took a deep breath before stepping onto the diving board.",
+          "example_ko": "서준은 다이빙대에 올라서기 전에 숨을 깊이 들이쉬었다."
+        }
+      ],
+      "example_en": "Seojun took a deep breath before stepping onto the diving board.",
+      "example_ko": "서준은 다이빙대에 올라서기 전에 숨을 깊이 들이쉬었다."
+    }
+  },
+  {
+    "word": "cancer",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "암",
+          "example_en": "After beating cancer, Ms. Park ran her first marathon in Chuncheon.",
+          "example_ko": "암을 이겨 낸 뒤 박 선생님은 춘천에서 첫 마라톤을 달렸다."
+        }
+      ],
+      "example_en": "After beating cancer, Ms. Park ran her first marathon in Chuncheon.",
+      "example_ko": "암을 이겨 낸 뒤 박 선생님은 춘천에서 첫 마라톤을 달렸다."
+    }
+  },
+  {
+    "word": "capture",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "붙잡다, 포착하다",
+          "example_en": "The zookeepers captured the escaped monkey near the ice cream stand.",
+          "example_ko": "사육사들이 아이스크림 가게 근처에서 탈출한 원숭이를 붙잡았다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "(분위기를) 담아내다",
+          "example_en": "This photo of the night market captures the noise and energy perfectly.",
+          "example_ko": "야시장을 찍은 이 사진은 소음과 활기를 완벽하게 담아낸다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "포획, 체포",
+          "example_en": "The capture of the famous jewel thief made headlines in Paris.",
+          "example_ko": "유명한 보석 도둑의 체포가 파리에서 주요 뉴스가 되었다."
+        }
+      ],
+      "example_en": "The zookeepers captured the escaped monkey near the ice cream stand.",
+      "example_ko": "사육사들이 아이스크림 가게 근처에서 탈출한 원숭이를 붙잡았다."
+    }
+  },
+  {
+    "word": "cement",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "시멘트",
+          "example_en": "Workers poured wet cement for the new skate park behind the library.",
+          "example_ko": "인부들이 도서관 뒤 새 스케이트 공원에 젖은 시멘트를 부었다."
+        }
+      ],
+      "example_en": "Workers poured wet cement for the new skate park behind the library.",
+      "example_ko": "인부들이 도서관 뒤 새 스케이트 공원에 젖은 시멘트를 부었다."
+    }
+  },
+  {
+    "word": "church",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "교회, 예배",
+          "example_en": "The old stone church in the village rings its bell every noon.",
+          "example_ko": "마을의 오래된 돌 교회는 매일 정오에 종을 울린다."
+        }
+      ],
+      "example_en": "The old stone church in the village rings its bell every noon.",
+      "example_ko": "마을의 오래된 돌 교회는 매일 정오에 종을 울린다."
+    }
+  },
+  {
+    "word": "code",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "암호, 규범, 코드",
+          "example_en": "Daniel wrote the door code on a sticky note and lost it.",
+          "example_ko": "다니엘은 문 비밀번호를 포스트잇에 적었다가 잃어버렸다."
+        }
+      ],
+      "example_en": "Daniel wrote the door code on a sticky note and lost it.",
+      "example_ko": "다니엘은 문 비밀번호를 포스트잇에 적었다가 잃어버렸다."
+    }
+  },
+  {
+    "word": "confirm",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "확인하다, 확정하다",
+          "example_en": "Please call the hotel in Gyeongju to confirm our reservation for Saturday.",
+          "example_ko": "경주 호텔에 전화해서 토요일 예약을 확인해 주세요."
+        }
+      ],
+      "example_en": "Please call the hotel in Gyeongju to confirm our reservation for Saturday.",
+      "example_ko": "경주 호텔에 전화해서 토요일 예약을 확인해 주세요."
+    }
+  },
+  {
+    "word": "contract",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "계약, 계약서",
+          "example_en": "The young goalkeeper signed a three-year contract with the Ulsan club.",
+          "example_ko": "그 젊은 골키퍼는 울산 구단과 3년 계약을 맺었다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "수축하다, (병에) 걸리다",
+          "example_en": "Metal rails contract slightly on freezing winter nights.",
+          "example_ko": "금속 레일은 몹시 추운 겨울밤에 약간 수축한다."
+        }
+      ],
+      "example_en": "The young goalkeeper signed a three-year contract with the Ulsan club.",
+      "example_ko": "그 젊은 골키퍼는 울산 구단과 3년 계약을 맺었다."
+    }
+  },
+  {
+    "word": "defence",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "(영) 방어, 수비",
+          "example_en": "Our team's defence collapsed in the final ten minutes of the match.",
+          "example_ko": "우리 팀의 수비가 경기 마지막 10분 동안 무너졌다."
+        }
+      ],
+      "example_en": "Our team's defence collapsed in the final ten minutes of the match.",
+      "example_ko": "우리 팀의 수비가 경기 마지막 10분 동안 무너졌다."
+    }
+  },
+  {
+    "word": "elbow",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "팔꿈치",
+          "example_en": "Junho scraped his elbow when he fell off his skateboard.",
+          "example_ko": "준호는 스케이트보드에서 떨어져 팔꿈치가 까졌다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "팔꿈치로 밀치다",
+          "example_en": "A tall man elbowed his way to the front of the concert crowd.",
+          "example_ko": "키 큰 남자가 팔꿈치로 밀치며 공연 관중 앞쪽으로 나아갔다."
+        }
+      ],
+      "example_en": "Junho scraped his elbow when he fell off his skateboard.",
+      "example_ko": "준호는 스케이트보드에서 떨어져 팔꿈치가 까졌다."
+    }
+  },
+  {
+    "word": "employ",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "고용하다, 사용하다",
+          "example_en": "The little noodle shop on Maple Street employs only four people.",
+          "example_ko": "메이플 거리의 작은 국수 가게는 단 네 명만 고용한다."
+        }
+      ],
+      "example_en": "The little noodle shop on Maple Street employs only four people.",
+      "example_ko": "메이플 거리의 작은 국수 가게는 단 네 명만 고용한다."
+    }
+  },
+  {
+    "word": "end up",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "phrasal_verb",
+          "meaning_ko": "결국 ~하게 되다",
+          "example_en": "We took the wrong bus and ended up at a farm outside town.",
+          "example_ko": "우리는 버스를 잘못 타서 결국 시외의 한 농장에 가게 되었다."
+        }
+      ],
+      "example_en": "We took the wrong bus and ended up at a farm outside town.",
+      "example_ko": "우리는 버스를 잘못 타서 결국 시외의 한 농장에 가게 되었다."
+    }
+  },
+  {
+    "word": "ending",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "결말, 끝",
+          "example_en": "Everyone in the theater gasped at the surprising ending of the film.",
+          "example_ko": "극장 안의 모두가 영화의 놀라운 결말에 숨을 삼켰다."
+        }
+      ],
+      "example_en": "Everyone in the theater gasped at the surprising ending of the film.",
+      "example_ko": "극장 안의 모두가 영화의 놀라운 결말에 숨을 삼켰다."
+    }
+  },
+  {
+    "word": "enter",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "들어가다, 입력하다, 참가하다",
+          "example_en": "Sora entered her robot in the city science fair this year.",
+          "example_ko": "소라는 올해 시 과학 경진 대회에 자기 로봇을 출품했다."
+        }
+      ],
+      "example_en": "Sora entered her robot in the city science fair this year.",
+      "example_ko": "소라는 올해 시 과학 경진 대회에 자기 로봇을 출품했다."
+    }
+  },
+  {
+    "word": "exclude",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "제외하다, 배제하다",
+          "example_en": "The price of the camping tour excludes meals and sleeping bags.",
+          "example_ko": "캠핑 투어 가격에는 식사와 침낭이 제외되어 있다."
+        }
+      ],
+      "example_en": "The price of the camping tour excludes meals and sleeping bags.",
+      "example_ko": "캠핑 투어 가격에는 식사와 침낭이 제외되어 있다."
+    }
+  },
+  {
+    "word": "execute",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "실행하다, 수행하다",
+          "example_en": "The dancers executed the difficult spin without a single mistake.",
+          "example_ko": "무용수들은 그 어려운 회전을 한 번의 실수도 없이 해냈다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "처형하다",
+          "example_en": "In 1793, the French king was executed in a crowded Paris square.",
+          "example_ko": "1793년에 프랑스 왕은 사람들로 붐비는 파리 광장에서 처형되었다."
+        }
+      ],
+      "example_en": "The dancers executed the difficult spin without a single mistake.",
+      "example_ko": "무용수들은 그 어려운 회전을 한 번의 실수도 없이 해냈다."
+    }
+  },
+  {
+    "word": "expel",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "퇴학시키다, 쫓아내다",
+          "example_en": "The academy expelled two students for cheating on the final exam.",
+          "example_ko": "그 학원은 기말시험에서 부정행위를 한 학생 두 명을 퇴학시켰다."
+        }
+      ],
+      "example_en": "The academy expelled two students for cheating on the final exam.",
+      "example_ko": "그 학원은 기말시험에서 부정행위를 한 학생 두 명을 퇴학시켰다."
+    }
+  },
+  {
+    "word": "feature",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "특징, 기능, 특집 기사",
+          "example_en": "The best feature of Jiwon's new phone is its underwater camera.",
+          "example_ko": "지원의 새 휴대폰의 가장 좋은 기능은 수중 카메라이다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "특징으로 하다, 주연으로 하다, 등장하다",
+          "example_en": "The new cartoon features a brave cat who delivers mail on Mars.",
+          "example_ko": "새 만화에는 화성에서 우편을 배달하는 용감한 고양이가 주인공으로 나온다."
+        }
+      ],
+      "example_en": "The best feature of Jiwon's new phone is its underwater camera.",
+      "example_ko": "지원의 새 휴대폰의 가장 좋은 기능은 수중 카메라이다."
+    }
+  },
+  {
+    "word": "formal",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "격식을 차린, 공식적인",
+          "example_en": "Guests must wear formal clothes to the embassy dinner on Friday.",
+          "example_ko": "손님들은 금요일 대사관 만찬에 격식을 갖춘 옷을 입어야 한다."
+        }
+      ],
+      "example_en": "Guests must wear formal clothes to the embassy dinner on Friday.",
+      "example_ko": "손님들은 금요일 대사관 만찬에 격식을 갖춘 옷을 입어야 한다."
+    }
+  },
+  {
+    "word": "friend",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "친구",
+          "example_en": "My friend Hyejin taught me how to fold paper cranes on the train.",
+          "example_ko": "내 친구 혜진이가 기차에서 종이학 접는 법을 가르쳐 주었다."
+        }
+      ],
+      "example_en": "My friend Hyejin taught me how to fold paper cranes on the train.",
+      "example_ko": "내 친구 혜진이가 기차에서 종이학 접는 법을 가르쳐 주었다."
+    }
+  },
+  {
+    "word": "guitar",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "기타",
+          "example_en": "Minseo bought a used guitar with stickers all over it.",
+          "example_ko": "민서는 온통 스티커가 붙은 중고 기타를 샀다."
+        }
+      ],
+      "example_en": "Minseo bought a used guitar with stickers all over it.",
+      "example_ko": "민서는 온통 스티커가 붙은 중고 기타를 샀다."
+    }
+  },
+  {
+    "word": "highway",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "고속도로, 간선 도로",
+          "example_en": "A family of ducks stopped traffic on the highway near Suwon.",
+          "example_ko": "오리 가족이 수원 근처 고속도로의 차량 통행을 멈추게 했다."
+        }
+      ],
+      "example_en": "A family of ducks stopped traffic on the highway near Suwon.",
+      "example_ko": "오리 가족이 수원 근처 고속도로의 차량 통행을 멈추게 했다."
+    }
+  },
+  {
+    "word": "hit",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "치다, 때리다, 부딪치다",
+          "example_en": "The baseball hit the scoreboard and knocked out three light bulbs.",
+          "example_ko": "야구공이 점수판에 맞아 전구 세 개를 깨뜨렸다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "히트작, 타격",
+          "example_en": "Her first song became a surprise hit with teenagers in Japan.",
+          "example_ko": "그녀의 첫 노래는 일본 십대들 사이에서 뜻밖의 히트작이 되었다."
+        }
+      ],
+      "example_en": "The baseball hit the scoreboard and knocked out three light bulbs.",
+      "example_ko": "야구공이 점수판에 맞아 전구 세 개를 깨뜨렸다."
+    }
+  },
+  {
+    "word": "hole",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "구멍",
+          "example_en": "Our puppy dug a deep hole under Grandma's tomato plants.",
+          "example_ko": "우리 강아지가 할머니의 토마토 화분 밑에 깊은 구멍을 팠다."
+        }
+      ],
+      "example_en": "Our puppy dug a deep hole under Grandma's tomato plants.",
+      "example_ko": "우리 강아지가 할머니의 토마토 화분 밑에 깊은 구멍을 팠다."
+    }
+  },
+  {
+    "word": "hospital",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "병원",
+          "example_en": "Dad drove Aunt Mira to the hospital when her baby was coming.",
+          "example_ko": "아기가 나오려 하자 아빠가 미라 이모를 병원에 태워다 주었다."
+        }
+      ],
+      "example_en": "Dad drove Aunt Mira to the hospital when her baby was coming.",
+      "example_ko": "아기가 나오려 하자 아빠가 미라 이모를 병원에 태워다 주었다."
+    }
+  },
+  {
+    "word": "hot",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "뜨거운, 더운, 매운",
+          "example_en": "This kimchi stew is too hot for my little brother to eat.",
+          "example_ko": "이 김치찌개는 내 남동생이 먹기에는 너무 맵다."
+        }
+      ],
+      "example_en": "This kimchi stew is too hot for my little brother to eat.",
+      "example_ko": "이 김치찌개는 내 남동생이 먹기에는 너무 맵다."
+    }
+  },
+  {
+    "word": "hurt",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "다치게 하다, 아프다",
+          "example_en": "Lifting the heavy watermelon hurt Mr. Kim's back.",
+          "example_ko": "무거운 수박을 들다가 김 씨는 허리를 다쳤다."
+        },
+        {
+          "pos": "adjective",
+          "meaning_ko": "다친, 상처받은",
+          "example_en": "The hurt bird could not fly, so we took it to a vet.",
+          "example_ko": "다친 새가 날지 못해서 우리는 그 새를 수의사에게 데려갔다."
+        }
+      ],
+      "example_en": "Lifting the heavy watermelon hurt Mr. Kim's back.",
+      "example_ko": "무거운 수박을 들다가 김 씨는 허리를 다쳤다."
+    }
+  },
+  {
+    "word": "incident",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "사건, 일",
+          "example_en": "The principal described the cafeteria food fight as a minor incident.",
+          "example_ko": "교장 선생님은 급식실 음식 싸움을 사소한 사건이라고 말했다."
+        }
+      ],
+      "example_en": "The principal described the cafeteria food fight as a minor incident.",
+      "example_ko": "교장 선생님은 급식실 음식 싸움을 사소한 사건이라고 말했다."
+    }
+  },
+  {
+    "word": "infect",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "감염시키다",
+          "example_en": "One sneezing passenger infected half the people on the cruise ship.",
+          "example_ko": "재채기하던 승객 한 명이 유람선 사람들의 절반을 감염시켰다."
+        }
+      ],
+      "example_en": "One sneezing passenger infected half the people on the cruise ship.",
+      "example_ko": "재채기하던 승객 한 명이 유람선 사람들의 절반을 감염시켰다."
+    }
+  },
+  {
+    "word": "innocent",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "무죄인, 순진한",
+          "example_en": "The jury decided the young baker was innocent of the theft.",
+          "example_ko": "배심원단은 젊은 제빵사가 절도에 대해 무죄라고 판단했다."
+        }
+      ],
+      "example_en": "The jury decided the young baker was innocent of the theft.",
+      "example_ko": "배심원단은 젊은 제빵사가 절도에 대해 무죄라고 판단했다."
+    }
+  },
+  {
+    "word": "internet",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "인터넷",
+          "example_en": "The internet went down during Yejin's online piano lesson.",
+          "example_ko": "예진이의 온라인 피아노 수업 도중에 인터넷이 끊겼다."
+        }
+      ],
+      "example_en": "The internet went down during Yejin's online piano lesson.",
+      "example_ko": "예진이의 온라인 피아노 수업 도중에 인터넷이 끊겼다."
+    }
+  },
+  {
+    "word": "intervene",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "개입하다, 끼어들다",
+          "example_en": "The referee intervened when two players started shouting at each other.",
+          "example_ko": "두 선수가 서로 소리치기 시작하자 심판이 끼어들었다."
+        }
+      ],
+      "example_en": "The referee intervened when two players started shouting at each other.",
+      "example_ko": "두 선수가 서로 소리치기 시작하자 심판이 끼어들었다."
+    }
+  },
+  {
+    "word": "invent",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "발명하다, 지어내다",
+          "example_en": "A twelve-year-old girl in Ohio invented a spoon that cools hot soup.",
+          "example_ko": "오하이오의 열두 살 소녀가 뜨거운 수프를 식혀 주는 숟가락을 발명했다."
+        }
+      ],
+      "example_en": "A twelve-year-old girl in Ohio invented a spoon that cools hot soup.",
+      "example_ko": "오하이오의 열두 살 소녀가 뜨거운 수프를 식혀 주는 숟가락을 발명했다."
+    }
+  },
+  {
+    "word": "judiciary",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "사법부",
+          "example_en": "The judiciary must stay independent from the president and the parliament.",
+          "example_ko": "사법부는 대통령과 의회로부터 독립적이어야 한다."
+        }
+      ],
+      "example_en": "The judiciary must stay independent from the president and the parliament.",
+      "example_ko": "사법부는 대통령과 의회로부터 독립적이어야 한다."
+    }
+  },
+  {
+    "word": "launch",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "시작하다, 출시하다, 발사하다",
+          "example_en": "The space agency will launch a weather satellite from Naro next month.",
+          "example_ko": "우주 기관은 다음 달 나로에서 기상 위성을 발사할 것이다."
+        }
+      ],
+      "example_en": "The space agency will launch a weather satellite from Naro next month.",
+      "example_ko": "우주 기관은 다음 달 나로에서 기상 위성을 발사할 것이다."
+    }
+  },
+  {
+    "word": "lesson",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "수업, 교훈",
+          "example_en": "Losing her wallet in Tokyo taught Eunbi a lesson about zipped pockets.",
+          "example_ko": "도쿄에서 지갑을 잃어버린 일로 은비는 지퍼 달린 주머니에 관한 교훈을 얻었다."
+        }
+      ],
+      "example_en": "Losing her wallet in Tokyo taught Eunbi a lesson about zipped pockets.",
+      "example_ko": "도쿄에서 지갑을 잃어버린 일로 은비는 지퍼 달린 주머니에 관한 교훈을 얻었다."
+    }
+  },
+  {
+    "word": "letter",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "편지, 글자",
+          "example_en": "Grandma still keeps every letter Grandpa sent her from the army.",
+          "example_ko": "할머니는 할아버지가 군대에서 보낸 편지를 아직도 모두 간직하고 계신다."
+        }
+      ],
+      "example_en": "Grandma still keeps every letter Grandpa sent her from the army.",
+      "example_ko": "할머니는 할아버지가 군대에서 보낸 편지를 아직도 모두 간직하고 계신다."
+    }
+  },
+  {
+    "word": "liaison",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "연락, 연락 담당자",
+          "example_en": "Ms. Lee works as the liaison between the school and the parents.",
+          "example_ko": "이 선생님은 학교와 학부모 사이의 연락 담당자로 일한다."
+        }
+      ],
+      "example_en": "Ms. Lee works as the liaison between the school and the parents.",
+      "example_ko": "이 선생님은 학교와 학부모 사이의 연락 담당자로 일한다."
+    }
+  },
+  {
+    "word": "likely",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "~할 것 같은, 가능성 있는",
+          "example_en": "With these dark clouds, a thunderstorm is likely before the picnic ends.",
+          "example_ko": "이런 먹구름이라면 소풍이 끝나기 전에 뇌우가 올 것 같다."
+        }
+      ],
+      "example_en": "With these dark clouds, a thunderstorm is likely before the picnic ends.",
+      "example_ko": "이런 먹구름이라면 소풍이 끝나기 전에 뇌우가 올 것 같다."
+    }
+  },
+  {
+    "word": "lock",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "잠그다",
+          "example_en": "Always lock your bike to the rail outside the swimming pool.",
+          "example_ko": "수영장 밖 난간에 항상 자전거를 잠가 두어라."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "자물쇠",
+          "example_en": "The lock on the old diary was shaped like a tiny heart.",
+          "example_ko": "낡은 일기장의 자물쇠는 작은 하트 모양이었다."
+        }
+      ],
+      "example_en": "Always lock your bike to the rail outside the swimming pool.",
+      "example_ko": "수영장 밖 난간에 항상 자전거를 잠가 두어라."
+    }
+  },
+  {
+    "word": "magazine",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "잡지",
+          "example_en": "Dongmin found a 1998 cooking magazine in his grandmother's attic.",
+          "example_ko": "동민은 할머니의 다락방에서 1998년 요리 잡지를 발견했다."
+        }
+      ],
+      "example_en": "Dongmin found a 1998 cooking magazine in his grandmother's attic.",
+      "example_ko": "동민은 할머니의 다락방에서 1998년 요리 잡지를 발견했다."
+    }
+  },
+  {
+    "word": "manage",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "관리하다, 간신히 해내다",
+          "example_en": "Somehow Taeyang managed to carry six pizza boxes up the stairs.",
+          "example_ko": "태양은 어찌어찌 피자 상자 여섯 개를 들고 계단을 올라갔다."
+        }
+      ],
+      "example_en": "Somehow Taeyang managed to carry six pizza boxes up the stairs.",
+      "example_ko": "태양은 어찌어찌 피자 상자 여섯 개를 들고 계단을 올라갔다."
+    }
+  },
+  {
+    "word": "mature",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "성숙한, 익은",
+          "example_en": "Jun seemed very mature when he calmly helped the lost child.",
+          "example_ko": "준은 길 잃은 아이를 침착하게 도울 때 매우 성숙해 보였다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "성숙하다, 익다",
+          "example_en": "These pears need another two weeks to mature on the tree.",
+          "example_ko": "이 배들은 나무에서 익으려면 2주가 더 필요하다."
+        }
+      ],
+      "example_en": "Jun seemed very mature when he calmly helped the lost child.",
+      "example_ko": "준은 길 잃은 아이를 침착하게 도울 때 매우 성숙해 보였다."
+    }
+  },
+  {
+    "word": "mike",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "microphone의 구어 표현",
+          "example_en": "The singer tapped the mike twice before the karaoke contest began.",
+          "example_ko": "가수는 노래방 대회가 시작되기 전에 마이크를 두 번 톡톡 쳤다."
+        }
+      ],
+      "example_en": "The singer tapped the mike twice before the karaoke contest began.",
+      "example_ko": "가수는 노래방 대회가 시작되기 전에 마이크를 두 번 톡톡 쳤다."
+    }
+  },
+  {
+    "word": "moment",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "아주 짧은 시간",
+          "example_en": "Wait a moment while I find my bus card in this messy bag.",
+          "example_ko": "이 지저분한 가방에서 버스 카드를 찾는 동안 잠깐만 기다려."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "특정한 때, 시점",
+          "example_en": "At that moment, the lights went out in the whole stadium.",
+          "example_ko": "바로 그때 경기장 전체의 불이 꺼졌다."
+        }
+      ],
+      "example_en": "Wait a moment while I find my bus card in this messy bag.",
+      "example_ko": "이 지저분한 가방에서 버스 카드를 찾는 동안 잠깐만 기다려."
+    }
+  },
+  {
+    "word": "mood",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "그때의 기분",
+          "example_en": "Sujin is in a great mood because her cat came home.",
+          "example_ko": "수진은 고양이가 집에 돌아와서 기분이 아주 좋다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(장소·집단의) 분위기",
+          "example_en": "The mood in the locker room was quiet after the loss.",
+          "example_ko": "패배 후 탈의실의 분위기는 조용했다."
+        }
+      ],
+      "example_en": "Sujin is in a great mood because her cat came home.",
+      "example_ko": "수진은 고양이가 집에 돌아와서 기분이 아주 좋다."
+    }
+  },
+  {
+    "word": "newspaper",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "신문",
+          "example_en": "Grandpa reads the newspaper with a magnifying glass every morning.",
+          "example_ko": "할아버지는 매일 아침 돋보기로 신문을 읽으신다."
+        }
+      ],
+      "example_en": "Grandpa reads the newspaper with a magnifying glass every morning.",
+      "example_ko": "할아버지는 매일 아침 돋보기로 신문을 읽으신다."
+    }
+  },
+  {
+    "word": "noise",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "시끄러운 소리, 소음",
+          "example_en": "The noise from the construction site woke the whole apartment building.",
+          "example_ko": "공사장 소음이 아파트 건물 전체를 깨웠다."
+        }
+      ],
+      "example_en": "The noise from the construction site woke the whole apartment building.",
+      "example_ko": "공사장 소음이 아파트 건물 전체를 깨웠다."
+    }
+  },
+  {
+    "word": "oesophagus",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "입에서 위로 가는 관",
+          "example_en": "A fish bone got stuck in Mark's oesophagus during dinner.",
+          "example_ko": "저녁 식사 중에 생선 가시가 마크의 식도에 걸렸다."
+        }
+      ],
+      "example_en": "A fish bone got stuck in Mark's oesophagus during dinner.",
+      "example_ko": "저녁 식사 중에 생선 가시가 마크의 식도에 걸렸다."
+    }
+  },
+  {
+    "word": "origin",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "시작, 기원",
+          "example_en": "Nobody knows the origin of the strange statue in the town square.",
+          "example_ko": "마을 광장에 있는 이상한 조각상의 기원은 아무도 모른다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "출신, 혈통",
+          "example_en": "Chef Rossi is proud of his Italian origin and his grandmother's recipes.",
+          "example_ko": "로시 셰프는 이탈리아 출신과 할머니의 요리법을 자랑스러워한다."
+        }
+      ],
+      "example_en": "Nobody knows the origin of the strange statue in the town square.",
+      "example_ko": "마을 광장에 있는 이상한 조각상의 기원은 아무도 모른다."
+    }
+  },
+  {
+    "word": "passive",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "수동적인, 소극적인",
+          "example_en": "Kevin stayed passive during the group project and let others decide everything.",
+          "example_ko": "케빈은 조별 과제 동안 소극적으로 있으면서 다른 사람들이 모든 것을 정하게 했다."
+        }
+      ],
+      "example_en": "Kevin stayed passive during the group project and let others decide everything.",
+      "example_ko": "케빈은 조별 과제 동안 소극적으로 있으면서 다른 사람들이 모든 것을 정하게 했다."
+    }
+  },
+  {
+    "word": "person",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "사람, 개인",
+          "example_en": "The first person to solve the puzzle wins a free movie ticket.",
+          "example_ko": "퍼즐을 가장 먼저 푸는 사람이 무료 영화표를 받는다."
+        }
+      ],
+      "example_en": "The first person to solve the puzzle wins a free movie ticket.",
+      "example_ko": "퍼즐을 가장 먼저 푸는 사람이 무료 영화표를 받는다."
+    }
+  },
+  {
+    "word": "piece",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "조각, 한 개, 작품",
+          "example_en": "Can I have the last piece of the strawberry cake?",
+          "example_ko": "딸기 케이크 마지막 조각을 내가 먹어도 될까?"
+        }
+      ],
+      "example_en": "Can I have the last piece of the strawberry cake?",
+      "example_ko": "딸기 케이크 마지막 조각을 내가 먹어도 될까?"
+    }
+  },
+  {
+    "word": "pilot",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "조종사, 비행사",
+          "example_en": "The pilot announced that we would land in Jeju in ten minutes.",
+          "example_ko": "조종사는 10분 후에 제주에 착륙한다고 알렸다."
+        },
+        {
+          "pos": "adjective",
+          "meaning_ko": "시범적인, 시험 삼아 하는",
+          "example_en": "Three schools in Incheon joined a pilot program for tablet textbooks.",
+          "example_ko": "인천의 세 학교가 태블릿 교과서 시범 사업에 참여했다."
+        }
+      ],
+      "example_en": "The pilot announced that we would land in Jeju in ten minutes.",
+      "example_ko": "조종사는 10분 후에 제주에 착륙한다고 알렸다."
+    }
+  },
+  {
+    "word": "player",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "선수, 참가자; 연주자",
+          "example_en": "The youngest player on the chess team beat the national champion.",
+          "example_ko": "체스팀의 가장 어린 선수가 전국 챔피언을 이겼다."
+        }
+      ],
+      "example_en": "The youngest player on the chess team beat the national champion.",
+      "example_ko": "체스팀의 가장 어린 선수가 전국 챔피언을 이겼다."
+    }
+  },
+  {
+    "word": "plunge",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "뛰어들다; 급락하다",
+          "example_en": "The kids plunged into the cold river on the hottest day of August.",
+          "example_ko": "아이들은 8월의 가장 더운 날 차가운 강으로 뛰어들었다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "급락; 뛰어듦",
+          "example_en": "The company saw a sharp plunge in sales after the scandal.",
+          "example_ko": "그 회사는 추문 이후 매출이 급락했다."
+        }
+      ],
+      "example_en": "The kids plunged into the cold river on the hottest day of August.",
+      "example_ko": "아이들은 8월의 가장 더운 날 차가운 강으로 뛰어들었다."
+    }
+  },
+  {
+    "word": "port",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "항구; (컴퓨터) 포트",
+          "example_en": "Fishing boats return to the port of Mokpo before sunrise.",
+          "example_ko": "고깃배들은 해 뜨기 전에 목포항으로 돌아온다."
+        }
+      ],
+      "example_en": "Fishing boats return to the port of Mokpo before sunrise.",
+      "example_ko": "고깃배들은 해 뜨기 전에 목포항으로 돌아온다."
+    }
+  },
+  {
+    "word": "portion",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "부분, (음식의) 1인분",
+          "example_en": "The restaurant in Insadong serves huge portions of bibimbap.",
+          "example_ko": "인사동의 그 식당은 비빔밥을 아주 푸짐하게 1인분씩 내준다."
+        }
+      ],
+      "example_en": "The restaurant in Insadong serves huge portions of bibimbap.",
+      "example_ko": "인사동의 그 식당은 비빔밥을 아주 푸짐하게 1인분씩 내준다."
+    }
+  },
+  {
+    "word": "potential",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "잠재력, 가능성",
+          "example_en": "Coach Han saw great potential in the shy new swimmer.",
+          "example_ko": "한 코치는 수줍은 신입 수영 선수에게서 큰 잠재력을 보았다."
+        },
+        {
+          "pos": "adjective",
+          "meaning_ko": "잠재적인, 가능성 있는",
+          "example_en": "The lifeguard warned us about potential danger from jellyfish.",
+          "example_ko": "인명 구조원은 해파리로 인한 잠재적 위험을 우리에게 경고했다."
+        }
+      ],
+      "example_en": "Coach Han saw great potential in the shy new swimmer.",
+      "example_ko": "한 코치는 수줍은 신입 수영 선수에게서 큰 잠재력을 보았다."
+    }
+  },
+  {
+    "word": "practical",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "실용적인, 현실적인",
+          "example_en": "A raincoat with many pockets is very practical for a hiking trip.",
+          "example_ko": "주머니가 많은 비옷은 등산 여행에 매우 실용적이다."
+        }
+      ],
+      "example_en": "A raincoat with many pockets is very practical for a hiking trip.",
+      "example_ko": "주머니가 많은 비옷은 등산 여행에 매우 실용적이다."
+    }
+  },
+  {
+    "word": "press",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "누르다; 압박하다",
+          "example_en": "Press the red button twice to start the old washing machine.",
+          "example_ko": "낡은 세탁기를 작동하려면 빨간 버튼을 두 번 누르세요."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "언론, 신문",
+          "example_en": "The press waited outside the stadium to interview the winning coach.",
+          "example_ko": "언론은 우승 감독을 인터뷰하려고 경기장 밖에서 기다렸다."
+        }
+      ],
+      "example_en": "Press the red button twice to start the old washing machine.",
+      "example_ko": "낡은 세탁기를 작동하려면 빨간 버튼을 두 번 누르세요."
+    }
+  },
+  {
+    "word": "psychology",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "마음과 행동을 연구하는 학문, 또는 사람의 심리",
+          "example_en": "Yerin wants to study psychology to understand why people fear spiders.",
+          "example_ko": "예린은 사람들이 왜 거미를 무서워하는지 이해하려고 심리학을 공부하고 싶어 한다."
+        }
+      ],
+      "example_en": "Yerin wants to study psychology to understand why people fear spiders.",
+      "example_ko": "예린은 사람들이 왜 거미를 무서워하는지 이해하려고 심리학을 공부하고 싶어 한다."
+    }
+  },
+  {
+    "word": "pursue",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "목표를 이루려 계속 노력하거나 쫓아가다",
+          "example_en": "After retiring, Mr. Choi pursued his dream of opening a bookshop.",
+          "example_ko": "은퇴 후 최 씨는 서점을 여는 꿈을 좇았다."
+        }
+      ],
+      "example_en": "After retiring, Mr. Choi pursued his dream of opening a bookshop.",
+      "example_ko": "은퇴 후 최 씨는 서점을 여는 꿈을 좇았다."
+    }
+  },
+  {
+    "word": "quite",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adverb",
+          "meaning_ko": "어느 정도 이상으로",
+          "example_en": "The water at Haeundae Beach was quite cold in early June.",
+          "example_ko": "6월 초 해운대 해변의 물은 꽤 차가웠다."
+        }
+      ],
+      "example_en": "The water at Haeundae Beach was quite cold in early June.",
+      "example_ko": "6월 초 해운대 해변의 물은 꽤 차가웠다."
+    }
+  },
+  {
+    "word": "realistic",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "실제로 가능하거나 현실과 비슷한",
+          "example_en": "Running ten kilometers in a week is not a realistic goal for beginners.",
+          "example_ko": "일주일 만에 10킬로미터를 달리는 것은 초보자에게 현실적인 목표가 아니다."
+        }
+      ],
+      "example_en": "Running ten kilometers in a week is not a realistic goal for beginners.",
+      "example_ko": "일주일 만에 10킬로미터를 달리는 것은 초보자에게 현실적인 목표가 아니다."
+    }
+  },
+  {
+    "word": "region",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "나라나 세계의 한 구역",
+          "example_en": "The Gangwon region is famous for potatoes and snowy ski resorts.",
+          "example_ko": "강원 지역은 감자와 눈 덮인 스키장으로 유명하다."
+        }
+      ],
+      "example_en": "The Gangwon region is famous for potatoes and snowy ski resorts.",
+      "example_ko": "강원 지역은 감자와 눈 덮인 스키장으로 유명하다."
+    }
+  },
+  {
+    "word": "render",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "verb",
+          "meaning_ko": "어떤 상태로 만들거나 서비스를 주다",
+          "example_en": "The heavy rain rendered the soccer field useless for a week.",
+          "example_ko": "폭우로 축구장은 일주일 동안 쓸 수 없게 되었다."
+        }
+      ],
+      "example_en": "The heavy rain rendered the soccer field useless for a week.",
+      "example_ko": "폭우로 축구장은 일주일 동안 쓸 수 없게 되었다."
+    }
+  },
+  {
+    "word": "resolution",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "굳은 결심 또는 문제의 해결",
+          "example_en": "Hyun's New Year's resolution is to read one novel every month.",
+          "example_ko": "현의 새해 결심은 매달 소설 한 권을 읽는 것이다."
+        }
+      ],
+      "example_en": "Hyun's New Year's resolution is to read one novel every month.",
+      "example_ko": "현의 새해 결심은 매달 소설 한 권을 읽는 것이다."
+    }
+  },
+  {
+    "word": "resort",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "휴가를 보내는 곳, 또는 마지막 수단",
+          "example_en": "We spent three lazy days at a beach resort in Bali.",
+          "example_ko": "우리는 발리의 해변 휴양지에서 느긋한 사흘을 보냈다."
+        }
+      ],
+      "example_en": "We spent three lazy days at a beach resort in Bali.",
+      "example_ko": "우리는 발리의 해변 휴양지에서 느긋한 사흘을 보냈다."
+    }
+  },
+  {
+    "word": "retail",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "소비자에게 직접 파는 것",
+          "example_en": "My cousin found her first job in retail at a shoe store.",
+          "example_ko": "내 사촌은 신발 가게에서 소매업 첫 일자리를 구했다."
+        }
+      ],
+      "example_en": "My cousin found her first job in retail at a shoe store.",
+      "example_ko": "내 사촌은 신발 가게에서 소매업 첫 일자리를 구했다."
+    }
+  },
+  {
+    "word": "retroactive",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "과거 시점부터 효력이 있는",
+          "example_en": "The teachers received a retroactive pay raise starting from last March.",
+          "example_ko": "교사들은 지난 3월부터 소급 적용되는 임금 인상을 받았다."
+        }
+      ],
+      "example_en": "The teachers received a retroactive pay raise starting from last March.",
+      "example_ko": "교사들은 지난 3월부터 소급 적용되는 임금 인상을 받았다."
+    }
+  },
+  {
+    "word": "scarf",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "목에 두르는 천",
+          "example_en": "Mom knitted me a green scarf before my trip to Harbin.",
+          "example_ko": "엄마는 내가 하얼빈으로 여행 가기 전에 초록색 목도리를 떠 주셨다."
+        }
+      ],
+      "example_en": "Mom knitted me a green scarf before my trip to Harbin.",
+      "example_ko": "엄마는 내가 하얼빈으로 여행 가기 전에 초록색 목도리를 떠 주셨다."
+    }
+  },
+  {
+    "word": "season",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "계절",
+          "example_en": "Autumn is the best season for hiking up Mount Seorak.",
+          "example_ko": "가을은 설악산을 오르기에 가장 좋은 계절이다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(특정 활동의) 시기, 시즌",
+          "example_en": "The baseball season starts in late March with a big parade.",
+          "example_ko": "야구 시즌은 3월 말에 큰 퍼레이드와 함께 시작된다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "양념하다",
+          "example_en": "Season the grilled mushrooms with salt and a little sesame oil.",
+          "example_ko": "구운 버섯을 소금과 참기름 약간으로 양념해라."
+        }
+      ],
+      "example_en": "Autumn is the best season for hiking up Mount Seorak.",
+      "example_ko": "가을은 설악산을 오르기에 가장 좋은 계절이다."
+    }
+  },
+  {
+    "word": "segment",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "부분, 조각",
+          "example_en": "Mira cut the orange into eight segments for the soccer team.",
+          "example_ko": "미라는 축구팀을 위해 오렌지를 여덟 조각으로 잘랐다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(시장·사회의) 계층, 부문",
+          "example_en": "Older adults are the fastest-growing segment of online shoppers.",
+          "example_ko": "노인층은 온라인 쇼핑객 중 가장 빠르게 늘고 있는 계층이다."
+        }
+      ],
+      "example_en": "Mira cut the orange into eight segments for the soccer team.",
+      "example_ko": "미라는 축구팀을 위해 오렌지를 여덟 조각으로 잘랐다."
+    }
+  },
+  {
+    "word": "shift",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "변화, 이동",
+          "example_en": "There was a sudden shift in the wind just before the sailing race.",
+          "example_ko": "요트 경주 직전에 바람이 갑자기 바뀌었다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "교대 근무 (시간)",
+          "example_en": "Nurse Jung works the night shift at the children's hospital.",
+          "example_ko": "정 간호사는 어린이 병원에서 야간 근무를 한다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "옮기다, 바꾸다",
+          "example_en": "Can you help me shift this heavy sofa closer to the window?",
+          "example_ko": "이 무거운 소파를 창문 쪽으로 옮기는 것 좀 도와줄래?"
+        }
+      ],
+      "example_en": "There was a sudden shift in the wind just before the sailing race.",
+      "example_ko": "요트 경주 직전에 바람이 갑자기 바뀌었다."
+    }
+  },
+  {
+    "word": "size",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "크기, 규모",
+          "example_en": "The size of the blue whale's heart surprised the visiting students.",
+          "example_ko": "대왕고래 심장의 크기는 견학 온 학생들을 놀라게 했다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(옷·신발의) 치수",
+          "example_en": "Do these sneakers come in a size 260?",
+          "example_ko": "이 운동화는 260 치수로 나오나요?"
+        }
+      ],
+      "example_en": "The size of the blue whale's heart surprised the visiting students.",
+      "example_ko": "대왕고래 심장의 크기는 견학 온 학생들을 놀라게 했다."
+    }
+  },
+  {
+    "word": "soap",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "비누",
+          "example_en": "Yuri makes lavender soap at home and sells it at the flea market.",
+          "example_ko": "유리는 집에서 라벤더 비누를 만들어 벼룩시장에서 판다."
+        }
+      ],
+      "example_en": "Yuri makes lavender soap at home and sells it at the flea market.",
+      "example_ko": "유리는 집에서 라벤더 비누를 만들어 벼룩시장에서 판다."
+    }
+  },
+  {
+    "word": "strict",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "(규칙·사람이) 엄격한",
+          "example_en": "Our swimming coach is strict about arriving five minutes early.",
+          "example_ko": "우리 수영 코치님은 5분 일찍 도착하는 것에 엄격하시다."
+        },
+        {
+          "pos": "adjective",
+          "meaning_ko": "(뜻이) 엄밀한, 정확한",
+          "example_en": "In the strict sense, a tomato is a fruit, not a vegetable.",
+          "example_ko": "엄밀한 의미에서 토마토는 채소가 아니라 과일이다."
+        }
+      ],
+      "example_en": "Our swimming coach is strict about arriving five minutes early.",
+      "example_ko": "우리 수영 코치님은 5분 일찍 도착하는 것에 엄격하시다."
+    }
+  },
+  {
+    "word": "subway",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "(미) 지하철",
+          "example_en": "Sumin left her umbrella on the subway to Gangnam this morning.",
+          "example_ko": "수민은 오늘 아침 강남행 지하철에 우산을 두고 내렸다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(영) 지하도",
+          "example_en": "In London, we used a subway to cross the busy road safely.",
+          "example_ko": "런던에서 우리는 붐비는 도로를 안전하게 건너려고 지하도를 이용했다."
+        }
+      ],
+      "example_en": "Sumin left her umbrella on the subway to Gangnam this morning.",
+      "example_ko": "수민은 오늘 아침 강남행 지하철에 우산을 두고 내렸다."
+    }
+  },
+  {
+    "word": "supplement",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "보충제",
+          "example_en": "The doctor told Grandpa to take a vitamin D supplement in winter.",
+          "example_ko": "의사는 할아버지께 겨울에 비타민 D 보충제를 드시라고 했다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "부록, 추가 요금",
+          "example_en": "The Sunday newspaper comes with a colorful travel supplement.",
+          "example_ko": "일요일 신문에는 화려한 여행 부록이 딸려 온다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "보충하다",
+          "example_en": "Jaemin supplements his allowance by walking his neighbor's dogs.",
+          "example_ko": "재민은 이웃의 개를 산책시켜 용돈을 보충한다."
+        }
+      ],
+      "example_en": "The doctor told Grandpa to take a vitamin D supplement in winter.",
+      "example_ko": "의사는 할아버지께 겨울에 비타민 D 보충제를 드시라고 했다."
+    }
+  },
+  {
+    "word": "tide",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "조수, 밀물과 썰물",
+          "example_en": "At low tide, we collected small crabs on the mudflats of Suncheon.",
+          "example_ko": "썰물 때 우리는 순천 갯벌에서 작은 게들을 잡았다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(여론 등의) 흐름",
+          "example_en": "The tide of public opinion turned against the new parking fee.",
+          "example_ko": "여론의 흐름이 새 주차 요금에 반대하는 쪽으로 돌아섰다."
+        }
+      ],
+      "example_en": "At low tide, we collected small crabs on the mudflats of Suncheon.",
+      "example_ko": "썰물 때 우리는 순천 갯벌에서 작은 게들을 잡았다."
+    }
+  },
+  {
+    "word": "vacant",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "adjective",
+          "meaning_ko": "비어 있는, 멍한",
+          "example_en": "The vacant shop next to the bakery will become a comic book cafe.",
+          "example_ko": "빵집 옆의 빈 가게는 만화 카페가 될 것이다."
+        }
+      ],
+      "example_en": "The vacant shop next to the bakery will become a comic book cafe.",
+      "example_ko": "빵집 옆의 빈 가게는 만화 카페가 될 것이다."
+    }
+  },
+  {
+    "word": "zip",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "지퍼",
+          "example_en": "The zip on Hojin's backpack broke during the field trip.",
+          "example_ko": "호진이의 배낭 지퍼가 현장 학습 도중에 고장 났다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "지퍼를 잠그다",
+          "example_en": "Zip your jacket up; the wind on the ferry is freezing.",
+          "example_ko": "재킷 지퍼를 올려. 여객선 위의 바람이 몹시 차가워."
+        }
+      ],
+      "example_en": "The zip on Hojin's backpack broke during the field trip.",
+      "example_ko": "호진이의 배낭 지퍼가 현장 학습 도중에 고장 났다."
+    }
+  }
+]

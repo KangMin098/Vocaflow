@@ -476,5 +476,19 @@
       ]
     }
   ],
-  "overlap_words": null
+  "overlap_words": {
+    "example_identical": [],
+    "note_identical": []
+  },
+  "overlap_payload": {
+    "checked_at_rows": 5272,
+    "found": 5272,
+    "target": 5272,
+    "counts": {
+      "example_identical": 0,
+      "example_ko_identical": 0,
+      "note_identical": 0,
+      "sense_example_identical": 0
+    }
+  }
 }

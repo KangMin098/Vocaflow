@@ -1,0 +1,1082 @@
+[
+ {
+  "word": "absorb",
+  "meaning_ko": "흡수하다, 몰두시키다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "(액체·열 등을) 빨아들이다"
+   }
+  ]
+ },
+ {
+  "word": "accept",
+  "meaning_ko": "받아들이다, 수락하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "(제안·선물 등을) 받아들이다"
+   }
+  ]
+ },
+ {
+  "word": "adult",
+  "meaning_ko": "성인, 어른",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "다 자란 사람"
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "성인의, 다 자란"
+   }
+  ]
+ },
+ {
+  "word": "advance",
+  "meaning_ko": "나아가다, 발전하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "앞으로 나아가다, 진보하다"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "진보, 발전, 전진"
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "사전의, 미리 하는"
+   }
+  ]
+ },
+ {
+  "word": "agency",
+  "meaning_ko": "대행사, (정부) 기관",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "특정 서비스를 제공하는 회사"
+   }
+  ]
+ },
+ {
+  "word": "amount",
+  "meaning_ko": "양, 액수",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(셀 수 없는 것의) 양"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(합계가) ~에 달하다(amount to)"
+   }
+  ]
+ },
+ {
+  "word": "aspect",
+  "meaning_ko": "측면, 면",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "어떤 것의 한 부분이나 특징"
+   }
+  ]
+ },
+ {
+  "word": "assert",
+  "meaning_ko": "주장하다, 단언하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "강하게 말하다"
+   }
+  ]
+ },
+ {
+  "word": "bilateral",
+  "meaning_ko": "쌍방의, 양측의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "쌍방의, 양측의"
+   }
+  ]
+ },
+ {
+  "word": "bill",
+  "meaning_ko": "청구서, 지폐, 법안",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "청구서, 계산서"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(미국) 지폐"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(의회의) 법안"
+   }
+  ]
+ },
+ {
+  "word": "brain",
+  "meaning_ko": "뇌, 두뇌",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "뇌, 두뇌"
+   }
+  ]
+ },
+ {
+  "word": "breath",
+  "meaning_ko": "숨, 호흡",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "숨, 호흡"
+   }
+  ]
+ },
+ {
+  "word": "cancer",
+  "meaning_ko": "암",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "암"
+   }
+  ]
+ },
+ {
+  "word": "capture",
+  "meaning_ko": "붙잡다, 포착하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "붙잡다, 포착하다"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(분위기를) 담아내다"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "포획, 체포"
+   }
+  ]
+ },
+ {
+  "word": "cement",
+  "meaning_ko": "시멘트",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "시멘트"
+   }
+  ]
+ },
+ {
+  "word": "church",
+  "meaning_ko": "교회, 예배",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "교회, 예배"
+   }
+  ]
+ },
+ {
+  "word": "code",
+  "meaning_ko": "암호, 규범, 코드",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "암호, 규범, 코드"
+   }
+  ]
+ },
+ {
+  "word": "confirm",
+  "meaning_ko": "확인하다, 확정하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "확인하다, 확정하다"
+   }
+  ]
+ },
+ {
+  "word": "contract",
+  "meaning_ko": "계약, 계약서",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "계약, 계약서"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "수축하다, (병에) 걸리다"
+   }
+  ]
+ },
+ {
+  "word": "defence",
+  "meaning_ko": "방어, 수비",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(영) 방어, 수비"
+   }
+  ]
+ },
+ {
+  "word": "elbow",
+  "meaning_ko": "팔꿈치",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "팔꿈치"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "팔꿈치로 밀치다"
+   }
+  ]
+ },
+ {
+  "word": "employ",
+  "meaning_ko": "고용하다, 사용하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "고용하다, 사용하다"
+   }
+  ]
+ },
+ {
+  "word": "end up",
+  "meaning_ko": "결국 ~하게 되다",
+  "senses": [
+   {
+    "pos": "phrasal_verb",
+    "meaning_ko": "결국 ~하게 되다"
+   }
+  ]
+ },
+ {
+  "word": "ending",
+  "meaning_ko": "결말, 끝",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "결말, 끝"
+   }
+  ]
+ },
+ {
+  "word": "enter",
+  "meaning_ko": "들어가다, 입력하다, 참가하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "들어가다, 입력하다, 참가하다"
+   }
+  ]
+ },
+ {
+  "word": "exclude",
+  "meaning_ko": "제외하다, 배제하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "제외하다, 배제하다"
+   }
+  ]
+ },
+ {
+  "word": "execute",
+  "meaning_ko": "실행하다, 처형하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "실행하다, 수행하다"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "처형하다"
+   }
+  ]
+ },
+ {
+  "word": "expel",
+  "meaning_ko": "퇴학시키다, 쫓아내다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "퇴학시키다, 쫓아내다"
+   }
+  ]
+ },
+ {
+  "word": "feature",
+  "meaning_ko": "특징, 기능, 특집 기사",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "특징, 기능, 특집 기사"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "특징으로 하다, 주연으로 하다, 등장하다"
+   }
+  ]
+ },
+ {
+  "word": "formal",
+  "meaning_ko": "격식을 차린, 공식적인",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "격식을 차린, 공식적인"
+   }
+  ]
+ },
+ {
+  "word": "friend",
+  "meaning_ko": "친구",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "친구"
+   }
+  ]
+ },
+ {
+  "word": "guitar",
+  "meaning_ko": "기타",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "기타"
+   }
+  ]
+ },
+ {
+  "word": "highway",
+  "meaning_ko": "고속도로, 간선 도로",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "고속도로, 간선 도로"
+   }
+  ]
+ },
+ {
+  "word": "hit",
+  "meaning_ko": "치다, 때리다, 부딪치다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "치다, 때리다, 부딪치다"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "히트작, 타격"
+   }
+  ]
+ },
+ {
+  "word": "hole",
+  "meaning_ko": "구멍",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "구멍"
+   }
+  ]
+ },
+ {
+  "word": "hospital",
+  "meaning_ko": "병원",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "병원"
+   }
+  ]
+ },
+ {
+  "word": "hot",
+  "meaning_ko": "뜨거운, 더운, 매운",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "뜨거운, 더운, 매운"
+   }
+  ]
+ },
+ {
+  "word": "hurt",
+  "meaning_ko": "다치게 하다, 아프다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "다치게 하다, 아프다"
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "다친, 상처받은"
+   }
+  ]
+ },
+ {
+  "word": "incident",
+  "meaning_ko": "사건, 일",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "사건, 일"
+   }
+  ]
+ },
+ {
+  "word": "infect",
+  "meaning_ko": "감염시키다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "감염시키다"
+   }
+  ]
+ },
+ {
+  "word": "innocent",
+  "meaning_ko": "무죄인, 순진한",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "무죄인, 순진한"
+   }
+  ]
+ },
+ {
+  "word": "internet",
+  "meaning_ko": "인터넷",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "인터넷"
+   }
+  ]
+ },
+ {
+  "word": "intervene",
+  "meaning_ko": "개입하다, 끼어들다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "개입하다, 끼어들다"
+   }
+  ]
+ },
+ {
+  "word": "invent",
+  "meaning_ko": "발명하다, 지어내다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "발명하다, 지어내다"
+   }
+  ]
+ },
+ {
+  "word": "judiciary",
+  "meaning_ko": "사법부",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "사법부"
+   }
+  ]
+ },
+ {
+  "word": "launch",
+  "meaning_ko": "시작하다, 출시하다, 발사하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "시작하다, 출시하다, 발사하다"
+   }
+  ]
+ },
+ {
+  "word": "lesson",
+  "meaning_ko": "수업, 교훈",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "수업, 교훈"
+   }
+  ]
+ },
+ {
+  "word": "letter",
+  "meaning_ko": "편지, 글자",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "편지, 글자"
+   }
+  ]
+ },
+ {
+  "word": "liaison",
+  "meaning_ko": "연락, 연락 담당자",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "연락, 연락 담당자"
+   }
+  ]
+ },
+ {
+  "word": "likely",
+  "meaning_ko": "~할 것 같은, 가능성 있는",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "~할 것 같은, 가능성 있는"
+   }
+  ]
+ },
+ {
+  "word": "lock",
+  "meaning_ko": "잠그다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "잠그다"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "자물쇠"
+   }
+  ]
+ },
+ {
+  "word": "magazine",
+  "meaning_ko": "잡지",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "잡지"
+   }
+  ]
+ },
+ {
+  "word": "manage",
+  "meaning_ko": "관리하다, 간신히 해내다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "관리하다, 간신히 해내다"
+   }
+  ]
+ },
+ {
+  "word": "mature",
+  "meaning_ko": "성숙한, 익은",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "성숙한, 익은"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "성숙하다, 익다"
+   }
+  ]
+ },
+ {
+  "word": "mike",
+  "meaning_ko": "마이크",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "microphone의 구어 표현"
+   }
+  ]
+ },
+ {
+  "word": "moment",
+  "meaning_ko": "순간, 잠깐, 시점",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "아주 짧은 시간"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "특정한 때, 시점"
+   }
+  ]
+ },
+ {
+  "word": "mood",
+  "meaning_ko": "기분, 분위기",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "그때의 기분"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(장소·집단의) 분위기"
+   }
+  ]
+ },
+ {
+  "word": "newspaper",
+  "meaning_ko": "신문",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "신문"
+   }
+  ]
+ },
+ {
+  "word": "noise",
+  "meaning_ko": "소음, 소리",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "시끄러운 소리, 소음"
+   }
+  ]
+ },
+ {
+  "word": "oesophagus",
+  "meaning_ko": "식도",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "입에서 위로 가는 관"
+   }
+  ]
+ },
+ {
+  "word": "origin",
+  "meaning_ko": "기원, 출신",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "시작, 기원"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "출신, 혈통"
+   }
+  ]
+ },
+ {
+  "word": "passive",
+  "meaning_ko": "수동적인, 소극적인",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "수동적인, 소극적인"
+   }
+  ]
+ },
+ {
+  "word": "person",
+  "meaning_ko": "사람, 개인",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "사람, 개인"
+   }
+  ]
+ },
+ {
+  "word": "piece",
+  "meaning_ko": "조각, 한 개, 작품",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "조각, 한 개, 작품"
+   }
+  ]
+ },
+ {
+  "word": "pilot",
+  "meaning_ko": "조종사, 비행사",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "조종사, 비행사"
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "시범적인, 시험 삼아 하는"
+   }
+  ]
+ },
+ {
+  "word": "player",
+  "meaning_ko": "선수, 참가자; 연주자",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "선수, 참가자; 연주자"
+   }
+  ]
+ },
+ {
+  "word": "plunge",
+  "meaning_ko": "뛰어들다; 급락하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "뛰어들다; 급락하다"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "급락; 뛰어듦"
+   }
+  ]
+ },
+ {
+  "word": "port",
+  "meaning_ko": "항구; (컴퓨터) 포트",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "항구; (컴퓨터) 포트"
+   }
+  ]
+ },
+ {
+  "word": "portion",
+  "meaning_ko": "부분, (음식의) 1인분",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "부분, (음식의) 1인분"
+   }
+  ]
+ },
+ {
+  "word": "potential",
+  "meaning_ko": "잠재력, 가능성",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "잠재력, 가능성"
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "잠재적인, 가능성 있는"
+   }
+  ]
+ },
+ {
+  "word": "practical",
+  "meaning_ko": "실용적인, 현실적인",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "실용적인, 현실적인"
+   }
+  ]
+ },
+ {
+  "word": "press",
+  "meaning_ko": "누르다; 압박하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "누르다; 압박하다"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "언론, 신문"
+   }
+  ]
+ },
+ {
+  "word": "psychology",
+  "meaning_ko": "심리학, 심리",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "마음과 행동을 연구하는 학문, 또는 사람의 심리"
+   }
+  ]
+ },
+ {
+  "word": "pursue",
+  "meaning_ko": "추구하다, 뒤쫓다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "목표를 이루려 계속 노력하거나 쫓아가다"
+   }
+  ]
+ },
+ {
+  "word": "quite",
+  "meaning_ko": "꽤, 상당히, 완전히",
+  "senses": [
+   {
+    "pos": "adverb",
+    "meaning_ko": "어느 정도 이상으로"
+   }
+  ]
+ },
+ {
+  "word": "realistic",
+  "meaning_ko": "현실적인, 사실적인",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "실제로 가능하거나 현실과 비슷한"
+   }
+  ]
+ },
+ {
+  "word": "region",
+  "meaning_ko": "지역, 지방",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "나라나 세계의 한 구역"
+   }
+  ]
+ },
+ {
+  "word": "render",
+  "meaning_ko": "만들다, 제공하다, 표현하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "어떤 상태로 만들거나 서비스를 주다"
+   }
+  ]
+ },
+ {
+  "word": "resolution",
+  "meaning_ko": "결심, 해결, 결의안, 해상도",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "굳은 결심 또는 문제의 해결"
+   }
+  ]
+ },
+ {
+  "word": "resort",
+  "meaning_ko": "휴양지, 의지할 수단",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "휴가를 보내는 곳, 또는 마지막 수단"
+   }
+  ]
+ },
+ {
+  "word": "retail",
+  "meaning_ko": "소매",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "소비자에게 직접 파는 것"
+   }
+  ]
+ },
+ {
+  "word": "retroactive",
+  "meaning_ko": "소급하는",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "과거 시점부터 효력이 있는"
+   }
+  ]
+ },
+ {
+  "word": "scarf",
+  "meaning_ko": "목도리, 스카프",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "목에 두르는 천"
+   }
+  ]
+ },
+ {
+  "word": "season",
+  "meaning_ko": "계절, 시즌",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "계절"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(특정 활동의) 시기, 시즌"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "양념하다"
+   }
+  ]
+ },
+ {
+  "word": "segment",
+  "meaning_ko": "부분, 구획",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "부분, 조각"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(시장·사회의) 계층, 부문"
+   }
+  ]
+ },
+ {
+  "word": "shift",
+  "meaning_ko": "변화, 교대 근무",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "변화, 이동"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "교대 근무 (시간)"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "옮기다, 바꾸다"
+   }
+  ]
+ },
+ {
+  "word": "size",
+  "meaning_ko": "크기, 치수",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "크기, 규모"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(옷·신발의) 치수"
+   }
+  ]
+ },
+ {
+  "word": "soap",
+  "meaning_ko": "비누",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "비누"
+   }
+  ]
+ },
+ {
+  "word": "strict",
+  "meaning_ko": "엄격한, 엄밀한",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "(규칙·사람이) 엄격한"
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "(뜻이) 엄밀한, 정확한"
+   }
+  ]
+ },
+ {
+  "word": "subway",
+  "meaning_ko": "지하철, 지하도",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(미) 지하철"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(영) 지하도"
+   }
+  ]
+ },
+ {
+  "word": "supplement",
+  "meaning_ko": "보충(물), 보조제",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "보충제"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "부록, 추가 요금"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "보충하다"
+   }
+  ]
+ },
+ {
+  "word": "tide",
+  "meaning_ko": "조수, 흐름, 경향",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "조수, 밀물과 썰물"
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(여론 등의) 흐름"
+   }
+  ]
+ },
+ {
+  "word": "vacant",
+  "meaning_ko": "비어 있는, 멍한",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "비어 있는, 멍한"
+   }
+  ]
+ },
+ {
+  "word": "zip",
+  "meaning_ko": "지퍼",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "지퍼"
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "지퍼를 잠그다"
+   }
+  ]
+ }
+]
