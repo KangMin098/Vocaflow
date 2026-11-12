@@ -1,0 +1,1383 @@
+[
+ {
+  "word": "criticize",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "A2",
+  "v_level": 5
+ },
+ {
+  "word": "crusade",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "crystallography",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "cult",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "cultivar",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "cultivation",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "curb",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "cytology",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "dactyl",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "dealer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "decathlete",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "decathlon",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 10
+ },
+ {
+  "word": "declaim",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "deduction",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "dejected",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "demise",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "demythologize",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "density",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "depth",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "desecrate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "designer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 2
+ },
+ {
+  "word": "deteriorate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "dial",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 7
+ },
+ {
+  "word": "digital",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 1
+ },
+ {
+  "word": "diplomacy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "directory",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "disagreeable",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "disastrous",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 8
+ },
+ {
+  "word": "discount",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 4
+ },
+ {
+  "word": "discovery",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 2
+ },
+ {
+  "word": "disjunction",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "dismal",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "dismissal",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "disordered",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "dispatch",
+  "primary_pos": "verb",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 7
+ },
+ {
+  "word": "dissimilar",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "diuretic",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "diversification",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "do time",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "do well",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "A2",
+  "v_level": 2
+ },
+ {
+  "word": "dome",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "domicile",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "donation",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 5
+ },
+ {
+  "word": "dormitory",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "dote on",
+  "primary_pos": "phrasal_verb",
+  "pos_set": [
+   "phrasal verb",
+   "phrasal_verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "doubtful",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "drape",
+  "primary_pos": "verb",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "driver",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "A1",
+  "v_level": 1
+ },
+ {
+  "word": "dromedary",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "dubious",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "duchy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "duke",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "eat in",
+  "primary_pos": "phrasal_verb",
+  "pos_set": [
+   "phrasal verb",
+   "phrasal_verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "ectoderm",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "ectotherm",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "edition",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "effuse",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "ejaculate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "elder",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 5
+ },
+ {
+  "word": "elderly",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "A2",
+  "v_level": 5
+ },
+ {
+  "word": "eldest",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "eloquent",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "embark",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "emblazon",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "encephalitis",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "encephalopathy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "endodontist",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "endogenous",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "endorsement",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "endothelial",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "enlightenment",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "enteral",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "enteric",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "enthusiast",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 8
+ },
+ {
+  "word": "entropy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "enzymatic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "epic",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "epidermal",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "epoch",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "erudite",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "erythrocyte",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "estimable",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "eunuch",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "exchequer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "excitement",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "excommunicate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "exculpate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "exile",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "exogenous",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "exonerate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "exotica",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "experimental",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "explosive",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "extrinsic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "fantasy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "feasible",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "federation",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "feminism",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "feminist",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "fibroblast",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "fibromyalgia",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "flour",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "A2",
+  "v_level": 5
+ },
+ {
+  "word": "fluctuate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "fly high",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "folly",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "foolish",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 7
+ },
+ {
+  "word": "for rent",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "forge",
+  "primary_pos": "verb",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "foundationalism",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "fragile",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 6
+ },
+ {
+  "word": "franchise",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "frank",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "A2",
+  "v_level": 9
+ },
+ {
+  "word": "frantic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "fraternal",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "fraternity",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "frenetic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "fresher",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 4
+ },
+ {
+  "word": "friar",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "friday",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adverb",
+   "noun"
+  ],
+  "cefr_level": "A1",
+  "v_level": 2
+ },
+ {
+  "word": "friendship",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "A2",
+  "v_level": 4
+ },
+ {
+  "word": "fugitive",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "gallon",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 8
+ },
+ {
+  "word": "gamete",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "gastritis",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "genocide",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "genus",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "geographical",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "geologist",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "geometric",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "gerontology",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "glaucoma",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "glomerulonephritis",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "gloss",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "glossary",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 4
+ },
+ {
+  "word": "glossy",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "glycol",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "go far",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "go spare",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "golden",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "A2",
+  "v_level": 4
+ },
+ {
+  "word": "granuloma",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "gynaecology",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "gyrate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "gyro",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "gyrus",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "haemoglobin",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "harmful",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "A2",
+  "v_level": 4
+ },
+ {
+  "word": "harmless",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "hatch",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 8
+ },
+ {
+  "word": "headline",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "heliocentric",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ }
+]

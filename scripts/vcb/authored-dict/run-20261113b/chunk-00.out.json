@@ -1,0 +1,3759 @@
+[
+ {
+  "word": "aberrant",
+  "primary_pos": "adjective",
+  "meaning_ko": "정상에서 벗어난, 일탈한 사람",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "정상·기준에서 벗어난",
+    "example_en": "The lab flagged one aberrant reading from the overnight sensor.",
+    "example_ko": "연구실은 밤사이 센서에서 나온 비정상 수치 하나를 표시했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(정상에서) 벗어난 사람·것",
+    "example_en": "Statisticians removed the single aberrant from the survey sample.",
+    "example_ko": "통계학자들은 설문 표본에서 유일한 이상치를 제거했다."
+   }
+  ],
+  "example_en": "The lab flagged one aberrant reading from the overnight sensor.",
+  "example_ko": "연구실은 밤사이 센서에서 나온 비정상 수치 하나를 표시했다.",
+  "synonyms": [
+   "deviant",
+   "anomalous"
+  ],
+  "collocations": [
+   "aberrant behavior",
+   "aberrant result"
+  ],
+  "korean_learner_note": "일시적 실수보다 정상 범위를 벗어난 비정상성을 강조한다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "abysmal",
+  "primary_pos": "adjective",
+  "meaning_ko": "형편없는, 최악의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "몹시 형편없는",
+    "example_en": "The team's abysmal defense let in six goals before halftime.",
+    "example_ko": "그 팀의 형편없는 수비는 전반전 전에 여섯 골을 내주었다."
+   }
+  ],
+  "example_en": "The team's abysmal defense let in six goals before halftime.",
+  "example_ko": "그 팀의 형편없는 수비는 전반전 전에 여섯 골을 내주었다.",
+  "synonyms": [
+   "dreadful",
+   "appalling"
+  ],
+  "collocations": [
+   "abysmal failure",
+   "abysmal performance"
+  ],
+  "korean_learner_note": "bad 보다 훨씬 강한 비난이다.",
+  "confidence": "high"
+ },
+ {
+  "word": "accessibility",
+  "primary_pos": "noun",
+  "meaning_ko": "접근성, 이용 편의성",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(장소·서비스에) 접근·이용하기 쉬움",
+    "example_en": "The museum added ramps to improve accessibility for wheelchair users.",
+    "example_ko": "박물관은 휠체어 이용자의 접근성을 높이려고 경사로를 설치했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(내용을) 이해하기 쉬움",
+    "example_en": "The accessibility of her writing attracted readers who disliked science.",
+    "example_ko": "그녀 글의 쉬움은 과학을 싫어하던 독자들도 끌어들였다."
+   }
+  ],
+  "example_en": "The museum added ramps to improve accessibility for wheelchair users.",
+  "example_ko": "박물관은 휠체어 이용자의 접근성을 높이려고 경사로를 설치했다.",
+  "synonyms": [],
+  "collocations": [
+   "web accessibility",
+   "improve accessibility"
+  ],
+  "korean_learner_note": "장애인 이용 편의를 뜻하는 경우가 많다.",
+  "confidence": "high"
+ },
+ {
+  "word": "accession",
+  "primary_pos": "noun",
+  "meaning_ko": "즉위, 취임, (조약) 가입, 소장품 추가",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(왕위·직위에) 오름",
+    "example_en": "Coins were redesigned after the young king's accession in 1820.",
+    "example_ko": "1820년 젊은 왕이 즉위한 뒤 동전 도안이 새로 바뀌었다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(조약·기구) 가입",
+    "example_en": "The country's accession to the trade bloc took ten years of talks.",
+    "example_ko": "그 나라가 무역권에 가입하기까지 10년의 협상이 걸렸다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(도서관·박물관) 새 소장품",
+    "example_en": "Each new accession receives a number before it goes on the shelf.",
+    "example_ko": "새로 들어온 소장품마다 진열 전에 번호가 붙는다."
+   }
+  ],
+  "example_en": "Coins were redesigned after the young king's accession in 1820.",
+  "example_ko": "1820년 젊은 왕이 즉위한 뒤 동전 도안이 새로 바뀌었다.",
+  "synonyms": [],
+  "collocations": [
+   "accession to the throne",
+   "accession talks"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "accessory",
+  "primary_pos": "noun",
+  "meaning_ko": "액세서리, 부속품, 공범; 부수적인",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "부속품, 장신구",
+    "example_en": "She bought a phone case and two other accessories at the airport.",
+    "example_ko": "그녀는 공항에서 휴대폰 케이스와 다른 액세서리 두 개를 샀다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(범죄의) 공범, 방조자",
+    "example_en": "The driver was charged as an accessory to the bank robbery.",
+    "example_ko": "운전자는 은행 강도의 방조범으로 기소되었다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "부수적인, 보조의",
+    "example_en": "The accessory muscles help you breathe during heavy exercise.",
+    "example_ko": "보조 근육은 격한 운동 중 호흡을 돕는다."
+   }
+  ],
+  "example_en": "She bought a phone case and two other accessories at the airport.",
+  "example_ko": "그녀는 공항에서 휴대폰 케이스와 다른 액세서리 두 개를 샀다.",
+  "synonyms": [],
+  "collocations": [
+   "fashion accessory",
+   "accessory to murder"
+  ],
+  "korean_learner_note": "범죄의 '공범' 뜻도 있다.",
+  "confidence": "high"
+ },
+ {
+  "word": "accountability",
+  "primary_pos": "noun",
+  "meaning_ko": "책임, 책무성",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(결과에 대한) 해명 책임",
+    "example_en": "Voters demanded accountability after the bridge collapsed a second time.",
+    "example_ko": "다리가 두 번째로 무너지자 유권자들은 책임 소재를 요구했다."
+   }
+  ],
+  "example_en": "Voters demanded accountability after the bridge collapsed a second time.",
+  "example_ko": "다리가 두 번째로 무너지자 유권자들은 책임 소재를 요구했다.",
+  "synonyms": [
+   "responsibility",
+   "answerability"
+  ],
+  "collocations": [
+   "public accountability",
+   "hold to accountability"
+  ],
+  "korean_learner_note": "결과에 대해 설명·해명할 의무를 강조한다.",
+  "confidence": "high"
+ },
+ {
+  "word": "achievement",
+  "primary_pos": "noun",
+  "meaning_ko": "성취, 업적",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "성취, 업적",
+    "example_en": "Finishing the marathon with a broken toe was her proudest achievement.",
+    "example_ko": "발가락이 부러진 채 마라톤을 완주한 것이 그녀의 가장 자랑스러운 업적이었다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "성취(하는 일), 달성",
+    "example_en": "Reading scores showed the achievement of goals set two years earlier.",
+    "example_ko": "읽기 점수는 2년 전에 세운 목표의 달성을 보여 주었다."
+   }
+  ],
+  "example_en": "Finishing the marathon with a broken toe was her proudest achievement.",
+  "example_ko": "발가락이 부러진 채 마라톤을 완주한 것이 그녀의 가장 자랑스러운 업적이었다.",
+  "synonyms": [
+   "accomplishment",
+   "feat"
+  ],
+  "collocations": [
+   "sense of achievement",
+   "academic achievement"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "acquiesce",
+  "primary_pos": "verb",
+  "meaning_ko": "(마지못해) 따르다, 묵인하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "마지못해 동의·묵인하다",
+    "example_en": "After hours of pleading, the landlord acquiesced and fixed the heater.",
+    "example_ko": "몇 시간 사정한 끝에 집주인은 마지못해 히터를 고쳐 주었다."
+   }
+  ],
+  "example_en": "After hours of pleading, the landlord acquiesced and fixed the heater.",
+  "example_ko": "몇 시간 사정한 끝에 집주인은 마지못해 히터를 고쳐 주었다.",
+  "synonyms": [
+   "consent",
+   "comply"
+  ],
+  "collocations": [
+   "acquiesce in",
+   "acquiesce to"
+  ],
+  "korean_learner_note": "동의라기보다 반대하지 않고 받아들이는 것이다.",
+  "confidence": "high"
+ },
+ {
+  "word": "acquit",
+  "primary_pos": "verb",
+  "meaning_ko": "무죄로 하다; 처신하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "무죄를 선고하다",
+    "example_en": "The jury acquitted the nurse of all charges after a short deliberation.",
+    "example_ko": "배심원단은 짧은 평의 끝에 간호사의 모든 혐의에 무죄를 선고했다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(oneself) 처신하다, 해내다",
+    "example_en": "The rookie acquitted himself well in his first televised debate.",
+    "example_ko": "그 신인은 첫 텔레비전 토론에서 제 몫을 잘 해냈다."
+   }
+  ],
+  "example_en": "The jury acquitted the nurse of all charges after a short deliberation.",
+  "example_ko": "배심원단은 짧은 평의 끝에 간호사의 모든 혐의에 무죄를 선고했다.",
+  "synonyms": [
+   "clear",
+   "exonerate"
+  ],
+  "collocations": [
+   "be acquitted of"
+  ],
+  "korean_learner_note": "'acquit oneself well'은 '잘 해내다'라는 뜻이다.",
+  "confidence": "high"
+ },
+ {
+  "word": "acromegaly",
+  "primary_pos": "noun",
+  "meaning_ko": "말단 비대증",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "말단 비대증",
+    "example_en": "A pituitary tumor caused his acromegaly, enlarging his hands and jaw.",
+    "example_ko": "뇌하수체 종양이 그의 말단 비대증을 일으켜 손과 턱이 커졌다."
+   }
+  ],
+  "example_en": "A pituitary tumor caused his acromegaly, enlarging his hands and jaw.",
+  "example_ko": "뇌하수체 종양이 그의 말단 비대증을 일으켜 손과 턱이 커졌다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "성장호르몬 과다로 손발·얼굴뼈가 커지는 병.",
+  "confidence": "low"
+ },
+ {
+  "word": "acrostic",
+  "primary_pos": "noun",
+  "meaning_ko": "이합체 시; 이합체의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "이합체 시",
+    "example_en": "The first letters of her acrostic spelled her grandmother's name.",
+    "example_ko": "그녀가 쓴 이합체 시의 첫 글자들은 할머니의 이름이 되었다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "이합체 형식의",
+    "example_en": "Students wrote acrostic poems using the word SPRING.",
+    "example_ko": "학생들은 SPRING이라는 낱말로 이합체 시를 썼다."
+   }
+  ],
+  "example_en": "The first letters of her acrostic spelled her grandmother's name.",
+  "example_ko": "그녀가 쓴 이합체 시의 첫 글자들은 할머니의 이름이 되었다.",
+  "synonyms": [],
+  "collocations": [
+   "acrostic poem"
+  ],
+  "korean_learner_note": "각 행 첫 글자를 모으면 낱말이 되는 형식.",
+  "confidence": "medium"
+ },
+ {
+  "word": "adenocarcinoma",
+  "primary_pos": "noun",
+  "meaning_ko": "선암",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(분비샘 조직의) 선암",
+    "example_en": "The biopsy confirmed an adenocarcinoma in the lining of the colon.",
+    "example_ko": "조직 검사로 대장 내벽의 선암이 확인되었다."
+   }
+  ],
+  "example_en": "The biopsy confirmed an adenocarcinoma in the lining of the colon.",
+  "example_ko": "조직 검사로 대장 내벽의 선암이 확인되었다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "adoption",
+  "primary_pos": "noun",
+  "meaning_ko": "입양, 채택",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "입양",
+    "example_en": "The couple waited three years for their adoption to be approved.",
+    "example_ko": "그 부부는 입양이 승인되기까지 3년을 기다렸다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(방법·생각의) 채택, 도입",
+    "example_en": "Rapid adoption of electric buses cut the city's diesel use.",
+    "example_ko": "전기 버스의 빠른 도입으로 그 도시의 경유 사용량이 줄었다."
+   }
+  ],
+  "example_en": "The couple waited three years for their adoption to be approved.",
+  "example_ko": "그 부부는 입양이 승인되기까지 3년을 기다렸다.",
+  "synonyms": [
+   "adopting",
+   "acceptance"
+  ],
+  "collocations": [
+   "adoption agency",
+   "widespread adoption"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "adverb",
+  "primary_pos": "noun",
+  "meaning_ko": "부사",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "부사",
+    "example_en": "In \"she sang softly,\" the word softly is an adverb.",
+    "example_ko": "\"그녀는 부드럽게 노래했다\"에서 softly는 부사다."
+   }
+  ],
+  "example_en": "In \"she sang softly,\" the word softly is an adverb.",
+  "example_ko": "\"그녀는 부드럽게 노래했다\"에서 softly는 부사다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "aerial",
+  "primary_pos": "adjective",
+  "meaning_ko": "공중의, 항공의; 안테나",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "공중의, 항공의",
+    "example_en": "An aerial photograph revealed the outline of a buried Roman fort.",
+    "example_ko": "항공 사진에서 묻혀 있던 로마 요새의 윤곽이 드러났다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(영) 안테나",
+    "example_en": "Wind bent the television aerial on our roof.",
+    "example_ko": "바람에 지붕의 텔레비전 안테나가 휘었다."
+   }
+  ],
+  "example_en": "An aerial photograph revealed the outline of a buried Roman fort.",
+  "example_ko": "항공 사진에서 묻혀 있던 로마 요새의 윤곽이 드러났다.",
+  "synonyms": [],
+  "collocations": [
+   "aerial photograph",
+   "aerial view"
+  ],
+  "korean_learner_note": "영국 영어에서 명사는 '안테나'다.",
+  "confidence": "high"
+ },
+ {
+  "word": "aerospace",
+  "primary_pos": "noun",
+  "meaning_ko": "항공우주 (산업); 항공우주의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "항공우주 산업·분야",
+    "example_en": "She left banking to work in aerospace, designing satellite parts.",
+    "example_ko": "그녀는 은행을 그만두고 항공우주 분야에서 위성 부품을 설계했다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "항공우주의",
+    "example_en": "The aerospace company tested a new engine in the desert.",
+    "example_ko": "그 항공우주 회사는 사막에서 새 엔진을 시험했다."
+   }
+  ],
+  "example_en": "She left banking to work in aerospace, designing satellite parts.",
+  "example_ko": "그녀는 은행을 그만두고 항공우주 분야에서 위성 부품을 설계했다.",
+  "synonyms": [],
+  "collocations": [
+   "aerospace industry",
+   "aerospace engineer"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "affirmative",
+  "primary_pos": "adjective",
+  "meaning_ko": "긍정의, 찬성의; 긍정",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "긍정하는, 찬성의",
+    "example_en": "The pilot gave an affirmative nod, and the crew closed the doors.",
+    "example_ko": "조종사가 긍정의 끄덕임을 보이자 승무원들이 문을 닫았다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "긍정(의 대답)",
+    "example_en": "Asked if he had seen the thief, he answered in the affirmative.",
+    "example_ko": "도둑을 보았냐는 질문에 그는 그렇다고 대답했다."
+   }
+  ],
+  "example_en": "The pilot gave an affirmative nod, and the crew closed the doors.",
+  "example_ko": "조종사가 긍정의 끄덕임을 보이자 승무원들이 문을 닫았다.",
+  "synonyms": [
+   "positive"
+  ],
+  "collocations": [
+   "affirmative action",
+   "in the affirmative"
+  ],
+  "korean_learner_note": "'answer in the affirmative' 는 '그렇다고 답하다'.",
+  "confidence": "high"
+ },
+ {
+  "word": "allele",
+  "primary_pos": "noun",
+  "meaning_ko": "대립 유전자",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "대립 유전자",
+    "example_en": "Each parent passes one allele for eye color to the child.",
+    "example_ko": "부모는 각각 눈 색깔에 관한 대립 유전자 하나를 자녀에게 물려준다."
+   }
+  ],
+  "example_en": "Each parent passes one allele for eye color to the child.",
+  "example_ko": "부모는 각각 눈 색깔에 관한 대립 유전자 하나를 자녀에게 물려준다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "altar",
+  "primary_pos": "noun",
+  "meaning_ko": "제단",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(교회·신전의) 제단",
+    "example_en": "Candles flickered on the altar during the midnight service.",
+    "example_ko": "자정 예배 동안 제단 위의 초가 깜박였다."
+   }
+  ],
+  "example_en": "Candles flickered on the altar during the midnight service.",
+  "example_ko": "자정 예배 동안 제단 위의 초가 깜박였다.",
+  "synonyms": [],
+  "collocations": [
+   "church altar",
+   "at the altar"
+  ],
+  "korean_learner_note": "alter(바꾸다)와 철자가 다르다.",
+  "confidence": "high"
+ },
+ {
+  "word": "amphitheatre",
+  "primary_pos": "noun",
+  "meaning_ko": "원형 극장, 계단식 강당",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "원형 극장",
+    "example_en": "Tourists sat on the stone steps of the ancient amphitheatre.",
+    "example_ko": "관광객들은 고대 원형 극장의 돌계단에 앉았다."
+   }
+  ],
+  "example_en": "Tourists sat on the stone steps of the ancient amphitheatre.",
+  "example_ko": "관광객들은 고대 원형 극장의 돌계단에 앉았다.",
+  "synonyms": [
+   "arena"
+  ],
+  "collocations": [
+   "Roman amphitheatre"
+  ],
+  "korean_learner_note": "미국식 철자는 amphitheater.",
+  "confidence": "high"
+ },
+ {
+  "word": "ampoule",
+  "primary_pos": "noun",
+  "meaning_ko": "앰풀(주사약 유리병)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(주사약용) 앰풀",
+    "example_en": "The nurse snapped open the glass ampoule and filled the syringe.",
+    "example_ko": "간호사는 유리 앰풀을 똑 부러뜨려 열고 주사기를 채웠다."
+   }
+  ],
+  "example_en": "The nurse snapped open the glass ampoule and filled the syringe.",
+  "example_ko": "간호사는 유리 앰풀을 똑 부러뜨려 열고 주사기를 채웠다.",
+  "synonyms": [
+   "vial"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "ampulla",
+  "primary_pos": "noun",
+  "meaning_ko": "팽대부; (고대) 단지",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(해부) 관의 팽대부",
+    "example_en": "The stone was lodged near the ampulla of the bile duct.",
+    "example_ko": "결석은 담관 팽대부 근처에 박혀 있었다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(고대의) 목 좁은 병",
+    "example_en": "Pilgrims carried holy oil home in small clay ampullae.",
+    "example_ko": "순례자들은 작은 점토 병에 성유를 담아 집으로 가져갔다."
+   }
+  ],
+  "example_en": "The stone was lodged near the ampulla of the bile duct.",
+  "example_ko": "결석은 담관 팽대부 근처에 박혀 있었다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "해부학 용어로 주로 쓴다.",
+  "confidence": "low"
+ },
+ {
+  "word": "anadromous",
+  "primary_pos": "adjective",
+  "meaning_ko": "소하성의(바다에서 강으로 올라와 산란하는)",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "소하성의",
+    "example_en": "Salmon are anadromous, returning upstream to spawn.",
+    "example_ko": "연어는 소하성이라서 알을 낳으러 강을 거슬러 돌아온다."
+   }
+  ],
+  "example_en": "Salmon are anadromous, returning upstream to spawn.",
+  "example_ko": "연어는 소하성이라서 알을 낳으러 강을 거슬러 돌아온다.",
+  "synonyms": [],
+  "collocations": [
+   "anadromous fish"
+  ],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "anaesthetic",
+  "primary_pos": "noun",
+  "meaning_ko": "마취제; 마취의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "마취제",
+    "example_en": "The dentist gave her a local anaesthetic before pulling the tooth.",
+    "example_ko": "치과의사는 이를 뽑기 전에 그녀에게 국소 마취제를 놓았다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "마취의, 마취 효과가 있는",
+    "example_en": "The cream has a mild anaesthetic effect on insect bites.",
+    "example_ko": "그 크림은 벌레 물린 곳에 약한 마취 효과가 있다."
+   }
+  ],
+  "example_en": "The dentist gave her a local anaesthetic before pulling the tooth.",
+  "example_ko": "치과의사는 이를 뽑기 전에 그녀에게 국소 마취제를 놓았다.",
+  "synonyms": [
+   "anesthetic"
+  ],
+  "collocations": [
+   "general anaesthetic",
+   "local anaesthetic"
+  ],
+  "korean_learner_note": "미국식 철자는 anesthetic.",
+  "confidence": "high"
+ },
+ {
+  "word": "anagogic",
+  "primary_pos": "adjective",
+  "meaning_ko": "신비적·영적 해석의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "(본문의) 영적·신비적 해석의",
+    "example_en": "The monk read the poem's journey as an anagogic image of the soul.",
+    "example_ko": "그 수도사는 시 속의 여정을 영혼에 대한 영적 상징으로 읽었다."
+   }
+  ],
+  "example_en": "The monk read the poem's journey as an anagogic image of the soul.",
+  "example_ko": "그 수도사는 시 속의 여정을 영혼에 대한 영적 상징으로 읽었다.",
+  "synonyms": [],
+  "collocations": [
+   "anagogic meaning"
+  ],
+  "korean_learner_note": "중세 성서 해석의 네 층위 중 하나.",
+  "confidence": "low"
+ },
+ {
+  "word": "analgesic",
+  "primary_pos": "noun",
+  "meaning_ko": "진통제; 진통의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "진통제",
+    "example_en": "The doctor prescribed a mild analgesic for her sprained wrist.",
+    "example_ko": "의사는 삔 손목 때문에 그녀에게 약한 진통제를 처방했다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "통증을 줄이는",
+    "example_en": "Willow bark was valued for its analgesic properties.",
+    "example_ko": "버드나무 껍질은 진통 효과로 귀하게 여겨졌다."
+   }
+  ],
+  "example_en": "The doctor prescribed a mild analgesic for her sprained wrist.",
+  "example_ko": "의사는 삔 손목 때문에 그녀에게 약한 진통제를 처방했다.",
+  "synonyms": [
+   "painkiller"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "anaphylaxis",
+  "primary_pos": "noun",
+  "meaning_ko": "아나필락시스(급성 과민 반응)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "아나필락시스",
+    "example_en": "A single peanut triggered anaphylaxis, and he needed an injection.",
+    "example_ko": "땅콩 한 알이 아나필락시스를 일으켜 그는 주사를 맞아야 했다."
+   }
+  ],
+  "example_en": "A single peanut triggered anaphylaxis, and he needed an injection.",
+  "example_ko": "땅콩 한 알이 아나필락시스를 일으켜 그는 주사를 맞아야 했다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "anastomosis",
+  "primary_pos": "noun",
+  "meaning_ko": "문합(관·혈관의 연결)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(혈관·장의) 문합",
+    "example_en": "Surgeons performed an anastomosis to rejoin the two ends of the bowel.",
+    "example_ko": "외과의들은 장의 두 끝을 다시 잇는 문합술을 했다."
+   }
+  ],
+  "example_en": "Surgeons performed an anastomosis to rejoin the two ends of the bowel.",
+  "example_ko": "외과의들은 장의 두 끝을 다시 잇는 문합술을 했다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "androgen",
+  "primary_pos": "noun",
+  "meaning_ko": "안드로겐(남성 호르몬)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "안드로겐",
+    "example_en": "Testosterone is the best-known androgen in the human body.",
+    "example_ko": "테스토스테론은 인체에서 가장 잘 알려진 안드로겐이다."
+   }
+  ],
+  "example_en": "Testosterone is the best-known androgen in the human body.",
+  "example_ko": "테스토스테론은 인체에서 가장 잘 알려진 안드로겐이다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "androgyne",
+  "primary_pos": "noun",
+  "meaning_ko": "양성구유자, 남녀 양성의 사람",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "남녀 양성의 특징을 지닌 사람",
+    "example_en": "In the myth, the first humans were androgynes later split in two.",
+    "example_ko": "그 신화에서 최초의 인간은 양성구유자였는데 나중에 둘로 갈라졌다."
+   }
+  ],
+  "example_en": "In the myth, the first humans were androgynes later split in two.",
+  "example_ko": "그 신화에서 최초의 인간은 양성구유자였는데 나중에 둘로 갈라졌다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "android",
+  "primary_pos": "noun",
+  "meaning_ko": "안드로이드(인간형 로봇)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "인간형 로봇",
+    "example_en": "The film's android learns to lie in order to protect a child.",
+    "example_ko": "그 영화의 안드로이드는 아이를 지키려고 거짓말하는 법을 배운다."
+   }
+  ],
+  "example_en": "The film's android learns to lie in order to protect a child.",
+  "example_ko": "그 영화의 안드로이드는 아이를 지키려고 거짓말하는 법을 배운다.",
+  "synonyms": [
+   "humanoid",
+   "robot"
+  ],
+  "collocations": [],
+  "korean_learner_note": "대문자 Android 는 운영체제 이름.",
+  "confidence": "medium"
+ },
+ {
+  "word": "anecdote",
+  "primary_pos": "noun",
+  "meaning_ko": "일화",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(짧은) 일화",
+    "example_en": "Grandpa opened every dinner with an anecdote about his navy days.",
+    "example_ko": "할아버지는 저녁 식사 때마다 해군 시절 일화로 말문을 여셨다."
+   }
+  ],
+  "example_en": "Grandpa opened every dinner with an anecdote about his navy days.",
+  "example_ko": "할아버지는 저녁 식사 때마다 해군 시절 일화로 말문을 여셨다.",
+  "synonyms": [
+   "story",
+   "tale"
+  ],
+  "collocations": [
+   "amusing anecdote"
+  ],
+  "korean_learner_note": "개인 경험의 짧은 이야기, 근거로는 약하다는 뉘앙스도 있다.",
+  "confidence": "high"
+ },
+ {
+  "word": "angiogram",
+  "primary_pos": "noun",
+  "meaning_ko": "혈관 조영 사진",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "혈관 조영 사진",
+    "example_en": "The angiogram showed a narrowed artery near his heart.",
+    "example_ko": "혈관 조영 사진에서 그의 심장 근처 동맥이 좁아진 것이 보였다."
+   }
+  ],
+  "example_en": "The angiogram showed a narrowed artery near his heart.",
+  "example_ko": "혈관 조영 사진에서 그의 심장 근처 동맥이 좁아진 것이 보였다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "angiosperm",
+  "primary_pos": "noun",
+  "meaning_ko": "속씨식물",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "속씨식물",
+    "example_en": "Roses, wheat and oak trees are all angiosperms.",
+    "example_ko": "장미, 밀, 참나무는 모두 속씨식물이다."
+   }
+  ],
+  "example_en": "Roses, wheat and oak trees are all angiosperms.",
+  "example_ko": "장미, 밀, 참나무는 모두 속씨식물이다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "씨가 씨방에 싸인 꽃 피는 식물.",
+  "confidence": "low"
+ },
+ {
+  "word": "animate",
+  "primary_pos": "verb",
+  "meaning_ko": "생기를 불어넣다, 동영상으로 만들다; 살아 있는",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "활기를 불어넣다",
+    "example_en": "A brass band animated the otherwise quiet street fair.",
+    "example_ko": "브라스 밴드가 조용했을 거리 장터에 활기를 불어넣었다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(그림을) 움직이게 만들다",
+    "example_en": "She animated the cat drawing frame by frame on her tablet.",
+    "example_ko": "그녀는 태블릿에서 고양이 그림을 한 장씩 움직이게 만들었다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "살아 있는, 생명이 있는",
+    "example_en": "Children learn early to tell animate things from stones and chairs.",
+    "example_ko": "아이들은 일찍부터 살아 있는 것과 돌·의자를 구분하게 된다."
+   }
+  ],
+  "example_en": "A brass band animated the otherwise quiet street fair.",
+  "example_ko": "브라스 밴드가 조용했을 거리 장터에 활기를 불어넣었다.",
+  "synonyms": [
+   "enliven"
+  ],
+  "collocations": [],
+  "korean_learner_note": "형용사는 [-mət], 동사는 [-meɪt]로 발음한다.",
+  "confidence": "high"
+ },
+ {
+  "word": "anion",
+  "primary_pos": "noun",
+  "meaning_ko": "음이온",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "음이온",
+    "example_en": "A chloride anion carries one extra electron.",
+    "example_ko": "염화 음이온은 전자를 하나 더 가지고 있다."
+   }
+  ],
+  "example_en": "A chloride anion carries one extra electron.",
+  "example_ko": "염화 음이온은 전자를 하나 더 가지고 있다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "양이온은 cation.",
+  "confidence": "low"
+ },
+ {
+  "word": "annex",
+  "primary_pos": "verb",
+  "meaning_ko": "합병하다; 별관, 부속서",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "(영토를) 합병하다",
+    "example_en": "The empire annexed the small island after a brief naval blockade.",
+    "example_ko": "그 제국은 짧은 해상 봉쇄 뒤 그 작은 섬을 합병했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "별관, 부속 건물",
+    "example_en": "Exams are held in the annex behind the main library.",
+    "example_ko": "시험은 본관 도서관 뒤 별관에서 치러진다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(문서의) 부속서",
+    "example_en": "Detailed costs appear in the annex to the report.",
+    "example_ko": "자세한 비용은 보고서 부속서에 실려 있다."
+   }
+  ],
+  "example_en": "The empire annexed the small island after a brief naval blockade.",
+  "example_ko": "그 제국은 짧은 해상 봉쇄 뒤 그 작은 섬을 합병했다.",
+  "synonyms": [
+   "seize"
+  ],
+  "collocations": [
+   "annex territory"
+  ],
+  "korean_learner_note": "명사는 영국식 annexe 로도 쓴다.",
+  "confidence": "high"
+ },
+ {
+  "word": "annually",
+  "primary_pos": "adverb",
+  "meaning_ko": "매년, 해마다",
+  "senses": [
+   {
+    "pos": "adverb",
+    "meaning_ko": "매년, 연 1회",
+    "example_en": "The village floods annually when the snow melts in April.",
+    "example_ko": "그 마을은 4월에 눈이 녹을 때마다 해마다 물에 잠긴다."
+   }
+  ],
+  "example_en": "The village floods annually when the snow melts in April.",
+  "example_ko": "그 마을은 4월에 눈이 녹을 때마다 해마다 물에 잠긴다.",
+  "synonyms": [
+   "yearly"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "anthropological",
+  "primary_pos": "adjective",
+  "meaning_ko": "인류학의, 인류학적인",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "인류학의",
+    "example_en": "Her anthropological fieldwork took her to fishing villages in Peru.",
+    "example_ko": "그녀의 인류학 현지 조사는 그녀를 페루의 어촌들로 이끌었다."
+   }
+  ],
+  "example_en": "Her anthropological fieldwork took her to fishing villages in Peru.",
+  "example_ko": "그녀의 인류학 현지 조사는 그녀를 페루의 어촌들로 이끌었다.",
+  "synonyms": [],
+  "collocations": [
+   "anthropological study",
+   "anthropological research"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "antidepressant",
+  "primary_pos": "noun",
+  "meaning_ko": "항우울제",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "항우울제",
+    "example_en": "It took six weeks for the antidepressant to lift his mood.",
+    "example_ko": "그 항우울제가 그의 기분을 끌어올리기까지 6주가 걸렸다."
+   }
+  ],
+  "example_en": "It took six weeks for the antidepressant to lift his mood.",
+  "example_ko": "그 항우울제가 그의 기분을 끌어올리기까지 6주가 걸렸다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "antiquarian",
+  "primary_pos": "adjective",
+  "meaning_ko": "골동품의, 고서의; 골동품 연구가",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "골동품·고서를 다루는",
+    "example_en": "The antiquarian bookshop sold maps older than the city itself.",
+    "example_ko": "그 고서점은 도시 자체보다 오래된 지도를 팔았다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "골동품 연구·수집가",
+    "example_en": "A local antiquarian identified the coin as a Saxon penny.",
+    "example_ko": "지역의 골동품 연구가가 그 동전을 색슨 시대 페니로 감정했다."
+   }
+  ],
+  "example_en": "The antiquarian bookshop sold maps older than the city itself.",
+  "example_ko": "그 고서점은 도시 자체보다 오래된 지도를 팔았다.",
+  "synonyms": [],
+  "collocations": [
+   "antiquarian books",
+   "antiquarian bookseller"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "antique",
+  "primary_pos": "noun",
+  "meaning_ko": "골동품; 골동품의, 고풍의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "골동품",
+    "example_en": "That clock is an antique that belonged to my great-grandfather.",
+    "example_ko": "저 시계는 증조할아버지 것이었던 골동품이다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "골동품인, 오래된",
+    "example_en": "They ate dinner at an antique oak table with uneven legs.",
+    "example_ko": "그들은 다리가 고르지 않은 오래된 참나무 식탁에서 저녁을 먹었다."
+   }
+  ],
+  "example_en": "That clock is an antique that belonged to my great-grandfather.",
+  "example_ko": "저 시계는 증조할아버지 것이었던 골동품이다.",
+  "synonyms": [],
+  "collocations": [
+   "antique shop",
+   "antique furniture"
+  ],
+  "korean_learner_note": "보통 100년 이상 된 물건을 가리킨다.",
+  "confidence": "high"
+ },
+ {
+  "word": "aphorism",
+  "primary_pos": "noun",
+  "meaning_ko": "경구, 격언",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "경구",
+    "example_en": "\"Less is more\" is an aphorism the architect repeated daily.",
+    "example_ko": "\"적을수록 좋다\"는 그 건축가가 매일 되풀이한 경구였다."
+   }
+  ],
+  "example_en": "\"Less is more\" is an aphorism the architect repeated daily.",
+  "example_ko": "\"적을수록 좋다\"는 그 건축가가 매일 되풀이한 경구였다.",
+  "synonyms": [
+   "maxim",
+   "adage"
+  ],
+  "collocations": [],
+  "korean_learner_note": "짧고 재치 있게 진리를 담은 말.",
+  "confidence": "high"
+ },
+ {
+  "word": "apnea",
+  "primary_pos": "noun",
+  "meaning_ko": "무호흡(증)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(일시적) 무호흡",
+    "example_en": "Loud snoring can be a sign of sleep apnea.",
+    "example_ko": "심한 코골이는 수면 무호흡증의 징후일 수 있다."
+   }
+  ],
+  "example_en": "Loud snoring can be a sign of sleep apnea.",
+  "example_ko": "심한 코골이는 수면 무호흡증의 징후일 수 있다.",
+  "synonyms": [],
+  "collocations": [
+   "sleep apnea"
+  ],
+  "korean_learner_note": "영국식 철자는 apnoea.",
+  "confidence": "medium"
+ },
+ {
+  "word": "appliance",
+  "primary_pos": "noun",
+  "meaning_ko": "가전제품, 기구",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(가정용) 기기",
+    "example_en": "Unplug every appliance before you leave for a long holiday.",
+    "example_ko": "긴 휴가를 떠나기 전에는 모든 가전제품의 플러그를 뽑아라."
+   }
+  ],
+  "example_en": "Unplug every appliance before you leave for a long holiday.",
+  "example_ko": "긴 휴가를 떠나기 전에는 모든 가전제품의 플러그를 뽑아라.",
+  "synonyms": [
+   "device",
+   "gadget"
+  ],
+  "collocations": [
+   "kitchen appliance",
+   "household appliance"
+  ],
+  "korean_learner_note": "전기로 작동하는 가정용 기기를 주로 말한다.",
+  "confidence": "high"
+ },
+ {
+  "word": "appraise",
+  "primary_pos": "verb",
+  "meaning_ko": "평가하다, 감정하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "(가치를) 감정하다",
+    "example_en": "An expert appraised the ring at twice what they paid.",
+    "example_ko": "전문가는 그 반지를 그들이 산 값의 두 배로 감정했다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(능력·상황을) 평가하다",
+    "example_en": "Managers appraise each employee's work every December.",
+    "example_ko": "관리자들은 매년 12월 직원 각자의 업무를 평가한다."
+   }
+  ],
+  "example_en": "An expert appraised the ring at twice what they paid.",
+  "example_ko": "전문가는 그 반지를 그들이 산 값의 두 배로 감정했다.",
+  "synonyms": [
+   "assess",
+   "evaluate"
+  ],
+  "collocations": [
+   "appraise a property"
+  ],
+  "korean_learner_note": "apprise(알리다)와 혼동하기 쉽다.",
+  "confidence": "high"
+ },
+ {
+  "word": "appropriation",
+  "primary_pos": "noun",
+  "meaning_ko": "도용, 전유; 책정된 예산",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(남의 것을) 가져다 씀, 도용",
+    "example_en": "The designer was accused of appropriation of tribal patterns.",
+    "example_ko": "그 디자이너는 부족 문양을 도용했다는 비난을 받았다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(특정 용도의) 예산 책정액",
+    "example_en": "Congress approved an appropriation for repairing rural roads.",
+    "example_ko": "의회는 시골 도로 보수를 위한 예산 지출을 승인했다."
+   }
+  ],
+  "example_en": "The designer was accused of appropriation of tribal patterns.",
+  "example_ko": "그 디자이너는 부족 문양을 도용했다는 비난을 받았다.",
+  "synonyms": [
+   "misappropriation"
+  ],
+  "collocations": [
+   "cultural appropriation",
+   "budget appropriation"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "aqua",
+  "primary_pos": "noun",
+  "meaning_ko": "물빛, 청록색; 청록색의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "청록색, 물빛",
+    "example_en": "The bathroom tiles were painted a soft aqua.",
+    "example_ko": "욕실 타일은 은은한 청록색으로 칠해져 있었다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "청록색의",
+    "example_en": "She wore an aqua swimsuit to the lake.",
+    "example_ko": "그녀는 호수에 청록색 수영복을 입고 갔다."
+   }
+  ],
+  "example_en": "The bathroom tiles were painted a soft aqua.",
+  "example_ko": "욕실 타일은 은은한 청록색으로 칠해져 있었다.",
+  "synonyms": [
+   "turquoise"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "aquarium",
+  "primary_pos": "noun",
+  "meaning_ko": "수족관",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "수족관, 어항",
+    "example_en": "We watched sharks glide past the glass at the city aquarium.",
+    "example_ko": "우리는 시립 수족관에서 상어가 유리 앞을 미끄러지듯 지나가는 것을 보았다."
+   }
+  ],
+  "example_en": "We watched sharks glide past the glass at the city aquarium.",
+  "example_ko": "우리는 시립 수족관에서 상어가 유리 앞을 미끄러지듯 지나가는 것을 보았다.",
+  "synonyms": [],
+  "collocations": [
+   "public aquarium"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "architectonic",
+  "primary_pos": "adjective",
+  "meaning_ko": "건축술의, 구조적인; 구조론",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "건축술의, 구조상의",
+    "example_en": "The novel has an architectonic plan, each chapter mirroring another.",
+    "example_ko": "그 소설은 각 장이 다른 장과 대칭을 이루는 구조적 설계를 지닌다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(지식의) 체계 구조론",
+    "example_en": "Kant called his system of knowledge an architectonic.",
+    "example_ko": "칸트는 자신의 지식 체계를 건축술(체계론)이라 불렀다."
+   }
+  ],
+  "example_en": "The novel has an architectonic plan, each chapter mirroring another.",
+  "example_ko": "그 소설은 각 장이 다른 장과 대칭을 이루는 구조적 설계를 지닌다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "철학·문학에서 '체계적 구조'의 뜻으로도 쓴다.",
+  "confidence": "low"
+ },
+ {
+  "word": "architectural",
+  "primary_pos": "adjective",
+  "meaning_ko": "건축의, 건축학적인",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "건축의",
+    "example_en": "The station's glass roof is an architectural marvel.",
+    "example_ko": "그 역의 유리 지붕은 건축적 경이다."
+   }
+  ],
+  "example_en": "The station's glass roof is an architectural marvel.",
+  "example_ko": "그 역의 유리 지붕은 건축적 경이다.",
+  "synonyms": [],
+  "collocations": [
+   "architectural design",
+   "architectural style"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "arena",
+  "primary_pos": "noun",
+  "meaning_ko": "경기장, 무대(활동 영역)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "원형 경기장",
+    "example_en": "Twenty thousand fans packed the arena for the final.",
+    "example_ko": "결승전에 2만 명의 팬이 경기장을 가득 메웠다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(활동·경쟁의) 무대",
+    "example_en": "She entered the political arena at just twenty-five.",
+    "example_ko": "그녀는 겨우 스물다섯 살에 정치 무대에 들어섰다."
+   }
+  ],
+  "example_en": "Twenty thousand fans packed the arena for the final.",
+  "example_ko": "결승전에 2만 명의 팬이 경기장을 가득 메웠다.",
+  "synonyms": [
+   "stadium",
+   "sphere"
+  ],
+  "collocations": [
+   "political arena"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "argonaut",
+  "primary_pos": "noun",
+  "meaning_ko": "아르고 원정대원; 모험가",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(그리스 신화) 아르고호 원정대원",
+    "example_en": "Each argonaut sailed with Jason in search of the Golden Fleece.",
+    "example_ko": "아르고 원정대원들은 황금 양털을 찾아 이아손과 함께 항해했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "모험가",
+    "example_en": "These argonauts of the deep explored the ocean floor in a tiny sub.",
+    "example_ko": "이 심해의 모험가들은 작은 잠수정으로 해저를 탐사했다."
+   }
+  ],
+  "example_en": "Each argonaut sailed with Jason in search of the Golden Fleece.",
+  "example_ko": "아르고 원정대원들은 황금 양털을 찾아 이아손과 함께 항해했다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "그리스 신화 이아손의 대원에서 유래.",
+  "confidence": "low"
+ },
+ {
+  "word": "arrhythmic",
+  "primary_pos": "adjective",
+  "meaning_ko": "부정맥의, 박자가 불규칙한",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "(심장 박동이) 불규칙한",
+    "example_en": "The monitor showed an arrhythmic heartbeat during the stress test.",
+    "example_ko": "부하 검사 중 모니터에 불규칙한 심장 박동이 나타났다."
+   }
+  ],
+  "example_en": "The monitor showed an arrhythmic heartbeat during the stress test.",
+  "example_ko": "부하 검사 중 모니터에 불규칙한 심장 박동이 나타났다.",
+  "synonyms": [
+   "irregular"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "arrival",
+  "primary_pos": "noun",
+  "meaning_ko": "도착, 출현, 새로 온 사람",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "도착",
+    "example_en": "Our arrival was delayed by fog over the harbor.",
+    "example_ko": "항구에 낀 안개 때문에 우리의 도착이 늦어졌다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(새로 온) 사람·것, 출현",
+    "example_en": "The arrival of smartphones changed how teenagers talk.",
+    "example_ko": "스마트폰의 등장은 십 대들의 대화 방식을 바꾸었다."
+   }
+  ],
+  "example_en": "Our arrival was delayed by fog over the harbor.",
+  "example_ko": "항구에 낀 안개 때문에 우리의 도착이 늦어졌다.",
+  "synonyms": [
+   "coming"
+  ],
+  "collocations": [
+   "on arrival",
+   "new arrival"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "arteriosclerosis",
+  "primary_pos": "noun",
+  "meaning_ko": "동맥 경화증",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "동맥 경화증",
+    "example_en": "Arteriosclerosis made his arteries stiff and narrow by age seventy.",
+    "example_ko": "동맥 경화증 때문에 그의 동맥은 일흔 살 무렵 딱딱하고 좁아졌다."
+   }
+  ],
+  "example_en": "Arteriosclerosis made his arteries stiff and narrow by age seventy.",
+  "example_ko": "동맥 경화증 때문에 그의 동맥은 일흔 살 무렵 딱딱하고 좁아졌다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "atherosclerosis 를 포함하는 더 넓은 개념이다.",
+  "confidence": "low"
+ },
+ {
+  "word": "as one",
+  "primary_pos": "idiom",
+  "meaning_ko": "일제히, 한마음으로",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "모두 함께, 일제히",
+    "example_en": "The crowd rose as one when the goal was scored.",
+    "example_ko": "골이 들어가자 관중이 일제히 일어섰다."
+   }
+  ],
+  "example_en": "The crowd rose as one when the goal was scored.",
+  "example_ko": "골이 들어가자 관중이 일제히 일어섰다.",
+  "synonyms": [
+   "together",
+   "in unison"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "asteroid",
+  "primary_pos": "noun",
+  "meaning_ko": "소행성",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "소행성",
+    "example_en": "A small asteroid will pass between Earth and the Moon next week.",
+    "example_ko": "다음 주 작은 소행성 하나가 지구와 달 사이를 지나간다."
+   }
+  ],
+  "example_en": "A small asteroid will pass between Earth and the Moon next week.",
+  "example_ko": "다음 주 작은 소행성 하나가 지구와 달 사이를 지나간다.",
+  "synonyms": [],
+  "collocations": [
+   "asteroid belt"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "astronaut",
+  "primary_pos": "noun",
+  "meaning_ko": "우주 비행사",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "우주 비행사",
+    "example_en": "The astronaut grew two centimeters taller during her months in orbit.",
+    "example_ko": "그 우주 비행사는 궤도에서 몇 달을 보내는 동안 키가 2센티미터 자랐다."
+   }
+  ],
+  "example_en": "The astronaut grew two centimeters taller during her months in orbit.",
+  "example_ko": "그 우주 비행사는 궤도에서 몇 달을 보내는 동안 키가 2센티미터 자랐다.",
+  "synonyms": [
+   "cosmonaut"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "at bat",
+  "primary_pos": "idiom",
+  "meaning_ko": "(야구) 타석에 서서, 타격 차례",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "타석에 들어서서",
+    "example_en": "With two outs, the rookie was at bat for the first time.",
+    "example_ko": "투 아웃 상황에서 그 신인이 처음으로 타석에 섰다."
+   }
+  ],
+  "example_en": "With two outs, the rookie was at bat for the first time.",
+  "example_ko": "투 아웃 상황에서 그 신인이 처음으로 타석에 섰다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "명사 at-bat 은 '타수'.",
+  "confidence": "medium"
+ },
+ {
+  "word": "at best",
+  "primary_pos": "idiom",
+  "meaning_ko": "기껏해야, 잘해야",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "기껏해야",
+    "example_en": "The repairs will take three weeks at best.",
+    "example_ko": "수리는 잘해야 3주가 걸릴 것이다."
+   }
+  ],
+  "example_en": "The repairs will take three weeks at best.",
+  "example_ko": "수리는 잘해야 3주가 걸릴 것이다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "최선의 경우도 별로라는 부정적 뉘앙스.",
+  "confidence": "high"
+ },
+ {
+  "word": "at home",
+  "primary_pos": "idiom",
+  "meaning_ko": "집에(서), 편안한, 홈경기로",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "편안한, 익숙한",
+    "example_en": "After a month, she felt completely at home in Seoul.",
+    "example_ko": "한 달이 지나자 그녀는 서울이 완전히 편안하게 느껴졌다."
+   },
+   {
+    "pos": "idiom",
+    "meaning_ko": "(경기) 홈에서",
+    "example_en": "The team has not lost at home all season.",
+    "example_ko": "그 팀은 이번 시즌 홈에서 한 번도 지지 않았다."
+   }
+  ],
+  "example_en": "After a month, she felt completely at home in Seoul.",
+  "example_ko": "한 달이 지나자 그녀는 서울이 완전히 편안하게 느껴졌다.",
+  "synonyms": [],
+  "collocations": [
+   "feel at home",
+   "make yourself at home"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "at rest",
+  "primary_pos": "idiom",
+  "meaning_ko": "정지하여, 쉬고 있는; 영면하여",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "정지한, 쉬는 상태로",
+    "example_en": "Measure your pulse while your body is at rest.",
+    "example_ko": "몸이 쉬고 있을 때 맥박을 재라."
+   },
+   {
+    "pos": "idiom",
+    "meaning_ko": "(완곡) 고이 잠든",
+    "example_en": "Her grandfather is at rest in the hillside cemetery.",
+    "example_ko": "그녀의 할아버지는 언덕 묘지에 고이 잠들어 계신다."
+   }
+  ],
+  "example_en": "Measure your pulse while your body is at rest.",
+  "example_ko": "몸이 쉬고 있을 때 맥박을 재라.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "죽은 사람에 대한 완곡 표현으로도 쓴다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "at risk",
+  "primary_pos": "idiom",
+  "meaning_ko": "위험에 처한",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "위험에 처한",
+    "example_en": "Coastal homes are at risk as sea levels rise.",
+    "example_ko": "해수면이 오르면서 해안 주택들이 위험에 처해 있다."
+   }
+  ],
+  "example_en": "Coastal homes are at risk as sea levels rise.",
+  "example_ko": "해수면이 오르면서 해안 주택들이 위험에 처해 있다.",
+  "synonyms": [],
+  "collocations": [
+   "at risk of",
+   "at-risk students"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "at sea",
+  "primary_pos": "idiom",
+  "meaning_ko": "바다에서; 어리둥절한",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "항해 중인, 바다에서",
+    "example_en": "The fishermen spent forty days at sea without seeing land.",
+    "example_ko": "어부들은 육지를 보지 못한 채 40일을 바다에서 보냈다."
+   },
+   {
+    "pos": "idiom",
+    "meaning_ko": "어찌할 바를 모르는",
+    "example_en": "I was completely at sea during the tax lecture.",
+    "example_ko": "나는 세금 강의 내내 완전히 어리둥절했다."
+   }
+  ],
+  "example_en": "The fishermen spent forty days at sea without seeing land.",
+  "example_ko": "어부들은 육지를 보지 못한 채 40일을 바다에서 보냈다.",
+  "synonyms": [
+   "confused"
+  ],
+  "collocations": [
+   "all at sea"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "at times",
+  "primary_pos": "idiom",
+  "meaning_ko": "때때로",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "이따금",
+    "example_en": "The hike was steep and, at times, frightening.",
+    "example_ko": "그 등산로는 가팔랐고 때로는 무서웠다."
+   }
+  ],
+  "example_en": "The hike was steep and, at times, frightening.",
+  "example_ko": "그 등산로는 가팔랐고 때로는 무서웠다.",
+  "synonyms": [
+   "sometimes",
+   "occasionally"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "atherosclerosis",
+  "primary_pos": "noun",
+  "meaning_ko": "죽상 동맥 경화증",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "죽상 동맥 경화증",
+    "example_en": "Smoking speeds up atherosclerosis by damaging artery walls.",
+    "example_ko": "흡연은 동맥벽을 손상시켜 죽상 동맥 경화증을 앞당긴다."
+   }
+  ],
+  "example_en": "Smoking speeds up atherosclerosis by damaging artery walls.",
+  "example_ko": "흡연은 동맥벽을 손상시켜 죽상 동맥 경화증을 앞당긴다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "bacteriology",
+  "primary_pos": "noun",
+  "meaning_ko": "세균학",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "세균학",
+    "example_en": "She studied bacteriology before joining the hospital's infection team.",
+    "example_ko": "그녀는 병원 감염 관리팀에 들어가기 전에 세균학을 공부했다."
+   }
+  ],
+  "example_en": "She studied bacteriology before joining the hospital's infection team.",
+  "example_ko": "그녀는 병원 감염 관리팀에 들어가기 전에 세균학을 공부했다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "bail",
+  "primary_pos": "noun",
+  "meaning_ko": "보석(금); 보석하다, 물을 퍼내다",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "보석, 보석금",
+    "example_en": "The judge set bail at fifty thousand dollars.",
+    "example_ko": "판사는 보석금을 5만 달러로 정했다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(배에서) 물을 퍼내다",
+    "example_en": "We bailed water from the canoe with a cooking pot.",
+    "example_ko": "우리는 냄비로 카누의 물을 퍼냈다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(out) 보석으로 빼내다; 구제하다",
+    "example_en": "His brother bailed him out of jail at midnight.",
+    "example_ko": "그의 형이 자정에 그를 보석으로 감옥에서 빼냈다."
+   }
+  ],
+  "example_en": "The judge set bail at fifty thousand dollars.",
+  "example_ko": "판사는 보석금을 5만 달러로 정했다.",
+  "synonyms": [],
+  "collocations": [
+   "on bail",
+   "post bail",
+   "bail out"
+  ],
+  "korean_learner_note": "bail out 은 '구제하다·탈출하다'.",
+  "confidence": "high"
+ },
+ {
+  "word": "barite",
+  "primary_pos": "noun",
+  "meaning_ko": "중정석(황산바륨 광물)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "중정석",
+    "example_en": "Drillers add ground barite to make the mud heavier.",
+    "example_ko": "시추 작업자들은 이수를 무겁게 하려고 분쇄한 중정석을 넣는다."
+   }
+  ],
+  "example_en": "Drillers add ground barite to make the mud heavier.",
+  "example_ko": "시추 작업자들은 이수를 무겁게 하려고 분쇄한 중정석을 넣는다.",
+  "synonyms": [
+   "baryte"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "baritone",
+  "primary_pos": "noun",
+  "meaning_ko": "바리톤",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "바리톤 (가수·음역)",
+    "example_en": "A deep baritone sang the opening line of the opera.",
+    "example_ko": "깊은 목소리의 바리톤이 오페라의 첫 소절을 불렀다."
+   }
+  ],
+  "example_en": "A deep baritone sang the opening line of the opera.",
+  "example_ko": "깊은 목소리의 바리톤이 오페라의 첫 소절을 불렀다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "barium",
+  "primary_pos": "noun",
+  "meaning_ko": "바륨",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "바륨",
+    "example_en": "Patients drink a barium mixture so the stomach shows on X-rays.",
+    "example_ko": "환자들은 위가 엑스선에 보이도록 바륨 혼합액을 마신다."
+   }
+  ],
+  "example_en": "Patients drink a barium mixture so the stomach shows on X-rays.",
+  "example_ko": "환자들은 위가 엑스선에 보이도록 바륨 혼합액을 마신다.",
+  "synonyms": [],
+  "collocations": [
+   "barium meal"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "basement",
+  "primary_pos": "noun",
+  "meaning_ko": "지하실",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "지하층, 지하실",
+    "example_en": "Rainwater leaked into the basement and ruined old photo albums.",
+    "example_ko": "빗물이 지하실로 새어 들어 오래된 사진첩을 망가뜨렸다."
+   }
+  ],
+  "example_en": "Rainwater leaked into the basement and ruined old photo albums.",
+  "example_ko": "빗물이 지하실로 새어 들어 오래된 사진첩을 망가뜨렸다.",
+  "synonyms": [
+   "cellar"
+  ],
+  "collocations": [
+   "basement flat"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "basque",
+  "primary_pos": "noun",
+  "meaning_ko": "바스크 사람·말; 바스크의; (b-) 바스크(여성 상의)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "바스크 사람·바스크어",
+    "example_en": "Basque is unrelated to any other language in Europe.",
+    "example_ko": "바스크어는 유럽의 어떤 다른 언어와도 친족 관계가 없다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(여성용) 몸에 꼭 맞는 상의",
+    "example_en": "She paired a black lace basque with a long skirt.",
+    "example_ko": "그녀는 검은 레이스 바스크를 긴 치마와 함께 입었다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "바스크 지방·사람의",
+    "example_en": "We ate grilled fish in a Basque fishing town.",
+    "example_ko": "우리는 바스크 어촌 마을에서 생선 구이를 먹었다."
+   }
+  ],
+  "example_en": "Basque is unrelated to any other language in Europe.",
+  "example_ko": "바스크어는 유럽의 어떤 다른 언어와도 친족 관계가 없다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "대문자 Basque 는 민족·언어.",
+  "confidence": "low"
+ },
+ {
+  "word": "bass",
+  "primary_pos": "noun",
+  "meaning_ko": "베이스, 저음; 농어; 저음의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(음악) 베이스, 저음",
+    "example_en": "Turn down the bass; the windows are shaking.",
+    "example_ko": "베이스 좀 줄여, 창문이 떨리잖아."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "농어류 물고기",
+    "example_en": "He caught a striped bass off the rocks at dawn.",
+    "example_ko": "그는 새벽에 바위에서 줄무늬 농어를 낚았다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "저음의",
+    "example_en": "The bass notes of the organ rumbled through the floor.",
+    "example_ko": "오르간의 저음이 바닥을 타고 울렸다."
+   }
+  ],
+  "example_en": "Turn down the bass; the windows are shaking.",
+  "example_ko": "베이스 좀 줄여, 창문이 떨리잖아.",
+  "synonyms": [],
+  "collocations": [
+   "bass guitar",
+   "sea bass"
+  ],
+  "korean_learner_note": "음악은 [베이스], 물고기는 [배스]로 발음한다.",
+  "confidence": "high"
+ },
+ {
+  "word": "batter",
+  "primary_pos": "noun",
+  "meaning_ko": "반죽; 타자; 마구 두드리다",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(튀김·케이크) 반죽",
+    "example_en": "Dip the shrimp in batter before frying.",
+    "example_ko": "튀기기 전에 새우를 반죽에 담가라."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(야구) 타자",
+    "example_en": "The batter fouled off six pitches in a row.",
+    "example_ko": "그 타자는 공 여섯 개를 연속으로 파울로 걷어냈다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "연달아 세게 치다",
+    "example_en": "Huge waves battered the sea wall all night.",
+    "example_ko": "거대한 파도가 밤새 방파제를 세차게 때렸다."
+   }
+  ],
+  "example_en": "Dip the shrimp in batter before frying.",
+  "example_ko": "튀기기 전에 새우를 반죽에 담가라.",
+  "synonyms": [
+   "pound"
+  ],
+  "collocations": [
+   "pancake batter",
+   "battered by"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "be even",
+  "primary_pos": "idiom",
+  "meaning_ko": "빚이 없다, 비기다, 공평하다",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "(빚·앙갚음이) 셈이 끝나다",
+    "example_en": "You paid for lunch, so now we're even.",
+    "example_ko": "네가 점심을 샀으니 이제 우리 비긴 거야."
+   }
+  ],
+  "example_en": "You paid for lunch, so now we're even.",
+  "example_ko": "네가 점심을 샀으니 이제 우리 비긴 거야.",
+  "synonyms": [
+   "be square",
+   "be quits"
+  ],
+  "collocations": [],
+  "korean_learner_note": "복수하거나 갚아서 서로 손해 없는 상태.",
+  "confidence": "medium"
+ },
+ {
+  "word": "be golden",
+  "primary_pos": "idiom",
+  "meaning_ko": "(잘 되어) 다 괜찮다",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "(구어) 문제없다, 성공이 확실하다",
+    "example_en": "Pass this last exam and you'll be golden.",
+    "example_ko": "이 마지막 시험만 통과하면 너는 걱정 없어."
+   }
+  ],
+  "example_en": "Pass this last exam and you'll be golden.",
+  "example_ko": "이 마지막 시험만 통과하면 너는 걱정 없어.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "구어. 조건이 맞으면 성공이 보장된다는 뜻.",
+  "confidence": "medium"
+ },
+ {
+  "word": "be sick",
+  "primary_pos": "idiom",
+  "meaning_ko": "아프다, 토하다",
+  "senses": [
+   {
+    "pos": "idiom",
+    "meaning_ko": "아프다",
+    "example_en": "She was sick all week with a fever.",
+    "example_ko": "그녀는 열이 나서 일주일 내내 아팠다."
+   },
+   {
+    "pos": "idiom",
+    "meaning_ko": "(영) 토하다",
+    "example_en": "The boy was sick on the bus after eating candy.",
+    "example_ko": "그 소년은 사탕을 먹고 버스에서 토했다."
+   }
+  ],
+  "example_en": "She was sick all week with a fever.",
+  "example_ko": "그녀는 열이 나서 일주일 내내 아팠다.",
+  "synonyms": [
+   "be ill",
+   "vomit"
+  ],
+  "collocations": [],
+  "korean_learner_note": "영국 영어에서는 '토하다' 뜻이 흔하다.",
+  "confidence": "high"
+ },
+ {
+  "word": "bend to",
+  "primary_pos": "phrasal_verb",
+  "meaning_ko": "~에 굽히다, ~에 몸을 숙이다",
+  "senses": [
+   {
+    "pos": "phrasal_verb",
+    "meaning_ko": "(압력·뜻에) 굴복하다",
+    "example_en": "The council refused to bend to pressure from the developers.",
+    "example_ko": "시의회는 개발업자들의 압력에 굴복하기를 거부했다."
+   },
+   {
+    "pos": "phrasal_verb",
+    "meaning_ko": "(일에) 몸을 숙여 착수하다",
+    "example_en": "The farmers bent to the harvest before sunrise.",
+    "example_ko": "농부들은 해 뜨기 전 몸을 숙여 수확에 들어갔다."
+   }
+  ],
+  "example_en": "The council refused to bend to pressure from the developers.",
+  "example_ko": "시의회는 개발업자들의 압력에 굴복하기를 거부했다.",
+  "synonyms": [
+   "yield to",
+   "submit to"
+  ],
+  "collocations": [
+   "bend to someone's will"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "beneficent",
+  "primary_pos": "adjective",
+  "meaning_ko": "자선을 베푸는, 인정 많은",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "선행을 베푸는",
+    "example_en": "A beneficent stranger paid for the whole class's trip.",
+    "example_ko": "마음씨 좋은 낯선 이가 반 전체의 여행비를 냈다."
+   }
+  ],
+  "example_en": "A beneficent stranger paid for the whole class's trip.",
+  "example_ko": "마음씨 좋은 낯선 이가 반 전체의 여행비를 냈다.",
+  "synonyms": [
+   "charitable",
+   "benevolent"
+  ],
+  "collocations": [],
+  "korean_learner_note": "beneficial(유익한)과 구별된다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "benison",
+  "primary_pos": "noun",
+  "meaning_ko": "축복",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(문어) 축복",
+    "example_en": "The old priest gave his benison to the departing sailors.",
+    "example_ko": "늙은 신부는 떠나는 선원들에게 축복을 내렸다."
+   }
+  ],
+  "example_en": "The old priest gave his benison to the departing sailors.",
+  "example_ko": "늙은 신부는 떠나는 선원들에게 축복을 내렸다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "문어. 반대는 malison.",
+  "confidence": "low"
+ },
+ {
+  "word": "bible",
+  "primary_pos": "noun",
+  "meaning_ko": "성경; 필독서(바이블)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(the Bible) 성경",
+    "example_en": "She read a chapter of the Bible each night.",
+    "example_ko": "그녀는 밤마다 성경을 한 장씩 읽었다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(분야의) 필독서",
+    "example_en": "This cookbook became the bible of home bakers.",
+    "example_ko": "이 요리책은 집에서 빵 굽는 사람들의 필독서가 되었다."
+   }
+  ],
+  "example_en": "She read a chapter of the Bible each night.",
+  "example_ko": "그녀는 밤마다 성경을 한 장씩 읽었다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": "소문자로 '어떤 분야의 권위서'를 뜻한다.",
+  "confidence": "high"
+ },
+ {
+  "word": "biblical",
+  "primary_pos": "adjective",
+  "meaning_ko": "성경의, 엄청난",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "성경의",
+    "example_en": "The museum displays coins from biblical times.",
+    "example_ko": "박물관은 성경 시대의 동전을 전시한다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "엄청난 (규모의)",
+    "example_en": "The town faced a flood of biblical proportions.",
+    "example_ko": "그 마을은 엄청난 규모의 홍수를 겪었다."
+   }
+  ],
+  "example_en": "The museum displays coins from biblical times.",
+  "example_ko": "박물관은 성경 시대의 동전을 전시한다.",
+  "synonyms": [],
+  "collocations": [
+   "of biblical proportions"
+  ],
+  "korean_learner_note": "'biblical proportions' 는 '엄청난 규모'.",
+  "confidence": "high"
+ },
+ {
+  "word": "bibliographical",
+  "primary_pos": "adjective",
+  "meaning_ko": "서지의, 참고 문헌의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "서지(학)의",
+    "example_en": "Add full bibliographical details for every source you cite.",
+    "example_ko": "인용하는 모든 자료에 서지 정보를 빠짐없이 적어라."
+   }
+  ],
+  "example_en": "Add full bibliographical details for every source you cite.",
+  "example_ko": "인용하는 모든 자료에 서지 정보를 빠짐없이 적어라.",
+  "synonyms": [],
+  "collocations": [
+   "bibliographical details"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "blastocyst",
+  "primary_pos": "noun",
+  "meaning_ko": "배반포",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "배반포",
+    "example_en": "About five days after fertilization, the embryo becomes a blastocyst.",
+    "example_ko": "수정 후 약 5일이 지나면 배아는 배반포가 된다."
+   }
+  ],
+  "example_en": "About five days after fertilization, the embryo becomes a blastocyst.",
+  "example_ko": "수정 후 약 5일이 지나면 배아는 배반포가 된다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "blastomere",
+  "primary_pos": "noun",
+  "meaning_ko": "할구",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "할구(초기 배아 세포)",
+    "example_en": "Each blastomere divides again within hours.",
+    "example_ko": "각 할구는 몇 시간 안에 다시 분열한다."
+   }
+  ],
+  "example_en": "Each blastomere divides again within hours.",
+  "example_ko": "각 할구는 몇 시간 안에 다시 분열한다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "borough",
+  "primary_pos": "noun",
+  "meaning_ko": "자치구",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "자치구, 구",
+    "example_en": "Brooklyn is the most populous borough of New York City.",
+    "example_ko": "브루클린은 뉴욕시에서 인구가 가장 많은 자치구다."
+   }
+  ],
+  "example_en": "Brooklyn is the most populous borough of New York City.",
+  "example_ko": "브루클린은 뉴욕시에서 인구가 가장 많은 자치구다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "brass",
+  "primary_pos": "noun",
+  "meaning_ko": "놋쇠, 금관악기; 고위층",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "놋쇠, 황동",
+    "example_en": "The old door handle was made of polished brass.",
+    "example_ko": "오래된 문손잡이는 윤이 나는 놋쇠로 만들어졌다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "금관악기 (파트)",
+    "example_en": "The brass came in loudly at the end of the march.",
+    "example_ko": "행진곡 끝부분에서 금관악기가 크게 들어왔다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(구어) 고위층",
+    "example_en": "The army brass refused to comment on the leak.",
+    "example_ko": "군 수뇌부는 그 유출에 대해 언급을 거부했다."
+   }
+  ],
+  "example_en": "The old door handle was made of polished brass.",
+  "example_ko": "오래된 문손잡이는 윤이 나는 놋쇠로 만들어졌다.",
+  "synonyms": [],
+  "collocations": [
+   "brass band",
+   "top brass"
+  ],
+  "korean_learner_note": "'the brass' 는 '높은 사람들'.",
+  "confidence": "high"
+ },
+ {
+  "word": "buyer",
+  "primary_pos": "noun",
+  "meaning_ko": "구매자, (회사의) 구매 담당자",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "사는 사람",
+    "example_en": "The house found a buyer after two years on the market.",
+    "example_ko": "그 집은 매물로 나온 지 2년 만에 임자를 찾았다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(상점의) 구매 담당자",
+    "example_en": "As a buyer for a shoe chain, she flies to Milan twice a year.",
+    "example_ko": "신발 체인 구매 담당자로서 그녀는 1년에 두 번 밀라노로 간다."
+   }
+  ],
+  "example_en": "The house found a buyer after two years on the market.",
+  "example_ko": "그 집은 매물로 나온 지 2년 만에 임자를 찾았다.",
+  "synonyms": [
+   "purchaser"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "cache",
+  "primary_pos": "verb",
+  "meaning_ko": "은닉처, 저장물; 캐시; 숨겨 두다",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "숨겨 둔 물건(장소)",
+    "example_en": "Hikers found a cache of old coins under a rock.",
+    "example_ko": "등산객들은 바위 밑에서 숨겨진 옛 동전 더미를 발견했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(컴퓨터) 캐시",
+    "example_en": "Clearing the browser cache fixed the broken page.",
+    "example_ko": "브라우저 캐시를 지우자 깨진 페이지가 고쳐졌다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "숨겨 저장하다",
+    "example_en": "Squirrels cache acorns in dozens of spots each autumn.",
+    "example_ko": "다람쥐는 가을마다 수십 곳에 도토리를 숨겨 둔다."
+   }
+  ],
+  "example_en": "Hikers found a cache of old coins under a rock.",
+  "example_ko": "등산객들은 바위 밑에서 숨겨진 옛 동전 더미를 발견했다.",
+  "synonyms": [
+   "stash",
+   "hoard"
+  ],
+  "collocations": [
+   "weapons cache",
+   "clear the cache"
+  ],
+  "korean_learner_note": "cash 와 발음이 같다.",
+  "confidence": "high"
+ },
+ {
+  "word": "candidacy",
+  "primary_pos": "noun",
+  "meaning_ko": "입후보, 출마",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "입후보",
+    "example_en": "She announced her candidacy for mayor on her fortieth birthday.",
+    "example_ko": "그녀는 마흔 번째 생일에 시장 출마를 선언했다."
+   }
+  ],
+  "example_en": "She announced her candidacy for mayor on her fortieth birthday.",
+  "example_ko": "그녀는 마흔 번째 생일에 시장 출마를 선언했다.",
+  "synonyms": [],
+  "collocations": [
+   "announce candidacy"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "cane",
+  "primary_pos": "noun",
+  "meaning_ko": "지팡이, (대나무 등의) 줄기; 매질하다",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "지팡이",
+    "example_en": "After the surgery, he walked with a wooden cane.",
+    "example_ko": "수술 후 그는 나무 지팡이를 짚고 걸었다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(사탕수수 등) 줄기",
+    "example_en": "Workers cut cane by hand under the hot sun.",
+    "example_ko": "일꾼들은 뜨거운 햇볕 아래에서 손으로 사탕수수를 베었다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "회초리로 때리다",
+    "example_en": "Schools once caned pupils for talking in class.",
+    "example_ko": "예전에 학교들은 수업 중 떠든 학생을 회초리로 때렸다."
+   }
+  ],
+  "example_en": "After the surgery, he walked with a wooden cane.",
+  "example_ko": "수술 후 그는 나무 지팡이를 짚고 걸었다.",
+  "synonyms": [
+   "stick"
+  ],
+  "collocations": [
+   "sugar cane",
+   "walking cane"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "caption",
+  "primary_pos": "noun",
+  "meaning_ko": "(사진) 설명문, 자막; 설명을 달다",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(사진·그림) 설명문, 자막",
+    "example_en": "The caption under the photo misspelled the mayor's name.",
+    "example_ko": "사진 아래 설명문에 시장 이름이 잘못 적혀 있었다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "설명·자막을 달다",
+    "example_en": "Volunteers captioned the video for deaf viewers.",
+    "example_ko": "자원봉사자들이 청각 장애 시청자를 위해 영상에 자막을 달았다."
+   }
+  ],
+  "example_en": "The caption under the photo misspelled the mayor's name.",
+  "example_ko": "사진 아래 설명문에 시장 이름이 잘못 적혀 있었다.",
+  "synonyms": [
+   "subtitle"
+  ],
+  "collocations": [
+   "photo caption"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "carcinoid",
+  "primary_pos": "noun",
+  "meaning_ko": "카르시노이드(종양); 카르시노이드의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "카르시노이드 종양",
+    "example_en": "A small carcinoid was found in her appendix.",
+    "example_ko": "그녀의 맹장에서 작은 카르시노이드 종양이 발견되었다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "카르시노이드의",
+    "example_en": "Flushing of the face can be a sign of carcinoid syndrome.",
+    "example_ko": "얼굴 홍조는 카르시노이드 증후군의 징후일 수 있다."
+   }
+  ],
+  "example_en": "A small carcinoid was found in her appendix.",
+  "example_ko": "그녀의 맹장에서 작은 카르시노이드 종양이 발견되었다.",
+  "synonyms": [],
+  "collocations": [
+   "carcinoid tumor"
+  ],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "careful",
+  "primary_pos": "adjective",
+  "meaning_ko": "조심하는, 신중한",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "조심하는",
+    "example_en": "Be careful with that knife; it was just sharpened.",
+    "example_ko": "그 칼 조심해, 방금 갈았어."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "꼼꼼한, 신중한",
+    "example_en": "Careful planning saved the trip when the train was canceled.",
+    "example_ko": "기차가 취소되었을 때 꼼꼼한 계획 덕분에 여행을 살렸다."
+   }
+  ],
+  "example_en": "Be careful with that knife; it was just sharpened.",
+  "example_ko": "그 칼 조심해, 방금 갈았어.",
+  "synonyms": [
+   "cautious",
+   "attentive"
+  ],
+  "collocations": [
+   "be careful",
+   "careful planning"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "carnival",
+  "primary_pos": "noun",
+  "meaning_ko": "축제, 카니발, 순회 유원지",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(가장행렬) 축제",
+    "example_en": "Dancers in feathered costumes filled the streets during carnival.",
+    "example_ko": "축제 기간 깃털 의상을 입은 무용수들이 거리를 메웠다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(미) 이동 유원지",
+    "example_en": "A traveling carnival set up a Ferris wheel in the parking lot.",
+    "example_ko": "순회 유원지가 주차장에 대관람차를 세웠다."
+   }
+  ],
+  "example_en": "Dancers in feathered costumes filled the streets during carnival.",
+  "example_ko": "축제 기간 깃털 의상을 입은 무용수들이 거리를 메웠다.",
+  "synonyms": [
+   "festival",
+   "fair"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "cascade",
+  "primary_pos": "noun",
+  "meaning_ko": "작은 폭포; 쏟아져 내리다",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(작은) 폭포; 연쇄",
+    "example_en": "One error set off a cascade of failures across the network.",
+    "example_ko": "오류 하나가 네트워크 전체에 연쇄적인 장애를 일으켰다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "폭포처럼 쏟아지다",
+    "example_en": "Her hair cascaded over her shoulders.",
+    "example_ko": "그녀의 머리카락이 어깨 위로 물결치듯 흘러내렸다."
+   }
+  ],
+  "example_en": "One error set off a cascade of failures across the network.",
+  "example_ko": "오류 하나가 네트워크 전체에 연쇄적인 장애를 일으켰다.",
+  "synonyms": [
+   "waterfall",
+   "torrent"
+  ],
+  "collocations": [
+   "cascade of"
+  ],
+  "korean_learner_note": "연쇄적으로 이어지는 일에도 쓴다.",
+  "confidence": "high"
+ },
+ {
+  "word": "casino",
+  "primary_pos": "noun",
+  "meaning_ko": "카지노",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "카지노",
+    "example_en": "He lost his rent money at the casino in one night.",
+    "example_ko": "그는 하룻밤 만에 카지노에서 월세 돈을 잃었다."
+   }
+  ],
+  "example_en": "He lost his rent money at the casino in one night.",
+  "example_ko": "그는 하룻밤 만에 카지노에서 월세 돈을 잃었다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "catholic",
+  "primary_pos": "noun",
+  "meaning_ko": "가톨릭 신자; 가톨릭의; (c-) 폭넓은",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "가톨릭 신자",
+    "example_en": "Her family are Catholics who attend Mass every Sunday.",
+    "example_ko": "그녀의 가족은 매주 일요일 미사에 가는 가톨릭 신자다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "가톨릭의",
+    "example_en": "They married in a Catholic church in Daegu.",
+    "example_ko": "그들은 대구의 가톨릭 성당에서 결혼했다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "(취향 등이) 폭넓은",
+    "example_en": "His catholic taste in music ranges from opera to punk.",
+    "example_ko": "그의 폭넓은 음악 취향은 오페라부터 펑크까지 이른다."
+   }
+  ],
+  "example_en": "Her family are Catholics who attend Mass every Sunday.",
+  "example_ko": "그녀의 가족은 매주 일요일 미사에 가는 가톨릭 신자다.",
+  "synonyms": [
+   "universal"
+  ],
+  "collocations": [
+   "catholic tastes"
+  ],
+  "korean_learner_note": "소문자로 '폭넓은, 다방면의'.",
+  "confidence": "medium"
+ },
+ {
+  "word": "causal",
+  "primary_pos": "adjective",
+  "meaning_ko": "인과 관계의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "인과의",
+    "example_en": "No causal link between the vaccine and the rash was found.",
+    "example_ko": "백신과 발진 사이에 인과 관계는 발견되지 않았다."
+   }
+  ],
+  "example_en": "No causal link between the vaccine and the rash was found.",
+  "example_ko": "백신과 발진 사이에 인과 관계는 발견되지 않았다.",
+  "synonyms": [],
+  "collocations": [
+   "causal link",
+   "causal relationship"
+  ],
+  "korean_learner_note": "casual(평상시의)과 철자를 혼동하기 쉽다.",
+  "confidence": "high"
+ },
+ {
+  "word": "causation",
+  "primary_pos": "noun",
+  "meaning_ko": "인과 관계, 원인 작용",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "인과 관계",
+    "example_en": "Correlation between ice cream sales and drowning is not causation.",
+    "example_ko": "아이스크림 판매와 익사의 상관관계가 인과 관계는 아니다."
+   }
+  ],
+  "example_en": "Correlation between ice cream sales and drowning is not causation.",
+  "example_ko": "아이스크림 판매와 익사의 상관관계가 인과 관계는 아니다.",
+  "synonyms": [
+   "causality"
+  ],
+  "collocations": [],
+  "korean_learner_note": "'correlation is not causation' 이 흔한 표현이다.",
+  "confidence": "high"
+ },
+ {
+  "word": "cenotaph",
+  "primary_pos": "noun",
+  "meaning_ko": "기념비(전몰자 위령비)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(전몰자) 위령비",
+    "example_en": "Veterans laid wreaths at the cenotaph on Remembrance Day.",
+    "example_ko": "재향군인들은 현충일에 위령비에 화환을 놓았다."
+   }
+  ],
+  "example_en": "Veterans laid wreaths at the cenotaph on Remembrance Day.",
+  "example_ko": "재향군인들은 현충일에 위령비에 화환을 놓았다.",
+  "synonyms": [
+   "memorial"
+  ],
+  "collocations": [],
+  "korean_learner_note": "시신이 묻히지 않은 기념비를 뜻한다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "cephalic",
+  "primary_pos": "adjective",
+  "meaning_ko": "머리의, 두부의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "머리의",
+    "example_en": "The baby was in the cephalic position, head down, before birth.",
+    "example_ko": "아기는 출산 전 머리가 아래로 향한 두위 자세였다."
+   }
+  ],
+  "example_en": "The baby was in the cephalic position, head down, before birth.",
+  "example_ko": "아기는 출산 전 머리가 아래로 향한 두위 자세였다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "ceramic",
+  "primary_pos": "adjective",
+  "meaning_ko": "도자기의; 도자기, 세라믹",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "도자기의, 세라믹으로 만든",
+    "example_en": "Ceramic tiles keep the kitchen floor cool in summer.",
+    "example_ko": "세라믹 타일은 여름에 부엌 바닥을 시원하게 해 준다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "도자기 제품",
+    "example_en": "She sells handmade ceramics at the weekend market.",
+    "example_ko": "그녀는 주말 장터에서 수제 도자기를 판다."
+   }
+  ],
+  "example_en": "Ceramic tiles keep the kitchen floor cool in summer.",
+  "example_ko": "세라믹 타일은 여름에 부엌 바닥을 시원하게 해 준다.",
+  "synonyms": [],
+  "collocations": [
+   "ceramic tile"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "ceremony",
+  "primary_pos": "noun",
+  "meaning_ko": "의식, 식, 격식",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "의식, 식",
+    "example_en": "The graduation ceremony was moved indoors because of rain.",
+    "example_ko": "졸업식은 비 때문에 실내로 옮겨졌다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "격식, 예의",
+    "example_en": "They ate their sandwiches on the floor without ceremony.",
+    "example_ko": "그들은 격식 없이 바닥에 앉아 샌드위치를 먹었다."
+   }
+  ],
+  "example_en": "The graduation ceremony was moved indoors because of rain.",
+  "example_ko": "졸업식은 비 때문에 실내로 옮겨졌다.",
+  "synonyms": [
+   "ritual",
+   "rite"
+  ],
+  "collocations": [
+   "opening ceremony",
+   "wedding ceremony"
+  ],
+  "korean_learner_note": "'without ceremony' 는 '격식 없이'.",
+  "confidence": "high"
+ },
+ {
+  "word": "certainty",
+  "primary_pos": "noun",
+  "meaning_ko": "확실성, 확실한 것",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "확신, 확실성",
+    "example_en": "No one can say with certainty when the volcano will erupt.",
+    "example_ko": "그 화산이 언제 분화할지 확실하게 말할 수 있는 사람은 없다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "확실한 일",
+    "example_en": "Rain tomorrow is almost a certainty.",
+    "example_ko": "내일 비가 오는 것은 거의 확실한 일이다."
+   }
+  ],
+  "example_en": "No one can say with certainty when the volcano will erupt.",
+  "example_ko": "그 화산이 언제 분화할지 확실하게 말할 수 있는 사람은 없다.",
+  "synonyms": [
+   "sureness",
+   "inevitability"
+  ],
+  "collocations": [
+   "with certainty"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "championship",
+  "primary_pos": "noun",
+  "meaning_ko": "선수권 대회, 우승",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "선수권 대회",
+    "example_en": "Our school hosted the regional chess championship.",
+    "example_ko": "우리 학교가 지역 체스 선수권 대회를 개최했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "우승, 우승자의 지위",
+    "example_en": "They held the championship for three straight years.",
+    "example_ko": "그들은 3년 연속 우승을 지켰다."
+   }
+  ],
+  "example_en": "Our school hosted the regional chess championship.",
+  "example_ko": "우리 학교가 지역 체스 선수권 대회를 개최했다.",
+  "synonyms": [],
+  "collocations": [
+   "world championship",
+   "win the championship"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "chlorinate",
+  "primary_pos": "verb",
+  "meaning_ko": "염소로 소독하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "염소 처리하다",
+    "example_en": "The city chlorinates tap water to kill bacteria.",
+    "example_ko": "시는 세균을 죽이려고 수돗물을 염소로 소독한다."
+   }
+  ],
+  "example_en": "The city chlorinates tap water to kill bacteria.",
+  "example_ko": "시는 세균을 죽이려고 수돗물을 염소로 소독한다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "chlorine",
+  "primary_pos": "noun",
+  "meaning_ko": "염소(원소)",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "염소",
+    "example_en": "The pool smelled strongly of chlorine.",
+    "example_ko": "수영장에서 염소 냄새가 강하게 났다."
+   }
+  ],
+  "example_en": "The pool smelled strongly of chlorine.",
+  "example_ko": "수영장에서 염소 냄새가 강하게 났다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "cholangitis",
+  "primary_pos": "noun",
+  "meaning_ko": "담관염",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "담관염",
+    "example_en": "A blocked bile duct led to cholangitis and a high fever.",
+    "example_ko": "막힌 담관이 담관염과 고열을 일으켰다."
+   }
+  ],
+  "example_en": "A blocked bile duct led to cholangitis and a high fever.",
+  "example_ko": "막힌 담관이 담관염과 고열을 일으켰다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "chromosomal",
+  "primary_pos": "adjective",
+  "meaning_ko": "염색체의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "염색체의",
+    "example_en": "Tests can detect chromosomal abnormalities early in pregnancy.",
+    "example_ko": "검사로 임신 초기에 염색체 이상을 찾아낼 수 있다."
+   }
+  ],
+  "example_en": "Tests can detect chromosomal abnormalities early in pregnancy.",
+  "example_ko": "검사로 임신 초기에 염색체 이상을 찾아낼 수 있다.",
+  "synonyms": [],
+  "collocations": [
+   "chromosomal abnormality"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "cinematographer",
+  "primary_pos": "noun",
+  "meaning_ko": "촬영 감독",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(영화) 촬영 감독",
+    "example_en": "The cinematographer waited a week for the perfect sunset shot.",
+    "example_ko": "촬영 감독은 완벽한 일몰 장면을 위해 일주일을 기다렸다."
+   }
+  ],
+  "example_en": "The cinematographer waited a week for the perfect sunset shot.",
+  "example_ko": "촬영 감독은 완벽한 일몰 장면을 위해 일주일을 기다렸다.",
+  "synonyms": [
+   "cameraman"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "civic",
+  "primary_pos": "adjective",
+  "meaning_ko": "시민의, 시의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "시민(으로서)의",
+    "example_en": "Voting is a civic duty, not just a right.",
+    "example_ko": "투표는 권리일 뿐 아니라 시민의 의무다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "도시의, 시의",
+    "example_en": "The new civic center houses the library and city hall.",
+    "example_ko": "새 시민 회관에는 도서관과 시청이 들어서 있다."
+   }
+  ],
+  "example_en": "Voting is a civic duty, not just a right.",
+  "example_ko": "투표는 권리일 뿐 아니라 시민의 의무다.",
+  "synonyms": [],
+  "collocations": [
+   "civic duty",
+   "civic center"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "clarion",
+  "primary_pos": "adjective",
+  "meaning_ko": "(소리가) 우렁찬; 클라리온(나팔)",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "우렁차고 분명한",
+    "example_en": "Her speech was a clarion call to protect the river.",
+    "example_ko": "그녀의 연설은 강을 지키자는 우렁찬 호소였다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(중세의) 나팔",
+    "example_en": "A clarion sounded from the castle tower.",
+    "example_ko": "성탑에서 나팔 소리가 울렸다."
+   }
+  ],
+  "example_en": "Her speech was a clarion call to protect the river.",
+  "example_ko": "그녀의 연설은 강을 지키자는 우렁찬 호소였다.",
+  "synonyms": [],
+  "collocations": [
+   "clarion call"
+  ],
+  "korean_learner_note": "'clarion call' 은 '행동을 촉구하는 외침'.",
+  "confidence": "medium"
+ },
+ {
+  "word": "cocktail",
+  "primary_pos": "noun",
+  "meaning_ko": "칵테일, 혼합물",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "칵테일 (술)",
+    "example_en": "The bartender mixed a cocktail with mint and lime.",
+    "example_ko": "바텐더는 민트와 라임을 넣은 칵테일을 만들었다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(위험한) 혼합물",
+    "example_en": "A cocktail of chemicals leaked into the river.",
+    "example_ko": "여러 화학 물질이 섞여 강으로 흘러들었다."
+   }
+  ],
+  "example_en": "The bartender mixed a cocktail with mint and lime.",
+  "example_ko": "바텐더는 민트와 라임을 넣은 칵테일을 만들었다.",
+  "synonyms": [
+   "mixture"
+  ],
+  "collocations": [
+   "cocktail party",
+   "drug cocktail"
+  ],
+  "korean_learner_note": "약물 '혼합 투여'에도 쓴다.",
+  "confidence": "high"
+ },
+ {
+  "word": "coenzyme",
+  "primary_pos": "noun",
+  "meaning_ko": "보조 효소",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "보조 효소",
+    "example_en": "Many vitamins act as a coenzyme in the body.",
+    "example_ko": "많은 비타민이 체내에서 보조 효소 역할을 한다."
+   }
+  ],
+  "example_en": "Many vitamins act as a coenzyme in the body.",
+  "example_ko": "많은 비타민이 체내에서 보조 효소 역할을 한다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "coffin",
+  "primary_pos": "noun",
+  "meaning_ko": "관",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "관",
+    "example_en": "Six soldiers carried the coffin to the grave.",
+    "example_ko": "군인 여섯 명이 관을 무덤까지 운구했다."
+   }
+  ],
+  "example_en": "Six soldiers carried the coffin to the grave.",
+  "example_ko": "군인 여섯 명이 관을 무덤까지 운구했다.",
+  "synonyms": [
+   "casket"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "cognoscenti",
+  "primary_pos": "noun",
+  "meaning_ko": "전문가들, 감식가들",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(예술 등의) 정통한 사람들",
+    "example_en": "The tiny café was known only to coffee cognoscenti.",
+    "example_ko": "그 작은 카페는 커피 애호가들에게만 알려져 있었다."
+   }
+  ],
+  "example_en": "The tiny café was known only to coffee cognoscenti.",
+  "example_ko": "그 작은 카페는 커피 애호가들에게만 알려져 있었다.",
+  "synonyms": [
+   "connoisseurs",
+   "experts"
+  ],
+  "collocations": [],
+  "korean_learner_note": "복수 취급하는 명사다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "collision",
+  "primary_pos": "noun",
+  "meaning_ko": "충돌",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(물체의) 충돌",
+    "example_en": "Fog caused a collision between two ferries.",
+    "example_ko": "안개 때문에 여객선 두 척이 충돌했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(의견·이해의) 충돌",
+    "example_en": "The plan brought him into collision with his own party.",
+    "example_ko": "그 계획 때문에 그는 자신의 당과 충돌하게 되었다."
+   }
+  ],
+  "example_en": "Fog caused a collision between two ferries.",
+  "example_ko": "안개 때문에 여객선 두 척이 충돌했다.",
+  "synonyms": [
+   "crash",
+   "clash"
+  ],
+  "collocations": [
+   "head-on collision",
+   "collision course"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "colloquial",
+  "primary_pos": "adjective",
+  "meaning_ko": "구어의, 일상 대화체의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "구어체의",
+    "example_en": "\"Gonna\" is colloquial and rarely used in formal essays.",
+    "example_ko": "\"gonna\"는 구어체라 격식 있는 글에서는 거의 쓰지 않는다."
+   }
+  ],
+  "example_en": "\"Gonna\" is colloquial and rarely used in formal essays.",
+  "example_ko": "\"gonna\"는 구어체라 격식 있는 글에서는 거의 쓰지 않는다.",
+  "synonyms": [
+   "informal",
+   "conversational"
+  ],
+  "collocations": [
+   "colloquial expression"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "colostomy",
+  "primary_pos": "noun",
+  "meaning_ko": "결장 창냄술",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "결장 창냄술",
+    "example_en": "After the bowel surgery, he lived with a colostomy bag.",
+    "example_ko": "장 수술 후 그는 장루 주머니를 차고 지냈다."
+   }
+  ],
+  "example_en": "After the bowel surgery, he lived with a colostomy bag.",
+  "example_ko": "장 수술 후 그는 장루 주머니를 차고 지냈다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "low"
+ },
+ {
+  "word": "columnist",
+  "primary_pos": "noun",
+  "meaning_ko": "칼럼니스트",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(신문의) 칼럼 기고가",
+    "example_en": "The columnist wrote about her garden every Sunday.",
+    "example_ko": "그 칼럼니스트는 일요일마다 자기 정원에 관해 썼다."
+   }
+  ],
+  "example_en": "The columnist wrote about her garden every Sunday.",
+  "example_ko": "그 칼럼니스트는 일요일마다 자기 정원에 관해 썼다.",
+  "synonyms": [],
+  "collocations": [
+   "newspaper columnist"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "commence",
+  "primary_pos": "verb",
+  "meaning_ko": "시작하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "시작하다",
+    "example_en": "Boarding will commence in ten minutes at gate four.",
+    "example_ko": "탑승은 10분 뒤 4번 게이트에서 시작됩니다."
+   }
+  ],
+  "example_en": "Boarding will commence in ten minutes at gate four.",
+  "example_ko": "탑승은 10분 뒤 4번 게이트에서 시작됩니다.",
+  "synonyms": [
+   "begin",
+   "start"
+  ],
+  "collocations": [
+   "commence work"
+  ],
+  "korean_learner_note": "start 보다 격식 있는 말.",
+  "confidence": "high"
+ },
+ {
+  "word": "commend",
+  "primary_pos": "verb",
+  "meaning_ko": "칭찬하다, 추천하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "(공식적으로) 칭찬하다",
+    "example_en": "The mayor commended the boy for pulling his neighbor from the fire.",
+    "example_ko": "시장은 이웃을 불길에서 끌어낸 소년을 표창했다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "추천하다",
+    "example_en": "I commend this book to anyone starting a business.",
+    "example_ko": "창업을 시작하는 누구에게나 이 책을 추천한다."
+   }
+  ],
+  "example_en": "The mayor commended the boy for pulling his neighbor from the fire.",
+  "example_ko": "시장은 이웃을 불길에서 끌어낸 소년을 표창했다.",
+  "synonyms": [
+   "praise",
+   "recommend"
+  ],
+  "collocations": [
+   "highly commended"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "commissioner",
+  "primary_pos": "noun",
+  "meaning_ko": "위원, 국장, 청장",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(위원회의) 위원, (기관의) 장",
+    "example_en": "The police commissioner resigned after the scandal.",
+    "example_ko": "경찰청장은 추문이 터진 뒤 사임했다."
+   }
+  ],
+  "example_en": "The police commissioner resigned after the scandal.",
+  "example_ko": "경찰청장은 추문이 터진 뒤 사임했다.",
+  "synonyms": [],
+  "collocations": [
+   "police commissioner"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "communion",
+  "primary_pos": "noun",
+  "meaning_ko": "교감, 영성체",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(친밀한) 교감",
+    "example_en": "He felt a deep communion with the mountains on long walks.",
+    "example_ko": "그는 오랜 산책길에서 산과 깊은 교감을 느꼈다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(기독교) 성찬식, 영성체",
+    "example_en": "The children took their first communion in May.",
+    "example_ko": "아이들은 5월에 첫 영성체를 받았다."
+   }
+  ],
+  "example_en": "He felt a deep communion with the mountains on long walks.",
+  "example_ko": "그는 오랜 산책길에서 산과 깊은 교감을 느꼈다.",
+  "synonyms": [
+   "rapport"
+  ],
+  "collocations": [
+   "holy communion"
+  ],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "communism",
+  "primary_pos": "noun",
+  "meaning_ko": "공산주의",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "공산주의",
+    "example_en": "The fall of communism in Eastern Europe redrew many borders.",
+    "example_ko": "동유럽 공산주의의 몰락은 많은 국경을 다시 그었다."
+   }
+  ],
+  "example_en": "The fall of communism in Eastern Europe redrew many borders.",
+  "example_ko": "동유럽 공산주의의 몰락은 많은 국경을 다시 그었다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "commute",
+  "primary_pos": "verb",
+  "meaning_ko": "통근하다; 통근 (거리); 감형하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "통근하다",
+    "example_en": "She commutes two hours each way by train.",
+    "example_ko": "그녀는 편도 두 시간씩 기차로 통근한다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "통근 (길)",
+    "example_en": "A bike lane made my commute faster than the bus.",
+    "example_ko": "자전거 도로 덕분에 내 출퇴근이 버스보다 빨라졌다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(형을) 감형하다",
+    "example_en": "The governor commuted his death sentence to life in prison.",
+    "example_ko": "주지사는 그의 사형을 종신형으로 감형했다."
+   }
+  ],
+  "example_en": "She commutes two hours each way by train.",
+  "example_ko": "그녀는 편도 두 시간씩 기차로 통근한다.",
+  "synonyms": [],
+  "collocations": [
+   "daily commute"
+  ],
+  "korean_learner_note": "법률에서 '형을 감하다'는 뜻도 있다.",
+  "confidence": "high"
+ },
+ {
+  "word": "compulsory",
+  "primary_pos": "adjective",
+  "meaning_ko": "의무적인, 강제적인",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "의무적인",
+    "example_en": "Swimming lessons are compulsory for third graders here.",
+    "example_ko": "이곳에서는 3학년에게 수영 수업이 의무다."
+   }
+  ],
+  "example_en": "Swimming lessons are compulsory for third graders here.",
+  "example_ko": "이곳에서는 3학년에게 수영 수업이 의무다.",
+  "synonyms": [
+   "mandatory",
+   "obligatory"
+  ],
+  "collocations": [
+   "compulsory education"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "condole",
+  "primary_pos": "verb",
+  "meaning_ko": "조의를 표하다, 애도하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "조의를 표하다",
+    "example_en": "Neighbors came to condole with the widow.",
+    "example_ko": "이웃들이 미망인에게 조의를 표하러 왔다."
+   }
+  ],
+  "example_en": "Neighbors came to condole with the widow.",
+  "example_ko": "이웃들이 미망인에게 조의를 표하러 왔다.",
+  "synonyms": [
+   "commiserate"
+  ],
+  "collocations": [
+   "condole with"
+  ],
+  "korean_learner_note": "명사 condolence 가 훨씬 흔하다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "confession",
+  "primary_pos": "noun",
+  "meaning_ko": "자백, 고백, 고해성사",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "자백, 고백",
+    "example_en": "His confession came after the police showed him the video.",
+    "example_ko": "경찰이 영상을 보여 주자 그는 자백했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(가톨릭) 고해성사",
+    "example_en": "She went to confession before Easter.",
+    "example_ko": "그녀는 부활절 전에 고해성사를 하러 갔다."
+   }
+  ],
+  "example_en": "His confession came after the police showed him the video.",
+  "example_ko": "경찰이 영상을 보여 주자 그는 자백했다.",
+  "synonyms": [
+   "admission"
+  ],
+  "collocations": [
+   "make a confession"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "configure",
+  "primary_pos": "verb",
+  "meaning_ko": "설정하다, 구성하다",
+  "senses": [
+   {
+    "pos": "verb",
+    "meaning_ko": "(장치·프로그램을) 설정하다",
+    "example_en": "It took an hour to configure the new router.",
+    "example_ko": "새 공유기를 설정하는 데 한 시간이 걸렸다."
+   }
+  ],
+  "example_en": "It took an hour to configure the new router.",
+  "example_ko": "새 공유기를 설정하는 데 한 시간이 걸렸다.",
+  "synonyms": [
+   "set up"
+  ],
+  "collocations": [
+   "configure settings"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "consequent",
+  "primary_pos": "adjective",
+  "meaning_ko": "결과로 일어나는, 그 결과의",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "결과로 생기는",
+    "example_en": "The drought and the consequent rise in food prices hit the poor.",
+    "example_ko": "가뭄과 그에 따른 식량 가격 상승은 가난한 사람들을 덮쳤다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(논리) 후건",
+    "example_en": "In \"if it rains, the road is wet,\" the second clause is the consequent.",
+    "example_ko": "\"비가 오면 길이 젖는다\"에서 두 번째 절이 후건이다."
+   }
+  ],
+  "example_en": "The drought and the consequent rise in food prices hit the poor.",
+  "example_ko": "가뭄과 그에 따른 식량 가격 상승은 가난한 사람들을 덮쳤다.",
+  "synonyms": [
+   "resulting",
+   "ensuing"
+  ],
+  "collocations": [
+   "consequent on"
+  ],
+  "korean_learner_note": "consequential 과 달리 '중대한' 뜻은 없다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "conservatism",
+  "primary_pos": "noun",
+  "meaning_ko": "보수주의, 보수성",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "보수주의, 보수적 성향",
+    "example_en": "His conservatism showed in his refusal to buy a smartphone.",
+    "example_ko": "스마트폰을 사지 않겠다는 데서 그의 보수적 성향이 드러났다."
+   }
+  ],
+  "example_en": "His conservatism showed in his refusal to buy a smartphone.",
+  "example_ko": "스마트폰을 사지 않겠다는 데서 그의 보수적 성향이 드러났다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "consolidation",
+  "primary_pos": "noun",
+  "meaning_ko": "통합, 강화",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "통합, 합병",
+    "example_en": "The consolidation of three schools left one large campus.",
+    "example_ko": "세 학교가 통합되어 큰 캠퍼스 하나가 남았다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(지위·기억의) 강화",
+    "example_en": "Sleep plays a role in the consolidation of memories.",
+    "example_ko": "잠은 기억의 공고화에 역할을 한다."
+   }
+  ],
+  "example_en": "The consolidation of three schools left one large campus.",
+  "example_ko": "세 학교가 통합되어 큰 캠퍼스 하나가 남았다.",
+  "synonyms": [
+   "merger",
+   "strengthening"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "constancy",
+  "primary_pos": "noun",
+  "meaning_ko": "불변성, 지조, 충실",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "한결같음, 충실함",
+    "example_en": "Her constancy through his long illness moved everyone.",
+    "example_ko": "그의 긴 투병 내내 변함없던 그녀의 헌신은 모두를 감동시켰다."
+   }
+  ],
+  "example_en": "Her constancy through his long illness moved everyone.",
+  "example_ko": "그의 긴 투병 내내 변함없던 그녀의 헌신은 모두를 감동시켰다.",
+  "synonyms": [
+   "steadfastness",
+   "faithfulness"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "constellation",
+  "primary_pos": "noun",
+  "meaning_ko": "별자리, (관련된 것들의) 무리",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "별자리",
+    "example_en": "Orion is the easiest constellation to spot in winter.",
+    "example_ko": "오리온은 겨울에 가장 찾기 쉬운 별자리다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(관련된 것들의) 집합",
+    "example_en": "A constellation of small startups grew around the university.",
+    "example_ko": "그 대학 주변에 작은 신생 기업들이 무리 지어 생겨났다."
+   }
+  ],
+  "example_en": "Orion is the easiest constellation to spot in winter.",
+  "example_ko": "오리온은 겨울에 가장 찾기 쉬운 별자리다.",
+  "synonyms": [
+   "cluster"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "consummate",
+  "primary_pos": "adjective",
+  "meaning_ko": "완벽한, 노련한; 완성하다",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "(기술이) 완벽한",
+    "example_en": "She handled the angry crowd with consummate skill.",
+    "example_ko": "그녀는 성난 군중을 완벽한 솜씨로 다루었다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "완성하다, 성사시키다",
+    "example_en": "The deal was consummated with a handshake in Tokyo.",
+    "example_ko": "그 거래는 도쿄에서 악수로 성사되었다."
+   }
+  ],
+  "example_en": "She handled the angry crowd with consummate skill.",
+  "example_ko": "그녀는 성난 군중을 완벽한 솜씨로 다루었다.",
+  "synonyms": [
+   "accomplished",
+   "complete"
+  ],
+  "collocations": [
+   "consummate professional"
+  ],
+  "korean_learner_note": "형용사는 강세가 앞에, 동사는 뒤에 온다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "contention",
+  "primary_pos": "noun",
+  "meaning_ko": "논쟁, 주장, 경쟁",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "논쟁, 다툼",
+    "example_en": "The new parking rules are a source of contention among neighbors.",
+    "example_ko": "새 주차 규칙은 이웃 간 다툼의 원인이다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(논쟁에서의) 주장",
+    "example_en": "It is my contention that the test was unfair.",
+    "example_ko": "그 시험이 불공정했다는 것이 내 주장이다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(in …) 우승을 다투는",
+    "example_en": "Two teams remain in contention for the title.",
+    "example_ko": "두 팀이 여전히 우승을 다투고 있다."
+   }
+  ],
+  "example_en": "The new parking rules are a source of contention among neighbors.",
+  "example_ko": "새 주차 규칙은 이웃 간 다툼의 원인이다.",
+  "synonyms": [
+   "dispute",
+   "claim"
+  ],
+  "collocations": [
+   "bone of contention",
+   "in contention"
+  ],
+  "korean_learner_note": "'in contention' 은 '우승 경쟁 중인'.",
+  "confidence": "medium"
+ },
+ {
+  "word": "continental",
+  "primary_pos": "adjective",
+  "meaning_ko": "대륙의, 유럽 대륙의; 대륙 사람",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "대륙의",
+    "example_en": "The continental shelf drops sharply into deep ocean here.",
+    "example_ko": "이곳에서는 대륙붕이 깊은 바다로 가파르게 떨어진다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(영) 유럽 대륙 사람",
+    "example_en": "Some older Britons still called the French \"continentals\".",
+    "example_ko": "일부 나이 든 영국인들은 아직 프랑스인을 \"대륙 사람들\"이라 불렀다."
+   }
+  ],
+  "example_en": "The continental shelf drops sharply into deep ocean here.",
+  "example_ko": "이곳에서는 대륙붕이 깊은 바다로 가파르게 떨어진다.",
+  "synonyms": [],
+  "collocations": [
+   "continental breakfast",
+   "continental climate"
+  ],
+  "korean_learner_note": "영국에서는 '유럽 대륙'을 가리키는 경우가 많다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "continuous",
+  "primary_pos": "adjective",
+  "meaning_ko": "계속되는, 끊임없는",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "끊임없는",
+    "example_en": "A continuous line of cars crawled toward the beach.",
+    "example_ko": "끊임없는 차량 행렬이 해변 쪽으로 기어갔다."
+   }
+  ],
+  "example_en": "A continuous line of cars crawled toward the beach.",
+  "example_ko": "끊임없는 차량 행렬이 해변 쪽으로 기어갔다.",
+  "synonyms": [
+   "unbroken",
+   "constant"
+  ],
+  "collocations": [
+   "continuous improvement"
+  ],
+  "korean_learner_note": "continual 은 '반복되는', continuous 는 '끊김 없는'.",
+  "confidence": "high"
+ },
+ {
+  "word": "continuously",
+  "primary_pos": "adverb",
+  "meaning_ko": "계속해서, 끊임없이",
+  "senses": [
+   {
+    "pos": "adverb",
+    "meaning_ko": "끊임없이",
+    "example_en": "The machine has run continuously for ninety days.",
+    "example_ko": "그 기계는 90일 동안 쉬지 않고 돌아갔다."
+   }
+  ],
+  "example_en": "The machine has run continuously for ninety days.",
+  "example_ko": "그 기계는 90일 동안 쉬지 않고 돌아갔다.",
+  "synonyms": [
+   "constantly"
+  ],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "controller",
+  "primary_pos": "noun",
+  "meaning_ko": "관리자, 조종기, 회계 감사관",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "(게임·기계의) 조종 장치",
+    "example_en": "My little brother broke the game controller in anger.",
+    "example_ko": "남동생이 화가 나서 게임 컨트롤러를 부쉈다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "통제·관리하는 사람",
+    "example_en": "An air traffic controller guided the plane through the storm.",
+    "example_ko": "항공 교통 관제사가 폭풍 속에서 비행기를 안내했다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(회사의) 재무 관리 책임자",
+    "example_en": "The controller found errors in the quarterly accounts.",
+    "example_ko": "재무 책임자가 분기 회계에서 오류를 찾았다."
+   }
+  ],
+  "example_en": "My little brother broke the game controller in anger.",
+  "example_ko": "남동생이 화가 나서 게임 컨트롤러를 부쉈다.",
+  "synonyms": [],
+  "collocations": [
+   "game controller",
+   "air traffic controller"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ },
+ {
+  "word": "copy in",
+  "primary_pos": "phrasal_verb",
+  "meaning_ko": "(메일 등에) 참조로 넣다",
+  "senses": [
+   {
+    "pos": "phrasal_verb",
+    "meaning_ko": "(이메일에) 참조로 포함하다",
+    "example_en": "Please copy me in on any emails to the client.",
+    "example_ko": "고객에게 보내는 메일은 모두 나를 참조로 넣어 주세요."
+   }
+  ],
+  "example_en": "Please copy me in on any emails to the client.",
+  "example_ko": "고객에게 보내는 메일은 모두 나를 참조로 넣어 주세요.",
+  "synonyms": [
+   "cc"
+  ],
+  "collocations": [
+   "copy someone in on"
+  ],
+  "korean_learner_note": "주로 영국 영어.",
+  "confidence": "medium"
+ },
+ {
+  "word": "cortisol",
+  "primary_pos": "noun",
+  "meaning_ko": "코르티솔",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "코르티솔(스트레스 호르몬)",
+    "example_en": "Cortisol levels rise before an important exam.",
+    "example_ko": "중요한 시험 전에는 코르티솔 수치가 오른다."
+   }
+  ],
+  "example_en": "Cortisol levels rise before an important exam.",
+  "example_ko": "중요한 시험 전에는 코르티솔 수치가 오른다.",
+  "synonyms": [],
+  "collocations": [
+   "cortisol levels"
+  ],
+  "korean_learner_note": "스트레스 호르몬으로 불린다.",
+  "confidence": "medium"
+ },
+ {
+  "word": "cosy",
+  "primary_pos": "adjective",
+  "meaning_ko": "아늑한; 보온 덮개; 다정히 굴다",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "아늑한",
+    "example_en": "We spent the storm in a cosy cabin with a wood stove.",
+    "example_ko": "우리는 장작 난로가 있는 아늑한 오두막에서 폭풍을 보냈다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "(찻주전자) 보온 덮개",
+    "example_en": "Grandma knitted a cosy for the teapot.",
+    "example_ko": "할머니는 찻주전자 보온 덮개를 떴다."
+   },
+   {
+    "pos": "verb",
+    "meaning_ko": "(up to) 환심을 사려 하다",
+    "example_en": "He cosied up to the director hoping for a bigger role.",
+    "example_ko": "그는 더 큰 배역을 바라며 감독에게 알랑거렸다."
+   }
+  ],
+  "example_en": "We spent the storm in a cosy cabin with a wood stove.",
+  "example_ko": "우리는 장작 난로가 있는 아늑한 오두막에서 폭풍을 보냈다.",
+  "synonyms": [
+   "snug",
+   "comfortable"
+  ],
+  "collocations": [
+   "tea cosy"
+  ],
+  "korean_learner_note": "미국식 철자는 cozy. 'cosy up to' 는 '환심을 사다'.",
+  "confidence": "high"
+ },
+ {
+  "word": "coup",
+  "primary_pos": "noun",
+  "meaning_ko": "쿠데타, 대성공",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "쿠데타",
+    "example_en": "The army seized power in a coup at dawn.",
+    "example_ko": "군이 새벽에 쿠데타로 권력을 잡았다."
+   },
+   {
+    "pos": "noun",
+    "meaning_ko": "대성공, 묘수",
+    "example_en": "Signing the famous chef was a coup for the small hotel.",
+    "example_ko": "유명 셰프를 영입한 것은 그 작은 호텔에겐 대성공이었다."
+   }
+  ],
+  "example_en": "The army seized power in a coup at dawn.",
+  "example_ko": "군이 새벽에 쿠데타로 권력을 잡았다.",
+  "synonyms": [
+   "takeover",
+   "triumph"
+  ],
+  "collocations": [
+   "military coup"
+  ],
+  "korean_learner_note": "'coup d'état' 의 줄임. p 는 묵음이다.",
+  "confidence": "high"
+ },
+ {
+  "word": "criminality",
+  "primary_pos": "noun",
+  "meaning_ko": "범죄성, 범죄 행위",
+  "senses": [
+   {
+    "pos": "noun",
+    "meaning_ko": "범죄성, 범죄 (행위)",
+    "example_en": "The report linked youth criminality to school dropout rates.",
+    "example_ko": "그 보고서는 청소년 범죄를 학교 중퇴율과 연결지었다."
+   }
+  ],
+  "example_en": "The report linked youth criminality to school dropout rates.",
+  "example_ko": "그 보고서는 청소년 범죄를 학교 중퇴율과 연결지었다.",
+  "synonyms": [],
+  "collocations": [],
+  "korean_learner_note": null,
+  "confidence": "medium"
+ },
+ {
+  "word": "critical",
+  "primary_pos": "adjective",
+  "meaning_ko": "비판적인, 중대한, 위독한",
+  "senses": [
+   {
+    "pos": "adjective",
+    "meaning_ko": "비판적인",
+    "example_en": "She was critical of the plan to close the library.",
+    "example_ko": "그녀는 도서관을 닫으려는 계획에 비판적이었다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "중대한, 결정적인",
+    "example_en": "The next 48 hours are critical for the rescue.",
+    "example_ko": "앞으로 48시간이 구조에 결정적이다."
+   },
+   {
+    "pos": "adjective",
+    "meaning_ko": "위독한",
+    "example_en": "The driver is in critical condition in hospital.",
+    "example_ko": "운전자는 병원에서 위독한 상태다."
+   }
+  ],
+  "example_en": "She was critical of the plan to close the library.",
+  "example_ko": "그녀는 도서관을 닫으려는 계획에 비판적이었다.",
+  "synonyms": [
+   "crucial",
+   "disapproving"
+  ],
+  "collocations": [
+   "critical thinking",
+   "in critical condition"
+  ],
+  "korean_learner_note": null,
+  "confidence": "high"
+ }
+]

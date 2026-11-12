@@ -1,0 +1,88 @@
+{
+  "summary": {
+    "files": 5,
+    "entries": 702,
+    "skipped": 0,
+    "confidence": {
+      "high": 393,
+      "medium": 154,
+      "low": 155
+    },
+    "with_problems": 7,
+    "overlap_checked": false,
+    "overlap": null
+  },
+  "problems": [
+    {
+      "word": "be even",
+      "chunk": "chunk-00.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "be sick",
+      "chunk": "chunk-00.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "bend to",
+      "chunk": "chunk-00.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "cosy",
+      "chunk": "chunk-00.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "do time",
+      "chunk": "chunk-01.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "do well",
+      "chunk": "chunk-01.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "weep",
+      "chunk": "chunk-04.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    }
+  ],
+  "overlap_words": {
+    "example_identical": [],
+    "note_identical": []
+  },
+  "overlap_payload": {
+    "checked_at_rows": 702,
+    "found": 702,
+    "target": 702,
+    "counts": {
+      "example_identical": 0,
+      "example_ko_identical": 0,
+      "note_identical": 0,
+      "sense_example_identical": 0
+    }
+  }
+}

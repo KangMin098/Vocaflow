@@ -1,0 +1,940 @@
+[
+ {
+  "word": "sarcoma",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "sarcophagus",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 10
+ },
+ {
+  "word": "schizophrenic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "seismology",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "seismometer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "semiology",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "senate",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "senator",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "sensational",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "server",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 6
+ },
+ {
+  "word": "shatter",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "shrine",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "sightsee",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "silk",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "soar",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "socialist",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "socialization",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "sociologist",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "sofa",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "A1",
+  "v_level": 3
+ },
+ {
+  "word": "solar",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 5
+ },
+ {
+  "word": "solarium",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "solstice",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 10
+ },
+ {
+  "word": "somatic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "sophomore",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 7
+ },
+ {
+  "word": "sovereign",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "spawn",
+  "primary_pos": "verb",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "spore",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "squad",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "startle",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "stoma",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "storage",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "strap",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "stratagem",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "streptococcus",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "streptomycin",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "studious",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 10
+ },
+ {
+  "word": "submission",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "subscriber",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 7
+ },
+ {
+  "word": "suffix",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 4
+ },
+ {
+  "word": "suggestion",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "A1",
+  "v_level": 2
+ },
+ {
+  "word": "sunny",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "A1",
+  "v_level": 6
+ },
+ {
+  "word": "supporter",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "surveillance",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "suspicious",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "tabloid",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 9
+ },
+ {
+  "word": "tachistoscope",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "tachometer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "tachyon",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "tacit",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "taciturn",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "tailor",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "taxation",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "tectonic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "temper",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 6
+ },
+ {
+  "word": "temperament",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "tentatively",
+  "primary_pos": "adverb",
+  "pos_set": [
+   "adverb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "terrorism",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 6
+ },
+ {
+  "word": "tetrachloride",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "tetracycline",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "tetrahedral",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "tile",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 7
+ },
+ {
+  "word": "timid",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "timidity",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 10
+ },
+ {
+  "word": "to date",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "to go",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "toilette",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "tout",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "trainee",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "triglyceride",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "tropic",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 9
+ },
+ {
+  "word": "turbine",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "typically",
+  "primary_pos": "adverb",
+  "pos_set": [
+   "adverb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "ultimately",
+  "primary_pos": "adverb",
+  "pos_set": [
+   "adverb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 5
+ },
+ {
+  "word": "uncertainty",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "underground",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "adverb",
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 2
+ },
+ {
+  "word": "understanding",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 1
+ },
+ {
+  "word": "understudy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 10
+ },
+ {
+  "word": "uneasy",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "A2",
+  "v_level": 8
+ },
+ {
+  "word": "unemployment",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "united",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 3
+ },
+ {
+  "word": "unlikely",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 3
+ },
+ {
+  "word": "unrecognized",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "urea",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "user",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 1
+ },
+ {
+  "word": "vain",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 8
+ },
+ {
+  "word": "vanity",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "velvet",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "vicar",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "vicarious",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 9
+ },
+ {
+  "word": "vigorous",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "virtual",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "virtuous",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "volcanic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "walk it",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "weaken",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 7
+ },
+ {
+  "word": "wealthy",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 5
+ },
+ {
+  "word": "weep",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "A2",
+  "v_level": 7
+ },
+ {
+  "word": "wink",
+  "primary_pos": "verb",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 9
+ },
+ {
+  "word": "writing",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "A2",
+  "v_level": 1
+ },
+ {
+  "word": "xylem",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 11
+ },
+ {
+  "word": "xylene",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "you win",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ }
+]

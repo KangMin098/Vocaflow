@@ -1,0 +1,1840 @@
+[
+ {
+  "word": "aberrant",
+  "verdict": "fix",
+  "issues": [
+   "meaning_unrelated_merged"
+  ],
+  "fixed": {
+   "primary_pos": "adjective",
+   "meaning_ko": "정상에서 벗어난, 비정상적인; 이상치",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "정상·기준에서 벗어난",
+     "example_en": "The lab flagged one aberrant reading from the overnight sensor.",
+     "example_ko": "연구실은 밤사이 센서에서 나온 비정상 수치 하나를 표시했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(정상에서) 벗어난 사람·것",
+     "example_en": "Statisticians removed the single aberrant from the survey sample.",
+     "example_ko": "통계학자들은 설문 표본에서 유일한 이상치를 제거했다."
+    }
+   ],
+   "example_en": "The lab flagged one aberrant reading from the overnight sensor.",
+   "example_ko": "연구실은 밤사이 센서에서 나온 비정상 수치 하나를 표시했다.",
+   "synonyms": [
+    "deviant",
+    "anomalous"
+   ],
+   "collocations": [
+    "aberrant behavior",
+    "aberrant result"
+   ],
+   "korean_learner_note": "일시적 실수보다 정상 범위를 벗어난 비정상성을 강조한다."
+  }
+ },
+ {
+  "word": "accession",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "acromegaly",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "acrostic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "adenocarcinoma",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "allele",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ampoule",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ampulla",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "anadromous",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "anagogic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "anaphylaxis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "anastomosis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "androgen",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "androgyne",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "android",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "angiogram",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "angiosperm",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "anion",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "annually",
+  "verdict": "fix",
+  "issues": [
+   "unnatural_korean"
+  ],
+  "fixed": {
+   "primary_pos": "adverb",
+   "meaning_ko": "매년, 해마다",
+   "senses": [
+    {
+     "pos": "adverb",
+     "meaning_ko": "매년, 연 1회",
+     "example_en": "The village floods annually when the snow melts in April.",
+     "example_ko": "그 마을은 매년 4월 눈이 녹을 때 물에 잠긴다."
+    }
+   ],
+   "example_en": "The village floods annually when the snow melts in April.",
+   "example_ko": "그 마을은 매년 4월 눈이 녹을 때 물에 잠긴다.",
+   "synonyms": [
+    "yearly"
+   ],
+   "collocations": [],
+   "korean_learner_note": null
+  }
+ },
+ {
+  "word": "antiquarian",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "apnea",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "appropriation",
+  "verdict": "fix",
+  "issues": [
+   "false_synonym",
+   "unnatural_korean"
+  ],
+  "fixed": {
+   "primary_pos": "noun",
+   "meaning_ko": "도용, 전유; 책정된 예산",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(남의 것을) 가져다 씀, 도용",
+     "example_en": "The designer was accused of appropriation of tribal patterns.",
+     "example_ko": "그 디자이너는 부족 문양을 도용했다는 비난을 받았다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(특정 용도의) 예산 책정액",
+     "example_en": "Congress approved an appropriation for repairing rural roads.",
+     "example_ko": "의회는 시골 도로 보수를 위한 예산을 승인했다."
+    }
+   ],
+   "example_en": "The designer was accused of appropriation of tribal patterns.",
+   "example_ko": "그 디자이너는 부족 문양을 도용했다는 비난을 받았다.",
+   "synonyms": [
+    "allocation"
+   ],
+   "collocations": [
+    "cultural appropriation",
+    "budget appropriation"
+   ],
+   "korean_learner_note": null
+  }
+ },
+ {
+  "word": "aqua",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "architectonic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "argonaut",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "arrhythmic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "arteriosclerosis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "as one",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "at bat",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "at rest",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "atherosclerosis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "bacteriology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "barite",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "baritone",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "barium",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "basque",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "bass",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "be even",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "be golden",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "bend to",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "beneficent",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "benison",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "bibliographical",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "blastocyst",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "blastomere",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "borough",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "carcinoid",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "catholic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "cenotaph",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "cephalic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "championship",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "chlorinate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "cholangitis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "chromosomal",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "clarion",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "coenzyme",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "cognoscenti",
+  "verdict": "fix",
+  "issues": [
+   "unnatural_korean"
+  ],
+  "fixed": {
+   "primary_pos": "noun",
+   "meaning_ko": "전문가들, 감식가들",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(예술 등의) 정통한 사람들",
+     "example_en": "The tiny café was known only to coffee cognoscenti.",
+     "example_ko": "그 작은 카페는 커피에 정통한 사람들에게만 알려져 있었다."
+    }
+   ],
+   "example_en": "The tiny café was known only to coffee cognoscenti.",
+   "example_ko": "그 작은 카페는 커피에 정통한 사람들에게만 알려져 있었다.",
+   "synonyms": [
+    "connoisseurs",
+    "experts"
+   ],
+   "collocations": [],
+   "korean_learner_note": "복수 취급하는 명사다."
+  }
+ },
+ {
+  "word": "colostomy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "communion",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "condole",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "consequent",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "consolidation",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "constancy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "consummate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "contention",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "continental",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "continuously",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "copy in",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "cortisol",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "criminality",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "crystallography",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "cultivar",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "cytology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "dactyl",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "decathlete",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "declaim",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "demythologize",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "dial",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "disjunction",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "disordered",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "diuretic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "domicile",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "drape",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "dromedary",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "duchy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ectoderm",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ectotherm",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "effuse",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ejaculate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "emblazon",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "encephalitis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "encephalopathy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "endodontist",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "endogenous",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "endothelial",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "enteral",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "enteric",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "entropy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "enzymatic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "epidermal",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "erythrocyte",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "estimable",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "eunuch",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "exchequer",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "excommunicate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "exculpate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "exogenous",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "exotica",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "experimental",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "fibroblast",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "fibromyalgia",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "fly high",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "foundationalism",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "frenetic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "fresher",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "friar",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gamete",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gastritis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "genus",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gerontology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "glaucoma",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "glomerulonephritis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gloss",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "glycol",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "go spare",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "granuloma",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gynaecology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gyrate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gyro",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "gyrus",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "haemoglobin",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "heliocentric",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hemiplegia",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hemolytic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "heparin",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hepatic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hermeneutic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hexadecimal",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hexafluoride",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hexane",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hieratic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hieroglyph",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hippocampal",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hippocampus",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hispanic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "holism",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "holocaust",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hyperactivity",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hypertrophy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hypochondria",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "hypothyroidism",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ichthyology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ichthyosaur",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ichthyosaurus",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "iconoclast",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "igneous",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "iguanodon",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "impugn",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "in rags",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "inflation",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "inimical",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "inning",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "inoculate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "integrative",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "interlocutor",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "interstellar",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "isomer",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "isomorph",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "isosceles",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "isotope",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "kill it",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "kinase",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "laparoscopy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "lepidoptera",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "leucocyte",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "leukotriene",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "lien",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "lithium",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "lithosphere",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "lonely",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "macroeconomic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "maniac",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "mastodon",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "megawatt",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "meiosis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "melanoma",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "melatonin",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "meningitis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "mesoderm",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "meson",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "mesozoic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "metacognition",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "metadata",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "metafiction",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "metaphysician",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "motivation",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "multilateral",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "myalgia",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "mycobacterium",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "myocardial",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "myosin",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "mystagogue",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "mythos",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "nanoparticle",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "nanostructure",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "nanotube",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "narcolepsy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "narcosis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "necromancy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "necropsy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "neonate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "nephrology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "nephropathy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "next up",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "no go",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "noctuid",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "nocturne",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "not half",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "now then",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "obviate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "occlusion",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ocular",
+  "verdict": "fix",
+  "issues": [
+   "wrong_collocation"
+  ],
+  "fixed": {
+   "primary_pos": "adjective",
+   "meaning_ko": "눈의, 시각의; 접안렌즈",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "눈의, 눈에 관한",
+     "example_en": "The drug can cause ocular side effects such as dryness.",
+     "example_ko": "그 약은 건조감 같은 눈 관련 부작용을 일으킬 수 있다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(현미경·망원경의) 접안렌즈",
+     "example_en": "Look through the ocular and turn the knob slowly.",
+     "example_ko": "접안렌즈로 들여다보며 손잡이를 천천히 돌려라."
+    }
+   ],
+   "example_en": "The drug can cause ocular side effects such as dryness.",
+   "example_ko": "그 약은 건조감 같은 눈 관련 부작용을 일으킬 수 있다.",
+   "synonyms": [],
+   "collocations": [
+    "ocular disease",
+    "ocular surface"
+   ],
+   "korean_learner_note": "의학 문맥 형용사, 명사는 현미경 접안렌즈다."
+  }
+ },
+ {
+  "word": "of color",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "oligomer",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "oligonucleotide",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "oligosaccharide",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "omega",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "on brand",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "on fire",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "on ice",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "on spec",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "oncogene",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "oncogenesis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "oncology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ontogeny",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ontology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ophthalmic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ophthalmology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "ophthalmoscope",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "or what",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "orthodoxy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "orthography",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "orthorexia",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "orthotic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "osteoarthritis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "osteoclastic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "osteomyelitis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pancreatitis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pantomime",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "paranoid",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "parenteral",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "parsley",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pathogenesis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "payable",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pentagram",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pentateuch",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pentecostal",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "peptic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "perihelion",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "peripatetic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "peristalsis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "phylloxera",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "phytochemical",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "phytoplankton",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pneumatic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "polyethylene",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "polygamist",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "polygyny",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "polypeptide",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "polypropylene",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "predictive",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "premier",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "presage",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "prognostic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pterodactyl",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pugnacious",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pyrite",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pyroclastic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "pyrotechnic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "recapitulate",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "reconstruction",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "recrimination",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "repugnant",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "retinue",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "rheumatoid",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "rhinitis",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "rhinovirus",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "risible",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "rough it",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "sacrosanct",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "safeguard",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "sarcoma",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "sarcophagus",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "schizophrenic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "seismology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "seismometer",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "semiology",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "sightsee",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "soar",
+  "verdict": "fix",
+  "issues": [
+   "example_rewritten_overlap"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "치솟다; 높이 날다",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(값·수치가) 급등하다",
+     "example_en": "Ticket sales soared once the band announced its final tour.",
+     "example_ko": "그 밴드가 마지막 투어를 발표하자 표 판매량이 치솟았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(새·비행기가) 높이 날다",
+     "example_en": "A paper kite soared over the beach on the sea breeze.",
+     "example_ko": "종이 연 하나가 바닷바람을 타고 해변 위로 높이 날아올랐다."
+    }
+   ],
+   "example_en": "Ticket sales soared once the band announced its final tour.",
+   "example_ko": "그 밴드가 마지막 투어를 발표하자 표 판매량이 치솟았다.",
+   "synonyms": [
+    "rocket",
+    "climb",
+    "glide"
+   ],
+   "collocations": [
+    "prices soar"
+   ],
+   "korean_learner_note": "가격·기온의 급등에 흔히 쓴다."
+  }
+ },
+ {
+  "word": "socialization",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "solarium",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "somatic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "spawn",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "spore",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "stoma",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "stratagem",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "streptococcus",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "streptomycin",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tachistoscope",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tachometer",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tachyon",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tectonic",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "temperament",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tetrachloride",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tetracycline",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tetrahedral",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "toilette",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tout",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "triglyceride",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "tropic",
+  "verdict": "fix",
+  "issues": [
+   "example_misuse"
+  ],
+  "fixed": {
+   "primary_pos": "noun",
+   "meaning_ko": "회귀선; 열대 지방; 열대의",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "회귀선; (the tropics) 열대 지방",
+     "example_en": "They spent the winter in the tropics, far from the snow.",
+     "example_ko": "그들은 눈에서 멀리 떨어진 열대 지방에서 겨울을 보냈다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "열대의",
+     "example_en": "The tropic sun burned our faces within an hour.",
+     "example_ko": "열대의 햇볕에 우리 얼굴은 한 시간 만에 그을렸다."
+    }
+   ],
+   "example_en": "They spent the winter in the tropics, far from the snow.",
+   "example_ko": "그들은 눈에서 멀리 떨어진 열대 지방에서 겨울을 보냈다.",
+   "synonyms": [
+    "tropical"
+   ],
+   "collocations": [
+    "Tropic of Cancer"
+   ],
+   "korean_learner_note": "the tropics는 열대 지방 전체를 말한다."
+  }
+ },
+ {
+  "word": "understudy",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "unrecognized",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "urea",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "vain",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "vicar",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "walk it",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "xylem",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "xylene",
+  "verdict": "accept",
+  "issues": []
+ },
+ {
+  "word": "you win",
+  "verdict": "accept",
+  "issues": []
+ }
+]
