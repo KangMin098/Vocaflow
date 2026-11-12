@@ -126,3 +126,8 @@ DRY(`J01_DRY=1`)는 쓰기 0(분석 이벤트 포함 브라우저 차단)으로 
 - 확인 과제 결과 화면은 주장·근거·관계 판정만 보인다. 고른 선지별 오답 피드백(§4 추가분)은 `/csat/practice` 경로에만 있다 — 문항 화면의 해설 극장(정답 공개)이 오답 설계를 보인다.
 - 쓰기 상한(RUN): task ≤1 · judgment ≤1 · reveal ≤1 · analytics ≤30 · 그 밖 0(화면이 여는 `PUT /api/csat/state` 는 막힌다 — 보내지 않음).
 - DRY 결과: `DRY_SELECTORS_PASS` — 문장 7개, 보낸 쓰기 0(막힌 것 analytics 7 · PUT /api/csat/state 1).
+
+## 적용 기록 (2026-11-12 · 사용자 승인 「적용」 · 「2022#20 진행」)
+
+- v5 교정(SQL SHA bdcc4919…): csat_item_analyses v5 **3행 published** · csat_analysis_reviews **9행**(setter·analyst·tutor pass, findings 에 「AI 페르소나 검수(사람 아님)」 명시) — v4 보존. 되돌리기(v5 삭제 · 리뷰 연동 삭제)는 별도 승인.
+- V0 대상: 지도가 학습자 A 에게 내놓는 2022#20(같은 주장과 근거 과제) — 같은 비상업 · 지문 미배포 범위. Gold 는 Codex 독립 검수 일치 시 채택, 불일치면 중단.
