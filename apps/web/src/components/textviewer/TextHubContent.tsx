@@ -31,6 +31,7 @@ function TextHubLoadingSkeleton() {
   return (
     <div
       className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-8 md:px-6 md:py-10"
+      role="status"
       aria-busy="true"
       aria-label="스크립트 라이브러리 불러오는 중"
     >
