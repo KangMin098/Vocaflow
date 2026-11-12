@@ -13,7 +13,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { B_SQL, C_SQL, STUB } from '../../map/v62/__tests__/supply-sql-harness'
 import type { V4View } from '../../map/v4/compose'
 import type { AttemptWrite, AttemptWriter } from '@/lib/knowledge/practice-writer'
-import { R5_AUTHORED_SET, authoredRef, registrationArgs, type AuthoredGold, type AuthoredSet } from '@/lib/knowledge/authored/authored-items'
+import { authoredRef, registrationArgs, type AuthoredGold, type AuthoredSet } from '@/lib/knowledge/authored/authored-items'
 import { recordAiReviewedSupply, verifyAiReviewReceipt, type AiReviewReceipt, type RawEvidence } from '../ai-review'
 import { openDelivered, recordAuthoredAttempt, requestAuthoredSupply } from '../server'
 import { FakeClient } from './pglite-supabase'
@@ -22,13 +22,14 @@ const ROOT = path.resolve(__dirname, '../../../../../../..')
 const MIG = path.join(ROOT, 'supabase/migrations')
 const EV = path.join(ROOT, 'docs/implementation/learning-outcomes-20261021/evidence/2a-ai-review')
 const read = (f: string) => fs.readFileSync(path.join(MIG, f), 'utf8')
-const SET_BYTES = fs.readFileSync(path.join(ROOT, 'apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json'))
+// 영수증은 검토 판본(v3) 바이트에 결속된다 — 이후 v4.x 로 개정된 현행 파일이 아니라 증거 폴더의 검토 판본 사본을 쓴다.
+const SET_BYTES = fs.readFileSync(path.join(EV, 'r5-central-meaning.v3.reviewed-source.json'))
 const RECEIPT = JSON.parse(fs.readFileSync(path.join(EV, 'authored-final-ai-review.json'), 'utf8')) as AiReviewReceipt
 const RAW: RawEvidence = {
   claude: { result: fs.readFileSync(path.join(EV, 'claude-65b8975d/result.txt')), session: JSON.parse(fs.readFileSync(path.join(EV, 'claude-65b8975d/session.json'), 'utf8')) },
   codex: { result: fs.readFileSync(path.join(EV, 'codex-f67f4b9a/result.txt')), session: JSON.parse(fs.readFileSync(path.join(EV, 'codex-f67f4b9a/session.json'), 'utf8')) },
 }
-const S = R5_AUTHORED_SET
+const S = JSON.parse(SET_BYTES.toString('utf8')) as AuthoredSet
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 
 const ADMIN = '00000000-0000-4000-8000-0000000002a1'
