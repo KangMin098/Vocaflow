@@ -23,6 +23,11 @@
 // 재시도 재사용 모드: R0_CORE_REUSE_EMAIL · R0_CORE_REUSE_PASSWORD 가 있으면 가입하지 않고 실제 /login 으로 같은 계정에 들어간다
 //   (auth 사용자를 더 만들지 않는다). ①·② 는 실행하지 않고 「이전 실행 증거」로 기록한다(PASS 로 세지 않는다 — PRIOR_RUN).
 //   이전 실행 증거 경로는 R0_CORE_REUSE_EVIDENCE(선택)로 남긴다. 재사용 모드의 signup 상한은 0 이다.
+//   R0_CORE_RESUME_FROM=<n>(재사용 모드 전용 · 3~9): n 미만 단계는 실행하지 않고 SKIP 'PRIOR_RUN'(증거 경로 포함 · PASS 아님).
+//   이미 증명된 연습 쓰기를 다시 하지 않는다. 서버 액션 상한도 실행할 단계만큼으로 줄인다(7부터면 ⑦ 하나 — 시작 1 · 제출 ≤2).
+//
+// ⑦ unseen_transfer: 연습은 글을 먼저 열어야 열린다(not_opened — 제품 동작). ③ 과 같은 서가 클릭으로 두 번째 글을 열고,
+//   Reader 의 연습 링크로 들어가 ③ 과 다른 글인지 확인한 뒤 답한다.
 //
 // ③ read 전제: 서가 「연습이 준비된 글」은 article_practice_availability() 가 0이 아니어야 나온다. 0 이면 빈 상태 문구가 뜨며,
 //   이는 가입 직후 계정 문제가 아니라 전 계정 공통(검수 허용 목록 기사의 csat_source_eligibility.source_updated_at 이
@@ -62,6 +67,22 @@ export const R0_CORE_REQUEST_CAPS = {
 } as const
 
 const EMAIL_RE = /^r0core\+\d{12}@[a-z0-9.-]+$/i
+
+/** R0_CORE_RESUME_FROM — 재사용 모드에서만 유효(3~9). 없으면 1(처음부터). 잘못된 값은 던진다. */
+export function r0CoreResumeFrom(env: Record<string, string | undefined>, reuse: boolean): number {
+  const raw = env.R0_CORE_RESUME_FROM
+  if (raw === undefined || raw === '') return 1
+  if (!reuse) throw new Error('R0_CORE_RESUME_FROM 은 재사용 모드(R0_CORE_REUSE_EMAIL · R0_CORE_REUSE_PASSWORD)에서만 쓸 수 있다')
+  const n = Number(raw)
+  if (!Number.isInteger(n) || n < 3 || n > 9) throw new Error(`R0_CORE_RESUME_FROM 은 3~9 정수여야 한다: ${raw}`)
+  return n
+}
+
+/** 실행할 단계만큼의 서버 액션 상한 — ③ 시작 1 · ④ 제출 2 · ⑦ 시작 1 + 제출 2 · 여유 1(목표 고르기 화면). */
+export function r0CoreServerActionCap(resumeFrom: number): number {
+  if (resumeFrom <= 3) return R0_CORE_REQUEST_CAPS.server_action
+  return (resumeFrom <= 4 ? 2 : 0) + (resumeFrom <= 7 ? 3 : 0) + 1
+}
 
 
 
@@ -231,19 +252,41 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
     const ev = new JourneyEvidence('RUN')
     ev.facts.reuseMode = Boolean(reuse)
     const ctx = await browser.newContext({ viewport: VIEWPORT })
-    const rules = r0CoreRules().map((r) => (reuse && r.name === 'supabase_signup' ? { ...r, cap: 0 } : r))
+    const resumeFrom = r0CoreResumeFrom(process.env, Boolean(reuse))
+    ev.facts.resumeFrom = resumeFrom
+    const rules = r0CoreRules().map((r) => {
+      if (reuse && r.name === 'supabase_signup') return { ...r, cap: 0 }
+      if (r.name === 'server_action') return { ...r, cap: r0CoreServerActionCap(resumeFrom) }
+      return r
+    })
     const guard = await guardWrites(ctx, rules)
     const shared = { articleId: '', nextArticleId: '', receipts: [] as string[] }
+    const prior = `PRIOR_RUN — 재사용 모드: 이전 실행 증거${reuse?.evidence ? ` ${reuse.evidence}` : ''}(이번 실행에서 재측정하지 않음 · PASS 아님)`
+    /** n 미만이면 실행하지 않고 PRIOR_RUN SKIP 으로 남긴다. */
+    const runStep = async (n: number, name: string, fn: () => Promise<unknown>): Promise<void> => {
+      if (n < resumeFrom) {
+        ev.steps.push({ step: name, status: 'SKIP', at: new Date().toISOString(), detail: `${prior} · R0_CORE_RESUME_FROM=${resumeFrom}` })
+        ev.save()
+        return
+      }
+      await ev.step(name, fn)
+    }
     try {
       const page = await ctx.newPage()
       if (reuse) {
-        const prior = `PRIOR_RUN — 재사용 모드: 이전 실행 증거${reuse.evidence ? ` ${reuse.evidence}` : ''}(이번 실행에서 재측정하지 않음 · PASS 아님)`
         ev.steps.push({ step: '1 anonymous_preview', status: 'SKIP', at: new Date().toISOString(), detail: prior })
         ev.steps.push({ step: '2 registration_login_with_safe_state_transfer', status: 'SKIP', at: new Date().toISOString(), detail: prior })
         await ev.step('2r login(재사용 계정 · 가입 없음)', async () => {
           await page.goto('/login?next=%2Flibrary%2Fscripts', { waitUntil: 'domcontentloaded' })
-          await page.locator('input[type="email"]').fill(email)
-          await page.locator('input[type="password"]').fill(password)
+          // 하이드레이션 전에 채우면 React 가 값을 지운다 — 로드 뒤 채우고 값이 남았는지 확인한다
+          await page.waitForLoadState('networkidle').catch(() => {})
+          const emailBox = page.locator('input[type="email"]')
+          const pwBox = page.locator('input[type="password"]')
+          await expect(async () => {
+            await emailBox.fill(email)
+            await pwBox.fill(password)
+            expect(await emailBox.inputValue()).toBe(email)
+          }).toPass({ timeout: 15_000 })
           await page.locator('form button[type="submit"]').click()
           await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
         })
@@ -283,7 +326,8 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
       })
       }
 
-      await ev.step('3 read', async () => {
+      /** 서가 「연습이 준비된 글」 링크(2편 이상) — 읽기 GET 만. 빈/실패는 원인을 적고 멈춘다. */
+      const shelfLinks = async () => {
         await page.goto('/library/scripts', { waitUntil: 'domcontentloaded' })
         const open = page.getByTestId('first-article-goal-open')
         if (await open.isVisible().catch(() => false)) await open.click()
@@ -302,12 +346,17 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         const href1 = (await links.nth(1).getAttribute('href')) ?? ''
         shared.articleId = href0.split('/').pop() ?? ''
         shared.nextArticleId = href1.split('/').pop() ?? ''
+        return links
+      }
+
+      await runStep(3, '3 read', async () => {
+        const links = await shelfLinks()
         await links.nth(0).click()
         await see(ev, page, 'reader-article-practice')
       })
 
-      const practiceArticle = async (articleId: string, label: string) => {
-        await page.goto(`/practice/article/${articleId}`, { waitUntil: 'domcontentloaded' })
+      const practiceArticle = async (articleId: string, label: string, alreadyThere = false) => {
+        if (!alreadyThere) await page.goto(`/practice/article/${articleId}`, { waitUntil: 'domcontentloaded' })
         const picker = page.getByTestId('article-goal-picker')
         await expect(picker.or(page.getByTestId('dcp-item-start')).first()).toBeVisible({ timeout: 30_000 })
         if (await picker.isVisible().catch(() => false)) {
@@ -327,12 +376,13 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         }
       }
 
-      await ev.step('4 practice + 5 feedback', () => practiceArticle(shared.articleId, 'seen'))
-      ev.steps.push({ step: '5 feedback', status: 'PASS', at: new Date().toISOString(), detail: '4 단계 안에서 dcp-feedback-title 2회' })
+      await runStep(4, '4 practice + 5 feedback', () => practiceArticle(shared.articleId, 'seen'))
+      if (resumeFrom <= 4) ev.steps.push({ step: '5 feedback', status: 'PASS', at: new Date().toISOString(), detail: '4 단계 안에서 dcp-feedback-title 2회' })
+      else ev.steps.push({ step: '5 feedback', status: 'SKIP', at: new Date().toISOString(), detail: `${prior} · R0_CORE_RESUME_FROM=${resumeFrom}` })
 
       // 연습 도중 새로고침은 설계상 새 세션(목표 고르기)이다(J04-6). dcp-revisit 은 세트 완료 화면에만 있다.
       // 실제 복습 경로 = /practice 「지난 응답」 → 영수증(읽기 전용 GET · 쓰기 0 · 제출 단추 없음).
-      await ev.step('6 review — 지난 응답 목록 → 영수증 재조회(재제출 없음)', async () => {
+      await runStep(6, '6 review — 지난 응답 목록 → 영수증 재조회(재제출 없음)', async () => {
         await page.goto('/practice', { waitUntil: 'domcontentloaded' })
         const history = page.getByTestId('practice-history')
         await expect(history).toBeVisible({ timeout: 30_000 })
@@ -348,7 +398,19 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         await expect(page.getByRole('button', { name: '제출', exact: true }), '영수증 화면에 「제출」 단추가 있다').toHaveCount(0)
       })
 
-      await ev.step('7 unseen_transfer — 처음 보는 글 연습', () => practiceArticle(shared.nextArticleId, 'unseen'))
+      // 연습은 글을 먼저 열어야 열린다(not_opened). ③ 과 같은 서가 클릭으로 두 번째 글을 열고 Reader 의 연습 링크로 들어간다.
+      await runStep(7, '7 unseen_transfer — 두 번째 글 열기 → 연습', async () => {
+        const links = await shelfLinks() // 재개 실행이면 ③ 의 글(첫 번째)도 같은 순서로 다시 확인된다
+        expect(shared.nextArticleId, '두 번째 글 id 가 비었다').not.toBe('')
+        expect(shared.nextArticleId, '③ 과 같은 글이다 — 미노출 전이가 아니다').not.toBe(shared.articleId)
+        await links.nth(1).click()
+        await see(ev, page, 'reader-article-practice')
+        const practiceHref = (await page.getByTestId('reader-article-practice').first().getAttribute('href')) ?? ''
+        expect(practiceHref, 'Reader 연습 링크가 두 번째 글이 아니다').toBe(`/practice/article/${shared.nextArticleId}`)
+        await page.getByTestId('reader-article-practice').first().click()
+        await page.waitForURL((u) => u.pathname === practiceHref, { timeout: 30_000 })
+        await practiceArticle(shared.nextArticleId, 'unseen', true)
+      })
 
       ev.skip('8 reassessment', 'REASSESSMENT_SURFACE_UNBOUND — 새 계정용 재평가 화면이 승인 패키지에 묶이지 않았다(PASS 아님)')
 
