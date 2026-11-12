@@ -19,7 +19,7 @@ import { repairGate, workspacePlan, type PlanActivity } from '../../map/v4/plan'
 import { toBeMap } from '../../map/v4/to-be'
 import { planWorkspaces } from '../../map/v4/workspace'
 import type { AttemptWrite, AttemptWriter } from '@/lib/knowledge/practice-writer'
-import { AUTHORED_SETS, R5_AUTHORED_SET, authoredRef, isAssessmentRole, registrationArgs, type AuthoredGold, type AuthoredSet } from '@/lib/knowledge/authored/authored-items'
+import { AUTHORED_SETS, R5_AUTHORED_SET, R5_TEACH1_V43, authoredRef, isAssessmentRole, registrationArgs, type AuthoredGold, type AuthoredSet } from '@/lib/knowledge/authored/authored-items'
 import type { FindAttemptRow } from '@/lib/knowledge/find-outcome'
 import { bindDeliveryAttempt, boundAttemptId } from '../../map/v62/delivery-binding'
 import { applyAuthoredBindings } from '../evidence'
@@ -137,7 +137,7 @@ beforeAll(async () => {
   }
   admin = new FakeClient(db, ADMIN) as unknown as SupabaseClient
   // ── 승인 패키지 실행 흉내: 등록 → 자격 → 사람 결정(권리 · 평가 역할 Gold) → 승인 ──
-  for (const [set, item] of [S, EVL, TD, AT, ...T68.map((x) => x.set)].flatMap((x) => x.items.map((i) => [x, i] as const))) {
+  for (const [set, item] of [S, R5_TEACH1_V43, EVL, TD, AT, ...T68.map((x) => x.set)].flatMap((x) => x.items.map((i) => [x, i] as const))) {
     const r = await (admin as unknown as FakeClient).rpc('authored_item_register', registrationArgs(set, item))
     if (r.error) throw new Error(r.error.message)
     const ref = authoredRef(item.id)
@@ -164,7 +164,8 @@ describe('공급 요청 — 수요 · 공급 · 주문', () => {
     expect(r.status).toBe('ok')
     if (r.status !== 'ok') return
     const byRole = Object.fromEntries(r.lines.map((l) => [l.role, l]))
-    expect(byRole.model_explanation.delivered).toEqual([ref('r5-cm-teach-1')])
+    // v4.2 teach-1 도 승인돼 있지만 교체 보충(v4.3)이 대체했다 — 교수 문항은 v4.3 하나만 나간다
+    expect(byRole.model_explanation.delivered).toEqual([ref('r5-cm-teach-1-v43')])
     // 2D — 안내 연습 기본 수량 = 교수 청사진 활동 수 3(demand.ts GUIDED_LESSON_ITEMS) → 창작 재고 2 전부 + 부족 1 은 생산 주문(초과 납품 아님 · 요구량 안)
     expect(byRole.guided_practice.delivered).toHaveLength(2)
     expect(byRole.guided_practice.orderOpened).toBe(true)
@@ -228,8 +229,8 @@ describe('자료 열기 · 풀이 · G2 결속', () => {
   it('단서를 연 혼자 확인 = 비근거(도움) · 교수 자료 풀이 = 연습 기록', async () => {
     await recordAuthoredAttempt(admin, learner(A), { id: A, email: 'a@test.local' }, ref('r5-cm-ind-2'), { deliveryId: await dOf(A, ref('r5-cm-ind-2')), response: rightAnswer('r5-cm-ind-2'), ...meta({ helpLevel: 'viewed_first' }) }, Date.now(), writer)
     expect(await evidenceOf(A, ref('r5-cm-ind-2'))).toMatchObject({ evidence: false, non_evidence_reason: 'help_state_mismatch', help_state: 'helped' })
-    await recordAuthoredAttempt(admin, learner(A), { id: A, email: 'a@test.local' }, ref('r5-cm-teach-1'), { deliveryId: await dOf(A, ref('r5-cm-teach-1')), response: rightAnswer('r5-cm-teach-1'), ...meta() }, Date.now(), writer)
-    expect(await evidenceOf(A, ref('r5-cm-teach-1'))).toMatchObject({ evidence: false, help_state: 'practice' })
+    await recordAuthoredAttempt(admin, learner(A), { id: A, email: 'a@test.local' }, ref('r5-cm-teach-1-v43'), { deliveryId: await dOf(A, ref('r5-cm-teach-1-v43')), response: rightAnswer('r5-cm-teach-1'), ...meta() }, Date.now(), writer)
+    expect(await evidenceOf(A, ref('r5-cm-teach-1-v43'))).toMatchObject({ evidence: false, help_state: 'practice' })
   })
 
   it('전이 단계 공급 → 전이 풀이 = 전이 근거', async () => {

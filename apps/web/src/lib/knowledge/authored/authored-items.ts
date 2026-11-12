@@ -27,6 +27,7 @@ import chunkSet from './s-chunk-boundary.v1.json'
 import structSet from './s-structural-relation.v1.json'
 import semSet from './v-semantic-relation.v1.json'
 import r5CycleSet from './r5-cycle-supplement.v2.json'
+import r5Teach1V43Set from './r5-central-meaning.teach1-v4.3.json'
 
 export { DISTRACTOR_DESIGNS, type DistractorDesign } from './formats'
 
@@ -97,13 +98,26 @@ export const setFormat = (s: AuthoredSet): FormatId => s.format ?? 'central_mean
  * 2E — 보충 세트 등록 정책(신뢰 레지스트리 · 정확한 세트 ID 키). 일반 세트는 역할 5종을 모두 갖춰야 한다.
  * 여기 적힌 세트만 적힌 역할 부분집합을 **정확히** 가질 수 있다 — 등록되지 않은 세트는 우회하지 못한다.
  * 검토된 바이트는 고치지 않는다(표식은 파일이 아니라 이 표에 둔다). sha256 = 두 AI 검토 영수증이 결속한 파일 바이트(시험이 확인).
+ * replaces — 교수 판본 교체 보충(2026-11-12 J07 teach-1 v4.3): 원 세트의 그 문항 id 를 대체한다. DB 는 같은 ref 의 다른 본문을
+ * 거부하므로(authored_item_register 23505) 새 ref 로 등록하고, 대체된 ref 는 학습자 공급 후보에서 빠진다(supersededAuthoredRefs).
  */
-export const SUPPLEMENTAL_SETS: Readonly<Record<string, { taskId: string; roles: readonly AuthoredRole[]; supplements: string; sha256: string }>> = {
+export interface SupplementalPolicy { taskId: string; roles: readonly AuthoredRole[]; supplements: string; sha256: string; replaces?: Readonly<Record<string, string>> }
+export const SUPPLEMENTAL_SETS: Readonly<Record<string, SupplementalPolicy>> = {
   'r5-central-meaning-cycle.v2': {
     taskId: 'r.central_meaning', roles: ['independent_check', 'transfer'], supplements: R5_AUTHORED_SET.set,
     sha256: '408d40fdd5a1e24ec9bf5ce2b5e398e09c86a4dbf9aa16523bb305d41268c08c',
   },
+  'r5-central-meaning-teach1.v4.3': {
+    taskId: 'r.central_meaning', roles: ['model_explanation'], supplements: R5_AUTHORED_SET.set,
+    sha256: '9c3824470ec676792e0ffc48ebf3314cbaca002a45b3e07f7b0943c934f82b66',
+    replaces: { 'r5-cm-teach-1-v43': 'r5-cm-teach-1' },
+  },
 }
+/** 교체 보충이 대체한 옛 문항 ref → 새 ref(학습자 공급 · 세트 조회에서 옛 ref 를 뺀다) */
+export const SUPERSEDED_AUTHORED_REFS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.values(SUPPLEMENTAL_SETS).flatMap((p) => Object.entries(p.replaces ?? {}).map(([nu, old]) => [authoredRef(old), authoredRef(nu)])),
+)
+export const isSupersededAuthoredRef = (ref: string) => Object.prototype.hasOwnProperty.call(SUPERSEDED_AUTHORED_REFS, ref)
 const ALL_ROLES: readonly AuthoredRole[] = [...ASSESSMENT_ROLES, ...INSTRUCTION_ROLES]
 
 /** 세트 규칙 위반 목록(빈 배열 = 통과). 등록 전 · 테스트에서 돈다 */
@@ -115,6 +129,11 @@ export function validateAuthoredSet(s: AuthoredSet): string[] {
   const have = [...new Set(s.items.map((i) => i.role))].sort().join(',')
   if (have !== want) errs.push(`역할 ${have} — ${supp ? '등록된 보충 역할' : '역할 5종'}(${want})과 다르다`)
   if (supp && supp.taskId !== s.taskId) errs.push(`보충 세트 TASK ${s.taskId} ≠ 등록 ${supp.taskId}`)
+  // 교체 보충: 대체 관계에 적힌 새 id 가 세트에 정확히 있어야 한다(적히지 않은 문항 · 빠진 문항 모두 거절)
+  if (supp?.replaces) {
+    const want = Object.keys(supp.replaces).sort().join(','), got = s.items.map((i) => i.id).sort().join(',')
+    if (want !== got) errs.push(`교체 보충 문항 ${got} ≠ 등록 ${want}`)
+  }
   const ids = new Set<string>()
   const groupClass = new Map<string, 'instruction' | 'assessment'>()
   const fmt = setFormat(s)
@@ -215,7 +234,9 @@ export function registrationArgs(s: AuthoredSet, it: AuthoredItem) {
 
 /** 2E 보충 — 정본 순환(확인 → 바로잡기 → 전이 → 다시 확인)의 미노출 독립 확인 2 · 전이 1(SUPPLEMENTAL_SETS 등록) */
 export const R5_CYCLE_SUPPLEMENT = r5CycleSet as unknown as AuthoredSet
-const SETS: AuthoredSet[] = [R5_AUTHORED_SET, R5_CYCLE_SUPPLEMENT, ...[evidenceSet, optionSet, inferenceSet, relationSet, formSet, senseSet, refSet, multiwordSet, dfSet, dsSet, demandSet, coreSet, attachSet, chunkSet, structSet, semSet].map((x) => x as unknown as AuthoredSet)]
+/** J07 teach-1 v4.3 교체 보충(교수 1문항 · v4.2 r5-cm-teach-1 대체) */
+export const R5_TEACH1_V43 = r5Teach1V43Set as unknown as AuthoredSet
+const SETS: AuthoredSet[] = [R5_AUTHORED_SET, R5_CYCLE_SUPPLEMENT, R5_TEACH1_V43, ...[evidenceSet, optionSet, inferenceSet, relationSet, formSet, senseSet, refSet, multiwordSet, dfSet, dsSet, demandSet, coreSet, attachSet, chunkSet, structSet, semSet].map((x) => x as unknown as AuthoredSet)]
 export const AUTHORED_SETS: readonly AuthoredSet[] = SETS
 
 export function findAuthored(ref: string): { set: AuthoredSet; item: AuthoredItem } | null {
@@ -229,5 +250,5 @@ export function findAuthored(ref: string): { set: AuthoredSet; item: AuthoredIte
 }
 
 export function authoredItemsFor(taskId: string, role?: AuthoredRole): { set: AuthoredSet; item: AuthoredItem }[] {
-  return SETS.filter((s) => s.taskId === taskId).flatMap((set) => set.items.filter((i) => !role || i.role === role).map((item) => ({ set, item })))
+  return SETS.filter((s) => s.taskId === taskId).flatMap((set) => set.items.filter((i) => (!role || i.role === role) && !isSupersededAuthoredRef(authoredRef(i.id))).map((item) => ({ set, item })))
 }

@@ -10,7 +10,7 @@ import blindA from '../../../../../../docs/final/review/r5-authored-blind-A.json
 import blindB from '../../../../../../docs/final/review/r5-authored-blind-B.json'
 import {
   R5_AUTHORED_SET, annotationRefOf, authoredItemsFor, findAuthored, gradeAuthored, isAssessmentRole, learnerView,
-  AUTHORED_SETS, SUPPLEMENTAL_SETS, authoredRef, registrationArgs, validateAuthoredSet, type AuthoredGold, type AuthoredSet,
+  AUTHORED_SETS, SUPPLEMENTAL_SETS, SUPERSEDED_AUTHORED_REFS, authoredRef, isSupersededAuthoredRef, registrationArgs, validateAuthoredSet, type AuthoredGold, type AuthoredSet,
 } from '../authored/authored-items'
 import { AUTHORED_TASKS, AUTHORED_TASK_KEYS, AUTHORED_TASK_LABEL } from '../authored/tasks'
 import { tasks } from '@/lib/csat/map/v4/definition'
@@ -165,7 +165,8 @@ describe('모든 창작 세트(FINAL §5 확장)', () => {
         // 2E — 역할 계약은 validateAuthoredSet 이 강제한다: 일반 세트 = 5종 · 등록된 보충 세트만 등록 부분집합
         expect(new Set(set.items.map((i) => i.role)).size).toBe(SUPPLEMENTAL_SETS[set.set]?.roles.length ?? 5)
         expect(new Set(set.items.map((i) => i.passageGroup)).size).toBe(set.items.length)
-        expect(set.items.filter((i) => i.role === 'independent_check').length).toBeGreaterThanOrEqual(2)
+        // 교수 역할만 등록된 보충(교체 판본)은 평가 문항이 없다
+        if ((SUPPLEMENTAL_SETS[set.set]?.roles ?? ['independent_check']).includes('independent_check')) expect(set.items.filter((i) => i.role === 'independent_check').length).toBeGreaterThanOrEqual(2)
       })
       it('평가 지문 문장이 교수 · 단서 글에 나오지 않는다', () => {
         const instruction = set.items.filter((i) => !isAssessmentRole(i.role)).flatMap((i) => [...i.body.sentences, ...(i.body.teach ?? []).map((t) => t.text), ...(i.body.hints ?? [])]).join(String.fromCharCode(10))
@@ -176,4 +177,27 @@ describe('모든 창작 세트(FINAL §5 확장)', () => {
       })
     })
   }
+})
+
+describe('교수 교체 보충(J07 teach-1 v4.3)', () => {
+  const t = AUTHORED_SETS.find((s) => s.set === 'r5-central-meaning-teach1.v4.3')!
+  it('검토된 바이트 sha · 교수 1역할 보충은 통과 · 일반 세트의 역할 누락은 여전히 거절', () => {
+    const sha = (f: string) => createHash('sha256').update(fs.readFileSync(path.join(__dirname, '../authored', f))).digest('hex')
+    expect(sha('r5-central-meaning.teach1-v4.3.json')).toBe(SUPPLEMENTAL_SETS[t.set]!.sha256)
+    expect(validateAuthoredSet(t)).toEqual([])
+    expect(validateAuthoredSet({ ...t, set: 'r5-unknown-teach.v1' }).join()).toMatch(/역할 5종/)
+    const base = AUTHORED_SETS[0]!
+    expect(validateAuthoredSet({ ...base, items: base.items.filter((i) => i.role === 'model_explanation') }).join()).toMatch(/역할 5종/)
+    // 등록된 교체 id 외 문항이 끼거나 id 가 바뀌면 거절
+    expect(validateAuthoredSet({ ...t, items: [{ ...t.items[0]!, id: 'r5-cm-teach-1-v44' }] }).join()).toMatch(/교체 보충 문항/)
+  })
+  it('학습자 후보에 teach-1 은 하나(v4.3)만 — v4.2 teach-1 은 대체됨', () => {
+    expect(SUPERSEDED_AUTHORED_REFS[authoredRef('r5-cm-teach-1')]).toBe(authoredRef('r5-cm-teach-1-v43'))
+    expect(isSupersededAuthoredRef(authoredRef('r5-cm-teach-1'))).toBe(true)
+    expect(isSupersededAuthoredRef(authoredRef('r5-cm-teach-1-v43'))).toBe(false)
+    const teach = authoredItemsFor('r.central_meaning', 'model_explanation').map((x) => x.item.id).filter((id) => id.startsWith('r5-cm-teach-1'))
+    expect(teach).toEqual(['r5-cm-teach-1-v43'])
+    // 원 팩 바이트(결속 v4.2)는 그대로 teach-1 을 가진다 — J07 v4.2 기록 경로 불변
+    expect(R5_AUTHORED_SET.items.some((i) => i.id === 'r5-cm-teach-1')).toBe(true)
+  })
 })

@@ -5,6 +5,7 @@
 //
 //   TSX_TSCONFIG_PATH=apps/web/tsconfig.json node --tls-max-v1.2 --import tsx scripts/csat/j07/c-bundle.mjs --stage <s>            # DRY-RUN(기본 · DB 접속 없음)
 //   TSX_TSCONFIG_PATH=apps/web/tsconfig.json node --tls-max-v1.2 --import tsx scripts/csat/j07/c-bundle.mjs --stage <s> --commit   # 실제 RPC 호출
+//   --set teach1-v4.3 — 교체 보충 1문항(r5-central-meaning.teach1-v4.3.json · r5-cm-teach-1-v43). 상한 register 1 · human 1 · qualify 1 · release 1.
 //
 // 단계 · 상한(행): register authored_item 8 · human content_human_decision ≤14(rights 8 + gold 6) · qualify content_qualification 8 ·
 //   release content_release_approval ≤14(public 8 + assessment 6). 순서 register → human → qualify → release. 각 단계는 사용자 승인 뒤 한 번.
@@ -22,11 +23,10 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { config as dotenv } from 'dotenv'
 import {
-  DEV_ACCOUNT_EMAIL, J07_FILE_SHA256, J07_SET_REVISION, STAGES, STAGE_CAPS, fqRoleOk, releaseBlockers, sameAxes, scopeItems, stageCalls,
+  DEV_ACCOUNT_EMAIL, STAGES, STAGE_CAPS, fqRoleOk, j07Target, releaseBlockers, sameAxes, scopeItems, stageCalls,
 } from '../../../apps/web/src/lib/csat/authored/j07-c-bundle.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
-const PACK = path.join(ROOT, 'apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json')
 const DEV_ACCOUNTS = 'D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'
 const APP_ENV = path.join(ROOT, 'apps/web/.env.local')
 const TAG = '[j07-c-bundle]'
@@ -36,6 +36,8 @@ const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : un
 const stage = opt('--stage')
 const commit = argv.includes('--commit')
 const note = opt('--note') ?? null
+let target
+try { target = j07Target(opt('--set')) } catch (e) { console.error(`[j07-c-bundle] ${e.message}`); process.exit(1) }
 /** --teaching-fit r5-cm-teach-1=<근거 id>,r5-cm-guided-1=<근거 id> — 실제 교수 적합성 검수 기록이 있을 때만 */
 const teachingFitArg = Object.fromEntries((opt('--teaching-fit') ?? '').split(',').filter(Boolean).map((kv) => {
   const i = kv.indexOf('=')
@@ -47,24 +49,25 @@ function fail(msg) { console.error(`${TAG} ${msg}`); process.exit(1) }
 
 async function main() {
   if (!STAGES.includes(stage)) fail(`--stage ${STAGES.join('|')} 필요`)
-  const bytes = fs.readFileSync(PACK)
+  const bytes = fs.readFileSync(path.join(ROOT, target.packPath))
   const fileSha = createHash('sha256').update(bytes).digest('hex')
-  if (fileSha !== J07_FILE_SHA256) fail(`팩 파일 SHA ${fileSha} ≠ 사람 결정 결속 ${J07_FILE_SHA256} — 결정 뒤 바뀐 바이트는 실행하지 않는다`)
+  if (fileSha !== target.fileSha256) fail(`팩 파일 SHA ${fileSha} ≠ 결속 ${target.fileSha256} — 결정 뒤 바뀐 바이트는 실행하지 않는다`)
   const set = JSON.parse(bytes.toString('utf8'))
   // --only <ref,…> — 범위를 그 문항으로 줄인다(2026-11-12 사용자 결정: 평가 6문항만 발행)
   // --withhold <ref,…> — qualify 에서 근거 없는 축을 unknown 으로 둔 「발행 불가」 대체 행을 허용한다(무근거 pass 를 바로잡는 용도)
   const only = new Set((opt('--only') ?? '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => (x.startsWith('authored:') ? x : `authored:${x}`)))
   const withhold = new Set((opt('--withhold') ?? '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => (x.startsWith('authored:') ? x : `authored:${x}`)))
-  const all = scopeItems(set)
+  const all = scopeItems(set, target)
   for (const r of [...only, ...withhold]) if (!all.some((x) => x.ref === r)) fail(`${r}: 범위의 문항이 아니다`)
   const items = only.size ? all.filter((x) => only.has(x.ref)) : all
-  const { table, cap } = STAGE_CAPS[stage]
-  console.log(`${TAG} stage=${stage} · ${commit ? 'COMMIT' : 'DRY-RUN'} · set ${J07_SET_REVISION} · file ${fileSha} · 문항 ${items.length} · 상한 ${table} ≤${cap}`)
+  const { table } = STAGE_CAPS[stage]
+  const cap = Math.min(STAGE_CAPS[stage].cap, target.caps[stage])
+  console.log(`${TAG} stage=${stage} · ${commit ? 'COMMIT' : 'DRY-RUN'} · target ${target.id} · set ${target.setRevision} · file ${fileSha} · 문항 ${items.length} · 상한 ${table} ≤${cap}`)
 
   for (const ref of Object.keys(teachingFitArg)) if (!items.some((s) => s.ref === ref && !s.assess)) fail(`--teaching-fit ${ref}: 범위의 교수 문항이 아니다`)
   if (!commit) {
     for (const s of items) console.log(`  ${s.ref} ${s.item.role} revision=${s.revision} gold_hash=${s.goldHash}`)
-    const plan = stageCalls(stage, items, { teachingFit: teachingFitArg }, note)
+    const plan = stageCalls(stage, items, { teachingFit: teachingFitArg }, note, target)
     for (const c of plan) console.log(`\n# ${c.key}\n${c.rpc}(${JSON.stringify(c.args, null, 2)})`)
     console.log(`\n${TAG} DRY-RUN — DB 접속 없음. 계획 ${plan.length}행 ≤ 상한 ${cap}`)
     // dry-run 에는 결정 id 가 없어 E · F 도 unknown 으로 보인다 — 커밋 때는 조회한 결정 id 로 채워진다. D 는 --teaching-fit 이 없으면 커밋 때도 unknown
@@ -139,12 +142,12 @@ async function main() {
   // qualify: 현재 자격과 축이 같으면 건너뛰고, 다르면 그 행을 대체(p_supersedes — 정체성(종류 · ref · TASK · 역할)이 같아야 DB 가 받는다)
   const supersedes = {}
   if (stage === 'qualify') {
-    for (const c of stageCalls(stage, items, { decisions, teachingFit: teachingFitArg }, note)) {
+    for (const c of stageCalls(stage, items, { decisions, teachingFit: teachingFitArg }, note, target)) {
       const cur = currentQ[c.ref]
       if (cur && !sameAxes(cur.axes, c.args.p_axes)) supersedes[c.ref] = cur.id
     }
   }
-  const calls = stageCalls(stage, items, { decisions, qualifications, teachingFit: teachingFitArg, supersedes }, note)
+  const calls = stageCalls(stage, items, { decisions, qualifications, teachingFit: teachingFitArg, supersedes }, note, target)
   const done = (c) => {
     if (stage === 'register') return registered.has(c.ref)
     if (stage === 'human') return Boolean(c.key.startsWith('gold:') ? decisions[c.ref].gold : decisions[c.ref].rights)
