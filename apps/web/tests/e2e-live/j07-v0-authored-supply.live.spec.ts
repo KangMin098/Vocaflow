@@ -42,7 +42,7 @@ const APP_ORIGIN = new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:
 export const WRITE_CAP = DRY
   ? { plan: 0, supply: 0, attempt: 0, bind: 0, analytics: 0, other: 0 }
   : // plan — R5 학습계획 확정 1회(2026-11-12 사용자 승인 C-3 범위 추가: learner_workspace_plan +1)
-    { plan: 1, supply: 1, attempt: 1, bind: 0, analytics: 30, other: 0 }
+    { plan: 1, supply: 1, attempt: 1, bind: 0, analytics: Number(process.env.J07_V0_ANALYTICS_CAP ?? 30), other: 0 }
 
 const path_ = (url: string) => new URL(url).pathname
 const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
@@ -280,6 +280,11 @@ test.describe('J07 V0 live — 지도 → 자료 받기 → 풀이 → 영수증
       }
 
       const delivered = await ev.step('「자료 받기」 1회 → 받은 자료 목록', async () => {
+        // 재시도: 같은 승인 실행에서 이미 받은 자료가 있으면 다시 누르지 않는다(납품 행 상한 보호)
+        if (before.rows.length > 0) {
+          ev.fact('supplyReused', { rows: before.rows.length })
+          return before
+        }
         await button.click()
         await expect(card(page).locator('[data-testid="ws-authored-msg"]')).toBeVisible({ timeout: 60_000 })
         const outcome = card(page).locator('[data-testid="ws-authored-outcome"]')
@@ -311,7 +316,10 @@ test.describe('J07 V0 live — 지도 → 자료 받기 → 풀이 → 영수증
       await ev.step('풀이 1회 제출 → 영수증', async () => {
         const runner = page.locator('[data-testid="authored-runner"]')
         const bars = runner.locator('ol li button')
-        if (await bars.count()) await bars.nth(0).click()
+        // ① 중심 문장 → ② 떠받치는 문장(1개 이상) — 둘 다 있어야 「맞춰 보기」 가 열린다. 정오는 서버가 채점한다.
+        const nb = await bars.count()
+        if (nb) await bars.nth(0).click()
+        if (nb > 2) await bars.nth(2).click()
         const sets = runner.locator('fieldset')
         const n = await sets.count()
         for (let i = 0; i < n; i += 1) {

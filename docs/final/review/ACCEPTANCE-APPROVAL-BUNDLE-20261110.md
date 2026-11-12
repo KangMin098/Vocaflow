@@ -142,3 +142,16 @@ B 는 승인이 아니라 **판단**이며 거절·보류 문항은 팩에서 �
 - 근거: 가상 장치 실행 증거(예시음 재생 · 마이크 녹음 · 무음 → 점수 대신 「비교 불가」 안내 · 영어 발화 파일 비무음 캡처 · 쓰기 0) + Codex 독립 정적 검수 pass(AI_VERIFIED 한정) [b05-codex-review-20261112.json](./b05-codex-review-20261112.json).
 - Codex 지적 러너 지름길 3건 수정 후 재실행 PASS: write-guard 를 실행 끝 guard.sent=0 단언 뒤 기록 · 파일 경로 writes 를 단언 뒤 기록 · RPC POST 도 쓰기로 실패 처리.
 - 미입증(실기기 필요): 실제 스피커 청취 · 실제 마이크 수음 · 받아쓰기 시스템 음성 다시 듣기/정지 · 유효 발화 뒤 점수·인식 문장·억양선 표시 · 받아쓰기 전체 입력 흐름.
+
+## F. J07 실행 결과 (2026-11-12)
+
+| 단계 | 결과 | 실제 쓰기(SQL) |
+|---|---|---|
+| 사람 결정 | 사용자 본인 관리자 계정으로 기록(00:34 UTC · 사용자 확인 「예, 내가 기록했다」) | content_human_decision 14(rights 8 · gold 6) |
+| qualify | 8행 기록 — 러너 결함(D/E 축 근거 없이 not_applicable/pass) 발견 → 근거 결속 축으로 러너 수정(092bf0e29) | content_qualification 8 |
+| 범위 결정 | 사용자 「평가 6문항만 발행 → V0」 — 교수 2문항(teach-1 · guided-1)은 교수 적합성(D) 근거 없어 **미발행** | guided-1 무근거 D=pass 행을 D=unknown 대체 +1(승인 포함) → qualification 총 9 |
+| release | 평가 6문항 public 6 · assessment 6 | content_release_approval 12(상한 14) |
+| **V0** | **LIVE_VERIFIED** — 학습자 A: 지도 → R5 Workspace → 학습계획 확정 → 자료 받기 → 평가 문항 풀이(서버 채점 「이번에는 어긋났어요」 + 오답 설계 피드백) → 영수증 → 지도 복귀 → 새로고침 재진입 유지, 9/9 PASS | learner_workspace_plan +1 · workspace_content_delivery +4(≤8) · workspace_delivery_attempt +1(≤8) · learning_task_attempts +1 · funnel A +30(≤30) · 삭제 0 |
+
+- V0 1차: 풀이 단계에서 러너가 떠받치는 문장(②)을 고르지 않아 「맞춰 보기」 잠김 → 러너 수정(중심 + 떠받침 1개 선택). 재시도는 받은 자료 재사용(재요청 0) · 분석 이벤트 남은 몫 3 으로 상한 유지. 증거 `.vfc-runs/j07-v0-20261112-011304`(1차) · `-011538`(통과).
+- 남음: 교수 2문항 교수 적합성 검수 → 발행(선택 후속).

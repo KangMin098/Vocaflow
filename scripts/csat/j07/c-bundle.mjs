@@ -51,7 +51,13 @@ async function main() {
   const fileSha = createHash('sha256').update(bytes).digest('hex')
   if (fileSha !== J07_FILE_SHA256) fail(`팩 파일 SHA ${fileSha} ≠ 사람 결정 결속 ${J07_FILE_SHA256} — 결정 뒤 바뀐 바이트는 실행하지 않는다`)
   const set = JSON.parse(bytes.toString('utf8'))
-  const items = scopeItems(set)
+  // --only <ref,…> — 범위를 그 문항으로 줄인다(2026-11-12 사용자 결정: 평가 6문항만 발행)
+  // --withhold <ref,…> — qualify 에서 근거 없는 축을 unknown 으로 둔 「발행 불가」 대체 행을 허용한다(무근거 pass 를 바로잡는 용도)
+  const only = new Set((opt('--only') ?? '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => (x.startsWith('authored:') ? x : `authored:${x}`)))
+  const withhold = new Set((opt('--withhold') ?? '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => (x.startsWith('authored:') ? x : `authored:${x}`)))
+  const all = scopeItems(set)
+  for (const r of [...only, ...withhold]) if (!all.some((x) => x.ref === r)) fail(`${r}: 범위의 문항이 아니다`)
+  const items = only.size ? all.filter((x) => only.has(x.ref)) : all
   const { table, cap } = STAGE_CAPS[stage]
   console.log(`${TAG} stage=${stage} · ${commit ? 'COMMIT' : 'DRY-RUN'} · set ${J07_SET_REVISION} · file ${fileSha} · 문항 ${items.length} · 상한 ${table} ≤${cap}`)
 
@@ -148,7 +154,7 @@ async function main() {
   const todo = calls.filter((c) => !done(c))
   // fq_role_ok 미러 — release 가 거부할 자격은 쓰지 않고, 거부될 자격에는 승인을 시도하지 않는다(부분 기록 방지)
   if (stage === 'qualify') {
-    const blocked = releaseBlockers(todo)
+    const blocked = releaseBlockers(todo).filter((b) => !withhold.has(b.ref))
     if (blocked.length) fail(`qualify 거부 — release 에서 'required axes not pass' 가 될 행: ${blocked.map((b) => `${b.ref}(${b.role}: ${b.missing.join(',')} 근거 없음)`).join(' · ')}`)
   }
   if (stage === 'release') {
