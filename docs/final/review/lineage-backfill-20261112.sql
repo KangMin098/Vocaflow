@@ -74,5 +74,20 @@ SELECT count(*) FROM library_books WHERE curation_metadata->'lineage'->>'lineage
 -- ── 롤백(표식 행만 원상태 '[]' / lineage 키 제거) ──
 -- UPDATE shared_word_sets SET source_attributions='[]'::jsonb
 --  WHERE jsonb_array_length(source_attributions)=1 AND source_attributions @> '[{"lineage_backfill":"20261112"}]';
--- UPDATE library_books SET curation_metadata = curation_metadata - 'lineage'
---  WHERE curation_metadata->'lineage'->>'lineage_backfill'='20261112';
+-- 도서(2026-11-12 검토 F4 수정): 백필이 만든 4키(revision_hash·chapter_count·derived_from·lineage_backfill)만,
+--   현재 값이 백필 값과 같을 때만 제거한다 — 후속 lineage-underivable-markers 의 키(source_fetched_at_status 등)는
+--   보존. 남은 lineage 가 비면 lineage 키를 지운다. 순서 무관(표식 롤백 전·후 모두 안전).
+--   한계: 백필 전 curation_metadata 가 NULL 이었는지는 기록되지 않아 '{}' 로 남을 수 있다(의미 동일).
+-- UPDATE library_books b SET curation_metadata = CASE
+--     WHEN ((b.curation_metadata->'lineage') - ARRAY['revision_hash','chapter_count','derived_from','lineage_backfill']) = '{}'::jsonb
+--       THEN b.curation_metadata - 'lineage'
+--     ELSE jsonb_set(b.curation_metadata, '{lineage}',
+--            (b.curation_metadata->'lineage') - ARRAY['revision_hash','chapter_count','derived_from','lineage_backfill'])
+--   END
+--   FROM (SELECT library_book_id, md5(string_agg(content_hash, '|' ORDER BY chapter_idx)) rev, count(*) n
+--           FROM library_chapters_master GROUP BY 1) h
+--  WHERE h.library_book_id = b.id
+--    AND b.curation_metadata->'lineage'->>'lineage_backfill' = '20261112'
+--    AND b.curation_metadata->'lineage'->>'derived_from' = 'md5(library_chapters_master.content_hash ORDER BY chapter_idx)'
+--    AND b.curation_metadata->'lineage'->>'revision_hash' = h.rev
+--    AND (b.curation_metadata->'lineage'->>'chapter_count')::int = h.n;
