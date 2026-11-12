@@ -67,7 +67,8 @@ const ROOT = path.resolve(__dirname, '../../../../../../../../..')
 const MIG = path.join(ROOT, 'supabase/migrations')
 const read = (f: string) => fs.readFileSync(path.join(MIG, f), 'utf8')
 const EV = path.join(ROOT, 'docs/implementation/learning-outcomes-20261021/evidence/2a-ai-review')
-const SET_BYTES = fs.readFileSync(path.join(ROOT, 'apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json'))
+// AI 검수 영수증(source_file_sha256)이 결속한 검수 당시 원문 스냅샷 — 이후 개정된 작업본(r5-central-meaning.v1.json)은 재검수 전까지 영수증과 맞지 않는다
+const SET_BYTES = fs.readFileSync(path.join(EV, 'r5-central-meaning.v3.reviewed-source.json'))
 const RECEIPT = JSON.parse(fs.readFileSync(path.join(EV, 'authored-final-ai-review.json'), 'utf8')) as AiReviewReceipt
 const RAW: RawEvidence = {
   claude: { result: fs.readFileSync(path.join(EV, 'claude-65b8975d/result.txt')), session: JSON.parse(fs.readFileSync(path.join(EV, 'claude-65b8975d/session.json'), 'utf8')) },
@@ -115,7 +116,8 @@ const B = '00000000-0000-4000-8000-0000000003b2'
 const TASK = 'r.central_meaning'
 const TEMPLATE = 'ws.central-meaning'
 const KEY = 'authored-central-meaning'
-const S = R5_AUTHORED_SET
+// 검수 영수증과 같은 판본(v3 스냅샷)으로 등록한다 — 현행 R5_AUTHORED_SET(v4.2)은 재검수 전 영수증과 결속되지 않는 것이 정상
+const S = JSON.parse(SET_BYTES.toString('utf8')) as typeof R5_AUTHORED_SET
 let n = 0
 const key = () => `00000000-0000-4000-9000-${String(++n).padStart(12, '0')}`
 let db: PGlite
