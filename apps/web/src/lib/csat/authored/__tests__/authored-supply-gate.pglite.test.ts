@@ -69,7 +69,7 @@ const NEG = '00000000-0000-4000-8000-0000000003b1'     // 거절 사례 전용 �
 const POS1 = '00000000-0000-4000-8000-0000000003b2'
 const POS2 = '00000000-0000-4000-8000-0000000003b3'
 const POS3 = '00000000-0000-4000-8000-0000000003b4'
-const OLD = '00000000-0000-4000-8000-0000000003b5'     // v4.2 teach-1 직접 SQL 공급(TS 후보 제외가 유일한 차단임을 보인다)
+const OLD = '00000000-0000-4000-8000-0000000003b5'     // v4.2 teach-1 직접 SQL 공급(DB 대체 표가 거절함을 보인다)
 const TS = '00000000-0000-4000-8000-0000000003b6'      // server.ts 공급 요청(authoredStock)
 const USERS = [ADMIN, NEG, POS1, POS2, POS3, OLD, TS]
 const TASK = 'r.central_meaning'
@@ -154,6 +154,7 @@ beforeAll(async () => {
   await db.exec(read('20261018120100_r5_delivery_g2_binding.sql'))
   await db.exec(stage('authored_supply'))
   await db.exec(stage('authored_ai_review'))
+  await db.exec(read('20261112140000_authored_supersession_guard.sql'))   // DB 이중 방어(대체 ref 공급 거절)
   await db.exec(`insert into auth.users values ${USERS.map((u) => `('${u}')`).join(', ')}; insert into public.admins values ('${ADMIN}', 'admin');`)
   for (const uid of USERS.slice(1)) {
     ws[uid] = (await q1<{ id: string }>(`insert into public.learner_workspace (user_id) values ($1) returning id`, [uid])).id
@@ -336,9 +337,19 @@ describe('양성 — 결정 + 자격 + 승인 → 공급', () => {
     expect((await q1<{ n: number }>(`select count(*)::int n from public.content_human_decision where artifact_ref = $1`, [ref])).n).toBe(0)
   })
 
-  it('참고(현재 동작): 대체된 v4.2 ref 의 차단은 TS 후보(authoredStock)뿐 — SQL 공급 함수는 승인된 옛 판본을 직접 호출하면 받아들인다', async () => {
+  it('DB 이중 방어: 대체된 v4.2 ref 는 승인된 옛 판본을 직접 호출해도 SQL 공급 함수가 거절 · 대체 정본 행이 TS 표와 같다', async () => {
+    const rows = (await db.query<{ ref: string; by: string }>(`select ref, superseded_by by from public.authored_item_supersession order by ref`)).rows
+    expect(Object.fromEntries(rows.map((r) => [r.ref, r.by]))).toEqual(SUPERSEDED_AUTHORED_REFS)
     const q = (await q1<{ id: string }>(`select id from public.content_qualification where artifact_ref = $1`, [authoredRef(T_OLD[1].id)])).id
     const pub = (await q1<{ id: string }>(`select id from public.content_release_approval where qualification_id = $1 and scope = 'public'`, [q])).id
-    expect((await deliver(OLD, T_OLD[1].role, q, pub)).rows[0]!.id).toMatch(/^[0-9a-f-]{36}$/)
+    expect(await refused(OLD, T_OLD[1].role, q, pub)).toMatch('delivery: authored ref superseded')
+    expect(await deliveries(OLD, authoredRef(T_OLD[1].id))).toBe(0)
+  })
+
+  it('양성 대조: 대체한 v4.3 ref 는 같은 경로로 공급된다', async () => {
+    const q = (await q1<{ id: string }>(`select id from public.content_qualification where artifact_ref = $1`, [authoredRef(T_NEW[1].id)])).id
+    const pub = (await q1<{ id: string }>(`select id from public.content_release_approval where qualification_id = $1 and scope = 'public'`, [q])).id
+    expect((await deliver(OLD, T_NEW[1].role, q, pub)).rows[0]!.id).toMatch(/^[0-9a-f-]{36}$/)
+    expect(await deliveries(OLD, authoredRef(T_NEW[1].id))).toBe(1)
   })
 })
