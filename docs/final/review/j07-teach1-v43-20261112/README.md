@@ -54,3 +54,8 @@ dry-run 계획값(현재 바이트): revision `e11a78a00468f66bb8d5734df7a25cdf3
 ## 필요한 승인(정확히)
 1. 사람 권리·내용 결정 1건 — 사용자 본인이 v4.3 teach 문구를 보고 rights(`self_authored_original`, scope store·display·transmit) 결정. AI 대체 불가.
 2. DB 쓰기 register 1 · qualify 1 · release(public) 1 — 각 단계 dry-run 출력을 보고 사용자 승인(삭제 · 철회 없음).
+
+## 실행 결과 (2026-11-12)
+
+- register 1(authored:r5-cm-teach-1-v43) → 사용자 본인 관리자 화면 권리 결정 1(04:05 UTC) → qualify 1(D=pass · method `human_decisions+ai_teaching_fit_review(codex+claude)`) → release public 1. 발행 총 14. 삭제 0.
+- 학습자 화면 단일 노출은 코드 테스트(authoredItemsFor · authoredStock 대체 제외)로 확인 — 실화면 V0 는 이번에 실행하지 않음(추가 학습자 쓰기 범위 없음).
