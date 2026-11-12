@@ -8,7 +8,6 @@
 
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState, useTransition } from 'react'
 import { Search } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
@@ -19,6 +18,8 @@ import { rungForSet } from '@/lib/library/vocab/rung'
 import { readEnumParam, useShelfUrlState } from '@/lib/library/shelf-url-state'
 import { ShelfEmptyState } from '@/components/library/shared/ShelfEmptyState'
 import { track } from '@/lib/analytics/client'
+import { AccountGateNotice } from '@/components/auth/AccountGateNotice'
+import { currentReturnPath } from '@/lib/auth/account-gate'
 
 import { CategoryMatrix } from './CategoryMatrix'
 import { VOCAB_CATEGORIES, categoryImportance, type VocabCategoryId } from './categories'
@@ -63,7 +64,6 @@ interface Props {
 }
 
 export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLoggedIn, userVLevel, recommended, recommendedFailed = false }: Props) {
-  const router = useRouter()
 
   // Optimistic subscribed set — 서버 액션 성공 시 즉시 반영. 부분 성공 세트는 구독 중으로 올리지 않는다(아래 importPending 주석)
   const [subscribed, setSubscribed] = useState<Set<string>>(() => {
@@ -139,6 +139,8 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
   const [importPending, setImportPending] = useState<Set<string>>(() => new Set(importPendingIds))
 
   const [, startTransition] = useTransition()
+  // J02 — 비로그인 담기: 로그인으로 바로 보내지 않고 이 서가 위에서 이유를 보여 준다. 복귀 주소는 지금 필터·검색 그대로.
+  const [gate, setGate] = useState<{ returnTo: string; trigger: HTMLElement | null } | null>(null)
 
   /*
     선택 퍼널 — **분모만 수집한다.**
@@ -169,7 +171,11 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
 
   function handleToggle(set: PublishedVocabSet) {
     if (!isLoggedIn) {
-      router.push(`/login?next=${encodeURIComponent('/library/vocab')}`)
+      setPreviewingState(null)
+      setGate({
+        returnTo: currentReturnPath(typeof window === 'undefined' ? null : window.location, '/library/vocab'),
+        trigger: typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null),
+      })
       return
     }
     const wasSubscribed = subscribed.has(set.id)
@@ -408,6 +414,17 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
 
   return (
     <div className="flex flex-col gap-5">
+      {gate && (
+        <AccountGateNotice
+          action="subscribe_word_set"
+          returnTo={gate.returnTo}
+          onDismiss={() => {
+            const trigger = gate.trigger
+            setGate(null)
+            requestAnimationFrame(() => trigger?.focus())
+          }}
+        />
+      )}
       {controlsFirst && controls}
       {/* 카테고리 선택 시에만 빠른 클리어를 위해 CategoryMatrix 유지 (필터 active 표시). 기본 matrix view 일 때는 hide. */}
       {category !== 'all' && (

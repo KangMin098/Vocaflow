@@ -86,6 +86,27 @@ export function RecallCard({ word, anchorRect, onClose, illustrationUrl }: Recal
     return () => window.clearTimeout(id)
   }, [word?.id, word?.text, speak])
 
+  // 초점 — 학습 단어에 초점이 있을 때(Enter · Space · 누름) 연 카드는 카드로 초점을 옮긴다(비모달 · 스크롤 없이).
+  //   마우스 머무름으로 연 카드는 초점을 뺏지 않는다. 위치가 정해져 보이는 뒤에 한 번만 옮긴다(visibility:hidden 이면 초점이 안 간다).
+  const returnFocusRef = useRef<HTMLElement | null>(null)
+  const focusedForRef = useRef<string | null>(null)
+  useEffect(() => {
+    if (!word) {
+      focusedForRef.current = null
+      returnFocusRef.current = null
+      return
+    }
+    if (!pos || focusedForRef.current === word.id) return
+    focusedForRef.current = word.id
+    const active = document.activeElement as HTMLElement | null
+    if (active && active.matches('[data-word]')) {
+      returnFocusRef.current = active
+      cardRef.current?.focus({ preventScroll: true })
+    } else {
+      returnFocusRef.current = null
+    }
+  }, [word, pos])
+
   // 외부 클릭 / ESC 로 닫기
   useEffect(() => {
     if (!word) return
@@ -96,7 +117,12 @@ export function RecallCard({ word, anchorRect, onClose, illustrationUrl }: Recal
       }
     }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key !== 'Escape') return
+      // 키보드로 연 카드는 Esc 로 닫으면 연 낱말로 초점을 돌려준다(바깥 누름은 사용자가 옮긴 곳에 둔다)
+      const opener = returnFocusRef.current
+      returnFocusRef.current = null
+      onClose()
+      if (opener) requestAnimationFrame(() => { if (opener.isConnected) opener.focus({ preventScroll: true }) })
     }
     document.addEventListener('keydown', onKey)
     const tid = window.setTimeout(() => document.addEventListener('mousedown', onMouse), 0)
@@ -114,7 +140,9 @@ export function RecallCard({ word, anchorRect, onClose, illustrationUrl }: Recal
       ref={cardRef}
       role="dialog"
       aria-label={`${word.text} 뜻: ${word.meaning}`}
-      className={`fixed z-[100] w-[264px] animate-[fadeInScale_180ms_cubic-bezier(.34,1.56,.64,1)] p-4 ${POPOVER_CARD}`}
+      tabIndex={-1}
+      // 줄인 움직임: 이동 · 크기 변화 없는 페이드로 낮춘다(끄지 않는다)
+      className={`fixed z-[100] w-[264px] motion-safe:animate-[fadeInScale_180ms_cubic-bezier(.34,1.56,.64,1)] motion-reduce:animate-[vf-fade_180ms_ease-out] p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${POPOVER_CARD}`}
       style={{
         left: pos ? `${pos.left}px` : '-9999px',
         top: pos ? `${pos.top}px` : '0px',

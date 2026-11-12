@@ -39,10 +39,35 @@ export function SupportGloss({ support, anchorRect, onClose }: SupportGlossProps
     setPos({ top: anchorRect.bottom + margin, left })
   }, [anchorRect])
 
+  // 초점 — 도움말 토큰에 초점이 있을 때 연 창은 창으로 초점을 옮긴다(비모달 · 스크롤 없이). 위치가 정해진 뒤 한 번.
+  const returnFocusRef = useRef<HTMLElement | null>(null)
+  const focusedForRef = useRef<SupportToken | null>(null)
+  useEffect(() => {
+    if (!support) {
+      focusedForRef.current = null
+      returnFocusRef.current = null
+      return
+    }
+    if (!pos || focusedForRef.current === support) return
+    focusedForRef.current = support
+    const active = document.activeElement as HTMLElement | null
+    if (active && active.matches('[data-support]')) {
+      returnFocusRef.current = active
+      ref.current?.focus({ preventScroll: true })
+    } else {
+      returnFocusRef.current = null
+    }
+  }, [support, pos])
+
   useEffect(() => {
     if (!support) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key !== 'Escape') return
+      // 키보드로 연 도움말은 Esc 로 닫으면 연 토큰으로 초점을 돌려준다
+      const opener = returnFocusRef.current
+      returnFocusRef.current = null
+      onClose()
+      if (opener) requestAnimationFrame(() => { if (opener.isConnected) opener.focus({ preventScroll: true }) })
     }
     const onDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) onClose()
@@ -76,17 +101,19 @@ export function SupportGloss({ support, anchorRect, onClose }: SupportGlossProps
     <div
       ref={ref}
       role="dialog"
+      tabIndex={-1}
       aria-label={`${chipLabel} 도움말: ${support.text}`}
       style={{ position: 'fixed', top: pos.top, left: pos.left, width: GLOSS_WIDTH }}
-      className={`z-[75] p-4 ${POPOVER_CARD}`}
+      className={`z-[75] p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${POPOVER_CARD}`}
     >
       {/* category chip */}
       <div className="mb-2.5 flex items-center justify-between">
         <span
           className="inline-flex items-center gap-2 rounded-[var(--r-full)] px-2 py-1 font-display text-[11px] font-[600] tracking-[0.04em]"
-          style={{ color: meta.tint, background: meta.bg }}
+          // 글자는 본문색(작은 글씨 대비 4.5:1) · 갈래 색은 아이콘에만 — 색과 글자 이름이 함께 갈래를 말한다
+          style={{ color: 'var(--t1)', background: meta.bg }}
         >
-          <ChipIcon size={11} strokeWidth={2} aria-hidden="true" />
+          <ChipIcon size={11} strokeWidth={2} aria-hidden="true" style={{ color: meta.tint }} />
           {chipLabel}
         </span>
         <span className="font-body text-[10px] text-[var(--t2)]">도움말</span>

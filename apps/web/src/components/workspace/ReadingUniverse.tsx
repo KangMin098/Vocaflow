@@ -153,7 +153,9 @@ export function ReadingUniverse({
     const vh = window.innerHeight || document.documentElement.clientHeight
     // 편안한 독서 밴드(16%~80%) 밖일 때만 스크롤 — 문장마다 흔들림 방지
     if (rect.top < vh * 0.16 || rect.bottom > vh * 0.8) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      // 줄인 움직임이면 부드러운 스크롤 대신 바로 옮긴다(추적은 유지)
+      const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
     }
   }, [playingSentenceId])
 

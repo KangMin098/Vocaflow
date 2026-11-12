@@ -20,8 +20,9 @@ export const dynamic = 'force-dynamic'
 export default function FitTrialLinkPage() {
   if (!TRIAL_LINK_PUBLIC_ENABLED) notFound()
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-6 py-10">
+    // 레이아웃((marketing)/layout.tsx)이 이미 <main> 을 그린다 — 여기서 또 그리면 main 랜드마크가 둘이 된다.
+    <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-6 py-10">
       <TrialLinkConsent />
-    </main>
+    </div>
   )
 }

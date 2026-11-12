@@ -128,14 +128,27 @@ const state = () => page.evaluate(() => ({ calls: (window as unknown as { __enro
 const settle = () => page.waitForTimeout(150)
 
 describe('「내 학습에 추가」 실패는 원문이 아니라 알림으로', () => {
-  it('비로그인은 등록 요청 없이 로그인으로 이동하고 같은 도서 복귀 주소를 보존한다', async () => {
+  it('비로그인은 등록 요청 · 이동 없이 그 자리에서 이유를 보여 주고, 가입/로그인은 지금 위치로 돌아온다(J02)', async () => {
     await open(['error'], false)
+    expect(await cta().innerText()).toContain('로그인')
     await cta().focus()
     await page.keyboard.press('Enter')
     await settle()
-    expect(await state()).toEqual({ calls: 0, pushed: ['/login?next=%2Flibrary%2Fbooks%2Fbook-1'] })
-    expect(await footer().locator('[role="alert"]').count()).toBe(0)
-    expect(await cta().innerText()).toContain('로그인')
+    expect(await state()).toEqual({ calls: 0, pushed: [] })
+    const gate = footer().locator('[data-account-gate="enroll_book"]')
+    expect(await gate.count()).toBe(1)
+    // 초점이 설명 제목으로 옮겨 간다
+    expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('H2')
+    expect(await gate.innerText()).toContain('장마다 어디까지 읽었는지')
+    const ret = encodeURIComponent('/?guest=1')
+    expect(await gate.getByRole('link', { name: /가입/ }).getAttribute('href')).toBe('/signup?next=' + ret)
+    expect(await gate.getByRole('link', { name: /로그인/ }).getAttribute('href')).toBe('/login?next=' + ret)
+    // 「지금은 둘러보기」 → 설명이 닫히고 초점은 원래 단추로(막다른 길 없음)
+    await gate.getByRole('button', { name: '지금은 둘러보기' }).click()
+    await settle()
+    expect(await gate.count()).toBe(0)
+    expect(await page.evaluate(() => document.activeElement?.textContent ?? '')).toContain('로그인하고 내 학습에 추가')
+    expect(await state()).toEqual({ calls: 0, pushed: [] })
   })
 
   it('(a) Error 로 거부 → role=alert 고정 문구 · 원문 없음 · 단추 다시 사용 · 이동 없음', async () => {
