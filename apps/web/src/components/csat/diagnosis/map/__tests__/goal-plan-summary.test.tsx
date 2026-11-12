@@ -67,3 +67,21 @@ describe('GoalPlanSummary', () => {
     expect(renderToStaticMarkup(<GoalPlanSummary data={{ ...data, rows: [] }} goalSet onSelect={() => undefined} onOpenWs={() => undefined} />)).toBe('')
   })
 })
+
+describe('GoalPlanSummary — 원인 불확실(R0 갭 #2 · VG-L2-A1 · VG-L3-A1-01)', () => {
+  it('직접 확인 확정이 아닌 행은 「원인 불확실」을 글로 · 이유와 함께(색 · 숫자 아님)', () => {
+    const h = renderToStaticMarkup(<GoalPlanSummary data={{ ...data, rows: [row({ evidence: 'observed', basis: 'axis_proxy' })] }} goalSet onSelect={() => undefined} onOpenWs={() => undefined} />)
+    expect(h).toContain('data-cause="uncertain"')
+    expect(h).toMatch(/<dt>원인<\/dt><dd class="break-keep" data-testid="goal-plan-cause" data-cause="uncertain" data-cause-reason="indirect_only">원인 불확실 — 기출 기록의 간접 관찰뿐이에요\(직접 확인 전\)<\/dd>/)
+  })
+  it('직접 확인 확정 행은 「원인 확인됨」 — 불확실 표지 없음', () => {
+    const h = renderToStaticMarkup(<GoalPlanSummary data={{ ...data, rows: [row({ evidence: 'verified_need', basis: 'direct_check', achievement: 'need_confirmed' })] }} goalSet onSelect={() => undefined} onOpenWs={() => undefined} />)
+    expect(h).toContain('data-cause="confirmed"')
+    expect(h).toContain('원인 확인됨 — 직접 확인 근거')
+    expect(h).not.toContain('원인 불확실')
+  })
+  it('기본 데이터 — 근거 없음 · 확인 진행 중은 둘 다 불확실(이유가 다르다)', () => {
+    expect(html).toContain('data-cause-reason="no_evidence"')
+    expect(html).toContain('data-cause-reason="checking"')
+  })
+})

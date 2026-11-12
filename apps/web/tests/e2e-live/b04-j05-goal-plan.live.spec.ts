@@ -21,7 +21,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+import { expect, test, type BrowserContext, type Locator, type Page } from '@playwright/test'
 
 import { REPO_ROOT, VIEWPORT, guardWrites, isAnalyticsEvent, openLearnerContext, redact, squash, type EvidenceStep, type WriteCapGuard } from './b01-live-support'
 
@@ -188,6 +188,7 @@ async function mapSnapshot(page: Page, requirePlan = true): Promise<MapSnapshot>
   const plan = page.getByTestId('goal-plan').first()
   // 목표가 없으면 계획 요약은 그리지 않는다(GoalPlanSummary: !goalSet → null) — 목표 저장 전 스냅샷은 계획 없음을 허용한다.
   if (requirePlan) await expect(plan, '목표 기반 계획(goal-plan)이 보이지 않는다').toBeVisible({ timeout: 30_000 })
+  if (requirePlan) await assertCauseMarkers(plan)
   const outcome = page.getByTestId('goal-outcome').first()
   const firstRow = plan.getByTestId('goal-plan-list').locator('li').first()
   let firstAction: MapSnapshot['firstAction'] = { kind: 'none', text: '', href: null }
@@ -205,6 +206,26 @@ async function mapSnapshot(page: Page, requirePlan = true): Promise<MapSnapshot>
     planSummary: (await plan.count()) > 0 ? squash(await plan.locator('summary').first().innerText()) : '',
     outcomeNext: (await outcome.count()) > 0 ? await outcome.getAttribute('data-next') : null,
     firstAction,
+  }
+}
+
+/**
+ * R0 갭 #2(VG-L2-A1 · VG-L3-A1-01) — 목표 계획 행마다 원인 확실성 표지가 있다: data-cause ∈ {confirmed, uncertain} 이고
+ * uncertain 행은 「원인 불확실」을 글로 말한다(색 · 숫자만이 아님). 접힌 details 안이라 innerText 가 아니라 textContent 로 읽는다.
+ */
+async function assertCauseMarkers(plan: Locator): Promise<void> {
+  const cells = plan.getByTestId('goal-plan-cause')
+  const rows = await plan.getByTestId('goal-plan-list').locator('li').count()
+  expect(await cells.count(), '목표 계획 행마다 원인 확실성 칸이 있어야 한다').toBe(rows)
+  for (let i = 0; i < rows; i++) {
+    const cell = cells.nth(i)
+    const state = await cell.getAttribute('data-cause')
+    expect(['confirmed', 'uncertain'], `행 ${i + 1} 의 원인 확실성 값이 없다`).toContain(state)
+    const text = squash((await cell.textContent()) ?? '')
+    if (state === 'uncertain') {
+      expect(text, `행 ${i + 1} 이 불확실인데 「원인 불확실」 글이 없다`).toContain('원인 불확실')
+      expect(await cell.getAttribute('data-cause-reason'), `행 ${i + 1} 불확실 이유가 비었다`).not.toBe('')
+    } else expect(text, `행 ${i + 1} 확정 표지 글이 다르다`).toContain('원인 확인됨')
   }
 }
 

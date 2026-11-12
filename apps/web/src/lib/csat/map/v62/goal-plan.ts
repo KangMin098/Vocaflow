@@ -8,7 +8,7 @@
 import type { V4View } from '../v4/compose'
 import type { TaskId } from '../v4/definition'
 import { applySaved } from '../v4/plan-commit'
-import type { TaskPlan } from '../v4/plan'
+import { causeOf, type CauseState, type TaskPlan } from '../v4/plan'
 import type { SavedPlans } from '../v4/plan-store'
 import type { StageKey } from '../v4/workspace'
 import type { NeedRankEntry, NotActionableReason, Ranks } from './rank'
@@ -32,6 +32,8 @@ export interface GoalPlanRow {
   need: NeedRankEntry['need']
   /** As-Is 근거 상태 그대로 */
   evidence: NeedRankEntry['evidence']
+  /** 원인 확실성(R0 갭 #2) — 근거 상태에서만(causeOf). 직접 확인 확정이 아니면 uncertain */
+  cause: CauseState
   /** 직접 확인 근거인가(시험 기록 관찰 · 연습 · 자기 평가는 아니다) */
   basis: TaskPlan['basis'] | null
   /** 판정에 쓴 유효 독립 첫 시도 문항 수(직접 확인 과제가 있을 때만) */
@@ -98,6 +100,7 @@ export function goalPlanRows(view: V4View, ranks: Ranks | null, saved: SavedPlan
       needRank: e.rank,
       need: e.need,
       evidence: e.evidence,
+      cause: causeOf(e.evidence),
       basis: t?.basis ?? null,
       independentItems: t?.check ? t.check.independentItems : null,
       relevance: needs.get(e.task)?.relevance ?? null,
