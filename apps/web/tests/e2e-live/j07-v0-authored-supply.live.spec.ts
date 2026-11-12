@@ -13,6 +13,7 @@
 // service_role 없음 · 삭제 없음 · 계획 확정 없음(계획이 없으면 그 자리에서 실패 — 계획 쓰기는 이 승인 범위 밖).
 //
 // 쓰기 상한(학습자 A · 브라우저 요청 기준 — guardWrites 가 넘는 요청을 보내지 않는다):
+//   - POST /api/csat/diagnosis/map/plan        ≤ 1  (R5 학습계획 미확정일 때만 「이 계획으로 확정」 1회 → learner_workspace_plan +1 · 2026-11-12 승인)
 //   - POST /api/csat/authored/supply           ≤ 1  (한 번 누름 → workspace_demand_record + workspace_delivery_record · 행 상한 workspace_content_delivery ≤8)
 //   - POST /api/csat/authored/<id>/attempt     ≤ 1  (풀이 1회 → learning_session_apply · workspace_delivery_attempt_record · 행 상한 workspace_delivery_attempt ≤8)
 //   - POST /api/csat/delivery/bind             ≤ 1  (결속 복구 — 정상 흐름에서는 0)
@@ -39,12 +40,14 @@ const MAP_PATH = '/csat/diagnosis?tab=map&view=full'
 const APP_ORIGIN = new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000').origin
 
 export const WRITE_CAP = DRY
-  ? { supply: 0, attempt: 0, bind: 0, analytics: 0, other: 0 }
-  : { supply: 1, attempt: 1, bind: 1, analytics: 30, other: 0 }
+  ? { plan: 0, supply: 0, attempt: 0, bind: 0, analytics: 0, other: 0 }
+  : // plan — R5 학습계획 확정 1회(2026-11-12 사용자 승인 C-3 범위 추가: learner_workspace_plan +1)
+    { plan: 1, supply: 1, attempt: 1, bind: 1, analytics: 30, other: 0 }
 
 const path_ = (url: string) => new URL(url).pathname
 const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
 const RULES: WriteCapRule[] = [
+  { name: 'plan', cap: WRITE_CAP.plan, match: (m, u) => m === 'POST' && path_(u) === '/api/csat/diagnosis/map/plan' },
   { name: 'supply', cap: WRITE_CAP.supply, match: (m, u) => m === 'POST' && path_(u) === '/api/csat/authored/supply' },
   { name: 'attempt', cap: WRITE_CAP.attempt, match: (m, u) => m === 'POST' && /^\/api\/csat\/authored\/[^/]+\/attempt$/.test(path_(u)) },
   { name: 'bind', cap: WRITE_CAP.bind, match: (m, u) => m === 'POST' && path_(u) === '/api/csat/delivery/bind' },
@@ -231,11 +234,44 @@ test.describe('J07 V0 live — 지도 → 자료 받기 → 풀이 → 영수증
       })
 
       const button = card(page).locator('[data-testid="ws-authored-request"]')
+      await expect(button, '「자료 받기」 버튼이 없다(past 이거나 목록 미설치)').toBeVisible()
+      // 학습계획 확정 — 「자료 받기」 는 R5 계획이 확정돼야 열린다. 이미 확정됐으면 건너뛴다(계획 POST 0).
+      let planNeeded = false
+      await ev.step('R5 학습계획 확정(미확정일 때만 1회)', async () => {
+        const enabledBefore = await button.isEnabled()
+        planNeeded = !enabledBefore
+        ev.fact('planNeeded', planNeeded)
+        if (enabledBefore) return
+        await page.getByRole('dialog').getByTestId('ws-tab-plan').first().click()
+        const save = page.getByTestId('plan-save').first()
+        await expect(save, '계획 확정 버튼이 보이지 않는다').toBeVisible({ timeout: 20_000 })
+        await expect(save, '계획 확정 버튼이 잠겨 있다(자료 준비 전 · 저장 중)').toBeEnabled({ timeout: 20_000 })
+        await ev.shot(page, 'plan-before-confirm')
+        if (DRY) {
+          ev.fact('dryPlanStop', '「이 계획으로 확정」 앞에서 멈춤 — 클릭 없음')
+          return
+        }
+        const post = page.waitForResponse((r) => path_(r.url()) === '/api/csat/diagnosis/map/plan' && r.request().method() === 'POST', { timeout: 30_000 })
+        await save.click()
+        const res = await post
+        ev.fact('planConfirm', { status: res.status() })
+        expect(res.status(), '학습계획 확정 저장 실패').toBe(200)
+        await expect(page.getByTestId('plan-save-state').first()).toHaveAttribute('data-state', 'saved', { timeout: 20_000 })
+        await ev.shot(page, 'plan-confirmed')
+        // 개요 탭으로 돌아가 받은 자료 카드를 다시 연다(새로고침 — 서버가 확정 계획을 다시 읽는다)
+        await page.reload({ waitUntil: 'domcontentloaded' })
+        await openWorkspace(page)
+      })
+
+      if (DRY && planNeeded) {
+        ev.fact('dryStop', '계획 미확정 — 「이 계획으로 확정」 앞에서 멈춤(RUN 에서 1회 확정)')
+        return
+      }
       await ev.step('「자료 받기」 버튼 확인(계획 확정 · 과거 아님)', async () => {
         await expect(button, '「자료 받기」 버튼이 없다(past 이거나 목록 미설치)').toBeVisible()
         const enabled = await button.isEnabled()
         ev.fact('requestButton', { enabled, title: await button.getAttribute('title') })
-        expect(enabled, '「자료 받기」가 비활성 — 학습계획 미확정(계획 확정은 이 승인 범위 밖)').toBe(true)
+        expect(enabled, '「자료 받기」가 비활성 — 계획 확정 뒤에도 잠김').toBe(true)
       })
 
       if (DRY) {
