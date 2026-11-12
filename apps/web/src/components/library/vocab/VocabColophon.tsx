@@ -17,6 +17,7 @@
 
 import { buildVocabColophon, VOCAB_SERIES_BRAND, ladderStrip } from '@vocaflow/library-pipeline/vocab-brand'
 
+import { RIGHTS_STATUS_LABEL } from '@/lib/library/vocab/attributions'
 import { rungForSet } from '@/lib/library/vocab/rung'
 import type { PublishedVocabSet } from '@/lib/library/vocab/queries'
 
@@ -136,6 +137,56 @@ export function VocabColophon({ set }: { set: PublishedVocabSet }) {
           {colophon.sourcePolicy}
         </dd>
       </dl>
+
+      {/*
+        자료 출처 — 표제어를 고른 원자료의 저작자·라이선스·가공 여부(`source_attributions`).
+        권리 검토가 끝난 항목만 출처로 싣는다. 검토 전 항목은 출처처럼 보이지 않게 개수만 따로 알린다.
+      */}
+      {set.sourceAttributions && set.sourceAttributions.reviewed.length > 0 && (
+        <ul aria-label="자료 출처" className="mt-3 space-y-1.5">
+          {set.sourceAttributions.reviewed.map((a, i) => (
+            <li key={`${a.title}-${i}`} className="break-keep font-body text-[11px] leading-relaxed text-[var(--t2)]">
+              <span className="text-[var(--t3)]">자료 출처 · </span>
+              {a.url ? (
+                <a
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[var(--bd)] underline-offset-2 hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+                >
+                  {a.title}
+                </a>
+              ) : (
+                a.title
+              )}
+              {a.author ? ` · ${a.author}` : ''}
+              {' · '}
+              {a.licenseUrl ? (
+                <a
+                  href={a.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[var(--bd)] underline-offset-2 hover:text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+                >
+                  {a.license}
+                </a>
+              ) : (
+                a.license
+              )}
+              {` · ${RIGHTS_STATUS_LABEL[a.rightsStatus]}`}
+              {a.modified === true && (
+                <span className="block text-[var(--t3)]">가공: {a.modificationNote ?? '원자료를 골라 재구성했습니다.'}</span>
+              )}
+              {a.modified === false && <span className="block text-[var(--t3)]">가공: 원자료 그대로</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {set.sourceAttributions && set.sourceAttributions.unreviewedCount > 0 && (
+        <p role="note" className="mt-2 break-keep font-body text-[11px] leading-relaxed text-[var(--t3)]">
+          권리 검토가 끝나지 않은 출처 기록 {set.sourceAttributions.unreviewedCount}건 — 이용 허락의 근거로 표시하지 않습니다.
+        </p>
+      )}
 
       {/*
         표지 도판 출처 — CC 표기 의무. 도판이 있을 때만 뜬다.

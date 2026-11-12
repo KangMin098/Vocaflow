@@ -9,6 +9,7 @@ import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@vocaflow/types'
+import { parseSourceAttributions, type SetAttributionSummary } from './attributions'
 import { setKindOf, type SetKind } from './set-kind'
 import type { CoverMeta } from '@/lib/vcb/covers/design'
 import { coverLockupOf, type CoverLockup } from '@/lib/vcb/covers/lockup'
@@ -125,6 +126,8 @@ export interface PublishedVocabSet {
    * 판정은 `import-pending.ts`. **null · 생략은 못 셌다**(임베드 없는 fallback 조회 · 공용 서가 밖의 세트 승격) — 후보로 삼지 않는다.
    */
   ownedCount?: number | null
+  /** 출처·권리 기록(`source_attributions`) — 검토 끝난 항목만 출처로 싣는다(`attributions.ts`). 생략은 기록 없음. */
+  sourceAttributions?: SetAttributionSummary
 }
 
 export interface SamplePreviewWord {
@@ -170,6 +173,7 @@ interface SharedSetRow {
   additional_category_ids?: string[] | null
   slug?: string | null
   version?: number | null
+  source_attributions?: unknown
   curation_query?: {
     blueprint?: string
     /** `scripts/vocab/stamp-imprint.mts` 가 더한 키. 컴포저의 레시피와 같은 jsonb 에 산다. */
@@ -203,7 +207,7 @@ export async function fetchPublishedSets(
   const { data, error } = await sb
     .from('shared_word_sets')
     .select(
-      'id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, subscriber_count, created_at, category_id, additional_category_ids, curation_query, cover_image_url, cover_image_meta, brand_fingerprint, ladder_step, slug, version, shared_words(count), vocabularies(count)',
+      'id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, subscriber_count, created_at, category_id, additional_category_ids, curation_query, cover_image_url, cover_image_meta, brand_fingerprint, ladder_step, slug, version, source_attributions, shared_words(count), vocabularies(count)',
     )
     .eq('is_published', true)
     // 소스 종속 자동생성 세트는 공용 단어장 영역에 노출 X — 각 소스 컨텍스트에서만.
@@ -219,7 +223,7 @@ export async function fetchPublishedSets(
     // 위 select 가 실패할 수 있음 — fallback 으로 legacy 컬럼만 fetch.
     const fallback = await sb
       .from('shared_word_sets')
-      .select('id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, subscriber_count, created_at, curation_query, cover_image_url, cover_image_meta, brand_fingerprint, ladder_step, slug, version, shared_words(count)')
+      .select('id, title, description, category, cefr_level, cover_emoji, sort_order, word_count, subscriber_count, created_at, curation_query, cover_image_url, cover_image_meta, brand_fingerprint, ladder_step, slug, version, source_attributions, shared_words(count)')
       .eq('is_published', true)
       .neq('category', 'library_book')
       .neq('category', 'library_article')
@@ -309,6 +313,7 @@ async function enrichSets(
     qa: s.curation_query?.qa ?? null,
     level: s.curation_query?.level ?? null,
     ownedCount: typeof s.vocabularies?.[0]?.count === 'number' ? s.vocabularies[0].count : null,
+    sourceAttributions: parseSourceAttributions(s.source_attributions),
     }
   })
 }

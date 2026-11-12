@@ -177,3 +177,46 @@ describe('판권면', () => {
     expect(render(set())).not.toContain('표지 도판')
   })
 })
+
+describe('판권면 — 자료 출처', () => {
+  it('검토 끝난 출처를 저작자·라이선스·권리 상태·가공 여부와 함께 싣는다', () => {
+    const html = render(
+      set({
+        sourceAttributions: {
+          reviewed: [
+            {
+              title: 'New General Service List 1.2',
+              author: 'Browne, Culligan & Phillips',
+              license: 'CC BY-SA 4.0',
+              licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+              url: 'https://www.newgeneralservicelist.com/new-general-service-list',
+              modified: true,
+              modificationNote: '일부를 골라 재배열했습니다.',
+              rightsStatus: 'attribution_required_share_alike',
+              attributionText: null,
+            },
+          ],
+          unreviewedCount: 0,
+        },
+      }),
+    )
+    expect(html).toContain('New General Service List 1.2')
+    expect(html).toContain('Browne, Culligan &amp; Phillips')
+    expect(html).toContain('href="https://creativecommons.org/licenses/by-sa/4.0/"')
+    expect(html).toContain('동일조건변경허락')
+    expect(html).toContain('가공: 일부를 골라 재배열했습니다.')
+    expect(html).not.toContain('권리 검토가 끝나지 않은')
+  })
+
+  it('검토 전 기록은 출처처럼 그리지 않고 미완료로만 알린다', () => {
+    const html = render(set({ sourceAttributions: { reviewed: [], unreviewedCount: 2 } }))
+    expect(html).not.toContain('자료 출처 ·')
+    expect(html).toContain('권리 검토가 끝나지 않은 출처 기록 2건')
+  })
+
+  it('기록이 없으면 출처 줄을 그리지 않는다', () => {
+    const html = render(set())
+    expect(html).not.toContain('자료 출처 ·')
+    expect(html).not.toContain('권리 검토가 끝나지 않은')
+  })
+})
