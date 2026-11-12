@@ -14,6 +14,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
+import { useUser } from '@/hooks/useAuth'
+
 import { PILL } from '../pill'
 import { LogoMark } from './LogoMark'
 import { SearchButton } from './SearchDialog'
@@ -44,6 +46,9 @@ export function SiteHeader() {
   const root = useRef<HTMLElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const baseId = useId()
+  // 기존 세션 읽기(useUser · 쿠키 세션)만 쓴다 — 레이아웃은 정적으로 남고, 로그인 상태는 클라이언트에서 갈아 끼운다.
+  // 확인 전(isLoading)에는 공개 기본값(로그인 · 가입)을 그대로 보여 준다.
+  const { isAuthenticated } = useUser()
 
   const close = useCallback(() => setOpen(null), [])
   const hoverOpen = (id: Menu['id']) => {
@@ -98,11 +103,19 @@ export function SiteHeader() {
         </div>
         <div className="flex items-center gap-1">
           <span className="mr-1"><SearchButton /></span>
-          <span className="hidden sm:inline-flex"><NavPill href="/login">로그인</NavPill></span>
-          <span className="hidden sm:inline-flex"><NavPill href="/signup">가입</NavPill></span>
-          <span className="ml-2 hidden sm:block">
-            <Link href="/signup" className={`${PILL} bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--p-hover)]`}>무료로 시작</Link>
-          </span>
+          {isAuthenticated ? (
+            <span className="ml-2 hidden sm:block">
+              <Link href="/hub" className={`${PILL} break-keep bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--p-hover)]`}>내 학습으로</Link>
+            </span>
+          ) : (
+            <>
+              <span className="hidden sm:inline-flex"><NavPill href="/login">로그인</NavPill></span>
+              <span className="hidden sm:inline-flex"><NavPill href="/signup">가입</NavPill></span>
+              <span className="ml-2 hidden sm:block">
+                <Link href="/signup" className={`${PILL} bg-[var(--p)] text-[var(--on-p)] hover:bg-[var(--p-hover)]`}>무료로 시작</Link>
+              </span>
+            </>
+          )}
           <button
             type="button"
             className={`ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--bg3)] text-[var(--ju)] md:hidden ${FOCUS}`}
@@ -159,14 +172,22 @@ export function SiteHeader() {
               {l.label}
             </Link>
           ))}
-          <div className="grid grid-cols-2 gap-1.5">
-            <Link href="/login" onClick={() => setDrawer(false)} className={`flex min-h-[48px] items-center justify-center rounded-[24px] bg-[color-mix(in_srgb,var(--tint-lavender)_85%,transparent)] font-display text-[15px] font-[600] text-[var(--ju)] ${FOCUS}`}>로그인</Link>
-            <Link href="/signup" onClick={() => setDrawer(false)} className={`flex min-h-[48px] items-center justify-center rounded-[24px] bg-[color-mix(in_srgb,var(--tint-lavender)_85%,transparent)] font-display text-[15px] font-[600] text-[var(--ju)] ${FOCUS}`}>가입</Link>
-          </div>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
-            <Link href="/signup" onClick={() => setDrawer(false)} className={`${PILL} bg-[var(--p)] text-[var(--on-p)]`}>무료로 시작</Link>
-            <Link href="/fit" onClick={() => setDrawer(false)} className={`${PILL} border border-[var(--ju)] text-[var(--ju)]`}>지문 진단</Link>
-          </div>
+          {isAuthenticated ? (
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <Link href="/hub" onClick={() => setDrawer(false)} className={`${PILL} break-keep bg-[var(--p)] text-[var(--on-p)]`}>내 학습으로</Link>
+            </div>
+          ) : (
+            <>
+            <div className="grid grid-cols-2 gap-1.5">
+              <Link href="/login" onClick={() => setDrawer(false)} className={`flex min-h-[48px] items-center justify-center rounded-[24px] bg-[color-mix(in_srgb,var(--tint-lavender)_85%,transparent)] font-display text-[15px] font-[600] text-[var(--ju)] ${FOCUS}`}>로그인</Link>
+              <Link href="/signup" onClick={() => setDrawer(false)} className={`flex min-h-[48px] items-center justify-center rounded-[24px] bg-[color-mix(in_srgb,var(--tint-lavender)_85%,transparent)] font-display text-[15px] font-[600] text-[var(--ju)] ${FOCUS}`}>가입</Link>
+            </div>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <Link href="/signup" onClick={() => setDrawer(false)} className={`${PILL} bg-[var(--p)] text-[var(--on-p)]`}>무료로 시작</Link>
+              <Link href="/fit" onClick={() => setDrawer(false)} className={`${PILL} border border-[var(--ju)] text-[var(--ju)]`}>지문 진단</Link>
+            </div>
+            </>
+          )}
         </nav>
       </div>
     </header>
