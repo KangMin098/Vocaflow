@@ -39,7 +39,7 @@ const post = (b: unknown = { confirm: true }) =>
     body: typeof b === 'string' ? b : JSON.stringify(b),
   })
 
-const HUMAN = { id: 'human-1', email: 'owner@example.com', role: 'admin' as const }
+const HUMAN = { id: 'human-1', email: 'owner@vocaflow.kr', role: 'admin' as const }
 let current: ReturnType<typeof fakeDb>
 const handler = (env: Record<string, string | undefined> = {}) =>
   createJ07HumanDecisionPost({ guard: mocks.guard, session: async () => current.db, env })
@@ -69,6 +69,15 @@ describe('j07-human-decision route', () => {
     expect(deniedHumanAccount({ id: 'a', email: 'Reviewer@X.dev' }, { J07_HUMAN_DENY_EMAILS: 'reviewer@x.dev' })).toBe('deny_listed_email')
     expect(deniedHumanAccount({ id: 'a', email: null })).toBe('email_unknown')
     expect(current.rpc).not.toHaveBeenCalled()
+  })
+
+  it('실제 개발 계정 명명(vfc-story-*) · 예약 도메인도 dev_account_email — 사람 계정은 통과', () => {
+    for (const email of ['vfc-story-reviewer@example.net', 'VFC-Story-Producer@Example.Org', 'someone@example.com', 'a@b.test', 'a@b.invalid', 'a@host.example']) {
+      expect(deniedHumanAccount({ id: 'a', email }, {})).toBe('dev_account_email')
+    }
+    for (const email of ['owner@gmail.com', 'teacher@school.ac.kr', 'story@vocaflow.kr']) {
+      expect(deniedHumanAccount({ id: 'a', email }, {})).toBeNull()
+    }
   })
 
   it('확인 플래그가 없거나 다른 키가 있으면 400', async () => {

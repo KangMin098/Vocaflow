@@ -84,11 +84,13 @@ export function learnerStatePath(learner: Learner): string {
  * 학습자 컨텍스트 — 저장된 로그인 상태가 아직 유효하면 재사용하고, 아니면 실제 /login 으로 새로 로그인해 저장한다.
  * 유효성은 나이가 아니라 실제 확인(보호 경로가 /login 으로 튕기는지)으로 판정한다(auth.ts ensureAuthState 와 같은 이유).
  */
-export async function openLearnerContext(browser: Browser, learner: Learner, probePath: string): Promise<BrowserContext> {
+export async function openLearnerContext(browser: Browser, learner: Learner, probePath: string, onContext?: (ctx: BrowserContext) => Promise<void>): Promise<BrowserContext> {
   fs.mkdirSync(AUTH_DIR, { recursive: true })
   const statePath = learnerStatePath(learner)
   if (fs.existsSync(statePath)) {
     const reuse = await browser.newContext({ storageState: statePath, viewport: VIEWPORT })
+    // onContext — 첫 요청 전에 쓰기 차단(guardWrites)을 걸 수 있게 한다(확인 탐색의 화면 진입 이벤트도 상한에 센다)
+    if (onContext) await onContext(reuse)
     const probe = await reuse.newPage()
     let valid = false
     try {
@@ -102,6 +104,7 @@ export async function openLearnerContext(browser: Browser, learner: Learner, pro
     await reuse.close()
   }
   const ctx = await browser.newContext({ viewport: VIEWPORT })
+  if (onContext) await onContext(ctx)
   const page = await ctx.newPage()
   try {
     await loginAs(page, learner, probePath)
@@ -219,11 +222,12 @@ export interface WriteCapGuard {
  *   승인 상한을 넘었다). 컨텍스트의 모든 페이지에 걸린다. 서버가 직접 쓰는 행은 막지 못하므로, 서버 쓰기를 일으키는
  *   API 호출 자체를 규칙으로 걸어 둔다. 사후 SQL 대조는 그대로 필요하다.
  */
-export async function guardWrites(ctx: BrowserContext, rules: WriteCapRule[]): Promise<WriteCapGuard> {
-  const guard: WriteCapGuard = { sent: {}, blocked: {} }
+export async function guardWrites(ctx: BrowserContext, rules: WriteCapRule[], shared?: WriteCapGuard): Promise<WriteCapGuard> {
+  // shared — 여러 컨텍스트(재사용 확인 → 새 로그인)에 같은 집계를 이어 쓴다(상한은 실행 전체 기준)
+  const guard: WriteCapGuard = shared ?? { sent: {}, blocked: {} }
   for (const r of rules) {
-    guard.sent[r.name] = 0
-    guard.blocked[r.name] = 0
+    guard.sent[r.name] ??= 0
+    guard.blocked[r.name] ??= 0
   }
   await ctx.route('**/*', async (route) => {
     const req = route.request()

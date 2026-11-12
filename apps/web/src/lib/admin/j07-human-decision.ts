@@ -8,7 +8,7 @@
 // 개발 검수/AI 계정 거부 규칙(서버에서 확인 가능한 것만):
 //   ① env J07_HUMAN_DENY_UIDS(쉼표 구분 uid) 에 세션 uid 가 있으면 거부
 //   ② env J07_HUMAN_DENY_EMAILS(쉼표 구분 이메일, 대소문자 무시) 에 세션 이메일이 있으면 거부
-//   ③ 이메일이 /story-dev|lcp-story/i 에 맞으면 거부(CLI 와 같은 패턴 — VFC_STORY_DEV_* 계정 명명)
+//   ③ 이메일이 DEV_ACCOUNT_EMAIL(j07-c-bundle · CLI 와 같은 패턴 — vfc-story-* · 예약 도메인)에 맞으면 거부
 //   ④ 세션 이메일이 없으면 거부(판정 불가를 통과로 두지 않는다)
 // CLI 는 AI-Control 의 VFC_STORY_DEV_* 파일을 읽지만 서버는 그 파일을 읽지 않는다 — ①② 에 그 uid·이메일을 넣어 둔다.
 import { createHash } from 'node:crypto'
@@ -19,7 +19,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 import type { AdminUser } from '@/lib/auth/require-admin-api'
 import {
-  J07_FILE_SHA256, J07_SET_REVISION, scopeItems, stageCalls, type Call, type ScopeItem,
+  DEV_ACCOUNT_EMAIL, J07_FILE_SHA256, J07_SET_REVISION, scopeItems, stageCalls, type Call, type ScopeItem,
 } from '@/lib/csat/authored/j07-c-bundle'
 import type { AuthoredSet } from '@/lib/knowledge/authored/authored-items'
 
@@ -51,7 +51,7 @@ export function deniedHumanAccount(user: { id: string; email: string | null }, e
   const email = user.email?.trim().toLowerCase()
   if (!email) return 'email_unknown'
   if (list(env.J07_HUMAN_DENY_EMAILS).includes(email)) return 'deny_listed_email'
-  if (/story-dev|lcp-story/i.test(email)) return 'dev_account_email'
+  if (DEV_ACCOUNT_EMAIL.test(email)) return 'dev_account_email'
   return null
 }
 

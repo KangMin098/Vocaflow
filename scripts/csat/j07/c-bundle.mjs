@@ -19,7 +19,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { config as dotenv } from 'dotenv'
 import {
-  J07_FILE_SHA256, J07_SET_REVISION, STAGES, STAGE_CAPS, scopeItems, stageCalls,
+  DEV_ACCOUNT_EMAIL, J07_FILE_SHA256, J07_SET_REVISION, STAGES, STAGE_CAPS, scopeItems, stageCalls,
 } from '../../../apps/web/src/lib/csat/authored/j07-c-bundle.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
@@ -64,7 +64,7 @@ async function main() {
   if (stage === 'human') {
     email = process.env.J07_HUMAN_EMAIL; password = process.env.J07_HUMAN_PASSWORD
     if (!email || !password) fail('human 단계는 J07_HUMAN_EMAIL / J07_HUMAN_PASSWORD(사람 본인 관리자·큐레이터 계정)가 필요하다')
-    if (devEmails.has(email.trim().toLowerCase()) || /story-dev|lcp-story/i.test(email)) fail('human 단계에 개발 검수(VFC_STORY_DEV_*) 계정은 쓸 수 없다')
+    if (devEmails.has(email.trim().toLowerCase()) || DEV_ACCOUNT_EMAIL.test(email)) fail('human 단계에 개발 검수(VFC_STORY_DEV_*) 계정은 쓸 수 없다')
   } else {
     email = dev.VFC_STORY_DEV_REVIEWER_EMAIL; password = dev.VFC_STORY_DEV_REVIEWER_PASSWORD
     if (!email || !password) fail(`VFC_STORY_DEV_REVIEWER_EMAIL / _PASSWORD 없음(${DEV_ACCOUNTS})`)

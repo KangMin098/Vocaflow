@@ -19,14 +19,22 @@ const ERROR_TEXT: Record<string, string> = {
   status_unavailable: '현재 기록 상태를 읽지 못했어요.',
 }
 
-export function J07DecisionClient({ rows, statusError, unregistered }: { rows: J07Row[]; statusError: string | null; unregistered: string[] }) {
+/** 서버 deniedHumanAccount 사유 — POST 가 403 not_human_account 로 거부하는 계정 */
+const DENIED_TEXT: Record<string, string> = {
+  deny_listed_uid: '이 계정은 개발 검수·AI 계정 목록에 있어 사람 결정을 기록할 수 없어요.',
+  deny_listed_email: '이 계정은 개발 검수·AI 계정 목록에 있어 사람 결정을 기록할 수 없어요.',
+  dev_account_email: '개발 검수·AI 계정으로는 사람 결정을 기록할 수 없어요 — 본인 관리자 계정으로 로그인해 주세요.',
+  email_unknown: '로그인 계정의 이메일을 확인할 수 없어 사람 결정을 기록할 수 없어요.',
+}
+
+export function J07DecisionClient({ rows, statusError, unregistered, denied = null }: { rows: J07Row[]; statusError: string | null; unregistered: string[]; denied?: string | null }) {
   const router = useRouter()
   const [confirmed, setConfirmed] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [results, setResults] = useState<Result[]>([])
   const pending = rows.filter((r) => !r.recorded).length
-  const blocked = Boolean(statusError) || unregistered.length > 0 || rows.length === 0
+  const blocked = Boolean(statusError) || Boolean(denied) || unregistered.length > 0 || rows.length === 0
   const disabled = blocked || !confirmed || busy || pending === 0
 
   async function submit() {
@@ -56,6 +64,7 @@ export function J07DecisionClient({ rows, statusError, unregistered }: { rows: J
   const th = 'py-2 pr-3 font-[600]'
   return (
     <section className="flex flex-col gap-4">
+      {denied && <p role="alert" data-testid="j07-denied" data-reason={denied} className="break-keep text-[13px] text-[#9C3A30]">{DENIED_TEXT[denied] ?? DENIED_TEXT.dev_account_email}</p>}
       {statusError && <p role="alert" className="break-keep text-[13px] text-[#9C3A30]">{ERROR_TEXT[statusError] ?? statusError}</p>}
       {unregistered.length > 0 && (
         <p role="alert" className="break-keep text-[13px] text-[#9C3A30]">등록 단계가 끝나지 않은 문항이 있어요: {unregistered.join(', ')}</p>
@@ -87,7 +96,7 @@ export function J07DecisionClient({ rows, statusError, unregistered }: { rows: J
           })}
         </tbody>
       </table>
-      <p className="text-[13px] text-[var(--t2)]">전체 {rows.length}건 · 미기록 {pending}건</p>
+      <p className="text-[13px] text-[var(--t2)]" data-testid="j07-summary">등록 {rows.length === 0 ? 0 : new Set(rows.map((r) => r.ref)).size - unregistered.length}/{new Set(rows.map((r) => r.ref)).size}문항 · 전체 {rows.length}건 · 미기록 {pending}건</p>
       <label className="flex min-h-[44px] items-center gap-2 text-[13px] text-[var(--t1)]">
         <input type="checkbox" className="min-h-[44px] min-w-[44px] focus-visible:outline focus-visible:outline-2" checked={confirmed}
           onChange={(e) => setConfirmed(e.target.checked)} disabled={blocked || pending === 0} />

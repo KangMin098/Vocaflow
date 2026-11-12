@@ -23,6 +23,13 @@ export const J07_SCOPE = [
 ] as const
 export const J07_EVIDENCE_REF = 'docs/final/review/J07-r5-human-review-sheet-20261110.md'
 
+/**
+ * 사람 결정(human) 단계를 거부할 개발 검수·AI 계정 이메일 — CLI(c-bundle.mjs)와 관리자 API 가 같이 쓴다.
+ * 실제 개발 계정 명명은 `vfc-story-*@example.*`(2026-11-12 실측 — 옛 패턴 story-dev|lcp-story 는 이 계정을 놓쳤다).
+ * 예약 도메인(RFC 2606/6761: example.* · *.example · *.test · *.invalid · *.localhost)은 사람 본인 계정일 수 없다.
+ */
+export const DEV_ACCOUNT_EMAIL = /story-dev|lcp-story|vfc-story|@example\.|\.(?:example|test|invalid|localhost)$/i
+
 export type Stage = 'register' | 'human' | 'qualify' | 'release'
 export const STAGES: readonly Stage[] = ['register', 'human', 'qualify', 'release']
 /** 단계별 행 상한(승인 묶음 §C) */

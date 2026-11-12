@@ -104,7 +104,7 @@ export const CSAT_HELP: HelpRegistry = {
       ],
       cautions: [
         '되돌릴 수 없어요 — 기록된 결정 행은 지우지 않고, 잘못되면 content_human_decision_revoke 로 철회 행을 따로 남겨야 해요(별도 승인).',
-        '개발 검수·AI 계정(이메일에 story-dev · lcp-story, 또는 서버 env J07_HUMAN_DENY_UIDS · J07_HUMAN_DENY_EMAILS 목록)은 403 으로 거부돼요. 사람 본인 관리자 계정으로 로그인하세요.',
+        '개발 검수·AI 계정(이메일에 vfc-story · story-dev · lcp-story, 예약 도메인 example.* · *.test · *.invalid, 또는 서버 env J07_HUMAN_DENY_UIDS · J07_HUMAN_DENY_EMAILS 목록)은 403 으로 거부되고, 화면도 처음부터 빨간 안내와 함께 확인 상자 · 기록 버튼을 막아요. 사람 본인 관리자 계정으로 로그인하세요.',
         '팩 파일 SHA 가 b16b1451… 와 다르면(결정 뒤 바뀐 바이트) 화면과 API 모두 기록을 막아요.',
         '중간에 실패하면 앞선 행은 남고 나머지는 시도하지 않아요 — 원인을 고친 뒤 다시 누르면 이어서 기록해요.',
       ],
