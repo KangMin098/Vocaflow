@@ -330,9 +330,22 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
       await ev.step('4 practice + 5 feedback', () => practiceArticle(shared.articleId, 'seen'))
       ev.steps.push({ step: '5 feedback', status: 'PASS', at: new Date().toISOString(), detail: '4 단계 안에서 dcp-feedback-title 2회' })
 
-      await ev.step('6 review — 새로고침 뒤 지난 응답 재조회(재제출 없음)', async () => {
-        await page.reload({ waitUntil: 'domcontentloaded' })
-        await see(ev, page, 'dcp-revisit')
+      // 연습 도중 새로고침은 설계상 새 세션(목표 고르기)이다(J04-6). dcp-revisit 은 세트 완료 화면에만 있다.
+      // 실제 복습 경로 = /practice 「지난 응답」 → 영수증(읽기 전용 GET · 쓰기 0 · 제출 단추 없음).
+      await ev.step('6 review — 지난 응답 목록 → 영수증 재조회(재제출 없음)', async () => {
+        await page.goto('/practice', { waitUntil: 'domcontentloaded' })
+        const history = page.getByTestId('practice-history')
+        await expect(history).toBeVisible({ timeout: 30_000 })
+        await expect(history).toHaveAttribute('data-state', 'ok')
+        const open = page.getByTestId('practice-history-open')
+        await expect(open.first()).toBeVisible({ timeout: 20_000 })
+        expect(await open.count(), '지난 응답이 2건 미만').toBeGreaterThanOrEqual(2)
+        const href = (await open.first().getAttribute('href')) ?? ''
+        expect(href).toMatch(/^\/practice\/receipt\//)
+        await page.goto(href, { waitUntil: 'domcontentloaded' })
+        await see(ev, page, 'receipt-ready')
+        await expect(page.getByTestId('receipt-choices').locator('li[data-mine]')).toHaveCount(1)
+        await expect(page.getByRole('button', { name: '제출', exact: true }), '영수증 화면에 「제출」 단추가 있다').toHaveCount(0)
       })
 
       await ev.step('7 unseen_transfer — 처음 보는 글 연습', () => practiceArticle(shared.nextArticleId, 'unseen'))
