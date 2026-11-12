@@ -298,6 +298,11 @@ jobs:
       - name: 격리 E2E(실제 브라우저 + DB 단언)
         run: pnpm --filter web exec playwright test -c playwright.isolated.config.ts
 
+      # R0 스킵 게이트(VG-L3-D2-01) — skip 수를 명시 출력하고 핵심 묶음의 skip·누락·실패를 실패로 처리한다.
+      - if: always()
+        name: R0 핵심 E2E 스킵 게이트
+        run: node scripts/ci/assert-e2e-no-skips.mjs apps/web/playwright-report-isolated-json/results.json --core apps/web/tests/e2e-isolated/R0_CORE_SUITE.json
+
       - if: always()
         name: 서버 로그
         run: |
@@ -311,6 +316,7 @@ jobs:
           path: |
             apps/web/test-results/
             apps/web/playwright-report-isolated/
+            apps/web/playwright-report-isolated-json/
             migration-failures.txt
           retention-days: 7
 

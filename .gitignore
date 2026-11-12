@@ -290,6 +290,8 @@ scripts/csat/meaning-support-drain/input-*.json
 # Generated isolated browser verification output
 apps/web/playwright-report-isolated/
 apps/web/playwright-report-live/
+apps/web/playwright-report-isolated-json/
+apps/web/playwright-report-prod-smoke/
 apps/web/tests/fixtures/factory-dcp-harness.html
 apps/web/tests/fixtures/factory-card-harness.html
 apps/web/tests/fixtures/fast-worksheet-harness.html
