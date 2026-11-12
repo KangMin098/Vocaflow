@@ -249,3 +249,69 @@
 - 적격 재판정 1,394행(정본 도구 · 14배치 changed=verified · 건너뜀 0 · before 백업) — 계획상 usable 1,293 · blocked 101(전이 26).
 - 검증 계정 2개 정리 삭제(사용자 승인 「⑧ 뒤 삭제」 · SQL 7d8794e8… · 표별 행 수 검증 통과 · 잔여 0). 트라이얼 기록 2행은 연결만 해제.
 - C1-02 보강: 저작 문항 최종 공급 게이트 PGlite 11건(인계 세션 hermes-ai-organization-d4 · Codex 독립 검토 PASS). 알림: 대체된 ref 제외는 TS 재고 계층에만 있고 SQL 공급 함수를 직접 부르면 승인된 대체 ref 도 공급될 수 있음 — 현재 v4.2 teach-1 은 미승인이라 노출 없음(후속 이중 방어 후보).
+
+## Cycle 4 재측정 (2026-11-12)
+
+같은 25개 · 같은 판정 규칙(모든 조항 증거 = MET · SKIP≠PASS · 합성/dev 는 기술 기준에만). **분할 실행 판단**: 같은 계정 #2(가입 1회)로 ①~⑨ 각 단계가 각각 PASS 증거를 가지므로(`053054` · `053808` · `054704` · `063249`/`063444`) 종단 기술 증거로 인정한다. 단 한 번의 연속 실행은 아니며, 배포 환경 실행을 대체하지 않는다.
+
+| ID | Cycle 3 | Cycle 4 | 근거 · 남은 조항 |
+|---|---|---|---|
+| VG-L2-A1 | MET | **MET** | 변동 없음 |
+| VG-L2-A2 | MET | **MET** | 변동 없음 |
+| VG-L2-A3 | PARTIAL | PARTIAL | ⑧ 재평가 PASS(기준선 연결·delta 표시)이나 구성개념이 어휘 — 연습한 글 독해 능력의 재평가가 아님([R0-REASSESSMENT-CHOICE](./R0-REASSESSMENT-CHOICE-20261112.md) 부분 충족 한계) |
+| VG-L2-B2 | PARTIAL | **MET** | ⑨ /dashboard 최근 → 연습 기사 링크 · /diagnostic/history 기준선 연결 live |
+| VG-L2-C1 | PARTIAL | PARTIAL | 백필 적용(세트 10,523/279/6 · 도서 271 revision_hash) · `source_run_id` · 블루프린트 세트 49 · 도서 `source_fetched_at` 도출 불가 |
+| VG-L2-D1 | MET | **MET** | 변동 없음 |
+| VG-L2-D2 | EXTERNAL | EXTERNAL | 배포 없음 |
+| VG-L3-A1-01 | MET | **MET** | 변동 없음 |
+| VG-L3-A1-02 | MET | **MET** | 변동 없음 |
+| VG-L3-A2-01 | MET | **MET** | 변동 없음 |
+| VG-L3-A2-02 | MET | **MET** | 변동 없음 |
+| VG-L3-A3-01 | MET | **MET** | 변동 없음 |
+| VG-L3-A3-02 | PARTIAL | **MET** | 기준선/후속/조건/불확실성 저장·표시 — user_diagnostic_results 2 · snapshot previous 참조 · history 화면 대조(`063444`) |
+| VG-L3-B2-02 | PARTIAL | **MET** | 쿠키 만료 → /login?next=/dashboard → 재로그인 복귀 live PASS |
+| VG-L3-C1-01 | PARTIAL | PARTIAL | C1 과 같음 |
+| VG-L3-C1-02 | PARTIAL | PARTIAL | 게이트 16 + 저작 공급 게이트 PGlite 11 PASS · 13권 예외는 C1-02 충족으로 세지 않음(기록대로) · SQL 공급 함수 직접 호출 시 대체 ref 이중 방어 부재(현재 노출 없음) |
+| VG-L3-D1-01 | MET | **MET** | 변동 없음 |
+| VG-L3-D1-02 | MET | **MET** | 변동 없음 |
+| VG-L3-D2-01 | EXTERNAL | EXTERNAL | 배포 없음 |
+| VG-L3-D2-02 | PARTIAL | **MET** | RLS 매트릭스 + a11y 재측정 evidence 폴더 `.vfc-runs/r0-a11y-learner-routes-20261112T063715`(serious/critical 0) · 공개 도서 낱말 패널 SKIP 은 통과로 세지 않으나 해당 경로는 토큰 부재로 상태 자체가 없음 |
+| R0-CORE-JOURNEY | EXTERNAL(기술 PARTIAL) | EXTERNAL(기술 MET) | 9/9 PASS(분할) · 배포 없음 |
+| R0-CONTENT | PARTIAL | PARTIAL | C1 · C1-01 · C1-02 와 같음 |
+| R0-SECURITY | PARTIAL | **MET** | D2-02 와 같음 |
+| R0-DEPLOY | EXTERNAL | EXTERNAL | 배포 없음 |
+| R0-ANON-ACCOUNT | PARTIAL | **MET** | 필수 증거 ①②③ 모두 테스트 존재 — [R0-ANON-ACCOUNT-EVIDENCE](./R0-ANON-ACCOUNT-EVIDENCE-20261112.md) 178 PASS + live ② · 세션 고정·타 계정 공격 live 재현은 없음(LIVE_UNVERIFIED, 정본 요구는 test/check) |
+
+### 집계
+
+| 분류 | 기준 20 | 게이트 5 | 합 |
+|---|---|---|---|
+| MET | 14 | 2 | **16** |
+| PARTIAL | 4 | 1 | 5 |
+| NOT_MET | 0 | 0 | 0 |
+| EXTERNAL | 2 | 2 | 4 |
+
+**달성률 = 16 / 25 = 64%** · Cycle 3 대비 **+6(10/25 40% → 16/25 64%, +24%p)** — 새 MET: B2 · A3-02 · B2-02 · D2-02 · R0-SECURITY · R0-ANON-ACCOUNT.
+
+### 남은 갭
+
+**(a) 코드만**
+- 「기준선 대비」 글 연습 재평가 카드(읽기 전용 · 새 표 없음 — REASSESSMENT-CHOICE §대안) + 종단 단언 → A3(사용자 결정 후).
+- 저작 문항 SQL 공급 함수에 대체 ref 제외 이중 방어 → C1-02 보강(현재 노출 없음).
+
+**(b) dev DB 쓰기 승인**
+- (a) 카드 추가 후 종단 재실행 시 합성 계정·시도 행 → A3.
+- 도출 가능한 범위의 계보 재수집(도서 `source_fetched_at` 재조회 등, 정의 확정 시) → C1 · C1-01.
+
+**(c) 스키마 승인**
+- 세트 `source_run_id` 를 남길 수집 실행 표/컬럼(계보 정의를 유지할 경우) → C1 · C1-01 · R0-CONTENT.
+
+**(d) 외부**
+- 배포·skip=0 E2E·production smoke → D2 · D2-01 · R0-DEPLOY · R0-CORE-JOURNEY. PILOT · RESEARCH(분모 밖).
+- 번역서 13권 권리 확정 → C1-02.
+
+**(e) 사용자 결정**
+- 어휘 재평가를 A3 충족으로 인정할지, 글 연습 재평가 카드를 추가할지.
+- 도출 불가 계보(`source_run_id` · 블루프린트 49 · `source_fetched_at`)를 「도출 불가 표식」으로 인정할지 → C1 · C1-01 · R0-CONTENT.
+
+코드+dev 승인 범위 상한은 21/25(84%) 그대로 — 배포 4개는 외부(C1-02 는 권리 확정 없이 13권 비공개 결정 시에만 코드 범위).
