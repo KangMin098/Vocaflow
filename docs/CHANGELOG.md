@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(map): 목표 계획·PLAN 편집기에 원인 확실성 표지(직접 확인 확정만 「원인 확인됨」, 나머지는 이유와 함께 「원인 불확실」 — 정성, 수치 없음 · causeOf) · 의심/제외 기록과 비독립 시도만이면 엔진·As-Is 확정 진단 0 반례 가드 · B04 live 단언 추가(미실행). R0 갭 #2·#7.
 - feat(r0): 이벤트 정합 읽기 전용 SQL 검사(학습 원장 중복·고아 0 · funnel_events 동일 행 28 FINDING, docs/final/review/R0-EVENT-INTEGRITY-20261112.md) · /admin/knowledge/product 시도 요약에 실사용 cohort 적용 · 4 타입 측정 계약(lib/learning/measurement-contract.ts)과 재생·노출 비산입 테스트.
 - fix(security): textbook_shelf_stats_meta RLS 활성화(advisor 치명 경고 · 권한 0 이라 동작 불변). data(j01): 2022#20 해설 인용 어구 교정 v6.
 - fix(security): 공용 단어장 spread API(서버 권한 조회)가 원천 도서가 비공개·권리 미확인이어도 단어를 내주던 경로를 막았다(isDerivedSetSourceServable, fail-closed).
