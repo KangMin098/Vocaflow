@@ -1,0 +1,311 @@
+// apps/web/tests/e2e-live/r0-core-journey.live.spec.ts
+//
+// R0-CORE-JOURNEY 종단 러너(갭 #1 · #8) — 정본 r0_scope.required_journey 9단계를 **새 dev 계정 하나**로 한 번에 잇는다:
+//   ① anonymous_preview  ② registration_login_with_safe_state_transfer  ③ read  ④ practice  ⑤ feedback
+//   ⑥ review  ⑦ unseen_transfer  ⑧ reassessment  ⑨ history
+//
+// 모드(둘 다 아니면 skip — 기본 실행 · CI 에서는 돌지 않는다):
+//   R0_CORE_DRY=1 — 익명 단계(①)와 가입 화면 도달까지만. **모든 비-GET/HEAD 요청을 보내기 전에 끊는다**(앱 · Supabase · 분석 모두).
+//                   DB 쓰기 0. 가입 버튼을 누르지 않는다.
+//   R0_CORE_RUN=1 — 승인된 1회 실행 전용. 새 auth 사용자 1명을 만든다(가입 = 쓰기). 단계별 guardWrites 상한을 건다.
+//                   필요 env(프로세스에만 주입 · 출력 금지): R0_CORE_EMAIL(일회용 패턴 r0core+<YYYYMMDDHHmm>@<dev 검증 도메인>)
+//                   · R0_CORE_PASSWORD. 서버는 FIT_TRIAL_LINK_ENABLED=1 · NEXT_PUBLIC_FIT_TRIAL_LINK=1 로 떠 있어야 한다
+//                   (기본 꺼짐 — 켜는 것은 승인 대상. 꺼져 있으면 ② 연결 단계에서 FAIL 로 멈춘다).
+//
+// RUN 쓰기 상한(실행 전체 · 승인 패키지와 같은 값) — 사후 SELECT 대조는 별도로 필요하다(서버 트리거 쓰기는 브라우저에서 못 막는다):
+//   auth.users +1 · auth.identities +1 · auth.sessions ≤2 · profiles +1(가입 트리거)
+//   fit_trial_chains +1 · fit_trial_tokens ≤3 · fit_trial_records +1 · fit_trial_pending +1 · fit_trial_claims +1
+//   texts ≤2(startArticleLearning · 기사 2편) · csat_item_attempts ≤4 · article_practice_receipt ≤4 · funnel_events ≤40
+// 정리(rollback) 계획: 실행 뒤 그 사용자 id 하나로 범위를 묶은 삭제 SQL(전문 · SHA)을 따로 제시하고 별도 승인 후에만 적용한다.
+//   auth.users 삭제가 profiles · texts · 시도 · 영수증을 cascade 로 지우는지 실행 전 FK 를 SELECT 로 확인한다.
+//   fit_trial_claims 는 철회(withdraw)로 records.user_id 를 NULL 로 되돌릴 수 있다(DELETE 없음 — 계약 §2.2).
+//
+// 미결(정직 표기): ⑧ reassessment 는 새 계정 전용 재평가 화면이 아직 묶여 있지 않다 — RUN 에서도 SKIP(PASS 아님)로 남긴다.
+
+import fs from 'node:fs'
+import path from 'node:path'
+
+import { expect, test, type BrowserContext, type Page } from '@playwright/test'
+
+import { REPO_ROOT, VIEWPORT, guardWrites, isAnalyticsEvent, redact, squash, type WriteCapGuard, type WriteCapRule } from './b01-live-support'
+
+const DRY = process.env.R0_CORE_DRY === '1'
+const RUN = process.env.R0_CORE_RUN === '1' && !DRY
+
+export const R0_CORE_JOURNEY_STEPS = [
+  'anonymous_preview',
+  'registration_login_with_safe_state_transfer',
+  'read',
+  'practice',
+  'feedback',
+  'review',
+  'unseen_transfer',
+  'reassessment',
+  'history',
+] as const
+
+/** 승인 패키지의 표 상한(브라우저 요청 단위 — 서버 행 상한은 위 주석 · 사후 SELECT) */
+export const R0_CORE_REQUEST_CAPS = {
+  supabase_signup: 1,
+  supabase_token: 2,
+  fit_trial_post: 6, // record 1 · prepare 1 · claim 1 · 여유(재시도 화면) 3 — 행 상한은 별도
+  server_action: 8, // 학습 시작 2 · 제출 4 · 여유 2
+  funnel_events: 40,
+} as const
+
+const EMAIL_RE = /^r0core\+\d{12}@[a-z0-9.-]+$/i
+
+function isWrite(method: string): boolean {
+  return method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS'
+}
+
+/** RUN 상한 규칙 — 규칙에 안 걸리는 비-GET 은 `unexpected_write` 로 0 상한(보내지 않는다). */
+export function r0CoreRules(): WriteCapRule[] {
+  const p = (u: string) => new URL(u).pathname
+  return [
+    { name: 'supabase_signup', cap: R0_CORE_REQUEST_CAPS.supabase_signup, match: (m, u) => m === 'POST' && p(u) === '/auth/v1/signup' },
+    { name: 'supabase_token', cap: R0_CORE_REQUEST_CAPS.supabase_token, match: (m, u) => m === 'POST' && p(u) === '/auth/v1/token' },
+    { name: 'fit_trial_post', cap: R0_CORE_REQUEST_CAPS.fit_trial_post, match: (m, u) => m === 'POST' && p(u) === '/api/fit/trial' },
+    { name: 'server_action', cap: R0_CORE_REQUEST_CAPS.server_action, match: (m, _u, h) => m === 'POST' && Boolean(h['next-action']) },
+    { name: 'funnel_events', cap: R0_CORE_REQUEST_CAPS.funnel_events, match: isAnalyticsEvent },
+    { name: 'unexpected_write', cap: 0, match: (m) => isWrite(m) },
+  ]
+}
+
+/** DRY — 어떤 비-GET 도 보내지 않는다(분석 이벤트 · 서버 액션 · Supabase 포함). */
+export function r0CoreDryRules(): WriteCapRule[] {
+  return [{ name: 'any_write', cap: 0, match: (m) => isWrite(m) }]
+}
+
+class JourneyEvidence {
+  readonly dir: string
+  readonly startedAt = new Date().toISOString()
+  readonly steps: { step: string; status: 'PASS' | 'FAIL' | 'SKIP'; at: string; detail?: unknown }[] = []
+  readonly selectors: string[] = []
+  readonly facts: Record<string, unknown> = {}
+
+  constructor(readonly mode: 'DRY' | 'RUN') {
+    const stamp = this.startedAt.replace(/[-:]/g, '').slice(0, 15)
+    this.dir = path.join(REPO_ROOT, '.vfc-runs', `r0-core-journey-${mode.toLowerCase()}-${stamp}`)
+    fs.mkdirSync(this.dir, { recursive: true })
+  }
+
+  reached(sel: string): void {
+    if (!this.selectors.includes(sel)) this.selectors.push(sel)
+  }
+
+  async step<T>(name: string, fn: () => Promise<T>): Promise<T> {
+    return test.step(name, async () => {
+      try {
+        const r = await fn()
+        this.steps.push({ step: name, status: 'PASS', at: new Date().toISOString() })
+        return r
+      } catch (e) {
+        this.steps.push({ step: name, status: 'FAIL', at: new Date().toISOString(), detail: redact(e instanceof Error ? e.message : String(e)) })
+        throw e
+      } finally {
+        this.save()
+      }
+    })
+  }
+
+  skip(name: string, why: string): void {
+    this.steps.push({ step: name, status: 'SKIP', at: new Date().toISOString(), detail: why })
+    this.save()
+  }
+
+  save(guard?: WriteCapGuard): void {
+    if (guard) this.facts.guard = guard
+    const body = {
+      journey: 'R0-CORE-JOURNEY',
+      mode: this.mode,
+      startedAt: this.startedAt,
+      savedAt: new Date().toISOString(),
+      requiredJourney: R0_CORE_JOURNEY_STEPS,
+      selectorsReached: this.selectors,
+      facts: this.facts,
+      steps: this.steps,
+      verdict: this.steps.some((s) => s.status === 'FAIL') ? 'FAIL' : this.mode === 'DRY' ? 'DRY_ANON_ONLY' : 'UI_STEPS_RECORDED',
+      note: 'UI 단계 기록이다. LIVE_VERIFIED 는 before/after SELECT 행 수 대조 뒤에만 내린다. SKIP 은 PASS 가 아니다.',
+    }
+    fs.writeFileSync(path.join(this.dir, 'evidence.json'), redact(JSON.stringify(body, null, 2)))
+  }
+}
+
+async function see(ev: JourneyEvidence, page: Page, testId: string, timeout = 30_000): Promise<void> {
+  await expect(page.getByTestId(testId).first(), `${testId} 가 보이지 않는다`).toBeVisible({ timeout })
+  ev.reached(testId)
+}
+
+/** ① 익명 미리보기 — /fit 체험 열기 → 문항 표시. 선택지를 고르지 않는다(DRY 는 쓰기 0, RUN 은 다음 단계에서 기록). */
+async function anonymousPreview(ev: JourneyEvidence, page: Page, requireTrial: boolean): Promise<void> {
+  await page.goto('/fit', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('region', { name: '진단' }), '/fit 공개 진단이 보이지 않는다').toBeVisible({ timeout: 30_000 })
+  ev.reached('/fit region[진단]')
+  // 고정 예시 체험은 NEXT_PUBLIC_FIT_READING_TRIAL=1 일 때만 렌더된다(기본 꺼짐). DRY 는 사실만 남기고, RUN 은 필수.
+  const trialShown = await page.getByTestId('fit-reading-trial').first().isVisible({ timeout: 10_000 }).catch(() => false)
+  ev.facts.readingTrialRendered = trialShown
+  if (!trialShown) {
+    if (requireTrial) throw new Error('fit-reading-trial 미렌더 — NEXT_PUBLIC_FIT_READING_TRIAL=1 서버가 아니다')
+    return
+  }
+  ev.reached('fit-reading-trial')
+  const cookies = await page.context().cookies()
+  ev.facts.anonCookieNamesBeforeTrial = cookies.map((c) => c.name).filter((n) => !n.startsWith('sb-')).sort()
+  await see(ev, page, 'fit-trial-open')
+  await page.getByTestId('fit-trial-open').click()
+  await see(ev, page, 'fit-trial-close')
+  await see(ev, page, 'dcp-item-start')
+  const choices = page.getByTestId('dcp-item-start').first().getByRole('radiogroup', { name: '선택지' }).getByRole('radio')
+  ev.facts.trialChoiceCount = await choices.count()
+  if ((ev.facts.trialChoiceCount as number) > 0) ev.reached('dcp-item-start radiogroup[선택지] radio')
+}
+
+test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 → 읽기 → 연습 → 피드백 → 복습 → 미노출 전이 → 재평가 → 이력', () => {
+  test.skip(!DRY && !RUN, 'R0_CORE_DRY=1 또는 승인된 R0_CORE_RUN=1 에서만')
+  test.describe.configure({ mode: 'serial', retries: 0 })
+  test.use({ viewport: VIEWPORT, storageState: { cookies: [], origins: [] } })
+
+  test('DRY — 익명 단계 + 가입 화면 도달(비-GET 0)', async ({ browser }) => {
+    test.skip(!DRY, 'DRY 전용')
+    const ev = new JourneyEvidence('DRY')
+    const ctx: BrowserContext = await browser.newContext({ viewport: VIEWPORT })
+    const guard = await guardWrites(ctx, r0CoreDryRules())
+    try {
+      const page = await ctx.newPage()
+      await ev.step('1 anonymous_preview', () => anonymousPreview(ev, page, false))
+      await ev.step('2a link page gate(읽기 전용 GET)', async () => {
+        const res = await page.goto('/fit/link', { waitUntil: 'domcontentloaded' })
+        ev.facts.fitLinkStatus = res?.status() ?? null
+        // 기본 꺼짐이면 404 — 그 자체가 「main 비활성」 사실이다. 켜져 있으면 비로그인 안내가 보여야 한다.
+        // dev 의 notFound() 는 스트리밍 뒤라 200 으로 올 수 있다 — 상태 코드가 아니라 화면 존재로 판정한다.
+        const shown = await page.getByTestId('trial-link').first().isVisible({ timeout: 10_000 }).catch(() => false)
+        ev.facts.trialLinkRendered = shown
+        if (shown) await see(ev, page, 'trial-link-signed-out')
+      })
+      await ev.step('2b signup 화면 도달 — 제출하지 않는다', async () => {
+        await page.goto('/signup', { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('input[type="email"]')).toBeVisible({ timeout: 30_000 })
+        ev.reached('signup input[type=email]')
+        await expect(page.locator('input[type="password"]').first()).toBeVisible()
+        ev.reached('signup input[type=password]')
+        await expect(page.locator('button[type="submit"]').first()).toBeVisible()
+        ev.reached('signup button[type=submit]')
+      })
+      for (const s of R0_CORE_JOURNEY_STEPS.slice(2)) ev.skip(s, 'DRY — 가입 전에서 멈춤')
+      ev.facts.dryWritesSent = Object.values(guard.sent).reduce((a, b) => a + b, 0)
+      ev.facts.dryWritesBlocked = guard.blocked
+      ev.save(guard)
+      expect(guard.sent.any_write, 'DRY 에서 비-GET 이 나갔다').toBe(0)
+    } finally {
+      await ctx.close()
+    }
+  })
+
+  test('RUN — 새 dev 계정 9단계(승인된 1회)', async ({ browser }) => {
+    test.skip(!RUN, '승인된 RUN 전용')
+    const email = process.env.R0_CORE_EMAIL ?? ''
+    const password = process.env.R0_CORE_PASSWORD ?? ''
+    expect(EMAIL_RE.test(email), 'R0_CORE_EMAIL 이 일회용 패턴 r0core+<12자리>@도메인 이 아니다').toBe(true)
+    expect(password.length >= 12, 'R0_CORE_PASSWORD 가 없다').toBe(true)
+
+    const ev = new JourneyEvidence('RUN')
+    const ctx = await browser.newContext({ viewport: VIEWPORT })
+    const guard = await guardWrites(ctx, r0CoreRules())
+    const shared = { articleId: '', nextArticleId: '', receipts: [] as string[] }
+    try {
+      const page = await ctx.newPage()
+      await ev.step('1 anonymous_preview', async () => {
+        await anonymousPreview(ev, page, true)
+        const item = page.getByTestId('dcp-item-start').first()
+        await item.getByRole('radiogroup', { name: '선택지' }).getByRole('radio').first().click()
+        await item.getByRole('button', { name: '제출', exact: true }).click()
+        await see(ev, page, 'fit-trial-record-saved', 30_000)
+      })
+
+      await ev.step('2 registration_login_with_safe_state_transfer', async () => {
+        await page.getByTestId('fit-trial-link-signup').click()
+        await page.locator('input[type="email"]').fill(email)
+        await page.locator('input[type="password"]').first().fill(password)
+        const confirm = page.locator('input[type="password"]').nth(1)
+        if (await confirm.count()) await confirm.fill(password)
+        await page.locator('button[type="submit"]').first().click()
+        await page.waitForURL((u) => !u.pathname.startsWith('/signup'), { timeout: 45_000 })
+        if (page.url().includes('/verify-email')) throw new Error('메일 인증 대기 — dev 프로젝트 자동 확인이 꺼져 있다(승인 패키지 전제 위반)')
+        if (!page.url().includes('/fit/link')) await page.goto('/fit/link', { waitUntil: 'domcontentloaded' })
+        await see(ev, page, 'trial-link-prepare')
+        await page.getByTestId('trial-link-prepare').click()
+        await see(ev, page, 'trial-link-agree')
+        await expect(page.getByTestId('trial-link-accept')).toBeDisabled() // 동의 전 연결 불가
+        await page.getByTestId('trial-link-agree').check()
+        await page.getByTestId('trial-link-accept').click()
+        await see(ev, page, 'trial-link-linked')
+        const names = (await ctx.cookies()).map((c) => c.name)
+        ev.facts.cookieNamesAfterLink = names.filter((n) => n.startsWith('__Host-')).sort()
+      })
+
+      await ev.step('3 read', async () => {
+        await page.goto('/library/scripts', { waitUntil: 'domcontentloaded' })
+        const open = page.getByTestId('first-article-goal-open')
+        if (await open.isVisible().catch(() => false)) await open.click()
+        const list = page.getByTestId('first-article-goal-list')
+        await expect(list).toBeVisible({ timeout: 30_000 })
+        const links = list.getByTestId('article-practice-available').locator('xpath=ancestor::a[starts-with(@href, "/library/scripts/")][1]')
+        expect(await links.count(), '연습 준비된 글이 2편 미만 — 미노출 전이 단계 불가').toBeGreaterThanOrEqual(2)
+        const href0 = (await links.nth(0).getAttribute('href')) ?? ''
+        const href1 = (await links.nth(1).getAttribute('href')) ?? ''
+        shared.articleId = href0.split('/').pop() ?? ''
+        shared.nextArticleId = href1.split('/').pop() ?? ''
+        await links.nth(0).click()
+        await see(ev, page, 'reader-article-practice')
+      })
+
+      const practiceArticle = async (articleId: string, label: string) => {
+        await page.goto(`/practice/article/${articleId}`, { waitUntil: 'domcontentloaded' })
+        const picker = page.getByTestId('article-goal-picker')
+        await expect(picker.or(page.getByTestId('dcp-item-start')).first()).toBeVisible({ timeout: 30_000 })
+        if (await picker.isVisible().catch(() => false)) {
+          await picker.getByRole('radio', { name: '목표 없이 연습하기' }).check()
+          await picker.getByTestId('article-goal-start').click()
+        }
+        for (let n = 1; n <= 2; n += 1) {
+          const item = page.getByTestId('dcp-item-start').first()
+          await expect(page.getByRole('group', { name: `${n}번 문항` })).toBeVisible({ timeout: 20_000 })
+          await item.getByRole('radiogroup', { name: '선택지' }).getByRole('radio').first().click()
+          await item.getByRole('button', { name: '제출', exact: true }).click()
+          await see(ev, page, 'dcp-feedback-title', 45_000)
+          const r = page.getByTestId('article-receipt-link')
+          if (await r.count()) shared.receipts.push(`${label}:${(await r.first().getAttribute('href')) ?? ''}`)
+          const next = page.getByRole('button', { name: /다음/ })
+          if (n < 2 && (await next.count())) await next.first().click()
+        }
+      }
+
+      await ev.step('4 practice + 5 feedback', () => practiceArticle(shared.articleId, 'seen'))
+      ev.steps.push({ step: '5 feedback', status: 'PASS', at: new Date().toISOString(), detail: '4 단계 안에서 dcp-feedback-title 2회' })
+
+      await ev.step('6 review — 새로고침 뒤 지난 응답 재조회(재제출 없음)', async () => {
+        await page.reload({ waitUntil: 'domcontentloaded' })
+        await see(ev, page, 'dcp-revisit')
+      })
+
+      await ev.step('7 unseen_transfer — 처음 보는 글 연습', () => practiceArticle(shared.nextArticleId, 'unseen'))
+
+      ev.skip('8 reassessment', 'REASSESSMENT_SURFACE_UNBOUND — 새 계정용 재평가 화면이 승인 패키지에 묶이지 않았다(PASS 아님)')
+
+      await ev.step('9 history', async () => {
+        await page.goto('/practice', { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('body')).toContainText(/지난 응답|기록/, { timeout: 30_000 })
+        const res = await page.request.get('/api/fit/trial')
+        ev.facts.linkedTrialResultStatus = res.status()
+        ev.facts.receipts = shared.receipts.length
+      })
+      ev.facts.articles = { seen: shared.articleId, unseen: shared.nextArticleId }
+      ev.save(guard)
+      expect(guard.blocked.unexpected_write, `예상 밖 쓰기 시도: ${squash(JSON.stringify(guard.blocked))}`).toBe(0)
+    } finally {
+      ev.save(guard)
+      await ctx.close()
+    }
+  })
+})
