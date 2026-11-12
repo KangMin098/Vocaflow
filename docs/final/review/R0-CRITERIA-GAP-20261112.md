@@ -403,3 +403,11 @@
 - 정본(봉인)이 「도출 불가 표식」·「사용자 결정 예외」를 허용하지 않으므로, ① 정본 개정 경로로 문서화된 공백 허용을 넣을지, ② 표식 세트 10,857 을 계보 있는 재발행으로 교체할지(또는 R0 노출에서 제외), ③ 13권을 비공개할지.
 
 코드+dev 승인 상한: 지문 3·세트 49·13권 비공개까지 해도 세트 10,857 출처 공백 때문에 C1 · C1-01 · R0-CONTENT 는 (e) 결정 없이 닫히지 않는다 → 상한 18/25(C1-02 만 추가, 72%).
+
+### Cycle 6 — C1-02 적용 (2026-11-12 · 사용자 승인 「둘 다 비공개」)
+
+- 번역서 13권(권리 미확정 예외) published→ready + 파생 도서 단어장 1,001 비공개 · 권리 기록 없는 블루프린트 단어장 49 비공개 — 한 트랜잭션 행 수 검증 통과(1,050 · 13). 삭제 0. 학습자 개인 사본(texts)은 유지.
+- 표식: `curation_query.c102_unpublished` / `curation_metadata.c102_unpublished` = '20261112:…'. 되돌리기:
+  `UPDATE shared_word_sets SET is_published=true, curation_query=curation_query-'c102_unpublished' WHERE curation_query ? 'c102_unpublished';`
+  `UPDATE library_books SET status='published', curation_metadata=curation_metadata-'c102_unpublished' WHERE curation_metadata ? 'c102_unpublished';`(published 전환 시 단어장 게시 트리거·전방 계보 검사 작동)
+- 참고: 「Twenty Years After」(J02 실환경 증거 책)도 이번 비공개 대상 — J02 증거는 보존, 새 학습자는 이 책을 받을 수 없음.
