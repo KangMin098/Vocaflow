@@ -215,7 +215,7 @@ async function mapSnapshot(page: Page, requirePlan = true): Promise<MapSnapshot>
  */
 async function assertCauseMarkers(plan: Locator): Promise<void> {
   const cells = plan.getByTestId('goal-plan-cause')
-  const rows = await plan.getByTestId('goal-plan-list').locator('li').count()
+  const rows = await plan.getByTestId('goal-plan-list').locator(':scope > li').count()
   expect(await cells.count(), '목표 계획 행마다 원인 확실성 칸이 있어야 한다').toBe(rows)
   for (let i = 0; i < rows; i++) {
     const cell = cells.nth(i)
@@ -319,6 +319,11 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
       const kind = (await cta.getAttribute('data-kind')) ?? ''
       shared.taskId = (await cta.getAttribute('data-task')) ?? ''
       ev.fact('nextAction', { kind, task: shared.taskId, text: squash(await cta.innerText()) })
+      // 재시도: 같은 승인 실행에서 이미 확정했으면(B04_PLAN_ALREADY_CONFIRMED=1) 다시 확정하지 않는다 — 쓰기 상한 보호
+      if (kind !== 'plan' && process.env.B04_PLAN_ALREADY_CONFIRMED === '1') {
+        ev.fact('activity', { kind: 'learner_workspace_plan', reused: true, note: '이전 시도에서 확정 완료 — 재확정 없음' })
+        return
+      }
       expect(kind, '다음 행동이 계획 확정이 아니다 — 승인된 활동(learner_workspace_plan +1)과 다르다').toBe('plan')
       await cta.click()
       const save = page.getByTestId('plan-save').first()
