@@ -33,11 +33,13 @@ import { Screen } from '@/components/ui/ios'
 import { fetchDueGameWords } from '@/lib/game/due-words'
 import { fetchDcpPracticeItems } from '@/lib/learner/dcp-actions'
 import { readPracticeAttemptHistory } from '@/lib/learner/practice-attempt-history.server'
+import { readPracticeReassessment } from '@/lib/learner/practice-reassessment.server'
 import { fetchSessionQueue } from '@/lib/learner/session-queue-query'
 import { createClient } from '@/lib/supabase/server'
 
 import { PracticeAttemptHistory } from './PracticeAttemptHistory'
 import { PracticeChooser } from './PracticeChooser'
+import { PracticeReassessmentCard } from './PracticeReassessmentCard'
 
 export const metadata = {
   title: '연습',
@@ -74,6 +76,8 @@ export default async function PracticePage({ searchParams }: { searchParams?: { 
     : [null, null, null]
   // T-0508 — 지난 응답(읽기만). 신원을 스스로 다시 확인한다(세션 없음만 손님 · 그 밖 실패는 불러오지 못함)
   const history = await readPracticeAttemptHistory(client as unknown as SupabaseClient, searchParams?.history_before)
+  // R0 VG-L2-A3 — 기준선 대비 글 연습 재평가(읽기만 · 서로 다른 연습 글 2개 미만이면 숨김)
+  const reassessment = await readPracticeReassessment(client as unknown as SupabaseClient)
 
   return (
     <Screen width="content" background="bg2" padX="md">
@@ -84,6 +88,7 @@ export default async function PracticePage({ searchParams }: { searchParams?: { 
         gamePoolSize={gamePool ? gamePool.words.length : null}
         syntaxCount={dcp?.active ? dcp.items.length : null}
         history={history}
+        reassessment={reassessment}
       />
     </Screen>
   )
@@ -93,10 +98,11 @@ export default async function PracticePage({ searchParams }: { searchParams?: { 
  * 고르기 화면(기존 그대로) + 지난 응답(T-0508). 고르기에 넘기는 값은 바꾸지 않고 그대로 전달한다 —
  * 화면 틀(Screen)의 자식이 하나로 남아 기존 계약(T-0477 의 총수 검사)이 같은 자리에서 그 값을 읽는다.
  */
-function PracticeBody({ history, ...chooser }: React.ComponentProps<typeof PracticeChooser> & { history: Awaited<ReturnType<typeof readPracticeAttemptHistory>> }) {
+function PracticeBody({ history, reassessment, ...chooser }: React.ComponentProps<typeof PracticeChooser> & { history: Awaited<ReturnType<typeof readPracticeAttemptHistory>>; reassessment: Awaited<ReturnType<typeof readPracticeReassessment>> }) {
   return (
     <>
       <PracticeChooser {...chooser} />
+      <PracticeReassessmentCard read={reassessment} />
       <PracticeAttemptHistory history={history} />
     </>
   )
