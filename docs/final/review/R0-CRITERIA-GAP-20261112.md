@@ -159,3 +159,73 @@
 - 결과: 9단계 중 8 PASS · 1 SKIP → R0-CORE-JOURNEY 기술 부분 **PARTIAL**(재평가 화면 결정 필요).
 - 쓰기(SQL): 검증 계정 2(#1 은 비밀번호 미보관으로 재사용 불가 · 사용자 승인) · article_practice_receipt 6 · csat_item_attempts 6(상한 4 → +2 승인) · fit_trial_claims 2. 정리 삭제 SQL 은 별도 승인.
 - 발견·수정: 기사 연습 0편 회귀(11-11 태그 일괄 갱신이 적격 신선도 무효화) → 4편 재판정 적용 · 러너 결함 5건(가입 필수 입력 · 복습 경로 · 로그인 하이드레이션 · 읽기 선행 · 서버 액션 상한).
+
+## Cycle 3 재측정 (2026-11-12)
+
+같은 25개 · 같은 판정 규칙(모든 조항 증거 = MET · SKIP≠PASS · 합성/dev 는 기술 기준에만). 새 근거: B04-J05 6/6 원인 표지 단언(`.vfc-runs/b04-j05-20261112-044346`) · R0 종단 8/9 PASS + 8 재평가 SKIP(`r0-core-journey-run-20261112T053054/053808/054704`, ⑦ 은 두 번째 글 id ≠ ③ 글 id 를 단언) · funnel_events `client_event_id` 멱등 키 적용(20261112120000 · 중복 뷰가 28행을 접음 · 요약은 중복 제거 뷰 사용) · 적격 입력 지문 신선도 적용([article-eligibility-refresh](./article-eligibility-refresh-20261112.md)) · 기사 연습 0편 회귀 수정 · 게시 게이트 음성/양성 테스트 16 · [R0-CONTENT-AUDIT](./R0-CONTENT-AUDIT-20261112.md)(단어 세트 10,857 · 도서 271 계보 필드 누락) · [R0-RLS-MATRIX](./R0-RLS-MATRIX-20261112.md) · 번역서 권리 결정(13권 공개 유지 · 권리 확정 아님) · [R0-A11Y](./R0-A11Y-20261112.md) Cycle 3.
+
+| ID | Cycle 2 | Cycle 3 | 근거 · 남은 조항 |
+|---|---|---|---|
+| VG-L2-A1 | PARTIAL | **MET** | 불확실성 표지 단위 + B04 dev live 6/6(원인 표지 단언) |
+| VG-L2-A2 | MET | **MET** | 변동 없음 |
+| VG-L2-A3 | PARTIAL | PARTIAL | 종단 ⑧ 재평가 SKIP(새 계정용 재평가 화면 미정) |
+| VG-L2-B2 | PARTIAL | PARTIAL | ⑨ 이력은 `/practice` 「지난 응답/기록」 텍스트만 · 모듈 간 다음 할 일 일관성·/dashboard 단언 없음 |
+| VG-L2-C1 | PARTIAL | PARTIAL | 전량 감사 실행됨 — 단어 세트 10,857 · 도서 271 계보 필드 누락(감사가 갭을 확인) |
+| VG-L2-D1 | PARTIAL | **MET** | 원장 정합 + funnel 멱등 키 적용 · 기존 28행은 중복 제거 뷰로 집계 제외(사용자 결정) |
+| VG-L2-D2 | EXTERNAL | EXTERNAL | 배포 없음 |
+| VG-L3-A1-01 | PARTIAL | **MET** | A1 과 같음(목표 → 첫 과제 + 원인 불확실 live 단언) |
+| VG-L3-A1-02 | MET | **MET** | 변동 없음 |
+| VG-L3-A2-01 | MET | **MET** | 변동 없음 |
+| VG-L3-A2-02 | MET | **MET** | 변동 없음 |
+| VG-L3-A3-01 | PARTIAL | **MET** | 종단 ⑦ 미노출 전이 live — 전이 글 id ≠ 학습 글 id 단언 · 연습 영수증 재조회 |
+| VG-L3-A3-02 | PARTIAL | PARTIAL | 평가 조건·불확실성 저장 dev 행 재조회 없음(재평가 SKIP) |
+| VG-L3-B2-02 | PARTIAL | PARTIAL | 인증 실패 복귀 live 없음 |
+| VG-L3-C1-01 | PARTIAL | PARTIAL | C1 과 같음(계보 필드 누락) |
+| VG-L3-C1-02 | PARTIAL | PARTIAL | 게이트 음성/양성 16 PASS · 번역서 13권은 「권리 확정 아님」 상태로 공개 유지 — 「미확인 공개 불가」와 문자상 충돌 |
+| VG-L3-D1-01 | PARTIAL | **MET** | 원장 안정 ID + funnel `client_event_id` · 중복 제거 뷰 |
+| VG-L3-D1-02 | MET | **MET** | 변동 없음 |
+| VG-L3-D2-01 | EXTERNAL | EXTERNAL | 배포 없음 |
+| VG-L3-D2-02 | PARTIAL | PARTIAL | RLS 매트릭스 PASS · `/text` 재측정 통과 보고가 있으나 R0-A11Y Cycle 3 표는 「재측정 대기」, 실행 폴더 미기록 → 기록 결속 시 MET |
+| R0-CORE-JOURNEY | EXTERNAL | EXTERNAL(기술 PARTIAL) | 8/9 PASS · ⑧ SKIP · 배포 없음 |
+| R0-CONTENT | PARTIAL | PARTIAL | C1 · C1-02 와 같음 |
+| R0-SECURITY | PARTIAL | PARTIAL | D2-02 와 같음 |
+| R0-DEPLOY | EXTERNAL | EXTERNAL | 배포 없음 |
+| R0-ANON-ACCOUNT | PARTIAL | PARTIAL | 종단 ② 에서 플래그 활성 fit 체험 → 가입 연결 live(fit_trial_claims 2) · 동의·세션 고정 방지 검사 증거 없음 |
+
+### 집계
+
+| 분류 | 기준 20 | 게이트 5 | 합 |
+|---|---|---|---|
+| MET | 10 | 0 | **10** |
+| PARTIAL | 8 | 3 | 11 |
+| NOT_MET | 0 | 0 | 0 |
+| EXTERNAL | 2 | 2 | 4 |
+
+**달성률 = 10 / 25 = 40%** · Cycle 2 대비 **+5(5/25 20% → 10/25 40%, +20%p)** — 새 MET: A1 · A1-01 · A3-01 · D1 · D1-01.
+
+### 남은 갭
+
+**(a) 코드만**
+- R0-A11Y Cycle 3 재측정 결과(`/text` 포함 serious/critical 0)를 문서 표·실행 폴더에 결속 → D2-02 · R0-SECURITY.
+- 트리얼 링크 동의·세션 고정 방지 테스트 → R0-ANON-ACCOUNT.
+- 종단 ⑨ 에 /dashboard 다음 할 일·이력 일관성 단언 + 인증 실패 복귀 단계 추가 → B2 · B2-02.
+- 새 계정용 재평가 화면/경로 구현(결정 후) + ⑧ 단언(조건·불확실성 행) → A3 · A3-02 · CORE-JOURNEY 기술.
+
+**(b) dev DB 쓰기 승인**
+- 위 러너 보강 후 종단 ⑧·⑨ 재실행(합성 계정 시도·재평가 행) → A3 · A3-02 · B2 · B2-02.
+- 계보 백필(단어 세트 `source_run_id`/`source_attributions` · 도서 `source_fetched_at`) → C1 · C1-01 · R0-CONTENT.
+- 종단 검증 계정·영수증 정리 삭제(별도 명시 승인).
+
+**(c) 스키마 승인**
+- 도서 본문 해시(개정 근거) 컬럼 — 계보 정의를 유지할 경우 → C1-01.
+
+**(d) 외부**
+- 배포·skip=0 E2E·production smoke → D2 · D2-01 · R0-DEPLOY · CORE-JOURNEY 최종. PILOT · RESEARCH(분모 밖).
+- 번역서 13권 권리 확정(권리자 확인) → C1-02 완전 충족.
+
+**(e) 사용자 결정**
+- 새 계정용 재평가 화면 정의 → A3 · A3-02.
+- 단어 세트 계보 정의(세트 단위 백필 vs 단어 단위 audit chain 인정) → C1 · C1-01.
+- 13권 「확정 전 공개 유지」를 C1-02 충족으로 볼지(현재 판정: 아님).
+
+코드+dev 승인 범위 상한은 21/25(84%) 그대로 — 배포 4개는 외부.
