@@ -69,7 +69,7 @@ export default async function KnowledgeProductPage() {
                         {it && <> · <Link href={`/admin/knowledge/item/${it.slug}`} className={`inline-flex min-h-11 items-center underline ${FOCUS}`}>{it.title}</Link> ({STATUS_LABEL[it.status]} · 효과 {it.efficacy === 'not_assessed' ? '평가 안 함' : it.efficacy})</>}
                       </p>
                       <p className="text-xs text-[var(--t2)]">
-                        학습 결과: 수행 기록 비합성 표시 {a.attempts.real} · 합성 {a.attempts.synthetic} · 검증 {a.trials.length}(비합성 표시 {nonSynthetic} · 현재 분석 {tc.current} · 재계산 필요 {tc.stale})
+                        학습 결과: 수행 기록 실사용 cohort {a.attempts.verified ?? '계산 불가'} · 비합성 표시 {a.attempts.real} · 합성 {a.attempts.synthetic} · 검증 {a.trials.length}(비합성 표시 {nonSynthetic} · 현재 분석 {tc.current} · 재계산 필요 {tc.stale})
                         {a.trials.map((t) => ` · ${trialOriginLabel(t)} ${TRIAL_STATUS_LABEL[t.status]}${((r) => (r ? ` ${r}` : ''))(trialResultText(t, (r) => TRIAL_RESULT_LABEL[r as keyof typeof TRIAL_RESULT_LABEL] ?? r))}`).join('')}
                         {a.statusReason && ` · 사유: ${a.statusReason}`}
                       </p>

@@ -3,6 +3,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { PAGE, readAllById } from '@/lib/knowledge/effect-signals-server'
 import { itemRevealDecision } from '@/lib/csat/embargo-gate'
+import { verifiedOnly, type AccountCohort } from './account-cohort'
 
 export interface ApplicationAttempt {
   id: number | string; user_id: string; synthetic: boolean | null; is_correct: boolean | null
@@ -40,7 +41,15 @@ export async function loadApplicationAttempts(db: SupabaseClient, applicationId:
     heldCount: metadata.length - visible.length,
   }
 }
-export function summarizeApplicationAttempts(rows: readonly ApplicationAttempt[], version: number) {
+/**
+ * R0 D1-02 — 실사용 cohort(검증된 외부 계정)만의 현재 버전 비합성 수행. `synthetic=false` 표시는 QA·내부·미분류 계정을
+ *   걸러 주지 않으므로 사용자 지표는 이 값만 쓴다. cohort 를 못 정했으면(미전달 · unavailable) null = 못 쟀음(0 아님).
+ */
+export function verifiedApplicationAttempts(current: readonly ApplicationAttempt[], cohort: AccountCohort | undefined) {
+  const v = cohort ? verifiedOnly(cohort, current.filter(r => r.synthetic === false), r => r.user_id) : null
+  return v === null ? null : { attempts: v.length, accounts: new Set(v.map(r => r.user_id)).size, correct: v.filter(r => r.is_correct === true).length }
+}
+export function summarizeApplicationAttempts(rows: readonly ApplicationAttempt[], version: number, cohort?: AccountCohort) {
   const current = rows.filter(r => r.response?.appVersion === version)
   const other = rows.filter(r => Number.isSafeInteger(r.response?.appVersion) && (r.response!.appVersion as number) > 0 && r.response!.appVersion !== version)
   const known = current.length + other.length
@@ -51,6 +60,7 @@ export function summarizeApplicationAttempts(rows: readonly ApplicationAttempt[]
     syntheticUnknown: current.filter(r => r.synthetic !== true && r.synthetic !== false).length,
     accounts: new Set(nonSynthetic.map(r => r.user_id)).size,
     correct: nonSynthetic.filter(r => r.is_correct === true).length,
+    verified: verifiedApplicationAttempts(current, cohort),
     phases: [...new Set(current.map(r => r.phase))].sort().map(phase => ({ phase, count: current.filter(r => r.phase === phase).length })),
   }
 }

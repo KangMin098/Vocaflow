@@ -5,6 +5,7 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { cohortOf, verifiedOnly } from '@/lib/admin/account-cohort'
 import {
   isAppStatus, isAppSurface, isInquiryRole, isInquiryStatus, isResearchDesign,
   type AppStatus, type AppSurface, type InquiryRole, type InquiryStatus, type ResearchDesign, type TrialResult, type TrialStatus,
@@ -81,14 +82,18 @@ export interface Application {
   id: string; itemId: string; surface: AppSurface; surfaceRef: string; version: number; status: AppStatus; statusReason: string | null
   audience: Record<string, unknown>; exclusions: Record<string, unknown>; releasedAt: string | null; updatedAt: string; trials: Trial[]
   /** 이 적용에 묶인 학습자 수행 기록 수(합성 · 실제) */
-  attempts: { real: number; synthetic: number }
+  attempts: { real: number; synthetic: number; verified: number | null }
 }
 export async function listApplications(): Promise<Application[]> {
-  const [apps, trials, attempts] = await Promise.all([
+  const client = db()
+  const [apps, trials, attempts, cohort] = await Promise.all([
     read<Row>('제품 적용', db().from('knowledge_applications').select('id,item_id,surface,surface_ref,version,status,status_reason,audience,exclusions,released_at,updated_at').order('updated_at', { ascending: false }).limit(LIMIT)),
     read<Row>('효과 검증', db().from('knowledge_trials').select('*').order('created_at').limit(LIMIT)),
-    read<Row>('수행 기록', db().from('learning_task_attempts').select('application_id,synthetic').not('application_id', 'is', null).limit(LIMIT)),
+    read<Row>('수행 기록', db().from('learning_task_attempts').select('application_id,synthetic,user_id').not('application_id', 'is', null).limit(LIMIT)),
+    cohortOf(client),
   ])
+  // R0 D1-02 — 사용자 지표는 실사용 cohort 만. 비합성 표시는 QA·내부 계정을 거르지 않는다(못 정하면 null)
+  const verified = verifiedOnly(cohort, attempts.filter((x) => x.synthetic === false), (x) => x.user_id)
   return apps.map((a) => ({
     id: String(a.id), itemId: String(a.item_id), surface: isAppSurface(a.surface) ? a.surface : 'module_task', surfaceRef: String(a.surface_ref),
     version: Number(a.version), status: isAppStatus(a.status) ? a.status : 'draft', statusReason: (a.status_reason as string | null) ?? null,
@@ -103,6 +108,7 @@ export async function listApplications(): Promise<Application[]> {
     attempts: {
       real: attempts.filter((x) => x.application_id === a.id && !x.synthetic).length,
       synthetic: attempts.filter((x) => x.application_id === a.id && x.synthetic).length,
+      verified: verified === null ? null : verified.filter((x) => x.application_id === a.id).length,
     },
   }))
 }
