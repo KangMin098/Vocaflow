@@ -144,3 +144,8 @@ DRY(`J01_DRY=1`)는 쓰기 0(분석 이벤트 포함 브라우저 차단)으로 
 - 학습자 A: 학습 지도 → 「직접 확인」(2022#20 · r.central_meaning) → 문항 열람(원문 글자 미전송, 문장 7개 막대) → 확인 과제 제출 → **서버 채점**(오답 · outcome inserted) → 해설 · 오답 설계 → 새로고침 재진입 기록 유지 → 지도 복귀, **6/6 PASS**. 증거 `.vfc-runs/j01-csat-20261112-030706`.
 - SQL 전후: learning_task_attempts +1 · learning_sessions +1 · learning_exposures 0 · workspace_delivery_attempt 0 · funnel A +13(≤30) · 삭제 0. 화면 자동 저장 `PUT /api/csat/state` 는 승인 밖이라 브라우저에서 차단(4건).
 - Gold: Codex 독립 검수 정답 5 일치(P0 0 · P1 1: ② why_tempting 「business goals」→ 지문 「business objectives」, 선택 후속).
+
+## 후속 적용 (2026-11-12 · 사용자 대상별 승인)
+
+- 2022#20 분석 v6 공개(② 「business goals」→「business objectives」) · AI 페르소나 검수 3행 · v5 보존.
+- (함께) Supabase advisor 치명 경고 해소: `textbook_shelf_stats_meta` RLS 활성화(정책 없음 · anon/사용자 권한 0 · 정의자 함수 경유 동작 불변, /library/textbooks 200 확인).

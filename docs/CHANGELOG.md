@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(security): textbook_shelf_stats_meta RLS 활성화(advisor 치명 경고 · 권한 0 이라 동작 불변). data(j01): 2022#20 해설 인용 어구 교정 v6.
 - fix(security): 공용 단어장 spread API(서버 권한 조회)가 원천 도서가 비공개·권리 미확인이어도 단어를 내주던 경로를 막았다(isDerivedSetSourceServable, fail-closed).
 - fix(library): 번역서는 원작자 사망연도만으로 자동·강제·일괄 게시되지 않는다 — 번역자 권리 확인(사람 기록 또는 번역자 사후 70년) 전 보류. 기존 게시본·DB 불변, 미확인 게시 번역본 63권은 읽기 전용 보고(scripts/library/translation-rights-report.mjs).
 - fix(vocab): 단어장 선반 표지가 DB 의 tines 면 색(panel)으로 칠하고 제목 위·그림 아래로 나눠 그려 제목·사물 겹침을 없앴다(1d99547ee 의 화면 부분만 현 main 에 이식, DB 변경 없음).
