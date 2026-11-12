@@ -13,7 +13,7 @@ import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { test, expect, type BrowserContext, type Page } from '@playwright/test'
 
-import { VIEWPORT, guardWrites, openLearnerContext } from './b01-live-support'
+import { REPO_ROOT, VIEWPORT, guardWrites, openLearnerContext, redact } from './b01-live-support'
 
 const RUN = process.env.R0_A11Y_RUN === '1'
 const OUT = process.env.R0_A11Y_OUT ?? path.resolve(__dirname, '../../test-results/r0-a11y.json')
@@ -133,5 +133,22 @@ test.describe('R0 학습자 경로 axe 점검', () => {
       r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${r.route} ${v.id} (${v.nodes})`),
     )
     expect(severe, severe.join('\n')).toEqual([])
+
+    // 통과했을 때만 실행 폴더 증거를 남긴다(실패는 위 expect 와 R0_A11Y_OUT 이 보여 준다).
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '')
+    const runDir = path.join(REPO_ROOT, '.vfc-runs', `r0-a11y-learner-routes-${stamp}`)
+    fs.mkdirSync(runDir, { recursive: true })
+    const evidence = {
+      kind: 'r0-a11y-learner-routes',
+      verdict: 'PASS',
+      finishedAt: new Date().toISOString(),
+      criterion: 'axe serious/critical 위반 0',
+      routes: results.length,
+      byRoute: results.map((r) => ({ route: r.route, violations: r.violations.length })),
+      skipped,
+      blockedNonRead: blocked,
+      rawOut: path.relative(REPO_ROOT, OUT),
+    }
+    fs.writeFileSync(path.join(runDir, 'evidence.json'), redact(JSON.stringify(evidence, null, 2)))
   })
 })

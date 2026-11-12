@@ -274,22 +274,27 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
     }
     try {
       const page = await ctx.newPage()
+      /** 이미 /login 화면에서 같은 계정으로 로그인한다(가입 없음 · supabase_token 1회). expectPath 면 그 경로로 돌아와야 한다. */
+      const loginWithReuse = async (expectPath: string | null): Promise<void> => {
+        // 하이드레이션 전에 채우면 React 가 값을 지운다 — 로드 뒤 채우고 값이 남았는지 확인한다
+        await page.waitForLoadState('networkidle').catch(() => {})
+        const emailBox = page.locator('input[type="email"]')
+        const pwBox = page.locator('input[type="password"]')
+        await expect(async () => {
+          await emailBox.fill(email)
+          await pwBox.fill(password)
+          expect(await emailBox.inputValue()).toBe(email)
+        }).toPass({ timeout: 15_000 })
+        await page.locator('form button[type="submit"]').click()
+        await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
+        if (expectPath) await page.waitForURL((u) => u.pathname === expectPath, { timeout: 30_000 })
+      }
       if (reuse) {
         ev.steps.push({ step: '1 anonymous_preview', status: 'SKIP', at: new Date().toISOString(), detail: prior })
         ev.steps.push({ step: '2 registration_login_with_safe_state_transfer', status: 'SKIP', at: new Date().toISOString(), detail: prior })
         await ev.step('2r login(재사용 계정 · 가입 없음)', async () => {
           await page.goto('/login?next=%2Flibrary%2Fscripts', { waitUntil: 'domcontentloaded' })
-          // 하이드레이션 전에 채우면 React 가 값을 지운다 — 로드 뒤 채우고 값이 남았는지 확인한다
-          await page.waitForLoadState('networkidle').catch(() => {})
-          const emailBox = page.locator('input[type="email"]')
-          const pwBox = page.locator('input[type="password"]')
-          await expect(async () => {
-            await emailBox.fill(email)
-            await pwBox.fill(password)
-            expect(await emailBox.inputValue()).toBe(email)
-          }).toPass({ timeout: 15_000 })
-          await page.locator('form button[type="submit"]').click()
-          await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
+          await loginWithReuse(null)
         })
       } else {
       await ev.step('1 anonymous_preview', async () => {
@@ -421,6 +426,32 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         const res = await page.request.get('/api/fit/trial')
         ev.facts.linkedTrialResultStatus = res.status()
         ev.facts.receipts = shared.receipts.length
+
+        // 9b 다음 행동 — /dashboard 「최근」 줄의 읽기 연습 칸이 방금 연습한 기사로 「다시 연습」 을 건다(읽기만).
+        await page.goto('/dashboard', { waitUntil: 'domcontentloaded' })
+        const recent = page.getByRole('region', { name: /^최근 학습 활동 \d+건$/ })
+        await expect(recent).toBeVisible({ timeout: 30_000 })
+        ev.reached('dashboard section[aria-label^=최근 학습 활동]')
+        const nextLink = recent.locator('li[data-source="reading_practice"] a').first()
+        await expect(nextLink, '대시보드 최근 줄에 읽기 연습 「다시 연습」 링크가 없다').toBeVisible({ timeout: 30_000 })
+        ev.reached('dashboard li[data-source=reading_practice] a')
+        const nextHref = (await nextLink.getAttribute('href')) ?? ''
+        ev.facts.dashboardNextActionHref = nextHref
+        const practiced = [shared.nextArticleId, shared.articleId].filter(Boolean).map((id) => `/practice/article/${id}`)
+        expect(practiced, `대시보드 다음 행동 ${nextHref} 이 방금 연습한 기사가 아니다`).toContain(nextHref)
+
+        // 9c 인증 실패 복귀 — 세션 쿠키를 지워 만료를 재현 → /login?next=/dashboard → 같은 계정 로그인 → /dashboard 로 돌아온다.
+        await ctx.clearCookies()
+        await page.goto('/dashboard', { waitUntil: 'domcontentloaded' })
+        await page.waitForURL((u) => u.pathname === '/login', { timeout: 30_000 })
+        const loginUrl = new URL(page.url())
+        ev.facts.authFailureRedirect = `${loginUrl.pathname}?next=${loginUrl.searchParams.get('next') ?? ''}`
+        expect(loginUrl.searchParams.get('next'), '만료 뒤 복귀 경로(next)가 /dashboard 가 아니다').toBe('/dashboard')
+        ev.reached('login?next=/dashboard (쿠키 삭제 뒤)')
+        await loginWithReuse('/dashboard')
+        expect(new URL(page.url()).pathname, '로그인 뒤 같은 화면으로 돌아오지 않았다').toBe('/dashboard')
+        await expect(page.getByRole('region', { name: /^최근 학습 활동 \d+건$/ })).toBeVisible({ timeout: 30_000 })
+        ev.reached('dashboard 복귀(재로그인)')
       })
       ev.facts.articles = { seen: shared.articleId, unseen: shared.nextArticleId }
       ev.save(guard)
