@@ -20,7 +20,9 @@ export function Pagination({ textId, currentPage, totalPages }: PaginationProps)
     const params = new URLSearchParams(searchParams.toString())
     params.set('page', String(page))
     router.push(`/text/${textId}?${params.toString()}`)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    // 줄인 움직임이면 부드러운 스크롤 대신 바로 옮긴다
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
   }
 
   // 페이지 번호 생성: 1 2 3 4 5 ... last
@@ -55,7 +57,7 @@ export function Pagination({ textId, currentPage, totalPages }: PaginationProps)
       <button
         onClick={() => goTo(currentPage - 1)}
         disabled={currentPage <= 1}
-        className="inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-all duration-[var(--dur-normal)] hover:border-[var(--p)] hover:bg-[var(--bg)] hover:text-[var(--t1)] hover:shadow-[var(--sh-sm)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--bd)] disabled:hover:bg-[var(--bg2)] disabled:hover:text-[var(--t2)] disabled:hover:shadow-none"
+        className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-all duration-[var(--dur-normal)] hover:border-[var(--p)] hover:bg-[var(--bg)] hover:text-[var(--t1)] hover:shadow-[var(--sh-sm)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--bd)] disabled:hover:bg-[var(--bg2)] disabled:hover:text-[var(--t2)] disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
       >
         <ChevronLeft size={14} strokeWidth={2} aria-hidden="true" />
         <span>이전</span>
@@ -75,7 +77,7 @@ export function Pagination({ textId, currentPage, totalPages }: PaginationProps)
               key={p}
               onClick={() => goTo(p)}
               aria-current={p === currentPage ? 'page' : undefined}
-              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--r-md)] px-2 font-display text-[13px] font-[600] transition-all duration-[var(--dur-normal)] ${
+              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-[var(--r-md)] px-2 font-display text-[13px] font-[600] transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 ${
                 p === currentPage
                   ? 'bg-[var(--p)] text-white shadow-[var(--sh-sm)] hover:bg-[var(--p-hover)]'
                   : 'text-[var(--t2)] hover:bg-[var(--bg2)] hover:text-[var(--t1)]'
@@ -90,7 +92,7 @@ export function Pagination({ textId, currentPage, totalPages }: PaginationProps)
       <button
         onClick={() => goTo(currentPage + 1)}
         disabled={currentPage >= totalPages}
-        className="inline-flex items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-all duration-[var(--dur-normal)] hover:border-[var(--p)] hover:bg-[var(--bg)] hover:text-[var(--t1)] hover:shadow-[var(--sh-sm)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--bd)] disabled:hover:bg-[var(--bg2)] disabled:hover:text-[var(--t2)] disabled:hover:shadow-none"
+        className="inline-flex min-h-11 items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg2)] px-4 py-2 font-display text-[13px] font-[600] text-[var(--t2)] transition-all duration-[var(--dur-normal)] hover:border-[var(--p)] hover:bg-[var(--bg)] hover:text-[var(--t1)] hover:shadow-[var(--sh-sm)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--bd)] disabled:hover:bg-[var(--bg2)] disabled:hover:text-[var(--t2)] disabled:hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
       >
         <span>다음</span>
         <ChevronRight size={14} strokeWidth={2} aria-hidden="true" />
