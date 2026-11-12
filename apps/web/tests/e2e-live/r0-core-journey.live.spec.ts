@@ -16,6 +16,8 @@
 //   auth.users +1 · auth.identities +1 · auth.sessions ≤2 · profiles +1(가입 트리거)
 //   fit_trial_chains +1 · fit_trial_tokens ≤3 · fit_trial_records +1 · fit_trial_pending +1 · fit_trial_claims +1
 //   texts ≤2(startArticleLearning · 기사 2편) · csat_item_attempts ≤4 · article_practice_receipt ≤4 · funnel_events ≤40
+//   ⑧ 재평가(2026-11-12 사용자 선택 · VRL 어휘 진단 2회): user_diagnostic_results ≤2 · user_level_snapshots ≤2 · user_profiles update ≤2
+//     (재사용 계정에 기준선이 이미 있으면 각 ≤1 — 후속 1회만)
 // 정리(rollback) 계획: 실행 뒤 그 사용자 id 하나로 범위를 묶은 삭제 SQL(전문 · SHA)을 따로 제시하고 별도 승인 후에만 적용한다.
 //   auth.users 삭제가 profiles · texts · 시도 · 영수증을 cascade 로 지우는지 실행 전 FK 를 SELECT 로 확인한다.
 //   fit_trial_claims 는 철회(withdraw)로 records.user_id 를 NULL 로 되돌릴 수 있다(DELETE 없음 — 계약 §2.2).
@@ -33,7 +35,14 @@
 //   이는 가입 직후 계정 문제가 아니라 전 계정 공통(검수 허용 목록 기사의 csat_source_eligibility.source_updated_at 이
 //   library_articles.updated_at 과 어긋나면 csat_source_is_gradeable 이 거짓)이다 — 러너는 이 원인을 명시하고 멈춘다.
 //
-// 미결(정직 표기): ⑧ reassessment 는 새 계정 전용 재평가 화면이 아직 묶여 있지 않다 — RUN 에서도 SKIP(PASS 아님)로 남긴다.
+// ⑧ reassessment(docs/final/review/R0-REASSESSMENT-CHOICE-20261112.md): ②b 기준선 = /diagnostic 첫 진단 1회 제출,
+//   ⑧ = 같은 진단 재응시 → /diagnostic/history 에서 2개 이상 항목 · 최신 항목의 이전 레벨 참조와 delta 확인.
+//   브라우저 쓰기 = POST /rest/v1/user_diagnostic_results(insert) + POST /rest/v1/rpc/analyze_and_apply_*diagnostic_result
+//   (스냅숏 · 프로필 갱신은 이 RPC 안에서 서버가 쓴다) · 읽기 RPC recommend_word_sets_for_user(POST).
+//   재개: ②b 는 ③ 앞 단계다. 재사용 모드에서 /diagnostic/history 에 항목이 이미 있으면 ②b 는 SKIP 'PRIOR_RUN'(PASS 아님)이고
+//   진단 제출 상한은 1 로 줄인다. 기준선이 없고 R0_CORE_RESUME_FROM>3 이면 ⑧ 직전에 ②b 를 「기준선 선행」으로 실행한다
+//   (⑧ 의 비교 전제이며 ③~⑦ 연습 쓰기를 반복하지 않는다).
+//   한계(정직 표기): 측정 구성개념은 어휘 V-Level 이다 — ③~⑦ 글 연습과 같은 능력의 재평가는 아니다.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -64,7 +73,19 @@ export const R0_CORE_REQUEST_CAPS = {
   fit_trial_post: 6, // record 1 · prepare 1 · claim 1 · 여유(재시도 화면) 3 — 행 상한은 별도
   server_action: 8, // 학습 시작 2 · 제출 4 · 여유 2
   funnel_events: 40,
+  diagnostic_submit: 2, // ②b 기준선 1 · ⑧ 후속 1 — 기준선이 이미 있으면 실행 중 1 로 줄인다(insert · apply RPC 각각)
+  diagnostic_recommend: 4, // 읽기 RPC(POST) — 제출당 최대 2회
 } as const
+
+/** 진단 쓰기 경로(브라우저 요청) */
+export const R0_DIAG_INSERT_PATH = '/rest/v1/user_diagnostic_results'
+export const R0_DIAG_APPLY_RE = /^\/rest\/v1\/rpc\/analyze_and_apply_(track_|comprehensive_)?diagnostic_result$/
+export const R0_DIAG_RECOMMEND_PATH = '/rest/v1/rpc/recommend_word_sets_for_user'
+
+/** 기준선이 이미 있으면 후속 1회만 허용한다. */
+export function r0CoreDiagnosticSubmitCap(baselineExists: boolean): number {
+  return baselineExists ? 1 : R0_CORE_REQUEST_CAPS.diagnostic_submit
+}
 
 const EMAIL_RE = /^r0core\+\d{12}@[a-z0-9.-]+$/i
 
@@ -108,6 +129,9 @@ export function r0CoreRules(): WriteCapRule[] {
     { name: 'fit_trial_post', cap: R0_CORE_REQUEST_CAPS.fit_trial_post, match: (m, u) => m === 'POST' && p(u) === '/api/fit/trial' },
     { name: 'server_action', cap: R0_CORE_REQUEST_CAPS.server_action, match: (m, _u, h) => m === 'POST' && Boolean(h['next-action']) },
     { name: 'funnel_events', cap: R0_CORE_REQUEST_CAPS.funnel_events, match: isAnalyticsEvent },
+    { name: 'diagnostic_insert', cap: R0_CORE_REQUEST_CAPS.diagnostic_submit, match: (m, u) => m === 'POST' && p(u) === R0_DIAG_INSERT_PATH },
+    { name: 'diagnostic_apply', cap: R0_CORE_REQUEST_CAPS.diagnostic_submit, match: (m, u) => m === 'POST' && R0_DIAG_APPLY_RE.test(p(u)) },
+    { name: 'diagnostic_recommend', cap: R0_CORE_REQUEST_CAPS.diagnostic_recommend, match: (m, u) => m === 'POST' && p(u) === R0_DIAG_RECOMMEND_PATH },
     { name: 'unexpected_write', cap: 0, match: (m) => isWrite(m) },
   ]
 }
@@ -262,6 +286,14 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
     })
     const guard = await guardWrites(ctx, rules)
     const shared = { articleId: '', nextArticleId: '', receipts: [] as string[] }
+    const diag = {
+      entriesBefore: 0,
+      baselineExists: false,
+      baselineDone: false,
+      baselineResultId: '',
+      followUpResultId: '',
+      snapshotIds: {} as Record<string, string | null>,
+    }
     const prior = `PRIOR_RUN — 재사용 모드: 이전 실행 증거${reuse?.evidence ? ` ${reuse.evidence}` : ''}(이번 실행에서 재측정하지 않음 · PASS 아님)`
     /** n 미만이면 실행하지 않고 PRIOR_RUN SKIP 으로 남긴다. */
     const runStep = async (n: number, name: string, fn: () => Promise<unknown>): Promise<void> => {
@@ -288,6 +320,42 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         await page.locator('form button[type="submit"]').click()
         await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
         if (expectPath) await page.waitForURL((u) => u.pathname === expectPath, { timeout: 30_000 })
+      }
+      /** /diagnostic 첫(주) 진단을 끝까지 응답 → 검토 → 제출 → 결과. 결과 id 는 페이지의 insert 응답에서 읽는다(서비스 키 없음). */
+      const takeDiagnostic = async (label: 'baseline' | 'followup'): Promise<string> => {
+        await page.goto('/diagnostic', { waitUntil: 'domcontentloaded' })
+        const blocked = page.getByTestId('diag-resume-blocked')
+        const start = page.getByTestId('diag-test-start').first()
+        await expect(start.or(blocked).first()).toBeVisible({ timeout: 30_000 })
+        if (await blocked.isVisible().catch(() => false)) throw new Error('diag-resume-blocked — 하다 만 진단 복구 화면(실패로 기록)')
+        ev.reached('diag-test-start')
+        await start.click()
+        const review = page.getByTestId('diag-review')
+        const know = page.getByRole('button', { name: '알아요' })
+        const unknown = page.getByRole('button', { name: '모릅니다' })
+        for (let i = 0; i < 300; i += 1) {
+          await expect(know.or(review).first()).toBeVisible({ timeout: 20_000 })
+          if (await review.isVisible().catch(() => false)) break
+          // 결정적 응답: 3문항마다 1번 「모릅니다」 — 두 회차가 같은 규칙으로 답한다
+          await (i % 3 === 2 ? unknown : know).click()
+        }
+        await see(ev, page, 'diag-review')
+        const insertRes = page.waitForResponse((r) => r.request().method() === 'POST' && new URL(r.url()).pathname === R0_DIAG_INSERT_PATH, { timeout: 45_000 })
+        const applyRes = page.waitForResponse((r) => r.request().method() === 'POST' && R0_DIAG_APPLY_RE.test(new URL(r.url()).pathname), { timeout: 60_000 })
+        await page.getByTestId('diag-review-submit').click()
+        const ins = await insertRes
+        expect(ins.ok(), `진단 결과 저장 실패 ${ins.status()}`).toBe(true)
+        const row = (await ins.json().catch(() => null)) as { id?: string } | { id?: string }[] | null
+        const id = (Array.isArray(row) ? row[0]?.id : row?.id) ?? ''
+        const app = await applyRes
+        expect(app.ok(), `진단 분석 반영 실패 ${app.status()}`).toBe(true)
+        const applied = (await app.json().catch(() => null)) as Record<string, unknown> | Record<string, unknown>[] | null
+        const a = Array.isArray(applied) ? applied[0] : applied
+        const snap = a && typeof a === 'object' ? (a.snapshot_id ?? a.level_snapshot_id ?? null) : null
+        diag.snapshotIds[label] = typeof snap === 'string' ? snap : null
+        await see(ev, page, 'diag-result', 60_000)
+        expect(id, '진단 결과 id 를 읽지 못했다').not.toBe('')
+        return id
       }
       if (reuse) {
         ev.steps.push({ step: '1 anonymous_preview', status: 'SKIP', at: new Date().toISOString(), detail: prior })
@@ -355,6 +423,28 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         return links
       }
 
+      // ②b 기준선 — ③ 앞 단계. 재사용 계정은 기존 기록을 먼저 읽는다(GET).
+      if (reuse) {
+        await page.goto('/diagnostic/history', { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('body')).toContainText(/진단|기록/, { timeout: 30_000 })
+        await expect(page.getByTestId('history-read-failure'), '진단 기록 읽기 실패 — 기준선 존재를 판정할 수 없다').toHaveCount(0)
+        diag.entriesBefore = await page.getByTestId('history-entry').count()
+        diag.baselineExists = diag.entriesBefore >= 1
+        ev.facts.diagnosticEntriesBefore = diag.entriesBefore
+      }
+      const submitCap = r0CoreDiagnosticSubmitCap(diag.baselineExists)
+      for (const r of rules) if (r.name === 'diagnostic_insert' || r.name === 'diagnostic_apply') r.cap = submitCap
+      ev.facts.diagnosticSubmitCap = submitCap
+      if (diag.baselineExists) {
+        ev.steps.push({ step: '2b baseline', status: 'SKIP', at: new Date().toISOString(), detail: `${prior} · 기준선 진단 기록 ${diag.entriesBefore}건 존재` })
+        ev.save()
+      } else if (resumeFrom <= 3) {
+        await ev.step('2b baseline — /diagnostic 첫 진단', async () => {
+          diag.baselineResultId = await takeDiagnostic('baseline')
+          diag.baselineDone = true
+        })
+      }
+
       await runStep(3, '3 read', async () => {
         const links = await shelfLinks()
         await links.nth(0).click()
@@ -418,7 +508,34 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         await practiceArticle(shared.nextArticleId, 'unseen', true)
       })
 
-      ev.skip('8 reassessment', 'REASSESSMENT_SURFACE_UNBOUND — 새 계정용 재평가 화면이 승인 패키지에 묶이지 않았다(PASS 아님)')
+      if (!diag.baselineDone && !diag.baselineExists) {
+        // RESUME_FROM>3 이고 기준선이 없다 — ⑧ 의 비교 전제라 여기서 한 번 만든다(연습 쓰기 반복 없음)
+        await ev.step('2b baseline — 기준선 선행(재개 실행 · 기준선 없음)', async () => {
+          diag.baselineResultId = await takeDiagnostic('baseline')
+          diag.baselineDone = true
+        })
+      }
+
+      await ev.step('8 reassessment — 같은 진단 재응시 → /diagnostic/history 대조', async () => {
+        diag.followUpResultId = await takeDiagnostic('followup')
+        await page.goto('/diagnostic/history', { waitUntil: 'domcontentloaded' })
+        const entries = page.getByTestId('history-entry')
+        await expect(entries.first()).toBeVisible({ timeout: 30_000 })
+        ev.reached('history-entry')
+        await expect(page.getByTestId('history-read-failure'), '진단 기록 읽기 실패').toHaveCount(0)
+        ev.facts.historyReadStatus = (await page.getByTestId('history-read-status').count()) ? 'ok(retried)' : 'ok'
+        const count = await entries.count()
+        ev.facts.historyEntries = count
+        expect(count, '진단 기록이 2개 미만 — 기준선 대비 비교 불가').toBeGreaterThanOrEqual(Math.max(2, diag.entriesBefore + 1))
+        const latest = entries.first() // taken_at 내림차순
+        await expect(latest, '최신 항목이 이전 레벨(기준선)을 참조하지 않는다').toHaveAttribute('data-has-previous', 'true')
+        const delta = await latest.getAttribute('data-delta')
+        expect(delta, '최신 항목에 delta 가 없다').not.toBeNull()
+        ev.facts.reassessmentDelta = Number(delta)
+        ev.facts.reassessmentDeltaShown = Number(delta) !== 0 // 0 은 화면에 숫자를 그리지 않는다(변화 없음)
+        ev.facts.diagnosticResultIds = { baseline: diag.baselineResultId, followUp: diag.followUpResultId }
+        ev.facts.diagnosticSnapshotIds = diag.snapshotIds
+      })
 
       await ev.step('9 history', async () => {
         await page.goto('/practice', { waitUntil: 'domcontentloaded' })

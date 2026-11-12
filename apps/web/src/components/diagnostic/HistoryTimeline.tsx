@@ -71,7 +71,13 @@ export function HistoryTimeline({ snapshots }: { snapshots: Snapshot[] }) {
         const confidence = (s.v_level_meta as { confidence?: number } | null)?.confidence
 
         return (
-          <li key={s.id} className="relative">
+          <li
+            key={s.id}
+            className="relative"
+            data-testid="history-entry"
+            data-delta={s.v_level_delta ?? undefined}
+            data-has-previous={s.previous_v_level != null ? 'true' : 'false'}
+          >
             {/* timeline dot */}
             <span
               className="absolute -left-[34px] top-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--bg)] ring-2"
