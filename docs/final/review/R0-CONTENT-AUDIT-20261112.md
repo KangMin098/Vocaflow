@@ -138,3 +138,61 @@ select c, id, title, concat_ws('+', case when not s then 'source' end, case when
 from u where not (s and l and r)
 order by case c when '5_articles' then 0 when '1_books' then 1 else 2 end, title;
 ```
+
+## 6. Cycle 5 — 「도출 불가」 표식을 별도 집계 (사용자 결정 2026-11-12)
+
+백필(`lineage-backfill-20261112.sql`, 적용) 뒤에도 기존 레코드로 도출할 수 없는 값은 지어내지 않고 `lineage-underivable-markers-20261112.sql`(미적용 · Team Lead 승인 대상)이 이유와 함께 표식한다. 감사는 표식 행을 **완전으로 조용히 세지 않는다** — 세 갈래로 나눈다.
+
+| 분류 | 정의 |
+|---|---|
+| `complete` | 출처 · 권리 · 개정 세 축이 실제 값으로 모두 있음 |
+| `complete_documented_gap` | 실제 값이 없는 축이 있으나 **모두** `lineage.*_status='underivable'` 로 이유가 기록됨(값은 비어 있는 그대로) |
+| `missing` | 실제 값도 표식도 없는 축이 하나 이상 |
+
+축 판정 변경(단어 세트 · 도서만; 3~5 클래스는 §5-2 그대로):
+- 세트 출처: `source_run_id` 또는 `curation_query.lineage.run_ref`(2026-11-12 전방 기록 — 마이그레이션 `20261112150000_lineage_forward_required`) · 표식 `source_run_id_status`.
+- 세트 권리: `source_attributions` 비어 있지 않음 · 표식 `source_attributions_status`(블루프린트 49).
+- 도서 개정: `source_fetched_at` 또는 `curation_metadata.lineage.revision_hash`(백필 D — 장 해시 결합).
+- 도서 수집 시각(`f`, 새 축): `source_fetched_at` · 표식 `source_fetched_at_status`. 표식 전에는 비어 있는 271권이 `missing` 으로 남는다(조용히 완전 처리하지 않음).
+
+### 6-1 CTE 교체 (§5-2 의 `b` · `w` 를 바꾸고 `u` 에 `g` 열 추가)
+```sql
+b as (select id::text id, title,
+        (coalesce(source_id,'')<>'' or coalesce(source_url,'')<>'') s, false sg,
+        (coalesce(license,'')<>'' and copyright_safe_in_kr is true) l, false lg,
+        (source_fetched_at is not null or coalesce(curation_metadata->'lineage'->>'revision_hash','')<>'') r,
+        false rg,
+        (source_fetched_at is not null) f,
+        coalesce(curation_metadata->'lineage'->>'source_fetched_at_status'='underivable', false) fg
+      from library_books where status='published'),
+w as (select id::text, title,
+        (source_run_id is not null or coalesce(btrim(curation_query->'lineage'->>'run_ref'),'')<>'') s,
+        coalesce(curation_query->'lineage'->>'source_run_id_status'='underivable', false) sg,
+        (jsonb_typeof(source_attributions)='array' and jsonb_array_length(source_attributions)>0) l,
+        coalesce(curation_query->'lineage'->>'source_attributions_status'='underivable', false) lg,
+        (version is not null) r, false rg, true f, false fg
+      from shared_word_sets where is_published),
+-- au · ci · ar 는 §5-2 그대로 두고 select 목록에 `sg=false, lg=false, rg=false, f=true, fg=false` 를 넣어 열을 맞춘다
+```
+(§5-2 의 `au`/`ci`/`ar` 정의에서 `s`,`l`,`r` 뒤 순서를 `s, sg, l, lg, r, rg, f, fg` 로 맞춘다.)
+
+### 6-2 집계
+```sql
+select c, count(*) total,
+  count(*) filter (where s and l and r and f) complete,
+  count(*) filter (where (s or sg) and (l or lg) and (r or rg) and (f or fg) and not (s and l and r and f)) complete_documented_gap,
+  count(*) filter (where not ((s or sg) and (l or lg) and (r or rg) and (f or fg))) missing,
+  count(*) filter (where not s and sg) gap_source, count(*) filter (where not l and lg) gap_rights,
+  count(*) filter (where not f and fg) gap_fetched_at
+from u group by c order by c;
+```
+
+### 6-3 표식 적용 후 기대값(2026-11-12 read-only 실측 기반 예측 — 적용 후 6-2 로 재측정해 대조한다)
+
+| 클래스 | 노출 | complete | complete_documented_gap | missing |
+|---|---:|---:|---:|---:|
+| 1 도서 | 303 | 32 | 271 (수집 시각 공백 · 개정은 revision_hash) | 0 |
+| 2 단어 세트 | 10,857 | 0 | 10,857 (run 공백 10,857 · 그중 권리 공백 49) | 0 |
+| 5 연습 지문 | 9,645 | 9,642 | 0 | 3 (`content_hash` 누락 — 표식 대상 아님) |
+
+표식 SQL 기대 건수: 세트 `source_run_id` 11,311(공개 10,857 + 비공개 454) · 블루프린트 권리 49 · 도서 `source_fetched_at` 363(published 271 · archived 82 · ready 9 · failed 1). 블루프린트 49 추적: 생성 기록(generated_by · blueprint · recipe.population)은 있으나 단어 목록 태그·내부 사전 모집단에 출처·라이선스 레코드가 없어 `source_attributions` 를 채우지 않음(추적 정보는 `lineage.traced_generation` 에 보존).

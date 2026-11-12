@@ -1177,3 +1177,13 @@ export type { ChunkBounds, ExcerptChunk, ParagraphUnit } from './textbook/excerp
 // 권리 표지(DD-75) — 라이선스로 버리지 않고 원문마다 표지를 붙여 csat_fit.rights 로 넘긴다.
 export { rightsClassOf, rightsTag } from './ingest-article/rights-tag'
 export type { RightsClass, RightsEvidence, RightsTag, RightsTagInput } from './ingest-article/rights-tag'
+// 계보 전방 기록(C1-01 · 2026-11-12) — 세트 run 참조 · 도서 수집 시각.
+export {
+  LINEAGE_UNDERIVABLE,
+  bookHasFetchLineage,
+  bookSourceFetchedAt,
+  withRunLineage,
+  wordSetHasRunReference,
+  wordSetRunLineage,
+} from './lineage/forward'
+export type { WordSetRunLineage } from './lineage/forward'

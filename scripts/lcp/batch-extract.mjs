@@ -50,6 +50,7 @@ const {
   segmentBook,
   analyzeBook,
   getServiceClient,
+  bookSourceFetchedAt,
 } = await import('@vocaflow/library-pipeline')
 
 const sb = getServiceClient()
@@ -139,6 +140,8 @@ async function processOne(seed) {
       word_count: result.word_count,
       chapter_count: result.chapter_count,
       reading_minutes: result.reading_minutes,
+      // 계보 전방 기록(C1-01) — 원문을 실제로 가져온 시각
+      source_fetched_at: bookSourceFetchedAt(raw),
       status: 'ready',
       status_message: null,
     })

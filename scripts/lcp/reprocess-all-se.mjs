@@ -30,7 +30,7 @@ const ids =
 const DELAY_MS = 3000 // SE 정중 (≈5/min 가이드 준수)
 
 const { createClient } = await import('@supabase/supabase-js')
-const { ingestFromStandardEbooks, normalizeBook, segmentBook, analyzeBook } = await import(
+const { ingestFromStandardEbooks, normalizeBook, segmentBook, analyzeBook, bookSourceFetchedAt } = await import(
   '@vocaflow/library-pipeline'
 )
 
@@ -97,6 +97,8 @@ for (const bk of targets) {
           word_count: result.word_count,
           chapter_count: result.chapter_count,
           reading_minutes: result.reading_minutes,
+          // 계보 전방 기록(C1-01) — 원문을 실제로 가져온 시각
+          source_fetched_at: bookSourceFetchedAt(raw),
           status: 'ready',
           status_message: null,
         })

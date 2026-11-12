@@ -15,6 +15,7 @@
     ".": "./src/index.ts",
     "./translation-rights": "./src/rights/translation-rights.ts",
     "./vocab-brand": "./src/vocab/brand.ts",
+    "./lineage-forward": "./src/lineage/forward.ts",
     "./curation-spec": "./src/ingest-article/_curation-spec.ts",
     "./seed/curated-seed.json": "./src/seed/curated-seed.json",
     "./textbook-cover": "./src/textbook/cover.ts",
