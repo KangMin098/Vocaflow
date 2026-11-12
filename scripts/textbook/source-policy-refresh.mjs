@@ -5,6 +5,7 @@
 // Verified full import: --commit <jsonl> --all (500-row batches with backups).
 // Preview identical writes first: --plan <jsonl> --limit 100 [--all].
 // Narrow quality rules: --refresh-quality-from <before.jsonl> --output <after.jsonl>.
+// source_input_hash (judgment-input fingerprint) is computed by the DB trigger on write; projections never carry it.
 import fs from 'node:fs'
 import path from 'node:path'
 import { isDeepStrictEqual } from 'node:util'

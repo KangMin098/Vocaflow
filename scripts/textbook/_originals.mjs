@@ -119,8 +119,9 @@ export function fragmentCsatFit(article, parent, kind, licenseEvidence = null) {
  * 이미 있는 조각 행에 `csat_fit.derived_from` 을 **합친다**(다른 키를 덮지 않는다).
  * `updated_at` 으로 CAS — 그 사이 누가 고쳤으면 쓰지 않고 'conflict' 를 돌려준다.
  *
- * ⚠️ 이 갱신은 `updated_at` 을 올린다 → 그 행의 `csat_source_eligibility` 캐시가 낡는다
- *   (DB 함수가 source_updated_at = updated_at 을 요구). 부르는 쪽이 id 를 모아
+ * ⚠️ 이 갱신은 `csat_fit` 을 바꾼다. 적격 캐시는 판정 입력 지문(`source_input_hash`,
+ *   20261112130000)으로 결속돼 `derived_from` 만 바뀌면 낡지 않는다. 지문이 아직 없는 옛 캐시 행은
+ *   `updated_at` 결속이라 낡는다 — 부르는 쪽이 id 를 모아
  *   `scripts/textbook/source-policy-refresh.mjs --ids-file` 로 캐시를 다시 채워야 한다.
  *
  * @returns {'linked'|'already'|'conflict'|'planned'}
