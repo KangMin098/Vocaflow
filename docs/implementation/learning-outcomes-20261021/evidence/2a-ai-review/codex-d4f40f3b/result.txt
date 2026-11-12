@@ -1,0 +1,54 @@
+{
+  "verdict": "accept",
+  "source_file_sha256": "b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3",
+  "items": [
+    {
+      "id": "r5-cm-guided-1",
+      "verdict": "accept",
+      "choice_0based": 2,
+      "claim_alternatives_0based": [6],
+      "gold_issues": [],
+      "why": "Choice 2 captures both urban cooling and the resulting infrastructure judgment. Sentence 4 states the recommendation; sentence 6 restates and develops it. Sentences 2 and 3 supply cooling mechanisms, making the reason probe appropriate. Withholding grading for sentences 0, 1 and 5 reasonably accommodates their contextual or indirect supporting roles. All three hints accurately guide the inference. The other choices isolate details, introduce energy savings or reverse the conclusion; their designs and explanations are sound."
+    },
+    {
+      "id": "r5-cm-ind-2",
+      "verdict": "accept",
+      "choice_0based": 1,
+      "claim_alternatives_0based": [],
+      "gold_issues": [],
+      "why": "Choice 1 preserves the qualified concern about navigation dependence and spatial understanding. Sentence 0 is the central claim. Sentences 1 and 2 explain the mechanism and consequence; sentence 4 rebuts the availability objection, and sentence 5 supplies a further reason for independent navigation. Sentence 3 expresses the opposed view, so its probe is correct. The unreliability distractor exaggerates a subsidiary concern, while the remaining distractor classifications and explanations accurately distinguish absent content and the rejected view."
+    },
+    {
+      "id": "r5-cm-ind-3",
+      "verdict": "accept",
+      "choice_0based": 1,
+      "claim_alternatives_0based": [],
+      "gold_issues": [],
+      "why": "Choice 1 accurately expresses task-relevant selection without requiring incidental memories to be erased. Sentence 5 is the claim, supported by sentences 2–4 within the hypothetical baker example. Withholding sentence 1 as example setup is defensible. Sentence 0 introduces the challenged criterion, and sentence 3 appropriately receives the example relation. All distractors are distinguishable. An optional refinement would narrow choice 3's explanation from incidental details being unhelpful in the new kitchen to their not identifying the required procedural steps, matching sentence 2 more precisely."
+    },
+    {
+      "id": "r5-cm-transfer-1",
+      "verdict": "accept",
+      "choice_0based": 1,
+      "claim_alternatives_0based": [],
+      "gold_issues": [],
+      "why": "Choice 1 best captures the label's failure to deliver the health, safety and ingredient information these imagined shoppers assume. Its rhetorical wording is supported by that context. Sentence 4 states the central claim; sentences 2 and 3 support it, and sentence 1 expresses the belief being challenged. Sentence 0 is reasonably withheld as hypothetical setup. Sentence 3 illustrates the informational limitation, making the example probe valid. Sentence 5 is follow-up advice and need not be scored as support. The distractor explanations accurately identify their scope changes; choice 3 combines a subsidiary recommendation with an overly broad healthy-eating frame."
+    },
+    {
+      "id": "r5-cm-delayed-1",
+      "verdict": "accept",
+      "choice_0based": 4,
+      "claim_alternatives_0based": [3],
+      "gold_issues": [],
+      "why": "Choice 4 preserves the qualified benefit of a brief activity change for subsequent concentration. Sentence 5 gives the concluding claim, and sentence 3 states its focus-related version earlier. Sentences 2 and 4 provide the problem and an illustrative solution; sentence 4 is a hypothetical example, not an empirical finding. Withholding sentence 1 is reasonable because it functions as a transition and indirect rationale. Sentence 0 introduces the expectation being challenged. All distractor classifications and explanations fit the supplied text."
+    }
+  ],
+  "limitations": [
+    "Review covers only the supplied five items, including every passage sentence, choice, Gold annotation, relation probe, supplied hint and distractor explanation.",
+    "The supplied SHA-256 is reproduced as an identifier; it was not independently computed or verified.",
+    "Earlier revisions were not supplied, so claims that answers or claim sentences remained unchanged cannot be verified.",
+    "No tools, files, browsing or other sessions were consulted. Empirical accuracy beyond the supplied text, authorship, originality and rights were not independently verified.",
+    "Acceptance is a first-party candidate content judgment, not human Gold confirmation, an external rights grant or release authorization."
+  ],
+  "required_changes": []
+}

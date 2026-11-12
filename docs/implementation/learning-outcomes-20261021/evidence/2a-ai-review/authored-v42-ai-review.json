@@ -1,0 +1,191 @@
+{
+  "schema": "vocaflow.ai-authored-review-receipt/1",
+  "set": "r5-central-meaning.v4.2",
+  "source_file_sha256": "b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3",
+  "source_file": "apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json",
+  "scope": [
+    "r5-cm-guided-1",
+    "r5-cm-ind-2",
+    "r5-cm-ind-3",
+    "r5-cm-transfer-1",
+    "r5-cm-delayed-1"
+  ],
+  "items": [
+    {
+      "id": "r5-cm-guided-1",
+      "role": "guided_practice",
+      "item_canonical_sha256": "9c5d883620e9762545eaca1670b2e0dd1d12e527e07ddb89980e0651c5d455c0",
+      "body_canonical_sha256": "2352795cea27ce094488eb0525e4224fc0f9a63cad82706fd568d6e9dda59316",
+      "gold_canonical_sha256": "fd779eb465c83a3eb78f2fed06fe708e9e3ea5bb80315921f78acdd28ac92a18"
+    },
+    {
+      "id": "r5-cm-ind-2",
+      "role": "independent_check",
+      "item_canonical_sha256": "86600c5b94d88fba0e6091dd843d8cd2e651845a24499aafb8c41b319c3d0548",
+      "body_canonical_sha256": "4c0bc5ffcbda9310620faf3049ed3ac0d02081bf466d7ae9777e22e950912227",
+      "gold_canonical_sha256": "d316130ee9bc4c55322f6bc2cd0f2df62a9956b12530aaba497e92bd4d0f7b4c"
+    },
+    {
+      "id": "r5-cm-transfer-1",
+      "role": "transfer",
+      "item_canonical_sha256": "d851f9f4fe119dc73325988aad983e647db9cd551b21c4a75601f81f96688d46",
+      "body_canonical_sha256": "24a905b6c355cb047543bfc1b5666fc3c450de2463bfd81a478baadbf07f2202",
+      "gold_canonical_sha256": "dfad2fdf7fbd7667a2e5eaafc0ea976edb5cf618ebb6c89efd04b75691268fda"
+    },
+    {
+      "id": "r5-cm-delayed-1",
+      "role": "delayed_check",
+      "item_canonical_sha256": "1fc0243f3b5685be02c09b28745c60bce83f4279f8d9682a6ad6b344e9eaec77",
+      "body_canonical_sha256": "d32a8abe60ddf231552a50397d054efe2ef768f889e863182d8555c9a120b666",
+      "gold_canonical_sha256": "710d9a7a564e895ea772a844af41714c44199d14885996970e35689011a5d378"
+    },
+    {
+      "id": "r5-cm-ind-3",
+      "role": "independent_check",
+      "item_canonical_sha256": "79a935afe74a058670a552d2cb5283eea97863650a7eb7623c1d8a8ec9cd9550",
+      "body_canonical_sha256": "79a3ed382361ccf5599b4853afbffebae1f570c6a42bdead7584f2fff57b0661",
+      "gold_canonical_sha256": "12aa10c2032173c930bbe0cf2327bf26d6c0d10c049853cd987d4afae8216da5"
+    }
+  ],
+  "reviews": [
+    {
+      "agent": "claude",
+      "session_id": "c191993f-7619-4aa0-a1ff-308640282ad9",
+      "request_id": "c191993f-7619-4aa0-a1ff-308640282ad9",
+      "prompt_sha256": "c5b01333a67a973c018b34b83800e183d39dbb993e1176c4eb6cd3c290843be9",
+      "response_sha256": "42c1f7681ca148bce6812f16abe612e2abd2d1ce088a3f97ebda8c73b96fbd9d",
+      "source_file_sha256": "b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3",
+      "verdict": "accept",
+      "items": [
+        {
+          "id": "r5-cm-guided-1",
+          "verdict": "accept",
+          "choice_0based": 2,
+          "claim_alternatives_0based": [
+            6
+          ],
+          "gold_issues": [],
+          "why": "Sentences 1-3 explain how trees cool the air through shade and evaporation. Sentence 4 judges tree planting to be useful, and sentence 6 restates that judgment as a city choice: trees are infrastructure, not decoration. Choice 2 covers both. Choice 0 only repeats the opening observation, and choice 1 gives only one mechanism. Choice 3 jumps to an energy-saving claim the passage never makes. Choice 4 reverses the writer's point. The relation probe correctly labels sentence 2 as a reason. It is reasonable to withhold grading on sentences 0, 1 and 5. The hints lead to the claim without giving away the answer. Optional refinements: sentence 6 carries the gist more strongly than sentence 4, so a reviewer could argue it is the main claim; the claimRestated link already covers this. The phrase 'even more heat' in sentence 5 is loosely comparative but acceptable in a contrast sentence."
+        },
+        {
+          "id": "r5-cm-ind-2",
+          "verdict": "accept",
+          "choice_0based": 1,
+          "claim_alternatives_0based": [],
+          "gold_issues": [],
+          "why": "Sentence 0 states the claim. Sentences 1, 2 and 5 support it, sentence 3 states the opposing view, and sentence 4 rebuts it. Choice 1 correctly turns the claim into the idea that we lose understanding when we don't find our own way, and it keeps the hedge 'may'. The distractor designs match the text: choice 0 brings in safety, which is not in the passage; choice 2 takes one piece of the rebuttal and overstates it; choice 3 offers a remedy the passage never gives; choice 4 is the view the writer rebuts. Optional refinement: the passage ends on a supporting 'Moreover' sentence without returning to the claim, which is acceptable."
+        },
+        {
+          "id": "r5-cm-transfer-1",
+          "verdict": "accept",
+          "choice_0based": 1,
+          "claim_alternatives_0based": [],
+          "gold_issues": [],
+          "why": "The passage frames the shoppers as a hypothetical ('Imagine'), and sentence 3 offers a possibility ('could'), not an empirical finding. Sentence 4 is the claim: the label tells buyers less than they believe. Choice 1 ('Empty Promise') is a typical slightly emphatic title that fits that claim. Choice 3 is the strongest distractor, but it rests on the final piece of advice and widens it to healthy eating in general, so labelling it too narrow is defensible. Choice 0 overreaches by telling shoppers to avoid natural foods. Choice 4 asks a different question about the same topic. Labelling sentence 1 as opposed (the shoppers' belief) and sentence 3 as an example is sound. Leaving sentence 5 unclassified is acceptable."
+        },
+        {
+          "id": "r5-cm-delayed-1",
+          "verdict": "accept",
+          "choice_0based": 4,
+          "claim_alternatives_0based": [
+            3
+          ],
+          "gold_issues": [],
+          "why": "Sentence 5 is the claim and sentence 3 restates it. Sentence 0 is the common-sense view the writer overturns. Sentence 4 is an explicitly hypothetical example, and the probe labels it correctly. Choice 4 keeps the hedge 'can' and links changing activity to a break. Choice 2 correctly overstates the passage into 'fully recovers'. Optional refinement: the explanation for choice 3 talks about office environment as a cause of attention, but the choice itself says office environment determines work performance. Rewording the explanation to match would help, but the label 'off_text' is still correct. Small looseness: sentence 4 shows a switch to another task, not a rest, but the passage itself treats an activity change as a break."
+        },
+        {
+          "id": "r5-cm-ind-3",
+          "verdict": "accept",
+          "choice_0based": 1,
+          "claim_alternatives_0based": [],
+          "gold_issues": [],
+          "why": "The baker example is explicitly hypothetical. Sentence 4 removes any suggestion that she must forget details, so the passage does not claim that detail memory is harmful. Sentence 5 is the claim, sentence 0 is the common belief being rejected, and sentences 2-4 develop the example that supports the claim. Choice 1 matches the claim with an appropriate hedge. Choice 3 makes incidental details (tool positions) the core skill, which reverses sentence 2. Choice 4 swaps usefulness for accuracy. Optional refinement: choices 0 and 4 overlap a little because both centre on details, but they are distinct designs (the rejected view versus a changed goal) and do not create a second answer."
+        }
+      ],
+      "limitations": [
+        "Text-only review from one AI reviewer (Claude). This is an AI review, not a human review or human Gold.",
+        "I could not recompute the source SHA-256 with no file access, so it is echoed as supplied.",
+        "I did not compare against the v3 text to verify the stated changes; I judged the v4.2 text as written.",
+        "This does not grant rights, confirm originality or approve release, and it does not show any learning effect."
+      ],
+      "raw_result": "claude-c191993f/result.txt"
+    },
+    {
+      "agent": "codex",
+      "session_id": "01a1cec0-2290-7670-8f7e-189ac426a9e4",
+      "request_id": "d4f40f3b-865b-4e90-a77d-bd33c16dff54",
+      "prompt_sha256": "c5b01333a67a973c018b34b83800e183d39dbb993e1176c4eb6cd3c290843be9",
+      "response_sha256": "d7424777f4d8a72d9212e268bfe8fe668db17b16f850a633068a1a2054063a9e",
+      "source_file_sha256": "b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3",
+      "verdict": "accept",
+      "items": [
+        {
+          "id": "r5-cm-guided-1",
+          "verdict": "accept",
+          "choice_0based": 2,
+          "claim_alternatives_0based": [
+            6
+          ],
+          "gold_issues": [],
+          "why": "Choice 2 captures both urban cooling and the resulting infrastructure judgment. Sentence 4 states the recommendation; sentence 6 restates and develops it. Sentences 2 and 3 supply cooling mechanisms, making the reason probe appropriate. Withholding grading for sentences 0, 1 and 5 reasonably accommodates their contextual or indirect supporting roles. All three hints accurately guide the inference. The other choices isolate details, introduce energy savings or reverse the conclusion; their designs and explanations are sound."
+        },
+        {
+          "id": "r5-cm-ind-2",
+          "verdict": "accept",
+          "choice_0based": 1,
+          "claim_alternatives_0based": [],
+          "gold_issues": [],
+          "why": "Choice 1 preserves the qualified concern about navigation dependence and spatial understanding. Sentence 0 is the central claim. Sentences 1 and 2 explain the mechanism and consequence; sentence 4 rebuts the availability objection, and sentence 5 supplies a further reason for independent navigation. Sentence 3 expresses the opposed view, so its probe is correct. The unreliability distractor exaggerates a subsidiary concern, while the remaining distractor classifications and explanations accurately distinguish absent content and the rejected view."
+        },
+        {
+          "id": "r5-cm-ind-3",
+          "verdict": "accept",
+          "choice_0based": 1,
+          "claim_alternatives_0based": [],
+          "gold_issues": [],
+          "why": "Choice 1 accurately expresses task-relevant selection without requiring incidental memories to be erased. Sentence 5 is the claim, supported by sentences 2–4 within the hypothetical baker example. Withholding sentence 1 as example setup is defensible. Sentence 0 introduces the challenged criterion, and sentence 3 appropriately receives the example relation. All distractors are distinguishable. An optional refinement would narrow choice 3's explanation from incidental details being unhelpful in the new kitchen to their not identifying the required procedural steps, matching sentence 2 more precisely."
+        },
+        {
+          "id": "r5-cm-transfer-1",
+          "verdict": "accept",
+          "choice_0based": 1,
+          "claim_alternatives_0based": [],
+          "gold_issues": [],
+          "why": "Choice 1 best captures the label's failure to deliver the health, safety and ingredient information these imagined shoppers assume. Its rhetorical wording is supported by that context. Sentence 4 states the central claim; sentences 2 and 3 support it, and sentence 1 expresses the belief being challenged. Sentence 0 is reasonably withheld as hypothetical setup. Sentence 3 illustrates the informational limitation, making the example probe valid. Sentence 5 is follow-up advice and need not be scored as support. The distractor explanations accurately identify their scope changes; choice 3 combines a subsidiary recommendation with an overly broad healthy-eating frame."
+        },
+        {
+          "id": "r5-cm-delayed-1",
+          "verdict": "accept",
+          "choice_0based": 4,
+          "claim_alternatives_0based": [
+            3
+          ],
+          "gold_issues": [],
+          "why": "Choice 4 preserves the qualified benefit of a brief activity change for subsequent concentration. Sentence 5 gives the concluding claim, and sentence 3 states its focus-related version earlier. Sentences 2 and 4 provide the problem and an illustrative solution; sentence 4 is a hypothetical example, not an empirical finding. Withholding sentence 1 is reasonable because it functions as a transition and indirect rationale. Sentence 0 introduces the expectation being challenged. All distractor classifications and explanations fit the supplied text."
+        }
+      ],
+      "limitations": [
+        "Review covers only the supplied five items, including every passage sentence, choice, Gold annotation, relation probe, supplied hint and distractor explanation.",
+        "The supplied SHA-256 is reproduced as an identifier; it was not independently computed or verified.",
+        "Earlier revisions were not supplied, so claims that answers or claim sentences remained unchanged cannot be verified.",
+        "No tools, files, browsing or other sessions were consulted. Empirical accuracy beyond the supplied text, authorship, originality and rights were not independently verified.",
+        "Acceptance is a first-party candidate content judgment, not human Gold confirmation, an external rights grant or release authorization."
+      ],
+      "raw_result": "codex-d4f40f3b/result.txt"
+    }
+  ],
+  "judgment": "accepted_candidate_content_and_gold",
+  "rights_basis": "first_party_original_declaration_only",
+  "rights_grant": false,
+  "human_review_claimed": false,
+  "registered": false,
+  "released": false,
+  "not_reviewed": [
+    "r5-cm-teach-1",
+    "r5-cm-guided-2",
+    "r5-cm-ind-1",
+    "r5-cm-transfer-2",
+    "r5-cm-delayed-2",
+    "r5-cm-ind-4"
+  ]
+}

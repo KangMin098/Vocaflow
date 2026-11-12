@@ -1,0 +1,13 @@
+{
+  "agent": "claude",
+  "label": "authored-v42-review",
+  "request_id": "c191993f-7619-4aa0-a1ff-308640282ad9",
+  "prompt_sha256": "c5b01333a67a973c018b34b83800e183d39dbb993e1176c4eb6cd3c290843be9",
+  "status": "exited",
+  "started_at": "2026-11-12T07:54:19.924Z",
+  "session_id": "c191993f-7619-4aa0-a1ff-308640282ad9",
+  "exit_code": 0,
+  "ended_at": "2026-11-12T07:54:55.210Z",
+  "is_error": false,
+  "cost_usd": 0.566616
+}
