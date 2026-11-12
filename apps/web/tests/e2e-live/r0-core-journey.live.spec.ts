@@ -225,6 +225,11 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
 
       await ev.step('2 registration_login_with_safe_state_transfer', async () => {
         await page.getByTestId('fit-trial-link-signup').click()
+        // 가입 폼 필수: 이름(2~20자) · 이용약관 · 개인정보 처리방침 동의(마케팅은 선택 — 체크하지 않는다)
+        await page.locator('input[autocomplete="name"]').fill('R0 검증')
+        const boxes = page.getByRole('checkbox')
+        await boxes.nth(0).check({ force: true }) // 숨긴 input 위에 커스텀 상자를 그린다
+        await boxes.nth(1).check({ force: true })
         await page.locator('input[type="email"]').fill(email)
         await page.locator('input[type="password"]').first().fill(password)
         const confirm = page.locator('input[type="password"]').nth(1)
