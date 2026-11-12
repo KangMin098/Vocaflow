@@ -1,12 +1,13 @@
 // apps/web/src/lib/csat/authored/__tests__/j07-c-bundle.test.ts
 // J07 C 묶음 인자 — DB 해시 규약(jsonb::text) 재현을 실제 Postgres(PGlite)와 대조하고, 단계별 행 상한 · 인자 모양을 고정한다.
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { PGlite } from '@electric-sql/pglite'
-import { R5_AUTHORED_SET, registrationArgs } from '@/lib/knowledge/authored/authored-items'
+import { R5_AUTHORED_SET, registrationArgs, type AuthoredSet } from '@/lib/knowledge/authored/authored-items'
 import {
-  J07_SCOPE, J07_SET_REVISION, STAGE_CAPS, fqRoleOk, j07QualificationAxes, pgGoldHash, pgJsonbText, pgRevision, releaseBlockers, sameAxes, scopeItems, stageCalls,
+  J07_SCOPE, J07_SET_REVISION, J07_TARGETS, STAGE_CAPS, j07Target, fqRoleOk, j07QualificationAxes, pgGoldHash, pgJsonbText, pgRevision, releaseBlockers, sameAxes, scopeItems, stageCalls,
   type Axes,
 } from '../j07-c-bundle'
 
@@ -114,5 +115,47 @@ describe('j07 qualify 축 — fq_role_ok 미러', () => {
     const reordered = Object.fromEntries(Object.entries(axes).reverse())
     expect(sameAxes(reordered, axes)).toBe(true)
     expect(sameAxes({ ...axes, D: { state: 'pass' } }, axes)).toBe(false)
+  })
+})
+
+describe('j07 teach-1 v4.3 교체 보충(--set teach1-v4.3)', () => {
+  const T = J07_TARGETS['teach1-v4.3']
+  const file = readFileSync(resolve(__dirname, '../../../../../../../', T.packPath))
+  const set = JSON.parse(file.toString('utf8')) as AuthoredSet
+  it('파일 SHA · 세트 revision 결속 · 새 ref(v4.2 teach-1 과 다름) · 본문 문장 · Gold 는 v4.2 와 같다', () => {
+    expect(createHash('sha256').update(file).digest('hex')).toBe(T.fileSha256)
+    const items = scopeItems(set, T)
+    expect(items.map((s) => s.ref)).toEqual(['authored:r5-cm-teach-1-v43'])
+    expect(items[0].ref).not.toBe('authored:r5-cm-teach-1')
+    const old = R5_AUTHORED_SET.items.find((i) => i.id === 'r5-cm-teach-1')!
+    expect(items[0].item.body.sentences).toEqual(old.body.sentences)
+    expect(items[0].item.gold).toEqual(old.gold)
+    expect(items[0].revision).not.toBe(pgRevision(old))
+    expect(() => scopeItems(R5_AUTHORED_SET, T)).toThrow(/세트 revision/)
+    expect(() => j07Target('nope')).toThrow()
+    expect(j07Target(undefined).id).toBe('v4.2')
+  })
+  it('register 1 · human 1(rights 만) · qualify 1(D = ai_review 근거 · method 정직) · release public 1', () => {
+    const items = scopeItems(set, T)
+    expect(stageCalls('register', items, {}, undefined, T).map((c) => c.rpc)).toEqual(['authored_item_register'])
+    const reg = stageCalls('register', items, {}, undefined, T)[0].args
+    expect(reg.p_ref).toBe('authored:r5-cm-teach-1-v43')
+    expect(reg.p_intended_role).toBe('model_explanation')
+    const human = stageCalls('human', items, {}, undefined, T)
+    expect(human.map((c) => c.key)).toEqual(['rights:authored:r5-cm-teach-1-v43'])
+    expect(String(human[0].args.p_evidence_ref)).toContain('j07-teach1-v43-20261112')
+    const fit = 'ai_review:docs/final/review/j07-teach1-v43-20261112#codex-review.c1+claude-review.c1'
+    const lk = { decisions: { 'authored:r5-cm-teach-1-v43': { rights: 'dec-r' } }, teachingFit: { 'authored:r5-cm-teach-1-v43': fit } }
+    const q = stageCalls('qualify', items, lk, undefined, T)
+    expect(q).toHaveLength(1)
+    expect((q[0].args.p_axes as Axes).D.state).toBe('pass')
+    expect(q[0].args.p_method).not.toBe('human_review')
+    expect(q[0].args.p_method).toMatch(/ai_teaching_fit_review/)
+    expect(q[0].args.p_evidence_ids).toContain(`teaching_fit:${fit}`)
+    expect(releaseBlockers(q)).toEqual([])
+    // D 근거가 없으면 release 에서 거부될 행 — 쓰기 전에 막힌다
+    expect(releaseBlockers(stageCalls('qualify', items, { decisions: lk.decisions }, undefined, T))[0].missing).toEqual(['D'])
+    const rel = stageCalls('release', items, { qualifications: { 'authored:r5-cm-teach-1-v43': 'q1' } }, undefined, T)
+    expect(rel.map((c) => [c.rpc, c.args.p_scope])).toEqual([['content_release_approve', 'public']])
   })
 })

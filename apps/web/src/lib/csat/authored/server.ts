@@ -23,7 +23,7 @@ import { selectWriter, type AttemptWrite, type AttemptWriter } from '@/lib/knowl
 import { isSyntheticEmail, parseClientMeta } from '@/lib/knowledge/practice'
 import { formatOf, type FormatId } from '@/lib/knowledge/authored/formats'
 import {
-  gradeAuthored, isAssessmentRole, learnerBody, revealAfterAnswer,
+  gradeAuthored, isAssessmentRole, isSupersededAuthoredRef, learnerBody, revealAfterAnswer,
   type AuthoredBody, type AuthoredGold, type AuthoredItem, type AuthoredRole, type AuthoredSet,
 } from '@/lib/knowledge/authored/authored-items'
 
@@ -103,7 +103,8 @@ async function authoredStock(admin: SupabaseClient, task: string, role: Material
   if (q.error) { if (isMissing(q.error)) return 'not_installed'; throw new Error(`재고 조회 실패: ${q.error.message}`) }
   const rows = (q.data ?? []) as { id: string; artifact_ref: string; supersedes: string | null }[]
   const superseded = new Set(rows.map((r) => r.supersedes).filter((x): x is string => !!x))
-  const live = rows.filter((r) => !superseded.has(r.id))
+  // 교체 보충이 대체한 옛 판본(예: v4.2 r5-cm-teach-1 → v4.3)은 승인이 있어도 후보가 아니다 — 같은 교수 문항이 둘 보이지 않는다
+  const live = rows.filter((r) => !superseded.has(r.id) && !isSupersededAuthoredRef(r.artifact_ref))
   if (live.length === 0) return []
   const a = await admin.from('content_release_approval').select('id, qualification_id, scope').in('qualification_id', live.map((r) => r.id))
   if (a.error) throw new Error(`승인 조회 실패: ${a.error.message}`)

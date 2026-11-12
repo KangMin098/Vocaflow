@@ -26,6 +26,35 @@ export const J07_SCOPE = [
 export const J07_EVIDENCE_REF = 'docs/final/review/J07-r5-human-review-sheet-20261110.md'
 
 /**
+ * 실행 대상(--set). 'v4.2' = 원 팩 8문항(기본 · 결정 이력 그대로). 'teach1-v4.3' = 교체 보충 1문항(r5-cm-teach-1-v43 — v4.2 teach-1 대체,
+ * docs/final/review/j07-teach1-v43-20261112). 대상마다 팩 파일 · 파일 SHA · 세트 revision · 범위 · 근거 경로 · 단계 상한이 따로 결속된다.
+ */
+export type J07TargetId = 'v4.2' | 'teach1-v4.3'
+export interface J07Target {
+  id: J07TargetId; packPath: string; fileSha256: string; setRevision: string; scope: readonly string[]; evidenceRef: string
+  caps: Readonly<Record<Stage, number>>
+}
+export const J07_TARGETS: Readonly<Record<J07TargetId, J07Target>> = {
+  'v4.2': {
+    id: 'v4.2', packPath: 'apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json', fileSha256: J07_FILE_SHA256,
+    setRevision: J07_SET_REVISION, scope: J07_SCOPE, evidenceRef: J07_EVIDENCE_REF,
+    caps: { register: 8, human: 14, qualify: 8, release: 14 },
+  },
+  'teach1-v4.3': {
+    id: 'teach1-v4.3', packPath: 'apps/web/src/lib/knowledge/authored/r5-central-meaning.teach1-v4.3.json',
+    fileSha256: '9c3824470ec676792e0ffc48ebf3314cbaca002a45b3e07f7b0943c934f82b66',
+    setRevision: 'r5-central-meaning-teach1.v4.3', scope: ['r5-cm-teach-1-v43'],
+    evidenceRef: 'docs/final/review/j07-teach1-v43-20261112/README.md',
+    caps: { register: 1, human: 1, qualify: 1, release: 1 },   // 교수 1문항 = rights 1 · public 1(gold · assessment 없음)
+  },
+}
+export const j07Target = (id: string | undefined): J07Target => {
+  const t = J07_TARGETS[(id ?? 'v4.2') as J07TargetId]
+  if (!t) throw new Error(`--set ${id}: ${Object.keys(J07_TARGETS).join('|')} 중 하나`)
+  return t
+}
+
+/**
  * 사람 결정(human) 단계를 거부할 개발 검수·AI 계정 이메일 — CLI(c-bundle.mjs)와 관리자 API 가 같이 쓴다.
  * 실제 개발 계정 명명은 `vfc-story-*@example.*`(2026-11-12 실측 — 옛 패턴 story-dev|lcp-story 는 이 계정을 놓쳤다).
  * 예약 도메인(RFC 2606/6761: example.* · *.example · *.test · *.invalid · *.localhost)은 사람 본인 계정일 수 없다.
@@ -88,9 +117,9 @@ export const pgRevision = (it: AuthoredItem) => sha256(`${pgJsonbText(it.body)}|
 export const pgGoldHash = (it: AuthoredItem) => sha256(pgJsonbText(it.gold))
 
 export interface ScopeItem { set: AuthoredSet; item: AuthoredItem; ref: string; assess: boolean; revision: string; goldHash: string }
-export function scopeItems(set: AuthoredSet): ScopeItem[] {
-  if (set.set !== J07_SET_REVISION) throw new Error(`세트 revision ${set.set} ≠ 결정 대상 ${J07_SET_REVISION}`)
-  return J07_SCOPE.map((id) => {
+export function scopeItems(set: AuthoredSet, target: J07Target = J07_TARGETS['v4.2']): ScopeItem[] {
+  if (set.set !== target.setRevision) throw new Error(`세트 revision ${set.set} ≠ 결정 대상 ${target.setRevision}`)
+  return target.scope.map((id) => {
     const item = set.items.find((x) => x.id === id)
     if (!item) throw new Error(`팩에 ${id} 가 없다`)
     return { set, item, ref: authoredRef(id), assess: isAssessmentRole(item.role), revision: pgRevision(item), goldHash: pgGoldHash(item) }
@@ -141,7 +170,7 @@ export interface Lookups {
 }
 const ph = (what: string) => `<lookup at commit: ${what}>`
 
-export function stageCalls(stage: Stage, items: ScopeItem[], lk: Lookups = {}, note?: string): Call[] {
+export function stageCalls(stage: Stage, items: ScopeItem[], lk: Lookups = {}, note?: string, target: J07Target = J07_TARGETS['v4.2']): Call[] {
   const out: Call[] = []
   for (const s of items) {
     const { set, item, ref, assess, revision, goldHash } = s
@@ -151,12 +180,12 @@ export function stageCalls(stage: Stage, items: ScopeItem[], lk: Lookups = {}, n
       out.push({ ref, rpc: 'content_human_decision_record', key: `rights:${ref}`, args: {
         p_kind: 'rights', p_artifact_kind: 'authored_item', p_ref: ref, p_revision: revision, p_subject_hash: revision,
         p_basis: 'self_authored_original', p_scope: assess ? ['store', 'display', 'transmit', 'assess'] : ['store', 'display', 'transmit'],
-        p_evidence_ref: `${J07_EVIDENCE_REF}#rights`, p_attest: 'human-reviewed', p_note: note ?? null,
+        p_evidence_ref: `${target.evidenceRef}#rights`, p_attest: 'human-reviewed', p_note: note ?? null,
       } })
       if (assess) out.push({ ref, rpc: 'content_human_decision_record', key: `gold:${ref}`, args: {
         p_kind: 'gold', p_artifact_kind: 'authored_item', p_ref: ref, p_revision: revision, p_subject_hash: goldHash,
         p_basis: 'human_gold_review', p_scope: ['assess'],
-        p_evidence_ref: `${J07_EVIDENCE_REF}#gold`, p_attest: 'human-reviewed', p_note: note ?? null,
+        p_evidence_ref: `${target.evidenceRef}#gold`, p_attest: 'human-reviewed', p_note: note ?? null,
       } })
     } else if (stage === 'qualify') {
       const g = item.gold as { answer?: number; claim?: number; support?: number[]; relationProbe?: { relation: string } }
@@ -182,7 +211,7 @@ export function stageCalls(stage: Stage, items: ScopeItem[], lk: Lookups = {}, n
       if (assess) out.push({ ref, rpc: 'content_release_approve', key: `assessment:${ref}`, args: { p_qualification: q, p_scope: 'assessment', p_note: note ?? null } })
     }
   }
-  const cap = STAGE_CAPS[stage].cap
+  const cap = Math.min(STAGE_CAPS[stage].cap, target.caps[stage])
   if (out.length > cap) throw new Error(`${stage}: 계획 ${out.length}행 > 상한 ${cap}`)
   return out
 }
