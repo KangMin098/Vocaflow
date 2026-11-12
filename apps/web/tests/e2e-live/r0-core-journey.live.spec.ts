@@ -20,6 +20,14 @@
 //   auth.users 삭제가 profiles · texts · 시도 · 영수증을 cascade 로 지우는지 실행 전 FK 를 SELECT 로 확인한다.
 //   fit_trial_claims 는 철회(withdraw)로 records.user_id 를 NULL 로 되돌릴 수 있다(DELETE 없음 — 계약 §2.2).
 //
+// 재시도 재사용 모드: R0_CORE_REUSE_EMAIL · R0_CORE_REUSE_PASSWORD 가 있으면 가입하지 않고 실제 /login 으로 같은 계정에 들어간다
+//   (auth 사용자를 더 만들지 않는다). ①·② 는 실행하지 않고 「이전 실행 증거」로 기록한다(PASS 로 세지 않는다 — PRIOR_RUN).
+//   이전 실행 증거 경로는 R0_CORE_REUSE_EVIDENCE(선택)로 남긴다. 재사용 모드의 signup 상한은 0 이다.
+//
+// ③ read 전제: 서가 「연습이 준비된 글」은 article_practice_availability() 가 0이 아니어야 나온다. 0 이면 빈 상태 문구가 뜨며,
+//   이는 가입 직후 계정 문제가 아니라 전 계정 공통(검수 허용 목록 기사의 csat_source_eligibility.source_updated_at 이
+//   library_articles.updated_at 과 어긋나면 csat_source_is_gradeable 이 거짓)이다 — 러너는 이 원인을 명시하고 멈춘다.
+//
 // 미결(정직 표기): ⑧ reassessment 는 새 계정 전용 재평가 화면이 아직 묶여 있지 않다 — RUN 에서도 SKIP(PASS 아님)로 남긴다.
 
 import fs from 'node:fs'
@@ -54,6 +62,16 @@ export const R0_CORE_REQUEST_CAPS = {
 } as const
 
 const EMAIL_RE = /^r0core\+\d{12}@[a-z0-9.-]+$/i
+
+
+
+/** 재시도 재사용 모드 — 두 값이 모두 있을 때만. 가입하지 않는다(auth 사용자 +0). */
+export function r0CoreReuse(env: Record<string, string | undefined>): { email: string; password: string; evidence: string | null } | null {
+  const email = env.R0_CORE_REUSE_EMAIL ?? ''
+  const password = env.R0_CORE_REUSE_PASSWORD ?? ''
+  if (!email || !password) return null
+  return { email, password, evidence: env.R0_CORE_REUSE_EVIDENCE || null }
+}
 
 function isWrite(method: string): boolean {
   return method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS'
@@ -202,19 +220,34 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
     }
   })
 
-  test('RUN — 새 dev 계정 9단계(승인된 1회)', async ({ browser }) => {
+  test('RUN — 새 dev 계정 9단계(승인된 1회 · 재시도는 재사용 모드)', async ({ browser }) => {
     test.skip(!RUN, '승인된 RUN 전용')
-    const email = process.env.R0_CORE_EMAIL ?? ''
-    const password = process.env.R0_CORE_PASSWORD ?? ''
-    expect(EMAIL_RE.test(email), 'R0_CORE_EMAIL 이 일회용 패턴 r0core+<12자리>@도메인 이 아니다').toBe(true)
-    expect(password.length >= 12, 'R0_CORE_PASSWORD 가 없다').toBe(true)
+    const reuse = r0CoreReuse(process.env)
+    const email = reuse?.email ?? process.env.R0_CORE_EMAIL ?? ''
+    const password = reuse?.password ?? process.env.R0_CORE_PASSWORD ?? ''
+    if (!reuse) expect(EMAIL_RE.test(email), 'R0_CORE_EMAIL 이 일회용 패턴 r0core+<12자리>@도메인 이 아니다').toBe(true)
+    expect(password.length >= 12, '비밀번호가 없다').toBe(true)
 
     const ev = new JourneyEvidence('RUN')
+    ev.facts.reuseMode = Boolean(reuse)
     const ctx = await browser.newContext({ viewport: VIEWPORT })
-    const guard = await guardWrites(ctx, r0CoreRules())
+    const rules = r0CoreRules().map((r) => (reuse && r.name === 'supabase_signup' ? { ...r, cap: 0 } : r))
+    const guard = await guardWrites(ctx, rules)
     const shared = { articleId: '', nextArticleId: '', receipts: [] as string[] }
     try {
       const page = await ctx.newPage()
+      if (reuse) {
+        const prior = `PRIOR_RUN — 재사용 모드: 이전 실행 증거${reuse.evidence ? ` ${reuse.evidence}` : ''}(이번 실행에서 재측정하지 않음 · PASS 아님)`
+        ev.steps.push({ step: '1 anonymous_preview', status: 'SKIP', at: new Date().toISOString(), detail: prior })
+        ev.steps.push({ step: '2 registration_login_with_safe_state_transfer', status: 'SKIP', at: new Date().toISOString(), detail: prior })
+        await ev.step('2r login(재사용 계정 · 가입 없음)', async () => {
+          await page.goto('/login?next=%2Flibrary%2Fscripts', { waitUntil: 'domcontentloaded' })
+          await page.locator('input[type="email"]').fill(email)
+          await page.locator('input[type="password"]').fill(password)
+          await page.locator('form button[type="submit"]').click()
+          await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
+        })
+      } else {
       await ev.step('1 anonymous_preview', async () => {
         await anonymousPreview(ev, page, true)
         const item = page.getByTestId('dcp-item-start').first()
@@ -248,13 +281,21 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         const names = (await ctx.cookies()).map((c) => c.name)
         ev.facts.cookieNamesAfterLink = names.filter((n) => n.startsWith('__Host-')).sort()
       })
+      }
 
       await ev.step('3 read', async () => {
         await page.goto('/library/scripts', { waitUntil: 'domcontentloaded' })
         const open = page.getByTestId('first-article-goal-open')
         if (await open.isVisible().catch(() => false)) await open.click()
+        // 학습자가 실제로 보는 결과 중 하나를 기다린다 — 목록 · 빈 상태 · 조회 실패. 빈/실패는 원인을 적고 멈춘다.
         const list = page.getByTestId('first-article-goal-list')
-        await expect(list).toBeVisible({ timeout: 30_000 })
+        const empty = page.getByTestId('first-article-goal-empty')
+        const failed = page.getByTestId('first-article-goal-failed')
+        await expect(list.or(empty).or(failed).first()).toBeVisible({ timeout: 30_000 })
+        if (await empty.isVisible().catch(() => false)) {
+          throw new Error('PRECONDITION_NO_PRACTICE_READY — 서가 「연습이 준비된 글」 0편(article_practice_availability 0행 · 전 계정 공통). csat_source_eligibility 신선도(source_updated_at = library_articles.updated_at) 재판정 후 재시도')
+        }
+        if (await failed.isVisible().catch(() => false)) throw new Error('연습 준비 여부 조회 실패(first-article-goal-failed)')
         const links = list.getByTestId('article-practice-available').locator('xpath=ancestor::a[starts-with(@href, "/library/scripts/")][1]')
         expect(await links.count(), '연습 준비된 글이 2편 미만 — 미노출 전이 단계 불가').toBeGreaterThanOrEqual(2)
         const href0 = (await links.nth(0).getAttribute('href')) ?? ''
