@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { annotationFor, annotationHash } from '../claim-support'
 import { PRACTICE_TASK, SKELETON_TASK, capabilityHits, keyFromAnnotation, type PracticeSubmission } from '../practice'
-import { PracticeInputError, loadMyAttempts, notePracticeView, schedulePracticeReview, submitPractice, type ServerEntry, type SubmitDeps } from '../practice-server'
+import { PracticeInputError, loadMyAttempts, notePracticeView, pickDistractor, schedulePracticeReview, submitPractice, type ServerEntry, type SubmitDeps } from '../practice-server'
 import { directWriter, g2Writer, responseOf, selectWriter, stableUuid, type AttemptWrite, type AttemptWriter, type WriteOutcome } from '../practice-writer'
 
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({}) }))
@@ -391,5 +391,41 @@ describe('#281 연습 ↔ 독립 확인 경계 — 서버가 예약 문항 제�
     blocked = true
     await expect(submitPractice(d, { userId: 'u1', synthetic: false }, SUB)).rejects.toMatchObject({ status: 409 })
     expect(f.calls).toEqual([])
+  })
+})
+
+describe('J01 — 고른 오답 피드백(발행 분석 · 기록 뒤에만)', () => {
+  it('오답이면 고른 번호의 how_to_reject 를 피드백에 싣고, 기록이 먼저다', async () => {
+    const f = fakeWriter()
+    const seen: string[] = []
+    const d: SubmitDeps = {
+      ...deps(f.writer),
+      answer: async () => 5,
+      distractor: async (id, n) => {
+        seen.push(`${id}:${n}`)
+        expect(f.calls).toContain('record')
+        return { n, trap: '반대 진술', line: '방향이 반대다.' }
+      },
+    }
+    const r = await submitPractice(d, { userId: 'u1', synthetic: false }, { ...SUB, option: 4 })
+    expect(r.feedback.optionCorrect).toBe(false)
+    expect(r.feedback.distractor).toEqual({ n: 4, trap: '반대 진술', line: '방향이 반대다.' })
+    expect(seen).toEqual([`${SUB.itemId}:4`])
+  })
+  it('정답이면 부르지 않는다 · 읽기 실패는 기록을 막지 않고 null', async () => {
+    let called = 0
+    const ok = await submitPractice({ ...deps(fakeWriter().writer), distractor: async () => { called += 1; return null } }, { userId: 'u1', synthetic: false }, { ...SUB, option: 5 })
+    expect(called).toBe(0)
+    expect(ok.feedback.distractor).toBeUndefined()
+    const bad = await submitPractice({ ...deps(fakeWriter().writer), distractor: async () => { throw new Error('read fail') } }, { userId: 'u1', synthetic: false }, { ...SUB, option: 2 })
+    expect(bad.outcome).toBe('inserted')
+    expect(bad.feedback.distractor).toBeNull()
+  })
+  it('pickDistractor — 정답 줄 · 빈 산문 · 모양 오류는 null', () => {
+    const rows = [{ n: 1, verdict: 'distractor', trap: '무관', how_to_reject: ' 근거 없음 ' }, { n: 2, verdict: 'correct', why_correct: 'x' }, { n: 3, verdict: 'distractor', how_to_reject: '' }]
+    expect(pickDistractor(rows, 1)).toEqual({ n: 1, trap: '무관', line: '근거 없음' })
+    expect(pickDistractor(rows, 2)).toBeNull()
+    expect(pickDistractor(rows, 3)).toBeNull()
+    expect(pickDistractor(null, 1)).toBeNull()
   })
 })

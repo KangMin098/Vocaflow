@@ -269,6 +269,15 @@ export interface PracticeFeedback {
   relationProbe: { sentence: number; relation: Relation } | null
   helpLevel: HelpLevel
   next: string
+  /** J01 — 고른 오답이 왜 틀렸나(발행 분석의 우리 산문 · 기록 저장 뒤에만). 맞았거나 분석이 없으면 null */
+  distractor?: DistractorNote | null
+}
+
+/** 고른 오답 한 개의 피드백 — 발행 분석 choice_analysis 의 how_to_reject(우리 산문)와 함정 이름 */
+export interface DistractorNote {
+  n: number
+  trap: string | null
+  line: string
 }
 
 export function practiceFeedback(k: PracticeKey, g: PracticeGrade, optionCorrect: boolean | null, phase: PracticePhase, helpLevel: HelpLevel): PracticeFeedback {

@@ -1,0 +1,87 @@
+{
+  "reviewer": "codex",
+  "kind": "ai_review",
+  "items": [
+    {
+      "id": "2025#20",
+      "solved_answer": 5,
+      "unique": true,
+      "answer_matches": true,
+      "defects": [
+        {
+          "severity": "P1",
+          "field": "choice_analysis[n=1].how_to_reject",
+          "issue": "The rejection treats we and educators as evidence that a learning-community agent is absent. The passage does not define we as a separate developer group or exclude educators from a learning community. Agent identity therefore does not establish why choice 1 is wrong. Sentence 4 also qualifies the opening view rather than denying all negative effects: While this may be true for many games explicitly concedes them.",
+          "fix": "Reject choice 1 because its general proposal to reduce negative effects omits the specific recommendation in sentence 5: develop games connected to learning outcomes. Explain that sentence 4 concedes problems with many games while introducing their neglected educational potential; do not infer an exclusive identity for we."
+        }
+      ],
+      "verdict": "PASS_WITH_FIXES"
+    },
+    {
+      "id": "2026#20",
+      "solved_answer": 2,
+      "unique": true,
+      "answer_matches": true,
+      "defects": [
+        {
+          "severity": "P1",
+          "field": "answer_locus.reasoning",
+          "issue": "The explanation says the subject is only Their. The subject is Their remarkable works, with works as its head; Their is a possessive determiner referring to the songwriters. This obscures what must be recognized. The immediately preceding sentences 3 and 4 also supply the referent, so recovering it specifically from sentences 1 and 2 is not necessary.",
+          "fix": "Identify Their remarkable works as the subject and explain that Their refers to the modern songwriters discussed throughout the passage, including sentence 4. Their works and their influence on language development deserve recognition in modern literature."
+        },
+        {
+          "severity": "P1",
+          "field": "choice_analysis[n=3].how_to_reject",
+          "issue": "The rejection again identifies Their, and then modern songwriters, as the grammatical subject of must be recognized. The actual subject is Their remarkable works. Its conclusion about the intended beneficiaries is sound, but its grammar explanation is misleading.",
+          "fix": "State that Shakespeare is the already-recognized comparison case, whereas Their remarkable works refers to the songwriters' works that deserve recognition. The passage does not recommend further analysis of Shakespeare's works."
+        },
+        {
+          "severity": "P1",
+          "field": "choice_analysis[n=3].why_tempting",
+          "issue": "The claim that development of the English language exactly overlaps with 영문학 발전 conflates development of the English language with development of English literature. This is only a superficial lexical association.",
+          "fix": "Describe Shakespeare and development as lexical lures, while explicitly distinguishing English-language development in the passage from English-literature development in the choice."
+        },
+        {
+          "severity": "P1",
+          "field": "choice_analysis[n=5].how_to_reject",
+          "issue": "Studying differences between literary language and lyrics does not logically oppose recognizing lyrics' literary contributions. Comparative study need not exclude lyrics from literature. The supplied rejection invents an opposition instead of identifying an unsupported research prescription.",
+          "fix": "Reject the choice because the author asks for recognition of songwriters' contributions, not research into differences in language use. Remove the assertion that comparison necessarily separates lyrics from literature."
+        },
+        {
+          "severity": "P2",
+          "field": "choice_analysis[n=5].trap",
+          "issue": "반대 진술 overstates the relation: the choice introduces an unsupported comparative-research task rather than negating the author's claim.",
+          "fix": "Use 무관 or an equivalent label for an unsupported change in the proposed task."
+        }
+      ],
+      "verdict": "PASS_WITH_FIXES"
+    },
+    {
+      "id": "M2606#20",
+      "solved_answer": 2,
+      "unique": true,
+      "answer_matches": true,
+      "defects": [
+        {
+          "severity": "P1",
+          "field": "choice_analysis[n=3].how_to_reject",
+          "issue": "Saying sentence 5 overturns sentence 4 and scenarios are merely the contents of worry erases the explicit concession that thinking through potential scenarios can be helpful. However shifts to excessive, uncontrollable worry; it does not withdraw the limited benefit of considering possible situations or rule out a planning function.",
+          "fix": "Preserve the limited benefit acknowledged in sentence 4. Explain that the main recommendation concerns stopping excessive worry, while choice 3 adds detailed planning for easy goal achievement, which the passage does not recommend."
+        },
+        {
+          "severity": "P1",
+          "field": "choice_analysis[n=5].how_to_reject",
+          "issue": "Carefully examining the source of worry is not inherently the opposite of stopping excessive worry; it could help someone stop. Sentence 6 describes losing sleep over an imagined terrible situation, not investigating the origin of worry, so it does not establish the proposed opposition.",
+          "fix": "Reject choice 5 because the passage never recommends investigating the causes of one's worry. Its recommendation is to make a conscious effort to stop endless worry about events one may never experience. Distinguish cause analysis from the sleepless worrying described in sentence 6."
+        },
+        {
+          "severity": "P2",
+          "field": "choice_analysis[n=5].trap",
+          "issue": "반대 진술 is not apt because introspection does not negate the recommendation to stop excessive worrying.",
+          "fix": "Use 무관 or an equivalent label for an unsupported alternative prescription."
+        }
+      ],
+      "verdict": "PASS_WITH_FIXES"
+    }
+  ]
+}
