@@ -1,4 +1,5 @@
 # CHANGELOG
+- fix(a11y)+test(r0): /text 리더·낱말 패널·진단 모달 axe(학습자 A, 읽기 전용) — 음성 칩·활성 낱말 hover 대비 수정 · 게시 게이트 음성/양성 테스트(권리·번역·미발행·미출시 저작·3인 검수 트리거 pglite) · R0 노출 콘텐츠 계보 감사(R0-CONTENT-AUDIT-20261112.md, 누락 11,131).
 - fix(a11y): R0 갭 #5 — RLS 역할 매트릭스(읽기 전용 SQL: RLS off 0 · anon 쓰기 정책 0 · 위험 표 0, R0-RLS-MATRIX-20261112.md) · R0 학습자 9경로 axe 스펙(tests/e2e-live/r0-a11y-learner-routes, 읽기 전용) · /dictate 주의 칩 대비(--warning-ink) · /library 진입 meta-refresh → 설정 307. 재실행 위반 0.
 - feat(map): 목표 계획·PLAN 편집기에 원인 확실성 표지(직접 확인 확정만 「원인 확인됨」, 나머지는 이유와 함께 「원인 불확실」 — 정성, 수치 없음 · causeOf) · 의심/제외 기록과 비독립 시도만이면 엔진·As-Is 확정 진단 0 반례 가드 · B04 live 단언 추가(미실행). R0 갭 #2·#7.
 - feat(r0): 이벤트 정합 읽기 전용 SQL 검사(학습 원장 중복·고아 0 · funnel_events 동일 행 28 FINDING, docs/final/review/R0-EVENT-INTEGRITY-20261112.md) · /admin/knowledge/product 시도 요약에 실사용 cohort 적용 · 4 타입 측정 계약(lib/learning/measurement-contract.ts)과 재생·노출 비산입 테스트.
