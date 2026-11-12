@@ -126,3 +126,10 @@ DRY(`J01_DRY=1`)는 쓰기 0(분석 이벤트 포함 브라우저 차단)으로 
 - 확인 과제 결과 화면은 주장·근거·관계 판정만 보인다. 고른 선지별 오답 피드백(§4 추가분)은 `/csat/practice` 경로에만 있다 — 문항 화면의 해설 극장(정답 공개)이 오답 설계를 보인다.
 - 쓰기 상한(RUN): task ≤1 · judgment ≤1 · reveal ≤1 · analytics ≤30 · 그 밖 0(화면이 여는 `PUT /api/csat/state` 는 막힌다 — 보내지 않음).
 - DRY 결과: `DRY_SELECTORS_PASS` — 문장 7개, 보낸 쓰기 0(막힌 것 analytics 7 · PUT /api/csat/state 1).
+
+### 7-3. 2022#20 Gold 확인(ai_review · 2026-11-12)
+- 대상: V0 진입 문항 `2022#20`(2022학년도 수능 · R-CLAIM) · 최신 발행 분석 **v5**(읽기 SQL).
+- Codex 독립 세션: [`j01-gold-codex-2022-20-20261112.json`](./j01-gold-codex-2022-20-20261112.json) — 풀이 **5** · 유일 · `csat_items.answer = csat_items_public.answer = 5` 와 일치 · **PASS_WITH_FIXES** · P0 0 · P1 1 · 검증기 OK.
+  - P1: `choice_analysis[n=2].why_tempting` 이 첫 문장 표현을 「business goals」로 적었으나 지문은 **business objectives**. 의미는 같고 정답·기각 논리에는 영향 없음 — 해설 극장의 ② 「끌리는 이유」 한 줄에 그대로 보인다.
+- Claude(같은 세션 · 참고): 정답 5 동의, 같은 P1 동의, 그 밖 결함 미발견.
+- 판단: **P0 없음 · 정답 일치 → V0 진행 가능**(조건부 승인 조건 충족). P1 교정은 v6 + 페르소나 리뷰 3행이 필요한 DB 쓰기라 V0 와 분리한 선택 후속(별도 승인).

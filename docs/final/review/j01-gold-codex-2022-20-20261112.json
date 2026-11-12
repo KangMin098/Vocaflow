@@ -1,0 +1,21 @@
+{
+  "reviewer": "codex",
+  "kind": "ai_review",
+  "items": [
+    {
+      "id": "2022#20",
+      "solved_answer": 5,
+      "unique": true,
+      "answer_matches": true,
+      "defects": [
+        {
+          "severity": "P1",
+          "field": "choice_analysis[n=2].why_tempting",
+          "issue": "첫 문장의 표현을 'business goals'라고 하며 그대로 옮겨진 것처럼 보인다고 설명하지만, 실제 첫 문장의 표현은 'business objectives'이다. 의미는 유사하지만 지문의 실제 어구를 잘못 제시한다.",
+          "fix": "'첫 문장의 business goals'를 '첫 문장의 business objectives'로 수정한다."
+        }
+      ],
+      "verdict": "PASS_WITH_FIXES"
+    }
+  ]
+}
