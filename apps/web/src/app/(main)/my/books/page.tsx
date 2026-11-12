@@ -10,6 +10,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { isReadingDoneStatus } from '@/lib/library/reading-lifecycle';
 import { BooksReadFailure } from './BooksReadRetry';
+import { summarizeWithdrawnBook, type OwnChapterRow, type WithdrawnBookSummary } from '@/lib/library/withdrawn';
+import { fetchSimilarPublishedBooks } from '@/lib/library/withdrawn-queries';
+import { WithdrawnBookCard, SimilarBooks } from '@/components/library/WithdrawnBook';
 
 export const metadata = {
   title: 'BookVault',
@@ -33,6 +36,9 @@ interface EnrolledBookRow {
   status: string;
   chapter_idx: number | null;
   updated_at: string | null;
+  title?: string | null;
+  cefr_level?: string | null;
+  /** null — RLS 가 숨긴 회수(발행 해제) 도서. 조회 오류와 다르다(WP-A) */
   library_books: {
     id: string;
     title: string;
@@ -43,7 +49,7 @@ interface EnrolledBookRow {
     book_v_level: number | null;
     chapter_count: number | null;
     word_count: number | null;
-  };
+  } | null;
 }
 
 type ChapterStatus = 'completed' | 'in_progress' | 'not_started' | 'other';
@@ -107,7 +113,9 @@ async function BookList() {
       status,
       chapter_idx,
       updated_at,
-      library_books!inner (
+      title,
+      cefr_level,
+      library_books (
         id, title, author, cefr_level, cefr_band, book_v_level, chapter_count, word_count
       )
     `,
@@ -126,11 +134,19 @@ async function BookList() {
   }
 
   const bookMap = new Map<string, BookSummary>();
+  // 원본이 보이지 않는 책 — 내 texts 행으로만 기록을 만든다(빼 버리면 읽던 책이 말없이 사라진다)
+  const withdrawnRows = new Map<string, OwnChapterRow[]>();
 
   for (const row of data as unknown as EnrolledBookRow[]) {
     const lbId = row.library_book_id;
     const lb = row.library_books;
-    if (!lbId || !lb) continue;
+    if (!lbId) continue;
+    if (!lb) {
+      const list = withdrawnRows.get(lbId) ?? [];
+      list.push({ title: row.title, chapter_idx: row.chapter_idx, status: row.status, updated_at: row.updated_at, cefr_level: row.cefr_level });
+      withdrawnRows.set(lbId, list);
+      continue;
+    }
     if (!bookMap.has(lbId)) {
       bookMap.set(lbId, {
         id: lb.id,
@@ -179,6 +195,24 @@ async function BookList() {
   }
 
   const books = Array.from(bookMap.values());
+  const withdrawn = Array.from(withdrawnRows.entries())
+    .map(([id, rows]) => summarizeWithdrawnBook(id, rows, isReadingDoneStatus))
+    .filter((b): b is WithdrawnBookSummary => b !== null);
+  const withdrawnLevel = withdrawn.find((b) => b.cefrLevel)?.cefrLevel ?? null;
+  const similar = withdrawn.length > 0 ? await fetchSimilarPublishedBooks(client, withdrawnLevel) : [];
+  const withdrawnSection =
+    withdrawn.length > 0 ? (
+      <WithdrawnSection books={withdrawn} similar={similar} level={withdrawnLevel} />
+    ) : null;
+
+  if (books.length === 0 && withdrawn.length > 0) {
+    return (
+      <>
+        <Hero stats={{ totalBooks: 0, completedBooks: 0, inProgressChapters: 0 }} />
+        {withdrawnSection}
+      </>
+    );
+  }
 
   if (books.length === 0) {
     return (
@@ -210,7 +244,39 @@ async function BookList() {
           </li>
         ))}
       </ul>
+      {withdrawnSection}
     </>
+  );
+}
+
+function WithdrawnSection({
+  books,
+  similar,
+  level,
+}: {
+  books: WithdrawnBookSummary[];
+  similar: Awaited<ReturnType<typeof fetchSimilarPublishedBooks>>;
+  level: string | null;
+}) {
+  return (
+    <section aria-labelledby="withdrawn-books" data-withdrawn-section className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <h2 id="withdrawn-books" className="break-keep font-display text-[17px] font-[700] text-[var(--t1)]">
+          회수된 책 {books.length}권
+        </h2>
+        <p className="break-keep text-[13px] text-[var(--t2)]">
+          제공이 끝난 책이에요. 내가 읽은 장과 담은 단어는 내 기록에 남아 있어요.
+        </p>
+      </div>
+      <ul role="list" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {books.map((b) => (
+          <li key={b.bookId}>
+            <WithdrawnBookCard book={b} />
+          </li>
+        ))}
+      </ul>
+      <SimilarBooks books={similar} level={level} />
+    </section>
   );
 }
 

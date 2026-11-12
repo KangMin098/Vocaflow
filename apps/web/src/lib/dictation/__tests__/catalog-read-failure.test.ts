@@ -84,3 +84,11 @@ describe('fetchDictationCatalog — StrictRead', () => {
     expect(await fetchDictationCatalog(fake(tables as Record<string, Res | Res[]>), 'u-1')).toEqual({ ok: false })
   })
 })
+
+describe('회수된 도서(WP-A) — 오류 없이 원본이 보이지 않으면 시작할 수 없는 항목을 목록에 두지 않는다', () => {
+  it('library_books 가 그 도서를 돌려주지 않으면 빠진다(오류 아님 · 던지지 않음)', async () => {
+    const other = { ...CHAPTER, id: 't2', library_book_id: 'b2' }
+    const items = await fetchDictationBooks(fake({ texts: OK([CHAPTER, other]), library_books: OK([BOOK]) }), 'u-1')
+    expect(items.map((i) => i.bookId)).toEqual(['b1'])
+  })
+})
