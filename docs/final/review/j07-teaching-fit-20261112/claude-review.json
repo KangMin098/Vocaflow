@@ -1,0 +1,18 @@
+{"schema":"vocaflow.j07-teaching-fit-review/1","agent":"claude","model":"claude-opus-5-5","session_note":"Claude Code 단일 세션에서 BRIEF.md와 items.json만 직접 읽고 독립 판정함. 제작에 참여하지 않았으며 다른 검수 결과는 참조하지 않음. AI 검수이며 사람 검수가 아님.",
+ "pack_sha256":"b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3","human_review_claimed":false,
+ "items":[
+  {"id":"r5-cm-teach-1","role":"model_explanation","verdict":"pass",
+   "criteria":{"D1":"pass","D2":"pass","D3":"pass","D4":"pass","D5":"pass","D6":"pass"},
+   "defects":[
+    {"criterion":"D4","severity":"P2","location":"teach[5]","issue":"'출제자는 정답을 본문 표현 그대로 쓰지 않고'는 단정형이라 본문 표현을 그대로 쓴 선택지는 무조건 오답이라는 과잉 일반화를 낳을 수 있다.","proposed_fix":"정답 ①은 4번(주장)과 7번(다시 말하기)의 공통 의미를 우리말로 바꿔 쓴 것이다. 출제자는 정답을 본문 표현 그대로 쓰기보다 '다음에 배울 지점'처럼 바꿔 쓰는 경우가 많다."},
+    {"criterion":"D5","severity":"P2","location":"teach[2]","issue":"'다른 문장들의 이유가 되는 대상'이라는 표현이 어색해 주장-근거 관계가 한 번에 읽히지 않는다.","proposed_fix":"'In fact'(4번) 뒤에서 필자가 가장 말하고 싶은 판단이 나온다: 연습 중 실수는 가장 쓸모 있는 정보다. 나머지 문장들은 이 판단을 뒷받침하거나 다시 말한다."}
+   ],
+   "note":"body.sentences 0~6, stem, choices 5개, teach 7단계의 text·sentences, gold(answer·claim·claimRestated·support·supportDisputed·opposed·relationProbe·gist·distractors) 전부 직접 읽음. 화면 번호(3·4·5·6·7·2번)와 0-based 인덱스 대응 확인, 오답 설계 설명이 distractors와 일치. Yet 문장을 예고로, 5번을 이유·6번을 예시로 설명한 것이 지문 논리와 일치."},
+  {"id":"r5-cm-guided-1","role":"guided_practice","verdict":"pass",
+   "criteria":{"D1":"pass","D2":"pass","D3":"pass","D4":"pass","D5":"pass","D6":"pass"},
+   "defects":[
+    {"criterion":"D3","severity":"P2","location":"hints[1]","issue":"두 번째 힌트가 질문형이 아니라 결론(근거라는 판정)을 진술해 학습자 스스로 주장/근거를 가르는 사고 기회를 줄인다.","proposed_fix":"증발과 그늘 이야기(3~4번)는 그 자체가 필자의 결론일까요, 아니면 어떤 판단을 받쳐 주는 설명일까요?"},
+    {"criterion":"D6","severity":"P2","location":"hints","issue":"'by contrast'(6번, 에어컨) 문장의 역할을 다루는 단서가 없어 선택지 ④(에너지 절약)로 끌리는 학습자를 돕지 못한다. 공급을 막지는 않음.","proposed_fix":"마지막 문장이 앞의 판단을 도시의 선택으로 다시 말하는지 확인하세요. 6번의 에어컨은 나무와 대조하려고 나온 것인지, 새 주장인지도 따져 보세요."}
+   ],
+   "note":"body.sentences 0~6, stem, choices 5개, hints 3개, gold(answer·claim·claimRestated·support·supportDisputed·opposed·relationProbe·gist·distractors) 전부 직접 읽음. hints 순서가 주장(For this reason)→근거→재진술로 단계적이며 gold claim 4·support 2,3·claimRestated 6과 일치. 첫 힌트는 주장 문장 위치만 가리키고 정답 선택지 ③의 표현을 누설하지 않음. hints에 화면 번호 없음."}
+ ]}

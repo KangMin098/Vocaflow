@@ -1,0 +1,55 @@
+{
+  "schema": "vocaflow.j07-teaching-fit-review/1",
+  "agent": "codex",
+  "model": "GPT-6",
+  "session_note": "제작에 참여하지 않은 이 Codex 세션에서 BRIEF.md 전체와 items.json의 두 문항 전체를 직접 읽고 축 D를 독립 판정했다. 다른 검수자의 판정은 참조하지 않았다. AI 검수이며 사람 검수나 실제 학습 효과 검증을 주장하지 않는다.",
+  "pack_sha256": "b16b145139ae0f2c0b770b24f1918d198d2f0a79100dab6681de92fb9533aba3",
+  "human_review_claimed": false,
+  "items": [
+    {
+      "id": "r5-cm-teach-1",
+      "role": "model_explanation",
+      "verdict": "fail",
+      "criteria": {
+        "D1": "pass",
+        "D2": "pass",
+        "D3": "pass",
+        "D4": "pass",
+        "D5": "pass",
+        "D6": "fail"
+      },
+      "defects": [
+        {
+          "criterion": "D6",
+          "severity": "P1",
+          "location": "body.teach[1].text",
+          "issue": "3번 Yet 문장을 '아직 이유를 대지 않은 예고'로만 설명하면 실제로 제시된 판단을 놓치게 한다. 이 문장은 쉬운 과제만 실수 없이 반복하는 연습은 배움이 적다는 실질적 판단으로, 앞의 실수 회피 태도를 반박한다. 4번을 중심 주장으로 잡는 것은 적절하지만, 그 사실이 3번을 단순 예고로 만들지는 않는다. 담화 신호 뒤 문장의 실제 내용을 읽고 논리 관계를 판단하도록 고쳐야 한다.",
+          "proposed_fix": "'Yet'(3번)에서 앞의 실수 회피 태도를 반박한다. 쉬운 과제만 실수 없이 반복하면 배우는 것이 적다는 판단이다. 이어지는 4번은 실수가 유용한 정보라는 중심 주장을 직접 제시한다. 전환 신호를 찾은 뒤에는 그 문장이 실제로 무엇을 말하는지도 확인하자."
+        },
+        {
+          "criterion": "D5",
+          "severity": "P2",
+          "location": "body.teach[2].text",
+          "issue": "'다른 문장들의 이유가 되는 대상'은 주장과 근거의 관계를 이해하기에 어색한 표현이다. 뒤의 이유와 예시가 이 주장을 뒷받침한다는 관계를 직접 표현하면 더 명확하다. 전체 이해를 막을 정도는 아니다.",
+          "proposed_fix": "'In fact'(4번) 뒤에서 필자가 가장 말하고 싶은 판단이 나온다: 연습 중 실수는 매우 유용한 정보다. 뒤의 5번과 6번은 이 판단을 뒷받침하는 이유와 예시다."
+        }
+      ],
+      "note": "body.sentences[0..6]의 영어 원문 7문장, stem, choices[0..4] 전부, teach[0..6]의 step·text·sentences 전부와 gold 전체(answer, claim, claimRestated, support, supportDisputed, opposed, relationProbe, gist, distractors의 choice·design·why)를 직접 읽었다. 화면 번호 3·4·5·6·7과 0-based 참조를 대조했다. 신호→주장→이유/예시→재진술→정오답 설계의 시범은 갖췄고 번호 및 명시적 gold 대응은 맞는다. 다만 teach[1]의 Yet 문장 기능 설명은 공급 전에 수정해야 한다. supportDisputed[2]의 근거 포함 여부를 새로 확정하거나 gold를 수정하는 판정은 하지 않았다."
+    },
+    {
+      "id": "r5-cm-guided-1",
+      "role": "guided_practice",
+      "verdict": "pass",
+      "criteria": {
+        "D1": "pass",
+        "D2": "pass",
+        "D3": "pass",
+        "D4": "pass",
+        "D5": "pass",
+        "D6": "pass"
+      },
+      "defects": [],
+      "note": "body.sentences[0..6]의 영어 원문 7문장, stem, choices[0..4] 전부, hints[0..2] 전부와 gold 전체(answer, claim, claimRestated, support, supportDisputed, opposed, relationProbe, gist, distractors의 choice·design·why)를 직접 읽었다. teach는 이 문항에 없다. 첫 힌트는 For this reason이 설명을 판단으로 잇는 관계를 찾게 하며 정답 선택지의 기반 시설 판단을 그대로 알려 주지 않는다. 다음 힌트는 증발·그늘을 뒷받침 기제로 구분하고, 마지막 힌트는 도시의 선택으로 재진술되는지 학습자가 확인하게 한다. 각각 gold의 claim[4], support[2,3], claimRestated[6]과 대응하며, 관찰·기제만 담은 선택지와 중심 판단을 구분하는 데 적합하다. 담화 신호와 주장/근거 및 재진술 구분은 다른 글에도 적용 가능하고 문구는 짧고 명확하다."
+    }
+  ]
+}

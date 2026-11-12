@@ -1,0 +1,14 @@
+{
+  "schema": "vocaflow.j07-teaching-fit-proposal/1",
+  "status": "PROPOSAL_ONLY — 팩 바이트(b16b1451…, set v4.2)는 결정에 결속돼 있어 수정하지 않았다. 반영하면 새 set 판본 · 재등록 · 재검수(B·C·D) · 새 권리 결정이 필요하다.",
+  "human_review_claimed": false,
+  "r5-cm-teach-1": [
+    {"location": "body.teach[1].text", "severity": "P1", "source": "codex D6", "replace_with": "'Yet'(3번)에서 앞의 실수 회피 태도를 반박한다. 쉬운 과제만 실수 없이 반복하면 배우는 것이 적다는 판단이다. 이어지는 4번은 실수가 유용한 정보라는 중심 주장을 직접 제시한다. 전환 신호를 찾은 뒤에는 그 문장이 실제로 무엇을 말하는지도 확인하자."},
+    {"location": "body.teach[2].text", "severity": "P2", "source": "codex D5 + claude D5", "replace_with": "'In fact'(4번) 뒤에서 필자가 가장 말하고 싶은 판단이 나온다: 연습 중 실수는 가장 쓸모 있는 정보다. 뒤의 5번과 6번은 이 판단을 뒷받침하는 이유와 예시다."},
+    {"location": "body.teach[5].text", "severity": "P2", "source": "claude D4", "replace_with": "정답 ①은 4번(주장)과 7번(다시 말하기)의 공통 의미를 우리말로 바꿔 쓴 것이다. 출제자는 정답을 본문 표현 그대로 쓰기보다 '다음에 배울 지점'처럼 바꿔 쓰는 경우가 많다."}
+  ],
+  "r5-cm-guided-1": [
+    {"location": "body.hints[1]", "severity": "P2", "source": "claude D3", "replace_with": "증발과 그늘 이야기(3~4번)는 그 자체가 필자의 결론일까요, 아니면 어떤 판단을 받쳐 주는 설명일까요?"},
+    {"location": "body.hints[2]", "severity": "P2", "source": "claude D6", "replace_with": "마지막 문장이 앞의 판단을 도시의 선택으로 다시 말하는지 확인하세요. 6번의 에어컨은 나무와 대조하려고 나온 것인지, 새 주장인지도 따져 보세요."}
+  ]
+}
