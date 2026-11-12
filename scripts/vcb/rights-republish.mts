@@ -21,6 +21,7 @@ import { getBlueprint, type BlueprintParams } from '@/lib/vcb/compose/blueprints
 import { PASS_THRESHOLD } from '@/lib/vcb/compose/evaluate'
 import { composedSetRow, toSharedWords } from '@/lib/vcb/compose/publish'
 import { themedRepublishSql, type RepublishOptions, type ThemedRepublishEntry } from '@/lib/vcb/compose/republish-sql'
+import { meaningProvenance } from '@/lib/vcb/compose/meaning-provenance'
 import { fetchPublishedWords } from '@/lib/vcb/compose/resolve'
 import { dryRunRecipe } from '@/lib/vcb/compose/run'
 import type { Recipe } from '@/lib/vcb/compose/types'
@@ -50,6 +51,8 @@ const rightsPath = arg('rights') ?? 'docs/final/review/vocab-shelf-rights-202611
 const outJson = arg('out-json') ?? 'docs/final/review/vocab-shelf-rights-20261112.dryrun.json'
 const outSql = arg('out-sql') ?? 'docs/final/review/vocab-shelf-rights-20261112.sql'
 const now = arg('now') ?? new Date().toISOString()
+// 사용자가 「출처 미확인 뜻풀이 공개 위험 감수」를 대화에서 결정했을 때만 켠다. 기본은 막는다.
+const acceptUnverifiedMeanings = argv.includes('--accept-unverified-meanings')
 const MARKER = 'rights_republish_20261112'
 const OLD_MARKERS: Array<{ key: string; value: string }> = [
   { key: 'c102_unpublished', value: '20261112:no-rights-record' },
@@ -183,12 +186,22 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
     removed: before.filter((w) => !a.has(w)),
   }
   const card = result.scorecard
+  // 표현 데이터(뜻·예문·관계어)는 사전 행에서 복사된다 — 목록 권리와 별도로 낱말마다 사전 행 source 를 확인한다.
+  const sourceByWord = new Map<string, string | null>()
+  for (let i = 0; i < after.length; i += 500) {
+    const { data: dict, error: dErr } = await client.from('shared_dictionary').select('word, source').in('word', after.slice(i, i + 500))
+    if (dErr) throw new Error(`사전 출처 조회 실패: ${dErr.message}`)
+    for (const d of (dict ?? []) as { word: string; source: string | null }[]) sourceByWord.set(d.word, d.source)
+  }
+  const meaning = meaningProvenance(after, sourceByWord)
   const blocked =
     after.length === 0
       ? '빈 세트'
       : !card.passed || card.total < PASS_THRESHOLD
         ? `채점 미달 total=${card.total.toFixed(3)} blockers=${card.blockers.join('; ')}`
-        : null
+        : !meaning.passed && !acceptUnverifiedMeanings
+          ? `뜻풀이 출처 미확인 ${meaning.total - meaning.verified}/${meaning.total} ${JSON.stringify(meaning.unverified_by_source)}`
+          : null
   report.push({
     old_id: old.id,
     slug,
@@ -197,6 +210,7 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
     next_version: nextVersion,
     status: blocked ? 'blocked' : 'ready',
     reason: blocked,
+    meaning_provenance: meaning,
     scorecard: { total: card.total, passed: card.passed, blockers: card.blockers, warnings: card.warnings },
     diff,
   })
