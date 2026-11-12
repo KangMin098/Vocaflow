@@ -74,7 +74,8 @@ function watch(page: Page, appOrigin: string, log: WriteLog): () => void {
 function assertNoWrites(log: WriteLog): void {
   expect(log.deletes, 'DELETE 요청이 나갔다').toBe(WRITE_CAPS.deletes)
   expect(log.rest, 'Supabase REST 쓰기가 나갔다').toEqual({})
-  // rpc 는 읽기 함수(STABLE)도 POST 라 여기서 실패로 삼지 않는다 — evidence 에 이름 · 횟수를 남겨 사람이 대조한다.
+  // rpc — 읽기 함수도 POST 라 구분이 안 된다. 이 화면들은 지금까지 rpc 0 이었다(증거) — 하나라도 나가면 실패로 보고 사람이 대조한다(2026-11-12 Codex 지적).
+  expect(log.rpc, 'Supabase RPC POST 가 나갔다(읽기 함수인지 대조 필요)').toEqual({})
   expect(log.apiPost, '/api/* POST 가 나갔다').toEqual({})
   expect(log.serverAction.length, `server action POST 가 나갔다: ${log.serverAction.join(', ')}`).toBe(WRITE_CAPS.serverAction)
 }
@@ -308,7 +309,7 @@ test.describe('B05 FAKE-DEVICE — 마이크 허용 녹음 프레임 · 예시 �
       { name: 'server_action', cap: 0, match: (m, _u, h) => m === 'POST' && !!h['next-action'] },
       { name: 'rest_write', cap: 0, match: (m, u) => m !== 'GET' && m !== 'HEAD' && new URL(u).pathname.includes('/rest/v1/') },
     ])
-    ev.record('write-guard', 'PASS', { note: '상한 0 — 막힌 요청 수(blocked)는 앱이 쓰려 한 횟수다. 실제 전송(sent)은 0 이어야 한다.', guard })
+    ev.record('write-guard', 'SKIP', { note: '설치됨 — 판정은 실행 끝(finally)에서 guard.sent 전부 0 단언 뒤 기록한다.', guard })
     await ctx.grantPermissions(['microphone'], { origin })
     await ctx.addInitScript(instrument)
     const page = await ctx.newPage()
@@ -398,9 +399,11 @@ test.describe('B05 FAKE-DEVICE — 마이크 허용 녹음 프레임 · 예시 �
       }
     } finally {
       unwatch()
-      ev.record('writes', 'PASS', { observed: log, caps: WRITE_CAPS })
       try {
         assertNoWrites(log)
+        expect(Object.values(guard.sent).every((n) => n === 0), `차단 장치가 쓰기를 보냈다: ${JSON.stringify(guard.sent)}`).toBe(true)
+        ev.record('write-guard', 'PASS', { note: '상한 0 · 실제 전송 0 단언 통과(blocked 는 앱이 쓰려 한 횟수)', guard })
+        ev.record('writes', 'PASS', { observed: log, caps: WRITE_CAPS })
       } catch (e) {
         ev.record('writes', 'FAIL', { observed: log, caps: WRITE_CAPS })
         throw e
@@ -467,11 +470,12 @@ test.describe('B05 FAKE-DEVICE — 파일 입력 마이크: 무음 → 비교 �
           await ev.shot(page, `${name}-recording`)
           const st = await readState(page)
           await then(page)
-          ev.record(`${name}-writes`, 'PASS', { observed: log, guard })
           return st
         } finally {
           unwatch()
           assertNoWrites(log)
+          expect(Object.values(guard.sent).every((n) => n === 0), `차단 장치가 쓰기를 보냈다: ${JSON.stringify(guard.sent)}`).toBe(true)
+          ev.record(`${name}-writes`, 'PASS', { observed: log, guard })
           await ctx.close()
         }
       } finally {

@@ -135,3 +135,10 @@ B 는 승인이 아니라 **판단**이며 거절·보류 문항은 팩에서 �
 - 추가: R5 학습계획 확정 `learner_workspace_plan` +1(「자료 받기」 잠금 해제 전제) · 풀이 저장 `learning_task_attempts` +1.
 - 기존: workspace_content_delivery ≤8 · workspace_delivery_attempt ≤8 · funnel ≤30(브라우저 차단). 삭제 없음. 실행 순서: 사람 결정(사용자 클릭) → qualify → release → V0 1회.
 - 2026-11-12 DRY: 셀렉터 「자료 받기」 까지 도달 · 실제 쓰기 0 · 발행 전(자격 0 · 승인 0) 확인.
+
+## B05 수용 기록 (2026-11-12 · 사용자 결정 「AI 검증으로 수용」)
+
+- 판정: **AI_VERIFIED(실기기 미확인)** — LIVE_VERIFIED 아님.
+- 근거: 가상 장치 실행 증거(예시음 재생 · 마이크 녹음 · 무음 → 점수 대신 「비교 불가」 안내 · 영어 발화 파일 비무음 캡처 · 쓰기 0) + Codex 독립 정적 검수 pass(AI_VERIFIED 한정) [b05-codex-review-20261112.json](./b05-codex-review-20261112.json).
+- Codex 지적 러너 지름길 3건 수정 후 재실행 PASS: write-guard 를 실행 끝 guard.sent=0 단언 뒤 기록 · 파일 경로 writes 를 단언 뒤 기록 · RPC POST 도 쓰기로 실패 처리.
+- 미입증(실기기 필요): 실제 스피커 청취 · 실제 마이크 수음 · 받아쓰기 시스템 음성 다시 듣기/정지 · 유효 발화 뒤 점수·인식 문장·억양선 표시 · 받아쓰기 전체 입력 흐름.

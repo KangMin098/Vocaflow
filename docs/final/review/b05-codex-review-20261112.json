@@ -1,0 +1,73 @@
+{
+  "reviewer": "Codex (ai_review; 제공된 원본 증거 4건과 러너의 독립 정적 검수, 사람·실기기 확인 및 재실행 아님)",
+  "verdict": "pass",
+  "proves": [
+    {
+      "check": "예시 음성의 Web Audio 버퍼 재생 경로",
+      "ok": true,
+      "why": "b05-audio-mic-20261111.evidence.json 및 -232105, -232154의 b1: 각각 duration 1.57894/1.55573/1.61377초, clockAdvanced 1.592/1.56/1.632초, RMS 0.07822/0.08044/0.07926, running. 러너 135–152, 330–344행은 원본 start 호출과 ended 이벤트를 관찰하고 길이 >0.3초, 시간 진행 >=90%, RMS >0.001을 실제 단언한다. 항상 통과하는 상수 비교가 아니다. 소스 노드의 재생 진행만 입증하며 스피커 연결·출력·영어 내용·청취 품질은 입증하지 않는다."
+    },
+    {
+      "check": "가짜 마이크 프레임과 MediaRecorder 데이터 생성",
+      "ok": true,
+      "why": "위 3건의 a: 프레임 66/68/67, 비무음 26/33/30, recorderBytes 44714/43748/43748. 러너 107–130, 155–167, 346–370행은 MediaStreamSource 분석과 원본 MediaRecorder의 dataavailable을 관찰하고 sources >=1, frames >=10, nonSilentFrames >=10, started >=1, bytes >0을 단언한다. 장치 이름만으로 통과하지 않는다. 실제 마이크나 사람 목소리 녹음·재생 품질의 증거는 아니다."
+    },
+    {
+      "check": "디지털 무음 입력의 비교 불가 안내",
+      "ok": true,
+      "why": "b05-audio-file-20261111-235624.evidence.json의 c: 87프레임 모두 무음, maxRms 0, recorderBytes 1146. 완료 클릭 뒤 비교 불가 안내와 점수·기록 미반영 문구가 확인되고 지정된 높은 점수 문구가 없다. 러너 484–500행은 안내의 실제 가시성 및 프레임·본문 조건을 단언한다. unavailableNotice=true는 앞선 toBeVisible 성공 이후 설정되므로 그 자체로 무조건 통과 지름길은 아니다. 모든 숫자 점수나 모든 저장 표시의 부재까지 검증하는 것은 아니다."
+    },
+    {
+      "check": "영어 발화 파일로 지정된 입력의 비무음 캡처",
+      "ok": true,
+      "why": "파일 증거 d: 87프레임 중 비무음 48, maxRms 0.2467, recorderBytes 41144. 러너 507–520행의 프레임 >=10, 비무음 >=10, bytes >0 단언을 충족한다. 이는 speech-chapter3.wav로 지정된 입력의 에너지와 녹음 바이트를 입증한다. WAV 원본·내용·해시는 이 폴더에 없으므로 영어 발화라는 의미적 내용이나 SAPI Zira 생성 출처는 독립 확인되지 않았다."
+    },
+    {
+      "check": "영어 음성 인식·전사 성공",
+      "ok": false,
+      "why": "파일 증거 d의 recognition은 created=1, starts=0, results=0, lastTranscript 빈 문자열이다. 러너 dok는 recognition을 단언하지 않으며 결과 0을 허용한다. d-speech-frames PASS를 영어 인식 성공으로 해석할 수 없다."
+    },
+    {
+      "check": "받아쓰기 시스템 음성 다시 듣기",
+      "ok": false,
+      "why": "3개 mic 증거 모두 b2-dictation-relisten=SKIP: 영어 시스템 음성이 없다는 앱 안내만 확인했다. 러너 376–397행의 speak/start/end/영어 음성/오류 없음 성공 분기는 실행 증거가 없다. SKIP은 PASS가 아니다."
+    },
+    {
+      "check": "관찰된 브라우저 요청의 쓰기 0",
+      "ok": true,
+      "why": "4개 증거의 observed에서 REST/RPC/API/server action/DELETE가 모두 비어 있거나 0이다. mic 3건 guard는 funnel_events·server_action 각 3건을 차단하고 sent는 0; 파일 c/d는 각 1건씩 차단하고 sent는 0이다. 러너 assertNoWrites는 완료된 REST/API/server action/DELETE를 검사한다. 이는 제공된 로그의 범위에서만 성립하며, 앱이 쓰기를 시도하지 않았다는 뜻이나 서버·DB 전체 쓰기 0의 증명은 아니다. guardWrites 구현과 로그인 helper는 제공되지 않아 차단 구현은 독립 검수하지 못했다."
+    },
+    {
+      "check": "전체 실행·서버·DB를 포함한 쓰기 0 보장",
+      "ok": false,
+      "why": "watch는 requestfinished만 집계하여 전송 뒤 실패하거나 아직 진행 중인 요청을 놓칠 수 있고, RPC POST는 assertNoWrites의 실패 조건에서 제외된다. 서버 내부 쓰기는 브라우저에서 보이지 않는다. openLearnerContext 호출은 guard와 watch 설치보다 앞서며, mic 실행에는 API 사전 차단 규칙이 없다. 따라서 제공된 빈 로그만으로 전체 범위의 쓰기 0을 확정할 수 없다."
+    }
+  ],
+  "notProvable": [
+    "실제 스피커·이어폰에서 EchoMatch와 받아쓰기 문장이 또렷하게 들리는지, 끊김·잡음·무음 여부.",
+    "실제 마이크 장치 선택·권한 창의 사람 조작·거부/재허용·사람 발화 수음과 녹음 내용의 품질. 자동 허용과 fake-device 실행은 이를 대체하지 않는다.",
+    "받아쓰기 설정에서 자료와 5문장을 선택하여 듣고 입력하고 결과에 도달하는 전체 수행. 러너는 기존 결과 링크를 이용하며 입력·완료 흐름을 실행하지 않는다.",
+    "받아쓰기 결과의 시스템 음성 다시 듣기와 정지 동작. 영어 음성 부재로 다시 듣기는 SKIP이고 정지 클릭 검사는 없다.",
+    "유효한 발화 완료 후 점수·기기가 인식한 참고문장·학습자 억양선 표시 및 다음 문장 수행. 유효 발화에서는 완료를 누르지 않았다. 가상 장치만으로 불가능한 것이라기보다 이번 실행에서 미검증인 화면 항목이다.",
+    "점수·인식 문자열·억양선이 실제 사람 발화와 일치하는지 및 학습 효과. 에너지·장치명·전사 문자열만으로 판정할 수 없다.",
+    "마이크 거부 안내의 재현: 체크리스트에는 이전 headed 실행을 언급하지만 해당 실행 증거는 제공된 4건에 없다.",
+    "저장·세션·시도 기록 계약의 실제 이행 및 DB 전체 무변경. 쓰기 차단 실행은 정상 저장 경로를 검증하지 않는다."
+  ],
+  "shortcutsFound": [
+    "핵심 b1/a/c/d 프레임·재생·무음 조건에서 항상 true인 통과식은 발견하지 않았다. 단, 검증 범위를 넘겨 PASS를 확대 해석하는 지름길은 경계해야 한다.",
+    "write-guard는 311행에서 설치 직후 PASS를 기록하며 guard.sent 자체에 대한 명시적 expect가 없다. 이 PASS는 차단 효과의 독립 단언이 아니다.",
+    "writes는 401행에서 PASS 기록 후 assertNoWrites 실패 시 FAIL로 고친다. 파일 경로의 470행도 assertNoWrites보다 먼저 PASS를 저장하며 실패 시 FAIL로 정정하지 않는다. 파일 evidence의 writes PASS만으로 테스트 전체 성공을 보장할 수 없다.",
+    "RPC는 기록만 하고 77행에서 실패 조건에서 제외한다. guardWrites가 차단한다는 전제와 해당 구현 확인 없이는 RPC 쓰기 0을 단언할 수 없다.",
+    "파일 d의 dok는 인식 starts/results를 검사하지 않는다. 418행의 '음성 인식이 시작된다' 설명은 실제 증거 starts=0과 맞지 않으며, d PASS는 비무음 캡처에 한정된다.",
+    "c의 highScoreLabel은 지정 문구 3개만 찾으며 scoreSaveNotice는 기록하지만 cok에 포함하지 않는다. 무음에 대한 모든 점수·저장 UI의 부재를 포괄적으로 단언하지 않는다.",
+    "b1의 pageErrors, a의 trackMuted/trackReadyState/trackIsFake는 기록만 한다. pageErrors가 있어도 b1ok에 의해 실패하지 않으므로 '앱 오류 없음' 전반을 보장하지 않는다."
+  ],
+  "risks": [
+    "판정 pass는 BRIEF의 2026-11-12 사용자 결정에 따른 AI_VERIFIED(실기기 미확인) 수용에만 적용한다. 기존 원장의 실제 듣기·녹음·받아쓰기 필수 수행이 입증되었거나 LIVE_VERIFIED가 되었다는 판정이 아니다.",
+    "가상 장치·자동 권한 허용·자동 재생 옵션은 실제 지원 브라우저/OS의 권한·장치·출력·음성 서비스 문제를 드러내지 못할 수 있다.",
+    "쓰기 차단으로 실제 앱 동작이 달라질 수 있다. 로그는 차단된 쓰기 시도를 명시하므로 정상 저장·오류 처리·서버 부작용은 별도 미검증이다.",
+    "실행 당시 소스 SHA·의존 helper·오디오 원본·스크린샷·전체 테스트 종료 결과가 이 폴더에 없어 현재 러너와 실행 산출물의 동일 버전 결속 및 결과의 완전성을 독립 보증할 수 없다.",
+    "본 검수는 제공 파일의 정적 검수다. 브라우저·실기기 재실행, DB 조회·쓰기 및 저장 계약 검증을 수행하지 않았다."
+  ],
+  "recommendation": "pass — 사용자 지정 범위의 AI_VERIFIED(실기기 미확인)로 수용하되 FAKE_DEVICE_EVIDENCE와 각 SKIP/미검증 항목을 그대로 보존한다. LIVE_VERIFIED 또는 원장 실제 기기 필수 조건 충족으로 승격하지 않는다. 실기기 검증은 B05-human-device-check-20261112.md의 4단계로 남긴다. 향후 러너 보강 시 write PASS를 검사 뒤 기록하고 실패 시 FAIL로 정정하며, guard 전송 카운터·RPC 정책·관찰 범위를 명시한다. 인식 성공·점수·억양선·정지는 별도 검사로 분리하고 무음 점수 부재 검사를 보강한다. 이번 요청에서는 검수 JSON 하나만 작성하며 원장·러너·DB를 수정하지 않는다."
+}
