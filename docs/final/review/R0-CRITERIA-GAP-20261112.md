@@ -411,3 +411,8 @@
   `UPDATE shared_word_sets SET is_published=true, curation_query=curation_query-'c102_unpublished' WHERE curation_query ? 'c102_unpublished';`
   `UPDATE library_books SET status='published', curation_metadata=curation_metadata-'c102_unpublished' WHERE curation_metadata ? 'c102_unpublished';`(published 전환 시 단어장 게시 트리거·전방 계보 검사 작동)
 - 참고: 「Twenty Years After」(J02 실환경 증거 책)도 이번 비공개 대상 — J02 증거는 보존, 새 학습자는 이 책을 받을 수 없음.
+
+### Cycle 6 — 계보 재결속 · 검토 수정 적용 (2026-11-12 · 사용자 승인)
+
+- 계보 재결속(SQL 5f5a138d…): 현재 단어 목록이 생산자 함수의 오늘 선택과 정확히 같은 세트만 run_ref 결속 — 도서 5,515 / 불일치 4,007 · 지문 106 / 173. 무결성 검사 0/0. 공개 지문 3편 content_hash 채움(sha256). 단어 내용 변경 0. 불일치 세트는 표식 유지(재생산 시 학습자 단어 변경 → 별도 결정).
+- Codex 검토 F1~F8 수정 마이그레이션 20261112160000(SHA 8a55fcfa…): anon/authenticated TRUNCATE 회수(잔여 0), funnel_events·적격 캐시 직접 쓰기 회수(읽기·RPC 유지 확인), 계보 예외를 기존 표식 행으로 한정·표식 동결, 빈 단어장 차단, dedup 뷰·함수 경로·임시 테이블 한정. PGlite 10 + 기존 17 통과.
