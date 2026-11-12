@@ -11,7 +11,10 @@
 // 인증: 사용자 세션(signInWithPassword)만. service_role 은 쓰지 않는다.
 //   register · qualify · release = 개발 검수 계정 VFC_STORY_DEV_REVIEWER_EMAIL/PASSWORD(파일 경로로 dotenv 로드 · 값 출력 없음)
 //   human = 사람 본인 계정 J07_HUMAN_EMAIL / J07_HUMAN_PASSWORD(프로세스 환경) · VFC_STORY_DEV_* 계정이면 거부 · p_attest 'human-reviewed'
-// 재실행 안전: 이미 기록된 항목은 건너뛴다(등록 ref · 결정(kind, ref, revision, subject) · 자격(ref, revision, annotation) · 승인(자격, scope)).
+// 재실행 안전: 이미 기록된 항목은 건너뛴다(등록 ref · 결정(kind, ref, revision, subject) · 자격(ref, revision, annotation, 같은 축) · 승인(자격, scope)).
+// 자격 축: j07QualificationAxes — 근거 id 가 있는 축만 pass. 교수 역할 D(교수 적합성)는 --teaching-fit <id>=<근거 id>[,…] 로만 들어온다
+//   (DB 사람 결정 종류는 rights · gold 뿐이다). 현재 자격의 축이 계획과 다르면 p_supersedes 로 대체 행 1개(content_qualification_record ·
+//   unique(supersedes) — 행마다 한 번). qualify --commit · release --commit 은 fq_role_ok 미러(fqRoleOk)가 하나라도 거부하면 쓰기 전에 멈춘다.
 // 삭제 없음. 잘못된 결정은 content_human_decision_revoke 로 철회 행(별도 승인) — 이 러너는 철회도 하지 않는다.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -19,7 +22,7 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { config as dotenv } from 'dotenv'
 import {
-  DEV_ACCOUNT_EMAIL, J07_FILE_SHA256, J07_SET_REVISION, STAGES, STAGE_CAPS, scopeItems, stageCalls,
+  DEV_ACCOUNT_EMAIL, J07_FILE_SHA256, J07_SET_REVISION, STAGES, STAGE_CAPS, fqRoleOk, releaseBlockers, sameAxes, scopeItems, stageCalls,
 } from '../../../apps/web/src/lib/csat/authored/j07-c-bundle.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
@@ -33,6 +36,12 @@ const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : un
 const stage = opt('--stage')
 const commit = argv.includes('--commit')
 const note = opt('--note') ?? null
+/** --teaching-fit r5-cm-teach-1=<근거 id>,r5-cm-guided-1=<근거 id> — 실제 교수 적합성 검수 기록이 있을 때만 */
+const teachingFitArg = Object.fromEntries((opt('--teaching-fit') ?? '').split(',').filter(Boolean).map((kv) => {
+  const i = kv.indexOf('=')
+  if (i <= 0 || !kv.slice(i + 1).trim()) { console.error('[j07-c-bundle] --teaching-fit 형식: <문항 id>=<근거 id>'); process.exit(1) }
+  return [`authored:${kv.slice(0, i).trim()}`, kv.slice(i + 1).trim()]
+}))
 
 function fail(msg) { console.error(`${TAG} ${msg}`); process.exit(1) }
 
@@ -46,10 +55,14 @@ async function main() {
   const { table, cap } = STAGE_CAPS[stage]
   console.log(`${TAG} stage=${stage} · ${commit ? 'COMMIT' : 'DRY-RUN'} · set ${J07_SET_REVISION} · file ${fileSha} · 문항 ${items.length} · 상한 ${table} ≤${cap}`)
 
+  for (const ref of Object.keys(teachingFitArg)) if (!items.some((s) => s.ref === ref && !s.assess)) fail(`--teaching-fit ${ref}: 범위의 교수 문항이 아니다`)
   if (!commit) {
     for (const s of items) console.log(`  ${s.ref} ${s.item.role} revision=${s.revision} gold_hash=${s.goldHash}`)
-    for (const c of stageCalls(stage, items, {}, note)) console.log(`\n# ${c.key}\n${c.rpc}(${JSON.stringify(c.args, null, 2)})`)
-    console.log(`\n${TAG} DRY-RUN — DB 접속 없음. 계획 ${stageCalls(stage, items, {}, note).length}행 ≤ 상한 ${cap}`)
+    const plan = stageCalls(stage, items, { teachingFit: teachingFitArg }, note)
+    for (const c of plan) console.log(`\n# ${c.key}\n${c.rpc}(${JSON.stringify(c.args, null, 2)})`)
+    console.log(`\n${TAG} DRY-RUN — DB 접속 없음. 계획 ${plan.length}행 ≤ 상한 ${cap}`)
+    // dry-run 에는 결정 id 가 없어 E · F 도 unknown 으로 보인다 — 커밋 때는 조회한 결정 id 로 채워진다. D 는 --teaching-fit 이 없으면 커밋 때도 unknown
+    if (stage === 'qualify') for (const b of releaseBlockers(plan)) console.log(`${TAG} 근거 없는 필수 축: ${b.ref} ${b.role} ${b.missing.join(',')}`)
     return
   }
 
@@ -97,12 +110,13 @@ async function main() {
     const gold = live.find((d) => d.kind === 'gold' && d.subject_hash === s.goldHash)?.id
     decisions[s.ref] = { rights, gold }
   }
-  const qRows = await sel(db.from('content_qualification').select('id, artifact_ref, artifact_revision, annotation_hash').eq('artifact_kind', 'authored_item').in('artifact_ref', refs))
+  const qRows = await sel(db.from('content_qualification').select('id, artifact_ref, artifact_revision, annotation_hash, role, axes').eq('artifact_kind', 'authored_item').in('artifact_ref', refs))
   const superseded = new Set((await sel(db.from('content_qualification').select('supersedes').in('supersedes', qRows.map((q) => q.id).concat(['00000000-0000-0000-0000-000000000000'])))).map((r) => r.supersedes))
   const qualifications = {}
+  const currentQ = {}
   for (const s of items) {
     const q = qRows.find((r) => r.artifact_ref === s.ref && r.artifact_revision === s.revision && r.annotation_hash === s.goldHash && !superseded.has(r.id))
-    if (q) qualifications[s.ref] = q.id
+    if (q) { qualifications[s.ref] = q.id; currentQ[s.ref] = q }
   }
   const approvals = new Set((await sel(db.from('content_release_approval').select('qualification_id, scope').in('qualification_id', Object.values(qualifications).concat(['00000000-0000-0000-0000-000000000000'])))).map((a) => `${a.scope}:${a.qualification_id}`))
 
@@ -116,15 +130,31 @@ async function main() {
   }[stage]
   if (pre.length) fail(`선행 단계 미완료: ${pre.join(', ')}`)
 
-  const calls = stageCalls(stage, items, { decisions, qualifications }, note)
+  // qualify: 현재 자격과 축이 같으면 건너뛰고, 다르면 그 행을 대체(p_supersedes — 정체성(종류 · ref · TASK · 역할)이 같아야 DB 가 받는다)
+  const supersedes = {}
+  if (stage === 'qualify') {
+    for (const c of stageCalls(stage, items, { decisions, teachingFit: teachingFitArg }, note)) {
+      const cur = currentQ[c.ref]
+      if (cur && !sameAxes(cur.axes, c.args.p_axes)) supersedes[c.ref] = cur.id
+    }
+  }
+  const calls = stageCalls(stage, items, { decisions, qualifications, teachingFit: teachingFitArg, supersedes }, note)
   const done = (c) => {
-    const s = items.find((x) => x.ref === c.ref)
     if (stage === 'register') return registered.has(c.ref)
     if (stage === 'human') return Boolean(c.key.startsWith('gold:') ? decisions[c.ref].gold : decisions[c.ref].rights)
-    if (stage === 'qualify') return Boolean(qualifications[s.ref])
+    if (stage === 'qualify') return Boolean(currentQ[c.ref]) && sameAxes(currentQ[c.ref].axes, c.args.p_axes)
     return approvals.has(`${c.args.p_scope}:${c.args.p_qualification}`)
   }
   const todo = calls.filter((c) => !done(c))
+  // fq_role_ok 미러 — release 가 거부할 자격은 쓰지 않고, 거부될 자격에는 승인을 시도하지 않는다(부분 기록 방지)
+  if (stage === 'qualify') {
+    const blocked = releaseBlockers(todo)
+    if (blocked.length) fail(`qualify 거부 — release 에서 'required axes not pass' 가 될 행: ${blocked.map((b) => `${b.ref}(${b.role}: ${b.missing.join(',')} 근거 없음)`).join(' · ')}`)
+  }
+  if (stage === 'release') {
+    const bad = items.filter((s) => !fqRoleOk(currentQ[s.ref]?.axes, s.item.role)).map((s) => `${s.ref}(${s.item.role})`)
+    if (bad.length) fail(`release 거부 — 현재 자격 축이 역할 필수를 못 채운다: ${bad.join(' · ')} — 근거를 갖춰 qualify 로 대체 행을 먼저 쓴다`)
+  }
   if (todo.length > cap) fail(`실행 ${todo.length}행 > 상한 ${cap} — 중단`)
   const before = await count()
   console.log(`${TAG} ${table} before=${before} · 계획 ${calls.length} · 건너뜀(기록됨) ${calls.length - todo.length} · 실행 ${todo.length}`)
@@ -136,7 +166,7 @@ async function main() {
         : c.rpc === 'content_qualification_record' ? await db.rpc('content_qualification_record', c.args)
           : await db.rpc('content_release_approve', c.args)
     if (r.error) fail(`${c.key} ${c.rpc} 실패: ${r.error.message} — 앞선 행은 유지됨(삭제 없음) · 재실행하면 이어서 진행`)
-    console.log(`  ✓ ${c.key} → ${typeof r.data === 'string' ? r.data : JSON.stringify(r.data)}`)
+    console.log(`  ✓ ${c.key}${c.args.p_supersedes ? ` (supersedes ${c.args.p_supersedes})` : ''} →${typeof r.data === 'string' ? r.data : JSON.stringify(r.data)}`)
   }
   const after = await count()
   console.log(`${TAG} ${table} after=${after} (Δ ${after - before} · 상한 ${cap})`)
