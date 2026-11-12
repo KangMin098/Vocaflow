@@ -71,7 +71,7 @@ export const R0_CORE_REQUEST_CAPS = {
   supabase_signup: 1,
   supabase_token: 2,
   fit_trial_post: 6, // record 1 · prepare 1 · claim 1 · 여유(재시도 화면) 3 — 행 상한은 별도
-  server_action: 8, // 학습 시작 2 · 제출 4 · 여유 2
+  server_action: 14, // 2026-11-12 실측: 글 열기·목표 화면이 제출 전 서버 액션(읽기 포함)을 쓴다 — ③ 시작·제출 · ⑦ 열기 4 + 제출 2 · 여유. 실제 행은 표 상한·사후 SQL 로 지킨다
   funnel_events: 40,
   diagnostic_submit: 2, // ②b 기준선 1 · ⑧ 후속 1 — 기준선이 이미 있으면 실행 중 1 로 줄인다(insert · apply RPC 각각)
   diagnostic_recommend: 4, // 읽기 RPC(POST) — 제출당 최대 2회
@@ -411,11 +411,13 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
       const shelfLinks = async () => {
         await page.goto('/library/scripts', { waitUntil: 'domcontentloaded' })
         const open = page.getByTestId('first-article-goal-open')
-        if (await open.isVisible().catch(() => false)) await open.click()
         // 학습자가 실제로 보는 결과 중 하나를 기다린다 — 목록 · 빈 상태 · 조회 실패. 빈/실패는 원인을 적고 멈춘다.
         const list = page.getByTestId('first-article-goal-list')
         const empty = page.getByTestId('first-article-goal-empty')
         const failed = page.getByTestId('first-article-goal-failed')
+        // 하이드레이션 전 isVisible 은 false — 열기 단추나 결과가 그려질 때까지 기다린 뒤 판단한다(2026-11-12 실측)
+        await expect(open.or(list).or(empty).or(failed).first()).toBeVisible({ timeout: 30_000 })
+        if (await open.isVisible().catch(() => false)) await open.click()
         await expect(list.or(empty).or(failed).first()).toBeVisible({ timeout: 30_000 })
         if (await empty.isVisible().catch(() => false)) {
           throw new Error('PRECONDITION_NO_PRACTICE_READY — 서가 「연습이 준비된 글」 0편(article_practice_availability 0행 · 전 계정 공통). csat_source_eligibility 신선도(source_updated_at = library_articles.updated_at) 재판정 후 재시도')
