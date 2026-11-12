@@ -1,0 +1,480 @@
+{
+  "summary": {
+    "files": 14,
+    "entries": 5272,
+    "skipped": 5,
+    "confidence": {
+      "high": 4559,
+      "medium": 578,
+      "low": 130
+    },
+    "with_problems": 58,
+    "overlap_checked": false,
+    "overlap": null
+  },
+  "problems": [
+    {
+      "word": "ally",
+      "chunk": "chunk-00.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "blow",
+      "chunk": "chunk-01.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "blow up",
+      "chunk": "chunk-01.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "bury",
+      "chunk": "chunk-01.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "buy",
+      "chunk": "chunk-01.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "catch",
+      "chunk": "chunk-01.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "come up",
+      "chunk": "chunk-02.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "creep",
+      "chunk": "chunk-03.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "cry",
+      "chunk": "chunk-03.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "dig",
+      "chunk": "chunk-03.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "draw up",
+      "chunk": "chunk-04.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "dry up",
+      "chunk": "chunk-04.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "find",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "flee",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "get",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "get on",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "give",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "give in",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "go down",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "go off",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "go up",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "grow on",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "grow up",
+      "chunk": "chunk-05.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "have on",
+      "chunk": "chunk-06.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "hold up",
+      "chunk": "chunk-06.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "lay off",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "lay out",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "lay up",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "lead on",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "leaf",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "leave",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "lie",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "lose",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "make",
+      "chunk": "chunk-07.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "overcome",
+      "chunk": "chunk-08.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "override",
+      "chunk": "chunk-08.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "pay off",
+      "chunk": "chunk-09.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "rave",
+      "chunk": "chunk-10.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "ring in",
+      "chunk": "chunk-10.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "see",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "shoot",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "sink",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "sling",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "spin",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "stand",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "steal",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "sting",
+      "chunk": "chunk-11.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "strike",
+      "chunk": "chunk-12.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "swing",
+      "chunk": "chunk-12.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "take",
+      "chunk": "chunk-12.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "take over",
+      "chunk": "chunk-12.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "take to",
+      "chunk": "chunk-12.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "throw",
+      "chunk": "chunk-12.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "tooth",
+      "chunk": "chunk-12.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "undertake",
+      "chunk": "chunk-13.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "wake",
+      "chunk": "chunk-13.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword"
+      ]
+    },
+    {
+      "word": "wax",
+      "chunk": "chunk-13.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    },
+    {
+      "word": "win",
+      "chunk": "chunk-13.out.json",
+      "issues": [
+        "warn:sense_example_missing_headword",
+        "warn:example_missing_headword"
+      ]
+    }
+  ],
+  "overlap_words": null
+}

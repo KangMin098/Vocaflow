@@ -1,0 +1,18 @@
+[
+  {"word": "german", "verdict": "fix", "issues": ["skipped_written"], "fixed": {"skip_reason": null, "primary_pos": "adjective", "meaning_ko": "독일의, 독일어, 독일 사람", "senses": [
+    {"pos": "adjective", "meaning_ko": "독일의, 독일 사람의", "example_en": "She bought a German car last year.", "example_ko": "그녀는 작년에 독일 차를 샀다."},
+    {"pos": "noun", "meaning_ko": "독일어; 독일 사람", "example_en": "He is learning German at night school.", "example_ko": "그는 야간 학교에서 독일어를 배우고 있다."}],
+    "example_en": "She bought a German car last year.", "example_ko": "그녀는 작년에 독일 차를 샀다.", "synonyms": [], "collocations": ["speak German", "German grammar"], "korean_learner_note": "나라·언어 이름이라 항상 대문자 G로 쓴다.", "confidence": "high"}},
+  {"word": "hiv", "verdict": "fix", "issues": ["skipped_written"], "fixed": {"skip_reason": null, "primary_pos": "noun", "meaning_ko": "에이즈 바이러스(HIV)", "senses": [
+    {"pos": "noun", "meaning_ko": "인간 면역 결핍 바이러스, 에이즈를 일으키는 바이러스", "example_en": "Early testing for HIV helps people get treatment sooner.", "example_ko": "HIV 조기 검사는 사람들이 더 빨리 치료를 받도록 돕는다."}],
+    "example_en": "Early testing for HIV helps people get treatment sooner.", "example_ko": "HIV 조기 검사는 사람들이 더 빨리 치료를 받도록 돕는다.", "synonyms": [], "collocations": ["HIV test", "HIV infection"], "korean_learner_note": "약어라 대문자로 쓰고 글자마다 읽는다(에이치아이브이).", "confidence": "high"}},
+  {"word": "icu", "verdict": "fix", "issues": ["skipped_written"], "fixed": {"skip_reason": null, "primary_pos": "noun", "meaning_ko": "중환자실(ICU)", "senses": [
+    {"pos": "noun", "meaning_ko": "중환자실(intensive care unit)", "example_en": "After the surgery, he spent two days in the ICU.", "example_ko": "수술 후 그는 중환자실에서 이틀을 보냈다."}],
+    "example_en": "After the surgery, he spent two days in the ICU.", "example_ko": "수술 후 그는 중환자실에서 이틀을 보냈다.", "synonyms": ["intensive care"], "collocations": ["in the ICU"], "korean_learner_note": "보통 the 를 붙여 in the ICU 로 쓴다.", "confidence": "high"}},
+  {"word": "mri", "verdict": "fix", "issues": ["skipped_written"], "fixed": {"skip_reason": null, "primary_pos": "noun", "meaning_ko": "자기 공명 영상(MRI) 검사", "senses": [
+    {"pos": "noun", "meaning_ko": "자기 공명 영상 촬영, MRI 검사", "example_en": "The doctor ordered an MRI to check her knee.", "example_ko": "의사는 그녀의 무릎을 살펴보려고 MRI 검사를 지시했다."}],
+    "example_en": "The doctor ordered an MRI to check her knee.", "example_ko": "의사는 그녀의 무릎을 살펴보려고 MRI 검사를 지시했다.", "synonyms": ["scan"], "collocations": ["have an MRI", "MRI scan"], "korean_learner_note": "첫 소리가 모음(엠)이라 a 가 아니라 an MRI 로 쓴다.", "confidence": "high"}},
+  {"word": "mortem", "verdict": "fix", "issues": ["skipped_written"], "fixed": {"skip_reason": null, "primary_pos": "noun", "meaning_ko": "(post-mortem) 부검, 사후 분석", "senses": [
+    {"pos": "noun", "meaning_ko": "post-mortem 의 일부 — 부검; 일이 끝난 뒤의 원인 분석", "example_en": "The team held a post-mortem to learn why the launch failed.", "example_ko": "팀은 출시가 왜 실패했는지 알아보려고 사후 분석 회의를 열었다."}],
+    "example_en": "The team held a post-mortem to learn why the launch failed.", "example_ko": "팀은 출시가 왜 실패했는지 알아보려고 사후 분석 회의를 열었다.", "synonyms": ["autopsy"], "collocations": ["post-mortem examination"], "korean_learner_note": "단독으로는 거의 쓰지 않고 post-mortem 으로 쓴다.", "confidence": "medium"}}
+]

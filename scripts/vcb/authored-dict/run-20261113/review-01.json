@@ -1,0 +1,1401 @@
+[
+ {
+  "word": "cosmonaut",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "couch",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "coupling",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "covariance",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "covenant",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cowed",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cramp",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cranial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "crèche",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "credo",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "creed",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "creep",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cremation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "criticism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cry",
+  "verdict": "fix",
+  "issues": [
+   "wrong_collocation",
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "collocations": [
+    "cry for help",
+    "burst into tears",
+    "cry out"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "울다",
+     "example_en": "The baby cried all night.",
+     "example_ko": "아기가 밤새 울었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "외치다",
+     "example_en": "\"Help!\" she cried.",
+     "example_ko": "\"도와줘요!\" 그녀가 외쳤다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "울음; 외침",
+     "example_en": "We heard a cry from the next room.",
+     "example_ko": "우리는 옆방에서 외침 소리를 들었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "cumulus",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "currant",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "curriculum",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cut up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cyclotron",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cytoplasm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "damage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dean",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "decided",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "decoration",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "decree",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "delegate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "demagogue",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "demotic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "denomination",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "department",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "derivative",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dermatitis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "derogate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "descriptor",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "desegregate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "desire",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "욕구, 열망",
+     "example_en": "She had a strong desire to travel.",
+     "example_ko": "그녀는 여행하고 싶은 열망이 강했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "바라다, 원하다(격식)",
+     "example_en": "The hotel offers everything a traveler could desire.",
+     "example_ko": "그 호텔은 여행객이 바랄 만한 모든 것을 제공한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "development",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "diachronic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dial in",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dial up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dialysis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "diaphragm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "diaspora",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "diatribe",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "diet",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dig",
+  "verdict": "fix",
+  "issues": [
+   "wrong_primary_pos"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "파다; 발굴; 빈정거림",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "파다",
+     "example_en": "The dog dug a hole in the yard.",
+     "example_ko": "개가 마당에 구멍을 팠다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "발굴 (현장)",
+     "example_en": "Students joined an archaeological dig.",
+     "example_ko": "학생들이 고고학 발굴에 참여했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "빈정거림",
+     "example_en": "That comment was a dig at me.",
+     "example_ko": "그 말은 나를 비꼰 것이었다."
+    }
+   ],
+   "example_en": "The dog dug a hole in the yard.",
+   "example_ko": "개가 마당에 구멍을 팠다."
+  }
+ },
+ {
+  "word": "dimorphism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "disagree",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "disease",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "disingenuous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dispute",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "distend",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "distillery",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "divine",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "doleful",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dosage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dot",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dowry",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "drag",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_sense",
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "meaning_ko": "끌다; 지겨운 일",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(무거운 것을) 끌다",
+     "example_en": "He dragged the heavy box across the floor.",
+     "example_ko": "그는 무거운 상자를 바닥으로 끌고 갔다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "지겨운 일, 끌기",
+     "example_en": "Cleaning the garage was a real drag.",
+     "example_ko": "차고 청소는 정말 지겨운 일이었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "draught",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "draw up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "drawn",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "drift",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dry up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "duct",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "duster",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dutiful",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dyad",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dye",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "염색하다",
+     "example_en": "She dyed her hair bright red.",
+     "example_ko": "그녀는 머리를 밝은 빨간색으로 염색했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "염료, 염색약",
+     "example_en": "She bought a bottle of black hair dye.",
+     "example_ko": "그녀는 검은 머리 염색약 한 병을 샀다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "dynamism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dynamo",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dysentery",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dyspepsia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dysphoria",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dysplasia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "dystrophy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "easement",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "easy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ectomorph",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "educational",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "effectually",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "effusion",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "egregious",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ejaculation",
+  "verdict": "fix",
+  "issues": [
+   "sensitive_no_warning"
+  ],
+  "fixed": {
+   "korean_learner_note": "주로 성적·의학적 뜻이므로 사용에 주의. '외침'은 옛 문어다."
+  }
+ },
+ {
+  "word": "electronics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "emaciate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "embitter",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "emeritus",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "emigrate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "emigre",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "enamel",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ending",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "endoderm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "endometrium",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "endomorph",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "endothermic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "enthusiastic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "entomology",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "entrant",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "eosin",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "epicycle",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "epidermis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "epigram",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "episcopal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "epithet",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "eponym",
+  "verdict": "fix",
+  "issues": [
+   "example_sense_mismatch"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "이름의 유래가 된 사람",
+     "example_en": "The Earl of Sandwich is the eponym of the sandwich.",
+     "example_ko": "샌드위치 백작은 샌드위치라는 이름의 유래가 된 사람이다."
+    }
+   ],
+   "example_en": "The Earl of Sandwich is the eponym of the sandwich.",
+   "example_ko": "샌드위치 백작은 샌드위치라는 이름의 유래가 된 사람이다."
+  }
+ },
+ {
+  "word": "equity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "erupt",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "escapade",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "estimation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "eucharist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "eugenic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "eukaryotic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "evangelical",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "evangelist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "eventual",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "excrete",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "executable",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "execute",
+  "verdict": "fix",
+  "issues": [
+   "sense_without_example"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "실행하다, 수행하다",
+     "example_en": "The team executed the plan perfectly.",
+     "example_ko": "팀은 계획을 완벽하게 실행했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "처형하다",
+     "example_en": "The prisoner was executed in 1950.",
+     "example_ko": "그 죄수는 1950년에 처형되었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "exhume",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "exigency",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "exothermic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "experiment",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "실험",
+     "example_en": "We did an experiment in science class.",
+     "example_ko": "우리는 과학 시간에 실험을 했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "실험하다, 시도해 보다",
+     "example_en": "She likes to experiment with new recipes.",
+     "example_ko": "그녀는 새 요리법을 시도해 보기를 좋아한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "extradite",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "extralegal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "extramarital",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "extrapolate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "extrapolation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "extremist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "facile",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "facing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "factorial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fall",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "떨어지다, 넘어지다",
+     "example_en": "Leaves fall from the trees in autumn.",
+     "example_ko": "가을에 나뭇잎이 나무에서 떨어진다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(미) 가을; 떨어짐, 하락",
+     "example_en": "The leaves turn red in the fall.",
+     "example_ko": "가을에는 나뭇잎이 붉게 변한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "fathering",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fatigue",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "favoured",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fecund",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "feisty",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "felicity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "femur",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fertilization",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fetus",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fever",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fielding",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "financials",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "find",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "finger",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fitted",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "flank",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "flare",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "flee",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "flesh",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "flirt",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "flowering",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "flush",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "홍조, 얼굴 붉어짐; (변기) 물내림",
+     "example_en": "A flush of anger spread across his face.",
+     "example_ko": "그의 얼굴에 분노로 홍조가 번졌다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(변기) 물을 내리다; 얼굴이 붉어지다",
+     "example_en": "Don't forget to flush the toilet.",
+     "example_ko": "변기 물 내리는 것을 잊지 마라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "foil",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "follow",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fondant",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "footballing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "foreskin",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "forlorn",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "former",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fortuitous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "freak",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "free",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fringe",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fugue",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fulfilling",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fundamentalist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "fuse",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gallantry",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gang",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gastric",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gastropod",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gated",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gay",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gearing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gendered",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "genera",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "genetic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "genitals",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "genome",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "genotype",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "geocentric",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "geochemistry",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "geode",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "geomorphology",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "geopolitics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "geriatric",
+  "verdict": "fix",
+  "issues": [
+   "wrong_pos",
+   "offensive_usage_no_warning"
+  ],
+  "fixed": {
+   "primary_pos": "adjective",
+   "meaning_ko": "노인 의학의, 노인의",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "노인 의학의, 노인 환자의",
+     "example_en": "She works as a nurse in a geriatric ward.",
+     "example_ko": "그녀는 노인 병동에서 간호사로 일한다."
+    }
+   ],
+   "example_en": "She works as a nurse in a geriatric ward.",
+   "example_ko": "그녀는 노인 병동에서 간호사로 일한다.",
+   "korean_learner_note": "사람을 geriatric이라 부르면 낮잡는 말이 되니 피한다."
+  }
+ },
+ {
+  "word": "get",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "get on",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "give",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "give in",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "glamour",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gland",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "glaze",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ }
+]

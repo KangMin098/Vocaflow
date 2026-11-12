@@ -27,3 +27,12 @@ describe('meaningProvenance', () => {
     expect(meaningProvenance([], new Map()).passed).toBe(false)
   })
 })
+
+describe('effectiveMeaningSource', () => {
+  it('treats an authored marker as verified even when the original source was imported', async () => {
+    const { effectiveMeaningSource } = await import('../meaning-provenance')
+    expect(effectiveMeaningSource({ source: 'imported', field_provenance: { authored: 'vocaflow-authored-20261113' } })).toBe('vocaflow-authored')
+    expect(effectiveMeaningSource({ source: 'imported', field_provenance: { v_level: 'x' } })).toBe('imported')
+    expect(effectiveMeaningSource({ source: 'imported', field_provenance: null })).toBe('imported')
+  })
+})

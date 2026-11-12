@@ -21,7 +21,7 @@ import { getBlueprint, type BlueprintParams } from '@/lib/vcb/compose/blueprints
 import { PASS_THRESHOLD } from '@/lib/vcb/compose/evaluate'
 import { composedSetRow, toSharedWords } from '@/lib/vcb/compose/publish'
 import { themedRepublishSql, type RepublishOptions, type ThemedRepublishEntry } from '@/lib/vcb/compose/republish-sql'
-import { meaningProvenance } from '@/lib/vcb/compose/meaning-provenance'
+import { effectiveMeaningSource, meaningProvenance } from '@/lib/vcb/compose/meaning-provenance'
 import { fetchPublishedWords } from '@/lib/vcb/compose/resolve'
 import { dryRunRecipe } from '@/lib/vcb/compose/run'
 import type { Recipe } from '@/lib/vcb/compose/types'
@@ -189,9 +189,10 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
   // 표현 데이터(뜻·예문·관계어)는 사전 행에서 복사된다 — 목록 권리와 별도로 낱말마다 사전 행 source 를 확인한다.
   const sourceByWord = new Map<string, string | null>()
   for (let i = 0; i < after.length; i += 500) {
-    const { data: dict, error: dErr } = await client.from('shared_dictionary').select('word, source').in('word', after.slice(i, i + 500))
+    const { data: dict, error: dErr } = await client.from('shared_dictionary').select('word, source, field_provenance').in('word', after.slice(i, i + 500))
     if (dErr) throw new Error(`사전 출처 조회 실패: ${dErr.message}`)
-    for (const d of (dict ?? []) as { word: string; source: string | null }[]) sourceByWord.set(d.word, d.source)
+    for (const d of (dict ?? []) as { word: string; source: string | null; field_provenance: Record<string, unknown> | null }[])
+      sourceByWord.set(d.word, effectiveMeaningSource(d))
   }
   const meaning = meaningProvenance(after, sourceByWord)
   const blocked =

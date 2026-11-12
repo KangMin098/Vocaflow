@@ -1,0 +1,4484 @@
+[
+ {
+  "word": "pass",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "지나가다, 통과하다, 건네주다",
+     "example_en": "Could you pass me the salt, please?",
+     "example_ko": "소금 좀 건네주시겠어요?"
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(시험에) 합격하다",
+     "example_en": "She passed her driving test on the first try.",
+     "example_ko": "그녀는 첫 시도에 운전면허 시험에 합격했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "통과; 합격; 출입증",
+     "example_en": "You need a pass to enter the building.",
+     "example_ko": "그 건물에 들어가려면 출입증이 필요하다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pay",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "지불하다, 돈을 내다",
+     "example_en": "I'll pay for dinner tonight.",
+     "example_ko": "오늘 저녁은 내가 낼게."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "급여, 보수",
+     "example_en": "The pay is low, but the work is interesting.",
+     "example_ko": "급여는 적지만 일은 흥미롭다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "peak",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "정점, 산꼭대기",
+     "example_en": "Traffic reaches its peak around six in the evening.",
+     "example_ko": "교통량은 저녁 6시쯤 정점에 이른다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "정점에 이르다, 최고조에 달하다",
+     "example_en": "Traffic usually peaks around six in the evening.",
+     "example_ko": "교통량은 보통 저녁 6시쯤 최고조에 이른다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pedal",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "페달, 발판",
+     "example_en": "He pushed hard on the bicycle pedals.",
+     "example_ko": "그는 자전거 페달을 세게 밟았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "페달을 밟다",
+     "example_en": "She pedaled hard to get up the hill.",
+     "example_ko": "그녀는 언덕을 오르려고 페달을 세게 밟았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "peel",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(껍질을) 벗기다",
+     "example_en": "Peel the potatoes before you boil them.",
+     "example_ko": "감자를 삶기 전에 껍질을 벗겨라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(과일·채소의) 껍질",
+     "example_en": "Put the orange peel in the bin.",
+     "example_ko": "오렌지 껍질은 쓰레기통에 넣어라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "perfect",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "완벽한",
+     "example_en": "Her English pronunciation is almost perfect.",
+     "example_ko": "그녀의 영어 발음은 거의 완벽하다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "완벽하게 하다, 다듬다",
+     "example_en": "He spent years perfecting his English accent.",
+     "example_ko": "그는 영어 억양을 완벽하게 다듬는 데 몇 년을 보냈다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "permit",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "허락하다, 허용하다",
+     "example_en": "Smoking is not permitted inside the building.",
+     "example_ko": "건물 안에서는 흡연이 허용되지 않는다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "허가증",
+     "example_en": "You need a permit to park here.",
+     "example_ko": "여기에 주차하려면 허가증이 필요하다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pet",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "애완동물",
+     "example_en": "Do you have any pets at home?",
+     "example_ko": "집에서 애완동물을 기르니?"
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(동물을) 쓰다듬다",
+     "example_en": "The child gently petted the sleeping cat.",
+     "example_ko": "아이는 잠든 고양이를 살살 쓰다듬었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "phone",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "전화, 전화기",
+     "example_en": "My phone rang during the meeting.",
+     "example_ko": "회의 중에 내 전화가 울렸다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "전화하다",
+     "example_en": "I'll phone you when I get home.",
+     "example_ko": "집에 도착하면 너에게 전화할게."
+    }
+   ]
+  }
+ },
+ {
+  "word": "phrase",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "구, 구절, 표현",
+     "example_en": "Write down any useful phrases you hear.",
+     "example_ko": "들은 유용한 표현은 모두 적어 두어라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(말을) 표현하다",
+     "example_en": "She phrased her question very carefully.",
+     "example_ko": "그녀는 질문을 매우 신중하게 표현했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pick",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "고르다, 따다",
+     "example_en": "Pick a card from the deck.",
+     "example_ko": "카드 더미에서 카드 한 장을 골라라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(꽃·과일을) 따다",
+     "example_en": "We picked apples at the farm.",
+     "example_ko": "우리는 농장에서 사과를 땄다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "선택; 고른 것",
+     "example_en": "Take your pick from these three books.",
+     "example_ko": "이 세 권 중에서 마음대로 골라라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "picture",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "그림, 사진",
+     "example_en": "She took a picture of the sunset.",
+     "example_ko": "그녀는 노을 사진을 찍었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "상상하다, 마음속에 그리다",
+     "example_en": "I can't picture him as a teacher.",
+     "example_ko": "나는 그가 선생님인 모습이 상상이 안 된다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pile",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "더미, 무더기",
+     "example_en": "There was a pile of books on his desk.",
+     "example_ko": "그의 책상 위에 책이 한 무더기 있었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "쌓다, 쌓아 올리다",
+     "example_en": "She piled the books on the desk.",
+     "example_ko": "그녀는 책들을 책상 위에 쌓았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pilot",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "조종사, 비행사",
+     "example_en": "The pilot announced that we would land soon.",
+     "example_ko": "조종사는 곧 착륙할 것이라고 안내했다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "시범적인, 시험 삼아 하는",
+     "example_en": "The school started a pilot program this year.",
+     "example_ko": "그 학교는 올해 시범 프로그램을 시작했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pin",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "핀, 못",
+     "example_en": "She held the papers together with a pin.",
+     "example_ko": "그녀는 핀으로 서류를 함께 고정했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(핀으로) 꽂다, 고정하다",
+     "example_en": "He pinned the notice to the board.",
+     "example_ko": "그는 공지를 게시판에 핀으로 꽂았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pitch",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "음높이; (운동) 경기장; 투구",
+     "example_en": "She sang the song at a higher pitch.",
+     "example_ko": "그녀는 그 노래를 더 높은 음으로 불렀다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(축구 등의) 경기장",
+     "example_en": "The players walked onto the pitch.",
+     "example_ko": "선수들이 경기장으로 걸어 나왔다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "던지다; (텐트를) 치다",
+     "example_en": "We pitched our tent near the river.",
+     "example_ko": "우리는 강 근처에 텐트를 쳤다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "place",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "장소, 곳",
+     "example_en": "This is a great place for a picnic.",
+     "example_ko": "여기는 소풍하기 좋은 장소다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "놓다, 두다",
+     "example_en": "Please place your bags under the seat.",
+     "example_ko": "가방은 좌석 아래에 놓아 주세요."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plague",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "전염병, 역병",
+     "example_en": "The plague killed millions of people in Europe.",
+     "example_ko": "그 역병으로 유럽에서 수백만 명이 죽었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "괴롭히다, 시달리게 하다",
+     "example_en": "The project was plagued by delays.",
+     "example_ko": "그 프로젝트는 지연에 시달렸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plan",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "계획",
+     "example_en": "Do you have any plans for the weekend?",
+     "example_ko": "주말에 무슨 계획 있니?"
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "계획하다",
+     "example_en": "We are planning a trip to Busan.",
+     "example_ko": "우리는 부산 여행을 계획하고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plant",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "식물; 공장",
+     "example_en": "Water the plants twice a week.",
+     "example_ko": "일주일에 두 번 식물에 물을 줘라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "공장, 발전소",
+     "example_en": "The car plant employs two thousand workers.",
+     "example_ko": "그 자동차 공장은 2천 명을 고용한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(식물을) 심다",
+     "example_en": "We planted tomatoes in the garden.",
+     "example_ko": "우리는 정원에 토마토를 심었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plastic",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "플라스틱",
+     "example_en": "Try to use less plastic in daily life.",
+     "example_ko": "일상에서 플라스틱을 덜 쓰도록 노력하라."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "플라스틱으로 된",
+     "example_en": "Bring a plastic bag for the trash.",
+     "example_ko": "쓰레기를 담을 플라스틱 봉지를 가져와라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "please",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adverb",
+     "meaning_ko": "부디, 제발(공손한 요청)",
+     "example_en": "Please close the door behind you.",
+     "example_ko": "들어오면서 문 좀 닫아 주세요."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "기쁘게 하다, 만족시키다",
+     "example_en": "It is hard to please everyone.",
+     "example_ko": "모든 사람을 만족시키기는 어렵다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plot",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "줄거리; 음모; (작은) 땅",
+     "example_en": "The plot of the novel is hard to follow.",
+     "example_ko": "그 소설의 줄거리는 따라가기 어렵다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "음모를 꾸미다, 몰래 계획하다",
+     "example_en": "They plotted to steal the money.",
+     "example_ko": "그들은 그 돈을 훔칠 음모를 꾸몄다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plunge",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "뛰어들다; 급락하다",
+     "example_en": "He plunged into the cold water.",
+     "example_ko": "그는 차가운 물에 뛰어들었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "급락; 뛰어듦",
+     "example_en": "The company saw a plunge in sales.",
+     "example_ko": "그 회사는 판매가 급락했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plural",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "복수형",
+     "example_en": "The plural of 'child' is 'children'.",
+     "example_ko": "'child'의 복수형은 'children'이다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "복수(형)의",
+     "example_en": "'Children' is the plural form of 'child'.",
+     "example_ko": "'children'은 'child'의 복수형이다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "point",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "요점, 점수, 지점",
+     "example_en": "What is the main point of this story?",
+     "example_ko": "이 이야기의 요점은 무엇인가?"
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "점수",
+     "example_en": "Our team scored ten points.",
+     "example_ko": "우리 팀은 10점을 얻었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "가리키다",
+     "example_en": "She pointed at the map on the wall.",
+     "example_ko": "그녀는 벽에 걸린 지도를 가리켰다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "police",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "경찰",
+     "example_en": "Call the police if you see anything strange.",
+     "example_ko": "이상한 것을 보면 경찰에 신고하라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(경찰력으로) 단속하다, 감시하다",
+     "example_en": "Guards police the area day and night.",
+     "example_ko": "경비원들이 밤낮으로 그 지역을 감시한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "polish",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "닦다, 윤을 내다; 다듬다",
+     "example_en": "He polished his shoes before the interview.",
+     "example_ko": "그는 면접 전에 구두를 닦았다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "광택제; 광택",
+     "example_en": "He bought some shoe polish.",
+     "example_ko": "그는 구두 광택제를 샀다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "poll",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "여론 조사; 투표",
+     "example_en": "A recent poll shows most people support the plan.",
+     "example_ko": "최근 여론 조사에 따르면 대부분이 그 계획을 지지한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "여론 조사를 하다",
+     "example_en": "We polled 500 students about school lunch.",
+     "example_ko": "우리는 학교 급식에 대해 학생 500명에게 조사했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pop",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "펑 터지다; 불쑥 나타나다",
+     "example_en": "The balloon popped when it touched the candle.",
+     "example_ko": "풍선이 촛불에 닿자 펑 터졌다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "팝 음악; 펑 소리",
+     "example_en": "She mostly listens to pop music.",
+     "example_ko": "그녀는 주로 팝 음악을 듣는다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pose",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(문제를) 제기하다; 자세를 취하다",
+     "example_en": "Climate change poses a serious threat.",
+     "example_ko": "기후 변화는 심각한 위협이 된다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(사진을 위해) 포즈를 취하다",
+     "example_en": "They posed for a photo in front of the tower.",
+     "example_ko": "그들은 탑 앞에서 사진 포즈를 취했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(사진·그림을 위한) 자세",
+     "example_en": "Hold that pose for the photo.",
+     "example_ko": "사진 찍게 그 자세를 유지해."
+    }
+   ]
+  }
+ },
+ {
+  "word": "potential",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "잠재력, 가능성",
+     "example_en": "She has great potential as a singer.",
+     "example_ko": "그녀는 가수로서 큰 잠재력을 지녔다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "잠재적인, 가능성 있는",
+     "example_en": "We discussed the potential risks of the plan.",
+     "example_ko": "우리는 그 계획의 잠재적 위험을 논의했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pound",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "파운드(무게·영국 화폐)",
+     "example_en": "These apples cost two pounds.",
+     "example_ko": "이 사과들은 2파운드다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(세게) 두드리다; (심장이) 쿵쿵 뛰다",
+     "example_en": "My heart was pounding before the test.",
+     "example_ko": "시험 전에 내 심장이 쿵쿵 뛰고 있었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "power",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "힘, 권력, 전력",
+     "example_en": "The storm knocked out the power for hours.",
+     "example_ko": "폭풍으로 몇 시간 동안 전기가 나갔다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "동력을 공급하다",
+     "example_en": "The car is powered by electricity.",
+     "example_ko": "그 차는 전기로 움직인다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "precisely",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_interjection"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adverb",
+     "meaning_ko": "정확히, 바로",
+     "example_en": "The train left at precisely nine o'clock.",
+     "example_ko": "기차는 정확히 9시에 출발했다."
+    },
+    {
+     "pos": "interjection",
+     "meaning_ko": "바로 그렇다, 맞아",
+     "example_en": "\"So we should start early?\" \"Precisely.\"",
+     "example_ko": "\"그럼 일찍 시작해야 하나요?\" \"바로 그거예요.\""
+    }
+   ]
+  }
+ },
+ {
+  "word": "present",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun",
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "noun",
+   "meaning_ko": "선물; 현재의; 제시하다",
+   "example_en": "She gave me a birthday present.",
+   "example_ko": "그녀는 나에게 생일 선물을 주었다.",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "선물",
+     "example_en": "She gave me a birthday present.",
+     "example_ko": "그녀는 나에게 생일 선물을 주었다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "현재의; 참석한",
+     "example_en": "All present members agreed with the plan.",
+     "example_ko": "참석한 모든 회원이 그 계획에 동의했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "주다, 수여하다; 제시하다",
+     "example_en": "He presented his idea to the class.",
+     "example_ko": "그는 반 친구들에게 자기 생각을 발표했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "press",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "누르다; 압박하다",
+     "example_en": "Press the button to start the machine.",
+     "example_ko": "기계를 작동하려면 버튼을 눌러라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "언론, 신문",
+     "example_en": "The press reported the news quickly.",
+     "example_ko": "언론은 그 소식을 빠르게 보도했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pressure",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "압력, 압박",
+     "example_en": "Students feel a lot of pressure before exams.",
+     "example_ko": "학생들은 시험 전에 많은 압박감을 느낀다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "압박하다, 강요하다",
+     "example_en": "Don't pressure him into deciding now.",
+     "example_ko": "그가 지금 결정하도록 압박하지 마라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pretty",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adverb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "예쁜",
+     "example_en": "She wore a pretty blue dress.",
+     "example_ko": "그녀는 예쁜 파란 원피스를 입었다."
+    },
+    {
+     "pos": "adverb",
+     "meaning_ko": "꽤, 상당히",
+     "example_en": "The test was pretty easy.",
+     "example_ko": "시험은 꽤 쉬웠다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "prey",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "먹이, 사냥감; 희생자",
+     "example_en": "The eagle watched its prey from high above.",
+     "example_ko": "독수리는 높은 곳에서 먹이를 지켜보았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(prey on) 잡아먹다; 이용하다",
+     "example_en": "Owls prey on mice at night.",
+     "example_ko": "올빼미는 밤에 쥐를 잡아먹는다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "price",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "가격; 대가",
+     "example_en": "The price of gas went up again.",
+     "example_ko": "휘발유 가격이 또 올랐다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "가격을 매기다",
+     "example_en": "The tickets are priced at ten dollars.",
+     "example_ko": "표 가격은 10달러로 매겨져 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "prime",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "primary_pos": "adjective",
+   "meaning_ko": "주요한, 최상의; 전성기",
+   "example_en": "Smoking is a prime cause of lung disease.",
+   "example_ko": "흡연은 폐 질환의 주요 원인이다.",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "주요한; 최상의",
+     "example_en": "Smoking is a prime cause of lung disease.",
+     "example_ko": "흡연은 폐 질환의 주요 원인이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "전성기, 한창때",
+     "example_en": "He was in his prime when he won the title.",
+     "example_ko": "그는 우승했을 때 한창때였다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "principal",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "primary_pos": "adjective",
+   "meaning_ko": "주요한; 교장",
+   "example_en": "Rice is the principal food in many Asian countries.",
+   "example_ko": "쌀은 많은 아시아 나라의 주식이다.",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "주요한, 가장 중요한",
+     "example_en": "Rice is the principal food in many Asian countries.",
+     "example_ko": "쌀은 많은 아시아 나라의 주식이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "교장, 학장",
+     "example_en": "The principal spoke at the graduation ceremony.",
+     "example_ko": "교장 선생님이 졸업식에서 연설하셨다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "probe",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "조사; 탐사선, 탐침",
+     "example_en": "NASA sent a probe to study Mars.",
+     "example_ko": "NASA는 화성을 조사하려고 탐사선을 보냈다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "조사하다, 캐묻다",
+     "example_en": "Police are probing the cause of the fire.",
+     "example_ko": "경찰이 화재 원인을 조사하고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "process",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "과정, 공정",
+     "example_en": "Learning a language is a slow process.",
+     "example_ko": "언어를 배우는 것은 느린 과정이다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "처리하다; 가공하다",
+     "example_en": "Your request will be processed within three days.",
+     "example_ko": "요청은 3일 안에 처리될 것이다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "produce",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "생산하다, 만들어 내다",
+     "example_en": "This farm produces milk and cheese.",
+     "example_ko": "이 농장은 우유와 치즈를 생산한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "농산물",
+     "example_en": "The market sells fresh local produce.",
+     "example_ko": "그 시장은 신선한 지역 농산물을 판다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "professional",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "전문적인, 직업적인, 프로의",
+     "example_en": "You should get professional advice.",
+     "example_ko": "전문가의 조언을 받아야 한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "전문가, 직업인",
+     "example_en": "You should ask a professional for advice.",
+     "example_ko": "전문가에게 조언을 구하는 게 좋다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "profit",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "이익, 수익",
+     "example_en": "The company made a large profit this year.",
+     "example_ko": "그 회사는 올해 큰 이익을 냈다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "이익을 얻다, 득을 보다",
+     "example_en": "Everyone will profit from the new road.",
+     "example_ko": "모두가 새 도로로 득을 볼 것이다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "이익을 얻다, 득을 보다",
+     "example_en": "Everyone can profit from reading more.",
+     "example_ko": "누구나 책을 더 읽으면 득을 볼 수 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "program",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "프로그램, 계획",
+     "example_en": "I watched a cooking program last night.",
+     "example_ko": "나는 어젯밤 요리 프로그램을 봤다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "프로그램을 짜다, 설정하다",
+     "example_en": "She programmed the robot to clean the floor.",
+     "example_ko": "그녀는 로봇이 바닥을 청소하도록 프로그램을 짰다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "progress",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "진전, 진보",
+     "example_en": "She is making good progress in English.",
+     "example_ko": "그녀는 영어 실력이 잘 늘고 있다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "진전하다, 나아가다",
+     "example_en": "The work is progressing well.",
+     "example_ko": "작업이 잘 진행되고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "project",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "프로젝트, 과제, 사업",
+     "example_en": "Our science project is due next week.",
+     "example_ko": "우리 과학 과제는 다음 주까지다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "예상하다; (화면에) 비추다",
+     "example_en": "Sales are projected to rise next year.",
+     "example_ko": "내년에는 판매가 늘 것으로 예상된다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "promise",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "약속; 가능성, 장래성",
+     "example_en": "He kept his promise to call me.",
+     "example_ko": "그는 내게 전화하겠다는 약속을 지켰다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "약속하다",
+     "example_en": "I promise to call you tomorrow.",
+     "example_ko": "내일 너에게 전화하겠다고 약속할게."
+    }
+   ]
+  }
+ },
+ {
+  "word": "prompt",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "촉발하다, 유도하다",
+     "example_en": "The news prompted him to call his mother.",
+     "example_ko": "그 소식에 그는 어머니께 전화를 걸었다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "즉각적인, 신속한",
+     "example_en": "Thank you for your prompt reply.",
+     "example_ko": "빠른 답장 감사합니다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "protest",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "항의, 시위",
+     "example_en": "Thousands joined the protest in the square.",
+     "example_ko": "수천 명이 광장의 시위에 참여했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "항의하다, 시위하다",
+     "example_en": "Students protested against the new rule.",
+     "example_ko": "학생들이 새 규칙에 항의했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "public",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "모든 사람에게 열려 있거나 관련된",
+     "example_en": "The library is open to the public every day.",
+     "example_ko": "그 도서관은 매일 일반인에게 개방된다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "대중, 일반 사람들",
+     "example_en": "The museum is open to the public.",
+     "example_ko": "그 박물관은 일반인에게 개방되어 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "push",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "자기에게서 멀어지게 힘을 주다",
+     "example_en": "Push the button to start the machine.",
+     "example_ko": "기계를 켜려면 버튼을 누르세요."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "밀기; 추진",
+     "example_en": "Give the door a hard push.",
+     "example_ko": "문을 세게 한 번 밀어라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pump",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "액체나 공기를 밀어 보내는 기계",
+     "example_en": "We used a pump to fill the bicycle tires.",
+     "example_ko": "우리는 펌프로 자전거 타이어에 바람을 넣었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(펌프로) 퍼 올리다, 주입하다",
+     "example_en": "The heart pumps blood around the body.",
+     "example_ko": "심장은 온몸으로 피를 뿜어 보낸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "punch",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "주먹으로 때리기",
+     "example_en": "He threw a punch at the other player.",
+     "example_ko": "그는 상대 선수에게 주먹을 날렸다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "주먹으로 치다",
+     "example_en": "He punched the bag again and again.",
+     "example_ko": "그는 샌드백을 계속 주먹으로 쳤다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "purchase",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "물건을 사는 일 또는 산 물건",
+     "example_en": "Keep the receipt as proof of purchase.",
+     "example_ko": "구매 증거로 영수증을 보관하세요."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "구입하다",
+     "example_en": "You can purchase tickets online.",
+     "example_ko": "표는 온라인으로 구입할 수 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "puzzle",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "생각해서 푸는 놀이 또는 이해하기 힘든 일",
+     "example_en": "We spent the evening doing a jigsaw puzzle.",
+     "example_ko": "우리는 저녁 내내 직소 퍼즐을 맞추었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "어리둥절하게 하다",
+     "example_en": "His strange answer puzzled the teacher.",
+     "example_ko": "그의 이상한 대답에 선생님은 어리둥절했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "quality",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "어떤 것이 얼마나 좋은지의 정도 또는 특성",
+     "example_en": "This shop sells clothes of high quality.",
+     "example_ko": "이 가게는 품질 좋은 옷을 판다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "고급의, 질 좋은",
+     "example_en": "The shop sells quality furniture.",
+     "example_ko": "그 가게는 질 좋은 가구를 판다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "quarantine",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "병이 퍼지지 않도록 사람·동물을 떼어 두는 일",
+     "example_en": "Travelers had to stay in quarantine for two weeks.",
+     "example_ko": "여행자들은 2주 동안 격리되어야 했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "격리하다",
+     "example_en": "Sick animals were quarantined for two weeks.",
+     "example_ko": "병든 동물들은 2주간 격리되었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "question",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "대답을 얻으려고 묻는 말",
+     "example_en": "Can I ask you a question?",
+     "example_ko": "질문 하나 해도 될까요?"
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "질문하다; 의문을 제기하다",
+     "example_en": "Police questioned the driver for an hour.",
+     "example_ko": "경찰은 운전자를 한 시간 동안 심문했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "queue",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "차례를 기다리는 사람들의 줄",
+     "example_en": "There was a long queue outside the cinema.",
+     "example_ko": "영화관 밖에 긴 줄이 있었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "줄을 서다",
+     "example_en": "We queued for an hour to buy tickets.",
+     "example_ko": "우리는 표를 사려고 한 시간 동안 줄을 섰다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "quote",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "남의 말을 그대로 옮기다",
+     "example_en": "The reporter quoted the mayor in her article.",
+     "example_ko": "기자는 기사에 시장의 말을 인용했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "인용문; 견적",
+     "example_en": "I found a quote from the writer online.",
+     "example_ko": "나는 그 작가의 인용문을 인터넷에서 찾았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "race",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "누가 더 빠른지 겨루는 것, 또는 사람의 인종",
+     "example_en": "She won the race by two seconds.",
+     "example_ko": "그녀는 2초 차이로 경주에서 이겼다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "경주하다; 질주하다",
+     "example_en": "The kids raced to the gate.",
+     "example_ko": "아이들은 문까지 달리기 시합을 했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "racist",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "인종 차별을 하는",
+     "example_en": "He was fired for making racist comments.",
+     "example_ko": "그는 인종 차별적인 발언으로 해고되었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "인종 차별주의자",
+     "example_en": "He was called a racist for that comment.",
+     "example_ko": "그는 그 발언 때문에 인종 차별주의자라는 말을 들었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rage",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "매우 심한 화",
+     "example_en": "He was shaking with rage.",
+     "example_ko": "그는 분노로 몸을 떨었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(폭풍·불 등이) 맹위를 떨치다",
+     "example_en": "The fire raged for three days.",
+     "example_ko": "불은 사흘 동안 맹렬히 타올랐다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "raid",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "경찰·군대의 갑작스러운 공격이나 단속",
+     "example_en": "Police found drugs during a raid on the house.",
+     "example_ko": "경찰은 그 집을 급습해 마약을 발견했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "급습하다, 단속하다",
+     "example_en": "Police raided the building at dawn.",
+     "example_ko": "경찰이 새벽에 그 건물을 급습했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rain",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "하늘에서 떨어지는 물",
+     "example_en": "We stayed inside because of the heavy rain.",
+     "example_ko": "폭우 때문에 우리는 안에 머물렀다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "비가 오다",
+     "example_en": "It rained all day yesterday.",
+     "example_ko": "어제는 하루 종일 비가 왔다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "raise",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "위로 들거나 수준을 높이다, 아이를 키우다",
+     "example_en": "Raise your hand if you know the answer.",
+     "example_ko": "답을 알면 손을 드세요."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "임금 인상",
+     "example_en": "She asked her boss for a raise.",
+     "example_ko": "그녀는 상사에게 임금 인상을 요청했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rally",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "함께 모여 지지하거나 다시 힘을 얻다",
+     "example_en": "Fans rallied to support the team.",
+     "example_ko": "팬들은 팀을 응원하려고 결집했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "집회, 대회",
+     "example_en": "Thousands joined the rally in the square.",
+     "example_ko": "수천 명이 광장 집회에 참가했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "range",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "어떤 것이 포함되는 폭이나 종류",
+     "example_en": "The store sells a wide range of products.",
+     "example_ko": "그 가게는 다양한 제품을 판다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(범위가) ~에 이르다",
+     "example_en": "Prices range from five to twenty dollars.",
+     "example_ko": "가격은 5달러에서 20달러까지 다양하다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rank",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "조직 안의 지위나 순위",
+     "example_en": "He was promoted to the rank of captain.",
+     "example_ko": "그는 대위 계급으로 진급했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "순위를 매기다; 차지하다",
+     "example_en": "The city ranks among the safest in the world.",
+     "example_ko": "그 도시는 세계에서 가장 안전한 곳 중 하나로 꼽힌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rash",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "피부에 붉게 돋는 것",
+     "example_en": "The baby has a rash on her arm.",
+     "example_ko": "아기 팔에 발진이 생겼다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "성급한, 경솔한",
+     "example_en": "Don't make a rash decision.",
+     "example_ko": "성급한 결정을 내리지 마라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "reach",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "어떤 장소·수준에 이르거나 손을 뻗다",
+     "example_en": "We reached the station just before noon.",
+     "example_ko": "우리는 정오 직전에 역에 도착했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(손이) 닿는 범위",
+     "example_en": "Keep medicine out of the reach of children.",
+     "example_ko": "약은 아이들 손이 닿지 않는 곳에 두어라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rear",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective",
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "primary_pos": "adjective",
+   "meaning_ko": "뒤쪽의; 기르다",
+   "example_en": "He sat in the rear seat of the car.",
+   "example_ko": "그는 차 뒷좌석에 앉았다.",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "뒤쪽의",
+     "example_en": "He sat in the rear seat of the car.",
+     "example_ko": "그는 차 뒷좌석에 앉았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "아이나 동물을 키우다",
+     "example_en": "She reared three children on her own.",
+     "example_ko": "그녀는 혼자서 세 아이를 길렀다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "뒤쪽, 후방",
+     "example_en": "The kitchen is at the rear of the house.",
+     "example_ko": "부엌은 집 뒤쪽에 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "reason",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "어떤 일이 일어난 까닭",
+     "example_en": "What's the reason for your absence?",
+     "example_ko": "결석한 이유가 뭐니?"
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "추론하다, 논리적으로 생각하다",
+     "example_en": "She reasoned that the shop must be closed.",
+     "example_ko": "그녀는 가게가 문을 닫았을 거라고 추론했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rebel",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "정부·권위에 맞서는 사람",
+     "example_en": "The rebels took control of the city.",
+     "example_ko": "반군이 도시를 장악했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "반항하다, 반란을 일으키다",
+     "example_en": "Teenagers often rebel against their parents.",
+     "example_ko": "십대들은 종종 부모에게 반항한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "recruit",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "새 회원·직원을 뽑다",
+     "example_en": "The company is recruiting new engineers.",
+     "example_ko": "그 회사는 새 엔지니어를 모집하고 있다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "신병, 신입 회원",
+     "example_en": "The new recruits started training today.",
+     "example_ko": "신병들은 오늘 훈련을 시작했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "reform",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "제도를 더 낫게 바꾸는 것",
+     "example_en": "The government promised education reform.",
+     "example_ko": "정부는 교육 개혁을 약속했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "개혁하다",
+     "example_en": "The government plans to reform the tax system.",
+     "example_ko": "정부는 세금 제도를 개혁할 계획이다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "register",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "등록하다; 명부",
+   "example_en": "You must register for the class by Friday.",
+   "example_ko": "금요일까지 그 수업에 등록해야 한다.",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "등록하다, 신고하다",
+     "example_en": "You must register for the class by Friday.",
+     "example_ko": "금요일까지 그 수업에 등록해야 한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "이름 등을 공식 기록한 목록",
+     "example_en": "The teacher took the register at the start of class.",
+     "example_ko": "선생님은 수업 시작 때 출석을 불렀다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "regret",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "후회하다; 후회",
+   "example_en": "I regret not studying harder.",
+   "example_ko": "나는 더 열심히 공부하지 않은 것을 후회한다.",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "후회하다",
+     "example_en": "I regret not studying harder.",
+     "example_ko": "나는 더 열심히 공부하지 않은 것을 후회한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "한 일이나 못한 일에 대한 아쉬움",
+     "example_en": "I have no regrets about leaving that job.",
+     "example_ko": "나는 그 일을 그만둔 것을 전혀 후회하지 않는다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "regular",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "일정한 간격으로 일어나는",
+     "example_en": "Regular exercise is good for your health.",
+     "example_ko": "규칙적인 운동은 건강에 좋다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "단골손님",
+     "example_en": "He is a regular at this café.",
+     "example_ko": "그는 이 카페의 단골이다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "reign",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "왕으로서 다스리다, 또는 어떤 상태가 지배하다",
+     "example_en": "Queen Victoria reigned for over sixty years.",
+     "example_ko": "빅토리아 여왕은 60년 넘게 통치했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "통치 기간, 재위",
+     "example_en": "The castle was built during her reign.",
+     "example_ko": "그 성은 그녀의 통치 기간에 지어졌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "relative",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "primary_pos": "noun",
+   "meaning_ko": "친척; 상대적인",
+   "example_en": "All my relatives came to the wedding.",
+   "example_ko": "내 친척들이 모두 결혼식에 왔다.",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "친척",
+     "example_en": "All my relatives came to the wedding.",
+     "example_ko": "내 친척들이 모두 결혼식에 왔다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "다른 것과 비교해서의",
+     "example_en": "After the storm, there was relative calm.",
+     "example_ko": "폭풍 후에 비교적 평온해졌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "remark",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "짧게 하는 말",
+     "example_en": "He made a rude remark about her clothes.",
+     "example_ko": "그는 그녀의 옷에 대해 무례한 말을 했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "말하다, 언급하다",
+     "example_en": "He remarked that the room was cold.",
+     "example_ko": "그는 방이 춥다고 말했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "remedy",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "병이나 문제를 고치는 방법",
+     "example_en": "Honey is a popular remedy for a sore throat.",
+     "example_ko": "꿀은 목 아픈 데 많이 쓰는 치료법이다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "바로잡다, 개선하다",
+     "example_en": "We must remedy this mistake quickly.",
+     "example_ko": "우리는 이 실수를 빨리 바로잡아야 한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rent",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "빌린 집이나 물건에 내는 돈",
+     "example_en": "How much rent do you pay each month?",
+     "example_ko": "매달 집세를 얼마나 내니?"
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "빌리다, 임대하다",
+     "example_en": "We rented a car for the weekend.",
+     "example_ko": "우리는 주말 동안 차를 빌렸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "repair",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "망가진 것을 고치다",
+     "example_en": "He repaired the broken chair.",
+     "example_ko": "그는 부서진 의자를 고쳤다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "수리",
+     "example_en": "The road is closed for repairs.",
+     "example_ko": "그 도로는 수리 때문에 폐쇄되었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "report",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "조사·사건에 대한 설명",
+     "example_en": "I have to write a report on the experiment.",
+     "example_ko": "나는 실험에 관한 보고서를 써야 한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "보고하다, 보도하다; 신고하다",
+     "example_en": "She reported the accident to the police.",
+     "example_ko": "그녀는 그 사고를 경찰에 신고했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "representative",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "다른 사람들을 대신하는 사람",
+     "example_en": "Each class chose a representative.",
+     "example_ko": "각 반은 대표를 한 명씩 뽑았다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "대표하는, 전형적인",
+     "example_en": "The group is representative of all students.",
+     "example_ko": "그 집단은 학생 전체를 대표한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rescue",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "위험에서 사람을 구해 내다",
+     "example_en": "Firefighters rescued a child from the burning building.",
+     "example_ko": "소방관들이 불타는 건물에서 아이를 구했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "구조",
+     "example_en": "Firefighters came to the rescue.",
+     "example_ko": "소방관들이 구조하러 왔다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "research",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "새 사실을 알아내기 위한 체계적 탐구",
+     "example_en": "She is doing research on climate change.",
+     "example_ko": "그녀는 기후 변화에 관한 연구를 하고 있다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "연구하다, 조사하다",
+     "example_en": "She is researching the history of the town.",
+     "example_ko": "그녀는 그 마을의 역사를 연구하고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "resolve",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "문제를 풀거나 굳게 마음먹다",
+     "example_en": "They resolved the problem quickly.",
+     "example_ko": "그들은 문제를 빠르게 해결했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "결의, 굳은 다짐",
+     "example_en": "The hard times only made her resolve stronger.",
+     "example_ko": "힘든 시기는 그녀의 결의를 더 굳게 했을 뿐이다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "respect",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "높이 평가하거나 함부로 대하지 않다",
+     "example_en": "I respect your decision.",
+     "example_ko": "나는 너의 결정을 존중한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "존경, 존중",
+     "example_en": "Students should show respect to their teachers.",
+     "example_ko": "학생들은 선생님께 존경을 보여야 한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rest",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "쉬는 것, 또는 남은 부분",
+     "example_en": "You need some rest after the long trip.",
+     "example_ko": "긴 여행 뒤라 좀 쉬어야 해."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "쉬다",
+     "example_en": "You should rest after a long walk.",
+     "example_ko": "오래 걸은 뒤에는 쉬어야 한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "result",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "어떤 일로 생긴 것",
+     "example_en": "The results of the test will be posted tomorrow.",
+     "example_ko": "시험 결과는 내일 게시된다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(result in) 결과로 ~이 되다",
+     "example_en": "The storm resulted in many power cuts.",
+     "example_ko": "폭풍으로 많은 정전이 일어났다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "retreat",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "물러남, 또는 조용히 쉬는 곳",
+     "example_en": "The army was forced into retreat.",
+     "example_ko": "군대는 후퇴할 수밖에 없었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "후퇴하다, 물러나다",
+     "example_en": "The army was forced to retreat.",
+     "example_ko": "군대는 후퇴할 수밖에 없었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "return",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "돌아오다, 돌려주다; 귀환",
+   "example_en": "Please return the book by Monday.",
+   "example_ko": "월요일까지 책을 돌려주세요.",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "돌아오다; 돌려주다",
+     "example_en": "Please return the book by Monday.",
+     "example_ko": "월요일까지 책을 돌려주세요."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "돌아오는 일 또는 투자 이익",
+     "example_en": "We look forward to your return.",
+     "example_ko": "당신이 돌아오기를 기다립니다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "revolt",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "권력에 맞서 들고일어나다",
+     "example_en": "The people revolted against the cruel king.",
+     "example_ko": "백성들은 잔인한 왕에 맞서 반란을 일으켰다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "반란, 봉기",
+     "example_en": "The revolt was quickly put down.",
+     "example_ko": "반란은 빠르게 진압되었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "ride",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "자전거·말·차량을 타고 가다",
+     "example_en": "I ride my bike to school.",
+     "example_ko": "나는 자전거를 타고 학교에 간다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(탈것을) 타기; 태워 주기",
+     "example_en": "Can you give me a ride to school?",
+     "example_ko": "학교까지 태워 줄 수 있니?"
+    }
+   ]
+  }
+ },
+ {
+  "word": "ridicule",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "사람을 놀리며 비웃는 것",
+     "example_en": "He faced ridicule for his strange idea.",
+     "example_ko": "그는 이상한 생각 때문에 조롱을 받았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "비웃다, 조롱하다",
+     "example_en": "They ridiculed his idea at first.",
+     "example_ko": "그들은 처음에 그의 생각을 비웃었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "right",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "맞거나 정확한, 또는 오른편의",
+     "example_en": "Is this the right answer?",
+     "example_ko": "이게 맞는 답이니?"
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "권리; 오른쪽",
+     "example_en": "Everyone has the right to an education.",
+     "example_ko": "모든 사람은 교육받을 권리가 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "ring",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "손가락에 끼는 고리 또는 원 모양",
+     "example_en": "She wore a gold ring.",
+     "example_ko": "그녀는 금반지를 끼고 있었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(벨이) 울리다; 전화하다",
+     "example_en": "The phone kept ringing in the middle of the night.",
+     "example_ko": "한밤중에 전화가 계속 울렸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rise",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "위로 올라가거나 증가하다",
+     "example_en": "The sun rises in the east.",
+     "example_ko": "해는 동쪽에서 뜬다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "증가, 상승",
+     "example_en": "There has been a rise in food prices.",
+     "example_ko": "식품 가격이 상승했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "risk",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "나쁜 일이 생길 가능성",
+     "example_en": "Smoking increases the risk of heart disease.",
+     "example_ko": "흡연은 심장병 위험을 높인다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "위험을 무릅쓰다",
+     "example_en": "He risked his life to save the child.",
+     "example_ko": "그는 목숨을 걸고 그 아이를 구했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "roar",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "크고 깊은 소리를 내다",
+     "example_en": "The lion roared loudly.",
+     "example_ko": "사자가 크게 으르렁거렸다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "으르렁거림; 함성",
+     "example_en": "We heard the roar of the crowd.",
+     "example_ko": "우리는 군중의 함성을 들었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "roast",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "굽다; 구운 고기",
+   "example_en": "Mom roasted a chicken for dinner.",
+   "example_ko": "엄마는 저녁으로 닭을 구우셨다.",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(오븐·불에) 굽다",
+     "example_en": "Mom roasted a chicken for dinner.",
+     "example_ko": "엄마는 저녁으로 닭을 구우셨다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "오븐에 구운 고기 요리",
+     "example_en": "We had a roast for Sunday dinner.",
+     "example_ko": "우리는 일요일 저녁으로 고기 구이를 먹었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rock",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "단단한 돌 또는 록 음악",
+     "example_en": "He sat on a large rock by the sea.",
+     "example_ko": "그는 바닷가 큰 바위 위에 앉았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(앞뒤로) 흔들다",
+     "example_en": "She rocked the baby to sleep.",
+     "example_ko": "그녀는 아기를 흔들어 재웠다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rocket",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "우주로 쏘아 올리는 비행체",
+     "example_en": "The rocket was launched into space.",
+     "example_ko": "로켓이 우주로 발사되었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "급등하다",
+     "example_en": "House prices have rocketed this year.",
+     "example_ko": "올해 집값이 급등했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "roll",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "둥글게 돌며 움직이거나 말다",
+     "example_en": "The ball rolled down the hill.",
+     "example_ko": "공이 언덕 아래로 굴러갔다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "두루마리; 롤빵",
+     "example_en": "We need another roll of toilet paper.",
+     "example_ko": "화장지 한 두루마리가 더 필요하다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "routine",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "매일 같은 순서로 하는 일",
+     "example_en": "Exercise is part of my daily routine.",
+     "example_ko": "운동은 내 일과의 일부다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "일상적인, 정기적인",
+     "example_en": "It was just a routine check.",
+     "example_ko": "그건 그저 정기 점검이었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "row",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "나란히 늘어선 사람이나 물건",
+     "example_en": "We sat in the front row.",
+     "example_ko": "우리는 앞줄에 앉았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "노를 젓다",
+     "example_en": "They rowed the boat across the lake.",
+     "example_ko": "그들은 호수를 가로질러 배를 저었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "ruin",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "망치다; 폐허",
+   "example_en": "The rain ruined our picnic.",
+   "example_ko": "비가 우리 소풍을 망쳤다.",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "망치다, 파멸시키다",
+     "example_en": "The rain ruined our picnic.",
+     "example_ko": "비가 우리 소풍을 망쳤다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "무너진 건물 또는 완전한 실패",
+     "example_en": "We visited the ruins of an ancient temple.",
+     "example_ko": "우리는 고대 신전의 폐허를 찾아갔다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rule",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "따라야 하는 원칙",
+     "example_en": "You must follow the school rules.",
+     "example_ko": "학교 규칙을 따라야 한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "통치하다, 지배하다",
+     "example_en": "The king ruled the country for forty years.",
+     "example_ko": "그 왕은 40년 동안 나라를 통치했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rush",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "서두르다, 돌진하다; 급함",
+   "example_en": "We rushed to the station.",
+   "example_ko": "우리는 역으로 서둘러 갔다.",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "서두르다, 급히 가다",
+     "example_en": "We rushed to the station.",
+     "example_ko": "우리는 역으로 서둘러 갔다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "급히 서두름 또는 바쁜 시기",
+     "example_en": "I'm in a rush, so I can't talk now.",
+     "example_ko": "나 지금 급해서 얘기 못 해."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sack",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "거친 천의 큰 주머니, 또는 해고 (구어)",
+     "example_en": "He carried a sack of potatoes.",
+     "example_ko": "그는 감자 한 자루를 날랐다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "해고하다(영·구어)",
+     "example_en": "He was sacked for being late too often.",
+     "example_ko": "그는 너무 자주 지각해서 해고되었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sacrifice",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "중요한 것을 위해 무언가를 포기함",
+     "example_en": "Her parents made many sacrifices for her education.",
+     "example_ko": "부모님은 그녀의 교육을 위해 많은 희생을 했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "희생하다",
+     "example_en": "She sacrificed her free time to help others.",
+     "example_ko": "그녀는 남을 돕기 위해 자유 시간을 희생했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "safe",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "위험이 없는",
+     "example_en": "Keep your passport in a safe place.",
+     "example_ko": "여권을 안전한 곳에 보관해라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "금고",
+     "example_en": "He keeps his passport in a safe.",
+     "example_ko": "그는 여권을 금고에 보관한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sail",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "배가 바다를 가다",
+     "example_en": "We sailed across the lake.",
+     "example_ko": "우리는 배를 타고 호수를 건넜다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "돛",
+     "example_en": "The wind filled the sails.",
+     "example_ko": "바람이 돛을 가득 채웠다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sample",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "전체를 보여 주는 작은 일부",
+     "example_en": "The doctor took a blood sample.",
+     "example_ko": "의사가 혈액 샘플을 채취했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "맛보다, 시식하다",
+     "example_en": "You can sample the cheese before buying.",
+     "example_ko": "사기 전에 치즈를 맛볼 수 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "say",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "말로 표현하다",
+     "example_en": "What did she say to you?",
+     "example_ko": "그녀가 너에게 뭐라고 했니?"
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "발언권",
+     "example_en": "Students should have a say in the rules.",
+     "example_ko": "학생들도 규칙에 대해 발언권이 있어야 한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "scar",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "상처가 아문 뒤 남은 자국",
+     "example_en": "He has a scar on his face from the accident.",
+     "example_ko": "그는 사고로 얼굴에 흉터가 있다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "흉터를 남기다; 상처를 주다",
+     "example_en": "The accident scarred his face.",
+     "example_ko": "그 사고로 그의 얼굴에 흉터가 남았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "scare",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "겁주다; 공포",
+   "example_en": "The loud noise scared the dog.",
+   "example_ko": "큰 소리가 개를 놀라게 했다.",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "겁주다, 놀라게 하다",
+     "example_en": "The loud noise scared the dog.",
+     "example_ko": "큰 소리가 개를 놀라게 했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "갑작스러운 놀람이나 공포 소동",
+     "example_en": "You gave me a scare!",
+     "example_ko": "너 때문에 깜짝 놀랐잖아!"
+    }
+   ]
+  }
+ },
+ {
+  "word": "schedule",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "계획된 일의 시간 목록",
+     "example_en": "The train is running on schedule.",
+     "example_ko": "기차는 예정대로 운행하고 있다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "일정을 잡다, 예정하다",
+     "example_en": "The meeting is scheduled for Monday.",
+     "example_ko": "회의는 월요일로 잡혀 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "scramble",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(급히) 기어오르다",
+     "example_en": "We scrambled up the rocky hill.",
+     "example_ko": "우리는 바위투성이 언덕을 허둥지둥 기어올랐다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "앞다투어 ~하다",
+     "example_en": "Fans scrambled to buy the last tickets.",
+     "example_ko": "팬들이 마지막 표를 사려고 앞다투었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "쟁탈전, 앞다툼",
+     "example_en": "There was a scramble for the best seats.",
+     "example_ko": "좋은 자리를 차지하려는 쟁탈전이 벌어졌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "scratch",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(가려운 곳을) 긁다",
+     "example_en": "Try not to scratch the mosquito bite.",
+     "example_ko": "모기 물린 곳을 긁지 않도록 해라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "흠집을 내다, 할퀴다",
+     "example_en": "The cat scratched the new sofa.",
+     "example_ko": "고양이가 새 소파를 할퀴었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "긁힌 자국; 처음",
+     "example_en": "She made the cake from scratch.",
+     "example_ko": "그녀는 케이크를 처음부터 직접 만들었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "season",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "계절",
+     "example_en": "Autumn is my favorite season.",
+     "example_ko": "가을은 내가 가장 좋아하는 계절이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(특정 활동의) 시기, 시즌",
+     "example_en": "The baseball season starts in spring.",
+     "example_ko": "야구 시즌은 봄에 시작한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "양념하다",
+     "example_en": "Season the soup with salt and pepper.",
+     "example_ko": "수프를 소금과 후추로 간해라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "seat",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "의자, 좌석",
+     "example_en": "Please take a seat and wait.",
+     "example_ko": "자리에 앉아서 기다려 주세요."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "앉히다; 좌석이 있다",
+     "example_en": "The hall seats five hundred people.",
+     "example_ko": "그 강당은 500명이 앉을 수 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "select",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(신중히) 고르다",
+     "example_en": "Select one answer from the list.",
+     "example_ko": "목록에서 답 하나를 고르시오."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "엄선된, 선택된",
+     "example_en": "Only a select group was invited.",
+     "example_ko": "엄선된 사람들만 초대되었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sentence",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "문장",
+     "example_en": "Write a sentence using this word.",
+     "example_ko": "이 단어를 사용해 문장을 쓰시오."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "형벌, 선고",
+     "example_en": "He received a ten-year prison sentence.",
+     "example_ko": "그는 징역 10년을 선고받았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(형을) 선고하다",
+     "example_en": "He was sentenced to two years in prison.",
+     "example_ko": "그는 징역 2년을 선고받았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "service",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(식당 등의) 서비스, 응대",
+     "example_en": "The service at this restaurant is excellent.",
+     "example_ko": "이 식당의 서비스는 훌륭하다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "공공 사업, 운행",
+     "example_en": "The bus service stops at midnight.",
+     "example_ko": "버스 운행은 자정에 끝난다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(차량·기계를) 정비하다",
+     "example_en": "I need to get my car serviced.",
+     "example_ko": "내 차를 정비받아야 한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "set",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "놓다, 두다",
+     "example_en": "She set the plate on the table.",
+     "example_ko": "그녀는 접시를 식탁 위에 놓았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(시간·목표를) 정하다",
+     "example_en": "Let's set a date for the meeting.",
+     "example_ko": "회의 날짜를 정하자."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "한 벌, 세트",
+     "example_en": "I bought a set of new pens.",
+     "example_ko": "나는 새 펜 한 세트를 샀다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "정해진; 준비된",
+     "example_en": "Dinner is served at a set time.",
+     "example_ko": "저녁은 정해진 시간에 나온다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shadow",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "그림자",
+     "example_en": "Our shadows grew longer in the evening.",
+     "example_ko": "저녁이 되자 우리 그림자가 길어졌다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "미행하다; 따라다니며 배우다",
+     "example_en": "She shadowed a doctor for a week.",
+     "example_ko": "그녀는 일주일 동안 의사를 따라다니며 배웠다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shake",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "흔들다",
+     "example_en": "Shake the bottle before you open it.",
+     "example_ko": "열기 전에 병을 흔들어라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "떨다, 흔들리다",
+     "example_en": "Her hands were shaking with fear.",
+     "example_ko": "그녀의 손이 두려움으로 떨리고 있었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "흔들기; 셰이크",
+     "example_en": "I ordered a chocolate shake.",
+     "example_ko": "나는 초콜릿 셰이크를 주문했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shape",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "모양, 형태",
+     "example_en": "The cake was in the shape of a heart.",
+     "example_ko": "케이크는 하트 모양이었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(건강) 상태",
+     "example_en": "I need to get in shape this summer.",
+     "example_ko": "이번 여름에 몸매를 가꿔야 한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "형성하다, 모양을 만들다",
+     "example_en": "Our childhood shapes who we become.",
+     "example_ko": "어린 시절은 우리가 어떤 사람이 될지를 형성한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shave",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "면도하다, 깎다",
+     "example_en": "He shaves every morning.",
+     "example_ko": "그는 매일 아침 면도한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "면도",
+     "example_en": "He needs a shave.",
+     "example_ko": "그는 면도를 해야 한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shoulder",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "어깨",
+     "example_en": "She carried her bag on her shoulder.",
+     "example_ko": "그녀는 가방을 어깨에 메었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(책임을) 짊어지다",
+     "example_en": "She shouldered the blame for the mistake.",
+     "example_ko": "그녀는 그 실수에 대한 책임을 떠안았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shout",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "소리치다, 외치다",
+     "example_en": "Don't shout, I can hear you.",
+     "example_ko": "소리치지 마, 다 들려."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "외침, 고함",
+     "example_en": "We heard a shout from the street.",
+     "example_ko": "거리에서 고함 소리가 들렸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shower",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "샤워",
+     "example_en": "I take a shower every morning.",
+     "example_ko": "나는 매일 아침 샤워를 한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "소나기",
+     "example_en": "There will be showers this afternoon.",
+     "example_ko": "오늘 오후에 소나기가 오겠다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "샤워하다",
+     "example_en": "I shower every morning.",
+     "example_ko": "나는 매일 아침 샤워한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "shuttle",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(근거리) 왕복 버스·항공편",
+     "example_en": "A free shuttle runs to the airport.",
+     "example_ko": "공항까지 무료 셔틀이 다닌다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "우주 왕복선",
+     "example_en": "The space shuttle landed safely.",
+     "example_ko": "우주 왕복선이 안전하게 착륙했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "왕복하다, 실어 나르다",
+     "example_en": "Buses shuttle fans between the station and the stadium.",
+     "example_ko": "버스가 역과 경기장 사이로 팬들을 실어 나른다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sigh",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "한숨을 쉬다",
+     "example_en": "She sighed and closed her book.",
+     "example_ko": "그녀는 한숨을 쉬고 책을 덮었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "한숨",
+     "example_en": "She let out a sigh of relief.",
+     "example_ko": "그녀는 안도의 한숨을 내쉬었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "single",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "단 하나의",
+     "example_en": "He didn't say a single word.",
+     "example_ko": "그는 한마디도 하지 않았다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "미혼의, 독신의",
+     "example_en": "Is your brother still single?",
+     "example_ko": "네 형은 아직 미혼이야?"
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "싱글 곡; 1인실",
+     "example_en": "The band released a new single.",
+     "example_ko": "그 밴드는 새 싱글을 발표했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sketch",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "밑그림, 스케치",
+     "example_en": "He made a quick sketch of the bridge.",
+     "example_ko": "그는 다리를 빠르게 스케치했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(희극) 짧은 촌극",
+     "example_en": "The comedy show had several funny sketches.",
+     "example_ko": "그 코미디 쇼에는 재미있는 촌극이 몇 편 있었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "스케치하다, 대략 설명하다",
+     "example_en": "He sketched the old bridge.",
+     "example_ko": "그는 오래된 다리를 스케치했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "skirt",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "치마",
+     "example_en": "She wore a long blue skirt.",
+     "example_ko": "그녀는 긴 파란 치마를 입었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(가장자리를) 돌아가다; 피하다",
+     "example_en": "He skirted the question about money.",
+     "example_ko": "그는 돈에 관한 질문을 피했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "slim",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "날씬한, 얇은",
+     "example_en": "She is tall and slim.",
+     "example_ko": "그녀는 키가 크고 날씬하다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "(가능성이) 희박한",
+     "example_en": "Our chances of winning are slim.",
+     "example_ko": "우리가 이길 가능성은 희박하다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "살을 빼다",
+     "example_en": "She is trying to slim down before summer.",
+     "example_ko": "그녀는 여름 전에 살을 빼려 하고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "smash",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "박살 내다, 부수다",
+     "example_en": "The ball smashed the window.",
+     "example_ko": "공이 창문을 박살 냈다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(기록을) 깨다",
+     "example_en": "She smashed the world record.",
+     "example_ko": "그녀는 세계 기록을 깼다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "대성공, 큰 히트",
+     "example_en": "The film was a box-office smash.",
+     "example_ko": "그 영화는 흥행 대성공이었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "smile",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "primary_pos": "noun",
+   "meaning_ko": "미소; 미소 짓다",
+   "example_en": "She greeted us with a warm smile.",
+   "example_ko": "그녀는 따뜻한 미소로 우리를 맞았다.",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "미소",
+     "example_en": "She greeted us with a warm smile.",
+     "example_ko": "그녀는 따뜻한 미소로 우리를 맞았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "미소 짓다, 웃다",
+     "example_en": "The baby smiled at her mother.",
+     "example_ko": "아기가 엄마를 보고 웃었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "snack",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "간식, 가벼운 식사",
+     "example_en": "I had a snack before soccer practice.",
+     "example_ko": "나는 축구 연습 전에 간식을 먹었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "간식을 먹다",
+     "example_en": "Try not to snack between meals.",
+     "example_ko": "식사 사이에 간식을 먹지 않도록 해라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "snap",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "딱 하는 소리",
+     "example_en": "I heard the snap of a branch.",
+     "example_ko": "나뭇가지가 딱 부러지는 소리가 들렸다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "딱 부러지다, 딱딱거리다",
+     "example_en": "The pencil snapped in half.",
+     "example_ko": "연필이 반으로 딱 부러졌다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "즉석의, 순간적인",
+     "example_en": "Don't make a snap judgment.",
+     "example_ko": "즉석에서 성급히 판단하지 마라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sneeze",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "재채기하다",
+     "example_en": "Cover your mouth when you sneeze.",
+     "example_ko": "재채기할 때는 입을 가려라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "재채기",
+     "example_en": "I heard a loud sneeze behind me.",
+     "example_ko": "뒤에서 큰 재채기 소리가 들렸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "solo",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adverb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "독주, 독창",
+     "example_en": "She played a piano solo at the concert.",
+     "example_ko": "그녀는 연주회에서 피아노 독주를 했다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "단독의",
+     "example_en": "He made a solo flight across the sea.",
+     "example_ko": "그는 바다를 건너 단독 비행을 했다."
+    },
+    {
+     "pos": "adverb",
+     "meaning_ko": "혼자서, 단독으로",
+     "example_en": "She flew solo for the first time.",
+     "example_ko": "그녀는 처음으로 단독 비행을 했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sore",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "(염증·근육이) 아픈",
+     "example_en": "I have a sore throat.",
+     "example_ko": "목이 아프다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "상처, 헌데",
+     "example_en": "He had a sore on his lip.",
+     "example_ko": "그는 입술에 헌데가 났다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sour",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "신맛의",
+     "example_en": "Lemons taste sour.",
+     "example_ko": "레몬은 신맛이 난다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "(우유가) 상한, (관계가) 틀어진",
+     "example_en": "The milk has gone sour.",
+     "example_ko": "우유가 상했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(관계가) 틀어지다; 상하다",
+     "example_en": "Their friendship soured after the fight.",
+     "example_ko": "싸움 뒤 그들의 우정은 틀어졌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "source",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "원천, 근원",
+     "example_en": "The sun is a source of energy.",
+     "example_ko": "태양은 에너지의 원천이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(정보의) 출처",
+     "example_en": "Always check the source of the news.",
+     "example_ko": "항상 뉴스의 출처를 확인해라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(물품을) 구하다, 조달하다",
+     "example_en": "The restaurant sources its vegetables locally.",
+     "example_ko": "그 식당은 채소를 지역에서 조달한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "south",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adverb",
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "남쪽, 남부",
+     "example_en": "Birds fly south in winter.",
+     "example_ko": "새들은 겨울에 남쪽으로 날아간다."
+    },
+    {
+     "pos": "adverb",
+     "meaning_ko": "남쪽으로",
+     "example_en": "Birds fly south in winter.",
+     "example_ko": "새들은 겨울에 남쪽으로 날아간다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "남쪽의",
+     "example_en": "We live on the south side of the city.",
+     "example_ko": "우리는 도시 남쪽에 산다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sparkle",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "반짝이다",
+     "example_en": "The lake sparkled in the sunlight.",
+     "example_ko": "호수가 햇빛에 반짝였다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "반짝임; 생기",
+     "example_en": "There was a sparkle in her eyes.",
+     "example_ko": "그녀의 눈이 반짝이고 있었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "special",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "특별한",
+     "example_en": "Today is a special day for us.",
+     "example_ko": "오늘은 우리에게 특별한 날이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "특별 요리; 특집 방송",
+     "example_en": "Today's special is fish soup.",
+     "example_ko": "오늘의 특별 요리는 생선 수프다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "specialist",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "전문가, 전문의",
+     "example_en": "He went to see a heart specialist.",
+     "example_ko": "그는 심장 전문의를 찾아갔다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "전문적인, 전문가의",
+     "example_en": "The job needs specialist knowledge.",
+     "example_ko": "그 일에는 전문 지식이 필요하다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "spit",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(침·음식을) 뱉다",
+     "example_en": "Please don't spit on the street.",
+     "example_ko": "길에 침을 뱉지 마세요."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "침",
+     "example_en": "There was spit on the floor.",
+     "example_ko": "바닥에 침이 있었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "split",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "나누다, 분담하다",
+     "example_en": "Let's split the bill.",
+     "example_ko": "계산은 나눠서 하자."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "쪼개지다, 갈라지다",
+     "example_en": "The wood split in two.",
+     "example_ko": "나무가 둘로 쪼개졌다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "분열; 갈라진 틈",
+     "example_en": "There was a split in the party.",
+     "example_ko": "당 안에 분열이 생겼다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sprain",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(발목 등을) 삐다",
+     "example_en": "I sprained my ankle playing basketball.",
+     "example_ko": "나는 농구를 하다가 발목을 삐었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "염좌, 삠",
+     "example_en": "It's only a sprain, not a broken bone.",
+     "example_ko": "뼈가 부러진 게 아니라 삔 것뿐이다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "spring",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "봄",
+     "example_en": "Flowers bloom in spring.",
+     "example_ko": "꽃은 봄에 핀다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "용수철",
+     "example_en": "The old sofa has a broken spring.",
+     "example_ko": "그 낡은 소파는 용수철이 망가졌다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "샘",
+     "example_en": "They drank water from a mountain spring.",
+     "example_ko": "그들은 산속 샘물을 마셨다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "튀어 오르다, 뛰어오르다",
+     "example_en": "Cats can spring onto high tables easily.",
+     "example_ko": "고양이는 높은 탁자 위로 쉽게 뛰어오를 수 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "square",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_adjective"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "정사각형",
+     "example_en": "Draw a square and a circle.",
+     "example_ko": "정사각형과 원을 그려라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "광장",
+     "example_en": "People gathered in the town square.",
+     "example_ko": "사람들이 마을 광장에 모였다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "정사각형의; 제곱의",
+     "example_en": "The room is ten square meters.",
+     "example_ko": "그 방은 10제곱미터다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "squeeze",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(즙을) 짜다",
+     "example_en": "Squeeze some lemon juice onto the fish.",
+     "example_ko": "생선 위에 레몬즙을 조금 짜라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "비집고 들어가다",
+     "example_en": "Five of us squeezed into the small car.",
+     "example_ko": "우리 다섯 명이 작은 차에 비집고 탔다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "꽉 쥐기; 빠듯함",
+     "example_en": "She gave my hand a gentle squeeze.",
+     "example_ko": "그녀는 내 손을 살며시 꽉 쥐었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "staff",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "직원 (전체)",
+     "example_en": "The hotel staff were very friendly.",
+     "example_ko": "호텔 직원들은 매우 친절했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "직원을 두다",
+     "example_en": "The center is staffed by volunteers.",
+     "example_ko": "그 센터는 자원봉사자들로 운영된다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "stage",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "단계, 시기",
+     "example_en": "The project is in its early stages.",
+     "example_ko": "그 프로젝트는 초기 단계에 있다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "무대",
+     "example_en": "The band came on stage.",
+     "example_ko": "밴드가 무대에 올랐다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(공연·행사를) 열다, 무대에 올리다",
+     "example_en": "The school staged a play last month.",
+     "example_ko": "그 학교는 지난달 연극을 무대에 올렸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "stand",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "서다, 서 있다",
+     "example_en": "We stood in line for an hour.",
+     "example_ko": "우리는 한 시간 동안 줄을 서 있었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "참다, 견디다",
+     "example_en": "I can't stand this noise.",
+     "example_ko": "이 소음을 못 참겠다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "가판대; 입장, 태도",
+     "example_en": "He bought a newspaper at the stand.",
+     "example_ko": "그는 가판대에서 신문을 샀다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "start",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "시작하다",
+     "example_en": "The movie starts at eight.",
+     "example_ko": "영화는 8시에 시작한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(기계를) 켜다, 시동 걸다",
+     "example_en": "The car won't start.",
+     "example_ko": "차 시동이 안 걸린다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "시작, 출발",
+     "example_en": "We got off to a good start.",
+     "example_ko": "우리는 좋은 출발을 했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "station",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "역, 정거장",
+     "example_en": "I'll meet you at the train station.",
+     "example_ko": "기차역에서 만나자."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(특정 업무의) 서, 국",
+     "example_en": "He works at the police station.",
+     "example_ko": "그는 경찰서에서 일한다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "배치하다, 주둔시키다",
+     "example_en": "Guards were stationed at the gate.",
+     "example_ko": "경비원들이 문에 배치되었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "stay",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "머무르다, 묵다",
+     "example_en": "We stayed at a hotel near the beach.",
+     "example_ko": "우리는 해변 근처 호텔에 묵었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(상태를) 유지하다",
+     "example_en": "Try to stay calm.",
+     "example_ko": "침착함을 유지하도록 해라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "머묾, 체류",
+     "example_en": "Enjoy your stay in Seoul.",
+     "example_ko": "서울에서 즐겁게 머무세요."
+    }
+   ]
+  }
+ },
+ {
+  "word": "steady",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "꾸준한",
+     "example_en": "There has been steady growth in sales.",
+     "example_ko": "판매가 꾸준히 늘었다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "흔들리지 않는",
+     "example_en": "Hold the ladder steady.",
+     "example_ko": "사다리를 흔들리지 않게 잡아라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "안정시키다, 진정시키다",
+     "example_en": "He took a deep breath to steady himself.",
+     "example_ko": "그는 마음을 진정시키려고 깊이 숨을 쉬었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "steal",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "훔치다",
+     "example_en": "Someone stole my bike last night.",
+     "example_ko": "누군가 어젯밤 내 자전거를 훔쳐 갔다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "헐값, 싸게 산 물건",
+     "example_en": "At ten dollars, this jacket is a steal.",
+     "example_ko": "10달러면 이 재킷은 거저나 다름없다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "steel",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "강철",
+     "example_en": "The bridge is made of steel.",
+     "example_ko": "그 다리는 강철로 만들어졌다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(steel oneself) 마음을 단단히 먹다",
+     "example_en": "She steeled herself for the bad news.",
+     "example_ko": "그녀는 나쁜 소식에 대비해 마음을 단단히 먹었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "step",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "걸음",
+     "example_en": "Take one step forward.",
+     "example_ko": "한 걸음 앞으로 나와라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "단계, 조치",
+     "example_en": "The first step is to make a plan.",
+     "example_ko": "첫 단계는 계획을 세우는 것이다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "걸음을 옮기다; 밟다",
+     "example_en": "Please step inside.",
+     "example_ko": "안으로 들어오세요."
+    }
+   ]
+  }
+ },
+ {
+  "word": "sting",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(벌 등이) 쏘다",
+     "example_en": "A bee stung me on the arm.",
+     "example_ko": "벌이 내 팔을 쏘았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "따끔거리다",
+     "example_en": "The smoke made my eyes sting.",
+     "example_ko": "연기 때문에 눈이 따끔거렸다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(벌 등에) 쏘임; 따끔함",
+     "example_en": "A bee sting can be very painful.",
+     "example_ko": "벌에 쏘이면 무척 아플 수 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "stitch",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(상처를 꿰맨) 바늘, 땀",
+     "example_en": "He needed five stitches in his chin.",
+     "example_ko": "그는 턱을 다섯 바늘 꿰매야 했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "옆구리 결림",
+     "example_en": "I got a stitch while running.",
+     "example_ko": "달리다가 옆구리가 결렸다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "꿰매다",
+     "example_en": "The doctor stitched the cut on his arm.",
+     "example_ko": "의사가 그의 팔에 난 상처를 꿰맸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "stock",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "재고(품)",
+     "example_en": "That size is out of stock.",
+     "example_ko": "그 사이즈는 재고가 없다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "주식",
+     "example_en": "He invested in stocks.",
+     "example_ko": "그는 주식에 투자했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(상품을) 갖춰 두다",
+     "example_en": "The shop stocks many kinds of tea.",
+     "example_ko": "그 가게는 여러 종류의 차를 갖추고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "stomach",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "위, 배",
+     "example_en": "My stomach hurts after lunch.",
+     "example_ko": "점심 먹고 배가 아프다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "참다, 견디다(주로 부정문)",
+     "example_en": "I can't stomach his rude jokes.",
+     "example_ko": "나는 그의 무례한 농담을 참을 수 없다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "storm",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "폭풍, 폭풍우",
+     "example_en": "The storm knocked down many trees.",
+     "example_ko": "폭풍으로 많은 나무가 쓰러졌다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "뛰쳐나가다; 습격하다",
+     "example_en": "She stormed out of the room in anger.",
+     "example_ko": "그녀는 화가 나서 방을 뛰쳐나갔다."
+    }
+   ]
+  }
+ }
+]

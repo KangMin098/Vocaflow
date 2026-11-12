@@ -1,0 +1,1347 @@
+[
+ {
+  "word": "rounders",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "rub",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "meaning_ko": "문지르다, 문지름",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "문지르다, 비비다",
+     "example_en": "She rubbed her eyes and yawned.",
+     "example_ko": "그녀는 눈을 비비며 하품했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "문지르기",
+     "example_en": "Give the table a quick rub with a cloth.",
+     "example_ko": "천으로 탁자를 한번 쓱 닦아라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(the rub) 곤란한 점, 문제",
+     "example_en": "That's the rub: we have no time.",
+     "example_ko": "그게 문제야. 우리는 시간이 없어."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rubella",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "rueful",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "rupture",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "salt",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "scan",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "meaning_ko": "정밀 검사, 훑어보다, 스캔하다",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(기계로 하는) 정밀 검사, 촬영",
+     "example_en": "The doctor ordered a brain scan.",
+     "example_ko": "의사가 뇌 정밀 검사를 지시했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "훑어보다",
+     "example_en": "She scanned the list for her name.",
+     "example_ko": "그녀는 자기 이름을 찾으려고 명단을 훑어보았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(스캐너로) 읽어 들이다",
+     "example_en": "Please scan the document and email it.",
+     "example_ko": "문서를 스캔해서 이메일로 보내 주세요."
+    }
+   ]
+  }
+ },
+ {
+  "word": "schism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "scintillate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "scream",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "meaning_ko": "비명을 지르다, 비명",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "비명을 지르다, 소리치다",
+     "example_en": "The children screamed with joy on the ride.",
+     "example_ko": "아이들이 놀이기구에서 신나서 소리를 질렀다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "비명, 외침",
+     "example_en": "We heard a scream from the house.",
+     "example_ko": "우리는 그 집에서 나는 비명을 들었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "scree",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "scripture",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "scrub",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sec",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "secrete",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sedative",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sedition",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "seduce",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "see",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "semantics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "semi",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "semiotic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "senility",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sensitive",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sergeant",
+  "verdict": "fix",
+  "issues": [
+   "wrong_meaning"
+  ],
+  "fixed": {
+   "meaning_ko": "부사관(중사·하사), (경찰) 경사",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(군대의) 부사관, 중사",
+     "example_en": "The sergeant gave orders to the soldiers.",
+     "example_ko": "중사가 병사들에게 명령을 내렸다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(경찰의) 경사",
+     "example_en": "A police sergeant answered the phone.",
+     "example_ko": "경찰 경사가 전화를 받았다."
+    }
+   ],
+   "example_ko": "중사가 병사들에게 명령을 내렸다."
+  }
+ },
+ {
+  "word": "servicing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "settle",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sexuality",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "shading",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "shaft",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "shallows",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "shanty",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "shapely",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "shelf",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "shoot",
+  "verdict": "fix",
+  "issues": [
+   "meaning_ko_missing_main_verb_sense"
+  ],
+  "fixed": {
+   "meaning_ko": "쏘다, 촬영(하다), 새싹"
+  }
+ },
+ {
+  "word": "shuttle",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "siding",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sighted",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sign on",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sink",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sinus",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sit",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "slap on",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "slate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "slice",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sling",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "smack",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sneeze",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sole",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "solicitude",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "solute",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sop",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "soul",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "soup up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "specimen",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "spectroscope",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "spectroscopy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "spelt",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "spermatozoon",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sphincter",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "spin",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "spleen",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "splint",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "squall",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "stack",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "stand",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "statutory",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "steal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sterling",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sternum",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "stillborn",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sting",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "stomach",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "stoned",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "stout",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "stressful",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "strike",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "style",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "styling",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "subsidiary",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "successor",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "suffuse",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "superintendent",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "superior",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "supra",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "surrogate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "surround",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "meaning_ko": "둘러싸다, 둘레 장식",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "둘러싸다, 에워싸다",
+     "example_en": "Tall trees surround the small lake.",
+     "example_ko": "키 큰 나무들이 작은 호수를 둘러싸고 있다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(벽난로 등의) 둘레 장식",
+     "example_en": "The fireplace has a stone surround.",
+     "example_ko": "그 벽난로에는 돌로 된 둘레 장식이 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "suspect",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "sweep",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "meaning_ko": "쓸다, 휩쓸다, 쓸기",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(빗자루로) 쓸다",
+     "example_en": "He swept the kitchen floor after dinner.",
+     "example_ko": "그는 저녁 식사 후 부엌 바닥을 쓸었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "휩쓸다, 빠르게 퍼지다",
+     "example_en": "A new trend is sweeping the country.",
+     "example_ko": "새 유행이 전국을 휩쓸고 있다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "쓸기",
+     "example_en": "Give the floor a quick sweep.",
+     "example_ko": "바닥을 빨리 한 번 쓸어라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "swing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "symbol",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "synchronous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "synchrony",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "syndicate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tab",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tackle",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "take",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "take over",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "take to",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "takings",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tartar",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "taxidermy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "teach",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "technocrat",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tee off",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "telecast",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "telegenic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "telekinesis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "telemetry",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "telex",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tell on",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "temperance",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tempest",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tern",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "terrain",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "theism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "theodicy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "theorem",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "thermocouple",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "thermonuclear",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "thread",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "through",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_preposition"
+  ],
+  "fixed": {
+   "primary_pos": "preposition",
+   "meaning_ko": "~을 통해, ~을 지나서, 직행의",
+   "senses": [
+    {
+     "pos": "preposition",
+     "meaning_ko": "~을 통과하여, ~을 지나서",
+     "example_en": "We drove through the tunnel.",
+     "example_ko": "우리는 터널을 지나 차를 몰았다."
+    },
+    {
+     "pos": "preposition",
+     "meaning_ko": "~을 통해, ~ 덕분에",
+     "example_en": "I got the job through a friend.",
+     "example_ko": "나는 친구를 통해 그 일자리를 얻었다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "(교통) 직행의",
+     "example_en": "This is a through train to Busan.",
+     "example_ko": "이것은 부산행 직통 열차다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "(구어) 끝난, 관계가 끝난",
+     "example_en": "I'm through with him.",
+     "example_ko": "나는 그와 끝났다."
+    }
+   ],
+   "example_en": "We drove through the tunnel.",
+   "example_ko": "우리는 터널을 지나 차를 몰았다."
+  }
+ },
+ {
+  "word": "throw",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tie in",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tip off",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tonsil",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "toot",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tooth",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "top off",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "toponym",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "trace",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "trans",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "transact",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "transcript",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "transept",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "transvestite",
+  "verdict": "fix",
+  "issues": [
+   "missing_sensitivity_note"
+  ],
+  "fixed": {
+   "korean_learner_note": "낡고 불쾌하게 들릴 수 있어 요즘은 cross-dresser를 주로 쓴다."
+  }
+ },
+ {
+  "word": "trespass",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "triennial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "trinity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "triplicate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "truism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "trust",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "trustee",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "tune up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "turnaround",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "turnover",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "twister",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "typography",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ulcer",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ultraconservative",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ultralight",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ultramarine",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ultramodern",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "undertake",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "underwrite",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "undress",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "unleaded",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "uprising",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vacillation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vacuous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vagina",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vasectomy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vaudeville",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vector",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vent",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ventricle",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ventricular",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "verisimilitude",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "verity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "vestibule",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "video",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "voice",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "voiced",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "voluptuary",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "voluptuous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "voracity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wade in",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wake",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wall",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wan",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wannabe",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wave",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wax",
+  "verdict": "fix",
+  "issues": [
+   "example_missing_headword"
+  ],
+  "fixed": {
+   "example_en": "The candle was made of wax.",
+   "example_ko": "그 양초는 밀랍으로 만들어졌다.",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "밀랍, 왁스",
+     "example_en": "The candle was made of wax.",
+     "example_ko": "그 양초는 밀랍으로 만들어졌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "weighting",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "welfare",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "whaler",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wily",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "win",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "windowing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "womanhood",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wonder",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "workstation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "wrist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "zip",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ }
+]

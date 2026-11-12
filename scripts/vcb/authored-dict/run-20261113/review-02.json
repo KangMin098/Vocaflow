@@ -1,0 +1,1491 @@
+[
+ {
+  "word": "gloriously",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "go down",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "go off",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "go up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "godfather",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "godson",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "golf",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gospel",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gothic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gracious",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "graft",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "grant",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "meaning_ko": "보조금; 주다, 인정하다",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "보조금, 장학금",
+     "example_en": "She received a grant to study abroad.",
+     "example_ko": "그녀는 유학을 위한 보조금을 받았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(공식적으로) 주다, 허락하다",
+     "example_en": "The school granted him permission to leave early.",
+     "example_ko": "학교는 그에게 일찍 떠나도 된다고 허락했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(사실임을) 인정하다",
+     "example_en": "I grant that the plan has some problems.",
+     "example_ko": "그 계획에 문제가 좀 있다는 것은 인정한다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "grim",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "groin",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "grounding",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "grow on",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "grow up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "gubernatorial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "guitar",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "haemorrhage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hairline",
+  "verdict": "fix",
+  "issues": [
+   "unnatural_example"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "머리털 난 경계선; 아주 가는 선",
+     "example_en": "His hairline started to recede in his thirties.",
+     "example_ko": "그의 이마 선은 서른 대에 뒤로 물러나기 시작했다."
+    }
+   ],
+   "example_en": "His hairline started to recede in his thirties.",
+   "example_ko": "그의 이마 선은 서른 대에 뒤로 물러나기 시작했다."
+  }
+ },
+ {
+  "word": "hairpin",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hamstring",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "handicap",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "harmonic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hauteur",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "have",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "have on",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heathen",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hedonist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heel",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "helix",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hemophilia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hepatitis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "herbivorous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hermitage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heroics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heterodox",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heterodoxy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heteronym",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heterosexual",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "heterozygous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hide",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb",
+   "wrong_primary_pos"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "숨다, 숨기다; (동물의) 가죽",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "숨다, 숨기다",
+     "example_en": "She hid the letter under her pillow.",
+     "example_ko": "그녀는 편지를 베개 밑에 숨겼다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(동물의) 가죽",
+     "example_en": "The shoes were made from cow hide.",
+     "example_ko": "그 신발은 소가죽으로 만들어졌다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(새 관찰용) 은신처",
+     "example_en": "We watched the birds from a wooden hide.",
+     "example_ko": "우리는 나무로 된 은신처에서 새들을 관찰했다."
+    }
+   ],
+   "example_en": "She hid the letter under her pillow.",
+   "example_ko": "그녀는 편지를 베개 밑에 숨겼다.",
+   "korean_learner_note": "동사는 hide-hid-hidden으로 변한다."
+  }
+ },
+ {
+  "word": "highbrow",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "highway",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hob",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hold up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "holograph",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "homeowner",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "homogeneity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "homogenize",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "homograph",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "homologous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "homonym",
+  "verdict": "fix",
+  "issues": [
+   "example_sense_mismatch"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "동음이의어",
+     "example_en": "\"Bank\" for money and \"bank\" of a river are homonyms.",
+     "example_ko": "돈의 'bank'와 강둑의 'bank'는 동음이의어다."
+    }
+   ],
+   "example_en": "\"Bank\" for money and \"bank\" of a river are homonyms.",
+   "example_ko": "돈의 'bank'와 강둑의 'bank'는 동음이의어다.",
+   "korean_learner_note": "right/write처럼 소리만 같은 것은 homophone이라 한다."
+  }
+ },
+ {
+  "word": "homophobia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "homosexual",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hook up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hospitalization",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hunted",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hydrant",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hydrodynamic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hydrofoil",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hydroplane",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hydrotherapy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypercritical",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypermarket",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypertext",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hyperthermia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypoallergenic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypodermic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypoglycemia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypotension",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "hypothalamus",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ideologue",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "illegal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "imply",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "importune",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "incipient",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "incivility",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "incorporated",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "increasingly",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "inculcate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "induction",
+  "verdict": "fix",
+  "issues": [
+   "meaning_example_mismatch"
+  ],
+  "fixed": {
+   "meaning_ko": "(신입) 입문 교육, 취임; 귀납(법)",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(신입 직원의) 입문 교육, 오리엔테이션",
+     "example_en": "The new staff attended a week-long induction.",
+     "example_ko": "신입 직원들은 일주일간의 입문 교육에 참석했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "귀납(법)",
+     "example_en": "Scientists use induction to form general rules.",
+     "example_ko": "과학자들은 귀납법으로 일반 규칙을 세운다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "infallible",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "infirm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "inflection",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "infuse",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "infusion",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "inhibitor",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "injure",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "innuendo",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "inoculation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "inscrutable",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "insectivore",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "install",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "instep",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "inter",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "interchange",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "interstate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "intestine",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "intracranial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "intramural",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "intranet",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "intravenous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "inversion",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "invoke",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ion",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "irony",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "isotherm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "jack up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "jaunt",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "job",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "just",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "kaleidoscope",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "kitchen",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "kitty",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "kneecap",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "kudos",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lamb",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lard",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "larynx",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lash",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lay",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb",
+   "wrong_primary_pos"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "놓다, 눕히다; (알을) 낳다; 비전문가의",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "놓다, 눕히다",
+     "example_en": "She laid the baby on the bed.",
+     "example_ko": "그녀는 아기를 침대에 눕혔다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(알을) 낳다",
+     "example_en": "Our hens lay eggs every morning.",
+     "example_ko": "우리 암탉들은 매일 아침 알을 낳는다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "평신도의, 비전문가의",
+     "example_en": "The book explains science in terms a lay reader can follow.",
+     "example_ko": "그 책은 일반 독자도 따라갈 수 있는 말로 과학을 설명한다."
+    }
+   ],
+   "example_en": "She laid the baby on the bed.",
+   "example_ko": "그녀는 아기를 침대에 눕혔다.",
+   "korean_learner_note": "lay-laid-laid(놓다)와 lie-lay-lain(눕다)을 구별한다."
+  }
+ },
+ {
+  "word": "lay off",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lay out",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lay up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lead",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb",
+   "wrong_primary_pos"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "이끌다, 안내하다; 선두; 납",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "이끌다, 안내하다",
+     "example_en": "She led the children across the street.",
+     "example_ko": "그녀는 아이들을 데리고 길을 건넜다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(결과로) 이어지다",
+     "example_en": "Stress can lead to health problems.",
+     "example_ko": "스트레스는 건강 문제로 이어질 수 있다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "선두, 우위",
+     "example_en": "Our team took the lead in the second half.",
+     "example_ko": "우리 팀은 후반전에 앞서 나갔다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "납",
+     "example_en": "Old pipes were often made of lead.",
+     "example_ko": "오래된 수도관은 흔히 납으로 만들어졌다."
+    }
+   ],
+   "example_en": "She led the children across the street.",
+   "example_ko": "그녀는 아이들을 데리고 길을 건넜다.",
+   "korean_learner_note": "'이끌다'는 [리드], '납'은 [레드]로 발음한다."
+  }
+ },
+ {
+  "word": "lead on",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "leaded",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "leaf",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "leave",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "leek",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "legislative",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "libertarian",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "libertine",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "library",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lie",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "눕다, 놓여 있다",
+     "example_en": "I lay on the bed and soon fell asleep.",
+     "example_ko": "나는 침대에 누웠고 곧 잠들었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "거짓말하다",
+     "example_en": "He lied to his parents about the test.",
+     "example_ko": "그는 시험에 대해 부모님께 거짓말을 했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "거짓말",
+     "example_en": "She told a lie to avoid trouble.",
+     "example_ko": "그녀는 곤란을 피하려고 거짓말을 했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "lieutenant",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "linoleum",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "liquidity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "listener",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "litigate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "loam",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lobe",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "log",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "meaning_ko": "통나무, 기록; 기록하다",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "통나무",
+     "example_en": "He put another log on the fire.",
+     "example_ko": "그는 불에 통나무를 하나 더 넣었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(공식) 기록, 일지",
+     "example_en": "The captain kept a daily log of the trip.",
+     "example_ko": "선장은 항해 일지를 매일 기록했다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "기록하다",
+     "example_en": "Every visitor is logged at the front desk.",
+     "example_ko": "모든 방문자는 안내 데스크에서 기록된다."
+    }
+   ],
+   "collocations": [
+    "log in",
+    "log out"
+   ]
+  }
+ },
+ {
+  "word": "logarithm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lose",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "loving",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "lymph",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "macrobiotic",
+  "verdict": "fix",
+  "issues": [
+   "unnatural_korean"
+  ],
+  "fixed": {
+   "meaning_ko": "자연식(매크로바이오틱)의",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "곡물·채소 위주의 자연식(매크로바이오틱)의",
+     "example_en": "She follows a macrobiotic diet of grains and vegetables.",
+     "example_ko": "그녀는 곡물과 채소 위주의 자연식 식단을 따른다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "macrocosm",
+  "verdict": "fix",
+  "issues": [
+   "unnatural_example"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "대우주, 전체 구조",
+     "example_en": "Each small town reflects the macrocosm of the nation.",
+     "example_ko": "각 소도시는 나라 전체의 모습을 반영한다."
+    }
+   ],
+   "example_en": "Each small town reflects the macrocosm of the nation.",
+   "example_ko": "각 소도시는 나라 전체의 모습을 반영한다."
+  }
+ },
+ {
+  "word": "macroeconomics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "macromolecule",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "macrophage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "macroscopic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "magistrate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "magnum",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mail",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "우편, 우편물",
+     "example_en": "Did we get any mail today?",
+     "example_ko": "오늘 우편물 온 거 있어?"
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "우편으로 보내다",
+     "example_en": "I mailed the package to my aunt.",
+     "example_ko": "나는 이모에게 소포를 우편으로 보냈다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "mailer",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "make",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "maladjusted",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "malaise",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "managed",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "managerial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mandible",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "manic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "manifest",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos",
+   "wrong_primary_pos"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "드러내다, 나타내다; 명백한",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(증상·감정을) 드러내다, 나타나다",
+     "example_en": "The illness first manifested itself as a fever.",
+     "example_ko": "그 병은 처음에 열로 나타났다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "명백한, 분명한",
+     "example_en": "Her joy was manifest in her smile.",
+     "example_ko": "그녀의 기쁨은 미소에 분명히 드러났다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(선박·항공기의) 화물·승객 목록",
+     "example_en": "The ship's manifest listed all the cargo on board.",
+     "example_ko": "그 배의 적하 목록에는 실린 화물이 모두 적혀 있었다."
+    }
+   ],
+   "example_en": "The illness first manifested itself as a fever.",
+   "example_ko": "그 병은 처음에 열로 나타났다.",
+   "korean_learner_note": "명사 '적하 목록'은 전문적 쓰임이다."
+  }
+ },
+ {
+  "word": "maraud",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "marginalization",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "marriage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "matrix",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mature",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "성숙한, 익은",
+     "example_en": "She is very mature for her age.",
+     "example_ko": "그녀는 나이에 비해 매우 성숙하다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "성숙하다, 익다",
+     "example_en": "He has matured a lot since college.",
+     "example_ko": "그는 대학 이후로 많이 성숙해졌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "maxilla",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "median",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mediator",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mentor",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mesomorph",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "messiah",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "metastasis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "metonymy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "microclimate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "microcosm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "microfilm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "microprocessor",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mike",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "milking",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "minder",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mini",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "minimum",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "misanthrope",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "miscarriage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "misnomer",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mistress",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mock",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "modelling",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mollusc",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "monochrome",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "monogram",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ }
+]

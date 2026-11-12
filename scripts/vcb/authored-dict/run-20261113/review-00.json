@@ -1,0 +1,1436 @@
+[
+ {
+  "word": "abandon",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "abject",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "abrasion",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "abseil",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "abstinence",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "abstract",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos"
+  ],
+  "fixed": {
+   "meaning_ko": "추상적인, 요약, 추상화",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "추상적인",
+     "example_en": "Love is an abstract idea.",
+     "example_ko": "사랑은 추상적인 개념이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(논문의) 요약문, 초록",
+     "example_en": "Read the abstract before the full paper.",
+     "example_ko": "논문 전체를 읽기 전에 초록을 읽어라."
+    }
+   ],
+   "korean_learner_note": "형용사 '추상적인'이 가장 흔한 뜻이다.",
+   "example_en": "Love is an abstract idea.",
+   "example_ko": "사랑은 추상적인 개념이다."
+  }
+ },
+ {
+  "word": "academy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "accede",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "accredit",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "accreditation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "accrue",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ace",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ache",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(몸이) 계속 아프다, 쑤시다",
+     "example_en": "My legs ached after the long hike.",
+     "example_ko": "오랜 등산 후 다리가 쑤셨다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(계속되는) 통증",
+     "example_en": "I have a dull ache in my back.",
+     "example_ko": "허리에 둔한 통증이 있다."
+    }
+   ],
+   "example_en": "My legs ached after the long hike.",
+   "example_ko": "오랜 등산 후 다리가 쑤셨다."
+  }
+ },
+ {
+  "word": "acquiescence",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "acrophobia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "adapt",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "adduce",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "adjudicate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "adjudication",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "admiralty",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "adore",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "advantaged",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aegis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aeronautics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "affection",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aggregate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aggress",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "agnostic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "agoraphobia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aide",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aids",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(aid의 3인칭 단수) 돕다",
+     "example_en": "Regular exercise aids digestion.",
+     "example_ko": "규칙적인 운동은 소화를 돕는다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(aid의 복수) 보조 기구, 도구",
+     "example_en": "The teacher used visual aids in class.",
+     "example_ko": "선생님은 수업에서 시각 자료를 사용했다."
+    }
+   ],
+   "example_en": "Regular exercise aids digestion.",
+   "example_ko": "규칙적인 운동은 소화를 돕는다."
+  }
+ },
+ {
+  "word": "airing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "allied",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ally",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos"
+  ],
+  "fixed": {
+   "meaning_ko": "동맹국, 협력자, 동맹하다",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "동맹국, 협력자",
+     "example_en": "France was an important ally during the war.",
+     "example_ko": "프랑스는 전쟁 중 중요한 동맹국이었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(ally oneself with) ~와 손잡다",
+     "example_en": "The small party allied itself with the government.",
+     "example_ko": "그 작은 정당은 정부와 손을 잡았다."
+    }
+   ],
+   "example_en": "France was an important ally during the war.",
+   "example_ko": "프랑스는 전쟁 중 중요한 동맹국이었다."
+  }
+ },
+ {
+  "word": "alto",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ambulate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "amount",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "amphetamine",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "amplitude",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "anglophile",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "animal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "annexe",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "antebellum",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "antechamber",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "antedate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "anthropocentric",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "anthropoid",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "antibody",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "antipodes",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "apogee",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "apotheosis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "appear",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "approbation",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "appropriate",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos",
+   "misleading_primary_sense"
+  ],
+  "fixed": {
+   "meaning_ko": "적절한, (부당하게) 도용하다",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "적절한, 알맞은",
+     "example_en": "Jeans are not appropriate for a job interview.",
+     "example_ko": "청바지는 면접에 적절하지 않다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(부당하게) 자기 것으로 하다, 유용하다",
+     "example_en": "He was accused of appropriating company funds.",
+     "example_ko": "그는 회사 자금을 유용한 혐의로 기소되었다."
+    }
+   ],
+   "korean_learner_note": "형용사(적절한)가 훨씬 흔하며 동사와 끝 발음이 다르다.",
+   "example_en": "Jeans are not appropriate for a job interview.",
+   "example_ko": "청바지는 면접에 적절하지 않다."
+  }
+ },
+ {
+  "word": "arachnophobia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "arbitrage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "archaeological",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "archly",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "arrhythmia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "arrogate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "artifice",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ascension",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aspirin",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "asymmetry",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ataxia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "attorney",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "audiology",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "authoring",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "autism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "autocracy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "autoimmune",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "automaton",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "autonomic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "autopsy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "aver",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "avow",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "backgammon",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "backing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bag",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "baptist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bark",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos",
+   "merged_senses"
+  ],
+  "fixed": {
+   "meaning_ko": "짖다, 짖는 소리, 나무껍질",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(개가) 짖다",
+     "example_en": "The dog barked at the stranger.",
+     "example_ko": "개가 낯선 사람을 보고 짖었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(개) 짖는 소리",
+     "example_en": "The dog gave a loud bark.",
+     "example_ko": "개가 크게 짖었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "나무껍질",
+     "example_en": "The bark of this tree is very rough.",
+     "example_ko": "이 나무의 껍질은 매우 거칠다."
+    }
+   ],
+   "example_en": "The dog barked at the stranger.",
+   "example_ko": "개가 낯선 사람을 보고 짖었다."
+  }
+ },
+ {
+  "word": "baroness",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "barracks",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bean",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bearing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "becoming",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bell",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bespeak",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bibliophile",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "biennial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bifocal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bile",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bill",
+  "verdict": "fix",
+  "issues": [
+   "duplicate_senses"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "청구서, 계산서",
+     "example_en": "Can we have the bill, please?",
+     "example_ko": "계산서 좀 주시겠어요?"
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(미국) 지폐",
+     "example_en": "He paid with a twenty-dollar bill.",
+     "example_ko": "그는 20달러 지폐로 냈다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(의회의) 법안",
+     "example_en": "Parliament passed the new bill.",
+     "example_ko": "의회가 새 법안을 통과시켰다."
+    }
+   ],
+   "example_en": "Can we have the bill, please?",
+   "example_ko": "계산서 좀 주시겠어요?"
+  }
+ },
+ {
+  "word": "billiard",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "binge",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "biotype",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bipolar",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "birding",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "birthing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bisect",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bitch",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "black",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "blanch",
+  "verdict": "fix",
+  "issues": [
+   "merged_senses",
+   "example_sense_mismatch"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(채소 등을) 데치다",
+     "example_en": "Blanch the vegetables in boiling water for one minute.",
+     "example_ko": "채소를 끓는 물에 1분간 데쳐라."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(놀라서 얼굴이) 창백해지다",
+     "example_en": "She blanched when she heard the news.",
+     "example_ko": "그 소식을 듣고 그녀는 얼굴이 창백해졌다."
+    }
+   ],
+   "example_en": "Blanch the vegetables in boiling water for one minute.",
+   "example_ko": "채소를 끓는 물에 1분간 데쳐라."
+  }
+ },
+ {
+  "word": "blow",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "blow up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "board",
+  "verdict": "fix",
+  "issues": [
+   "example_sense_mismatch"
+  ],
+  "fixed": {
+   "meaning_ko": "판자, 칠판, 이사회",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "판자, 칠판, 게시판",
+     "example_en": "The teacher wrote the answer on the board.",
+     "example_ko": "선생님이 칠판에 답을 쓰셨다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "이사회, 위원회",
+     "example_en": "The board approved the new budget.",
+     "example_ko": "이사회가 새 예산을 승인했다."
+    }
+   ],
+   "example_en": "The teacher wrote the answer on the board.",
+   "example_ko": "선생님이 칠판에 답을 쓰셨다."
+  }
+ },
+ {
+  "word": "bob",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bobby",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "boil up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "boogie",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bootstrap",
+  "verdict": "fix",
+  "issues": [
+   "unnatural_example"
+  ],
+  "fixed": {
+   "example_en": "They pulled themselves up by their bootstraps without any investors.",
+   "example_ko": "그들은 투자자 없이 자력으로 일어섰다.",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(by one's bootstraps) 자력, 부트스트랩",
+     "example_en": "They pulled themselves up by their bootstraps without any investors.",
+     "example_ko": "그들은 투자자 없이 자력으로 일어섰다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "boring",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "borrowing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bracket",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "breastbone",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "breathlessness",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bridge",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "brow",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "brute",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "buck",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "buffer",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "build",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bullpen",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bunt",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bury",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "bust up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "but",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "button",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "buy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "call in",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "campaign",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "canter",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "capillary",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "capture",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "carrier",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cast",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "catch",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "center",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cervix",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cetacean",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "charged",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "charity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "charlotte",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "charter",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "checked",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chess",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chiffon",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chiropodist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chromatic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chromatin",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chromatography",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chrome",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chromium",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "chronological",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "circumcision",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "circumlocution",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "circumpolar",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "classic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cleavage",
+  "verdict": "fix",
+  "issues": [
+   "example_sense_mismatch"
+  ],
+  "fixed": {
+   "meaning_ko": "분열, (세포) 난할, 가슴골"
+  }
+ },
+ {
+  "word": "climbing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "clitoris",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "clutch",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "coat",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cognac",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cognate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "colic",
+  "verdict": "fix",
+  "issues": [
+   "unnatural_korean"
+  ],
+  "fixed": {
+   "meaning_ko": "복통, 영아 산통",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(특히 아기의) 심한 복통, 영아 산통",
+     "example_en": "The baby cried for hours because of colic.",
+     "example_ko": "아기는 배앓이 때문에 몇 시간이나 울었다."
+    }
+   ],
+   "example_en": "The baby cried for hours because of colic.",
+   "example_ko": "아기는 배앓이 때문에 몇 시간이나 울었다."
+  }
+ },
+ {
+  "word": "collide",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "collocate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "colonnade",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "colonoscopy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "combine",
+  "verdict": "fix",
+  "issues": [
+   "missing_common_pos",
+   "misleading_primary_sense"
+  ],
+  "fixed": {
+   "meaning_ko": "결합하다, 콤바인(수확 기계)",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "결합하다, 합치다",
+     "example_en": "Combine the flour and sugar in a bowl.",
+     "example_ko": "그릇에 밀가루와 설탕을 섞어라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "콤바인(수확 기계)",
+     "example_en": "The farmer drove a combine across the wheat field.",
+     "example_ko": "농부는 밀밭을 가로질러 콤바인을 몰았다."
+    }
+   ],
+   "korean_learner_note": "동사가 훨씬 흔하며 동사는 강세가 뒤, 명사는 앞에 있다.",
+   "example_en": "Combine the flour and sugar in a bowl.",
+   "example_ko": "그릇에 밀가루와 설탕을 섞어라."
+  }
+ },
+ {
+  "word": "come up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "comma",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "commandant",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "community",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "compose",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "conclusion",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "conform to",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "congruent",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "connive",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "consent",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "consultancy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "contemporaneous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "continuity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "contraindication",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "contrapuntal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "contrarian",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "controvert",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "conversion",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "conveyance",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "copyright",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cordial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cornea",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "coronary",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "corral",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cortex",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cortical",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "cosmetology",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ }
+]

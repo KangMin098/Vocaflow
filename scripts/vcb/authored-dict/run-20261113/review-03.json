@@ -1,0 +1,1622 @@
+[
+ {
+  "word": "monograph",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "monopoly",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "monotheism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "monotone",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "moor",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mores",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "moribund",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "morpheme",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mortar",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mortician",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mortification",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mortuary",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mothering",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "motorcycle",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "moult",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "muck up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "mullah",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "multifarious",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "multipurpose",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "muse",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "myopia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "narcotic",
+  "verdict": "accept",
+  "issues": [
+   "sensitive_content_ok"
+  ],
+  "fixed": {}
+ },
+ {
+  "word": "narrate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "nascent",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "nativity",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "naturalism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "necrophilia",
+  "verdict": "accept",
+  "issues": [
+   "sensitive_content_ok"
+  ],
+  "fixed": {}
+ },
+ {
+  "word": "necrosis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neglect",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neoclassical",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neocolonialism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neoconservative",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neophyte",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neoplasm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neuralgia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neuropathy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "neurosis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "never",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "niggle",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "notebook",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "obsequious",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "obstetrics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "obstruct",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ochre",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "odious",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "old",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "omnibus",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "operative",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "opportune",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "optimist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "orifice",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "orthogonal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "outgoing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "overcome",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "override",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ovum",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pachyderm",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pacifism",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "paddy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "paedophile",
+  "verdict": "accept",
+  "issues": [
+   "sensitive_content_ok"
+  ],
+  "fixed": {}
+ },
+ {
+  "word": "panacea",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "panchromatic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "panegyric",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "panoply",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pantheist",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pantheon",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "papacy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "parish",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "park",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "parmesan",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "partiality",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "parting",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "partition",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pate",
+  "verdict": "fix",
+  "issues": [
+   "conflated_homograph"
+  ],
+  "fixed": {
+   "meaning_ko": "정수리, 머리(익살)",
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "정수리, (특히 벗겨진) 머리",
+     "example_en": "The sun was burning his bald pate.",
+     "example_ko": "햇볕이 그의 벗겨진 정수리를 태우고 있었다."
+    }
+   ],
+   "korean_learner_note": "요리 '파테'는 pâté로 다른 낱말이다."
+  }
+ },
+ {
+  "word": "path",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pathogenic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pathology",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pathos",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "patronage",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pay off",
+  "verdict": "fix",
+  "issues": [
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "phrasal_verb",
+     "meaning_ko": "성과를 거두다",
+     "example_en": "All his hard work finally paid off.",
+     "example_ko": "그의 모든 노력이 마침내 결실을 맺었다."
+    },
+    {
+     "pos": "phrasal_verb",
+     "meaning_ko": "(빚을) 다 갚다",
+     "example_en": "She paid off her loan in five years.",
+     "example_ko": "그녀는 5년 만에 대출을 다 갚았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pay up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "payload",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pediatrics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pedigree",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pejorative",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pelvis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "penis",
+  "verdict": "accept",
+  "issues": [
+   "sensitive_content_ok"
+  ],
+  "fixed": {}
+ },
+ {
+  "word": "pepper",
+  "verdict": "fix",
+  "issues": [
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "후추",
+     "example_en": "Add a little salt and pepper to the soup.",
+     "example_ko": "수프에 소금과 후추를 조금 넣어라."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "피망, 고추",
+     "example_en": "She sliced a red pepper for the salad.",
+     "example_ko": "그녀는 샐러드에 넣을 빨간 피망을 썰었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "peremptory",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "perfunctory",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pericardium",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "perigee",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "perinatal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "periodontal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "persevering",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "persuade",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "philander",
+  "verdict": "accept",
+  "issues": [
+   "sensitive_content_ok"
+  ],
+  "fixed": {}
+ },
+ {
+  "word": "philology",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "phoneme",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "physically",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "physiognomy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pickup",
+  "verdict": "fix",
+  "issues": [
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "픽업트럭",
+     "example_en": "He drove an old pickup to the farm.",
+     "example_ko": "그는 낡은 픽업트럭을 몰고 농장에 갔다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(사람·물건을) 태우러/가지러 감",
+     "example_en": "The bus pickup is at eight.",
+     "example_ko": "버스가 태우러 오는 시각은 8시다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "pinch",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "(손가락으로) 꼬집다",
+     "example_en": "My little brother pinched my arm.",
+     "example_ko": "남동생이 내 팔을 꼬집었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "꼬집기; (소금 등) 한 꼬집",
+     "example_en": "Add a pinch of salt to the water.",
+     "example_ko": "물에 소금을 한 꼬집 넣어라."
+    }
+   ],
+   "collocations": [
+    "a pinch of salt",
+    "in a pinch"
+   ]
+  }
+ },
+ {
+  "word": "placenta",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "plasma",
+  "verdict": "fix",
+  "issues": [
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "혈장",
+     "example_en": "Plasma makes up more than half of our blood.",
+     "example_ko": "혈장은 혈액의 절반 이상을 차지한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(물리) 플라스마",
+     "example_en": "Lightning creates plasma in the air.",
+     "example_ko": "번개는 공기 중에 플라스마를 만든다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plaster",
+  "verdict": "fix",
+  "issues": [
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "회반죽",
+     "example_en": "The old plaster on the walls was cracking.",
+     "example_ko": "벽의 오래된 회반죽이 갈라지고 있었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "깁스",
+     "example_en": "Her leg was in plaster for six weeks.",
+     "example_ko": "그녀는 6주 동안 다리에 깁스를 했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(영) 반창고",
+     "example_en": "Put a plaster on the cut.",
+     "example_ko": "베인 곳에 반창고를 붙여라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "plate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "play up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "plenipotentiary",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "plus",
+  "verdict": "fix",
+  "issues": [
+   "wrong_primary_pos",
+   "missing_core_sense"
+  ],
+  "fixed": {
+   "primary_pos": "preposition",
+   "meaning_ko": "더하기, ~에 더하여, 이점",
+   "senses": [
+    {
+     "pos": "preposition",
+     "meaning_ko": "더하기, ~에 더하여",
+     "example_en": "Two plus three equals five.",
+     "example_ko": "2 더하기 3은 5이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "이점, 장점",
+     "example_en": "Speaking English is a big plus for this job.",
+     "example_ko": "영어를 하는 것은 이 일에 큰 장점이다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "~ 이상의",
+     "example_en": "Children aged five plus can join the class.",
+     "example_ko": "5세 이상 어린이는 수업에 참여할 수 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "podiatry",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "poem",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polemical",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polychrome",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polyester",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polygamous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polyhedron",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polymorphous",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polyphony",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "polytechnic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "posit",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "positive",
+  "verdict": "fix",
+  "issues": [
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "긍정적인",
+     "example_en": "Try to keep a positive attitude.",
+     "example_ko": "긍정적인 태도를 유지하려고 해 봐라."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "확신하는",
+     "example_en": "Are you positive that you locked the door?",
+     "example_ko": "문을 잠근 게 확실하니?"
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "(검사 결과가) 양성의",
+     "example_en": "He tested positive for the virus.",
+     "example_ko": "그는 바이러스 검사에서 양성 판정을 받았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "postulate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "poverty",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pragmatics",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "precipitate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pregnancy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "premeditate",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "prescient",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "preserve",
+  "verdict": "fix",
+  "issues": [
+   "wrong_primary_pos",
+   "sense_merge"
+  ],
+  "fixed": {
+   "primary_pos": "verb",
+   "meaning_ko": "보존하다, 지키다, (특정 집단의) 영역",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "보존하다, 지키다",
+     "example_en": "We must preserve these old buildings.",
+     "example_ko": "우리는 이 오래된 건물들을 보존해야 한다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(특정 집단만의) 영역",
+     "example_en": "Politics was once the preserve of the rich.",
+     "example_ko": "정치는 한때 부자들만의 영역이었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "잼, 설탕 절임",
+     "example_en": "She made strawberry preserves.",
+     "example_ko": "그녀는 딸기잼을 만들었다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "prevention",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "probability",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "proceeding",
+  "verdict": "fix",
+  "issues": [
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(복수) 소송 절차; 일련의 진행",
+     "example_en": "The proceedings were delayed by the storm.",
+     "example_ko": "폭풍 때문에 진행이 지연되었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(복수) 회의록, 학회 논문집",
+     "example_en": "The paper appeared in the conference proceedings.",
+     "example_ko": "그 논문은 학회 논문집에 실렸다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "prof",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "profit",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "이익, 수익",
+     "example_en": "The company made a large profit this year.",
+     "example_ko": "그 회사는 올해 큰 이익을 냈다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "이익을 얻다, 득을 보다",
+     "example_en": "Everyone will profit from the new road.",
+     "example_ko": "모두가 새 도로로 득을 볼 것이다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "prophet",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "proscribe",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "prototype",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "protozoan",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pseudopod",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "psychedelic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "psychosis",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "psychosomatic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "psychotic",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pull in",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pull up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pulse",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pump up",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "punk",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pup",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "pushed",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "put in",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "put out",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "put to",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "quarterback",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "queasy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "queen",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "radial",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "radiotherapy",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "radius",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "randomize",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ratio",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "rave",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ravish",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "reactive",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "rear",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "recently",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "receptor",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "reconsideration",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "rectum",
+  "verdict": "accept",
+  "issues": [
+   "sensitive_content_ok"
+  ],
+  "fixed": {}
+ },
+ {
+  "word": "redeem",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "refrigerator",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "regalia",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "release",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun",
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "풀어 주다, 석방하다",
+     "example_en": "The prisoner was released yesterday.",
+     "example_ko": "그 죄수는 어제 석방되었다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(음반·영화를) 공개하다, 출시하다",
+     "example_en": "The band will release a new album next month.",
+     "example_ko": "그 밴드는 다음 달 새 앨범을 낸다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "석방; 공개, 출시(작)",
+     "example_en": "The film's release was delayed until summer.",
+     "example_ko": "그 영화의 개봉이 여름까지 미뤄졌다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "remembrance",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "renal",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "repeat",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "반복하다, 다시 말하다",
+     "example_en": "Could you repeat the question, please?",
+     "example_ko": "질문을 다시 말씀해 주시겠어요?"
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "반복; 재방송",
+     "example_en": "We don't want a repeat of last year's mistakes.",
+     "example_ko": "우리는 작년 실수가 반복되길 원하지 않는다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "repine",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "reprehensible",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "republican",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "repulse",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "reserve",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb",
+   "sense_merge"
+  ],
+  "fixed": {
+   "meaning_ko": "예약하다, 비축(물), 보호구역",
+   "senses": [
+    {
+     "pos": "verb",
+     "meaning_ko": "예약하다; 따로 남겨 두다",
+     "example_en": "I reserved a table for two at seven.",
+     "example_ko": "7시에 두 명 자리를 예약했다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "비축(물), 매장량",
+     "example_en": "The country has large oil reserves.",
+     "example_ko": "그 나라는 석유 매장량이 많다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(자연) 보호구역",
+     "example_en": "We saw lions in a wildlife reserve.",
+     "example_ko": "우리는 야생동물 보호구역에서 사자를 보았다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "resplendent",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "rested",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "retiring",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "retroactive",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "retrofit",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "retrogress",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "retrospective",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "회고하는",
+     "example_en": "The museum held a retrospective exhibition of her work.",
+     "example_ko": "미술관은 그녀 작품의 회고전을 열었다."
+    },
+    {
+     "pos": "adjective",
+     "meaning_ko": "소급 적용되는",
+     "example_en": "The new tax is not retrospective.",
+     "example_ko": "새 세금은 소급 적용되지 않는다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "회고전",
+     "example_en": "The gallery is holding a retrospective of his paintings.",
+     "example_ko": "그 화랑은 그의 그림 회고전을 열고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "retrovirus",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "review",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb",
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "검토, 재검토",
+     "example_en": "The rules are under review.",
+     "example_ko": "그 규칙은 검토 중이다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(작품) 비평, 평",
+     "example_en": "The film got great reviews.",
+     "example_ko": "그 영화는 아주 좋은 평을 받았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "검토하다; 복습하다",
+     "example_en": "Review your notes before the exam.",
+     "example_ko": "시험 전에 필기한 것을 복습해라."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rickets",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "ring in",
+  "verdict": "fix",
+  "issues": [
+   "wrong_meaning"
+  ],
+  "fixed": {
+   "meaning_ko": "(새해를) 맞이하다, (직장에) 전화하다",
+   "senses": [
+    {
+     "pos": "phrasal_verb",
+     "meaning_ko": "(축하하며 새해를) 맞이하다",
+     "example_en": "We rang in the new year with fireworks.",
+     "example_ko": "우리는 불꽃놀이로 새해를 맞이했다."
+    },
+    {
+     "pos": "phrasal_verb",
+     "meaning_ko": "(영) 직장·방송에 전화하다",
+     "example_en": "She rang in sick this morning.",
+     "example_ko": "그녀는 오늘 아침 아파서 못 간다고 전화했다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "riot",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "roofing",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "root",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_verb",
+   "sense_merge"
+  ],
+  "fixed": {
+   "senses": [
+    {
+     "pos": "noun",
+     "meaning_ko": "(식물의) 뿌리",
+     "example_en": "The roots of the tree went deep into the soil.",
+     "example_ko": "나무의 뿌리가 땅속 깊이 뻗었다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "근원, 원인",
+     "example_en": "Money is the root of the problem.",
+     "example_ko": "돈이 그 문제의 근원이다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "뿌리를 내리다; (be rooted in) ~에 뿌리를 두다",
+     "example_en": "The custom is rooted in old beliefs.",
+     "example_ko": "그 관습은 옛 믿음에 뿌리를 두고 있다."
+    }
+   ]
+  }
+ },
+ {
+  "word": "rota",
+  "verdict": "accept",
+  "issues": [],
+  "fixed": {}
+ },
+ {
+  "word": "round",
+  "verdict": "fix",
+  "issues": [
+   "missing_pos_noun_adj_prep",
+   "sense_merge"
+  ],
+  "fixed": {
+   "meaning_ko": "둥근, (경기의) 회, 돌다, 반올림하다",
+   "senses": [
+    {
+     "pos": "adjective",
+     "meaning_ko": "둥근",
+     "example_en": "We sat at a round table.",
+     "example_ko": "우리는 둥근 탁자에 앉았다."
+    },
+    {
+     "pos": "noun",
+     "meaning_ko": "(경기·협상의) 회, 라운드",
+     "example_en": "She won the first round easily.",
+     "example_ko": "그녀는 1회전을 쉽게 이겼다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(모퉁이를) 돌다",
+     "example_en": "The bus rounded the corner slowly.",
+     "example_ko": "버스가 천천히 모퉁이를 돌았다."
+    },
+    {
+     "pos": "verb",
+     "meaning_ko": "(round off/up) 반올림하다",
+     "example_en": "Round the number to the nearest ten.",
+     "example_ko": "그 수를 십의 자리로 반올림해라."
+    }
+   ]
+  }
+ }
+]

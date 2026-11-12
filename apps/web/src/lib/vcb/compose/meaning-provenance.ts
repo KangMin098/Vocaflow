@@ -5,8 +5,16 @@
 // 그래서 낱말마다 그 사전 행의 source 가 곧 표현 데이터의 출처다. 출처가 확인된 source 만 허용하고,
 // 하나라도 확인되지 않은 낱말이 있으면 세트를 막는다(일부만 빼면 학습 목록이 조용히 바뀐다 — 그건 별도 결정).
 
-/** 출처가 확인된 사전 행 source — 자체 생성(Claude 배치 드레인)·자체 파생 규칙. */
-export const VERIFIED_MEANING_SOURCES: readonly string[] = ['ai-generated', 'derivational-seed']
+/** 사전 행 field_provenance.authored 표식 — 자체 독립 작성으로 표현 열을 대체한 행(원 source 는 그대로 둔다). */
+export const AUTHORED_SOURCE = 'vocaflow-authored'
+
+/** 출처가 확인된 사전 행 source — 자체 생성(Claude 배치 드레인)·자체 파생 규칙·자체 독립 작성. */
+export const VERIFIED_MEANING_SOURCES: readonly string[] = ['ai-generated', 'derivational-seed', AUTHORED_SOURCE]
+
+/** 사전 행 하나의 표현 데이터 출처 — authored 표식이 있으면 원 source 보다 우선한다. */
+export function effectiveMeaningSource(row: { source: string | null; field_provenance?: Record<string, unknown> | null }): string | null {
+  return row.field_provenance && typeof row.field_provenance['authored'] === 'string' ? AUTHORED_SOURCE : row.source
+}
 
 export interface MeaningProvenanceResult {
   total: number
