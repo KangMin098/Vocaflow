@@ -16,7 +16,7 @@
 //   - POST /api/csat/diagnosis/map/plan        ≤ 1  (R5 학습계획 미확정일 때만 「이 계획으로 확정」 1회 → learner_workspace_plan +1 · 2026-11-12 승인)
 //   - POST /api/csat/authored/supply           ≤ 1  (한 번 누름 → workspace_demand_record + workspace_delivery_record · 행 상한 workspace_content_delivery ≤8)
 //   - POST /api/csat/authored/<id>/attempt     ≤ 1  (풀이 1회 → learning_session_apply · workspace_delivery_attempt_record · 행 상한 workspace_delivery_attempt ≤8)
-//   - POST /api/csat/delivery/bind             ≤ 1  (결속 복구 — 정상 흐름에서는 0)
+//   - POST /api/csat/delivery/bind             0    (결속 복구 — 승인 표에 없음 · 정상 흐름에서는 쓰지 않는다)
 //   - POST /api/analytics/event                ≤ 30
 //   - 그 밖의 같은 출처 비-GET 요청            0
 // 발행(release) 전이면 「자료 받기」를 누르기 전에 「release 미완료」로 실패한다 — 아무것도 쓰지 않는다.
@@ -42,7 +42,7 @@ const APP_ORIGIN = new URL(process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:
 export const WRITE_CAP = DRY
   ? { plan: 0, supply: 0, attempt: 0, bind: 0, analytics: 0, other: 0 }
   : // plan — R5 학습계획 확정 1회(2026-11-12 사용자 승인 C-3 범위 추가: learner_workspace_plan +1)
-    { plan: 1, supply: 1, attempt: 1, bind: 1, analytics: 30, other: 0 }
+    { plan: 1, supply: 1, attempt: 1, bind: 0, analytics: 30, other: 0 }
 
 const path_ = (url: string) => new URL(url).pathname
 const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
