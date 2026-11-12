@@ -322,3 +322,9 @@
 - 카드 표시: 기준선(첫 글 267ef969…) 1/2 vs 처음 보는 글(9c168596…) 0/2 · 불확실성 「근거 부족」(문항 <5) — 수치 단정 없음.
 - 러너 보정: 목표 열기 단추 하이드레이션 대기 · 전체 실행 서버 액션 상한 실측 반영(14, 행은 표 상한·SQL 로 지킴).
 - 쓰기(SQL): 영수증 4 · 시도 4 · 진단 2 · 스냅숏 2 — 상한 안. 실행 후 계정 #3 정리 삭제(표별 행 수 검증 통과 · 잔여 0).
+
+### Cycle 5 — DB 적용 (2026-11-12 · 사용자 승인)
+
+- 대체 문항 이중 방어 마이그레이션 20261112140000(SHA 81ff22db…): `authored_item_supersession`(teach-1 → teach-1-v43) + `workspace_delivery_record` 바깥 래퍼가 대체 ref 공급 거부(적용 전 운영 바깥 래퍼 = dcp_admission 확인). PGlite 12/12.
+- 계보 「도출 불가」 표식(SQL 09833542…): 세트 source_run_id 11,311 · 블루프린트 source_attributions 49(추적 0 · 생성 정보 traced_generation 보존) · 도서 source_fetched_at 363 — 예상과 일치, 값 지어냄 0, 표식 행만 롤백 가능.
+- 전방 기록 강제 마이그레이션 20261112150000(SHA 4b4e7723…): 공개 전환 시 계보 없으면 차단(세트 run_ref/source_run_id · 도서 source_fetched_at) + 두 발행 RPC 가 run_ref·source_attributions 기록. 생산자 스크립트·컴포저 갱신. PGlite·단위 18/18(main).
