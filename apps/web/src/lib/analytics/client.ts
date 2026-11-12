@@ -20,6 +20,7 @@
 
 import type { PublicEvent } from './events'
 import { ALLOWED_EVENTS, isSafeProps } from './events'
+import { newClientEventId } from './client-event-id'
 
 type PostHogLike = {
   init: (key: string, options: Record<string, unknown>) => void
@@ -135,12 +136,12 @@ function surfaceOf(): string | null {
   return 'other'
 }
 
-function sendToOwnSink(event: PublicEvent): void {
+export function sendToOwnSink(event: PublicEvent, id: string = newClientEventId()): void {
   try {
-    const body = JSON.stringify({ name: event.name, props: event.props, surface: surfaceOf() })
+    const body = JSON.stringify({ name: event.name, props: event.props, surface: surfaceOf(), id })
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      navigator.sendBeacon('/api/analytics/event', new Blob([body], { type: 'application/json' }))
-      return
+      // 큐에 못 넣으면(false) 같은 본문 · 같은 id 로 fetch 폴백한다.
+      if (navigator.sendBeacon('/api/analytics/event', new Blob([body], { type: 'application/json' }))) return
     }
     void fetch('/api/analytics/event', {
       method: 'POST',

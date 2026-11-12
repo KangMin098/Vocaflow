@@ -36,6 +36,7 @@ import { NextResponse } from 'next/server'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
 
 import { ALLOWED_EVENTS, isSafeProps, trialLinkPropsValid, type PublicEventName } from '@/lib/analytics/events'
+import { parseClientEventId } from '@/lib/analytics/client-event-id'
 import { TokenBucketLimiter, clientKeyFromHeaders } from '@/lib/textfit/rate-limit'
 import { createClient } from '@/lib/supabase/server'
 
@@ -76,7 +77,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const declared = Number(req.headers.get('content-length') ?? '0')
     if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return ok()
 
-    const body = (await req.json()) as { name?: unknown; props?: unknown; surface?: unknown }
+    const body = (await req.json()) as { name?: unknown; props?: unknown; surface?: unknown; id?: unknown }
     const name = typeof body.name === 'string' ? body.name : ''
     if (!ALLOWED.has(name)) return ok()
 
@@ -108,13 +109,22 @@ export async function POST(req: Request): Promise<NextResponse> {
     const key = process.env['SUPABASE_SERVICE_ROLE_KEY']
     if (!url || !key) return ok()
 
+    // 멱등 키 — uuid 형식만 받는다. 형식이 틀리면 키 없이 기록한다(계측을 잃지 않는다).
+    const clientEventId = parseClientEventId(body.id)
+
     const admin = createServiceClient(url, key, { auth: { persistSession: false } })
-    const { error } = await admin.from('funnel_events').insert({
+    const row = {
       user_id: userId,
       event: name as PublicEventName,
       surface,
       meta: props as Record<string, unknown>,
-    })
+    }
+    // 같은 키의 재전송(sendBeacon→fetch 폴백 · 재시도)은 UNIQUE(client_event_id) 충돌로 조용히 무시된다.
+    const { error } = clientEventId
+      ? await admin
+          .from('funnel_events')
+          .upsert({ ...row, client_event_id: clientEventId }, { onConflict: 'client_event_id', ignoreDuplicates: true })
+      : await admin.from('funnel_events').insert(row)
     if (error) console.warn('[analytics] insert 실패:', error.message)
     return ok()
   } catch (e) {
