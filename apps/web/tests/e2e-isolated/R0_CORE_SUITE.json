@@ -1,0 +1,15 @@
+{
+  "$comment": "R0 핵심 E2E 묶음(VG-L3-D2-01 · '스킵은 실패 처리'). scripts/ci/assert-e2e-no-skips.mjs 가 격리 e2e JSON 보고서에서 이 파일들의 테스트가 1건 이상 실행되고 skipped=0 · failed=0 인지 단언한다. 하네스 사전 빌드가 필요한 spec(lcp-story-reader 등)은 CI 에서 하네스를 굽기 전까지 넣지 않는다.",
+  "specs": [
+    "journey.isolated.spec.ts",
+    "journey-evidence.isolated.spec.ts",
+    "vocab-core-roundtrip.isolated.spec.ts",
+    "map-goal.isolated.spec.ts",
+    "map-next-action.isolated.spec.ts",
+    "map-no-record-start.isolated.spec.ts",
+    "map-study-entry.isolated.spec.ts",
+    "csat-judgment-reveal.isolated.spec.ts",
+    "source-lesson.isolated.spec.ts",
+    "goal-plan-summary.isolated.spec.ts"
+  ]
+}
