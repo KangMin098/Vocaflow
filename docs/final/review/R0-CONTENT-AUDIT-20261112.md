@@ -14,7 +14,7 @@
 | 4 | 기출형 연습 문항 | `csat_dcp_items.kind='article'` + 원문 `status in(ready,published)` · `display_only=false` · `csat_source_is_eligible` | RPC `textbook_practice_items` · `prescribe_today` (`lib/learner/dcp-actions.ts`) |
 | 5 | 연습용 지문 | `library_articles` 중 (`status='published' and copyright_safe_in_kr`) 또는 4번 문항의 원문 | `lib/learner/article-practice-activity.ts` L124–126 · `plan-actions.ts` L405 |
 
-`csat_source_is_eligible` 을 행마다 호출하면 statement timeout 이라, 함수 정의(policy_version=4 · source_updated_at=updated_at · grade usable/excerpt · blockers=[] · 문항 존재 시 excerpt 허용)를 집합 조인으로 그대로 풀었다.
+`csat_source_is_eligible` 을 행마다 호출하면 statement timeout 이라, 함수 정의(policy_version=4 · 입력 지문 일치 또는(지문 없을 때) source_updated_at=updated_at — 2026-11-12 런타임과 같게 정정 · grade usable/excerpt · blockers=[] · 문항 존재 시 excerpt 허용)를 집합 조인으로 그대로 풀었다.
 
 ## 2. 계보 완전성 정의 (출처 + 권리 근거 + 개정/해시)
 
@@ -119,7 +119,7 @@ b as (select id::text id, title, (coalesce(source_id,'')<>'' or coalesce(source_
 w as (select id::text, title, (source_run_id is not null) s, (jsonb_typeof(source_attributions)='array' and jsonb_array_length(source_attributions)>0) l, (version is not null) r from shared_word_sets where is_published),
 ra as (select distinct q.artifact_ref ref, q.source_hash, q.gold_hash, q.artifact_revision from content_qualification q join content_release_approval a on a.qualification_id=q.id where q.artifact_kind='authored_item' and not exists(select 1 from content_release_revocation v where v.approval_id=a.id)),
 au as (select i.ref id, i.ref title, (coalesce(i.provenance->>'derivedFrom','') not in ('','null')) s, (coalesce(i.provenance->>'rights','') not in ('','null')) l, (coalesce(ra.gold_hash, ra.source_hash, ra.artifact_revision) is not null) r from authored_item i join ra on ra.ref=i.ref),
-el as (select a.* from library_articles a join csat_source_eligibility e on e.article_id=a.id and e.policy_version=4 and e.source_updated_at=a.updated_at and e.result->>'grade' in ('usable','excerpt') and e.result->'blockers'='[]'::jsonb where a.status in('ready','published') and a.display_only=false and exists(select 1 from csat_dcp_items i where i.kind='article' and i.ref_id=a.id)),
+el as (select a.* from library_articles a join csat_source_eligibility e on e.article_id=a.id and e.policy_version=4 and (e.source_input_hash = public.csat_source_input_fingerprint(a) or (e.source_input_hash is null and e.source_updated_at=a.updated_at)) and e.result->>'grade' in ('usable','excerpt') and e.result->'blockers'='[]'::jsonb where a.status in('ready','published') and a.display_only=false and exists(select 1 from csat_dcp_items i where i.kind='article' and i.ref_id=a.id)),
 ci as (select i.id::text, a.title, (coalesce(a.source_id,'')<>'' or coalesce(a.source_url,'')<>'') s, (coalesce(a.license,a.license_class,'')<>'' and a.copyright_safe_in_kr is true) l, (coalesce(a.content_hash,'')<>'') r from csat_dcp_items i join el a on a.id=i.ref_id where i.kind='article'),
 ar as (select a.id::text, a.title, (coalesce(a.source_id,'')<>'' or coalesce(a.source_url,'')<>'') s, (coalesce(a.license,a.license_class,'')<>'' and a.copyright_safe_in_kr is true) l, (coalesce(a.content_hash,'')<>'') r from library_articles a where (a.status='published' and a.copyright_safe_in_kr) or a.id in (select id from el)),
 u as (select '1_books' c,* from b union all select '2_wordsets',* from w union all select '3_authored',* from au union all select '4_csat_items',* from ci union all select '5_articles',* from ar)
