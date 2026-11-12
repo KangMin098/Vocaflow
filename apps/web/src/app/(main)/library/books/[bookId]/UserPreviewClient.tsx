@@ -3,7 +3,7 @@
 
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, BookPlus, Loader2, AlertCircle, RotateCcw } from 'lucide-react';
@@ -11,7 +11,8 @@ import type { ChapterContent, ChapterListItem } from '@/lib/library/reader-queri
 import type { BookComposerSet } from '@/lib/library/books/queries';
 import { createClient } from '@/lib/supabase/client';
 import { enrollBook } from '@/lib/library/enroll';
-import { loginUrlWithReturn } from '@/lib/auth/redirect';
+import { currentReturnPath } from '@/lib/auth/account-gate';
+import { AccountGateNotice } from '@/components/auth/AccountGateNotice';
 import { BookContentReader } from '@/components/library/reader/BookContentReader';
 import {
   BookDetailClient,
@@ -93,10 +94,13 @@ export function UserPreviewClient({
   const [rechecking, startRecheck] = useTransition();
   const [enrolling, setEnrolling] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // J02 — 비로그인은 이동 대신 그 자리에서 「무엇이 저장되는지」를 보여 준다. 복귀 주소는 지금 위치(장·앵커 포함).
+  const [gateReturnTo, setGateReturnTo] = useState<string | null>(null);
+  const enrollRef = useRef<HTMLButtonElement>(null);
 
   async function handleEnroll() {
     if (!isLoggedIn) {
-      router.push(loginUrlWithReturn(`/library/books/${bookId}`));
+      setGateReturnTo(currentReturnPath(typeof window === 'undefined' ? null : window.location, `/library/books/${bookId}`));
       return;
     }
     setEnrolling(true);
@@ -191,6 +195,15 @@ export function UserPreviewClient({
             </div>
           ) : isLoggedIn && resumeTextId ? (
             <ResumeReadingAction ownerId={resumeOwnerId} textId={resumeTextId} rechecking={rechecking} onRecheck={() => startRecheck(() => router.refresh())} />
+          ) : gateReturnTo !== null ? (
+            <AccountGateNotice
+              action="enroll_book"
+              returnTo={gateReturnTo}
+              onDismiss={() => {
+                setGateReturnTo(null);
+                requestAnimationFrame(() => enrollRef.current?.focus());
+              }}
+            />
           ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">
             {error ? (
@@ -204,6 +217,7 @@ export function UserPreviewClient({
             )}
             <button
               type="button"
+              ref={enrollRef}
               onClick={handleEnroll}
               disabled={enrolling}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--p)] px-5 font-display text-[13px] font-[700] text-[var(--on-p)] transition-colors duration-[var(--dur-normal)] ease-[var(--ease)] hover:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
