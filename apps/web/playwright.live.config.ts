@@ -12,12 +12,13 @@ import { defineConfig, devices } from '@playwright/test'
 import { parse as parseDotenv } from 'dotenv'
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000'
-const liveRun = process.env.B01_LIVE_RUN === '1'
+const liveRun = process.env.B01_LIVE_RUN === '1' || process.env.J07_V0_RUN === '1' || process.env.J07_V0_DRY === '1'
 
 // 학습자 세션으로 하는 RLS 범위 행 수 읽기에 앱의 **공개** 값 두 개만 필요하다(브라우저에 그대로 노출되는 값).
 // 학습자 자격은 여기서 읽지 않는다 — AI-Control bin/qa-withenv.mjs --dotenv 가 프로세스에만 주입한다. 이미 있는 env 는 덮지 않는다.
 const PUBLIC_KEYS = ['NEXT_PUBLIC_SUPABASE_URL', 'NEXT_PUBLIC_SUPABASE_ANON_KEY'] as const
-const appEnvPath = resolve(__dirname, './.env.local')
+// LIVE_APP_ENV — 앱 env 가 없는 worktree 에서 실행할 때 공개 값 두 개만 읽을 파일 경로(값은 출력하지 않는다)
+const appEnvPath = process.env.LIVE_APP_ENV ?? resolve(__dirname, './.env.local')
 if (liveRun && existsSync(appEnvPath)) {
   const parsed = parseDotenv(readFileSync(appEnvPath))
   for (const key of PUBLIC_KEYS) {

@@ -5,7 +5,7 @@
 // 현재 기록 상태는 관리자 쿠키 세션으로 읽는다(service_role 없음). 쓰기는 POST /api/admin/csat/j07-human-decision 만.
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
-import { loadJ07Pack, readJ07Status, type J07Db } from '@/lib/admin/j07-human-decision'
+import { deniedHumanAccount, loadJ07Pack, readJ07Status, type J07Db } from '@/lib/admin/j07-human-decision'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { J07_EVIDENCE_REF, J07_FILE_SHA256, J07_SET_REVISION } from '@/lib/csat/authored/j07-c-bundle'
 import { createClient } from '@/lib/supabase/server'
@@ -15,7 +15,9 @@ import { J07DecisionClient, type J07Row } from './J07DecisionClient'
 export const dynamic = 'force-dynamic'
 
 export default async function J07HumanDecisionPage() {
-  await requireAdmin('/admin/csat/j07-human-decision')
+  const admin = await requireAdmin('/admin/csat/j07-human-decision')
+  // 서버가 POST 에서 거부할 계정이면 화면에서도 미리 알리고 기록을 막는다(같은 규칙 · 사유 코드만 · 이메일은 싣지 않는다)
+  const denied = deniedHumanAccount({ id: admin.id, email: admin.email })
   const pack = loadJ07Pack()
   let rows: J07Row[] = []
   let statusError: string | null = pack.ok ? null : pack.reason
@@ -50,7 +52,7 @@ export default async function J07HumanDecisionPage() {
         </div>
         <AdminScreenHelp screen="csat-j07-human-decision" />
       </header>
-      <J07DecisionClient rows={rows} statusError={statusError} unregistered={unregistered} />
+      <J07DecisionClient rows={rows} statusError={statusError} unregistered={unregistered} denied={denied} />
     </div>
   )
 }

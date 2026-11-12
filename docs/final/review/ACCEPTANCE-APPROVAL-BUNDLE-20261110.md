@@ -104,3 +104,28 @@ B 는 승인이 아니라 **판단**이며 거절·보류 문항은 팩에서 �
 |---|---|---|---|
 | B05 가짜 장치 | **FAKE_DEVICE_EVIDENCE(B05 통과 아님)** | 재실행 funnel 380→380(0) | EchoMatch 예시음 재생 PASS · 마이크 허용 녹음 PASS(webm 44KB) · 받아쓰기 다시 듣기 SKIP(시스템 영어 음성 없음). 1차 실행은 화면 진입 분석 이벤트 1건 · server action 1건이 승인 없이 나갔다(쓰기 0 선언 위반 — 사실 기록, 사후 승인 아님) → guardWrites 로 차단 후 재실행. 실기기 확인은 `B05-human-device-check-20261112.md` |
 | B01-J08 Pride and Prejudice | **LIVE_VERIFIED** | texts +61(enroll 61장) · reading_sessions +3 · vocabularies +61 · funnel A +6 · B +2 · 삭제 0 | 사용자 승인 작품(J08-rights-decision-20261112). 받기 → 1장 완료 → 새로고침 유지 → 다음 장 이어 읽기 · B 경계 PASS · 화면 4곳 PG 문구 0건. 증거 `.vfc-runs/b01-j08-20261111` |
+
+### J07 C — 사람 결정 클릭 뒤 실행 순서(2026-11-12 준비 · 각 1회 · 승인 E 범위 그대로)
+
+전제: 사용자가 **본인 관리자 계정**으로 `/admin/csat/j07-human-decision` 에서 「사람 결정 14건 기록」을 눌러 14건이 모두 「기록됨」. 개발 계정(`vfc-story-*` · 예약 도메인)은 화면·API 모두 거부(2026-11-12 패턴 보정 — 옛 `story-dev|lcp-story` 는 실제 개발 계정 이메일을 놓쳤다). 아래는 저장소 루트(main-serving)에서 bash 로.
+
+1. 자격(content_qualification 8) — DRY 로 계획 확인 뒤 커밋:
+   ```bash
+   TSX_TSCONFIG_PATH=apps/web/tsconfig.json node --tls-max-v1.2 --import tsx scripts/csat/j07/c-bundle.mjs --stage qualify
+   TSX_TSCONFIG_PATH=apps/web/tsconfig.json node --tls-max-v1.2 --import tsx scripts/csat/j07/c-bundle.mjs --stage qualify --commit
+   ```
+2. 발행(content_release_approval public 8 + assessment 6 ≤14):
+   ```bash
+   TSX_TSCONFIG_PATH=apps/web/tsconfig.json node --tls-max-v1.2 --import tsx scripts/csat/j07/c-bundle.mjs --stage release
+   TSX_TSCONFIG_PATH=apps/web/tsconfig.json node --tls-max-v1.2 --import tsx scripts/csat/j07/c-bundle.mjs --stage release --commit
+   ```
+3. V0 셀렉터 확인(쓰기 0 · 「자료 받기」 앞에서 멈춤 · 발행 사전 확인 `releaseReady:true` 확인):
+   ```bash
+   cd apps/web && J07_V0_DRY=1 DOTENV_CONFIG_QUIET=true node /d/workspace/Vocaflow-AI-Control/bin/qa-withenv.mjs \
+     --dotenv D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local --redact test-results --redact playwright-report-live -- \
+     node -r dotenv/config node_modules/@playwright/test/cli.js test -c playwright.live.config.ts tests/e2e-live/j07-v0-authored-supply.live.spec.ts
+   ```
+4. V0 1회(학습자 A · 상한: supply POST 1 · attempt POST 1 · bind 1 · analytics 30 · 그 밖 0 — 행 상한 workspace_content_delivery ≤8 · workspace_delivery_attempt ≤8): 3 의 `J07_V0_DRY=1` 을 `J07_V0_RUN=1` 로 바꿔 한 번. 증거 `.vfc-runs/j07-v0-<UTC stamp>/`. 전후 SELECT(workspace_content_delivery · workspace_delivery_attempt · learning_task_attempts · funnel_events, 학습자 A)를 Team Lead 가 대조한 뒤 LIVE_VERIFIED 판정.
+   - 앱 env 가 없는 worktree 에서 돌릴 때만 `LIVE_APP_ENV=D:/workspace/Vocaflow-main-serving/apps/web/.env.local`(공개 값 2개만 읽음).
+
+**차단(2026-11-12 DRY 실측 · `.vfc-runs/j07-v0-20261111-235753-dry`)**: 학습자 A 는 `ws.central-meaning` 학습계획이 확정돼 있지 않아 「자료 받기」가 비활성(「학습계획을 먼저 확정해 주세요」)이다. 러너는 계획을 확정하지 않는다 — V0 전에 학습자 A 의 `ws.central-meaning` 계획 확정 1회(learner_workspace_plan +1, POST /api/csat/diagnosis/map/plan)를 **별도 승인**받아야 한다(C-3 상한에 없음). 같은 DRY 에서 셀렉터는 지도 → R5 Workspace → 받은 자료 카드 → 「자료 받기」 버튼까지 모두 도달 · 쓰기 0(분석 이벤트 13건 브라우저 차단).
