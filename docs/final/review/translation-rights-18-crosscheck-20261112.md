@@ -37,3 +37,23 @@ Claude(서브에이전트, 웹 대조)와 Codex(gpt-6.1, 독립, 원본 [JSON](.
 | Twenty Years After | Estes & Lauriat(Boston, 1888–93경) 무기명 판 | #1259 1장 첫 문장 = SE Estes & Lauriat 판 | 판본 계열 high · 번역자 low | kr_expired_likely(무기명 · 공표 70년 경과; Robson 이어도 같음) | 공개 유지 · 적격 확정 아님 |
 
 - 두 권 모두 비공개 결정 요청 불필요(현재 근거로 보호 위험 신호 없음). Murray 사망연도가 1963 이후로 확인되면 재검토.
+
+## C1-02 예외(사용자 결정 2026-11-12)
+
+아래 13권은 사용자 결정으로 **공개 유지**한다. 기록 문구: **위험 신호 없음(risk signal none) · 권리 미확정(rights NOT confirmed) · C1-02 충족(MET)으로 세지 않는다.** 법적·사람 권리 확인이 아니며, 새 근거(번역자 사망연도 등)가 나오면 재검토한다. (2026-11-12 DB 상태 published 13권 확인)
+
+| id | 제목 |
+|---|---|
+| e478cc59-6ee8-4fdf-af0a-470faeaf3350 | After the Divorce |
+| 150df447-93bd-4725-8dcf-9e75a1684b0b | Against the Grain |
+| ba3267f4-744c-49d5-9dec-2fdb7522190a | Dialogues (Seneca) |
+| 7471d3e4-e64d-4b79-82f6-d0c5b92516a4 | Discourses on Livy |
+| 350250ca-2e05-4e2e-96d4-051032abf78b | Fables |
+| a353ff94-a59b-4a24-aff4-b6eb07b8a792 | Five Weeks in a Balloon |
+| fa1bdfa3-dd9d-4bcb-ab1f-4f3e8db15483 | Metamorphoses |
+| b0dd02f8-d17c-406c-b6d2-fe03d0a54834 | Noli Me Tangere |
+| 3d588592-a18a-494d-94fe-67a07dfe066b | Pan Tadeusz |
+| e29ca9b8-f15c-423c-8161-cd15798b66cf | The Adventures of Pinocchio |
+| e9b6c98d-93ea-4333-8fd3-c1299ec8b5db | The Adventurous Simplicissimus |
+| a55f616f-0205-49d7-bfea-a73e19347da5 | The Genealogy of Morals |
+| 9124af41-6254-4b6e-b921-3c7a74cc4b97 | Twenty Years After |
