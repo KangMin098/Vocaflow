@@ -86,7 +86,7 @@ let url = ''
 
 beforeAll(async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lsr-'))
-  const files: Record<string, string> = { 'supabase.ts': SUPABASE_DOUBLE, 'texts.ts': TEXTS_DOUBLE, 'vlevel.ts': VLEVEL_DOUBLE, 'nav.ts': NAV_DOUBLE, 'link.ts': LINK_DOUBLE, 'image.ts': IMAGE_DOUBLE, 'entry.tsx': ENTRY }
+  const files: Record<string, string> = { 'supabase.ts': SUPABASE_DOUBLE, 'texts.ts': TEXTS_DOUBLE, 'vlevel.ts': VLEVEL_DOUBLE, 'nav.ts': NAV_DOUBLE, 'link.ts': LINK_DOUBLE, 'image.ts': IMAGE_DOUBLE, 'actions.ts': 'export async function unsubscribeSet() { return { ok: true } }', 'entry.tsx': ENTRY }
   for (const [f, src] of Object.entries(files)) fs.writeFileSync(path.join(dir, f), src)
   await esbuild.build({
     entryPoints: [path.join(dir, 'entry.tsx')],
@@ -106,6 +106,8 @@ beforeAll(async () => {
       'next/navigation': path.join(dir, 'nav.ts'),
       'next/link': path.join(dir, 'link.ts'),
       'next/image': path.join(dir, 'image.ts'),
+      // 회수된 단어장 정리 버튼(WP-A)의 서버 액션 — 브라우저 묶음에 서버 모듈을 넣지 않는다
+      '@/app/(main)/library/vocab/actions': path.join(dir, 'actions.ts'),
       // 기준 재현용(선택) — LSR_BASE_DIR 에 고정 ref 의 훅 · 허브 파일을 두면 같은 반례가 그 코드에서 실패하는 것을 본다
       ...(process.env.LSR_BASE_DIR
         ? {

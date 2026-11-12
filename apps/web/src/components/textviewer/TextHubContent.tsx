@@ -17,6 +17,7 @@ import { DiscoveryFooter } from '@/components/textviewer/DiscoveryFooter'
 import { EmptyState } from '@/components/textviewer/EmptyState'
 import { MyLibraryCarousel } from '@/components/textviewer/MyLibraryCarousel'
 import { useSubscribedSets } from '@/hooks/useSubscribedSets'
+import { WithdrawnSubscriptions } from '@/components/library/vocab/WithdrawnSubscriptions'
 import { useTexts } from '@/hooks/useTexts'
 import { useUserVLevel } from '@/hooks/useUserVLevel'
 import { MATERIAL_LABEL } from '@/lib/learner/plan-activities'
@@ -95,7 +96,7 @@ export function TextHubContent({
   textbooksSlot?: ReactNode
 }) {
   const { texts, isLoading, error, stats, continueText } = useTexts()
-  const { sets: subscribedSets, status: vocabStatus = 'ready', isRetrying: vocabRetrying = false, retry: retryVocab = () => {} } = useSubscribedSets()
+  const { sets: subscribedSets, withdrawn: withdrawnSets = [], status: vocabStatus = 'ready', isRetrying: vocabRetrying = false, retry: retryVocab = () => {} } = useSubscribedSets()
   const userVLevel = useUserVLevel()
 
   if (isLoading || (view !== 'textbooks' && stats.total === 0 && vocabStatus === 'pending')) {
@@ -114,7 +115,7 @@ export function TextHubContent({
   // ⚠️ Textbooks 면은 내 본문·구독 세트와 **무관한 축**이다. 이 빈 상태에 걸리면
   //    교재를 담아 둔 학습자도 "아직 아무것도 없어요" 를 보게 된다.
   //    첫 사용 빈 화면은 구독 단어장까지 **확정**됐을 때만 — 조회 실패를 「아무것도 없어요」로 말하지 않는다.
-  if (view !== 'textbooks' && stats.total === 0 && vocabStatus === 'ready' && subscribedSets.length === 0) {
+  if (view !== 'textbooks' && stats.total === 0 && vocabStatus === 'ready' && subscribedSets.length === 0 && withdrawnSets.length === 0) {
     return (
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-8 md:px-6 md:py-10">
         <h1 className="hidden break-keep font-display text-[44px] leading-tight text-[var(--t1)] lg:block">내 라이브러리</h1>
@@ -319,6 +320,9 @@ export function TextHubContent({
         vocabReadState={vocabStatus}
         onVocabRetry={retryVocab}
       />
+          {effectiveView === 'vocab' && vocabStatus === 'ready' && (
+            <WithdrawnSubscriptions items={withdrawnSets} onChanged={retryVocab} />
+          )}
         </>
       )}
 

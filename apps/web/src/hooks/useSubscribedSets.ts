@@ -18,6 +18,7 @@ import { useCallback, useEffect, useState } from 'react'
 import useSWR from 'swr'
 
 import { createClient } from '@/lib/supabase/client'
+import { partitionByEmbed } from '@/lib/library/withdrawn'
 
 export interface SubscribedSet {
   id: string
@@ -28,6 +29,17 @@ export interface SubscribedSet {
   coverEmoji: string | null
   wordCount: number
   subscribedAt: string
+}
+
+/** 회수된(발행 해제로 RLS 가 숨긴) 단어장 구독 — 원본 제목은 읽을 수 없어 내 구독 행만 쓴다(WP-A) */
+export interface WithdrawnSubscription {
+  setId: string
+  subscribedAt: string
+}
+
+interface SubscribedSetsData {
+  sets: SubscribedSet[]
+  withdrawn: WithdrawnSubscription[]
 }
 
 function useAuthUserId() {
@@ -88,13 +100,15 @@ function useAuthUserId() {
   return { userId, authReady, authFailed, retryAuth }
 }
 
-async function fetchSubscribedSets(userId: string): Promise<SubscribedSet[]> {
+async function fetchSubscribedSets(userId: string): Promise<SubscribedSetsData> {
   const supabase = createClient()
   const { data, error } = await supabase
     .from('user_word_set_subscriptions')
     .select(
-      `subscribed_at,
-       shared_word_sets!inner (
+      // inner 조인은 회수된 세트를 말없이 지운다 — 바깥 조인으로 받아 null 임베드를 「회수됨」으로 가른다
+      `set_id,
+       subscribed_at,
+       shared_word_sets (
          id, title, description, category, cefr_level, cover_emoji, word_count, is_published
        )`,
     )
@@ -109,6 +123,7 @@ async function fetchSubscribedSets(userId: string): Promise<SubscribedSet[]> {
   }
 
   type Row = {
+    set_id: string
     subscribed_at: string
     shared_word_sets: {
       id: string
@@ -122,21 +137,26 @@ async function fetchSubscribedSets(userId: string): Promise<SubscribedSet[]> {
     } | null
   }
 
-  return (data ?? [])
-    .map((r) => r as unknown as Row)
-    .filter((r) => r.shared_word_sets && r.shared_word_sets.is_published)
+  const { live, withdrawn } = partitionByEmbed((data ?? []) as unknown as Row[], (r) =>
+    r.shared_word_sets && r.shared_word_sets.is_published ? r.shared_word_sets : null,
+  )
+  const sets = live
     // 노출 분리 — 도서 챕터 단어장은 단어장 카탈로그에서 제외 (도서 컨텍스트 전용)
-    .filter((r) => r.shared_word_sets!.category !== 'library_book')
-    .map((r) => ({
-      id: r.shared_word_sets!.id,
-      title: r.shared_word_sets!.title,
-      description: r.shared_word_sets!.description,
-      category: r.shared_word_sets!.category,
-      cefrLevel: r.shared_word_sets!.cefr_level,
-      coverEmoji: r.shared_word_sets!.cover_emoji,
-      wordCount: r.shared_word_sets!.word_count ?? 0,
-      subscribedAt: r.subscribed_at,
+    .filter(({ embed }) => embed.category !== 'library_book')
+    .map(({ row, embed }) => ({
+      id: embed.id,
+      title: embed.title,
+      description: embed.description,
+      category: embed.category,
+      cefrLevel: embed.cefr_level,
+      coverEmoji: embed.cover_emoji,
+      wordCount: embed.word_count ?? 0,
+      subscribedAt: row.subscribed_at,
     }))
+  return {
+    sets,
+    withdrawn: withdrawn.map((r) => ({ setId: r.set_id, subscribedAt: r.subscribed_at })),
+  }
 }
 
 export type SubscribedSetsStatus = 'pending' | 'error' | 'ready'
@@ -144,6 +164,8 @@ export type SubscribedSetsStatus = 'pending' | 'error' | 'ready'
 export interface UseSubscribedSetsResult {
   /** status 'ready' 일 때만 확정값. 그 밖에는 [] 지만 「0개」라는 뜻이 아니다 */
   sets: SubscribedSet[]
+  /** status 'ready' 일 때만 확정값 — 회수된 단어장 구독(제목 없음) */
+  withdrawn: WithdrawnSubscription[]
   isLoading: boolean
   /** 'pending' 확인 중 · 'error' 확인 못 함(조회 · 계정) · 'ready' 확정(빈 목록 포함) */
   status: SubscribedSetsStatus
@@ -180,7 +202,8 @@ export function useSubscribedSets(): UseSubscribedSetsResult {
     else if (userId) void mutate()
   }, [authFailed, retryAuth, userId, mutate])
   return {
-    sets: status === 'ready' ? swr.data ?? [] : [],
+    sets: status === 'ready' ? swr.data?.sets ?? [] : [],
+    withdrawn: status === 'ready' ? swr.data?.withdrawn ?? [] : [],
     isLoading: status === 'pending',
     status,
     isRetrying: status === 'error' && swr.isValidating,

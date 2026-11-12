@@ -115,6 +115,9 @@ export async function fetchDictationBooks(
   const items: BookCatalogItem[] = []
   for (const [bookId, chapters] of byBook) {
     const book = books.get(bookId)
+    // 회수된 도서(WP-A) — 오류 없이 원본이 보이지 않으면 본문을 열 수 없다. 시작하면 실패할 항목을 목록에 두지 않는다
+    // (조회 오류는 위 rowsOrThrow 가 허브 전체 「불러오지 못함」으로 따로 낸다). 학습자의 기록은 내 책장에 남는다.
+    if (!book) continue
     // 최근 연 챕터 → 없으면 첫 챕터
     const opened = chapters
       .filter((c) => c.last_opened)
@@ -122,10 +125,10 @@ export async function fetchDictationBooks(
     const resume = opened[0] ?? chapters[0]
     items.push({
       bookId,
-      title: book?.title ?? resume.title ?? '도서',
-      author: book?.author ?? null,
-      coverImageUrl: book?.cover_image_url ?? null,
-      cefr: book?.cefr_level ?? resume.cefr_level ?? null,
+      title: book.title,
+      author: book.author,
+      coverImageUrl: book.cover_image_url,
+      cefr: book.cefr_level ?? resume.cefr_level ?? null,
       chapterCount: chapters.length,
       resumeTextId: resume.id,
       resumeChapterIdx: resume.chapter_idx ?? 1,
