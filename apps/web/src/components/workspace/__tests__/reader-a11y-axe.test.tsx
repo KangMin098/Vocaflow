@@ -36,6 +36,8 @@ export default forwardRef(function Link({ href, prefetch, replace, scroll, ...re
   'next/navigation': `export const useRouter = () => ({ push: (u) => { window.__nav.push(u) }, replace: () => {}, refresh: () => {}, prefetch: () => {} })
 export const useSearchParams = () => new URLSearchParams('')
 export const usePathname = () => '/text/t1'`,
+  // 서버 액션(완료 처리)은 화면 대비 측정에 필요 없다 — 부르지 않는 대역
+  '@/lib/library/complete-chapter': `export async function completeChapter() { return { ok: false, error: 'stub' } }`,
 }
 
 const ENTRY = `import { createElement as h, useCallback, useRef, useState } from 'react'
@@ -47,6 +49,7 @@ import { WordLookupPopover } from '@/components/library/reader/WordLookupPopover
 import { Pagination } from '@/components/workspace/Pagination'
 import { ChapterBottomNav } from '@/components/workspace/ChapterBottomNav'
 import { KeyboardHints } from '@/components/workspace/KeyboardHints'
+import { CompleteChapterButton } from '@/components/workspace/CompleteChapterButton'
 window.__nav = []
 const tracked = { id: 'w1', text: 'lantern', meaning: '등불', pronunciation: '', pos: 'noun', status: 'shaky', exampleSentence: '' }
 const tracked2 = { id: 'w2', text: 'harbor', meaning: '항구', pronunciation: '', pos: 'noun', status: 'risk', exampleSentence: '' }
@@ -87,6 +90,7 @@ function Host() {
     h(RecallCard, { word: recall ? recall.w : null, anchorRect: recall ? recall.r : null, onClose: closeRecall }),
     h(SupportGloss, { support: sup ? sup.s : null, anchorRect: sup ? sup.r : null, onClose: closeSup }),
     look ? h(WordLookupPopover, { desktopLearner: true, surface: look.s, anchorRect: look.r, onClose: closeLook, nonmodalFocus: look.kb }) : null,
+    h('div', { id: 'done-chip' }, h(CompleteChapterButton, { textId: 't0', currentStatus: 'completed' })),
     h(KeyboardHints),
   )
 }
@@ -107,7 +111,7 @@ async function build(css: string): Promise<string> {
     plugins: [{
       name: 'alias',
       setup(b) {
-        b.onResolve({ filter: /^next\/(link|navigation)$/ }, (a) => ({ path: a.path, namespace: 'stub' }))
+        b.onResolve({ filter: /^(next\/(link|navigation)|@\/lib\/library\/complete-chapter)$/ }, (a) => ({ path: a.path, namespace: 'stub' }))
         b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({ contents: STUBS[a.path], loader: 'jsx', resolveDir: WEB }))
         b.onResolve({ filter: /^@\// }, (a) => b.resolve('./src/' + a.path.slice(2), { resolveDir: WEB, kind: a.kind }))
       },
@@ -268,5 +272,19 @@ describe('chromium — /text/[id] 읽기 구성요소 접근성', () => {
     await page.waitForSelector('[role="dialog"]')
     const name = await page.evaluate(() => getComputedStyle(document.querySelector('[role="dialog"]')!).animationName)
     expect(name).toBe('vf-fade')
+  })
+  it('(e) 완료 표식(learn-known 면) 글자 대비 — 라이트 · 다크 모두 axe color-contrast 통과 · 글자+아이콘으로 표시', async () => {
+    const chip = page.locator('#done-chip [role="status"]')
+    await expect(chip.textContent()).resolves.toContain('완료됨')
+    expect(await chip.locator('svg').count()).toBeGreaterThan(0)
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme)
+      await settle()
+      const r = await new AxeBuilder({ page }).include('#done-chip').withRules(['color-contrast']).analyze()
+      if (r.violations.length) console.log('[reader-a11y] done-chip', theme, JSON.stringify(r.violations.map((v) => v.nodes.map((n) => n.any[0]?.message))))
+      expect(r.violations, theme).toEqual([])
+      expect(r.passes.some((p) => p.id === 'color-contrast'), theme + ' measured').toBe(true)
+    }
+    await page.evaluate(() => document.documentElement.removeAttribute('data-theme'))
   })
 })
