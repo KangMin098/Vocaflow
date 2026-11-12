@@ -87,7 +87,7 @@ export function CompleteChapterButton({
   if (isAlreadyCompleted) {
     return (
       <span
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--learn-known-light)] px-3 font-display text-[12px] font-[700] text-[var(--learn-known)]"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--learn-known-light)] px-3 font-display text-[12px] font-[700] text-[var(--learn-known-ink)]"
         role="status"
       >
         <Check size={14} aria-hidden />
@@ -175,8 +175,8 @@ function CompletionResult({
         className="inline-flex items-center gap-2 rounded-[var(--r-sm)] bg-gradient-to-r from-[var(--cefr-C1-bg)] to-[var(--learn-known-light)] px-3 py-1"
         role="status"
       >
-        <Gwonjeom size={14} className="text-[var(--learn-known)]" aria-hidden />
-        <span className="font-display text-[12px] font-[700] text-[var(--learn-known)]">
+        <Gwonjeom size={14} className="text-[var(--learn-known-ink)]" aria-hidden />
+        <span className="font-display text-[12px] font-[700] text-[var(--learn-known-ink)]">
           책 학습 완료!
         </span>
         <button
@@ -198,8 +198,8 @@ function CompletionResult({
         className="inline-flex items-center gap-2 rounded-[var(--r-sm)] bg-[var(--learn-known-light)] px-3 py-1"
         role="status"
       >
-        <Check size={14} className="text-[var(--learn-known)]" aria-hidden />
-        <span className="font-display text-[12px] font-[600] text-[var(--learn-known)]">
+        <Check size={14} className="text-[var(--learn-known-ink)]" aria-hidden />
+        <span className="font-display text-[12px] font-[600] text-[var(--learn-known-ink)]">
           {result.alreadyCompleted ? '이미 완료됨' : '완료!'}
         </span>
         <button
@@ -219,7 +219,7 @@ function CompletionResult({
 
   return (
     <span
-      className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--learn-known-light)] px-3 font-display text-[12px] font-[700] text-[var(--learn-known)]"
+      className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--learn-known-light)] px-3 font-display text-[12px] font-[700] text-[var(--learn-known-ink)]"
       role="status"
     >
       <Check size={14} aria-hidden />
