@@ -15,7 +15,9 @@
 --   public.texts                        2  DELETE            (auth.users CASCADE · reading_sessions/quiz/echo 자식 0 · scores/dictation/pending_words SET NULL 0)
 --   public.user_word_set_subscriptions  2  DELETE            (auth.users CASCADE)
 --   public.user_profiles                2  DELETE            (auth.users CASCADE)
---   public.funnel_events               25  DELETE            (auth.users SET NULL — 남기지 않고 지운다)
+--   public.user_level_snapshots        2  DELETE            (⑧ 재평가 · 2026-11-12 추가)
+--   public.user_diagnostic_results     2  DELETE            (⑧ 재평가 · 2026-11-12 추가)
+--   public.funnel_events               41  DELETE            (auth.users SET NULL — 남기지 않고 지운다)
 --   auth.identities                     2  DELETE            (auth.users CASCADE)
 --   auth.sessions                       5  DELETE            (auth.users CASCADE · 실행 시점에 늘 수 있어 하한만 확인)
 --   auth.users                          2  DELETE
@@ -85,8 +87,14 @@ begin
   delete from public.user_profiles where user_id = any(v_ids);
   get diagnostics n = row_count; if n <> 2 then raise exception 'user_profiles: expected 2, got %', n; end if;
 
+  -- 2026-11-12 추가(⑧ 재평가 실행분): 진단 결과·레벨 스냅숏 각 2 (auth.users CASCADE 지만 명시 삭제로 행 수를 확인한다)
+  delete from public.user_level_snapshots where user_id = any(v_ids);
+  get diagnostics n = row_count; if n <> 2 then raise exception 'user_level_snapshots: expected 2, got %', n; end if;
+  delete from public.user_diagnostic_results where user_id = any(v_ids);
+  get diagnostics n = row_count; if n <> 2 then raise exception 'user_diagnostic_results: expected 2, got %', n; end if;
+
   delete from public.funnel_events where user_id = any(v_ids);
-  get diagnostics n = row_count; if n <> 25 then raise exception 'funnel_events: expected 25, got %', n; end if;
+  get diagnostics n = row_count; if n <> 41 then raise exception 'funnel_events: expected 41, got %', n; end if;
 
   delete from auth.identities where user_id = any(v_ids);
   get diagnostics n = row_count; if n <> 2 then raise exception 'auth.identities: expected 2, got %', n; end if;

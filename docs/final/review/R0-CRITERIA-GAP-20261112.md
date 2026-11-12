@@ -242,3 +242,10 @@
 - 종단 9단계 전부 PASS 증거 확보(분할 실행: ①② `053054` · ③~⑥ `053808` · ⑦⑨ `054704` · ⑧⑨ `063444`). 같은 계정 #2, 가입은 1회.
 - 쓰기(SQL): user_diagnostic_results 2 · user_level_snapshots 2(두 번째가 첫째를 previous 로 참조) — 승인 상한 2 안. 재평가가 재는 능력은 어휘(부분 충족 한계는 R0-REASSESSMENT-CHOICE 에 기록).
 - 러너 결함 수정: 진단 결과 직행 흐름 · 존재하지 않는 ev.fact 호출 · 재개 실행의 연습 기사 id 전달 · 후속 진단 재응시 방지.
+
+### Cycle 4 — 데이터 적용 (2026-11-12 · 사용자 승인)
+
+- 계보 백필: 도서 세트 10,523 · 지문 세트 279 · themed 6 의 `source_attributions` · 도서 271권 `curation_metadata.lineage.revision_hash`(장 해시 결합) — 예상과 일치, 표식 `lineage_backfill=20261112`(롤백 대상). 도출 불가는 그대로: 세트 `source_run_id` · 블루프린트 세트 49 · 도서 `source_fetched_at`.
+- 적격 재판정 1,394행(정본 도구 · 14배치 changed=verified · 건너뜀 0 · before 백업) — 계획상 usable 1,293 · blocked 101(전이 26).
+- 검증 계정 2개 정리 삭제(사용자 승인 「⑧ 뒤 삭제」 · SQL 7d8794e8… · 표별 행 수 검증 통과 · 잔여 0). 트라이얼 기록 2행은 연결만 해제.
+- C1-02 보강: 저작 문항 최종 공급 게이트 PGlite 11건(인계 세션 hermes-ai-organization-d4 · Codex 독립 검토 PASS). 알림: 대체된 ref 제외는 TS 재고 계층에만 있고 SQL 공급 함수를 직접 부르면 승인된 대체 ref 도 공급될 수 있음 — 현재 v4.2 teach-1 은 미승인이라 노출 없음(후속 이중 방어 후보).
