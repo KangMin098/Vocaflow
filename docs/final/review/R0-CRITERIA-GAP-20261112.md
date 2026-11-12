@@ -416,3 +416,62 @@
 
 - 계보 재결속(SQL 5f5a138d…): 현재 단어 목록이 생산자 함수의 오늘 선택과 정확히 같은 세트만 run_ref 결속 — 도서 5,515 / 불일치 4,007 · 지문 106 / 173. 무결성 검사 0/0. 공개 지문 3편 content_hash 채움(sha256). 단어 내용 변경 0. 불일치 세트는 표식 유지(재생산 시 학습자 단어 변경 → 별도 결정).
 - Codex 검토 F1~F8 수정 마이그레이션 20261112160000(SHA 8a55fcfa…): anon/authenticated TRUNCATE 회수(잔여 0), funnel_events·적격 캐시 직접 쓰기 회수(읽기·RPC 유지 확인), 계보 예외를 기존 표식 행으로 한정·표식 동결, 빈 단어장 차단, dedup 뷰·함수 경로·임시 테이블 한정. PGlite 10 + 기존 17 통과.
+
+## Cycle 6 재측정 (2026-11-12)
+
+같은 25개 · Cycle 5 와 같은 판정 규칙(`complete_documented_gap` 은 MET 아님 — 정본에 「문서화된 공백」·「도출 불가」·「사용자 결정 예외」 허용 문구 없음). 근거: C1-02 비공개 적용 · 계보 재결속 · 검토 수정 마이그레이션 `20261112160000` · v4.2 AI 검수 영수증(`docs/implementation/learning-outcomes-20261021/evidence/2a-ai-review/authored-v42-ai-review.json`) · `R0-DEPLOY-READINESS-20261112.md`(배포 안 됨).
+
+정본 판독(Cycle 5 인용 유지): VG-L3-C1-02-AC1 「미확인 또는 부적격 자료는 공개할 수 없다」 · VG-L3-C1-01-AC1 「R0 게시 대상 자료의 원천·변형·적합성·버전을 조회 가능하다」 · VG-L2-C1-AC1 「배포 자료의 계보와 공개 판정이 존재한다」.
+
+### §6-2 감사 재실행(read-only, Supabase MCP · 2026-11-12)
+
+| 클래스 | 노출 | complete | complete_documented_gap | missing | 표식 축 | Cycle 5 대비 |
+|---|---:|---:|---:|---:|---|---|
+| 1 도서 | 290 | 29 | 261 | 0 | 수집 시각 261 | 303→290(13권 비공개) |
+| 2 단어 세트 | 9,807 | 5,621 | 4,186 | 0 | 출처(run_ref 없음) 4,186 · 권리 0 | 10,857→9,807(1,050 비공개) · complete 0→5,621 |
+| 3 저작 문항 | 8 | 8 | 0 | 0 | — | 같음 |
+| 4 기출 문항 | 224,561 | 224,561 | 0 | 0 | — | missing 47→0 |
+| 5 연습 지문 | 10,774 | 10,774 | 0 | 0 | — | missing 3→0(content_hash 채움) |
+
+### 판정
+
+| ID | Cycle 5 | Cycle 6 | 근거 · 남은 조항 |
+|---|---|---|---|
+| VG-L2-A1 · A2 · A3 · B2 · D1 | MET | **MET** | 변동 없음 |
+| VG-L2-C1 | PARTIAL | PARTIAL | 공개 세트 4,186 출처 기록 없음(표식) · 도서 261 수집 시각 없음(표식) |
+| VG-L2-D2 | EXTERNAL | EXTERNAL | 배포 없음 |
+| VG-L3-A1-01 · A1-02 · A2-01 · A2-02 · A3-01 · A3-02 · B2-02 · D1-01 · D1-02 · D2-02 | MET | **MET** | 변동 없음 |
+| VG-L3-C1-01 | PARTIAL | PARTIAL | 원천·버전 조회 불가 = 표식 4,447(세트 4,186 · 도서 261) · missing 0 |
+| VG-L3-C1-02 | PARTIAL | **MET** | 공개 중 권리 미확인 0(세트 권리 공백 49→0 · 번역서 13권 비공개) + 신규 공개 차단(대체 ref 이중 방어 · 전방 기록 강제 · 계보 예외를 기존 표식 행으로 한정·동결 `20261112160000`). 권리 상태·게시 로그 = `c102_unpublished` 표식 |
+| VG-L3-D2-01 | EXTERNAL | EXTERNAL | 배포 없음 |
+| R0-CORE-JOURNEY | EXTERNAL(기술 MET) | EXTERNAL(기술 MET) | 배포 없음(준비 문서만) |
+| R0-CONTENT | PARTIAL | PARTIAL | 권리·QA 는 충족, 출처(lineage) 공백 4,447 |
+| R0-SECURITY · R0-ANON-ACCOUNT | MET | **MET** | TRUNCATE 회수·직접 쓰기 회수로 보강 |
+| R0-DEPLOY | EXTERNAL | EXTERNAL | `R0-DEPLOY-READINESS-20261112.md` 작성, 미배포 |
+
+### 집계
+
+| 분류 | 기준 20 | 게이트 5 | 합 |
+|---|---|---|---|
+| MET | 16 | 2 | **18** |
+| PARTIAL | 2 | 1 | 3 |
+| NOT_MET | 0 | 0 | 0 |
+| EXTERNAL | 2 | 2 | 4 |
+
+**달성률 = 18 / 25 = 72%** · Cycle 5 대비 **+1(17/25 68% → 18/25 72%, +4%p)** — 새 MET: VG-L3-C1-02.
+
+### 남은 갭
+
+**(a) 코드만** — 없음.
+
+**(b) dev DB 쓰기 승인**
+- 도서 261권 `source_fetched_at` 재수집(가능한 원천만) → C1 · C1-01 · R0-CONTENT.
+
+**(c) 스키마 승인** — 없음.
+
+**(d) 외부**
+- 배포·skip=0 E2E·production smoke → D2 · D2-01 · R0-DEPLOY · R0-CORE-JOURNEY(4개). PILOT · RESEARCH 분모 밖.
+
+**(e) 사용자 결정**
+- 공개 단어 세트 **4,186** 에 run_ref 없음(도서 불일치 4,007 · 지문 불일치 67 · 기타 112): ① 재생산(학습자 단어 변경) ② R0 노출 제외(비공개) ③ 정본 개정 경로로 문서화된 공백 허용 — 중 택1. 도서 261 수집 시각도 재수집 불가분은 같은 선택.
+- 상한: (b)+(e) 해소 시 C1 · C1-01 · R0-CONTENT → 21/25(84%), 나머지 4개는 배포(외부).
