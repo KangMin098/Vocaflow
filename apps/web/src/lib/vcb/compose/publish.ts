@@ -8,6 +8,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { resolveLadderStep, vocabBrandFingerprint } from '@vocaflow/library-pipeline/vocab-brand'
+import { withRunLineage, wordSetRunLineage } from '@vocaflow/library-pipeline/lineage-forward'
 
 import { PASS_THRESHOLD, evaluateSet, type Scorecard } from './evaluate'
 import { evaluateMarket } from './market'
@@ -21,6 +22,8 @@ export interface PublishOptions {
   /** 기존 점수를 재계산하지 않고 그대로 쓴다 (드라이런 결과 재사용) */
   scorecard?: Scorecard
   existingWords?: Set<string>
+  /** 계보 run_ref·recorded_at 에 쓸 발행 시각(ISO). 테스트는 고정값을 넘긴다. */
+  now?: string
 }
 
 export interface PublishOutcome {
@@ -258,6 +261,7 @@ export async function publishComposedSet(
 
     const prev = existing as { id: string; version: number | null } | null
     const nextVersion = (prev?.version ?? 0) + 1
+    const publishedAt = opts.now ?? new Date().toISOString()
 
     const setRow = {
       slug,
@@ -270,7 +274,15 @@ export async function publishComposedSet(
       auto_curated: true,
       is_published: false,
       word_count: 0,
-      curation_query: buildCurationQuery(set, scorecard),
+      // 계보 전방 기록(C1-01) — 이 발행 실행의 참조. DB 트리거가 공개 전환 때 검사한다.
+      curation_query: withRunLineage(
+        buildCurationQuery(set, scorecard),
+        wordSetRunLineage({
+          producer: 'lib/vcb/compose/publish.ts',
+          runRef: `compose:${slug}:v${nextVersion}:${publishedAt}`,
+          recordedAt: publishedAt,
+        }),
+      ),
       version: nextVersion,
       // 출판 정보 — 교재의 `textbook_volume_renders` 와 같은 자리(마이그레이션 20260830160000).
       //

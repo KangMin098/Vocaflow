@@ -90,12 +90,15 @@ for (const themeName of targets) {
   const cefrCounts = {}; for (const m of capped) cefrCounts[m.d.cefr_level] = (cefrCounts[m.d.cefr_level] || 0) + 1
   const medianCefr = Object.entries(cefrCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'B1'
   const slug = `topic-${slugify(l1.name_en)}`
+  const RUN_AT = new Date().toISOString()
   const setRow = {
     slug, title: `${themeName} 주제 어휘`, category: 'themed', subcategory: 'topic',
     description: `${themeName} 관련 어휘를 소주제(${chapters}챕터)로 묶어 학습.`,
     cefr_level: medianCefr, word_count: capped.length, is_published: true,
     cover_emoji: EMOJI[themeName] ?? '🎨', auto_curated: true, version: 1,
-    curation_query: { org: 'topic', version: '1.0', theme: l1.name_en, filters: { v_level: [3, 11], per_set: PER_SET, per_chapter: PER_CH }, source: 'dictionary_word_categories' },
+    curation_query: { org: 'topic', version: '1.0', theme: l1.name_en, filters: { v_level: [3, 11], per_set: PER_SET, per_chapter: PER_CH }, source: 'dictionary_word_categories',
+      // 계보 전방 기록(C1-01) — 규칙은 packages/library-pipeline/src/lineage/forward.ts(plain node 라 인라인)
+      lineage: { run_ref: `topics-publish-set:${slug}:${RUN_AT}`, producer: 'scripts/dict/topics-publish-set.mjs', recorded_at: RUN_AT } },
   }
   const { data: existing } = await db.from('shared_word_sets').select('id').eq('slug', slug).maybeSingle()
   let setId

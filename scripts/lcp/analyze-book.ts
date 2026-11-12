@@ -12,6 +12,7 @@ import {
   segmentBook,
   analyzeBook,
   getServiceClient,
+  bookSourceFetchedAt,
 } from '@vocaflow/library-pipeline'
 
 async function main(): Promise<void> {
@@ -50,6 +51,8 @@ async function main(): Promise<void> {
       author_death_year: raw.author_death_year ?? null,
       language: raw.language,
       license: raw.license,
+      // 계보 전방 기록(C1-01) — 원문을 실제로 가져온 시각
+      source_fetched_at: bookSourceFetchedAt(raw),
       status: 'analyzing',
     })
     .select('id')

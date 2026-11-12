@@ -32,6 +32,7 @@
 import { config as dotenvConfig } from 'dotenv'
 import { resolve } from 'node:path'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { withRunLineage, wordSetRunLineage } from '@vocaflow/library-pipeline/lineage-forward'
 
 dotenvConfig({ path: resolve(process.cwd(), '.env.local') })
 dotenvConfig({ path: resolve(process.cwd(), '.env') })
@@ -209,7 +210,9 @@ async function main(): Promise<void> {
   }
 
   // 세트 1개 생성
-  const curationQuery = {
+  const publishedAt = new Date().toISOString()
+  // 계보 전방 기록(C1-01) — 이 스크립트 실행의 참조를 curation_query.lineage 에 남긴다.
+  const curationQuery = withRunLineage({
     source: 'shared_dictionary',
     filters: { list_tags: [listId], meaning_ko: 'present', content_pos_only: !includeAll },
     order,
@@ -217,7 +220,11 @@ async function main(): Promise<void> {
     chapter_size: chapterSize,
     chapter_count: chapterSize ? chapterCount : null,
     generated_by: 'scripts/lcp/publish-list-word-set.ts',
-  }
+  }, wordSetRunLineage({
+    producer: 'scripts/lcp/publish-list-word-set.ts',
+    runRef: `list-word-set:${listId}:${slug}:${publishedAt}`,
+    recordedAt: publishedAt,
+  }))
   const { data: setRow, error: setErr } = await client
     .from('shared_word_sets')
     .insert({
