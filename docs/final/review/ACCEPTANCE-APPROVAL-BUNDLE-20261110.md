@@ -129,3 +129,9 @@ B 는 승인이 아니라 **판단**이며 거절·보류 문항은 팩에서 �
    - 앱 env 가 없는 worktree 에서 돌릴 때만 `LIVE_APP_ENV=D:/workspace/Vocaflow-main-serving/apps/web/.env.local`(공개 값 2개만 읽음).
 
 **차단(2026-11-12 DRY 실측 · `.vfc-runs/j07-v0-20261111-235753-dry`)**: 학습자 A 는 `ws.central-meaning` 학습계획이 확정돼 있지 않아 「자료 받기」가 비활성(「학습계획을 먼저 확정해 주세요」)이다. 러너는 계획을 확정하지 않는다 — V0 전에 학습자 A 의 `ws.central-meaning` 계획 확정 1회(learner_workspace_plan +1, POST /api/csat/diagnosis/map/plan)를 **별도 승인**받아야 한다(C-3 상한에 없음). 같은 DRY 에서 셀렉터는 지도 → R5 Workspace → 받은 자료 카드 → 「자료 받기」 버튼까지 모두 도달 · 쓰기 0(분석 이벤트 13건 브라우저 차단).
+
+### C-3 V0 범위 추가 (2026-11-12 · 사용자 승인 「승인」)
+
+- 추가: R5 학습계획 확정 `learner_workspace_plan` +1(「자료 받기」 잠금 해제 전제) · 풀이 저장 `learning_task_attempts` +1.
+- 기존: workspace_content_delivery ≤8 · workspace_delivery_attempt ≤8 · funnel ≤30(브라우저 차단). 삭제 없음. 실행 순서: 사람 결정(사용자 클릭) → qualify → release → V0 1회.
+- 2026-11-12 DRY: 셀렉터 「자료 받기」 까지 도달 · 실제 쓰기 0 · 발행 전(자격 0 · 승인 0) 확인.
