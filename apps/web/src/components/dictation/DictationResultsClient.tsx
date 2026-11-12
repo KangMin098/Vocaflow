@@ -388,7 +388,7 @@ export function DictationResultsClient() {
                 {agg.misses.map((w) => (
                   <span
                     key={`m-${w}`}
-                    className="rounded-full bg-[var(--warning-light)] px-3 py-1 font-english text-[12px] font-[600] text-[var(--warning)]"
+                    className="rounded-full bg-[var(--warning-light)] px-3 py-1 font-english text-[12px] font-[600] text-[var(--warning-ink)]"
                   >
                     ↻ {w}
                   </span>
@@ -522,7 +522,7 @@ const FOCUS_RING =
 // 색만으로 전달하지 않도록 밑줄/취소선/테두리 + 글자 라벨을 함께 쓴다.
 const WORD_STATUS_STYLES: Record<WordResult['status'], string> = {
   correct: 'text-[var(--success)] bg-[var(--success-light)]',
-  misspelled: 'text-[var(--warning)] bg-[var(--warning-light)] underline decoration-wavy',
+  misspelled: 'text-[var(--warning-ink)] bg-[var(--warning-light)] underline decoration-wavy',
   wrong: 'text-[var(--error-ink)] bg-[var(--error-light)] line-through',
   missing: 'text-[var(--error-ink)] border border-dashed border-[var(--error)]',
   extra: 'text-[var(--warning)] line-through opacity-60',

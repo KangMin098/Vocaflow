@@ -950,7 +950,7 @@ function FeedbackSection({
           {targetMisses.map((w) => (
             <span
               key={`miss-${w}`}
-              className="inline-flex items-center gap-1 rounded-full bg-[var(--warning-light)] px-3 py-1 font-english text-[12px] font-[600] text-[var(--warning)]"
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--warning-light)] px-3 py-1 font-english text-[12px] font-[600] text-[var(--warning-ink)]"
             >
               ↻ {w}
             </span>

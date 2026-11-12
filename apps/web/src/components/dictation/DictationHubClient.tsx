@@ -387,7 +387,7 @@ function ReasonChip({ label, tone }: { label: string; tone: 'p' | 'warning' | 'n
     tone === 'p'
       ? 'bg-[var(--p-light)] text-[var(--on-p-tint)]'
       : tone === 'warning'
-        ? 'bg-[var(--warning-light)] text-[var(--warning)]'
+        ? 'bg-[var(--warning-light)] text-[var(--warning-ink)]'
         : 'bg-[var(--bg3)] text-[var(--t2)]'
   return (
     <li className={`rounded-full px-3 py-1 font-body text-[11px] font-[600] ${cls}`}>{label}</li>
