@@ -20,7 +20,22 @@ const OUT = process.env.R0_A11Y_OUT ?? path.resolve(__dirname, '../../test-resul
 const BOOK_ID = process.env.R0_A11Y_BOOK_ID ?? '42f3bce4-5cae-4cda-ae40-f1da16d8ad99'
 
 const ANON_ROUTES = ['/', '/fit', '/library', `/library/books/${BOOK_ID}`, '/csat']
-const LEARNER_ROUTES = ['/csat', '/csat/diagnosis?tab=map', '/dictate', '/wordvault']
+const LEARNER_ROUTES = ['/csat', '/csat/diagnosis?tab=map', '/csat/diagnosis?tab=records', '/dictate', '/wordvault', '/text']
+/** URL 로 여는 모달 — 제출 전까지 쓰기가 없다. */
+const LEARNER_MODAL_ROUTES = ['/csat/diagnosis?tab=records&modal=new']
+/** 리더의 낱말 토큰 — 클릭하면 뜻 패널/조회 창이 열린다(저장 요청은 guardWrites 가 막는다). */
+const WORD_TOKEN = '[data-word], [data-word-index], main span.cursor-pointer[title]'
+const UUID_TEXT_HREF = /^\/text\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(\?|$)/
+
+/** 리더 낱말 하나를 눌러 패널을 연 상태를 잰다. 토큰이 없으면 null(SKIP — 통과로 세지 않는다). */
+async function scanWordPanel(page: Page, route: string, as: RouteResult['as']): Promise<RouteResult | null> {
+  const token = page.locator(WORD_TOKEN).first()
+  if (!(await token.isVisible({ timeout: 20_000 }).catch(() => false))) return null
+  await token.click()
+  await page.waitForTimeout(1_500)
+  await settle(page)
+  return scan(page, `${route} [낱말 패널]`, as, 'interaction')
+}
 
 /** 읽기 전용 — GET/HEAD/OPTIONS 와 Supabase 로그인 토큰 요청 외에는 하나도 보내지 않는다. */
 export const isNonReadRequest = (method: string, url: string): boolean => {
@@ -31,23 +46,32 @@ export const isNonReadRequest = (method: string, url: string): boolean => {
 interface RouteResult {
   route: string
   as: 'anon' | 'learnerA'
+  state: 'entry' | 'interaction'
   finalUrl: string
-  violations: { id: string; impact: string | null; nodes: number; targets: string[] }[]
+  violations: { id: string; impact: string | null; nodes: number; targets: string[]; html: string[] }[]
 }
 
-async function scan(page: Page, route: string, as: RouteResult['as']): Promise<RouteResult> {
-  await page.goto(route, { waitUntil: 'domcontentloaded' })
+async function settle(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle', { timeout: 20_000 }).catch(() => undefined)
+}
+
+async function scan(page: Page, route: string, as: RouteResult['as'], state: RouteResult['state'] = 'entry'): Promise<RouteResult> {
+  if (state === 'entry') {
+    await page.goto(route, { waitUntil: 'domcontentloaded' })
+    await settle(page)
+  }
   const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   return {
     route,
     as,
+    state,
     finalUrl: new URL(page.url()).pathname,
     violations: res.violations.map((v) => ({
       id: v.id,
       impact: v.impact ?? null,
       nodes: v.nodes.length,
       targets: v.nodes.slice(0, 5).map((n) => n.target.join(' ')),
+      html: v.nodes.slice(0, 3).map((n) => `${n.html.slice(0, 240)} — ${(n.failureSummary ?? '').slice(0, 200)}`),
     })),
   }
 }
@@ -64,6 +88,12 @@ test.describe('R0 학습자 경로 axe 점검', () => {
     const anonGuard = await guardWrites(anon, [guardRule])
     const ap = await anon.newPage()
     for (const r of ANON_ROUTES) results.push(await scan(ap, r, 'anon'))
+    const skipped: string[] = []
+    // 상호작용 뒤 상태: 공개 도서 본문의 낱말 조회 창
+    await scan(ap, `/library/books/${BOOK_ID}`, 'anon')
+    const anonPanel = await scanWordPanel(ap, `/library/books/${BOOK_ID}`, 'anon')
+    if (anonPanel) results.push(anonPanel)
+    else skipped.push('anon /library/books 낱말 패널(토큰 없음)')
     await anon.close()
     blocked.push(`anon:${anonGuard.blocked['non-read']}`)
 
@@ -74,11 +104,30 @@ test.describe('R0 학습자 경로 axe 점검', () => {
     })
     const lp = await ctx.newPage()
     for (const r of LEARNER_ROUTES) results.push(await scan(lp, r, 'learnerA'))
+    for (const r of LEARNER_MODAL_ROUTES) results.push({ ...(await scan(lp, r, 'learnerA')), state: 'interaction' })
+
+    // /text 리더: 학습자 A 의 서재(/text)에서 이미 등록된 텍스트 하나를 고른다(읽기 전용).
+    let readerHref = process.env.R0_A11Y_TEXT_ID ? `/text/${process.env.R0_A11Y_TEXT_ID}` : undefined
+    for (const view of ['scripts', 'books']) {
+      if (readerHref) break
+      await lp.goto(`/text?view=${view}`, { waitUntil: 'domcontentloaded' })
+      await settle(lp)
+      // 목록은 SWR 로 늦게 찬다
+      await lp.locator('a[href^="/text/"]').first().waitFor({ timeout: 15_000 }).catch(() => undefined)
+      const hrefs = await lp.locator('a[href^="/text/"]').evaluateAll((els) => els.map((e) => e.getAttribute('href') ?? ''))
+      readerHref = hrefs.find((h) => UUID_TEXT_HREF.test(h))
+    }
+    if (readerHref) {
+      results.push(await scan(lp, readerHref, 'learnerA'))
+      const panel = await scanWordPanel(lp, readerHref, 'learnerA')
+      if (panel) results.push(panel)
+      else skipped.push('learnerA /text 리더 낱말 패널(토큰 없음)')
+    } else skipped.push('learnerA /text 리더(등록 텍스트 없음)')
     await ctx.close()
     blocked.push(`learnerA:${learnerBlocked}`)
 
     fs.mkdirSync(path.dirname(OUT), { recursive: true })
-    fs.writeFileSync(OUT, JSON.stringify({ blockedNonRead: blocked, results }, null, 2))
+    fs.writeFileSync(OUT, JSON.stringify({ blockedNonRead: blocked, skipped, results }, null, 2))
 
     const severe = results.flatMap((r) =>
       r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${r.route} ${v.id} (${v.nodes})`),
