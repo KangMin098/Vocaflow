@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createJ07HumanDecisionPost, deniedHumanAccount, loadJ07Pack, type J07Db } from '@/lib/admin/j07-human-decision'
+import { J07_TARGETS } from '@/lib/csat/authored/j07-c-bundle'
 
 const mocks = vi.hoisted(() => ({ guard: vi.fn(), session: vi.fn() }))
 vi.mock('@/lib/auth/require-admin-api', () => ({ requireAdminApi: mocks.guard }))
@@ -127,5 +128,66 @@ describe('j07-human-decision route', () => {
     expect(r.status).toBe(409)
     expect((await r.json()).error).toBe('pack_sha_mismatch')
     expect(current.rpc).not.toHaveBeenCalled()
+  })
+
+  it('{ set: v4.2 } 는 기본과 같고, 모르는 set · set 만 있는 본문은 400', async () => {
+    expect((await (await handler()(post({ confirm: true, set: 'v4.2' }))).json())).toMatchObject({ set: 'v4.2', recorded: 14 })
+    current = fakeDb()
+    for (const b of [{ confirm: true, set: 'v9' }, { confirm: true, set: 1 }, { set: 'teach1-v4.3' }]) {
+      expect((await handler()(post(b))).status).toBe(400)
+    }
+    expect(current.rpc).not.toHaveBeenCalled()
+  })
+})
+
+describe('j07-human-decision route — set=teach1-v4.3', () => {
+  const t = J07_TARGETS['teach1-v4.3']
+  const tp = loadJ07Pack(undefined, t)
+  if (!tp.ok) throw new Error(`teach1 pack: ${tp.reason}`)
+  const tRef = tp.items[0].ref
+  const body = { confirm: true, set: 'teach1-v4.3' }
+
+  it('팩 1문항(authored:r5-cm-teach-1-v43) · 결속 SHA', () => {
+    expect(tp.items.map((s) => s.ref)).toEqual(['authored:r5-cm-teach-1-v43'])
+    expect(tp.fileSha).toBe(t.fileSha256)
+  })
+
+  it('권리 1건만(Gold 없음) human-reviewed 로 기록하고, 다시 누르면 건너뛴다', async () => {
+    current = fakeDb({ registered: [tRef] })
+    const r = await handler()(post(body))
+    expect(r.status).toBe(200)
+    expect(await r.json()).toMatchObject({ set: 'teach1-v4.3', status: 'ok', recorded: 1, skipped: 0, failed: 0 })
+    expect(current.rpc).toHaveBeenCalledTimes(1)
+    const [fn, args] = current.rpc.mock.calls[0]
+    expect(fn).toBe('content_human_decision_record')
+    expect(args).toMatchObject({
+      p_kind: 'rights', p_ref: tRef, p_attest: 'human-reviewed', p_basis: 'self_authored_original',
+      p_scope: ['store', 'display', 'transmit'], p_evidence_ref: `${t.evidenceRef}#rights`,
+    })
+    const s = tp.items[0]
+    current = fakeDb({ registered: [tRef], decisions: [{ id: 'dec-t1', kind: 'rights', artifact_ref: tRef, artifact_revision: s.revision, subject_hash: s.revision }] })
+    expect(await (await handler()(post(body))).json()).toMatchObject({ recorded: 0, skipped: 1 })
+    expect(current.rpc).not.toHaveBeenCalled()
+  })
+
+  it('개발 계정은 403, 미등록은 409 — RPC 없음', async () => {
+    current = fakeDb({ registered: [tRef] })
+    mocks.guard.mockResolvedValue({ ...HUMAN, email: 'vfc-story-reviewer@example.net' })
+    const d = await handler()(post(body))
+    expect(d.status).toBe(403)
+    expect((await d.json()).reason).toBe('dev_account_email')
+    mocks.guard.mockResolvedValue(HUMAN)
+    current = fakeDb({ registered: [] })
+    const u = await handler()(post(body))
+    expect(u.status).toBe(409)
+    expect(await u.json()).toMatchObject({ error: 'not_registered', refs: [tRef] })
+    expect(current.rpc).not.toHaveBeenCalled()
+  })
+
+  it('대상 팩 SHA 불일치는 409', async () => {
+    const bad = createJ07HumanDecisionPost({ guard: mocks.guard, session: async () => current.db, env: {}, pack: (tg) => loadJ07Pack(() => Buffer.from('{}'), tg) })
+    const r = await bad(post(body))
+    expect(r.status).toBe(409)
+    expect((await r.json()).error).toBe('pack_sha_mismatch')
   })
 })

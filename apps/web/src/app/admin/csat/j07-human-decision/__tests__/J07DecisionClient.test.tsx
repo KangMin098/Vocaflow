@@ -5,6 +5,8 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh() {} }) }))
 
+import { J07_TARGET_REVIEWS } from '@/lib/admin/j07-human-decision'
+
 import { J07DecisionClient, type J07Row } from '../J07DecisionClient'
 
 const row = (i: number, kind: 'rights' | 'gold'): J07Row => ({
@@ -26,5 +28,27 @@ describe('J07DecisionClient', () => {
     const h = renderToStaticMarkup(<J07DecisionClient rows={rows} statusError={null} unregistered={[]} />)
     expect(h).not.toContain('j07-denied')
     expect(h).not.toMatch(/<input[^>]*type="checkbox"[^>]*disabled=""/)
+  })
+  it('대상 선택 — 기본 v4.2 가 현재 대상, teach1-v4.3 이면 1건 버튼과 AI 검수 판정을 보여 준다', () => {
+    const h = renderToStaticMarkup(<J07DecisionClient rows={rows} statusError={null} unregistered={[]} />)
+    expect(h).toContain('data-testid="j07-set-selector"')
+    expect(h).toMatch(/<a[^>]*href="\?set=v4\.2"[^>]*aria-current="page"/)
+    expect(h).toMatch(/<a[^>]*href="\?set=teach1-v4\.3"(?![^>]*aria-current)/)
+    expect(h).not.toContain('j07-review')
+
+    const one = [{ ...row(0, 'rights'), role: 'model_explanation' }]
+    const t = renderToStaticMarkup(<J07DecisionClient rows={one} statusError={null} unregistered={[]} set="teach1-v4.3" review={J07_TARGET_REVIEWS['teach1-v4.3']} />)
+    expect(t).toMatch(/<a[^>]*href="\?set=teach1-v4\.3"[^>]*aria-current="page"/)
+    expect(t).toContain('data-testid="j07-review"')
+    expect(t).toContain('docs/final/review/j07-teach1-v43-20261112')
+    expect(t).toContain('AI 검수 codex(GPT-6): pass(D1~D6)')
+    expect(t).toContain('AI 검수 claude(claude-opus-5-5): pass(D1~D6)')
+    expect(t).toMatch(/>사람 결정 1건 기록/)
+    expect(t).toContain('등록 1/1문항 · 전체 1건 · 미기록 1건')
+  })
+  it('미등록 대상은 안내하고 확인 상자를 막는다', () => {
+    const h = renderToStaticMarkup(<J07DecisionClient rows={[row(0, 'rights')]} statusError={null} unregistered={['authored:r5-0']} set="teach1-v4.3" />)
+    expect(h).toContain('등록 단계가 끝나지 않은 문항이 있어요')
+    expect(h).toMatch(/<input[^>]*type="checkbox"[^>]*disabled=""/)
   })
 })

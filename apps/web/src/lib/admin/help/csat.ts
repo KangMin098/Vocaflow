@@ -96,16 +96,18 @@ export const CSAT_HELP: HelpRegistry = {
   'csat-j07-human-decision': {
     title: 'J07 사람 결정 기록',
     screen: {
-      summary: 'R5 팩 8문항의 권리 8건 · Gold 6건(p_attest human-reviewed)을 로그인한 내 계정으로 기록하는 화면이에요. 인자는 CLI c-bundle --stage human 과 같아요.',
-      when: '등록(register) 단계가 끝난 뒤, 검수 시트(J07-r5-human-review-sheet-20261110.md)의 결정을 직접 확인했을 때 한 번.',
+      summary: '사람 결정(p_attest human-reviewed)을 로그인한 내 계정으로 기록하는 화면이에요. 위 대상 선택으로 v4.2 팩 8문항(권리 8 · Gold 6 = 14건, 기본) 또는 teach-1 v4.3 보충(?set=teach1-v4.3 · 교수 1문항 권리 1건)을 골라요. 인자는 CLI c-bundle --set <대상> --stage human 과 같아요.',
+      when: '그 대상의 등록(register) 단계가 끝난 뒤 한 번 — v4.2 는 검수 시트(J07-r5-human-review-sheet-20261110.md), teach1-v4.3 은 화면에 보이는 바뀐 teach 문구 요약과 AI 검수 판정(docs/final/review/j07-teach1-v43-20261112)을 직접 확인했을 때.',
       steps: [
+        { title: '대상을 골라요', detail: '「v4.2 팩」 또는 「teach-1 v4.3 보충」. teach1-v4.3 은 바뀐 문구 요약 · AI 검수 2건(codex · claude pass)이 함께 보여요 — AI 검수는 사람 결정을 대신하지 않아요.', done: '주소에 ?set=… 이 붙고 표가 그 대상 결정만 보여요.' },
         { title: '표를 확인해요', detail: '문항마다 종류 · basis · scope · 대상 해시가 시트 결정과 같은지 봐요.', done: '「현재 상태」가 전부 「미기록」 또는 일부 「기록됨」.' },
         { title: '확인란을 체크하고 기록해요', detail: '「내가 직접 검토·결정했다」를 체크해야 버튼이 열려요. 이미 기록된 결정은 건너뛰어요(다시 눌러도 중복 행이 생기지 않아요).', done: '미기록 0건.' },
       ],
       cautions: [
         '되돌릴 수 없어요 — 기록된 결정 행은 지우지 않고, 잘못되면 content_human_decision_revoke 로 철회 행을 따로 남겨야 해요(별도 승인).',
         '개발 검수·AI 계정(이메일에 vfc-story · story-dev · lcp-story, 예약 도메인 example.* · *.test · *.invalid, 또는 서버 env J07_HUMAN_DENY_UIDS · J07_HUMAN_DENY_EMAILS 목록)은 403 으로 거부되고, 화면도 처음부터 빨간 안내와 함께 확인 상자 · 기록 버튼을 막아요. 사람 본인 관리자 계정으로 로그인하세요.',
-        '팩 파일 SHA 가 b16b1451… 와 다르면(결정 뒤 바뀐 바이트) 화면과 API 모두 기록을 막아요.',
+        '대상 팩 파일 SHA 가 결속값(v4.2 b16b1451… · teach1-v4.3 9c382447…)과 다르면(결정 뒤 바뀐 바이트) 화면과 API 모두 기록을 막아요.',
+        'teach1-v4.3 문항(authored:r5-cm-teach-1-v43)이 아직 등록되지 않았으면 기록이 409 로 막혀요 — CLI c-bundle --set teach1-v4.3 --stage register --commit(별도 승인)이 먼저예요.',
         '중간에 실패하면 앞선 행은 남고 나머지는 시도하지 않아요 — 원인을 고친 뒤 다시 누르면 이어서 기록해요.',
       ],
     },
