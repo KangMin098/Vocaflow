@@ -32,6 +32,40 @@ const ACHIEVEMENT_OF: Record<TaskEvidence, Achievement> = {
   check_first: 'not_checked', checking: 'checking', verified_need: 'need_confirmed', resolved: 'resolved', expired: 'expired',
 }
 
+/**
+ * 원인 확실성(VG-L2-A1 · VG-L3-A1-01 · R0 갭 #2) — 이 TASK 의 학습 요구가 **직접 확인으로 확정**됐는지, 아니면 원인이 아직 불확실한지.
+ * 정성 표지다: 무근거 확률 · 신뢰구간을 만들지 않는다(to-be.ts 원칙 유지). 판정은 As-Is 근거 상태에서만 나오고 계획 조정 · 진행량으로 바뀌지 않는다.
+ *   confirmed — 직접 확인(verified_need · resolved)이 원인을 확정했다
+ *   uncertain — 근거 없음 · 부족 · 간접 관찰뿐 · 확인 진행 중 · 기한 지남 · 측정 방법 보류 — 계획은 「확인 먼저」 성격이다
+ */
+export type CauseReason = 'no_evidence' | 'insufficient' | 'indirect_only' | 'checking' | 'stale' | 'unmeasurable'
+export interface CauseState {
+  state: 'confirmed' | 'uncertain'
+  /** uncertain 의 이유 — confirmed 면 null */
+  reason: CauseReason | null
+}
+
+const CAUSE_REASON_OF: Record<TaskEvidence, CauseReason | null> = {
+  unmeasurable: 'unmeasurable', unmeasured: 'no_evidence', analysis_pending: 'no_evidence', insufficient: 'insufficient',
+  observed: 'indirect_only', check_first: 'indirect_only', checking: 'checking', expired: 'stale', verified_need: null, resolved: null,
+}
+
+/** As-Is 근거 상태 → 원인 확실성. 직접 확인 확정 두 상태만 confirmed */
+export function causeOf(evidence: TaskEvidence): CauseState {
+  const reason = CAUSE_REASON_OF[evidence]
+  return reason === null ? { state: 'confirmed', reason: null } : { state: 'uncertain', reason }
+}
+
+export const CAUSE_LABEL: Record<CauseReason, string> = {
+  no_evidence: '원인 불확실 — 아직 근거가 없어요',
+  insufficient: '원인 불확실 — 근거가 아직 적어요',
+  indirect_only: '원인 불확실 — 기출 기록의 간접 관찰뿐이에요(직접 확인 전)',
+  checking: '원인 불확실 — 직접 확인이 끝나지 않았어요',
+  stale: '원인 불확실 — 확인한 지 오래돼 다시 확인이 필요해요',
+  unmeasurable: '원인 불확실 — 측정 방법을 정하는 중이에요',
+}
+export const CAUSE_CONFIRMED_LABEL = '원인 확인됨 — 직접 확인 근거'
+
 export type QuantityRule =
   | 'unseen_check_items'     // 확인: 아직 안 본 확인 문항 수
   | 'blocked_items'          // 바로잡기: 확인에서 막힌 문항 수
@@ -79,6 +113,8 @@ export interface TaskPlan {
   transferAvailable?: number
   quantity: PlanQuantity
   achievement: Achievement
+  /** 원인 확실성(근거 상태에서만 · 계획 조정과 무관) */
+  cause: CauseState
   /** 아직 풀리지 않은 것(문구 키) */
   unresolved: ('no_content' | 'stage_locked' | 'material_needed' | 'repair_material_needed' | 'canon_hold' | 'needs_direct_check' | 'not_goal_related' | 'transfer_shortage')[]
 }
@@ -308,6 +344,7 @@ export function taskPlan(id: TaskId, asIs: AsIsMap, toBe: ToBeMap | null, ws: re
       adjustable: available !== null,
     },
     achievement: ACHIEVEMENT_OF[t.status],
+    cause: causeOf(t.status),
     unresolved,
   }
 }

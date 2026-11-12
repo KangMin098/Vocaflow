@@ -15,7 +15,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 
 import { CANON_VERSION, taskOf, templateOf, templates } from '@/lib/csat/map/v4/definition'
-import { ACHIEVEMENT_LABEL, RULE_LABEL, applyDraft, type PlanDraft, type TaskPlan, type WorkspacePlanView } from '@/lib/csat/map/v4/plan'
+import { ACHIEVEMENT_LABEL, CAUSE_CONFIRMED_LABEL, CAUSE_LABEL, RULE_LABEL, causeOf, applyDraft, type PlanDraft, type TaskPlan, type WorkspacePlanView } from '@/lib/csat/map/v4/plan'
 import { acknowledgePlan, bindPlanDraft, listenPlanAck, sameStageDraft, type PlanAck } from '@/lib/csat/map/v4/plan-ack'
 import { goalMismatch } from '@/lib/csat/map/v62/next-action'
 import { quantityBasis } from '@/lib/csat/map/v62/saved-plan'
@@ -316,6 +316,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
           const isCore = view.core.includes(p.task)
           const home = p.stage === 'transfer' && !isCore ? templates().find(w => w.core.includes(p.task)) : null
           const q = p.quantity
+          const cause = causeOf(p.evidence)
           const extra = q.planned !== null && q.done > q.planned ? q.done - q.planned : 0
           return (
             <li key={p.task} className={n.planItem} data-task={p.task} data-core={isCore} data-planned={q.planned ?? ''} data-done={q.done} data-achievement={p.achievement} data-stage={p.stage ?? ""}>
@@ -326,6 +327,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
                 </p>
                 <span className={d.eyebrow}>학습량 · {q.unit}</span><dl className={d.planMetrics} data-testid="plan-qty"><div><dt>계획</dt><dd>{q.planned ?? '—'}</dd></div><div><dt>가능</dt><dd>{q.available ?? '—'}</dd></div><div><dt>수행</dt><dd>{q.done}</dd></div><div><dt>남음</dt><dd>{q.remaining ?? '—'}</dd></div></dl>
                 <p className={n.planCriterion}><CircleCheck size={13} aria-hidden="true" /><strong>{ACHIEVEMENT_LABEL[p.achievement]}</strong></p>
+                <p className={`${n.planGoal} break-keep`} data-testid="plan-cause" data-cause={cause.state} data-cause-reason={cause.reason ?? ''}>{cause.reason ? CAUSE_LABEL[cause.reason] : CAUSE_CONFIRMED_LABEL}</p>
                 <details className={d.fold}><summary><Info size={14} aria-hidden="true" />학습 목표 · 판단 기준</summary><p className={n.planGoal}>{p.goal}</p><p className={n.planQty}>
                   {q.planned !== null ? (
                     <>계획 <strong>{q.planned}{q.unit}</strong>(가능 {q.available}) · 수행 {q.done}{extra ? ` — 계획보다 ${extra}{q.unit} 더 했어요` : ` · 남음 ${q.remaining}`} — 기준: {q.rule ? RULE_LABEL[q.rule] : '—'}{p.unresolved.includes('transfer_shortage') ? ' · 기본 적용 계획보다 자료가 부족해요' : ''}</>

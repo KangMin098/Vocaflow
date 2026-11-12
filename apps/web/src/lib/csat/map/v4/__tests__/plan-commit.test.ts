@@ -17,7 +17,7 @@ const view = (available: number | null = 9, done = 0): WorkspacePlanView => ({
     stage: i ? null : 'check', workspaces: [], next: null,
     quantity: i ? { unit: '문항', available: null, planned: null, done: 0, remaining: null, rule: null, source: 'none', adjustable: false }
       : { unit: '문항', available, planned: available, done, remaining: available === null ? null : Math.max(0, available - done), rule: available === null ? null : 'unseen_check_items', source: available === null ? 'none' : 'available_content', adjustable: available !== null },
-    achievement: 'not_checked', unresolved: [],
+    achievement: 'not_checked', cause: { state: 'uncertain', reason: 'indirect_only' }, unresolved: [],
   })) as WorkspacePlanView['tasks'],
   progress: available === null ? null : { planned: available, done: Math.min(done, available) },
 })

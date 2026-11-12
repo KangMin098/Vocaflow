@@ -12,7 +12,7 @@ import Link from 'next/link'
 
 import { withMapReturn } from '@/lib/csat/map-return'
 import { DOMAIN_NAME, taskOf, type TaskId } from '@/lib/csat/map/v4/definition'
-import { ACHIEVEMENT_LABEL } from '@/lib/csat/map/v4/plan'
+import { ACHIEVEMENT_LABEL, CAUSE_CONFIRMED_LABEL, CAUSE_LABEL, causeOf } from '@/lib/csat/map/v4/plan'
 import { STAGE_LABEL } from '@/lib/csat/map/v4/workspace'
 import type { SavedPlans } from '@/lib/csat/map/v4/plan-store'
 import type { GoalPlanRow, GoalPlanSummaryData } from '@/lib/csat/map/v62/goal-plan'
@@ -91,8 +91,10 @@ export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evi
       <ol className={u.gpList} data-testid="goal-plan-list">
         {data.rows.map((r) => {
           const tl = taskLabel(r.task)
+          // 원인 확실성 — 행의 근거 상태에서 같은 규칙(causeOf)으로. 색이 아니라 글로 말한다
+          const cause = causeOf(r.evidence)
           return (
-            <li key={r.task} className={u.gpRow} data-task={r.task} data-action={r.action ? r.action.rank : ''} data-quantity={r.quantity.source} data-stage={r.stage ?? ''} data-evidence={r.evidence} data-planned={r.quantity.planned ?? ''} data-done={r.quantity.done}>
+            <li key={r.task} className={u.gpRow} data-task={r.task} data-action={r.action ? r.action.rank : ''} data-quantity={r.quantity.source} data-stage={r.stage ?? ''} data-evidence={r.evidence} data-cause={cause.state} data-planned={r.quantity.planned ?? ''} data-done={r.quantity.done}>
               <div className={u.gpHead}>
                 <span className={u.gpRank} aria-label={`먼저 볼 순서 ${r.needRank}`}>{r.needRank}</span>
                 <button type="button" className={u.gpTask} onClick={() => onSelect(r.task)} data-testid="goal-plan-task">
@@ -103,6 +105,7 @@ export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evi
               <dl className={u.gpFacts}>
                 <div><dt>목표와의 관계</dt><dd>{NEED_V62_LABEL[r.need]}{r.relevance ? ` · 관련 문항 ${r.relevance.items} · ${r.relevance.pointsPerExam}점` : ''}</dd></div>
                 <div><dt>내 근거</dt><dd data-basis={r.basis ?? ''}>{EVIDENCE_LABEL[r.evidence]}{r.basis === 'direct_check' && r.independentItems !== null ? ` · 독립 문항 ${r.independentItems}` : ''}</dd></div>
+                <div><dt>원인</dt><dd className="break-keep" data-testid="goal-plan-cause" data-cause={cause.state} data-cause-reason={cause.reason ?? ''}>{cause.reason ? CAUSE_LABEL[cause.reason] : CAUSE_CONFIRMED_LABEL}</dd></div>
                 <div><dt>이번 학습</dt><dd data-testid="goal-plan-amount">{r.stage ? `${STAGE_LABEL[r.stage]} — ` : ''}{amount(r)}</dd></div>
                 {r.criterion && <div><dt>도달 조건</dt><dd>{r.achievement ? `${ACHIEVEMENT_LABEL[r.achievement]} · ` : ''}{r.criterion}</dd></div>}
               </dl>
