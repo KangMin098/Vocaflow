@@ -45,7 +45,7 @@ export interface LibraryTab {
   says: string
 }
 
-/** 진입 라우트 — `/library` 는 첫 면으로 리다이렉트한다(`app/(main)/library/page.tsx`). */
+/** 진입 라우트 — `/library` 는 첫 면으로 리다이렉트한다(`next.config.mjs` redirects). */
 export const LIBRARY_ROOT = '/library'
 
 export const LIBRARY_TABS: readonly LibraryTab[] = [

@@ -227,6 +227,13 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // /library 진입 → 첫 면(도서). 페이지 redirect() 는 스트리밍 응답에 0초 meta refresh 를 남겨
+        // axe meta-refresh(critical)로 잡혔다(R0-A11Y 2026-11-12). 설정 리다이렉트는 HTTP 307 로 끝난다.
+        source: '/library',
+        destination: '/library/books',
+        permanent: false,
+      },
+      {
         source: '/library/textbooks/:step(\\d+)',
         destination: '/library/textbooks/reading/:step',
         permanent: true,
