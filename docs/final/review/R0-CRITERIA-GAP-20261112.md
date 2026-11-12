@@ -69,3 +69,73 @@
 10. PILOT · RESEARCH — 실제 참가자 확보(외부).
 
 1~8을 끝내면 코드+dev 범위의 상한은 MET 21/25(84%) — 나머지 4개(D2 · D2-01 · R0-DEPLOY · R0-CORE-JOURNEY)는 배포가 필요하다.
+
+## Cycle 2 재측정 (2026-11-12)
+
+같은 25개 · 같은 판정 규칙(모든 조항 증거 = MET · 런타임/dev 데이터를 요구하는 조항에 단위 증거만 = PARTIAL · skip≠pass). 새 근거(main `0a636e77e`까지): [R0-EVENT-INTEGRITY](./R0-EVENT-INTEGRITY-20261112.md)(학습 원장 중복·고아 0 · funnel_events 동일 행 28 · 멱등 키 없음) · `lib/learning/measurement-contract.ts`+테스트(`79e6ec08a`) · `/admin/knowledge/product` cohort(`application-attempts.test.ts`) · `plan.ts causeOf`+`cause-uncertainty.test.ts` · `suspect-exclusion-guard.test.ts`(`fefebf9ee`, B04 live 단언 **미실행**) · [R0-RLS-MATRIX](./R0-RLS-MATRIX-20261112.md)(RLS off 0 · 위험 정책 0) · [R0-A11Y](./R0-A11Y-20261112.md)(axe 위반 0 · 수정 2 · `/text` 리더 SKIP).
+
+| ID | Cycle 1 | Cycle 2 | 근거 · 남은 조항 |
+|---|---|---|---|
+| VG-L2-A1 | PARTIAL | PARTIAL | 불확실성 표지 구현·단위 PASS · B04 dev live 단언 미실행 |
+| VG-L2-A2 | MET | **MET** | 변동 없음 |
+| VG-L2-A3 | PARTIAL | PARTIAL | dev 미노출 재평가 live 없음 |
+| VG-L2-B2 | PARTIAL | PARTIAL | dashboard 이력·다음 할 일 live 없음 |
+| VG-L2-C1 | PARTIAL | PARTIAL | R0 공개 대상 전량 감사 없음 |
+| VG-L2-D1 | PARTIAL | PARTIAL | 학습 원장 정합 PASS · funnel_events 중복 28행 · 멱등 키 없음(스키마 변경 필요) |
+| VG-L2-D2 | EXTERNAL | EXTERNAL | 배포 없음 |
+| VG-L3-A1-01 | PARTIAL | PARTIAL | A1과 같음(화면 표지 구현 · live 미실행) |
+| VG-L3-A1-02 | PARTIAL | **MET** | 의심·제외 기록/비독립 시도만 → 엔진·As-Is 확정 진단 0 반례 테스트 · causeOf 분류 기록 |
+| VG-L3-A2-01 | PARTIAL | **MET** | 4 타입 측정 계약(입력·채점·숙달 산입) 코드 정본+계약 테스트 · R0 읽기 과제 live(J02·B02) |
+| VG-L3-A2-02 | PARTIAL | **MET** | 강의·게임 없이 J02 완결 live · 재생/노출 비산입을 실제 집계 코드(rating-mapper·dictation targets·activity-meaning)로 단언 |
+| VG-L3-A3-01 | PARTIAL | PARTIAL | 전이 dev live 없음 |
+| VG-L3-A3-02 | PARTIAL | PARTIAL | 조건·불확실성 저장 dev 행 검증 없음 |
+| VG-L3-B2-02 | PARTIAL | PARTIAL | 인증 실패 복귀 live 없음 |
+| VG-L3-C1-01 | PARTIAL | PARTIAL | 표본 외 조회 감사 없음 |
+| VG-L3-C1-02 | PARTIAL | PARTIAL | 게이트 음성/양성 테스트 결속 없음 · 번역서 13권 미결 |
+| VG-L3-D1-01 | PARTIAL | PARTIAL | 원장 안정 ID·중복 0 PASS · funnel_events 이벤트 ID 없음·중복 28 |
+| VG-L3-D1-02 | PARTIAL | **MET** | T-0084 cohort + knowledge 목록·상세 cohort(verifiedOnly, 불가 시 「계산 불가」) 테스트 · gen-db-stats는 검증 외부 학습자만 실사용으로 셈 |
+| VG-L3-D2-01 | EXTERNAL | EXTERNAL | 배포 없음 |
+| VG-L3-D2-02 | PARTIAL | PARTIAL | RLS 매트릭스 PASS · axe 9/9 위반 0 · `/text` 리더 SKIP · 상호작용 뒤 상태 미측정 |
+| R0-CORE-JOURNEY | EXTERNAL | EXTERNAL | 종단 run 없음 · 배포 없음 |
+| R0-CONTENT | PARTIAL | PARTIAL | C1과 같음 |
+| R0-SECURITY | PARTIAL | PARTIAL | D2-02와 같음(`/text` SKIP) |
+| R0-DEPLOY | EXTERNAL | EXTERNAL | 배포 없음 |
+| R0-ANON-ACCOUNT | PARTIAL | PARTIAL | main 활성·동의·세션 고정 미증명 |
+
+### 집계
+
+| 분류 | 기준 20 | 게이트 5 | 합 |
+|---|---|---|---|
+| MET | 5 | 0 | **5** |
+| PARTIAL | 13 | 3 | 16 |
+| NOT_MET | 0 | 0 | 0 |
+| EXTERNAL | 2 | 2 | 4 |
+
+**달성률 = 5 / 25 = 20%** · Cycle 1 대비 **+4(1/25 4% → 5/25 20%, +16%p)** — 새 MET: A1-02 · A2-01 · A2-02 · D1-02.
+
+### 남은 갭
+
+**(a) 코드만**
+- `/text` 리더 axe 점검 경로(학습자 로그인 후 진입) 추가 · 상호작용 뒤 상태 1~2개 → D2-02 · R0-SECURITY(재실행은 읽기 전용).
+- 게시 게이트 음성/양성 자동 테스트 작성·실행 기록 → C1-02(일부).
+- R0 공개 대상 목록 고정 + 계보/권리 조회 감사 스크립트(읽기 전용 SQL) → C1 · C1-01 · R0-CONTENT(번역서 결정 제외).
+- 트리얼 링크 동의·세션 고정 단위 테스트 → R0-ANON-ACCOUNT(일부).
+
+**(b) dev DB 쓰기 승인(합성 계정 live run)**
+- B04-J05 러너 재실행 1회(`assertCauseMarkers` 포함, 목표·계획 행 쓰기) → A1 · A1-01.
+- dev 종단 1회(`r0-full-journey-candidate-20261104` 재결속: 익명→가입 연결→읽기→연습→피드백→복습→미노출 전이→재평가→/dashboard 이력·실패 복귀) — 합성 계정 1명의 세션·시도·영수증·재평가 행 → A3 · A3-01 · A3-02 · B2 · B2-02 · CORE-JOURNEY(기술).
+- 트리얼 링크 main 3000 활성 + dev live 1회(익명 시도 → 가입 연결 이관 행) → R0-ANON-ACCOUNT.
+
+**(c) 스키마/DB 변경 승인**
+- `funnel_events` 멱등 키(`client_event_id` 컬럼 또는 `meta.event_id` + 부분 UNIQUE) + `record_funnel_event` 수용 · 기존 동일 행 28 처리(삭제 시 별도 명시 승인) → D1 · D1-01.
+
+**(d) 외부(배포·실사용자·법률)**
+- 배포 승인·배포·skip=0 E2E·production smoke → D2 · D2-01 · R0-DEPLOY · CORE-JOURNEY 최종 · A11Y/RLS 배포 재실행.
+- PILOT-USABILITY · RESEARCH-LEARNING(분모 밖) — 실제 참가자·사전등록.
+
+**(e) 사용자 결정**
+- 번역서 권리 충돌 13권 공개/비공개 판정 → C1-02 · R0-CONTENT.
+- R0 공개 대상 범위(목록) 확정 → C1 · C1-01.
+- (c)의 funnel_events 중복 28행 정리 여부(삭제 vs 집계 제외).
+
+코드+dev 승인 범위 상한은 Cycle 1과 같은 21/25(84%) — 배포 4개(D2 · D2-01 · R0-DEPLOY · CORE-JOURNEY)는 외부.
