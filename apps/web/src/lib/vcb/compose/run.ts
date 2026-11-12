@@ -44,8 +44,19 @@ export async function dryRun(
   const blueprint: Blueprint | null = getBlueprint(blueprintId)
   if (!blueprint) throw new Error(`unknown blueprint: ${blueprintId}`)
 
-  const recipe = blueprint.build(params)
+  return dryRunRecipe(client, blueprintId, blueprint.build(params), opts)
+}
 
+/**
+ * 이미 있는 레시피(발행된 세트의 `curation_query.recipe` 를 되살린 것 등)로 같은 드라이런을 한다.
+ * 쓰기는 하지 않는다 — C7 재생산(scripts/vcb/c7-themed-republish.mts)이 옛 레시피를 그대로 재실행할 때 쓴다.
+ */
+export async function dryRunRecipe(
+  client: SupabaseClient,
+  blueprintId: string,
+  recipe: Recipe,
+  opts: DryRunOptions = {},
+): Promise<DryRunResult> {
   const resolveOpts: ResolveOptions = {
     maxPopulation: opts.maxPopulation,
     pushdown: pushdownFrom(recipe.select.filters),
