@@ -1,0 +1,46 @@
+diff --git a/D:/workspace/Vocaflow-main-serving/apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json b/r5-central-meaning.v4.3.proposed.json
+index 0e3a641..7960a40 100644
+--- a/D:/workspace/Vocaflow-main-serving/apps/web/src/lib/knowledge/authored/r5-central-meaning.v1.json
++++ b/r5-central-meaning.v4.3.proposed.json
+@@ -1,5 +1,5 @@
+ {
+-  "set": "r5-central-meaning.v4.2",
++  "set": "r5-central-meaning.v4.3",
+   "taskId": "r.central_meaning",
+   "taskKey": "authored-central-meaning",
+   "provenance": {
+@@ -9,7 +9,7 @@
+     "createdAt": "2026-10-18",
+     "humanGold": "pending — 사람 Gold 확정 전(검수 패킷 docs/final/review/r5-authored-gold-packet.md)",
+     "rights": "pending — 사람 원저작 확인 전(같은 패킷)",
+-    "revisionNote": "v2(2026-10-18): 정답 선택지 3건 바꿔 쓰기(ind-2 · transfer-2 · delayed-1, 맹검 C 단서 노출 지적) · transfer-1 약한 오답 2건 강화. 사람 Gold 전. · 오답 근거 감사 반영(guided-1 요지 과장 수정 · guided-2 오답① 유형 · 설명 문구 4건) · delayed-1 정답 재표현. · FI-005(#297): ind-1 5번 문장을 원논문(성인 · 응답 수 증가 · 독창성 차이 비유의)에 맞게 수정 — 아동 · 독창성 서술 제거. · v3 candidate 2026-10-21 Codex: independent AI reviews c0b6f657/fde8422c identified logical/distractor defects. Correct selected five items; remove untraced statistics, global legal assertion and invented office-worker experiment. ind-3 is an explicitly hypothetical baker example about selecting task-relevant memory, not a claim that detailed memory prevents recognition. Only these five are submitted for current AI review; all other items remain outside this review scope. · candidate R2: independent Claude/Codex both found stale GPS distractor explanation; remove it. Accept delayed sentence 3 as a restated claim and probe its explicitly hypothetical example at sentence 4. Remove baker no-longer presupposition and use example relation for its concrete case. Earlier candidate and both dissenting reviews preserved. · v4(2026-11-11): 독립 AI 검수 2건(Codex gpt-6.1 · Claude Fable 5.1 · ai_review, 사람 검수 아님) 합의 결함 반영 — teach-1 과장·문법·연구 단정 완화 · guided-1 선행사/힌트 · ind-1 컵 재질(Mann & Cadman 2014)·오답 ④ 교체 · ind-2 오답 ③ 분류 · transfer-1 문법·유보 5 제외 · transfer-2 유보 0 제외·오답 ② 분류 · ind-3 표현·오답 ④ 교체 · ind-4 선택지 ④ 기간·단정 완화·지표. 정답·주장 문장 변경 없음. · v4.1(2026-11-11): v4 독립 재검수 잔여 반영 — teach-1 문장 2 한정·문장 5 연습 행동 서술(비율 단정 제거)·선택지 ③ · ind-1 오답 ④ 창의성 오독 교체 · transfer-2 오답 ① 분량 암기 우선 교체 · ind-4 문장 4 가상 사례 명시·오답 ② why. 정답·주장 문장 변경 없음. · v4.2(2026-11-11): teach-1 문장 4 「Each … exactly」 과장 완화(Codex v4.1 지적 · Duke et al. 연습 연구 범위). · teach-1 선택지 ③ 「치다」→「연주하다」(Claude v4.1 권고).",
++    "revisionNote": "v2(2026-10-18): 정답 선택지 3건 바꿔 쓰기(ind-2 · transfer-2 · delayed-1, 맹검 C 단서 노출 지적) · transfer-1 약한 오답 2건 강화. 사람 Gold 전. · 오답 근거 감사 반영(guided-1 요지 과장 수정 · guided-2 오답① 유형 · 설명 문구 4건) · delayed-1 정답 재표현. · FI-005(#297): ind-1 5번 문장을 원논문(성인 · 응답 수 증가 · 독창성 차이 비유의)에 맞게 수정 — 아동 · 독창성 서술 제거. · v3 candidate 2026-10-21 Codex: independent AI reviews c0b6f657/fde8422c identified logical/distractor defects. Correct selected five items; remove untraced statistics, global legal assertion and invented office-worker experiment. ind-3 is an explicitly hypothetical baker example about selecting task-relevant memory, not a claim that detailed memory prevents recognition. Only these five are submitted for current AI review; all other items remain outside this review scope. · candidate R2: independent Claude/Codex both found stale GPS distractor explanation; remove it. Accept delayed sentence 3 as a restated claim and probe its explicitly hypothetical example at sentence 4. Remove baker no-longer presupposition and use example relation for its concrete case. Earlier candidate and both dissenting reviews preserved. · v4(2026-11-11): 독립 AI 검수 2건(Codex gpt-6.1 · Claude Fable 5.1 · ai_review, 사람 검수 아님) 합의 결함 반영 — teach-1 과장·문법·연구 단정 완화 · guided-1 선행사/힌트 · ind-1 컵 재질(Mann & Cadman 2014)·오답 ④ 교체 · ind-2 오답 ③ 분류 · transfer-1 문법·유보 5 제외 · transfer-2 유보 0 제외·오답 ② 분류 · ind-3 표현·오답 ④ 교체 · ind-4 선택지 ④ 기간·단정 완화·지표. 정답·주장 문장 변경 없음. · v4.1(2026-11-11): v4 독립 재검수 잔여 반영 — teach-1 문장 2 한정·문장 5 연습 행동 서술(비율 단정 제거)·선택지 ③ · ind-1 오답 ④ 창의성 오독 교체 · transfer-2 오답 ① 분량 암기 우선 교체 · ind-4 문장 4 가상 사례 명시·오답 ② why. 정답·주장 문장 변경 없음. · v4.2(2026-11-11): teach-1 문장 4 「Each … exactly」 과장 완화(Codex v4.1 지적 · Duke et al. 연습 연구 범위). · teach-1 선택지 ③ 「치다」→「연주하다」(Claude v4.1 권고). · v4.3 proposal(2026-11-12): teach-1 만 수정 — teach[1] Yet(3번)을 '이유 없는 예고'가 아니라 앞 태도를 반박하는 실질 판단으로 설명(codex D6 P1), teach[2] 주장-근거 관계 문구·'some of the most useful' 정확화(D5 P2), teach[5] 정답 바꿔쓰기 단정 완화(D4 P2). answer·claim·sentences·gold 불변. 다른 문항 바이트 불변.",
+     "aiReviewScope": [
+       "r5-cm-guided-1",
+       "r5-cm-ind-2",
+@@ -52,14 +52,14 @@
+           },
+           {
+             "step": "방향 전환 신호",
+-            "text": "'Yet'(3번)에서 글의 방향이 바뀐다. 이 문장은 아직 이유를 대지 않은 예고다 — 주장 자체는 다음 문장에서 더 분명해진다.",
++            "text": "'Yet'(3번)에서 글의 방향이 바뀐다. 이 문장은 앞의 태도(쉬운 과제만 실수 없이 반복하기)를 반박하는 판단이다: 그런 연습으로는 배우는 것이 적다. 다만 무엇이 배움에 쓸모 있는지는 아직 말하지 않는다 — 그 답은 4번에서 나온다. 신호어를 찾은 뒤에는 그 문장이 실제로 무엇을 말하는지 읽자.",
+             "sentences": [
+               2
+             ]
+           },
+           {
+             "step": "주장 문장",
+-            "text": "'In fact'(4번) 뒤에서 필자가 가장 말하고 싶은 판단이 나온다: 연습 중 실수는 가장 쓸모 있는 정보다. 이 문장이 다른 문장들의 '이유가 되는 대상'이다.",
++            "text": "'In fact'(4번)는 3번의 반박을 이어받아 필자가 가장 말하고 싶은 판단을 내놓는다: 연습 중 실수는 학습자가 얻을 수 있는 가장 쓸모 있는 정보 가운데 하나다. 뒤의 5번과 6번은 이 판단을 뒷받침하는 이유와 예시다.",
+             "sentences": [
+               3
+             ]
+@@ -81,7 +81,7 @@
+           },
+           {
+             "step": "정답 설계",
+-            "text": "정답 ①은 4번(주장)과 7번(다시 말하기)의 공통 의미를 우리말로 바꿔 쓴 것이다. 출제자는 정답을 본문 표현 그대로 쓰지 않고 '다음에 배울 지점'처럼 바꿔 쓴다.",
++            "text": "정답 ①은 4번(주장)과 7번(다시 말하기)의 공통 의미를 우리말로 바꿔 쓴 것이다. 정답은 본문 표현을 그대로 옮기기보다 '다음에 배울 지점'처럼 바꿔 쓰는 경우가 많으니, 같은 말이 아니라 같은 뜻을 찾자.",
+             "sentences": [
+               3,
+               6
