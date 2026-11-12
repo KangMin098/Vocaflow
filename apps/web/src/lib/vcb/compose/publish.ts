@@ -216,6 +216,54 @@ export function buildCurationQuery(
 }
 
 /**
+ * 세트 행(공개 전 상태) — 발행과 C7 재생산 스크립트(scripts/vcb/c7-themed-republish.mts)가 같은 값을 쓴다.
+ */
+export function composedSetRow(
+  set: ComposedSet,
+  scorecard: Scorecard,
+  at: { nextVersion: number; publishedAt: string },
+) {
+  const meta = set.recipe.meta
+  const slug = meta.slug
+  const { nextVersion, publishedAt } = at
+  return {
+    slug,
+    title: meta.title,
+    description: meta.description,
+    category: meta.category,
+    subcategory: meta.subcategory,
+    cefr_level: meta.target_cefr_range[0] ?? null,
+    cover_emoji: meta.cover_emoji,
+    auto_curated: true,
+    is_published: false,
+    word_count: 0,
+    // 계보 전방 기록(C1-01) — 이 발행 실행의 참조. DB 트리거가 공개 전환 때 검사한다.
+    curation_query: withRunLineage(
+      buildCurationQuery(set, scorecard),
+      wordSetRunLineage({
+        producer: 'lib/vcb/compose/publish.ts',
+        runRef: `compose:${slug}:v${nextVersion}:${publishedAt}`,
+        recordedAt: publishedAt,
+      }),
+    ),
+    version: nextVersion,
+    // 출판 정보 — 교재의 `textbook_volume_renders` 와 같은 자리(마이그레이션 20260830160000).
+    //
+    //   · 지문: 지금 규격의 해시. **색을 복사하지 않는다** — 토큰이 정본이다.
+    //     나중에 토큰이 바뀌면 이 값이 현재 지문과 달라지므로, 화면이 "옛 규격으로
+    //     만들어진 권" 을 가려낼 수 있다.
+    //   · 계단: 청사진이 열리는 바닥과 표제어 난이도 중 **높은 쪽**. 둘 다 모르면 null 로
+    //     두고 화면이 추정으로 내려간다 — 짐작한 값을 굳혀 두지 않는다.
+    //     낱말이 **사다리 위**(중앙값 V8+)라고 재졌으면 바닥으로 내려보내지 않고 비운다.
+    brand_fingerprint: vocabBrandFingerprint(),
+    ladder_step: resolveLadderStep({
+      blueprint: set.recipe.blueprint,
+      ...suggestedStep(set),
+    }),
+  }
+}
+
+/**
  * 발행 — 멱등. 같은 slug 로 다시 부르면 그 세트의 단어를 교체한다.
  *
  * 원자성: 새 단어를 넣는 동안 세트를 `is_published=false` 로 내려 둔다. RPC 없이 트랜잭션을
@@ -248,8 +296,6 @@ export async function publishComposedSet(
     return { ok: false, slug, scorecard, error: '빈 세트는 발행하지 않는다' }
   }
 
-  const meta = set.recipe.meta
-
   try {
     // 1) 세트 행 — 내려 둔 상태로 upsert
     const { data: existing, error: findErr } = await client
@@ -263,41 +309,7 @@ export async function publishComposedSet(
     const nextVersion = (prev?.version ?? 0) + 1
     const publishedAt = opts.now ?? new Date().toISOString()
 
-    const setRow = {
-      slug,
-      title: meta.title,
-      description: meta.description,
-      category: meta.category,
-      subcategory: meta.subcategory,
-      cefr_level: meta.target_cefr_range[0] ?? null,
-      cover_emoji: meta.cover_emoji,
-      auto_curated: true,
-      is_published: false,
-      word_count: 0,
-      // 계보 전방 기록(C1-01) — 이 발행 실행의 참조. DB 트리거가 공개 전환 때 검사한다.
-      curation_query: withRunLineage(
-        buildCurationQuery(set, scorecard),
-        wordSetRunLineage({
-          producer: 'lib/vcb/compose/publish.ts',
-          runRef: `compose:${slug}:v${nextVersion}:${publishedAt}`,
-          recordedAt: publishedAt,
-        }),
-      ),
-      version: nextVersion,
-      // 출판 정보 — 교재의 `textbook_volume_renders` 와 같은 자리(마이그레이션 20260830160000).
-      //
-      //   · 지문: 지금 규격의 해시. **색을 복사하지 않는다** — 토큰이 정본이다.
-      //     나중에 토큰이 바뀌면 이 값이 현재 지문과 달라지므로, 화면이 "옛 규격으로
-      //     만들어진 권" 을 가려낼 수 있다.
-      //   · 계단: 청사진이 열리는 바닥과 표제어 난이도 중 **높은 쪽**. 둘 다 모르면 null 로
-      //     두고 화면이 추정으로 내려간다 — 짐작한 값을 굳혀 두지 않는다.
-      //     낱말이 **사다리 위**(중앙값 V8+)라고 재졌으면 바닥으로 내려보내지 않고 비운다.
-      brand_fingerprint: vocabBrandFingerprint(),
-      ladder_step: resolveLadderStep({
-        blueprint: set.recipe.blueprint,
-        ...suggestedStep(set),
-      }),
-    }
+    const setRow = composedSetRow(set, scorecard, { nextVersion, publishedAt })
 
     let setId: string
     if (prev) {

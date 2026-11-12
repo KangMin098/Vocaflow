@@ -11,7 +11,7 @@ import path from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { themedRepublishSql } from '@/lib/vcb/compose/republish-sql'
+import { themedRepublishSql, type RepublishOptions } from '@/lib/vcb/compose/republish-sql'
 
 const ROOT = path.resolve(process.cwd(), '../..')
 const read = (p: string) => fs.readFileSync(path.join(ROOT, p), 'utf8')
@@ -137,7 +137,7 @@ const newIdOf = async (db: PGlite, oldId: string) =>
 const subCount = async (db: PGlite, id: string) =>
   (await one<{ n: number }>(db, `select subscriber_count n from shared_word_sets where id = '${id}'`)).n
 
-function themedSql(nextVersion = 2): string {
+function themedSql(nextVersion = 2, opts?: RepublishOptions): string {
   return themedRepublishSql(
     [{
       oldId: OLD_THEMED,
@@ -161,6 +161,7 @@ function themedSql(nextVersion = 2): string {
     }],
     HELPERS,
     '-- test header',
+    () => opts ?? {},
   )
 }
 
@@ -283,6 +284,29 @@ describe('wordset-republish-20261112', () => {
     expect((await one<{ p: boolean; sup: string }>(db, `select is_published p, curation_query->>'superseded_by' sup from shared_word_sets where id = '${OLD_THEMED}'`)))
       .toEqual({ p: false, sup: n.id })
     expect((await subs(db)).filter((s) => s.user_id === U2 && s.set_id === n.id)).toHaveLength(1)
+  })
+
+  it('권리 재공개 SQL: 비공개+표식 옛 판만 대상 · source_attributions 기록 · 구독 이전 · 공개 중 옛 판은 건너뜀', async () => {
+    const opts: RepublishOptions = {
+      oldGuard: { key: 'c102_unpublished', value: '20261112:no-rights-record' },
+      marker: 'rights_republish_20261112',
+      sourceAttributions: [{ title: 'NGSL', license: 'CC BY-SA 4.0', rights_status: 'attribution_required_share_alike' }],
+    }
+    // 옛 판이 아직 공개 중이면(표식 없음) 아무것도 하지 않는다
+    await db.exec(themedSql(2, opts))
+    expect(await count(db, `select 1 from shared_word_sets where slug = 'cat-x'`)).toBe(1)
+    await db.exec(`update shared_word_sets set is_published = false,
+      curation_query = coalesce(curation_query, '{}'::jsonb) || '{"c102_unpublished":"20261112:no-rights-record"}'::jsonb
+      where id = '${OLD_THEMED}'`)
+    await db.exec(themedSql(2, opts))
+    const n = await one<{ id: string; sa: unknown; mk: string }>(db, `select id, source_attributions sa, curation_query->>'republish_marker' mk
+      from shared_word_sets where slug = 'cat-x' and is_published`)
+    expect(n.mk).toBe('rights_republish_20261112')
+    expect(n.sa).toEqual(opts.sourceAttributions)
+    expect((await subs(db)).filter((s) => s.user_id === U2 && s.set_id === n.id)).toHaveLength(1)
+    // 재실행 멱등
+    await db.exec(themedSql(3, opts))
+    expect(await count(db, `select 1 from shared_word_sets where slug = 'cat-x'`)).toBe(2)
   })
 
   it('롤백: 구독 원위치 · 새 버전 비공개 · 옛 세트·비공개 지문 재공개(트리거 통과) · 표식 제거 · 삭제 0', async () => {

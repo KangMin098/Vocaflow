@@ -49,3 +49,36 @@
 - 프로덕션이 쓸 Supabase 프로젝트 결정(dev DB 를 공개 서비스에 연결하는 것은 데이터·권한 결정).
 - 자동 배포(main push) 유지 또는 수동 전환 선택.
 - 원격 push 는 일일 main-sync 경로를 따른다(수동 push 없음).
+
+## 6. 검토 기록(미실행 · 2026-11-12)
+
+사용자 정정: R0 배포는 현재 진행하지 않는다 — **DEPLOYMENT_PENDING 유지**. 워크플로(deploy.yml·ci.yml) 변경·스모크 확장·main 통합은 하지 않았다. 아래는 조사 기록일 뿐 실행·승인이 아니다.
+
+### 6-1. 환경변수 계약(이름만 · `apps/web/src`·`next.config.mjs` 비테스트 소스 grep)
+
+| 분류 | 변수 | 필수 | 없으면 |
+|---|---|---|---|
+| 공개(NEXT_PUBLIC) | `NEXT_PUBLIC_SUPABASE_URL` · `NEXT_PUBLIC_SUPABASE_ANON_KEY`(일부 `..._PUBLISHABLE_KEY`) | 필수 | 로그인·라이브러리·OG 이미지·모든 DB 읽기 실패 |
+| 공개 | `NEXT_PUBLIC_SITE_URL` | 프로덕션 권장(프리뷰 필수) | canonical·OG·sitemap 이 폴백 도메인/`VERCEL_URL` 사용 |
+| 공개 | `NEXT_PUBLIC_POSTHOG_KEY` · `NEXT_PUBLIC_POSTHOG_HOST` | 선택 | 클라이언트 분석 꺼짐 |
+| 공개 | `NEXT_PUBLIC_FIT_TRIAL_LINK` · `NEXT_PUBLIC_FIT_READING_TRIAL` | 선택(기능 플래그) | /fit 체험 링크·읽기 체험 비활성 |
+| 서버 전용 | `FIT_TRIAL_LINK_ENABLED` · `PRACTICE_ATTEMPT_WRITER` · `VOCAFLOW_INTERNAL_ACCOUNT_IDS` · `VOCAFLOW_EXTERNAL_VERIFIED_ACCOUNT_IDS` · `J07_HUMAN_DENY_EMAILS/UIDS` · `LCP_INTERNAL_TOKEN` · `ANTHROPIC_API_KEY` | 선택 | 체험 링크 이벤트·연습 기록 경로·Admin 코호트 분류·J07 거부 목록·LCP 내부 API·AI 기능 비활성 |
+| service-role | `SUPABASE_SERVICE_ROLE_KEY` | 서버 기능 필수 | `createAdminClient`(lib/supabase/admin.ts) 사용 경로(Admin·체험 링크 저장·일부 API) 오류 |
+| 개발 전용(프로덕션 미설정 유지) | `DEV_ADMIN_BYPASS` · `DEV_ADMIN_USER_ID` · `DEV_ADMIN_EMAIL` · `DEV_PRACTICE_ROUTES` · `REPLICA_ROUTES` · `R0_SINGLE_MC_DEV` · `CSAT_LOCAL_PAPER(S|_DIRS)` · `FFMPEG_BIN` · `NEXT_DIST_DIR` 등 빌드 보조 | — | 설정 시 개발 우회 노출 위험 — 프로덕션에 넣지 않는다 |
+
+- 클라이언트 노출 점검: `'use client'` 파일에서 NEXT_PUBLIC/NODE_ENV 외 `process.env` 참조 0건, `SERVICE_ROLE` 참조 0건(lib/supabase/client.ts·keepalive-client.ts 는 금지 주석만).
+
+### 6-2. 운영 DB 계획(미실행 · 모든 쓰기는 사용자 승인 필요)
+
+- 저장소 마이그레이션 578개(마지막 `20261112160000_review_fixes.sql`). 새 운영 프로젝트는 파일명 순서대로 적용 → dev `list_migrations` 와 대조(이번에는 미조회).
+- R0 콘텐츠 복사 범위 후보: 발행 `library_books`·연결 `library_articles`·발행 `shared_word_sets`(+단어)·`shared_dictionary`·`library_chapter_quiz`·기출 공개 문항. 행 수는 복사 직전 dev 에서 읽기 전용으로 다시 센다(문서 수치를 근거로 쓰지 않는다).
+- 적용 후 점검: `get_advisors(security)` · anon/authenticated 의 RLS·GRANT 대조(`csat_items_public` 컬럼 ACL 포함) · sitemap ≥ 20.
+- 되돌리기: Vercel instant rollback 또는 이전 SHA 재배포 · DB 는 forward-only, 각 마이그레이션의 복구 SQL 을 승인 묶음에 첨부.
+
+### 6-3. 남은 수용 기준과 배포 후 필요한 증거
+
+- `VG-L2-D2`: 배포 URL 프로덕션 스모크 결과 JSON + `assert-e2e-no-skips --all` 통과 로그.
+- `VG-L3-D2-01`: 후보 SHA 의 CI 격리 e2e + R0 핵심 스킵 게이트 `skip=0` 로그.
+- `R0-DEPLOY`: 배포 SHA = 후보 SHA 확인, sitemap 확인 통과.
+- `R0-CORE-JOURNEY`(최종): 프로덕션에서 핵심 여정 실행 + 화면 값 ↔ 공개 API/읽기 전용 쿼리 대조.
+- 결정 대기 4건: ① 배포 실행 자체·도메인 ② 운영 Supabase 프로젝트(dev 재사용 여부)·콘텐츠 복사 ③ Vercel/GitHub 시크릿 ④ 자동 배포 유지 또는 workflow_dispatch(SHA 고정) 전환.

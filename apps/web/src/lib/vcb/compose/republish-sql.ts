@@ -47,7 +47,20 @@ function literal(value: unknown, base: string): string {
   return `${tag}${body}${tag}::jsonb`
 }
 
-export function themedRepublishBlock(e: ThemedRepublishEntry): string {
+/**
+ * 재공개 옵션(2026-11-12 권리 기록 재공개 · `scripts/vcb/rights-republish.mts`).
+ *   · oldGuard: 옛 판이 어떤 상태여야 진행하는가. 기본은 「공개 중」(C7). 권리 재공개는 이미 비공개라
+ *     `{ key, value }` 표식(curation_query->>key = value)과 비공개를 요구한다.
+ *   · sourceAttributions: 새 판의 `source_attributions` — 주면 열에 싣는다.
+ *   · marker: curation_query.republish_marker 값.
+ */
+export interface RepublishOptions {
+  oldGuard?: 'published' | { key: string; value: string }
+  sourceAttributions?: unknown[]
+  marker?: string
+}
+
+export function themedRepublishBlock(e: ThemedRepublishEntry, opts: RepublishOptions = {}): string {
   if (!UUID.test(e.oldId)) throw new Error(`oldId 형식 오류: ${e.oldId}`)
   if (!Number.isInteger(e.nextVersion) || e.nextVersion < 1) throw new Error(`nextVersion 오류: ${e.nextVersion}`)
   if (e.words.length === 0) throw new Error(`${e.slug}: 빈 세트는 만들지 않는다`)
@@ -61,19 +74,28 @@ export function themedRepublishBlock(e: ThemedRepublishEntry): string {
     is_published: true,
     word_count: e.words.length,
     parent_version_id: e.oldId,
-    curation_query: { ...cq, republish_of: e.oldId, republish_marker: C7_REPUBLISH_MARKER },
+    curation_query: { ...cq, republish_of: e.oldId, republish_marker: opts.marker ?? C7_REPUBLISH_MARKER },
+    ...(opts.sourceAttributions ? { source_attributions: opts.sourceAttributions } : {}),
   }
+  const guard = opts.oldGuard ?? 'published'
+  if (guard !== 'published' && (!/^[a-z0-9_]+$/.test(guard.key) || !/^[0-9A-Za-z:_-]+$/.test(guard.value))) {
+    throw new Error(`oldGuard 형식 오류: ${guard.key}=${guard.value}`)
+  }
+  const guardSql =
+    guard === 'published'
+      ? 'is_published'
+      : `NOT is_published AND curation_query->>'${guard.key}' = '${guard.value}'`
   const words = e.words.map((w) => Object.fromEntries(WORD_COLS.map((c) => [c, w[c] ?? null])))
-  const setCols = SET_COLS.join(', ')
+  const setCols = [...SET_COLS, ...(opts.sourceAttributions ? ['source_attributions'] : [])].join(', ')
   const wordCols = WORD_COLS.join(', ')
   const slugLit = literal(e.slug, 's')
 
   const body = `
 DECLARE v_new uuid; v_ver int; v_moved int;
 BEGIN
-  IF NOT EXISTS (SELECT 1 FROM public.shared_word_sets WHERE id = '${e.oldId}' AND is_published
+  IF NOT EXISTS (SELECT 1 FROM public.shared_word_sets WHERE id = '${e.oldId}' AND ${guardSql}
                    AND NOT (curation_query ? 'superseded_by')) THEN
-    RAISE NOTICE 'c7 themed % — 옛 판이 이미 처리됐거나 비공개, 건너뜀', '${e.oldId}';
+    RAISE NOTICE 'republish % — 옛 판이 기대 상태가 아니거나 이미 처리됨, 건너뜀', '${e.oldId}';
     RETURN;
   END IF;
   SELECT coalesce(max(version), 0) + 1 INTO v_ver FROM public.shared_word_sets WHERE slug = (${slugLit} #>> '{}');
@@ -97,6 +119,11 @@ DO ${outer}${body}${outer};
 }
 
 /** helpersSql = wordset-republish-20261112.sql 의 H 블록 본문. */
-export function themedRepublishSql(entries: ThemedRepublishEntry[], helpersSql: string, header: string): string {
-  return [header.trimEnd(), '', helpersSql.trim(), '', ...entries.map(themedRepublishBlock)].join('\n')
+export function themedRepublishSql(
+  entries: ThemedRepublishEntry[],
+  helpersSql: string,
+  header: string,
+  optsFor: (e: ThemedRepublishEntry) => RepublishOptions = () => ({}),
+): string {
+  return [header.trimEnd(), '', helpersSql.trim(), '', ...entries.map((e) => themedRepublishBlock(e, optsFor(e)))].join('\n')
 }
