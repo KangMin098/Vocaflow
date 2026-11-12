@@ -173,7 +173,8 @@ export function stageCalls(stage: Stage, items: ScopeItem[], lk: Lookups = {}, n
         p_source_revision: set.set, p_source_hash: jsCanonicalSha(item.body), p_analysis_revision: null,
         p_gold_revision: set.set, p_gold_hash: goldHash,
         p_annotation_ref: registrationArgs(set, item).p_annotation_ref, p_annotation_hash: goldHash,
-        p_defects: [], p_evidence_ids: evidence, p_method: 'human_review', p_supersedes: lk.supersedes?.[ref] ?? null,
+        p_defects: [], p_evidence_ids: evidence, // AI 교수 적합성 근거가 들어가면 사람 검수로 적지 않는다(2026-11-12 — human 위장 금지)
+        p_method: teachingFit?.startsWith('ai_review:') ? 'human_decisions+ai_teaching_fit_review(codex+claude)' : 'human_review', p_supersedes: lk.supersedes?.[ref] ?? null,
       } })
     } else {
       const q = lk.qualifications?.[ref] ?? ph('qualification id')
