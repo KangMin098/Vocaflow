@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(r0): 이벤트 정합 읽기 전용 SQL 검사(학습 원장 중복·고아 0 · funnel_events 동일 행 28 FINDING, docs/final/review/R0-EVENT-INTEGRITY-20261112.md) · /admin/knowledge/product 시도 요약에 실사용 cohort 적용 · 4 타입 측정 계약(lib/learning/measurement-contract.ts)과 재생·노출 비산입 테스트.
 - fix(security): textbook_shelf_stats_meta RLS 활성화(advisor 치명 경고 · 권한 0 이라 동작 불변). data(j01): 2022#20 해설 인용 어구 교정 v6.
 - fix(security): 공용 단어장 spread API(서버 권한 조회)가 원천 도서가 비공개·권리 미확인이어도 단어를 내주던 경로를 막았다(isDerivedSetSourceServable, fail-closed).
 - fix(library): 번역서는 원작자 사망연도만으로 자동·강제·일괄 게시되지 않는다 — 번역자 권리 확인(사람 기록 또는 번역자 사후 70년) 전 보류. 기존 게시본·DB 불변, 미확인 게시 번역본 63권은 읽기 전용 보고(scripts/library/translation-rights-report.mjs).

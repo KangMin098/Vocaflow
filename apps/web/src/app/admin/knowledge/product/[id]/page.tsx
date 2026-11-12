@@ -14,6 +14,7 @@ import { resolveChain } from '@/lib/knowledge/live-chain'
 import { currentItemTask } from '@/lib/knowledge/item-tasks'
 import { anchorGate, findTargetsOf, itemTaskRef, loadChainGraph, loadLiveApplication, parseItemTaskRef } from '@/lib/knowledge/product-server'
 import { loadApplicationAttempts, summarizeApplicationAttempts } from '@/lib/admin/application-attempts'
+import { cohortOf } from '@/lib/admin/account-cohort'
 import { itemRevealDecision } from '@/lib/csat/embargo-gate'
 import { APP_STATUS_LABEL, APP_SURFACE_LABEL, EVIDENCE_LEVEL_LABEL, TRIAL_STATUS_LABEL, type AppStatus, type AppSurface, type TrialStatus } from '@/lib/knowledge/vnext-labels'
 import { trialOriginLabel, trialResultText } from '@/lib/knowledge/vnext-rules'
@@ -55,7 +56,7 @@ export default async function ApplicationTracePage({ params }: { params: { id: s
   if (inquiryError) throw new Error(`탐구 조회 실패: ${inquiryError.message}`)
   const ev = (evidence.data ?? []) as Row[]
   const research = ev.filter((e) => e.source_type === 'research')
-  const attemptSummary = summarizeApplicationAttempts(attempts.rows, Number(app.version))
+  const attemptSummary = summarizeApplicationAttempts(attempts.rows, Number(app.version), await cohortOf(db))
   const tr = (trials.data ?? []) as Row[]
   const task = chain.path[0]
   // 문항 과제면 주석 상태도 사슬의 한 칸이다
@@ -116,6 +117,7 @@ export default async function ApplicationTracePage({ params }: { params: { id: s
           {attempts.heldCount > 0 && <p role="status">보류 문항의 수행 {attempts.heldCount}건은 원장 집계에서 제외했습니다. 해당 문항을 포함할 수 있는 trial 결과도 표시하지 않습니다.</p>}
           <p className="mt-1" data-testid="trace-attempts">표시 가능한 이 적용 v{String(app.version)} 기록 {attemptSummary.current}건 · 다른 버전 {attemptSummary.other}건 · 버전 미상 {attemptSummary.unknown}건</p>
           <p className="mt-1">현재 버전의 비합성 표시 {attemptSummary.nonSynthetic}건({attemptSummary.accounts}계정, 정답 {attemptSummary.correct}건) · 합성 {attemptSummary.synthetic}건 · 합성 여부 미상 {attemptSummary.syntheticUnknown}건</p>
+          <p className="mt-1" data-testid="trace-attempts-verified">실사용 cohort(검증된 외부 계정) {attemptSummary.verified === null ? '계산 불가(계정 분류를 읽지 못함)' : `${attemptSummary.verified.attempts}건(${attemptSummary.verified.accounts}계정, 정답 ${attemptSummary.verified.correct}건)`} — QA·내부·미분류 계정은 제외합니다.</p>
           <p className="mt-1">단계별 기록: {attemptSummary.phases.map(p => `${p.phase} ${p.count}건`).join(' · ') || '표시 가능한 기록 없음'}. 비합성 표시는 외부 실사용자 검증이나 독립 수행·노출·효과의 증명이 아닙니다.</p>
         </li>
         <li className="rounded border border-[var(--bd)] p-4" data-step="trial">

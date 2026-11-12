@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 const gate = vi.hoisted(()=>vi.fn())
 vi.mock('@/lib/csat/embargo-gate',()=>({itemRevealDecision:gate}))
+import type { AccountCohort } from '../account-cohort'
 import { loadApplicationAttempts, summarizeApplicationAttempts, type ApplicationAttempt } from '../application-attempts'
 beforeEach(()=>{gate.mockReset();gate.mockResolvedValue({held:new Set(),failed:false})})
 
@@ -11,6 +12,15 @@ describe('적용 ID·버전별 수행 집계', () => {
     const row = { id: 1, user_id: 'a', synthetic: false, is_correct: true, phase: 'practice', response: { appVersion: 2 } }
     const rows: ApplicationAttempt[] = [row, { ...row, id: 2, synthetic: true }, { ...row, id: 3, synthetic: null }, { ...row, id: 4, response: { appVersion: 1 } }, { ...row, id: 5, response: null }, { ...row, id: 6, response: { appVersion: '2' } }]
     expect(summarizeApplicationAttempts(rows, 2)).toMatchObject({ current: 3, other: 1, unknown: 2, nonSynthetic: 1, synthetic: 1, syntheticUnknown: 1, accounts: 1, correct: 1 })
+  })
+  it('R0 D1-02 — 사용자 지표는 실사용 cohort 만: 비합성 표시여도 QA·내부·미분류 계정은 제외, cohort 불가면 null', () => {
+    const row = { id: 1, user_id: 'ext', synthetic: false, is_correct: true, phase: 'practice', response: { appVersion: 2 } }
+    const rows: ApplicationAttempt[] = [row, { ...row, id: 2, user_id: 'qa' }, { ...row, id: 3, user_id: 'ext', synthetic: true }, { ...row, id: 4, user_id: 'ext', is_correct: false }, { ...row, id: 5, user_id: 'ext', response: { appVersion: 1 } }]
+    const cohort = { status: 'ok', verified: new Set(['ext']), verifiedUsers: [], accounts: {} } as unknown as AccountCohort
+    expect(summarizeApplicationAttempts(rows, 2, cohort).verified).toEqual({ attempts: 2, accounts: 1, correct: 1 })
+    expect(summarizeApplicationAttempts(rows, 2).verified).toBeNull()
+    expect(summarizeApplicationAttempts(rows, 2, { status: 'unavailable', reason: 'read_failed' }).verified).toBeNull()
+    expect(summarizeApplicationAttempts(rows, 2, cohort).nonSynthetic).toBe(3)
   })
   it('한 적용을 ID 커서로 끝까지 읽으며 1000행에서 자르지 않는다', async () => {
     const filters: unknown[][] = []
