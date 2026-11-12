@@ -81,7 +81,8 @@ export function r0CoreResumeFrom(env: Record<string, string | undefined>, reuse:
 /** 실행할 단계만큼의 서버 액션 상한 — ③ 시작 1 · ④ 제출 2 · ⑦ 시작 1 + 제출 2 · 여유 1(목표 고르기 화면). */
 export function r0CoreServerActionCap(resumeFrom: number): number {
   if (resumeFrom <= 3) return R0_CORE_REQUEST_CAPS.server_action
-  return (resumeFrom <= 4 ? 2 : 0) + (resumeFrom <= 7 ? 3 : 0) + 1
+  // 2026-11-12 실측: ⑦ 글 열기·목표 고르기 화면이 제출 전에 서버 액션 4회(읽기 포함)를 쓴다 — 실제 행 상한은 사후 SQL(시도·영수증 ≤6)로 지킨다
+  return (resumeFrom <= 4 ? 2 : 0) + (resumeFrom <= 7 ? 7 : 0) + 1
 }
 
 
