@@ -536,3 +536,50 @@
 - 영향(적용 전 실측): 구독 122건은 행 유지·열람 불가, 학습자 개인 사본 texts 122 유지.
 - 결과: 공개 세트 중 run_ref 없음 0 · 공개 도서 중 source_fetched_at 없음 0.
 - 표식 `c8_unpublished`. 되돌리기: `UPDATE shared_word_sets SET is_published=true, curation_query=curation_query-'c8_unpublished' WHERE curation_query ? 'c8_unpublished';` / `UPDATE library_books SET status='published', curation_metadata=curation_metadata-'c8_unpublished' WHERE curation_metadata ? 'c8_unpublished';`(재공개 시 전방 계보 트리거: 2026-11-12 표식 행만 예외 허용).
+
+## Cycle 8 재측정 (2026-11-12)
+
+같은 25개 · 같은 판정 규칙. 정본 인용: VG-L2-C1-AC1 「배포 자료의 계보와 공개 판정이 존재한다」 · VG-L3-C1-01-AC1 「R0 게시 대상 자료의 원천·변형·적합성·버전을 조회 가능하다」 · VG-L3-C1-02-AC1 「미확인 또는 부적격 자료는 공개할 수 없다」.
+
+### §6-2 감사 재실행(read-only, Supabase MCP)
+
+| 클래스 | 노출 | complete | complete_documented_gap | missing | Cycle 7 대비 |
+|---|---:|---:|---:|---:|---|
+| 1 도서 | 240 | 240 | 0 | 0 | 290→240 (c8 비공개 50) · gap 50→0 |
+| 2 단어 세트 | 7,418 | 7,418 | 0 | 0 | 9,753→7,418 (c8 비공개 2,335) · gap 13→0 |
+| 3 저작 문항 | 8 | 8 | 0 | 0 | 같음 |
+| 4 기출 문항 | 224,608 | 224,608 | 0 | 0 | 같음 |
+| 5 연습 지문 | 10,774 | 10,774 | 0 | 0 | 같음 |
+
+권리·적합성: 공개 도서 중 `copyright_safe_in_kr` 아님 0 · 공개 세트 중 `source_attributions` 없음 0 · c8 표식 세트 중 여전히 공개 0.
+
+### 여정 안전(read-only 수)
+
+공개 도서 240(/library 기본 서가 비어 있지 않음) · 공개 단어 세트 7,418 · 기출 항목 `csat_dcp_items` 834,313(c8 무관) · 공개 지문 250 · 장 퀴즈 2,453. c8 표식 도서 50 · 세트 2,335(삭제 0, 구독 122건 행 유지·열람 불가 = Cycle 8 승인 범위). J01~J09 필수 경로를 빈 목록으로 만드는 비공개는 없다.
+
+### 판정
+
+| ID | Cycle 7 | Cycle 8 | 근거 |
+|---|---|---|---|
+| VG-L2-C1 | PARTIAL | **MET** | 노출 전 클래스 complete, documented_gap 0 · missing 0 |
+| VG-L3-C1-01 | PARTIAL | **MET** | 원천·변형·적합성·버전 조회 불가 0 |
+| R0-CONTENT | PARTIAL | **MET** | lineage 공백 63→0 |
+| VG-L3-C1-02 | MET | MET | 권리 공백 0 · 미확인 자료 공개 0 |
+| 나머지 MET 17 | MET | MET | 변동 없음 |
+| VG-L2-D2 · VG-L3-D2-01 · R0-CORE-JOURNEY · R0-DEPLOY | EXTERNAL | EXTERNAL | 배포 없음 |
+
+### 집계
+
+| 분류 | 기준 20 | 게이트 5 | 합 |
+|---|---|---|---|
+| MET | 18 | 3 | **21** |
+| PARTIAL | 0 | 0 | 0 |
+| NOT_MET | 0 | 0 | 0 |
+| EXTERNAL | 2 | 2 | 4 |
+
+**달성률 = 21 / 25 = 84%** · Cycle 7(18/25) 대비 **+3**.
+
+### 남은 갭
+
+- 외부 배포 4개만: VG-L2-D2 · VG-L3-D2-01 · R0-CORE-JOURNEY(기술 MET) · R0-DEPLOY. 코드·데이터 쪽 PARTIAL/NOT_MET 0.
+- 참고(갭 아님): c8 비공개 도서 50 · 세트 2,335 는 재수집·재가공 후 재공개 대상(되돌리기 SQL 은 Cycle 8 실행 기록).
