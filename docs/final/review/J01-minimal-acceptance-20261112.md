@@ -110,3 +110,19 @@ DRY(`J01_DRY=1`)는 쓰기 0(분석 이벤트 포함 브라우저 차단)으로 
 - B03 Gold: 「Gold 채택 + 교정 적용 + V0」 — 정답 5 · 2 · 2 채택(Codex 독립 검수 3/3 일치는 ai_review).
 - 교정 SQL(v5) 적용 시도 → DB 가드 `csat_guard_published()` 가 「서로 다른 페르소나 3인의 pass」 를 요구해 거부, **0행**. 가드를 만족하는 경로를 다시 제안받는다.
 - V0 DRY 1차: 학습자 A 연습 화면은 처음 보는 문항을 직접 확인용으로 아껴 「연습할 문항이 없어요」 — 러너 진입 경로 수정 중. 쓰기 0.
+
+## 7. 후속(2026-11-12 · Team Lead 지적 2건)
+
+### 7-1. v5 교정 SQL 실패 원인과 수정안(미적용)
+- 원인: `csat_guard_published()`(BEFORE INSERT/UPDATE OF status…) — 평가원 문항은 `csat_analysis_reviews` 에 **같은 analysis_id 의 서로 다른 persona(setter·analyst·tutor) 3인 verdict='pass'** 가 있어야 published 가 된다. v4 는 각 3행(2026-09-13 드레인의 AI 페르소나 검수)으로 통과했다. 새 v5 id 에는 리뷰가 없어 0행.
+- 수정안: [`j01-gold-fix-v5.proposed.sql`](./j01-gold-fix-v5.proposed.sql) — SHA-256 `bdcc4919dc17b895c7eaa1fbaee9af686b9bbe04e835409a1dbc0381e46537ee`. 한 트랜잭션: ① v5 3행을 `in_review` 로 INSERT ② `csat_analysis_reviews` 9행(3문항×setter/analyst/tutor · pass · findings 에 「AI 페르소나 검수(사람 아님) · Codex ai_review 반영」 명시) ③ `update … set status='published' where source='gold-fix-j01-20261112' and version=5` 3행. 기대 행 수 3·9·3.
+- 되돌리기(삭제 — 별도 명시 승인): `delete from csat_item_analyses where source='gold-fix-j01-20261112' and version=5;` — 리뷰 9행은 FK `ON DELETE CASCADE` 로 함께 지워진다. v4 가 다시 최신.
+
+### 7-2. 러너 진입 수정 — 실제 첫 시도 경로
+- `/csat/practice` 는 처음 보는 확인 문항을 예약(#281)해 학습자 A 에게 「연습할 문항이 없어요(13개 예약)」를 보였다 — 첫 시도의 진입이 아니다.
+- 실제 진입: 학습 지도 → 「…번으로 직접 확인」 → `/csat/item/<slug>?check=1#principle` → 「직접 확인하기」 → 주장·근거·관계 → 「확인하기」(`POST /api/csat/item/<slug>/task` 서버 채점 · 기록).
+- 학습자 A 의 지도가 내놓은 확인 링크(DRY 실측): `2026-22`(선지 대응) · **`2022-20`(주장과 근거 · r.central_meaning)** · `2026-31`(근거 위치). 패키지 3문항(2026/2025/M2606 20번)은 지도가 내놓지 않는다 → 러너는 **2022#20** 을 쓰고 evidence.entry 에 `inSelectedSet:false` 로 남긴다.
+- 따라서 V0 대상 문항은 **2022#20**(2022학년도 수능 · R-CLAIM · `claim-support:2022-20` active)이다. 이 문항은 §3 Gold 검수 대상이 아니었다 — V0 전에 같은 방식의 Gold 확인 1건 또는 「2022#20 으로 V0」 사람 확인이 필요하다.
+- 확인 과제 결과 화면은 주장·근거·관계 판정만 보인다. 고른 선지별 오답 피드백(§4 추가분)은 `/csat/practice` 경로에만 있다 — 문항 화면의 해설 극장(정답 공개)이 오답 설계를 보인다.
+- 쓰기 상한(RUN): task ≤1 · judgment ≤1 · reveal ≤1 · analytics ≤30 · 그 밖 0(화면이 여는 `PUT /api/csat/state` 는 막힌다 — 보내지 않음).
+- DRY 결과: `DRY_SELECTORS_PASS` — 문장 7개, 보낸 쓰기 0(막힌 것 analytics 7 · PUT /api/csat/state 1).
