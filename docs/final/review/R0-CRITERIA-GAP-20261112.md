@@ -529,3 +529,10 @@
 - 공개 단어 세트 run_ref 없음 **13** = 도서 빈 선택 세트 **7**(Le Morte d'Arthur Ch.87/185/390/398 · Les Misérables Ch.99/306 · Poetry Ch.70) + 테마 세트 **6**(Pride and Prejudice ×4 · Pinocchio · Fables — 컴포저 재생산, 서비스 키 env 필요). 지문·기타 0.
 - 공개 도서 source_fetched_at 없음 **50** = 재수집 partial 43 · mismatch 7(재가공 결정 필요).
 - 해소 경로: 7 세트 비공개 또는 재선택 · 테마 6 재생산 · 도서 50 재가공/비공개(또는 정본 개정) → C1 · C1-01 · R0-CONTENT 3개 → 21/25(84%). 나머지 4개는 배포(외부).
+
+### Cycle 8 — 남은 계보 공백 비공개 (2026-11-12 · 사용자 승인 「진행(구독 유지·열람 불가 수용)」)
+
+- 재수집 불일치 도서 50권 published→ready · 그 단어장 2,322 비공개 · run_ref 없는 단어장 13(빈 선택 도서 7 · 테마 6) 비공개 — 한 트랜잭션 행 수 검증. 삭제 0.
+- 영향(적용 전 실측): 구독 122건은 행 유지·열람 불가, 학습자 개인 사본 texts 122 유지.
+- 결과: 공개 세트 중 run_ref 없음 0 · 공개 도서 중 source_fetched_at 없음 0.
+- 표식 `c8_unpublished`. 되돌리기: `UPDATE shared_word_sets SET is_published=true, curation_query=curation_query-'c8_unpublished' WHERE curation_query ? 'c8_unpublished';` / `UPDATE library_books SET status='published', curation_metadata=curation_metadata-'c8_unpublished' WHERE curation_metadata ? 'c8_unpublished';`(재공개 시 전방 계보 트리거: 2026-11-12 표식 행만 예외 허용).
