@@ -541,6 +541,11 @@ export function ClaimPractice(props: {
                 {feedback.trapSentences.length > 0 && ` · 함정: 문장 ${feedback.trapSentences.map((i) => i + 1).join(', ')}`}
                 {feedback.optionCorrect !== null && ` · 고른 답 ${feedback.optionCorrect ? '맞음' : '틀림'}`}
               </p>
+              {feedback.distractor && (
+                <p data-testid="practice-distractor" data-option={feedback.distractor.n}>
+                  <b>고른 {feedback.distractor.n}번{feedback.distractor.trap ? ` · ${feedback.distractor.trap}` : ''}</b> — {feedback.distractor.line}
+                </p>
+              )}
               {feedback.helpLevel === 'viewed_first' && <p className={styles.note}>해설을 먼저 본 기록이라 「지금 내 상태」 판단에는 넣지 않아요.</p>}
               <p className={styles.next}>{feedback.next}</p>
               <div className={styles.chips}>

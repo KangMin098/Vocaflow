@@ -28,6 +28,7 @@ import {
   keyFromSkeleton,
   phaseOfType,
   practiceFeedback,
+  type DistractorNote,
   type HelpLevel,
   type MyAttempt,
   type PoolKind,
@@ -243,11 +244,43 @@ async function answerOf(db: SupabaseClient, itemId: string): Promise<number | nu
   return typeof a === 'number' ? a : null
 }
 
+/**
+ * 고른 오답의 피드백 — 최신 발행(published) 분석의 choice_analysis[n] 만. 우리 산문(how_to_reject)이며 원문을 읽지 않는다.
+ * 보류 시험 문항은 answerOf 가 이미 null 을 내 optionCorrect 가 null 이 되므로 여기까지 오지 않는다. 그래도 관문을 한 번 더 지난다.
+ */
+export async function distractorOf(db: SupabaseClient, itemId: string, n: number): Promise<DistractorNote | null> {
+  if (!(await canRevealItem(itemId))) return null
+  const { data, error } = await db
+    .from('csat_item_analyses')
+    .select('choice_analysis')
+    .eq('item_id', itemId)
+    .eq('status', 'published')
+    .order('version', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  if (error) throw new Error(`분석 읽기 실패: ${error.message}`)
+  return pickDistractor((data as { choice_analysis?: unknown } | null)?.choice_analysis, n)
+}
+
+/** choice_analysis 배열에서 n 번 오답 줄을 고른다 — 정답 줄 · 빈 산문 · 모양이 틀린 값은 null */
+export function pickDistractor(raw: unknown, n: number): DistractorNote | null {
+  if (!Array.isArray(raw)) return null
+  const row = raw.find((c) => c && typeof c === 'object' && (c as { n?: unknown }).n === n) as
+    | { verdict?: unknown; trap?: unknown; how_to_reject?: unknown }
+    | undefined
+  if (!row || row.verdict === 'correct') return null
+  const line = typeof row.how_to_reject === 'string' ? row.how_to_reject.trim() : ''
+  if (!line) return null
+  return { n, trap: typeof row.trap === 'string' && row.trap.trim() ? row.trap.trim() : null, line }
+}
+
 export interface SubmitDeps {
   db: SupabaseClient
   writer: AttemptWriter
   pool: (opts: { preview: boolean }) => Promise<ServerEntry[]>
   answer: (itemId: string) => Promise<number | null>
+  /** J01 — 고른 오답의 발행 분석 피드백(없으면 null). 정답 판정이 false 일 때만 부른다 */
+  distractor?: (itemId: string, n: number) => Promise<DistractorNote | null>
   /** #281 — 이 학습자에게 아직 독립 확인으로 예약된 문항(연습 금지). 미리보기는 묻지 않는다 */
   reserved?: (userId: string) => Promise<Set<string>>
 }
@@ -262,7 +295,7 @@ async function entryFor(deps: SubmitDeps, userId: string, itemId: string, previe
 
 export function defaultSubmitDeps(): SubmitDeps {
   const db = admin()
-  return { db, writer: selectWriter(db), pool: (o) => serverPool(o, db), answer: (id) => answerOf(db, id), reserved: async (u) => (await practiceReservation(u, db)).reserved }
+  return { db, writer: selectWriter(db), pool: (o) => serverPool(o, db), answer: (id) => answerOf(db, id), distractor: (id, n) => distractorOf(db, id, n), reserved: async (u) => (await practiceReservation(u, db)).reserved }
 }
 
 /** 복습 예약 간격(일) — 닫힌 목록. 화면 버튼과 같다 */
@@ -391,7 +424,15 @@ export async function submitPractice(
   // 해설 열람은 시도 payload 밖의 별도 행동 — 재전송 payload 가 첫 제출과 같게 남는다
   if (outcome !== 'conflict' && s.explanationViewedAt) await deps.writer.noteExplanationView(write, s.explanationViewedAt, sessionId)
   if (outcome === 'conflict') throw new PracticeInputError('같은 제출 id 로 다른 답이 왔어요 — 화면을 새로 고쳐 주세요', 409)
-  return { outcome, feedback: practiceFeedback(entry.key, grade, optionCorrect, entry.phase, s.helpLevel) }
+  const feedback = practiceFeedback(entry.key, grade, optionCorrect, entry.phase, s.helpLevel)
+  // 오답 피드백은 기록이 저장된 뒤에만(정답 키와 같은 경계). 읽기 실패는 기록을 되돌리지 않고 피드백만 비운다
+  if (optionCorrect === false && s.option !== null && deps.distractor) {
+    feedback.distractor = await deps.distractor(s.itemId, s.option).catch((e) => {
+      console.error('[csat-practice distractor]', e)
+      return null
+    })
+  }
+  return { outcome, feedback }
 }
 
 /** 내 복습 — 본인 Practice 세션 중 복습 예약이 있는 것(학습자 RLS 클라이언트 · 본인 SELECT 만) */
