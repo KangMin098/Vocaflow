@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(r0): /practice 「기준선 대비」 글 연습 재평가 카드(VG-L2-A3 · 읽기 전용) — 처음 연습한 글 vs 최근 처음 보는 다른 글의 문항별 첫 응답 정오 · 조건 · 불확실성(5문항 미만 「근거 부족」, 수치 향상 주장 없음) · 2편 미만 숨김 · R0 러너 ⑧ 단언 추가.
 - fix(a11y)+test(r0): /text 리더·낱말 패널·진단 모달 axe(학습자 A, 읽기 전용) — 음성 칩·활성 낱말 hover 대비 수정 · 게시 게이트 음성/양성 테스트(권리·번역·미발행·미출시 저작·3인 검수 트리거 pglite) · R0 노출 콘텐츠 계보 감사(R0-CONTENT-AUDIT-20261112.md, 누락 11,131).
 - fix(a11y): R0 갭 #5 — RLS 역할 매트릭스(읽기 전용 SQL: RLS off 0 · anon 쓰기 정책 0 · 위험 표 0, R0-RLS-MATRIX-20261112.md) · R0 학습자 9경로 axe 스펙(tests/e2e-live/r0-a11y-learner-routes, 읽기 전용) · /dictate 주의 칩 대비(--warning-ink) · /library 진입 meta-refresh → 설정 307. 재실행 위반 0.
 - feat(map): 목표 계획·PLAN 편집기에 원인 확실성 표지(직접 확인 확정만 「원인 확인됨」, 나머지는 이유와 함께 「원인 불확실」 — 정성, 수치 없음 · causeOf) · 의심/제외 기록과 비독립 시도만이면 엔진·As-Is 확정 진단 0 반례 가드 · B04 live 단언 추가(미실행). R0 갭 #2·#7.

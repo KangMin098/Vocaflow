@@ -548,6 +548,34 @@ test.describe('R0-CORE-JOURNEY — 익명 체험 → 가입 · 안전한 연결 
         ev.facts.reassessmentDeltaShown = Number(delta) !== 0 // 0 은 화면에 숫자를 그리지 않는다(변화 없음)
         ev.facts.diagnosticResultIds = { baseline: diag.baselineResultId, followUp: diag.followUpResultId }
         ev.facts.diagnosticSnapshotIds = diag.snapshotIds
+
+        // 8b 글 연습 재평가(VG-L2-A3 · 읽기만) — /practice 「기준선 대비」 카드: 처음 연습한 글 vs 처음 보는 다른 글 · 조건 · 불확실성.
+        await page.goto('/practice', { waitUntil: 'domcontentloaded' })
+        const card = page.getByTestId('practice-reassessment')
+        await expect(card, '기준선 대비 카드가 없다(연습 글 2편 미만?)').toBeVisible({ timeout: 30_000 })
+        ev.reached('practice-reassessment')
+        const baseSide = card.getByTestId('practice-reassessment-baseline')
+        const lateSide = card.getByTestId('practice-reassessment-latest')
+        const baseId = (await baseSide.getAttribute('data-article-id')) ?? ''
+        const lateId = (await lateSide.getAttribute('data-article-id')) ?? ''
+        expect(baseId, '기준선 글 id 가 비었다').not.toBe('')
+        expect(lateId, '비교 글이 기준선과 같은 글이다 — 처음 보는 글 비교가 아니다').not.toBe(baseId)
+        // 이번 실행이 ③·⑦ 을 했으면 그 두 글이어야 한다(재개 실행은 env 의 이전 연습 id 로 대조)
+        const priorPracticed = (process.env.R0_CORE_PRACTICED_ARTICLE_IDS ?? '').split(',').map((x) => x.trim()).filter(Boolean)
+        const known = [shared.articleId, shared.nextArticleId, ...priorPracticed].filter(Boolean)
+        if (known.length >= 2) {
+          expect(known, `기준선 ${baseId} 이 이 계정이 연습한 글이 아니다`).toContain(baseId)
+          expect(known, `비교 ${lateId} 가 이 계정이 연습한 글이 아니다`).toContain(lateId)
+        }
+        await expect(card.getByTestId('practice-reassessment-conditions')).toContainText('서로 다른 글')
+        await expect(card.getByTestId('practice-reassessment-conditions')).toContainText('힌트')
+        const unc = card.getByTestId('practice-reassessment-uncertainty')
+        await expect(unc).toContainText(/근거 부족 — 문항 \d+개|단정할 수 없어요/)
+        ev.facts.reassessmentCard = {
+          baseline: { articleId: baseId, correct: Number(await baseSide.getAttribute('data-correct')), total: Number(await baseSide.getAttribute('data-total')) },
+          latest: { articleId: lateId, correct: Number(await lateSide.getAttribute('data-correct')), total: Number(await lateSide.getAttribute('data-total')) },
+          uncertainty: await card.getAttribute('data-uncertainty'),
+        }
       })
 
       await ev.step('9 history', async () => {
