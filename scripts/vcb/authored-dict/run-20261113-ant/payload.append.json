@@ -1,0 +1,94 @@
+[
+ {
+  "word": "against",
+  "existing": [
+   "supporting"
+  ],
+  "antonyms": [
+   "supporting",
+   "for"
+  ],
+  "added": [
+   "for"
+  ],
+  "confidence": "medium",
+  "source": "ai-generated"
+ },
+ {
+  "word": "cruelty",
+  "existing": [
+   "kindness",
+   "compassion"
+  ],
+  "antonyms": [
+   "kindness",
+   "compassion",
+   "mercy"
+  ],
+  "added": [
+   "mercy"
+  ],
+  "confidence": "high",
+  "source": "ai-generated"
+ },
+ {
+  "word": "depart",
+  "existing": [
+   "stay"
+  ],
+  "antonyms": [
+   "stay",
+   "arrive"
+  ],
+  "added": [
+   "arrive"
+  ],
+  "confidence": "high",
+  "source": "ai-generated"
+ },
+ {
+  "word": "nearby",
+  "existing": [
+   "far"
+  ],
+  "antonyms": [
+   "far",
+   "remote"
+  ],
+  "added": [
+   "remote"
+  ],
+  "confidence": "high",
+  "source": "ai-generated"
+ },
+ {
+  "word": "stupid",
+  "existing": [
+   "smart"
+  ],
+  "antonyms": [
+   "smart",
+   "clever"
+  ],
+  "added": [
+   "clever"
+  ],
+  "confidence": "high",
+  "source": "ai-generated"
+ },
+ {
+  "word": "tidy",
+  "existing": [
+   "untidy"
+  ],
+  "antonyms": [
+   "untidy",
+   "messy"
+  ],
+  "added": [
+   "messy"
+  ],
+  "confidence": "high",
+  "source": "ai-generated"
+ }
+]
