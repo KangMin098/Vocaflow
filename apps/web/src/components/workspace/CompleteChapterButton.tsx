@@ -5,10 +5,11 @@
 'use client';
 
 import { useEffect, useRef, useState, useTransition } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 type RouterInstance = ReturnType<typeof useRouter>;
-import { Check, ArrowRight, Loader2, Library, RotateCcw } from 'lucide-react'
+import { Check, ArrowRight, Loader2, Library, RotateCcw, ListChecks, Layers } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom';
 import {
   completeChapter,
@@ -34,6 +35,13 @@ interface CompleteChapterButtonProps {
   completionLabel?: string;
   /** 기본은 실제 저장 액션 — dev 하네스만 fake 응답을 넣는다 */
   complete?: (textId: string) => Promise<CompleteChapterResult>;
+  /** 완료 직후 이어 갈 이 장의 연습 — 이해 확인 퀴즈 · 이 장에서 만난 낱말 복습(없으면 숨김) */
+  followUps?: ChapterFollowUps;
+}
+
+export interface ChapterFollowUps {
+  quizHref?: string;
+  reviewHref?: string;
 }
 
 // 완료는 학습자의 읽음 표시다 — 실패해도 본문·읽기 위치는 그대로 두고 다시 시도만 안내한다.
@@ -48,6 +56,7 @@ export function CompleteChapterButton({
   complete = completeChapter,
   completionHref = '/my/books',
   completionLabel = 'BookVault로',
+  followUps,
 }: CompleteChapterButtonProps) {
   const router = useRouter();
   const [, startTransition] = useTransition();
@@ -81,7 +90,12 @@ export function CompleteChapterButton({
   const result = phase.kind === 'done' ? phase.result : null;
 
   if (result?.ok) {
-    return <CompletionResult result={result} router={router} completionHref={completionHref} completionLabel={completionLabel} />;
+    return (
+      <span className="inline-flex flex-wrap items-center gap-2">
+        <CompletionResult result={result} router={router} completionHref={completionHref} completionLabel={completionLabel} />
+        <ChapterFollowUpLinks followUps={followUps} />
+      </span>
+    );
   }
 
   if (isAlreadyCompleted) {
@@ -147,6 +161,30 @@ export function ChapterCompleteAction({
         >
           {FAILURE_MESSAGE}
         </span>
+      )}
+    </span>
+  );
+}
+
+const FOLLOW_UP =
+  `${ACTION_BASE} border border-[var(--bd)] bg-[var(--bg)] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:ring-[var(--p)]`;
+
+// 다 읽었다는 표시만으로 끝나지 않게 — 방금 읽은 장의 이해 확인과 만난 낱말 복습으로 바로 잇는다.
+export function ChapterFollowUpLinks({ followUps }: { followUps?: ChapterFollowUps }) {
+  if (!followUps?.quizHref && !followUps?.reviewHref) return null;
+  return (
+    <span className="inline-flex items-center gap-2" data-testid="chapter-follow-ups">
+      {followUps.quizHref && (
+        <Link href={followUps.quizHref} className={FOLLOW_UP}>
+          <ListChecks size={14} aria-hidden />
+          이 장 확인 문제
+        </Link>
+      )}
+      {followUps.reviewHref && (
+        <Link href={followUps.reviewHref} className={FOLLOW_UP}>
+          <Layers size={14} aria-hidden />
+          만난 낱말 복습
+        </Link>
       )}
     </span>
   );

@@ -321,6 +321,7 @@ export function UnifiedHeader({
                 currentStatus={currentChapterStatus}
                 completionHref={isUserBookGroup ? '/text?view=scripts' : '/my/books'}
                 completionLabel={isUserBookGroup ? '내 글 목록으로' : 'BookVault로'}
+                followUps={{ quizHref, reviewHref: flashcardHref }}
               />
             </>
           )}
