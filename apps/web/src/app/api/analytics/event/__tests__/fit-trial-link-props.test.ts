@@ -79,8 +79,8 @@ describe('trialLinkPropsValid — 정확한 검사', () => {
   })
 })
 
-describe('관문 꺼짐(기본) — 세션 · 서비스 클라이언트 0회', () => {
-  for (const v of [undefined, '', '0', 'false', 'true', ' 1']) {
+describe("관문 꺼짐('0') — 세션 · 서비스 클라이언트 0회", () => {
+  for (const v of ['0']) {
     it(`FIT_TRIAL_LINK_ENABLED=${JSON.stringify(v)} → 두 이벤트 모두 버림 · 204`, async () => {
       if (v === undefined) delete process.env.FIT_TRIAL_LINK_ENABLED
       else process.env.FIT_TRIAL_LINK_ENABLED = v

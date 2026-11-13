@@ -33,14 +33,14 @@ function mkDeps(over: Partial<TrialLinkDeps> = {}) {
 }
 
 describe('서버 관문(FIT_TRIAL_LINK_ENABLED)', () => {
-  it.each([undefined, '', '0', 'true', 'yes', ' 1'])('값 %j 은 꺼짐', (v) => {
-    expect(isTrialLinkServerEnabled({ FIT_TRIAL_LINK_ENABLED: v })).toBe(false)
+  it('값 "0" 만 꺼짐', () => {
+    expect(isTrialLinkServerEnabled({ FIT_TRIAL_LINK_ENABLED: '0' })).toBe(false)
   })
-  it('기본 process.env 에서 꺼짐(이 TASK 는 env 를 켜지 않는다)', () => {
-    expect(isTrialLinkServerEnabled()).toBe(false)
+  it.each([undefined, '', '1', 'true', 'yes', ' 1'])('값 %j 은 켜짐(기본 켜짐 · 2026-11-13)', (v) => {
+    expect(isTrialLinkServerEnabled({ FIT_TRIAL_LINK_ENABLED: v })).toBe(true)
   })
   it.each(['record', 'prepare', 'claim', 'decline', 'abandon', 'withdraw'])('꺼져 있으면 %s 직접 요청도 404 · 저장소 · 세션 미생성', async (op) => {
-    const { deps, makeStore, getUserId } = mkDeps({ env: {} })
+    const { deps, makeStore, getUserId } = mkDeps({ env: { FIT_TRIAL_LINK_ENABLED: '0' } })
     const res = await handleTrialLink(req(op === 'record' ? RECORD : { op }), deps)
     expect(res.status).toBe(404)
     expect(await res.json()).toEqual({ ok: false, code: 'gate_disabled' })
@@ -49,7 +49,7 @@ describe('서버 관문(FIT_TRIAL_LINK_ENABLED)', () => {
     expect(res.headers.get('set-cookie')).toBeNull()
   })
   it('꺼져 있으면 GET 결과 조회도 404', async () => {
-    const { deps, makeStore } = mkDeps({ env: {} })
+    const { deps, makeStore } = mkDeps({ env: { FIT_TRIAL_LINK_ENABLED: '0' } })
     expect((await handleTrialLink(req(null, {}, 'GET'), deps)).status).toBe(404)
     expect(makeStore).not.toHaveBeenCalled()
   })

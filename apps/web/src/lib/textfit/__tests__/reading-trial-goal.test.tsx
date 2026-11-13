@@ -32,7 +32,7 @@ import { READING_TRIAL_ENABLED, gradeTrial, inertCause } from '../reading-trial'
 
 const render = (open: boolean, goal: boolean) => {
   h.seeded = [open, goal]
-  return renderToString(<ReadingTrial />)
+  return renderToString(<ReadingTrial linkEnabled={false} />)
 }
 
 beforeEach(() => {

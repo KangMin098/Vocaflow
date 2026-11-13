@@ -3,7 +3,7 @@
 //
 // GET · RSC 렌더 · prefetch 는 읽기 전용이다(S01) — 서버 컴포넌트에서 쿠키를 바꾸거나 prepare 를 부르지 않는다.
 //   모든 변경(prepare · claim · decline · abandon)은 화면의 명시적 버튼 → POST /api/fit/trial 로만.
-// 기본 꺼짐 — NEXT_PUBLIC_FIT_TRIAL_LINK 가 '1' 이 아니면 404(지금의 공개 경로는 그대로).
+// 기본 켜짐(2026-11-13) — NEXT_PUBLIC_FIT_TRIAL_LINK 가 '0' 이면 404.
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 

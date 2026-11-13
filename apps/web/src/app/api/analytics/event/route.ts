@@ -38,6 +38,7 @@ import { createClient as createServiceClient } from '@supabase/supabase-js'
 import { ALLOWED_EVENTS, isSafeProps, trialLinkPropsValid, type PublicEventName } from '@/lib/analytics/events'
 import { parseClientEventId } from '@/lib/analytics/client-event-id'
 import { TokenBucketLimiter, clientKeyFromHeaders } from '@/lib/textfit/rate-limit'
+import { isTrialLinkServerEnabled } from '@/lib/textfit/trial-link-contract'
 import { createClient } from '@/lib/supabase/server'
 
 /**
@@ -85,9 +86,9 @@ export async function POST(req: Request): Promise<NextResponse> {
     if (!isSafeProps(props)) return ok()
     // 체험 두 이벤트는 속성이 정확히 비어 있어야 한다 — 답 · 정오 · 목표 · 글이 실려 오면 넣기 전에 버린다.
     if (EMPTY_PROPS_EVENTS.has(name) && !isEmptyPlainObject(props)) return ok()
-    // 연결 동의 두 이벤트 — 서버 관문이 꺼져 있으면(기본) 세션 · 클라이언트를 만들기 전에 버린다. 켜져 있어도 정확한 속성만.
+    // 연결 동의 두 이벤트 — 서버 관문이 꺼져 있으면('0') 세션 · 클라이언트를 만들기 전에 버린다. 켜져 있어도 정확한 속성만.
     const linkValid = trialLinkPropsValid(name, props)
-    if (linkValid !== null && (process.env['FIT_TRIAL_LINK_ENABLED'] !== '1' || !linkValid)) return ok()
+    if (linkValid !== null && (!isTrialLinkServerEnabled() || !linkValid)) return ok()
 
     // 표면 이름도 열거형 취급 — 자유 문자열을 허용하면 URL 이 새어 들어온다.
     const surface =

@@ -24,7 +24,7 @@ export const TRIAL_GOAL_REASON = '핵심 내용을 확인하는 목표라서, �
 export const TRIAL_GOAL_NOTES = ['이번 체험에서만 선택하며 저장하지 않아요', '독해 실력을 측정한 추천이 아니에요'] as const
 
 /**
- * T-0359 — 계정 연결 다리는 선택 참여다. `linkEnabled` 기본값 = TRIAL_LINK_PUBLIC_ENABLED(기본 꺼짐).
+ * T-0359 — 계정 연결 다리는 선택 참여다. `linkEnabled` 기본값 = TRIAL_LINK_PUBLIC_ENABLED(기본 켜짐 · '0' 이면 꺼짐).
  *   꺼져 있으면 grade 는 예전 그대로 로컬 gradeTrial 이고 네트워크 · 쓰기가 없다.
  */
 export function ReadingTrial({ linkEnabled = TRIAL_LINK_PUBLIC_ENABLED, linkClient }: { linkEnabled?: boolean; linkClient?: TrialLinkClient } = {}) {

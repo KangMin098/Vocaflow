@@ -3,7 +3,7 @@
 // @auth public(record · abandon) · session(prepare · claim · decline · GET) — `/fit` 고정 예시 체험 기록과
 //   명시 동의 계정 연결(T-0359). 처리 · 검사 순서는 lib/textfit/trial-link-server.ts.
 //
-// ⚠️ 서버 관문 FIT_TRIAL_LINK_ENABLED 가 '1' 이 아니면(기본) 서비스 클라이언트 · 세션을 만들기 전에 404 로 거부한다.
+// ⚠️ 서버 관문 FIT_TRIAL_LINK_ENABLED 가 '0' 이면(기본은 켜짐) 서비스 클라이언트 · 세션을 만들기 전에 404 로 거부한다.
 //   SQL(fit_trial_*)은 제안만 있고 미적용이다 — 관문을 켜기 전에 DB 승인 · 적용이 먼저다.
 import { TokenBucketLimiter } from '@/lib/textfit/rate-limit'
 import { TRIAL_LINK_RATE_LIMIT, handleTrialLink, type TrialLinkDeps } from '@/lib/textfit/trial-link-server'

@@ -128,8 +128,8 @@ describe('실제 라우트 + 실제 NextRequest', () => {
     expect(calls.record).toBe(1)
   })
 
-  it('기본 꺼짐 → 404 gate_disabled · 저장소 0 · 인증 0(POST · GET)', async () => {
-    vi.stubEnv('FIT_TRIAL_LINK_ENABLED', '')
+  it("'0' 이면 꺼짐 → 404 gate_disabled · 저장소 0 · 인증 0(POST · GET)", async () => {
+    vi.stubEnv('FIT_TRIAL_LINK_ENABLED', '0')
     const { POST, GET } = await route()
     const p = await POST(nextPost({ origin: 'http://127.0.0.1:3311' }))
     const g = await GET(new NextRequest(URL127, { method: 'GET', headers: { origin: 'http://127.0.0.1:3311' } }))

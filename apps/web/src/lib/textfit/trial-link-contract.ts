@@ -7,17 +7,23 @@
 // 클라이언트에서도 import 한다 — 서버 비밀 · 서비스 키 · 쿠키 원문을 여기에 두지 않는다.
 //   토큰은 오직 `__Host-` HttpOnly 쿠키로만 오간다. 본문 · URL · localStorage 로 운반하지 않는다.
 //
-// ⚠️ 두 관문 모두 기본 꺼짐 — 이 TASK 에서는 켜지 않는다(env 편집 · 활성화 없음).
+// 두 관문 모두 기본 켜짐(2026-11-13 사용자 결정) — 값이 정확히 '0' 일 때만 꺼진다(isTrialLinkFlagOn 단일 판정).
 //   NEXT_PUBLIC_FIT_TRIAL_LINK : 화면에 연결 흐름을 보일지(빌드 인라인).
 //   FIT_TRIAL_LINK_ENABLED     : 서버가 새 저장 · 연결 연산을 받을지. 꺼져 있으면 특권 클라이언트를 만들기 전에 거부한다.
 import { TRIAL_EXCERPT_SHA256, TRIAL_ITEM_ID } from './reading-trial'
 
 // ── 관문 ───────────────────────────────────────────────────────────────
-export const TRIAL_LINK_PUBLIC_ENABLED = process.env.NEXT_PUBLIC_FIT_TRIAL_LINK === '1'
+/** 관문 값 판정의 단일 출처 — '0' 이면 꺼짐, 그 밖(없음 포함)은 켜짐 */
+export function isTrialLinkFlagOn(value: string | undefined): boolean {
+  return value !== '0'
+}
 
-/** 서버 관문 — 정확히 '1' 일 때만 켜진다. 없음 · 'true' · 기타 값은 모두 꺼짐 */
+// NEXT_PUBLIC_* 는 리터럴 접근이어야 빌드에 인라인된다.
+export const TRIAL_LINK_PUBLIC_ENABLED = isTrialLinkFlagOn(process.env.NEXT_PUBLIC_FIT_TRIAL_LINK)
+
+/** 서버 관문 — 기본 켜짐, 정확히 '0' 일 때만 꺼진다 */
 export function isTrialLinkServerEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  return env['FIT_TRIAL_LINK_ENABLED'] === '1'
+  return isTrialLinkFlagOn(env['FIT_TRIAL_LINK_ENABLED'])
 }
 
 // ── 경로 · 메서드 ──────────────────────────────────────────────────────

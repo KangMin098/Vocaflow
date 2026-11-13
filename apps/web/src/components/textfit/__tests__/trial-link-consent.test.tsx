@@ -79,7 +79,7 @@ const op = (name) => async (input) => {
 const client = { record: op('record'), prepare: op('prepare'), claim: op('claim'), decline: op('decline'), abandon: op('abandon'), withdraw: op('withdraw'), result: op('result') }
 const mode = new URL(location.href).searchParams.get('m')
 const root = createRoot(document.getElementById('root'))
-root.render(mode === 'off' ? <ReadingTrial /> : mode === 'on' ? <ReadingTrial linkEnabled linkClient={client} /> : <TrialLinkConsent client={client} />)
+root.render(mode === 'off' ? <ReadingTrial linkEnabled={false} /> : mode === 'on' ? <ReadingTrial linkEnabled linkClient={client} /> : <TrialLinkConsent client={client} />)
 w.__unmount = () => root.unmount()
 `
 

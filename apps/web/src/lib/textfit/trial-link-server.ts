@@ -3,7 +3,7 @@
 // `/api/fit/trial` 처리 — 고정 예시 체험 기록 · 계정 연결(T-0359). 계약 docs/r0/anon-account/CONTRACT.md §2.
 //
 // 검사 순서(어느 것이든 실패하면 저장소 · 특권 클라이언트를 만들지 않는다):
-//   ① 서버 관문 FIT_TRIAL_LINK_ENABLED === '1'  ② 메서드 · 출처(Origin 정확 일치 · cross-site 거부)
+//   ① 서버 관문 FIT_TRIAL_LINK_ENABLED !== '0'(기본 켜짐)  ② 메서드 · 출처(Origin 정확 일치 · cross-site 거부)
 //   ③ 레이트리밋(기존 TokenBucketLimiter)  ④ 쿠키: `__Host-` 이름만 읽고 같은 이름이 둘 이상이면 거부
 //   ⑤ 본문: 닫힌 키 · 고정 itemId/sourceHash · choice 1..5 — 토큰 · 정오 · userId 는 받을 자리가 없다
 //   ⑥ 인증이 필요한 연산은 세션 getUser 로만 주체를 정한다  ⑦ 그다음에만 makeStore()
