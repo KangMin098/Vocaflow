@@ -42,4 +42,10 @@ describe('production ScriptQuiz page verified viewer once', () => {
   it('anonymous personal scope stays empty instead of silently using sample', async () => {
     mocks.getUser.mockResolvedValue({ data: { user: null }, error: null }); expect(find(await Page({ searchParams: { text: textId } }))).toBeUndefined(); expect(mocks.text).not.toHaveBeenCalled()
   })
+  it('empty text quiz points back to the article practice menu instead of dead-ending (E03 #6)', async () => {
+    mocks.text.mockResolvedValue(null)
+    const html = renderToStaticMarkup(await Page({ searchParams: { text: textId } }))
+    expect(html).toContain('이 글에는 아직 퀴즈가 없어요'); expect(html).toContain('다른 활동으로 이 글의 단어를 연습')
+    expect(html).toContain(`href="/text/${textId}"`); expect(html).toContain('읽던 글에서 다른 연습 고르기')
+  })
 })

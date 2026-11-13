@@ -91,12 +91,14 @@ export default async function ScriptQuizPlayPage({
         <p className="break-keep font-body text-[14px] leading-relaxed text-[var(--t2)]">
           {invalidScope
             ? '주소의 글·장 정보가 올바르지 않아요. 다른 글이나 다른 장으로 바꿔 보여 주지 않아요.'
-            : '만들어진 문항이 없어서 문제를 보여 줄 수 없어요. 다른 글로 바꿔 보여 주지 않아요.'}
+            : backHref !== '/scriptquiz'
+              ? '만들어진 문항이 없어서 문제를 보여 줄 수 없어요. 읽던 글로 돌아가 「연습」 메뉴에서 Cards·Spell 같은 다른 활동으로 이 글의 단어를 연습할 수 있어요.'
+              : '만들어진 문항이 없어서 문제를 보여 줄 수 없어요. 다른 글로 바꿔 보여 주지 않아요.'}
         </p>
         <div className="flex gap-3">
           {backHref !== '/scriptquiz' && (
             <Link href={backHref} className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] bg-[var(--p)] px-4 font-display text-[13px] font-[600] text-[var(--on-p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
-              읽던 곳으로
+              읽던 글에서 다른 연습 고르기
             </Link>
           )}
           <Link href="/scriptquiz" className="inline-flex min-h-[44px] items-center rounded-[var(--r-md)] border border-[var(--bd)] px-4 font-display text-[13px] font-[600] text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
