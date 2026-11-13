@@ -1,0 +1,25 @@
+[
+  {
+    "word": "repair",
+    "verdict": "drop",
+    "removed": [
+      "destroy"
+    ],
+    "reason": "destroy is not a true opposite of repair (repair contrasts with break/damage); merely related"
+  },
+  {
+    "word": "unknown",
+    "verdict": "fix",
+    "removed": [
+      "famous"
+    ],
+    "reason": "famous is not the opposite of unknown in its common sense (known is); famous only contrasts with obscure"
+  },
+  {
+    "summary": {
+      "accept": 483,
+      "fix": 1,
+      "drop": 1
+    }
+  }
+]

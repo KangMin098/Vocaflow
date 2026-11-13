@@ -1,0 +1,3443 @@
+[
+ {
+  "word": "abnormal",
+  "antonyms": [
+   "normal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "above",
+  "antonyms": [
+   "below"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "absence",
+  "antonyms": [
+   "presence"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "absent",
+  "antonyms": [
+   "present"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "abstract",
+  "antonyms": [
+   "concrete"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "accept",
+  "antonyms": [
+   "reject"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "accurate",
+  "antonyms": [
+   "inaccurate"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "active",
+  "antonyms": [
+   "passive"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "admit",
+  "antonyms": [
+   "deny"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "adult",
+  "antonyms": [
+   "child"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "advantage",
+  "antonyms": [
+   "disadvantage"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "afraid",
+  "antonyms": [
+   "unafraid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "against",
+  "antonyms": [
+   "for"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "agree",
+  "antonyms": [
+   "disagree"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "ahead",
+  "antonyms": [
+   "behind"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "alike",
+  "antonyms": [
+   "different"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "alive",
+  "antonyms": [
+   "dead"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "all",
+  "antonyms": [
+   "none"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "allow",
+  "antonyms": [
+   "forbid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "always",
+  "antonyms": [
+   "never"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "ancient",
+  "antonyms": [
+   "modern"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "answer",
+  "antonyms": [
+   "question"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "apart",
+  "antonyms": [
+   "together"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "appear",
+  "antonyms": [
+   "disappear"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "approve",
+  "antonyms": [
+   "disapprove"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "arrival",
+  "antonyms": [
+   "departure"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "arrive",
+  "antonyms": [
+   "depart"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "arrogant",
+  "antonyms": [
+   "modest",
+   "humble"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "artificial",
+  "antonyms": [
+   "natural"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "ascend",
+  "antonyms": [
+   "descend"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "asleep",
+  "antonyms": [
+   "awake"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "asset",
+  "antonyms": [
+   "liability"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "attack",
+  "antonyms": [
+   "defend"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "attract",
+  "antonyms": [
+   "repel"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "awake",
+  "antonyms": [
+   "asleep"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "back",
+  "antonyms": [
+   "front"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "backward",
+  "antonyms": [
+   "forward"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "beautiful",
+  "antonyms": [
+   "ugly"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "begin",
+  "antonyms": [
+   "end"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "behind",
+  "antonyms": [
+   "ahead"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "below",
+  "antonyms": [
+   "above"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "benefit",
+  "antonyms": [
+   "harm"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "big",
+  "antonyms": [
+   "small"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "birth",
+  "antonyms": [
+   "death"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "bitter",
+  "antonyms": [
+   "sweet"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "black",
+  "antonyms": [
+   "white"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "blame",
+  "antonyms": [
+   "praise"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "bold",
+  "antonyms": [
+   "timid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "boring",
+  "antonyms": [
+   "interesting"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "borrow",
+  "antonyms": [
+   "lend"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "bottom",
+  "antonyms": [
+   "top"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "brave",
+  "antonyms": [
+   "cowardly"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "bright",
+  "antonyms": [
+   "dark",
+   "dull"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "broad",
+  "antonyms": [
+   "narrow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "build",
+  "antonyms": [
+   "destroy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "buy",
+  "antonyms": [
+   "sell"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "calm",
+  "antonyms": [
+   "nervous"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "careful",
+  "antonyms": [
+   "careless"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "careless",
+  "antonyms": [
+   "careful"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "cheap",
+  "antonyms": [
+   "expensive",
+   "costly"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "cheerful",
+  "antonyms": [
+   "gloomy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "child",
+  "antonyms": [
+   "adult"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "clean",
+  "antonyms": [
+   "dirty"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "clear",
+  "antonyms": [
+   "unclear",
+   "vague"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "clever",
+  "antonyms": [
+   "stupid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "close",
+  "antonyms": [
+   "open"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "closed",
+  "antonyms": [
+   "open"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "cold",
+  "antonyms": [
+   "hot"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "come",
+  "antonyms": [
+   "go"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "comedy",
+  "antonyms": [
+   "tragedy"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "common",
+  "antonyms": [
+   "rare"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "complete",
+  "antonyms": [
+   "partial"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "complex",
+  "antonyms": [
+   "simple"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "compulsory",
+  "antonyms": [
+   "voluntary"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "conceal",
+  "antonyms": [
+   "reveal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "concrete",
+  "antonyms": [
+   "abstract"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "connect",
+  "antonyms": [
+   "disconnect"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "construct",
+  "antonyms": [
+   "destroy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "continue",
+  "antonyms": [
+   "stop"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "contract",
+  "antonyms": [
+   "expand"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "cool",
+  "antonyms": [
+   "warm"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "correct",
+  "antonyms": [
+   "incorrect"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "create",
+  "antonyms": [
+   "destroy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "criticize",
+  "antonyms": [
+   "praise"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "cruel",
+  "antonyms": [
+   "kind"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "cruelty",
+  "antonyms": [
+   "mercy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "cry",
+  "antonyms": [
+   "laugh"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dangerous",
+  "antonyms": [
+   "safe"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dark",
+  "antonyms": [
+   "bright"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dawn",
+  "antonyms": [
+   "dusk"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "day",
+  "antonyms": [
+   "night"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "dead",
+  "antonyms": [
+   "alive"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "death",
+  "antonyms": [
+   "birth"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "decrease",
+  "antonyms": [
+   "increase"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "deep",
+  "antonyms": [
+   "shallow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "defeat",
+  "antonyms": [
+   "victory"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "defend",
+  "antonyms": [
+   "attack"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "defense",
+  "antonyms": [
+   "offense"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "demand",
+  "antonyms": [
+   "supply"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "deny",
+  "antonyms": [
+   "admit"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "depart",
+  "antonyms": [
+   "arrive"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "departure",
+  "antonyms": [
+   "arrival"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dependent",
+  "antonyms": [
+   "independent"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "deposit",
+  "antonyms": [
+   "withdraw"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "descend",
+  "antonyms": [
+   "ascend"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "despair",
+  "antonyms": [
+   "hope"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "destroy",
+  "antonyms": [
+   "construct",
+   "build",
+   "create"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "different",
+  "antonyms": [
+   "same",
+   "alike"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "difficult",
+  "antonyms": [
+   "easy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dirty",
+  "antonyms": [
+   "clean"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "disadvantage",
+  "antonyms": [
+   "advantage"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "disagree",
+  "antonyms": [
+   "agree"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "disappear",
+  "antonyms": [
+   "appear"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "disapprove",
+  "antonyms": [
+   "approve"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "disconnect",
+  "antonyms": [
+   "connect"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "discourage",
+  "antonyms": [
+   "encourage"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dislike",
+  "antonyms": [
+   "like"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "disorder",
+  "antonyms": [
+   "order"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "divide",
+  "antonyms": [
+   "multiply"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "domestic",
+  "antonyms": [
+   "foreign"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "down",
+  "antonyms": [
+   "up"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dry",
+  "antonyms": [
+   "wet",
+   "moist"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dull",
+  "antonyms": [
+   "sharp",
+   "bright"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "dynamic",
+  "antonyms": [
+   "static"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "early",
+  "antonyms": [
+   "late"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "east",
+  "antonyms": [
+   "west"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "easy",
+  "antonyms": [
+   "difficult",
+   "hard"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "efficient",
+  "antonyms": [
+   "inefficient"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "empty",
+  "antonyms": [
+   "full"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "encourage",
+  "antonyms": [
+   "discourage"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "end",
+  "antonyms": [
+   "begin",
+   "beginning"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "enemy",
+  "antonyms": [
+   "friend"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "enter",
+  "antonyms": [
+   "exit"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "entrance",
+  "antonyms": [
+   "exit"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "equal",
+  "antonyms": [
+   "unequal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "even",
+  "antonyms": [
+   "odd"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "evening",
+  "antonyms": [
+   "morning"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "everybody",
+  "antonyms": [
+   "nobody"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "everything",
+  "antonyms": [
+   "nothing"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "exclude",
+  "antonyms": [
+   "include"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "exhale",
+  "antonyms": [
+   "inhale"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "exit",
+  "antonyms": [
+   "enter",
+   "entrance"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "expand",
+  "antonyms": [
+   "contract"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "expensive",
+  "antonyms": [
+   "cheap",
+   "inexpensive"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "export",
+  "antonyms": [
+   "import"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "exterior",
+  "antonyms": [
+   "interior"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "external",
+  "antonyms": [
+   "internal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fail",
+  "antonyms": [
+   "succeed"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "failure",
+  "antonyms": [
+   "success"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fall",
+  "antonyms": [
+   "rise"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "false",
+  "antonyms": [
+   "true"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "famous",
+  "antonyms": [
+   "unknown"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "far",
+  "antonyms": [
+   "near"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fast",
+  "antonyms": [
+   "slow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fat",
+  "antonyms": [
+   "thin"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "female",
+  "antonyms": [
+   "male"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "fertile",
+  "antonyms": [
+   "barren"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "few",
+  "antonyms": [
+   "many"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fiction",
+  "antonyms": [
+   "nonfiction"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "find",
+  "antonyms": [
+   "lose"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "finish",
+  "antonyms": [
+   "start"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fire",
+  "antonyms": [
+   "hire"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "first",
+  "antonyms": [
+   "last"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "flexible",
+  "antonyms": [
+   "rigid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "float",
+  "antonyms": [
+   "sink"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "follow",
+  "antonyms": [
+   "lead"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "foolish",
+  "antonyms": [
+   "wise"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "for",
+  "antonyms": [
+   "against"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "forbid",
+  "antonyms": [
+   "allow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "foreign",
+  "antonyms": [
+   "domestic"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "forget",
+  "antonyms": [
+   "remember"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "forward",
+  "antonyms": [
+   "backward"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fragile",
+  "antonyms": [
+   "sturdy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "freeze",
+  "antonyms": [
+   "melt"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "frequent",
+  "antonyms": [
+   "rare"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "fresh",
+  "antonyms": [
+   "stale"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "friend",
+  "antonyms": [
+   "enemy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "front",
+  "antonyms": [
+   "back"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "full",
+  "antonyms": [
+   "empty",
+   "hungry"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "future",
+  "antonyms": [
+   "past"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "gain",
+  "antonyms": [
+   "loss"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "gather",
+  "antonyms": [
+   "scatter"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "generous",
+  "antonyms": [
+   "selfish",
+   "stingy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "gentle",
+  "antonyms": [
+   "rough"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "genuine",
+  "antonyms": [
+   "fake"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "give",
+  "antonyms": [
+   "take"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "glad",
+  "antonyms": [
+   "sad"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "global",
+  "antonyms": [
+   "local"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "gloomy",
+  "antonyms": [
+   "cheerful"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "gradual",
+  "antonyms": [
+   "sudden"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "guest",
+  "antonyms": [
+   "host"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "guilty",
+  "antonyms": [
+   "innocent"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "happy",
+  "antonyms": [
+   "sad",
+   "unhappy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "hard",
+  "antonyms": [
+   "easy",
+   "soft"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "harm",
+  "antonyms": [
+   "benefit"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "harmful",
+  "antonyms": [
+   "harmless"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "harmless",
+  "antonyms": [
+   "harmful"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "hate",
+  "antonyms": [
+   "love"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "healthy",
+  "antonyms": [
+   "sick"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "heaven",
+  "antonyms": [
+   "hell"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "heavy",
+  "antonyms": [
+   "light"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "hell",
+  "antonyms": [
+   "heaven"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "hero",
+  "antonyms": [
+   "villain"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "high",
+  "antonyms": [
+   "low"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "hire",
+  "antonyms": [
+   "fire"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "honest",
+  "antonyms": [
+   "dishonest"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "hope",
+  "antonyms": [
+   "despair"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "horizontal",
+  "antonyms": [
+   "vertical"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "host",
+  "antonyms": [
+   "guest"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "hot",
+  "antonyms": [
+   "cold"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "huge",
+  "antonyms": [
+   "tiny"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "humble",
+  "antonyms": [
+   "proud",
+   "arrogant"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "hungry",
+  "antonyms": [
+   "full"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "husband",
+  "antonyms": [
+   "wife"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "ignorance",
+  "antonyms": [
+   "knowledge"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "ill",
+  "antonyms": [
+   "well"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "illegal",
+  "antonyms": [
+   "legal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "immature",
+  "antonyms": [
+   "mature"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "impatient",
+  "antonyms": [
+   "patient"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "import",
+  "antonyms": [
+   "export"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "impossible",
+  "antonyms": [
+   "possible"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "inaccurate",
+  "antonyms": [
+   "accurate"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "include",
+  "antonyms": [
+   "exclude"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "incorrect",
+  "antonyms": [
+   "correct"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "increase",
+  "antonyms": [
+   "decrease",
+   "reduce"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "independent",
+  "antonyms": [
+   "dependent"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "inefficient",
+  "antonyms": [
+   "efficient"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "inexpensive",
+  "antonyms": [
+   "expensive"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "inferior",
+  "antonyms": [
+   "superior"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "inhale",
+  "antonyms": [
+   "exhale"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "innocent",
+  "antonyms": [
+   "guilty"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "input",
+  "antonyms": [
+   "output"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "inside",
+  "antonyms": [
+   "outside"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "insufficient",
+  "antonyms": [
+   "sufficient"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "interesting",
+  "antonyms": [
+   "boring"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "interior",
+  "antonyms": [
+   "exterior"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "internal",
+  "antonyms": [
+   "external"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "invisible",
+  "antonyms": [
+   "visible"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "irregular",
+  "antonyms": [
+   "regular"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "irrelevant",
+  "antonyms": [
+   "relevant"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "joy",
+  "antonyms": [
+   "sorrow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "junior",
+  "antonyms": [
+   "senior"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "kind",
+  "antonyms": [
+   "mean",
+   "cruel"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "knowledge",
+  "antonyms": [
+   "ignorance"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "landlord",
+  "antonyms": [
+   "tenant"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "large",
+  "antonyms": [
+   "small"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "last",
+  "antonyms": [
+   "first"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "late",
+  "antonyms": [
+   "early"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "laugh",
+  "antonyms": [
+   "cry"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "lazy",
+  "antonyms": [
+   "diligent"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "lead",
+  "antonyms": [
+   "follow"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "legal",
+  "antonyms": [
+   "illegal",
+   "unlawful"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "lend",
+  "antonyms": [
+   "borrow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "less",
+  "antonyms": [
+   "more"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "liability",
+  "antonyms": [
+   "asset"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "light",
+  "antonyms": [
+   "heavy"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "like",
+  "antonyms": [
+   "dislike"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "likely",
+  "antonyms": [
+   "unlikely"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "liquid",
+  "antonyms": [
+   "solid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "literal",
+  "antonyms": [
+   "figurative"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "local",
+  "antonyms": [
+   "global"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "lock",
+  "antonyms": [
+   "unlock"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "long",
+  "antonyms": [
+   "short"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "loose",
+  "antonyms": [
+   "tight"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "lose",
+  "antonyms": [
+   "win",
+   "find"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "loss",
+  "antonyms": [
+   "gain",
+   "profit"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "loud",
+  "antonyms": [
+   "quiet"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "love",
+  "antonyms": [
+   "hate"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "low",
+  "antonyms": [
+   "high"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "lower",
+  "antonyms": [
+   "raise",
+   "upper"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "lucky",
+  "antonyms": [
+   "unlucky"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "major",
+  "antonyms": [
+   "minor"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "majority",
+  "antonyms": [
+   "minority"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "male",
+  "antonyms": [
+   "female"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "man",
+  "antonyms": [
+   "woman"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "mandatory",
+  "antonyms": [
+   "optional"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "many",
+  "antonyms": [
+   "few"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "married",
+  "antonyms": [
+   "single"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "mature",
+  "antonyms": [
+   "immature"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "maximum",
+  "antonyms": [
+   "minimum"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "mean",
+  "antonyms": [
+   "kind"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "melt",
+  "antonyms": [
+   "freeze"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "messy",
+  "antonyms": [
+   "tidy",
+   "neat"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "minimum",
+  "antonyms": [
+   "maximum"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "minor",
+  "antonyms": [
+   "major"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "minority",
+  "antonyms": [
+   "majority"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "minus",
+  "antonyms": [
+   "plus"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "mobile",
+  "antonyms": [
+   "stationary"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "modern",
+  "antonyms": [
+   "ancient"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "modest",
+  "antonyms": [
+   "arrogant"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "moist",
+  "antonyms": [
+   "dry"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "more",
+  "antonyms": [
+   "less"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "morning",
+  "antonyms": [
+   "evening"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "multiply",
+  "antonyms": [
+   "divide"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "narrow",
+  "antonyms": [
+   "broad",
+   "wide"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "natural",
+  "antonyms": [
+   "artificial"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "near",
+  "antonyms": [
+   "far"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "nearby",
+  "antonyms": [
+   "remote"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "neat",
+  "antonyms": [
+   "messy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "necessary",
+  "antonyms": [
+   "unnecessary"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "negative",
+  "antonyms": [
+   "positive"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "nervous",
+  "antonyms": [
+   "calm",
+   "relaxed"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "never",
+  "antonyms": [
+   "always"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "new",
+  "antonyms": [
+   "old"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "night",
+  "antonyms": [
+   "day"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "nobody",
+  "antonyms": [
+   "everybody"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "noise",
+  "antonyms": [
+   "silence"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "noisy",
+  "antonyms": [
+   "quiet"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "none",
+  "antonyms": [
+   "all"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "nonfiction",
+  "antonyms": [
+   "fiction"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "normal",
+  "antonyms": [
+   "abnormal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "north",
+  "antonyms": [
+   "south"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "nothing",
+  "antonyms": [
+   "everything"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "obey",
+  "antonyms": [
+   "disobey"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "objective",
+  "antonyms": [
+   "subjective"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "odd",
+  "antonyms": [
+   "even"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "off",
+  "antonyms": [
+   "on"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "offense",
+  "antonyms": [
+   "defense"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "old",
+  "antonyms": [
+   "new",
+   "young"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "on",
+  "antonyms": [
+   "off"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "opaque",
+  "antonyms": [
+   "transparent"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "open",
+  "antonyms": [
+   "close",
+   "closed",
+   "shut"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "oral",
+  "antonyms": [
+   "written"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "order",
+  "antonyms": [
+   "disorder"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "output",
+  "antonyms": [
+   "input"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "outside",
+  "antonyms": [
+   "inside"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "over",
+  "antonyms": [
+   "under"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "pain",
+  "antonyms": [
+   "pleasure"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "partial",
+  "antonyms": [
+   "complete"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "passive",
+  "antonyms": [
+   "active"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "past",
+  "antonyms": [
+   "future"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "patient",
+  "antonyms": [
+   "impatient"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "peace",
+  "antonyms": [
+   "war"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "permanent",
+  "antonyms": [
+   "temporary"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "pleasant",
+  "antonyms": [
+   "unpleasant"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "pleasure",
+  "antonyms": [
+   "pain"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "plural",
+  "antonyms": [
+   "singular"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "plus",
+  "antonyms": [
+   "minus"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "polite",
+  "antonyms": [
+   "rude"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "poor",
+  "antonyms": [
+   "rich"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "positive",
+  "antonyms": [
+   "negative"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "possible",
+  "antonyms": [
+   "impossible"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "poverty",
+  "antonyms": [
+   "wealth"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "powerful",
+  "antonyms": [
+   "weak"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "praise",
+  "antonyms": [
+   "criticize",
+   "blame"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "presence",
+  "antonyms": [
+   "absence"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "present",
+  "antonyms": [
+   "absent"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "pretty",
+  "antonyms": [
+   "ugly"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "private",
+  "antonyms": [
+   "public"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "profit",
+  "antonyms": [
+   "loss"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "progress",
+  "antonyms": [
+   "regress"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "proud",
+  "antonyms": [
+   "humble"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "public",
+  "antonyms": [
+   "private"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "pull",
+  "antonyms": [
+   "push"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "punish",
+  "antonyms": [
+   "reward"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "pure",
+  "antonyms": [
+   "impure"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "push",
+  "antonyms": [
+   "pull"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "question",
+  "antonyms": [
+   "answer"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "quick",
+  "antonyms": [
+   "slow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "quiet",
+  "antonyms": [
+   "loud",
+   "noisy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "raise",
+  "antonyms": [
+   "lower"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "rare",
+  "antonyms": [
+   "common",
+   "frequent"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "real",
+  "antonyms": [
+   "fake"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "receive",
+  "antonyms": [
+   "send"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "reduce",
+  "antonyms": [
+   "increase"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "regress",
+  "antonyms": [
+   "progress"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "regular",
+  "antonyms": [
+   "irregular"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "reject",
+  "antonyms": [
+   "accept"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "relaxed",
+  "antonyms": [
+   "nervous",
+   "tense"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "relevant",
+  "antonyms": [
+   "irrelevant"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "remember",
+  "antonyms": [
+   "forget"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "remote",
+  "antonyms": [
+   "nearby"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "repair",
+  "antonyms": [
+   "destroy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "reveal",
+  "antonyms": [
+   "conceal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "reward",
+  "antonyms": [
+   "punish"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "rich",
+  "antonyms": [
+   "poor"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "right",
+  "antonyms": [
+   "wrong"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "rise",
+  "antonyms": [
+   "fall"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "rough",
+  "antonyms": [
+   "gentle",
+   "smooth"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "rude",
+  "antonyms": [
+   "polite"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "rural",
+  "antonyms": [
+   "urban"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sad",
+  "antonyms": [
+   "glad",
+   "happy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "safe",
+  "antonyms": [
+   "dangerous"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "same",
+  "antonyms": [
+   "different"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "save",
+  "antonyms": [
+   "spend"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "scatter",
+  "antonyms": [
+   "gather"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "selfish",
+  "antonyms": [
+   "generous"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sell",
+  "antonyms": [
+   "buy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "send",
+  "antonyms": [
+   "receive"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "senior",
+  "antonyms": [
+   "junior"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "separate",
+  "antonyms": [
+   "together"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "shallow",
+  "antonyms": [
+   "deep"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sharp",
+  "antonyms": [
+   "dull"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "short",
+  "antonyms": [
+   "long",
+   "tall"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "shut",
+  "antonyms": [
+   "open"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sick",
+  "antonyms": [
+   "healthy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "silence",
+  "antonyms": [
+   "noise"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "simple",
+  "antonyms": [
+   "complex",
+   "complicated"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "single",
+  "antonyms": [
+   "married"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "singular",
+  "antonyms": [
+   "plural"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sink",
+  "antonyms": [
+   "float"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "sleep",
+  "antonyms": [
+   "wake"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "slow",
+  "antonyms": [
+   "fast",
+   "quick"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "small",
+  "antonyms": [
+   "big",
+   "large"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "smooth",
+  "antonyms": [
+   "rough"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "soft",
+  "antonyms": [
+   "hard"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "solid",
+  "antonyms": [
+   "liquid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sour",
+  "antonyms": [
+   "sweet"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "south",
+  "antonyms": [
+   "north"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "spend",
+  "antonyms": [
+   "save"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "start",
+  "antonyms": [
+   "finish"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "static",
+  "antonyms": [
+   "dynamic"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "stationary",
+  "antonyms": [
+   "mobile"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "stop",
+  "antonyms": [
+   "continue"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "strength",
+  "antonyms": [
+   "weakness"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "strong",
+  "antonyms": [
+   "weak"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "stupid",
+  "antonyms": [
+   "clever"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "subjective",
+  "antonyms": [
+   "objective"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "subtract",
+  "antonyms": [
+   "add"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "succeed",
+  "antonyms": [
+   "fail"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "success",
+  "antonyms": [
+   "failure"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sudden",
+  "antonyms": [
+   "gradual"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "sufficient",
+  "antonyms": [
+   "insufficient"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "superior",
+  "antonyms": [
+   "inferior"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "supply",
+  "antonyms": [
+   "demand"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "sweet",
+  "antonyms": [
+   "bitter",
+   "sour"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "take",
+  "antonyms": [
+   "give"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "tall",
+  "antonyms": [
+   "short"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "temporary",
+  "antonyms": [
+   "permanent"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "tenant",
+  "antonyms": [
+   "landlord"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "tense",
+  "antonyms": [
+   "relaxed"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "thick",
+  "antonyms": [
+   "thin"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "thin",
+  "antonyms": [
+   "fat",
+   "thick"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "tidy",
+  "antonyms": [
+   "messy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "tight",
+  "antonyms": [
+   "loose"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "timid",
+  "antonyms": [
+   "bold"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "tiny",
+  "antonyms": [
+   "huge"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "together",
+  "antonyms": [
+   "separate",
+   "apart"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "top",
+  "antonyms": [
+   "bottom"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "tragedy",
+  "antonyms": [
+   "comedy"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "transparent",
+  "antonyms": [
+   "opaque"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "true",
+  "antonyms": [
+   "false"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "ugly",
+  "antonyms": [
+   "beautiful",
+   "pretty"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unafraid",
+  "antonyms": [
+   "afraid"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unclear",
+  "antonyms": [
+   "clear"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "under",
+  "antonyms": [
+   "over"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unequal",
+  "antonyms": [
+   "equal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unhappy",
+  "antonyms": [
+   "happy"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unknown",
+  "antonyms": [
+   "known",
+   "famous"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unlikely",
+  "antonyms": [
+   "likely"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unlock",
+  "antonyms": [
+   "lock"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unlucky",
+  "antonyms": [
+   "lucky"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unnecessary",
+  "antonyms": [
+   "necessary"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "unpleasant",
+  "antonyms": [
+   "pleasant"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "upper",
+  "antonyms": [
+   "lower"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "urban",
+  "antonyms": [
+   "rural"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "useful",
+  "antonyms": [
+   "useless"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "useless",
+  "antonyms": [
+   "useful"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "vague",
+  "antonyms": [
+   "clear"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "valuable",
+  "antonyms": [
+   "worthless"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "vertical",
+  "antonyms": [
+   "horizontal"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "victory",
+  "antonyms": [
+   "defeat"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "visible",
+  "antonyms": [
+   "invisible"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "voluntary",
+  "antonyms": [
+   "compulsory"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "wake",
+  "antonyms": [
+   "sleep"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "war",
+  "antonyms": [
+   "peace"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "warm",
+  "antonyms": [
+   "cool"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "weak",
+  "antonyms": [
+   "powerful",
+   "strong"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "weakness",
+  "antonyms": [
+   "strength"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "wealth",
+  "antonyms": [
+   "poverty"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "well",
+  "antonyms": [
+   "ill"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "west",
+  "antonyms": [
+   "east"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "wet",
+  "antonyms": [
+   "dry"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "white",
+  "antonyms": [
+   "black"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "wide",
+  "antonyms": [
+   "narrow"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "wife",
+  "antonyms": [
+   "husband"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "wild",
+  "antonyms": [
+   "tame"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "win",
+  "antonyms": [
+   "lose"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "winner",
+  "antonyms": [
+   "loser"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "wise",
+  "antonyms": [
+   "foolish"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "withdraw",
+  "antonyms": [
+   "deposit"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "woman",
+  "antonyms": [
+   "man"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "word": "worse",
+  "antonyms": [
+   "better"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "wrong",
+  "antonyms": [
+   "right"
+  ],
+  "confidence": "high"
+ },
+ {
+  "word": "young",
+  "antonyms": [
+   "old"
+  ],
+  "confidence": "high"
+ }
+]
