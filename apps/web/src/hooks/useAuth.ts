@@ -46,7 +46,7 @@ async function fetchProfile(userId: string): Promise<UserProfile | null> {
   return data
 }
 
-function ensureAuthListener() {
+export function ensureAuthListener() {
   if (initialized) return
   initialized = true
 
@@ -64,17 +64,26 @@ function ensureAuthListener() {
   })
 
   // 인증 이벤트 리스너 — 로그인/로그아웃/토큰 갱신
+  // ⚠️ 콜백 안에서 supabase 호출을 await 하지 않는다. auth-js 는 인증 잠금을 쥔 채 구독자를 await 하므로,
+  //   여기서 fetchProfile(내부 getSession 이 같은 잠금을 기다림)을 기다리면 setSession 이 영영 끝나지 않는다.
+  //   실측(E03 합성 코호트 2026-11-13): 랜딩 헤더 「로그인」 링크로 클라이언트 이동한 /login 에서 「로그인 중…」 무한 대기.
+  //   프로필 조회는 잠금이 풀린 다음 틱으로 미룬다(Supabase 문서 권고 패턴).
   const { data: { subscription } } = supabase.auth.onAuthStateChange(
-    async (event, session) => {
+    (event, session) => {
       if (event === 'SIGNED_OUT' || !session) {
         useAuthStore.getState().clear()
         return
       }
       if (session.user) {
-        useAuthStore.getState().setUser(session.user)
-        const profile = await fetchProfile(session.user.id)
-        useAuthStore.getState().setProfile(profile)
-        useAuthStore.getState().setLoading(false)
+        const user = session.user
+        useAuthStore.getState().setUser(user)
+        setTimeout(() => {
+          void fetchProfile(user.id).then((profile) => {
+            if (useAuthStore.getState().user?.id !== user.id) return
+            useAuthStore.getState().setProfile(profile)
+            useAuthStore.getState().setLoading(false)
+          })
+        }, 0)
       }
     },
   )
