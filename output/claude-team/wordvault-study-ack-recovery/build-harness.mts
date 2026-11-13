@@ -60,6 +60,9 @@ export function pushOwnedResult(item, owner, confirmed) { window.__rec.push({ op
   'flush-actions': `export function flushPendingSrsResults(items) {
   return new Promise((resolve, reject) => { const i = window.__calls.length; window.__calls.push({ items: items.map((x) => ({ ...x })), resolve, reject }); window.__rec.push({ op: 'action', n: items.length, i }) })
 }`,
+  // 확인 전송 수단(keepalive fetch) 대역 — 같은 보류 응답 대역으로 보낸다.
+  'flush-transport': `import { flushPendingSrsResults } from '@/lib/srs/flush-actions'
+export function postFlushItems(items) { return flushPendingSrsResults(items) }`,
   '@/lib/supabase/client': `export function createClient() { return { auth: {
   getSession: async () => ({ data: { session: window.__user ? { user: { id: window.__user } } : null }, error: null }),
   onAuthStateChange: (cb) => { window.__authListeners.push(cb); return { data: { subscription: { unsubscribe() { window.__authListeners = window.__authListeners.filter((x) => x !== cb) } } } } },
@@ -118,10 +121,11 @@ const r = await build({
     name: 't0433-harness',
     setup(b) {
       b.onResolve({ filter: /.*/ }, async (a) => {
-        if (a.namespace === 'shim') return undefined
+        if (a.namespace === 'shim' && a.path !== '@/lib/srs/flush-actions') return undefined
         const dir = (a.resolveDir ?? '').replace(/\\/g, '/')
         if (a.path === './flush-actions' && dir.endsWith('lib/srs')) return { path: 'flush-actions', namespace: 'shim' }
         if (a.path === '@/lib/srs/flush-actions') return { path: 'flush-actions', namespace: 'shim' }
+        if (a.path === './flush-transport' && dir.endsWith('lib/srs')) return { path: 'flush-transport', namespace: 'shim' }
         if (a.path === './hooks/useSpeech') return dir.endsWith('components/wordvault') ? { path: a.path, namespace: 'shim' } : undefined
         if (SHIM_KEYS.includes(a.path) && a.path !== 'flush-actions') return { path: a.path, namespace: 'shim' }
         if (a.path.startsWith('@/')) return b.resolve('./src/' + a.path.slice(2), { kind: a.kind, resolveDir: WEB })

@@ -24,6 +24,7 @@ vi.mock('@/lib/supabase/client', () => ({
     },
   }),
 }))
+vi.mock('../flush-transport', async () => { const m = await import('../flush-actions'); return { postFlushItems: (items: Parameters<typeof m.flushPendingSrsResults>[0]) => m.flushPendingSrsResults(items) } })
 vi.mock('../flush-actions', () => ({ flushPendingSrsResults: async () => ({ ok: true, persisted: 0, skipped: 0, duplicated: 0, acked: [] }) }))
 
 class MemoryStorage {

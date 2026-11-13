@@ -72,6 +72,7 @@ async function reload(user: string | null) {
       return { ok: true, persisted: 0, skipped: items.length, duplicated: 0, acked }
     },
   }))
+  vi.doMock('../flush-transport', async () => { const m = await import('../flush-actions'); return { postFlushItems: (items: Parameters<typeof m.flushPendingSrsResults>[0]) => m.flushPendingSrsResults(items) } })
   const storage = await import('../session-storage')
   const flush = await import('../flush-session')
   return { storage, flush }

@@ -6,6 +6,7 @@
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/lib/scores/record-score', () => ({ recordGameScore: async () => undefined }))
+vi.mock('@/lib/srs/flush-transport', async () => { const m = await import('@/lib/srs/flush-actions'); return { postFlushItems: (items: Parameters<typeof m.flushPendingSrsResults>[0]) => m.flushPendingSrsResults(items) } })
 vi.mock('@/lib/srs/flush-actions', () => ({ flushPendingSrsResults: async () => ({ ok: true, persisted: 0, skipped: 0 }) }))
 
 import { saveDictationAttempt } from '../persist'

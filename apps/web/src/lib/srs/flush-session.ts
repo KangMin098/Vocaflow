@@ -16,7 +16,7 @@ import {
   pendingKey,
   type PendingSrsResult,
 } from './session-storage';
-import { flushPendingSrsResults } from './flush-actions';
+import { postFlushItems } from './flush-transport';
 import type { FlushItem, ScopedFlushOutcome } from './flush-types';
 
 let subscribed = false;
@@ -34,6 +34,8 @@ function leaveKey(i: FlushItem): string {
  * 확인 전송(server action)이 지금 보내고 있는 항목 → 겹친 전송 수. 완주 전송이 끝나기 전에 학습자가 바로 떠나면
  * 이탈 전송이 같은 평가를 동시에 보내 서버 멱등 가드(읽고-쓰기)를 경합으로 통과한다 — 이탈 전송은 이 항목을 뺀다.
  * 확인 전송이 실패하면 항목은 큐에 남아 다음 진입에 다시 간다.
+ * 표시는 요청이 **실제로 나가는 순간**과 같은 동기 구간에서 한다 — 확인 전송은 keepalive fetch(`flush-transport`)라 큐 대기 없이
+ * 즉시 나가고 탭을 닫아도 완주한다(server action 은 라우터 큐에서 대기하다 탭 닫기와 함께 사라졌다 — 2026-11-13 실측).
  */
 const confirmInFlight = new Map<string, number>();
 
@@ -41,7 +43,7 @@ async function sendConfirmed(items: FlushItem[]) {
   const keys = items.map(leaveKey);
   for (const k of keys) confirmInFlight.set(k, (confirmInFlight.get(k) ?? 0) + 1);
   try {
-    return await flushPendingSrsResults(items);
+    return await postFlushItems(items);
   } finally {
     for (const k of keys) {
       const n = (confirmInFlight.get(k) ?? 1) - 1;

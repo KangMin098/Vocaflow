@@ -10,6 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const h = vi.hoisted(() => ({ scores: [] as unknown[], flush: [] as unknown[], writes: [] as string[] }))
 
 vi.mock('@/lib/scores/record-score', () => ({ recordGameScore: async (i: unknown) => void h.scores.push(i) }))
+vi.mock('@/lib/srs/flush-transport', async () => { const m = await import('@/lib/srs/flush-actions'); return { postFlushItems: (items: Parameters<typeof m.flushPendingSrsResults>[0]) => m.flushPendingSrsResults(items) } })
 vi.mock('@/lib/srs/flush-actions', () => ({
   flushPendingSrsResults: async (items: unknown[]) => {
     h.flush.push(items)

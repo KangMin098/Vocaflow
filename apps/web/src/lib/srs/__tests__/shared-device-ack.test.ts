@@ -27,6 +27,7 @@ vi.mock('@/lib/supabase/client', () => ({
     },
   }),
 }))
+vi.mock('../flush-transport', async () => { const m = await import('../flush-actions'); return { postFlushItems: (items: Parameters<typeof m.flushPendingSrsResults>[0]) => m.flushPendingSrsResults(items) } })
 vi.mock('../flush-actions', () => ({
   flushPendingSrsResults: async (items: { word: string; owner?: string; reviewedAt: string; module: string }[]) => {
     h.actionCalls.push(items)
