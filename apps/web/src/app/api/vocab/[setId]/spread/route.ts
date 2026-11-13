@@ -21,6 +21,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { isDerivedSetSourceServable } from '@/lib/library/vocab/source-gate'
 import { buildVocabColophon, ladderStrip, VOCAB_SERIES_BRAND } from '@vocaflow/library-pipeline/vocab-brand'
 import { buildBookGuide } from '@vocaflow/library-pipeline/vocab-book-guide'
+import { parseSourceAttributions } from '@/lib/library/vocab/attributions'
 import { typesetVocabSet, type TypesetWord } from '@vocaflow/library-pipeline/vocab-typeset'
 
 export const dynamic = 'force-dynamic'
@@ -54,7 +55,7 @@ export async function GET(
 
   const { data: setRow, error: setErr } = await supabase
     .from('shared_word_sets')
-    .select('id, title, is_published, category, curation_query, created_at, slug, version')
+    .select('id, title, is_published, category, curation_query, created_at, slug, version, source_attributions')
     .eq('id', setId)
     .maybeSingle()
   if (setErr) return NextResponse.json({ error: setErr.message }, { status: 500 })
@@ -232,6 +233,8 @@ export async function GET(
       ladderStrip: ladderStrip(ladderStep),
       ladderStep,
       targetLevel: colophon.ladder,
+      // 자료 출처·고지문 — 서가 펼침이 학습자의 주 경로라 여기서도 싣는다(미리보기 모달만 싣던 누락, 2026-11-13).
+      sourceAttributions: parseSourceAttributions((setRow as { source_attributions?: unknown }).source_attributions),
     },
     guide,
     apparatus: spread.apparatus,

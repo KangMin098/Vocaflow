@@ -18,6 +18,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SourceAttributionList } from './SourceAttributionList'
+import type { SetAttributionSummary } from '@/lib/library/vocab/attributions'
 import { BookOpen, CalendarDays, Info, ListOrdered, RotateCcw } from 'lucide-react'
 
 /** 라우트가 내려 주는 모양 — `api/vocab/[setId]/spread` 와 짝이다. */
@@ -87,6 +89,8 @@ export interface VocabSpreadData {
     ladderStrip: string[]
     ladderStep: number | null
     targetLevel: string
+    /** 자료 출처(권리 검토 끝난 항목)·고지문. 옛 응답에는 없다. */
+    sourceAttributions?: SetAttributionSummary
   } | null
   apparatus: string[]
   previewDays: number
@@ -473,6 +477,7 @@ export function VocabSpreadSheet({ setId }: { setId: string }) {
                 </div>
               ))}
           </dl>
+          <SourceAttributionList summary={data.colophon.sourceAttributions} />
           {/*
             사다리 — 시중 단어장의 뒤표지가 하는 일(다음에 무엇을 볼지). **계단 밖이어도 띠는
             그린다** — 어느 칸도 세우지 않을 뿐이다. 띠를 통째로 빼면 그 권만 시리즈에서
