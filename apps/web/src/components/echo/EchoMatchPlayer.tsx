@@ -279,7 +279,17 @@ export function EchoMatchPlayer({
       if (stale()) return
       // Phase 2 자동 진입
       setPhase('recording')
-      const { stop } = await recordUntilStop()
+      // 녹음 시작 실패는 재생 실패가 아니다 — 권한 회수·마이크 분리·다른 앱 점유는 마이크 안내로.
+      //   playbackError 로 두면 「음성을 재생하지 못했어요」가 떠 학습자가 엉뚱한 조치를 한다.
+      let stop: Awaited<ReturnType<typeof recordUntilStop>>['stop']
+      try {
+        ;({ stop } = await recordUntilStop())
+      } catch (e) {
+        if (stale()) return
+        setError(micError(e))
+        setPhase('idle')
+        return
+      }
       if (stale()) {
         void stop().catch(() => {})
         return
