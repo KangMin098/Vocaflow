@@ -1,0 +1,4002 @@
+[
+ {
+  "word": "abdomen",
+  "mnemonic_ko": "ab-domen → '앞도 많은' 볼록한 배로 연상"
+ },
+ {
+  "word": "abduct",
+  "mnemonic_ko": "ab(떨어져) + duct(끌다) → 멀리 끌고 가다"
+ },
+ {
+  "word": "abduction",
+  "mnemonic_ko": "ab(떨어져) + duct(끌다) + -ion → 끌고 감"
+ },
+ {
+  "word": "aberrant",
+  "mnemonic_ko": "ab(벗어나) + err(헤매다, error) → 길에서 벗어난"
+ },
+ {
+  "word": "abhor",
+  "mnemonic_ko": "ab(떨어져) + hor(소름 끼치다, horror) → 소름 끼쳐 피하다"
+ },
+ {
+  "word": "abject",
+  "mnemonic_ko": "ab(아래로) + ject(던지다) → 바닥으로 내던져진"
+ },
+ {
+  "word": "abnormality",
+  "mnemonic_ko": "ab(벗어난) + normal(정상) → 정상에서 벗어난 것"
+ },
+ {
+  "word": "abort",
+  "mnemonic_ko": "ab(벗어나) + or(생기다) → 시작이 틀어져 멈추다"
+ },
+ {
+  "word": "abortion",
+  "mnemonic_ko": "abort(중단하다) + -ion → 도중에 멈춤"
+ },
+ {
+  "word": "abrasion",
+  "mnemonic_ko": "ab(떨어져) + rase(긁다, erase) → 긁혀 벗겨짐"
+ },
+ {
+  "word": "abridge",
+  "mnemonic_ko": "brief(짧은)와 같은 뿌리 → 짧게 줄이다"
+ },
+ {
+  "word": "abrupt",
+  "mnemonic_ko": "ab(떨어져) + rupt(끊다) → 툭 끊기듯 갑작스러운"
+ },
+ {
+  "word": "abseil",
+  "mnemonic_ko": "독일어 ab(아래로) + Seil(밧줄) → 밧줄로 내려가다"
+ },
+ {
+  "word": "absolute",
+  "mnemonic_ko": "ab(떨어져) + solve(풀다) → 어디에도 묶이지 않은 완전한"
+ },
+ {
+  "word": "absorb",
+  "mnemonic_ko": "ab(떨어져) + sorb(빨아들이다) → 쭉 빨아들이다"
+ },
+ {
+  "word": "absorption",
+  "mnemonic_ko": "absorb(흡수하다) + -tion → 빨아들임"
+ },
+ {
+  "word": "abstinence",
+  "mnemonic_ko": "abs(떨어져) + tain(잡다) → 손을 떼고 참음"
+ },
+ {
+  "word": "abstract",
+  "mnemonic_ko": "abs(떨어져) + tract(끌다) → 구체에서 끌어낸 추상"
+ },
+ {
+  "word": "abuse",
+  "mnemonic_ko": "ab(벗어나) + use(쓰다) → 잘못 쓰다"
+ },
+ {
+  "word": "abusive",
+  "mnemonic_ko": "abuse(남용) + -ive → 함부로 대하는"
+ },
+ {
+  "word": "accede",
+  "mnemonic_ko": "ac(~에) + cede(가다) → 다가가 받아들이다"
+ },
+ {
+  "word": "accelerate",
+  "mnemonic_ko": "ac(~에) + celer(빠른) → 더 빠르게 하다"
+ },
+ {
+  "word": "acceleration",
+  "mnemonic_ko": "accelerate + -ion → 빨라짐"
+ },
+ {
+  "word": "accent",
+  "mnemonic_ko": "ac(~에) + cent(노래하다, chant) → 소리에 힘주기"
+ },
+ {
+  "word": "accept",
+  "mnemonic_ko": "ac(~에) + cept(잡다) → 받아 쥐다"
+ },
+ {
+  "word": "acceptance",
+  "mnemonic_ko": "accept + -ance → 받아들임"
+ },
+ {
+  "word": "access",
+  "mnemonic_ko": "ac(~에) + cess(가다) → 다가갈 수 있음"
+ },
+ {
+  "word": "accession",
+  "mnemonic_ko": "access(다가감) + -ion → 자리에 오름, 가입"
+ },
+ {
+  "word": "accessory",
+  "mnemonic_ko": "access(다가가 덧붙다) → 덧붙는 장신구"
+ },
+ {
+  "word": "accident",
+  "mnemonic_ko": "ac(~에) + cid(떨어지다) → 갑자기 떨어진 일"
+ },
+ {
+  "word": "accommodate",
+  "mnemonic_ko": "ac + com(함께) + mod(맞추다) → 맞춰 받아들이다"
+ },
+ {
+  "word": "accord",
+  "mnemonic_ko": "ac(~에) + cord(마음, cordial) → 마음이 맞음"
+ },
+ {
+  "word": "account",
+  "mnemonic_ko": "ac + count(세다) → 세어 기록한 것"
+ },
+ {
+  "word": "accredit",
+  "mnemonic_ko": "ac + credit(믿음) → 믿을 만하다고 인정하다"
+ },
+ {
+  "word": "accreditation",
+  "mnemonic_ko": "accredit + -ation → 공식 인정"
+ },
+ {
+  "word": "accrue",
+  "mnemonic_ko": "ac + cru(자라다, increase) → 조금씩 늘다"
+ },
+ {
+  "word": "accumulate",
+  "mnemonic_ko": "ac + cumul(쌓다, cumulus) → 쌓아 올리다"
+ },
+ {
+  "word": "accumulation",
+  "mnemonic_ko": "accumulate + -ion → 쌓임"
+ },
+ {
+  "word": "achieve",
+  "mnemonic_ko": "a + chief(머리, 끝) → 끝까지 이루다"
+ },
+ {
+  "word": "achievement",
+  "mnemonic_ko": "achieve + -ment → 이룬 것"
+ },
+ {
+  "word": "acid",
+  "mnemonic_ko": "ac(날카로운, acute) → 혀를 찌르는 신맛"
+ },
+ {
+  "word": "acoustic",
+  "mnemonic_ko": "그리스어 akouein(듣다) → 소리·듣기의"
+ },
+ {
+  "word": "acquisition",
+  "mnemonic_ko": "ac + quis(구하다, question) → 구해서 얻음"
+ },
+ {
+  "word": "acquit",
+  "mnemonic_ko": "ac + quit(놓아주다) → 죄에서 놓아주다"
+ },
+ {
+  "word": "acre",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "acrophobia",
+  "mnemonic_ko": "acro(높은) + phobia(공포) → 높은 곳 공포"
+ },
+ {
+  "word": "activate",
+  "mnemonic_ko": "active(활동적인) + -ate → 움직이게 하다"
+ },
+ {
+  "word": "activation",
+  "mnemonic_ko": "activate + -ion → 작동시킴"
+ },
+ {
+  "word": "activist",
+  "mnemonic_ko": "active + -ist(사람) → 행동하는 사람"
+ },
+ {
+  "word": "activity",
+  "mnemonic_ko": "active + -ity → 움직임, 활동"
+ },
+ {
+  "word": "acute",
+  "mnemonic_ko": "acu(뾰족한, needle) → 날카롭게 심한"
+ },
+ {
+  "word": "adapt",
+  "mnemonic_ko": "ad(~에) + apt(맞는) → 맞추다"
+ },
+ {
+  "word": "adaptation",
+  "mnemonic_ko": "adapt + -ation → 맞춰 바꿈"
+ },
+ {
+  "word": "addict",
+  "mnemonic_ko": "ad(~에) + dict(말하다) → 자신을 내맡긴 중독자"
+ },
+ {
+  "word": "addiction",
+  "mnemonic_ko": "addict + -ion → 빠져듦"
+ },
+ {
+  "word": "address",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "adduce",
+  "mnemonic_ko": "ad(~로) + duce(이끌다) → 근거를 끌어오다"
+ },
+ {
+  "word": "adjacent",
+  "mnemonic_ko": "ad(~에) + jac(놓이다) → 바로 옆에 놓인"
+ },
+ {
+  "word": "adjourn",
+  "mnemonic_ko": "ad + journ(날, journal) → 다른 날로 미루다"
+ },
+ {
+  "word": "adjudicate",
+  "mnemonic_ko": "ad + judic(판결, judge) → 판결을 내리다"
+ },
+ {
+  "word": "adjudication",
+  "mnemonic_ko": "adjudicate + -ion → 판결"
+ },
+ {
+  "word": "administer",
+  "mnemonic_ko": "ad + minister(섬기다) → 관리·집행하다"
+ },
+ {
+  "word": "admiralty",
+  "mnemonic_ko": "admiral(해군 제독) + -ty → 해군 본부"
+ },
+ {
+  "word": "admission",
+  "mnemonic_ko": "admit(들이다) + -sion → 입장 허가"
+ },
+ {
+  "word": "admit",
+  "mnemonic_ko": "ad + mit(보내다) → 안으로 들여보내다"
+ },
+ {
+  "word": "adolescence",
+  "mnemonic_ko": "adolesc(자라나다, adult) → 자라는 시기"
+ },
+ {
+  "word": "adopt",
+  "mnemonic_ko": "ad + opt(고르다, option) → 골라서 받아들이다"
+ },
+ {
+  "word": "adrenaline",
+  "mnemonic_ko": "ad(옆) + renal(신장) → 콩팥 옆 부신 호르몬"
+ },
+ {
+  "word": "advance",
+  "mnemonic_ko": "avant(앞으로, 아방가르드) → 앞으로 나아가다"
+ },
+ {
+  "word": "advantage",
+  "mnemonic_ko": "avant(앞) → 앞서 있는 유리함"
+ },
+ {
+  "word": "advent",
+  "mnemonic_ko": "ad(~로) + vent(오다) → 다가옴, 도래"
+ },
+ {
+  "word": "adventure",
+  "mnemonic_ko": "ad + vent(오다) → 닥쳐오는 일, 모험"
+ },
+ {
+  "word": "adverb",
+  "mnemonic_ko": "ad(~에) + verb(동사) → 동사에 붙는 부사"
+ },
+ {
+  "word": "advertise",
+  "mnemonic_ko": "ad + vert(돌리다) → 눈길을 돌리게 하다"
+ },
+ {
+  "word": "advertisement",
+  "mnemonic_ko": "advertise + -ment → 광고"
+ },
+ {
+  "word": "advice",
+  "mnemonic_ko": "ad + vis(보다, vision) → 보고 건네는 조언"
+ },
+ {
+  "word": "advise",
+  "mnemonic_ko": "ad + vis(보다) → 살펴 조언하다"
+ },
+ {
+  "word": "advisory",
+  "mnemonic_ko": "advise + -ory → 조언하는"
+ },
+ {
+  "word": "advocate",
+  "mnemonic_ko": "ad + voc(부르다, voice) → 편들어 목소리 내다"
+ },
+ {
+  "word": "aegis",
+  "mnemonic_ko": "그리스 신 제우스의 방패 aegis → 보호"
+ },
+ {
+  "word": "aerial",
+  "mnemonic_ko": "aer(공기, air) → 공중의"
+ },
+ {
+  "word": "aerobic",
+  "mnemonic_ko": "aero(공기) + bio(생명) → 산소로 사는"
+ },
+ {
+  "word": "aerodynamic",
+  "mnemonic_ko": "aero(공기) + dynamic(힘) → 공기역학의"
+ },
+ {
+  "word": "aeronautics",
+  "mnemonic_ko": "aero(공기) + naut(배, 항해) → 하늘 항해술"
+ },
+ {
+  "word": "aerospace",
+  "mnemonic_ko": "aero(공기) + space(우주) → 항공우주"
+ },
+ {
+  "word": "affair",
+  "mnemonic_ko": "à faire(할 일) → 해야 할 일, 사건"
+ },
+ {
+  "word": "affection",
+  "mnemonic_ko": "af + fect(작용하다) → 마음이 움직임, 애정"
+ },
+ {
+  "word": "affirm",
+  "mnemonic_ko": "af + firm(단단한) → 단단히 말하다"
+ },
+ {
+  "word": "affirmative",
+  "mnemonic_ko": "affirm + -ative → 그렇다고 하는"
+ },
+ {
+  "word": "afford",
+  "mnemonic_ko": "af + ford(앞으로) → 감당해 내다"
+ },
+ {
+  "word": "aggravate",
+  "mnemonic_ko": "ag + grav(무거운, gravity) → 더 무겁게 하다"
+ },
+ {
+  "word": "aggregate",
+  "mnemonic_ko": "ag + greg(무리, gregarious) → 한 무리로 모은"
+ },
+ {
+  "word": "aggression",
+  "mnemonic_ko": "ag + gress(걸어가다) → 상대에게 다가가 공격"
+ },
+ {
+  "word": "aggressive",
+  "mnemonic_ko": "aggress + -ive → 공격적인"
+ },
+ {
+  "word": "agnostic",
+  "mnemonic_ko": "a(아니) + gnos(알다) → 알 수 없다고 보는"
+ },
+ {
+  "word": "agony",
+  "mnemonic_ko": "그리스어 agon(싸움) → 몸부림치는 고통"
+ },
+ {
+  "word": "agoraphobia",
+  "mnemonic_ko": "agora(광장) + phobia(공포) → 넓은 곳 공포"
+ },
+ {
+  "word": "agree",
+  "mnemonic_ko": "a + gre(기쁜, grateful) → 기꺼이 맞다"
+ },
+ {
+  "word": "agreement",
+  "mnemonic_ko": "agree + -ment → 합의"
+ },
+ {
+  "word": "agricultural",
+  "mnemonic_ko": "agri(밭) + culture(경작) → 농업의"
+ },
+ {
+  "word": "agriculture",
+  "mnemonic_ko": "agri(밭) + culture(갈다) → 밭갈이, 농업"
+ },
+ {
+  "word": "air",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "airport",
+  "mnemonic_ko": "air(하늘) + port(항구) → 하늘의 항구"
+ },
+ {
+  "word": "alarm",
+  "mnemonic_ko": "all'arme(무기를 들어라) → 경보"
+ },
+ {
+  "word": "alcohol",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "algebra",
+  "mnemonic_ko": "아랍어 al-jabr(맞추기) → 대수학"
+ },
+ {
+  "word": "alien",
+  "mnemonic_ko": "ali(다른, else) → 다른 곳에서 온"
+ },
+ {
+  "word": "allele",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "allergic",
+  "mnemonic_ko": "allo(다른) + erg(작용) → 다르게 반응하는"
+ },
+ {
+  "word": "alliance",
+  "mnemonic_ko": "ally(동맹) + -ance → 동맹 관계"
+ },
+ {
+  "word": "allusion",
+  "mnemonic_ko": "al + lud(놀다) → 슬쩍 건드려 암시"
+ },
+ {
+  "word": "ally",
+  "mnemonic_ko": "al + ligare(묶다) → 서로 묶인 편"
+ },
+ {
+  "word": "altar",
+  "mnemonic_ko": "alt(높은) → 높게 쌓은 제단"
+ },
+ {
+  "word": "alternate",
+  "mnemonic_ko": "alter(다른 하나) → 번갈아 하다"
+ },
+ {
+  "word": "alternative",
+  "mnemonic_ko": "alter(다른) + -native → 다른 선택지"
+ },
+ {
+  "word": "altitude",
+  "mnemonic_ko": "alt(높은, alto) → 높이"
+ },
+ {
+  "word": "aluminium",
+  "mnemonic_ko": "alum(명반) → 명반에서 얻은 금속"
+ },
+ {
+  "word": "ambulate",
+  "mnemonic_ko": "ambul(걷다, ambulance) → 걸어 다니다"
+ },
+ {
+  "word": "amiable",
+  "mnemonic_ko": "ami(친구, amigo) → 친구 같은"
+ },
+ {
+  "word": "amicable",
+  "mnemonic_ko": "amic(친구) → 우호적인"
+ },
+ {
+  "word": "amnesia",
+  "mnemonic_ko": "a(없음) + mnes(기억, mnemonic) → 기억 없음"
+ },
+ {
+  "word": "amphibian",
+  "mnemonic_ko": "amphi(양쪽) + bio(삶) → 물·땅 두 곳에 사는"
+ },
+ {
+  "word": "amphitheatre",
+  "mnemonic_ko": "amphi(빙 둘러) + theatre → 원형 극장"
+ },
+ {
+  "word": "amplify",
+  "mnemonic_ko": "ampl(넓은, ample) + -fy → 크게 하다"
+ },
+ {
+  "word": "amplitude",
+  "mnemonic_ko": "ampl(넓은) + -itude → 폭, 진폭"
+ },
+ {
+  "word": "anachronism",
+  "mnemonic_ko": "ana(거슬러) + chron(시간) → 시대착오"
+ },
+ {
+  "word": "anachronistic",
+  "mnemonic_ko": "ana(거슬러) + chron(시간) → 시대에 안 맞는"
+ },
+ {
+  "word": "anaerobic",
+  "mnemonic_ko": "an(없음) + aero(공기) + bio → 산소 없이 사는"
+ },
+ {
+  "word": "analgesic",
+  "mnemonic_ko": "an(없음) + alg(고통) → 아픔을 없애는 진통제"
+ },
+ {
+  "word": "analogy",
+  "mnemonic_ko": "ana(따라) + logos(비율) → 비슷한 비례, 유추"
+ },
+ {
+  "word": "anatomy",
+  "mnemonic_ko": "ana(위로) + tom(자르다) → 갈라 보는 해부"
+ },
+ {
+  "word": "ancestor",
+  "mnemonic_ko": "ante(앞) + cess(가다) → 앞서 간 사람"
+ },
+ {
+  "word": "anchor",
+  "mnemonic_ko": "닻 모양 갈고리 → 고정하는 닻"
+ },
+ {
+  "word": "ancient",
+  "mnemonic_ko": "ante(앞, 이전) → 아주 옛날의"
+ },
+ {
+  "word": "android",
+  "mnemonic_ko": "andr(사람) + -oid(닮은) → 사람 닮은 로봇"
+ },
+ {
+  "word": "anecdote",
+  "mnemonic_ko": "an(아니) + ekdot(출판된) → 출판 안 된 뒷이야기"
+ },
+ {
+  "word": "anemia",
+  "mnemonic_ko": "an(없음) + hem(피) → 피가 모자람"
+ },
+ {
+  "word": "anesthesia",
+  "mnemonic_ko": "an(없음) + esthe(감각, aesthetic) → 감각 없앰"
+ },
+ {
+  "word": "anglophile",
+  "mnemonic_ko": "Anglo(영국) + phile(좋아하는) → 영국 좋아하는 사람"
+ },
+ {
+  "word": "animal",
+  "mnemonic_ko": "anima(숨, 영혼) → 숨 쉬는 것"
+ },
+ {
+  "word": "animate",
+  "mnemonic_ko": "anima(숨) → 숨을 불어넣다"
+ },
+ {
+  "word": "animation",
+  "mnemonic_ko": "animate + -ion → 생명을 불어넣은 그림"
+ },
+ {
+  "word": "annex",
+  "mnemonic_ko": "an + nex(묶다, connect) → 덧붙여 묶다"
+ },
+ {
+  "word": "anniversary",
+  "mnemonic_ko": "ann(해) + vers(돌다) → 해마다 돌아오는 날"
+ },
+ {
+  "word": "annual",
+  "mnemonic_ko": "ann(해, annum) → 해마다의"
+ },
+ {
+  "word": "annually",
+  "mnemonic_ko": "annual + -ly → 해마다"
+ },
+ {
+  "word": "anorexia",
+  "mnemonic_ko": "an(없음) + orexis(식욕) → 식욕 없음"
+ },
+ {
+  "word": "antagonist",
+  "mnemonic_ko": "ant(맞서) + agon(싸움) → 맞서 싸우는 자"
+ },
+ {
+  "word": "antebellum",
+  "mnemonic_ko": "ante(앞) + bellum(전쟁) → 전쟁 전의"
+ },
+ {
+  "word": "antechamber",
+  "mnemonic_ko": "ante(앞) + chamber(방) → 앞방, 대기실"
+ },
+ {
+  "word": "antedate",
+  "mnemonic_ko": "ante(앞) + date(날짜) → 날짜를 앞당기다"
+ },
+ {
+  "word": "antenatal",
+  "mnemonic_ko": "ante(앞) + natal(출생) → 출산 전의"
+ },
+ {
+  "word": "anthem",
+  "mnemonic_ko": "anti(맞받아) + phone(소리) → 주고받아 부르는 노래"
+ },
+ {
+  "word": "anthrax",
+  "mnemonic_ko": "그리스어 anthrax(숯) → 검은 딱지 생기는 병"
+ },
+ {
+  "word": "anthropocentric",
+  "mnemonic_ko": "anthropo(인간) + centric(중심) → 인간 중심의"
+ },
+ {
+  "word": "anthropogenic",
+  "mnemonic_ko": "anthropo(인간) + gen(생기다) → 인간이 만든"
+ },
+ {
+  "word": "anthropoid",
+  "mnemonic_ko": "anthrop(인간) + -oid(닮은) → 사람 닮은"
+ },
+ {
+  "word": "anthropological",
+  "mnemonic_ko": "anthropo(인간) + logy(학문) → 인류학의"
+ },
+ {
+  "word": "anthropologist",
+  "mnemonic_ko": "anthropo(인간) + logist(학자) → 인류학자"
+ },
+ {
+  "word": "anthropology",
+  "mnemonic_ko": "anthropo(인간) + logy(학문) → 인류학"
+ },
+ {
+  "word": "anthropomorphic",
+  "mnemonic_ko": "anthropo(인간) + morph(모양) → 인간 모양의"
+ },
+ {
+  "word": "anthropomorphism",
+  "mnemonic_ko": "anthropo(인간) + morph(모양) → 의인화"
+ },
+ {
+  "word": "antibiotic",
+  "mnemonic_ko": "anti(맞서) + bio(생명) → 균의 생명에 맞섬"
+ },
+ {
+  "word": "antibody",
+  "mnemonic_ko": "anti(맞서) + body → 침입자에 맞서는 몸속 물질"
+ },
+ {
+  "word": "antidepressant",
+  "mnemonic_ko": "anti(맞서) + depress(우울) → 우울에 맞서는 약"
+ },
+ {
+  "word": "antidote",
+  "mnemonic_ko": "anti(맞서) + dote(주다) → 맞서라고 주는 해독제"
+ },
+ {
+  "word": "antigen",
+  "mnemonic_ko": "anti(맞서) + gen(만들다) → 항체를 만들게 하는 것"
+ },
+ {
+  "word": "antioxidant",
+  "mnemonic_ko": "anti(맞서) + oxid(산화) → 산화를 막는 물질"
+ },
+ {
+  "word": "antipodes",
+  "mnemonic_ko": "anti(반대) + pod(발) → 발바닥이 맞닿는 정반대 곳"
+ },
+ {
+  "word": "antiquarian",
+  "mnemonic_ko": "antique(옛것) + -arian → 골동품 수집가"
+ },
+ {
+  "word": "antique",
+  "mnemonic_ko": "ante(앞, 이전) → 옛날 물건"
+ },
+ {
+  "word": "antiquity",
+  "mnemonic_ko": "antique + -ity → 고대"
+ },
+ {
+  "word": "antiseptic",
+  "mnemonic_ko": "anti(맞서) + sept(썩다) → 썩음을 막는"
+ },
+ {
+  "word": "antithesis",
+  "mnemonic_ko": "anti(반대) + thesis(주장) → 정반대"
+ },
+ {
+  "word": "antiviral",
+  "mnemonic_ko": "anti(맞서) + virus → 바이러스에 맞서는"
+ },
+ {
+  "word": "antonym",
+  "mnemonic_ko": "ant(반대) + onym(이름) → 반대말"
+ },
+ {
+  "word": "apartment",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "apathy",
+  "mnemonic_ko": "a(없음) + path(감정) → 무감정"
+ },
+ {
+  "word": "apogee",
+  "mnemonic_ko": "apo(멀리) + ge(땅, geo) → 땅에서 가장 먼 점"
+ },
+ {
+  "word": "apolitical",
+  "mnemonic_ko": "a(아니) + political → 정치에 관심 없는"
+ },
+ {
+  "word": "apology",
+  "mnemonic_ko": "apo(벗어나) + log(말) → 말로 해명함"
+ },
+ {
+  "word": "apotheosis",
+  "mnemonic_ko": "apo + theo(신) → 신의 자리로 올림"
+ },
+ {
+  "word": "appeal",
+  "mnemonic_ko": "ap + peal(몰다) → 마음을 움직이게 호소하다"
+ },
+ {
+  "word": "appearance",
+  "mnemonic_ko": "appear(나타나다) + -ance → 나타남, 겉모습"
+ },
+ {
+  "word": "appendix",
+  "mnemonic_ko": "ap + pend(매달다) → 끝에 매달린 부록"
+ },
+ {
+  "word": "appetite",
+  "mnemonic_ko": "ap + pet(구하다) → 무언가를 찾는 욕구"
+ },
+ {
+  "word": "appliance",
+  "mnemonic_ko": "apply(쓰다) + -ance → 쓰는 기구"
+ },
+ {
+  "word": "applicant",
+  "mnemonic_ko": "apply + -ant → 지원하는 사람"
+ },
+ {
+  "word": "application",
+  "mnemonic_ko": "apply + -ation → 신청, 적용"
+ },
+ {
+  "word": "apply",
+  "mnemonic_ko": "ap + ply(접다, 붙이다) → 갖다 붙이다"
+ },
+ {
+  "word": "appraise",
+  "mnemonic_ko": "ap + praise(값, price) → 값을 매기다"
+ },
+ {
+  "word": "apprehend",
+  "mnemonic_ko": "ap + prehend(잡다) → 붙잡다, 파악하다"
+ },
+ {
+  "word": "apprehension",
+  "mnemonic_ko": "apprehend + -sion → 마음에 잡힌 걱정"
+ },
+ {
+  "word": "apprentice",
+  "mnemonic_ko": "ap + prend(잡다) → 기술을 잡아 배우는 사람"
+ },
+ {
+  "word": "approach",
+  "mnemonic_ko": "ap + proche(가까이, proximity) → 가까이 가다"
+ },
+ {
+  "word": "approbation",
+  "mnemonic_ko": "ap + prob(시험, prove) → 좋다고 인정"
+ },
+ {
+  "word": "appropriation",
+  "mnemonic_ko": "ap + propri(자기 것, property) → 제 것으로 함"
+ },
+ {
+  "word": "approval",
+  "mnemonic_ko": "approve + -al → 승인"
+ },
+ {
+  "word": "approve",
+  "mnemonic_ko": "ap + prove(증명) → 좋다고 증명하다"
+ },
+ {
+  "word": "aqua",
+  "mnemonic_ko": "aqua(물) → 물, 물빛"
+ },
+ {
+  "word": "aquarium",
+  "mnemonic_ko": "aqua(물) + -arium(장소) → 물고기 집"
+ },
+ {
+  "word": "arachnophobia",
+  "mnemonic_ko": "arachn(거미) + phobia(공포) → 거미 공포"
+ },
+ {
+  "word": "arbitrage",
+  "mnemonic_ko": "arbiter(판정하는 사람) → 값 차이를 판단해 매매"
+ },
+ {
+  "word": "arch",
+  "mnemonic_ko": "arc(활, arc) → 활처럼 휜 아치"
+ },
+ {
+  "word": "archaeological",
+  "mnemonic_ko": "archaeo(옛) + logy(학문) → 고고학의"
+ },
+ {
+  "word": "archaeologist",
+  "mnemonic_ko": "archaeo(옛) + logist(학자) → 고고학자"
+ },
+ {
+  "word": "archaeology",
+  "mnemonic_ko": "archaeo(옛) + logy(학문) → 옛것을 연구"
+ },
+ {
+  "word": "archbishop",
+  "mnemonic_ko": "arch(으뜸) + bishop(주교) → 대주교"
+ },
+ {
+  "word": "architect",
+  "mnemonic_ko": "archi(으뜸) + tect(짓는 사람) → 으뜸 목수"
+ },
+ {
+  "word": "architectural",
+  "mnemonic_ko": "architect + -ural → 건축의"
+ },
+ {
+  "word": "architecture",
+  "mnemonic_ko": "architect + -ure → 건축"
+ },
+ {
+  "word": "archive",
+  "mnemonic_ko": "arch(관청) → 기록을 두는 관청, 보관소"
+ },
+ {
+  "word": "area",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "arguably",
+  "mnemonic_ko": "argue(주장하다) + -ably → 주장할 만하게"
+ },
+ {
+  "word": "aristocracy",
+  "mnemonic_ko": "aristo(최고) + cracy(통치) → 귀족 정치"
+ },
+ {
+  "word": "aristocrat",
+  "mnemonic_ko": "aristo(최고) + crat(통치자) → 귀족"
+ },
+ {
+  "word": "arm",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "array",
+  "mnemonic_ko": "ar + ray(정렬, ready) → 가지런히 늘어선 것"
+ },
+ {
+  "word": "arrest",
+  "mnemonic_ko": "ar + rest(멈추다) → 멈춰 세우다"
+ },
+ {
+  "word": "arrival",
+  "mnemonic_ko": "arrive(도착하다) + -al → 도착"
+ },
+ {
+  "word": "arrogance",
+  "mnemonic_ko": "ar + rog(요구하다) → 제 것인 양 요구함"
+ },
+ {
+  "word": "arrogant",
+  "mnemonic_ko": "ar + rog(요구하다) → 거만하게 요구하는"
+ },
+ {
+  "word": "arrogate",
+  "mnemonic_ko": "ar + rog(요구하다) → 제 것으로 가로채다"
+ },
+ {
+  "word": "art",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "arthritis",
+  "mnemonic_ko": "arthr(관절) + -itis(염증) → 관절염"
+ },
+ {
+  "word": "arthropod",
+  "mnemonic_ko": "arthr(관절) + pod(발) → 마디 다리 동물"
+ },
+ {
+  "word": "article",
+  "mnemonic_ko": "art(관절, 마디) + -icle → 한 마디, 조항"
+ },
+ {
+  "word": "articulate",
+  "mnemonic_ko": "articul(마디) → 마디마디 또렷이 말하다"
+ },
+ {
+  "word": "artifice",
+  "mnemonic_ko": "art(기술) + fic(만들다) → 꾸며낸 술책"
+ },
+ {
+  "word": "artist",
+  "mnemonic_ko": "art + -ist(사람) → 예술가"
+ },
+ {
+  "word": "artistic",
+  "mnemonic_ko": "artist + -ic → 예술적인"
+ },
+ {
+  "word": "ascension",
+  "mnemonic_ko": "a + scend(오르다) → 올라감"
+ },
+ {
+  "word": "aspect",
+  "mnemonic_ko": "a + spect(보다) → 바라보는 면"
+ },
+ {
+  "word": "aspiration",
+  "mnemonic_ko": "a + spir(숨쉬다) → 갈망하며 숨쉼"
+ },
+ {
+  "word": "aspire",
+  "mnemonic_ko": "a + spire(숨쉬다) → 무언가를 향해 숨차게 바라다"
+ },
+ {
+  "word": "assault",
+  "mnemonic_ko": "as + sault(뛰다, salmon) → 덤벼드는 공격"
+ },
+ {
+  "word": "assemble",
+  "mnemonic_ko": "as + semble(함께, same) → 함께 모으다"
+ },
+ {
+  "word": "assert",
+  "mnemonic_ko": "as + sert(잇다, 끼우다) → 단언하며 밀어 넣다"
+ },
+ {
+  "word": "assess",
+  "mnemonic_ko": "as + sess(앉다) → 곁에 앉아 평가하다"
+ },
+ {
+  "word": "assessment",
+  "mnemonic_ko": "assess + -ment → 평가"
+ },
+ {
+  "word": "assign",
+  "mnemonic_ko": "as + sign(표시) → 표시해 맡기다"
+ },
+ {
+  "word": "assignment",
+  "mnemonic_ko": "assign + -ment → 맡겨진 일, 과제"
+ },
+ {
+  "word": "assist",
+  "mnemonic_ko": "as + sist(서다) → 곁에 서서 돕다"
+ },
+ {
+  "word": "assistant",
+  "mnemonic_ko": "assist + -ant → 돕는 사람"
+ },
+ {
+  "word": "assure",
+  "mnemonic_ko": "as + sure(확실한) → 확실하게 하다"
+ },
+ {
+  "word": "asteroid",
+  "mnemonic_ko": "aster(별) + -oid(닮은) → 별 닮은 소행성"
+ },
+ {
+  "word": "asthma",
+  "mnemonic_ko": "그리스어 asthma(헐떡임) → 숨이 가쁜 병"
+ },
+ {
+  "word": "astrophysics",
+  "mnemonic_ko": "astro(별) + physics(물리) → 천체물리학"
+ },
+ {
+  "word": "asymmetry",
+  "mnemonic_ko": "a(아니) + symmetry(대칭) → 비대칭"
+ },
+ {
+  "word": "asymptomatic",
+  "mnemonic_ko": "a(없음) + symptom(증상) → 증상이 없는"
+ },
+ {
+  "word": "ataxia",
+  "mnemonic_ko": "a(없음) + taxis(질서) → 움직임의 질서 잃음"
+ },
+ {
+  "word": "atheism",
+  "mnemonic_ko": "a(없음) + theo(신) → 신이 없다는 생각"
+ },
+ {
+  "word": "atheist",
+  "mnemonic_ko": "a(없음) + the(신) + -ist → 무신론자"
+ },
+ {
+  "word": "athletic",
+  "mnemonic_ko": "athlete(운동선수) + -ic → 운동의"
+ },
+ {
+  "word": "atmosphere",
+  "mnemonic_ko": "atmo(증기) + sphere(구) → 지구를 감싼 공기층"
+ },
+ {
+  "word": "atomic",
+  "mnemonic_ko": "atom(원자) + -ic → 원자의"
+ },
+ {
+  "word": "atrophy",
+  "mnemonic_ko": "a(없음) + troph(영양) → 영양 없어 쪼그라듦"
+ },
+ {
+  "word": "attach",
+  "mnemonic_ko": "at + tach(말뚝, tack) → 붙들어 매다"
+ },
+ {
+  "word": "attack",
+  "mnemonic_ko": "attach와 같은 뿌리 → 달라붙어 공격하다"
+ },
+ {
+  "word": "attain",
+  "mnemonic_ko": "at + tain(잡다, 닿다) → 닿아서 얻다"
+ },
+ {
+  "word": "attend",
+  "mnemonic_ko": "at + tend(뻗다) → 마음을 뻗어 참석·주의하다"
+ },
+ {
+  "word": "attentive",
+  "mnemonic_ko": "attend + -ive → 주의 깊은"
+ },
+ {
+  "word": "attitude",
+  "mnemonic_ko": "apt(맞는)에서 나온 자세 → 마음가짐"
+ },
+ {
+  "word": "attorney",
+  "mnemonic_ko": "at + torn(돌리다, turn) → 일을 맡겨 돌린 대리인"
+ },
+ {
+  "word": "attraction",
+  "mnemonic_ko": "at + tract(끌다) → 끌어당김"
+ },
+ {
+  "word": "attractive",
+  "mnemonic_ko": "at + tract(끌다) + -ive → 끌리는"
+ },
+ {
+  "word": "auction",
+  "mnemonic_ko": "auct(늘리다, augment) → 값을 올려 가는 경매"
+ },
+ {
+  "word": "audience",
+  "mnemonic_ko": "aud(듣다, audio) → 듣는 사람들"
+ },
+ {
+  "word": "audiology",
+  "mnemonic_ko": "audio(듣기) + logy(학문) → 청각학"
+ },
+ {
+  "word": "audiovisual",
+  "mnemonic_ko": "audio(듣기) + visual(보기) → 시청각의"
+ },
+ {
+  "word": "audit",
+  "mnemonic_ko": "aud(듣다) → 장부를 소리 내 듣던 회계 감사"
+ },
+ {
+  "word": "audition",
+  "mnemonic_ko": "aud(듣다) → 들어 보고 뽑는 오디션"
+ },
+ {
+  "word": "auditor",
+  "mnemonic_ko": "audit + -or → 감사하는 사람"
+ },
+ {
+  "word": "auditorium",
+  "mnemonic_ko": "aud(듣다) + -orium(장소) → 듣는 강당"
+ },
+ {
+  "word": "august",
+  "mnemonic_ko": "aug(늘리다, 높이다) → 존엄한"
+ },
+ {
+  "word": "author",
+  "mnemonic_ko": "auct(늘리다, 만들다) → 만들어 낸 사람"
+ },
+ {
+  "word": "authority",
+  "mnemonic_ko": "author(만든 사람) + -ity → 결정할 권위"
+ },
+ {
+  "word": "autism",
+  "mnemonic_ko": "aut(자기) + -ism → 자기 안에 머무는 상태"
+ },
+ {
+  "word": "autobiography",
+  "mnemonic_ko": "auto(자기) + bio(삶) + graph(쓰다) → 자서전"
+ },
+ {
+  "word": "autocracy",
+  "mnemonic_ko": "auto(혼자) + cracy(통치) → 독재"
+ },
+ {
+  "word": "autoimmune",
+  "mnemonic_ko": "auto(자기) + immune(면역) → 자기를 공격하는 면역"
+ },
+ {
+  "word": "automatic",
+  "mnemonic_ko": "auto(스스로) + mat(움직이다) → 저절로 움직이는"
+ },
+ {
+  "word": "automaton",
+  "mnemonic_ko": "auto(스스로) + maton(움직이는) → 자동 인형"
+ },
+ {
+  "word": "automobile",
+  "mnemonic_ko": "auto(스스로) + mobile(움직이는) → 자동차"
+ },
+ {
+  "word": "autonomic",
+  "mnemonic_ko": "auto(스스로) + nom(법칙) → 자율 신경의"
+ },
+ {
+  "word": "autonomous",
+  "mnemonic_ko": "auto(스스로) + nom(법) → 스스로 다스리는"
+ },
+ {
+  "word": "autonomy",
+  "mnemonic_ko": "auto(스스로) + nomy(법) → 자율"
+ },
+ {
+  "word": "autopilot",
+  "mnemonic_ko": "auto(스스로) + pilot(조종사) → 자동 조종"
+ },
+ {
+  "word": "autopsy",
+  "mnemonic_ko": "auto(자기) + opsy(보다) → 직접 눈으로 보는 부검"
+ },
+ {
+  "word": "avenue",
+  "mnemonic_ko": "a + ven(오다) → 다가오는 큰 길"
+ },
+ {
+  "word": "aver",
+  "mnemonic_ko": "a + ver(참, verify) → 참이라고 단언하다"
+ },
+ {
+  "word": "aviation",
+  "mnemonic_ko": "avi(새) → 새처럼 나는 항공"
+ },
+ {
+  "word": "avow",
+  "mnemonic_ko": "a + vow(맹세) → 공공연히 맹세하듯 밝히다"
+ },
+ {
+  "word": "away",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "axis",
+  "mnemonic_ko": "ax(축, axle) → 회전 중심축"
+ },
+ {
+  "word": "back",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bacteria",
+  "mnemonic_ko": "그리스어 bakterion(작은 막대) → 막대 모양 세균"
+ },
+ {
+  "word": "badminton",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bail",
+  "mnemonic_ko": "bail(맡기다) → 몸값을 맡기고 풀려남"
+ },
+ {
+  "word": "balance",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "balanced",
+  "mnemonic_ko": "balance(균형) + -ed → 균형 잡힌"
+ },
+ {
+  "word": "ball",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "balloon",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "ballot",
+  "mnemonic_ko": "ball(공) + -ot → 작은 공으로 하던 투표"
+ },
+ {
+  "word": "bankrupt",
+  "mnemonic_ko": "bank(은행 의자) + rupt(깨다) → 장사 의자가 깨짐, 파산"
+ },
+ {
+  "word": "baptist",
+  "mnemonic_ko": "baptize(세례 주다) + -ist → 침례교도"
+ },
+ {
+  "word": "bar",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bargain",
+  "mnemonic_ko": "bar + gain(얻다) → 싸게 얻는 흥정"
+ },
+ {
+  "word": "base",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "baseball",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "basket",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "basketball",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bass",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bat",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "batter",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "beach",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bear",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "beast",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "beat",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "beautiful",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "beauty",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "before",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "behaviour",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "beneficent",
+  "mnemonic_ko": "bene(좋게) + fic(하다) → 선을 베푸는"
+ },
+ {
+  "word": "benefit",
+  "mnemonic_ko": "bene(좋게) + fit(하다) → 좋게 하는 것, 이익"
+ },
+ {
+  "word": "benevolent",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "benign",
+  "mnemonic_ko": "bene(좋게) + gn(태어난) → 순한, 양성의"
+ },
+ {
+  "word": "benison",
+  "mnemonic_ko": "bene(좋게) + son(말하다) → 좋은 말, 축복"
+ },
+ {
+  "word": "bible",
+  "mnemonic_ko": "biblos(책) → 책 중의 책, 성경"
+ },
+ {
+  "word": "bibliographical",
+  "mnemonic_ko": "biblio(책) + graph(쓰다) → 서지의"
+ },
+ {
+  "word": "bibliography",
+  "mnemonic_ko": "biblio(책) + graphy(적기) → 책 목록"
+ },
+ {
+  "word": "bibliophile",
+  "mnemonic_ko": "biblio(책) + phile(좋아하는) → 애서가"
+ },
+ {
+  "word": "bicycle",
+  "mnemonic_ko": "bi(둘) + cycle(바퀴) → 두 바퀴 자전거"
+ },
+ {
+  "word": "biennial",
+  "mnemonic_ko": "bi(둘) + enn(해, annual) → 2년마다의"
+ },
+ {
+  "word": "bifocal",
+  "mnemonic_ko": "bi(둘) + focal(초점) → 이중 초점의"
+ },
+ {
+  "word": "biking",
+  "mnemonic_ko": "bike(자전거) + -ing → 자전거 타기"
+ },
+ {
+  "word": "bilateral",
+  "mnemonic_ko": "bi(둘) + lateral(옆) → 양쪽의"
+ },
+ {
+  "word": "bill",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "billiard",
+  "mnemonic_ko": "billart(막대) → 막대로 치는 당구"
+ },
+ {
+  "word": "binary",
+  "mnemonic_ko": "bi(둘) → 둘로 된, 이진법의"
+ },
+ {
+  "word": "biodiversity",
+  "mnemonic_ko": "bio(생명) + diversity(다양성) → 생물 다양성"
+ },
+ {
+  "word": "biography",
+  "mnemonic_ko": "bio(삶) + graphy(쓰기) → 삶을 쓴 전기"
+ },
+ {
+  "word": "biological",
+  "mnemonic_ko": "bio(생명) + logy(학문) → 생물학의"
+ },
+ {
+  "word": "biologist",
+  "mnemonic_ko": "bio(생명) + logist(학자) → 생물학자"
+ },
+ {
+  "word": "biology",
+  "mnemonic_ko": "bio(생명) + logy(학문) → 생물학"
+ },
+ {
+  "word": "biometric",
+  "mnemonic_ko": "bio(생명) + metric(측정) → 생체 측정의"
+ },
+ {
+  "word": "biopsy",
+  "mnemonic_ko": "bio(생명) + opsy(보기) → 살아 있는 조직 검사"
+ },
+ {
+  "word": "bipartisan",
+  "mnemonic_ko": "bi(둘) + partisan(당파) → 양당의"
+ },
+ {
+  "word": "bipolar",
+  "mnemonic_ko": "bi(둘) + polar(극) → 두 극의, 조울의"
+ },
+ {
+  "word": "bird",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "biscuit",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bisect",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bishop",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "black",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "blackmail",
+  "mnemonic_ko": "black + mail(옛말: 세금) → 검은 돈 뜯기"
+ },
+ {
+  "word": "bland",
+  "mnemonic_ko": "blandus(부드러운) → 맛이 밋밋한"
+ },
+ {
+  "word": "board",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "boating",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "book",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "borough",
+  "mnemonic_ko": "burg(성채, 도시) → 자치구"
+ },
+ {
+  "word": "bottle",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bowel",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bowl",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "box",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "boxing",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bread",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "break",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "breakfast",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "breast",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "breed",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "brevity",
+  "mnemonic_ko": "brev(짧은, brief) + -ity → 간결함"
+ },
+ {
+  "word": "brief",
+  "mnemonic_ko": "brev(짧은) → 짧은"
+ },
+ {
+  "word": "bright",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "brute",
+  "mnemonic_ko": "brutus(둔한) → 짐승 같은"
+ },
+ {
+  "word": "buckle",
+  "mnemonic_ko": "buccula(뺨, 투구 끈) → 버클로 채우다"
+ },
+ {
+  "word": "bull",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "bureaucracy",
+  "mnemonic_ko": "bureau(사무실) + cracy(통치) → 관료제"
+ },
+ {
+  "word": "bureaucrat",
+  "mnemonic_ko": "bureau(사무실) + crat(통치자) → 관료"
+ },
+ {
+  "word": "business",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "buy",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "buyer",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cabinet",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cache",
+  "mnemonic_ko": "cacher(숨기다) → 숨겨 둔 저장소"
+ },
+ {
+  "word": "cage",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "calcium",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "calculus",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "call",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "call in",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "camp",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "candidacy",
+  "mnemonic_ko": "candidate + -cy → 입후보"
+ },
+ {
+  "word": "candidate",
+  "mnemonic_ko": "candid(흰) → 흰 옷 입던 로마 후보자"
+ },
+ {
+  "word": "cane",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "canoe",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "canvas",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "capacity",
+  "mnemonic_ko": "cap(잡다, 담다) + -acity → 담을 수 있는 양"
+ },
+ {
+  "word": "cape",
+  "mnemonic_ko": "cap(머리) → 땅의 머리, 곶 / 어깨 망토"
+ },
+ {
+  "word": "capillary",
+  "mnemonic_ko": "capill(머리카락) → 머리카락처럼 가는 모세관"
+ },
+ {
+  "word": "capital",
+  "mnemonic_ko": "capit(머리) → 머리가 되는 수도·자본"
+ },
+ {
+  "word": "capitalism",
+  "mnemonic_ko": "capital(자본) + -ism → 자본주의"
+ },
+ {
+  "word": "capitalize",
+  "mnemonic_ko": "capital + -ize → 자본으로 삼다, 대문자로 쓰다"
+ },
+ {
+  "word": "capitulate",
+  "mnemonic_ko": "capit(머리, 조항) → 조항을 정해 항복하다"
+ },
+ {
+  "word": "capsule",
+  "mnemonic_ko": "caps(상자, case) + -ule(작은) → 작은 캡슐"
+ },
+ {
+  "word": "captain",
+  "mnemonic_ko": "capit(머리) → 우두머리, 선장"
+ },
+ {
+  "word": "caption",
+  "mnemonic_ko": "capt(잡다) → 내용을 잡아 주는 설명"
+ },
+ {
+  "word": "capture",
+  "mnemonic_ko": "capt(잡다) + -ure → 붙잡다"
+ },
+ {
+  "word": "carbohydrate",
+  "mnemonic_ko": "carbo(탄소) + hydr(물) → 탄소와 물, 탄수화물"
+ },
+ {
+  "word": "card",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cardiac",
+  "mnemonic_ko": "cardi(심장, cardio) → 심장의"
+ },
+ {
+  "word": "carnival",
+  "mnemonic_ko": "carn(고기) + val(치우다) → 금육 전 축제"
+ },
+ {
+  "word": "carnivore",
+  "mnemonic_ko": "carn(고기) + vor(먹다) → 육식동물"
+ },
+ {
+  "word": "cascade",
+  "mnemonic_ko": "cad(떨어지다) → 층층이 떨어지는 폭포"
+ },
+ {
+  "word": "case",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cash",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "casino",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "castle",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "casual",
+  "mnemonic_ko": "cas(떨어지다, 우연) → 우연한, 격식 없는"
+ },
+ {
+  "word": "casualty",
+  "mnemonic_ko": "casual(우연) + -ty → 사고 피해자"
+ },
+ {
+  "word": "cat",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "catch",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "catholic",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cattle",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "causal",
+  "mnemonic_ko": "cause(원인) + -al → 인과의"
+ },
+ {
+  "word": "causation",
+  "mnemonic_ko": "cause + -ation → 일으킴, 인과"
+ },
+ {
+  "word": "cause",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cavity",
+  "mnemonic_ko": "cav(빈, cave) → 움푹한 구멍"
+ },
+ {
+  "word": "cement",
+  "mnemonic_ko": "caed(자르다) → 깬 돌 조각을 붙이는 시멘트"
+ },
+ {
+  "word": "censor",
+  "mnemonic_ko": "census(조사)와 같은 뿌리 → 조사해 걸러 내다"
+ },
+ {
+  "word": "center",
+  "mnemonic_ko": "kentron(뾰족한 점) → 컴퍼스 침이 꽂힌 중심"
+ },
+ {
+  "word": "centre",
+  "mnemonic_ko": "center의 영국식 → 중심"
+ },
+ {
+  "word": "century",
+  "mnemonic_ko": "cent(100) → 100년"
+ },
+ {
+  "word": "ceramic",
+  "mnemonic_ko": "keramos(도공의 흙) → 도자기"
+ },
+ {
+  "word": "certain",
+  "mnemonic_ko": "cert(확정된) → 확실한"
+ },
+ {
+  "word": "certainty",
+  "mnemonic_ko": "certain + -ty → 확실성"
+ },
+ {
+  "word": "certificate",
+  "mnemonic_ko": "cert(확실한) + fic(만들다) → 확인해 주는 증서"
+ },
+ {
+  "word": "cetacean",
+  "mnemonic_ko": "cetus(고래) → 고래류"
+ },
+ {
+  "word": "chain",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "chamber",
+  "mnemonic_ko": "camera(방)와 같은 뿌리 → 방"
+ },
+ {
+  "word": "champion",
+  "mnemonic_ko": "campus(들판) → 싸움터에서 이긴 자"
+ },
+ {
+  "word": "championship",
+  "mnemonic_ko": "champion + -ship → 선수권 대회"
+ },
+ {
+  "word": "chance",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "change",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "chant",
+  "mnemonic_ko": "cant(노래하다) → 반복해 외치다"
+ },
+ {
+  "word": "chapel",
+  "mnemonic_ko": "cappa(망토) → 성인의 망토를 둔 예배당"
+ },
+ {
+  "word": "chapter",
+  "mnemonic_ko": "capit(머리) → 머리글이 붙은 장"
+ },
+ {
+  "word": "characterization",
+  "mnemonic_ko": "character(성격) + -ize → 성격 부여"
+ },
+ {
+  "word": "charge",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "charm",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "charter",
+  "mnemonic_ko": "carta(종이, card) → 권리를 적은 문서"
+ },
+ {
+  "word": "cheap",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "check",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cheese",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "chef",
+  "mnemonic_ko": "chief(우두머리)와 같은 뿌리 → 주방장"
+ },
+ {
+  "word": "chemotherapy",
+  "mnemonic_ko": "chemo(화학) + therapy(치료) → 화학 요법"
+ },
+ {
+  "word": "chess",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "chicken",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "chief",
+  "mnemonic_ko": "capit(머리) → 우두머리"
+ },
+ {
+  "word": "child",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "chimney",
+  "mnemonic_ko": "caminus(화로) → 화로 연기 빠지는 굴뚝"
+ },
+ {
+  "word": "chiropodist",
+  "mnemonic_ko": "chiro(손) + pod(발) → 손발 돌보는 발 치료사"
+ },
+ {
+  "word": "chlorine",
+  "mnemonic_ko": "chlor(연두색) → 황록색 기체 염소"
+ },
+ {
+  "word": "choir",
+  "mnemonic_ko": "chorus(합창)와 같은 뿌리 → 합창단"
+ },
+ {
+  "word": "chord",
+  "mnemonic_ko": "cord(줄)와 같은 뿌리 → 줄을 함께 울린 화음"
+ },
+ {
+  "word": "chorus",
+  "mnemonic_ko": "choros(춤추며 노래하는 무리) → 합창"
+ },
+ {
+  "word": "chromatic",
+  "mnemonic_ko": "chrom(색) + -atic → 색의, 반음계의"
+ },
+ {
+  "word": "chromatin",
+  "mnemonic_ko": "chrom(색) + -in → 염색이 잘 되는 염색질"
+ },
+ {
+  "word": "chromatography",
+  "mnemonic_ko": "chromato(색) + graphy(기록) → 색으로 분리"
+ },
+ {
+  "word": "chrome",
+  "mnemonic_ko": "chrom(색) → 광택 크롬"
+ },
+ {
+  "word": "chromium",
+  "mnemonic_ko": "chrom(색) + -ium(원소) → 화합물 색이 다양한 원소"
+ },
+ {
+  "word": "chromosomal",
+  "mnemonic_ko": "chromo(색) + soma(몸) → 염색체의"
+ },
+ {
+  "word": "chromosome",
+  "mnemonic_ko": "chromo(색) + soma(몸) → 물드는 몸, 염색체"
+ },
+ {
+  "word": "chronic",
+  "mnemonic_ko": "chron(시간) → 오래 가는, 만성의"
+ },
+ {
+  "word": "chronicle",
+  "mnemonic_ko": "chron(시간) → 시간 순 기록, 연대기"
+ },
+ {
+  "word": "chronological",
+  "mnemonic_ko": "chrono(시간) + logical → 시간 순의"
+ },
+ {
+  "word": "circle",
+  "mnemonic_ko": "circ(둥근, circus) → 원"
+ },
+ {
+  "word": "circuit",
+  "mnemonic_ko": "circ(둘레) + it(가다) → 빙 도는 회로"
+ },
+ {
+  "word": "circular",
+  "mnemonic_ko": "circle + -ar → 둥근, 순환의"
+ },
+ {
+  "word": "circulate",
+  "mnemonic_ko": "circul(원) → 빙빙 돌다"
+ },
+ {
+  "word": "circulation",
+  "mnemonic_ko": "circulate + -ion → 순환"
+ },
+ {
+  "word": "circumcision",
+  "mnemonic_ko": "circum(둘레) + cis(자르다) → 둘레를 자름"
+ },
+ {
+  "word": "circumlocution",
+  "mnemonic_ko": "circum(빙 둘러) + locu(말하다) → 돌려 말하기"
+ },
+ {
+  "word": "circumnavigate",
+  "mnemonic_ko": "circum(둘레) + navigate(항해) → 일주 항해"
+ },
+ {
+  "word": "circumpolar",
+  "mnemonic_ko": "circum(둘레) + polar(극) → 극 주변의"
+ },
+ {
+  "word": "circumstantial",
+  "mnemonic_ko": "circum(둘레) + stant(서 있는) → 주변 정황의"
+ },
+ {
+  "word": "citizen",
+  "mnemonic_ko": "city(도시) + -zen → 도시민, 시민"
+ },
+ {
+  "word": "city",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "civic",
+  "mnemonic_ko": "civ(시민, city) → 시민의"
+ },
+ {
+  "word": "civil",
+  "mnemonic_ko": "civ(시민) → 시민의, 예의 바른"
+ },
+ {
+  "word": "civilization",
+  "mnemonic_ko": "civil + -ize + -ation → 시민답게 됨, 문명"
+ },
+ {
+  "word": "claim",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "clan",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "clarion",
+  "mnemonic_ko": "clar(맑은, clear) → 맑게 울리는 나팔"
+ },
+ {
+  "word": "class",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "clause",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "clear",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "clearance",
+  "mnemonic_ko": "clear + -ance → 치워 없앰, 허가"
+ },
+ {
+  "word": "climate",
+  "mnemonic_ko": "clima(기울기) → 해의 기울기에 따른 기후"
+ },
+ {
+  "word": "climb",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "climber",
+  "mnemonic_ko": "climb + -er → 오르는 사람"
+ },
+ {
+  "word": "climbing",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "clinic",
+  "mnemonic_ko": "klin(침대) → 침상 곁 진료소"
+ },
+ {
+  "word": "close",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "closure",
+  "mnemonic_ko": "close(닫다) + -ure → 닫음, 폐쇄"
+ },
+ {
+  "word": "clothes",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "club",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "coalition",
+  "mnemonic_ko": "co(함께) + al(자라다) → 함께 자란 연합"
+ },
+ {
+  "word": "coast",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "coat",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cocaine",
+  "mnemonic_ko": "coca(코카 잎) + -ine → 코카인"
+ },
+ {
+  "word": "cocktail",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "coffee",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "coffin",
+  "mnemonic_ko": "cophinus(바구니) → 관"
+ },
+ {
+  "word": "cognate",
+  "mnemonic_ko": "co(함께) + gn(태어난) → 같은 뿌리의"
+ },
+ {
+  "word": "cognoscenti",
+  "mnemonic_ko": "co + gnosc(알다) → 잘 아는 사람들"
+ },
+ {
+  "word": "coherent",
+  "mnemonic_ko": "co(함께) + her(붙다) → 서로 붙어 일관된"
+ },
+ {
+  "word": "coin",
+  "mnemonic_ko": "cuneus(쐐기) → 쐐기로 찍어 만든 동전"
+ },
+ {
+  "word": "collaborate",
+  "mnemonic_ko": "col(함께) + labor(일하다) → 함께 일하다"
+ },
+ {
+  "word": "collaboration",
+  "mnemonic_ko": "collaborate + -ion → 협력"
+ },
+ {
+  "word": "collaborative",
+  "mnemonic_ko": "collaborate + -ive → 협력하는"
+ },
+ {
+  "word": "collaborator",
+  "mnemonic_ko": "collaborate + -or → 협력자"
+ },
+ {
+  "word": "collapse",
+  "mnemonic_ko": "col + lapse(미끄러지다) → 함께 무너지다"
+ },
+ {
+  "word": "collar",
+  "mnemonic_ko": "coll(목) → 목에 두르는 깃"
+ },
+ {
+  "word": "colleague",
+  "mnemonic_ko": "col(함께) + leg(뽑히다) → 함께 뽑힌 동료"
+ },
+ {
+  "word": "collect",
+  "mnemonic_ko": "col(함께) + lect(모으다) → 모으다"
+ },
+ {
+  "word": "collective",
+  "mnemonic_ko": "collect + -ive → 집단의"
+ },
+ {
+  "word": "collector",
+  "mnemonic_ko": "collect + -or → 수집가"
+ },
+ {
+  "word": "collide",
+  "mnemonic_ko": "col(함께) + lid(부딪다) → 서로 부딪치다"
+ },
+ {
+  "word": "collision",
+  "mnemonic_ko": "collide + -sion → 충돌"
+ },
+ {
+  "word": "collocate",
+  "mnemonic_ko": "col(함께) + locate(놓다) → 나란히 놓다"
+ },
+ {
+  "word": "colloquial",
+  "mnemonic_ko": "col(함께) + loqu(말하다) → 대화체의"
+ },
+ {
+  "word": "colonial",
+  "mnemonic_ko": "colony(식민지) + -al → 식민지의"
+ },
+ {
+  "word": "colonoscopy",
+  "mnemonic_ko": "colon(대장) + scopy(보기) → 대장 내시경"
+ },
+ {
+  "word": "colony",
+  "mnemonic_ko": "colere(경작하다) → 이주해 경작하는 땅"
+ },
+ {
+  "word": "colour",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "coma",
+  "mnemonic_ko": "koma(깊은 잠) → 혼수상태"
+ },
+ {
+  "word": "combine",
+  "mnemonic_ko": "com(함께) + bi(둘) → 둘을 합치다"
+ },
+ {
+  "word": "come",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "comet",
+  "mnemonic_ko": "kometes(머리털 난) → 꼬리 긴 혜성"
+ },
+ {
+  "word": "command",
+  "mnemonic_ko": "com + mand(맡기다, mandate) → 명령하다"
+ },
+ {
+  "word": "commandant",
+  "mnemonic_ko": "command + -ant → 지휘관"
+ },
+ {
+  "word": "commandeer",
+  "mnemonic_ko": "command → 명령으로 징발하다"
+ },
+ {
+  "word": "commander",
+  "mnemonic_ko": "command + -er → 지휘관"
+ },
+ {
+  "word": "commemorate",
+  "mnemonic_ko": "com + memor(기억) → 함께 기억하다"
+ },
+ {
+  "word": "commence",
+  "mnemonic_ko": "com + initiare(시작하다) → 시작하다"
+ },
+ {
+  "word": "commend",
+  "mnemonic_ko": "com + mend(맡기다) → 칭찬하며 맡기다"
+ },
+ {
+  "word": "commentary",
+  "mnemonic_ko": "comment(논평) + -ary → 해설"
+ },
+ {
+  "word": "commentator",
+  "mnemonic_ko": "comment + -ator → 해설자"
+ },
+ {
+  "word": "commission",
+  "mnemonic_ko": "com + miss(보내다) → 맡겨 보낸 일, 위원회"
+ },
+ {
+  "word": "commissioner",
+  "mnemonic_ko": "commission + -er → 위원"
+ },
+ {
+  "word": "commit",
+  "mnemonic_ko": "com + mit(보내다) → 맡기다, 저지르다"
+ },
+ {
+  "word": "committee",
+  "mnemonic_ko": "commit(맡기다) + -ee → 일을 맡은 위원회"
+ },
+ {
+  "word": "commodity",
+  "mnemonic_ko": "com + mod(척도) → 쓸모에 맞는 상품"
+ },
+ {
+  "word": "communion",
+  "mnemonic_ko": "com + un(하나) → 하나 됨, 성찬"
+ },
+ {
+  "word": "communism",
+  "mnemonic_ko": "common(공동) + -ism → 공산주의"
+ },
+ {
+  "word": "communist",
+  "mnemonic_ko": "common + -ist → 공산주의자"
+ },
+ {
+  "word": "community",
+  "mnemonic_ko": "common(공동) + -ity → 공동체"
+ },
+ {
+  "word": "commute",
+  "mnemonic_ko": "com + mut(바꾸다) → 오가며 바꾸다, 통근"
+ },
+ {
+  "word": "compact",
+  "mnemonic_ko": "com + pact(조이다) → 꽉 짜인"
+ },
+ {
+  "word": "compartment",
+  "mnemonic_ko": "com + part(나누다) → 나눈 칸"
+ },
+ {
+  "word": "compassionate",
+  "mnemonic_ko": "com(함께) + passion(고통) → 함께 아파하는"
+ },
+ {
+  "word": "compatible",
+  "mnemonic_ko": "com(함께) + pat(견디다) → 함께 지낼 수 있는"
+ },
+ {
+  "word": "compete",
+  "mnemonic_ko": "com(함께) + pet(구하다) → 같이 얻으려 겨루다"
+ },
+ {
+  "word": "competent",
+  "mnemonic_ko": "compete(걸맞다) + -ent → 감당할 능력 있는"
+ },
+ {
+  "word": "competition",
+  "mnemonic_ko": "compete + -ition → 경쟁"
+ },
+ {
+  "word": "competitive",
+  "mnemonic_ko": "compete + -itive → 경쟁적인"
+ },
+ {
+  "word": "competitor",
+  "mnemonic_ko": "compete + -itor → 경쟁자"
+ },
+ {
+  "word": "complement",
+  "mnemonic_ko": "com + ple(채우다) → 완전히 채우는 보완물"
+ },
+ {
+  "word": "complex",
+  "mnemonic_ko": "com + plex(엮다) → 함께 엮인 복잡한"
+ },
+ {
+  "word": "complexity",
+  "mnemonic_ko": "complex + -ity → 복잡성"
+ },
+ {
+  "word": "complication",
+  "mnemonic_ko": "com + plic(접다) → 함께 접혀 꼬임"
+ },
+ {
+  "word": "comply",
+  "mnemonic_ko": "com + ply(채우다) → 요구를 채워 따르다"
+ },
+ {
+  "word": "compose",
+  "mnemonic_ko": "com + pose(놓다) → 함께 놓아 구성하다"
+ },
+ {
+  "word": "composer",
+  "mnemonic_ko": "compose + -er → 작곡가"
+ },
+ {
+  "word": "composite",
+  "mnemonic_ko": "com + pos(놓다) → 여럿을 놓아 만든 합성의"
+ },
+ {
+  "word": "composition",
+  "mnemonic_ko": "compose + -ition → 구성, 작곡"
+ },
+ {
+  "word": "compound",
+  "mnemonic_ko": "com + pound(놓다) → 함께 놓은 혼합물"
+ },
+ {
+  "word": "comprehension",
+  "mnemonic_ko": "com + prehend(잡다) → 완전히 잡음, 이해"
+ },
+ {
+  "word": "comprehensive",
+  "mnemonic_ko": "comprehend + -sive → 다 잡아 포괄적인"
+ },
+ {
+  "word": "compromise",
+  "mnemonic_ko": "com + promise(약속) → 서로 약속한 타협"
+ },
+ {
+  "word": "compulsory",
+  "mnemonic_ko": "com + puls(밀다) → 억지로 밀어붙이는 의무적"
+ },
+ {
+  "word": "computerize",
+  "mnemonic_ko": "computer + -ize → 컴퓨터화하다"
+ },
+ {
+  "word": "comrade",
+  "mnemonic_ko": "camera(방) → 한 방 쓰는 동지"
+ },
+ {
+  "word": "concede",
+  "mnemonic_ko": "con + cede(물러나다) → 물러서 인정하다"
+ },
+ {
+  "word": "conceited",
+  "mnemonic_ko": "conceit(자기 생각) + -ed → 자만하는"
+ },
+ {
+  "word": "conceive",
+  "mnemonic_ko": "con + ceive(잡다) → 생각을 품다, 임신하다"
+ },
+ {
+  "word": "conception",
+  "mnemonic_ko": "conceive + -tion → 개념, 임신"
+ },
+ {
+  "word": "concern",
+  "mnemonic_ko": "con + cern(가려내다) → 마음 쓰이는 일"
+ },
+ {
+  "word": "concession",
+  "mnemonic_ko": "concede + -sion → 양보"
+ },
+ {
+  "word": "conclude",
+  "mnemonic_ko": "con + clude(닫다) → 끝맺다"
+ },
+ {
+  "word": "conclusion",
+  "mnemonic_ko": "conclude + -sion → 결론"
+ },
+ {
+  "word": "concourse",
+  "mnemonic_ko": "con(함께) + course(달리다) → 사람이 모이는 중앙홀"
+ },
+ {
+  "word": "concrete",
+  "mnemonic_ko": "con + cret(자라다, 굳다) → 굳어진 구체적"
+ },
+ {
+  "word": "condemn",
+  "mnemonic_ko": "con + demn(손해, damage) → 벌을 내리다"
+ },
+ {
+  "word": "condition",
+  "mnemonic_ko": "con + dit(말하다) → 함께 정한 조건"
+ },
+ {
+  "word": "condole",
+  "mnemonic_ko": "con(함께) + dole(슬퍼하다) → 함께 슬퍼하다"
+ },
+ {
+  "word": "condominium",
+  "mnemonic_ko": "con(함께) + domin(소유) → 공동 소유 아파트"
+ },
+ {
+  "word": "conduct",
+  "mnemonic_ko": "con + duct(이끌다) → 이끌다, 행동"
+ },
+ {
+  "word": "conductor",
+  "mnemonic_ko": "conduct + -or → 지휘자, 전도체"
+ },
+ {
+  "word": "cone",
+  "mnemonic_ko": "konos(솔방울) → 원뿔"
+ },
+ {
+  "word": "confer",
+  "mnemonic_ko": "con(함께) + fer(나르다) → 의견을 나르며 상의"
+ },
+ {
+  "word": "confess",
+  "mnemonic_ko": "con + fess(말하다) → 다 털어놓다"
+ },
+ {
+  "word": "confession",
+  "mnemonic_ko": "confess + -ion → 고백"
+ },
+ {
+  "word": "confidence",
+  "mnemonic_ko": "con + fid(믿다) → 굳은 믿음"
+ },
+ {
+  "word": "confident",
+  "mnemonic_ko": "con + fid(믿다) → 자신 있는"
+ },
+ {
+  "word": "configuration",
+  "mnemonic_ko": "con + figure(모양) → 짜인 모양, 구성"
+ },
+ {
+  "word": "configure",
+  "mnemonic_ko": "con + figure(모양) → 형태를 짜다, 설정하다"
+ },
+ {
+  "word": "confirm",
+  "mnemonic_ko": "con + firm(단단한) → 단단히 확인하다"
+ },
+ {
+  "word": "conform",
+  "mnemonic_ko": "con(함께) + form(모양) → 모양을 맞추다"
+ },
+ {
+  "word": "conform to",
+  "mnemonic_ko": "con + form → 같은 꼴로 따르다"
+ },
+ {
+  "word": "confound",
+  "mnemonic_ko": "con + found(붓다, fuse) → 뒤섞어 혼란시키다"
+ },
+ {
+  "word": "confrontation",
+  "mnemonic_ko": "con + front(이마) → 이마를 맞댐, 대결"
+ },
+ {
+  "word": "confusion",
+  "mnemonic_ko": "con + fus(붓다) → 뒤섞여 붓다, 혼란"
+ },
+ {
+  "word": "congratulate",
+  "mnemonic_ko": "con + grat(기쁨, grateful) → 함께 기뻐하다"
+ },
+ {
+  "word": "congratulation",
+  "mnemonic_ko": "congratulate + -ion → 축하"
+ },
+ {
+  "word": "congregation",
+  "mnemonic_ko": "con + greg(무리) → 함께 모인 신도"
+ },
+ {
+  "word": "congress",
+  "mnemonic_ko": "con + gress(가다) → 함께 모여 감, 회의"
+ },
+ {
+  "word": "congressional",
+  "mnemonic_ko": "congress + -ional → 의회의"
+ },
+ {
+  "word": "conjecture",
+  "mnemonic_ko": "con + ject(던지다) → 짐작을 던지다"
+ },
+ {
+  "word": "conjunction",
+  "mnemonic_ko": "con + junct(잇다, junction) → 접속(사)"
+ },
+ {
+  "word": "connect",
+  "mnemonic_ko": "con + nect(묶다) → 함께 묶다"
+ },
+ {
+  "word": "connive",
+  "mnemonic_ko": "con + nive(눈 감다) → 눈감아 주다, 공모하다"
+ },
+ {
+  "word": "connotation",
+  "mnemonic_ko": "con + note(표시) → 함께 담긴 함축"
+ },
+ {
+  "word": "conquer",
+  "mnemonic_ko": "con + quer(구하다, quest) → 쟁취하다"
+ },
+ {
+  "word": "conquest",
+  "mnemonic_ko": "conquer + -st → 정복"
+ },
+ {
+  "word": "conscience",
+  "mnemonic_ko": "con + sci(알다, science) → 함께 아는 양심"
+ },
+ {
+  "word": "conscientious",
+  "mnemonic_ko": "conscience + -ious → 양심적인"
+ },
+ {
+  "word": "consciousness",
+  "mnemonic_ko": "con + sci(알다) → 알아차림, 의식"
+ },
+ {
+  "word": "consensus",
+  "mnemonic_ko": "con(함께) + sens(느끼다) → 같은 느낌, 합의"
+ },
+ {
+  "word": "consent",
+  "mnemonic_ko": "con + sent(느끼다) → 같은 생각으로 동의"
+ },
+ {
+  "word": "consequence",
+  "mnemonic_ko": "con + sequ(따르다) → 따라오는 결과"
+ },
+ {
+  "word": "consequent",
+  "mnemonic_ko": "con + sequ(따르다) → 결과로 따르는"
+ },
+ {
+  "word": "conservation",
+  "mnemonic_ko": "con + serv(지키다) → 지켜 보존함"
+ },
+ {
+  "word": "conservatism",
+  "mnemonic_ko": "conserve + -atism → 보수주의"
+ },
+ {
+  "word": "conservative",
+  "mnemonic_ko": "conserve(지키다) + -ative → 보수적인"
+ },
+ {
+  "word": "conserve",
+  "mnemonic_ko": "con + serve(지키다) → 아껴 지키다"
+ },
+ {
+  "word": "console",
+  "mnemonic_ko": "con + sol(위로) → 위로하다 / 조종대"
+ },
+ {
+  "word": "consolidate",
+  "mnemonic_ko": "con + solid(단단한) → 단단히 굳히다"
+ },
+ {
+  "word": "consolidation",
+  "mnemonic_ko": "consolidate + -ion → 강화, 통합"
+ },
+ {
+  "word": "consonant",
+  "mnemonic_ko": "con(함께) + son(소리) → 모음과 함께 나는 자음"
+ },
+ {
+  "word": "conspiracy",
+  "mnemonic_ko": "con + spir(숨쉬다) → 함께 숨 쉬며 꾸민 음모"
+ },
+ {
+  "word": "constancy",
+  "mnemonic_ko": "con + st(서다) → 변함없이 서 있음"
+ },
+ {
+  "word": "constant",
+  "mnemonic_ko": "con + stant(서 있는) → 변함없는"
+ },
+ {
+  "word": "constellation",
+  "mnemonic_ko": "con + stell(별) → 별의 무리, 별자리"
+ },
+ {
+  "word": "constipation",
+  "mnemonic_ko": "con + stip(빽빽이 누르다) → 꽉 막힌 변비"
+ },
+ {
+  "word": "constituent",
+  "mnemonic_ko": "constitute(구성하다) + -ent → 구성 요소"
+ },
+ {
+  "word": "constitution",
+  "mnemonic_ko": "con + stitute(세우다) → 나라를 세운 헌법"
+ },
+ {
+  "word": "constitutional",
+  "mnemonic_ko": "constitution + -al → 헌법의"
+ },
+ {
+  "word": "construct",
+  "mnemonic_ko": "con + struct(쌓다) → 쌓아 짓다"
+ },
+ {
+  "word": "construction",
+  "mnemonic_ko": "construct + -ion → 건설"
+ },
+ {
+  "word": "consult",
+  "mnemonic_ko": "consul(의논하다) → 상의하다"
+ },
+ {
+  "word": "consume",
+  "mnemonic_ko": "con + sume(취하다) → 다 써 버리다"
+ },
+ {
+  "word": "consummate",
+  "mnemonic_ko": "con + summ(꼭대기, summit) → 완벽한"
+ },
+ {
+  "word": "contact",
+  "mnemonic_ko": "con + tact(닿다) → 맞닿음"
+ },
+ {
+  "word": "contagious",
+  "mnemonic_ko": "con + tag(닿다) → 닿아서 옮는"
+ },
+ {
+  "word": "container",
+  "mnemonic_ko": "contain + -er → 담는 그릇"
+ },
+ {
+  "word": "contaminate",
+  "mnemonic_ko": "con + tamin(닿다) → 닿아 더럽히다"
+ },
+ {
+  "word": "contemporaneous",
+  "mnemonic_ko": "con(함께) + tempor(시간) → 같은 시기의"
+ },
+ {
+  "word": "contemporary",
+  "mnemonic_ko": "con(함께) + tempor(시간) → 동시대의"
+ },
+ {
+  "word": "contempt",
+  "mnemonic_ko": "con + tempt(얕보다) → 경멸"
+ },
+ {
+  "word": "contend",
+  "mnemonic_ko": "con + tend(뻗다) → 맞서 다투다"
+ },
+ {
+  "word": "content",
+  "mnemonic_ko": "con + tent(담긴) → 내용 / 만족한"
+ },
+ {
+  "word": "contention",
+  "mnemonic_ko": "contend + -tion → 논쟁, 주장"
+ },
+ {
+  "word": "contentious",
+  "mnemonic_ko": "contention + -ious → 논쟁적인"
+ },
+ {
+  "word": "continent",
+  "mnemonic_ko": "con + tin(잡다) → 이어 붙은 대륙"
+ },
+ {
+  "word": "continental",
+  "mnemonic_ko": "continent + -al → 대륙의"
+ },
+ {
+  "word": "contingency",
+  "mnemonic_ko": "con + ting(닿다) → 우연히 닿는 일, 비상사태"
+ },
+ {
+  "word": "continual",
+  "mnemonic_ko": "continue + -al → 거듭되는"
+ },
+ {
+  "word": "continuous",
+  "mnemonic_ko": "continue + -ous → 끊임없는"
+ },
+ {
+  "word": "contour",
+  "mnemonic_ko": "con + tour(돌다) → 빙 돈 윤곽"
+ },
+ {
+  "word": "contraband",
+  "mnemonic_ko": "contra(반대) + band(포고, ban) → 금지된 밀수품"
+ },
+ {
+  "word": "contract",
+  "mnemonic_ko": "con + tract(끌다) → 함께 끌어 맺은 계약, 수축"
+ },
+ {
+  "word": "contraction",
+  "mnemonic_ko": "contract + -ion → 수축, 축약"
+ },
+ {
+  "word": "contractual",
+  "mnemonic_ko": "contract + -ual → 계약상의"
+ },
+ {
+  "word": "contradict",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "contradiction",
+  "mnemonic_ko": "contradict + -ion → 모순"
+ },
+ {
+  "word": "contradictory",
+  "mnemonic_ko": "contradict + -ory → 모순되는"
+ },
+ {
+  "word": "contraindication",
+  "mnemonic_ko": "contra(반대) + indication(지시) → 금기 사항"
+ },
+ {
+  "word": "contrapuntal",
+  "mnemonic_ko": "contra(맞서) + punct(점, 음표) → 대위법의"
+ },
+ {
+  "word": "contrarian",
+  "mnemonic_ko": "contrary + -ian → 역발상 하는 사람"
+ },
+ {
+  "word": "contrary",
+  "mnemonic_ko": "contra(반대) → 반대의"
+ },
+ {
+  "word": "contrast",
+  "mnemonic_ko": "contra(맞서) + st(서다) → 맞세운 대조"
+ },
+ {
+  "word": "contribute",
+  "mnemonic_ko": "con + tribute(바치다) → 함께 바치다, 기여하다"
+ },
+ {
+  "word": "contributor",
+  "mnemonic_ko": "contribute + -or → 기여자"
+ },
+ {
+  "word": "controller",
+  "mnemonic_ko": "control + -er → 관리자"
+ },
+ {
+  "word": "controversy",
+  "mnemonic_ko": "contro(반대로) + vers(돌다) → 맞서 도는 논쟁"
+ },
+ {
+  "word": "controvert",
+  "mnemonic_ko": "contro(반대로) + vert(돌다) → 반박하다"
+ },
+ {
+  "word": "convene",
+  "mnemonic_ko": "con + ven(오다) → 함께 오게 소집하다"
+ },
+ {
+  "word": "convention",
+  "mnemonic_ko": "convene + -tion → 모임, 관습"
+ },
+ {
+  "word": "conventional",
+  "mnemonic_ko": "convention + -al → 관습적인"
+ },
+ {
+  "word": "conversion",
+  "mnemonic_ko": "con + vers(돌다) → 바꿔 돌림, 전환"
+ },
+ {
+  "word": "convert",
+  "mnemonic_ko": "con + vert(돌다) → 바꾸다"
+ },
+ {
+  "word": "convertible",
+  "mnemonic_ko": "convert + -ible → 바꿀 수 있는"
+ },
+ {
+  "word": "conveyance",
+  "mnemonic_ko": "convey(나르다) + -ance → 운반"
+ },
+ {
+  "word": "convict",
+  "mnemonic_ko": "con + vict(이기다) → 이겨 유죄 판결하다"
+ },
+ {
+  "word": "conviction",
+  "mnemonic_ko": "convict + -ion → 유죄 판결, 확신"
+ },
+ {
+  "word": "convince",
+  "mnemonic_ko": "con + vince(이기다) → 말로 이겨 납득시키다"
+ },
+ {
+  "word": "convoy",
+  "mnemonic_ko": "con + voy(길, via) → 함께 가는 호송대"
+ },
+ {
+  "word": "cook",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cooperate",
+  "mnemonic_ko": "co(함께) + operate(일하다) → 협력하다"
+ },
+ {
+  "word": "cooperative",
+  "mnemonic_ko": "cooperate + -ive → 협동의"
+ },
+ {
+  "word": "coordinate",
+  "mnemonic_ko": "co + ordin(질서, order) → 함께 맞춰 조정하다"
+ },
+ {
+  "word": "coordination",
+  "mnemonic_ko": "coordinate + -ion → 조정"
+ },
+ {
+  "word": "cordial",
+  "mnemonic_ko": "cord(심장, core) → 진심 어린"
+ },
+ {
+  "word": "coronary",
+  "mnemonic_ko": "corona(왕관) → 심장을 왕관처럼 두른 관상동맥"
+ },
+ {
+  "word": "corporate",
+  "mnemonic_ko": "corpor(몸, corpse) → 한 몸이 된 법인의"
+ },
+ {
+  "word": "corporation",
+  "mnemonic_ko": "corporate + -ion → 법인, 기업"
+ },
+ {
+  "word": "correlate",
+  "mnemonic_ko": "cor(함께) + relate(관계) → 서로 관련짓다"
+ },
+ {
+  "word": "correspondent",
+  "mnemonic_ko": "cor + respond(응답) → 소식을 보내는 특파원"
+ },
+ {
+  "word": "corridor",
+  "mnemonic_ko": "curr(달리다) → 뛰어다니는 복도"
+ },
+ {
+  "word": "corrupt",
+  "mnemonic_ko": "cor + rupt(깨다) → 완전히 망가진, 부패한"
+ },
+ {
+  "word": "corruption",
+  "mnemonic_ko": "corrupt + -ion → 부패"
+ },
+ {
+  "word": "cortex",
+  "mnemonic_ko": "cortex(나무껍질) → 겉껍질, 피질"
+ },
+ {
+  "word": "cortical",
+  "mnemonic_ko": "cortex + -al → 피질의"
+ },
+ {
+  "word": "cortisol",
+  "mnemonic_ko": "cortex(부신 피질) + -sol → 피질 호르몬"
+ },
+ {
+  "word": "cosmetic",
+  "mnemonic_ko": "kosmos(질서, 꾸밈) → 꾸미는 화장품"
+ },
+ {
+  "word": "cosmetology",
+  "mnemonic_ko": "cosmet(꾸밈) + logy → 미용술"
+ },
+ {
+  "word": "cosmic",
+  "mnemonic_ko": "cosmos(우주) + -ic → 우주의"
+ },
+ {
+  "word": "cosmonaut",
+  "mnemonic_ko": "cosmo(우주) + naut(항해자) → 우주비행사"
+ },
+ {
+  "word": "cosmopolitan",
+  "mnemonic_ko": "cosmo(세계) + polit(시민) → 세계 시민의"
+ },
+ {
+  "word": "cosmos",
+  "mnemonic_ko": "kosmos(질서 있는 세계) → 우주"
+ },
+ {
+  "word": "cost",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "counter",
+  "mnemonic_ko": "contra(맞서) → 반대의 / 계산대"
+ },
+ {
+  "word": "country",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "coup",
+  "mnemonic_ko": "coup(타격) → 일격, 쿠데타"
+ },
+ {
+  "word": "couple",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "coupon",
+  "mnemonic_ko": "couper(자르다) → 잘라 쓰는 쿠폰"
+ },
+ {
+  "word": "courage",
+  "mnemonic_ko": "cor(심장) → 심장에서 나오는 용기"
+ },
+ {
+  "word": "courier",
+  "mnemonic_ko": "curr(달리다) → 달려가는 배달원"
+ },
+ {
+  "word": "course",
+  "mnemonic_ko": "curs(달리다) → 달리는 길, 과정"
+ },
+ {
+  "word": "court",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "covariance",
+  "mnemonic_ko": "co(함께) + variance(변동) → 함께 변하는 정도"
+ },
+ {
+  "word": "covenant",
+  "mnemonic_ko": "con + ven(오다) → 함께 와서 맺은 약속"
+ },
+ {
+  "word": "cow",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "craft",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "crater",
+  "mnemonic_ko": "krater(그릇) → 움푹한 분화구"
+ },
+ {
+  "word": "crayon",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "creation",
+  "mnemonic_ko": "create + -ion → 창조"
+ },
+ {
+  "word": "creative",
+  "mnemonic_ko": "create + -ive → 창의적인"
+ },
+ {
+  "word": "creativity",
+  "mnemonic_ko": "creative + -ity → 창의성"
+ },
+ {
+  "word": "creature",
+  "mnemonic_ko": "create + -ure → 창조된 생명체"
+ },
+ {
+  "word": "credible",
+  "mnemonic_ko": "cred(믿다) + -ible → 믿을 만한"
+ },
+ {
+  "word": "credit",
+  "mnemonic_ko": "cred(믿다) → 믿음, 신용"
+ },
+ {
+  "word": "credo",
+  "mnemonic_ko": "credo(나는 믿는다) → 신조"
+ },
+ {
+  "word": "creed",
+  "mnemonic_ko": "cred(믿다) → 신조"
+ },
+ {
+  "word": "crew",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "crime",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "criminal",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "criminality",
+  "mnemonic_ko": "criminal + -ity → 범죄성"
+ },
+ {
+  "word": "critically",
+  "mnemonic_ko": "critic(판단) + -ally → 비판적으로, 위독하게"
+ },
+ {
+  "word": "critique",
+  "mnemonic_ko": "krin(가려내다) → 가려 따지는 비평"
+ },
+ {
+  "word": "crop",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cross",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "crude",
+  "mnemonic_ko": "crudus(날것) → 날것의, 조잡한"
+ },
+ {
+  "word": "cruise",
+  "mnemonic_ko": "cross(가로지르다)와 같은 뿌리 → 이리저리 항해"
+ },
+ {
+  "word": "crusade",
+  "mnemonic_ko": "cruc(십자가) → 십자가 깃발 아래 십자군"
+ },
+ {
+  "word": "cult",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cultivar",
+  "mnemonic_ko": "cultivated + variety → 재배 품종"
+ },
+ {
+  "word": "cultivate",
+  "mnemonic_ko": "cult(경작하다) → 갈고 기르다"
+ },
+ {
+  "word": "cultivation",
+  "mnemonic_ko": "cultivate + -ion → 경작"
+ },
+ {
+  "word": "cumulus",
+  "mnemonic_ko": "cumul(쌓이다) → 쌓인 뭉게구름"
+ },
+ {
+  "word": "curator",
+  "mnemonic_ko": "cur(돌보다, care) → 돌보는 관리자"
+ },
+ {
+  "word": "curb",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cure",
+  "mnemonic_ko": "cur(돌보다) → 돌봐 고치다"
+ },
+ {
+  "word": "curious",
+  "mnemonic_ko": "cur(돌보다, 신경 쓰다) → 알고 싶어 하는"
+ },
+ {
+  "word": "currency",
+  "mnemonic_ko": "curr(흐르다) → 흐르는 돈, 통화"
+ },
+ {
+  "word": "current",
+  "mnemonic_ko": "curr(달리다) → 흐르는, 현재의"
+ },
+ {
+  "word": "curriculum",
+  "mnemonic_ko": "curr(달리다) → 달리는 코스, 교육과정"
+ },
+ {
+  "word": "custody",
+  "mnemonic_ko": "custos(지키는 사람) → 보호, 구금"
+ },
+ {
+  "word": "customer",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cut up",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cycle",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "cyclist",
+  "mnemonic_ko": "cycle + -ist → 자전거 타는 사람"
+ },
+ {
+  "word": "cyclone",
+  "mnemonic_ko": "kyklos(원) → 빙빙 도는 폭풍"
+ },
+ {
+  "word": "cyclotron",
+  "mnemonic_ko": "cycl(원) + -tron(장치) → 원형 가속기"
+ },
+ {
+  "word": "cylinder",
+  "mnemonic_ko": "kylindein(굴리다) → 굴러가는 원기둥"
+ },
+ {
+  "word": "dance",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dancer",
+  "mnemonic_ko": "dance + -er → 춤추는 사람"
+ },
+ {
+  "word": "danger",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dangerous",
+  "mnemonic_ko": "danger + -ous → 위험한"
+ },
+ {
+  "word": "date",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "day",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "deal",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dean",
+  "mnemonic_ko": "decanus(10명의 우두머리) → 학장"
+ },
+ {
+  "word": "debt",
+  "mnemonic_ko": "debit(빚지다)과 같은 뿌리 → 갚아야 할 돈"
+ },
+ {
+  "word": "decay",
+  "mnemonic_ko": "de(아래로) + cay(떨어지다) → 썩어 무너지다"
+ },
+ {
+  "word": "deceased",
+  "mnemonic_ko": "de(떠나) + cease(가다) → 세상을 떠난"
+ },
+ {
+  "word": "deceive",
+  "mnemonic_ko": "de + ceive(잡다) → 속여서 잡다"
+ },
+ {
+  "word": "decelerate",
+  "mnemonic_ko": "de(반대) + celer(빠른) → 속도를 줄이다"
+ },
+ {
+  "word": "deception",
+  "mnemonic_ko": "deceive + -tion → 속임"
+ },
+ {
+  "word": "decide",
+  "mnemonic_ko": "de(떼어) + cide(자르다) → 잘라서 정하다"
+ },
+ {
+  "word": "decision",
+  "mnemonic_ko": "decide + -sion → 결정"
+ },
+ {
+  "word": "declaim",
+  "mnemonic_ko": "de + claim(외치다) → 열변을 토하다"
+ },
+ {
+  "word": "declaration",
+  "mnemonic_ko": "declare + -ation → 선언"
+ },
+ {
+  "word": "declare",
+  "mnemonic_ko": "de + clar(분명한, clear) → 분명히 밝히다"
+ },
+ {
+  "word": "decline",
+  "mnemonic_ko": "de(아래로) + cline(기울다) → 기울다, 거절하다"
+ },
+ {
+  "word": "decor",
+  "mnemonic_ko": "decorate(꾸미다)와 같은 뿌리 → 실내 장식"
+ },
+ {
+  "word": "decrease",
+  "mnemonic_ko": "de(아래로) + crease(자라다) → 줄다"
+ },
+ {
+  "word": "decree",
+  "mnemonic_ko": "de + cre(가려 정하다) → 내려진 법령"
+ },
+ {
+  "word": "deduce",
+  "mnemonic_ko": "de(아래로) + duce(이끌다) → 이끌어 결론 내다"
+ },
+ {
+  "word": "deduction",
+  "mnemonic_ko": "deduce + -tion → 연역, 공제"
+ },
+ {
+  "word": "deep",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "default",
+  "mnemonic_ko": "de + fault(잘못, 모자람) → 이행 안 함, 기본값"
+ },
+ {
+  "word": "defend",
+  "mnemonic_ko": "de + fend(치다) → 쳐서 막다"
+ },
+ {
+  "word": "defendant",
+  "mnemonic_ko": "defend + -ant → 자신을 변호하는 피고"
+ },
+ {
+  "word": "defender",
+  "mnemonic_ko": "defend + -er → 수비수"
+ },
+ {
+  "word": "defense",
+  "mnemonic_ko": "defend + -se → 방어"
+ },
+ {
+  "word": "deficiency",
+  "mnemonic_ko": "de + fic(하다) → 덜 된 결핍"
+ },
+ {
+  "word": "deficit",
+  "mnemonic_ko": "de + fic(하다) → 모자란 적자"
+ },
+ {
+  "word": "dehydrate",
+  "mnemonic_ko": "de(없앰) + hydr(물) → 물기를 없애다"
+ },
+ {
+  "word": "dejected",
+  "mnemonic_ko": "de(아래로) + ject(던지다) → 내던져져 낙담한"
+ },
+ {
+  "word": "delete",
+  "mnemonic_ko": "delere(지우다) → 지우다"
+ },
+ {
+  "word": "deletion",
+  "mnemonic_ko": "delete + -ion → 삭제"
+ },
+ {
+  "word": "deliberate",
+  "mnemonic_ko": "de + libra(저울) → 저울질한, 신중한"
+ },
+ {
+  "word": "deliver",
+  "mnemonic_ko": "de + liber(자유롭게) → 놓아 건네다"
+ },
+ {
+  "word": "delivery",
+  "mnemonic_ko": "deliver + -y → 배달, 출산"
+ },
+ {
+  "word": "demagogue",
+  "mnemonic_ko": "demo(민중) + agogue(이끄는 자) → 민중 선동가"
+ },
+ {
+  "word": "dementia",
+  "mnemonic_ko": "de(없앰) + ment(정신) → 정신이 흐려짐"
+ },
+ {
+  "word": "demise",
+  "mnemonic_ko": "de + mis(보내다) → 떠나보냄, 소멸"
+ },
+ {
+  "word": "democracy",
+  "mnemonic_ko": "demo(민중) + cracy(통치) → 민주주의"
+ },
+ {
+  "word": "democrat",
+  "mnemonic_ko": "demo + crat → 민주주의자"
+ },
+ {
+  "word": "democratic",
+  "mnemonic_ko": "democracy + -tic → 민주적인"
+ },
+ {
+  "word": "demographic",
+  "mnemonic_ko": "demo(민중) + graph(기록) → 인구 통계의"
+ },
+ {
+  "word": "demonstrator",
+  "mnemonic_ko": "de + monstr(보여주다) → 보여주며 시위하는 사람"
+ },
+ {
+  "word": "demotic",
+  "mnemonic_ko": "demo(민중) → 민중의, 대중적인"
+ },
+ {
+  "word": "denomination",
+  "mnemonic_ko": "de + nomin(이름) → 이름 붙인 교파·액면가"
+ },
+ {
+  "word": "denominator",
+  "mnemonic_ko": "de + nomin(이름) → 이름을 붙이는 분모"
+ },
+ {
+  "word": "dentist",
+  "mnemonic_ko": "dent(이, dental) + -ist → 치과의사"
+ },
+ {
+  "word": "department",
+  "mnemonic_ko": "de + part(나누다) → 나뉜 부서"
+ },
+ {
+  "word": "departure",
+  "mnemonic_ko": "depart(떠나다) + -ure → 출발"
+ },
+ {
+  "word": "dependence",
+  "mnemonic_ko": "de(아래) + pend(매달리다) → 매달림, 의존"
+ },
+ {
+  "word": "dependent",
+  "mnemonic_ko": "de + pend(매달리다) → 의존하는"
+ },
+ {
+  "word": "depict",
+  "mnemonic_ko": "de + pict(그리다, picture) → 그려 내다"
+ },
+ {
+  "word": "deport",
+  "mnemonic_ko": "de(밖으로) + port(나르다) → 나라 밖으로 실어 내다"
+ },
+ {
+  "word": "deposit",
+  "mnemonic_ko": "de(아래) + posit(놓다) → 내려놓다, 예금"
+ },
+ {
+  "word": "depress",
+  "mnemonic_ko": "de(아래로) + press(누르다) → 내리누르다"
+ },
+ {
+  "word": "depression",
+  "mnemonic_ko": "depress + -ion → 우울, 불황"
+ },
+ {
+  "word": "dermatitis",
+  "mnemonic_ko": "derma(피부) + -itis(염증) → 피부염"
+ },
+ {
+  "word": "dermatologist",
+  "mnemonic_ko": "derma(피부) + logist → 피부과 의사"
+ },
+ {
+  "word": "derogate",
+  "mnemonic_ko": "de + rog(요구하다) → 깎아내리다"
+ },
+ {
+  "word": "derogatory",
+  "mnemonic_ko": "derogate + -ory → 깎아내리는"
+ },
+ {
+  "word": "descendant",
+  "mnemonic_ko": "de(아래로) + scend(오르내리다) → 내려온 후손"
+ },
+ {
+  "word": "descent",
+  "mnemonic_ko": "de + scend → 내려옴, 혈통"
+ },
+ {
+  "word": "description",
+  "mnemonic_ko": "de + script(쓰다) → 그려 쓴 묘사"
+ },
+ {
+  "word": "descriptor",
+  "mnemonic_ko": "describe + -or → 기술어"
+ },
+ {
+  "word": "desegregate",
+  "mnemonic_ko": "de(없앰) + segregate(분리) → 분리를 없애다"
+ },
+ {
+  "word": "desert",
+  "mnemonic_ko": "de + sert(잇다) → 이음을 끊고 버리다 / 사막"
+ },
+ {
+  "word": "design",
+  "mnemonic_ko": "de + sign(표시) → 표시해 그리다"
+ },
+ {
+  "word": "designer",
+  "mnemonic_ko": "design + -er → 디자이너"
+ },
+ {
+  "word": "desolate",
+  "mnemonic_ko": "de + sol(혼자, solo) → 홀로 남은 황량한"
+ },
+ {
+  "word": "desperation",
+  "mnemonic_ko": "de(없음) + sper(희망) → 희망 없는 절망"
+ },
+ {
+  "word": "destination",
+  "mnemonic_ko": "destine(정하다) + -ation → 정해진 목적지"
+ },
+ {
+  "word": "destiny",
+  "mnemonic_ko": "destine(정하다) → 정해진 운명"
+ },
+ {
+  "word": "detain",
+  "mnemonic_ko": "de + tain(붙잡다) → 붙잡아 두다"
+ },
+ {
+  "word": "detainee",
+  "mnemonic_ko": "detain + -ee → 억류된 사람"
+ },
+ {
+  "word": "detect",
+  "mnemonic_ko": "de(벗기다) + tect(덮다) → 덮개를 벗겨 찾다"
+ },
+ {
+  "word": "detention",
+  "mnemonic_ko": "detain + -tion → 억류"
+ },
+ {
+  "word": "deteriorate",
+  "mnemonic_ko": "deterior(더 나쁜) → 악화되다"
+ },
+ {
+  "word": "determine",
+  "mnemonic_ko": "de + termin(경계, terminal) → 경계를 정하다"
+ },
+ {
+  "word": "devastate",
+  "mnemonic_ko": "de + vast(텅 빈) → 텅 비게 황폐화하다"
+ },
+ {
+  "word": "devour",
+  "mnemonic_ko": "de + vor(삼키다) → 걸신들린 듯 삼키다"
+ },
+ {
+  "word": "diabetes",
+  "mnemonic_ko": "dia(통과) + betes(가다) → 물이 몸을 그냥 빠져나감"
+ },
+ {
+  "word": "diachronic",
+  "mnemonic_ko": "dia(가로질러) + chron(시간) → 통시적인"
+ },
+ {
+  "word": "diagnose",
+  "mnemonic_ko": "dia(꿰뚫어) + gnos(알다) → 꿰뚫어 알다"
+ },
+ {
+  "word": "diagnosis",
+  "mnemonic_ko": "diagnose + -sis → 진단"
+ },
+ {
+  "word": "diagnostic",
+  "mnemonic_ko": "diagnose + -tic → 진단의"
+ },
+ {
+  "word": "diagonal",
+  "mnemonic_ko": "dia(가로질러) + gon(각) → 각에서 각으로 대각선"
+ },
+ {
+  "word": "dial",
+  "mnemonic_ko": "dies(날) → 해시계 판, 다이얼"
+ },
+ {
+  "word": "dialect",
+  "mnemonic_ko": "dia + lect(말하다) → 지역 말투, 방언"
+ },
+ {
+  "word": "dialogue",
+  "mnemonic_ko": "dia(사이) + log(말) → 주고받는 말"
+ },
+ {
+  "word": "dialysis",
+  "mnemonic_ko": "dia + lysis(풀다) → 걸러 분리, 투석"
+ },
+ {
+  "word": "diameter",
+  "mnemonic_ko": "dia(가로질러) + meter(재다) → 지름"
+ },
+ {
+  "word": "diamond",
+  "mnemonic_ko": "adamas(정복 안 되는) → 가장 단단한 돌"
+ },
+ {
+  "word": "diaphragm",
+  "mnemonic_ko": "dia(사이) + phragm(막) → 가슴과 배 사이 막"
+ },
+ {
+  "word": "diaspora",
+  "mnemonic_ko": "dia + spora(씨 뿌리다) → 흩어진 사람들"
+ },
+ {
+  "word": "diatribe",
+  "mnemonic_ko": "dia + tribe(문지르다) → 오래 긁어 대는 비난"
+ },
+ {
+  "word": "dictate",
+  "mnemonic_ko": "dict(말하다) → 말해서 받아 적게 하다"
+ },
+ {
+  "word": "dictionary",
+  "mnemonic_ko": "dict(말) + -ary → 말을 모은 사전"
+ },
+ {
+  "word": "diet",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "differ",
+  "mnemonic_ko": "dif(떨어져) + fer(나르다) → 따로 나르다, 다르다"
+ },
+ {
+  "word": "difference",
+  "mnemonic_ko": "differ + -ence → 차이"
+ },
+ {
+  "word": "different",
+  "mnemonic_ko": "differ + -ent → 다른"
+ },
+ {
+  "word": "difficult",
+  "mnemonic_ko": "dif(아니) + fic(하다) → 하기 쉽지 않은"
+ },
+ {
+  "word": "difficulty",
+  "mnemonic_ko": "difficult + -y → 어려움"
+ },
+ {
+  "word": "dilemma",
+  "mnemonic_ko": "di(둘) + lemma(전제) → 두 갈래 진퇴양난"
+ },
+ {
+  "word": "dimorphism",
+  "mnemonic_ko": "di(둘) + morph(모양) → 두 형태"
+ },
+ {
+  "word": "dinner",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "diplomacy",
+  "mnemonic_ko": "diploma(두 번 접은 문서) → 외교"
+ },
+ {
+  "word": "diplomat",
+  "mnemonic_ko": "diploma(공문서) → 공문서 들고 다니는 외교관"
+ },
+ {
+  "word": "direct",
+  "mnemonic_ko": "di + rect(곧은, right) → 곧장 향하게 하다"
+ },
+ {
+  "word": "direction",
+  "mnemonic_ko": "direct + -ion → 방향"
+ },
+ {
+  "word": "director",
+  "mnemonic_ko": "direct + -or → 감독"
+ },
+ {
+  "word": "disagree",
+  "mnemonic_ko": "dis(아니) + agree → 동의하지 않다"
+ },
+ {
+  "word": "disastrous",
+  "mnemonic_ko": "dis(나쁜) + aster(별) → 별이 나쁜 처참한"
+ },
+ {
+  "word": "discharge",
+  "mnemonic_ko": "dis(없앰) + charge(짐) → 짐을 내리다, 방출"
+ },
+ {
+  "word": "disciplinary",
+  "mnemonic_ko": "discipline + -ary → 징계의"
+ },
+ {
+  "word": "discipline",
+  "mnemonic_ko": "discip(배우는 사람, disciple) → 훈련, 규율"
+ },
+ {
+  "word": "disconnect",
+  "mnemonic_ko": "dis(반대) + connect → 연결을 끊다"
+ },
+ {
+  "word": "discount",
+  "mnemonic_ko": "dis(빼다) + count(세다) → 값을 빼 주다"
+ },
+ {
+  "word": "discover",
+  "mnemonic_ko": "dis(벗기다) + cover(덮개) → 덮개를 벗겨 찾다"
+ },
+ {
+  "word": "discreet",
+  "mnemonic_ko": "discern(가려보다)과 같은 뿌리 → 신중한"
+ },
+ {
+  "word": "discretion",
+  "mnemonic_ko": "discern + -tion → 판단 재량"
+ },
+ {
+  "word": "discriminate",
+  "mnemonic_ko": "dis + crimin(가르다) → 갈라서 차별하다"
+ },
+ {
+  "word": "discrimination",
+  "mnemonic_ko": "discriminate + -ion → 차별"
+ },
+ {
+  "word": "discuss",
+  "mnemonic_ko": "dis + cuss(흔들다) → 흔들어 따지다"
+ },
+ {
+  "word": "disgrace",
+  "mnemonic_ko": "dis(없앰) + grace(은총) → 망신"
+ },
+ {
+  "word": "disguise",
+  "mnemonic_ko": "dis(바꿈) + guise(모습) → 모습을 바꾸다"
+ },
+ {
+  "word": "disgust",
+  "mnemonic_ko": "dis(반대) + gust(맛) → 맛이 역겨움"
+ },
+ {
+  "word": "disingenuous",
+  "mnemonic_ko": "dis(아니) + ingenuous(순진한) → 솔직하지 못한"
+ },
+ {
+  "word": "disjointed",
+  "mnemonic_ko": "dis(떨어진) + joint(이음) → 이음이 끊긴"
+ },
+ {
+  "word": "disjunction",
+  "mnemonic_ko": "dis(떨어진) + junction(연결) → 분리"
+ },
+ {
+  "word": "dislike",
+  "mnemonic_ko": "dis(반대) + like → 싫어하다"
+ },
+ {
+  "word": "dislocate",
+  "mnemonic_ko": "dis(떨어진) + locate(놓다) → 제자리를 벗어나다"
+ },
+ {
+  "word": "dismal",
+  "mnemonic_ko": "dies mali(나쁜 날) → 음울한"
+ },
+ {
+  "word": "dismay",
+  "mnemonic_ko": "dis + may(힘, might) → 힘이 빠지는 실망"
+ },
+ {
+  "word": "dismiss",
+  "mnemonic_ko": "dis(떨어져) + miss(보내다) → 내보내다"
+ },
+ {
+  "word": "dismissal",
+  "mnemonic_ko": "dismiss + -al → 해고, 기각"
+ },
+ {
+  "word": "disorder",
+  "mnemonic_ko": "dis(아니) + order(질서) → 무질서, 장애"
+ },
+ {
+  "word": "dispatch",
+  "mnemonic_ko": "dis + patch(묶다) → 묶임을 풀어 보내다"
+ },
+ {
+  "word": "dispense",
+  "mnemonic_ko": "dis + pens(무게 달다) → 달아서 나눠 주다"
+ },
+ {
+  "word": "display",
+  "mnemonic_ko": "dis(펴다) + play(접다, ply) → 펼쳐 보이다"
+ },
+ {
+  "word": "displease",
+  "mnemonic_ko": "dis(아니) + please → 불쾌하게 하다"
+ },
+ {
+  "word": "dispute",
+  "mnemonic_ko": "dis + pute(생각하다) → 따로 생각해 다투다"
+ },
+ {
+  "word": "disrupt",
+  "mnemonic_ko": "dis(떨어져) + rupt(깨다) → 깨서 흩뜨리다"
+ },
+ {
+  "word": "disruption",
+  "mnemonic_ko": "disrupt + -ion → 방해, 혼란"
+ },
+ {
+  "word": "dissent",
+  "mnemonic_ko": "dis(떨어져) + sent(느끼다) → 다르게 느끼는 반대"
+ },
+ {
+  "word": "dissolution",
+  "mnemonic_ko": "dissolve + -tion → 해산, 해체"
+ },
+ {
+  "word": "dissolve",
+  "mnemonic_ko": "dis + solve(풀다) → 풀어 녹이다"
+ },
+ {
+  "word": "distant",
+  "mnemonic_ko": "di + stant(서 있는) → 떨어져 서 있는"
+ },
+ {
+  "word": "distend",
+  "mnemonic_ko": "dis + tend(뻗다) → 사방으로 부풀다"
+ },
+ {
+  "word": "distress",
+  "mnemonic_ko": "di + strict(조이다, stress) → 옥죄는 고통"
+ },
+ {
+  "word": "district",
+  "mnemonic_ko": "di + strict(묶다) → 묶어 나눈 구역"
+ },
+ {
+  "word": "dive",
+  "mnemonic_ko": "dip(담그다)과 같은 뿌리 → 물로 뛰어들다"
+ },
+ {
+  "word": "diversification",
+  "mnemonic_ko": "diversify + -cation → 다양화"
+ },
+ {
+  "word": "diversify",
+  "mnemonic_ko": "diverse(다양한) + -ify → 다양하게 하다"
+ },
+ {
+  "word": "diversion",
+  "mnemonic_ko": "di + vers(돌리다) → 딴 데로 돌림"
+ },
+ {
+  "word": "diversity",
+  "mnemonic_ko": "di + vers(돌다) → 여러 방향, 다양성"
+ },
+ {
+  "word": "divide",
+  "mnemonic_ko": "di + vid(나누다) → 나누다"
+ },
+ {
+  "word": "dividend",
+  "mnemonic_ko": "divide + -end → 나눠 주는 배당금"
+ },
+ {
+  "word": "divine",
+  "mnemonic_ko": "divus(신) → 신의"
+ },
+ {
+  "word": "divorce",
+  "mnemonic_ko": "di + vort(돌리다) → 서로 등 돌림, 이혼"
+ },
+ {
+  "word": "doctor",
+  "mnemonic_ko": "doc(가르치다) → 가르치는 사람, 의사"
+ },
+ {
+  "word": "document",
+  "mnemonic_ko": "doc(가르치다) + -ment → 증거가 되는 문서"
+ },
+ {
+  "word": "documentary",
+  "mnemonic_ko": "document + -ary → 기록물"
+ },
+ {
+  "word": "dog",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "doleful",
+  "mnemonic_ko": "dol(슬픔) + -ful → 슬픈"
+ },
+ {
+  "word": "doll",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dolphin",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "domain",
+  "mnemonic_ko": "domin(주인) → 다스리는 영역"
+ },
+ {
+  "word": "dome",
+  "mnemonic_ko": "domus(집) → 둥근 지붕"
+ },
+ {
+  "word": "domestic",
+  "mnemonic_ko": "domus(집) → 집안의, 국내의"
+ },
+ {
+  "word": "domicile",
+  "mnemonic_ko": "domus(집) → 주소, 거주지"
+ },
+ {
+  "word": "dominant",
+  "mnemonic_ko": "domin(주인) → 지배적인"
+ },
+ {
+  "word": "donate",
+  "mnemonic_ko": "don(주다) → 기부하다"
+ },
+ {
+  "word": "donation",
+  "mnemonic_ko": "donate + -ion → 기부"
+ },
+ {
+  "word": "donor",
+  "mnemonic_ko": "don(주다) + -or → 기증자"
+ },
+ {
+  "word": "dorm",
+  "mnemonic_ko": "dormitory의 줄임 → 기숙사"
+ },
+ {
+  "word": "dormitory",
+  "mnemonic_ko": "dorm(자다) + -itory(장소) → 잠자는 곳"
+ },
+ {
+  "word": "double",
+  "mnemonic_ko": "du(둘) → 두 배의"
+ },
+ {
+  "word": "doubt",
+  "mnemonic_ko": "dub(둘) → 두 마음, 의심"
+ },
+ {
+  "word": "doubtful",
+  "mnemonic_ko": "doubt + -ful → 의심스러운"
+ },
+ {
+  "word": "down",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dowry",
+  "mnemonic_ko": "dot(주다, donate) → 신부가 가져가는 지참금"
+ },
+ {
+  "word": "drama",
+  "mnemonic_ko": "dran(행하다) → 행동으로 보여주는 극"
+ },
+ {
+  "word": "drape",
+  "mnemonic_ko": "drap(천) → 천을 걸치다"
+ },
+ {
+  "word": "draw",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "drawing",
+  "mnemonic_ko": "draw + -ing → 그림"
+ },
+ {
+  "word": "dress",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dressing",
+  "mnemonic_ko": "dress + -ing → 드레싱, 붕대"
+ },
+ {
+  "word": "drink",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "drive",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "drop",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dry",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dubious",
+  "mnemonic_ko": "dub(둘) → 두 마음이 드는 의심스러운"
+ },
+ {
+  "word": "duchy",
+  "mnemonic_ko": "duke(공작) + -y → 공작령"
+ },
+ {
+  "word": "duck",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "duct",
+  "mnemonic_ko": "duct(이끌다) → 이끄는 관"
+ },
+ {
+  "word": "duke",
+  "mnemonic_ko": "dux(지도자, duct) → 이끄는 공작"
+ },
+ {
+  "word": "dyad",
+  "mnemonic_ko": "dy(둘) + -ad → 두 개 한 쌍"
+ },
+ {
+  "word": "dynamic",
+  "mnemonic_ko": "dynam(힘) → 힘 있는, 역동적인"
+ },
+ {
+  "word": "dynamism",
+  "mnemonic_ko": "dynam(힘) + -ism → 역동성"
+ },
+ {
+  "word": "dynamite",
+  "mnemonic_ko": "dynam(힘) + -ite → 힘센 폭약"
+ },
+ {
+  "word": "dynamo",
+  "mnemonic_ko": "dynam(힘) → 힘을 만드는 발전기"
+ },
+ {
+  "word": "dynasty",
+  "mnemonic_ko": "dynast(힘 있는 자) → 대대로 권력 잡은 왕조"
+ },
+ {
+  "word": "dysentery",
+  "mnemonic_ko": "dys(나쁜) + enter(장) → 장이 탈 난 이질"
+ },
+ {
+  "word": "dyslexia",
+  "mnemonic_ko": "dys(어려운) + lex(말, 읽기) → 읽기 장애"
+ },
+ {
+  "word": "dyspepsia",
+  "mnemonic_ko": "dys(나쁜) + peps(소화) → 소화불량"
+ },
+ {
+  "word": "dysphoria",
+  "mnemonic_ko": "dys(나쁜) + phor(견디다) → 불쾌감"
+ },
+ {
+  "word": "dysplasia",
+  "mnemonic_ko": "dys(나쁜) + plas(형성) → 형성 이상"
+ },
+ {
+  "word": "dystopia",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "dystrophy",
+  "mnemonic_ko": "dys(나쁜) + troph(영양) → 영양 이상, 위축증"
+ },
+ {
+  "word": "eager",
+  "mnemonic_ko": "acer(날카로운) → 몸이 달아 열렬한"
+ },
+ {
+  "word": "easement",
+  "mnemonic_ko": "ease(편하게) + -ment → 통행권 같은 편의 권리"
+ },
+ {
+  "word": "eat",
+  "mnemonic_ko": null
+ },
+ {
+  "word": "eclipse",
+  "mnemonic_ko": "ec(밖) + lipse(떠나다) → 빛이 떠나가는 식"
+ },
+ {
+  "word": "ecological",
+  "mnemonic_ko": "eco(집, 환경) + logy → 생태의"
+ },
+ {
+  "word": "ecology",
+  "mnemonic_ko": "eco(집) + logy(학문) → 생태학"
+ },
+ {
+  "word": "ecstasy",
+  "mnemonic_ko": "ec(밖) + stasy(서다) → 제정신 밖에 선 황홀"
+ },
+ {
+  "word": "ectomorph",
+  "mnemonic_ko": "ecto(바깥) + morph(모양) → 마른 체형"
+ },
+ {
+  "word": "editorial",
+  "mnemonic_ko": "editor(편집자) + -ial → 사설"
+ },
+ {
+  "word": "educate",
+  "mnemonic_ko": "e(밖) + duc(이끌다) → 능력을 끌어내다"
+ },
+ {
+  "word": "education",
+  "mnemonic_ko": "educate + -ion → 교육"
+ }
+]

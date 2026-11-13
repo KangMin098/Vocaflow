@@ -1,0 +1,592 @@
+{
+ "checked": 2640,
+ "rewritten": 17,
+ "nulled": 93,
+ "reviewer": "ai_review (independent Claude subagent)",
+ "changes": [
+  {
+   "word": "advance",
+   "action": "rewritten",
+   "reason": "false/misleading etymology",
+   "before": "ad(앞) → avant(앞으로) → 앞으로 나아가다",
+   "after": "avant(앞으로, 아방가르드) → 앞으로 나아가다"
+  },
+  {
+   "word": "decor",
+   "action": "rewritten",
+   "reason": "false/misleading etymology",
+   "before": "decorate(꾸미다)의 줄임 → 실내 장식",
+   "after": "decorate(꾸미다)와 같은 뿌리 → 실내 장식"
+  },
+  {
+   "word": "ejaculate",
+   "action": "nulled",
+   "reason": "sensitive/sexual word for middle-high school learners"
+  },
+  {
+   "word": "main",
+   "action": "rewritten",
+   "reason": "false/misleading etymology",
+   "before": "magnus(큰)와 연결 → 주된",
+   "after": "might(힘)와 같은 뿌리 → 힘 있는, 주된"
+  },
+  {
+   "word": "necrophilia",
+   "action": "nulled",
+   "reason": "sensitive/sexual word for middle-high school learners"
+  },
+  {
+   "word": "paedophile",
+   "action": "nulled",
+   "reason": "sensitive/sexual word for middle-high school learners"
+  },
+  {
+   "word": "patrol",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "'패트롤' 카 → 동네를 돌며 지키는 경찰차",
+   "after": "patrouiller(진흙길을 밟고 다니다) → 돌며 순찰하다"
+  },
+  {
+   "word": "pave",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "pavement(포장도로)의 pave → 길을 덮어 깔다",
+   "after": "pavire(다져 두드리다) → 길을 다져 깔다"
+  },
+  {
+   "word": "peculiar",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "peculiar → 남과 다른 '특유의' 모습이 이상해 보임",
+   "after": "pecu(가축, 재산) → 제 것만의 특유한 → 별난"
+  },
+  {
+   "word": "pepper",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "'페퍼' 스프레이 → 맵고 따가운 후추",
+   "after": "산스크리트 pippali(후추 열매) → 후추"
+  },
+  {
+   "word": "perch",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "perch → 새가 나뭇가지 위에 살짝 앉는 모습",
+   "after": "pertica(장대) → 장대 위에 내려앉다"
+  },
+  {
+   "word": "period",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "'피리어드'(마침표) → 끝까지 이어지는 한 구간",
+   "after": "peri(빙 둘러)+hodos(길) → 한 바퀴 도는 기간"
+  },
+  {
+   "word": "philander",
+   "action": "nulled",
+   "reason": "sensitive/sexual word for middle-high school learners"
+  },
+  {
+   "word": "pirate",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "'파이럿' 영화 → 바다 도둑, 남의 것 훔쳐 복제",
+   "after": "peiran(덮치다, 시도하다) → 바다에서 덮치는 해적"
+  },
+  {
+   "word": "please",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "please → 상대를 기쁘게 해 달라는 부탁",
+   "after": "placere(마음에 들다, pleasant) → 기쁘게 하다"
+  },
+  {
+   "word": "plunge",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "plunge → '풍덩' 물속으로 뛰어들다",
+   "after": "plumb(납추)와 같은 뿌리 → 납추처럼 풍덩 뛰어들다"
+  },
+  {
+   "word": "point",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "'포인트' → 콕 집은 점, 요점, 점수",
+   "after": "punct(찌르다, punctual) → 콕 찍은 점"
+  },
+  {
+   "word": "pool",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "post",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "press",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "price",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "print",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "prompt",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "pulse",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "puppet",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "push",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "puzzle",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "queue",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "race",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "raid",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "range",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "rate",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "rest",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "ring",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "roar",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "roll",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "room",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "root",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "round",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "run",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "sale",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "save",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "scan",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "scar",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "score",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "seal",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "season",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "second",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "series",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "set",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "sewer",
+   "action": "rewritten",
+   "reason": "false/misleading etymology",
+   "before": "sew(물을 빼다) → 더러운 물이 빠지는 관",
+   "after": "ex(밖)+aqua(물) → 물을 밖으로 빼는 하수도"
+  },
+  {
+   "word": "sharp",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "shell",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "shoot",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "shop",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "short",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "show",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "side",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "sign",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "single",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "size",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "skillet",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "slide",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "smart",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "smile",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "snack",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "soar",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "soar → 새가 하늘로 '쏴' 치솟다",
+   "after": "ex(밖)+aura(공기) → 공중으로 치솟다"
+  },
+  {
+   "word": "soft",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "sound",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "spring",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "square",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "squeeze",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "start",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "stick",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "still",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "stock",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "stop",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "store",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "strain",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "strain → 줄을 팽팽히 당기다",
+   "after": "string(조이다, strict)와 같은 뿌리 → 팽팽히 당기다"
+  },
+  {
+   "word": "strap",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "stress",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "strike",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "stuff",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "style",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "swallow",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "swim",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "swing",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "tackle",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "taste",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "through",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "ticket",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "tight",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "tile",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "total",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "tough",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "tour",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "track",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "traffic",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "trip",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "try",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "turn",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "valve",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "voluptuous",
+   "action": "nulled",
+   "reason": "sensitive/sexual word for middle-high school learners"
+  },
+  {
+   "word": "walk",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "wander",
+   "action": "rewritten",
+   "reason": "restated meaning or weak sound pun",
+   "before": "wander → 'wonder'와 비슷, 이리저리 헤매다",
+   "after": "wend(가다)와 같은 뿌리 → 이리저리 헤매다"
+  },
+  {
+   "word": "wave",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "web",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "wild",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "win",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  },
+  {
+   "word": "wing",
+   "action": "nulled",
+   "reason": "loanword/sound restatement of meaning only"
+  }
+ ]
+}
