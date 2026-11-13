@@ -12,9 +12,11 @@
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu as MenuIcon, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
 import { useUser } from '@/hooks/useAuth'
+import { track } from '@/lib/analytics/client'
 
 import { PILL } from '../pill'
 import { LogoMark } from './LogoMark'
@@ -49,6 +51,7 @@ export function SiteHeader() {
   // 기존 세션 읽기(useUser · 쿠키 세션)만 쓴다 — 레이아웃은 정적으로 남고, 로그인 상태는 클라이언트에서 갈아 끼운다.
   // 확인 전(isLoading)에는 공개 기본값(로그인 · 가입)을 그대로 보여 준다.
   const { isAuthenticated } = useUser()
+  const pathname = usePathname()
 
   const close = useCallback(() => setOpen(null), [])
   const hoverOpen = (id: Menu['id']) => {
@@ -71,7 +74,11 @@ export function SiteHeader() {
   return (
     <header ref={root} className="sticky top-0 z-40 bg-[var(--bg)]" onMouseLeave={hoverClose}>
       {/* 공지 띠 — 참조 「NEW! … [Get the guide]」(짙은 보라 · 크림 글자 · 흰 알약). 띠 전체가 누르는 자리(44px). */}
-      <Link href="/fit" className={`flex min-h-[44px] items-center justify-center gap-3 bg-[var(--deep-ink)] px-4 text-center font-display text-[13.5px] font-[500] text-[var(--on-deep)] ${FOCUS}`}>
+      <Link
+        href="/fit"
+        // 랜딩(/)의 띠 「진단 해보기」도 랜딩 CTA 다(E03 — 6번 눌러도 0건이었다). 다른 공개 화면의 띠는 랜딩 퍼널이 아니라 세지 않는다.
+        onClick={() => { if (pathname === '/') track({ name: 'landing_cta_clicked', props: { target: 'fit' } }) }}
+        className={`flex min-h-[44px] items-center justify-center gap-3 bg-[var(--deep-ink)] px-4 text-center font-display text-[13.5px] font-[500] text-[var(--on-deep)] ${FOCUS}`}>
         <span className="break-keep">새로 · 로그인 없이, 읽을 글에서 내가 아는 단어 비율을 재 보세요</span>
         <span className="hidden shrink-0 rounded-full bg-[var(--on-deep)] px-3 py-1 text-[12.5px] font-[700] text-[var(--deep-ink)] sm:inline">진단 해보기</span>
       </Link>

@@ -69,8 +69,19 @@ function LoginForm() {
   //   전역 signOut 이 B 를 내보냈다. 늦게 온 A 의 실패는 지금 신원 · 세대 · 수명이 그대로일 때만 처리한다.
   const mountedRef = useRef(true)
   const authGenRef = useRef(0)
+  // 하이드레이션 전에는 onSubmit 이 붙지 않아 기본 POST 제출이 화면을 새로 띄우고 입력을 지웠다(E03 · 재방문 5회 중 4회).
+  //   연결 전에는 제출 단추를 비활성(aria-busy)으로 둔다 — 비활성 기본 단추는 Enter 암묵 제출도 막는다.
+  //   연결 직전에 친 글자 · 자동 완성은 DOM 에만 있다 — 첫 재렌더가 제어 값('')으로 덮기 전에 state 로 옮긴다(실측: updateInput 이 지웠다).
+  const [ready, setReady] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
   useEffect(() => {
     mountedRef.current = true
+    const fields = formRef.current?.elements
+    const typedEmail = (fields?.namedItem('email') as HTMLInputElement | null)?.value
+    const typedPassword = (fields?.namedItem('password') as HTMLInputElement | null)?.value
+    if (typedEmail) setEmail(typedEmail)
+    if (typedPassword) setPassword(typedPassword)
+    setReady(true)
     const { data } = createClient().auth.onAuthStateChange((event) => {
       if (event !== 'INITIAL_SESSION' && event !== 'TOKEN_REFRESHED') authGenRef.current += 1
     })
@@ -246,7 +257,7 @@ function LoginForm() {
 
       {/* ── 폼 ── */}
       {/* method="post" — 하이드레이션 전 기본 제출이 GET 이면 이메일 · 비밀번호가 주소창 · 기록에 남는다 */}
-      <form method="post" onSubmit={handleSubmit} className="space-y-s-4">
+      <form ref={formRef} method="post" onSubmit={handleSubmit} className="space-y-s-4">
         {/* 이메일 */}
         <FormField label="이메일" required error={emailError}>
           {(props) => (
@@ -264,59 +275,67 @@ function LoginForm() {
           )}
         </FormField>
 
-        {/* 비밀번호 */}
-        <FormField
-          label="비밀번호"
-          required
-          error={passwordError}
-          hint={
-            <Link
-              href="/reset-password"
-              /* 73×13 이었다 — 44px 미만 탭 대상이었다(CLAUDE.md 절대 금지 · 실측 390px). 비밀번호를 잊은 사람이 누르는 유일한 길이다. */
-              className="inline-flex min-h-[44px] items-center font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p"
-            >
-              비밀번호 찾기
-            </Link>
-          }
-        >
-          {(props) => (
-            <Input
-              type="password"
-              placeholder="비밀번호 입력"
-              prefix={<Lock size={16} />}
-              showPasswordToggle
-              state={passwordError ? 'error' : 'default'}
-              name="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              {...props}
-            />
-          )}
-        </FormField>
-
-        {/* CTA */}
-        <button
-          type="submit"
-          // disabled 는 누른 버튼에서 키보드 초점을 빼앗아 body 로 떨어뜨린다(T-0468) — 중복 제출은 handleSubmit 의 inflight 가 막는다
-          aria-disabled={loading || undefined}
-          className={`group relative mt-s-2 flex h-12 w-full items-center justify-center gap-s-2 rounded-md bg-p font-display text-sm font-semibold tracking-[-0.005em] text-[var(--on-p)] shadow-sm transition-all duration-normal hover:bg-p-hover hover:shadow-md active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-not-allowed aria-disabled:opacity-60`}
-        >
-          {loading ? (
-            <>
-              <span className="border-current/30 h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-t-current" />
-              <span>로그인 중...</span>
-            </>
-          ) : (
-            <>
-              <span>로그인</span>
-              <ArrowRight
-                size={16}
-                className="transition-transform duration-normal group-hover:translate-x-0.5"
+        {/* 비밀번호 + 로그인 — 「비밀번호 찾기」는 DOM 상 로그인 단추 뒤에 두고(탭 순서: 이메일 → 비밀번호 → 로그인 → 비밀번호 찾기),
+            보이는 자리는 예전처럼 비밀번호 라벨 줄 오른쪽이다(E03: 라벨 옆 DOM 이라 이메일 다음 Tab 이 재설정 링크로 갔다). */}
+        <div className="relative space-y-s-4">
+          {/* 비밀번호 */}
+          <FormField
+            label="비밀번호"
+            required
+            error={passwordError}
+          >
+            {(props) => (
+              <Input
+                type="password"
+                placeholder="비밀번호 입력"
+                prefix={<Lock size={16} />}
+                showPasswordToggle
+                state={passwordError ? 'error' : 'default'}
+                name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                {...props}
               />
-            </>
-          )}
-        </button>
+            )}
+          </FormField>
+          <button
+            type="submit"
+            // disabled 는 누른 버튼에서 키보드 초점을 빼앗아 body 로 떨어뜨린다(T-0468) — 중복 제출은 handleSubmit 의 inflight 가 막는다
+            aria-disabled={loading || undefined}
+            // 하이드레이션 전에만 진짜 disabled — 이때는 누를 초점도 없고, 기본 POST 제출(입력 소실)을 막는 것이 목적이다
+            disabled={!ready}
+            aria-busy={!ready || undefined}
+            className={`group relative mt-s-2 flex h-12 w-full items-center justify-center gap-s-2 rounded-md bg-p font-display text-sm font-semibold tracking-[-0.005em] text-[var(--on-p)] shadow-sm transition-all duration-normal hover:bg-p-hover hover:shadow-md active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-disabled:cursor-not-allowed aria-disabled:opacity-60 disabled:cursor-wait disabled:opacity-60`}
+          >
+            {!ready ? (
+              <>
+                <span className="border-current/30 h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-t-current" aria-hidden />
+                <span>준비 중...</span>
+              </>
+            ) : loading ? (
+              <>
+                <span className="border-current/30 h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-t-current" />
+                <span>로그인 중...</span>
+              </>
+            ) : (
+              <>
+                <span>로그인</span>
+                <ArrowRight
+                  size={16}
+                  className="transition-transform duration-normal group-hover:translate-x-0.5"
+                />
+              </>
+            )}
+          </button>
+          <Link
+            href="/reset-password"
+            /* 44px 탭 대상 유지(CLAUDE.md 절대 금지 · 실측 390px). 라벨 줄(약 20px) 가운데에 맞춰 위로 12px 올린다. */
+            className="absolute right-0 top-[-12px] !mt-0 inline-flex min-h-[44px] items-center font-display text-[11px] font-[600] tracking-[0.04em] text-t3 transition-colors duration-normal hover:text-p focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+          >
+            비밀번호 찾기
+          </Link>
+        </div>
 
         {/* 푸터 — 세션은 Supabase refresh token 이 자동 연장한다 (별도 "로그인 유지" 토글 없음) */}
         <p className="pt-s-2 text-center font-display text-[11px] font-[600] tracking-[0.04em] text-t3">
