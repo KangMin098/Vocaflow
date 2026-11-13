@@ -42,6 +42,12 @@ const PUBLIC: ReadonlyArray<{ route: string; why: string }> = [
   { route: 'fit', why: '공개 진단 — 가치 확인 앞에 로그인을 두지 않는다 (CLAUDE.md D1)' },
   { route: 'lcp/process', why: 'pg_cron 워커 경로 — X-LCP-Token 으로만 연다' },
   {
+    route: 'vocab/[setId]/wordlist',
+    why:
+      'CC BY-SA 4.0 동일조건변경허락 의무 이행 — 발행된 세트 중 BY-SA 출처가 있는 것만 표제어 목록 CSV(뜻·예문 없음)를 ' +
+      '내준다. 원천 도서·지문 게이트(isDerivedSetSourceServable)를 통과하지 못하면 404. 라이선스상 접근 제한·DRM 을 둘 수 없다.',
+  },
+  {
     route: 'vocab/[setId]/spread',
     why:
       '공개 단어장 서가의 상세 시트 — `/library` 카탈로그는 비로그인 공개다. service-role 로 ' +
