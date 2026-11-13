@@ -154,8 +154,8 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
         resource={{
           type: 'vocab',
           label: '내 단어 · 오늘 복습할 차례',
-          // "오늘 N개" 는 due 처방처럼 읽히지만 이 큐는 due 필터가 아니라 급한 순 상한이다
-          // (study-queries.fetchStudyVocabularies). 문구를 동작에 맞춘다.
+          // 큐: due 복습 → 새 카드(상한) → 둘 다 없을 때만 미래 카드 (lib/flashcard/hub-words).
+          // 문구를 동작에 맞춘다.
           position: `급한 순 ${words.length}개`,
           href: '/wordvault',
         }}
