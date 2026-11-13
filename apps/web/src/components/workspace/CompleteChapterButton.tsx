@@ -98,14 +98,19 @@ export function CompleteChapterButton({
     );
   }
 
+  // 완료 직후 router.refresh() 가 읽기 화면의 계정 확인(checking)을 거쳐 이 버튼을 다시 마운트하면 phase 가 사라진다
+  //   (2026-11-13 실브라우저 실측 — 「완료!」 뒤 ~1.8초에 링크가 꺼졌다). 이미 완료한 장도 이어 갈 연습을 그대로 보인다.
   if (isAlreadyCompleted) {
     return (
-      <span
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--learn-known-light)] px-3 font-display text-[12px] font-[700] text-[var(--learn-known-ink)]"
-        role="status"
-      >
-        <Check size={14} aria-hidden />
-        완료됨
+      <span className="inline-flex flex-wrap items-center gap-2">
+        <span
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-sm)] bg-[var(--learn-known-light)] px-3 font-display text-[12px] font-[700] text-[var(--learn-known-ink)]"
+          role="status"
+        >
+          <Check size={14} aria-hidden />
+          완료됨
+        </span>
+        <ChapterFollowUpLinks followUps={followUps} />
       </span>
     );
   }
