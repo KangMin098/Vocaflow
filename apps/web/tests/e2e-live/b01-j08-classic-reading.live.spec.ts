@@ -32,8 +32,10 @@ const J08_ENABLED = liveRunEnabled() && process.env.B01_J08_RUN === '1'
 if (!J08_ENABLED) test.skip(true, `${LIVE_SKIP_REASON} + B01_J08_RUN=1`)
 
 /** 승인된 J08 작품 — Pride and Prejudice(61장). 다른 도서는 담지 않는다. */
-const BOOK_ID = 'ac506006-6147-4d23-8dba-72698eb7e9ae'
-const EXPECTED_CHAPTERS = 61
+// 2026-11-13: Pride and Prejudice 가 계보 불일치로 비공개(Cycle 8 승인)된 뒤 대체 고전으로 재검증할 수 있게 env 로 바꿀 수 있다
+// (J08_BOOK_ID · J08_CHAPTERS — 공개·copyright_safe_in_kr·source_fetched_at 있는 도서만). 기본값은 원래 승인 도서.
+const BOOK_ID = process.env.J08_BOOK_ID ?? 'ac506006-6147-4d23-8dba-72698eb7e9ae'
+const EXPECTED_CHAPTERS = Number(process.env.J08_CHAPTERS ?? 61)
 
 /** 학습자에게 보이면 안 되는 출처 문구(대소문자 무시). */
 const FORBIDDEN_RIGHTS_TEXT = [/project gutenberg/i, /gutenberg\.org/i, /start of the project/i, /\*\*\* end of/i] as const
@@ -135,13 +137,13 @@ test.describe('B01-J08 고전 작품(Pride and Prejudice) 읽기 → 장 완료 
         await enrollButton.click()
         await page.waitForURL(/\/text\/[^/?]+/, { timeout: 60_000 })
         enrolled = true
-        await evidence.step(page, 'enrolled', { bookId: BOOK_ID, note: 'enroll_library_book RPC 1회 — texts +61(서버 RPC 안, SQL 로 확인)' })
+        await evidence.step(page, 'enrolled', { bookId: BOOK_ID, note: `enroll_library_book RPC 1회 — texts +${EXPECTED_CHAPTERS}(서버 RPC 안, SQL 로 확인)` })
       }
 
       // ── 3. 현재 장(이어 읽기 대상) ──
       const textId1 = textIdFromUrl(page.url())
       const header1 = await readReaderHeader(page)
-      expect(header1.total, '도서 장 수가 승인된 61장과 다르다').toBe(EXPECTED_CHAPTERS)
+      expect(header1.total, `도서 장 수가 기대한 ${EXPECTED_CHAPTERS}장과 다르다`).toBe(EXPECTED_CHAPTERS)
       const listBefore = await readChapterList(page)
       await evidence.step(page, 'chapter-open', { textId: textId1, header: header1, chapters: listBefore.length })
       await checkRightsText(page, 'reader-chapter', evidence, rights)

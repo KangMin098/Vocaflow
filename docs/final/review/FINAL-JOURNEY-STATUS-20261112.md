@@ -17,3 +17,10 @@
 ## 남은 필수
 - **외부**: B05 실기기 확인(사람) · J01 유료화 시 평가원 이용 조건 재확인.
 - 코드로 해결할 필수 결함: 확인된 것 없음.
+
+## 2026-11-13 갱신
+
+- J08: 「Pride and Prejudice」는 Cycle 8(사용자 승인, 재수집 불일치 61→60장) 으로 비공개 — 학습자 서가에 회수됨 표시. 대체 공개 고전 「Death Comes for the Archbishop」(619f05cb · 9장 · standard_ebooks · copyright_safe_in_kr · source_fetched_at 있음)로 재검증 8/8 PASS(받기→1장 완료→재조회→이어 읽기→서가 1/9→B 경계→PG 문구 0). 러너는 J08_BOOK_ID·J08_CHAPTERS 로 도서 지정.
+- J02·J04: 현재 main 에서 재실행 PASS(J02 Le Morte d'Arthur 2장 · J04 제출·영수증·재진입·B 경계). J04 첫 글 목표 단추 하이드레이션 전 무반응 수정.
+- J06: EchoMatch 녹음 시작 실패 안내 수정(코드·단위 테스트). B05 실기기 확인은 여전히 사람 몫.
+- J05·받아쓰기 복구: 코드 리뷰·단위 650 통과, 브라우저 미확인.
