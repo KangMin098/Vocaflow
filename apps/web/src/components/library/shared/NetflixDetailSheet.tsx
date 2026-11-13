@@ -467,6 +467,9 @@ function BookBody({ v }: { v: BookVariant }) {
 
       {(v.ageBand || v.genreNorm || v.estCefr) && (
         <Section title="큐레이터 추정">
+          <p className="mb-2 break-keep font-body text-[12px] leading-[1.6] text-[var(--t2)]">
+            큐레이터가 책을 살펴보고 어림한 값이에요. CEFR은 영어 실력을 A1(처음)부터 C2(아주 능숙)까지 여섯 단계로 나눈 국제 기준이에요.
+          </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px]">
             {v.genreNorm && (
               <span>
@@ -492,6 +495,9 @@ function BookBody({ v }: { v: BookVariant }) {
 
       {v.estBasis && (
         <Section title="V-Level 추정 근거">
+          <p className="mb-2 break-keep font-body text-[12px] leading-[1.6] text-[var(--t2)]">
+            V-Level은 Vocaflow가 단어 난이도로 매긴 단계예요. 숫자가 클수록 어려운 단어가 많아요. 아래는 이 단계로 본 이유예요.
+          </p>
           <p className="font-body text-[12px] italic leading-[1.6] text-[var(--t2)]">
             {v.estBasis}
           </p>
@@ -707,7 +713,7 @@ function IPlusOneRow({
       </div>
       <p className="mt-1.5 font-body text-[11px] leading-relaxed text-[var(--t2)]">
         {fit.tier === 'ideal'
-          ? '모르는 단어가 적당해서 맥락으로 익히기 좋아요 (i+1).'
+          ? '모르는 단어가 적당해서 맥락으로 익히기 좋아요.'
           : fit.tier === 'easy'
             ? '대부분 아는 단어라 편하게 읽혀요.'
             : fit.tier === 'challenge'

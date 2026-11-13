@@ -279,7 +279,8 @@ export default async function LibraryBooksPage({
       const e = enrollmentByBook.get(b.id) ?? null;
       let enrollState: 'not_enrolled' | 'enrolled' | 'in_progress' | 'completed' = 'not_enrolled';
       let ctaHref = `/library/books/${b.id}`;
-      let ctaLabel = '미리보기';
+      // 미등록 — 목적지(도서 입구)에서 「내 학습에 추가」로 시작한다. 그 행동을 이름에 드러낸다(E03 #7).
+      let ctaLabel = '미리보고 내 학습에 추가';
       let progressPct = 0;
       if (e && e.total > 0) {
         progressPct = Math.round((e.completed / e.total) * 100);
@@ -426,7 +427,7 @@ export default async function LibraryBooksPage({
         <AreaHero
           kicker="서가 · 영어 원서"
           title={MATERIAL_LABEL.book}
-          sub="큐레이션된 영어 원서 — i+1 수준에 맞춘 도서를 추천해드려요."
+          sub="큐레이션된 영어 원서 — 지금 실력보다 한 걸음 위 수준의 도서를 추천해드려요."
           tile="tile-books"
           desktopScene="scene-library-v4"
           desktopSub="읽고 싶은 책을 골라보세요."
