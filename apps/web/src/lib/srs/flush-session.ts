@@ -21,6 +21,10 @@ import type { FlushItem, ScopedFlushOutcome } from './flush-types';
 
 let subscribed = false;
 
+/** 같은 이탈에서 겹쳐 불린 전송을 한 번으로 묶는 창(ms) — flushOnLeave 참조 */
+const LEAVE_DEDUPE_MS = 5000;
+let lastLeave: { body: string; at: number } | null = null;
+
 /**
  * 지금 로그인한 계정을 브라우저 세션(쿠키)에서 읽어 큐 주인으로 두고, 계정 전환(다른 탭 로그인 · 로그아웃)을 구독해
  * 늘 지금 값으로 유지한다. 읽지 못하면 주인을 비운다(보류) — 이전 주인을 쓰지 않는다(T-0172 r1 P1-3).
@@ -140,12 +144,18 @@ export async function flushScopedPending(
  * (vocabulary_id, attempted_at) 로 걸러 duplicated 로 ACK 한다 — 이중 적용은 없다(`lib/srs/flush-actions.ts`).
  * 동기 경로라 주인은 이미 정해진 값(`flushPendingSession` 이 진입 때 정함)을 쓴다 — 모르면 보내지 않는다.
  */
-export function flushOnLeave(): void {
+export function flushOnLeave(now: number = Date.now()): void {
   if (typeof window === 'undefined') return;
   if (!getSrsQueueOwner()) return;
   const items = toItems(getPendingResults());
   if (items.length === 0) return;
   const body = JSON.stringify({ items });
+  // 한 번 떠날 때 이 함수는 여러 번 불린다(언마운트 · visibilitychange hidden · pagehide 가 같은 순간에 겹친다).
+  //   같은 큐를 동시에 두 번 보내면 서버의 멱등 가드(읽고-쓰기)가 경합으로 둘 다 통과해 learning_records 가 두 줄 생겼다
+  //   (E03 합성 코호트 실측 2026-11-13: 전체 이동으로 떠난 2장 → 4줄). 같은 본문은 짧은 창 안에서 한 번만 보낸다.
+  //   큐는 여전히 지우지 않으므로, 이 전송이 실패해도 다음 진입의 확인 전송이 다시 보낸다.
+  if (lastLeave && lastLeave.body === body && now - lastLeave.at < LEAVE_DEDUPE_MS) return;
+  lastLeave = { body, at: now };
 
   let sent = false;
   try {

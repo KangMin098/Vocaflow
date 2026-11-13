@@ -154,6 +154,26 @@ describe('떠나는 순간 전송', () => {
     expect(store.getPendingResults().map((p) => p.word)).toEqual(['develop', 'achieve'])
   })
 
+  it('한 번 떠날 때 겹쳐 불려도(언마운트 · hidden · pagehide) 같은 큐는 한 번만 보낸다', async () => {
+    // E03 합성 코호트 실측(2026-11-13): 동시 두 전송이 서버 멱등 가드를 경합으로 통과해 learning_records 가 두 줄 생겼다.
+    const store = await import('../session-storage')
+    store.setSrsQueueOwner('user-1')
+    store.pushPendingResult(item('develop', '2026-09-05T02:00:00.000Z'))
+    const { flushOnLeave } = await import('../flush-session')
+    const t = Date.parse('2026-11-13T05:11:50.000Z')
+    flushOnLeave(t)
+    flushOnLeave(t + 5)
+    flushOnLeave(t + 40)
+    expect(beaconCalls).toHaveLength(1)
+    // 큐가 바뀌면(새 평가) 바로 보낸다
+    store.pushPendingResult(item('achieve', '2026-09-05T02:00:01.000Z'))
+    flushOnLeave(t + 100)
+    expect(beaconCalls).toHaveLength(2)
+    // 창이 지나면 같은 큐도 다시 보낸다(앞 전송이 실패했을 수 있다 — 큐는 남아 있다)
+    flushOnLeave(t + 100 + 6000)
+    expect(beaconCalls).toHaveLength(3)
+  })
+
   it('빈 큐면 아무것도 보내지 않는다', async () => {
     const { flushOnLeave } = await import('../flush-session')
     flushOnLeave()
