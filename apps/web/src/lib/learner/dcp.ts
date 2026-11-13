@@ -101,7 +101,14 @@ export interface ErrorCauseDef {
   /**
    * 존재하는 라우트만 — 없으면 tip 만(허위 링크 금지).
    * structure → 문장 배열·삽입(DCP) · inference → 「주장과 근거」 연습(/csat/practice).
-   * parsing(문장 끊어 읽기) · timing(시간 재기) 연습 화면은 아직 없다 — null 유지.
+   * parsing · timing 은 null 유지(2026-11-13 기존 화면 조사 결과 맞는 목적지 없음):
+   * - parsing: 구절 역할 짚기(MeaningSupportPanel, `/csat/item/[slug]`)는 특정 기출 문항 slug 가
+   *   있어야 열리고 DCP 문항(기사 문단)과 연결 키가 없다. `/text/[id]` 의 wpm 은 읽기 시간 추정뿐
+   *   끊어 읽기 기능이 아니며, `/practice` 의 Syntax 는 지금 이 DCP 화면 자체다.
+   * - timing: 실제 카운트다운은 ScriptQuiz(문항당 30초)뿐인데 자기 스크립트 기반 회상 퀴즈라
+   *   지문 단위 독해 속도 훈련이 아니고, 독해 시간 측정(reading fluency) 화면은 없다.
+   * error_cause 는 attempt 에 기록만 되고 다른 화면이 읽지 않는다(article-practice-activity 도 제외) —
+   * tip 이 기록과 어긋날 곳이 없다.
    */
   href: string | null
 }
