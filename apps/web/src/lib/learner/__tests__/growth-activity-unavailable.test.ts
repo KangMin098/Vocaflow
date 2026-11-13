@@ -17,6 +17,7 @@ vi.mock('@/lib/learner/today-status-query', () => ({
   fetchDcpDoneToday: vi.fn(async () => false),
   fetchReadDoneToday: vi.fn(async () => false),
   fetchCheckDoneToday: vi.fn(async () => false),
+  fetchListenDoneToday: vi.fn(async () => false),
 }))
 vi.mock('@/lib/learner/library-reach', () => ({
   fetchLevelReach: vi.fn(async () => ({ vLevel: null, open: 0, stretch: 0, total: 0 })),

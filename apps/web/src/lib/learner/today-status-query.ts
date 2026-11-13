@@ -127,16 +127,35 @@ export const fetchReadDoneToday = cache(async (): Promise<boolean> => {
   } = await client.auth.getUser()
   if (!user) return false
 
-  const lc = client as unknown as SupabaseClient
-  const { data } = await lc
+  return readDoneSince(client as unknown as SupabaseClient, user.id, kstTodayStartUtcIso())
+})
+
+/**
+ * 읽기 증거 두 갈래 — ① `reading_sessions.started_at` ② 오늘 「이 장 완료」로 닫은 장(`texts.status`).
+ *
+ * ②가 필요한 이유(2026-11-13 실브라우저 실측): 장 진입 때 `personalizeChapter` 가 만드는
+ * `reading_sessions` 는 `pending` · `started_at = null` 로만 남고, 저장소에 그 값을 채우는 쓰기가 없다.
+ * 그래서 진단 뒤 새 학습자가 장을 끝까지 읽고 「이 장 완료」를 눌러도 /hub 의 Read 가 「지금 할 차례」에 머물렀다.
+ * 완료는 학습자가 직접 남긴 읽음 표시라 그것을 오늘의 읽기 증거로 함께 센다(conquered 도 완료 — reading-lifecycle).
+ */
+export async function readDoneSince(client: SupabaseClient, userId: string, sinceIso: string): Promise<boolean> {
+  const { data } = await client
     .from('reading_sessions')
     .select('id')
-    .eq('user_id', user.id)
-    .gte('started_at', kstTodayStartUtcIso())
+    .eq('user_id', userId)
+    .gte('started_at', sinceIso)
     .limit(1)
+  if ((data?.length ?? 0) > 0) return true
 
-  return (data?.length ?? 0) > 0
-})
+  const { data: done } = await client
+    .from('texts')
+    .select('id')
+    .eq('user_id', userId)
+    .in('status', ['completed', 'conquered'])
+    .gte('updated_at', sinceIso)
+    .limit(1)
+  return (done?.length ?? 0) > 0
+}
 
 /**
  * 오늘 ScriptQuiz 를 풀었는가 — 같은 이유로 별도 조회다.
