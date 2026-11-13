@@ -30,6 +30,9 @@ import type { FlushItem, FlushResult } from './flush-types';
 const VOCAB_COLS =
   'id, user_id, text_id, word, meaning, example_sentence, pronunciation, difficulty, stability, last_review_at, next_review_at, module_history, review_count, created_at';
 
+/** 카드 쓰기 동시 수 — Supabase 왕복을 직렬로 쌓지 않되 한 요청이 연결을 독점하지 않게. */
+const WRITE_CONCURRENCY = 8;
+
 function clampRating(r: number): RatingValue {
   const n = Math.round(r);
   return (n < 1 ? 1 : n > 4 ? 4 : n) as RatingValue;
@@ -188,25 +191,44 @@ export async function flushPendingSrsResults(
   // 묶으면 실패 시점까지의 카드는 둘 다 있어 재전송에서 duplicated 로 걸리고, 실패한 카드는 둘 다 없어 다시 적용된다.
   // 기록 insert 만 실패하면 그 카드를 읽었던 값으로 되돌려 「카드는 바뀌었는데 기록은 없다」 상태를 남기지 않는다
   // (되돌리기 자체가 실패하는 경우는 서버 트랜잭션(RPC) 없이는 막을 수 없다 — 그때는 ok:false 만 돌려준다).
-  for (const [key, card] of running) {
-    const row = byWord.get(key);
-    if (!row) continue;
-    const { error: upErr } = await client
-      .from('vocabularies')
-      .update(cardToUpdatePayload(card))
-      .eq('id', row.id);
-    if (upErr) return { ok: false, error: upErr.message };
-
-    const { error: insErr } = await client
-      .from('learning_records')
-      .insert(recordsByKey.get(key) ?? []);
-    if (insErr) {
-      await client
+  // 카드끼리는 서로 독립이라 **병렬**로 쓴다(2026-11-13 지연 진단: 카드마다 update→insert 두 왕복을 차례로 돌려
+  //   20장이면 Supabase 왕복 40번이 직렬로 쌓였다 — /api/srs/flush 가 수 초~20초). 한 카드 안의 update→insert 순서와
+  //   실패 시 되돌리기는 그대로다. 동시 수는 WRITE_CONCURRENCY 로 묶는다.
+  // 기록 insert 가 UNIQUE(user_id, vocabulary_id, attempted_at) 위반(23505)이면 같은 평가를 다른 요청이 **먼저 적재**한 것이다
+  //   (이탈 전송과 확인 전송의 경합). 그 요청이 같은 기준 카드로 같은 값을 이미 썼으므로 되돌리지 않는다 — 되돌리면 그쪽 적용을
+  //   지운다. duplicated 로 세고 ACK 한다. (인덱스는 supabase/migrations/20261113110000_learning_records_event_dedupe.sql — 없으면 이 분기는 안 탄다)
+  const entries = [...running.entries()];
+  const results: { key: string; error?: string; raced?: number }[] = [];
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < entries.length) {
+      const [key, card] = entries[cursor++]!;
+      const row = byWord.get(key);
+      if (!row) continue;
+      const { error: upErr } = await client
         .from('vocabularies')
-        .update(cardToUpdatePayload(rowToCard(row)))
+        .update(cardToUpdatePayload(card))
         .eq('id', row.id);
-      return { ok: false, error: insErr.message };
+      if (upErr) { results.push({ key, error: upErr.message }); continue; }
+      const recs = recordsByKey.get(key) ?? [];
+      const { error: insErr } = await client.from('learning_records').insert(recs);
+      if (insErr) {
+        if ((insErr as { code?: string }).code === '23505') { results.push({ key, raced: recs.length }); continue; }
+        await client
+          .from('vocabularies')
+          .update(cardToUpdatePayload(rowToCard(row)))
+          .eq('id', row.id);
+        results.push({ key, error: insErr.message });
+        continue;
+      }
+      results.push({ key });
     }
+  };
+  await Promise.all(Array.from({ length: Math.min(WRITE_CONCURRENCY, entries.length) }, worker));
+  const firstErr = results.find((r) => r.error);
+  if (firstErr) return { ok: false, error: firstErr.error! };
+  for (const r of results) {
+    if (r.raced) { persisted -= r.raced; duplicated += r.raced; }
   }
 
   // known_word_count 캐시 재계산 (LingQ형 Implicit Progress · stability>=21).

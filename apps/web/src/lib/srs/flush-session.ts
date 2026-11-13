@@ -95,21 +95,60 @@ function toItems(pending: PendingSrsResult[]): FlushItem[] {
  *
  * **응답을 기다릴 수 있을 때** 쓴다(완주 · 화면 진입). 떠나는 순간에는 `flushOnLeave()`.
  */
-export async function flushPendingSession(): Promise<void> {
+export async function flushPendingSession(now: number = Date.now()): Promise<void> {
   const owner = await resolveSrsQueueOwner();
   if (!owner) return;
   const items = toItems(getPendingResults());
   if (items.length === 0) return;
+  // 자동 재전송 물러서기 — 직전 자동 전송이 실패했으면 정해진 시각 전에는 다시 두드리지 않는다(큐는 그대로 남는다).
+  //   학습자가 누른 확인 전송(`flushScopedPending`)은 이 창을 보지 않는다.
+  const backoff = readBackoff();
+  if (backoff && now < backoff.until && now >= backoff.until - BACKOFF_MAX_MS) return;
 
   try {
     const res = await sendConfirmed(items);
+    if (!res.ok) noteFailure(now, backoff);
+    else clearBackoff();
     if (res.ok) {
       removeAckedResults(owner, res.acked ?? []);
       // 모르는 module 값으로 적용되지 못한 평가 — 생산자 결함이므로 조용히 삼키지 않고 드러낸다.
       if ((res.unknownModule ?? 0) > 0) console.warn(`[srs] module 값을 알 수 없어 적용하지 않은 평가 ${res.unknownModule}건`);
     }
   } catch {
-    // 네트워크/서버 오류 — 큐 보존(다음 완료 또는 재진입 시 재시도). 학습 흐름은 끊지 않는다.
+    // 네트워크/서버 오류 — 큐 보존(다음 완료 또는 재진입 시 재시도, 물러서기 창 뒤). 학습 흐름은 끊지 않는다.
+    noteFailure(now, backoff);
+  }
+}
+
+/** 자동 재전송 물러서기 — 실패마다 두 배(5초 → 최대 5분). 탭을 다시 열어도 이어지게 localStorage 에 둔다. */
+const BACKOFF_KEY = 'vf_srs_flush_backoff';
+const BACKOFF_BASE_MS = 5_000;
+const BACKOFF_MAX_MS = 5 * 60_000;
+type Backoff = { failures: number; until: number };
+function readBackoff(): Backoff | null {
+  try {
+    const raw = localStorage.getItem(BACKOFF_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as Backoff;
+    return Number.isFinite(v?.failures) && Number.isFinite(v?.until) ? v : null;
+  } catch {
+    return null;
+  }
+}
+function noteFailure(now: number, prev: Backoff | null): void {
+  const failures = (prev?.failures ?? 0) + 1;
+  const wait = Math.min(BACKOFF_MAX_MS, BACKOFF_BASE_MS * 2 ** (failures - 1));
+  try {
+    localStorage.setItem(BACKOFF_KEY, JSON.stringify({ failures, until: now + wait }));
+  } catch {
+    /* 저장소가 막혀도 큐 보존은 그대로 — 물러서기만 잃는다 */
+  }
+}
+function clearBackoff(): void {
+  try {
+    localStorage.removeItem(BACKOFF_KEY);
+  } catch {
+    /* noop */
   }
 }
 

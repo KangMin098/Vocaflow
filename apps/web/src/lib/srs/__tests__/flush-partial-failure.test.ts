@@ -20,6 +20,8 @@ const db = vi.hoisted(() => ({
   failInsertVocabIds: new Set<string>(),
   updates: [] as { id: string; payload: Record<string, unknown> }[],
   failRecordSelect: false,
+  hideRecordsFromSelect: false,
+  uniqueIndex: false,
 }))
 
 type Filter = { op: 'eq' | 'in' | 'gte' | 'lte'; col: string; val: unknown }
@@ -43,6 +45,7 @@ function chain(table: string, kind: 'select' | 'update', payload?: Record<string
       const rows = (table === 'vocabularies' ? db.vocab : db.records) as Record<string, unknown>[]
       const hit = rows.filter((r) => filters.every((f) => matches(r, f)))
       if (kind === 'select' && table === 'learning_records' && db.failRecordSelect) return resolve({ data: null, error: { message: 'select failed' } })
+      if (kind === 'select' && table === 'learning_records' && db.hideRecordsFromSelect) return resolve({ data: [], error: null })
       if (kind === 'select') return resolve({ data: hit.map((r) => ({ ...r })), error: null })
       for (const r of hit) {
         if (db.failUpdateIds.has(String(r.id))) return resolve({ data: null, error: { message: `update failed for ${r.id}` } })
@@ -65,6 +68,8 @@ vi.mock('@/lib/supabase/server', () => ({
       insert: async (rows: RecordRow | RecordRow[]) => {
         const list = Array.isArray(rows) ? rows : [rows]
         if (list.some((r) => db.failInsertVocabIds.has(r.vocabulary_id))) return { data: null, error: { message: 'insert failed' } }
+        if (db.uniqueIndex && list.some((r) => db.records.some((x) => x.user_id === r.user_id && x.vocabulary_id === r.vocabulary_id && Date.parse(x.attempted_at) === Date.parse(r.attempted_at))))
+          return { data: null, error: { message: 'duplicate key', code: '23505' } }
         db.records.push(...list)
         return { data: null, error: null }
       },
@@ -94,6 +99,8 @@ beforeEach(() => {
   db.failInsertVocabIds = new Set()
   db.updates = []
   db.failRecordSelect = false
+  db.hideRecordsFromSelect = false
+  db.uniqueIndex = false
 })
 
 describe('쓰기 중간 실패 뒤 재전송은 같은 평가를 카드에 두 번 적용하지 않는다', () => {
@@ -203,5 +210,19 @@ describe('단어장에 없는 단어는 ACK 하되 skippedKeys 로 따로 알린
     const again = await flushPendingSrsResults([{ word: 'apple', rating: 3, reviewedAt: T2, module: 'flashcard', owner: USER }])
     expect(again).toMatchObject({ ok: true, duplicated: 1 })
     expect(again.ok && again.skippedKeys).toEqual([])
+  })
+})
+
+describe('동시 전송 경합 — UNIQUE(user_id, vocabulary_id, attempted_at) 위반은 중복으로 ACK 하고 되돌리지 않는다', () => {
+  it('가드 조회가 먼저 적재된 기록을 못 본 경합: 23505 → ok · duplicated · 카드 되돌리기 없음 · 기록 1건', async () => {
+    db.uniqueIndex = true
+    await flushPendingSrsResults(items())
+    db.hideRecordsFromSelect = true // 다른 요청이 읽은 직후 적재한 상황
+    const res = await flushPendingSrsResults(items())
+    expect(res).toMatchObject({ ok: true, persisted: 0, duplicated: 2 })
+    expect(res.ok && res.acked).toEqual([`apple@${T1}@flashcard`, `banana@${T2}@flashcard`])
+    expect(recordsOf('va')).toHaveLength(1)
+    // 되돌리기 update 가 없다 — 첫 적재 1회 + 경합 요청의 같은 값 update 1회뿐(실제 경합은 두 요청이 같은 기준 카드를 읽어 같은 값을 쓴다)
+    expect(db.updates.filter((u) => u.id === 'va')).toHaveLength(2)
   })
 })
