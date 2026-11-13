@@ -15,6 +15,7 @@ import type { ContentRef } from '@/lib/content/content-ref'
 import type { RecommendedAction } from '@/lib/recommend/types'
 import { useRecordGameScore } from '@/lib/scores/record-score'
 import type { SessionStats } from '@/types/flashcard'
+import type { NextReviewSummary } from '@/lib/flashcard/next-review-summary'
 
 export type FlashcardSaveState =
   | { phase: 'checking'; total: number; acked: number }
@@ -39,6 +40,8 @@ interface CompletionStateProps {
    * 계정이 다르면(다른 탭 로그인) 적재하지 않는다 — SpellForgeCompletion · PairFlip · 아케이드 레코더와 같은 규칙. 권한 증명이 아니다.
    */
   viewerId?: string | null
+  /** 이번 평가로 FSRS 가 계산한 다음 복습 시점 묶음 — 없으면 그리지 않는다. */
+  nextReviews?: NextReviewSummary
 }
 
 export function CompletionState({
@@ -50,6 +53,7 @@ export function CompletionState({
   saveState,
   onRetrySave,
   viewerId,
+  nextReviews,
 }: CompletionStateProps) {
   const totalMinutes = Math.round(stats.durationSeconds / 60)
 
@@ -152,6 +156,27 @@ export function CompletionState({
             </div>
           </div>
         </div>
+
+        {nextReviews && nextReviews.total > 0 && (
+          <div className="mb-8 text-left" data-testid="flashcard-next-reviews">
+            <SectionTitle>다음 복습</SectionTitle>
+            <p className="mb-3 break-keep font-body text-[14px] leading-relaxed text-[var(--t2)]">
+              {nextReviews.total}개 중{' '}
+              <strong className="text-[var(--t1)]">{nextReviews.strengthened}개</strong>는 이번 평가로 기억이 더 오래 가게 됐어요.
+              {saveState?.phase === 'acknowledged' ? '' : ' 저장이 확인되면 아래 시점에 다시 만나요.'}
+            </p>
+            <ul className="flex flex-col gap-2">
+              {nextReviews.buckets.map((b) => (
+                <li key={b.id} data-bucket={b.id} className="flex gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-3">
+                  <span className="w-[84px] flex-shrink-0 font-display text-[13px] font-[700] text-[var(--t1)]">
+                    {b.label} <span className="tabular-nums text-[var(--t2)]">{b.words.length}</span>
+                  </span>
+                  <span className="break-keep font-body text-[13px] text-[var(--t2)]">{b.words.slice(0, 12).join(' · ')}{b.words.length > 12 ? ` 외 ${b.words.length - 12}개` : ''}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {saveState && <CompletionSaveStatus state={saveState} onRetry={onRetrySave} />}
 

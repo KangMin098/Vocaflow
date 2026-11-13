@@ -18,6 +18,7 @@ import { learnerModalOwnsKeyboard } from '@/lib/ui/learner-keyboard-scope'
 import type { FlashcardWord, PauseMessage, SRSRating } from '@/types/flashcard'
 
 import { Card } from './Card'
+import { summarizeNextReviews, type RatedReview } from '@/lib/flashcard/next-review-summary'
 import { CompletionState, type FlashcardSaveState } from './CompletionState'
 import { FirstJudge } from './FirstJudge'
 import type { ContentRef } from '@/lib/content/content-ref'
@@ -283,6 +284,8 @@ function FlashcardSessionBody({
   // 같은 카드의 click · 숫자 키가 재렌더 전에 연속 들어와도 평가 기회는 한 번이다.
   // 큐 쓰기 전에 소비하고, 저장 실패 여부가 불명확해도 같은 평가를 다시 만들지 않는다.
   const ratedIndexRef = useRef(-1)
+  // 세션 끝 「다음 복습」 요약 — applyReview 가 계산한 다음 시각만 모은다(저장하지 않는다).
+  const ratedReviewsRef = useRef<RatedReview[]>([])
   const handleSRSRating = (rating: SRSRating) => {
     if (!activeRef.current || !isCurrent() || phase !== 'flipped' || !currentWord || ratedIndexRef.current >= currentIdx) return
     ratedIndexRef.current = currentIdx
@@ -303,6 +306,11 @@ function FlashcardSessionBody({
         rating: SRS_RATING_TO_FSRS[rating],
         reviewedAt: new Date(),
         module: 'flashcard',
+      })
+      ratedReviewsRef.current.push({
+        word: currentWord.text,
+        nextReviewAt: result.card.nextReviewAt,
+        stabilityDelta: result.log.stabilityDelta,
       })
       // DB 연동 전 임시 큐. 연동 후엔 supabase.from('vocabularies').update(...) 직접 호출.
       const queued = {
@@ -407,6 +415,7 @@ function FlashcardSessionBody({
         saveState={saveState}
         onRetrySave={retrySave}
         viewerId={viewerId}
+        nextReviews={summarizeNextReviews(ratedReviewsRef.current, new Date())}
       />
     )
   }
