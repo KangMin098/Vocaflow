@@ -114,7 +114,8 @@ export async function fetchStudyVocabularies(
         'id, word, meaning, example_sentence, pronunciation, pos, cefr_level, difficulty, stability, last_review_at, next_review_at, module_history, review_count, text_id, shared_set_id, created_at',
       )
       .eq('user_id', userId)
-      .order('next_review_at', { ascending: true, nullsFirst: true })
+      // 일반 review(dueOnly)는 복습 차례가 된 카드 먼저 — NULLS FIRST 면 새 카드가 50장 상한을 다 차지해 due 에 닿지 못했다(2026-11-13).
+      .order('next_review_at', { ascending: true, nullsFirst: !dueOnly })
       .order('created_at', { ascending: true })
     return dueOnly ? query.or(`next_review_at.is.null,next_review_at.lte.${now.toISOString()}`) : query
   }
