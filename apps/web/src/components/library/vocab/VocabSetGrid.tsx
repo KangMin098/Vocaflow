@@ -9,13 +9,18 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState, useTransition } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { Search } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { subscribeSet, unsubscribeSet } from '@/app/(main)/library/vocab/actions'
 import type { PublishedVocabSet, RecommendedSet } from '@/lib/library/vocab/queries'
 import { rungForSet } from '@/lib/library/vocab/rung'
+import {
+  ADD_INTENT_PARAM,
+  decideAddIntent,
+  loginUrlWithAddIntent,
+} from '@/lib/library/vocab/add-intent'
 import { readEnumParam, useShelfUrlState } from '@/lib/library/shelf-url-state'
 import { ShelfEmptyState } from '@/components/library/shared/ShelfEmptyState'
 import { track } from '@/lib/analytics/client'
@@ -151,7 +156,8 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
 
   function handleToggle(set: PublishedVocabSet) {
     if (!isLoggedIn) {
-      router.push(`/login?next=${encodeURIComponent('/library/vocab')}`)
+      // 추가 의도를 복귀 경로(next)에 실어 — 로그인 뒤 같은 세트를 다시 찾지 않게 한다.
+      router.push(loginUrlWithAddIntent(set.id))
       return
     }
     const wasSubscribed = subscribed.has(set.id)
@@ -212,6 +218,28 @@ export function VocabSetGrid({ sets, subscribedIds, isLoggedIn, userVLevel, reco
       }
     })
   }
+
+  /**
+   * 로그인 복귀 후 `?add=<setId>` 를 **한 번만** 이어서 실행한다.
+   * 파라미터는 실행 여부와 무관하게 즉시 지워 새로고침이 다시 걸지 않게 한다.
+   * 판정 규칙(uuid·게시 세트·이미 구독)은 `lib/library/vocab/add-intent.ts`.
+   */
+  const addIntentHandled = useRef(false)
+  useEffect(() => {
+    if (addIntentHandled.current) return
+    addIntentHandled.current = true
+    const decision = decideAddIntent({
+      raw: searchParams?.get(ADD_INTENT_PARAM),
+      isLoggedIn,
+      sets,
+      subscribedIds: subscribed,
+    })
+    if (decision.kind === 'none') return
+    setParams({ [ADD_INTENT_PARAM]: null })
+    if (decision.kind === 'subscribe') handleToggle(decision.set)
+    // 진입 1회만 — 이후 상태 변화로 다시 실행하지 않는다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
