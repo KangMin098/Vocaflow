@@ -15,6 +15,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { cache } from 'react'
 
 import { fetchComicCatalogResult } from '@/lib/comic/catalog'
+import { pickHubBooks } from '@/lib/learner/hub-book-pick'
 import { applyArticleCatalogGate, applyBookCatalogGate } from '@/lib/library/publish-gate'
 import { listPdComics } from '@/lib/pd-comic/queries'
 import { createClient } from '@/lib/supabase/server'
@@ -79,7 +80,34 @@ async function countOf(label: string, q: Counted): Promise<number | null> {
   return typeof count === 'number' ? count : null
 }
 
+/** 띠에 세우는 권수. 후보는 그보다 넓게 읽어 레벨 근접 순으로 고른다(`hub-book-pick`). */
+const HUB_BOOK_COUNT = 12
+const HUB_BOOK_POOL = 120
+
+/** 로그인 학습자의 `current_v_level` — 비로그인·미진단·조회 실패는 null(→ A2–B1 우선). */
+async function loadLearnerVLevel(db: SupabaseClient): Promise<number | null> {
+  try {
+    const { data: auth } = await db.auth.getUser()
+    const uid = auth?.user?.id
+    if (!uid) return null
+    const { data, error } = await db.from('user_profiles').select('current_v_level').eq('user_id', uid).maybeSingle()
+    if (error) {
+      console.error('[hub-portal] 학습자 레벨 조회 실패', error.message)
+      return null
+    }
+    const v = (data as { current_v_level?: number | null } | null)?.current_v_level
+    return typeof v === 'number' && v > 0 ? v : null
+  } catch {
+    return null
+  }
+}
+
 async function loadBooks(db: SupabaseClient): Promise<PortalBook[]> {
+  const [vLevel, rows] = await Promise.all([loadLearnerVLevel(db), loadRecentBooks(db)])
+  return pickHubBooks(rows, vLevel, HUB_BOOK_COUNT)
+}
+
+async function loadRecentBooks(db: SupabaseClient): Promise<PortalBook[]> {
   const { data, error } = await applyBookCatalogGate(
     db
       .from('library_books')
@@ -87,7 +115,7 @@ async function loadBooks(db: SupabaseClient): Promise<PortalBook[]> {
   )
     .not('cover_image_url', 'is', null)
     .order('published_at', { ascending: false, nullsFirst: false })
-    .limit(12)
+    .limit(HUB_BOOK_POOL)
   if (error) {
     console.error('[hub-portal] 새 도서 조회 실패', error.message)
     return []

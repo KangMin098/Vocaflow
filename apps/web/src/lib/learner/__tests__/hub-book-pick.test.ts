@@ -1,0 +1,61 @@
+// apps/web/src/lib/learner/__tests__/hub-book-pick.test.ts
+import { describe, expect, it } from 'vitest'
+
+import { cefrRank, pickHubBooks, vLevelToCefrRank } from '../hub-book-pick'
+
+const book = (id: string, cefr: string | null) => ({ id, cefr })
+// 최신 발행 순 입력
+const recent = [
+  book('decameron', 'C1'),
+  book('zarathustra', 'C1'),
+  book('morte', 'C2'),
+  book('b2a', 'B2'),
+  book('b1a', 'B1'),
+  book('a2a', 'A2'),
+  book('none', null),
+  book('a1a', 'A1'),
+  book('b1b', 'B1'),
+]
+const ids = (xs: { id: string }[]) => xs.map((x) => x.id)
+
+describe('cefrRank / vLevelToCefrRank', () => {
+  it('maps CEFR and V-Level bands', () => {
+    expect(cefrRank('b1')).toBe(2)
+    expect(cefrRank('X9')).toBeNull()
+    expect(cefrRank(null)).toBeNull()
+    expect(vLevelToCefrRank(null)).toBeNull()
+    expect(vLevelToCefrRank(0)).toBeNull()
+    expect(vLevelToCefrRank(1)).toBe(0)
+    expect(vLevelToCefrRank(2)).toBe(1)
+    expect(vLevelToCefrRank(4)).toBe(2)
+    expect(vLevelToCefrRank(7)).toBe(3)
+    expect(vLevelToCefrRank(9)).toBe(4)
+    expect(vLevelToCefrRank(11)).toBe(5)
+  })
+})
+
+describe('pickHubBooks', () => {
+  it('new learner: A2–B1 first (recent order), then by distance, unknown last', () => {
+    expect(ids(pickHubBooks(recent, null))).toEqual([
+      'b1a', 'a2a', 'b1b', // band, recency kept
+      'b2a', 'a1a', // distance 1
+      'decameron', 'zarathustra', // distance 2
+      'morte', // distance 3
+      'none',
+    ])
+  })
+
+  it('known level: nearest band first, ±1 next', () => {
+    // V6 = B2
+    expect(ids(pickHubBooks(recent, 6)).slice(0, 5)).toEqual(['b2a', 'decameron', 'zarathustra', 'b1a', 'b1b'])
+    // V9 = C1
+    expect(ids(pickHubBooks(recent, 9)).slice(0, 4)).toEqual(['decameron', 'zarathustra', 'morte', 'b2a'])
+  })
+
+  it('keeps the count limit and does not mutate input', () => {
+    const copy = [...recent]
+    expect(pickHubBooks(recent, null, 3)).toHaveLength(3)
+    expect(pickHubBooks([], 4)).toEqual([])
+    expect(recent).toEqual(copy)
+  })
+})
