@@ -1,0 +1,338 @@
+[
+  {
+    "word": "agony",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "alcoholic",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "amplify",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "chimney",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "clamp",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "clan",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "climber",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "comet",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "compartment",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "computerize",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "courier",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "crater",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "curator",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "deletion",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "diversion",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "excuse me",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "exterior",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "extraction",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "fascination",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "fort",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "fume",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "hurdle",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "infancy",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "layer",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "limp",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "linen",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "logistics",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "lucrative",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "maintenance",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "menace",
+    "verdict": "fix",
+    "issues": [
+      "example_rewritten_overlap"
+    ],
+    "fixed": {
+      "primary_pos": "noun",
+      "meaning_ko": "위협, 골칫거리, 위협하다",
+      "senses": [
+        {
+          "pos": "noun",
+          "meaning_ko": "위협, 위험한 존재",
+          "example_en": "Plastic waste has become a serious menace to sea turtles.",
+          "example_ko": "플라스틱 쓰레기는 바다거북에게 심각한 위협이 되었다."
+        },
+        {
+          "pos": "noun",
+          "meaning_ko": "(구어) 골칫덩이, 말썽꾸러기",
+          "example_en": "Our new puppy is a little menace who chews every shoe.",
+          "example_ko": "새로 온 강아지는 신발마다 물어뜯는 작은 말썽꾸러기다."
+        },
+        {
+          "pos": "verb",
+          "meaning_ko": "위협하다",
+          "example_en": "Wildfires menaced several villages on the edge of the forest.",
+          "example_ko": "산불이 숲 가장자리의 여러 마을을 위협했다."
+        }
+      ],
+      "example_en": "Plastic waste has become a serious menace to sea turtles.",
+      "example_ko": "플라스틱 쓰레기는 바다거북에게 심각한 위협이 되었다.",
+      "synonyms": [
+        "threat"
+      ],
+      "collocations": [
+        "a menace to",
+        "public menace"
+      ],
+      "korean_learner_note": "threat보다 계속 해를 끼치는 존재라는 느낌이 강하다."
+    }
+  },
+  {
+    "word": "miner",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "narrative",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "ozone",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "pastor",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "pasture",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "proclivity",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "projector",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "prosperous",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "publicize",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "puppet",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "reformer",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "replay",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "reversal",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "sentimental",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "sequel",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "siege",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "singer",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "smear",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "solidarity",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "speculative",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "spice",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "treasury",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "trophy",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "validate",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "vine",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "vintage",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "visitor",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "vocational",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "weekly",
+    "verdict": "accept",
+    "issues": []
+  },
+  {
+    "word": "yearly",
+    "verdict": "accept",
+    "issues": []
+  }
+]

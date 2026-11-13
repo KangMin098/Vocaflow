@@ -1,0 +1,564 @@
+[
+ {
+  "word": "agony",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "alcoholic",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 4
+ },
+ {
+  "word": "amplify",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "chimney",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "clamp",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "clan",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "climber",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 5
+ },
+ {
+  "word": "comet",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 8
+ },
+ {
+  "word": "compartment",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "computerize",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "courier",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "crater",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "curator",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "deletion",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "diversion",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "excuse me",
+  "primary_pos": "idiom",
+  "pos_set": [
+   "idiom"
+  ],
+  "cefr_level": "A1",
+  "v_level": 1
+ },
+ {
+  "word": "exterior",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "extraction",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "fascination",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "fort",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "fume",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "hurdle",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "infancy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "layer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 4
+ },
+ {
+  "word": "limp",
+  "primary_pos": "verb",
+  "pos_set": [
+   "adjective",
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 9
+ },
+ {
+  "word": "linen",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "logistics",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "lucrative",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "maintenance",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 6
+ },
+ {
+  "word": "menace",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "miner",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 6
+ },
+ {
+  "word": "narrative",
+  "primary_pos": "noun",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "B1",
+  "v_level": 6
+ },
+ {
+  "word": "ozone",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "pastor",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "pasture",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "proclivity",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 11
+ },
+ {
+  "word": "projector",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "prosperous",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "B1",
+  "v_level": 8
+ },
+ {
+  "word": "publicize",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "puppet",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "reformer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "replay",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "reversal",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "sentimental",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "sequel",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "siege",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "singer",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "A1",
+  "v_level": 2
+ },
+ {
+  "word": "smear",
+  "primary_pos": "verb",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 9
+ },
+ {
+  "word": "solidarity",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "speculative",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "spice",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun",
+   "verb"
+  ],
+  "cefr_level": "B1",
+  "v_level": 6
+ },
+ {
+  "word": "treasury",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "trophy",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "B2",
+  "v_level": 8
+ },
+ {
+  "word": "validate",
+  "primary_pos": "verb",
+  "pos_set": [
+   "verb"
+  ],
+  "cefr_level": "C2",
+  "v_level": 8
+ },
+ {
+  "word": "vine",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "vintage",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "noun"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "visitor",
+  "primary_pos": "noun",
+  "pos_set": [
+   "noun"
+  ],
+  "cefr_level": "A2",
+  "v_level": 1
+ },
+ {
+  "word": "vocational",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective"
+  ],
+  "cefr_level": "C1",
+  "v_level": 8
+ },
+ {
+  "word": "weekly",
+  "primary_pos": "adjective",
+  "pos_set": [
+   "adjective",
+   "adverb",
+   "noun"
+  ],
+  "cefr_level": "A2",
+  "v_level": 4
+ },
+ {
+  "word": "yearly",
+  "primary_pos": "adverb",
+  "pos_set": [
+   "adjective",
+   "adverb"
+  ],
+  "cefr_level": "C1",
+  "v_level": 6
+ }
+]

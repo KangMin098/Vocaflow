@@ -23,7 +23,7 @@ for (let i = 0; i < list.length; i += 300) {
     out.push({ word: d.word, primary_pos: d.primary_pos, pos_set: d.pos_set, cefr_level: d.cefr_level, v_level: d.v_level })
 }
 out.sort((a, b) => a.word.localeCompare(b.word))
-const dir = 'scripts/vcb/authored-dict/run-20261113b'
+const dir = process.argv.includes('--out') ? process.argv[process.argv.indexOf('--out') + 1] : 'scripts/vcb/authored-dict/run-20261113b'
 const N = 150
 for (let i = 0, k = 0; i < out.length; i += N, k++) fs.writeFileSync(`${dir}/chunk-${String(k).padStart(2, '0')}.json`, JSON.stringify(out.slice(i, i + N), null, 1) + '\n')
 console.info(JSON.stringify({ added_words: list.length, targets: out.length, chunks: Math.ceil(out.length / N) }))
