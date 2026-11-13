@@ -35,4 +35,21 @@ describe('SourceAttributionList', () => {
   it('요약이 없으면 아무것도 그리지 않는다', () => {
     expect(renderToString(<SourceAttributionList summary={null} />)).toBe('')
   })
+
+  it('동일조건변경허락 출처면 CC BY-SA 고지와 내려받기 링크를 싣는다', () => {
+    const sa = { ...base, title: 'NGSL', license: 'CC BY-SA 4.0', rightsStatus: 'attribution_required_share_alike' as const }
+    const out = renderToString(
+      <SourceAttributionList summary={{ reviewed: [sa], unreviewedCount: 0 }} setId="00000000-0000-0000-0000-000000000001" />,
+    )
+    expect(out).toContain('https://creativecommons.org/licenses/by-sa/4.0/')
+    expect(out).toContain('뜻·예문은 이 라이선스에 포함되지 않습니다')
+    expect(out).toContain('href="/api/vocab/00000000-0000-0000-0000-000000000001/wordlist"')
+    expect(out).toContain('단어 목록 내려받기')
+  })
+
+  it('동일조건변경허락이 아니면 고지·링크가 없다', () => {
+    const out = renderToString(<SourceAttributionList summary={{ reviewed: [base], unreviewedCount: 0 }} setId="x" />)
+    expect(out).not.toContain('CC BY-SA 4.0')
+    expect(out).not.toContain('/wordlist')
+  })
 })

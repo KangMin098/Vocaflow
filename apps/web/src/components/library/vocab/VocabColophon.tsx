@@ -138,7 +138,7 @@ export function VocabColophon({ set }: { set: PublishedVocabSet }) {
         </dd>
       </dl>
 
-      <SourceAttributionList summary={set.sourceAttributions} />
+      <SourceAttributionList summary={set.sourceAttributions} setId={set.id} />
 
       {/*
         표지 도판 출처 — CC 표기 의무. 도판이 있을 때만 뜬다.

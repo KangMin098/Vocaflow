@@ -477,7 +477,7 @@ export function VocabSpreadSheet({ setId }: { setId: string }) {
                 </div>
               ))}
           </dl>
-          <SourceAttributionList summary={data.colophon.sourceAttributions} />
+          <SourceAttributionList summary={data.colophon.sourceAttributions} setId={setId} />
           {/*
             사다리 — 시중 단어장의 뒤표지가 하는 일(다음에 무엇을 볼지). **계단 밖이어도 띠는
             그린다** — 어느 칸도 세우지 않을 뿐이다. 띠를 통째로 빼면 그 권만 시리즈에서
