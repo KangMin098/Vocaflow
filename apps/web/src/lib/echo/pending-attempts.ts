@@ -12,7 +12,8 @@
 import { createClient } from '@/lib/supabase/client'
 
 export const ECHO_PENDING_KEY = 'vf.echo.pending.v1'
-const MAX_ENTRIES = 50
+/** 사용자별 상한 — 넉넉하게 둔다(한 세션 시도 수십 건 × 여러 세션). 이 수를 넘을 때만 그 사용자의 가장 오래된 것을 버리고 알린다. */
+const MAX_ENTRIES_PER_USER = 500
 const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000
 
 export interface PendingEchoSession {
@@ -71,12 +72,40 @@ export function readPendingEcho(): PendingEchoAttempt[] {
   }
 }
 
+/**
+ * 사용자별로 상한을 건다(2026-11-13 독립 리뷰 P2-2). 예전에는 전체 마지막 50건만 남겨, 다른 계정 항목이 많으면
+ *   지금 사용자의 ACK 안 된 시도가 조용히 밀려났다. 이제 한 사용자의 항목은 그 사용자의 상한을 넘을 때만 가장 오래된 것부터 버리고 경고한다.
+ */
+export function capPerUser(list: PendingEchoAttempt[], cap: number = MAX_ENTRIES_PER_USER): PendingEchoAttempt[] {
+  const count = new Map<string, number>()
+  for (const e of list) count.set(e.attempt.user_id, (count.get(e.attempt.user_id) ?? 0) + 1)
+  const over = new Map<string, number>()
+  for (const [u, n] of count) if (n > cap) over.set(u, n - cap)
+  if (over.size === 0) return list
+  const out: PendingEchoAttempt[] = []
+  for (const e of list) {
+    const left = over.get(e.attempt.user_id) ?? 0
+    if (left > 0) { over.set(e.attempt.user_id, left - 1); continue }
+    out.push(e)
+  }
+  console.warn(`[echo] 저장 대기열이 사용자별 상한(${cap})을 넘어 가장 오래된 시도 ${list.length - out.length}건을 버렸습니다`)
+  return out
+}
+
+/** 다시 보낼 때 클라이언트가 적은 created_at 을 [now-14일, now] 로 묶는다(P2-5) — 시계가 틀린 기기가 미래 · 먼 과거 시각을 남기지 않게. */
+export function clampCreatedAt(createdAt: string, now: number): string {
+  const t = Date.parse(createdAt)
+  const lo = now - MAX_AGE_MS
+  const v = !Number.isFinite(t) ? now : Math.min(now, Math.max(lo, t))
+  return new Date(v).toISOString()
+}
+
 function writePendingEcho(list: PendingEchoAttempt[]): void {
   const s = storage()
   if (!s) return
   try {
     if (list.length === 0) s.removeItem(ECHO_PENDING_KEY)
-    else s.setItem(ECHO_PENDING_KEY, JSON.stringify(list.slice(-MAX_ENTRIES)))
+    else s.setItem(ECHO_PENDING_KEY, JSON.stringify(capPerUser(list)))
   } catch {
     /* 용량 · 차단 — 대기열 없이 계속한다 */
   }
@@ -127,7 +156,9 @@ export function flushPendingEchoAttempts(opts: { now?: () => number } = {}): Pro
           if (error && !isDuplicateKey(error)) continue
           sessionsDone.add(e.session.id)
         }
-        const { error } = await supabase.from('echo_match_attempts').insert(e.attempt)
+        const { error } = await supabase
+          .from('echo_match_attempts')
+          .insert({ ...e.attempt, created_at: clampCreatedAt(e.attempt.created_at, now) })
         if (error && !isDuplicateKey(error)) continue
         dropPendingEcho(e.attempt.id)
         acked += 1

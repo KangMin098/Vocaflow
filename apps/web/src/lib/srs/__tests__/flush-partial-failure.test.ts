@@ -22,12 +22,14 @@ const db = vi.hoisted(() => ({
   failRecordSelect: false,
   hideRecordsFromSelect: false,
   uniqueIndex: false,
+  beforeUpdate: null as null | (() => void),
 }))
 
-type Filter = { op: 'eq' | 'in' | 'gte' | 'lte'; col: string; val: unknown }
+type Filter = { op: 'eq' | 'is' | 'in' | 'gte' | 'lte'; col: string; val: unknown }
 function matches(row: Record<string, unknown>, f: Filter): boolean {
   const v = row[f.col]
   if (f.op === 'eq') return v === f.val
+  if (f.op === 'is') return (v ?? null) === f.val
   if (f.op === 'in') return (f.val as unknown[]).includes(v)
   const a = Date.parse(String(v))
   const b = Date.parse(String(f.val))
@@ -38,6 +40,8 @@ function chain(table: string, kind: 'select' | 'update', payload?: Record<string
   const filters: Filter[] = []
   const self = {
     eq: (col: string, val: unknown) => { filters.push({ op: 'eq', col, val }); return self },
+    is: (col: string, val: unknown) => { filters.push({ op: 'is', col, val }); return self },
+    select: () => self,
     in: (col: string, val: unknown) => { filters.push({ op: 'in', col, val }); return self },
     gte: (col: string, val: unknown) => { filters.push({ op: 'gte', col, val }); return self },
     lte: (col: string, val: unknown) => { filters.push({ op: 'lte', col, val }); return self },
@@ -47,12 +51,14 @@ function chain(table: string, kind: 'select' | 'update', payload?: Record<string
       if (kind === 'select' && table === 'learning_records' && db.failRecordSelect) return resolve({ data: null, error: { message: 'select failed' } })
       if (kind === 'select' && table === 'learning_records' && db.hideRecordsFromSelect) return resolve({ data: [], error: null })
       if (kind === 'select') return resolve({ data: hit.map((r) => ({ ...r })), error: null })
-      for (const r of hit) {
+      db.beforeUpdate?.()
+      const hit2 = rows.filter((r) => filters.every((f) => matches(r, f)))
+      for (const r of hit2) {
         if (db.failUpdateIds.has(String(r.id))) return resolve({ data: null, error: { message: `update failed for ${r.id}` } })
         db.updates.push({ id: String(r.id), payload: payload! })
         Object.assign(r, payload)
       }
-      return resolve({ data: null, error: null })
+      return resolve({ data: hit2.map((r) => ({ id: r.id })), error: null })
     },
   }
   return self
@@ -101,6 +107,7 @@ beforeEach(() => {
   db.failRecordSelect = false
   db.hideRecordsFromSelect = false
   db.uniqueIndex = false
+  db.beforeUpdate = null
 })
 
 describe('쓰기 중간 실패 뒤 재전송은 같은 평가를 카드에 두 번 적용하지 않는다', () => {
@@ -213,16 +220,53 @@ describe('단어장에 없는 단어는 ACK 하되 skippedKeys 로 따로 알린
   })
 })
 
-describe('동시 전송 경합 — UNIQUE(user_id, vocabulary_id, attempted_at) 위반은 중복으로 ACK 하고 되돌리지 않는다', () => {
-  it('가드 조회가 먼저 적재된 기록을 못 본 경합: 23505 → ok · duplicated · 카드 되돌리기 없음 · 기록 1건', async () => {
+describe('동시 전송 경합 — DB 에 없는 기록은 ACK 하지 않고, 다른 요청의 카드 커밋을 덮지 않는다', () => {
+  it('가드가 못 본 23505: ok:false(ACK 없음) · 카드는 조건부로 되돌려짐 · 다음 전송에서 duplicated 로 ACK', async () => {
     db.uniqueIndex = true
     await flushPendingSrsResults(items())
-    db.hideRecordsFromSelect = true // 다른 요청이 읽은 직후 적재한 상황
+    db.hideRecordsFromSelect = true
     const res = await flushPendingSrsResults(items())
-    expect(res).toMatchObject({ ok: true, persisted: 0, duplicated: 2 })
-    expect(res.ok && res.acked).toEqual([`apple@${T1}@flashcard`, `banana@${T2}@flashcard`])
+    expect(res.ok).toBe(false)
+    expect('acked' in res).toBe(false)
+    expect(card('va').review_count).toBe(1)
     expect(recordsOf('va')).toHaveLength(1)
-    // 되돌리기 update 가 없다 — 첫 적재 1회 + 경합 요청의 같은 값 update 1회뿐(실제 경합은 두 요청이 같은 기준 카드를 읽어 같은 값을 쓴다)
-    expect(db.updates.filter((u) => u.id === 'va')).toHaveLength(2)
+    db.hideRecordsFromSelect = false
+    const again = await flushPendingSrsResults(items())
+    expect(again).toMatchObject({ ok: true, persisted: 0, duplicated: 2 })
+  })
+
+  it('P1-1 [r1] 과 [r1,r2] 경합: r2 는 DB 에 들어간 뒤에만 ACK 된다', async () => {
+    db.uniqueIndex = true
+    const r1 = { word: 'apple', rating: 3, reviewedAt: T1, module: 'flashcard', owner: USER }
+    const r2 = { word: 'apple', rating: 3, reviewedAt: T2, module: 'flashcard', owner: USER }
+    // 요청 A([r1])가 커밋된 뒤, 요청 B([r1,r2])의 가드는 A 의 r1 을 못 본다(읽은 직후 적재된 경합)
+    await flushPendingSrsResults([r1])
+    db.hideRecordsFromSelect = true
+    const b = await flushPendingSrsResults([r1, r2])
+    expect(b.ok).toBe(false) // r2 는 아직 DB 에 없으므로 ACK 하지 않는다
+    expect(db.records.some((r) => r.attempted_at === T2)).toBe(false)
+    db.hideRecordsFromSelect = false
+    const retry = await flushPendingSrsResults([r1, r2])
+    expect(retry).toMatchObject({ ok: true, persisted: 1, duplicated: 1 })
+    expect(retry.ok && retry.acked).toEqual([`apple@${T1}@flashcard`, `apple@${T2}@flashcard`])
+    expect(recordsOf('va').map((r) => r.attempted_at).sort()).toEqual([T1, T2])
+    expect(card('va').review_count).toBe(2)
+  })
+
+  it('P1-2 같은 카드를 다른 요청이 그 사이 커밋하면 덮어쓰지 않고 ok:false — 재전송 뒤 두 평가 모두 반영', async () => {
+    const b = { word: 'apple', rating: 1, reviewedAt: T2, module: 'flashcard', owner: USER }
+    // 요청 B 가 카드를 읽은 뒤 update 하기 직전에 요청 A 가 커밋한다
+    db.beforeUpdate = () => {
+      db.beforeUpdate = null
+      Object.assign(card('va'), { review_count: 1, last_review_at: T1 })
+      db.records.push({ user_id: USER, vocabulary_id: 'va', attempted_at: T1, rating: 3, module: 'flashcard' })
+    }
+    const resB = await flushPendingSrsResults([b])
+    expect(resB.ok).toBe(false)
+    expect(card('va').review_count).toBe(1) // A 의 커밋이 살아 있다
+    expect(recordsOf('va')).toHaveLength(1)
+    const retry = await flushPendingSrsResults([b])
+    expect(retry).toMatchObject({ ok: true, persisted: 1 })
+    expect(card('va').review_count).toBe(2)
   })
 })

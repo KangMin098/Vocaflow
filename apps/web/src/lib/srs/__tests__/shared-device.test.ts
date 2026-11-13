@@ -142,7 +142,16 @@ describe('공용 기기 — SRS 서버 액션 소유자 검증(T-0172)', () => {
             gte: () => q,
             lte: () => q,
             then: (res: (v: unknown) => void) => res({ data: rows(), error: null }),
-            update: () => ({ eq: async (_k: string, id: string) => { h.updates.push({ id }); return { error: null } } }),
+            update: () => {
+              let id = ''
+              const u: Record<string, unknown> = {}
+              Object.assign(u, {
+                eq: (k: string, v: string) => { if (k === 'id') id = v; return u },
+                is: () => u,
+                select: async () => { h.updates.push({ id }); return { data: [{ id }], error: null } },
+              })
+              return u
+            },
             insert: async (r: unknown) => { h.inserts.push(r); return { error: null } },
           })
           return q

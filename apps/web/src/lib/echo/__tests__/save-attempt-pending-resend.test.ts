@@ -55,7 +55,8 @@ vi.stubGlobal('window', {
   },
 })
 
-import { flushPendingEchoAttempts, readPendingEcho } from '../pending-attempts'
+import { capPerUser, clampCreatedAt, flushPendingEchoAttempts, readPendingEcho } from '../pending-attempts'
+import type { PendingEchoAttempt } from '../pending-attempts'
 import { saveEchoAttempt } from '../save-attempt'
 
 const score = { pitch: 0.5, energy: 0.5, timing: 0.5, overall: 0.5 } as never
@@ -121,5 +122,36 @@ describe('EchoMatch 시도 — 대기열 · 멱등 재전송', () => {
     expect(readPendingEcho()).toHaveLength(1)
     expect(await flushPendingEchoAttempts({ now: () => NOW + 15 * 86_400_000 })).toBe(0)
     expect(readPendingEcho()).toEqual([])
+  })
+})
+
+describe('대기열 상한은 사용자별이고 created_at 은 [now-14일, now] 로 묶인다 (독립 리뷰 P2-2 · P2-5)', () => {
+  const entry = (id: string, user: string): PendingEchoAttempt => ({
+    session: { id: `s-${user}`, user_id: user, text_id: 't', library_book_id: null, total_sentences: null },
+    attempt: {
+      id, session_id: `s-${user}`, user_id: user, sentence_id: 'x', attempt_number: 1, pitch_score: null,
+      energy_score: null, timing_score: null, overall_score: null, duration_ms: null, created_at: '2026-11-13T00:00:00.000Z',
+    },
+  })
+
+  it('다른 계정 항목이 많아도 지금 사용자의 항목은 밀려나지 않는다', () => {
+    const list = [entry('mine-1', 'me'), ...Array.from({ length: 80 }, (_, i) => entry(`o-${i}`, 'other')), entry('mine-2', 'me')]
+    const out = capPerUser(list, 60)
+    expect(out.filter((e) => e.attempt.user_id === 'me').map((e) => e.attempt.id)).toEqual(['mine-1', 'mine-2'])
+    expect(out.filter((e) => e.attempt.user_id === 'other')).toHaveLength(60)
+    expect(out.find((e) => e.attempt.id === 'o-0')).toBeUndefined() // 그 사용자의 가장 오래된 것부터
+  })
+
+  it('상한 안이면 아무것도 버리지 않는다', () => {
+    const list = [entry('a', 'me'), entry('b', 'other')]
+    expect(capPerUser(list, 1)).toBe(list)
+  })
+
+  it('미래 · 너무 오래된 · 잘못된 시각을 묶는다', () => {
+    const now = Date.parse('2026-11-13T00:00:00.000Z')
+    expect(clampCreatedAt('2027-01-01T00:00:00.000Z', now)).toBe('2026-11-13T00:00:00.000Z')
+    expect(clampCreatedAt('2026-01-01T00:00:00.000Z', now)).toBe('2026-10-30T00:00:00.000Z')
+    expect(clampCreatedAt('nope', now)).toBe('2026-11-13T00:00:00.000Z')
+    expect(clampCreatedAt('2026-11-12T10:00:00.000Z', now)).toBe('2026-11-12T10:00:00.000Z')
   })
 })

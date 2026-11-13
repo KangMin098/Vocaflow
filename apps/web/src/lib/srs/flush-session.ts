@@ -184,6 +184,7 @@ export async function flushScopedPending(
   try {
     const res = await sendConfirmed(items);
     if (!res.ok) return { status: 'failed', acked: [], missing };
+    clearBackoff(); // 확인 전송이 성공했으면 자동 재전송 물러서기 창도 푼다
     // 이번에 **실제로 보낸** 항목의 ACK 만 쓴다(T-0433 F01) — 보내지 않은 대기 항목은 응답에 그 키가 들어 있어도 지우지 않는다.
     const sentKeys = new Set(items.map((i) => pendingKey(i)));
     const acked = (res.acked ?? []).filter((k) => sentKeys.has(k));

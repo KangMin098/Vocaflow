@@ -194,31 +194,48 @@ export async function flushPendingSrsResults(
   // 카드끼리는 서로 독립이라 **병렬**로 쓴다(2026-11-13 지연 진단: 카드마다 update→insert 두 왕복을 차례로 돌려
   //   20장이면 Supabase 왕복 40번이 직렬로 쌓였다 — /api/srs/flush 가 수 초~20초). 한 카드 안의 update→insert 순서와
   //   실패 시 되돌리기는 그대로다. 동시 수는 WRITE_CONCURRENCY 로 묶는다.
-  // 기록 insert 가 UNIQUE(user_id, vocabulary_id, attempted_at) 위반(23505)이면 같은 평가를 다른 요청이 **먼저 적재**한 것이다
-  //   (이탈 전송과 확인 전송의 경합). 그 요청이 같은 기준 카드로 같은 값을 이미 썼으므로 되돌리지 않는다 — 되돌리면 그쪽 적용을
-  //   지운다. duplicated 로 세고 ACK 한다. (인덱스는 supabase/migrations/20261113110000_learning_records_event_dedupe.sql — 없으면 이 분기는 안 탄다)
+  // ── 동시성 (2026-11-13 독립 리뷰 P1-1 · P1-2) ──────────────────────────────
+  // 카드 update 는 **읽었던 값(review_count · last_review_at)이 그대로일 때만** 쓴다(낙관적 잠금). 다른 요청(이탈 전송 ·
+  //   확인 전송)이 그 사이 같은 카드를 커밋했으면 0행 → 덮어쓰지 않고 재시도 가능한 실패로 돌려 큐에 남긴다. 다음 전송은
+  //   새 카드 값과 그 요청이 넣은 기록(멱등 가드)을 다시 읽어 남은 평가만 적용한다 — 잃어버린 갱신이 없다.
+  // 되돌리기도 **우리가 쓴 값이 그대로일 때만** 한다 — 더 새로운 상태 위로 되돌리지 않는다.
+  // 기록 insert 가 UNIQUE(user_id, vocabulary_id, attempted_at) 위반(23505)이면 일부 기록이 이미 있다는 뜻이다. 예전에는 묶음
+  //   전체를 duplicated 로 ACK 해, 묶음 안의 **아직 없는** 기록(예: [r1] 과 [r1,r2] 경합의 r2)이 DB 에 없는 채 큐에서 지워졌다.
+  //   이제 카드를 조건부로 되돌리고 재시도 가능한 실패로 큐에 남긴다 — 다음 전송의 가드가 있는 것만 거르고 나머지를 적용·ACK 한다.
+  //   (인덱스는 supabase/migrations/20261113110000_learning_records_event_dedupe.sql)
   const entries = [...running.entries()];
-  const results: { key: string; error?: string; raced?: number }[] = [];
+  const results: { key: string; error?: string }[] = [];
   let cursor = 0;
   const worker = async () => {
     while (cursor < entries.length) {
       const [key, card] = entries[cursor++]!;
       const row = byWord.get(key);
       if (!row) continue;
-      const { error: upErr } = await client
+      let upQ = client
         .from('vocabularies')
         .update(cardToUpdatePayload(card))
-        .eq('id', row.id);
+        .eq('id', row.id)
+        .eq('review_count', row.review_count);
+      upQ = row.last_review_at == null ? upQ.is('last_review_at', null) : upQ.eq('last_review_at', row.last_review_at);
+      const { data: upRows, error: upErr } = await upQ.select('id');
       if (upErr) { results.push({ key, error: upErr.message }); continue; }
+      if (!upRows || upRows.length === 0) {
+        results.push({ key, error: 'card changed concurrently — retry' });
+        continue;
+      }
       const recs = recordsByKey.get(key) ?? [];
       const { error: insErr } = await client.from('learning_records').insert(recs);
       if (insErr) {
-        if ((insErr as { code?: string }).code === '23505') { results.push({ key, raced: recs.length }); continue; }
+        // 우리가 쓴 값이 그대로일 때만 되돌린다(그 사이 더 새로운 커밋이 있으면 건드리지 않는다)
         await client
           .from('vocabularies')
           .update(cardToUpdatePayload(rowToCard(row)))
-          .eq('id', row.id);
-        results.push({ key, error: insErr.message });
+          .eq('id', row.id)
+          .eq('review_count', card.reviewCount)
+          .eq('last_review_at', card.lastReviewAt?.toISOString() ?? '')
+          .select('id');
+        const raced = (insErr as { code?: string }).code === '23505';
+        results.push({ key, error: raced ? 'learning record raced — retry' : insErr.message });
         continue;
       }
       results.push({ key });
@@ -227,9 +244,6 @@ export async function flushPendingSrsResults(
   await Promise.all(Array.from({ length: Math.min(WRITE_CONCURRENCY, entries.length) }, worker));
   const firstErr = results.find((r) => r.error);
   if (firstErr) return { ok: false, error: firstErr.error! };
-  for (const r of results) {
-    if (r.raced) { persisted -= r.raced; duplicated += r.raced; }
-  }
 
   // known_word_count 캐시 재계산 (LingQ형 Implicit Progress · stability>=21).
   // 세션당 1회 · 실패해도 flush 결과에 영향 없음(부가 집계).
