@@ -40,6 +40,10 @@ export function FirstArticleGoal({
 }) {
   const [open, setOpen] = useState(initialOpen || practiceMode !== undefined)
   const openerRef = useRef<HTMLButtonElement>(null)
+  // 하이드레이션 전에는 서버가 그린 단추가 눌려도 아무 일도 없다 — 느린 기기에서 「죽은 클릭」이 된다.
+  // 연결되기 전까지는 비활성으로 보여 준다(2026-11-13 실브라우저에서 첫 진입 14.7초 동안 재현).
+  const [hydrated, setHydrated] = useState(false)
+  useEffect(() => setHydrated(true), [])
   const titleRef = useRef<HTMLHeadingElement>(null)
   // 학습자가 연 직후에만 초점을 제목으로 옮긴다(여는 단추가 사라지므로). 첫 렌더에는 옮기지 않는다.
   const openedByUser = useRef(false)
@@ -74,8 +78,10 @@ export function FirstArticleGoal({
             openedByUser.current = true
             setOpen(true)
           }}
+          disabled={!hydrated}
+          aria-busy={!hydrated}
           data-testid="first-article-goal-open"
-          className={`inline-flex min-h-11 w-full max-w-full items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-2 text-left font-display text-[13.5px] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:border-[var(--t1)] sm:w-fit ${FOCUS}`}
+          className={`inline-flex min-h-11 w-full max-w-full items-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-4 py-2 text-left font-display text-[13.5px] font-[700] text-[var(--t1)] transition-colors duration-[var(--dur-normal)] hover:border-[var(--t1)] disabled:cursor-wait disabled:opacity-60 sm:w-fit ${FOCUS}`}
         >
           <ClipboardCheck size={16} aria-hidden className="shrink-0 text-[var(--p)]" />
           <span className="break-keep">{label}</span>
