@@ -80,3 +80,26 @@ describe('자동 재전송 물러서기', () => {
     expect(queue()).toHaveLength(0)
   })
 })
+
+describe('겹친 확인 전송은 같은 평가를 한 번만 보낸다(재진입 이중 마운트 · 완주+진입 겹침)', () => {
+  it('flushPendingSession 두 번 동시 호출 → 요청 1회 · 큐 비움', async () => {
+    h.ok = true
+    const { flushPendingSession } = await import('../flush-session')
+    await Promise.all([flushPendingSession(T0), flushPendingSession(T0)])
+    expect(h.calls).toBe(1)
+    expect(queue()).toHaveLength(0)
+  })
+
+  it('진입 전송이 나가 있는 동안 범위 확인 전송은 같은 항목을 다시 보내지 않고 failed(미확인)로 돌려준다(미확인)', async () => {
+    h.ok = true
+    const { flushPendingSession, flushScopedPending } = await import('../flush-session')
+    const [, scoped] = await Promise.all([
+      flushPendingSession(T0),
+      flushScopedPending('user-A', ['apple@2026-11-13T09:59:00.000Z@flashcard']),
+    ])
+    expect(h.calls).toBe(1)
+    // 타이밍에 따라 failed(전송 중) 또는 nothing-queued(이미 ACK 로 큐에서 내려감) — 어느 쪽도 두 번째 요청이나 거짓 「저장됨」이 아니다
+    expect(['failed', 'nothing-queued']).toContain(scoped.status)
+    expect(queue()).toHaveLength(0)
+  })
+})

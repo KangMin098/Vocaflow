@@ -98,7 +98,9 @@ function toItems(pending: PendingSrsResult[]): FlushItem[] {
 export async function flushPendingSession(now: number = Date.now()): Promise<void> {
   const owner = await resolveSrsQueueOwner();
   if (!owner) return;
-  const items = toItems(getPendingResults());
+  // 이미 다른 확인 전송이 보내고 있는 항목은 빼다 — 재진입 이중 마운트(StrictMode) · 완주 전송과 진입 전송이 겹치면 같은 평가가
+  //   동시에 두 번 가 서버의 읽고-쓰기 가드를 경합으로 통과했다(Team A 실측 2026-11-13: 3평가 → 6행). 표시는 sendConfirmed 가 동기로 한다.
+  const items = toItems(getPendingResults()).filter((i) => !confirmInFlight.has(leaveKey(i)));
   if (items.length === 0) return;
   // 자동 재전송 물러서기 — 직전 자동 전송이 실패했으면 정해진 시각 전에는 다시 두드리지 않는다(큐는 그대로 남는다).
   //   학습자가 누른 확인 전송(`flushScopedPending`)은 이 창을 보지 않는다.
@@ -175,7 +177,10 @@ export async function flushScopedPending(
   const present = new Set(inScope.map((p) => pendingKey(p)));
   const missing = keys.filter((k) => !present.has(k));
   if (inScope.length === 0) return { status: 'nothing-queued', acked: [], missing };
-  const items = toItems(opts.includeUnscoped ? queued : inScope);
+  // 다른 확인 전송이 보내고 있는 항목은 다시 보내지 않는다(위 flushPendingSession 과 같은 이유). 범위 항목이 전부 전송 중이면
+  //   이번에는 확인할 것이 없다 — failed 로 돌려 화면은 「미확인 · 다시 시도」로 남기고 큐는 그 전송의 ACK 가 정리한다.
+  const items = toItems(opts.includeUnscoped ? queued : inScope).filter((i) => !confirmInFlight.has(leaveKey(i)));
+  if (!items.some((i) => present.has(pendingKey(i)))) return { status: 'failed', acked: [], missing };
   try {
     const res = await sendConfirmed(items);
     if (!res.ok) return { status: 'failed', acked: [], missing };
