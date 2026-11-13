@@ -212,5 +212,5 @@
     "cat-topic-travel": ["topics_external_seed"],
     "cat-topic-work-and-business": ["topics_external_seed"]
   },
-  "accept_share_alike": false
+  "accept_share_alike": true
 }
