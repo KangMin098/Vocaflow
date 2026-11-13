@@ -99,7 +99,7 @@ const RAW_TRACKS: Omit<SourceTrack, 'vMin' | 'vMax'>[] = [
     short: '쉬운 글',
     oneLine: '통제된 기초 어휘(Simple English)로 쓰인 백과 글 — 부담 없이 읽기 시작.',
     skills: ['기초 독해', '어휘 친숙도', '읽기 자신감'],
-    why: '아는 단어 비율이 높을수록 맥락에서 새 단어를 추론하기 쉬워요 (i+1).',
+    why: '아는 단어 비율이 높을수록 맥락에서 새 단어를 추론하기 쉬워요.',
     method: ['훑어 읽기', '모르는 단어 클릭', '문단 요약'],
     mode: 'read',
     accent: 'var(--track-easy)',

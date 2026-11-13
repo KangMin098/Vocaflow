@@ -113,7 +113,7 @@ export default async function SpellForgePlayPage({ searchParams }: PageProps) {
       <ResourceContext
         resource={{
           type: 'vocab',
-          label: '내 단어 자산 · SRS 큐',
+          label: '내 단어 · 오늘 복습할 차례',
           position: `${words.length}개 단어`,
           href: '/wordvault',
         }}
@@ -144,7 +144,7 @@ function HubEmpty({ reason }: { reason: 'auth' | 'empty' }) {
       <p className="font-body text-[13px] leading-relaxed text-[var(--t2)]">
         {reason === 'auth'
           ? '로그인하면 내 단어장의 철자 연습 단어를 학습할 수 있어요.'
-          : '단어장에 단어를 추가하면 SRS 큐에서 연습 단어가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.'}
+          : '단어장에 단어를 추가하면 복습할 차례가 된 단어로 연습이 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.'}
       </p>
       <a
         href={reason === 'auth' ? '/login' : '/wordvault'}

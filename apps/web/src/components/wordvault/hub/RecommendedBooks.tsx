@@ -124,7 +124,7 @@ export function RecommendedBooks({ books, vLevel, failed = false }: RecommendedB
   return (
     <Frame
       title="다음 권장 도서"
-      meta={`V${vLevel} 기준 · i+1`}
+      meta={`V${vLevel} 기준 · 한 걸음 위`}
       moreHref="/library/books"
     >
       {/* iOS horizontal scroll snap */}

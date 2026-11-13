@@ -412,7 +412,7 @@ function LegacyBody({ result }: { result: LeveledChapterResult }) {
             </strong>
           </span>
           <span>
-            목표(i+1){' '}
+            한 걸음 위{' '}
             <strong className="text-[var(--p)]">
               {m.targetVLevel != null ? `V${m.targetVLevel}` : '—'}
             </strong>

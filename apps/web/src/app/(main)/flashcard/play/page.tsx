@@ -153,7 +153,7 @@ export default async function FlashcardPlayPage({ searchParams }: PageProps) {
       <ResourceContext
         resource={{
           type: 'vocab',
-          label: '내 단어 자산 · SRS 큐',
+          label: '내 단어 · 오늘 복습할 차례',
           // "오늘 N개" 는 due 처방처럼 읽히지만 이 큐는 due 필터가 아니라 급한 순 상한이다
           // (study-queries.fetchStudyVocabularies). 문구를 동작에 맞춘다.
           position: `급한 순 ${words.length}개`,
@@ -178,7 +178,7 @@ function HubEmpty({ reason, loginHref = '/login' }: { reason: 'auth' | 'empty'; 
       <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t2)]">
         {reason === 'auth'
           ? '로그인하면 내 단어장의 복습 카드를 학습할 수 있어요.'
-          : '단어장에 단어를 추가하면 SRS 큐에서 복습 카드가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.'}
+          : '단어장에 단어를 추가하면 복습할 차례가 된 단어로 카드가 채워져요. 본문에서 단어를 모으거나 단어장을 살펴보세요.'}
       </p>
       <a
         href={reason === 'auth' ? loginHref : '/wordvault'}

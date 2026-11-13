@@ -448,7 +448,7 @@ const A: Blueprint[] = [
         blueprint: 'level-band',
         slug: p.slug ?? 'level-v4-v7',
         title: p.title ?? '레벨 중급 (V4-V7)',
-        description: p.description ?? '진단 레벨 기준 i+1 밴드. 지금 읽을 만한 난이도만 모은다.',
+        description: p.description ?? '진단 레벨보다 한 걸음 위 난이도. 지금 읽을 만한 단어만 모은다.',
         emoji: p.cover_emoji ?? '📚',
         category: 'themed',
         subcategory: 'level',

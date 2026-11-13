@@ -60,7 +60,7 @@ export function VocabularyLevelMap({ data }: VocabularyLevelMapProps) {
           <Capsule label="지금" value={`V${currentVLevel}`} tone="brand" />
         )}
         {iPlusOne != null && (
-          <Capsule label="다음 (i+1)" value={`V${iPlusOne}`} tone="green" />
+          <Capsule label="다음 단계" value={`V${iPlusOne}`} tone="green" />
         )}
         <Capsule label="합계" value={NF.format(totalWithLevel)} />
       </div>
