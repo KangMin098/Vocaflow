@@ -346,6 +346,48 @@ export interface MarketScorecard {
 
 const ratio = (n: number, d: number): number => (d === 0 ? 0 : n / d)
 
+const MNEMONIC_CEFR = new Set(['B1', 'B2', 'C1', 'C2'])
+const MNEMONIC_MIN_V_LEVEL = 4
+
+/**
+ * 암기 장치(mnemonic) 측정 대상인가 — CEFR B1 이상, CEFR 이 없으면 V-Level 4 이상.
+ *
+ * 교육적 근거(리드 결정 2026-11-13): 키워드 연상법은 추상적·저빈도 어휘에서 효과가 있고,
+ * come·say·dog·apple 같은 A1–A2 구체 핵심어는 노출·그림으로 익히므로 연상 고리의 가치가 작다.
+ * 그런 낱말까지 분모에 넣으면 "연상이 필요 없는 낱말에 연상이 없다" 는 이유로 점수가 깎인다.
+ * 기준선(지면 연상 보카)도 같은 B1+ 범위의 상한으로 읽고, 두 쪽을 같은 분모로 비교한다.
+ * 수준 정보가 둘 다 없는 항목은 B1+ 를 확인할 수 없으므로 분모에서 뺀다.
+ */
+export function isMnemonicEligible(c: Pick<CandidateWord, 'cefr_level' | 'v_level'>): boolean {
+  const cefr = c.cefr_level?.trim().toUpperCase()
+  if (cefr) return MNEMONIC_CEFR.has(cefr.slice(0, 2))
+  return c.v_level != null && c.v_level >= MNEMONIC_MIN_V_LEVEL
+}
+
+export interface MnemonicCoverage {
+  /** B1+ 항목이 하나라도 있는가 — 없으면 이 요소는 승패 판정 대상이 아니다 */
+  applicable: boolean
+  /** 분모(B1+ 항목 수) */
+  eligible: number
+  /** B1+ 항목 중 연상(또는 구조적 기억장치)이 있는 비율 */
+  coverage: number
+}
+
+export function mnemonicCoverage(
+  entries: Pick<ComposedSet['entries'][number], 'candidate' | 'group_key'>[],
+  structuralHook: boolean,
+): MnemonicCoverage {
+  const eligible = entries.filter((e) => isMnemonicEligible(e.candidate))
+  const m = eligible.length
+  if (m === 0) return { applicable: false, eligible: 0, coverage: 0 }
+  const own = ratio(eligible.filter((e) => !!e.candidate.mnemonic_ko).length, m)
+  // 구조적 기억장치는 "그 그룹에 실제로 묶인 항목" 에만 인정한다 (미분류는 제외).
+  const coverage = structuralHook
+    ? Math.max(own, ratio(eligible.filter((e) => !isUngroupedGroupKey(e.group_key)).length, m))
+    : own
+  return { applicable: true, eligible: m, coverage }
+}
+
 export function evaluateMarket(set: ComposedSet): MarketScorecard {
   const entries = set.entries
   const n = entries.length
@@ -385,13 +427,10 @@ export function evaluateMarket(set: ComposedSet): MarketScorecard {
     set.recipe.organize.group_by === 'confusable' ||
     set.recipe.organize.group_by === 'rhyme' ||
     set.recipe.present.contrast !== 'none'
-  const mnemonic = structuralHook
-    ? Math.max(
-        ratio(count((c) => !!c.mnemonic_ko), n),
-        // 구조적 기억장치는 "그 그룹에 실제로 묶인 항목" 에만 인정한다 (미분류는 제외).
-        ratio(entries.filter((e) => !isUngroupedGroupKey(e.group_key)).length, n),
-      )
-    : ratio(count((c) => !!c.mnemonic_ko), n)
+  const mnemonicCov = mnemonicCoverage(entries, structuralHook)
+  const mnemonic = mnemonicCov.applicable
+    ? mnemonicCov.coverage
+    : (comp.profile.mnemonic ?? 0) // 해당 없음 — 기준선과 같은 값으로 승패에서 뺀다
 
   // 목차 설계 — 그룹이 갈렸고 한 그룹이 전체를 삼키지 않는가
   const groups = set.groups
@@ -473,7 +512,12 @@ export function evaluateMarket(set: ComposedSet): MarketScorecard {
     morphology: { v: morphology, note: `형태소 정보 ${Math.round(morphology * 100)}%` },
     relations: { v: relations, note: `유의/반의 ${Math.round(relations * 100)}%` },
     collocation: { v: collocation, note: `연어 ${Math.round(collocation * 100)}%` },
-    mnemonic: { v: mnemonic, note: `연상 ${Math.round(mnemonic * 100)}%` },
+    mnemonic: {
+      v: mnemonic,
+      note: mnemonicCov.applicable
+        ? `연상 ${Math.round(mnemonic * 100)}% (B1+ ${mnemonicCov.eligible}개 기준)`
+        : 'B1+ 항목 없음 — 해당 없음',
+    },
     ordering: { v: ordering, note: `그룹 ${groups.length}개 · 최대 점유 ${Math.round(maxShare * 100)}%` },
     pacing: { v: pacing, note: pacingSpec ? `${pacingSpec.days}일 × ${pacingSpec.per_day}개` : `중위 묶음 ${medianGroup}개` },
     exam_evidence: { v: examEvidence, note: `모집단 ${pop.kind}` },
@@ -498,7 +542,12 @@ export function evaluateMarket(set: ComposedSet): MarketScorecard {
       baseline,
       delta: ours - baseline,
       print_impossible: def.print_impossible,
-      applicable: def.id === 'pronunciation' ? pronunciationApplicable : true,
+      applicable:
+        def.id === 'pronunciation'
+          ? pronunciationApplicable
+          : def.id === 'mnemonic'
+            ? mnemonicCov.applicable
+            : true,
       note: ourValues[def.id].note,
     }
   })

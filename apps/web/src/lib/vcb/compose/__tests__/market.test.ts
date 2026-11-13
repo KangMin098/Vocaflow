@@ -16,6 +16,8 @@ import {
   ELEMENTS,
   evaluateMarket,
   exampleContainsHeadword,
+  isMnemonicEligible,
+  mnemonicCoverage,
 } from '../market'
 import type { CandidateWord } from '../types'
 
@@ -171,5 +173,49 @@ describe('목표 초과 판정 — 동률을 뭉뚱그리지 않는다', () => {
     expect(m.tied).toContain('meaning')
     expect(m.beatable_ties).not.toContain('meaning')
     expect(m.losing).toEqual([])
+  })
+})
+
+describe('암기 장치 커버리지 — B1+ 만 분모로 센다', () => {
+  const e = (w: string, over: Partial<CandidateWord>, group_key = 'g1') => ({ candidate: word(w, over), group_key })
+
+  it('CEFR B1 이상만 대상, CEFR 이 없으면 V-Level 4 이상', () => {
+    expect(isMnemonicEligible({ cefr_level: 'A1', v_level: 9 })).toBe(false)
+    expect(isMnemonicEligible({ cefr_level: 'A2', v_level: null })).toBe(false)
+    expect(isMnemonicEligible({ cefr_level: 'B1', v_level: 1 })).toBe(true)
+    expect(isMnemonicEligible({ cefr_level: 'c2', v_level: null })).toBe(true)
+    expect(isMnemonicEligible({ cefr_level: null, v_level: 4 })).toBe(true)
+    expect(isMnemonicEligible({ cefr_level: null, v_level: 3 })).toBe(false)
+    expect(isMnemonicEligible({ cefr_level: null, v_level: null })).toBe(false)
+  })
+
+  it('A1–A2 항목은 연상이 없어도 점수를 깎지 않는다', () => {
+    const cov = mnemonicCoverage(
+      [
+        e('come', { cefr_level: 'A1' }),
+        e('dog', { cefr_level: 'A1' }),
+        e('abandon', { cefr_level: 'B2', mnemonic_ko: '연상' }),
+        e('scrutiny', { cefr_level: null, v_level: 7 }),
+      ],
+      false,
+    )
+    expect(cov).toEqual({ applicable: true, eligible: 2, coverage: 0.5 })
+  })
+
+  it('B1+ 항목이 없으면 해당 없음', () => {
+    const cov = mnemonicCoverage([e('come', { cefr_level: 'A1', mnemonic_ko: '연상' })], false)
+    expect(cov.applicable).toBe(false)
+  })
+
+  it('구조적 기억장치도 B1+ 분모 안에서 센다', () => {
+    const cov = mnemonicCoverage(
+      [
+        e('apple', { cefr_level: 'A1' }, 'g1'),
+        e('abandon', { cefr_level: 'B2' }, 'g1'),
+        e('ponder', { cefr_level: 'C1' }, 'none'),
+      ],
+      true,
+    )
+    expect(cov).toEqual({ applicable: true, eligible: 2, coverage: 0.5 })
   })
 })
