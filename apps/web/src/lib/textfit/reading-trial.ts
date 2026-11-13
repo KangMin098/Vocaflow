@@ -5,11 +5,11 @@
 //   문항 · 해설 = usgs-qualification/R0_PUBLIC_TRIAL_ITEM_DRAFT.md(Codex 의미 검토 CONTENT_ACCEPTED_FOR_LOCAL_PROTOTYPE).
 //   붙여 넣은 글은 절대 채점하지 않는다 — grade 는 이 문항 id 만 받는다. 서버 채점 · 기록 · 익명 식별 · 저장 없음.
 //
-// ⚠️ 기본 꺼짐 — 공개 활성화는 사용자 결정 전이다. `NEXT_PUBLIC_FIT_READING_TRIAL=1` 일 때만 보인다
-//   (빌드 시 인라인되는 공개 env 라 배포 환경에서 명시적으로 켜지 않으면 프로덕션에 나가지 않는다).
+// 기본 켜짐 — 2026-11-13 사용자 결정(SD-R0-01 「비로그인 체험→가입」 1단계). 끄려면 `NEXT_PUBLIC_FIT_READING_TRIAL=0`
+//   (빌드 시 인라인되는 공개 env).
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 
-export const READING_TRIAL_ENABLED = process.env.NEXT_PUBLIC_FIT_READING_TRIAL === '1'
+export const READING_TRIAL_ENABLED = process.env.NEXT_PUBLIC_FIT_READING_TRIAL !== '0'
 
 export const TRIAL_EXCERPT =
   'Every reader encounters the same page differently. A familiar word slips past almost unnoticed, while an unfamiliar one interrupts the sentence and demands to be decoded.'

@@ -95,7 +95,7 @@ describe('잠정 첫 목표 토글', () => {
     const src = fs.readFileSync(path.join(__dirname, '../../../components/textfit/ReadingTrial.tsx'), 'utf8')
     expect(src).not.toMatch(/localStorage|sessionStorage|document\.cookie|learning_goal|supabase/)
   })
-  it('기본 꺼짐 유지', () => {
-    expect(READING_TRIAL_ENABLED).toBe(false)
+  it('기본 켜짐 — NEXT_PUBLIC_FIT_READING_TRIAL=0 일 때만 끈다', () => {
+    expect(READING_TRIAL_ENABLED).toBe(process.env.NEXT_PUBLIC_FIT_READING_TRIAL !== '0')
   })
 })

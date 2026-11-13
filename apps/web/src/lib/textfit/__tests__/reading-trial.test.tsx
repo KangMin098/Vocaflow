@@ -63,8 +63,8 @@ describe('화면 · 경계', () => {
     expect(actions.gradeDcpItem).not.toHaveBeenCalled()
     expect(actions.recordDcpErrorCause).not.toHaveBeenCalled()
   })
-  it('기본 꺼짐 · /fit 은 플래그 뒤에서만 렌더 · 체험은 붙여 넣은 글 분석(PublicFitClient)에 닿지 않는다', () => {
-    expect(READING_TRIAL_ENABLED).toBe(false)
+  it('기본 켜짐(2026-11-13 사용자 결정) · /fit 은 플래그 뒤에서만 렌더 · 체험은 붙여 넣은 글 분석(PublicFitClient)에 닿지 않는다', () => {
+    expect(READING_TRIAL_ENABLED).toBe(process.env.NEXT_PUBLIC_FIT_READING_TRIAL !== '0')
     const page = fs.readFileSync(path.resolve(__dirname, '../../../app/(marketing)/fit/page.tsx'), 'utf8')
     expect(page).toMatch(/\{READING_TRIAL_ENABLED && \(/)
     const comp = fs.readFileSync(path.resolve(__dirname, '../../../components/textfit/ReadingTrial.tsx'), 'utf8').replace(/^\s*\/\/.*$/gm, '')
