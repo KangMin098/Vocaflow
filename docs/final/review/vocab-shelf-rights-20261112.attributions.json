@@ -18,7 +18,7 @@
       "modification_note": "목록 표제어 중 일부를 골라 다시 배열했고, 뜻·예문은 Vocaflow 사전에서 붙였습니다.",
       "rights_basis": "원 배포처 페이지의 CC BY-SA 4.0 표시(2026-11-12 확인)",
       "verdict": "NEEDS_ATTRIBUTION_SHARE_ALIKE",
-      "attribution_text": "표제어 목록 출처: New General Service List 1.2 (Browne, Culligan & Phillips), CC BY-SA 4.0. Vocaflow 가 일부를 골라 재배열했습니다."
+      "attribution_text": "표제어 목록 출처: New General Service List 1.2 (Browne, Culligan & Phillips), CC BY-SA 4.0. Vocaflow 가 일부를 골라 재배열했습니다. 원 배포처 라이선스 고지: \"New General Service List by Browne, C., Culligan, B., and Phillips, J. is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.\""
     },
     "nawl_1.2": {
       "kind": "word_list",
@@ -26,16 +26,16 @@
       "author": "Browne, C., Culligan, B., & Phillips, J.",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "url": "https://www.newgeneralservicelist.com/new-general-service-list",
+      "url": "https://www.newgeneralservicelist.com/new-academic-word-list",
       "commercial_use": true,
       "modification": true,
       "redistribution": true,
       "obligations": ["attribution", "license_notice", "indicate_changes", "share_alike"],
       "modified": true,
       "modification_note": "목록 표제어 중 일부를 골라 다시 배열했고, 뜻·예문은 Vocaflow 사전에서 붙였습니다.",
-      "rights_basis": "NGSL 프로젝트 페이지의 CC BY-SA 4.0 표시 · 저장소 packages/library-pipeline/data/ngsl/LICENSE.md",
+      "rights_basis": "NAWL 공식 페이지(2026-11-13 확인, 별도 보증 부인 고지 없음)의 CC BY-SA 4.0 표시 · 저장소 packages/library-pipeline/data/ngsl/LICENSE.md",
       "verdict": "NEEDS_ATTRIBUTION_SHARE_ALIKE",
-      "attribution_text": "표제어 목록 출처: New Academic Word List 1.2 (Browne, Culligan & Phillips), CC BY-SA 4.0. Vocaflow 가 일부를 골라 재배열했습니다."
+      "attribution_text": "표제어 목록 출처: New Academic Word List 1.2 (Browne, Culligan & Phillips), CC BY-SA 4.0. Vocaflow 가 일부를 골라 재배열했습니다. 원 배포처 라이선스 고지: \"New Academic Word List by Browne, C., Culligan, B., and Phillips, J. is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.\""
     },
     "moel_1.0": {
       "kind": "word_list",
@@ -52,7 +52,7 @@
       "modification_note": "목록 표제어 중 일부를 골라 다시 배열했고, 뜻·예문은 Vocaflow 사전에서 붙였습니다.",
       "rights_basis": "원 배포처 페이지의 CC BY-SA 4.0 표시(2026-11-12 확인)",
       "verdict": "NEEDS_ATTRIBUTION_SHARE_ALIKE",
-      "attribution_text": "표제어 목록 출처: Medical Oral English List 1.0 (Chartrand & Dilenschneider), CC BY-SA 4.0. Vocaflow 가 일부를 골라 재배열했습니다."
+      "attribution_text": "표제어 목록 출처: Medical Oral English List 1.0 (Chartrand & Dilenschneider), CC BY-SA 4.0. Vocaflow 가 일부를 골라 재배열했습니다. 원 배포처 라이선스 고지: \"Medical Oral English List by Chartrand, R. & Dilenschneider, R., is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.\""
     },
     "kcurr2022": {
       "kind": "word_list",

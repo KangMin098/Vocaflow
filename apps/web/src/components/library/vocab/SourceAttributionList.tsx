@@ -63,7 +63,7 @@ export function SourceAttributionList({
           <a href={CC_BY_SA_4_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
             CC BY-SA 4.0
           </a>{' '}
-          으로 이용할 수 있습니다. Vocaflow 가 쓴 뜻·예문은 이 라이선스에 포함되지 않습니다.
+          으로 이용할 수 있습니다. Vocaflow 가 독립 작성한 뜻·예문은 별도 저작물로 보아 이 라이선스에 포함하지 않습니다.
           {setId && (
             <>
               {' '}

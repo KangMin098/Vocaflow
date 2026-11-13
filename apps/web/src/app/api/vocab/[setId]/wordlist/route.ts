@@ -27,7 +27,7 @@ export async function GET(_req: Request, { params }: { params: { setId: string }
 
   const { data: setRow, error: setErr } = await supabase
     .from('shared_word_sets')
-    .select('id, title, is_published, curation_query, source_attributions')
+    .select('id, title, is_published, category, curation_query, source_attributions')
     .eq('id', setId)
     .maybeSingle()
   if (setErr) return NextResponse.json({ error: setErr.message }, { status: 500 })
@@ -41,8 +41,10 @@ export async function GET(_req: Request, { params }: { params: { setId: string }
 
   // PostgREST 는 1,000행에서 조용히 자른다 — 페이지를 넘겨 끝까지 읽는다.
   const words: string[] = []
-  for (let from = 0; from < MAX_WORDS; from += PAGE) {
-    const to = Math.min(from + PAGE, MAX_WORDS) - 1
+  // 상한 +1 행까지 읽어 잘림 여부를 안다.
+  let truncated = false
+  for (let from = 0; from <= MAX_WORDS; from += PAGE) {
+    const to = Math.min(from + PAGE, MAX_WORDS + 1) - 1
     const { data: page, error: wErr } = await supabase
       .from('shared_words')
       .select('word, sort_order')
@@ -54,9 +56,13 @@ export async function GET(_req: Request, { params }: { params: { setId: string }
     words.push(...got.map((r) => r.word))
     if (got.length < to - from + 1) break
   }
+  if (words.length > MAX_WORDS) {
+    words.length = MAX_WORDS
+    truncated = true
+  }
   if (words.length === 0) return NextResponse.json({ error: 'not found' }, { status: 404 })
 
-  const csv = buildShareAlikeWordlistCsv({ setTitle: row.title, words, sources })
+  const csv = buildShareAlikeWordlistCsv({ setTitle: row.title, words, sources, truncated })
   return new Response(csv, {
     status: 200,
     headers: {

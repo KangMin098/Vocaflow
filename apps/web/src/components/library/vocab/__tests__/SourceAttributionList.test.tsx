@@ -42,7 +42,7 @@ describe('SourceAttributionList', () => {
       <SourceAttributionList summary={{ reviewed: [sa], unreviewedCount: 0 }} setId="00000000-0000-0000-0000-000000000001" />,
     )
     expect(out).toContain('https://creativecommons.org/licenses/by-sa/4.0/')
-    expect(out).toContain('뜻·예문은 이 라이선스에 포함되지 않습니다')
+    expect(out).toContain('뜻·예문은 별도 저작물로 보아 이 라이선스에 포함하지 않습니다')
     expect(out).toContain('href="/api/vocab/00000000-0000-0000-0000-000000000001/wordlist"')
     expect(out).toContain('단어 목록 내려받기')
   })

@@ -22,6 +22,12 @@ export interface SetAttribution {
   modificationNote: string | null
   rightsStatus: RightsStatus
   attributionText: string | null
+  /** 원 제공자가 자료와 함께 준 고지 — 있으면 그대로 보존해 전달한다(CC BY-SA 4.0 §3(a)(1)(A)). */
+  copyrightNotice?: string | null
+  licenseNotice?: string | null
+  disclaimer?: string | null
+  /** 앞선 제공자의 변경 표시. */
+  priorChanges?: string | null
 }
 
 export interface SetAttributionSummary {
@@ -61,6 +67,10 @@ export function parseSourceAttributions(raw: unknown): SetAttributionSummary {
       modificationNote: str(r.modification_note),
       rightsStatus: status as RightsStatus,
       attributionText: str(r.attribution_text),
+      copyrightNotice: str(r.copyright_notice),
+      licenseNotice: str(r.license_notice),
+      disclaimer: str(r.disclaimer),
+      priorChanges: str(r.prior_changes),
     })
   }
   return out

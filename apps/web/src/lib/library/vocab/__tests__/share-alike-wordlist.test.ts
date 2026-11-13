@@ -35,4 +35,23 @@ describe('share-alike word list', () => {
     expect(body).toEqual(['the', 'be', '"a, b"', '"say ""hi"""'])
     expect(lines.filter((l) => !l.startsWith('#')).length).toBe(5)
   })
+
+  it('자료별 변경 표시와 원 제공자 고지(저작권·라이선스·보증 부인·이전 변경)를 보존하고, 잘림을 밝힌다', () => {
+    const src: SetAttribution = {
+      ...ngsl,
+      modificationNote: 'subset reordered',
+      copyrightNotice: '(c) Authors',
+      licenseNotice: 'NGSL is licensed under CC BY-SA 4.0',
+      disclaimer: 'Provided as is',
+      priorChanges: 'v1.2 revised by authors',
+    }
+    const csv = buildShareAlikeWordlistCsv({ setTitle: 's', words: ['a'], sources: [src], truncated: true })
+    expect(csv).toContain('# Changes to this source: subset reordered')
+    expect(csv).toContain('# Copyright notice: (c) Authors')
+    expect(csv).toContain('# License notice: NGSL is licensed under CC BY-SA 4.0')
+    expect(csv).toContain('# Disclaimer: Provided as is')
+    expect(csv).toContain('# Prior changes: v1.2 revised by authors')
+    expect(csv).toContain('# Note: truncated to the first 1 headwords')
+    expect(buildShareAlikeWordlistCsv({ setTitle: 's', words: ['a'], sources: [ngsl] })).not.toContain('truncated')
+  })
 })

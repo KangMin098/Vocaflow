@@ -31,4 +31,9 @@ All NGSL-Project lists are © Browne / Culligan / Phillips, CC BY-SA 4.0.
 NGSL frequency data is imported into `shared_dictionary.frequency_rank` and
 `shared_dictionary.ngsl_sfi` to compute the global frequency signal of the
 Learning Value (LV) score in the Library Content Pipeline (LCP v2.0).
-The list itself is not redistributed.
+The full raw lists are not redistributed as files in the product. Selected and
+reordered subsets (headwords in set order) of NGSL, NAWL and MOEL may be
+redistributed to learners under CC BY-SA 4.0 with attribution, license notice
+and a change note (see `/api/vocab/[setId]/wordlist`). MOEL is by Chartrand &
+Dilenschneider, not Browne / Culligan / Phillips — attribute each list to its
+own authors.
