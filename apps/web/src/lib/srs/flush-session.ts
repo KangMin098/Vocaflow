@@ -31,6 +31,27 @@ function leaveKey(i: FlushItem): string {
 }
 
 /**
+ * 확인 전송(server action)이 지금 보내고 있는 항목 → 겹친 전송 수. 완주 전송이 끝나기 전에 학습자가 바로 떠나면
+ * 이탈 전송이 같은 평가를 동시에 보내 서버 멱등 가드(읽고-쓰기)를 경합으로 통과한다 — 이탈 전송은 이 항목을 뺀다.
+ * 확인 전송이 실패하면 항목은 큐에 남아 다음 진입에 다시 간다.
+ */
+const confirmInFlight = new Map<string, number>();
+
+async function sendConfirmed(items: FlushItem[]) {
+  const keys = items.map(leaveKey);
+  for (const k of keys) confirmInFlight.set(k, (confirmInFlight.get(k) ?? 0) + 1);
+  try {
+    return await flushPendingSrsResults(items);
+  } finally {
+    for (const k of keys) {
+      const n = (confirmInFlight.get(k) ?? 1) - 1;
+      if (n <= 0) confirmInFlight.delete(k);
+      else confirmInFlight.set(k, n);
+    }
+  }
+}
+
+/**
  * 지금 로그인한 계정을 브라우저 세션(쿠키)에서 읽어 큐 주인으로 두고, 계정 전환(다른 탭 로그인 · 로그아웃)을 구독해
  * 늘 지금 값으로 유지한다. 읽지 못하면 주인을 비운다(보류) — 이전 주인을 쓰지 않는다(T-0172 r1 P1-3).
  */
@@ -79,7 +100,7 @@ export async function flushPendingSession(): Promise<void> {
   if (items.length === 0) return;
 
   try {
-    const res = await flushPendingSrsResults(items);
+    const res = await sendConfirmed(items);
     if (res.ok) {
       removeAckedResults(owner, res.acked ?? []);
       // 모르는 module 값으로 적용되지 못한 평가 — 생산자 결함이므로 조용히 삼키지 않고 드러낸다.
@@ -115,7 +136,7 @@ export async function flushScopedPending(
   if (inScope.length === 0) return { status: 'nothing-queued', acked: [], missing };
   const items = toItems(opts.includeUnscoped ? queued : inScope);
   try {
-    const res = await flushPendingSrsResults(items);
+    const res = await sendConfirmed(items);
     if (!res.ok) return { status: 'failed', acked: [], missing };
     // 이번에 **실제로 보낸** 항목의 ACK 만 쓴다(T-0433 F01) — 보내지 않은 대기 항목은 응답에 그 키가 들어 있어도 지우지 않는다.
     const sentKeys = new Set(items.map((i) => pendingKey(i)));
@@ -162,7 +183,7 @@ export function flushOnLeave(now: number = Date.now()): void {
   for (const [k, at] of recentLeaveSent) {
     if (now - at >= LEAVE_DEDUPE_MS || now < at) recentLeaveSent.delete(k);
   }
-  const fresh = items.filter((i) => !recentLeaveSent.has(leaveKey(i)));
+  const fresh = items.filter((i) => !recentLeaveSent.has(leaveKey(i)) && !confirmInFlight.has(leaveKey(i)));
   if (fresh.length === 0) return;
   for (const i of fresh) recentLeaveSent.set(leaveKey(i), now);
   const body = JSON.stringify({ items: fresh });

@@ -153,3 +153,32 @@ describe('flushScopedPending', () => {
     expect(queue()).toEqual([])
   })
 })
+
+describe('확인 전송이 진행 중일 때 이탈 전송', () => {
+  it('보내는 중인 항목은 이탈 전송에서 빼고, 끝난 뒤에는 다시 보낼 수 있다', async () => {
+    // 학습자 A 실측(2026-11-13): 같은 (vocabulary_id, attempted_at) 기록이 6쌍 두 줄 — 겹친 전송이 서버 읽고-쓰기 가드를 경합으로 통과
+    const beacons: string[] = []
+    Object.defineProperty(globalThis, 'navigator', {
+      value: { sendBeacon: (_u: string, b: { parts: unknown[] }) => { beacons.push(String(b.parts[0])); return true } },
+      configurable: true, writable: true,
+    })
+    g.Blob = class { parts: unknown[]; constructor(p: unknown[]) { this.parts = p } }
+    let release: (v: unknown) => void = () => {}
+    h.respond = (items) => new Promise((r) => { release = () => r(ack(items.map((i) => `${i.word}@${i.reviewedAt}@${i.module}`))) })
+    const { storage, flush } = await load()
+    seed([entry('alpha', 1, 'user-A')])
+    storage.setSrsQueueOwner('user-A')
+    const pending = flush.flushScopedPending('user-A', [key('alpha', 1)])
+    await vi.waitFor(() => expect(h.calls).toHaveLength(1))
+    flush.flushOnLeave(Date.parse('2026-11-13T05:00:00Z'))
+    expect(beacons).toHaveLength(0)
+    // 진행 중 새 평가는 그대로 간다
+    seed([entry('alpha', 1, 'user-A'), entry('beta', 2, 'user-A')])
+    flush.flushOnLeave(Date.parse('2026-11-13T05:00:01Z'))
+    expect(beacons.map((b) => (JSON.parse(b) as { items: Item[] }).items.map((i) => i.word))).toEqual([['beta']])
+    release(null)
+    await pending
+    delete (globalThis as unknown as Record<string, unknown>).navigator
+    delete g.Blob
+  })
+})
