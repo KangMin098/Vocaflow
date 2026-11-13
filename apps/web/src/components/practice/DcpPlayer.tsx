@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { AlertTriangle, ArrowRight, Check, Home, RefreshCw, X } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
@@ -788,10 +789,23 @@ function submittedChoice(item: DcpItem, submitted: Record<string, unknown> | nul
   return { n, text: choices[n - 1] }
 }
 
+/** 원인 링크가 현재 화면 경로(또는 그 하위, 예: /practice/dcp/session)면 true(쿼리·해시·끝 슬래시 무시). pathname 을 모르면 false. */
+export function isSelfCauseLink(href: string, pathname: string | null): boolean {
+  if (!pathname) return false
+  const norm = (p: string) => p.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
+  const h = norm(href)
+  const p = norm(pathname)
+  return p === h || p.startsWith(h + '/')
+}
+
 export function CauseTip({ cause, href: override, label = '복습하기' }: { cause: DcpErrorCause; href?: string; label?: string }) {
+  const pathname = usePathname()
   const def = ERROR_CAUSES.find((e) => e.cause === cause)
   if (!def) return null
-  const href = override ?? def.href
+  const target = override ?? def.href
+  // 지금 이 화면으로 돌아오는 링크(예: /practice/dcp 에서 structure → /practice/dcp)는 자기 순환이라 걸지 않는다.
+  // tip 은 남기고, 이어서 풀 문항은 아래 「다음」 버튼이 맡는다. 기사·교재 경로(다른 pathname)는 그대로 링크한다.
+  const href = target && !isSelfCauseLink(target, pathname) ? target : null
   return (
     <div className="flex items-center gap-2 rounded-[var(--r-md)] bg-[var(--bg)] p-3">
       <p className="min-w-0 flex-1 font-body text-[12.5px] leading-relaxed text-[var(--t2)]">{def.tip}</p>
