@@ -98,15 +98,19 @@ export interface ErrorCauseDef {
   label: string
   /** 격려형 처방 tip (Empathetic Feedback) */
   tip: string
-  /** 존재하는 라우트만 — 없으면 tip 만(허위 링크 금지) */
+  /**
+   * 존재하는 라우트만 — 없으면 tip 만(허위 링크 금지).
+   * structure → 문장 배열·삽입(DCP) · inference → 「주장과 근거」 연습(/csat/practice).
+   * parsing(문장 끊어 읽기) · timing(시간 재기) 연습 화면은 아직 없다 — null 유지.
+   */
   href: string | null
 }
 
 export const ERROR_CAUSES: readonly ErrorCauseDef[] = [
   { cause: 'vocab', label: '단어를 몰랐어요', tip: '흐려진 단어부터 가볍게 복습해요.', href: '/flashcard/play' },
   { cause: 'parsing', label: '문장 해석이 어려웠어요', tip: '문장을 끊어 천천히 다시 읽어보면 도움이 돼요.', href: null },
-  { cause: 'structure', label: '글 구조가 헷갈렸어요', tip: '문단을 잇는 연결어(however·so 등)를 따라가 보세요.', href: null },
-  { cause: 'inference', label: '논리 추론이 안 됐어요', tip: '결론의 근거가 되는 문장을 짚어보면 흐름이 보여요.', href: null },
+  { cause: 'structure', label: '글 구조가 헷갈렸어요', tip: '문단을 잇는 연결어(however·so 등)를 따라가 보세요.', href: '/practice/dcp' },
+  { cause: 'inference', label: '논리 추론이 안 됐어요', tip: '결론의 근거가 되는 문장을 짚어보면 흐름이 보여요.', href: '/csat/practice' },
   { cause: 'timing', label: '시간이 부족했어요', tip: '실전처럼 시간을 재며 반복하면 감각이 붙어요.', href: null },
 ] as const
 

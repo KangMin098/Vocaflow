@@ -28,14 +28,16 @@ describe('ERROR_CAUSES', () => {
     expect(ERROR_CAUSES.map((e) => e.cause)).toEqual(['vocab', 'parsing', 'structure', 'inference', 'timing'])
   })
 
-  it('vocab 만 존재 라우트 링크(허위 링크 금지)', () => {
-    const vocab = ERROR_CAUSES.find((e) => e.cause === 'vocab')
-    expect(vocab?.href).toBe('/flashcard/play')
-    // 나머지는 tip 만 (dead link 방지)
-    for (const c of ERROR_CAUSES.filter((e) => e.cause !== 'vocab')) {
-      expect(c.href).toBeNull()
-      expect(c.tip.length).toBeGreaterThan(0)
-    }
+  it('있는 연습 화면에만 링크한다(허위 링크 금지)', () => {
+    const href = Object.fromEntries(ERROR_CAUSES.map((e) => [e.cause, e.href]))
+    expect(href).toEqual({
+      vocab: '/flashcard/play',
+      parsing: null,
+      structure: '/practice/dcp',
+      inference: '/csat/practice',
+      timing: null,
+    })
+    for (const c of ERROR_CAUSES) expect(c.tip.length).toBeGreaterThan(0)
   })
 })
 
