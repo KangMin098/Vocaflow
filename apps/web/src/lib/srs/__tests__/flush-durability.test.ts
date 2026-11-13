@@ -174,6 +174,26 @@ describe('떠나는 순간 전송', () => {
     expect(beaconCalls).toHaveLength(3)
   })
 
+  it('[A] 뒤 [A,B] 면 A 는 한 번만, B 는 바로 보낸다 — 항목 단위 중복 제거', async () => {
+    const store = await import('../session-storage')
+    store.setSrsQueueOwner('user-1')
+    store.pushPendingResult(item('develop', '2026-09-05T02:00:00.000Z'))
+    const { flushOnLeave } = await import('../flush-session')
+    const t = Date.parse('2026-11-13T05:11:50.000Z')
+    flushOnLeave(t)
+    store.pushPendingResult(item('achieve', '2026-09-05T02:00:01.000Z'))
+    flushOnLeave(t + 10)
+    expect(beaconCalls).toHaveLength(2)
+    const words = (b: string) => (JSON.parse(b) as { items: { word: string }[] }).items.map((i) => i.word)
+    expect(words(beaconCalls[0].body)).toEqual(['develop'])
+    expect(words(beaconCalls[1].body)).toEqual(['achieve'])
+    // 같은 낱말이라도 다른 평가(시각·등급)는 버리지 않는다
+    store.pushPendingResult({ ...item('develop', '2026-09-05T02:00:02.000Z'), rating: 1 })
+    flushOnLeave(t + 20)
+    expect(beaconCalls).toHaveLength(3)
+    expect(words(beaconCalls[2].body)).toEqual(['develop'])
+  })
+
   it('빈 큐면 아무것도 보내지 않는다', async () => {
     const { flushOnLeave } = await import('../flush-session')
     flushOnLeave()

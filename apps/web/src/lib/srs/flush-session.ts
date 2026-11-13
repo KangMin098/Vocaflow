@@ -23,7 +23,12 @@ let subscribed = false;
 
 /** 같은 이탈에서 겹쳐 불린 전송을 한 번으로 묶는 창(ms) — flushOnLeave 참조 */
 const LEAVE_DEDUPE_MS = 5000;
-let lastLeave: { body: string; at: number } | null = null;
+/** 이탈 전송으로 최근에 보낸 항목 → 보낸 시각. 키는 평가 하나(주인·낱말·평가 시각·등급)라 서로 다른 평가는 절대 합쳐지지 않는다. */
+const recentLeaveSent = new Map<string, number>();
+
+function leaveKey(i: FlushItem): string {
+  return JSON.stringify([i.owner ?? null, i.word, i.reviewedAt, i.rating]);
+}
 
 /**
  * 지금 로그인한 계정을 브라우저 세션(쿠키)에서 읽어 큐 주인으로 두고, 계정 전환(다른 탭 로그인 · 로그아웃)을 구독해
@@ -149,13 +154,18 @@ export function flushOnLeave(now: number = Date.now()): void {
   if (!getSrsQueueOwner()) return;
   const items = toItems(getPendingResults());
   if (items.length === 0) return;
-  const body = JSON.stringify({ items });
   // 한 번 떠날 때 이 함수는 여러 번 불린다(언마운트 · visibilitychange hidden · pagehide 가 같은 순간에 겹친다).
-  //   같은 큐를 동시에 두 번 보내면 서버의 멱등 가드(읽고-쓰기)가 경합으로 둘 다 통과해 learning_records 가 두 줄 생겼다
-  //   (E03 합성 코호트 실측 2026-11-13: 전체 이동으로 떠난 2장 → 4줄). 같은 본문은 짧은 창 안에서 한 번만 보낸다.
+  //   같은 평가를 동시에 두 번 보내면 서버의 멱등 가드(읽고-쓰기)가 경합으로 둘 다 통과해 learning_records 가 두 줄 생겼다
+  //   (E03 합성 코호트 실측 2026-11-13: 전체 이동으로 떠난 2장 → 4줄). 짧은 창 안에서 이미 보낸 **항목**은 다음 본문에서 뺀다 —
+  //   본문 통째 비교는 [A] 뒤 [A,B] 에서 A 를 다시 보냈다. 새 평가는 그대로 간다.
   //   큐는 여전히 지우지 않으므로, 이 전송이 실패해도 다음 진입의 확인 전송이 다시 보낸다.
-  if (lastLeave && lastLeave.body === body && now - lastLeave.at < LEAVE_DEDUPE_MS) return;
-  lastLeave = { body, at: now };
+  for (const [k, at] of recentLeaveSent) {
+    if (now - at >= LEAVE_DEDUPE_MS || now < at) recentLeaveSent.delete(k);
+  }
+  const fresh = items.filter((i) => !recentLeaveSent.has(leaveKey(i)));
+  if (fresh.length === 0) return;
+  for (const i of fresh) recentLeaveSent.set(leaveKey(i), now);
+  const body = JSON.stringify({ items: fresh });
 
   let sent = false;
   try {

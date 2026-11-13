@@ -76,7 +76,13 @@ export function ensureAuthListener() {
       }
       if (session.user) {
         const user = session.user
+        const prevId = useAuthStore.getState().user?.id
         useAuthStore.getState().setUser(user)
+        if (prevId !== user.id) {
+          // 계정이 바뀌면 이전 계정의 프로필·role 을 새 사용자 몫으로 보이지 않게 한다 — 조회가 끝날 때까지 로딩.
+          useAuthStore.getState().setProfile(null)
+          useAuthStore.getState().setLoading(true)
+        }
         setTimeout(() => {
           void fetchProfile(user.id).then((profile) => {
             if (useAuthStore.getState().user?.id !== user.id) return
