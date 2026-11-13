@@ -27,6 +27,7 @@ import {
   Loader2,
   RotateCw,
   Search,
+  ListChecks,
   ListRestart,
   Sprout,
   Square,
@@ -945,7 +946,7 @@ export function DictationResultActions({
           하던 학습으로 돌아가기
         </Link>
       )}
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {/* "한 번 더" 는 **같은 자료로** 돌아가야 한다 — 허브로 보내면 자료를 다시 찾아야 하고,
             그 마찰이 재도전을 막는다. 출처 좌표가 없으면(붙여넣기·오늘) 허브로 폴백. */}
         <Link
@@ -962,9 +963,18 @@ export function DictationResultActions({
           <Home size={14} />
           받아쓰기 홈
         </Link>
+        {/* 오늘의 흐름으로 — 받아쓰기 홈 · 통계는 이 모듈 안을 맴돌아, 끝낸 뒤 계획의 다음 블록으로 가는 길이 없었다 */}
+        <Link
+          href="/hub"
+          data-testid="dictation-to-hub"
+          className="flex items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] py-3 font-display text-[13px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+        >
+          <ListChecks size={14} aria-hidden />
+          오늘 학습으로
+        </Link>
         <Link
           href="/dashboard"
-          className="col-span-2 flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 md:col-span-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
+          className="flex items-center justify-center gap-2 rounded-[var(--r-md)] py-3 font-display text-[13px] font-[700] text-[var(--ti)] shadow-[var(--sh-sm)] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2"
           style={{ background: `linear-gradient(135deg, ${DICTATION_ACCENT}, #1D4ED8)` }}
         >
           <BarChart3 size={14} />
