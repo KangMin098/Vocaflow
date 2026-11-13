@@ -170,7 +170,29 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
     organize: stored.organize,
     present: stored.present,
   }
-  const result = await dryRunRecipe(client, blueprintId, recipe, { existingWords, maxPopulation: 8000, now })
+  // 뜻풀이 출처 미확인 낱말은 표현 데이터를 공개할 수 없다 — 재구성마다 새 미확인 낱말이 들어오는 것을 막으려고
+  // 미확인 낱말을 must_exclude 로 빼고 같은 청사진으로 다시 고른다(최대 8회). 목록을 임의로 늘리지 않는다 — 다음 적격 후보가 자리를 채운다.
+  const sourceByWord = new Map<string, string | null>()
+  const lookupSources = async (words: string[]) => {
+    const need = words.filter((w) => !sourceByWord.has(w))
+    for (let i = 0; i < need.length; i += 500) {
+      const { data: dict, error: dErr } = await client.from('shared_dictionary').select('word, source, field_provenance').in('word', need.slice(i, i + 500))
+      if (dErr) throw new Error(`사전 출처 조회 실패: ${dErr.message}`)
+      for (const d of (dict ?? []) as { word: string; source: string | null; field_provenance: Record<string, unknown> | null }[])
+        sourceByWord.set(d.word, effectiveMeaningSource(d))
+    }
+  }
+  let result = await dryRunRecipe(client, blueprintId, recipe, { existingWords, maxPopulation: 8000, now })
+  const excludedUnverified: string[] = []
+  for (let round = 0; round < 8 && !acceptUnverifiedMeanings; round++) {
+    const words = result.set.entries.map((e) => e.candidate.word)
+    await lookupSources(words)
+    const bad = words.filter((w) => !meaningProvenance([w], sourceByWord).passed)
+    if (!bad.length) break
+    excludedUnverified.push(...bad)
+    recipe.select = { ...recipe.select, must_exclude: [...new Set([...(recipe.select.must_exclude ?? []), ...bad])] }
+    result = await dryRunRecipe(client, blueprintId, recipe, { existingWords, maxPopulation: 8000, now })
+  }
 
   const { data: oldWords, error: wErr } = await client.from('shared_words').select('word, sort_order').eq('set_id', old.id).order('sort_order')
   if (wErr) throw new Error(`옛 단어 조회 실패: ${wErr.message}`)
@@ -187,13 +209,7 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
   }
   const card = result.scorecard
   // 표현 데이터(뜻·예문·관계어)는 사전 행에서 복사된다 — 목록 권리와 별도로 낱말마다 사전 행 source 를 확인한다.
-  const sourceByWord = new Map<string, string | null>()
-  for (let i = 0; i < after.length; i += 500) {
-    const { data: dict, error: dErr } = await client.from('shared_dictionary').select('word, source, field_provenance').in('word', after.slice(i, i + 500))
-    if (dErr) throw new Error(`사전 출처 조회 실패: ${dErr.message}`)
-    for (const d of (dict ?? []) as { word: string; source: string | null; field_provenance: Record<string, unknown> | null }[])
-      sourceByWord.set(d.word, effectiveMeaningSource(d))
-  }
+  await lookupSources(after)
   const meaning = meaningProvenance(after, sourceByWord)
   const blocked =
     after.length === 0
@@ -212,6 +228,7 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
     status: blocked ? 'blocked' : 'ready',
     reason: blocked,
     meaning_provenance: meaning,
+    excluded_unverified: excludedUnverified.length,
     scorecard: { total: card.total, passed: card.passed, blockers: card.blockers, warnings: card.warnings },
     diff,
   })

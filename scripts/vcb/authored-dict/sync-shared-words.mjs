@@ -16,8 +16,8 @@ const count = async () => (await db.from('_sw_authored_backup_20261113').select(
 for (;;) {
   const done = await count()
   if (done == null) { console.error('백업 행 수를 읽지 못함 — 중단'); process.exit(1) }
-  if (done + batch > cap + batch && done >= cap) { console.info(`상한 도달 ${done}`); break }
-  const { data, error } = await db.rpc('shared_words_authored_sync', { p_limit: Math.min(batch, cap - done) || 1 })
+  if (done >= cap) { console.info(`상한 도달 ${done}`); break }
+  const { data, error } = await db.rpc('shared_words_authored_sync', { p_limit: Math.min(batch, cap - done) })
   if (error) { console.error(`실패: ${error.message} (누적 ${done}) — 중단, 재실행 안전`); process.exit(1) }
   console.info(`누적 ${done + data.updated} · ${JSON.stringify(data)}`)
   if (data.updated === 0) break
