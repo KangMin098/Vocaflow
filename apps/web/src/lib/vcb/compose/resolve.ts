@@ -8,6 +8,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { CandidateWord, PopulationSpec } from './types'
+import { ownTopicChapter, ownTopicRank, pickOwnTopicLinks, type OwnTopicLink } from './own-topics'
 
 /** shared_dictionary 에서 후보 조립에 쓰는 컬럼 — 한 곳에서만 정의한다. */
 const DICT_COLUMNS = [
@@ -427,6 +428,8 @@ async function resolveTopics(
   const targets =
     spec.themes && spec.themes.length > 0 ? l1.filter((c) => spec.themes!.includes(c.name_ko)) : l1
 
+  if (spec.category_source) return resolveOwnTopics(client, spec.category_source, targets)
+
   // 롤업 레벨 = 챕터가 될 층. 기본 2 (L1 테마 = 세트, L2 = 챕터, L3 매핑을 L2 로 올린다).
   const rollup = spec.rollup_level ?? 2
 
@@ -494,6 +497,46 @@ async function resolveTopics(
     out.push({ ...c, group_keys: [pick.chapter], topic_rank: pick.rank })
   }
   void byId
+  return out
+}
+
+/** 출처 제한 모드 — 대상 L1 노드에 직접 붙은 그 source 의 링크만 읽는다(own-topics.ts). */
+async function resolveOwnTopics(
+  client: SupabaseClient,
+  source: string,
+  targets: { id: string; name_ko: string }[],
+): Promise<CandidateWord[]> {
+  if (targets.length === 0) return []
+  const links: OwnTopicLink[] = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await client
+      .from('dictionary_word_categories')
+      .select('word, category_id, rank_in_category')
+      .eq('source', source)
+      .in(
+        'category_id',
+        targets.map((t) => t.id),
+      )
+      .order('word')
+      .range(from, from + 999)
+    if (error) throw new Error(`dictionary_word_categories(${source}) failed: ${error.message}`)
+    const rows = (data ?? []) as unknown as OwnTopicLink[]
+    links.push(...rows)
+    if (rows.length < 1000) break
+  }
+  const pick = pickOwnTopicLinks(links, new Set(targets.map((t) => t.id)))
+  const label = new Map(targets.map((t) => [t.id, t.name_ko]))
+  const dict = await hydrate(client, [...pick.keys()])
+  const out: CandidateWord[] = []
+  for (const [word, catId] of pick) {
+    const c = dict.get(word)
+    if (!c) continue
+    out.push({
+      ...c,
+      group_keys: [ownTopicChapter(catId, label.get(catId) ?? catId, c.v_level)],
+      topic_rank: ownTopicRank(c.frequency_rank),
+    })
+  }
   return out
 }
 

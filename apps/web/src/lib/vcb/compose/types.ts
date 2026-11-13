@@ -40,7 +40,17 @@ export type PopulationSpec =
   /** word_root_links — 어원·접사. root_ids 생략 시 전체 181 어근 */
   | { kind: 'roots'; root_ids?: number[]; affix_types?: ('root' | 'prefix' | 'suffix')[] }
   /** dictionary_word_categories — 의미장. themes 는 L1 name_ko */
-  | { kind: 'topics'; themes?: string[]; rollup_level?: 1 | 2 | 3 }
+  | {
+      kind: 'topics'
+      themes?: string[]
+      rollup_level?: 1 | 2 | 3
+      /**
+       * 낱말-주제 링크를 이 source 로만 제한한다(예: 'vocaflow-own' — Vocaflow 자체 분류).
+       * 설정하면 L1 노드 직속 링크를 읽고, 챕터는 V-Level 단계, topic_rank 는 빈도 순위가 된다
+       * (외부 rank_in_category 를 쓰지 않는다 — own-topics.ts).
+       */
+      category_source?: string
+    }
   /** 코퍼스 — 도서/챕터/글. 토큰 빈도를 함께 들고 온다 (unlock/recycle 의 전제) */
   | {
       kind: 'corpus'

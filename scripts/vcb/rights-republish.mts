@@ -53,6 +53,35 @@ const outSql = arg('out-sql') ?? 'docs/final/review/vocab-shelf-rights-20261112.
 const now = arg('now') ?? new Date().toISOString()
 // 사용자가 「출처 미확인 뜻풀이 공개 위험 감수」를 대화에서 결정했을 때만 켠다. 기본은 막는다.
 const acceptUnverifiedMeanings = argv.includes('--accept-unverified-meanings')
+// --own-topics: cat-topic-* 세트를 외부 주제 매핑 대신 Vocaflow 자체 주제 분류(dictionary_word_categories
+// source='vocaflow-own', scripts/vcb/own-topics)로 다시 조립한다. 권리 기록은 자체 선정(internal_selection) 하나.
+// 그 링크가 DB 에 적용(own_topics_apply, 승인 후)되기 전에는 모집단이 비어 '빈 세트'로 막힌다.
+const ownTopics = argv.includes('--own-topics')
+const OWN_TOPIC_SOURCE = 'vocaflow-own'
+const OWN_TOPIC_ATTRIBUTION_KEY = 'vocaflow_own_topics'
+function isOwnTopicSlug(slug: string): boolean {
+  return slug.startsWith('cat-topic-')
+}
+const OWN_TOPIC_ATTRIBUTION: Record<string, unknown> = {
+  source: OWN_TOPIC_ATTRIBUTION_KEY,
+  kind: 'internal_selection',
+  title: 'Vocaflow 자체 주제 분류 기반 선정',
+  author: 'Vocaflow',
+  license: 'Vocaflow 자체 편집물',
+  license_url: null,
+  url: null,
+  commercial_use: true,
+  modification: true,
+  redistribution: true,
+  obligations: [],
+  modified: false,
+  modification_note: 'Vocaflow 가 18개 주제로 직접 분류한 낱말(외부 주제 목록·매핑 미사용)에서 자체 청사진으로 고른 목록입니다.',
+  rights_basis: '자체 분류 scripts/vcb/own-topics/SPEC.md · run-20261113(AI 분류 + 독립 AI 검수 review.json). 외부 Oxford 주제 매핑(source=imported) 미사용.',
+  rights_status: 'confirmed',
+  reviewed_by: 'ai_review',
+  rights_record: 'scripts/vcb/own-topics/run-20261113/review.json',
+  attribution_text: 'Vocaflow 가 직접 분류한 주제로 자체 사전에서 고른 목록입니다.',
+}
 const MARKER = 'rights_republish_20261112'
 const OLD_MARKERS: Array<{ key: string; value: string }> = [
   { key: 'c102_unpublished', value: '20261112:no-rights-record' },
@@ -119,7 +148,9 @@ const helpers = (() => {
   return src.slice(s, e)
 })()
 
-for (const [slug, sources] of Object.entries(rights.sets)) {
+for (const [slug, listedSources] of Object.entries(rights.sets)) {
+  const own = ownTopics && isOwnTopicSlug(slug)
+  const sources = own ? [] : listedSources
   const unknown = sources.filter((k) => !rights.sources[k])
   if (unknown.length > 0) throw new Error(`${slug}: 판정 없는 자료 ${unknown.join(',')}`)
   const blocking = sources.filter((k) => !allowed(rights.sources[k]!.verdict))
@@ -169,6 +200,15 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
     select: stored.select,
     organize: stored.organize,
     present: stored.present,
+  }
+  if (own) {
+    if (recipe.population.kind !== 'topics') {
+      report.push({ old_id: old.id, slug, status: 'blocked', reason: `--own-topics: 모집단이 topics 가 아니다(${recipe.population.kind})` })
+      continue
+    }
+    recipe.population = { ...recipe.population, category_source: OWN_TOPIC_SOURCE }
+    // 자체 분류는 L2 챕터가 없어 V-Level 4단계로 나눈다 — 단계당 150 상한이 주제 크기를 깎지 않게 푼다.
+    recipe.organize = { ...recipe.organize, group_cap: null }
   }
   // 뜻풀이 출처 미확인 낱말은 표현 데이터를 공개할 수 없다 — 재구성마다 새 미확인 낱말이 들어오는 것을 막으려고
   // 미확인 낱말을 must_exclude 로 빼고 같은 청사진으로 다시 고른다(최대 8회). 목록을 임의로 늘리지 않는다 — 다음 적격 후보가 자리를 채운다.
@@ -223,7 +263,8 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
     old_id: old.id,
     slug,
     blueprint: blueprintId,
-    sources,
+    sources: own ? [OWN_TOPIC_ATTRIBUTION_KEY] : sources,
+    category_source: own ? OWN_TOPIC_SOURCE : undefined,
     next_version: nextVersion,
     status: blocked ? 'blocked' : 'ready',
     reason: blocked,
@@ -237,7 +278,7 @@ for (const [slug, sources] of Object.entries(rights.sets)) {
   const row = composedSetRow(result.set, card, { nextVersion, publishedAt: now })
   const words = toSharedWords(result.set, old.id).map(({ set_id: _ignored, ...w }) => w)
   entries.push({ oldId: old.id, slug, nextVersion, row, words })
-  optsBySlug.set(slug, { oldGuard: guard, marker: MARKER, sourceAttributions: sources.map(attributionFor) })
+  optsBySlug.set(slug, { oldGuard: guard, marker: MARKER, sourceAttributions: own ? [OWN_TOPIC_ATTRIBUTION] : sources.map(attributionFor) })
   console.info(`  ${slug}: ${before.length} → ${after.length} (유지 ${diff.kept} · 추가 ${diff.added.length} · 제거 ${diff.removed.length})`)
 }
 
