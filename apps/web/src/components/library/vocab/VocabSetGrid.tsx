@@ -8,6 +8,7 @@
 
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react'
 import { Search } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
@@ -267,6 +268,7 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
    * 파라미터는 실행 여부와 무관하게 즉시 지워 새로고침이 다시 걸지 않게 한다.
    * 판정 규칙(uuid·게시 세트·이미 구독)은 `lib/library/vocab/add-intent.ts`.
    */
+  const router = useRouter()
   const addIntentHandled = useRef(false)
   useEffect(() => {
     if (addIntentHandled.current) return
@@ -278,7 +280,13 @@ export function VocabSetGrid({ sets, subscribedIds, importPendingIds = [], isLog
       subscribedIds: subscribed,
     })
     if (decision.kind === 'none') return
-    setParams({ [ADD_INTENT_PARAM]: null })
+    // history.replaceState 만 쓰면 구독 뒤 revalidatePath 새로고침이 Next 내부 URL(?add= 포함)을 되살린다 —
+    // 라우터로 지워 내부 상태까지 맞춘다(2026-11-13 실브라우저에서 재현된 경합).
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href)
+      url.searchParams.delete(ADD_INTENT_PARAM)
+      router.replace(url.pathname + url.search + url.hash, { scroll: false })
+    }
     if (decision.kind === 'subscribe') handleToggle(decision.set)
     // 진입 1회만 — 이후 상태 변화로 다시 실행하지 않는다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
