@@ -36,6 +36,7 @@ import {
   type EchoError,
 } from '@/lib/echo/echo-error'
 import { saveEchoAttempt, finalizeEchoSession } from '@/lib/echo/save-attempt'
+import { flushPendingEchoAttempts } from '@/lib/echo/pending-attempts'
 import {
   ensurePiperSession,
   piperSynthesize,
@@ -190,6 +191,11 @@ export function EchoMatchPlayer({
       setError(micError(e))
     }
   }
+
+  // 지난번 ACK 전에 떠난 시도 — 진입할 때 같은 id 로 다시 보낸다(멱등 · 지금 로그인 사용자 것만).
+  useEffect(() => {
+    void flushPendingEchoAttempts().catch(() => undefined)
+  }, [])
 
   // 내 단어 로드 — 텍스트당 한 번. 실패해도 조용히 빈 배열(따라 말하기는 그대로 된다).
   useEffect(() => {
@@ -434,7 +440,8 @@ export function EchoMatchPlayer({
           sentenceId,
           outcome.attemptNumber,
           saverRef.current,
-          outcome.save,
+          // 시도 id 를 지금 한 번 정한다 — 「다시 저장」 · 다음 진입 재전송이 같은 id 로 가서 두 번 들어가지 않는다.
+          { ...outcome.save, attemptId: crypto.randomUUID(), createdAt: new Date().toISOString() },
           () => gen === runGenRef.current && authGuard.isCurrent(saveAuth),
         )
       }
@@ -752,7 +759,7 @@ export function EchoMatchPlayer({
         <PitchVisualizer reference={refContour} user={userContour} />
       )}
       {score && fb && <ScoreCard score={score} feedback={fb.label} tone={fb.tone} />}
-      {phase === 'scored' && <AttemptSaveNotice state={saveState} />}
+      {phase === 'scored' && <AttemptSaveNotice state={saveState} onRetry={() => void saverRef.current?.retry()} />}
 
       {phase === 'scored' && current && (
         <ReplayPanel
@@ -837,39 +844,61 @@ export function EchoMatchPlayer({
 }
 
 // ─── T-0438 이번 시도 점수 저장 상태 ───────────────────
-// 저장은 연습을 막지 않는다(부수 효과). 결과를 성공처럼 숨기지도, 「저장 안 됨」 이라고 단정하지도 않는다(R2 F02):
-//   saveEchoAttempt 는 직접 INSERT 이고 멱등 계약이 없어, 오류 · 거부는 「커밋 뒤 응답만 잃음」 일 수 있다 → 「확인하지 못했어요」 · 다시 보내지 않음.
-export type AttemptSaveState = { kind: 'none' } | { kind: 'unconfirmed' }
+// 저장은 연습을 막지 않는다(부수 효과). 성공처럼 숨기지 않는다:
+//   saveEchoAttempt 는 클라이언트가 만든 시도 id(PK)로 INSERT 한다 → 같은 시도를 다시 보내도 PK 중복(23505)이라 한 번만 남는다.
+//   그래서 실패 · 응답 유실이면 「아직 저장하지 못했어요」 + 「다시 저장」(같은 id 재전송)을 준다. 화면을 떠나도 대기열이
+//   다음 진입에서 다시 보낸다(lib/echo/pending-attempts.ts).
+export type AttemptSaveState = { kind: 'none' } | { kind: 'saving' } | { kind: 'unconfirmed' }
 export type AttemptSaveResult = { ok: boolean; reason?: string }
 
 /**
- * 시도 하나의 저장 결과를 받는다. start 는 새 시도(이전 응답은 버린다) · reset 은 시도 종료. 재전송 경로는 없다.
- * 비로그인(unauthenticated)은 지금처럼 조용히 넘긴다. 이미 보낸 요청은 취소했다고 하지 않는다 — 늦게 온 응답만 버린다.
+ * 시도 하나의 저장 결과를 받는다. start 는 새 시도(이전 응답은 버린다) · reset 은 시도 종료 · retry 는 마지막 실패한 시도를
+ * **같은 payload(같은 시도 id)** 로 다시 보낸다(보내는 중이면 무시 — 연타해도 한 번).
+ * 비로그인(unauthenticated)은 조용히 넘긴다. 이미 보낸 요청은 취소했다고 하지 않는다 — 늦게 온 응답만 버린다.
  */
 export function createAttemptSaver<P>(deps: {
   save: (payload: P) => Promise<AttemptSaveResult>
   onState: (s: AttemptSaveState) => void
 }) {
   let token = 0
-  return {
-    async start(payload: P, isCurrent: () => boolean): Promise<void> {
-      const my = ++token
+  let failed: { payload: P; isCurrent: () => boolean } | null = null
+  let inFlight = false
+  async function run(payload: P, isCurrent: () => boolean, showSaving: boolean): Promise<void> {
+    const my = ++token
+    failed = null
+    inFlight = true
+    deps.onState(showSaving ? { kind: 'saving' } : { kind: 'none' })
+    let res: AttemptSaveResult
+    try {
+      res = await deps.save(payload)
+    } catch {
+      res = { ok: false, reason: 'threw' }
+    }
+    if (my !== token) return
+    inFlight = false
+    if (!isCurrent()) {
       deps.onState({ kind: 'none' })
-      let res: AttemptSaveResult
-      try {
-        res = await deps.save(payload)
-      } catch {
-        res = { ok: false, reason: 'threw' }
-      }
-      if (my !== token) return
-      if (!isCurrent()) {
-        deps.onState({ kind: 'none' })
-        return
-      }
-      deps.onState(res.ok || res.reason === 'unauthenticated' ? { kind: 'none' } : { kind: 'unconfirmed' })
+      return
+    }
+    if (res.ok || res.reason === 'unauthenticated') {
+      deps.onState({ kind: 'none' })
+      return
+    }
+    failed = { payload, isCurrent }
+    deps.onState({ kind: 'unconfirmed' })
+  }
+  return {
+    start(payload: P, isCurrent: () => boolean): Promise<void> {
+      return run(payload, isCurrent, false)
+    },
+    retry(): Promise<void> {
+      if (!failed || inFlight) return Promise.resolve()
+      return run(failed.payload, failed.isCurrent, true)
     },
     reset(): void {
       token += 1
+      failed = null
+      inFlight = false
       deps.onState({ kind: 'none' })
     },
   }
@@ -891,13 +920,27 @@ export function completeTake<P>(
   return saver.start(payload, isCurrent)
 }
 
-export function AttemptSaveNotice({ state }: { state: AttemptSaveState }) {
-  if (state.kind !== 'unconfirmed') return null
+export function AttemptSaveNotice({ state, onRetry }: { state: AttemptSaveState; onRetry?: () => void }) {
+  if (state.kind === 'none') return null
+  const saving = state.kind === 'saving'
   return (
-    <div role="status" data-testid="echo-save-unconfirmed" className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2">
+    <div role="status" data-testid="echo-save-unconfirmed" className="flex items-center justify-between gap-3 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2">
       <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">
-        이번 점수가 학습 기록에 저장됐는지 확인하지 못했어요. 점수는 그대로 볼 수 있고, 연습은 계속 이어 갈 수 있어요.
+        {saving
+          ? '이번 점수를 다시 저장하고 있어요…'
+          : '이번 점수를 아직 학습 기록에 저장하지 못했어요. 「다시 저장」을 누르거나, 다음에 따라 말하기를 열면 자동으로 다시 보내요. 같은 점수가 두 번 저장되지는 않아요.'}
       </p>
+      {onRetry && (
+        <button
+          type="button"
+          onClick={onRetry}
+          disabled={saving}
+          data-testid="echo-save-retry"
+          className="inline-flex min-h-[44px] shrink-0 items-center rounded-[var(--r-md)] border border-[var(--bd)] px-3 font-display text-[12px] font-[600] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          다시 저장
+        </button>
+      )}
     </div>
   )
 }

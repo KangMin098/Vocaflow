@@ -16,6 +16,7 @@ import { createClient } from '@/lib/supabase/client'
 import { createKeepaliveClient } from '@/lib/supabase/keepalive-client'
 
 import type { ComparisonScore } from './dtw-comparator'
+import { dropPendingEcho, isDuplicateKey, putPendingEcho } from './pending-attempts'
 
 interface SaveContext {
   textId: string
@@ -33,10 +34,18 @@ interface SaveContext {
   totalSentences?: number | null
   /** 시각 주입(기본 실제 시계) — ended_at 에 쓴다. */
   now?: () => Date
+  /**
+   * 이 시도의 행 id(클라이언트 생성 · PK). 같은 시도를 다시 보낼 때 같은 값을 주면 PK 중복(23505)으로
+   * 두 번 들어가지 않는다(멱등 재전송). 없으면 새로 만든다.
+   */
+  attemptId?: string
+  /** 시도가 끝난 시각(ISO) — 재전송이 늦게 가도 원래 날짜로 남게 created_at 에 싣는다. */
+  createdAt?: string
 }
 
 /** 세션 하나의 시도 기록(집계 입력) — INSERT 가 성공한 시도만 넣는다. */
 interface AttemptRecord {
+  id?: string
   sentenceId: string
   attemptNumber: number
   pitch: number
@@ -75,6 +84,9 @@ const sessionCreating = new Map<string, Promise<{ ok: true; id: string } | { ok:
 /** 세션 생성 응답을 기다리는 사이 마감이 요청됐다 — 생성이 끝나면 그 시도의 집계에 ended_at 을 함께 싣는다. */
 const closeWhileCreating = new Map<string, string>()
 const cacheKey = (userId: string, textId: string) => `${userId}:${textId}`
+/** 세션 행 id(클라이언트 생성) — 생성이 실패해 다시 보내도 같은 id 라 세션이 둘 생기지 않는다. */
+const plannedSessionIds = new Map<string, string>()
+const newId = () => crypto.randomUUID()
 
 /** 시도 목록 → 세션 집계. 순수 함수 — 같은 입력이면 같은 값(두 번 보내도 멱등). */
 export function summarizeEchoAttempts(attempts: readonly AttemptRecord[]): EchoSessionSummary {
@@ -124,10 +136,17 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
   if (!state) {
     let creating = sessionCreating.get(key)
     if (!creating) {
+      let planned = plannedSessionIds.get(key)
+      if (!planned) {
+        planned = newId()
+        plannedSessionIds.set(key, planned)
+      }
+      const plannedId = planned
       creating = (async () => {
         const { data: session, error: sErr } = await supabase
           .from('echo_match_sessions')
           .insert({
+            id: plannedId,
             user_id: userId,
             text_id: ctx.textId,
             library_book_id: ctx.libraryBookId ?? null,
@@ -136,8 +155,15 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
           })
           .select('id')
           .single()
+        // 23505 = 앞선 전송(응답 유실)이 이미 이 id 로 만들었다 → 그 세션을 쓴다.
+        if (isDuplicateKey(sErr)) {
+          if (!sessions.has(key)) sessions.set(key, { id: plannedId, attempts: [], totalSentences: ctx.totalSentences ?? null, endedAt: null })
+          plannedSessionIds.delete(key)
+          return { ok: true as const, id: plannedId }
+        }
         if (sErr || !session) return { ok: false as const, reason: sErr?.message ?? 'session insert failed' }
         const id = (session as { id: string }).id
+        plannedSessionIds.delete(key)
         if (!sessions.has(key)) sessions.set(key, { id, attempts: [], totalSentences: ctx.totalSentences ?? null, endedAt: null })
         return { ok: true as const, id }
       })().finally(() => sessionCreating.delete(key))
@@ -150,8 +176,12 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
   }
   const sessionId = state.id
 
-  // attempt INSERT
-  const { error: aErr } = await supabase.from('echo_match_attempts').insert({
+  // attempt INSERT — 클라이언트 id 로 넣는다. 보내기 전에 대기열(localStorage)에 적어 두고 ACK 를 받으면 지운다:
+  //   응답 전에 떠나도 다음 진입에서 같은 id 로 다시 보낸다(pending-attempts.ts). 23505 = 이미 저장됨(ACK).
+  const attemptId = ctx.attemptId ?? newId()
+  const createdAt = ctx.createdAt ?? (ctx.now ?? (() => new Date()))().toISOString()
+  const row = {
+    id: attemptId,
     session_id: sessionId,
     user_id: userId,
     sentence_id: ctx.sentenceId,
@@ -161,12 +191,27 @@ export async function saveEchoAttempt(ctx: SaveContext): Promise<{ ok: boolean; 
     timing_score: ctx.score.timing,
     overall_score: ctx.score.overall,
     duration_ms: ctx.durationMs ?? null,
+    created_at: createdAt,
+  }
+  putPendingEcho({
+    session: {
+      id: sessionId,
+      user_id: userId,
+      text_id: ctx.textId,
+      library_book_id: ctx.libraryBookId ?? null,
+      total_sentences: state.totalSentences ?? ctx.totalSentences ?? null,
+    },
+    attempt: { ...row, pitch_score: row.pitch_score ?? null, energy_score: row.energy_score ?? null, timing_score: row.timing_score ?? null, overall_score: row.overall_score ?? null },
   })
-  if (aErr) return { ok: false, reason: aErr.message }
+  const { error: aErr } = await supabase.from('echo_match_attempts').insert(row)
+  if (aErr && !isDuplicateKey(aErr)) return { ok: false, reason: aErr.message }
+  dropPendingEcho(attemptId)
 
   // 점진 집계 — 이 시도까지의 목록으로 세션 통계를 그 자리에서 적는다. 이동 중 끊겨도 마지막 저장 시점의 집계는 남는다.
   //   실패는 시도 저장(이미 커밋)을 되돌리지 않고 다시 보내지도 않는다 — 다음 시도의 집계가 같은 값을 다시 싣는다.
-  state.attempts.push({
+  // 같은 시도를 다시 보내 ACK 받았으면(재시도 · 겹친 전송) 집계에 두 번 넣지 않는다.
+  if (!state.attempts.some((a) => a.id === attemptId)) state.attempts.push({
+    id: attemptId,
     sentenceId: ctx.sentenceId,
     attemptNumber: ctx.attemptNumber,
     pitch: num(ctx.score.pitch),

@@ -12,6 +12,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/lib/echo/audio-recorder', () => ({}))
 vi.mock('@/lib/echo/save-attempt', () => ({ saveEchoAttempt: vi.fn(), finalizeEchoSession: vi.fn() }))
+vi.mock('@/lib/echo/pending-attempts', () => ({ flushPendingEchoAttempts: vi.fn() }))
 vi.mock('@/lib/echo/record-sound', () => ({ loadSoundLemmas: vi.fn(), recordEchoSound: vi.fn() }))
 vi.mock('@/lib/echo/piper-tts', () => ({ isPiperSupported: () => false, DEFAULT_PIPER_VOICE: 'x' }))
 vi.mock('@/lib/workspace/speech-recognition', () => ({ isSpeechRecognitionSupported: () => false }))
@@ -76,38 +77,41 @@ describe('F01 — 시도 번호는 끝난 시도마다 한 번 · 저장 ACK 와
   it('플레이어 배선 — 번호는 저장 시작 전에 잡고, 저장 콜백 안에서 올리지 않는다', () => {
     const c = readFileSync(join(__dirname, '../EchoMatchPlayer.tsx'), 'utf8').replace(/\r\n/g, '\n')
     expect(c).toMatch(/prevAttempts: attemptCountRef\.current\.get\(sentenceId\) \?\? 0,/)
-    expect(c).toMatch(/completeTake\(\s*attemptCountRef\.current,\s*sentenceId,\s*outcome\.attemptNumber,\s*saverRef\.current,\s*outcome\.save,/)
+    expect(c).toMatch(/completeTake\(\s*attemptCountRef\.current,\s*sentenceId,\s*outcome\.attemptNumber,\s*saverRef\.current,\s*(?:\/\/[^\n]*\n\s*)?\{ \.\.\.outcome\.save, attemptId: crypto\.randomUUID\(\)/)
     expect(c).not.toMatch(/\(\) => attemptCountRef\.current\.set\(/)
     expect(c).not.toMatch(/void saveEchoAttempt\(outcome\.save\)/)
   })
 })
 
-describe('F02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 않는다', () => {
-  it('커밋 뒤 거부(응답 유실) → 쓰기 1회뿐 · 중립 문구 · 다시 저장 단추 없음', async () => {
-    const t = setup([new Error('network lost after commit')])
-    await t.saver.start({ sentenceId: 's1', attemptNumber: 1 }, () => true)
-    expect(t.save).toHaveBeenCalledTimes(1)
+describe('F02 — 실패는 알리고 같은 시도 id 로 다시 저장(멱등)', () => {
+  it('실패 → unconfirmed · 문구 · 다시 저장 버튼 → retry 는 같은 payload 를 한 번 더', async () => {
+    const t = setup([new Error('network lost'), { ok: true }])
+    const payload = { sentenceId: 's1', attemptNumber: 1 }
+    await t.saver.start(payload, () => true)
     expect(t.last()).toEqual({ kind: 'unconfirmed' })
-    expect('retry' in t.saver).toBe(false)
-    const out = html(t.last())
-    expect(out).toContain('저장됐는지 확인하지 못했어요')
-    expect(out).not.toContain('저장되지 않았어요')
-    expect(out).not.toContain('다시 저장')
-    expect(out).not.toContain('<button')
+    const out = renderToStaticMarkup(<AttemptSaveNotice state={t.last()} onRetry={() => undefined} />)
+    expect(out).toContain('아직 학습 기록에 저장하지 못했어요')
+    expect(out).toContain('다시 저장')
     expect(out).toContain('role="status"')
+    await t.saver.retry()
+    expect(t.sent).toEqual([payload, payload])
+    expect(t.states).toContainEqual({ kind: 'saving' })
+    expect(t.last()).toEqual({ kind: 'none' })
   })
 
-  it.each([
-    ['ok:false 일반 오류', { ok: false, reason: 'insert failed' }],
-    ['계정 불일치(owner-mismatch)', { ok: false, reason: 'owner-mismatch' }],
-  ] as const)('%s → unconfirmed · 다시 보내지 않음', async (_n, r) => {
-    const t = setup([r])
+  it('다시 저장 연타 — 보내는 중에는 한 번만 · 성공 뒤 retry 는 아무것도 안 보낸다', async () => {
+    const d = deferred<AttemptSaveResult>()
+    const t = setup([{ ok: false, reason: 'x' }, d.promise])
     await t.saver.start({ sentenceId: 's1', attemptNumber: 1 }, () => true)
-    expect(t.last()).toEqual({ kind: 'unconfirmed' })
-    expect(t.save).toHaveBeenCalledTimes(1)
+    const a = t.saver.retry()
+    const b = t.saver.retry()
+    d.resolve({ ok: true })
+    await Promise.all([a, b])
+    await t.saver.retry()
+    expect(t.save).toHaveBeenCalledTimes(2)
   })
 
-  it('정상 성공 · 비로그인(unauthenticated) → 알림 없음(기존 그대로)', async () => {
+  it('정상 성공 · 비로그인(unauthenticated) → 알림 없음', async () => {
     for (const r of [{ ok: true }, { ok: false, reason: 'unauthenticated' }] as AttemptSaveResult[]) {
       const t = setup([r])
       await t.saver.start({ sentenceId: 's1', attemptNumber: 1 }, () => true)
@@ -116,7 +120,7 @@ describe('F02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 �
     }
   })
 
-  it('늦은 응답 — reset 뒤 · 세대가 바뀐 뒤면 아무것도 보이지 않는다', async () => {
+  it('늦은 응답 — reset 뒤 · 세대가 바뀐 뒤면 아무것도 보이지 않고 retry 도 없다', async () => {
     const d = deferred<AttemptSaveResult>()
     const t = setup([d.promise])
     const p = t.saver.start({ sentenceId: 's1', attemptNumber: 1 }, () => true)
@@ -124,6 +128,8 @@ describe('F02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 �
     d.resolve({ ok: false, reason: 'late' })
     await p
     expect(t.last()).toEqual({ kind: 'none' })
+    await t.saver.retry()
+    expect(t.save).toHaveBeenCalledTimes(1)
 
     const d2 = deferred<AttemptSaveResult>()
     const t2 = setup([d2.promise])
@@ -135,10 +141,10 @@ describe('F02 — 모호한 결과는 「확인 못 함」 · 다시 보내지 �
     expect(t2.last()).toEqual({ kind: 'none' })
   })
 
-  it('플레이어 배선 — 알림은 점수 카드 아래 · 재전송 경로 없음 · 시도 종료가 상태를 닫는다', () => {
+  it('플레이어 배선 — 알림은 점수 카드 아래 · 다시 저장 연결 · 진입 시 대기열 재전송 · 시도 종료가 상태를 닫는다', () => {
     const c = readFileSync(join(__dirname, '../EchoMatchPlayer.tsx'), 'utf8').replace(/\r\n/g, '\n')
-    expect(c).toMatch(/<ScoreCard [^\n]*\/>\}\n\s+\{phase === 'scored' && <AttemptSaveNotice state=\{saveState\} \/>\}/)
-    expect(c).not.toMatch(/saverRef\.current\?\.retry\(/)
+    expect(c).toMatch(/<ScoreCard [^\n]*\/>\}\n\s+\{phase === 'scored' && <AttemptSaveNotice state=\{saveState\} onRetry=\{\(\) => void saverRef\.current\?\.retry\(\)\} \/>\}/)
+    expect(c).toContain('void flushPendingEchoAttempts()')
     expect(c.slice(c.indexOf('function dropAttempt()'), c.indexOf('function handleRetry()'))).toContain('saverRef.current?.reset()')
   })
 })
