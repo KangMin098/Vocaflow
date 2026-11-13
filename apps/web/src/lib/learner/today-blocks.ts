@@ -98,10 +98,14 @@ export function buildTodayBlocks(
    *    지문을 읽고 돌아와도 여전히 "읽기" 라 구문·검증은 차례가 오지 않았다.
    *    증거는 다른 표에 있다: 읽기 `reading_sessions`(256행) · 검증 `scores`(23행).
    */
-  doneSignals: { dcp?: boolean; read?: boolean; check?: boolean } = {},
+  doneSignals: { dcp?: boolean; read?: boolean; check?: boolean; listen?: boolean } = {},
 ): TodayBlock[] {
-  const { dcp: dcpDoneToday = false, read: readDoneToday = false, check: checkDoneToday = false } =
-    doneSignals
+  const {
+    dcp: dcpDoneToday = false,
+    read: readDoneToday = false,
+    check: checkDoneToday = false,
+    listen: listenDoneToday = false,
+  } = doneSignals
   const touched = (key: TodayBlockKey) => BLOCK_MODULES[key].some((m) => touchedToday.has(m))
 
   return [
@@ -127,7 +131,10 @@ export function buildTodayBlocks(
       headline: '원어민 음성을 따라 소리 내어 읽어요',
       minutes: 10,
       href: p.listeningTextId ? `/text/${p.listeningTextId}/echo` : '/library/books',
-      done: touched('listen'),
+      // EchoMatch 는 `learning_records` 를 **담아 둔 내 단어가 실린 발화에만** 쓴다(record-sound.ts).
+      // 그래서 내 단어가 없는 글로 끝까지 따라 읽어도 'echo' 가 by_module 에 안 생겼다 —
+      // 점수가 남는 `echo_match_attempts` 를 함께 본다(read · check 와 같은 구조).
+      done: touched('listen') || listenDoneToday,
       locked: false,
     },
     {

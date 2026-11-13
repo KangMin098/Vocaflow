@@ -28,6 +28,7 @@ import { fetchTodayPrescription } from '@/lib/learner/prescription-actions'
 import { buildTodayBlocks } from '@/lib/learner/today-blocks'
 import {
   fetchCheckDoneToday,
+  fetchListenDoneToday,
   fetchDcpDoneToday,
   fetchReadDoneToday,
   fetchTouchedModulesToday,
@@ -55,7 +56,7 @@ export interface WayfinderData {
 const EMPTY_FORECAST: MemoryForecast = forecastMemory([], new Date(0), 7)
 
 export const fetchWayfinder = cache(async (): Promise<WayfinderData | null> => {
-  const [prescription, growth, touched, dcpDone, readDone, checkDone] = await Promise.all([
+  const [prescription, growth, touched, dcpDone, readDone, checkDone, listenDone] = await Promise.all([
     fetchTodayPrescription(),
     fetchGrowthStats(),
     fetchTouchedModulesToday(),
@@ -63,6 +64,8 @@ export const fetchWayfinder = cache(async (): Promise<WayfinderData | null> => {
     // 읽기·검증은 `by_module` 에 안 남는다 — 안 넘기면 그 두 블록이 영원히 미완료다
     fetchReadDoneToday(),
     fetchCheckDoneToday(),
+    // 듣기 — 'echo' 는 내 단어가 실린 발화에만 by_module 에 남는다
+    fetchListenDoneToday(),
   ])
 
   // 비로그인 — 셸 띠를 그리지 않는다(기존 판정과 같다).
@@ -75,7 +78,7 @@ export const fetchWayfinder = cache(async (): Promise<WayfinderData | null> => {
   // 실패가 정상처럼 보인다(prescription-actions 의 unavailable 주석과 같은 판단).
   const blocks: WayfinderBlock[] =
     prescription && isDiagnosed && !unavailable
-      ? buildTodayBlocks(prescription, touched, { dcp: dcpDone, read: readDone, check: checkDone }).map((b) => ({
+      ? buildTodayBlocks(prescription, touched, { dcp: dcpDone, read: readDone, check: checkDone, listen: listenDone }).map((b) => ({
           key: b.key,
           name: b.name,
           headline: b.headline,

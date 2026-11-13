@@ -163,3 +163,27 @@ export const fetchCheckDoneToday = cache(async (): Promise<boolean> => {
 
   return (data?.length ?? 0) > 0
 })
+
+/**
+ * 오늘 EchoMatch 를 한 문장이라도 채점받았는가 — `echo_match_attempts`.
+ *
+ * `by_module` 의 'echo' 는 `record-sound.ts` 가 내 단어를 실은 발화에만 남긴다. 내 단어가 없는
+ * 글로 따라 읽으면 듣기 블록이 영원히 미완료였다 — 점수 행이 실제 증거다.
+ */
+export const fetchListenDoneToday = cache(async (): Promise<boolean> => {
+  const client = await createClient()
+  const {
+    data: { user },
+  } = await client.auth.getUser()
+  if (!user) return false
+
+  const lc = client as unknown as SupabaseClient
+  const { data } = await lc
+    .from('echo_match_attempts')
+    .select('id')
+    .eq('user_id', user.id)
+    .gte('created_at', kstTodayStartUtcIso())
+    .limit(1)
+
+  return (data?.length ?? 0) > 0
+})

@@ -122,6 +122,13 @@ describe('buildTodayBlocks', () => {
     expect(b({ check: true }).find((x) => x.key === 'check')!.done).toBe(true)
   })
 
+  it('듣기 — 내 단어 없는 글의 EchoMatch 는 by_module 에 안 남아 echo_match_attempts 신호로 완료된다', () => {
+    const listen = (signals: { listen?: boolean }) =>
+      buildTodayBlocks(prescription(), NONE, signals).find((x) => x.key === 'listen')!.done
+    expect(listen({})).toBe(false)
+    expect(listen({ listen: true })).toBe(true)
+  })
+
   it('by_module 만으로는 5블록이 다 차지 않는다 — 진행 링이 3/5 에서 멈춘다', () => {
     // 실제로 관측되는 키만으로 채울 수 있는 최대치. `read`·`check` 신호가 없으면
     // 학습자가 무엇을 해도 링이 완성되지 않는다.

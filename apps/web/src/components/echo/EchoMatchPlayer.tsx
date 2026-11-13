@@ -797,6 +797,11 @@ export function EchoMatchPlayer({
 
       {/* 에러는 상단 Piper 영역에서 통합 표시 */}
 
+      {/* 마지막 문장까지 채점받았다 — 「다음」이 꺼진 채 멈추지 않게 이어 갈 곳을 보인다 */}
+      {phase === 'scored' && currentIdx === last && (
+        <EchoFinishNext textId={textId} dictationHref={dictationHref} />
+      )}
+
       {/* Footer 컨트롤 */}
       <footer className="mt-2 flex items-center justify-between gap-3 border-t border-[var(--bd)] pt-4">
         <button
@@ -894,6 +899,32 @@ export function AttemptSaveNotice({ state }: { state: AttemptSaveState }) {
         이번 점수가 학습 기록에 저장됐는지 확인하지 못했어요. 점수는 그대로 볼 수 있고, 연습은 계속 이어 갈 수 있어요.
       </p>
     </div>
+  )
+}
+
+// ─── 세션 끝 — 다음 학습 ──────────────────────────────
+// 마지막 문장을 채점받으면 「다음」은 꺼진다. 예전엔 여기서 길이 끊겨 학습자가 헤더로 빠져나가야 했다.
+//   같은 글로 받아쓰기(같은 소리를 이번엔 손으로) · 오늘 학습 흐름(/hub 의 듣기 블록이 이 점수로 완료된다) · 읽던 글.
+export function EchoFinishNext({ textId, dictationHref }: { textId: string; dictationHref: string }) {
+  const linkCls =
+    'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] px-3 py-2 font-display text-[12px] font-[600] text-[var(--t2)] transition-colors hover:bg-[var(--bg2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] focus-visible:ring-offset-2'
+  return (
+    <section aria-label="따라 말하기를 마쳤어요" data-testid="echo-finish-next" className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
+      <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">
+        마지막 문장까지 따라 말했어요. 같은 소리를 이번엔 받아써 보거나, 오늘의 흐름으로 돌아가요.
+      </p>
+      <div className="grid grid-cols-3 gap-2">
+        <Link href={dictationHref} className={linkCls} data-testid="echo-finish-dictate">
+          이 글로 받아쓰기
+        </Link>
+        <Link href="/hub" className={linkCls} data-testid="echo-finish-hub">
+          오늘 학습으로
+        </Link>
+        <Link href={`/text/${encodeURIComponent(textId)}?mode=read`} className={linkCls} data-testid="echo-finish-text">
+          읽던 글로
+        </Link>
+      </div>
+    </section>
   )
 }
 
