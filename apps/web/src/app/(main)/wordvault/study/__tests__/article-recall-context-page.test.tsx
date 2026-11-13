@@ -15,6 +15,7 @@ vi.mock('@/lib/wordvault/study-queries', async original => ({
     return rows
   },
   fetchStudyVocabularies: async () => [],
+  fetchDueFirstVocabularies: async () => [],
 }))
 vi.mock('@/lib/wordvault/set-membership-query', () => ({ loadArticleSetMembership: async () => { h.membershipReads++; return h.membership } }))
 

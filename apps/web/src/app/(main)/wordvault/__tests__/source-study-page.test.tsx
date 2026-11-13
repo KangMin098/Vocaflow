@@ -25,6 +25,7 @@ vi.mock('@/lib/wordvault/study-queries', async (orig) => ({
   ...(await orig<typeof import('@/lib/wordvault/study-queries')>()),
   fetchAllStudyVocabulariesOrdered: async () => { if (h.fail) throw new Error('read failed'); return h.rows },
   fetchStudyVocabularies: async (_s: unknown, _u: unknown, key: unknown) => { h.stateCalls.push(key); return [] },
+  fetchDueFirstVocabularies: async () => { h.stateCalls.push(null); return [] },
 }))
 vi.mock('@/lib/wordvault/set-membership-query', () => ({ loadArticleSetMembership: async () => h.membership }))
 vi.mock('@/lib/wordvault/set-membership-actions', () => ({ fetchArticleSetMembership: async () => null }))

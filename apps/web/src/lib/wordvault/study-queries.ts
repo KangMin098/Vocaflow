@@ -21,6 +21,67 @@ import { matchesStateFilter, type StateFilterKey } from './state-filter'
 /** 한 학습 세션에서 제시할 단어 상한 (Cognitive Load — 한 세션 과부하 방지). */
 export const STUDY_SESSION_CAP = 50
 
+/** 한 hub 세션에 섞는 새 카드(next_review_at NULL) 상한 — due 복습이 새 카드에 밀리지 않게. */
+export const HUB_NEW_CARD_CAP = 10
+
+const HUB_COLUMNS =
+  'id, word, meaning, example_sentence, pronunciation, pos, cefr_level, difficulty, stability, last_review_at, next_review_at, module_history, review_count, text_id, shared_set_id, created_at'
+
+/**
+ * hub 큐 조립 — ① due(next_review_at ≤ now, 임박순) → ② 새 카드(상한 newCap) →
+ * ③ 둘 다 없을 때만 아직 때가 안 된 카드. 전체 상한 cap.
+ * (예전에는 next_review_at NULLS FIRST 한 줄 정렬이라 새 카드가 50장을 다 차지해 due 복습이 영영 안 왔다.)
+ */
+export function composeHubQueue(
+  due: readonly VocabRow[],
+  fresh: readonly VocabRow[],
+  notYetDue: readonly VocabRow[],
+  cap: number = STUDY_SESSION_CAP,
+  newCap: number = HUB_NEW_CARD_CAP,
+): VocabRow[] {
+  const head = due.slice(0, cap)
+  const out = [...head, ...fresh.slice(0, Math.max(0, Math.min(newCap, cap - head.length)))]
+  return out.length > 0 ? out : notYetDue.slice(0, cap)
+}
+
+/**
+ * 범위 없는 학습 세션(Flashcard hub · /wordvault/study 기본) — composeHubQueue 순서.
+ * fetchStudyVocabularies(NULLS FIRST 단일 정렬)는 상태·review·지도 계약 때문에 그대로 둔다.
+ */
+export async function fetchDueFirstVocabularies(
+  client: SupabaseClient<Database>,
+  userId: string,
+  now: Date = new Date(),
+): Promise<VocabRow[]> {
+  const iso = now.toISOString()
+  const base = () => client.from('vocabularies').select(HUB_COLUMNS).eq('user_id', userId)
+  const [dueRes, newRes] = await Promise.all([
+    base()
+      .not('next_review_at', 'is', null)
+      .lte('next_review_at', iso)
+      .order('next_review_at', { ascending: true })
+      .order('created_at', { ascending: true })
+      .limit(STUDY_SESSION_CAP),
+    base().is('next_review_at', null).order('created_at', { ascending: true }).limit(HUB_NEW_CARD_CAP),
+  ])
+  if (dueRes.error) throw dueRes.error
+  if (newRes.error) throw newRes.error
+  const due = (dueRes.data ?? []) as unknown as VocabRow[]
+  const fresh = (newRes.data ?? []) as unknown as VocabRow[]
+  let later: VocabRow[] = []
+  if (due.length === 0 && fresh.length === 0) {
+    const laterRes = await base()
+      .gt('next_review_at', iso)
+      .order('next_review_at', { ascending: true })
+      .order('created_at', { ascending: true })
+      .limit(STUDY_SESSION_CAP)
+    if (laterRes.error) throw laterRes.error
+    later = (laterRes.data ?? []) as unknown as VocabRow[]
+  }
+  return composeHubQueue(due, fresh, later)
+}
+
+
 // ⚠️ 여기 있던 `STATE_SCAN_LIMIT = 1500` 을 지웠다 — **그 창은 실제로 1,000이었다.**
 //    상태는 R(t) 동적 계산이라 SQL 로 못 거르고(`memory_state` 컬럼은 금지) 넓게 떠서
 //    메모리에서 걸러야 하는데, PostgREST 가 1,000행에서 끊으므로 "넓게" 가 성립하지 않았다.

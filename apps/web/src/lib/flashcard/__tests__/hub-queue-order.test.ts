@@ -58,3 +58,4 @@ describe('fetchDueFlashcardWords queries', () => {
     expect(calls[1].limit).toBe(HUB_NEW_CARD_CAP)
   })
 })
+

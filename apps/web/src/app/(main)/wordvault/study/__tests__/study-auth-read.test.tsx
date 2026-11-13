@@ -21,6 +21,7 @@ vi.mock('@/lib/supabase/server', () => ({
 vi.mock('@/lib/wordvault/study-queries', async (original) => ({
   ...(await original<typeof import('@/lib/wordvault/study-queries')>()),
   fetchStudyVocabularies: async () => { h.reads++; return [] },
+  fetchDueFirstVocabularies: async () => { h.reads++; return [] },
   fetchAllStudyVocabulariesOrdered: async () => { h.reads++; return [] },
 }))
 vi.mock('@/lib/wordvault/set-membership-query', () => ({ loadArticleSetMembership: async () => { h.reads++; return null } }))

@@ -22,7 +22,7 @@ import { loadArticleSetMembership } from '@/lib/wordvault/set-membership-query'
 import type { SetMembership } from '@/lib/wordvault/source-filter'
 import { applyConditionsThenCap, conditionParts, parseStudyFilter, scopeSourceStudyWords, sourceStudyReturnHref, studyReopenHref } from '@/lib/wordvault/source-study'
 import { stateFilterLabel, toStateFilterValue } from '@/lib/wordvault/state-filter'
-import { fetchAllStudyVocabulariesOrdered, fetchStudyVocabularies, scopeStateStudyRows, STUDY_SESSION_CAP } from '@/lib/wordvault/study-queries'
+import { fetchAllStudyVocabulariesOrdered, fetchDueFirstVocabularies, fetchStudyVocabularies, scopeStateStudyRows, STUDY_SESSION_CAP } from '@/lib/wordvault/study-queries'
 
 export const metadata = {
   title: 'WordVault — 학습',
@@ -167,7 +167,11 @@ export default async function WordVaultStudyPage({ searchParams }: PageProps) {
     )
   }
 
-  const rows = await fetchStudyVocabularies(supabase, user.id, parsed.kind === 'state' ? parsed.key : null)
+  // 범위 없는 기본 세션은 due 복습 → 새 카드(상한) → 미래 순. 상태 범위는 기존 정렬 그대로.
+  const rows =
+    parsed.kind === 'state'
+      ? await fetchStudyVocabularies(supabase, user.id, parsed.key)
+      : await fetchDueFirstVocabularies(supabase, user.id)
   const words: BrowseWord[] = rows.map((r, i) => vocabRowToWord(r, i))
   return (
     <WordVaultViewerGate viewerId={user.id} reopenHref={reopenHref}>
