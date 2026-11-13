@@ -24,6 +24,7 @@
 - **최상위 목표 = 승인 정본 v1.1.0**(2026-10-09): `D:/workspace/Vocaflow-AI-Control/goals/PROJECT_GOAL.md`(VG-L0~L4) · `GOAL_ACCEPTANCE_CRITERIA.json` — 원격은 브랜치 `ai-control`. 사본을 만들지 않는다(봉인 `CANON_MANIFEST.json`). 이 파일의 제품 서술(「9 모듈」·「모바일 Phase 2」 등)과 다르면 정본이 우선한다.
 - 확정 전략 SD-R0-01~04(중등 일반 독해 · 비로그인 체험→가입 · PC 웹 우선 · 교실/결제 후순위)는 다시 묻지 않는다. 바꿀 필요는 제안으로만.
 - **작업 범위는 작업 단위마다 따로다**: 일반 개발은 현재 요청의 목표·수용 기준을 따른다. 등록 작업만 `vfc task show <id>`의 goal_id · allowed/forbidden_paths · db_scope · approval과 `.agent-goal.md`를 따른다. 한 작업의 「하지 않을 것」을 다른 작업이나 전역 규칙으로 적용하지 않는다.
+- **도서 퀴즈는 작업 대상 아님(2026-11-13 사용자 결정)**: 도서·챕터 퀴즈(ScriptQuiz 의 `?book=` 경로·`library_chapter_quiz`)는 개선·검증·저장 신뢰성 작업 대상에서 제외한다. 다른 작업의 영향으로 깨진 것만 되돌린다.
 - 여러 세션이 나누는 등록 작업만 owner_id와 `vfc task start`로 추적한다. 단일 세션의 일반 개발에는 큐·worker·handoff 등록을 요구하지 않는다. VFC가 잠금을 잡았으면 수동으로 중복 획득하지 않는다. skip과 미실행은 통과가 아니다.
 
 ## 명령
