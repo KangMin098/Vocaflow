@@ -1,9 +1,15 @@
 // apps/web/src/lib/csat/map/__tests__/goal-view.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { evidenceCounts, goalSummary, gradeBand, gradeOf, stepGoalLink } from '../goal-view'
+import { evidenceCounts, goalSummary, gradeBand, gradeMinScore, gradeOf, stepGoalLink } from '../goal-view'
 
 describe('영어 절대평가 등급', () => {
+  it('등급 → 목표 점수 고정 환산(최저 원점수) · 다시 등급으로 돌리면 같은 등급', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 9].map(gradeMinScore)).toEqual([90, 80, 70, 60, 50, 40, 30, 20, 0])
+    for (let g = 1; g <= 9; g++) expect(gradeOf(gradeMinScore(g))).toBe(g)
+    expect(() => gradeMinScore(0)).toThrow()
+    expect(() => gradeMinScore(2.5)).toThrow()
+  })
   it('10점 구간 — 90↑ 1 · 80~89 2 · 70~79 3 … 20 미만 9', () => {
     expect([100, 90, 89, 80, 79, 70, 60, 50, 40, 30, 20, 19, 0].map(gradeOf)).toEqual([1, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 9])
   })

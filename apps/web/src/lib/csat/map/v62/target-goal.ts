@@ -6,7 +6,8 @@
 //   RPC 는 같은 요청키의 **다른 본문**을 막지 않는다 → 사전 및 저장 후 불변 행 비교로 라우트가 409 를 낸다(SQL 변경 없음).
 // 계산에 쓰는 필드: 점수(기존 toBeMap) · 시험(기준 시험 후보 범위). 목표일 · budget은 현재 PLAN의 기간 배분에만 쓴다.
 // budget 저장 확장 SQL은 20261023043453_csat_goal_budget.sql(공유 DB 적용 승인 필요). 등급을 점수나 학습량으로 환산하지 않는다.
-// 점수 ↔ 등급을 서로 바꿔 채우지 않는다. 점수에서 계산한 등급은 「참고 구간」으로만 따로 말한다.
+// 등급 → 점수는 입력 화면에서 고정 환산(goal-view gradeMinScore · 2026-11-14 사용자 지시)으로만 채운다. 저장은 두 값을 그대로 둔다.
+// 점수에서 계산한 등급은 「참고 구간」으로만 따로 말한다. 학습량 · 점수 상승 예측으로 바꾸지 않는다.
 
 import type { ExamCandidate } from '../target'
 import { parseGoalBudget, sameBudget, type GoalBudget } from './goal-budget'
