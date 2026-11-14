@@ -49,6 +49,8 @@ export interface Need {
   priority: number
   /** 목표 관련도 — 사실(문항 수 · 배점)만. 점수 향상이 아니다 */
   relevance: { items: number; pointsPerExam: number }
+  /** 내가 잃은 배점 — 이 항목에 귀속된 최근 기출 풀이에서 막힌 문항의 배점 합(기록이 없으면 0). 순서 입력일 뿐 점수 예측이 아니다 */
+  lostPoints: number
   /** As-Is 상태 그대로(목표가 바꾸지 않는다) */
   evidence: TaskEvidence
   basis: AsIsTask['basis']
@@ -172,6 +174,7 @@ export function toBeMap(input: ToBeInput): ToBeMap | null {
       task: def.id,
       type: n.type,
       relevance,
+      lostPoints: t.pastItems?.lostPoints ?? 0,
       evidence: t.status,
       basis: t.basis,
       reason: n.reason,
@@ -180,9 +183,9 @@ export function toBeMap(input: ToBeInput): ToBeMap | null {
       content: def.direct_check,
     })
   }
-  // 순서: 요구 유형 → 근거 단계 → 지금 실행 가능한가 → 목표 관련도. 실행할 수 없는 확인은 근거를 만들 수 없으므로
+  // 순서: 요구 유형 → 근거 단계 → 지금 실행 가능한가 → 내가 잃은 배점(2026-11-14 · 기록이 없으면 0 이라 기존 순서 그대로) → 목표 관련도. 실행할 수 없는 확인은 근거를 만들 수 없으므로
   // 같은 유형 · 같은 근거 단계 안에서는 실제 확인 문항이 있는 것을 먼저 둔다(2차 화면 검토 — 준비 중 항목이 1위에 오던 문제)
-  const order = (n: Omit<Need, 'priority'>) => [TYPE_RANK[n.type], EVIDENCE_RANK[n.evidence] ?? 9, n.executable ? 0 : 1, -n.relevance.pointsPerExam]
+  const order = (n: Omit<Need, 'priority'>) => [TYPE_RANK[n.type], EVIDENCE_RANK[n.evidence] ?? 9, n.executable ? 0 : 1, -n.lostPoints, -n.relevance.pointsPerExam]
   needs.sort((a, b) => {
     const x = order(a)
     const y = order(b)

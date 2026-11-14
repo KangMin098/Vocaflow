@@ -24,12 +24,16 @@ describe('두 출처 합치기', () => {
     const out = composePastItems({ ...base, answers: [], sessions: [session('a', '2025')], responses: [
       { session_id: 'a', item_no: 5, is_correct: false }, { session_id: 'a', item_no: 31, is_correct: false }, { session_id: 'a', item_no: 20, is_correct: null }, { session_id: 'zz', item_no: 31, is_correct: false },
     ] })
-    expect(out).toEqual([{ itemRef: '2025#31', typeId: 'R-BLANK', passageKey: 'px', isCorrect: false, answeredAt: '2026-11-01T05:00:00Z', source: 'exam_response' }])
+    expect(out).toEqual([{ itemRef: '2025#31', typeId: 'R-BLANK', passageKey: 'px', isCorrect: false, answeredAt: '2026-11-01T05:00:00Z', source: 'exam_response', points: null }])
   })
   it('보류 시험의 문항은 문항 풀이 · 시험 답안 어느 쪽에서도 근거가 아니다', () => {
     const out = composePastItems({ ...base, answers: [answer('HELD#31', false), answer('2024#31', true)], sessions: [session('d', 'HELD')], responses: [{ session_id: 'd', item_no: 31, is_correct: false }] })
     expect(out.map((o) => o.itemRef)).toEqual(['2024#31'])
     expect(out[0]).toMatchObject({ source: 'item_answer', typeId: 'R-BLANK', passageKey: null })
+  })
+  it('정답표 배점을 붙인다 — 모르면 null', () => {
+    const out = composePastItems({ ...base, pointsOf: new Map([['2025#31', 3]]), answers: [answer('2024#31', false)], sessions: [session('a', '2025')], responses: [{ session_id: 'a', item_no: 31, is_correct: false }] })
+    expect(out.map((o) => [o.itemRef, o.points])).toEqual([['2024#31', null], ['2025#31', 3]])
   })
   it('유형을 모르는 문항은 유형 없이 싣는다(귀속은 판정 쪽에서 빠진다)', () => {
     const out = composePastItems({ ...base, answers: [answer('2019#22', true)], sessions: [], responses: [] })
