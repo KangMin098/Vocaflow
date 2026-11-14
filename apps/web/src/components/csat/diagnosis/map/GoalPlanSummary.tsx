@@ -80,7 +80,7 @@ export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evi
           {data.required > 0 && <strong>목표에 필요한 학습 항목 {data.required}개</strong>}
           {data.relevanceUnknown > 0 && <>{data.required > 0 ? ' · ' : ''}<strong>목표와의 관련성 확인 전 {data.relevanceUnknown}개</strong></>}
           {past ? ' · 지난 기준 보기 전용' : <> · 지금 할 수 있는 것 {data.actionable}개</>}
-          <span className={u.gpSumNote}>{evidenceLine}</span>
+          <span className="sr-only"> · </span><span className={u.gpSumNote}>{evidenceLine}</span>
         </span>
         <span className={u.gpOpen}>계획 펼치기</span>
       </summary>

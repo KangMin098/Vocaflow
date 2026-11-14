@@ -531,6 +531,13 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     id: r.id, examId: r.exam_id, examLabel: r.label, takenAt: r.taken_at, enteredAt: r.created_at,
     raw: trendRawById.get(r.id) ?? r.raw_score, grade: r.grade, diagnosable: r.diagnosable, examReady: r.ready, examScope: r.examScope, mode: r.mode ?? null,
   }))
+  // 기출 풀이 근거 · 항목별 안 본 문항 — 여기서 시작해 두고 아래의 다른 조회와 함께 돈다(끝에서 기다린다). 보류 기록 학습자는 관찰값과 같은 이유로 읽지 않는다(Reveal Gate)
+  const pastPromise: Promise<{ read: PastItemsRead; targets: Record<string, PastItemTarget[]> | null }> = heldUser
+    ? Promise.resolve({ read: { status: 'ok', items: [] }, targets: null })
+    : loadPastItems(db as SupabaseClient, userId, v4Sessions, { passageKeys: (refs) => loadPassageKeys(db, refs) })
+      .then(async (read) => ({ read, targets: read.status === 'ok' ? await loadPastItemTargets(db as SupabaseClient, userId, v4Sessions, read.items) : null }))
+  // 아래 조회가 먼저 던져도 처리되지 않은 거부로 남지 않게
+  pastPromise.catch(() => undefined)
   const outcomeCandidate = goalVersion ? outcomeCandidateOf(goalVersion, v4Sessions.map(s => ({ ...s, examScope: s.examScope ?? null })), now.toISOString()) : null
   // The bound final assessment is judged on its own date; a later record must not leave its exposure unchecked.
   const bound = goalVersion && finalAssessment.status === 'ok' && finalAssessment.binding ? finalAssessment.binding.date : null
@@ -674,9 +681,7 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     transferItems[key] = new Set(transferTargets[key].map(l => l.passageKey)).size
   }
 
-  // 기출 풀이 근거 — 보류 시험 기록이 있는 학습자는 관찰값과 같은 이유로 싣지 않는다(Reveal Gate)
-  const pastItemsRead: PastItemsRead = heldUser ? { status: 'ok', items: [] } : await loadPastItems(db as SupabaseClient, userId, v4Sessions, { passageKeys: (refs) => loadPassageKeys(db, refs) })
-  const pastItemTargets = heldUser || pastItemsRead.status !== 'ok' ? null : await loadPastItemTargets(db as SupabaseClient, userId, v4Sessions, pastItemsRead.items)
+  const { read: pastItemsRead, targets: pastItemTargets } = await pastPromise
 
   const managedMap = await readLearnerCatalog(db as SupabaseClient).catch(() => ({ status: 'error' as const, catalog: null }))
   return {
