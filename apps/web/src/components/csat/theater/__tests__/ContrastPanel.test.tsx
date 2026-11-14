@@ -80,3 +80,37 @@ describe('CriterionLine', () => {
     expect(b).toMatch(/disabled=""[^>]*data-testid="criterion-keep"/)
   })
 })
+
+describe('대조 블록 — 라벨 구분 · 표기', () => {
+  const labelled = [
+    blk('analysis:answer', ['정답 근거 **굵게** 설명']),
+    { ...blk('analysis:reject:2', ['끌리는 이유 하나', '끌리는 이유 둘', '거르는 법']), temptingCount: 2 },
+    blk('analysis:reject:5', ['내용은 맞는 선지의 근거']),
+  ]
+  const html = renderToStaticMarkup(
+    <ContrastPanel order={contrastOrder({ skipped: false, choice: 2, correct: false, answer: 3, mainDistractor: 5 })} outcome={{ isCorrect: false, choice: 2, evidenceSentence: 0, evidenceMatch: false }} blocks={labelled} placements={placements} picked={null} onPick={noop} foldedOpen={false} onFoldedOpen={noop} />,
+  )
+  it('오답 블록은 「왜 끌리나」 와 「어떻게 걸러내나」 를 각 묶음의 첫 문단에만 단다', () => {
+    expect(html.match(/왜 끌리나/g)).toHaveLength(1)
+    expect(html.match(/어떻게 걸러내나/g)).toHaveLength(1)
+    expect(html.indexOf('왜 끌리나')).toBeLessThan(html.indexOf('끌리는 이유 하나'))
+    expect(html.indexOf('끌리는 이유 둘')).toBeLessThan(html.indexOf('어떻게 걸러내나'))
+    expect(html.indexOf('어떻게 걸러내나')).toBeLessThan(html.indexOf('거르는 법'))
+  })
+  it('끌리는 이유가 없는 블록(내용은 맞는 선지 등)과 정답 근거에는 라벨이 없다', () => {
+    const main = html.slice(html.indexOf('data-testid="contrast-main-5"'))
+    expect(main).toContain('내용은 맞는 선지의 근거')
+    expect(main).not.toMatch(/왜 끌리나|어떻게 걸러내나/)
+  })
+  it('글에 남은 굵게 기호(**)는 걷어 낸다', () => {
+    expect(html).toContain('정답 근거 굵게 설명')
+    expect(html).not.toContain('**')
+  })
+  it('근거 불일치 문구의 조사', () => {
+    const correct = renderToStaticMarkup(
+      <ContrastPanel order={contrastOrder({ skipped: false, choice: 3, correct: true, answer: 3, mainDistractor: null })} outcome={{ isCorrect: true, choice: 3, evidenceSentence: 0, evidenceMatch: false }} blocks={labelled} placements={placements} picked={null} onPick={noop} foldedOpen={false} onFoldedOpen={noop} />,
+    )
+    expect(correct).toContain('정답 근거는 7번째 문장이에요.')
+    expect(correct).not.toContain('문장예요')
+  })
+})
