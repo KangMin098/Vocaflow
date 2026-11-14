@@ -153,7 +153,11 @@ export function RecordModal({
       if (!res.ok) throw new Error(json.error ?? '저장하지 못했어요')
       setResult({ sessionId: json.sessionId, raw: json.raw, grade: json.grade, wrong: json.wrong ?? [] })
       if (!userId) track({ name: 'csat_dx_attempt_saved', props: { ready: Boolean(json.ready), retake, answered } })
-      router.refresh()
+      // 학습자: 저장한 기록의 팝업 주소로 옮긴다(지시 #9-2). router.refresh() 는 화면 트리를 다시 마운트시켜(7차 화면 확인 — 루트 아래 전체가 바뀜)
+      //   방금 띄운 결과가 지워지고 빈 「새 시험 기록」 첫 단계로 돌아갔다. 결과를 주소에 두면 다시 그려져도 같은 기록이 보인다(서버가 새 기록을 읽는다).
+      // 관리자 대리 기록은 이 주소 체계가 아니므로 예전대로 다시 읽기만 한다.
+      if (!userId && json.sessionId) router.replace(`${diagnosisBase}?tab=records&record=${encodeURIComponent(json.sessionId)}`, { scroll: false })
+      else router.refresh()
     } catch (e) {
       if (live()) setError(e instanceof Error ? e.message : '저장하지 못했어요')
     } finally {

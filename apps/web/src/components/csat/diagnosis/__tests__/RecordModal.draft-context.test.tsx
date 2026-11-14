@@ -30,8 +30,8 @@ const EXAMS = [
 
 const NAV_DOUBLE = `
 const w = globalThis
-w.__nav = { push: [], refresh: 0 }
-const router = { push: (h) => w.__nav.push.push(h), refresh: () => { w.__nav.refresh++ }, replace: () => {}, back: () => {}, prefetch: () => {} }
+w.__nav = { push: [], refresh: 0, replace: [] }
+const router = { push: (h) => w.__nav.push.push(h), refresh: () => { w.__nav.refresh++ }, replace: (h) => w.__nav.replace.push(h), back: () => {}, prefetch: () => {} }
 export function useRouter() { return router }
 `
 const LINK_DOUBLE = `
@@ -129,7 +129,7 @@ type W = {
   __respond: (i: number, ok: boolean, json: unknown) => void
   __setProps: (p: Record<string, unknown>) => void
   __examsWithout: (id: string) => unknown[]
-  __nav: { push: string[]; refresh: number }
+  __nav: { push: string[]; refresh: number; replace: string[] }
   __tracked?: unknown[]
 }
 
@@ -304,8 +304,9 @@ describe('RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트
     expect(await posts(page)).toHaveLength(1)
     await respond(page, 0, true, OK)
     await page.waitForSelector('text=기록했어요')
-    const w = await page.evaluate(() => ({ refresh: (window as unknown as W).__nav.refresh, tracked: ((window as unknown as W).__tracked ?? []).length }))
-    expect(w).toEqual({ refresh: 1, tracked: 1 })
+    const w = await page.evaluate(() => ({ refresh: (window as unknown as W).__nav.refresh, replace: (window as unknown as W).__nav.replace, tracked: ((window as unknown as W).__tracked ?? []).length }))
+    // 학습자 저장은 다시 읽기(refresh) 대신 저장한 기록의 팝업 주소로 — 다시 마운트돼도 결과가 남는다
+    expect(w).toEqual({ refresh: 0, replace: [`/csat/diagnosis?tab=records&record=${OK.sessionId}`], tracked: 1 })
     await page.close()
   }, 60_000)
 
@@ -331,9 +332,10 @@ describe('RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트
       const after = await page.evaluate(() => ({
         done: document.body.textContent?.includes('기록했어요') ?? false,
         refresh: (window as unknown as W).__nav.refresh,
+        replaced: (window as unknown as W).__nav.replace.length,
         tracked: ((window as unknown as W).__tracked ?? []).length,
       }))
-      expect(after).toEqual({ done: false, refresh: 0, tracked: 0 })
+      expect(after).toEqual({ done: false, refresh: 0, replaced: 0, tracked: 0 })
       await shot(page, `late-${patch}`)
       // 새 초안은 바로 쓸 수 있다 — 옛 저장 잠금이 남지 않는다
       await examTab(page)
