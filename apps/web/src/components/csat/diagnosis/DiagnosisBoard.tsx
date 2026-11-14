@@ -11,7 +11,7 @@ import Link from 'next/link'
 import type { ExamReport } from '@/lib/csat/diagnosis/engine/exam-report'
 import type { TrapFamily } from '@/lib/csat/diagnosis/engine/types'
 import { TRAP_FAMILY_NAME } from '@/lib/csat/diagnosis/labels'
-import { toItemSlug } from '@/lib/csat/item-slug'
+import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
 
 import s from './board.module.css'
 import { Bars, Donut, Radar, Sparkline, seriesColor } from './charts'
@@ -338,7 +338,7 @@ function WrongTab({ report, name }: { report: ExamReport; name: (id: string) => 
               <td>{name(w.typeId)}</td>
               <td className={s.num}>{w.chosen ?? '비움'}</td>
               <td>{w.trap ?? '—'}</td>
-              <td>{w.itemId ? <Link className={s.rowLink} href={`/csat/item/${toItemSlug(w.itemId)}`}>보기</Link> : '—'}</td>
+              <td>{w.itemId ? <Link className={s.rowLink} href={itemDxHref(w.itemId, w.sessionId)}>보기</Link> : '—'}</td>
             </tr>
           ))}
         </tbody>

@@ -12,7 +12,8 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 import type { ExamReport, WrongItem } from '@/lib/csat/diagnosis/engine/exam-report'
-import { toItemSlug } from '@/lib/csat/item-slug'
+import { TYPE_GROUP_LABEL, type RecordSummary } from '@/lib/csat/diagnosis/engine/exam-summary'
+import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
 
 import s from './board.module.css'
 import { useModalFocus } from './useModalFocus'
@@ -38,6 +39,7 @@ function LinkArt() {
 export function RecordDetailModal({
   record,
   wrongs,
+  summary,
   typeNames,
   closeHref,
   diagnosisHref,
@@ -45,6 +47,8 @@ export function RecordDetailModal({
 }: {
   record: Trend
   wrongs: WrongItem[]
+  /** 잃은 점수 · 먼저 볼 순서 · 듣기 표(서버 계산). null = 읽지 못함(그 구역이 그렇다고 말한다) · 생략 = 이 화면은 요약을 싣지 않음 */
+  summary?: RecordSummary | null
   typeNames: Record<string, string>
   closeHref: string
   /** 진단 개요에서 이 시험을 강조해 여는 주소 */
@@ -87,7 +91,11 @@ export function RecordDetailModal({
     }
   }
 
-  const shown = wrongs.filter((w) => !q.trim() || String(w.no) === q.trim() || name(w.typeId).includes(q.trim()) || (w.trap ?? '').includes(q.trim()))
+  // 먼저 볼 순서(서버 계산) — 목표 기준 「맞혀야 했던 문항」, 그 안에서 다른 응시자가 많이 맞힌 문항부터. 요약이 없으면 번호 순 그대로
+  const rankOf = new Map((summary?.wrong.order ?? []).map((no, i) => [no, i]))
+  const mustSet = summary?.wrong.must ? new Set(summary.wrong.must) : null
+  const ordered = summary ? [...wrongs].sort((a, b) => (rankOf.get(a.no) ?? 99) - (rankOf.get(b.no) ?? 99) || a.no - b.no) : wrongs
+  const shown = ordered.filter((w) => !q.trim() || String(w.no) === q.trim() || name(w.typeId).includes(q.trim()) || (w.trap ?? '').includes(q.trim()))
   const sheetText = record.answers
     .map((a) => `${String(a.no).padStart(2, ' ')}  ${a.chosen ? CIRCLED[a.chosen] : '·'}  ${a.correct ? '' : '✕'}`)
     .join('\n')
@@ -152,6 +160,58 @@ export function RecordDetailModal({
                   </div>
                 </div>
               </section>
+              {summary !== undefined && <section className={s.section}>
+                <div>
+                  <div className={s.sectionTitle}>잃은 점수</div>
+                  <div className={s.sectionDesc}>
+                    {summary
+                      ? `듣기 ${summary.lost.listeningLost}점 · 독해 ${summary.lost.readingLost}점${summary.lost.wrongWithoutPoints > 0 ? ` · 배점을 모르는 틀린 문항 ${summary.lost.wrongWithoutPoints}개는 빠졌어요` : ''}`
+                      : '잃은 점수를 지금 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'}
+                  </div>
+                </div>
+                {summary && (
+                  <div className={s.tableWrap}>
+                    <table className={s.table}>
+                      <thead>
+                        <tr><th scope="col">유형</th><th scope="col">틀린 문항</th><th scope="col">잃은 점수</th></tr>
+                      </thead>
+                      <tbody>
+                        {summary.lost.groups.map((g) => (
+                          <tr key={g.group}>
+                            <th scope="row" style={{ fontWeight: 400 }} className="break-keep">{TYPE_GROUP_LABEL[g.group]}{g.group === 'listening' ? ' — 학습 연결 준비 중' : ''}</th>
+                            <td className={s.num}>{g.wrong} / {g.items}</td>
+                            <td className={s.num}>{g.lost}점 / {g.points}점</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>}
+              {summary && summary.listening.length > 0 && (
+                <section className={s.section}>
+                  <details>
+                    <summary className={s.sectionTitle} style={{ cursor: 'pointer', minHeight: 44, display: 'flex', alignItems: 'center' }}>듣기 번호별로 보기</summary>
+                    <div className={s.tableWrap}>
+                      <table className={s.table}>
+                        <thead>
+                          <tr><th scope="col">번호</th><th scope="col">배점</th><th scope="col">고른 답</th><th scope="col">결과</th></tr>
+                        </thead>
+                        <tbody>
+                          {summary.listening.map((r) => (
+                            <tr key={r.no}>
+                              <td className={s.num}>{r.no}</td>
+                              <td className={s.num}>{r.points === null ? '—' : `${r.points}점`}</td>
+                              <td>{r.chosen ? CIRCLED[r.chosen] : '비움'}</td>
+                              <td>{r.correct ? '맞음' : '틀림'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                </section>
+              )}
               <section className={s.section}>
                 <div>
                   <div className={s.sectionTitle}>영역별 정답률</div>
@@ -194,7 +254,7 @@ export function RecordDetailModal({
             <section className={s.section}>
               <div>
                 <div className={s.sectionTitle}>틀린 문항</div>
-                <div className={s.sectionDesc}>문항을 누르면 해설로, 유형을 누르면 진단의 유형 탭으로 가요.</div>
+                <div className={s.sectionDesc}>{summary ? (summary.wrong.must ? `목표 ${summary.goal}점 기준으로 맞혀야 했던 문항이 먼저, 그 안에서는 다른 응시자가 많이 맞힌 문항이 위예요.` : '다른 응시자가 많이 맞힌 문항이 위예요. 목표를 정하면 목표 기준으로 먼저 볼 문항을 가려요.') : '문항을 누르면 그 문항으로, 유형을 누르면 진단의 유형 탭으로 가요.'}</div>
               </div>
               <label className={s.search} style={{ width: '100%', minHeight: 48 }}>
                 <Search size={15} aria-hidden="true" />
@@ -212,8 +272,8 @@ export function RecordDetailModal({
                           <span className={s.who}>
                             <span className={s.tint} style={{ '--tint': areaTint(w.no) } as React.CSSProperties}>{w.no}</span>
                             <span>
-                              {w.itemId ? <Link className={s.rowLink} style={{ minHeight: 0 }} href={`/csat/item/${toItemSlug(w.itemId)}`}>{w.no}번 해설</Link> : `${w.no}번`}
-                              <span className={s.whoSub}>고른 답 {w.chosen ? CIRCLED[w.chosen] : '비움'}</span>
+                              {w.itemId ? <Link className={s.rowLink} style={{ minHeight: 0 }} href={itemDxHref(w.itemId, w.sessionId)}>{w.no}번 다시 보기</Link> : `${w.no}번`}
+                              <span className={s.whoSub}>고른 답 {w.chosen ? CIRCLED[w.chosen] : '비움'}{mustSet?.has(w.no) ? ' · 목표 기준 먼저' : ''}</span>
                             </span>
                           </span>
                         </td>

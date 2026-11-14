@@ -20,6 +20,7 @@ import { loadMapPage } from '@/lib/csat/map/load'
 import { parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 import { parseAsOf } from '@/lib/csat/map/v4/compose'
 import { todayKst } from '@/lib/csat/diagnosis/payload'
+import { loadRecordSummary } from '@/lib/csat/diagnosis/record-summary'
 import { loadExamReport, loadPickerExams } from '@/lib/csat/diagnosis/report'
 import { railExams } from '@/lib/csat/rail-data'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -54,12 +55,16 @@ export default async function DiagnosisPage({ searchParams }: { searchParams: { 
   const mapSlot = tab === 'map' ? mapData ? <MapScreen data={mapData} view={parseMapView(searchParams.view)} base={BASE} asOf={asOf} restore={parseMapReturn(returnQueryOf(searchParams))} legacy={searchParams.map_legacy === '1'} /> : <MapPreparing /> : undefined
   const record = searchParams.record ? report.trend.find((t) => t.sessionId === searchParams.record) : undefined
 
+  // 한 회 요약(잃은 점수 · 먼저 볼 순서) — 기록 팝업을 열 때만 읽는다. 읽지 못하면 팝업은 그대로 열고 그 구역만 못 읽었다고 말한다
+  const summary = record ? await loadRecordSummary(db, userId, record.examId, record.answers).catch((e) => { console.error('[csat-dx record summary]', e); return null }) : null
+
   const modal = exams ? (
     <RecordModal exams={exams} today={todayKst(new Date())} closeHref={closeHref} diagnosisBase={BASE} />
   ) : record ? (
     <RecordDetailModal
       record={record}
       wrongs={report.wrongAll.filter((w) => w.sessionId === record.sessionId)}
+      summary={summary}
       typeNames={typeNames}
       closeHref={closeHref}
       diagnosisHref={`${BASE}?focus=${record.sessionId}`}
