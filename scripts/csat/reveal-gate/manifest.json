@@ -1335,6 +1335,10 @@
       "class": "ANSWER_SENSITIVE",
       "gate": "app 구현(2026-10-26 · T-0179): 서버 전용(server-only) — loadBoundJudgmentItem 이 csat_items(answer · answers) · csat_item_analyses 를 읽기 전에 canRevealItem 으로 보류 문항 · 시험을 거름(판정 실패 = 보류 · reason 'held'). 문항 페이지 · 판단 라우트 관문과 이중 방어. 반환 JudgmentItem 에는 정답 · 선지 분석을 싣지 않는다"
     },
+    "lib/csat/attempts/answer-server.ts": {
+      "class": "CORRECTNESS",
+      "gate": "app 구현(2026-11-14 · 판단 먼저): 서버 전용(server-only) — loadDxChoice 가 본인 회차(csat_dx_session.user_id 일치)의 csat_dx_response 에서 그 문항의 고른 답(chosen_option)만 읽기 전에 canRevealSession 으로 보류 시험 기록을 거름(판정 실패 = 보류 · null). is_correct 는 읽지 않는다. 호출부(문항 페이지 · 제출 라우트)는 그 앞에서 canRevealItem 을 지난다"
+    },
     "lib/csat/judgment/server.ts": {
       "class": "ANSWER_SENSITIVE",
       "gate": "app 구현(2026-10-26 · T-0178): 서버 전용(server-only) — loadJudgmentReveal 이 정답 · 해설(csat_items.answer · csat_item_analyses 해설 컬럼)을 읽기 전에 canRevealItem 으로 보류 문항 · 시험을 거름(판정 실패 = 보류 · null). 판단 라우트의 관문과 이중 방어. loadJudgmentItem 은 결속 메타(BINDING_COLUMNS)만 읽고 정답 컬럼을 select 하지 않는다"

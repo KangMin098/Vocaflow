@@ -907,3 +907,13 @@
 .judgmentTool[hidden] { display: none; }
 /* 도구가 보일 때 아래 장면 판(정답 확인 · 오답 설계)이 눌려 사라지지 않게 남은 높이를 나눈다 */
 .judgmentTool:not([hidden]) + .panes { flex: 1 1 0; min-height: 190px; }
+
+/* ── 판단 먼저(2026-11-14) — 분석 판 자리에 답 · 근거 문장 고르기만 선다. 분석 판은 그린 채 숨긴다 ── */
+.mainInner { display: contents; }
+.mainInner[hidden] { display: none; }
+.judgeFirstPane { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 22px; }
+.judgeFirst { max-width: 34rem; }
+.judgeFirst .gateRow button:disabled[aria-pressed='true'] { opacity: 1; }
+.judgeFirst .gateRow button:disabled:not([aria-pressed='true']) { opacity: .4; cursor: not-allowed; }
+.judgeResult { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 14px; border-bottom: 1px solid var(--bd); font-size: 13px; line-height: 1.6; color: var(--t2); flex-shrink: 0; }
+.judgeResult b { font-weight: 600; color: var(--t1); }

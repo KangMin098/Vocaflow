@@ -48,6 +48,10 @@ import { parseMeaningParams, relationsOfUnit } from '@/lib/csat/meaning-support/
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { loadBoundJudgmentItem } from '@/app/api/csat/item/[slug]/judgment/bound-item'
+import { loadDxChoice } from '@/lib/csat/attempts/answer-server'
+import { judgeFirstInScope, parseJudgeEntry } from '@/lib/csat/attempts/entry'
+import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
+import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
 
@@ -65,7 +69,7 @@ export default async function CsatItemTheaterPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ view?: string | string[]; scene?: string | string[]; judgmentView?: string | string[]; check?: string; from?: string; pair?: string | string[]; back?: string | string[]; meaning?: string | string[]; depth?: string | string[]; rel?: string | string[]; bridge?: string | string[]; ret?: string | string[]; task?: string | string[]; ws?: string | string[]; step?: string | string[]; map_task?: string | string[]; map_ws?: string | string[]; map_plan?: string | string[]; map_goal?: string | string[] }>
+  searchParams: Promise<{ view?: string | string[]; scene?: string | string[]; judgmentView?: string | string[]; check?: string; from?: string; dx?: string | string[]; phase?: string | string[]; src?: string | string[]; pair?: string | string[]; back?: string | string[]; meaning?: string | string[]; depth?: string | string[]; rel?: string | string[]; bridge?: string | string[]; ret?: string | string[]; task?: string | string[]; ws?: string | string[]; step?: string | string[]; map_task?: string | string[]; map_ws?: string | string[]; map_plan?: string | string[]; map_goal?: string | string[] }>
 }) {
   const { slug } = await params
   const sp = await searchParams
@@ -164,8 +168,22 @@ export default async function CsatItemTheaterPage({
   const judgmentBound = await loadBoundJudgmentItem(createAdminClient() as unknown as SupabaseClient, item.id, item.analysis_version ?? null)
     .catch((e) => { console.error('[csat-item judgment]', e); return { item: null, reason: 'error' } as const })
 
+  // 판단 먼저(2026-11-14) — 서버가 채점할 수 있는 문항에만 연다: 정답 확정 · 판단 도구(TypeJudgment) 없음 · 공개 범위(평가원 · 학평은 플래그).
+  // 화면에는 「판단을 받는다」 는 사실과 본인 시험 기록의 고른 답만 간다 — 정답은 제출 응답으로만 온다.
+  const judgeEntry = parseJudgeEntry({ dx: first(sp.dx) ?? null, phase: first(sp.phase) ?? null, src: first(sp.src) ?? null }, slug)
+  const judgeable = item.answer != null && !item.answer_unknown && !judgmentBound.item && !judgmentToolInScope(item.type_id, item.id) && judgeFirstInScope(examId)
+  let examChoice: number | null = null
+  if (judgeable && judgeEntry.dx) {
+    // 본인 회차 · 입력 신뢰도 통과 · 그 문항에 답이 있을 때만 채운다. 아니면(남의 회차 id 포함) 조용히 일반 진입
+    const viewer = await (await createClient()).auth.getUser().then((r) => r.data.user?.id ?? null).catch(() => null)
+    const hit = viewer ? await loadDxChoice(createAdminClient() as unknown as SupabaseClient, viewer, judgeEntry.dx, item.id).catch(() => null) : null
+    examChoice = hit?.status === 'ok' ? hit.value : null
+  }
+  const judge = judgeable ? { examChoice, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src } : null
+
   const theater = (
     <AnalysisTheater
+      judge={judge}
       title={`${item.exam_label} ${item.no}번`}
       examLabel={item.exam_label}
       typeName={item.type_name}
