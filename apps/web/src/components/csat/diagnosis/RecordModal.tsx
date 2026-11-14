@@ -33,6 +33,7 @@ export function RecordModal({
   diagnosisBase,
   endpoint = '/api/csat/diagnosis/sessions',
   userId,
+  preselect,
 }: {
   exams: PickerExam[]
   today: string
@@ -42,13 +43,16 @@ export function RecordModal({
   endpoint?: string
   /** 관리자 대리 기록일 때만 */
   userId?: string
+  /** 처음부터 골라 둘 회차(`?exam=` — 재평가 안내에서 올 때). 목록에 없으면 무시 */
+  preselect?: string
 }) {
+  const first = preselect ? exams.find((e) => e.id === preselect) ?? null : null
   const router = useRouter()
   const dialogRef = useModalFocus<HTMLDivElement>()
   const [tab, setTab] = useState<'exam' | 'sheet'>('exam')
-  const [group, setGroup] = useState<Group>('hakpyeong')
-  const [grade, setGrade] = useState(1)
-  const [examId, setExamId] = useState('')
+  const [group, setGroup] = useState<Group>(first ? groupOf(first) : 'hakpyeong')
+  const [grade, setGrade] = useState(first && groupOf(first) === 'hakpyeong' ? first.grade ?? 1 : 1)
+  const [examId, setExamId] = useState(first?.id ?? '')
   const [takenAt, setTakenAt] = useState(today)
   const [retake, setRetake] = useState(false)
   const [choices, setChoices] = useState<Record<number, number | null>>({})

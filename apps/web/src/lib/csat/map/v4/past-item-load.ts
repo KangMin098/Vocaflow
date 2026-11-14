@@ -14,7 +14,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { loadItemAnswers, type ItemAnswer } from '../../attempts/item-answer'
-import { selectByChunks } from '../../diagnosis/fetch'
+import { selectByChunks, selectSmall } from '../../diagnosis/fetch'
 import { embargoedExamIds } from '@/lib/csat/embargo-gate'
 
 import type { ExposureRow } from '../../bridge/exposure-consumer'
@@ -152,14 +152,15 @@ export async function loadExposureRows(db: SupabaseClient, userId: string): Prom
  */
 export async function loadPastItemTargets(db: SupabaseClient, userId: string, sessions: readonly AsIsSession[], pastItems: readonly PastItemAnswer[]): Promise<{ targets: Record<string, PastItemTarget[]>; pool: Omit<MapServerPool, 'answers'> } | null> {
   try {
-    const exams = await selectByChunks<{ id: string; label: string; exam_year: number | null; month: number | null }>(['kice'], 1, (chunk) => db.from('csat_exams').select('id, label, exam_year, month').in('organizer', chunk), 'csat_exams')
+    const exams = await selectSmall<{ id: string; label: string; exam_year: number | null; month: number | null }>(() => db.from('csat_exams').select('id, label, exam_year, month').eq('organizer', 'kice'), 'csat_exams')
     const held = await embargoedExamIds(exams.map((e) => e.id))
     const open = exams.filter((e) => !held.has(e.id) && judgeFirstInScope(e.id))
     const heldAt = new Map(open.map((e) => [e.id, (e.exam_year ?? 0) * 100 + (e.month ?? 0)]))
     const labelOf = new Map(open.map((e) => [e.id, e.label]))
     const reserved = new Set([...open].sort((a, b) => (heldAt.get(b.id) ?? 0) - (heldAt.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, RESERVED_RECENT_EXAMS).map((e) => e.id))
     const [items, exposures] = await Promise.all([
-      selectByChunks<{ id: string; exam_id: string; no: number; type_id: string | null }>(open.map((e) => e.id), 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
+      // 집합: organizer = kice 인 회차(open)의 문항만 — 학습자 뷰가 함께 주는 발행 학평은 들어오지 않는다
+      selectByChunks<{ id: string; exam_id: string; no: number; type_id: string | null }>(open.map((e) => e.id), 20, (chunk) => /* organizer = kice 회차만 */ db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
       loadExposureRows(db, userId),
     ])
     if (exposures === null) return null

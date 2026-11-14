@@ -26,6 +26,7 @@ import { redirect } from 'next/navigation'
 import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import type { NeedId } from '@/components/csat/home/CsatRail'
 import { HomeLanding } from '@/components/csat/home/HomeLanding'
+import { ChangesPanel } from '@/components/csat/home/ChangesPanel'
 import { TodayPanel } from '@/components/csat/home/TodayPanel'
 import { MapScreen } from '@/components/csat/diagnosis/map/MapScreen'
 import { SpaceScreen } from '@/components/csat/space/SpaceScreen'
@@ -130,5 +131,5 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
     typeNames: () => loadTypeNames(admin),
   })
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today ? <TodayPanel today={today} /> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
+  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
 }

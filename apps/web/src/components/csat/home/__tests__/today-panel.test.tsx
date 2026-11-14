@@ -8,7 +8,7 @@ import type { CsatToday } from '@/lib/csat/map/today-load'
 
 import { TodayPanel } from '../TodayPanel'
 
-const ok = (over: Partial<Extract<CsatToday, { status: 'ok' }>> = {}): CsatToday => ({ status: 'ok', starter: null, rows: [], counts: { review: 0, contrast: 0, apply: 0, step: 0 }, waiting: { review: 0, apply: 0 }, nextReviewAt: null, goalGap: null, ...over })
+const ok = (over: Partial<Extract<CsatToday, { status: 'ok' }>> = {}): CsatToday => ({ status: 'ok', starter: null, rows: [], counts: { review: 0, contrast: 0, apply: 0, step: 0 }, waiting: { review: 0, apply: 0 }, nextReviewAt: null, goalGap: null, reassess: null, ...over })
 const html = (t: CsatToday) => renderToStaticMarkup(<TodayPanel today={t} />)
 
 describe('오늘 할 일 패널', () => {
@@ -58,5 +58,10 @@ describe('오늘 할 일 패널', () => {
   it('내부 용어 · 정답률 숫자가 없다', () => {
     const h = html(ok({ rows: [{ kind: 'apply', href: '/csat/item/2023-33?phase=transfer&src=2024-33', title: '2023학년도 수능 33번', sub: '빈칸 추론' }] }))
     for (const word of ['TASK', 'Workspace', 'PLAN', 'E2', 'R5', '%']) expect(h).not.toContain(word)
+  })
+  it('어휘 부담이 큰 지문은 줄 끝에 글로 알린다(없으면 아무것도 붙이지 않는다)', () => {
+    const row = { kind: 'apply' as const, href: '/csat/item/M2609-31?phase=transfer&src=2024-33', title: '2026학년도 9월 모의평가 31번', sub: '빈칸' }
+    expect(html(ok({ rows: [{ ...row, vocabFirst: true }] }))).toContain('이 지문은 어휘부터')
+    expect(html(ok({ rows: [row] }))).not.toContain('어휘부터')
   })
 })

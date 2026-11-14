@@ -28,6 +28,7 @@ import { loadOtherModuleEffort, type OtherModuleEffort } from './v4/effort-load'
 import type { PastItemAnswer, PastItemTarget } from './v4/past-item-evidence'
 import { loadPastItems, loadPastItemTargets, setMapServerPool, type MapServerPool, type PastItemsRead } from './v4/past-item-load'
 import { loadSavedPlansOrUnavailable, type SavedPlans } from './v4/plan-store'
+import { mapChangesOf, type MapChanges } from './changes'
 import { scopeCandidates, type GoalVersion, type ScopeCandidate, type ScopeStatus, type GoalExam } from './v62/target-goal'
 import { examScopeOf, outcomeCandidateOf } from './v62/goal-outcome'
 import type { ActivityRow } from './lifecycle-evidence'
@@ -123,6 +124,8 @@ export interface MapV4Input {
   pastItemTargets?: Record<string, PastItemTarget[]>
   /** 다른 모듈의 수행량(단어 복습 횟수 · 구문 연습 기록 수) — 판정 근거가 아니다. 조회 실패면 없다 */
   otherEffort?: OtherModuleEffort
+  /** 달라진 것 — 이전 시험 → 이번 시험 · 다시 확인 · 적용 결과를 항목별로 센 값(changes.ts · 새 판정 아님). 기출 풀이 근거를 읽었을 때만 */
+  changes?: MapChanges
   /** 목표 계산 기준 시험(평가원 최근 N회)의 전 문항 — splitMust 입력 */
   refItems: RefItem[]
   /** 확인 과제 키 → 확인 묶음 밖에서 같은 과제로 적용할 수 있는 활성 문항 수 */
@@ -703,6 +706,7 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
       pastItemsRead: heldUser ? 'held' : pastItemsRead.status,
       ...(pastItemTargets ? { pastItemTargets } : {}),
       ...(otherEffort ? { otherEffort } : {}),
+      ...(pastItemsRead.status === 'ok' && !heldUser ? { changes: mapChangesOf({ sessions: v4Sessions, items: pastItemsRead.items, answers: pastItemsRead.answers ?? [] }) } : {}),
       proxyCovers: snap ? (ev?.trend ?? []).map((t) => t.sessionId) : [],
       refItems: examIds.flatMap((id) => itemsByExam[id]),
       transferItems,

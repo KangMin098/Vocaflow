@@ -29,7 +29,7 @@ import { Screen } from '@/components/ui/ios'
 import { ToneTabs } from '@/components/ui/ToneTabs'
 import { BTN } from '@/components/ui/tines-kit'
 import { PromoLink } from '@/components/hub/portal/PromoLink'
-import { CsatContinueLine } from '@/components/csat/home/CsatContinueLine'
+import { CsatTodayLine } from '@/components/csat/home/CsatTodayLine'
 import {
   FinalCta,
   ProductFrame,
@@ -40,7 +40,9 @@ import {
   platformTabs,
 } from '@/components/hub/portal/sections'
 import { TitleMarquee } from '@/components/hub/portal/TitleMarquee'
+import { fetchCsatTodayHead } from '@/lib/learner/csat-today-query'
 import { fetchHubPortal } from '@/lib/learner/hub-portal-query'
+import { csatTodayLine } from '@/lib/learner/today-blocks'
 import { buildWayfinder } from '@/lib/learner/wayfinder'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
 
@@ -50,7 +52,7 @@ export const metadata = {
 }
 
 export default async function HubPage() {
-  const [portal, wayfinder] = await Promise.all([fetchHubPortal(), fetchWayfinder()])
+  const [portal, wayfinder, csatHead] = await Promise.all([fetchHubPortal(), fetchWayfinder(), fetchCsatTodayHead()])
   const model = wayfinder ? buildWayfinder({ ...wayfinder, pathname: '/hub' }) : null
   const primary = model ? { label: model.now.cta, href: model.now.href } : { label: '5분 진단 시작', href: '/diagnostic' }
   const newest = portal.newBooks[0]
@@ -61,8 +63,8 @@ export default async function HubPage() {
         {/* ── 히어로 + 서명 줄 + 제품 액자 (참조 ThreeBHero 세 칸) ── */}
         <div className="flex flex-col gap-10 md:gap-12">
           <section aria-label="오늘" className="hub-reference__intro">
-            {/* 기출 이어서 — 멈춘 세트 · 오늘 복습이 있을 때만 선다(docs/csat/ia-design.md §3) */}
-            <CsatContinueLine />
+            {/* 기출 한 줄 — 할 차례인 기출 일(다시 확인 · 대조 · 적용)이 있으면 그 줄, 없으면 기존 「기출 이어서」(멈춘 세트 · 오늘 복습이 있을 때만) */}
+            <CsatTodayLine line={csatTodayLine(csatHead)} />
             {newest && (
               <PromoLink
                 href={`/library/books/${newest.id}`}

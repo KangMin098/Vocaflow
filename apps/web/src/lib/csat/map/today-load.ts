@@ -7,6 +7,7 @@
 //   · 보류 시험(embargo)의 문항은 후보에서 뺀다. 최근 RESERVED_EXAMS 회차는 재평가용으로 남겨 두고 내밀지 않는다.
 //   · 재확인 · 적용 문항은 트랙 A 의 pickApplyCandidate(같은 유형 · 비슷한 정답률 구간 · 다른 지문)로 고른다.
 //     검수된 비교 쌍은 문항 화면(A)이 대조 직후에 권한다 — 여기서는 유형 후보만 쓴다.
+//   · 재평가 안내: 남겨 둔 회차 가운데 아직 손대지 않은 것 하나를 알려 준다(changes.pickReassessExam). 문제지는 싣지 않는다 — 답안 입력으로만 잇는다.
 //   · 틀린 문항의 먼저 볼 순서 = 목표 기준 「맞혀야 했던 문항」 먼저, 그 안에서 응시자 정답률 높은 순(시험 요약과 같은 규칙).
 //   · 응시자 정답률은 고르고 정렬하는 데만 쓰고 반환값에 싣지 않는다(공통 계약 §6).
 // 조회 실패는 error 로 알린다 — 「할 일 없음」으로 바꾸지 않는다.
@@ -25,7 +26,9 @@ import type { ExposureRow } from '../bridge/exposure-consumer'
 import { selectByChunks, selectSmall } from '../diagnosis/fetch'
 import { pickStarterSet, type StarterCandidate } from '../diagnosis/starter-set'
 import { toItemSlug } from '../item-slug'
+import { vocabLoadOf, vocabVerdict } from '../vocab-load'
 
+import { pickReassessExam } from './changes'
 import type { MapPageData } from './load'
 import { splitMust, type RefItem } from './target'
 import { goalGapOf, todayList, type GoalGap, type TodayEntry, type TodayKind, type TodayStep } from './today'
@@ -46,6 +49,8 @@ export interface TodayRow {
   title: string
   /** 유형 이름 · 단계 이름 등 한 줄 보조 */
   sub: string | null
+  /** 여는 문항의 지문이 학습자 어휘 수준에서 「어휘부터」인가(lib/csat/vocab-load · 수준을 모르면 생략) — 안내일 뿐 순서 · 판정에 쓰지 않는다 */
+  vocabFirst?: boolean
 }
 
 export type CsatToday =
@@ -61,6 +66,8 @@ export type CsatToday =
       nextReviewAt: string | null
       /** 목표와 남은 점수(지도를 읽었을 때만) */
       goalGap: GoalGap | null
+      /** 재평가용으로 남겨 둔, 아직 손대지 않은 회차 하나(시험 기록이 있을 때만 · 없으면 null) */
+      reassess: { examId: string; label: string } | null
     }
 
 interface ItemRow { id: string; exam_id: string; no: number; type_id: string | null }
@@ -131,7 +138,8 @@ export async function loadCsatToday(
     }
     const openIds = [...heldAt.keys()]
     const [allItems, stats] = await Promise.all([
-      pool ? Promise.resolve<ItemRow[]>(pool.items) : selectByChunks<ItemRow>(openIds, 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
+      // 집합: organizer = kice 인 회차(openIds)의 문항만 — 학습자 뷰가 함께 주는 발행 학평은 들어오지 않는다
+      pool ? Promise.resolve<ItemRow[]>(pool.items) : selectByChunks<ItemRow>(openIds, 20, (chunk) => /* organizer = kice 회차만 */ db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
       selectByChunks<{ exam_id: string; no: number; correct_rate: number | string | null }>(openIds, 20, (chunk) => db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).gte('no', 18).in('exam_id', chunk), 'csat_item_response_stats'),
     ])
     const typeOf = new Map(allItems.map((i) => [i.id, i.type_id]))
@@ -186,10 +194,20 @@ export async function loadCsatToday(
     const priority = wrongPriority(wrongRefs, rate, keysByExam, map?.model.goalSet ? map.model.goal : null)
 
     const list = todayList({ now, answers, exposures, priority, unseenFor, steps })
+    // 학습자 어휘 수준(진단값) — 「이 지문은 어휘부터」 안내에만 쓴다. 못 읽으면 안내를 생략한다(할 일은 그대로)
+    let vLevel: number | null = null
+    try {
+      const profile = await db.from('user_profiles').select('current_v_level').eq('user_id', userId).maybeSingle()
+      const v = (profile.data as { current_v_level?: unknown } | null)?.current_v_level
+      vLevel = !profile.error && typeof v === 'number' ? v : null
+    } catch {
+      vLevel = null
+    }
+    const vocabFirst = (ref: string) => vocabVerdict(vocabLoadOf(ref), vLevel).state === 'vocab_first'
     const rowOf = (e: TodayEntry): TodayRow => e.kind === 'step'
       // 단계 이름은 기존 계획(v4/plan — 수정 금지)이 준 말이라 여기서 학습자 말로만 바꿔 보인다
       ? { kind: e.kind, href: e.href, title: taskOf(e.task as string).name, sub: e.label ? learnerLabel(e.label) : null }
-      : { kind: e.kind, href: e.href, title: title(e.targetRef ?? (e.itemRef as string)), sub: typeName(e.itemRef as string) }
+      : { kind: e.kind, href: e.href, title: title(e.targetRef ?? (e.itemRef as string)), sub: typeName(e.itemRef as string), ...(vocabFirst(e.targetRef ?? (e.itemRef as string)) ? { vocabFirst: true } : {}) }
 
     let starter: Extract<CsatToday, { status: 'ok' }>['starter'] = null
     // 시작 묶음은 정말 처음일 때만 — 시험 기록 · 기출 풀이 · 확인 과제 풀이가 모두 없을 때(확인 과제를 풀던 학습자에게 다시 「처음」을 내밀지 않는다)
@@ -198,7 +216,10 @@ export async function loadCsatToday(
       const set = pickStarterSet(candidates, { reservedExamIds: reserved, seenItemRefs: seen })
       starter = { items: set.items.map((x) => ({ href: `/csat/item/${toItemSlug(x.itemRef)}`, title: title(x.itemRef), sub: typeNames[x.typeId] ?? null })), short: set.short }
     }
-    return { status: 'ok', starter, rows: list.entries.map(rowOf), counts: list.counts, waiting: list.waiting, nextReviewAt: list.nextReviewAt, goalGap: map ? goalGapOf(map.model.goalSet, map.model.goal, sessions) : null }
+    // 재평가 안내 — 시험 기록이 있는 학습자에게, 남겨 둔 회차 가운데 풀지도 열어 보지도 않은 것 하나(오래된 것부터)
+    const picked = sessions.length > 0 ? pickReassessExam([...reserved].map((id) => ({ id, label: labelOf.get(id) ?? id, held: heldAt.get(id) ?? 0 })), takenExams, [...answers.map((a) => a.itemRef), ...exposures.map((e) => e.itemRef)]) : null
+    const reassess = picked ? { examId: picked.id, label: picked.label } : null
+    return { status: 'ok', reassess, starter, rows: list.entries.map(rowOf), counts: list.counts, waiting: list.waiting, nextReviewAt: list.nextReviewAt, goalGap: map ? goalGapOf(map.model.goalSet, map.model.goal, sessions) : null }
   } catch (e) {
     console.error('[csat-today]', e)
     return { status: 'error' }

@@ -29,7 +29,7 @@ function Row({ row, first }: { row: TodayRow; first: boolean }) {
     <li className={s.row} data-kind={row.kind} data-first={first ? 'true' : undefined}>
       <Link className={s.link} href={row.href} onClick={() => track({ name: 'csat_resume_clicked', props: { kind: KIND_EVENT[row.kind], from: 'home' } })}>
         <span className={s.kind}>{KIND_LABEL[row.kind]}</span>
-        <span className={`${s.title} break-keep`}>{row.title}{row.sub ? <span className={s.sub}> · {row.sub}</span> : null}</span>
+        <span className={`${s.title} break-keep`}>{row.title}{row.sub ? <span className={s.sub}> · {row.sub}</span> : null}{row.vocabFirst ? <span className={s.sub} data-testid="csat-today-vocab-first"> · 이 지문은 어휘부터</span> : null}</span>
         <ArrowRight size={16} aria-hidden="true" className={s.arrow} />
       </Link>
     </li>

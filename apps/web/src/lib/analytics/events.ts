@@ -261,8 +261,8 @@ export type PublicEvent =
   /** 「이어서」 카드 · 줄을 눌렀다 — 이어하기 사용률의 분자. */
   | {
       name: 'csat_resume_clicked'
-      /** map_check · map_plan = 지도 홈 첫 제안의 「지도에서 하던 일」(v3 M1 후속) · starter · contrast · apply = 홈 「오늘 할 일」(2026-11-14) */
-      props: { kind: 'set' | 'review' | 'comeback' | 'start' | 'map_check' | 'map_plan' | 'starter' | 'contrast' | 'apply'; from: 'home' | 'today' | 'record' | 'rail' }
+      /** map_check · map_plan = 지도 홈 첫 제안의 「지도에서 하던 일」(v3 M1 후속) · starter · contrast · apply = 홈 「오늘 할 일」(2026-11-14) · reassess = 홈 「달라진 것」의 재평가 안내 */
+      props: { kind: 'set' | 'review' | 'comeback' | 'start' | 'map_check' | 'map_plan' | 'starter' | 'contrast' | 'apply' | 'reassess'; from: 'home' | 'today' | 'record' | 'rail' }
     }
   /** 복습 세션을 시작했다 / 끝냈다. `substituted` = 같은 공식의 **다른 문항**으로 냈는가(외운 답 차단). */
   | {

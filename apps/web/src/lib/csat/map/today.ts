@@ -19,9 +19,10 @@ export interface GoalGap {
   /** 목표 − 최근 원점수(0 미만이면 0). 목표나 기록이 없으면 null */
   remaining: number | null
 }
-export function goalGapOf(goalSet: boolean, goal: number, sessions: readonly { examLabel: string; takenAt: string; enteredAt: string; raw: number | null; mode?: string | null }[]): GoalGap {
+export function goalGapOf(goalSet: boolean, goal: number, sessions: readonly { examLabel: string; takenAt: string; enteredAt: string; raw: number | null; mode?: string | null; diagnosable?: boolean }[]): GoalGap {
+  // 입력 확인이 필요한 기록(입력 신뢰도 미달)은 뺀다 — 지도 머리의 「최근 n점」과 같은 기록을 본다(2026-11-14 6차 화면 확인: 13점 기록이 남은 점수를 5 → 72 로 바꿨다)
   const latest = sessions
-    .filter((s) => s.raw !== null && s.mode !== 'retake')
+    .filter((s) => s.raw !== null && s.mode !== 'retake' && s.diagnosable !== false)
     .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || b.enteredAt.localeCompare(a.enteredAt))[0] ?? null
   return {
     goalSet,
@@ -130,6 +131,16 @@ export function todayList(input: TodayInput): TodayList {
     waiting,
     nextReviewAt: upcoming,
   }
+}
+
+/**
+ * 할 차례인 일의 수만(순수) — `/hub` 의 기출 한 줄용. 재확인 · 적용에 쓸 문항이 실제로 있는지는 보지 않는다
+ * (그것은 `/csat` 의 「오늘 할 일」이 문항 목록을 읽어 정한다). 학습 항목 단계(④)는 지도 계산이 필요해 여기 없다.
+ */
+export interface TodayHead { review: number; contrast: number; apply: number }
+export function todayHeadOf(input: Pick<TodayInput, 'now' | 'answers' | 'exposures'>): TodayHead {
+  const list = todayList({ ...input, unseenFor: (src) => `${src}~`, steps: [] })
+  return { review: list.counts.review, contrast: list.counts.contrast, apply: list.counts.apply }
 }
 
 /**

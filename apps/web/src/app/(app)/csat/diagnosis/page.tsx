@@ -31,7 +31,7 @@ export const dynamic = 'force-dynamic'
 
 const BASE = '/csat/diagnosis'
 
-export default async function DiagnosisPage({ searchParams }: { searchParams: { tab?: string; view?: string; modal?: string; record?: string; focus?: string; asof?: string; task?: string; map_task?: string; ws?: string; step?: string; map_ws?: string; map_plan?: string; map_goal?: string; map_legacy?: string } }) {
+export default async function DiagnosisPage({ searchParams }: { searchParams: { tab?: string; view?: string; modal?: string; record?: string; exam?: string; focus?: string; asof?: string; task?: string; map_task?: string; ws?: string; step?: string; map_ws?: string; map_plan?: string; map_goal?: string; map_legacy?: string } }) {
   const { userId, identity } = await learnerSession()
   // 로그인 확인 실패는 비로그인이 아니다 — 로그인 화면으로 보내지 않고 같은 주소를 다시 열게 한다
   if (identity === 'unavailable') {
@@ -64,7 +64,7 @@ export default async function DiagnosisPage({ searchParams }: { searchParams: { 
   const summary = record ? await loadRecordSummary(db, userId, record.examId, record.answers, prevRecord ? { examId: prevRecord.examId, label: prevRecord.label, takenAt: prevRecord.takenAt, raw: prevRecord.raw, answers: prevRecord.answers } : null).catch((e) => { console.error('[csat-dx record summary]', e); return null }) : null
 
   const modal = exams ? (
-    <RecordModal exams={exams} today={todayKst(new Date())} closeHref={closeHref} diagnosisBase={BASE} />
+    <RecordModal exams={exams} today={todayKst(new Date())} closeHref={closeHref} diagnosisBase={BASE} preselect={searchParams.exam} />
   ) : record ? (
     <RecordDetailModal
       record={record}

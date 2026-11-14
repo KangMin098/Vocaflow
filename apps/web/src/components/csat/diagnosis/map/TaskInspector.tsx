@@ -226,7 +226,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
         <PopupSection id="ins-now" title="현재와 목표" icon={Target}>
           <dl className={d.evidenceTable}>
             <dt>지금 근거</dt>
-            <dd data-testid="inspector-evidence" data-evidence={ins.now.evidence}>{nodeLine(t.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence], data.v4?.otherEffort).text}</dd>
+            <dd data-testid="inspector-evidence" data-evidence={ins.now.evidence}>{nodeLine(t.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence], data.v4?.otherEffort, data.v4?.changes?.byTask[t.id]).text}</dd>
             {ins.now.observed && ins.now.observed.independent > 0 && (
               <>
                 <dt>확인에 쓴 문항</dt>

@@ -89,3 +89,30 @@ describe('utcDayStartIso', () => {
     expect(utcDayStartIso(Date.UTC(2026, 8, 6, 0, 0, 0))).toBe('2026-09-06T00:00:00.000Z')
   })
 })
+
+describe('반복된 오답 원인(B9)', () => {
+  const NOW = new Date('2026-11-14T03:00:00.000Z')
+  const row = (cause: string | null, daysAgo: number) => ({ cause, at: new Date(NOW.getTime() - daysAgo * 86_400_000).toISOString() })
+  it('같은 원인이 2회 이상일 때만 — 한 번은 처방을 바꾸지 않는다', async () => {
+    const { repeatedCause } = await import('../dcp')
+    expect(repeatedCause([row('vocab', 1)], NOW)).toBeNull()
+    expect(repeatedCause([row('vocab', 1), row('timing', 2)], NOW)).toBeNull()
+    expect(repeatedCause([row('vocab', 1), row('vocab', 3)], NOW)).toEqual({ cause: 'vocab', count: 2 })
+  })
+  it('가장 많이 나온 원인, 같으면 더 최근 것', async () => {
+    const { repeatedCause } = await import('../dcp')
+    expect(repeatedCause([row('vocab', 1), row('vocab', 2), row('structure', 3), row('structure', 4), row('structure', 5)], NOW)).toEqual({ cause: 'structure', count: 3 })
+    expect(repeatedCause([row('vocab', 5), row('vocab', 6), row('timing', 1), row('timing', 9)], NOW)).toEqual({ cause: 'timing', count: 2 })
+  })
+  it('14일보다 오래된 기록 · 미래 시각 · 모르는 값 · 빈 값은 세지 않는다', async () => {
+    const { repeatedCause } = await import('../dcp')
+    expect(repeatedCause([row('vocab', 1), row('vocab', 15)], NOW)).toBeNull()
+    expect(repeatedCause([row('vocab', 1), row('vocab', -1)], NOW)).toBeNull()
+    expect(repeatedCause([row('hack', 1), row('hack', 2), row(null, 1), row(null, 2), { cause: 'vocab', at: 'x' }, row('vocab', 1)], NOW)).toBeNull()
+  })
+  it('원인 → 블록: 단어는 복습, 나머지는 구문', async () => {
+    const { causeHeadline } = await import('../dcp')
+    expect(causeHeadline({ cause: 'vocab', count: 2 }).block).toBe('review')
+    for (const cause of ['parsing', 'structure', 'inference', 'timing'] as const) expect(causeHeadline({ cause, count: 2 }).block).toBe('syntax')
+  })
+})
