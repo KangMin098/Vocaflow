@@ -48,6 +48,22 @@ export async function loadExposureLedger(db: SupabaseClient, userId: string, can
     db.from('learning_exposures').select('item_ref' + (historical ? ', received_at' : ''), { count: 'exact' }).eq('user_id', userId).limit(LIMIT),
   ])
   const results: [ExposureSource, { data: unknown; error: unknown; count: number | null }][] = [['g2_attempt', att], ['g2_session', sess], ['trap', trap], ['paper', paper], ['review_queue', queue], ['dx_response', dx], ['dx_response', dxs], ['p6', p6]]
+  // 해설 열람(P6)은 시험 한 회를 기록하면 수십 행씩 늘어 API 한 번 읽기 상한(1,000행)을 넘기 쉽다. 오류 없이 잘렸을 때만 나머지 쪽을 이어 읽는다
+  // (2026-11-14 화면 확인: 1,012행 계정에서 원장 전체가 error 가 됐다). 이어 읽기가 실패하면 그대로 두어 아래의 잘림 판정이 error 를 낸다.
+  if (!p6.error && Array.isArray(p6.data) && typeof p6.count === 'number' && p6.count > p6.data.length && p6.count < LIMIT) {
+    try {
+      // 첫 읽기는 정렬이 없어 이어 붙이면 겹치거나 빠질 수 있다 — 정렬된 쪽으로 처음부터 다시 채운다
+      const ordered: unknown[] = []
+      while (ordered.length < p6.count) {
+        const page = await db.from('learning_exposures').select('item_ref' + (historical ? ', received_at' : '')).eq('user_id', userId).order('received_at', { ascending: true }).order('item_ref', { ascending: true }).range(ordered.length, ordered.length + 999)
+        if (page.error || !Array.isArray(page.data) || page.data.length === 0) break
+        ordered.push(...(page.data as unknown[]))
+      }
+      if (ordered.length === p6.count) (p6 as { data: unknown }).data = ordered
+    } catch {
+      // 이어 읽기 실패 — 잘린 채로 두면 아래에서 error
+    }
+  }
   // PostgREST can cap rows below LIMIT. A missing count is not zero.
   const failed = results.filter(([, r]) => r.error || !Array.isArray(r.data) || r.count !== r.data.length || r.data.length >= LIMIT).map(([s]) => s)
   if (failed.length) return { status: 'error', failed }
