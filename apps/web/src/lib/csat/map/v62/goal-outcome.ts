@@ -112,7 +112,7 @@ export const SCORE_STATUS_LABEL: Record<ScoreStatus, string> = {
 }
 export const NEXT_LABEL: Record<OutcomeNext, string> = {
   set_goal_exam: '목표 시험 정하기', take_followup_exam: '미노출 새 회차의 응시 조건과 기록을 확인해요',
-  replan_new_exam: '새 기록과 직접 TASK 근거를 확인하고 계획 수정안을 검토해요',
+  replan_new_exam: '새 기록과 직접 학습 항목 근거를 확인하고 계획 수정안을 검토해요',
   review_goal_evidence: '최종 평가 대상·시점·조건과 필요한 후속 근거를 확인해요',
   record_grade: '이 시험 기록의 등급을 함께 적으면 목표 등급과 비교해요 — 점수로 등급을 만들지 않아요',
 }

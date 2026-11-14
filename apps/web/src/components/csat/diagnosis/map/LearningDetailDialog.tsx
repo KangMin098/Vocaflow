@@ -62,8 +62,8 @@ export function LearningDetailDialog({ state, ins, row, rows, view, data, past, 
   }
   return <MapDialog wide labelledBy="learning-detail-title" testId={taskMode ? 'task-detail' : 'ws-modal'} dataWs={row?.id} onClose={onClose}
     head={<>
-      <span className={d.identityIcon} aria-hidden="true">{taskMode ? ins.task.display : <Icon size={18} />}</span>
-      <div className={d.identity}><h2 id="learning-detail-title" className={d.title}>{title}</h2><span className={d.eyebrow}>{taskMode ? `${DOMAIN_NAME[ins.task.domain]} · 학습지도` : '학습 Workspace'}</span></div>
+      <span className={d.identityIcon} aria-hidden="true"><Icon size={18} /></span>
+      <div className={d.identity}><h2 id="learning-detail-title" className={d.title}>{title}</h2><span className={d.eyebrow}>{taskMode ? `${DOMAIN_NAME[ins.task.domain]} · 학습지도` : '학습 묶음'}</span></div>
       <div className={d.tabs} role="tablist" aria-label="학습 상세 보기">{tabs.map(t => <button key={t.id} id={`detail-tab-${t.id}`} type="button" role="tab" aria-selected={tab === t.id} aria-controls="learning-detail-panel" tabIndex={tab === t.id ? 0 : -1} disabled={t.id === 'plan' && !hasPlan} className={d.tab} onClick={() => selectTab(t.id)} onKeyDown={onKey} data-testid={t.id === 'plan' ? 'ws-tab-plan' : t.id === 'overview' ? 'ws-tab-overview' : 'detail-tab-evidence'}><span><t.Icon size={13} aria-hidden="true" />{t.label}</span></button>)}</div>
     </>}
     foot={<><span className={d.footNote}>{past ? '과거 기준 · 보기 전용' : '실제 수행 기록 기준'}</span>{!taskMode && row && <span className={d.state}>{WS_STATE_LABEL[row.state]}</span>}{next && !past ? <Link className={p.pillBtn} data-testid="ws-modal-next" href={withMapReturn(next.href, outgoingCtx(data.v4?.saved, state.task ?? row?.next?.task ?? ins.task.id, row?.id ?? null))}><PlayCircle size={14} aria-hidden="true" />{next.label}<ArrowRight size={14} aria-hidden="true" /></Link> : <button type="button" className={p.pillBtn} onClick={onClose}>닫기</button>}</>}

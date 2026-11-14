@@ -356,12 +356,12 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
               const heading = document.getElementById('ws-h')
               heading?.scrollIntoView({ block: 'center' })
               heading?.focus({ preventScroll: true })
-            }}>Workspace {rows.length}개 ↓</a>
+            }}>학습 묶음 {rows.length}개 ↓</a>
           </p>
           <label className={u.search}>
             <Search size={14} strokeWidth={1.9} aria-hidden="true" />
-            <span className="sr-only">TASK 찾기</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="TASK 이름 · 기호(R5)" aria-label="TASK 찾기" data-testid="umap-search" />
+            <span className="sr-only">학습 항목 찾기</span>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="학습 항목 이름" aria-label="학습 항목 찾기" data-testid="umap-search" />
           </label>
           {viewToggle}
         </div>
@@ -442,10 +442,9 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
         {/* 3B Access map 의 떠 있는 알약 — 왼쪽 아래: 안내(초점 없음) / 고른 TASK 요약(초점) · 오른쪽 아래: 범례 */}
         {lit ? (
           <div className={u.dockL} data-testid="umap-dock" data-task={selected}>
-            <span className={u.dockCode}>{ins.task.display}</span>
             <span className={u.dockName}>{ins.task.name.replace(/\(통합 관찰\)$/, '')}</span>
             <span className={u.dockSub}>{EVIDENCE_V62_LABEL[ins.now.evidence]}{row ? ` · ${row.name}` : ''}</span>
-            <button type="button" className={u.dockBtn} onClick={(e) => { opener.current = e.currentTarget; chooseTask(selected, true) }} aria-expanded={modal !== null} aria-haspopup="dialog" data-testid="umap-dock-more" aria-label="이 TASK 자세히" title="자세히">
+            <button type="button" className={u.dockBtn} onClick={(e) => { opener.current = e.currentTarget; chooseTask(selected, true) }} aria-expanded={modal !== null} aria-haspopup="dialog" data-testid="umap-dock-more" aria-label="이 학습 항목 자세히" title="자세히">
               <MoreVertical size={14} aria-hidden="true" />
             </button>
             <button type="button" className={u.dockBtn} onClick={() => setLit(false)} data-testid="umap-dock-clear" aria-label="초점 해제" title="초점 해제(Esc)">
@@ -453,7 +452,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
             </button>
           </div>
         ) : (
-          <p className={u.dockL} data-testid="umap-dock-help">TASK 를 누르면 상세 · 영역 제목으로 지도 펼치기 · Esc 초점 해제</p>
+          <p className={u.dockL} data-testid="umap-dock-help">학습 항목을 누르면 상세 · 영역 제목으로 지도 펼치기 · Esc 초점 해제</p>
         )}
         <p className={u.dockR} data-testid="umap-legend">
           <span className={u.lgItem}><span className={u.lgOrder} aria-hidden="true">1</span>먼저 볼 순서</span>
@@ -478,7 +477,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
             const next = event.key === 'Home' ? 'workspace' : event.key === 'End' ? 'map' : index === 0 ? 'map' : 'workspace'
             selectHomePanel(next)
             document.getElementById(homeTabId + '-' + next)?.focus()
-          }} data-testid={'home-tab-' + panel}>{panel === 'workspace' ? <Boxes size={15} aria-hidden="true" /> : <MapIcon size={15} aria-hidden="true" />}{panel === 'workspace' ? 'Workspace' : '학습지도'}{panel === 'workspace' && <span className={u.homeTabCount}>{rows.filter(r => r.kind !== 'preparing').length}</span>}</button>)}
+          }} data-testid={'home-tab-' + panel}>{panel === 'workspace' ? <Boxes size={15} aria-hidden="true" /> : <MapIcon size={15} aria-hidden="true" />}{panel === 'workspace' ? '학습 묶음' : '학습지도'}{panel === 'workspace' && <span className={u.homeTabCount}>{rows.filter(r => r.kind !== 'preparing').length}</span>}</button>)}
         </div>
         <div id={homeTabId + '-workspace-content'} role="tabpanel" aria-labelledby={homeTabId + '-workspace'} hidden={homePanel !== 'workspace'} className={u.homeWorkspacePanel} data-testid="home-workspace-panel">{workspace}</div>
         <div id={homeTabId + '-map-content'} role="tabpanel" aria-labelledby={homeTabId + '-map'} hidden={homePanel !== 'map'} className={u.homeMapPanel} data-testid="home-map-panel">{mapContent}</div>
@@ -520,8 +519,8 @@ function Node({ t, selected, preview, order, link, faded, dim, need, evidence, o
       data-testid="umap-node"
       aria-pressed={selected}
       aria-haspopup="dialog"
-      title={`${t.display} ${t.name} · ${evidence}`}
-      aria-label={`${t.display} ${t.name} — ${evidence}${need ? ` · ${NEED_V62_LABEL[need as keyof typeof NEED_V62_LABEL] ?? ''}` : ''}${order ? ` · 먼저 볼 순서 ${order}` : ''}${link ? ` · 고른 Workspace 의 ${link === 'core' ? '중심' : '지원'} TASK` : ''} · 누르면 상세 보기`}
+      title={`${t.name} · ${evidence}`}
+      aria-label={`${t.name} — ${evidence}${need ? ` · ${NEED_V62_LABEL[need as keyof typeof NEED_V62_LABEL] ?? ''}` : ''}${order ? ` · 먼저 볼 순서 ${order}` : ''}${link ? ` · 고른 학습 묶음의 ${link === 'core' ? '중심' : '지원'} 학습 항목` : ''} · 누르면 상세 보기`}
       onClick={(e) => onClick(e.currentTarget)}
       onFocus={onFocus}
       onBlur={onBlur}
@@ -530,7 +529,7 @@ function Node({ t, selected, preview, order, link, faded, dim, need, evidence, o
       <span className={u.nodeTile} data-domain={t.domain} aria-hidden="true"><Icon size={16} strokeWidth={1.8} /></span>
       <span className={u.nodeText}>
         <span className={u.nodeName}>
-          <span className={u.nodeCode}>{t.display}</span>{' '}{t.name.replace(/\(통합 관찰\)$/, '')}</span>
+          {t.name.replace(/\(통합 관찰\)$/, '')}</span>
         <span className={u.nodeState}>{t.hold ? `보류 · ${evidence}` : evidence}</span>
       </span>
       {order !== null && <span className={u.nodeOrder} aria-hidden="true">{order}</span>}

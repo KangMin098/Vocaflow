@@ -59,7 +59,7 @@ export const OBSERVATION_LABEL: Record<ObservationState, string> = {
 }
 
 export const OBSERVATION_NOTE: Record<ObservationState, string> = {
-  unmeasurable: '하위 TASK 중 확인할 자료가 아직 없는 것이 있어요 — 학생의 부족이 아니라 준비 상태예요',
-  insufficient: '하위 TASK 를 모두 직접 확인하면 통합 관찰을 시작할 수 있어요',
-  observable: '하위 TASK 가 모두 직접 확인됐어요 — 통합 관찰을 시작할 수 있어요(숙달 점수는 매기지 않아요)',
+  unmeasurable: '하위 학습 항목 중 확인할 자료가 아직 없는 것이 있어요 — 학생의 부족이 아니라 준비 상태예요',
+  insufficient: '하위 학습 항목을 모두 직접 확인하면 통합 관찰을 시작할 수 있어요',
+  observable: '하위 학습 항목이 모두 직접 확인됐어요 — 통합 관찰을 시작할 수 있어요(숙달 점수는 매기지 않아요)',
 }

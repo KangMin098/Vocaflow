@@ -48,7 +48,7 @@ import d from './detail.module.css'
 export const EVIDENCE_V62_LABEL: Record<InspectorEvidence, string> = {
   unmeasurable: '확인 활동 준비 중',
   not_measured: '확인 기록 없음',
-  analysis_pending: '시험 분석 대기',
+  analysis_pending: '아직 푼 문항이 없어요',
   insufficient: '관찰 근거 부족',
   axis_observation: '기출 기록에서 관찰 · 확정 아님',
   checking: '직접 확인 중',
@@ -119,7 +119,7 @@ export function returnLinesFor(task: TaskId, view: V4View, data: MapPageData, ho
   const plan = view.taskPlans.find((p) => p.task === task) ?? null
   return returnSummary({
     check: view.asIs.tasks[task]?.check ?? null,
-    taskDisplay: taskOf(task).display,
+    taskDisplay: taskOf(task).name,
     recap: recapFor(task, view, data, home, ret),
     remaining: need ? NEED_V62_LABEL[need] : view.toBe ? '이 목표에서 지금 요구 없음' : '목표를 정하면 보여요',
     nextLabel: plan?.next?.label ?? null,
@@ -168,13 +168,13 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
   // 「마쳤어요」 는 계획한 지문 수를 채웠을 때만(1지문 경험 ≠ 단계 완료)
   // T-0062 — 0편 · 일부(n/m) · 계획만큼 · 확인 불가를 섞지 않는다(1/2편을 「기록 없음」 · 「마쳤어요」로 말하지 않는다)
   const recap = recapFor(t.id as TaskId, view, data, home, returned ? returnRef : null)
-  const summary = returned ? returnSummary({ check, taskDisplay: t.display, recap, remaining, nextLabel: ins.next?.label ?? null, notes: returned, planVersion: savedWs?.latest.version ?? null, goalVersion: data.v4?.saved?.goalVersionId ?? null }) : null
+  const summary = returned ? returnSummary({ check, taskDisplay: t.name, recap, remaining, nextLabel: ins.next?.label ?? null, notes: returned, planVersion: savedWs?.latest.version ?? null, goalVersion: data.v4?.saved?.goalVersionId ?? null }) : null
 
   return (
     <aside className={u.inspector} aria-labelledby={embedded?undefined:'ins-h'} aria-label={embedded?'내 기록과 학습 경로':undefined} data-testid="task-inspector" data-task={t.id}>
       {!embedded && <header className={u.insHead}>
         <p className={u.insEyebrow}>
-          {t.display} · {DOMAIN_NAME[t.domain]}
+          {DOMAIN_NAME[t.domain]}
           {t.kind === 'integrated' && <span className={u.chip}>통합 관찰</span>}
           {t.hold && <span className={u.chip}>보류</span>}
         </p>
@@ -273,7 +273,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
               )}
             </>
           ) : (
-            <p className={u.p} data-testid="inspector-no-ws">{t.hold ? '측정 방법이 정해지면 학습 묶음이 생겨요.' : '이 TASK 를 다루는 학습 묶음의 확인 콘텐츠를 준비하고 있어요. 준비 전이라도 부족하다는 뜻은 아니에요.'}</p>
+            <p className={u.p} data-testid="inspector-no-ws">{t.hold ? '측정 방법이 정해지면 학습 묶음이 생겨요.' : '이 학습 항목을 다루는 학습 묶음의 확인 콘텐츠를 준비하고 있어요. 준비 전이라도 부족하다는 뜻은 아니에요.'}</p>
           )}
           {(entry.entries.length > 0 || entry.withheld > 0) && (
             <div className={u.sub} data-testid="inspector-study">

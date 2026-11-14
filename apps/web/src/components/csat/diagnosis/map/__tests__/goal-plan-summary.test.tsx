@@ -25,9 +25,9 @@ describe('GoalPlanSummary', () => {
   it('접힌 details · 요약 한 줄에 필요 TASK 수 · 지금 할 수 있는 수 · 시험 기록과 직접 근거를 따로', () => {
     expect(html).toMatch(/^<details[^>]*data-testid="goal-plan"/)
     expect(html).not.toContain('open=""')
-    expect(html).toContain('목표에 필요한 TASK 2개')
+    expect(html).toContain('목표에 필요한 학습 항목 2개')
     expect(html).toContain('지금 할 수 있는 것 1개')
-    expect(html).toContain('시험 기록 0회 · 직접 확인 근거가 있는 TASK 1개')
+    expect(html).toContain('시험 기록 0회 · 직접 확인 근거가 있는 학습 항목 1개')
   })
   it('행 순서 = NeedRank · 실행 링크는 ActionRank 번호로 · 막힌 행은 이유만', () => {
     expect(html.indexOf('data-task="r.inference"')).toBeLessThan(html.indexOf('data-task="r.relation"'))
@@ -53,7 +53,7 @@ describe('GoalPlanSummary', () => {
   })
   it('P1-2 — 관련성 확인 전은 목표 필요로 세지 않는다', () => {
     const h = renderToStaticMarkup(<GoalPlanSummary data={{ ...data, rows: [row({ need: 'RELEVANCE_UNKNOWN', relevance: null })], required: 0, relevanceUnknown: 1, actionable: 0 }} goalSet onSelect={() => undefined} onOpenWs={() => undefined} />)
-    expect(h).not.toContain('목표에 필요한 TASK')
+    expect(h).not.toContain('목표에 필요한 학습 항목')
     expect(h).toContain('목표와의 관련성 확인 전 1개')
   })
   it('P1-3 — 지난 기준은 보기 전용: 실행 링크 · 계획/자료 버튼 없음 · 지금 기준 안내', () => {

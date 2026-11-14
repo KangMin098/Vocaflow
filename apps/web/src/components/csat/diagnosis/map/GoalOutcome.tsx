@@ -50,8 +50,8 @@ export function GoalOutcome({ outcome: o, past }: { outcome: Outcome | null; pas
           {o.target.grade !== null && <p>{o.grade.status === 'reached' ? `기록된 등급 ${f?.grade}등급 — 목표 등급 이상` : o.grade.status === 'below' ? `기록된 등급 ${f?.grade}등급 — 목표 등급보다 낮아요` : o.grade.status === 'no_record_grade' ? '기록에 등급이 없어요 — 점수로 등급을 만들지 않아요' : '등급 미확인'}</p>}
           <p>{o.change.status === 'repeat_observation' ? `같은 시험지 재풀이 ${o.change.before!.raw} → ${o.change.after!.raw}점 — 독립 평가 · 학습 효과의 증거는 아니에요` : o.change.status === 'different_paper' ? `목표 전 ${o.change.before!.examLabel} · 이후 ${o.change.after!.examLabel} — 다른 시험지라 점수 차이를 계산하지 않아요` : '비교할 이전 · 이후 기록이 아직 없어요'}</p>
         </section>
-        <section className={u.goCol} aria-label="TASK 활동이 말하는 것">
-          <h3>TASK 활동이 말하는 것</h3>
+        <section className={u.goCol} aria-label="학습 항목 활동이 말하는 것">
+          <h3>학습 항목 활동이 말하는 것</h3>
           <p className={u.goVerdict}>다시 확인 통과 {o.activity.resolved} / 목표 관련 {o.activity.needs}</p>
           <p data-testid="goal-outcome-activity">활동 결과예요 — 목표 점수 도달 근거는 아니에요</p>
           <p data-testid="goal-attainment">이 카드로는 최종 목표 달성을 판정하지 않아요(미확인) — 최종 달성은 「최종 평가」로 정한 날의 기록으로만 판정해요</p>
