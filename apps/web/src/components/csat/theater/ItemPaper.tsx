@@ -113,6 +113,12 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
   useEffect(() => {
     if (autoScroll) markRef.current?.scrollIntoView({ block: 'nearest' })
   }, [highlight?.start, highlight?.end, autoScroll])
+  // 문장 표시(판단 칸에서 짚은 문장 · 대조에서 고른 선지의 근거 문장)가 바뀌면 그 문장을 열 가운데로 옮긴다 —
+  // 'nearest' 는 문장 끝이 아래 행동 줄 뒤로 잘린 채 멈춘다(화면 검증 2026-11-14 결함 20)
+  const firstRange = highlights?.[0]
+  useEffect(() => {
+    if (autoScroll && firstRange) markRef.current?.scrollIntoView({ block: 'center' })
+  }, [firstRange?.start, firstRange?.end, highlights?.length, autoScroll]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (paper === null) {
     return (
