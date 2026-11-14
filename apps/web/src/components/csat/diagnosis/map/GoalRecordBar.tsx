@@ -20,6 +20,7 @@ import { nextActionOf, WAIT_LABEL, type NextAction } from '@/lib/csat/map/v62/ne
 import type { V4View } from '@/lib/csat/map/v4/compose'
 import type { TaskId } from '@/lib/csat/map/v4/definition'
 import type { Ranks } from '@/lib/csat/map/v62/rank'
+import { learnerLabel } from '@/lib/csat/map/v62/wording'
 import { outgoingCtx } from '@/lib/csat/map/v62/return-ctx'
 import { GOAL_EXAM_LABEL, SCOPE_REASON_LABEL } from '@/lib/csat/map/v62/target-goal'
 
@@ -135,7 +136,7 @@ export function GoalRecordBar({ data, g, goalSet, asIs, view, ranks, recordHref,
             <>
               <h3 className={u.topHead} data-testid="umap-next-task" data-task={next.task} data-kind={next.kind}>추천 · {next.name}</h3>
               <details className={d.fold}><summary><Info size={14} aria-hidden="true" />이 학습부터 하는 이유</summary><p className={`${u.topSub} break-keep`} data-testid="umap-next-why">{whyText(next)}</p></details>
-              {state === 'no_record' && <p className={`${u.topSub} break-keep`} data-testid="umap-no-record-note">{LEAD.no_record.p} 직접 확인으로 지금 수준부터 봐요.</p>}
+              {state === 'no_record' && <p className={`${u.topSub} break-keep`} data-testid="umap-no-record-note">{LEAD.no_record.p} 혼자 풀어 보며 지금 수준부터 봐요.</p>}
             </>
           ) : (
             <>
@@ -199,7 +200,7 @@ function NextActionButton({ next, data, view, onSelect, onOpenWs }: { next: Next
     return (
       <Link href={withMapReturn(next.href, outgoingCtx(data.v4?.saved, next.task, next.ws ?? homeWsOf(next.task, view, null)))} className={u.cta} data-testid="umap-top-next" data-task={next.task} title={next.label ?? undefined} onClick={() => onSelect(next.task)}>
         <PlayCircle size={15} strokeWidth={1.9} aria-hidden="true" />
-        <span className={u.ctaText}>{next.label}</span>
+        <span className={u.ctaText}>{next.label ? learnerLabel(next.label) : next.label}</span>
         <ArrowRight size={14} aria-hidden="true" />
       </Link>
     )

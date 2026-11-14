@@ -12,6 +12,7 @@ import { ArrowRight, ClipboardList, LayoutList, PlayCircle, Target, Network, Rou
 import Link from 'next/link'
 
 import type { MapPageData } from '@/lib/csat/map/load'
+import { learnerLabel } from '@/lib/csat/map/v62/wording'
 import { withMapReturn } from '@/lib/csat/map-return'
 import type { V4View } from '@/lib/csat/map/v4/compose'
 import type { TaskId } from '@/lib/csat/map/v4/definition'
@@ -86,7 +87,7 @@ export function WorkspaceModal({ row, view, data, past, goal, reason, tab, onTab
           {row.next && !past ? (
             <Link href={withMapReturn(row.next.href, outgoingCtx(data.v4?.saved, row.next.task, row.id))} className={p.pillBtn} data-testid="ws-modal-next" title={row.next.label}>
               <PlayCircle size={14} strokeWidth={1.9} aria-hidden="true" />
-              학습 실행 · {row.next.label}
+              학습 실행 · {learnerLabel(row.next.label)}
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
           ) : (

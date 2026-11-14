@@ -91,7 +91,7 @@ export const EVIDENCE_GROUP_LABEL: Record<EvidenceGroup, string> = {
   observed: '기출에서 관찰됨',
   check: '먼저 확인할 것',
   thin: '근거 부족',
-  verified: '직접 확인됨',
+  verified: '혼자 풀어 봄',
 }
 export function evidenceGroup(e: StepEvidence): EvidenceGroup {
   return e === 'verified' ? 'verified' : e === 'focus' ? 'check' : e === 'observed' ? 'observed' : 'thin'

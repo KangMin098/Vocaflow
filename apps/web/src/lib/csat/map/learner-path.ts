@@ -69,7 +69,7 @@ export const EVIDENCE_LABEL: Record<StepEvidence, string> = {
   more: '기록 더 필요',
   observed: '기출에서 관찰됨',
   focus: '먼저 확인',
-  verified: '직접 확인됨',
+  verified: '혼자 풀어 봄',
 }
 
 /** 내부 판정 순서 → 학생 말(구조는 그대로, 이름만 옮긴다) */

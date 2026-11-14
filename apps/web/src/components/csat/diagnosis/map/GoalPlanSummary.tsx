@@ -32,9 +32,9 @@ const EVIDENCE_LABEL: Record<GoalPlanRow['evidence'], string> = {
   insufficient: '근거가 아직 적어요',
   observed: '기출 기록에서 관찰(간접)',
   check_first: '기출 기록에서 관찰(간접) · 확인 먼저',
-  checking: '직접 확인 진행 중',
-  verified_need: '직접 확인 — 보완 필요',
-  resolved: '직접 확인 — 다시 확인 통과',
+  checking: '혼자 풀어 보는 중',
+  verified_need: '혼자 풀어 본 결과 — 보완 필요',
+  resolved: '혼자 풀어 본 결과 — 다시 확인 통과',
   expired: '다시 확인할 때',
 }
 
@@ -45,7 +45,7 @@ const UNRESOLVED_LABEL: Record<GoalPlanRow['unresolved'][number], string> = {
   material_needed: '이 단계 새 자료가 필요해요',
   repair_material_needed: '바로잡기 자료가 필요해요',
   canon_hold: '측정 방법을 정하는 중(보류)',
-  needs_direct_check: '직접 확인 전',
+  needs_direct_check: '혼자 풀어 보기 전',
   not_goal_related: '목표와 직접 관련이 적어요',
 }
 
@@ -71,7 +71,7 @@ export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evi
   onOpenWs: (ws: string, tab: 'overview' | 'plan') => void
 }) {
   if (!goalSet || data.rows.length === 0) return null
-  const evidenceLine = `시험 기록 ${data.examSessions}회 · 직접 확인 근거가 있는 학습 항목 ${data.directTasks}개`
+  const evidenceLine = `시험 기록 ${data.examSessions}회 · 혼자 풀어 본 기록이 있는 학습 항목 ${data.directTasks}개`
   return (
     <details className={u.gp} data-testid="goal-plan">
       <summary className={u.gpSum}>
