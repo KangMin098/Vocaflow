@@ -17,6 +17,7 @@ import {
   BLOCK_MODULES,
   blockProgress,
   buildTodayBlocks,
+  csatTodayLine,
   pickNow,
   touchedModulesToday,
 } from '../today-blocks'
@@ -266,5 +267,40 @@ describe('touchedModulesToday — KST 오늘만', () => {
     ])
     expect(touched.has('flashcard')).toBe(true)
     expect(touched.has('scriptquiz')).toBe(false)
+  })
+})
+
+describe('구문 연습에서 반복된 오답 원인(B9) — 그 원인을 다루는 블록의 문장만 바뀐다', () => {
+  const headline = (over: Partial<TodayPrescription>, key: string) => buildTodayBlocks(prescription(over), new Set()).find((b) => b.key === key)!.headline
+  it('원인이 없으면 문장이 그대로다', () => {
+    expect(headline({}, 'review')).toBe('기억이 흐려진 단어 12개를 다시 만나요')
+    expect(headline({ causeFocus: null }, 'syntax')).toBe('문장 배열·삽입 5개로 구조를 잡아요')
+  })
+  it('단어 → 복습 블록, 그 밖 → 구문 블록', () => {
+    expect(headline({ causeFocus: { cause: 'vocab', count: 3 } }, 'review')).toBe('구문 연습에서 단어에 3번 막혔어요 — 흐려진 단어 12개부터 다시 만나요')
+    expect(headline({ causeFocus: { cause: 'vocab', count: 3 } }, 'syntax')).toBe('문장 배열·삽입 5개로 구조를 잡아요')
+    expect(headline({ causeFocus: { cause: 'vocab', count: 2 }, dueCount: 0 }, 'review')).toContain('담아 둔 단어를 가볍게 다시 봐요')
+    expect(headline({ causeFocus: { cause: 'structure', count: 2 } }, 'syntax')).toBe('글 구조에서 2번 헷갈렸어요 — 연결어를 따라 문장 배열·삽입 5개를 풀어요')
+    for (const cause of ['parsing', 'inference', 'timing'] as const) expect(headline({ causeFocus: { cause, count: 2 } }, 'syntax')).toContain('2번')
+  })
+  it('구성 · 순서 · 주소 · 완료 · 잠김 · 진행은 바뀌지 않는다', () => {
+    const strip = (over: Partial<TodayPrescription>) => buildTodayBlocks(prescription(over), new Set(['flashcard'])).map((b) => ({ key: b.key, name: b.name, minutes: b.minutes, href: b.href, articleId: b.articleId, done: b.done, locked: b.locked }))
+    expect(strip({ causeFocus: { cause: 'timing', count: 4 } })).toEqual(strip({}))
+    expect(strip({ causeFocus: { cause: 'vocab', count: 4 } })).toEqual(strip({}))
+  })
+})
+
+describe('기출 한 줄(B9) — 다섯 블록 밖', () => {
+  it('할 차례인 일이 없거나 읽지 못했으면 줄이 없다', () => {
+    expect(csatTodayLine(null)).toBeNull()
+    expect(csatTodayLine({ review: 0, contrast: 0, apply: 0 })).toBeNull()
+  })
+  it('다시 확인 → 대조 → 적용 순으로 하나만, 주소는 기출 첫 화면의 오늘 할 일', () => {
+    expect(csatTodayLine({ review: 2, contrast: 5, apply: 1 })).toEqual({ kind: 'review', headline: '기출 · 다시 확인할 문항 2개가 기한이 됐어요', href: '/csat#csat-today' })
+    expect(csatTodayLine({ review: 0, contrast: 5, apply: 1 })?.kind).toBe('contrast')
+    expect(csatTodayLine({ review: 0, contrast: 0, apply: 1 })?.kind).toBe('apply')
+  })
+  it('진행 분모는 여전히 다섯 블록이다', () => {
+    expect(blockProgress(buildTodayBlocks(prescription(), new Set())).total).toBe(5)
   })
 })

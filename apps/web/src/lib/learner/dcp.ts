@@ -107,8 +107,8 @@ export interface ErrorCauseDef {
    *   끊어 읽기 기능이 아니며, `/practice` 의 Syntax 는 지금 이 DCP 화면 자체다.
    * - timing: 실제 카운트다운은 ScriptQuiz(문항당 30초)뿐인데 자기 스크립트 기반 회상 퀴즈라
    *   지문 단위 독해 속도 훈련이 아니고, 독해 시간 측정(reading fluency) 화면은 없다.
-   * error_cause 는 attempt 에 기록만 되고 다른 화면이 읽지 않는다(article-practice-activity 도 제외) —
-   * tip 이 기록과 어긋날 곳이 없다.
+   * error_cause 는 오늘 처방이 읽는다(2026-11-14 · repeatedCause — 최근 14일에 같은 원인이 2회 이상이면 그 블록의 문장에 반영).
+   * parsing · timing 은 여전히 갈 화면이 없어 문장으로만 알린다.
    */
   href: string | null
 }
@@ -209,4 +209,43 @@ export function remainingAfterAttempts<T extends { id: string }>(
 ): T[] {
   const done = new Set(attemptedIds.filter((id): id is string => typeof id === 'string'))
   return items.filter((i) => !done.has(i.id))
+}
+
+// ── 반복된 오답 원인 → 오늘 처방(2026-11-14 · B9) ──
+/** 반복으로 보는 최소 횟수 · 살피는 기간 */
+export const CAUSE_REPEAT_MIN = 2
+export const CAUSE_WINDOW_DAYS = 14
+
+export interface CauseFocus { cause: DcpErrorCause; count: number }
+
+const CAUSES: readonly DcpErrorCause[] = ['vocab', 'parsing', 'structure', 'inference', 'timing']
+
+/**
+ * 최근 CAUSE_WINDOW_DAYS 일의 자기보고 원인 가운데 가장 많이 나온 것(CAUSE_REPEAT_MIN 회 이상일 때만 · 순수 · 시각 주입).
+ * 횟수가 같으면 더 최근에 나온 원인. 한 번뿐인 원인은 처방을 바꾸지 않는다(한 번은 우연일 수 있다).
+ */
+export function repeatedCause(rows: readonly { cause: string | null; at: string }[], now: Date): CauseFocus | null {
+  const from = now.getTime() - CAUSE_WINDOW_DAYS * 86_400_000
+  const seen = new Map<DcpErrorCause, { count: number; last: number }>()
+  for (const r of rows) {
+    const t = Date.parse(r.at)
+    if (!r.cause || !(CAUSES as readonly string[]).includes(r.cause) || !Number.isFinite(t) || t < from || t > now.getTime()) continue
+    const c = r.cause as DcpErrorCause
+    const cur = seen.get(c)
+    seen.set(c, { count: (cur?.count ?? 0) + 1, last: Math.max(cur?.last ?? 0, t) })
+  }
+  const top = [...seen.entries()].filter(([, v]) => v.count >= CAUSE_REPEAT_MIN).sort((a, b) => b[1].count - a[1].count || b[1].last - a[1].last || a[0].localeCompare(b[0]))[0]
+  return top ? { cause: top[0], count: top[1].count } : null
+}
+
+/** 그 원인이 오늘의 어느 블록 문장을 바꾸나 — 단어는 복습 블록, 나머지는 구문 블록(갈 화면이 따로 없는 parsing · timing 포함) */
+export function causeHeadline(focus: CauseFocus): { block: 'review' | 'syntax'; lead: string } {
+  const n = focus.count
+  switch (focus.cause) {
+    case 'vocab': return { block: 'review', lead: `구문 연습에서 단어에 ${n}번 막혔어요` }
+    case 'parsing': return { block: 'syntax', lead: `문장 해석에서 ${n}번 막혔어요 — 끊어 읽으며` }
+    case 'structure': return { block: 'syntax', lead: `글 구조에서 ${n}번 헷갈렸어요 — 연결어를 따라` }
+    case 'inference': return { block: 'syntax', lead: `추론에서 ${n}번 막혔어요 — 근거 문장을 짚으며` }
+    case 'timing': return { block: 'syntax', lead: `시간이 ${n}번 모자랐어요 — 서두르지 않고` }
+  }
 }

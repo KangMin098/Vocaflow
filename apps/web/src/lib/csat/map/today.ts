@@ -133,6 +133,16 @@ export function todayList(input: TodayInput): TodayList {
 }
 
 /**
+ * 할 차례인 일의 수만(순수) — `/hub` 의 기출 한 줄용. 재확인 · 적용에 쓸 문항이 실제로 있는지는 보지 않는다
+ * (그것은 `/csat` 의 「오늘 할 일」이 문항 목록을 읽어 정한다). 학습 항목 단계(④)는 지도 계산이 필요해 여기 없다.
+ */
+export interface TodayHead { review: number; contrast: number; apply: number }
+export function todayHeadOf(input: Pick<TodayInput, 'now' | 'answers' | 'exposures'>): TodayHead {
+  const list = todayList({ ...input, unseenFor: (src) => `${src}~`, steps: [] })
+  return { review: list.counts.review, contrast: list.counts.contrast, apply: list.counts.apply }
+}
+
+/**
  * 원 문항과 같은 유형의, 아직 안 본 문항 하나(순수). 후보는 호출자가 평가원 · 공개 가능 · 보류 아님으로 좁혀 준다.
  * 같은 지문을 쓰는 문항 · 재평가용으로 남겨 둘 회차는 고르지 않는다. 최근 회차부터.
  */

@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { causeHeadline } from './dcp'
 import { PRESCRIPTION_BLOCK_NAME } from './prescription-blocks'
 import type { TodayPrescription } from './prescription-actions'
 
@@ -107,6 +108,8 @@ export function buildTodayBlocks(
     listen: listenDoneToday = false,
   } = doneSignals
   const touched = (key: TodayBlockKey) => BLOCK_MODULES[key].some((m) => touchedToday.has(m))
+  // 구문 연습에서 반복된 오답 원인 — 그 원인을 다루는 블록의 문장만 바꾼다(구성 · 순서 · 분량 · 완료 판정은 그대로)
+  const focus = p.causeFocus ? causeHeadline(p.causeFocus) : null
 
   return [
     {
@@ -114,9 +117,11 @@ export function buildTodayBlocks(
       icon: RotateCcw,
       name: PRESCRIPTION_BLOCK_NAME.review,
       headline:
-        p.dueCount > 0
-          ? `기억이 흐려진 단어 ${p.dueCount}개를 다시 만나요`
-          : '오늘 복습할 단어는 없어요',
+        focus?.block === 'review'
+          ? p.dueCount > 0 ? `${focus.lead} — 흐려진 단어 ${p.dueCount}개부터 다시 만나요` : `${focus.lead} — 담아 둔 단어를 가볍게 다시 봐요`
+          : p.dueCount > 0
+            ? `기억이 흐려진 단어 ${p.dueCount}개를 다시 만나요`
+            : '오늘 복습할 단어는 없어요',
       minutes: 10,
       href: '/flashcard/play',
       // 밀린 단어가 0이 되는 것만 완료로 보면, 오늘 200개를 복습해도 41개가 남는 한
@@ -153,7 +158,7 @@ export function buildTodayBlocks(
       key: 'syntax',
       icon: ListOrdered,
       name: PRESCRIPTION_BLOCK_NAME.syntax,
-      headline: `문장 배열·삽입 ${p.practiceCount}개로 구조를 잡아요`,
+      headline: focus?.block === 'syntax' ? `${focus.lead} 문장 배열·삽입 ${p.practiceCount}개를 풀어요` : `문장 배열·삽입 ${p.practiceCount}개로 구조를 잡아요`,
       minutes: 15,
       href: '/practice/dcp',
       done: dcpDoneToday,
@@ -203,4 +208,19 @@ export function touchedModulesToday(
       .filter((a) => new Date(a.createdAt).getTime() >= start)
       .map((a) => String(a.module)),
   )
+}
+
+/**
+ * 기출 한 줄 — `/hub` 「오늘」 자리에서 기출분석공간의 오늘 할 일로 잇는다(2026-11-14 · B9).
+ * 다섯 블록의 배열 · 진행 분모(blockProgress)에는 넣지 않는다 — 기출은 처방(prescribe_today)의 블록이 아니고,
+ * 넣으면 셸 띠 · 무대의 「오늘 n/5」가 기출을 하지 않는 학습자에게도 달라진다. 할 차례인 일이 없으면 null.
+ */
+export interface CsatTodayLine { kind: 'review' | 'contrast' | 'apply'; headline: string; href: string }
+export function csatTodayLine(head: { review: number; contrast: number; apply: number } | null): CsatTodayLine | null {
+  if (!head) return null
+  const href = '/csat#csat-today'
+  if (head.review > 0) return { kind: 'review', headline: `기출 · 다시 확인할 문항 ${head.review}개가 기한이 됐어요`, href }
+  if (head.contrast > 0) return { kind: 'contrast', headline: `기출 · 틀린 ${head.contrast}문항의 정답 근거를 아직 보지 않았어요`, href }
+  if (head.apply > 0) return { kind: 'apply', headline: `기출 · 대조한 ${head.apply}문항을 다른 글에 적용할 차례예요`, href }
+  return null
 }

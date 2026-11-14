@@ -79,6 +79,20 @@ describe('오늘 할 일', () => {
   })
 })
 
+describe('할 차례인 일의 수(todayHeadOf — /hub 기출 한 줄)', () => {
+  it('문항을 고르지 않고 수만 센다 — 다시 확인 · 대조 전 · 적용', async () => {
+    const { todayHeadOf } = await import('../today')
+    const answers = [
+      answer('2024#31', false, '2026-11-10T00:00:00.000Z'), // 틀림 · 해설 봄 · 1일 지남 → 다시 확인
+      answer('2024#32', false, '2026-11-14T02:00:00.000Z'), // 틀림 · 대조 전
+      answer('2024#33', false, '2026-11-14T02:30:00.000Z'), // 틀림 · 해설 봄 · 아직 기한 전 → 적용
+    ]
+    const exposures = [seenExplanation('2024#31', '2026-11-10T00:05:00.000Z'), seenExplanation('2024#33', '2026-11-14T02:35:00.000Z')]
+    expect(todayHeadOf({ now: NOW, answers, exposures })).toEqual({ review: 1, contrast: 1, apply: 1 })
+    expect(todayHeadOf({ now: NOW, answers: [], exposures: [] })).toEqual({ review: 0, contrast: 0, apply: 0 })
+  })
+})
+
 describe('목표와 남은 점수', () => {
   const s = (examLabel: string, takenAt: string, raw: number | null, mode: string = 'live') => ({ examLabel, takenAt, enteredAt: `${takenAt}T05:00:00Z`, raw, mode })
   it('가장 최근 실제 응시의 원점수와 목표의 차이 — 다시 푼 기출 · 점수 없는 기록은 뺀다', () => {

@@ -13,6 +13,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { createClient } from '@/lib/supabase/server'
 
+import { CAUSE_WINDOW_DAYS, repeatedCause, type CauseFocus } from './dcp'
+
 /** 읽기(input) 블록 후보 — csat_stage_catalog(article∪book) 한 항목. */
 export interface PrescriptionCandidate {
   kind: 'article' | 'book'
@@ -60,6 +62,11 @@ export interface TodayPrescription {
    * 폴백 자체는 유지한다(화면이 깨지는 것보다 낫다). 다만 **폴백임을 말한다.**
    */
   unavailable: boolean
+  /**
+   * 구문 연습에서 최근 반복된 오답 원인(같은 원인 2회 이상 · 자기보고). 없거나 읽지 못했으면 null/생략.
+   * 블록 구성 · 순서 · 분량은 바꾸지 않는다 — 그 원인을 다루는 블록의 문장만 바뀐다(today-blocks).
+   */
+  causeFocus?: CauseFocus | null
 }
 
 /** jsonb 블록 배열에서 kind 로 하나 찾기. */
@@ -98,7 +105,8 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
   // prescribe_today 는 생성 타입 미반영 — 느슨한 client 로 rpc 접근(plan-actions loose 패턴 미러).
   const loose = client as unknown as SupabaseClient
 
-  const [profileRes, rpcRes, latestTextRes] = await Promise.all([
+  const now = new Date()
+  const [profileRes, rpcRes, latestTextRes, causeRes] = await Promise.all([
     client
       .from('user_profiles')
       .select('current_v_level')
@@ -113,7 +121,19 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
       .order('last_opened', { ascending: false })
       .limit(1)
       .maybeSingle(),
+    // 구문 연습 오답 원인(본인 행 · RLS) — 최근 것만. 실패해도 처방은 그대로 낸다(아래에서 null)
+    loose
+      .from('csat_item_attempts')
+      .select('error_cause, responded_at')
+      .eq('user_id', user.id)
+      .not('error_cause', 'is', null)
+      .gte('responded_at', new Date(now.getTime() - CAUSE_WINDOW_DAYS * 86_400_000).toISOString())
+      .order('responded_at', { ascending: false })
+      .limit(200),
   ])
+  const causeFocus = causeRes.error || !Array.isArray(causeRes.data)
+    ? null
+    : repeatedCause((causeRes.data as { error_cause: string | null; responded_at: string }[]).map((r) => ({ cause: r.error_cause, at: r.responded_at })), now)
 
   const vLevel = (profileRes.data as { current_v_level: number | null } | null)?.current_v_level ?? null
   const isDiagnosed = vLevel !== null && vLevel > 0
@@ -140,6 +160,7 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
       practiceCount: 0,
       listeningTextId,
       unavailable: true,
+      causeFocus: null,
     }
   }
 
@@ -165,5 +186,6 @@ export async function fetchTodayPrescription(): Promise<TodayPrescription | null
     practiceCount,
     listeningTextId,
     unavailable: false,
+    causeFocus,
   }
 }
