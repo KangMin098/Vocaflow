@@ -8,13 +8,12 @@
 //   ③ 학습자가 휠로 스크롤하면 따라가기가 꺼지고, 다음 큐가 와도 화면을 끌고 가지 않는다
 //   ④ 「지금 설명 위치로」 를 누르면 따라가기가 다시 켜진다
 //
-// 세션: npx tsx scripts/e2e-session.mts .auth-csat-lecture-control.json
+// 세션: 테스트마다 /signup 으로 만든 새 계정(utils/fresh-account)
 
-import fs from 'node:fs'
 
 import { test, expect, type Page } from '@playwright/test'
+import { freshAccount } from './utils/fresh-account'
 
-const STATE_PATH = 'playwright-auth/.auth-csat-lecture-control.json'
 const ITEM = process.env.LECTURE_CONTROL_ITEM ?? '2026-34'
 
 const sceneOf = (page: Page) => page.evaluate(() => new URL(window.location.href).searchParams.get('scene'))
@@ -22,11 +21,9 @@ const statusOf = (page: Page) =>
   page.evaluate(() => (window as unknown as { __LECTURE__?: { player?: { getState(): { status: string } } | null } }).__LECTURE__?.player?.getState().status ?? 'none')
 
 test.describe('강의 학습자 제어', () => {
-  test.use({ storageState: STATE_PATH })
+  test.describe.configure({ timeout: 300_000 }) // 가입(새 계정)이 픽스처 준비 시간에 들어간다
+  test.use({ storageState: async ({ browser }, use) => { await use((await freshAccount(browser, 'lctl')).storageState) } })
 
-  test.beforeAll(() => {
-    if (!fs.existsSync(STATE_PATH)) throw new Error(`세션 파일이 없다 — npx tsx scripts/e2e-session.mts .auth-csat-lecture-control.json`)
-  })
 
   for (const width of [1280, 1440]) {
     test(`① ② ③ ④ ${width}px`, async ({ page }) => {

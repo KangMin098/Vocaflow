@@ -6,21 +6,20 @@
 //   ③ 정답 직접 안내 전까지 — 요청 scope=until · 받은 cue 수 = 경계 · 대본에 정답 낭독 없음 · 경계에서 계속/멈춤/원문
 //   ④ 계속 — scope=full 로 다시 받아 경계부터
 //
-// 세션: npx tsx scripts/e2e-session.mts .auth-csat-lecture-control.json  (계정 없으면 실행 불가 — BLOCKED_AUTH)
-
-import fs from 'node:fs'
+// 세션: 테스트마다 /signup 으로 만든 새 계정(utils/fresh-account)
 
 import { test, expect } from '@playwright/test'
 
-const STATE_PATH = 'playwright-auth/.auth-csat-lecture-control.json'
+import { freshAccount } from './utils/fresh-account'
+import { waitTheaterSettled } from './utils/judge-first'
+
 const ITEM = process.env.LECTURE_DISCLOSURE_ITEM ?? '2026-22'
 const ANSWER_SAID = /정답은\s*[^.?!]{0,12}?(?:일|이|삼|사|오)\s+번/
 
 test.describe('강의 정답 공개 경로', () => {
-  test.use({ storageState: STATE_PATH })
-  test.beforeAll(() => {
-    if (!fs.existsSync(STATE_PATH)) throw new Error(`세션 파일이 없다 — npx tsx scripts/e2e-session.mts .auth-csat-lecture-control.json`)
-  })
+  // 테스트마다 새 계정 — 같은 문항을 폭마다 처음(공개 전) 상태로 연다
+  test.describe.configure({ timeout: 300_000 })
+  test.use({ storageState: async ({ browser }, use) => { await use((await freshAccount(browser, 'disclose')).storageState) } })
 
   for (const width of [1280, 1440]) {
     test(`① ② ③ ④ ${width}px`, async ({ page }) => {
@@ -76,7 +75,9 @@ const NAV_OTHER = process.env.JUDGMENT_OTHER ?? '2026-31'
 const ANSWER_LEAK = /정답 [①-⑤]|analysis:reject:\d|"selected_as_answer"|"why_correct"|"how_to_reject"/
 
 test.describe('판단 장면 정답 지연 · 화면 이동', () => {
-  test.use({ storageState: STATE_PATH })
+  // 테스트마다 새 계정 — 같은 문항을 폭마다 처음(공개 전) 상태로 연다
+  test.describe.configure({ timeout: 300_000 })
+  test.use({ storageState: async ({ browser }, use) => { await use((await freshAccount(browser, 'disclose')).storageState) } })
 
   for (const width of [1280, 1440]) {
     test(`T-0147 navigation_progress ${width}px`, async ({ page }) => {
@@ -108,6 +109,7 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       // 판단 먼저면 「바로 해설 보기」가 같은 판단 요청(공개)이다
       const skip = page.getByTestId('judge-skip')
       let skipUsed = false
+      await waitTheaterSettled(page)
       // 하이드레이션 전 키 입력은 버려진다 — 요청이 나갈 때까지 포커스 + Enter 를 다시(이미 나갔으면 단추가 사라져 더 누르지 않는다)
       await expect(async () => {
         if (judgments.length === 0) {

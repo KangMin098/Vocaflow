@@ -15,6 +15,7 @@ import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { passJudge } from './utils/judge-first'
+import { loginFresh } from './utils/fresh-account'
 
 /** FINAL §6 ② — 원문 이해 판의 「먼저 짚어 보기」(구절 역할)가 있으면 건너뛰고 구절 대응을 연다 */
 async function skipRoleCheck(page: import('@playwright/test').Page) {
@@ -22,14 +23,6 @@ async function skipRoleCheck(page: import('@playwright/test').Page) {
   if (await skip.count()) await skip.first().click()
 }
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/v31-meaning')
 const ARTIFACT = JSON.parse(readFileSync(path.resolve('src/lib/csat/meaning-support-data.json'), 'utf8')) as {
   items: Record<string, { defaultUnitId: string; units: { id: string; sentences: number[] }[]; relations: { id: string; from: string[]; to: string[] }[] }>
@@ -42,11 +35,8 @@ test.setTimeout(420_000)
 
 async function login(page: Page) {
   await page.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  // 새 계정(테스트마다) — 공유 계정의 앞선 공개 · 판단 기록이 판단 먼저 문항의 첫 상태를 바꾼다
+  await loginFresh(page, 'v31')
 }
 async function noOverflow(page: Page, what: string) {
   const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

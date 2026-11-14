@@ -9,15 +9,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import { passJudge } from './utils/judge-first'
+import { loginFresh } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/v32-my-words')
 
 test.describe.configure({ mode: 'serial' })
@@ -32,11 +25,8 @@ async function login(page: Page) {
       return put.apply(this, args)
     }
   })
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  // 새 계정(테스트마다) — 공유 계정의 앞선 공개 · 판단 기록이 판단 먼저 문항의 첫 상태를 바꾼다
+  await loginFresh(page, 'v32')
 }
 
 /** 기기 기록의 이 문항 「내 말로」 노트 */

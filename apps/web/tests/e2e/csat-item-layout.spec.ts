@@ -10,15 +10,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { passJudge } from './utils/judge-first'
+import { freshAccount } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const PHASE = process.env.SHOT_PHASE || 'after'
 const SHOTS = path.resolve('test-results-csat-learner/item-redesign')
 const PAPERS = 'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출'
@@ -37,16 +30,8 @@ test.afterAll(async ({ browser }) => {
 
 test.beforeAll(async ({ browser }) => {
   fs.mkdirSync(SHOTS, { recursive: true })
-  const ctx = await browser.newContext()
-  const page = await ctx.newPage()
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.waitForTimeout(800)
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
-  storage = await ctx.storageState()
-  await ctx.close()
+  // 새 계정(이 스펙 파일용) — 공유 계정의 앞선 공개 · 판단 · 서버 기록이 첫 상태를 바꾼다
+  storage = (await freshAccount(browser, 'layout')).storageState
 })
 
 async function open(browser: Browser, slug: string, width = 1440, height = 900): Promise<Page> {
@@ -116,7 +101,8 @@ test.describe('재설계 뒤에만', () => {
     const play = page.getByRole('button', { name: /상영 시작|하이라이트만/ })
     if (await play.count()) {
       await play.click()
-      await expect(page.getByRole('button', { name: /여는 중|멈춤|이어서|처음부터/ }).or(page.getByRole('status')).first()).toBeVisible({ timeout: 30_000 })
+      // 공개 전(정답 미요청) 문항은 상영을 누르면 먼저 강의 범위를 고른다(lecture-chooser · bab378ca9 2026-10-24) — 그것도 「상태가 바뀜」이다
+      await expect(page.getByRole('button', { name: /여는 중|멈춤|이어서|처음부터/ }).or(page.getByRole('status')).or(page.getByTestId('lecture-chooser')).first()).toBeVisible({ timeout: 30_000 })
     }
 
     // 같은 유형 이동

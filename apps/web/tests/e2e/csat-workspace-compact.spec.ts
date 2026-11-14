@@ -13,15 +13,8 @@ import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { passJudge } from './utils/judge-first'
+import { loginFresh } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(300_000)
@@ -36,11 +29,8 @@ async function login(page: Page) {
       return put.apply(this, args)
     }
   })
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  // 새 계정(테스트마다) — 공유 계정의 앞선 공개 · 판단 기록이 판단 먼저 문항의 첫 상태를 바꾼다
+  await loginFresh(page, 'compact')
 }
 
 test('학습 정리 — 서술 입력 없음 · 열람이 과거 기록을 바꾸지 않는다', async ({ page }) => {
@@ -220,7 +210,7 @@ test('2026#34 — 도크 ↔ 장면 ↔ 주소 · 키보드 · 장면별 근거 
   }).toPass({ timeout: 3000 })
   // 장면별 근거 기억 — 문항 성립에서 고른 근거가 돌아오면 되살아나고, 해제는 해제로 남는다
   await page.locator('[data-testid="dock-scene"][data-scene="judgment"]').click()
-  await page.locator('button[data-choice="3"]').first().click()
+  await page.locator('button[data-choice="3"]:visible').first().click()
   const ev = page.locator('[data-testid="v3-evidence"][data-key="choice-3"]')
   await ev.click()
   await expect(ev).toHaveAttribute('aria-pressed', 'true')
@@ -229,7 +219,7 @@ test('2026#34 — 도크 ↔ 장면 ↔ 주소 · 키보드 · 장면별 근거 
   await expect(page.getByTestId('map-chosen-evidence')).toHaveCount(0)
   await page.locator('[data-testid="dock-scene"][data-scene="judgment"]').click()
   await expect(page.getByTestId('map-chosen-evidence')).toBeVisible()
-  await page.locator('button[data-choice="3"]').first().click()
+  await page.locator('button[data-choice="3"]:visible').first().click()
   await expect(ev).toHaveAttribute('aria-pressed', 'true')
   await ev.click()
   await expect(ev).toHaveAttribute('aria-pressed', 'false')
@@ -259,7 +249,7 @@ test('학습 정리 → 근거 다시 짚기 · 근거 판 접기 · 강의 도�
   await page.getByTestId('summary-stage-2').click()
   await page.getByTestId('summary-next-evidence').click()
   await expect(page.getByTestId('workspace-frame')).toHaveAttribute('data-scene', 'judgment')
-  await press(page, 'button[data-choice="3"]', async () => expect(page.locator('[data-testid="v3-evidence"][data-key="choice-3"]')).toBeVisible({ timeout: 1000 }))
+  await press(page, 'button[data-choice="3"]:visible', async () => expect(page.locator('[data-testid="v3-evidence"][data-key="choice-3"]')).toBeVisible({ timeout: 1000 }))
   await page.locator('[data-testid="v3-evidence"][data-key="choice-3"]').click()
   await expect(page.getByTestId('map-chosen-evidence')).toBeVisible()
   await page.screenshot({ path: `${SHOTS}/34-summary-evidence.png` })
@@ -316,7 +306,7 @@ test('검수 회귀 — 뒤로/앞으로 근거 유지 · 학습 정리에 노�
   await passJudge(page, 'judgment')
   await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 120_000 })
   const ev = page.locator('[data-testid="v3-evidence"][data-key="choice-3"]')
-  await press(page, 'button[data-choice="3"]', async () => expect(ev).toBeVisible({ timeout: 1000 }))
+  await press(page, 'button[data-choice="3"]:visible', async () => expect(ev).toBeVisible({ timeout: 1000 }))
   await ev.click()
   await expect(page.getByTestId('map-chosen-evidence')).toBeVisible()
   // 뒤로가기로 떠나도 그 장면의 선택은 기억된다
@@ -328,7 +318,7 @@ test('검수 회귀 — 뒤로/앞으로 근거 유지 · 학습 정리에 노�
   await page.goBack()
   await expect(page.getByTestId('map-chosen-evidence')).toBeVisible()
   // 해제한 뒤 학습 정리로 — 노트 연결 후보 · 작성 칸이 없다(T-0091)
-  await page.locator('button[data-choice="3"]').first().click()
+  await page.locator('button[data-choice="3"]:visible').first().click()
   await ev.click()
   await expect(ev).toHaveAttribute('aria-pressed', 'false')
   await page.locator('[data-testid="dock-scene"][data-scene="explain"]').click()

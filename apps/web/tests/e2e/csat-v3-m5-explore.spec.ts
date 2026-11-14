@@ -11,15 +11,8 @@ import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { passJudge } from './utils/judge-first'
+import { loginFresh } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/m5-explore')
 
 test.describe.configure({ mode: 'serial' })
@@ -27,11 +20,8 @@ test.setTimeout(420_000)
 
 async function login(page: Page) {
   await page.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  // 새 계정(테스트마다) — 공유 계정의 앞선 공개 · 판단 기록이 판단 먼저 문항의 첫 상태를 바꾼다
+  await loginFresh(page, 'm5')
 }
 /** 접근성(WCAG 2.1 A/AA) — 이번에 만든 패널 영역만, serious · critical 위반 0 */
 async function axeClean(page: Page, selector: string) {
@@ -63,13 +53,15 @@ for (const width of [1280, 1440]) {
     // ① 장면 이동 — 2026#34 일곱 장면 탭을 직접 누른다
     await page.goto('/csat/item/2026-34?scene=task', { waitUntil: 'domcontentloaded' })
     await passJudge(page, 'task')
-    for (const label of ['원문 이해', '문항 성립', '설계 재구성', '기출 비교', '조건부 원리', '학습 정리', '평가 과제']) {
+    // 도크는 자료 있는 장면만 보인다(A6 · 915c349cd) — 보이는 장면을 모두 누른다(일곱 장면 중 자료 없는 것은 빠진다)
+    const labels = await page.locator('[data-testid="dock-scene"]').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''))
+    expect(labels.length, '도크 장면').toBeGreaterThan(3)
+    for (const label of labels) {
       await page.locator(`[data-testid="dock-scene"][aria-label="${label}"]`).click()
       await expect(page).toHaveURL(/scene=/)
     }
-    // 2026#34 는 검수된 비교가 없다 — 데이터 없는 상태를 이유와 함께
-    await page.locator('[data-testid="dock-scene"][aria-label="기출 비교"]').click()
-    await expect(page.getByTestId('v3-compare-absent')).toHaveAttribute('data-reason', 'none')
+    // 2026#34 는 검수된 비교가 없다 — 도크에 「기출 비교」 장면이 아예 없다(옛 「데이터 없음 이유」 패널 단언은 도크 거름으로 대체)
+    await expect(page.locator('[data-testid="dock-scene"][aria-label="기출 비교"]')).toHaveCount(0)
     await noOverflow(page, '2026#34')
 
     // ② 순서 · 어법 · 도표 — 문항 성립 장면이 열리고 넘침이 없다
@@ -148,11 +140,15 @@ for (const width of [1280, 1440]) {
     // 상대 문항으로 이동 → 같은 쌍이 열려 있고 · 학습 지도 복귀 유지 · 돌아오기
     await page.getByTestId('v3-pair-go-other').click()
     await page.waitForURL(/back=2026-38/, { waitUntil: 'commit', timeout: 90_000 })
+    // 상대 문항도 판단 먼저 문항이다(새 계정 · 처음 여는 문항) — 판단 칸을 건너뛰고 기출 비교 장면으로 돌아온다
+    await passJudge(page, 'compare')
     await expect(page.getByTestId('v3-pair')).toBeVisible({ timeout: 60_000 })
     expect(new URL(page.url()).searchParams.get('pair')).toBe(pairId)
     await expect(page.getByTestId('item-back-map')).toBeVisible()
     await page.getByTestId('v3-compare-return').first().click()
     await page.waitForURL(/\/csat\/item\/2026-38/, { waitUntil: 'commit', timeout: 90_000 })
+    // 돌아온 문항은 이미 해설을 본 문항 — 정답 자료는 누를 때만 받는다(「해설 다시 보기」) · 그 뒤 기출 비교 장면으로
+    await passJudge(page, 'compare')
     await expect(page.getByTestId('v3-pair')).toBeVisible({ timeout: 60_000 })
     expect(new URL(page.url()).searchParams.get('pair')).toBe(pairId)
     await noOverflow(page, '2026#38 비교')
