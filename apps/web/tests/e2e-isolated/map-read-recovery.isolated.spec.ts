@@ -32,18 +32,22 @@ for (const width of [1440, 1280]) {
     await page.goto('/csat/diagnosis?tab=map&view=full', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('[data-testid="unified-map"]')).toBeVisible({ timeout: 60_000 })
     await expect(page.locator('[data-testid="map-read-unavailable"]'), '빈 원장은 읽기 실패가 아니다').toHaveCount(0)
-    // 기존 첫 행동(계획 확정) → 같은 Workspace 계획 탭에서 저장 — 서버 계획 저장이 evidence_unavailable 로 막히지 않는다
-    const next = page.locator('[data-testid="umap-top-next"]')
-    await expect(next).toHaveAttribute('data-kind', 'plan')
-    await next.focus(); await page.keyboard.press('Enter')
+    // 2026-11-14 자동 확정(지시 #7 · #9) 반영 — 실행하지 않고 고침(로컬 DB 필요).
+    //   예전 첫 행동(계획 확정)은 이제 서버가 지도 진입 때 한다. 빈 원장에서도 그 저장이 evidence_unavailable 로 막히지 않는지를
+    //   자동 확정 행(메모 auto · 보이는 묶음마다 1행)과 묶음 계획 탭의 「저장됨」으로 본다. 브라우저의 계획 POST 는 없다.
+    const rows = (await admin().from('learner_workspace_plan').select('plan_version, note').eq('user_id', uid)).data ?? []
+    expect(rows.length, '빈 원장에서도 자동 확정이 저장됐다').toBeGreaterThan(0)
+    expect(rows.every((r) => r.note === 'auto' && r.plan_version === 1)).toBe(true)
+    const first = page.locator('[data-testid="ws-row"]').first()
+    await first.locator('[data-testid="ws-open"]').click()
     const dlg = page.locator('[role="dialog"][data-ws]')
     await expect(dlg).toBeVisible({ timeout: 30_000 })
-    const saveRes = page.waitForResponse((r) => r.url().endsWith('/api/csat/diagnosis/map/plan') && r.request().method() === 'POST')
-    await dlg.locator('[data-testid="plan-save"]').click()
-    const res = await saveRes
-    expect(res.status(), await res.text()).toBe(200)
+    await dlg.locator('[data-testid="ws-tab-plan"]').click()
     await expect(dlg.locator('[data-testid="plan-save-state"]')).toHaveAttribute('data-state', 'saved', { timeout: 30_000 })
-    expect(((await admin().from('learner_workspace_plan').select('plan_version').eq('user_id', uid)).data ?? []).length).toBe(1)
+    // 다시 열어도 늘지 않는다
+    await page.goto('/csat/diagnosis?tab=map&view=full', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('[data-testid="unified-map"]')).toBeVisible({ timeout: 60_000 })
+    expect(((await admin().from('learner_workspace_plan').select('id').eq('user_id', uid)).data ?? []).length).toBe(rows.length)
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   })
 }

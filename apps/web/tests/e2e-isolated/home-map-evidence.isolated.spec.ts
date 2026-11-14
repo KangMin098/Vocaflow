@@ -78,12 +78,18 @@ for (const width of [1440, 1280]) {
 
     // 지도 — 계획 확정 → (필요하면) 자료 받기 → 시작 → 혼자 확인 1회
     await page.goto('/csat/diagnosis?tab=map&view=full', { waitUntil: 'domcontentloaded' })
+    // 2026-11-14 자동 확정(지시 #7 · #9): 위 /csat 진입에서 서버가 보이는 묶음의 제안 계획을 이미 확정했을 수 있다 — 그러면 다음 행동은 계획 확정이 아니다.
+    //   계획 확정이 다음 행동일 때만(자동 확정 실패 · 학습자 확정 묶음) 예전처럼 누른다. 실행하지 않고 고침(로컬 DB 필요).
     let next = page.locator('[data-testid="umap-top-next"]')
-    await expect(next).toHaveAttribute('data-kind', 'plan', { timeout: 60_000 })
+    await expect(next).toBeVisible({ timeout: 60_000 })
+    const firstKind = await next.getAttribute('data-kind')
     await next.click()
     const dlg = page.locator('[role="dialog"][data-ws]')
-    await dlg.locator('[data-testid="plan-save"]').click()
-    await expect(dlg.locator('[data-testid="plan-save-state"]')).toHaveAttribute('data-state', 'saved', { timeout: 30_000 })
+    await expect(dlg).toBeVisible({ timeout: 30_000 })
+    if (firstKind === 'plan') {
+      await dlg.locator('[data-testid="plan-save"]').click()
+      await expect(dlg.locator('[data-testid="plan-save-state"]')).toHaveAttribute('data-state', 'saved', { timeout: 30_000 })
+    }
     const ws = (await dlg.getAttribute('data-ws'))!
     await page.keyboard.press('Escape')
     for (let i = 0; i < 3; i++) {

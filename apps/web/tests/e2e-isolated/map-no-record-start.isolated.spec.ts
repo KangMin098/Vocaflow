@@ -82,19 +82,37 @@ for (const width of [1440, 1280]) {
       return p.locator('[data-testid="umap-top-next"]')
     }
 
-    // ① 상단 = 저장 전 계획 확정(키보드) → 같은 Workspace 계획 탭에서 확정
+    // ① 2026-11-14 자동 확정(지시 #7 · #9) 반영 — 실행하지 않고 고침(로컬 DB 필요).
+    //   지도 진입 때 서버가 보이는 묶음의 추천 계획을 메모 auto · 사유 initial 로 확정한다 → 상단은 계획 확정이 아니다.
+    //   자동 확정이 실패한 경우(상단 = 계획)만 예전처럼 키보드로 확정한다.
     let next = await openMap(page)
-    await expect(next).toHaveAttribute('data-kind', 'plan')
     const task = (await next.getAttribute('data-task'))!
-    await next.focus(); await page.keyboard.press('Enter')
-    const dlg = page.locator('[role="dialog"][data-ws]')
-    await expect(dlg).toBeVisible({ timeout: 30_000 })
-    const ws = (await dlg.getAttribute('data-ws'))!
-    await expect(dlg.locator('[data-testid="plan-save"]')).toBeVisible()
-    await dlg.locator('[data-testid="plan-save"]').click()
-    await expect(dlg.locator('[data-testid="plan-save-state"]')).toHaveAttribute('data-state', 'saved', { timeout: 30_000 })
-    await page.keyboard.press('Escape')
-    expect((await admin().from('learner_workspace_plan').select('reason').eq('user_id', uid)).data?.map((r) => r.reason)).toEqual(['initial'])
+    let ws: string
+    if ((await next.getAttribute('data-kind')) === 'plan') {
+      await next.focus(); await page.keyboard.press('Enter')
+      const dlg = page.locator('[role="dialog"][data-ws]')
+      await expect(dlg).toBeVisible({ timeout: 30_000 })
+      ws = (await dlg.getAttribute('data-ws'))!
+      await dlg.locator('[data-testid="plan-save"]').click()
+      await expect(dlg.locator('[data-testid="plan-save-state"]')).toHaveAttribute('data-state', 'saved', { timeout: 30_000 })
+      await page.keyboard.press('Escape')
+    } else {
+      const href = await next.getAttribute('href')
+      const fromHref = href ? new globalThis.URL(href, 'http://x').searchParams.get('ws') : null
+      if (fromHref) ws = fromHref
+      else {
+        await next.click()
+        const dlg = page.locator('[role="dialog"][data-ws]')
+        await expect(dlg).toBeVisible({ timeout: 30_000 })
+        ws = (await dlg.getAttribute('data-ws'))!
+        await page.keyboard.press('Escape')
+      }
+    }
+    // 모든 행이 처음 확정(initial) — 자동 확정은 묶음마다 1행 · 학습자 저장은 0 또는 1
+    const rows = (await admin().from('learner_workspace_plan').select('reason, note').eq('user_id', uid)).data ?? []
+    expect(rows.length).toBeGreaterThan(0)
+    expect(new Set(rows.map((r) => r.reason))).toEqual(new Set(['initial']))
+    expect(rows.filter((r) => r.note !== 'auto').length).toBeLessThanOrEqual(1)
     await test.info().attach(`norecord-plan-${width}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })
 
     // ② 상단 = 자료 받기(실제 공급) → 같은 TASK 혼자 확인 자료가 납품됨
@@ -110,6 +128,7 @@ for (const width of [1440, 1280]) {
       await page.keyboard.press('Escape')
       // 자료 · 단계가 바뀌었으면 기존 규칙대로 다시 확정(같은 묶음)
       next = await openMap(page)
+      // 자동 확정 묶음이면 서버가 다시 확정해 바로 시작 — 학습자가 확정한 묶음일 때만 계획 다시 확정이 뜬다
       if ((await next.getAttribute('data-kind')) === 'plan') {
         await next.click()
         const d3 = page.locator(`[role="dialog"][data-ws="${ws}"]`)

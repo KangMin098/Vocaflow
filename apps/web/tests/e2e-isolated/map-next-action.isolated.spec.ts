@@ -51,7 +51,14 @@ for (const [width, height] of [[1440, 900], [1280, 800]] as const) {
     const g = await page.request.put('/api/csat/diagnosis/map/goal', { data: { target: 80, exam: 'kice6', clientKey: crypto.randomUUID() } })
     expect(g.status(), await g.text()).toBe(200)
 
-    // 1) 계획 저장 전 — 추천 TASK 와 이유 · 학습량(제안) · 확인 조건, 행동 = 같은 TASK 의 계획 탭
+    // 2026-11-14 자동 확정(지시 #7 · #9) 반영 — 실행하지 않고 고침(로컬 DB 필요).
+    //   지도 진입 때 서버가 보이는 묶음의 추천 계획을 메모 auto 로 확정한다. 그래서 「계획 저장 전 → 계획 확정」 단계는 학습자 화면에 없다.
+    //   행 수는 학습자 저장(메모 auto 아님)과 자동 확정(auto)을 나눠 센다.
+    const planRows = async () => ((await admin().from('learner_workspace_plan').select('id, note').eq('user_id', u.id)).data ?? [])
+    const learnerSaved = async () => (await planRows()).filter((r) => r.note !== 'auto').length
+    const autoSaved = async () => (await planRows()).filter((r) => r.note === 'auto').length
+
+    // 1) 첫 진입 — 추천 TASK 와 이유 · 학습량 · 확인 조건. 계획은 이미 자동 확정돼 있다(학습자 저장 0)
     await openMap(page)
     const head = page.locator('[data-testid="umap-next-task"]')
     await expect(head, '추천 TASK').toBeVisible()
@@ -59,32 +66,40 @@ for (const [width, height] of [[1440, 900], [1280, 800]] as const) {
     expect(task).toMatch(/^[a-z]\.[a-z_]+$/)
     await expect(page.locator('[data-testid="umap-next-why"]')).not.toBeEmpty()
     await expect(page.locator('[data-testid="umap-next-amount"]')).toContainText('이번 학습량')
-    // 계획 저장 전 첫 행동은 계획 확정이다(「단계 대기」로 멈추지 않는다 — CI 39387227895 캡처에서 찾은 결함)
-    await expect(head, '계획 저장 전 행동').toHaveAttribute('data-kind', 'plan')
-    await expect(page.locator('[data-testid="umap-next-amount"]')).toContainText(/제안|계획량 없음/)
+    // 첫 행동은 계획 확정이 아니다(자동 확정) — 활동 시작 또는 자료 받기. 「단계 대기」로 멈추지 않는다(CI 39387227895)
+    expect(['start', 'supply'], '첫 진입 행동').toContain(await head.getAttribute('data-kind'))
+    await expect(page.locator('[data-testid="umap-next-amount"]')).toContainText(/저장한 계획|계획량 없음/)
+    expect(await learnerSaved(), '학습자 저장 0').toBe(0)
+    expect(await autoSaved(), '보이는 묶음의 자동 확정').toBeGreaterThan(0)
+    const autoAtEntry = await autoSaved()
     await noOverflow(page)
     await shot(page, `before-plan-${width}`)
 
-    // 키보드로 행동 → 같은 TASK 의 Workspace 계획 탭
+    // 같은 TASK 의 묶음 — 계획 탭은 자동 확정본(저장됨)
+    //   묶음 id: 행동이 링크(start)면 복귀 문맥의 ws, 버튼(supply)이면 눌러 열린 팝업의 data-ws
     const cta = page.locator('[data-testid="umap-top-next"]')
-    await cta.focus()
-    await expect(cta).toBeFocused()
-    await page.keyboard.press('Enter')
+    const href = await cta.getAttribute('href')
+    let ws = href ? new globalThis.URL(href, 'http://x').searchParams.get('ws') : null
+    if (!ws) {
+      await cta.click()
+      ws = await page.locator('[role="dialog"][data-testid="ws-modal"]').getAttribute('data-ws')
+      await page.keyboard.press('Escape')
+    }
+    expect(ws, '추천 TASK 의 묶음').toBeTruthy()
+    await page.locator(`[data-testid="ws-row"][data-ws="${ws}"] [data-testid="ws-open"]`).click()
     const dialog = page.locator('[role="dialog"][data-testid="ws-modal"]')
     await expect(dialog).toBeVisible()
-    await expect(dialog.locator('[data-testid="ws-tab-plan"]')).toHaveAttribute('aria-selected', 'true')
-    const ws = await dialog.getAttribute('data-ws')
+    await dialog.locator('[data-testid="ws-tab-plan"]').click()
     await expect(dialog.locator('[data-testid="umap-plan"]')).toHaveAttribute('data-ws', ws!)
+    await expect(dialog.locator('[data-testid="plan-save-state"]')).toHaveAttribute('data-state', 'saved')
     await noOverflow(page)
     await shot(page, `plan-tab-${width}`)
-    // 실제 확정 버튼(학습자 동작) — 서버가 저장
-    await dialog.locator('[data-testid="plan-save"]').click()
-    await expect.poll(async () => (await admin().from('learner_workspace_plan').select('id', { count: 'exact', head: true }).eq('user_id', u.id)).count, { timeout: 30_000 }).toBe(1)
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)
 
-    // 2) 저장 뒤 — 같은 추천의 학습량은 저장 계획으로, 행동 = 활동 시작 또는 자료 받기
+    // 2) 다시 열기 — 같은 추천 · 행동 = 활동 시작 또는 자료 받기 · 자동 확정이 다시 늘지 않는다(멱등)
     await openMap(page)
+    expect(await autoSaved(), '같은 내용 재진입에 자동 확정 0').toBe(autoAtEntry)
     await expect(head).toHaveAttribute('data-task', task!)
     const kind2 = await head.getAttribute('data-kind')
     expect(['start', 'supply'], `저장 뒤 행동: ${kind2}`).toContain(kind2)
@@ -107,18 +122,12 @@ for (const [width, height] of [[1440, 900], [1280, 800]] as const) {
       await page.keyboard.press('Escape')
       await openMap(page)
       await expect(head).toHaveAttribute('data-task', task!)
-      // 자료 없이 저장한 계획(계획량 없음)은 자료가 생기면 다시 확정이 먼저다(계획 편집기 planDrift 와 같은 판정)
-      await expect(head, '공급 뒤 행동 = 다시 확정').toHaveAttribute('data-kind', 'plan')
-      await expect(page.locator('[data-testid="umap-next-plan-note"]')).toContainText('다시 확정')
+      // 자료가 생겨 제안이 바뀌면 — 학습자가 확정한 적 없는 묶음이라 서버가 새 제안을 자동으로 다시 확정한다(그 묶음 +1) → 바로 활동 시작
+      await expect(head, '공급 뒤 행동 = 시작(자동 재확정)').toHaveAttribute('data-kind', 'start')
+      expect(await autoSaved(), '공급 뒤 자동 재확정 1회').toBe(autoAtEntry + 1)
+      expect(await learnerSaved()).toBe(0)
       await shot(page, `after-supply-${width}`)
-      await page.locator('[data-testid="umap-top-next"]').click()
       const dlg = page.locator('[role="dialog"][data-testid="ws-modal"]')
-      await expect(dlg.locator('[data-testid="ws-tab-plan"]')).toHaveAttribute('aria-selected', 'true')
-      await dlg.locator('[data-testid="plan-save"]').click()
-      await expect.poll(async () => (await admin().from('learner_workspace_plan').select('id', { count: 'exact', head: true }).eq('user_id', u.id)).count, { timeout: 30_000 }).toBe(2)
-      await page.keyboard.press('Escape')
-      await openMap(page)
-      await expect(head, '다시 확정 뒤 행동').toHaveAttribute('data-kind', 'start')
       expect(await page.locator('[data-testid="umap-top-next"]').getAttribute('href')).toContain('from=map')
       await expect(page.locator('[data-testid="umap-next-amount"]')).toContainText('저장한 계획')
 
@@ -131,7 +140,8 @@ for (const [width, height] of [[1440, 900], [1280, 800]] as const) {
       await item.locator('button[aria-label$="줄이기"]').click()
       await expect(item).toHaveAttribute('data-planned', String(before - 1))
       await dlg.locator('[data-testid="plan-save"]').click()
-      await expect.poll(async () => (await admin().from('learner_workspace_plan').select('id', { count: 'exact', head: true }).eq('user_id', u.id)).count, { timeout: 30_000 }).toBe(3)
+      // 학습자가 직접 바꿔 저장 = 메모 auto 아님 1행. 이후 이 묶음은 자동 확정 대상이 아니다
+      await expect.poll(learnerSaved, { timeout: 30_000 }).toBe(1)
       await page.keyboard.press('Escape')
       await openMap(page)
       await expect(page.locator('[data-testid="umap-next-amount"]'), '상단 = 저장한 계획량').toContainText(`0 / ${before - 1}`)
