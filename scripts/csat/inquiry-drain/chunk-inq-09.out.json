@@ -2,7 +2,7 @@
   "chunk": "inq-09",
   "items": [
     {
-      "id": "2020#32", "analysis_version": 4, "status": "ok",
+      "id": "2020#32", "analysis_version": 5, "status": "ok",
       "distractors": [
         { "n": 1, "truth": "false", "operation": "polarity",
           "preserved": [ { "component": "대상", "text": "two toy cars" } ],
@@ -258,7 +258,7 @@
       }
     },
     {
-      "id": "2020#42", "analysis_version": 5, "status": "ok",
+      "id": "2020#42", "analysis_version": 6, "status": "ok",
       "distractors": [
         { "n": 1, "truth": "true", "operation": "none", "preserved": [ { "component": "대상", "text": "manipulating objects" } ], "altered": [],
           "note": "2번 문장의 손 활동(물건 조작)은 1번 문장의 hands-on activities 그 자체라 맞는 낱말이다." },

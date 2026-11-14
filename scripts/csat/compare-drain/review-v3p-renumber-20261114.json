@@ -1,0 +1,61 @@
+{
+  "reviewer": "rv-renumber-20261114",
+  "criteria": "pair-v1.0",
+  "note": "기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다",
+  "verdicts": [
+    {
+      "pair_id": "2018#31~M2706#31",
+      "verdict": "pass",
+      "content_hash": "ba23e555de9d083d",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-08 의 pass(81c21f3d18995d44) 승계"
+    },
+    {
+      "pair_id": "M2106#33~M2706#31",
+      "verdict": "pass",
+      "content_hash": "ac61bedb95eb88e1",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-24 의 pass(02fc9435cf3d2251) 승계"
+    },
+    {
+      "pair_id": "M2106#33~M2706#32",
+      "verdict": "pass",
+      "content_hash": "2317e6d934184074",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-24 의 pass(238d4c94a968839d) 승계"
+    },
+    {
+      "pair_id": "M2109#31~M2706#31",
+      "verdict": "pass",
+      "content_hash": "947fad03ffb6e590",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-26 의 pass(cf2967d7b3496213) 승계"
+    },
+    {
+      "pair_id": "M2109#31~M2706#32",
+      "verdict": "pass",
+      "content_hash": "a0187da02f49a153",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-26 의 pass(ecde02257d33e47b) 승계"
+    },
+    {
+      "pair_id": "M2109#40~M2609#40",
+      "verdict": "pass",
+      "content_hash": "395deb9163879d46",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-27 의 pass(5d99fbc60ac2e9f0) 승계"
+    },
+    {
+      "pair_id": "M2109#40~M2706#40",
+      "verdict": "pass",
+      "content_hash": "30deb694fbb72b82",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-27 의 pass(692e0d44af4fae9c) 승계"
+    },
+    {
+      "pair_id": "M2206#34~M2706#31",
+      "verdict": "pass",
+      "content_hash": "adc6b8218fd7dbbe",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-28 의 pass(677d5106e0c67cba) 승계"
+    },
+    {
+      "pair_id": "M2206#34~M2706#32",
+      "verdict": "pass",
+      "content_hash": "53947fe0d951e75a",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-28 의 pass(3724842d7e11fde0) 승계"
+    }
+  ]
+}
