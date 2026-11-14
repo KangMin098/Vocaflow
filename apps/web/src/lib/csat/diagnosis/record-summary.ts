@@ -11,12 +11,15 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { canRevealExam } from '../embargo-gate'
 import { loadLatestGoal } from '../map/v4/plan-store'
-import { buildRecordSummary, type RecordSummary, type SummaryAnswer } from './engine/exam-summary'
+import { buildRecordSummary, compareByGroup, type RecordSummary, type SummaryAnswer } from './engine/exam-summary'
 import { selectSmall } from './fetch'
 
 export interface RecordAnswer { no: number; chosen: number | null; correct: boolean }
 
-export async function loadRecordSummary(db: SupabaseClient, userId: string, examId: string, answers: readonly RecordAnswer[]): Promise<RecordSummary> {
+/** 비교할 이전 기록(가장 가까운 앞선 실제 응시) — 호출자가 기록 목록에서 고른다 */
+export interface PrevRecord { examId: string; label: string; takenAt: string; raw: number | null; answers: readonly RecordAnswer[] }
+
+export async function loadRecordSummary(db: SupabaseClient, userId: string, examId: string, answers: readonly RecordAnswer[], prev: PrevRecord | null = null): Promise<RecordSummary> {
   // Reveal Gate — 보류 시험의 정오 · 배점 파생값은 싣지 않는다(판정 실패도 보류로 본다). 기록 목록이 이미 걸렀어도 이 로더가 스스로 확인한다
   if (!(await canRevealExam(examId))) throw new Error('보류 시험 — 요약을 열 수 없다')
   const [keys, items, stats, goal] = await Promise.all([
@@ -33,5 +36,10 @@ export async function loadRecordSummary(db: SupabaseClient, userId: string, exam
     if (Number.isFinite(r) && r >= 0 && r <= 1) rate.set(s.no, r)
   }
   const rows: SummaryAnswer[] = answers.map((a) => ({ no: a.no, correct: a.correct, chosen: a.chosen, typeId: typeOf.get(a.no) ?? null, points: points.get(a.no) ?? null }))
-  return buildRecordSummary(rows, rate, goal?.score ?? null, examId)
+  const summary = buildRecordSummary(rows, rate, goal?.score ?? null, examId)
+  // 재평가 표시 — 이전 실제 응시 기록과 유형군별 맞힌 수를 나란히. 이전 회차가 보류면 비교하지 않는다
+  if (!prev || !(await canRevealExam(prev.examId))) return { ...summary, compare: null }
+  const prevTypes = prev.examId === examId ? typeOf : new Map((await selectSmall<{ no: number; type_id: string | null }>(() => db.from('csat_items').select('no, type_id').eq('exam_id', prev.examId), 'csat_items')).map((i) => [i.no, i.type_id]))
+  const before: SummaryAnswer[] = prev.answers.map((a) => ({ no: a.no, correct: a.correct, chosen: a.chosen, typeId: prevTypes.get(a.no) ?? null, points: null }))
+  return { ...summary, compare: { prev: { label: prev.label, takenAt: prev.takenAt, raw: prev.raw }, samePaper: prev.examId === examId, groups: compareByGroup(before, rows) } }
 }

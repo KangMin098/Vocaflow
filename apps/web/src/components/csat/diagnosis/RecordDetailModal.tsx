@@ -189,6 +189,36 @@ export function RecordDetailModal({
                   </div>
                 )}
               </section>}
+              {summary?.compare && (
+                <section className={s.section} data-testid="record-compare">
+                  <div>
+                    <div className={s.sectionTitle}>이전 기록과 나란히</div>
+                    <div className={`${s.sectionDesc} break-keep`}>
+                      {summary.compare.prev.label}({summary.compare.prev.takenAt}{summary.compare.prev.raw !== null ? ` · ${summary.compare.prev.raw}점` : ''}) → 이번 {record.label}({record.raw}점).{' '}
+                      {summary.compare.samePaper
+                        ? '같은 시험지를 다시 푼 기록이라 이미 본 문항이에요 — 달라진 실력으로 읽지 않아요.'
+                        : '다른 시험지라 난도가 달라요 — 유형별 맞힌 수만 나란히 보고, 점수 차이를 실력 변화로 단정하지 않아요.'}
+                    </div>
+                  </div>
+                  <div className={s.tableWrap}>
+                    <table className={s.table}>
+                      <thead>
+                        <tr><th scope="col">유형</th><th scope="col">이전</th><th scope="col">이번</th><th scope="col">읽는 법</th></tr>
+                      </thead>
+                      <tbody>
+                        {summary.compare.groups.map((g) => (
+                          <tr key={g.group}>
+                            <th scope="row" style={{ fontWeight: 400 }} className="break-keep">{TYPE_GROUP_LABEL[g.group]}</th>
+                            <td className={s.num}>{g.before.items > 0 ? `${g.before.items}문항 중 ${g.before.correct} 맞음` : '—'}</td>
+                            <td className={s.num}>{g.after.items > 0 ? `${g.after.items}문항 중 ${g.after.correct} 맞음` : '—'}</td>
+                            <td className="break-keep">{g.early ? '아직 판단하기 이릅니다(문항 수가 적어요)' : g.after.correct > g.before.correct ? '맞힌 문항이 늘었어요' : g.after.correct < g.before.correct ? '맞힌 문항이 줄었어요' : '같아요'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
               {summary && summary.listening.length > 0 && (
                 <section className={s.section}>
                   <details>
