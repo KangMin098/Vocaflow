@@ -54,4 +54,18 @@ describe('판단 먼저 — 화면 계약', () => {
     expect(loader).not.toMatch(/is_correct|csat_items|answer\b(?!ed_at)/)
     expect(judge).not.toContain('item.answer')
   })
+
+  it('전에 「바로 해설 보기」 로 연 판단 먼저 문항은 첫 줄 단추로만 대조를 다시 연다(자동으로 열지 않고 판단 칸도 다시 세우지 않는다 · 2026-11-15)', () => {
+    const cond = between(theater, 'const skippedBefore = ', '\n')
+    // 판단 먼저 문항 · 판단 기록 없음 · 이 문항의 기기 세션이 이미 해설 먼저(viewed_first)로 공개된 경우만
+    expect(cond).toContain('judge && !priorAnswer')
+    expect(cond).toContain("session.stage !== 'open'")
+    expect(cond).toContain("session.help === 'viewed_first'")
+    const banner = between(theater, 'skippedBefore && !revealed && !judging ? (', ') : null}')
+    expect(banner).toContain('해설을 먼저 본 문항이에요')
+    expect(banner).toContain('onClick={reopenContrast}')
+    expect(banner).toContain('해설 다시 보기')
+    // 효과 안에서 쓰지 않는다 — 누를 때만 정답 자료를 받는다
+    expect(theater).not.toMatch(/useEffect\(\(\) => \{[^}]*skippedBefore/)
+  })
 })

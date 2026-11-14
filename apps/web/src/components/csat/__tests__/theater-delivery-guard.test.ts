@@ -147,8 +147,9 @@ describe('정답 공개 경로(2026-10-24 P1~P5)', () => {
     expect(theater.match(/requestReveal\(/g)?.length).toBe(6)
     const reopen = theater.slice(theater.indexOf('const reopenContrast = () => {'), theater.indexOf('const contrastPlan = useMemo'))
     expect(reopen.match(/requestReveal\('judgment_scene'\)/g)?.length).toBe(1)
-    expect(theater.match(/reopenContrast/g)?.length).toBe(2)
-    expect(theater).toMatch(/onClick=\{reopenContrast\}/)
+    //   선언 1 + 단추 2(전에 판단한 문항 · 전에 「바로 해설 보기」 로 건너뛴 문항 — 2026-11-15) — 둘 다 누른 단추의 처리기
+    expect(theater.match(/reopenContrast/g)?.length).toBe(3)
+    expect(theater.match(/onClick=\{reopenContrast\}/g)?.length).toBe(2)
     const skipTo = theater.slice(theater.indexOf('const skipToContrast = () => {'), theater.indexOf('const reopenContrast = () => {'))
     expect(skipTo.match(/requestReveal\('judgment_scene'\)/g)?.length).toBe(1)
     expect(theater.match(/skipToContrast/g)?.length).toBe(2)

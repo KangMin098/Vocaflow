@@ -1185,7 +1185,8 @@ export function AnalysisTheater({
       setContrast(true)
     })
   }
-  // 전에 판단을 남긴 문항 — 「내 판단과 대조 다시 보기」: 정답 자료를 다시 받아(노출 원장에 한 줄) 내 선택부터 대조를 연다
+  // 전에 판단을 남긴 문항 — 「내 판단과 대조 다시 보기」: 정답 자료를 다시 받아(노출 원장에 한 줄) 내 선택부터 대조를 연다.
+  // 전에 「바로 해설 보기」 로 건너뛴 문항(판단 없음)도 같은 단추가 정답 자료를 다시 받아 대조(건너뜀 모양 — 정답 근거부터)를 연다
   const reopenContrast = () => {
     void requestReveal('judgment_scene').then((ok) => {
       if (!ok) return
@@ -1194,6 +1195,9 @@ export function AnalysisTheater({
       setContrast(true)
     })
   }
+  // 판단 먼저 문항을 전에 「바로 해설 보기」 로 열었다 — 기기 세션은 이미 공개(viewed_first)됐지만 정답 자료는 아직 받지 않았다.
+  // 자동으로 열지 않는다(정답 자료는 누를 때만 받는 계약 · theater-delivery-guard). 판단 칸도 다시 세우지 않는다
+  const skippedBefore = Boolean(judge && !priorAnswer && session && session.item === itemId && session.stage !== 'open' && session.help === 'viewed_first')
   // 대조에서 장면 · 강의로 나갈 때 — 누른 단추가 사라지므로 초점을 판 머리의 「대조로 돌아가기」 로 옮긴다(다음 그리기 뒤)
   const focusContrastBack = () => {
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-testid="contrast-back"], [data-testid="tool-close"]')?.focus())
@@ -1796,6 +1800,14 @@ export function AnalysisTheater({
               <span>전에 <b>{CIRCLED[priorAnswer.choice]}</b>번을 골랐던 문항이에요</span>
               <button type="button" onClick={reopenContrast} disabled={revealState === 'pending'} data-testid="judge-prior-open">
                 {revealState === 'pending' ? '여는 중…' : '내 판단과 대조 다시 보기'}
+              </button>
+            </p>
+          ) : skippedBefore && !revealed && !judging ? (
+            // 전에 해설을 먼저 본 문항 — 같은 자리 · 같은 모양으로 대조를 다시 여는 길을 둔다
+            <p className={`${styles.judgePrior} break-keep`} data-testid="judge-skipped-before">
+              <span>해설을 먼저 본 문항이에요</span>
+              <button type="button" onClick={reopenContrast} disabled={revealState === 'pending'} data-testid="judge-skipped-open">
+                {revealState === 'pending' ? '여는 중…' : '해설 다시 보기'}
               </button>
             </p>
           ) : null}
