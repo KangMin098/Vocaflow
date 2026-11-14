@@ -28,7 +28,7 @@ import { toItemSlug } from '../item-slug'
 
 import type { MapPageData } from './load'
 import { splitMust, type RefItem } from './target'
-import { todayList, type TodayEntry, type TodayKind, type TodayStep } from './today'
+import { goalGapOf, todayList, type GoalGap, type TodayEntry, type TodayKind, type TodayStep } from './today'
 import { composeV4 } from './v4/compose'
 import { taskOf } from './v4/definition'
 import { ranksOf } from './v62/rank'
@@ -56,6 +56,8 @@ export type CsatToday =
       counts: Record<TodayKind, number>
       waiting: { review: number; apply: number }
       nextReviewAt: string | null
+      /** 목표와 남은 점수(지도를 읽었을 때만) */
+      goalGap: GoalGap | null
     }
 
 interface ItemRow { id: string; exam_id: string; no: number; type_id: string | null }
@@ -180,7 +182,7 @@ export async function loadCsatToday(
       const set = pickStarterSet(candidates, { reservedExamIds: reserved, seenItemRefs: seen })
       starter = { items: set.items.map((x) => ({ href: `/csat/item/${toItemSlug(x.itemRef)}`, title: title(x.itemRef), sub: typeNames[x.typeId] ?? null })), short: set.short }
     }
-    return { status: 'ok', starter, rows: list.entries.map(rowOf), counts: list.counts, waiting: list.waiting, nextReviewAt: list.nextReviewAt }
+    return { status: 'ok', starter, rows: list.entries.map(rowOf), counts: list.counts, waiting: list.waiting, nextReviewAt: list.nextReviewAt, goalGap: map ? goalGapOf(map.model.goalSet, map.model.goal, sessions) : null }
   } catch (e) {
     console.error('[csat-today]', e)
     return { status: 'error' }

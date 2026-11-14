@@ -1,5 +1,6 @@
 /* apps/web/src/components/csat/home/today.module.css — 「오늘 할 일」: 선으로 나눈 한 줄 목록(카드 · 칩 반복 없음) */
 .panel { min-width: 0; padding: 4px 0 20px; }
+.goal { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--bd); font-size: 15px; line-height: 1.7; color: var(--t1); }
 .heading { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--t1); }
 .note { margin: 6px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--t2); }
 .inline { display: inline-flex; align-items: center; min-height: 44px; color: var(--t1); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

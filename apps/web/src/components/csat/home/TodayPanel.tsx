@@ -36,6 +36,17 @@ function Row({ row, first }: { row: TodayRow; first: boolean }) {
   )
 }
 
+function GoalLine({ gap }: { gap: NonNullable<Extract<CsatToday, { status: 'ok' }>['goalGap']> }) {
+  const goalHref = '/csat/diagnosis?tab=map'
+  if (!gap.goalSet) return <p className={`${s.goal} break-keep`} data-testid="csat-goal-gap" data-state="no-goal">목표를 정하면 남은 점수를 보여 드려요. <Link className={s.inline} href={goalHref}>목표 정하기</Link></p>
+  if (!gap.latest) return <p className={`${s.goal} break-keep`} data-testid="csat-goal-gap" data-state="no-record"><b>목표 {gap.goal}점</b> · 시험 기록이 없어 남은 점수는 아직 몰라요. <Link className={s.inline} href="/csat/diagnosis?tab=records&modal=new">시험 답안 넣기</Link></p>
+  return (
+    <p className={`${s.goal} break-keep`} data-testid="csat-goal-gap" data-state={gap.remaining === 0 ? 'reached' : 'gap'}>
+      <b>목표 {gap.goal}점</b> · 최근 {gap.latest.label} {gap.latest.raw}점 · {gap.remaining === 0 ? '이 기록에서는 목표 점수에 닿았어요' : <>남은 점수 <b>{gap.remaining}점</b></>}
+    </p>
+  )
+}
+
 export function TodayPanel({ today }: { today: CsatToday }) {
   if (today.status === 'held') return null
   if (today.status === 'error') {
@@ -50,6 +61,7 @@ export function TodayPanel({ today }: { today: CsatToday }) {
     const { items, short } = today.starter
     return (
       <section id="csat-today" className={s.panel} aria-labelledby="csat-today-title" data-testid="csat-today" data-state="starter">
+        {today.goalGap && <GoalLine gap={today.goalGap} />}
         <h2 id="csat-today-title" className={s.heading}>혼자 풀어 볼 {items.length}문항</h2>
         <p className={`${s.note} break-keep`}>
           {short
@@ -76,6 +88,7 @@ export function TodayPanel({ today }: { today: CsatToday }) {
   const waiting = today.waiting.review + today.waiting.apply
   return (
     <section id="csat-today" className={s.panel} aria-labelledby="csat-today-title" data-testid="csat-today" data-state={today.rows.length ? 'list' : 'empty'}>
+      {today.goalGap && <GoalLine gap={today.goalGap} />}
       <h2 id="csat-today-title" className={s.heading}>오늘 할 일{today.rows.length ? ` ${today.rows.length}` : ''}</h2>
       {today.rows.length > 0 ? (
         <ol className={s.list}>{today.rows.map((row, i) => <Row key={`${row.kind}:${row.href}`} row={row} first={i === 0} />)}</ol>
