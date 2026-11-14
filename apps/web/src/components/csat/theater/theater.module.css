@@ -917,3 +917,19 @@
 .judgeFirst .gateRow button:disabled:not([aria-pressed='true']) { opacity: .4; cursor: not-allowed; }
 .judgeResult { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 14px; border-bottom: 1px solid var(--bd); font-size: 13px; line-height: 1.6; color: var(--t2); flex-shrink: 0; }
 .judgeResult b { font-weight: 600; color: var(--t1); }
+
+/* ── 대조(2026-11-14) — 순서가 말한다: 내 선택 → 정답 근거 → 많이 고른 선지. 고른 선지의 자리가 왼쪽에서 바뀐다 ── */
+.contrast { display: flex; flex-direction: column; gap: 10px; }
+.contrastHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 8px; font-size: 12px; font-weight: 500; color: var(--t2); }
+.contrastHead b { font-size: 15px; font-weight: 600; color: var(--t1); }
+.contrastSub { font-size: 12px; color: var(--t2); }
+.contrastWhere { margin-top: 8px; font-family: var(--font-mono), monospace; font-size: 11.5px !important; color: var(--t3) !important; }
+.contrastPick, .contrastFold {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 12px;
+  border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); font-size: 12.5px; color: var(--t1);
+}
+.contrastPick:hover:not(:disabled), .contrastFold:hover { border-color: var(--t3); }
+.contrastPick[aria-pressed='true'] { border-color: var(--t1); background: var(--bg3); font-weight: 500; }
+.contrastPick:disabled { border-style: dashed; color: var(--t3); cursor: not-allowed; }
+.contrastFold { margin-top: 0; }
+.contrastFold + .contrast { margin-top: 10px; }

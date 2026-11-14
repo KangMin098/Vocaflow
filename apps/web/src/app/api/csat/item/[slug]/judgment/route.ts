@@ -11,6 +11,7 @@
 import { NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { mainDistractorOf } from '@/lib/csat/attempts/answer-server'
 import { loadJudgmentReveal } from '@/lib/csat/judgment/server'
 import type { RevealData } from '@/lib/csat/judgment/types'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -101,5 +102,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     if (!judgment || judgment.unitsHash !== bound.item.version.unitsHash || judgment.analysisVersion !== bound.item.version.analysisVersion) return fail(409, TOOL_STALE)
   }
   const { reveal } = await loadTheaterAnswer(item)
-  return NextResponse.json({ ok: true, exposureId: data, reveal, judgment }, { headers: NO_STORE })
+  // 대조 화면용 — 응시자가 가장 많이 고른 오답 **번호만**(비율 없음 · 통계가 없으면 null)
+  const mainDistractor = await mainDistractorOf(ctx.db, itemId, item.answer ?? null)
+  return NextResponse.json({ ok: true, exposureId: data, reveal, judgment, mainDistractor }, { headers: NO_STORE })
 }
