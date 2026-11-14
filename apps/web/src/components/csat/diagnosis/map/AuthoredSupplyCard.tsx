@@ -143,7 +143,7 @@ function TaskSupplyCard({ task, template, planSaved, past, ctx, kind = 'core', t
     <section className={p.card} aria-labelledby={hid} data-testid={tid('ws-authored')} data-task={task}>
       <div className={p.cardHead}>
         <div>
-          <h3 id={hid} className={p.cardTitle}>{kind === 'support' ? <>받은 자료 · 보조 TASK {taskName ?? task}</> : kind === 'instructional' ? <>학습 자료 · {taskName ?? task}</> : '받은 자료'}</h3>
+          <h3 id={hid} className={p.cardTitle}>{kind === 'support' ? <>받은 자료 · 보조 학습 항목 {taskName ?? task}</> : kind === 'instructional' ? <>학습 자료 · {taskName ?? task}</> : '받은 자료'}</h3>
           {kind === 'instructional'
             ? <p className={p.cardDesc} data-testid={tid('ws-authored-scope')}>원리 설명 · 안내 연습으로 배우는 자료예요. 이 힘의 혼자 확인은 아직 준비 중이라 여기서 받은 풀이는 연습 기록으로만 남고, 이 묶음의 계획 · 확인 결과는 바뀌지 않아요.</p>
             : <p className={p.cardDesc}>지금 계획에 맞는 자료로 연습해요. 혼자 확인할 때는 처음 보는 글을 풀어요.</p>}

@@ -69,7 +69,7 @@ export function WorkspaceModal({ row, view, data, past, goal, reason, tab, onTab
           <h2 id="ws-modal-h" className={p.title}>{row.name}</h2>
           <span className={u.wsState} data-state={row.state}>{WS_STATE_LABEL[row.state]}</span>
           <span className={u.flex1} />
-          <div className={p.tabs} role="tablist" aria-label="Workspace 보기">
+          <div className={p.tabs} role="tablist" aria-label="학습 묶음 보기">
             {tabBtn('overview', '개요', LayoutList)}
             {tabBtn('plan', '학습계획', ClipboardList, !plan)}
           </div>
@@ -80,7 +80,7 @@ export function WorkspaceModal({ row, view, data, past, goal, reason, tab, onTab
           {tab === 'overview' && plan && (
             <button type="button" className={p.whitePill} onClick={() => onTab('plan')} data-testid="ws-plan-open">
               <ClipboardList size={14} strokeWidth={1.9} aria-hidden="true" />
-              상세 PLAN 열기
+              계획 자세히 보기
             </button>
           )}
           {row.next && !past ? (
@@ -147,7 +147,7 @@ export function WorkspaceContent({ row, view, data, past, goal, reason, tab, onP
           <PopupSection id="ws-rel" title="연결된 학습" description="항목을 선택하면 예문으로 살펴볼 수 있어요." icon={Network}>
             {row.core.length + row.support.length > 0 ? (
               <div className={u.relMap} data-testid="ws-rel">
-                <ul className={u.relCol} aria-label="중심 TASK">
+                <ul className={u.relCol} aria-label="중심 학습 항목">
                   <li className={d.caption}>중심</li>{row.core.map((t) => (
                     <li key={t}><button type="button" className={u.relNode} data-role="core" onClick={() => onPickTask(t)}><span className={u.nodeCode}>{taskLabel(t).code}</span> {taskLabel(t).name}</button></li>
                   ))}
@@ -155,7 +155,7 @@ export function WorkspaceContent({ row, view, data, past, goal, reason, tab, onP
                 {row.support.length > 0 && (
                   <>
                     <span className={u.relEdge} aria-hidden="true" />
-                    <ul className={u.relCol} aria-label="지원 TASK">
+                    <ul className={u.relCol} aria-label="지원 학습 항목">
                       <li className={d.caption}>함께 쓰는 힘</li>{row.support.map((t) => (
                         <li key={t}><button type="button" className={u.relNode} data-role="support" onClick={() => onPickTask(t)}><span className={u.nodeCode}>{taskLabel(t).code}</span> {taskLabel(t).name}</button></li>
                       ))}
@@ -164,7 +164,7 @@ export function WorkspaceContent({ row, view, data, past, goal, reason, tab, onP
                 )}
               </div>
             ) : (
-              <p className={p.cardDesc}>준비가 끝나면 연결된 TASK 가 보여요.</p>
+              <p className={p.cardDesc}>준비가 끝나면 연결된 학습 항목이 보여요.</p>
             )}
           </PopupSection>
 

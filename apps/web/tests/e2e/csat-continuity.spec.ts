@@ -81,11 +81,13 @@ const report = (id: string, clicks: number, target: number) => console.log(`SCEN
 
 // v3 M1(2026-10-13) — 상시 메뉴는 「내 학습 지도 · 기출 탐구」 두 개. 목적 · 유형 · 회차는 기출 탐구(서가)의 조건이라
 //   아래 도달 경로는 「기출 탐구」 메뉴(`rail-browse`)부터 센다(메뉴 한 번 + 조건 + 칩). 옛 `/csat?need=` · `?tab=trap` 주소는 그대로 열린다.
-test('C1/A1 첫 방문 — 지도 홈의 「처음이라면」 에서 한 번에 해부 시작', async ({ browser }) => {
+// 2026-11-14 — 「처음이라면」(home-start)은 시작 묶음(오늘 할 일 구역)으로 간다. 3문항 해부는 「기출 해부」 메뉴 한 번
+test('C1/A1 첫 방문 — 지도 홈의 「기출 해부」 메뉴에서 한 번에 해부 시작', async ({ browser }) => {
   const { page, click, clicks } = await fresh(browser, null)
   await page.goto('/csat', { waitUntil: 'networkidle' })
   await expect(page.getByTestId('csat-home')).toBeVisible({ timeout: 15_000 })
-  await click('[data-testid="home-start"]')
+  await expect(page.getByTestId('home-start')).toHaveAttribute('href', '/csat#csat-today')
+  await click('[data-menu="dissect"]')
   await page.waitForURL(/\/csat\/dissect/)
   report('C1', clicks(), 1)
   expect(clicks()).toBeLessThanOrEqual(1)

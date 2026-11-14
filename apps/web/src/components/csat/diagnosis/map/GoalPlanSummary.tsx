@@ -40,7 +40,7 @@ const EVIDENCE_LABEL: Record<GoalPlanRow['evidence'], string> = {
 
 const UNRESOLVED_LABEL: Record<GoalPlanRow['unresolved'][number], string> = {
   transfer_shortage: '기본 적용 계획보다 자료가 부족해요',
-  no_content: '이 TASK 자료를 준비하고 있어요',
+  no_content: '이 학습 항목 자료를 준비하고 있어요',
   stage_locked: '앞 단계를 마치면 열려요',
   material_needed: '이 단계 새 자료가 필요해요',
   repair_material_needed: '바로잡기 자료가 필요해요',
@@ -71,13 +71,13 @@ export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evi
   onOpenWs: (ws: string, tab: 'overview' | 'plan') => void
 }) {
   if (!goalSet || data.rows.length === 0) return null
-  const evidenceLine = `시험 기록 ${data.examSessions}회 · 직접 확인 근거가 있는 TASK ${data.directTasks}개`
+  const evidenceLine = `시험 기록 ${data.examSessions}회 · 직접 확인 근거가 있는 학습 항목 ${data.directTasks}개`
   return (
     <details className={u.gp} data-testid="goal-plan">
       <summary className={u.gpSum}>
         <Target size={15} strokeWidth={1.9} aria-hidden="true" />
         <span className={u.gpSumText}>
-          {data.required > 0 && <strong>목표에 필요한 TASK {data.required}개</strong>}
+          {data.required > 0 && <strong>목표에 필요한 학습 항목 {data.required}개</strong>}
           {data.relevanceUnknown > 0 && <>{data.required > 0 ? ' · ' : ''}<strong>목표와의 관련성 확인 전 {data.relevanceUnknown}개</strong></>}
           {past ? ' · 지난 기준 보기 전용' : <> · 지금 할 수 있는 것 {data.actionable}개</>}
           <span className={u.gpSumNote}>{evidenceLine}</span>
@@ -86,7 +86,7 @@ export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evi
       </summary>
       {past && <p className={u.gpNote} data-testid="goal-plan-past">지난 기준으로 계산한 요약이에요 — 여기서는 보기만 하고, 학습 · 계획은 지금 기준 지도에서 해요.</p>}
       <p className={u.gpNote}>
-        순서는 목표에 비춰 먼저 볼 TASK 예요. 「지금 할 수 있어요」 번호는 지금 열리는 활동 순서예요. TASK 의 도달 조건을 통과해도 목표 점수 달성은 아니에요 — 점수 · 기간 예측은 하지 않아요.
+        순서는 목표에 비춰 먼저 볼 학습 항목이에요. 「지금 할 수 있어요」 번호는 지금 열리는 활동 순서예요. 학습 항목의 도달 조건을 통과해도 목표 점수 달성은 아니에요 — 점수 · 기간 예측은 하지 않아요.
       </p>
       <ol className={u.gpList} data-testid="goal-plan-list">
         {data.rows.map((r) => {

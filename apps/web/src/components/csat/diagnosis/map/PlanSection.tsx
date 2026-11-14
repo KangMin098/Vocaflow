@@ -282,7 +282,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
           ) : sw && !dirty && !needsReplan ? (
             <><Save size={13} aria-hidden="true" /> 저장됨 · 버전 {sw.latest.version} · {seoul(sw.latest.createdAt, false)} · {REASON_LABEL[sw.latest.reason]}</>
           ) : dirty || needsReplan ? (
-            <>현재 계획은 아직 저장하지 않았어요{sw ? ` · 저장본은 버전 ${sw.latest.version}` : ''}</>
+            <>현재 계획은 아직 저장하지 않았어요{sw ? ` · 저장한 계획은 ${sw.latest.version}번째 것` : ''}</>
           ) : (
             <>아직 이 계획을 확정하지 않았어요</>
           )}
@@ -302,10 +302,10 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
       {/* T-0077 — 다시 확정하면 무엇이 바뀌나: 최신 저장본 → 지금 화면의 제안(아직 저장 전). 저장본이 없거나 못 읽으면 비교하지 않는다 */}
       {!past && store && sw && (dirty || needsReplan) && (
         <PlanChangeSummary testId="plan-change-proposal" change={planChange(savedSides(sw.latest.plan), shown.tasks.map((p) => ({ task: p.task, stage: p.stage, planned: p.quantity.planned, available: p.quantity.available })))}
-          lead={`저장본 버전 ${sw.latest.version} → 지금 제안(아직 저장하지 않았어요)`}
+          lead={`저장한 계획(${sw.latest.version}번째) → 지금 제안(아직 저장하지 않았어요)`}
           goal={goalChanged ? `목표: ${goalLabel(sw.latest.goalVersionId ?? null, saved)} → ${goalLabel(goalVersion, saved)}` : null} />
       )}
-      {!past && store && !sw && <p className={n.fine} data-testid="plan-change-none">아직 저장한 계획이 없어 비교할 저장본이 없어요 — 지금 보이는 계획은 제안이에요.</p>}
+      {!past && store && !sw && <p className={n.fine} data-testid="plan-change-none">아직 저장한 계획이 없어 비교할 것이 없어요 — 지금 보이는 계획은 제안이에요.</p>}
       {saved?.error && <p className={n.fine} data-testid="plan-change-unavailable">저장한 계획을 불러오지 못해 무엇이 바뀌는지 비교할 수 없어요.</p>}
       {reason && <details className={d.fold}><summary><Info size={14} aria-hidden="true" />계획 준비 상태</summary><p className={n.sub}>{reason}</p></details>}
       {legacyDraft && <p className={n.sub}>목표 버전이 없는 이전 기기 초안은 보관하고, 지금 계획에 자동 적용하지 않아요.</p>}

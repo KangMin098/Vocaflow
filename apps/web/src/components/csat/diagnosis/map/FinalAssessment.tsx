@@ -77,7 +77,7 @@ export function FinalAssessment({ goal, final: a }: { goal: GoalVersion; final: 
                 <li>다른 날 · 다른 종류 시험</li>
                 <li>재풀이 · 앱 연습 · 진단</li>
                 <li>노출 여부를 확인 못 한 기록</li>
-                <li>TASK 활동 · 계획 수행량</li>
+                <li>학습 항목 활동 · 계획 수행량</li>
               </ul>
             </div>
           </div>
@@ -108,7 +108,7 @@ export function FinalAssessment({ goal, final: a }: { goal: GoalVersion; final: 
           {a.status === 'not_judgeable' && <p className={u.gpNote} data-testid="final-reason">{j.score.status === 'reached' ? '점수 기준은 충족했지만 기록에 등급이 없어 목표 등급과 비교하지 못했어요' : SCORE_STATUS_LABEL[j.score.status]}</p>}
           {a.status === 'met' && <p className={u.gpNote} data-testid="final-limit">{FINAL_MET_LIMIT}</p>}
           {a.status === 'not_judgeable' && j.grade.status === 'no_record_grade' && <p className={u.gpNote}>다음: 이 기록의 등급을 함께 적으면 목표 등급과 비교해요 — 점수로 등급을 만들지 않아요</p>}
-          {a.status === 'not_met' && <p className={u.gpNote}>다음: 목표를 새로 정하거나 기록과 TASK 근거로 계획을 다시 세워요</p>}
+          {a.status === 'not_met' && <p className={u.gpNote}>다음: 목표를 새로 정하거나 기록과 학습 항목 근거로 계획을 다시 세워요</p>}
         </div>
       )}
 

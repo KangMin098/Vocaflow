@@ -21,6 +21,14 @@ describe('CSAT 공통 메뉴', () => {
     expect(html).toContain('data-collapsed="false"')
     for (const label of ['이어서 · 복습', '내 기록', '내 진단', '내 공식', '연습 · 주장과 근거', '기출 찾기']) expect(html).toContain(label)
   })
+  it('「처음이라면」은 시작 묶음으로 가고, 3문항 해부는 「기출 해부」 메뉴로 남는다', () => {
+    const html = render('home')
+    const start = links(html).find(a => a.includes('data-testid="home-start"'))
+    expect(start).toContain('href="/csat#csat-today"')
+    expect(start).not.toContain('aria-current')
+    expect(signature(html)).toContainEqual(['/csat/dissect', '기출 해부'])
+    expect((html.match(/처음이라면/g) ?? []).length).toBe(1)
+  })
   it.each(pages)('%s에서는 해당 목적지 하나만 현재 메뉴다', (place, expectedHref) => {
     const active = links(render(place)).filter(a => a.includes('aria-current="page"'))
     expect(active).toHaveLength(1)

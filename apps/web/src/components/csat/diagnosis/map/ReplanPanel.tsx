@@ -35,7 +35,7 @@ export function ReplanPanel({ p, onOpenWs }: { p: ReplanProposal; onOpenWs: (ws:
             <table className={u.rpTable} data-testid="replan-table">
               <caption className={u.rpCaption}>이번 주 배정 비교 — 지금 · 저장 계획대로 · 수정안(분)</caption>
               <thead>
-                <tr><th scope="col">TASK</th><th scope="col">단계(저장 → 지금)</th><th scope="col" className={u.rpNum}>지금 배정</th><th scope="col" className={u.rpNum}>저장 계획대로</th><th scope="col" className={u.rpNum}>수정안</th></tr>
+                <tr><th scope="col">학습 항목</th><th scope="col">단계(저장 → 지금)</th><th scope="col" className={u.rpNum}>지금 배정</th><th scope="col" className={u.rpNum}>저장 계획대로</th><th scope="col" className={u.rpNum}>수정안</th></tr>
               </thead>
               <tbody data-testid="replan-shifts">
                 {[...new Set([...p.shifts.map((s) => s.task), ...p.weekRows.map((w) => w.task)])].map((task) => {
@@ -60,13 +60,13 @@ export function ReplanPanel({ p, onOpenWs }: { p: ReplanProposal; onOpenWs: (ws:
                 return (
                   <tfoot data-testid="replan-week">
                     <tr data-testid="replan-subtotal"><td colSpan={2}>수정안 대상 소계</td><td className={u.rpNum}>{sub.current}분</td><td className={u.rpNum}>{sub.before}분</td><td className={u.rpNum}>{sub.after}분</td></tr>
-                    {differs && <tr data-testid="replan-week-all"><td colSpan={2}>이번 주 전체(다른 TASK 포함)</td><td className={u.rpNum}>{all!.current}분</td><td className={u.rpNum}>{all!.before}분</td><td className={u.rpNum}>{all!.after}분</td></tr>}
+                    {differs && <tr data-testid="replan-week-all"><td colSpan={2}>이번 주 전체(다른 학습 항목 포함)</td><td className={u.rpNum}>{all!.current}분</td><td className={u.rpNum}>{all!.before}분</td><td className={u.rpNum}>{all!.after}분</td></tr>}
                   </tfoot>
                 )
               })()}
             </table>
           ) : null}
-          {p.thisWeek && <p className={u.gpNote} data-testid="replan-week-note">다시 확정하기 전이라 이 TASK 는 「오늘의 학습」에 아직 배정되지 않아요(지금 배정). 확정하면 수정안대로 배정돼요.</p>}
+          {p.thisWeek && <p className={u.gpNote} data-testid="replan-week-note">다시 확정하기 전이라 이 학습 항목은 「오늘의 학습」에 아직 배정되지 않아요(지금 배정). 확정하면 수정안대로 배정돼요.</p>}
           {!p.before && <p className={u.gpNote}>저장 계획의 목표 · 예산을 확인하지 못해 이전 일정은 비교하지 않아요.</p>}
           {p.changes.length > 0 && (
             <p className={u.gpNote} data-testid="replan-changes">

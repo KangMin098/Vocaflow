@@ -127,5 +127,5 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
     typeNames: () => loadTypeNames(admin),
   })
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today ? <TodayPanel today={today} /> : null} />
+  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today ? <TodayPanel today={today} /> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
 }

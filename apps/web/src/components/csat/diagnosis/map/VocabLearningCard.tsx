@@ -19,7 +19,7 @@ export function VocabLearningCard({ kind, taskName, ctx, compact=false }: { kind
     <section className={p.card} aria-labelledby="ws-vocab-h" data-testid="ws-vocab" data-task="v.core_meaning">
       <div className={p.cardHead}>
         <div>
-          <h3 id="ws-vocab-h" className={p.cardTitle}>내 단어 복습 · {kind === 'support' ? '보조 TASK' : '핵심 TASK'} {taskName}</h3>
+          <h3 id="ws-vocab-h" className={p.cardTitle}>내 단어 복습 · {kind === 'support' ? '보조 학습 항목' : '핵심 학습 항목'} {taskName}</h3>
           <p className={p.cardDesc}>기본 뜻을 떠올리는 연습은 내 단어장(WordVault)의 복습에서 해요. 복습이 끝나면 「학습 지도로」 를 눌러 이 묶음으로 돌아와요.</p>
         </div>
         <Link className={p.whitePill} href={href} data-testid="ws-vocab-review">

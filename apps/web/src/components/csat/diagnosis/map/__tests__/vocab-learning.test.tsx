@@ -16,7 +16,7 @@ const amp = (s: string) => s.replace(/&/g, '&amp;')
 describe('VocabLearningCard', () => {
   const html = renderToStaticMarkup(<VocabLearningCard kind="support" taskName="기본 의미" ctx={ctx} />)
   it('보조 TASK 표기 · 기존 WordVault 복습으로 가는 링크(지도 문맥 · 자료 · 수행 id 없음)', () => {
-    expect(html).toContain('보조 TASK')
+    expect(html).toContain('보조 학습 항목')
     expect(html).toContain('href="/wordvault/review?from=map&amp;map_task=v.core_meaning&amp;ws=ws.vocab-context')
     expect(html).not.toContain('map_item=')
     expect(html).not.toContain('map_attempt=')

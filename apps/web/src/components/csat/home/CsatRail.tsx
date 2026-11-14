@@ -40,6 +40,8 @@ export const PERSONAL_LINKS = [
   { place: 'diagnosis', href: '/csat/diagnosis', label: '내 진단', Icon: Stethoscope },
   { place: 'formulas', href: '/csat/formulas', label: '내 공식', Icon: NotebookPen },
   { place: 'practice', href: '/csat/practice', label: '연습 · 주장과 근거', Icon: FlaskConical },
+  // 기존 3문항 해부 흐름 — 「처음이라면」은 시작 묶음(/csat 의 오늘 할 일)으로 옮겼고 해부는 메뉴로 남긴다(2026-11-14)
+  { place: 'dissect', href: '/csat/dissect', label: '기출 해부', Icon: Sparkles },
 ] as const
 
 const n = (value: number) => value.toLocaleString('ko-KR')
@@ -130,7 +132,7 @@ export function CsatRail({
           </Link>)}
         </div>
         <div className={styles.railFooter}>
-          <Link className={styles.railStart} href="/csat/dissect" aria-current={cur(place === 'dissect')} data-testid="home-start" onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'start', from: place === 'home' ? 'home' : 'rail' } })}><Sparkles size={14} aria-hidden="true" />처음이라면 3문항으로 시작</Link>
+          <Link className={styles.railStart} href="/csat#csat-today" data-testid="home-start" onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'start', from: place === 'home' ? 'home' : 'rail' } })}><Sparkles size={14} aria-hidden="true" />처음이라면 여기서 시작</Link>
           <button type="button" className={styles.railSearch} data-testid="home-finder-open" aria-haspopup="dialog" onClick={() => { track({ name: 'csat_path_chosen', props: { axis: 'finder', need: 'none', origin: place === 'home' ? 'home' : 'browse', action: 'open' } }); setFinderOpen(true) }}><Search size={14} aria-hidden="true" />기출 찾기</button>
         </div>
       </div>

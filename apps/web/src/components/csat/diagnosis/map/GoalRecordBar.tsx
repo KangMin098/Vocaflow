@@ -45,7 +45,7 @@ export function mapStateOf(goalSet: boolean, asIs: AsIsMap, ranks: Ranks | null)
 }
 
 const LEAD: Record<MapState, { h: string; p: string }> = {
-  no_goal: { h: '목표를 정하면 먼저 볼 TASK 가 정해져요', p: '목표 없이도 지도를 둘러보고 확인부터 할 수 있어요.' },
+  no_goal: { h: '목표를 정하면 먼저 볼 학습 항목이 정해져요', p: '목표 없이도 지도를 둘러보고 확인부터 할 수 있어요.' },
   no_record: { h: '아직 무엇이 부족한지 정하지 않았어요', p: '기출 기록이 없어 근거가 부족해요 — 약점으로 정한 것은 없어요.' },
   ready: { h: '지도의 1 · 2 · 3 순서로 확인 · 학습해요', p: '목표와 관련된 순서예요. 실력 점수나 약점 확정이 아니에요.' },
   none: { h: '지금 이어서 할 활동이 없어요', p: '자료가 준비 중이거나 앞 단계 뒤에 열려요 — 학생의 부족이 아니에요.' },
@@ -185,12 +185,12 @@ export function GoalRecordBar({ data, g, goalSet, asIs, view, ranks, recordHref,
 /** 추천 이유 — 요구 종류 · 관찰 근거 · 목표 시험 관련 문항 수(사실만 · 점수 향상 · 능력 수치로 바꾸지 않는다) */
 function whyText(n: NextAction): string {
   const parts: string[] = []
-  if (n.why.need) parts.push(`${NEED_LABEL[n.why.need]}이 필요한 TASK`)
+  if (n.why.need) parts.push(`${NEED_LABEL[n.why.need]}이 필요한 학습 항목`)
   if (n.why.evidence) parts.push(TASK_EVIDENCE_LABEL[n.why.evidence])
   if (n.why.items) parts.push(`목표 시험에서 이 힘을 쓰는 문항 ${n.why.items}개${n.why.pointsPerExam ? `(회당 ${n.why.pointsPerExam}점)` : ''}`)
   // T-0074 — 지금 정책 통과는 도달 조건 전체가 아니다(시간 지나 다시 확인은 아직 근거 없음)
   if (n.why.evidence === 'resolved') parts.push('시간 지나 다시 확인은 아직 근거 없음')
-  return parts.length ? parts.join(' · ') : '목표와 관련된 순서의 첫 TASK 예요 — 약점 확정이 아니에요.'
+  return parts.length ? parts.join(' · ') : '목표와 관련된 순서의 첫 학습 항목이에요 — 약점 확정이 아니에요.'
 }
 
 /** 다음 한 행동 — 시작 · 계획 확정 · 자료 받기는 실제로 갈 곳이 있을 때만, 기다림은 이유만(재요청 버튼 없음) */
@@ -222,13 +222,13 @@ function NextActionFacts({ next, selected }: { next: NextAction; selected: TaskI
   const q = next.quantity
   const amount = q && q.planned !== null ? `${q.done} / ${q.planned}${q.unit} ${q.source === 'saved' ? '(저장한 계획)' : '(제안 — 아직 확정 전)'}` : '계획량 없음 — 쓸 수 있는 자료가 생기면 정해져요'
   return (
-    <ul className={`${u.topFacts} ${u.topSub} break-keep`} data-testid="umap-next-facts" aria-label="추천 TASK 의 이번 학습">
+    <ul className={`${u.topFacts} ${u.topSub} break-keep`} data-testid="umap-next-facts" aria-label="추천 학습 항목의 이번 학습">
       <li data-testid="umap-next-amount">이번 학습량 · {amount}</li>
       {next.criterion && <li data-testid="umap-next-criterion">확인 조건 · {next.criterion}</li>}
       {next.kind === 'plan' && <li data-testid="umap-next-plan-note">{next.replan ? (next.replanWhy === 'goal' ? '목표가 바뀌었어요 — 저장한 계획은 그때 목표 기준이에요. 지금 목표로 다시 확정하면 이 목표의 학습량이 정해져요.' : '저장한 뒤 자료 · 단계가 바뀌었어요 — 계획을 다시 확정하면 새 학습량이 정해져요.') : '계획을 확정하면 자료 · 기록이 이 계획에 묶여요.'}</li>}
       {next.kind === 'supply' && <li>받을 수 있는 자료가 있는지는 자료 받기에서 서버가 확인해요 — 준비 시각은 약속하지 않아요.</li>}
       {next.kind === 'wait' && next.blocked && <li data-testid="umap-next-wait">{WAIT_LABEL[next.blocked]}</li>}
-      {selected && selected !== next.task && <li data-testid="umap-next-selected">지금 지도에서 고른 TASK 는 추천과 달라요 — 아래 TASK 정보는 고른 TASK 기준이에요.</li>}
+      {selected && selected !== next.task && <li data-testid="umap-next-selected">지금 지도에서 고른 학습 항목은 추천과 달라요 — 아래 학습 항목 정보는 고른 학습 항목 기준이에요.</li>}
     </ul>
   )
 }
