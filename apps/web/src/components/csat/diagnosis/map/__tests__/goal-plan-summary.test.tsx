@@ -27,7 +27,7 @@ describe('GoalPlanSummary', () => {
     expect(html).not.toContain('open=""')
     expect(html).toContain('목표에 필요한 학습 항목 2개')
     expect(html).toContain('지금 할 수 있는 것 1개')
-    expect(html).toContain('시험 기록 0회 · 직접 확인 근거가 있는 학습 항목 1개')
+    expect(html).toContain('시험 기록 0회 · 혼자 풀어 본 기록이 있는 학습 항목 1개')
   })
   it('행 순서 = NeedRank · 실행 링크는 ActionRank 번호로 · 막힌 행은 이유만', () => {
     expect(html.indexOf('data-task="r.inference"')).toBeLessThan(html.indexOf('data-task="r.relation"'))

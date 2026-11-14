@@ -62,7 +62,7 @@ const SESSION_CTX: { selected: TaskId | null; ws: string | null; modal: DetailSt
 /** 대표 학습 묶음을 고른 이유(계획 머리에 한 줄) — 약점 확정 문구가 아니다 */
 const REASON_LABEL: Record<NonNullable<WorkspacePlan['reason']>, string> = {
   goal_need: '목표와 관련된 확인 · 학습 순서에서 가장 앞에 있어요.',
-  verified_need: '직접 확인에서 연습이 필요하다고 나온 원리예요.',
+  verified_need: '혼자 풀어 본 결과 연습이 필요하다고 나온 원리예요.',
   checking: '확인을 시작한 원리예요. 이어서 확인해요.',
   axis_check_first: '기출 기록에서 먼저 확인할 후보로 보인 영역이에요. 약점으로 정한 것은 아니에요.',
   available: '지금 바로 확인할 수 있는 묶음이에요. 결과를 보고 다음을 정해요.',
@@ -403,7 +403,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
               return (
                 <section key={d.id} className={u.col} data-domain={d.id} data-wide={wide} data-hold={d.hold} aria-label={`${d.id} ${d.name}`}>
                   <button type="button" className={u.colHead} onClick={() => setFocus(focus === d.id && mode !== 'full' ? null : d.id)} aria-pressed={wide} data-testid="umap-domain" title={`${d.id} ${d.name} — ${d.question}`}>
-                    <span className={u.colCode}><DomainIcon size={14} aria-hidden="true" />{d.id}</span>
+                    <span className={u.colCode}><DomainIcon size={14} aria-hidden="true" /></span>
                     <span className={u.colName}>{d.name}</span>
                     {d.hold ? (
                       <span className={u.colTag}>
@@ -426,7 +426,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
                           faded={related !== null && !related.has(id)}
                           dim={matches !== null && !matches.has(id)}
                           need={needOf.get(id)?.need ?? null}
-                          evidence={nodeLine(id, view.asIs, EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence]).text}
+                          {...(() => { const line = nodeLine(id, view.asIs, EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence]); return { evidence: line.text, short: line.short } })()}
                           onClick={(element) => { opener.current = element; chooseTask(id, true) }}
                           onFocus={() => setFocused(id)}
                           onBlur={() => setFocused(null)}
@@ -501,7 +501,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
   )
 }
 
-function Node({ t, selected, preview, order, link, faded, dim, need, evidence, onClick, onFocus, onBlur }: { t: GraphTask; selected: boolean; preview: boolean; order: number | null; link: WsLink | null; faded: boolean; dim: boolean; need: string | null; evidence: string; onClick: (element: HTMLButtonElement) => void; onFocus: () => void; onBlur: () => void }) {
+function Node({ t, selected, preview, order, link, faded, dim, need, evidence, short, onClick, onFocus, onBlur }: { short: string; t: GraphTask; selected: boolean; preview: boolean; order: number | null; link: WsLink | null; faded: boolean; dim: boolean; need: string | null; evidence: string; onClick: (element: HTMLButtonElement) => void; onFocus: () => void; onBlur: () => void }) {
   const Icon = AXIS_ICON[t.domain as CoreCode]
   return (
     <button
@@ -531,7 +531,7 @@ function Node({ t, selected, preview, order, link, faded, dim, need, evidence, o
       <span className={u.nodeText}>
         <span className={u.nodeName}>
           {t.name.replace(/\(통합 관찰\)$/, '')}</span>
-        <span className={u.nodeState}>{t.hold ? `보류 · ${evidence}` : evidence}</span>
+        <span className={u.nodeState}>{t.hold ? `보류 · ${short}` : short}</span>
       </span>
       {order !== null && <span className={u.nodeOrder} aria-hidden="true">{order}</span>}
       {selected && <span className={u.nodeMore} data-testid="node-more" aria-hidden="true"><MoreVertical size={12} /></span>}

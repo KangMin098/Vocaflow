@@ -11,6 +11,7 @@ import { ArrowRight, BookOpenText, Boxes, ChevronDown, Crosshair, Link2, ListChe
 import Link from 'next/link'
 
 import type { MapPageData } from '@/lib/csat/map/load'
+import { learnerLabel } from '@/lib/csat/map/v62/wording'
 import { withMapReturn } from '@/lib/csat/map-return'
 import { taskOf, type TaskId } from '@/lib/csat/map/v4/definition'
 import { STAGE_LABEL, type StageKey } from '@/lib/csat/map/v4/workspace'
@@ -131,7 +132,7 @@ export function WorkspaceList({ rows, ranks, data, past, selectedTask, selectedW
         <span className={u.wsActs}>
           <button type="button" className={u.iconBtn} onClick={() => onSelectWs(r.id)} aria-label={`${r.name} — 지도에서 관련 학습 항목 보기`} title="지도에서 보기"><Map size={14} aria-hidden="true" /></button>
           {r.next && !past ? (
-            <Link href={withMapReturn(r.next.href, outgoingCtx(data.v4?.saved, r.next.task, r.id))} className={u.wsGo2} data-testid="ws-next" title={r.next.label} aria-label={`${r.name} · ${r.next.label}`}>
+            <Link href={withMapReturn(r.next.href, outgoingCtx(data.v4?.saved, r.next.task, r.id))} className={u.wsGo2} data-testid="ws-next" title={learnerLabel(r.next.label)} aria-label={`${r.name} · ${learnerLabel(r.next.label)}`}>
               <PlayCircle size={14} strokeWidth={1.9} aria-hidden="true" />
               <span className={u.ctaText}>시작</span>
               <ArrowRight size={13} aria-hidden="true" />

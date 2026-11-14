@@ -19,8 +19,10 @@ export interface NodeLine {
   source: NodeSource
   /** 통합 관찰 요약 — 구성 항목 수와 그중 내 기록이 있는 수 */
   parts: { total: number; withRecord: number } | null
-  /** 화면에 그대로 쓰는 한 줄 */
+  /** 화면에 그대로 쓰는 한 줄(상세 · 도크 · 읽어 주기용 전체 글) */
   text: string
+  /** 노드 카드 안의 짧은 줄 — 카드 높이가 고정이라 내 기록이 있으면 기록 수만, 없으면 상태만 */
+  short: string
 }
 
 export const MATERIAL_PENDING = '자료 준비 중'
@@ -36,18 +38,18 @@ export function hasMaterial(id: TaskId, t: AsIsTask): boolean {
 export function nodeLine(id: TaskId, asIs: AsIsMap, baseLabel: string): NodeLine {
   const t = asIs.tasks[id]
   const def = taskOf(id)
-  if (!t || def.status === 'hold') return { state: baseLabel, record: null, source: null, parts: null, text: baseLabel }
+  if (!t || def.status === 'hold') return { state: baseLabel, record: null, source: null, parts: null, text: baseLabel, short: baseLabel }
   const record = t.pastItems ? { items: t.pastItems.items, correct: t.pastItems.correct } : null
   const source: NodeSource = t.basis === 'past_item' || t.basis === 'direct_check' ? t.basis : null
   if (def.kind === 'integrated') {
     const ids = partsOf(id)
     const parts = { total: ids.length, withRecord: ids.filter((p) => hasRecord(asIs.tasks[p])).length }
     const state = source ? baseLabel : parts.total > 0 ? `구성 항목 ${parts.total}개 중 ${parts.withRecord}개에 내 기록` : MATERIAL_PENDING
-    return { state, record, source, parts: parts.total > 0 ? parts : null, text: source ? `${state} · ${SOURCE_LABEL[source]}` : state }
+    return { state, record, source, parts: parts.total > 0 ? parts : null, text: source ? `${state} · ${SOURCE_LABEL[source]}` : state, short: source || parts.total === 0 ? state : `구성 ${parts.total}개 중 ${parts.withRecord}개 기록` }
   }
   const state = !record && !source && t.basis === 'none' && !hasMaterial(id, t) ? MATERIAL_PENDING : baseLabel
   const bits = [state]
   if (record) bits.push(`내 기록 ${record.items}문항 중 ${record.correct} 맞음`)
   if (source) bits.push(SOURCE_LABEL[source])
-  return { state, record, source, parts: null, text: bits.join(' · ') }
+  return { state, record, source, parts: null, text: bits.join(' · '), short: record ? `${record.items}문항 중 ${record.correct} 맞음` : state }
 }

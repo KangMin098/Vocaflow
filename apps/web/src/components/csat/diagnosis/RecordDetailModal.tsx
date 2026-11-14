@@ -94,7 +94,8 @@ export function RecordDetailModal({
   // 먼저 볼 순서(서버 계산) — 목표 기준 「맞혀야 했던 문항」, 그 안에서 다른 응시자가 많이 맞힌 문항부터. 요약이 없으면 번호 순 그대로
   const rankOf = new Map((summary?.wrong.order ?? []).map((no, i) => [no, i]))
   const mustSet = summary?.wrong.must ? new Set(summary.wrong.must) : null
-  const ordered = summary ? [...wrongs].sort((a, b) => (rankOf.get(a.no) ?? 99) - (rankOf.get(b.no) ?? 99) || a.no - b.no) : wrongs
+  // 다시 볼 수 있는 문항(문항 화면 링크가 있는 것)을 앞에 — 듣기처럼 열 화면이 없는 문항이 맨 위를 차지하지 않게(2026-11-14 화면 확인)
+  const ordered = summary ? [...wrongs].sort((a, b) => (a.itemId ? 0 : 1) - (b.itemId ? 0 : 1) || (rankOf.get(a.no) ?? 99) - (rankOf.get(b.no) ?? 99) || a.no - b.no) : wrongs
   const shown = ordered.filter((w) => !q.trim() || String(w.no) === q.trim() || name(w.typeId).includes(q.trim()) || (w.trap ?? '').includes(q.trim()))
   const sheetText = record.answers
     .map((a) => `${String(a.no).padStart(2, ' ')}  ${a.chosen ? CIRCLED[a.chosen] : '·'}  ${a.correct ? '' : '✕'}`)
@@ -254,7 +255,7 @@ export function RecordDetailModal({
             <section className={s.section}>
               <div>
                 <div className={s.sectionTitle}>틀린 문항</div>
-                <div className={s.sectionDesc}>{summary ? (summary.wrong.must ? `목표 ${summary.goal}점 기준으로 맞혀야 했던 문항이 먼저, 그 안에서는 다른 응시자가 많이 맞힌 문항이 위예요.` : '다른 응시자가 많이 맞힌 문항이 위예요. 목표를 정하면 목표 기준으로 먼저 볼 문항을 가려요.') : '문항을 누르면 그 문항으로, 유형을 누르면 진단의 유형 탭으로 가요.'}</div>
+                <div className={s.sectionDesc}>{summary ? (summary.wrong.must ? `목표 ${summary.goal}점 기준으로 맞혀야 했던 문항이 먼저, 그 안에서는 다른 응시자가 많이 맞힌 문항이 위예요. 다시 볼 화면이 없는 문항(듣기)은 아래에 있어요.` : '다른 응시자가 많이 맞힌 문항이 위예요. 목표를 정하면 목표 기준으로 먼저 볼 문항을 가려요.') : '문항을 누르면 그 문항으로, 유형을 누르면 진단의 유형 탭으로 가요.'}</div>
               </div>
               <label className={s.search} style={{ width: '100%', minHeight: 48 }}>
                 <Search size={15} aria-hidden="true" />

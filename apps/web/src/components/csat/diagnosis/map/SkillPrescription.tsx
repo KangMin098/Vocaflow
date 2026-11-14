@@ -19,7 +19,7 @@ export const PRACTICE_HREF: Readonly<Record<string, string>> = TRANSFER_HREF
 
 export const SKILL_LABEL: Record<SkillStatus, string> = {
   unverified: '',
-  verified: '직접 확인됨 · 이 원리 연습 필요',
+  verified: '혼자 풀어 봄 · 이 원리 연습 필요',
   still_needed: '다시 확인 · 아직 연습 필요',
   resolved: '다시 확인 통과',
   pending_delayed: '다른 날 다시 확인할 차례',
@@ -59,10 +59,10 @@ export function StepReadiness({ step }: { step: StepKey }) {
   const c = CURRICULUM[step]
   const text =
     c.readiness === 'blocked'
-      ? '이 단계는 아직 직접 확인을 열지 않아요. 지금은 기출 기록으로 보이는 모습만 알려 드려요.'
+      ? '이 단계는 아직 혼자 풀어 보기를 열지 않아요. 지금은 기출 기록으로 보이는 모습만 알려 드려요.'
       : c.readiness === 'content_needed'
-        ? '이 단계의 직접 확인 문항을 준비하고 있어요. 그 전에는 아래 확인 활동으로 어디서 막혔는지 먼저 살펴봐요.'
-        : '이 단계의 직접 확인 문항이 곧 열려요. 그 전에는 아래 확인 활동을 먼저 해 봐요.'
+        ? '이 단계의 혼자 풀어 볼 문항을 준비하고 있어요. 그 전에는 아래 확인 활동으로 어디서 막혔는지 먼저 살펴봐요.'
+        : '이 단계의 혼자 풀어 볼 문항이 곧 열려요. 그 전에는 아래 확인 활동을 먼저 해 봐요.'
   return <p className={l.ready} data-testid="step-readiness" data-readiness={c.readiness}><strong>{READINESS_LABEL[c.readiness]}</strong> — {text}</p>
 }
 
