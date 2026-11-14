@@ -1,0 +1,20 @@
+{
+  "reviewer": "rv-fix2-20261114",
+  "criteria": "inquiry-v1.2",
+  "verdicts": [
+    {
+      "id": "2020#33",
+      "verdict": "pass",
+      "content_hash": "5efa0abc7d55e7e1",
+      "why": "지문 10문장 직접 계수(1 빈칸·5 At no point·6 ingenuity·8 rare metals·10 without increasing) — 기록의 문장 번호 모두 일치. 오답 1~4의 preserved(high-tech goods·green technologies·innovative technologies·limited supplies)는 각 선지에 실제로 있고 지문 화제(1·2·8·10번)와 닿으며, altered to 는 선지가 실제로 더한 부분(기능 개선·친환경화·보급·정부 정책)으로 v5 choice_analysis의 함정(무관·부분 사실·지문 밖 상식·범위 과대)과 모순 없음. m2 meaning_ko는 인용 범위 안의 부정 도치만 옮김(R7 통과). m1~m4 scope 정당. 원리의 when_not은 단순 부정이 아닌 경계. design은 관찰/가설 구분·limitation 있음. 메모(경미): 레코드의 analysis_version 칸이 4로 남아 있어 v5 결속 시 갱신 필요. 선지 3의 sentences에 5번은 근거가 약함(10번만으로 충분)."
+    },
+    {
+      "id": "2024#34",
+      "verdict": "pass",
+      "content_hash": "5af7fa7b3d553991",
+      "reviewer": "rv-fix2-carry-20261114",
+      "why": "rv-fix-20261114 의 독립 pass(f0ba49d9daebda7b) 승계 — 분석 v5→v6 은 sentence_index 와 ① 문장 번호 언급만 바뀜 · 탐구 내용 칸 동일 · v6 는 독립 3인 pass"
+    }
+  ],
+  "note": "2020#33: 탐구 자료 수정 뒤 독립 재검수 pass. 2024#34: 탐구 자료 내용은 rv-fix-20261114 의 독립 pass(분석 v5 대조 · 해시 f0ba49d9daebda7b) 그대로이고 분석 v5→v6 은 문장 번호 칸·번호 언급만 바뀜 — 번호만 바뀐 판본의 승계"
+}
