@@ -128,6 +128,11 @@ export interface TheaterBlock {
   quote: string | null
   /** 표시 상한으로 붙인 말줄임표만 매칭에서 제외한다. */
   quoteTruncated?: boolean
+  /**
+   * 오답 블록(`reject`)에서 body 앞쪽 몇 문단이 「왜 끌리나」 인가 — 나머지는 「어떻게 걸러내나」(2026-11-14 대조 화면의 라벨 구분).
+   * 내용이 맞는 선지(choiceTruth)는 끌리는 이유를 보이지 않으므로 싣지 않는다. 0 이면 싣지 않는다
+   */
+  temptingCount?: number
 }
 
 /** 블록을 만들 때 필요한 것만 — 로더의 전체 모양에 묶이지 않게 좁혀 받는다 */
@@ -235,7 +240,8 @@ export function theaterBlocks(item: TheaterSource): TheaterBlock[] {
   // 단, 긍정형 발문(「일치하는 것은?」 · 네모 어휘)은 오답이 틀린 진술이라 일반 오답처럼 그린다(2026-10-11 · 155문항).
   const choiceTruth = distractorsAreTrue(item.type_id, item.id)
   for (const d of item.distractors) {
-    const body = choiceTruth ? t(d.how_to_reject) : [...t(d.why_tempting), ...t(d.how_to_reject)]
+    const tempting = choiceTruth ? [] : t(d.why_tempting)
+    const body = choiceTruth ? t(d.how_to_reject) : [...tempting, ...t(d.how_to_reject)]
     if (!body.length && (choiceTruth || !d.trap)) continue
     out.push({
       key: `analysis:reject:${d.n}`,
@@ -246,6 +252,7 @@ export function theaterBlocks(item: TheaterSource): TheaterBlock[] {
         : [{ text: '오답', tone: 'warn' }, ...(d.trap?.trim() ? [{ text: d.trap.trim() }] : [])],
       body,
       quote: null,
+      ...(tempting.length ? { temptingCount: tempting.length } : {}),
     })
   }
 

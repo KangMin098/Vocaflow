@@ -20,7 +20,7 @@ import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
 
 import { pickApplyCandidate, rateBand, type RateBand } from './apply-candidate'
 import { judgeFirstInScope } from './entry'
-import { ITEM_ANSWER_TASK_KEY, type ItemAnswerPhase, type ItemAnswerResponse } from './item-answer'
+import { ITEM_ANSWER_TASK_KEY, parseItemAnswerResponse, type ItemAnswerPhase, type ItemAnswerResponse } from './item-answer'
 
 type Row = Record<string, unknown>
 const CHOICES = new Set([1, 2, 3, 4, 5])
@@ -204,4 +204,17 @@ export async function loadApplyCandidate(
   }
   const s = sibById.get(pick.id)
   return s ? { slug: s.slug, label: `${s.exam_label} ${s.no}번`, kind: 'type' } : null
+}
+
+/**
+ * 이 문항 · 이 단계에 남긴 내 첫 판단(고른 답 · 짚은 문장). 다시 열었을 때 「내 판단과 대조」 를 되살리는 데 쓴다.
+ * 정오 · 정답은 돌려주지 않는다 — 화면은 정답 자료를 다시 받은 뒤에 맞대어 본다. 없거나 조회 실패면 null.
+ */
+export async function loadOwnFirstAnswer(db: SupabaseClient, userId: string, itemId: string, phase: ItemAnswerPhase): Promise<{ choice: number; evidenceSentence: number | null } | null> {
+  const r = await db.from('learning_task_attempts').select('response')
+    .eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).eq('item_ref', itemId).eq('phase', phase)
+    .order('answered_at', { ascending: true }).order('id', { ascending: true }).limit(1)
+  if (r.error || !Array.isArray(r.data) || !r.data[0]) return null
+  const resp = parseItemAnswerResponse((r.data[0] as Row).response)
+  return resp ? { choice: resp.choice, evidenceSentence: resp.evidenceSentence } : null
 }

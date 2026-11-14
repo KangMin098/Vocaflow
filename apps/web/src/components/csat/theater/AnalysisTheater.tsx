@@ -83,6 +83,7 @@ import { committedOf, grade, type GateCommit, type GateKey } from '@/lib/csat/re
 import { answerWithheld, boundaryGate, gateBlocks, gatedLiveKey, type AnswerGateState } from '@/lib/csat/lecture/answer-gate'
 import { contrastOrder } from '@/lib/csat/attempts/contrast-order'
 import { criterionFormula, criterionOf, criterionTagSeed } from '@/lib/csat/attempts/criterion'
+import { paperSentenceRanges } from '@/lib/csat/attempts/paper-ranges'
 import { mergeMeaningSupport, mergeReveal, type AnswerReveal } from '@/lib/csat/lecture/answer-split'
 
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
@@ -314,7 +315,7 @@ export function AnalysisTheater({
 }: {
   initialOverview?: boolean
   /** 판단 먼저(2026-11-14) — 서버가 채점할 수 있다고 확인한 문항에만 온다. examChoice · dx = 본인 시험 기록에서 읽은 답과 그 회차. 정답은 없다 */
-  judge?: { examChoice: number | null; dx: string | null; phase: JudgePhase; src: string | null } | null
+  judge?: { examChoice: number | null; dx: string | null; phase: JudgePhase; src: string | null; prior?: { choice: number; evidenceSentence: number | null } | null } | null
   title: string
   typeName: string | null
   points: number | null
@@ -410,7 +411,9 @@ export function AnalysisTheater({
   const [judging, setJudging] = useState(false)
   const [judgePending, setJudgePending] = useState(false)
   const [judgeError, setJudgeError] = useState<string | null>(null)
-  const [judged, setJudged] = useState<JudgeOutcome | null>(null)
+  const [judgedNow, setJudged] = useState<JudgeOutcome | null>(null)
+  // 판단 칸에서 짚은 문장 — 원문 열에 그 문장을 표시한다
+  const [judgeSentence, setJudgeSentence] = useState<number | null>(null)
   const judgeMutation = useRef<{ key: string; id: string; sec: number; answeredAt: string } | null>(null)
   // 판단 단계를 닫는 일(건너뛰기 · 확정)은 세션마다 한 번 — 같은 열람을 두 번 남기지 않는다
   const judgeClosed = useRef(false)
@@ -441,6 +444,21 @@ export function AnalysisTheater({
   const v3Pairs = merged?.v3Pairs ?? initialV3Pairs
   const inquiry = merged?.inquiry ?? initialInquiry
   const gate = merged?.gate ?? initialGate
+  // 판단 결과 — 방금 확정한 것이 먼저. 전에 판단을 남긴 문항을 다시 열었으면(judge.prior) 정답 자료를 다시 받은 뒤 그 판단을 정답과 맞대어 되살린다
+  const priorAnswer = judge?.prior ?? null
+  const judged = useMemo<JudgeOutcome | null>(
+    () => judgedNow ?? (revealed && priorAnswer && gate.answer != null
+      ? {
+          stored: true,
+          isCorrect: priorAnswer.choice === gate.answer,
+          choice: priorAnswer.choice,
+          evidenceSentence: priorAnswer.evidenceSentence,
+          evidenceMatch: priorAnswer.evidenceSentence == null || !gate.evidence.length ? null : gate.evidence.includes(priorAnswer.evidenceSentence),
+          mainDistractor: skipMain,
+        }
+      : null),
+    [judgedNow, revealed, priorAnswer, gate, skipMain],
+  )
   // T-0145 판단 도구(interaction34)는 선택 상태를 자식 안에 둔다 — 정답 공개 뒤에는 장면을 옮겨도 패널을 마운트한 채 숨겨
   // 학습자가 고른 범위 · 조건 · 비교 쌍 · 설계 선택을 보존한다(연결 계약 C7 · T-0152 R152-01). 공개 전에는 도구가 안내만 그리므로 유지할 상태가 없다
   const keepTools = Boolean(revealed && inquiry?.v3?.interaction34)
@@ -559,7 +577,7 @@ export function AnalysisTheater({
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
       // 남긴다(viewed_first · 시도 없음). 같은 문항의 Practice · 확인 과제가 독립 수행으로 잘못 세지지 않게 한다.
       //   판단 먼저(2026-11-14): 채점 가능한 문항은 열람 전에 판단을 받는다 — 그동안은 공개로 남기지 않는다(건너뛰기 · 정답 요청 시점으로 옮김)
-      if (s.stage === 'open' && judge && !initialOverview) {
+      if (s.stage === 'open' && judge && !judge.prior && !initialOverview) {
         sync(record, s.id)
         judgeClosed.current = false
         setJudging(true)
@@ -605,6 +623,7 @@ export function AnalysisTheater({
     judgeClosed.current = true
     setJudging(false)
     setJudgeError(null)
+    setJudgeSentence(null)
     const id = session?.id
     if (!id) return
     void persist((r) => revealSession(r, id, 'viewed_first', null, Date.now())).then((res) => {
@@ -655,6 +674,7 @@ export function AnalysisTheater({
       setJudging(false)
       // 대조를 연다 — 틀렸으면 내가 고른 선지부터, 맞혔으면 정답 근거부터 왼쪽에 비춘다
       setContrastPick(body.isCorrect === true ? body.reveal.gate.answer : body.choice)
+      setJudgeSentence(null)
       setContrastFolded(false)
       setContrast(true)
     } catch {
@@ -1156,6 +1176,15 @@ export function AnalysisTheater({
       setContrast(true)
     })
   }
+  // 전에 판단을 남긴 문항 — 「내 판단과 대조 다시 보기」: 정답 자료를 다시 받아(노출 원장에 한 줄) 내 선택부터 대조를 연다
+  const reopenContrast = () => {
+    void requestReveal('judgment_scene').then((ok) => {
+      if (!ok) return
+      setContrastPick(priorAnswer?.choice ?? null)
+      setContrastFolded(false)
+      setContrast(true)
+    })
+  }
   const contrastPlan = useMemo(
     () => contrastOrder({ skipped: judged == null, choice: judged?.choice ?? null, correct: judged?.isCorrect ?? null, answer: revealed ? gate.answer : null, mainDistractor: judged ? judged.mainDistractor : skipMain }),
     [judged, revealed, gate.answer, skipMain],
@@ -1409,6 +1438,9 @@ export function AnalysisTheater({
   // 대조에서 고른 선지가 기대는 문장(0부터) — 자리를 못 찾은 선지면 비추지 않는다
   const contrastSentences = contrast && contrastPick != null ? map?.placements.find((x) => x.id === (contrastPick === gate.answer ? 'answer' : `reject:${contrastPick}`))?.sentences ?? [] : []
   const contrastFocus = contrastSentences.length ? contrastSentences : null
+  // 원문 열(기기 문제지 글자) 위 문장 표시 — 판단 중에는 짚은 문장, 대조 중에는 고른 선지가 기대는 문장. 문제지가 없으면 비어 있다
+  const flowSentences = judging ? (judgeSentence != null ? [judgeSentence] : []) : contrast && contrastFocus ? contrastFocus : []
+  const flowRanges = paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), flowSentences)
   const mapFocus = checkFocus ?? (msActive ? (msMapOk && msSpeak.length ? msSpeak.map((n) => n - 1) : msMapOk && !msChip && msFocus.length ? msFocus.map((n) => n - 1) : null) : v3Linkable && v3Evidence ? v3Evidence.sentences.map((n) => n - 1) : null)
   const focusSummary = checkFocus ? checkFocus.map((n) => n + 1) : msActive ? (msMapOk && msFocus.length ? msFocus : []) : v3Linkable && v3Evidence ? v3Evidence.sentences : []
   // 이해 확인 「선택한 N번 문장 지도에서 보기」 — 명시적으로 누를 때만. 감춘 지도 · 없는 지도 · 문장 수 불일치 · 범위 밖이면 비추지 않는다.
@@ -1681,7 +1713,7 @@ export function AnalysisTheater({
             <span className={styles.railTime}>{examLabel}</span>
           </p>
           <div className={styles.stream}>
-            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} mark={paperMarkReq} />
+            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} highlights={flowRanges.length ? flowRanges : undefined} mark={paperMarkReq} />
           </div>
           {/* 문항 단위 행동 — 「마치기」 는 열람 종료이지 이해 판정이 아니다 */}
           <div className={styles.itemActions} data-testid="workspace-actions">
@@ -1729,11 +1761,21 @@ export function AnalysisTheater({
                 error={judgeError}
                 onSubmit={(c) => void submitJudge(c)}
                 onSkip={skipToContrast}
+                onSentence={setJudgeSentence}
               />
             </div>
           ) : null}
           {/* 판단 중에는 분석 판 · 장면 도크를 그리되 숨긴다(선택 · 스크롤 상태를 지우지 않고, 보조 기술 · 키보드에서도 빠진다) */}
           <div className={styles.mainInner} hidden={judging}>
+          {priorAnswer && !revealed && !judging ? (
+            // 전에 판단을 남긴 문항 — 정답은 아직 받지 않았다. 내 판단과 대조를 다시 여는 길을 첫 줄에 둔다
+            <p className={`${styles.judgePrior} break-keep`} data-testid="judge-prior">
+              <span>전에 <b>{CIRCLED[priorAnswer.choice]}</b> 를 골랐던 문항이에요</span>
+              <button type="button" onClick={reopenContrast} disabled={revealState === 'pending'} data-testid="judge-prior-open">
+                {revealState === 'pending' ? '여는 중…' : '내 판단과 대조 다시 보기'}
+              </button>
+            </p>
+          ) : null}
           {judged ? (
             // 판단 결과 한 줄 — 색이 아니라 글로 말한다. 저장되지 않은 판단(이미 해설을 본 문항)은 그렇다고 알린다
             <p className={`${styles.judgeResult} break-keep`} role="status" data-testid="judge-result" data-correct={judged.isCorrect} data-stored={judged.stored}>

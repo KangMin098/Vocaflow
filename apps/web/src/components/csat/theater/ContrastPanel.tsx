@@ -30,6 +30,9 @@ const HEAD: Record<ContrastBlock['kind'], string> = {
   main: '많이 고른 선지',
 }
 
+/** 분석 글에 남은 마크다운 굵게 표시(`**…**`)는 기호만 걷어 낸다 — 글자는 그대로 */
+const plain = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '$1')
+
 const sentenceText = (xs: number[]) => (xs.length ? `${xs.map((n) => n + 1).join(' · ')}번째 문장` : null)
 
 export function ContrastPanel({
@@ -72,19 +75,25 @@ export function ContrastPanel({
                 ? `${outcome.evidenceSentence + 1}번째 문장을 짚었어요. 이 문항은 정답 근거의 위치를 찾지 못해 견줄 수 없어요.`
                 : outcome.evidenceMatch
                   ? `${outcome.evidenceSentence + 1}번째 문장을 짚었고, 정답 근거도 그 문장이에요.`
-                  : `${outcome.evidenceSentence + 1}번째 문장을 짚었는데, 정답 근거는 ${where ?? '다른 자리'}예요.`}
+                  : `${outcome.evidenceSentence + 1}번째 문장을 짚었는데, 정답 근거는 ${where ? `${where}이에요` : '다른 자리예요'}.`}
           </p>
         ) : null}
         {src?.body.length ? (
-          src.body.map((t, i) => (
-            <p key={i} className="break-keep">
-              {t}
-            </p>
-          ))
+          src.body.map((t, i) => {
+            // 오답 블록은 앞쪽이 「왜 끌리나」, 뒤쪽이 「어떻게 걸러내나」 — 각 묶음의 첫 문단에만 라벨을 단다
+            const n = !isAnswer ? src.temptingCount ?? 0 : 0
+            const label = isAnswer ? null : n > 0 && i === 0 ? '왜 끌리나' : n > 0 && i === n && src.body.length > n ? '어떻게 걸러내나' : null
+            return (
+              <p key={i} className="break-keep" data-part={isAnswer ? undefined : i < n ? 'tempting' : 'reject'}>
+                {label ? <b className={styles.contrastLabel}>{label}</b> : null}
+                {plain(t)}
+              </p>
+            )
+          })
         ) : (
           <p className="break-keep">{isAnswer ? '이 문항은 정답 근거 설명이 아직 없어요.' : '이 선지는 검수된 설명이 아직 없어요.'}</p>
         )}
-        {src?.quote ? <blockquote>{src.quote}</blockquote> : null}
+        {src?.quote ? <blockquote>{plain(src.quote)}</blockquote> : null}
         {where ? <p className={styles.contrastWhere}>{isAnswer ? '근거 자리' : '지문에서 걸리는 자리'} · {where}</p> : null}
       </>
     )

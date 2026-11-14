@@ -34,7 +34,7 @@ describe('판단 먼저 — 화면 계약', () => {
   })
 
   it('판단을 받는 문항은 여는 순간에 공개로 남기지 않는다', () => {
-    const open = between(theater, "if (s.stage === 'open' && judge && !initialOverview) {", "} else if (s.stage === 'open') {")
+    const open = between(theater, "if (s.stage === 'open' && judge && !judge.prior && !initialOverview) {", "} else if (s.stage === 'open') {")
     expect(open).toContain('setJudging(true)')
     expect(open).not.toContain('revealSession')
     expect(open).not.toContain('sendReveal')
@@ -47,7 +47,11 @@ describe('판단 먼저 — 화면 계약', () => {
 
   it('페이지가 화면에 넘기는 judge 에는 정답이 없다', () => {
     const judge = between(page, 'const judge = judgeable ?', '\n')
-    expect(judge).toBe('const judge = judgeable ? { examChoice, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src } : null')
+    expect(judge).toBe('const judge = judgeable ? { examChoice, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior } : null')
+    // prior 는 내가 고른 답 · 짚은 문장뿐 — 정오 · 정답은 서버 로더가 돌려주지 않는다
+    const loader = between(read('src/lib/csat/attempts/answer-server.ts'), 'export async function loadOwnFirstAnswer', '\n}\n')
+    expect(loader).toContain('return resp ? { choice: resp.choice, evidenceSentence: resp.evidenceSentence } : null')
+    expect(loader).not.toMatch(/is_correct|csat_items|answer\b(?!ed_at)/)
     expect(judge).not.toContain('item.answer')
   })
 })
