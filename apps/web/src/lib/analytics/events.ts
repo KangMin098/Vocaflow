@@ -292,6 +292,25 @@ export type PublicEvent =
       props: { relation: 'same_principle' | 'contrast' }
     }
   /**
+   * 판단 먼저(2026-11-14 · DB 허용 목록 `20261114190000_funnel_events_judge_first_events`).
+   * 판단 확정에 서버가 채점 · 저장 응답을 준 뒤. 적용 · 재확인 제출도 이 이름이고 `phase` 로 가른다.
+   * 문항 id · 답 번호 · 문장 번호는 싣지 않는다(D3).
+   */
+  | {
+      name: 'csat_judge_submitted'
+      props: { phase: 'practice' | 'transfer' | 'delayed'; origin: 'app' | 'exam'; correct: boolean; evidence_picked: boolean; stored: boolean; sec: number }
+    }
+  /** 판단 먼저 — 판단 없이 해설을 열었다(바로 해설 보기 단추 · 판단 중 한눈에 분석 · 강의 경로 선택) */
+  | {
+      name: 'csat_judge_skipped'
+      props: { phase: 'practice' | 'transfer' | 'delayed'; via: 'button' | 'overview' | 'lecture' }
+    }
+  /** 판단 먼저 — 대조 판이 열렸다. reopened = 전에 판단한 문항을 다시 열어 되살린 대조 */
+  | {
+      name: 'csat_contrast_viewed'
+      props: { case: 'wrong' | 'correct' | 'skipped'; reopened: boolean }
+    }
+  /**
    * 어느 입구로 들어왔나 — 상시 메뉴(menu: 내 학습 지도 · 기출 탐구, v3 M1) · 서가 목적 조건(purpose) ·
    * 옛 목적별 · 유형별 · 회차별(need · type · exam — 옛 URL 에서만 남는다) ·
    * 기출 찾기 팝업(finder — 어디서 열었고 어떻게 닫았나. 검색어 · 문항 id · 주소는 싣지 않는다 · 2026-10-13).
@@ -689,6 +708,9 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_review_scheduled: true,
   csat_principle_saved: true,
   csat_transfer_submitted: true,
+  csat_judge_submitted: true,
+  csat_judge_skipped: true,
+  csat_contrast_viewed: true,
   csat_path_chosen: true,
   csat_item_back: true,
   csat_dx_viewed: true,
