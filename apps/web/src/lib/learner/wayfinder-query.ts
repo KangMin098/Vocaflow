@@ -24,6 +24,7 @@ import { cache } from 'react'
 import { fetchGrowthStats } from '@/lib/learner/growth-stats'
 import { fetchLevelReach, type LevelReach } from '@/lib/learner/library-reach'
 import { forecastMemory, type MemoryForecast } from '@/lib/learner/memory-forecast'
+import type { CauseFocus } from '@/lib/learner/dcp'
 import { fetchTodayPrescription } from '@/lib/learner/prescription-actions'
 import { buildTodayBlocks } from '@/lib/learner/today-blocks'
 import {
@@ -50,6 +51,8 @@ export interface WayfinderData {
   forecast: MemoryForecast
   past: WayfinderPast
   counts: { attention: number; fresh: number }
+  /** 구문 연습의 반복 오답 원인(최근 14일 같은 원인 2회 이상 · 처방 조회가 이미 읽은 값 — 추가 조회 없음) */
+  causeFocus?: CauseFocus | null
 }
 
 /** 아무 데이터도 못 읽었을 때의 예보 — 지어내지 않고 빈 곡선을 준다. */
@@ -115,5 +118,6 @@ export const fetchWayfinder = cache(async (): Promise<WayfinderData | null> => {
       attention: (growth?.memory.risk ?? 0) + (growth?.memory.shaky ?? 0),
       fresh: growth?.memory.fresh ?? 0,
     },
+    causeFocus: prescription?.causeFocus ?? null,
   }
 })

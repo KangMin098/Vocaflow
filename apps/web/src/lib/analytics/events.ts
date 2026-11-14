@@ -175,6 +175,14 @@ export type PublicEvent =
       name: 'wayfinder_cta_clicked'
       props: { phase: 'undiagnosed' | 'ready' | 'moving' | 'complete'; done: number }
     }
+  /**
+   * `/hub` 의 반복 오답 원인 한 줄을 눌렀다(2026-11-14 · 트랙 B 지시 #13) — 원인을 알린 문장이 연습으로 이어지는가.
+   * 속성은 닫힌 열거형뿐(원인 5종 · 목적지 블록 2종).
+   */
+  | {
+      name: 'hub_cause_clicked'
+      props: { cause: 'vocab' | 'parsing' | 'structure' | 'inference' | 'timing'; block: 'review' | 'syntax' }
+    }
   // 은퇴(2026-09-17) — `csat_overlay_loaded` · `_located` · `_answered` · `_revealed` ·
   // `csat_drill_answered` · `_finished`. 보내던 화면(`/csat/overlay` · `/csat/drill`)을 학습자 재설계로
   // 걷었다(docs/csat-learner/DECISIONS.md D8). 같은 질문은 `csat_paper_read` · `csat_session_*` 이 받는다.
@@ -688,6 +696,7 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   hub_promo_clicked: true,
   wayfinder_opened: true,
   wayfinder_cta_clicked: true,
+  hub_cause_clicked: true,
   csat_evidence_opened: true,
   csat_atlas_scoped: true,
   csat_plan_speed_set: true,
