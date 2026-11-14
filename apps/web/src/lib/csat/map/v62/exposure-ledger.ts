@@ -52,12 +52,17 @@ export async function loadExposureLedger(db: SupabaseClient, userId: string, can
   // (2026-11-14 화면 확인: 1,012행 계정에서 원장 전체가 error 가 됐다). 이어 읽기가 실패하면 그대로 두어 아래의 잘림 판정이 error 를 낸다.
   if (!p6.error && Array.isArray(p6.data) && typeof p6.count === 'number' && p6.count > p6.data.length && p6.count < LIMIT) {
     try {
-      // 첫 읽기는 정렬이 없어 이어 붙이면 겹치거나 빠질 수 있다 — 정렬된 쪽으로 처음부터 다시 채운다
+      // 첫 읽기는 정렬이 없어 이어 붙이면 겹치거나 빠질 수 있다 — 고유 키(id) 커서로 처음부터 다시 채운다(OFFSET 페이징 아님)
       const ordered: unknown[] = []
+      let cursor: number | null = null
       while (ordered.length < p6.count) {
-        const page = await db.from('learning_exposures').select('item_ref' + (historical ? ', received_at' : '')).eq('user_id', userId).order('received_at', { ascending: true }).order('item_ref', { ascending: true }).range(ordered.length, ordered.length + 999)
+        const q = db.from('learning_exposures').select('id, item_ref' + (historical ? ', received_at' : '')).eq('user_id', userId).order('id', { ascending: true }).limit(1000)
+        const page: { data: unknown; error: unknown } = await (cursor === null ? q : q.gt('id', cursor))
         if (page.error || !Array.isArray(page.data) || page.data.length === 0) break
         ordered.push(...(page.data as unknown[]))
+        const last: number = Number((page.data.at(-1) as { id: unknown }).id)
+        if (!Number.isFinite(last)) break
+        cursor = last
       }
       if (ordered.length === p6.count) (p6 as { data: unknown }).data = ordered
     } catch {
