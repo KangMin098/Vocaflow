@@ -624,9 +624,10 @@ export function AnalysisTheater({
     void persist((r) => stepSession(r, id, cursor, Date.now()))
   }, [cursor, session])
   // 판단 없이 해설을 연다 — 이 열람은 「해설을 먼저 본」 공개(viewed_first · 시도 없음)다. 기기 기록과 서버 전송을 같은 시점에
-  const skipJudge = () => {
+  const skipJudge = (via: 'button' | 'overview' | 'lecture' = 'lecture') => {
     if (!judging || judgeClosed.current) return
     judgeClosed.current = true
+    track({ name: 'csat_judge_skipped', props: { phase: judge?.phase ?? 'practice', via } })
     setJudging(false)
     setJudgeError(null)
     setJudgeSentence(null)
@@ -674,6 +675,7 @@ export function AnalysisTheater({
       }
       setJudged({ stored: body.stored === true, isCorrect: body.isCorrect === true, choice: body.choice, evidenceSentence: body.evidenceSentence ?? null, evidenceMatch: body.evidenceMatch ?? null, mainDistractor: body.mainDistractor ?? null })
       judgeClosed.current = true
+      track({ name: 'csat_judge_submitted', props: { phase: judge?.phase ?? 'practice', origin: judge?.dx ? 'exam' : 'app', correct: body.isCorrect === true, evidence_picked: c.evidenceSentence != null, stored: body.stored === true, sec: m.sec } })
       setApplyNext(body.apply ?? null)
       setRevealed(body.reveal)
       setAnswerConsent(true)
@@ -1089,7 +1091,7 @@ export function AnalysisTheater({
   const [lecturePath, setLecturePath] = useState<'self' | 'full' | 'until' | null>(null)
   // 판단 중에 한눈에 분석을 열거나 강의 경로를 골랐다 — 분석 · 대본을 보게 되므로 그 시점에 「해설 먼저」 로 닫는다(건너뛰기와 같은 기록)
   useEffect(() => {
-    if (judging && (overview || lecturePath != null)) skipJudge()
+    if (judging && (overview || lecturePath != null)) skipJudge(overview ? 'overview' : 'lecture')
     // skipJudge 는 렌더마다 새로 만들어진다 — 조건 값만 본다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [judging, overview, lecturePath])
@@ -1175,7 +1177,7 @@ export function AnalysisTheater({
   }
   // 「바로 해설 보기」 — 열람을 viewed_first 로 남기고 정답 자료를 받아 대조(정답 근거부터)를 연다. 정답을 못 받으면 기존 장면 화면
   const skipToContrast = () => {
-    skipJudge()
+    skipJudge('button')
     void requestReveal('judgment_scene').then((ok) => {
       if (!ok) return
       setContrastFolded(false)
@@ -1202,7 +1204,11 @@ export function AnalysisTheater({
   const contrastOn = contrast && Boolean(revealed) && !withheld
   // 대조가 열리면 초점을 그 판으로 옮긴다(누른 단추가 사라지므로 문서 밖으로 빠지지 않게)
   useEffect(() => {
-    if (contrastOn) contrastRef.current?.focus()
+    if (!contrastOn) return
+    contrastRef.current?.focus()
+    track({ name: 'csat_contrast_viewed', props: { case: judged ? (judged.isCorrect ? 'correct' : 'wrong') : 'skipped', reopened: judgedNow == null && judged != null } })
+    // 열릴 때 한 번만 — 그 뒤 판단 결과 객체가 바뀌어도 다시 보내지 않는다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [contrastOn])
   // 추천 다음 장면 — 자료가 있는 장면만 잇는다(없는 장면으로 보내 빈 판을 보이지 않는다)
   const nextSceneId = availableScenes ? nextAvailableScene(scene, availableScenes) : nextScene(scene)
@@ -1774,6 +1780,7 @@ export function AnalysisTheater({
                 onSubmit={(c) => void submitJudge(c)}
                 onSkip={skipToContrast}
                 onSentence={setJudgeSentence}
+                paperReady={paperStatus === 'ready'}
               />
             </div>
           ) : null}

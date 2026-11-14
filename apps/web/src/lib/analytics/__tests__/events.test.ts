@@ -160,6 +160,10 @@ describe('허용 이벤트 목록', () => {
     'csat_review_scheduled',
     'csat_principle_saved',
     'csat_transfer_submitted',
+    // 2026-11-14 — 판단 먼저 3종(DB 허용 목록 20261114190000_funnel_events_judge_first_events)
+    'csat_judge_submitted',
+    'csat_judge_skipped',
+    'csat_contrast_viewed',
     'csat_path_chosen',
     'csat_item_back',
     'csat_dx_viewed',
