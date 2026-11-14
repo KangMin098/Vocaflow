@@ -58,7 +58,7 @@ for (const width of [1280, 1440]) {
     const kind = await page.getByTestId('home-suggest').getAttribute('data-kind')
     expect(KINDS).toContain(kind)
     await expect(page.getByTestId('home-map')).toBeVisible()
-    await expect(page.getByTestId('home-mine').getByRole('link')).toHaveCount(5)
+    await expect(page.getByTestId('home-mine').getByRole('link')).toHaveCount(6) // 이어서 · 기록 · 진단 · 공식 · 연습 · 기출 해부(해부 입구가 레일에 더해졌다)
     await expect(page.getByTestId('home-explore-go')).toHaveAttribute('href', '/csat/browse')
 
     // ① 레일 — 두 메뉴만 · 지도 홈에서는 「내 학습 지도」 가 켜짐

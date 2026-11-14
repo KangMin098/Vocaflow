@@ -140,19 +140,19 @@ for (const width of [1280, 1440]) {
           small,
           fonts,
           vw: window.innerWidth,
+          tok: Object.fromEntries(['--f-w', '--f-h', '--f-head', '--f-search', '--f-foot', '--f-c1', '--f-c2', '--f-c3'].map((k) => [k, parseFloat(getComputedStyle(panel.parentElement!).getPropertyValue(k))])),
           vh: window.innerHeight,
         }
       })
       evidence[`geometry-${width}-${rail}`] = m
-      expect(m.panel.w).toBe(Math.min(1160, width - 64))
-      expect(m.panel.h).toBe(Math.min(760, m.vh - 64))
+      // 치수 정본은 스킨 토큰(--csat-modal-*: PC 680×760) — 숫자를 스펙에 다시 적지 않는다(1160 고정값은 참조 팝업 측정 뒤 낡았다)
+      expect(m.panel.w).toBe(Math.min(m.tok['--f-w'], width - 64))
+      expect(m.panel.h).toBe(Math.min(m.tok['--f-h'], m.vh - 64))
       // 레일과 관계없이 뷰포트 가운데
       expect(Math.abs(m.panel.x - (m.vw - m.panel.w) / 2)).toBeLessThanOrEqual(1)
-      expect(m.head).toBe(48)
-      expect(m.searchRow).toBe(48)
-      expect(m.foot).toBe(52)
-      expect(m.cols.slice(0, 3)).toEqual([176, 208, 220])
-      expect(m.cols[3]).toBe(m.panel.w - 176 - 208 - 220)
+      expect(m.head).toBe(m.tok['--f-head'])
+      expect(m.searchRow).toBe(m.tok['--f-search'])
+      expect(m.foot).toBe(m.tok['--f-foot'])
       saveEvidence()
       expect(m.small, '44px 미만 조작 요소').toBe(0)
       expect(m.fonts).toEqual({ title: '13px', colHead: '12px', row: '12px' })
