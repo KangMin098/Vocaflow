@@ -63,6 +63,20 @@ describe('기출 풀이 근거 판정', () => {
     expect(pastItemEvidence(E2, crit(E2), base, AT)?.status).toBe('pending_delayed')
     expect(pastItemEvidence(E2, crit(E2), [...base, ans('2022#31', 'R-BLANK', true, '2026-11-05T01:00:00Z')], AT)?.status).toBe('resolved')
   })
+  it('최근 6문항 창: 한 회차 7문항 중 2 틀림 = 확정(같은 시각의 답안은 가르지 않는다)', () => {
+    const at = '2026-11-05T02:00:00Z'
+    const rows = [20, 22, 23, 24, 41, 40, 18].map((no, i) => ans(`2025#${no}`, 'R-GIST', i !== 0 && i !== 3, at, { source: 'exam_response' }))
+    expect(pastItemEvidence(R5, crit(R5), rows, AT)).toMatchObject({ status: 'verified', items: 7, wrong: 2, recentWrong: 2 })
+  })
+  it('최근 6문항 창: 35문항 중 초반 2 틀림 = 확정 아님 — 창 밖의 막힌 문항은 기록 수에만', () => {
+    const rows = Array.from({ length: 35 }, (_, i) => ans(`E${i}#22`, 'R-GIST', i >= 2, new Date(Date.parse('2026-09-01T01:00:00Z') + i * 86_400_000).toISOString()))
+    expect(pastItemEvidence(R5, crit(R5), rows, AT)).toMatchObject({ status: 'unverified', items: 35, wrong: 2, recentWrong: 0, uncertain: false })
+    expect(asIsMap({ asOf: AT.toISOString(), sessions: [], axisProxy: null, checks: [], attempts: [], pastItems: rows }).tasks[R5]).toMatchObject({ status: 'checking', reason: 'past_item_checking' })
+  })
+  it('최근 6문항 창: 창 안 1문항 + 창 밖 1문항 = 불확실', () => {
+    const rows = Array.from({ length: 10 }, (_, i) => ans(`F${i}#22`, 'R-GIST', i !== 0 && i !== 8, new Date(Date.parse('2026-10-01T01:00:00Z') + i * 86_400_000).toISOString()))
+    expect(pastItemEvidence(R5, crit(R5), rows, AT)).toMatchObject({ status: 'unverified', wrong: 2, recentWrong: 1, uncertain: true })
+  })
   it('관찰 제한 항목(E3 · R2)은 기출 풀이로도 요구를 확정하지 않는다 — 기록 수만', () => {
     const e = pastItemEvidence('e.option_correspondence', crit('e.option_correspondence'), [
       ans('2024#26', 'R-FACT', false, '2026-11-01T01:00:00Z'), ans('2024#27', 'R-NOTICE', false, '2026-11-02T01:00:00Z'), ans('2024#25', 'R-CHART', false, '2026-11-03T01:00:00Z'),

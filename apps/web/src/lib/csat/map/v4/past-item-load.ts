@@ -5,7 +5,8 @@
 //   · 시험 답안: 실제 응시(live)이고 입력 신뢰도를 통과한 기록만. 다시 푼 기출(retake)은 이미 본 문항이라 뺀다.
 //     시험의 진단 반영 여부(csat_exams.diagnosis_ready)는 보지 않는다 — 문항 단위 사실(정오)은 반영 전 회차도 쓴다(영역 관찰 경로는 그대로).
 //   · 보류 시험(embargo)의 문항은 두 출처 모두에서 뺀다. 듣기(1~17)는 항목이 보류라 싣지 않는다.
-//   · 건너뛴 열람 · 합성 계정 · 도움 뒤 풀이는 loadItemAnswers 가 이미 뺐다.
+//   · 건너뛴 열람 · 도움 뒤 풀이는 저장되지 않거나 loadItemAnswers 가 뺀다. 같은 문항 · 같은 단계의 두 번째 제출은 저장되지 않는다(공통 계약 §2).
+//   · 합성 계정 본인의 기록은 돌아온다 — 본인 지도에는 쓰고(기존 확인 과제 판정과 같다), 여러 학습자를 모으는 지표 조회(B11)에서 뺀다.
 // 조회 실패는 error 로 알린다 — 빈 목록(풀지 않음)으로 바꾸지 않는다.
 
 import 'server-only'
@@ -14,7 +15,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { loadItemAnswers, type ItemAnswer } from '../../attempts/item-answer'
 import { selectByChunks } from '../../diagnosis/fetch'
-import { embargoedExamIds } from '../../embargo-gate'
+import { embargoedExamIds } from '@/lib/csat/embargo-gate'
 
 import type { AsIsSession } from './as-is'
 import type { PastItemAnswer } from './past-item-evidence'
