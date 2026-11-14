@@ -1,0 +1,17 @@
+/* apps/web/src/components/csat/home/today.module.css — 「오늘 할 일」: 선으로 나눈 한 줄 목록(카드 · 칩 반복 없음) */
+.panel { min-width: 0; padding: 4px 0 20px; }
+.heading { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--t1); }
+.note { margin: 6px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--t2); }
+.inline { display: inline-flex; align-items: center; min-height: 44px; color: var(--t1); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.list { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--bd); }
+.row { border-bottom: 1px solid var(--bd); }
+.link { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px; padding: 6px 4px; color: var(--t1); text-decoration: none; }
+.link:hover { background: var(--bg2, transparent); }
+.link:hover .title { text-decoration: underline; text-underline-offset: 3px; }
+.link:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; border-radius: 4px; }
+.kind { font-size: 12.5px; color: var(--t2); }
+.title { min-width: 0; font-size: 14.5px; }
+.sub { color: var(--t2); }
+.arrow { color: var(--t2); }
+.row[data-first='true'] .kind { color: var(--t1); font-weight: 700; }
+.row[data-first='true'] .title { font-weight: 700; }

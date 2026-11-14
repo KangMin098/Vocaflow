@@ -26,6 +26,7 @@ import { redirect } from 'next/navigation'
 import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavailable'
 import type { NeedId } from '@/components/csat/home/CsatRail'
 import { HomeLanding } from '@/components/csat/home/HomeLanding'
+import { TodayPanel } from '@/components/csat/home/TodayPanel'
 import { MapScreen } from '@/components/csat/diagnosis/map/MapScreen'
 import { SpaceScreen } from '@/components/csat/space/SpaceScreen'
 import { learnerSession, loadHomeDiagnosis } from '@/lib/csat/diagnosis/learner'
@@ -34,6 +35,10 @@ import { mapProgressOf, type MapProgress } from '@/lib/csat/map/home-progress'
 import { homeFocusOf, homeMapStateOf } from '@/lib/csat/map/v62/home-focus'
 import { parseMapReturn, returnQueryOf, type MapReturnCtx } from '@/lib/csat/map-return'
 import { loadMapPage, type MapPageData } from '@/lib/csat/map/load'
+import { loadCsatToday } from '@/lib/csat/map/today-load'
+import { readExposures } from '@/lib/csat/bridge/exposure-reader'
+import { loadTypeNames } from '@/lib/csat/diagnosis/report'
+import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { itemTypeMap, railExams } from '@/lib/csat/rail-data'
 import { spaceHeadline } from '@/lib/csat/space-model'
@@ -90,8 +95,10 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
   const exams = await railExams()
   let map: MapLoadState = 'preparing'
   let mapData: MapPageData | null = null
+  const admin = createAdminClient() as unknown as SupabaseClient
+  const now = new Date()
   try {
-    mapData = await loadMapPage(createAdminClient() as unknown as SupabaseClient, userId, new Date())
+    mapData = await loadMapPage(admin, userId, now)
     // 보류 판정 실패는 오류(기록 0 으로 삼키지 않는다) · 보류 시험 기록은 권한 · 보류 안내
     // T-0079 — 지도와 같은 필수 원장 판정(T-0078) 포함 · 못 읽음은 오류 카드(기록 없음으로 안내하지 않는다)
     map = homeMapStateOf(mapData)
@@ -114,6 +121,11 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
       console.error('[csat-home map progress]', e)
     }
   }
+  // 오늘 할 일 — 지도를 못 읽었으면(error) 싣지 않는다(지도 오류 카드가 말한다). 해설 열람 원장은 학습자 세션으로 읽는다(RLS 본인 행)
+  const today = map === 'error' ? null : await loadCsatToday(admin, userId, mapData, now, {
+    exposures: async () => { const r = await readExposures((await createClient()) as unknown as SupabaseClient); return r.status === 'ok' ? r.rows : r.status === 'not_installed' ? [] : null },
+    typeNames: () => loadTypeNames(admin),
+  })
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} />
+  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today ? <TodayPanel today={today} /> : null} />
 }
