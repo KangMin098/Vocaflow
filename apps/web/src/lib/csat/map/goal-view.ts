@@ -16,6 +16,11 @@ export function gradeOf(raw: number): number {
   const s = Math.max(0, Math.min(100, raw))
   return s >= 90 ? 1 : Math.min(9, 10 - Math.floor(s / 10))
 }
+/** 목표 등급 → 목표 점수(고정 환산 · 2026-11-14 사용자 지시): 그 등급의 최저 원점수. 1등급 90 · 2등급 80 … 8등급 20 · 9등급 0. 예측 변환이 아니다 */
+export function gradeMinScore(grade: number): number {
+  if (!Number.isInteger(grade) || grade < 1 || grade > 9) throw new Error('등급은 1~9 정수다')
+  return grade === 9 ? 0 : (10 - grade) * 10
+}
 /** 그 등급의 원점수 구간(「80~89점」) — 1등급은 「90점 이상」 */
 export function gradeBand(grade: number): string {
   if (grade === 1) return '90점 이상'
