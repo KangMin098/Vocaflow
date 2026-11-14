@@ -107,6 +107,8 @@ export function WorkspaceContent({ row, view, data, past, goal, reason, tab, onP
 }) {
   const plan = view.plans[row.id] ?? null
   const coreTp = row.core[0] ? plan?.tasks.find(t => t.task === row.core[0]) ?? null : null
+  // 이번에 열 수 있는 기출 문항 — 묶음의 중심 · 지원 항목에 걸린 안 본 기출 문항(중복 문항은 한 번)
+  const pastOpen = new Set([...row.core, ...row.support].flatMap((t) => (data.v4?.pastItemTargets?.[t] ?? []).map((x) => x.itemRef))).size
   return <>
       {returned && returned.lines.length > 0 && (
         <section className={p.card} aria-labelledby="ws-return-h" data-testid="ws-return-summary" data-task={returned.task} role="status">
@@ -117,7 +119,7 @@ export function WorkspaceContent({ row, view, data, past, goal, reason, tab, onP
       {tab === 'plan' && plan ? (
         <div id="umap-plan" className={u.planInModal} data-testid="umap-plan" data-ws={row.id}>
           {/* 묶음마다 다른 인스턴스 — 다른 묶음 저장의 늦은 응답 · 초안이 지금 묶음을 덮지 않는다 */}
-          <PlanSection key={row.id} view={plan} reason={reason} past={past} saved={data.v4?.saved ?? null} viewer={data.v4?.viewer ?? 'anon'} goal={goal} />
+          <PlanSection key={row.id} view={plan} reason={reason} past={past} saved={data.v4?.saved ?? null} viewer={data.v4?.viewer ?? 'anon'} goal={goal} pastOpen={past ? 0 : pastOpen} />
         </div>
       ) : (
         <>

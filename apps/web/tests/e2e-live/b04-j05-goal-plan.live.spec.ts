@@ -41,6 +41,10 @@ export const WRITE_CAP = {
 /** 분석 이벤트 상한 중 학습자 B(경계 확인) 몫 — 나머지는 A */
 const FUNNEL_RESERVED_FOR_B = 8
 /** 학습자 세션(RLS)으로 읽어 before/after 를 대조하는 표. 본인 SELECT 정책이 없는 표는 0 으로 읽힐 수 있어 사후 SQL 로 대조한다. */
+// 행 증가 상한 — 브라우저 요청 상한(WRITE_CAP)과 따로. 2026-11-14 자동 확정(지시 #7-1): 목표를 새로 저장하면 지도 재진입 때 서버가
+// 학습자가 직접 확정하지 않은 묶음마다 계획 새 버전 1줄을 쓴다(묶음 ≤ AUTO_PLAN_BUNDLES). 브라우저의 계획 POST 는 여전히 ≤ 1.
+const AUTO_PLAN_BUNDLES = 8
+const ROW_CAP: Record<keyof typeof WRITE_CAP, number> = { ...WRITE_CAP, learner_workspace_plan: WRITE_CAP.learner_workspace_plan + AUTO_PLAN_BUNDLES }
 const VIEWER_COUNTED = ['csat_map_goal', 'csat_map_task_done', 'csat_map_goal_version', 'learner_workspace_plan'] as const
 type CountedTable = (typeof VIEWER_COUNTED)[number]
 
@@ -324,7 +328,12 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
         ev.fact('activity', { kind: 'learner_workspace_plan', reused: true, note: '이전 시도에서 확정 완료 — 재확정 없음' })
         return
       }
-      expect(kind, '다음 행동이 계획 확정이 아니다 — 승인된 활동(learner_workspace_plan +1)과 다르다').toBe('plan')
+      // 2026-11-14 자동 확정(지시 #7-1): 지도 진입 때 서버가 추천 계획을 확정하므로 다음 행동이 계획 확정이 아닌 것이 정상이다.
+      // 이때는 확정 버튼을 누르지 않는다(브라우저 계획 POST 0) — 계획 행은 서버가 만든 것이고 J05-4 재조회가 일치를 본다.
+      if (kind !== 'plan') {
+        ev.fact('activity', { kind: 'learner_workspace_plan', autoConfirmed: true, note: '지도 진입 때 자동 확정 — 확정 클릭 없음' })
+        return
+      }
       await cta.click()
       const save = page.getByTestId('plan-save').first()
       await expect(save, '계획 확정 버튼이 보이지 않는다').toBeVisible({ timeout: 20_000 })
@@ -368,7 +377,7 @@ test.describe('B04-J05 live — 목표 → 계획 → 실제 활동 → 재조�
         deltas[t] = d ?? 'unreadable'
         if (d !== null) {
           expect(d, `${t} 가 줄었다(삭제 금지)`).toBeGreaterThanOrEqual(0)
-          expect(d, `${t} 증가가 상한 ${WRITE_CAP[t]} 을 넘는다`).toBeLessThanOrEqual(WRITE_CAP[t])
+          expect(d, `${t} 증가가 상한 ${ROW_CAP[t]} 을 넘는다`).toBeLessThanOrEqual(ROW_CAP[t])
         }
       }
       ev.fact('viewerDeltas', deltas)

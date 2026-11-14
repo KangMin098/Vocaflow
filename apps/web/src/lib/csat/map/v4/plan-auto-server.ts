@@ -13,6 +13,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { MapPageData } from '../load'
 import { evidenceReadOf } from '../v62/evidence-read'
+import { workspaceRows } from '../v62/workspace-list'
 import { composeV4 } from './compose'
 import { autoPlanDecision } from './plan-auto'
 import { buildCommitPayload, requestSignature } from './plan-commit'
@@ -58,7 +59,10 @@ export async function autoConfirmPlans(db: Db, userId: string, data: MapPageData
     const view = composeV4(data, { score: data.model.goal, set: data.model.goalSet })
     if (!view) return out
     const goalVersionId = saved.goalVersionId ?? null
+    // 화면에 보이는 묶음에만(지시 #8-4) — 학습 묶음 목록이 「자료 준비 중」으로 접는 묶음은 확정하지 않는다. 이미 생긴 행은 그대로 둔다
+    const visible = new Set(workspaceRows(view, data.v4.pastItemTargets).filter((r) => r.kind !== 'preparing').map((r) => r.id))
     for (const ws of Object.keys(view.plans)) {
+      if (!visible.has(ws)) continue
       const plan = view.plans[ws]
       const decision = autoPlanDecision(plan, saved.byTemplate[ws]?.latest ?? null, goalVersionId)
       if (!decision.commit) continue

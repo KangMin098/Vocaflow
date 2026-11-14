@@ -182,12 +182,13 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
     }
   }
   /** Workspace 고르기 — 지도에 중심 · 지원 TASK 를 강조. TASK 는 지금 것이 담기면 그대로, 아니면 첫 중심 TASK(팝업은 닫는다) */
-  const chooseWs = (id: string) => {
+  //   팝업으로 열 때(openWs)는 지금 TASK 가 담겨 있어도 그 묶음의 첫 중심 TASK 로 바꾼다 — 이어 열면 주소의 map_task 가 앞 묶음 것으로 남던 결함(지시 #8-5)
+  const chooseWs = (id: string, ownTask = false) => {
     const r = rows.find((x) => x.id === id)
     if (!r) return
     setLit(true)
     setWs(id)
-    const t = taskForWs(r, selected)
+    const t = taskForWs(r, ownTask ? null : selected)
     if (t && t !== selected) {
       setSelected(t)
       if (mode !== 'full') setFocus(taskOf(t).axis)
@@ -196,7 +197,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
   const openWs = (id: string, from: HTMLElement | null, tab: DetailTab = 'overview') => {
     if (!modal) track({ name: 'csat_path_chosen', props: { axis: 'map_detail', need: 'none', action: 'open', source: 'workspace' } })
     opener.current = from ?? document.activeElement as HTMLElement | null
-    chooseWs(id)
+    chooseWs(id, true)
     setModal({ id, tab, task: null })
   }
   const closeModal = useCallback(() => {

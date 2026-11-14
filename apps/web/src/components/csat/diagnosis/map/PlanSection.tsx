@@ -105,7 +105,9 @@ const sameAsSaved = (a: WorkspacePlanView, b: WorkspacePlanView) =>
 
 type SaveState = { kind: 'idle' } | { kind: 'saving' } | { kind: 'error'; code: string; detail?: string } | { kind: 'conflict'; goalChanged?: boolean }
 
-export function PlanSection({ view, reason, past, saved, viewer, goal, openEdit = false }: { view: WorkspacePlanView; reason: string | null; past: boolean; saved: SavedPlans | null; viewer: string; goal: number; /** 「계획 바꾸기」를 편 채로 시작 */ openEdit?: boolean }) {
+export function PlanSection({ view, reason, past, saved, viewer, goal, openEdit = false, pastOpen = 0 }: { view: WorkspacePlanView; reason: string | null; past: boolean; saved: SavedPlans | null; viewer: string; goal: number; /** 「계획 바꾸기」를 편 채로 시작 */ openEdit?: boolean
+  /** 이번에 열 수 있는 기출 문항 수 — 계획량(plan.ts · 확인 과제 자료)과 따로 센다(지시 #8-3). 계획량이 없어도 표의 「시작」이 여는 문항 */
+  pastOpen?: number }) {
   const t = templateOf(view.workspace)
   const router = useRouter()
   const [refreshing, startRefresh] = useTransition()
@@ -278,8 +280,17 @@ export function PlanSection({ view, reason, past, saved, viewer, goal, openEdit 
           <p className={n.planProgress} data-testid="plan-progress">
             계획 진행 <strong>{shown.progress.done} / {shown.progress.planned}</strong> · 진행은 항목별 단위로 센 양이고 실력 점수가 아니에요
           </p>
+        ) : pastOpen > 0 ? (
+          <p className={n.planProgress} data-testid="plan-progress" data-kind="past">
+            계획 진행에 세는 확인 문항은 아직 준비 중이에요 — 그동안 기출 문항으로 시작해요
+          </p>
         ) : (
           <p className={n.planProgress} data-testid="plan-progress">지금 계획할 수 있는 문항이 없어요 — 아래에 이유가 있어요</p>
+        )}
+        {pastOpen > 0 && (
+          <p className={n.planProgress} data-testid="plan-past-open">
+            이번에 열 수 있는 문항 <strong>{pastOpen}개</strong> · 기출 문항이라 계획 진행에는 세지 않아요
+          </p>
         )}
       </div>
       {/* 저장 상태 — 서버가 확인한 저장본과 화면이 같을 때만 「저장됨」 */}
