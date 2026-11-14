@@ -145,6 +145,51 @@ export function listeningRows(answers: readonly SummaryAnswer[]): ListeningRow[]
   return answers.filter((a) => a.no <= 17).sort((a, b) => a.no - b.no).map((a) => ({ no: a.no, points: a.points, chosen: a.chosen, correct: a.correct }))
 }
 
+/** 유형군 하나의 「이전 → 이번」 — 맞힌 수와 문항 수를 함께(비율 · 예측 없음) */
+export interface GroupChange {
+  group: TypeGroup
+  before: { items: number; correct: number }
+  after: { items: number; correct: number }
+  /** 어느 한쪽 문항 수가 MIN_COMPARE_ITEMS 보다 적다 — 「아직 판단하기 이릅니다」 */
+  early: boolean
+}
+/** 한 유형군에서 변화를 말하려면 양쪽에 필요한 최소 문항 수 */
+export const MIN_COMPARE_ITEMS = 5
+
+export interface RecordCompare {
+  /** 비교한 이전 기록 */
+  prev: { label: string; takenAt: string; raw: number | null }
+  /** 같은 시험지를 다시 푼 것인가 — 그렇다면 변화가 아니라 재풀이다 */
+  samePaper: boolean
+  groups: GroupChange[]
+}
+
+/**
+ * 재평가 표시(설계 B1 §3-6) — 이전 기록과 이번 기록을 유형군별 맞힌 수로 나란히(순수). 문항 수를 함께 싣고, 적으면 early.
+ * 점수 차를 학습 효과로 읽지 않는다 — 다른 시험지는 난도가 다르고, 같은 시험지는 이미 본 문항이다.
+ */
+export function compareByGroup(before: readonly SummaryAnswer[], after: readonly SummaryAnswer[]): GroupChange[] {
+  const count = (rows: readonly SummaryAnswer[]) => {
+    const m = new Map<TypeGroup, { items: number; correct: number }>()
+    for (const a of rows) {
+      const g = groupOf(a.no, a.typeId)
+      const c = m.get(g) ?? { items: 0, correct: 0 }
+      c.items += 1
+      c.correct += a.correct ? 1 : 0
+      m.set(g, c)
+    }
+    return m
+  }
+  const b = count(before)
+  const a = count(after)
+  return TYPE_GROUP_ORDER.flatMap((group) => {
+    const x = b.get(group) ?? { items: 0, correct: 0 }
+    const y = a.get(group) ?? { items: 0, correct: 0 }
+    if (x.items === 0 && y.items === 0) return []
+    return [{ group, before: x, after: y, early: x.items < MIN_COMPARE_ITEMS || y.items < MIN_COMPARE_ITEMS }]
+  })
+}
+
 /** 화면으로 보내는 한 회 요약 — 정답률 숫자는 들어 있지 않다 */
 export interface RecordSummary {
   lost: LostSummary
@@ -152,6 +197,8 @@ export interface RecordSummary {
   listening: ListeningRow[]
   /** 순서 계산에 쓴 목표 점수(없으면 null) */
   goal: number | null
+  /** 이전 실제 응시 기록과의 비교(없으면 null) */
+  compare?: RecordCompare | null
 }
 
 export function buildRecordSummary(answers: readonly SummaryAnswer[], correctRate: ReadonlyMap<number, number>, goal: number | null, examId: string): RecordSummary {

@@ -25,12 +25,15 @@ export const PAST_ITEM_TASK_KEY = 'item-answer'
 export const RESERVED_RECENT_EXAMS = 2
 /** 항목마다 「다음 행동」으로 내밀 안 본 기출 문항 수 */
 export const PAST_TARGETS_PER_TASK = 2
+/** 한 회차에서 (모든 항목을 합쳐) 내밀 문항 수 — 묶음마다 같은 회차 문항을 열어 그 회차가 통째로 「본 것」이 되지 않게 */
+export const PAST_TARGETS_PER_EXAM = 2
 
 export interface PastItemTarget { itemRef: string; label: string }
 
 /**
  * 항목별로 아직 안 본 기출 문항(순수) — 그 항목에 귀속되는 유형의 문항을 최근 회차부터. 후보는 호출자가 평가원 · 공개 가능 ·
- * 보류 아님 · 판단 먼저 대상으로 좁혀 준다. 남겨 둘 회차 · 이미 본 문항은 뺀다. 한 회차에서는 항목당 한 문항.
+ * 보류 아님 · 판단 먼저 대상으로 좁혀 준다. 남겨 둘 회차 · 이미 본 문항은 뺀다. 한 회차에서는 항목당 한 문항, 모든 항목을 합쳐
+ * PAST_TARGETS_PER_EXAM 문항까지. 항목마다 첫 문항을 먼저 채운 뒤 둘째 문항을 채운다(한 항목이 최근 회차를 독차지하지 않게).
  */
 export function unseenTargetsByTask(
   candidates: readonly { itemRef: string; examId: string; typeId: string | null; held: number; label: string }[],
@@ -39,16 +42,21 @@ export function unseenTargetsByTask(
 ): Record<string, PastItemTarget[]> {
   const out: Record<string, PastItemTarget[]> = {}
   const usedExam: Record<string, Set<string>> = {}
+  const examTotal = new Map<string, number>()
   const pool = [...candidates].sort((a, b) => b.held - a.held || a.itemRef.localeCompare(b.itemRef))
-  for (const c of pool) {
-    const task = evidenceTaskOfType(c.typeId)
-    if (!task || seen.has(c.itemRef) || reservedExamIds.has(c.examId)) continue
-    const list = (out[task] ??= [])
-    const exams = (usedExam[task] ??= new Set())
-    if (list.length >= PAST_TARGETS_PER_TASK || exams.has(c.examId)) continue
-    list.push({ itemRef: c.itemRef, label: c.label })
-    exams.add(c.examId)
+  for (let round = 1; round <= PAST_TARGETS_PER_TASK; round++) {
+    for (const c of pool) {
+      const task = evidenceTaskOfType(c.typeId)
+      if (!task || seen.has(c.itemRef) || reservedExamIds.has(c.examId)) continue
+      const list = (out[task] ??= [])
+      const exams = (usedExam[task] ??= new Set())
+      if (list.length >= round || exams.has(c.examId) || (examTotal.get(c.examId) ?? 0) >= PAST_TARGETS_PER_EXAM) continue
+      list.push({ itemRef: c.itemRef, label: c.label })
+      exams.add(c.examId)
+      examTotal.set(c.examId, (examTotal.get(c.examId) ?? 0) + 1)
+    }
   }
+  for (const k of Object.keys(out)) if (out[k].length === 0) delete out[k]
   return out
 }
 
