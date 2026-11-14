@@ -839,6 +839,23 @@ export function AnalysisTheater({
   //   주소에는 검증된 meaning · depth · rel · bridge 만 싣는다(초안 · 구절 선택은 싣지 않는다). 뒤로/앞으로는 주소에서 모두 되살린다.
   const ms = useMemo(() => mergeMeaningSupport(initialMeaningSupport, revealed?.meaningSupport), [initialMeaningSupport, revealed])
   const [msUnit, setMsUnit] = useState<string | null>(initialMeaning ?? ms?.defaultUnitId ?? null)
+  // 원문 이해 자료가 정답 공개 뒤에야 오는 경우(지연 공개 · 판단 먼저) — 마운트 때 정한 msUnit 은 null 로 남는다.
+  // 자료가 처음 들어오는 순간 한 번, 주소의 meaning · depth · rel 을 해석해 단위를 채운다(없으면 기본 단위). 2026-11-15 e2e v31 · v32 · m5
+  const msArrived = useRef(Boolean(ms))
+  useEffect(() => {
+    if (!ms || msArrived.current) return
+    msArrived.current = true
+    const q = new URL(window.location.href).searchParams
+    const p = parseMeaningParams(
+      { meaning: q.get('meaning'), depth: q.get('depth'), rel: q.get('rel'), bridge: q.get('bridge') },
+      ms.units.map((u) => u.id),
+      ms.defaultUnitId,
+      (u) => relationsOfUnit(ms, u).map((r) => r.id),
+    )
+    setMsUnit((cur) => cur ?? p.unitId)
+    setMsDepth(p.depth)
+    setMsRelation((cur) => cur ?? p.relationId)
+  }, [ms])
   const [msRelation, setMsRelation] = useState<string | null>(initialRelation)
   const [msDepth, setMsDepth] = useState<MsDepth>(initialDepth)
   const [msBridge, setMsBridge] = useState(initialBridge)
