@@ -2003,7 +2003,15 @@ export function AnalysisTheater({
                     onFoldedOpen={setContrastFolded}
                   />
                   {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
-                  <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
+                  {/* 적용 링크 옆에 「다른 기출 찾기」 — 검수된 비교 쌍이 없는 문항에서도 지금 유형으로 다른 기출을 고를 수 있게(비교 쌍은 만들지 않는다) */}
+                  <div className={styles.applyRow} data-testid="contrast-next-row">
+                    <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
+                    {finder ? (
+                      <button type="button" className={styles.findOther} onClick={() => openFinder('compare')} aria-haspopup="dialog" data-testid="contrast-find-other">
+                        다른 기출 찾기
+                      </button>
+                    ) : null}
+                  </div>
                   <DeeperMenu
                     open={deeperOpen}
                     onOpen={setDeeperOpen}

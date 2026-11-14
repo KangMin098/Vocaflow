@@ -948,6 +948,11 @@
   background: var(--t1); color: var(--csat-ref-text-white, #fff); font-size: 13px; font-weight: 500;
 }
 .applyNext a:hover { opacity: .9; }
+.applyRow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.applyRow > .applyNext { margin: 0; }
+.findOther { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); font-size: 13px; color: var(--t1); }
+.findOther:hover { border-color: var(--t3); }
+.findOther:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; }
 
 .contrastLabel { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 600; color: var(--t1); }
 .judgePrior { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 14px; border-bottom: 1px solid var(--bd); font-size: 13px; color: var(--t2); flex-shrink: 0; }

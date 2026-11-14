@@ -7,7 +7,7 @@
 //      늦은 정리가 새 페이지를 되돌리지 않음 · 같은 문항 선택은 이동 없음
 //   4. 서가: killer 목적 · 스크롤 → 팝업 취소(그대로) · 조건 초기화 → 적용(목적 해제) · evidence/recent 별칭 · 팝업에서 문항 → ret 왕복
 //   5. 지도 홈 입구 → 찾기 → 문항(from=map, 과제 문맥 없음) → 학습 지도로 · 독립 확인(check=1)에는 찾기 없음
-//   6. 비교 없는 문항의 「다른 기출 찾기」 — 지금 유형으로 시작 · 고른 문항에 비교 쌍(pair)을 만들지 않음
+//   6. 대조 화면 아래(적용 링크 옆) 「다른 기출 찾기」 — 지금 유형으로 시작 · 고른 문항에 비교 쌍(pair)을 만들지 않음
 //   7. 강의 재생 중 열기 → 멈춤(위치 유지) → 취소 뒤 자동 재개 없음 → 명시적 재개 · 다른 문항으로 가면 새 무대
 //   8. 오류 상태(판정 실패 · 목록 실패 · 인증 만료 · 검색 0 · 열기 직전 보류/삭제/판정 실패 · 늦은 응답) · API 응답 allowlist · no-store · 401
 //   9. 열고 닫기 반복 · 뒤로 · 앞으로 — history 한 칸 정리 · 새 페이지 역이동 없음 · 스크롤 잠금 해제
@@ -399,14 +399,17 @@ test('5. 지도 홈 입구 → 찾기 → 문항 → 학습 지도로 · check=1
 })
 
 // ── 6. 비교 없는 문항의 일반 찾기 ─────────────────────────────────────────
-test('6. 비교 없음 → 다른 기출 찾기(지금 유형) · 비교 쌍을 만들지 않음', async ({ page }) => {
+test('6. 대조 아래 다른 기출 찾기(지금 유형) · 비교 쌍을 만들지 않음', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
-  await page.goto('/csat/item/2026-34?scene=compare', { waitUntil: 'domcontentloaded' })
-  await passJudge(page, 'compare')
-  await expect(page.getByTestId('v3-compare-absent')).toBeVisible({ timeout: 120_000 })
-  await hydrated(page, 'v3-compare-find')
-  await page.getByTestId('v3-compare-find').click()
+  // 진입점은 대조 화면 아래 · 적용 링크 옆(2026-11-15) — 판단 먼저(A6)가 자료 없는 장면을 도크에서 숨겨도 닿는다
+  await page.goto('/csat/item/2026-34', { waitUntil: 'domcontentloaded' })
+  expect(await passJudge(page), '판단 먼저 → 대조').toBe(true)
+  const nextRow = page.getByTestId('contrast-next-row')
+  await expect(nextRow).toBeVisible({ timeout: 60_000 })
+  await hydrated(page, 'contrast-find-other')
+  await expect(nextRow.getByTestId('contrast-find-other')).toBeVisible()
+  await page.getByTestId('contrast-find-other').click()
   await ready(page)
   await expect(finder(page)).toHaveAttribute('data-origin', 'compare')
   const pressed = page.locator('[data-testid="item-finder-conditions"] [data-cond^="type-"][aria-pressed="true"]')
