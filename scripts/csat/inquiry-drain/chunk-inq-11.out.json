@@ -247,7 +247,7 @@
     },
     {
       "id": "2022#30",
-      "analysis_version": 5,
+      "analysis_version": 6,
       "status": "ok",
       "distractors": [
         {
@@ -485,7 +485,7 @@
     },
     {
       "id": "2022#33",
-      "analysis_version": 4,
+      "analysis_version": 5,
       "status": "ok",
       "distractors": [
         {
@@ -1431,7 +1431,7 @@
     },
     {
       "id": "2023#18",
-      "analysis_version": 5,
+      "analysis_version": 6,
       "status": "needs_review",
       "review_note": "기존 분석 how_to_reject 의 문장 번호가 입력 sentences 와 한 칸씩 어긋난다 — 「9번 문장 I would like to know / how to sign up」은 입력 8번 문장, 「7번 문장 website under construction」은 입력 6번 문장, 「3~4번 문장 취미 이력」은 입력 2~3번 문장, 「8번 문장 정보를 못 찾았다」는 입력 7번 문장이다. 내용 판단은 원문과 맞으나 번호 표기 수정이 필요하다.",
       "distractors": [
