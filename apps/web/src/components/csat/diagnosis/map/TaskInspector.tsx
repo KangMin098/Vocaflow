@@ -47,17 +47,17 @@ import d from './detail.module.css'
 
 export const EVIDENCE_V62_LABEL: Record<InspectorEvidence, string> = {
   unmeasurable: '확인 활동 준비 중',
-  not_measured: '확인 기록 없음',
+  not_measured: '아직 푼 문항이 없어요',
   analysis_pending: '아직 푼 문항이 없어요',
   insufficient: '관찰 근거 부족',
   axis_observation: '기출 기록에서 관찰 · 확정 아님',
-  checking: '직접 확인 중',
+  checking: '혼자 풀어 보는 중',
   need_confirmed: '이 조건에서 보완 필요',
   passed_current_policy: '다시 확인 통과',
   recheck_due: '다시 확인할 때',
 }
 
-export const NEED_V62_LABEL = { ...NEED_LABEL, CONFIRM: '직접 확인 필요', RELEVANCE_UNKNOWN: '목표 시험과의 연결 확인 전' } as const
+export const NEED_V62_LABEL = { ...NEED_LABEL, CONFIRM: '혼자 풀어 보기 필요', RELEVANCE_UNKNOWN: '목표 시험과의 연결 확인 전' } as const
 
 export const BLOCKED_LABEL: Record<NotActionableReason, string> = {
   content_gap: '확인 콘텐츠를 준비하고 있어요',

@@ -41,6 +41,7 @@ import { GoalOutcome } from './GoalOutcome'
 import { AXIS_ICON } from './icons'
 import { GoalRecordBar } from './GoalRecordBar'
 import { EVIDENCE_V62_LABEL, NEED_V62_LABEL, returnLinesFor } from './TaskInspector'
+import { nodeLine } from '@/lib/csat/map/v62/node-line'
 import { LearningDetailDialog, type DetailState, type DetailTab } from './LearningDetailDialog'
 import u from './unified.module.css'
 import { MapReadUnavailable } from './MapReadUnavailable'
@@ -425,7 +426,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
                           faded={related !== null && !related.has(id)}
                           dim={matches !== null && !matches.has(id)}
                           need={needOf.get(id)?.need ?? null}
-                          evidence={EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence]}
+                          evidence={nodeLine(id, view.asIs, EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence]).text}
                           onClick={(element) => { opener.current = element; chooseTask(id, true) }}
                           onFocus={() => setFocused(id)}
                           onBlur={() => setFocused(null)}
@@ -443,7 +444,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
         {lit ? (
           <div className={u.dockL} data-testid="umap-dock" data-task={selected}>
             <span className={u.dockName}>{ins.task.name.replace(/\(통합 관찰\)$/, '')}</span>
-            <span className={u.dockSub}>{EVIDENCE_V62_LABEL[ins.now.evidence]}{row ? ` · ${row.name}` : ''}</span>
+            <span className={u.dockSub}>{nodeLine(ins.task.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence]).text}{row ? ` · ${row.name}` : ''}</span>
             <button type="button" className={u.dockBtn} onClick={(e) => { opener.current = e.currentTarget; chooseTask(selected, true) }} aria-expanded={modal !== null} aria-haspopup="dialog" data-testid="umap-dock-more" aria-label="이 학습 항목 자세히" title="자세히">
               <MoreVertical size={14} aria-hidden="true" />
             </button>
