@@ -31,7 +31,10 @@ export function InquiryDock({
   current,
   last,
   onSelect,
+  available,
 }: {
+  /** 이 문항에 자료가 있는 장면 — 주면 그 밖의 장면 · 장면이 하나도 없는 요소를 그리지 않는다(지금 보는 장면은 남긴다) */
+  available?: readonly SceneId[]
   current: SceneId
   /** 요소별 마지막으로 본 장면(탭 메모리) */
   last: Partial<Record<DockGroupId, SceneId>>
@@ -53,6 +56,9 @@ export function InquiryDock({
     <nav className={styles.dock} aria-label="탐구 요소" data-testid="inquiry-dock">
       {DOCK_GROUPS.map((g, i) => {
         const on = g.id === active
+        const shown = available ? g.scenes.filter((s) => available.includes(s) || s === current) : g.scenes
+        if (!shown.length) return null
+        const lead = titleScene(g, last)
         return (
           <div key={g.id} className={styles.dockGroup} data-tint={TINT[g.id]} data-active={on} data-testid="dock-group" data-group={g.id}>
             <button
@@ -62,14 +68,14 @@ export function InquiryDock({
               type="button"
               className={styles.dockTitle}
               aria-pressed={on}
-              onClick={() => onSelect(titleScene(g, last), 'title')}
+              onClick={() => onSelect(shown.includes(lead) ? lead : shown[0], 'title')}
               onKeyDown={(e) => onTitleKey(e, i)}
               data-testid="dock-title"
             >
               {g.label}
             </button>
             <span className={styles.dockIcons}>
-              {g.scenes.map((s) => {
+              {shown.map((s) => {
                 const Icon = ICON[s]
                 const name = SCENES.find((x) => x.id === s)?.label ?? s
                 return (

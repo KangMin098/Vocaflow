@@ -82,6 +82,7 @@ import type { Pattern, Transform } from '@/lib/csat/design'
 import { committedOf, grade, type GateCommit, type GateKey } from '@/lib/csat/reveal-gate'
 import { answerWithheld, boundaryGate, gateBlocks, gatedLiveKey, type AnswerGateState } from '@/lib/csat/lecture/answer-gate'
 import { contrastOrder } from '@/lib/csat/attempts/contrast-order'
+import { nextAvailableScene } from '@/lib/csat/inquiry/scene-availability'
 import { criterionFormula, criterionOf, criterionTagSeed } from '@/lib/csat/attempts/criterion'
 import { paperSentenceRanges } from '@/lib/csat/attempts/paper-ranges'
 import { mergeMeaningSupport, mergeReveal, type AnswerReveal } from '@/lib/csat/lecture/answer-split'
@@ -96,7 +97,7 @@ import { ItemPaper, type PaperPassage } from './ItemPaper'
 import { AnalysisOverview } from './AnalysisOverview'
 import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
-import { ApplyNextLink, ContrastPanel, CriterionLine, type ApplyNextView } from './ContrastPanel'
+import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNextView } from './ContrastPanel'
 import { JudgeFirst, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import { SelfExplain } from './SelfExplain'
 import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey, resolveCheckLocate, UnderstandingChecks } from './UnderstandingChecks'
@@ -312,7 +313,10 @@ export function AnalysisTheater({
   lectureDisclosure = null,
   initialOverview = false,
   judge = null,
+  availableScenes,
 }: {
+  /** 이 문항에 자료가 있는 장면(서버가 전체 자료로 계산) — 없으면 일곱 장면 전부(예전 동작) */
+  availableScenes?: readonly SceneId[]
   initialOverview?: boolean
   /** 판단 먼저(2026-11-14) — 서버가 채점할 수 있다고 확인한 문항에만 온다. examChoice · dx = 본인 시험 기록에서 읽은 답과 그 회차. 정답은 없다 */
   judge?: { examChoice: number | null; dx: string | null; phase: JudgePhase; src: string | null; prior?: { choice: number; evidenceSentence: number | null } | null } | null
@@ -426,6 +430,8 @@ export function AnalysisTheater({
   const [skipMain, setSkipMain] = useState<number | null>(null)
   // 대조 뒤에 권하는 적용 문항(서버가 고른 하나 · 없으면 null)
   const [applyNext, setApplyNext] = useState<ApplyNextView | null>(null)
+  // 대조 아래 「더 깊이」 — 처음에는 접혀 있다
+  const [deeperOpen, setDeeperOpen] = useState(false)
   const contrastRef = useRef<HTMLDivElement | null>(null)
   const merged = useMemo(
     () =>
@@ -1194,6 +1200,8 @@ export function AnalysisTheater({
   useEffect(() => {
     if (contrastOn) contrastRef.current?.focus()
   }, [contrastOn])
+  // 추천 다음 장면 — 자료가 있는 장면만 잇는다(없는 장면으로 보내 빈 판을 보이지 않는다)
+  const nextSceneId = availableScenes ? nextAvailableScene(scene, availableScenes) : nextScene(scene)
   const revealButton = (
     <>
       <button type="button" className={styles.back} onClick={() => void requestReveal('judgment_scene')} disabled={revealState === 'pending'} data-testid="answer-reveal">
@@ -1949,6 +1957,14 @@ export function AnalysisTheater({
                   />
                   {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
                   <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
+                  <DeeperMenu
+                    open={deeperOpen}
+                    onOpen={setDeeperOpen}
+                    scenes={SCENES.filter((x) => !availableScenes || availableScenes.includes(x.id)).map((x) => ({ id: x.id, label: x.label }))}
+                    onScene={(id) => { setContrast(false); pickScene(id as SceneId) }}
+                    onOverview={() => { setContrast(false); selectEnvironment(true) }}
+                    onLecture={lec && steps.length ? () => { setContrast(false); setTab('script') } : null}
+                  />
                 </div>
               ) : null}
               {tab === 'analysis' && !contrastOn ? (
@@ -2050,10 +2066,13 @@ export function AnalysisTheater({
                     </p>
                   ) : null}
                   {relation && evidenceCollapsed ? relation : null}
-                  <p className={styles.status}>
-                    <span data-on={playing}>{playing ? 'LIVE' : 'READY'}</span>
-                    {step ? `${step.kind} · ${Math.round(step.sec)}초` : '분석'}
-                  </p>
+                  {/* 재생 상태 줄은 강의를 연 뒤에만 — 강의를 열지 않은 장면에 LIVE/READY 를 세워 두지 않는다(2026-11-14 A6) */}
+                  {lec && lectureStarted ? (
+                    <p className={styles.status} data-testid="lecture-status">
+                      <span data-on={playing}>{playing ? 'LIVE' : 'READY'}</span>
+                      {step ? `${step.kind} · ${Math.round(step.sec)}초` : '분석'}
+                    </p>
+                  ) : null}
                   {scene === 'judgment' && !revealed ? (
                     <section className={styles.block} data-testid="judgment-reveal" aria-label="정답 확인">
                       <h2>정답 확인</h2>
@@ -2133,6 +2152,7 @@ export function AnalysisTheater({
                         checkScene: sceneOfCheck,
                         hasCompare: v3Pairs.length > 0,
                         hasLecture: Boolean(lec && steps.length),
+                        disclosed: Boolean(revealed) && !withheld,
                       })}
                       canKeep={Boolean(goal)}
                       kept={principleSaved}
@@ -2170,9 +2190,9 @@ export function AnalysisTheater({
                   ) : null}
                     </>
                   )}
-                  {nextScene(scene) ? (
-                    <button type="button" className={styles.back} onClick={() => pickScene(nextScene(scene)!)} data-testid="scene-next">
-                      다음 장면 · {SCENES.find((x) => x.id === nextScene(scene))?.label} →
+                  {nextSceneId ? (
+                    <button type="button" className={styles.back} onClick={() => pickScene(nextSceneId)} data-testid="scene-next">
+                      다음 장면 · {SCENES.find((x) => x.id === nextSceneId)?.label} →
                     </button>
                   ) : null}
                 </div>
@@ -2304,7 +2324,7 @@ export function AnalysisTheater({
           </div>
 
           {/* ── 하단 탐구 도크: 네 요소 · 일곱 장면(강의 큐 카드를 대신한다 — 차례는 강의 도구의 「진행」) ── */}
-          <InquiryDock current={scene} last={lastByGroup} onSelect={(id) => { setContrast(false); pickScene(id) }} />
+          {contrastOn ? null : <InquiryDock current={scene} last={lastByGroup} available={availableScenes} onSelect={(id) => pickScene(id)} />}
           </div>
         </section>
       </div>}
