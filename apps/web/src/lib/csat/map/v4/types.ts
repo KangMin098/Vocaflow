@@ -74,6 +74,8 @@ export interface V4Data {
   activityClass: Record<string, 'LA' | 'DC' | 'LM' | 'MC' | 'MG'>
   activityTaskOverride: Record<string, TaskId[]>
   inAppExecution: Record<string, 'live' | 'draft'>
+  /** 유형 id → 기출 독립 풀이의 근거가 귀속되는 주 항목(null = 귀속하지 않음). secondary 는 안내용 — 근거로 세지 않는다(2026-11-14 승인) */
+  questionTypeEvidence: Record<string, { primary: TaskId | null; secondary: TaskId[] }>
   relations: V4Relation[]
   templates: V4Template[]
 }

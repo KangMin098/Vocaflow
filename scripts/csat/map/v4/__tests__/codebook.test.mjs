@@ -154,3 +154,25 @@ test('생성 문서(코드북 md)가 원천 JSON 과 같다', async () => {
   const { execFileSync } = await import('node:child_process')
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/csat/map/v4/render-codebook.mjs'), '--check'], { stdio: 'pipe' })
 })
+
+test('유형 → 항목 근거 대응(2026-11-14 승인) — 26유형 전수, 주 항목은 보류가 아닌 atomic, 보조에 주 항목 중복 없음', () => {
+  const TYPES = ['R-BLANK', 'R-BLANK2', 'R-CHART', 'R-CLAIM', 'R-FACT', 'R-GIST', 'R-GRAMMAR', 'R-IMPLY', 'R-INSERT', 'R-IRRELEVANT', 'R-MOOD', 'R-NOTICE', 'R-ORDER', 'R-PURPOSE', 'R-REFER', 'R-SUMMARY', 'R-TITLE', 'R-TOPIC', 'R-VOCAB', 'X-BLANK', 'X-BLANK2', 'X-FACT', 'X-ORDER', 'X-REFER', 'X-TITLE', 'X-VOCAB']
+  const map = Object.fromEntries(Object.entries(cb.question_type_evidence).filter(([k]) => !k.startsWith('$')))
+  assert.deepEqual(Object.keys(map).sort(), TYPES)
+  for (const [type, m] of Object.entries(map)) {
+    assert.ok(Array.isArray(m.secondary), `${type}: secondary 배열`)
+    if (m.primary === null) { assert.deepEqual(m.secondary, [], `${type}: 귀속하지 않는 유형에 보조 항목`); continue }
+    const t = v4.get(m.primary)
+    assert.ok(t, `${type}: 없는 주 항목 ${m.primary}`)
+    assert.equal(t.kind, 'atomic', `${type}: 주 항목은 atomic`)
+    assert.notEqual(t.status, 'hold', `${type}: 주 항목이 보류`)
+    assert.ok(!m.secondary.includes(m.primary), `${type}: 보조에 주 항목 중복`)
+    for (const s of m.secondary) assert.ok(v4.has(s) && v4.get(s).status !== 'hold', `${type}: 보조 항목 ${s}`)
+  }
+  // 승인 결정 고정 — 빈칸 E2 주 · 무관한 문장 / 심경은 귀속하지 않음 · 요약문 R5 · 삽입 R2
+  assert.equal(map['R-BLANK'].primary, 'e.evidence_location')
+  assert.equal(map['R-IRRELEVANT'].primary, null)
+  assert.equal(map['R-MOOD'].primary, null)
+  assert.equal(map['R-SUMMARY'].primary, 'r.central_meaning')
+  assert.equal(map['R-INSERT'].primary, 'r.relation')
+})
