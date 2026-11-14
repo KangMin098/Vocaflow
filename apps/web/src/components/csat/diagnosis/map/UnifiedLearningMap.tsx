@@ -98,7 +98,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
   const view = useMemo(() => composeV4(data, { score: g.goal, set: goalSet }, asOf), [data, g.goal, goalSet, asOf])
   const graph = useMemo(() => domainTaskGraph(), [])
   const ranks = useMemo(() => (view ? ranksOf(view) : null), [view])
-  const rows = useMemo(() => (view ? workspaceRows(view) : []), [view])
+  const rows = useMemo(() => (view ? workspaceRows(view, data.v4?.pastItemTargets) : []), [view, data.v4?.pastItemTargets])
   const summary = useMemo(() => view && ranks ? goalPlanRows(view, ranks, data.v4?.saved) : null, [view, ranks, data.v4?.saved])
   const previousLearning = useRef<GoalLearning | null>(null)
   const learning = useMemo(() => summary && view && data.now ? goalLearning({ summary, saved: data.v4?.saved ?? null, plans: view.plans, taskPlans: view.taskPlans, sessions: data.v4?.sessions ?? [], activity: data.lifecycleActivity ?? [], asOf: data.now, profileWeeklyMinutes: data.v4?.profileWeeklyMinutes, finalAssessment: data.v4?.finalAssessment, previous: previousLearning.current }) : null, [summary, view, data])

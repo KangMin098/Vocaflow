@@ -107,3 +107,26 @@ describe('LM-G1.1 — 막힌 계획 단계를 Workspace 확인 문항으로 대�
     expect(mk('check', null).next?.href).toMatch(/ws\.central-meaning/)
   })
 })
+
+describe('workspaceRows — 계획 링크가 없을 때 안 본 기출 문항을 다음 행동으로(2026-11-14)', () => {
+  const targets = { 'e.evidence_locate': [{ itemRef: '2024#31', label: '2024학년도 수능 31번' }], 's.cohesion': [{ itemRef: '2023#36', label: '2023학년도 수능 36번' }], 'r.central_meaning': [{ itemRef: '2022#22', label: '2022학년도 수능 22번' }] }
+  const rows = workspaceRows(view(), targets)
+  it('계획 링크가 있는 묶음은 그대로(기출 문항으로 바꾸지 않는다)', () => {
+    expect(rows[0].next).toEqual({ href: '/repair?item=x', label: 'L', task: 'r.central_meaning' })
+  })
+  it('단계 대기 묶음은 그 항목의 안 본 기출 문항 하나 — 실제 문항 주소', () => {
+    const b = rows.find((r) => r.id === 'ws.evidence-locate')!
+    expect(b.next).toEqual({ href: '/csat/item/2024-31', label: '2024학년도 수능 31번으로 혼자 풀어 보기', task: 'e.evidence_locate' })
+    expect(b.state).toBe('runnable')
+  })
+  it('확인 과제가 없어 준비 중이던 묶음도 풀 문항이 있으면 실행 가능 · 문항이 없는 묶음은 준비 중 그대로', () => {
+    const c = rows.find((r) => r.id === 'ws.cohesion')!
+    expect(c).toMatchObject({ kind: 'other', state: 'runnable', readiness: null })
+    expect(c.next?.href).toBe('/csat/item/2023-36')
+    expect(rows.find((r) => r.id === 'ws.listen')).toMatchObject({ kind: 'preparing', next: null })
+    expect(rows.map((r) => r.kind).lastIndexOf('preparing')).toBe(rows.length - 1)
+  })
+  it('문항 후보가 없으면 기존 결과와 같다', () => {
+    expect(workspaceRows(view(), {})).toEqual(workspaceRows(view()))
+  })
+})

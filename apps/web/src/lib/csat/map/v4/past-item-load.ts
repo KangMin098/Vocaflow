@@ -18,7 +18,10 @@ import { selectByChunks } from '../../diagnosis/fetch'
 import { embargoedExamIds } from '@/lib/csat/embargo-gate'
 
 import type { AsIsSession } from './as-is'
-import type { PastItemAnswer } from './past-item-evidence'
+import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
+
+import { judgeFirstInScope } from '../../attempts/entry'
+import { RESERVED_RECENT_EXAMS, unseenTargetsByTask, type PastItemAnswer, type PastItemTarget } from './past-item-evidence'
 
 export type PastItemsRead = { status: 'ok'; items: PastItemAnswer[] } | { status: 'error' }
 
@@ -85,5 +88,38 @@ export async function loadPastItems(
   } catch (e) {
     console.error('[csat-map past items]', e)
     return { status: 'error' }
+  }
+}
+
+/**
+ * 항목별 「다음 행동」으로 내밀 안 본 기출 문항 — 평가원 · 공개 · 판단 먼저 대상만. 보류 시험과 재평가용 최근 회차는 뺀다.
+ * 이미 본 문항 = 기출 풀이 근거에 든 문항(푼 문항 · 시험지로 푼 문항) + 해설을 연 문항 + 응시한 회차의 문항.
+ * 조회 실패는 빈 목록이 아니라 null — 호출자가 「다음 행동 없음」과 구별한다.
+ */
+export async function loadPastItemTargets(db: SupabaseClient, userId: string, sessions: readonly AsIsSession[], pastItems: readonly PastItemAnswer[]): Promise<Record<string, PastItemTarget[]> | null> {
+  try {
+    const exams = await selectByChunks<{ id: string; label: string; exam_year: number | null; month: number | null }>(['kice'], 1, (chunk) => db.from('csat_exams').select('id, label, exam_year, month').in('organizer', chunk), 'csat_exams')
+    const held = await embargoedExamIds(exams.map((e) => e.id))
+    const open = exams.filter((e) => !held.has(e.id) && judgeFirstInScope(e.id))
+    const heldAt = new Map(open.map((e) => [e.id, (e.exam_year ?? 0) * 100 + (e.month ?? 0)]))
+    const labelOf = new Map(open.map((e) => [e.id, e.label]))
+    const reserved = new Set([...open].sort((a, b) => (heldAt.get(b.id) ?? 0) - (heldAt.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, RESERVED_RECENT_EXAMS).map((e) => e.id))
+    const [items, exposed] = await Promise.all([
+      selectByChunks<{ id: string; exam_id: string; no: number; type_id: string | null }>(open.map((e) => e.id), 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
+      db.from('learning_exposures').select('item_ref', { count: 'exact' }).eq('user_id', userId).limit(5000),
+    ])
+    if (exposed.error && !['42P01', 'PGRST205'].includes(exposed.error.code ?? '')) return null
+    const exposedRows = (exposed.data ?? []) as { item_ref: string | null }[]
+    if (exposedRows.length >= 5000) return null
+    const taken = new Set(sessions.map((s) => s.examId))
+    const seen = new Set<string>([...pastItems.map((p) => p.itemRef), ...exposedRows.flatMap((r) => (r.item_ref ? [r.item_ref] : [])), ...items.filter((i) => taken.has(i.exam_id)).map((i) => i.id)])
+    return unseenTargetsByTask(
+      items.filter((i) => !judgmentToolInScope(i.type_id, i.id)).map((i) => ({ itemRef: i.id, examId: i.exam_id, typeId: i.type_id, held: heldAt.get(i.exam_id) ?? 0, label: `${labelOf.get(i.exam_id) ?? i.exam_id} ${i.no}번` })),
+      seen,
+      reserved,
+    )
+  } catch (e) {
+    console.error('[csat-map past item targets]', e)
+    return null
   }
 }
