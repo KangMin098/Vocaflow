@@ -941,3 +941,10 @@
 .criterionWhen div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px; }
 .criterionWhen dt { color: var(--t3); }
 .criterion .contrastPick:disabled { border-style: solid; color: var(--t2); }
+
+/* ── 적용(2026-11-14) — 대조 · 기준 한 줄 아래의 다음 한 걸음 ── */
+.applyNext a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px;
+  background: var(--t1); color: var(--csat-ref-text-white, #fff); font-size: 13px; font-weight: 500;
+}
+.applyNext a:hover { opacity: .9; }

@@ -95,7 +95,7 @@ import { ItemPaper, type PaperPassage } from './ItemPaper'
 import { AnalysisOverview } from './AnalysisOverview'
 import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
-import { ContrastPanel, CriterionLine } from './ContrastPanel'
+import { ApplyNextLink, ContrastPanel, CriterionLine, type ApplyNextView } from './ContrastPanel'
 import { JudgeFirst, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import { SelfExplain } from './SelfExplain'
 import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey, resolveCheckLocate, UnderstandingChecks } from './UnderstandingChecks'
@@ -421,6 +421,8 @@ export function AnalysisTheater({
   const [contrastFolded, setContrastFolded] = useState(false)
   // 건너뛴 열람의 「많이 고른 선지」 번호(판단 라우트 응답) — 확정한 판단은 judged 에 있다
   const [skipMain, setSkipMain] = useState<number | null>(null)
+  // 대조 뒤에 권하는 적용 문항(서버가 고른 하나 · 없으면 null)
+  const [applyNext, setApplyNext] = useState<ApplyNextView | null>(null)
   const contrastRef = useRef<HTMLDivElement | null>(null)
   const merged = useMemo(
     () =>
@@ -632,7 +634,7 @@ export function AnalysisTheater({
           evidenceSentence: c.evidenceSentence, sec: m.sec, answeredAt: m.answeredAt, phase: judge?.phase ?? 'practice', src: judge?.src ?? null,
         }),
       })
-      const body = (await res.json().catch(() => null)) as (Partial<JudgeOutcome> & { ok?: boolean; reveal?: AnswerReveal; code?: string }) | null
+      const body = (await res.json().catch(() => null)) as (Partial<JudgeOutcome> & { ok?: boolean; reveal?: AnswerReveal; code?: string; apply?: ApplyNextView | null }) | null
       if (!res.ok || !body?.ok || !body.reveal || typeof body.choice !== 'number') {
         // 형식 거부(판단 시각이 너무 오래됨 등)는 새 제출로 다시 보낸다
         if (res.status === 400) judgeMutation.current = null
@@ -647,6 +649,7 @@ export function AnalysisTheater({
       }
       setJudged({ stored: body.stored === true, isCorrect: body.isCorrect === true, choice: body.choice, evidenceSentence: body.evidenceSentence ?? null, evidenceMatch: body.evidenceMatch ?? null, mainDistractor: body.mainDistractor ?? null })
       judgeClosed.current = true
+      setApplyNext(body.apply ?? null)
       setRevealed(body.reveal)
       setAnswerConsent(true)
       setJudging(false)
@@ -1124,9 +1127,10 @@ export function AnalysisTheater({
         // tool — 화면에 D 판단 도구가 있으면 그 결속(라우트가 지금 결속과 대조), 없으면 null(도구 없는 정상 공개 · T-0161 r2)
         body: JSON.stringify({ analysisVersion, clientExposureId: crypto.randomUUID(), source, tool: judgmentItem ? { analysisVersion: judgmentItem.version.analysisVersion, unitsHash: judgmentItem.version.unitsHash } : null }),
       })
-      const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal; code?: string; mainDistractor?: number | null } | null
+      const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal; code?: string; mainDistractor?: number | null; apply?: ApplyNextView | null } | null
       if (!res.ok || !body?.ok || !body.reveal) throw new RevealRequestFailed(revealFailureReason(res.status, body))
       setSkipMain(typeof body.mainDistractor === 'number' ? body.mainDistractor : null)
+      if (judge && judge.phase === 'practice') setApplyNext(body.apply ?? null)
       // 강의(전체 · 경계 계속)로 연 경우는 포커스 요청을 남기지 않는다(T-0140)
       pendingRevealFocus.current = source === 'judgment_scene' && !overview
       // 판단 중에 정답을 요청했다(강의 등) — 그 열람은 해설 먼저(viewed_first)로 닫는다
@@ -1902,6 +1906,7 @@ export function AnalysisTheater({
                     onFoldedOpen={setContrastFolded}
                   />
                   {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
+                  <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
                 </div>
               ) : null}
               {tab === 'analysis' && !contrastOn ? (

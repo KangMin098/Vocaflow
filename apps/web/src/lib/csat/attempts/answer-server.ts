@@ -14,8 +14,11 @@ import { isDiagnosable, recordQuality } from '@/lib/csat/diagnosis/engine/record
 import { canRevealSession } from '@/lib/csat/embargo-gate'
 import { stableUuid } from '@/lib/knowledge/practice-writer'
 
+import { v3PairPartners } from '@/lib/csat/inquiry/compare-v3'
+import { fromItemSlug } from '@/lib/csat/item-slug'
 import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
 
+import { pickApplyCandidate, rateBand, type RateBand } from './apply-candidate'
 import { judgeFirstInScope } from './entry'
 import { ITEM_ANSWER_TASK_KEY, type ItemAnswerPhase, type ItemAnswerResponse } from './item-answer'
 
@@ -141,4 +144,64 @@ export async function saveItemAnswer(db: SupabaseClient, w: SaveInput): Promise<
   const row = (Array.isArray(data) ? data[0] : data) as { outcome?: string } | null
   const o = row?.outcome
   return o === 'inserted' || o === 'duplicate' || o === 'conflict' ? o : 'error'
+}
+
+export interface ApplyNext {
+  slug: string
+  label: string
+  /** pair = 검수된 비교 쌍의 상대 · type = 같은 유형의 다른 문항 */
+  kind: 'pair' | 'type'
+}
+
+/**
+ * 대조 뒤에 권할 적용 문항 하나(없으면 null). 후보 규칙은 `apply-candidate.ts`.
+ *   pairs    = 공개 자료의 검수된 v3 비교 쌍(공개 · 판본 결속을 이미 지난 것)
+ *   siblings = 같은 유형의 공개 문항(보류 회차 제외 — `revealedSkeletonSiblings`)
+ * 이미 본 문항은 이 학습자의 시도 · 노출 원장 · 학습 세션에서 모은다. 조회가 하나라도 실패하면 권하지 않는다(본 문항을 「처음 보는 문항」 으로 내지 않게).
+ * 정답률은 구간으로만 쓰고 반환값에 싣지 않는다.
+ */
+export async function loadApplyCandidate(
+  db: SupabaseClient,
+  userId: string,
+  item: { id: string; type_id: string | null },
+  pairs: readonly { otherSlug: string; otherLabel: string }[],
+  siblings: readonly { id: string; slug: string; exam_label: string; no: number }[],
+): Promise<ApplyNext | null> {
+  const [ex, se, at] = await Promise.all([
+    db.from('learning_exposures').select('item_ref').eq('user_id', userId).limit(5000),
+    db.from('learning_sessions').select('item_ref').eq('user_id', userId).limit(5000),
+    db.from('learning_task_attempts').select('item_ref').eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).limit(5000),
+  ])
+  if (ex.error || se.error || at.error || !Array.isArray(ex.data) || !Array.isArray(se.data) || !Array.isArray(at.data)) return null
+  if (ex.data.length >= 5000 || se.data.length >= 5000 || at.data.length >= 5000) return null
+  const seen = new Set<string>()
+  for (const r of [...ex.data, ...se.data, ...at.data] as Row[]) if (typeof r.item_ref === 'string') seen.add(r.item_ref)
+
+  // 정답률 구간 — 같은 유형 문항들의 회차만 읽는다. 실패하면 구간 없이(통계 없음과 같게) 고른다
+  const bands = new Map<string, RateBand | null>()
+  const exams = [...new Set([item.id, ...siblings.map((s) => s.id)].map((id) => id.split('#')[0]))]
+  for (let i = 0; i < exams.length; i += 50) {
+    const r = await db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).in('exam_id', exams.slice(i, i + 50)).limit(5000)
+    if (r.error || !Array.isArray(r.data)) break
+    for (const row of r.data as Row[]) bands.set(`${String(row.exam_id)}#${String(row.no)}`, rateBand(row.correct_rate == null ? null : Number(row.correct_rate)))
+  }
+  const typeOf = new Map<string, string | null>(v3PairPartners(item.id).map((x) => [x.id, x.type]))
+  for (const s of siblings) typeOf.set(s.id, item.type_id)
+  const pairById = new Map(pairs.map((x) => [fromItemSlug(x.otherSlug), x]))
+  const sibById = new Map(siblings.map((s) => [s.id, s]))
+  const pick = pickApplyCandidate({
+    current: { id: item.id, band: bands.get(item.id) ?? null },
+    pairs: [...pairById.keys()],
+    siblings: siblings.map((s) => ({ id: s.id, band: bands.get(s.id) ?? null })),
+    seen,
+    held: new Set(),
+    eligible: (id) => judgeFirstInScope(id.split('#')[0]) && !judgmentToolInScope(typeOf.get(id) ?? null, id),
+  })
+  if (!pick) return null
+  if (pick.kind === 'pair') {
+    const x = pairById.get(pick.id)
+    return x ? { slug: x.otherSlug, label: x.otherLabel, kind: 'pair' } : null
+  }
+  const s = sibById.get(pick.id)
+  return s ? { slug: s.slug, label: `${s.exam_label} ${s.no}번`, kind: 'type' } : null
 }
