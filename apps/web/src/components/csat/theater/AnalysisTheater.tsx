@@ -421,6 +421,9 @@ export function AnalysisTheater({
   const judgeMutation = useRef<{ key: string; id: string; sec: number; answeredAt: string } | null>(null)
   // 판단 단계를 닫는 일(건너뛰기 · 확정)은 세션마다 한 번 — 같은 열람을 두 번 남기지 않는다
   const judgeClosed = useRef(false)
+  // 판단 단계를 열기 전에 이미 정답을 받았다(「정답 보기」 · 강의) — 마운트 effect 가 뒤늦게 판단 단계를 다시 열어
+  // 공개된 분석 판(비교 도구 포함)을 숨기지 않게 한다(2026-11-15 e2e judgment-tools-34 로 드러난 회귀)
+  const revealedEarly = useRef(false)
   // ── 대조(설계서 §3-2) — 판단을 확정했거나 건너뛴 직후의 화면. 「더 깊이」 로 나가면 기존 장면 화면이다
   const [contrast, setContrast] = useState(false)
   // 지금 왼쪽(문장 지도 · 원문의 선지 표시)에 비추는 선지
@@ -555,6 +558,7 @@ export function AnalysisTheater({
     let alive = true
     ready.current = false
     contrastTracked.current = false
+    revealedEarly.current = false
     void (async () => {
       await loadSyncedDissectionRecord().catch(() => null)
       let opened: { session: LearningSession; resumed: boolean } | null = null
@@ -584,7 +588,7 @@ export function AnalysisTheater({
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
       // 남긴다(viewed_first · 시도 없음). 같은 문항의 Practice · 확인 과제가 독립 수행으로 잘못 세지지 않게 한다.
       //   판단 먼저(2026-11-14): 채점 가능한 문항은 열람 전에 판단을 받는다 — 그동안은 공개로 남기지 않는다(건너뛰기 · 정답 요청 시점으로 옮김)
-      if (s.stage === 'open' && judge && !judge.prior && !initialOverview) {
+      if (s.stage === 'open' && judge && !judge.prior && !initialOverview && !revealedEarly.current) {
         sync(record, s.id)
         judgeClosed.current = false
         setJudging(true)
@@ -1158,6 +1162,7 @@ export function AnalysisTheater({
       })
       const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal; code?: string; mainDistractor?: number | null; apply?: ApplyNextView | null } | null
       if (!res.ok || !body?.ok || !body.reveal) throw new RevealRequestFailed(revealFailureReason(res.status, body))
+      revealedEarly.current = true
       setSkipMain(typeof body.mainDistractor === 'number' ? body.mainDistractor : null)
       if (judge && judge.phase === 'practice') setApplyNext(body.apply ?? null)
       // 강의(전체 · 경계 계속)로 연 경우는 포커스 요청을 남기지 않는다(T-0140)
