@@ -121,7 +121,7 @@ export function NotesBody({ state, past, ctx, testPrefix = 'ws-notes', onRetry }
           </p>
         )}
         {state.status === 'ok' && state.groups.length === 0 && (
-          <p className={p.cardDesc} data-testid={`${testPrefix}-empty`}>이 TASK 의 원리 설명 · 안내 연습에서 쓴 노트가 아직 없어요.</p>
+          <p className={p.cardDesc} data-testid={`${testPrefix}-empty`}>이 학습 항목의 원리 설명 · 안내 연습에서 쓴 노트가 아직 없어요.</p>
         )}
         {state.status === 'ok' && state.groups.length > 0 && (
           <ul className={p.notesList} data-testid={`${testPrefix}-list`}>

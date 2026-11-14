@@ -145,7 +145,7 @@ export const STATE_COPY: Record<Exclude<DeliveryState, 'ok'>, string> = {
   not_found: '이 자료를 찾지 못했어요.',
   not_factory_dcp: '이 화면에서 열 수 있는 자료가 아니에요.',
   wrong_role_task: '지금 계획의 연습 자료가 아니에요.',
-  workspace_closed: '닫힌 Workspace 의 자료라 새로 풀 수 없어요.',
+  workspace_closed: '닫힌 학습 묶음의 자료라 새로 풀 수 없어요.',
   stale_revision: '자료가 바뀌어 예전 판본은 열 수 없어요.',
   not_current: '승인이 철회되었거나 원문이 바뀌어 지금은 열 수 없어요.',
   lineage_not_current: '학습계획이 바뀌어 이 자료는 지금 계획에 속하지 않아요.',

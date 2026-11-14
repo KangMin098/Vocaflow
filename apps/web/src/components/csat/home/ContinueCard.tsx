@@ -4,7 +4,7 @@
 //
 // **홈 띠 위 카드 — 방문 상태마다 다른 한 장.** (ia-design §2-1 ~ §2-3)
 //
-//   첫 방문   「처음이라면」 — 방법 세 줄 + 3문항 시작 한 버튼(S1 · S3 · S5)
+//   첫 방문   「처음이라면」 — 방법 세 줄 + 시작 묶음으로 가는 한 버튼(2026-11-14 · 3문항 해부는 「기출 해부」 메뉴로)
 //   재방문    「이어서」 — 멈춘 세트와 남은 분, 오늘 복습(S10: 시작 비용을 낮춘다)
 //   공백 복귀 「다시 오셨네요」 — 밀린 복습은 오늘 3개만(S9: 계획이 무너져도 통째로 포기하지 않게)
 //
@@ -87,13 +87,13 @@ export function ContinueCard({ state, from = 'home' }: { state: CsatRecordState 
             기출분석은 <b>정답</b>이 아니라 <b>설계</b>를 읽는 일이에요.
           </p>
           <ol className={styles.method}>
-            <li>근거가 어디 있을지 먼저 예측</li>
+            <li>답과 근거 문장을 먼저 고르기</li>
             <li>해설과 대조</li>
-            <li>다른 문항에서 같은 설계 찾기</li>
+            <li>다른 글에서 같은 기준 써 보기</li>
           </ol>
           <div className={styles.cardActions}>
-            <Link className={styles.primary} href="/csat/dissect" onClick={click('start')} data-testid="continue-start">
-              <Play size={14} aria-hidden="true" /> 3문항으로 시작 · 약 12분
+            <Link className={styles.primary} href="/csat#csat-today" onClick={click('start')} data-testid="continue-start">
+              <Play size={14} aria-hidden="true" /> 혼자 풀어 볼 문항으로 시작
             </Link>
             <Link className={styles.quietLink} href="/wordvault">
               기초 단어가 먼저라면 <ArrowRight size={12} aria-hidden="true" />

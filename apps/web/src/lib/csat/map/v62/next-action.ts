@@ -134,11 +134,11 @@ export function nextActionOf(view: V4View, ranks: Ranks | null, saved: Saved): N
 }
 
 export const WAIT_LABEL: Record<NotActionableReason, string> = {
-  content_gap: '이 TASK 를 확인할 자료가 아직 없어요 — 준비되면 여기서 열려요',
+  content_gap: '이 학습 항목을 확인할 자료가 아직 없어요 — 준비되면 여기서 열려요',
   material_needed: '다음 단계에 쓸 자료가 아직 없어요',
   repair_material_needed: '바로잡기 자료가 아직 없어요',
   stage_locked: '앞 단계를 마치면 열려요',
-  canon_hold: '이 TASK 는 정의를 정비하는 중이라 지금은 학습하지 않아요',
+  canon_hold: '이 학습 항목은 정의를 정비하는 중이라 지금은 학습하지 않아요',
   relevance_unknown: '목표 시험과의 연결을 아직 확인하지 못했어요',
   no_next_activity: '지금 열 수 있는 활동을 찾지 못했어요 — 정확한 원인은 아직 몰라요',
   maintain_pending: MAINTAIN_PASSED_LABEL,

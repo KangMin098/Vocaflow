@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import type { ItemAnswer } from '../../attempts/item-answer'
 import type { ExposureRow } from '../../bridge/exposure-consumer'
 import { toItemSlug } from '../../item-slug'
-import { todayList, unseenPicker, type TodayInput } from '../today'
+import { goalGapOf, todayList, unseenPicker, type TodayInput } from '../today'
 
 const NOW = new Date('2026-11-14T03:00:00.000Z')
 const answer = (itemRef: string, isCorrect: boolean, answeredAt: string, over: Partial<ItemAnswer> = {}): ItemAnswer =>
@@ -76,6 +76,19 @@ describe('오늘 할 일', () => {
     }))
     expect(r.counts.review).toBe(1)
     expect(r.waiting.review).toBe(1)
+  })
+})
+
+describe('목표와 남은 점수', () => {
+  const s = (examLabel: string, takenAt: string, raw: number | null, mode: string = 'live') => ({ examLabel, takenAt, enteredAt: `${takenAt}T05:00:00Z`, raw, mode })
+  it('가장 최근 실제 응시의 원점수와 목표의 차이 — 다시 푼 기출 · 점수 없는 기록은 뺀다', () => {
+    const g = goalGapOf(true, 90, [s('6월', '2026-06-04', 78), s('9월', '2026-09-03', 83), s('다시 푼 수능', '2026-10-01', 95, 'retake'), s('점수 없음', '2026-10-20', null)])
+    expect(g).toMatchObject({ latest: { label: '9월', raw: 83 }, remaining: 7 })
+  })
+  it('목표를 넘었으면 0 · 목표나 기록이 없으면 모른다(null)', () => {
+    expect(goalGapOf(true, 80, [s('9월', '2026-09-03', 83)]).remaining).toBe(0)
+    expect(goalGapOf(false, 90, [s('9월', '2026-09-03', 83)]).remaining).toBeNull()
+    expect(goalGapOf(true, 90, []).remaining).toBeNull()
   })
 })
 

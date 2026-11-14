@@ -19,7 +19,7 @@ describe('AuthoredSupplyCard kind=instructional(T-0083)', () => {
   })
   it('대조 — 기존 보조 카드는 그대로', () => {
     const h = renderToStaticMarkup(<AuthoredSupplyCard kind="support" task="e.task_demand" taskName="발문 요구" template="ws.evidence-locate" planSaved past={false} />)
-    expect(h).toContain('받은 자료 · 보조 TASK 발문 요구')
+    expect(h).toContain('받은 자료 · 보조 학습 항목 발문 요구')
     expect(h).not.toContain('ws-authored-learn')
   })
 })

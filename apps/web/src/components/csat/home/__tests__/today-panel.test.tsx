@@ -8,7 +8,7 @@ import type { CsatToday } from '@/lib/csat/map/today-load'
 
 import { TodayPanel } from '../TodayPanel'
 
-const ok = (over: Partial<Extract<CsatToday, { status: 'ok' }>> = {}): CsatToday => ({ status: 'ok', starter: null, rows: [], counts: { review: 0, contrast: 0, apply: 0, step: 0 }, waiting: { review: 0, apply: 0 }, nextReviewAt: null, ...over })
+const ok = (over: Partial<Extract<CsatToday, { status: 'ok' }>> = {}): CsatToday => ({ status: 'ok', starter: null, rows: [], counts: { review: 0, contrast: 0, apply: 0, step: 0 }, waiting: { review: 0, apply: 0 }, nextReviewAt: null, goalGap: null, ...over })
 const html = (t: CsatToday) => renderToStaticMarkup(<TodayPanel today={t} />)
 
 describe('오늘 할 일 패널', () => {
@@ -29,6 +29,8 @@ describe('오늘 할 일 패널', () => {
     const h = html(ok({ starter: { short: false, items: [{ href: '/csat/item/2024-20', title: '2024학년도 수능 20번', sub: '필자 주장' }, { href: '/csat/item/2023-31', title: '2023학년도 수능 31번', sub: '빈칸 추론' }] } }))
     expect(h).toContain('data-state="starter"')
     expect(h).toContain('혼자 풀어 볼 2문항')
+    expect(h).toContain('id="csat-today"')
+    expect(h).not.toContain('처음이라면')
     expect(h).toContain('시험 답안 넣기')
   })
   it('묶음을 못 채웠으면 그렇다고 말한다', () => {
@@ -45,6 +47,13 @@ describe('오늘 할 일 패널', () => {
     expect(h).toContain('불러오지 못했어요')
     expect(h).not.toContain('할 차례인 문항이 없어요')
     expect(html({ status: 'held' })).toBe('')
+  })
+  it('목표와 남은 점수 — 사실만(목표 · 최근 원점수 · 차이)', () => {
+    const latest = { label: '2026학년도 9월 모의평가', takenAt: '2025-09-03', raw: 83 }
+    expect(html(ok({ goalGap: { goalSet: true, goal: 90, latest, remaining: 7 } }))).toContain('남은 점수 <b>7점</b>')
+    expect(html(ok({ goalGap: { goalSet: true, goal: 80, latest, remaining: 0 } }))).toContain('목표 점수에 닿았어요')
+    expect(html(ok({ goalGap: { goalSet: true, goal: 90, latest: null, remaining: null } }))).toContain('남은 점수는 아직 몰라요')
+    expect(html(ok({ goalGap: { goalSet: false, goal: 90, latest, remaining: null } }))).toContain('목표 정하기')
   })
   it('내부 용어 · 정답률 숫자가 없다', () => {
     const h = html(ok({ rows: [{ kind: 'apply', href: '/csat/item/2023-33?phase=transfer&src=2024-33', title: '2023학년도 수능 33번', sub: '빈칸 추론' }] }))

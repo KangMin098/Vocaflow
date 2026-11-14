@@ -119,8 +119,8 @@ export function WorkspaceList({ rows, ranks, data, past, selectedTask, selectedW
               {link && <span className={u.wsLinkTag} data-link={link}>{link === 'core' ? '중심 연결' : '지원 연결'}</span>}
             </span>
             <span className={u.wsTasks}>
-              {r.core.map((t) => <span key={t} className={u.tChip} data-role="core" data-on={t === selectedTask}>{taskLabel(t).code}</span>)}
-              {r.support.map((t) => <span key={t} className={u.tChip} data-role="support" data-on={t === selectedTask}>{taskLabel(t).code}</span>)}
+              {r.core.map((t) => <span key={t} className={u.tChip} data-role="core" data-on={t === selectedTask}>{taskLabel(t).name}</span>)}
+              {r.support.map((t) => <span key={t} className={u.tChip} data-role="support" data-on={t === selectedTask}>{taskLabel(t).name}</span>)}
               {r.core.length + r.support.length === 0 && <span className={u.fine}>{READINESS_LABEL[r.readiness ?? ''] ?? '준비 중'}</span>}
             </span>
           </span>
@@ -129,7 +129,7 @@ export function WorkspaceList({ rows, ranks, data, past, selectedTask, selectedW
         <span className={u.wsAmt}><Amount row={r} /></span>
         <span className={u.wsState} data-state={r.state}>{WS_STATE_LABEL[r.state]}</span>
         <span className={u.wsActs}>
-          <button type="button" className={u.iconBtn} onClick={() => onSelectWs(r.id)} aria-label={`${r.name} — 지도에서 관련 TASK 보기`} title="지도에서 보기"><Map size={14} aria-hidden="true" /></button>
+          <button type="button" className={u.iconBtn} onClick={() => onSelectWs(r.id)} aria-label={`${r.name} — 지도에서 관련 학습 항목 보기`} title="지도에서 보기"><Map size={14} aria-hidden="true" /></button>
           {r.next && !past ? (
             <Link href={withMapReturn(r.next.href, outgoingCtx(data.v4?.saved, r.next.task, r.id))} className={u.wsGo2} data-testid="ws-next" title={r.next.label} aria-label={`${r.name} · ${r.next.label}`}>
               <PlayCircle size={14} strokeWidth={1.9} aria-hidden="true" />
@@ -150,22 +150,22 @@ export function WorkspaceList({ rows, ranks, data, past, selectedTask, selectedW
   return (
     <section className={u.wsList} aria-labelledby="ws-h" data-testid="ws-list" data-count={rows.length} data-view="list">
       <header className={u.wsHead}>
-        <h2 id="ws-h" className={u.h} tabIndex={-1}><Boxes size={16} aria-hidden="true" />Workspace</h2>
+        <h2 id="ws-h" className={u.h} tabIndex={-1}><Boxes size={16} aria-hidden="true" />학습 묶음</h2>
         <span className={u.wsCount}>{live.length}개 · 준비 중 {prep.length}</span>
         {selectedTask && (
           <span className={u.wsFocus} data-testid="ws-focus-note">
-            <span className={u.tChip} data-role="core" data-on="true">{taskLabel(selectedTask).code}</span>
-            {selectedHasWs ? '와 연결된 Workspace 를 강조했어요' : '를 다루는 Workspace 는 아직 없어요 — 자료가 준비되면 생겨요'}
+            <span className={u.tChip} data-role="core" data-on="true">{taskLabel(selectedTask).name}</span>
+            {selectedHasWs ? '와 연결된 학습 묶음을 강조했어요' : '를 다루는 학습 묶음은 아직 없어요 — 자료가 준비되면 생겨요'}
           </span>
         )}
       </header>
       <div className={u.wsScroll}>
         {live.length > 0 && (
           <div className={u.wsCols} aria-hidden="true">
-            <span>Workspace · 연결 TASK</span><span>지금 단계</span><span>이번 계획 수행</span><span>상태</span><span>다음 행동</span>
+            <span>학습 묶음 · 연결 학습 항목</span><span>지금 단계</span><span>이번 계획 수행</span><span>상태</span><span>다음 행동</span>
           </div>
         )}
-        {live.length > 0 ? <ol className={u.wsRows}>{live.map(row)}</ol> : <p className={u.fine}>지금 실행할 수 있는 Workspace 가 없어요. 아래 준비 상태를 확인해요.</p>}
+        {live.length > 0 ? <ol className={u.wsRows}>{live.map(row)}</ol> : <p className={u.fine}>지금 실행할 수 있는 학습 묶음이 없어요. 아래 준비 상태를 확인해요.</p>}
         {prep.length > 0 && (
           <details className={u.wsPrep} data-testid="ws-preparing" open={linkedPrep || undefined}>
             <summary><ChevronDown size={14} aria-hidden="true" className={u.chev} />자료 준비 중 {prep.length}개</summary>
@@ -179,7 +179,7 @@ export function WorkspaceList({ rows, ranks, data, past, selectedTask, selectedW
               {blocked.map((b) => (
                 <li key={b.task}>
                   <button type="button" className={u.chipBtn} onClick={() => onSelectTask(b.task)} data-reason={b.reason}>
-                    <span className={u.nodeCode}>{taskLabel(b.task).code}</span> {taskLabel(b.task).name} · {WHY_NOT[b.reason]}
+                    {taskLabel(b.task).name} · {WHY_NOT[b.reason]}
                   </button>
                 </li>
               ))}

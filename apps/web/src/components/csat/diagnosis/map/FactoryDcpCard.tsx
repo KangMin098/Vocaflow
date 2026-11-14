@@ -25,7 +25,7 @@ type Listed = { status: 'loading' } | { status: 'not_installed' } | { status: 'e
 const TYPE: Record<Type, string> = { topic: '주제 고르기', title: '제목 고르기', main_point: '요지 고르기' }
 const STATE: Record<string, string> = {
   not_current: '승인 철회 · 지금은 열 수 없음',
-  workspace_closed: '닫힌 Workspace',
+  workspace_closed: '닫힌 학습 묶음',
   stale_revision: '자료가 바뀜 · 예전 판본',
   lineage_not_current: '계획이 바뀌어 지금 계획 밖',
   product_link_mismatch: '제작 주문 연결 확인 안 됨',

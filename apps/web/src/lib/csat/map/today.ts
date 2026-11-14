@@ -10,6 +10,27 @@ import type { ExposureRow } from '../bridge/exposure-consumer'
 import { itemStateOf, nextReviewAt, type ItemAnswer } from '../attempts/item-answer'
 import { toItemSlug } from '../item-slug'
 
+/** 목표와 남은 점수 — 사실만(목표 점수 · 가장 최근 실제 응시의 원점수 · 그 차이). 예측이 아니다 */
+export interface GoalGap {
+  goalSet: boolean
+  goal: number
+  /** 가장 최근 실제 응시 기록(원점수가 있는 것). 없으면 null */
+  latest: { label: string; takenAt: string; raw: number } | null
+  /** 목표 − 최근 원점수(0 미만이면 0). 목표나 기록이 없으면 null */
+  remaining: number | null
+}
+export function goalGapOf(goalSet: boolean, goal: number, sessions: readonly { examLabel: string; takenAt: string; enteredAt: string; raw: number | null; mode?: string | null }[]): GoalGap {
+  const latest = sessions
+    .filter((s) => s.raw !== null && s.mode !== 'retake')
+    .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || b.enteredAt.localeCompare(a.enteredAt))[0] ?? null
+  return {
+    goalSet,
+    goal,
+    latest: latest ? { label: latest.examLabel, takenAt: latest.takenAt, raw: latest.raw as number } : null,
+    remaining: goalSet && latest ? Math.max(0, goal - (latest.raw as number)) : null,
+  }
+}
+
 export type TodayKind = 'review' | 'contrast' | 'apply' | 'step'
 
 export interface TodayEntry {

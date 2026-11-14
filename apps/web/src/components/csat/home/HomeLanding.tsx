@@ -36,6 +36,7 @@ export function HomeLanding({
   map,
   mapSlot = null,
   todaySlot = null,
+  todayCount = 0,
   focusKind,
   returned,
   restore = null,
@@ -48,6 +49,8 @@ export function HomeLanding({
   mapSlot?: ReactNode
   /** 「오늘 할 일」(서버가 세운 순서) — 지도 위에 둔다 */
   todaySlot?: ReactNode
+  /** 「오늘 할 일」에 지금 열 수 있는 줄 수(시작 묶음 포함) — 0 보다 크면 첫 제안이 「미측정」이라고 따로 말하지 않는다 */
+  todayCount?: number
   focusKind: HomeFocusKind | null
   /** 문항에서 돌아왔으면 그 문항(slug · 라벨) */
   returned: { slug: string; label: string } | null
@@ -261,7 +264,7 @@ export function HomeLanding({
                   ? '지도가 지금 근거로 먼저 확인할 것 하나를 골라 두었어요.'
                   : startFlow
                     // T-0079 — 기록 0 = 미측정 · 시작 전(약점 아님). 시험 기록은 필수 조건이 아니다 — 지도에서 계획 → 자료 → 직접 확인으로 시작할 수 있다
-                    ? '아직 미측정이에요. 지도에서 첫 확인을 시작해요.'
+                    ? todayCount > 0 ? `아래 「오늘 할 일」 ${todayCount}개부터 시작해요.` : '아직 미측정이에요. 지도에서 첫 확인을 시작해요.'
                     : '지도에서 지금 근거와 다음 단계(자료 · 대기 이유 포함)를 확인하세요.'}{' '}
                 <Link href="/csat/diagnosis?tab=map" className={l.inlineLink}>학습지도 열기<ArrowRight size={14} aria-hidden="true" /></Link>
                 {startFlow && <span className={l.startFlow} role="list" aria-label="첫 학습 순서"><span role="listitem"><ListChecks size={18} aria-hidden="true" />계획 선택</span><ArrowRight size={15} aria-hidden="true" /><span role="listitem"><Library size={18} aria-hidden="true" />자료 받기</span><ArrowRight size={15} aria-hidden="true" /><span role="listitem"><ClipboardCheck size={18} aria-hidden="true" />직접 확인</span></span>}
