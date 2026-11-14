@@ -30,6 +30,7 @@ import { ToneTabs } from '@/components/ui/ToneTabs'
 import { BTN } from '@/components/ui/tines-kit'
 import { PromoLink } from '@/components/hub/portal/PromoLink'
 import { CsatTodayLine } from '@/components/csat/home/CsatTodayLine'
+import { CauseLine } from '@/components/home/CauseLine'
 import {
   FinalCta,
   ProductFrame,
@@ -42,7 +43,7 @@ import {
 import { TitleMarquee } from '@/components/hub/portal/TitleMarquee'
 import { fetchCsatTodayHead } from '@/lib/learner/csat-today-query'
 import { fetchHubPortal } from '@/lib/learner/hub-portal-query'
-import { csatTodayLine } from '@/lib/learner/today-blocks'
+import { causeLine, csatTodayLine } from '@/lib/learner/today-blocks'
 import { buildWayfinder } from '@/lib/learner/wayfinder'
 import { fetchWayfinder } from '@/lib/learner/wayfinder-query'
 
@@ -65,6 +66,8 @@ export default async function HubPage() {
           <section aria-label="오늘" className="hub-reference__intro">
             {/* 기출 한 줄 — 할 차례인 기출 일(다시 확인 · 대조 · 적용)이 있으면 그 줄, 없으면 기존 「기출 이어서」(멈춘 세트 · 오늘 복습이 있을 때만) */}
             <CsatTodayLine line={csatTodayLine(csatHead)} />
+            {/* 반복 오답 원인 — 「지금 블록」과 상관없이 한 줄(같은 원인 14일 안 2회 · 처방 조회가 이미 읽은 값) */}
+            <CauseLine line={causeLine(wayfinder?.causeFocus)} />
             {newest && (
               <PromoLink
                 href={`/library/books/${newest.id}`}

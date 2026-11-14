@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-import { causeHeadline } from './dcp'
+import { causeHeadline, type CauseFocus, type DcpErrorCause } from './dcp'
 import { PRESCRIPTION_BLOCK_NAME } from './prescription-blocks'
 import type { TodayPrescription } from './prescription-actions'
 
@@ -223,4 +223,19 @@ export function csatTodayLine(head: { review: number; contrast: number; apply: n
   if (head.contrast > 0) return { kind: 'contrast', headline: `기출 · 틀린 ${head.contrast}문항의 정답 근거를 아직 보지 않았어요`, href }
   if (head.apply > 0) return { kind: 'apply', headline: `기출 · 대조한 ${head.apply}문항을 다른 글에 적용할 차례예요`, href }
   return null
+}
+
+/**
+ * `/hub` 의 반복 오답 원인 한 줄(지시 #13) — 구문 연습에서 최근 14일 같은 원인 2회 이상이면 「지금 블록」과 상관없이 보인다.
+ *   블록의 문장 바꾸기(buildTodayBlocks)는 그대로 둔다 — 그 문장은 그 블록이 지금 블록일 때만 보여서, 복습할 단어가 없거나 구문 연습이 잠긴
+ *   학습자에게는 원인이 한 번도 보이지 않았다(8차 화면 확인). 구성 · 순서 · 분량 · 완료 판정은 바꾸지 않는다.
+ *   목적지는 그 원인을 다루는 블록과 같다(단어 → 복습 · 그 밖 → 구문 연습).
+ */
+export interface CauseLine { cause: DcpErrorCause; block: 'review' | 'syntax'; text: string; href: string }
+export function causeLine(focus: CauseFocus | null | undefined): CauseLine | null {
+  if (!focus) return null
+  const h = causeHeadline(focus)
+  return h.block === 'review'
+    ? { cause: focus.cause, block: 'review', text: `${h.lead} — 담아 둔 단어를 다시 봐요`, href: '/flashcard/play' }
+    : { cause: focus.cause, block: 'syntax', text: `${h.lead} 구문 연습을 이어가요`, href: '/practice/dcp' }
 }

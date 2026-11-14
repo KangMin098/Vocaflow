@@ -304,3 +304,19 @@ describe('기출 한 줄(B9) — 다섯 블록 밖', () => {
     expect(blockProgress(buildTodayBlocks(prescription(), new Set())).total).toBe(5)
   })
 })
+
+describe('causeLine — /hub 의 반복 오답 원인 한 줄(지시 #13)', () => {
+  it('원인이 없으면 null(줄을 그리지 않는다)', async () => {
+    const { causeLine } = await import('../today-blocks')
+    expect(causeLine(null)).toBeNull()
+    expect(causeLine(undefined)).toBeNull()
+  })
+  it('단어 원인 → 복습으로 · 그 밖 → 구문 연습으로(같은 블록 목적지) · 횟수가 문장에', async () => {
+    const { causeLine } = await import('../today-blocks')
+    expect(causeLine({ cause: 'vocab', count: 2 })).toEqual({ cause: 'vocab', block: 'review', text: '구문 연습에서 단어에 2번 막혔어요 — 담아 둔 단어를 다시 봐요', href: '/flashcard/play' })
+    const p = causeLine({ cause: 'parsing', count: 3 })
+    expect(p).toMatchObject({ cause: 'parsing', block: 'syntax', href: '/practice/dcp' })
+    expect(p!.text).toContain('문장 해석에서 3번 막혔어요')
+    for (const cause of ['structure', 'inference', 'timing'] as const) expect(causeLine({ cause, count: 2 })!.block).toBe('syntax')
+  })
+})
