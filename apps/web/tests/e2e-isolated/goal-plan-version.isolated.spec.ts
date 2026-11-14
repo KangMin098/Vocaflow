@@ -44,7 +44,14 @@ for (const width of [1440, 1280]) {
     expect(r.status(), await r.text()).toBe(200)
     const goalB = await setGoal(90)
     expect(goalB).not.toBe(goalA)
-    const plans = async () => ((await admin().from('learner_workspace_plan').select('plan_version, reason, goal_version_id').eq('user_id', uid).order('plan_version')).data ?? [])
+    // 이 묶음(WS)의 계획만 — 지도 진입 때 서버가 다른 보이는 묶음을 자동 확정한다(2026-11-14 지시 #7 · #9 · 메모 auto). 그 행은 이 시험의 대상이 아니다.
+    //   WS 는 API 로 학습자가 직접 확정했으므로 자동 확정이 건드리지 않는다(그래서 아래 행 수 단언이 그대로 성립한다). 2026-11-14 실행하지 않고 고침(로컬 DB 필요).
+    const wsId = async () => (await admin().from('learner_workspace').select('id').eq('user_id', uid).eq('template_id', WS).maybeSingle()).data?.id ?? null
+    const plans = async () => {
+      const id = await wsId()
+      return id ? ((await admin().from('learner_workspace_plan').select('plan_version, reason, goal_version_id').eq('user_id', uid).eq('workspace_id', id).order('plan_version')).data ?? []) : []
+    }
+    const autoRows = async () => ((await admin().from('learner_workspace_plan').select('id, note').eq('user_id', uid)).data ?? []).filter((r) => r.note !== 'auto')
     expect(await plans()).toEqual([{ plan_version: 1, reason: 'initial', goal_version_id: goalA }])
 
     // 지도 — 상단 CTA 는 자료 받기가 아니라 같은 TASK 의 계획 다시 확정(목표 변경 이유) · 여는 것만으로 저장하지 않는다
@@ -98,6 +105,8 @@ for (const width of [1440, 1280]) {
     await expect(dlg2.locator('[data-testid="plan-save-state"]')).toHaveAttribute('data-state', 'saved')
     await expect(dlg2.locator('[data-testid="plan-goal-changed"]')).toHaveCount(0)
     expect(await plans(), '다시 열어도 추가 저장 없음').toHaveLength(2)
+    // 자동 확정 외에 학습자 저장이 늘지 않았다(WS 의 2행만 메모 없음)
+    expect(await autoRows(), '자동 확정이 아닌 행은 WS 의 두 버전뿐').toHaveLength(2)
     await page.keyboard.press('Escape')
     // 재확정 뒤 — 같은 TASK 상단은 자료 받기(자료가 없으므로 정상) · 목표 변경 안내 사라짐
     const top2 = page.locator('[data-testid="umap-top-next"]')
