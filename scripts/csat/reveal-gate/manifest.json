@@ -1406,6 +1406,14 @@
     "lib/csat/bridge/exposure-reader.ts": {
       "class": "OPS_META",
       "gate": "H4 — 본인 P6 노출 행(item_ref · kind · 시각) · 독립 판정 문자열 · 문항 지문의 정규화 해시만 읽는다(정답 · 정오 · 선택지 · 해설 칸 없음, 본문은 해시로만 쓰고 내보내지 않는다). 결과는 독립 증거 공급을 줄이는 방향(보류)으로만 쓴다"
+    },
+    "lib/csat/diagnosis/record-summary.ts": {
+      "class": "CORRECTNESS",
+      "gate": "app 구현(2026-11-14): 기록 한 회 요약 — canRevealExam 이 false(보류 · 판정 실패)면 던진다. 정답률은 순서 계산에만 쓰고 반환값에 싣지 않는다"
+    },
+    "lib/csat/map/v4/past-item-load.ts": {
+      "class": "CORRECTNESS",
+      "gate": "app 구현(2026-11-14): 기출 풀이 근거 — embargoedExamIds 로 보류 시험의 기록 · 문항을 뺀 뒤 응답 정오를 읽는다. 보류 기록 학습자는 load.ts 가 부르지 않는다"
     }
   }
 }

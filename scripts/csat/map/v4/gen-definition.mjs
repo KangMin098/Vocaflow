@@ -23,6 +23,7 @@ const data = {
   activityClass: noMeta(cb.activity_class),
   activityTaskOverride: noMeta(cb.activity_task_override),
   inAppExecution: noMeta(cb.in_app_execution),
+  questionTypeEvidence: Object.fromEntries(Object.entries(noMeta(cb.question_type_evidence)).map(([k, v]) => [k, { primary: v.primary, secondary: v.secondary }])),
   relations: rel.relations.map((r) => ({ id: r.id, type: r.type, from: r.from, to: r.to, basis: r.basis, ref: r.ref, status: r.status })),
   templates: ws.templates.map((t) => ({ id: t.id, name: t.name, goal: t.goal, core: t.core, support: t.support, relations: t.relations, method: t.method, protocol: t.protocol, content_keys: t.content_keys, criterion: t.criterion, readiness: t.readiness, hold: t.hold === true })),
 }

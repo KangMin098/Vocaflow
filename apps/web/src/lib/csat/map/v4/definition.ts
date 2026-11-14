@@ -55,6 +55,19 @@ export function linesOfTask(id: TaskId): string[] {
   return Object.entries(V4_DATA.lines).filter(([, l]) => l.v4.includes(id)).map(([code]) => code)
 }
 
+/**
+ * 기출 유형 → 독립 풀이(`item-answer`)의 근거가 귀속되는 주 항목. 표에 없는 유형 · 귀속하지 않기로 한 유형은 null.
+ * 보류 항목으로는 귀속하지 않는다(정의가 바뀌어 주 항목이 보류가 되면 근거도 멈춘다).
+ */
+export function evidenceTaskOfType(typeId: string | null | undefined): TaskId | null {
+  const primary = typeId ? V4_DATA.questionTypeEvidence[typeId]?.primary ?? null : null
+  return primary && !isHold(primary) ? primary : null
+}
+/** 그 유형과 이어진 보조 항목 — 화면 안내용(근거로 세지 않는다) */
+export const relatedTasksOfType = (typeId: string): readonly TaskId[] => V4_DATA.questionTypeEvidence[typeId]?.secondary ?? []
+/** 역방향 — 그 항목에 기출 풀이 근거를 주는 유형들 */
+export const evidenceTypesOfTask = (id: TaskId): string[] => Object.entries(V4_DATA.questionTypeEvidence).filter(([, v]) => v.primary === id).map(([k]) => k)
+
 export const templates = (): readonly V4Template[] => V4_DATA.templates
 export const templateOf = (id: string): V4Template | undefined => V4_DATA.templates.find((t) => t.id === id)
 

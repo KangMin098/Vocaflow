@@ -1353,6 +1353,138 @@ export const V4_DATA: V4Data = {
   "A5-4": "live",
   "A3-4": "draft"
  },
+ "questionTypeEvidence": {
+  "R-TOPIC": {
+   "primary": "r.central_meaning",
+   "secondary": []
+  },
+  "R-GIST": {
+   "primary": "r.central_meaning",
+   "secondary": []
+  },
+  "R-TITLE": {
+   "primary": "r.central_meaning",
+   "secondary": []
+  },
+  "R-CLAIM": {
+   "primary": "r.central_meaning",
+   "secondary": []
+  },
+  "X-TITLE": {
+   "primary": "r.central_meaning",
+   "secondary": []
+  },
+  "R-PURPOSE": {
+   "primary": "r.central_meaning",
+   "secondary": [
+    "e.evidence_location"
+   ]
+  },
+  "R-SUMMARY": {
+   "primary": "r.central_meaning",
+   "secondary": [
+    "v.semantic_relation"
+   ]
+  },
+  "R-IMPLY": {
+   "primary": "r.inference",
+   "secondary": [
+    "v.contextual_sense"
+   ]
+  },
+  "R-BLANK": {
+   "primary": "e.evidence_location",
+   "secondary": [
+    "r.inference"
+   ]
+  },
+  "R-BLANK2": {
+   "primary": "e.evidence_location",
+   "secondary": [
+    "r.inference"
+   ]
+  },
+  "X-BLANK": {
+   "primary": "e.evidence_location",
+   "secondary": [
+    "r.inference"
+   ]
+  },
+  "X-BLANK2": {
+   "primary": "e.evidence_location",
+   "secondary": [
+    "r.inference"
+   ]
+  },
+  "R-ORDER": {
+   "primary": "r.relation",
+   "secondary": [
+    "r.reference"
+   ]
+  },
+  "R-INSERT": {
+   "primary": "r.relation",
+   "secondary": [
+    "r.reference"
+   ]
+  },
+  "X-ORDER": {
+   "primary": "r.relation",
+   "secondary": []
+  },
+  "R-IRRELEVANT": {
+   "primary": null,
+   "secondary": []
+  },
+  "R-MOOD": {
+   "primary": null,
+   "secondary": []
+  },
+  "X-REFER": {
+   "primary": "r.reference",
+   "secondary": []
+  },
+  "R-REFER": {
+   "primary": "r.reference",
+   "secondary": []
+  },
+  "R-FACT": {
+   "primary": "e.option_correspondence",
+   "secondary": [
+    "e.evidence_location"
+   ]
+  },
+  "R-NOTICE": {
+   "primary": "e.option_correspondence",
+   "secondary": [
+    "e.evidence_location"
+   ]
+  },
+  "X-FACT": {
+   "primary": "e.option_correspondence",
+   "secondary": [
+    "e.evidence_location"
+   ]
+  },
+  "R-CHART": {
+   "primary": "e.option_correspondence",
+   "secondary": []
+  },
+  "R-VOCAB": {
+   "primary": "v.contextual_sense",
+   "secondary": []
+  },
+  "X-VOCAB": {
+   "primary": "v.contextual_sense",
+   "secondary": []
+  },
+  "R-GRAMMAR": {
+   "primary": "s.form_scope",
+   "secondary": [
+    "s.sentence_core"
+   ]
+  }
+ },
  "relations": [
   {
    "id": "rel-001",

@@ -16,6 +16,7 @@ import type { FindAttemptRow } from '@/lib/knowledge/find-outcome'
 import { reachPolicyOf, skillDiagnosis, type SkillStatus } from '../skill-diagnosis'
 
 import { CANON_EFFECTIVE_FROM, CANON_VERSION, DOMAINS, RULE_VERSION, evidenceKeysOfTask, tasks, type Domain, type TaskId } from './definition'
+import { pastItemEvidence, type PastItemAnswer, type PastItemEvidence } from './past-item-evidence'
 import type { DirectCheck } from './types'
 
 /** 축 proxy 의 학생 쪽 상태(learner-path 의 단계 근거 상태를 축 단위로) */
@@ -61,6 +62,11 @@ export interface AsIsInput {
   checks: readonly AsIsCheck[]
   /** 확인 문항 시도(learning_first_attempts + 연습 기록) — 판정은 skill-diagnosis 가 거른다 */
   attempts: readonly FindAttemptRow[]
+  /**
+   * 기출 풀이 근거(2026-11-14 승인) — 문항 화면의 독립 첫 풀이 + 본인이 입력한 시험 답안의 문항 정오. 호출자가 건너뛴 열람 · 합성 ·
+   * 보류 시험 · 다시 푼 기출 · 입력 신뢰도 미달 기록을 빼고 준다. 없으면(생략) 기존 동작 그대로.
+   */
+  pastItems?: readonly PastItemAnswer[]
 }
 
 export type TaskEvidence =
@@ -75,7 +81,8 @@ export type TaskEvidence =
   | 'resolved'          // 확정 뒤 다시 확인 통과
   | 'expired'           // 확정 뒤 기한 경과 — 다시 확인 필요
 
-export type EvidenceBasis = 'none' | 'axis_proxy' | 'direct_check'
+/** past_item = 기출 풀이 기준(유형 → 항목 대응표). direct_check = 확인 과제 기준 — 둘이 함께 있으면 확인 과제가 우선 */
+export type EvidenceBasis = 'none' | 'axis_proxy' | 'direct_check' | 'past_item'
 
 export interface AsIsTask {
   id: TaskId
@@ -104,8 +111,10 @@ export interface AsIsTask {
     /** LM-G1.2 — 해설 · 도움 시각과 제출 순서를 확인할 수 없어(prior-help uncertain) 독립 확인에서 보류한 확인 문항 수. 실패가 아니다 */
     timingHeld?: number
   } | null
+  /** 기출 풀이 근거(그 항목에 귀속되는 풀이가 있을 때만) — 확인 과제가 상태를 정했어도 기록 수는 여기 남는다 */
+  pastItems?: PastItemEvidence | null
   /** 근거 출처와 개수 */
-  sources: { kind: 'exam_sessions' | 'independent_attempts'; count: number }[]
+  sources: { kind: 'exam_sessions' | 'independent_attempts' | 'past_items'; count: number }[]
   /** 상태의 이유 코드(화면 문구 키) */
   reason: string
 }
@@ -244,8 +253,16 @@ export function asIsMap(input: AsIsInput): AsIsMap {
       }
       fromCheck = SKILL_TO_TASK[d.status] ?? (independent.size > 0 ? 'checking' : null)
     }
+    const past = input.pastItems ? pastItemEvidence(t.id, t.criterion, input.pastItems, at) : null
+    const pastSource = past ? [{ kind: 'past_items' as const, count: past.items }] : []
     if (fromCheck) {
-      out[t.id] = { ...base, status: fromCheck, basis: 'direct_check', check, sources: [{ kind: 'independent_attempts', count: check?.independentItems ?? 0 }], reason: `check_${fromCheck}` }
+      out[t.id] = { ...base, status: fromCheck, basis: 'direct_check', check, pastItems: past, sources: [{ kind: 'independent_attempts', count: check?.independentItems ?? 0 }, ...pastSource], reason: `check_${fromCheck}` }
+      continue
+    }
+    // 기출 풀이 기준 — 확인 과제 판정이 없을 때만 상태를 정한다. 확정 전(막힌 문항 0~1 · 관찰 제한 항목)은 「진행 중」
+    if (past) {
+      const status = SKILL_TO_TASK[past.status] ?? 'checking'
+      out[t.id] = { ...base, status, basis: 'past_item', check, pastItems: past, sources: pastSource, reason: past.status === 'unverified' ? (past.observationOnly ? 'past_item_observation_only' : past.uncertain ? 'past_item_uncertain' : past.wrong === 0 ? 'past_item_no_block' : 'past_item_checking') : `past_item_${status}` }
       continue
     }
     // 축 proxy — 축 단위 관찰을 그 축 TASK 에 「축 기록」으로만 붙인다
