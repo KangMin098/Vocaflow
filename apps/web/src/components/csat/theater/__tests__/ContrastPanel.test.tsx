@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { contrastOrder } from '@/lib/csat/attempts/contrast-order'
 import type { TheaterBlock } from '@/lib/csat/theater'
 
-import { ContrastPanel } from '../ContrastPanel'
+import { ContrastPanel, CriterionLine } from '../ContrastPanel'
 
 const blk = (key: string, body: string[]): TheaterBlock => ({ key, kind: key.includes('reject') ? 'reject' : 'answer', title: key, chips: [], body, quote: null })
 const blocks = [blk('analysis:answer', ['정답 근거 설명']), ...[1, 2, 4, 5].map((n) => blk(`analysis:reject:${n}`, [`${n}번이 끌리는 이유`, `${n}번을 거르는 법`]))]
@@ -61,5 +61,22 @@ describe('ContrastPanel', () => {
 
   it('정답이 없으면 대조 대신 안내 한 줄', () => {
     expect(render({ skipped: true, choice: null, correct: null, answer: null, mainDistractor: null }, null)).toContain('data-testid="contrast-empty"')
+  })
+})
+
+describe('CriterionLine', () => {
+  const item = { source: 'item' as const, label: '이 문항의 기준' as const, statement: '문항에서 얻은 기준', when: ['통하는 조건 A'], whenNot: ['안 통하는 조건 B'] }
+  it('문항 기준과 유형 기준을 라벨로 가르고, 조건 두 줄을 함께 보인다', () => {
+    const a = renderToStaticMarkup(<CriterionLine criterion={item} kept={false} onKeep={noop} />)
+    expect(a).toContain('data-source="item"')
+    expect(a).toContain('이 문항의 기준')
+    expect(a).toContain('통하는 조건 A')
+    expect(a).toContain('안 통하는 조건 B')
+    expect(a).toContain('내 기준에 담기')
+    const b = renderToStaticMarkup(<CriterionLine criterion={{ ...item, source: 'type', label: '이 유형의 기준', whenNot: [] }} kept onKeep={noop} />)
+    expect(b).toContain('data-source="type"')
+    expect(b).toContain('이 유형의 기준')
+    expect(b).not.toContain('안 통하는 조건')
+    expect(b).toMatch(/disabled=""[^>]*data-testid="criterion-keep"/)
   })
 })

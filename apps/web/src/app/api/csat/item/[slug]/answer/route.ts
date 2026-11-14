@@ -14,13 +14,11 @@
 
 import { NextResponse } from 'next/server'
 
-import { existingAttempt, loadDxChoice, mainDistractorOf, priorExposure, saveItemAnswer } from '@/lib/csat/attempts/answer-server'
-import { judgeFirstInScope } from '@/lib/csat/attempts/entry'
+import { existingAttempt, judgeFirstEligible, loadDxChoice, mainDistractorOf, priorExposure, saveItemAnswer } from '@/lib/csat/attempts/answer-server'
 import { loadItemAnswers, nextReviewAt, type ItemAnswerPhase, type ItemAnswerResponse } from '@/lib/csat/attempts/item-answer'
 import { learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
 import { fromItemSlug } from '@/lib/csat/item-slug'
-import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadCsatItemExplain } from '@/lib/csat/learner'
 import { stableUuid } from '@/lib/knowledge/practice-writer'
@@ -73,7 +71,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if ((item.analysis_version ?? null) !== analysisVersion) return fail(409, '해설이 새 판본으로 바뀌었어요. 화면을 새로 열어 주세요', 'stale')
   // 정답이 확정되지 않은 문항 · 판단 도구(TypeJudgment)가 붙는 문항은 이 경로로 채점하지 않는다(도구가 자기 판단 경로를 가진다)
   // 학력평가는 기능 플래그가 켜졌을 때만(권리 결정 전 새 경로 공개 금지)
-  if (item.answer == null || item.answer_unknown || judgmentToolInScope(item.type_id, itemId) || !judgeFirstInScope(itemId.split('#')[0])) return fail(409, '이 문항은 여기서 판단을 받지 않아요', 'not_gradable')
+  if (!judgeFirstEligible(item)) return fail(409, '이 문항은 여기서 판단을 받지 않아요', 'not_gradable')
 
   const prev = await existingAttempt(ctx.db, ctx.userId, mutationId)
   if (prev.status === 'error') return fail(503, UNAVAILABLE)

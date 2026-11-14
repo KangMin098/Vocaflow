@@ -8,6 +8,7 @@
 // 선택률 숫자는 없다. 「많이 고른 선지」 라는 말과 번호뿐이다(COMMON §6).
 
 import type { ContrastBlock, ContrastOrder } from '@/lib/csat/attempts/contrast-order'
+import type { Criterion } from '@/lib/csat/attempts/criterion'
 import type { MapPlacement } from '@/lib/csat/passage-map-model'
 import { CIRCLED, type TheaterBlock } from '@/lib/csat/theater'
 
@@ -125,5 +126,39 @@ export function ContrastPanel({
         </section>
       ) : null}
     </div>
+  )
+}
+
+/**
+ * 기준 한 줄(설계서 §3-3) — 대조 아래에 선다. 문항에서 얻은 기준인지 유형 공통 문장인지 라벨로 가른다.
+ * 「내 기준에 담기」 가 저장하는 문장은 여기 보인 문장 그대로다(`lib/csat/attempts/criterion.ts`).
+ */
+export function CriterionLine({ criterion, kept, onKeep }: { criterion: Criterion; kept: boolean; onKeep: () => void }) {
+  return (
+    <section className={styles.criterion} aria-labelledby="criterion-title" data-testid="criterion-line" data-source={criterion.source}>
+      <h3 id="criterion-title" className={styles.contrastHead}>
+        <span>{criterion.label}</span>
+      </h3>
+      <p className={`${styles.criterionText} break-keep`}>{criterion.statement}</p>
+      {criterion.when.length || criterion.whenNot.length ? (
+        <dl className={styles.criterionWhen}>
+          {criterion.when.length ? (
+            <div>
+              <dt>통하는 조건</dt>
+              <dd className="break-keep">{criterion.when.join(' · ')}</dd>
+            </div>
+          ) : null}
+          {criterion.whenNot.length ? (
+            <div>
+              <dt>안 통하는 조건</dt>
+              <dd className="break-keep">{criterion.whenNot.join(' · ')}</dd>
+            </div>
+          ) : null}
+        </dl>
+      ) : null}
+      <button type="button" className={styles.contrastPick} onClick={onKeep} disabled={kept} data-testid="criterion-keep">
+        {kept ? '내 기준에 담았어요' : '내 기준에 담기'}
+      </button>
+    </section>
   )
 }
