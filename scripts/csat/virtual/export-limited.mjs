@@ -29,7 +29,7 @@ const INSTRUCTIONS = '아래 문항들을 주어진 글에 보이는 것만 근�
 const profile = JSON.parse(fs.readFileSync(new URL('./profile-v1.json', import.meta.url), 'utf8'))
 // 원문 · 사전 순위는 DB 에서 직접 읽지 않는다 — Supabase MCP 로 받아 둔 파일만 읽는다(이 스크립트는 DB · 비밀값에 접근하지 않는다).
 //   <raw>/<exam>.json  : [{ item_id, exam_id, no, type_id, stem, passage, choices[], answer, points }]
-//   <raw>/<exam>.ranks.txt : 'word:rank,word:rank,…'(그 회차 지문 · 선지 낱말 가운데 사전에 빈도 순위가 있는 것)
+//   <raw>/<exam>.levels.txt : 'surface:v_level,…'(그 회차 지문 · 선지의 표면형 가운데 사전 RPC 가 V-Level 을 준 것)
 const RAW = arg('--raw', path.join(OUT, 'key', 'raw'))
 const items = [], rank = new Map()
 for (const exam of EXAMS) {
@@ -38,7 +38,7 @@ for (const exam of EXAMS) {
     if (typeof r.passage !== 'string' || !Array.isArray(r.choices)) continue
     items.push({ item_id: r.item_id, exam_id: r.exam_id, no: r.no, type_id: r.type_id, stem: r.stem ?? '', passage: r.passage, choices: r.choices.map(String), answer: r.answer, points: Number(r.points ?? 2) })
   }
-  for (const pair of fs.readFileSync(path.join(RAW, `${exam}.ranks.txt`), 'utf8').trim().split(',')) {
+  for (const pair of fs.readFileSync(path.join(RAW, `${exam}.levels.txt`), 'utf8').trim().split(',')) {
     const i = pair.lastIndexOf(':')
     if (i > 0) rank.set(pair.slice(0, i).toLowerCase(), Number(pair.slice(i + 1)))
   }

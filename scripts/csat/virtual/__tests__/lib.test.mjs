@@ -7,7 +7,7 @@ import { test } from 'node:test'
 import { MASK, bandOf, choiceProbs, degradeSentence, fitLambda, generateSheet, guessChoice, hash01, knowsWord, learnerParams, limitItem, missingSources, mixtureByItem, scoreSheet, sentenceLevel, timePlan, typeDiversity, validateMixture } from '../lib.mjs'
 
 const profile = JSON.parse(fs.readFileSync(new URL('../profile-v1.json', import.meta.url), 'utf8'))
-const RANK = { the: 1, cat: 900, observe: 3000, phenomenon: 7000, epistemic: 20000, although: 400, scientist: 1500, carefully: 1800, careful: 1800, study: 500, result: 600, remain: 800, uncertain: 4200 }
+const RANK = { the: 1, cat: 1, observe: 4, phenomenon: 7, epistemic: 10, although: 2, scientist: 3, carefully: 3, careful: 3, study: 1, result: 2, remain: 3, uncertain: 5 }
 const rankOf = (w) => RANK[w] ?? null
 const ITEM = { item_id: 'T#1', stem: '빈칸', passage: 'Although the scientist carefully observed the phenomenon, the epistemic result remained uncertain. The cat studied ① results.', choices: ['epistemic result', 'the cat', 'phenomenon', 'study', 'uncertain'] }
 
@@ -18,7 +18,7 @@ test('hash01 — 같은 열쇠는 같은 값 · 범위 [0,1)', () => {
 })
 
 test('대역 · 낱말 지식 — 다 아는 학습자는 가리지 않고, 하나도 모르는 대역은 가린다', () => {
-  assert.deepEqual([bandOf(1), bandOf(2000), bandOf(2001), bandOf(9000), bandOf(10001), bandOf(null)], [0, 0, 1, 2, 3, 3])
+  assert.deepEqual([bandOf(1), bandOf(3), bandOf(4), bandOf(7), bandOf(8), bandOf(null)], [0, 0, 1, 2, 3, 3])
   const all = { seed: 's', vocabKnown: [1, 1, 1, 1], rankOf }
   const none3 = { seed: 's', vocabKnown: [1, 1, 1, 0], rankOf }
   assert.equal(knowsWord('epistemic', all), true)

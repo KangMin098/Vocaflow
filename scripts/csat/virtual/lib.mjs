@@ -41,8 +41,8 @@ export function lemmaCandidates(word) {
   return out
 }
 
-/** 빈도 순위 → 대역 0~3(≤2천 · ≤5천 · ≤1만 · 그 밖). 순위를 모르면 3 */
-export const bandOf = (rank) => (rank == null ? 3 : rank <= 2000 ? 0 : rank <= 5000 ? 1 : rank <= 10000 ? 2 : 3)
+/** 낱말 수준(V-Level 1~11 · 사전 RPC textfit_resolve_levels) → 대역 0~3(≤3 · ≤5 · ≤7 · 그 위). 수준을 모르면 3 */
+export const bandOf = (level) => (level == null ? 3 : level <= 3 ? 0 : level <= 5 ? 1 : level <= 7 ? 2 : 3)
 
 /** 이 학습자가 이 낱말을 아는가 — 낱말마다 한 번 정해져 모든 문항에서 같다 */
 export function knowsWord(word, { seed, vocabKnown, rankOf, sentenceInitial = false }) {
