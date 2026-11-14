@@ -60,11 +60,12 @@ describe('원리 보관의 저장 결과 경계', () => {
 
 describe('AnalysisTheater의 실제 저장 콜백 연결', () => {
   it('기기 저장 실패·예외는 실패 안내를 열고 저장됨으로 바꾸지 않으며, 재시도 성공 뒤에만 완료·이벤트를 반영한다', async () => {
+    // 2026-11-14 기준 한 줄(A3): 저장 완료는 「이 문항으로 담은 기준 태그 집합」 에 태그를 더하는 것으로 반영한다(setSavedTags)
     const setPrincipleSaved = vi.fn(), track = vi.fn(), setSaveFailed = vi.fn()
     const persist = vi.fn().mockResolvedValueOnce({ saved: false }).mockRejectedValueOnce(new Error('기기 저장 오류')).mockResolvedValue({ saved: true })
     const save = theaterSave({
-      goal: { relation: '검수된 관계' }, principleTag: 'tag', principleSaved: false,
-      principleSaving: { current: false }, persistPrinciple, persist, setPrincipleSaved, track, setSaveFailed,
+      criterion: { source: 'type', label: '이 유형의 기준', statement: '검수된 관계', when: [], whenNot: [] }, principleTag: 'tag', principleSaved: false,
+      principleSaving: { current: false }, persistPrinciple, persist, setSavedTags: setPrincipleSaved, track, setSaveFailed,
     })
     save()
     save()
@@ -78,7 +79,9 @@ describe('AnalysisTheater의 실제 저장 콜백 연결', () => {
     expect(setPrincipleSaved).not.toHaveBeenCalled()
     save()
     expect(setPrincipleSaved).not.toHaveBeenCalled()
-    await vi.waitFor(() => expect(setPrincipleSaved).toHaveBeenCalledWith(true))
+    await vi.waitFor(() => expect(setPrincipleSaved).toHaveBeenCalledTimes(1))
+    // 갱신 함수는 지금 태그를 집합에 더한다
+    expect([...(setPrincipleSaved.mock.calls[0][0] as (prev: Set<string>) => Set<string>)(new Set(['old']))]).toEqual(['old', 'tag'])
     expect(persist).toHaveBeenCalledTimes(3)
     expect(setPrincipleSaved).toHaveBeenCalledTimes(1)
     expect(track).toHaveBeenCalledTimes(1)

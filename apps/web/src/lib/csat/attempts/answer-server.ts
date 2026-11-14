@@ -14,12 +14,23 @@ import { isDiagnosable, recordQuality } from '@/lib/csat/diagnosis/engine/record
 import { canRevealSession } from '@/lib/csat/embargo-gate'
 import { stableUuid } from '@/lib/knowledge/practice-writer'
 
+import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
+
+import { judgeFirstInScope } from './entry'
 import { ITEM_ANSWER_TASK_KEY, type ItemAnswerPhase, type ItemAnswerResponse } from './item-answer'
 
 type Row = Record<string, unknown>
 const CHOICES = new Set([1, 2, 3, 4, 5])
 
 export type Lookup<T> = { status: 'ok'; value: T } | { status: 'error' }
+
+/**
+ * 이 문항에 「판단 먼저」 를 여는가 — 정답이 확정됐고, 판단 도구(TypeJudgment)가 붙지 않고, 공개 범위(평가원 · 학평은 플래그) 안일 때만.
+ * 문항 페이지와 제출 라우트가 같은 판정을 쓴다. 결과는 예/아니오뿐이라 화면으로 가도 정답을 드러내지 않는다.
+ */
+export function judgeFirstEligible(item: { id: string; type_id: string | null; answer: number | null; answer_unknown: boolean }): boolean {
+  return item.answer != null && !item.answer_unknown && !judgmentToolInScope(item.type_id, item.id) && judgeFirstInScope(item.id.split('#')[0])
+}
 
 /** 같은 제출 id 로 이미 저장된 시도(재전송 판별) */
 export async function existingAttempt(db: SupabaseClient, userId: string, mutationId: string): Promise<Lookup<{ itemRef: string | null; phase: string } | null>> {

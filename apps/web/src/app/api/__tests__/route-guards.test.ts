@@ -105,6 +105,12 @@ const PUBLIC: ReadonlyArray<{ route: string; why: string }> = [
   { route: 'csat/factory/[deliveryId]/lesson', why: '공장 요지 연습 진행 · 자기 설명 저장 — 로그인 확인은 라우트 안(learnerContext) · POST 는 같은 출처 · 학습자 세션 RPC' },
   { route: 'csat/diagnosis/map/tasks/[id]', why: '학습 지도 — 본인 과제 완료 체크. 로그인 확인은 라우트 안(learnerContext), 과제 id 는 형식 검증 + FK' },
   {
+    route: 'csat/item/[slug]/answer',
+    why:
+      '판단 먼저 제출(2026-11-14) — 로그인 확인은 라우트 안(learnerContext · 401 도 no-store), userId · 합성 여부는 세션에서만. ' +
+      '시도 저장 · 노출 원장 커밋이 성공한 뒤에만 정답 자료를 돌려준다(fail-closed). dx 는 본인 시험 기록만(아니면 404)',
+  },
+  {
     route: 'csat/item/[slug]/judgment',
     why:
       '판단 장면 정답 지연 조회(T-0147) — 로그인 확인은 라우트 안(learnerContext · 401 도 no-store), userId · 합성 여부는 세션에서만. ' +
