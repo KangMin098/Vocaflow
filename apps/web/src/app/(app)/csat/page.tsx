@@ -35,6 +35,7 @@ import { mapProgressOf, type MapProgress } from '@/lib/csat/map/home-progress'
 import { homeFocusOf, homeMapStateOf } from '@/lib/csat/map/v62/home-focus'
 import { parseMapReturn, returnQueryOf, type MapReturnCtx } from '@/lib/csat/map-return'
 import { loadMapPage, type MapPageData } from '@/lib/csat/map/load'
+import { autoConfirmPlans } from '@/lib/csat/map/v4/plan-auto-server'
 import { loadCsatToday } from '@/lib/csat/map/today-load'
 import { loadExposureRows } from '@/lib/csat/map/v4/past-item-load'
 import { loadTypeNames } from '@/lib/csat/diagnosis/report'
@@ -98,6 +99,8 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
   const now = new Date()
   try {
     mapData = await loadMapPage(admin, userId, now)
+    // 학습자가 바꾸지 않은 제안 계획은 서버가 확정한다(지시 #7) — 실패해도 첫 화면은 그대로 열린다(던지지 않는다)
+    await autoConfirmPlans(admin, userId, mapData)
     // 보류 판정 실패는 오류(기록 0 으로 삼키지 않는다) · 보류 시험 기록은 권한 · 보류 안내
     // T-0079 — 지도와 같은 필수 원장 판정(T-0078) 포함 · 못 읽음은 오류 카드(기록 없음으로 안내하지 않는다)
     map = homeMapStateOf(mapData)

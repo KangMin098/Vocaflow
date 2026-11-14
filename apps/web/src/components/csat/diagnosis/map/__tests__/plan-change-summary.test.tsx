@@ -14,11 +14,11 @@ const ver = (version: number, stage: string, o: { goal?: number | null; planned?
   version, canon: CANON_VERSION, goalVersionId: o.goal === undefined ? 10 : o.goal, reason: version === 1 ? 'initial' : 'check_result', createdAt: at, asOf: at, note: null, restoredFrom: null,
   plan: { order: [task], tasks: [{ task, stage, planned: o.planned === undefined ? 2 : o.planned, available: o.available === undefined ? 2 : o.available, rule: stage === 'check' ? 'unseen_check_items' : 'blocked_items' }] },
 })
-function html(stage: string, versions: unknown[] | null, o: { error?: boolean; available?: number | null; goal?: number; past?: boolean } = {}) {
+function html(stage: string, versions: unknown[] | null, o: { error?: boolean; available?: number | null; goal?: number; past?: boolean; folded?: boolean; note?: string } = {}) {
   const row = { task, name: '중심 의미', goal: 'g', criterion: 'c', basis: 'direct_check', evidence: 'verified_need', need: 'REPAIR', stage, quantity: { unit: '문항', available: o.available === undefined ? 2 : o.available, planned: 2, done: 0, remaining: 2, rule: 'blocked_items' }, achievement: 'need_confirmed', unresolved: [], next: null }
   const goalHistory = [{ id: 10, score: 80, exam: 'kice6', grade: null, date: null, createdAt: at }, { id: 11, score: 90, exam: 'kice6', grade: null, date: null, createdAt: at }]
-  const saved = { status: 'installed', error: !!o.error, goalVersionId: o.goal ?? 10, goalHistory, byTemplate: versions ? { [workspace]: { workspaceId: '11111111-2222-4333-8444-555555555555', template: workspace, latest: versions[0], history: versions } } : {} }
-  return renderToStaticMarkup(<PlanSection view={{ workspace, core: [task], tasks: [row], progress: { planned: 2, done: 0 } } as never} saved={saved as never} viewer="fixture" goal={80} past={!!o.past} reason={null} />)
+  const saved = { status: 'installed', error: !!o.error, goalVersionId: o.goal ?? 10, goalHistory, byTemplate: versions ? { [workspace]: { workspaceId: '11111111-2222-4333-8444-555555555555', template: workspace, latest: o.note ? { ...(versions[0] as object), note: o.note } : versions[0], history: versions } } : {} }
+  return renderToStaticMarkup(<PlanSection view={{ workspace, core: [task], tasks: [row], progress: { planned: 2, done: 0 } } as never} saved={saved as never} viewer="fixture" goal={80} past={!!o.past} reason={null} openEdit={!o.folded} />)
 }
 const part = (h: string, id: string) => { const i = h.indexOf(`data-testid="${id}"`); return i < 0 ? '' : h.slice(i, h.indexOf('</div>', i)) }
 
@@ -69,5 +69,17 @@ describe('T-0077 계획 변화 설명', () => {
     const past = html('repair', [ver(1, 'check')], { past: true })
     expect(past).not.toContain('plan-change-proposal')
     expect(past).not.toContain('plan-change-none')
+  })
+  it('지시 #7 — 확정본이 있고 바꾼 것이 없으면 조정 · 저장 · 이력을 접고 「계획 바꾸기」만', () => {
+    const h = html('repair', [ver(2, 'repair'), ver(1, 'check')], { folded: true })
+    expect(h).toContain('data-testid="plan-edit-open"')
+    expect(h).toContain('내가 정한 계획으로 진행하고 있어요')
+    for (const id of ['plan-save-box', 'plan-history', 'plan-restore']) expect(h).not.toContain(`data-testid="${id}"`)
+    expect(h).not.toMatch(/버전 d/)
+    // 자동 확정본이면 추천대로 진행 중이라고 말한다
+    expect(html('repair', [ver(2, 'repair'), ver(1, 'check')], { folded: true, note: 'auto' })).toContain('추천 순서와 분량대로 진행하고 있어요')
+    // 다시 확정이 필요하면(저장 뒤 단계가 바뀜) 접지 않는다 · 확정본이 없으면(자동 확정 실패) 예전처럼 확정 단추가 보인다
+    expect(html('repair', [ver(1, 'check')], { folded: true })).toContain('data-testid="plan-save-box"')
+    expect(html('check', null, { folded: true })).toContain('이 계획으로 확정')
   })
 })

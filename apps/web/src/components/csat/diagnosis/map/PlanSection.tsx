@@ -3,19 +3,22 @@
 // 학습 지도 rev4.0 — Workspace 학습계획(TASK 별) · 저장(4차). NeedPanel 안에서 열린다(관리 도구처럼 따로 떼지 않는다).
 //   추천 이유 · 중심/보조 TASK · TASK 학습목표 · 계획량(출처 · 규칙) · 수행/남음(계획보다 더 한 것도 숨기지 않음) · 성취 조건 · 확인 상태 ·
 //   다음 활동 · 조정(순서 · 계획량) · 확정/변경 저장(사유 · 메모) · 이력 · 되돌리기 · 재계획 제안.
+// 지시 #7(2026-11-14) — 바꾸지 않은 제안 계획은 서버가 확정한다(plan-auto). 조정 · 저장 · 이력은 「계획 바꾸기」를 눌렀을 때만 편다.
+//   바꾼 것이 있거나(초안) · 다시 확정이 필요하거나 · 확정본이 없으면(자동 확정 실패 · 저장 구조 없음) 처음부터 펴 둔다.
 // 정량(계획 진행)과 정성(확인된 성취)은 다른 줄 · 다른 말 — 진행을 퍼센트 · 막대로 그리지 않는다.
 // 「저장됨 · 버전 N」은 서버가 저장을 확인했고 화면이 그 저장본과 같을 때만. 저장 구조가 없으면(승인 전) 이 기기 초안 모드.
 // 조정 · 저장은 계획 칸만 바꾼다 — 근거 · 직접 확인 · 요구 칸은 읽기만 한다.
 
 'use client'
 
-import { ArrowDown, ArrowUp, CircleCheck, History, Minus, Plus, RotateCcw, Save, TriangleAlert, Info } from 'lucide-react'
+import { ArrowDown, ArrowUp, CircleCheck, History, Minus, Pencil, Plus, RotateCcw, Save, TriangleAlert, Info } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 
 import { CANON_VERSION, taskOf, templateOf, templates } from '@/lib/csat/map/v4/definition'
 import { ACHIEVEMENT_LABEL, CAUSE_CONFIRMED_LABEL, CAUSE_LABEL, RULE_LABEL, causeOf, applyDraft, type PlanDraft, type TaskPlan, type WorkspacePlanView } from '@/lib/csat/map/v4/plan'
+import { isAutoPlan } from '@/lib/csat/map/v4/plan-auto'
 import { acknowledgePlan, bindPlanDraft, listenPlanAck, sameStageDraft, type PlanAck } from '@/lib/csat/map/v4/plan-ack'
 import { goalMismatch } from '@/lib/csat/map/v62/next-action'
 import { quantityBasis } from '@/lib/csat/map/v62/saved-plan'
@@ -102,7 +105,7 @@ const sameAsSaved = (a: WorkspacePlanView, b: WorkspacePlanView) =>
 
 type SaveState = { kind: 'idle' } | { kind: 'saving' } | { kind: 'error'; code: string; detail?: string } | { kind: 'conflict'; goalChanged?: boolean }
 
-export function PlanSection({ view, reason, past, saved, viewer, goal }: { view: WorkspacePlanView; reason: string | null; past: boolean; saved: SavedPlans | null; viewer: string; goal: number }) {
+export function PlanSection({ view, reason, past, saved, viewer, goal, openEdit = false }: { view: WorkspacePlanView; reason: string | null; past: boolean; saved: SavedPlans | null; viewer: string; goal: number; /** 「계획 바꾸기」를 편 채로 시작 */ openEdit?: boolean }) {
   const t = templateOf(view.workspace)
   const router = useRouter()
   const [refreshing, startRefresh] = useTransition()
@@ -140,6 +143,8 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
   // 바뀐 내용 = 초안이 있고, 계획량이나 순서가 저장본(없으면 추천 계획)과 다르다
   const dirty = (draft !== null && (!sameAsSaved(shown, base) || shown.tasks.map((x) => x.task).join() !== base.tasks.map((x) => x.task).join())) || note.trim().length > 0
   const [save, setSave] = useState<SaveState>({ kind: 'idle' })
+  const [editing, setEditing] = useState(openEdit)
+  const auto = isAutoPlan(sw?.latest)
   const [pending, setPending] = useState<{ key: string; sig: string } | null>(null)
   const defaultReason: PlanReason = !sw ? 'initial' : goalChanged ? 'goal_change' : drift?.definition ? 'definition_change' : drift && drift.content.length ? 'content_change' : drift && drift.stages.length ? 'check_result' : 'learner_adjust'
   const [why, setWhy] = useState<PlanReason>(defaultReason)
@@ -248,7 +253,10 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
     }
   }
 
+  const showEdit = !past && (editing || dirty || needsReplan || !store || !sw || save.kind !== 'idle')
+
   const ERR: Record<string, string> = {
+    note_reserved: '메모에 쓸 수 없는 글자예요 — 다른 말로 적어 주세요.',
     restore_transfer_policy: '복원할 적용 계획량과 달라요. 화면을 다시 불러와 주세요.',
     planned_min: '다른 글 적용 계획은 최소 1지문이에요.',
     transfer_restore_shortage: '복원할 적용 계획보다 현재 자료가 부족해요. 자료가 준비된 뒤 복원해 주세요.',
@@ -280,7 +288,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
           {refreshing ? (
             <>저장 결과를 불러오는 중…</>
           ) : sw && !dirty && !needsReplan ? (
-            <><Save size={13} aria-hidden="true" /> 저장됨 · 버전 {sw.latest.version} · {seoul(sw.latest.createdAt, false)} · {REASON_LABEL[sw.latest.reason]}</>
+            auto ? <><CircleCheck size={13} aria-hidden="true" /> 추천 순서와 분량대로 진행하고 있어요 — 바꾸면 내 계획으로 저장돼요</> : <><Save size={13} aria-hidden="true" /> 내가 정한 계획으로 진행하고 있어요 · {seoul(sw.latest.createdAt, false)} 저장</>
           ) : dirty || needsReplan ? (
             <>현재 계획은 아직 저장하지 않았어요{sw ? ` · 저장한 계획은 ${sw.latest.version}번째 것` : ''}</>
           ) : (
@@ -309,8 +317,13 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
       {saved?.error && <p className={n.fine} data-testid="plan-change-unavailable">저장한 계획을 불러오지 못해 무엇이 바뀌는지 비교할 수 없어요.</p>}
       {reason && <details className={d.fold}><summary><Info size={14} aria-hidden="true" />계획 준비 상태</summary><p className={n.sub}>{reason}</p></details>}
       {legacyDraft && <p className={n.sub}>목표 버전이 없는 이전 기기 초안은 보관하고, 지금 계획에 자동 적용하지 않아요.</p>}
+      {!past && store && !showEdit && (
+        <button type="button" className={n.ghost} onClick={() => setEditing(true)} data-testid="plan-edit-open">
+          <Pencil size={13} aria-hidden="true" /> 계획 바꾸기
+        </button>
+      )}
       </div>
-      <PopupSection id="plan-adjust-h" title="학습 순서와 분량 조정" description="이번에 연습할 양과 순서를 정해요. 확인 결과는 바뀌지 않아요." step={1}>
+      <PopupSection id="plan-adjust-h" title={showEdit ? '학습 순서와 분량 조정' : '이번 학습 순서와 분량'} description={showEdit ? '이번에 연습할 양과 순서를 정해요. 확인 결과는 바뀌지 않아요.' : '위에서부터 차례로 해요. 분량은 지금 쓸 수 있는 자료 수예요.'} step={showEdit ? 1 : undefined}>
       <ol className={`${n.planList} ${d.planRows}`}>
         {shown.tasks.map((p, i) => {
           const isCore = view.core.includes(p.task)
@@ -338,7 +351,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
                 <p className={n.planGoal}>다 했다고 보는 기준: {p.criterion}</p></details>
               </div>
               <div className={n.planSide}>
-                {q.adjustable && !past && (
+                {q.adjustable && showEdit && (
                   <div className={n.stepper} role="group" aria-label={`${p.name} 계획 ${q.unit} 수`}>
                     <button type="button" className={n.stepBtn} aria-label={`${p.name} 계획 한 ${q.unit} 줄이기`} disabled={(q.planned ?? 0) <= (p.stage === 'transfer' ? 1 : 0)} onClick={() => setPlanned(p, (q.planned ?? 0) - 1)}>
                       <Minus size={14} aria-hidden="true" />
@@ -349,8 +362,8 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
                     </button>
                   </div>
                 )}
-                {!past && home && <Link className={n.go} href={`/csat/diagnosis?tab=map&view=full&map_task=${p.task}&ws=${home.id}`}>중심 Workspace에서 조정</Link>}
-                {!past && (
+                {showEdit && home && <Link className={n.go} href={`/csat/diagnosis?tab=map&view=full&map_task=${p.task}&ws=${home.id}`}>중심 Workspace에서 조정</Link>}
+                {showEdit && (
                   <div className={n.orderBtns}>
                     <button type="button" className={n.stepBtn} aria-label={`${p.name} 위로`} disabled={i === 0} onClick={() => move(p.task, -1)}>
                       <ArrowUp size={14} aria-hidden="true" />
@@ -372,7 +385,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
       </ol>
       </PopupSection>
 
-      {!past && store && (
+      {showEdit && store && (
         <PopupSection id="plan-save-h" title="내 계획으로 저장" description="조정한 내용을 확인하고 저장해 주세요." step={2}>
         <div className={n.saveBox} data-testid="plan-save-box">
           <label className={n.saveField}>
@@ -406,7 +419,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
         </PopupSection>
       )}
 
-      {store && sw && sw.history.length > 0 && (
+      {(showEdit || past) && store && sw && sw.history.length > 0 && (
         <details className={n.history} data-testid="plan-history">
           <summary><History size={13} aria-hidden="true" /> 이전 계획 {sw.history.length}개</summary>
           {/* T-0077 — 최신 저장과 바로 앞 저장 버전의 변화(한 번만). 앞 버전이 이력에 없으면 비교 불가 · 사유는 저장된 사유일 뿐 원인 판정이 아니다 */}
@@ -422,7 +435,7 @@ export function PlanSection({ view, reason, past, saved, viewer, goal }: { view:
           <ol>
             {sw.history.map((h) => (
               <li key={h.version} data-version={h.version}>
-                <span><strong>버전 {h.version}</strong> · {seoul(h.createdAt, true)} · {REASON_LABEL[h.reason]}{h.restoredFrom ? `(버전 ${h.restoredFrom})` : ''}{h.note ? ` · 「${h.note}」` : ''}</span>
+                <span><strong>버전 {h.version}</strong> · {seoul(h.createdAt, true)} · {REASON_LABEL[h.reason]}{h.restoredFrom ? `(버전 ${h.restoredFrom})` : ''}{isAutoPlan(h) ? ' · 추천대로 자동 확정' : h.note ? ` · 「${h.note}」` : ''}</span>
                 {/* LM-G1.3a — 이 계획을 저장할 때의 목표(저장 이력 그대로 · 소급 없음). 지금 목표와 다르면 복원해도 목표는 그대로라고 알린다 */}
                 <span className={n.historyPlan} data-testid="plan-goal-version" data-goal-version={h.goalVersionId ?? ''} data-current={h.goalVersionId === (saved?.goalVersionId ?? null)}>
                   {goalLabel(h.goalVersionId ?? null, saved)}
