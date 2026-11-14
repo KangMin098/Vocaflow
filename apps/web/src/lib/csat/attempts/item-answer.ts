@@ -3,7 +3,7 @@
 // 기출 문항 「판단 먼저」 근거 기록(task_key `item-answer`) — 읽기 계약. 정본: 00_COMMON §2·§3 (2026-11-14).
 //   저장: learning_task_attempts(표 변경 없음) · learning_attempt_submit 이 그대로 받는다(task_key 허용 목록 없음,
 //   activity theater · phase practice/transfer/delayed · help independent 모두 CHECK 통과 — 2026-11-14 DB 실측).
-//   판정에는 문항 · 단계마다 **첫 독립 시도**만 쓴다(DB 뷰 learning_first_attempts 의 실효 도움 수준 · 합성 제외).
+//   판정에는 문항 · 단계마다 **첫 독립 시도**만 쓴다(DB 뷰 learning_first_attempts 의 실효 도움 수준).
 //   상태는 저장하지 않고 계산한다. 시각은 주입한다(시계를 직접 읽지 않는다).
 //   트랙 B 는 이 파일의 export 타입 · 함수 시그니처에만 의존한다.
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -80,14 +80,19 @@ export function parseItemAnswerResponse(v: unknown): ItemAnswerResponse | null {
 
 /**
  * 첫 독립 시도 목록. db = 학습자 세션 클라이언트(RLS 본인 행) 또는 서버 클라이언트 + 확인된 userId.
- * 실효 도움 수준이 independent 가 아니거나 합성 · 시각 불확실 시도는 뺀다. 조회 실패 · 잘림은 error(빈 목록으로 보지 않는다).
+ * 실효 도움 수준이 independent 가 아닌 시도는 뺀다. 조회 실패 · 잘림은 error(빈 목록으로 보지 않는다).
+ * 합성 계정의 기록도 본인 화면에는 같은 기준으로 읽힌다(DECISIONS 2026-10-11 「합성 계정도 본인 판정은 같은 기준」) —
+ * 합성 제외는 여러 학습자를 모으는 지표 조회(A7)에서 한다.
+ * 뷰의 timing_uncertain 은 거르지 않는다 — 제출 라우트가 시도를 저장한 **뒤에만** 해설을 내보내므로(같은 요청 · 서버 순서)
+ * 해설 열람이 판단 직후 2분 안에 찍히는 것이 정상 경로다. 「이미 본 문항」 은 라우트가 저장 전에 거른다(answer-server priorExposure).
+ * TODO(A6): 2000건 상한을 페이지 조회로 바꾼다 — 지금은 상한에 닿으면 error.
  */
 export async function loadItemAnswers(db: SupabaseClient, userId: string): Promise<LoadItemAnswers> {
   const first = await db.from('learning_first_attempts')
-    .select('attempt_id, item_ref, phase, is_correct, help_level, synthetic, timing_uncertain, answered_at', { count: 'exact' })
+    .select('attempt_id, item_ref, phase, is_correct, help_level, answered_at', { count: 'exact' })
     .eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).limit(LIMIT)
   if (first.error || !Array.isArray(first.data) || first.count !== first.data.length || first.data.length >= LIMIT) return { status: 'error' }
-  const rows = (first.data as Row[]).filter((r) => r.help_level === 'independent' && r.synthetic !== true && r.timing_uncertain !== true
+  const rows = (first.data as Row[]).filter((r) => r.help_level === 'independent'
     && typeof r.item_ref === 'string' && PHASES.has(r.phase as ItemAnswerPhase) && typeof r.is_correct === 'boolean')
   if (rows.length === 0) return { status: 'ok', answers: [] }
   const ids = rows.map((r) => String(r.attempt_id))

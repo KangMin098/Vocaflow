@@ -1,0 +1,142 @@
+// apps/web/src/app/api/csat/item/[slug]/answer/route.ts
+//
+// POST /api/csat/item/[slug]/answer — 「판단 먼저」 제출. 학습자가 고른 답 · 근거 문장을 서버가 채점해 독립 시도로 남긴 뒤에만
+// 정답 · 해설(공개 자료)을 돌려준다. 문항 페이지의 첫 HTML · RSC 에는 정답이 없다(기존 계약 — `lib/csat/lecture/answer-split.ts`).
+//
+// 본문: { analysisVersion, clientMutationId(uuid), sessionId(기기 극장 세션), choice(1~5) | dx(uuid), evidenceSentence(0부터 · null 가능),
+//         sec, answeredAt(ISO), phase?('practice'|'transfer'|'delayed'), src?(원 문항 slug) }
+// 순서(fail-closed · judgment 라우트와 같은 뼈대):
+//   인증(401) → 형식(400) → 보류(423) → 문항(404 · 503) → 분석 판본 결속(409) → 채점 가능(409) → dx 는 본인 회차만(404)
+//   → 재확인은 예정 시각 뒤에만(409) → 이미 본 문항이면 저장하지 않음 → **시도 저장** → 노출 원장(answer_direct · reveal_api) 커밋
+//   → 마지막 보류 관문 → 공개 자료(200). 저장 · 원장이 실패하면 503 이고 본문에 정답 자료가 없다. 모든 응답 no-store.
+// 같은 clientMutationId 재전송은 같은 시도(멱등) — 다시 공개 자료를 받는다. 다른 내용이면 409.
+// 선택률은 가장 많이 고른 오답 **번호만** 싣는다(비율 없음).
+
+import { NextResponse } from 'next/server'
+
+import { existingAttempt, loadDxChoice, mainDistractorOf, priorExposure, saveItemAnswer } from '@/lib/csat/attempts/answer-server'
+import { judgeFirstInScope } from '@/lib/csat/attempts/entry'
+import { loadItemAnswers, nextReviewAt, type ItemAnswerPhase, type ItemAnswerResponse } from '@/lib/csat/attempts/item-answer'
+import { learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
+import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
+import { fromItemSlug } from '@/lib/csat/item-slug'
+import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
+import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
+import { loadCsatItemExplain } from '@/lib/csat/learner'
+import { stableUuid } from '@/lib/knowledge/practice-writer'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+const NO_STORE = { 'cache-control': 'no-store' }
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const SLUG = /^[A-Za-z0-9]+-\d{1,2}$/
+const PHASES = new Set<ItemAnswerPhase>(['practice', 'transfer', 'delayed'])
+/** 판단 시각은 지금과 이만큼만 어긋날 수 있다 — 정답을 받으려면 온라인이어야 하므로 오래된 제출은 없다 */
+const SKEW_MS = 10 * 60_000
+const fail = (status: number, error: string, code?: string) => NextResponse.json({ ok: false, error, ...(code ? { code } : {}) }, { status, headers: NO_STORE })
+const UNAVAILABLE = '지금은 판단을 채점할 수 없어요. 잠시 뒤 다시 시도해 주세요'
+
+export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  const ctx = await learnerContext()
+  if (ctx instanceof NextResponse) {
+    ctx.headers.set('cache-control', 'no-store')
+    return ctx
+  }
+  const { slug } = await params
+  if (!SLUG.test(slug)) return fail(404, '문항을 찾지 못했어요')
+  const now = Date.now()
+  const o = ((await readJson(req)) ?? {}) as Record<string, unknown>
+  const mutationId = typeof o.clientMutationId === 'string' && UUID.test(o.clientMutationId) ? o.clientMutationId.toLowerCase() : null
+  const sessionId = typeof o.sessionId === 'string' && o.sessionId.length >= 8 && o.sessionId.length <= 120 ? o.sessionId : null
+  const analysisVersion = typeof o.analysisVersion === 'number' && Number.isInteger(o.analysisVersion) ? o.analysisVersion : o.analysisVersion === null ? null : undefined
+  const dx = o.dx == null ? null : typeof o.dx === 'string' && UUID.test(o.dx) ? o.dx.toLowerCase() : undefined
+  const choiceIn = typeof o.choice === 'number' && Number.isInteger(o.choice) && o.choice >= 1 && o.choice <= 5 ? (o.choice as ItemAnswerResponse['choice']) : null
+  const evidenceSentence = o.evidenceSentence == null ? null : typeof o.evidenceSentence === 'number' && Number.isInteger(o.evidenceSentence) && o.evidenceSentence >= 0 && o.evidenceSentence < 400 ? o.evidenceSentence : undefined
+  const sec = o.sec == null ? null : typeof o.sec === 'number' && Number.isInteger(o.sec) && o.sec >= 0 && o.sec <= 7200 ? o.sec : undefined
+  const at = typeof o.answeredAt === 'string' ? Date.parse(o.answeredAt) : Number.NaN
+  const phase = o.phase == null ? 'practice' : typeof o.phase === 'string' && PHASES.has(o.phase as ItemAnswerPhase) ? (o.phase as ItemAnswerPhase) : undefined
+  const srcSlug = o.src == null ? null : typeof o.src === 'string' && SLUG.test(o.src) ? o.src : undefined
+  if (!mutationId || !sessionId || analysisVersion === undefined || dx === undefined || evidenceSentence === undefined || sec === undefined || phase === undefined || srcSlug === undefined
+    || !Number.isFinite(at) || Math.abs(at - now) > SKEW_MS || (dx == null && choiceIn == null)) return fail(400, '요청 형식이 올바르지 않아요')
+  const itemId = fromItemSlug(slug)
+  const src = srcSlug ? fromItemSlug(srcSlug) : null
+  // 적용 · 재확인은 출발한 원 문항이 있어야 하고, 처음 판단에는 없어야 한다. 시험 기록 채움은 처음 판단에만
+  if ((phase === 'practice') !== (src == null) || src === itemId || (dx != null && phase !== 'practice')) return fail(400, '요청 형식이 올바르지 않아요')
+  const answeredAt = new Date(at).toISOString()
+
+  if (!(await canRevealItem(itemId))) return revealHeldResponse()
+  const { item, error, held } = await loadCsatItemExplain(itemId)
+  if (held) return revealHeldResponse()
+  if (error) return fail(503, UNAVAILABLE)
+  if (!item) return fail(404, '문항을 찾지 못했어요')
+  if ((item.analysis_version ?? null) !== analysisVersion) return fail(409, '해설이 새 판본으로 바뀌었어요. 화면을 새로 열어 주세요', 'stale')
+  // 정답이 확정되지 않은 문항 · 판단 도구(TypeJudgment)가 붙는 문항은 이 경로로 채점하지 않는다(도구가 자기 판단 경로를 가진다)
+  // 학력평가는 기능 플래그가 켜졌을 때만(권리 결정 전 새 경로 공개 금지)
+  if (item.answer == null || item.answer_unknown || judgmentToolInScope(item.type_id, itemId) || !judgeFirstInScope(itemId.split('#')[0])) return fail(409, '이 문항은 여기서 판단을 받지 않아요', 'not_gradable')
+
+  const prev = await existingAttempt(ctx.db, ctx.userId, mutationId)
+  if (prev.status === 'error') return fail(503, UNAVAILABLE)
+  if (prev.value && (prev.value.itemRef !== itemId || prev.value.phase !== phase)) return fail(409, '같은 제출 번호로 다른 판단을 보낼 수 없어요', 'conflict')
+  const resend = prev.value != null
+
+  // 시험 기록 채움 — 본인 회차 · 입력 신뢰도 통과 · 그 문항에 답이 있을 때만. 아니면 404(남의 회차인지 알려 주지 않는다)
+  let choice = choiceIn
+  if (dx != null) {
+    const d = await loadDxChoice(ctx.db, ctx.userId, dx, itemId)
+    if (d.status === 'error') return fail(503, UNAVAILABLE)
+    if (d.value == null) return fail(404, '시험 기록을 찾지 못했어요', 'dx_not_found')
+    choice = d.value
+  }
+  if (choice == null) return fail(400, '요청 형식이 올바르지 않아요')
+
+  // 재확인은 서버 기록으로 계산한 예정 시각 뒤에만 받는다(재전송은 이미 받은 것)
+  if (phase === 'delayed' && !resend) {
+    const mine = await loadItemAnswers(ctx.db, ctx.userId)
+    if (mine.status !== 'ok') return fail(503, UNAVAILABLE)
+    const due = nextReviewAt(src as string, mine.answers)
+    if (due == null) return fail(409, '재확인할 처음 판단 기록이 없어요', 'review_unavailable')
+    if (Date.parse(due) > now) return fail(409, '아직 재확인할 때가 아니에요', 'review_not_due')
+  }
+
+  const loaded = await loadTheaterAnswer(item)
+  const evidence = loaded.reveal.gate.evidence
+  const isCorrect = choice === item.answer
+  const evidenceMatch = evidenceSentence == null || evidence.length === 0 ? null : evidence.includes(evidenceSentence)
+  const response: ItemAnswerResponse = { choice, evidenceSentence, origin: dx != null ? 'exam' : 'app', dxSession: dx, evidenceMatch, src }
+
+  // 이미 정답 · 해설을 본 문항의 제출은 독립 시도가 아니다 — 채점 결과와 해설은 주되 시도로 남기지 않는다
+  let stored = resend
+  if (!resend) {
+    const seen = await priorExposure(ctx.db, ctx.userId, itemId)
+    if (seen.status === 'error') return fail(503, UNAVAILABLE)
+    if (!seen.value) {
+      const saved = await saveItemAnswer(ctx.db, { userId: ctx.userId, synthetic: ctx.synthetic, mutationId, deviceSessionId: sessionId, itemId, phase, analysisVersion, response, isCorrect, sec: dx != null ? null : sec, answeredAt })
+      if (saved === 'conflict') return fail(409, '같은 제출 번호로 다른 판단을 보낼 수 없어요', 'conflict')
+      if (saved === 'error') return fail(503, UNAVAILABLE)
+      stored = true
+    }
+  }
+
+  // 정답을 내보내기 전에 노출 원장을 커밋한다(같은 제출 = 같은 원장 행)
+  const { data: exposureId, error: recErr } = await ctx.db.rpc('learning_exposure_record', {
+    p_user: ctx.userId,
+    p_client_exposure_id: stableUuid(mutationId, 'item-answer-exposure'),
+    p_item_ref: itemId,
+    p_kind: 'answer_direct',
+    p_source: 'reveal_api',
+    p_analysis_version: analysisVersion,
+    p_lecture_version: null,
+    p_lecture_digest: null,
+    p_cue_id: null,
+    p_occurred_at: new Date(now).toISOString(),
+    p_synthetic: ctx.synthetic,
+  })
+  if (recErr || exposureId == null) {
+    console.error('[csat-item-answer] exposure record failed', recErr?.code ?? 'no-id')
+    return fail(503, UNAVAILABLE)
+  }
+  if (!(await canRevealItem(itemId))) return revealHeldResponse()
+  const mainDistractor = await mainDistractorOf(ctx.db, itemId, item.answer)
+  return NextResponse.json({ ok: true, stored, isCorrect, choice, evidenceSentence, evidenceMatch, mainDistractor, reveal: loaded.reveal }, { headers: NO_STORE })
+}
