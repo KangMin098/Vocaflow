@@ -1414,6 +1414,10 @@
     "lib/csat/map/v4/past-item-load.ts": {
       "class": "CORRECTNESS",
       "gate": "app 구현(2026-11-14): 기출 풀이 근거 — embargoedExamIds 로 보류 시험의 기록 · 문항을 뺀 뒤 응답 정오를 읽는다. 보류 기록 학습자는 load.ts 가 부르지 않는다"
+    },
+    "lib/csat/map/today-load.ts": {
+      "class": "ANSWER_SENSITIVE",
+      "gate": "app 구현(2026-11-14): 홈 오늘 할 일 — embargoedExamIds 로 보류 시험을 뺀 평가원 공개 문항의 식별 칸(id · 회차 · 번호 · 유형)만 읽는다. 정답 · 정오는 읽지 않는다"
     }
   }
 }

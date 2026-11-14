@@ -35,6 +35,7 @@ export function HomeLanding({
   exams,
   map,
   mapSlot = null,
+  todaySlot = null,
   focusKind,
   returned,
   restore = null,
@@ -45,6 +46,8 @@ export function HomeLanding({
   /** Compatibility for older render fixtures; raw map inputs are never serialized here. */
   mapData?: null
   mapSlot?: ReactNode
+  /** 「오늘 할 일」(서버가 세운 순서) — 지도 위에 둔다 */
+  todaySlot?: ReactNode
   focusKind: HomeFocusKind | null
   /** 문항에서 돌아왔으면 그 문항(slug · 라벨) */
   returned: { slug: string; label: string } | null
@@ -266,6 +269,8 @@ export function HomeLanding({
             )}
             </div>
           </section>
+
+          {todaySlot}
 
           {/* ② 핵심 학습 지도 */}
           <section className={l.map} aria-label="학습 지도" data-testid="home-map" data-map={map}>
