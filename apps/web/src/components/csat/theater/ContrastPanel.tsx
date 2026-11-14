@@ -7,6 +7,8 @@
 // 원문 열의 선지 표시는 **여기서 고른 선지**를 따라 바뀐다 — 선지를 누르면 그 선지가 기대는 문장이 강조된다.
 // 선택률 숫자는 없다. 「많이 고른 선지」 라는 말과 번호뿐이다(COMMON §6).
 
+import Link from 'next/link'
+
 import type { ContrastBlock, ContrastOrder } from '@/lib/csat/attempts/contrast-order'
 import type { Criterion } from '@/lib/csat/attempts/criterion'
 import type { MapPlacement } from '@/lib/csat/passage-map-model'
@@ -160,5 +162,35 @@ export function CriterionLine({ criterion, kept, onKeep }: { criterion: Criterio
         {kept ? '내 기준에 담았어요' : '내 기준에 담기'}
       </button>
     </section>
+  )
+}
+
+export interface ApplyNextView {
+  slug: string
+  label: string
+  kind: 'pair' | 'type'
+}
+
+/**
+ * 적용(설계서 §3-4) — 대조와 기준 한 줄 아래. 처음 판단 뒤에는 서버가 고른 「처음 보는 문항」 하나로 가는 링크,
+ * 적용 · 재확인 문항에서는 출발한 원 문항으로 돌아가는 링크. 같은 유형에서 고른 문항은 「같은 원리」 라고 부르지 않는다.
+ * carry = 문항 사이를 옮길 때 이어 갈 문맥 조각(`&…` · 문항 페이지가 검증한 값).
+ */
+export function ApplyNextLink({ phase, next, selfSlug, srcSlug, carry }: { phase: 'practice' | 'transfer' | 'delayed'; next: ApplyNextView | null; selfSlug: string; srcSlug: string | null; carry: string }) {
+  if (phase !== 'practice') {
+    if (!srcSlug) return null
+    return (
+      <p className={styles.applyNext} data-testid="apply-back">
+        <Link href={`/csat/item/${srcSlug}${carry ? `?${carry.replace(/^&/, '')}` : ''}`}>처음 문항으로 돌아가기</Link>
+      </p>
+    )
+  }
+  if (!next) return null
+  return (
+    <p className={styles.applyNext} data-testid="apply-next" data-kind={next.kind}>
+      <Link href={`/csat/item/${next.slug}?phase=transfer&src=${selfSlug}${carry}`}>
+        {next.kind === 'pair' ? '같은 원리가 걸린 문항에 써 보기' : '같은 유형의 다른 문항에 써 보기'} · {next.label}
+      </Link>
+    </p>
   )
 }
