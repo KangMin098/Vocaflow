@@ -554,6 +554,7 @@ export function AnalysisTheater({
   useEffect(() => {
     let alive = true
     ready.current = false
+    contrastTracked.current = false
     void (async () => {
       await loadSyncedDissectionRecord().catch(() => null)
       let opened: { session: LearningSession; resumed: boolean } | null = null
@@ -1203,11 +1204,14 @@ export function AnalysisTheater({
   )
   const contrastOn = contrast && Boolean(revealed) && !withheld
   // 대조가 열리면 초점을 그 판으로 옮긴다(누른 단추가 사라지므로 문서 밖으로 빠지지 않게)
+  const contrastTracked = useRef(false)
   useEffect(() => {
     if (!contrastOn) return
     contrastRef.current?.focus()
+    // 이벤트는 이 문항을 연 동안 한 번만 — 「더 깊이」 에서 「대조로 돌아가기」 로 다시 열 때마다 세면 열람 수가 부푼다(화면 검증 결함 17)
+    if (contrastTracked.current) return
+    contrastTracked.current = true
     track({ name: 'csat_contrast_viewed', props: { case: judged ? (judged.isCorrect ? 'correct' : 'wrong') : 'skipped', reopened: judgedNow == null && judged != null } })
-    // 열릴 때 한 번만 — 그 뒤 판단 결과 객체가 바뀌어도 다시 보내지 않는다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [contrastOn])
   // 추천 다음 장면 — 자료가 있는 장면만 잇는다(없는 장면으로 보내 빈 판을 보이지 않는다)
