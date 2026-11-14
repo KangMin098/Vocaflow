@@ -1191,6 +1191,10 @@ export function AnalysisTheater({
       setContrast(true)
     })
   }
+  // 대조에서 장면 · 강의로 나갈 때 — 누른 단추가 사라지므로 초점을 판 머리의 「대조로 돌아가기」 로 옮긴다(다음 그리기 뒤)
+  const focusContrastBack = () => {
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-testid="contrast-back"], [data-testid="tool-close"]')?.focus())
+  }
   const contrastPlan = useMemo(
     () => contrastOrder({ skipped: judged == null, choice: judged?.choice ?? null, correct: judged?.isCorrect ?? null, answer: revealed ? gate.answer : null, mainDistractor: judged ? judged.mainDistractor : skipMain }),
     [judged, revealed, gate.answer, skipMain],
@@ -1924,9 +1928,7 @@ export function AnalysisTheater({
                 <Terminal size={13} aria-hidden />
                 <span className={styles.file}>{tab === 'analysis' ? (contrastOn ? '대조' : sceneDef?.label ?? '설명') : TABS.find((t) => t.id === tab)?.label}</span>
                 {tab === 'analysis' && contrastOn ? (
-                  <button type="button" className={styles.paneBack} onClick={() => setContrast(false)} data-testid="contrast-deeper">
-                    더 깊이 보기
-                  </button>
+                  <em>내 선택 → 정답 근거 → 기준</em>
                 ) : tab === 'analysis' && revealed && !withheld && judge ? (
                   <button type="button" className={styles.paneBack} onClick={() => setContrast(true)} data-testid="contrast-back">
                     대조로 돌아가기
@@ -1961,9 +1963,9 @@ export function AnalysisTheater({
                     open={deeperOpen}
                     onOpen={setDeeperOpen}
                     scenes={SCENES.filter((x) => !availableScenes || availableScenes.includes(x.id)).map((x) => ({ id: x.id, label: x.label }))}
-                    onScene={(id) => { setContrast(false); pickScene(id as SceneId) }}
-                    onOverview={() => { setContrast(false); selectEnvironment(true) }}
-                    onLecture={lec && steps.length ? () => { setContrast(false); setTab('script') } : null}
+                    onScene={(id) => { setContrast(false); pickScene(id as SceneId); focusContrastBack() }}
+                    onOverview={() => selectEnvironment(true)}
+                    onLecture={lec && steps.length ? () => { setContrast(false); setTab('script'); focusContrastBack() } : null}
                   />
                 </div>
               ) : null}
