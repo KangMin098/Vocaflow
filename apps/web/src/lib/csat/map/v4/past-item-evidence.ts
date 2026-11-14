@@ -36,6 +36,8 @@ export interface PastItemAnswer {
   answeredAt: string
   /** item_answer = 문항 화면의 독립 풀이 · exam_response = 입력한 시험 답안 */
   source: 'item_answer' | 'exam_response'
+  /** 정답표 배점(모르면 생략 · null) — 「내가 잃은 배점」에만 쓴다 */
+  points?: number | null
 }
 
 export interface PastItemEvidence {
@@ -46,6 +48,8 @@ export interface PastItemEvidence {
   wrong: number
   /** 최근 창 안에서 막힌 문항 수(확정 판단에 쓴 값) */
   recentWrong: number
+  /** 내가 잃은 배점 — 최근 창 안에서 막힌 문항의 정답표 배점 합(배점을 모르는 문항은 0). 사실 값이며 점수 예측이 아니다 */
+  lostPoints: number
   /** 최근 창 안에서 막힌 문항이 1개뿐 — 요구로 확정하지 않는다 */
   uncertain: boolean
   /** 정본이 약함 판정을 막은 항목(관찰 근거 내역만) — 상태는 늘 unverified, 기록 수만 쓴다 */
@@ -122,6 +126,7 @@ export function pastItemEvidence(task: TaskId, criterion: string, answers: reado
     correct: mine.length - wrongs.length,
     wrong: wrongs.length,
     recentWrong: recentWrongs.length,
+    lostPoints: recentWrongs.reduce((s, a) => s + (a.points ?? 0), 0),
     uncertain: d.status === 'unverified' && recentWrongs.length === 1 && !policy.observationOnly,
     observationOnly: policy.observationOnly === true,
     verifiedItems: d.verifiedItems,

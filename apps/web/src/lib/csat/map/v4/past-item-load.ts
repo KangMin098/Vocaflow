@@ -39,18 +39,20 @@ export function composePastItems(input: {
   typeOf: ReadonlyMap<string, string | null>
   passageOf: Readonly<Record<string, string>>
   heldExams: ReadonlySet<string>
+  /** 문항 id → 정답표 배점(없으면 배점 없이 싣는다) */
+  pointsOf?: ReadonlyMap<string, number>
 }): PastItemAnswer[] {
   const out: PastItemAnswer[] = []
   for (const a of input.answers) {
     if (input.heldExams.has(examOf(a.itemRef))) continue
-    out.push({ itemRef: a.itemRef, typeId: input.typeOf.get(a.itemRef) ?? null, passageKey: input.passageOf[a.itemRef] ?? null, isCorrect: a.isCorrect, answeredAt: a.answeredAt, source: 'item_answer' })
+    out.push({ itemRef: a.itemRef, typeId: input.typeOf.get(a.itemRef) ?? null, passageKey: input.passageOf[a.itemRef] ?? null, isCorrect: a.isCorrect, answeredAt: a.answeredAt, source: 'item_answer', points: input.pointsOf?.get(a.itemRef) ?? null })
   }
   const usable = new Map(evidenceSessions(input.sessions, input.heldExams).map((s) => [s.id, s]))
   for (const r of input.responses) {
     const s = usable.get(r.session_id)
     if (!s || r.item_no < 18 || typeof r.is_correct !== 'boolean') continue
     const itemRef = `${s.examId}#${r.item_no}`
-    out.push({ itemRef, typeId: input.typeOf.get(itemRef) ?? null, passageKey: input.passageOf[itemRef] ?? null, isCorrect: r.is_correct, answeredAt: s.enteredAt, source: 'exam_response' })
+    out.push({ itemRef, typeId: input.typeOf.get(itemRef) ?? null, passageKey: input.passageOf[itemRef] ?? null, isCorrect: r.is_correct, answeredAt: s.enteredAt, source: 'exam_response', points: input.pointsOf?.get(itemRef) ?? null })
   }
   return out
 }
@@ -69,12 +71,15 @@ export async function loadPastItems(
     // Reveal Gate — 판정 실패면 입력 전부가 보류로 돌아온다(근거 0건 · 오류 아님과 구별되지 않으므로 아래에서 따로 알리지 않는다)
     const heldExams = await embargoedExamIds(examIds)
     const usable = evidenceSessions(sessions, heldExams)
-    const [responses, itemRows] = await Promise.all([
+    const open = examIds.filter((id) => !heldExams.has(id))
+    const [responses, itemRows, keyRows] = await Promise.all([
       selectByChunks<ExamResponseRow>(usable.map((s) => s.id), 20, (chunk) => db.from('csat_dx_response').select('session_id, item_no, is_correct').in('session_id', chunk), 'csat_dx_response'),
-      selectByChunks<{ exam_id: string; no: number; type_id: string | null }>(examIds.filter((id) => !heldExams.has(id)), 30, (chunk) => db.from('csat_items').select('exam_id, no, type_id').in('exam_id', chunk), 'csat_items'),
+      selectByChunks<{ exam_id: string; no: number; type_id: string | null }>(open, 30, (chunk) => db.from('csat_items').select('exam_id, no, type_id').in('exam_id', chunk), 'csat_items'),
+      selectByChunks<{ exam_id: string; no: number; points: number }>(open, 20, (chunk) => db.from('csat_dx_answer_key').select('exam_id, no, points').in('exam_id', chunk), 'csat_dx_answer_key'),
     ])
+    const pointsOf = new Map(keyRows.map((k) => [`${k.exam_id}#${k.no}`, k.points]))
     const typeOf = new Map(itemRows.map((i) => [`${i.exam_id}#${i.no}`, i.type_id]))
-    const draft = composePastItems({ answers: loaded.answers, sessions, responses, typeOf, passageOf: {}, heldExams })
+    const draft = composePastItems({ answers: loaded.answers, sessions, responses, typeOf, passageOf: {}, heldExams, pointsOf })
     const passageOf = await deps.passageKeys([...new Set(draft.map((d) => d.itemRef))])
     return { status: 'ok', items: draft.map((d) => ({ ...d, passageKey: passageOf[d.itemRef] ?? null })) }
   } catch (e) {

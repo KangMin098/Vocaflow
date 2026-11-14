@@ -77,6 +77,10 @@ describe('기출 풀이 근거 판정', () => {
     const rows = Array.from({ length: 10 }, (_, i) => ans(`F${i}#22`, 'R-GIST', i !== 0 && i !== 8, new Date(Date.parse('2026-10-01T01:00:00Z') + i * 86_400_000).toISOString()))
     expect(pastItemEvidence(R5, crit(R5), rows, AT)).toMatchObject({ status: 'unverified', wrong: 2, recentWrong: 1, uncertain: true })
   })
+  it('내가 잃은 배점 = 최근 창 안에서 막힌 문항의 배점 합(창 밖 · 배점 모름은 0)', () => {
+    const rows = Array.from({ length: 9 }, (_, i) => ans(`G${i}#31`, 'R-BLANK', ![0, 5, 7].includes(i), new Date(Date.parse('2026-10-01T01:00:00Z') + i * 86_400_000).toISOString(), { points: i === 7 ? null : 3 }))
+    expect(pastItemEvidence(E2, crit(E2), rows, AT)).toMatchObject({ wrong: 3, recentWrong: 2, lostPoints: 3 })
+  })
   it('관찰 제한 항목(E3 · R2)은 기출 풀이로도 요구를 확정하지 않는다 — 기록 수만', () => {
     const e = pastItemEvidence('e.option_correspondence', crit('e.option_correspondence'), [
       ans('2024#26', 'R-FACT', false, '2026-11-01T01:00:00Z'), ans('2024#27', 'R-NOTICE', false, '2026-11-02T01:00:00Z'), ans('2024#25', 'R-CHART', false, '2026-11-03T01:00:00Z'),
