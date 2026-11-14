@@ -43,11 +43,11 @@ vi.mock('@/lib/csat/embargo-gate', () => ({
 vi.mock('@/lib/csat/learner', () => ({
   loadCsatItemExplain: async (id: string) => ({ item: { id, analysis_version: st.version, type_id: st.type, answer: st.answer, answer_unknown: false }, error: null, held: false }),
 }))
-vi.mock('@/lib/csat/judgment/pilot', () => ({ judgmentToolInScope: (t: string | null) => t === 'R-IRRELEVANT' }))
 vi.mock('@/lib/csat/judgment-reveal', () => ({
   loadTheaterAnswer: async () => ({ reveal: { analysisVersion: st.version, gate: { answer: st.answer, evidence: [6], selection: null, transform_note: null }, blocks: [{ key: 'analysis:answer', kind: 'answer', title: '답이 왜 이것인가', chips: [], body: ['정답 근거'], quote: null }] } }),
 }))
 vi.mock('@/lib/csat/attempts/answer-server', () => ({
+  judgeFirstEligible: (item: { id: string; type_id: string | null; answer: number | null; answer_unknown: boolean }) => item.answer != null && !item.answer_unknown && item.type_id !== 'R-IRRELEVANT' && !item.id.startsWith('H'),
   existingAttempt: async () => st.existing,
   priorExposure: async () => { st.calls.push('prior'); return st.seen },
   loadDxChoice: async (_db: unknown, userId: string, dx: string, itemId: string) => { st.calls.push(`dx:${userId}:${dx}:${itemId}`); return st.dx },

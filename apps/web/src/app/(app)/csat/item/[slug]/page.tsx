@@ -48,9 +48,8 @@ import { parseMeaningParams, relationsOfUnit } from '@/lib/csat/meaning-support/
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { loadBoundJudgmentItem } from '@/app/api/csat/item/[slug]/judgment/bound-item'
-import { loadDxChoice } from '@/lib/csat/attempts/answer-server'
-import { judgeFirstInScope, parseJudgeEntry } from '@/lib/csat/attempts/entry'
-import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
+import { judgeFirstEligible, loadDxChoice } from '@/lib/csat/attempts/answer-server'
+import { parseJudgeEntry } from '@/lib/csat/attempts/entry'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -171,7 +170,7 @@ export default async function CsatItemTheaterPage({
   // 판단 먼저(2026-11-14) — 서버가 채점할 수 있는 문항에만 연다: 정답 확정 · 판단 도구(TypeJudgment) 없음 · 공개 범위(평가원 · 학평은 플래그).
   // 화면에는 「판단을 받는다」 는 사실과 본인 시험 기록의 고른 답만 간다 — 정답은 제출 응답으로만 온다.
   const judgeEntry = parseJudgeEntry({ dx: first(sp.dx) ?? null, phase: first(sp.phase) ?? null, src: first(sp.src) ?? null }, slug)
-  const judgeable = item.answer != null && !item.answer_unknown && !judgmentBound.item && !judgmentToolInScope(item.type_id, item.id) && judgeFirstInScope(examId)
+  const judgeable = !judgmentBound.item && judgeFirstEligible(item)
   let examChoice: number | null = null
   if (judgeable && judgeEntry.dx) {
     // 본인 회차 · 입력 신뢰도 통과 · 그 문항에 답이 있을 때만 채운다. 아니면(남의 회차 id 포함) 조용히 일반 진입
