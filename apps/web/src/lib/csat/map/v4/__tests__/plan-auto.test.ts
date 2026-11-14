@@ -6,6 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 const composed = vi.hoisted(() => ({ view: null as unknown }))
 vi.mock('../compose', () => ({ composeV4: () => composed.view }))
+// 화면에 보이는 묶음(지시 #8-4) — 기본은 계획 보기의 묶음 전부가 보이는 것으로, 시험마다 바꾼다
+const rows = vi.hoisted(() => ({ hidden: [] as string[] }))
+vi.mock('../../v62/workspace-list', () => ({
+  workspaceRows: (v: { plans: Record<string, unknown> }) => Object.keys(v.plans).map((id) => ({ id, kind: rows.hidden.includes(id) ? 'preparing' : 'other' })),
+}))
 
 import { CANON_VERSION } from '../definition'
 import type { MapPageData } from '../../load'
@@ -106,6 +111,7 @@ describe('autoConfirmPlans — 서버 실행', () => {
   const run = (data: MapPageData | null) => autoConfirmPlans(db, 'u1', data, deps as AutoConfirmDeps)
   beforeEach(() => {
     composed.view = { plans: { [WS]: view(9) }, asIs: { asOf: '2026-11-14T00:00:00.000Z' } }
+    rows.hidden = []
     deps = { commit: vi.fn(async () => ({ ok: true, workspaceId: 'w1', version: 1, reused: false })), reload: vi.fn(async () => saved({ [WS]: wsOf(savedOf(view(9))) })), log: vi.fn() }
   })
 
@@ -115,6 +121,11 @@ describe('autoConfirmPlans — 서버 실행', () => {
     expect(deps.commit).toHaveBeenCalledTimes(1)
     expect(deps.commit.mock.calls[0][1]).toMatchObject({ userId: 'u1', template: WS, reason: 'initial', note: AUTO_PLAN_NOTE, expectedVersion: 0, goalVersionId: 7, restoreOf: null })
     expect(data.v4!.saved.byTemplate[WS].latest.version).toBe(1)
+  })
+  it('화면에서 「자료 준비 중」으로 접힌 묶음은 확정하지 않는다', async () => {
+    rows.hidden = [WS]
+    expect(await run(dataOf(saved()))).toEqual({ committed: [], failed: [] })
+    expect(deps.commit).not.toHaveBeenCalled()
   })
   it('두 번째 진입(같은 제안)은 저장을 부르지 않는다 — 멱등', async () => {
     const data = dataOf(saved())
