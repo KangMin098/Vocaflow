@@ -173,7 +173,8 @@ export async function loadCsatToday(
 
     const list = todayList({ now, answers, exposures, priority, unseenFor, steps })
     const rowOf = (e: TodayEntry): TodayRow => e.kind === 'step'
-      ? { kind: e.kind, href: e.href, title: taskOf(e.task as string).name, sub: e.label ?? null }
+      // 단계 이름은 기존 계획(v4/plan — 수정 금지)이 준 말이라 여기서 학습자 말로만 바꿔 보인다
+      ? { kind: e.kind, href: e.href, title: taskOf(e.task as string).name, sub: e.label ? e.label.replace(/직접 확인/g, '혼자 풀어 보기') : null }
       : { kind: e.kind, href: e.href, title: title(e.targetRef ?? (e.itemRef as string)), sub: typeName(e.itemRef as string) }
 
     let starter: Extract<CsatToday, { status: 'ok' }>['starter'] = null
