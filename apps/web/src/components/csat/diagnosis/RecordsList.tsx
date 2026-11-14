@@ -38,7 +38,7 @@ export function RecordsList({ trend, base, addHref }: { trend: ExamReport['trend
       <div className={s.tableWrap}>
         <table className={s.table}>
           <thead>
-            <tr><th>시험</th><th>응시일</th><th>점수</th><th>등급</th><th>오답</th><th>듣기</th><th>독해</th></tr>
+            <tr><th>시험</th><th>응시일</th><th>점수</th><th>등급</th><th>오답</th><th>듣기(1–17)</th><th>독해 · 장문(18–45)</th></tr>
           </thead>
           <tbody>
             {rows.map((t) => (

@@ -287,7 +287,7 @@ describe('RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트
     expect(Object.keys(p.body).sort()).toEqual(['choices', 'clientKey', 'examId', 'mode', 'takenAt', 'userId'])
     expect(p.body.userId).toBe('learner-7')
     await respond(page, 0, true, OK)
-    await page.waitForSelector('text=진단에 반영했어요')
+    await page.waitForSelector('text=기록했어요')
     expect(await page.evaluate(() => (window as unknown as W).__tracked ?? [])).toEqual([])
     await page.close()
   }, 60_000)
@@ -303,7 +303,7 @@ describe('RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트
     await settle(page)
     expect(await posts(page)).toHaveLength(1)
     await respond(page, 0, true, OK)
-    await page.waitForSelector('text=진단에 반영했어요')
+    await page.waitForSelector('text=기록했어요')
     const w = await page.evaluate(() => ({ refresh: (window as unknown as W).__nav.refresh, tracked: ((window as unknown as W).__tracked ?? []).length }))
     expect(w).toEqual({ refresh: 1, tracked: 1 })
     await page.close()
@@ -329,7 +329,7 @@ describe('RecordModal — 답안 초안은 고른 회차에 묶인다 (마운트
       await respond(page, 0, true, OK)
       await settle(page)
       const after = await page.evaluate(() => ({
-        done: document.body.textContent?.includes('진단에 반영했어요') ?? false,
+        done: document.body.textContent?.includes('기록했어요') ?? false,
         refresh: (window as unknown as W).__nav.refresh,
         tracked: ((window as unknown as W).__tracked ?? []).length,
       }))
