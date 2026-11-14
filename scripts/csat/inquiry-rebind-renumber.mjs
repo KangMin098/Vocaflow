@@ -32,7 +32,10 @@ const TARGETS = {
   '2018#29': [8, 9], '2018#31': [5, 6], '2020#32': [4, 5], '2020#42': [5, 6], '2022#30': [5, 6], '2022#33': [4, 5],
   '2023#30': [5, 6], 'M2106#33': [4, 5], 'M2109#30': [4, 5], 'M2109#40': [4, 5],
 }
-const REVIEWER = 'rv-renumber-20261114'
+// --fix: 사실 오류 정정 판본 중 독립 재검수(rv-fix-20261114 · 새 해시에 묶인 판정)를 통과한 문항 — 승계 판정을 쓰지 않는다
+const FIX = process.argv.includes('--fix')
+if (FIX) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { 'M2306#34': [4, 5], 'M2506#34': [5, 6] }) }
+const REVIEWER = FIX ? 'rv-fix-carry-20261114' : 'rv-renumber-20261114'
 const WORK = path.resolve('scripts/csat/inquiry-drain')
 const WRITE = process.argv.includes('--write')
 
@@ -85,7 +88,7 @@ for (const [id, [from, to]] of Object.entries(TARGETS)) {
   if (!r) continue
   if (r.analysis_version !== from) throw new Error(`inquiry-data ${id}: 결속 판본 ${r.analysis_version} ≠ 예상 ${from}`)
   if (r.review !== 'verified') throw new Error(`inquiry-data ${id}: review=${r.review} — verified 만 올린다`)
-  if (!carried.some((c) => c.id === id)) throw new Error(`inquiry-data ${id}: 승계 판정이 없는데 공개 레코드가 있다`)
+  if (!FIX && !carried.some((c) => c.id === id)) throw new Error(`inquiry-data ${id}: 승계 판정이 없는데 공개 레코드가 있다`)
   r.analysis_version = to
   pubBumped++
 }
@@ -122,12 +125,12 @@ console.log(`공개 정본 결속 올림 ${pubBumped} · 쌍 파일 ${pairFiles.
 if (WRITE) {
   fs.writeFileSync(PUB, JSON.stringify(pubDoc, null, 1) + '\n')
   for (const [f, t] of pairFiles) fs.writeFileSync(f, t)
-  fs.writeFileSync(path.join(CDIR, `review-v3p-${REVIEWER.replace(/^rv-/, '')}.json`), `${JSON.stringify({ reviewer: REVIEWER, criteria: PAIR_CRITERIA_VERSION, note: '기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다', verdicts: pairCarried }, null, 2)}\n`)
+  fs.writeFileSync(path.join(CDIR, `review-v3p-${FIX ? 'fix-20261114' : REVIEWER.replace(/^rv-/, '')}.json`), `${JSON.stringify({ reviewer: REVIEWER, criteria: PAIR_CRITERIA_VERSION, note: '기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다', verdicts: pairCarried }, null, 2)}\n`)
 }
 const pairs = Object.entries(compare.pairs ?? {}).filter(([, p]) => TARGETS[p.left] || TARGETS[p.right]).map(([id]) => id)
 console.log(`\n바꿀 out 파일 ${touchedFiles} · 승계 판정 ${carried.length}건 · 다시 묶어야 하는 비교 쌍 ${pairs.length}: ${pairs.join(' · ') || '없음'}`)
 const reviewFile = path.join(WORK, `review-${REVIEWER}.json`)
-if (WRITE) {
+if (WRITE && !FIX) {
   fs.writeFileSync(reviewFile, `${JSON.stringify({ reviewer: REVIEWER, criteria: CRITERIA_VERSION, note: '기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다', verdicts: carried }, null, 2)}\n`)
   console.log(`썼다: out 파일 ${touchedFiles} · ${path.relative(process.cwd(), reviewFile)}`)
 } else console.log('예행이다 — 아무것도 쓰지 않았다. 발행 승인 · 발행 직후에 --write.')
