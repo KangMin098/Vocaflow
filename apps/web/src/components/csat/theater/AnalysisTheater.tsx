@@ -81,6 +81,7 @@ import {
 import type { Pattern, Transform } from '@/lib/csat/design'
 import { committedOf, grade, type GateCommit, type GateKey } from '@/lib/csat/reveal-gate'
 import { answerWithheld, boundaryGate, gateBlocks, gatedLiveKey, type AnswerGateState } from '@/lib/csat/lecture/answer-gate'
+import { contrastOrder } from '@/lib/csat/attempts/contrast-order'
 import { mergeMeaningSupport, mergeReveal, type AnswerReveal } from '@/lib/csat/lecture/answer-split'
 
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
@@ -93,6 +94,7 @@ import { ItemPaper, type PaperPassage } from './ItemPaper'
 import { AnalysisOverview } from './AnalysisOverview'
 import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
+import { ContrastPanel } from './ContrastPanel'
 import { JudgeFirst, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import { SelfExplain } from './SelfExplain'
 import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey, resolveCheckLocate, UnderstandingChecks } from './UnderstandingChecks'
@@ -409,6 +411,16 @@ export function AnalysisTheater({
   const [judgeError, setJudgeError] = useState<string | null>(null)
   const [judged, setJudged] = useState<JudgeOutcome | null>(null)
   const judgeMutation = useRef<{ key: string; id: string; sec: number; answeredAt: string } | null>(null)
+  // 판단 단계를 닫는 일(건너뛰기 · 확정)은 세션마다 한 번 — 같은 열람을 두 번 남기지 않는다
+  const judgeClosed = useRef(false)
+  // ── 대조(설계서 §3-2) — 판단을 확정했거나 건너뛴 직후의 화면. 「더 깊이」 로 나가면 기존 장면 화면이다
+  const [contrast, setContrast] = useState(false)
+  // 지금 왼쪽(문장 지도 · 원문의 선지 표시)에 비추는 선지
+  const [contrastPick, setContrastPick] = useState<number | null>(null)
+  const [contrastFolded, setContrastFolded] = useState(false)
+  // 건너뛴 열람의 「많이 고른 선지」 번호(판단 라우트 응답) — 확정한 판단은 judged 에 있다
+  const [skipMain, setSkipMain] = useState<number | null>(null)
+  const contrastRef = useRef<HTMLDivElement | null>(null)
   const merged = useMemo(
     () =>
       revealed
@@ -545,6 +557,7 @@ export function AnalysisTheater({
       //   판단 먼저(2026-11-14): 채점 가능한 문항은 열람 전에 판단을 받는다 — 그동안은 공개로 남기지 않는다(건너뛰기 · 정답 요청 시점으로 옮김)
       if (s.stage === 'open' && judge && !initialOverview) {
         sync(record, s.id)
+        judgeClosed.current = false
         setJudging(true)
       } else if (s.stage === 'open') {
         const id = s.id
@@ -584,7 +597,8 @@ export function AnalysisTheater({
   }, [cursor, session])
   // 판단 없이 해설을 연다 — 이 열람은 「해설을 먼저 본」 공개(viewed_first · 시도 없음)다. 기기 기록과 서버 전송을 같은 시점에
   const skipJudge = () => {
-    if (!judging) return
+    if (!judging || judgeClosed.current) return
+    judgeClosed.current = true
     setJudging(false)
     setJudgeError(null)
     const id = session?.id
@@ -630,9 +644,14 @@ export function AnalysisTheater({
         void currentUserId().then((userId) => sendReveal({ slug: toItemSlug(itemId), sessionId: id, help: 'independent', revealedAt, userId }))
       }
       setJudged({ stored: body.stored === true, isCorrect: body.isCorrect === true, choice: body.choice, evidenceSentence: body.evidenceSentence ?? null, evidenceMatch: body.evidenceMatch ?? null, mainDistractor: body.mainDistractor ?? null })
+      judgeClosed.current = true
       setRevealed(body.reveal)
       setAnswerConsent(true)
       setJudging(false)
+      // 대조를 연다 — 틀렸으면 내가 고른 선지부터, 맞혔으면 정답 근거부터 왼쪽에 비춘다
+      setContrastPick(body.isCorrect === true ? body.reveal.gate.answer : body.choice)
+      setContrastFolded(false)
+      setContrast(true)
     } catch {
       setJudgeError('연결이 끊겨 채점하지 못했어요. 다시 눌러 주세요')
     } finally {
@@ -864,7 +883,7 @@ export function AnalysisTheater({
   const msActive = Boolean(ms && scene === 'meaning')
   // F08 — 원본 크롭 위에 짚을 밑줄: 근거로 고른 선지(choice-n) · 평가 과제 장면의 함축 밑줄 어구. 대응 판정은 ItemPaper(crop-mark-view)
   const choicePick = evidence ? /^choice-([1-5])$/.exec(evidence.key) : null
-  const paperMarkReq: CropMarkRequest | null = choicePick ? { kind: 'choice', n: Number(choicePick[1]) } : scene === 'task' ? { kind: 'implied' } : null
+  const paperMarkReq: CropMarkRequest | null = contrast && contrastPick != null ? { kind: 'choice', n: contrastPick } : choicePick ? { kind: 'choice', n: Number(choicePick[1]) } : scene === 'task' ? { kind: 'implied' } : null
   const msPhraseSentence = ms && msPhrase ? ms.anchors.find((a) => a.id === msPhrase)?.sentence ?? null : null
   const msFocus = ms
     ? msPick ? [msPick.n] : msRelation ? relationSentences(ms, msRelation) : msPhraseSentence ? [msPhraseSentence] : sentencesOf(ms, msUnit)
@@ -1100,8 +1119,9 @@ export function AnalysisTheater({
         // tool — 화면에 D 판단 도구가 있으면 그 결속(라우트가 지금 결속과 대조), 없으면 null(도구 없는 정상 공개 · T-0161 r2)
         body: JSON.stringify({ analysisVersion, clientExposureId: crypto.randomUUID(), source, tool: judgmentItem ? { analysisVersion: judgmentItem.version.analysisVersion, unitsHash: judgmentItem.version.unitsHash } : null }),
       })
-      const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal; code?: string } | null
+      const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal; code?: string; mainDistractor?: number | null } | null
       if (!res.ok || !body?.ok || !body.reveal) throw new RevealRequestFailed(revealFailureReason(res.status, body))
+      setSkipMain(typeof body.mainDistractor === 'number' ? body.mainDistractor : null)
       // 강의(전체 · 경계 계속)로 연 경우는 포커스 요청을 남기지 않는다(T-0140)
       pendingRevealFocus.current = source === 'judgment_scene' && !overview
       // 판단 중에 정답을 요청했다(강의 등) — 그 열람은 해설 먼저(viewed_first)로 닫는다
@@ -1118,6 +1138,24 @@ export function AnalysisTheater({
       return false
     }
   }
+  // 「바로 해설 보기」 — 열람을 viewed_first 로 남기고 정답 자료를 받아 대조(정답 근거부터)를 연다. 정답을 못 받으면 기존 장면 화면
+  const skipToContrast = () => {
+    skipJudge()
+    void requestReveal('judgment_scene').then((ok) => {
+      if (!ok) return
+      setContrastFolded(false)
+      setContrast(true)
+    })
+  }
+  const contrastPlan = useMemo(
+    () => contrastOrder({ skipped: judged == null, choice: judged?.choice ?? null, correct: judged?.isCorrect ?? null, answer: revealed ? gate.answer : null, mainDistractor: judged ? judged.mainDistractor : skipMain }),
+    [judged, revealed, gate.answer, skipMain],
+  )
+  const contrastOn = contrast && Boolean(revealed) && !withheld
+  // 대조가 열리면 초점을 그 판으로 옮긴다(누른 단추가 사라지므로 문서 밖으로 빠지지 않게)
+  useEffect(() => {
+    if (contrastOn) contrastRef.current?.focus()
+  }, [contrastOn])
   const revealButton = (
     <>
       <button type="button" className={styles.back} onClick={() => void requestReveal('judgment_scene')} disabled={revealState === 'pending'} data-testid="answer-reveal">
@@ -1359,6 +1397,9 @@ export function AnalysisTheater({
     : null
   const checkFocus = checkLocateFocus(evidence, map ? map.sentences.length : null, locateBinding)
   const v3Evidence = evidence && !isCheckLocateKey(evidence.key) ? evidence : null
+  // 대조에서 고른 선지가 기대는 문장(0부터) — 자리를 못 찾은 선지면 비추지 않는다
+  const contrastSentences = contrast && contrastPick != null ? map?.placements.find((x) => x.id === (contrastPick === gate.answer ? 'answer' : `reject:${contrastPick}`))?.sentences ?? [] : []
+  const contrastFocus = contrastSentences.length ? contrastSentences : null
   const mapFocus = checkFocus ?? (msActive ? (msMapOk && msSpeak.length ? msSpeak.map((n) => n - 1) : msMapOk && !msChip && msFocus.length ? msFocus.map((n) => n - 1) : null) : v3Linkable && v3Evidence ? v3Evidence.sentences.map((n) => n - 1) : null)
   const focusSummary = checkFocus ? checkFocus.map((n) => n + 1) : msActive ? (msMapOk && msFocus.length ? msFocus : []) : v3Linkable && v3Evidence ? v3Evidence.sentences : []
   // 이해 확인 「선택한 N번 문장 지도에서 보기」 — 명시적으로 누를 때만. 감춘 지도 · 없는 지도 · 문장 수 불일치 · 범위 밖이면 비추지 않는다.
@@ -1678,7 +1719,7 @@ export function AnalysisTheater({
                 pending={judgePending}
                 error={judgeError}
                 onSubmit={(c) => void submitJudge(c)}
-                onSkip={skipJudge}
+                onSkip={skipToContrast}
               />
             </div>
           ) : null}
@@ -1780,7 +1821,8 @@ export function AnalysisTheater({
                       sentences={map.sentences}
                       anchors={map.anchors}
                       placements={map.placements}
-                      focusSentences={mapFocus}
+                      // 대조가 열려 있으면 거기서 고른 선지의 자리를 비춘다(대조 중에는 이해 확인 · v3 근거 선택이 화면에 없다)
+                      focusSentences={contrastOn ? contrastFocus : mapFocus}
                       onSelect={msActive ? () => { setMsChip(true); setMsPhrase(null) } : undefined}
                       onSentenceSelect={msActive && msMapOk ? onMapSentence : undefined}
                     />
@@ -1821,8 +1863,16 @@ export function AnalysisTheater({
             <section className={styles.pane} aria-label={tab === 'analysis' ? '설명·판단' : '강의 도구'} data-testid="pane-explain">
               <div className={styles.paneHead}>
                 <Terminal size={13} aria-hidden />
-                <span className={styles.file}>{tab === 'analysis' ? sceneDef?.label ?? '설명' : TABS.find((t) => t.id === tab)?.label}</span>
-                {tab === 'analysis' ? (
+                <span className={styles.file}>{tab === 'analysis' ? (contrastOn ? '대조' : sceneDef?.label ?? '설명') : TABS.find((t) => t.id === tab)?.label}</span>
+                {tab === 'analysis' && contrastOn ? (
+                  <button type="button" className={styles.paneBack} onClick={() => setContrast(false)} data-testid="contrast-deeper">
+                    더 깊이 보기
+                  </button>
+                ) : tab === 'analysis' && revealed && !withheld && judge ? (
+                  <button type="button" className={styles.paneBack} onClick={() => setContrast(true)} data-testid="contrast-back">
+                    대조로 돌아가기
+                  </button>
+                ) : tab === 'analysis' ? (
                   <em>요점 → 근거 → 상세</em>
                 ) : (
                   <button type="button" className={styles.paneBack} onClick={() => setTab('analysis')} data-testid="tool-close">
@@ -1831,7 +1881,24 @@ export function AnalysisTheater({
                 )}
               </div>
 
-              {tab === 'analysis' ? (
+              {tab === 'analysis' && contrastOn ? (
+                <div className={`${styles.paneBody} ${styles.blockPane}`} ref={contrastRef} tabIndex={-1} aria-label="대조" data-testid="pane-contrast">
+                  <ContrastPanel
+                    order={contrastPlan}
+                    outcome={judged}
+                    blocks={blocks}
+                    placements={map?.placements ?? []}
+                    picked={contrastPick}
+                    onPick={(n) => {
+                      setContrastPick(n)
+                      if (n != null) { setEvidenceCollapsed(false); setEvidenceView('map') }
+                    }}
+                    foldedOpen={contrastFolded}
+                    onFoldedOpen={setContrastFolded}
+                  />
+                </div>
+              ) : null}
+              {tab === 'analysis' && !contrastOn ? (
                 <div className={`${styles.paneBody} ${styles.blockPane}`} ref={blocksRef}>
                   {evidenceCollapsed ? done : null}
                   {evidenceCollapsed ? diff : null}
@@ -2184,7 +2251,7 @@ export function AnalysisTheater({
           </div>
 
           {/* ── 하단 탐구 도크: 네 요소 · 일곱 장면(강의 큐 카드를 대신한다 — 차례는 강의 도구의 「진행」) ── */}
-          <InquiryDock current={scene} last={lastByGroup} onSelect={(id) => pickScene(id)} />
+          <InquiryDock current={scene} last={lastByGroup} onSelect={(id) => { setContrast(false); pickScene(id) }} />
           </div>
         </section>
       </div>}
