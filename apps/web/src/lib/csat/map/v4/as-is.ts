@@ -315,8 +315,8 @@ export const TASK_EVIDENCE_LABEL: Record<TaskEvidence, string> = {
   insufficient: '기록 더 필요',
   observed: '기출에서 관찰됨',
   check_first: '먼저 확인할 후보',
-  checking: '직접 확인 진행 중',
-  verified_need: '직접 확인 — 연습 필요',
+  checking: '혼자 풀어 보는 중',
+  verified_need: '혼자 풀어 본 결과 — 연습 필요',
   resolved: '다시 확인 통과',
   expired: '다시 확인할 때',
 }

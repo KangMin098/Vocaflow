@@ -15,7 +15,9 @@ const map = (pastItems: PastItemAnswer[] = []) => asIsMap({ asOf: AT, sessions: 
 describe('관계도 노드 한 줄', () => {
   it('기출 풀이가 상태를 정하면 내 기록 수와 「기출 풀이 기준」을 붙인다', () => {
     const m = map([ans('2024#22', 'R-GIST', true, 1), ans('2024#23', 'R-TOPIC', false, 2), ans('2024#24', 'R-TITLE', false, 3)])
-    expect(nodeLine('r.central_meaning', m, '이 조건에서 보완 필요').text).toBe('이 조건에서 보완 필요 · 내 기록 3문항 중 1 맞음 · 기출 풀이 기준')
+    const l = nodeLine('r.central_meaning', m, '이 조건에서 보완 필요')
+    expect(l.text).toBe('이 조건에서 보완 필요 · 내 기록 3문항 중 1 맞음 · 기출 풀이 기준')
+    expect(l.short).toBe('3문항 중 1 맞음')
   })
   it('기록이 없어도 풀 문항이 있는 항목은 기본 말 그대로', () => {
     const l = nodeLine('e.evidence_location', map(), '아직 푼 문항이 없어요')
@@ -32,6 +34,7 @@ describe('관계도 노드 한 줄', () => {
     const l = nodeLine('r.o.global_meaning_model', m, '아직 푼 문항이 없어요')
     expect(l.parts?.withRecord).toBe(2)
     expect(l.text).toBe(`구성 항목 ${l.parts?.total}개 중 2개에 내 기록`)
+    expect(l.short).toBe(`구성 ${l.parts?.total}개 중 2개 기록`)
     expect(m.tasks['r.o.global_meaning_model'].status).toBe('unmeasured')
   })
   it('보류 항목은 기본 말 그대로', () => {

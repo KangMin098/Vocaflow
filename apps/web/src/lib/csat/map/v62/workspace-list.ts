@@ -7,7 +7,9 @@
 // 상태는 이 값들의 유무로만 나눈다 — 자료 준비 중 Workspace 는 다음 행동이 있어도 「학습 가능」으로 올리지 않는다.
 
 import type { V4View } from '../v4/compose'
-import type { TaskId } from '../v4/definition'
+import { templateOf, type TaskId } from '../v4/definition'
+import type { PastItemTarget } from '../v4/past-item-evidence'
+import { toItemSlug } from '../../item-slug'
 import type { StageKey, WorkspaceView } from '../v4/workspace'
 import { maintainPassed } from './maintenance-state'
 
@@ -36,7 +38,17 @@ export interface WsRow {
   readiness: string | null
 }
 
-export function workspaceRows(view: V4View): WsRow[] {
+/** 기출 문항으로 여는 다음 행동 — 묶음의 계획 링크가 없을 때만 쓴다(계획 · 확인 과제가 있으면 그쪽이 먼저) */
+function pastNext(task: TaskId | null, targets: Readonly<Record<string, readonly PastItemTarget[]>> | undefined): WsRow['next'] {
+  const t = task ? targets?.[task]?.[0] : undefined
+  return t && task ? { href: `/csat/item/${toItemSlug(t.itemRef)}`, label: `${t.label}으로 혼자 풀어 보기`, task } : null
+}
+
+/**
+ * @param pastTargets 항목 → 아직 안 본 기출 문항(없으면 기존 동작 그대로). 계획 링크가 없는 묶음 · 확인 과제가 없어 「자료 준비 중」이던
+ *   묶음에 실제 문항 하나를 다음 행동으로 준다. 단계 · 수행량 · 판정은 바꾸지 않는다.
+ */
+export function workspaceRows(view: V4View, pastTargets?: Readonly<Record<string, readonly PastItemTarget[]>>): WsRow[] {
   const out: WsRow[] = []
   const seen = new Set<string>()
   const live: [WorkspaceView, WsRowKind][] = [
@@ -56,27 +68,35 @@ export function workspaceRows(view: V4View): WsRow[] {
     // T-0082(P1-1) — 지금 확인 통과 + 유지는 남은 확인 링크가 있어도 다음 행동으로 내밀지 않는다(rank · 상단과 같은 maintainPassed)
     const maintain = maintainPassed(tp)
     const link = maintain ? null : tp?.next ?? (!blockedStage && w.next ? { href: w.next.href, label: w.next.label } : null)
-    const next = !preparing && link && coreTask ? { ...link, task: coreTask } : null
+    const planned = !preparing && link && coreTask ? { ...link, task: coreTask } : null
+    // 유지 통과 묶음에는 내밀지 않는다. 그 밖에 계획 링크가 없으면(단계 대기 · 자료 준비 중) 그 항목의 안 본 기출 문항 하나
+    const viaPast = !planned && !maintain ? pastNext(coreTask, pastTargets) : null
+    const next = planned ?? viaPast
     const progress = plan?.progress ?? null
     out.push({
       id: w.id,
       name: w.name,
       goal: w.goal,
-      kind: preparing ? 'preparing' : kind,
+      kind: preparing && !viaPast ? 'preparing' : kind,
       core: [...w.core],
       support: [...w.support],
       stage: tp?.stage ?? null,
       stages: preparing ? null : w.stages,
       progress,
-      state: preparing ? 'preparing' : next ? (progress && progress.done > 0 ? 'in_progress' : 'runnable') : maintain ? 'maintain' : 'locked',
+      state: preparing && !viaPast ? 'preparing' : next ? (progress && progress.done > 0 ? 'in_progress' : 'runnable') : maintain ? 'maintain' : 'locked',
       next,
-      readiness: preparing ? w.readiness : null,
+      readiness: preparing && !viaPast ? w.readiness : null,
     })
   }
   for (const p of view.plan.preparing) {
     if (seen.has(p.id)) continue
     seen.add(p.id)
-    out.push({ id: p.id, name: p.name, goal: null, kind: 'preparing', core: [], support: [], stage: null, stages: null, progress: null, state: 'preparing', next: null, readiness: p.readiness })
+    const tpl = templateOf(p.id)
+    const core = tpl?.core[0] ?? null
+    const viaPast = tpl && !tpl.hold ? pastNext(core, pastTargets) : null
+    out.push(viaPast && tpl
+      ? { id: p.id, name: p.name, goal: tpl.goal, kind: 'other', core: [...tpl.core], support: [...tpl.support], stage: null, stages: null, progress: null, state: 'runnable', next: viaPast, readiness: null }
+      : { id: p.id, name: p.name, goal: null, kind: 'preparing', core: [], support: [], stage: null, stages: null, progress: null, state: 'preparing', next: null, readiness: p.readiness })
   }
   // 자료 준비 중은 항상 뒤(대표 · 실행 가능 순서는 planWorkspaces 그대로)
   return [...out.filter((r) => r.kind !== 'preparing'), ...out.filter((r) => r.kind === 'preparing')]

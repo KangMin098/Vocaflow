@@ -12,6 +12,8 @@ import Link from 'next/link'
 
 import { track } from '@/lib/analytics/client'
 import type { MapPageData } from '@/lib/csat/map/load'
+import { learnerLabel } from '@/lib/csat/map/v62/wording'
+import { nodeLine } from '@/lib/csat/map/v62/node-line'
 import { withMapReturn } from '@/lib/csat/map-return'
 import { studyHref, studyVersionsOf } from './study-av'
 import { outgoingCtx } from '@/lib/csat/map/v62/return-ctx'
@@ -193,7 +195,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
             }}
           >
             <PlayCircle size={16} strokeWidth={1.9} aria-hidden="true" />
-            {ins.next.label}
+            {learnerLabel(ins.next.label)}
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
         ) : (
@@ -209,7 +211,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
             <ul className={u.ledger}>
               {obs.parts.map((p) => (
                 <li key={p.task} className="break-keep" data-part={p.task} data-evidence={p.evidence}>
-                  {taskLabel(p.task).code} {taskLabel(p.task).name} — {p.evidence === 'direct' ? '직접 확인됨' : p.evidence === 'no_direct' ? '아직 직접 확인 전' : '확인 자료 준비 중'}
+                  {taskLabel(p.task).name} — {p.evidence === 'direct' ? '혼자 풀어 봄' : p.evidence === 'no_direct' ? '아직 혼자 풀어 보기 전' : '확인 자료 준비 중'}
                 </li>
               ))}
             </ul>
@@ -224,7 +226,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
         <PopupSection id="ins-now" title="현재와 목표" icon={Target}>
           <dl className={d.evidenceTable}>
             <dt>지금 근거</dt>
-            <dd data-testid="inspector-evidence" data-evidence={ins.now.evidence}>{EVIDENCE_V62_LABEL[ins.now.evidence]}</dd>
+            <dd data-testid="inspector-evidence" data-evidence={ins.now.evidence}>{nodeLine(t.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence]).text}</dd>
             {ins.now.observed && ins.now.observed.independent > 0 && (
               <>
                 <dt>확인에 쓴 문항</dt>

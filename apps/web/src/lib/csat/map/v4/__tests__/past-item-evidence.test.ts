@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { asIsMap, type AsIsInput } from '../as-is'
 import { evidenceTaskOfType, evidenceTypesOfTask, relatedTasksOfType, taskOf } from '../definition'
-import { pastItemEvidence, pastItemsOfTask, type PastItemAnswer } from '../past-item-evidence'
+import { pastItemEvidence, pastItemsOfTask, unseenTargetsByTask, type PastItemAnswer } from '../past-item-evidence'
 
 const AT = new Date('2026-11-14T03:00:00.000Z')
 const R5 = 'r.central_meaning'
@@ -124,5 +124,20 @@ describe('As-Is 지도에 싣기', () => {
   })
   it('보류 항목(듣기 · 실전)은 기출 풀이를 받지 않는다', () => {
     expect(asIsMap(input(twoWrong)).tasks['l.sound']).toMatchObject({ status: 'unmeasurable', basis: 'none' })
+  })
+})
+
+describe('항목별 안 본 기출 문항', () => {
+  const c = (itemRef: string, typeId: string | null, held: number) => ({ itemRef, examId: itemRef.split('#')[0], typeId, held, label: `${itemRef} 문항` })
+  const pool = [c('2026#31', 'R-BLANK', 202511), c('2025#31', 'R-BLANK', 202411), c('2025#32', 'R-BLANK', 202411), c('2024#31', 'R-BLANK', 202311), c('2023#31', 'R-BLANK', 202211), c('2025#35', 'R-IRRELEVANT', 202411), c('2025#22', 'R-GIST', 202411), c('2025#19', null, 202411)]
+  it('귀속 유형의 문항을 최근 회차부터 2개 — 남겨 둘 회차 · 이미 본 문항 · 한 회차 두 문항은 뺀다', () => {
+    const t = unseenTargetsByTask(pool, new Set(['2024#31']), new Set(['2026']))
+    expect(t[E2].map((x) => x.itemRef)).toEqual(['2025#31', '2023#31'])
+    expect(t[R5].map((x) => x.itemRef)).toEqual(['2025#22'])
+  })
+  it('귀속하지 않는 유형 · 유형 없는 문항은 어느 항목에도 들어가지 않는다', () => {
+    const t = unseenTargetsByTask(pool, new Set(), new Set())
+    expect(Object.values(t).flat().map((x) => x.itemRef)).not.toContain('2025#35')
+    expect(Object.values(t).flat().map((x) => x.itemRef)).not.toContain('2025#19')
   })
 })

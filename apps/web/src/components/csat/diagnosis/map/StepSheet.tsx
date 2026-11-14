@@ -94,7 +94,7 @@ export function StepSheet({ data, step, tasks, onClose, startAt, embedded = fals
   // 직접 확인 전에는 원인을 모른다 — 관찰은 결과의 모습일 뿐이다(verified_diagnosis 게이트)
   const unknown =
     step.evidence === 'verified'
-      ? '직접 확인한 원인이 있어요. 새 시험이나 다시 확인에서 같은 모습이 이어지는지는 아직 몰라요.'
+      ? '혼자 풀어 본 원인이 있어요. 새 시험이나 다시 확인에서 같은 모습이 이어지는지는 아직 몰라요.'
       : step.evidence === 'none' || step.evidence === 'pending' || step.evidence === 'more'
         ? '이 단계가 지금 어떤지 판단할 기록이 아직 부족해요.'
         : '틀린 이유가 정말 이 단계 때문인지는 아직 몰라요. 확인 활동을 해 봐야 알 수 있어요.'
@@ -109,7 +109,7 @@ export function StepSheet({ data, step, tasks, onClose, startAt, embedded = fals
         : step.evidence === 'focus'
           ? '최근 기출 기록에서 이 단계를 먼저 확인할 필요가 보였어요. 아직 약점으로 확정된 것은 아니에요.'
           : step.evidence === 'verified'
-            ? '직접 확인한 결과가 있어요.'
+            ? '혼자 풀어 본 결과가 있어요.'
             : '기출 기록에서 이 단계가 관찰됐어요. 원인을 확인하기 전이라 실력으로 판정하지 않아요.'
 
   return (
@@ -142,7 +142,7 @@ export function StepSheet({ data, step, tasks, onClose, startAt, embedded = fals
             {findTargets.length === 0 && <StepReadiness step={step.key} />}
             {outcome && (!skill || skill.status === 'unverified') && (
               <p className={l.text} data-testid="find-outcome" data-state={outcome.state}>
-                <strong>직접 확인 결과 · {FIND_STATE_LABEL[outcome.state]}</strong> — {outcome.message}
+                <strong>혼자 풀어 본 결과 · {FIND_STATE_LABEL[outcome.state]}</strong> — {outcome.message}
               </p>
             )}
             <SkillStatusLine skill={skill} />

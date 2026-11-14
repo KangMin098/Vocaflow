@@ -83,7 +83,7 @@ export function abilityNow(input: { check: AsIsTask['check']; needed: boolean; g
   else lines.push(needed ? '저장한 목표의 기준 시험에서 이 능력을 쓰는 문항이 있어 지금 필요해요.' : '저장한 목표에서 이 능력을 먼저 요구하지는 않아요.')
   if (attempted === 0 && independent === 0) {
     progress.push('not_measured')
-    lines.push('이 능력은 아직 직접 확인한 기록이 없어요 — 측정 전이지, 부족하다는 뜻이 아니에요.')
+    lines.push('이 능력은 아직 혼자 풀어 본 기록이 없어요 — 측정 전이지, 부족하다는 뜻이 아니에요.')
   } else {
     if (attempted > independent) {
       progress.push('practice_done')

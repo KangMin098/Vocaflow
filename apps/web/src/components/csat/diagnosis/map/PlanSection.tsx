@@ -40,7 +40,7 @@ const UNRESOLVED_LABEL: Record<TaskPlan['unresolved'][number], string> = {
   repair_material_needed: '바로잡기 자료가 필요해요 — 학습 묶음에서 「자료 받기」로 설명 · 안내 연습을 받아요(틀린 평가 문항은 다시 풀지 않아요)',
   material_needed: '새 자료가 필요해요 — 학습 묶음에서 「자료 받기」를 눌러 주세요',
   canon_hold: '측정 방법을 정하는 중이에요',
-  needs_direct_check: '아직 직접 확인 전 — 기출 기록으로만 보였어요',
+  needs_direct_check: '아직 혼자 풀어 보기 전 — 기출 기록으로만 보였어요',
   not_goal_related: '지금 목표 점수와 이어진 문항이 없어요',
 }
 

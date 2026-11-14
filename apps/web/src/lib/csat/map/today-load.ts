@@ -31,10 +31,12 @@ import { splitMust, type RefItem } from './target'
 import { goalGapOf, todayList, type GoalGap, type TodayEntry, type TodayKind, type TodayStep } from './today'
 import { composeV4 } from './v4/compose'
 import { taskOf } from './v4/definition'
+import { RESERVED_RECENT_EXAMS } from './v4/past-item-evidence'
 import { ranksOf } from './v62/rank'
+import { learnerLabel } from './v62/wording'
 
 /** 재평가용으로 남겨 둘 최근 평가원 회차 수 — 시작 묶음 · 재확인 · 적용에 쓰지 않는다 */
-export const RESERVED_EXAMS = 2
+export const RESERVED_EXAMS = RESERVED_RECENT_EXAMS
 
 export interface TodayRow {
   kind: TodayKind
@@ -174,11 +176,12 @@ export async function loadCsatToday(
     const list = todayList({ now, answers, exposures, priority, unseenFor, steps })
     const rowOf = (e: TodayEntry): TodayRow => e.kind === 'step'
       // 단계 이름은 기존 계획(v4/plan — 수정 금지)이 준 말이라 여기서 학습자 말로만 바꿔 보인다
-      ? { kind: e.kind, href: e.href, title: taskOf(e.task as string).name, sub: e.label ? e.label.replace(/직접 확인/g, '혼자 풀어 보기') : null }
+      ? { kind: e.kind, href: e.href, title: taskOf(e.task as string).name, sub: e.label ? learnerLabel(e.label) : null }
       : { kind: e.kind, href: e.href, title: title(e.targetRef ?? (e.itemRef as string)), sub: typeName(e.itemRef as string) }
 
     let starter: Extract<CsatToday, { status: 'ok' }>['starter'] = null
-    if (sessions.length === 0 && answers.length === 0) {
+    // 시작 묶음은 정말 처음일 때만 — 시험 기록 · 기출 풀이 · 확인 과제 풀이가 모두 없을 때(확인 과제를 풀던 학습자에게 다시 「처음」을 내밀지 않는다)
+    if (sessions.length === 0 && answers.length === 0 && (map?.findAttempts?.length ?? 0) === 0) {
       const candidates: StarterCandidate[] = items.flatMap((i) => (i.type_id && rate.has(i.id) ? [{ itemRef: i.id, examId: i.exam_id, no: i.no, typeId: i.type_id, held: heldAt.get(i.exam_id) ?? 0, correctRate: rate.get(i.id) as number }] : []))
       const set = pickStarterSet(candidates, { reservedExamIds: reserved, seenItemRefs: seen })
       starter = { items: set.items.map((x) => ({ href: `/csat/item/${toItemSlug(x.itemRef)}`, title: title(x.itemRef), sub: typeNames[x.typeId] ?? null })), short: set.short }

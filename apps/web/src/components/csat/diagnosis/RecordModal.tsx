@@ -303,7 +303,7 @@ export function RecordModal({
 
         <div className={s.modalFoot}>
           <span className={s.muted}>
-            {result ? '진단에 반영했어요' : tab === 'sheet' ? `${answered} / 45 적음` : `${options.length}개 회차`}
+            {result ? '기록했어요' : tab === 'sheet' ? `${answered} / 45 적음` : `${options.length}개 회차`}
             {error && <span role="alert" style={{ marginLeft: 12, color: 'var(--t1)', fontWeight: 700 }}>{error}</span>}
           </span>
           {result ? (
@@ -329,8 +329,8 @@ function ResultView({ result, diagnosisHref }: { result: { raw: number; grade: n
     <>
       <section className={s.linkCard}>
         <div>
-          <div className={s.sectionTitle}>진단에 반영했어요</div>
-          <div className={s.sectionDesc}>이 시험이 점수 흐름 · 약한 유형에 어떻게 들어갔는지 바로 볼 수 있어요.</div>
+          <div className={s.sectionTitle}>기록했어요</div>
+          <div className={s.sectionDesc}>점수 흐름과 문항별 기록(맞힌 문항 · 틀린 문항)은 바로 학습 지도에 보여요. 영역별 분석은 이 회차의 분석 준비가 끝나면 더해져요.</div>
         </div>
         <Link href={diagnosisHref} className={s.linkBtn}><LayoutGrid size={14} aria-hidden="true" />진단에서 보기</Link>
       </section>
