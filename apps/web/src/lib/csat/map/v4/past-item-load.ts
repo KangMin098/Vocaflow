@@ -1,0 +1,83 @@
+// apps/web/src/lib/csat/map/v4/past-item-load.ts
+//
+// 기출 풀이 근거의 서버 조회 — 문항 화면의 독립 첫 풀이(lib/csat/attempts/item-answer · 트랙 A 계약)와
+// 본인이 입력한 시험 답안의 문항 정오를 past-item-evidence 의 입력으로 만든다.
+//   · 시험 답안: 실제 응시(live)이고 입력 신뢰도를 통과한 기록만. 다시 푼 기출(retake)은 이미 본 문항이라 뺀다.
+//     시험의 진단 반영 여부(csat_exams.diagnosis_ready)는 보지 않는다 — 문항 단위 사실(정오)은 반영 전 회차도 쓴다(영역 관찰 경로는 그대로).
+//   · 보류 시험(embargo)의 문항은 두 출처 모두에서 뺀다. 듣기(1~17)는 항목이 보류라 싣지 않는다.
+//   · 건너뛴 열람 · 합성 계정 · 도움 뒤 풀이는 loadItemAnswers 가 이미 뺐다.
+// 조회 실패는 error 로 알린다 — 빈 목록(풀지 않음)으로 바꾸지 않는다.
+
+import 'server-only'
+
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+import { loadItemAnswers, type ItemAnswer } from '../../attempts/item-answer'
+import { selectByChunks } from '../../diagnosis/fetch'
+import { embargoedExamIds } from '../../embargo-gate'
+
+import type { AsIsSession } from './as-is'
+import type { PastItemAnswer } from './past-item-evidence'
+
+export type PastItemsRead = { status: 'ok'; items: PastItemAnswer[] } | { status: 'error' }
+
+export interface ExamResponseRow { session_id: string; item_no: number; is_correct: boolean | null }
+
+const examOf = (itemRef: string) => itemRef.split('#')[0] ?? ''
+
+/** 근거로 쓸 수 있는 시험 기록 — 실제 응시 · 입력 신뢰도 통과 · 보류 시험 아님(순수) */
+export function evidenceSessions(sessions: readonly AsIsSession[], heldExams: ReadonlySet<string>): AsIsSession[] {
+  return sessions.filter((s) => s.mode === 'live' && s.diagnosable && !heldExams.has(s.examId))
+}
+
+/** 두 출처를 한 목록으로(순수) — 유형 · 지문 정체를 붙이고 보류 시험 문항을 뺀다 */
+export function composePastItems(input: {
+  answers: readonly ItemAnswer[]
+  sessions: readonly AsIsSession[]
+  responses: readonly ExamResponseRow[]
+  typeOf: ReadonlyMap<string, string | null>
+  passageOf: Readonly<Record<string, string>>
+  heldExams: ReadonlySet<string>
+}): PastItemAnswer[] {
+  const out: PastItemAnswer[] = []
+  for (const a of input.answers) {
+    if (input.heldExams.has(examOf(a.itemRef))) continue
+    out.push({ itemRef: a.itemRef, typeId: input.typeOf.get(a.itemRef) ?? null, passageKey: input.passageOf[a.itemRef] ?? null, isCorrect: a.isCorrect, answeredAt: a.answeredAt, source: 'item_answer' })
+  }
+  const usable = new Map(evidenceSessions(input.sessions, input.heldExams).map((s) => [s.id, s]))
+  for (const r of input.responses) {
+    const s = usable.get(r.session_id)
+    if (!s || r.item_no < 18 || typeof r.is_correct !== 'boolean') continue
+    const itemRef = `${s.examId}#${r.item_no}`
+    out.push({ itemRef, typeId: input.typeOf.get(itemRef) ?? null, passageKey: input.passageOf[itemRef] ?? null, isCorrect: r.is_correct, answeredAt: s.enteredAt, source: 'exam_response' })
+  }
+  return out
+}
+
+export async function loadPastItems(
+  db: SupabaseClient,
+  userId: string,
+  sessions: readonly AsIsSession[],
+  deps: { passageKeys: (refs: readonly string[]) => Promise<Record<string, string>> },
+): Promise<PastItemsRead> {
+  try {
+    const loaded = await loadItemAnswers(db, userId)
+    if (loaded.status !== 'ok') return { status: 'error' }
+    const examIds = [...new Set([...sessions.map((s) => s.examId), ...loaded.answers.map((a) => examOf(a.itemRef))].filter(Boolean))]
+    if (examIds.length === 0) return { status: 'ok', items: [] }
+    // Reveal Gate — 판정 실패면 입력 전부가 보류로 돌아온다(근거 0건 · 오류 아님과 구별되지 않으므로 아래에서 따로 알리지 않는다)
+    const heldExams = await embargoedExamIds(examIds)
+    const usable = evidenceSessions(sessions, heldExams)
+    const [responses, itemRows] = await Promise.all([
+      selectByChunks<ExamResponseRow>(usable.map((s) => s.id), 20, (chunk) => db.from('csat_dx_response').select('session_id, item_no, is_correct').in('session_id', chunk), 'csat_dx_response'),
+      selectByChunks<{ exam_id: string; no: number; type_id: string | null }>(examIds.filter((id) => !heldExams.has(id)), 30, (chunk) => db.from('csat_items').select('exam_id, no, type_id').in('exam_id', chunk), 'csat_items'),
+    ])
+    const typeOf = new Map(itemRows.map((i) => [`${i.exam_id}#${i.no}`, i.type_id]))
+    const draft = composePastItems({ answers: loaded.answers, sessions, responses, typeOf, passageOf: {}, heldExams })
+    const passageOf = await deps.passageKeys([...new Set(draft.map((d) => d.itemRef))])
+    return { status: 'ok', items: draft.map((d) => ({ ...d, passageKey: passageOf[d.itemRef] ?? null })) }
+  } catch (e) {
+    console.error('[csat-map past items]', e)
+    return { status: 'error' }
+  }
+}
