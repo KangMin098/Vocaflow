@@ -23,7 +23,25 @@ import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
 import { judgeFirstInScope } from '../../attempts/entry'
 import { RESERVED_RECENT_EXAMS, unseenTargetsByTask, type PastItemAnswer, type PastItemTarget } from './past-item-evidence'
 
-export type PastItemsRead = { status: 'ok'; items: PastItemAnswer[] } | { status: 'error' }
+export type PastItemsRead = { status: 'ok'; items: PastItemAnswer[]; answers?: ItemAnswer[] } | { status: 'error' }
+
+/**
+ * 지도 조회가 이미 읽은 것 — 같은 요청 안의 다른 서버 조회(첫 화면 「오늘 할 일」)가 다시 읽지 않게 넘긴다.
+ * 화면으로 보내지 않는다(MapPageData 에 싣지 않고 서버 메모리의 약한 참조로만 묶는다).
+ */
+export interface MapServerPool {
+  /** 문항 화면의 독립 첫 풀이(loadItemAnswers 결과) */
+  answers: ItemAnswer[]
+  /** 보류가 아니고 판단 먼저가 받는 평가원 회차 */
+  exams: { id: string; label: string; held: number }[]
+  /** 재평가용으로 남겨 둔 최근 회차 */
+  reserved: Set<string>
+  /** 그 회차들의 공개 독해 문항(판단 도구 대상 포함 — 거르는 것은 쓰는 쪽) */
+  items: { id: string; exam_id: string; no: number; type_id: string | null }[]
+}
+const POOLS = new WeakMap<object, MapServerPool>()
+export const setMapServerPool = (owner: object, pool: MapServerPool): void => { POOLS.set(owner, pool) }
+export const mapServerPoolOf = (owner: object | null | undefined): MapServerPool | null => (owner ? POOLS.get(owner) ?? null : null)
 
 export interface ExamResponseRow { session_id: string; item_no: number; is_correct: boolean | null }
 
@@ -70,7 +88,7 @@ export async function loadPastItems(
     const loaded = await loadItemAnswers(db, userId)
     if (loaded.status !== 'ok') return { status: 'error' }
     const examIds = [...new Set([...sessions.map((s) => s.examId), ...loaded.answers.map((a) => examOf(a.itemRef))].filter(Boolean))]
-    if (examIds.length === 0) return { status: 'ok', items: [] }
+    if (examIds.length === 0) return { status: 'ok', items: [], answers: loaded.answers }
     // Reveal Gate — 판정 실패면 입력 전부가 보류로 돌아온다(근거 0건 · 오류 아님과 구별되지 않으므로 아래에서 따로 알리지 않는다)
     const heldExams = await embargoedExamIds(examIds)
     const usable = evidenceSessions(sessions, heldExams)
@@ -84,7 +102,7 @@ export async function loadPastItems(
     const typeOf = new Map(itemRows.map((i) => [`${i.exam_id}#${i.no}`, i.type_id]))
     const draft = composePastItems({ answers: loaded.answers, sessions, responses, typeOf, passageOf: {}, heldExams, pointsOf })
     const passageOf = await deps.passageKeys([...new Set(draft.map((d) => d.itemRef))])
-    return { status: 'ok', items: draft.map((d) => ({ ...d, passageKey: passageOf[d.itemRef] ?? null })) }
+    return { status: 'ok', items: draft.map((d) => ({ ...d, passageKey: passageOf[d.itemRef] ?? null })), answers: loaded.answers }
   } catch (e) {
     console.error('[csat-map past items]', e)
     return { status: 'error' }
@@ -96,7 +114,7 @@ export async function loadPastItems(
  * 이미 본 문항 = 기출 풀이 근거에 든 문항(푼 문항 · 시험지로 푼 문항) + 해설을 연 문항 + 응시한 회차의 문항.
  * 조회 실패는 빈 목록이 아니라 null — 호출자가 「다음 행동 없음」과 구별한다.
  */
-export async function loadPastItemTargets(db: SupabaseClient, userId: string, sessions: readonly AsIsSession[], pastItems: readonly PastItemAnswer[]): Promise<Record<string, PastItemTarget[]> | null> {
+export async function loadPastItemTargets(db: SupabaseClient, userId: string, sessions: readonly AsIsSession[], pastItems: readonly PastItemAnswer[]): Promise<{ targets: Record<string, PastItemTarget[]>; pool: Omit<MapServerPool, 'answers'> } | null> {
   try {
     const exams = await selectByChunks<{ id: string; label: string; exam_year: number | null; month: number | null }>(['kice'], 1, (chunk) => db.from('csat_exams').select('id, label, exam_year, month').in('organizer', chunk), 'csat_exams')
     const held = await embargoedExamIds(exams.map((e) => e.id))
@@ -113,11 +131,12 @@ export async function loadPastItemTargets(db: SupabaseClient, userId: string, se
     if (exposedRows.length >= 5000) return null
     const taken = new Set(sessions.map((s) => s.examId))
     const seen = new Set<string>([...pastItems.map((p) => p.itemRef), ...exposedRows.flatMap((r) => (r.item_ref ? [r.item_ref] : [])), ...items.filter((i) => taken.has(i.exam_id)).map((i) => i.id)])
-    return unseenTargetsByTask(
+    const targets = unseenTargetsByTask(
       items.filter((i) => !judgmentToolInScope(i.type_id, i.id)).map((i) => ({ itemRef: i.id, examId: i.exam_id, typeId: i.type_id, held: heldAt.get(i.exam_id) ?? 0, label: `${labelOf.get(i.exam_id) ?? i.exam_id} ${i.no}번` })),
       seen,
       reserved,
     )
+    return { targets, pool: { exams: open.map((e) => ({ id: e.id, label: e.label, held: heldAt.get(e.id) ?? 0 })), reserved, items } }
   } catch (e) {
     console.error('[csat-map past item targets]', e)
     return null

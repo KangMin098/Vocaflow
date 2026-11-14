@@ -32,6 +32,7 @@ import { goalGapOf, todayList, type GoalGap, type TodayEntry, type TodayKind, ty
 import { composeV4 } from './v4/compose'
 import { taskOf } from './v4/definition'
 import { RESERVED_RECENT_EXAMS } from './v4/past-item-evidence'
+import { mapServerPoolOf } from './v4/past-item-load'
 import { ranksOf } from './v62/rank'
 import { learnerLabel } from './v62/wording'
 
@@ -104,22 +105,33 @@ export async function loadCsatToday(
 ): Promise<CsatToday> {
   if (map?.heldGate === 'held' || map?.heldGate === 'failed') return { status: 'held' }
   try {
+    // 지도 조회가 같은 요청에서 이미 읽은 것(기출 풀이 · 평가원 회차 · 공개 문항 · 보류 판정)이 있으면 다시 읽지 않는다
+    const pool = mapServerPoolOf(map)
     const [loaded, exposures, exams, typeNames] = await Promise.all([
-      loadItemAnswers(db, userId),
+      pool ? Promise.resolve({ status: 'ok' as const, answers: pool.answers }) : loadItemAnswers(db, userId),
       deps.exposures(),
-      selectSmall<ExamRow>(() => db.from('csat_exams').select('id, label, exam_year, month').eq('organizer', 'kice'), 'csat_exams'),
+      pool ? Promise.resolve<ExamRow[]>([]) : selectSmall<ExamRow>(() => db.from('csat_exams').select('id, label, exam_year, month').eq('organizer', 'kice'), 'csat_exams'),
       deps.typeNames(),
     ])
     if (loaded.status !== 'ok' || exposures === null) return { status: 'error' }
-    // Reveal Gate — 보류 시험은 후보에서 뺀다(판정 실패면 전부 보류로 돌아와 후보가 비고, 아래에서 「자료 준비 중」으로 남는다)
-    const held = await embargoedExamIds(exams.map((e) => e.id))
-    const open = exams.filter((e) => !held.has(e.id) && judgeFirstInScope(e.id))
-    const heldAt = new Map(open.map((e) => [e.id, (e.exam_year ?? 0) * 100 + (e.month ?? 0)]))
-    const labelOf = new Map(exams.map((e) => [e.id, e.label]))
-    const reserved = new Set([...open].sort((a, b) => (heldAt.get(b.id) ?? 0) - (heldAt.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, RESERVED_EXAMS).map((e) => e.id))
-    const openIds = open.map((e) => e.id)
+    let heldAt: Map<string, number>
+    let labelOf: Map<string, string>
+    let reserved: Set<string>
+    if (pool) {
+      heldAt = new Map(pool.exams.map((e) => [e.id, e.held]))
+      labelOf = new Map(pool.exams.map((e) => [e.id, e.label]))
+      reserved = pool.reserved
+    } else {
+      // Reveal Gate — 보류 시험은 후보에서 뺀다(판정 실패면 전부 보류로 돌아와 후보가 비고, 아래에서 「자료 준비 중」으로 남는다)
+      const held = await embargoedExamIds(exams.map((e) => e.id))
+      const open = exams.filter((e) => !held.has(e.id) && judgeFirstInScope(e.id))
+      heldAt = new Map(open.map((e) => [e.id, (e.exam_year ?? 0) * 100 + (e.month ?? 0)]))
+      labelOf = new Map(exams.map((e) => [e.id, e.label]))
+      reserved = new Set([...open].sort((a, b) => (heldAt.get(b.id) ?? 0) - (heldAt.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, RESERVED_EXAMS).map((e) => e.id))
+    }
+    const openIds = [...heldAt.keys()]
     const [allItems, stats] = await Promise.all([
-      selectByChunks<ItemRow>(openIds, 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
+      pool ? Promise.resolve<ItemRow[]>(pool.items) : selectByChunks<ItemRow>(openIds, 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
       selectByChunks<{ exam_id: string; no: number; correct_rate: number | string | null }>(openIds, 20, (chunk) => db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).gte('no', 18).in('exam_id', chunk), 'csat_item_response_stats'),
     ])
     const typeOf = new Map(allItems.map((i) => [i.id, i.type_id]))

@@ -25,7 +25,7 @@ import { anchorGate, isTransferRole, loadMapPracticeLinks, parseItemTaskRef, typ
 import { toItemSlug } from '../item-slug'
 import type { AsIsSession } from './v4/as-is'
 import type { PastItemAnswer, PastItemTarget } from './v4/past-item-evidence'
-import { loadPastItems, loadPastItemTargets, type PastItemsRead } from './v4/past-item-load'
+import { loadPastItems, loadPastItemTargets, setMapServerPool, type MapServerPool, type PastItemsRead } from './v4/past-item-load'
 import { loadSavedPlansOrUnavailable, type SavedPlans } from './v4/plan-store'
 import { scopeCandidates, type GoalVersion, type ScopeCandidate, type ScopeStatus, type GoalExam } from './v62/target-goal'
 import { examScopeOf, outcomeCandidateOf } from './v62/goal-outcome'
@@ -532,10 +532,13 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     raw: trendRawById.get(r.id) ?? r.raw_score, grade: r.grade, diagnosable: r.diagnosable, examReady: r.ready, examScope: r.examScope, mode: r.mode ?? null,
   }))
   // 기출 풀이 근거 · 항목별 안 본 문항 — 여기서 시작해 두고 아래의 다른 조회와 함께 돈다(끝에서 기다린다). 보류 기록 학습자는 관찰값과 같은 이유로 읽지 않는다(Reveal Gate)
-  const pastPromise: Promise<{ read: PastItemsRead; targets: Record<string, PastItemTarget[]> | null }> = heldUser
-    ? Promise.resolve({ read: { status: 'ok', items: [] }, targets: null })
+  const pastPromise: Promise<{ read: PastItemsRead; targets: Record<string, PastItemTarget[]> | null; pool: MapServerPool | null }> = heldUser
+    ? Promise.resolve({ read: { status: 'ok', items: [] }, targets: null, pool: null })
     : loadPastItems(db as SupabaseClient, userId, v4Sessions, { passageKeys: (refs) => loadPassageKeys(db, refs) })
-      .then(async (read) => ({ read, targets: read.status === 'ok' ? await loadPastItemTargets(db as SupabaseClient, userId, v4Sessions, read.items) : null }))
+      .then(async (read) => {
+        const t = read.status === 'ok' ? await loadPastItemTargets(db as SupabaseClient, userId, v4Sessions, read.items) : null
+        return { read, targets: t?.targets ?? null, pool: t && read.status === 'ok' && read.answers ? { ...t.pool, answers: read.answers } : null }
+      })
   // 아래 조회가 먼저 던져도 처리되지 않은 거부로 남지 않게
   pastPromise.catch(() => undefined)
   const outcomeCandidate = goalVersion ? outcomeCandidateOf(goalVersion, v4Sessions.map(s => ({ ...s, examScope: s.examScope ?? null })), now.toISOString()) : null
@@ -681,10 +684,10 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     transferItems[key] = new Set(transferTargets[key].map(l => l.passageKey)).size
   }
 
-  const { read: pastItemsRead, targets: pastItemTargets } = await pastPromise
+  const { read: pastItemsRead, targets: pastItemTargets, pool: serverPool } = await pastPromise
 
   const managedMap = await readLearnerCatalog(db as SupabaseClient).catch(() => ({ status: 'error' as const, catalog: null }))
-  return {
+  const out: MapPageData = {
     managedMap,
     now: now.toISOString(),
     // 관찰값을 싣지 않은 이유 — 보류 시험 기록(held) · 판정 실패(failed). 화면이 「기록 없음」 으로 오해하지 않게(v3 M1)
@@ -727,6 +730,9 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     practiceNext,
     records,
   }
+  // 같은 요청의 다른 서버 조회가 다시 읽지 않게(화면으로는 가지 않는다)
+  if (serverPool) setMapServerPool(out, serverPool)
+  return out
 }
 
 type SessionRow = { id: string; exam_id: string; taken_at: string; created_at: string; raw_score: number | null; grade: number | null; mode?: AsIsSession['mode'] }
