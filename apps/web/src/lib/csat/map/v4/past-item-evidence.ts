@@ -21,6 +21,37 @@ import { reachPolicyOf, skillDiagnosis, type SkillAttempt, type SkillStatus } fr
 import { evidenceTaskOfType, type TaskId } from './definition'
 
 export const PAST_ITEM_TASK_KEY = 'item-answer'
+/** 재평가용으로 남겨 둘 최근 평가원 회차 수 — 시작 묶음 · 재확인 · 적용 · 다음 행동에 쓰지 않는다 */
+export const RESERVED_RECENT_EXAMS = 2
+/** 항목마다 「다음 행동」으로 내밀 안 본 기출 문항 수 */
+export const PAST_TARGETS_PER_TASK = 2
+
+export interface PastItemTarget { itemRef: string; label: string }
+
+/**
+ * 항목별로 아직 안 본 기출 문항(순수) — 그 항목에 귀속되는 유형의 문항을 최근 회차부터. 후보는 호출자가 평가원 · 공개 가능 ·
+ * 보류 아님 · 판단 먼저 대상으로 좁혀 준다. 남겨 둘 회차 · 이미 본 문항은 뺀다. 한 회차에서는 항목당 한 문항.
+ */
+export function unseenTargetsByTask(
+  candidates: readonly { itemRef: string; examId: string; typeId: string | null; held: number; label: string }[],
+  seen: ReadonlySet<string>,
+  reservedExamIds: ReadonlySet<string>,
+): Record<string, PastItemTarget[]> {
+  const out: Record<string, PastItemTarget[]> = {}
+  const usedExam: Record<string, Set<string>> = {}
+  const pool = [...candidates].sort((a, b) => b.held - a.held || a.itemRef.localeCompare(b.itemRef))
+  for (const c of pool) {
+    const task = evidenceTaskOfType(c.typeId)
+    if (!task || seen.has(c.itemRef) || reservedExamIds.has(c.examId)) continue
+    const list = (out[task] ??= [])
+    const exams = (usedExam[task] ??= new Set())
+    if (list.length >= PAST_TARGETS_PER_TASK || exams.has(c.examId)) continue
+    list.push({ itemRef: c.itemRef, label: c.label })
+    exams.add(c.examId)
+  }
+  return out
+}
+
 /** 확정을 판단하는 최근 문항 수 — 오래전에 막힌 문항만으로 지금의 요구를 확정하지 않는다 */
 export const RECENT_WINDOW = 6
 

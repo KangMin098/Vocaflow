@@ -24,8 +24,8 @@ import { loadPracticePool, practiceHrefsBeyond } from '../../knowledge/practice-
 import { anchorGate, isTransferRole, loadMapPracticeLinks, parseItemTaskRef, type MapPracticeLink } from '../../knowledge/product-server'
 import { toItemSlug } from '../item-slug'
 import type { AsIsSession } from './v4/as-is'
-import type { PastItemAnswer } from './v4/past-item-evidence'
-import { loadPastItems, type PastItemsRead } from './v4/past-item-load'
+import type { PastItemAnswer, PastItemTarget } from './v4/past-item-evidence'
+import { loadPastItems, loadPastItemTargets, type PastItemsRead } from './v4/past-item-load'
 import { loadSavedPlansOrUnavailable, type SavedPlans } from './v4/plan-store'
 import { scopeCandidates, type GoalVersion, type ScopeCandidate, type ScopeStatus, type GoalExam } from './v62/target-goal'
 import { examScopeOf, outcomeCandidateOf } from './v62/goal-outcome'
@@ -118,6 +118,8 @@ export interface MapV4Input {
   pastItems?: PastItemAnswer[]
   /** 기출 풀이 근거 조회 결과 — error 면 화면이 「불러오지 못했어요」를 말한다(풀지 않음으로 보이지 않게). held = 보류 시험 기록 때문에 싣지 않음 */
   pastItemsRead?: 'ok' | 'error' | 'held'
+  /** 항목 id → 아직 안 본 기출 문항(「다음 행동」용 · 평가원 공개 문항만). 조회 실패 · 보류 기록 학습자면 없다 */
+  pastItemTargets?: Record<string, PastItemTarget[]>
   /** 목표 계산 기준 시험(평가원 최근 N회)의 전 문항 — splitMust 입력 */
   refItems: RefItem[]
   /** 확인 과제 키 → 확인 묶음 밖에서 같은 과제로 적용할 수 있는 활성 문항 수 */
@@ -674,6 +676,7 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
 
   // 기출 풀이 근거 — 보류 시험 기록이 있는 학습자는 관찰값과 같은 이유로 싣지 않는다(Reveal Gate)
   const pastItemsRead: PastItemsRead = heldUser ? { status: 'ok', items: [] } : await loadPastItems(db as SupabaseClient, userId, v4Sessions, { passageKeys: (refs) => loadPassageKeys(db, refs) })
+  const pastItemTargets = heldUser || pastItemsRead.status !== 'ok' ? null : await loadPastItemTargets(db as SupabaseClient, userId, v4Sessions, pastItemsRead.items)
 
   const managedMap = await readLearnerCatalog(db as SupabaseClient).catch(() => ({ status: 'error' as const, catalog: null }))
   return {
@@ -685,6 +688,7 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
       sessions: v4Sessions,
       ...(pastItemsRead.status === 'ok' && !heldUser ? { pastItems: pastItemsRead.items } : {}),
       pastItemsRead: heldUser ? 'held' : pastItemsRead.status,
+      ...(pastItemTargets ? { pastItemTargets } : {}),
       proxyCovers: snap ? (ev?.trend ?? []).map((t) => t.sessionId) : [],
       refItems: examIds.flatMap((id) => itemsByExam[id]),
       transferItems,

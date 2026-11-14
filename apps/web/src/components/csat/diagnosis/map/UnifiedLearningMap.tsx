@@ -98,7 +98,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
   const view = useMemo(() => composeV4(data, { score: g.goal, set: goalSet }, asOf), [data, g.goal, goalSet, asOf])
   const graph = useMemo(() => domainTaskGraph(), [])
   const ranks = useMemo(() => (view ? ranksOf(view) : null), [view])
-  const rows = useMemo(() => (view ? workspaceRows(view) : []), [view])
+  const rows = useMemo(() => (view ? workspaceRows(view, data.v4?.pastItemTargets) : []), [view, data.v4?.pastItemTargets])
   const summary = useMemo(() => view && ranks ? goalPlanRows(view, ranks, data.v4?.saved) : null, [view, ranks, data.v4?.saved])
   const previousLearning = useRef<GoalLearning | null>(null)
   const learning = useMemo(() => summary && view && data.now ? goalLearning({ summary, saved: data.v4?.saved ?? null, plans: view.plans, taskPlans: view.taskPlans, sessions: data.v4?.sessions ?? [], activity: data.lifecycleActivity ?? [], asOf: data.now, profileWeeklyMinutes: data.v4?.profileWeeklyMinutes, finalAssessment: data.v4?.finalAssessment, previous: previousLearning.current }) : null, [summary, view, data])
@@ -520,7 +520,7 @@ function Node({ t, selected, preview, order, link, faded, dim, need, evidence, s
       data-testid="umap-node"
       aria-pressed={selected}
       aria-haspopup="dialog"
-      title={`${t.name} · ${evidence}`}
+      title={`${t.name} · ${t.hold ? '보류 · ' : ''}${evidence}`}
       aria-label={`${t.name} — ${evidence}${need ? ` · ${NEED_V62_LABEL[need as keyof typeof NEED_V62_LABEL] ?? ''}` : ''}${order ? ` · 먼저 볼 순서 ${order}` : ''}${link ? ` · 고른 학습 묶음의 ${link === 'core' ? '중심' : '지원'} 학습 항목` : ''} · 누르면 상세 보기`}
       onClick={(e) => onClick(e.currentTarget)}
       onFocus={onFocus}
@@ -531,7 +531,7 @@ function Node({ t, selected, preview, order, link, faded, dim, need, evidence, s
       <span className={u.nodeText}>
         <span className={u.nodeName}>
           {t.name.replace(/\(통합 관찰\)$/, '')}</span>
-        <span className={u.nodeState}>{t.hold ? `보류 · ${short}` : short}</span>
+        <span className={u.nodeState}>{t.hold ? '보류' : short}</span>
       </span>
       {order !== null && <span className={u.nodeOrder} aria-hidden="true">{order}</span>}
       {selected && <span className={u.nodeMore} data-testid="node-more" aria-hidden="true"><MoreVertical size={12} /></span>}

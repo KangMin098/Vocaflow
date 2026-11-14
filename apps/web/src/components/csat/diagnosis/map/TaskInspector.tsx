@@ -13,6 +13,7 @@ import Link from 'next/link'
 import { track } from '@/lib/analytics/client'
 import type { MapPageData } from '@/lib/csat/map/load'
 import { learnerLabel } from '@/lib/csat/map/v62/wording'
+import { nodeLine } from '@/lib/csat/map/v62/node-line'
 import { withMapReturn } from '@/lib/csat/map-return'
 import { studyHref, studyVersionsOf } from './study-av'
 import { outgoingCtx } from '@/lib/csat/map/v62/return-ctx'
@@ -225,7 +226,7 @@ export function TaskInspector({ ins, view, data, past, restoreWs, planOpen, onTo
         <PopupSection id="ins-now" title="현재와 목표" icon={Target}>
           <dl className={d.evidenceTable}>
             <dt>지금 근거</dt>
-            <dd data-testid="inspector-evidence" data-evidence={ins.now.evidence}>{EVIDENCE_V62_LABEL[ins.now.evidence]}</dd>
+            <dd data-testid="inspector-evidence" data-evidence={ins.now.evidence}>{nodeLine(t.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence]).text}</dd>
             {ins.now.observed && ins.now.observed.independent > 0 && (
               <>
                 <dt>확인에 쓴 문항</dt>

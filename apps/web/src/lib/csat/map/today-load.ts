@@ -31,11 +31,12 @@ import { splitMust, type RefItem } from './target'
 import { goalGapOf, todayList, type GoalGap, type TodayEntry, type TodayKind, type TodayStep } from './today'
 import { composeV4 } from './v4/compose'
 import { taskOf } from './v4/definition'
+import { RESERVED_RECENT_EXAMS } from './v4/past-item-evidence'
 import { ranksOf } from './v62/rank'
 import { learnerLabel } from './v62/wording'
 
 /** 재평가용으로 남겨 둘 최근 평가원 회차 수 — 시작 묶음 · 재확인 · 적용에 쓰지 않는다 */
-export const RESERVED_EXAMS = 2
+export const RESERVED_EXAMS = RESERVED_RECENT_EXAMS
 
 export interface TodayRow {
   kind: TodayKind
