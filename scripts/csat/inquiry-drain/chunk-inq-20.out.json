@@ -231,7 +231,7 @@
     "when_applies": [ "주어진 문장이 this process 처럼 앞 절차 전체를 받는 지시어와 결과(you will know)를 함께 담은 경우" ],
     "when_not": [ "지문에 절차가 여러 개 나와 this process 의 선행사가 하나로 정해지지 않는 경우" ]
   } },
-{ "id": "M2109#39", "analysis_version": 3, "status": "ok",
+{ "id": "M2109#39", "analysis_version": 4, "status": "ok",
   "distractors": [
     { "n": 1, "truth": "not_applicable", "operation": "order", "preserved": [], "altered": [],
       "note": "3번 문장 however 가 2번 문장을 뒤집는 짝이고, 주어진 문장의 it 이 받을 the syntax of film 이 아직 없다." },
