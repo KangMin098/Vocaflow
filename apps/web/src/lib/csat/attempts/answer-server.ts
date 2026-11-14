@@ -20,7 +20,7 @@ import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
 
 import { pickApplyCandidate, rateBand, type RateBand } from './apply-candidate'
 import { judgeFirstInScope } from './entry'
-import { ITEM_ANSWER_TASK_KEY, type ItemAnswerPhase, type ItemAnswerResponse } from './item-answer'
+import { ITEM_ANSWER_TASK_KEY, parseItemAnswerResponse, type ItemAnswerPhase, type ItemAnswerResponse } from './item-answer'
 
 type Row = Record<string, unknown>
 const CHOICES = new Set([1, 2, 3, 4, 5])
@@ -146,6 +146,33 @@ export async function saveItemAnswer(db: SupabaseClient, w: SaveInput): Promise<
   return o === 'inserted' || o === 'duplicate' || o === 'conflict' ? o : 'error'
 }
 
+/** 서버가 한 번에 주는 최대 행 수(PostgREST 기본 상한) */
+const PAGE = 1000
+const MAX_PAGES = 30
+
+/**
+ * 한 학습자의 표 한 장에서 item_ref 를 **끝까지** 읽는다 — 고유 키(id) 커서로 넘긴다(OFFSET 없음).
+ * 1,000행 상한에 조용히 잘리면 「이미 본 문항」 을 놓쳐 본 문항을 처음 보는 문항으로 권하게 된다. 실패 · 상한 초과는 null.
+ */
+async function allItemRefs(db: SupabaseClient, table: 'learning_exposures' | 'learning_sessions' | 'learning_task_attempts', userId: string, taskKey?: string): Promise<string[] | null> {
+  const out: string[] = []
+  let cursor: string | number | null = null
+  for (let page = 0; page < MAX_PAGES; page++) {
+    let q = db.from(table).select('id, item_ref').eq('user_id', userId)
+    if (taskKey) q = q.eq('task_key', taskKey)
+    if (cursor != null) q = q.gt('id', cursor)
+    const r = await q.order('id', { ascending: true }).limit(PAGE)
+    if (r.error || !Array.isArray(r.data)) return null
+    const rows = r.data as Row[]
+    for (const row of rows) if (typeof row.item_ref === 'string') out.push(row.item_ref)
+    if (rows.length < PAGE) return out
+    const last = rows[rows.length - 1].id
+    if (typeof last !== 'string' && typeof last !== 'number') return null
+    cursor = last
+  }
+  return null
+}
+
 export interface ApplyNext {
   slug: string
   label: string
@@ -168,21 +195,27 @@ export async function loadApplyCandidate(
   siblings: readonly { id: string; slug: string; exam_label: string; no: number }[],
 ): Promise<ApplyNext | null> {
   const [ex, se, at] = await Promise.all([
-    db.from('learning_exposures').select('item_ref').eq('user_id', userId).limit(5000),
-    db.from('learning_sessions').select('item_ref').eq('user_id', userId).limit(5000),
-    db.from('learning_task_attempts').select('item_ref').eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).limit(5000),
+    allItemRefs(db, 'learning_exposures', userId),
+    allItemRefs(db, 'learning_sessions', userId),
+    allItemRefs(db, 'learning_task_attempts', userId, ITEM_ANSWER_TASK_KEY),
   ])
-  if (ex.error || se.error || at.error || !Array.isArray(ex.data) || !Array.isArray(se.data) || !Array.isArray(at.data)) return null
-  if (ex.data.length >= 5000 || se.data.length >= 5000 || at.data.length >= 5000) return null
-  const seen = new Set<string>()
-  for (const r of [...ex.data, ...se.data, ...at.data] as Row[]) if (typeof r.item_ref === 'string') seen.add(r.item_ref)
+  if (!ex || !se || !at) return null
+  // 이 문항에서 출발한 적용 문항을 이미 풀었으면 또 권하지 않는다(다시 열 때마다 새 문항을 소모하지 않게). 조회 실패도 권하지 않는다
+  const applied = await db.from('learning_task_attempts').select('id').eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).eq('phase', 'transfer').eq('response->>src', item.id).limit(1)
+  if (applied.error || !Array.isArray(applied.data) || applied.data.length > 0) return null
+  const seen = new Set<string>([...ex, ...se, ...at])
 
   // 정답률 구간 — 같은 유형 문항들의 회차만 읽는다. 실패하면 구간 없이(통계 없음과 같게) 고른다
   const bands = new Map<string, RateBand | null>()
-  const exams = [...new Set([item.id, ...siblings.map((s) => s.id)].map((id) => id.split('#')[0]))]
-  for (let i = 0; i < exams.length; i += 50) {
-    const r = await db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).in('exam_id', exams.slice(i, i + 50)).limit(5000)
+  //   서버는 한 번에 1,000행까지만 준다(2026-11-14 실측: 평가원 25회차를 통째로 읽으면 정확히 1,000행에서 잘렸다).
+  //   필요한 번호만 · 회차 10개씩 읽어 한 번의 응답이 상한에 닿지 않게 한다(10회차 × 45번 = 450행 이하). 닿으면 그 묶음은 버린다
+  const ids = [item.id, ...siblings.map((s) => s.id)]
+  const exams = [...new Set(ids.map((id) => id.split('#')[0]))]
+  const nos = [...new Set(ids.map((id) => Number(id.split('#')[1])).filter((n) => Number.isInteger(n)))]
+  for (let i = 0; i < exams.length && nos.length; i += 10) {
+    const r = await db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).in('exam_id', exams.slice(i, i + 10)).in('no', nos).limit(PAGE)
     if (r.error || !Array.isArray(r.data)) break
+    if (r.data.length >= PAGE) continue
     for (const row of r.data as Row[]) bands.set(`${String(row.exam_id)}#${String(row.no)}`, rateBand(row.correct_rate == null ? null : Number(row.correct_rate)))
   }
   const typeOf = new Map<string, string | null>(v3PairPartners(item.id).map((x) => [x.id, x.type]))
@@ -204,4 +237,17 @@ export async function loadApplyCandidate(
   }
   const s = sibById.get(pick.id)
   return s ? { slug: s.slug, label: `${s.exam_label} ${s.no}번`, kind: 'type' } : null
+}
+
+/**
+ * 이 문항 · 이 단계에 남긴 내 첫 판단(고른 답 · 짚은 문장). 다시 열었을 때 「내 판단과 대조」 를 되살리는 데 쓴다.
+ * 정오 · 정답은 돌려주지 않는다 — 화면은 정답 자료를 다시 받은 뒤에 맞대어 본다. 없거나 조회 실패면 null.
+ */
+export async function loadOwnFirstAnswer(db: SupabaseClient, userId: string, itemId: string, phase: ItemAnswerPhase): Promise<{ choice: number; evidenceSentence: number | null } | null> {
+  const r = await db.from('learning_task_attempts').select('response')
+    .eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).eq('item_ref', itemId).eq('phase', phase)
+    .order('answered_at', { ascending: true }).order('id', { ascending: true }).limit(1)
+  if (r.error || !Array.isArray(r.data) || !r.data[0]) return null
+  const resp = parseItemAnswerResponse((r.data[0] as Row).response)
+  return resp ? { choice: resp.choice, evidenceSentence: resp.evidenceSentence } : null
 }
