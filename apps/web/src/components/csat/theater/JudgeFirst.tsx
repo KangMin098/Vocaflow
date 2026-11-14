@@ -1,0 +1,131 @@
+'use client'
+
+// apps/web/src/components/csat/theater/JudgeFirst.tsx
+//
+// **판단 먼저** (2026-11-14 · docs/csat-learner/DECISIONS.md 「판단 먼저」). 문항을 열면 답 ①~⑤ 와 근거 문장 하나를 먼저 고른다.
+// 잠금이 아니다 — 「바로 해설 보기」 는 항상 있고, 그 열람은 `viewed_first`(판정 제외)로 남는다.
+// 이 컴포넌트는 고르기만 한다: 채점은 서버(`POST /api/csat/item/[slug]/answer`), 정답은 제출 응답으로만 온다.
+// 시험 기록에서 온 진입(`?dx=`)은 시험에서 고른 답이 채워져 있고 근거 문장만 짚는다(답은 바꾸지 않는다 — 시험의 사실).
+// 예측 관문(PredictGate · 2026-10-10 제거)과 다르다: 확신도 · 설계 예측을 묻지 않고, 건너뛰어도 아무것도 막지 않는다.
+
+import { useEffect, useRef, useState } from 'react'
+
+import { CIRCLED } from '@/lib/csat/theater'
+
+import styles from './theater.module.css'
+
+export interface JudgeCommit {
+  /** dx 채움이면 null — 서버가 시험 기록에서 읽는다 */
+  choice: number | null
+  /** 0부터 · 문장을 짚지 않았으면 null */
+  evidenceSentence: number | null
+  sec: number
+  answeredAt: string
+}
+
+export type JudgePhase = 'practice' | 'transfer' | 'delayed'
+
+const HEADING: Record<JudgePhase, string> = {
+  practice: '먼저 판단해 보세요',
+  transfer: '같은 기준을 이 문항에 써 보세요',
+  delayed: '며칠 지난 지금, 다시 판단해 보세요',
+}
+
+export function JudgeFirst({
+  sentences,
+  examChoice = null,
+  phase = 'practice',
+  pending,
+  error,
+  onSubmit,
+  onSkip,
+  onSentence,
+}: {
+  /** 문장 길이들(지도) — 막대 폭만 쓴다. 비어 있으면 근거 문장 칸이 없다 */
+  sentences: number[]
+  /** 시험 기록에서 고른 답(서버가 본인 회차에서 읽은 값) */
+  examChoice?: number | null
+  phase?: JudgePhase
+  pending: boolean
+  error: string | null
+  onSubmit: (commit: JudgeCommit) => void
+  onSkip: () => void
+  /** 짚은 문장이 바뀔 때 — 화면이 원문 · 지도의 그 자리를 강조한다 */
+  onSentence?: (n: number | null) => void
+}) {
+  const [choice, setChoice] = useState<number | null>(null)
+  const [sentence, setSentence] = useState<number | null>(null)
+  // 판단 소요 시간 — 이 칸이 화면에 선 때부터 확정까지
+  const startedAt = useRef<number | null>(null)
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
+  const fromExam = examChoice != null
+  const picked = fromExam ? examChoice : choice
+  const max = Math.max(1, ...sentences)
+  const pickSentence = (i: number) => {
+    const next = sentence === i ? null : i
+    setSentence(next)
+    onSentence?.(next)
+  }
+  const submit = () => {
+    if (picked == null || pending) return
+    const now = Date.now()
+    const sec = Math.min(7200, Math.max(0, Math.round((now - (startedAt.current ?? now)) / 1000)))
+    onSubmit({ choice: fromExam ? null : choice, evidenceSentence: sentence, sec, answeredAt: new Date(now).toISOString() })
+  }
+
+  return (
+    <section className={`${styles.gate} ${styles.judgeFirst}`} aria-labelledby="judge-first-title" data-testid="judge-first" data-phase={phase} data-origin={fromExam ? 'exam' : 'app'}>
+      <h2 id="judge-first-title" className="break-keep">{HEADING[phase]}</h2>
+
+      <fieldset className={styles.gateField}>
+        <legend>{fromExam ? '시험에서 고른 답' : '답'}</legend>
+        <div className={styles.gateRow}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={picked === n}
+              aria-label={`${n}번 선지`}
+              disabled={fromExam || pending}
+              onClick={() => setChoice(choice === n ? null : n)}
+              data-testid={`judge-choice-${n}`}
+            >
+              {CIRCLED[n]}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      {sentences.length ? (
+        <fieldset className={styles.gateField}>
+          <legend className="break-keep">그 답을 정한 문장 하나{sentence != null ? ` · ${sentence + 1}번째 문장` : ''}</legend>
+          <div className={styles.gateSentences}>
+            {sentences.map((chars, i) => (
+              <button key={i} type="button" aria-pressed={sentence === i} disabled={pending} onClick={() => pickSentence(i)} aria-label={`근거 ${i + 1}번째 문장`} data-testid={`judge-sentence-${i}`}>
+                <span className={styles.gateNo}>{i + 1}</span>
+                <span className={styles.gateBar} style={{ width: `${Math.max(12, Math.round((100 * chars) / max))}%` }} aria-hidden />
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
+
+      {error ? (
+        <p className="break-keep text-[13px] text-[var(--t1)]" role="alert" data-testid="judge-error">
+          {error}
+        </p>
+      ) : null}
+
+      <div className={styles.gateActions}>
+        <button type="button" className={styles.gatePrimary} disabled={picked == null || pending} onClick={submit} data-testid="judge-submit">
+          {pending ? '채점하는 중…' : '확정하고 대조'}
+        </button>
+        <button type="button" className={styles.gateQuiet} disabled={pending} onClick={onSkip} data-testid="judge-skip">
+          바로 해설 보기
+        </button>
+      </div>
+    </section>
+  )
+}

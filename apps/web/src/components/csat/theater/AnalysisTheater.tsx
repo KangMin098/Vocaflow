@@ -50,6 +50,7 @@ import { preStopNotice, type PreStopRiskCode } from '@/lib/csat/lecture/disclosu
 import type { SkeletonSentence } from '@/lib/csat/passage-skeleton'
 import {
   blockKeyForTarget,
+  CIRCLED,
   theaterClock,
   theaterTimeline,
   type TheaterBlock,
@@ -92,6 +93,7 @@ import { ItemPaper, type PaperPassage } from './ItemPaper'
 import { AnalysisOverview } from './AnalysisOverview'
 import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
+import { JudgeFirst, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import { SelfExplain } from './SelfExplain'
 import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey, resolveCheckLocate, UnderstandingChecks } from './UnderstandingChecks'
 import { ComparePairs, type ComparePair } from './ComparePairs'
@@ -239,6 +241,27 @@ const TABS: { id: TabId; label: string; Icon: typeof BookOpen }[] = [
   { id: 'siblings', label: '같은 유형', Icon: Layers },
 ]
 
+/** 판단 제출의 채점 결과(서버 응답) — 정답 번호는 공개 자료(reveal.gate)에 있다 */
+export interface JudgeOutcome {
+  stored: boolean
+  isCorrect: boolean
+  choice: number
+  evidenceSentence: number | null
+  evidenceMatch: boolean | null
+  /** 응시자가 가장 많이 고른 오답 번호(비율 없음) */
+  mainDistractor: number | null
+}
+function judgeFailureText(status: number, code: string | undefined): string {
+  if (status === 401) return '로그인이 풀렸어요. 다시 로그인한 뒤 판단을 확정해 주세요'
+  if (status === 423) return '이 회차의 해설은 지금 잠시 닫혀 있어요'
+  if (code === 'stale') return '해설이 새 판본으로 바뀌었어요. 화면을 새로 열어 주세요'
+  if (code === 'review_not_due') return '아직 재확인할 때가 아니에요. 예정일 뒤에 다시 열어 주세요'
+  if (code === 'review_unavailable') return '재확인할 처음 판단 기록이 없어요'
+  if (code === 'dx_not_found') return '시험 기록을 찾지 못했어요. 화면을 새로 열어 주세요'
+  if (code === 'not_gradable') return '이 문항은 여기서 판단을 받지 않아요. 「바로 해설 보기」 로 열어 주세요'
+  return '지금은 채점하지 못했어요. 잠시 뒤 다시 눌러 주세요'
+}
+
 export function AnalysisTheater({
   title,
   typeName,
@@ -284,8 +307,11 @@ export function AnalysisTheater({
   finder = null,
   lectureDisclosure = null,
   initialOverview = false,
+  judge = null,
 }: {
   initialOverview?: boolean
+  /** 판단 먼저(2026-11-14) — 서버가 채점할 수 있다고 확인한 문항에만 온다. examChoice · dx = 본인 시험 기록에서 읽은 답과 그 회차. 정답은 없다 */
+  judge?: { examChoice: number | null; dx: string | null; phase: JudgePhase; src: string | null } | null
   title: string
   typeName: string | null
   points: number | null
@@ -376,6 +402,13 @@ export function AnalysisTheater({
   // 실패는 사유별로 — 판본 변경 · 보류 · 로그인 · 신원 확인 실패 · 그 밖(lib/csat/theater-reveal-failure)
   const [revealState, setRevealState] = useState<'idle' | 'pending' | { failed: RevealFailure }>('idle')
   const revealFailed = typeof revealState === 'object' ? revealState.failed : null
+  // ── 판단 먼저 — 세션이 아직 열람 전(open)이고 서버가 채점 가능하다고 한 문항이면 답 · 근거 문장부터 받는다.
+  //   judging 동안에는 열람 기록(viewed_first)을 남기지 않는다. 건너뛰기 · 정답 요청 · 한눈에 분석 · 강의 시작이 그 시점이다
+  const [judging, setJudging] = useState(false)
+  const [judgePending, setJudgePending] = useState(false)
+  const [judgeError, setJudgeError] = useState<string | null>(null)
+  const [judged, setJudged] = useState<JudgeOutcome | null>(null)
+  const judgeMutation = useRef<{ key: string; id: string; sec: number; answeredAt: string } | null>(null)
   const merged = useMemo(
     () =>
       revealed
@@ -509,7 +542,11 @@ export function AnalysisTheater({
       const { session: s, resumed } = opened as { session: LearningSession; resumed: boolean }
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
       // 남긴다(viewed_first · 시도 없음). 같은 문항의 Practice · 확인 과제가 독립 수행으로 잘못 세지지 않게 한다.
-      if (s.stage === 'open') {
+      //   판단 먼저(2026-11-14): 채점 가능한 문항은 열람 전에 판단을 받는다 — 그동안은 공개로 남기지 않는다(건너뛰기 · 정답 요청 시점으로 옮김)
+      if (s.stage === 'open' && judge && !initialOverview) {
+        sync(record, s.id)
+        setJudging(true)
+      } else if (s.stage === 'open') {
         const id = s.id
         const res = await persist((r) => revealSession(r, id, 'viewed_first', null, Date.now()))
         if (!alive) return
@@ -545,6 +582,63 @@ export function AnalysisTheater({
     const id = session.id
     void persist((r) => stepSession(r, id, cursor, Date.now()))
   }, [cursor, session])
+  // 판단 없이 해설을 연다 — 이 열람은 「해설을 먼저 본」 공개(viewed_first · 시도 없음)다. 기기 기록과 서버 전송을 같은 시점에
+  const skipJudge = () => {
+    if (!judging) return
+    setJudging(false)
+    setJudgeError(null)
+    const id = session?.id
+    if (!id) return
+    void persist((r) => revealSession(r, id, 'viewed_first', null, Date.now())).then((res) => {
+      const s = sync(res.record, id)
+      if (s?.stage !== 'revealed' || s.revealedAt == null) return
+      const revealedAt = new Date(s.revealedAt).toISOString()
+      void currentUserId().then((userId) => sendReveal({ slug: toItemSlug(itemId), sessionId: id, help: 'viewed_first', revealedAt, userId }))
+    })
+  }
+  // 판단 확정 — 서버가 채점 · 저장한 뒤에만 정답 자료가 온다. 같은 판단의 재시도는 같은 제출 번호(멱등)
+  const submitJudge = async (c: JudgeCommit) => {
+    const id = session?.id
+    if (!judging || !id || judgePending) return
+    setJudgePending(true)
+    setJudgeError(null)
+    // 같은 판단(답 · 문장)의 재시도는 처음 제출 번호 · 판단 시각 · 소요 시간을 그대로 다시 보낸다(서버 멱등)
+    const key = `${c.choice}|${c.evidenceSentence}`
+    if (judgeMutation.current?.key !== key) judgeMutation.current = { key, id: crypto.randomUUID(), sec: c.sec, answeredAt: c.answeredAt }
+    const m = judgeMutation.current
+    try {
+      const res = await fetch(`/api/csat/item/${toItemSlug(itemId)}/answer`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({
+          analysisVersion, clientMutationId: m.id, sessionId: id, choice: c.choice, dx: judge?.dx ?? null,
+          evidenceSentence: c.evidenceSentence, sec: m.sec, answeredAt: m.answeredAt, phase: judge?.phase ?? 'practice', src: judge?.src ?? null,
+        }),
+      })
+      const body = (await res.json().catch(() => null)) as (Partial<JudgeOutcome> & { ok?: boolean; reveal?: AnswerReveal; code?: string }) | null
+      if (!res.ok || !body?.ok || !body.reveal || typeof body.choice !== 'number') {
+        // 형식 거부(판단 시각이 너무 오래됨 등)는 새 제출로 다시 보낸다
+        if (res.status === 400) judgeMutation.current = null
+        setJudgeError(judgeFailureText(res.status, body?.code))
+        return
+      }
+      const res2 = await persist((r) => revealSession(r, id, 'independent', null, Date.now()))
+      const s = sync(res2.record, id)
+      if (s?.stage === 'revealed' && s.revealedAt != null) {
+        const revealedAt = new Date(s.revealedAt).toISOString()
+        void currentUserId().then((userId) => sendReveal({ slug: toItemSlug(itemId), sessionId: id, help: 'independent', revealedAt, userId }))
+      }
+      setJudged({ stored: body.stored === true, isCorrect: body.isCorrect === true, choice: body.choice, evidenceSentence: body.evidenceSentence ?? null, evidenceMatch: body.evidenceMatch ?? null, mainDistractor: body.mainDistractor ?? null })
+      setRevealed(body.reveal)
+      setAnswerConsent(true)
+      setJudging(false)
+    } catch {
+      setJudgeError('연결이 끊겨 채점하지 못했어요. 다시 눌러 주세요')
+    } finally {
+      setJudgePending(false)
+    }
+  }
   const finished = session?.stage === 'finished'
   // 원리 저장(M4) — 유형 관계 · 적용 조건 · 한계 · 출처 문항을 함께. 같은 유형 원리는 한 줄로 모이고 출처만 늘어난다
   const principleTag = goal ? hashTag(`theater|${typeId}|${goal.relation}`) : null
@@ -940,6 +1034,12 @@ export function AnalysisTheater({
   // ── 정답 공개 경로(2026-10-24 P1~P5) — 강의를 듣기 전에 학습자가 고른다. 고르기 전에는 어떤 cue 도 받지도 틀지도 않는다.
   // 원문부터 · 전체(정답 포함) · 정답 직접 안내 전까지(검증된 경계가 있을 때만). 강제 퀴즈 · 필수 선지 선택으로 대신하지 않는다
   const [lecturePath, setLecturePath] = useState<'self' | 'full' | 'until' | null>(null)
+  // 판단 중에 한눈에 분석을 열거나 강의 경로를 골랐다 — 분석 · 대본을 보게 되므로 그 시점에 「해설 먼저」 로 닫는다(건너뛰기와 같은 기록)
+  useEffect(() => {
+    if (judging && (overview || lecturePath != null)) skipJudge()
+    // skipJudge 는 렌더마다 새로 만들어진다 — 조건 값만 본다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [judging, overview, lecturePath])
   const stopAt = lectureDisclosure?.verified ? lectureDisclosure.stopBefore : null
   // 정답 공개 동의 — 경계 안내의 「계속 듣기(정답 공개)」 또는 감춘 블록의 「정답 보기」 만 켠다(건너뛰기 · 멈춤 · 키 이동은 켜지 않는다)
   const [answerConsent, setAnswerConsent] = useState(false)
@@ -1004,6 +1104,8 @@ export function AnalysisTheater({
       if (!res.ok || !body?.ok || !body.reveal) throw new RevealRequestFailed(revealFailureReason(res.status, body))
       // 강의(전체 · 경계 계속)로 연 경우는 포커스 요청을 남기지 않는다(T-0140)
       pendingRevealFocus.current = source === 'judgment_scene' && !overview
+      // 판단 중에 정답을 요청했다(강의 등) — 그 열람은 해설 먼저(viewed_first)로 닫는다
+      skipJudge()
       setRevealed(body.reveal)
       setAnswerConsent(true)
       setRevealState('idle')
@@ -1566,7 +1668,31 @@ export function AnalysisTheater({
         </aside>
 
         {/* ── 메인 작업 프레임 ─────────────────────────────── */}
-        <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id}>
+        <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id} data-judging={judging}>
+          {judging ? (
+            <div className={styles.judgeFirstPane}>
+              <JudgeFirst
+                sentences={(map?.sentences ?? []).map((x) => x.chars)}
+                examChoice={judge?.examChoice ?? null}
+                phase={judge?.phase ?? 'practice'}
+                pending={judgePending}
+                error={judgeError}
+                onSubmit={(c) => void submitJudge(c)}
+                onSkip={skipJudge}
+              />
+            </div>
+          ) : null}
+          {/* 판단 중에는 분석 판 · 장면 도크를 그리되 숨긴다(선택 · 스크롤 상태를 지우지 않고, 보조 기술 · 키보드에서도 빠진다) */}
+          <div className={styles.mainInner} hidden={judging}>
+          {judged ? (
+            // 판단 결과 한 줄 — 색이 아니라 글로 말한다. 저장되지 않은 판단(이미 해설을 본 문항)은 그렇다고 알린다
+            <p className={`${styles.judgeResult} break-keep`} role="status" data-testid="judge-result" data-correct={judged.isCorrect} data-stored={judged.stored}>
+              <b>{judged.isCorrect ? '맞혔어요' : '틀렸어요'}</b>
+              <span>내가 고른 답 {CIRCLED[judged.choice]}{gate.answer != null && !judged.isCorrect ? ` · 정답 ${CIRCLED[gate.answer]}` : ''}</span>
+              {judged.evidenceMatch != null ? <span>{judged.evidenceMatch ? '짚은 문장이 정답 근거와 같아요' : '짚은 문장은 정답 근거와 달라요'}</span> : null}
+              {!judged.stored ? <span>이미 해설을 본 문항이라 이 판단은 기록에 넣지 않았어요</span> : null}
+            </p>
+          ) : null}
           <div className={styles.frameHead} data-testid="workspace-head">
             <p className={styles.frameCrumb}>
               <span>{group.label}</span>
@@ -2059,6 +2185,7 @@ export function AnalysisTheater({
 
           {/* ── 하단 탐구 도크: 네 요소 · 일곱 장면(강의 큐 카드를 대신한다 — 차례는 강의 도구의 「진행」) ── */}
           <InquiryDock current={scene} last={lastByGroup} onSelect={(id) => pickScene(id)} />
+          </div>
         </section>
       </div>}
       {finder && finderOpen ? (
