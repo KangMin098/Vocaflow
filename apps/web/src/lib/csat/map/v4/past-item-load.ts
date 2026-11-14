@@ -17,6 +17,8 @@ import { loadItemAnswers, type ItemAnswer } from '../../attempts/item-answer'
 import { selectByChunks } from '../../diagnosis/fetch'
 import { embargoedExamIds } from '@/lib/csat/embargo-gate'
 
+import type { ExposureRow } from '../../bridge/exposure-consumer'
+
 import type { AsIsSession } from './as-is'
 import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
 
@@ -38,6 +40,8 @@ export interface MapServerPool {
   reserved: Set<string>
   /** 그 회차들의 공개 독해 문항(판단 도구 대상 포함 — 거르는 것은 쓰는 쪽) */
   items: { id: string; exam_id: string; no: number; type_id: string | null }[]
+  /** 해설 · 정답 열람 원장(본인 전체 — 쪽 나눠 끝까지 읽은 것) */
+  exposures: ExposureRow[]
 }
 const POOLS = new WeakMap<object, MapServerPool>()
 export const setMapServerPool = (owner: object, pool: MapServerPool): void => { POOLS.set(owner, pool) }
@@ -109,6 +113,32 @@ export async function loadPastItems(
   }
 }
 
+const EXPOSURE_PAGE = 1000
+const EXPOSURE_MAX_PAGES = 20
+
+/**
+ * 해설 · 정답 열람 원장을 **끝까지** 읽는다(서버 클라이언트 + 확인된 userId). API 는 한 번에 1,000행까지만 돌려주므로 쪽을 나눠 읽는다 —
+ * 한 번만 읽으면 1,000행 넘는 학습자는 잘린 원장으로 「안 본 문항」을 고르게 된다(2026-11-14 화면 확인: 시험 답안을 넣은 계정 1,012행).
+ * 표가 없으면 빈 원장. 그 밖의 오류 · 모양이 어긋난 행 · 상한 초과는 null(일부만 읽은 원장을 근거로 쓰지 않는다).
+ */
+export async function loadExposureRows(db: SupabaseClient, userId: string): Promise<ExposureRow[] | null> {
+  const rows: ExposureRow[] = []
+  for (let page = 0; page < EXPOSURE_MAX_PAGES; page++) {
+    const { data, error } = await db.from('learning_exposures')
+      .select('item_ref, kind, source, received_at, clock_suspect, analysis_version')
+      .eq('user_id', userId).order('received_at', { ascending: true }).order('item_ref', { ascending: true })
+      .range(page * EXPOSURE_PAGE, (page + 1) * EXPOSURE_PAGE - 1)
+    if (error) return ['42P01', 'PGRST205'].includes(error.code ?? '') ? [] : null
+    if (!Array.isArray(data)) return null
+    for (const r of data as Record<string, unknown>[]) {
+      if (typeof r.item_ref !== 'string' || (r.kind !== 'answer_direct' && r.kind !== 'decisive_hint') || typeof r.received_at !== 'string') return null
+      rows.push({ itemRef: r.item_ref, kind: r.kind, source: String(r.source), receivedAt: r.received_at, clockSuspect: r.clock_suspect === true, analysisVersion: typeof r.analysis_version === 'number' ? r.analysis_version : null })
+    }
+    if (data.length < EXPOSURE_PAGE) return rows
+  }
+  return null
+}
+
 /**
  * 항목별 「다음 행동」으로 내밀 안 본 기출 문항 — 평가원 · 공개 · 판단 먼저 대상만. 보류 시험과 재평가용 최근 회차는 뺀다.
  * 이미 본 문항 = 기출 풀이 근거에 든 문항(푼 문항 · 시험지로 푼 문항) + 해설을 연 문항 + 응시한 회차의 문항.
@@ -122,21 +152,19 @@ export async function loadPastItemTargets(db: SupabaseClient, userId: string, se
     const heldAt = new Map(open.map((e) => [e.id, (e.exam_year ?? 0) * 100 + (e.month ?? 0)]))
     const labelOf = new Map(open.map((e) => [e.id, e.label]))
     const reserved = new Set([...open].sort((a, b) => (heldAt.get(b.id) ?? 0) - (heldAt.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, RESERVED_RECENT_EXAMS).map((e) => e.id))
-    const [items, exposed] = await Promise.all([
+    const [items, exposures] = await Promise.all([
       selectByChunks<{ id: string; exam_id: string; no: number; type_id: string | null }>(open.map((e) => e.id), 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
-      db.from('learning_exposures').select('item_ref', { count: 'exact' }).eq('user_id', userId).limit(5000),
+      loadExposureRows(db, userId),
     ])
-    if (exposed.error && !['42P01', 'PGRST205'].includes(exposed.error.code ?? '')) return null
-    const exposedRows = (exposed.data ?? []) as { item_ref: string | null }[]
-    if (exposedRows.length >= 5000) return null
+    if (exposures === null) return null
     const taken = new Set(sessions.map((s) => s.examId))
-    const seen = new Set<string>([...pastItems.map((p) => p.itemRef), ...exposedRows.flatMap((r) => (r.item_ref ? [r.item_ref] : [])), ...items.filter((i) => taken.has(i.exam_id)).map((i) => i.id)])
+    const seen = new Set<string>([...pastItems.map((p) => p.itemRef), ...exposures.map((e) => e.itemRef), ...items.filter((i) => taken.has(i.exam_id)).map((i) => i.id)])
     const targets = unseenTargetsByTask(
       items.filter((i) => !judgmentToolInScope(i.type_id, i.id)).map((i) => ({ itemRef: i.id, examId: i.exam_id, typeId: i.type_id, held: heldAt.get(i.exam_id) ?? 0, label: `${labelOf.get(i.exam_id) ?? i.exam_id} ${i.no}번` })),
       seen,
       reserved,
     )
-    return { targets, pool: { exams: open.map((e) => ({ id: e.id, label: e.label, held: heldAt.get(e.id) ?? 0 })), reserved, items } }
+    return { targets, pool: { exams: open.map((e) => ({ id: e.id, label: e.label, held: heldAt.get(e.id) ?? 0 })), reserved, items, exposures } }
   } catch (e) {
     console.error('[csat-map past item targets]', e)
     return null

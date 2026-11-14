@@ -109,7 +109,7 @@ export async function loadCsatToday(
     const pool = mapServerPoolOf(map)
     const [loaded, exposures, exams, typeNames] = await Promise.all([
       pool ? Promise.resolve({ status: 'ok' as const, answers: pool.answers }) : loadItemAnswers(db, userId),
-      deps.exposures(),
+      pool ? Promise.resolve<ExposureRow[] | null>(pool.exposures) : deps.exposures(),
       pool ? Promise.resolve<ExamRow[]>([]) : selectSmall<ExamRow>(() => db.from('csat_exams').select('id, label, exam_year, month').eq('organizer', 'kice'), 'csat_exams'),
       deps.typeNames(),
     ])

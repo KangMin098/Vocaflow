@@ -49,6 +49,10 @@ function pastNext(task: TaskId | null, targets: Readonly<Record<string, readonly
  *   묶음에 실제 문항 하나를 다음 행동으로 준다. 단계 · 수행량 · 판정은 바꾸지 않는다.
  */
 export function workspaceRows(view: V4View, pastTargets?: Readonly<Record<string, readonly PastItemTarget[]>>): WsRow[] {
+  return rowsOf(view, pastTargets).map((r) => ({ ...r, name: r.name.replace(/\s*\(보류 템플릿\)$/, '') }))
+}
+
+function rowsOf(view: V4View, pastTargets?: Readonly<Record<string, readonly PastItemTarget[]>>): WsRow[] {
   const out: WsRow[] = []
   const seen = new Set<string>()
   const live: [WorkspaceView, WsRowKind][] = [
