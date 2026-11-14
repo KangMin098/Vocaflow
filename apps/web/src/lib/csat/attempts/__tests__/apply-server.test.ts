@@ -12,13 +12,15 @@ import { loadApplyCandidate } from '../answer-server'
 
 type Rows = Record<string, unknown>[]
 const st = { pages: [] as string[] }
-const db = (t: { exposures?: Rows; sessions?: Rows; attempts?: Rows; stats?: Rows; fail?: string }) => ({
+const db = (t: { exposures?: Rows; sessions?: Rows; attempts?: Rows; stats?: Rows; applied?: Rows; fail?: string }) => ({
   from: (table: string) => {
     const rows = table === 'learning_exposures' ? t.exposures : table === 'learning_sessions' ? t.sessions : table === 'learning_task_attempts' ? t.attempts : t.stats
-    const all = (rows ?? []).map((r, i) => ({ id: i + 1, ...r }))
+    let all = (rows ?? []).map((r, i) => ({ id: i + 1, ...r }))
     let after = 0
     const q: Record<string, unknown> = {
-      select: () => q, eq: () => q, in: () => q, order: () => q,
+      select: () => q, in: () => q, order: () => q,
+      // 「이 문항에서 출발한 적용 시도」 조회(phase = transfer)는 따로 준 행으로 답한다
+      eq: (col: string) => { if (col === 'phase') all = (t.applied ?? []).map((r, i) => ({ id: i + 1, ...r })); return q },
       gt: (_col: string, v: number) => { after = v; return q },
       limit: async (n: number) => {
         st.pages.push(`${table}:${after}`)
@@ -81,5 +83,11 @@ describe('loadApplyCandidate — 1,000행 상한', () => {
     const r = await loadApplyCandidate(db({ stats, exposures: many }), 'u1', item, pairs, siblings)
     expect(st.pages.filter((x) => x.startsWith('learning_exposures'))).toEqual(['learning_exposures:0', 'learning_exposures:1000'])
     expect(r).toEqual({ slug: '2025-33', label: '2025 수능 33번', kind: 'type' })
+  })
+})
+
+describe('loadApplyCandidate — 이미 적용을 푼 문항', () => {
+  it('이 문항에서 출발한 적용 시도가 있으면 또 권하지 않는다', async () => {
+    expect(await loadApplyCandidate(db({ stats, applied: [{ item_ref: '2017#33' }] }), 'u1', item, pairs, siblings)).toBeNull()
   })
 })

@@ -200,6 +200,9 @@ export async function loadApplyCandidate(
     allItemRefs(db, 'learning_task_attempts', userId, ITEM_ANSWER_TASK_KEY),
   ])
   if (!ex || !se || !at) return null
+  // 이 문항에서 출발한 적용 문항을 이미 풀었으면 또 권하지 않는다(다시 열 때마다 새 문항을 소모하지 않게). 조회 실패도 권하지 않는다
+  const applied = await db.from('learning_task_attempts').select('id').eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).eq('phase', 'transfer').eq('response->>src', item.id).limit(1)
+  if (applied.error || !Array.isArray(applied.data) || applied.data.length > 0) return null
   const seen = new Set<string>([...ex, ...se, ...at])
 
   // 정답률 구간 — 같은 유형 문항들의 회차만 읽는다. 실패하면 구간 없이(통계 없음과 같게) 고른다

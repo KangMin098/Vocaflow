@@ -1770,7 +1770,7 @@ export function AnalysisTheater({
           {priorAnswer && !revealed && !judging ? (
             // 전에 판단을 남긴 문항 — 정답은 아직 받지 않았다. 내 판단과 대조를 다시 여는 길을 첫 줄에 둔다
             <p className={`${styles.judgePrior} break-keep`} data-testid="judge-prior">
-              <span>전에 <b>{CIRCLED[priorAnswer.choice]}</b> 를 골랐던 문항이에요</span>
+              <span>전에 <b>{CIRCLED[priorAnswer.choice]}</b>번을 골랐던 문항이에요</span>
               <button type="button" onClick={reopenContrast} disabled={revealState === 'pending'} data-testid="judge-prior-open">
                 {revealState === 'pending' ? '여는 중…' : '내 판단과 대조 다시 보기'}
               </button>
