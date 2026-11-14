@@ -8,7 +8,7 @@ import type { CsatToday } from '@/lib/csat/map/today-load'
 
 import { TodayPanel } from '../TodayPanel'
 
-const ok = (over: Partial<Extract<CsatToday, { status: 'ok' }>> = {}): CsatToday => ({ status: 'ok', starter: null, rows: [], counts: { review: 0, contrast: 0, apply: 0, step: 0 }, waiting: { review: 0, apply: 0 }, nextReviewAt: null, goalGap: null, ...over })
+const ok = (over: Partial<Extract<CsatToday, { status: 'ok' }>> = {}): CsatToday => ({ status: 'ok', starter: null, rows: [], counts: { review: 0, contrast: 0, apply: 0, step: 0 }, waiting: { review: 0, apply: 0 }, nextReviewAt: null, goalGap: null, reassess: null, ...over })
 const html = (t: CsatToday) => renderToStaticMarkup(<TodayPanel today={t} />)
 
 describe('오늘 할 일 패널', () => {

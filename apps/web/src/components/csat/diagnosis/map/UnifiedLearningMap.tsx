@@ -427,7 +427,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
                           faded={related !== null && !related.has(id)}
                           dim={matches !== null && !matches.has(id)}
                           need={needOf.get(id)?.need ?? null}
-                          {...(() => { const line = nodeLine(id, view.asIs, EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence], data.v4?.otherEffort); return { evidence: line.text, short: line.short } })()}
+                          {...(() => { const line = nodeLine(id, view.asIs, EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence], data.v4?.otherEffort, data.v4?.changes?.byTask[id]); return { evidence: line.text, short: line.short } })()}
                           onClick={(element) => { opener.current = element; chooseTask(id, true) }}
                           onFocus={() => setFocused(id)}
                           onBlur={() => setFocused(null)}
@@ -445,7 +445,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
         {lit ? (
           <div className={u.dockL} data-testid="umap-dock" data-task={selected}>
             <span className={u.dockName}>{ins.task.name.replace(/\(통합 관찰\)$/, '')}</span>
-            <span className={u.dockSub}>{nodeLine(ins.task.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence], data.v4?.otherEffort).text}{row ? ` · ${row.name}` : ''}</span>
+            <span className={u.dockSub}>{nodeLine(ins.task.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence], data.v4?.otherEffort, data.v4?.changes?.byTask[ins.task.id]).text}{row ? ` · ${row.name}` : ''}</span>
             <button type="button" className={u.dockBtn} onClick={(e) => { opener.current = e.currentTarget; chooseTask(selected, true) }} aria-expanded={modal !== null} aria-haspopup="dialog" data-testid="umap-dock-more" aria-label="이 학습 항목 자세히" title="자세히">
               <MoreVertical size={14} aria-hidden="true" />
             </button>

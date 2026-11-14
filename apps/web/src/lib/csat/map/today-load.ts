@@ -7,6 +7,7 @@
 //   · 보류 시험(embargo)의 문항은 후보에서 뺀다. 최근 RESERVED_EXAMS 회차는 재평가용으로 남겨 두고 내밀지 않는다.
 //   · 재확인 · 적용 문항은 트랙 A 의 pickApplyCandidate(같은 유형 · 비슷한 정답률 구간 · 다른 지문)로 고른다.
 //     검수된 비교 쌍은 문항 화면(A)이 대조 직후에 권한다 — 여기서는 유형 후보만 쓴다.
+//   · 재평가 안내: 남겨 둔 회차 가운데 아직 손대지 않은 것 하나를 알려 준다(changes.pickReassessExam). 문제지는 싣지 않는다 — 답안 입력으로만 잇는다.
 //   · 틀린 문항의 먼저 볼 순서 = 목표 기준 「맞혀야 했던 문항」 먼저, 그 안에서 응시자 정답률 높은 순(시험 요약과 같은 규칙).
 //   · 응시자 정답률은 고르고 정렬하는 데만 쓰고 반환값에 싣지 않는다(공통 계약 §6).
 // 조회 실패는 error 로 알린다 — 「할 일 없음」으로 바꾸지 않는다.
@@ -26,6 +27,7 @@ import { selectByChunks, selectSmall } from '../diagnosis/fetch'
 import { pickStarterSet, type StarterCandidate } from '../diagnosis/starter-set'
 import { toItemSlug } from '../item-slug'
 
+import { pickReassessExam } from './changes'
 import type { MapPageData } from './load'
 import { splitMust, type RefItem } from './target'
 import { goalGapOf, todayList, type GoalGap, type TodayEntry, type TodayKind, type TodayStep } from './today'
@@ -61,6 +63,8 @@ export type CsatToday =
       nextReviewAt: string | null
       /** 목표와 남은 점수(지도를 읽었을 때만) */
       goalGap: GoalGap | null
+      /** 재평가용으로 남겨 둔, 아직 손대지 않은 회차 하나(시험 기록이 있을 때만 · 없으면 null) */
+      reassess: { examId: string; label: string } | null
     }
 
 interface ItemRow { id: string; exam_id: string; no: number; type_id: string | null }
@@ -198,7 +202,10 @@ export async function loadCsatToday(
       const set = pickStarterSet(candidates, { reservedExamIds: reserved, seenItemRefs: seen })
       starter = { items: set.items.map((x) => ({ href: `/csat/item/${toItemSlug(x.itemRef)}`, title: title(x.itemRef), sub: typeNames[x.typeId] ?? null })), short: set.short }
     }
-    return { status: 'ok', starter, rows: list.entries.map(rowOf), counts: list.counts, waiting: list.waiting, nextReviewAt: list.nextReviewAt, goalGap: map ? goalGapOf(map.model.goalSet, map.model.goal, sessions) : null }
+    // 재평가 안내 — 시험 기록이 있는 학습자에게, 남겨 둔 회차 가운데 풀지도 열어 보지도 않은 것 하나(오래된 것부터)
+    const picked = sessions.length > 0 ? pickReassessExam([...reserved].map((id) => ({ id, label: labelOf.get(id) ?? id, held: heldAt.get(id) ?? 0 })), takenExams, [...answers.map((a) => a.itemRef), ...exposures.map((e) => e.itemRef)]) : null
+    const reassess = picked ? { examId: picked.id, label: picked.label } : null
+    return { status: 'ok', reassess, starter, rows: list.entries.map(rowOf), counts: list.counts, waiting: list.waiting, nextReviewAt: list.nextReviewAt, goalGap: map ? goalGapOf(map.model.goalSet, map.model.goal, sessions) : null }
   } catch (e) {
     console.error('[csat-today]', e)
     return { status: 'error' }

@@ -3,9 +3,11 @@
 // 관계도 노드 한 줄 — 상태 + 「내 기록 n문항 중 m 맞음」 + 근거 출처(순수). 새 판정을 하지 않는다 — As-Is 결과만 읽는다.
 //   · 기출 풀이가 상태를 정했으면 「기출 풀이 기준」, 확인 과제가 정했으면 「확인 과제 기준」(둘이 함께 있으면 확인 과제가 우선 — as-is.ts).
 //   · 기록을 만들 문항이 아직 없는 항목(유형 대응도 확인 과제도 없음)은 숨기지 않고 「자료 준비 중」으로 말한다(2026-11-14 승인 · B5 가).
+//   · 재평가(이전 시험 → 이번 시험) · 다시 확인 · 적용 결과가 있으면 전체 글 끝에 문항 수로 덧붙인다(B8 — 세기만 한다).
 //   · 통합 관찰 항목(S-O1 · R-O1 · E-O1)은 구성 항목의 기록을 모아 요약만 보인다(B5 나 — 새 판정 아님).
 // 숫자는 본인 기록의 문항 수뿐이다. 응시자 정답률 · 점수 예측은 없다.
 
+import { changeBits, type TaskChange } from '../changes'
 import type { AsIsMap, AsIsTask } from '../v4/as-is'
 import { evidenceTypesOfTask, partsOf, taskOf, type TaskId } from '../v4/definition'
 
@@ -47,7 +49,7 @@ function effortBit(id: TaskId, effort: NodeEffort | null | undefined): string | 
   return null
 }
 
-export function nodeLine(id: TaskId, asIs: AsIsMap, baseLabel: string, effort?: NodeEffort | null): NodeLine {
+export function nodeLine(id: TaskId, asIs: AsIsMap, baseLabel: string, effort?: NodeEffort | null, change?: TaskChange | null): NodeLine {
   const t = asIs.tasks[id]
   const def = taskOf(id)
   if (!t || def.status === 'hold') return { state: baseLabel, record: null, source: null, parts: null, text: baseLabel, short: baseLabel }
@@ -65,6 +67,8 @@ export function nodeLine(id: TaskId, asIs: AsIsMap, baseLabel: string, effort?: 
   if (source) bits.push(SOURCE_LABEL[source])
   const extra = effortBit(id, effort)
   if (extra) bits.push(extra)
+  // 재평가 · 다시 확인 · 적용 결과(전체 글에만 — 카드의 짧은 줄과 상태는 그대로)
+  bits.push(...changeBits(change))
   // 카드의 짧은 줄 — 내 기록이 먼저. 기록이 없고 수행량만 있으면 그 수행량(상태를 바꾸지 않는다)
   const short = record ? `${record.items}문항 중 ${record.correct} 맞음` : extra && state === MATERIAL_PENDING ? extra.replace('(수행량)', '') : state
   return { state, record, source, parts: null, text: bits.join(' · '), short }
