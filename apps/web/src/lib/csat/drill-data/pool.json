@@ -15193,7 +15193,7 @@
    "type_id": "R-BLANK",
    "type_name": "빈칸 추론",
    "choice": 1,
-   "tempting": "differences 가 앞 문단에 여러 번 나오고, '차이를 좁히려는 노력이 나타날 것'은 학술 산문의 결말로 익숙하다",
+   "tempting": "앞부분에 different 와 disagreements 가 나와 차이를 다루는 글처럼 읽히고, '차이를 좁히려는 노력이 나타날 것'은 학술 산문의 결말로 익숙하다",
    "reject": "①의 will emerge 는 미래 예측이고, 예측 대상인 '차이를 좁히려는 우리의 노력(our devotion to narrowing these differences)' 은 지문에 없는 주장이다. [3]의 devoted 는 음악 교육이 듣기 과정을 발전시키는 데 바쳐진다는 말이지 차이를 좁히는 노력이 아니고, 필자의 실제 결론은 [4]의 'relatively consistent across listeners' 라는 공통성 진술이다",
    "answer": "지문 밖 상식",
    "options": [
