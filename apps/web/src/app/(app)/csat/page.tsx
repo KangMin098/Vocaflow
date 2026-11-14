@@ -36,9 +36,8 @@ import { homeFocusOf, homeMapStateOf } from '@/lib/csat/map/v62/home-focus'
 import { parseMapReturn, returnQueryOf, type MapReturnCtx } from '@/lib/csat/map-return'
 import { loadMapPage, type MapPageData } from '@/lib/csat/map/load'
 import { loadCsatToday } from '@/lib/csat/map/today-load'
-import { readExposures } from '@/lib/csat/bridge/exposure-reader'
+import { loadExposureRows } from '@/lib/csat/map/v4/past-item-load'
 import { loadTypeNames } from '@/lib/csat/diagnosis/report'
-import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { itemTypeMap, railExams } from '@/lib/csat/rail-data'
 import { spaceHeadline } from '@/lib/csat/space-model'
@@ -123,7 +122,8 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
   }
   // 오늘 할 일 — 지도를 못 읽었으면(error) 싣지 않는다(지도 오류 카드가 말한다). 해설 열람 원장은 학습자 세션으로 읽는다(RLS 본인 행)
   const today = map === 'error' ? null : await loadCsatToday(admin, userId, mapData, now, {
-    exposures: async () => { const r = await readExposures((await createClient()) as unknown as SupabaseClient); return r.status === 'ok' ? r.rows : r.status === 'not_installed' ? [] : null },
+    // 지도 조회가 넘겨준 원장이 없을 때만 쓴다 — 쪽 나눠 끝까지 읽는다(한 번 읽기는 1,000행에서 잘린다)
+    exposures: () => loadExposureRows(admin, userId),
     typeNames: () => loadTypeNames(admin),
   })
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null

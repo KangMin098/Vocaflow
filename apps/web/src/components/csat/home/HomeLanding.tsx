@@ -16,6 +16,7 @@ import { AlertTriangle, ArrowRight, ClipboardCheck, ListChecks, CornerUpLeft, Li
 import { track } from '@/lib/analytics/client'
 import { activeSet, dueBucket, dueNow, gapBucket, gapDays, visitState } from '@/lib/csat/continuity'
 import { pickHomeSuggestion, type HomeFocusKind, type MapLoadState } from '@/lib/csat/home-suggestion'
+import { examLabelOf } from '@/lib/csat/exam-id'
 import { toItemSlug } from '@/lib/csat/item-slug'
 import { reviewsDue, unfinishedSessions } from '@/lib/csat/learning-session'
 import type { MapProgress } from '@/lib/csat/map/home-progress'
@@ -201,7 +202,7 @@ export function HomeLanding({
                 </p>
                 <div className={home.cardFront}>
                   <p className={`${home.cardLead} break-keep`}>
-                    <b>{itemResume.item.replace('#', ' · ')}번</b>
+                    <b>{examLabelOf(itemResume.item) ?? itemResume.item.split('#')[0]} {itemResume.item.split('#')[1]}번</b>
                     {itemAgain ? ' — 다시 볼 때예요.' : ' — 이어서 볼 수 있어요.'}
                   </p>
                   <div className={home.cardActions}>

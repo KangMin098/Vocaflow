@@ -10,12 +10,19 @@ import type { CSSProperties } from 'react'
 
 import { MET_LIMIT, VERDICT_LABEL, NEXT_LABEL, SCORE_STATUS_LABEL, type GoalOutcome as Outcome } from '@/lib/csat/map/v62/goal-outcome'
 import { GOAL_EXAM_LABEL } from '@/lib/csat/map/v62/target-goal'
+import type { GoalGap } from '@/lib/csat/map/today'
 
 import u from './unified.module.css'
 
-export function GoalOutcome({ outcome: o, past }: { outcome: Outcome | null; past: boolean }) {
+/**
+ * @param gap 목표 점수와 가장 최근 실제 응시 원점수의 차이(사실 값). 목표 기준 판정을 하지 못할 때 요약 줄이 「미확인」만 말하지 않고
+ *   그 사실과 판정하지 않는 이유를 함께 보인다 — 판정(verdict)은 바꾸지 않는다.
+ */
+export function GoalOutcome({ outcome: o, past, gap = null }: { outcome: Outcome | null; past: boolean; gap?: GoalGap | null }) {
   if (past || !o) return null
   const f = o.followup
+  const judged = o.score.status === 'below' || o.score.status === 'reached'
+  const fact = !judged && gap?.goalSet && gap.latest ? `최근 ${gap.latest.label} ${gap.latest.raw}점 · 목표 ${gap.goal}점${gap.remaining !== null ? (gap.remaining === 0 ? ' · 목표 점수 이상' : ` · 남은 점수 ${gap.remaining}점`) : ''}` : null
   return (
     <details className={u.gp} data-testid="goal-outcome" data-verdict={o.verdict} data-score={o.score.status} data-grade={o.grade.status} data-change={o.change.status} data-next={o.next}>
       <summary className={u.gpSum}>
@@ -23,10 +30,11 @@ export function GoalOutcome({ outcome: o, past }: { outcome: Outcome | null; pas
         <span className={u.gpSumText}>
           목표 대비 지금
           <span className={u.gpSumNote}>
-            {VERDICT_LABEL[o.verdict]} · {' '}
-            {o.score.status === 'below' || o.score.status === 'reached'
-              ? `${f!.examLabel} ${f!.raw}점 · 목표 ${o.target.score}점 (${o.score.gap! >= 0 ? '+' : ''}${o.score.gap}점)`
-              : '미확인'}
+            {judged
+              ? `${VERDICT_LABEL[o.verdict]} · ${f!.examLabel} ${f!.raw}점 · 목표 ${o.target.score}점 (${o.score.gap! >= 0 ? '+' : ''}${o.score.gap}점)`
+              : fact
+                ? <span data-testid="goal-outcome-fact">{fact} — 목표 기준 판정은 아직 하지 않아요</span>
+                : `${VERDICT_LABEL[o.verdict]} · 미확인`}
           </span>
         </span>
         <span className={u.gpOpen}>펼치기</span>
@@ -45,6 +53,7 @@ export function GoalOutcome({ outcome: o, past }: { outcome: Outcome | null; pas
         <section className={u.goCol} aria-label="시험 기록이 말하는 것">
           <h3>시험 기록이 말하는 것</h3>
           <p className={u.goVerdict}>{VERDICT_LABEL[o.verdict]}</p>
+          {fact && <p data-testid="goal-outcome-fact-body">{fact}(참고 — 판정이 아니에요)</p>}
           <p data-testid="goal-outcome-score">{SCORE_STATUS_LABEL[o.score.status]}</p>
           <p>목표 {o.target.exam ? GOAL_EXAM_LABEL[o.target.exam] : '시험 미정'} {o.target.score}점{o.target.grade !== null ? ` · ${o.target.grade}등급` : ''}</p>
           {o.target.grade !== null && <p>{o.grade.status === 'reached' ? `기록된 등급 ${f?.grade}등급 — 목표 등급 이상` : o.grade.status === 'below' ? `기록된 등급 ${f?.grade}등급 — 목표 등급보다 낮아요` : o.grade.status === 'no_record_grade' ? '기록에 등급이 없어요 — 점수로 등급을 만들지 않아요' : '등급 미확인'}</p>}

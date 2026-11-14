@@ -42,6 +42,7 @@ import { AXIS_ICON } from './icons'
 import { GoalRecordBar } from './GoalRecordBar'
 import { EVIDENCE_V62_LABEL, NEED_V62_LABEL, returnLinesFor } from './TaskInspector'
 import { nodeLine } from '@/lib/csat/map/v62/node-line'
+import { goalGapOf } from '@/lib/csat/map/today'
 import { LearningDetailDialog, type DetailState, type DetailTab } from './LearningDetailDialog'
 import u from './unified.module.css'
 import { MapReadUnavailable } from './MapReadUnavailable'
@@ -339,10 +340,10 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
   const mapContent = (<>
       <GoalRecordBar data={data} g={g} goalSet={goalSet} asIs={view.asIs} view={view} ranks={ranks} recordHref={recordHref} past={past} currentHref={`${recordHref.split('?')[0]}?tab=map${mode === 'full' ? '&view=full' : ''}`} onSelect={(id) => chooseTask(id, false)} selected={selected} onOpenWs={(id, tab) => openWs(id, null, tab)} />
       {/* T-0070 — 목표 → TASK 별 근거 · 이번 학습량 · 도달 조건 → 지금 할 행동 · 같은 Workspace 계획 · 자료(접힌 요약 · 새 순위 없음) */}
-      <GoalPlanSummary data={summary!} goalSet={goalSet} saved={data.v4?.saved ?? null} past={past} evidence={view.evidence ?? null} onSelect={(id) => chooseTask(id, false)} onOpenWs={(id, tab) => openWs(id, null, tab)} />
+      <GoalPlanSummary data={summary!} runnableSets={rows.filter((r) => r.next !== null).length} goalSet={goalSet} saved={data.v4?.saved ?? null} past={past} evidence={view.evidence ?? null} onSelect={(id) => chooseTask(id, false)} onOpenWs={(id, tab) => openWs(id, null, tab)} />
       {learning && <GoalSchedule learning={learning} past={past} onOpenWs={(id, tab) => openWs(id, null, tab)} />}
       {/* GOAL-ACHIEVEMENT 3차 — 목표 뒤 실제 시험 기록으로 목표 대비 판정(TASK 활동과 분리) */}
-      <GoalOutcome outcome={learning?.outcome ?? null} past={past} />
+      <GoalOutcome outcome={learning?.outcome ?? null} past={past} gap={view ? goalGapOf(goalSet, g.goal, view.asIs.sessions.filter((x) => x.excluded !== 'after_as_of')) : null} />
       {/* 최종 평가 결속 — 학습자가 정한 응시일의 목표 시험 기록 하나로만 최종 목표를 판정한다 */}
       {!past && learning?.goal && learning.final && <FinalAssessment goal={learning.goal} final={learning.final} />}
       {!past && learning && <ReplanPanel p={learning.replan} onOpenWs={(id, tab) => openWs(id, null, tab)} />}
@@ -426,7 +427,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
                           faded={related !== null && !related.has(id)}
                           dim={matches !== null && !matches.has(id)}
                           need={needOf.get(id)?.need ?? null}
-                          {...(() => { const line = nodeLine(id, view.asIs, EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence]); return { evidence: line.text, short: line.short } })()}
+                          {...(() => { const line = nodeLine(id, view.asIs, EVIDENCE_V62_LABEL[taskInspector(id, view, ranks, null).now.evidence], data.v4?.otherEffort); return { evidence: line.text, short: line.short } })()}
                           onClick={(element) => { opener.current = element; chooseTask(id, true) }}
                           onFocus={() => setFocused(id)}
                           onBlur={() => setFocused(null)}
@@ -444,7 +445,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
         {lit ? (
           <div className={u.dockL} data-testid="umap-dock" data-task={selected}>
             <span className={u.dockName}>{ins.task.name.replace(/\(통합 관찰\)$/, '')}</span>
-            <span className={u.dockSub}>{nodeLine(ins.task.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence]).text}{row ? ` · ${row.name}` : ''}</span>
+            <span className={u.dockSub}>{nodeLine(ins.task.id, view.asIs, EVIDENCE_V62_LABEL[ins.now.evidence], data.v4?.otherEffort).text}{row ? ` · ${row.name}` : ''}</span>
             <button type="button" className={u.dockBtn} onClick={(e) => { opener.current = e.currentTarget; chooseTask(selected, true) }} aria-expanded={modal !== null} aria-haspopup="dialog" data-testid="umap-dock-more" aria-label="이 학습 항목 자세히" title="자세히">
               <MoreVertical size={14} aria-hidden="true" />
             </button>

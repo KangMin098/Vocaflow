@@ -58,7 +58,9 @@ function amount(r: GoalPlanRow): string {
   return `${q.source === 'saved' ? '저장한 계획' : '제안(저장 전)'} ${q.planned}${q.unit} · 수행 ${q.done} · 남음 ${q.remaining ?? '—'}`
 }
 
-export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evidence = null, onSelect, onOpenWs }: {
+export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evidence = null, runnableSets = null, onSelect, onOpenWs }: {
+  /** 지금 「시작」할 수 있는 학습 묶음 수(학습 묶음 표와 같은 값). 있으면 요약 줄이 이 수를 말한다 — 표와 다른 수를 말하지 않게 */
+  runnableSets?: number | null
   data: GoalPlanSummaryData
   /** T-0074 — TASK 별 증거 범위(view.evidence · 지금 확인 · 다른 글 적용 · 시간 지나 다시 확인). 없으면 직접 확인 행에 「범위 확인 불가」 */
   evidence?: Partial<Record<TaskId, EvidenceView>> | null
@@ -79,7 +81,7 @@ export function GoalPlanSummary({ data, goalSet, saved = null, past = false, evi
         <span className={u.gpSumText}>
           {data.required > 0 && <strong>목표에 필요한 학습 항목 {data.required}개</strong>}
           {data.relevanceUnknown > 0 && <>{data.required > 0 ? ' · ' : ''}<strong>목표와의 관련성 확인 전 {data.relevanceUnknown}개</strong></>}
-          {past ? ' · 지난 기준 보기 전용' : <> · 지금 할 수 있는 것 {data.actionable}개</>}
+          {past ? ' · 지난 기준 보기 전용' : runnableSets !== null ? <> · 지금 시작할 수 있는 학습 묶음 {runnableSets}개</> : <> · 지금 할 수 있는 것 {data.actionable}개</>}
           <span className="sr-only"> · </span><span className={u.gpSumNote}>{evidenceLine}</span>
         </span>
         <span className={u.gpOpen}>계획 펼치기</span>
