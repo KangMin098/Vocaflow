@@ -1,0 +1,19 @@
+{
+  "reviewer": "rv-fix-carry-20261114",
+  "criteria": "pair-v1.0",
+  "note": "기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다",
+  "verdicts": [
+    {
+      "pair_id": "M2109#40~M2609#40",
+      "verdict": "pass",
+      "content_hash": "f3a09582209c0280",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-27 의 pass(5d99fbc60ac2e9f0) 승계"
+    },
+    {
+      "pair_id": "M2109#40~M2706#40",
+      "verdict": "pass",
+      "content_hash": "089faedea9ab1105",
+      "why": "양쪽 탐구 내용 동일 · 결속 분석 판본만 올라 inquiry_hash 가 바뀜 · rv-v3p-27 의 pass(692e0d44af4fae9c) 승계"
+    }
+  ]
+}
