@@ -52,6 +52,7 @@ vi.mock('@/lib/csat/attempts/answer-server', () => ({
   priorExposure: async () => { st.calls.push('prior'); return st.seen },
   loadDxChoice: async (_db: unknown, userId: string, dx: string, itemId: string) => { st.calls.push(`dx:${userId}:${dx}:${itemId}`); return st.dx },
   mainDistractorOf: async () => 5,
+  loadApplyCandidate: async () => { st.calls.push('apply'); return { slug: '2024-34', label: '2024 수능 34번', kind: 'type' } },
   saveItemAnswer: async (_db: unknown, w: Record<string, unknown>) => { st.calls.push('save'); st.saved.push(w); return st.save },
 }))
 vi.mock('@/lib/csat/attempts/item-answer', async (orig) => ({ ...(await orig<typeof import('@/lib/csat/attempts/item-answer')>()), loadItemAnswers: async () => st.answers }))
@@ -81,7 +82,8 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     const j = await res.json()
     expect(j).toMatchObject({ ok: true, stored: true, isCorrect: false, choice: 2, evidenceMatch: true, mainDistractor: 5 })
     expect(j.reveal.gate.answer).toBe(3)
-    expect(st.calls).toEqual(['gate', 'prior', 'save', 'rpc:learning_exposure_record:answer_direct:reveal_api:2026#34', 'gate'])
+    expect(st.calls).toEqual(['gate', 'prior', 'save', 'rpc:learning_exposure_record:answer_direct:reveal_api:2026#34', 'gate', 'apply'])
+    expect(j.apply).toEqual({ slug: '2024-34', label: '2024 수능 34번', kind: 'type' })
     expect(st.saved[0]).toMatchObject({ itemId: '2026#34', phase: 'practice', isCorrect: false, sec: 41, synthetic: true, response: { choice: 2, evidenceSentence: 6, origin: 'app', dxSession: null, evidenceMatch: true, src: null } })
     expect(JSON.stringify(j)).not.toMatch(/choice_rates|correct_rate/)
   })
@@ -173,6 +175,9 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     const res = await post(body({ phase: 'transfer', src: '2025-31' }))
     expect(res.status).toBe(200)
     expect(st.saved[0]).toMatchObject({ phase: 'transfer', response: { src: '2025#31' } })
+    // 적용 문항에서는 또 다른 적용 문항을 권하지 않는다
+    expect((await res.json()).apply).toBeNull()
+    expect(st.calls).not.toContain('apply')
   })
 
   it('재확인은 예정 시각 전이면 거부하고(409 review_not_due) 저장하지 않는다', async () => {

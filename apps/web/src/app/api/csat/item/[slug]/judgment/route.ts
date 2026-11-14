@@ -11,7 +11,7 @@
 import { NextResponse } from 'next/server'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { mainDistractorOf } from '@/lib/csat/attempts/answer-server'
+import { loadApplyCandidate, mainDistractorOf } from '@/lib/csat/attempts/answer-server'
 import { loadJudgmentReveal } from '@/lib/csat/judgment/server'
 import type { RevealData } from '@/lib/csat/judgment/types'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -101,8 +101,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     judgment = again.item && again.item.version.unitsHash === bound.item.version.unitsHash ? await loadJudgmentReveal(admin, itemId, bound.item.version.analysisVersion) : null
     if (!judgment || judgment.unitsHash !== bound.item.version.unitsHash || judgment.analysisVersion !== bound.item.version.analysisVersion) return fail(409, TOOL_STALE)
   }
-  const { reveal } = await loadTheaterAnswer(item)
+  const { reveal, siblings } = await loadTheaterAnswer(item)
   // 대조 화면용 — 응시자가 가장 많이 고른 오답 **번호만**(비율 없음 · 통계가 없으면 null)
   const mainDistractor = await mainDistractorOf(ctx.db, itemId, item.answer ?? null)
-  return NextResponse.json({ ok: true, exposureId: data, reveal, judgment, mainDistractor }, { headers: NO_STORE })
+  // 대조 뒤에 권할 적용 문항(판단 먼저를 받는 문항에서만 · 없으면 null)
+  const apply = item.answer != null ? await loadApplyCandidate(ctx.db, ctx.userId, item, reveal.v3Pairs ?? [], siblings ?? []) : null
+  return NextResponse.json({ ok: true, exposureId: data, reveal, judgment, mainDistractor, apply }, { headers: NO_STORE })
 }

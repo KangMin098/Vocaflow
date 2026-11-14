@@ -14,7 +14,7 @@
 
 import { NextResponse } from 'next/server'
 
-import { existingAttempt, judgeFirstEligible, loadDxChoice, mainDistractorOf, priorExposure, saveItemAnswer } from '@/lib/csat/attempts/answer-server'
+import { existingAttempt, judgeFirstEligible, loadApplyCandidate, loadDxChoice, mainDistractorOf, priorExposure, saveItemAnswer } from '@/lib/csat/attempts/answer-server'
 import { loadItemAnswers, nextReviewAt, type ItemAnswerPhase, type ItemAnswerResponse } from '@/lib/csat/attempts/item-answer'
 import { learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
@@ -136,5 +136,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   }
   if (!(await canRevealItem(itemId))) return revealHeldResponse()
   const mainDistractor = await mainDistractorOf(ctx.db, itemId, item.answer)
-  return NextResponse.json({ ok: true, stored, isCorrect, choice, evidenceSentence, evidenceMatch, mainDistractor, reveal: loaded.reveal }, { headers: NO_STORE })
+  // 적용 문항은 처음 판단 뒤에만 권한다(적용 · 재확인 문항에서 다시 가지를 치지 않는다)
+  const apply = phase === 'practice' ? await loadApplyCandidate(ctx.db, ctx.userId, item, loaded.reveal.v3Pairs ?? [], loaded.siblings ?? []) : null
+  return NextResponse.json({ ok: true, stored, isCorrect, choice, evidenceSentence, evidenceMatch, mainDistractor, apply, reveal: loaded.reveal }, { headers: NO_STORE })
 }
