@@ -19,6 +19,7 @@ import { learnerSession } from '@/lib/csat/diagnosis/learner'
 import { loadMapPage } from '@/lib/csat/map/load'
 import { parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 import { parseAsOf } from '@/lib/csat/map/v4/compose'
+import { autoConfirmPlans } from '@/lib/csat/map/v4/plan-auto-server'
 import { todayKst } from '@/lib/csat/diagnosis/payload'
 import { loadRecordSummary } from '@/lib/csat/diagnosis/record-summary'
 import { loadExamReport, loadPickerExams } from '@/lib/csat/diagnosis/report'
@@ -50,6 +51,8 @@ export default async function DiagnosisPage({ searchParams }: { searchParams: { 
   const closeHref = boardHref(BASE, tab, view)
   // 학습 지도 탭일 때만 지도 데이터를 읽는다(다른 탭의 속도를 건드리지 않는다)
   const mapData = tab === 'map' ? await loadMapPage(db, userId, new Date()) : null
+  // 학습자가 바꾸지 않은 제안 계획은 서버가 확정한다(지시 #7) — 실패해도 지도는 그대로 열린다(던지지 않는다)
+  if (mapData) await autoConfirmPlans(db, userId, mapData)
   // ?asof=YYYY-MM-DD — rev4 「목표까지 필요한 학습」을 그날 기준으로 다시 분석(형식 · 미래 날짜는 무시하고 지금 분석)
   const asOf = mapData?.now ? parseAsOf(searchParams.asof, mapData.now) : undefined
   const mapSlot = tab === 'map' ? mapData ? <MapScreen data={mapData} view={parseMapView(searchParams.view)} base={BASE} asOf={asOf} restore={parseMapReturn(returnQueryOf(searchParams))} legacy={searchParams.map_legacy === '1'} /> : <MapPreparing /> : undefined

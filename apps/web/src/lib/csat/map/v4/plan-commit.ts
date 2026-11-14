@@ -8,6 +8,9 @@
 import { CANON_VERSION, templateOf, type TaskId } from './definition'
 import type { WorkspacePlanView } from './plan'
 
+/** 자동 확정본의 메모 값(plan-auto.ts 의 AUTO_PLAN_NOTE 와 같은 값 — 그 파일이 이 파일을 읽으므로 여기 둔다) */
+export const AUTO_NOTE = 'auto'
+
 export const PLAN_REASONS = ['initial', 'learner_adjust', 'new_exam', 'check_result', 'goal_change', 'definition_change', 'content_change', 'restore'] as const
 export type PlanReason = (typeof PLAN_REASONS)[number]
 /** 학습자가 고를 수 있는 사유 — 나머지는 서버 · 화면이 상황으로 정한다 */
@@ -68,6 +71,8 @@ export function parseCommitRequest(body: unknown): { ok: true; req: PlanCommitRe
   for (const v of Object.values(b.planned as Record<string, unknown>)) if (!(v === null || (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 999))) return { ok: false, code: 'planned_value' }
   if (typeof b.reason !== 'string' || !(LEARNER_REASONS as readonly string[]).includes(b.reason)) return { ok: false, code: 'reason' }
   if (b.note !== undefined && b.note !== null && (typeof b.note !== 'string' || b.note.length > 500)) return { ok: false, code: 'note' }
+  // 자동 확정본의 예약 메모 — 학습자 요청이 같은 글자를 쓰면 그 계획이 자동 확정본으로 읽혀 다음 자동 확정에 덮인다
+  if (typeof b.note === 'string' && b.note.trim() === AUTO_NOTE) return { ok: false, code: 'note_reserved' }
   if (!Number.isInteger(b.expectedVersion) || (b.expectedVersion as number) < 0) return { ok: false, code: 'expectedVersion' }
   if (b.expectedGoalVersion !== undefined && b.expectedGoalVersion !== null && !(Number.isSafeInteger(b.expectedGoalVersion) && (b.expectedGoalVersion as number) > 0)) return { ok: false, code: 'expectedGoalVersion' }
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) return { ok: false, code: 'clientKey' }
