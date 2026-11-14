@@ -1,0 +1,129 @@
+'use client'
+
+// apps/web/src/components/csat/theater/ContrastPanel.tsx
+//
+// **대조** (판단 먼저 · 설계서 §3-2). 판단을 확정했거나 건너뛴 뒤 한 화면에서 「내 선택 ↔ 정답 근거」 를 맞대어 본다.
+// 순서는 `lib/csat/attempts/contrast-order.ts` 가 정한다(틀림 · 맞힘 · 건너뜀). 이 판은 오른쪽 열이고, 왼쪽 근거 판(문장 지도)과
+// 원문 열의 선지 표시는 **여기서 고른 선지**를 따라 바뀐다 — 선지를 누르면 그 선지가 기대는 문장이 강조된다.
+// 선택률 숫자는 없다. 「많이 고른 선지」 라는 말과 번호뿐이다(COMMON §6).
+
+import type { ContrastBlock, ContrastOrder } from '@/lib/csat/attempts/contrast-order'
+import type { MapPlacement } from '@/lib/csat/passage-map-model'
+import { CIRCLED, type TheaterBlock } from '@/lib/csat/theater'
+
+import styles from './theater.module.css'
+
+export interface ContrastOutcome {
+  isCorrect: boolean
+  choice: number
+  evidenceSentence: number | null
+  evidenceMatch: boolean | null
+}
+
+const HEAD: Record<ContrastBlock['kind'], string> = {
+  mine: '내가 고른 선지',
+  answer: '정답 근거',
+  evidence: '내가 짚은 문장과 정답 근거',
+  main: '많이 고른 선지',
+}
+
+const sentenceText = (xs: number[]) => (xs.length ? `${xs.map((n) => n + 1).join(' · ')}번째 문장` : null)
+
+export function ContrastPanel({
+  order,
+  outcome,
+  blocks,
+  placements,
+  picked,
+  onPick,
+  foldedOpen,
+  onFoldedOpen,
+}: {
+  order: ContrastOrder
+  /** 판단 결과 — 건너뛰었으면 null */
+  outcome: ContrastOutcome | null
+  /** 공개 자료의 분석 블록 — 정답 근거(`analysis:answer`) · 선지별 오답 설명(`analysis:reject:n`). 표현 규칙(내용은 맞는 선지 등)은 블록이 이미 지켰다 */
+  blocks: TheaterBlock[]
+  placements: MapPlacement[]
+  /** 지금 왼쪽에 근거를 비추고 있는 선지 번호 */
+  picked: number | null
+  onPick: (n: number | null) => void
+  foldedOpen: boolean
+  onFoldedOpen: (open: boolean) => void
+}) {
+  const answerNo = order.open.find((b) => b.kind === 'answer' || b.kind === 'evidence')?.n ?? null
+  const blockOf = (n: number) => blocks.find((x) => x.key === (n === answerNo ? 'analysis:answer' : `analysis:reject:${n}`)) ?? null
+  const sentencesOf = (n: number) => placements.find((p) => p.id === (n === answerNo ? 'answer' : `reject:${n}`))?.sentences ?? []
+
+  const body = (n: number, kind: ContrastBlock['kind'] | 'rest') => {
+    const src = blockOf(n)
+    const where = sentenceText(sentencesOf(n))
+    const isAnswer = kind === 'answer' || kind === 'evidence'
+    return (
+      <>
+        {kind === 'evidence' && outcome ? (
+          <p className="break-keep" data-testid="contrast-evidence-match" data-match={outcome.evidenceMatch ?? 'none'}>
+            {outcome.evidenceSentence == null
+              ? '근거 문장은 짚지 않았어요.'
+              : outcome.evidenceMatch == null
+                ? `${outcome.evidenceSentence + 1}번째 문장을 짚었어요. 이 문항은 정답 근거의 위치를 찾지 못해 견줄 수 없어요.`
+                : outcome.evidenceMatch
+                  ? `${outcome.evidenceSentence + 1}번째 문장을 짚었고, 정답 근거도 그 문장이에요.`
+                  : `${outcome.evidenceSentence + 1}번째 문장을 짚었는데, 정답 근거는 ${where ?? '다른 자리'}예요.`}
+          </p>
+        ) : null}
+        {src?.body.length ? (
+          src.body.map((t, i) => (
+            <p key={i} className="break-keep">
+              {t}
+            </p>
+          ))
+        ) : (
+          <p className="break-keep">{isAnswer ? '이 문항은 정답 근거 설명이 아직 없어요.' : '이 선지는 검수된 설명이 아직 없어요.'}</p>
+        )}
+        {src?.quote ? <blockquote>{src.quote}</blockquote> : null}
+        {where ? <p className={styles.contrastWhere}>{isAnswer ? '근거 자리' : '지문에서 걸리는 자리'} · {where}</p> : null}
+      </>
+    )
+  }
+
+  const block = (n: number, kind: ContrastBlock['kind'] | 'rest') => {
+    const on = picked === n
+    const can = sentencesOf(n).length > 0
+    return (
+      <article key={`${kind}:${n}`} className={styles.block} data-kind={n === answerNo ? 'answer' : 'reject'} data-contrast={kind} data-live={on} data-testid={`contrast-${kind}-${n}`}>
+        <h3 className={styles.contrastHead}>
+          <span>{kind === 'rest' ? '다른 선지' : HEAD[kind]}</span>
+          <b>{CIRCLED[n]}</b>
+          {kind === 'mine' && answerNo != null ? <span className={styles.contrastSub}>정답은 {CIRCLED[answerNo]}</span> : null}
+        </h3>
+        {body(n, kind)}
+        <button type="button" className={styles.contrastPick} aria-pressed={on} disabled={!can} onClick={() => onPick(on ? null : n)} data-testid={`contrast-pick-${n}`}>
+          {!can ? '지문에서 자리를 찾지 못한 선지예요' : on ? '왼쪽에 비추는 중 — 끄기' : '왼쪽에서 이 선지의 자리 보기'}
+        </button>
+      </article>
+    )
+  }
+
+  if (!order.open.length) {
+    return (
+      <p className="break-keep text-[13px] text-[var(--t2)]" data-testid="contrast-empty">
+        이 문항은 정답이 확정되지 않아 대조할 수 없어요. 아래 「더 깊이」 의 분석은 그대로 볼 수 있어요.
+      </p>
+    )
+  }
+
+  return (
+    <div className={styles.contrast} data-testid="contrast-panel" data-case={outcome ? (outcome.isCorrect ? 'correct' : 'wrong') : 'skipped'}>
+      {order.open.map((b) => block(b.n, b.kind))}
+      {order.folded.length ? (
+        <section data-testid="contrast-folded">
+          <button type="button" className={styles.contrastFold} aria-expanded={foldedOpen} onClick={() => onFoldedOpen(!foldedOpen)} data-testid="contrast-folded-toggle">
+            {foldedOpen ? '나머지 선지 접기' : `나머지 선지 ${order.folded.map((n) => CIRCLED[n]).join(' ')} 보기`}
+          </button>
+          {foldedOpen ? <div className={styles.contrast}>{order.folded.map((n) => block(n, 'rest'))}</div> : null}
+        </section>
+      ) : null}
+    </div>
+  )
+}
