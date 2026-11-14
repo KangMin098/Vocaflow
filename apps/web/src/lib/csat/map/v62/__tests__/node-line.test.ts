@@ -37,6 +37,15 @@ describe('관계도 노드 한 줄', () => {
     expect(l.short).toBe(`구성 ${l.parts?.total}개 중 2개 기록`)
     expect(m.tasks['r.o.global_meaning_model'].status).toBe('unmeasured')
   })
+  it('다른 모듈 수행량은 덧붙이기만 — 상태 · 근거 출처를 바꾸지 않는다', () => {
+    const effort = { vocabReviews: 12, syntax: { items: 5, correct: 3 } }
+    const v1 = nodeLine('v.core_meaning', map(), '아직 푼 문항이 없어요', effort)
+    expect(v1).toMatchObject({ state: MATERIAL_PENDING, source: null, record: null, short: '단어 복습 12회' })
+    expect(v1.text).toBe('자료 준비 중 · 단어 복습 12회(수행량)')
+    expect(nodeLine('r.relation', map(), '아직 푼 문항이 없어요', effort).text).toBe('아직 푼 문항이 없어요 · 구문 연습 5문항 중 3 맞음')
+    expect(nodeLine('r.central_meaning', map(), '아직 푼 문항이 없어요', effort).text).toBe('아직 푼 문항이 없어요')
+    expect(nodeLine('v.core_meaning', map(), 'x', { vocabReviews: 0, syntax: { items: 0, correct: 0 } }).text).toBe(MATERIAL_PENDING)
+  })
   it('보류 항목은 기본 말 그대로', () => {
     expect(nodeLine('l.sound', map(), '확인 활동 준비 중').text).toBe('확인 활동 준비 중')
   })

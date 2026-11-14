@@ -35,7 +35,19 @@ export function hasMaterial(id: TaskId, t: AsIsTask): boolean {
   return evidenceTypesOfTask(id).length > 0 || t.check !== null
 }
 
-export function nodeLine(id: TaskId, asIs: AsIsMap, baseLabel: string): NodeLine {
+/** 다른 모듈의 수행량(판정 근거 아님) — 어휘 항목에는 단어 복습 횟수, 문장 사이 관계에는 구문 연습 기록 수 */
+export interface NodeEffort { vocabReviews: number; syntax: { items: number; correct: number } }
+const VOCAB_EFFORT_TASKS = new Set(['v.core_meaning', 'v.contextual_sense'])
+const SYNTAX_EFFORT_TASK = 'r.relation'
+
+function effortBit(id: TaskId, effort: NodeEffort | null | undefined): string | null {
+  if (!effort) return null
+  if (VOCAB_EFFORT_TASKS.has(id) && effort.vocabReviews > 0) return `단어 복습 ${effort.vocabReviews}회(수행량)`
+  if (id === SYNTAX_EFFORT_TASK && effort.syntax.items > 0) return `구문 연습 ${effort.syntax.items}문항 중 ${effort.syntax.correct} 맞음`
+  return null
+}
+
+export function nodeLine(id: TaskId, asIs: AsIsMap, baseLabel: string, effort?: NodeEffort | null): NodeLine {
   const t = asIs.tasks[id]
   const def = taskOf(id)
   if (!t || def.status === 'hold') return { state: baseLabel, record: null, source: null, parts: null, text: baseLabel, short: baseLabel }
@@ -51,5 +63,9 @@ export function nodeLine(id: TaskId, asIs: AsIsMap, baseLabel: string): NodeLine
   const bits = [state]
   if (record) bits.push(`내 기록 ${record.items}문항 중 ${record.correct} 맞음`)
   if (source) bits.push(SOURCE_LABEL[source])
-  return { state, record, source, parts: null, text: bits.join(' · '), short: record ? `${record.items}문항 중 ${record.correct} 맞음` : state }
+  const extra = effortBit(id, effort)
+  if (extra) bits.push(extra)
+  // 카드의 짧은 줄 — 내 기록이 먼저. 기록이 없고 수행량만 있으면 그 수행량(상태를 바꾸지 않는다)
+  const short = record ? `${record.items}문항 중 ${record.correct} 맞음` : extra && state === MATERIAL_PENDING ? extra.replace('(수행량)', '') : state
+  return { state, record, source, parts: null, text: bits.join(' · '), short }
 }
