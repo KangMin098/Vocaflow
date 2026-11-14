@@ -138,7 +138,8 @@ export async function loadCsatToday(
     }
     const openIds = [...heldAt.keys()]
     const [allItems, stats] = await Promise.all([
-      pool ? Promise.resolve<ItemRow[]>(pool.items) : selectByChunks<ItemRow>(openIds, 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
+      // 집합: organizer = kice 인 회차(openIds)의 문항만 — 학습자 뷰가 함께 주는 발행 학평은 들어오지 않는다
+      pool ? Promise.resolve<ItemRow[]>(pool.items) : selectByChunks<ItemRow>(openIds, 20, (chunk) => /* organizer = kice 회차만 */ db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
       selectByChunks<{ exam_id: string; no: number; correct_rate: number | string | null }>(openIds, 20, (chunk) => db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).gte('no', 18).in('exam_id', chunk), 'csat_item_response_stats'),
     ])
     const typeOf = new Map(allItems.map((i) => [i.id, i.type_id]))

@@ -18,6 +18,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
+import { isKiceExam } from './lib-exam-id.mjs'
+
 for (const f of ['apps/web/.env.local', '.env.local']) {
   try {
     for (const line of fs.readFileSync(path.resolve(f), 'utf8').split('\n')) {
@@ -30,6 +32,10 @@ for (const f of ['apps/web/.env.local', '.env.local']) {
 }
 
 const WRITE = process.argv.includes('--write')
+/** 어느 집합을 셀지 — all(기본 · 평가원 + 학력평가) | kice(평가원만). 자료 파일은 all 로 만든다 */
+const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'all'
+if (SET !== 'all' && SET !== 'kice') throw new Error('--set 은 all 또는 kice')
+if (WRITE && SET !== 'all') throw new Error('자료 파일은 --set all 로만 만든다')
 const OUT = 'apps/web/src/lib/csat/vocab-load-data.json'
 const LEVELS = 12
 // ⚠️ API 는 RPC 결과도 1,000행에서 조용히 끊는다 — 한 번에 그보다 적은 표면형만 넘긴다(결과는 입력당 많아야 한 줄).
@@ -53,7 +59,7 @@ for (let cursor = null; ;) {
 }
 
 const items = rows
-  .filter((r) => typeof r.passage === 'string' && r.passage.trim().length > 0)
+  .filter((r) => typeof r.passage === 'string' && r.passage.trim().length > 0 && (SET === 'all' || isKiceExam(String(r.id).split('#')[0])))
   .map((r) => {
     const tok = tokenizeText(r.passage)
     return { id: r.id, hash: crypto.createHash('sha256').update(r.passage).digest('hex').slice(0, 12), counts: tok.counts, total: Object.values(tok.counts).reduce((s, n) => s + n, 0) }

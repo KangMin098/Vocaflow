@@ -19,9 +19,10 @@ export interface GoalGap {
   /** 목표 − 최근 원점수(0 미만이면 0). 목표나 기록이 없으면 null */
   remaining: number | null
 }
-export function goalGapOf(goalSet: boolean, goal: number, sessions: readonly { examLabel: string; takenAt: string; enteredAt: string; raw: number | null; mode?: string | null }[]): GoalGap {
+export function goalGapOf(goalSet: boolean, goal: number, sessions: readonly { examLabel: string; takenAt: string; enteredAt: string; raw: number | null; mode?: string | null; diagnosable?: boolean }[]): GoalGap {
+  // 입력 확인이 필요한 기록(입력 신뢰도 미달)은 뺀다 — 지도 머리의 「최근 n점」과 같은 기록을 본다(2026-11-14 6차 화면 확인: 13점 기록이 남은 점수를 5 → 72 로 바꿨다)
   const latest = sessions
-    .filter((s) => s.raw !== null && s.mode !== 'retake')
+    .filter((s) => s.raw !== null && s.mode !== 'retake' && s.diagnosable !== false)
     .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || b.enteredAt.localeCompare(a.enteredAt))[0] ?? null
   return {
     goalSet,

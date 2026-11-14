@@ -11,6 +11,7 @@
 //   node --tls-max-v1.2 scripts/csat/learning-map-metrics.mjs                      # 실제 학습자(합성 제외)
 //   node --tls-max-v1.2 scripts/csat/learning-map-metrics.mjs --include-synthetic  # 합성 포함(배선 확인용 · 실사용 지표 아님)
 //   node --tls-max-v1.2 scripts/csat/learning-map-metrics.mjs --json
+//   node --tls-max-v1.2 scripts/csat/learning-map-metrics.mjs --set kice           # 평가원 시험 기록만(기본 all = 평가원 + 학력평가)
 //
 // 이 스크립트가 **하지 않는 것**(앱 안의 규칙이라 여기서 다시 만들지 않는다):
 //   · 항목 상태 분포 — 상태 판정(as-is)은 앱 모듈이 한다. 계산 함수는 상태를 받으면 세지만, 이 스크립트는 넘기지 않는다.
@@ -21,6 +22,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+
+import { isKiceExam } from './lib-exam-id.mjs'
 
 for (const f of ['apps/web/.env.local', '.env.local']) {
   try {
@@ -35,6 +38,10 @@ for (const f of ['apps/web/.env.local', '.env.local']) {
 
 const INCLUDE_SYNTHETIC = process.argv.includes('--include-synthetic')
 const JSON_OUT = process.argv.includes('--json')
+/** 어느 시험의 기록을 셀지 — all(기본 · 앱의 지도와 같다: 평가원 + 학력평가 응시 기록) | kice(평가원만) */
+const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'all'
+if (SET !== 'all' && SET !== 'kice') throw new Error('--set 은 all 또는 kice')
+const inSet = (examId) => SET === 'all' || isKiceExam(examId)
 const TASK = 'item-answer'
 /** 앱의 SYNTHETIC_EMAIL_DOMAINS(lib/knowledge/practice.ts)와 같은 값 */
 const SYNTHETIC_DOMAINS = new Set(['vocaflow.dev', 'vocaflow.local', 'example.com'])
@@ -92,7 +99,7 @@ for (let page = 1; ; page++) {
 }
 
 const first = await readAll('learning_first_attempts', 'attempt_id, user_id, item_ref, phase, is_correct, help_level, synthetic, answered_at', 'attempt_id', (q) => q.eq('task_key', TASK))
-const sessions = await readAll('csat_dx_session', 'id, user_id, exam_id, mode, taken_at, created_at, raw_score', 'id', (q) => q.eq('mode', 'live').not('exam_id', 'is', null))
+const sessions = (await readAll('csat_dx_session', 'id, user_id, exam_id, mode, taken_at, created_at, raw_score', 'id', (q) => q.eq('mode', 'live').not('exam_id', 'is', null))).filter((s) => inSet(s.exam_id))
 const responses = await readIn('csat_dx_response', 'session_id, item_no, is_correct', 'session_id', sessions.map((s) => s.id))
 const goals = await readAll('csat_map_goal_version', 'id, user_id, target_score', 'id')
 
@@ -120,6 +127,7 @@ for (const r of responses) {
 }
 let notIndependent = 0
 for (const r of first) {
+  if (!inSet(String(r.item_ref).split('#')[0])) continue
   if (r.help_level !== 'independent' || typeof r.is_correct !== 'boolean') { notIndependent++; continue }
   const l = of(r.user_id)
   // 시도 줄의 합성 표시도 함께 본다(계정 규칙이 바뀌기 전의 기록)
@@ -131,8 +139,9 @@ const m = computeMapMetrics({ learners: [...byUser.values()], taskOfType, includ
 const read = { accounts, syntheticAccounts: synthetic.size, firstAttempts: first.length, notIndependent, liveSessions: sessions.length, responses: responses.length, responsesSkipped: skipped, goals: goals.length }
 
 if (JSON_OUT) {
-  console.log(JSON.stringify({ includeSynthetic: INCLUDE_SYNTHETIC, read, metrics: m }, null, 2))
+  console.log(JSON.stringify({ set: SET, includeSynthetic: INCLUDE_SYNTHETIC, read, metrics: m }, null, 2))
 } else {
+  console.log(`집합: ${SET === 'kice' ? '평가원만' : '평가원 + 학력평가'}`)
   console.log(`학습지도 지표 — ${INCLUDE_SYNTHETIC ? '합성 계정 포함(배선 확인용 · 실사용 지표 아님)' : '합성 계정 제외'}`)
   console.log(`읽은 행: 계정 ${read.accounts}(합성 ${read.syntheticAccounts}) · 독립 첫 풀이 ${read.firstAttempts}(독립 아님 ${read.notIndependent} 제외) · 실제 응시 ${read.liveSessions} · 답안 ${read.responses}(듣기 등 ${read.responsesSkipped} 제외) · 목표 이력 ${read.goals}`)
   console.log(`지표에 든 학습자: ${m.learners.counted}명 · 합성이라 뺀 학습자 ${m.learners.excludedSynthetic}명`)
