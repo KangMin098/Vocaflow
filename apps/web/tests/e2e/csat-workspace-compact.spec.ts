@@ -12,6 +12,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -46,6 +47,7 @@ test('학습 정리 — 서술 입력 없음 · 열람이 과거 기록을 바�
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat/item/2026-34?scene=explain', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'explain')
   // T-0091 — 학습 정리: 쓰는 칸이 없고, 열람만으로 기기 기록(explanations · reasoningNotes)을 지우거나 덮지 않는다
   const summary = page.getByTestId('learning-summary')
   await expect(summary).toBeVisible({ timeout: 120_000 })
@@ -92,6 +94,7 @@ for (const width of [1280, 1440]) {
       await login(page)
       await page.evaluate(() => { try { localStorage.removeItem('csat-paper-w') } catch {} })
       await page.goto('/csat/item/2026-34', { waitUntil: 'domcontentloaded' })
+      await passJudge(page, 'judgment')
       await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 120_000 })
       await setRail(page, railOpen)
       await page.waitForTimeout(400)
@@ -146,6 +149,7 @@ test('원문 폭 — 오래된 큰 저장 값은 줄여 보이고, 레일을 접
   await login(page)
   await page.evaluate(() => { try { localStorage.setItem('csat-paper-w', '2000'); localStorage.setItem('csat-rail', 'open') } catch {} })
   await page.goto('/csat/item/2026-34', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'judgment')
   await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 120_000 })
   await setRail(page, true)
   await expect(page.getByTestId('paper-clamped')).toBeVisible()
@@ -172,6 +176,7 @@ test('2026#34 — 도크 ↔ 장면 ↔ 주소 · 키보드 · 장면별 근거 
   page.on('pageerror', (e) => errors.push(e.message))
   await login(page)
   await page.goto('/csat/item/2026-34?scene=task', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'task')
   await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 120_000 })
   const frame = page.getByTestId('workspace-frame')
   await expect(frame).toHaveAttribute('data-scene', 'task')
@@ -247,6 +252,7 @@ test('학습 정리 → 근거 다시 짚기 · 근거 판 접기 · 강의 도�
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat/item/2026-34?scene=explain', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'explain')
   await expect(page.getByTestId('learning-summary')).toBeVisible({ timeout: 120_000 })
   // 학습 정리(T-0091) — 쓰는 칸 없이 다음 활동으로 문항 성립(근거) 장면에 간다
   await expect(page.getByTestId('learning-summary').locator('textarea')).toHaveCount(0)
@@ -290,6 +296,7 @@ test('2026#38 — 비교 한 쌍 · 상대 이동 링크가 같은 쌍 · 서가
   await login(page)
   const shelf = '/csat/browse?need=killer'
   await page.goto(`/csat/item/2026-38?scene=compare&ret=${encodeURIComponent(shelf)}`, { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'compare')
   await expect(page.getByTestId('v3-pair-list')).toBeVisible({ timeout: 120_000 })
   await page.getByTestId('v3-pair-option').first().focus()
   await page.keyboard.press('Enter')
@@ -306,6 +313,7 @@ test('검수 회귀 — 뒤로/앞으로 근거 유지 · 학습 정리에 노�
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat/item/2026-34?scene=judgment', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'judgment')
   await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 120_000 })
   const ev = page.locator('[data-testid="v3-evidence"][data-key="choice-3"]')
   await press(page, 'button[data-choice="3"]', async () => expect(ev).toBeVisible({ timeout: 1000 }))

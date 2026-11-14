@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -176,6 +177,7 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat/item/2026-34?scene=meaning', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'meaning')
   await expect(page.getByTestId('ms-panel')).toBeVisible({ timeout: 120_000 })
   // 준비 조작은 실제로 반영될 때까지(하이드레이션 전 클릭은 버려진다) — 반영 안 된 상태끼리 비교하면 보존 검사가 공허해진다
   await expect(async () => {
@@ -411,6 +413,7 @@ test('6. 비교 없음 → 다른 기출 찾기(지금 유형) · 비교 쌍을 
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat/item/2026-34?scene=compare', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'compare')
   await expect(page.getByTestId('v3-compare-absent')).toBeVisible({ timeout: 120_000 })
   await hydrated(page, 'v3-compare-find')
   await page.getByTestId('v3-compare-find').click()
@@ -607,6 +610,7 @@ test('10. 다른 문항 → 찾기 전 문항으로 · 브라우저 뒤로 — �
   await login(page)
   // scene=explain 옛 주소 → 학습 정리(T-0091 — 쓰는 초안이 없다)
   await page.goto('/csat/item/2026-34?scene=explain', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'explain')
   await expect(page.getByTestId('learning-summary')).toBeVisible({ timeout: 120_000 })
   // 문항 성립 장면에서 근거 하나 고르고 판을 내린다
   await page.locator('[data-testid="dock-scene"][data-scene="judgment"]').click()

@@ -8,6 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -66,6 +67,7 @@ for (const width of [1280, 1440]) {
     await login(page)
     // 이 스펙이 남긴 예전 노트를 지운다(서버 동기화 전에 기기 · 서버 둘 다 비도록 저장 경로 대신 기록 자체에서 뺀다)
     await page.goto('/csat/item/2026-34?scene=meaning&meaning=u1', { waitUntil: 'domcontentloaded', timeout: 180_000 })
+    await passJudge(page, 'meaning')
     await expect(page.getByTestId('ms-panel')).toBeVisible({ timeout: 120_000 })
 
     // ① 입력 없이 열람 — 정확한 뜻 · 쉬운 말 · 지킬 조건이 보이고, 입력칸은 펼치기 전에는 없다

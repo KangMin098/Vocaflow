@@ -99,16 +99,24 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       await page.goto(`/csat/item/${NAV_ITEM}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
       const reveal = page.getByTestId('judgment-reveal')
-      await expect(reveal).toBeVisible()
+      // 판단 먼저(판단한 적 없는 계정) 또는 옛 감춤(이미 판단한 계정)
+      await expect(page.getByTestId('judge-first').or(reveal)).toBeVisible()
       expect(judgments, '마운트만으로 정답을 요청했다').toHaveLength(0)
 
       // 키보드로 「정답 보기」 → 판단 라우트 200(노출 원장 기록 뒤) → 공개 · 포커스는 정답 근거 쪽
       const btn = reveal.getByRole('button', { name: '정답 보기' })
+      // 판단 먼저면 「바로 해설 보기」가 같은 판단 요청(공개)이다
+      const skip = page.getByTestId('judge-skip')
+      let skipUsed = false
       // 하이드레이션 전 키 입력은 버려진다 — 요청이 나갈 때까지 포커스 + Enter 를 다시(이미 나갔으면 단추가 사라져 더 누르지 않는다)
       await expect(async () => {
-        if (judgments.length === 0 && (await btn.count())) {
-          await btn.focus()
-          await page.keyboard.press('Enter')
+        if (judgments.length === 0) {
+          const target = (await skip.isVisible()) ? skip : (await btn.count()) ? btn : null
+          skipUsed = target === skip
+          if (target) {
+            await target.focus()
+            await page.keyboard.press('Enter')
+          }
         }
         expect(judgments.length).toBe(1)
       }).toPass({ timeout: 90_000, intervals: [3_000] })
@@ -117,6 +125,14 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       expect(typeof exposureId === 'number' || typeof exposureId === 'string').toBe(true)
       console.log(`EXPOSURE ${width} ${NAV_ITEM} ${String(exposureId)}`)
       await expect(page.getByTestId('judgment-reveal')).toHaveCount(0)
+      // 바로 해설 보기는 대조를 연다 — 더 깊이로 판단 장면에 돌아온다
+      const contrast = page.getByTestId('pane-contrast')
+      if (skipUsed) await contrast.waitFor({ state: 'visible', timeout: 30_000 })
+      if (skipUsed) {
+        await page.getByTestId('deeper-toggle').click()
+        await page.locator('[data-testid="deeper-scene"][data-scene="judgment"]').click()
+        await expect(contrast).toHaveCount(0)
+      }
       await expect(page.locator('[data-block="analysis:answer"]')).toBeVisible()
 
       // 장면 이동 — 공개 상태 유지 · 새 요청 없음 · 화면 이동은 학습자 조작으로만
@@ -129,7 +145,7 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       // 다른 문항 — 그 문항은 다시 감춤 · 요청 0
       await page.goto(`/csat/item/${NAV_OTHER}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
-      await expect(page.getByTestId('judgment-reveal')).toBeVisible()
+      await expect(page.getByTestId('judge-first').or(page.getByTestId('judgment-reveal'))).toBeVisible()
       expect(await page.content()).not.toMatch(/정답 [①-⑤]/)
       expect(judgments).toHaveLength(1)
 
@@ -145,7 +161,7 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       await fresh.setViewportSize({ width, height: 900 })
       await fresh.goto(`/csat/item/${NAV_ITEM}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await expect(fresh.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
-      await expect(fresh.getByTestId('judgment-reveal')).toBeVisible()
+      await expect(fresh.getByTestId('judge-first').or(fresh.getByTestId('judgment-reveal'))).toBeVisible()
       await fresh.close()
       await page.screenshot({ path: `test-results/judgment-nav-${width}.png` })
     })

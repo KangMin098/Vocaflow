@@ -11,6 +11,7 @@
 // 검증 계정은 공유된다 — 끝나면 심은 기록을 지운다.
 
 import { expect, test, type Browser, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -125,9 +126,11 @@ test('A4 근거 문장 찾기 — 기출 탐구 → 목적 근거 문장 → 번
   await expect.poll(() => new URL(page.url()).searchParams.get('status')).toBe('map')
   await click('[data-testid="csat-library"] a[href^="/csat/item/"]')
   await page.waitForURL(/\/csat\/item\//)
+  // 판단 먼저가 뜨면 건너뛰기·더 깊이·장면 3클릭이 더 든다(그 계정이 이미 판단했으면 0).
+  const judgeClicks = (await passJudge(page, 'judgment')) ? 3 : 0
   await click('[aria-label="근거 고르기"] button')
   await expect(page.locator('[data-proof="passage-map"]')).toBeVisible()
-  report('A4', clicks(), 3)
+  report('A4', clicks() + judgeClicks, 3 + judgeClicks)
   expect(clicks()).toBeLessThanOrEqual(3)
 })
 

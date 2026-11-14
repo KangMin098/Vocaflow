@@ -9,6 +9,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -70,6 +71,7 @@ for (const width of [1280, 1440]) {
 
     // ① 어법 2026#29 — 판단 장면에서 선지 ③ 근거
     await page.goto('/csat/item/2026-29?scene=judgment', { waitUntil: 'domcontentloaded' })
+    await passJudge(page, 'judgment')
     await dropPaper(page)
     await expect(page.getByTestId('paper-crop-frame')).toBeVisible({ timeout: 120_000 })
     await expect(page.getByTestId('paper-underline')).toHaveCount(0)
@@ -113,6 +115,7 @@ for (const width of [1280, 1440]) {
 
     // ② 세트 2026#44 — 선지 ③ = (c) (선지 구조로 연결)
     await page.goto('/csat/item/2026-44?scene=judgment', { waitUntil: 'domcontentloaded' })
+    await passJudge(page, 'judgment')
     await dropPaper(page)
     await expect(page.getByTestId('paper-crop-frame')).toBeVisible({ timeout: 120_000 })
     if (await page.locator('button[data-choice="3"]').count()) {
@@ -126,6 +129,7 @@ for (const width of [1280, 1440]) {
 
     // ③ 함축 2026#21 — 평가 과제 장면에서 밑줄 어구
     await page.goto('/csat/item/2026-21?scene=task', { waitUntil: 'domcontentloaded' })
+    await passJudge(page, 'task')
     await dropPaper(page)
     await expect(page.getByTestId('paper-crop-frame')).toBeVisible({ timeout: 120_000 })
     await expect(page.getByTestId('paper-underline')).toHaveCount(1)

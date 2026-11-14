@@ -9,6 +9,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Browser, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -76,6 +77,7 @@ test.describe('재설계 뒤에만', () => {
 
   test('왼쪽 열 · 도크 · 탭 · 근거 · 상영 · 같은 유형', async ({ browser }) => {
     const page = await open(browser, 'M2706-31')
+    await passJudge(page, 'judgment')
     // 왼쪽 열 — 새 기기다. 개발 서버면 로컬 문제지를 스스로 읽고, 아니면 놓는 칸이 뜬다
     await expect(page.getByRole('complementary', { name: '기출문제 원본' })).toBeVisible()
     await expect(
@@ -179,6 +181,7 @@ test.describe('재설계 뒤에만', () => {
   test('다른 문항에도 같은 골격', async ({ browser }) => {
     for (const slug of ['2025-24', 'M2609-40', '2024-37']) {
       const page = await open(browser, slug)
+      await passJudge(page, 'judgment')
       await expect(page.getByRole('complementary', { name: '기출문제 원본' })).toBeVisible()
       await expect(page.getByRole('group', { name: '강의 도구' })).toBeVisible()
       await expect(page.getByRole('navigation', { name: '탐구 요소' })).toBeVisible()

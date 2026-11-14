@@ -4,6 +4,7 @@
 //   PLAYWRIGHT_BASE_URL=http://localhost:3218 pnpm --filter web exec playwright test csat-rail-paper-resize
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -28,6 +29,7 @@ test('메뉴는 접힌 채 시작하고 표지로 펼친다 · 기출 원문 폭
   await page.evaluate(() => { localStorage.setItem('csat-rail', 'closed'); localStorage.removeItem('csat-paper-w'); localStorage.removeItem('csat-evidence-width') })
 
   await page.goto('/csat/item/2026-38?scene=compare', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'compare')
   await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 90_000 })
   const rail = page.getByTestId('csat-rail')
   await expect(rail).toHaveAttribute('data-collapsed', 'true')
@@ -100,6 +102,7 @@ test('메뉴는 접힌 채 시작하고 표지로 펼친다 · 기출 원문 폭
   await page.screenshot({ path: path.join(SHOTS, 'evidence-resized.png') })
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/csat/item/2026-38?scene=task', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'task')
   await expect(divider).toBeVisible({ timeout: 90_000 })
   await divider.focus()
   const taskWidth = (await evidence.boundingBox())!.width

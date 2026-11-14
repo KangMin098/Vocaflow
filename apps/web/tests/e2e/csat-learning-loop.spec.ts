@@ -14,6 +14,7 @@ import { expect, test, type Browser, type BrowserContext, type Page } from '@pla
 import { mergeDissection } from '../../src/lib/csat/continuity'
 import { emptyDissectionRecord, type DissectionRecord, type Prediction } from '../../src/lib/csat/dissect'
 import type { LearningSession } from '../../src/lib/csat/learning-session'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -138,6 +139,8 @@ async function openItem(p: Probe, slug: string) {
 /** 예측 관문은 없다(F01 · 2026-10-10) — 열자마자 여섯 장면이 잠금 없이 열리고 상영할 수 있다(vNext2 M2) */
 async function expectOpen(page: Page) {
   await expect(page.getByTestId('predict-gate')).toHaveCount(0)
+  // 판단 먼저가 떠 있으면 바로 해설 보기 → 판단 장면(viewed_first 와 같은 뜻)
+  await passJudge(page, 'judgment')
   await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 30_000 })
   // 정답 설계는 제출 없이 한 번 눌러 바로 연다
   await openScene(page, 'judgment')
@@ -227,6 +230,7 @@ test('3 중도 이탈 → 재접속 → 이전 단계 복원', async ({ browser 
   await p.page.reload({ waitUntil: 'domcontentloaded' })
   await expect(p.page.getByTestId('resume-notice')).toContainText('6단계', { timeout: 60_000 })
   await expect(p.page.getByTestId('predict-gate')).toHaveCount(0)
+  await passJudge(p.page)
   // 되살린 차례는 강의 도구 「진행」 에서 본다(작업공간)
   await p.page.getByTestId('tool-run').click()
   await expect(p.page.getByText(/(^|\s)6 \/ \d+/).first()).toBeVisible()
@@ -267,6 +271,7 @@ test('5 기존 기록(세션 없는 옛 확정 · 모르겠어요) → 새 모�
   const server = new FakeServer(seed)
   const p = await device(browser, server)
   await openItem(p, KICE)
+  await passJudge(p.page)
   await expect(p.page.getByTestId('gate-diff')).toBeVisible({ timeout: 30_000 })
   await expect(p.page.getByTestId('predict-gate')).toHaveCount(0)
   await expect(p.page.getByTestId('gate-diff')).toContainText('모르겠어요')
@@ -435,6 +440,7 @@ test('13 v3 일곱 장면 — 옛 장면 주소는 정규형으로 · 수동 이
   const p = await device(browser, server)
   // 옛 `distractor` 링크 → 문항 성립(judgment) · 비선정 선지 구역부터
   await p.page.goto(`/csat/item/${KICE}?scene=distractor`, { waitUntil: 'domcontentloaded' })
+  await passJudge(p.page, 'judgment')
   await expect(p.page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 90_000 })
   await expect(p.page).toHaveURL(/scene=judgment/)
   await expect(p.page).toHaveURL(/judgmentView=options/)

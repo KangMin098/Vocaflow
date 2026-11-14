@@ -10,6 +10,7 @@ import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -61,6 +62,7 @@ for (const width of [1280, 1440]) {
 
     // ① 장면 이동 — 2026#34 일곱 장면 탭을 직접 누른다
     await page.goto('/csat/item/2026-34?scene=task', { waitUntil: 'domcontentloaded' })
+    await passJudge(page, 'task')
     for (const label of ['원문 이해', '문항 성립', '설계 재구성', '기출 비교', '조건부 원리', '학습 정리', '평가 과제']) {
       await page.locator(`[data-testid="dock-scene"][aria-label="${label}"]`).click()
       await expect(page).toHaveURL(/scene=/)
@@ -73,12 +75,14 @@ for (const width of [1280, 1440]) {
     // ② 순서 · 어법 · 도표 — 문항 성립 장면이 열리고 넘침이 없다
     for (const slug of ['2026-36', '2026-29', '2026-25']) {
       await page.goto(`/csat/item/${slug}?scene=judgment`, { waitUntil: 'domcontentloaded' })
+      await passJudge(page, 'judgment')
       await expect(page.getByTestId('v3-judgment')).toBeVisible({ timeout: 60_000 })
       await noOverflow(page, slug)
     }
 
     // ③ 삽입 2026#38 — 학습 지도에서 온 맥락(from=map)으로 비교 장면
     await page.goto('/csat/item/2026-38?scene=compare&from=map', { waitUntil: 'domcontentloaded' })
+    await passJudge(page, 'compare')
     await expect(page.getByTestId('item-back-map')).toBeVisible()
     const list = page.getByTestId('v3-pair-list')
     await expect(list).toBeVisible({ timeout: 60_000 })

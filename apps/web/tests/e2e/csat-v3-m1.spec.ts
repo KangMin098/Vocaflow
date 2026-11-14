@@ -12,6 +12,7 @@ import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
 
 const USER = {
   email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
@@ -97,6 +98,7 @@ for (const width of [1280, 1440]) {
     expect(chipHref).toContain(`ret=${encodeURIComponent(`${browseUrl.pathname}${browseUrl.search}`)}`)
     await chip.click()
     await page.waitForURL(/\/csat\/item\//)
+    await passJudge(page)
     // 문항 안에서 장면을 옮겨도 ret 는 남는다
     await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 90_000 })
     await page.locator('[data-testid="dock-scene"][aria-label="문항 성립"]').click()
@@ -132,6 +134,7 @@ for (const width of [1280, 1440]) {
     const taskKey = await page.locator('[data-testid="home-map"] [data-task]').first().getAttribute('data-task')
     expect(taskKey).toBeTruthy()
     await page.goto(`/csat/item/2026-34?scene=task&from=map&task=${encodeURIComponent(taskKey!)}`, { waitUntil: 'domcontentloaded' })
+    await passJudge(page, 'task')
     await expect(page.getByTestId('item-back-map')).toHaveAttribute('href', `/csat?from=item&item=2026-34&task=${encodeURIComponent(taskKey!)}`, { timeout: 90_000 })
     // 장면을 옮겨도 task 는 남는다
     await page.locator('[data-testid="dock-scene"][aria-label="원문 이해"]').click()
@@ -169,6 +172,7 @@ for (const width of [1280, 1440]) {
     // 서가에서 들어온 문항의 비교 상대 링크도 서가 조건(ret)을 잇는다
     const shelf = '/csat/browse?need=killer'
     await page.goto(`/csat/item/2026-38?scene=compare&ret=${encodeURIComponent(shelf)}`, { waitUntil: 'domcontentloaded' })
+    await passJudge(page, 'compare')
     await expect(page.getByTestId('v3-pair-list')).toBeVisible({ timeout: 60_000 })
     await page.getByTestId('v3-pair-option').first().click()
     const other = await page.getByTestId('v3-pair-go-other').getAttribute('href')
