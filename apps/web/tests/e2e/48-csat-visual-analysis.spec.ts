@@ -15,7 +15,9 @@ for (const width of [1280, 1440, 1728]) test(`출제 구조 양방향 탐색 ${w
   //   지도 홈이 서고 해부(출제 구조) 진입이 열려 있는지만 본다. 아래 해부 화면의 출제 구조 양방향 탐색은 그대로 검사한다.
   await page.goto('/csat')
   await expect(page.getByTestId('csat-home')).toBeVisible({ timeout: 90000 })
-  await expect(page.getByTestId('home-start')).toHaveAttribute('href', '/csat/dissect')
+  // 2026-11-14 — 「처음이라면」은 시작 묶음(오늘 할 일 구역)으로 간다. 3문항 해부는 「기출 해부」 메뉴
+  await expect(page.getByTestId('home-start')).toHaveAttribute('href', '/csat#csat-today')
+  await expect(page.locator('[data-menu="dissect"]')).toHaveAttribute('href', '/csat/dissect')
   await page.screenshot({ path: info.outputPath('home-fold.png') })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
   expect(errors).toEqual([])

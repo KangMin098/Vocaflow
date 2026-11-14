@@ -29,6 +29,8 @@ describe('오늘 할 일 패널', () => {
     const h = html(ok({ starter: { short: false, items: [{ href: '/csat/item/2024-20', title: '2024학년도 수능 20번', sub: '필자 주장' }, { href: '/csat/item/2023-31', title: '2023학년도 수능 31번', sub: '빈칸 추론' }] } }))
     expect(h).toContain('data-state="starter"')
     expect(h).toContain('혼자 풀어 볼 2문항')
+    expect(h).toContain('id="csat-today"')
+    expect(h).not.toContain('처음이라면')
     expect(h).toContain('시험 답안 넣기')
   })
   it('묶음을 못 채웠으면 그렇다고 말한다', () => {

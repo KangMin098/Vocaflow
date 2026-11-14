@@ -2,9 +2,13 @@
 //
 // `/csat` 첫 화면 「오늘 할 일」의 서버 조회 — 기출 풀이 기록 · 해설 열람 원장 · 평가원 공개 문항 목록을 읽어 today.ts 에 넘긴다.
 //   · 시험 기록도 기출 풀이도 없는 학습자에게는 **시작 묶음**(diagnosis/starter-set · 평가원 6~8문항)을 낸다.
-//   · 문항 후보는 평가원 공개 문항만(판단 먼저 화면이 여는 범위 — attempts/entry judgeFirstInScope). 학력평가는 권리 결정 전이라 넣지 않는다.
+//   · 문항 후보는 「판단 먼저」 화면이 받는 평가원 공개 문항만(attempts/entry judgeFirstInScope · 판단 도구 대상 문항 제외).
+//     학력평가는 권리 결정 전이라 넣지 않는다.
 //   · 보류 시험(embargo)의 문항은 후보에서 뺀다. 최근 RESERVED_EXAMS 회차는 재평가용으로 남겨 두고 내밀지 않는다.
-//   · 응시자 정답률은 시작 묶음을 고르는 데만 쓰고 반환값에 싣지 않는다(공통 계약 §6).
+//   · 재확인 · 적용 문항은 트랙 A 의 pickApplyCandidate(같은 유형 · 비슷한 정답률 구간 · 다른 지문)로 고른다.
+//     검수된 비교 쌍은 문항 화면(A)이 대조 직후에 권한다 — 여기서는 유형 후보만 쓴다.
+//   · 틀린 문항의 먼저 볼 순서 = 목표 기준 「맞혀야 했던 문항」 먼저, 그 안에서 응시자 정답률 높은 순(시험 요약과 같은 규칙).
+//   · 응시자 정답률은 고르고 정렬하는 데만 쓰고 반환값에 싣지 않는다(공통 계약 §6).
 // 조회 실패는 error 로 알린다 — 「할 일 없음」으로 바꾸지 않는다.
 
 import 'server-only'
@@ -12,7 +16,10 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { embargoedExamIds } from '@/lib/csat/embargo-gate'
+import { judgmentToolInScope } from '@/lib/csat/judgment/pilot'
 
+import { pickApplyCandidate, rateBand } from '../attempts/apply-candidate'
+import { judgeFirstInScope } from '../attempts/entry'
 import { loadItemAnswers } from '../attempts/item-answer'
 import type { ExposureRow } from '../bridge/exposure-consumer'
 import { selectByChunks, selectSmall } from '../diagnosis/fetch'
@@ -20,7 +27,8 @@ import { pickStarterSet, type StarterCandidate } from '../diagnosis/starter-set'
 import { toItemSlug } from '../item-slug'
 
 import type { MapPageData } from './load'
-import { todayList, unseenPicker, type TodayEntry, type TodayKind, type TodayStep } from './today'
+import { splitMust, type RefItem } from './target'
+import { todayList, type TodayEntry, type TodayKind, type TodayStep } from './today'
 import { composeV4 } from './v4/compose'
 import { taskOf } from './v4/definition'
 import { ranksOf } from './v62/rank'
@@ -53,6 +61,36 @@ export type CsatToday =
 interface ItemRow { id: string; exam_id: string; no: number; type_id: string | null }
 interface ExamRow { id: string; label: string; exam_year: number | null; month: number | null }
 
+/**
+ * 틀린 문항의 먼저 볼 순서(순수) — 회차마다 목표 기준 「맞혀야 했던 문항」(splitMust · 정답표 45문항 · 100점일 때만)을 앞에,
+ * 그 안에서 응시자 정답률 높은 순. 정답률이 없는 문항은 뒤. 반환값은 순번뿐이다.
+ */
+export function wrongPriority(
+  wrongRefs: readonly string[],
+  rate: ReadonlyMap<string, number>,
+  keysByExam: Readonly<Record<string, readonly { no: number; points: number }[]>>,
+  goal: number | null,
+): Record<string, number> {
+  const must = new Set<string>()
+  if (goal !== null) {
+    for (const exam of new Set(wrongRefs.map((r) => r.split('#')[0]))) {
+      const keys = keysByExam[exam] ?? []
+      if (keys.length !== 45 || keys.reduce((s, k) => s + k.points, 0) !== 100) continue
+      const ref: RefItem[] = keys.map((k) => ({ examId: exam, no: k.no, points: k.points, errorRate: rate.has(`${exam}#${k.no}`) ? 1 - (rate.get(`${exam}#${k.no}`) as number) : null }))
+      for (const key of splitMust(ref, goal).must) must.add(key)
+    }
+  }
+  const ranked = [...new Set(wrongRefs)].sort((a, b) => {
+    const ra = rate.get(a)
+    const rb = rate.get(b)
+    return (must.has(a) ? 0 : 1) - (must.has(b) ? 0 : 1)
+      || (ra === undefined ? 1 : 0) - (rb === undefined ? 1 : 0)
+      || (rb ?? 0) - (ra ?? 0)
+      || a.localeCompare(b)
+  })
+  return Object.fromEntries(ranked.map((r, i) => [r, i]))
+}
+
 export async function loadCsatToday(
   db: SupabaseClient,
   userId: string,
@@ -71,18 +109,29 @@ export async function loadCsatToday(
     if (loaded.status !== 'ok' || exposures === null) return { status: 'error' }
     // Reveal Gate — 보류 시험은 후보에서 뺀다(판정 실패면 전부 보류로 돌아와 후보가 비고, 아래에서 「자료 준비 중」으로 남는다)
     const held = await embargoedExamIds(exams.map((e) => e.id))
-    const open = exams.filter((e) => !held.has(e.id))
+    const open = exams.filter((e) => !held.has(e.id) && judgeFirstInScope(e.id))
     const heldAt = new Map(open.map((e) => [e.id, (e.exam_year ?? 0) * 100 + (e.month ?? 0)]))
     const labelOf = new Map(exams.map((e) => [e.id, e.label]))
     const reserved = new Set([...open].sort((a, b) => (heldAt.get(b.id) ?? 0) - (heldAt.get(a.id) ?? 0) || a.id.localeCompare(b.id)).slice(0, RESERVED_EXAMS).map((e) => e.id))
-    const items = await selectByChunks<ItemRow>(open.map((e) => e.id), 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public')
-    const typeOf = new Map(items.map((i) => [i.id, i.type_id]))
+    const openIds = open.map((e) => e.id)
+    const [allItems, stats] = await Promise.all([
+      selectByChunks<ItemRow>(openIds, 20, (chunk) => db.from('csat_items_public').select('id, exam_id, no, type_id').eq('in_scope', true).gte('no', 18).in('exam_id', chunk), 'csat_items_public'),
+      selectByChunks<{ exam_id: string; no: number; correct_rate: number | string | null }>(openIds, 20, (chunk) => db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).gte('no', 18).in('exam_id', chunk), 'csat_item_response_stats'),
+    ])
+    const typeOf = new Map(allItems.map((i) => [i.id, i.type_id]))
+    // 「판단 먼저」 화면이 받는 문항만 내민다(판단 도구 대상 문항은 다른 화면이 연다)
+    const items = allItems.filter((i) => !judgmentToolInScope(i.type_id, i.id))
+    const rate = new Map<string, number>()
+    for (const s of stats) {
+      const r = s.correct_rate === null ? NaN : Number(s.correct_rate)
+      if (Number.isFinite(r) && r >= 0 && r <= 1) rate.set(`${s.exam_id}#${s.no}`, r)
+    }
 
     const answers = loaded.answers
     const sessions = map?.v4?.sessions ?? []
     const takenExams = new Set(sessions.map((s) => s.examId))
     // 이미 본 문항 — 푼 문항 · 해설을 연 문항 · 시험지로 푼 회차의 문항
-    const seen = new Set<string>([...answers.map((a) => a.itemRef), ...exposures.map((e) => e.itemRef), ...items.filter((i) => takenExams.has(i.exam_id)).map((i) => i.id)])
+    const seen = new Set<string>([...answers.map((a) => a.itemRef), ...exposures.map((e) => e.itemRef), ...allItems.filter((i) => takenExams.has(i.exam_id)).map((i) => i.id)])
     const title = (ref: string) => { const [exam, no] = ref.split('#'); return `${labelOf.get(exam) ?? exam} ${no}번` }
     const typeName = (ref: string) => { const t = typeOf.get(ref); return t ? typeNames[t] ?? null : null }
 
@@ -96,22 +145,37 @@ export async function loadCsatToday(
       }
     }
 
-    const list = todayList({
-      now,
-      answers,
-      exposures,
-      unseenFor: unseenPicker(items.map((i) => ({ itemRef: i.id, typeId: i.type_id, passageKey: null, held: heldAt.get(i.exam_id) ?? 0 })), { typeOf: (r) => typeOf.get(r) ?? null, passageOf: () => null, seen, reservedExamIds: reserved }),
-      steps,
-    })
+    // 재확인 · 적용 문항 — 같은 유형 · 비슷한 정답률 구간 · 다른 지문(A 의 규칙). 최근 회차부터, 남겨 둘 회차는 뺀다
+    const byType = new Map<string, { id: string; band: ReturnType<typeof rateBand> }[]>()
+    for (const i of [...items].sort((a, b) => (heldAt.get(b.exam_id) ?? 0) - (heldAt.get(a.exam_id) ?? 0) || a.id.localeCompare(b.id))) {
+      if (!i.type_id || reserved.has(i.exam_id)) continue
+      byType.set(i.type_id, [...(byType.get(i.type_id) ?? []), { id: i.id, band: rateBand(rate.get(i.id)) }])
+    }
+    const given = new Set<string>()
+    const unseenFor = (src: string): string | null => {
+      const type = typeOf.get(src)
+      if (!type) return null
+      const pick = pickApplyCandidate({ current: { id: src, band: rateBand(rate.get(src)) }, pairs: [], siblings: byType.get(type) ?? [], seen: new Set([...seen, ...given]), held: new Set(), eligible: () => true })
+      if (!pick) return null
+      given.add(pick.id)
+      return pick.id
+    }
+
+    // 틀린 문항의 먼저 볼 순서 — 정답표는 틀린 문항이 있는 회차만 읽는다
+    const wrongRefs = answers.filter((a) => a.phase === 'practice' && !a.isCorrect).map((a) => a.itemRef)
+    const wrongExams = [...new Set(wrongRefs.map((r) => r.split('#')[0]))]
+    const keyRows = wrongExams.length ? await selectByChunks<{ exam_id: string; no: number; points: number }>(wrongExams, 20, (chunk) => db.from('csat_dx_answer_key').select('exam_id, no, points').in('exam_id', chunk), 'csat_dx_answer_key') : []
+    const keysByExam: Record<string, { no: number; points: number }[]> = {}
+    for (const k of keyRows) (keysByExam[k.exam_id] ??= []).push({ no: k.no, points: k.points })
+    const priority = wrongPriority(wrongRefs, rate, keysByExam, map?.model.goalSet ? map.model.goal : null)
+
+    const list = todayList({ now, answers, exposures, priority, unseenFor, steps })
     const rowOf = (e: TodayEntry): TodayRow => e.kind === 'step'
       ? { kind: e.kind, href: e.href, title: taskOf(e.task as string).name, sub: e.label ?? null }
       : { kind: e.kind, href: e.href, title: title(e.targetRef ?? (e.itemRef as string)), sub: typeName(e.itemRef as string) }
 
     let starter: Extract<CsatToday, { status: 'ok' }>['starter'] = null
     if (sessions.length === 0 && answers.length === 0) {
-      const usable = open.filter((e) => !reserved.has(e.id)).map((e) => e.id)
-      const stats = await selectByChunks<{ exam_id: string; no: number; correct_rate: number | string | null }>(usable, 20, (chunk) => db.from('csat_item_response_stats').select('exam_id, no, correct_rate').eq('verified', true).gte('no', 18).in('exam_id', chunk), 'csat_item_response_stats')
-      const rate = new Map(stats.map((s) => [`${s.exam_id}#${s.no}`, Number(s.correct_rate)]))
       const candidates: StarterCandidate[] = items.flatMap((i) => (i.type_id && rate.has(i.id) ? [{ itemRef: i.id, examId: i.exam_id, no: i.no, typeId: i.type_id, held: heldAt.get(i.exam_id) ?? 0, correctRate: rate.get(i.id) as number }] : []))
       const set = pickStarterSet(candidates, { reservedExamIds: reserved, seenItemRefs: seen })
       starter = { items: set.items.map((x) => ({ href: `/csat/item/${toItemSlug(x.itemRef)}`, title: title(x.itemRef), sub: typeNames[x.typeId] ?? null })), short: set.short }
