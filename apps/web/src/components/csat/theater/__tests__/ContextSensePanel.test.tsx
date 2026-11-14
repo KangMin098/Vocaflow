@@ -11,8 +11,8 @@ const html = renderToStaticMarkup(
 )
 
 describe('ContextSensePanel', () => {
-  it('첫 화면은 「직접 확인하기」 하나 — 선택지 · 정답 표시 없음', () => {
-    expect(html).toContain('직접 확인하기')
+  it('첫 화면은 「혼자 풀어 보기」 하나 — 선택지 · 정답 표시 없음', () => {
+    expect(html).toContain('혼자 풀어 보기')
     expect(html).not.toMatch(/data-misfit|data-sense|정답|misfit|correct/)
     expect(html).toContain('data-task="contextual-sense"')
   })

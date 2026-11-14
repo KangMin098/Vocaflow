@@ -27,7 +27,7 @@ describe('판단 먼저 — 화면 계약', () => {
   })
 
   it('건너뛰기는 viewed_first 공개만 남기고 시도를 보내지 않는다', () => {
-    const skip = between(theater, 'const skipJudge = () => {', 'const submitJudge = async')
+    const skip = between(theater, 'const skipJudge = (via:', 'const submitJudge = async')
     expect(skip).toContain("revealSession(r, id, 'viewed_first'")
     expect(skip).toContain("help: 'viewed_first'")
     expect(skip).not.toContain('fetch(')

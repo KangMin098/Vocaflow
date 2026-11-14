@@ -63,7 +63,7 @@ export function EvidencePanel({ slug, principle, why, taskKey, sentenceCount }: 
       <p className="mt-2 text-sm leading-relaxed text-[var(--t2)]">{why}</p>
       {!open ? (
         <button type="button" className={`${BTN} mt-4 border-[var(--p)] font-medium text-[var(--p)]`} onClick={() => { setOpen(true); started.current = performance.now() }}>
-          직접 확인하기
+          혼자 풀어 보기
         </button>
       ) : (
         <div className="mt-5 grid gap-5" data-testid="principle-task">

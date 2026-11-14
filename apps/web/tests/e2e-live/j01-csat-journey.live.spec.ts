@@ -138,7 +138,7 @@ test.describe('J01 V0 live — 지도 → 직접 확인 → 서버 채점 → �
         await expect(panel).toBeVisible({ timeout: 90_000 })
         const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ')
         expect(/[A-Za-z ,.'’-]{200,}/.test(text), '지문 원문이 화면에 실렸다').toBe(false)
-        await panel.getByRole('button', { name: '직접 확인하기' }).click()
+        await panel.getByRole('button', { name: '혼자 풀어 보기' }).click()
         const task = page.getByTestId('principle-task')
         await expect(task).toBeVisible()
         const n = await task.locator('[data-claim]').count()

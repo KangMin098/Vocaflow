@@ -40,7 +40,10 @@ export function JudgeFirst({
   onSubmit,
   onSkip,
   onSentence,
+  paperReady = false,
 }: {
+  /** 왼쪽 원문 열에 기기 문제지의 글자가 떠 있나 — 떠 있으면 짚은 문장이 원문 위에 표시된다 */
+  paperReady?: boolean
   /** 문장 길이들(지도) — 막대 폭만 쓴다. 비어 있으면 근거 문장 칸이 없다 */
   sentences: number[]
   /** 시험 기록에서 고른 답(서버가 본인 회차에서 읽은 값) */
@@ -109,6 +112,10 @@ export function JudgeFirst({
               </button>
             ))}
           </div>
+          {/* 막대에는 번호와 길이뿐이다 — 어느 문장인지 알 길을 한 줄로 알린다(트랙 B 화면 확인 2026-11-14) */}
+          <p className={`${styles.judgeHint} break-keep`} data-testid="judge-hint" data-paper={paperReady}>
+            {paperReady ? '번호를 누르면 왼쪽 원문에서 그 문장이 표시돼요.' : '번호는 지문의 문장 순서예요. 왼쪽에 문제지가 열리면 누른 문장이 원문에 표시돼요.'}
+          </p>
         </fieldset>
       ) : null}
 

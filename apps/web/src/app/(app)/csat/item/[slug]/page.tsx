@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const { item } = await loadCsatItemExplain(fromItemSlug(slug))
   return {
-    title: item ? `${item.exam_label} ${item.no}번 해설 — 기출` : '기출 문항 해설',
+    title: item ? `${item.exam_label} ${item.no}번 — 기출` : '기출 문항',
     description: '근거가 지문의 어디에 있고 오답이 어떻게 만들어졌는지 차례로 봅니다.',
   }
 }
