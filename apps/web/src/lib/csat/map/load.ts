@@ -24,8 +24,9 @@ import { loadPracticePool, practiceHrefsBeyond } from '../../knowledge/practice-
 import { anchorGate, isTransferRole, loadMapPracticeLinks, parseItemTaskRef, type MapPracticeLink } from '../../knowledge/product-server'
 import { toItemSlug } from '../item-slug'
 import type { AsIsSession } from './v4/as-is'
+import { loadOtherModuleEffort, type OtherModuleEffort } from './v4/effort-load'
 import type { PastItemAnswer, PastItemTarget } from './v4/past-item-evidence'
-import { loadPastItems, loadPastItemTargets, type PastItemsRead } from './v4/past-item-load'
+import { loadPastItems, loadPastItemTargets, setMapServerPool, type MapServerPool, type PastItemsRead } from './v4/past-item-load'
 import { loadSavedPlansOrUnavailable, type SavedPlans } from './v4/plan-store'
 import { scopeCandidates, type GoalVersion, type ScopeCandidate, type ScopeStatus, type GoalExam } from './v62/target-goal'
 import { examScopeOf, outcomeCandidateOf } from './v62/goal-outcome'
@@ -120,6 +121,8 @@ export interface MapV4Input {
   pastItemsRead?: 'ok' | 'error' | 'held'
   /** 항목 id → 아직 안 본 기출 문항(「다음 행동」용 · 평가원 공개 문항만). 조회 실패 · 보류 기록 학습자면 없다 */
   pastItemTargets?: Record<string, PastItemTarget[]>
+  /** 다른 모듈의 수행량(단어 복습 횟수 · 구문 연습 기록 수) — 판정 근거가 아니다. 조회 실패면 없다 */
+  otherEffort?: OtherModuleEffort
   /** 목표 계산 기준 시험(평가원 최근 N회)의 전 문항 — splitMust 입력 */
   refItems: RefItem[]
   /** 확인 과제 키 → 확인 묶음 밖에서 같은 과제로 적용할 수 있는 활성 문항 수 */
@@ -532,12 +535,16 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     raw: trendRawById.get(r.id) ?? r.raw_score, grade: r.grade, diagnosable: r.diagnosable, examReady: r.ready, examScope: r.examScope, mode: r.mode ?? null,
   }))
   // 기출 풀이 근거 · 항목별 안 본 문항 — 여기서 시작해 두고 아래의 다른 조회와 함께 돈다(끝에서 기다린다). 보류 기록 학습자는 관찰값과 같은 이유로 읽지 않는다(Reveal Gate)
-  const pastPromise: Promise<{ read: PastItemsRead; targets: Record<string, PastItemTarget[]> | null }> = heldUser
-    ? Promise.resolve({ read: { status: 'ok', items: [] }, targets: null })
+  const pastPromise: Promise<{ read: PastItemsRead; targets: Record<string, PastItemTarget[]> | null; pool: MapServerPool | null }> = heldUser
+    ? Promise.resolve({ read: { status: 'ok', items: [] }, targets: null, pool: null })
     : loadPastItems(db as SupabaseClient, userId, v4Sessions, { passageKeys: (refs) => loadPassageKeys(db, refs) })
-      .then(async (read) => ({ read, targets: read.status === 'ok' ? await loadPastItemTargets(db as SupabaseClient, userId, v4Sessions, read.items) : null }))
+      .then(async (read) => {
+        const t = read.status === 'ok' ? await loadPastItemTargets(db as SupabaseClient, userId, v4Sessions, read.items) : null
+        return { read, targets: t?.targets ?? null, pool: t && read.status === 'ok' && read.answers ? { ...t.pool, answers: read.answers } : null }
+      })
   // 아래 조회가 먼저 던져도 처리되지 않은 거부로 남지 않게
   pastPromise.catch(() => undefined)
+  const effortPromise = loadOtherModuleEffort(db as SupabaseClient, userId)
   const outcomeCandidate = goalVersion ? outcomeCandidateOf(goalVersion, v4Sessions.map(s => ({ ...s, examScope: s.examScope ?? null })), now.toISOString()) : null
   // The bound final assessment is judged on its own date; a later record must not leave its exposure unchecked.
   const bound = goalVersion && finalAssessment.status === 'ok' && finalAssessment.binding ? finalAssessment.binding.date : null
@@ -681,10 +688,11 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     transferItems[key] = new Set(transferTargets[key].map(l => l.passageKey)).size
   }
 
-  const { read: pastItemsRead, targets: pastItemTargets } = await pastPromise
+  const { read: pastItemsRead, targets: pastItemTargets, pool: serverPool } = await pastPromise
+  const otherEffort = await effortPromise
 
   const managedMap = await readLearnerCatalog(db as SupabaseClient).catch(() => ({ status: 'error' as const, catalog: null }))
-  return {
+  const out: MapPageData = {
     managedMap,
     now: now.toISOString(),
     // 관찰값을 싣지 않은 이유 — 보류 시험 기록(held) · 판정 실패(failed). 화면이 「기록 없음」 으로 오해하지 않게(v3 M1)
@@ -694,6 +702,7 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
       ...(pastItemsRead.status === 'ok' && !heldUser ? { pastItems: pastItemsRead.items } : {}),
       pastItemsRead: heldUser ? 'held' : pastItemsRead.status,
       ...(pastItemTargets ? { pastItemTargets } : {}),
+      ...(otherEffort ? { otherEffort } : {}),
       proxyCovers: snap ? (ev?.trend ?? []).map((t) => t.sessionId) : [],
       refItems: examIds.flatMap((id) => itemsByExam[id]),
       transferItems,
@@ -727,6 +736,9 @@ export async function loadMapPage(db: Db, userId: string, now: Date): Promise<Ma
     practiceNext,
     records,
   }
+  // 같은 요청의 다른 서버 조회가 다시 읽지 않게(화면으로는 가지 않는다)
+  if (serverPool) setMapServerPool(out, serverPool)
+  return out
 }
 
 type SessionRow = { id: string; exam_id: string; taken_at: string; created_at: string; raw_score: number | null; grade: number | null; mode?: AsIsSession['mode'] }
