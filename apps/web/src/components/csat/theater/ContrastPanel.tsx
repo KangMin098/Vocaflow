@@ -203,3 +203,49 @@ export function ApplyNextLink({ phase, next, selfSlug, srcSlug, carry }: { phase
     </p>
   )
 }
+
+/**
+ * 더 깊이(설계서 §3-5) — 대조 · 기준 한 줄 · 적용 아래의 접힌 영역. 이 문항에 자료가 있는 장면과 한눈에 분석 · 강의로 가는 길만 둔다.
+ * 처음에는 접혀 있다. 고르면 기존 장면 화면으로 나간다(대조로는 판 머리의 「대조로 돌아가기」).
+ */
+export function DeeperMenu({ open, onOpen, scenes, onScene, onOverview, onLecture }: {
+  open: boolean
+  onOpen: (open: boolean) => void
+  scenes: readonly { id: string; label: string }[]
+  onScene: (id: string) => void
+  onOverview: () => void
+  /** 강의가 없는 문항이면 null */
+  onLecture: (() => void) | null
+}) {
+  if (!scenes.length && !onLecture) return null
+  return (
+    <section className={styles.deeper} data-testid="deeper-menu">
+      <button type="button" className={styles.contrastFold} aria-expanded={open} onClick={() => onOpen(!open)} data-testid="deeper-toggle">
+        {open ? '더 깊이 접기' : '더 깊이'}
+      </button>
+      {open ? (
+        <ul className={styles.deeperList}>
+          {scenes.map((s) => (
+            <li key={s.id}>
+              <button type="button" onClick={() => onScene(s.id)} data-testid="deeper-scene" data-scene={s.id}>
+                {s.label}
+              </button>
+            </li>
+          ))}
+          <li>
+            <button type="button" onClick={onOverview} data-testid="deeper-overview">
+              한눈에 분석
+            </button>
+          </li>
+          {onLecture ? (
+            <li>
+              <button type="button" onClick={onLecture} data-testid="deeper-lecture">
+                강의
+              </button>
+            </li>
+          ) : null}
+        </ul>
+      ) : null}
+    </section>
+  )
+}

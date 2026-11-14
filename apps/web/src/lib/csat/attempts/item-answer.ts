@@ -56,7 +56,9 @@ export type LoadItemAnswers =
 
 const CHOICES = new Set([1, 2, 3, 4, 5])
 const PHASES = new Set<ItemAnswerPhase>(['practice', 'transfer', 'delayed'])
-const LIMIT = 2000
+/** 서버가 한 번에 주는 최대 행 수(PostgREST 기본 상한) — 그 단위로 끊어 끝까지 읽는다 */
+const PAGE = 1000
+const MAX_PAGES = 30
 
 type Row = Record<string, unknown>
 
@@ -85,14 +87,31 @@ export function parseItemAnswerResponse(v: unknown): ItemAnswerResponse | null {
  * 합성 제외는 여러 학습자를 모으는 지표 조회(A7)에서 한다.
  * 뷰의 timing_uncertain 은 거르지 않는다 — 제출 라우트가 시도를 저장한 **뒤에만** 해설을 내보내므로(같은 요청 · 서버 순서)
  * 해설 열람이 판단 직후 2분 안에 찍히는 것이 정상 경로다. 「이미 본 문항」 은 라우트가 저장 전에 거른다(answer-server priorExposure).
- * TODO(A6): 2000건 상한을 페이지 조회로 바꾼다 — 지금은 상한에 닿으면 error.
+ * 첫 시도 목록은 고유 키(attempt_id) 커서로 끝까지 읽는다(2026-11-14 A6 — 예전의 2,000건 상한은 실제로는 서버의 1,000행 상한에 걸려
+ * 기록이 많은 학습자에게 늘 error 였다). OFFSET 을 쓰지 않는다. 30쪽(3만 건)을 넘으면 error.
  */
 export async function loadItemAnswers(db: SupabaseClient, userId: string): Promise<LoadItemAnswers> {
-  const first = await db.from('learning_first_attempts')
-    .select('attempt_id, item_ref, phase, is_correct, help_level, answered_at', { count: 'exact' })
-    .eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY).limit(LIMIT)
-  if (first.error || !Array.isArray(first.data) || first.count !== first.data.length || first.data.length >= LIMIT) return { status: 'error' }
-  const rows = (first.data as Row[]).filter((r) => r.help_level === 'independent'
+  const all: Row[] = []
+  let cursor: string | number | null = null
+  let done = false
+  for (let page = 0; page < MAX_PAGES && !done; page++) {
+    let q = db.from('learning_first_attempts')
+      .select('attempt_id, item_ref, phase, is_correct, help_level, answered_at')
+      .eq('user_id', userId).eq('task_key', ITEM_ANSWER_TASK_KEY)
+    if (cursor != null) q = q.gt('attempt_id', cursor)
+    const res = await q.order('attempt_id', { ascending: true }).limit(PAGE)
+    if (res.error || !Array.isArray(res.data)) return { status: 'error' }
+    const got = res.data as Row[]
+    all.push(...got)
+    if (got.length < PAGE) done = true
+    else {
+      const last = got[got.length - 1].attempt_id
+      if (typeof last !== 'string' && typeof last !== 'number') return { status: 'error' }
+      cursor = last
+    }
+  }
+  if (!done) return { status: 'error' }
+  const rows = all.filter((r) => r.help_level === 'independent'
     && typeof r.item_ref === 'string' && PHASES.has(r.phase as ItemAnswerPhase) && typeof r.is_correct === 'boolean')
   if (rows.length === 0) return { status: 'ok', answers: [] }
   const ids = rows.map((r) => String(r.attempt_id))
