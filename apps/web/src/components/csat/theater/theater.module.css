@@ -954,3 +954,12 @@
 .judgePrior b { font-weight: 600; color: var(--t1); }
 .judgePrior button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); font-size: 12.5px; color: var(--t1); }
 .judgePrior button:hover:not(:disabled) { border-color: var(--t3); }
+
+/* ── 더 깊이(2026-11-14) — 대조 아래의 접힌 영역 ── */
+.deeper { padding-top: 10px; border-top: 1px solid var(--bd); }
+.deeperList { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.deeperList button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); font-size: 12.5px; color: var(--t1);
+}
+.deeperList button:hover { border-color: var(--t3); }

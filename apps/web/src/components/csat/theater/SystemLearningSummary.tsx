@@ -28,7 +28,7 @@ export function SystemLearningSummary({
   onShowEvidence?: (sentences: number[], key: string) => void
   initialEvidenceKey?: string
 }) {
-  const { relation, units, principle, evidence, checks, next } = summary
+  const { relation, units, principle, evidence, checks, next, disclosed } = summary
   const [stage, setStage] = useState(0)
   const [pick, setPick] = useState<string | null>(() => evidence.find((e) => `summary:${e.key}` === initialEvidenceKey)?.key ?? null)
   const [condition, setCondition] = useState<{ kind: 'applies' | 'limit'; index: number } | null>(null)
@@ -89,7 +89,7 @@ export function SystemLearningSummary({
                 </div>
                 {selected?.sentences.length && onShowEvidence ? <p className={styles.summaryHint}>근거 판에서도 같은 문장을 짚었어요. 다른 선택지와 번갈아 살펴보세요.</p> : null}
               </>
-            ) : <p className={styles.summaryEmpty}>이 문항의 검수된 오답 설명을 준비 중이에요. 준비된 원리는 조건 비교에서 살펴볼 수 있어요.</p>}
+            ) : <p className={styles.summaryEmpty} data-testid="summary-evidence-empty" data-state={disclosed ? 'none' : 'withheld'}>{disclosed ? '이 문항의 검수된 오답 설명을 준비 중이에요. 준비된 원리는 조건 비교에서 살펴볼 수 있어요.' : '오답 설명은 정답을 정하는 내용이라 가려 두었어요. 정답을 확인하면 여기에 보여요.'}</p>}
             <button type="button" className={styles.summaryContinue} onClick={() => changeStage(1)}>이번에는 원리의 경계 보기 <ArrowRight size={16} aria-hidden="true" /></button>
           </div>
         ) : stage === 1 ? (
@@ -114,7 +114,7 @@ export function SystemLearningSummary({
                   <span>{condition ? '검수된 조건의 구분을 살펴보는 탐색이에요. 정오나 숙달을 판정하지 않아요.' : '한쪽을 짚은 뒤 반대쪽도 살펴보면 원리의 경계가 드러나요.'}</span>
                 </div>
               </>
-            ) : <p className={styles.summaryEmpty}>이 문항의 검수된 원리는 준비 중이에요.</p>}
+            ) : <p className={styles.summaryEmpty} data-testid="summary-principle-empty" data-state={disclosed ? 'none' : 'withheld'}>{disclosed ? '이 문항의 검수된 원리는 준비 중이에요.' : '이 문항의 원리는 정답을 확인한 뒤에 보여요.'}</p>}
             <div className={styles.summaryFooter}>
               {canKeep ? <button type="button" onClick={onKeep} disabled={kept} data-testid="summary-keep"><BookOpen size={16} aria-hidden="true" />{kept ? '내 원리에 보관됨' : '이 원리 보관'}</button> : null}
               <button type="button" className={styles.summaryContinue} onClick={() => changeStage(2)}>준비된 활동으로 이어가기 <ArrowRight size={16} aria-hidden="true" /></button>
@@ -124,7 +124,7 @@ export function SystemLearningSummary({
           <div data-testid="summary-next">
             <h3>살펴본 관계를 직접 확인해 볼까요?</h3>
             <div className={styles.summaryReadiness} data-testid="summary-checks" data-readiness={checks.readiness}>
-              {checks.readiness === 'prepared' ? <><b>준비된 확인 과제 {checks.count}개</b><p>정답 · 근거 · 피드백이 갖춰진 과제로 이어가요.</p></> : <p role="status" data-testid="summary-checks-preparing">확인 과제 준비 중 — 아직 정답과 피드백이 갖춰진 확인 과제가 없어요.</p>}
+              {checks.readiness === 'prepared' ? <><b>준비된 확인 과제 {checks.count}개</b><p>정답 · 근거 · 피드백이 갖춰진 과제로 이어가요.</p></> : checks.readiness === 'withheld' ? <p role="status" data-testid="summary-checks-withheld">확인 과제는 정답을 확인한 뒤에 열려요.</p> : <p role="status" data-testid="summary-checks-preparing">확인 과제 준비 중 — 아직 정답과 피드백이 갖춰진 확인 과제가 없어요.</p>}
               <small>해설 뒤 연습과 정리 탐색 · 보관을 숙달 · 목표 달성으로 세지 않아요.</small>
             </div>
             {next.length ? <div className={styles.summaryActivities}>{next.map((a) => a.scene || onLecture ? <button key={a.id} type="button" onClick={() => a.scene ? onGo(a.scene) : onLecture?.()} data-testid={`summary-next-${a.id}`}><span>{a.label}</span><ArrowRight size={17} aria-hidden="true" /></button> : null)}</div> : <p className={styles.summaryEmpty}>이 문항에서 이어 갈 준비된 활동이 아직 없어요.</p>}

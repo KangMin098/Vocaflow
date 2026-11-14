@@ -27,7 +27,10 @@ export const UNIT_LABEL: Record<EvidenceUnit, string> = {
 }
 
 /** 확인 과제 준비 상태 — 사전에 정답 · 허용 근거 · 피드백이 구축된 과제가 있을 때만 prepared */
-export type CheckReadiness = 'prepared' | 'preparing'
+/**
+ * withheld = 정답을 요청하기 전이라 **가려 둔** 것(자료가 없다는 뜻이 아니다 — 2026-11-14 A6). 가려 둔 것을 「준비 중」 이라고 말하지 않는다
+ */
+export type CheckReadiness = 'prepared' | 'preparing' | 'withheld'
 
 export interface SummaryEvidence {
   /** 오답 블록 key(analysis:reject:n) — 강조 · 이동에 쓴다 */
@@ -55,6 +58,8 @@ export interface LearningSummary {
   evidence: SummaryEvidence[]
   checks: { readiness: CheckReadiness; count: number; scene: SceneId | null }
   next: NextActivity[]
+  /** 정답 · 오답 설명 · 문항별 원리 · 확인 과제가 화면에 와 있나 — false 면 비어 있는 칸은 「없음」 이 아니라 「가려 둠」 이다 */
+  disclosed: boolean
 }
 
 /** 과거 작성 기록 여부 — 있을 때만 읽기 전용 열람을 연다 */
@@ -75,7 +80,10 @@ export function buildLearningSummary(input: {
   checkScene: (kind: 'evidence' | 'lure') => SceneId
   hasCompare: boolean
   hasLecture: boolean
+  /** 정답 자료를 받았나(기본 true — 예전 호출과 같은 뜻) */
+  disclosed?: boolean
 }): LearningSummary {
+  const disclosed = input.disclosed !== false
   const evidence = input.rejects
     .filter((b) => b.body.some((p) => p.trim()))
     .map((b) => {
@@ -95,8 +103,9 @@ export function buildLearningSummary(input: {
     units: [...new Set((input.goal?.units ?? []).map((u) => UNIT_LABEL[u]).filter(Boolean))],
     principle: input.principle && input.principle.statement.trim() ? input.principle : null,
     evidence,
-    checks: { readiness: input.checks.length ? 'prepared' : 'preparing', count: input.checks.length, scene: checkScene },
+    checks: { readiness: input.checks.length ? 'prepared' : disclosed ? 'preparing' : 'withheld', count: input.checks.length, scene: checkScene },
     next,
+    disclosed,
   }
 }
 

@@ -11,6 +11,9 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import compareData from '@/lib/csat/compare-data.json'
 import { projectV3Pairs, v3PairPartners } from '@/lib/csat/inquiry/compare-v3'
 import { inquiryBinding, lookupInquiry, type InquiryLookup } from '@/lib/csat/inquiry/data'
+import { availableScenes } from '@/lib/csat/inquiry/scene-availability'
+import type { SceneId } from '@/lib/csat/inquiry/scenes'
+import { teachingModelOf } from '@/lib/csat/teaching-contract'
 import { toItemSlug } from '@/lib/csat/item-slug'
 import type { CsatItemExplain } from '@/lib/csat/learner'
 import { neutralSteps, splitAnswer, splitMapSentences, splitMeaningSupport, type AnswerReveal, type TheaterAnswerData } from '@/lib/csat/lecture/answer-split'
@@ -46,6 +49,8 @@ export interface TheaterLoad {
   openById: Map<string, { slug: string; label: string }>
   pairAbsence: ReturnType<typeof projectV3Pairs>['absence']
   pairWithheld: ReturnType<typeof projectV3Pairs>['withheld']
+  /** 이 문항에 자료가 있는 장면(전체 자료 기준 · id 만) — 화면이 자료 없는 장면을 감춘다. 첫 응답에 실어도 정답을 드러내지 않는다 */
+  scenes: SceneId[]
 }
 
 export async function loadTheaterAnswer(item: CsatItemExplain): Promise<TheaterLoad> {
@@ -150,5 +155,14 @@ export async function loadTheaterAnswer(item: CsatItemExplain): Promise<TheaterL
     openById,
     pairAbsence: v3Compare.absence,
     pairWithheld: v3Compare.withheld,
+    scenes: availableScenes({
+      blockKinds: full.blocks.map((b) => b.kind),
+      checks: full.checks.length,
+      hasGoal: teachingModelOf(item.type_id) != null,
+      hasMeaning: ms.reveal != null || (full.inquiry?.v3?.meanings?.length ?? 0) > 0,
+      hasDesign: (full.inquiry?.v3?.design?.claims?.length ?? 0) > 0,
+      hasCompare: full.comparePairs.length > 0 || full.v3Pairs.length > 0,
+      hasPrinciple: Boolean(full.inquiry?.principle?.statement?.trim()),
+    }),
   }
 }
