@@ -33,17 +33,22 @@ const TARGETS = {
   '2023#30': [5, 6], 'M2106#33': [4, 5], 'M2109#30': [4, 5], 'M2109#40': [4, 5],
 }
 // --fix: 사실 오류 정정 판본 중 독립 재검수(rv-fix-20261114 · 새 해시에 묶인 판정)를 통과한 문항 — 승계 판정을 쓰지 않는다
-const FIX = process.argv.includes('--fix') || process.argv.includes('--fix2') || process.argv.includes('--fix3')
+const FIX = ['--fix', '--fix2', '--fix3', '--fix4'].some((f) => process.argv.includes(f))
 if (FIX) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { 'M2306#34': [4, 5], 'M2506#34': [5, 6] }) }
 // --revert: 발행을 되돌린 판본의 결속을 직전 판본 번호로 되돌린다(옛 해시의 기존 독립 판정이 다시 맞는다 · 판정 파일을 쓰지 않는다)
-const REVERT = process.argv.includes('--revert')
+const REVERT = process.argv.includes('--revert') || process.argv.includes('--revert2')
 // --fix2: 보류 2건(2020#33 탐구 자료 수정 뒤 독립 pass · 2024#34 분석 v6) — 판정 파일은 review-rv-fix2-20261114.json(독립 판정)
+// --revert2: 세 명 재검수에서 revise 된 2018#29 v10 → 직전 발행 v8 로 결속 원복
+const REVERT2 = process.argv.includes('--revert2')
 const FIX2 = process.argv.includes('--fix2')
 // --fix3: 검수 지적을 고친 판본(2018#29 v10 · M2109#40 v6) — 탐구 자료 독립 판정 review-rv-fix3-20261115.json
 const FIX3 = process.argv.includes('--fix3')
 if (FIX3) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2018#29': [8, 10], 'M2109#40': [4, 6] }) }
 if (FIX2 && !FIX3) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2020#33': [4, 5], '2024#34': [4, 6] }) }
-if (REVERT) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2018#29': [9, 8], '2020#32': [5, 4], '2020#42': [6, 5], 'M2109#40': [5, 4] }) }
+if (REVERT && !process.argv.includes('--revert2')) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2018#29': [9, 8], '2020#32': [5, 4], '2020#42': [6, 5], 'M2109#40': [5, 4] }) }
+if (process.argv.includes('--revert2')) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2018#29': [10, 8] }) }
+// --fix4: 풀이 단계 누설을 고친 판본 5건 — 탐구 자료 독립 판정 review-rv-leakfix-20261114.json
+if (process.argv.includes('--fix4')) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2020#42': [5, 8], '2025#42': [5, 6], 'M2706#29': [5, 6], '2020#30': [8, 9], '2026#30': [8, 9] }) }
 const REVIEWER = FIX ? 'rv-fix-carry-20261114' : 'rv-renumber-20261114'
 const WORK = path.resolve('scripts/csat/inquiry-drain')
 const WRITE = process.argv.includes('--write')
@@ -134,7 +139,7 @@ console.log(`공개 정본 결속 올림 ${pubBumped} · 쌍 파일 ${pairFiles.
 if (WRITE) {
   fs.writeFileSync(PUB, JSON.stringify(pubDoc, null, 1) + '\n')
   for (const [f, t] of pairFiles) fs.writeFileSync(f, t)
-  if (!REVERT) fs.writeFileSync(path.join(CDIR, `review-v3p-${FIX3 ? 'fix3-20261115' : FIX2 ? 'fix2-20261114' : FIX ? 'fix-20261114' : REVIEWER.replace(/^rv-/, '')}.json`), `${JSON.stringify({ reviewer: REVIEWER, criteria: PAIR_CRITERIA_VERSION, note: '기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다', verdicts: pairCarried }, null, 2)}\n`)
+  if (!REVERT) fs.writeFileSync(path.join(CDIR, `review-v3p-${process.argv.includes('--fix4') ? 'leakfix-20261114' : FIX3 ? 'fix3-20261115' : FIX2 ? 'fix2-20261114' : FIX ? 'fix-20261114' : REVIEWER.replace(/^rv-/, '')}.json`), `${JSON.stringify({ reviewer: REVIEWER, criteria: PAIR_CRITERIA_VERSION, note: '기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다', verdicts: pairCarried }, null, 2)}\n`)
 }
 const pairs = Object.entries(compare.pairs ?? {}).filter(([, p]) => TARGETS[p.left] || TARGETS[p.right]).map(([id]) => id)
 console.log(`\n바꿀 out 파일 ${touchedFiles} · 승계 판정 ${carried.length}건 · 다시 묶어야 하는 비교 쌍 ${pairs.length}: ${pairs.join(' · ') || '없음'}`)
