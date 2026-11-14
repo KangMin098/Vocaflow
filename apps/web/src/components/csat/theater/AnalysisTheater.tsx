@@ -82,6 +82,7 @@ import type { Pattern, Transform } from '@/lib/csat/design'
 import { committedOf, grade, type GateCommit, type GateKey } from '@/lib/csat/reveal-gate'
 import { answerWithheld, boundaryGate, gateBlocks, gatedLiveKey, type AnswerGateState } from '@/lib/csat/lecture/answer-gate'
 import { contrastOrder } from '@/lib/csat/attempts/contrast-order'
+import { criterionFormula, criterionOf, criterionTagSeed } from '@/lib/csat/attempts/criterion'
 import { mergeMeaningSupport, mergeReveal, type AnswerReveal } from '@/lib/csat/lecture/answer-split'
 
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
@@ -94,7 +95,7 @@ import { ItemPaper, type PaperPassage } from './ItemPaper'
 import { AnalysisOverview } from './AnalysisOverview'
 import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
-import { ContrastPanel } from './ContrastPanel'
+import { ContrastPanel, CriterionLine } from './ContrastPanel'
 import { JudgeFirst, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import { SelfExplain } from './SelfExplain'
 import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey, resolveCheckLocate, UnderstandingChecks } from './UnderstandingChecks'
@@ -550,7 +551,8 @@ export function AnalysisTheater({
       pickNotes(record)
       pickChecked(record)
       pickCompared(record)
-      if (principleTag) setPrincipleSaved(record.formulas.some((f) => f.tag === principleTag && f.sources.includes(itemId)))
+      // 이 문항을 출처로 저장한 기준들 — 정답 공개 뒤 문항별 원리가 오면 태그가 달라지므로 태그 집합째로 든다
+      setSavedTags(new Set(record.formulas.filter((f) => f.sources.includes(itemId)).map((f) => f.tag)))
       const { session: s, resumed } = opened as { session: LearningSession; resumed: boolean }
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
       // 남긴다(viewed_first · 시도 없음). 같은 문항의 Practice · 확인 과제가 독립 수행으로 잘못 세지지 않게 한다.
@@ -660,22 +662,25 @@ export function AnalysisTheater({
   }
   const finished = session?.stage === 'finished'
   // 원리 저장(M4) — 유형 관계 · 적용 조건 · 한계 · 출처 문항을 함께. 같은 유형 원리는 한 줄로 모이고 출처만 늘어난다
-  const principleTag = goal ? hashTag(`theater|${typeId}|${goal.relation}`) : null
-  const [principleSaved, setPrincipleSaved] = useState(false)
+  // 기준 한 줄(2026-11-14 · 설계서 §3-3) — 표시와 저장이 같은 규칙: 문항별 원리 → 없으면 유형 문장(라벨로 구분).
+  //   유형 문장의 태그는 예전 식 그대로라 이미 저장한 줄과 한 줄로 모인다(이주 없음). 예전에는 문항별 원리가 있어도 유형 공통 문장을 저장했다
+  const criterion = criterionOf(inquiry?.principle ?? null, goal)
+  const principleTag = criterion ? hashTag(criterionTagSeed(criterion, typeId)) : null
+  const [savedTags, setSavedTags] = useState<ReadonlySet<string>>(new Set())
+  const principleSaved = principleTag != null && savedTags.has(principleTag)
   const principleSaving = useRef(false)
   const savePrinciple = () => {
-    if (!goal || !principleTag || principleSaved) return
+    if (!criterion || !principleTag || principleSaved) return
+    const tag = principleTag
     void persistPrinciple({
       pending: principleSaving,
       save: () => persist((r) => {
-        const prev = r.formulas.find((f) => f.tag === principleTag)
-        // 검수된 탐구 원리가 있으면 그 통하는 조건 · 쓰면 안 되는 조건을 함께 담는다(M4 — 관계 문장만 저장하던 공백)
-        const ip = inquiry?.principle
-        const f = { tag: principleTag, text: goal.relation, type: typeId ?? '', sources: [...new Set([...(prev?.sources ?? []), itemId])], conditions: ip ? ip.when_applies.join(' · ') : goal.answerDesign, limit: ip ? ip.when_not.join(' · ') : goal.pitfalls[0], from: 'theater' as const }
-        return { ...r, formulas: [...r.formulas.filter((x) => x.tag !== principleTag), f], updatedAt: Date.now() }
+        const prev = r.formulas.find((f) => f.tag === tag)
+        const f = criterionFormula(criterion, { tag, typeId, itemId, prevSources: prev?.sources ?? [] })
+        return { ...r, formulas: [...r.formulas.filter((x) => x.tag !== tag), f], updatedAt: Date.now() }
       }),
       onSaved: () => {
-        setPrincipleSaved(true)
+        setSavedTags((prev) => new Set([...prev, tag]))
         track({ name: 'csat_principle_saved', props: { from: 'theater' } })
       },
       onFailed: () => setSaveFailed(true),
@@ -1896,6 +1901,7 @@ export function AnalysisTheater({
                     foldedOpen={contrastFolded}
                     onFoldedOpen={setContrastFolded}
                   />
+                  {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
                 </div>
               ) : null}
               {tab === 'analysis' && !contrastOn ? (
