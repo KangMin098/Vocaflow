@@ -15,6 +15,7 @@ import { useEffect, useId, useRef, useState, useTransition, type ReactNode } fro
 
 import { track } from '@/lib/analytics/client'
 import { GOAL_STRATEGY_NOTE } from '@/lib/csat/map/core'
+import { gradeMinScore } from '@/lib/csat/map/goal-view'
 import type { MapPageData } from '@/lib/csat/map/load'
 import { GOAL_EXAM_LABEL, GOAL_EXAMS, type GoalExam } from '@/lib/csat/map/v62/target-goal'
 import { DEFAULT_UNIT_MINUTES, type GoalBudget } from '@/lib/csat/map/v62/goal-budget'
@@ -147,7 +148,7 @@ export function GoalEditor({ data, g }: { data: MapPageData; g: GoalState }) {
         </label>
         <label className={s.inputWrap}>
           <span className={s.inputLabel}>목표 등급(선택)</span>
-          <select className={s.input} value={g.extra.grade ?? ''} onChange={(e) => g.setExtra({ ...g.extra, grade: e.target.value ? Number(e.target.value) : null })} data-testid="goal-grade">
+          <select className={s.input} value={g.extra.grade ?? ''} onChange={(e) => { const grade = e.target.value ? Number(e.target.value) : null; g.setExtra({ ...g.extra, grade }); if (grade !== null) g.setDraft(String(gradeMinScore(grade))) }} data-testid="goal-grade">
             <option value="">정하지 않음</option>
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((x) => <option key={x} value={x}>{x}등급</option>)}
           </select>
@@ -162,7 +163,7 @@ export function GoalEditor({ data, g }: { data: MapPageData; g: GoalState }) {
         </label>
         {g.extra.budget && <GoalBudgetEditor budget={g.extra.budget} onChange={budget => g.setExtra({ ...g.extra, budget })} />}
         <button type="button" className={s.applyBtn} disabled={g.pending} onClick={() => g.apply(Number(g.draft))} data-testid="goal-apply-all">이 목표로 저장</button>
-        <p className={s.goalNote}>시간을 저장하면 새 목표 버전으로 계획을 다시 확인해요. 등급은 점수로 바꿔 채우지 않아요.</p>
+        <p className={s.goalNote}>시간을 저장하면 새 목표 버전으로 계획을 다시 확인해요. 등급을 고르면 목표 점수를 그 등급의 최저 점수(1등급 90 · 2등급 80 …)로 맞춰요 — 예측이 아니라 고정 환산이에요.</p>
       </details>
       {g.err && <span className={s.err} role="alert">{g.err}</span>}
       <details className={d.fold}><summary><Info size={14} aria-hidden="true" />목표 점수는 어떻게 쓰이나요?</summary><p className="break-keep">{GOAL_STRATEGY_NOTE}</p></details>
