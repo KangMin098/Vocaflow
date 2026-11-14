@@ -123,11 +123,14 @@ const EXPOSURE_MAX_PAGES = 20
  */
 export async function loadExposureRows(db: SupabaseClient, userId: string): Promise<ExposureRow[] | null> {
   const rows: ExposureRow[] = []
+  // 고유 키(id) 커서 — 뒤 쪽이 앞 쪽을 다시 훑는 OFFSET 페이징을 쓰지 않는다(offset-paging-budget)
+  let cursor: number | null = null
   for (let page = 0; page < EXPOSURE_MAX_PAGES; page++) {
-    const { data, error } = await db.from('learning_exposures')
-      .select('item_ref, kind, source, received_at, clock_suspect, analysis_version')
-      .eq('user_id', userId).order('received_at', { ascending: true }).order('item_ref', { ascending: true })
-      .range(page * EXPOSURE_PAGE, (page + 1) * EXPOSURE_PAGE - 1)
+    const q = db.from('learning_exposures')
+      .select('id, item_ref, kind, source, received_at, clock_suspect, analysis_version')
+      .eq('user_id', userId).order('id', { ascending: true }).limit(EXPOSURE_PAGE)
+    const res: { data: unknown; error: { code?: string } | null } = await (cursor === null ? q : q.gt('id', cursor))
+    const { data, error } = res
     if (error) return ['42P01', 'PGRST205'].includes(error.code ?? '') ? [] : null
     if (!Array.isArray(data)) return null
     for (const r of data as Record<string, unknown>[]) {
@@ -135,6 +138,9 @@ export async function loadExposureRows(db: SupabaseClient, userId: string): Prom
       rows.push({ itemRef: r.item_ref, kind: r.kind, source: String(r.source), receivedAt: r.received_at, clockSuspect: r.clock_suspect === true, analysisVersion: typeof r.analysis_version === 'number' ? r.analysis_version : null })
     }
     if (data.length < EXPOSURE_PAGE) return rows
+    const last: number = Number((data.at(-1) as Record<string, unknown>).id)
+    if (!Number.isFinite(last)) return null
+    cursor = last
   }
   return null
 }
