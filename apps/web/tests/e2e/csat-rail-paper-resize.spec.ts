@@ -4,15 +4,9 @@
 //   PLAYWRIGHT_BASE_URL=http://localhost:3218 pnpm --filter web exec playwright test csat-rail-paper-resize
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
+import { loginFresh } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/rail-resize')
 
 test.setTimeout(240_000)
@@ -20,14 +14,12 @@ test.setTimeout(240_000)
 test('메뉴는 접힌 채 시작하고 표지로 펼친다 · 기출 원문 폭을 끌고 키보드로 바꾼다', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  // 새 계정(테스트마다) — 공유 계정의 앞선 공개 · 판단 기록이 판단 먼저 문항의 첫 상태를 바꾼다
+  await loginFresh(page, 'rail')
   await page.evaluate(() => { localStorage.setItem('csat-rail', 'closed'); localStorage.removeItem('csat-paper-w'); localStorage.removeItem('csat-evidence-width') })
 
   await page.goto('/csat/item/2026-38?scene=compare', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'compare')
   await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 90_000 })
   const rail = page.getByTestId('csat-rail')
   await expect(rail).toHaveAttribute('data-collapsed', 'true')
@@ -100,6 +92,7 @@ test('메뉴는 접힌 채 시작하고 표지로 펼친다 · 기출 원문 폭
   await page.screenshot({ path: path.join(SHOTS, 'evidence-resized.png') })
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/csat/item/2026-38?scene=task', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'task')
   await expect(divider).toBeVisible({ timeout: 90_000 })
   await divider.focus()
   const taskWidth = (await evidence.boundingBox())!.width

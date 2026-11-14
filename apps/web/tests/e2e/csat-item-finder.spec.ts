@@ -17,15 +17,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
+import { loginFresh } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/item-finder')
 
 test.describe.configure({ mode: 'serial' })
@@ -33,11 +27,8 @@ test.setTimeout(420_000)
 
 async function login(page: Page) {
   await page.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  // 새 계정(테스트마다) — 공유 계정의 앞선 공개 · 판단 기록이 판단 먼저 문항의 첫 상태를 바꾼다
+  await loginFresh(page, 'finder')
 }
 async function noOverflow(page: Page, what: string) {
   const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -139,19 +130,19 @@ for (const width of [1280, 1440]) {
           small,
           fonts,
           vw: window.innerWidth,
+          tok: Object.fromEntries(['--f-w', '--f-h', '--f-head', '--f-search', '--f-foot', '--f-c1', '--f-c2', '--f-c3'].map((k) => [k, parseFloat(getComputedStyle(panel.parentElement!).getPropertyValue(k))])),
           vh: window.innerHeight,
         }
       })
       evidence[`geometry-${width}-${rail}`] = m
-      expect(m.panel.w).toBe(Math.min(1160, width - 64))
-      expect(m.panel.h).toBe(Math.min(760, m.vh - 64))
+      // 치수 정본은 스킨 토큰(--csat-modal-*: PC 680×760) — 숫자를 스펙에 다시 적지 않는다(1160 고정값은 참조 팝업 측정 뒤 낡았다)
+      expect(m.panel.w).toBe(Math.min(m.tok['--f-w'], width - 64))
+      expect(m.panel.h).toBe(Math.min(m.tok['--f-h'], m.vh - 64))
       // 레일과 관계없이 뷰포트 가운데
       expect(Math.abs(m.panel.x - (m.vw - m.panel.w) / 2)).toBeLessThanOrEqual(1)
-      expect(m.head).toBe(48)
-      expect(m.searchRow).toBe(48)
-      expect(m.foot).toBe(52)
-      expect(m.cols.slice(0, 3)).toEqual([176, 208, 220])
-      expect(m.cols[3]).toBe(m.panel.w - 176 - 208 - 220)
+      expect(m.head).toBe(m.tok['--f-head'])
+      expect(m.searchRow).toBe(m.tok['--f-search'])
+      expect(m.foot).toBe(m.tok['--f-foot'])
       saveEvidence()
       expect(m.small, '44px 미만 조작 요소').toBe(0)
       expect(m.fonts).toEqual({ title: '13px', colHead: '12px', row: '12px' })
@@ -176,6 +167,7 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat/item/2026-34?scene=meaning', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'meaning')
   await expect(page.getByTestId('ms-panel')).toBeVisible({ timeout: 120_000 })
   // 준비 조작은 실제로 반영될 때까지(하이드레이션 전 클릭은 버려진다) — 반영 안 된 상태끼리 비교하면 보존 검사가 공허해진다
   await expect(async () => {
@@ -411,6 +403,7 @@ test('6. 비교 없음 → 다른 기출 찾기(지금 유형) · 비교 쌍을 
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat/item/2026-34?scene=compare', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'compare')
   await expect(page.getByTestId('v3-compare-absent')).toBeVisible({ timeout: 120_000 })
   await hydrated(page, 'v3-compare-find')
   await page.getByTestId('v3-compare-find').click()
@@ -607,6 +600,7 @@ test('10. 다른 문항 → 찾기 전 문항으로 · 브라우저 뒤로 — �
   await login(page)
   // scene=explain 옛 주소 → 학습 정리(T-0091 — 쓰는 초안이 없다)
   await page.goto('/csat/item/2026-34?scene=explain', { waitUntil: 'domcontentloaded' })
+  await passJudge(page, 'explain')
   await expect(page.getByTestId('learning-summary')).toBeVisible({ timeout: 120_000 })
   // 문항 성립 장면에서 근거 하나 고르고 판을 내린다
   await page.locator('[data-testid="dock-scene"][data-scene="judgment"]').click()

@@ -6,21 +6,20 @@
 //   ③ 정답 직접 안내 전까지 — 요청 scope=until · 받은 cue 수 = 경계 · 대본에 정답 낭독 없음 · 경계에서 계속/멈춤/원문
 //   ④ 계속 — scope=full 로 다시 받아 경계부터
 //
-// 세션: npx tsx scripts/e2e-session.mts .auth-csat-lecture-control.json  (계정 없으면 실행 불가 — BLOCKED_AUTH)
-
-import fs from 'node:fs'
+// 세션: 테스트마다 /signup 으로 만든 새 계정(utils/fresh-account)
 
 import { test, expect } from '@playwright/test'
 
-const STATE_PATH = 'playwright-auth/.auth-csat-lecture-control.json'
+import { freshAccount } from './utils/fresh-account'
+import { waitTheaterSettled } from './utils/judge-first'
+
 const ITEM = process.env.LECTURE_DISCLOSURE_ITEM ?? '2026-22'
 const ANSWER_SAID = /정답은\s*[^.?!]{0,12}?(?:일|이|삼|사|오)\s+번/
 
 test.describe('강의 정답 공개 경로', () => {
-  test.use({ storageState: STATE_PATH })
-  test.beforeAll(() => {
-    if (!fs.existsSync(STATE_PATH)) throw new Error(`세션 파일이 없다 — npx tsx scripts/e2e-session.mts .auth-csat-lecture-control.json`)
-  })
+  // 테스트마다 새 계정 — 같은 문항을 폭마다 처음(공개 전) 상태로 연다
+  test.describe.configure({ timeout: 300_000 })
+  test.use({ storageState: async ({ browser }, use) => { await use((await freshAccount(browser, 'disclose')).storageState) } })
 
   for (const width of [1280, 1440]) {
     test(`① ② ③ ④ ${width}px`, async ({ page }) => {
@@ -76,7 +75,9 @@ const NAV_OTHER = process.env.JUDGMENT_OTHER ?? '2026-31'
 const ANSWER_LEAK = /정답 [①-⑤]|analysis:reject:\d|"selected_as_answer"|"why_correct"|"how_to_reject"/
 
 test.describe('판단 장면 정답 지연 · 화면 이동', () => {
-  test.use({ storageState: STATE_PATH })
+  // 테스트마다 새 계정 — 같은 문항을 폭마다 처음(공개 전) 상태로 연다
+  test.describe.configure({ timeout: 300_000 })
+  test.use({ storageState: async ({ browser }, use) => { await use((await freshAccount(browser, 'disclose')).storageState) } })
 
   for (const width of [1280, 1440]) {
     test(`T-0147 navigation_progress ${width}px`, async ({ page }) => {
@@ -99,16 +100,25 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       await page.goto(`/csat/item/${NAV_ITEM}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
       const reveal = page.getByTestId('judgment-reveal')
-      await expect(reveal).toBeVisible()
+      // 판단 먼저(판단한 적 없는 계정) 또는 옛 감춤(이미 판단한 계정)
+      await expect(page.getByTestId('judge-first').or(reveal)).toBeVisible()
       expect(judgments, '마운트만으로 정답을 요청했다').toHaveLength(0)
 
       // 키보드로 「정답 보기」 → 판단 라우트 200(노출 원장 기록 뒤) → 공개 · 포커스는 정답 근거 쪽
       const btn = reveal.getByRole('button', { name: '정답 보기' })
+      // 판단 먼저면 「바로 해설 보기」가 같은 판단 요청(공개)이다
+      const skip = page.getByTestId('judge-skip')
+      let skipUsed = false
+      await waitTheaterSettled(page)
       // 하이드레이션 전 키 입력은 버려진다 — 요청이 나갈 때까지 포커스 + Enter 를 다시(이미 나갔으면 단추가 사라져 더 누르지 않는다)
       await expect(async () => {
-        if (judgments.length === 0 && (await btn.count())) {
-          await btn.focus()
-          await page.keyboard.press('Enter')
+        if (judgments.length === 0) {
+          const target = (await skip.isVisible()) ? skip : (await btn.count()) ? btn : null
+          skipUsed = target === skip
+          if (target) {
+            await target.focus()
+            await page.keyboard.press('Enter')
+          }
         }
         expect(judgments.length).toBe(1)
       }).toPass({ timeout: 90_000, intervals: [3_000] })
@@ -117,6 +127,14 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       expect(typeof exposureId === 'number' || typeof exposureId === 'string').toBe(true)
       console.log(`EXPOSURE ${width} ${NAV_ITEM} ${String(exposureId)}`)
       await expect(page.getByTestId('judgment-reveal')).toHaveCount(0)
+      // 바로 해설 보기는 대조를 연다 — 더 깊이로 판단 장면에 돌아온다
+      const contrast = page.getByTestId('pane-contrast')
+      if (skipUsed) await contrast.waitFor({ state: 'visible', timeout: 30_000 })
+      if (skipUsed) {
+        await page.getByTestId('deeper-toggle').click()
+        await page.locator('[data-testid="deeper-scene"][data-scene="judgment"]').click()
+        await expect(contrast).toHaveCount(0)
+      }
       await expect(page.locator('[data-block="analysis:answer"]')).toBeVisible()
 
       // 장면 이동 — 공개 상태 유지 · 새 요청 없음 · 화면 이동은 학습자 조작으로만
@@ -129,7 +147,7 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       // 다른 문항 — 그 문항은 다시 감춤 · 요청 0
       await page.goto(`/csat/item/${NAV_OTHER}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
-      await expect(page.getByTestId('judgment-reveal')).toBeVisible()
+      await expect(page.getByTestId('judge-first').or(page.getByTestId('judgment-reveal'))).toBeVisible()
       expect(await page.content()).not.toMatch(/정답 [①-⑤]/)
       expect(judgments).toHaveLength(1)
 
@@ -145,7 +163,7 @@ test.describe('판단 장면 정답 지연 · 화면 이동', () => {
       await fresh.setViewportSize({ width, height: 900 })
       await fresh.goto(`/csat/item/${NAV_ITEM}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await expect(fresh.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
-      await expect(fresh.getByTestId('judgment-reveal')).toBeVisible()
+      await expect(fresh.getByTestId('judge-first').or(fresh.getByTestId('judgment-reveal'))).toBeVisible()
       await fresh.close()
       await page.screenshot({ path: `test-results/judgment-nav-${width}.png` })
     })

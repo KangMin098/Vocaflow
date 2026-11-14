@@ -14,15 +14,9 @@ import { expect, test, type Browser, type BrowserContext, type Page } from '@pla
 import { mergeDissection } from '../../src/lib/csat/continuity'
 import { emptyDissectionRecord, type DissectionRecord, type Prediction } from '../../src/lib/csat/dissect'
 import type { LearningSession } from '../../src/lib/csat/learning-session'
+import { passJudge } from './utils/judge-first'
+import { freshAccount } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/learning-loop')
 const KICE = '2026-34' // 강의가 있는 평가원 문항 — 단계 수는 강의 재작성마다 바뀌므로 테스트가 박지 않는다
 const KICE_ID = '2026#34'
@@ -41,15 +35,10 @@ test.beforeAll(async ({ browser }) => {
   // 로그인 화면 · 로그인 뒤 첫 화면도 분석 이벤트를 보낸다 — 여기서도 가로챈다(G1 실행 중 이 경로로
   // funnel_events 에 screen_viewed 3행이 실제로 쓰였다 · 2026-10-08 실측). 인증 요청만 통과시킨다.
   await ctx.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
-  const page = await ctx.newPage()
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.waitForTimeout(800)
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
-  storage = await ctx.storageState()
   await ctx.close()
+  // 새 계정 — 공유 계정의 앞선 공개 · 판단 기록이 판단 먼저 문항의 첫 상태를 바꾼다
+  storage = (await freshAccount(browser, 'loop')).storageState
+
 })
 
 /** 가짜 서버 — 실제 병합 함수로 합친다(route.ts 와 같은 규칙). puts 는 받은 PUT 수 */
@@ -78,7 +67,12 @@ async function device(browser: Browser, server: FakeServer, opts: { noPaper?: bo
     const url = req.url()
     const method = req.method()
     if (url.includes('/api/csat/state')) {
-      if (method === 'GET') return route.fulfill({ json: { ok: true, record: server.record } })
+      if (method === 'GET') {
+        // T-0172 — 클라이언트는 응답의 owner 가 로그인 계정과 같을 때만 서버 사본으로 읽는다. owner 는 실제 서버에서 받는다(기록은 가짜)
+        const real = await route.fetch().catch(() => null)
+        const owner = real ? ((await real.json().catch(() => ({}))) as { owner?: string }).owner : undefined
+        return route.fulfill({ json: { ok: true, owner, record: server.record } })
+      }
       if (method === 'PUT') {
         server.puts += 1
         if (server.failPut) return route.fulfill({ status: 503, json: { ok: false } })
@@ -92,6 +86,8 @@ async function device(browser: Browser, server: FakeServer, opts: { noPaper?: bo
     if (opts.lecture500 && url.includes('/api/csat/lecture')) return route.fulfill({ status: 500, json: { ok: false } })
     const write = method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS' && !url.includes('/auth/v1/')
     // 문제지 좌표 조회(POST · 읽기)는 통과시킨다 — 글자 없는 번호 좌표만 돌려준다
+    // 판단 · 정답 공개 라우트는 실제 서버로 — 판단 먼저의 건너뛰기 → 대조가 정답 자료를 받아야 열린다(새 계정이라 기록이 남아도 이 계정 것)
+    if (write && /\/api\/csat\/item\/[^/]+\/(answer|judgment|reveal)/.test(url)) return route.continue()
     if (write && !url.includes('/api/csat/paper')) {
       probe.writes.push(`${method} ${new URL(url).pathname}`)
       if (url.includes('/api/analytics/event')) {
@@ -120,9 +116,17 @@ async function readRecord(page: Page): Promise<DissectionRecord | null> {
         req.onsuccess = () => {
           const db = req.result
           if (!db.objectStoreNames.contains('record')) return resolve(null)
-          const get = db.transaction('record', 'readonly').objectStore('record').get('dissection-v1')
-          get.onsuccess = () => resolve((get.result as DissectionRecord | undefined) ?? null)
-          get.onerror = () => resolve(null)
+          // T-0172 — 기록은 계정별 키(`dissection-v1:<user id>`)에 있다. 새 계정 · 새 컨텍스트라 그 키는 하나뿐이다
+          const store = db.transaction('record', 'readonly').objectStore('record')
+          const keys = store.getAllKeys()
+          keys.onerror = () => resolve(null)
+          keys.onsuccess = () => {
+            const key = (keys.result as IDBValidKey[]).find((k) => typeof k === 'string' && k.startsWith('dissection-v1:'))
+            if (key === undefined) return resolve(null)
+            const get = store.get(key)
+            get.onsuccess = () => resolve((get.result as DissectionRecord | undefined) ?? null)
+            get.onerror = () => resolve(null)
+          }
         }
       }),
   )
@@ -138,6 +142,8 @@ async function openItem(p: Probe, slug: string) {
 /** 예측 관문은 없다(F01 · 2026-10-10) — 열자마자 여섯 장면이 잠금 없이 열리고 상영할 수 있다(vNext2 M2) */
 async function expectOpen(page: Page) {
   await expect(page.getByTestId('predict-gate')).toHaveCount(0)
+  // 판단 먼저가 떠 있으면 바로 해설 보기 → 판단 장면(viewed_first 와 같은 뜻)
+  await passJudge(page, 'judgment')
   await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 30_000 })
   // 정답 설계는 제출 없이 한 번 눌러 바로 연다
   await openScene(page, 'judgment')
@@ -147,7 +153,11 @@ async function expectOpen(page: Page) {
 }
 
 async function openScene(page: Page, id: string) {
-  await page.getByTestId('inquiry-dock').locator(`[data-scene="${id}"]`).click()
+  const dock = page.getByTestId('inquiry-dock')
+  const btn = dock.locator(`[data-scene="${id}"]`)
+  // 이미 그 장면이면 다른 장면을 거쳐 다시 누른다 — 같은 장면 클릭은 주소를 쓰지 않는다(pickScene 가드)
+  if ((await btn.getAttribute('aria-current')) === 'page') await dock.locator(`[data-scene]:not([data-scene="${id}"])`).first().click()
+  await btn.click()
   await expect(page).toHaveURL(new RegExp(`scene=${id}`))
 }
 
@@ -227,6 +237,7 @@ test('3 중도 이탈 → 재접속 → 이전 단계 복원', async ({ browser 
   await p.page.reload({ waitUntil: 'domcontentloaded' })
   await expect(p.page.getByTestId('resume-notice')).toContainText('6단계', { timeout: 60_000 })
   await expect(p.page.getByTestId('predict-gate')).toHaveCount(0)
+  await passJudge(p.page)
   // 되살린 차례는 강의 도구 「진행」 에서 본다(작업공간)
   await p.page.getByTestId('tool-run').click()
   await expect(p.page.getByText(/(^|\s)6 \/ \d+/).first()).toBeVisible()
@@ -267,6 +278,7 @@ test('5 기존 기록(세션 없는 옛 확정 · 모르겠어요) → 새 모�
   const server = new FakeServer(seed)
   const p = await device(browser, server)
   await openItem(p, KICE)
+  await passJudge(p.page, 'judgment') // 대조에서 판으로 돌아와야 근거 판의 예측 차이(gate-diff)가 보인다
   await expect(p.page.getByTestId('gate-diff')).toBeVisible({ timeout: 30_000 })
   await expect(p.page.getByTestId('predict-gate')).toHaveCount(0)
   await expect(p.page.getByTestId('gate-diff')).toContainText('모르겠어요')
@@ -435,6 +447,7 @@ test('13 v3 일곱 장면 — 옛 장면 주소는 정규형으로 · 수동 이
   const p = await device(browser, server)
   // 옛 `distractor` 링크 → 문항 성립(judgment) · 비선정 선지 구역부터
   await p.page.goto(`/csat/item/${KICE}?scene=distractor`, { waitUntil: 'domcontentloaded' })
+  await passJudge(p.page, 'judgment')
   await expect(p.page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 90_000 })
   await expect(p.page).toHaveURL(/scene=judgment/)
   await expect(p.page).toHaveURL(/judgmentView=options/)

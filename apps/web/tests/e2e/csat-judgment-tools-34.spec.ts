@@ -11,24 +11,35 @@
 //   D7 공개 1회 = 판단 요청 1회 · 도구 탐색 · 클릭은 요청 0
 //   D8 콘솔 오류 0 · 다시 들어오면 다시 감춤
 //
-// 세션: playwright-auth/.auth-csat-lecture-control.json (계정 없으면 실행 불가)
+// 세션: 테스트마다 /signup 으로 만든 새 계정(utils/fresh-account)
 
-import fs from 'node:fs'
 
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { createClient } from '@supabase/supabase-js'
 
-const STATE_PATH = 'playwright-auth/.auth-csat-lecture-control.json'
+import { freshAccount } from './utils/fresh-account'
+import { waitTheaterSettled } from './utils/judge-first'
+
+
+/** 「바로 해설 보기」 뒤 열린 대조에서 더 깊이 → 장면으로 돌아온다(대조가 없으면 그대로) */
+async function leaveContrast(page: Page, scene: string) {
+  const contrast = page.getByTestId('pane-contrast')
+  await contrast.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {})
+  if (!(await contrast.isVisible())) return
+  const toggle = page.getByTestId('deeper-toggle')
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
+  await page.locator(`[data-testid="deeper-scene"][data-scene="${scene}"]`).click()
+  await expect(contrast).toHaveCount(0, { timeout: 15_000 })
+}
 const SLUG = '2026-34'
 // 실제 탐구 정본 2026#34 의 v3 본문 조각(의미 단위 · 선지 판정 · 발문 요약) — 공개 전 응답에 있으면 누출
 const V3_TEXT = ['앞의 If 조건이 성립하면', '그들의 자유에 대한 구속으로 이해될 수 없다', 'cannot be 뒤 빈칸에 넣었을 때']
 const LEAK = /정답 [①-⑤]|"selected_as_answer"|"why_correct"|"how_to_reject"|analysis:reject:\d/
 
 test.describe('판단 도구 34 × 해설 화면', () => {
-  test.use({ storageState: STATE_PATH })
-  test.beforeAll(() => {
-    if (!fs.existsSync(STATE_PATH)) throw new Error('세션 파일이 없다 — 실계정 E2E 는 합성 계정 세션이 필요하다')
-  })
+  // 테스트마다 새 계정 — 각 테스트가 2026-34 를 처음 여는 상태(판단 먼저 · 공개 전)를 가정한다
+  test.describe.configure({ timeout: 300_000 }) // 가입(새 계정)이 픽스처 준비 시간에 들어간다
+  test.use({ storageState: async ({ browser }, use) => { await use((await freshAccount(browser, 't34')).storageState) } })
 
   for (const width of [1280, 1440]) {
     test(`D1~D8 ${width}px`, async ({ page }) => {
@@ -60,21 +71,28 @@ test.describe('판단 도구 34 × 해설 화면', () => {
 
       await page.goto(`/csat/item/${SLUG}?scene=judgment&lecture-debug=1&lecture-silent=1`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
-      // 공개 전 — 도구는 안내만, 비교 · 관계 없음
-      await expect(page.getByTestId('judgment-reveal')).toBeVisible()
+      // 공개 전 — 판단 먼저 단계(판단한 적 없는 계정) 또는 옛 감춤(이미 판단한 계정) · 도구는 안내만, 비교 · 관계 없음
+      await expect(page.getByTestId('judge-first').or(page.getByTestId('judgment-reveal'))).toBeVisible()
       await expect(page.getByTestId('s2b-compare')).toHaveCount(0)
       await expect(page.getByTestId('s2b-relation')).toHaveCount(0)
       expect(judgments).toHaveLength(0)
 
       // D5 · D7 — 키보드 「정답 보기」 → 판단 요청 1회(200) → 도구가 열린다
+      // 판단 먼저면 「바로 해설 보기」(같은 판단 요청 · source=judgment_scene) → 대조 → 더 깊이로 판단 장면 복귀
       const btn = page.getByTestId('judgment-reveal').getByRole('button', { name: '정답 보기' })
+      const skip = page.getByTestId('judge-skip')
+      await waitTheaterSettled(page)
       await expect(async () => {
-        if (judgments.length === 0 && (await btn.count())) {
-          await btn.focus()
-          await page.keyboard.press('Enter')
+        if (judgments.length === 0) {
+          const target = (await skip.isVisible()) ? skip : (await btn.count()) ? btn : null
+          if (target) {
+            await target.focus()
+            await page.keyboard.press('Enter')
+          }
         }
         expect(judgments.length).toBe(1)
       }).toPass({ timeout: 90_000, intervals: [3_000] })
+      await leaveContrast(page, 'judgment')
       // 공개 뒤 판단 도구는 장면마다 숨긴 채 유지된다(R152-01) — 판단 장면 컨테이너 안에서만 찾는다
       const J = page.locator('[data-tool-scene="judgment"]')
       expect(judgments).toEqual([200])
@@ -90,6 +108,8 @@ test.describe('판단 도구 34 × 해설 화면', () => {
       for (const r of [scope, qualifiers, evidenceRegion, compareRegion]) await expect(r).toBeVisible()
       const ifBtn = scope.getByRole('button', { name: 'If', exact: true })
       const scopeBefore = await J.getByTestId('s2b-scope').innerText()
+      // 대조 → 「더 깊이」 복귀를 마우스로 눌렀다 — 키보드 사용으로 되돌린 뒤 초점을 준다(:focus-visible 은 마지막 입력 방식을 따른다)
+      await page.keyboard.press('Shift')
       await ifBtn.focus()
       expect(await ifBtn.evaluate((el) => getComputedStyle(el).outlineStyle), 'focus 가 보이지 않는다').not.toBe('none')
       await page.keyboard.press('Enter')
@@ -213,13 +233,18 @@ test.describe('판단 도구 34 × 해설 화면', () => {
       fresh.on('response', (r) => { if (r.url().includes('/judgment') && r.request().method() === 'POST') freshJudgments.push(r.status()) })
       await fresh.goto(`/csat/item/${SLUG}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await expect(fresh.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
-      await expect(fresh.getByTestId('judgment-reveal')).toBeVisible()
+      await expect(fresh.getByTestId('judge-first').or(fresh.getByTestId('judgment-reveal'))).toBeVisible()
       await expect(fresh.getByTestId('s2b-compare')).toHaveCount(0)
       const again = fresh.getByTestId('judgment-reveal').getByRole('button', { name: '정답 보기' })
+      const freshSkip = fresh.getByTestId('judge-skip')
       await expect(async () => {
-        if (freshJudgments.length === 0 && (await again.count())) await again.click()
+        if (freshJudgments.length === 0) {
+          if (await freshSkip.isVisible()) await freshSkip.click()
+          else if (await again.count()) await again.click()
+        }
         expect(freshJudgments.length).toBe(1)
       }).toPass({ timeout: 60_000, intervals: [3_000] })
+      await leaveContrast(fresh, 'judgment')
       expect(freshJudgments).toEqual([200])
       await expect(fresh.locator('[data-tool-scene="judgment"]').getByTestId('s2b-compare')).toBeVisible({ timeout: 30_000 })
       await fresh.close()
@@ -265,7 +290,7 @@ test.describe('판단 도구 34 × 해설 화면', () => {
 
       await page.goto(`/csat/item/${SLUG}?scene=judgment&lecture-debug=1&lecture-silent=1`, { waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
-      await expect(page.getByTestId('judgment-reveal')).toBeVisible()
+      await expect(page.getByTestId('judge-first').or(page.getByTestId('judgment-reveal'))).toBeVisible()
       // 원문이 실제로 다 실렸다(문항 번호 · 지문 첫 문장)
       await expect(page.getByTestId('workspace-paper')).toContainText('34.', { timeout: 60_000 })
       await expect(page.getByTestId('workspace-paper')).toContainText('Kant was a strong defender')
@@ -486,7 +511,9 @@ test.describe('판단 도구 34 × 해설 화면', () => {
       await page.goBack({ waitUntil: 'domcontentloaded' })
       await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
       await page.waitForTimeout(3_000)
-      const hidden = await page.getByTestId('judgment-reveal').isVisible().catch(() => false)
+      const hidden =
+        (await page.getByTestId('judgment-reveal').isVisible().catch(() => false)) ||
+        (await page.getByTestId('judge-first').isVisible().catch(() => false))
       const toolsShown = await page.locator('[data-tool-scene="judgment"]').getByTestId('s2b-compare').isVisible().catch(() => false)
       expect(hidden || (toolsShown && judgments.length > before), '뒤로가기 복귀가 판단 라우트 확인 없이 공개 상태를 보였다').toBe(true)
       expect(consoleErrors.filter((e) => !/Download the React DevTools|favicon/i.test(e)), '콘솔 오류').toEqual([])
