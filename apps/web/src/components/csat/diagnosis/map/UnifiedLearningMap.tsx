@@ -42,6 +42,7 @@ import { AXIS_ICON } from './icons'
 import { GoalRecordBar } from './GoalRecordBar'
 import { EVIDENCE_V62_LABEL, NEED_V62_LABEL, returnLinesFor } from './TaskInspector'
 import { nodeLine } from '@/lib/csat/map/v62/node-line'
+import { goalGapOf } from '@/lib/csat/map/today'
 import { LearningDetailDialog, type DetailState, type DetailTab } from './LearningDetailDialog'
 import u from './unified.module.css'
 import { MapReadUnavailable } from './MapReadUnavailable'
@@ -342,7 +343,7 @@ function UnifiedLearningMapView({ data, mode, recordHref, asOf, restore = null, 
       <GoalPlanSummary data={summary!} goalSet={goalSet} saved={data.v4?.saved ?? null} past={past} evidence={view.evidence ?? null} onSelect={(id) => chooseTask(id, false)} onOpenWs={(id, tab) => openWs(id, null, tab)} />
       {learning && <GoalSchedule learning={learning} past={past} onOpenWs={(id, tab) => openWs(id, null, tab)} />}
       {/* GOAL-ACHIEVEMENT 3차 — 목표 뒤 실제 시험 기록으로 목표 대비 판정(TASK 활동과 분리) */}
-      <GoalOutcome outcome={learning?.outcome ?? null} past={past} />
+      <GoalOutcome outcome={learning?.outcome ?? null} past={past} gap={view ? goalGapOf(goalSet, g.goal, view.asIs.sessions.filter((x) => x.excluded !== 'after_as_of')) : null} />
       {/* 최종 평가 결속 — 학습자가 정한 응시일의 목표 시험 기록 하나로만 최종 목표를 판정한다 */}
       {!past && learning?.goal && learning.final && <FinalAssessment goal={learning.goal} final={learning.final} />}
       {!past && learning && <ReplanPanel p={learning.replan} onOpenWs={(id, tab) => openWs(id, null, tab)} />}
