@@ -47,7 +47,7 @@ export function scoreDistByNode(items, a, c) {
     let d = new Float64Array(max + 1)
     d[0] = 1
     for (const it of items) {
-      const p = pCorrect(z, it.b, a, c)
+      const p = pCorrect(z, it.b, it.a ?? a, c)
       const n = new Float64Array(max + 1)
       for (let s = 0; s <= max; s++) {
         if (!d[s]) continue
@@ -75,8 +75,12 @@ export function gradeRatios(items, a, c) {
 /** 문항에 b 를 붙인다 — prs = 응답 통계 정답률(문항별 또는 대체값) */
 export function withB(items, params) {
   const w = weights(params.mu, params.sigma)
-  return items.map((it) => ({ ...it, b: solveB(it.prs, params.a, params.c, w) }))
+  // 유형(과제 9 + 듣기)별 변별도 params.aByGroup 이 있으면 그 값을 문항에 싣는다(없으면 공통 a)
+  return items.map((it) => { const a = params.aByGroup?.[groupOf(it)] ?? params.a; return { ...it, a, b: solveB(it.prs, a, params.c, w) } })
 }
+
+/** 변별도 묶음 — 1층 과제 9개 + 듣기 */
+export const groupOf = (it) => it.task ?? (it.section === 'listening' ? 'LISTEN' : 'OTHER')
 
 export const ratioError = (pred, actual) => pred.reduce((s, x, i) => s + Math.abs(x - actual[i]), 0) / 9
 
@@ -105,7 +109,7 @@ export const offsetOf = (type, task) => { const o = TYPE_OFFSETS[type] ?? {}; re
 /** 한 사람의 응답지 — 틀릴 때 선지는 실제 오답 분포 비율(tilt > 0 이면 능력이 낮을수록 최다 오답 쪽으로) */
 export function drawSheet(items, theta, type, rand, { a, c, tilt = 0 }) {
   return items.map((it) => {
-    const p = pCorrect(theta + offsetOf(type, it.task), it.b, a, c)
+    const p = pCorrect(theta + offsetOf(type, it.task), it.b, it.a ?? a, c)
     if (rand() < p) return it.answer
     const power = 1 + tilt * Math.max(0, -theta)
     const wts = it.rates.map((r, k) => (k + 1 === it.answer ? 0 : Math.max(r, 0.002) ** power))

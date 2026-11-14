@@ -36,3 +36,17 @@ export function typeMeans(exams) {
   const all = [...acc.values()].reduce((s, a) => [s[0] + a[0], s[1] + a[1]], [0, 0])
   return { of: (type) => { const a = acc.get(type); return a ? a[0] / a[1] : all[0] / all[1] }, n: (type) => acc.get(type)?.[1] ?? 0 }
 }
+
+/** 듣기 문항 유형 → 듣기 과제(v5 L1~L3). 트랙 A 의 듣기 구조화(_v/listening/<exam>.json 의 type)를 읽는다 — 없으면 빈 Map */
+const L_TASK = { 목적: 'L1', 의견: 'L1', 주제: 'L1', 요지: 'L1', 주장: 'L1', '긴 담화 주제': 'L1', '긴 담화 목적': 'L1', 심정: 'L1', 그림: 'L2', '할 일': 'L2', 내용일치: 'L2', 도표: 'L2', 금액: 'L2', 이유: 'L2', 언급: 'L2', '긴 담화 언급': 'L2', 부탁: 'L2', 장소: 'L2', 응답: 'L3', 상황: 'L3', 관계: 'L3' }
+export function loadListeningTasks(dir) {
+  const out = new Map()
+  if (!dir || !fs.existsSync(dir)) return out
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith('.json')) continue
+    let d
+    try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) } catch { continue }
+    for (const x of Array.isArray(d) ? d : d.items ?? []) if (x?.item_id) out.set(x.item_id, { type: x.type ?? null, task: L_TASK[x.type] ?? null })
+  }
+  return out
+}
