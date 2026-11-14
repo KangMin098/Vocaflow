@@ -1,7 +1,7 @@
 // apps/web/src/lib/csat/diagnosis/engine/__tests__/exam-summary.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildRecordSummary, groupOf, listeningRows, lostByGroup, orderWrongs, type SummaryAnswer } from '../exam-summary'
+import { buildRecordSummary, compareByGroup, groupOf, listeningRows, lostByGroup, orderWrongs, type SummaryAnswer } from '../exam-summary'
 
 const TYPES: Record<number, string> = { 18: 'R-PURPOSE', 20: 'R-CLAIM', 29: 'R-GRAMMAR', 31: 'R-BLANK', 33: 'R-BLANK', 36: 'R-ORDER', 40: 'R-SUMMARY', 45: 'X-FACT' }
 /** 45문항 · 배점 합 100(3점 10문항: 31~40) */
@@ -72,5 +72,24 @@ describe('듣기 표 · 묶음', () => {
     expect(text).not.toContain('0.3123')
     expect(text).not.toContain('0.9517')
     expect(s.goal).toBe(90)
+  })
+})
+
+describe('재평가 — 이전 기록과 나란히', () => {
+  it('유형군별 맞힌 수와 문항 수 — 비율 · 점수 예측 없음', () => {
+    const g = compareByGroup(sheet([3, 5, 31, 33, 36]), sheet([3, 31]))
+    expect(g.find((x) => x.group === 'listening')).toEqual({ group: 'listening', before: { items: 17, correct: 15 }, after: { items: 17, correct: 16 }, early: false })
+    expect(g.find((x) => x.group === 'inference')).toMatchObject({ before: { correct: 0 }, after: { correct: 1 } })
+    expect(JSON.stringify(g)).not.toMatch(/%|rate/)
+  })
+  it('어느 한쪽 문항 수가 5 보다 적으면 아직 판단하기 이르다', () => {
+    const g = compareByGroup(sheet([31, 33]), sheet([]))
+    // 이 픽스처의 추론 유형군은 2문항(31 · 33)
+    expect(g.find((x) => x.group === 'inference')).toMatchObject({ before: { items: 2, correct: 0 }, after: { items: 2, correct: 2 }, early: true })
+    expect(g.find((x) => x.group === 'listening')?.early).toBe(false)
+  })
+  it('한쪽에만 있는 유형군도 빠뜨리지 않는다', () => {
+    const g = compareByGroup(sheet([]).filter((a) => a.no > 17), sheet([]))
+    expect(g.find((x) => x.group === 'listening')).toMatchObject({ before: { items: 0, correct: 0 }, after: { items: 17, correct: 17 }, early: true })
   })
 })

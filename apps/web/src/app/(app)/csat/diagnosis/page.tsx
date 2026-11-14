@@ -56,7 +56,9 @@ export default async function DiagnosisPage({ searchParams }: { searchParams: { 
   const record = searchParams.record ? report.trend.find((t) => t.sessionId === searchParams.record) : undefined
 
   // 한 회 요약(잃은 점수 · 먼저 볼 순서) — 기록 팝업을 열 때만 읽는다. 읽지 못하면 팝업은 그대로 열고 그 구역만 못 읽었다고 말한다
-  const summary = record ? await loadRecordSummary(db, userId, record.examId, record.answers).catch((e) => { console.error('[csat-dx record summary]', e); return null }) : null
+  // 재평가 표시용 이전 기록 — 이 기록보다 앞선 가장 가까운 실제 응시(목록은 시행일 순)
+  const prevRecord = record ? report.trend.slice(0, report.trend.findIndex((t) => t.sessionId === record.sessionId)).filter((t) => t.mode === 'live').at(-1) ?? null : null
+  const summary = record ? await loadRecordSummary(db, userId, record.examId, record.answers, prevRecord ? { examId: prevRecord.examId, label: prevRecord.label, takenAt: prevRecord.takenAt, raw: prevRecord.raw, answers: prevRecord.answers } : null).catch((e) => { console.error('[csat-dx record summary]', e); return null }) : null
 
   const modal = exams ? (
     <RecordModal exams={exams} today={todayKst(new Date())} closeHref={closeHref} diagnosisBase={BASE} />

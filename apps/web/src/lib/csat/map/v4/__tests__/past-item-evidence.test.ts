@@ -135,6 +135,17 @@ describe('항목별 안 본 기출 문항', () => {
     expect(t[E2].map((x) => x.itemRef)).toEqual(['2025#31', '2023#31'])
     expect(t[R5].map((x) => x.itemRef)).toEqual(['2025#22'])
   })
+  it('한 회차에서는 모든 항목을 합쳐 2문항까지 — 묶음마다 같은 회차를 열지 않는다', () => {
+    const types = ['R-BLANK', 'R-GIST', 'R-ORDER', 'R-VOCAB', 'R-GRAMMAR', 'R-IMPLY']
+    const many = ['2025', '2024', '2023', '2022'].flatMap((exam, e) => types.map((t, i) => c(`${exam}#${20 + i}`, t, 202411 - e * 100)))
+    const t = unseenTargetsByTask(many, new Set(), new Set())
+    const firsts = Object.values(t).map((list) => list[0].itemRef.split('#')[0])
+    const perExam = new Map<string, number>()
+    for (const x of Object.values(t).flat()) perExam.set(x.itemRef.split('#')[0], (perExam.get(x.itemRef.split('#')[0]) ?? 0) + 1)
+    expect(Math.max(...perExam.values())).toBeLessThanOrEqual(2)
+    expect(new Set(firsts).size).toBeGreaterThanOrEqual(3)
+    expect(Object.keys(t)).toHaveLength(6)
+  })
   it('귀속하지 않는 유형 · 유형 없는 문항은 어느 항목에도 들어가지 않는다', () => {
     const t = unseenTargetsByTask(pool, new Set(), new Set())
     expect(Object.values(t).flat().map((x) => x.itemRef)).not.toContain('2025#35')
