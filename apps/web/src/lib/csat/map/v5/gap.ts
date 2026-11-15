@@ -5,7 +5,7 @@
 //   두 등급 이상 차이는 한 등급씩 단계 목표로 나눈다. 「지금 몇 등급」 은 실제 시험 점수로만 — 칸 상태로 등급을 말하지 않는다.
 
 import { statusOf, type CellMap, type CellStatus } from './cells'
-import { exactCells, marginCells, parseCell, SHAKY_RATE, taskOf, type CellId, type Grade } from './definition'
+import { exactCells, marginCells, parseCell, SHAKY_RATE, taskOf, unstableCells, type Basis, type CellId, type Grade } from './definition'
 
 export interface GapCell {
   cell: CellId
@@ -15,6 +15,8 @@ export interface GapCell {
   /** 순서를 정한 이유(화면에 그대로 보여 줄 수 있는 사실) */
   pointsPerExam: number
   overHalf: boolean
+  /** 이 칸의 기준이 아직 불안정한가 — 표를 만든 자료의 분할에 따라 들어왔다 나갔다 했다(순서 · 채울 칸 여부는 바꾸지 않는다 · 표시만) */
+  unstable: boolean
 }
 export interface GapStep {
   grade: Grade
@@ -26,6 +28,8 @@ export interface GapStep {
   /** 딱 맞춘 판(최소선) — 전체 · 안정 */
   exactTotal: number
   exactStable: number
+  /** 지금 표에는 없지만 분할에 따라 필요 칸에 들어오기도 한 칸 — 채울 칸은 아니다(그런 칸이 있다고만 말한다) */
+  unstableOutside: CellId[]
 }
 export interface Gap {
   targetGrade: Grade
@@ -49,19 +53,20 @@ export function stepGrades(currentGrade: Grade | null, targetGrade: Grade): Grad
   return out
 }
 
-export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | null): Gap {
+export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | null, basis: Basis = 'kice3'): Gap {
   const taken = new Set<CellId>()
   const steps: GapStep[] = stepGrades(currentGrade, targetGrade).map((grade) => {
-    const margin = marginCells(grade), exact = exactCells(grade)
+    const margin = marginCells(grade, basis), exact = exactCells(grade, basis)
+    const shaky = unstableCells(grade, basis), shakySet = new Set<string>(shaky.inTable)
     const isStable = (c: CellId) => statusOf(map, c).state === 'stable'
     const toFill = margin.filter((c) => !isStable(c) && !taken.has(c)).map((cell): GapCell => {
       const status = statusOf(map, cell)
-      return { cell, step: grade, status, pointsPerExam: taskOf(status.task).pointsPerExam, overHalf: status.n > 0 && (status.rate ?? 0) >= SHAKY_RATE }
+      return { cell, step: grade, status, pointsPerExam: taskOf(status.task).pointsPerExam, overHalf: status.n > 0 && (status.rate ?? 0) >= SHAKY_RATE, unstable: shakySet.has(cell) }
     }).sort(sortCells)
     for (const c of toFill) taken.add(c.cell)
-    return { grade, toFill, marginTotal: margin.length, marginStable: margin.filter(isStable).length, exactTotal: exact.length, exactStable: exact.filter(isStable).length }
+    return { grade, toFill, marginTotal: margin.length, marginStable: margin.filter(isStable).length, exactTotal: exact.length, exactStable: exact.filter(isStable).length, unstableOutside: shaky.outOfTable }
   })
-  const exactTarget = exactCells(targetGrade)
+  const exactTarget = exactCells(targetGrade, basis)
   return {
     targetGrade, currentGrade, steps, order: steps.flatMap((s) => s.toFill),
     minimumMet: exactTarget.length > 0 && exactTarget.every((c) => statusOf(map, c).state === 'stable'),

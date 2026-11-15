@@ -6,6 +6,8 @@
 //   · 안내(4단계): 응답지에서 계산되는 사실만 근거로 든다. 근거가 없으면 「판단할 자료 부족」 + 기본 방법. 교재는 「준비 중」
 //   · 분석할 문항: 응답지의 틀린 문항을 기출분석으로 넘기는 목록(문항 정보가 있는 것만 길을 낸다)
 
+import { parseExamId } from '@/lib/csat/exam-id'
+
 import type { CellStatus, LearnerRecord, RecordItem, Track } from './cells'
 import type { CheckResult, Proposal } from './check'
 import type { ItemExplanation } from './explain'
@@ -15,8 +17,10 @@ import { levelBelow, methodsForCell, type MethodId } from './plan'
 export type ExamKind = 'suneung' | 'mock' | 'hak_g3' | 'hak_g2' | 'hak_g1'
 /** 회차 id → 종류. `2026` 수능 · `M2609` 모의평가 · `H2610G3` 고3 학력평가 */
 export function examKind(examId: string): ExamKind {
-  if (examId.startsWith('M')) return 'mock'
-  if (examId.startsWith('H')) return examId.endsWith('G1') ? 'hak_g1' : examId.endsWith('G2') ? 'hak_g2' : 'hak_g3'
+  // 회차 id 는 한 곳(lib/csat/exam-id)에서만 푼다 — 문법에 맞지 않는 id 는 수능 기준으로 둔다(추측하지 않는다)
+  const p = parseExamId(examId)
+  if (p?.kind === 'mock') return 'mock'
+  if (p?.kind === 'hakpyeong') return p.grade === 1 ? 'hak_g1' : p.grade === 2 ? 'hak_g2' : 'hak_g3'
   return 'suneung'
 }
 export const EXAM_KIND_LABEL: Record<ExamKind, string> = { suneung: '수능', mock: '모의평가', hak_g3: '고3 학력평가', hak_g2: '고2 학력평가', hak_g1: '고1 학력평가' }
@@ -39,13 +43,14 @@ export interface Recommendation { examId: string; label: string; kind: ExamKind;
  * 풀 회차 추천 — 아직 기록이 없는 회차 가운데 ① 수능 목표에 맞는 종류(수능 · 모의평가 · 고3 학력평가) ② 최근 학년도 ③ 채울 칸의 문항이 든 회차.
  * 고1 · 고2 학력평가는 추천하지 않는다(넣을 수는 있다 — 참고 기록). 정렬은 결정적이다.
  */
-export function recommendExams(exams: ExamInfo[], takenExamIds: string[], gapCells: CellId[], limit = 5): Recommendation[] {
+export function recommendExams(exams: ExamInfo[], takenExamIds: string[], gapCells: CellId[], limit = 5, basis: Track = 'kice3'): Recommendation[] {
   const taken = new Set(takenExamIds), want = new Set<string>(gapCells)
-  const rank: Record<ExamKind, number> = { suneung: 0, mock: 0, hak_g3: 1, hak_g2: 9, hak_g1: 9 }
-  return exams.filter((e) => !taken.has(e.id) && countsTowardCells(e.id)).map((e): Recommendation => {
+  const rank: Record<ExamKind, number> = { suneung: 0, mock: 0, hak_g3: 1, hak_g2: 0, hak_g1: 0 }
+  // 그 기준의 시험만 추천한다 — 고1 기준이면 고1 학력평가 · 고2 기준이면 고2 학력평가 · 고3 · 수능 기준이면 수능 · 모의평가 · 고3 학력평가
+  return exams.filter((e) => !taken.has(e.id) && trackOfExam(e.id) === basis).map((e): Recommendation => {
     const cells = Object.entries(e.cells).filter(([c, n]) => want.has(c) && n > 0)
     const gapItems = cells.reduce((s, [, n]) => s + n, 0), kind = examKind(e.id), year = examYear(e.id)
-    const why = [`${EXAM_KIND_LABEL[kind]} · ${year}학년도`]
+    const why = [basis === 'kice3' ? `${EXAM_KIND_LABEL[kind]} · ${year}학년도` : `${EXAM_KIND_LABEL[kind]} · ${year}년`]
     if (gapItems > 0) why.push(`채울 칸의 문항 ${gapItems}개(${cells.length}칸)`)
     return { examId: e.id, label: e.label, kind, year, gapItems, gapCells: cells.map(([c]) => c as CellId), why }
   }).sort((a, b) => rank[a.kind] - rank[b.kind] || b.year - a.year || b.gapItems - a.gapItems || (a.examId < b.examId ? 1 : -1)).slice(0, limit)

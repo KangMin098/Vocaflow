@@ -1,14 +1,16 @@
 // apps/web/src/lib/csat/map/v5/definition.ts
 //
-// 학습지도 뼈대 v5 정본(`docs/csat-learner/v5/codebook.md` · v5-canon-1.5)의 1층 정의 — 과제 12 × 난도 단계 D1~D4 · 등급별 필요 수준표.
+// 학습지도 뼈대 v5 정본(`docs/csat-learner/v5/codebook.md` · v5-canon-1.6)의 1층 정의 — 과제 12 × 난도 단계 D1~D4 · 등급별 필요 수준표.
 // 순수 자료. DB · 시계 · 환경을 읽지 않는다. 필요 수준표는 docs 의 grade-requirements-v2.json 사본(requirements.data.json — 테스트가 같은지 확인한다).
 // 경계 · 창 · 문턱은 전부 「다시 맞출 것」(정본 §4)이다 — 여기 상수 한 곳에서만 바꾼다.
 
 import requirementsData from './requirements.data.json'
+import hakData from './requirements.hak.data.json'
 
-export const CANON_REV = 'v5-canon-1.5' as const
+export const CANON_REV = 'v5-canon-1.6' as const
 
-export type TaskId = 'R5' | 'E2' | 'R1' | 'R6' | 'R3' | 'R2' | 'V2' | 'S2' | 'R4' | 'L1' | 'L2' | 'L3'
+/** L0 = 학력평가 듣기(과제 구분 없는 한 덩어리) — 학력평가 기준에서만 칸이 된다. 평가원 듣기 3과제(L1 · L2 · L3)와 섞지 않는다 */
+export type TaskId = 'R5' | 'E2' | 'R1' | 'R6' | 'R3' | 'R2' | 'V2' | 'S2' | 'R4' | 'L1' | 'L2' | 'L3' | 'L0'
 export type Level = 1 | 2 | 3 | 4
 /** 칸 = 과제 × 난도 단계 — `R4-D3` */
 export type CellId = `${TaskId}-D${Level}`
@@ -37,7 +39,19 @@ export const TASKS: readonly TaskDef[] = [
   { id: 'L2', section: 'listening', name: '세부 정보 청취', canDo: '금액 · 할 일 · 이유 · 언급 · 그림 · 도표 세부를 듣고 고른다', pointsPerExam: 17.5 },
   { id: 'L3', section: 'listening', name: '관계 · 상황 추론', canDo: '대화 맥락으로 관계 · 상황에 맞는 말을 고른다', pointsPerExam: 12.0 },
 ]
-const TASK_BY_ID = new Map(TASKS.map((t) => [t.id, t]))
+/** 학력평가 듣기 — 문항 · 유형 · 과제 대응이 없어 「듣기」 한 덩어리로 받는다. 단계는 그 회차 응답 통계 오답률의 대역(필요 수준표를 만든 방식 그대로). 배점은 듣기 17문항 37점 */
+export const HAK_LISTENING: TaskDef = { id: 'L0', section: 'listening', name: '듣기(유형 구분 없음)', canDo: '학력평가 듣기 문항을 듣고 푼다 — 유형을 나눈 자료가 없어 한 덩어리로 본다', pointsPerExam: 37 }
+const TASK_BY_ID = new Map([...TASKS, HAK_LISTENING].map((t) => [t.id, t]))
+
+// ── 기준(설계서 §0-보3) — 지도의 기준은 학습자가 고른다(실제 학년에 묶지 않는다). 기준 사이의 환산은 하지 않는다 ──
+export type Basis = 'kice3' | 'g2' | 'g1'
+export const BASES: readonly Basis[] = ['g1', 'g2', 'kice3']
+export const isBasis = (v: unknown): v is Basis => v === 'kice3' || v === 'g2' || v === 'g1'
+export const BASIS_LABEL: Record<Basis, string> = { g1: '고1 학력평가', g2: '고2 학력평가', kice3: '고3 · 수능' }
+/** 그 기준의 필요 수준표 이름 — 무엇으로 만든 기준인지 */
+export const BASIS_TABLE: Record<Basis, string> = { g1: '2022~2026년 학력평가 기준', g2: '2022~2026년 학력평가 기준', kice3: '평가원(수능 · 모의평가) 기준' }
+/** 그 기준의 지도에 놓이는 과제 — 학력평가 기준은 독해 9 + 듣기 한 덩어리 · 고3 · 수능 기준은 독해 9 + 듣기 3 */
+export const tasksOf = (basis: Basis): readonly TaskDef[] => (basis === 'kice3' ? TASKS : [...TASKS.filter((t) => t.section === 'reading'), HAK_LISTENING])
 export const taskOf = (id: TaskId): TaskDef => TASK_BY_ID.get(id)!
 export const isTaskId = (v: unknown): v is TaskId => typeof v === 'string' && TASK_BY_ID.has(v as TaskId)
 
@@ -95,11 +109,26 @@ interface RequirementGrade {
 const REQ = requirementsData as unknown as { synthetic_source: boolean; grades: Record<string, RequirementGrade> }
 export const REQUIREMENTS_SYNTHETIC = REQ.synthetic_source === true
 const asCells = (xs: string[]): CellId[] => xs.filter((c) => parseCell(c) !== null) as CellId[]
+/** 기준별 필요 수준표 — 고3 · 수능은 정본 표(requirements.data.json) 그대로 · 고1 · 고2 는 「2022~2026년 학력평가 기준」(requirements.hak.data.json) */
+const HAK = hakData as unknown as { rev: string; label: string; synthetic_source: boolean; tracks: Record<string, { folds: number; grades: Record<string, RequirementGrade>; unstableExact: Record<string, string[]> }>; kice3: { folds: number; unstableExact: Record<string, string[]> } }
+const gradesOf = (basis: Basis): Record<string, RequirementGrade> => (basis === 'kice3' ? REQ.grades : HAK.tracks[basis]?.grades ?? {})
 /** 딱 맞춘 판 — 도달 확인의 최소선 */
-export const exactCells = (g: Grade): CellId[] => asCells(REQ.grades[String(g)]?.exact.cells ?? [])
+export const exactCells = (g: Grade, basis: Basis = 'kice3'): CellId[] => asCells(gradesOf(basis)[String(g)]?.exact.cells ?? [])
 /** 여유 판 — 목표로 삼는 판(한 등급 위 학습자의 안정 칸) */
-export const marginCells = (g: Grade): CellId[] => asCells(REQ.grades[String(g)]?.margin.cells ?? [])
-export const scoreTarget = (g: Grade) => REQ.grades[String(g)]?.target ?? null
+export const marginCells = (g: Grade, basis: Basis = 'kice3'): CellId[] => asCells(gradesOf(basis)[String(g)]?.margin.cells ?? [])
+export const scoreTarget = (g: Grade, basis: Basis = 'kice3') => gradesOf(basis)[String(g)]?.target ?? null
+/**
+ * 불안정 칸(S12 §0-3 ③) — 표를 만든 자료에서 회차를 하나씩 빼고 다시 만들었을 때 **들어왔다 나갔다 한 칸**이다(전 분할에서 같은 칸은 안정).
+ * g 등급의 목표 판(여유 판)은 한 등급 위의 안정 칸이므로, 한 등급 위(g − 1 · 1등급은 그대로)에서 흔들린 칸을 본다.
+ *   inTable = 지금 표에 있지만 분할에 따라 빠지기도 한 칸 → 화면에 「이 칸은 기준이 아직 불안정해요」
+ *   outOfTable = 지금 표에는 없지만 분할에 따라 들어오기도 한 칸 → 채울 칸은 아니고, 그런 칸이 있다고만 말한다
+ */
+export function unstableCells(g: Grade, basis: Basis = 'kice3'): { inTable: CellId[]; outOfTable: CellId[]; folds: number } {
+  const src = basis === 'kice3' ? HAK.kice3 : HAK.tracks[basis]
+  const shaky = asCells(src?.unstableExact[String(Math.max(1, g - 1))] ?? [])
+  const table = new Set<string>(marginCells(g, basis))
+  return { inTable: shaky.filter((c) => table.has(c)), outOfTable: shaky.filter((c) => !table.has(c)), folds: src?.folds ?? 0 }
+}
 /** 100점 절대 등급 */
 export const GRADE_CUTS = [90, 80, 70, 60, 50, 40, 30, 20] as const
 export function gradeOfScore(score: number): Grade {
