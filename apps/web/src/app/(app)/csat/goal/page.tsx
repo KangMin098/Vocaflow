@@ -34,7 +34,7 @@ export default async function GoalReachPage() {
     const order = { suneung: 0, mock: 1, hak_g3: 2, hak_g2: 3, hak_g1: 4 } as const
     const exams = data.exams.map((e) => ({ id: e.id, label: e.label === e.id ? `${EXAM_KIND_LABEL[examKind(e.id)]} ${e.id}` : e.label, kind: examKind(e.id), year: examYear(e.id) }))
       .sort((a, b) => order[a.kind] - order[b.kind] || b.year - a.year || (a.id < b.id ? 1 : -1))
-    return <GoalReachScreen initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} />
+    return <GoalReachScreen initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} />
   } catch (e) {
     console.error('[csat-goal]', e)
     return <main className="break-keep p-6" role="alert"><h1>기록을 불러오지 못했어요</h1><p className="mt-3">저장된 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p></main>

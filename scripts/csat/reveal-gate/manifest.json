@@ -1418,6 +1418,14 @@
     "lib/csat/map/today-load.ts": {
       "class": "ANSWER_SENSITIVE",
       "gate": "app 구현(2026-11-14): 홈 오늘 할 일 — embargoedExamIds 로 보류 시험을 뺀 평가원 공개 문항의 식별 칸(id · 회차 · 번호 · 유형)만 읽는다. 정답 · 정오는 읽지 않는다"
+    },
+    "lib/csat/map/v5/load.ts": {
+      "class": "CORRECTNESS",
+      "gate": "app 구현(2026-11-15 · S12): 학습지도 v5 기록 로더 — service role 로 본인 기록 키 → examEmbargoDecision 으로 보류 시험 기록 제외(판정 실패면 전부 제외) → 남은 기록의 점수 · 응답"
+    },
+    "lib/csat/map/v5/server.ts": {
+      "class": "LEARNER_OWN",
+      "gate": "csat_dx_session 에서 id 만(본인 기록인지 소유 확인) — 점수 · 정오 칸을 읽지 않는다. 화면 한 벌은 v5/load.ts(보류 관문) 를 거친다"
     }
   }
 }

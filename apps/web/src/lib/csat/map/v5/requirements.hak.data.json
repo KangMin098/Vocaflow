@@ -1,0 +1,523 @@
+{
+ "_note": "학년별 필요 수준표 — 「2022~2026년 학력평가 기준」(S12 · 설계서 §0-보3). 합성(가상 학습자) 자료에서 나온 표이며 실제 학습자로 확인된 것이 아니다. 원자료: 조율 폴더 _s/hakpyeong-grade-ratio/work/grade-requirements.hakpyeong-draft.json(등급 비율 55회 · 교육청 채점 결과 분석 문서)과 work/robust/results.json(한 회차씩 빼기). 듣기는 과제 구분 없이 한 덩어리(L0) — 단계는 그 회차 응답 통계 오답률의 대역. unstableExact[g] = 한 회차씩 빼기 분할에 따라 g등급의 안정 칸에 들어왔다 나갔다 한 칸(전 분할에서 같은 칸은 싣지 않는다). kice3.unstableExact 는 평가원 표를 같은 방식으로 잰 것(표 자체는 requirements.data.json 그대로).",
+ "rev": "hak-2022-2026",
+ "label": "2022~2026년 학력평가 기준",
+ "synthetic_source": true,
+ "generated_on": "2026-11-15",
+ "stableThreshold": 0.75,
+ "minItemsPerCell": 10,
+ "tracks": {
+  "g1": {
+   "label": "고1 학평",
+   "exams": 18,
+   "folds": 18,
+   "grades": {
+    "1": {
+     "target": {
+      "total": 95,
+      "totalP25": 93,
+      "totalP75": 98,
+      "reading": 58,
+      "readingMax": 63,
+      "readingP25": 56,
+      "readingP75": 61,
+      "listening": 37,
+      "listeningMax": 37,
+      "listeningP25": 37,
+      "listeningP75": 37
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "L0-D3",
+       "R1-D2",
+       "R2-D2",
+       "R2-D3",
+       "R3-D1",
+       "R3-D2",
+       "R3-D3",
+       "R4-D2",
+       "R4-D3",
+       "R5-D1",
+       "V2-D2",
+       "V2-D3"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "L0-D3",
+       "R1-D2",
+       "R2-D2",
+       "R2-D3",
+       "R3-D1",
+       "R3-D2",
+       "R3-D3",
+       "R4-D2",
+       "R5-D1",
+       "V2-D2",
+       "V2-D3"
+      ]
+     }
+    },
+    "2": {
+     "target": {
+      "total": 84,
+      "totalP25": 82,
+      "totalP75": 87,
+      "reading": 49,
+      "readingMax": 63,
+      "readingP25": 46,
+      "readingP75": 51,
+      "listening": 37,
+      "listeningMax": 37,
+      "listeningP25": 35,
+      "listeningP75": 37
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R4-D2",
+       "R5-D1",
+       "V2-D2"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "L0-D3",
+       "R1-D2",
+       "R2-D2",
+       "R2-D3",
+       "R3-D1",
+       "R3-D2",
+       "R3-D3",
+       "R4-D2",
+       "R4-D3",
+       "R5-D1",
+       "V2-D2",
+       "V2-D3"
+      ]
+     }
+    },
+    "3": {
+     "target": {
+      "total": 74,
+      "totalP25": 72,
+      "totalP75": 77,
+      "reading": 40,
+      "readingMax": 63,
+      "readingP25": 38,
+      "readingP75": 42,
+      "listening": 35,
+      "listeningMax": 37,
+      "listeningP25": 33,
+      "listeningP75": 37
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R5-D1"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R4-D2",
+       "R5-D1",
+       "V2-D2"
+      ]
+     }
+    },
+    "4": {
+     "target": {
+      "total": 64,
+      "totalP25": 62,
+      "totalP75": 67,
+      "reading": 33,
+      "readingMax": 63,
+      "readingP25": 30,
+      "readingP75": 35,
+      "listening": 32,
+      "listeningMax": 37,
+      "listeningP25": 30,
+      "listeningP75": 34
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R5-D1"
+      ]
+     }
+    },
+    "5": {
+     "target": {
+      "total": 54,
+      "totalP25": 52,
+      "totalP75": 57,
+      "reading": 27,
+      "readingMax": 63,
+      "readingP25": 24,
+      "readingP75": 29,
+      "listening": 28,
+      "listeningMax": 37,
+      "listeningP25": 26,
+      "listeningP75": 30
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     }
+    },
+    "6": {
+     "target": {
+      "total": 45,
+      "totalP25": 42,
+      "totalP75": 47,
+      "reading": 21,
+      "readingMax": 63,
+      "readingP25": 19,
+      "readingP75": 24,
+      "listening": 23,
+      "listeningMax": 37,
+      "listeningP25": 21,
+      "listeningP75": 26
+     },
+     "exact": {
+      "cells": []
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     }
+    }
+   },
+   "unstableExact": {
+    "3": [
+     "R2-D2"
+    ],
+    "6": [
+     "L0-D1",
+     "R5-D1"
+    ]
+   }
+  },
+  "g2": {
+   "label": "고2 학평",
+   "exams": 18,
+   "folds": 18,
+   "grades": {
+    "1": {
+     "target": {
+      "total": 94,
+      "totalP25": 92,
+      "totalP75": 97,
+      "reading": 57,
+      "readingMax": 63,
+      "readingP25": 55,
+      "readingP75": 60,
+      "listening": 37,
+      "listeningMax": 37,
+      "listeningP25": 37,
+      "listeningP75": 37
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R2-D3",
+       "R3-D1",
+       "R3-D2",
+       "R3-D3",
+       "R4-D2",
+       "R4-D3",
+       "R5-D1",
+       "S2-D3",
+       "V2-D3",
+       "V2-D4"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R2-D3",
+       "R3-D1",
+       "R3-D2",
+       "R3-D3",
+       "R4-D2",
+       "R5-D1",
+       "S2-D3",
+       "V2-D3"
+      ]
+     }
+    },
+    "2": {
+     "target": {
+      "total": 84,
+      "totalP25": 82,
+      "totalP75": 87,
+      "reading": 48,
+      "readingMax": 63,
+      "readingP25": 45,
+      "readingP75": 50,
+      "listening": 37,
+      "listeningMax": 37,
+      "listeningP25": 37,
+      "listeningP75": 37
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R4-D2",
+       "R5-D1"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R2-D3",
+       "R3-D1",
+       "R3-D2",
+       "R3-D3",
+       "R4-D2",
+       "R4-D3",
+       "R5-D1",
+       "S2-D3",
+       "V2-D3",
+       "V2-D4"
+      ]
+     }
+    },
+    "3": {
+     "target": {
+      "total": 74,
+      "totalP25": 72,
+      "totalP75": 77,
+      "reading": 38,
+      "readingMax": 63,
+      "readingP25": 36,
+      "readingP75": 41,
+      "listening": 37,
+      "listeningMax": 37,
+      "listeningP25": 35,
+      "listeningP75": 37
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R5-D1"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R1-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R4-D2",
+       "R5-D1"
+      ]
+     }
+    },
+    "4": {
+     "target": {
+      "total": 65,
+      "totalP25": 62,
+      "totalP75": 67,
+      "reading": 31,
+      "readingMax": 63,
+      "readingP25": 29,
+      "readingP75": 33,
+      "listening": 34,
+      "listeningMax": 37,
+      "listeningP25": 32,
+      "listeningP75": 35
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "E2-D2",
+       "L0-D1",
+       "L0-D2",
+       "R2-D2",
+       "R3-D1",
+       "R3-D2",
+       "R5-D1"
+      ]
+     }
+    },
+    "5": {
+     "target": {
+      "total": 55,
+      "totalP25": 52,
+      "totalP75": 57,
+      "reading": 26,
+      "readingMax": 63,
+      "readingP25": 23,
+      "readingP75": 28,
+      "listening": 29,
+      "listeningMax": 37,
+      "listeningP25": 26,
+      "listeningP75": 31
+     },
+     "exact": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     }
+    },
+    "6": {
+     "target": {
+      "total": 44,
+      "totalP25": 42,
+      "totalP75": 47,
+      "reading": 22,
+      "readingMax": 63,
+      "readingP25": 19,
+      "readingP75": 24,
+      "listening": 23,
+      "listeningMax": 37,
+      "listeningP25": 21,
+      "listeningP75": 26
+     },
+     "exact": {
+      "cells": []
+     },
+     "margin": {
+      "cells": [
+       "E2-D1",
+       "L0-D1",
+       "R3-D1",
+       "R5-D1"
+      ]
+     }
+    }
+   },
+   "unstableExact": {
+    "3": [
+     "R1-D2"
+    ]
+   }
+  }
+ },
+ "kice3": {
+  "folds": 25,
+  "unstableExact": {
+   "5": [
+    "L3-D1",
+    "R2-D1"
+   ]
+  }
+ }
+}

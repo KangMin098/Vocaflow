@@ -19,7 +19,7 @@ vi.mock('@/lib/csat/map/v5/server', () => ({
   GoalReachClosedError: class extends Error {}, GoalReachInputError: class extends Error {},
   goalNow: () => new Date('2026-11-15T03:00:00.000Z'),
   loadGoalReachView: spy('loadGoalReachView', { view: { stage: 'need_goal' } }),
-  basicsImpactOf: () => null,
+  basicsImpactOf: () => null, chooseBasis: spy('chooseBasis', { ok: true }), saveBasisGoal: spy('saveBasisGoal', { ok: true }),
   savePlan: spy('savePlan', { planId: 1 }), saveRecordMeta: spy('saveRecordMeta', { ok: true }), saveScoreRecord: spy('saveScoreRecord', { id: 'x' }),
   markDone: spy('markDone', {}), chooseAfterCheck: spy('chooseAfterCheck', {}), chooseCheckMethod: spy('chooseCheckMethod', {}), keepPlan: spy('keepPlan', {}),
   placeCheck: async () => { throw new Error('closed') },

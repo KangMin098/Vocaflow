@@ -16,6 +16,8 @@
 //   POST { action: 'check_skip', clientKey, tool?, cell? }                 건너뜀(기록만)
 //   POST { action: 'check_method', clientKey, checkId, method }            결과를 보고 고른 방법 → 계획의 기초 줄에 반영
 //   GET 과 위 동작들의 응답에는 checks(짧은 확인 화면 한 벌)가 함께 온다 — 지도 화면 한 벌(view)과 따로 계산한다
+//   POST { action: 'basis', clientKey, basis: g1|g2|kice3, suggested? }      지도의 기준 고르기 · 바꾸기(학습자가 고른다 — 학년을 묻지 않는다)
+//   POST { action: 'basis_goal', clientKey, basis: g1|g2, grade, date, weeklyMinutes }   고1 · 고2 기준의 목표(고3 · 수능은 기존 목표 API)
 //   POST { action: 'place_check' } → 410(닫은 경로 — 문항을 배치하지 않는다)
 // 목표(등급 · 목표일 · 주간 시간)는 기존 PUT /api/csat/diagnosis/map/goal, 답 45개는 기존 POST /api/csat/diagnosis/sessions(flags 포함)을 그대로 쓴다.
 
@@ -25,7 +27,7 @@ import { todayKst } from '@/lib/csat/diagnosis/payload'
 import { failure, learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { CheckInputError, loadShortChecksView, skipCheck, startCheck, submitCheck } from '@/lib/csat/map/v5/check-server'
 import { isV5 } from '@/lib/csat/map/v5/engine'
-import { basicsImpactOf, chooseAfterCheck, chooseCheckMethod, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
+import { basicsImpactOf, chooseAfterCheck, chooseBasis, chooseCheckMethod, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -64,6 +66,8 @@ export async function POST(req: Request) {
       case 'check_submit': return NextResponse.json(await submitCheck(ctx.db, ctx.userId, body, now))
       case 'check_skip': return NextResponse.json(await skipCheck(ctx.db, ctx.userId, body, now))
       case 'check_method': return NextResponse.json(await chooseCheckMethod(ctx.db, ctx.userId, body, now))
+      case 'basis': return NextResponse.json(await chooseBasis(ctx.db, ctx.userId, body))
+      case 'basis_goal': return NextResponse.json(await saveBasisGoal(ctx.db, ctx.userId, body, todayKst(new Date())))
       case 'place_check': return NextResponse.json(await placeCheck())
       default: return NextResponse.json({ error: '입력 형식이 맞지 않아요' }, { status: 400 })
     }

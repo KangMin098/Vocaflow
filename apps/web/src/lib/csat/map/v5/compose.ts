@@ -4,9 +4,9 @@
 // **학습지도는 결과 입력만 받는다(설계서 §0-보).** 문항을 내지 않는다 — 시작 점검 · 2주 점검 · 「이번 주에 풀 기출」 은
 // 「풀 회차 추천 + 응답지 입력」 으로 바뀌었다. 칸 상태의 재료는 입력한 응답지(kind exam)뿐이다.
 
-import { cellChanges, cellMap, lumpStatus, statusOf, TRACK_ORDER, trackRecords, type CellChange, type CellMap, type LearnerRecord, type LumpStatus, type Track } from './cells'
+import { cellChanges, cellMap, lumpStatus, recordsForBasis, statusOf, trackRecords, type CellChange, type CellMap, type LearnerRecord, type LumpStatus, type Track } from './cells'
 import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, type Proposal } from './check'
-import { gradeOfScore, parseCell, scoreTarget, type CellId, type Grade } from './definition'
+import { BASES, gradeOfScore, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import type { ItemExplanation } from './explain'
 import { gapOf, type Gap } from './gap'
 import { guidanceFor, judgeCheckpoint, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
@@ -14,6 +14,10 @@ import { allocate, BASELINE, METHODS, planLines, weeklyProgress, type Allocation
 
 export interface ComposeInput {
   asOf: string
+  /** 지도의 기준(학습자가 고른다 — 설계서 §0-보3). 없으면 고3 · 수능. 목표 · 채울 칸 · 계획 · 점검 · 전망은 이 기준의 응답지와 이 기준의 필요 수준표로만 계산한다 */
+  basis?: Basis
+  /** 전에 골랐던 기준 — 그 기준의 지도는 「지난 기준 기록」 으로 따로 보여 준다 */
+  pastBases?: Basis[]
   goal: { targetGrade: Grade | null; targetDate: string | null; weeklyMinutes: number | null; versionId?: number | null } | null
   records: LearnerRecord[]
   /** 실제 시험 점수(응답지 채점 또는 점수만 넣은 기록) — 「지금 몇 등급」 은 이것으로만 말한다 */
@@ -61,15 +65,17 @@ export function frozenPlanOf(row: { lines: unknown; allocation: unknown; goalVer
   return { savedAt: row.savedAt, goalVersionId: row.goalVersionId, lines, alloc }
 }
 /**
- * 학년별 독해 지도(S9 §0-2) — 고1 · 고2 학력평가 응답지로 그 학년 기준의 칸 상태만 보여 준다. 수능 기준 지도와 섞지 않는다.
- * 목표 · 격차 · 계획은 열지 않는다(그 학년의 목표 기준표가 없다). past = 지난 학년 기록(더 높은 기준의 응답지가 그 뒤에 있다)
+ * 다른 기준의 지도(S9 §0-2 · S12) — 지금 기준이 아닌 기준의 응답지로 그 기준의 칸 상태만 보여 준다. 지금 기준의 지도와 섞지 않는다.
+ * 그 기준의 목표 · 계획은 기준을 그쪽으로 바꾸면 열린다. past = 전에 골랐던 기준(「지난 기준 기록」)
  */
-export interface GradeTrackView { track: Exclude<Track, 'kice3'>; map: CellMap; sheets: number; past: boolean; noLevel: number; listening: LumpStatus | null }
+export interface GradeTrackView { track: Track; map: CellMap; sheets: number; past: boolean; noLevel: number; listening: LumpStatus | null }
 export interface CheckpointView { cell: CellId; dueOn: string; since: string; method: MethodId; result: CheckResult & { newItems: [number, number] } }
 export interface GoalReachView {
   asOf: string
-  /** need_sheet = 점수만 넣은 상태 — 응답지를 넣기 전까지 지도는 비어 있다 · grade_only = 고1 · 고2 학력평가 응답지만 있다(학년별 독해 지도만 · 목표 영역은 닫힘) */
-  stage: 'need_goal' | 'need_record' | 'need_sheet' | 'ready' | 'grade_only'
+  /** need_sheet = 점수만 넣은 상태 — 응답지를 넣기 전까지 지도는 비어 있다 */
+  stage: 'need_goal' | 'need_record' | 'need_sheet' | 'ready'
+  /** 이 화면 한 벌이 계산된 기준 */
+  basis: Basis
   map: CellMap
   current: { grade: Grade | null; score: number | null; takenAt: string | null; source: 'sheet' | 'score_only' | null }
   targetScore: NonNullable<ReturnType<typeof scoreTarget>> | null
@@ -95,7 +101,7 @@ export interface GoalReachView {
   planFrozen: boolean
   /** 채울 칸(또는 목표)이 굳은 계획과 달라졌다 — 「계획을 고칠까요?」 를 묻는다. added = 계획에 없는 새 채울 칸 · removed = 계획에 남아 있지만 이제 안정인 칸 */
   planChange: { added: CellId[]; removed: CellId[]; goalChanged: boolean; key: string } | null
-  /** 학년별 독해 지도(고1 · 고2 학력평가) — 없으면 빈 배열 */
+  /** 다른 기준의 지도(지금 기준이 아닌 기준의 응답지 — 칸 상태만 · 지금 기준과 섞지 않는다) — 없으면 빈 배열 */
   tracks: GradeTrackView[]
   /** 학력평가 듣기 한 덩어리 칸(수능 기준 지도 쪽 — 고3 학력평가의 듣기 1~17번). 평가원 듣기 3과제 칸과 따로 */
   hakListening: LumpStatus | null
@@ -107,36 +113,36 @@ const day = (iso: string) => iso.slice(0, 10)
 const DAY = 86_400_000
 
 export function composeGoalReach(input: ComposeInput): GoalReachView {
-  const { asOf, goal, records } = input
+  const { asOf, goal } = input
+  const basis: Basis = input.basis ?? 'kice3'
+  // 이 기준의 응답지만 지도 · 채울 칸 · 전망에 들어간다 — 다른 기준의 응답지는 섞지 않는다(기준 사이의 환산도 하지 않는다)
+  const records = recordsForBasis(input.records, basis)
   const map = cellMap(records, asOf)
   const scores = input.scores.filter((s) => Date.parse(s.takenAt) <= Date.parse(asOf)).sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt))
   const last = scores.at(-1) ?? null
   const currentGrade = last ? (last.grade ?? (last.total !== null ? gradeOfScore(last.total) : null)) : null
   const current = { grade: currentGrade, score: last?.total ?? null, takenAt: last?.takenAt ?? null, source: last?.source ?? null }
   const target = goal?.targetGrade ?? null
-  // 학년별 독해 지도 — 그 기준 키의 응답지만으로 따로 계산한다(수능 기준 지도 map 은 건드리지 않는다)
+  // 다른 기준의 지도 — 그 기준의 응답지만으로 따로 계산한다(지금 기준의 지도 map 은 건드리지 않는다). 전에 골랐던 기준이면 「지난 기준 기록」
   const until = Date.parse(asOf)
-  const latestOf = (t: Track) => records.filter((r) => (r.track ?? 'kice3') === t && (r.kind === 'exam' || r.kind === 'reference') && Date.parse(r.takenAt) <= until).reduce((m, r) => Math.max(m, Date.parse(r.takenAt)), -Infinity)
-  const tracks: GradeTrackView[] = (['g2', 'g1'] as const).flatMap((track) => {
-    const mine = trackRecords(records, track).filter((r) => Date.parse(r.takenAt) <= until && r.items.length > 0)
+  const tracks: GradeTrackView[] = ([...BASES].reverse() as Track[]).filter((t) => t !== basis).flatMap((track) => {
+    const mine = trackRecords(input.records, track).filter((r) => Date.parse(r.takenAt) <= until && r.items.length > 0)
     if (mine.length === 0) return []
-    const higher = TRACK_ORDER.slice(TRACK_ORDER.indexOf(track) + 1)
-    return [{ track, map: cellMap(mine, asOf), sheets: mine.length, past: higher.some((h) => latestOf(h) > latestOf(track)), noLevel: input.noLevel?.[track] ?? 0, listening: lumpStatus(mine, asOf, 'hak_listening') }]
+    return [{ track, map: cellMap(mine, asOf), sheets: mine.length, past: (input.pastBases ?? []).includes(track), noLevel: input.noLevel?.[track] ?? 0, listening: lumpStatus(mine, asOf, 'hak_listening') }]
   })
-  const hakListening = lumpStatus(records.filter((r) => (r.track ?? 'kice3') === 'kice3'), asOf, 'hak_listening')
+  // 고3 · 수능 기준에서 고3 학력평가의 듣기는 한 덩어리 칸(유형 칸과 따로) · 학력평가 기준에서는 듣기가 단계별 칸(L0)으로 지도에 들어 있다
+  const hakListening = basis === 'kice3' ? lumpStatus(records.filter((r) => (r.track ?? 'kice3') === 'kice3'), asOf, 'hak_listening') : null
   const exps = input.explanations ?? []
   const explain = { status: input.explanations === null ? 'error' as const : 'ok' as const, total: exps.length }
-  const empty: Omit<GoalReachView, 'stage'> = { tracks, hakListening, explain, asOf, map, current, targetScore: target ? scoreTarget(target) : null, gap: null, guidance: [], lines: [], alloc: null, progress: null, outlook: null, replan: [], recommend: [], checkpoints: [], checkDue: false, anchors: [], changes: { since: null, cells: [] }, reached: { cellsMet: false, scoreMet: null }, planFrozen: false, planChange: null }
+  const empty: Omit<GoalReachView, 'stage'> = { basis, tracks, hakListening, explain, asOf, map, current, targetScore: target ? scoreTarget(target, basis) : null, gap: null, guidance: [], lines: [], alloc: null, progress: null, outlook: null, replan: [], recommend: [], checkpoints: [], checkDue: false, anchors: [], changes: { since: null, cells: [] }, reached: { cellsMet: false, scoreMet: null }, planFrozen: false, planChange: null }
   const sheets = records.filter((r) => r.kind === 'exam' && Date.parse(r.takenAt) <= Date.parse(asOf) && r.items.length > 0)
-  // 고1 · 고2 학력평가 응답지만 있는 학습자 — 학년별 독해 지도만 보여 준다. 목표 · 격차 · 계획은 열지 않는다(목표를 정했는지와 무관)
-  if (sheets.length === 0 && scores.length === 0 && tracks.length > 0) return { ...empty, stage: 'grade_only' }
   if (!goal || !target || !goal.targetDate || goal.weeklyMinutes === null) return { ...empty, stage: 'need_goal' }
-  const anchors = examAnchors(asOf, goal.targetDate)
+  const anchors = examAnchors(asOf, goal.targetDate, basis, input.exams)
   if (sheets.length === 0 && scores.length === 0) return { ...empty, anchors, stage: 'need_record' }
 
-  const gap = gapOf(map, target, currentGrade)
+  const gap = gapOf(map, target, currentGrade, basis)
   const gapCells = gap.order.map((g) => g.cell)
-  const recommend = recommendExams(input.exams, input.takenExamIds, gapCells)
+  const recommend = recommendExams(input.exams, input.takenExamIds, gapCells, 5, basis)
   // 점수만 넣은 학습자 — 지도는 비어 있다. 기출 한 회를 풀고 응답지를 넣으라고 안내하고 회차를 추천한다
   if (sheets.length === 0) return { ...empty, anchors, gap, recommend, stage: 'need_sheet' }
 
@@ -224,8 +230,8 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     if ((added.length || removed.length || goalChanged) && !(input.kept ?? []).includes(key)) planChange = { added, removed, goalChanged, key }
   }
   return {
-    planFrozen: frozen !== null, planChange, tracks, hakListening, explain,
-    asOf, stage: 'ready', map, current, targetScore: scoreTarget(target), gap,
+    basis, planFrozen: frozen !== null, planChange, tracks, hakListening, explain,
+    asOf, stage: 'ready', map, current, targetScore: scoreTarget(target, basis), gap,
     // 문항별 설명은 그 칸의 문항에만 붙인다 — 그 문항에서 확인된 사실이고, 학습자 경향(후보)은 만들지 않는다
     guidance: gap.order.map((g) => ({ ...guidanceFor(g.cell, g.status, records, asOf), itemExplanations: exps.filter((e) => e.cell === g.cell) })),
     lines, alloc, progress, outlook: view, replan: replanProposals(alloc, lastWeekRate),
