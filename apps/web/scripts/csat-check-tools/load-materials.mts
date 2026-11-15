@@ -28,6 +28,11 @@ for (let i = 0; i < probeIds.length; i += 100) {
   const part = probeIds.slice(i, i + 100)
   const p = await db.from('csat_cause_probe').select('probe_id,item_id,kind,state,analysis_version,review').in('probe_id', part).limit(500)
   if (p.error) throw new Error(`미니 문항 조회 실패: ${p.error.message}`)
+  // 보류 관문(S14) — 보류 중인 시험의 문항에서 나온 미니 문항은 재료로 싣지 않는다. 판정을 못 하면 멈춘다
+  const exams = [...new Set((p.data as { item_id: string }[]).map((x) => x.item_id.split('#')[0]))]
+  const held = await db.rpc('csat_ec_embargoed_exams', { p_exams: exams })
+  if (held.error || !Array.isArray(held.data)) throw new Error(`보류 판정 실패: ${held.error?.message ?? '배열이 아님'}`)
+  if (held.data.length) throw new Error(`보류 중인 시험의 문항은 재료로 싣지 않는다: ${held.data.join(', ')}`)
   const got = new Map((p.data as { probe_id: string; item_id: string; kind: string; state: string; analysis_version: number; review: { votes?: number } }[]).map((x) => [x.probe_id, x]))
   const a = await db.from('csat_item_analyses').select('item_id,version').eq('status', 'published').in('item_id', [...new Set([...got.values()].map((x) => x.item_id))]).limit(2000)
   if (a.error) throw new Error(`판본 조회 실패: ${a.error.message}`)

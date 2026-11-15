@@ -6,9 +6,13 @@
 //   · 채점 결과의 `lines`(ref · choice · correct)와 `fact` 는 결과 표 `csat_goal_short_check` 의 responses · result 에 그대로 넣을 수 있다.
 //   · 조회 실패는 「재료 없음」 으로 삼키지 않는다 — status 'error' 로 돌려준다(부르는 쪽이 fail-closed).
 //   · 결과는 1층 칸 상태의 재료가 아니다(설계서 §0-보2).
+//   · **보류 관문(S14)**: 문장 묶음은 기출 문항에서 나온 미니 문항이다 — 그 문항의 시험이 보류 중이면 내지도 채점하지도 않는다.
+//     판정이 실패하면 status 'error'(닫힘). 어휘 · 읽기 속도 재료는 기출 문항에서 나온 것이 아니라 판정 대상이 아니다.
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { ProbeRow } from '../cause-probe/availability'
+import { examEmbargoDecision, examOfItem } from '../embargo-gate'
+import type { CheckBasis } from './compute'
 import { gradeSentence, gradeSpeed, gradeVocab, projectCheckSet, type CheckGrade, type CheckSetView, type CheckTool, type ChoiceResponse, type MaterialRow, type SpeedResponse } from './material'
 
 export type Lookup<T> = { status: 'ok'; value: T } | { status: 'error' }
@@ -26,18 +30,33 @@ async function sentenceInputs(admin: SupabaseClient, mats: readonly MaterialRow[
   if (ids.length === 0) return { status: 'ok', value: { probes: [], current: new Map() } }
   const p = await admin.from('csat_cause_probe').select('probe_id,item_id,analysis_version,probe_rev,kind,state,content,answer,target_option,review').in('probe_id', ids).limit(200)
   if (p.error || !Array.isArray(p.data)) return { status: 'error' }
-  const probes = p.data as unknown as ProbeRow[]
+  const all = p.data as unknown as ProbeRow[]
+  // 보류 관문 — 보류 시험의 문항에서 나온 미니 문항은 뺀다. 판정 실패면 닫는다(재료 없음으로 삼키지 않는다)
+  const gate = await examEmbargoDecision([...new Set(all.map((x) => examOfItem(x.item_id)))], { db: admin })
+  if (gate.failed) return { status: 'error' }
+  const probes = all.filter((x) => !gate.held.has(examOfItem(x.item_id)))
   const items = [...new Set(probes.map((x) => x.item_id))]
-  const a = await admin.from('csat_item_analyses').select('item_id,version').eq('status', 'published').in('item_id', items).limit(2000)
+  if (items.length === 0) return { status: 'ok', value: { probes: [], current: new Map() } }
+  const a = await admin.from('csat_item_analyses').select('item_id,version').eq('status', 'published').in('item_id', items).limit(1000)
   if (a.error || !Array.isArray(a.data)) return { status: 'error' }
   const current = new Map<string, number>()
   for (const x of a.data as { item_id: string; version: number }[]) current.set(x.item_id, Math.max(current.get(x.item_id) ?? 0, x.version))
   return { status: 'ok', value: { probes, current } }
 }
 
-/** 이 도구에 열려 있는 묶음들(다시 할 때 아직 하지 않은 묶음을 고르는 데 쓴다) — 묶음 이름 순 */
-export async function listCheckSets(admin: SupabaseClient, tool: CheckTool): Promise<Lookup<{ setId: string; materialRev: string; cell: string | null; count: number }[]>> {
-  const r = await admin.from('csat_check_material').select('set_id,material_rev,cell').eq('tool', tool).eq('state', 'open').limit(2000)
+/** 묶음 이름에 든 기준 표시(`speed-set-g1-1` → 고1 학평 기준용). 표시가 없으면 null(기준 공통 — 평가원 기준으로 만든 묶음) */
+export function setBasisOf(setId: string): CheckBasis | null {
+  const m = /-g([123])-/.exec(setId)
+  return m ? (`hakpyeong_g${m[1]}` as CheckBasis) : null
+}
+
+/**
+ * 이 도구에 열려 있는 묶음들(다시 할 때 아직 하지 않은 묶음을 고르는 데 쓴다) — 묶음 이름 순.
+ * **기준별 묶음(S14)**: 그 기준용으로 만든 묶음(`-g1-` 식 표시)이 있으면 그것만, 없으면 표시 없는 공통 묶음만 돌려준다.
+ * 기준을 주지 않으면 평가원 기준 — 다른 기준용 묶음은 섞이지 않는다.
+ */
+export async function listCheckSets(admin: SupabaseClient, tool: CheckTool, basis: CheckBasis = 'kice'): Promise<Lookup<{ setId: string; materialRev: string; cell: string | null; count: number }[]>> {
+  const r = await admin.from('csat_check_material').select('set_id,material_rev,cell').eq('tool', tool).eq('state', 'open').order('material_id').limit(1000)
   if (r.error || !Array.isArray(r.data)) return { status: 'error' }
   const by = new Map<string, { setId: string; materialRev: string; cell: string | null; count: number }>()
   for (const x of r.data as { set_id: string; material_rev: string; cell: string | null }[]) {
@@ -45,7 +64,9 @@ export async function listCheckSets(admin: SupabaseClient, tool: CheckTool): Pro
     e.count += 1
     by.set(x.set_id, e)
   }
-  return { status: 'ok', value: [...by.values()].sort((a, b) => a.setId.localeCompare(b.setId)) }
+  const all = [...by.values()].sort((a, b) => a.setId.localeCompare(b.setId))
+  const own = all.filter((x) => setBasisOf(x.setId) === basis)
+  return { status: 'ok', value: own.length > 0 ? own : all.filter((x) => setBasisOf(x.setId) === null) }
 }
 
 /** 화면에 낼 묶음 — 정답 없는 투영. 열린 재료가 없으면 value null */

@@ -15,6 +15,7 @@ import path from 'node:path'
 
 import { VOCAB_STRATA } from '../../src/lib/csat/check-tools/compute'
 import { arg, serviceDb, writeJson } from '../csat-lecture/env.mts'
+import { keysetAll } from '../csat-lecture/keyset.mts'
 
 const measure = path.resolve(arg('measure') ?? '')
 const outFile = path.resolve(arg('out') ?? '')
@@ -32,12 +33,7 @@ const fn = new Set(fam.function_words)
 const db = await serviceDb()
 type Dict = { word: string; pos: string | null; meaning_ko: string | null }
 const dict = new Map<string, Dict>()
-for (let from = 0; ; from += 1000) {
-  const { data, error } = await db.from('shared_dictionary').select('word,pos,meaning_ko').order('word').range(from, from + 999)
-  if (error) throw new Error(error.message)
-  for (const d of (data ?? []) as Dict[]) if (d.meaning_ko && !dict.has(d.word.toLowerCase())) dict.set(d.word.toLowerCase(), d)
-  if (!data || data.length < 1000) break
-}
+for (const d of await keysetAll<Dict>(db, 'shared_dictionary', 'word,pos,meaning_ko', 'word')) if (d.meaning_ko && !dict.has(d.word.toLowerCase())) dict.set(d.word.toLowerCase(), d)
 const u = (s: string) => (parseInt(createHash('sha256').update(`${seed}|${s}`).digest('hex').slice(0, 12), 16) + 1) / (2 ** 48 + 2)
 /** 뜻을 보기 한 줄로 — 괄호 설명을 떼고 앞의 두 뜻까지 */
 // 「— 풀이」 꼬리와 「~」 는 떼어 낸다(정답 보기만 길거나 형식이 달라 단서가 된다 — 시범 검수 지적)

@@ -8,6 +8,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { isInPassageNumber } from './lib-stem-number.mjs'
+
 const DIR = path.resolve('scripts/csat/data')
 
 // ── 정답표 ────────────────────────────────────────────────────────────
@@ -31,7 +33,10 @@ export function parseKey(raw) {
 const TYPES = JSON.parse(fs.readFileSync(path.join(DIR, 'classified.json'), 'utf8')).types
   .map((t) => ({ ...t, re: new RegExp(t.match.replace(/^\/|\/$/g, '')) }))
 
-export const RE_SET = /^\s*\[\s*(\d{1,2})\s*[~～∼〜–—-]\s*(\d{1,2})\s*\]\s*(.*)$/
+// 괄호는 반각 · 전각이 섞여 나온다(`[31~34］` — 2019년 6월 고1 학평). 닫는 괄호만 전각이어도 머리글이다
+export const RE_SET = /^\s*[\[［]\s*(\d{1,2})\s*[~～∼〜–—-]\s*(\d{1,2})\s*[\]］]\s*(.*)$/
+
+export { isInPassageNumber }
 
 /**
  * 발문을 모은다. 세 가지를 처리해야 한다:
@@ -74,7 +79,7 @@ export function stemsOf(text) {
   //     `① affect our …        [36~37] 주어진 글 다음에 …` 처럼 앞 단 꼬리에 붙는다.
   //     이걸 놓치면 순서·삽입 세트의 첫 문항(36번)이 회차마다 통째로 빠진다(M2109·M2506 실측).
   ls.forEach((l, i) => {
-    const m = l.match(/\s{2,}\[\s*(\d{1,2})\s*[~～∼〜–—-]\s*(\d{1,2})\s*\]\s*(.*)$/)
+    const m = l.match(/\s{2,}[\[［]\s*(\d{1,2})\s*[~～∼〜–—-]\s*(\d{1,2})\s*[\]］]\s*(.*)$/)
     if (!m) return
     const from = +m[1]
     const to = +m[2]
@@ -90,6 +95,7 @@ export function stemsOf(text) {
     if (!m) continue
     const no = +m[1]
     if (no < 1 || no > 45 || out.has(no)) continue
+    if (isInPassageNumber(ls, i, m[2])) continue // 지문 속 숫자 — 문항 머리가 아니다
     let stem = (m[2] + collect(i + 1)).trim()
     // **옆 단에서 넘어온 다음 문항의 발문을 잘라낸다.** 단이 안 갈린 페이지에서는
     // `Because the environment plays a significant role in      35. 다음 글에서 전체 흐름과…`

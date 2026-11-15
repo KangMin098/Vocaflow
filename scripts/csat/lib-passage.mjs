@@ -9,6 +9,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { isInPassageNumber } from './lib-stem-number.mjs'
+
 const DEFAULT_COL = path.resolve('scripts/csat/data/columns2')
 let COL = process.env.CSAT_COLUMNS ? path.resolve(process.env.CSAT_COLUMNS) : DEFAULT_COL
 const cache = new Map()
@@ -65,7 +67,8 @@ export function itemBlocks(exam, no) {
   // 32번 머리로 잡혀 32번 지문 자리에 도표 본문이 붙었다(2026-09-28 학평 H2306G1#32).
   const re = new RegExp(`^\\s*${no}\\s*[.．](?!\\d)`)
   const reNext = new RegExp(`^\\s*${no + 1}\\s*[.．](?!\\d)`)
-  ls.forEach((l, i) => { if (re.test(l)) starts.push(i) })
+  // 지문 속 숫자(`…by April` ↵ `20. The rental fee…`)는 문항 머리가 아니다 — lib-mock-parse 의 판정을 같이 쓴다
+  ls.forEach((l, i) => { if (re.test(l) && !isInPassageNumber(ls, i, l.replace(re, ''))) starts.push(i) })
   // 다음 문항 번호에서 끊는다. **세트 머리글 `[41~42]` 에서도 끊어야 한다** —
   // 40번은 바로 뒤가 장문 세트라, 머리글을 무시하면 41번 줄까지 넘어가
   // 장문 지문을 40번 것으로 착각한다(실제로 겪었다).
@@ -95,14 +98,14 @@ export function itemBlocks(exam, no) {
   //    그래서 ① 다른 후보가 하나도 없을 때만, ② 지문을 실제로 공유하는 장문 세트에서만 쓴다.
   if (!starts.length) {
     ls.forEach((l, i) => {
-      const m = l.match(/\[\s*(\d{1,2})\s*[~～∼〜–—-]\s*(\d{1,2})\s*\]/)
+      const m = l.match(/[\[［]\s*(\d{1,2})\s*[~～∼〜–—-]\s*(\d{1,2})\s*[\]］]/)
       if (m && +m[1] >= 41 && no >= +m[1] && no <= +m[2]) starts.push(i)
     })
   }
 
   const out = []
   for (const i of starts) {
-    let j = ls.findIndex((l, k) => k > i && (reNext.test(l) || reSet.test(l)))
+    let j = ls.findIndex((l, k) => k > i && ((reNext.test(l) && !isInPassageNumber(ls, k, l.replace(reNext, ''))) || reSet.test(l)))
     if (j < 0) j = Math.min(i + 60, ls.length)
     out.push(ls.slice(i, j))
   }
