@@ -157,7 +157,7 @@ describe('도달 전망(규칙 · 점수 예측 아님)', () => {
     const risk = outlook({ alloc: tight, remainingCells: lines.length, recentProgressRate: 0.9, recentChecks: { filled: 0, resolved: 0 } })
     expect(risk.level).toBe('risk')
     expect(risk.reasons[0]).toMatch(/계획한 칸의 [0-9]+%까지 배분돼요/)
-    expect(risk.levers).toEqual(expect.arrayContaining(['주간 시간 늘리기', '목표일 늦추기', '우선 칸 줄이기', '목표 등급 조정']))
+    expect(risk.levers).toEqual(expect.arrayContaining(['주간 시간 늘리기', '목표일 늦추기', '우선 칸 줄이기', '목표 등급 바꾸기']))
     expect(outlook({ alloc: fits, remainingCells: 2, recentProgressRate: 0.1, recentChecks: { filled: 0, resolved: 0 } }).level).toBe('risk')
     expect(outlook({ alloc: fits, remainingCells: 0, recentProgressRate: null, recentChecks: { filled: 0, resolved: 0 } }).reasons[0]).toContain('실제 시험 점수로 확인')
   })

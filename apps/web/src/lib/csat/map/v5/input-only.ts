@@ -77,9 +77,9 @@ export function judgeCheckpoint(input: { cell: CellId; since: string; asOf: stri
   const lower = levelBelow(cell)
   const keep: Proposal = { kind: 'keep_basic', method, label: repeated ? '같은 방법으로 한 번 더(두 번 해 봤어요)' : '같은 방법 유지' }
   const change: Proposal[] = [...others.map((m): Proposal => ({ kind: 'other_method', method: m.id, label: `다른 방법: ${m.label}` })), ...(lower ? [{ kind: 'lower_level', cell: lower, method: 'lower_level', label: '난도를 한 단계 낮춰서' } as Proposal] : [])]
-  if (n < MIN_ITEMS) return { ...base, outcome: 'insufficient', message: n === 0 ? '이 칸의 문항이 든 응답지가 그 뒤로 들어오지 않았어요 — 아직 판단할 자료가 부족해요' : `그 뒤로 넣은 응답지에 이 칸 문항이 ${n}개뿐이에요(${n}문항 중 ${correct}) — 아직 판단할 자료가 부족해요`, proposals: repeated ? [...change, keep] : [keep, ...change] }
-  if (correct / n >= STABLE_RATE) return { ...base, outcome: 'filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 — 이 칸이 채워졌어요`, proposals: [] }
-  return { ...base, outcome: 'not_filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 — 이 방법으로는 아직 달라지지 않았어요`, proposals: [...change, keep] }
+  if (n < MIN_ITEMS) return { ...base, outcome: 'insufficient', message: n === 0 ? '이 칸의 문항이 든 응답지가 그 뒤로 들어오지 않았어요 — 아직 판단할 자료가 부족해요' : `그 뒤로 넣은 응답지에 이 칸 문항이 ${n}개뿐이에요(${n}문항 중 ${correct}개 맞힘) — 아직 판단할 자료가 부족해요`, proposals: repeated ? [...change, keep] : [keep, ...change] }
+  if (correct / n >= STABLE_RATE) return { ...base, outcome: 'filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 맞힘 — 이 칸이 채워졌어요`, proposals: [] }
+  return { ...base, outcome: 'not_filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 맞힘 — 이 방법으로는 아직 달라지지 않았어요`, proposals: [...change, keep] }
 }
 
 // ── 안내(4단계) ──
@@ -123,7 +123,7 @@ export function guidanceFor(cell: CellId, status: CellStatus, records: LearnerRe
   const section = taskOf(p.task).section
   return {
     cell, facts, lacking: facts.length === 0,
-    accumulate: status.n === 0 ? '아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요' : need > 0 ? `지금 ${status.n}문항 중 ${status.correct} — 한 회 더 넣으면 판단할 수 있어요` : `지금 ${status.n}문항 중 ${status.correct}`,
+    accumulate: status.n === 0 ? '아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요' : need > 0 ? `지금 ${status.n}문항 중 ${status.correct}개 맞힘 — 3문항이 되면 판단할 수 있어요` : `지금 ${status.n}문항 중 ${status.correct}개 맞힘`,
     basicMethod: section === 'listening' ? '앱 밖에서 이 유형의 듣기를 연습하고, 확인은 응답지의 듣기 문항으로 해요' : '이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요',
     textbook: 'preparing', itemExplanations: [],
   }

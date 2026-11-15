@@ -1425,7 +1425,7 @@
     },
     "lib/csat/map/v5/server.ts": {
       "class": "LEARNER_OWN",
-      "gate": "csat_dx_session 에서 id 만(본인 기록인지 소유 확인) — 점수 · 정오 칸을 읽지 않는다. 화면 한 벌은 v5/load.ts(보류 관문) 를 거친다"
+      "gate": "csat_dx_session 에서 id · 넣은 시각(본인 기록인지 · 같은 회차 · 같은 날짜의 기록이 있는지), csat_dx_response 에서 본인이 고른 답(chosen_option)만 — 점수 · 정오 칸을 읽지 않는다(S14 응답지 중복 저장 방지). 화면 한 벌은 v5/load.ts(보류 관문) 를 거친다"
     },
     "lib/csat/cause-probe/server.ts": {
       "class": "LEARNER_OWN",

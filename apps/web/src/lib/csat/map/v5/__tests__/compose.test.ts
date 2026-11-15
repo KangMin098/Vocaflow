@@ -135,12 +135,12 @@ describe('기록 규칙이 화면 한 벌에 그대로 걸린다', () => {
     const v = composeGoalReach(base({ goal: { targetGrade: 1, targetDate: '2026-12-27', weeklyMinutes: 300 }, records: [rec] }))
     expect(v.map.cells['R4-D3']).toMatchObject({ n: 4, correct: 1, guessedCorrect: 3, state: 'empty' })
   })
-  it('한 회로는 확정하지 않는다 — 칸마다 1~2문항이면 자료 부족이고 「한 회 더」 를 말한다', () => {
+  it('한 회로는 확정하지 않는다 — 칸마다 1~2문항이면 자료 부족이고 「3문항이 되면」 이라고 말한다', () => {
     const one = exam('one', '2026-10-13', [items('R3-D2', 2, 0)])
     const v = composeGoalReach(base({ records: [one] }))
     expect(v.map.cells['R3-D2']).toMatchObject({ n: 2, correct: 2, state: 'insufficient' })
     expect(v.gap!.order.map((g) => g.cell)).toContain('R3-D2') // 다 맞혔어도 2문항이면 채워졌다고 하지 않는다
-    expect(v.guidance.find((g) => g.cell === 'R3-D2')!.accumulate).toBe('지금 2문항 중 2 — 한 회 더 넣으면 판단할 수 있어요')
+    expect(v.guidance.find((g) => g.cell === 'R3-D2')!.accumulate).toBe('지금 2문항 중 2개 맞힘 — 3문항이 되면 판단할 수 있어요')
     const two = composeGoalReach(base({ records: [one, exam('two', '2026-10-20', [items('R3-D2', 2, 0, {}, 'b')])] }))
     expect(two.map.cells['R3-D2']).toMatchObject({ n: 4, correct: 4, state: 'stable' })
     expect(two.gap!.order.map((g) => g.cell)).not.toContain('R3-D2')
@@ -187,7 +187,7 @@ describe('계획 · 한 것 표시 · 2주 점검 · 조정', () => {
     const not = composeGoalReach(base({ records: [rec, bad1, bad2], scores: score, planAsOf, done: [{ cell: 'R3-D2', week: 2, done: true }] }))
     const c = not.checkpoints[0]
     expect(c.result).toMatchObject({ outcome: 'not_filled', newItems: [1, 4], before: { state: 'empty', count: [1, 4] }, after: { state: 'empty', count: [2, 8] } })
-    expect(c.result.message).toBe('그 뒤로 넣은 응답지에서 4문항 중 1개 — 이 방법으로는 아직 달라지지 않았어요')
+    expect(c.result.message).toBe('그 뒤로 넣은 응답지에서 4문항 중 1개 맞힘 — 이 방법으로는 아직 달라지지 않았어요')
     expect(c.result.proposals.map((p) => p.kind)).toEqual(['other_method', 'other_method', 'lower_level', 'keep_basic'])
     expect(not.outlook).toMatchObject({ level: 'caution' })
     expect(not.outlook!.reasons.join(' ')).toContain('최근 점검 1칸 중 0칸이 채워졌어요')
@@ -228,7 +228,7 @@ describe('안내(4단계) — 응답지에서 계산되는 사실만', () => {
       '시간이 없어 못 풀었다고 표시한 문항이 1개예요',
       '응답지 2회 가운데 2회에서 이 칸을 틀렸어요(같은 유형 · 난도에서 되풀이)',
     ])
-    expect(g).toMatchObject({ textbook: 'preparing', itemExplanations: [], accumulate: '지금 6문항 중 1' })
+    expect(g).toMatchObject({ textbook: 'preparing', itemExplanations: [], accumulate: '지금 6문항 중 1개 맞힘' })
     const none = guidanceFor('R3-D2', map.cells['R3-D2'], [a, b], NOW)
     expect(none).toMatchObject({ lacking: true, facts: [] })
     expect(none.basicMethod).toContain('앱 밖에서')

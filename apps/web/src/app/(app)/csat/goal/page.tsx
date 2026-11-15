@@ -29,7 +29,7 @@ export default async function GoalReachPage() {
     const now = goalNow()
     const { view, data } = await loadGoalReachView(db, userId, now, undefined, labels)
     // 짧은 확인(2층 근거 도구)은 지도 화면 한 벌과 따로 읽는다 — 그 결과는 칸 상태 · 채울 칸 · 전망에 들어가지 않는다
-    const checks = await loadShortChecksView(db, userId, now)
+    const checks = await loadShortChecksView(db, userId, now, data.basis.current ?? 'kice3')
     // 입력할 수 있는 회차 — 정답 · 문항 정보가 DB 에 있는 것. 종류 → 최근 학년도 순
     const order = { suneung: 0, mock: 1, hak_g3: 2, hak_g2: 3, hak_g1: 4 } as const
     const exams = data.exams.map((e) => ({ id: e.id, label: e.label === e.id ? `${EXAM_KIND_LABEL[examKind(e.id)]} ${e.id}` : e.label, kind: examKind(e.id), year: examYear(e.id) }))

@@ -76,6 +76,8 @@ export interface GoalReachView {
   stage: 'need_goal' | 'need_record' | 'need_sheet' | 'ready'
   /** 이 화면 한 벌이 계산된 기준 */
   basis: Basis
+  /** 지금 기준의 응답지에서 난도 정보가 없어 세지 않은 문항 수(고1 · 고2 기준 — 고3 · 수능 기준은 유형 평균으로 놓으므로 0) */
+  noLevel: number
   map: CellMap
   current: { grade: Grade | null; score: number | null; takenAt: string | null; source: 'sheet' | 'score_only' | null }
   targetScore: NonNullable<ReturnType<typeof scoreTarget>> | null
@@ -134,7 +136,7 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const hakListening = basis === 'kice3' ? lumpStatus(records.filter((r) => (r.track ?? 'kice3') === 'kice3'), asOf, 'hak_listening') : null
   const exps = input.explanations ?? []
   const explain = { status: input.explanations === null ? 'error' as const : 'ok' as const, total: exps.length }
-  const empty: Omit<GoalReachView, 'stage'> = { basis, tracks, hakListening, explain, asOf, map, current, targetScore: target ? scoreTarget(target, basis) : null, gap: null, guidance: [], lines: [], alloc: null, progress: null, outlook: null, replan: [], recommend: [], checkpoints: [], checkDue: false, anchors: [], changes: { since: null, cells: [] }, reached: { cellsMet: false, scoreMet: null }, planFrozen: false, planChange: null }
+  const empty: Omit<GoalReachView, 'stage'> = { basis, noLevel: basis === 'kice3' ? 0 : input.noLevel?.[basis] ?? 0, tracks, hakListening, explain, asOf, map, current, targetScore: target ? scoreTarget(target, basis) : null, gap: null, guidance: [], lines: [], alloc: null, progress: null, outlook: null, replan: [], recommend: [], checkpoints: [], checkDue: false, anchors: [], changes: { since: null, cells: [] }, reached: { cellsMet: false, scoreMet: null }, planFrozen: false, planChange: null }
   const sheets = records.filter((r) => r.kind === 'exam' && Date.parse(r.takenAt) <= Date.parse(asOf) && r.items.length > 0)
   if (!goal || !target || !goal.targetDate || goal.weeklyMinutes === null) return { ...empty, stage: 'need_goal' }
   const anchors = examAnchors(asOf, goal.targetDate, basis, input.exams)
@@ -230,7 +232,7 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     if ((added.length || removed.length || goalChanged) && !(input.kept ?? []).includes(key)) planChange = { added, removed, goalChanged, key }
   }
   return {
-    basis, planFrozen: frozen !== null, planChange, tracks, hakListening, explain,
+    basis, noLevel: empty.noLevel, planFrozen: frozen !== null, planChange, tracks, hakListening, explain,
     asOf, stage: 'ready', map, current, targetScore: scoreTarget(target, basis), gap,
     // 문항별 설명은 그 칸의 문항에만 붙인다 — 그 문항에서 확인된 사실이고, 학습자 경향(후보)은 만들지 않는다
     guidance: gap.order.map((g) => ({ ...guidanceFor(g.cell, g.status, records, asOf), itemExplanations: exps.filter((e) => e.cell === g.cell) })),

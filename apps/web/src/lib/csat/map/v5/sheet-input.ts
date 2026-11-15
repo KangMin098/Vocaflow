@@ -34,6 +34,34 @@ export function parseAnswerString(text: string, want: number): ParsedAnswers {
   return { answers, read, skipped }
 }
 
+/** 이미 넣어 둔 같은 회차 · 같은 날짜의 기록 한 개 — 넣으려는 답과 얼마나 다른가 · 딸린 정보가 저장돼 있는가 */
+export interface SameSheet { sessionId: string; enteredAt: string; differing: number; metaSaved: boolean }
+/**
+ * 넣으려는 답(1~45번 · 없으면 null)과 넣어 둔 기록들의 답을 견준다. differing = 답이 다른 문항 수(0 이면 같은 응답지).
+ * 넣어 둔 기록에 응답 행이 없는 문항은 「답 없음」 으로 본다.
+ */
+export function sameSheets(sessions: readonly { id: string; enteredAt: string }[], responses: readonly { sessionId: string; no: number; chosen: number | null }[], answers: Readonly<Record<number, number | null>>, metaSaved: ReadonlySet<string>): SameSheet[] {
+  return sessions.map((s) => {
+    const mine = new Map(responses.filter((r) => r.sessionId === s.id).map((r) => [r.no, r.chosen]))
+    let differing = 0
+    for (let no = 1; no <= 45; no++) if ((mine.get(no) ?? null) !== (answers[no] ?? null)) differing++
+    return { sessionId: s.id, enteredAt: s.enteredAt, differing, metaSaved: metaSaved.has(s.id) }
+  })
+}
+
+/** 넣은 답을 5문항씩 끊어 다시 보여 주는 줄(자리 밀림을 눈으로 잡게) — 답 없음은 「–」 */
+export function reviewGroups(choices: Readonly<Record<number, number | null | undefined>>, from: number, to = 45): { from: number; to: number; text: string; blank: number }[] {
+  const out: { from: number; to: number; text: string; blank: number }[] = []
+  for (let a = from; a <= to; a += 5) {
+    const b = Math.min(to, a + 4), marks: string[] = []
+    for (let no = a; no <= b; no++) marks.push(choices[no] == null ? '–' : String(choices[no]))
+    out.push({ from: a, to: b, text: marks.join(' '), blank: marks.filter((m) => m === '–').length })
+  }
+  return out
+}
+/** 답을 넣지 않은 문항 번호 */
+export const blankNumbers = (choices: Readonly<Record<number, number | null | undefined>>, from: number, to = 45): number[] => Array.from({ length: to - from + 1 }, (_, i) => i + from).filter((no) => choices[no] == null)
+
 /** 채운 결과를 한 줄로 — 모자라거나 넘치거나 읽지 못한 글자가 있으면 그대로 말한다 */
 export function bulkFillSays(p: ParsedAnswers, want: number, from: number): string {
   if (p.read === 0) return p.skipped.length > 0 ? '답으로 읽을 수 있는 숫자가 없어요. 1~5 와 0(답 없음)만 써 주세요.' : '숫자를 넣어 주세요.'

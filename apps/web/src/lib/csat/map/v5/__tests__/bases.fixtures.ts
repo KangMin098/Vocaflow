@@ -54,7 +54,7 @@ export function kiceScenes(): Record<string, ComposeInput> {
 /** S12 가 더한 것(기준 · 불안정 표시)과 뜻을 바꾼 것(다른 기준의 지도)을 뺀 나머지 — 고3 · 수능 기준에서 그대로여야 하는 것 */
 export function kiceCore(view: object): unknown {
   const v = JSON.parse(JSON.stringify(view)) as Record<string, unknown> & { gap?: { steps?: Record<string, unknown>[]; order?: Record<string, unknown>[] } | null }
-  delete v.basis; delete v.tracks
+  delete v.basis; delete v.tracks; delete v.noLevel
   for (const s of v.gap?.steps ?? []) { delete s.unstableOutside; for (const g of (s.toFill as Record<string, unknown>[] | undefined) ?? []) delete g.unstable }
   for (const g of v.gap?.order ?? []) delete g.unstable
   return v
