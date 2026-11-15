@@ -95,7 +95,9 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const noSheet = !hasSheet
   if (noSheet) {
     // 점수만 넣은 학습자 — 지도는 비어 있고 첫 주에 시작 점검을 배치한다
-    for (const cell of startCheckCells(currentGrade, target)) if (!placed.has(cell)) { const p = pickCheckItems(cell, input.pool, solved, MIN_ITEMS); dueChecks.push({ kind: 'start', cell, ...p, dueOn: day(asOf) }) }
+    // 앱에서 풀 문항이 있는 칸부터 여섯 칸(듣기는 음원이 없어 뒤로 밀리고, 문항이 없으면 「확인할 새 문항 부족」 으로 한 번만 알린다)
+    const cand = startCheckCells(currentGrade, target, 40).filter((cell) => !placed.has(cell)).map((cell) => ({ kind: 'start' as const, cell, ...pickCheckItems(cell, input.pool, solved, MIN_ITEMS), dueOn: day(asOf) }))
+    dueChecks.push(...cand.filter((c) => !c.shortOfItems).slice(0, 6), ...cand.filter((c) => c.shortOfItems).slice(0, 2))
   } else {
     for (const w of alloc.weeks) if (w.week <= weekNow) for (const cell of w.checkDue) if (!placed.has(cell) && !input.checks.some((c) => c.cell === cell && c.kind === 'biweekly' && c.dueOn >= w.startsOn)) { const p = pickCheckItems(cell, input.pool, solved); dueChecks.push({ kind: 'biweekly', cell, ...p, dueOn: day(asOf) }) }
   }

@@ -95,13 +95,23 @@ export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Prom
   return out
 }
 
-/** 점검에 쓸 수 있는 문항 풀 — 대상 칸의 평가원 · 발행 기출(본문이 있는 독해). 듣기는 음원이 없어 앱에서 풀 수 없으므로 넣지 않는다 */
+/**
+ * 점검 · 연습에 쓸 수 있는 문항 풀 — 대상 칸의 **평가원(수능 · 모의평가) 기출**(본문이 있는 독해).
+ * 듣기는 음원이 없어 앱에서 풀 수 없으므로 넣지 않는다. 학력평가 문항은 권리 결정 전이라 이 경로로 새로 열지 않는다(문항 id 가 H 로 시작) —
+ * 학평은 학습자가 실제로 치른 시험의 응답지로만 들어온다.
+ */
 export async function loadCheckPool(db: SupabaseClient, cells: CellId[]): Promise<PoolItem[]> {
   if (cells.length === 0) return []
   const tasks = [...new Set(cells.map((c) => c.slice(0, 2)))].filter((t) => !t.startsWith('L'))
   if (tasks.length === 0) return []
   const want = new Set(cells)
-  const rows = must(await db.from('csat_skeleton_item_map').select('item_id, primary_task, level, section').in('primary_task', tasks).eq('section', 'reading').not('level', 'is', null).limit(5000), '점검 문항 풀') as Row[]
+  // 서버는 한 번에 1,000행까지만 준다 — item_id 순으로 끊어 끝까지 읽는다(잘린 채로 쓰지 않는다)
+  const rows: Row[] = []
+  for (let from = 0; from < 20_000; from += 1000) {
+    const part = must(await db.from('csat_skeleton_item_map').select('item_id, primary_task, level, section').in('primary_task', tasks).eq('section', 'reading').not('level', 'is', null).not('item_id', 'like', 'H%').order('item_id', { ascending: true }).range(from, from + 999), '점검 문항 풀') as Row[]
+    rows.push(...part)
+    if (part.length < 1000) break
+  }
   const ids = rows.filter((r) => want.has(cellId(r.primary_task as TaskId, r.level as Level))).map((r) => r.item_id as string)
   const open = new Set<string>()
   for (const part of chunks(ids, 300)) {

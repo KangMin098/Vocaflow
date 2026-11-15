@@ -47,7 +47,7 @@ export async function loadGoalReachView(db: SupabaseClient, userId: string, now:
   const data = await loadGoalReach(db, userId)
   const asOf = now.toISOString()
   const first = composeGoalReach(inputOf(data, asOf, override))
-  const cells = new Set<CellId>([...(first.gap?.order.map((g) => g.cell) ?? []), ...(first.stage === 'start_check' && data.goal?.targetGrade ? startCheckCells(first.current.grade, data.goal.targetGrade) : [])])
+  const cells = new Set<CellId>([...(first.gap?.order.map((g) => g.cell) ?? []), ...(first.stage === 'start_check' && data.goal?.targetGrade ? startCheckCells(first.current.grade, data.goal.targetGrade, 40) : [])])
   if (cells.size === 0) return { view: first, data }
   data.pool = await loadCheckPool(db, [...cells])
   return { view: composeGoalReach(inputOf(data, asOf, override)), data }
