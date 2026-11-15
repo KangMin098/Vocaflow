@@ -6,7 +6,10 @@
 // 잠금이 아니다 — 「바로 해설 보기」 는 항상 있고, 그 열람은 `viewed_first`(판정 제외)로 남는다.
 // 이 컴포넌트는 고르기만 한다: 채점은 서버(`POST /api/csat/item/[slug]/answer`), 정답은 제출 응답으로만 온다.
 // 시험 기록에서 온 진입(`?dx=`)은 시험에서 고른 답이 채워져 있고 근거 문장만 짚는다(답은 바꾸지 않는다 — 시험의 사실).
-// 예측 관문(PredictGate · 2026-10-10 제거)과 다르다: 확신도 · 설계 예측을 묻지 않고, 건너뛰어도 아무것도 막지 않는다.
+// 예측 관문(PredictGate · 2026-10-10 제거)과 다르다: 설계 예측을 묻지 않고, 건너뛰어도 아무것도 막지 않는다.
+// 확신도(S6 · 2026-11-15)는 **골라도 되고 안 골라도 되는** 칸이다 — 채점 전에 묻는다(결과를 안 뒤의 확신도는 결과에 끌린다).
+// 낱말은 종이 응답지 표시와 같다(sure · unsure · guess). 시험 기록에서 온 진입에는 묻지 않는다 — 서버가 응답지의 표시를 그대로 옮긴다(S7 §1).
+// 응답지에 남긴 표시(헷갈림 · 찍음 · 시간이 없어 못 풂)는 **사실 그대로 한 줄로** 보여 준다(S8) — 다시 고르게 하지 않는다. 표시가 없으면(sure) 아무 말도 하지 않는다.
 
 import { useEffect, useRef, useState } from 'react'
 
@@ -21,9 +24,21 @@ export interface JudgeCommit {
   evidenceSentence: number | null
   sec: number
   answeredAt: string
+  confidence: JudgeConfidence | null
 }
 
+export type JudgeConfidence = 'sure' | 'unsure' | 'guess'
+const CONFIDENCE: { value: JudgeConfidence; label: string }[] = [
+  { value: 'sure', label: '확실해요' },
+  { value: 'unsure', label: '헷갈렸어요' },
+  { value: 'guess', label: '찍었어요' },
+]
+
 export type JudgePhase = 'practice' | 'transfer' | 'delayed'
+
+/** 응답지의 문항 표시(csat_dx_response.confidence) — sure 는 표시 없음과 같다 */
+export type ExamMark = 'sure' | 'unsure' | 'guess' | 'timeout'
+const EXAM_MARK: Record<Exclude<ExamMark, 'sure'>, string> = { unsure: '헷갈림', guess: '찍음', timeout: '시간이 없어 못 풂' }
 
 const HEADING: Record<JudgePhase, string> = {
   practice: '먼저 판단해 보세요',
@@ -34,6 +49,7 @@ const HEADING: Record<JudgePhase, string> = {
 export function JudgeFirst({
   sentences,
   examChoice = null,
+  examMark = null,
   phase = 'practice',
   pending,
   error,
@@ -48,6 +64,8 @@ export function JudgeFirst({
   sentences: number[]
   /** 시험 기록에서 고른 답(서버가 본인 회차에서 읽은 값) */
   examChoice?: number | null
+  /** 그 문항에 응답지에서 남긴 표시(서버가 본인 회차에서 읽은 값) — 시험 기록에서 온 진입에만 쓴다 */
+  examMark?: ExamMark | null
   phase?: JudgePhase
   pending: boolean
   error: string | null
@@ -58,6 +76,7 @@ export function JudgeFirst({
 }) {
   const [choice, setChoice] = useState<number | null>(null)
   const [sentence, setSentence] = useState<number | null>(null)
+  const [confidence, setConfidence] = useState<JudgeConfidence | null>(null)
   // 판단 소요 시간 — 이 칸이 화면에 선 때부터 확정까지
   const startedAt = useRef<number | null>(null)
   useEffect(() => {
@@ -75,7 +94,7 @@ export function JudgeFirst({
     if (picked == null || pending) return
     const now = Date.now()
     const sec = Math.min(7200, Math.max(0, Math.round((now - (startedAt.current ?? now)) / 1000)))
-    onSubmit({ choice: fromExam ? null : choice, evidenceSentence: sentence, sec, answeredAt: new Date(now).toISOString() })
+    onSubmit({ choice: fromExam ? null : choice, evidenceSentence: sentence, sec, answeredAt: new Date(now).toISOString(), confidence: fromExam ? null : confidence })
   }
 
   return (
@@ -99,6 +118,11 @@ export function JudgeFirst({
             </button>
           ))}
         </div>
+        {fromExam && examMark && examMark !== 'sure' ? (
+          <p className={`${styles.judgeHint} break-keep`} data-testid="judge-exam-mark" data-mark={examMark}>
+            응답지에 「{EXAM_MARK[examMark]}」 으로 표시한 문항이에요.
+          </p>
+        ) : null}
       </fieldset>
 
       {sentences.length ? (
@@ -116,6 +140,19 @@ export function JudgeFirst({
           <p className={`${styles.judgeHint} break-keep`} data-testid="judge-hint" data-paper={paperReady}>
             {paperReady ? '번호를 누르면 왼쪽 원문에서 그 문장이 표시돼요.' : '번호는 지문의 문장 순서예요. 왼쪽에 문제지가 열리면 누른 문장이 원문에 표시돼요.'}
           </p>
+        </fieldset>
+      ) : null}
+
+      {!fromExam && phase === 'practice' ? (
+        <fieldset className={styles.gateField}>
+          <legend className="break-keep">이 답에 얼마나 확신하나요 (고르지 않아도 돼요)</legend>
+          <div className={styles.gateRow}>
+            {CONFIDENCE.map((c) => (
+              <button key={c.value} type="button" className={styles.gateWord} aria-pressed={confidence === c.value} disabled={pending} onClick={() => setConfidence(confidence === c.value ? null : c.value)} data-testid={`judge-confidence-${c.value}`}>
+                {c.label}
+              </button>
+            ))}
+          </div>
         </fieldset>
       ) : null}
 
