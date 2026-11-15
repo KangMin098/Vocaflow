@@ -1,0 +1,79 @@
+// apps/web/src/lib/csat/map/v5/gap.ts
+//
+// 격차(설계서 §2③ · 정본 §1-3) — 필요 수준표 여유 판 − 내 안정 칸 = 채울 칸. 순수 함수.
+//   순서: 다음 등급으로 가는 데 필요한 칸 먼저 → 회당 배점이 큰 과제 먼저 → 이미 절반 넘게 맞히는 칸 먼저.
+//   두 등급 이상 차이는 한 등급씩 단계 목표로 나눈다. 「지금 몇 등급」 은 실제 시험 점수로만 — 칸 상태로 등급을 말하지 않는다.
+
+import { statusOf, type CellMap, type CellStatus } from './cells'
+import { exactCells, marginCells, parseCell, SHAKY_RATE, taskOf, type CellId, type Grade } from './definition'
+
+export interface GapCell {
+  cell: CellId
+  /** 이 칸이 필요한 단계 목표(등급) */
+  step: Grade
+  status: CellStatus
+  /** 순서를 정한 이유(화면에 그대로 보여 줄 수 있는 사실) */
+  pointsPerExam: number
+  overHalf: boolean
+}
+export interface GapStep {
+  grade: Grade
+  /** 여유 판(목표) — 채울 칸만 · 순서대로 */
+  toFill: GapCell[]
+  /** 여유 판의 전체 칸 수 · 그 가운데 안정인 칸 수 */
+  marginTotal: number
+  marginStable: number
+  /** 딱 맞춘 판(최소선) — 전체 · 안정 */
+  exactTotal: number
+  exactStable: number
+}
+export interface Gap {
+  targetGrade: Grade
+  /** 실제 시험 점수에서 온 지금 등급 — 없으면 null(칸 상태로 추정하지 않는다) */
+  currentGrade: Grade | null
+  steps: GapStep[]
+  /** 모든 단계의 채울 칸을 순서대로 이은 것 */
+  order: GapCell[]
+  /** 목표 등급의 딱 맞춘 판이 전부 안정인가(도달 확인의 최소선 — 실제 시험 점수와 함께 본다) */
+  minimumMet: boolean
+}
+
+const sortCells = (a: GapCell, b: GapCell) =>
+  b.pointsPerExam - a.pointsPerExam || Number(b.overHalf) - Number(a.overHalf) || (b.status.rate ?? -1) - (a.status.rate ?? -1) || (a.cell < b.cell ? -1 : 1)
+
+/** 단계 목표 등급의 목록 — 지금 등급 바로 위부터 목표까지. 지금 등급을 모르거나 이미 목표 이상이면 목표 한 단계 */
+export function stepGrades(currentGrade: Grade | null, targetGrade: Grade): Grade[] {
+  if (currentGrade === null || currentGrade <= targetGrade) return [targetGrade]
+  const out: Grade[] = []
+  for (let g = currentGrade - 1; g >= targetGrade; g--) out.push(g as Grade)
+  return out
+}
+
+export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | null): Gap {
+  const taken = new Set<CellId>()
+  const steps: GapStep[] = stepGrades(currentGrade, targetGrade).map((grade) => {
+    const margin = marginCells(grade), exact = exactCells(grade)
+    const isStable = (c: CellId) => statusOf(map, c).state === 'stable'
+    const toFill = margin.filter((c) => !isStable(c) && !taken.has(c)).map((cell): GapCell => {
+      const status = statusOf(map, cell)
+      return { cell, step: grade, status, pointsPerExam: taskOf(status.task).pointsPerExam, overHalf: status.n > 0 && (status.rate ?? 0) >= SHAKY_RATE }
+    }).sort(sortCells)
+    for (const c of toFill) taken.add(c.cell)
+    return { grade, toFill, marginTotal: margin.length, marginStable: margin.filter(isStable).length, exactTotal: exact.length, exactStable: exact.filter(isStable).length }
+  })
+  const exactTarget = exactCells(targetGrade)
+  return {
+    targetGrade, currentGrade, steps, order: steps.flatMap((s) => s.toFill),
+    minimumMet: exactTarget.length > 0 && exactTarget.every((c) => statusOf(map, c).state === 'stable'),
+  }
+}
+
+/** 점수만 넣은 학습자의 시작 점검 — 현재 등급과 목표 사이의 칸을 우선(지도가 비어 있으므로 여유 판 전체가 대상) */
+export function startCheckCells(currentGrade: Grade | null, targetGrade: Grade, limit = 6): CellId[] {
+  const seen = new Set<CellId>(), out: CellId[] = []
+  for (const g of stepGrades(currentGrade, targetGrade)) {
+    const cells = marginCells(g).map((cell) => ({ cell, points: taskOf(parseCell(cell)!.task).pointsPerExam })).sort((a, b) => b.points - a.points || (a.cell < b.cell ? -1 : 1))
+    for (const c of cells) if (!seen.has(c.cell)) { seen.add(c.cell); out.push(c.cell) }
+  }
+  return out.slice(0, limit)
+}
