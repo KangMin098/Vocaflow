@@ -1432,8 +1432,8 @@
       "gate": "csat_dx_response 에서 본인 회차(소유 확인 뒤)의 confidence 표시 한 칸만 — 선택 · 정오 칸을 읽지 않는다. 이 파일의 미니 문항 · 단서는 문항 답 제출 경로(api/csat/item/[id]/answer · probe)가 연 뒤에만 불린다(문항 공개 판정은 그 경로)"
     },
     "lib/csat/check-tools/server.ts": {
-      "class": "OPS_META",
-      "gate": "csat_item_analyses 에서 발행 판본 번호(item_id · version)만 — 짧은 확인의 문장 묶음이 가리키는 미니 문항이 지금 판본과 맞는지 대조한다. 정답 · 해설 · 근거 칸을 읽지 않는다. 주의: 문장 묶음의 재료(csat_check_material)는 고정 목록이고 보류 시험 판정을 따로 하지 않는다 — 보류 시험의 문항을 재료에 넣지 않는다"
+      "class": "ANSWER_SENSITIVE",
+      "gate": "app 구현(2026-11-15 · S14): 짧은 확인의 문장 묶음은 기출 문항에서 나온 미니 문항(문장 풀이 · 정답 번호)을 서버 권한으로 읽는다 — sentenceInputs 가 examEmbargoDecision 으로 보류 시험의 문항에서 나온 미니 문항을 뺀 뒤에만 화면 투영 · 채점에 쓴다(판정 실패면 error = 닫힘). csat_item_analyses 는 보류를 뺀 문항의 발행 판본 번호만. 적재 도구(load-materials.mts)도 보류 시험 문항이면 싣지 않고 멈춘다"
     }
   }
 }

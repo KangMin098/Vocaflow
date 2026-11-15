@@ -16,6 +16,7 @@ import path from 'node:path'
 
 import { CHECK_MATERIAL_REV, VOCAB_STRATA } from '../../src/lib/csat/check-tools/compute'
 import { arg, serviceDb, writeJson } from '../csat-lecture/env.mts'
+import { byIdChunks, keysetAll } from '../csat-lecture/keyset.mts'
 
 const pilot = path.resolve(arg('pilot') ?? '')
 const outFile = path.resolve(arg('out') ?? '')
@@ -84,20 +85,15 @@ const speedSets = [0, 1].map((k) => ({ set_id: `speed-set-${k + 1}`, items: orde
 // cells: { "<칸>": ["<probe_id>", …] } — 열림 · 3명 통과 · 지금 판본인 평가원 문장 미니 문항(DB 조회 결과를 파일로 받는다)
 async function cellsFromDb(): Promise<Record<string, string[]>> {
   const db = await serviceDb()
-  const page = async <T,>(table: string, cols: string, f: (q: any) => any): Promise<T[]> => { // eslint-disable-line @typescript-eslint/no-explicit-any -- supabase 질의 빌더의 제네릭이 표마다 다르다
-    const out: T[] = []
-    for (let from = 0; ; from += 1000) { const { data, error } = await f(db.from(table).select(cols)).range(from, from + 999); if (error) throw new Error(`${table}: ${error.message}`); out.push(...((data ?? []) as T[])); if (!data || data.length < 1000) break }
-    return out
-  }
-  const probes = await page<{ probe_id: string; item_id: string; analysis_version: number; review: { votes?: number } }>('csat_cause_probe', 'probe_id,item_id,analysis_version,review', (q) => q.eq('kind', 'sentence').eq('state', 'open').order('probe_id'))
+  const probes = await keysetAll<{ probe_id: string; item_id: string; analysis_version: number; review: { votes?: number } }>(db, 'csat_cause_probe', 'probe_id,item_id,analysis_version,review', 'probe_id', (q) => q.eq('kind', 'sentence').eq('state', 'open'))
   const kice = probes.filter((p) => !p.item_id.startsWith('H') && p.review?.votes === 3)
   const ids = [...new Set(kice.map((p) => p.item_id))]
   const cur = new Map<string, number>()
   const cellOf = new Map<string, string>()
   for (let i = 0; i < ids.length; i += 100) {
     const part = ids.slice(i, i + 100)
-    for (const a of await page<{ item_id: string; version: number }>('csat_item_analyses', 'item_id,version', (q) => q.eq('status', 'published').in('item_id', part).order('item_id'))) cur.set(a.item_id, Math.max(cur.get(a.item_id) ?? 0, a.version))
-    for (const m of await page<{ item_id: string; primary_task: string; level: number | null }>('csat_skeleton_item_map', 'item_id,primary_task,level', (q) => q.eq('section', 'reading').in('item_id', part).order('item_id'))) if (m.level != null) cellOf.set(m.item_id, `${m.primary_task === 'E3' ? 'E2' : m.primary_task}-L${m.level}`)
+    for (const a of await byIdChunks<{ item_id: string; version: number }>(db, 'csat_item_analyses', 'item_id,version', 'item_id', part, (q) => q.eq('status', 'published'))) cur.set(a.item_id, Math.max(cur.get(a.item_id) ?? 0, a.version))
+    for (const m of await byIdChunks<{ item_id: string; primary_task: string; level: number | null }>(db, 'csat_skeleton_item_map', 'item_id,primary_task,level', 'item_id', part, (q) => q.eq('section', 'reading').order('item_id'))) if (m.level != null) cellOf.set(m.item_id, `${m.primary_task === 'E3' ? 'E2' : m.primary_task}-L${m.level}`)
   }
   const out: Record<string, string[]> = {}
   // 최근 회차부터(문항 id 내림차순)
