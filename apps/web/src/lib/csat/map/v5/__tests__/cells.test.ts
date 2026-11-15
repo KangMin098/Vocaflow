@@ -21,7 +21,7 @@ describe('v5 정의', () => {
     const root = path.resolve(__dirname, '../../../../../../../..')
     const doc = JSON.parse(fs.readFileSync(path.join(root, 'docs/csat-learner/v5/grade-requirements-v2.json'), 'utf8'))
     expect(requirementsData).toEqual(doc)
-    expect(CANON_REV).toBe('v5-canon-1.2')
+    expect(CANON_REV).toBe('v5-canon-1.4')
   })
   it('난도 단계 경계 · 유형 평균 규칙 · 여유 판은 딱 맞춘 판 이상', () => {
     expect([0.149, 0.15, 0.349, 0.35, 0.549, 0.55].map(levelOfWrongRate)).toEqual([1, 2, 2, 3, 3, 4])

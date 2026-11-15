@@ -10,6 +10,11 @@
 //   POST { action: 'keep_plan' }                                 채울 칸이 바뀌었지만 지금 계획 그대로 둔다
 //   POST { action: 'done', cell, done }                         이번 주 계획 줄의 「한 것 표시」
 //   POST { action: 'after_check', clientKey, cell, dueOn, kind, method? }   2주 점검에서 고른 것
+//   POST { action: 'check_start', tool: 'vocab_check' }                    짧은 확인 — 낼 낱말 묶음(정답 없는 투영)
+//   POST { action: 'check_submit', clientKey, setId, cell?, answers: { [문항 id]: 0~4 } }   0 = 「모르겠어요」. 서버가 채점 · 계산 · 저장
+//   POST { action: 'check_skip', clientKey, cell? }                        건너뜀(기록만)
+//   POST { action: 'check_method', clientKey, checkId, method }            결과를 보고 고른 방법 → 계획의 기초 줄에 반영
+//   GET 과 위 동작들의 응답에는 checks(짧은 확인 화면 한 벌)가 함께 온다 — 지도 화면 한 벌(view)과 따로 계산한다
 //   POST { action: 'place_check' } → 410(닫은 경로 — 문항을 배치하지 않는다)
 // 목표(등급 · 목표일 · 주간 시간)는 기존 PUT /api/csat/diagnosis/map/goal, 답 45개는 기존 POST /api/csat/diagnosis/sessions(flags 포함)을 그대로 쓴다.
 
@@ -17,8 +22,9 @@ import { NextResponse } from 'next/server'
 
 import { todayKst } from '@/lib/csat/diagnosis/payload'
 import { failure, learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
+import { CheckInputError, loadShortChecksView, skipCheck, startVocabCheck, submitVocabCheck } from '@/lib/csat/map/v5/check-server'
 import { isV5 } from '@/lib/csat/map/v5/engine'
-import { chooseAfterCheck, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
+import { chooseAfterCheck, chooseCheckMethod, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -30,7 +36,8 @@ export async function GET() {
   const ctx = await learnerContext()
   if (ctx instanceof NextResponse) return ctx
   try {
-    return NextResponse.json({ view: (await loadGoalReachView(ctx.db, ctx.userId, goalNow())).view }, { headers: { 'cache-control': 'no-store' } })
+    const now = goalNow()
+    return NextResponse.json({ view: (await loadGoalReachView(ctx.db, ctx.userId, now)).view, checks: await loadShortChecksView(ctx.db, ctx.userId, now) }, { headers: { 'cache-control': 'no-store' } })
   } catch (e) {
     return failure(e)
   }
@@ -51,11 +58,16 @@ export async function POST(req: Request) {
       case 'keep_plan': return NextResponse.json(await keepPlan(ctx.db, ctx.userId, now))
       case 'done': return NextResponse.json(await markDone(ctx.db, ctx.userId, body, now))
       case 'after_check': return NextResponse.json(await chooseAfterCheck(ctx.db, ctx.userId, body, now))
+      case 'check_start': if (body.tool !== 'vocab_check') return NextResponse.json({ error: '이 확인은 아직 준비 중이에요' }, { status: 400 }); return NextResponse.json(await startVocabCheck(ctx.db, ctx.userId), { headers: { 'cache-control': 'no-store' } })
+      case 'check_submit': return NextResponse.json(await submitVocabCheck(ctx.db, ctx.userId, body, now))
+      case 'check_skip': return NextResponse.json(await skipCheck(ctx.db, ctx.userId, body, now))
+      case 'check_method': return NextResponse.json(await chooseCheckMethod(ctx.db, ctx.userId, body, now))
       case 'place_check': return NextResponse.json(await placeCheck())
       default: return NextResponse.json({ error: '입력 형식이 맞지 않아요' }, { status: 400 })
     }
   } catch (e) {
     if (e instanceof GoalReachClosedError) return NextResponse.json({ error: e.message, code: 'closed' }, { status: 410 })
+    if (e instanceof CheckInputError) return NextResponse.json({ error: e.message }, { status: 400 })
     if (e instanceof GoalReachInputError) return NextResponse.json({ error: e.message }, { status: 400 })
     return failure(e)
   }
