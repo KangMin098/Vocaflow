@@ -155,6 +155,54 @@ const GENERATED_BOOK_COVERS: Record<string, { title: string; url: string }> = {
   "a769194b-9d7e-4e47-bb6a-083d71e05c0f": {
     "title": "Tono-Bungay",
     "url": "/images/catalog-artwork/tono-bungay-20261111.webp"
+  },
+  "c4394931-79a4-416f-b083-68a2cef5ded8": {
+    "title": "The Call of the Wild",
+    "url": "/images/catalog-artwork/the-call-of-the-wild-20261115.webp"
+  },
+  "c6a06f99-8ebb-46f4-8896-528faa37d7f2": {
+    "title": "The Jungle Book",
+    "url": "/images/catalog-artwork/the-jungle-book-20261115.webp"
+  },
+  "c2e53cc1-95fa-431e-a61f-96410d7e0490": {
+    "title": "Just So Stories",
+    "url": "/images/catalog-artwork/just-so-stories-20261115.webp"
+  },
+  "7fae2c65-a2d8-4596-a9fa-a3c99ed84a73": {
+    "title": "Much Ado About Nothing",
+    "url": "/images/catalog-artwork/much-ado-about-nothing-20261115.webp"
+  },
+  "aadc1e2c-16d4-4872-bef5-5ace00b9910a": {
+    "title": "As You Like It",
+    "url": "/images/catalog-artwork/as-you-like-it-20261115.webp"
+  },
+  "2db5c18d-5594-45cd-94d5-29e7db339e77": {
+    "title": "Henry V",
+    "url": "/images/catalog-artwork/henry-v-20261115.webp"
+  },
+  "9a7ed1d2-c7b4-40ff-b0b7-79123ef77fa8": {
+    "title": "Notre-Dame de Paris",
+    "url": "/images/catalog-artwork/notre-dame-de-paris-20261115.webp"
+  },
+  "1983fc74-31cb-4fb9-a997-ec3fdd2a8477": {
+    "title": "The Gambler",
+    "url": "/images/catalog-artwork/the-gambler-20261115.webp"
+  },
+  "ce538c3a-e7d2-4c34-8630-49a2226b178e": {
+    "title": "Anne of Avonlea",
+    "url": "/images/catalog-artwork/anne-of-avonlea-20261115.webp"
+  },
+  "9e75984c-60aa-4bb3-8b21-5b8456404126": {
+    "title": "The House of Mirth",
+    "url": "/images/catalog-artwork/the-house-of-mirth-20261115.webp"
+  },
+  "2276c143-fde4-4089-bfd4-c6b449fab370": {
+    "title": "The Age of Innocence",
+    "url": "/images/catalog-artwork/the-age-of-innocence-20261115.webp"
+  },
+  "7c71827c-1063-4e7c-b967-e5aaff6021b0": {
+    "title": "Tess of the d’Urbervilles",
+    "url": "/images/catalog-artwork/tess-of-the-durbervilles-20261115.webp"
   }
 }
 

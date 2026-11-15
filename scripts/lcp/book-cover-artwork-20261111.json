@@ -304,10 +304,156 @@
       "prompt": "Create a premium original fullbleed portrait 2:3 literary book cover. An elegant fictional amber tonic bottle without any label text rises above early twentieth-century London factories and advertising billboards represented as blank geometric shapes, a distant experimental flying machine, satire of commercial ambition in teal and gold. Richly textured editorial gouache and fine printmaking, cinematic light, clear distinctive composition appealing to teenage and adult readers. Large beautiful serif title EXACTLY 'TONO-BUNGAY' in upper third and author EXACTLY 'H. G. WELLS' at bottom. Typography perfectly legible with safe margins. Original scene, no existing edition imitation, no additional copy, no logo, watermark, border or physical book mockup.",
       "selection_basis": "weekly-author-popularity",
       "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "c4394931-79a4-416f-b083-68a2cef5ded8",
+      "title": "The Call of the Wild",
+      "author": "Jack London",
+      "file": "apps/web/public/images/catalog-artwork/the-call-of-the-wild-20261115.webp",
+      "prompt": "Create an original sophisticated literary book cover, vertical2:3 portrait1024x1536, fullbleed flat front art, no mockup no logos. Exact large readable title \"THE CALL OF THE WILD\" and author \"JACK LONDON\". A powerful large St Bernard and shepherd mix dog, thick tawny brown fur, noble alert expression, stands on a snow ridge in the Yukon, distant timber wolves small in the forest valley and soaring icy mountains behind. Aurora teal and deep midnight alpine blue with copper dawn rim light on the dog. Rich textured painterly illustration, dramatic sweeping wilderness, mature compelling literary mood and intricate fur and pine detail. Dog is not wearing modern gear. Upper third bold elegant cream serif title; author bottom. Original imagery, no existing edition or movie copying, no other text.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-book-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_rank": 99,
+      "weekly_downloads": 5192
+    },
+    {
+      "id": "c6a06f99-8ebb-46f4-8896-528faa37d7f2",
+      "title": "The Jungle Book",
+      "author": "Rudyard Kipling",
+      "file": "apps/web/public/images/catalog-artwork/the-jungle-book-20261115.webp",
+      "prompt": "Create an original sophisticated illustrated literary book cover, vertical2:3 portrait1024x1536, fullbleed flat front artwork no mockup no logos. Exact large legible title \"THE JUNGLE BOOK\" and author \"RUDYARD KIPLING\". Moonlit Indian jungle with a majestic black panther on a mossy ancient stone arch, a brown sloth bear resting below and a Bengal tiger partly glimpsed deep among broad leaves, hanging vines and pale tropical flowers. Animals realistically proportioned in richly painterly cinematic illustration. No human figures. Deep emerald and blue teal foliage with warm amber animal eyes and silver moon shafts, dense meaningful details and strong composition. Elegant cream serif title upper third and author bottom with good contrast. Original public domain literary interpretation, no resemblance to animation characters or movie art. No other words.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 38
+    },
+    {
+      "id": "c2e53cc1-95fa-431e-a61f-96410d7e0490",
+      "title": "Just So Stories",
+      "author": "Rudyard Kipling",
+      "file": "apps/web/public/images/catalog-artwork/just-so-stories-20261115.webp",
+      "prompt": "Create an original premium illustrated folklore book cover, vertical2:3 portrait1024x1536, fullbleed flat front art no mockup no logo. Exact large beautifully typeset title \"JUST SO STORIES\" and author \"RUDYARD KIPLING\". A wondrous natural history tapestry: young elephant with long curling trunk beside a lush river, a leopard with intricate spotted coat among golden grasses, a rhinoceros and camel as small silhouettes in the far savanna, and a whale arcing through a little inset of deep blue sea integrated naturally along bottom. Sophisticated magical animal folklore, rich hand-painted gouache and intricate engraved textures, terracotta and honey gold contrasted with deep turquoise, verdant botanical details. Delightful yet elegant for teen and adult readers. Title readable in cream serif upper third and author bottom. Original composition no animated-character likeness or existing cover copying, no other text.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 38
+    },
+    {
+      "id": "7fae2c65-a2d8-4596-a9fa-a3c99ed84a73",
+      "title": "Much Ado About Nothing",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/much-ado-about-nothing-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: An elegant Sicilian palazzo garden in Messina at twilight, carved stone fountain, climbing citrus branches, glowing lanterns and two ornate masquerade masks resting on a foreground balustrade. Witty romantic comedy and festive intrigue, no literal theatrical stage. Style: sophisticated original editorial illustration, tactile gouache and fine screenprinted grain, rich layered shapes, strong individual composition appealing to teen and adult readers. Palette: warm coral, deep teal, citrus gold, pale cream. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"MUCH ADO ABOUT NOTHING\" and exact author \"WILLIAM SHAKESPEARE\". Keep text well inside safe margins, legible at thumbnail scale. No other words. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 1
+    },
+    {
+      "id": "aadc1e2c-16d4-4872-bef5-5ace00b9910a",
+      "title": "As You Like It",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/as-you-like-it-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: A sun-dappled pastoral woodland inspired by the Forest of Arden, enormous graceful trees framing a winding path and soft meadow, delicate wildflowers and a distant pair of small adult travelers. A lyrical celebration of nature and identity, airy and verdant. Style: sophisticated original editorial illustration, tactile gouache and fine screenprinted grain, rich layered shapes, strong individual composition appealing to teen and adult readers. Palette: leaf green, pale butter yellow, sky blue, cream. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"AS YOU LIKE IT\" and exact author \"WILLIAM SHAKESPEARE\". Keep text well inside safe margins, legible at thumbnail scale. No other words. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 1
+    },
+    {
+      "id": "2db5c18d-5594-45cd-94d5-29e7db339e77",
+      "title": "Henry V",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/henry-v-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: A single elegant medieval golden crown resting on folded rich blue cloth in the foreground, long heraldic banners ripple above distant castle towers under a dramatic luminous sky. Regal resolve and historical grandeur expressed symbolically; no fighting, weapons, injury or battle. Style: sophisticated original editorial illustration, tactile gouache and fine screenprinted grain, rich layered shapes, strong individual composition appealing to teen and adult readers. Palette: royal navy, antique gold, ivory, muted crimson. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"HENRY V\" and exact author \"WILLIAM SHAKESPEARE\". Keep text well inside safe margins, legible at thumbnail scale. No other words. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 1
+    },
+    {
+      "id": "9a7ed1d2-c7b4-40ff-b0b7-79123ef77fa8",
+      "title": "Notre-Dame de Paris",
+      "author": "Victor Hugo",
+      "file": "apps/web/public/images/catalog-artwork/notre-dame-de-paris-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. The magnificent medieval cathedral Notre-Dame overlooking the roofs and narrow streets of Paris at twilight, viewed from a dramatic high rooftop with a sculpted stone gargoyle in foreground, warm windows below and luminous rose window against a stormy violet sky. Grand romantic Gothic atmosphere, deep sapphire, aged stone and amber. Sophisticated painterly editorial detail with cinematic light, a memorable composition appealing to teen and adult English learners, excellent thumbnail legibility. Large precisely spelled elegant title typography \"NOTRE-DAME DE PARIS\" across upper third; small author typography \"VICTOR HUGO\" near bottom. Keep generous safe margins and strong text contrast. Exact title and author only, no extra text, logos, watermarks, badge, border, book mockup or recognizable adaptation or actor likeness.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 35
+    },
+    {
+      "id": "1983fc74-31cb-4fb9-a997-ec3fdd2a8477",
+      "title": "The Gambler",
+      "author": "Fyodor Dostoevsky",
+      "file": "apps/web/public/images/catalog-artwork/the-gambler-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. An atmospheric nineteenth-century European casino, a single ivory roulette ball frozen beside an elegant roulette wheel dominating the foreground, scattered old gaming chips and a dark velvet table, blurred chandelier light and an ambiguous solitary gentleman silhouette far away. Psychological suspense and seductive uncertainty, oxblood red, midnight black and antique gold. Sophisticated painterly editorial detail with cinematic light, a memorable composition appealing to teen and adult English learners, excellent thumbnail legibility. Large precisely spelled elegant title typography \"THE GAMBLER\" across upper third; small author typography \"FYODOR DOSTOEVSKY\" near bottom. Keep generous safe margins and strong text contrast. Exact title and author only, no extra text, logos, watermarks, badge, border, book mockup or recognizable adaptation or actor likeness.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 12
+    },
+    {
+      "id": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
+      "title": "Anne of Avonlea",
+      "author": "L. M. Montgomery",
+      "file": "apps/web/public/images/catalog-artwork/anne-of-avonlea-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. A red-haired young Canadian village schoolteacher seen from behind walking with a few books along a sunlit lane toward a small white schoolhouse and charming rural houses on Prince Edward Island, apple blossoms, rolling green fields and distant blue water. Warmth, belonging and youthful optimism, sage green, blossom pink and golden sunlight, original character design. Sophisticated painterly editorial detail with cinematic light, a memorable composition appealing to teen and adult English learners, excellent thumbnail legibility. Large precisely spelled elegant title typography \"ANNE OF AVONLEA\" across upper third; small author typography \"L. M. MONTGOMERY\" near bottom. Keep generous safe margins and strong text contrast. Exact title and author only, no extra text, logos, watermarks, badge, border, book mockup or recognizable adaptation or actor likeness.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 21
+    },
+    {
+      "id": "9e75984c-60aa-4bb3-8b21-5b8456404126",
+      "title": "The House of Mirth",
+      "author": "Edith Wharton",
+      "file": "apps/web/public/images/catalog-artwork/the-house-of-mirth-20261115.webp",
+      "prompt": "Create one original complete front book cover, fullbleed vertical 2:3. An empty gilded New York drawing room circa 1905, a silk opera glove and white orchid resting beside a crystal glass on a marble console, vast city windows and warm chandelier light. Elegant social ambition and fragile beauty. Dusty rose, ink navy and champagne gold. Sophisticated contemporary editorial gouache illustration with fine printmaking texture and cinematic lighting, captivating at thumbnail size for teenage and adult English readers. Beautiful refined large legible serif title EXACTLY 'THE HOUSE OF MIRTH' in upper third and small author EXACTLY 'EDITH WHARTON' at bottom, safe margins. Flat front cover only, no mockup, border, publisher logo, watermark or additional text. Original interpretation of the literary setting; no imitation of an existing cover.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 81
+    },
+    {
+      "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
+      "title": "The Age of Innocence",
+      "author": "Edith Wharton",
+      "file": "apps/web/public/images/catalog-artwork/the-age-of-innocence-20261115.webp",
+      "prompt": "Create one original complete front book cover, fullbleed vertical 2:3. An intimate nineteenth-century opera box seen from behind its crimson velvet curtain, a beautiful ivory fan and tiny bouquet of violets on the railing, distant glowing stage with no performers. Restrained longing, burgundy, ivory and antique gold. Sophisticated contemporary editorial gouache illustration with fine printmaking texture and cinematic lighting, captivating at thumbnail size for teenage and adult English readers. Beautiful refined large legible serif title EXACTLY 'THE AGE OF INNOCENCE' in upper third and small author EXACTLY 'EDITH WHARTON' at bottom, safe margins. Flat front cover only, no mockup, border, publisher logo, watermark or additional text. Original interpretation of the literary setting; no imitation of an existing cover.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 81
+    },
+    {
+      "id": "7c71827c-1063-4e7c-b967-e5aaff6021b0",
+      "title": "Tess of the d’Urbervilles",
+      "author": "Thomas Hardy",
+      "file": "apps/web/public/images/catalog-artwork/tess-of-the-durbervilles-20261115.webp",
+      "prompt": "Create one original complete front book cover, fullbleed vertical 2:3. Luminous rolling English Wessex fields in late summer, a white milk pail and red ribbon among wheat and poppies beside a winding country lane, storm shadows approaching on distant hills. No figures. Rich green, ochre, ivory and touches of crimson. Sophisticated contemporary editorial gouache illustration with fine printmaking texture and cinematic lighting, captivating at thumbnail size for teenage and adult English readers. Beautiful refined large legible serif title EXACTLY 'TESS OF THE D’URBERVILLES' in upper third and small author EXACTLY 'THOMAS HARDY' at bottom, safe margins. Flat front cover only, no mockup, border, publisher logo, watermark or additional text. Original interpretation of the literary setting; no imitation of an existing cover.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 73
     }
   ],
   "failed_titles": [
     "The Wonderful Wizard of Oz",
     "Winnie-the-Pooh"
-  ]
+  ],
+  "updated_on": "2026-11-15"
 }
