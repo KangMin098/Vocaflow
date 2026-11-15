@@ -126,12 +126,11 @@ writeJson(path.join(out, 'e1-coverage.v2.json'), cov)
 writeJson(path.join(out, 'item-kinds.v2.json'), Object.fromEntries(list.map((s) => [s.itemId, { type: s.typeId, kinds: s.minis.map((m) => m.kind), hint_steps: s.hints?.lastStep ?? 0 }])))
 
 // ── 표본 ─────────────────────────────────────────────────────
-const context = (id: string) => { const it = items.get(id)!; const ss = sentencesOf(id); return { item_id: id, analysis_version: latest.get(id)?.version ?? null, type: it.type_id, stem: it.stem ?? '', passage: ss.length ? ss.map((s, i) => `[${i + 1}] ${s}`).join(' ') : (it.passage ?? ''), choices: (it.choices ?? []).map(String), answer: it.answer } }
-// 문장 단위가 지문을 다 덮지 못하는 문항(안내문의 불릿 줄이 빠진 학평 R-NOTICE 등 — 2026-11-15 실측 177문항)은 글 채우기 · 검수가 **잘린 지문**을 보게 된다.
-// 그런 문항에는 글을 채우는 과제(미니 문항 글 · 힌트)를 내지 않는다. 규칙만으로 만드는 미니 문항(발문)은 지문을 쓰지 않으므로 그대로 낸다.
-const MIN_COVERAGE = 0.9
-const truncated = (id: string) => { const p = (items.get(id)?.passage ?? '').length; return p > 0 && sentencesOf(id).join(' ').length / p < MIN_COVERAGE }
-const TRUNCATED_REASON = '문장 단위가 지문을 다 덮지 못함(잘린 지문 — 글 채우기 제외)'
+// 안내문 · 도표(학평 R-NOTICE · R-CHART 187문항)는 문장 단위 목록에 「줄」(kind 'line' — 불릿 · ※ 줄)이 섞여 있다. 문장만 이어 붙이면 그 줄이 빠져
+// 글 채우기 · 검수가 **잘린 지문**을 보게 된다(2026-11-15 — 정답 근거 줄이 빠져 검수자가 본 문항 정답을 의심했다). 문장 목록이 원문의 90% 미만을 덮으면
+// 번호 붙인 문장 대신 **원문 전체**를 준다(그런 유형은 문장 번호를 쓰는 미니 문항 · 힌트를 애초에 만들지 않는다).
+const covers = (id: string, ss: string[]) => { const p = (items.get(id)?.passage ?? '').length; return p === 0 || ss.join(' ').length / p >= 0.9 }
+const context = (id: string) => { const it = items.get(id)!; const ss = sentencesOf(id); return { item_id: id, analysis_version: latest.get(id)?.version ?? null, type: it.type_id, stem: it.stem ?? '', passage: ss.length && covers(id, ss) ? ss.map((s, i) => `[${i + 1}] ${s}`).join(' ') : (it.passage ?? ''), choices: (it.choices ?? []).map(String), answer: it.answer } }
 const ready: unknown[] = []
 const author: unknown[] = []
 const index: Record<string, unknown>[] = []
@@ -147,7 +146,6 @@ const addMini = (group: string, itemId: string, k: ProbeKind) => {
   if (!s || !m) { index.push({ id, group, item_id: itemId, type: s?.typeId ?? null, kind: k, status: 'excluded', reason: s?.skipped.find((x) => x.kind === k)?.reason ?? '문항 없음' }); return }
   index.push({ id, group, item_id: itemId, type: s.typeId, kind: k, status: m.status })
   if (m.status === 'ready') ready.push({ id, group, kind: k, mini: { stem: m.stem, options: m.options, answer: m.answer, target: m.target }, item: context(itemId) })
-  else if (truncated(itemId)) index[index.length - 1] = { id, group, item_id: itemId, type: s.typeId, kind: k, status: 'excluded', reason: TRUNCATED_REASON }
   else author.push({ id, group, task: `mini-${k}`, mini_stem: m.stem, target: m.target, item: context(itemId) })
 }
 const addHint = (group: string, itemId: string) => {
@@ -156,7 +154,6 @@ const addHint = (group: string, itemId: string) => {
   seen.add(`${group}|${id}`)
   const s = sets.get(itemId)
   if (!s?.hints) { index.push({ id, group, item_id: itemId, type: s?.typeId ?? null, kind: 'hint', status: 'excluded', reason: s?.hintSkip ?? '문항 없음' }); return }
-  if (truncated(itemId)) { index.push({ id, group, item_id: itemId, type: s.typeId, kind: 'hint', status: 'excluded', reason: TRUNCATED_REASON }); return }
   index.push({ id, group, item_id: itemId, type: s.typeId, kind: 'hint', status: 'needs_authoring', last_step: s.hints.lastStep })
   author.push({ id, group, task: 'hints', steps: s.hints.steps, last_step: s.hints.lastStep, item: context(itemId) })
 }
