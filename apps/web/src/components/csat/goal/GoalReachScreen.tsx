@@ -18,7 +18,9 @@ import { EXAM_KIND_LABEL, type ExamKind } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, methodsForCell, methodOf, type MethodId, type PlanChoice } from '@/lib/csat/map/v5/plan'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
-import { DONT_KNOW, evidenceText, type ShortChecksView, type VocabCheckView } from '@/lib/csat/map/v5/vocab-check'
+import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
+import type { BasicsImpact } from '@/lib/csat/map/v5/server'
+import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
 const STATE_LABEL: Record<CellState, string> = { stable: '안정', shaky: '흔들림', empty: '비어 있음', insufficient: '자료 부족' }
 const STATE_MARK: Record<CellState, string> = { stable: '●', shaky: '◐', empty: '○', insufficient: '·' }
@@ -53,15 +55,21 @@ interface Props {
   hasPlan: boolean
   /** 짧은 확인 화면 한 벌 — 지도 화면 한 벌(initial)과 따로 온다(지도 계산에 들어가지 않는다) */
   checks: ShortChecksView
+  /** 「기초를 매일 조금씩」 을 켜면 칸의 주차 배분이 얼마나 달라지는가(고르기 전에 알려 준다) — 말할 것이 없으면 null */
+  basicsImpact: BasicsImpact | null
 }
 /** 풀고 있는 어휘 확인 — 서버가 준 정답 없는 문항 */
-interface VocabRun { cell: CellId | null; setId: string; repeat: boolean; items: { id: string; word: string; options: string[] }[] }
+type CheckRun =
+  | { tool: 'vocab_check'; cell: CellId | null; setId: string; repeat: boolean; items: { id: string; word: string; options: string[] }[] }
+  | { tool: 'speed_check'; cell: CellId | null; setId: string; repeat: boolean; passages: { ref: string; passage: string; words: number; statements: string[] }[] }
+const TOOL_PANEL: Record<LiveTool, string> = { vocab_check: 'vocab-check-h', speed_check: 'speed-check-h' }
 type Run = (fn: () => Promise<void>) => Promise<void>
 
 export function GoalReachScreen(props: Props) {
   const [view, setView] = useState(props.initial)
   const [checks, setChecks] = useState(props.checks)
-  const [vocabRun, setVocabRun] = useState<VocabRun | null>(null)
+  const [checkRun, setCheckRun] = useState<CheckRun | null>(null)
+  const [basicsImpact, setBasicsImpact] = useState(props.basicsImpact)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -70,13 +78,28 @@ export function GoalReachScreen(props: Props) {
     try { await fn() } catch (e) { setError(e instanceof Error ? e.message : '저장하지 못했어요') } finally { setBusy(false) }
   }, [])
   const reload = useCallback(() => { window.location.reload() }, [])
-  // 짧은 확인 — 어휘 확인을 시작한다(서버가 낼 묶음을 고른다). 화면은 아래 「어휘 확인」 영역으로 옮겨 간다
-  const startVocab = (cell: CellId | null) => run(async () => {
-    const out = await post({ action: 'check_start', tool: 'vocab_check' })
-    setVocabRun({ cell, setId: out.setId as string, repeat: out.repeat === true, items: out.items as VocabRun['items'] })
-    window.requestAnimationFrame(() => document.getElementById('vocab-check-h')?.focus())
+  const focusPanel = (tool: LiveTool) => window.requestAnimationFrame(() => document.getElementById(TOOL_PANEL[tool])?.focus())
+  // 짧은 확인을 시작한다(서버가 낼 묶음을 고른다 — 아직 하지 않은 묶음이 먼저). 화면은 그 도구의 영역으로 옮겨 간다
+  const startCheck = (tool: LiveTool, cell: CellId | null) => run(async () => {
+    const out = await post({ action: 'check_start', tool })
+    setCheckRun({ ...(out as unknown as CheckRun), cell })
+    focusPanel(tool)
   })
-  const skipCheck = (cell: CellId | null) => run(async () => { const out = await post({ action: 'check_skip', clientKey: uuid(), ...(cell ? { cell } : {}) }); setChecks(out.checks as ShortChecksView); setVocabRun(null) })
+  const skipCheck = (tool: LiveTool | null, cell: CellId | null) => run(async () => { const out = await post({ action: 'check_skip', clientKey: uuid(), ...(tool ? { tool } : {}), ...(cell ? { cell } : {}), ...(checkRun && checkRun.tool === tool ? { setId: checkRun.setId } : {}) }); setChecks(out.checks as ShortChecksView); setCheckRun(null) })
+  const submitCheck = (payload: Record<string, unknown>) => run(async () => {
+    if (!checkRun) return
+    const tool = checkRun.tool
+    const out = await post({ action: 'check_submit', clientKey: uuid(), tool, setId: checkRun.setId, ...(checkRun.cell ? { cell: checkRun.cell } : {}), ...payload })
+    setChecks(out.checks as ShortChecksView); setCheckRun(null); focusPanel(tool)
+  })
+  const chooseMethod = (checkId: number, method: string) => run(async () => {
+    const out = await post({ action: 'check_method', clientKey: uuid(), checkId, method })
+    const next = out.view as GoalReachView
+    // 기초에 시간을 쓰면 칸 줄이 뒤로 밀릴 수 있다 — 숨기지 않고 말한다
+    const moved = JSON.stringify(view.alloc?.weeks.map((w) => w.cells)) !== JSON.stringify(next.alloc?.weeks.map((w) => w.cells))
+    setChecks(out.checks as ShortChecksView); setView(next); setBasicsImpact((out.basicsImpact ?? null) as BasicsImpact | null)
+    setNotice(`고른 방법을 계획의 「기초를 매일 조금씩」 줄에 넣었어요.${moved ? ' 기초에 쓰는 시간만큼 칸의 주차 배분이 달라졌어요 — 아래 주차 배분을 확인해 주세요.' : ''}`)
+  })
   // 진입 이벤트(D2) — 기존 학습지도 진입 이벤트를 그대로 쓴다(goal = 목표 점수 · 없으면 0)
   useEffect(() => { track({ name: 'csat_map_viewed', props: { goal: props.goal?.targetScore ?? 0 } }) }, [props.goal?.targetScore])
 
@@ -111,13 +134,11 @@ export function GoalReachScreen(props: Props) {
         <>
           <Current view={view} goal={props.goal} />
           <MapTable view={view} />
-          <GapList view={view} checksAvailable={checks.available} busy={busy} onVocab={startVocab} onSkip={skipCheck} />
-          <VocabCheck checks={checks} run={vocabRun} busy={busy}
-            onStart={() => startVocab(null)}
-            onQuit={() => skipCheck(vocabRun?.cell ?? null)}
-            onSubmit={(answers) => run(async () => { if (!vocabRun) return; const out = await post({ action: 'check_submit', clientKey: uuid(), setId: vocabRun.setId, ...(vocabRun.cell ? { cell: vocabRun.cell } : {}), answers }); setChecks(out.checks as ShortChecksView); setVocabRun(null); window.requestAnimationFrame(() => document.getElementById('vocab-check-h')?.focus()) })}
-            onMethod={(checkId, method) => run(async () => { const out = await post({ action: 'check_method', clientKey: uuid(), checkId, method }); const next = out.view as GoalReachView; const moved = JSON.stringify(view.alloc?.weeks.map((w) => w.cells)) !== JSON.stringify(next.alloc?.weeks.map((w) => w.cells)); setChecks(out.checks as ShortChecksView); setView(next); setNotice(`고른 방법을 계획의 「기초를 매일 조금씩」 줄에 넣었어요.${moved ? ' 기초에 쓰는 시간만큼 칸의 주차 배분이 달라졌어요 — 아래 주차 배분을 확인해 주세요.' : ''}`) })} />
-          <Plan key={checks.vocab.basicsMethod?.id ?? 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethod={checks.vocab.basicsMethod}
+          <GapList view={view} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
+          {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
+            <CheckPanel key={tool} tool={tool} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
+              onStart={() => startCheck(tool, null)} onQuit={() => skipCheck(tool, checkRun?.cell ?? null)} onSubmit={submitCheck} onMethod={chooseMethod} />))}
+          <Plan key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
             onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); setNotice('계획을 저장했어요. 고른 것이 기준이에요.') })}
             onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })}
             onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); setNotice('바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 줄과 한 것 표시는 그대로예요.') })}
@@ -404,7 +425,7 @@ function GradeTrack({ t }: { t: GradeTrackView }) {
   )
 }
 
-function GapList({ view, checksAvailable, busy, onVocab, onSkip }: { view: GoalReachView; checksAvailable: boolean; busy: boolean; onVocab: (cell: CellId) => void; onSkip: (cell: CellId) => void }) {
+function GapList({ view, checksAvailable, busy, onStart, onSkip }: { view: GoalReachView; checksAvailable: boolean; busy: boolean; onStart: (tool: LiveTool, cell: CellId) => void; onSkip: (cell: CellId) => void }) {
   if (!view.gap) return null
   const guide = new Map(view.guidance.map((g) => [g.cell, g]))
   return (
@@ -430,7 +451,7 @@ function GapList({ view, checksAvailable, busy, onVocab, onSkip }: { view: GoalR
                     </>)}
                     <dt className="text-[var(--t2)]">방법</dt><dd>{gd.basicMethod}</dd>
                     <dt className="text-[var(--t2)]">교재</dt><dd data-testid="guidance-textbook">준비 중</dd>
-                    {offersShortCheck(gd) && (<><dt className="text-[var(--t2)]">짧은 확인</dt><dd><ShortCheck cell={g.cell} live={checksAvailable} busy={busy} onVocab={onVocab} onSkip={onSkip} /></dd></>)}
+                    {offersShortCheck(gd) && (<><dt className="text-[var(--t2)]">짧은 확인</dt><dd><ShortCheck cell={g.cell} live={checksAvailable} busy={busy} onStart={onStart} onSkip={onSkip} /></dd></>)}
                   </dl>)}
               </li>) })}</ol>)}
         </div>))}
@@ -439,13 +460,13 @@ function GapList({ view, checksAvailable, busy, onVocab, onSkip }: { view: GoalR
   )
 }
 
-function Plan({ view, hasPlan: hadPlan, busy, basicsMethod, onSave, onDone, onRebuild, onKeep }: { view: GoalReachView; hasPlan: boolean; busy: boolean; basicsMethod: ShortChecksView['vocab']['basicsMethod']; onSave: (choices: PlanChoice[], dailyBasics: boolean) => void; onDone: (cell: CellId, done: boolean) => void; onRebuild: () => void; onKeep: () => void }) {
+function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, onSave, onDone, onRebuild, onKeep }: { view: GoalReachView; hasPlan: boolean; busy: boolean; basicsMethods: BasicsMethod[]; onSave: (choices: PlanChoice[], dailyBasics: boolean) => void; onDone: (cell: CellId, done: boolean) => void; onRebuild: () => void; onKeep: () => void }) {
   const hasPlan = hadPlan || view.planFrozen
   // 굳은 계획에서 주기가 끝난 줄은 지난 주의 기록으로만 남는다 — 고치는 표에는 열려 있는 줄만 둔다
   const lines = view.lines.filter((l) => !l.closed)
   const [draft, setDraft] = useState<Record<string, { method: MethodId; itemsPerWeek: number; included: boolean }>>(() => Object.fromEntries(view.lines.map((l) => [l.cell, { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }])))
   // 짧은 확인에서 방법을 골랐으면 기초 줄이 켜진 채로 시작한다(아직 저장한 계획이 없을 때도)
-  const [basics, setBasics] = useState((view.alloc ? view.alloc.basicsMinutes > 0 : false) || (!hadPlan && !view.planFrozen && basicsMethod !== null))
+  const [basics, setBasics] = useState((view.alloc ? view.alloc.basicsMinutes > 0 : false) || (!hadPlan && !view.planFrozen && basicsMethods.length > 0))
   if (!view.alloc || (lines.length === 0 && !view.planChange && view.alloc.weeks.every((w) => w.cells.length === 0))) return null
   const a = view.alloc
   const choices = (): PlanChoice[] => lines.map((l, i) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }; return { cell: l.cell, method: d.method, itemsPerWeek: d.itemsPerWeek, included: d.included, priority: i } })
@@ -479,7 +500,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethod, onSave, onDone, onRe
             <td>2주 뒤 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
       </table>}
-      <label className="mt-3 flex min-h-[44px] items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={basics} onChange={(e) => setBasics(e.target.checked)} data-testid="plan-basics" /> 기초(어휘 · 문장)를 매일 조금씩 — 하루 {BASELINE.dailyBasicsMinutes}분{basicsMethod && <span className="ml-1" data-testid="plan-basics-method">· 고른 방법: {basicsMethod.label}</span>}</label>
+      <label className="mt-3 flex min-h-[44px] items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={basics} onChange={(e) => setBasics(e.target.checked)} data-testid="plan-basics" /> 기초(어휘 · 문장)를 매일 조금씩 — 하루 {BASELINE.dailyBasicsMinutes}분{basicsMethods.length > 0 && <span className="ml-1" data-testid="plan-basics-method">· 고른 방법: {basicsMethods.map((m) => m.label).join(' · ')}</span>}</label>
       <button type="button" className={`${btnMain} mt-2`} disabled={busy} onClick={() => onSave(choices(), basics)} data-testid="plan-save">{hasPlan ? '바꾼 계획 저장' : '이 계획으로 시작'}</button>
 
       <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid="allocation" data-coverage={a.coverage}>
@@ -536,13 +557,13 @@ const FLOW_TEXT = ['확인 — 5~10분', '결과 — 점수나 등급이 아니�
  * 「짧은 확인」 뼈대(설계서 §0-보2) — 안내가 「판단할 자료 부족」 인 칸에서 제안한다. 시험이 아니고, 결과는 지도에 넣지 않는다.
  * 확인 문항(재료)은 아직 연결되지 않았다 — 도구 자리는 「준비 중」 이다. 어느 단계에서든 건너뛸 수 있고, 건너뛰어도 계획은 선다.
  */
-function ShortCheck({ cell, live, busy, onVocab, onSkip }: { cell: CellId; live: boolean; busy: boolean; onVocab: (cell: CellId) => void; onSkip: (cell: CellId) => void }) {
+function ShortCheck({ cell, live, busy, onStart, onSkip }: { cell: CellId; live: boolean; busy: boolean; onStart: (tool: LiveTool, cell: CellId) => void; onSkip: (cell: CellId) => void }) {
   const [step, setStep] = useState<'offer' | 'pick' | 'tool' | 'skipped'>('offer')
   const [tool, setTool] = useState<CheckToolId | null>(null)
   const tools = toolsForCell(cell)
   const picked = tools.find((t) => t.id === tool) ?? null
-  // 어휘 확인만 재료가 연결돼 있다 — 나머지 도구는 자리만 있다(준비 중)
-  const ready = (id: CheckToolId | null) => live && id === 'vocab_check'
+  // 어휘 확인 · 읽기 속도 확인은 재료가 연결돼 있다 — 문장 확인 · 설계형은 자리만 있다(준비 중)
+  const ready = (id: CheckToolId | null): id is LiveTool => live && (id === 'vocab_check' || id === 'speed_check')
   const skip = <button type="button" className={btn} disabled={busy} onClick={() => { setStep('skipped'); setTool(null); if (live) onSkip(cell) }} data-testid={`check-skip-${cell}`}>건너뛰기</button>
   return (
     <div data-testid="short-check" data-cell={cell} data-step={step}>
@@ -555,7 +576,7 @@ function ShortCheck({ cell, live, busy, onVocab, onSkip }: { cell: CellId; live:
           <div className="mt-1 flex flex-col">{tools.map((t) => (
             <label key={t.id} className="flex min-h-[44px] items-start gap-2 py-1"><input type="radio" className="mt-1 h-5 w-5" name={`check-${cell}`} checked={tool === t.id} onChange={() => setTool(t.id)} data-testid={`check-tool-${cell}-${t.id}`} />
               <span><span className="font-semibold">{t.label}</span> <span className="text-[var(--t2)]">· 약 {t.minutes}분{ready(t.id) ? '' : ' · 준비 중'}</span><span className="block text-[var(--t2)]">{t.looksAt} — 결과는 「{t.saysAgainst}」 로 말해요</span></span></label>))}</div>
-          <div className="mt-2 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!tool || busy} onClick={() => { if (ready(tool)) { setStep('offer'); onVocab(cell) } else setStep('tool') }} data-testid={`check-start-${cell}`}>이 확인 하기</button>{skip}</div>
+          <div className="mt-2 flex flex-wrap gap-2"><button type="button" className={btn} disabled={!tool || busy} onClick={() => { if (ready(tool)) { setStep('offer'); onStart(tool, cell) } else setStep('tool') }} data-testid={`check-start-${cell}`}>이 확인 하기</button>{skip}</div>
         </fieldset>
       )}
       {step === 'tool' && picked && (
@@ -571,82 +592,179 @@ function ShortCheck({ cell, live, busy, onVocab, onSkip }: { cell: CellId; live:
 }
 
 const dateText = (iso: string) => new Date(iso).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' })
-/** 어휘 확인 한 번의 결과 — 빈도대별 사실이 주된 결과이고, 전체는 범위로만 말한다 */
-function VocabFacts({ v, testid }: { v: VocabCheckView; testid: string }) {
+const TOOL_TITLE: Record<LiveTool, string> = { vocab_check: '어휘', speed_check: '읽기 속도' }
+const TOOL_TESTID: Record<LiveTool, string> = { vocab_check: 'vocab-check', speed_check: 'speed-check' }
+const SET_WORD: Record<LiveTool, string> = { vocab_check: '낱말 묶음', speed_check: '글' }
+
+/** 확인 한 번의 결과 — 어휘는 빈도대별 사실이 주이고 전체는 범위로만 · 읽기 속도는 잰 속도와 필요한 속도(가정)를 나란히 */
+function CheckFacts({ r, testid }: { r: CheckResultView; testid: string }) {
+  if (r.says.kind === 'vocab') {
+    const v = r.says.vocab
+    return (
+      <div data-testid={testid}>
+        <ul className="mt-1 list-disc pl-5">{v.strata.map((x) => <li key={x.stratum} data-testid="vocab-stratum" data-stratum={x.stratum} data-asked={x.asked} data-correct={x.correct}>{x.text}</li>)}</ul>
+        {v.range && <p className="mt-2" data-testid="vocab-range">{v.range}</p>}
+        <p className="mt-1 text-[var(--t2)]" data-testid="vocab-reference">{v.reference}</p>
+      </div>
+    )
+  }
+  const sp = r.says.speed
   return (
     <div data-testid={testid}>
-      <ul className="mt-1 list-disc pl-5">{v.says.strata.map((x) => <li key={x.stratum} data-testid="vocab-stratum" data-stratum={x.stratum} data-asked={x.asked} data-correct={x.correct}>{x.text}</li>)}</ul>
-      {v.says.range && <p className="mt-2" data-testid="vocab-range">{v.says.range}</p>}
-      <p className="mt-1 text-[var(--t2)]" data-testid="vocab-reference">{v.says.reference}</p>
+      {sp.speed ? <p className="mt-1" data-testid="speed-wpm">{sp.speed}</p> : <p className="mt-1" role="status" data-testid="speed-none">{sp.none}</p>}
+      <p className="mt-1" data-testid="speed-required">{sp.required}</p>
+      <ul className="mt-1 list-disc pl-5 text-[var(--t2)]" data-testid="speed-notes">{sp.notes.map((n) => <li key={n}>{n}</li>)}</ul>
     </div>
   )
 }
-/**
- * 「짧은 확인」 — 어휘 확인(설계서 §0-보2). 시험이 아니다: 결과는 지도 · 채울 칸 · 전망에 넣지 않고, 기준에 견준 사실과 범위로만 말한다.
- * 풀기(낱말마다 뜻 고르기 · 「모르겠어요」 포함 · 시간 제한 없음) → 결과 → 방법 고르기(계획의 기초 줄에 반영) → 2주 뒤 다시 권함 · 앞 결과와 나란히.
- */
-function VocabCheck({ checks, run, busy, onStart, onQuit, onSubmit, onMethod }: { checks: ShortChecksView; run: VocabRun | null; busy: boolean; onStart: () => void; onQuit: () => void; onSubmit: (answers: Record<string, number>) => void; onMethod: (checkId: number, method: string) => void }) {
+
+/** 어휘 확인 풀기 — 낱말마다 뜻 고르기(4지 + 「모르겠어요」 · 시간 제한 없음) */
+function VocabForm({ run, busy, onSubmit, onQuit }: { run: Extract<CheckRun, { tool: 'vocab_check' }>; busy: boolean; onSubmit: (payload: Record<string, unknown>) => void; onQuit: () => void }) {
   const [answers, setAnswers] = useState<Record<string, number>>({})
-  const [method, setMethod] = useState('')
-  const runKey = run ? run.setId + run.items.length : ''
-  useEffect(() => { setAnswers({}) }, [runKey])
-  const v = checks.vocab
-  if (!checks.available || (!run && !v.latest)) return null
-  const left = run ? run.items.filter((i) => answers[i.id] === undefined).length : 0
+  const left = run.items.filter((i) => answers[i.id] === undefined).length
   return (
-    <section className={`${box} mt-6`} aria-labelledby="vocab-check-h" data-testid="vocab-check" data-state={run ? 'running' : 'result'}>
-      <h2 id="vocab-check-h" tabIndex={-1} className="text-lg font-semibold">짧은 확인 — 어휘</h2>
+    <form className="mt-3" onSubmit={(e) => { e.preventDefault(); if (left === 0) onSubmit({ answers }) }} data-testid="vocab-form" data-set={run.setId}>
+      <p>낱말 {run.items.length}개의 뜻을 골라요. 시간 제한은 없어요. 모르면 찍지 말고 「모르겠어요」 를 골라 주세요 — 찍어서 맞힌 것은 아는 것과 가를 수 없어요.{run.repeat ? ' 다른 낱말 묶음이 더 없어 전에 한 묶음을 다시 내요.' : ''}</p>
+      <p className="mt-1 text-[var(--t2)]" data-testid="vocab-ai-note">문항은 사람이 아니라 AI 검수만 거쳤어요.</p>
+      <ol className="mt-3 grid grid-cols-1 gap-x-8 md:grid-cols-2">{run.items.map((it, i) => (
+        <li key={it.id} className="border-b border-[var(--line)] py-2" data-testid="vocab-item" data-item={it.id}>
+          <fieldset>
+            <legend><span className="tabular-nums text-[var(--t2)]">{i + 1}.</span> <span lang="en" className="font-semibold">{it.word}</span></legend>
+            <div className="mt-1 flex flex-col">{[...it.options.map((o, k) => ({ value: k + 1, label: o })), { value: DONT_KNOW, label: '모르겠어요' }].map((o) => (
+              <label key={o.value} className="flex min-h-[44px] items-center gap-2"><input type="radio" className="h-5 w-5" name={`vocab-${it.id}`} checked={answers[it.id] === o.value} onChange={() => setAnswers((p) => ({ ...p, [it.id]: o.value }))} data-testid={`vocab-${i + 1}-${o.value}`} /> <span className={o.value === DONT_KNOW ? 'text-[var(--t2)]' : ''}>{o.label}</span></label>))}</div>
+          </fieldset>
+        </li>))}</ol>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button type="submit" className={btnMain} disabled={busy || left > 0} data-testid="vocab-submit">결과 보기</button>
+        <button type="button" className={btn} disabled={busy} onClick={onQuit} data-testid="vocab-quit">그만두기(건너뛰기)</button>
+        <span role="status" className="text-[var(--t2)]" data-testid="vocab-left">{left > 0 ? `아직 고르지 않은 낱말 ${left}개` : '다 골랐어요'}</span>
+      </div>
+    </form>
+  )
+}
+
+interface PassageAnswer { ref: string; seconds: number; statements: (boolean | null)[]; away: boolean }
+/**
+ * 읽기 속도 확인 풀기 — 안내 → 글 읽기(시작 · 끝을 내가 누른다 · 앱이 시간을 잰다) → 진술 4개 가리기(글은 가린다) → 다음 글.
+ * 읽는 동안 화면을 벗어나면(탭 전환 · 창 가림) 그 글은 속도에 쓰지 않는다고 바로 말한다. 빨리 읽기 시험이 아니다.
+ */
+function SpeedForm({ run, busy, onSubmit, onQuit }: { run: Extract<CheckRun, { tool: 'speed_check' }>; busy: boolean; onSubmit: (payload: Record<string, unknown>) => void; onQuit: () => void }) {
+  const [at, setAt] = useState(0)
+  const [phase, setPhase] = useState<'intro' | 'reading' | 'statements'>('intro')
+  const [startedAt, setStartedAt] = useState(0)
+  const [away, setAway] = useState(false)
+  const [seconds, setSeconds] = useState(0)
+  const [marks, setMarks] = useState<(boolean | null)[]>([])
+  const [done, setDone] = useState<PassageAnswer[]>([])
+  const p = run.passages[at]
+  // 읽는 동안 화면을 벗어났는가 — 탭을 바꾸거나 창이 가려지면 그 글의 시간은 믿을 수 없다
+  useEffect(() => {
+    if (phase !== 'reading') return
+    const mark = () => { if (document.visibilityState === 'hidden') setAway(true) }
+    const blur = () => setAway(true)
+    document.addEventListener('visibilitychange', mark); window.addEventListener('blur', blur)
+    return () => { document.removeEventListener('visibilitychange', mark); window.removeEventListener('blur', blur) }
+  }, [phase])
+  const begin = () => { setAway(false); setStartedAt(performance.now()); setPhase('reading') }
+  const finishReading = () => { setSeconds((performance.now() - startedAt) / 1000); setMarks(p.statements.map(() => null)); setPhase('statements') }
+  const next = () => {
+    const all = [...done, { ref: p.ref, seconds: Math.round(seconds * 10) / 10, statements: marks, away }]
+    if (at + 1 < run.passages.length) { setDone(all); setAt(at + 1); setPhase('intro') } else onSubmit({ passages: all })
+  }
+  const quit = <button type="button" className={btn} disabled={busy} onClick={onQuit} data-testid="speed-quit">그만두기(건너뛰기)</button>
+  return (
+    <div className="mt-3" data-testid="speed-form" data-set={run.setId} data-phase={phase} data-passage={at + 1}>
+      {phase === 'intro' && (<>
+        {at === 0 ? (<>
+          <p>글 {run.passages.length}개를 차례로 읽어요. 평소 시험 볼 때처럼 읽어 주세요 — 빨리 읽기 시험이 아니에요.{run.repeat ? ' 다른 글이 더 없어 전에 읽은 글을 다시 내요.' : ''}</p>
+          <ul className="mt-1 list-disc pl-5 text-[var(--t2)]">
+            <li>「읽기 시작」 을 누르면 글이 나오고, 다 읽으면 「다 읽었어요」 를 눌러요. 그 사이의 시간을 재요.</li>
+            <li>그다음 글을 가린 채, 글에 나온 것인지 아닌지 진술 4개를 가려요. 4개를 모두 맞게 가린 글만 속도에 써요.</li>
+            <li>읽는 동안 다른 창이나 탭으로 가면 그 글은 속도에 쓰지 않아요.</li>
+            <li>새로 쓴 글이에요. 글 속의 사람 · 이름 · 수치는 지어낸 예이고, 글은 사람이 아니라 AI 검수만 거쳤어요.</li>
+          </ul>
+        </>) : <p>다음 글이에요({at + 1}번째 · 모두 {run.passages.length}개). 같은 방식으로 읽어 주세요.</p>}
+        <div className="mt-3 flex flex-wrap gap-3"><button type="button" className={btnMain} disabled={busy} onClick={begin} data-testid="speed-begin">읽기 시작</button>{quit}</div>
+      </>)}
+      {phase === 'reading' && (<>
+        <p lang="en" className="max-w-prose whitespace-pre-line text-lg leading-8" data-testid="speed-passage" data-words={p.words}>{p.passage}</p>
+        {away && <p role="status" className="mt-2 text-[var(--t2)]" data-testid="speed-away">화면을 벗어났어요 — 이 글은 속도에 쓰지 않아요. 끝까지 읽고 진술은 그대로 가려도 돼요.</p>}
+        <div className="mt-3 flex flex-wrap gap-3"><button type="button" className={btnMain} disabled={busy} onClick={finishReading} data-testid="speed-read-done">다 읽었어요</button>{quit}</div>
+      </>)}
+      {phase === 'statements' && (<>
+        <p>글은 가렸어요. 아래 진술이 방금 읽은 글에 나온 것인지 가려 주세요.</p>
+        <ol className="mt-2 list-decimal pl-6">{p.statements.map((st, i) => (
+          <li key={i} className="border-b border-[var(--line)] py-2" data-testid="speed-statement">
+            <fieldset>
+              <legend lang="en">{st}</legend>
+              <div className="mt-1 flex flex-wrap gap-4">
+                <label className="flex min-h-[44px] items-center gap-2"><input type="radio" className="h-5 w-5" name={`speed-${p.ref}-${i}`} checked={marks[i] === true} onChange={() => setMarks((m) => m.map((x, k) => (k === i ? true : x)))} data-testid={`speed-${i + 1}-yes`} /> 글에 나왔어요</label>
+                <label className="flex min-h-[44px] items-center gap-2"><input type="radio" className="h-5 w-5" name={`speed-${p.ref}-${i}`} checked={marks[i] === false} onChange={() => setMarks((m) => m.map((x, k) => (k === i ? false : x)))} data-testid={`speed-${i + 1}-no`} /> 나오지 않았어요</label>
+              </div>
+            </fieldset>
+          </li>))}</ol>
+        <div className="mt-3 flex flex-wrap gap-3"><button type="button" className={btnMain} disabled={busy || marks.some((m) => m === null)} onClick={next} data-testid="speed-next">{at + 1 < run.passages.length ? '다음 글' : '결과 보기'}</button>{quit}</div>
+      </>)}
+    </div>
+  )
+}
+
+/** 결과를 보고 방법 고르기 — 근거 표기는 둘(「연구에서 효과가 확인된 방법」 · 「아직 검증되지 않은 방법」). 고르지 않아도 된다 */
+function MethodPicker({ tool, latest, methods, busy, basicsImpact, onMethod }: { tool: LiveTool; latest: CheckResultView; methods: readonly BasicsMethod[]; busy: boolean; basicsImpact: BasicsImpact | null; onMethod: (checkId: number, method: string) => void }) {
+  const [method, setMethod] = useState('')
+  const name = `${tool}-method`
+  return (
+    <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid={`${TOOL_TESTID[tool]}-methods`}>
+      <h3 className="font-semibold">이 결과로 해 볼 수 있는 방법</h3>
+      {latest.method ? <p className="mt-1" data-testid="method-chosen">고른 방법: {latest.method.label} — 계획의 「기초를 매일 조금씩」 줄에 넣었어요({latest.method.perDay}).</p> : (
+        <fieldset className="mt-1">
+          <legend className="text-[var(--t2)]">고르지 않아도 돼요. 고르면 계획의 「기초를 매일 조금씩」 줄에 넣어요.</legend>
+          {methods.map((m) => { const limit = evidenceLimit(m); return (
+            <label key={m.id} className="flex min-h-[44px] items-start gap-2 py-1"><input type="radio" className="mt-1 h-5 w-5" name={name} checked={method === m.id} onChange={() => setMethod(m.id)} data-testid={`method-${m.id}`} />
+              <span><span className="font-semibold">{m.label}</span> <span className="text-[var(--t2)]">· {m.perDay} · <span data-testid="method-evidence" data-evidence={m.evidence}>{evidenceText(m.evidence)}</span></span>
+                <span className="block text-[var(--t2)]">{m.how}</span>
+                {limit && <span className="block text-[var(--t2)]" data-testid="method-evidence-limit">{limit}</span>}</span></label>) })}
+          {methods.some((m) => m.evidence === 'unverified') && <p className="text-[var(--t2)]" data-testid="method-unverified-note">{UNVERIFIED_NOTE}</p>}
+          {basicsImpact && (basicsImpact.moved > 0 || basicsImpact.unplaced > 0) && (
+            <p className="mt-1" role="note" data-testid="basics-impact" data-moved={basicsImpact.moved} data-unplaced={basicsImpact.unplaced}>기초에 주 {basicsImpact.minutesPerWeek}분을 넣으면 지금 계획에서 {basicsImpact.moved > 0 ? `${basicsImpact.moved}칸이 뒤로 밀려요` : ''}{basicsImpact.moved > 0 && basicsImpact.unplaced > 0 ? ' · ' : ''}{basicsImpact.unplaced > 0 ? `${basicsImpact.unplaced}칸이 기간 안에 들어가지 않아요` : ''}. 밀리는 것이 싫으면 고르지 않아도 돼요.</p>)}
+          <button type="button" className={`${btn} mt-2`} disabled={busy || !method} onClick={() => onMethod(latest.id, method)} data-testid={`${TOOL_TESTID[tool]}-method-save`}>이 방법으로 하기</button>
+        </fieldset>)}
+    </div>
+  )
+}
+
+/**
+ * 「짧은 확인」 한 도구의 영역(설계서 §0-보2) — 풀기 → 결과 → 방법 고르기(계획의 기초 줄에 반영) → 2주 뒤 다시 권함 · 앞 결과와 나란히.
+ * 시험이 아니다: 결과는 지도 · 채울 칸 · 전망에 넣지 않고, 기준에 견준 사실과 폭으로만 말한다.
+ */
+function CheckPanel({ tool, available, v, run, busy, basicsImpact, onStart, onQuit, onSubmit, onMethod }: { tool: LiveTool; available: boolean; v: ToolView; run: CheckRun | null; busy: boolean; basicsImpact: BasicsImpact | null; onStart: () => void; onQuit: () => void; onSubmit: (payload: Record<string, unknown>) => void; onMethod: (checkId: number, method: string) => void }) {
+  if (!available || (!run && !v.latest)) return null
+  const id = TOOL_TESTID[tool]
+  return (
+    <section className={`${box} mt-6`} aria-labelledby={`${id}-h`} data-testid={id} data-state={run ? 'running' : 'result'}>
+      <h2 id={`${id}-h`} tabIndex={-1} className="text-lg font-semibold">짧은 확인 — {TOOL_TITLE[tool]}</h2>
       <p className="mt-1 text-[var(--t2)]">시험이 아니에요. 여기 결과는 지도 · 채울 칸 · 도달 전망에 넣지 않고, 방법을 고르는 데만 써요.</p>
-      {run ? (
-        <form className="mt-3" onSubmit={(e) => { e.preventDefault(); if (left === 0) onSubmit(answers) }} data-testid="vocab-form">
-          <p>낱말 {run.items.length}개의 뜻을 골라요. 시간 제한은 없어요. 모르면 찍지 말고 「모르겠어요」 를 골라 주세요 — 찍어서 맞힌 것은 아는 것과 가를 수 없어요.{run.repeat ? ' 다른 낱말 묶음이 아직 없어 전에 한 묶음을 다시 내요.' : ''}</p>
-          <ol className="mt-3 grid grid-cols-1 gap-x-8 md:grid-cols-2">{run.items.map((it, i) => (
-            <li key={it.id} className="border-b border-[var(--line)] py-2" data-testid="vocab-item" data-item={it.id}>
-              <fieldset>
-                <legend><span className="tabular-nums text-[var(--t2)]">{i + 1}.</span> <span lang="en" className="font-semibold">{it.word}</span></legend>
-                <div className="mt-1 flex flex-col">{[...it.options.map((o, k) => ({ value: k + 1, label: o })), { value: DONT_KNOW, label: '모르겠어요' }].map((o) => (
-                  <label key={o.value} className="flex min-h-[44px] items-center gap-2"><input type="radio" className="h-5 w-5" name={`vocab-${it.id}`} checked={answers[it.id] === o.value} onChange={() => setAnswers((p) => ({ ...p, [it.id]: o.value }))} data-testid={`vocab-${i + 1}-${o.value}`} /> <span className={o.value === DONT_KNOW ? 'text-[var(--t2)]' : ''}>{o.label}</span></label>))}</div>
-              </fieldset>
-            </li>))}</ol>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <button type="submit" className={btnMain} disabled={busy || left > 0} data-testid="vocab-submit">결과 보기</button>
-            <button type="button" className={btn} disabled={busy} onClick={onQuit} data-testid="vocab-quit">그만두기(건너뛰기)</button>
-            <span role="status" className="text-[var(--t2)]" data-testid="vocab-left">{left > 0 ? `아직 고르지 않은 낱말 ${left}개` : '다 골랐어요'}</span>
-          </div>
-        </form>
-      ) : v.latest && (
-        <div className="mt-3" data-testid="vocab-result" data-check={v.latest.id} data-set={v.latest.setId}>
+      {run?.tool === 'vocab_check' && <VocabForm key={run.setId} run={run} busy={busy} onSubmit={onSubmit} onQuit={onQuit} />}
+      {run?.tool === 'speed_check' && <SpeedForm key={run.setId} run={run} busy={busy} onSubmit={onSubmit} onQuit={onQuit} />}
+      {!run && v.latest && (
+        <div className="mt-3" data-testid={`${id}-result`} data-check={v.latest.id} data-set={v.latest.setId}>
           <h3 className="font-semibold">{dateText(v.latest.takenAt)}에 한 확인</h3>
-          <VocabFacts v={v.latest} testid="vocab-latest" />
+          <CheckFacts r={v.latest} testid={`${id}-latest`} />
           {v.prior && v.compare && (
-            <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid="vocab-compare" data-comparable={String(v.compare.comparable)}>
+            <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid={`${id}-compare`} data-comparable={String(v.compare.comparable)} data-sets={`${v.prior.setId} ${v.latest.setId}`}>
               <h3 className="font-semibold">앞 결과와 나란히 — {dateText(v.prior.takenAt)} · {dateText(v.latest.takenAt)}</h3>
               {v.compare.comparable && (
                 <table className="mt-2 w-full max-w-xl text-left">
-                  <thead><tr className="text-[var(--t2)]"><th scope="col" className="py-1 pr-3 font-normal">대역</th><th scope="col" className="pr-3 font-normal">앞</th><th scope="col" className="font-normal">이번</th></tr></thead>
-                  <tbody>
-                    {v.compare.rows.map((r) => <tr key={r.stratum} className="border-t border-[var(--line)]" data-testid="vocab-compare-row"><th scope="row" className="py-1 pr-3 font-normal">{r.label}</th><td className="pr-3 tabular-nums">{r.before}</td><td className="tabular-nums">{r.after}</td></tr>)}
-                    <tr className="border-t border-[var(--line)]"><th scope="row" className="py-1 pr-3 font-normal">지문 낱말 중 아는 것(범위)</th><td className="pr-3 tabular-nums">{v.compare.rangeBefore ?? '—'}</td><td className="tabular-nums">{v.compare.rangeAfter ?? '—'}</td></tr>
-                  </tbody>
+                  <thead><tr className="text-[var(--t2)]"><th scope="col" className="py-1 pr-3 font-normal">무엇</th><th scope="col" className="pr-3 font-normal">앞</th><th scope="col" className="font-normal">이번</th></tr></thead>
+                  <tbody>{v.compare.rows.map((r) => <tr key={r.key} className="border-t border-[var(--line)]" data-testid="compare-row"><th scope="row" className="py-1 pr-3 font-normal">{r.label}</th><td className="pr-3 tabular-nums">{r.before}</td><td className="tabular-nums">{r.after}</td></tr>)}</tbody>
                 </table>)}
-              <p className="mt-1 text-[var(--t2)]">{v.compare.note}</p>
+              <p className="mt-1 text-[var(--t2)]" data-testid="compare-note">{v.compare.note}</p>
             </div>)}
-          <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid="vocab-methods">
-            <h3 className="font-semibold">이 결과로 해 볼 수 있는 방법</h3>
-            {v.latest.method ? <p className="mt-1" data-testid="vocab-method-chosen">고른 방법: {v.latest.method.label} — 계획의 「기초를 매일 조금씩」 줄에 넣었어요({v.latest.method.perDay}).</p> : (
-              <fieldset className="mt-1">
-                <legend className="text-[var(--t2)]">고르지 않아도 돼요. 고르면 계획의 「기초를 매일 조금씩」 줄에 넣어요.</legend>
-                {v.methods.map((m) => (
-                  <label key={m.id} className="flex min-h-[44px] items-start gap-2 py-1"><input type="radio" className="mt-1 h-5 w-5" name="vocab-method" checked={method === m.id} onChange={() => setMethod(m.id)} data-testid={`vocab-method-${m.id}`} />
-                    <span><span className="font-semibold">{m.label}</span> <span className="text-[var(--t2)]">· {m.perDay} · <span data-testid="method-evidence">{evidenceText(m.evidence)}</span></span><span className="block text-[var(--t2)]">{m.how}</span></span></label>))}
-                <p className="text-[var(--t2)]">「아직 검증되지 않은 방법」 = 이 시험에서 효과가 확인되지 않았어요. 2주 해 보고 같은 확인을 다시 해서 달라지는지 봐요.</p>
-                <button type="button" className={`${btn} mt-2`} disabled={busy || !method} onClick={() => onMethod(v.latest!.id, method)} data-testid="vocab-method-save">이 방법으로 하기</button>
-              </fieldset>)}
-          </div>
-          <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid="vocab-recheck" data-due={String(v.recheckDue)} data-on={v.recheckOn ?? ''}>
+          <MethodPicker tool={tool} latest={v.latest} methods={v.methods} busy={busy} basicsImpact={basicsImpact} onMethod={onMethod} />
+          <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid={`${id}-recheck`} data-due={String(v.recheckDue)} data-on={v.recheckOn ?? ''}>
             {v.recheckDue ? (<>
-              <p>확인한 지 2주가 지났어요. 다시 해 보면 앞 결과와 나란히 볼 수 있어요.{v.freshSetLeft ? ' 다른 낱말 묶음으로 내요.' : ' 다른 낱말 묶음이 아직 없어, 전에 한 묶음을 다시 내요(기억해서 맞힌 것이 섞일 수 있어요).'}</p>
-              <button type="button" className={`${btn} mt-2`} disabled={busy} onClick={onStart} data-testid="vocab-again">다시 확인하기</button>
+              <p>확인한 지 2주가 지났어요. 다시 해 보면 앞 결과와 나란히 볼 수 있어요.{v.freshSetLeft ? ` 다른 ${SET_WORD[tool]}으로 내요.` : ` 다른 ${SET_WORD[tool]}이 더 없어, 전에 한 것을 다시 내요(기억한 것이 섞일 수 있어요).`}</p>
+              <button type="button" className={`${btn} mt-2`} disabled={busy} onClick={onStart} data-testid={`${id}-again`}>다시 확인하기</button>
             </>) : <p className="text-[var(--t2)]">{v.recheckOn ? `${dateText(`${v.recheckOn}T12:00:00+09:00`)}쯤 같은 확인을 다시 권할게요 — 방법을 2주 해 본 뒤 달라진 것을 보려고요.` : ''}</p>}
           </div>
         </div>
