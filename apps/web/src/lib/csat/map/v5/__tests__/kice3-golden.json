@@ -1553,17 +1553,7 @@
  "mixedTracks": {
   "planFrozen": false,
   "planChange": null,
-  "hakListening": {
-   "n": 17,
-   "correct": 12,
-   "rate": 0.7058823529411765,
-   "state": "shaky",
-   "guessed": 0,
-   "guessedCorrect": 0,
-   "timedOut": 0,
-   "marksUnknown": 0,
-   "records": 1
-  },
+  "hakListening": null,
   "explain": {
    "status": "ok",
    "total": 0
@@ -1597,71 +1587,71 @@
      "cell": "L1-D1",
      "task": "L1",
      "level": 1,
-     "n": 4,
-     "correct": 4,
-     "rate": 1,
+     "n": 8,
+     "correct": 7,
+     "rate": 0.875,
      "state": "stable",
      "guessed": 0,
      "guessedCorrect": 0,
      "timedOut": 0,
      "marksUnknown": 0,
-     "records": 1
+     "records": 2
     },
     "L2-D1": {
      "cell": "L2-D1",
      "task": "L2",
      "level": 1,
-     "n": 4,
-     "correct": 4,
-     "rate": 1,
+     "n": 11,
+     "correct": 10,
+     "rate": 0.9090909090909091,
      "state": "stable",
      "guessed": 0,
      "guessedCorrect": 0,
      "timedOut": 0,
      "marksUnknown": 0,
-     "records": 1
+     "records": 2
     },
     "L2-D2": {
      "cell": "L2-D2",
      "task": "L2",
      "level": 2,
-     "n": 4,
-     "correct": 4,
-     "rate": 1,
+     "n": 6,
+     "correct": 5,
+     "rate": 0.8333333333333334,
      "state": "stable",
      "guessed": 0,
      "guessedCorrect": 0,
      "timedOut": 0,
      "marksUnknown": 0,
-     "records": 1
+     "records": 2
     },
     "L3-D1": {
      "cell": "L3-D1",
      "task": "L3",
      "level": 1,
-     "n": 4,
-     "correct": 4,
-     "rate": 1,
+     "n": 7,
+     "correct": 6,
+     "rate": 0.8571428571428571,
      "state": "stable",
      "guessed": 0,
      "guessedCorrect": 0,
      "timedOut": 0,
      "marksUnknown": 0,
-     "records": 1
+     "records": 2
     },
     "L3-D2": {
      "cell": "L3-D2",
      "task": "L3",
      "level": 2,
-     "n": 4,
+     "n": 5,
      "correct": 4,
-     "rate": 1,
+     "rate": 0.8,
      "state": "stable",
      "guessed": 0,
      "guessedCorrect": 0,
      "timedOut": 0,
      "marksUnknown": 0,
-     "records": 1
+     "records": 2
     },
     "R1-D1": {
      "cell": "R1-D1",
