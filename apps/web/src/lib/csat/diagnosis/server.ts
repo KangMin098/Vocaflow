@@ -13,6 +13,7 @@ import { keysetSelect } from '@/lib/supabase/keyset-select'
 import { examEmbargoDecision, itemRevealDecision } from '../embargo-gate'
 import { mapEvidenceFor } from '../map/evidence'
 import { selectByChunks, selectSmall } from './fetch'
+import { dropReadingOnly, loadReadingOnlySessionIds } from './reading-only'
 
 import { ruleEngineV1 } from './engine/rule-v1'
 import { gradeOf, scoreAnswers } from './engine/scoring'
@@ -185,7 +186,8 @@ export async function loadSessionsWithWatermark(db: Db, userId: string): Promise
   // 판정 실패를 「제외」로 삼키면 빈 · 불완전 스냅샷이 저장된다(Codex P2) — 실패면 던져 이번 계산을 하지 않는다
   const { held, failed } = await examEmbargoDecision(sessionsAll.map((s) => s.exam_id).filter((x): x is string => Boolean(x)))
   if (failed) throw new Error('보류 판정 실패 — 진단 입력을 지금 만들 수 없다')
-  const sessions = sessionsAll.filter((s) => !s.exam_id || !held.has(s.exam_id))
+  // 독해만 넣은 응답지(v5 입력 · scope = reading)는 v4 입력에서 뺀다 — 듣기를 다 틀린 시험으로 읽지 않게(S8 §1-4). 범위 표시가 없는 기존 기록은 그대로다
+  const sessions = dropReadingOnly(sessionsAll.filter((s) => !s.exam_id || !held.has(s.exam_id)), await loadReadingOnlySessionIds(db, userId))
   // 세션당 응답 ≤ 45행 → 20세션 묶음이면 900행
   const responses = await selectByChunks<ResponseRow>(
     sessions.map((s) => s.id),

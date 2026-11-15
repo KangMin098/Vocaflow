@@ -13,6 +13,7 @@ import { keysetSelect } from '@/lib/supabase/keyset-select'
 
 import { buildExamReport, type ExamReport, type ReportItem, type ReportSession } from './engine/exam-report'
 import { selectByChunks, selectSmall } from './fetch'
+import { dropReadingOnly, loadReadingOnlySessionIds } from './reading-only'
 import { loadTrapFamily } from './server'
 
 type Db = SupabaseClient
@@ -68,7 +69,8 @@ export async function loadExamReport(db: Db, userId: string): Promise<{ report: 
   // 판정 실패를 「기록 없음」으로 보이지 않는다(재입력 유도 금지 · Codex P2) — 조회 실패로 던져 화면이 오류를 말하게
   const { held, failed } = await examEmbargoDecision(keys.map((k) => k.exam_id))
   if (failed) throw new Error('보류 판정 실패 — 기록을 지금 열 수 없다')
-  const visible = keys.filter((k) => !held.has(k.exam_id))
+  // 독해만 넣은 응답지(v5 입력 · scope = reading)는 v4 입력에서 뺀다 — 듣기를 다 틀린 시험으로 읽지 않게(S8 §1-4). 범위 표시가 없는 기존 기록은 그대로다
+  const visible = dropReadingOnly(keys.filter((k) => !held.has(k.exam_id)), await loadReadingOnlySessionIds(db, userId))
   const scores = new Map(
     (await selectByChunks<{ id: string; raw_score: number | null; grade: number | null }>(
       visible.map((k) => k.id),
