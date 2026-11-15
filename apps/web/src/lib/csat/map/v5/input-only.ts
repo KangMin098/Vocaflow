@@ -6,8 +6,9 @@
 //   · 안내(4단계): 응답지에서 계산되는 사실만 근거로 든다. 근거가 없으면 「판단할 자료 부족」 + 기본 방법. 교재는 「준비 중」
 //   · 분석할 문항: 응답지의 틀린 문항을 기출분석으로 넘기는 목록(문항 정보가 있는 것만 길을 낸다)
 
-import type { CellStatus, LearnerRecord, RecordItem } from './cells'
+import type { CellStatus, LearnerRecord, RecordItem, Track } from './cells'
 import type { CheckResult, Proposal } from './check'
+import type { ItemExplanation } from './explain'
 import { MIN_ITEMS, STABLE_RATE, parseCell, taskOf, type CellId } from './definition'
 import { levelBelow, methodsForCell, type MethodId } from './plan'
 
@@ -19,8 +20,11 @@ export function examKind(examId: string): ExamKind {
   return 'suneung'
 }
 export const EXAM_KIND_LABEL: Record<ExamKind, string> = { suneung: '수능', mock: '모의평가', hak_g3: '고3 학력평가', hak_g2: '고2 학력평가', hak_g1: '고1 학력평가' }
-/** 칸 상태에 넣는 종류인가 — 고1 · 고2 학력평가는 난도 단계의 척도가 달라 참고 기록으로만 둔다(임시 · 사용자 결정 대기) */
+/** 칸 상태에 넣는 종류인가 — 고1 · 고2 학력평가는 난도 단계의 척도가 달라 수능 기준 칸에 섞지 않는다(사용자 확정 · 학년별 독해 지도로 따로 보여 준다) */
 export const countsTowardCells = (examId: string) => { const k = examKind(examId); return k !== 'hak_g1' && k !== 'hak_g2' }
+/** 기준 키 — 고1 · 고2 학력평가는 그 학년의 독해 지도로 따로 간다(S9 §0-2) */
+export const trackOfExam = (examId: string): Track => { const k = examKind(examId); return k === 'hak_g1' ? 'g1' : k === 'hak_g2' ? 'g2' : 'kice3' }
+export const isHakExam = (examId: string) => examId.startsWith('H')
 /** 학년도(정렬용) — `2026` → 2026 · `M2609` → 2026 · `H2510G3` → 2025 */
 export function examYear(examId: string): number {
   const m = /^[MH](\d{2})/.exec(examId)
@@ -85,24 +89,9 @@ export interface Guidance {
   /** 기본 방법(근거 없이도 할 수 있는 것) · 교재 자리 */
   basicMethod: string
   textbook: 'preparing'
-  /** 기출분석에서 돌아오는 문항별 설명이 들어올 자리(지금은 비어 있다) */
+  /** 기출분석의 오답 따라가기에서 돌아온 문항별 설명(이 칸의 문항 · 응답지 오답에 묶인 것만) — 화면 한 벌(compose)이 채운다 */
   itemExplanations: ItemExplanation[]
 }
-/**
- * 기출분석(오답 후속 확인)에서 돌아오는 문항별 설명 — 트랙 A 의 읽기 모듈과 맞출 형식(S4 · data-structure-proposal).
- * A 의 읽기 모듈 문서가 아직 없어 형식만 정해 둔다: 문항 · 미니 문항 정오 · 처음 맞힌 힌트 단계 · 건너뜀. 시점 칸 이름은 takenAt · enteredAt.
- */
-export interface ItemExplanation {
-  itemId: string
-  takenAt: string
-  enteredAt: string
-  skipped: boolean
-  /** 미니 문항 종류 → 맞혔는가(묻지 않은 종류는 없다) */
-  minis: Partial<Record<'vocab' | 'sentence' | 'locus' | 'contrast' | 'ref' | 'stem', boolean>>
-  /** 처음 맞힌 힌트 단계(1~5) · 끝까지 못 맞혔으면 null · 힌트를 쓰지 않았으면 undefined */
-  solvedAtHint?: number | null
-}
-
 const lateFromOf = 36
 /** 칸마다 응답지에서 계산되는 사실 — 찍음 · 못 풂 · 같은 유형의 반복 오답 · (시험 뒤쪽 문항이면) 뒤쪽 정답 수 */
 export function guidanceFor(cell: CellId, status: CellStatus, records: LearnerRecord[], asOf: string): Guidance {

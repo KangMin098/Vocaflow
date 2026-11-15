@@ -20,7 +20,12 @@ export type RecordKind = 'exam' | 'reference' | 'check' | 'app' | 'textbook'
 /** 칸 상태에 들어가는 기록인가 */
 export const countsForCells = (r: { kind: RecordKind }) => r.kind === 'exam'
 
+/** 기준 키 — 어느 지도에 들어가는 기록인가. kice3 = 수능 · 모의평가 · 고3 학력평가(수능 기준 지도) · g2 / g1 = 그 학년 학력평가(학년별 독해 지도) */
+export type Track = 'kice3' | 'g2' | 'g1'
+export const TRACK_ORDER: readonly Track[] = ['g1', 'g2', 'kice3']
 export interface RecordItem {
+  /** 과제 구분 없이 한 덩어리로 세는 문항 — 학력평가 듣기(과제 대응이 없다). 과제 × 난도 칸에는 들어가지 않는다 */
+  lump?: 'hak_listening'
   itemId: string | null
   task: TaskId | null
   level: Level | null
@@ -30,6 +35,8 @@ export interface RecordItem {
 }
 export interface LearnerRecord {
   id: string
+  /** 기준 키 — 없으면 kice3 */
+  track?: Track
   kind: RecordKind
   /** 실제로 본/푼 시각(ISO) */
   takenAt: string
@@ -112,6 +119,31 @@ export function cellMap(records: LearnerRecord[], asOf: string): CellMap {
   for (const c of Object.values(cells)) { c.rate = c.n ? c.correct / c.n : null; c.state = stateOf(c.n, c.correct) }
   return { asOf, window: { rule: w.rule, from: w.from, records: w.inWindow.length, history: w.history.length }, cells }
 }
+
+/** 한 덩어리 칸 — 과제를 가르지 못하는 문항 묶음(학력평가 듣기). 칸 상태와 같은 창 · 같은 세는 규칙. 평가원 듣기 3과제 칸과 섞지 않는다 */
+export interface LumpStatus { n: number; correct: number; rate: number | null; state: CellState; guessed: number; guessedCorrect: number; timedOut: number; marksUnknown: number; records: number }
+export function lumpStatus(records: LearnerRecord[], asOf: string, lump: NonNullable<RecordItem['lump']>): LumpStatus | null {
+  const out: LumpStatus = { n: 0, correct: 0, rate: null, state: 'insufficient', guessed: 0, guessedCorrect: 0, timedOut: 0, marksUnknown: 0, records: 0 }
+  for (const r of windowOf(records, asOf).inWindow) {
+    const mine = r.items.filter((it) => it.lump === lump && !it.seenBefore)
+    if (mine.length === 0) continue
+    out.records++
+    for (const it of mine) {
+      out.n++
+      if (it.mark === 'guess') { out.guessed++; if (it.correct) out.guessedCorrect++ }
+      if (it.mark === 'timeout') out.timedOut++
+      if (!r.marksAsked) out.marksUnknown++
+      if (it.correct && it.mark === 'none') out.correct++
+    }
+  }
+  if (out.n === 0) return null
+  out.rate = out.correct / out.n; out.state = stateOf(out.n, out.correct)
+  return out
+}
+
+/** 학년별 지도에 넣을 기록 — 그 기준 키의 기록만 골라 응답지로 본다(수능 기준 지도와 섞지 않는다) */
+export const trackRecords = (records: LearnerRecord[], track: Track): LearnerRecord[] =>
+  records.filter((r) => (r.track ?? 'kice3') === track && (r.kind === 'exam' || r.kind === 'reference')).map((r) => ({ ...r, kind: 'exam' as const }))
 
 /** 기록이 없는 칸까지 채운 상태(화면 · 격차 계산용) */
 export function statusOf(map: CellMap, cell: CellId): CellStatus {

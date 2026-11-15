@@ -5,6 +5,7 @@
 //   cause-probe : 미니 문항 응답(help_level independent)
 //   cause-retry : 힌트 뒤 다시 풀기(help_level hint — 단계마다 한 행)
 // 첫 판단(item-answer)의 「독립 시도」 뜻은 건드리지 않는다 — 이 두 기록은 다른 task_key 다.
+import { sheetMarkOf } from '../diagnosis/response-mark'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { stableUuid } from '@/lib/knowledge/practice-writer'
@@ -126,11 +127,12 @@ export async function examTakenAt(db: SupabaseClient, userId: string, dxSessionI
 /**
  * 시험 응답지에 적힌 그 문항의 확신도 표시(sure · unsure · guess · timeout) — 기출분석에서 다시 묻지 않고 이것을 그대로 쓴다(S7 §1).
  * 본인 회차만 읽는다. 표시가 없거나 읽지 못하면 null.
+ * **응답지의 sure 는 표시가 아니다**(열의 기본값 — 표시하지 않은 문항도 sure 로 저장된다). 「확실」 로 읽지 않고 null(「표시 없음」)로 돌려준다(S9 §0-4 · diagnosis/response-mark).
  */
 export async function examConfidence(db: SupabaseClient, userId: string, dxSessionId: string, itemId: string): Promise<'sure' | 'unsure' | 'guess' | 'timeout' | null> {
   const s = await db.from('csat_dx_session').select('id').eq('id', dxSessionId).eq('user_id', userId).maybeSingle()
   if (s.error || !s.data) return null
   const r = await db.from('csat_dx_response').select('confidence').eq('session_id', dxSessionId).eq('item_id', itemId).limit(1)
   const v = !r.error && Array.isArray(r.data) ? (r.data[0] as Row | undefined)?.confidence : null
-  return v === 'sure' || v === 'unsure' || v === 'guess' || v === 'timeout' ? v : null
+  return sheetMarkOf(v)
 }
