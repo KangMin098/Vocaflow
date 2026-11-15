@@ -184,9 +184,9 @@ export function sentenceCheckFact(cell: string, asked: number, correct: number):
 // ── 결과 형식(학습지도가 읽는 것) ───────────────────────────
 /**
  * 세 도구 공통 봉투 — 기준 대비 사실 · 오차 폭 · 재료 판본 · 실제 시점.
- * 값 이름은 응답지 · 후속 확인과 같다(takenAt = 실제로 한 때 · enteredAt = 저장한 때 · ISO 문자열).
+ * 값 이름은 응답지 · 후속 확인과 같다(takenAt = 실제로 한 때 · enteredAt = 저장한 때 · ISO 문자열). 도구 이름은 결과 표 csat_goal_short_check.tool 과 같다.
  */
 export type CheckToolResult =
-  | { tool: 'vocab'; materialRev: string; setId: string; takenAt: string; enteredAt: string; fact: VocabEstimate; reference: typeof VOCAB_REFERENCE }
-  | { tool: 'sentence'; materialRev: string; setId: string; takenAt: string; enteredAt: string; fact: SentenceCheckFact; reference: null }
-  | { tool: 'reading-speed'; materialRev: string; setId: string; takenAt: string; enteredAt: string; fact: ReadingSpeedFact; reference: typeof READING_REQUIRED }
+  | { tool: 'vocab_check'; materialRev: string; setId: string; takenAt: string; enteredAt: string; fact: VocabEstimate; reference: typeof VOCAB_REFERENCE }
+  | { tool: 'sentence_check'; materialRev: string; setId: string; takenAt: string; enteredAt: string; fact: SentenceCheckFact; reference: null }
+  | { tool: 'speed_check'; materialRev: string; setId: string; takenAt: string; enteredAt: string; fact: ReadingSpeedFact; reference: typeof READING_REQUIRED }
