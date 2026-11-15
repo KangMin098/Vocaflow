@@ -7,7 +7,7 @@
 //     「바꿀 문항」 으로 낸다(코퍼스 판정에는 선지 의심 · 번호 대비 짧음이 함께 들어 있다).
 // DB 에 쓰지 않는다. 원문 열을 읽기만 한다.
 //
-//   npx tsx scripts/csat-hakpyeong/body-ok-recheck.mts --out <보고 JSON> [--corpus <고친 규칙으로 다시 만든 corpus-hakpyeong.json>]
+//   npx tsx scripts/csat-hakpyeong/body-ok-recheck.mts --out <보고 JSON> [--corpus <고친 규칙으로 다시 만든 corpus-hakpyeong.json>] [--legacy s17|s18]
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -27,7 +27,8 @@ type Row = { id: string; group: 'kice' | 'hakpyeong'; type: string; body_ok: boo
 const rows: Row[] = []
 for (const it of items) {
   if (!it.passage) continue
-  const legacy = suspectBody(it.passage, it.type_id, { legacyLoneDot: true }) as boolean
+  // --legacy 로 「고치기 전」 을 고른다: s17 = ② 예외 전(기본) · s18 = ③ · ⑤ 예외 전
+  const legacy = suspectBody(it.passage, it.type_id, arg('legacy') === 's18' ? { legacyLetter: true, legacyItemNumber: true } : { legacyLoneDot: true }) as boolean
   const now = suspectBody(it.passage, it.type_id) as boolean
   if (!(legacy && !now)) continue // 규칙을 바꿔 달라지는 문항만
   const group = exams.get(it.exam_id) === 'hakpyeong' ? 'hakpyeong' : 'kice'
