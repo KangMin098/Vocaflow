@@ -52,7 +52,7 @@ export function resolveCheck(input: { cell: CellId; before: CellStatus; after: C
     { kind: 'keep_basic', method, label: repeated ? '같은 방법으로 한 번 더(두 번 해 봤어요)' : '같은 방법으로 한 번 더' },
   ]
   if (after.state === 'insufficient') proposals.unshift({ kind: 'more_items', label: '문항을 더 풀어 확인하기' })
-  return { ...base, outcome: 'not_filled', message: `${after.n}문항 중 ${after.correct}개 맞힘 — 이 방법으로는 아직 달라지지 않았어요`, proposals }
+  return { ...base, outcome: 'not_filled', message: `${after.n}문항 중 ${after.correct}개 맞힘 — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요`, proposals }
 }
 
 export type OutlookLevel = 'on_track' | 'caution' | 'risk'
@@ -73,7 +73,7 @@ export function outlook(input: { alloc: Allocation; remainingCells: number; rece
   if (alloc.coverage < 1) {
     raise(alloc.coverage < 0.6 ? 'risk' : 'caution')
     reasons.push(`지금 시간으로는 계획한 칸의 ${Math.round(alloc.coverage * 100)}%까지 배분돼요`)
-    levers.push('주간 시간 늘리기', '목표일 늦추기', '우선 칸 줄이기')
+    levers.push('주간 시간 늘리기', '목표일 늦추기', '계획에 넣은 칸 줄이기')
     if (alloc.options.canLowerTarget) levers.push('목표 등급 바꾸기')
   }
   if (rate !== null) {
@@ -83,7 +83,7 @@ export function outlook(input: { alloc: Allocation; remainingCells: number; rece
   if (recentChecks.resolved > 0 && recentChecks.filled / recentChecks.resolved < 0.5) {
     raise('caution'); reasons.push(`최근 점검 ${recentChecks.resolved}칸 중 ${recentChecks.filled}칸이 채워졌어요`); levers.push('방법 바꾸기', '난도 낮추기')
   }
-  if (level === 'on_track') reasons.push('계획한 칸이 남은 기간에 배분되고, 진행이 계획을 따라가고 있어요')
+  if (level === 'on_track') reasons.push('계획한 칸이 남은 기간의 주마다 나뉘어 들어가고(배분), 진행이 계획을 따라가고 있어요')
   return { level, reasons, levers: [...new Set(levers)] }
 }
 

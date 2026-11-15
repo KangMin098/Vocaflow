@@ -94,7 +94,7 @@ export function judgeCheckpoint(input: { cell: CellId; since: string; asOf: stri
   const change: Proposal[] = [...others.map((m): Proposal => ({ kind: 'other_method', method: m.id, label: `다른 방법: ${m.label}` })), ...(lower ? [{ kind: 'lower_level', cell: lower, method: 'lower_level', label: '난도를 한 단계 낮춰서' } as Proposal] : [])]
   if (n < MIN_ITEMS) return { ...base, outcome: 'insufficient', message: n === 0 ? '이 칸의 문항이 든 응답지가 그 뒤로 들어오지 않았어요 — 아직 판단할 자료가 부족해요' : `그 뒤로 넣은 응답지에 이 칸 문항이 ${n}개뿐이에요(${n}문항 중 ${correct}개 맞힘) — 아직 판단할 자료가 부족해요`, proposals: repeated ? [...change, keep] : [keep, ...change] }
   if (correct / n >= STABLE_RATE) return { ...base, outcome: 'filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 맞힘 — 이 칸이 채워졌어요`, proposals: [] }
-  return { ...base, outcome: 'not_filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 맞힘 — 이 방법으로는 아직 달라지지 않았어요`, proposals: [...change, keep] }
+  return { ...base, outcome: 'not_filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 맞힘 — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요`, proposals: [...change, keep] }
 }
 
 // ── 안내(4단계) ──

@@ -27,7 +27,7 @@ export const CHECK_TOOLS: readonly CheckTool[] = [
   { id: 'vocab_check', label: '어휘 확인', minutes: 5, looksAt: '자주 나오는 정도가 다른 낱말들의 뜻을 아는지', saysAgainst: '고른 낱말 가운데 뜻을 아는 개수', material: 'none' },
   { id: 'sentence_check', label: '문장 확인', minutes: 5, looksAt: '기출 문장의 뜻을 제대로 잡는지', saysAgainst: '이 칸 수준의 문장 가운데 뜻을 고른 개수', material: 'partial' },
   { id: 'speed_check', label: '읽기 속도 확인', minutes: 6, looksAt: '기출 수준의 글을 읽는 데 걸리는 시간과 내용 확인', saysAgainst: '분당 읽은 낱말 수', material: 'none' },
-  { id: 'designed_items', label: '설계형 확인 문항', minutes: 10, looksAt: '고른 답이 어떤 방식으로 어긋나는지', saysAgainst: '같은 방식으로 어긋난 문항 수', material: 'pilot' },
+  { id: 'designed_items', label: '어긋나는 방식 확인', minutes: 10, looksAt: '고른 답이 어떤 방식으로 어긋나는지', saysAgainst: '같은 방식으로 어긋난 문항 수', material: 'pilot' },
 ]
 export const checkToolOf = (id: CheckToolId): CheckTool => CHECK_TOOLS.find((t) => t.id === id)!
 

@@ -203,7 +203,7 @@ describe('짧은 확인의 결과는 1층에 영향이 없다 · 금지 표현 0
     const screen = fs.readFileSync(path.resolve(dir, '../../../../components/csat/goal/GoalReachScreen.tsx'), 'utf8')
     const block = screen.slice(screen.indexOf('function CheckFacts(')).split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*\*)/.test(l)).join('\n')
     expect(block.match(banned)?.[0] ?? null).toBeNull()
-    expect(block).toMatch(/시험이 아니에요\. 여기 결과는 지도 · 채울 칸 · 도달 전망에 넣지 않고/)
+    expect(block).toMatch(/시험이 아니에요\. 여기 결과는 지도 · 채울 칸 · 계획 진행에 넣지 않고/)
     expect(block).toMatch(/평소 시험 볼 때처럼 읽어 주세요 — 빨리 읽기 시험이 아니에요/)
     expect(block).toMatch(/문항은 사람이 아니라 AI 검수만 거쳤어요/)
     // 실제 결과 문장에도 없다
