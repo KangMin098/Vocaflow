@@ -13,7 +13,8 @@ import { track } from '@/lib/analytics/client'
 import { toItemSlug } from '@/lib/csat/item-slug'
 import type { CellMap, CellState, CellStatus, LumpStatus } from '@/lib/csat/map/v5/cells'
 import type { GoalReachView, GradeTrackView } from '@/lib/csat/map/v5/compose'
-import { MIN_ITEMS, parseCell, scoreTarget, TASKS, taskOf, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
+import type { BasisInfo } from '@/lib/csat/map/v5/basis'
+import { BASES, BASIS_LABEL, BASIS_TABLE, MIN_ITEMS, parseCell, scoreTarget, TASKS, taskOf, tasksOf, type Basis, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
 import { EXAM_KIND_LABEL, type ExamKind } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, methodsForCell, methodOf, type MethodId, type PlanChoice } from '@/lib/csat/map/v5/plan'
@@ -57,6 +58,8 @@ interface Props {
   checks: ShortChecksView
   /** 「기초를 매일 조금씩」 을 켜면 칸의 주차 배분이 얼마나 달라지는가(고르기 전에 알려 준다) — 말할 것이 없으면 null */
   basicsImpact: BasicsImpact | null
+  /** 지도의 기준 — 학습자가 고른다(학년을 묻지 않는다). current 가 null 이면 처음에 고르게 한다 */
+  basis: BasisInfo
 }
 /** 풀고 있는 어휘 확인 — 서버가 준 정답 없는 문항 */
 type CheckRun =
@@ -78,6 +81,7 @@ export function GoalReachScreen(props: Props) {
     try { await fn() } catch (e) { setError(e instanceof Error ? e.message : '저장하지 못했어요') } finally { setBusy(false) }
   }, [])
   const reload = useCallback(() => { window.location.reload() }, [])
+  const chooseBasis = (basis: Basis) => run(async () => { await post({ action: 'basis', clientKey: uuid(), basis, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) }); reload() })
   const focusPanel = (tool: LiveTool) => window.requestAnimationFrame(() => document.getElementById(TOOL_PANEL[tool])?.focus())
   // 짧은 확인을 시작한다(서버가 낼 묶음을 고른다 — 아직 하지 않은 묶음이 먼저). 화면은 그 도구의 영역으로 옮겨 간다
   const startCheck = (tool: LiveTool, cell: CellId | null) => run(async () => {
@@ -112,14 +116,24 @@ export function GoalReachScreen(props: Props) {
       {error && <p role="alert" className={`${box} mb-4 border-[var(--danger,#9C3A30)]`} data-testid="goal-error">{error}</p>}
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
-      {view.stage !== 'grade_only' && <GoalForm goal={props.goal} busy={busy} onSave={(body) => run(async () => { await post(body, '/api/csat/diagnosis/map/goal', 'PUT'); track({ name: 'csat_map_goal_set', props: { goal: body.target as number } }); reload() })} />}
-      <Records view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} />
+      {props.basis.current === null ? <BasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
+        <BasisBar info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} />
+        <GoalForm goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
+          // 고3 · 수능 기준의 목표는 기존 목표 API 그대로 · 고1 · 고2 기준의 목표는 그 기준의 등급으로 따로 저장한다(다른 기준으로 옮기지 않는다)
+          if (view.basis === 'kice3') { await post({ target: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1], grade: g.grade, exam: 'suneung', date: g.date, budget: { weeklyMinutes: g.minutes }, expectedGoalVersion: props.goal?.versionId ?? null, clientKey: uuid() }, '/api/csat/diagnosis/map/goal', 'PUT'); track({ name: 'csat_map_goal_set', props: { goal: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1] } }) }
+          else await post({ action: 'basis_goal', clientKey: uuid(), basis: view.basis, grade: g.grade, date: g.date, weeklyMinutes: g.minutes })
+          reload()
+        })} />
+      </>)}
+      {props.basis.current !== null && <Records view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} />}
 
-      {view.stage === 'grade_only' && (
-        <p className={`${box} mt-6`} data-testid="stage-grade-only">이 학년은 아직 목표 기준표가 없어요 — 무엇을 틀리는지만 보여 드려요. 목표 · 채울 칸 · 계획은 수능 · 모의평가 · 고3 학력평가 응답지(또는 점수)를 넣으면 열려요.</p>
+      {props.basis.current !== null && view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하면 채울 칸이 나와요.</p>}
+      {view.stage === 'need_record' && (
+        <section className={`${box} mt-6`} data-testid="stage-need-record">
+          <p>{view.basis === 'kice3' ? '시험 기록을 하나 넣어 주세요. 답 45개를 넣으면 지도가 바로 채워져요. 점수만 넣으면 지도는 비어 있고, 기출 한 회를 풀어 응답지를 넣어야 채워져요.' : `${BASIS_LABEL[view.basis]} 한 회를 풀고 응답지를 넣어 주세요. 답 45개를 넣으면 지도가 바로 채워져요. 아직 본 시험이 없어도 괜찮아요 — 아래 회차 가운데 하나를 골라 풀어 보면 돼요.`}</p>
+          {view.basis !== 'kice3' && <StarterExams basis={view.basis} exams={props.exams} />}
+        </section>
       )}
-      {view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하면 채울 칸이 나와요.</p>}
-      {view.stage === 'need_record' && <p className={`${box} mt-6`} data-testid="stage-need-record">시험 기록을 하나 넣어 주세요. 답 45개를 넣으면 지도가 바로 채워져요. 점수만 넣으면 지도는 비어 있고, 기출 한 회를 풀어 응답지를 넣어야 채워져요.</p>}
       {view.stage === 'need_sheet' && (
         <>
           <Current view={view} goal={props.goal} />
@@ -136,7 +150,7 @@ export function GoalReachScreen(props: Props) {
           <MapTable view={view} />
           <GapList view={view} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
-            <CheckPanel key={tool} tool={tool} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
+            <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
               onStart={() => startCheck(tool, null)} onQuit={() => skipCheck(tool, checkRun?.cell ?? null)} onSubmit={submitCheck} onMethod={chooseMethod} />))}
           <Plan key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
             onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); setNotice('계획을 저장했어요. 고른 것이 기준이에요.') })}
@@ -146,27 +160,26 @@ export function GoalReachScreen(props: Props) {
           <Checkpoints view={view} busy={busy} onChoose={(cell, dueOn, kind, method) => run(async () => { const out = await post({ action: 'after_check', clientKey: uuid(), cell, dueOn, kind, ...(method ? { method } : {}) }); setView(out.view as GoalReachView); setNotice('고른 대로 계획에 반영했어요.') })} />
         </>
       )}
-      {view.tracks.map((t) => <GradeTrack key={t.track} t={t} />)}
+      {view.tracks.map((t) => <OtherBasis key={t.track} t={t} />)}
     </main>
   )
 }
 
-function GoalForm({ goal, busy, onSave }: { goal: GoalView | null; busy: boolean; onSave: (body: Record<string, unknown>) => void }) {
+function GoalForm({ goal, basis, busy, onSave }: { goal: GoalView | null; basis: Basis; busy: boolean; onSave: (g: { grade: Grade; date: string; minutes: number }) => void }) {
   const [grade, setGrade] = useState(String(goal?.targetGrade ?? ''))
   const [date, setDate] = useState(goal?.targetDate ?? '')
   const [hours, setHours] = useState(goal?.weeklyMinutes != null ? String(Math.round((goal.weeklyMinutes / 60) * 10) / 10) : '')
   const submit = (e: FormEvent) => {
     e.preventDefault()
     const g = Number(grade) as Grade, minutes = Math.round(Number(hours) * 60)
-    if (!scoreTarget(g) || !date || !(minutes > 0)) return
-    // 목표 점수는 그 등급의 하한(등급 컷)으로 둔다 — 기존 목표 저장 계약(target 필수)
-    onSave({ target: [90, 80, 70, 60, 50, 40, 30, 20, 0][g - 1], grade: g, exam: 'suneung', date, budget: { weeklyMinutes: minutes }, expectedGoalVersion: goal?.versionId ?? null, clientKey: uuid() })
+    if (!scoreTarget(g, basis) || !date || !(minutes > 0)) return
+    onSave({ grade: g, date, minutes })
   }
   return (
-    <section className={box} aria-labelledby="goal-h" data-testid="goal-form">
-      <h2 id="goal-h" className="text-lg font-semibold">목표</h2>
+    <section className={`${box} mt-4`} aria-labelledby="goal-h" data-testid="goal-form" data-basis={basis}>
+      <h2 id="goal-h" className="text-lg font-semibold">목표 — {BASIS_LABEL[basis]} 기준</h2>
       <form onSubmit={submit} className="mt-3 flex flex-wrap items-end gap-4">
-        <label className="flex flex-col gap-1"><span>목표 등급</span>
+        <label className="flex flex-col gap-1"><span>목표 등급({BASIS_LABEL[basis]})</span>
           <select className={field} value={grade} onChange={(e) => setGrade(e.target.value)} required data-testid="goal-grade">
             <option value="">고르기</option>{[1, 2, 3, 4, 5, 6].map((g) => <option key={g} value={g}>{g}등급</option>)}
           </select></label>
@@ -174,7 +187,67 @@ function GoalForm({ goal, busy, onSave }: { goal: GoalView | null; busy: boolean
         <label className="flex flex-col gap-1"><span>주간 시간(시간)</span><input className={`${field} w-28`} type="number" min="0.5" max="80" step="0.5" value={hours} onChange={(e) => setHours(e.target.value)} required data-testid="goal-hours" /></label>
         <button type="submit" className={btnMain} disabled={busy} data-testid="goal-save">{goal ? '목표 바꾸기' : '목표 정하기'}</button>
       </form>
+      <p className="mt-2 text-[var(--t2)]">이 등급은 {BASIS_LABEL[basis]} 기준의 등급이에요. 다른 기준의 등급으로 바꿔 말하지 않아요.</p>
     </section>
+  )
+}
+
+/** 그 기준의 한계 — 화면에 늘 적어 둔다(S12 §0-3). 고3 · 수능 기준에도 같은 종류의 한계가 있다 */
+const limitsOf = (basis: Basis): string[] => (basis === 'kice3' ? [
+  '평가원 응시자 통계에 맞춘 모형에서 나온 기준이에요. 실제 학습자로 확인된 기준이 아니에요.',
+  '기준을 만든 자료에 따라 들어왔다 나갔다 한 칸에는 「이 칸은 기준이 아직 불안정해요」 라고 적어요.',
+  '다른 기준의 등급으로 바꿔 말하지 않아요.',
+] : [
+  '2022~2026년 학력평가의 등급 비율로 만든 기준이에요.',
+  '실제 학습자로 확인된 기준이 아니에요(고3 · 수능 기준도 같아요).',
+  '기준을 만든 자료에 따라 들어왔다 나갔다 한 칸에는 「이 칸은 기준이 아직 불안정해요」 라고 적어요.',
+  '듣기는 유형을 나누지 않고 한 덩어리로 봐요.',
+  '다른 기준의 등급으로 바꿔 말하지 않아요 — 이 기준의 등급이 수능 몇 등급인지는 말하지 않아요.',
+])
+
+/** 기준 고르기 — 학습자가 고른다. 실제 학년을 묻지 않는다(중학생도 고1 기준부터 시작할 수 있다) */
+function BasisPicker({ info, busy, first, onChoose }: { info: BasisInfo; busy: boolean; first: boolean; onChoose: (b: Basis) => void }) {
+  const [pick, setPick] = useState<Basis | ''>(info.current ?? info.suggested ?? '')
+  return (
+    <fieldset className={first ? box : 'mt-3'} data-testid="basis-picker">
+      <legend className="font-semibold">{first ? '지도를 어느 시험 기준으로 볼지 골라 주세요' : '기준 바꾸기'}</legend>
+      <p className="mt-1 text-[var(--t2)]">학년을 묻지 않아요 — 지금 준비하는 시험에 맞춰 골라요. 중학생이거나 처음이라면 고1 기준부터 시작하면 돼요. 나중에 바꿀 수 있어요.</p>
+      <div className="mt-2 flex flex-col">{BASES.map((b) => (
+        <label key={b} className="flex min-h-[44px] items-start gap-2 py-1"><input type="radio" className="mt-1 h-5 w-5" name="basis" checked={pick === b} onChange={() => setPick(b)} data-testid={`basis-${b}`} />
+          <span><span className="font-semibold">{BASIS_LABEL[b]} 기준</span>{info.suggested === b && <span className="text-[var(--t2)]"> · 가장 최근에 넣은 응답지가 이 시험이에요</span>}
+            <span className="block text-[var(--t2)]">{b === 'kice3' ? '수능 · 모의평가 · 고3 학력평가 응답지로 지도를 채워요' : `${BASIS_LABEL[b]} 응답지로 지도를 채워요`} · {BASIS_TABLE[b]}</span></span></label>))}</div>
+      <button type="button" className={`${btnMain} mt-2`} disabled={busy || pick === '' || (!first && pick === info.current && info.chosen)} onClick={() => pick !== '' && onChoose(pick)} data-testid="basis-save">이 기준으로 보기</button>
+    </fieldset>
+  )
+}
+
+/** 지금의 기준과 그 한계 — 늘 화면 위에 둔다. 가장 최근 응답지가 다른 시험이면 그 기준을 제안만 한다(바꾸는 것은 학습자) */
+function BasisBar({ info, basis, busy, onChoose }: { info: BasisInfo; basis: Basis; busy: boolean; onChoose: (b: Basis) => void }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <section className={box} aria-labelledby="basis-h" data-testid="basis-bar" data-basis={basis} data-chosen={String(info.chosen)}>
+      <h2 id="basis-h" className="text-lg font-semibold">지도의 기준 — {BASIS_LABEL[basis]}</h2>
+      <p className="mt-1 text-[var(--t2)]">{BASIS_TABLE[basis]}{info.chosen ? ' · 내가 고른 기준이에요' : ' · 넣은 응답지에 맞춰 잡은 기준이에요(바꿀 수 있어요)'}</p>
+      <ul className="mt-2 list-disc pl-5 text-[var(--t2)]" data-testid="basis-limits">{limitsOf(basis).map((l) => <li key={l}>{l}</li>)}</ul>
+      {info.suggested !== null && info.suggested !== basis && (
+        <p className="mt-2" role="note" data-testid="basis-suggest">가장 최근에 넣은 응답지는 {BASIS_LABEL[info.suggested]} 시험이에요. <button type="button" className={`${btn} ml-1`} disabled={busy} onClick={() => onChoose(info.suggested!)} data-testid="basis-suggest-apply">{BASIS_LABEL[info.suggested]} 기준으로 보기</button></p>)}
+      <button type="button" className={`${btn} mt-2`} onClick={() => setOpen(!open)} aria-expanded={open} data-testid="basis-change">기준 바꾸기</button>
+      {open && <BasisPicker info={info} busy={busy} first={false} onChoose={onChoose} />}
+    </section>
+  )
+}
+
+/** 응답지가 아직 없는 학습자(선행 포함)에게 — 그 기준의 최근 회차 이름만 보여 준다(문항을 주지 않는다 · 밖에서 풀고 응답지를 넣는다) */
+function StarterExams({ basis, exams }: { basis: Basis; exams: ExamOption[] }) {
+  const kind: ExamKind = basis === 'g1' ? 'hak_g1' : 'hak_g2'
+  const list = exams.filter((e) => e.kind === kind).slice(0, 5)
+  if (list.length === 0) return null
+  return (
+    <div className="mt-3" data-testid="starter-exams">
+      <h3 className="font-semibold">풀어 볼 수 있는 회차 — 최근 것부터</h3>
+      <ol className="mt-1 list-decimal pl-6">{list.map((e) => <li key={e.id} data-testid="starter-exam" data-exam={e.id}>{e.label}</li>)}</ol>
+      <p className="mt-1 text-[var(--t2)]">종이나 문제집으로 풀고, 위 「응답지 넣기」 에 답을 넣어 주세요.</p>
+    </div>
   )
 }
 
@@ -192,9 +265,9 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { v
         <table className="mt-3 w-full text-left" data-testid="record-list">
           <thead><tr className="text-[var(--t2)]"><th className="py-1 pr-3 font-normal">본 날짜</th><th className="pr-3 font-normal">시험</th><th className="pr-3 font-normal">점수</th><th className="pr-3 font-normal">표시</th><th className="font-normal">넣은 날짜</th></tr></thead>
           <tbody>{rows.map(({ key, takenAt, enteredAt, label, s, r }) => (
-            <tr key={key} className="border-t border-[var(--line)] align-top" data-testid="record-row" data-counts={s ? String(s.counts) : 'score'}>
+            <tr key={key} className="border-t border-[var(--line)] align-top" data-testid="record-row" data-counts={s ? String(s.track === view.basis) : 'score'}>
               <td className="py-2 pr-3">{dayText(takenAt)}</td>
-              <td className="pr-3">{label}{s && !s.counts && <span className="block text-[var(--t2)]" data-testid="reference-note">고1 · 고2 학력평가는 난도 기준이 달라 수능 기준 지도에 넣지 않고, 아래 학년별 지도에 따로 보여 드려요</span>}{s && s.scope === 'reading' && <span className="block text-[var(--t2)]">독해만 넣음</span>}</td>
+              <td className="pr-3">{label}{s && s.track !== view.basis && <span className="block text-[var(--t2)]" data-testid="reference-note">{BASIS_LABEL[s.track]} 기준의 기록이에요 — 지금 기준({BASIS_LABEL[view.basis]})의 지도에는 넣지 않고 아래에 따로 보여 드려요</span>}{s && s.scope === 'reading' && <span className="block text-[var(--t2)]">독해만 넣음</span>}</td>
               <td className="pr-3">
                 {s ? (s.scope === 'full' ? `${s.rawScore ?? '—'}점${s.grade ? ` · ${s.grade}등급` : ''}` : `독해 ${s.readingScore ?? '—'}점`) : `${r!.total !== null ? `${r!.total}점` : '—'}${r!.grade ? ` · ${r!.grade}등급` : ''}`}
                 {s && s.scope === 'full' && s.reportRawScore !== null && s.reportRawScore !== s.rawScore && <span role="note" className="block text-[var(--danger,#9C3A30)]" data-testid="score-mismatch">성적표({s.reportRawScore}점)와 채점 결과가 달라요 — 입력한 답을 확인해 주세요</span>}
@@ -206,7 +279,7 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { v
       )}
       <div className="mt-3 flex flex-wrap gap-3">
         <button type="button" className={btn} onClick={() => setMode(mode === 'sheet' ? 'none' : 'sheet')} aria-expanded={mode === 'sheet'} data-testid="open-sheet">응답지 넣기</button>
-        <button type="button" className={btn} onClick={() => setMode(mode === 'score' ? 'none' : 'score')} aria-expanded={mode === 'score'} data-testid="open-score">점수만 넣기</button>
+        {view.basis === 'kice3' && <button type="button" className={btn} onClick={() => setMode(mode === 'score' ? 'none' : 'score')} aria-expanded={mode === 'score'} data-testid="open-score">점수만 넣기</button>}
       </div>
       {mode === 'sheet' && <SheetForm exams={exams} busy={busy} run={run} reload={reload} />}
       {mode === 'score' && <ScoreForm busy={busy} run={run} reload={reload} />}
@@ -346,7 +419,7 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
       <h2 id="cur-h" className="text-lg font-semibold">지금과 목표</h2>
       <dl className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
         <div><dt className="text-[var(--t2)]">가장 최근 실제 시험</dt><dd data-testid="current-grade">{view.current.takenAt ? `${dayText(view.current.takenAt)} · ${view.current.score !== null ? `${view.current.score}점` : '점수 없음'}${view.current.grade ? ` · ${view.current.grade}등급` : ''}` : '전체를 넣은 기록이 아직 없어요'}</dd></div>
-        <div><dt className="text-[var(--t2)]">목표</dt><dd>{goal?.targetGrade}등급 · {goal?.targetDate ? dayText(`${goal.targetDate}T12:00:00+09:00`) : ''}까지 · 주 {goal?.weeklyMinutes != null ? Math.round((goal.weeklyMinutes / 60) * 10) / 10 : '—'}시간{t ? ` · 독해 ${t.readingP25}~${t.readingP75}점 · 듣기 ${t.listeningP25}~${t.listeningP75}점 대` : ''}</dd></div>
+        <div><dt className="text-[var(--t2)]">목표</dt><dd>{BASIS_LABEL[view.basis]} {goal?.targetGrade}등급 · {goal?.targetDate ? dayText(`${goal.targetDate}T12:00:00+09:00`) : ''}까지 · 주 {goal?.weeklyMinutes != null ? Math.round((goal.weeklyMinutes / 60) * 10) / 10 : '—'}시간{t ? ` · 독해 ${t.readingP25}~${t.readingP75}점 · 듣기 ${t.listeningP25}~${t.listeningP75}점 대` : ''}</dd></div>
       </dl>
       <p className="mt-2 text-[var(--t2)]">등급은 실제 시험 점수로만 말해요. 아래 칸의 상태는 등급이 아니라 그 유형 · 난도에서 맞힌 개수예요.</p>
       {view.outlook && (
@@ -403,23 +476,22 @@ function MapTable({ view }: { view: GoalReachView }) {
     <section className={`${box} mt-6`} aria-labelledby="map-h" data-testid="cell-map">
       <h2 id="map-h" className="text-lg font-semibold">지도 — 유형 × 난도</h2>
       <p className="mt-1 text-[var(--t2)]">실제로 본 날짜 기준 {view.map.window.rule === 'exams' ? '최근 시험 3회' : '최근 8주'}의 응답지 {view.map.window.records}회로 계산했어요{view.map.window.history ? `(그 이전 ${view.map.window.history}회는 이력)` : ''}. 안정 = 4문항 중 3 이상, 흔들림 = 절반 이상, 자료 부족 = 3문항 미만. 한 회에는 칸마다 1~3문항뿐이라 2~3회가 쌓여야 판단할 수 있어요.</p>
-      <CellGrid map={view.map} tasks={TASKS} need={need} idPrefix="cell-" />
+      <CellGrid map={view.map} tasks={tasksOf(view.basis)} need={need} idPrefix="cell-" />
+      {view.basis !== 'kice3' && <p className="mt-2 text-[var(--t2)]" data-testid="hak-listening-note">듣기는 유형을 나눈 자료가 없어 한 덩어리로 봐요. 난도 단계는 그 회차 응시자 통계로 붙였고, 통계가 없는 회차의 듣기는 세지 않아요.</p>}
       {view.hakListening && <HakListening lump={view.hakListening} testid="hak-listening" />}
     </section>
   )
 }
 
-const TRACK_LABEL = { g1: '고1 학력평가', g2: '고2 학력평가' } as const
 const READING_TASKS = TASKS.filter((t) => t.section === 'reading')
-/** 학년별 독해 지도 — 그 학년 응답지로 그 학년 기준의 칸 상태만. 목표 · 채울 칸 · 계획은 열지 않는다 */
-function GradeTrack({ t }: { t: GradeTrackView }) {
+/** 다른 기준의 지도 — 그 기준의 응답지로 칸 상태만 보여 준다. 지금 기준의 지도 · 채울 칸 · 계획과 섞지 않는다. 전에 골랐던 기준이면 「지난 기준 기록」 */
+function OtherBasis({ t }: { t: GradeTrackView }) {
   const id = `track-${t.track}`
   return (
     <section className={`${box} mt-6`} aria-labelledby={`${id}-h`} data-testid={id} data-past={String(t.past)}>
-      <h2 id={`${id}-h`} className="text-lg font-semibold">{TRACK_LABEL[t.track]} 기준 지도 — 독해{t.past && <span className="font-normal text-[var(--t2)]"> · 지난 학년 기록</span>}</h2>
-      <p className="mt-1" data-testid={`${id}-closed`}>이 학년은 아직 목표 기준표가 없어요 — 무엇을 틀리는지만 보여 드려요.</p>
-      <p className="mt-1 text-[var(--t2)]">{TRACK_LABEL[t.track]} 응답지 {t.map.window.records}회로 계산했어요{t.map.window.history ? `(그 이전 ${t.map.window.history}회는 이력)` : ''}. 난도 단계는 그 학년 응시 집단 안에서의 단계라, 수능 기준 지도나 다른 학년 지도와 같은 단계끼리 견줄 수 없어요.{t.past ? ' 지금 학년의 지도와 이어 붙이지 않고 따로 둬요.' : ''}{t.noLevel > 0 ? ` 난도 정보가 없는 ${t.noLevel}문항은 세지 않았어요.` : ''}</p>
-      <CellGrid map={t.map} tasks={READING_TASKS} need={new Set()} idPrefix={`${t.track}-cell-`} />
+      <h2 id={`${id}-h`} className="text-lg font-semibold">{BASIS_LABEL[t.track]} 기준 지도<span className="font-normal text-[var(--t2)]"> · {t.past ? '지난 기준 기록' : '다른 기준의 기록'}</span></h2>
+      <p className="mt-1 text-[var(--t2)]" data-testid={`${id}-note`}>{BASIS_LABEL[t.track]} 기준의 응답지 {t.map.window.records}회로 계산했어요{t.map.window.history ? `(그 이전 ${t.map.window.history}회는 이력)` : ''}. 지금 기준의 지도와 이어 붙이지 않고 따로 둬요 — 난도 단계가 그 시험 응시자 안에서의 단계라 같은 단계끼리 견줄 수 없어요. 이 기준으로 목표와 계획을 보려면 위에서 기준을 바꿔요.{t.noLevel > 0 ? ` 난도 정보가 없는 ${t.noLevel}문항은 세지 않았어요.` : ''}</p>
+      <CellGrid map={t.map} tasks={t.track === 'kice3' ? TASKS : READING_TASKS} need={new Set()} idPrefix={`${t.track}-cell-`} />
       {t.listening && <HakListening lump={t.listening} testid={`${id}-listening`} />}
     </section>
   )
@@ -434,10 +506,12 @@ function GapList({ view, checksAvailable, busy, onStart, onSkip }: { view: GoalR
       {view.gap.order.length === 0 ? <p className="mt-2" data-testid="gap-none">지금 응답지로는 채울 칸이 남아 있지 않아요.</p> : view.gap.steps.map((step) => (
         <div key={step.grade} className="mt-3" data-testid={`gap-step-${step.grade}`}>
           <h3 className="font-semibold">{view.gap!.steps.length > 1 ? `단계 목표 ${step.grade}등급` : `${step.grade}등급`} — 필요 칸 {step.marginTotal}개 중 {step.marginStable}개 안정</h3>
+          {step.unstableOutside.length > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="unstable-outside">기준을 만든 자료에 따라 필요 칸에 들어오기도 한 칸: {step.unstableOutside.map(cellName).join(', ')} — 지금 기준표에는 없어서 채울 칸으로 세지 않았어요.</p>}
           {step.toFill.length === 0 ? <p className="mt-1 text-[var(--t2)]">이 단계의 칸은 모두 안정이에요.</p> : (
             <ol className="mt-1 list-decimal pl-6">{step.toFill.map((g) => { const gd = guide.get(g.cell); return (
               <li key={g.cell} className="mt-2" data-testid="gap-cell" data-cell={g.cell}>
                 {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 넘게 맞히는 중' : ''})</span>
+                {g.unstable && <span className="block text-[var(--t2)]" data-testid="unstable-cell" data-cell={g.cell}>이 칸은 기준이 아직 불안정해요 — 기준을 만든 자료에 따라 필요 칸에 들어왔다 나갔다 했어요.</span>}
                 {gd && (
                   <dl className="mt-1 grid grid-cols-1 gap-x-6 gap-y-1 border-l-2 border-[var(--line)] pl-3 md:grid-cols-[7rem_1fr]" data-testid="guidance" data-lacking={String(gd.lacking)}>
                     <dt className="text-[var(--t2)]">가능성</dt>
@@ -455,7 +529,7 @@ function GapList({ view, checksAvailable, busy, onStart, onSkip }: { view: GoalR
                   </dl>)}
               </li>) })}</ol>)}
         </div>))}
-      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 배점이 큰 유형 먼저 → 이미 절반 넘게 맞히는 칸 먼저. 필요 칸은 등급별 응시자 통계에 맞춘 모형에서 나온 기준이에요.</p>
+      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 배점이 큰 유형 먼저 → 이미 절반 넘게 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — 등급별 응시자 통계에 맞춘 모형의 값이고 실제 학습자로 확인된 것이 아니에요.</p>
     </section>
   )
 }
@@ -737,13 +811,14 @@ function MethodPicker({ tool, latest, methods, busy, basicsImpact, onMethod }: {
  * 「짧은 확인」 한 도구의 영역(설계서 §0-보2) — 풀기 → 결과 → 방법 고르기(계획의 기초 줄에 반영) → 2주 뒤 다시 권함 · 앞 결과와 나란히.
  * 시험이 아니다: 결과는 지도 · 채울 칸 · 전망에 넣지 않고, 기준에 견준 사실과 폭으로만 말한다.
  */
-function CheckPanel({ tool, available, v, run, busy, basicsImpact, onStart, onQuit, onSubmit, onMethod }: { tool: LiveTool; available: boolean; v: ToolView; run: CheckRun | null; busy: boolean; basicsImpact: BasicsImpact | null; onStart: () => void; onQuit: () => void; onSubmit: (payload: Record<string, unknown>) => void; onMethod: (checkId: number, method: string) => void }) {
+function CheckPanel({ tool, basis, available, v, run, busy, basicsImpact, onStart, onQuit, onSubmit, onMethod }: { tool: LiveTool; basis: Basis; available: boolean; v: ToolView; run: CheckRun | null; busy: boolean; basicsImpact: BasicsImpact | null; onStart: () => void; onQuit: () => void; onSubmit: (payload: Record<string, unknown>) => void; onMethod: (checkId: number, method: string) => void }) {
   if (!available || (!run && !v.latest)) return null
   const id = TOOL_TESTID[tool]
   return (
     <section className={`${box} mt-6`} aria-labelledby={`${id}-h`} data-testid={id} data-state={run ? 'running' : 'result'}>
       <h2 id={`${id}-h`} tabIndex={-1} className="text-lg font-semibold">짧은 확인 — {TOOL_TITLE[tool]}</h2>
       <p className="mt-1 text-[var(--t2)]">시험이 아니에요. 여기 결과는 지도 · 채울 칸 · 도달 전망에 넣지 않고, 방법을 고르는 데만 써요.</p>
+      {basis !== 'kice3' && <p className="mt-1 text-[var(--t2)]" data-testid="check-basis-note">이 확인이 견주는 기준은 평가원(수능 · 모의평가) 독해 지문이에요 — {BASIS_LABEL[basis]} 지문으로 잰 값은 아직 없어서 그대로 말해요.</p>}
       {run?.tool === 'vocab_check' && <VocabForm key={run.setId} run={run} busy={busy} onSubmit={onSubmit} onQuit={onQuit} />}
       {run?.tool === 'speed_check' && <SpeedForm key={run.setId} run={run} busy={busy} onSubmit={onSubmit} onQuit={onQuit} />}
       {!run && v.latest && (

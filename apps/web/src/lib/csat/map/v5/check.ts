@@ -5,8 +5,10 @@
 //   안 채워진 칸: 다른 방법 · 난도 낮추기를 제안한다 — 고르는 것은 학습자다. 같은 방법을 두 번 이어 써도 안 채워지면 그 방법을 제안 맨 뒤로.
 //   도달 전망은 규칙 기반이다(순조 / 주의 / 위험 + 이유 + 바꿀 수 있는 것). 점수 예측이 아니다.
 
+import { parseExamId, type ExamIdParts } from '@/lib/csat/exam-id'
+
 import type { CellState, CellStatus } from './cells'
-import { MIN_ITEMS, type CellId } from './definition'
+import { BASIS_LABEL, MIN_ITEMS, type Basis, type CellId } from './definition'
 import { BASELINE, levelBelow, methodsForCell, type Allocation, type MethodId } from './plan'
 
 export interface PoolItem { itemId: string; cell: CellId; examId: string; no: number }
@@ -97,14 +99,27 @@ export function replanProposals(alloc: Allocation, recentProgressRate: number | 
 export const EXAM_ANCHORS: readonly { month: number; label: string }[] = [
   { month: 3, label: '3월 학력평가' }, { month: 6, label: '6월 모의평가' }, { month: 9, label: '9월 모의평가' }, { month: 10, label: '10월 학력평가' }, { month: 11, label: '수능' },
 ]
-export function examAnchors(asOf: string, targetDate: string): { month: string; label: string }[] {
+/**
+ * 학력평가 기준의 시험 기준점 — 그 학년 학력평가가 **실제로 있었던 달**(입력할 수 있는 회차 목록의 최근 두 해)에서 읽는다. 달을 지어내지 않는다.
+ * 회차 id 는 공용 파서(lib/csat/exam-id)로 푼다.
+ */
+export function hakAnchorMonths(basis: Basis, examIds: readonly string[]): number[] {
+  if (basis === 'kice3') return []
+  const grade = basis === 'g1' ? 1 : 2
+  const mine = examIds.map(parseExamId).filter((p): p is ExamIdParts => p !== null && p.kind === 'hakpyeong' && p.grade === grade)
+  if (mine.length === 0) return []
+  const latest = Math.max(...mine.map((p) => p.examYear))
+  return [...new Set(mine.filter((p) => p.examYear >= latest - 1).map((p) => p.month))].sort((x, y) => x - y)
+}
+export function examAnchors(asOf: string, targetDate: string, basis: Basis = 'kice3', exams: readonly { id: string }[] = []): { month: string; label: string }[] {
+  const list: readonly { month: number; label: string }[] = basis === 'kice3' ? EXAM_ANCHORS : hakAnchorMonths(basis, exams.map((e) => e.id)).map((month) => ({ month, label: BASIS_LABEL[basis] }))
   const out: { month: string; label: string }[] = []
   let y = Number(asOf.slice(0, 4)), m = Number(asOf.slice(5, 7))
   const end = targetDate.slice(0, 7)
   for (let i = 0; i < 24; i++) {
     const key = `${y}-${String(m).padStart(2, '0')}`
     if (key > end) break
-    const a = EXAM_ANCHORS.find((x) => x.month === m)
+    const a = list.find((x) => x.month === m)
     if (a) out.push({ month: key, label: a.label })
     m++; if (m > 12) { m = 1; y++ }
   }

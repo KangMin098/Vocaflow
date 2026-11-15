@@ -2,7 +2,7 @@
 // S9 1~3단계의 완료 기준을 고정한다. 시각은 전부 주입.
 //   · 표시 없는 문항은 「확실」 로 읽히지 않는다
 //   · 문항별 설명 — 응답지 오답(회차 · 문항 · 고른 답)에 묶인 것만 · 건너뜀은 모름 · 칸 상태를 바꾸지 않는다
-//   · 학년별 독해 지도(고1 · 고2) — 수능 기준 지도는 그대로 · 목표 영역은 닫힘
+//   · 다른 기준의 지도(고1 · 고2) — 수능 기준 지도는 그대로(목표 영역은 S12 에서 기준별로 열었다 — bases.test.ts)
 //   · 학력평가 듣기는 한 덩어리 칸 — 평가원 듣기 세 과제 칸과 섞지 않는다
 //   · 「짧은 확인」 뼈대 — 결과는 기준 대비 사실 + 오차 폭 · 칸 상태에 넣지 않는다
 
@@ -105,10 +105,10 @@ describe('학년별 독해 지도(§0-2)', () => {
   it('기준 키 — 고1 · 고2 학력평가는 그 학년, 나머지는 수능 기준', () => {
     expect(['2026', 'M2609', 'H2610G3', 'H2609G2', 'H2603G1'].map(trackOfExam)).toEqual(['kice3', 'kice3', 'kice3', 'g2', 'g1'])
   })
-  it('고1 · 고2 응답지만 있으면 학년별 지도만 — 목표를 정했든 아니든 목표 · 채울 칸 · 계획은 닫힌다', () => {
+  it('고3 · 수능 기준에서 고1 · 고2 응답지만 있으면 지도는 비어 있고, 그 응답지는 다른 기준의 지도로 따로 보인다(S12 — 닫힌 학년 안내는 없앴다)', () => {
     for (const goal of [null, base().goal]) {
       const v = composeGoalReach(base({ goal, records: [g2] }))
-      expect(v.stage).toBe('grade_only')
+      expect(v.stage).toBe(goal ? 'need_record' : 'need_goal')
       expect([v.gap, v.alloc, v.outlook]).toEqual([null, null, null])
       expect([v.lines, v.guidance, v.recommend, v.checkpoints]).toEqual([[], [], [], []])
       expect(Object.keys(v.map.cells)).toEqual([]) // 수능 기준 지도는 비어 있다
@@ -125,10 +125,11 @@ describe('학년별 독해 지도(§0-2)', () => {
     for (const k of ['stage', 'map', 'gap', 'guidance', 'lines', 'alloc', 'outlook', 'recommend', 'changes', 'reached', 'hakListening'] as const) expect(mixed[k], k).toEqual(only[k])
     expect(cellMap([sheet, g2, g1], NOW)).toEqual(cellMap([sheet], NOW))
     // 학년별 지도는 따로 — 학년끼리도 섞지 않는다. 더 높은 기준의 응답지가 뒤에 있으면 「지난 학년 기록」
-    expect(mixed.tracks.map((t) => [t.track, t.past, t.sheets, t.noLevel])).toEqual([['g2', true, 1, 3], ['g1', true, 1, 0]])
+    expect(mixed.tracks.map((t) => [t.track, t.past, t.sheets, t.noLevel])).toEqual([['g2', false, 1, 3], ['g1', false, 1, 0]])
     expect(mixed.tracks[0].map.cells['R3-D2']).toMatchObject({ n: 4, correct: 1 })
     expect(mixed.tracks[1].map.cells['R3-D2']).toMatchObject({ n: 4, correct: 4 })
-    expect(composeGoalReach(base({ records: [g2, g1] })).tracks.map((t) => [t.track, t.past])).toEqual([['g2', false], ['g1', true]])
+    // 「지난 기준 기록」 은 전에 골랐던 기준만(S12 — 학년 순서로 짐작하지 않는다)
+    expect(composeGoalReach(base({ records: [g2, g1], pastBases: ['g1'] })).tracks.map((t) => [t.track, t.past])).toEqual([['g2', false], ['g1', true]])
   })
 })
 

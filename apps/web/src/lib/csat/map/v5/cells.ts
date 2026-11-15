@@ -24,8 +24,10 @@ export const countsForCells = (r: { kind: RecordKind }) => r.kind === 'exam'
 export type Track = 'kice3' | 'g2' | 'g1'
 export const TRACK_ORDER: readonly Track[] = ['g1', 'g2', 'kice3']
 export interface RecordItem {
-  /** 과제 구분 없이 한 덩어리로 세는 문항 — 학력평가 듣기(과제 대응이 없다). 과제 × 난도 칸에는 들어가지 않는다 */
+  /** 과제 구분 없이 한 덩어리로 세는 문항 — 학력평가 듣기(과제 대응이 없다). 고3 · 수능 기준에서는 과제 × 난도 칸에 들어가지 않는다 */
   lump?: 'hak_listening'
+  /** 그 덩어리 문항의 단계(그 회차 · 그 학년 응답 통계 오답률의 대역) — 통계가 없으면 null. 학력평가 기준의 지도에서만 쓴다 */
+  lumpLevel?: Level | null
   itemId: string | null
   task: TaskId | null
   level: Level | null
@@ -139,6 +141,21 @@ export function lumpStatus(records: LearnerRecord[], asOf: string, lump: NonNull
   if (out.n === 0) return null
   out.rate = out.correct / out.n; out.state = stateOf(out.n, out.correct)
   return out
+}
+
+/**
+ * 그 기준의 지도에 들어가는 기록으로 다시 가른다(S12) — **한 학습자가 여러 기준의 응답지를 넣어도 각 기준의 지도에만 들어간다.**
+ *   그 기준의 응답지 → exam · 다른 기준의 응답지 → reference(이 기준의 칸 상태 · 채울 칸 · 전망에 들어가지 않는다)
+ *   학력평가 기준(g1 · g2)에서는 듣기 덩어리 문항을 L0 칸(단계 = 그 회차 응답 통계의 대역)으로 놓는다 — 단계를 모르는 문항은 세지 않는다.
+ *   고3 · 수능 기준에서는 아무것도 바꾸지 않는다(고1 · 고2 응답지는 이미 reference 다).
+ */
+export function recordsForBasis(records: LearnerRecord[], basis: Track): LearnerRecord[] {
+  if (basis === 'kice3') return records
+  return records.map((r) => {
+    if (r.kind !== 'exam' && r.kind !== 'reference') return r
+    if ((r.track ?? 'kice3') !== basis) return { ...r, kind: 'reference' as const }
+    return { ...r, kind: 'exam' as const, items: r.items.map((it) => (it.lump === 'hak_listening' ? { ...it, lump: undefined, task: 'L0' as TaskId, level: it.lumpLevel ?? null } : it)) }
+  })
 }
 
 /** 학년별 지도에 넣을 기록 — 그 기준 키의 기록만 골라 응답지로 본다(수능 기준 지도와 섞지 않는다) */

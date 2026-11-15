@@ -13,7 +13,7 @@ import { composeGoalReach, type ComposeInput, type GoalReachView } from './compo
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
-import { CANON_REV, parseCell, type CellId } from './definition'
+import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
 
@@ -33,14 +33,16 @@ export { goalNow } from './server-clock'
 /** 계획을 고치는 중의 계산 — 저장 직전에만 쓴다. mode: edit = 굳은 줄의 방법 · 분량만 · rebuild = 지금의 채울 칸으로 */
 export interface PlanDraft { choices: PlanChoice[]; dailyBasics: boolean; mode: 'edit' | 'rebuild'; again?: CellId[] }
 function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft): ComposeInput {
+  const basis: Basis = data.basis.current ?? 'kice3'
   return {
-    asOf,
+    asOf, basis, pastBases: data.basis.past,
     goal: data.goal ? { targetGrade: data.goal.targetGrade, targetDate: data.goal.targetDate, weeklyMinutes: data.goal.weeklyMinutes, versionId: data.goal.versionId } : null,
     records: data.records,
     scores: [
-      // 칸 상태에 넣지 않는 참고 기록(고1 · 고2 학력평가)과 독해만 넣은 기록은 「지금 몇 등급」 의 근거로도 쓰지 않는다
-      ...data.sessions.filter((s) => s.counts && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
-      ...data.scoreRecords.map((s) => ({ takenAt: s.takenAt, total: s.total ?? (s.listening !== null && s.reading !== null ? s.listening + s.reading : null), grade: s.grade, source: 'score_only' as const })),
+      // 「지금 몇 등급」 은 이 기준의 시험 점수로만 말한다 — 다른 기준의 응답지와 독해만 넣은 기록은 쓰지 않는다(기준 사이의 환산 없음).
+      // 점수만 넣은 기록은 어느 기준의 시험인지 알 수 없어 고3 · 수능 기준에서만 쓴다(지금까지와 같다)
+      ...data.sessions.filter((s) => s.track === basis && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
+      ...(basis !== 'kice3' ? [] : data.scoreRecords).map((s) => ({ takenAt: s.takenAt, total: s.total ?? (s.listening !== null && s.reading !== null ? s.listening + s.reading : null), grade: s.grade, source: 'score_only' as const })),
     ],
     choices: override?.choices ?? data.plan?.choices ?? [],
     dailyBasics: override?.dailyBasics ?? data.plan?.dailyBasics ?? false,
@@ -137,7 +139,8 @@ async function insertPlan(db: SupabaseClient, userId: string, now: Date, draft: 
   if (!view.gap || !view.alloc || !data.goal) throw new GoalReachInputError('목표와 응답지가 먼저 필요해요')
   const byCell = new Map(choices.map((c) => [c.cell, c]))
   const { data: row, error } = await db.from('csat_goal_plan').insert({
-    user_id: userId, goal_version_id: data.goal.versionId, goal: data.goal, canon_rev: CANON_REV,
+    // 계획은 기준마다 따로다 — 어느 기준의 계획인지 goal 에 적는다(고3 · 수능 기준의 goal_version_id 는 기존 목표 표의 것 · 고1 · 고2 는 기준 표의 행 번호라 여기 넣지 않는다)
+    user_id: userId, goal_version_id: (data.basis.current ?? 'kice3') === 'kice3' ? data.goal.versionId : null, goal: { ...data.goal, basis: data.basis.current ?? 'kice3' }, canon_rev: CANON_REV,
     // 처음 세운 계획의 시점을 주차의 기준으로 유지한다(고칠 때마다 1주차로 돌아가지 않게)
     as_of: data.plan?.asOf ?? now.toISOString(),
     gap: { currentGrade: view.gap.currentGrade, targetGrade: view.gap.targetGrade, order: view.gap.order.map((g) => ({ cell: g.cell, step: g.step, state: g.status.state, n: g.status.n, correct: g.status.correct })) },
@@ -209,6 +212,36 @@ export async function markDone(db: SupabaseClient, userId: string, raw: unknown,
   const { error } = await db.from('csat_goal_done').insert({ user_id: userId, plan_id: data.plan.id, cell: line.cell, week: view.progress.week, done: b.done === true })
   if (error) throw new Error(`한 것 표시 저장 실패: ${error.message}`)
   return { view: (await loadGoalReachView(db, userId, now)).view }
+}
+
+/** 기준 고르기 · 바꾸기 — 학습자가 고른 것을 기록한다(추가만). 실제 학년은 묻지 않는다. 앞 기준의 기록은 지우지 않는다(「지난 기준 기록」) */
+export async function chooseBasis(db: SupabaseClient, userId: string, raw: unknown): Promise<{ ok: true }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (!isBasis(b.basis)) throw new GoalReachInputError('고를 수 없는 기준이에요')
+  const { data: prior } = await db.from('csat_goal_basis').select('id').eq('user_id', userId).eq('client_key', b.clientKey).maybeSingle()
+  if (prior) return { ok: true }
+  const { error } = await db.from('csat_goal_basis').insert({ user_id: userId, basis: b.basis, kind: 'choose', suggested: isBasis(b.suggested) ? b.suggested : null, client_key: b.clientKey })
+  if (error) throw new Error(`기준 저장 실패: ${error.message}`)
+  return { ok: true }
+}
+
+/** 고1 · 고2 기준의 목표 — 그 기준의 등급 · 목표일 · 주간 시간(추가만). 고3 · 수능 기준의 목표는 기존 목표 API 를 그대로 쓴다 */
+export async function saveBasisGoal(db: SupabaseClient, userId: string, raw: unknown, today: string): Promise<{ ok: true }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (b.basis !== 'g1' && b.basis !== 'g2') throw new GoalReachInputError('이 기준의 목표는 여기서 정하지 않아요')
+  const data = await loadGoalReach(db, userId)
+  if (data.basis.current !== b.basis) throw new GoalReachInputError('지금 고른 기준과 달라요. 기준을 먼저 골라 주세요')
+  const targetGrade = intIn(b.grade, 1, 9), minutes = intIn(b.weeklyMinutes, 1, 6000)
+  if (targetGrade === null || !scoreTarget(targetGrade as Grade, b.basis)) throw new GoalReachInputError('이 기준에서 고를 수 없는 등급이에요')
+  if (typeof b.date !== 'string' || !DATE.test(b.date) || b.date <= today) throw new GoalReachInputError('목표일은 오늘 뒤의 날짜로 정해 주세요')
+  if (minutes === null) throw new GoalReachInputError('주간 시간을 정해 주세요')
+  const { data: prior } = await db.from('csat_goal_basis').select('id').eq('user_id', userId).eq('client_key', b.clientKey).maybeSingle()
+  if (prior) return { ok: true }
+  const { error } = await db.from('csat_goal_basis').insert({ user_id: userId, basis: b.basis, kind: 'goal', target_grade: targetGrade, target_date: b.date, weekly_minutes: minutes, client_key: b.clientKey })
+  if (error) throw new Error(`목표 저장 실패: ${error.message}`)
+  return { ok: true }
 }
 
 /**

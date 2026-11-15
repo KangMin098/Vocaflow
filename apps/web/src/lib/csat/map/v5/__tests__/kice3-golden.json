@@ -1,0 +1,3927 @@
+{
+ "oneSheet": {
+  "planFrozen": false,
+  "planChange": null,
+  "hakListening": null,
+  "explain": {
+   "status": "ok",
+   "total": 0
+  },
+  "asOf": "2026-11-01T03:00:00.000Z",
+  "stage": "ready",
+  "map": {
+   "asOf": "2026-11-01T03:00:00.000Z",
+   "window": {
+    "rule": "exams",
+    "from": "2026-10-13T03:00:00.000Z",
+    "records": 1,
+    "history": 0
+   },
+   "cells": {
+    "E2-D1": {
+     "cell": "E2-D1",
+     "task": "E2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L1-D1": {
+     "cell": "L1-D1",
+     "task": "L1",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L2-D1": {
+     "cell": "L2-D1",
+     "task": "L2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L2-D2": {
+     "cell": "L2-D2",
+     "task": "L2",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L3-D1": {
+     "cell": "L3-D1",
+     "task": "L3",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L3-D2": {
+     "cell": "L3-D2",
+     "task": "L3",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R1-D1": {
+     "cell": "R1-D1",
+     "task": "R1",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R2-D1": {
+     "cell": "R2-D1",
+     "task": "R2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R3-D1": {
+     "cell": "R3-D1",
+     "task": "R3",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R5-D1": {
+     "cell": "R5-D1",
+     "task": "R5",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R6-D2": {
+     "cell": "R6-D2",
+     "task": "R6",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "V2-D2": {
+     "cell": "V2-D2",
+     "task": "V2",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R3-D2": {
+     "cell": "R3-D2",
+     "task": "R3",
+     "level": 2,
+     "n": 4,
+     "correct": 1,
+     "rate": 0.25,
+     "state": "empty",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R2-D2": {
+     "cell": "R2-D2",
+     "task": "R2",
+     "level": 2,
+     "n": 4,
+     "correct": 1,
+     "rate": 0.25,
+     "state": "empty",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    }
+   }
+  },
+  "current": {
+   "grade": null,
+   "score": null,
+   "takenAt": null,
+   "source": null
+  },
+  "targetScore": {
+   "total": 74,
+   "reading": 38,
+   "readingMax": 63,
+   "listening": 37,
+   "listeningMax": 37,
+   "readingP25": 36,
+   "readingP75": 40,
+   "listeningP25": 35,
+   "listeningP75": 37
+  },
+  "gap": {
+   "targetGrade": 3,
+   "currentGrade": null,
+   "steps": [
+    {
+     "grade": 3,
+     "toFill": [
+      {
+       "cell": "R3-D2",
+       "step": 3,
+       "status": {
+        "cell": "R3-D2",
+        "task": "R3",
+        "level": 2,
+        "n": 4,
+        "correct": 1,
+        "rate": 0.25,
+        "state": "empty",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 1
+       },
+       "pointsPerExam": 12.2,
+       "overHalf": false
+      },
+      {
+       "cell": "R2-D2",
+       "step": 3,
+       "status": {
+        "cell": "R2-D2",
+        "task": "R2",
+        "level": 2,
+        "n": 4,
+        "correct": 1,
+        "rate": 0.25,
+        "state": "empty",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 1
+       },
+       "pointsPerExam": 11,
+       "overHalf": false
+      }
+     ],
+     "marginTotal": 14,
+     "marginStable": 12,
+     "exactTotal": 11,
+     "exactStable": 11
+    }
+   ],
+   "order": [
+    {
+     "cell": "R3-D2",
+     "step": 3,
+     "status": {
+      "cell": "R3-D2",
+      "task": "R3",
+      "level": 2,
+      "n": 4,
+      "correct": 1,
+      "rate": 0.25,
+      "state": "empty",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 1
+     },
+     "pointsPerExam": 12.2,
+     "overHalf": false
+    },
+    {
+     "cell": "R2-D2",
+     "step": 3,
+     "status": {
+      "cell": "R2-D2",
+      "task": "R2",
+      "level": 2,
+      "n": 4,
+      "correct": 1,
+      "rate": 0.25,
+      "state": "empty",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 1
+     },
+     "pointsPerExam": 11,
+     "overHalf": false
+    }
+   ],
+   "minimumMet": true
+  },
+  "guidance": [
+   {
+    "cell": "R3-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 4문항 중 1",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R2-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 4문항 중 1",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   }
+  ],
+  "lines": [
+   {
+    "cell": "R3-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R2-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   }
+  ],
+  "alloc": {
+   "weeksAvailable": 8,
+   "weeklyMinutes": 300,
+   "basicsMinutes": 0,
+   "weeks": [
+    {
+     "week": 1,
+     "startsOn": "2026-11-01",
+     "cells": [
+      "R3-D2",
+      "R2-D2"
+     ],
+     "minutes": 64,
+     "checkDue": []
+    },
+    {
+     "week": 2,
+     "startsOn": "2026-11-08",
+     "cells": [
+      "R3-D2",
+      "R2-D2"
+     ],
+     "minutes": 64,
+     "checkDue": [
+      "R3-D2",
+      "R2-D2"
+     ]
+    },
+    {
+     "week": 3,
+     "startsOn": "2026-11-15",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 4,
+     "startsOn": "2026-11-22",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 5,
+     "startsOn": "2026-11-29",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 6,
+     "startsOn": "2026-12-06",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 7,
+     "startsOn": "2026-12-13",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 8,
+     "startsOn": "2026-12-20",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    }
+   ],
+   "placed": [
+    "R3-D2",
+    "R2-D2"
+   ],
+   "unplaced": [],
+   "coverage": 1,
+   "options": {
+    "needWeeklyMinutes": null,
+    "needWeeks": null,
+    "canLowerTarget": false,
+    "dropCells": []
+   }
+  },
+  "progress": null,
+  "outlook": {
+   "level": "on_track",
+   "reasons": [
+    "계획한 칸이 남은 기간에 배분되고, 진행이 계획을 따라가고 있어요"
+   ],
+   "levers": []
+  },
+  "replan": [],
+  "recommend": [
+   {
+    "examId": "M2609",
+    "label": "2026학년도 9월 모의평가",
+    "kind": "mock",
+    "year": 2026,
+    "gapItems": 2,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "모의평가 · 2026학년도",
+     "채울 칸의 문항 2개(1칸)"
+    ]
+   },
+   {
+    "examId": "H2610G3",
+    "label": "2025년 10월 고3 학력평가",
+    "kind": "hak_g3",
+    "year": 2026,
+    "gapItems": 1,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "고3 학력평가 · 2026학년도",
+     "채울 칸의 문항 1개(1칸)"
+    ]
+   }
+  ],
+  "checkpoints": [],
+  "checkDue": false,
+  "anchors": [
+   {
+    "month": "2026-11",
+    "label": "수능"
+   }
+  ],
+  "changes": {
+   "since": null,
+   "cells": []
+  },
+  "reached": {
+   "cellsMet": true,
+   "scoreMet": null
+  }
+ },
+ "twoSheetsScore": {
+  "planFrozen": false,
+  "planChange": null,
+  "hakListening": null,
+  "explain": {
+   "status": "ok",
+   "total": 0
+  },
+  "asOf": "2026-11-01T03:00:00.000Z",
+  "stage": "ready",
+  "map": {
+   "asOf": "2026-11-01T03:00:00.000Z",
+   "window": {
+    "rule": "exams",
+    "from": "2026-10-13T03:00:00.000Z",
+    "records": 2,
+    "history": 0
+   },
+   "cells": {
+    "E2-D1": {
+     "cell": "E2-D1",
+     "task": "E2",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L1-D1": {
+     "cell": "L1-D1",
+     "task": "L1",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L2-D1": {
+     "cell": "L2-D1",
+     "task": "L2",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L2-D2": {
+     "cell": "L2-D2",
+     "task": "L2",
+     "level": 2,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L3-D1": {
+     "cell": "L3-D1",
+     "task": "L3",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L3-D2": {
+     "cell": "L3-D2",
+     "task": "L3",
+     "level": 2,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R1-D1": {
+     "cell": "R1-D1",
+     "task": "R1",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R2-D1": {
+     "cell": "R2-D1",
+     "task": "R2",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R3-D1": {
+     "cell": "R3-D1",
+     "task": "R3",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R5-D1": {
+     "cell": "R5-D1",
+     "task": "R5",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R6-D2": {
+     "cell": "R6-D2",
+     "task": "R6",
+     "level": 2,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "V2-D2": {
+     "cell": "V2-D2",
+     "task": "V2",
+     "level": 2,
+     "n": 8,
+     "correct": 4,
+     "rate": 0.5,
+     "state": "shaky",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R3-D2": {
+     "cell": "R3-D2",
+     "task": "R3",
+     "level": 2,
+     "n": 8,
+     "correct": 5,
+     "rate": 0.625,
+     "state": "shaky",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R2-D2": {
+     "cell": "R2-D2",
+     "task": "R2",
+     "level": 2,
+     "n": 8,
+     "correct": 5,
+     "rate": 0.625,
+     "state": "shaky",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    }
+   }
+  },
+  "current": {
+   "grade": 4,
+   "score": 62,
+   "takenAt": "2026-10-13T03:00:00.000Z",
+   "source": "sheet"
+  },
+  "targetScore": {
+   "total": 84,
+   "reading": 47,
+   "readingMax": 63,
+   "listening": 37,
+   "listeningMax": 37,
+   "readingP25": 45,
+   "readingP75": 50,
+   "listeningP25": 37,
+   "listeningP75": 37
+  },
+  "gap": {
+   "targetGrade": 2,
+   "currentGrade": 4,
+   "steps": [
+    {
+     "grade": 3,
+     "toFill": [
+      {
+       "cell": "R3-D2",
+       "step": 3,
+       "status": {
+        "cell": "R3-D2",
+        "task": "R3",
+        "level": 2,
+        "n": 8,
+        "correct": 5,
+        "rate": 0.625,
+        "state": "shaky",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 2
+       },
+       "pointsPerExam": 12.2,
+       "overHalf": true
+      },
+      {
+       "cell": "R2-D2",
+       "step": 3,
+       "status": {
+        "cell": "R2-D2",
+        "task": "R2",
+        "level": 2,
+        "n": 8,
+        "correct": 5,
+        "rate": 0.625,
+        "state": "shaky",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 2
+       },
+       "pointsPerExam": 11,
+       "overHalf": true
+      },
+      {
+       "cell": "V2-D2",
+       "step": 3,
+       "status": {
+        "cell": "V2-D2",
+        "task": "V2",
+        "level": 2,
+        "n": 8,
+        "correct": 4,
+        "rate": 0.5,
+        "state": "shaky",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 2
+       },
+       "pointsPerExam": 4.5,
+       "overHalf": true
+      }
+     ],
+     "marginTotal": 14,
+     "marginStable": 11,
+     "exactTotal": 11,
+     "exactStable": 11
+    },
+    {
+     "grade": 2,
+     "toFill": [
+      {
+       "cell": "R4-D3",
+       "step": 2,
+       "status": {
+        "cell": "R4-D3",
+        "task": "R4",
+        "level": 3,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 12.5,
+       "overHalf": false
+      },
+      {
+       "cell": "R3-D3",
+       "step": 2,
+       "status": {
+        "cell": "R3-D3",
+        "task": "R3",
+        "level": 3,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 12.2,
+       "overHalf": false
+      },
+      {
+       "cell": "R2-D3",
+       "step": 2,
+       "status": {
+        "cell": "R2-D3",
+        "task": "R2",
+        "level": 3,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 11,
+       "overHalf": false
+      },
+      {
+       "cell": "V2-D3",
+       "step": 2,
+       "status": {
+        "cell": "V2-D3",
+        "task": "V2",
+        "level": 3,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 4.5,
+       "overHalf": false
+      },
+      {
+       "cell": "S2-D3",
+       "step": 2,
+       "status": {
+        "cell": "S2-D3",
+        "task": "S2",
+        "level": 3,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 2.4,
+       "overHalf": false
+      }
+     ],
+     "marginTotal": 19,
+     "marginStable": 11,
+     "exactTotal": 14,
+     "exactStable": 11
+    }
+   ],
+   "order": [
+    {
+     "cell": "R3-D2",
+     "step": 3,
+     "status": {
+      "cell": "R3-D2",
+      "task": "R3",
+      "level": 2,
+      "n": 8,
+      "correct": 5,
+      "rate": 0.625,
+      "state": "shaky",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 2
+     },
+     "pointsPerExam": 12.2,
+     "overHalf": true
+    },
+    {
+     "cell": "R2-D2",
+     "step": 3,
+     "status": {
+      "cell": "R2-D2",
+      "task": "R2",
+      "level": 2,
+      "n": 8,
+      "correct": 5,
+      "rate": 0.625,
+      "state": "shaky",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 2
+     },
+     "pointsPerExam": 11,
+     "overHalf": true
+    },
+    {
+     "cell": "V2-D2",
+     "step": 3,
+     "status": {
+      "cell": "V2-D2",
+      "task": "V2",
+      "level": 2,
+      "n": 8,
+      "correct": 4,
+      "rate": 0.5,
+      "state": "shaky",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 2
+     },
+     "pointsPerExam": 4.5,
+     "overHalf": true
+    },
+    {
+     "cell": "R4-D3",
+     "step": 2,
+     "status": {
+      "cell": "R4-D3",
+      "task": "R4",
+      "level": 3,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 12.5,
+     "overHalf": false
+    },
+    {
+     "cell": "R3-D3",
+     "step": 2,
+     "status": {
+      "cell": "R3-D3",
+      "task": "R3",
+      "level": 3,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 12.2,
+     "overHalf": false
+    },
+    {
+     "cell": "R2-D3",
+     "step": 2,
+     "status": {
+      "cell": "R2-D3",
+      "task": "R2",
+      "level": 3,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 11,
+     "overHalf": false
+    },
+    {
+     "cell": "V2-D3",
+     "step": 2,
+     "status": {
+      "cell": "V2-D3",
+      "task": "V2",
+      "level": 3,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 4.5,
+     "overHalf": false
+    },
+    {
+     "cell": "S2-D3",
+     "step": 2,
+     "status": {
+      "cell": "S2-D3",
+      "task": "S2",
+      "level": 3,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 2.4,
+     "overHalf": false
+    }
+   ],
+   "minimumMet": false
+  },
+  "guidance": [
+   {
+    "cell": "R3-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 8문항 중 5",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R2-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 8문항 중 5",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "V2-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 8문항 중 4",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R4-D3",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R3-D3",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R2-D3",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "V2-D3",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "S2-D3",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   }
+  ],
+  "lines": [
+   {
+    "cell": "R3-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R2-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "V2-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R4-D3",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R3-D3",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R2-D3",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "V2-D3",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "S2-D3",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   }
+  ],
+  "alloc": {
+   "weeksAvailable": 19,
+   "weeklyMinutes": 420,
+   "basicsMinutes": 70,
+   "weeks": [
+    {
+     "week": 1,
+     "startsOn": "2026-11-01",
+     "cells": [
+      "R3-D2",
+      "R2-D2",
+      "V2-D2",
+      "R4-D3",
+      "R3-D3",
+      "R2-D3",
+      "V2-D3",
+      "S2-D3"
+     ],
+     "minutes": 256,
+     "checkDue": []
+    },
+    {
+     "week": 2,
+     "startsOn": "2026-11-08",
+     "cells": [
+      "R3-D2",
+      "R2-D2",
+      "V2-D2",
+      "R4-D3",
+      "R3-D3",
+      "R2-D3",
+      "V2-D3",
+      "S2-D3"
+     ],
+     "minutes": 256,
+     "checkDue": [
+      "R3-D2",
+      "R2-D2",
+      "V2-D2",
+      "R4-D3",
+      "R3-D3",
+      "R2-D3",
+      "V2-D3",
+      "S2-D3"
+     ]
+    },
+    {
+     "week": 3,
+     "startsOn": "2026-11-15",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 4,
+     "startsOn": "2026-11-22",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 5,
+     "startsOn": "2026-11-29",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 6,
+     "startsOn": "2026-12-06",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 7,
+     "startsOn": "2026-12-13",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 8,
+     "startsOn": "2026-12-20",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 9,
+     "startsOn": "2026-12-27",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 10,
+     "startsOn": "2027-01-03",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 11,
+     "startsOn": "2027-01-10",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 12,
+     "startsOn": "2027-01-17",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 13,
+     "startsOn": "2027-01-24",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 14,
+     "startsOn": "2027-01-31",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 15,
+     "startsOn": "2027-02-07",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 16,
+     "startsOn": "2027-02-14",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 17,
+     "startsOn": "2027-02-21",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 18,
+     "startsOn": "2027-02-28",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 19,
+     "startsOn": "2027-03-07",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    }
+   ],
+   "placed": [
+    "R3-D2",
+    "R2-D2",
+    "V2-D2",
+    "R4-D3",
+    "R3-D3",
+    "R2-D3",
+    "V2-D3",
+    "S2-D3"
+   ],
+   "unplaced": [],
+   "coverage": 1,
+   "options": {
+    "needWeeklyMinutes": null,
+    "needWeeks": null,
+    "canLowerTarget": false,
+    "dropCells": []
+   }
+  },
+  "progress": null,
+  "outlook": {
+   "level": "on_track",
+   "reasons": [
+    "계획한 칸이 남은 기간에 배분되고, 진행이 계획을 따라가고 있어요"
+   ],
+   "levers": []
+  },
+  "replan": [],
+  "recommend": [
+   {
+    "examId": "2026",
+    "label": "2026학년도 수능",
+    "kind": "suneung",
+    "year": 2026,
+    "gapItems": 5,
+    "gapCells": [
+     "R3-D2",
+     "R2-D2"
+    ],
+    "why": [
+     "수능 · 2026학년도",
+     "채울 칸의 문항 5개(2칸)"
+    ]
+   },
+   {
+    "examId": "M2609",
+    "label": "2026학년도 9월 모의평가",
+    "kind": "mock",
+    "year": 2026,
+    "gapItems": 2,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "모의평가 · 2026학년도",
+     "채울 칸의 문항 2개(1칸)"
+    ]
+   },
+   {
+    "examId": "H2610G3",
+    "label": "2025년 10월 고3 학력평가",
+    "kind": "hak_g3",
+    "year": 2026,
+    "gapItems": 1,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "고3 학력평가 · 2026학년도",
+     "채울 칸의 문항 1개(1칸)"
+    ]
+   }
+  ],
+  "checkpoints": [],
+  "checkDue": false,
+  "anchors": [
+   {
+    "month": "2026-11",
+    "label": "수능"
+   },
+   {
+    "month": "2027-03",
+    "label": "3월 학력평가"
+   }
+  ],
+  "changes": {
+   "since": "2026-10-20T03:00:00.000Z",
+   "cells": [
+    {
+     "cell": "R2-D2",
+     "before": "empty",
+     "after": "shaky",
+     "beforeCount": [
+      1,
+      4
+     ],
+     "afterCount": [
+      5,
+      8
+     ]
+    },
+    {
+     "cell": "R3-D2",
+     "before": "empty",
+     "after": "shaky",
+     "beforeCount": [
+      1,
+      4
+     ],
+     "afterCount": [
+      5,
+      8
+     ]
+    },
+    {
+     "cell": "V2-D2",
+     "before": "stable",
+     "after": "shaky",
+     "beforeCount": [
+      4,
+      4
+     ],
+     "afterCount": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "reached": {
+   "cellsMet": false,
+   "scoreMet": false
+  }
+ },
+ "mixedTracks": {
+  "planFrozen": false,
+  "planChange": null,
+  "hakListening": {
+   "n": 17,
+   "correct": 12,
+   "rate": 0.7058823529411765,
+   "state": "shaky",
+   "guessed": 0,
+   "guessedCorrect": 0,
+   "timedOut": 0,
+   "marksUnknown": 0,
+   "records": 1
+  },
+  "explain": {
+   "status": "ok",
+   "total": 0
+  },
+  "asOf": "2026-11-01T03:00:00.000Z",
+  "stage": "ready",
+  "map": {
+   "asOf": "2026-11-01T03:00:00.000Z",
+   "window": {
+    "rule": "exams",
+    "from": "2026-10-13T03:00:00.000Z",
+    "records": 2,
+    "history": 0
+   },
+   "cells": {
+    "E2-D1": {
+     "cell": "E2-D1",
+     "task": "E2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L1-D1": {
+     "cell": "L1-D1",
+     "task": "L1",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L2-D1": {
+     "cell": "L2-D1",
+     "task": "L2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L2-D2": {
+     "cell": "L2-D2",
+     "task": "L2",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L3-D1": {
+     "cell": "L3-D1",
+     "task": "L3",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L3-D2": {
+     "cell": "L3-D2",
+     "task": "L3",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R1-D1": {
+     "cell": "R1-D1",
+     "task": "R1",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R2-D1": {
+     "cell": "R2-D1",
+     "task": "R2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R3-D1": {
+     "cell": "R3-D1",
+     "task": "R3",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R5-D1": {
+     "cell": "R5-D1",
+     "task": "R5",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R6-D2": {
+     "cell": "R6-D2",
+     "task": "R6",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "V2-D2": {
+     "cell": "V2-D2",
+     "task": "V2",
+     "level": 2,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R3-D2": {
+     "cell": "R3-D2",
+     "task": "R3",
+     "level": 2,
+     "n": 8,
+     "correct": 3,
+     "rate": 0.375,
+     "state": "empty",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R2-D2": {
+     "cell": "R2-D2",
+     "task": "R2",
+     "level": 2,
+     "n": 4,
+     "correct": 1,
+     "rate": 0.25,
+     "state": "empty",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    }
+   }
+  },
+  "current": {
+   "grade": 4,
+   "score": 62,
+   "takenAt": "2026-10-13T03:00:00.000Z",
+   "source": "sheet"
+  },
+  "targetScore": {
+   "total": 74,
+   "reading": 38,
+   "readingMax": 63,
+   "listening": 37,
+   "listeningMax": 37,
+   "readingP25": 36,
+   "readingP75": 40,
+   "listeningP25": 35,
+   "listeningP75": 37
+  },
+  "gap": {
+   "targetGrade": 3,
+   "currentGrade": 4,
+   "steps": [
+    {
+     "grade": 3,
+     "toFill": [
+      {
+       "cell": "R3-D2",
+       "step": 3,
+       "status": {
+        "cell": "R3-D2",
+        "task": "R3",
+        "level": 2,
+        "n": 8,
+        "correct": 3,
+        "rate": 0.375,
+        "state": "empty",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 2
+       },
+       "pointsPerExam": 12.2,
+       "overHalf": false
+      },
+      {
+       "cell": "R2-D2",
+       "step": 3,
+       "status": {
+        "cell": "R2-D2",
+        "task": "R2",
+        "level": 2,
+        "n": 4,
+        "correct": 1,
+        "rate": 0.25,
+        "state": "empty",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 1
+       },
+       "pointsPerExam": 11,
+       "overHalf": false
+      }
+     ],
+     "marginTotal": 14,
+     "marginStable": 12,
+     "exactTotal": 11,
+     "exactStable": 11
+    }
+   ],
+   "order": [
+    {
+     "cell": "R3-D2",
+     "step": 3,
+     "status": {
+      "cell": "R3-D2",
+      "task": "R3",
+      "level": 2,
+      "n": 8,
+      "correct": 3,
+      "rate": 0.375,
+      "state": "empty",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 2
+     },
+     "pointsPerExam": 12.2,
+     "overHalf": false
+    },
+    {
+     "cell": "R2-D2",
+     "step": 3,
+     "status": {
+      "cell": "R2-D2",
+      "task": "R2",
+      "level": 2,
+      "n": 4,
+      "correct": 1,
+      "rate": 0.25,
+      "state": "empty",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 1
+     },
+     "pointsPerExam": 11,
+     "overHalf": false
+    }
+   ],
+   "minimumMet": true
+  },
+  "guidance": [
+   {
+    "cell": "R3-D2",
+    "facts": [
+     "응답지 2회 가운데 2회에서 이 칸을 틀렸어요(같은 유형 · 난도에서 되풀이)"
+    ],
+    "lacking": false,
+    "accumulate": "지금 8문항 중 3",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R2-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 4문항 중 1",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   }
+  ],
+  "lines": [
+   {
+    "cell": "R3-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R2-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   }
+  ],
+  "alloc": {
+   "weeksAvailable": 8,
+   "weeklyMinutes": 300,
+   "basicsMinutes": 0,
+   "weeks": [
+    {
+     "week": 1,
+     "startsOn": "2026-11-01",
+     "cells": [
+      "R3-D2",
+      "R2-D2"
+     ],
+     "minutes": 64,
+     "checkDue": []
+    },
+    {
+     "week": 2,
+     "startsOn": "2026-11-08",
+     "cells": [
+      "R3-D2",
+      "R2-D2"
+     ],
+     "minutes": 64,
+     "checkDue": [
+      "R3-D2",
+      "R2-D2"
+     ]
+    },
+    {
+     "week": 3,
+     "startsOn": "2026-11-15",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 4,
+     "startsOn": "2026-11-22",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 5,
+     "startsOn": "2026-11-29",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 6,
+     "startsOn": "2026-12-06",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 7,
+     "startsOn": "2026-12-13",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 8,
+     "startsOn": "2026-12-20",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    }
+   ],
+   "placed": [
+    "R3-D2",
+    "R2-D2"
+   ],
+   "unplaced": [],
+   "coverage": 1,
+   "options": {
+    "needWeeklyMinutes": null,
+    "needWeeks": null,
+    "canLowerTarget": false,
+    "dropCells": []
+   }
+  },
+  "progress": null,
+  "outlook": {
+   "level": "on_track",
+   "reasons": [
+    "계획한 칸이 남은 기간에 배분되고, 진행이 계획을 따라가고 있어요"
+   ],
+   "levers": []
+  },
+  "replan": [],
+  "recommend": [
+   {
+    "examId": "2026",
+    "label": "2026학년도 수능",
+    "kind": "suneung",
+    "year": 2026,
+    "gapItems": 5,
+    "gapCells": [
+     "R3-D2",
+     "R2-D2"
+    ],
+    "why": [
+     "수능 · 2026학년도",
+     "채울 칸의 문항 5개(2칸)"
+    ]
+   },
+   {
+    "examId": "M2609",
+    "label": "2026학년도 9월 모의평가",
+    "kind": "mock",
+    "year": 2026,
+    "gapItems": 2,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "모의평가 · 2026학년도",
+     "채울 칸의 문항 2개(1칸)"
+    ]
+   },
+   {
+    "examId": "H2610G3",
+    "label": "2025년 10월 고3 학력평가",
+    "kind": "hak_g3",
+    "year": 2026,
+    "gapItems": 1,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "고3 학력평가 · 2026학년도",
+     "채울 칸의 문항 1개(1칸)"
+    ]
+   }
+  ],
+  "checkpoints": [],
+  "checkDue": false,
+  "anchors": [
+   {
+    "month": "2026-11",
+    "label": "수능"
+   }
+  ],
+  "changes": {
+   "since": "2026-10-25T03:00:00.000Z",
+   "cells": []
+  },
+  "reached": {
+   "cellsMet": true,
+   "scoreMet": false
+  }
+ },
+ "scoreOnly": {
+  "hakListening": null,
+  "explain": {
+   "status": "ok",
+   "total": 0
+  },
+  "asOf": "2026-11-01T03:00:00.000Z",
+  "map": {
+   "asOf": "2026-11-01T03:00:00.000Z",
+   "window": {
+    "rule": "none",
+    "from": null,
+    "records": 0,
+    "history": 0
+   },
+   "cells": {}
+  },
+  "current": {
+   "grade": 4,
+   "score": 62,
+   "takenAt": "2026-10-13T03:00:00.000Z",
+   "source": "sheet"
+  },
+  "targetScore": {
+   "total": 74,
+   "reading": 38,
+   "readingMax": 63,
+   "listening": 37,
+   "listeningMax": 37,
+   "readingP25": 36,
+   "readingP75": 40,
+   "listeningP25": 35,
+   "listeningP75": 37
+  },
+  "gap": {
+   "targetGrade": 3,
+   "currentGrade": 4,
+   "steps": [
+    {
+     "grade": 3,
+     "toFill": [
+      {
+       "cell": "L2-D1",
+       "step": 3,
+       "status": {
+        "cell": "L2-D1",
+        "task": "L2",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 17.5,
+       "overHalf": false
+      },
+      {
+       "cell": "L2-D2",
+       "step": 3,
+       "status": {
+        "cell": "L2-D2",
+        "task": "L2",
+        "level": 2,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 17.5,
+       "overHalf": false
+      },
+      {
+       "cell": "R3-D1",
+       "step": 3,
+       "status": {
+        "cell": "R3-D1",
+        "task": "R3",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 12.2,
+       "overHalf": false
+      },
+      {
+       "cell": "R3-D2",
+       "step": 3,
+       "status": {
+        "cell": "R3-D2",
+        "task": "R3",
+        "level": 2,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 12.2,
+       "overHalf": false
+      },
+      {
+       "cell": "L3-D1",
+       "step": 3,
+       "status": {
+        "cell": "L3-D1",
+        "task": "L3",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 12,
+       "overHalf": false
+      },
+      {
+       "cell": "L3-D2",
+       "step": 3,
+       "status": {
+        "cell": "L3-D2",
+        "task": "L3",
+        "level": 2,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 12,
+       "overHalf": false
+      },
+      {
+       "cell": "R2-D1",
+       "step": 3,
+       "status": {
+        "cell": "R2-D1",
+        "task": "R2",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 11,
+       "overHalf": false
+      },
+      {
+       "cell": "R2-D2",
+       "step": 3,
+       "status": {
+        "cell": "R2-D2",
+        "task": "R2",
+        "level": 2,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 11,
+       "overHalf": false
+      },
+      {
+       "cell": "E2-D1",
+       "step": 3,
+       "status": {
+        "cell": "E2-D1",
+        "task": "E2",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 9.9,
+       "overHalf": false
+      },
+      {
+       "cell": "L1-D1",
+       "step": 3,
+       "status": {
+        "cell": "L1-D1",
+        "task": "L1",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 7.5,
+       "overHalf": false
+      },
+      {
+       "cell": "V2-D2",
+       "step": 3,
+       "status": {
+        "cell": "V2-D2",
+        "task": "V2",
+        "level": 2,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 4.5,
+       "overHalf": false
+      },
+      {
+       "cell": "R5-D1",
+       "step": 3,
+       "status": {
+        "cell": "R5-D1",
+        "task": "R5",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 3.8,
+       "overHalf": false
+      },
+      {
+       "cell": "R1-D1",
+       "step": 3,
+       "status": {
+        "cell": "R1-D1",
+        "task": "R1",
+        "level": 1,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 2.4,
+       "overHalf": false
+      },
+      {
+       "cell": "R6-D2",
+       "step": 3,
+       "status": {
+        "cell": "R6-D2",
+        "task": "R6",
+        "level": 2,
+        "n": 0,
+        "correct": 0,
+        "rate": null,
+        "state": "insufficient",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 0
+       },
+       "pointsPerExam": 1.9,
+       "overHalf": false
+      }
+     ],
+     "marginTotal": 14,
+     "marginStable": 0,
+     "exactTotal": 11,
+     "exactStable": 0
+    }
+   ],
+   "order": [
+    {
+     "cell": "L2-D1",
+     "step": 3,
+     "status": {
+      "cell": "L2-D1",
+      "task": "L2",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 17.5,
+     "overHalf": false
+    },
+    {
+     "cell": "L2-D2",
+     "step": 3,
+     "status": {
+      "cell": "L2-D2",
+      "task": "L2",
+      "level": 2,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 17.5,
+     "overHalf": false
+    },
+    {
+     "cell": "R3-D1",
+     "step": 3,
+     "status": {
+      "cell": "R3-D1",
+      "task": "R3",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 12.2,
+     "overHalf": false
+    },
+    {
+     "cell": "R3-D2",
+     "step": 3,
+     "status": {
+      "cell": "R3-D2",
+      "task": "R3",
+      "level": 2,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 12.2,
+     "overHalf": false
+    },
+    {
+     "cell": "L3-D1",
+     "step": 3,
+     "status": {
+      "cell": "L3-D1",
+      "task": "L3",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 12,
+     "overHalf": false
+    },
+    {
+     "cell": "L3-D2",
+     "step": 3,
+     "status": {
+      "cell": "L3-D2",
+      "task": "L3",
+      "level": 2,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 12,
+     "overHalf": false
+    },
+    {
+     "cell": "R2-D1",
+     "step": 3,
+     "status": {
+      "cell": "R2-D1",
+      "task": "R2",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 11,
+     "overHalf": false
+    },
+    {
+     "cell": "R2-D2",
+     "step": 3,
+     "status": {
+      "cell": "R2-D2",
+      "task": "R2",
+      "level": 2,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 11,
+     "overHalf": false
+    },
+    {
+     "cell": "E2-D1",
+     "step": 3,
+     "status": {
+      "cell": "E2-D1",
+      "task": "E2",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 9.9,
+     "overHalf": false
+    },
+    {
+     "cell": "L1-D1",
+     "step": 3,
+     "status": {
+      "cell": "L1-D1",
+      "task": "L1",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 7.5,
+     "overHalf": false
+    },
+    {
+     "cell": "V2-D2",
+     "step": 3,
+     "status": {
+      "cell": "V2-D2",
+      "task": "V2",
+      "level": 2,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 4.5,
+     "overHalf": false
+    },
+    {
+     "cell": "R5-D1",
+     "step": 3,
+     "status": {
+      "cell": "R5-D1",
+      "task": "R5",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 3.8,
+     "overHalf": false
+    },
+    {
+     "cell": "R1-D1",
+     "step": 3,
+     "status": {
+      "cell": "R1-D1",
+      "task": "R1",
+      "level": 1,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 2.4,
+     "overHalf": false
+    },
+    {
+     "cell": "R6-D2",
+     "step": 3,
+     "status": {
+      "cell": "R6-D2",
+      "task": "R6",
+      "level": 2,
+      "n": 0,
+      "correct": 0,
+      "rate": null,
+      "state": "insufficient",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 0
+     },
+     "pointsPerExam": 1.9,
+     "overHalf": false
+    }
+   ],
+   "minimumMet": false
+  },
+  "guidance": [],
+  "lines": [],
+  "alloc": null,
+  "progress": null,
+  "outlook": null,
+  "replan": [],
+  "recommend": [
+   {
+    "examId": "2026",
+    "label": "2026학년도 수능",
+    "kind": "suneung",
+    "year": 2026,
+    "gapItems": 5,
+    "gapCells": [
+     "R3-D2",
+     "R2-D2"
+    ],
+    "why": [
+     "수능 · 2026학년도",
+     "채울 칸의 문항 5개(2칸)"
+    ]
+   },
+   {
+    "examId": "M2609",
+    "label": "2026학년도 9월 모의평가",
+    "kind": "mock",
+    "year": 2026,
+    "gapItems": 2,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "모의평가 · 2026학년도",
+     "채울 칸의 문항 2개(1칸)"
+    ]
+   },
+   {
+    "examId": "H2610G3",
+    "label": "2025년 10월 고3 학력평가",
+    "kind": "hak_g3",
+    "year": 2026,
+    "gapItems": 1,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "고3 학력평가 · 2026학년도",
+     "채울 칸의 문항 1개(1칸)"
+    ]
+   }
+  ],
+  "checkpoints": [],
+  "checkDue": false,
+  "anchors": [
+   {
+    "month": "2026-11",
+    "label": "수능"
+   }
+  ],
+  "changes": {
+   "since": null,
+   "cells": []
+  },
+  "reached": {
+   "cellsMet": false,
+   "scoreMet": null
+  },
+  "planFrozen": false,
+  "planChange": null,
+  "stage": "need_sheet"
+ },
+ "lowTarget": {
+  "planFrozen": false,
+  "planChange": null,
+  "hakListening": null,
+  "explain": {
+   "status": "ok",
+   "total": 0
+  },
+  "asOf": "2026-11-01T03:00:00.000Z",
+  "stage": "ready",
+  "map": {
+   "asOf": "2026-11-01T03:00:00.000Z",
+   "window": {
+    "rule": "exams",
+    "from": "2026-10-13T03:00:00.000Z",
+    "records": 1,
+    "history": 0
+   },
+   "cells": {
+    "E2-D1": {
+     "cell": "E2-D1",
+     "task": "E2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L1-D1": {
+     "cell": "L1-D1",
+     "task": "L1",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L2-D1": {
+     "cell": "L2-D1",
+     "task": "L2",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R5-D1": {
+     "cell": "R5-D1",
+     "task": "R5",
+     "level": 1,
+     "n": 4,
+     "correct": 4,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "R2-D1": {
+     "cell": "R2-D1",
+     "task": "R2",
+     "level": 1,
+     "n": 4,
+     "correct": 1,
+     "rate": 0.25,
+     "state": "empty",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    },
+    "L3-D1": {
+     "cell": "L3-D1",
+     "task": "L3",
+     "level": 1,
+     "n": 4,
+     "correct": 2,
+     "rate": 0.5,
+     "state": "shaky",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 1
+    }
+   }
+  },
+  "current": {
+   "grade": null,
+   "score": null,
+   "takenAt": null,
+   "source": null
+  },
+  "targetScore": {
+   "total": 45,
+   "reading": 22,
+   "readingMax": 63,
+   "listening": 22,
+   "listeningMax": 37,
+   "readingP25": 20,
+   "readingP75": 25,
+   "listeningP25": 20,
+   "listeningP75": 25
+  },
+  "gap": {
+   "targetGrade": 6,
+   "currentGrade": null,
+   "steps": [
+    {
+     "grade": 6,
+     "toFill": [
+      {
+       "cell": "L3-D1",
+       "step": 6,
+       "status": {
+        "cell": "L3-D1",
+        "task": "L3",
+        "level": 1,
+        "n": 4,
+        "correct": 2,
+        "rate": 0.5,
+        "state": "shaky",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 1
+       },
+       "pointsPerExam": 12,
+       "overHalf": true
+      },
+      {
+       "cell": "R2-D1",
+       "step": 6,
+       "status": {
+        "cell": "R2-D1",
+        "task": "R2",
+        "level": 1,
+        "n": 4,
+        "correct": 1,
+        "rate": 0.25,
+        "state": "empty",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 1
+       },
+       "pointsPerExam": 11,
+       "overHalf": false
+      }
+     ],
+     "marginTotal": 6,
+     "marginStable": 4,
+     "exactTotal": 0,
+     "exactStable": 0
+    }
+   ],
+   "order": [
+    {
+     "cell": "L3-D1",
+     "step": 6,
+     "status": {
+      "cell": "L3-D1",
+      "task": "L3",
+      "level": 1,
+      "n": 4,
+      "correct": 2,
+      "rate": 0.5,
+      "state": "shaky",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 1
+     },
+     "pointsPerExam": 12,
+     "overHalf": true
+    },
+    {
+     "cell": "R2-D1",
+     "step": 6,
+     "status": {
+      "cell": "R2-D1",
+      "task": "R2",
+      "level": 1,
+      "n": 4,
+      "correct": 1,
+      "rate": 0.25,
+      "state": "empty",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 1
+     },
+     "pointsPerExam": 11,
+     "overHalf": false
+    }
+   ],
+   "minimumMet": false
+  },
+  "guidance": [
+   {
+    "cell": "L3-D1",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 4문항 중 2",
+    "basicMethod": "앱 밖에서 이 유형의 듣기를 연습하고, 확인은 응답지의 듣기 문항으로 해요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R2-D1",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 4문항 중 1",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   }
+  ],
+  "lines": [
+   {
+    "cell": "L3-D1",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R2-D1",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   }
+  ],
+  "alloc": {
+   "weeksAvailable": 8,
+   "weeklyMinutes": 200,
+   "basicsMinutes": 0,
+   "weeks": [
+    {
+     "week": 1,
+     "startsOn": "2026-11-01",
+     "cells": [
+      "L3-D1",
+      "R2-D1"
+     ],
+     "minutes": 48,
+     "checkDue": []
+    },
+    {
+     "week": 2,
+     "startsOn": "2026-11-08",
+     "cells": [
+      "L3-D1",
+      "R2-D1"
+     ],
+     "minutes": 48,
+     "checkDue": [
+      "L3-D1",
+      "R2-D1"
+     ]
+    },
+    {
+     "week": 3,
+     "startsOn": "2026-11-15",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 4,
+     "startsOn": "2026-11-22",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 5,
+     "startsOn": "2026-11-29",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 6,
+     "startsOn": "2026-12-06",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 7,
+     "startsOn": "2026-12-13",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 8,
+     "startsOn": "2026-12-20",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    }
+   ],
+   "placed": [
+    "L3-D1",
+    "R2-D1"
+   ],
+   "unplaced": [],
+   "coverage": 1,
+   "options": {
+    "needWeeklyMinutes": null,
+    "needWeeks": null,
+    "canLowerTarget": false,
+    "dropCells": []
+   }
+  },
+  "progress": null,
+  "outlook": {
+   "level": "on_track",
+   "reasons": [
+    "계획한 칸이 남은 기간에 배분되고, 진행이 계획을 따라가고 있어요"
+   ],
+   "levers": []
+  },
+  "replan": [],
+  "recommend": [],
+  "checkpoints": [],
+  "checkDue": false,
+  "anchors": [
+   {
+    "month": "2026-11",
+    "label": "수능"
+   }
+  ],
+  "changes": {
+   "since": null,
+   "cells": []
+  },
+  "reached": {
+   "cellsMet": false,
+   "scoreMet": null
+  }
+ },
+ "planned": {
+  "planFrozen": false,
+  "planChange": null,
+  "hakListening": null,
+  "explain": {
+   "status": "ok",
+   "total": 0
+  },
+  "asOf": "2026-10-29T03:00:00.000Z",
+  "stage": "ready",
+  "map": {
+   "asOf": "2026-10-29T03:00:00.000Z",
+   "window": {
+    "rule": "exams",
+    "from": "2026-10-13T03:00:00.000Z",
+    "records": 2,
+    "history": 0
+   },
+   "cells": {
+    "E2-D1": {
+     "cell": "E2-D1",
+     "task": "E2",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L1-D1": {
+     "cell": "L1-D1",
+     "task": "L1",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L2-D1": {
+     "cell": "L2-D1",
+     "task": "L2",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L2-D2": {
+     "cell": "L2-D2",
+     "task": "L2",
+     "level": 2,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L3-D1": {
+     "cell": "L3-D1",
+     "task": "L3",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "L3-D2": {
+     "cell": "L3-D2",
+     "task": "L3",
+     "level": 2,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R1-D1": {
+     "cell": "R1-D1",
+     "task": "R1",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R2-D1": {
+     "cell": "R2-D1",
+     "task": "R2",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R3-D1": {
+     "cell": "R3-D1",
+     "task": "R3",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R5-D1": {
+     "cell": "R5-D1",
+     "task": "R5",
+     "level": 1,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R6-D2": {
+     "cell": "R6-D2",
+     "task": "R6",
+     "level": 2,
+     "n": 8,
+     "correct": 8,
+     "rate": 1,
+     "state": "stable",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "V2-D2": {
+     "cell": "V2-D2",
+     "task": "V2",
+     "level": 2,
+     "n": 8,
+     "correct": 4,
+     "rate": 0.5,
+     "state": "shaky",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R3-D2": {
+     "cell": "R3-D2",
+     "task": "R3",
+     "level": 2,
+     "n": 8,
+     "correct": 5,
+     "rate": 0.625,
+     "state": "shaky",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    },
+    "R2-D2": {
+     "cell": "R2-D2",
+     "task": "R2",
+     "level": 2,
+     "n": 8,
+     "correct": 5,
+     "rate": 0.625,
+     "state": "shaky",
+     "guessed": 0,
+     "guessedCorrect": 0,
+     "timedOut": 0,
+     "marksUnknown": 0,
+     "records": 2
+    }
+   }
+  },
+  "current": {
+   "grade": null,
+   "score": null,
+   "takenAt": null,
+   "source": null
+  },
+  "targetScore": {
+   "total": 74,
+   "reading": 38,
+   "readingMax": 63,
+   "listening": 37,
+   "listeningMax": 37,
+   "readingP25": 36,
+   "readingP75": 40,
+   "listeningP25": 35,
+   "listeningP75": 37
+  },
+  "gap": {
+   "targetGrade": 3,
+   "currentGrade": null,
+   "steps": [
+    {
+     "grade": 3,
+     "toFill": [
+      {
+       "cell": "R3-D2",
+       "step": 3,
+       "status": {
+        "cell": "R3-D2",
+        "task": "R3",
+        "level": 2,
+        "n": 8,
+        "correct": 5,
+        "rate": 0.625,
+        "state": "shaky",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 2
+       },
+       "pointsPerExam": 12.2,
+       "overHalf": true
+      },
+      {
+       "cell": "R2-D2",
+       "step": 3,
+       "status": {
+        "cell": "R2-D2",
+        "task": "R2",
+        "level": 2,
+        "n": 8,
+        "correct": 5,
+        "rate": 0.625,
+        "state": "shaky",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 2
+       },
+       "pointsPerExam": 11,
+       "overHalf": true
+      },
+      {
+       "cell": "V2-D2",
+       "step": 3,
+       "status": {
+        "cell": "V2-D2",
+        "task": "V2",
+        "level": 2,
+        "n": 8,
+        "correct": 4,
+        "rate": 0.5,
+        "state": "shaky",
+        "guessed": 0,
+        "guessedCorrect": 0,
+        "timedOut": 0,
+        "marksUnknown": 0,
+        "records": 2
+       },
+       "pointsPerExam": 4.5,
+       "overHalf": true
+      }
+     ],
+     "marginTotal": 14,
+     "marginStable": 11,
+     "exactTotal": 11,
+     "exactStable": 11
+    }
+   ],
+   "order": [
+    {
+     "cell": "R3-D2",
+     "step": 3,
+     "status": {
+      "cell": "R3-D2",
+      "task": "R3",
+      "level": 2,
+      "n": 8,
+      "correct": 5,
+      "rate": 0.625,
+      "state": "shaky",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 2
+     },
+     "pointsPerExam": 12.2,
+     "overHalf": true
+    },
+    {
+     "cell": "R2-D2",
+     "step": 3,
+     "status": {
+      "cell": "R2-D2",
+      "task": "R2",
+      "level": 2,
+      "n": 8,
+      "correct": 5,
+      "rate": 0.625,
+      "state": "shaky",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 2
+     },
+     "pointsPerExam": 11,
+     "overHalf": true
+    },
+    {
+     "cell": "V2-D2",
+     "step": 3,
+     "status": {
+      "cell": "V2-D2",
+      "task": "V2",
+      "level": 2,
+      "n": 8,
+      "correct": 4,
+      "rate": 0.5,
+      "state": "shaky",
+      "guessed": 0,
+      "guessedCorrect": 0,
+      "timedOut": 0,
+      "marksUnknown": 0,
+      "records": 2
+     },
+     "pointsPerExam": 4.5,
+     "overHalf": true
+    }
+   ],
+   "minimumMet": true
+  },
+  "guidance": [
+   {
+    "cell": "R3-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 8문항 중 5",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "R2-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 8문항 중 5",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   },
+   {
+    "cell": "V2-D2",
+    "facts": [],
+    "lacking": true,
+    "accumulate": "지금 8문항 중 4",
+    "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
+    "textbook": "preparing",
+    "itemExplanations": []
+   }
+  ],
+  "lines": [
+   {
+    "cell": "R3-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "R2-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   },
+   {
+    "cell": "V2-D2",
+    "method": "basic",
+    "material": "past_items",
+    "itemsPerWeek": 8,
+    "weeks": 2,
+    "check": "biweekly",
+    "source": "baseline",
+    "included": true
+   }
+  ],
+  "alloc": {
+   "weeksAvailable": 10,
+   "weeklyMinutes": 300,
+   "basicsMinutes": 0,
+   "weeks": [
+    {
+     "week": 1,
+     "startsOn": "2026-10-15",
+     "cells": [
+      "R3-D2",
+      "R2-D2",
+      "V2-D2"
+     ],
+     "minutes": 96,
+     "checkDue": []
+    },
+    {
+     "week": 2,
+     "startsOn": "2026-10-22",
+     "cells": [
+      "R3-D2",
+      "R2-D2",
+      "V2-D2"
+     ],
+     "minutes": 96,
+     "checkDue": [
+      "R3-D2",
+      "R2-D2",
+      "V2-D2"
+     ]
+    },
+    {
+     "week": 3,
+     "startsOn": "2026-10-29",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 4,
+     "startsOn": "2026-11-05",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 5,
+     "startsOn": "2026-11-12",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 6,
+     "startsOn": "2026-11-19",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 7,
+     "startsOn": "2026-11-26",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 8,
+     "startsOn": "2026-12-03",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 9,
+     "startsOn": "2026-12-10",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    },
+    {
+     "week": 10,
+     "startsOn": "2026-12-17",
+     "cells": [],
+     "minutes": 0,
+     "checkDue": []
+    }
+   ],
+   "placed": [
+    "R3-D2",
+    "R2-D2",
+    "V2-D2"
+   ],
+   "unplaced": [],
+   "coverage": 1,
+   "options": {
+    "needWeeklyMinutes": null,
+    "needWeeks": null,
+    "canLowerTarget": false,
+    "dropCells": []
+   }
+  },
+  "progress": {
+   "week": 3,
+   "cells": [],
+   "planned": 0,
+   "done": 0,
+   "rate": null
+  },
+  "outlook": {
+   "level": "risk",
+   "reasons": [
+    "최근 계획한 분량의 0%를 했어요"
+   ],
+   "levers": [
+    "분량 줄이기",
+    "순서 다시 잡기"
+   ]
+  },
+  "replan": [
+   {
+    "kind": "more_items",
+    "label": "주당 문항 수를 줄여 다시 배분하기(지금 8문항 기준)"
+   }
+  ],
+  "recommend": [
+   {
+    "examId": "2026",
+    "label": "2026학년도 수능",
+    "kind": "suneung",
+    "year": 2026,
+    "gapItems": 5,
+    "gapCells": [
+     "R3-D2",
+     "R2-D2"
+    ],
+    "why": [
+     "수능 · 2026학년도",
+     "채울 칸의 문항 5개(2칸)"
+    ]
+   },
+   {
+    "examId": "M2609",
+    "label": "2026학년도 9월 모의평가",
+    "kind": "mock",
+    "year": 2026,
+    "gapItems": 2,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "모의평가 · 2026학년도",
+     "채울 칸의 문항 2개(1칸)"
+    ]
+   },
+   {
+    "examId": "H2610G3",
+    "label": "2025년 10월 고3 학력평가",
+    "kind": "hak_g3",
+    "year": 2026,
+    "gapItems": 1,
+    "gapCells": [
+     "R3-D2"
+    ],
+    "why": [
+     "고3 학력평가 · 2026학년도",
+     "채울 칸의 문항 1개(1칸)"
+    ]
+   }
+  ],
+  "checkpoints": [
+   {
+    "cell": "R3-D2",
+    "dueOn": "2026-10-29",
+    "since": "2026-10-15T00:00:00.000Z",
+    "method": "basic",
+    "result": {
+     "cell": "R3-D2",
+     "before": {
+      "state": "empty",
+      "count": [
+       1,
+       4
+      ]
+     },
+     "after": {
+      "state": "shaky",
+      "count": [
+       5,
+       8
+      ]
+     },
+     "newItems": [
+      4,
+      4
+     ],
+     "outcome": "filled",
+     "message": "그 뒤로 넣은 응답지에서 4문항 중 4개 — 이 칸이 채워졌어요",
+     "proposals": []
+    }
+   },
+   {
+    "cell": "R2-D2",
+    "dueOn": "2026-10-29",
+    "since": "2026-10-15T00:00:00.000Z",
+    "method": "basic",
+    "result": {
+     "cell": "R2-D2",
+     "before": {
+      "state": "empty",
+      "count": [
+       1,
+       4
+      ]
+     },
+     "after": {
+      "state": "shaky",
+      "count": [
+       5,
+       8
+      ]
+     },
+     "newItems": [
+      4,
+      4
+     ],
+     "outcome": "filled",
+     "message": "그 뒤로 넣은 응답지에서 4문항 중 4개 — 이 칸이 채워졌어요",
+     "proposals": []
+    }
+   },
+   {
+    "cell": "V2-D2",
+    "dueOn": "2026-10-29",
+    "since": "2026-10-15T00:00:00.000Z",
+    "method": "basic",
+    "result": {
+     "cell": "V2-D2",
+     "before": {
+      "state": "stable",
+      "count": [
+       4,
+       4
+      ]
+     },
+     "after": {
+      "state": "shaky",
+      "count": [
+       4,
+       8
+      ]
+     },
+     "newItems": [
+      0,
+      4
+     ],
+     "outcome": "not_filled",
+     "message": "그 뒤로 넣은 응답지에서 4문항 중 0개 — 이 방법으로는 아직 달라지지 않았어요",
+     "proposals": [
+      {
+       "kind": "other_method",
+       "method": "evidence_first",
+       "label": "다른 방법: 근거 문장 먼저 짚기"
+      },
+      {
+       "kind": "other_method",
+       "method": "timed_set",
+       "label": "다른 방법: 시간 재고 묶어 풀기"
+      },
+      {
+       "kind": "lower_level",
+       "cell": "V2-D1",
+       "method": "lower_level",
+       "label": "난도를 한 단계 낮춰서"
+      },
+      {
+       "kind": "keep_basic",
+       "method": "basic",
+       "label": "같은 방법 유지"
+      }
+     ]
+    }
+   }
+  ],
+  "checkDue": true,
+  "anchors": [
+   {
+    "month": "2026-10",
+    "label": "10월 학력평가"
+   },
+   {
+    "month": "2026-11",
+    "label": "수능"
+   }
+  ],
+  "changes": {
+   "since": "2026-10-20T03:00:00.000Z",
+   "cells": [
+    {
+     "cell": "R2-D2",
+     "before": "empty",
+     "after": "shaky",
+     "beforeCount": [
+      1,
+      4
+     ],
+     "afterCount": [
+      5,
+      8
+     ]
+    },
+    {
+     "cell": "R3-D2",
+     "before": "empty",
+     "after": "shaky",
+     "beforeCount": [
+      1,
+      4
+     ],
+     "afterCount": [
+      5,
+      8
+     ]
+    },
+    {
+     "cell": "V2-D2",
+     "before": "stable",
+     "after": "shaky",
+     "beforeCount": [
+      4,
+      4
+     ],
+     "afterCount": [
+      4,
+      8
+     ]
+    }
+   ]
+  },
+  "reached": {
+   "cellsMet": true,
+   "scoreMet": null
+  }
+ }
+}
