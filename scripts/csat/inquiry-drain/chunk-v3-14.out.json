@@ -2013,7 +2013,7 @@
   },
   {
    "id": "2020#30",
-   "analysis_version": 8,
+   "analysis_version": 9,
    "status": "ok",
    "distractors": [
     {
@@ -2771,7 +2771,7 @@
   },
   {
    "id": "2020#33",
-   "analysis_version": 4,
+   "analysis_version": 5,
    "status": "ok",
    "distractors": [
     {
@@ -2819,7 +2819,7 @@
      "preserved": [
       {
        "component": "대상",
-       "text": "inventions"
+       "text": "innovative technologies"
       }
      ],
      "altered": [
@@ -2892,7 +2892,7 @@
        5
       ],
       "expression": "At no point in human history",
-      "meaning_ko": "인류 역사상 어느 때도 (지금보다 많은 원소를 쓴 적이 없다)",
+      "meaning_ko": "인류 역사의 어느 시점에서도 ~하지 않았다",
       "scope": {
        "kind": "negation",
        "note": "부정어 도치로 현재의 원소 사용이 최대임을 강조한다"

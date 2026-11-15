@@ -304,10 +304,2989 @@
       "prompt": "Create a premium original fullbleed portrait 2:3 literary book cover. An elegant fictional amber tonic bottle without any label text rises above early twentieth-century London factories and advertising billboards represented as blank geometric shapes, a distant experimental flying machine, satire of commercial ambition in teal and gold. Richly textured editorial gouache and fine printmaking, cinematic light, clear distinctive composition appealing to teenage and adult readers. Large beautiful serif title EXACTLY 'TONO-BUNGAY' in upper third and author EXACTLY 'H. G. WELLS' at bottom. Typography perfectly legible with safe margins. Original scene, no existing edition imitation, no additional copy, no logo, watermark, border or physical book mockup.",
       "selection_basis": "weekly-author-popularity",
       "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "c4394931-79a4-416f-b083-68a2cef5ded8",
+      "title": "The Call of the Wild",
+      "author": "Jack London",
+      "file": "apps/web/public/images/catalog-artwork/the-call-of-the-wild-20261115.webp",
+      "prompt": "Create an original sophisticated literary book cover, vertical2:3 portrait1024x1536, fullbleed flat front art, no mockup no logos. Exact large readable title \"THE CALL OF THE WILD\" and author \"JACK LONDON\". A powerful large St Bernard and shepherd mix dog, thick tawny brown fur, noble alert expression, stands on a snow ridge in the Yukon, distant timber wolves small in the forest valley and soaring icy mountains behind. Aurora teal and deep midnight alpine blue with copper dawn rim light on the dog. Rich textured painterly illustration, dramatic sweeping wilderness, mature compelling literary mood and intricate fur and pine detail. Dog is not wearing modern gear. Upper third bold elegant cream serif title; author bottom. Original imagery, no existing edition or movie copying, no other text.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-book-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_rank": 99,
+      "weekly_downloads": 5192
+    },
+    {
+      "id": "c6a06f99-8ebb-46f4-8896-528faa37d7f2",
+      "title": "The Jungle Book",
+      "author": "Rudyard Kipling",
+      "file": "apps/web/public/images/catalog-artwork/the-jungle-book-20261115.webp",
+      "prompt": "Create an original sophisticated illustrated literary book cover, vertical2:3 portrait1024x1536, fullbleed flat front artwork no mockup no logos. Exact large legible title \"THE JUNGLE BOOK\" and author \"RUDYARD KIPLING\". Moonlit Indian jungle with a majestic black panther on a mossy ancient stone arch, a brown sloth bear resting below and a Bengal tiger partly glimpsed deep among broad leaves, hanging vines and pale tropical flowers. Animals realistically proportioned in richly painterly cinematic illustration. No human figures. Deep emerald and blue teal foliage with warm amber animal eyes and silver moon shafts, dense meaningful details and strong composition. Elegant cream serif title upper third and author bottom with good contrast. Original public domain literary interpretation, no resemblance to animation characters or movie art. No other words.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 38
+    },
+    {
+      "id": "c2e53cc1-95fa-431e-a61f-96410d7e0490",
+      "title": "Just So Stories",
+      "author": "Rudyard Kipling",
+      "file": "apps/web/public/images/catalog-artwork/just-so-stories-20261115.webp",
+      "prompt": "Create an original premium illustrated folklore book cover, vertical2:3 portrait1024x1536, fullbleed flat front art no mockup no logo. Exact large beautifully typeset title \"JUST SO STORIES\" and author \"RUDYARD KIPLING\". A wondrous natural history tapestry: young elephant with long curling trunk beside a lush river, a leopard with intricate spotted coat among golden grasses, a rhinoceros and camel as small silhouettes in the far savanna, and a whale arcing through a little inset of deep blue sea integrated naturally along bottom. Sophisticated magical animal folklore, rich hand-painted gouache and intricate engraved textures, terracotta and honey gold contrasted with deep turquoise, verdant botanical details. Delightful yet elegant for teen and adult readers. Title readable in cream serif upper third and author bottom. Original composition no animated-character likeness or existing cover copying, no other text.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 38
+    },
+    {
+      "id": "7fae2c65-a2d8-4596-a9fa-a3c99ed84a73",
+      "title": "Much Ado About Nothing",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/much-ado-about-nothing-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: An elegant Sicilian palazzo garden in Messina at twilight, carved stone fountain, climbing citrus branches, glowing lanterns and two ornate masquerade masks resting on a foreground balustrade. Witty romantic comedy and festive intrigue, no literal theatrical stage. Style: sophisticated original editorial illustration, tactile gouache and fine screenprinted grain, rich layered shapes, strong individual composition appealing to teen and adult readers. Palette: warm coral, deep teal, citrus gold, pale cream. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"MUCH ADO ABOUT NOTHING\" and exact author \"WILLIAM SHAKESPEARE\". Keep text well inside safe margins, legible at thumbnail scale. No other words. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 1
+    },
+    {
+      "id": "aadc1e2c-16d4-4872-bef5-5ace00b9910a",
+      "title": "As You Like It",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/as-you-like-it-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: A sun-dappled pastoral woodland inspired by the Forest of Arden, enormous graceful trees framing a winding path and soft meadow, delicate wildflowers and a distant pair of small adult travelers. A lyrical celebration of nature and identity, airy and verdant. Style: sophisticated original editorial illustration, tactile gouache and fine screenprinted grain, rich layered shapes, strong individual composition appealing to teen and adult readers. Palette: leaf green, pale butter yellow, sky blue, cream. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"AS YOU LIKE IT\" and exact author \"WILLIAM SHAKESPEARE\". Keep text well inside safe margins, legible at thumbnail scale. No other words. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 1
+    },
+    {
+      "id": "2db5c18d-5594-45cd-94d5-29e7db339e77",
+      "title": "Henry V",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/henry-v-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: A single elegant medieval golden crown resting on folded rich blue cloth in the foreground, long heraldic banners ripple above distant castle towers under a dramatic luminous sky. Regal resolve and historical grandeur expressed symbolically; no fighting, weapons, injury or battle. Style: sophisticated original editorial illustration, tactile gouache and fine screenprinted grain, rich layered shapes, strong individual composition appealing to teen and adult readers. Palette: royal navy, antique gold, ivory, muted crimson. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"HENRY V\" and exact author \"WILLIAM SHAKESPEARE\". Keep text well inside safe margins, legible at thumbnail scale. No other words. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 1
+    },
+    {
+      "id": "9a7ed1d2-c7b4-40ff-b0b7-79123ef77fa8",
+      "title": "Notre-Dame de Paris",
+      "author": "Victor Hugo",
+      "file": "apps/web/public/images/catalog-artwork/notre-dame-de-paris-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. The magnificent medieval cathedral Notre-Dame overlooking the roofs and narrow streets of Paris at twilight, viewed from a dramatic high rooftop with a sculpted stone gargoyle in foreground, warm windows below and luminous rose window against a stormy violet sky. Grand romantic Gothic atmosphere, deep sapphire, aged stone and amber. Sophisticated painterly editorial detail with cinematic light, a memorable composition appealing to teen and adult English learners, excellent thumbnail legibility. Large precisely spelled elegant title typography \"NOTRE-DAME DE PARIS\" across upper third; small author typography \"VICTOR HUGO\" near bottom. Keep generous safe margins and strong text contrast. Exact title and author only, no extra text, logos, watermarks, badge, border, book mockup or recognizable adaptation or actor likeness.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 35
+    },
+    {
+      "id": "1983fc74-31cb-4fb9-a997-ec3fdd2a8477",
+      "title": "The Gambler",
+      "author": "Fyodor Dostoevsky",
+      "file": "apps/web/public/images/catalog-artwork/the-gambler-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. An atmospheric nineteenth-century European casino, a single ivory roulette ball frozen beside an elegant roulette wheel dominating the foreground, scattered old gaming chips and a dark velvet table, blurred chandelier light and an ambiguous solitary gentleman silhouette far away. Psychological suspense and seductive uncertainty, oxblood red, midnight black and antique gold. Sophisticated painterly editorial detail with cinematic light, a memorable composition appealing to teen and adult English learners, excellent thumbnail legibility. Large precisely spelled elegant title typography \"THE GAMBLER\" across upper third; small author typography \"FYODOR DOSTOEVSKY\" near bottom. Keep generous safe margins and strong text contrast. Exact title and author only, no extra text, logos, watermarks, badge, border, book mockup or recognizable adaptation or actor likeness.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 12
+    },
+    {
+      "id": "ce538c3a-e7d2-4c34-8630-49a2226b178e",
+      "title": "Anne of Avonlea",
+      "author": "L. M. Montgomery",
+      "file": "apps/web/public/images/catalog-artwork/anne-of-avonlea-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. A red-haired young Canadian village schoolteacher seen from behind walking with a few books along a sunlit lane toward a small white schoolhouse and charming rural houses on Prince Edward Island, apple blossoms, rolling green fields and distant blue water. Warmth, belonging and youthful optimism, sage green, blossom pink and golden sunlight, original character design. Sophisticated painterly editorial detail with cinematic light, a memorable composition appealing to teen and adult English learners, excellent thumbnail legibility. Large precisely spelled elegant title typography \"ANNE OF AVONLEA\" across upper third; small author typography \"L. M. MONTGOMERY\" near bottom. Keep generous safe margins and strong text contrast. Exact title and author only, no extra text, logos, watermarks, badge, border, book mockup or recognizable adaptation or actor likeness.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 21
+    },
+    {
+      "id": "9e75984c-60aa-4bb3-8b21-5b8456404126",
+      "title": "The House of Mirth",
+      "author": "Edith Wharton",
+      "file": "apps/web/public/images/catalog-artwork/the-house-of-mirth-20261115.webp",
+      "prompt": "Create one original complete front book cover, fullbleed vertical 2:3. An empty gilded New York drawing room circa 1905, a silk opera glove and white orchid resting beside a crystal glass on a marble console, vast city windows and warm chandelier light. Elegant social ambition and fragile beauty. Dusty rose, ink navy and champagne gold. Sophisticated contemporary editorial gouache illustration with fine printmaking texture and cinematic lighting, captivating at thumbnail size for teenage and adult English readers. Beautiful refined large legible serif title EXACTLY 'THE HOUSE OF MIRTH' in upper third and small author EXACTLY 'EDITH WHARTON' at bottom, safe margins. Flat front cover only, no mockup, border, publisher logo, watermark or additional text. Original interpretation of the literary setting; no imitation of an existing cover.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 81
+    },
+    {
+      "id": "2276c143-fde4-4089-bfd4-c6b449fab370",
+      "title": "The Age of Innocence",
+      "author": "Edith Wharton",
+      "file": "apps/web/public/images/catalog-artwork/the-age-of-innocence-20261115.webp",
+      "prompt": "Create one original complete front book cover, fullbleed vertical 2:3. An intimate nineteenth-century opera box seen from behind its crimson velvet curtain, a beautiful ivory fan and tiny bouquet of violets on the railing, distant glowing stage with no performers. Restrained longing, burgundy, ivory and antique gold. Sophisticated contemporary editorial gouache illustration with fine printmaking texture and cinematic lighting, captivating at thumbnail size for teenage and adult English readers. Beautiful refined large legible serif title EXACTLY 'THE AGE OF INNOCENCE' in upper third and small author EXACTLY 'EDITH WHARTON' at bottom, safe margins. Flat front cover only, no mockup, border, publisher logo, watermark or additional text. Original interpretation of the literary setting; no imitation of an existing cover.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 81
+    },
+    {
+      "id": "7c71827c-1063-4e7c-b967-e5aaff6021b0",
+      "title": "Tess of the d’Urbervilles",
+      "author": "Thomas Hardy",
+      "file": "apps/web/public/images/catalog-artwork/tess-of-the-durbervilles-20261115.webp",
+      "prompt": "Create one original complete front book cover, fullbleed vertical 2:3. Luminous rolling English Wessex fields in late summer, a white milk pail and red ribbon among wheat and poppies beside a winding country lane, storm shadows approaching on distant hills. No figures. Rich green, ochre, ivory and touches of crimson. Sophisticated contemporary editorial gouache illustration with fine printmaking texture and cinematic lighting, captivating at thumbnail size for teenage and adult English readers. Beautiful refined large legible serif title EXACTLY 'TESS OF THE D’URBERVILLES' in upper third and small author EXACTLY 'THOMAS HARDY' at bottom, safe margins. Flat front cover only, no mockup, border, publisher logo, watermark or additional text. Original interpretation of the literary setting; no imitation of an existing cover.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top",
+      "weekly_author_rank": 73
+    },
+    {
+      "id": "29f37272-6c65-46b0-9e43-85b31324358d",
+      "title": "Richard III",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/richard-iii-20261115.webp",
+      "prompt": "Create an original sophisticated illustrated literary book cover, fullbleed flat front art vertical2:3 portrait1024x1536, no mockup logos or extra wording. Exact large clearly readable serif title \"RICHARD III\" and author \"WILLIAM SHAKESPEARE\". A magnificent medieval English crown sits on a dark velvet cushion inside a tall Gothic palace window, snow swirling outside across a winter courtyard, pale winter sun and distant battlements. Subtle white and red rose branches foreground symbolize contested succession. Cold silver slate and royal midnight blue with warm antique gold crown and a few crimson rose accents, richly textured cinematic painting, contemplative power and political intrigue, intricate stone tracery. Title across upper quarter and author bottom with elegant contrast. Original design, no existing edition or film copying, no portrait likeness, no violence.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 1,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "261e53e1-2e6b-4c1d-aa43-b4e1ca0f7718",
+      "title": "The Comedy of Errors",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/the-comedy-of-errors-20261115.webp",
+      "prompt": "Create an original sophisticated illustrated theatrical literary book cover, fullbleed flat front art vertical2:3 portrait1024x1536 no mockup no logos. Exact large readable serif title \"THE COMEDY OF ERRORS\" and author \"WILLIAM SHAKESPEARE\". Sunny Mediterranean harbor of ancient Ephesus, twin arched doorways mirror each other around a lively narrow street leading toward turquoise sea and small sailing ships. Two theatrical smiling masks with subtly different expressions hang from flowering bougainvillea in foreground, symbolic mistaken identities. Elegant delightful painterly illustration with intricate architecture, colorful market fabric and warm light. Palette terracotta apricot and golden yellow against vivid turquoise and deep indigo shadows, youthful wit yet mature book design. Large cream title upper third, author bottom, accurate exact wording no other text. Entirely original composition without existing cover imitation.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 1,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "608f08b7-7aeb-4411-9c10-35576122d97a",
+      "title": "Antony and Cleopatra",
+      "author": "William Shakespeare",
+      "file": "apps/web/public/images/catalog-artwork/antony-and-cleopatra-20261115.webp",
+      "prompt": "Create an original premium illustrated literary book cover, fullbleed flat front art vertical2:3 portrait1024x1536, no mockup no logos. Exact large elegant legible title \"ANTONY AND CLEOPATRA\" and author \"WILLIAM SHAKESPEARE\". A magnificent ancient Egyptian royal barge with deep purple silk sail and golden carved prow glides along the Nile at sunset, palace columns and palms on riverbank, lotus flowers foreground, two small dignified adult figures in classical royal garments standing far apart on deck. Lush dramatic historical painting, atmosphere of romance empire and fate, no nudity or violence. Deep amethyst and lapis blue with molten sunset amber and gold, finely textured ornate details and cinematic perspective. Title upper third with strong cream serif lettering, author bottom. Original public-domain literary interpretation, no film actor likeness or existing cover copying, no additional words.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 1,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "282428c2-d520-41a1-b558-ad6d92128ffe",
+      "title": "An Ideal Husband",
+      "author": "Oscar Wilde",
+      "file": "apps/web/public/images/catalog-artwork/an-ideal-husband-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: An exquisite late-Victorian London drawing room with a sealed ivory letter and elegant white orchid on a polished table, tall windows reveal Parliament and the Thames in dusky blue distance. Warm interior lamplight, sophisticated social comedy and secret correspondence. Style: refined original editorial illustration, tactile gouache and fine screenprinted grain, richly layered composition appealing to teen and adult readers. Palette: midnight blue, warm ivory, antique gold, orchid white. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"AN IDEAL HUSBAND\" and exact author \"OSCAR WILDE\". Long title may be arranged in balanced lines, with \"AND OTHER STORIES\" smaller. Keep text inside generous safe margins, readable at thumbnail scale. No other words, including on letters and diagrams. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "edit_prompt": "Edit this book cover only to remove the complete erroneous subtitle line \"AND OTHER STORIES\" beneath the main title. Fill that text area seamlessly with its surrounding illustrated background. Keep the exact main title \"AN IDEAL HUSBAND\", author \"OSCAR WILDE\", composition, colors and illustration otherwise unchanged. No replacement subtitle or additional text. Preserve portrait1024x1536.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 10,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "638b6926-5703-44c2-b937-a939665211fa",
+      "title": "A Woman of No Importance",
+      "author": "Oscar Wilde",
+      "file": "apps/web/public/images/catalog-artwork/a-woman-of-no-importance-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: An elegant English country estate garden at late afternoon, an ornate open folding fan rests on a stone balustrade framed by climbing roses; distant manor windows and graceful fountain beyond. Quiet social tension and wit expressed through gardens and personal objects. Style: refined original editorial illustration, tactile gouache and fine screenprinted grain, richly layered composition appealing to teen and adult readers. Palette: dusty rose, sage green, cream, muted burgundy. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"A WOMAN OF NO IMPORTANCE\" and exact author \"OSCAR WILDE\". Long title may be arranged in balanced lines, with \"AND OTHER STORIES\" smaller. Keep text inside generous safe margins, readable at thumbnail scale. No other words, including on letters and diagrams. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "edit_prompt": "Edit this book cover only to remove the complete erroneous subtitle line \"AND OTHER STORIES\" beneath the main title. Fill that text area seamlessly with its surrounding illustrated background. Keep the exact main title \"A WOMAN OF NO IMPORTANCE\", author \"OSCAR WILDE\", composition, colors and illustration otherwise unchanged. No replacement subtitle or additional text. Preserve portrait1024x1536.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 10,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "9d9fd5f3-3589-4664-8f0f-5b33fbe26ec3",
+      "title": "Lord Arthur Savile’s Crime and Other Stories",
+      "author": "Oscar Wilde",
+      "file": "apps/web/public/images/catalog-artwork/lord-arthur-saviles-crime-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original literary book cover for an English learning library. Create one finished full-bleed vertical 2:3 cover, 1024x1536. Scene: A curious Victorian mystery still life: a white evening glove laid beside an illustrated palmistry diagram and a small brass pocket watch, a tall grandfather clock in the dim paneled background, theatrical moonlight and subtle humor. No violence, no injury, symbolic mystery only. Style: refined original editorial illustration, tactile gouache and fine screenprinted grain, richly layered composition appealing to teen and adult readers. Palette: deep plum, antique gold, pale cream, forest green. Beautiful clearly legible large literary serif typography integrated into intentional negative space. Render exact title \"LORD ARTHUR SAVILE’S CRIME AND OTHER STORIES\" and exact author \"OSCAR WILDE\". Long title may be arranged in balanced lines, with \"AND OTHER STORIES\" smaller. Keep text inside generous safe margins, readable at thumbnail scale. No other words, including on letters and diagrams. Flat artwork filling canvas; no mockup, no borders, no publisher logos, no watermark. Original interpretation, do not copy an existing edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 10,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "392772de-139e-41de-bd8d-aaac0b5a4304",
+      "title": "The Wisdom of Father Brown",
+      "author": "G. K. Chesterton",
+      "file": "apps/web/public/images/catalog-artwork/the-wisdom-of-father-brown-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. A small humble early twentieth century English priest in a black cassock and rounded hat, seen from behind carrying a closed umbrella, pausing before a mysterious half-open oak doorway in a quiet British village at blue twilight. A warm lantern illuminates old stone walls, winding cobblestones and subtle clues. Thoughtful detective mystery, deep cobalt, warm amber and muted chestnut. Sophisticated painterly editorial detail and cinematic lighting, carefully crafted composition appealing to teen and adult English learners, strong thumbnail legibility. Large impeccably spelled refined title typography \"THE WISDOM OF FATHER BROWN\" across upper third; smaller precisely spelled author typography \"G. K. CHESTERTON\" near bottom. Preserve author accents. Generous safe margins, high text contrast. Exact title and author only. No extra text, logos, watermark, badges, borders, physical book mockup, recognizable adaptation designs or actor likenesses.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 27,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "84393887-b268-4dd5-9c37-b16666771059",
+      "title": "Lord Jim",
+      "author": "Joseph Conrad",
+      "file": "apps/web/public/images/catalog-artwork/lord-jim-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. A towering nineteenth century merchant sailing ship anchored in a misty tropical harbor, immense dark rigging rising against a luminous monsoon sky. In foreground a solitary young merchant seaman seen from behind on a wooden jetty, white shirt catching the light, distant palm-lined hills and water reflections. Moral courage and haunting uncertainty, maritime literary grandeur, dark turquoise, storm slate and pale gold. Sophisticated painterly editorial detail and cinematic lighting, carefully crafted composition appealing to teen and adult English learners, strong thumbnail legibility. Large impeccably spelled refined title typography \"LORD JIM\" across upper third; smaller precisely spelled author typography \"JOSEPH CONRAD\" near bottom. Preserve author accents. Generous safe margins, high text contrast. Exact title and author only. No extra text, logos, watermark, badges, borders, physical book mockup, recognizable adaptation designs or actor likenesses.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 44,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "1caae460-89ae-428a-a53f-20a1f4b50e79",
+      "title": "Lost Illusions",
+      "author": "Honoré de Balzac",
+      "file": "apps/web/public/images/catalog-artwork/lost-illusions-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: learner-facing classic book cover in a streaming-style book catalog. Create an ORIGINAL premium full-bleed vertical 2:3 illustrated cover, flat artwork only. An atmospheric nineteenth century Paris print shop at night, a beautiful old iron printing press, freshly printed sheets and ink-stained movable type in foreground, a tall window revealing Paris rooftops and warm gas lamps. A solitary ambitious young writer silhouette near the window. Literary ambition and disillusionment, tactile ink black, warm paper cream, burnt amber and rich gold. Sophisticated painterly editorial detail and cinematic lighting, carefully crafted composition appealing to teen and adult English learners, strong thumbnail legibility. Large impeccably spelled refined title typography \"LOST ILLUSIONS\" across upper third; smaller precisely spelled author typography \"HONORÉ DE BALZAC\" near bottom. Preserve author accents. Generous safe margins, high text contrast. Exact title and author only. No extra text, logos, watermark, badges, borders, physical book mockup, recognizable adaptation designs or actor likenesses.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 32,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "a1400815-1c2a-4fae-a966-cf449f0fd043",
+      "title": "Far from the Madding Crowd",
+      "author": "Thomas Hardy",
+      "file": "apps/web/public/images/catalog-artwork/far-from-the-madding-crowd-20261115.webp",
+      "prompt": "Create one premium original complete book cover, fullbleed vertical2:3. A magnificent English pastoral landscape, a weathered stone sheep barn, rolling Wessex pasture, a tiny flock of sheep and a scarlet cloak draped over a wooden fence beneath a sweeping late-summer sky. Golden wheat, sage green, blue shadow and vermilion. Contemporary editorial gouache with exquisite printmaking texture, rich painterly light and a striking composition that reads well at thumbnail size. Appeal to teenage and adult English readers. Large beautiful literary serif title EXACTLY 'FAR FROM THE MADDING CROWD' in upper third, smaller author EXACTLY 'THOMAS HARDY' at bottom with generous safe margins. Flat front cover artwork only. No book mockup, logos, border, watermark or extra text. Original scene, no imitation of any commercial edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 73,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "ddde97fa-6653-479d-b0c7-44f6f5730444",
+      "title": "The Mill on the Floss",
+      "author": "George Eliot",
+      "file": "apps/web/public/images/catalog-artwork/the-mill-on-the-floss-20261115.webp",
+      "prompt": "Create one premium original complete book cover, fullbleed vertical2:3. An old brick watermill on a deep flowing English river, great wooden wheel reflected in still water, willows and a forgotten book resting open on the bank, clouds reflected overhead. Luminous river turquoise, russet brick, ink navy and warm cream. No figures. Contemporary editorial gouache with exquisite printmaking texture, rich painterly light and a striking composition that reads well at thumbnail size. Appeal to teenage and adult English readers. Large beautiful literary serif title EXACTLY 'THE MILL ON THE FLOSS' in upper third, smaller author EXACTLY 'GEORGE ELIOT' at bottom with generous safe margins. Flat front cover artwork only. No book mockup, logos, border, watermark or extra text. Original scene, no imitation of any commercial edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 40,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "cc800bb4-eeac-49d8-a4ab-f65ebe1fc7ab",
+      "title": "Household Tales",
+      "author": "Jacob Grimm",
+      "file": "apps/web/public/images/catalog-artwork/household-tales-20261115.webp",
+      "prompt": "Create one premium original complete book cover, fullbleed vertical2:3. An enchanted deep European forest forming an elaborate arch around a distant warmly lit cottage, moonlight, tiny woodland creatures, a rustic golden key and an apple half-hidden among moss and ferns. Jewel greens, midnight indigo and luminous gold, sophisticated folklore atmosphere. No adapted character designs. Contemporary editorial gouache with exquisite printmaking texture, rich painterly light and a striking composition that reads well at thumbnail size. Appeal to teenage and adult English readers. Large beautiful literary serif title EXACTLY 'HOUSEHOLD TALES' in upper third, smaller author EXACTLY 'JACOB GRIMM' at bottom with generous safe margins. Flat front cover artwork only. No book mockup, logos, border, watermark or extra text. Original scene, no imitation of any commercial edition.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-author-popularity",
+      "weekly_author_rank": 55,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
+    },
+    {
+      "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
+      "title": "Winnie-the-Pooh",
+      "author": "A. A. Milne",
+      "file": "apps/web/public/images/catalog-artwork/winnie-the-pooh-20261115.webp",
+      "prompt": "Use case: illustration-story. Asset type: original learner-facing literary book cover for an English classic in a streaming-style catalog. Create a premium full-bleed vertical 2:3 illustrated cover. A rustic earthenware honey jar with a wooden dipper rests on an old mossy tree stump beside a quiet winding English woodland path, wildflowers and ferns in the foreground, warm shafts of sunlight filtering through tall leafy trees, soft golden forest glade in the distance. Gentle literary wonder, warmth and discovery. Sophisticated original painterly editorial illustration, rich forest green, honey amber, soft cream and wildflower blue, tactile details, cinematic natural light, memorable composition readable at thumbnail size. Large beautifully legible refined title typography at upper third, exactly \"WINNIE-THE-POOH\". Small author typography near bottom, exactly \"A.A.MILNE\". Exact title and author only. Generous safe margins and high text contrast. No people, no characters, no bears, no animals, no franchise graphics, no recognizable adaptation elements, no logos, watermarks, badges, extra text, borders or physical book mockup. Flat original cover artwork.",
+      "created_on": "2026-11-15",
+      "source_statistics_date": "2026-11-13",
+      "selection_basis": "weekly-and-monthly-book-popularity",
+      "weekly_rank": 73,
+      "monthly_rank": 81,
+      "popularity_source": "https://www.gutenberg.org/browse/scores/top"
     }
   ],
   "failed_titles": [
+    "The Wonderful Wizard of Oz"
+  ],
+  "updated_on": "2026-11-15",
+  "previous_generation_failures": [
     "The Wonderful Wizard of Oz",
     "Winnie-the-Pooh"
-  ]
+  ],
+  "ranked_book_coverage": {
+    "audited_on": "2026-11-15",
+    "source": "https://www.gutenberg.org/browse/scores/top",
+    "source_statistics_date": "2026-11-13",
+    "definition": "Union of BOOKS last7 and last30 Top100; author charts excluded. Alternate editions of same work accepted only with title/work/author identity. Collections and contained works require separate review.",
+    "catalog_rows": 401,
+    "catalog_published": 240,
+    "overall_status": "partial_blocked",
+    "published_books": [
+      {
+        "id": "66b084a0-72a1-414a-98ea-3c27308772fc",
+        "title": "A Christmas Carol",
+        "author": "Charles Dickens",
+        "source": "standard_ebooks",
+        "source_id": "charles-dickens/a-christmas-carol",
+        "ranks": [
+          {
+            "pg_id": "46",
+            "listing": "A Christmas Carol in Prose; Being a Ghost Story of Christmas by Charles Dickens",
+            "rank_7": 18,
+            "rank_30": 28
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "b7706416-107f-4758-9402-f90603c7310c",
+        "title": "A Study in Scarlet",
+        "author": "Arthur Conan Doyle",
+        "source": "standard_ebooks",
+        "source_id": "arthur-conan-doyle/a-study-in-scarlet",
+        "ranks": [
+          {
+            "pg_id": "244",
+            "listing": "A Study in Scarlet by Arthur Conan Doyle",
+            "rank_7": 76,
+            "rank_30": 79
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "c2db1c21-f462-4e86-bf2a-d36edcd89808",
+        "title": "Anna Karenina",
+        "author": "Leo Tolstoy",
+        "source": "standard_ebooks",
+        "source_id": "leo-tolstoy/anna-karenina/constance-garnett",
+        "ranks": [
+          {
+            "pg_id": "1399",
+            "listing": "Anna Karenina by graf Leo Tolstoy",
+            "rank_7": 81,
+            "rank_30": 83
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+        "title": "Anne of Green Gables",
+        "author": "L. M. Montgomery",
+        "source": "standard_ebooks",
+        "source_id": "l-m-montgomery/anne-of-green-gables",
+        "ranks": [
+          {
+            "pg_id": "45",
+            "listing": "Anne of Green Gables by L. M.  Montgomery",
+            "rank_7": 37,
+            "rank_30": 41
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "cc1086b0-6a2d-425b-8e73-bb2706484e97",
+        "title": "Cranford",
+        "author": "Elizabeth Gaskell",
+        "source": "standard_ebooks",
+        "source_id": "elizabeth-gaskell/cranford",
+        "ranks": [
+          {
+            "pg_id": "394",
+            "listing": "Cranford by Elizabeth Cleghorn Gaskell",
+            "rank_7": 35,
+            "rank_30": 38
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
+        "title": "Don Quixote",
+        "author": "Miguel de Cervantes Saavedra",
+        "source": "standard_ebooks",
+        "source_id": "miguel-de-cervantes-saavedra/don-quixote/john-ormsby",
+        "ranks": [
+          {
+            "pg_id": "2000",
+            "listing": "Don Quijote by Miguel de Cervantes Saavedra",
+            "rank_7": 78,
+            "rank_30": 88
+          },
+          {
+            "pg_id": "996",
+            "listing": "Don Quixote by Miguel de Cervantes Saavedra",
+            "rank_7": 86,
+            "rank_30": 85
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "6affede9-b6c0-40c9-ac56-8909f692d701",
+        "title": "Dubliners",
+        "author": "James Joyce",
+        "source": "standard_ebooks",
+        "source_id": "james-joyce/dubliners",
+        "ranks": [
+          {
+            "pg_id": "2814",
+            "listing": "Dubliners by James Joyce",
+            "rank_7": 94,
+            "rank_30": 93
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
+        "title": "Great Expectations",
+        "author": "Charles Dickens",
+        "source": "standard_ebooks",
+        "source_id": "charles-dickens/great-expectations",
+        "ranks": [
+          {
+            "pg_id": "1400",
+            "listing": "Great Expectations by Charles Dickens",
+            "rank_7": 21,
+            "rank_30": 19
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "31c64cfe-8fcf-413d-9ce0-7d04044277ab",
+        "title": "Gulliver’s Travels",
+        "author": "Jonathan Swift",
+        "source": "standard_ebooks",
+        "source_id": "jonathan-swift/gullivers-travels",
+        "ranks": [
+          {
+            "pg_id": "829",
+            "listing": "Gulliver's Travels into Several Remote Nations of the World by Jonathan Swift",
+            "rank_7": 85,
+            "rank_30": 80
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "2ee87d41-2fd1-4017-9156-d5c861d17b1b",
+        "title": "Les Misérables",
+        "author": "Victor Hugo",
+        "source": "standard_ebooks",
+        "source_id": "victor-hugo/les-miserables/isabel-f-hapgood",
+        "ranks": [
+          {
+            "pg_id": "135",
+            "listing": "Les Misérables by Victor Hugo",
+            "rank_7": 62,
+            "rank_30": 74
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "40b74f64-c3bc-4a95-9e52-3b19c9d77ee9",
+        "title": "Leviathan",
+        "author": "Thomas Hobbes",
+        "source": "standard_ebooks",
+        "source_id": "thomas-hobbes/leviathan",
+        "ranks": [
+          {
+            "pg_id": "3207",
+            "listing": "Leviathan by Thomas Hobbes",
+            "rank_7": 41,
+            "rank_30": 36
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "79dd722e-ed1b-4b8b-a977-cbb4ecc058ee",
+        "title": "Peter and Wendy",
+        "author": "J. M. Barrie",
+        "source": "standard_ebooks",
+        "source_id": "j-m-barrie/peter-and-wendy",
+        "ranks": [
+          {
+            "pg_id": "16",
+            "listing": "Peter Pan : by J. M.  Barrie",
+            "rank_7": 68,
+            "rank_30": 71
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "0aa30fe1-f1b3-4f48-8777-e431b130f920",
+        "title": "The Adventures of Huckleberry Finn",
+        "author": "Mark Twain",
+        "source": "standard_ebooks",
+        "source_id": "mark-twain/the-adventures-of-huckleberry-finn",
+        "ranks": [
+          {
+            "pg_id": "76",
+            "listing": "Adventures of Huckleberry Finn by Mark Twain",
+            "rank_7": 38,
+            "rank_30": 39
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "3ad17074-9702-47dc-9271-2c07508a429c",
+        "title": "The Adventures of Tom Sawyer",
+        "author": "Mark Twain",
+        "source": "standard_ebooks",
+        "source_id": "mark-twain/the-adventures-of-tom-sawyer",
+        "ranks": [
+          {
+            "pg_id": "74",
+            "listing": "The Adventures of Tom Sawyer, Complete by Mark Twain",
+            "rank_7": 25,
+            "rank_30": 26
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "e086d401-26c7-4625-8164-f1b72bde59ba",
+        "title": "The Blue Castle",
+        "author": "L. M. Montgomery",
+        "source": "standard_ebooks",
+        "source_id": "l-m-montgomery/the-blue-castle",
+        "ranks": [
+          {
+            "pg_id": "67979",
+            "listing": "The Blue Castle: a novel by L. M.  Montgomery",
+            "rank_7": 30,
+            "rank_30": 32
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "c4394931-79a4-416f-b083-68a2cef5ded8",
+        "title": "The Call of the Wild",
+        "author": "Jack London",
+        "source": "standard_ebooks",
+        "source_id": "jack-london/the-call-of-the-wild",
+        "ranks": [
+          {
+            "pg_id": "215",
+            "listing": "The call of the wild by Jack London",
+            "rank_7": 99
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "081c63b7-c6f4-4c77-bf4f-fd55b08a734e",
+        "title": "The Odyssey",
+        "author": "Homer",
+        "source": "standard_ebooks",
+        "source_id": "homer/the-odyssey/william-cullen-bryant",
+        "ranks": [
+          {
+            "pg_id": "1727",
+            "listing": "The Odyssey by Homer",
+            "rank_7": 31,
+            "rank_30": 34
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "5dc12236-88c4-4bae-a8da-5babf31a7350",
+        "title": "The Time Machine",
+        "author": "H. G. Wells",
+        "source": "standard_ebooks",
+        "source_id": "h-g-wells/the-time-machine",
+        "ranks": [
+          {
+            "pg_id": "35",
+            "listing": "The Time Machine by H. G.  Wells",
+            "rank_7": 40,
+            "rank_30": 44
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "daac06f6-8050-4b7c-876c-b9e779ba7d48",
+        "title": "The Wonderful Wizard of Oz",
+        "author": "L. Frank Baum",
+        "source": "standard_ebooks",
+        "source_id": "l-frank-baum/the-wonderful-wizard-of-oz",
+        "ranks": [
+          {
+            "pg_id": "55",
+            "listing": "The Wonderful Wizard of Oz by L. Frank  Baum",
+            "rank_7": 32,
+            "rank_30": 37
+          }
+        ],
+        "artwork_status": "generation_rejected"
+      },
+      {
+        "id": "8ac2ce0e-3762-4cf6-9b50-ff1eaaff0611",
+        "title": "Thus Spake Zarathustra",
+        "author": "Friedrich Nietzsche",
+        "source": "standard_ebooks",
+        "source_id": "friedrich-nietzsche/thus-spake-zarathustra/thomas-common",
+        "ranks": [
+          {
+            "pg_id": "1998",
+            "listing": "Thus Spake Zarathustra: A Book for All and None by Friedrich Wilhelm Nietzsche",
+            "rank_7": 57,
+            "rank_30": 60
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "1486c4cb-0ac1-4147-8984-7607c1c525ee",
+        "title": "Tractatus Logico-Philosophicus",
+        "author": "Ludwig Wittgenstein",
+        "source": "standard_ebooks",
+        "source_id": "ludwig-wittgenstein/tractatus-logico-philosophicus/c-k-ogden",
+        "ranks": [
+          {
+            "pg_id": "5740",
+            "listing": "Tractatus Logico-Philosophicus by Ludwig Wittgenstein",
+            "rank_7": 80,
+            "rank_30": 77
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "a545d48b-7ce5-49c1-8ea1-f1f61e33595e",
+        "title": "Treasure Island",
+        "author": "Robert Louis Stevenson",
+        "source": "standard_ebooks",
+        "source_id": "robert-louis-stevenson/treasure-island",
+        "ranks": [
+          {
+            "pg_id": "120",
+            "listing": "Treasure Island by Robert Louis Stevenson",
+            "rank_7": 43,
+            "rank_30": 40
+          }
+        ],
+        "artwork_status": "generated"
+      },
+      {
+        "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
+        "title": "Winnie-the-Pooh",
+        "author": "A. A. Milne",
+        "source": "standard_ebooks",
+        "source_id": "a-a-milne/winnie-the-pooh",
+        "ranks": [
+          {
+            "pg_id": "67098",
+            "listing": "Winnie-the-Pooh by A. A.  Milne",
+            "rank_7": 73,
+            "rank_30": 81
+          }
+        ],
+        "artwork_status": "generated"
+      }
+    ],
+    "nonpublished_books": [
+      {
+        "id": "9edbadb7-5af4-4995-b7da-3220a79828b1",
+        "title": "Adventures of Huckleberry Finn",
+        "author": "Mark Twain",
+        "status": "archived",
+        "ranks": [
+          {
+            "pg_id": "76",
+            "listing": "Adventures of Huckleberry Finn by Mark Twain",
+            "rank_7": 38,
+            "rank_30": 39
+          }
+        ]
+      },
+      {
+        "id": "082c6916-c69d-4c80-bdd0-8e4015018799",
+        "title": "Alice’s Adventures in Wonderland",
+        "author": "Lewis Carroll",
+        "status": "archived",
+        "ranks": [
+          {
+            "pg_id": "11",
+            "listing": "Alice's Adventures in Wonderland by Lewis Carroll",
+            "rank_7": 4,
+            "rank_30": 4
+          }
+        ]
+      },
+      {
+        "id": "9b5ac884-380f-42dd-916d-6505c5865899",
+        "title": "Beowulf",
+        "author": null,
+        "status": "archived",
+        "ranks": [
+          {
+            "pg_id": "16328",
+            "listing": "Beowulf: An Anglo-Saxon Epic Poem",
+            "rank_7": 55,
+            "rank_30": 55
+          }
+        ]
+      },
+      {
+        "id": "78d8ad7d-90c1-4179-821c-dddcf19eea14",
+        "title": "Crime and Punishment",
+        "author": "Fyodor Dostoevsky",
+        "status": "archived",
+        "ranks": [
+          {
+            "pg_id": "2554",
+            "listing": "Crime and Punishment by Fyodor Dostoyevsky",
+            "rank_7": 20,
+            "rank_30": 16
+          }
+        ]
+      },
+      {
+        "id": "aed79ac7-8f2f-4a52-affe-ed1d8b99a670",
+        "title": "Notes from Underground",
+        "author": "Fyodor Dostoevsky",
+        "status": "archived",
+        "ranks": [
+          {
+            "pg_id": "600",
+            "listing": "Notes from the Underground by Fyodor Dostoyevsky",
+            "rank_7": 91,
+            "rank_30": 99
+          }
+        ]
+      },
+      {
+        "id": "ac506006-6147-4d23-8dba-72698eb7e9ae",
+        "title": "Pride and Prejudice",
+        "author": "Jane Austen",
+        "status": "ready",
+        "ranks": [
+          {
+            "pg_id": "1342",
+            "listing": "Pride and Prejudice by Jane Austen",
+            "rank_7": 1,
+            "rank_30": 1
+          }
+        ]
+      },
+      {
+        "id": "8b081b58-c0aa-4451-88b3-04768226ee04",
+        "title": "Romeo and Juliet",
+        "author": "William Shakespeare",
+        "status": "archived",
+        "ranks": [
+          {
+            "pg_id": "1513",
+            "listing": "Romeo and Juliet by William Shakespeare",
+            "rank_7": 9,
+            "rank_30": 9
+          }
+        ]
+      },
+      {
+        "id": "3a27b0e4-45a5-42f4-9d73-c2efcc441362",
+        "title": "The Divine Comedy",
+        "author": "Dante Alighieri",
+        "status": "ready",
+        "ranks": [
+          {
+            "pg_id": "8800",
+            "listing": "The divine comedy by Dante Alighieri",
+            "rank_7": 92,
+            "rank_30": 91
+          }
+        ]
+      },
+      {
+        "id": "2ce1b58a-1418-475c-90a8-ff33193781b9",
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "status": "archived",
+        "ranks": [
+          {
+            "pg_id": "64317",
+            "listing": "The Great Gatsby by F. Scott  Fitzgerald",
+            "rank_7": 12,
+            "rank_30": 14
+          }
+        ]
+      },
+      {
+        "id": "6636d829-0120-483d-b7ae-8aea25c10afb",
+        "title": "The Wealth of Nations",
+        "author": "Adam Smith",
+        "status": "ready",
+        "ranks": [
+          {
+            "pg_id": "3300",
+            "listing": "An Inquiry into the Nature and Causes of the Wealth of Nations by Adam Smith",
+            "rank_7": 65,
+            "rank_30": 70
+          }
+        ]
+      },
+      {
+        "id": "fa65783d-83f2-4707-a36a-3fca73e7c00f",
+        "title": "Through the Looking-Glass",
+        "author": "Lewis Carroll",
+        "status": "ready",
+        "ranks": [
+          {
+            "pg_id": "12",
+            "listing": "Through the Looking-Glass by Lewis Carroll",
+            "rank_7": 83,
+            "rank_30": 92
+          }
+        ]
+      },
+      {
+        "id": "9124af41-6254-4b6e-b921-3c7a74cc4b97",
+        "title": "Twenty Years After",
+        "author": "Alexandre Dumas",
+        "status": "ready",
+        "ranks": [
+          {
+            "pg_id": "1259",
+            "listing": "Twenty years after by Alexandre Dumas and Auguste Maquet",
+            "rank_7": 49,
+            "rank_30": 50
+          }
+        ]
+      }
+    ],
+    "collection_and_identity_notes": [
+      {
+        "platform_title": "Household Tales",
+        "author": "Jacob Grimm",
+        "ranked_pg_id": "2591",
+        "rank_7": 47,
+        "rank_30": 48,
+        "recommendation": "Same Grimm collection lineage but different selection/translation. Existing artwork already present. Treat collection-equivalent separately; confirm content overlap before marking whole work exact-ranked."
+      },
+      {
+        "platform_title": "Dialogues",
+        "author": "Plato",
+        "ranked_pg_id": "1497",
+        "rank_7": 56,
+        "rank_30": 58,
+        "recommendation": "Do not equate Dialogues and The Republic by author alone. Verify table of contents includes Republic and suitable work extent; otherwise not ranked work."
+      },
+      {
+        "platform_title": "Two Treatises of Government",
+        "author": "John Locke",
+        "status": "ready",
+        "ranked_pg_id": "7370",
+        "rank_7": 70,
+        "rank_30": 65,
+        "recommendation": "Second Treatise is contained in Two Treatises, not identical title/extent. Content verification can permit contained-ranked-work classification, not exact work identity."
+      },
+      {
+        "platform_title": "Discourses",
+        "author": "Epictetus",
+        "status": "ready",
+        "ranked_pg_id": "45109",
+        "rank_7": 93,
+        "rank_30": 96,
+        "recommendation": "Enchiridion and Discourses distinct works; inspect contents only if claiming compilation inclusion."
+      },
+      {
+        "platform_title": "Individual William Shakespeare plays and Poetry",
+        "ranked_pg_ids": [
+          "100",
+          "49008"
+        ],
+        "recommendation": "Complete Works and Cambridge Vol8 cannot make every individual Shakespeare play a ranked book. Author rank and anthology rank must remain separate."
+      },
+      {
+        "platform_title": "An Autobiography",
+        "author": "Theodore Roosevelt",
+        "ranked_pg_id": "20203",
+        "recommendation": "Reject false positive. Ranked autobiography author Benjamin Franklin differs."
+      },
+      {
+        "platform_title": "The Princess and the Goblin",
+        "author": "George MacDonald",
+        "ranked_pg_id": "1232",
+        "recommendation": "Reject prefix false positive. The Prince is Machiavelli."
+      }
+    ],
+    "ranking_snapshot": [
+      {
+        "days": 7,
+        "rank": 1,
+        "pg_id": "1342",
+        "listing": "Pride and Prejudice by Jane Austen",
+        "confirmed_platform_rows": [
+          {
+            "id": "ac506006-6147-4d23-8dba-72698eb7e9ae",
+            "title": "Pride and Prejudice",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 2,
+        "pg_id": "84",
+        "listing": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 3,
+        "pg_id": "2701",
+        "listing": "Moby Dick; Or, The Whale by Herman Melville",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 4,
+        "pg_id": "11",
+        "listing": "Alice's Adventures in Wonderland by Lewis Carroll",
+        "confirmed_platform_rows": [
+          {
+            "id": "082c6916-c69d-4c80-bdd0-8e4015018799",
+            "title": "Alice’s Adventures in Wonderland",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 5,
+        "pg_id": "1661",
+        "listing": "The Adventures of Sherlock Holmes by Arthur Conan Doyle",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 6,
+        "pg_id": "345",
+        "listing": "Dracula by Bram Stoker",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 7,
+        "pg_id": "98",
+        "listing": "A Tale of Two Cities by Charles Dickens",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 8,
+        "pg_id": "100",
+        "listing": "The Complete Works of William Shakespeare by William Shakespeare",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 9,
+        "pg_id": "1513",
+        "listing": "Romeo and Juliet by William Shakespeare",
+        "confirmed_platform_rows": [
+          {
+            "id": "8b081b58-c0aa-4451-88b3-04768226ee04",
+            "title": "Romeo and Juliet",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 10,
+        "pg_id": "145",
+        "listing": "Middlemarch by George Eliot",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 11,
+        "pg_id": "174",
+        "listing": "The Picture of Dorian Gray by Oscar Wilde",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 12,
+        "pg_id": "64317",
+        "listing": "The Great Gatsby by F. Scott  Fitzgerald",
+        "confirmed_platform_rows": [
+          {
+            "id": "2ce1b58a-1418-475c-90a8-ff33193781b9",
+            "title": "The Great Gatsby",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 13,
+        "pg_id": "43",
+        "listing": "The strange case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 14,
+        "pg_id": "1260",
+        "listing": "Jane Eyre: An Autobiography by Charlotte Brontë",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 15,
+        "pg_id": "1232",
+        "listing": "The Prince by Niccolò Machiavelli",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 16,
+        "pg_id": "5200",
+        "listing": "Metamorphosis by Franz Kafka",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 17,
+        "pg_id": "205",
+        "listing": "Walden, and On The Duty Of Civil Disobedience by Henry David Thoreau",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 18,
+        "pg_id": "46",
+        "listing": "A Christmas Carol in Prose; Being a Ghost Story of Christmas by Charles Dickens",
+        "confirmed_platform_rows": [
+          {
+            "id": "66b084a0-72a1-414a-98ea-3c27308772fc",
+            "title": "A Christmas Carol",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 19,
+        "pg_id": "2600",
+        "listing": "War and Peace by graf Leo Tolstoy",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 20,
+        "pg_id": "2554",
+        "listing": "Crime and Punishment by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [
+          {
+            "id": "78d8ad7d-90c1-4179-821c-dddcf19eea14",
+            "title": "Crime and Punishment",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 21,
+        "pg_id": "1400",
+        "listing": "Great Expectations by Charles Dickens",
+        "confirmed_platform_rows": [
+          {
+            "id": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
+            "title": "Great Expectations",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 22,
+        "pg_id": "2680",
+        "listing": "Meditations by Emperor of Rome Marcus Aurelius",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 23,
+        "pg_id": "1184",
+        "listing": "The Count of Monte Cristo by Alexandre Dumas and Auguste Maquet",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 24,
+        "pg_id": "2641",
+        "listing": "A Room with a View by E. M.  Forster",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 25,
+        "pg_id": "74",
+        "listing": "The Adventures of Tom Sawyer, Complete by Mark Twain",
+        "confirmed_platform_rows": [
+          {
+            "id": "3ad17074-9702-47dc-9271-2c07508a429c",
+            "title": "The Adventures of Tom Sawyer",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 26,
+        "pg_id": "37106",
+        "listing": "Little Women; Or, Meg, Jo, Beth, and Amy by Louisa May Alcott",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 27,
+        "pg_id": "1952",
+        "listing": "The Yellow Wallpaper by Charlotte Perkins Gilman",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 28,
+        "pg_id": "844",
+        "listing": "The Importance of Being Earnest: A Trivial Comedy for Serious People by Oscar Wilde",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 29,
+        "pg_id": "768",
+        "listing": "Wuthering Heights by Emily Brontë",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 30,
+        "pg_id": "67979",
+        "listing": "The Blue Castle: a novel by L. M.  Montgomery",
+        "confirmed_platform_rows": [
+          {
+            "id": "e086d401-26c7-4625-8164-f1b72bde59ba",
+            "title": "The Blue Castle",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 31,
+        "pg_id": "1727",
+        "listing": "The Odyssey by Homer",
+        "confirmed_platform_rows": [
+          {
+            "id": "081c63b7-c6f4-4c77-bf4f-fd55b08a734e",
+            "title": "The Odyssey",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 32,
+        "pg_id": "55",
+        "listing": "The Wonderful Wizard of Oz by L. Frank  Baum",
+        "confirmed_platform_rows": [
+          {
+            "id": "daac06f6-8050-4b7c-876c-b9e779ba7d48",
+            "title": "The Wonderful Wizard of Oz",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 33,
+        "pg_id": "1080",
+        "listing": "A Modest Proposal by Jonathan Swift",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 34,
+        "pg_id": "16389",
+        "listing": "The Enchanted April by Elizabeth Von Arnim",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 35,
+        "pg_id": "394",
+        "listing": "Cranford by Elizabeth Cleghorn Gaskell",
+        "confirmed_platform_rows": [
+          {
+            "id": "cc1086b0-6a2d-425b-8e73-bb2706484e97",
+            "title": "Cranford",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 36,
+        "pg_id": "2542",
+        "listing": "A Doll's House : a play by Henrik Ibsen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 37,
+        "pg_id": "45",
+        "listing": "Anne of Green Gables by L. M.  Montgomery",
+        "confirmed_platform_rows": [
+          {
+            "id": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+            "title": "Anne of Green Gables",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 38,
+        "pg_id": "76",
+        "listing": "Adventures of Huckleberry Finn by Mark Twain",
+        "confirmed_platform_rows": [
+          {
+            "id": "0aa30fe1-f1b3-4f48-8777-e431b130f920",
+            "title": "The Adventures of Huckleberry Finn",
+            "status": "published"
+          },
+          {
+            "id": "9edbadb7-5af4-4995-b7da-3220a79828b1",
+            "title": "Adventures of Huckleberry Finn",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 39,
+        "pg_id": "2160",
+        "listing": "The Expedition of Humphry Clinker by T.  Smollett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 40,
+        "pg_id": "35",
+        "listing": "The Time Machine by H. G.  Wells",
+        "confirmed_platform_rows": [
+          {
+            "id": "5dc12236-88c4-4bae-a8da-5babf31a7350",
+            "title": "The Time Machine",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 41,
+        "pg_id": "3207",
+        "listing": "Leviathan by Thomas Hobbes",
+        "confirmed_platform_rows": [
+          {
+            "id": "40b74f64-c3bc-4a95-9e52-3b19c9d77ee9",
+            "title": "Leviathan",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 42,
+        "pg_id": "6593",
+        "listing": "History of Tom Jones, a Foundling by Henry Fielding",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 43,
+        "pg_id": "120",
+        "listing": "Treasure Island by Robert Louis Stevenson",
+        "confirmed_platform_rows": [
+          {
+            "id": "a545d48b-7ce5-49c1-8ea1-f1f61e33595e",
+            "title": "Treasure Island",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 44,
+        "pg_id": "6761",
+        "listing": "The Adventures of Ferdinand Count Fathom — Complete by T.  Smollett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 45,
+        "pg_id": "4300",
+        "listing": "Ulysses by James Joyce",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 46,
+        "pg_id": "25344",
+        "listing": "The Scarlet Letter by Nathaniel Hawthorne",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 47,
+        "pg_id": "2591",
+        "listing": "Grimms' Fairy Tales by Jacob Grimm and Wilhelm Grimm",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 48,
+        "pg_id": "4085",
+        "listing": "The Adventures of Roderick Random by T.  Smollett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 49,
+        "pg_id": "1259",
+        "listing": "Twenty years after by Alexandre Dumas and Auguste Maquet",
+        "confirmed_platform_rows": [
+          {
+            "id": "9124af41-6254-4b6e-b921-3c7a74cc4b97",
+            "title": "Twenty Years After",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 50,
+        "pg_id": "28054",
+        "listing": "The Brothers Karamazov by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 51,
+        "pg_id": "3296",
+        "listing": "The Confessions of St. Augustine by Saint of Hippo Augustine",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 52,
+        "pg_id": "10",
+        "listing": "The King James Version of the Bible",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 53,
+        "pg_id": "23",
+        "listing": "Narrative of the Life of Frederick Douglass, an American Slave by Frederick Douglass",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 54,
+        "pg_id": "5197",
+        "listing": "My Life — Volume 1 by Richard Wagner",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 55,
+        "pg_id": "16328",
+        "listing": "Beowulf: An Anglo-Saxon Epic Poem",
+        "confirmed_platform_rows": [
+          {
+            "id": "9b5ac884-380f-42dd-916d-6505c5865899",
+            "title": "Beowulf",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 56,
+        "pg_id": "1497",
+        "listing": "The Republic by Plato",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 57,
+        "pg_id": "1998",
+        "listing": "Thus Spake Zarathustra: A Book for All and None by Friedrich Wilhelm Nietzsche",
+        "confirmed_platform_rows": [
+          {
+            "id": "8ac2ce0e-3762-4cf6-9b50-ff1eaaff0611",
+            "title": "Thus Spake Zarathustra",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 58,
+        "pg_id": "219",
+        "listing": "Heart of Darkness by Joseph Conrad",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 59,
+        "pg_id": "158",
+        "listing": "Emma by Jane Austen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 60,
+        "pg_id": "514",
+        "listing": "Little Women by Louisa May Alcott",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 61,
+        "pg_id": "4363",
+        "listing": "Beyond Good and Evil by Friedrich Wilhelm Nietzsche",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 62,
+        "pg_id": "135",
+        "listing": "Les Misérables by Victor Hugo",
+        "confirmed_platform_rows": [
+          {
+            "id": "2ee87d41-2fd1-4017-9156-d5c861d17b1b",
+            "title": "Les Misérables",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 63,
+        "pg_id": "41",
+        "listing": "The Legend of Sleepy Hollow by Washington Irving",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 64,
+        "pg_id": "8492",
+        "listing": "The King in Yellow by Robert W.  Chambers",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 65,
+        "pg_id": "3300",
+        "listing": "An Inquiry into the Nature and Causes of the Wealth of Nations by Adam Smith",
+        "confirmed_platform_rows": [
+          {
+            "id": "6636d829-0120-483d-b7ae-8aea25c10afb",
+            "title": "The Wealth of Nations",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 66,
+        "pg_id": "408",
+        "listing": "The Souls of Black Folk by W. E. B.  Du Bois",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 67,
+        "pg_id": "132",
+        "listing": "The Art of War by active 6th century B.C. Sunzi",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 68,
+        "pg_id": "16",
+        "listing": "Peter Pan : by J. M.  Barrie",
+        "confirmed_platform_rows": [
+          {
+            "id": "79dd722e-ed1b-4b8b-a977-cbb4ecc058ee",
+            "title": "Peter and Wendy",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 69,
+        "pg_id": "161",
+        "listing": "Sense and Sensibility by Jane Austen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 70,
+        "pg_id": "7370",
+        "listing": "Second Treatise of Government by John Locke",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 71,
+        "pg_id": "34901",
+        "listing": "On Liberty by John Stuart Mill",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 72,
+        "pg_id": "1228",
+        "listing": "On the Origin of Species By Means of Natural Selection by Charles Darwin",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 73,
+        "pg_id": "67098",
+        "listing": "Winnie-the-Pooh by A. A.  Milne",
+        "confirmed_platform_rows": [
+          {
+            "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
+            "title": "Winnie-the-Pooh",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 74,
+        "pg_id": "36",
+        "listing": "The war of the worlds by H. G.  Wells",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 75,
+        "pg_id": "2852",
+        "listing": "The Hound of the Baskervilles by Arthur Conan Doyle",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 76,
+        "pg_id": "244",
+        "listing": "A Study in Scarlet by Arthur Conan Doyle",
+        "confirmed_platform_rows": [
+          {
+            "id": "b7706416-107f-4758-9402-f90603c7310c",
+            "title": "A Study in Scarlet",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 77,
+        "pg_id": "113",
+        "listing": "The Secret Garden by Frances Hodgson Burnett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 78,
+        "pg_id": "2000",
+        "listing": "Don Quijote by Miguel de Cervantes Saavedra",
+        "confirmed_platform_rows": [
+          {
+            "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
+            "title": "Don Quixote",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 79,
+        "pg_id": "20203",
+        "listing": "Autobiography of Benjamin Franklin by Benjamin Franklin",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 80,
+        "pg_id": "5740",
+        "listing": "Tractatus Logico-Philosophicus by Ludwig Wittgenstein",
+        "confirmed_platform_rows": [
+          {
+            "id": "1486c4cb-0ac1-4147-8984-7607c1c525ee",
+            "title": "Tractatus Logico-Philosophicus",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 81,
+        "pg_id": "1399",
+        "listing": "Anna Karenina by graf Leo Tolstoy",
+        "confirmed_platform_rows": [
+          {
+            "id": "c2db1c21-f462-4e86-bf2a-d36edcd89808",
+            "title": "Anna Karenina",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 82,
+        "pg_id": "24869",
+        "listing": "The Rámáyan of Válmíki, translated into English verse by Valmiki",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 83,
+        "pg_id": "12",
+        "listing": "Through the Looking-Glass by Lewis Carroll",
+        "confirmed_platform_rows": [
+          {
+            "id": "fa65783d-83f2-4707-a36a-3fca73e7c00f",
+            "title": "Through the Looking-Glass",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 84,
+        "pg_id": "36034",
+        "listing": "White nights, and other stories by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 85,
+        "pg_id": "829",
+        "listing": "Gulliver's Travels into Several Remote Nations of the World by Jonathan Swift",
+        "confirmed_platform_rows": [
+          {
+            "id": "31c64cfe-8fcf-413d-9ce0-7d04044277ab",
+            "title": "Gulliver’s Travels",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 86,
+        "pg_id": "996",
+        "listing": "Don Quixote by Miguel de Cervantes Saavedra",
+        "confirmed_platform_rows": [
+          {
+            "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
+            "title": "Don Quixote",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 87,
+        "pg_id": "42324",
+        "listing": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 88,
+        "pg_id": "2148",
+        "listing": "The Works of Edgar Allan Poe — Volume 2 by Edgar Allan Poe",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 89,
+        "pg_id": "41445",
+        "listing": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 90,
+        "pg_id": "33283",
+        "listing": "Calculus Made Easy by Silvanus P.  Thompson",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 91,
+        "pg_id": "600",
+        "listing": "Notes from the Underground by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [
+          {
+            "id": "aed79ac7-8f2f-4a52-affe-ed1d8b99a670",
+            "title": "Notes from Underground",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 92,
+        "pg_id": "8800",
+        "listing": "The divine comedy by Dante Alighieri",
+        "confirmed_platform_rows": [
+          {
+            "id": "3a27b0e4-45a5-42f4-9d73-c2efcc441362",
+            "title": "The Divine Comedy",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 93,
+        "pg_id": "45109",
+        "listing": "The Enchiridion by Epictetus",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 94,
+        "pg_id": "2814",
+        "listing": "Dubliners by James Joyce",
+        "confirmed_platform_rows": [
+          {
+            "id": "6affede9-b6c0-40c9-ac56-8909f692d701",
+            "title": "Dubliners",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 95,
+        "pg_id": "105",
+        "listing": "Persuasion by Jane Austen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 96,
+        "pg_id": "730",
+        "listing": "Oliver Twist by Charles Dickens",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 97,
+        "pg_id": "27827",
+        "listing": "The Kama Sutra of Vatsyayana by Vatsyayana",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 98,
+        "pg_id": "26471",
+        "listing": "Spoon River Anthology by Edgar Lee Masters",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 99,
+        "pg_id": "215",
+        "listing": "The call of the wild by Jack London",
+        "confirmed_platform_rows": [
+          {
+            "id": "c4394931-79a4-416f-b083-68a2cef5ded8",
+            "title": "The Call of the Wild",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 7,
+        "rank": 100,
+        "pg_id": "24264",
+        "listing": "紅樓夢 by Xueqin Cao",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 1,
+        "pg_id": "1342",
+        "listing": "Pride and Prejudice by Jane Austen",
+        "confirmed_platform_rows": [
+          {
+            "id": "ac506006-6147-4d23-8dba-72698eb7e9ae",
+            "title": "Pride and Prejudice",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 2,
+        "pg_id": "84",
+        "listing": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 3,
+        "pg_id": "2701",
+        "listing": "Moby Dick; Or, The Whale by Herman Melville",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 4,
+        "pg_id": "11",
+        "listing": "Alice's Adventures in Wonderland by Lewis Carroll",
+        "confirmed_platform_rows": [
+          {
+            "id": "082c6916-c69d-4c80-bdd0-8e4015018799",
+            "title": "Alice’s Adventures in Wonderland",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 5,
+        "pg_id": "1661",
+        "listing": "The Adventures of Sherlock Holmes by Arthur Conan Doyle",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 6,
+        "pg_id": "345",
+        "listing": "Dracula by Bram Stoker",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 7,
+        "pg_id": "98",
+        "listing": "A Tale of Two Cities by Charles Dickens",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 8,
+        "pg_id": "100",
+        "listing": "The Complete Works of William Shakespeare by William Shakespeare",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 9,
+        "pg_id": "1513",
+        "listing": "Romeo and Juliet by William Shakespeare",
+        "confirmed_platform_rows": [
+          {
+            "id": "8b081b58-c0aa-4451-88b3-04768226ee04",
+            "title": "Romeo and Juliet",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 10,
+        "pg_id": "174",
+        "listing": "The Picture of Dorian Gray by Oscar Wilde",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 11,
+        "pg_id": "145",
+        "listing": "Middlemarch by George Eliot",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 12,
+        "pg_id": "43",
+        "listing": "The strange case of Dr. Jekyll and Mr. Hyde by Robert Louis Stevenson",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 13,
+        "pg_id": "1260",
+        "listing": "Jane Eyre: An Autobiography by Charlotte Brontë",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 14,
+        "pg_id": "64317",
+        "listing": "The Great Gatsby by F. Scott  Fitzgerald",
+        "confirmed_platform_rows": [
+          {
+            "id": "2ce1b58a-1418-475c-90a8-ff33193781b9",
+            "title": "The Great Gatsby",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 15,
+        "pg_id": "1232",
+        "listing": "The Prince by Niccolò Machiavelli",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 16,
+        "pg_id": "2554",
+        "listing": "Crime and Punishment by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [
+          {
+            "id": "78d8ad7d-90c1-4179-821c-dddcf19eea14",
+            "title": "Crime and Punishment",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 17,
+        "pg_id": "5200",
+        "listing": "Metamorphosis by Franz Kafka",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 18,
+        "pg_id": "205",
+        "listing": "Walden, and On The Duty Of Civil Disobedience by Henry David Thoreau",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 19,
+        "pg_id": "1400",
+        "listing": "Great Expectations by Charles Dickens",
+        "confirmed_platform_rows": [
+          {
+            "id": "4e5376a7-16e6-4591-ab7f-763b70b862ad",
+            "title": "Great Expectations",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 20,
+        "pg_id": "2680",
+        "listing": "Meditations by Emperor of Rome Marcus Aurelius",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 21,
+        "pg_id": "1184",
+        "listing": "The Count of Monte Cristo by Alexandre Dumas and Auguste Maquet",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 22,
+        "pg_id": "2600",
+        "listing": "War and Peace by graf Leo Tolstoy",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 23,
+        "pg_id": "1952",
+        "listing": "The Yellow Wallpaper by Charlotte Perkins Gilman",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 24,
+        "pg_id": "41",
+        "listing": "The Legend of Sleepy Hollow by Washington Irving",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 25,
+        "pg_id": "2641",
+        "listing": "A Room with a View by E. M.  Forster",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 26,
+        "pg_id": "74",
+        "listing": "The Adventures of Tom Sawyer, Complete by Mark Twain",
+        "confirmed_platform_rows": [
+          {
+            "id": "3ad17074-9702-47dc-9271-2c07508a429c",
+            "title": "The Adventures of Tom Sawyer",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 27,
+        "pg_id": "37106",
+        "listing": "Little Women; Or, Meg, Jo, Beth, and Amy by Louisa May Alcott",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 28,
+        "pg_id": "46",
+        "listing": "A Christmas Carol in Prose; Being a Ghost Story of Christmas by Charles Dickens",
+        "confirmed_platform_rows": [
+          {
+            "id": "66b084a0-72a1-414a-98ea-3c27308772fc",
+            "title": "A Christmas Carol",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 29,
+        "pg_id": "1080",
+        "listing": "A Modest Proposal by Jonathan Swift",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 30,
+        "pg_id": "844",
+        "listing": "The Importance of Being Earnest: A Trivial Comedy for Serious People by Oscar Wilde",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 31,
+        "pg_id": "768",
+        "listing": "Wuthering Heights by Emily Brontë",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 32,
+        "pg_id": "67979",
+        "listing": "The Blue Castle: a novel by L. M.  Montgomery",
+        "confirmed_platform_rows": [
+          {
+            "id": "e086d401-26c7-4625-8164-f1b72bde59ba",
+            "title": "The Blue Castle",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 33,
+        "pg_id": "37683",
+        "listing": "Chambers's Twentieth Century Dictionary (part 1 of 4: A-D)",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 34,
+        "pg_id": "1727",
+        "listing": "The Odyssey by Homer",
+        "confirmed_platform_rows": [
+          {
+            "id": "081c63b7-c6f4-4c77-bf4f-fd55b08a734e",
+            "title": "The Odyssey",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 35,
+        "pg_id": "16389",
+        "listing": "The Enchanted April by Elizabeth Von Arnim",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 36,
+        "pg_id": "3207",
+        "listing": "Leviathan by Thomas Hobbes",
+        "confirmed_platform_rows": [
+          {
+            "id": "40b74f64-c3bc-4a95-9e52-3b19c9d77ee9",
+            "title": "Leviathan",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 37,
+        "pg_id": "55",
+        "listing": "The Wonderful Wizard of Oz by L. Frank  Baum",
+        "confirmed_platform_rows": [
+          {
+            "id": "daac06f6-8050-4b7c-876c-b9e779ba7d48",
+            "title": "The Wonderful Wizard of Oz",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 38,
+        "pg_id": "394",
+        "listing": "Cranford by Elizabeth Cleghorn Gaskell",
+        "confirmed_platform_rows": [
+          {
+            "id": "cc1086b0-6a2d-425b-8e73-bb2706484e97",
+            "title": "Cranford",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 39,
+        "pg_id": "76",
+        "listing": "Adventures of Huckleberry Finn by Mark Twain",
+        "confirmed_platform_rows": [
+          {
+            "id": "0aa30fe1-f1b3-4f48-8777-e431b130f920",
+            "title": "The Adventures of Huckleberry Finn",
+            "status": "published"
+          },
+          {
+            "id": "9edbadb7-5af4-4995-b7da-3220a79828b1",
+            "title": "Adventures of Huckleberry Finn",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 40,
+        "pg_id": "120",
+        "listing": "Treasure Island by Robert Louis Stevenson",
+        "confirmed_platform_rows": [
+          {
+            "id": "a545d48b-7ce5-49c1-8ea1-f1f61e33595e",
+            "title": "Treasure Island",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 41,
+        "pg_id": "45",
+        "listing": "Anne of Green Gables by L. M.  Montgomery",
+        "confirmed_platform_rows": [
+          {
+            "id": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+            "title": "Anne of Green Gables",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 42,
+        "pg_id": "25344",
+        "listing": "The Scarlet Letter by Nathaniel Hawthorne",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 43,
+        "pg_id": "4300",
+        "listing": "Ulysses by James Joyce",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 44,
+        "pg_id": "35",
+        "listing": "The Time Machine by H. G.  Wells",
+        "confirmed_platform_rows": [
+          {
+            "id": "5dc12236-88c4-4bae-a8da-5babf31a7350",
+            "title": "The Time Machine",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 45,
+        "pg_id": "6593",
+        "listing": "History of Tom Jones, a Foundling by Henry Fielding",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 46,
+        "pg_id": "2160",
+        "listing": "The Expedition of Humphry Clinker by T.  Smollett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 47,
+        "pg_id": "2542",
+        "listing": "A Doll's House : a play by Henrik Ibsen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 48,
+        "pg_id": "2591",
+        "listing": "Grimms' Fairy Tales by Jacob Grimm and Wilhelm Grimm",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 49,
+        "pg_id": "6761",
+        "listing": "The Adventures of Ferdinand Count Fathom — Complete by T.  Smollett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 50,
+        "pg_id": "1259",
+        "listing": "Twenty years after by Alexandre Dumas and Auguste Maquet",
+        "confirmed_platform_rows": [
+          {
+            "id": "9124af41-6254-4b6e-b921-3c7a74cc4b97",
+            "title": "Twenty Years After",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 51,
+        "pg_id": "4085",
+        "listing": "The Adventures of Roderick Random by T.  Smollett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 52,
+        "pg_id": "3296",
+        "listing": "The Confessions of St. Augustine by Saint of Hippo Augustine",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 53,
+        "pg_id": "23",
+        "listing": "Narrative of the Life of Frederick Douglass, an American Slave by Frederick Douglass",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 54,
+        "pg_id": "10",
+        "listing": "The King James Version of the Bible",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 55,
+        "pg_id": "16328",
+        "listing": "Beowulf: An Anglo-Saxon Epic Poem",
+        "confirmed_platform_rows": [
+          {
+            "id": "9b5ac884-380f-42dd-916d-6505c5865899",
+            "title": "Beowulf",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 56,
+        "pg_id": "5197",
+        "listing": "My Life — Volume 1 by Richard Wagner",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 57,
+        "pg_id": "161",
+        "listing": "Sense and Sensibility by Jane Austen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 58,
+        "pg_id": "1497",
+        "listing": "The Republic by Plato",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 59,
+        "pg_id": "28054",
+        "listing": "The Brothers Karamazov by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 60,
+        "pg_id": "1998",
+        "listing": "Thus Spake Zarathustra: A Book for All and None by Friedrich Wilhelm Nietzsche",
+        "confirmed_platform_rows": [
+          {
+            "id": "8ac2ce0e-3762-4cf6-9b50-ff1eaaff0611",
+            "title": "Thus Spake Zarathustra",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 61,
+        "pg_id": "158",
+        "listing": "Emma by Jane Austen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 62,
+        "pg_id": "219",
+        "listing": "Heart of Darkness by Joseph Conrad",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 63,
+        "pg_id": "8492",
+        "listing": "The King in Yellow by Robert W.  Chambers",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 64,
+        "pg_id": "514",
+        "listing": "Little Women by Louisa May Alcott",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 65,
+        "pg_id": "7370",
+        "listing": "Second Treatise of Government by John Locke",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 66,
+        "pg_id": "4363",
+        "listing": "Beyond Good and Evil by Friedrich Wilhelm Nietzsche",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 67,
+        "pg_id": "1228",
+        "listing": "On the Origin of Species By Means of Natural Selection by Charles Darwin",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 68,
+        "pg_id": "132",
+        "listing": "The Art of War by active 6th century B.C. Sunzi",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 69,
+        "pg_id": "34901",
+        "listing": "On Liberty by John Stuart Mill",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 70,
+        "pg_id": "3300",
+        "listing": "An Inquiry into the Nature and Causes of the Wealth of Nations by Adam Smith",
+        "confirmed_platform_rows": [
+          {
+            "id": "6636d829-0120-483d-b7ae-8aea25c10afb",
+            "title": "The Wealth of Nations",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 71,
+        "pg_id": "16",
+        "listing": "Peter Pan : by J. M.  Barrie",
+        "confirmed_platform_rows": [
+          {
+            "id": "79dd722e-ed1b-4b8b-a977-cbb4ecc058ee",
+            "title": "Peter and Wendy",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 72,
+        "pg_id": "36",
+        "listing": "The war of the worlds by H. G.  Wells",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 73,
+        "pg_id": "408",
+        "listing": "The Souls of Black Folk by W. E. B.  Du Bois",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 74,
+        "pg_id": "135",
+        "listing": "Les Misérables by Victor Hugo",
+        "confirmed_platform_rows": [
+          {
+            "id": "2ee87d41-2fd1-4017-9156-d5c861d17b1b",
+            "title": "Les Misérables",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 75,
+        "pg_id": "2852",
+        "listing": "The Hound of the Baskervilles by Arthur Conan Doyle",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 76,
+        "pg_id": "45188",
+        "listing": "The International Development of China by Yat-sen Sun",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 77,
+        "pg_id": "5740",
+        "listing": "Tractatus Logico-Philosophicus by Ludwig Wittgenstein",
+        "confirmed_platform_rows": [
+          {
+            "id": "1486c4cb-0ac1-4147-8984-7607c1c525ee",
+            "title": "Tractatus Logico-Philosophicus",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 78,
+        "pg_id": "20203",
+        "listing": "Autobiography of Benjamin Franklin by Benjamin Franklin",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 79,
+        "pg_id": "244",
+        "listing": "A Study in Scarlet by Arthur Conan Doyle",
+        "confirmed_platform_rows": [
+          {
+            "id": "b7706416-107f-4758-9402-f90603c7310c",
+            "title": "A Study in Scarlet",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 80,
+        "pg_id": "829",
+        "listing": "Gulliver's Travels into Several Remote Nations of the World by Jonathan Swift",
+        "confirmed_platform_rows": [
+          {
+            "id": "31c64cfe-8fcf-413d-9ce0-7d04044277ab",
+            "title": "Gulliver’s Travels",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 81,
+        "pg_id": "67098",
+        "listing": "Winnie-the-Pooh by A. A.  Milne",
+        "confirmed_platform_rows": [
+          {
+            "id": "fff11297-96b0-46ad-8e4d-7c036ec12ceb",
+            "title": "Winnie-the-Pooh",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 82,
+        "pg_id": "36034",
+        "listing": "White nights, and other stories by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 83,
+        "pg_id": "1399",
+        "listing": "Anna Karenina by graf Leo Tolstoy",
+        "confirmed_platform_rows": [
+          {
+            "id": "c2db1c21-f462-4e86-bf2a-d36edcd89808",
+            "title": "Anna Karenina",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 84,
+        "pg_id": "33283",
+        "listing": "Calculus Made Easy by Silvanus P.  Thompson",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 85,
+        "pg_id": "996",
+        "listing": "Don Quixote by Miguel de Cervantes Saavedra",
+        "confirmed_platform_rows": [
+          {
+            "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
+            "title": "Don Quixote",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 86,
+        "pg_id": "2148",
+        "listing": "The Works of Edgar Allan Poe — Volume 2 by Edgar Allan Poe",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 87,
+        "pg_id": "42324",
+        "listing": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 88,
+        "pg_id": "2000",
+        "listing": "Don Quijote by Miguel de Cervantes Saavedra",
+        "confirmed_platform_rows": [
+          {
+            "id": "a099f749-0bab-4f76-a6fe-da98dae9044f",
+            "title": "Don Quixote",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 89,
+        "pg_id": "41445",
+        "listing": "Frankenstein; or, The modern Prometheus by Mary Wollstonecraft Shelley",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 90,
+        "pg_id": "27827",
+        "listing": "The Kama Sutra of Vatsyayana by Vatsyayana",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 91,
+        "pg_id": "8800",
+        "listing": "The divine comedy by Dante Alighieri",
+        "confirmed_platform_rows": [
+          {
+            "id": "3a27b0e4-45a5-42f4-9d73-c2efcc441362",
+            "title": "The Divine Comedy",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 92,
+        "pg_id": "12",
+        "listing": "Through the Looking-Glass by Lewis Carroll",
+        "confirmed_platform_rows": [
+          {
+            "id": "fa65783d-83f2-4707-a36a-3fca73e7c00f",
+            "title": "Through the Looking-Glass",
+            "status": "ready"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 93,
+        "pg_id": "2814",
+        "listing": "Dubliners by James Joyce",
+        "confirmed_platform_rows": [
+          {
+            "id": "6affede9-b6c0-40c9-ac56-8909f692d701",
+            "title": "Dubliners",
+            "status": "published"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 94,
+        "pg_id": "10007",
+        "listing": "Carmilla by Joseph Sheridan Le Fanu",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 95,
+        "pg_id": "113",
+        "listing": "The Secret Garden by Frances Hodgson Burnett",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 96,
+        "pg_id": "45109",
+        "listing": "The Enchiridion by Epictetus",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 97,
+        "pg_id": "49008",
+        "listing": "The Works of William Shakespeare [Cambridge Edition] [Vol. 8 of 9] by William Shakespeare",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 98,
+        "pg_id": "730",
+        "listing": "Oliver Twist by Charles Dickens",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 99,
+        "pg_id": "600",
+        "listing": "Notes from the Underground by Fyodor Dostoyevsky",
+        "confirmed_platform_rows": [
+          {
+            "id": "aed79ac7-8f2f-4a52-affe-ed1d8b99a670",
+            "title": "Notes from Underground",
+            "status": "archived"
+          }
+        ],
+        "classification": "confirmed-work-match"
+      },
+      {
+        "days": 30,
+        "rank": 100,
+        "pg_id": "105",
+        "listing": "Persuasion by Jane Austen",
+        "confirmed_platform_rows": [],
+        "classification": "no-confirmed-work-match"
+      }
+    ],
+    "blocked_books": [
+      {
+        "id": "daac06f6-8050-4b7c-876c-b9e779ba7d48",
+        "title": "The Wonderful Wizard of Oz",
+        "reason": "Built-in image generation rejected output",
+        "error_code": "moderation_blocked",
+        "request_id": "8bbf9ad0-0e2f-995e-bb1e-a6501b0413aa",
+        "prompt": "Use case: illustration-story. Create an original finished full-bleed vertical2:3 literary book cover at1024x1536. Landscape-only scene: a winding yellow brick road runs through lush flowering fields toward a distant city of emerald-green towers, under a spacious luminous blue sky and soft clouds. No people, no animals, no characters, no objects associated with any screen adaptation. Refined original editorial gouache illustration with tactile printed grain and beautiful layered shapes, rich emerald green, warm golden yellow, gentle sky blue and pale cream. Integrate large elegant literary serif typography into intentional negative space. Exact title: \"THE WONDERFUL WIZARD OF OZ\". Exact author: \"L. FRANK BAUM\". Render all words correctly, balanced into readable lines, generous safe margins. No other text. Flat cover artwork fills canvas, no mockup, no publisher logo, no watermark. Entirely original environmental illustration; do not imitate any existing edition, film or adaptation imagery.",
+        "existing_cover_policy": "Preserve original catalog cover while the authorized CLI/API fallback is blocked by API credits",
+        "current_blocker": "CLI API account has no credits remaining",
+        "cli_fallback": {
+          "authorized_on": "2026-11-15",
+          "attempted_on": "2026-11-15",
+          "authorization": "User explicitly selected CLI/API alternative generation in this conversation",
+          "tool": "bundled imagegen CLI",
+          "model": "gpt-image-2",
+          "size": "1024x1536",
+          "quality": "high",
+          "outcome": "blocked_no_credits",
+          "output_created": false,
+          "attempts": [
+            {
+              "configuration": "existing project environment",
+              "http_status": 401,
+              "error": "Incorrect API key"
+            },
+            {
+              "configuration": "existing image pipeline",
+              "http_status": 429,
+              "error": "No credits remaining"
+            }
+          ]
+        }
+      }
+    ]
+  }
 }

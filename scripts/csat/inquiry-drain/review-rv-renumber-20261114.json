@@ -1,0 +1,61 @@
+{
+  "reviewer": "rv-renumber-20261114",
+  "criteria": "inquiry-v1.2",
+  "note": "기계 대조에 기댄 승계 판정 — 새 독립 검수가 아니다",
+  "verdicts": [
+    {
+      "id": "2018#31",
+      "verdict": "pass",
+      "content_hash": "56f3eb8f6fe4c1c4",
+      "why": "분석 판본 5→6 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-0911 의 pass(e9dfee29a2837677) 승계"
+    },
+    {
+      "id": "2022#30",
+      "verdict": "pass",
+      "content_hash": "8979f0ad9840d564",
+      "why": "분석 판본 5→6 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-1718 의 pass(4b0881f2128358a9) 승계"
+    },
+    {
+      "id": "2022#33",
+      "verdict": "pass",
+      "content_hash": "d13335f85d1acf72",
+      "why": "분석 판본 4→5 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-1718 의 pass(bc73c1a997337eef) 승계"
+    },
+    {
+      "id": "2023#30",
+      "verdict": "pass",
+      "content_hash": "5d3a2198159e4fa0",
+      "why": "분석 판본 5→6 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-1718 의 pass(596b7aa75760a86d) 승계"
+    },
+    {
+      "id": "M2106#33",
+      "verdict": "pass",
+      "content_hash": "7da6a2f0c3ca12a8",
+      "why": "분석 판본 4→5 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-2526 의 pass(398612e766563424) 승계"
+    },
+    {
+      "id": "M2109#30",
+      "verdict": "pass",
+      "content_hash": "f569013c29498e17",
+      "why": "분석 판본 4→5 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-2526 의 pass(5ac122a126bae9b2) 승계"
+    },
+    {
+      "id": "M2109#31",
+      "verdict": "pass",
+      "content_hash": "27949e337154bf7c",
+      "why": "분석 판본 3→4 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-2728 의 pass(9c2bea1370161647) 승계"
+    },
+    {
+      "id": "M2109#32",
+      "verdict": "pass",
+      "content_hash": "fb812e387d9a24da",
+      "why": "분석 판본 3→4 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-2728 의 pass(53b191be9bec55be) 승계"
+    },
+    {
+      "id": "M2206#34",
+      "verdict": "pass",
+      "content_hash": "2fabbf71eb4b2644",
+      "why": "분석 판본 4→5 은 글 속 문장 번호만 바뀌었거나(renumber-validate 통과) 선지 항목에 lure_quote 키 하나만 더해짐(분석 글 동일) · 탐구 내용 칸 동일 · rv-v3-2728 의 pass(93308b3497ffd155) 승계"
+    }
+  ]
+}

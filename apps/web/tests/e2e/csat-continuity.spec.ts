@@ -11,15 +11,9 @@
 // 검증 계정은 공유된다 — 끝나면 심은 기록을 지운다.
 
 import { expect, test, type Browser, type Page } from '@playwright/test'
+import { passJudge } from './utils/judge-first'
+import { freshAccount } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local (CI: 저장소 시크릿)')
-    })(),
-}
 const DAY = 86_400_000
 
 let storage: Awaited<ReturnType<Awaited<ReturnType<Browser['newContext']>>['storageState']>>
@@ -34,16 +28,8 @@ test.afterEach(async () => {
 test.setTimeout(120_000)
 
 test.beforeAll(async ({ browser }) => {
-  const ctx = await browser.newContext()
-  const page = await ctx.newPage()
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.waitForTimeout(800)
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
-  storage = await ctx.storageState()
-  await ctx.close()
+  // 새 계정(이 스펙 파일용) — 공유 계정의 앞선 공개 · 판단 · 서버 기록이 첫 상태를 바꾼다
+  storage = (await freshAccount(browser, 'cont')).storageState
 })
 
 test.afterAll(async ({ browser }) => {
@@ -62,7 +48,9 @@ async function fresh(browser: Browser, rec: Rec | null): Promise<{ page: Page; c
   // 서버 저장은 합치기라(PUT = merge) 심기 전에 비운다 — 앞 시나리오의 기록이 섞이지 않게
   await ctx.request.delete('/api/csat/state')
   if (rec) {
-    const res = await ctx.request.put('/api/csat/state', { data: { record: rec } })
+    // T-0172 — owner(로그인 계정 id)가 없으면 428 owner-required. GET 응답의 owner 를 그대로 쓴다
+    const owner = ((await (await ctx.request.get('/api/csat/state')).json()) as { owner?: string }).owner
+    const res = await ctx.request.put('/api/csat/state', { data: { owner, record: rec } })
     expect(res.ok(), '서버 기록 심기').toBeTruthy()
   }
   const page = await ctx.newPage()
@@ -125,9 +113,11 @@ test('A4 근거 문장 찾기 — 기출 탐구 → 목적 근거 문장 → 번
   await expect.poll(() => new URL(page.url()).searchParams.get('status')).toBe('map')
   await click('[data-testid="csat-library"] a[href^="/csat/item/"]')
   await page.waitForURL(/\/csat\/item\//)
+  // 판단 먼저가 뜨면 건너뛰기·더 깊이·장면 3클릭이 더 든다(그 계정이 이미 판단했으면 0).
+  const judgeClicks = (await passJudge(page, 'judgment')) ? 3 : 0
   await click('[aria-label="근거 고르기"] button')
   await expect(page.locator('[data-proof="passage-map"]')).toBeVisible()
-  report('A4', clicks(), 3)
+  report('A4', clicks() + judgeClicks, 3 + judgeClicks)
   expect(clicks()).toBeLessThanOrEqual(3)
 })
 

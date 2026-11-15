@@ -55,7 +55,7 @@
     "when_applies": [ "밑줄 관계사 뒤에 수동태처럼 빈자리 없는 절이 이어지는 경우" ],
     "when_not": [ "관계사 뒤 절에 주어나 목적어 빈자리가 있는 경우 — which 가 정상이다" ]
   } },
-{ "id": "M2109#30", "analysis_version": 4, "status": "ok",
+{ "id": "M2109#30", "analysis_version": 5, "status": "ok",
   "distractors": [
     { "n": 1, "truth": "true", "operation": "none", "preserved": [ { "component": "강도", "text": "increase the thoughts one wishes to suppress" } ], "altered": [],
       "note": "3번 문장은 2번 문장의 '억제가 생각을 늘린다'의 예시라 more 가 맞다." },
@@ -71,7 +71,7 @@
     "when_applies": [ "first·second 로 두 과정의 역할을 나눠 설명하는 글", "밑줄이 replaced by·filters 처럼 과정의 결과물을 가리키는 자리인 경우" ],
     "when_not": [ "밑줄이 과정이 실패했을 때의 결과를 가리키는 자리 — 그때는 부정적 낱말이 맞을 수 있다" ]
   } },
-{ "id": "M2109#31", "analysis_version": 3, "status": "ok",
+{ "id": "M2109#31", "analysis_version": 4, "status": "ok",
   "distractors": [
     { "n": 1, "truth": "false", "operation": "agent",
       "preserved": [ { "component": "대상", "text": "Natural objects" } ],
@@ -95,7 +95,7 @@
     "when_applies": [ "빈칸 문장이 not ___ 이고 뒤에 They are not ~ 부정문이 이어지는 경우", "글이 두 대상(자연물·예술품)을 한 축으로 대비하는 경우" ],
     "when_not": [ "빈칸 뒤 문장이 재진술이 아니라 예외·양보를 덧붙이는 경우" ]
   } },
-{ "id": "M2109#32", "analysis_version": 3, "status": "ok",
+{ "id": "M2109#32", "analysis_version": 4, "status": "ok",
   "distractors": [
     { "n": 1, "truth": "false", "operation": "unsupported",
       "preserved": [ { "component": "대상", "text": "genetic" } ],
@@ -231,7 +231,7 @@
     "when_applies": [ "주어진 문장이 this process 처럼 앞 절차 전체를 받는 지시어와 결과(you will know)를 함께 담은 경우" ],
     "when_not": [ "지문에 절차가 여러 개 나와 this process 의 선행사가 하나로 정해지지 않는 경우" ]
   } },
-{ "id": "M2109#39", "analysis_version": 3, "status": "ok",
+{ "id": "M2109#39", "analysis_version": 4, "status": "ok",
   "distractors": [
     { "n": 1, "truth": "not_applicable", "operation": "order", "preserved": [], "altered": [],
       "note": "3번 문장 however 가 2번 문장을 뒤집는 짝이고, 주어진 문장의 it 이 받을 the syntax of film 이 아직 없다." },
@@ -247,7 +247,7 @@
     "when_applies": [ "지문에 부정 진술이 여러 개 있고 그중 하나만 대안 없이 끝나는 경우" ],
     "when_not": [ "부정 진술마다 같은 문장 안에 이미 대안(A, not B)이 들어 있는 경우 — Rather 가 들어갈 빈자리가 없다" ]
   } },
-{ "id": "M2109#40", "analysis_version": 4, "status": "ok",
+{ "id": "M2109#40", "analysis_version": 6, "status": "ok",
   "distractors": [
     { "n": 1, "truth": "false", "operation": "unsupported",
       "preserved": [ { "component": "관계", "text": "pursuing" } ],

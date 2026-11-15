@@ -12,16 +12,15 @@
 //
 // 대상 문항 선정(MCP SELECT, 2026-10-25): R-IRRELEVANT · body_ok · 단일 정답 · published 1판 ·
 //   최신 published 의 (units_version, units_hash) = csat_current_units_many 결과 → H1803G2#35(정답 ③) · H1803G3#35(정답 ④)
-// 세션: playwright-auth/.auth-csat-lecture-control.json (T-0152 합성 계정)
+// 세션: 테스트마다 /signup 으로 만든 새 계정(utils/fresh-account)
 
-import fs from 'node:fs'
 
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { freshAccount } from './utils/fresh-account'
 
 import { leakedAnswerKeys } from '../../src/lib/csat/judgment/evidence'
 
-const STATE_PATH = 'playwright-auth/.auth-csat-lecture-control.json'
 const A = { slug: 'H1803G2-35', id: 'H1803G2#35', answer: 3 }
 const B = { slug: 'H1803G3-35', id: 'H1803G3#35', answer: 4 }
 // 공개 자료(해설) 조각 — 개발 DB 실측. 공개 전 응답에 있으면 누출
@@ -85,10 +84,8 @@ async function openJudgment(page: Page, slug: string) {
 }
 
 test.describe('D 판단 도구 R-IRRELEVANT × 해설 화면', () => {
-  test.use({ storageState: STATE_PATH })
-  test.beforeAll(() => {
-    if (!fs.existsSync(STATE_PATH)) throw new Error('세션 파일이 없다 — 실계정 E2E 는 합성 계정 세션이 필요하다')
-  })
+  test.describe.configure({ timeout: 300_000 }) // 가입(새 계정)이 픽스처 준비 시간에 들어간다
+  test.use({ storageState: async ({ browser }, use) => { await use((await freshAccount(browser, 'dirr')).storageState) } })
 
   for (const width of [1280, 1440]) {
     test(`A0~A6 ${width}px`, async ({ page }) => {

@@ -90,7 +90,7 @@
       }
     },
     {
-      "id": "M2309#19", "analysis_version": 3, "status": "needs_review",
+      "id": "M2309#19", "analysis_version": 4, "status": "needs_review",
       "review_note": "기존 분석의 문장 번호가 입력 sentences 와 어긋난다. 선지 2 의 「6번 문장 He continued watching her, wondering」은 8번 문장이고, 선지 3 의 「2번과 4번 문장이 wondering 과 with interest」는 3번·6번 문장이며, 선지 5 의 「2번과 6번 문장의 wondering」은 3번·8번, 「12~13번 문장 He loved Jenny's work 및 gave her a big hug」는 14번·15번 문장이다. 판정 방향(curious → delighted)은 원문과 맞다.",
       "distractors": [
         { "n": 1, "truth": "false", "operation": "unsupported",

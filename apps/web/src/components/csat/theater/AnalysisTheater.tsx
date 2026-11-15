@@ -421,6 +421,9 @@ export function AnalysisTheater({
   const judgeMutation = useRef<{ key: string; id: string; sec: number; answeredAt: string } | null>(null)
   // 판단 단계를 닫는 일(건너뛰기 · 확정)은 세션마다 한 번 — 같은 열람을 두 번 남기지 않는다
   const judgeClosed = useRef(false)
+  // 판단 단계를 열기 전에 이미 정답을 받았다(「정답 보기」 · 강의) — 마운트 effect 가 뒤늦게 판단 단계를 다시 열어
+  // 공개된 분석 판(비교 도구 포함)을 숨기지 않게 한다(2026-11-15 e2e judgment-tools-34 로 드러난 회귀)
+  const revealedEarly = useRef(false)
   // ── 대조(설계서 §3-2) — 판단을 확정했거나 건너뛴 직후의 화면. 「더 깊이」 로 나가면 기존 장면 화면이다
   const [contrast, setContrast] = useState(false)
   // 지금 왼쪽(문장 지도 · 원문의 선지 표시)에 비추는 선지
@@ -555,6 +558,7 @@ export function AnalysisTheater({
     let alive = true
     ready.current = false
     contrastTracked.current = false
+    revealedEarly.current = false
     void (async () => {
       await loadSyncedDissectionRecord().catch(() => null)
       let opened: { session: LearningSession; resumed: boolean } | null = null
@@ -584,7 +588,7 @@ export function AnalysisTheater({
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
       // 남긴다(viewed_first · 시도 없음). 같은 문항의 Practice · 확인 과제가 독립 수행으로 잘못 세지지 않게 한다.
       //   판단 먼저(2026-11-14): 채점 가능한 문항은 열람 전에 판단을 받는다 — 그동안은 공개로 남기지 않는다(건너뛰기 · 정답 요청 시점으로 옮김)
-      if (s.stage === 'open' && judge && !judge.prior && !initialOverview) {
+      if (s.stage === 'open' && judge && !judge.prior && !initialOverview && !revealedEarly.current) {
         sync(record, s.id)
         judgeClosed.current = false
         setJudging(true)
@@ -835,6 +839,23 @@ export function AnalysisTheater({
   //   주소에는 검증된 meaning · depth · rel · bridge 만 싣는다(초안 · 구절 선택은 싣지 않는다). 뒤로/앞으로는 주소에서 모두 되살린다.
   const ms = useMemo(() => mergeMeaningSupport(initialMeaningSupport, revealed?.meaningSupport), [initialMeaningSupport, revealed])
   const [msUnit, setMsUnit] = useState<string | null>(initialMeaning ?? ms?.defaultUnitId ?? null)
+  // 원문 이해 자료가 정답 공개 뒤에야 오는 경우(지연 공개 · 판단 먼저) — 마운트 때 정한 msUnit 은 null 로 남는다.
+  // 자료가 처음 들어오는 순간 한 번, 주소의 meaning · depth · rel 을 해석해 단위를 채운다(없으면 기본 단위). 2026-11-15 e2e v31 · v32 · m5
+  const msArrived = useRef(Boolean(ms))
+  useEffect(() => {
+    if (!ms || msArrived.current) return
+    msArrived.current = true
+    const q = new URL(window.location.href).searchParams
+    const p = parseMeaningParams(
+      { meaning: q.get('meaning'), depth: q.get('depth'), rel: q.get('rel'), bridge: q.get('bridge') },
+      ms.units.map((u) => u.id),
+      ms.defaultUnitId,
+      (u) => relationsOfUnit(ms, u).map((r) => r.id),
+    )
+    setMsUnit((cur) => cur ?? p.unitId)
+    setMsDepth(p.depth)
+    setMsRelation((cur) => cur ?? p.relationId)
+  }, [ms])
   const [msRelation, setMsRelation] = useState<string | null>(initialRelation)
   const [msDepth, setMsDepth] = useState<MsDepth>(initialDepth)
   const [msBridge, setMsBridge] = useState(initialBridge)
@@ -1158,6 +1179,7 @@ export function AnalysisTheater({
       })
       const body = (await res.json().catch(() => null)) as { ok?: boolean; reveal?: AnswerReveal; code?: string; mainDistractor?: number | null; apply?: ApplyNextView | null } | null
       if (!res.ok || !body?.ok || !body.reveal) throw new RevealRequestFailed(revealFailureReason(res.status, body))
+      revealedEarly.current = true
       setSkipMain(typeof body.mainDistractor === 'number' ? body.mainDistractor : null)
       if (judge && judge.phase === 'practice') setApplyNext(body.apply ?? null)
       // 강의(전체 · 경계 계속)로 연 경우는 포커스 요청을 남기지 않는다(T-0140)
@@ -1185,7 +1207,8 @@ export function AnalysisTheater({
       setContrast(true)
     })
   }
-  // 전에 판단을 남긴 문항 — 「내 판단과 대조 다시 보기」: 정답 자료를 다시 받아(노출 원장에 한 줄) 내 선택부터 대조를 연다
+  // 전에 판단을 남긴 문항 — 「내 판단과 대조 다시 보기」: 정답 자료를 다시 받아(노출 원장에 한 줄) 내 선택부터 대조를 연다.
+  // 전에 「바로 해설 보기」 로 건너뛴 문항(판단 없음)도 같은 단추가 정답 자료를 다시 받아 대조(건너뜀 모양 — 정답 근거부터)를 연다
   const reopenContrast = () => {
     void requestReveal('judgment_scene').then((ok) => {
       if (!ok) return
@@ -1194,6 +1217,9 @@ export function AnalysisTheater({
       setContrast(true)
     })
   }
+  // 판단 먼저 문항을 전에 「바로 해설 보기」 로 열었다 — 기기 세션은 이미 공개(viewed_first)됐지만 정답 자료는 아직 받지 않았다.
+  // 자동으로 열지 않는다(정답 자료는 누를 때만 받는 계약 · theater-delivery-guard). 판단 칸도 다시 세우지 않는다
+  const skippedBefore = Boolean(judge && !priorAnswer && session && session.item === itemId && session.stage !== 'open' && session.help === 'viewed_first')
   // 대조에서 장면 · 강의로 나갈 때 — 누른 단추가 사라지므로 초점을 판 머리의 「대조로 돌아가기」 로 옮긴다(다음 그리기 뒤)
   const focusContrastBack = () => {
     requestAnimationFrame(() => document.querySelector<HTMLElement>('[data-testid="contrast-back"], [data-testid="tool-close"]')?.focus())
@@ -1798,6 +1824,14 @@ export function AnalysisTheater({
                 {revealState === 'pending' ? '여는 중…' : '내 판단과 대조 다시 보기'}
               </button>
             </p>
+          ) : skippedBefore && !revealed && !judging ? (
+            // 전에 해설을 먼저 본 문항 — 같은 자리 · 같은 모양으로 대조를 다시 여는 길을 둔다
+            <p className={`${styles.judgePrior} break-keep`} data-testid="judge-skipped-before">
+              <span>해설을 먼저 본 문항이에요</span>
+              <button type="button" onClick={reopenContrast} disabled={revealState === 'pending'} data-testid="judge-skipped-open">
+                {revealState === 'pending' ? '여는 중…' : '해설 다시 보기'}
+              </button>
+            </p>
           ) : null}
           {judged ? (
             // 판단 결과 한 줄 — 색이 아니라 글로 말한다. 저장되지 않은 판단(이미 해설을 본 문항)은 그렇다고 알린다
@@ -1969,7 +2003,15 @@ export function AnalysisTheater({
                     onFoldedOpen={setContrastFolded}
                   />
                   {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
-                  <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
+                  {/* 적용 링크 옆에 「다른 기출 찾기」 — 검수된 비교 쌍이 없는 문항에서도 지금 유형으로 다른 기출을 고를 수 있게(비교 쌍은 만들지 않는다) */}
+                  <div className={styles.applyRow} data-testid="contrast-next-row">
+                    <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
+                    {finder ? (
+                      <button type="button" className={styles.findOther} onClick={() => openFinder('compare')} aria-haspopup="dialog" data-testid="contrast-find-other">
+                        다른 기출 찾기
+                      </button>
+                    ) : null}
+                  </div>
                   <DeeperMenu
                     open={deeperOpen}
                     onOpen={setDeeperOpen}

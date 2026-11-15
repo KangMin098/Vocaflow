@@ -1,0 +1,13 @@
+{
+  "reviewer": "rv-fix2-carry-20261114",
+  "criteria": "pair-v1.0",
+  "note": "쌍 글은 그대로 · 한쪽 탐구 자료가 수정 뒤 독립 pass(rv-fix2-20261114)를 받아 inquiry_hash 만 바뀜 — 쌍 판정 승계",
+  "verdicts": [
+    {
+      "pair_id": "2020#33~M2706#31",
+      "verdict": "pass",
+      "content_hash": "735bcf41c14724d8",
+      "why": "review-v3p-12.json 의 pass(80a0e81adc93afb7) 승계 · 2020#33 탐구 수정은 선지 3 preserved 낱말 · m2 뜻풀이뿐(쌍 매핑과 무관)"
+    }
+  ]
+}

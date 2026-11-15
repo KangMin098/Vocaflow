@@ -34,7 +34,7 @@ describe('판단 먼저 — 화면 계약', () => {
   })
 
   it('판단을 받는 문항은 여는 순간에 공개로 남기지 않는다', () => {
-    const open = between(theater, "if (s.stage === 'open' && judge && !judge.prior && !initialOverview) {", "} else if (s.stage === 'open') {")
+    const open = between(theater, "if (s.stage === 'open' && judge && !judge.prior && !initialOverview && !revealedEarly.current) {", "} else if (s.stage === 'open') {")
     expect(open).toContain('setJudging(true)')
     expect(open).not.toContain('revealSession')
     expect(open).not.toContain('sendReveal')
@@ -53,5 +53,26 @@ describe('판단 먼저 — 화면 계약', () => {
     expect(loader).toContain('return resp ? { choice: resp.choice, evidenceSentence: resp.evidenceSentence } : null')
     expect(loader).not.toMatch(/is_correct|csat_items|answer\b(?!ed_at)/)
     expect(judge).not.toContain('item.answer')
+  })
+
+  it('세션 열기 전에 이미 정답을 받았으면 판단 단계를 뒤늦게 열지 않는다(공개된 판을 숨기지 않게 · 2026-11-15)', () => {
+    expect(theater).toContain("if (s.stage === 'open' && judge && !judge.prior && !initialOverview && !revealedEarly.current) {")
+    const req = between(theater, 'const requestReveal = async', 'const skipToContrast = () => {')
+    expect(req.indexOf('revealedEarly.current = true')).toBeGreaterThan(req.indexOf('throw new RevealRequestFailed'))
+    expect(req.indexOf('revealedEarly.current = true')).toBeLessThan(req.indexOf('setRevealed(body.reveal)'))
+  })
+
+  it('전에 「바로 해설 보기」 로 연 판단 먼저 문항은 첫 줄 단추로만 대조를 다시 연다(자동으로 열지 않고 판단 칸도 다시 세우지 않는다 · 2026-11-15)', () => {
+    const cond = between(theater, 'const skippedBefore = ', '\n')
+    // 판단 먼저 문항 · 판단 기록 없음 · 이 문항의 기기 세션이 이미 해설 먼저(viewed_first)로 공개된 경우만
+    expect(cond).toContain('judge && !priorAnswer')
+    expect(cond).toContain("session.stage !== 'open'")
+    expect(cond).toContain("session.help === 'viewed_first'")
+    const banner = between(theater, 'skippedBefore && !revealed && !judging ? (', ') : null}')
+    expect(banner).toContain('해설을 먼저 본 문항이에요')
+    expect(banner).toContain('onClick={reopenContrast}')
+    expect(banner).toContain('해설 다시 보기')
+    // 효과 안에서 쓰지 않는다 — 누를 때만 정답 자료를 받는다
+    expect(theater).not.toMatch(/useEffect\(\(\) => \{[^}]*skippedBefore/)
   })
 })

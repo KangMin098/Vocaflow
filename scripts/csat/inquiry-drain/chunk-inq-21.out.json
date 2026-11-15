@@ -199,7 +199,7 @@
     "when_applies": [ "certainly ~ But ___ 처럼 양보 뒤 역접으로 빈칸이 오는 경우", "빈칸 뒤에 We may not ~ but we certainly can 사례가 이어지는 경우" ],
     "when_not": [ "But 이 양보를 뒤집는 것이 아니라 덧붙이는 의미로 쓰인 경우" ]
   } },
-{ "id": "M2206#34", "analysis_version": 4, "status": "ok",
+{ "id": "M2206#34", "analysis_version": 5, "status": "ok",
   "distractors": [
     { "n": 1, "truth": "false", "operation": "reference",
       "preserved": [ { "component": "대상", "text": "complex song repertoire" } ],

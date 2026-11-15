@@ -155,6 +155,106 @@ const GENERATED_BOOK_COVERS: Record<string, { title: string; url: string }> = {
   "a769194b-9d7e-4e47-bb6a-083d71e05c0f": {
     "title": "Tono-Bungay",
     "url": "/images/catalog-artwork/tono-bungay-20261111.webp"
+  },
+  "c4394931-79a4-416f-b083-68a2cef5ded8": {
+    "title": "The Call of the Wild",
+    "url": "/images/catalog-artwork/the-call-of-the-wild-20261115.webp"
+  },
+  "c6a06f99-8ebb-46f4-8896-528faa37d7f2": {
+    "title": "The Jungle Book",
+    "url": "/images/catalog-artwork/the-jungle-book-20261115.webp"
+  },
+  "c2e53cc1-95fa-431e-a61f-96410d7e0490": {
+    "title": "Just So Stories",
+    "url": "/images/catalog-artwork/just-so-stories-20261115.webp"
+  },
+  "7fae2c65-a2d8-4596-a9fa-a3c99ed84a73": {
+    "title": "Much Ado About Nothing",
+    "url": "/images/catalog-artwork/much-ado-about-nothing-20261115.webp"
+  },
+  "aadc1e2c-16d4-4872-bef5-5ace00b9910a": {
+    "title": "As You Like It",
+    "url": "/images/catalog-artwork/as-you-like-it-20261115.webp"
+  },
+  "2db5c18d-5594-45cd-94d5-29e7db339e77": {
+    "title": "Henry V",
+    "url": "/images/catalog-artwork/henry-v-20261115.webp"
+  },
+  "9a7ed1d2-c7b4-40ff-b0b7-79123ef77fa8": {
+    "title": "Notre-Dame de Paris",
+    "url": "/images/catalog-artwork/notre-dame-de-paris-20261115.webp"
+  },
+  "1983fc74-31cb-4fb9-a997-ec3fdd2a8477": {
+    "title": "The Gambler",
+    "url": "/images/catalog-artwork/the-gambler-20261115.webp"
+  },
+  "ce538c3a-e7d2-4c34-8630-49a2226b178e": {
+    "title": "Anne of Avonlea",
+    "url": "/images/catalog-artwork/anne-of-avonlea-20261115.webp"
+  },
+  "9e75984c-60aa-4bb3-8b21-5b8456404126": {
+    "title": "The House of Mirth",
+    "url": "/images/catalog-artwork/the-house-of-mirth-20261115.webp"
+  },
+  "2276c143-fde4-4089-bfd4-c6b449fab370": {
+    "title": "The Age of Innocence",
+    "url": "/images/catalog-artwork/the-age-of-innocence-20261115.webp"
+  },
+  "7c71827c-1063-4e7c-b967-e5aaff6021b0": {
+    "title": "Tess of the d’Urbervilles",
+    "url": "/images/catalog-artwork/tess-of-the-durbervilles-20261115.webp"
+  },
+  "29f37272-6c65-46b0-9e43-85b31324358d": {
+    "title": "Richard III",
+    "url": "/images/catalog-artwork/richard-iii-20261115.webp"
+  },
+  "261e53e1-2e6b-4c1d-aa43-b4e1ca0f7718": {
+    "title": "The Comedy of Errors",
+    "url": "/images/catalog-artwork/the-comedy-of-errors-20261115.webp"
+  },
+  "608f08b7-7aeb-4411-9c10-35576122d97a": {
+    "title": "Antony and Cleopatra",
+    "url": "/images/catalog-artwork/antony-and-cleopatra-20261115.webp"
+  },
+  "282428c2-d520-41a1-b558-ad6d92128ffe": {
+    "title": "An Ideal Husband",
+    "url": "/images/catalog-artwork/an-ideal-husband-20261115.webp"
+  },
+  "638b6926-5703-44c2-b937-a939665211fa": {
+    "title": "A Woman of No Importance",
+    "url": "/images/catalog-artwork/a-woman-of-no-importance-20261115.webp"
+  },
+  "9d9fd5f3-3589-4664-8f0f-5b33fbe26ec3": {
+    "title": "Lord Arthur Savile’s Crime and Other Stories",
+    "url": "/images/catalog-artwork/lord-arthur-saviles-crime-20261115.webp"
+  },
+  "392772de-139e-41de-bd8d-aaac0b5a4304": {
+    "title": "The Wisdom of Father Brown",
+    "url": "/images/catalog-artwork/the-wisdom-of-father-brown-20261115.webp"
+  },
+  "84393887-b268-4dd5-9c37-b16666771059": {
+    "title": "Lord Jim",
+    "url": "/images/catalog-artwork/lord-jim-20261115.webp"
+  },
+  "1caae460-89ae-428a-a53f-20a1f4b50e79": {
+    "title": "Lost Illusions",
+    "url": "/images/catalog-artwork/lost-illusions-20261115.webp"
+  },
+  "a1400815-1c2a-4fae-a966-cf449f0fd043": {
+    "title": "Far from the Madding Crowd",
+    "url": "/images/catalog-artwork/far-from-the-madding-crowd-20261115.webp"
+  },
+  "ddde97fa-6653-479d-b0c7-44f6f5730444": {
+    "title": "The Mill on the Floss",
+    "url": "/images/catalog-artwork/the-mill-on-the-floss-20261115.webp"
+  },
+  "cc800bb4-eeac-49d8-a4ab-f65ebe1fc7ab": {
+    "title": "Household Tales",
+    "url": "/images/catalog-artwork/household-tales-20261115.webp"
+  },
+  "fff11297-96b0-46ad-8e4d-7c036ec12ceb": {
+    "title": "Winnie-the-Pooh",
+    "url": "/images/catalog-artwork/winnie-the-pooh-20261115.webp"
   }
 }
 
