@@ -77,3 +77,42 @@
 | 문구 | `_s/copy/goal-copy.md`(제안 — 고치지 않음) |
 | S14 에서 메운 것 | 응답지 중복 저장 방지 · 분석 이벤트 9개(개발 DB 허용 목록 + 코드) · 짧은 확인의 기준별 값 · 문구(용어표 `v5-canon-1.7`) · 가드 범주 전체 통과 |
 | **아직 없는 것** | 들어오는 길(§5-1 — 지금은 ㉠ 주소로만 · 사용자 결정) · 운영 DB 의 v5 표와 이벤트 허용 목록(개발 DB 에만 있다 — 운영에 켜려면 마이그레이션 적용이 먼저다) · 실제 학습자 확인 |
+
+## 8. 운영 DB 에 필요한 것(S15 · 문서만 — **적용은 사용자 결정**)
+지금 v5 가 쓰는 표 · 자료는 **개발 DB 에만** 있다. 운영에서 스위치를 켜려면 아래가 운영 DB 에 먼저 있어야 한다. 운영 DB 의 지금 상태는 **확인하지 않았다**(트랙 B 는 운영 DB 에 접속하지 않는다) — 「이미 있을 수 있음」 은 날짜로 본 짐작이다.
+파일은 전부 `supabase/migrations/` 에 있고 **파일 이름의 번호 순서대로** 적용한다. 번호가 같은 파일은 서로 기대지 않는다.
+
+### 8-1. 구조(표 · 제약) — 순서대로
+| 순서 | 파일 | 만드는 것 | 기대는 것 | 누구 |
+|---|---|---|---|---|
+| 0 | (2026-10 의 것 — 이미 있을 수 있음) `20261023020321_csat_item_response_stats.sql` · `20261023043453_csat_goal_budget.sql` · `20261023061401_csat_goal_budget_conflict.sql` · `20261023082930_csat_goal_final_assessment.sql` | 문항 응답 통계 표 · 목표의 주간 시간(`csat_map_goal_version.planning_budget`) | `csat_map_goal_version` · 시험 기록 표(`csat_dx_session` · `csat_dx_response` · `csat_dx_answer_key`) | 기존 |
+| 1 | `20261114150000_csat_item_response_stats_server_only.sql` | 응답 통계를 서버 전용으로 | 0 | A |
+| 2 | `20261115010000_csat_skeleton_item_map.sql` → `…060000_csat_skeleton_marker.sql` → `…063000_…_level_source.sql` → `…100000_…_section.sql` → `…103000_…_boundary.sql` | 문항 대응표(문항 → 과제 · 난도) · 표지 | 문항 표(`csat_items`) | A · B |
+| 3 | `20261115120000_csat_goal_reach.sql` | v5 표 6개: `csat_goal_plan` · `csat_goal_check` · `csat_goal_choice` · `csat_goal_session_meta` · `csat_goal_response_mark` · `csat_goal_score_record` | 시험 기록 표 | B |
+| 4 | `20261115121000_csat_cause_probe.sql` → `…124500_csat_cause_probe_gate_all_three.sql` | 오답 뒤 따라가기의 미니 문항 표 | 문항 분석 표 | A |
+| 5 | `20261115130000_csat_goal_input_only.sql` | `csat_goal_done` · `csat_goal_session_meta` 의 열 | 3 | B |
+| 6 | `20261115140000_csat_goal_short_check.sql` | `csat_goal_short_check`(짧은 확인 결과) | — | B |
+| 7 | `20261115150000_csat_check_material.sql` | `csat_check_material`(짧은 확인 재료 — 정답 포함 · 서버 전용) | — | A |
+| 8 | `20261115160000_csat_goal_basis.sql` | `csat_goal_basis`(기준 고르기 · 고1 · 고2 목표) | — | B |
+| 9 | `20261115181000_funnel_events_csat_goal.sql` | 이벤트 허용 목록에 `csat_goal_*` 9개 | `funnel_events` 의 CHECK 제약이 정확히 1개 · VALID 여야 한다(아니면 스스로 멈춘다). 그 앞의 `20261114190000_funnel_events_judge_first_events.sql` · `…233000_funnel_events_hub_cause_clicked.sql` 이 먼저다 | B |
+- 3 · 5 · 6 · 8 은 표를 **새로 만들기만** 한다(기존 표 · 행을 바꾸지 않는다). 되돌리기 SQL 은 파일마다 주석에 있다.
+- 9 는 제약 하나를 다시 만든다(이름 추가만 · 행 변경 없음). **운영의 제약 정의가 개발과 다르면 멈춘다** — 그때는 그 앞의 이벤트 마이그레이션이 빠졌는지 본다.
+- 표가 없을 때 화면이 하는 일: 6 이 없으면 짧은 확인이 「준비 중」 · 8 이 없으면 고3 · 수능 기준으로만 돈다 · 3 · 5 가 없으면 화면 전체가 「기록을 불러오지 못했어요」.
+
+### 8-2. 자료(행) — 구조만으로는 화면이 비어 있다
+| 무엇 | 개발 DB 의 양(2026-11-15 조회) | 어떻게 들어갔나 | 없으면 |
+|---|---|---|---|
+| 정답표 `csat_dx_answer_key` | 5,895행 · 45문항이 다 있는 회차 **131** | 기존 적재 | 그 회차는 응답지로 넣을 수 없다(목록에 안 나온다) |
+| 문항 대응표 `csat_skeleton_item_map` | 6,529행(과제 · 난도가 있는 것 5,789) | 트랙 A 의 적재 + 채움 마이그레이션(`…151000_…_hp_fill_106.sql` · `…171000_…_hp_fill_10.sql` · `…180000_…_hp_listening.sql` — **자료를 넣는 마이그레이션**이다) · `…170000_csat_items_hp_untyped_10_repair.sql`(문항 표 고침) | 지도의 칸이 유형 평균으로만 놓이거나(평가원) 세지 않는다(고1 · 고2) |
+| 응답 통계 `csat_item_response_stats` | 학평 듣기의 난도 단계가 여기서 나온다 | 기존 적재 | 고1 · 고2 기준의 듣기 칸이 비어 있다 |
+| 짧은 확인 재료 `csat_check_material` | 어휘 3벌(108문항) · 읽기 속도 4벌(공통 2 · 고1용 2) · 문장 묶음 16칸 | 트랙 A 의 적재 스크립트 | 짧은 확인을 시작할 수 없다 |
+| 따라가기 미니 문항 `csat_cause_probe` | 열린 것 기준 회차 여럿(예: 2027학년도 6월 모의평가 28문항 72개) | 트랙 A 의 적재 스크립트 | 「분석할 문항」 에서 따라가기가 열리지 않는다(문항별 설명이 생기지 않는다) |
+| 필요 수준표 | — | **DB 가 아니다** — 코드에 든 파일(`requirements.data.json` · `requirements.hak.data.json`) | — |
+- 자료를 넣는 마이그레이션 넷과 적재 스크립트는 **트랙 A 의 것**이다. 운영에 넣는 순서 · 방법 · 권리(학력평가 문항에서 나온 자료의 공개 범위)는 A 의 문서와 사용자 결정을 따른다 — 여기서는 「v5 화면이 이것에 기댄다」 는 것만 적는다.
+- 확인하지 않은 것: 트랙 A 의 적재 스크립트가 운영 DB 를 향해 돌 수 있게 돼 있는지 · 운영에 이미 든 행과 겹칠 때의 동작.
+
+### 8-3. 적용 뒤 확인할 것(운영에 켜기 전)
+1. 표 9개(8-1 의 3 · 5 · 6 · 8 이 만드는 것)가 있고 RLS 가 켜져 있는가 · 쓰기가 서버(service role)로만 되는가.
+2. `funnel_events_event_check` 에 `csat_goal_` 이름이 9개인가.
+3. 스위치를 켠 내부 환경에서 e2e `tests/e2e/csat-goal.spec.ts`(켬 5 · 끔 1)가 통과하는가 — **운영 DB 를 향해 돌리지 않는다**(실제로 쓴다).
+4. 회차 목록이 정답표의 「45문항이 다 있는 회차 수」 와 같은가.

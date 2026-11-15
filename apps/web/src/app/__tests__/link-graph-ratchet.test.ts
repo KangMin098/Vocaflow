@@ -39,8 +39,11 @@ const SCRIPT = join(ROOT, 'scripts', 'audit', 'learner-linkgraph.mjs')
  *                    만들 때(43e9477c6)부터 기출 홈 · 레일에 진입 링크를 단 적이 없고, 학습자 매니페스트(section 연습과 세션)로
  *                    `/sitemap` 에만 있다. 실자료(선지 · 원음 · DB 적재)가 생겨 홈에 걸 때 이 목록에서 뺀다 — 그 전엔 홈에서 팔지 않는다.
  * (`/csat/practice/[slug]` 는 2026-10-09 E11 에서 기출 문항 확인 과제 아래 진입 링크를 달아 목록에서 뺐다.)
+ * · `/csat/goal` — 학습지도 v5 「목표까지」. 엔진 스위치(`CSAT_MAP_ENGINE=v5` · 기본 꺼짐) 뒤에 있고, 꺼져 있으면 `/csat` 으로 돌려보낸다.
+ *                    **들어오는 링크를 일부러 달지 않았다**(2026-11-15 사용자 결정 — `docs/csat-learner/v5/SWITCH_PLAN.md` §5-1 ㉠ 「링크 없이 주소로만」).
+ *                    스위치를 켜고 홈 · 레일에 링크를 달기로 정하면 이 목록에서 뺀다(그때 아래 「허용 목록이 낡지 않았다」 가 알려 준다).
  */
-const ALLOWED_ORPHAN_PAGES = ['/csat/listening', '/join/[code]']
+const ALLOWED_ORPHAN_PAGES = ['/csat/goal', '/csat/listening', '/join/[code]']
 
 /**
  * 앱이 부르지 않는 것이 정상인 API — 손으로/외부에서 부른다.
