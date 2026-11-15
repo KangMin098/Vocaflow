@@ -204,6 +204,18 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     dynamic: true,
     section: '연습과 세션',
   },
+  // 학습지도 v5 「목표까지」 — 엔진 스위치(`CSAT_MAP_ENGINE=v5` · 기본 꺼짐) 뒤에 있다. 꺼져 있으면 `/csat` 으로 돌려보내고,
+  // 들어오는 링크를 일부러 달지 않았다(2026-11-15 사용자 결정 · `docs/csat-learner/v5/SWITCH_PLAN.md` §5-1). 그래서 `lab` 이다 — 셸 · 사이트맵에 걸지 않는다.
+  // 스위치를 켜고 링크를 달기로 정하면 `screen` 으로 바꾼다(그때 사이트맵에 나온다). 파일은 S6 부터 있었으나 매니페스트에 빠져 있었다(2026-11-15 전체 테스트가 잡음).
+  {
+    path: '/csat/goal',
+    screen: 'csat-goal',
+    label: '목표까지',
+    says: '밖에서 푼 시험의 응답지를 넣어 채울 칸과 계획을 본다(스위치 뒤 · 아직 열지 않음).',
+    group: 'app',
+    kind: 'lab',
+    section: '학습 관리',
+  },
   // 듣기 근거 추적 도구(로컬 픽스처 · T-0157) — 파일은 있었으나 매니페스트에 빠져 있었다(2026-10-28 회귀가 잡음).
   {
     path: '/csat/listening',
