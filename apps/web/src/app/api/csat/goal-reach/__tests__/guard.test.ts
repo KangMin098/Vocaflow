@@ -19,6 +19,7 @@ vi.mock('@/lib/csat/map/v5/server', () => ({
   GoalReachClosedError: class extends Error {}, GoalReachInputError: class extends Error {},
   goalNow: () => new Date('2026-11-15T03:00:00.000Z'),
   loadGoalReachView: spy('loadGoalReachView', { view: { stage: 'need_goal' } }),
+  basicsImpactOf: () => null,
   savePlan: spy('savePlan', { planId: 1 }), saveRecordMeta: spy('saveRecordMeta', { ok: true }), saveScoreRecord: spy('saveScoreRecord', { id: 'x' }),
   markDone: spy('markDone', {}), chooseAfterCheck: spy('chooseAfterCheck', {}), chooseCheckMethod: spy('chooseCheckMethod', {}), keepPlan: spy('keepPlan', {}),
   placeCheck: async () => { throw new Error('closed') },
@@ -27,7 +28,6 @@ vi.mock('@/lib/csat/map/v5/check-server', () => ({
   CheckInputError: class extends Error {},
   loadShortChecksView: spy('loadShortChecksView', { available: true }),
   startCheck: spy('startCheck', {}), submitCheck: spy('submitCheck', {}), skipCheck: spy('skipCheck', {}),
-  startVocabCheck: spy('startVocabCheck', {}), submitVocabCheck: spy('submitVocabCheck', {}),
 }))
 
 const post = (body: unknown) => new Request('http://localhost/api/csat/goal-reach', { method: 'POST', body: JSON.stringify(body) })
