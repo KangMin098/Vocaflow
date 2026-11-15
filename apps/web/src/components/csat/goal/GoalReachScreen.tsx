@@ -693,10 +693,10 @@ function SpeedForm({ run, busy, onSubmit, onQuit }: { run: Extract<CheckRun, { t
       </>)}
       {phase === 'statements' && (<>
         <p>글은 가렸어요. 아래 진술이 방금 읽은 글에 나온 것인지 가려 주세요.</p>
-        <ol className="mt-2 list-decimal pl-6">{p.statements.map((st, i) => (
+        <ol className="mt-2">{p.statements.map((st, i) => (
           <li key={i} className="border-b border-[var(--line)] py-2" data-testid="speed-statement">
             <fieldset>
-              <legend lang="en">{st}</legend>
+              <legend><span className="tabular-nums text-[var(--t2)]">{i + 1}.</span> {st}</legend>
               <div className="mt-1 flex flex-wrap gap-4">
                 <label className="flex min-h-[44px] items-center gap-2"><input type="radio" className="h-5 w-5" name={`speed-${p.ref}-${i}`} checked={marks[i] === true} onChange={() => setMarks((m) => m.map((x, k) => (k === i ? true : x)))} data-testid={`speed-${i + 1}-yes`} /> 글에 나왔어요</label>
                 <label className="flex min-h-[44px] items-center gap-2"><input type="radio" className="h-5 w-5" name={`speed-${p.ref}-${i}`} checked={marks[i] === false} onChange={() => setMarks((m) => m.map((x, k) => (k === i ? false : x)))} data-testid={`speed-${i + 1}-no`} /> 나오지 않았어요</label>
