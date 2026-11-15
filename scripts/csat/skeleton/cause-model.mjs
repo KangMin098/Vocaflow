@@ -41,9 +41,10 @@ export const DEFAULT_MIN_N = 8
 /** 근거 한 건의 세기 */
 export function evidenceStrength(e, minN = DEFAULT_MIN_N) {
   if (e.kind === 'direct') return { ...e, strength: e.z <= -1.64 ? 'strong' : e.z <= -0.84 ? 'moderate' : 'none', p: null }
-  if (!(e.n >= minN)) return { ...e, strength: 'insufficient', p: null, excess: e.n ? +(e.k / e.n - e.p0).toFixed(3) : null }
+  if (!(e.n >= (e.minN ?? minN))) return { ...e, strength: 'insufficient', p: null, excess: e.n ? +(e.k / e.n - e.p0).toFixed(3) : null }
   const p = binomTail(e.k, e.n, e.p0)
-  const raw = p < STRENGTH.strong ? 'strong' : p < STRENGTH.moderate ? 'moderate' : 'none'
+  const cut = e.alpha ?? STRENGTH // 근거 종류가 자기 문턱을 가질 수 있다(P · D 는 여러 원인을 한꺼번에 검정하므로 더 엄격)
+  const raw = p < cut.strong ? 'strong' : p < cut.moderate ? 'moderate' : 'none'
   // downgrade: 분류 일치도가 통과선에 못 미치는 근거(함정 계열 · 문항 표지)는 세기를 한 단계 낮춘다
   const strength = e.downgrade ? (raw === 'strong' ? 'moderate' : 'none') : raw
   return { ...e, strength, ...(e.downgrade ? { rawStrength: raw } : {}), p: +p.toFixed(4), excess: +(e.k / e.n - e.p0).toFixed(3) }
@@ -59,7 +60,7 @@ export function evidenceStrength(e, minN = DEFAULT_MIN_N) {
  * 결과는 원인 전부를 돌려준다(하나만 고르지 않는다). 정렬은 등급 → 초과분.
  */
 export function judgeCauses(evidence, causes, minN = DEFAULT_MIN_N) {
-  const scored = evidence.map((e) => evidenceStrength(e, minN))
+  const scored = evidence.filter((e) => !e.auxiliary).map((e) => evidenceStrength(e, minN)) // auxiliary = 보조 근거(판정에 넣지 않는다)
   const rank = { confirmed: 0, likely: 1, possible: 2, not_indicated: 3, undetermined: 4 }
   return causes.map((cause) => {
     const mine = scored.filter((e) => e.cause === cause)
@@ -115,3 +116,61 @@ export function trapEvidence(wrongAnswers, baseline = {}, { defaultP0 = 0.25, by
   }
   return [...acc.values()].map((a) => ({ cause: a.cause, kind: 'trap', ...(a.type ? { type: a.type } : {}), k: a.k, n: a.n, p0: +(a.p0 / a.n).toFixed(4), downgrade: true }))
 }
+
+// ── P: 오답 후속 확인 근거(v5-proposal-4 §3 · S4) ──
+// 기록 한 건 = 틀린 문항 하나에 대한 오답 확인: { confidence: 'sure' | 'half' | 'guess', skipped, late,
+//   minis: { vocab: { ok, deep }, sentence: { ok, grammar }, locus: { ok }, contrast: { ok, mode } }, hint: { solvedAt: 1..5 | null, relation } }
+//   · 찍음(guess) · 건너뜀(skipped)은 원인 근거에서 뺀다(그 문항은 판단 불가 쪽).
+//   · 미니 문항: 그 원인이 없는 학습자도 실수로 틀릴 확률(slip)을 기준으로 이항 검정. 표본 하한 4(기준이 낮아 4번 중 3번이면 꼬리 확률 0.012).
+//   · 힌트: 「어느 단계에서 풀렸나」 — 단계마다 대응 원인 하나. 기준은 단계가 고르게 걸릴 때의 0.2.
+//   · 대조 미니 문항은 틀렸을 때 고른 오답의 「틀린 방식」(mode)으로 J3 과 J2/J4 를 가른다 — mode 는 판정자 일치 κ 0.715 로 통과한 칸이다(300선지 시험).
+// 문턱: P · D 는 한 번에 원인 열 개 안팎을 함께 검정한다. 원인마다 0.20 을 쓰면 신호가 없는 학습자 셋 중 둘에게 「가능성 있음」 이 하나씩 뜬다(합성 확인 68%).
+//   → 강함 0.01 · 중간 0.05(원인 10개를 함께 볼 때 「가능성 높음」 이상 오경보가 10% 아래가 되도록).
+export const PD_ALPHA = { strong: 0.01, moderate: 0.05 }
+export const P_DEFAULTS = { slip: 0.15, hintBase: 0.2, miniMinN: 4, hintMinN: 3, confMinN: 5 }
+export const HINT_CAUSE = { 1: 'X3', 2: 'J1', 3: 'K1', 4: 'P1' } // 5단계는 relation 으로: logic → D2 · main → D3 · abstract → D4
+// 대조 문항을 틀렸을 때, 고른 오답의 「틀린 방식」(트랙 A trap-families-2 의 mode 칸)이 가리키는 원인.
+//   지문에 없는 내용(UNSUPPORTED)에 끌린 까닭이 낱말 겹침(J2)인지 상식(J4)인지는 틀린 방식만으로 가를 수 없다 → 둘 다에 올리고, 가르는 일은 설계형 문항(D)이 한다.
+//   PARTIAL · UNDER · SWAPPED · MISPLACED · FORM 은 대조 문항에서 원인 근거로 쓰지 않는다.
+export const MODE_CAUSE = { OPPOSITE: ['J3'], OVER: ['J3'], UNSUPPORTED: ['J2', 'J4'] }
+const CONTRAST_CAUSES = ['J2', 'J3', 'J4']
+export function followupEvidence(records, opts = {}) {
+  const o = { ...P_DEFAULTS, ...opts }
+  const acc = new Map()
+  const add = (cause, kind, hit, p0, minN) => { const key = `${cause}|${kind}`; const a = acc.get(key) ?? { cause, kind, k: 0, n: 0, p0, minN, alpha: PD_ALPHA }; a.n++; if (hit) a.k++; acc.set(key, a) }
+  let used = 0, guessed = 0, skipped = 0, lateWrong = 0, lateGuess = 0, earlyWrong = 0, earlyGuess = 0
+  for (const r of records) {
+    if (r.late) { lateWrong++; if (r.confidence === 'guess') lateGuess++ } else { earlyWrong++; if (r.confidence === 'guess') earlyGuess++ }
+    if (r.skipped) { skipped++; continue }
+    if (r.confidence === 'guess') { guessed++; continue }
+    used++
+    const m = r.minis ?? {}
+    if (m.vocab) add(m.vocab.deep ? 'K2' : 'K1', 'p_mini', !m.vocab.ok, o.slip, o.miniMinN)
+    if (m.sentence) { add('P1', 'p_mini', !m.sentence.ok, o.slip, o.miniMinN); if (m.sentence.grammar) add('K3', 'p_mini', !m.sentence.ok, o.slip, o.miniMinN) }
+    if (m.locus) add('J1', 'p_mini', !m.locus.ok, o.slip, o.miniMinN)
+    if (m.contrast) for (const cause of CONTRAST_CAUSES) add(cause, 'p_mini', !m.contrast.ok && (MODE_CAUSE[m.contrast.mode] ?? []).includes(cause), o.slip / 2, o.miniMinN)
+    if (r.hint) {
+      const last = r.hint.relation === 'main' ? 'D3' : r.hint.relation === 'abstract' ? 'D4' : 'D2'
+      for (const [step, cause] of [...Object.entries(HINT_CAUSE), ['5', last]]) add(cause, 'p_hint', r.hint.solvedAt === Number(step), o.hintBase, o.hintMinN)
+    }
+  }
+  const out = [...acc.values()]
+  // 시간 배분: 시험 뒤쪽 오답에서 「찍음」 이 앞쪽보다 많은가(앞쪽 찍음 비율이 기준 · 하한 0.1)
+  if (lateWrong) out.push({ cause: 'X2', kind: 'p_conf', k: lateGuess, n: lateWrong, p0: Math.max(0.1, earlyWrong ? earlyGuess / earlyWrong : 0.1), minN: o.confMinN, alpha: PD_ALPHA })
+  return { evidence: out, used, guessed, skipped }
+}
+
+// ── D: 설계형 진단 문항 근거(오답 선지 하나 = 원인 하나) ──
+// responses = [{ roles: ['K2','P1','J4'], chosen: 'answer' | 원인 코드 }]. 틀린 문항만 관찰: 그 원인의 선지가 있는 문항을 틀린 n 번 가운데 그 선지를 고른 k 번, 기준 1/3.
+// 선지-원인 일치도가 통과선(κ 0.70)에 못 미친 문항 묶음이면 downgrade 를 켠다.
+export const D_MIN_N = 6
+export function designedEvidence(responses, { downgrade = false } = {}) {
+  const acc = new Map()
+  for (const r of responses) {
+    if (r.chosen === 'answer') continue
+    for (const cause of r.roles) { const a = acc.get(cause) ?? { cause, kind: 'd_item', k: 0, n: 0, p0: 1 / 3, minN: D_MIN_N, alpha: PD_ALPHA, ...(downgrade ? { downgrade: true } : {}) }; a.n++; if (r.chosen === cause) a.k++; acc.set(cause, a) }
+  }
+  return [...acc.values()]
+}
+/** 설계형 문항 — 원인 하나를 판정하는 데 필요한 문항 수: 오답 n 건이 필요하고(minSample), 그 원인의 선지가 든 문항을 틀릴 확률이 wrongRate 일 때 */
+export const designedItemsNeeded = (pickShare, wrongRate, opts) => Math.ceil(Math.max(D_MIN_N, minSample(1 / 3, pickShare - 1 / 3, { alpha: PD_ALPHA.strong, ...opts })) / wrongRate)
