@@ -43,7 +43,10 @@ export function evidenceStrength(e, minN = DEFAULT_MIN_N) {
   if (e.kind === 'direct') return { ...e, strength: e.z <= -1.64 ? 'strong' : e.z <= -0.84 ? 'moderate' : 'none', p: null }
   if (!(e.n >= minN)) return { ...e, strength: 'insufficient', p: null, excess: e.n ? +(e.k / e.n - e.p0).toFixed(3) : null }
   const p = binomTail(e.k, e.n, e.p0)
-  return { ...e, strength: p < STRENGTH.strong ? 'strong' : p < STRENGTH.moderate ? 'moderate' : 'none', p: +p.toFixed(4), excess: +(e.k / e.n - e.p0).toFixed(3) }
+  const raw = p < STRENGTH.strong ? 'strong' : p < STRENGTH.moderate ? 'moderate' : 'none'
+  // downgrade: 분류 일치도가 통과선에 못 미치는 근거(함정 계열 · 문항 표지)는 세기를 한 단계 낮춘다
+  const strength = e.downgrade ? (raw === 'strong' ? 'moderate' : 'none') : raw
+  return { ...e, strength, ...(e.downgrade ? { rawStrength: raw } : {}), p: +p.toFixed(4), excess: +(e.k / e.n - e.p0).toFixed(3) }
 }
 
 /**
@@ -70,4 +73,45 @@ export function judgeCauses(evidence, causes, minN = DEFAULT_MIN_N) {
     else verdict = 'not_indicated'
     return { cause, verdict, evidence: mine }
   }).sort((a, b) => rank[a.verdict] - rank[b.verdict] || Math.max(0, ...b.evidence.map((e) => e.excess ?? 0)) - Math.max(0, ...a.evidence.map((e) => e.excess ?? 0)))
+}
+
+// ── 함정 계열 근거(v5-proposal-3 §6 · 트랙 A 재대응 결과 반영) ──
+// 계열 분류의 판정자 일치도가 통과선에 못 미친다(Fleiss κ 0.619 · 원인 단위 0.639). 그래서
+//   ① 세 판정자가 전원 일치한 선지만 센다  ② 전원 일치 0.12 · 0.11 · 0.06 인 「무관」 · 「국소 맞춤」 · 「기타」 는 뺀다
+//   ③ 그렇게 센 근거도 세기를 한 단계 낮춘다(강함 → 중간 · 중간 → 없음) — 함정 근거 하나만으로는 「가능성 있음」 까지만 나온다.
+export const FAMILY_CAUSE = {
+  OPPOSITE: 'J3', WORD_OVERLAP: 'J2', WORD_MEANING: 'K2', PARTIAL: 'J1', OUTSIDE: 'J4', SCOPE_OVER: 'J3', SCOPE_UNDER: 'D3',
+  ROLE_SWAP: 'D1', CAUSAL_ORDER: 'D2', NUMERIC: 'J3', REF_BREAK: 'D1', CONNECTIVE: 'D2', STRUCTURE: 'D3', CHAIN_BREAK: 'D2',
+  GRAMMAR_ATTRACT: 'K3', SPEAKER: 'D1',
+}
+export const TRAP_EXCLUDED = ['IRRELEVANT', 'LOCAL_FIT', 'OTHER']
+export const TRAP_CAUSES = [...new Set(Object.values(FAMILY_CAUSE))].sort()
+export const trapEligible = (o) => o?.agreement === '3of3' && !TRAP_EXCLUDED.includes(o.family) && o.family in FAMILY_CAUSE
+
+/**
+ * 틀린 답들 → 함정 근거 목록.
+ * @param wrongAnswers [{ type, chosen, options: [{ no, family, agreement }] }] — 문항 유형 · 고른 오답 번호 · 그 문항의 오답 선지들
+ * @param baseline { [type]: { [family]: share } } — 같은 유형에서 실제 오답자가 그 계열 선지를 고른 비율(없으면 defaultP0)
+ * @param opts.byType true 면 (원인 · 유형)마다 따로, false 면 원인마다 유형을 합쳐 센다(기준은 어느 쪽이든 관찰마다 그 유형의 값)
+ * 한 번의 관찰 = 「그 원인으로 가는 적격 선지가 있는 문항을 틀린 것」. k = 그 적격 선지를 고른 횟수. p0 = 관찰마다의 기준(적격 선지 share 의 합)의 평균.
+ */
+export function trapEvidence(wrongAnswers, baseline = {}, { defaultP0 = 0.25, byType = false } = {}) {
+  const acc = new Map()
+  for (const w of wrongAnswers) {
+    const byCause = new Map()
+    for (const o of w.options) {
+      if (!trapEligible(o)) continue
+      const c = FAMILY_CAUSE[o.family], cur = byCause.get(c) ?? { p0: 0, hit: false }
+      cur.p0 += baseline[w.type]?.[o.family] ?? defaultP0
+      if (o.no === w.chosen) cur.hit = true
+      byCause.set(c, cur)
+    }
+    for (const [cause, v] of byCause) {
+      const key = byType ? `${cause}|${w.type}` : cause
+      const a = acc.get(key) ?? { cause, type: byType ? w.type : null, k: 0, n: 0, p0: 0 }
+      a.n++; a.p0 += Math.min(0.95, v.p0); if (v.hit) a.k++
+      acc.set(key, a)
+    }
+  }
+  return [...acc.values()].map((a) => ({ cause: a.cause, kind: 'trap', ...(a.type ? { type: a.type } : {}), k: a.k, n: a.n, p0: +(a.p0 / a.n).toFixed(4), downgrade: true }))
 }
