@@ -40,18 +40,67 @@ export function hasLoneDot(passage) {
   return /\s\.\s/.test(eased)
 }
 
-/** opts.legacyLoneDot = true 면 ② 를 예외 없이(고치기 전 규칙) 잰다 — 규칙을 바꿔 달라지는 문항을 세는 데만 쓴다 */
+/**
+ * ③ 의 예외(2026-11-16 S18) — **한 글자 낱말이 모두 잘린 낱말은 아니다.**
+ *   · 대문자 한 글자 이름: `from A to B` · `vitamin C` · `Gen Z` · `the X chromosome` · `Bank X` · `T ball`
+ *   · 숫자 뒤의 단위: `5 m × 5 m` · `the 100 m`
+ * 계속 잡는 것: 소문자 한 글자(`ente r` · `r ed` · `w ho` · `a s` · `e mail` — 낱말이 쪼개졌거나 붙임표가 빠졌다) ·
+ *   **문장 첫머리의 대문자 한 글자 + 소문자로 시작하는 조각**(`U nlike ineffective coaches` — 첫 글자가 떨어져 나간 꼴).
+ * 소문자 글자 이름(`an s at both ends` · `the i for a y`)은 잘린 낱말과 가를 수 없어 그대로 의심한다.
+ * 실측(S17): 학평 발행 문항의 ③ 29건 중 21건이 위 두 예외였다.
+ */
+export function hasBrokenLetter(passage) {
+  const tokens = passage.split(/\s+/).filter(Boolean)
+  for (let i = 0; i < tokens.length; i += 1) {
+    const t = tokens[i]
+    if (!/^[A-Za-z]$/.test(t) || /^[aAI]$/.test(t)) continue
+    const prev = tokens[i - 1] ?? ''
+    const next = tokens[i + 1] ?? ''
+    if (/^[A-Z]$/.test(t)) {
+      // 문장 첫머리(지문 처음 · 문장 끝 부호 뒤)에서 소문자 조각이 이어지면 첫 글자가 떨어진 낱말이다
+      const sentenceStart = i === 0 || /[.!?]["”’)]*$/.test(prev)
+      if (sentenceStart && /^[a-z]/.test(next)) return true
+      continue
+    }
+    if (/^\d+(?:[.,]\d+)?$/.test(prev)) continue // 숫자 뒤의 단위
+    return true
+  }
+  return false
+}
+
+/**
+ * ⑤ 의 예외(2026-11-16 S18) — **숫자로 끝난 문장 뒤의 새 문장은 다른 문항 번호가 아니다.**
+ *   `… between June 1 and August 31. Winners will …` · `… the age of 35. Well, …` · `Step 1. Take a stamp tour map`
+ * 계속 잡는 것: **다른 문항 번호가 끼어든 꼴** — 번호 앞이 지문의 처음이거나, 문장 끝 부호 · 선지 기호 · 또 다른 번호다
+ *   (`… changes over time. 35. Because the environment …` · `37.        39. Instead of that`).
+ * 실측(S17): 학평 발행 문항의 ⑤ 29건이 모두 앞의 꼴(문장 끝 숫자)이었다.
+ */
+export function hasForeignItemNumber(passage) {
+  const re = /(^|\s)(\d{1,2})\.\s+[A-Z]/g
+  for (let m = re.exec(passage); m; m = re.exec(passage)) {
+    const before = passage.slice(0, m.index + m[1].length).trimEnd()
+    const prev = before.split(/\s+/).pop() ?? ''
+    if (!prev || /[.!?]["”’)]*$/.test(prev) || /[①②③④⑤]$/.test(prev)) return true
+    re.lastIndex = m.index + m[0].length - 1
+  }
+  return false
+}
+
+/**
+ * opts.legacyLoneDot / legacyLetter / legacyItemNumber = true 면 그 규칙을 예외 없이(고치기 전 규칙) 잰다 —
+ * 규칙을 바꿔 달라지는 문항을 세는 데만 쓴다.
+ */
 export function suspectBody(passage, typeId, opts = {}) {
   if (!passage) return false
   if ((passage.match(/[가-힣]/g) ?? []).length >= 4) return true
   if (opts.legacyLoneDot ? /\s\.\s/.test(passage) : hasLoneDot(passage)) return true
-  if (/(?:^|\s)(?![aAI](?:$|\s))[A-Za-z](?=$|\s)/.test(passage)) return true
+  if (opts.legacyLetter ? /(?:^|\s)(?![aAI](?:$|\s))[A-Za-z](?=$|\s)/.test(passage) : hasBrokenLetter(passage)) return true
   //    요약문은 (A)·(B) 글자가 빈칸 자리다 — 학평 코퍼스는 `______` 를 지우므로(build-corpus 「빈칸 복원」)
   //    두 글자가 모두 남아 있으면 위치가 살아 있다(2026-10-24 실측: 학평 요약문 101건이 이 규칙에만 걸렸다).
   if (BLANK_TYPES.has(typeId) && !passage.includes('______') && !(typeId === 'R-SUMMARY' && /\(A\)/.test(passage) && /\(B\)/.test(passage))) return true
   // ⑤ 지문 안에 **다른 문항의 번호**가 박혀 있다 — 단이 안 갈린 페이지에서 두 문항이 한 줄에
   //    붙어 같은 블록을 쓰게 된 것이다(실측: M2306 의 `37.        39.` 한 줄 → 37·39 지문 동일).
-  if (/(?:^|\s)\d{1,2}\.\s+[A-Z]/.test(passage)) return true
+  if (opts.legacyItemNumber ? /(?:^|\s)\d{1,2}\.\s+[A-Z]/.test(passage) : hasForeignItemNumber(passage)) return true
   // ⑥ **선지 기호가 지문에 있는데 그럴 유형이 아니다.**
   //    삽입·순서·어법·어휘·도표·무관은 ①~⑤ 가 본문에 박히는 것이 설계다. 그 밖의 유형에서
   //    기호가 지문에 있으면 선지 블록이 지문 꼬리에 뭉개진 것이다 — 이때 `choices` 는

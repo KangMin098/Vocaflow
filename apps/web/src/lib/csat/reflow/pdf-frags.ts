@@ -31,6 +31,107 @@ export function fragsOfContent(items: unknown[]): PdfFrag[] {
   return out
 }
 
+// ── 부드러운 붙임표 복원 (2026-11-16 · S19) ─────────────────────────────
+// 학력평가 문제지는 낱말 속 붙임표(`thirteen-year-old`)를 **부드러운 붙임표 글자(U+00AD)** 로 그린다.
+// PDF.js 의 글자층(`getTextContent`)은 그 글자를 버려 `thirteenyearold` 가 된다(선택지로 끌 수 없다 — 6.3 실측).
+// 그리기 명령(`getOperatorList` 의 글리프)에는 남아 있으므로, 글리프 차례와 글자층 조각의 글자 차례를 맞춰 걸으며
+// U+00AD 가 있던 자리에 붙임표를 되살린다.
+//   · 같은 줄의 글자 사이(같은 조각 안 · 같은 줄의 다음 조각 앞) → 붙임표 `-`
+//   · **줄 끝**(다음 글자가 다른 줄에 있다) → 되살리지 않는다(줄바꿈용 — 낱말을 이어 붙이는 것은 reflow 의 일이 아니다)
+//   · 쪽에 U+00AD 가 하나도 없으면 **받은 배열을 그대로** 돌려준다(평가원 문제지는 글자까지 불변)
+//   · 글리프와 글자층의 글자 차례가 어긋나면 그 쪽은 손대지 않는다(잘못 끼우는 것보다 빠진 채가 낫다)
+
+export const SOFT_HYPHEN = '­'
+type TextOpCodes = { showText: number; showSpacedText: number; nextLineShowText?: number; nextLineSetSpacingShowText?: number }
+interface GlyphLike { unicode?: unknown }
+
+/** 그리기 명령의 글리프 글자열(공백 제외 · U+00AD 는 남긴다) — 글자층과 견줄 수 있게 호환 정규화(ﬁ → fi)한다 */
+export function glyphCharsOfOps(ops: Ops, OPS: TextOpCodes): string[] {
+  const shows = new Set([OPS.showText, OPS.showSpacedText, OPS.nextLineShowText, OPS.nextLineSetSpacingShowText].filter((x): x is number => typeof x === 'number'))
+  const out: string[] = []
+  for (let i = 0; i < ops.fnArray.length; i++) {
+    if (!shows.has(ops.fnArray[i])) continue
+    const args = ops.argsArray[i] as unknown[]
+    const glyphs = Array.isArray(args?.[0]) ? (args[0] as unknown[]) : Array.isArray(args?.[args.length - 1]) ? (args[args.length - 1] as unknown[]) : []
+    for (const g of glyphs) {
+      if (!g || typeof g !== 'object') continue
+      const u = (g as GlyphLike).unicode
+      if (typeof u !== 'string' || !u) continue
+      if (u === SOFT_HYPHEN) { out.push(SOFT_HYPHEN); continue }
+      for (const ch of u.normalize('NFKC')) if (!/\s/.test(ch)) out.push(ch)
+    }
+  }
+  return out
+}
+
+export interface SoftHyphenResult {
+  items: unknown[]
+  /** 되살린 붙임표 수 */
+  restored: number
+  /** 줄 끝이라 되살리지 않은 수 */
+  lineEnd: number
+  /** 글리프에 있던 U+00AD 수 */
+  soft: number
+  /** 글리프와 글자층의 글자 차례가 맞았는가(어긋나면 items 는 받은 그대로) */
+  aligned: boolean
+}
+
+/** 같은 줄로 볼 기준선 차이(pt) */
+const SAME_LINE = 2
+
+export function restoreSoftHyphens(items: unknown[], ops: Ops, OPS: TextOpCodes): SoftHyphenResult {
+  const glyphs = glyphCharsOfOps(ops, OPS)
+  const soft = glyphs.reduce((n, c) => n + (c === SOFT_HYPHEN ? 1 : 0), 0)
+  if (soft === 0) return { items, restored: 0, lineEnd: 0, soft: 0, aligned: true }
+  const strs = items.map((raw) => (typeof (raw as RawItem).str === 'string' ? ((raw as RawItem).str as string) : null))
+  const yOf = (k: number) => { const t = (items[k] as RawItem).transform; return Array.isArray(t) ? Number((t as number[])[5]) : NaN }
+  // 조각마다 붙임표를 끼울 자리(글자 색인 → 그 앞에 끼운다. 길이와 같으면 끝에)
+  const inserts = new Map<number, number[]>()
+  let g = 0
+  let prev: { k: number; end: number } | null = null
+  let pending = 0
+  let lineEnd = 0
+  let restored = 0
+  for (let k = 0; k < strs.length; k++) {
+    const s = strs[k]
+    if (s == null) continue
+    for (let j = 0; j < s.length; ) {
+      const cp = s.codePointAt(j) as number
+      const raw = String.fromCodePoint(cp)
+      const step = raw.length
+      if (/\s/.test(raw)) { j += step; continue }
+      for (const ch of raw.normalize('NFKC')) {
+        if (/\s/.test(ch)) continue
+        while (g < glyphs.length && glyphs[g] === SOFT_HYPHEN) { pending += 1; g += 1 }
+        if (g >= glyphs.length || glyphs[g] !== ch) return { items, restored: 0, lineEnd: 0, soft, aligned: false }
+        g += 1
+      }
+      if (pending > 0 && prev) {
+        const sameLine = prev.k === k || Math.abs(yOf(prev.k) - yOf(k)) < SAME_LINE
+        if (sameLine) {
+          // 앞 글자 바로 뒤에 끼운다(같은 조각이면 그 자리 · 다른 조각이면 앞 조각의 그 글자 뒤)
+          inserts.set(prev.k, [...(inserts.get(prev.k) ?? []), prev.end])
+          restored += pending
+        } else lineEnd += pending
+      }
+      pending = 0
+      prev = { k, end: j + step }
+      j += step
+    }
+  }
+  if (restored === 0) return { items, restored: 0, lineEnd, soft, aligned: true }
+  const out = items.map((raw, k) => {
+    const at = inserts.get(k)
+    const s = strs[k]
+    if (!at || s == null) return raw
+    let str = ''
+    let last = 0
+    for (const pos of at.slice().sort((a, b) => a - b)) { str += s.slice(last, pos) + '-'; last = pos }
+    return { ...(raw as object), str: str + s.slice(last) }
+  })
+  return { items: out, restored, lineEnd, soft, aligned: true }
+}
+
 // ── 빈칸 선 (2026-09-25) ────────────────────────────────────────────────
 // 시험지의 빈칸은 **글자가 아니라 그린 가로 선**이다 — 밑줄 문자 조각이 0개이고, 빈칸 문항 쪽에만
 // 가로 선이 더 있다(`scripts/csat-learner/blank-probe.mts`). 글자만 읽으면 빈칸이 통째로 사라진다
