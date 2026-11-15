@@ -140,9 +140,10 @@ export function allocate(lines: PlanLine[], goal: PlanGoal, asOf: string, canLow
 }
 
 /** 주간 진행 — 계획한 문항 수 대비 실제로 푼 문항 수(그 주에 진행 중인 칸만) */
-export function weeklyProgress(lines: PlanLine[], alloc: Allocation, week: number, solvedByCell: Record<string, number>): { planned: number; done: number; rate: number | null; byCell: { cell: CellId; planned: number; done: number }[] } {
+export function weeklyProgress(lines: PlanLine[], alloc: Allocation, week: number, solvedByCell: Record<string, number>, countable: (cell: CellId) => boolean = () => true): { planned: number; done: number; rate: number | null; byCell: { cell: CellId; planned: number; done: number }[] } {
   const slot = alloc.weeks.find((w) => w.week === week)
-  const byCell = (slot?.cells ?? []).map((cell) => { const line = lines.find((l) => l.cell === cell)!; return { cell, planned: line.itemsPerWeek, done: Math.min(solvedByCell[cell] ?? 0, line.itemsPerWeek) } })
+  // countable = 앱에서 풀 문항이 있는 칸만 진행률에 넣는다(듣기는 음원이 없어 앱에서 풀 수 없다 — 못 한 것으로 세지 않는다)
+  const byCell = (slot?.cells ?? []).filter(countable).map((cell) => { const line = lines.find((l) => l.cell === cell)!; return { cell, planned: line.itemsPerWeek, done: Math.min(solvedByCell[cell] ?? 0, line.itemsPerWeek) } })
   const planned = byCell.reduce((s, c) => s + c.planned, 0), done = byCell.reduce((s, c) => s + c.done, 0)
   return { planned, done, rate: planned ? done / planned : null, byCell }
 }
