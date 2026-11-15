@@ -29,6 +29,21 @@ export const countsTowardCells = (examId: string) => { const k = examKind(examId
 /** 기준 키 — 고1 · 고2 학력평가는 그 학년의 독해 지도로 따로 간다(S9 §0-2) */
 export const trackOfExam = (examId: string): Track => { const k = examKind(examId); return k === 'hak_g1' ? 'g1' : k === 'hak_g2' ? 'g2' : 'kice3' }
 export const isHakExam = (examId: string) => examId.startsWith('H')
+/**
+ * 학력평가 듣기(1~17번)를 어디에 놓는가(S17 · 검토 `GRADE_TRACK_REVIEW.md` §10-4).
+ *   고3 학력평가 → **고3 · 수능 지도의 듣기 과제 칸(L1~L3)** — 독해를 넣는 것과 같은 규칙이다(과제는 대응표 · 단계는 그 회차 응시자 통계).
+ *   고1 · 고2 학력평가 → 과제를 나누지 않고 한 덩어리(그 기준의 필요 수준표가 듣기를 한 덩어리로 본다).
+ *   평가원(수능 · 모의평가) → 해당 없음(null — 원래부터 과제 칸).
+ */
+export const hakListeningPlace = (examId: string): 'task_cell' | 'lump' | null => (!isHakExam(examId) ? null : trackOfExam(examId) === 'kice3' ? 'task_cell' : 'lump')
+/**
+ * 고3 학력평가 듣기 문항의 칸. **통계가 없어 단계를 모르는 회차는 세지 않는다**(예: 2020년 3월 고3) — 평가원 유형 평균으로 대신 붙이지 않는다.
+ * cell = 대응표에서 읽은 그 문항(없으면 undefined). 돌려주는 level 이 null 이면 칸에 들어가지 않는다.
+ */
+export function g3ListeningCell<T extends string, L extends number>(cell: { task: T | null; level: L | null; levelFromTypeMean: boolean } | undefined): { task: T | null; level: L | null } {
+  const isListeningTask = cell?.task === 'L1' || cell?.task === 'L2' || cell?.task === 'L3'
+  return { task: isListeningTask ? cell!.task : null, level: isListeningTask && !cell!.levelFromTypeMean ? cell!.level : null }
+}
 /** 학년도(정렬용) — `2026` → 2026 · `M2609` → 2026 · `H2510G3` → 2025 */
 export function examYear(examId: string): number {
   const m = /^[MH](\d{2})/.exec(examId)

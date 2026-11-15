@@ -38,7 +38,8 @@ export const EXAMS: ExamInfo[] = [
 export function kiceScenes(): Record<string, ComposeInput> {
   const e1 = sheetOf('kice3', 3, 'e1', '2026-10-13', [['R3-D2', 1, 3], ['R2-D2', 1, 3]])
   const e2 = sheetOf('kice3', 3, 'e2', '2026-10-20', [['R3-D2', 4, 0], ['V2-D2', 0, 4]])
-  const hak3 = rec('h3', '2026-10-25', 'kice3', [items('R3-D2', 2, 2, 'h3'), listening(12, 5, 'h3', 2)])
+  // 고3 학력평가 응답지 — 듣기 17문항은 듣기 과제 칸의 문항으로 들어온다(S17 · 로더가 내는 모양). S17 앞에는 한 덩어리(listening(12, 5, 'h3', 2))였다
+  const hak3 = rec('h3', '2026-10-25', 'kice3', [items('R3-D2', 2, 2, 'h3'), items('L1-D1', 3, 1, 'h3'), items('L2-D1', 6, 1, 'h3'), items('L2-D2', 1, 1, 'h3'), items('L3-D1', 2, 1, 'h3'), items('L3-D2', 0, 1, 'h3')])
   const g2 = rec('g2a', '2026-09-10', 'g2', [items('R3-D2', 1, 3, 'g2a'), listening(12, 5, 'g2a', 1)])
   const g1 = rec('g1a', '2025-09-10', 'g1', [items('R3-D2', 4, 0, 'g1a')])
   const score = { takenAt: '2026-10-13T03:00:00.000Z', total: 62, grade: 4 as const, source: 'sheet' as const }
