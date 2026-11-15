@@ -18,6 +18,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { loadApplyCandidate, mainDistractorOf } from '@/lib/csat/attempts/answer-server'
 import { ITEM_ANSWER_TASK_KEY } from '@/lib/csat/attempts/item-answer'
 import { CAUSE_PROBE_TASK_KEY, CAUSE_RETRY_TASK_KEY } from '@/lib/csat/cause-probe/availability'
+import { HINT_MIN_STEPS } from '@/lib/csat/cause-probe/build'
 import { findMini, hintSteps, loadProbeRows, loadProgress, saveCauseAttempt } from '@/lib/csat/cause-probe/server'
 import { learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { canRevealItem, revealHeldResponse } from '@/lib/csat/embargo-gate'
@@ -125,7 +126,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
   // retry — 단계는 서버 기록으로 센다
   const steps = hintSteps(rows.value, analysisVersion, wrongChoice)
-  if (steps.length < 4) return fail(404, '이 문항에는 다시 풀기 단계가 없어요')
+  if (steps.length < HINT_MIN_STEPS) return fail(404, '이 문항에는 다시 풀기 단계가 없어요')
   if (progress.value.solved) return fail(409, '이미 맞힌 문항이에요', 'solved')
   const step = progress.value.retrySteps.length + 1
   if (step > steps.length) return fail(409, '다시 풀 단계를 모두 썼어요', 'exhausted')

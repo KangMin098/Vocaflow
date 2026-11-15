@@ -35,7 +35,7 @@ type Stat = { exam_id: string; no: number; source_id: string; correct_rate: numb
 type Rate = { exam_id: string; no: number; error_rate: number; metric: string; rank: number | null; source_id: string }
 type Item = { id: string; exam_id: string; no: number; type_id: string | null; answer: number | null; points: number | null; section: string | null }
 type Idx = { item_id: string; analysis_version: number; vocab_level: number | null; vocab_req_level: number | null; vocab_req_level_p80: number | null; vocab_cov95_rank: number | null; sentence_level: number | null; sent_n: number | null; sent_words_mean: number | null; clause_per_sent: number | null; sent_long_share: number | null; driver_categories: string[] | null }
-type MapRow = { item_id: string; primary_task: string | null; source: string; codebook_rev: string }
+type MapRow = { item_id: string; primary_task: string | null; source: string; codebook_rev: string; section: string | null }
 type Exam = { id: string; label: string | null; kind: string | null; year: number | null; month: number | null; organizer: string | null; grade: number | null; exam_year: number | null; listening_end: number | null; official_grade1_ratio: number | null; official_stats_source: string | null }
 
 const [stats, rates, items, idx, map, exams] = await Promise.all([
@@ -43,14 +43,17 @@ const [stats, rates, items, idx, map, exams] = await Promise.all([
   all<Rate>('csat_map_item_rate', 'exam_id,no,error_rate,metric,rank,source_id', ['exam_id', 'no']),
   all<Item>('csat_items', 'id,exam_id,no,type_id,answer,points,section', ['id']),
   all<Idx>('csat_item_difficulty_index', 'item_id,analysis_version,vocab_level,vocab_req_level,vocab_req_level_p80,vocab_cov95_rank,sentence_level,sent_n,sent_words_mean,clause_per_sent,sent_long_share,driver_categories', ['item_id']),
-  all<MapRow>('csat_skeleton_item_map', 'item_id,primary_task,source,codebook_rev', ['item_id']),
+  all<MapRow>('csat_skeleton_item_map', 'item_id,primary_task,source,codebook_rev,section', ['item_id']),
   all<Exam>('csat_exams', 'id,label,kind,year,month,organizer,grade,exam_year,listening_end,official_grade1_ratio,official_stats_source', ['id']),
 ])
 
 const key = (e: string, n: number) => `${e}#${n}`
 const itemBy = new Map(items.map((i) => [key(i.exam_id, i.no), i]))
 const idxBy = new Map(idx.map((i) => [i.item_id, i]))
-const mapBy = new Map(map.map((m) => [m.item_id, m]))
+// 대응표에는 학력평가 듣기 행도 있다(S14 — 표식 hp-listening-20261115). 이 재료는 평가원 기준 보정용이고 듣기 과제는 따로(`_v/listening`) 읽으므로
+// 학평 듣기 행은 쓰지 않는다. (지금은 대응표를 독해 문항 표의 id 로만 맞춰 그 행이 닿지 않지만, 맞추는 방식이 바뀌어도 섞이지 않게 여기서 거른다.)
+const isHakpyeongListening = (m: MapRow) => m.section === 'listening' && m.item_id.startsWith('H')
+const mapBy = new Map(map.filter((m) => !isHakpyeongListening(m)).map((m) => [m.item_id, m]))
 const rateBy = new Map(rates.map((r) => [key(r.exam_id, r.no), r]))
 const statBy = new Map(stats.map((s) => [key(s.exam_id, s.no), s]))
 const examBy = new Map(exams.map((e) => [e.id, e]))

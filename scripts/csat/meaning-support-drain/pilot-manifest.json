@@ -505,9 +505,9 @@
    ],
    "type": "R-VOCAB",
    "binding": {
-    "analysisVersion": 8,
+    "analysisVersion": 9,
     "unitsHash": "0081ae79d542e531",
-    "basePublicHash": "1339190787c40efe46ec3859118f27a274d5c3e9b0bc69294944379a70ea360c",
+    "basePublicHash": "3e4906025dc3b8422eebca37dfd81a533d3bbd41b5a92c0771e534cbbca7521d",
     "sourceSnapshotHash": "dfad632a30635c1f"
    },
    "inputRef": "inquiry-origin:chunk-inq-15",

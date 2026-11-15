@@ -7,7 +7,7 @@
 //   「후속 확인 가능」 = 열린 미니 문항이 하나라도 있다. 힌트만 있으면 「힌트만」(미니 문항 없이는 까닭을 가르지 못한다)
 // 정답(`answer`)과 표시(`flags` — 미검수)는 클라이언트 투영에 싣지 않는다.
 
-import { CLOSED_KINDS, type ProbeKind } from './build'
+import { CLOSED_KINDS, HINT_MIN_STEPS, type ProbeKind } from './build'
 
 export const CAUSE_PROBE_TASK_KEY = 'cause-probe' as const
 export const CAUSE_RETRY_TASK_KEY = 'cause-retry' as const
@@ -32,7 +32,7 @@ export interface ProbeRow {
 export interface ProbeAvailability {
   /** 열린 미니 문항 종류(낼 순서대로) */
   kinds: ProbeKind[]
-  hintSteps: 0 | 4 | 5
+  hintSteps: 0 | 3 | 4 | 5
   /** 미니 문항이 하나라도 열려 있다 */
   available: boolean
   hintOnly: boolean
@@ -51,7 +51,7 @@ const isOpen = (r: ProbeRow, analysisVersion: number | null) =>
 export function openRows(rows: readonly ProbeRow[], analysisVersion: number | null, wrongChoice: number | null): ProbeRow[] {
   const ok = rows.filter((r) => isOpen(r, analysisVersion) && (r.kind !== 'contrast' || (wrongChoice != null && r.target_option === wrongChoice)))
   const minis = ORDER.flatMap((k) => ok.filter((r) => r.kind === k).slice(0, 1))
-  const hint = ok.find((r) => r.kind === 'hint' && Array.isArray(r.content.steps) && r.content.steps.length >= 4)
+  const hint = ok.find((r) => r.kind === 'hint' && Array.isArray(r.content.steps) && r.content.steps.length >= HINT_MIN_STEPS)
   return hint ? [...minis, hint] : minis
 }
 
@@ -60,7 +60,7 @@ export function probeAvailability(rows: readonly ProbeRow[], analysisVersion: nu
   const kinds = open.filter((r) => r.kind !== 'hint').map((r) => r.kind as ProbeKind)
   const hint = open.find((r) => r.kind === 'hint')
   const n = hint?.content.steps?.length ?? 0
-  const hintSteps = n === 4 || n === 5 ? n : 0
+  const hintSteps = n === 3 || n === 4 || n === 5 ? n : 0
   return { kinds, hintSteps, available: kinds.length > 0, hintOnly: kinds.length === 0 && hintSteps > 0 }
 }
 
@@ -76,7 +76,7 @@ export interface ProbeMiniView {
 export interface ProbeView {
   minis: ProbeMiniView[]
   /** 힌트 단계 수(0 = 힌트 없음). 힌트 글은 다시 풀 때마다 한 단계씩 서버가 준다 */
-  hintSteps: 0 | 4 | 5
+  hintSteps: 0 | 3 | 4 | 5
 }
 
 /** 정답 없는 투영 — **`answer` · `flags` · `review` 를 옮기지 않는다**(테스트로 고정) */

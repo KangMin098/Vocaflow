@@ -1,0 +1,6 @@
+{ "reviewer": "ms-rv-2026-30-w4", "criteria": "meaning-support-v1.0",
+  "verdicts": [ { "itemId": "2026#30", "verdict": "pass", "content_hash": "f979f6c7ba7d9b9c",
+    "binding": { "analysisVersion": 9, "unitsHash": "0081ae79d542e531", "basePublicHash": "3e4906025dc3b8422eebca37dfd81a533d3bbd41b5a92c0771e534cbbca7521d", "sourceSnapshotHash": "dfad632a30635c1f" },
+    "schema": "meaning-support/1", "codes": [],
+    "why": "u1~u4 의 exactKo/simpleKo 를 2·3·5~8번 원문과 대조: 주체(지지자·대부분의 선수·많은 선수와 코치), 조건(보편 기준 부재·공식 경기가 되면), 가능성(maybe→어쩌면), 수량(most→대부분), 비교(승리>배려, 배려 소멸 아님) 모두 보존. u4 exactKo 는 오류 낱말 abandon 을 (⑤) 표시와 함께 원문대로 옮기고 교정은 p5 연결 추론으로 분리했으며 특정 대체 낱말을 원문 사실로 정하지 않는 limit 가 있어 MS03·MS06 충족. r1(4번 문장 예고, 「어쩌면」 한계)·r2(But 대조)·r3(접속어 없음 한계 명시) 의 변화 설명 적절. sourceRange 오프셋(3번 47-90, 6번 31-47, 7번 5-52/54-114, 8번 37-65/153-183)을 문장 텍스트로 대조해 해당 구절과 일치. 인용 anchor 는 v3 기존 expression 만 사용, 새 영어 인용 없음. bridges 의 designClaimIndices 가 실제 claim(absolute/abandon 대비, 7→8 목적 구문, abandon 인상 가설)과 맞음. 다른 읽기: 1·4번 문장 미분해는 whole.limitsKo 에 밝혀 문제 아님."
+  } ] }

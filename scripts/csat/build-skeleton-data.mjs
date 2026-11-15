@@ -32,6 +32,9 @@
 //
 //   node scripts/csat/build-skeleton-data.mjs            # 예행 — 쓰지 않고 수치만
 //   node scripts/csat/build-skeleton-data.mjs --write    # 실제로 쓴다
+//   node scripts/csat/build-skeleton-data.mjs --set hakpyeong [--add-only] [--commit]
+//       학평은 DB 표(csat_item_skeletons)에 굽는다. --add-only = **표에 없는 문항의 새 행만 넣는다**(기존 행을 덮지도 지우지도 않는다 — S16).
+//       예행(--commit 없음)은 새로 넣을 수 · 원천이 바뀐 기존 행 수 · 지금은 굽히지 않는 기존 행 수를 낸다.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -300,7 +303,7 @@ if (SET === 'hakpyeong') {
   // 지금 표에 있는 행 전부 — 1,000행에서 잘리면 지울 옛 행을 놓친다(CONVENTIONS 페이징) → item_id 커서로 끝까지
   const have = []
   for (let cursor = ''; ; ) {
-    let q = db.from('csat_item_skeletons').select('item_id').order('item_id').limit(1000)
+    let q = db.from('csat_item_skeletons').select('item_id, source_hash').order('item_id').limit(1000)
     if (cursor) q = q.gt('item_id', cursor)
     const { data, error: hErr } = await q
     if (hErr) throw new Error(hErr.message)
@@ -311,6 +314,23 @@ if (SET === 'hakpyeong') {
   const keep = new Set(rows.map((r) => r.item_id))
   const drop = have.map((r) => r.item_id).filter((id) => !keep.has(id))
   console.log(`학평 골격 DB: 쓸 행 ${rows.length} · 지울 옛 행 ${drop.length} (회차 ${ids.length})`)
+  const haveHash = new Map(have.map((r) => [r.item_id, r.source_hash]))
+  const fresh = rows.filter((r) => !haveHash.has(r.item_id))
+  const changed = rows.filter((r) => haveHash.has(r.item_id) && haveHash.get(r.item_id) !== r.source_hash)
+  console.log(`  표에 없는 새 행 ${fresh.length} · 원천(지문 · 분석 판본)이 바뀐 기존 행 ${changed.length} · 지금은 굽히지 않는 기존 행 ${drop.length}`)
+  const reportArg = process.argv.indexOf('--report')
+  if (reportArg >= 0) fs.writeFileSync(path.resolve(process.argv[reportArg + 1]), JSON.stringify({ rows: rows.length, fresh: fresh.map((r) => r.item_id), changed: changed.map((r) => r.item_id), not_baked_now: drop }, null, 1))
+  if (process.argv.includes('--add-only')) {
+    // 새 행만 — 기존 행은 덮지도 지우지도 않는다. 같은 문항을 두 번 넣지 않게 insert + ignoreDuplicates
+    if (!process.argv.includes('--commit')) { console.log('예행이다(--add-only). DB 에 쓰려면 --commit'); process.exit(0) }
+    for (let i = 0; i < fresh.length; i += 200) {
+      const batch = fresh.slice(i, i + 200).map((r) => ({ ...r, built_at: new Date().toISOString() }))
+      const { error } = await db.from('csat_item_skeletons').upsert(batch, { onConflict: 'item_id', ignoreDuplicates: true })
+      if (error) throw new Error(`골격 적재(새 행): ${error.message}`)
+    }
+    console.log(`→ csat_item_skeletons 새 행 ${fresh.length} (기존 행 무변경 · 지움 0)`)
+    process.exit(0)
+  }
   if (!process.argv.includes('--commit')) {
     console.log('예행이다. DB 에 쓰려면 --commit')
     process.exit(0)
