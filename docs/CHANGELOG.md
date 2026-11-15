@@ -1,4 +1,5 @@
 # CHANGELOG
+- feat(csat): 오답 후속 확인의 통과 관문을 「검수 3명 모두 통과」 로 올렸다(S8) — 2명 통과 90행을 지우지 않고 닫음(`20261115124500_csat_cause_probe_gate_all_three`). 응답지에서 온 오답(`?dx=`)은 응답지의 표시(헷갈림 · 찍음 · 못 풂)를 한 줄로 보이고 확신도를 다시 묻지 않는다(e2e `csat-exam-wrong-entry`).
 - feat(csat): 오답 뒤 「놓친 곳 따라가 보기」(S6 · S7) — 틀린 판단(주로 응답지 오답) 뒤 정답 전에 미니 문항 · 단계별 단서가 열린다. 서버 전용 표 `csat_cause_probe`(migration `20261115121000`), 라우트 `POST /api/csat/item/[slug]/probe`, task_key `cause-probe` · `cause-retry`, `item-answer` 응답에 `confidence` · `takenAt` · `enteredAt`. 「후속 확인 가능」 은 계산 값(`lib/csat/cause-probe/availability.ts`). 결정: docs/csat-learner/DECISIONS.md.
 - chore(library): 사용자 승인으로 오즈 CLI/API 생성을 실행했다. 프로젝트 키 인증 실패(401)와 기존 이미지 파이프라인 계정 크레딧 부족(429)을 기록했으며 이미지 미생성·원본 유지·인기 도서 22/23 완료 상태를 보존한다.
 - feat(library): 도서 Top100(최근 7일·30일) 전체 200항목을 현재 발행 240권과 대조했다 — 작품 기준 인기 도서 23권 중 푸 표지를 추가해 22권 완료(전체 생성 62종), 오즈 1권은 생성 도구 거부로 차단·원본 유지. 작가 인기·선집·미발행 도서를 구분한 날짜 결속 대조 기록과 전체성 검사를 보존한다.
