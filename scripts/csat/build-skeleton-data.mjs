@@ -35,6 +35,7 @@
 //   node scripts/csat/build-skeleton-data.mjs --set hakpyeong [--add-only] [--commit]
 //       학평은 DB 표(csat_item_skeletons)에 굽는다. --add-only = **표에 없는 문항의 새 행만 넣는다**(기존 행을 덮지도 지우지도 않는다 — S16).
 //       예행(--commit 없음)은 새로 넣을 수 · 원천이 바뀐 기존 행 수 · 지금은 굽히지 않는 기존 행 수를 낸다.
+//       --rebake-changed = **원천(지문 · 분석 판본)이 바뀐 기존 행만 다시 굽는다**(그 행을 덮어쓴다 — 백업은 마이그레이션으로 먼저 · S17). --add-only 와 함께 쓸 수 있다.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -320,6 +321,19 @@ if (SET === 'hakpyeong') {
   console.log(`  표에 없는 새 행 ${fresh.length} · 원천(지문 · 분석 판본)이 바뀐 기존 행 ${changed.length} · 지금은 굽히지 않는 기존 행 ${drop.length}`)
   const reportArg = process.argv.indexOf('--report')
   if (reportArg >= 0) fs.writeFileSync(path.resolve(process.argv[reportArg + 1]), JSON.stringify({ rows: rows.length, fresh: fresh.map((r) => r.item_id), changed: changed.map((r) => r.item_id), not_baked_now: drop }, null, 1))
+  if (process.argv.includes('--rebake-changed')) {
+    // 원천이 바뀐 기존 행만 덮어쓴다 — 옛 분석의 근거 자리가 계속 그려지는 것을 없앤다. 그 밖의 기존 행은 그대로
+    if (!process.argv.includes('--commit')) console.log(`예행이다(--rebake-changed). 덮어쓸 행 ${changed.length}`)
+    else {
+      for (let i = 0; i < changed.length; i += 200) {
+        const batch = changed.slice(i, i + 200).map((r) => ({ ...r, built_at: new Date().toISOString() }))
+        const { error } = await db.from('csat_item_skeletons').upsert(batch, { onConflict: 'item_id' })
+        if (error) throw new Error(`골격 적재(바뀐 행): ${error.message}`)
+      }
+      console.log(`→ csat_item_skeletons 다시 구운 행 ${changed.length}`)
+    }
+    if (!process.argv.includes('--add-only')) process.exit(0)
+  }
   if (process.argv.includes('--add-only')) {
     // 새 행만 — 기존 행은 덮지도 지우지도 않는다. 같은 문항을 두 번 넣지 않게 insert + ignoreDuplicates
     if (!process.argv.includes('--commit')) { console.log('예행이다(--add-only). DB 에 쓰려면 --commit'); process.exit(0) }
