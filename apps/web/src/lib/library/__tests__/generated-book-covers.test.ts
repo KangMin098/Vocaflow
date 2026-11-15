@@ -10,6 +10,35 @@ const covers = [
 ] as const
 
 describe('resolveBookCoverImageUrl', () => {
+  it('accounts for the complete dated book rankings and every published match', () => {
+    const root = new URL('../../../../../../', import.meta.url)
+    const manifest = JSON.parse(readFileSync(new URL('scripts/lcp/book-cover-artwork-20261111.json', root), 'utf8')) as {
+      assets: { id: string }[]
+      ranked_book_coverage: {
+        published_books: { id: string; title: string; artwork_status: string }[]
+        blocked_books: { id: string }[]
+        ranking_snapshot: { days: number; rank: number; confirmed_platform_rows: { id: string; status: string }[] }[]
+      }
+    }
+    const coverage = manifest.ranked_book_coverage
+    for (const days of [7, 30]) {
+      const ranks = coverage.ranking_snapshot.filter(row => row.days === days).map(row => row.rank)
+      expect(ranks.slice().sort((a, b) => a - b)).toEqual(Array.from({ length: 100 }, (_, index) => index + 1))
+    }
+    const publishedIds = new Set(coverage.ranking_snapshot.flatMap(row => row.confirmed_platform_rows
+      .filter(book => book.status === 'published').map(book => book.id)))
+    expect(new Set(coverage.published_books.map(book => book.id))).toEqual(publishedIds)
+    const assetIds = new Set(manifest.assets.map(asset => asset.id))
+    const missing = coverage.published_books.filter(book => !assetIds.has(book.id))
+    expect(missing.map(book => book.id).sort()).toEqual(coverage.blocked_books.map(book => book.id).sort())
+    for (const book of coverage.published_books) {
+      expect(book.artwork_status).toBe(assetIds.has(book.id) ? 'generated' : 'generation_rejected')
+      if (!assetIds.has(book.id)) {
+        expect(resolveBookCoverImageUrl({ ...book, cover_image_url: '/original.webp' })).toBe('/original.webp')
+      }
+    }
+  })
+
   it('connects every recorded cover to its book and an existing WebP asset', () => {
     const root = new URL('../../../../../../', import.meta.url)
     const manifest = JSON.parse(readFileSync(new URL('scripts/lcp/book-cover-artwork-20261111.json', root), 'utf8')) as {

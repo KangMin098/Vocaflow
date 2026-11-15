@@ -251,6 +251,10 @@ const GENERATED_BOOK_COVERS: Record<string, { title: string; url: string }> = {
   "cc800bb4-eeac-49d8-a4ab-f65ebe1fc7ab": {
     "title": "Household Tales",
     "url": "/images/catalog-artwork/household-tales-20261115.webp"
+  },
+  "fff11297-96b0-46ad-8e4d-7c036ec12ceb": {
+    "title": "Winnie-the-Pooh",
+    "url": "/images/catalog-artwork/winnie-the-pooh-20261115.webp"
   }
 }
 
