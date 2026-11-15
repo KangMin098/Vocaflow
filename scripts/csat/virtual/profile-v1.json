@@ -1,0 +1,1286 @@
+{
+ "$comment": "가상 학습자 수준표 v1(초안 · 합성 전용). 모든 값에 source(관측에서 유도 / 보정으로 맞춤 / 가정). 실제 학습자 자료가 아니다.",
+ "rev": "vl-profile-v1",
+ "synthetic": true,
+ "sentence_level_rule": {
+  "score": "낱말 수 + 6 × 종속 표지 수",
+  "cuts": [
+   14,
+   24,
+   36
+  ],
+  "source": "가정(A 의 문장 수준 지표와 같은 방향의 간이 규칙)"
+ },
+ "grade_mix_pilot": {
+  "value": {
+   "1": 0.15,
+   "2": 0.25,
+   "3": 0.25,
+   "4": 0.2,
+   "5": 0.15
+  },
+  "source": "가정(응답 통계 모집단이 상위권에 치우침 — 실제 등급 비율은 A 의 VA2 재료로 교체)"
+ },
+ "grades": {
+  "1": {
+   "vocab_known_by_band": {
+    "value": [
+     1,
+     0.99,
+     0.95,
+     0.8
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.95,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     1,
+     0.98,
+     0.94,
+     0.88
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.9,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.99,
+     0.97,
+     0.92,
+     0.8
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.97,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 180,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.02,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 37,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      1,
+      0.978,
+      0.908,
+      0.692
+     ],
+     "parse_ok_by_sentence_level": [
+      1,
+      0.98,
+      0.94,
+      0.88
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      1,
+      0.99,
+      0.95,
+      0.8
+     ],
+     "parse_ok_by_sentence_level": [
+      1,
+      0.962,
+      0.892,
+      0.796
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      1,
+      0.99,
+      0.95,
+      0.8
+     ],
+     "parse_ok_by_sentence_level": [
+      1,
+      0.98,
+      0.94,
+      0.88
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "2": {
+   "vocab_known_by_band": {
+    "value": [
+     1,
+     0.97,
+     0.88,
+     0.62
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.88,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     1,
+     0.95,
+     0.86,
+     0.74
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.78,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.98,
+     0.94,
+     0.84,
+     0.62
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.92,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 160,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.03,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 36,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.994,
+      0.946,
+      0.808,
+      0.518
+     ],
+     "parse_ok_by_sentence_level": [
+      1,
+      0.962,
+      0.892,
+      0.796
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      1,
+      0.978,
+      0.908,
+      0.692
+     ],
+     "parse_ok_by_sentence_level": [
+      0.988,
+      0.914,
+      0.788,
+      0.644
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      1,
+      0.974,
+      0.894,
+      0.656
+     ],
+     "parse_ok_by_sentence_level": [
+      1,
+      0.956,
+      0.876,
+      0.768
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "3": {
+   "vocab_known_by_band": {
+    "value": [
+     0.99,
+     0.93,
+     0.76,
+     0.45
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.78,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     0.98,
+     0.89,
+     0.74,
+     0.58
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.64,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.97,
+     0.9,
+     0.72,
+     0.42
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.85,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 140,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.04,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 34,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.984,
+      0.888,
+      0.664,
+      0.36
+     ],
+     "parse_ok_by_sentence_level": [
+      0.988,
+      0.914,
+      0.788,
+      0.644
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      0.994,
+      0.946,
+      0.808,
+      0.518
+     ],
+     "parse_ok_by_sentence_level": [
+      0.962,
+      0.836,
+      0.656,
+      0.484
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      0.992,
+      0.938,
+      0.784,
+      0.484
+     ],
+     "parse_ok_by_sentence_level": [
+      0.984,
+      0.902,
+      0.764,
+      0.612
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "4": {
+   "vocab_known_by_band": {
+    "value": [
+     0.98,
+     0.86,
+     0.6,
+     0.3
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.66,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     0.95,
+     0.8,
+     0.6,
+     0.42
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.5,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.95,
+     0.82,
+     0.52,
+     0.28
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.76,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 120,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.05,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 31,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.968,
+      0.8,
+      0.504,
+      0.228
+     ],
+     "parse_ok_by_sentence_level": [
+      0.962,
+      0.836,
+      0.656,
+      0.484
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      0.984,
+      0.888,
+      0.664,
+      0.36
+     ],
+     "parse_ok_by_sentence_level": [
+      0.92,
+      0.728,
+      0.51,
+      0.336
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      0.982,
+      0.874,
+      0.632,
+      0.33
+     ],
+     "parse_ok_by_sentence_level": [
+      0.956,
+      0.818,
+      0.628,
+      0.452
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "5": {
+   "vocab_known_by_band": {
+    "value": [
+     0.96,
+     0.76,
+     0.44,
+     0.18
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.54,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     0.9,
+     0.68,
+     0.45,
+     0.28
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.4,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.92,
+     0.66,
+     0.36,
+     0.22
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.66,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 105,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.06,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 28,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.936,
+      0.676,
+      0.356,
+      0.132
+     ],
+     "parse_ok_by_sentence_level": [
+      0.92,
+      0.728,
+      0.51,
+      0.336
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      0.968,
+      0.8,
+      0.504,
+      0.228
+     ],
+     "parse_ok_by_sentence_level": [
+      0.852,
+      0.596,
+      0.372,
+      0.214
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      0.964,
+      0.78,
+      0.472,
+      0.204
+     ],
+     "parse_ok_by_sentence_level": [
+      0.91,
+      0.704,
+      0.48,
+      0.308
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "6": {
+   "vocab_known_by_band": {
+    "value": [
+     0.92,
+     0.62,
+     0.3,
+     0.1
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.42,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     0.82,
+     0.54,
+     0.32,
+     0.17
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.32,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.85,
+     0.5,
+     0.28,
+     0.2
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.55,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 90,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.07,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 24,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.878,
+      0.536,
+      0.228,
+      0.07
+     ],
+     "parse_ok_by_sentence_level": [
+      0.852,
+      0.596,
+      0.372,
+      0.214
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      0.936,
+      0.676,
+      0.356,
+      0.132
+     ],
+     "parse_ok_by_sentence_level": [
+      0.76,
+      0.456,
+      0.248,
+      0.122
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      0.928,
+      0.648,
+      0.328,
+      0.116
+     ],
+     "parse_ok_by_sentence_level": [
+      0.836,
+      0.568,
+      0.346,
+      0.192
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "7": {
+   "vocab_known_by_band": {
+    "value": [
+     0.85,
+     0.48,
+     0.18,
+     0.05
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.32,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     0.72,
+     0.4,
+     0.2,
+     0.09
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.27,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.72,
+     0.38,
+     0.24,
+     0.2
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.45,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 75,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.08,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 20,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.79,
+      0.396,
+      0.132,
+      0.038
+     ],
+     "parse_ok_by_sentence_level": [
+      0.76,
+      0.456,
+      0.248,
+      0.122
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      0.878,
+      0.536,
+      0.228,
+      0.07
+     ],
+     "parse_ok_by_sentence_level": [
+      0.648,
+      0.328,
+      0.152,
+      0.066
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      0.864,
+      0.508,
+      0.204,
+      0.06
+     ],
+     "parse_ok_by_sentence_level": [
+      0.74,
+      0.428,
+      0.224,
+      0.106
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "8": {
+   "vocab_known_by_band": {
+    "value": [
+     0.75,
+     0.34,
+     0.1,
+     0.03
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.22,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     0.6,
+     0.28,
+     0.12,
+     0.05
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.23,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.58,
+     0.3,
+     0.22,
+     0.2
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.36,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 60,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.09,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 16,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.672,
+      0.268,
+      0.07,
+      0.018
+     ],
+     "parse_ok_by_sentence_level": [
+      0.648,
+      0.328,
+      0.152,
+      0.066
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      0.79,
+      0.396,
+      0.132,
+      0.038
+     ],
+     "parse_ok_by_sentence_level": [
+      0.528,
+      0.22,
+      0.09,
+      0.032
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      0.77,
+      0.368,
+      0.116,
+      0.034
+     ],
+     "parse_ok_by_sentence_level": [
+      0.624,
+      0.304,
+      0.136,
+      0.058
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  },
+  "9": {
+   "vocab_known_by_band": {
+    "value": [
+     0.62,
+     0.22,
+     0.05,
+     0.01
+    ],
+    "bands": [
+     "V-Level<=3",
+     "<=5",
+     "<=7",
+     ">=8 또는 사전에 없음"
+    ],
+    "source": "가정(낱말 수준 = 사전 V-Level · 빈도 순위는 기본 낱말에 값이 없어 쓰지 않음)"
+   },
+   "multiword_known": {
+    "value": 0.14,
+    "source": "가정"
+   },
+   "parse_ok_by_sentence_level": {
+    "value": [
+     0.48,
+     0.18,
+     0.07,
+     0.02
+    ],
+    "source": "가정"
+   },
+   "grammar_point_correct": {
+    "value": 0.2,
+    "source": "가정(어법 문항 평균 오답률 0.44 를 등급으로 편 것)"
+   },
+   "judgment_correct_by_level": {
+    "value": [
+     0.45,
+     0.25,
+     0.2,
+     0.2
+    ],
+    "source": "관측에서 유도(등급별 필요 수준표 v5-draft-3) + 가정"
+   },
+   "evidence_restate": {
+    "value": 0.28,
+    "source": "가정"
+   },
+   "trap_weight": {
+    "value": {
+     "C1": 1,
+     "C2": 1,
+     "C3": 1,
+     "C4": 1,
+     "C5": 1,
+     "C6": 1,
+     "C7": 1,
+     "C9": 1
+    },
+    "source": "가정(균등 — 함정 계열별 취약성 자료 미반영)"
+   },
+   "reading_wpm": {
+    "value": 50,
+    "source": "가정"
+   },
+   "item_overhead_sec": {
+    "value": 15,
+    "source": "가정"
+   },
+   "reading_budget_min": {
+    "value": 45,
+    "source": "가정(70분 중 듣기 25분 제외)"
+   },
+   "timeout_rule": {
+    "value": "시간 예산을 넘긴 뒤 문항은 씨앗 난수로 균등 찍기",
+    "source": "가정"
+   },
+   "careless_slip": {
+    "value": 0.1,
+    "source": "가정"
+   },
+   "listening_expected_score": {
+    "value": 12,
+    "max": 37,
+    "source": "가정(자료 부족 — 듣기 문항 응답 없음)"
+   },
+   "strategy": {
+    "value": "확신 없으면 남은 선지 중 균등 찍기 · 소거법은 풀이자 재량",
+    "source": "가정"
+   },
+   "types": {
+    "vocab_weak": {
+     "label": "어휘형",
+     "vocab_known_by_band": [
+      0.62,
+      0.22,
+      0.05,
+      0.01
+     ],
+     "parse_ok_by_sentence_level": [
+      0.528,
+      0.22,
+      0.09,
+      0.032
+     ],
+     "source": "가정"
+    },
+    "syntax_weak": {
+     "label": "구문형",
+     "vocab_known_by_band": [
+      0.672,
+      0.268,
+      0.07,
+      0.018
+     ],
+     "parse_ok_by_sentence_level": [
+      0.48,
+      0.18,
+      0.07,
+      0.02
+     ],
+     "source": "가정"
+    },
+    "inference_weak": {
+     "label": "추론형",
+     "vocab_known_by_band": [
+      0.646,
+      0.244,
+      0.06,
+      0.014
+     ],
+     "parse_ok_by_sentence_level": [
+      0.504,
+      0.2,
+      0.08,
+      0.026
+     ],
+     "judgment_shift": -0.08,
+     "source": "가정"
+    }
+   }
+  }
+ }
+}

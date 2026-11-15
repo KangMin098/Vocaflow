@@ -1,0 +1,109 @@
+// apps/web/src/lib/csat/map/v5/definition.ts
+//
+// 학습지도 뼈대 v5 정본(`docs/csat-learner/v5/codebook.md` · v5-canon-1.2)의 1층 정의 — 과제 12 × 난도 단계 D1~D4 · 등급별 필요 수준표.
+// 순수 자료. DB · 시계 · 환경을 읽지 않는다. 필요 수준표는 docs 의 grade-requirements-v2.json 사본(requirements.data.json — 테스트가 같은지 확인한다).
+// 경계 · 창 · 문턱은 전부 「다시 맞출 것」(정본 §4)이다 — 여기 상수 한 곳에서만 바꾼다.
+
+import requirementsData from './requirements.data.json'
+
+export const CANON_REV = 'v5-canon-1.2' as const
+
+export type TaskId = 'R5' | 'E2' | 'R1' | 'R6' | 'R3' | 'R2' | 'V2' | 'S2' | 'R4' | 'L1' | 'L2' | 'L3'
+export type Level = 1 | 2 | 3 | 4
+/** 칸 = 과제 × 난도 단계 — `R4-D3` */
+export type CellId = `${TaskId}-D${Level}`
+export type Section = 'reading' | 'listening'
+
+export interface TaskDef {
+  id: TaskId
+  section: Section
+  name: string
+  canDo: string
+  /** 평가원 회당 배점(독해는 실측 평균 · 듣기는 37점을 문항 수로 나눈 어림값) — 채울 칸의 순서에만 쓴다 */
+  pointsPerExam: number
+}
+
+export const TASKS: readonly TaskDef[] = [
+  { id: 'R5', section: 'reading', name: '상황 · 의도', canDo: '글쓴이 · 인물의 목적 · 심경을 상황 단서로 판단한다', pointsPerExam: 3.8 },
+  { id: 'E2', section: 'reading', name: '선지-본문 대응', canDo: '선지 진술 · 자료 수치를 본문 세부와 대조한다', pointsPerExam: 9.9 },
+  { id: 'R1', section: 'reading', name: '지시 추적', canDo: '대명사 · 지칭이 누구/무엇인지 추적한다', pointsPerExam: 2.4 },
+  { id: 'R6', section: 'reading', name: '흐름 이탈', canDo: '글의 흐름에서 벗어난 문장을 가려낸다', pointsPerExam: 1.9 },
+  { id: 'R3', section: 'reading', name: '중심 의미', canDo: '글의 핵심을 가르고 압축 · 재명명한다', pointsPerExam: 12.2 },
+  { id: 'R2', section: 'reading', name: '연결 · 흐름', canDo: '문장 사이 관계와 단서로 자리 · 순서를 정한다', pointsPerExam: 11.0 },
+  { id: 'V2', section: 'reading', name: '문맥 의미', canDo: '낱말의 뜻이 문맥에 맞는지 판단한다', pointsPerExam: 4.5 },
+  { id: 'S2', section: 'reading', name: '어법 형태', canDo: '문장 구조가 요구하는 형태가 맞는지 판단한다', pointsPerExam: 2.4 },
+  { id: 'R4', section: 'reading', name: '빈칸 · 함축 추론', canDo: '쓰이지 않은 의미를 논지로 채운다', pointsPerExam: 12.5 },
+  { id: 'L1', section: 'listening', name: '담화 요지', canDo: '들은 담화의 목적 · 의견 · 주제를 판단한다', pointsPerExam: 7.5 },
+  { id: 'L2', section: 'listening', name: '세부 정보 청취', canDo: '금액 · 할 일 · 이유 · 언급 · 그림 · 도표 세부를 듣고 고른다', pointsPerExam: 17.5 },
+  { id: 'L3', section: 'listening', name: '관계 · 상황 추론', canDo: '대화 맥락으로 관계 · 상황에 맞는 말을 고른다', pointsPerExam: 12.0 },
+]
+const TASK_BY_ID = new Map(TASKS.map((t) => [t.id, t]))
+export const taskOf = (id: TaskId): TaskDef => TASK_BY_ID.get(id)!
+export const isTaskId = (v: unknown): v is TaskId => typeof v === 'string' && TASK_BY_ID.has(v as TaskId)
+
+/** 난도 단계 경계(오답률) — D1 < 0.15 ≤ D2 < 0.35 ≤ D3 < 0.55 ≤ D4 */
+export const LEVEL_CUTS = [0.15, 0.35, 0.55] as const
+export const levelOfWrongRate = (w: number): Level => (w < LEVEL_CUTS[0] ? 1 : w < LEVEL_CUTS[1] ? 2 : w < LEVEL_CUTS[2] ? 3 : 4)
+
+/**
+ * 독해 문항 유형 → 주 과제 · 유형 평균 단계. 통계가 없는 새 문항의 난도 단계는 **유형 평균**으로만 붙인다(정본 §1-2).
+ * 평균 오답률은 개발 DB `csat_skeleton_item_map`(평가원 응답 통계)에서 2026-11-15 에 읽은 값이다.
+ */
+export const TYPE_TABLE: Readonly<Record<string, { task: TaskId; meanWrong: number }>> = {
+  'R-PURPOSE': { task: 'R5', meanWrong: 0.051 }, 'R-MOOD': { task: 'R5', meanWrong: 0.067 },
+  'R-FACT': { task: 'E2', meanWrong: 0.07 }, 'R-NOTICE': { task: 'E2', meanWrong: 0.052 }, 'R-CHART': { task: 'E2', meanWrong: 0.076 }, 'X-FACT': { task: 'E2', meanWrong: 0.101 },
+  'R-REFER': { task: 'R1', meanWrong: 0.19 }, 'X-REFER': { task: 'R1', meanWrong: 0.117 },
+  'R-IRRELEVANT': { task: 'R6', meanWrong: 0.241 },
+  'R-CLAIM': { task: 'R3', meanWrong: 0.16 }, 'R-GIST': { task: 'R3', meanWrong: 0.178 }, 'R-TOPIC': { task: 'R3', meanWrong: 0.32 }, 'R-TITLE': { task: 'R3', meanWrong: 0.35 }, 'R-SUMMARY': { task: 'R3', meanWrong: 0.4 }, 'X-TITLE': { task: 'R3', meanWrong: 0.347 },
+  'R-ORDER': { task: 'R2', meanWrong: 0.46 }, 'R-INSERT': { task: 'R2', meanWrong: 0.486 }, 'X-ORDER': { task: 'R2', meanWrong: 0.116 },
+  'R-VOCAB': { task: 'V2', meanWrong: 0.419 }, 'X-VOCAB': { task: 'V2', meanWrong: 0.424 },
+  'R-GRAMMAR': { task: 'S2', meanWrong: 0.434 },
+  'R-BLANK': { task: 'R4', meanWrong: 0.551 }, 'R-BLANK2': { task: 'R4', meanWrong: 0.265 }, 'R-IMPLY': { task: 'R4', meanWrong: 0.462 }, 'X-BLANK': { task: 'R4', meanWrong: 0.38 }, 'X-BLANK2': { task: 'R4', meanWrong: 0.48 },
+}
+/** 듣기 과제의 평균 오답률(유형 평균 규칙에 쓴다) */
+export const LISTENING_MEAN_WRONG: Readonly<Record<'L1' | 'L2' | 'L3', number>> = { L1: 0.06, L2: 0.063, L3: 0.11 }
+
+export const taskOfType = (typeId: string | null | undefined): TaskId | null => (typeId && TYPE_TABLE[typeId] ? TYPE_TABLE[typeId].task : null)
+/** 통계가 없는 문항의 단계 — 유형 평균(독해) 또는 과제 평균(듣기). 유형을 모르면 null */
+export function typeMeanLevel(typeId: string | null | undefined, task: TaskId | null): Level | null {
+  if (typeId && TYPE_TABLE[typeId]) return levelOfWrongRate(TYPE_TABLE[typeId].meanWrong)
+  if (task === 'L1' || task === 'L2' || task === 'L3') return levelOfWrongRate(LISTENING_MEAN_WRONG[task])
+  return null
+}
+
+export const cellId = (task: TaskId, level: Level): CellId => `${task}-D${level}`
+export function parseCell(cell: string): { task: TaskId; level: Level } | null {
+  const m = /^([A-Z]\d)-D([1-4])$/.exec(cell)
+  return m && isTaskId(m[1]) ? { task: m[1], level: Number(m[2]) as Level } : null
+}
+
+// ── 칸 상태(정본 §1-4 · 사용자 확정 2026-11-15 · 전부 「다시 맞출 것」) ──
+export const STABLE_RATE = 0.75
+export const SHAKY_RATE = 0.5
+export const MIN_ITEMS = 3
+/** 「최근에 무게」 — 실제 시점 기준 최근 시험 3회 또는 최근 8주(더 많은 기록이 잡히는 쪽) */
+export const WINDOW_EXAMS = 3
+export const WINDOW_DAYS = 56
+
+// ── 필요 수준표(듣기 포함 100점 · 합성 응답지에서 산출 — 정본 §1-3 · §5) ──
+export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+interface RequirementGrade {
+  target: { total: number; reading: number; readingMax: number; listening: number; listeningMax: number; readingP25: number; readingP75: number; listeningP25: number; listeningP75: number }
+  exact: { cells: string[] }
+  margin: { cells: string[] }
+}
+const REQ = requirementsData as unknown as { synthetic_source: boolean; grades: Record<string, RequirementGrade> }
+export const REQUIREMENTS_SYNTHETIC = REQ.synthetic_source === true
+const asCells = (xs: string[]): CellId[] => xs.filter((c) => parseCell(c) !== null) as CellId[]
+/** 딱 맞춘 판 — 도달 확인의 최소선 */
+export const exactCells = (g: Grade): CellId[] => asCells(REQ.grades[String(g)]?.exact.cells ?? [])
+/** 여유 판 — 목표로 삼는 판(한 등급 위 학습자의 안정 칸) */
+export const marginCells = (g: Grade): CellId[] => asCells(REQ.grades[String(g)]?.margin.cells ?? [])
+export const scoreTarget = (g: Grade) => REQ.grades[String(g)]?.target ?? null
+/** 100점 절대 등급 */
+export const GRADE_CUTS = [90, 80, 70, 60, 50, 40, 30, 20] as const
+export function gradeOfScore(score: number): Grade {
+  const i = GRADE_CUTS.findIndex((c) => score >= c)
+  return (i < 0 ? 9 : i + 1) as Grade
+}
+export const isGrade = (v: unknown): v is Grade => typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 9

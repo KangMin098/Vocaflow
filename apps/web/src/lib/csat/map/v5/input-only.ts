@@ -1,0 +1,142 @@
+// apps/web/src/lib/csat/map/v5/input-only.ts
+//
+// 「학습지도는 결과 입력만」(설계서 C1 v2 §0-보 · S7) — 순수 함수. 학습지도는 문항을 내지 않는다.
+//   · 회차 추천: 아직 기록이 없는 수능 · 모의평가 · 학력평가 회차 가운데 무엇을 풀고 응답지를 넣으면 좋은지
+//   · 2주 점검의 판정: 그 사이에 **입력된 응답지**의 해당 칸 문항으로만 본다(3문항 미만이면 「아직 판단할 자료 부족」)
+//   · 안내(4단계): 응답지에서 계산되는 사실만 근거로 든다. 근거가 없으면 「판단할 자료 부족」 + 기본 방법. 교재는 「준비 중」
+//   · 분석할 문항: 응답지의 틀린 문항을 기출분석으로 넘기는 목록(문항 정보가 있는 것만 길을 낸다)
+
+import type { CellStatus, LearnerRecord, RecordItem } from './cells'
+import type { CheckResult, Proposal } from './check'
+import { MIN_ITEMS, STABLE_RATE, parseCell, taskOf, type CellId } from './definition'
+import { levelBelow, methodsForCell, type MethodId } from './plan'
+
+export type ExamKind = 'suneung' | 'mock' | 'hak_g3' | 'hak_g2' | 'hak_g1'
+/** 회차 id → 종류. `2026` 수능 · `M2609` 모의평가 · `H2610G3` 고3 학력평가 */
+export function examKind(examId: string): ExamKind {
+  if (examId.startsWith('M')) return 'mock'
+  if (examId.startsWith('H')) return examId.endsWith('G1') ? 'hak_g1' : examId.endsWith('G2') ? 'hak_g2' : 'hak_g3'
+  return 'suneung'
+}
+export const EXAM_KIND_LABEL: Record<ExamKind, string> = { suneung: '수능', mock: '모의평가', hak_g3: '고3 학력평가', hak_g2: '고2 학력평가', hak_g1: '고1 학력평가' }
+/** 칸 상태에 넣는 종류인가 — 고1 · 고2 학력평가는 난도 단계의 척도가 달라 참고 기록으로만 둔다(임시 · 사용자 결정 대기) */
+export const countsTowardCells = (examId: string) => { const k = examKind(examId); return k !== 'hak_g1' && k !== 'hak_g2' }
+/** 학년도(정렬용) — `2026` → 2026 · `M2609` → 2026 · `H2510G3` → 2025 */
+export function examYear(examId: string): number {
+  const m = /^[MH](\d{2})/.exec(examId)
+  if (m) return 2000 + Number(m[1])
+  const y = Number(examId.slice(0, 4))
+  return Number.isFinite(y) ? y : 0
+}
+
+export interface ExamInfo { id: string; label: string; cells: Record<string, number> }
+export interface Recommendation { examId: string; label: string; kind: ExamKind; year: number; gapItems: number; gapCells: CellId[]; why: string[] }
+/**
+ * 풀 회차 추천 — 아직 기록이 없는 회차 가운데 ① 수능 목표에 맞는 종류(수능 · 모의평가 · 고3 학력평가) ② 최근 학년도 ③ 채울 칸의 문항이 든 회차.
+ * 고1 · 고2 학력평가는 추천하지 않는다(넣을 수는 있다 — 참고 기록). 정렬은 결정적이다.
+ */
+export function recommendExams(exams: ExamInfo[], takenExamIds: string[], gapCells: CellId[], limit = 5): Recommendation[] {
+  const taken = new Set(takenExamIds), want = new Set<string>(gapCells)
+  const rank: Record<ExamKind, number> = { suneung: 0, mock: 0, hak_g3: 1, hak_g2: 9, hak_g1: 9 }
+  return exams.filter((e) => !taken.has(e.id) && countsTowardCells(e.id)).map((e): Recommendation => {
+    const cells = Object.entries(e.cells).filter(([c, n]) => want.has(c) && n > 0)
+    const gapItems = cells.reduce((s, [, n]) => s + n, 0), kind = examKind(e.id), year = examYear(e.id)
+    const why = [`${EXAM_KIND_LABEL[kind]} · ${year}학년도`]
+    if (gapItems > 0) why.push(`채울 칸의 문항 ${gapItems}개(${cells.length}칸)`)
+    return { examId: e.id, label: e.label, kind, year, gapItems, gapCells: cells.map(([c]) => c as CellId), why }
+  }).sort((a, b) => rank[a.kind] - rank[b.kind] || b.year - a.year || b.gapItems - a.gapItems || (a.examId < b.examId ? 1 : -1)).slice(0, limit)
+}
+
+/**
+ * 2주 점검의 판정 — 계획한 칸의 주기가 끝났을 때, **그 사이에 입력된 응답지**의 해당 칸 문항으로만 본다.
+ *   3문항 미만 → 「아직 판단할 자료 부족」 + 같은 방법 유지 또는 변경 가운데 학습자가 고른다
+ *   3문항 이상 · 정답률 0.75 이상 → 채워짐 / 그 밖 → 안 채워짐 + 다른 방법 · 난도 낮추기 제안
+ * 같은 방법을 두 번 이어 썼으면 그 방법은 제안 맨 뒤로 간다(없애지 않는다).
+ */
+export function judgeCheckpoint(input: { cell: CellId; since: string; asOf: string; records: LearnerRecord[]; before: CellStatus; after: CellStatus; method: MethodId; methodHistory: MethodId[] }): CheckResult & { newItems: [number, number] } {
+  const { cell, method, methodHistory } = input
+  const from = Date.parse(input.since), until = Date.parse(input.asOf)
+  let n = 0, correct = 0
+  for (const r of input.records) {
+    if (r.kind !== 'exam' || Date.parse(r.takenAt) < from || Date.parse(r.takenAt) > until) continue
+    for (const it of r.items) if (it.task && it.level && !it.seenBefore && `${it.task}-D${it.level}` === cell) { n++; if (it.correct && it.mark === 'none') correct++ }
+  }
+  const snap = (s: CellStatus) => ({ state: s.state, count: [s.correct, s.n] as [number, number] })
+  const base = { cell, before: snap(input.before), after: snap(input.after), newItems: [correct, n] as [number, number] }
+  const repeated = methodHistory.length >= 2 && methodHistory.slice(-2).every((m) => m === method)
+  const others = methodsForCell(cell).filter((m) => m.id !== method && m.id !== 'lower_level')
+  const lower = levelBelow(cell)
+  const keep: Proposal = { kind: 'keep_basic', method, label: repeated ? '같은 방법으로 한 번 더(두 번 해 봤어요)' : '같은 방법 유지' }
+  const change: Proposal[] = [...others.map((m): Proposal => ({ kind: 'other_method', method: m.id, label: `다른 방법: ${m.label}` })), ...(lower ? [{ kind: 'lower_level', cell: lower, method: 'lower_level', label: '난도를 한 단계 낮춰서' } as Proposal] : [])]
+  if (n < MIN_ITEMS) return { ...base, outcome: 'insufficient', message: n === 0 ? '이 칸의 문항이 든 응답지가 그 뒤로 들어오지 않았어요 — 아직 판단할 자료가 부족해요' : `그 뒤로 넣은 응답지에 이 칸 문항이 ${n}개뿐이에요(${n}문항 중 ${correct}) — 아직 판단할 자료가 부족해요`, proposals: repeated ? [...change, keep] : [keep, ...change] }
+  if (correct / n >= STABLE_RATE) return { ...base, outcome: 'filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 — 이 칸이 채워졌어요`, proposals: [] }
+  return { ...base, outcome: 'not_filled', message: `그 뒤로 넣은 응답지에서 ${n}문항 중 ${correct}개 — 이 방법으로는 아직 달라지지 않았어요`, proposals: [...change, keep] }
+}
+
+// ── 안내(4단계) ──
+export interface Guidance {
+  cell: CellId
+  /** 응답지에서 계산되는 사실(근거). 비어 있으면 「판단할 자료 부족」 */
+  facts: string[]
+  /** 근거가 없을 때의 말 */
+  lacking: boolean
+  /** 누적 안내 — 한 회에는 칸마다 1~3문항뿐이다 */
+  accumulate: string
+  /** 기본 방법(근거 없이도 할 수 있는 것) · 교재 자리 */
+  basicMethod: string
+  textbook: 'preparing'
+  /** 기출분석에서 돌아오는 문항별 설명이 들어올 자리(지금은 비어 있다) */
+  itemExplanations: ItemExplanation[]
+}
+/**
+ * 기출분석(오답 후속 확인)에서 돌아오는 문항별 설명 — 트랙 A 의 읽기 모듈과 맞출 형식(S4 · data-structure-proposal).
+ * A 의 읽기 모듈 문서가 아직 없어 형식만 정해 둔다: 문항 · 미니 문항 정오 · 처음 맞힌 힌트 단계 · 건너뜀. 시점 칸 이름은 takenAt · enteredAt.
+ */
+export interface ItemExplanation {
+  itemId: string
+  takenAt: string
+  enteredAt: string
+  skipped: boolean
+  /** 미니 문항 종류 → 맞혔는가(묻지 않은 종류는 없다) */
+  minis: Partial<Record<'vocab' | 'sentence' | 'locus' | 'contrast' | 'ref' | 'stem', boolean>>
+  /** 처음 맞힌 힌트 단계(1~5) · 끝까지 못 맞혔으면 null · 힌트를 쓰지 않았으면 undefined */
+  solvedAtHint?: number | null
+}
+
+const lateFromOf = 36
+/** 칸마다 응답지에서 계산되는 사실 — 찍음 · 못 풂 · 같은 유형의 반복 오답 · (시험 뒤쪽 문항이면) 뒤쪽 정답 수 */
+export function guidanceFor(cell: CellId, status: CellStatus, records: LearnerRecord[], asOf: string): Guidance {
+  const p = parseCell(cell)!
+  const sheets = records.filter((r) => r.kind === 'exam' && Date.parse(r.takenAt) <= Date.parse(asOf))
+  const mine = (it: RecordItem) => it.task === p.task && it.level === p.level && !it.seenBefore
+  const facts: string[] = []
+  if (status.guessed > 0) facts.push(`이 칸에서 찍었다고 표시한 문항이 ${status.guessed}개예요${status.guessedCorrect ? `(그 가운데 ${status.guessedCorrect}개는 맞혔지만 세지 않았어요)` : ''}`)
+  if (status.timedOut > 0) facts.push(`시간이 없어 못 풀었다고 표시한 문항이 ${status.timedOut}개예요`)
+  const wrongSheets = sheets.filter((r) => r.items.some((it) => mine(it) && !(it.correct && it.mark === 'none'))).length
+  const anySheets = sheets.filter((r) => r.items.some(mine)).length
+  if (wrongSheets >= 2) facts.push(`응답지 ${anySheets}회 가운데 ${wrongSheets}회에서 이 칸을 틀렸어요(같은 유형 · 난도에서 되풀이)`)
+  // 뒤쪽 문항(36번부터)에 있는 유형이면: 뒤쪽 정답 수를 앞쪽 같은 유형과 견준 사실
+  const early: [number, number] = [0, 0], late: [number, number] = [0, 0]
+  for (const r of sheets) for (const it of r.items) {
+    if (it.task !== p.task || it.seenBefore || !it.itemId) continue
+    const no = Number(it.itemId.split('#')[1]); if (!Number.isFinite(no) || no <= 17) continue
+    const t = no >= lateFromOf ? late : early
+    t[1]++; if (it.correct && it.mark === 'none') t[0]++
+  }
+  if (late[1] >= 3 && early[1] >= 3 && late[0] / late[1] + 0.25 <= early[0] / early[1]) facts.push(`같은 유형에서 앞쪽은 ${early[1]}문항 중 ${early[0]}개, 36번부터는 ${late[1]}문항 중 ${late[0]}개를 맞혔어요`)
+  if (status.n > 0 && status.marksUnknown === status.n) facts.push('찍음 표시를 받지 않은 기록이라 찍어서 맞힌 문항이 섞였을 수 있어요')
+  const need = Math.max(0, MIN_ITEMS - status.n)
+  const section = taskOf(p.task).section
+  return {
+    cell, facts, lacking: facts.length === 0,
+    accumulate: status.n === 0 ? '아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요' : need > 0 ? `지금 ${status.n}문항 중 ${status.correct} — 한 회 더 넣으면 판단할 수 있어요` : `지금 ${status.n}문항 중 ${status.correct}`,
+    basicMethod: section === 'listening' ? '앱 밖에서 이 유형의 듣기를 연습하고, 확인은 응답지의 듣기 문항으로 해요' : '이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요',
+    textbook: 'preparing', itemExplanations: [],
+  }
+}
+
+export interface AnalyzeItem { itemId: string; no: number; cell: CellId | null; mark: 'none' | 'guess' | 'timeout'; hasItemPage: boolean }
+/** 응답지의 틀린 문항 — 기출분석의 「분석할 문항」 으로 넘긴다. hasItemPage = 문항 정보가 있어 길을 낼 수 있는가 */
+export function wrongItemsOf(record: LearnerRecord, hasItemPage: (itemId: string) => boolean): AnalyzeItem[] {
+  return record.items.filter((it) => it.itemId && !(it.correct && it.mark === 'none')).map((it) => ({ itemId: it.itemId!, no: Number(it.itemId!.split('#')[1]), cell: it.task && it.level ? (`${it.task}-D${it.level}` as CellId) : null, mark: it.mark, hasItemPage: hasItemPage(it.itemId!) })).sort((a, b) => a.no - b.no)
+}
