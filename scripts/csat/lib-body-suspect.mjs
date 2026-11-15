@@ -29,10 +29,22 @@ export const SYMBOL_CHOICE_TYPES = new Set([
  * ④가 가장 중요하다. 빈칸추론은 **빈칸 위치가 정답 근거**라, 위치를 모르면 분석이
  * 성립하지 않는데도 지문은 멀쩡해 보인다. 사람 눈에 안 띄는 실패라 기계가 잡아야 한다.
  */
-export function suspectBody(passage, typeId) {
+/**
+ * ② 의 예외(2026-11-15 S17) — **빈칸 뒤 마침표 · 요약문 자리 뒤 마침표는 홀로 선 마침표가 아니다.**
+ *   `… only because ______ . The most …`(문장 끝 빈칸) · `… are (B) .`(학평 요약문의 자리 글자 — 빈칸 표시가 지워진 꼴)
+ * 문제지 조판이 빈칸과 마침표 사이를 띄울 뿐 옆 단 조각이 끼어든 것이 아니다. 실측: 학평 발행 문항 275건의 `body_ok` 아님 가운데
+ * 171건이 앞의 꼴 · 25건이 뒤의 꼴이었다(원문은 멀쩡). 줄임표(`. . .`)와 그 밖의 홀로 선 마침표는 그대로 의심한다.
+ */
+export function hasLoneDot(passage) {
+  const eased = passage.replace(/(_{3,})\s+\.(?=\s|$)/g, '$1.').replace(/(\((?:A|B|C)\))\s+\.(?=\s|$)/g, '$1.')
+  return /\s\.\s/.test(eased)
+}
+
+/** opts.legacyLoneDot = true 면 ② 를 예외 없이(고치기 전 규칙) 잰다 — 규칙을 바꿔 달라지는 문항을 세는 데만 쓴다 */
+export function suspectBody(passage, typeId, opts = {}) {
   if (!passage) return false
   if ((passage.match(/[가-힣]/g) ?? []).length >= 4) return true
-  if (/\s\.\s/.test(passage)) return true
+  if (opts.legacyLoneDot ? /\s\.\s/.test(passage) : hasLoneDot(passage)) return true
   if (/(?:^|\s)(?![aAI](?:$|\s))[A-Za-z](?=$|\s)/.test(passage)) return true
   //    요약문은 (A)·(B) 글자가 빈칸 자리다 — 학평 코퍼스는 `______` 를 지우므로(build-corpus 「빈칸 복원」)
   //    두 글자가 모두 남아 있으면 위치가 살아 있다(2026-10-24 실측: 학평 요약문 101건이 이 규칙에만 걸렸다).
