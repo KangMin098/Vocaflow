@@ -41,7 +41,7 @@ export function resolveCheck(input: { cell: CellId; before: CellStatus; after: C
   const base = { cell, before: snap(before), after: snap(after) }
   if (input.shortOfItems) return { ...base, outcome: 'short_of_items', message: '확인할 새 문항이 부족해요. 다음 실제 시험 기록으로 확인할게요', proposals: [] }
   if (input.answered < input.planned) return { ...base, outcome: 'pending', message: `점검 문항 ${input.planned}개 중 ${input.answered}개를 풀었어요`, proposals: [] }
-  if (after.state === 'stable') return { ...base, outcome: 'filled', message: `${after.n}문항 중 ${after.correct}개 — 이 칸이 채워졌어요`, proposals: [] }
+  if (after.state === 'stable') return { ...base, outcome: 'filled', message: `${after.n}문항 중 ${after.correct}개 맞힘 — 이 칸이 채워졌어요`, proposals: [] }
   const repeated = methodHistory.length >= 2 && methodHistory.slice(-2).every((m) => m === method)
   const others = methodsForCell(cell).filter((m) => m.id !== method && m.id !== 'lower_level')
   const lower = levelBelow(cell)
@@ -52,7 +52,7 @@ export function resolveCheck(input: { cell: CellId; before: CellStatus; after: C
     { kind: 'keep_basic', method, label: repeated ? '같은 방법으로 한 번 더(두 번 해 봤어요)' : '같은 방법으로 한 번 더' },
   ]
   if (after.state === 'insufficient') proposals.unshift({ kind: 'more_items', label: '문항을 더 풀어 확인하기' })
-  return { ...base, outcome: 'not_filled', message: `${after.n}문항 중 ${after.correct}개 — 이 방법으로는 아직 달라지지 않았어요`, proposals }
+  return { ...base, outcome: 'not_filled', message: `${after.n}문항 중 ${after.correct}개 맞힘 — 이 방법으로는 아직 달라지지 않았어요`, proposals }
 }
 
 export type OutlookLevel = 'on_track' | 'caution' | 'risk'
@@ -69,12 +69,12 @@ export function outlook(input: { alloc: Allocation; remainingCells: number; rece
   let level: OutlookLevel = 'on_track'
   const raise = (to: OutlookLevel) => { if (to === 'risk' || (to === 'caution' && level === 'on_track')) level = to }
   if (remainingCells === 0) return { level: 'on_track', reasons: ['채울 칸이 남아 있지 않아요 — 실제 시험 점수로 확인해요'], levers: [] }
-  if (alloc.weeksAvailable === 0) { raise('risk'); reasons.push('목표일까지 남은 주가 없어요'); levers.push('목표일 늦추기', '목표 등급 조정') }
+  if (alloc.weeksAvailable === 0) { raise('risk'); reasons.push('목표일까지 남은 주가 없어요'); levers.push('목표일 늦추기', '목표 등급 바꾸기') }
   if (alloc.coverage < 1) {
     raise(alloc.coverage < 0.6 ? 'risk' : 'caution')
     reasons.push(`지금 시간으로는 계획한 칸의 ${Math.round(alloc.coverage * 100)}%까지 배분돼요`)
     levers.push('주간 시간 늘리기', '목표일 늦추기', '우선 칸 줄이기')
-    if (alloc.options.canLowerTarget) levers.push('목표 등급 조정')
+    if (alloc.options.canLowerTarget) levers.push('목표 등급 바꾸기')
   }
   if (rate !== null) {
     if (rate < 0.3) { raise('risk'); reasons.push(`최근 계획한 분량의 ${Math.round(rate * 100)}%를 했어요`); levers.push('분량 줄이기', '순서 다시 잡기') }

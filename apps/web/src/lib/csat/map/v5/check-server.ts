@@ -13,9 +13,9 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { gradeCheck, listCheckSets, loadCheckSet } from '../../check-tools/server'
 import { doneSetIds, LIVE_TOOLS, METHODS_OF, methodOfTool, shortChecksView, type LiveTool, type ShortCheckRow, type ShortChecksView } from './check-view'
-import { parseCell } from './definition'
+import { parseCell, type Basis } from './definition'
 import { recheckOn } from './short-check'
-import { speedOutcomes, type SpeedPassageInput, type SpeedResult } from './speed-check'
+import { speedOutcomes, speedSetsFor, type SpeedPassageInput, type SpeedResult } from './speed-check'
 import { pickCheckSet, vocabResultOf, type VocabResult } from './vocab-check'
 
 export class CheckInputError extends Error {}
@@ -44,12 +44,13 @@ async function openSets(db: SupabaseClient, tool: LiveTool): Promise<{ setId: st
   if (r.status !== 'ok') throw new Error('짧은 확인 재료 조회 실패')
   return r.value
 }
-export async function loadShortChecksView(db: SupabaseClient, userId: string, now: Date): Promise<ShortChecksView> {
+/** basis = 지금 고른 기준(읽기 속도 글 묶음을 고르는 데만 쓴다 — 결과의 기준은 제출할 때 결과에 적힌다) */
+export async function loadShortChecksView(db: SupabaseClient, userId: string, now: Date, basis: Basis = 'kice3'): Promise<ShortChecksView> {
   const rows = await loadShortChecks(db, userId)
   // 기록 표를 읽지 못하면 도구를 열지 않는다 — 재료도 읽지 않는다
   if (rows === null) return shortChecksView(null, now.toISOString(), { vocab_check: [], speed_check: [] })
   const [vocab, speed] = await Promise.all([openSets(db, 'vocab_check'), openSets(db, 'speed_check')])
-  return shortChecksView(rows, now.toISOString(), { vocab_check: vocab.map((s) => s.setId), speed_check: speed.map((s) => s.setId) })
+  return shortChecksView(rows, now.toISOString(), { vocab_check: vocab.map((s) => s.setId), speed_check: speedSetsFor(basis, speed.map((s) => s.setId)) })
 }
 
 export type CheckStart =
@@ -57,11 +58,12 @@ export type CheckStart =
   | { tool: 'speed_check'; setId: string; materialRev: string; repeat: boolean; passages: { ref: string; passage: string; words: number; statements: string[] }[] }
 
 /** 확인 시작 — 낼 묶음을 고르고(아직 하지 않은 묶음이 먼저) **정답 없는** 재료만 돌려준다 */
-export async function startCheck(db: SupabaseClient, userId: string, raw: Row): Promise<CheckStart> {
+export async function startCheck(db: SupabaseClient, userId: string, raw: Row, basis: Basis = 'kice3'): Promise<CheckStart> {
   const tool = toolOf(raw.tool)
   const rows = await loadShortChecks(db, userId)
   if (rows === null) throw new CheckInputError('이 확인은 아직 준비 중이에요')
-  const pick = pickCheckSet((await openSets(db, tool)).map((s) => s.setId), doneSetIds(rows, tool))
+  const open = (await openSets(db, tool)).map((s) => s.setId)
+  const pick = pickCheckSet(tool === 'speed_check' ? speedSetsFor(basis, open) : open, doneSetIds(rows, tool))
   if (!pick) throw new CheckInputError('낼 수 있는 묶음이 없어요')
   const set = await loadCheckSet(db, tool, pick.setId)
   if (set.status !== 'ok') throw new Error('짧은 확인 재료 조회 실패')
@@ -87,7 +89,7 @@ function speedInputs(raw: unknown): SpeedPassageInput[] {
 }
 
 /** 확인 제출 — 트랙 A 의 채점 함수로 채점 · 계산해 저장한다. 같은 요청 키로 다시 보내면 앞의 것을 돌려준다 */
-export async function submitCheck(db: SupabaseClient, userId: string, raw: Row, now: Date): Promise<{ checks: ShortChecksView }> {
+export async function submitCheck(db: SupabaseClient, userId: string, raw: Row, now: Date, basis: Basis = 'kice3'): Promise<{ checks: ShortChecksView }> {
   const clientKey = keyOf(raw.clientKey), tool = toolOf(raw.tool), setId = setIdOf(raw.setId)
   const { data: prior } = await db.from('csat_goal_short_check').select('id').eq('user_id', userId).eq('client_key', clientKey).maybeSingle()
   if (!prior) {
@@ -106,14 +108,14 @@ export async function submitCheck(db: SupabaseClient, userId: string, raw: Row, 
       const g = await gradeCheck(db, { tool, setId, responses: set.value.items.map((i) => ({ ref: i.ref, choice: answers[i.ref] as number })) })
       if (g.status !== 'ok') throw new Error('짧은 확인 채점 실패')
       if (g.value.status !== 'ok' || g.value.tool !== 'vocab_check') throw new CheckInputError('답을 채점하지 못했어요. 다시 시작해 주세요')
-      materialRev = g.value.materialRev; lines = g.value.lines; result = vocabResultOf(g.value.lines, g.value.fact)
+      materialRev = g.value.materialRev; lines = g.value.lines; result = vocabResultOf(g.value.fact, basis)
     } else {
       const inputs = speedInputs(raw.passages)
       // 화면을 벗어난 글은 채점에 넘기지 않는다(속도 계산에서 빠진다) — 그 사실은 결과에 남긴다
       const g = await gradeCheck(db, { tool, setId, responses: inputs.filter((p) => !p.away).map((p) => ({ ref: p.ref, seconds: p.seconds, statements: p.statements })) })
       if (g.status !== 'ok') throw new Error('짧은 확인 채점 실패')
       if (g.value.status !== 'ok' || g.value.tool !== 'speed_check') throw new CheckInputError('읽은 글을 채점하지 못했어요. 다시 시작해 주세요')
-      materialRev = g.value.materialRev; lines = g.value.lines; result = { kind: 'speed', fact: g.value.fact, passages: speedOutcomes(inputs, g.value.lines) }
+      materialRev = g.value.materialRev; lines = g.value.lines; result = { kind: 'speed', basis, fact: g.value.fact, passages: speedOutcomes(inputs, g.value.lines) }
     }
     const takenAt = now.toISOString()
     const { error } = await db.from('csat_goal_short_check').insert({
@@ -124,11 +126,11 @@ export async function submitCheck(db: SupabaseClient, userId: string, raw: Row, 
     })
     if (error) throw new Error(`짧은 확인 저장 실패: ${error.message}`)
   }
-  return { checks: await loadShortChecksView(db, userId, now) }
+  return { checks: await loadShortChecksView(db, userId, now, basis) }
 }
 
 /** 건너뜀 — 하지 않기로 한 것도 기록한다(결과 없음). 건너뛰어도 계획은 선다. 도구를 고르기 전의 건너뜀은 어휘 확인으로 적는다 */
-export async function skipCheck(db: SupabaseClient, userId: string, raw: Row, now: Date): Promise<{ checks: ShortChecksView }> {
+export async function skipCheck(db: SupabaseClient, userId: string, raw: Row, now: Date, basis: Basis = 'kice3'): Promise<{ checks: ShortChecksView }> {
   const clientKey = keyOf(raw.clientKey), tool: LiveTool = isLiveTool(raw.tool) ? raw.tool : 'vocab_check'
   const { data: prior } = await db.from('csat_goal_short_check').select('id').eq('user_id', userId).eq('client_key', clientKey).maybeSingle()
   if (!prior) {
@@ -137,7 +139,7 @@ export async function skipCheck(db: SupabaseClient, userId: string, raw: Row, no
     const { error } = await db.from('csat_goal_short_check').insert({ user_id: userId, tool, material_rev: set.materialRev, set_id: typeof raw.setId === 'string' && raw.setId.length <= 80 && raw.setId ? raw.setId : set.setId, cell: cellOf(raw.cell), taken_at: now.toISOString(), skipped_at: now.toISOString(), client_key: clientKey })
     if (error) throw new Error(`건너뜀 저장 실패: ${error.message}`)
   }
-  return { checks: await loadShortChecksView(db, userId, now) }
+  return { checks: await loadShortChecksView(db, userId, now, basis) }
 }
 
 /** 결과를 보고 고른 방법 — 본인의 그 도구 가장 최근 결과 행에 한 번 적는다(이미 고른 행은 바꾸지 않는다). 계획 반영은 부르는 쪽(server.ts)이 한다 */

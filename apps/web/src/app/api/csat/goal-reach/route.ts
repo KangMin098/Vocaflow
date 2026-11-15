@@ -16,6 +16,7 @@
 //   POST { action: 'check_skip', clientKey, tool?, cell? }                 건너뜀(기록만)
 //   POST { action: 'check_method', clientKey, checkId, method }            결과를 보고 고른 방법 → 계획의 기초 줄에 반영
 //   GET 과 위 동작들의 응답에는 checks(짧은 확인 화면 한 벌)가 함께 온다 — 지도 화면 한 벌(view)과 따로 계산한다
+//   POST { action: 'sheet_precheck', examId, takenAt, choices }   응답지 저장 전 — 같은 회차 · 같은 날짜의 기록이 이미 있는지(중복 저장 방지)
 //   POST { action: 'basis', clientKey, basis: g1|g2|kice3, suggested? }      지도의 기준 고르기 · 바꾸기(학습자가 고른다 — 학년을 묻지 않는다)
 //   POST { action: 'basis_goal', clientKey, basis: g1|g2, grade, date, weeklyMinutes }   고1 · 고2 기준의 목표(고3 · 수능은 기존 목표 API)
 //   POST { action: 'place_check' } → 410(닫은 경로 — 문항을 배치하지 않는다)
@@ -24,10 +25,11 @@
 import { NextResponse } from 'next/server'
 
 import { todayKst } from '@/lib/csat/diagnosis/payload'
+import { loadCurrentBasis } from '@/lib/csat/map/v5/load'
 import { failure, learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { CheckInputError, loadShortChecksView, skipCheck, startCheck, submitCheck } from '@/lib/csat/map/v5/check-server'
 import { isV5 } from '@/lib/csat/map/v5/engine'
-import { basicsImpactOf, chooseAfterCheck, chooseBasis, chooseCheckMethod, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
+import { basicsImpactOf, chooseAfterCheck, chooseBasis, chooseCheckMethod, precheckSheet, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -41,7 +43,7 @@ export async function GET() {
   try {
     const now = goalNow()
     const { view, data } = await loadGoalReachView(ctx.db, ctx.userId, now)
-    return NextResponse.json({ view, checks: await loadShortChecksView(ctx.db, ctx.userId, now), basicsImpact: basicsImpactOf(data, now) }, { headers: { 'cache-control': 'no-store' } })
+    return NextResponse.json({ view, checks: await loadShortChecksView(ctx.db, ctx.userId, now, data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(data, now) }, { headers: { 'cache-control': 'no-store' } })
   } catch (e) {
     return failure(e)
   }
@@ -62,9 +64,11 @@ export async function POST(req: Request) {
       case 'keep_plan': return NextResponse.json(await keepPlan(ctx.db, ctx.userId, now))
       case 'done': return NextResponse.json(await markDone(ctx.db, ctx.userId, body, now))
       case 'after_check': return NextResponse.json(await chooseAfterCheck(ctx.db, ctx.userId, body, now))
-      case 'check_start': return NextResponse.json(await startCheck(ctx.db, ctx.userId, body), { headers: { 'cache-control': 'no-store' } })
-      case 'check_submit': return NextResponse.json(await submitCheck(ctx.db, ctx.userId, body, now))
-      case 'check_skip': return NextResponse.json(await skipCheck(ctx.db, ctx.userId, body, now))
+      // 짧은 확인은 지금 고른 기준의 값에 견준다(트랙 A 의 기준별 값) — 기준은 서버가 읽는다(화면이 보낸 값을 쓰지 않는다)
+      case 'check_start': return NextResponse.json(await startCheck(ctx.db, ctx.userId, body, await loadCurrentBasis(ctx.db, ctx.userId)), { headers: { 'cache-control': 'no-store' } })
+      case 'check_submit': return NextResponse.json(await submitCheck(ctx.db, ctx.userId, body, now, await loadCurrentBasis(ctx.db, ctx.userId)))
+      case 'check_skip': return NextResponse.json(await skipCheck(ctx.db, ctx.userId, body, now, await loadCurrentBasis(ctx.db, ctx.userId)))
+      case 'sheet_precheck': return NextResponse.json(await precheckSheet(ctx.db, ctx.userId, body), { headers: { 'cache-control': 'no-store' } })
       case 'check_method': return NextResponse.json(await chooseCheckMethod(ctx.db, ctx.userId, body, now))
       case 'basis': return NextResponse.json(await chooseBasis(ctx.db, ctx.userId, body))
       case 'basis_goal': return NextResponse.json(await saveBasisGoal(ctx.db, ctx.userId, body, todayKst(new Date())))

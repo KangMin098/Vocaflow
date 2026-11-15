@@ -75,6 +75,8 @@
 
 > **2026-10-23 적용(사용자 승인 · 이력 `20261023082930`) — 최종 평가 결속:** `20261023082930_csat_goal_final_assessment.sql`은 `csat_map_goal_final_assessment`(목표 버전당 1행 · 응시일 · 추가 전용 · RLS 본인 SELECT)와 service-role 전용 `csat_map_goal_final_assessment_bind(uuid,bigint,date,uuid)`(최신 목표만 · 목표 다음 날~목표일 · 충돌 PT409)를 추가했다. 기존 행·RLS·RPC는 바꾸지 않았다(전후 목표 26행 · PLAN 10행 해시 동일).
 
+> **2026-11-15 적용(사용자 승인) — 학습지도 v5 이벤트 허용 목록:** `20261115180000_funnel_events_csat_goal.sql`(SHA `d50d196d…234e497f`)은 `funnel_events_event_check` 에 `csat_goal_*` 이름 9개를 더한다(이름 추가만 · 행 변경 0 · 적용 전 정의 md5 `9cd5c15a…466c` → 뒤 `2637e382…d2b2`). 되돌리기 SQL 은 파일 주석(새 이름의 행이 0행일 때만).
+
 > **2026-11-15 적용(사용자 승인) — 학습지도 v5 기준 고르기:** `20261115160000_csat_goal_basis.sql`(SHA `6607c390…a459dac`)은 `csat_goal_basis`(추가만 · `basis` g1|g2|kice3 · `kind` choose|goal · 고1 · 고2 기준의 목표 등급 · 목표일 · 주간 분 · `client_key`)를 만든다. RLS 켬 · 본인 SELECT 정책 · 쓰기는 서버(service role)만. 지금 기준 = 가장 늦은 choose 행 · 고3 · 수능 기준의 목표는 기존 `csat_map_goal_version` 그대로. 되돌리기 `drop table if exists public.csat_goal_basis;`
 
 > **2026-10-23 제안·미적용 — 목표 시간 예산:** `20261023043453_csat_goal_budget.sql`은 `csat_map_goal_version.planning_budget jsonb`와 검증 제약·`csat_goal_budget_valid(jsonb)`·service-role 전용 `csat_map_goal_budget_set(...)`을 추가하는 승인 대기 SQL이다. 기존 목표/PLAN 이력과 RLS·추가 전용 가드는 유지한다. 주간·요일별 한도와 잠정 단위 시간은 목표 버전별로 보존하며 점수·숙달 예측에 쓰지 않는다. [계약·검증·복구](csat-learner/GOAL_ACHIEVEMENT.md). 공유 DB에 설치됐다는 뜻이 아니다.

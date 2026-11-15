@@ -18,12 +18,13 @@ const spy = (fn: string, out: unknown) => async (_db: unknown, userId: unknown) 
 vi.mock('@/lib/csat/map/v5/server', () => ({
   GoalReachClosedError: class extends Error {}, GoalReachInputError: class extends Error {},
   goalNow: () => new Date('2026-11-15T03:00:00.000Z'),
-  loadGoalReachView: spy('loadGoalReachView', { view: { stage: 'need_goal' } }),
-  basicsImpactOf: () => null, chooseBasis: spy('chooseBasis', { ok: true }), saveBasisGoal: spy('saveBasisGoal', { ok: true }),
+  loadGoalReachView: spy('loadGoalReachView', { view: { stage: 'need_goal' }, data: { basis: { current: 'kice3' } } }),
+  basicsImpactOf: () => null, chooseBasis: spy('chooseBasis', { ok: true }), precheckSheet: spy('precheckSheet', { existing: [] }), saveBasisGoal: spy('saveBasisGoal', { ok: true }),
   savePlan: spy('savePlan', { planId: 1 }), saveRecordMeta: spy('saveRecordMeta', { ok: true }), saveScoreRecord: spy('saveScoreRecord', { id: 'x' }),
   markDone: spy('markDone', {}), chooseAfterCheck: spy('chooseAfterCheck', {}), chooseCheckMethod: spy('chooseCheckMethod', {}), keepPlan: spy('keepPlan', {}),
   placeCheck: async () => { throw new Error('closed') },
 }))
+vi.mock('@/lib/csat/map/v5/load', () => ({ loadCurrentBasis: spy('loadCurrentBasis', 'kice3') }))
 vi.mock('@/lib/csat/map/v5/check-server', () => ({
   CheckInputError: class extends Error {},
   loadShortChecksView: spy('loadShortChecksView', { available: true }),

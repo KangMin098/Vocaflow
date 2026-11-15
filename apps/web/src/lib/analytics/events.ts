@@ -371,6 +371,18 @@ export type PublicEvent =
   | { name: 'csat_map_node_opened'; props: { kind: 'goal' | 'axis' | 'line' | 'principle' | 'track' | 'task' } }
   | { name: 'csat_map_goal_set'; props: { goal: number } }
   | { name: 'csat_map_task_toggled'; props: { done: boolean } }
+  // ── 학습지도 v5 「목표까지」(/csat/goal · 엔진 스위치 뒤 · S14) ─────────────────────
+  // 속성은 숫자 · 불리언 · 닫힌 열거형만. **정오 · 점수 · 등급 · 칸 · 회차 · 낱말은 싣지 않는다** — 누가 무엇을 틀렸는지는 이벤트로 나가지 않는다
+  // (csat-goal-events.test.ts 가 속성 이름과 형을 고정한다). DB 허용 목록: 20261115180000_funnel_events_csat_goal.sql.
+  | { name: 'csat_goal_basis_chosen'; props: { basis: 'g1' | 'g2' | 'kice3'; first: boolean; from_suggestion: boolean } }
+  | { name: 'csat_goal_target_set'; props: { basis: 'g1' | 'g2'; weeks_left: number; weekly_hours: number } }
+  | { name: 'csat_goal_sheet_saved'; props: { basis: 'g1' | 'g2' | 'kice3'; scope: 'full' | 'reading'; answered: number; marks_asked: boolean; bulk_used: boolean; exam_matches_basis: boolean } }
+  | { name: 'csat_goal_plan_saved'; props: { basis: 'g1' | 'g2' | 'kice3'; kind: 'first' | 'edit' | 'rebuild'; lines: number; excluded: number; weeks: number; daily_basics: boolean } }
+  | { name: 'csat_goal_plan_kept'; props: { basis: 'g1' | 'g2' | 'kice3' } }
+  | { name: 'csat_goal_check_resolved'; props: { basis: 'g1' | 'g2' | 'kice3'; outcome: 'filled' | 'not_filled' | 'short_of_items' | 'insufficient'; choice: 'ack' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items' } }
+  | { name: 'csat_goal_short_check_started'; props: { tool: 'vocab_check' | 'speed_check'; repeat: boolean; from_cell: boolean } }
+  | { name: 'csat_goal_short_check_ended'; props: { tool: 'vocab_check' | 'speed_check' | 'none'; how: 'submitted' | 'skipped' | 'quit'; repeat: boolean } }
+  | { name: 'csat_goal_short_check_method'; props: { tool: 'vocab_check' | 'speed_check'; evidence: 'verified' | 'unverified' } }
   /**
    * 학습 지도 rev4 「목표까지 필요한 학습」(Workspace 첫 편성) — DB 허용 목록은 이미 있다(20261008160000_learning_sessions_integrated).
    * opened = 대표 Workspace 가 보였다 · suggestion_applied = 그 다음 행동(확인 문항)을 눌렀다. 질문: 제안된 Workspace 에서 실제 확인으로 가는가.
@@ -733,6 +745,15 @@ const EVENT_REGISTRY: Record<PublicEventName, true> = {
   csat_map_node_opened: true,
   csat_map_goal_set: true,
   csat_map_task_toggled: true,
+  csat_goal_basis_chosen: true,
+  csat_goal_target_set: true,
+  csat_goal_sheet_saved: true,
+  csat_goal_plan_saved: true,
+  csat_goal_plan_kept: true,
+  csat_goal_check_resolved: true,
+  csat_goal_short_check_started: true,
+  csat_goal_short_check_ended: true,
+  csat_goal_short_check_method: true,
   csat_workspace_opened: true,
   csat_workspace_suggestion_applied: true,
   csat_factory_dcp_opened: true,
