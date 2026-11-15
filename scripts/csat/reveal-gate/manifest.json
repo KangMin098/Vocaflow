@@ -1426,6 +1426,14 @@
     "lib/csat/map/v5/server.ts": {
       "class": "LEARNER_OWN",
       "gate": "csat_dx_session 에서 id 만(본인 기록인지 소유 확인) — 점수 · 정오 칸을 읽지 않는다. 화면 한 벌은 v5/load.ts(보류 관문) 를 거친다"
+    },
+    "lib/csat/cause-probe/server.ts": {
+      "class": "LEARNER_OWN",
+      "gate": "csat_dx_response 에서 본인 회차(소유 확인 뒤)의 confidence 표시 한 칸만 — 선택 · 정오 칸을 읽지 않는다. 이 파일의 미니 문항 · 단서는 문항 답 제출 경로(api/csat/item/[id]/answer · probe)가 연 뒤에만 불린다(문항 공개 판정은 그 경로)"
+    },
+    "lib/csat/check-tools/server.ts": {
+      "class": "OPS_META",
+      "gate": "csat_item_analyses 에서 발행 판본 번호(item_id · version)만 — 짧은 확인의 문장 묶음이 가리키는 미니 문항이 지금 판본과 맞는지 대조한다. 정답 · 해설 · 근거 칸을 읽지 않는다. 주의: 문장 묶음의 재료(csat_check_material)는 고정 목록이고 보류 시험 판정을 따로 하지 않는다 — 보류 시험의 문항을 재료에 넣지 않는다"
     }
   }
 }
