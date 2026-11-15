@@ -7,7 +7,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react'
 
 import { track } from '@/lib/analytics/client'
 import { toItemSlug } from '@/lib/csat/item-slug'
@@ -18,6 +18,7 @@ import { BASES, BASIS_LABEL, BASIS_TABLE, MIN_ITEMS, parseCell, scoreTarget, TAS
 import { EXAM_KIND_LABEL, type ExamKind } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, methodsForCell, methodOf, type MethodId, type PlanChoice } from '@/lib/csat/map/v5/plan'
+import { bulkFillSays, parseAnswerString } from '@/lib/csat/map/v5/sheet-input'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
@@ -60,6 +61,8 @@ interface Props {
   basicsImpact: BasicsImpact | null
   /** 지도의 기준 — 학습자가 고른다(학년을 묻지 않는다). current 가 null 이면 처음에 고르게 한다 */
   basis: BasisInfo
+  /** 보류 관문이 가린 응답지 — 수와 판정 실패 여부 */
+  held: { sheets: number; failed: boolean }
 }
 /** 풀고 있는 어휘 확인 — 서버가 준 정답 없는 문항 */
 type CheckRun =
@@ -125,6 +128,10 @@ export function GoalReachScreen(props: Props) {
           reload()
         })} />
       </>)}
+      {props.held.sheets > 0 && (
+        <p role="status" className={`${box} mt-6`} data-testid="held-note" data-failed={String(props.held.failed)}>{props.held.failed
+          ? `넣어 둔 응답지 ${props.held.sheets}개를 지금 보여 줄 수 있는지 확인하지 못해 잠시 가려 두었어요. 저장된 기록은 그대로예요 — 잠시 뒤 다시 열어 주세요. 아래 지도와 채울 칸은 그 응답지 없이 계산한 것이에요.`
+          : `넣어 둔 응답지 ${props.held.sheets}개는 아직 공개 전인 시험이라 지금은 지도에 넣지 않았어요. 저장된 기록은 그대로이고, 시험이 공개되면 지도에 들어가요.`}</p>)}
       {props.basis.current !== null && <Records view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} />}
 
       {props.basis.current !== null && view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하면 채울 칸이 나와요.</p>}
@@ -316,8 +323,36 @@ function SheetForm({ exams, busy, run, reload }: { exams: ExamOption[]; busy: bo
   const [through, setThrough] = useState('')
   const [reportScore, setReportScore] = useState('')
   const [reportGrade, setReportGrade] = useState('')
+  const [bulk, setBulk] = useState('')
+  const [bulkNote, setBulkNote] = useState<string | null>(null)
   const groups = useMemo(() => (['suneung', 'mock', 'hak_g3', 'hak_g2', 'hak_g1'] as ExamKind[]).map((k) => ({ kind: k, list: exams.filter((e) => e.kind === k) })).filter((g) => g.list.length > 0), [exams])
   const from = scope === 'reading' ? 18 : 1
+  /** 그 문항의 답 묶음으로 초점을 옮긴다 — 고른 답이 있으면 그 단추, 없으면 1번 단추(한 문항에 탭 정지점 하나) */
+  const focusRow = (no: number) => { if (no < from || no > 45) return; const el = document.querySelector<HTMLElement>(`[data-sheet-row="${no}"] [tabindex="0"]`); el?.focus() }
+  const choose = (no: number, c: number | null) => setChoices((p) => ({ ...p, [no]: c }))
+  const toggleMark = (no: number, m: MarkChoice) => setMarks((p) => ({ ...p, [no]: p[no] === m ? 'none' : m }))
+  /**
+   * 답 묶음의 키보드(S13) — 숫자 1~5 = 그 답을 넣고 다음 문항으로 · ← → = 답을 옮겨 고름 · ↑ ↓ = 문항 옮기기 · 0 · Backspace · Delete = 지움.
+   * 표시를 켰으면 G = 찍음 · T = 시간이 없어 못 풂(그 문항에 머문다). 그 밖의 키(Tab 포함)는 건드리지 않는다.
+   */
+  const onRowKey = (no: number) => (e: KeyboardEvent<HTMLElement>) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    const k = e.key, now = choices[no] ?? null
+    const done = () => { e.preventDefault() }
+    if (k >= '1' && k <= '5') { choose(no, Number(k)); window.requestAnimationFrame(() => focusRow(no < 45 ? no + 1 : no)); return done() }
+    if (k === '0' || k === 'Backspace' || k === 'Delete') { choose(no, null); window.requestAnimationFrame(() => focusRow(no)); return done() }
+    if (k === 'ArrowDown') { focusRow(no + 1); return done() }
+    if (k === 'ArrowUp') { focusRow(no - 1); return done() }
+    if (k === 'ArrowRight' || k === 'ArrowLeft') { const next = now === null ? (k === 'ArrowRight' ? 1 : 5) : Math.min(5, Math.max(1, now + (k === 'ArrowRight' ? 1 : -1))); choose(no, next); window.requestAnimationFrame(() => focusRow(no)); return done() }
+    if (marksAsked && (k === 'g' || k === 'G')) { toggleMark(no, 'guess'); return done() }
+    if (marksAsked && (k === 't' || k === 'T')) { toggleMark(no, 'timeout'); return done() }
+  }
+  const fillBulk = () => {
+    const want = 46 - from, p = parseAnswerString(bulk, want)
+    if (p.answers.length > 0) setChoices((prev) => { const next = { ...prev }; p.answers.forEach((a, i) => { next[from + i] = a }); return next })
+    setBulkNote(bulkFillSays(p, want, from))
+  }
+  const answered = Array.from({ length: 46 - from }, (_, i) => i + from).filter((no) => (choices[no] ?? null) !== null).length
   const submit = (e: FormEvent) => {
     e.preventDefault()
     void run(async () => {
@@ -360,20 +395,31 @@ function SheetForm({ exams, busy, run, reload }: { exams: ExamOption[]; busy: bo
       </fieldset>
       <label className="mt-3 flex min-h-[44px] items-center gap-2"><input type="checkbox" checked={marksAsked} onChange={(e) => setMarksAsked(e.target.checked)} data-testid="sheet-marks" /> 찍은 문항 · 시간이 없어 못 푼 문항을 표시할게요(선택)</label>
       <p className="text-[var(--t2)]">찍어서 맞힌 문항은 맞힌 것으로 세지 않아요. 표시하지 않으면 「찍음 여부 모름」 으로 남아요. 문항별 풀이 시간은 묻지 않아요.</p>
-      <div className="mt-3 grid grid-cols-1 gap-x-8 gap-y-1 md:grid-cols-2" role="group" aria-label="고른 답">
+      <div className="mt-4 border-t border-[var(--line)] pt-3" data-testid="sheet-bulk-box">
+        <label className="flex flex-col gap-1" htmlFor="sheet-bulk"><span>한꺼번에 넣기(선택) — {from}번부터 차례로, 답을 숫자로 이어 적거나 붙여 넣어요</span></label>
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <input id="sheet-bulk" className={`${field} min-w-[20rem] flex-1 tabular-nums`} inputMode="numeric" autoComplete="off" value={bulk} onChange={(e) => { setBulk(e.target.value); setBulkNote(null) }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); fillBulk() } }} aria-describedby="sheet-bulk-help" data-testid="sheet-bulk" />
+          <button type="button" className={btn} onClick={fillBulk} data-testid="sheet-bulk-fill">아래 칸에 채우기</button>
+        </div>
+        <p id="sheet-bulk-help" className="mt-1 text-[var(--t2)]">예: 3 1 4 5 2 … 답을 적지 않은 문항은 0 으로 자리를 채워요. 채운 뒤 아래에서 하나씩 고칠 수 있어요.</p>
+        {bulkNote && <p role="status" className="mt-1" data-testid="sheet-bulk-note">{bulkNote}</p>}
+      </div>
+      <p id="sheet-keys" className="mt-3 text-[var(--t2)]" data-testid="sheet-keys">키보드로 넣기: 문항에서 숫자 1~5 를 누르면 답이 들어가고 다음 문항으로 넘어가요. ↑ ↓ 로 문항을 옮기고, 0 이나 Backspace 로 지워요.{marksAsked ? ' 표시는 G(찍음) · T(시간이 없어 못 풂)를 누르거나 문항 옆에서 골라요.' : ''}</p>
+      <p className="mt-1" role="status" data-testid="sheet-progress">{46 - from}문항 중 {answered}문항에 답을 넣었어요.</p>
+      <div className="mt-2 grid grid-cols-1 gap-x-8 gap-y-1 md:grid-cols-2" role="group" aria-label="고른 답" aria-describedby="sheet-keys">
         {Array.from({ length: 46 - from }, (_, i) => i + from).map((no) => (
           <div key={no} className="flex flex-wrap items-center gap-2 border-b border-[var(--line)] py-1" data-testid={`sheet-row-${no}`}>
-            <span className="w-8 text-right tabular-nums">{no}</span>
-            <span role="radiogroup" aria-label={`${no}번 고른 답`} className="flex gap-1">
+            <span className="w-8 text-right tabular-nums" aria-hidden="true">{no}</span>
+            <span role="radiogroup" aria-label={`${no}번 고른 답`} className="flex gap-1" data-sheet-row={no} onKeyDown={onRowKey(no)}>
               {[1, 2, 3, 4, 5].map((c) => (
-                <button key={c} type="button" role="radio" aria-checked={choices[no] === c} onClick={() => setChoices((p) => ({ ...p, [no]: p[no] === c ? null : c }))}
-                  className={`h-11 w-11 rounded-md border border-[var(--line)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] ${choices[no] === c ? 'bg-[var(--p)] font-semibold text-[var(--on-p,#fff)]' : ''}`} data-testid={`sheet-${no}-${c}`}>{c}</button>))}
+                <button key={c} type="button" role="radio" aria-checked={choices[no] === c} tabIndex={choices[no] === c || ((choices[no] ?? null) === null && c === 1) ? 0 : -1} onClick={() => setChoices((p) => ({ ...p, [no]: p[no] === c ? null : c }))}
+                  className={`h-11 w-11 rounded-md border border-[var(--line)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${choices[no] === c ? 'bg-[var(--p)] font-semibold text-[var(--on-p,#fff)]' : ''}`} data-testid={`sheet-${no}-${c}`}>{c}</button>))}
             </span>
             {marksAsked && (
               <select aria-label={`${no}번 표시`} className={`${field} px-2`} value={marks[no] ?? 'none'} onChange={(e) => setMarks((p) => ({ ...p, [no]: e.target.value as MarkChoice }))} data-testid={`sheet-mark-${no}`}>
                 <option value="none">표시 없음</option><option value="guess">찍음</option><option value="timeout">시간이 없어 못 풂</option>
               </select>)}
-            <label className="flex min-h-[44px] items-center gap-1 text-[var(--t2)]"><input type="checkbox" checked={seen[no] ?? false} onChange={(e) => setSeen((p) => ({ ...p, [no]: e.target.checked }))} data-testid={`sheet-seen-${no}`} /> 전에 풀어 봄</label>
+            <label className="flex min-h-[44px] items-center gap-1 text-[var(--t2)]"><input type="checkbox" className="h-5 w-5" checked={seen[no] ?? false} onChange={(e) => setSeen((p) => ({ ...p, [no]: e.target.checked }))} aria-label={`${no}번 전에 풀어 봄`} data-testid={`sheet-seen-${no}`} /> 전에 풀어 봄</label>
           </div>))}
       </div>
       <button type="submit" className={`${btnMain} mt-4`} disabled={busy} data-testid="sheet-save">응답지 저장</button>
@@ -402,12 +448,12 @@ function ScoreForm({ busy, run, reload }: { busy: boolean; run: Run; reload: () 
 }
 
 function Recommend({ view }: { view: GoalReachView }) {
-  if (view.recommend.length === 0) return <p className="mt-2 text-[var(--t2)]" data-testid="recommend-none">추천할 회차가 남아 있지 않아요. 다음 실제 시험(모의평가 · 학력평가)의 응답지를 넣어 주세요.</p>
+  if (view.recommend.length === 0) return <p className="mt-2 text-[var(--t2)]" data-testid="recommend-none">추천할 회차가 남아 있지 않아요. 다음 실제 시험({view.basis === 'kice3' ? '모의평가 · 학력평가' : BASIS_LABEL[view.basis]})의 응답지를 넣어 주세요.</p>
   return (
     <div className="mt-3" data-testid="recommend">
       <h3 className="font-semibold">풀 회차 추천 — 아직 기록이 없는 회차</h3>
       <ol className="mt-1 list-decimal pl-6">{view.recommend.map((r) => <li key={r.examId} data-testid="recommend-exam" data-exam={r.examId}>{r.label} <span className="text-[var(--t2)]">— {r.why.join(' · ')}</span></li>)}</ol>
-      <p className="mt-1 text-[var(--t2)]">종이나 문제집으로 풀고, 위 「응답지 넣기」 에 답을 넣어 주세요. 전체가 어려우면 독해만 넣어도 돼요. 수능 · 모의평가 · 고3 학력평가를 먼저, 최근 학년도부터 골랐어요.</p>
+      <p className="mt-1 text-[var(--t2)]">종이나 문제집으로 풀고, 위 「응답지 넣기」 에 답을 넣어 주세요. 전체가 어려우면 독해만 넣어도 돼요. {view.basis === 'kice3' ? '수능 · 모의평가 · 고3 학력평가를 먼저, 최근 학년도부터 골랐어요.' : `${BASIS_LABEL[view.basis]} 가운데 골랐어요.`}</p>
     </div>
   )
 }

@@ -63,6 +63,8 @@ export interface SavedPlan { id: number; createdAt: string; asOf: string; reason
 export interface SavedCheck { id: number; planId: number | null; kind: 'start' | 'biweekly'; cell: CellId; method: MethodId | null; dueOn: string; items: string[]; shortOfItems: boolean; result: Row | null; resolvedAt: string | null; createdAt: string }
 export interface GoalReachData {
   goal: GoalView | null
+  /** 보류 관문이 가린 응답지 수 — 「없음」 으로 삼키지 않고 화면이 말한다. failed = 판정 자체를 못 했다(그때는 전부 가린다) */
+  held: { sheets: number; failed: boolean }
   records: LearnerRecord[]
   sessions: SessionView[]
   scoreRecords: ScoreRecordView[]
@@ -186,7 +188,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
   ])
   // 보류 관문 — 보류 중인 시험의 응답지는 지도 · 점수 · 틀린 문항 어디에도 넣지 않는다(판정 실패면 전부 보류 · fail-closed). 진단 리포트와 같은 규칙
   const allSessRows = must(sessRes, '시험 기록') as Row[]
-  const { held } = await examEmbargoDecision([...new Set(allSessRows.map((s) => s.exam_id as string))], { db })
+  const { held, failed: gateFailed } = await examEmbargoDecision([...new Set(allSessRows.map((s) => s.exam_id as string))], { db })
   const sessRows = allSessRows.filter((s) => !held.has(s.exam_id as string))
   const sessionIds = sessRows.map((s) => s.id as string)
   const responses: Row[] = [], metas = new Map<string, Row>(), seen = new Set<string>(), points = new Map<string, number>()
@@ -263,6 +265,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
       ? (g ? { versionId: g.id as number, targetGrade: grade(g.target_grade), targetScore: num(g.target_score), targetDate: str(g.target_date), weeklyMinutes: num(budget?.weeklyMinutes) } : null)
       : (hakGoal ? { versionId: hakGoal.id, targetGrade: hakGoal.targetGrade, targetScore: null, targetDate: hakGoal.targetDate, weeklyMinutes: hakGoal.weeklyMinutes } : null),
     basis,
+    held: { sheets: allSessRows.length - sessRows.length, failed: gateFailed },
     records, sessions,
     scoreRecords: (must(scoreRes, '점수 기록') as Row[]).map((r) => ({ id: r.id as string, examLabel: r.exam_label as string, takenAt: actualTime(r.taken_at as string, str(r.taken_time)), enteredAt: String(r.created_at), total: num(r.total_score), listening: num(r.listening_score), reading: num(r.reading_score), grade: grade(r.grade) })),
     exams,
