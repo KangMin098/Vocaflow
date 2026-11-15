@@ -1,0 +1,225 @@
+// apps/web/src/lib/csat/map/v5/server.ts
+//
+// 목표 도달 관리(v5) — 화면 한 벌 읽기와 쓰기(기록 부가 정보 · 점수만 기록 · 계획 · 한 것 표시 · 점검에서 고른 것). 서버 전용.
+// userId 는 언제나 로그인 세션에서 온다(learnerContext). 쓰기는 새 표(csat_goal_*)에만 하고 기존 표는 건드리지 않는다.
+// 계획 · 선택 · 점검 · 한 것 표시는 추가만 한다. 서버가 다시 계산한 값을 저장한다 — 화면이 보낸 계산 결과는 믿지 않는다.
+// **학습지도는 문항을 내지 않는다(설계서 §0-보)** — 점검 문항 배치(placeCheck)는 닫았다.
+
+import 'server-only'
+
+import type { SupabaseClient } from '@supabase/supabase-js'
+
+import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
+import { CANON_REV, parseCell, type CellId } from './definition'
+import { loadGoalReach, type GoalReachData } from './load'
+import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
+
+export class GoalReachInputError extends Error {}
+/** 닫은 경로를 부르면 내는 오류 — 라우트가 410 으로 답한다 */
+export class GoalReachClosedError extends Error {}
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
+type Obj = Record<string, unknown>
+const obj = (v: unknown): Obj => { if (!v || typeof v !== 'object' || Array.isArray(v)) throw new GoalReachInputError('입력 형식이 맞지 않아요'); return v as Obj }
+const intIn = (v: unknown, lo: number, hi: number): number | null => (v === null || v === undefined || v === '' ? null : Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? (v as number) : (() => { throw new GoalReachInputError('숫자 범위가 맞지 않아요') })())
+const isMethod = (v: unknown): v is MethodId => METHODS.some((m) => m.id === v)
+
+export { goalNow } from './server-clock'
+
+/** 계획을 고치는 중의 계산 — 저장 직전에만 쓴다. mode: edit = 굳은 줄의 방법 · 분량만 · rebuild = 지금의 채울 칸으로 */
+export interface PlanDraft { choices: PlanChoice[]; dailyBasics: boolean; mode: 'edit' | 'rebuild'; again?: CellId[] }
+function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft): ComposeInput {
+  return {
+    asOf,
+    goal: data.goal ? { targetGrade: data.goal.targetGrade, targetDate: data.goal.targetDate, weeklyMinutes: data.goal.weeklyMinutes, versionId: data.goal.versionId } : null,
+    records: data.records,
+    scores: [
+      // 칸 상태에 넣지 않는 참고 기록(고1 · 고2 학력평가)과 독해만 넣은 기록은 「지금 몇 등급」 의 근거로도 쓰지 않는다
+      ...data.sessions.filter((s) => s.counts && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
+      ...data.scoreRecords.map((s) => ({ takenAt: s.takenAt, total: s.total ?? (s.listening !== null && s.reading !== null ? s.listening + s.reading : null), grade: s.grade, source: 'score_only' as const })),
+    ],
+    choices: override?.choices ?? data.plan?.choices ?? [],
+    dailyBasics: override?.dailyBasics ?? data.plan?.dailyBasics ?? false,
+    planAsOf: data.plan?.asOf ?? null,
+    frozen: data.plan?.frozen ?? null,
+    ...(override && data.plan ? { draft: { mode: override.mode, again: override.again } } : {}),
+    kept: data.kept,
+    methodHistory: data.plan?.methodHistory ?? {},
+    exams: data.exams,
+    takenExamIds: data.sessions.map((s) => s.examId),
+    done: data.done,
+    decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn })),
+  }
+}
+
+/** 화면 한 벌 — 응답지 · 점수 기록 · 계획 · 한 것 표시만 읽는다(문항 풀은 읽지 않는다) */
+export async function loadGoalReachView(db: SupabaseClient, userId: string, now: Date, override?: PlanDraft, labels?: Map<string, string>): Promise<{ view: GoalReachView; data: GoalReachData }> {
+  const data = await loadGoalReach(db, userId, labels)
+  return { view: composeGoalReach(inputOf(data, now.toISOString(), override)), data }
+}
+
+async function ownSession(db: SupabaseClient, userId: string, sessionId: unknown): Promise<string> {
+  if (typeof sessionId !== 'string' || !UUID.test(sessionId)) throw new GoalReachInputError('기록 번호 형식이 맞지 않아요')
+  const { data, error } = await db.from('csat_dx_session').select('id').eq('id', sessionId).eq('user_id', userId).maybeSingle()
+  if (error) throw new Error(`기록 확인 실패: ${error.message}`)
+  if (!data) throw new GoalReachInputError('내 기록이 아니에요')
+  return sessionId
+}
+
+/** 시험 기록 한 회의 부가 정보 + 「전에 풀어 본 문항」 표시 + 범위(전체 · 독해만). 같은 기록에 다시 보내면 그 값으로 바뀐다(이 표들은 이 기능이 새로 만든 것) */
+export async function saveRecordMeta(db: SupabaseClient, userId: string, raw: unknown): Promise<{ ok: true }> {
+  const b = obj(raw)
+  const sessionId = await ownSession(db, userId, b.sessionId)
+  if (b.takenTime !== undefined && b.takenTime !== null && !(typeof b.takenTime === 'string' && TIME.test(b.takenTime))) throw new GoalReachInputError('시각 형식이 맞지 않아요')
+  if (b.scope !== undefined && b.scope !== 'full' && b.scope !== 'reading') throw new GoalReachInputError('응답지 범위가 맞지 않아요')
+  const seen = Array.isArray(b.seenBefore) ? [...new Set(b.seenBefore.filter((n): n is number => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 45))] : []
+  const { error } = await db.from('csat_goal_session_meta').upsert({
+    session_id: sessionId, user_id: userId, taken_time: (b.takenTime as string | null | undefined) ?? null,
+    report_raw_score: intIn(b.reportRawScore, 0, 100), report_grade: intIn(b.reportGrade, 1, 9), solved_through: intIn(b.solvedThrough, 0, 45), marks_asked: b.marksAsked === true, scope: b.scope === 'reading' ? 'reading' : 'full',
+  }, { onConflict: 'session_id' })
+  if (error) throw new Error(`기록 부가 정보 저장 실패: ${error.message}`)
+  if (seen.length) {
+    const { error: me } = await db.from('csat_goal_response_mark').upsert(seen.map((item_no) => ({ session_id: sessionId, item_no, user_id: userId, seen_before: true })), { onConflict: 'session_id,item_no' })
+    if (me) throw new Error(`풀어 본 문항 표시 저장 실패: ${me.message}`)
+  }
+  return { ok: true }
+}
+
+/** 점수만 넣은 기록 — 답 45개가 없다(정보가 없는 회차 · 사설 모의고사 포함). 지도는 비고 풀 회차를 추천한다 */
+export async function saveScoreRecord(db: SupabaseClient, userId: string, raw: unknown, today: string): Promise<{ id: string }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (typeof b.examLabel !== 'string' || b.examLabel.trim().length < 1 || b.examLabel.length > 60) throw new GoalReachInputError('어느 시험인지 적어 주세요')
+  if (typeof b.takenAt !== 'string' || !DATE.test(b.takenAt) || b.takenAt > today || b.takenAt < '2010-01-01') throw new GoalReachInputError('시험 본 날짜를 확인해 주세요')
+  const listening = intIn(b.listening, 0, 37), reading = intIn(b.reading, 0, 63)
+  let total = intIn(b.total, 0, 100)
+  const grade = intIn(b.grade, 1, 9)
+  if (listening !== null && reading !== null) {
+    if (total !== null && total !== listening + reading) throw new GoalReachInputError('듣기와 독해 점수의 합이 총점과 달라요')
+    total = listening + reading
+  }
+  if (total === null && grade === null) throw new GoalReachInputError('점수나 등급 가운데 하나는 넣어 주세요')
+  const { data: prior } = await db.from('csat_goal_score_record').select('id').eq('user_id', userId).eq('client_key', b.clientKey).maybeSingle()
+  if (prior) return { id: prior.id as string }
+  const { data, error } = await db.from('csat_goal_score_record').insert({ user_id: userId, exam_label: b.examLabel.trim(), taken_at: b.takenAt, taken_time: typeof b.takenTime === 'string' && TIME.test(b.takenTime) ? b.takenTime : null, total_score: total, listening_score: listening, reading_score: reading, grade, client_key: b.clientKey }).select('id').single()
+  if (error) throw new Error(`점수 기록 저장 실패: ${error.message}`)
+  return { id: data.id as string }
+}
+
+function parseChoices(raw: unknown): PlanChoice[] {
+  if (!Array.isArray(raw)) throw new GoalReachInputError('계획 선택 형식이 맞지 않아요')
+  return raw.slice(0, 60).map((x) => {
+    const c = obj(x)
+    if (typeof c.cell !== 'string' || !parseCell(c.cell)) throw new GoalReachInputError('칸 이름이 맞지 않아요')
+    const cell = c.cell as CellId
+    const out: PlanChoice = { cell }
+    if (c.method !== undefined) { if (!isMethod(c.method) || !methodsForCell(cell).some((m) => m.id === c.method)) throw new GoalReachInputError('이 칸에서 고를 수 없는 방법이에요'); out.method = c.method }
+    if (c.itemsPerWeek !== undefined) out.itemsPerWeek = intIn(c.itemsPerWeek, 1, 40) ?? undefined
+    if (c.included !== undefined) out.included = c.included === true
+    if (c.priority !== undefined) out.priority = intIn(c.priority, 0, 999) ?? undefined
+    return out
+  })
+}
+
+type Reason = 'initial' | 'learner_edit' | 'check_adjust' | 'new_record' | 'goal_change'
+type Log = { cell: CellId | null; field: string; offered?: unknown; from?: unknown; to?: unknown }[]
+async function insertPlan(db: SupabaseClient, userId: string, now: Date, draft: PlanDraft, reason: Reason, clientKey: string, methodHistory: Record<string, MethodId[]>, log: Log): Promise<{ planId: number; view: GoalReachView }> {
+  const { choices, dailyBasics } = draft
+  const { data: prior } = await db.from('csat_goal_plan').select('id').eq('user_id', userId).eq('client_key', clientKey).maybeSingle()
+  const { view, data } = await loadGoalReachView(db, userId, now, draft)
+  if (prior) return { planId: prior.id as number, view }
+  if (!view.gap || !view.alloc || !data.goal) throw new GoalReachInputError('목표와 응답지가 먼저 필요해요')
+  const byCell = new Map(choices.map((c) => [c.cell, c]))
+  const { data: row, error } = await db.from('csat_goal_plan').insert({
+    user_id: userId, goal_version_id: data.goal.versionId, goal: data.goal, canon_rev: CANON_REV,
+    // 처음 세운 계획의 시점을 주차의 기준으로 유지한다(고칠 때마다 1주차로 돌아가지 않게)
+    as_of: data.plan?.asOf ?? now.toISOString(),
+    gap: { currentGrade: view.gap.currentGrade, targetGrade: view.gap.targetGrade, order: view.gap.order.map((g) => ({ cell: g.cell, step: g.step, state: g.status.state, n: g.status.n, correct: g.status.correct })) },
+    lines: view.lines.map((l) => ({ ...l, ...(byCell.get(l.cell)?.priority !== undefined ? { priority: byCell.get(l.cell)!.priority } : {}) })),
+    // 이 판이 굳은 계획이 된다 — 줄과 주차(지난 주 포함)를 그대로 저장하고, 다음에 학습자가 고칠 때까지 다시 만들지 않는다
+    allocation: { ...view.alloc, dailyBasics, methodHistory, savedAt: now.toISOString() },
+    reason, client_key: clientKey,
+  }).select('id').single()
+  if (error) throw new Error(`계획 저장 실패: ${error.message}`)
+  if (log.length) {
+    const { error: le } = await db.from('csat_goal_choice').insert(log.map((l) => ({ user_id: userId, plan_id: row.id, cell: l.cell, field: l.field, offered: l.offered ?? null, from_value: l.from ?? null, to_value: l.to ?? null })))
+    if (le) throw new Error(`선택 기록 저장 실패: ${le.message}`)
+  }
+  return { planId: row.id as number, view: (await loadGoalReachView(db, userId, now)).view }
+}
+
+/**
+ * 계획 저장 — 학습자가 고른 것이 기준이 된다. 앞 계획과 달라진 것을 선택 기록에 남긴다.
+ * 저장한 계획은 굳는다(S8 §0-2). rebuild: true = 「채울 칸이 바뀌었어요 — 계획을 고칠까요?」 에 고친다고 답한 것(지금의 채울 칸으로 이번 주부터 다시 만든다).
+ * 그 밖의 저장은 굳은 줄의 방법 · 분량 · 넣기만 바꾼다. 어느 쪽이든 지난 주의 줄과 한 것 표시는 그대로 남는다.
+ */
+export async function savePlan(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ planId: number; view: GoalReachView }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  const data = await loadGoalReach(db, userId)
+  const rebuild = b.rebuild === true && data.plan !== null
+  // 다시 만들 때는 앞서 고른 방법 · 분량은 잇되 순서는 지금의 채울 칸 순서를 따른다
+  const choices: PlanChoice[] = rebuild ? data.plan!.choices.map((c) => ({ cell: c.cell, method: c.method, itemsPerWeek: c.itemsPerWeek, included: c.included })) : parseChoices(b.choices ?? [])
+  const dailyBasics = rebuild ? data.plan!.dailyBasics : b.dailyBasics === true
+  const before = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
+  const log: Log = []
+  for (const c of choices) {
+    const p = before.get(c.cell)
+    if ((c.method ?? 'basic') !== (p?.method ?? 'basic')) log.push({ cell: c.cell, field: 'method', offered: methodsForCell(c.cell).map((m) => m.id), from: p?.method ?? 'basic', to: c.method ?? 'basic' })
+    if (c.itemsPerWeek !== undefined && c.itemsPerWeek !== p?.itemsPerWeek) log.push({ cell: c.cell, field: 'amount', from: p?.itemsPerWeek ?? null, to: c.itemsPerWeek })
+    if (c.included !== undefined && c.included !== (p?.included ?? true)) log.push({ cell: c.cell, field: 'include', from: p?.included ?? true, to: c.included })
+    if (c.priority !== undefined && c.priority !== p?.priority) log.push({ cell: c.cell, field: 'order', from: p?.priority ?? null, to: c.priority })
+  }
+  if (dailyBasics !== (data.plan?.dailyBasics ?? false)) log.push({ cell: null, field: 'daily_basics', from: data.plan?.dailyBasics ?? false, to: dailyBasics })
+  if (rebuild) log.splice(0, log.length, { cell: null, field: 'adjust', to: { kind: 'rebuild_plan' } })
+  return insertPlan(db, userId, now, { choices, dailyBasics, mode: data.plan && !rebuild ? 'edit' : 'rebuild' }, data.plan ? (rebuild ? 'new_record' : 'learner_edit') : 'initial', b.clientKey, data.plan?.methodHistory ?? {}, log)
+}
+
+/** 「지금 계획 그대로」 — 채울 칸이 바뀌었다는 알림에 계획을 고치지 않겠다고 답한 것을 기록한다(추가만). 같은 주 · 같은 채울 칸으로는 다시 묻지 않는다 */
+export async function keepPlan(db: SupabaseClient, userId: string, now: Date): Promise<{ view: GoalReachView }> {
+  const { view, data } = await loadGoalReachView(db, userId, now)
+  if (!view.planChange || !data.plan) throw new GoalReachInputError('지금 고를 것이 없어요')
+  const { error } = await db.from('csat_goal_choice').insert({ user_id: userId, plan_id: data.plan.id, cell: null, field: 'adjust', offered: { added: view.planChange.added, removed: view.planChange.removed, goalChanged: view.planChange.goalChanged }, to_value: { kind: 'keep_plan', key: view.planChange.key } })
+  if (error) throw new Error('선택 기록 저장 실패: ' + error.message)
+  return { view: (await loadGoalReachView(db, userId, now)).view }
+}
+
+/** 「한 것 표시」 — 이번 주 계획 줄을 했다고 표시한다(추가만). 진행률에만 쓰고 칸 상태는 바뀌지 않는다 */
+export async function markDone(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView }> {
+  const b = obj(raw)
+  const { view, data } = await loadGoalReachView(db, userId, now)
+  if (!view.progress || !data.plan) throw new GoalReachInputError('저장한 계획이 먼저 필요해요')
+  const line = view.progress.cells.find((c) => c.cell === b.cell)
+  if (!line) throw new GoalReachInputError('이번 주 계획에 없는 칸이에요')
+  const { error } = await db.from('csat_goal_done').insert({ user_id: userId, plan_id: data.plan.id, cell: line.cell, week: view.progress.week, done: b.done === true })
+  if (error) throw new Error(`한 것 표시 저장 실패: ${error.message}`)
+  return { view: (await loadGoalReachView(db, userId, now)).view }
+}
+
+/** **닫은 경로** — 학습지도는 문항을 내서 풀게 하지 않는다(설계서 §0-보). 시작 점검 · 2주 점검의 문항 배치는 더 하지 않는다 */
+export async function placeCheck(): Promise<never> {
+  throw new GoalReachClosedError('학습지도는 문항을 내지 않아요. 밖에서 푼 응답지를 넣어 주세요')
+}
+
+/** 2주 점검에서 학습자가 고른 것을 기록하고 계획에 반영한다(같은 방법 유지 · 다른 방법 · 난도 낮추기). 판정은 서버가 다시 계산한 것만 쓴다 */
+export async function chooseAfterCheck(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  const { view, data } = await loadGoalReachView(db, userId, now)
+  const check = view.checkpoints.find((c) => c.cell === b.cell && c.dueOn === b.dueOn)
+  if (!check) throw new GoalReachInputError('지금 고를 점검이 아니에요')
+  const chosen = check.result.proposals.find((p) => p.kind === b.kind && (p.method ?? null) === (b.method ?? null)) ?? null
+  if (check.result.outcome !== 'filled' && !chosen) throw new GoalReachInputError('제안에 없는 선택이에요')
+  const { error } = await db.from('csat_goal_check').insert({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: check.result.outcome === 'insufficient', result: { ...check.result, chosen: chosen ?? null }, resolved_at: now.toISOString() })
+  if (error) throw new Error(`점검 결과 저장 실패: ${error.message}`)
+  if (!chosen) return { view: (await loadGoalReachView(db, userId, now)).view }
+  const history = { ...(data.plan?.methodHistory ?? {}), [check.cell]: [...(data.plan?.methodHistory?.[check.cell] ?? []), check.method] }
+  const choices = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
+  const log: Log = [{ cell: check.cell, field: 'adjust', offered: check.result.proposals, from: check.method, to: chosen }]
+  if (chosen.kind === 'other_method' && chosen.method) choices.set(check.cell, { ...(choices.get(check.cell) ?? { cell: check.cell }), method: chosen.method })
+  if (chosen.kind === 'lower_level' && levelBelow(check.cell)) choices.set(check.cell, { ...(choices.get(check.cell) ?? { cell: check.cell }), method: 'lower_level' })
+  // 고른 칸은 이번 주부터 한 주기를 더 한다(같은 방법 유지도 마찬가지). 다른 줄은 굳은 그대로다
+  const out = await insertPlan(db, userId, now, { choices: [...choices.values()], dailyBasics: data.plan?.dailyBasics ?? false, mode: 'edit', again: [check.cell] }, 'check_adjust', b.clientKey, history, log)
+  return { view: out.view }
+}

@@ -13,6 +13,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { selectByChunks, selectSmall } from '../diagnosis/fetch'
 import { isDiagnosable, recordQuality } from '../diagnosis/engine/record-quality'
+import { dropReadingOnly, loadReadingOnlySessionIds } from '../diagnosis/reading-only'
 import { computeSnapshotNow, loadLatestProfile } from '../diagnosis/server'
 import { loadSnapshots } from '../diagnosis/snapshot'
 import { embargoedExamIds, itemRevealDecision, userHeldSessionDecision } from '../embargo-gate'
@@ -766,10 +767,13 @@ export const V4_SESSION_LIMIT = 200
 export async function loadLearnerSessions(db: Db, userId: string, trendIds: readonly string[]): Promise<LearnerSessionRow[]> {
   const { data, error } = await db.from('csat_dx_session').select('id, exam_id, taken_at, created_at, raw_score, grade, mode').eq('user_id', userId).order('taken_at', { ascending: false }).limit(V4_SESSION_LIMIT)
   if (error) throw new Error(`시험 기록 조회 실패: ${error.message}`)
-  const rows = (data ?? []) as SessionRow[]
-  const have = new Set(rows.map((r) => r.id))
+  const fetched = (data ?? []) as SessionRow[]
+  const have = new Set(fetched.map((r) => r.id))
   const missing = trendIds.filter((id) => !have.has(id))
-  if (missing.length) rows.push(...await selectByChunks<SessionRow>(missing, 100, (chunk) => db.from('csat_dx_session').select('id, exam_id, taken_at, created_at, raw_score, grade, mode').eq('user_id', userId).in('id', chunk), 'csat_dx_session'))
+  if (missing.length) fetched.push(...await selectByChunks<SessionRow>(missing, 100, (chunk) => db.from('csat_dx_session').select('id, exam_id, taken_at, created_at, raw_score, grade, mode').eq('user_id', userId).in('id', chunk), 'csat_dx_session'))
+  if (fetched.length === 0) return []
+  // 독해만 넣은 응답지(v5 입력 · scope = reading)는 v4 입력에서 뺀다 — 듣기를 다 틀린 시험으로 읽지 않게(S8 §1-4). 범위 표시가 없는 기존 기록은 그대로다
+  const rows = dropReadingOnly(fetched, await loadReadingOnlySessionIds(db, userId))
   if (rows.length === 0) return []
   const examIds = [...new Set(rows.map((r) => r.exam_id))]
   const [exams, responses] = await Promise.all([
