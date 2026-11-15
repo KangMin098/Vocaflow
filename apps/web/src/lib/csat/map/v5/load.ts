@@ -12,6 +12,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { LearnerRecord, Mark, RecordItem } from './cells'
+import { frozenPlanOf, type FrozenPlan } from './compose'
 import { cellId, isGrade, isTaskId, typeMeanLevel, taskOfType, type CellId, type Grade, type Level, type TaskId } from './definition'
 import type { PoolItem } from './check'
 import { countsTowardCells, examKind, wrongItemsOf, type AnalyzeItem, type ExamInfo, type ExamKind } from './input-only'
@@ -49,7 +50,7 @@ export interface SessionView {
 }
 export interface ScoreRecordView { id: string; examLabel: string; takenAt: string; enteredAt: string; total: number | null; listening: number | null; reading: number | null; grade: Grade | null }
 export interface GoalView { versionId: number; targetGrade: Grade | null; targetScore: number | null; targetDate: string | null; weeklyMinutes: number | null }
-export interface SavedPlan { id: number; createdAt: string; asOf: string; reason: string; goalVersionId: number | null; choices: PlanChoice[]; dailyBasics: boolean; methodHistory: Record<string, MethodId[]> }
+export interface SavedPlan { id: number; createdAt: string; asOf: string; reason: string; goalVersionId: number | null; choices: PlanChoice[]; dailyBasics: boolean; methodHistory: Record<string, MethodId[]>; /** 굳은 계획 — 저장한 줄과 주차 그대로 */ frozen: FrozenPlan }
 export interface SavedCheck { id: number; planId: number | null; kind: 'start' | 'biweekly'; cell: CellId; method: MethodId | null; dueOn: string; items: string[]; shortOfItems: boolean; result: Row | null; resolvedAt: string | null; createdAt: string }
 export interface GoalReachData {
   goal: GoalView | null
@@ -63,7 +64,10 @@ export interface GoalReachData {
   checks: SavedCheck[]
   /** 「한 것 표시」 — 입력 순서대로(가장 늦은 표시가 지금 값) */
   done: { cell: CellId; week: number; done: boolean }[]
+  /** 「지금 계획 그대로」 를 고른 기록 */
+  kept: string[]
 }
+
 
 const str = (v: unknown) => (typeof v === 'string' ? v : null)
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
@@ -145,7 +149,7 @@ export async function loadExamCatalog(db: SupabaseClient, labels: Map<string, st
 }
 
 export async function loadGoalReach(db: SupabaseClient, userId: string, labels: Map<string, string> = new Map()): Promise<GoalReachData> {
-  const [sessRes, scoreRes, goalRes, planRes, planCountRes, checkRes, doneRes, exams] = await Promise.all([
+  const [sessRes, scoreRes, goalRes, planRes, planCountRes, checkRes, doneRes, keptRes, exams] = await Promise.all([
     db.from('csat_dx_session').select('id, exam_id, taken_at, created_at, raw_score, grade').eq('user_id', userId).order('taken_at', { ascending: true }).limit(200),
     db.from('csat_goal_score_record').select('id, exam_label, taken_at, taken_time, total_score, listening_score, reading_score, grade, created_at').eq('user_id', userId).order('taken_at', { ascending: true }).limit(200),
     db.from('csat_map_goal_version').select('id, target_score, target_grade, target_date, planning_budget').eq('user_id', userId).order('id', { ascending: false }).limit(1),
@@ -153,6 +157,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     db.from('csat_goal_plan').select('id', { count: 'exact', head: true }).eq('user_id', userId),
     db.from('csat_goal_check').select('id, plan_id, kind, cell, method, due_on, items, short_of_items, result, resolved_at, created_at').eq('user_id', userId).order('id', { ascending: true }).limit(500),
     db.from('csat_goal_done').select('cell, week, done, id').eq('user_id', userId).order('id', { ascending: true }).limit(1000),
+    db.from('csat_goal_choice').select('to_value, id').eq('user_id', userId).eq('field', 'adjust').is('cell', null).order('id', { ascending: false }).limit(100),
     loadExamCatalog(db, labels),
   ])
   const sessRows = must(sessRes, '시험 기록') as Row[]
@@ -209,12 +214,14 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     exams,
     plan: p ? {
       id: p.id as number, createdAt: String(p.created_at), asOf: String(p.as_of), reason: String(p.reason), goalVersionId: num(p.goal_version_id),
-      choices: lines.filter((l) => l.source === 'learner').map((l) => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}) })),
+      choices: lines.filter((l) => l.source === 'learner' && l.closed !== true).map((l) => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}) })),
       dailyBasics: alloc?.dailyBasics === true,
       methodHistory: alloc?.methodHistory && typeof alloc.methodHistory === 'object' ? (alloc.methodHistory as Record<string, MethodId[]>) : {},
+      frozen: frozenPlanOf({ lines: p.lines, allocation: p.allocation, goalVersionId: num(p.goal_version_id), savedAt: str(alloc?.savedAt) ?? String(p.created_at) }),
     } : null,
     planCount: planCountRes.count ?? 0,
     checks,
     done: (must(doneRes, '한 것 표시') as Row[]).map((r) => ({ cell: r.cell as CellId, week: r.week as number, done: r.done === true })),
+    kept: (must(keptRes, '계획 유지 기록') as Row[]).map((r) => (r.to_value && typeof r.to_value === 'object' && (r.to_value as Row).kind === 'keep_plan' ? str((r.to_value as Row).key) : null)).filter((k): k is string => k !== null),
   }
 }

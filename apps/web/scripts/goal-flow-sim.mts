@@ -10,7 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import type { LearnerRecord, RecordItem } from '../src/lib/csat/map/v5/cells'
-import { composeGoalReach, type ComposeInput, type GoalReachView } from '../src/lib/csat/map/v5/compose'
+import { composeGoalReach, type ComposeInput, type FrozenPlan, type GoalReachView } from '../src/lib/csat/map/v5/compose'
 import { cellId, isTaskId, type CellId, type Grade, type Level, type TaskId } from '../src/lib/csat/map/v5/definition'
 import type { ExamInfo } from '../src/lib/csat/map/v5/input-only'
 import type { MethodId, PlanChoice } from '../src/lib/csat/map/v5/plan'
@@ -49,16 +49,20 @@ function run(grade: Grade) {
   const records: LearnerRecord[] = [t0.rec]
   const scores: ComposeInput['scores'] = [{ takenAt: t0.rec.takenAt, total: t0.total, grade: null, source: 'sheet' }]
   const taken: string[] = [first.exam_id]
-  let choices: PlanChoice[] = [], planAsOf: string | null = null
+  let choices: PlanChoice[] = [], planAsOf: string | null = null, frozen: FrozenPlan | null = null
+  let rebuilt = 0
   const methodHistory: Record<string, MethodId[]> = {}
   const done: ComposeInput['done'] = [], decided: ComposeInput['decided'] = []
-  const view = (day: number): GoalReachView => composeGoalReach({ asOf: at(day, 12), goal: { targetGrade: target, targetDate: at(84).slice(0, 10), weeklyMinutes: 300 }, records, scores, choices, dailyBasics: false, planAsOf, methodHistory, exams: catalog, takenExamIds: taken, done, decided })
+  const view = (day: number, draft?: ComposeInput['draft']): GoalReachView => composeGoalReach({ frozen, draft, asOf: at(day, 12), goal: { targetGrade: target, targetDate: at(84).slice(0, 10), weeklyMinutes: 300 }, records, scores, choices, dailyBasics: false, planAsOf, methodHistory, exams: catalog, takenExamIds: taken, done, decided })
 
   const log: Record<string, unknown>[] = []
   const snap = (label: string, v: GoalReachView) => log.push({ label, stage: v.stage, currentGrade: v.current.grade, score: v.current.score, toFill: v.gap?.order.length ?? null, guidanceWithFacts: v.guidance.filter((g) => !g.lacking).length, guidanceLacking: v.guidance.filter((g) => g.lacking).length, coverage: v.alloc ? +v.alloc.coverage.toFixed(2) : null, outlook: v.outlook?.level ?? null, progress: v.progress ? `${v.progress.done}/${v.progress.planned}` : null, recommend: v.recommend.slice(0, 2).map((r) => r.examId), checkpoints: v.checkpoints.map((c) => `${c.cell}:${c.result.outcome}(${c.result.newItems[0]}/${c.result.newItems[1]})`), changes: v.changes.cells.length })
   let v = view(0)
   snap('0일 — 응답지 1개', v)
   planAsOf = at(0, 12); v = view(0)
+  // 저장한 계획은 굳는다 — 학습자가 고칠 때만 다시 만든다(S8 §0-2)
+  const save = (day: number, draft?: ComposeInput['draft']) => { const x = view(day, draft); frozen = { savedAt: at(day, 12), goalVersionId: null, lines: x.lines, alloc: x.alloc! } }
+  save(0)
   snap('0일 — 계획 저장(운영 기준량 그대로)', v)
   const outcomes: string[] = [], adjustments: string[] = [], inputs: string[] = []
   for (let week = 1; week <= WEEKS; week++) {
@@ -80,7 +84,10 @@ function run(grade: Grade) {
       methodHistory[c.cell] = [...(methodHistory[c.cell] ?? []), c.method]
       if (pick.kind !== 'keep_basic' && pick.method) choices = [...choices.filter((x) => x.cell !== c.cell), { cell: c.cell as CellId, method: pick.method }]
       adjustments.push(`${c.cell}: ${pick.label}`)
+      save(week * 7, { mode: 'edit', again: [c.cell as CellId] })
     }
+    // 채울 칸이 바뀌었다고 알리면 합성 학습자는 고친다고 고른다
+    if (view(week * 7).planChange) { save(week * 7, { mode: 'rebuild' }); rebuilt++ }
     v = view(week * 7)
     snap(`${week}주 끝`, v)
   }
@@ -92,7 +99,7 @@ function run(grade: Grade) {
   records.push(late.rec)
   const after = view(WEEKS * 7)
   return {
-    grade, target, theta, firstScore: t0.total, log, inputs, outcomes, adjustments,
+    grade, target, theta, firstScore: t0.total, log, inputs, outcomes, adjustments, rebuilt,
     lateEntry: { exam: midEx.exam_id, takenAt: late.rec.takenAt, enteredAt: late.rec.enteredAt, cellsChanged: [...new Set([...Object.keys(before.map.cells), ...Object.keys(after.map.cells)])].filter((c) => JSON.stringify(after.map.cells[c]) !== JSON.stringify(before.map.cells[c])).length },
     ranToEnd: log.length === WEEKS + 2 && log.every((l) => l.stage === 'ready'),
   }
@@ -105,6 +112,6 @@ for (const r of out.runs) {
   for (const l of r.log) console.log(`  ${l.label}: 등급 ${l.currentGrade}(${l.score}점) · 채울 칸 ${l.toFill} · 안내 근거 있음 ${l.guidanceWithFacts}/자료 부족 ${l.guidanceLacking} · 배분 ${l.coverage} · 한 것 ${l.progress ?? '-'} · 전망 ${l.outlook} · 추천 ${(l.recommend as string[]).join(',')} · 점검 ${(l.checkpoints as string[]).length}`)
   console.log(`  넣은 응답지: ${r.inputs.join(' / ') || '-'}`)
   console.log(`  점검 판정: ${r.outcomes.join(' / ') || '-'}`)
-  console.log(`  조정: ${r.adjustments.join(' / ') || '-'}`)
+  console.log(`  조정: ${r.adjustments.join(' / ') || '-'} · 채울 칸이 바뀌어 계획을 고친 횟수 ${r.rebuilt}`)
   console.log(`  지난 시험 나중 입력(${r.lateEntry.exam}): 값이 바뀐 칸 ${r.lateEntry.cellsChanged}`)
 }

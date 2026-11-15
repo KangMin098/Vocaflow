@@ -6,21 +6,27 @@
 
 import { cellChanges, cellMap, statusOf, type CellChange, type CellMap, type LearnerRecord } from './cells'
 import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, type Proposal } from './check'
-import { gradeOfScore, scoreTarget, type CellId, type Grade } from './definition'
+import { gradeOfScore, parseCell, scoreTarget, type CellId, type Grade } from './definition'
 import { gapOf, type Gap } from './gap'
 import { guidanceFor, judgeCheckpoint, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
-import { allocate, planLines, weeklyProgress, type Allocation, type MethodId, type PlanChoice, type PlanLine } from './plan'
+import { allocate, BASELINE, METHODS, planLines, weeklyProgress, type Allocation, type MethodId, type PlanChoice, type PlanLine, type WeekSlot } from './plan'
 
 export interface ComposeInput {
   asOf: string
-  goal: { targetGrade: Grade | null; targetDate: string | null; weeklyMinutes: number | null } | null
+  goal: { targetGrade: Grade | null; targetDate: string | null; weeklyMinutes: number | null; versionId?: number | null } | null
   records: LearnerRecord[]
   /** 실제 시험 점수(응답지 채점 또는 점수만 넣은 기록) — 「지금 몇 등급」 은 이것으로만 말한다 */
   scores: { takenAt: string; total: number | null; grade: Grade | null; source: 'sheet' | 'score_only' }[]
   choices: PlanChoice[]
   dailyBasics: boolean
-  /** 계획을 세운 실제 시점 — 없으면 asOf(아직 저장한 계획이 없다) */
+  /** 계획을 처음 세운 실제 시점(주차의 기준) — 없으면 asOf(아직 저장한 계획이 없다) */
   planAsOf: string | null
+  /** 굳은 계획 — 가장 최근에 저장한 판의 줄과 주차(지난 주 포함). 있으면 채울 칸이 바뀌어도 줄을 다시 만들지 않는다 */
+  frozen?: FrozenPlan | null
+  /** 학습자가 계획을 고치는 중(저장 직전의 계산): edit = 굳은 줄의 방법 · 분량만 · rebuild = 지금의 채울 칸으로. again = 점검 뒤 한 주기 더 하기로 고른 칸 */
+  draft?: { mode: 'edit' | 'rebuild'; again?: CellId[] }
+  /** 「지금 계획 그대로」 를 고른 기록(planChange.key) */
+  kept?: string[]
   methodHistory: Record<string, MethodId[]>
   /** 입력할 수 있는 회차(정답 · 문항 정보가 있는 것)와 회차마다 칸별 문항 수 · 이미 기록이 있는 회차 */
   exams: ExamInfo[]
@@ -29,6 +35,25 @@ export interface ComposeInput {
   done: { cell: CellId; week: number; done: boolean }[]
   /** 이미 학습자가 고른 점검(칸 × 점검 기준일) — 다시 묻지 않는다 */
   decided: { cell: CellId; dueOn: string }[]
+}
+export interface FrozenPlan { savedAt: string; goalVersionId: number | null; lines: PlanLine[]; alloc: Allocation }
+type Json = Record<string, unknown>
+const cellsOf = (v: unknown): CellId[] => (Array.isArray(v) ? v.filter((c): c is CellId => typeof c === 'string' && parseCell(c) !== null) : [])
+/** 저장한 계획 한 판(jsonb) → 굳은 계획. 모양이 어긋난 값은 버리거나 운영 기준량으로 읽는다(지어내지 않는다) */
+export function frozenPlanOf(row: { lines: unknown; allocation: unknown; goalVersionId: number | null; savedAt: string }): FrozenPlan {
+  const n = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d)
+  const lines: PlanLine[] = (Array.isArray(row.lines) ? (row.lines as Json[]) : []).filter((l) => typeof l.cell === 'string' && parseCell(l.cell) !== null).map((l) => ({
+    cell: l.cell as CellId, method: METHODS.some((m) => m.id === l.method) ? (l.method as MethodId) : 'basic', material: 'past_items', itemsPerWeek: n(l.itemsPerWeek, BASELINE.itemsPerWeek), weeks: n(l.weeks, BASELINE.weeksPerCell), check: 'biweekly',
+    source: l.source === 'learner' ? 'learner' : 'baseline', included: l.included !== false, ...(l.closed === true ? { closed: true } : {}),
+  }))
+  const a = row.allocation && typeof row.allocation === 'object' ? (row.allocation as Json) : {}
+  const o = a.options && typeof a.options === 'object' ? (a.options as Json) : {}
+  const weeks: WeekSlot[] = (Array.isArray(a.weeks) ? (a.weeks as Json[]) : []).filter((w) => Number.isInteger(w.week) && typeof w.startsOn === 'string').map((w) => ({ week: w.week as number, startsOn: w.startsOn as string, cells: cellsOf(w.cells), minutes: n(w.minutes, 0), checkDue: cellsOf(w.checkDue) })).sort((x, y) => x.week - y.week)
+  const alloc: Allocation = {
+    weeksAvailable: n(a.weeksAvailable, weeks.length), weeklyMinutes: n(a.weeklyMinutes, 0), basicsMinutes: n(a.basicsMinutes, 0), weeks, placed: cellsOf(a.placed), unplaced: cellsOf(a.unplaced), coverage: n(a.coverage, 1),
+    options: { needWeeklyMinutes: typeof o.needWeeklyMinutes === 'number' ? o.needWeeklyMinutes : null, needWeeks: typeof o.needWeeks === 'number' ? o.needWeeks : null, canLowerTarget: o.canLowerTarget === true, dropCells: cellsOf(o.dropCells) },
+  }
+  return { savedAt: row.savedAt, goalVersionId: row.goalVersionId, lines, alloc }
 }
 export interface CheckpointView { cell: CellId; dueOn: string; since: string; method: MethodId; result: CheckResult & { newItems: [number, number] } }
 export interface GoalReachView {
@@ -56,6 +81,10 @@ export interface GoalReachView {
   anchors: { month: string; label: string }[]
   changes: { since: string | null; cells: CellChange[] }
   reached: { cellsMet: boolean; scoreMet: boolean | null }
+  /** 저장한 계획이 굳어 있는가 — 굳은 계획의 줄 · 주차는 학습자가 고를 때만 바뀐다 */
+  planFrozen: boolean
+  /** 채울 칸(또는 목표)이 굳은 계획과 달라졌다 — 「계획을 고칠까요?」 를 묻는다. added = 계획에 없는 새 채울 칸 · removed = 계획에 남아 있지만 이제 안정인 칸 */
+  planChange: { added: CellId[]; removed: CellId[]; goalChanged: boolean; key: string } | null
 }
 
 const day = (iso: string) => iso.slice(0, 10)
@@ -69,7 +98,7 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const currentGrade = last ? (last.grade ?? (last.total !== null ? gradeOfScore(last.total) : null)) : null
   const current = { grade: currentGrade, score: last?.total ?? null, takenAt: last?.takenAt ?? null, source: last?.source ?? null }
   const target = goal?.targetGrade ?? null
-  const empty: Omit<GoalReachView, 'stage'> = { asOf, map, current, targetScore: target ? scoreTarget(target) : null, gap: null, guidance: [], lines: [], alloc: null, progress: null, outlook: null, replan: [], recommend: [], checkpoints: [], checkDue: false, anchors: [], changes: { since: null, cells: [] }, reached: { cellsMet: false, scoreMet: null } }
+  const empty: Omit<GoalReachView, 'stage'> = { asOf, map, current, targetScore: target ? scoreTarget(target) : null, gap: null, guidance: [], lines: [], alloc: null, progress: null, outlook: null, replan: [], recommend: [], checkpoints: [], checkDue: false, anchors: [], changes: { since: null, cells: [] }, reached: { cellsMet: false, scoreMet: null }, planFrozen: false, planChange: null }
   if (!goal || !target || !goal.targetDate || goal.weeklyMinutes === null) return { ...empty, stage: 'need_goal' }
   const anchors = examAnchors(asOf, goal.targetDate)
   const sheets = records.filter((r) => r.kind === 'exam' && Date.parse(r.takenAt) <= Date.parse(asOf) && r.items.length > 0)
@@ -81,10 +110,43 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   // 점수만 넣은 학습자 — 지도는 비어 있다. 기출 한 회를 풀고 응답지를 넣으라고 안내하고 회차를 추천한다
   if (sheets.length === 0) return { ...empty, anchors, gap, recommend, stage: 'need_sheet' }
 
-  const lines = planLines(gap.order, input.choices)
   const planAsOf = input.planAsOf ?? asOf
-  const alloc = allocate(lines, { targetDate: goal.targetDate, weeklyMinutes: goal.weeklyMinutes, dailyBasics: input.dailyBasics }, planAsOf, target < 9)
-  const weekNow = Math.floor((Date.parse(`${day(asOf)}T00:00:00Z`) - Date.parse(`${day(planAsOf)}T00:00:00Z`)) / (7 * DAY)) + 1
+  const anchor = Date.parse(`${day(planAsOf)}T00:00:00Z`)
+  const weekNow = Math.floor((Date.parse(`${day(asOf)}T00:00:00Z`) - anchor) / (7 * DAY)) + 1
+  const planGoal = { targetDate: goal.targetDate, weeklyMinutes: goal.weeklyMinutes, dailyBasics: input.dailyBasics }
+  // 굳은 계획(S8 §0-2) — 저장한 계획의 줄과 주차는 학습자가 고르기 전에는 바뀌지 않는다. 지난 주의 줄은 그 주의 기록으로 남는다.
+  const frozen = input.planAsOf ? input.frozen ?? null : null
+  const aheadOf = (f: FrozenPlan) => new Set(f.alloc.weeks.filter((w) => w.week >= weekNow).flatMap((w) => w.cells))
+  /** 아직 열려 있는 줄 — 이번 주부터의 주차에 있거나 · 배분하지 못했거나 · 학습자가 뺀 줄. 주기가 끝난 줄은 닫힌 줄이다 */
+  const openIn = (f: FrozenPlan, ahead: Set<CellId>) => (l: PlanLine) => !l.closed && (ahead.has(l.cell) || f.alloc.unplaced.includes(l.cell) || !l.included)
+  let lines: PlanLine[], alloc: Allocation
+  if (!frozen) {
+    lines = planLines(gap.order, input.choices)
+    alloc = allocate(lines, planGoal, planAsOf, target < 9)
+  } else if (!input.draft) {
+    const open = openIn(frozen, aheadOf(frozen))
+    lines = frozen.lines.map((l) => (open(l) ? l : { ...l, closed: true }))
+    alloc = frozen.alloc
+  } else {
+    // 학습자가 고쳤을 때만: 지난 주는 그대로 두고 이번 주부터 다시 배분한다. rebuild = 지금의 채울 칸으로 · edit = 굳은 줄 그대로(방법 · 분량만)
+    const ahead = aheadOf(frozen), open = openIn(frozen, ahead), again = new Set(input.draft.again ?? [])
+    const cells = input.draft.mode === 'rebuild' ? gap.order.map((g) => g.cell) : frozen.lines.filter((l) => open(l) || again.has(l.cell)).map((l) => l.cell)
+    const fresh = planLines(cells.map((cell) => ({ cell })), input.choices)
+    const before = new Map(frozen.lines.map((l) => [l.cell, l]))
+    const has = (week: number, cell: CellId) => frozen.alloc.weeks.find((w) => w.week === week)?.cells.includes(cell) === true
+    // 이번 주에 이미 진행 중이고 방법이 그대로인 칸은 남은 주만 이어 간다(주기를 처음부터 다시 시작하지 않는다)
+    const left: Record<string, number> = {}
+    for (const l of fresh) {
+      if (!has(weekNow, l.cell) || again.has(l.cell) || before.get(l.cell)?.method !== l.method) continue
+      let n = 0
+      for (let w = weekNow; has(w, l.cell); w++) { n++; if (frozen.alloc.weeks.find((x) => x.week === w)?.checkDue.includes(l.cell)) break }
+      left[l.cell] = n
+    }
+    const next = allocate([...fresh.filter((l) => left[l.cell]), ...fresh.filter((l) => !left[l.cell])], planGoal, new Date(anchor + (weekNow - 1) * 7 * DAY).toISOString(), target < 9, { startWeek: weekNow, weeksOverride: left })
+    const kept = new Set(cells)
+    lines = [...fresh, ...frozen.lines.filter((l) => !kept.has(l.cell)).map((l) => ({ ...l, closed: true }))]
+    alloc = { ...next, weeks: [...frozen.alloc.weeks.filter((w) => w.week < weekNow), ...next.weeks] }
+  }
 
   // 진행률 = 학습자의 「한 것 표시」. 같은 칸 · 주차는 가장 늦은 표시가 지금 값
   const doneNow = new Map<string, boolean>()
@@ -103,7 +165,9 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   if (input.planAsOf) for (const w of alloc.weeks) {
     if (w.week >= weekNow) break
     for (const cell of w.checkDue) {
-      const startWeek = alloc.weeks.find((x) => x.cells.includes(cell))!
+      // 이 주기가 시작된 주 — 앞 주로 거슬러 가되 앞선 주기의 점검 주에서 멈춘다(같은 칸을 다시 계획한 경우)
+      let startWeek = w
+      for (let p = alloc.weeks.find((x) => x.week === startWeek.week - 1); p && p.cells.includes(cell) && !p.checkDue.includes(cell); p = alloc.weeks.find((x) => x.week === startWeek.week - 1)) startWeek = p
       const since = `${startWeek.startsOn}T00:00:00.000Z`
       const dueOn = new Date(Date.parse(`${w.startsOn}T00:00:00Z`) + 7 * DAY).toISOString().slice(0, 10)
       if (decided.has(`${cell}|${dueOn}`)) continue
@@ -119,7 +183,18 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const ordered = [...sheets].sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt))
   const lastSheet = ordered.at(-1)
   const changes = lastSheet && ordered.length > 1 ? { since: lastSheet.takenAt, cells: cellChanges(cellMap(records, new Date(Date.parse(lastSheet.takenAt) - 1).toISOString()), map) } : { since: null, cells: [] }
+  // 채울 칸이 굳은 계획과 달라졌는가 — 알리기만 하고, 계획은 학습자가 고를 때만 다시 만든다. 「그대로 두기」 를 고른 주 · 채울 칸 조합은 다시 묻지 않는다
+  let planChange: GoalReachView['planChange'] = null
+  if (frozen && !input.draft) {
+    const ahead = aheadOf(frozen), known = new Set(frozen.lines.filter(openIn(frozen, ahead)).map((l) => l.cell))
+    const pending = new Set(checkpoints.map((c) => c.cell)), inGap = new Set(gapCells)
+    const added = gapCells.filter((c) => !known.has(c) && !pending.has(c)), removed = [...ahead].filter((c) => !inGap.has(c))
+    const goalChanged = frozen.goalVersionId !== null && goal.versionId != null && frozen.goalVersionId !== goal.versionId
+    const key = `${weekNow}|${goal.versionId ?? ''}|${[...gapCells].sort().join(',')}`
+    if ((added.length || removed.length || goalChanged) && !(input.kept ?? []).includes(key)) planChange = { added, removed, goalChanged, key }
+  }
   return {
+    planFrozen: frozen !== null, planChange,
     asOf, stage: 'ready', map, current, targetScore: scoreTarget(target), gap,
     guidance: gap.order.map((g) => guidanceFor(g.cell, g.status, records, asOf)),
     lines, alloc, progress, outlook: view, replan: replanProposals(alloc, lastWeekRate),

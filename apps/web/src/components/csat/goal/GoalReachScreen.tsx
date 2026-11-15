@@ -27,8 +27,10 @@ const countText = (s: Pick<CellStatus, 'n' | 'correct'>) => (s.n === 0 ? '넣은
 const dayText = (iso: string) => new Date(iso).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' })
 const uuid = () => crypto.randomUUID()
 const box = 'rounded-md border border-[var(--line)] p-4'
-const btn = 'min-h-[44px] rounded-md border border-[var(--line)] px-4 text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
-const btnMain = `${btn} bg-[var(--p)] text-[var(--on-p,#fff)]`
+const btnBase = 'min-h-[44px] rounded-md border border-[var(--line)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
+const btn = `${btnBase} text-[var(--t1)]`
+// 주 단추 — 글자색을 하나만 둔다(두 글자색 클래스가 겹치면 어두운 바탕에 어두운 글자가 이긴다)
+const btnMain = `${btnBase} bg-[var(--p)] text-[var(--on-p,#fff)]`
 const field = 'min-h-[44px] rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const linkBox = 'inline-flex min-h-[44px] items-center rounded-md border border-[var(--line)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 
@@ -94,7 +96,9 @@ export function GoalReachScreen(props: Props) {
           <GapList view={view} />
           <Plan view={view} hasPlan={props.hasPlan} busy={busy}
             onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); setNotice('계획을 저장했어요. 고른 것이 기준이에요.') })}
-            onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })} />
+            onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })}
+            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); setNotice('바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 줄과 한 것 표시는 그대로예요.') })}
+            onKeep={() => run(async () => { const out = await post({ action: 'keep_plan' }); setView(out.view as GoalReachView); setNotice('지금 계획 그대로 둘게요.') })} />
           <Checkpoints view={view} busy={busy} onChoose={(cell, dueOn, kind, method) => run(async () => { const out = await post({ action: 'after_check', clientKey: uuid(), cell, dueOn, kind, ...(method ? { method } : {}) }); setView(out.view as GoalReachView); setNotice('고른 대로 계획에 반영했어요.') })} />
         </>
       )}
@@ -369,19 +373,36 @@ function GapList({ view }: { view: GoalReachView }) {
   )
 }
 
-function Plan({ view, hasPlan, busy, onSave, onDone }: { view: GoalReachView; hasPlan: boolean; busy: boolean; onSave: (choices: PlanChoice[], dailyBasics: boolean) => void; onDone: (cell: CellId, done: boolean) => void }) {
+function Plan({ view, hasPlan: hadPlan, busy, onSave, onDone, onRebuild, onKeep }: { view: GoalReachView; hasPlan: boolean; busy: boolean; onSave: (choices: PlanChoice[], dailyBasics: boolean) => void; onDone: (cell: CellId, done: boolean) => void; onRebuild: () => void; onKeep: () => void }) {
+  const hasPlan = hadPlan || view.planFrozen
+  // 굳은 계획에서 주기가 끝난 줄은 지난 주의 기록으로만 남는다 — 고치는 표에는 열려 있는 줄만 둔다
+  const lines = view.lines.filter((l) => !l.closed)
   const [draft, setDraft] = useState<Record<string, { method: MethodId; itemsPerWeek: number; included: boolean }>>(() => Object.fromEntries(view.lines.map((l) => [l.cell, { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }])))
   const [basics, setBasics] = useState(view.alloc ? view.alloc.basicsMinutes > 0 : false)
-  if (!view.alloc || view.lines.length === 0) return null
+  if (!view.alloc || (lines.length === 0 && !view.planChange && view.alloc.weeks.every((w) => w.cells.length === 0))) return null
   const a = view.alloc
-  const choices = (): PlanChoice[] => view.lines.map((l, i) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }; return { cell: l.cell, method: d.method, itemsPerWeek: d.itemsPerWeek, included: d.included, priority: i } })
+  const choices = (): PlanChoice[] => lines.map((l, i) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }; return { cell: l.cell, method: d.method, itemsPerWeek: d.itemsPerWeek, included: d.included, priority: i } })
   return (
     <section className={`${box} mt-6`} aria-labelledby="plan-h" data-testid="plan">
       <h2 id="plan-h" className="text-lg font-semibold">계획</h2>
-      <p className="mt-1 text-[var(--t2)]">분량은 예측이 아니라 계획 기준이에요(한 칸에 주당 {BASELINE.itemsPerWeek}문항 · {BASELINE.weeksPerCell}주 뒤 점검에서 시작). 연습은 앱 밖에서 해요. 방법과 분량은 바꿀 수 있고, 고른 것이 기준이 돼요.</p>
-      <table className="mt-3 w-full text-left">
+      <p className="mt-1 text-[var(--t2)]">분량은 예측이 아니라 계획 기준이에요(한 칸에 주당 {BASELINE.itemsPerWeek}문항 · {BASELINE.weeksPerCell}주 뒤 점검에서 시작). 연습은 앱 밖에서 해요. 방법과 분량은 바꿀 수 있고, 고른 것이 기준이 돼요.{hasPlan ? ' 저장한 계획은 내가 고치기 전에는 바뀌지 않아요 — 응답지를 넣거나 주가 바뀌어도 그대로예요.' : ''}</p>
+      {view.planChange && (
+        <div role="status" className="mt-3 rounded-md border border-[var(--line)] p-3" data-testid="plan-change">
+          <h3 className="font-semibold">{view.planChange.added.length + view.planChange.removed.length > 0 ? '채울 칸이 바뀌었어요' : '목표가 바뀌었어요'} — 계획을 고칠까요?</h3>
+          <ul className="mt-1 list-disc pl-5">
+            {view.planChange.added.length > 0 && <li data-testid="plan-change-added">계획에 없는 채울 칸: {view.planChange.added.map(cellName).join(', ')}</li>}
+            {view.planChange.removed.length > 0 && <li data-testid="plan-change-removed">계획에 있지만 지금은 안정인 칸: {view.planChange.removed.map(cellName).join(', ')}</li>}
+            {view.planChange.goalChanged && <li>목표를 바꿨어요</li>}
+          </ul>
+          <p className="mt-1 text-[var(--t2)]">고르기 전에는 계획이 바뀌지 않아요. 고치면 이번 주부터 다시 배분하고, 지난 주의 줄과 한 것 표시는 그대로 남아요.</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={btnMain} disabled={busy} onClick={onRebuild} data-testid="plan-rebuild">{view.planChange.added.length + view.planChange.removed.length > 0 ? '바뀐 칸에 맞춰 고치기' : '바뀐 목표에 맞춰 고치기'}</button>
+            <button type="button" className={btn} disabled={busy} onClick={onKeep} data-testid="plan-keep">지금 계획 그대로</button>
+          </div>
+        </div>)}
+      {lines.length > 0 && <table className="mt-3 w-full text-left">
         <thead><tr className="text-[var(--t2)]"><th scope="col" className="py-1 pr-3 font-normal">넣기</th><th scope="col" className="pr-3 font-normal">채울 칸</th><th scope="col" className="pr-3 font-normal">방법</th><th scope="col" className="pr-3 font-normal">자료</th><th scope="col" className="pr-3 font-normal">주당 문항</th><th scope="col" className="font-normal">확인</th></tr></thead>
-        <tbody>{view.lines.map((l) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }; const set = (p: Partial<typeof d>) => setDraft((prev) => ({ ...prev, [l.cell]: { ...d, ...p } })); return (
+        <tbody>{lines.map((l) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }; const set = (p: Partial<typeof d>) => setDraft((prev) => ({ ...prev, [l.cell]: { ...d, ...p } })); return (
           <tr key={l.cell} className="border-t border-[var(--line)] align-top" data-testid="plan-line" data-cell={l.cell}>
             <td className="py-2 pr-3"><input type="checkbox" className="h-5 w-5" aria-label={`${cellName(l.cell)} 계획에 넣기`} checked={d.included} onChange={(e) => set({ included: e.target.checked })} data-testid={`plan-include-${l.cell}`} /></td>
             <td className="pr-3">{cellName(l.cell)}{isListening(l.cell) && <span className="block text-[var(--t2)]" data-testid="listening-note">듣기 — 앱 밖에서 연습해요. 빼도 돼요.</span>}{a.unplaced.includes(l.cell) && <span className="block text-[var(--danger,#9C3A30)]">지금 시간으로는 배분하지 못했어요</span>}</td>
@@ -390,7 +411,7 @@ function Plan({ view, hasPlan, busy, onSave, onDone }: { view: GoalReachView; ha
             <td className="pr-3"><input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} /></td>
             <td>2주 뒤 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
-      </table>
+      </table>}
       <label className="mt-3 flex min-h-[44px] items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={basics} onChange={(e) => setBasics(e.target.checked)} data-testid="plan-basics" /> 기초(어휘 · 문장)를 매일 조금씩 — 하루 {BASELINE.dailyBasicsMinutes}분</label>
       <button type="button" className={`${btnMain} mt-2`} disabled={busy} onClick={() => onSave(choices(), basics)} data-testid="plan-save">{hasPlan ? '바꾼 계획 저장' : '이 계획으로 시작'}</button>
 
@@ -408,7 +429,7 @@ function Plan({ view, hasPlan, busy, onSave, onDone }: { view: GoalReachView; ha
           </div>)}
         {a.weeks.length > 0 && (
           <ol className="mt-2 grid grid-cols-1 gap-1 md:grid-cols-2">{a.weeks.filter((w) => w.cells.length > 0).map((w) => (
-            <li key={w.week} data-testid="week" className="border-b border-[var(--line)] py-1">{w.week}주차({w.startsOn}~): {w.cells.map(cellName).join(', ')} <span className="text-[var(--t2)]">· {w.minutes}분{w.checkDue.length ? ` · 점검 ${w.checkDue.length}칸` : ''}</span></li>))}</ol>)}
+            <li key={w.week} data-testid="week" data-week={w.week} data-cells={w.cells.join(' ')} className="border-b border-[var(--line)] py-1">{w.week}주차({w.startsOn}~){view.progress && w.week < view.progress.week ? ' · 지난 주' : ''}: {w.cells.map(cellName).join(', ')} <span className="text-[var(--t2)]">· {w.minutes}분{w.checkDue.length ? ` · 점검 ${w.checkDue.length}칸` : ''}</span></li>))}</ol>)}
         {hasPlan && view.progress && view.progress.cells.length > 0 && (
           <fieldset className="mt-3" data-testid="progress">
             <legend className="font-semibold">이번 주({view.progress.week}주차) 한 것 표시 — {view.progress.planned}칸 중 {view.progress.done}칸</legend>

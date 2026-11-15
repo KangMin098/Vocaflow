@@ -51,6 +51,8 @@ export interface PlanLine {
   source: 'baseline' | 'learner'
   /** 학습자가 뺀 칸은 계획에 넣지 않는다(목록에는 남는다) */
   included: boolean
+  /** 주기가 끝나 더 배분하지 않는 줄 — 지난 주의 기록으로만 남는다(굳은 계획) */
+  closed?: boolean
 }
 export interface PlanChoice {
   cell: CellId
@@ -63,7 +65,7 @@ export interface PlanChoice {
 export interface PlanGoal { targetDate: string; weeklyMinutes: number; dailyBasics: boolean }
 
 /** 채울 칸 → 운영 기준량 계획 줄, 그 위에 학습자가 고른 것을 덮는다. 잘못된 방법 · 분량은 무시한다 */
-export function planLines(order: GapCell[], choices: PlanChoice[] = []): PlanLine[] {
+export function planLines(order: Pick<GapCell, 'cell'>[], choices: PlanChoice[] = []): PlanLine[] {
   const byCell = new Map(choices.map((c) => [c.cell, c]))
   const lines = order.map((g, i): { line: PlanLine; rank: number } => {
     const ch = byCell.get(g.cell)
@@ -102,27 +104,30 @@ export const weeksBetween = (asOf: string, targetDate: string): number => Math.m
 /**
  * 주차 배분 — 순서대로, 주마다 시간이 남는 만큼 칸을 동시에 진행한다. 한 칸은 weeks 주 동안 이어지고 끝난 주에 점검이 걸린다.
  * 한 칸의 주당 분이 주간 시간 전체보다 크면 그 칸은 배분하지 못한다(분량을 줄이는 선택지가 뜬다).
+ * opts(굳은 계획을 이번 주부터 다시 배분할 때): startWeek = asOf 가 속한 주의 번호(주차 번호를 이어 간다) ·
+ *   weeksOverride = 이미 진행 중인 칸의 남은 주 수(주기를 처음부터 다시 시작하지 않는다). closed 줄은 배분하지 않는다.
  */
-export function allocate(lines: PlanLine[], goal: PlanGoal, asOf: string, canLowerTarget: boolean): Allocation {
+export function allocate(lines: PlanLine[], goal: PlanGoal, asOf: string, canLowerTarget: boolean, opts: { startWeek?: number; weeksOverride?: Record<string, number> } = {}): Allocation {
   const weeksAvailable = weeksBetween(asOf, goal.targetDate)
   const basicsMinutes = goal.dailyBasics ? BASELINE.dailyBasicsMinutes * 7 : 0
   const capacity = Math.max(0, goal.weeklyMinutes - basicsMinutes)
   const start = Date.parse(`${dateOnly(asOf)}T00:00:00Z`)
-  const weeks: WeekSlot[] = Array.from({ length: weeksAvailable }, (_, i) => ({ week: i + 1, startsOn: new Date(start + i * 7 * DAY).toISOString().slice(0, 10), cells: [], minutes: 0, checkDue: [] }))
-  const todo = lines.filter((l) => l.included)
+  const weeks: WeekSlot[] = Array.from({ length: weeksAvailable }, (_, i) => ({ week: i + (opts.startWeek ?? 1), startsOn: new Date(start + i * 7 * DAY).toISOString().slice(0, 10), cells: [], minutes: 0, checkDue: [] }))
+  const todo = lines.filter((l) => l.included && !l.closed)
+  const span = (l: PlanLine) => Math.max(1, opts.weeksOverride?.[l.cell] ?? l.weeks)
   const placed: CellId[] = [], unplaced: CellId[] = []
   for (const line of todo) {
-    const need = minutesPerWeekOf(line)
+    const need = minutesPerWeekOf(line), len = span(line)
     let at = -1
-    for (let w = 0; w + line.weeks <= weeks.length; w++) {
-      if (weeks.slice(w, w + line.weeks).every((s) => s.minutes + need <= capacity)) { at = w; break }
+    for (let w = 0; w + len <= weeks.length; w++) {
+      if (weeks.slice(w, w + len).every((s) => s.minutes + need <= capacity)) { at = w; break }
     }
     if (at < 0) { unplaced.push(line.cell); continue }
-    for (let w = at; w < at + line.weeks; w++) { weeks[w].cells.push(line.cell); weeks[w].minutes += need }
-    weeks[at + line.weeks - 1].checkDue.push(line.cell)
+    for (let w = at; w < at + len; w++) { weeks[w].cells.push(line.cell); weeks[w].minutes += need }
+    weeks[at + len - 1].checkDue.push(line.cell)
     placed.push(line.cell)
   }
-  const totalNeed = todo.reduce((s, l) => s + minutesPerWeekOf(l) * l.weeks, 0)
+  const totalNeed = todo.reduce((s, l) => s + minutesPerWeekOf(l) * span(l), 0)
   const maxLine = todo.reduce((m, l) => Math.max(m, minutesPerWeekOf(l)), 0)
   const short = unplaced.length > 0
   return {
@@ -143,7 +148,7 @@ export function allocate(lines: PlanLine[], goal: PlanGoal, asOf: string, canLow
 export function weeklyProgress(lines: PlanLine[], alloc: Allocation, week: number, solvedByCell: Record<string, number>, countable: (cell: CellId) => boolean = () => true): { planned: number; done: number; rate: number | null; byCell: { cell: CellId; planned: number; done: number }[] } {
   const slot = alloc.weeks.find((w) => w.week === week)
   // countable = 앱에서 풀 문항이 있는 칸만 진행률에 넣는다(듣기는 음원이 없어 앱에서 풀 수 없다 — 못 한 것으로 세지 않는다)
-  const byCell = (slot?.cells ?? []).filter(countable).map((cell) => { const line = lines.find((l) => l.cell === cell)!; return { cell, planned: line.itemsPerWeek, done: Math.min(solvedByCell[cell] ?? 0, line.itemsPerWeek) } })
+  const byCell = (slot?.cells ?? []).filter(countable).map((cell) => { const planned = lines.find((l) => l.cell === cell)?.itemsPerWeek ?? BASELINE.itemsPerWeek; return { cell, planned, done: Math.min(solvedByCell[cell] ?? 0, planned) } })
   const planned = byCell.reduce((s, c) => s + c.planned, 0), done = byCell.reduce((s, c) => s + c.done, 0)
   return { planned, done, rate: planned ? done / planned : null, byCell }
 }
