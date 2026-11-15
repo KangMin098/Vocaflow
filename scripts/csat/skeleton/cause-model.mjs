@@ -40,7 +40,7 @@ export const DEFAULT_MIN_N = 8
 
 /** 근거 한 건의 세기 */
 export function evidenceStrength(e, minN = DEFAULT_MIN_N) {
-  if (e.kind === 'direct') return { ...e, strength: e.z <= -1.64 ? 'strong' : e.z <= -0.84 ? 'moderate' : 'none', p: null }
+  if (e.kind === 'direct') { const zc = e.zCut ?? { strong: -1.64, moderate: -0.84 }; return { ...e, strength: e.z <= zc.strong ? 'strong' : e.z <= zc.moderate ? 'moderate' : 'none', p: null } }
   if (!(e.n >= (e.minN ?? minN))) return { ...e, strength: 'insufficient', p: null, excess: e.n ? +(e.k / e.n - e.p0).toFixed(3) : null }
   const p = binomTail(e.k, e.n, e.p0)
   const cut = e.alpha ?? STRENGTH // 근거 종류가 자기 문턱을 가질 수 있다(P · D 는 여러 원인을 한꺼번에 검정하므로 더 엄격)
@@ -126,7 +126,12 @@ export function trapEvidence(wrongAnswers, baseline = {}, { defaultP0 = 0.25, by
 //   · 대조 미니 문항은 틀렸을 때 고른 오답의 「틀린 방식」(mode)으로 J3 과 J2/J4 를 가른다 — mode 는 판정자 일치 κ 0.715 로 통과한 칸이다(300선지 시험).
 // 문턱: P · D 는 한 번에 원인 열 개 안팎을 함께 검정한다. 원인마다 0.20 을 쓰면 신호가 없는 학습자 셋 중 둘에게 「가능성 있음」 이 하나씩 뜬다(합성 확인 68%).
 //   → 강함 0.01 · 중간 0.05(원인 10개를 함께 볼 때 「가능성 높음」 이상 오경보가 10% 아래가 되도록).
+// **잠정값** — 합성 응답지에서 정했다. 실제 학습자 응답이 모이면 다시 정한다(기준 0.15 · 0.20 도 같다).
 export const PD_ALPHA = { strong: 0.01, moderate: 0.05 }
+// 화면 기준(2026-11-15 사용자 확정): 「가능성 높음」 이상만 학습자에게 원인으로 낸다. 근거는 회차를 넘어 누적한다(한 번의 오답 확인으로 판정하지 않는다).
+export const SCREEN_VERDICTS = ['confirmed', 'likely']
+// 직접 진단을 P · D 와 함께 쓸 때의 문턱(잠정) — 진단 다섯 개를 한꺼번에 보므로 강함 z ≤ −2.33(0.01) · 중간 z ≤ −1.64(0.05)
+export const DIRECT_Z_STRICT = { strong: -2.33, moderate: -1.64 }
 export const P_DEFAULTS = { slip: 0.15, hintBase: 0.2, miniMinN: 4, hintMinN: 3, confMinN: 5 }
 export const HINT_CAUSE = { 1: 'X3', 2: 'J1', 3: 'K1', 4: 'P1' } // 5단계는 relation 으로: logic → D2 · main → D3 · abstract → D4
 // 대조 문항을 틀렸을 때, 고른 오답의 「틀린 방식」(트랙 A trap-families-2 의 mode 칸)이 가리키는 원인.
@@ -148,6 +153,8 @@ export function followupEvidence(records, opts = {}) {
     if (m.vocab) add(m.vocab.deep ? 'K2' : 'K1', 'p_mini', !m.vocab.ok, o.slip, o.miniMinN)
     if (m.sentence) { add('P1', 'p_mini', !m.sentence.ok, o.slip, o.miniMinN); if (m.sentence.grammar) add('K3', 'p_mini', !m.sentence.ok, o.slip, o.miniMinN) }
     if (m.locus) add('J1', 'p_mini', !m.locus.ok, o.slip, o.miniMinN)
+    if (m.ref) add('D1', 'p_mini', !m.ref.ok, o.slip, o.miniMinN) // 지칭 미니 문항(MINI_SPEC_ref-stem)
+    if (m.stem) add('X1', 'p_mini', !m.stem.ok, o.slip, o.miniMinN) // 발문 미니 문항
     if (m.contrast) for (const cause of CONTRAST_CAUSES) add(cause, 'p_mini', !m.contrast.ok && (MODE_CAUSE[m.contrast.mode] ?? []).includes(cause), o.slip / 2, o.miniMinN)
     if (r.hint) {
       const last = r.hint.relation === 'main' ? 'D3' : r.hint.relation === 'abstract' ? 'D4' : 'D2'

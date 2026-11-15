@@ -2,7 +2,7 @@
 // 오답 후속 확인(P) · 설계형 문항(D) 근거 · 오답 확인 문항 선정 규칙.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { designedEvidence, designedItemsNeeded, followupEvidence, judgeCauses } from '../cause-model.mjs'
+import { designedEvidence, designedItemsNeeded, DIRECT_Z_STRICT, evidenceStrength, followupEvidence, judgeCauses, SCREEN_VERDICTS } from '../cause-model.mjs'
 import { selectFollowups } from '../followup-select.mjs'
 
 const ok = { vocab: { ok: true }, sentence: { ok: true }, locus: { ok: true } }
@@ -78,4 +78,19 @@ test('오답 확인 문항 선정 — 5~8개 · 필요 칸 우선 · 과제당 2
   assert.deepEqual(ids, [...ids].sort((a, b) => a - b))
   // 오답이 적으면 있는 만큼
   assert.equal(selectFollowups([w(31, 'R4', 3), w(32, 'R4', 3), w(33, 'R4', 3)], {}).length, 3)
+})
+
+test('지칭 · 발문 미니 문항 → 지시 추적 · 발문 요구 확인 / 화면 기준은 가능성 높음 이상', () => {
+  const r = (refOk, stemOk) => ({ confidence: 'half', minis: { ...ok, ref: { ok: refOk }, ...(stemOk === undefined ? {} : { stem: { ok: stemOk } }) } })
+  const { evidence } = followupEvidence([r(false, false), r(false), r(false), r(false), r(true)])
+  const out = Object.fromEntries(judgeCauses(evidence, ['D1', 'X1']).map((o) => [o.cause, o.verdict]))
+  assert.equal(out.D1, 'likely', '지칭 미니 5번 중 4번 틀림')
+  assert.equal(out.X1, 'undetermined', '발문 미니는 만들 수 있는 문항이 한 번뿐 — 표본 부족')
+  assert.ok(SCREEN_VERDICTS.includes(out.D1) && !SCREEN_VERDICTS.includes('possible'))
+})
+
+test('직접 진단 — 다른 근거와 함께 볼 때는 엄격한 문턱을 줄 수 있다', () => {
+  assert.equal(evidenceStrength({ cause: 'K1', kind: 'direct', z: -1.8 }).strength, 'strong')
+  assert.equal(evidenceStrength({ cause: 'K1', kind: 'direct', z: -1.8, zCut: DIRECT_Z_STRICT }).strength, 'moderate')
+  assert.equal(evidenceStrength({ cause: 'K1', kind: 'direct', z: -2.5, zCut: DIRECT_Z_STRICT }).strength, 'strong')
 })
