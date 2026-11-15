@@ -26,6 +26,7 @@ import path from 'node:path'
 
 import { splitSentences } from '../../src/lib/csat/passage-skeleton'
 import { arg, serviceDb, writeJson } from '../csat-lecture/env.mts'
+import { byIdChunks, keysetAll } from '../csat-lecture/keyset.mts'
 
 const out = path.resolve(arg('out') ?? '')
 if (!arg('out')) throw new Error('--out 이 필요하다')
@@ -34,17 +35,8 @@ const db = await serviceDb()
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- supabase 질의 빌더의 제네릭이 표마다 달라 좁힐 수 없다
 async function all<T>(table: string, cols: string, order: string[], filter?: (q: any) => any): Promise<T[]> {
-  const rows: T[] = []
-  for (let from = 0; ; from += 1000) {
-    let q = db.from(table).select(cols)
-    if (filter) q = filter(q)
-    for (const o of order) q = q.order(o)
-    const { data, error } = await q.range(from, from + 999)
-    if (error) throw new Error(`${table}: ${error.message}`)
-    rows.push(...((data ?? []) as T[]))
-    if (!data || data.length < 1000) break
-  }
-  return rows
+  // 고유 키(order 의 첫 열 = 그 표의 기본 키) 커서로 끝까지 읽는다
+  return keysetAll<T>(db, table, cols, order[0], filter)
 }
 
 // ── 낱말군 목록 ─────────────────────────────────────────────
@@ -145,7 +137,7 @@ type Exam = { id: string; kind: string; year: number; grade: number | null; labe
 type Cell = { item_id: string; primary_task: string; level: number | null; section: string }
 const items = await all<Item>('csat_items', 'id,exam_id,no,type_id,stem,passage,choices', ['id'])
 const exams = new Map((await all<Exam>('csat_exams', 'id,kind,year,grade,label', ['id'])).map((e) => [e.id, e]))
-const cells = new Map((await all<Cell>('csat_skeleton_item_map', 'item_id,primary_task,level,section', ['item_id'], (q) => q.eq('section', 'reading'))).map((c) => [c.item_id, c]))
+const cells = new Map((await byIdChunks<Cell>(db, 'csat_skeleton_item_map', 'item_id,primary_task,level,section', 'item_id', items.map((i) => i.id), (q) => q.eq('section', 'reading').order('item_id'))).map((c) => [c.item_id, c]))
 const kindOf = (it: Item) => { const e = exams.get(it.exam_id); return !e ? 'unknown' : e.kind === 'hakpyeong' ? `hakpyeong_g${e.grade ?? '?'}` : e.kind }
 const isKice = (it: Item) => { const k = exams.get(it.exam_id)?.kind; return k === 'suneung' || k === 'mock' }
 

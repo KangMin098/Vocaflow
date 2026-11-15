@@ -134,7 +134,8 @@ describe('gradeSentence', () => {
 })
 
 // ── 서버 함수 — 조회 실패를 「재료 없음」 으로 삼키지 않는다 · 밖으로 정답이 나가지 않는다 ──
-function fakeDb(tables: Record<string, { data?: unknown[]; error?: { message: string } }>) {
+// held = 보류 중인 시험 id(판정 RPC 가 돌려줄 것) · 'fail' 이면 판정 RPC 가 실패한다
+function fakeDb(tables: Record<string, { data?: unknown[]; error?: { message: string } }>, held: string[] | 'fail' = []) {
   const calls: string[] = []
   const builder = (table: string) => {
     const b: Record<string, unknown> = {}
@@ -142,7 +143,12 @@ function fakeDb(tables: Record<string, { data?: unknown[]; error?: { message: st
     b.limit = async () => { calls.push(table); const t = tables[table] ?? { data: [] }; return t.error ? { data: null, error: t.error } : { data: t.data ?? [], error: null } }
     return b
   }
-  return { db: { from: (t: string) => builder(t) } as never, calls }
+  const rpc = async (fn: string, args: { p_exams?: string[] }) => {
+    calls.push(fn)
+    if (held === 'fail') return { data: null, error: { message: 'gate down' } }
+    return { data: (args.p_exams ?? []).filter((e) => held.includes(e)), error: null }
+  }
+  return { db: { from: (t: string) => builder(t), rpc } as never, calls }
 }
 
 describe('server', () => {
@@ -160,7 +166,27 @@ describe('server', () => {
     const s = fakeDb({ csat_check_material: { data: mats }, csat_cause_probe: { data: [probe('A#1')] }, csat_item_analyses: { data: [{ item_id: 'A#1', version: 4 }, { item_id: 'A#1', version: 2 }] } })
     const g = await gradeCheck(s.db, { tool: 'sentence_check', setId: 'sentence-R3-L2-1', responses: [{ ref: mats[0].material_id, choice: 3 }] })
     expect(g).toMatchObject({ status: 'ok', value: { status: 'ok', fact: { asked: 1, correct: 1 } } })
-    expect(s.calls).toEqual(['csat_check_material', 'csat_cause_probe', 'csat_item_analyses'])
+    expect(s.calls).toEqual(['csat_check_material', 'csat_cause_probe', 'csat_ec_embargoed_exams', 'csat_item_analyses'])
+  })
+  it('보류 관문 — 보류 시험의 문항에서 나온 문장은 내지도 채점하지도 않는다 · 판정 실패면 error(닫힘)', async () => {
+    const mats = [sent(1, 'A#1|sentence|-'), sent(2, 'B#2|sentence|-')]
+    const tables = { csat_check_material: { data: mats }, csat_cause_probe: { data: [probe('A#1'), probe('B#2')] }, csat_item_analyses: { data: [{ item_id: 'A#1', version: 4 }, { item_id: 'B#2', version: 4 }] } }
+    // 보류 없음 — 두 문장 모두
+    const open = await loadCheckSet(fakeDb(tables).db, 'sentence_check', 'sentence-R3-L2-1')
+    expect(open).toMatchObject({ status: 'ok', value: { items: [{ itemId: 'A#1' }, { itemId: 'B#2' }] } })
+    // 시험 A 보류 — A 의 문장은 화면 투영에 없고, 그 문장에 대한 응답은 채점하지 않는다(invalid)
+    const part = await loadCheckSet(fakeDb(tables, ['A']).db, 'sentence_check', 'sentence-R3-L2-1')
+    expect(part.status === 'ok' && part.value?.tool === 'sentence_check' ? part.value.items.map((i) => i.itemId) : null).toEqual(['B#2'])
+    expect(JSON.stringify(part)).not.toContain('A#1')
+    const graded = await gradeCheck(fakeDb(tables, ['A']).db, { tool: 'sentence_check', setId: 'sentence-R3-L2-1', responses: [{ ref: mats[0].material_id, choice: 3 }] })
+    expect(graded).toEqual({ status: 'ok', value: { status: 'invalid' } })
+    // 묶음의 모든 문장이 보류 시험 것이면 재료 없음(분석 판본도 읽지 않는다)
+    const all = fakeDb(tables, ['A', 'B'])
+    expect(await loadCheckSet(all.db, 'sentence_check', 'sentence-R3-L2-1')).toEqual({ status: 'ok', value: null })
+    expect(all.calls).not.toContain('csat_item_analyses')
+    // 판정 실패 — 닫힌다
+    expect((await loadCheckSet(fakeDb(tables, 'fail').db, 'sentence_check', 'sentence-R3-L2-1')).status).toBe('error')
+    expect((await gradeCheck(fakeDb(tables, 'fail').db, { tool: 'sentence_check', setId: 'sentence-R3-L2-1', responses: [] })).status).toBe('error')
   })
   it('조회가 실패하면 error — 빈 묶음으로 삼키지 않는다', async () => {
     const bad = { error: { message: 'boom' } }
@@ -168,6 +194,16 @@ describe('server', () => {
     expect((await gradeCheck(fakeDb({ csat_check_material: bad }).db, { tool: 'speed_check', setId: 'speed-set-1', responses: [] })).status).toBe('error')
     expect((await gradeCheck(fakeDb({ csat_check_material: { data: [sent(1, 'A#1|sentence|-')] }, csat_cause_probe: bad }).db, { tool: 'sentence_check', setId: 'sentence-R3-L2-1', responses: [] })).status).toBe('error')
     expect((await listCheckSets(fakeDb({ csat_check_material: bad }).db, 'vocab_check')).status).toBe('error')
+  })
+  it('listCheckSets — 기준별 묶음: 그 기준용 묶음이 있으면 그것만 · 없으면 공통 묶음만 · 기본(평가원)에는 다른 기준용이 섞이지 않는다', async () => {
+    const rows = [speed(1), speed(2, { set_id: 'speed-set-g1-1', material_id: 'rs|g1a' }), speed(3, { set_id: 'speed-set-g1-2', material_id: 'rs|g1b' })]
+    const ids = async (basis?: 'kice' | 'hakpyeong_g1' | 'hakpyeong_g2') => {
+      const r = await listCheckSets(fakeDb({ csat_check_material: { data: rows } }).db, 'speed_check', basis)
+      return r.status === 'ok' ? r.value.map((x) => x.setId) : null
+    }
+    expect(await ids()).toEqual(['speed-set-1'])
+    expect(await ids('hakpyeong_g1')).toEqual(['speed-set-g1-1', 'speed-set-g1-2'])
+    expect(await ids('hakpyeong_g2')).toEqual(['speed-set-1'])
   })
   it('listCheckSets — 열린 묶음과 문항 수', async () => {
     const r = await listCheckSets(fakeDb({ csat_check_material: { data: [...VOCAB, vocab(1, 'c1k', { set_id: 'vocab-set-2', material_id: 'vc|c1k|z' })] } }).db, 'vocab_check')

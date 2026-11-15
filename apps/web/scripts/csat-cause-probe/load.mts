@@ -51,6 +51,12 @@ const filled = (JSON.parse(fs.readFileSync(path.join(work, 'filled.json'), 'utf8
 const db = await serviceDb()
 // 지금 발행 판본 — 문항 페이지가 읽는 것과 같은 값(csat_item_analyses 의 published 가운데 가장 큰 version)
 const ids = [...new Set(filled.map((r) => r.item.item_id))]
+// 보류 관문(S14) — 보류 중인 시험의 문항에는 미니 문항 · 단서를 싣지 않는다. 판정을 못 하면 멈춘다
+{
+  const held = await db.rpc('csat_ec_embargoed_exams', { p_exams: [...new Set(ids.map((x) => x.split('#')[0]))] })
+  if (held.error || !Array.isArray(held.data)) throw new Error(`보류 판정 실패: ${held.error?.message ?? '배열이 아님'}`)
+  if (held.data.length) throw new Error(`보류 중인 시험의 문항은 싣지 않는다: ${held.data.join(', ')}`)
+}
 const current = new Map<string, number | null>()
 for (let i = 0; i < ids.length; i += 100) {
   const r = await db.from('csat_item_analyses').select('item_id, version').eq('status', 'published').in('item_id', ids.slice(i, i + 100)).limit(5000)
