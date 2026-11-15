@@ -3261,7 +3261,31 @@
         "error_code": "moderation_blocked",
         "request_id": "8bbf9ad0-0e2f-995e-bb1e-a6501b0413aa",
         "prompt": "Use case: illustration-story. Create an original finished full-bleed vertical2:3 literary book cover at1024x1536. Landscape-only scene: a winding yellow brick road runs through lush flowering fields toward a distant city of emerald-green towers, under a spacious luminous blue sky and soft clouds. No people, no animals, no characters, no objects associated with any screen adaptation. Refined original editorial gouache illustration with tactile printed grain and beautiful layered shapes, rich emerald green, warm golden yellow, gentle sky blue and pale cream. Integrate large elegant literary serif typography into intentional negative space. Exact title: \"THE WONDERFUL WIZARD OF OZ\". Exact author: \"L. FRANK BAUM\". Render all words correctly, balanced into readable lines, generous safe margins. No other text. Flat cover artwork fills canvas, no mockup, no publisher logo, no watermark. Entirely original environmental illustration; do not imitate any existing edition, film or adaptation imagery.",
-        "existing_cover_policy": "Preserve original catalog cover; no retry or silent API fallback"
+        "existing_cover_policy": "Preserve original catalog cover while the authorized CLI/API fallback is blocked by API credits",
+        "current_blocker": "CLI API account has no credits remaining",
+        "cli_fallback": {
+          "authorized_on": "2026-11-15",
+          "attempted_on": "2026-11-15",
+          "authorization": "User explicitly selected CLI/API alternative generation in this conversation",
+          "tool": "bundled imagegen CLI",
+          "model": "gpt-image-2",
+          "size": "1024x1536",
+          "quality": "high",
+          "outcome": "blocked_no_credits",
+          "output_created": false,
+          "attempts": [
+            {
+              "configuration": "existing project environment",
+              "http_status": 401,
+              "error": "Incorrect API key"
+            },
+            {
+              "configuration": "existing image pipeline",
+              "http_status": 429,
+              "error": "No credits remaining"
+            }
+          ]
+        }
       }
     ]
   }
