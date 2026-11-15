@@ -14,9 +14,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { arg, serviceDb } from '../csat-lecture/env.mts'
 import { REQUIRED_VOTES } from '../../src/lib/csat/cause-probe/availability'
-import { CLOSED_KINDS, type ProbeKind } from '../../src/lib/csat/cause-probe/build'
+import { CLOSED_KINDS, EVIDENCE_IS_ANSWER_TYPES, HINT_MIN_STEPS, trimLeakyHint, type ProbeKind } from '../../src/lib/csat/cause-probe/build'
 
-type Rec = { id: string; group: string; what: 'mini' | 'hint'; kind: string; mini?: { stem: string; options: string[]; answer: number; target?: Record<string, unknown> }; steps?: { n: number; text: string }[]; flags?: Record<string, unknown>; stem_sampled?: boolean; item: { item_id: string; type: string; analysis_version?: number | null } }
+type Rec = { id: string; group: string; what: 'mini' | 'hint'; kind: string; mini?: { stem: string; options: string[]; answer: number; target?: Record<string, unknown> }; steps?: { n: number; text: string }[]; flags?: Record<string, unknown>; stem_sampled?: boolean; item: { item_id: string; type: string; analysis_version?: number | null; choices?: unknown[]; answer?: number | null } }
 const need = (k: string) => { const v = arg(k); if (!v) throw new Error(`--${k} 이 필요하다`); return v }
 const root = path.resolve(need('dir'))
 const work = path.join(root, need('work'))
@@ -96,7 +96,16 @@ for (const r of filled) {
   if (r.what === 'hint') {
     let steps = (r.steps ?? []).map((s) => ({ n: s.n, text: s.text }))
     if (GIST.has(r.item.type) && steps.length > 4) { steps = steps.slice(0, 4); flags.last_step = 4; flags.relation = null; flags.truncated_from = 5 }
-    if (steps.length !== 4 && steps.length !== 5) { skip('hint — 단계 수'); continue }
+    // probe-4: 근거 문장이 곧 정답인 유형은 3단계까지 · 그 밖은 마지막 단계가 정답 선지를 다시 말하면 버린다(검수 꾸러미에서 이미 걸렀어도 한 번 더)
+    // (옛 판 probe-3 묶음을 다시 실을 때는 손대지 않는다 — 이미 실린 행을 바꾸지 않게)
+    if (rev === 'probe-3') { /* 옛 규칙 그대로 */ }
+    else if (EVIDENCE_IS_ANSWER_TYPES.has(String(r.item.type)) && steps.length > 3) { flags.truncated_from = steps.length; steps = steps.slice(0, 3); flags.last_step = 3; flags.relation = null }
+    else {
+      const correct = Array.isArray(r.item.choices) && typeof r.item.answer === 'number' ? String(r.item.choices[r.item.answer - 1] ?? '') : ''
+      const t = trimLeakyHint(steps, correct)
+      if (t.trimmedFrom != null) { steps = t.steps; flags.auto_trimmed_from = t.trimmedFrom; flags.last_step = steps.length; if (t.trimmedFrom === 5) flags.relation = null }
+    }
+    if (steps.length < (rev === 'probe-3' ? 4 : HINT_MIN_STEPS) || steps.length > 5) { skip('hint — 단계 수'); continue }
     content = { steps, last_step: steps.length }
   } else {
     // 화면 · 채점에 쓰는 것만 — 글 채우기 지시문(want · flag · dictionary)과 본 문항 해설 메모(howToReject)는 싣지 않는다

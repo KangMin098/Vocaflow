@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { arg, writeJson } from '../csat-lecture/env.mts'
+import { trimLeakyHint } from '../../src/lib/csat/cause-probe/build'
 
 const cmd = process.argv[2]
 if (!arg('dir')) throw new Error('--dir 이 필요하다')
@@ -54,7 +55,11 @@ function pack() {
         const steps = (o.steps as { n: number; text: string }[] | undefined) ?? []
         if (steps.length !== t.last_step || steps.some((s) => typeof s.text !== 'string' || !s.text.trim())) { drop('hint — 형식'); continue }
         const relation = typeof o.relation === 'string' && RELS.includes(o.relation) ? o.relation : null
-        recs.push({ id: t.id, group: t.group, what: 'hint', kind, steps: steps.map((s) => ({ n: s.n, text: s.text.trim() })), flags: { last_step: t.last_step, relation }, item: t.item })
+        // probe-4 자동 거르기 — 마지막 단계가 정답 선지를 다시 말하면 검수에 보내기 전에 그 단계를 버린다
+        const correct = Array.isArray(t.item.choices) && typeof t.item.answer === 'number' ? String((t.item.choices as unknown[])[t.item.answer - 1] ?? '') : ''
+        const trimmed = trimLeakyHint(steps.map((s) => ({ n: s.n, text: s.text.trim() })), correct)
+        if (trimmed.trimmedFrom != null) dropped['hint — 마지막 단계 자동 제외(정답 선지와 겹침)'] = (dropped['hint — 마지막 단계 자동 제외(정답 선지와 겹침)'] ?? 0) + 1
+        recs.push({ id: t.id, group: t.group, what: 'hint', kind, steps: trimmed.steps, flags: { last_step: trimmed.steps.length, relation: trimmed.trimmedFrom === 5 ? null : relation, ...(trimmed.trimmedFrom != null ? { auto_trimmed_from: trimmed.trimmedFrom } : {}) }, item: t.item })
         continue
       }
       const options = o.options as string[] | undefined
