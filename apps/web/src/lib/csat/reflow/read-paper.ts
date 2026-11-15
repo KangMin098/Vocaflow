@@ -10,7 +10,7 @@
 // 그 그림은 이 탭의 메모리에만 둔다 — 기기에 남기는 것은 글과 해시뿐이다(C7).
 
 import { detectAnchors, examIdFromText } from './detect'
-import { MARK_LINE_MIN, fragsOfContent, hlinesOfOps } from './pdf-frags'
+import { MARK_LINE_MIN, fragsOfContent, hlinesOfOps, restoreSoftHyphens } from './pdf-frags'
 import { CROP_PAD, CROP_PAD_TOP, CROP_SCALE, cropRects, markerKindOf, paperMarks, type CropRect, type MarkerKind } from './paper-marks'
 import { REFLOW_VERSION, VISUAL_PAPER_TYPES, reflowExam } from './reflow'
 import { printedBounds, previewRect } from './crop-preview'
@@ -104,7 +104,9 @@ async function framesOf(doc: PdfDoc): Promise<PageFrags[]> {
     const lines = hlinesOfOps(ops, OPS)
     // 밑줄 위치용(4pt) — 같은 변환 · 최소 폭만 다르다. 빈칸 복원은 위 lines(12pt) 그대로
     const markLines = hlinesOfOps(ops, OPS, MARK_LINE_MIN)
-    pages.push({ p, w: vp.width, h: vp.height, frags: fragsOfContent(content.items), lines, markLines })
+    // 학력평가 문제지는 낱말 속 붙임표를 U+00AD 로 그리고 글자층은 그것을 버린다 — 글리프에서 되살린다(없으면 받은 그대로 · S19)
+    const items = restoreSoftHyphens(content.items, ops, OPS).items
+    pages.push({ p, w: vp.width, h: vp.height, frags: fragsOfContent(items), lines, markLines })
   }
   return pages
 }

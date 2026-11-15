@@ -50,6 +50,8 @@ const COL = path.join(DIR, 'columns2')
 const require = createRequire(import.meta.url)
 const pdfjsRoot = path.dirname(require.resolve('pdfjs-dist/package.json')).split(path.sep).join('/')
 const { getDocument, OPS } = await import('pdfjs-dist/legacy/build/pdf.mjs')
+// 붙임표 복원은 화면 코드(TypeScript)와 한 벌이다 — 형 선언만 지우면 되는 파일이라 Node 23.6+ 는 그대로 읽고, 그 아래 판은 `npx tsx` 로 돌린다
+const { restoreSoftHyphens } = await import('../../apps/web/src/lib/csat/reflow/pdf-frags.ts')
 
 async function openPdf(file) {
   const data = new Uint8Array(fs.readFileSync(path.join(SRC, file)))
@@ -144,7 +146,10 @@ async function columnText(file) {
     const page = await doc.getPage(p)
     const { width, height } = page.getViewport({ scale: 1 })
     const tc = await page.getTextContent()
-    const extracted = tc.items
+    // 학평 문제지는 낱말 속 붙임표를 부드러운 붙임표(U+00AD)로 그리고 글자층은 그것을 버린다(thirteen-year-old → thirteenyearold).
+    // 화면의 글 읽기와 **같은 함수**로 글리프에서 되살린다(2026-11-16 S19 — 줄 끝은 되살리지 않는다 · 없으면 받은 그대로).
+    const operators = await page.getOperatorList()
+    const extracted = restoreSoftHyphens(tc.items, operators, OPS).items
       .filter((i) => typeof i.str === 'string' && i.str.length)
       .map((i) => ({ str: i.str, x: i.transform[4], y: i.transform[5], w: i.width ?? 0 }))
       // 쪽 머리말(«고 3 영어 영역»·구분선)과 꼬리말(쪽 번호)은 위·아래 띠에만 있다. 줄로 거르면
@@ -154,7 +159,6 @@ async function columnText(file) {
       .filter((i) => i.y / height <= 0.86 && i.y / height >= 0.09)
     // A drawn blank can fill the rest of a line and end at a full stop. In that
     // case the old gap heuristic has no following word from which to infer it.
-    const operators = await page.getOperatorList()
     const items = visibleBlankText(operators, OPS, extracted, { width })
     items.push(...blankRuleItems(operators, OPS, items, { width, height }).filter((b) => inBlankQuestion(b, items, width)))
     const mid = width / 2
