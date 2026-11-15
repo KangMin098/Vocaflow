@@ -166,6 +166,36 @@ function stripComments(src: string): string {
   return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
 }
 
+/**
+ * **학습자 가드** — 로그인 필요 + 본인 자료만(공개가 아니다). 이 목록의 라우트는 PUBLIC 에 넣지 않는다.
+ * 통과 조건(아래 테스트가 소스에서 확인한다):
+ *   1. 내보낸 핸들러(GET · POST …)마다 `learnerContext()` 를 부르고, 그 결과가 응답(401 · 503)이면 **그대로 돌려준다**
+ *   2. 로그인 확인 전에는 자료 · 본문을 읽지 않는다(그 앞에는 스위치 확인처럼 아무것도 읽지 않는 것만)
+ *   3. 누구의 자료인지는 로그인 세션에서만 온다 — 본문 · 주소에서 userId 를 받지 않는다
+ */
+const LEARNER_GUARDED: ReadonlyArray<{ route: string; why: string }> = [
+  { route: 'csat/goal-reach', why: '목표 도달 관리(v5) — 본인의 화면 한 벌 · 계획 · 점검 · 짧은 확인. 엔진 스위치가 꺼져 있으면 누구에게나 404(로그인 확인 전 · 자료를 읽지 않는다)' },
+]
+const LEARNER_ROUTES = new Set(LEARNER_GUARDED.map((p) => p.route))
+const HANDLER = /export\s+async\s+function\s+(GET|POST|PUT|PATCH|DELETE)\s*\(/g
+const CONTEXT_GUARD = /const\s+(\w+)\s*=\s*await\s+learnerContext\(\)\s*;?\s*\n\s*if\s*\(\s*\1\s+instanceof\s+NextResponse\s*\)\s*return\s+\1\b/
+const READS_BEFORE_GUARD = /\.from\(|\.rpc\(|createAdminClient|readJson\(/
+const USER_ID_FROM_REQUEST = /\b(body|searchParams|params)\??\.\s*(userId|user_id)\b|get\(\s*['"](userId|user_id)['"]\s*\)/
+/** 핸들러마다 learnerContext() → 응답이면 그대로 반환 · 그 전에 자료를 읽지 않는다 · userId 를 요청에서 받지 않는다 */
+function learnerGuardProblems(src: string): string[] {
+  const out: string[] = []
+  const handlers = [...src.matchAll(HANDLER)]
+  if (handlers.length === 0) out.push('내보낸 핸들러가 없다')
+  handlers.forEach((h, i) => {
+    const body = src.slice(h.index!, handlers[i + 1]?.index ?? src.length)
+    const guard = CONTEXT_GUARD.exec(body)
+    if (!guard) { out.push(`${h[1]}: learnerContext() 가드가 없다`); return }
+    if (READS_BEFORE_GUARD.test(body.slice(0, guard.index))) out.push(`${h[1]}: 로그인 확인 전에 자료 · 본문을 읽는다`)
+  })
+  if (USER_ID_FROM_REQUEST.test(src)) out.push('userId 를 요청에서 받는다')
+  return out
+}
+
 describe('API 라우트 가드', () => {
   it('라우트 파일을 실제로 찾았다 (스캐너가 빈손이면 이 테스트는 아무것도 지키지 않는다)', () => {
     expect(ROUTE_FILES.length).toBeGreaterThan(50)
@@ -187,7 +217,8 @@ describe('API 라우트 가드', () => {
   it('공개 허용 목록에 없는 라우트는 requireAdminApi 또는 명시적 토큰 가드를 가진다', () => {
     const unguarded = ROUTE_FILES.filter((file) => {
       const key = routeKey(file)
-      if (PUBLIC_ROUTES.has(key)) return false
+      // 학습자 가드 라우트는 아래 따로 확인한다(관리자 가드가 아니라 learnerContext)
+      if (PUBLIC_ROUTES.has(key) || LEARNER_ROUTES.has(key)) return false
       const src = stripComments(readFileSync(join(API_DIR, file), 'utf8'))
       const hasAdminGuard = /requireAdminApi\s*\(/.test(src)
       const hasTokenGuard =
@@ -207,6 +238,26 @@ describe('API 라우트 가드', () => {
     const keys = new Set(ROUTE_FILES.map(routeKey))
     const stale = PUBLIC.map((p) => p.route).filter((route) => !keys.has(route))
     expect(stale, `PUBLIC 에 있으나 파일이 없다 — 지울 것:\n  ${stale.join('\n  ')}`).toEqual([])
+  })
+
+  it('학습자 가드 라우트는 핸들러마다 로그인을 확인하고, 누구의 자료인지는 세션에서만 온다', () => {
+    const keys = new Set(ROUTE_FILES.map(routeKey))
+    for (const { route, why } of LEARNER_GUARDED) {
+      expect(keys.has(route), `LEARNER_GUARDED 에 있으나 파일이 없다: ${route}`).toBe(true)
+      expect(PUBLIC_ROUTES.has(route), `${route} 는 공개가 아니다 — PUBLIC 에 넣지 말 것`).toBe(false)
+      expect(why.trim().length).toBeGreaterThan(10)
+      const file = ROUTE_FILES.find((f) => routeKey(f) === route)!
+      expect(learnerGuardProblems(stripComments(readFileSync(join(API_DIR, file), 'utf8'))), route).toEqual([])
+    }
+  })
+
+  it('학습자 가드 검사는 가드가 빠진 핸들러 · 가드 앞의 읽기 · 요청에서 온 userId 를 잡아낸다', () => {
+    const ok = 'export async function GET() {\n  if (!isOn()) return off()\n  const ctx = await learnerContext()\n  if (ctx instanceof NextResponse) return ctx\n  return x(ctx.db, ctx.userId)\n}\n'
+    expect(learnerGuardProblems(ok)).toEqual([])
+    expect(learnerGuardProblems(`${ok}export async function POST(req: Request) {\n  return y()\n}\n`)).toEqual(['POST: learnerContext() 가드가 없다'])
+    expect(learnerGuardProblems(ok.replace('  if (ctx instanceof NextResponse) return ctx\n', ''))).toEqual(['GET: learnerContext() 가드가 없다'])
+    expect(learnerGuardProblems(ok.replace('  const ctx', '  const b = await readJson(req)\n  const ctx'))).toEqual(['GET: 로그인 확인 전에 자료 · 본문을 읽는다'])
+    expect(learnerGuardProblems(ok.replace('ctx.userId', 'body.userId'))).toEqual(['userId 를 요청에서 받는다'])
   })
 
   it('허용 목록의 모든 항목에 이유가 적혀 있다', () => {
