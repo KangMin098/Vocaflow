@@ -34,3 +34,12 @@ comment on table public.csat_listening_items is
 
 alter table public.csat_listening_items enable row level security;
 revoke all on public.csat_listening_items from anon, authenticated;
+
+-- 2026-11-15 추가(S3 H2 · 트랙 B 요청): 2층 원인(들은 정보 유지 · 수치 계산)의 문항 근거로 쓸 지표 열.
+-- 복구: alter table public.csat_listening_items drop column if exists type_code, drop column if exists transcript_words, drop column if exists speakers, drop column if exists needs_calc;
+alter table public.csat_listening_items
+  add column if not exists type_code text,            -- 표준 유형 코드(L-PURPOSE 식)
+  add column if not exists transcript_words integer,  -- 대본 낱말 수
+  add column if not exists speakers smallint,         -- 화자 표시(M · W …) 종류 수
+  add column if not exists needs_calc boolean;        -- 수치 계산 필요(금액 문항)
+-- 값은 표의 listening_type · transcript 에서 계산한다(적재 뒤 MCP execute_sql · 재실행 안전).
