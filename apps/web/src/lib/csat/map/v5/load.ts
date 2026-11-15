@@ -20,7 +20,7 @@ import { cellId, isBasis, isGrade, isTaskId, levelOfWrongRate, typeMeanLevel, ta
 import type { PoolItem } from './check'
 import { explanationsOf, type ItemExplanation, type SheetWrong } from './explain'
 import { loadFollowupRows } from './explain-load'
-import { countsTowardCells, examKind, isHakExam, trackOfExam, wrongItemsOf, type AnalyzeItem, type ExamInfo, type ExamKind } from './input-only'
+import { countsTowardCells, examKind, g3ListeningCell, hakListeningPlace, isHakExam, trackOfExam, wrongItemsOf, type AnalyzeItem, type ExamInfo, type ExamKind } from './input-only'
 import type { MethodId, PlanChoice } from './plan'
 
 type Row = Record<string, unknown>
@@ -186,9 +186,9 @@ export async function loadExamCatalog(db: SupabaseClient, labels: Map<string, st
   for (const m of maps) {
     const id = m.item_id as string, examId = id.split('#')[0]
     if (!isTaskId(m.primary_task)) continue
-    // 학력평가 듣기(1~17번)는 대응표에 과제(L1~L3)가 붙어 있어도 과제별 칸으로 세지 않는다(S15) — 응답지에서 한 덩어리로 받기 때문이다.
-    // 세면 「이 회차에 채울 칸(평가원 듣기 과제)의 문항이 몇 개」 가 실제로 칸에 들어가지 않는 문항까지 센다
-    if (isHakExam(examId) && Number(id.split('#')[1]) <= 17) continue
+    // 고1 · 고2 학력평가 듣기(1~17번)는 대응표에 과제(L1~L3)가 붙어 있어도 과제별 칸으로 세지 않는다(S15) — 응답지에서 한 덩어리로 받기 때문이다.
+    // 고3 학력평가 듣기는 과제 칸에 들어가므로 센다(S17 — 단계가 있는 행만 · 위 조회가 단계 없는 행을 이미 뺀다)
+    if (hakListeningPlace(examId) === 'lump' && Number(id.split('#')[1]) <= 17) continue
     const one = byExam.get(examId) ?? new Map<string, string>()
     one.set(id, cellId(m.primary_task, m.level as Level)); byExam.set(examId, one)
   }
@@ -274,14 +274,18 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
       const cell = cells.get(`${examId}#${r.item_no}`)
       const base = { itemId: `${examId}#${r.item_no}`, correct: r.is_correct === true, mark: byMark(r.confidence), seenBefore: seen.has(`${id}|${r.item_no}`) }
       // 학력평가 듣기(1~17번)는 과제 대응이 없다 — 과제 구분 없이 「듣기」 한 덩어리로 센다(평가원 듣기 3과제 칸과 섞지 않는다)
-      if (hak && (r.item_no as number) <= 17) return { ...base, task: null, level: null, lump: 'hak_listening' as const, lumpLevel: lumpLevels.get(`${examId}#${r.item_no}`) ?? null }
+      if (hak && (r.item_no as number) <= 17) {
+        // 고3 학력평가 듣기 → 고3 · 수능 지도의 듣기 과제 칸(L1~L3)(S17). 통계가 없어 단계를 모르는 회차는 세지 않는다
+        if (hakListeningPlace(examId) === 'task_cell') return { ...base, ...g3ListeningCell(cell) }
+        return { ...base, task: null, level: null, lump: 'hak_listening' as const, lumpLevel: lumpLevels.get(`${examId}#${r.item_no}`) ?? null }
+      }
       // 학년별 지도(고1 · 고2): 그 학년 척도의 단계가 없는 문항은 세지 않는다(평가원 유형 평균으로 대신 붙이면 다른 척도가 섞인다)
       if (track !== 'kice3' && cell?.levelFromTypeMean) { noLevel++; return { ...base, task: cell.task, level: null } }
       return { ...base, task: cell?.task ?? null, level: cell?.level ?? null }
     })
     const counts = countsTowardCells(examId)
     const record: LearnerRecord = { id: `exam:${id}`, kind: counts ? 'exam' : 'reference', track, takenAt, enteredAt, marksAsked, items }
-    for (const r of mine) if (r.is_correct !== true && typeof r.chosen_option === 'number') { const c = cells.get(`${examId}#${r.item_no}`); wrongs.push({ sessionId: id, itemId: `${examId}#${r.item_no}`, chosen: r.chosen_option, cell: c?.task && c.level && !(track !== 'kice3' && c.levelFromTypeMean) && !(hak && (r.item_no as number) <= 17) ? cellId(c.task, c.level) : null, takenAt }) }
+    for (const r of mine) if (r.is_correct !== true && typeof r.chosen_option === 'number') { const c = cells.get(`${examId}#${r.item_no}`); wrongs.push({ sessionId: id, itemId: `${examId}#${r.item_no}`, chosen: r.chosen_option, cell: c?.task && c.level && !(track !== 'kice3' && c.levelFromTypeMean) && !(hak && (r.item_no as number) <= 17 && (hakListeningPlace(examId) === 'lump' || c.levelFromTypeMean)) ? cellId(c.task, c.level) : null, takenAt }) }
     records.push(record)
     const readingScore = mine.filter((r) => (r.item_no as number) >= 18 && r.is_correct === true).reduce((sum, r) => sum + (points.get(`${examId}#${r.item_no}`) ?? 0), 0)
     sessions.push({
