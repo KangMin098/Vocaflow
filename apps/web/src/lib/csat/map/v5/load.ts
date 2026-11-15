@@ -92,16 +92,39 @@ function must<T>(res: { data: T | null; error: { message: string } | null }, wha
   return (res.data ?? ([] as unknown as T))
 }
 const chunks = <T,>(xs: T[], n: number): T[][] => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
-/** 서버는 한 번에 1,000행까지만 준다 — 끝까지 끊어 읽는다(잘린 채로 쓰지 않는다) */
-async function readAll(what: string, page: (from: number, to: number) => PromiseLike<{ data: unknown; error: { message: string } | null }>): Promise<Row[]> {
+/** 서버가 한 응답에 주는 최대 행 수(PostgREST db-max-rows). 이보다 크게 요청해도 조용히 여기서 끊긴다 */
+const PAGE = 1000
+/**
+ * 상한을 두고 읽은 결과 — **상한에 닿았으면 잘렸을 수 있다. 「없음」 으로 삼키지 않고 던진다**(S15 · 저장소 가드 row-cap-lies).
+ * 상한은 「이만큼이면 넉넉하다」 가 아니라 「이것을 넘으면 이 읽기 방식이 틀렸다」 는 선이다.
+ */
+export function capped<T>(rows: T[], cap: number, what: string): T[] {
+  if (rows.length >= cap) throw new Error(`${what} 조회가 상한(${cap}행)에 닿았어요 — 잘렸을 수 있어 쓰지 않아요`)
+  return rows
+}
+/** PostgREST 필터 값 — 큰따옴표로 감싼다(문항 id 의 `#` 같은 글자가 필터 문법으로 읽히지 않게) */
+const quoted = (v: unknown) => `"${String(v).replace(/[\\"]/g, '\\$&')}"`
+/**
+ * 전량 읽기 — **고유 키 커서**로 끝까지 끊어 읽는다(S15 · 저장소 가드 offset-paging-budget).
+ * 뒤 페이지가 앞을 다시 훑는 OFFSET(`.range`) 을 쓰지 않는다: 페이지마다 「앞 페이지의 마지막 키 뒤부터」 를 묻는다.
+ * page(after) 는 고유 키 순서로 정렬하고 PAGE 행까지만 받는 조회여야 한다. 커서가 나아가지 않거나 끝없이 길면 던진다.
+ */
+export async function readByCursor(what: string, page: (after: Row | null) => PromiseLike<{ data: unknown; error: { message: string } | null }>, keyOf: (r: Row) => string): Promise<Row[]> {
   const out: Row[] = []
-  for (let from = 0; from < 50_000; from += 1000) {
-    const part = must(await page(from, from + 999) as { data: Row[] | null; error: { message: string } | null }, what)
+  let after: Row | null = null
+  for (let i = 0; i < 100; i++) {
+    const part: Row[] = must((await page(after)) as { data: Row[] | null; error: { message: string } | null }, what)
     out.push(...part)
-    if (part.length < 1000) return out
+    if (part.length < PAGE) return out
+    const last: Row = part[part.length - 1]
+    if (after !== null && keyOf(last) <= keyOf(after)) throw new Error(`${what} 조회의 커서가 나아가지 않아요`)
+    after = last
   }
   throw new Error(`${what} 조회가 너무 길어요`)
 }
+/** 대응표의 고유 키 = (문항 id, 정본 판) — 그 순서로 읽고, 앞 페이지의 마지막 키 뒤부터 잇는다 */
+const mapKey = (r: Row) => `${r.item_id}\u0000${r.codebook_rev}`
+const afterMapKey = (a: Row) => `item_id.gt.${quoted(a.item_id)},and(item_id.eq.${quoted(a.item_id)},codebook_rev.gt.${quoted(a.codebook_rev)})`
 
 /** 문항 id(`2026#31`) → 칸. 대응표의 최신 행을 쓰고, 단계가 비었으면 유형 평균 */
 export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Promise<{ cells: Map<string, ItemCell>; withPage: Set<string> }> {
@@ -139,20 +162,33 @@ export async function loadCheckPool(db: SupabaseClient, cells: CellId[]): Promis
   const tasks = [...new Set(cells.map((c) => c.slice(0, 2)))].filter((t) => !t.startsWith('L'))
   if (tasks.length === 0) return []
   const want = new Set(cells)
-  const rows = await readAll('점검 문항 풀', (from, to) => db.from('csat_skeleton_item_map').select('item_id, primary_task, level, section').in('primary_task', tasks).eq('section', 'reading').not('level', 'is', null).not('item_id', 'like', 'H%').order('item_id', { ascending: true }).range(from, to))
+  const rows = await readByCursor('점검 문항 풀', (after) => {
+    const q = db.from('csat_skeleton_item_map').select('item_id, codebook_rev, primary_task, level, section').in('primary_task', tasks).eq('section', 'reading').not('level', 'is', null).not('item_id', 'like', 'H%').order('item_id', { ascending: true }).order('codebook_rev', { ascending: true }).limit(PAGE)
+    return after ? q.or(afterMapKey(after)) : q
+  }, mapKey)
   return rows.filter((r) => want.has(cellId(r.primary_task as TaskId, r.level as Level))).map((r) => { const [examId, no] = (r.item_id as string).split('#'); return { itemId: r.item_id as string, cell: cellId(r.primary_task as TaskId, r.level as Level), examId, no: Number(no) } })
 }
 
 /** 입력할 수 있는 회차 — 정답표가 45문항 다 있는 회차. 회차마다 칸별 문항 수는 대응표에서(지문 · 선지는 읽지 않는다) */
 export async function loadExamCatalog(db: SupabaseClient, labels: Map<string, string>): Promise<ExamInfo[]> {
-  const keys = await readAll('정답표', (from, to) => db.from('csat_dx_answer_key').select('exam_id, no').order('exam_id', { ascending: true }).order('no', { ascending: true }).range(from, to))
+  // 정답표의 고유 키 = (회차, 번호)
+  const keys = await readByCursor('정답표', (after) => {
+    const q = db.from('csat_dx_answer_key').select('exam_id, no').order('exam_id', { ascending: true }).order('no', { ascending: true }).limit(PAGE)
+    return after ? q.or(`exam_id.gt.${quoted(after.exam_id)},and(exam_id.eq.${quoted(after.exam_id)},no.gt.${Number(after.no)})`) : q
+  }, (r) => `${r.exam_id}\u0000${String(r.no).padStart(4, '0')}`)
   const count = new Map<string, number>()
   for (const k of keys) count.set(k.exam_id as string, (count.get(k.exam_id as string) ?? 0) + 1)
-  const maps = await readAll('문항 대응표', (from, to) => db.from('csat_skeleton_item_map').select('item_id, primary_task, level').not('primary_task', 'is', null).not('level', 'is', null).order('item_id', { ascending: true }).order('codebook_rev', { ascending: true }).range(from, to))
+  const maps = await readByCursor('문항 대응표', (after) => {
+    const q = db.from('csat_skeleton_item_map').select('item_id, codebook_rev, primary_task, level').not('primary_task', 'is', null).not('level', 'is', null).order('item_id', { ascending: true }).order('codebook_rev', { ascending: true }).limit(PAGE)
+    return after ? q.or(afterMapKey(after)) : q
+  }, mapKey)
   const byExam = new Map<string, Map<string, string>>()
   for (const m of maps) {
     const id = m.item_id as string, examId = id.split('#')[0]
     if (!isTaskId(m.primary_task)) continue
+    // 학력평가 듣기(1~17번)는 대응표에 과제(L1~L3)가 붙어 있어도 과제별 칸으로 세지 않는다(S15) — 응답지에서 한 덩어리로 받기 때문이다.
+    // 세면 「이 회차에 채울 칸(평가원 듣기 과제)의 문항이 몇 개」 가 실제로 칸에 들어가지 않는 문항까지 센다
+    if (isHakExam(examId) && Number(id.split('#')[1]) <= 17) continue
     const one = byExam.get(examId) ?? new Map<string, string>()
     one.set(id, cellId(m.primary_task, m.level as Level)); byExam.set(examId, one)
   }
@@ -169,7 +205,7 @@ const tableMissing = (e: { code?: string | null }) => e.code === '42P01' || e.co
 export async function loadBasisRows(db: SupabaseClient, userId: string): Promise<BasisRow[]> {
   const { data, error } = await db.from('csat_goal_basis').select('id, basis, kind, target_grade, target_date, weekly_minutes, created_at').eq('user_id', userId).order('id', { ascending: true }).limit(500)
   if (error) { if (tableMissing(error)) return []; throw new Error(`기준 조회 실패: ${error.message}`) }
-  return ((data ?? []) as Row[]).filter((r) => isBasis(r.basis) && (r.kind === 'choose' || r.kind === 'goal')).map((r) => ({ id: r.id as number, basis: r.basis as Basis, kind: r.kind as 'choose' | 'goal', targetGrade: grade(r.target_grade), targetDate: str(r.target_date), weeklyMinutes: num(r.weekly_minutes), createdAt: String(r.created_at) }))
+  return capped((data ?? []) as Row[], 500, '기준').filter((r) => isBasis(r.basis) && (r.kind === 'choose' || r.kind === 'goal')).map((r) => ({ id: r.id as number, basis: r.basis as Basis, kind: r.kind as 'choose' | 'goal', targetGrade: grade(r.target_grade), targetDate: str(r.target_date), weeklyMinutes: num(r.weekly_minutes), createdAt: String(r.created_at) }))
 }
 
 /**
@@ -201,23 +237,24 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     loadBasisRows(db, userId),
   ])
   // 보류 관문 — 보류 중인 시험의 응답지는 지도 · 점수 · 틀린 문항 어디에도 넣지 않는다(판정 실패면 전부 보류 · fail-closed). 진단 리포트와 같은 규칙
-  const allSessRows = must(sessRes, '시험 기록') as Row[]
+  const allSessRows = capped(must(sessRes, '시험 기록') as Row[], 200, '시험 기록')
   const { held, failed: gateFailed } = await examEmbargoDecision([...new Set(allSessRows.map((s) => s.exam_id as string))], { db })
   const sessRows = allSessRows.filter((s) => !held.has(s.exam_id as string))
   const sessionIds = sessRows.map((s) => s.id as string)
   const responses: Row[] = [], metas = new Map<string, Row>(), seen = new Set<string>(), points = new Map<string, number>()
   for (const part of chunks(sessionIds, 20)) {
-    responses.push(...(must(await db.from('csat_dx_response').select('session_id, item_no, item_id, is_correct, chosen_option, confidence').in('session_id', part).limit(2000), '응답') as Row[]))
-    for (const m of must(await db.from('csat_goal_session_meta').select('session_id, taken_time, report_raw_score, report_grade, solved_through, marks_asked, scope').in('session_id', part).eq('user_id', userId), '기록 부가 정보') as Row[]) metas.set(m.session_id as string, m)
-    for (const m of must(await db.from('csat_goal_response_mark').select('session_id, item_no, seen_before').in('session_id', part).eq('user_id', userId), '풀어 본 문항 표시') as Row[]) if (m.seen_before) seen.add(`${m.session_id}|${m.item_no}`)
+    // 한 묶음 = 기록 20개 × 45문항 = 900행 — 한 응답의 상한(1,000행) 안이다. 닿으면 잘린 것이므로 던진다
+    responses.push(...capped(must(await db.from('csat_dx_response').select('session_id, item_no, item_id, is_correct, chosen_option, confidence').in('session_id', part).limit(PAGE), '응답') as Row[], PAGE, '응답'))
+    for (const m of must(await db.from('csat_goal_session_meta').select('session_id, taken_time, report_raw_score, report_grade, solved_through, marks_asked, scope').in('session_id', part).eq('user_id', userId).limit(PAGE), '기록 부가 정보') as Row[]) metas.set(m.session_id as string, m)
+    for (const m of must(await db.from('csat_goal_response_mark').select('session_id, item_no, seen_before').in('session_id', part).eq('user_id', userId).limit(PAGE), '풀어 본 문항 표시') as Row[]) if (m.seen_before) seen.add(`${m.session_id}|${m.item_no}`)
   }
   const examIds = [...new Set(sessRows.map((s) => s.exam_id as string))]
-  for (const part of chunks(examIds, 20)) for (const k of must(await db.from('csat_dx_answer_key').select('exam_id, no, points').in('exam_id', part).limit(1000), '배점') as Row[]) points.set(`${k.exam_id}#${k.no}`, k.points as number)
+  for (const part of chunks(examIds, 20)) for (const k of capped(must(await db.from('csat_dx_answer_key').select('exam_id, no, points').in('exam_id', part).limit(PAGE), '배점') as Row[], PAGE, '배점')) points.set(`${k.exam_id}#${k.no}`, k.points as number)
   const { cells, withPage } = await loadItemCells(db, sessRows.flatMap((s) => Array.from({ length: 45 }, (_, i) => `${s.exam_id}#${i + 1}`)))
   // 학력평가 듣기(1~17번)의 단계 — 문항 · 과제 대응이 없어 그 회차 응답 통계의 오답률 대역으로 붙인다(필요 수준표를 만든 방식 그대로). 통계가 없는 회차는 단계를 모른다(세지 않는다).
   // 통계 값은 단계를 정하는 데만 쓰고 화면으로 보내지 않는다.
   const lumpLevels = new Map<string, Level>()
-  for (const part of chunks(examIds.filter(isHakExam), 20)) for (const r of must(await db.from('csat_item_response_stats').select('exam_id, no, correct_rate').in('exam_id', part).lte('no', 17).limit(1000), '학력평가 듣기 통계') as Row[]) {
+  for (const part of chunks(examIds.filter(isHakExam), 20)) for (const r of capped(must(await db.from('csat_item_response_stats').select('exam_id, no, correct_rate').in('exam_id', part).lte('no', 17).limit(PAGE), '학력평가 듣기 통계') as Row[], PAGE, '학력평가 듣기 통계')) {
     const rate = num(r.correct_rate)
     if (rate !== null && rate >= 0 && rate <= 1) lumpLevels.set(`${r.exam_id}#${r.no}`, levelOfWrongRate(1 - rate))
   }
@@ -244,7 +281,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     })
     const counts = countsTowardCells(examId)
     const record: LearnerRecord = { id: `exam:${id}`, kind: counts ? 'exam' : 'reference', track, takenAt, enteredAt, marksAsked, items }
-    for (const r of mine) if (r.is_correct !== true && typeof r.chosen_option === 'number') { const c = cells.get(`${examId}#${r.item_no}`); wrongs.push({ sessionId: id, itemId: `${examId}#${r.item_no}`, chosen: r.chosen_option, cell: c?.task && c.level && !(track !== 'kice3' && c.levelFromTypeMean) ? cellId(c.task, c.level) : null, takenAt }) }
+    for (const r of mine) if (r.is_correct !== true && typeof r.chosen_option === 'number') { const c = cells.get(`${examId}#${r.item_no}`); wrongs.push({ sessionId: id, itemId: `${examId}#${r.item_no}`, chosen: r.chosen_option, cell: c?.task && c.level && !(track !== 'kice3' && c.levelFromTypeMean) && !(hak && (r.item_no as number) <= 17) ? cellId(c.task, c.level) : null, takenAt }) }
     records.push(record)
     const readingScore = mine.filter((r) => (r.item_no as number) >= 18 && r.is_correct === true).reduce((sum, r) => sum + (points.get(`${examId}#${r.item_no}`) ?? 0), 0)
     sessions.push({
@@ -255,7 +292,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
       wrong: wrongItemsOf(record, (itemId) => withPage.has(itemId)),
     })
   }
-  const checks: SavedCheck[] = (must(checkRes, '점검') as Row[]).map((r) => ({
+  const checks: SavedCheck[] = capped(must(checkRes, '점검') as Row[], 500, '점검').map((r) => ({
     id: r.id as number, planId: num(r.plan_id), kind: r.kind === 'start' ? 'start' : 'biweekly', cell: r.cell as CellId, method: (str(r.method) as MethodId | null), dueOn: r.due_on as string,
     items: Array.isArray(r.items) ? (r.items as unknown[]).filter((x): x is string => typeof x === 'string') : [], shortOfItems: r.short_of_items === true,
     result: r.result && typeof r.result === 'object' ? (r.result as Row) : null, resolvedAt: str(r.resolved_at), createdAt: String(r.created_at),
@@ -266,7 +303,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
   const g = (must(goalRes, '목표') as Row[])[0]
   const budget = g?.planning_budget && typeof g.planning_budget === 'object' ? (g.planning_budget as Row) : null
   const hakGoal = basisGoalOf(basisRows, now)
-  const plans = (must(planRes, '계획') as Row[]).filter((r) => basisOfPlanGoal(r.goal) === now)
+  const plans = capped(must(planRes, '계획') as Row[], 200, '계획').filter((r) => basisOfPlanGoal(r.goal) === now)
   const planIds = new Set(plans.map((r) => r.id as number))
   // 계획 번호가 없는 앞선 기록은 고3 · 수능 기준의 것이다
   const mine = (planId: unknown) => (typeof planId === 'number' ? planIds.has(planId) : now === 'kice3')
@@ -281,7 +318,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     basis,
     held: { sheets: allSessRows.length - sessRows.length, failed: gateFailed },
     records, sessions,
-    scoreRecords: (must(scoreRes, '점수 기록') as Row[]).map((r) => ({ id: r.id as string, examLabel: r.exam_label as string, takenAt: actualTime(r.taken_at as string, str(r.taken_time)), enteredAt: String(r.created_at), total: num(r.total_score), listening: num(r.listening_score), reading: num(r.reading_score), grade: grade(r.grade) })),
+    scoreRecords: capped(must(scoreRes, '점수 기록') as Row[], 200, '점수 기록').map((r) => ({ id: r.id as string, examLabel: r.exam_label as string, takenAt: actualTime(r.taken_at as string, str(r.taken_time)), enteredAt: String(r.created_at), total: num(r.total_score), listening: num(r.listening_score), reading: num(r.reading_score), grade: grade(r.grade) })),
     exams,
     plan: p ? {
       id: p.id as number, createdAt: String(p.created_at), asOf: String(p.as_of), reason: String(p.reason), goalVersionId: num(p.goal_version_id),
@@ -292,7 +329,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     } : null,
     planCount: plans.length,
     checks: checks.filter((c) => mine(c.planId)),
-    done: (must(doneRes, '한 것 표시') as Row[]).filter((r) => mine(r.plan_id)).map((r) => ({ cell: r.cell as CellId, week: r.week as number, done: r.done === true })),
+    done: capped(must(doneRes, '한 것 표시') as Row[], 1000, '한 것 표시').filter((r) => mine(r.plan_id)).map((r) => ({ cell: r.cell as CellId, week: r.week as number, done: r.done === true })),
     explanations: followups.status === 'ok' ? explanationsOf(followups.rows, wrongs) : null,
     kept: (must(keptRes, '계획 유지 기록') as Row[]).filter((r) => mine(r.plan_id)).map((r) => (r.to_value && typeof r.to_value === 'object' && (r.to_value as Row).kind === 'keep_plan' ? str((r.to_value as Row).key) : null)).filter((k): k is string => k !== null),
   }
