@@ -10,6 +10,7 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
+import type { Track } from './cells'
 import { CANON_REV, parseCell, type CellId } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
@@ -45,6 +46,8 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft): Compo
     frozen: data.plan?.frozen ?? null,
     ...(override && data.plan ? { draft: { mode: override.mode, again: override.again } } : {}),
     kept: data.kept,
+    explanations: data.explanations,
+    noLevel: data.sessions.reduce<Partial<Record<Track, number>>>((m, s) => ({ ...m, [s.track]: (m[s.track] ?? 0) + s.noLevel }), {}),
     methodHistory: data.plan?.methodHistory ?? {},
     exams: data.exams,
     takenExamIds: data.sessions.map((s) => s.examId),
@@ -172,7 +175,16 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
     if (c.priority !== undefined && c.priority !== p?.priority) log.push({ cell: c.cell, field: 'order', from: p?.priority ?? null, to: c.priority })
   }
   if (dailyBasics !== (data.plan?.dailyBasics ?? false)) log.push({ cell: null, field: 'daily_basics', from: data.plan?.dailyBasics ?? false, to: dailyBasics })
-  if (rebuild) log.splice(0, log.length, { cell: null, field: 'adjust', to: { kind: 'rebuild_plan' } })
+  if (rebuild) {
+    log.splice(0, log.length, { cell: null, field: 'adjust', to: { kind: 'rebuild_plan' } })
+    // 계획을 고치면 앞 주기의 점검 물음을 닫는다(S9 1단계) — 그 칸들은 지금의 채울 칸에 따라 새 주기로 다시 계획되므로 같은 칸을 두 번 묻지 않는다.
+    // 판정(그때 계산된 것)은 기록으로 남긴다. 고른 것은 없다(chosen = null · closedBy = rebuild)
+    const pending = (await loadGoalReachView(db, userId, now)).view.checkpoints
+    if (pending.length) {
+      const { error } = await db.from('csat_goal_check').insert(pending.map((c) => ({ user_id: userId, plan_id: data.plan!.id, kind: 'biweekly', cell: c.cell, method: c.method, due_on: c.dueOn, items: [], short_of_items: c.result.outcome === 'insufficient', result: { ...c.result, chosen: null, closedBy: 'rebuild' }, resolved_at: now.toISOString() })))
+      if (error) throw new Error(`점검 닫기 저장 실패: ${error.message}`)
+    }
+  }
   return insertPlan(db, userId, now, { choices, dailyBasics, mode: data.plan && !rebuild ? 'edit' : 'rebuild' }, data.plan ? (rebuild ? 'new_record' : 'learner_edit') : 'initial', b.clientKey, data.plan?.methodHistory ?? {}, log)
 }
 

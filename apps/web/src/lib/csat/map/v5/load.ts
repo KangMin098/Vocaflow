@@ -11,11 +11,13 @@ import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { LearnerRecord, Mark, RecordItem } from './cells'
+import type { LearnerRecord, Mark, RecordItem, Track } from './cells'
 import { frozenPlanOf, type FrozenPlan } from './compose'
 import { cellId, isGrade, isTaskId, typeMeanLevel, taskOfType, type CellId, type Grade, type Level, type TaskId } from './definition'
 import type { PoolItem } from './check'
-import { countsTowardCells, examKind, wrongItemsOf, type AnalyzeItem, type ExamInfo, type ExamKind } from './input-only'
+import { explanationsOf, type ItemExplanation, type SheetWrong } from './explain'
+import { loadFollowupRows } from './explain-load'
+import { countsTowardCells, examKind, isHakExam, trackOfExam, wrongItemsOf, type AnalyzeItem, type ExamInfo, type ExamKind } from './input-only'
 import type { MethodId, PlanChoice } from './plan'
 
 type Row = Record<string, unknown>
@@ -28,8 +30,12 @@ export interface SessionView {
   id: string
   examId: string
   kind: ExamKind
-  /** 칸 상태에 들어가는 기록인가 — 고1 · 고2 학력평가는 참고 기록(들어가지 않는다) */
+  /** 수능 기준 지도의 칸 상태에 들어가는 기록인가 — 고1 · 고2 학력평가는 들어가지 않는다(학년별 독해 지도로 따로) */
   counts: boolean
+  /** 기준 키 */
+  track: Track
+  /** 학년별 지도에서 단계 정보가 없어 세지 않은 독해 문항 수(그 학년 척도의 단계가 없는 문항 — 평가원 유형 평균으로 대신 붙이지 않는다) */
+  noLevel: number
   scope: 'full' | 'reading'
   takenAt: string
   enteredAt: string
@@ -66,6 +72,8 @@ export interface GoalReachData {
   done: { cell: CellId; week: number; done: boolean }[]
   /** 「지금 계획 그대로」 를 고른 기록 */
   kept: string[]
+  /** 문항별 설명(기출분석의 오답 따라가기 — 응답지 오답에 묶인 것만). 읽지 못했으면 null(「없음」 이 아니다) */
+  explanations: ItemExplanation[] | null
 }
 
 
@@ -149,7 +157,7 @@ export async function loadExamCatalog(db: SupabaseClient, labels: Map<string, st
 }
 
 export async function loadGoalReach(db: SupabaseClient, userId: string, labels: Map<string, string> = new Map()): Promise<GoalReachData> {
-  const [sessRes, scoreRes, goalRes, planRes, planCountRes, checkRes, doneRes, keptRes, exams] = await Promise.all([
+  const [sessRes, scoreRes, goalRes, planRes, planCountRes, checkRes, doneRes, keptRes, exams, followups] = await Promise.all([
     db.from('csat_dx_session').select('id, exam_id, taken_at, created_at, raw_score, grade').eq('user_id', userId).order('taken_at', { ascending: true }).limit(200),
     db.from('csat_goal_score_record').select('id, exam_label, taken_at, taken_time, total_score, listening_score, reading_score, grade, created_at').eq('user_id', userId).order('taken_at', { ascending: true }).limit(200),
     db.from('csat_map_goal_version').select('id, target_score, target_grade, target_date, planning_budget').eq('user_id', userId).order('id', { ascending: false }).limit(1),
@@ -159,6 +167,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     db.from('csat_goal_done').select('cell, week, done, id').eq('user_id', userId).order('id', { ascending: true }).limit(1000),
     db.from('csat_goal_choice').select('to_value, id').eq('user_id', userId).eq('field', 'adjust').is('cell', null).order('id', { ascending: false }).limit(100),
     loadExamCatalog(db, labels),
+    loadFollowupRows(db, userId),
   ])
   const sessRows = must(sessRes, '시험 기록') as Row[]
   const sessionIds = sessRows.map((s) => s.id as string)
@@ -172,7 +181,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
   for (const part of chunks(examIds, 20)) for (const k of must(await db.from('csat_dx_answer_key').select('exam_id, no, points').in('exam_id', part).limit(1000), '배점') as Row[]) points.set(`${k.exam_id}#${k.no}`, k.points as number)
   const { cells, withPage } = await loadItemCells(db, sessRows.flatMap((s) => Array.from({ length: 45 }, (_, i) => `${s.exam_id}#${i + 1}`)))
 
-  const records: LearnerRecord[] = [], sessions: SessionView[] = []
+  const records: LearnerRecord[] = [], sessions: SessionView[] = [], wrongs: SheetWrong[] = []
   const byMark = (c: unknown): Mark => (c === 'guess' ? 'guess' : c === 'timeout' ? 'timeout' : 'none')
   for (const s of sessRows) {
     const id = s.id as string, examId = s.exam_id as string, meta = metas.get(id)
@@ -181,16 +190,24 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     // 독해만 넣은 기록은 듣기 문항(1~17)을 통째로 뺀다 — 안 넣은 것을 틀린 것으로 세지 않는다
     const mine = responses.filter((r) => r.session_id === id && (scope === 'full' || (r.item_no as number) >= 18))
     const marksAsked = meta?.marks_asked === true || mine.some((r) => r.confidence === 'guess' || r.confidence === 'timeout')
+    const track = trackOfExam(examId), hak = isHakExam(examId)
+    let noLevel = 0
     const items: RecordItem[] = mine.map((r) => {
       const cell = cells.get(`${examId}#${r.item_no}`)
-      return { itemId: `${examId}#${r.item_no}`, task: cell?.task ?? null, level: cell?.level ?? null, correct: r.is_correct === true, mark: byMark(r.confidence), seenBefore: seen.has(`${id}|${r.item_no}`) }
+      const base = { itemId: `${examId}#${r.item_no}`, correct: r.is_correct === true, mark: byMark(r.confidence), seenBefore: seen.has(`${id}|${r.item_no}`) }
+      // 학력평가 듣기(1~17번)는 과제 대응이 없다 — 과제 구분 없이 「듣기」 한 덩어리로 센다(평가원 듣기 3과제 칸과 섞지 않는다)
+      if (hak && (r.item_no as number) <= 17) return { ...base, task: null, level: null, lump: 'hak_listening' as const }
+      // 학년별 지도(고1 · 고2): 그 학년 척도의 단계가 없는 문항은 세지 않는다(평가원 유형 평균으로 대신 붙이면 다른 척도가 섞인다)
+      if (track !== 'kice3' && cell?.levelFromTypeMean) { noLevel++; return { ...base, task: cell.task, level: null } }
+      return { ...base, task: cell?.task ?? null, level: cell?.level ?? null }
     })
     const counts = countsTowardCells(examId)
-    const record: LearnerRecord = { id: `exam:${id}`, kind: counts ? 'exam' : 'reference', takenAt, enteredAt, marksAsked, items }
+    const record: LearnerRecord = { id: `exam:${id}`, kind: counts ? 'exam' : 'reference', track, takenAt, enteredAt, marksAsked, items }
+    for (const r of mine) if (r.is_correct !== true && typeof r.chosen_option === 'number') { const c = cells.get(`${examId}#${r.item_no}`); wrongs.push({ sessionId: id, itemId: `${examId}#${r.item_no}`, chosen: r.chosen_option, cell: c?.task && c.level && !(track !== 'kice3' && c.levelFromTypeMean) ? cellId(c.task, c.level) : null, takenAt }) }
     records.push(record)
     const readingScore = mine.filter((r) => (r.item_no as number) >= 18 && r.is_correct === true).reduce((sum, r) => sum + (points.get(`${examId}#${r.item_no}`) ?? 0), 0)
     sessions.push({
-      id, examId, kind: examKind(examId), counts, scope, takenAt, enteredAt,
+      id, examId, kind: examKind(examId), counts, track, noLevel, scope, takenAt, enteredAt,
       rawScore: scope === 'full' ? num(s.raw_score) : null, readingScore, grade: scope === 'full' ? grade(s.grade) : null, marksAsked,
       reportRawScore: num(meta?.report_raw_score), reportGrade: grade(meta?.report_grade), solvedThrough: num(meta?.solved_through),
       answered: mine.filter((r) => r.chosen_option !== null).length, guessed: mine.filter((r) => r.confidence === 'guess').length, timedOut: mine.filter((r) => r.confidence === 'timeout').length, seenBefore: items.filter((i) => i.seenBefore).length,
@@ -222,6 +239,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     planCount: planCountRes.count ?? 0,
     checks,
     done: (must(doneRes, '한 것 표시') as Row[]).map((r) => ({ cell: r.cell as CellId, week: r.week as number, done: r.done === true })),
+    explanations: followups.status === 'ok' ? explanationsOf(followups.rows, wrongs) : null,
     kept: (must(keptRes, '계획 유지 기록') as Row[]).map((r) => (r.to_value && typeof r.to_value === 'object' && (r.to_value as Row).kind === 'keep_plan' ? str((r.to_value as Row).key) : null)).filter((k): k is string => k !== null),
   }
 }
