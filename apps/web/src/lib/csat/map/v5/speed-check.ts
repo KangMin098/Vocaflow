@@ -45,6 +45,9 @@ export function speedSays(r: SpeedResult): SpeedSays {
   if (f.wpm !== null) notes.push(f.range ? `글 ${f.passagesUsed}개로 잰 값이라 폭이 넓어요(글마다 분당 ${f.range.min}~${f.range.max}단어).` : '글 하나로 잰 값이라 폭이 넓어요.')
   notes.push('새로 쓴 글이라 실제 수능 지문과 꼭 같지 않아요. 글 속의 사람 · 이름 · 수치는 지어낸 예예요.')
   if (away > 0) notes.push(`읽는 동안 화면을 벗어난 글 ${away}개는 쓰지 않았어요.`)
+  // 진술은 다 맞게 가렸는데도 계산에서 빠진 글 — 읽은 시간이 너무 길거나 짧다(오래 멈췄거나 읽지 않고 넘겼다)
+  const offPace = Math.max(0, r.passages.filter((p) => !p.away && p.statementsRight === p.statements).length - f.passagesUsed)
+  if (offPace > 0) notes.push(`읽은 시간이 너무 길거나 짧은 글 ${offPace}개는 쓰지 않았어요(오래 멈췄거나 읽지 않고 넘긴 것으로 봐요).`)
   if (missed > 0) notes.push(`진술 4개를 다 맞게 가리지 못한 글 ${missed}개는 쓰지 않았어요 — 끝까지 읽은 글만 속도에 써요.`)
   return {
     speed: f.wpm !== null ? `${f.passagesUsed > 1 ? '이 글들을' : '이 글을'} 분당 약 ${f.wpm}단어로 읽었어요.` : null,

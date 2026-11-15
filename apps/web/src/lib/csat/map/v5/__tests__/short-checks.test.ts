@@ -108,6 +108,11 @@ describe('읽기 속도 확인 — 결과를 말하는 방식', () => {
     expect([none.speed, none.none]).toEqual([null, '이번에는 속도를 말할 수 없어요 — 다시 해 볼 수 있어요.'])
     expect(none.notes.some((n) => n.includes('폭이 넓어요'))).toBe(false)
     expect(speedSays(speed([[163, 80, 4, true], [163, 70, 4, true]])).none).not.toBeNull()
+    // 오래 멈춘 글(분당 30단어 미만) · 넘긴 글(분당 600단어 초과)은 진술을 다 맞혀도 쓰지 않고, 그렇다고 말한다
+    const paused = speedSays(speed([[163, 80, 4], [163, 900, 4]]))
+    expect(paused.speed).toBe('이 글을 분당 약 122단어로 읽었어요.')
+    expect(paused.notes).toContain('읽은 시간이 너무 길거나 짧은 글 1개는 쓰지 않았어요(오래 멈췄거나 읽지 않고 넘긴 것으로 봐요).')
+    expect(speedSays(speed([[163, 5, 4], [163, 4, 4]])).none).not.toBeNull()
   })
 })
 
