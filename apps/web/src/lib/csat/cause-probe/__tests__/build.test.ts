@@ -1,7 +1,7 @@
 // apps/web/src/lib/csat/cause-probe/__tests__/build.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildProbeSet, CLOSED_KINDS, complexity, EVIDENCE_IS_ANSWER_TYPES, HINT_MIN_STEPS, hintStepLeaks, trimLeakyHint, type ProbeSource } from '../build'
+import { buildProbeSet, CLOSED_KINDS, complexity, EVIDENCE_IS_ANSWER_TYPES, HINT_MIN_STEPS, NO_RELATION_STEP_TYPES, hintStepLeaks, trimLeakyHint, type ProbeSource } from '../build'
 
 const MEANINGS: Record<string, string> = { secrecy: '비밀', supply: '공급', demand: '수요', profitability: '수익성', commodities: '상품' }
 const base = (over: Partial<ProbeSource> = {}): ProbeSource => ({
@@ -92,8 +92,11 @@ describe('buildProbeSet(probe-4)', () => {
     // 목적 · 심경은 4단계(문장 해석)까지 — 관계 설명만 두지 않는다
     expect(buildProbeSet(base({ typeId: 'R-PURPOSE', stem: '다음 글의 목적으로 가장 적절한 것은?' })).hints!.steps).toHaveLength(4)
     expect(buildProbeSet(base({ typeId: 'R-MOOD' })).hints!.lastStep).toBe(4)
-    // 함축 의미처럼 뜻을 묻는 그 밖의 유형은 5단계
-    expect(buildProbeSet(base({ typeId: 'R-IMPLY' })).hints!.lastStep).toBe(5)
+    // 함축 의미 · 장문 내용 불일치는 5단계(관계 설명)를 두지 않는다 — 4단계까지
+    expect([...NO_RELATION_STEP_TYPES].sort()).toEqual(['R-IMPLY', 'X-FACT'])
+    for (const typeId of NO_RELATION_STEP_TYPES) expect(buildProbeSet(base({ typeId })).hints!.steps.map((x) => x.n), typeId).toEqual([1, 2, 3, 4])
+    // 뜻을 묻는 그 밖의 유형(내용 일치 등)은 5단계
+    expect(buildProbeSet(base({ typeId: 'R-FACT' })).hints!.lastStep).toBe(5)
   })
   it('마지막 단계 자동 거르기 — 정답 선지의 내용어가 크게 겹치면 그 단계만 버린다(3단계 아래로는 줄이지 않는다)', () => {
     // 우리말 선지: 조사 · 어미가 달라도 같은 낱말로 본다
@@ -119,7 +122,7 @@ describe('buildProbeSet(probe-4)', () => {
     expect(s.hintSkip).toBe('근거 문장 번호가 문장 단위 범위 밖')
   })
   it('힌트 — 뜻을 묻는 유형은 다섯 단계(① ② 는 자료만으로), 같은 입력이면 같은 결과', () => {
-    const h = buildProbeSet(base({ typeId: 'R-IMPLY' })).hints!
+    const h = buildProbeSet(base({ typeId: 'R-FACT' })).hints!
     expect(h.steps.map((x) => x.status)).toEqual(['ready', 'ready', 'needs_authoring', 'needs_authoring', 'needs_authoring'])
     expect(h.steps[1].text).toBe('1번 ~ 3번 문장 사이에 답의 근거가 있어요.')
     expect(h.lastStep).toBe(5)

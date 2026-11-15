@@ -225,6 +225,12 @@ function stemMini(src: ProbeSource): Mini | Skip {
 
 /** 근거 문장이 곧 정답인 유형 — 근거 문장의 해석 · 관계 설명이 정답 선지를 다시 말한다(S12 검수: 떨어진 힌트의 대부분) */
 export const EVIDENCE_IS_ANSWER_TYPES: ReadonlySet<string> = new Set(['R-CLAIM', 'R-GIST', 'R-TOPIC', 'R-TITLE', 'X-TITLE', 'R-BLANK', 'X-BLANK', 'R-SUMMARY'])
+/**
+ * 5단계(근거 문장 사이의 관계 설명)를 두지 않는 유형(S16 §0-4) — 관계 설명이 정답을 말해 버린다:
+ * 함축 의미(R-IMPLY — 영어 선지를 우리말로 풀어 쓰게 된다) · 장문 내용 불일치(X-FACT — 선지와 반대되는 내용을 그대로 말한다).
+ * S12 검수에서 이 두 유형의 떨어진 힌트 5건이 모두 5단계에서 났다. 4단계(문장 해석)까지는 둔다.
+ */
+export const NO_RELATION_STEP_TYPES: ReadonlySet<string> = new Set(['R-IMPLY', 'X-FACT'])
 
 const HINT_STOP = new Set(['that', 'this', 'with', 'from', 'have', 'been', 'were', 'will', 'would', 'their', 'there', 'which', 'when', 'what', 'more', 'than', 'they', 'them', 'into', 'about', 'also', 'such', 'other', 'some', 'only'])
 /** 내용어 — 영어는 4자 이상(흔한 기능어 제외) · 우리말은 2자 이상 낱말의 앞 두 글자(조사 · 어미가 달라도 같은 낱말로 본다) */
@@ -237,6 +243,10 @@ function contentWords(text: string): Set<string> {
 /** 겹침 판정의 문턱 — 정답 선지 내용어의 이 비율 이상이 힌트 글에 나오면 정답을 말한 것으로 본다 */
 export const HINT_LEAK_OVERLAP = 0.6
 /**
+ * ⚠️ 지금 자료에서는 걸리는 것이 없다(2026-11-15 실측: S12 의 요지형 아닌 힌트 57건에 대 보니 0건). 그 유형에서 떨어진 힌트는
+ * 영어 선지를 우리말로 풀어 쓴 것이거나(낱말이 겹치지 않는다) 선지와 반대 내용을 말한 것이라 낱말 겹침으로는 잡히지 않는다 —
+ * 그런 유형은 `NO_RELATION_STEP_TYPES` 처럼 단계 수 규칙으로 막는다. 이 판정은 정답 표현을 그대로 옮겨 적는 실수의 안전망으로 남긴다.
+ *
  * 힌트 한 단계의 글이 정답 선지를 다시 말하는가 — 정답 선지의 내용어가 2개 이상이고 그 가운데 `HINT_LEAK_OVERLAP` 이상이 힌트 글에 나온다.
  * 선지가 자리 · 기호(① · (A)-(C)-(B))라 내용어가 없으면 판정하지 않는다(false). 우리말 선지 · 영어 선지를 같은 말끼리만 견준다.
  */
@@ -268,7 +278,7 @@ function hintPlan(src: ProbeSource): HintPlan | string {
   // 선지가 자리 · 밑줄인 유형: 근거 범위 · 논리 관계 설명이 곧 답이다 → ② 는 단서의 종류만, 마지막 단계는 ④ 까지
   const answerIsPlace = POSITION_TYPES.has(t) || WORD_CHOICE_TYPES.has(t)
   // 요지형 유형: 관계 설명이 정답 선지를 다시 말한다 → 마지막 단계는 ④(문장 해석)까지
-  const fourOnly = answerIsPlace || GIST_TYPES.has(t)
+  const fourOnly = answerIsPlace || GIST_TYPES.has(t) || NO_RELATION_STEP_TYPES.has(t)
   // 근거 문장이 곧 정답인 유형 — ③(낱말 뜻)에서 끝낸다. ④ · ⑤ 는 만들지 않는다
   const threeOnly = EVIDENCE_IS_ANSWER_TYPES.has(t)
   const steps: HintStep[] = [
