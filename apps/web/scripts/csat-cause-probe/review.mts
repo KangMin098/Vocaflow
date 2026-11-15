@@ -10,11 +10,12 @@
 //   npx tsx scripts/csat-cause-probe/review.mts agree  --dir <…> [--work work2] [--prev e2-e3-review.json]
 //       세 검수자(review-NN.<a|b|c>.json) → 묶음(group) · 종류별 통과율 · Fleiss κ → e2-e3-review.v2.json(앞 결과와 나란히)
 //   npx tsx scripts/csat-cause-probe/review.mts export --dir <…> [--work work2] --group pilot --to <폴더>
-//       그 묶음에서 **세 검수자 다수가 통과로 본 것만** 문항별 파일로 내보낸다(<폴더>/<item_id>.json)
+//       그 묶음에서 **세 검수자 모두가 통과로 본 것만** 문항별 파일로 내보낸다(<폴더>/<item_id>.json)
 //
 // 검수 항목 — 미니 문항: unique(정답 유일) · no_leak(본 문항 정답을 흘리지 않음) · single_cause(겨냥 원인 하나)
 //            힌트: escalates(암시 → 명시 순으로 강해짐) · no_early_leak(마지막 앞 단계가 답을 흘리지 않음) · no_answer_named(마지막 단계도 정답을 말하지 않음)
-// 통과 = 세 항목이 모두 참. 최종 통과 = 검수자 2명 이상이 통과로 본 것.
+// 통과 = 세 항목이 모두 참. 최종 통과 = **검수자 3명 모두**가 통과로 본 것(S8 §0-1 — 그 전에는 2명 이상).
+// 집계의 pass 는 새 관문(3명 모두) · pass_two_of_three 는 옛 관문 값(비교용) · criteria 는 항목별 2명 이상 일치 수 그대로.
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -116,7 +117,9 @@ function verdicts() {
   return v
 }
 const passBy = (v: Record<string, Record<string, boolean>>, j: string) => Object.values(v[j]).every(Boolean)
-const passMajority = (v: Record<string, Record<string, boolean>>) => ['a', 'b', 'c'].filter((j) => passBy(v, j)).length >= 2
+const passCount = (v: Record<string, Record<string, boolean>>) => ['a', 'b', 'c'].filter((j) => passBy(v, j)).length
+/** 최종 통과 관문 — 세 검수자 모두 */
+const passMajority = (v: Record<string, Record<string, boolean>>) => passCount(v) === 3
 
 function agree() {
   const filled = JSON.parse(fs.readFileSync(path.join(work, 'filled.json'), 'utf8')) as Rec[]
@@ -146,6 +149,7 @@ function agree() {
       reviewed: rows.length,
       pass, pass_rate_of_reviewed: rows.length ? Number((pass / rows.length).toFixed(3)) : null,
       pass_all_three: rows.filter((r) => ['a', 'b', 'c'].every((j) => passBy(v.get(r.id)!, j))).length,
+      pass_two_of_three: rows.filter((r) => passCount(v.get(r.id)!) >= 2).length,
       pass_by_judge: Object.fromEntries(['a', 'b', 'c'].map((j) => [j, rows.filter((r) => passBy(v.get(r.id)!, j)).length])),
       pass_kappa: fleiss(rows.map((r) => ['a', 'b', 'c'].map((j) => passBy(v.get(r.id)!, j)))),
       criteria: Object.fromEntries(keys.map((k) => [k, rows.filter((r) => ['a', 'b', 'c'].filter((j) => v.get(r.id)![j][k]).length >= 2).length])),

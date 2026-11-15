@@ -9,7 +9,7 @@ import type { ProbeRow } from '@/lib/csat/cause-probe/availability'
 const row = (over: Partial<ProbeRow>): ProbeRow => ({
   probe_id: '2026#34|vocab|-', item_id: '2026#34', analysis_version: 4, probe_rev: 'probe-3', kind: 'vocab', state: 'open',
   content: { stem: '낱말 뜻', options: ['가', '나', '다', '라'], target: {} }, answer: 4, target_option: null,
-  review: { method: 'per_item_3', reviewer: 'ai', pass: true }, ...over,
+  review: { method: 'per_item_3', reviewer: 'ai', pass: true, votes: 3 }, ...over,
 })
 const HINT = row({ probe_id: '2026#34|hint|-', kind: 'hint', answer: null, content: { steps: [1, 2, 3, 4].map((n) => ({ n, text: `힌트글 ${n}` })), last_step: 4 } })
 

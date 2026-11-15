@@ -12,7 +12,7 @@ const row = (over: Partial<ProbeRow> & Pick<ProbeRow, 'kind'>): ProbeRow => ({
   content: { stem: `${over.kind} 발문`, options: ['가', '나', '다', '라'], target: over.kind === 'sentence' ? { sentence: 3 } : over.kind === 'ref' ? { expr: 'this', sentence_index: 4 } : {} },
   answer: 2,
   target_option: null,
-  review: { method: 'per_item_3', reviewer: 'ai', pass: true },
+  review: { method: 'per_item_3', reviewer: 'ai', pass: true, votes: 3 },
   ...over,
 })
 const hint = (steps: number): ProbeRow => row({ kind: 'hint', answer: null, content: { steps: Array.from({ length: steps }, (_, i) => ({ n: i + 1, text: `힌트 ${i + 1}` })), last_step: steps } })
@@ -27,6 +27,20 @@ describe('probeAvailability', () => {
     expect(probeAvailability(rows, 6, 2).available).toBe(false)
     expect(probeAvailability(rows, null, 2).available).toBe(false)
     expect(probeAvailability([row({ kind: 'vocab', state: 'closed' }), row({ kind: 'sentence', review: { method: 'per_item_3', reviewer: 'ai', pass: false } })], 5, 2).available).toBe(false)
+  })
+  it('관문 = 검수 3명 모두 통과 — 2명 통과 행 · 관문으로 닫힌 행은 열리지 않고 화면 투영에도 없다(S8)', () => {
+    const two = row({ kind: 'sentence', review: { method: 'per_item_3', reviewer: 'ai', pass: true, votes: 2 } })
+    const noVotes = row({ kind: 'ref', review: { method: 'per_item_3', reviewer: 'ai', pass: true } })
+    const gated = row({ kind: 'contrast', target_option: 2, state: 'closed', review: { method: 'per_item_3', reviewer: 'ai', pass: true, votes: 2 } })
+    const twoHint = { ...hint(5), review: { method: 'per_item_3', reviewer: 'ai', pass: true, votes: 2 } }
+    expect(openRows([two, noVotes, gated, twoHint], 5, 2)).toEqual([])
+    expect(projectProbes([two, noVotes, gated, twoHint], 5, 2)).toBeNull()
+    // 같은 문항에 3명 통과 미니 문항이 남아 있으면 그것만 열린다 — 닫힌 힌트는 단계 수 0
+    const v = projectProbes([row({ kind: 'vocab' }), two, gated, twoHint], 5, 2)!
+    expect(v.minis.map((m) => m.kind)).toEqual(['vocab'])
+    expect(v.hintSteps).toBe(0)
+    // 발문은 묶음 표본 방식 그대로 — 표 수 없이 열린다
+    expect(openRows([row({ kind: 'stem', review: { method: 'batch_sample', reviewer: 'ai', pass: true } })], 5, 2)).toHaveLength(1)
   })
   it('근거(닫힌 종류)는 행이 있어도 열리지 않는다 · 힌트만 있으면 「힌트만」', () => {
     expect(openRows([row({ kind: 'evidence' })], 5, 2)).toEqual([])

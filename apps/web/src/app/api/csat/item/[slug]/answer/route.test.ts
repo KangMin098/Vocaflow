@@ -165,7 +165,7 @@ describe('POST /api/csat/item/[slug]/answer', () => {
   const probeRow = (over: Record<string, unknown> = {}) => ({
     probe_id: '2026#34|vocab|-', item_id: '2026#34', analysis_version: 4, probe_rev: 'probe-3', kind: 'vocab', state: 'open',
     content: { stem: '이 글에서 「yield」 의 뜻으로 알맞은 것은?', options: ['산출하다', '굴복하다', '양보하다', '미루다'], target: { word: 'yield' } },
-    answer: 1, target_option: null, flags: { depth: true }, review: { method: 'per_item_3', reviewer: 'ai', pass: true }, ...over,
+    answer: 1, target_option: null, flags: { depth: true }, review: { method: 'per_item_3', reviewer: 'ai', pass: true, votes: 3 }, ...over,
   })
   const hintRow = probeRow({ probe_id: '2026#34|hint|-', kind: 'hint', answer: null, content: { steps: [1, 2, 3, 4].map((n) => ({ n, text: `힌트글 ${n}` })), last_step: 4 } })
 
@@ -185,8 +185,8 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     expect(st.saved[0]).toMatchObject({ response: { confidence: 'unsure', takenAt: NOW.toISOString(), enteredAt: NOW.toISOString() } })
   })
 
-  it('「불가」 문항(행 없음 · 판본 다름 · 닫힘 · 힌트뿐) · 맞힌 판단 · 이미 본 문항 · 적용 문항에서는 확인이 열리지 않는다', async () => {
-    for (const rows of [[], [probeRow({ analysis_version: 3 })], [probeRow({ review: { method: 'per_item_3', reviewer: 'ai', pass: false } })], [hintRow], [probeRow({ kind: 'evidence', probe_id: '2026#34|evidence|-' })], [probeRow({ kind: 'contrast', target_option: 5 })]]) {
+  it('「불가」 문항(행 없음 · 판본 다름 · 닫힘 · 검수 2명만 통과 · 힌트뿐) · 맞힌 판단 · 이미 본 문항 · 적용 문항에서는 확인이 열리지 않는다', async () => {
+    for (const rows of [[], [probeRow({ analysis_version: 3 })], [probeRow({ review: { method: 'per_item_3', reviewer: 'ai', pass: false } })], [probeRow({ review: { method: 'per_item_3', reviewer: 'ai', pass: true, votes: 2 } })], [hintRow], [probeRow({ kind: 'evidence', probe_id: '2026#34|evidence|-' })], [probeRow({ kind: 'contrast', target_option: 5 })]]) {
       st.probeRows = { status: 'ok', value: rows }
       const j = await (await post(body())).json()
       expect(j.probe).toBeUndefined()

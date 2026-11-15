@@ -9,6 +9,7 @@
 // 예측 관문(PredictGate · 2026-10-10 제거)과 다르다: 설계 예측을 묻지 않고, 건너뛰어도 아무것도 막지 않는다.
 // 확신도(S6 · 2026-11-15)는 **골라도 되고 안 골라도 되는** 칸이다 — 채점 전에 묻는다(결과를 안 뒤의 확신도는 결과에 끌린다).
 // 낱말은 종이 응답지 표시와 같다(sure · unsure · guess). 시험 기록에서 온 진입에는 묻지 않는다 — 서버가 응답지의 표시를 그대로 옮긴다(S7 §1).
+// 응답지에 남긴 표시(헷갈림 · 찍음 · 시간이 없어 못 풂)는 **사실 그대로 한 줄로** 보여 준다(S8) — 다시 고르게 하지 않는다. 표시가 없으면(sure) 아무 말도 하지 않는다.
 
 import { useEffect, useRef, useState } from 'react'
 
@@ -35,6 +36,10 @@ const CONFIDENCE: { value: JudgeConfidence; label: string }[] = [
 
 export type JudgePhase = 'practice' | 'transfer' | 'delayed'
 
+/** 응답지의 문항 표시(csat_dx_response.confidence) — sure 는 표시 없음과 같다 */
+export type ExamMark = 'sure' | 'unsure' | 'guess' | 'timeout'
+const EXAM_MARK: Record<Exclude<ExamMark, 'sure'>, string> = { unsure: '헷갈림', guess: '찍음', timeout: '시간이 없어 못 풂' }
+
 const HEADING: Record<JudgePhase, string> = {
   practice: '먼저 판단해 보세요',
   transfer: '같은 기준을 이 문항에 써 보세요',
@@ -44,6 +49,7 @@ const HEADING: Record<JudgePhase, string> = {
 export function JudgeFirst({
   sentences,
   examChoice = null,
+  examMark = null,
   phase = 'practice',
   pending,
   error,
@@ -58,6 +64,8 @@ export function JudgeFirst({
   sentences: number[]
   /** 시험 기록에서 고른 답(서버가 본인 회차에서 읽은 값) */
   examChoice?: number | null
+  /** 그 문항에 응답지에서 남긴 표시(서버가 본인 회차에서 읽은 값) — 시험 기록에서 온 진입에만 쓴다 */
+  examMark?: ExamMark | null
   phase?: JudgePhase
   pending: boolean
   error: string | null
@@ -110,6 +118,11 @@ export function JudgeFirst({
             </button>
           ))}
         </div>
+        {fromExam && examMark && examMark !== 'sure' ? (
+          <p className={`${styles.judgeHint} break-keep`} data-testid="judge-exam-mark" data-mark={examMark}>
+            응답지에 「{EXAM_MARK[examMark]}」 으로 표시한 문항이에요.
+          </p>
+        ) : null}
       </fieldset>
 
       {sentences.length ? (

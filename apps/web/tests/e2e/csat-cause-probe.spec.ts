@@ -4,7 +4,8 @@
 // 「불가」 문항은 바로 대조로 간다. 건너뛰면 기록 없이 대조로 간다.
 //
 // ⚠️ 개발 DB 에 **실제로 쓴다**(learning_task_attempts · learning_exposures — 합성 계정 · synthetic 표시). 분석 이벤트만 가로챈다.
-//    전제: `csat_cause_probe` 에 think-aloud-20 묶음이 실려 있다(M2309#40 · 2025#38). 실려 있지 않으면 이 스펙은 실패한다(건너뛰지 않는다).
+//    전제: `csat_cause_probe` 에 think-aloud-20 · fill-pool-kice 묶음이 실려 있다(M2509#40 · M2309#40 · 2025#38). 실려 있지 않으면 이 스펙은 실패한다(건너뛰지 않는다).
+//    통과 관문은 「검수 3명 모두」(S8 §0-1) — 2명만 통과한 행은 닫혀 있고 화면에서 열리지 않는다(M2309#40 의 5단계 단서가 그렇게 닫혔다).
 //    실행: PLAYWRIGHT_BASE_URL=http://localhost:3105 npx playwright test tests/e2e/csat-cause-probe.spec.ts
 // 저장 행 확인은 계정 이메일(표준 출력)로 DB 에서 따로 읽는다 — 스펙은 서비스 키를 쓰지 않는다.
 
@@ -13,7 +14,8 @@ import { expect, test, type BrowserContext, type Page, type Response } from '@pl
 import { freshAccount } from './utils/fresh-account'
 import { waitTheaterSettled } from './utils/judge-first'
 
-const OPEN = { slug: 'M2309-40', answer: 1 } // 발문 · 낱말 · 문장 확인 문항 + 힌트 5단계
+const OPEN = { slug: 'M2509-40', answer: 1 } // 발문 · 문장 · 지칭 확인 문항 + 힌트 5단계
+const GATED = { slug: 'M2309-40', answer: 1 } // 발문 · 낱말 · 문장은 열려 있고, 5단계 단서는 관문(3명 모두 통과)으로 닫혔다
 const SKIP = { slug: '2025-38', answer: 4 } // 낱말 확인 문항 + 힌트 4단계
 const NONE = { slug: '2026-34', answer: 3 } // 확인 문항이 실려 있지 않은 문항
 
@@ -61,7 +63,7 @@ test('가능 문항 — 틀리면 정답 없이 확인 문항이 열리고, 힌�
   expect(first.mainDistractor).toBeUndefined()
   expect(JSON.stringify(first.probe)).not.toMatch(/"answer"|"flags"|"review"|"steps"/)
   const minis = (first.probe as { minis: { kind: string; options: string[] }[]; hintSteps: number }).minis
-  expect(minis.map((m) => m.kind)).toEqual(['stem', 'vocab', 'sentence'])
+  expect(minis.map((m) => m.kind)).toEqual(['stem', 'sentence', 'ref'])
   expect((first.probe as { hintSteps: number }).hintSteps).toBe(5)
 
   // 확인 문항 셋 — 첫 보기를 고른다(맞고 틀림은 서버가 정한다). 결과 문장은 이 문항의 사실만 말한다
@@ -99,6 +101,27 @@ test('가능 문항 — 틀리면 정답 없이 확인 문항이 열리고, 힌�
   await expect(page.getByTestId('judge-result')).toHaveAttribute('data-correct', 'false')
   // 화면 문구에 학습자를 판정하는 말이 없다
   await expect(page.locator('body')).not.toContainText(/취약|부족해요|약점|수준이|실력이/)
+  await ctx.close()
+})
+
+test('관문으로 닫힌 행은 열리지 않는다 — 단서가 닫힌 문항은 물음만 따라가고 선지 다시 고르기 없이 대조로 간다', async ({ browser }) => {
+  const { ctx, page, replies } = await open(browser, GATED.slug)
+  await judgeWrong(page, GATED.answer)
+  const probe = page.getByTestId('cause-probe')
+  await expect(probe).toBeVisible({ timeout: 60_000 })
+  const view = replies.find((r) => r.url.endsWith('/answer'))!.body.probe as { minis: { kind: string }[]; hintSteps: number }
+  expect(view.minis.map((m) => m.kind)).toEqual(['stem', 'vocab', 'sentence'])
+  expect(view.hintSteps).toBe(0) // 검수 2명만 통과한 5단계 단서 — 닫힘
+  for (let i = 0; i < view.minis.length; i++) {
+    await page.getByTestId('probe-option-1').click()
+    await page.getByTestId('probe-submit').click()
+    await expect(page.getByTestId('probe-mini-result')).toBeVisible({ timeout: 30_000 })
+    await page.getByTestId('probe-next').click()
+  }
+  await expect(page.getByTestId('probe-done')).toHaveAttribute('data-end', 'minis')
+  await expect(page.locator('[data-testid^="probe-retry-"]')).toHaveCount(0)
+  await page.getByTestId('probe-finish').click()
+  await expect(page.getByTestId('pane-contrast')).toBeVisible({ timeout: 60_000 })
   await ctx.close()
 })
 

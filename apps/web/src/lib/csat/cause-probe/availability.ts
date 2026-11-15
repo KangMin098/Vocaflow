@@ -3,6 +3,7 @@
 // **「후속 확인 가능」 계산 · 정답 없는 투영 · 읽기 모듈 — 순수 함수(클라이언트 · 서버 공용).**
 // 표시는 저장하는 상태 값이 아니라 `csat_cause_probe` 의 행에서 **계산**한다(S6 §1-2 · `_s/cause-evidence/probe-availability-proposal.md`).
 //   열림 = state 'open' · 검수 통과(review.pass) · 분석 판본이 지금 발행 판본과 같음 · 닫힌 종류(근거)가 아님
+//          · 문항별 3 검수(per_item_3)로 실린 행은 **검수 3명 모두 통과**(review.votes === 3)여야 한다(S8 §0-1 — 2명 통과는 닫힘)
 //   「후속 확인 가능」 = 열린 미니 문항이 하나라도 있다. 힌트만 있으면 「힌트만」(미니 문항 없이는 까닭을 가르지 못한다)
 // 정답(`answer`)과 표시(`flags` — 미검수)는 클라이언트 투영에 싣지 않는다.
 
@@ -25,7 +26,7 @@ export interface ProbeRow {
   content: { stem?: string; options?: string[]; target?: Record<string, unknown>; steps?: { n: number; text: string }[]; last_step?: number }
   answer: number | null
   target_option: number | null
-  review: { method?: string; reviewer?: string; pass?: boolean }
+  review: { method?: string; reviewer?: string; pass?: boolean; votes?: number }
 }
 
 export interface ProbeAvailability {
@@ -40,8 +41,11 @@ export interface ProbeAvailability {
 /** 내는 순서 — 발문을 맨 처음(다른 미니 문항이 요구를 흘리기 전에), 대조를 맨 끝(고른 오답을 들여다보는 것이라) */
 const ORDER: ProbeKind[] = ['stem', 'vocab', 'sentence', 'ref', 'contrast']
 
+/** 문항별 3 검수의 통과 관문 — 세 검수자 모두(S8 §0-1). 발문(batch_sample)은 묶음 표본 방식이라 표 수를 보지 않는다 */
+export const REQUIRED_VOTES = 3
+const gateOk = (r: ProbeRow) => r.review?.method !== 'per_item_3' || r.review.votes === REQUIRED_VOTES
 const isOpen = (r: ProbeRow, analysisVersion: number | null) =>
-  r.state === 'open' && r.review?.pass === true && analysisVersion != null && r.analysis_version === analysisVersion && (r.kind === 'hint' || !CLOSED_KINDS.has(r.kind))
+  r.state === 'open' && r.review?.pass === true && gateOk(r) && analysisVersion != null && r.analysis_version === analysisVersion && (r.kind === 'hint' || !CLOSED_KINDS.has(r.kind))
 
 /** 이 학습자 · 이 오답에서 낼 수 있는 행 — 대조는 **고른 오답**을 겨냥한 것만 */
 export function openRows(rows: readonly ProbeRow[], analysisVersion: number | null, wrongChoice: number | null): ProbeRow[] {

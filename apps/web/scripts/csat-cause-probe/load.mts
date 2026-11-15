@@ -5,7 +5,7 @@
 //   npx tsx scripts/csat-cause-probe/load.mts --dir <_s/cause-evidence 폴더> --work <묶음 폴더> --group <묶음 이름> --batch <배치 이름> --rev <probe-N> [--items a,b] [--commit]
 //
 // 싣는 것(재실행 안전 — probe_id 로 upsert, 같은 입력이면 같은 행):
-//   · 낱말 · 문장 · 대조 · 지칭 · 힌트: **문항별 3 검수에서 2명 이상이 통과로 본 것만**(review.method per_item_3)
+//   · 낱말 · 문장 · 대조 · 지칭 · 힌트: **문항별 3 검수에서 3명 모두 통과로 본 것만**(review.method per_item_3 · S8 §0-1 — 그 전에는 2명 이상)
 //   · 발문: 문항별 검수 없이 싣되, 그 묶음의 **표본 검수 통과율이 95% 이상일 때만 연다**(review.method batch_sample). 미만이면 묶음 전체를 state closed 로 싣는다
 //   · 근거(닫힌 종류)는 싣지 않는다. 표시(flags)는 전부 reviewed:false — 판정에 쓰지 않는다(S6 §0-7)
 //   · 요지형 유형의 힌트가 5단계로 만들어져 있으면(probe-2 때 만든 것) 4단계까지만 싣는다(S6 §0-2)
@@ -13,6 +13,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { arg, serviceDb } from '../csat-lecture/env.mts'
+import { REQUIRED_VOTES } from '../../src/lib/csat/cause-probe/availability'
 import { CLOSED_KINDS, type ProbeKind } from '../../src/lib/csat/cause-probe/build'
 
 type Rec = { id: string; group: string; what: 'mini' | 'hint'; kind: string; mini?: { stem: string; options: string[]; answer: number; target?: Record<string, unknown> }; steps?: { n: number; text: string }[]; flags?: Record<string, unknown>; stem_sampled?: boolean; item: { item_id: string; type: string; analysis_version?: number | null } }
@@ -78,7 +79,7 @@ for (const r of filled) {
   const n = votes.get(r.id)
   if (!isStem) {
     if (n == null) { skip(`${r.kind} — 검수 기록 없음`); continue }
-    if (n < 2) { skip(`${r.kind} — 문항별 검수 미통과`); continue }
+    if (n < REQUIRED_VOTES) { skip(`${r.kind} — 문항별 검수 미통과(3명 모두 통과가 아님)`); continue }
   } else if (n != null && n < 2) { skip('stem — 표본 검수에서 미통과(그 문항은 싣지 않음)'); continue }
   const targetOption = r.kind === 'contrast' && typeof r.mini?.target?.option === 'number' ? (r.mini.target.option as number) : null
   const probeId = `${itemId}|${r.kind}|${targetOption ?? '-'}`

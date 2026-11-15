@@ -99,7 +99,7 @@ import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
 import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNextView } from './ContrastPanel'
 import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
-import { JudgeFirst, type JudgeCommit, type JudgePhase } from './JudgeFirst'
+import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
 import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey, resolveCheckLocate, UnderstandingChecks } from './UnderstandingChecks'
@@ -322,7 +322,7 @@ export function AnalysisTheater({
   availableScenes?: readonly SceneId[]
   initialOverview?: boolean
   /** 판단 먼저(2026-11-14) — 서버가 채점할 수 있다고 확인한 문항에만 온다. examChoice · dx = 본인 시험 기록에서 읽은 답과 그 회차. 정답은 없다 */
-  judge?: { examChoice: number | null; dx: string | null; phase: JudgePhase; src: string | null; prior?: { choice: number; evidenceSentence: number | null } | null } | null
+  judge?: { examChoice: number | null; examMark?: ExamMark | null; dx: string | null; phase: JudgePhase; src: string | null; prior?: { choice: number; evidenceSentence: number | null } | null } | null
   title: string
   typeName: string | null
   points: number | null
@@ -1866,6 +1866,7 @@ export function AnalysisTheater({
               <JudgeFirst
                 sentences={(map?.sentences ?? []).map((x) => x.chars)}
                 examChoice={judge?.examChoice ?? null}
+                examMark={judge?.examMark ?? null}
                 phase={judge?.phase ?? 'practice'}
                 pending={judgePending}
                 error={judgeError}

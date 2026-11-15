@@ -49,6 +49,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { loadBoundJudgmentItem } from '@/app/api/csat/item/[slug]/judgment/bound-item'
 import { judgeFirstEligible, loadDxChoice, loadOwnFirstAnswer } from '@/lib/csat/attempts/answer-server'
+import { examConfidence } from '@/lib/csat/cause-probe/server'
 import { parseJudgeEntry } from '@/lib/csat/attempts/entry'
 import { createClient } from '@/lib/supabase/server'
 
@@ -172,15 +173,18 @@ export default async function CsatItemTheaterPage({
   const judgeEntry = parseJudgeEntry({ dx: first(sp.dx) ?? null, phase: first(sp.phase) ?? null, src: first(sp.src) ?? null }, slug)
   const judgeable = !judgmentBound.item && judgeFirstEligible(item)
   let examChoice: number | null = null
+  let examMark: 'sure' | 'unsure' | 'guess' | 'timeout' | null = null
   const viewer = judgeable ? await (await createClient()).auth.getUser().then((r) => r.data.user?.id ?? null).catch(() => null) : null
   if (viewer && judgeEntry.dx) {
     // 본인 회차 · 입력 신뢰도 통과 · 그 문항에 답이 있을 때만 채운다. 아니면(남의 회차 id 포함) 조용히 일반 진입
     const hit = await loadDxChoice(createAdminClient() as unknown as SupabaseClient, viewer, judgeEntry.dx, item.id).catch(() => null)
     examChoice = hit?.status === 'ok' ? hit.value : null
+    // 응답지에 남긴 표시(헷갈림 · 찍음 · 못 풂) — 다시 묻지 않고 사실 그대로 보여 준다(S8). 읽지 못하면 비운다
+    if (examChoice != null) examMark = await examConfidence(createAdminClient() as unknown as SupabaseClient, viewer, judgeEntry.dx, item.id).catch(() => null)
   }
   // 이미 판단을 남긴 문항이면 그 판단(고른 답 · 짚은 문장)을 넘긴다 — 다시 열었을 때 내 판단과 대조를 되살린다. 정오 · 정답은 넘기지 않는다
   const prior = viewer ? await loadOwnFirstAnswer(createAdminClient() as unknown as SupabaseClient, viewer, item.id, judgeEntry.phase).catch(() => null) : null
-  const judge = judgeable ? { examChoice, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior } : null
+  const judge = judgeable ? { examChoice, examMark, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior } : null
 
   const theater = (
     <AnalysisTheater

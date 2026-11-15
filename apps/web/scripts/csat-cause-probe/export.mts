@@ -127,6 +127,11 @@ writeJson(path.join(out, 'item-kinds.v2.json'), Object.fromEntries(list.map((s) 
 
 // ── 표본 ─────────────────────────────────────────────────────
 const context = (id: string) => { const it = items.get(id)!; const ss = sentencesOf(id); return { item_id: id, analysis_version: latest.get(id)?.version ?? null, type: it.type_id, stem: it.stem ?? '', passage: ss.length ? ss.map((s, i) => `[${i + 1}] ${s}`).join(' ') : (it.passage ?? ''), choices: (it.choices ?? []).map(String), answer: it.answer } }
+// 문장 단위가 지문을 다 덮지 못하는 문항(안내문의 불릿 줄이 빠진 학평 R-NOTICE 등 — 2026-11-15 실측 177문항)은 글 채우기 · 검수가 **잘린 지문**을 보게 된다.
+// 그런 문항에는 글을 채우는 과제(미니 문항 글 · 힌트)를 내지 않는다. 규칙만으로 만드는 미니 문항(발문)은 지문을 쓰지 않으므로 그대로 낸다.
+const MIN_COVERAGE = 0.9
+const truncated = (id: string) => { const p = (items.get(id)?.passage ?? '').length; return p > 0 && sentencesOf(id).join(' ').length / p < MIN_COVERAGE }
+const TRUNCATED_REASON = '문장 단위가 지문을 다 덮지 못함(잘린 지문 — 글 채우기 제외)'
 const ready: unknown[] = []
 const author: unknown[] = []
 const index: Record<string, unknown>[] = []
@@ -142,6 +147,7 @@ const addMini = (group: string, itemId: string, k: ProbeKind) => {
   if (!s || !m) { index.push({ id, group, item_id: itemId, type: s?.typeId ?? null, kind: k, status: 'excluded', reason: s?.skipped.find((x) => x.kind === k)?.reason ?? '문항 없음' }); return }
   index.push({ id, group, item_id: itemId, type: s.typeId, kind: k, status: m.status })
   if (m.status === 'ready') ready.push({ id, group, kind: k, mini: { stem: m.stem, options: m.options, answer: m.answer, target: m.target }, item: context(itemId) })
+  else if (truncated(itemId)) index[index.length - 1] = { id, group, item_id: itemId, type: s.typeId, kind: k, status: 'excluded', reason: TRUNCATED_REASON }
   else author.push({ id, group, task: `mini-${k}`, mini_stem: m.stem, target: m.target, item: context(itemId) })
 }
 const addHint = (group: string, itemId: string) => {
@@ -150,6 +156,7 @@ const addHint = (group: string, itemId: string) => {
   seen.add(`${group}|${id}`)
   const s = sets.get(itemId)
   if (!s?.hints) { index.push({ id, group, item_id: itemId, type: s?.typeId ?? null, kind: 'hint', status: 'excluded', reason: s?.hintSkip ?? '문항 없음' }); return }
+  if (truncated(itemId)) { index.push({ id, group, item_id: itemId, type: s.typeId, kind: 'hint', status: 'excluded', reason: TRUNCATED_REASON }); return }
   index.push({ id, group, item_id: itemId, type: s.typeId, kind: 'hint', status: 'needs_authoring', last_step: s.hints.lastStep })
   author.push({ id, group, task: 'hints', steps: s.hints.steps, last_step: s.hints.lastStep, item: context(itemId) })
 }
