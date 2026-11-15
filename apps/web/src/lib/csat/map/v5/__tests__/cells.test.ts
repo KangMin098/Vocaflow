@@ -61,11 +61,13 @@ describe('칸 상태', () => {
     const plain = cellMap([rec('a', '2026-10-01', items.map((i) => ({ ...i, mark: 'none' as Mark })), { marksAsked: false })], AS_OF).cells['R3-D2']
     expect(plain).toMatchObject({ correct: 3, state: 'stable', marksUnknown: 4 })
   })
-  it('전에 풀어 본 문항과 교재 기록은 칸 상태에 들어가지 않는다', () => {
+  it('전에 풀어 본 문항과 응답지가 아닌 기록(앱 풀이 · 교재 · 참고 기록)은 칸 상태에 들어가지 않는다', () => {
     const seen = many('E2', 1, 3, 0).map((i) => ({ ...i, seenBefore: true }))
     const map = cellMap([
       rec('exam', '2026-10-01', [...many('E2', 1, 1, 2), ...seen]),
       rec('book', '2026-10-05', many('E2', 1, 10, 0), { kind: 'textbook' }),
+      rec('app', '2026-10-06', many('E2', 1, 10, 0), { kind: 'app' }),
+      rec('ref', '2026-10-07', many('E2', 1, 10, 0), { kind: 'reference' }),
     ], AS_OF)
     expect(map.cells['E2-D1']).toMatchObject({ n: 3, correct: 1, state: 'empty' })
     expect(map.window.records).toBe(1)
@@ -88,11 +90,12 @@ describe('실제 시점 순 · 최근 창', () => {
     expect(w.history.map((r) => r.id)).toEqual(['old'])
     expect(cellMap([old, e1, e2, e3], AS_OF).cells['R4-D3']).toMatchObject({ n: 12, correct: 7 })
   })
-  it('최근 8주에 기록이 더 많으면 8주 창 — 시험이 없고 앱 기출만 있을 때', () => {
-    const app = (id: string, d: string) => rec(id, d, many('R2', 3, 2, 0), { kind: 'app' })
-    const w = windowOf([app('a1', '2026-10-01'), app('a2', '2026-10-20'), app('a0', '2026-07-01')], AS_OF)
+  it('최근 8주에 응답지가 더 많이 잡히면 8주 창 — 8주 안에 네 회를 넣었을 때', () => {
+    const sheet = (id: string, d: string) => rec(id, d, many('R2', 3, 2, 0))
+    const w = windowOf([sheet('a0', '2026-07-01'), sheet('a1', '2026-09-20'), sheet('a2', '2026-10-01'), sheet('a3', '2026-10-10'), sheet('a4', '2026-10-20')], AS_OF)
     expect(w.rule).toBe('days')
-    expect(w.inWindow.map((r) => r.id)).toEqual(['a1', 'a2'])
+    expect(w.inWindow.map((r) => r.id)).toEqual(['a1', 'a2', 'a3', 'a4'])
+    expect(w.history.map((r) => r.id)).toEqual(['a0'])
   })
   it('입력 순서가 아니라 실제 시점 순 — 넣는 순서를 바꿔도 결과가 같다', () => {
     const a = cellMap([old, e1, e2, e3], AS_OF), b = cellMap([e3, old, e2, e1], AS_OF)

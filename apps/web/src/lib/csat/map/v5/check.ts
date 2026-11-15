@@ -17,7 +17,7 @@ export function pickCheckItems(cell: CellId, pool: PoolItem[], solved: Set<strin
   return { items, shortOfItems: items.length < MIN_ITEMS }
 }
 
-export type CheckOutcome = 'filled' | 'not_filled' | 'short_of_items' | 'pending'
+export type CheckOutcome = 'filled' | 'not_filled' | 'short_of_items' | 'pending' | 'insufficient'
 export interface Proposal { kind: 'other_method' | 'lower_level' | 'keep_basic' | 'more_items'; method?: MethodId; cell?: CellId; label: string }
 export interface CheckResult {
   cell: CellId

@@ -1,20 +1,22 @@
 // apps/web/src/lib/csat/map/v5/server.ts
 //
-// 목표 도달 관리(v5) — 화면 한 벌 읽기와 쓰기(기록 부가 정보 · 점수만 기록 · 계획 · 점검). 서버 전용.
+// 목표 도달 관리(v5) — 화면 한 벌 읽기와 쓰기(기록 부가 정보 · 점수만 기록 · 계획 · 한 것 표시 · 점검에서 고른 것). 서버 전용.
 // userId 는 언제나 로그인 세션에서 온다(learnerContext). 쓰기는 새 표(csat_goal_*)에만 하고 기존 표는 건드리지 않는다.
-// 계획 · 선택 · 점검은 추가만 한다(판마다 한 행). 서버가 다시 계산한 값을 저장한다 — 화면이 보낸 계산 결과는 믿지 않는다.
+// 계획 · 선택 · 점검 · 한 것 표시는 추가만 한다. 서버가 다시 계산한 값을 저장한다 — 화면이 보낸 계산 결과는 믿지 않는다.
+// **학습지도는 문항을 내지 않는다(설계서 §0-보)** — 점검 문항 배치(placeCheck)는 닫았다.
 
 import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
-import { CANON_REV, isGrade, parseCell, type CellId } from './definition'
-import { startCheckCells } from './gap'
-import { loadCheckPool, loadGoalReach, type GoalReachData } from './load'
+import { CANON_REV, parseCell, type CellId } from './definition'
+import { loadGoalReach, type GoalReachData } from './load'
 import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
 
 export class GoalReachInputError extends Error {}
+/** 닫은 경로를 부르면 내는 오류 — 라우트가 410 으로 답한다 */
+export class GoalReachClosedError extends Error {}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/
@@ -23,34 +25,33 @@ const obj = (v: unknown): Obj => { if (!v || typeof v !== 'object' || Array.isAr
 const intIn = (v: unknown, lo: number, hi: number): number | null => (v === null || v === undefined || v === '' ? null : Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi ? (v as number) : (() => { throw new GoalReachInputError('숫자 범위가 맞지 않아요') })())
 const isMethod = (v: unknown): v is MethodId => METHODS.some((m) => m.id === v)
 
+export { goalNow } from './server-clock'
+
 function inputOf(data: GoalReachData, asOf: string, override?: { choices?: PlanChoice[]; dailyBasics?: boolean }): ComposeInput {
   return {
     asOf,
     goal: data.goal ? { targetGrade: data.goal.targetGrade, targetDate: data.goal.targetDate, weeklyMinutes: data.goal.weeklyMinutes } : null,
     records: data.records,
     scores: [
-      ...data.sessions.map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
+      // 칸 상태에 넣지 않는 참고 기록(고1 · 고2 학력평가)과 독해만 넣은 기록은 「지금 몇 등급」 의 근거로도 쓰지 않는다
+      ...data.sessions.filter((s) => s.counts && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
       ...data.scoreRecords.map((s) => ({ takenAt: s.takenAt, total: s.total ?? (s.listening !== null && s.reading !== null ? s.listening + s.reading : null), grade: s.grade, source: 'score_only' as const })),
     ],
     choices: override?.choices ?? data.plan?.choices ?? [],
     dailyBasics: override?.dailyBasics ?? data.plan?.dailyBasics ?? false,
     planAsOf: data.plan?.asOf ?? null,
     methodHistory: data.plan?.methodHistory ?? {},
-    pool: data.pool,
-    solved: data.solved,
-    checks: data.checks.map((c) => ({ id: c.id, kind: c.kind, cell: c.cell, method: c.method, dueOn: c.dueOn, items: c.items, shortOfItems: c.shortOfItems, createdAt: c.createdAt, resolved: c.resolvedAt !== null })),
+    exams: data.exams,
+    takenExamIds: data.sessions.map((s) => s.examId),
+    done: data.done,
+    decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn })),
   }
 }
 
-/** 화면 한 벌 — 점검 문항 풀은 채울 칸이 정해진 뒤에 읽는다(두 번 계산) */
-export async function loadGoalReachView(db: SupabaseClient, userId: string, now: Date, override?: { choices?: PlanChoice[]; dailyBasics?: boolean }): Promise<{ view: GoalReachView; data: GoalReachData }> {
-  const data = await loadGoalReach(db, userId)
-  const asOf = now.toISOString()
-  const first = composeGoalReach(inputOf(data, asOf, override))
-  const cells = new Set<CellId>([...(first.gap?.order.map((g) => g.cell) ?? []), ...(first.stage === 'start_check' && data.goal?.targetGrade ? startCheckCells(first.current.grade, data.goal.targetGrade, 40) : [])])
-  if (cells.size === 0) return { view: first, data }
-  data.pool = await loadCheckPool(db, [...cells])
-  return { view: composeGoalReach(inputOf(data, asOf, override)), data }
+/** 화면 한 벌 — 응답지 · 점수 기록 · 계획 · 한 것 표시만 읽는다(문항 풀은 읽지 않는다) */
+export async function loadGoalReachView(db: SupabaseClient, userId: string, now: Date, override?: { choices?: PlanChoice[]; dailyBasics?: boolean }, labels?: Map<string, string>): Promise<{ view: GoalReachView; data: GoalReachData }> {
+  const data = await loadGoalReach(db, userId, labels)
+  return { view: composeGoalReach(inputOf(data, now.toISOString(), override)), data }
 }
 
 async function ownSession(db: SupabaseClient, userId: string, sessionId: unknown): Promise<string> {
@@ -61,15 +62,16 @@ async function ownSession(db: SupabaseClient, userId: string, sessionId: unknown
   return sessionId
 }
 
-/** 시험 기록 한 회의 부가 정보 + 「전에 풀어 본 문항」 표시. 같은 기록에 다시 보내면 그 값으로 바뀐다(이 표들은 이 기능이 새로 만든 것) */
+/** 시험 기록 한 회의 부가 정보 + 「전에 풀어 본 문항」 표시 + 범위(전체 · 독해만). 같은 기록에 다시 보내면 그 값으로 바뀐다(이 표들은 이 기능이 새로 만든 것) */
 export async function saveRecordMeta(db: SupabaseClient, userId: string, raw: unknown): Promise<{ ok: true }> {
   const b = obj(raw)
   const sessionId = await ownSession(db, userId, b.sessionId)
   if (b.takenTime !== undefined && b.takenTime !== null && !(typeof b.takenTime === 'string' && TIME.test(b.takenTime))) throw new GoalReachInputError('시각 형식이 맞지 않아요')
+  if (b.scope !== undefined && b.scope !== 'full' && b.scope !== 'reading') throw new GoalReachInputError('응답지 범위가 맞지 않아요')
   const seen = Array.isArray(b.seenBefore) ? [...new Set(b.seenBefore.filter((n): n is number => Number.isInteger(n) && (n as number) >= 1 && (n as number) <= 45))] : []
   const { error } = await db.from('csat_goal_session_meta').upsert({
     session_id: sessionId, user_id: userId, taken_time: (b.takenTime as string | null | undefined) ?? null,
-    report_raw_score: intIn(b.reportRawScore, 0, 100), report_grade: intIn(b.reportGrade, 1, 9), solved_through: intIn(b.solvedThrough, 0, 45), marks_asked: b.marksAsked === true,
+    report_raw_score: intIn(b.reportRawScore, 0, 100), report_grade: intIn(b.reportGrade, 1, 9), solved_through: intIn(b.solvedThrough, 0, 45), marks_asked: b.marksAsked === true, scope: b.scope === 'reading' ? 'reading' : 'full',
   }, { onConflict: 'session_id' })
   if (error) throw new Error(`기록 부가 정보 저장 실패: ${error.message}`)
   if (seen.length) {
@@ -79,7 +81,7 @@ export async function saveRecordMeta(db: SupabaseClient, userId: string, raw: un
   return { ok: true }
 }
 
-/** 점수만 넣은 기록 — 답 45개가 없다. 지도는 비고 시작 점검을 배치한다 */
+/** 점수만 넣은 기록 — 답 45개가 없다(정보가 없는 회차 · 사설 모의고사 포함). 지도는 비고 풀 회차를 추천한다 */
 export async function saveScoreRecord(db: SupabaseClient, userId: string, raw: unknown, today: string): Promise<{ id: string }> {
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
@@ -116,11 +118,12 @@ function parseChoices(raw: unknown): PlanChoice[] {
 }
 
 type Reason = 'initial' | 'learner_edit' | 'check_adjust' | 'new_record' | 'goal_change'
-async function insertPlan(db: SupabaseClient, userId: string, now: Date, choices: PlanChoice[], dailyBasics: boolean, reason: Reason, clientKey: string, methodHistory: Record<string, MethodId[]>, log: { cell: CellId | null; field: string; offered?: unknown; from?: unknown; to?: unknown }[]): Promise<{ planId: number; view: GoalReachView }> {
+type Log = { cell: CellId | null; field: string; offered?: unknown; from?: unknown; to?: unknown }[]
+async function insertPlan(db: SupabaseClient, userId: string, now: Date, choices: PlanChoice[], dailyBasics: boolean, reason: Reason, clientKey: string, methodHistory: Record<string, MethodId[]>, log: Log): Promise<{ planId: number; view: GoalReachView }> {
   const { data: prior } = await db.from('csat_goal_plan').select('id').eq('user_id', userId).eq('client_key', clientKey).maybeSingle()
   const { view, data } = await loadGoalReachView(db, userId, now, { choices, dailyBasics })
   if (prior) return { planId: prior.id as number, view }
-  if (!view.gap || !view.alloc || !data.goal) throw new GoalReachInputError('목표와 시험 기록이 먼저 필요해요')
+  if (!view.gap || !view.alloc || !data.goal) throw new GoalReachInputError('목표와 응답지가 먼저 필요해요')
   const byCell = new Map(choices.map((c) => [c.cell, c]))
   const { data: row, error } = await db.from('csat_goal_plan').insert({
     user_id: userId, goal_version_id: data.goal.versionId, goal: data.goal, canon_rev: CANON_REV,
@@ -146,7 +149,7 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
   const choices = parseChoices(b.choices ?? []), dailyBasics = b.dailyBasics === true
   const data = await loadGoalReach(db, userId)
   const before = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
-  const log: Parameters<typeof insertPlan>[8] = []
+  const log: Log = []
   for (const c of choices) {
     const p = before.get(c.cell)
     if ((c.method ?? 'basic') !== (p?.method ?? 'basic')) log.push({ cell: c.cell, field: 'method', offered: methodsForCell(c.cell).map((m) => m.id), from: p?.method ?? 'basic', to: c.method ?? 'basic' })
@@ -158,42 +161,40 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
   return insertPlan(db, userId, now, choices, dailyBasics, data.plan ? 'learner_edit' : 'initial', b.clientKey, data.plan?.methodHistory ?? {}, log)
 }
 
-/** 점검 배치 — 서버가 다시 고른 안 푼 기출을 저장한다. 문항이 모자라면 「확인할 새 문항 부족」 으로 남긴다 */
-export async function placeCheck(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ checkId: number; view: GoalReachView }> {
+/** 「한 것 표시」 — 이번 주 계획 줄을 했다고 표시한다(추가만). 진행률에만 쓰고 칸 상태는 바뀌지 않는다 */
+export async function markDone(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView }> {
   const b = obj(raw)
   const { view, data } = await loadGoalReachView(db, userId, now)
-  const due = view.dueChecks.find((d) => d.cell === b.cell)
-  if (!due) throw new GoalReachInputError('지금 배치할 점검이 아니에요')
-  const line = view.lines.find((l) => l.cell === due.cell)
-  const { data: row, error } = await db.from('csat_goal_check').insert({ user_id: userId, plan_id: data.plan?.id ?? null, kind: due.kind, cell: due.cell, method: line?.method ?? null, due_on: due.dueOn, items: due.items.map((i) => i.itemId), short_of_items: due.shortOfItems }).select('id').single()
-  if (error) throw new Error(`점검 저장 실패: ${error.message}`)
-  return { checkId: row.id as number, view: (await loadGoalReachView(db, userId, now)).view }
+  if (!view.progress || !data.plan) throw new GoalReachInputError('저장한 계획이 먼저 필요해요')
+  const line = view.progress.cells.find((c) => c.cell === b.cell)
+  if (!line) throw new GoalReachInputError('이번 주 계획에 없는 칸이에요')
+  const { error } = await db.from('csat_goal_done').insert({ user_id: userId, plan_id: data.plan.id, cell: line.cell, week: view.progress.week, done: b.done === true })
+  if (error) throw new Error(`한 것 표시 저장 실패: ${error.message}`)
+  return { view: (await loadGoalReachView(db, userId, now)).view }
 }
 
-/** 점검 결과를 닫고 학습자가 고른 조정을 계획에 반영한다(다른 방법 · 난도 낮추기 · 같은 방법으로 한 번 더) */
+/** **닫은 경로** — 학습지도는 문항을 내서 풀게 하지 않는다(설계서 §0-보). 시작 점검 · 2주 점검의 문항 배치는 더 하지 않는다 */
+export async function placeCheck(): Promise<never> {
+  throw new GoalReachClosedError('학습지도는 문항을 내지 않아요. 밖에서 푼 응답지를 넣어 주세요')
+}
+
+/** 2주 점검에서 학습자가 고른 것을 기록하고 계획에 반영한다(같은 방법 유지 · 다른 방법 · 난도 낮추기). 판정은 서버가 다시 계산한 것만 쓴다 */
 export async function chooseAfterCheck(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView }> {
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
   const { view, data } = await loadGoalReachView(db, userId, now)
-  const check = view.checks.find((c) => c.id === b.checkId)
-  const saved = data.checks.find((c) => c.id === b.checkId)
-  if (!check || !saved) throw new GoalReachInputError('없는 점검이에요')
-  if (check.result.outcome === 'pending') throw new GoalReachInputError('점검 문항을 다 푼 뒤에 고를 수 있어요')
+  const check = view.checkpoints.find((c) => c.cell === b.cell && c.dueOn === b.dueOn)
+  if (!check) throw new GoalReachInputError('지금 고를 점검이 아니에요')
   const chosen = check.result.proposals.find((p) => p.kind === b.kind && (p.method ?? null) === (b.method ?? null)) ?? null
-  if (check.result.outcome === 'not_filled' && !chosen) throw new GoalReachInputError('제안에 없는 선택이에요')
-  if (saved.resolvedAt === null) {
-    const { error } = await db.from('csat_goal_check').update({ result: { ...check.result, chosen: chosen ?? null }, resolved_at: now.toISOString() }).eq('id', saved.id).eq('user_id', userId).is('resolved_at', null)
-    if (error) throw new Error(`점검 결과 저장 실패: ${error.message}`)
-  }
+  if (check.result.outcome !== 'filled' && !chosen) throw new GoalReachInputError('제안에 없는 선택이에요')
+  const { error } = await db.from('csat_goal_check').insert({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: check.result.outcome === 'insufficient', result: { ...check.result, chosen: chosen ?? null }, resolved_at: now.toISOString() })
+  if (error) throw new Error(`점검 결과 저장 실패: ${error.message}`)
   if (!chosen) return { view: (await loadGoalReachView(db, userId, now)).view }
-  const usedMethod = saved.method ?? 'basic'
-  const history = { ...(data.plan?.methodHistory ?? {}), [check.cell]: [...(data.plan?.methodHistory?.[check.cell] ?? []), usedMethod] }
+  const history = { ...(data.plan?.methodHistory ?? {}), [check.cell]: [...(data.plan?.methodHistory?.[check.cell] ?? []), check.method] }
   const choices = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
-  const log: Parameters<typeof insertPlan>[8] = [{ cell: check.cell, field: 'adjust', offered: check.result.proposals, from: usedMethod, to: chosen }]
+  const log: Log = [{ cell: check.cell, field: 'adjust', offered: check.result.proposals, from: check.method, to: chosen }]
   if (chosen.kind === 'other_method' && chosen.method) choices.set(check.cell, { ...(choices.get(check.cell) ?? { cell: check.cell }), method: chosen.method })
-  if (chosen.kind === 'lower_level') { const lower = levelBelow(check.cell); if (lower) choices.set(check.cell, { ...(choices.get(check.cell) ?? { cell: check.cell }), method: 'lower_level' }) }
+  if (chosen.kind === 'lower_level' && levelBelow(check.cell)) choices.set(check.cell, { ...(choices.get(check.cell) ?? { cell: check.cell }), method: 'lower_level' })
   const out = await insertPlan(db, userId, now, [...choices.values()], data.plan?.dailyBasics ?? false, 'check_adjust', b.clientKey, history, log)
   return { view: out.view }
 }
-
-export const gradeFromBody = (v: unknown) => (isGrade(v) ? v : null)

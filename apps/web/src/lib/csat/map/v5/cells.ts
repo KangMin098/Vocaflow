@@ -5,14 +5,20 @@
 //   2. 창: 실제 시점 기준 최근 시험 3회 또는 최근 8주 가운데 **센 문항이 더 많은 쪽**. 그 이전은 이력.
 //   3. 「찍음」 표시 문항은 맞혔어도 정답으로 세지 않는다. 「못 풂」 · 답을 안 쓴 문항은 틀린 것으로 센다.
 //   4. 찍음 표시를 받지 않은 기록은 「찍음 여부 모름」 으로 따로 센다(정오는 그대로).
-//   5. 「전에 풀어 본 문항」 과 교재 기록(kind textbook)은 칸 상태에 넣지 않는다.
+//   5. 「전에 풀어 본 문항」 은 칸 상태에 넣지 않는다.
+//   5-보. **칸 상태의 재료는 입력한 응답지(kind exam)뿐이다**(설계서 §0-보). 앱 풀이 · 기출분석 기록 · 교재 기록 · 참고 기록은 칸 상태를 바꾸지 않는다.
 //   6. 센 문항이 3개 미만이면 「자료 부족」.
 
 import { cellId, MIN_ITEMS, parseCell, SHAKY_RATE, STABLE_RATE, WINDOW_DAYS, WINDOW_EXAMS, type CellId, type Level, type TaskId } from './definition'
 
 export type Mark = 'none' | 'guess' | 'timeout'
-/** exam = 실제로 치른 시험의 응답지 · check = 2주 점검/시작 점검 · app = 앱에서 푼 기출 · textbook = 교재 연습(칸 상태에 넣지 않는다) */
-export type RecordKind = 'exam' | 'check' | 'app' | 'textbook'
+/**
+ * exam = 학습자가 입력한 응답지(수능 · 모의평가 · 고3 학력평가) — **칸 상태에 들어가는 유일한 종류**
+ * reference = 참고 기록(고1 · 고2 학력평가 — 난도 단계의 척도가 달라 칸 상태에 넣지 않는다) · app / check = 앱 풀이(지금은 쓰지 않는다) · textbook = 교재 연습
+ */
+export type RecordKind = 'exam' | 'reference' | 'check' | 'app' | 'textbook'
+/** 칸 상태에 들어가는 기록인가 */
+export const countsForCells = (r: { kind: RecordKind }) => r.kind === 'exam'
 
 export interface RecordItem {
   itemId: string | null
@@ -71,9 +77,9 @@ export const stateOf = (n: number, correct: number): CellState =>
 /** 창 고르기 — asOf 까지의 기출 기록 가운데 「최근 시험 3회부터」 와 「최근 8주」 중 센 문항이 더 많은 쪽 */
 export function windowOf(records: LearnerRecord[], asOf: string): { rule: 'exams' | 'days' | 'none'; from: string | null; inWindow: LearnerRecord[]; history: LearnerRecord[] } {
   const until = ms(asOf)
-  const usable = records.filter((r) => r.kind !== 'textbook' && ms(r.takenAt) <= until).sort(byTakenAt)
+  const usable = records.filter((r) => countsForCells(r) && ms(r.takenAt) <= until).sort(byTakenAt)
   if (usable.length === 0) return { rule: 'none', from: null, inWindow: [], history: [] }
-  const exams = usable.filter((r) => r.kind === 'exam')
+  const exams = usable
   const examFrom = exams.length ? ms(exams[Math.max(0, exams.length - WINDOW_EXAMS)].takenAt) : null
   const dayFrom = until - WINDOW_DAYS * 86_400_000
   const size = (from: number | null) => (from === null ? -1 : usable.filter((r) => ms(r.takenAt) >= from).reduce((s, r) => s + r.items.filter(countable).length, 0))
@@ -129,7 +135,7 @@ export function cellChanges(before: CellMap, after: CellMap): CellChange[] {
 
 /** 기록마다(실제 시점 순) 그 시점의 지도를 다시 계산한 이력 — 지난 기록을 나중에 넣으면 그 뒤가 전부 달라진다 */
 export function timeline(records: LearnerRecord[]): { recordId: string; takenAt: string; map: CellMap }[] {
-  return records.filter((r) => r.kind !== 'textbook').sort(byTakenAt).map((r) => ({ recordId: r.id, takenAt: r.takenAt, map: cellMap(records, r.takenAt) }))
+  return records.filter(countsForCells).sort(byTakenAt).map((r) => ({ recordId: r.id, takenAt: r.takenAt, map: cellMap(records, r.takenAt) }))
 }
 
 /** 시간 관리의 사실 근거(정본 §2-2 풀이 행동) — 응답지만으로: 못 풂 표시 · 뒤쪽 문항 정답률이 앞쪽 같은 과제보다 떨어지는가 */
