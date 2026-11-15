@@ -31,8 +31,10 @@ import { blankFrags } from './pdf-frags'
  *  2 (2026-09-25): 그린 선으로 된 빈칸을 `______` 로 복원한다(`pdf-frags.blankFrags`).
  *  3 (2026-09-25): 줄 끝에 걸린 빈칸(문장 부호 없이 일찍 끝나고 다음 줄이 이어짐)을 복원한다.
  *  4 (2026-10-05): 밑줄 범위·도표를 보존하지 못하는 유형은 원본 크롭으로 표시한다.
- *  5 (2026-10-05): 함축 의미의 밑줄 범위도 원본 크롭으로 표시한다. */
-export const REFLOW_VERSION = 5
+ *  5 (2026-10-05): 함축 의미의 밑줄 범위도 원본 크롭으로 표시한다.
+ *  6 (2026-11-16): 학력평가 문제지의 부드러운 붙임표(U+00AD)를 붙임표로 되살린다(`pdf-frags.restoreSoftHyphens` — thirteenyearold → thirteen-year-old).
+ *     평가원 문제지의 추출 글은 글자까지 같다(그 글자가 없다) — 판만 올라 기기가 한 번 다시 읽는다. */
+export const REFLOW_VERSION = 6
 
 /** 문자 목록에는 밑줄의 끝과 도표가 없다. 추출된 글이 온전해도 원본을 보여야 한다. */
 export const VISUAL_PAPER_TYPES: ReadonlySet<string> = new Set([
