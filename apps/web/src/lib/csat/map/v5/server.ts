@@ -11,6 +11,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
 import type { Track } from './cells'
+import { loadShortChecksView, recordCheckMethod } from './check-server'
+import type { ShortChecksView } from './vocab-check'
 import { CANON_REV, parseCell, type CellId } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
@@ -207,6 +209,22 @@ export async function markDone(db: SupabaseClient, userId: string, raw: unknown,
   const { error } = await db.from('csat_goal_done').insert({ user_id: userId, plan_id: data.plan.id, cell: line.cell, week: view.progress.week, done: b.done === true })
   if (error) throw new Error(`한 것 표시 저장 실패: ${error.message}`)
   return { view: (await loadGoalReachView(db, userId, now)).view }
+}
+
+/**
+ * 짧은 확인의 결과를 보고 고른 방법 — 기록하고, 계획의 「기초를 매일 조금씩」 줄에 반영한다(S10 1단계).
+ * 저장한 계획이 있고 기초가 꺼져 있으면 켠 판을 새로 굳힌다(다른 줄은 그대로). 계획이 아직 없으면 기록만 하고, 계획을 세울 때 기초가 켜진 채로 시작한다.
+ * 짧은 확인의 결과 자체는 계획 줄 · 칸 상태 · 채울 칸을 바꾸지 않는다 — 바뀌는 것은 학습자가 고른 기초 줄뿐이다.
+ */
+export async function chooseCheckMethod(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView; checks: ShortChecksView }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  const { methodId } = await recordCheckMethod(db, userId, b, now)
+  const data = await loadGoalReach(db, userId)
+  if (data.plan && !data.plan.dailyBasics) {
+    await insertPlan(db, userId, now, { choices: data.plan.choices, dailyBasics: true, mode: 'edit' }, 'learner_edit', b.clientKey, data.plan.methodHistory, [{ cell: null, field: 'daily_basics', offered: { from: 'short_check', method: methodId }, from: false, to: true }])
+  }
+  return { view: (await loadGoalReachView(db, userId, now)).view, checks: await loadShortChecksView(db, userId, now) }
 }
 
 /** **닫은 경로** — 학습지도는 문항을 내서 풀게 하지 않는다(설계서 §0-보). 시작 점검 · 2주 점검의 문항 배치는 더 하지 않는다 */
