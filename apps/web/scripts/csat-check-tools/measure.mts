@@ -107,8 +107,8 @@ function tokens(passage: string): { w: string; initial: boolean }[] {
   return outT
 }
 const BANDS = Array.from({ length: 25 }, (_, i) => i + 1)
-type Hist = { n: number; band: number[]; proper: number; off: number }
-const newHist = (): Hist => ({ n: 0, band: BANDS.map(() => 0), proper: 0, off: 0 })
+type Hist = { n: number; band: number[]; proper: number; off: number; fn: number }
+const newHist = (): Hist => ({ n: 0, band: BANDS.map(() => 0), proper: 0, off: 0, fn: 0 })
 const offSeen = new Map<string, number>()
 const familyCount = new Map<string, number>() // 평가원 지문에서 낱말군이 나온 횟수
 let kiceFunction = 0
@@ -119,7 +119,7 @@ function add(h: Hist, passage: string, trackOff = false) {
     h.n += 1
     if (b === 'proper') h.proper += 1
     else if (b === 'off') { h.off += 1; if (trackOff) offSeen.set(t.w.toLowerCase(), (offSeen.get(t.w.toLowerCase()) ?? 0) + 1) }
-    else { h.band[b - 1] += 1; if (trackOff) { const hd = headOf(t.w); if (hd) { familyCount.set(hd, (familyCount.get(hd) ?? 0) + 1); const fm = formCount.get(hd) ?? new Map<string, number>(); fm.set(t.w.toLowerCase(), (fm.get(t.w.toLowerCase()) ?? 0) + 1); formCount.set(hd, fm); if (FUNCTION.has(hd)) kiceFunction += 1 } } }
+    else { h.band[b - 1] += 1; if (b === 1) { const hd0 = headOf(t.w); if (hd0 && FUNCTION.has(hd0)) h.fn += 1 } if (trackOff) { const hd = headOf(t.w); if (hd) { familyCount.set(hd, (familyCount.get(hd) ?? 0) + 1); const fm = formCount.get(hd) ?? new Map<string, number>(); fm.set(t.w.toLowerCase(), (fm.get(t.w.toLowerCase()) ?? 0) + 1); formCount.set(hd, fm); if (FUNCTION.has(hd)) kiceFunction += 1 } } }
   }
 }
 const pct = (x: number, n: number) => (n ? Number(((100 * x) / n).toFixed(2)) : null)
@@ -209,13 +209,23 @@ writeJson(path.join(out, 'off-list-top.json'), { kice_off_tokens: kiceAll.off, d
   })
 }
 
+// 어휘 확인의 층 가중치 — 기준(평가원 · 학평 학년)별. 층 = 1k 내용어 · 2k · 3k · 4k · 5k · 6~10k / 묻지 않는 몫 = 기능어 · 고유명사 · 1만 밖 · 목록 밖
+{
+  const w = (h: Hist) => { const r = (x: number) => Number((x / h.n).toFixed(4)); const sum = (a: number, b: number) => h.band.slice(a - 1, b).reduce((x, y) => x + y, 0); return { tokens: h.n, functionWords: r(h.fn), properNouns: r(h.proper), c1k: r(h.band[0] - h.fn), b2k: r(h.band[1]), b3k: r(h.band[2]), b4k: r(h.band[3]), b5k: r(h.band[4]), b6_10k: r(sum(6, 10)), beyond10k: r(sum(11, 25)), offList: r(h.off) } }
+  const hp = (g: number) => byKind.get(`hakpyeong_g${g}`)
+  writeJson(path.join(out, 'vocab-weights-by-basis.json'), {
+    note: '기준별 층 가중치(지문 토큰에서 차지하는 비율). kice = 수능 + 모의평가',
+    kice: w(kiceAll), hakpyeong_g1: hp(1) ? w(hp(1)!) : null, hakpyeong_g2: hp(2) ? w(hp(2)!) : null, hakpyeong_g3: hp(3) ? w(hp(3)!) : null,
+  })
+}
+
 // ── 읽을 분량 · 필요 속도 ───────────────────────────────────
 const enWords = (s: string) => (s.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g) ?? []).length
 const koChars = (s: string) => (s.match(/[가-힣]/g) ?? []).length
 const squash = (s: string) => s.replace(/[①-⑳]|\s+|[^A-Za-z]/g, '').toLowerCase()
 const READING_MIN = 45 // 70분 − 듣기 약 25분(듣기 17문항 방송 시간) — 가정
 const load: Record<string, unknown>[] = []
-for (const e of [...exams.values()].filter((x) => x.kind === 'suneung' || x.kind === 'mock').sort((a, b) => a.id.localeCompare(b.id))) {
+for (const e of [...exams.values()].sort((a, b) => a.id.localeCompare(b.id))) {
   const its = reading.filter((it) => it.exam_id === e.id)
   if (its.length !== 28) { load.push({ exam: e.id, label: e.label, skipped: `독해 지문 있는 문항 ${its.length}개(28개가 아님)` }); continue }
   let passage = 0, passageDup = 0, choiceEn = 0, choiceDup = 0, stemKo = 0, choiceKo = 0, stemEn = 0
@@ -237,7 +247,7 @@ for (const e of [...exams.values()].filter((x) => x.kind === 'suneung' || x.kind
   }
   const en = passage + choiceEn + stemEn
   load.push({
-    exam: e.id, label: e.label, kind: e.kind, year: e.year,
+    exam: e.id, label: e.label, kind: e.kind === 'hakpyeong' ? `hakpyeong_g${e.grade ?? '?'}` : e.kind, year: e.year,
     passage_words: passage, passage_words_removed_as_duplicate: passageDup, choice_en_words: choiceEn, choice_words_removed_as_passage_slices: choiceDup, stem_en_words: stemEn,
     korean_chars: { stem: stemKo, choices: choiceKo },
     english_words_total: en,
@@ -246,7 +256,9 @@ for (const e of [...exams.values()].filter((x) => x.kind === 'suneung' || x.kind
     wpm_passage_only_read_once: Number((passage / READING_MIN).toFixed(1)),
   })
 }
-const ok = load.filter((x) => typeof x.english_words_total === 'number') as { english_words_total: number; wpm_read_once: number; wpm_read60_think40: number; passage_words: number; kind: string }[]
+const okAll = load.filter((x) => typeof x.english_words_total === 'number') as { english_words_total: number; wpm_read_once: number; wpm_read60_think40: number; passage_words: number; kind: string }[]
+// 기준값(READING_REQUIRED)은 평가원 회차만으로 낸다. 학평은 학년별로 따로(by_group)
+const ok = okAll.filter((x) => x.kind === 'suneung' || x.kind === 'mock')
 const range = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return { min: s[0], median: s[Math.floor(s.length / 2)], max: s[s.length - 1], mean: Number((s.reduce((a, b) => a + b, 0) / s.length).toFixed(1)) } }
 writeJson(path.join(out, 'reading-load.json'), {
   assumption: { reading_minutes: READING_MIN, note: '시험 70분에서 듣기 방송 약 25분을 뺀 값(가정). 듣기 사이에 독해를 푸는 시간은 넣지 않았다. 우리말 발문 · 선지는 낱말로 바꾸지 않고 글자 수만 따로 적는다' },
@@ -254,28 +266,31 @@ writeJson(path.join(out, 'reading-load.json'), {
   summary: {
     english_words_total: range(ok.map((x) => x.english_words_total)), passage_words: range(ok.map((x) => x.passage_words)),
     wpm_read_once: range(ok.map((x) => x.wpm_read_once)), wpm_read60_think40: range(ok.map((x) => x.wpm_read60_think40)),
+    by_group: Object.fromEntries(['suneung', 'mock', 'hakpyeong_g1', 'hakpyeong_g2', 'hakpyeong_g3'].map((g) => { const xs = okAll.filter((x) => x.kind === g); return [g, xs.length ? { exams: xs.length, english_words_total: range(xs.map((x) => x.english_words_total)), passage_words: range(xs.map((x) => x.passage_words)), wpm_read_once: range(xs.map((x) => x.wpm_read_once)), wpm_read60_think40: range(xs.map((x) => x.wpm_read60_think40)) } : null] })),
     suneung_only: { wpm_read_once: range(ok.filter((x) => x.kind === 'suneung').map((x) => x.wpm_read_once)), wpm_read60_think40: range(ok.filter((x) => x.kind === 'suneung').map((x) => x.wpm_read60_think40)) },
   },
   by_exam: load,
 })
 
 // ── 속도 재기용 지문의 기준(평가원 독해 지문 프로필) ─────────
-const prof: { words: number; sentWords: number; cum3k: number; cum5k: number; level: number | null; long: boolean }[] = []
-for (const it of reading.filter((x) => isKice(x) && isFirst(x))) {
+const prof: { words: number; sentWords: number; cum3k: number; cum5k: number; level: number | null; long: boolean; group: string }[] = []
+for (const it of reading.filter((x) => isFirst(x))) {
   const p = it.passage!
   const h = newHist(); add(h, p)
   const ss = splitSentences(p).map((r) => p.slice(r.start, r.end)).filter((s) => enWords(s) >= 3)
   const s = summary(h)
-  prof.push({ words: h.n, sentWords: ss.length ? h.n / ss.length : 0, cum3k: s.cum_pct_with_proper[2], cum5k: s.cum_pct_with_proper[4], level: cells.get(it.id)?.level ?? null, long: it.no >= 41 })
+  prof.push({ words: h.n, sentWords: ss.length ? h.n / ss.length : 0, cum3k: s.cum_pct_with_proper[2], cum5k: s.cum_pct_with_proper[4], level: cells.get(it.id)?.level ?? null, long: it.no >= 41, group: isKice(it) ? 'kice' : kindOf(it) })
 }
 const q = (xs: number[], p: number) => { const s = [...xs].sort((a, b) => a - b); return Number(s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(1)) }
 const stat = (xs: number[]) => ({ p10: q(xs, 0.1), p25: q(xs, 0.25), median: q(xs, 0.5), p75: q(xs, 0.75), p90: q(xs, 0.9) })
-const single = prof.filter((x) => !x.long)
+const single = prof.filter((x) => !x.long && x.group === 'kice')
 writeJson(path.join(out, 'passage-profile.json'), {
   note: '평가원(수능 · 모의평가) 독해 지문 — 한 문항 지문(18~40번)과 장문(41~45번)을 가른다. 덮임 = 고유명사 포함 누적',
   single_passages: { n: single.length, words: stat(single.map((x) => x.words)), words_per_sentence: stat(single.map((x) => x.sentWords)), cum_cover_3k: stat(single.map((x) => x.cum3k)), cum_cover_5k: stat(single.map((x) => x.cum5k)) },
   by_level: Object.fromEntries([1, 2, 3, 4].map((l) => { const xs = single.filter((x) => x.level === l); return [`L${l}`, xs.length ? { n: xs.length, words: stat(xs.map((x) => x.words)), words_per_sentence: stat(xs.map((x) => x.sentWords)), cum_cover_3k: stat(xs.map((x) => x.cum3k)) } : null] })),
-  long_passages: { n: prof.filter((x) => x.long).length, words: stat(prof.filter((x) => x.long).map((x) => x.words)) },
+  long_passages: { n: prof.filter((x) => x.long && x.group === 'kice').length, words: stat(prof.filter((x) => x.long && x.group === 'kice').map((x) => x.words)) },
+  // 학평 학년별 한 문항 지문(18~40번) — 같은 잣대
+  by_group: Object.fromEntries(['kice', 'hakpyeong_g1', 'hakpyeong_g2', 'hakpyeong_g3'].map((g) => { const xs = prof.filter((x) => !x.long && x.group === g); return [g, xs.length ? { n: xs.length, words: stat(xs.map((x) => x.words)), words_per_sentence: stat(xs.map((x) => x.sentWords)), cum_cover_3k: stat(xs.map((x) => x.cum3k)), cum_cover_5k: stat(xs.map((x) => x.cum5k)) } : null] })),
 })
 
 // ── 문장 미니 문항의 칸별 수(검수 3명 통과 · 열린 것) ─────────
