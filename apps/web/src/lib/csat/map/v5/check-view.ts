@@ -58,7 +58,7 @@ const valid = (tool: LiveTool, v: unknown) => (tool === 'vocab_check' ? isVocab(
 function toolView(tool: LiveTool, rows: readonly ShortCheckRow[], asOf: string, setIds: readonly string[]): ToolView {
   const mine = rows.filter((r) => r.tool === tool && Date.parse(r.takenAt) <= Date.parse(asOf)).sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt) || a.id - b.id)
   const done = mine.filter((r) => !r.skipped && valid(tool, r.result))
-  const says = (r: ShortCheckRow): CheckSays => (tool === 'vocab_check' ? { kind: 'vocab', vocab: vocabSays(r.result as VocabResult) } : { kind: 'speed', speed: speedSays(r.result as SpeedResult) })
+  const says = (r: ShortCheckRow): CheckSays => (tool === 'vocab_check' ? { kind: 'vocab', vocab: vocabSays(r.result as VocabResult) } : { kind: 'speed', speed: speedSays(r.result as SpeedResult, canonicalSetId(r.setId)) })
   const view = (r: ShortCheckRow): CheckResultView => ({ id: r.id, takenAt: r.takenAt, setId: canonicalSetId(r.setId), says: says(r), method: methodOfTool(tool, r.methodChosen) })
   const last = done.at(-1) ?? null, before = done.at(-2) ?? null
   const pair = (r: ShortCheckRow) => ({ setId: canonicalSetId(r.setId), materialRev: r.materialRev })

@@ -336,7 +336,7 @@
     "cell": "R3-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 4문항 중 1",
+    "accumulate": "지금 4문항 중 1개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -345,7 +345,7 @@
     "cell": "R2-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 4문항 중 1",
+    "accumulate": "지금 4문항 중 1개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1099,7 +1099,7 @@
     "cell": "R3-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 8문항 중 5",
+    "accumulate": "지금 8문항 중 5개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1108,7 +1108,7 @@
     "cell": "R2-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 8문항 중 5",
+    "accumulate": "지금 8문항 중 5개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1117,7 +1117,7 @@
     "cell": "V2-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 8문항 중 4",
+    "accumulate": "지금 8문항 중 4개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1126,7 +1126,7 @@
     "cell": "R4-D3",
     "facts": [],
     "lacking": true,
-    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1135,7 +1135,7 @@
     "cell": "R3-D3",
     "facts": [],
     "lacking": true,
-    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1144,7 +1144,7 @@
     "cell": "R2-D3",
     "facts": [],
     "lacking": true,
-    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1153,7 +1153,7 @@
     "cell": "V2-D3",
     "facts": [],
     "lacking": true,
-    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1162,7 +1162,7 @@
     "cell": "S2-D3",
     "facts": [],
     "lacking": true,
-    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 한 회를 넣으면 개수가 보여요",
+    "accumulate": "아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1899,7 +1899,7 @@
      "응답지 2회 가운데 2회에서 이 칸을 틀렸어요(같은 유형 · 난도에서 되풀이)"
     ],
     "lacking": false,
-    "accumulate": "지금 8문항 중 3",
+    "accumulate": "지금 8문항 중 3개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -1908,7 +1908,7 @@
     "cell": "R2-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 4문항 중 1",
+    "accumulate": "지금 4문항 중 1개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -2999,7 +2999,7 @@
     "cell": "L3-D1",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 4문항 중 2",
+    "accumulate": "지금 4문항 중 2개 맞힘",
     "basicMethod": "앱 밖에서 이 유형의 듣기를 연습하고, 확인은 응답지의 듣기 문항으로 해요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -3008,7 +3008,7 @@
     "cell": "R2-D1",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 4문항 중 1",
+    "accumulate": "지금 4문항 중 1개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -3524,7 +3524,7 @@
     "cell": "R3-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 8문항 중 5",
+    "accumulate": "지금 8문항 중 5개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -3533,7 +3533,7 @@
     "cell": "R2-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 8문항 중 5",
+    "accumulate": "지금 8문항 중 5개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -3542,7 +3542,7 @@
     "cell": "V2-D2",
     "facts": [],
     "lacking": true,
-    "accumulate": "지금 8문항 중 4",
+    "accumulate": "지금 8문항 중 4개 맞힘",
     "basicMethod": "이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요",
     "textbook": "preparing",
     "itemExplanations": []
@@ -3777,7 +3777,7 @@
       4
      ],
      "outcome": "filled",
-     "message": "그 뒤로 넣은 응답지에서 4문항 중 4개 — 이 칸이 채워졌어요",
+     "message": "그 뒤로 넣은 응답지에서 4문항 중 4개 맞힘 — 이 칸이 채워졌어요",
      "proposals": []
     }
    },
@@ -3807,7 +3807,7 @@
       4
      ],
      "outcome": "filled",
-     "message": "그 뒤로 넣은 응답지에서 4문항 중 4개 — 이 칸이 채워졌어요",
+     "message": "그 뒤로 넣은 응답지에서 4문항 중 4개 맞힘 — 이 칸이 채워졌어요",
      "proposals": []
     }
    },
@@ -3837,7 +3837,7 @@
       4
      ],
      "outcome": "not_filled",
-     "message": "그 뒤로 넣은 응답지에서 4문항 중 0개 — 이 방법으로는 아직 달라지지 않았어요",
+     "message": "그 뒤로 넣은 응답지에서 4문항 중 0개 맞힘 — 이 방법으로는 아직 달라지지 않았어요",
      "proposals": [
       {
        "kind": "other_method",

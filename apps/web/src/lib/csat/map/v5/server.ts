@@ -13,6 +13,7 @@ import { composeGoalReach, type ComposeInput, type GoalReachView } from './compo
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
+import { sameSheets, type SameSheet } from './sheet-input'
 import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
@@ -214,6 +215,29 @@ export async function markDone(db: SupabaseClient, userId: string, raw: unknown,
   return { view: (await loadGoalReachView(db, userId, now)).view }
 }
 
+/**
+ * 응답지를 저장하기 전에 — 같은 학습자 · 같은 회차 · 같은 실제 날짜의 기록이 이미 있는지 본다(S14 §1-1).
+ * 응답지 저장은 기존 시험 기록 API(v4 와 함께 쓴다 · 계약을 바꾸지 않는다)가 하므로, 중복은 그 앞에서 이 확인으로 막는다.
+ * 같은 회차를 **다른 날** 다시 본 것은 날짜가 달라 여기 걸리지 않는다 — 따로 들어간다.
+ * 읽는 것: 본인 기록의 id · 넣은 시각 · 본인이 고른 답. 정오 · 점수 칸은 읽지 않는다.
+ */
+export async function precheckSheet(db: SupabaseClient, userId: string, raw: unknown): Promise<{ existing: SameSheet[] }> {
+  const b = obj(raw)
+  if (typeof b.examId !== 'string' || b.examId.length < 1 || b.examId.length > 20) throw new GoalReachInputError('시험을 골라 주세요')
+  if (typeof b.takenAt !== 'string' || !DATE.test(b.takenAt)) throw new GoalReachInputError('본 날짜를 넣어 주세요')
+  const choices = obj(b.choices)
+  const { data: sess, error } = await db.from('csat_dx_session').select('id, created_at').eq('user_id', userId).eq('exam_id', b.examId).eq('taken_at', b.takenAt).order('created_at', { ascending: true }).limit(20)
+  if (error) throw new Error(`시험 기록 조회 실패: ${error.message}`)
+  const sessions = ((sess ?? []) as Record<string, unknown>[]).map((s) => ({ id: String(s.id), enteredAt: String(s.created_at) }))
+  if (sessions.length === 0) return { existing: [] }
+  const { data: resp, error: e2 } = await db.from('csat_dx_response').select('session_id, item_no, chosen_option').in('session_id', sessions.map((s) => s.id)).limit(1000)
+  if (e2) throw new Error(`응답 조회 실패: ${e2.message}`)
+  const { data: metas, error: e3 } = await db.from('csat_goal_session_meta').select('session_id').eq('user_id', userId).in('session_id', sessions.map((s) => s.id))
+  if (e3) throw new Error(`기록 정보 조회 실패: ${e3.message}`)
+  const answers = Object.fromEntries(Array.from({ length: 45 }, (_, i) => [i + 1, typeof choices[i + 1] === 'number' ? (choices[i + 1] as number) : null]))
+  return { existing: sameSheets(sessions, ((resp ?? []) as Record<string, unknown>[]).map((r) => ({ sessionId: String(r.session_id), no: Number(r.item_no), chosen: typeof r.chosen_option === 'number' ? r.chosen_option : null })), answers, new Set(((metas ?? []) as Record<string, unknown>[]).map((m) => String(m.session_id)))) }
+}
+
 /** 기준 고르기 · 바꾸기 — 학습자가 고른 것을 기록한다(추가만). 실제 학년은 묻지 않는다. 앞 기준의 기록은 지우지 않는다(「지난 기준 기록」) */
 export async function chooseBasis(db: SupabaseClient, userId: string, raw: unknown): Promise<{ ok: true }> {
   const b = obj(raw)
@@ -277,12 +301,12 @@ export async function chooseCheckMethod(db: SupabaseClient, userId: string, raw:
     await insertPlan(db, userId, now, { choices: data.plan.choices, dailyBasics: true, mode: 'edit' }, 'learner_edit', b.clientKey, data.plan.methodHistory, [{ cell: null, field: 'daily_basics', offered: { from: 'short_check', method: methodId }, from: false, to: true }])
   }
   const after = await loadGoalReachView(db, userId, now)
-  return { view: after.view, checks: await loadShortChecksView(db, userId, now), basicsImpact: basicsImpactOf(after.data, now) }
+  return { view: after.view, checks: await loadShortChecksView(db, userId, now, after.data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(after.data, now) }
 }
 
 /** **닫은 경로** — 학습지도는 문항을 내서 풀게 하지 않는다(설계서 §0-보). 시작 점검 · 2주 점검의 문항 배치는 더 하지 않는다 */
 export async function placeCheck(): Promise<never> {
-  throw new GoalReachClosedError('학습지도는 문항을 내지 않아요. 밖에서 푼 응답지를 넣어 주세요')
+  throw new GoalReachClosedError('이 화면은 문항을 내지 않아요. 밖에서 푼 응답지를 넣어 주세요')
 }
 
 /** 2주 점검에서 학습자가 고른 것을 기록하고 계획에 반영한다(같은 방법 유지 · 다른 방법 · 난도 낮추기). 판정은 서버가 다시 계산한 것만 쓴다 */

@@ -193,7 +193,9 @@ describe('화면의 한계 표기 · 금지 표현(완료 기준 ④ ⑤)', () =
     for (const text of ['2022~2026년 학력평가의 등급 비율로 만든 기준이에요', '실제 학습자로 확인된 기준이 아니에요(고3 · 수능 기준도 같아요)', '이 칸은 기준이 아직 불안정해요', '듣기는 유형을 나누지 않고 한 덩어리로 봐요', '다른 기준의 등급으로 바꿔 말하지 않아요']) expect(screen, text).toContain(text)
     expect(screen).toContain('data-testid="unstable-cell"')
     expect(screen).toContain('중학생이거나 처음이라면 고1 기준부터')
-    expect(screen).toContain('평가원(수능 · 모의평가) 독해 지문이에요')
+    // 짧은 확인의 기준별 값이 생겼다(S14) — 「평가원 지문 기준으로 말해요」 안내는 없다
+    expect(screen).not.toContain('평가원(수능 · 모의평가) 독해 지문이에요')
+    expect(screen).toContain('data-testid="check-basis"')
   })
   it('학년을 묻지 않는다 · 닫힌 학년 안내는 없다', () => {
     expect(screen).not.toMatch(/몇 학년|학년을 (골라|선택|입력)|아직 목표 기준표가 없어요|grade_only/)

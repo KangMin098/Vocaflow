@@ -185,6 +185,9 @@ describe('허용 이벤트 목록', () => {
     'csat_map_node_opened',
     'csat_map_goal_set',
     'csat_map_task_toggled',
+    // 학습지도 v5 「목표까지」(S14 — 속성에 정오 · 점수 · 등급 · 칸 · 회차 · 낱말 없음: csat/map/v5/__tests__/preswitch.test.ts)
+    'csat_goal_basis_chosen', 'csat_goal_target_set', 'csat_goal_sheet_saved', 'csat_goal_plan_saved', 'csat_goal_plan_kept',
+    'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method',
     // 2026-10-10 — 학습 지도 rev4 Workspace 2종. DB 허용 목록은 20261008160000_learning_sessions_integrated 에 이미 있다
     'csat_workspace_opened',
     'csat_workspace_suggestion_applied',

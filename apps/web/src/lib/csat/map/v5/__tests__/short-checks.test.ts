@@ -13,21 +13,15 @@ import { describe, expect, it } from 'vitest'
 import { estimateKnownShare, readingSpeedFact, VOCAB_STRATA } from '../../../check-tools/compute'
 import { canonicalSetId, doneSetIds, METHODS_OF, shortChecksView, type ShortCheckRow } from '../check-view'
 import { SPEED_METHODS, speedCompare, speedOutcomes, speedSays, type SpeedPassageInput, type SpeedResult } from '../speed-check'
-import { DONT_KNOW, evidenceLimit, evidenceText, pickCheckSet, stratumOfRef, UNVERIFIED_NOTE, VOCAB_METHODS, vocabCompare, vocabResultOf, vocabSays, type CheckLine, type VocabResult } from '../vocab-check'
+import type { Basis } from '../definition'
+import { evidenceLimit, evidenceText, pickCheckSet, UNVERIFIED_NOTE, VOCAB_METHODS, vocabCompare, vocabResultOf, vocabSays, type CheckLine, type VocabResult } from '../vocab-check'
 
 const SIZE = { c1k: 6, b2k: 8, b3k: 8, b4k: 5, b5k: 4, b6_10k: 5 } as const
 /** A 의 채점 결과 모양(문항별 줄 + 추정)을 만든다 — 대역마다 right 개 맞힘 · dontKnow 개 「모르겠어요」 · 나머지 틀림 */
-function vocab(right: Partial<Record<keyof typeof SIZE, number>>, dontKnow: Partial<Record<keyof typeof SIZE, number>> = {}, skip: (keyof typeof SIZE)[] = []): VocabResult {
-  const lines: CheckLine[] = []
-  for (const s of VOCAB_STRATA) {
-    if (skip.includes(s.id)) continue
-    for (let i = 1; i <= SIZE[s.id]; i++) {
-      const ok = i <= (right[s.id] ?? 0), dk = !ok && i <= (right[s.id] ?? 0) + (dontKnow[s.id] ?? 0)
-      lines.push({ ref: `vc|${s.id}|w${i}`, choice: dk ? DONT_KNOW : ok ? 1 : 2, correct: ok })
-    }
-  }
+function vocab(right: Partial<Record<keyof typeof SIZE, number>>, dontKnow: Partial<Record<keyof typeof SIZE, number>> = {}, skip: (keyof typeof SIZE)[] = [], basis?: Basis): VocabResult {
   const tally = VOCAB_STRATA.filter((s) => !skip.includes(s.id)).map((s) => ({ stratum: s.id, asked: SIZE[s.id], correct: right[s.id] ?? 0, dontKnow: dontKnow[s.id] ?? 0 }))
-  return vocabResultOf(lines, estimateKnownShare(tally, 4))
+  // A 의 채점은 평가원 가중치로 온다 — 고른 기준의 값으로 다시 내는 것은 vocabResultOf 의 일이다
+  return vocabResultOf(estimateKnownShare(tally, 4), basis)
 }
 const ALL = { c1k: 6, b2k: 8, b3k: 8, b4k: 5, b5k: 4, b6_10k: 5 }
 /** 읽기 속도 결과 — 글마다 [낱말 수, 초, 맞게 가린 진술 수, 화면을 벗어났는가] */
@@ -53,8 +47,10 @@ describe('재료와 채점은 트랙 A 의 서버 함수를 거친다', () => {
     expect(server).not.toMatch(/raw\.(result|correct|lines|fact)\b/)
     expect(server.match(/throw new Error\('짧은 확인 재료 조회 실패'\)/g)!.length).toBeGreaterThanOrEqual(3)
   })
-  it('빈도대별 개수는 채점 줄에서 센다(문항 번호의 빈도대) — 모양이 다른 번호는 세지 않는다', () => {
-    expect([stratumOfRef('vc|b3k|giant'), stratumOfRef('vc|zz|x'), stratumOfRef('giant')]).toEqual(['b3k', null, null])
+  it('빈도대별 개수는 A 가 센 값(perStratum)을 그대로 쓴다 — 문항 번호의 모양에서 빈도대를 읽지 않는다(S14)', () => {
+    const src = fs.readFileSync(path.resolve(__dirname, '../vocab-check.ts'), 'utf8')
+    expect(src).not.toMatch(/stratumOfRef|ref.split/)
+    expect(src).toContain('fact.perStratum.find')
     const r = vocab({ c1k: 6, b2k: 7, b3k: 5 }, { b3k: 2, b6_10k: 5 })
     expect(r.perStratum.find((s) => s.stratum === 'b3k')).toEqual({ stratum: 'b3k', asked: 8, correct: 5, dontKnow: 2 })
     expect(r.perStratum.find((s) => s.stratum === 'b6_10k')).toEqual({ stratum: 'b6_10k', asked: 5, correct: 0, dontKnow: 5 })
@@ -75,7 +71,7 @@ describe('어휘 확인 — 결과를 말하는 방식', () => {
   })
   it('전체 비율은 범위로만 말한다 — 한 숫자로 말하지 않고, 참고선을 넘었는지도 말하지 않는다', () => {
     const says = vocabSays(vocab(ALL))
-    expect(says.range).toMatch(/^평가원 독해 지문의 낱말 가운데 뜻을 아는 것은 약 \d+~\d+% 사이로 봐요\. 36개로 본 것이라 폭이 넓고, 한 숫자로는 말할 수 없어요\.$/)
+    expect(says.range).toMatch(/^이번에 고른 낱말 36개로 어림하면, 평가원 독해 지문의 낱말 가운데 약 \d+~\d+%에 해당해요\. 낱말 수가 적어 폭이 넓고, 한 숫자로는 말할 수 없어요\.$/)
     const [lo, hi] = says.range!.match(/(\d+)~(\d+)%/)!.slice(1).map(Number)
     expect(hi - lo).toBeGreaterThanOrEqual(5)
     expect(says.reference).toContain('이 시험에서 확인된 값이 아니에요')
@@ -87,21 +83,21 @@ describe('어휘 확인 — 결과를 말하는 방식', () => {
 describe('읽기 속도 확인 — 결과를 말하는 방식', () => {
   it('진술 4개를 모두 맞게 가린 글만으로 속도를 말하고, 필요한 속도는 가정과 함께 나란히 놓는다', () => {
     const says = speedSays(speed([[163, 80, 4], [163, 70, 4]]))
-    expect(says.speed).toBe('이 글들을 분당 약 130단어로 읽었어요.')
+    expect(says.speed).toBe('이 글들을 분당 약 130낱말로 읽었어요.')
     expect(says.none).toBeNull()
-    expect(says.required).toBe('수능 독해 지문을 시간 안에 한 번 읽으려면 약 100단어, 생각할 시간까지 두려면 약 160~180단어가 필요해요(독해 45분 · 읽기 60% 라는 가정).')
-    expect(says.notes).toEqual(['글 2개로 잰 값이라 폭이 넓어요(글마다 분당 122~140단어).', '새로 쓴 글이라 실제 수능 지문과 꼭 같지 않아요. 글 속의 사람 · 이름 · 수치는 지어낸 예예요.'])
+    expect(says.required).toBe('수능 독해 지문을 시간 안에 한 번 읽으려면 약 100낱말, 생각할 시간까지 두려면 약 160~180낱말이 필요해요(독해 45분 · 읽기 60% 라는 가정).')
+    expect(says.notes).toEqual(['글 2개로 잰 값이라 폭이 넓어요(글마다 분당 122~140낱말).', '새로 쓴 글이라 실제 수능 지문과 꼭 같지 않아요. 글 속의 사람 · 이름 · 수치는 지어낸 예예요.'])
     // 빠르다 · 느리다고 평가하지 않는다 — 필요한 속도와 견준 말이 없다
     expect(JSON.stringify(says)).not.toMatch(/느려|느립|빨라요|빠릅|모자라|부족|못 미|충분|넘어요/)
   })
   it('한 글만 쓸 수 있으면 그 글만으로 · 쓰지 않은 글은 까닭을 말한다(진술을 다 못 가림 · 화면을 벗어남)', () => {
     const one = speedSays(speed([[163, 80, 4], [163, 70, 3]]))
-    expect(one.speed).toBe('이 글을 분당 약 122단어로 읽었어요.')
-    expect(one.notes).toEqual(['글 하나로 잰 값이라 폭이 넓어요.', '새로 쓴 글이라 실제 수능 지문과 꼭 같지 않아요. 글 속의 사람 · 이름 · 수치는 지어낸 예예요.', '진술 4개를 다 맞게 가리지 못한 글 1개는 쓰지 않았어요 — 끝까지 읽은 글만 속도에 써요.'])
+    expect(one.speed).toBe('이 글을 분당 약 122낱말로 읽었어요.')
+    expect(one.notes).toEqual(['글 하나로 잰 값이라 폭이 넓어요.', '새로 쓴 글이라 실제 수능 지문과 꼭 같지 않아요. 글 속의 사람 · 이름 · 수치는 지어낸 예예요.', '진술 4개를 다 맞게 가리지 못한 글 1개는 쓰지 않았어요 — 진술 4개를 모두 맞게 가린 글만 속도에 써요.'])
     const away = speed([[163, 80, 4], [163, 20, 4, true]])
     expect(away.passages[1]).toMatchObject({ away: true, seconds: null })
     expect(speedSays(away).notes).toContain('읽는 동안 화면을 벗어난 글 1개는 쓰지 않았어요.')
-    expect(speedSays(away).speed).toBe('이 글을 분당 약 122단어로 읽었어요.')
+    expect(speedSays(away).speed).toBe('이 글을 분당 약 122낱말로 읽었어요.')
   })
   it('둘 다 못 쓰면 속도를 말하지 않는다 — 「다시 해 볼 수 있어요」', () => {
     const none = speedSays(speed([[163, 80, 3], [163, 70, 2]]))
@@ -110,8 +106,8 @@ describe('읽기 속도 확인 — 결과를 말하는 방식', () => {
     expect(speedSays(speed([[163, 80, 4, true], [163, 70, 4, true]])).none).not.toBeNull()
     // 오래 멈춘 글(분당 30단어 미만) · 넘긴 글(분당 600단어 초과)은 진술을 다 맞혀도 쓰지 않고, 그렇다고 말한다
     const paused = speedSays(speed([[163, 80, 4], [163, 900, 4]]))
-    expect(paused.speed).toBe('이 글을 분당 약 122단어로 읽었어요.')
-    expect(paused.notes).toContain('읽은 시간이 너무 길거나 짧은 글 1개는 쓰지 않았어요(오래 멈췄거나 읽지 않고 넘긴 것으로 봐요).')
+    expect(paused.speed).toBe('이 글을 분당 약 122낱말로 읽었어요.')
+    expect(paused.notes).toContain('잰 시간이 계산에 쓰는 범위를 벗어난 글 1개는 쓰지 않았어요.')
     expect(speedSays(speed([[163, 5, 4], [163, 4, 4]])).none).not.toBeNull()
   })
 })
@@ -146,7 +142,7 @@ describe('다시 할 때 — 아직 하지 않은 묶음이 먼저 · 앞 결과
     const a = row(1, 'speed_check', '2026-10-20', 'speed-set-1', speed([[163, 80, 4], [163, 70, 4]]))
     const b = row(2, 'speed_check', '2026-11-04', 'speed-set-2', speed([[159, 66, 4], [163, 70, 3]]))
     const v = shortChecksView([a, b], '2026-11-05T03:00:00.000Z', SETS).speed
-    expect(v.compare!.rows).toEqual([{ key: 'wpm', label: '읽은 속도', before: '분당 약 130단어', after: '분당 약 145단어' }, { key: 'used', label: '속도에 쓴 글', before: '2개 / 2개', after: '1개 / 2개' }])
+    expect(v.compare!.rows).toEqual([{ key: 'wpm', label: '읽은 속도', before: '분당 약 130낱말', after: '분당 약 145낱말' }, { key: 'used', label: '속도에 쓴 글', before: '2개 / 2개', after: '1개 / 2개' }])
     expect(v.compare!.note).toContain('두 벌의 글 수준이 꼭 같지 않고')
     expect(v.freshSetLeft).toBe(false)
     expect(speedCompare({ result: a.result as SpeedResult, setId: 's', materialRev: 'r' }, { result: b.result as SpeedResult, setId: 's', materialRev: 'r' }).note).toContain('내용을 기억해서')

@@ -7,13 +7,16 @@
 //   · **결과는 1층 칸 상태 · 채울 칸 · 전망의 재료가 아니다.** 지도 계산 쪽은 이 모듈을 부르지 않는다.
 //   · 계산 · 기준값은 트랙 A 의 것(`check-tools/compute` readingSpeedFact · READING_REQUIRED — 재료 판본에 묶임).
 
-import type { ReadingSpeedFact } from '../../check-tools/compute'
+import { READING_REQUIRED, READING_REQUIRED_BY_BASIS, type ReadingSpeedFact } from '../../check-tools/compute'
+import type { Basis } from './definition'
 import { BASELINE } from './plan'
-import type { BasicsMethod, CheckCompare, CheckLine } from './vocab-check'
+import { basisOfResult, CHECK_BASIS, CHECK_BASIS_NAME, type BasicsMethod, type CheckCompare, type CheckLine } from './vocab-check'
 
 /** 저장하는 결과 — A 의 사실 + 글마다의 처리(쓴 글 · 진술을 다 맞히지 못한 글 · 화면을 벗어난 글) */
 export interface SpeedPassageOutcome { ref: string; seconds: number | null; away: boolean; statementsRight: number; statements: number }
-export interface SpeedResult { kind: 'speed'; fact: ReadingSpeedFact; passages: SpeedPassageOutcome[] }
+export interface SpeedResult { kind: 'speed'; basis?: Basis; fact: ReadingSpeedFact; passages: SpeedPassageOutcome[] }
+/** 고1 기준에 맞춰 쓴 글 묶음인가 — 트랙 A 의 묶음 이름 규칙(`speed-set-g1-1` 식 · `check-tools/server` setBasisOf 와 같은 규칙). 그 기준의 묶음을 고르는 것은 A 의 listCheckSets 가 한다 */
+export const isG1SpeedSet = (setId: string) => /-g1-/.test(setId)
 
 /** 화면이 보낸 글 한 개의 응답 — 읽은 시간(초) · 진술마다 나왔다(true) / 나오지 않았다(false) · 읽는 동안 화면을 벗어났는가 */
 export interface SpeedPassageInput { ref: string; seconds: number; statements: (boolean | null)[]; away: boolean }
@@ -37,30 +40,36 @@ export interface SpeedSays {
   /** 폭 · 재료의 한계 · 쓰지 않은 글 */
   notes: string[]
 }
-export function speedSays(r: SpeedResult): SpeedSays {
-  const f = r.fact, q = f.required
+export function speedSays(r: SpeedResult, setId = ''): SpeedSays {
+  const f = r.fact, basis = basisOfResult(r), q = READING_REQUIRED_BY_BASIS[CHECK_BASIS[basis]], minutes = READING_REQUIRED.readingMinutes
   const away = r.passages.filter((p) => p.away).length
   const missed = r.passages.filter((p) => !p.away && p.statementsRight < p.statements).length
   const notes: string[] = []
-  if (f.wpm !== null) notes.push(f.range ? `글 ${f.passagesUsed}개로 잰 값이라 폭이 넓어요(글마다 분당 ${f.range.min}~${f.range.max}단어).` : '글 하나로 잰 값이라 폭이 넓어요.')
-  notes.push('새로 쓴 글이라 실제 수능 지문과 꼭 같지 않아요. 글 속의 사람 · 이름 · 수치는 지어낸 예예요.')
+  if (f.wpm !== null) notes.push(f.range ? `글 ${f.passagesUsed}개로 잰 값이라 폭이 넓어요(글마다 분당 ${f.range.min}~${f.range.max}낱말).` : '글 하나로 잰 값이라 폭이 넓어요.')
+  notes.push(`새로 쓴 글이라 실제 ${basis === 'kice3' ? '수능' : CHECK_BASIS_NAME[basis]} 지문과 꼭 같지 않아요. 글 속의 사람 · 이름 · 수치는 지어낸 예예요.`)
+  // 고1 기준인데 고1 에 맞춰 쓴 글이 아직 없다 — 잰 것은 고1 시험 지문보다 조금 긴 글의 속도다(RESULT_FORMAT §7-3)
+  if (basis === 'g1' && !isG1SpeedSet(setId)) notes.push('이 글은 고1 시험 지문보다 조금 길어요.')
   if (away > 0) notes.push(`읽는 동안 화면을 벗어난 글 ${away}개는 쓰지 않았어요.`)
-  // 진술은 다 맞게 가렸는데도 계산에서 빠진 글 — 읽은 시간이 너무 길거나 짧다(오래 멈췄거나 읽지 않고 넘겼다)
+  // 진술은 다 맞게 가렸는데도 계산에서 빠진 글 — 잰 시간이 계산에 쓰는 범위 밖이다(왜 그런지는 짐작해 말하지 않는다)
   const offPace = Math.max(0, r.passages.filter((p) => !p.away && p.statementsRight === p.statements).length - f.passagesUsed)
-  if (offPace > 0) notes.push(`읽은 시간이 너무 길거나 짧은 글 ${offPace}개는 쓰지 않았어요(오래 멈췄거나 읽지 않고 넘긴 것으로 봐요).`)
-  if (missed > 0) notes.push(`진술 4개를 다 맞게 가리지 못한 글 ${missed}개는 쓰지 않았어요 — 끝까지 읽은 글만 속도에 써요.`)
+  if (offPace > 0) notes.push(`잰 시간이 계산에 쓰는 범위를 벗어난 글 ${offPace}개는 쓰지 않았어요.`)
+  if (missed > 0) notes.push(`진술 4개를 다 맞게 가리지 못한 글 ${missed}개는 쓰지 않았어요 — 진술 4개를 모두 맞게 가린 글만 속도에 써요.`)
   return {
-    speed: f.wpm !== null ? `${f.passagesUsed > 1 ? '이 글들을' : '이 글을'} 분당 약 ${f.wpm}단어로 읽었어요.` : null,
+    speed: f.wpm !== null ? `${f.passagesUsed > 1 ? '이 글들을' : '이 글을'} 분당 약 ${f.wpm}낱말로 읽었어요.` : null,
     none: f.wpm === null ? '이번에는 속도를 말할 수 없어요 — 다시 해 볼 수 있어요.' : null,
-    required: `수능 독해 지문을 시간 안에 한 번 읽으려면 약 ${q.wpmReadOnce.median}단어, 생각할 시간까지 두려면 약 ${tens(q.wpmRead60Think40.min)}~${tens(q.wpmRead60Think40.max)}단어가 필요해요(독해 ${q.readingMinutes}분 · 읽기 60% 라는 가정).`,
+    // 고1 · 고2 학력평가는 회차마다 지문 길이의 폭이 넓어 한 번 읽기도 범위로 말한다(RESULT_FORMAT §7-2)
+    required: basis === 'kice3'
+      ? `수능 독해 지문을 시간 안에 한 번 읽으려면 약 ${q.wpmReadOnce.median}낱말, 생각할 시간까지 두려면 약 ${tens(q.wpmRead60Think40.min)}~${tens(q.wpmRead60Think40.max)}낱말이 필요해요(독해 ${minutes}분 · 읽기 60% 라는 가정).`
+      : `${CHECK_BASIS_NAME[basis]} 독해 지문을 시간 안에 한 번 읽으려면 약 ${tens(q.wpmReadOnce.min)}~${tens(q.wpmReadOnce.max)}낱말, 생각할 시간까지 두려면 약 ${tens(q.wpmRead60Think40.min)}~${tens(q.wpmRead60Think40.max)}낱말이 필요해요(독해 ${minutes}분 · 읽기 60% 라는 가정 · 회차마다 지문 길이가 달라 범위로 말해요).`,
     notes,
   }
 }
 
 /** 앞 결과와 나란히 — 두 번의 사실만. 두 벌의 글 수준이 꼭 같지 않아 작은 차이는 달라졌다고 말하지 않는다 */
 export function speedCompare(prior: { result: SpeedResult; setId: string; materialRev: string }, now: { result: SpeedResult; setId: string; materialRev: string }): CheckCompare {
-  if (prior.materialRev !== now.materialRev) return { comparable: false, note: '기준이 되는 재료의 판이 달라 앞 결과와 나란히 놓지 않아요.', rows: [] }
-  const wpm = (r: SpeedResult) => (r.fact.wpm !== null ? `분당 약 ${r.fact.wpm}단어` : '말할 수 없음')
+  if (prior.materialRev !== now.materialRev) return { comparable: false, note: '확인에 쓰는 문항 묶음이 바뀌어 앞 결과와 나란히 놓지 않아요.', rows: [] }
+  if (basisOfResult(prior.result) !== basisOfResult(now.result)) return { comparable: false, note: `앞 결과는 ${CHECK_BASIS_NAME[basisOfResult(prior.result)]} 기준에서, 이번 결과는 ${CHECK_BASIS_NAME[basisOfResult(now.result)]} 기준에서 한 것이라 나란히 놓지 않아요.`, rows: [] }
+  const wpm = (r: SpeedResult) => (r.fact.wpm !== null ? `분당 약 ${r.fact.wpm}낱말` : '말할 수 없음')
   const used = (r: SpeedResult) => `${r.fact.passagesUsed}개 / ${r.passages.length}개`
   return {
     comparable: true,

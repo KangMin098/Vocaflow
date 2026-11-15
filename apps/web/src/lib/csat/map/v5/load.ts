@@ -172,6 +172,20 @@ export async function loadBasisRows(db: SupabaseClient, userId: string): Promise
   return ((data ?? []) as Row[]).filter((r) => isBasis(r.basis) && (r.kind === 'choose' || r.kind === 'goal')).map((r) => ({ id: r.id as number, basis: r.basis as Basis, kind: r.kind as 'choose' | 'goal', targetGrade: grade(r.target_grade), targetDate: str(r.target_date), weeklyMinutes: num(r.weekly_minutes), createdAt: String(r.created_at) }))
 }
 
+/**
+ * 지금의 기준만 읽는다 — 고른 것 → 없으면 가장 최근에 본 시험의 종류 → 그것도 없으면 고3 · 수능.
+ * 화면 한 벌(loadGoalReach)의 기준과 같은 규칙이다. 시험 종류는 회차 이름에서만 읽는다(점수 · 정오 칸을 읽지 않는다).
+ */
+export async function loadCurrentBasis(db: SupabaseClient, userId: string): Promise<Basis> {
+  const rows = await loadBasisRows(db, userId)
+  const chosen = rows.filter((r) => r.kind === 'choose').at(-1)?.basis
+  if (chosen) return chosen
+  const { data, error } = await db.from('csat_dx_session').select('exam_id, taken_at').eq('user_id', userId).order('taken_at', { ascending: false }).limit(1)
+  if (error) throw new Error(`시험 기록 조회 실패: ${error.message}`)
+  const examId = (data ?? [])[0]?.exam_id
+  return typeof examId === 'string' ? trackOfExam(examId) : 'kice3'
+}
+
 export async function loadGoalReach(db: SupabaseClient, userId: string, labels: Map<string, string> = new Map()): Promise<GoalReachData> {
   const [sessRes, scoreRes, goalRes, planRes, checkRes, doneRes, keptRes, exams, followups, basisRows] = await Promise.all([
     db.from('csat_dx_session').select('id, exam_id, taken_at, created_at, raw_score, grade').eq('user_id', userId).order('taken_at', { ascending: true }).limit(200),

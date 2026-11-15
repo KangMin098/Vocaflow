@@ -14,7 +14,7 @@ export interface MethodDef { id: MethodId; label: string; how: string; sections:
 export const METHODS: readonly MethodDef[] = [
   { id: 'basic', label: '기본 연습', how: '이 유형 · 이 난도의 기출을 풀고 틀린 문항의 해설을 읽어요', sections: ['reading', 'listening'] },
   { id: 'evidence_first', label: '근거 문장 먼저 짚기', how: '답을 고르기 전에 근거가 되는 문장을 먼저 짚고 풀어요', sections: ['reading'] },
-  { id: 'lower_level', label: '한 단계 아래부터', how: '같은 유형의 한 단계 쉬운 문항부터 풀고 올라와요', sections: ['reading', 'listening'] },
+  { id: 'lower_level', label: '난도 한 단계 아래부터', how: '같은 유형의 난도가 한 단계 낮은 문항부터 풀고 올라와요', sections: ['reading', 'listening'] },
   { id: 'timed_set', label: '시간 재고 묶어 풀기', how: '같은 유형 여러 문항을 시간을 재고 이어서 풀어요', sections: ['reading', 'listening'] },
 ]
 export const methodOf = (id: MethodId) => METHODS.find((m) => m.id === id) ?? METHODS[0]
