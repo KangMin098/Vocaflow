@@ -45,6 +45,9 @@ describe('probeAvailability', () => {
   it('근거(닫힌 종류)는 행이 있어도 열리지 않는다 · 힌트만 있으면 「힌트만」', () => {
     expect(openRows([row({ kind: 'evidence' })], 5, 2)).toEqual([])
     expect(probeAvailability([hint(4)], 5, 2)).toEqual({ kinds: [], hintSteps: 4, available: false, hintOnly: true })
+    // probe-4: 3단계 힌트도 다시 풀기를 연다 · 2단계 이하는 열지 않는다
+    expect(probeAvailability([hint(3)], 5, 2)).toEqual({ kinds: [], hintSteps: 3, available: false, hintOnly: true })
+    expect(probeAvailability([hint(2)], 5, 2).hintSteps).toBe(0)
   })
 })
 

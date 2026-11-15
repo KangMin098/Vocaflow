@@ -20,7 +20,12 @@
 // 기존 흐름과의 관계: 「판단 먼저」 의 근거 문장 짚기(item-answer 의 evidenceSentence · evidenceMatch)가 근거 미니 문항과 같은 것을 잰다
 // → 판단 단계에서 이미 근거 문장을 짚었으면 근거 미니 문항은 내지 않고 그 기록을 쓴다(`reuse` 표시).
 
-export const PROBE_REV = 'probe-3'
+// probe-4(S15 §0-1): 근거 문장이 곧 정답인 유형(주장 · 요지 · 주제 · 제목 · 빈칸 · 요약)의 힌트는 3단계(낱말 뜻)에서 끝낸다 — 근거 문장 해석이 정답을 말해 버린다.
+//   그 밖의 유형은 마지막 단계 글이 정답 선지와 내용어가 크게 겹치면 그 단계를 버린다(`trimLeakyHint` — 검수 전에 거른다).
+//   이미 실린 행(probe-3 · 관문 통과분)은 그대로 둔다 — 새 규칙은 앞으로 만드는 것부터.
+export const PROBE_REV = 'probe-4'
+/** 다시 풀기를 여는 힌트 단계 수의 하한 */
+export const HINT_MIN_STEPS = 3
 export type ProbeKind = 'vocab' | 'sentence' | 'evidence' | 'contrast' | 'ref' | 'stem'
 export const PROBE_KINDS: ProbeKind[] = ['vocab', 'sentence', 'evidence', 'contrast', 'ref', 'stem']
 
@@ -58,7 +63,7 @@ export interface Mini {
 }
 export interface Skip { kind: ProbeKind; reason: string }
 export interface HintStep { n: 1 | 2 | 3 | 4 | 5; status: 'ready' | 'needs_authoring'; text: string | null; target?: Record<string, unknown> }
-export interface HintPlan { steps: HintStep[]; lastStep: 4 | 5 }
+export interface HintPlan { steps: HintStep[]; lastStep: 3 | 4 | 5 }
 export interface ProbeSet { itemId: string; rev: string; minis: Mini[]; skipped: Skip[]; hints: HintPlan | null; hintSkip: string | null }
 
 /** 선지가 「자리 · 배열」 인 유형 — 근거 위치와 선지 대조가 본 문항의 답과 같아진다 */
@@ -218,6 +223,40 @@ function stemMini(src: ProbeSource): Mini | Skip {
   return { kind: 'stem', status: 'ready', stem: '이 문제에서 골라야 하는 것은?', options, answer: options.indexOf(d.options[0]) + 1, target: { polarity: d.polarity, demand: d.demand } }
 }
 
+/** 근거 문장이 곧 정답인 유형 — 근거 문장의 해석 · 관계 설명이 정답 선지를 다시 말한다(S12 검수: 떨어진 힌트의 대부분) */
+export const EVIDENCE_IS_ANSWER_TYPES: ReadonlySet<string> = new Set(['R-CLAIM', 'R-GIST', 'R-TOPIC', 'R-TITLE', 'X-TITLE', 'R-BLANK', 'X-BLANK', 'R-SUMMARY'])
+
+const HINT_STOP = new Set(['that', 'this', 'with', 'from', 'have', 'been', 'were', 'will', 'would', 'their', 'there', 'which', 'when', 'what', 'more', 'than', 'they', 'them', 'into', 'about', 'also', 'such', 'other', 'some', 'only'])
+/** 내용어 — 영어는 4자 이상(흔한 기능어 제외) · 우리말은 2자 이상 낱말의 앞 두 글자(조사 · 어미가 달라도 같은 낱말로 본다) */
+function contentWords(text: string): Set<string> {
+  const out = new Set<string>()
+  for (const w of text.toLowerCase().match(/[a-z]+(?:['’][a-z]+)?/g) ?? []) if (w.length >= 4 && !HINT_STOP.has(w)) out.add(w)
+  for (const w of text.match(/[가-힣]{2,}/g) ?? []) out.add(w.slice(0, 2))
+  return out
+}
+/** 겹침 판정의 문턱 — 정답 선지 내용어의 이 비율 이상이 힌트 글에 나오면 정답을 말한 것으로 본다 */
+export const HINT_LEAK_OVERLAP = 0.6
+/**
+ * 힌트 한 단계의 글이 정답 선지를 다시 말하는가 — 정답 선지의 내용어가 2개 이상이고 그 가운데 `HINT_LEAK_OVERLAP` 이상이 힌트 글에 나온다.
+ * 선지가 자리 · 기호(① · (A)-(C)-(B))라 내용어가 없으면 판정하지 않는다(false). 우리말 선지 · 영어 선지를 같은 말끼리만 견준다.
+ */
+export function hintStepLeaks(stepText: string, correctChoice: string | null | undefined): boolean {
+  const want = contentWords(String(correctChoice ?? ''))
+  if (want.size < 2) return false
+  const got = contentWords(stepText)
+  let hit = 0
+  for (const w of want) if (got.has(w)) hit += 1
+  return hit / want.size >= HINT_LEAK_OVERLAP
+}
+/**
+ * 마지막 단계가 정답 선지를 다시 말하면 그 단계를 버린다(한 단계만 — 3단계 아래로는 줄이지 않는다).
+ * 돌려주는 trimmedFrom = 버리기 전 단계 수(버리지 않았으면 null).
+ */
+export function trimLeakyHint<T extends { n: number; text: string }>(steps: readonly T[], correctChoice: string | null | undefined): { steps: T[]; trimmedFrom: number | null } {
+  if (steps.length <= HINT_MIN_STEPS || !hintStepLeaks(steps[steps.length - 1].text, correctChoice)) return { steps: steps.slice(), trimmedFrom: null }
+  return { steps: steps.slice(0, -1), trimmedFrom: steps.length }
+}
+
 function hintPlan(src: ProbeSource): HintPlan | string {
   const t = src.typeId ?? ''
   if (LAYOUT_TYPES.has(t)) return '안내문 · 도표 — 문장 단위가 항목 · 표다'
@@ -230,16 +269,21 @@ function hintPlan(src: ProbeSource): HintPlan | string {
   const answerIsPlace = POSITION_TYPES.has(t) || WORD_CHOICE_TYPES.has(t)
   // 요지형 유형: 관계 설명이 정답 선지를 다시 말한다 → 마지막 단계는 ④(문장 해석)까지
   const fourOnly = answerIsPlace || GIST_TYPES.has(t)
+  // 근거 문장이 곧 정답인 유형 — ③(낱말 뜻)에서 끝낸다. ④ · ⑤ 는 만들지 않는다
+  const threeOnly = EVIDENCE_IS_ANSWER_TYPES.has(t)
   const steps: HintStep[] = [
     { n: 1, status: 'ready', text: '힌트 없이 한 번 더 풀어 보세요.' },
     answerIsPlace
       ? { n: 2, status: 'needs_authoring', text: null, target: { want: '답의 자리 · 번호를 말하지 않고, 어떤 종류의 단서(지시어 · 연결어 · 반복되는 낱말 · 문장 성분)를 볼지만 알려 주는 한 줄' } }
       : { n: 2, status: 'ready', text: `${lo}번 ~ ${hi}번 문장 사이에 답의 근거가 있어요.` },
     { n: 3, status: 'needs_authoring', text: null, target: { words: src.requiredVocab.slice(0, 6), want: '정답 판단에 필요한 낱말 2~3개의 **이 글에서의 뜻**(선지에 나온 낱말 · 정답 낱말 · 밑줄 낱말은 빼고)' } },
+  ]
+  if (threeOnly) return { steps, lastStep: 3 }
+  steps.push(
     answerIsPlace
       ? { n: 4, status: 'needs_authoring', text: null, target: { want: '밑줄 · 답의 자리가 **아닌** 문장 가운데 판단에 가장 필요한 한 문장의 우리말 해석(밑줄 표현은 영어 그대로 둔다). 어느 자리 · 번호가 답인지 말하지 않는다' } }
       : { n: 4, status: 'needs_authoring', text: null, target: { sentences: src.evidenceSentences, want: '근거 문장 하나의 우리말 해석. 그 해석이 정답 선지와 같은 말이 되면 그 **앞 문장**을 해석한다. 선지 번호 · 정답 표현을 말하지 않는다' } },
-  ]
+  )
   if (!fourOnly) steps.push({ n: 5, status: 'needs_authoring', text: null, target: { reasoning: src.evidenceReasoning, want: '근거 문장들 사이의 관계 설명 — 선지 번호를 말하지 않고 정답 선지의 낱말을 쓰지 않는다(지문의 낱말로만)', flag: 'relation — logic(대조 · 인과 · 조건) | gist(중심 내용과 부연) | abstract(추상적 진술과 구체 사례) 가운데 하나' } })
   return { steps, lastStep: fourOnly ? 4 : 5 }
 }
