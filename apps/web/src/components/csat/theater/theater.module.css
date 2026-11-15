@@ -969,3 +969,18 @@
 }
 .deeperList button:hover { border-color: var(--t3); }
 .judgeHint { margin-top: 6px; font-size: 12px; line-height: 1.6; color: var(--t3); }
+
+/* 오답 뒤 확인(S6) — 확인 문항 보기 · 힌트 목록 · 확신도 낱말 단추 */
+.gateRow button.gateWord { width: auto; padding: 0 14px; font-size: 13px; }
+.probeOptions { display: grid; gap: 6px; }
+.probeOptions button { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding: 9px 12px; border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); text-align: left; font-size: 13.5px; line-height: 1.6; color: var(--t1); }
+.probeOptions button:hover:not(:disabled) { border-color: var(--t3); }
+.probeOptions button:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; }
+.probeOptions button[aria-pressed='true'] { border-color: var(--t1); background: var(--bg3); }
+.probeOptions button[data-state='answer'] { border-color: var(--t1); border-width: 2px; }
+.probeOptions button[data-state='rest'] { opacity: .55; }
+.probeMark { margin-left: auto; flex-shrink: 0; font-size: 11.5px; color: var(--t2); }
+.probeHints { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.probeHints li { display: flex; align-items: baseline; gap: 8px; padding: 9px 12px; border-left: 2px solid var(--bd); font-size: 13.5px; line-height: 1.65; color: var(--t2); }
+.probeHints li[data-latest='true'] { border-left-color: var(--t1); color: var(--t1); }
+.probeHints .gateNo { width: auto; white-space: nowrap; }

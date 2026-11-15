@@ -16,12 +16,12 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { arg, serviceDb, writeJson } from '../csat-lecture/env.mts'
-import { buildProbeSet, PROBE_KINDS, type ProbeKind, type ProbeSet, type ProbeSource } from '../../src/lib/csat/cause-probe/build'
+import { buildProbeSet, CLOSED_KINDS, PROBE_KINDS, type ProbeKind, type ProbeSet, type ProbeSource } from '../../src/lib/csat/cause-probe/build'
 import { splitSentences } from '../../src/lib/csat/passage-skeleton'
 
 if (!arg('out')) throw new Error('--out 이 필요하다')
 const out = path.resolve(arg('out')!)
-const work = path.join(out, 'work2')
+const work = path.join(out, arg('work', 'work2')!)
 const seed = arg('seed', 'ce2')!
 const N_NEW = Number(arg('new', '50'))
 const pilotItems = (arg('items') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
@@ -126,16 +126,18 @@ writeJson(path.join(out, 'e1-coverage.v2.json'), cov)
 writeJson(path.join(out, 'item-kinds.v2.json'), Object.fromEntries(list.map((s) => [s.itemId, { type: s.typeId, kinds: s.minis.map((m) => m.kind), hint_steps: s.hints?.lastStep ?? 0 }])))
 
 // ── 표본 ─────────────────────────────────────────────────────
-const context = (id: string) => { const it = items.get(id)!; const ss = sentencesOf(id); return { item_id: id, type: it.type_id, stem: it.stem ?? '', passage: ss.length ? ss.map((s, i) => `[${i + 1}] ${s}`).join(' ') : (it.passage ?? ''), choices: (it.choices ?? []).map(String), answer: it.answer } }
+const context = (id: string) => { const it = items.get(id)!; const ss = sentencesOf(id); return { item_id: id, analysis_version: latest.get(id)?.version ?? null, type: it.type_id, stem: it.stem ?? '', passage: ss.length ? ss.map((s, i) => `[${i + 1}] ${s}`).join(' ') : (it.passage ?? ''), choices: (it.choices ?? []).map(String), answer: it.answer } }
 const ready: unknown[] = []
 const author: unknown[] = []
 const index: Record<string, unknown>[] = []
 const seen = new Set<string>()
+const s0 = (itemId: string) => sets.get(itemId)?.typeId ?? null
 const addMini = (group: string, itemId: string, k: ProbeKind) => {
   const id = `mini|${itemId}|${k}`
   if (seen.has(`${group}|${id}`)) return
   seen.add(`${group}|${id}`)
   const s = sets.get(itemId)
+  if (CLOSED_KINDS.has(k)) { index.push({ id, group, item_id: itemId, type: s0(itemId), kind: k, status: 'excluded', reason: '닫힌 종류(S6 §0-1)' }); return }
   const m = s?.minis.find((x) => x.kind === k)
   if (!s || !m) { index.push({ id, group, item_id: itemId, type: s?.typeId ?? null, kind: k, status: 'excluded', reason: s?.skipped.find((x) => x.kind === k)?.reason ?? '문항 없음' }); return }
   index.push({ id, group, item_id: itemId, type: s.typeId, kind: k, status: m.status })
@@ -153,12 +155,12 @@ const addHint = (group: string, itemId: string) => {
 }
 // (1) 1판과 같은 표본
 const prevPath = path.resolve(out, arg('prev', 'work/sample-index.json')!)
-if (fs.existsSync(prevPath)) for (const p of JSON.parse(fs.readFileSync(prevPath, 'utf8')) as { item_id: string; kind: string }[]) {
+if (arg('prev') !== 'none' && fs.existsSync(prevPath)) for (const p of JSON.parse(fs.readFileSync(prevPath, 'utf8')) as { item_id: string; kind: string }[]) {
   if (p.kind === 'hint') addHint('same', p.item_id)
   else addMini('same', p.item_id, p.kind as ProbeKind)
 }
 // (2) 새 2종 표본 — 유형을 돌아가며
-for (const k of ['ref', 'stem'] as ProbeKind[]) {
+for (const k of (N_NEW > 0 ? ['ref', 'stem'] : []) as ProbeKind[]) {
   const byType = new Map<string, string[]>()
   for (const s of list) if (s.minis.some((m) => m.kind === k)) byType.set(s.typeId ?? '?', [...(byType.get(s.typeId ?? '?') ?? []), s.itemId])
   const lists = [...byType.entries()].sort(([a], [b]) => h(a).localeCompare(h(b))).map(([, v]) => v.sort((a, b) => h(a).localeCompare(h(b))))
@@ -166,7 +168,8 @@ for (const k of ['ref', 'stem'] as ProbeKind[]) {
   while (got < N_NEW && lists.some((l) => l.length)) for (const l of lists) { if (got >= N_NEW) break; const id = l.shift(); if (!id) continue; addMini('new', id, k); got += 1 }
 }
 // (3) 시범 문항 — 만들 수 있는 전 종류 + 힌트
-for (const id of pilotItems) { for (const k of PROBE_KINDS) addMini('pilot', id, k); addHint('pilot', id) }
+const itemsGroup = arg('group', 'pilot')!
+for (const id of pilotItems) { for (const k of PROBE_KINDS) addMini(itemsGroup, id, k); addHint(itemsGroup, id) }
 
 writeJson(path.join(work, 'ready-minis.json'), ready)
 writeJson(path.join(work, 'sample-index.json'), index)

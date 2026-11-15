@@ -5,6 +5,8 @@
 //   npx tsx scripts/csat-cause-probe/review.mts pack   --dir <_s/cause-evidence 폴더> [--work work2] [--size 40]
 //       <work>/ready-minis.json + author-NN.out.json → review-NN.json(검수 입력) · filled.json(채워진 미니 문항 · 힌트 전부 — 표시 포함)
 //       글 채우기가 「맞지 않음(unfit)」 으로 돌려준 것 · 형식이 틀린 것은 검수에 넣지 않고 수를 출력한다.
+//       [--skip-prefix H] 그 글자로 시작하는 문항(학력평가)은 묶음에서 뺀다 · [--stem-sample] 발문 미니 문항은 문항별 검수 대신
+//       묶음 표본(전체의 5% 와 30개 중 큰 쪽 · 문항 id 해시 순)만 검수에 넣는다(S6 §0-3). filled.json 의 stem_sampled 가 표본 표시다.
 //   npx tsx scripts/csat-cause-probe/review.mts agree  --dir <…> [--work work2] [--prev e2-e3-review.json]
 //       세 검수자(review-NN.<a|b|c>.json) → 묶음(group) · 종류별 통과율 · Fleiss κ → e2-e3-review.v2.json(앞 결과와 나란히)
 //   npx tsx scripts/csat-cause-probe/review.mts export --dir <…> [--work work2] --group pilot --to <폴더>
@@ -13,6 +15,7 @@
 // 검수 항목 — 미니 문항: unique(정답 유일) · no_leak(본 문항 정답을 흘리지 않음) · single_cause(겨냥 원인 하나)
 //            힌트: escalates(암시 → 명시 순으로 강해짐) · no_early_leak(마지막 앞 단계가 답을 흘리지 않음) · no_answer_named(마지막 단계도 정답을 말하지 않음)
 // 통과 = 세 항목이 모두 참. 최종 통과 = 검수자 2명 이상이 통과로 본 것.
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { arg, writeJson } from '../csat-lecture/env.mts'
@@ -33,13 +36,16 @@ function pack() {
   const recs: Rec[] = []
   const dropped: Record<string, number> = {}
   const drop = (why: string) => { dropped[why] = (dropped[why] ?? 0) + 1 }
-  for (const r of JSON.parse(fs.readFileSync(path.join(work, 'ready-minis.json'), 'utf8')) as { id: string; group: string; kind: string; mini: Record<string, unknown>; item: Record<string, unknown> }[]) recs.push({ id: r.id, group: r.group, what: 'mini', kind: r.kind, mini: r.mini, flags: flagsOfReady(r.kind, r.mini), item: r.item })
+  const skipPrefix = arg('skip-prefix')
+  const skipped = (item: Record<string, unknown>) => skipPrefix != null && String(item.item_id).startsWith(skipPrefix)
+  for (const r of JSON.parse(fs.readFileSync(path.join(work, 'ready-minis.json'), 'utf8')) as { id: string; group: string; kind: string; mini: Record<string, unknown>; item: Record<string, unknown> }[]) if (skipped(r.item)) drop(`${r.kind} — 제외 접두(${skipPrefix})`); else recs.push({ id: r.id, group: r.group, what: 'mini', kind: r.kind, mini: r.mini, flags: flagsOfReady(r.kind, r.mini), item: r.item })
   for (const f of fs.readdirSync(work).filter((x) => /^author-\d+\.json$/.test(x)).sort()) {
     const inp = JSON.parse(fs.readFileSync(path.join(work, f), 'utf8')) as { id: string; group: string; task: string; mini_stem?: string; target?: Record<string, unknown>; last_step?: number; item: Record<string, unknown> }[]
     const outPath = path.join(work, f.replace('.json', '.out.json'))
     const outs = fs.existsSync(outPath) ? new Map((JSON.parse(fs.readFileSync(outPath, 'utf8')) as Record<string, unknown>[]).map((o) => [String(o.id), o])) : new Map<string, Record<string, unknown>>()
     for (const t of inp) {
       const kind = t.task === 'hints' ? 'hint' : t.task.replace('mini-', '')
+      if (skipped(t.item)) { drop(`${kind} — 제외 접두(${skipPrefix})`); continue }
       const o = outs.get(t.id)
       if (!o) { drop(`${kind} — 글 채우기 출력 없음`); continue }
       if (typeof o.unfit === 'string') { drop(`${kind} — 맞지 않음(unfit)`); continue }
@@ -68,13 +74,24 @@ function pack() {
   // 같은 미니 문항이 두 묶음(same · pilot)에 있으면 한 번만 검수한다
   const uniq = new Map<string, Rec>()
   for (const r of recs) if (!uniq.has(r.id)) uniq.set(r.id, r)
-  const list = [...uniq.values()]
+  let list = [...uniq.values()]
+  let stemSample: { total: number; sampled: number } | null = null
+  if (process.argv.includes('--stem-sample')) {
+    // 발문 미니 문항은 규칙이 만든 것(글 채우기 없음) — 묶음 표본만 검수한다. 표본은 id 해시 순(같은 묶음이면 늘 같은 표본)
+    const stems = list.filter((r) => r.kind === 'stem')
+    const want = Math.min(stems.length, Math.max(30, Math.ceil(stems.length * 0.05)))
+    const h = (id: string) => createHash('sha256').update(id).digest('hex')
+    const picked = new Set(stems.slice().sort((x, y) => h(x.id).localeCompare(h(y.id))).slice(0, want).map((r) => r.id))
+    for (const r of recs) if (r.kind === 'stem') (r as Rec & { stem_sampled?: boolean }).stem_sampled = picked.has(r.id)
+    list = list.filter((r) => r.kind !== 'stem' || picked.has(r.id))
+    stemSample = { total: stems.length, sampled: picked.size }
+  }
   let n = 0
   for (let i = 0; i < list.length; i += size) { n += 1; writeJson(path.join(work, `review-${String(n).padStart(2, '0')}.json`), list.slice(i, i + size).map((r) => ({ id: r.id, what: r.what, kind: r.kind, ...(r.what === 'mini' ? { mini: r.mini } : { steps: r.steps }), item: r.item }))) }
   writeJson(path.join(work, 'filled.json'), recs)
   const cnt = recs.reduce<Record<string, number>>((m, r) => { const k = `${r.group}:${r.kind}`; m[k] = (m[k] ?? 0) + 1; return m }, {})
-  writeJson(path.join(work, 'pack-summary.json'), { filled: cnt, dropped, review_records: list.length, chunks: n })
-  console.log(JSON.stringify({ filled: cnt, dropped, review_records: list.length, chunks: n }))
+  writeJson(path.join(work, 'pack-summary.json'), { filled: cnt, dropped, review_records: list.length, chunks: n, stem_sample: stemSample })
+  console.log(JSON.stringify({ filled: cnt, dropped, review_records: list.length, chunks: n, stem_sample: stemSample }))
 }
 function flagsOfReady(kind: string, mini: Record<string, unknown>) { return kind === 'stem' ? { ...(mini.target as Record<string, unknown>) } : {} }
 
@@ -135,7 +152,7 @@ function agree() {
     }
   }
   const groups = [...new Set(index.map((x) => x.group))]
-  const out: Record<string, unknown> = { rev: 'probe-2', dropped: pack.dropped }
+  const out: Record<string, unknown> = { rev: arg('rev', 'probe-2'), dropped: pack.dropped }
   for (const g of groups) out[g] = Object.fromEntries(KINDS.filter((k) => index.some((x) => x.group === g && x.kind === k)).map((k) => [k, report(g, k)]))
   out.failed = filled.filter((r) => v.has(r.id) && !passMajority(v.get(r.id)!)).map((r) => ({ id: r.id, group: r.group, kind: r.kind, v: v.get(r.id) }))
   const prevPath = path.join(root, arg('prev', 'e2-e3-review.json')!)
@@ -143,7 +160,7 @@ function agree() {
     const p = JSON.parse(fs.readFileSync(prevPath, 'utf8')) as { E2_minis: { by_kind: Record<string, { n: number; pass_majority: number }> }; E3_hints: { n: number; pass_majority: number } }
     out.previous = { ...Object.fromEntries(Object.entries(p.E2_minis.by_kind).map(([k, x]) => [k, { reviewed: x.n, pass: x.pass_majority }])), hint: { reviewed: p.E3_hints.n, pass: p.E3_hints.pass_majority } }
   }
-  writeJson(path.join(root, 'e2-e3-review.v2.json'), out)
+  writeJson(path.join(root, arg('out', 'e2-e3-review.v2.json')!), out)
   const brief = (g: string) => Object.fromEntries(Object.entries(out[g] as Record<string, { sample: number; excluded_by_rule: number; reviewed: number; pass: number; pass_kappa: number | null }>).map(([k, x]) => [k, `${x.pass}/${x.reviewed} (표본 ${x.sample} · 규칙 제외 ${x.excluded_by_rule}) κ=${x.pass_kappa}`]))
   console.log(JSON.stringify(Object.fromEntries(groups.map((g) => [g, brief(g)]))))
 }

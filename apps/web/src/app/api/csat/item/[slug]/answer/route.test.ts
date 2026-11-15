@@ -21,6 +21,9 @@ const st = vi.hoisted(() => ({
   exposure: { data: 9 as unknown, error: null as null | { code: string } },
   answers: { status: 'ok', answers: [] as unknown[] } as { status: 'ok'; answers: unknown[] } | { status: 'error' },
   calls: [] as string[],
+  probeRows: { status: 'ok', value: [] } as { status: 'ok'; value: unknown[] } | { status: 'error' },
+  examAt: '2026-11-10T03:00:00.000Z' as string | null,
+  examConf: 'guess' as string | null,
 }))
 
 vi.mock('@/lib/csat/diagnosis/route-helpers', async () => {
@@ -55,6 +58,12 @@ vi.mock('@/lib/csat/attempts/answer-server', () => ({
   loadApplyCandidate: async () => { st.calls.push('apply'); return { slug: '2024-34', label: '2024 수능 34번', kind: 'type' } },
   saveItemAnswer: async (_db: unknown, w: Record<string, unknown>) => { st.calls.push('save'); st.saved.push(w); return st.save },
 }))
+vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => ({}) }))
+vi.mock('@/lib/csat/cause-probe/server', () => ({
+  loadProbeRows: async () => { st.calls.push('probe-rows'); return st.probeRows },
+  examTakenAt: async () => st.examAt,
+  examConfidence: async () => st.examConf,
+}))
 vi.mock('@/lib/csat/attempts/item-answer', async (orig) => ({ ...(await orig<typeof import('@/lib/csat/attempts/item-answer')>()), loadItemAnswers: async () => st.answers }))
 
 import { POST } from './route'
@@ -68,7 +77,7 @@ const practice = (over: Partial<ItemAnswer> = {}): ItemAnswer => ({ attemptId: '
 beforeEach(() => {
   vi.useFakeTimers()
   vi.setSystemTime(NOW)
-  Object.assign(st, { user: 'u1', open: [true, true], version: 4, answer: 3, type: 'R-BLANK', existing: { status: 'ok', value: null }, seen: { status: 'ok', value: false }, dx: { status: 'ok', value: 2 }, save: 'inserted', saved: [], exposure: { data: 9, error: null }, answers: { status: 'ok', answers: [] }, calls: [] })
+  Object.assign(st, { user: 'u1', open: [true, true], version: 4, answer: 3, type: 'R-BLANK', existing: { status: 'ok', value: null }, seen: { status: 'ok', value: false }, dx: { status: 'ok', value: 2 }, save: 'inserted', saved: [], probeRows: { status: 'ok', value: [] }, examAt: '2026-11-10T03:00:00.000Z', examConf: 'guess', exposure: { data: 9, error: null }, answers: { status: 'ok', answers: [] }, calls: [] })
 })
 afterEach(() => {
   vi.useRealTimers()
@@ -82,7 +91,7 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     const j = await res.json()
     expect(j).toMatchObject({ ok: true, stored: true, isCorrect: false, choice: 2, evidenceMatch: true, mainDistractor: 5 })
     expect(j.reveal.gate.answer).toBe(3)
-    expect(st.calls).toEqual(['gate', 'prior', 'save', 'rpc:learning_exposure_record:answer_direct:reveal_api:2026#34', 'gate', 'apply'])
+    expect(st.calls).toEqual(['gate', 'prior', 'save', 'probe-rows', 'rpc:learning_exposure_record:answer_direct:reveal_api:2026#34', 'gate', 'apply'])
     expect(j.apply).toEqual({ slug: '2024-34', label: '2024 수능 34번', kind: 'type' })
     expect(st.saved[0]).toMatchObject({ itemId: '2026#34', phase: 'practice', isCorrect: false, sec: 41, synthetic: true, response: { choice: 2, evidenceSentence: 6, origin: 'app', dxSession: null, evidenceMatch: true, src: null } })
     expect(JSON.stringify(j)).not.toMatch(/choice_rates|correct_rate/)
@@ -126,7 +135,7 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     expect(res.status).toBe(200)
     expect(await res.json()).toMatchObject({ ok: true, stored: true })
     expect(st.calls).not.toContain('save')
-    expect(st.calls).not.toContain('prior')
+    expect(st.calls).not.toContain('probe-rows')
   })
 
   it('같은 제출 번호를 다른 문항에 쓰면 409', async () => {
@@ -150,6 +159,86 @@ describe('POST /api/csat/item/[slug]/answer', () => {
     expect(res.status).toBe(200)
     expect(st.calls).toContain(`dx:u1:${DX}:2026#34`)
     expect(st.saved[0]).toMatchObject({ sec: null, response: { choice: 2, origin: 'exam', dxSession: DX } })
+  })
+
+  // ── 오답 뒤 확인(S6) ──
+  const probeRow = (over: Record<string, unknown> = {}) => ({
+    probe_id: '2026#34|vocab|-', item_id: '2026#34', analysis_version: 4, probe_rev: 'probe-3', kind: 'vocab', state: 'open',
+    content: { stem: '이 글에서 「yield」 의 뜻으로 알맞은 것은?', options: ['산출하다', '굴복하다', '양보하다', '미루다'], target: { word: 'yield' } },
+    answer: 1, target_option: null, flags: { depth: true }, review: { method: 'per_item_3', reviewer: 'ai', pass: true }, ...over,
+  })
+  const hintRow = probeRow({ probe_id: '2026#34|hint|-', kind: 'hint', answer: null, content: { steps: [1, 2, 3, 4].map((n) => ({ n, text: `힌트글 ${n}` })), last_step: 4 } })
+
+  it('「가능」 문항을 틀리면 정답 자료 없이 확인 문항만 돌려주고 노출 원장을 쓰지 않는다', async () => {
+    st.probeRows = { status: 'ok', value: [probeRow(), hintRow] }
+    const res = await post(body({ confidence: 'unsure' }))
+    expect(res.status).toBe(200)
+    const j = await res.json()
+    expect(j).toMatchObject({ ok: true, stored: true, isCorrect: false, choice: 2, probe: { hintSteps: 4, minis: [{ probeId: '2026#34|vocab|-', kind: 'vocab' }] } })
+    // 본 문항 정답 · 해설 · 근거 일치 · 주 오답 번호 · 확인 문항 정답 · 표시 · 힌트 글 — 어느 것도 없다
+    expect(j.reveal).toBeUndefined()
+    expect(j.evidenceMatch).toBeUndefined()
+    expect(j.mainDistractor).toBeUndefined()
+    expect(JSON.stringify(j)).not.toMatch(/"answer"|"flags"|"review"|"depth"|힌트글|"gate"/)
+    expect(st.calls.some((c) => c.startsWith('rpc:learning_exposure_record'))).toBe(false)
+    // 확신도 · 실제 시점 · 입력 시각이 판단 기록에 남는다
+    expect(st.saved[0]).toMatchObject({ response: { confidence: 'unsure', takenAt: NOW.toISOString(), enteredAt: NOW.toISOString() } })
+  })
+
+  it('「불가」 문항(행 없음 · 판본 다름 · 닫힘 · 힌트뿐) · 맞힌 판단 · 이미 본 문항 · 적용 문항에서는 확인이 열리지 않는다', async () => {
+    for (const rows of [[], [probeRow({ analysis_version: 3 })], [probeRow({ review: { method: 'per_item_3', reviewer: 'ai', pass: false } })], [hintRow], [probeRow({ kind: 'evidence', probe_id: '2026#34|evidence|-' })], [probeRow({ kind: 'contrast', target_option: 5 })]]) {
+      st.probeRows = { status: 'ok', value: rows }
+      const j = await (await post(body())).json()
+      expect(j.probe).toBeUndefined()
+      expect(j.reveal.gate.answer).toBe(3)
+    }
+    st.probeRows = { status: 'ok', value: [probeRow()] }
+    const right = await (await post(body({ choice: 3 }))).json()
+    expect(right).toMatchObject({ isCorrect: true })
+    expect(right.probe).toBeUndefined()
+    st.seen = { status: 'ok', value: true }
+    expect((await (await post(body())).json()).probe).toBeUndefined()
+    st.seen = { status: 'ok', value: false }
+    expect((await (await post(body({ phase: 'transfer', src: '2025-31' }))).json()).probe).toBeUndefined()
+    // 확인 문항 조회 실패는 확인 없이 기존 공개로 간다(판단 제출을 막지 않는다)
+    st.probeRows = { status: 'error' }
+    expect((await (await post(body())).json()).reveal.gate.answer).toBe(3)
+  })
+
+  it('응답지에서 온 오답(주된 진입) — 시험에서 고른 오답을 겨냥한 확인이 열린다', async () => {
+    st.probeRows = { status: 'ok', value: [probeRow(), probeRow({ probe_id: '2026#34|contrast|2', kind: 'contrast', target_option: 2 }), probeRow({ probe_id: '2026#34|contrast|5', kind: 'contrast', target_option: 5 })] }
+    const j = await (await post(body({ choice: undefined, dx: DX }))).json()
+    expect(j).toMatchObject({ isCorrect: false, choice: 2 })
+    expect(j.probe.minis.map((m: { probeId: string }) => m.probeId)).toEqual(['2026#34|vocab|-', '2026#34|contrast|2'])
+    expect(j.reveal).toBeUndefined()
+    expect(st.saved[0]).toMatchObject({ response: { origin: 'exam', dxSession: DX, confidence: 'guess' } })
+  })
+
+  it('확인 중 재전송(같은 제출 번호)은 다시 확인 문항을 받는다 — 정답은 여전히 없다', async () => {
+    st.probeRows = { status: 'ok', value: [probeRow()] }
+    st.existing = { status: 'ok', value: { itemRef: '2026#34', phase: 'practice' } }
+    const j = await (await post(body())).json()
+    expect(j.probe.minis).toHaveLength(1)
+    expect(j.reveal).toBeUndefined()
+    expect(st.calls).not.toContain('save')
+  })
+
+  it('확신도 — 정해진 낱말만 받고(그 밖은 400), 고르지 않으면 칸이 없다 · 시험 기록 채움은 시험 시점을 싣는다', async () => {
+    expect((await post(body({ confidence: 'half' }))).status).toBe(400)
+    await post(body())
+    expect(st.saved[0].response).not.toHaveProperty('confidence')
+    st.saved.length = 0
+    await post(body({ choice: undefined, dx: DX }))
+    expect(st.saved[0]).toMatchObject({ response: { origin: 'exam', takenAt: '2026-11-10T03:00:00.000Z', enteredAt: NOW.toISOString(), confidence: 'guess' } })
+    // 응답지에서 온 판단은 화면이 보낸 확신도를 받지 않는다 — 응답지 표시만(없으면 칸이 없다)
+    st.saved.length = 0
+    st.examConf = null
+    await post(body({ choice: undefined, dx: DX, confidence: 'sure' }))
+    expect(st.saved[0].response).not.toHaveProperty('confidence')
+    st.saved.length = 0
+    st.examAt = null
+    await post(body({ choice: undefined, dx: DX }))
+    expect(st.saved[0].response).not.toHaveProperty('takenAt')
   })
 
   it('남의 회차 · 없는 회차 dx 는 404 이고 저장도 정답도 없다', async () => {

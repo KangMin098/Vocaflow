@@ -98,7 +98,9 @@ import { AnalysisOverview } from './AnalysisOverview'
 import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
 import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNextView } from './ContrastPanel'
+import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
 import { JudgeFirst, type JudgeCommit, type JudgePhase } from './JudgeFirst'
+import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
 import { checkLocateBinding, checkLocateFocus, checkLocateKey, isCheckLocateKey, resolveCheckLocate, UnderstandingChecks } from './UnderstandingChecks'
 import { ComparePairs, type ComparePair } from './ComparePairs'
@@ -256,6 +258,7 @@ export interface JudgeOutcome {
   /** 응시자가 가장 많이 고른 오답 번호(비율 없음) */
   mainDistractor: number | null
 }
+type JudgedBody = Partial<JudgeOutcome> & { ok?: boolean; reveal?: AnswerReveal; code?: string; apply?: ApplyNextView | null }
 function judgeFailureText(status: number, code: string | undefined): string {
   if (status === 401) return '로그인이 풀렸어요. 다시 로그인한 뒤 판단을 확정해 주세요'
   if (status === 423) return '이 회차의 해설은 지금 잠시 닫혀 있어요'
@@ -419,6 +422,10 @@ export function AnalysisTheater({
   // 판단 칸에서 짚은 문장 — 원문 열에 그 문장을 표시한다
   const [judgeSentence, setJudgeSentence] = useState<number | null>(null)
   const judgeMutation = useRef<{ key: string; id: string; sec: number; answeredAt: string } | null>(null)
+  // 오답 뒤 확인(S6) — 틀린 판단 뒤 정답을 받기 전에 서는 확인 문항 · 다시 풀기. 서버가 「가능」 이라 한 문항에서만 열린다
+  const [probing, setProbing] = useState<{ probe: ProbeView; choice: number; mutationId: string } | null>(null)
+  const [probeFinishing, setProbeFinishing] = useState(false)
+  const [probeFinishError, setProbeFinishError] = useState<string | null>(null)
   // 판단 단계를 닫는 일(건너뛰기 · 확정)은 세션마다 한 번 — 같은 열람을 두 번 남기지 않는다
   const judgeClosed = useRef(false)
   // 판단 단계를 열기 전에 이미 정답을 받았다(「정답 보기」 · 강의) — 마운트 effect 가 뒤늦게 판단 단계를 다시 열어
@@ -652,7 +659,7 @@ export function AnalysisTheater({
     setJudgePending(true)
     setJudgeError(null)
     // 같은 판단(답 · 문장)의 재시도는 처음 제출 번호 · 판단 시각 · 소요 시간을 그대로 다시 보낸다(서버 멱등)
-    const key = `${c.choice}|${c.evidenceSentence}`
+    const key = `${c.choice}|${c.evidenceSentence}|${c.confidence ?? ''}`
     if (judgeMutation.current?.key !== key) judgeMutation.current = { key, id: crypto.randomUUID(), sec: c.sec, answeredAt: c.answeredAt }
     const m = judgeMutation.current
     try {
@@ -662,38 +669,86 @@ export function AnalysisTheater({
         cache: 'no-store',
         body: JSON.stringify({
           analysisVersion, clientMutationId: m.id, sessionId: id, choice: c.choice, dx: judge?.dx ?? null,
-          evidenceSentence: c.evidenceSentence, sec: m.sec, answeredAt: m.answeredAt, phase: judge?.phase ?? 'practice', src: judge?.src ?? null,
+          evidenceSentence: c.evidenceSentence, sec: m.sec, answeredAt: m.answeredAt, phase: judge?.phase ?? 'practice', src: judge?.src ?? null, confidence: c.confidence,
         }),
       })
-      const body = (await res.json().catch(() => null)) as (Partial<JudgeOutcome> & { ok?: boolean; reveal?: AnswerReveal; code?: string; apply?: ApplyNextView | null }) | null
-      if (!res.ok || !body?.ok || !body.reveal || typeof body.choice !== 'number') {
+      const body = (await res.json().catch(() => null)) as (JudgedBody & { probe?: ProbeView | null }) | null
+      if (!res.ok || !body?.ok || (!body.reveal && !body.probe) || typeof body.choice !== 'number') {
         // 형식 거부(판단 시각이 너무 오래됨 등)는 새 제출로 다시 보낸다
         if (res.status === 400) judgeMutation.current = null
         setJudgeError(judgeFailureText(res.status, body?.code))
         return
       }
-      const res2 = await persist((r) => revealSession(r, id, 'independent', null, Date.now()))
-      const s = sync(res2.record, id)
-      if (s?.stage === 'revealed' && s.revealedAt != null) {
-        const revealedAt = new Date(s.revealedAt).toISOString()
-        void currentUserId().then((userId) => sendReveal({ slug: toItemSlug(itemId), sessionId: id, help: 'independent', revealedAt, userId }))
-      }
-      setJudged({ stored: body.stored === true, isCorrect: body.isCorrect === true, choice: body.choice, evidenceSentence: body.evidenceSentence ?? null, evidenceMatch: body.evidenceMatch ?? null, mainDistractor: body.mainDistractor ?? null })
       judgeClosed.current = true
       track({ name: 'csat_judge_submitted', props: { phase: judge?.phase ?? 'practice', origin: judge?.dx ? 'exam' : 'app', correct: body.isCorrect === true, evidence_picked: c.evidenceSentence != null, stored: body.stored === true, sec: m.sec } })
-      setApplyNext(body.apply ?? null)
-      setRevealed(body.reveal)
-      setAnswerConsent(true)
-      setJudging(false)
-      // 대조를 연다 — 틀렸으면 내가 고른 선지부터, 맞혔으면 정답 근거부터 왼쪽에 비춘다
-      setContrastPick(body.isCorrect === true ? body.reveal.gate.answer : body.choice)
-      setJudgeSentence(null)
-      setContrastFolded(false)
-      setContrast(true)
+      if (!body.reveal && body.probe) {
+        // 틀렸고 확인 문항이 열린 문항 — 정답은 아직 오지 않았다. 확인을 마치거나 건너뛸 때 받는다
+        setJudging(false)
+        setJudgeSentence(null)
+        setProbeFinishError(null)
+        setProbing({ probe: body.probe, choice: body.choice, mutationId: m.id })
+        return
+      }
+      await applyJudged(body, id)
     } catch {
       setJudgeError('연결이 끊겨 채점하지 못했어요. 다시 눌러 주세요')
     } finally {
       setJudgePending(false)
+    }
+  }
+  // 채점 결과와 공개 자료를 화면에 건다 — 판단 제출의 꼬리이자, 오답 뒤 확인을 마친 뒤의 꼬리
+  const applyJudged = async (body: JudgedBody, id: string) => {
+    if (!body.reveal || typeof body.choice !== 'number') return
+    const res2 = await persist((r) => revealSession(r, id, 'independent', null, Date.now()))
+    const s = sync(res2.record, id)
+    if (s?.stage === 'revealed' && s.revealedAt != null) {
+      const revealedAt = new Date(s.revealedAt).toISOString()
+      void currentUserId().then((userId) => sendReveal({ slug: toItemSlug(itemId), sessionId: id, help: 'independent', revealedAt, userId }))
+    }
+    setJudged({ stored: body.stored === true, isCorrect: body.isCorrect === true, choice: body.choice, evidenceSentence: body.evidenceSentence ?? null, evidenceMatch: body.evidenceMatch ?? null, mainDistractor: body.mainDistractor ?? null })
+    setApplyNext(body.apply ?? null)
+    setRevealed(body.reveal)
+    setAnswerConsent(true)
+    setJudging(false)
+    setProbing(null)
+    // 대조를 연다 — 틀렸으면 내가 고른 선지부터, 맞혔으면 정답 근거부터 왼쪽에 비춘다
+    setContrastPick(body.isCorrect === true ? body.reveal.gate.answer : body.choice)
+    setJudgeSentence(null)
+    setContrastFolded(false)
+    setContrast(true)
+  }
+  // 오답 뒤 확인 — 확인 문항 · 다시 풀기 한 번을 서버에 보낸다(채점 · 기록 · 다음 힌트는 서버가 준다)
+  const probeCall = async (action: 'mini' | 'retry' | 'finish', extra: Record<string, unknown> = {}) => {
+    const res = await fetch(`/api/csat/item/${toItemSlug(itemId)}/probe`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ action, analysisVersion, sessionId: session?.id, answerMutation: probing?.mutationId, ...extra }),
+    })
+    return { res, body: (await res.json().catch(() => null)) as (JudgedBody & ProbeReply) | null }
+  }
+  const sendProbe = async (c: ProbeCall): Promise<ProbeReply> => {
+    const { res, body } = await probeCall(c.action, { probeId: c.probeId, choice: c.choice, sec: c.sec })
+    if (!res.ok || !body?.ok) return { ok: false, error: res.status === 401 ? '로그인이 풀렸어요. 다시 로그인해 주세요' : body?.code === 'revealed' ? '이미 정답을 확인한 문항이에요. 「건너뛰고 대조 보기」 로 넘어가 주세요' : undefined }
+    return body
+  }
+  // 확인을 마쳤거나 건너뛴다 — 이때 처음으로 정답 · 해설을 받는다
+  const finishProbe = async () => {
+    const id = session?.id
+    if (!probing || !id || probeFinishing) return
+    setProbeFinishing(true)
+    setProbeFinishError(null)
+    try {
+      const { res, body } = await probeCall('finish')
+      if (!res.ok || !body?.ok || !body.reveal) {
+        setProbeFinishError(judgeFailureText(res.status, body?.code))
+        return
+      }
+      await applyJudged(body, id)
+    } catch {
+      setProbeFinishError('연결이 끊겨 해설을 열지 못했어요. 다시 눌러 주세요')
+    } finally {
+      setProbeFinishing(false)
     }
   }
   const finished = session?.stage === 'finished'
@@ -1114,6 +1169,8 @@ export function AnalysisTheater({
   // 판단 중에 한눈에 분석을 열거나 강의 경로를 골랐다 — 분석 · 대본을 보게 되므로 그 시점에 「해설 먼저」 로 닫는다(건너뛰기와 같은 기록)
   useEffect(() => {
     if (judging && (overview || lecturePath != null)) skipJudge(overview ? 'overview' : 'lecture')
+    // 오답 뒤 확인 중에 분석 · 강의를 열었다 — 확인을 건너뛴 것으로 닫고 정답 자료를 받는다(확인 문항 뒤에 분석이 깔리지 않게)
+    if (probing && (overview || lecturePath != null)) void finishProbe()
     // skipJudge 는 렌더마다 새로 만들어진다 — 조건 값만 본다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [judging, overview, lecturePath])
@@ -1487,7 +1544,7 @@ export function AnalysisTheater({
   const contrastSentences = contrast && contrastPick != null ? map?.placements.find((x) => x.id === (contrastPick === gate.answer ? 'answer' : `reject:${contrastPick}`))?.sentences ?? [] : []
   const contrastFocus = contrastSentences.length ? contrastSentences : null
   // 원문 열(기기 문제지 글자) 위 문장 표시 — 판단 중에는 짚은 문장, 대조 중에는 고른 선지가 기대는 문장. 문제지가 없으면 비어 있다
-  const flowSentences = judging ? (judgeSentence != null ? [judgeSentence] : []) : contrast && contrastFocus ? contrastFocus : []
+  const flowSentences = judging || probing ? (judgeSentence != null ? [judgeSentence] : []) : contrast && contrastFocus ? contrastFocus : []
   const flowRanges = paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), flowSentences)
   const mapFocus = checkFocus ?? (msActive ? (msMapOk && msSpeak.length ? msSpeak.map((n) => n - 1) : msMapOk && !msChip && msFocus.length ? msFocus.map((n) => n - 1) : null) : v3Linkable && v3Evidence ? v3Evidence.sentences.map((n) => n - 1) : null)
   const focusSummary = checkFocus ? checkFocus.map((n) => n + 1) : msActive ? (msMapOk && msFocus.length ? msFocus : []) : v3Linkable && v3Evidence ? v3Evidence.sentences : []
@@ -1798,7 +1855,12 @@ export function AnalysisTheater({
         </aside>
 
         {/* ── 메인 작업 프레임 ─────────────────────────────── */}
-        <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id} data-judging={judging}>
+        <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id} data-judging={judging || probing != null}>
+          {probing ? (
+            <div className={styles.judgeFirstPane}>
+              <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={() => void finishProbe()} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
+            </div>
+          ) : null}
           {judging ? (
             <div className={styles.judgeFirstPane}>
               <JudgeFirst
@@ -1815,8 +1877,8 @@ export function AnalysisTheater({
             </div>
           ) : null}
           {/* 판단 중에는 분석 판 · 장면 도크를 그리되 숨긴다(선택 · 스크롤 상태를 지우지 않고, 보조 기술 · 키보드에서도 빠진다) */}
-          <div className={styles.mainInner} hidden={judging}>
-          {priorAnswer && !revealed && !judging ? (
+          <div className={styles.mainInner} hidden={judging || probing != null}>
+          {priorAnswer && !revealed && !judging && !probing ? (
             // 전에 판단을 남긴 문항 — 정답은 아직 받지 않았다. 내 판단과 대조를 다시 여는 길을 첫 줄에 둔다
             <p className={`${styles.judgePrior} break-keep`} data-testid="judge-prior">
               <span>전에 <b>{CIRCLED[priorAnswer.choice]}</b>번을 골랐던 문항이에요</span>
@@ -1824,7 +1886,7 @@ export function AnalysisTheater({
                 {revealState === 'pending' ? '여는 중…' : '내 판단과 대조 다시 보기'}
               </button>
             </p>
-          ) : skippedBefore && !revealed && !judging ? (
+          ) : skippedBefore && !revealed && !judging && !probing ? (
             // 전에 해설을 먼저 본 문항 — 같은 자리 · 같은 모양으로 대조를 다시 여는 길을 둔다
             <p className={`${styles.judgePrior} break-keep`} data-testid="judge-skipped-before">
               <span>해설을 먼저 본 문항이에요</span>

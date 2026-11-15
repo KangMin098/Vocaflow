@@ -25,6 +25,11 @@ export interface ItemAnswerResponse {
   evidenceMatch?: boolean | null
   /** 적용 · 재확인 진입의 원 문항 id(`2026#34`) */
   src?: string | null
+  /** 확신도(S6 · S7) — 종이 응답지의 표시와 같은 낱말. 시험 기록에서 온 판단은 응답지 표시를 그대로 옮긴다(다시 묻지 않는다). 없으면 칸이 없다 */
+  confidence?: 'sure' | 'unsure' | 'guess' | 'timeout'
+  /** 실제로 푼 때 · 입력한 때(ISO) — 트랙 B 의 기록 모양과 같은 이름. 앱에서 바로 푼 것은 둘이 같다. 시험 기록 채움은 takenAt 이 시험 시점 */
+  takenAt?: string
+  enteredAt?: string
 }
 
 /** 첫 독립 시도 한 줄 */

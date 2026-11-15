@@ -11,6 +11,10 @@
 //   → 마지막 보류 관문 → 공개 자료(200). 저장 · 원장이 실패하면 503 이고 본문에 정답 자료가 없다. 모든 응답 no-store.
 // 같은 clientMutationId 재전송은 같은 시도(멱등) — 다시 공개 자료를 받는다. 다른 내용이면 409.
 // 선택률은 가장 많이 고른 오답 **번호만** 싣는다(비율 없음).
+//
+// 오답 후속 확인(S6 · S7): 주된 진입은 **시험 응답지에서 온 오답**(dx)이다 — 시험에서 고른 오답을 겨냥해 열린다. 분석 화면 안의 판단에서도 같은 길로 열린다.
+//   틀렸고 · 처음 판단이고 · 이 문항에 열린 미니 문항이 있으면 **정답을 내보내지 않고** `probe`(정답 없는 미니 문항 투영)만 돌려준다.
+//   노출 원장도 아직 쓰지 않는다 — 정답 공개는 /probe 라우트의 finish 에서 한다. 미니 문항이 없으면 기존대로 바로 공개.
 
 import { NextResponse } from 'next/server'
 
@@ -22,6 +26,10 @@ import { fromItemSlug } from '@/lib/csat/item-slug'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadCsatItemExplain } from '@/lib/csat/learner'
 import { stableUuid } from '@/lib/knowledge/practice-writer'
+import { CONFIDENCE, projectProbes, type Confidence } from '@/lib/csat/cause-probe/availability'
+import { examConfidence, examTakenAt, loadProbeRows } from '@/lib/csat/cause-probe/server'
+import { createAdminClient } from '@/lib/supabase/admin'
+import type { SupabaseClient } from '@supabase/supabase-js'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -55,7 +63,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const at = typeof o.answeredAt === 'string' ? Date.parse(o.answeredAt) : Number.NaN
   const phase = o.phase == null ? 'practice' : typeof o.phase === 'string' && PHASES.has(o.phase as ItemAnswerPhase) ? (o.phase as ItemAnswerPhase) : undefined
   const srcSlug = o.src == null ? null : typeof o.src === 'string' && SLUG.test(o.src) ? o.src : undefined
-  if (!mutationId || !sessionId || analysisVersion === undefined || dx === undefined || evidenceSentence === undefined || sec === undefined || phase === undefined || srcSlug === undefined
+  const confidence = o.confidence == null ? null : typeof o.confidence === 'string' && (CONFIDENCE as readonly string[]).includes(o.confidence) ? (o.confidence as Confidence) : undefined
+  if (!mutationId || !sessionId || analysisVersion === undefined || dx === undefined || evidenceSentence === undefined || sec === undefined || phase === undefined || srcSlug === undefined || confidence === undefined
     || !Number.isFinite(at) || Math.abs(at - now) > SKEW_MS || (dx == null && choiceIn == null)) return fail(400, '요청 형식이 올바르지 않아요')
   const itemId = fromItemSlug(slug)
   const src = srcSlug ? fromItemSlug(srcSlug) : null
@@ -101,19 +110,29 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   const evidence = loaded.reveal.gate.evidence
   const isCorrect = choice === item.answer
   const evidenceMatch = evidenceSentence == null || evidence.length === 0 ? null : evidence.includes(evidenceSentence)
-  const response: ItemAnswerResponse = { choice, evidenceSentence, origin: dx != null ? 'exam' : 'app', dxSession: dx, evidenceMatch, src }
+  // 실제 시점 · 입력 시각 — 시험 기록 채움은 시험 시점(읽지 못하면 입력 시각으로 두지 않고 칸을 비운다)
+  const takenAt = dx != null ? await examTakenAt(ctx.db, ctx.userId, dx) : answeredAt
+  // 확신도 — 시험 기록에서 온 판단은 응답지의 표시를 그대로 쓴다(화면에서 보낸 값은 받지 않는다 · S7 §1)
+  const conf = dx != null ? await examConfidence(ctx.db, ctx.userId, dx, itemId) : confidence
+  const response: ItemAnswerResponse = { choice, evidenceSentence, origin: dx != null ? 'exam' : 'app', dxSession: dx, evidenceMatch, src, ...(conf ? { confidence: conf } : {}), ...(takenAt ? { takenAt } : {}), enteredAt: answeredAt }
 
   // 이미 정답 · 해설을 본 문항의 제출은 독립 시도가 아니다 — 채점 결과와 해설은 주되 시도로 남기지 않는다
   let stored = resend
-  if (!resend) {
-    const seen = await priorExposure(ctx.db, ctx.userId, itemId)
-    if (seen.status === 'error') return fail(503, UNAVAILABLE)
-    if (!seen.value) {
-      const saved = await saveItemAnswer(ctx.db, { userId: ctx.userId, synthetic: ctx.synthetic, mutationId, deviceSessionId: sessionId, itemId, phase, analysisVersion, response, isCorrect, sec: dx != null ? null : sec, answeredAt })
-      if (saved === 'conflict') return fail(409, '같은 제출 번호로 다른 판단을 보낼 수 없어요', 'conflict')
-      if (saved === 'error') return fail(503, UNAVAILABLE)
-      stored = true
-    }
+  const seen = await priorExposure(ctx.db, ctx.userId, itemId)
+  if (seen.status === 'error') return fail(503, UNAVAILABLE)
+  if (!resend && !seen.value) {
+    const saved = await saveItemAnswer(ctx.db, { userId: ctx.userId, synthetic: ctx.synthetic, mutationId, deviceSessionId: sessionId, itemId, phase, analysisVersion, response, isCorrect, sec: dx != null ? null : sec, answeredAt })
+    if (saved === 'conflict') return fail(409, '같은 제출 번호로 다른 판단을 보낼 수 없어요', 'conflict')
+    if (saved === 'error') return fail(503, UNAVAILABLE)
+    stored = true
+  }
+
+  // 오답 후속 확인 — 독립 시도로 남은 처음 판단이 틀렸고, 아직 정답을 받지 않았고, 열린 미니 문항이 있을 때만.
+  // 정답 · 해설 · 근거 일치 여부를 싣지 않는다(원장도 쓰지 않는다). 미니 문항 조회가 실패하면 후속 확인 없이 기존 공개로 간다
+  if (!isCorrect && phase === 'practice' && stored && !seen.value) {
+    const rows = await loadProbeRows(createAdminClient() as unknown as SupabaseClient, itemId)
+    const probe = rows.status === 'ok' ? projectProbes(rows.value, analysisVersion, choice) : null
+    if (probe) return NextResponse.json({ ok: true, stored, isCorrect: false, choice, evidenceSentence, probe }, { headers: NO_STORE })
   }
 
   // 정답을 내보내기 전에 노출 원장을 커밋한다(같은 제출 = 같은 원장 행)

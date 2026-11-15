@@ -1,6 +1,7 @@
 // apps/web/src/lib/csat/cause-probe/build.ts
 //
-// **원인 확인 미니 문항 · 단계별 힌트 생성기(S4 「오답 후속 확인」 P) — 순수 함수. 규칙 판본 `probe-2`.**
+// **원인 확인 미니 문항 · 단계별 힌트 생성기(S4 「오답 후속 확인」 P) — 순수 함수. 규칙 판본 `probe-3`.**
+// probe-3(S6 §0): 근거(evidence)는 닫힘(CLOSED_KINDS) · 요지형 유형의 힌트는 4단계까지. 그 밖은 probe-2 와 같다.
 // 발행 기출 분석 자료(필수 낱말 · 정답 근거 위치 · 선지 해설)에서 미니 문항 6종과 힌트 단계의 **뼈대**를 만든다.
 // 기준서: 공유 폴더 S4_SPEC_cause-evidence.md §2 · S5_ORDER_A_probe-fix.md · `_s/cause-evidence/MINI_SPEC_ref-stem.md`.
 // 저장 · 화면은 여기에 없다.
@@ -19,7 +20,7 @@
 // 기존 흐름과의 관계: 「판단 먼저」 의 근거 문장 짚기(item-answer 의 evidenceSentence · evidenceMatch)가 근거 미니 문항과 같은 것을 잰다
 // → 판단 단계에서 이미 근거 문장을 짚었으면 근거 미니 문항은 내지 않고 그 기록을 쓴다(`reuse` 표시).
 
-export const PROBE_REV = 'probe-2'
+export const PROBE_REV = 'probe-3'
 export type ProbeKind = 'vocab' | 'sentence' | 'evidence' | 'contrast' | 'ref' | 'stem'
 export const PROBE_KINDS: ProbeKind[] = ['vocab', 'sentence', 'evidence', 'contrast', 'ref', 'stem']
 
@@ -68,6 +69,13 @@ const NOT_MATCH_TYPES = new Set(['R-FACT', 'X-FACT', 'R-NOTICE', 'R-CHART'])
 const WORD_CHOICE_TYPES = new Set(['R-VOCAB', 'X-VOCAB', 'R-GRAMMAR', 'X-REFER', 'R-REFER'])
 /** 「글의 뜻을 묻는」 유형 — 근거 문장이 지문의 한 자리로 정해질 수 있다 */
 const MEANING_TYPES = new Set(['R-BLANK', 'R-BLANK2', 'X-BLANK', 'X-BLANK2', 'R-GIST', 'R-TOPIC', 'R-TITLE', 'X-TITLE', 'R-CLAIM', 'R-IMPLY', 'R-SUMMARY', 'R-MOOD', 'R-PURPOSE'])
+/** 요지형 유형 — 정답이 글의 요지 그 자체라 「근거 사이의 관계 설명」(5단계)이 정답 선지를 다시 말한다 → 힌트는 4단계까지(S6 §0-2) */
+const GIST_TYPES = new Set(['R-PURPOSE', 'R-MOOD', 'R-CLAIM', 'R-GIST', 'R-TOPIC', 'R-TITLE', 'X-TITLE'])
+/**
+ * 닫힌 종류(S6 §0-1) — 근거 미니 문항은 접었다. 판단 단계의 「근거 문장 짚기」 기록으로 대신한다.
+ * 생성 규칙은 지우지 않고 남긴다(뼈대는 내되 채우지도 열지도 않는다).
+ */
+export const CLOSED_KINDS: ReadonlySet<ProbeKind> = new Set<ProbeKind>(['evidence'])
 /** 안내문 · 도표 — 문장 단위가 항목 · 표라 문장 · 힌트 재료로 쓸 수 없다 */
 const LAYOUT_TYPES = new Set(['R-NOTICE', 'R-CHART'])
 
@@ -220,6 +228,8 @@ function hintPlan(src: ProbeSource): HintPlan | string {
   const hi = Math.min(src.sentences.length, Math.max(...src.evidenceSentences) + 1)
   // 선지가 자리 · 밑줄인 유형: 근거 범위 · 논리 관계 설명이 곧 답이다 → ② 는 단서의 종류만, 마지막 단계는 ④ 까지
   const answerIsPlace = POSITION_TYPES.has(t) || WORD_CHOICE_TYPES.has(t)
+  // 요지형 유형: 관계 설명이 정답 선지를 다시 말한다 → 마지막 단계는 ④(문장 해석)까지
+  const fourOnly = answerIsPlace || GIST_TYPES.has(t)
   const steps: HintStep[] = [
     { n: 1, status: 'ready', text: '힌트 없이 한 번 더 풀어 보세요.' },
     answerIsPlace
@@ -230,8 +240,8 @@ function hintPlan(src: ProbeSource): HintPlan | string {
       ? { n: 4, status: 'needs_authoring', text: null, target: { want: '밑줄 · 답의 자리가 **아닌** 문장 가운데 판단에 가장 필요한 한 문장의 우리말 해석(밑줄 표현은 영어 그대로 둔다). 어느 자리 · 번호가 답인지 말하지 않는다' } }
       : { n: 4, status: 'needs_authoring', text: null, target: { sentences: src.evidenceSentences, want: '근거 문장 하나의 우리말 해석. 그 해석이 정답 선지와 같은 말이 되면 그 **앞 문장**을 해석한다. 선지 번호 · 정답 표현을 말하지 않는다' } },
   ]
-  if (!answerIsPlace) steps.push({ n: 5, status: 'needs_authoring', text: null, target: { reasoning: src.evidenceReasoning, want: '근거 문장들 사이의 관계 설명 — 선지 번호를 말하지 않고 정답 선지의 낱말을 쓰지 않는다(지문의 낱말로만)', flag: 'relation — logic(대조 · 인과 · 조건) | gist(중심 내용과 부연) | abstract(추상적 진술과 구체 사례) 가운데 하나' } })
-  return { steps, lastStep: answerIsPlace ? 4 : 5 }
+  if (!fourOnly) steps.push({ n: 5, status: 'needs_authoring', text: null, target: { reasoning: src.evidenceReasoning, want: '근거 문장들 사이의 관계 설명 — 선지 번호를 말하지 않고 정답 선지의 낱말을 쓰지 않는다(지문의 낱말로만)', flag: 'relation — logic(대조 · 인과 · 조건) | gist(중심 내용과 부연) | abstract(추상적 진술과 구체 사례) 가운데 하나' } })
+  return { steps, lastStep: fourOnly ? 4 : 5 }
 }
 
 export function buildProbeSet(src: ProbeSource): ProbeSet {

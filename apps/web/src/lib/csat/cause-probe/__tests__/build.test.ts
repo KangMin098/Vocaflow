@@ -1,7 +1,7 @@
 // apps/web/src/lib/csat/cause-probe/__tests__/build.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildProbeSet, complexity, type ProbeSource } from '../build'
+import { buildProbeSet, CLOSED_KINDS, complexity, type ProbeSource } from '../build'
 
 const MEANINGS: Record<string, string> = { secrecy: '비밀', supply: '공급', demand: '수요', profitability: '수익성', commodities: '상품' }
 const base = (over: Partial<ProbeSource> = {}): ProbeSource => ({
@@ -32,12 +32,12 @@ const base = (over: Partial<ProbeSource> = {}): ProbeSource => ({
 })
 const kinds = (s: ReturnType<typeof buildProbeSet>) => s.minis.map((m) => m.kind)
 
-describe('buildProbeSet(probe-2)', () => {
+describe('buildProbeSet(probe-3)', () => {
   it('빈칸 문항 — 낱말 · 문장 · 근거 · 대조 · 지칭을 만들고 단순 발문은 발문 미니 문항을 내지 않는다', () => {
     const s = buildProbeSet(base())
     expect(kinds(s)).toEqual(['vocab', 'sentence', 'evidence', 'contrast', 'ref'])
     expect(s.skipped).toEqual([{ kind: 'stem', reason: '단순 발문' }])
-    expect(s.rev).toBe('probe-2')
+    expect(s.rev).toBe('probe-3')
   })
   it('문장 — 근거 문장이 아니라 그 곁의 가장 복잡한 문장을 겨냥한다(밑줄 · 빈칸 문장 제외)', () => {
     const m = buildProbeSet(base()).minis.find((x) => x.kind === 'sentence')!
@@ -80,6 +80,12 @@ describe('buildProbeSet(probe-2)', () => {
     expect(neg.target).toEqual({ polarity: 'negative', demand: 'not-match' })
     const pair = buildProbeSet(base({ typeId: 'R-SUMMARY', stem: '다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?' })).minis.find((x) => x.kind === 'stem')!
     expect(pair.target.demand).toBe('pair')
+  })
+  it('근거는 닫힌 종류다 · 요지형 유형의 힌트는 4단계까지', () => {
+    expect(CLOSED_KINDS.has('evidence')).toBe(true)
+    expect(buildProbeSet(base({ typeId: 'R-TOPIC', stem: '다음 글의 주제로 가장 적절한 것은?' })).hints!.lastStep).toBe(4)
+    expect(buildProbeSet(base({ typeId: 'R-PURPOSE', stem: '다음 글의 목적으로 가장 적절한 것은?' })).hints!.steps).toHaveLength(4)
+    expect(buildProbeSet(base()).hints!.lastStep).toBe(5) // 빈칸은 5단계(문항별 3 검수 통과분만 연다)
   })
   it('근거 번호가 문장 범위 밖이면 문장 · 근거 · 지칭 · 힌트를 만들지 않는다', () => {
     const s = buildProbeSet(base({ evidenceSentences: [9, 12] }))
