@@ -35,6 +35,21 @@ export const VOCAB_FIXED = {
   /** 목록 밖(투명한 합성어 classroom · website, 주소 조각 등이 대부분) — 위와 같이 다룬다 */
   offList: 0.009,
 } as const
+/**
+ * 기준(평가원 · 학평 학년) — 학습자가 고른 지도의 기준과 같다(설계서 §0-보3). 기준 사이의 환산은 하지 않는다.
+ * 같은 문항 묶음을 쓰고 **가중치만** 기준별로 다르다(문항은 평가원 지문에 나오는 만큼 뽑은 것이다).
+ */
+export type CheckBasis = 'kice' | 'hakpyeong_g1' | 'hakpyeong_g2' | 'hakpyeong_g3'
+/**
+ * 기준별 층 가중치 — 그 기준 독해 지문의 낱말(토큰)에서 각 몫이 차지하는 비율(측정 2026-11-15 · `measure/vocab-weights-by-basis.json`).
+ * 지문 토큰: 평가원 115,770 · 고1 학평 125,043 · 고2 137,339 · 고3 140,805. 기준 사이의 차이는 작다(1천 내용어 25~28% · 3천 대역 5.6~7.3%).
+ */
+export const VOCAB_WEIGHTS: Record<CheckBasis, Record<VocabStratumId, number> & { functionWords: number; properNouns: number; beyond10k: number; offList: number }> = {
+  kice: { functionWords: 0.4896, properNouns: 0.0174, c1k: 0.2586, b2k: 0.1122, b3k: 0.0731, b4k: 0.0184, b5k: 0.0077, b6_10k: 0.0112, beyond10k: 0.003, offList: 0.009 },
+  hakpyeong_g1: { functionWords: 0.5057, properNouns: 0.015, c1k: 0.2771, b2k: 0.1034, b3k: 0.0562, b4k: 0.0146, b5k: 0.0061, b6_10k: 0.0091, beyond10k: 0.0019, offList: 0.0109 },
+  hakpyeong_g2: { functionWords: 0.5009, properNouns: 0.018, c1k: 0.2629, b2k: 0.107, b3k: 0.0629, b4k: 0.0167, b5k: 0.0076, b6_10k: 0.012, beyond10k: 0.0022, offList: 0.0098 },
+  hakpyeong_g3: { functionWords: 0.5008, properNouns: 0.0172, c1k: 0.2512, b2k: 0.1084, b3k: 0.067, b4k: 0.018, b5k: 0.0087, b6_10k: 0.0142, beyond10k: 0.0032, offList: 0.0115 },
+}
 /** 연구의 참고선(지문 전체 낱말 기준) — 등급 · 규준이 아니다 */
 export const VOCAB_REFERENCE = { minimal: 0.95, adequate: 0.98 } as const
 
@@ -49,6 +64,8 @@ export interface VocabStratumAnswers {
 }
 export interface VocabEstimate {
   rev: typeof CHECK_MATERIAL_REV
+  /** 어느 기준의 지문에 견준 값인가(평가원 · 학평 학년) */
+  basis: CheckBasis
   /** 지문 낱말 중 아는 비율(추정 · 0~1) — 묻지 않은 1만 밖 · 목록 밖은 모르는 것으로 둔 값 */
   estimate: number
   /** 95% 구간 — 표본 수에서 온 오차 + 묻지 않은 몫(아래 끝 = 모름 · 위 끝 = 앎) */
@@ -57,7 +74,8 @@ export interface VocabEstimate {
   /** 표본 오차만의 반폭(95%) */
   samplingHalfWidth: number
   asked: number
-  perStratum: { stratum: VocabStratumId; asked: number; known: number; weight: number }[]
+  /** 층(빈도대)별 사실 — 낸 수 · 맞힌 수 · 「모르겠어요」 수 · 틀린 수(= 낸 수 − 맞힘 − 모름) · 찍기를 보정한 아는 비율 · 그 층의 지문 비중 */
+  perStratum: { stratum: VocabStratumId; asked: number; correct: number; dontKnow: number; wrong: number; known: number; weight: number }[]
   /** 층 하나라도 문항이 없으면 추정하지 않는다 */
   status: 'ok' | 'insufficient'
 }
@@ -67,18 +85,20 @@ export interface VocabEstimate {
  * 찍기 보정(공식 채점): 아는 비율 = (맞힘 − 틀림 ÷ (보기 수 − 1)) ÷ 낸 수. 「모르겠어요」 는 틀림에 넣지 않는다.
  * 층의 분산은 맞힘 · 틀림의 다항 분포에서 구하고, 문항 수가 적어 0 이 되는 것을 막으려 비율에 0.5 를 더한 값으로 계산한다.
  */
-export function estimateKnownShare(answers: readonly VocabStratumAnswers[], optionsPerItem = 4): VocabEstimate {
+export function estimateKnownShare(answers: readonly VocabStratumAnswers[], optionsPerItem = 4, basis: CheckBasis = 'kice'): VocabEstimate {
+  const W = VOCAB_WEIGHTS[basis]
   const k = Math.max(2, optionsPerItem)
   const by = new Map(answers.map((a) => [a.stratum, a]))
   const perStratum: VocabEstimate['perStratum'] = []
-  let est: number = VOCAB_FIXED.functionWords + VOCAB_FIXED.properNouns
+  let est: number = W.functionWords + W.properNouns
   let variance = 0
   let asked = 0
   let complete = true
-  for (const s of VOCAB_STRATA) {
+  for (const s0 of VOCAB_STRATA) {
+    const s = { id: s0.id, weight: W[s0.id] }
     const a = by.get(s.id)
     const n = a && Number.isInteger(a.asked) && a.asked > 0 ? a.asked : 0
-    if (!a || n === 0) { complete = false; perStratum.push({ stratum: s.id, asked: 0, known: 0, weight: s.weight }); continue }
+    if (!a || n === 0) { complete = false; perStratum.push({ stratum: s.id, asked: 0, correct: 0, dontKnow: 0, wrong: 0, known: 0, weight: s.weight }); continue }
     const right = Math.min(n, Math.max(0, a.correct))
     const skip = Math.min(n - right, Math.max(0, a.dontKnow ?? 0))
     const wrong = n - right - skip
@@ -90,13 +110,13 @@ export function estimateKnownShare(answers: readonly VocabStratumAnswers[], opti
     est += s.weight * known
     variance += s.weight ** 2 * v
     asked += n
-    perStratum.push({ stratum: s.id, asked: n, known, weight: s.weight })
+    perStratum.push({ stratum: s.id, asked: n, correct: right, dontKnow: skip, wrong, known, weight: s.weight })
   }
   const half = 1.96 * Math.sqrt(variance)
-  const untested = VOCAB_FIXED.beyond10k + VOCAB_FIXED.offList
+  const untested = W.beyond10k + W.offList
   const r = (x: number) => Math.round(x * 1000) / 1000
   return {
-    rev: CHECK_MATERIAL_REV, estimate: r(est), low: r(Math.max(0, est - half)), high: r(Math.min(1, est + half + untested)),
+    rev: CHECK_MATERIAL_REV, basis, estimate: r(est), low: r(Math.max(0, est - half)), high: r(Math.min(1, est + half + untested)),
     samplingHalfWidth: r(half), asked, perStratum, status: complete ? 'ok' : 'insufficient',
   }
 }
@@ -115,6 +135,17 @@ export const READING_REQUIRED = {
   wpmReadOnce: { min: 94, median: 100, max: 106 },
   wpmRead60Think40: { min: 156, median: 167, max: 176 },
 } as const
+
+/**
+ * 기준별 필요 속도 — 같은 방법 · 같은 가정(45분 · 독해 28문항의 영어 낱말 · 중복 제거). 학평은 2018~2026년 회차(고1 35 · 고2 35 · 고3 34).
+ * 고1 은 지문이 짧아 필요 속도가 낮고(한 번 읽기 중앙 88), 고3 학평은 평가원보다 조금 높다(103). 회차마다의 폭이 고1 · 고2 에서 넓다.
+ */
+export const READING_REQUIRED_BY_BASIS: Record<CheckBasis, { exams: number; englishWords: { min: number; median: number; max: number }; wpmReadOnce: { min: number; median: number; max: number }; wpmRead60Think40: { min: number; median: number; max: number } }> = {
+  kice: { exams: 27, englishWords: { min: 4211, median: 4511, max: 4753 }, wpmReadOnce: { min: 94, median: 100, max: 106 }, wpmRead60Think40: { min: 156, median: 167, max: 176 } },
+  hakpyeong_g1: { exams: 35, englishWords: { min: 3545, median: 3945, max: 4595 }, wpmReadOnce: { min: 79, median: 88, max: 102 }, wpmRead60Think40: { min: 131, median: 146, max: 170 } },
+  hakpyeong_g2: { exams: 35, englishWords: { min: 3683, median: 4341, max: 4709 }, wpmReadOnce: { min: 82, median: 97, max: 105 }, wpmRead60Think40: { min: 136, median: 161, max: 174 } },
+  hakpyeong_g3: { exams: 34, englishWords: { min: 4185, median: 4646, max: 4829 }, wpmReadOnce: { min: 93, median: 103, max: 107 }, wpmRead60Think40: { min: 155, median: 172, max: 179 } },
+}
 
 export interface ReadingPassageTiming {
   /** 지문의 영어 낱말 수(재료에 적힌 값) */

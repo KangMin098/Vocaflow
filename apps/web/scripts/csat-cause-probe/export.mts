@@ -44,18 +44,29 @@ async function all<T>(table: string, select: string, order: string[], eq?: [stri
 
 type Ana = { item_id: string; version: number; required_vocab: string[] | null; answer_locus: { sentence_index?: number[]; reasoning?: string; quote?: string } | null; choice_analysis: { n?: number; verdict?: string; why_tempting?: string; how_to_reject?: string }[] | null; units_version: number | null }
 type Item = { id: string; type_id: string | null; stem: string | null; passage: string | null; choices: unknown[] | null; answer: number | null }
-type Unit = { item_id: string; units_version: number; units: { n: number; kind: string; text: string }[] }
+type Unit = { item_id: string; units_version: number; input_hash: string; units: { n: number; kind: string; text: string }[] }
 
 const latest = new Map<string, Ana>()
 for (const a of await all<Ana>('csat_item_analyses', 'item_id,version,required_vocab,answer_locus,choice_analysis,units_version', ['item_id', 'version'], ['status', 'published'])) latest.set(a.item_id, a) // version 오름차순 — 마지막이 최신 발행 판본
 const items = new Map((await all<Item>('csat_items', 'id,type_id,stem,passage,choices,answer', ['id'])).map((i) => [i.id, i]))
 const unitsBy = new Map<string, Unit[]>()
-for (const u of await all<Unit>('csat_item_units', 'item_id,units_version,units', ['item_id', 'units_version'])) unitsBy.set(u.item_id, [...(unitsBy.get(u.item_id) ?? []), u])
+for (const u of await all<Unit>('csat_item_units', 'item_id,units_version,input_hash,units', ['item_id', 'units_version'])) unitsBy.set(u.item_id, [...(unitsBy.get(u.item_id) ?? []), u])
 // 문장 단위(csat_item_units)가 없는 문항은 화면의 「N번 문장」 을 정하는 같은 함수(passage-skeleton.splitSentences)로 나눈다.
 // 분석의 문장 번호와 맞는지는 생성기가 인용문 대조로 다시 확인한다(근거 미니 문항)
+// 같은 문항 · 같은 판에 원문 해시가 다른 행이 여럿 있을 수 있다(원문이 고쳐지면 그 판의 새 행이 더해지고 옛 행은 남는다 — 2026-11-15 실측 50문항).
+// 지금 원문의 해시와 같은 행을 먼저 쓴다(옛 원문으로 만든 문장 목록을 집지 않게). 해시를 못 읽으면 예전처럼 판 번호만 본다.
+const nowHash = new Map<string, string>()
+for (let from = 0; ; from += 1000) {
+  const { data, error } = await db.rpc('csat_units_build_input').select('id,input_hash').range(from, from + 999)
+  if (error) { console.warn(`지금 원문 해시를 읽지 못했다(${error.message}) — 판 번호만으로 고른다`); nowHash.clear(); break }
+  for (const r of (data ?? []) as { id: string; input_hash: string }[]) nowHash.set(r.id, r.input_hash)
+  if (!data || data.length < 1000) break
+}
 const sentenceSource = new Map<string, 'units' | 'split'>()
 const sentencesOf = (id: string): string[] => {
-  const us = unitsBy.get(id) ?? []
+  const all0 = unitsBy.get(id) ?? []
+  const fresh = all0.filter((x) => x.input_hash === nowHash.get(id))
+  const us = fresh.length ? fresh : all0
   const a = latest.get(id)
   const u = us.find((x) => x.units_version === a?.units_version) ?? us[us.length - 1]
   if (u) { sentenceSource.set(id, 'units'); return u.units.filter((x) => x.kind === 'sentence').sort((x, y) => x.n - y.n).map((x) => x.text) }
