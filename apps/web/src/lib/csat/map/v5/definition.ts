@@ -1,12 +1,12 @@
 // apps/web/src/lib/csat/map/v5/definition.ts
 //
-// 학습지도 뼈대 v5 정본(`docs/csat-learner/v5/codebook.md` · v5-canon-1.4)의 1층 정의 — 과제 12 × 난도 단계 D1~D4 · 등급별 필요 수준표.
+// 학습지도 뼈대 v5 정본(`docs/csat-learner/v5/codebook.md` · v5-canon-1.5)의 1층 정의 — 과제 12 × 난도 단계 D1~D4 · 등급별 필요 수준표.
 // 순수 자료. DB · 시계 · 환경을 읽지 않는다. 필요 수준표는 docs 의 grade-requirements-v2.json 사본(requirements.data.json — 테스트가 같은지 확인한다).
 // 경계 · 창 · 문턱은 전부 「다시 맞출 것」(정본 §4)이다 — 여기 상수 한 곳에서만 바꾼다.
 
 import requirementsData from './requirements.data.json'
 
-export const CANON_REV = 'v5-canon-1.4' as const
+export const CANON_REV = 'v5-canon-1.5' as const
 
 export type TaskId = 'R5' | 'E2' | 'R1' | 'R6' | 'R3' | 'R2' | 'V2' | 'S2' | 'R4' | 'L1' | 'L2' | 'L3'
 export type Level = 1 | 2 | 3 | 4
