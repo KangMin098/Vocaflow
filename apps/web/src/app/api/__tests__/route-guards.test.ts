@@ -111,6 +111,12 @@ const PUBLIC: ReadonlyArray<{ route: string; why: string }> = [
       '시도 저장 · 노출 원장 커밋이 성공한 뒤에만 정답 자료를 돌려준다(fail-closed). dx 는 본인 시험 기록만(아니면 404)',
   },
   {
+    route: 'csat/item/[slug]/probe',
+    why:
+      '오답 뒤 확인(S6 · 2026-11-15) — 로그인 확인은 라우트 안(learnerContext · 401 도 no-store), userId · 합성 여부는 세션에서만. ' +
+      '본인의 틀린 판단(제출 번호)에 묶인 요청만 받고, 확인 문항의 정답 · 힌트 글 · 본 문항 정답은 해당 동작의 응답에만 싣는다.',
+  },
+  {
     route: 'csat/item/[slug]/judgment',
     why:
       '판단 장면 정답 지연 조회(T-0147) — 로그인 확인은 라우트 안(learnerContext · 401 도 no-store), userId · 합성 여부는 세션에서만. ' +

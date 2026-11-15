@@ -34,6 +34,20 @@ describe('JudgeFirst', () => {
     expect(tag(h, 'judge-submit')).not.toContain('disabled')
   })
 
+  it('시험 기록 채움 — 확신도를 다시 묻지 않고, 응답지의 표시(헷갈림 · 찍음 · 못 풂)만 사실 그대로 한 줄로 보인다(S8)', () => {
+    const guess = html({ examChoice: 4, examMark: 'guess' })
+    expect(guess).not.toContain('judge-confidence-')
+    expect(guess).toMatch(/data-testid="judge-exam-mark" data-mark="guess"[^>]*>응답지에 「찍음」 으로 표시한 문항이에요\./)
+    expect(html({ examChoice: 4, examMark: 'timeout' })).toContain('「시간이 없어 못 풂」')
+    expect(html({ examChoice: 4, examMark: 'unsure' })).toContain('「헷갈림」')
+    // 표시가 없으면(sure · null) 아무 말도 하지 않는다 · 앱 안의 판단에는 표시 줄이 없고 확신도 칸이 있다
+    expect(html({ examChoice: 4, examMark: 'sure' })).not.toContain('judge-exam-mark')
+    expect(html({ examChoice: 4 })).not.toContain('judge-exam-mark')
+    const app = html({ examMark: 'guess' })
+    expect(app).not.toContain('judge-exam-mark')
+    expect(app).toContain('judge-confidence-guess')
+  })
+
   it('채점 중에는 두 단추가 잠기고, 실패 사유는 alert 로 읽힌다', () => {
     const h = html({ pending: true, error: '지금은 채점하지 못했어요' })
     expect(tag(h, 'judge-skip')).toContain('disabled')

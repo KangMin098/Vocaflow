@@ -45,9 +45,28 @@ describe('판단 먼저 — 화면 계약', () => {
     expect(submit.indexOf('/answer`')).toBeLessThan(submit.indexOf("revealSession(r, id, 'independent'"))
   })
 
+  it('오답 뒤 확인(S6) — 정답 자료 없이 열리고, 정답은 확인을 마치거나 건너뛸 때(finish) 처음 받는다', () => {
+    const submit = between(theater, 'const submitJudge = async', 'const applyJudged = async')
+    // 확인이 열리는 가지는 공개 기록 · 정답 자료 걸기 없이 돌아간다
+    const branch = between(submit, 'if (!body.reveal && body.probe) {', 'await applyJudged(body, id)')
+    expect(branch).toContain('setProbing(')
+    expect(branch).toContain('return')
+    expect(branch).not.toMatch(/setRevealed|revealSession|sendReveal|setContrast\(/)
+    // 확인 화면에 넘기는 값에는 정답이 없다 — 서버 투영(probe) · 내가 고른 답 · 제출 번호뿐
+    expect(theater).toContain('setProbing({ probe: body.probe, choice: body.choice, mutationId: m.id })')
+    const finish = between(theater, 'const finishProbe = async', "const finished = session")
+    expect(finish.indexOf("probeCall('finish')")).toBeLessThan(finish.indexOf('applyJudged(body, id)'))
+    // 확인 문항 API 를 부르는 곳은 probeCall 하나
+    expect(theater.split('/probe`').length - 1).toBe(1)
+    // 확인 컴포넌트는 정답 · 힌트 글을 props 로 받지 않는다(서버 응답으로만 온다)
+    const probe = read('src/components/csat/theater/CauseProbe.tsx')
+    const props = between(probe, 'export function CauseProbe({', '}) {')
+    expect(props).not.toMatch(/answer|hintText|reveal/)
+  })
+
   it('페이지가 화면에 넘기는 judge 에는 정답이 없다', () => {
     const judge = between(page, 'const judge = judgeable ?', '\n')
-    expect(judge).toBe('const judge = judgeable ? { examChoice, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior } : null')
+    expect(judge).toBe('const judge = judgeable ? { examChoice, examMark, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior } : null')
     // prior 는 내가 고른 답 · 짚은 문장뿐 — 정오 · 정답은 서버 로더가 돌려주지 않는다
     const loader = between(read('src/lib/csat/attempts/answer-server.ts'), 'export async function loadOwnFirstAnswer', '\n}\n')
     expect(loader).toContain('return resp ? { choice: resp.choice, evidenceSentence: resp.evidenceSentence } : null')
@@ -68,7 +87,7 @@ describe('판단 먼저 — 화면 계약', () => {
     expect(cond).toContain('judge && !priorAnswer')
     expect(cond).toContain("session.stage !== 'open'")
     expect(cond).toContain("session.help === 'viewed_first'")
-    const banner = between(theater, 'skippedBefore && !revealed && !judging ? (', ') : null}')
+    const banner = between(theater, 'skippedBefore && !revealed && !judging && !probing ? (', ') : null}')
     expect(banner).toContain('해설을 먼저 본 문항이에요')
     expect(banner).toContain('onClick={reopenContrast}')
     expect(banner).toContain('해설 다시 보기')

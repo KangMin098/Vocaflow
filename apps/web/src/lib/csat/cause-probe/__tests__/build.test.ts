@@ -1,74 +1,102 @@
 // apps/web/src/lib/csat/cause-probe/__tests__/build.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildProbeSet, type ProbeSource } from '../build'
+import { buildProbeSet, CLOSED_KINDS, complexity, type ProbeSource } from '../build'
 
-const MEANINGS: Record<string, string> = { secrecy: '비밀', supply: '공급', demand: '수요', profit: '이익' }
+const MEANINGS: Record<string, string> = { secrecy: '비밀', supply: '공급', demand: '수요', profitability: '수익성', commodities: '상품' }
 const base = (over: Partial<ProbeSource> = {}): ProbeSource => ({
   itemId: 'X#31',
   typeId: 'R-BLANK',
+  stem: '다음 빈칸에 들어갈 말로 가장 적절한 것은?',
   sentences: [
     'These firms made it their business to know the state of supply and demand in both regions.',
     'Because this information was the key to ____, these firms worked in relative secrecy.',
-    'Short one.',
-    'They benefited from the appearance of commodities futures markets in the nineteenth century.',
+    'They benefited from the appearance of commodities futures markets, which allowed them to fix prices before the grain was shipped.',
+    'Short one here.',
     'Access to information helped them easily cover the risks of price changes over time.',
     'Much of the trade was carried out within a single firm operating in several countries.',
+    'Few outsiders ever learned how these arrangements actually worked in practice.',
   ],
   choices: ['profitability of their trade', 'unification of the markets', 'innovation in new systems', 'regulation by the states', 'cooperation with rivals'],
   answer: 1,
-  requiredVocab: ['secrecy', 'supply', 'made it their business'],
+  requiredVocab: ['secrecy', 'supply', 'commodities', 'profitability', 'made it their business', 'tariff'],
   evidenceSentences: [1, 2],
+  evidenceQuote: 'these firms made it their business to know the state of supply and demand in both',
   evidenceReasoning: '양쪽 시장의 차이를 아는 정보가 이득의 원천이라 비밀로 한다',
   distractors: [
     { n: 2, whyTempting: 'single firm 이 통합처럼 읽힌다', howToReject: '통합은 비밀로 할 이유가 아니다' },
     { n: 3, whyTempting: null, howToReject: '시장을 만든 것이 아니다' },
   ],
   meaningOf: (w) => MEANINGS[w.toLowerCase()] ?? null,
-  otherMeanings: ['용기', '속도', '정원', '의무', '기억'],
   ...over,
 })
+const kinds = (s: ReturnType<typeof buildProbeSet>) => s.minis.map((m) => m.kind)
 
-describe('buildProbeSet', () => {
-  it('빈칸 문항 — 네 종류를 모두 만들고, 낱말 · 근거는 바로 쓸 수 있다', () => {
+describe('buildProbeSet(probe-3)', () => {
+  it('빈칸 문항 — 낱말 · 문장 · 근거 · 대조 · 지칭을 만들고 단순 발문은 발문 미니 문항을 내지 않는다', () => {
     const s = buildProbeSet(base())
-    expect(s.minis.map((m) => [m.kind, m.status])).toEqual([['vocab', 'ready'], ['sentence', 'needs_authoring'], ['evidence', 'ready'], ['contrast', 'needs_authoring']])
-    const v = s.minis[0]
-    expect(v.options).toHaveLength(4)
-    expect(v.options[v.answer! - 1]).toBe(MEANINGS[String(v.target.word)])
-    const e = s.minis[2]
-    expect(e.reuse).toBe('judge-first-evidence')
-    expect(e.options[e.answer! - 1]).toBe('1번 문장')
-    expect(e.options).not.toContain('2번 문장') // 다른 근거 문장은 오답 보기로 쓰지 않는다
-    expect(s.minis[3].target.option).toBe(2) // 끌리는 이유가 적힌 선지
+    expect(kinds(s)).toEqual(['vocab', 'sentence', 'evidence', 'contrast', 'ref'])
+    expect(s.skipped).toEqual([{ kind: 'stem', reason: '단순 발문' }])
+    expect(s.rev).toBe('probe-3')
   })
-  it('같은 입력이면 같은 결과(씨앗이 문항 id)', () => {
-    expect(buildProbeSet(base())).toEqual(buildProbeSet(base()))
+  it('문장 — 근거 문장이 아니라 그 곁의 가장 복잡한 문장을 겨냥한다(밑줄 · 빈칸 문장 제외)', () => {
+    const m = buildProbeSet(base()).minis.find((x) => x.kind === 'sentence')!
+    expect(m.target.sentence).toBe(3) // 1 · 2 는 근거, 4 는 짧다
+    expect(complexity('They benefited from markets, which allowed them to fix prices.')).toBe(10 + 6)
   })
-  it('본 문항의 답을 흘리는 경우는 만들지 않고 사유를 남긴다', () => {
-    const order = buildProbeSet(base({ typeId: 'R-ORDER' }))
-    expect(order.skipped.map((x) => x.kind)).toEqual(['evidence', 'contrast'])
-    expect(order.hints!.steps[1].status).toBe('needs_authoring') // 근거 범위가 곧 답의 자리
-    const vocabType = buildProbeSet(base({ typeId: 'R-VOCAB' }))
-    expect(vocabType.skipped.map((x) => x.kind)).toEqual(['vocab', 'contrast'])
-    const fact = buildProbeSet(base({ typeId: 'X-FACT' }))
+  it('근거 — 인용문이 그 번호의 문장에 있을 때만, 오답 보기는 근거와 그 이웃을 피한다', () => {
+    const m = buildProbeSet(base()).minis.find((x) => x.kind === 'evidence')!
+    expect(m.reuse).toBe('judge-first-evidence')
+    expect(m.options[m.answer! - 1]).toBe('1번 문장')
+    expect(m.options).not.toContain('2번 문장')
+    expect(m.options).not.toContain('3번 문장') // 근거(2)의 이웃
+    const off = buildProbeSet(base({ evidenceQuote: 'a phrase that is nowhere in those sentences at all' }))
+    expect(off.skipped.find((x) => x.kind === 'evidence')?.reason).toContain('인용문')
+    expect(buildProbeSet(base({ typeId: 'R-GRAMMAR' })).skipped.find((x) => x.kind === 'evidence')?.reason).toContain('뜻을 묻는 유형')
+  })
+  it('낱말 — 지문에 없는 낱말 · 선지와 어근이 같은 낱말 · 구는 빼고, 뜻은 글 채우기가 정한다', () => {
+    const m = buildProbeSet(base()).minis.find((x) => x.kind === 'vocab')!
+    expect(m.status).toBe('needs_authoring')
+    expect(['secrecy', 'supply', 'commodities']).toContain(m.target.word) // profitability(선지) · tariff(지문에 없음) · 구 제외
+    const none = buildProbeSet(base({ requiredVocab: ['profitability', 'tariff'] }))
+    expect(none.skipped.find((x) => x.kind === 'vocab')).toBeTruthy()
+  })
+  it('본 문항의 답을 흘리는 유형은 만들지 않는다', () => {
+    const order = buildProbeSet(base({ typeId: 'R-ORDER', stem: '주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?' }))
+    expect(kinds(order)).toEqual(['vocab', 'sentence', 'ref'])
+    expect(order.hints!.lastStep).toBe(4) // 자리 유형은 마지막(논리 관계) 단계를 두지 않는다
+    expect(order.hints!.steps[1].status).toBe('needs_authoring') // 근거 범위 대신 단서의 종류
+    const refer = buildProbeSet(base({ typeId: 'X-REFER', stem: '밑줄 친 (a)~(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?' }))
+    expect(kinds(refer)).toEqual(['sentence', 'stem'])
+    const fact = buildProbeSet(base({ typeId: 'X-FACT', stem: '윗글에 관한 내용으로 적절하지 않은 것은?' }))
     expect(fact.skipped.find((x) => x.kind === 'contrast')?.reason).toContain('참 진술')
-    // 선지에 나온 낱말은 뜻 보기에서 뺀다
-    const leak = buildProbeSet(base({ requiredVocab: ['profitability'], meaningOf: () => '수익성' }))
-    expect(leak.skipped.find((x) => x.kind === 'vocab')).toBeTruthy()
+    expect(buildProbeSet(base({ typeId: 'R-NOTICE', stem: '안내문의 내용과 일치하지 않는 것은?' })).hints).toBeNull()
   })
-  it('자료가 없으면 빈 문항 대신 사유', () => {
-    const s = buildProbeSet(base({ sentences: [], evidenceSentences: [], requiredVocab: [], distractors: [] }))
-    expect(s.minis).toEqual([])
-    expect(s.skipped).toHaveLength(4)
-    expect(s.hints).toBeNull()
-    expect(s.hintSkip).toBe('정답 근거 문장 번호 없음')
+  it('발문 — 부정형 · 복합 요구에만, 보기 셋(바른 요구 · 극성 뒤집기 · 대상 바꾸기)', () => {
+    const neg = buildProbeSet(base({ typeId: 'X-FACT', stem: '윗글에 관한 내용으로 적절하지 않은 것은?' })).minis.find((x) => x.kind === 'stem')!
+    expect(neg.status).toBe('ready')
+    expect(neg.options).toHaveLength(3)
+    expect(neg.options[neg.answer! - 1]).toBe('글의 내용과 맞지 않는 것 하나')
+    expect(neg.target).toEqual({ polarity: 'negative', demand: 'not-match' })
+    const pair = buildProbeSet(base({ typeId: 'R-SUMMARY', stem: '다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?' })).minis.find((x) => x.kind === 'stem')!
+    expect(pair.target.demand).toBe('pair')
   })
-  it('힌트 다섯 단계 — ① 없음 ② 근거 범위 ③ 낱말 뜻은 자료에서, ④ ⑤ 는 글을 써야 한다', () => {
+  it('근거는 닫힌 종류다 · 요지형 유형의 힌트는 4단계까지', () => {
+    expect(CLOSED_KINDS.has('evidence')).toBe(true)
+    expect(buildProbeSet(base({ typeId: 'R-TOPIC', stem: '다음 글의 주제로 가장 적절한 것은?' })).hints!.lastStep).toBe(4)
+    expect(buildProbeSet(base({ typeId: 'R-PURPOSE', stem: '다음 글의 목적으로 가장 적절한 것은?' })).hints!.steps).toHaveLength(4)
+    expect(buildProbeSet(base()).hints!.lastStep).toBe(5) // 빈칸은 5단계(문항별 3 검수 통과분만 연다)
+  })
+  it('근거 번호가 문장 범위 밖이면 문장 · 근거 · 지칭 · 힌트를 만들지 않는다', () => {
+    const s = buildProbeSet(base({ evidenceSentences: [9, 12] }))
+    expect(kinds(s)).toEqual(['vocab', 'contrast'])
+    expect(s.hintSkip).toBe('근거 문장 번호가 문장 단위 범위 밖')
+  })
+  it('힌트 — 뜻을 묻는 유형은 다섯 단계(① ② 는 자료만으로), 같은 입력이면 같은 결과', () => {
     const h = buildProbeSet(base()).hints!
-    expect(h.steps.map((x) => x.status)).toEqual(['ready', 'ready', 'ready', 'needs_authoring', 'needs_authoring'])
+    expect(h.steps.map((x) => x.status)).toEqual(['ready', 'ready', 'needs_authoring', 'needs_authoring', 'needs_authoring'])
     expect(h.steps[1].text).toBe('1번 ~ 3번 문장 사이에 답의 근거가 있어요.')
-    expect(h.steps[2].text).toBe('secrecy: 비밀 · supply: 공급')
-    expect(h.steps[3].target?.sentence).toBe(1)
+    expect(h.lastStep).toBe(5)
+    expect(buildProbeSet(base())).toEqual(buildProbeSet(base()))
   })
 })
