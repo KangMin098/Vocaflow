@@ -75,7 +75,7 @@
 
 > **2026-10-23 적용(사용자 승인 · 이력 `20261023082930`) — 최종 평가 결속:** `20261023082930_csat_goal_final_assessment.sql`은 `csat_map_goal_final_assessment`(목표 버전당 1행 · 응시일 · 추가 전용 · RLS 본인 SELECT)와 service-role 전용 `csat_map_goal_final_assessment_bind(uuid,bigint,date,uuid)`(최신 목표만 · 목표 다음 날~목표일 · 충돌 PT409)를 추가했다. 기존 행·RLS·RPC는 바꾸지 않았다(전후 목표 26행 · PLAN 10행 해시 동일).
 
-> **2026-11-15 적용(사용자 승인) — 학습지도 v5 이벤트 허용 목록:** `20261115180000_funnel_events_csat_goal.sql`(SHA `d50d196d…234e497f`)은 `funnel_events_event_check` 에 `csat_goal_*` 이름 9개를 더한다(이름 추가만 · 행 변경 0 · 적용 전 정의 md5 `9cd5c15a…466c` → 뒤 `2637e382…d2b2`). 되돌리기 SQL 은 파일 주석(새 이름의 행이 0행일 때만).
+> **2026-11-15 적용(사용자 승인) — 학습지도 v5 이벤트 허용 목록:** `20261115181000_funnel_events_csat_goal.sql`(SHA `d50d196d…234e497f`)은 `funnel_events_event_check` 에 `csat_goal_*` 이름 9개를 더한다(파일 이름의 번호만 181000 으로 옮겼다 — 트랙 A 의 180000 과 겹쳐서. 내용 · SHA 는 승인받은 그대로이고 첫 줄 주석에는 옛 이름이 남아 있다 · 이름 추가만 · 행 변경 0 · 적용 전 정의 md5 `9cd5c15a…466c` → 뒤 `2637e382…d2b2`). 되돌리기 SQL 은 파일 주석(새 이름의 행이 0행일 때만).
 
 > **2026-11-15 적용(사용자 승인) — 학습지도 v5 기준 고르기:** `20261115160000_csat_goal_basis.sql`(SHA `6607c390…a459dac`)은 `csat_goal_basis`(추가만 · `basis` g1|g2|kice3 · `kind` choose|goal · 고1 · 고2 기준의 목표 등급 · 목표일 · 주간 분 · `client_key`)를 만든다. RLS 켬 · 본인 SELECT 정책 · 쓰기는 서버(service role)만. 지금 기준 = 가장 늦은 choose 행 · 고3 · 수능 기준의 목표는 기존 `csat_map_goal_version` 그대로. 되돌리기 `drop table if exists public.csat_goal_basis;`
 

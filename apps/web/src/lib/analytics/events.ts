@@ -373,7 +373,7 @@ export type PublicEvent =
   | { name: 'csat_map_task_toggled'; props: { done: boolean } }
   // ── 학습지도 v5 「목표까지」(/csat/goal · 엔진 스위치 뒤 · S14) ─────────────────────
   // 속성은 숫자 · 불리언 · 닫힌 열거형만. **정오 · 점수 · 등급 · 칸 · 회차 · 낱말은 싣지 않는다** — 누가 무엇을 틀렸는지는 이벤트로 나가지 않는다
-  // (csat-goal-events.test.ts 가 속성 이름과 형을 고정한다). DB 허용 목록: 20261115180000_funnel_events_csat_goal.sql.
+  // (csat-goal-events.test.ts 가 속성 이름과 형을 고정한다). DB 허용 목록: 20261115181000_funnel_events_csat_goal.sql.
   | { name: 'csat_goal_basis_chosen'; props: { basis: 'g1' | 'g2' | 'kice3'; first: boolean; from_suggestion: boolean } }
   | { name: 'csat_goal_target_set'; props: { basis: 'g1' | 'g2'; weeks_left: number; weekly_hours: number } }
   | { name: 'csat_goal_sheet_saved'; props: { basis: 'g1' | 'g2' | 'kice3'; scope: 'full' | 'reading'; answered: number; marks_asked: boolean; bulk_used: boolean; exam_matches_basis: boolean } }

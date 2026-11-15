@@ -365,8 +365,13 @@ test.describe('스위치 켬 — 짧은 확인의 기준별 값(S14)', () => {
       await expect(page.getByTestId('speed-check-result')).toBeVisible({ timeout: 120_000 })
       await expect(page.getByTestId('speed-required')).toContainText(`${label} 독해 지문을 시간 안에 한 번 읽으려면 약 ${basis === 'g1' ? '80~100' : '80~110'}낱말`)
       const notes = await page.getByTestId('speed-notes').innerText()
-      // 고1 기준: 고1 에 맞춰 쓴 글이 아직 없다는 것을 말한다 · 고2 기준에서는 말하지 않는다
-      expect(notes.includes('이 글은 고1 시험 지문보다 조금 길어요.')).toBe(basis === 'g1')
+      // 고1 기준: 고1 에 맞춰 쓴 글 묶음(`speed-set-g1-*` — 트랙 A 가 2026-11-15 에 냄)이 있으면 그것을 쓰고, 없을 때만 「조금 길어요」 라고 말한다.
+      // 고2 기준: 공통 묶음을 쓰고 그 말을 하지 않는다. 다른 기준용 묶음이 섞이지 않는다
+      const setId = (await page.getByTestId('speed-check-result').getAttribute('data-set')) ?? ''
+      const g1Set = /-g1-/.test(setId)
+      expect(g1Set && basis !== 'g1', `${basis} 기준에 고1 묶음(${setId})이 나왔다`).toBe(false)
+      expect(notes.includes('이 글은 고1 시험 지문보다 조금 길어요.'), setId).toBe(basis === 'g1' && !g1Set)
+      console.log(`[csat-goal] ⑤ ${basis} 읽기 속도 묶음 ${setId}`)
       await axe(page, `${label} 기준 짧은 확인 결과`)
       expect(errors, '콘솔 · 서버 오류').toEqual([])
       await ctx.close()

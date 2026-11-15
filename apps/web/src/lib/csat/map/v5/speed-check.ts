@@ -15,13 +15,8 @@ import { basisOfResult, CHECK_BASIS, CHECK_BASIS_NAME, type BasicsMethod, type C
 /** 저장하는 결과 — A 의 사실 + 글마다의 처리(쓴 글 · 진술을 다 맞히지 못한 글 · 화면을 벗어난 글) */
 export interface SpeedPassageOutcome { ref: string; seconds: number | null; away: boolean; statementsRight: number; statements: number }
 export interface SpeedResult { kind: 'speed'; basis?: Basis; fact: ReadingSpeedFact; passages: SpeedPassageOutcome[] }
-/** 고1 기준에 맞춰 쓴 글 묶음의 이름 — 트랙 A 가 내면 고1 기준에서 그것을 먼저 쓴다(지금은 없다 · RESULT_FORMAT §7-3) */
-export const isG1SpeedSet = (setId: string) => setId.startsWith('speed-set-g1-')
-/** 그 기준에서 낼 글 묶음 — 고1 기준: 고1 묶음이 있으면 그것만, 없으면 공용 묶음 · 그 밖의 기준: 공용 묶음만 */
-export function speedSetsFor(basis: Basis, setIds: readonly string[]): string[] {
-  const g1 = setIds.filter(isG1SpeedSet), common = setIds.filter((s) => !isG1SpeedSet(s))
-  return basis === 'g1' && g1.length > 0 ? g1 : common
-}
+/** 고1 기준에 맞춰 쓴 글 묶음인가 — 트랙 A 의 묶음 이름 규칙(`speed-set-g1-1` 식 · `check-tools/server` setBasisOf 와 같은 규칙). 그 기준의 묶음을 고르는 것은 A 의 listCheckSets 가 한다 */
+export const isG1SpeedSet = (setId: string) => /-g1-/.test(setId)
 
 /** 화면이 보낸 글 한 개의 응답 — 읽은 시간(초) · 진술마다 나왔다(true) / 나오지 않았다(false) · 읽는 동안 화면을 벗어났는가 */
 export interface SpeedPassageInput { ref: string; seconds: number; statements: (boolean | null)[]; away: boolean }

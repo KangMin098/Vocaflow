@@ -15,8 +15,8 @@ import { gradeCheck, listCheckSets, loadCheckSet } from '../../check-tools/serve
 import { doneSetIds, LIVE_TOOLS, METHODS_OF, methodOfTool, shortChecksView, type LiveTool, type ShortCheckRow, type ShortChecksView } from './check-view'
 import { parseCell, type Basis } from './definition'
 import { recheckOn } from './short-check'
-import { speedOutcomes, speedSetsFor, type SpeedPassageInput, type SpeedResult } from './speed-check'
-import { pickCheckSet, vocabResultOf, type VocabResult } from './vocab-check'
+import { speedOutcomes, type SpeedPassageInput, type SpeedResult } from './speed-check'
+import { CHECK_BASIS, pickCheckSet, vocabResultOf, type VocabResult } from './vocab-check'
 
 export class CheckInputError extends Error {}
 type Row = Record<string, unknown>
@@ -39,8 +39,9 @@ export async function loadShortChecks(db: SupabaseClient, userId: string): Promi
 }
 
 /** 도구마다 열려 있는 묶음(트랙 A 의 재료 표) — 조회 실패는 던진다 */
-async function openSets(db: SupabaseClient, tool: LiveTool): Promise<{ setId: string; materialRev: string; count: number }[]> {
-  const r = await listCheckSets(db, tool)
+async function openSets(db: SupabaseClient, tool: LiveTool, basis: Basis = 'kice3'): Promise<{ setId: string; materialRev: string; count: number }[]> {
+  // 기준별 묶음은 트랙 A 가 고른다 — 그 기준용 묶음(`-g1-` 식)이 있으면 그것만, 없으면 공통 묶음(S14)
+  const r = await listCheckSets(db, tool, CHECK_BASIS[basis])
   if (r.status !== 'ok') throw new Error('짧은 확인 재료 조회 실패')
   return r.value
 }
@@ -49,8 +50,8 @@ export async function loadShortChecksView(db: SupabaseClient, userId: string, no
   const rows = await loadShortChecks(db, userId)
   // 기록 표를 읽지 못하면 도구를 열지 않는다 — 재료도 읽지 않는다
   if (rows === null) return shortChecksView(null, now.toISOString(), { vocab_check: [], speed_check: [] })
-  const [vocab, speed] = await Promise.all([openSets(db, 'vocab_check'), openSets(db, 'speed_check')])
-  return shortChecksView(rows, now.toISOString(), { vocab_check: vocab.map((s) => s.setId), speed_check: speedSetsFor(basis, speed.map((s) => s.setId)) })
+  const [vocab, speed] = await Promise.all([openSets(db, 'vocab_check', basis), openSets(db, 'speed_check', basis)])
+  return shortChecksView(rows, now.toISOString(), { vocab_check: vocab.map((s) => s.setId), speed_check: speed.map((s) => s.setId) })
 }
 
 export type CheckStart =
@@ -62,8 +63,7 @@ export async function startCheck(db: SupabaseClient, userId: string, raw: Row, b
   const tool = toolOf(raw.tool)
   const rows = await loadShortChecks(db, userId)
   if (rows === null) throw new CheckInputError('이 확인은 아직 준비 중이에요')
-  const open = (await openSets(db, tool)).map((s) => s.setId)
-  const pick = pickCheckSet(tool === 'speed_check' ? speedSetsFor(basis, open) : open, doneSetIds(rows, tool))
+  const pick = pickCheckSet((await openSets(db, tool, basis)).map((s) => s.setId), doneSetIds(rows, tool))
   if (!pick) throw new CheckInputError('낼 수 있는 묶음이 없어요')
   const set = await loadCheckSet(db, tool, pick.setId)
   if (set.status !== 'ok') throw new Error('짧은 확인 재료 조회 실패')

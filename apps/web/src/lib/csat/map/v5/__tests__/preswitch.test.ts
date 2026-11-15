@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest'
 import { estimateKnownShare, READING_REQUIRED_BY_BASIS, readingSpeedFact, VOCAB_STRATA, VOCAB_WEIGHTS } from '../../../check-tools/compute'
 import { composeGoalReach } from '../compose'
 import { blankNumbers, reviewGroups, sameSheets } from '../sheet-input'
-import { speedCompare, speedSays, speedSetsFor, type SpeedResult } from '../speed-check'
+import { speedCompare, speedSays, type SpeedResult } from '../speed-check'
 import { CHECK_BASIS, vocabCompare, vocabResultOf, vocabSays } from '../vocab-check'
 import { base, items, listening, rec } from './bases.fixtures'
 
@@ -81,7 +81,7 @@ describe('분석 이벤트 9개(§1-4)', () => {
   const NAMES = ['csat_goal_basis_chosen', 'csat_goal_target_set', 'csat_goal_sheet_saved', 'csat_goal_plan_saved', 'csat_goal_plan_kept', 'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method']
   const decl = (name: string) => { const m = new RegExp(`\\{ name: '${name}'; props: \\{([^}]*)\\} \\}`).exec(src); if (!m) throw new Error(`${name} 선언 없음`); return m[1] }
   it('아홉 개가 형 · 등록부 · DB 마이그레이션 세 곳에 같은 이름으로 있다', () => {
-    const sql = read('../../../../../../../../supabase/migrations/20261115180000_funnel_events_csat_goal.sql')
+    const sql = read('../../../../../../../../supabase/migrations/20261115181000_funnel_events_csat_goal.sql')
     expect((src.match(/name: 'csat_goal_[a-z_]+'/g) ?? []).map((x) => x.slice(7, -1)).sort()).toEqual([...NAMES].sort())
     for (const n of NAMES) { expect(src, n).toContain(`  ${n}: true,`); expect(sql, n).toContain(`'${n}'`) }
   })
@@ -142,9 +142,8 @@ describe('짧은 확인 — 고른 기준의 값(§1-5)', () => {
     expect(speedSays(speed('g1'), 'speed-set-1').notes).toContain('이 글은 고1 시험 지문보다 조금 길어요.')
     expect(speedSays(speed('g1'), 'speed-set-g1-1').notes).not.toContain('이 글은 고1 시험 지문보다 조금 길어요.')
     expect(speedSays(speed('g2'), 'speed-set-1').notes.join(' ')).not.toContain('고1 시험 지문')
-    expect(speedSetsFor('g1', ['speed-set-1', 'speed-set-2'])).toEqual(['speed-set-1', 'speed-set-2'])
-    expect(speedSetsFor('g1', ['speed-set-1', 'speed-set-g1-1', 'speed-set-g1-2'])).toEqual(['speed-set-g1-1', 'speed-set-g1-2'])
-    expect(speedSetsFor('g2', ['speed-set-1', 'speed-set-g1-1'])).toEqual(['speed-set-1'])
+    // 그 기준의 묶음을 고르는 것은 트랙 A 의 listCheckSets(basis) — 여기서는 고른 기준을 넘기기만 한다
+    expect(read('../check-server.ts')).toContain('await listCheckSets(db, tool, CHECK_BASIS[basis])')
     expect(speedCompare({ result: speed('g1'), setId: 'a', materialRev: 'r' }, { result: speed('kice3'), setId: 'b', materialRev: 'r' }).comparable).toBe(false)
   })
   it('기준은 서버가 읽는다(화면이 보낸 값을 쓰지 않는다) · 「평가원 지문 기준으로 말해요」 안내는 없다', () => {
