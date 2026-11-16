@@ -656,6 +656,9 @@ const BASE_REQUIRED_CHECKS: readonly ReviewCheckId[] = [
 /** 이 판본의 검수가 반드시 다뤄야 하는 항목. 활동 · 자산이 있으면 그 항목도. */
 export function requiredChecks(edition: EditionArtifact): ReviewCheckId[] {
   const out = [...BASE_REQUIRED_CHECKS]
+  if (edition.review_profile === 'reader-interest-v1') {
+    out.push('reader_stopping_points', 'next_unit_interest', 'character_voice', 'clue_preservation')
+  }
   if (edition.activities.length > 0) out.push('activities')
   if (edition.assets.length > 0) out.push('assets')
   return out

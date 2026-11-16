@@ -17,7 +17,6 @@ import { useEffect, useRef } from 'react'
 
 import { ShelfEmptyState } from '@/components/library/shared/ShelfEmptyState'
 import { track } from '@/lib/analytics/client'
-import { loginUrlWithReturn } from '@/lib/auth/redirect'
 import type { PublicEvent } from '@/lib/analytics/events'
 import type { StoryCatalogPageState, StoryGuidanceState, StoryProgressRow } from '@/lib/library/story/learner-types'
 
@@ -29,7 +28,6 @@ import {
   catalogViewedEvent,
   completionWording,
   countWorksAndEditions,
-  editorialTargetLabel,
   groupCatalogByWork,
   guidanceViewFor,
   positionWording,
@@ -115,6 +113,7 @@ export function StoryCatalog({ state, onEvent, onRetry, authSource, onReload, on
   return (
     <div className={styles.page} data-story-catalog="ready">
       <CatalogHead counts={state.releases.length > 0 ? { works, editions } : null} />
+      {personal && state.readingTotals ? <p className={styles.meta} data-story-reading-totals>읽은 이야기 {state.readingTotals.completedStories}편 · 읽은 단어 {state.readingTotals.readWords.toLocaleString('ko-KR')}개</p> : null}
 
       {authChanged ? (
         <div className={styles.notice} role="status" data-story-auth="changed">
@@ -162,14 +161,16 @@ export function StoryCatalog({ state, onEvent, onRetry, authSource, onReload, on
         />
       ) : (
         <ul className={styles.works} aria-label="작품">
-          {grouping.works.map((work) => (
+          {grouping.works.map((work, index) => (
+            <li key={work.workKey} className={styles.work}>
+            {index === 0 || state.releases.find((r) => r.workKey === grouping.works[index - 1].workKey)?.seriesKey !== state.releases.find((r) => r.workKey === work.workKey)?.seriesKey ? <h2 className={styles.asideTitle}>{state.releases.find((r) => r.workKey === work.workKey)?.seriesTitle ?? '짧은 이야기'}</h2> : null}
+            <ul>
             <WorkRow
-              key={work.workKey}
               work={work}
               signedIn={signedIn}
-              authChanged={authChanged}
               guidance={state.guidance}
             />
+            </ul></li>
           ))}
         </ul>
       )}
@@ -194,7 +195,7 @@ function CatalogHead({ counts }: { counts?: { works: number; editions: number } 
   return (
     <header className={styles.head}>
       <h1 className={styles.title}>Stories</h1>
-      <p className={styles.lede}>작품의 첫 장면을 먼저 읽고, 편집 목표가 맞는 판본을 고르세요.</p>
+      <p className={styles.lede}>첫 장면부터 읽어 보세요. 마음이 가는 이야기와 편한 판본을 고를 수 있어요.</p>
       {counts ? (
         <p className={`${styles.meta} ${styles.metaStrong}`} data-story-counts>
           {`작품 ${counts.works}편 · 판본 ${counts.editions}개`}
@@ -207,12 +208,10 @@ function CatalogHead({ counts }: { counts?: { works: number; editions: number } 
 function WorkRow({
   work,
   signedIn,
-  authChanged,
   guidance,
 }: {
   work: CatalogWorkGroup
   signedIn: boolean
-  authChanged: boolean
   guidance: StoryGuidanceState
 }) {
   const headingId = `story-work-${work.workKey}`
@@ -230,8 +229,7 @@ function WorkRow({
         {work.editions.map((group) => (
           <section key={`${group.kind}:${group.targetCefr ?? ''}`} className={styles.editionGroup} data-story-edition-group>
             <h3 className={styles.groupHead}>
-              <span>{KIND_LABEL[group.kind].name}</span>
-              <span className={styles.groupTarget}>{editorialTargetLabel(group.targetCefr)}</span>
+              <span>{group.kind === 'easy_reader' ? '쉬운 판' : '현대화 판'}</span>
             </h3>
             <ul className={styles.editionList}>
               {group.entries.map((entry) => (
@@ -240,7 +238,6 @@ function WorkRow({
                   entry={entry}
                   workTitle={work.title}
                   signedIn={signedIn}
-                  authChanged={authChanged}
                   guidance={guidance}
                 />
               ))}
@@ -266,13 +263,11 @@ function EditionRow({
   entry,
   workTitle,
   signedIn,
-  authChanged,
   guidance,
 }: {
   entry: CatalogEditionEntry
   workTitle: string
   signedIn: boolean
-  authChanged: boolean
   guidance: StoryGuidanceState
 }) {
   const { release, progress } = entry
@@ -280,8 +275,8 @@ function EditionRow({
   const wording = progress ? completionWording(rowCounts(progress), release.completionLabel, release.coverage) : null
   // 로그인 전: 공용 로그인 복귀 도우미(loginUrlWithReturn — 내부 경로만 허용)로 **고른 판본 입구**에 돌아온다(D4-UX01).
   // 진도 · 계정 정보는 주소에 싣지 않는다. 돌아온 뒤 판본 입구의 서버 판정(로그인 · 계정 · 발행 · 권리)이 다시 확인한다.
-  const href = signedIn || authChanged ? readerHref(release.releaseKey, null) : loginUrlWithReturn(readerHref(release.releaseKey, null))
-  const label = !signedIn && !authChanged ? '로그인하고 읽기' : progress ? (wording?.done ? '다시 보기' : '이어 읽기') : '판본 열기'
+  const href = readerHref(release.releaseKey, signedIn && progress ? progress.lastUnitIndex : 0)
+  const label = progress ? (wording?.done ? '다시 보기' : '이어 읽기') : '첫 회차 읽기'
   return (
     <li className={styles.edition} data-story-release>
       <div className={styles.editionInfo}>
@@ -291,7 +286,7 @@ function EditionRow({
           </span>
         ) : null}
         <span>
-          {COVERAGE_LABEL[release.coverage]} · {release.unitCount}단위
+          {COVERAGE_LABEL[release.coverage]} · {release.unitCount}회차{release.totalWords !== undefined ? ` · ${release.totalWords.toLocaleString('ko-KR')}단어` : ''}
         </span>
         <span>{kind.gist}</span>
         <StoryGuidance view={guidanceViewFor(guidance, release.releaseKey)} />
@@ -306,7 +301,7 @@ function EditionRow({
         href={href}
         className={signedIn && progress ? styles.cta : styles.ctaSecondary}
         aria-label={`${release.title} ${kind.name} — ${label}`}
-        data-story-open={!signedIn && !authChanged ? 'login' : 'reader'}
+        data-story-open="reader"
       >
         {label}
       </Link>

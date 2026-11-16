@@ -1,5 +1,7 @@
 # Routes Map
 
+Story 독서 서가 개정(2026-11-16): `/library/stories`는 시리즈→작품→쉬운 판/현대화 판으로 구성한다. `/library/stories/[releaseKey]?unit=0`은 미철회·권리 확인된 첫 회차를 익명에게 공개한다. `unit>=1`은 기존 인증 경로이며 로그인 복귀 주소에 해당 회차를 보존한다. `/api/admin/library/story/operations?kind=series|measurement&version=<uuid>` GET은 쿠키 active curator/admin만 시리즈·계측 보고를 읽는다(no-store). 기존 `/admin/curation?line=story`에서 현황·계측·편성·일괄 등록을 제공한다. [Story 계약](./LCP_STORY.md).
+
 AI 검수 창작 등록 API(2026-10-21, 단계 2A): `POST /api/admin/csat/authored-ai-review`는 `{action:preview|register,set_bytes,receipt,evidence}`만 받는다. evidence는 Claude·Codex 각각의 원본 input/result/session이며 입력·출력 해시, 명시적 exited 상태와 request_id를 대조한다. preview는 읽기·검증만(미등록/미출시), register는 admin 본인 세션으로 등록→AI 결정→자격→승인한다(curator 쓰기403). 전체 Origin·JSON·400000 UTF-8바이트 제한, no-store, 형식400·검수불일치422·저장실패503. 공유 DB SQL 미적용 상태에서는 등록하지 못한다. 사람 검토 진술·외부 권리 부여는 생성하지 않는다.
 
 Product Order 계보 API(2026-10-20): `/api/admin/csat/product-order-lineage` GET은 `user/workspace` UUID의 관리자·curator 조회, POST는 admin만 `register/link/withdraw`를 실행한다. Origin·JSON·크기를 제한하고 실제 정본·해시 검증을 통과한 신뢰 서버만 service RPC를 호출한다. 조회 미설치는 200 `not_installed`, 기록 미설치·DB 장애·결과 미확인은 503, 권한 403, 입력 400, 명시적 불변식 충돌 409다. 쓰기 응답은 `recorded_id/current=read_required/delivery=not_performed`이며 납품을 실행하지 않는다. 새 관리자 페이지·하위 메뉴는 없다. [계약](admin-restructure/product-order-lineage.md).

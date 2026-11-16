@@ -80,6 +80,7 @@ import {
   type ViewChange,
 } from './story-view'
 import styles from './story-curation.module.css'
+import { StoryBatchPanel, StoryMeasurementPanel, StoryProductionBoard, StoryReaderReview, StorySeriesPanel } from './StoryOperations'
 
 // ── 공용 스타일 ─────────────────────────────────────────────────────────────
 
@@ -505,7 +506,9 @@ export function StoryCandidatePanel({
     if (result.ok) {
       const merged = mergeRegisterResult(steps, result.data)
       setSteps(merged)
-      setNotice({ tone: 'success', text: `${STEP_LABEL[step]} · ${storyStepResultText(step, merged) ?? '완료'}` })
+      const measurement = result.data.measurement
+      const metricNotice = measurement ? measurement.ok ? ' · 계측 보고 저장됨' : ` · 계측 미완료: ${measurement.message ?? '판본 상세에서 다시 생성하세요.'}` : ''
+      setNotice({ tone: 'success', text: `${STEP_LABEL[step]} · ${storyStepResultText(step, merged) ?? '완료'}${metricNotice}` })
       await onRegistered(step, result.data)
     } else {
       const partial = result.partial
@@ -1472,6 +1475,8 @@ export function StoryBundleView({
       <StoryComparisonView bundle={bundle} unitId={unitId} onSelectUnit={setUnitId} />
 
       <StoryBundleStatus bundle={bundle} viewer={viewer} />
+      <StoryReaderReview bundle={bundle} />
+      <StoryMeasurementPanel key={bundle.version.id} versionId={bundle.version.id} />
 
       {secondary.length > 0 && (
         <details className="flex flex-col gap-3 border-t border-[var(--bd)] pt-3">
@@ -1727,6 +1732,10 @@ export function StoryCurationClient() {
           onReload={() => void loadSlots()}
         />
       )}
+
+      {slotsStatus === 'ready' && <StoryProductionBoard slots={slots} onSelect={(slotId) => navigate({ slot: slotId })} />}
+      <StorySeriesPanel slots={slots} />
+      <StoryBatchPanel onRegistered={refreshAll} />
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-3">

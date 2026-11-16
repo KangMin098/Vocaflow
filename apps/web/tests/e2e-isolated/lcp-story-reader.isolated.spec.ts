@@ -134,7 +134,9 @@ export function assertQuietNetwork(log: NetLog) {
   // 모든 문서의 계측: 닫힌 두 이름 · 닫힌 속성만 · 값에 id · URL · 본문 없음
   for (const e of log.events as { name: string; props: Record<string, unknown> }[]) {
     expect(['story_catalog_viewed', 'story_reader_action']).toContain(e.name)
-    expect(Object.keys(e.props).sort()).toEqual(e.name === 'story_catalog_viewed' ? ['editions', 'signed_in', 'works'] : ['action', 'completed', 'coverage', 'kind', 'unit_index'])
+    expect(Object.keys(e.props).filter((key) => !['work', 'edition'].includes(key)).sort()).toEqual(e.name === 'story_catalog_viewed' ? ['editions', 'signed_in', 'works'] : ['action', 'completed', 'coverage', 'kind', 'unit_index'])
+    if ('work' in e.props) expect(['blue_carbuncle', 'red_headed_league', 'speckled_band', 'scandal_bohemia', 'monkeys_paw', 'red_chief', 'open_window', 'other']).toContain(e.props.work)
+    if ('edition' in e.props) expect(['easy-b1', 'story-b2', 'other']).toContain(e.props.edition)
     expect(JSON.stringify(e)).not.toMatch(/lsr_|https?:|javascript:|data:|Gull|Mara|lighthouse|00000000-0000-4000-8000/i)
   }
 }
@@ -274,10 +276,11 @@ interface DbRelease {
   release_key: string
   title: string
   hook_text: string
-  units: { unit_index: number; unit_title: string | null; body: string; anchors: { paragraph: number; quote: string }[] }[]
+  units: { unit_index: number; unit_title: string | null; body: string; anchors: { paragraph: number; start: number; end: number; quote: string }[] }[]
   source: { source_url: string | null; edition_label: string; title: string }
   withdrawn_at: string | null
   rights_ok: boolean
+  hash_ok?: boolean
   context_notes: { id: string; unit_ids: string[]; text: string }[]
 }
 interface DbState {
@@ -460,8 +463,10 @@ async function closedTelemetry(page: Page): Promise<{ name: string; props: Recor
       expect(Object.keys(e.props).sort()).toEqual(['editions', 'signed_in', 'works'])
       expect(Number.isInteger(e.props.works) && Number.isInteger(e.props.editions) && typeof e.props.signed_in === 'boolean').toBe(true)
     } else {
-      expect(Object.keys(e.props).sort()).toEqual(['action', 'completed', 'coverage', 'kind', 'unit_index'])
-      expect(['start', 'resume', 'navigate', 'unit_complete', 'source_open', 'edition_switch']).toContain(e.props.action)
+      expect(Object.keys(e.props).filter((key) => !['work', 'edition'].includes(key)).sort()).toEqual(['action', 'completed', 'coverage', 'kind', 'unit_index'])
+      if ('work' in e.props) expect(['blue_carbuncle', 'red_headed_league', 'speckled_band', 'scandal_bohemia', 'monkeys_paw', 'red_chief', 'open_window', 'other']).toContain(e.props.work)
+      if ('edition' in e.props) expect(['easy-b1', 'story-b2', 'other']).toContain(e.props.edition)
+      expect(['start', 'resume', 'navigate', 'unit_complete', 'source_open', 'edition_switch', 'preview_start', 'next_story_start']).toContain(e.props.action)
       expect(['story_edition', 'easy_reader']).toContain(e.props.kind)
       expect(['complete_work', 'episode', 'excerpt']).toContain(e.props.coverage)
       expect(Number.isInteger(e.props.unit_index)).toBe(true)
@@ -534,7 +539,7 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
     test.describe(`@${width}`, () => {
       test.use({ viewport: { width, height: 900 } })
 
-      test('익명 서가 — 메타 · HOOK · 로그인 복귀 링크, 본문 없음 · 익명 직접 링크', async ({ page, context }) => {
+      test('익명 서가 — 첫 회차 공개 · 두 번째 회차 로그인 복귀 · 쓰기 없음', async ({ page, context }) => {
         const run = newRun(`anon-${width}`)
         run.actor = null
         const log = await readerHarness(context, `anon@${width}`, run)
@@ -552,20 +557,14 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
             return !!(hook.compareDocumentPosition(open) & Node.DOCUMENT_POSITION_FOLLOWING)
           })
           expect(hookFirst).toBe(true)
-          const logins = page.locator('[data-story-open="login"]')
-          await sx(logins).toHaveCount(3)
-          // D4-UX01: 판본마다 그 판본 입구로 돌아오는 공용 복귀 주소(next) — 서가 일반 복귀가 아니다 · 진도 · 계정 값 없음
-          const nexts = (await logins.evaluateAll((els) => els.map((e) => e.getAttribute('href')))).map((h) => {
-            const u = new URL(h!, ORIGIN)
-            expect(u.pathname).toBe('/login')
-            expect([...u.searchParams.keys()]).toEqual(['next'])
-            return u.searchParams.get('next')
-          })
-          expect(nexts.sort()).toEqual([FM.release_keys.B1, FM.release_keys.A2, FM.release_keys.EP].map((k) => `/library/stories/${k}`).sort())
-          await sx(page.locator('[data-story-open="reader"]')).toHaveCount(0)
+          const firstUnits = page.locator('[data-story-open="reader"]')
+          await sx(firstUnits).toHaveCount(3)
+          const firstPaths = await firstUnits.evaluateAll((els) => els.map((element) => element.getAttribute('href')))
+          expect(firstPaths.sort()).toEqual([FM.release_keys.B1, FM.release_keys.A2, FM.release_keys.EP].map((k) => `/library/stories/${k}?unit=0`).sort())
+          await sx(page.locator('[data-story-open="login"]')).toHaveCount(0)
           expect(await page.locator('#root').innerText()).not.toContain(probeOf(FM.release_keys.B1, 0))
           expect(run.payloads.join('\n')).not.toContain(probeOf(FM.release_keys.B1, 0))
-          expect(run.rpc.map((c) => c.fn)).toEqual(['story_catalog', 'story_release_guidance'])
+          expect(run.rpc.map((c) => c.fn)).toEqual(['story_discovery', 'story_release_guidance'])
           await noOverflow(page)
           await fontEvidence(page, `catalog-anon@${width}`, [
             { selector: 'h1', expectCustom: 'Petrona' },
@@ -576,6 +575,16 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           // 라이브러리 탭 줄 · 레일(현재 작업 트리) — 기준선 비교용
           const tabs = page.getByRole('tablist', { name: '라이브러리 탭' })
           fs.writeFileSync(path.join(WORK, `current-tabs-${width}.json`), `${JSON.stringify({ tabNames: (await tabs.getByRole('tab').allInnerTexts()).map((t) => t.trim()), railNames: (await page.getByRole('navigation', { name: '서가 자료 유형' }).getByRole('link').allInnerTexts()).map((t) => t.trim()) }, null, 2)}\n`)
+
+          await openStories(page, `/library/stories/${FM.release_keys.B1}?unit=0`)
+          await sx(page.locator('[data-story-reader="preview"]')).toBeVisible()
+          await sx(page.locator('[data-story-reader="preview"]')).toContainText(probeOf(FM.release_keys.B1, 0))
+          expect(await page.locator('#root').innerText()).not.toContain(probeOf(FM.release_keys.B1, 1))
+          await sx(page.getByRole('link', { name: '로그인하고 2회차 읽기' })).toHaveAttribute('href', `/login?next=${encodeURIComponent(`/library/stories/${FM.release_keys.B1}?unit=1`)}`)
+          await sx(page.locator('[data-story-toc], [data-story-complete], [data-story-word-save]')).toHaveCount(0)
+          expect(run.rpc.some((call) => call.fn === 'story_preview_unit')).toBe(true)
+          expect(writes(run)).toEqual([])
+          await shot(page, `current-reader-public-preview-${width}`)
 
           // 익명 직접 링크(?unit=1) — 메타 · HOOK · 로그인(복귀 = 그 단위), 본문 · 목차 · 앵커 없음
           await openStories(page, `/library/stories/${FM.release_keys.B1}?unit=1`)
@@ -588,13 +597,24 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           await sx(page.locator('[data-story-toc]')).toHaveCount(0)
           expect(await page.locator('#root').innerText()).not.toContain(probeOf(FM.release_keys.B1, 1))
           expect(run.payloads.join('\n')).not.toContain(probeOf(FM.release_keys.B1, 1))
-          expect(run.rpc.map((c) => c.fn)).toEqual(['story_catalog', 'story_release_guidance', 'story_catalog', 'story_release_guidance'])
+          expect(run.rpc.filter((c) => c.fn === 'story_preview_unit')).toHaveLength(1)
           expect(writes(run)).toEqual([])
           await noOverflow(page)
           await shot(page, `current-reader-signed-out-${width}`)
           const events = await closedTelemetry(page)
           expect(events).toEqual([])
           await noIdentityLeak(page)
+          // Anonymous preview does not widen rights, withdrawal or immutable hash guards.
+          for (const blocked of [FM.release_keys.WD, FM.release_keys.RH]) {
+            await openStories(page, `/library/stories/${blocked}?unit=0`)
+            await sx(page.locator('[data-story-reader="preview"]')).toHaveCount(0)
+            await sx(page.locator('[data-story-state="release_unavailable"]')).toBeVisible()
+          }
+          editDb(run, (db) => { db.releases.find((release) => release.release_key === FM.release_keys.B1)!.hash_ok = false })
+          await openStories(page, `/library/stories/${FM.release_keys.B1}?unit=0`)
+          await sx(page.locator('[data-story-reader="preview"]')).toHaveCount(0)
+          await sx(page.locator('[data-story-state="release_unavailable"]')).toBeVisible()
+          expect(writes(run)).toEqual([])
         } finally {
           finishRun(run, log)
         }
@@ -621,7 +641,7 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           // 조회 실패 — 같은 화면을 실패로(빈 서가 문구 없음 · 이벤트 없음) → 다시 시도(router.refresh) → 서가
           editDb(empty, (db) => {
             db.releases = DB0.releases
-            db.faults.story_catalog = { kind: 'network', times: 1 }
+            db.faults.story_discovery = { kind: 'network', times: 1 }
           })
           await page.reload()
           await sx(page.locator('[data-story-catalog="error"]')).toBeVisible()
@@ -657,8 +677,12 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
 
           // 작품 → 판본(Story Edition B1) 고르기 → 입구
           const work = page.locator('[data-story-work]').filter({ has: page.getByRole('heading', { name: /The Keeper of Gull Rock/ }) })
-          await work.locator('[data-story-release]').filter({ hasText: '8단위' }).locator('[data-story-open="reader"]').click()
+          await work.locator('[data-story-release]').filter({ hasText: '8회차' }).locator('[data-story-open="reader"]').click()
           await sx.poll(() => new URL(page.url()).pathname).toBe(`/library/stories/${key}`)
+          await sx(page.locator('[data-story-reader="unit"]')).toBeVisible()
+          await sx.poll(() => search(page).get('unit')).toBe('0')
+          // The catalog opens the first scene directly; the standalone entry still exposes the TOC.
+          await openStories(page, `/library/stories/${key}`)
           await sx(page.locator('[data-story-reader="entry"]')).toBeVisible()
           await sx(page.locator('[data-story-progress]')).toContainText('아직 읽은 기록이 없어요')
           await sx(page.locator('[data-story-toc] li')).toHaveCount(8)
@@ -716,12 +740,15 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           await sx(page.locator('[data-story-reader="entry"]')).toBeVisible()
           await page.locator('header a', { hasText: '← Stories' }).click()
           await sx(page.locator('[data-story-catalog="ready"]')).toBeVisible()
-          const b1Row = page.locator('[data-story-release]').filter({ hasText: '8단위' })
+          const b1Row = page.locator('[data-story-release]').filter({ hasText: '8회차' })
           await sx(b1Row.locator('[data-story-progress-line]')).toContainText('마지막으로 연 단위 2/8')
           await sx(b1Row.locator('[data-story-progress-line]')).toContainText('완료 표시 1/8')
           await sx(b1Row.locator('[data-story-open="reader"]')).toHaveText('이어 읽기')
           await shot(page, `current-catalog-resume-${width}`)
           await b1Row.locator('[data-story-open="reader"]').click()
+          await sx(page.locator('[data-story-reader="unit"]')).toBeVisible()
+          await sx.poll(() => search(page).get('unit')).toBe('1')
+          await openStories(page, `/library/stories/${key}`)
           await sx(page.locator('[data-story-entry]')).toContainText('마지막으로 연 단위는 2번째 단위')
           await sx(page.locator('[data-story-entry]')).toContainText('문장 위치는 저장하지 않아요')
           await goUnit(page, page.locator('[data-story-go="resume"]'), 1)
@@ -760,7 +787,7 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           // 다른 이야기 고르기 → 서가(이 판본 줄은 각색 완독 · 다시 보기)
           await page.locator('[data-story-next-story]').first().click()
           await sx(page.locator('[data-story-catalog="ready"]')).toBeVisible()
-          const doneRow = page.locator('[data-story-release]').filter({ hasText: '8단위' })
+          const doneRow = page.locator('[data-story-release]').filter({ hasText: '8회차' })
           await sx(doneRow.locator('[data-story-progress-line]')).toContainText('각색 완독')
           await sx(doneRow.locator('[data-story-open="reader"]')).toHaveText('다시 보기')
           await shot(page, `current-catalog-after-done-${width}`)
@@ -770,6 +797,9 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           await sx(stormWork.locator('[data-story-hook]')).toHaveText(ep.hook_text)
           await stormWork.locator('[data-story-open="reader"]').click()
           await sx.poll(() => new URL(page.url()).pathname).toBe(`/library/stories/${FM.release_keys.EP}`)
+          await sx(page.locator('[data-story-reader="unit"]')).toBeVisible()
+          await sx.poll(() => search(page).get('unit')).toBe('0')
+          await openStories(page, `/library/stories/${FM.release_keys.EP}`)
           await sx(page.locator('[data-story-reader="entry"]')).toBeVisible()
           await sx(page.locator('[data-story-entry-public] [data-story-hook]')).toHaveText(ep.hook_text)
           await sx(page.locator('[data-story-target]')).not.toContainText('B1')
@@ -785,10 +815,10 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           expect(progressOf(run, FM.users.A, key)!.completed_at).not.toBeNull()
           await page.locator('header a', { hasText: '← Stories' }).click()
           await sx(page.locator('[data-story-catalog="ready"]')).toBeVisible()
-          await sx(page.locator('[data-story-release]').filter({ hasText: '8단위' }).locator('[data-story-progress-line]')).toContainText('각색 완독')
+          await sx(page.locator('[data-story-release]').filter({ hasText: '8회차' }).locator('[data-story-progress-line]')).toContainText('각색 완독')
 
-          const events = await closedTelemetry(page)
-          const seq = events.filter((e) => e.name === 'story_reader_action').map((e) => `${e.props.action}:${e.props.unit_index}:${e.props.completed}`)
+          await closedTelemetry(page)
+          const seq = (log.events as { name: string; props: Record<string, unknown> }[]).filter((e) => e.name === 'story_reader_action').map((e) => `${e.props.action}:${e.props.unit_index}:${e.props.completed}`)
           expect(seq).toEqual([
             'start:0:false', 'unit_complete:0:false', 'navigate:1:false', 'resume:1:false', 'navigate:7:false', 'unit_complete:7:false',
             'navigate:1:false', 'unit_complete:1:false', 'navigate:2:false', 'unit_complete:2:false', 'navigate:3:false', 'unit_complete:3:false',
@@ -854,23 +884,29 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           await shot(page, `current-reader-siblings-${width}`)
           await sib.click()
           await sx.poll(() => new URL(page.url()).pathname).toBe(`/library/stories/${a2}`)
-          await sx(page.locator('[data-story-reader="entry"]')).toBeVisible()
+          await sx(page.locator('[data-story-reader="unit"]')).toBeVisible()
+          const originStart = Math.min(...DB0.releases.find((r) => r.release_key === b1)!.units[2]!.anchors.map((anchor) => anchor.start))
+          const expectedUnit = [...DB0.releases.find((r) => r.release_key === a2)!.units].sort((a, b) => {
+            const distance = (unit: typeof a) => {
+              const start = Math.min(...unit.anchors.map((anchor) => anchor.start))
+              const end = Math.max(...unit.anchors.map((anchor) => anchor.end))
+              return originStart < start ? start - originStart : originStart >= end ? originStart - end : 0
+            }
+            return distance(a) - distance(b) || a.unit_index - b.unit_index
+          })[0]!.unit_index
+          await sx.poll(() => new URL(page.url()).searchParams.get('unit')).toBe(String(expectedUnit))
           await sx(page.locator('header')).toContainText('Easy Reader')
           await sx(page.locator('[data-story-progress]')).toContainText('아직 읽은 기록이 없어요')
           await sx(page.locator('[data-story-toc]')).not.toContainText('✓ 읽음')
-          await sx(page.locator('[data-story-go="start"]')).toBeVisible()
           expect(progressOf(run, FM.users.A, a2)).toBeNull()
           expect(writes({ ...run, rpc: run.rpc.slice(before) })).toEqual([])
-          await goUnit(page, page.locator('[data-story-go="start"]'), 0)
-          const pa2 = progressOf(run, FM.users.A, a2)!
-          expect([pa2.last_unit_index, pa2.completed_units, pa2.completed_at]).toEqual([0, [], null])
           const pb1 = progressOf(run, FM.users.A, b1)!
           expect(pb1.completed_units).toEqual([0, 1, 2, 3, 4, 5, 6, 7])
           await sx(page.locator('[data-story-progress]')).not.toContainText('각색 완독')
           await noOverflow(page)
           await shot(page, `current-reader-switched-${width}`)
           const events = await closedTelemetry(page)
-          expect(events.map((e) => `${e.props.action}:${e.props.kind}:${e.props.completed}`)).toEqual(['edition_switch:story_edition:true', 'start:easy_reader:false'])
+          expect(events.map((e) => `${e.props.action}:${e.props.kind}:${e.props.completed}`)).toEqual(['edition_switch:story_edition:true'])
         } finally {
           finishRun(run, log)
         }
@@ -1041,7 +1077,7 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           await sx(page.locator('[data-story-state="release_unavailable"]')).toBeVisible()
           await sx(B(page)).toHaveCount(0)
           expect(await page.locator('#root').innerText()).not.toContain(probeOf(b1, 0))
-          expect(run.calls.at(-1)!.rpc.map((c) => c.fn)).toEqual(expect.arrayContaining(['story_reader_context', 'story_catalog']))
+          expect(run.calls.at(-1)!.rpc.map((c) => c.fn)).toEqual(expect.arrayContaining(['story_reader_context', 'story_discovery']))
           await shot(page, `current-reader-catalog-absent-${width}`)
           editDb(run, (db) => {
             db.catalog_hide = []
@@ -1163,7 +1199,7 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           await shot(page, `current-reader-blocked-${width}`)
           await openStories(page, '/library/stories')
           await sx(page.locator('[data-story-progress="error"]')).toContainText('이 계정은 지금 이야기를 읽을 수 없어요')
-          expect(run.rpc.map((c) => c.fn)).toEqual(['story_catalog', 'story_release_guidance'])
+          expect(run.rpc.map((c) => c.fn)).toEqual(['story_discovery', 'story_release_guidance'])
           await noOverflow(page)
           await closedTelemetry(page)
         } finally {
@@ -1384,11 +1420,12 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           // 판본이 바뀌면 닫힘: B1 → (형제) A2 입구 → 시작 → 뜻 열기 → history.go(-2) 로 B1 단위로
           await page.locator('[data-story-sibling]').click()
           await sx.poll(() => new URL(page.url()).pathname).toBe(`/library/stories/${a2}`)
-          await goUnit(page, page.locator('[data-story-go="start"]'), 0)
+          await sx.poll(() => search(page).get('unit')).toBe('0')
+          await sx(B(page)).toContainText(probeOf(a2, 0))
           await page.locator('[data-story-word-mode]').click()
           await page.locator('[data-word-index]').first().click()
           await sx(dialog()).toBeVisible()
-          await page.evaluate(() => history.go(-2))
+          await page.evaluate(() => history.go(-1))
           await sx.poll(() => new URL(page.url()).pathname).toBe(`/library/stories/${b1}`)
           await sx(B(page)).toContainText(probeOf(b1, 0))
           await sx(dialog()).toHaveCount(0)
@@ -1408,7 +1445,7 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
             expect(typeof c === 'object' && ((c.kind === 'rpc' && c.fn === 'lookup_word_meaning') || (c.kind === 'from' && c.table === 'shared_dictionary' && c.ops === 'select.eq'))).toBe(true)
           }
           // 서버 쪽: 단어 도움은 위치 · 완료를 만들지 않았다(기록은 명시적 이동 2번 · 시작 1번뿐)
-          expect(writes(run).map((c) => c.fn)).toEqual(['story_record_position', 'story_record_position'])
+          expect(writes(run).map((c) => c.fn)).toEqual(['story_record_position'])
           const events = await closedTelemetry(page)
           expect(JSON.stringify(events)).not.toMatch(/lighthouse/i)
           await noIdentityLeak(page, ['lighthouse', surface])
@@ -1485,10 +1522,10 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
           await shot(page, `u1-catalog-guidance-anon-open-${width}`)
           await page.keyboard.press('Enter')
           expect(await det.evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false)
-          expect(run.rpc.map((c) => c.fn)).toEqual(['story_catalog', 'story_release_guidance'])
+          expect(run.rpc.map((c) => c.fn)).toEqual(['story_discovery', 'story_release_guidance'])
 
           // 2) 로그인 전 판본 화면 — HOOK 뒤 · 로그인 행동 앞에 같은 안내(자동으로 열리지 않음)
-          await openStories(page, `/library/stories/${b1}`)
+          await openStories(page, `/library/stories/${b1}?unit=1`)
           await sx(page.locator('[data-story-reader="signed_out"]')).toBeVisible()
           const order = await page.evaluate(() => {
             const g = document.querySelector('[data-story-guidance="ready"]')
@@ -1807,9 +1844,9 @@ test.describe('현재 · 이야기 서가 · 독서', () => {
         try {
           // UX01 — 익명 서가 → 그 판본 로그인 복귀 주소 · 익명 판본 입구: 첫 문장 → 주의 → 로그인
           await openStories(page, '/library/stories')
-          const b1Login = page.locator('[data-story-release]').filter({ hasText: '8단위' }).locator('[data-story-open="login"]')
-          await sx(b1Login).toHaveAttribute('href', `/login?next=${encodeURIComponent(`/library/stories/${b1}`)}`)
-          await openStories(page, `/library/stories/${b1}`)
+          const b1Login = page.locator('[data-story-release]').filter({ hasText: '8회차' }).locator('[data-story-open="reader"]')
+          await sx(b1Login).toHaveAttribute('href', `/library/stories/${b1}?unit=0`)
+          await openStories(page, `/library/stories/${b1}?unit=1`)
           await sx(page.locator('[data-story-reader="signed_out"]')).toBeVisible()
           const anonOrder = await page.evaluate(() => {
             const at = (s: string) => document.querySelector(s)?.getBoundingClientRect().top ?? null

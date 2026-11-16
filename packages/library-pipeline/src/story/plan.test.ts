@@ -237,6 +237,22 @@ describe('실제 원천 형태의 변형 — 결속된 독립 승인만 후보�
     expect(reasonCodes(d)).toContain('self_review:review-story-b1')
   })
 
+  it('requires reader checks only on new profile artifacts; preserves legacy bindings and approvals', () => {
+    const legacyHash = story.edition_sha256
+    expect(requiredChecks(story.edition)).not.toContain('reader_stopping_points')
+    const legacyApproval = evidence(e, 'story-b1', story, aiReview(e, 'story-b1', story))
+    expect(decide(e, 'story-b1', story, [legacyApproval]).status).toBe('candidate')
+    const modern = edition(e, 'story-b1', { ...producer(fixture('story-b1.edition.out')), review_profile: 'reader-interest-v1' })
+    expect(modern.edition_sha256).not.toBe(legacyHash)
+    expect(requiredChecks(modern.edition)).toEqual(expect.arrayContaining(['reader_stopping_points', 'next_unit_interest', 'character_voice', 'clue_preservation']))
+    const partial = aiReview(e, 'story-b1', modern)
+    partial.checks = partial.checks.filter((c: Json) => c.check !== 'next_unit_interest')
+    expect(reasonCodes(decide(e, 'story-b1', modern, [evidence(e, 'story-b1', modern, partial)]))).toContain('check_not_passed:next_unit_interest:review-story-b1')
+    expect(decide(e, 'story-b1', modern, [evidence(e, 'story-b1', modern, aiReview(e, 'story-b1', modern))]).status).toBe('candidate')
+    expect(story.edition_sha256).toBe(legacyHash)
+    expect(decide(e, 'story-b1', story, [legacyApproval]).status).toBe('candidate')
+  })
+
   it('수정 요청 · 필수 항목 누락 · 열린 major 문제는 보류다', () => {
     const changes = aiReview(e, 'story-b1', story, { verdict: 'changes_requested' })
     expect(reasonCodes(decide(e, 'story-b1', story, [evidence(e, 'story-b1', story, changes)]))).toContain('review_verdict:changes_requested:review-story-b1')

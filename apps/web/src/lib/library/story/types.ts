@@ -169,6 +169,8 @@ export interface StoryCandidateCheck {
 export type StoryRegisterStep = 'source' | 'policy' | 'edition'
 
 export interface StoryRegisterResult {
+  /** 본문 등록과 별개인 사전 계측 저장 결과. 실패해도 이미 제출된 본문은 보존한다. */
+  measurement?: { ok: boolean; message?: string }
   step: StoryRegisterStep
   source: { source_id: string; identity_sha256: string; text_sha256: string; created: boolean }
   policy: {

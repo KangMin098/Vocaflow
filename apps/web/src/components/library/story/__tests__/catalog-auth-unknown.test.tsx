@@ -131,7 +131,7 @@ describe('StoryCatalog — 로그인 확인 일시 실패', () => {
     expect(await unknownNotice().textContent()).toContain('로그인 상태를 확인하지 못했어요')
     expect(await retryBtn().count()).toBe(1)
     // 판본 단추는 그대로(범위 밖 — 독서 화면이 서버에서 다시 판정한다)
-    expect(await page.locator(`[data-story-open="login"]`).count()).toBe(1)
+    expect(await page.locator(`[data-story-open="reader"]`).count()).toBe(1)
   })
 
   it('(b) 다시 시도: 키보드 Enter → 서가를 다시 읽는다(refresh 1회) · 44px · 초점 표시 · 넘침 없음', async () => {
@@ -160,7 +160,7 @@ describe('대조 — 그대로인 것', () => {
     await mount(ready({}))
     expect(await unknownNotice().count()).toBe(0)
     expect(await page.locator('[data-story-progress="error"]').count()).toBe(0)
-    expect(await page.locator(`[data-story-open="login"]`).count()).toBe(1)
+    expect(await page.locator(`[data-story-open="reader"]`).count()).toBe(1)
   })
 
   it('(d) 로그인 · 같은 사람 · 진도 오류 → 기존 「내 진도를 불러오지 못했어요」 하나만', async () => {

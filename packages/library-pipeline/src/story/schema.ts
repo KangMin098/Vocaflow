@@ -78,6 +78,10 @@ export const REVIEW_CHECKS = [
   'naturalness',
   'activities',
   'assets',
+  'reader_stopping_points',
+  'next_unit_interest',
+  'character_voice',
+  'clue_preservation',
 ] as const
 
 const EditionKind = z.enum(EDITION_KINDS)
@@ -377,6 +381,8 @@ const AssetDeclSchema = z
 export const EditionArtifactSchema = z
   .object({
     schema: z.literal('lcp-story/edition@1'),
+    /** Absent on immutable legacy artifacts; new exports require reader-centred review. */
+    review_profile: z.literal('reader-interest-v1').optional(),
     task_id: z.string().min(1),
     binding: EditionBindingSchema,
     edition_key: Slug,

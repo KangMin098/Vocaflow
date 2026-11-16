@@ -65,6 +65,13 @@ export async function harness(context: BrowserContext, name: string, onAction?: 
       log.fulfilled.push(`GET ${url.pathname}?kind=${url.searchParams.get('kind')}`)
       return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, data: [] }) })
     }
+    if (url.pathname === '/api/admin/library/story/operations' && route.request().method() === 'GET') {
+      const action = url.searchParams.get('kind') === 'measurement' ? 'readStoryMeasurementAction' : 'readStorySeriesAction'
+      const args = action === 'readStoryMeasurementAction' ? [url.searchParams.get('version')] : []
+      log.fulfilled.push(`GET ${url.pathname}?kind=${url.searchParams.get('kind')}`)
+      const out = onAction ? await onAction('__story', action, args) : { value: { ok: true, data: action === 'readStorySeriesAction' ? [] : null } }
+      return route.fulfill({ contentType: 'application/json', body: JSON.stringify(out.value) })
+    }
     const m = /^\/(__action|__story)\/([A-Za-z0-9_$]+)$/.exec(url.pathname)
     if (m && route.request().method() === 'POST') {
       const [, prefix, action] = m as unknown as [string, string, string]
@@ -354,7 +361,7 @@ test.describe('이야기 판본 줄', () => {
             page: '2',
           })
           // 화면 진입 · 목록 읽기만으로는 읽기 액션 1개뿐 — 권리 · 증인 · 발행 요청 0
-          expect(run.actions).toEqual(['listStorySlotsAction'])
+          expect(run.actions.filter(action => action !== 'readStorySeriesAction')).toEqual(['listStorySlotsAction'])
           await noOverflow(page)
           await shot(page, shotName('01-story-empty'))
 
@@ -443,6 +450,12 @@ test.describe('이야기 판본 줄', () => {
           expect(mutating(run)).toEqual([])
           await noOverflow(page)
           await shot(page, shotName('08-review-state-producer'))
+          const measurement = page.getByRole('region', { name: '수준 계측', exact: true })
+          await measurement.getByRole('button', { name: '사전으로 계측 생성' }).click()
+          await sx(measurement).toContainText('회차별 길이')
+          await sx(measurement).toContainText('합격 판정이 아닙니다')
+          await sx(page.getByRole('region', { name: '작품별 제작 현황' })).toContainText('본문 제출 1')
+          await shot(page, shotName('08b-measurement-board'))
 
           // 7) 판본 미제출 자리 → 재개 안내 · 뒤로/앞으로 복원
           await page.getByRole('list', { name: '판본 자리' }).getByRole('button', { name: /easy-a2/ }).click()
@@ -552,6 +565,15 @@ test.describe('이야기 판본 줄', () => {
           await sx(nextBox(page).locator('#story-next-title')).toHaveText('이 자리에 열린 발행본 — 필요하면 철회')
           await sx(page.getByRole('region', { name: '발행본', exact: true })).toContainText('열람 가능')
           await shot(page, shotName('16-publish-success'))
+          const series = page.locator('details').filter({ has: page.locator('summary', { hasText: /^시리즈 편성$/ }) })
+          await series.locator('summary').click()
+          await series.getByLabel('시리즈 키', { exact: true }).fill('gull-rock')
+          await series.getByLabel('시리즈 제목', { exact: true }).fill('Gull Rock — synthetic series')
+          await series.getByRole('combobox', { name: '발행본', exact: true }).selectOption({ index: 1 })
+          await series.getByRole('button', { name: '시리즈에 배치' }).click()
+          await sx(series).toContainText('시리즈 편성을 저장했습니다')
+          await sx(series).toContainText('Gull Rock — synthetic series')
+          await shot(page, shotName('16b-series-arranged'))
 
           // 14) 철회 — 네트워크 실패 → 다시 시도 → 철회됨
           await nextBox(page).getByLabel('철회 사유 (필수)').fill('하네스 철회 시험')
@@ -651,7 +673,7 @@ test.describe('이야기 판본 줄', () => {
       await sx(sourceSection.getByRole('link')).toHaveCount(0)
       await shot(page, 'b-1440-21-source-url-non-http')
       // 읽기만 했다 — 목록 · 번들 외 액션 0
-      expect(run.actions.filter((a) => a !== 'listStorySlotsAction' && a !== 'loadStoryBundleAction')).toEqual([])
+      expect(run.actions.filter((a) => !['listStorySlotsAction', 'loadStoryBundleAction', 'readStorySeriesAction', 'readStoryMeasurementAction'].includes(a))).toEqual([])
     } finally {
       writeNetLog(log)
     }

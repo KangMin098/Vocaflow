@@ -29,8 +29,10 @@ import {
   type Stats,
 } from 'node:fs'
 import { basename, isAbsolute, join, relative, resolve } from 'node:path'
+import { z } from 'zod'
 
 import { canonicalPrettyJson, sha256Hex } from './canonical'
+import { measureStoryEdition, type StoryMeasurement } from './measure'
 import { countReleases, decideEdition, type EditionDecision, type ReleaseCount, type ReviewEvidence } from './plan'
 import { ExportManifestSchema, SLUG_RE, type ExportManifest, type ProductionItem } from './schema'
 import { TEXT_NORMALIZATION } from './text'
@@ -289,9 +291,20 @@ const REVIEW_INSTRUCTIONS = [
   '판본을 만든 세션은 이 검수를 하지 않는다(reviewer.session_id 는 producer.session_id 와 달라야 한다).',
   'edition 과 source.paragraphs 를 대조해 required_checks 를 모두 pass · fail · hold · not_checked 로 판정한다. 구조 검증 통과는 의미 보존 인증이 아니다.',
   '핵심 사건 · 인물 동기 · 인과 · 복선 · 어조의 훼손, 사실 오류는 critical 또는 major 문제로 적는다.',
+  'reader-interest-v1 판본은 독자가 멈추고 싶은 지점(reader_stopping_points), 다음 회차를 읽을 이유(next_unit_interest), 밋밋해진 인물의 말투(character_voice), 쉬운 판의 근거 → 결론 단서 훼손(clue_preservation)을 원문과 대조한다. 지적은 issues.unit_ids로 위치를 남기고, 마지막 회차는 다음 회차 강요 대신 결말의 충족감을 본다.',
   'binding 은 그대로 둔다. 판본 · 활동 · 기준 · 원문이 바뀌면 이 검수는 옛 판 기록이 되고 새 검수 과제가 나온다.',
   'AI 모델 검수는 provenance=ai_review, 사람 검수만 human_review 다. 교사 · 전문가 검수라고 적지 않는다.',
   '작업을 시작하면 output.reservation 을 먼저 만들고, 다 쓴 뒤 output.file 로 이름을 바꾼다. 두 번째 검수자는 output.alternate_file_pattern 의 slot 이름을 쓴다.',
+]
+
+const EASY_READER_INSTRUCTIONS = [
+  '쉬운 판은 충실한 압축이다. 사건 순서·화자·시점·대화·인물의 말버릇·유머와 편집 기준의 사건·동기·인과·복선·어조 장치를 남긴다. 추리의 근거 → 결론 짝을 함께 보존한다.',
+  '본 사건과 무관한 회상·열거, 소품·거리 묘사, 겹친 절, 같은 뜻의 반복은 줄이고 모든 생략 구간은 omit 변경 기록으로 남긴다.',
+  '고어·격식 어휘를 흔한 낱말로 바꾼다. 뒤에 다시 쓰이는 낱말(예: crop)은 버리지 말고 원문 뜻 안에서 본문에 한 번 짧게 풀어 쓴다.',
+  '원문에 없는 사건·대사·해석을 넣지 않는다. 사건 순서를 바꾸거나 결말·반전을 먼저 드러내지 않는다. 대화를 요약 서술로 뭉개 인물을 밋밋하게 만들지 않는다.',
+  '한 문장에 한 가지 일. 긴 문장은 나누되 대화의 리듬을 유지한다. 민감 표현은 policy의 handling대로 처리하고 쉬운 판이라는 이유로 삭제·미화하지 않는다.',
+  '분량은 결과이며 합격선이 아니다. 회차 길이를 작품 안에서 고르게 하고, 쉬운 판 300~500단어는 시독으로 조정할 가설로만 쓴다.',
+  '원작에 있는 질문이 남는 곳·장면 전환에서 회차를 끝낸다. 억지 반전·억지 절단을 만들지 않고 제목은 내용을 미리 말하지 않는다.',
 ]
 
 function editionTaskDoc(work: string, source: SourceContext, policy: PolicyContext, item: ProductionItem, targetSha: string): object {
@@ -309,7 +322,7 @@ function editionTaskDoc(work: string, source: SourceContext, policy: PolicyConte
     edition_key: item.edition_key,
     kind: item.kind,
     binding,
-    instructions: EDITION_INSTRUCTIONS,
+    instructions: item.kind === 'easy_reader' ? [...EDITION_INSTRUCTIONS, ...EASY_READER_INSTRUCTIONS] : EDITION_INSTRUCTIONS,
     rules: {
       normalization: TEXT_NORMALIZATION,
       offsets: 'utf16-code-units half-open [start,end) within one paragraph; quote === text.slice(start,end)',
@@ -334,6 +347,7 @@ function editionTaskDoc(work: string, source: SourceContext, policy: PolicyConte
       reservation: `${outFile}${RESERVATION_SUFFIX}`,
       template: {
         schema: 'lcp-story/edition@1',
+        review_profile: 'reader-interest-v1',
         task_id: taskId,
         binding,
         edition_key: item.edition_key,
@@ -677,6 +691,48 @@ export interface WorkOptions {
   root: string
   work: string
   now: Date
+}
+
+const MeasurementDictionarySchema = z.object({
+  revision: z.string().trim().min(1),
+  entries: z.array(z.object({ word: z.string().min(1), v_level: z.number().int().min(0).max(11).nullable() }).strict()),
+}).strict()
+
+/** Read-only dictionary snapshot in; hash-bound diagnostics out. Existing reports are never overwritten. */
+export function measureWork(opts: WorkOptions & { dictionaryPath: string }): CommandReport & { measurements: StoryMeasurement[] } {
+  const report: CommandReport & { measurements: StoryMeasurement[] } = {
+    command: 'measure', work: opts.work, ok: false, exit_code: 1, errors: [], files: [], leftover_temp_files: [], measurements: [],
+  }
+  try {
+    const input = readInputJson(opts.dictionaryPath, '--dictionary', report.errors)
+    const parsed = parseSchema(MeasurementDictionarySchema, input, 'dictionary')
+    report.errors.push(...parsed.errors)
+    if (!parsed.value || report.errors.length) return report
+    const ins = inspect(openWorkDir(opts.root, opts.work, false), opts.work, opts.now)
+    report.errors.push(...ins.integrity)
+    if (!ins.policy || ins.integrity.length) return report
+    let pending = false
+    for (const edition of ins.editions) {
+      if (!edition.result) {
+        report.errors.push(...edition.report.result.errors)
+        pending = true
+        continue
+      }
+      const target = ins.policy.items.get(edition.report.edition_key)!.item.target.language
+      const measured = measureStoryEdition(edition.result.edition, parsed.value.entries, target, parsed.value.revision)
+      const body = canonicalPrettyJson(measured)
+      const file = `${edition.report.edition_key}.measurement-${sha256Hex(body).slice(0, 12)}.json`
+      if (samePath(opts.dictionaryPath, fileTarget(ins.paths, file))) throw new WorkdirError('input_is_output', opts.dictionaryPath, 'Dictionary input and measurement output are the same file')
+      report.files.push({ file, outcome: writeNoClobber(ins.paths, file, body) })
+      report.measurements.push(measured)
+    }
+    report.leftover_temp_files = listLeftoverTemps(ins.paths)
+    report.exit_code = report.errors.length ? 1 : pending || !report.measurements.length ? 2 : 0
+    report.ok = report.exit_code === 0
+  } catch (error) {
+    report.errors.push(issueOf(error))
+  }
+  return report
 }
 
 export interface ValidateReport extends CommandReport {

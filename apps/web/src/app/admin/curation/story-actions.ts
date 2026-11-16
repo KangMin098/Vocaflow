@@ -38,6 +38,7 @@ import type {
 import { attestStoryValidation } from '@/lib/library/story/witness'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
+import { measureStoryVersionAction } from './redesign-actions'
 
 async function withCookieDeps<T>(run: (deps: StoryDeps) => Promise<StoryResult<T>>): Promise<StoryResult<T>> {
   try {
@@ -63,7 +64,13 @@ export async function checkStoryCandidateAction(form: FormData): Promise<StoryRe
 
 /** step = source | policy | edition. 파일은 source | source+policy | source+policy+edition — 매번 전부 다시 검증한다. */
 export async function registerStoryCandidateAction(form: FormData): Promise<StoryResult<StoryRegisterResult>> {
-  return withCookieDeps((deps) => registerStoryCandidate(deps, form))
+  const result = await withCookieDeps((deps) => registerStoryCandidate(deps, form))
+  if (result.ok && result.data.edition) {
+    // Registration remains durable when diagnostics fail; the admin can retry measurement.
+    const measurement = await measureStoryVersionAction(result.data.edition.edition_version_id)
+    result.data.measurement = measurement.ok ? { ok: true } : { ok: false, message: measurement.message }
+  }
+  return result
 }
 
 /** 필드 edition_version_id + 파일 review. */

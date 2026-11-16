@@ -33,6 +33,17 @@ export interface StoryCatalogRelease {
   /** 편집 목표 CEFR(실측 아님) — 없으면 null. */
   targetCefr: string | null
   publishedAt: string
+  totalWords?: number
+  seriesKey?: string | null
+  seriesTitle?: string | null
+  seriesPosition?: number | null
+  switchUnitIndex?: number
+}
+
+export interface StoryReleaseExtras {
+  sourceTextSha256?: string
+  units: { unitIndex: number; sourceStart: number; sourceEnd: number }[]
+  activities: { releaseKey: string; activityId: string; afterUnitId: string; afterUnitIndex: number }[]
 }
 
 /** 편집 판단 등급(실측 아님). */
@@ -258,11 +269,13 @@ export type StoryCatalogPageState =
       progressError: StoryLearnerFailure | null
       /** 시작 전 선택 안내(공개 · 로그인과 무관). 실패해도 서가는 그대로다. */
       guidance: StoryGuidanceState
+      readingTotals?: { completedStories: number; readWords: number } | null
     }
   | { status: 'error'; failure: StoryLearnerFailure }
 
 /** 독서 화면(`/library/stories/[releaseKey]?unit=N`)의 서버 판정. 로그인 · 차단 판정 전에는 본문 · 목차 · 앵커를 싣지 않는다. */
 export type StoryReaderPageState =
+  | { status: 'preview'; release: StoryCatalogRelease; unit: StoryUnitBody; loginHref: string; guidance: StoryReleaseGuidanceView }
   | {
       status: 'signed_out'
       /** 지원되는 로그인 복귀 URL(`loginUrlWithReturn`). */
@@ -299,6 +312,8 @@ export type StoryReaderPageState =
       guidance: StoryReleaseGuidanceView
       /** 단위 화면(`?unit=`)의 시대적 맥락 설명. 작품 입구에서는 부르지 않아 null 이다. 실패해도 본문 · 진도는 그대로다. */
       contextNotes: StoryContextNotesView | null
+      extras?: StoryReleaseExtras | null
+      nextStory?: StoryCatalogRelease | null
     }
 
 // ── D5-I01 선택 낱말 저장(Story 단어 도움 → 내 단어장) ──────────────────────────────

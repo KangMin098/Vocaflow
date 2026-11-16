@@ -107,6 +107,14 @@ describe('export — 원자적 생성 · 재실행 no-op · 덮기 거부', () =
     expect(task.output.file).toBe('story-b1.edition.out.json')
     expect(task.output.reservation).toBe('story-b1.edition.out.json.inprogress')
     expect(task.output.template.units).toEqual([])
+    expect(task.output.template.review_profile).toBe('reader-interest-v1')
+    expect(task.instructions.join('\n')).not.toContain('쉬운 판은 충실한 압축')
+    const easy = readJson(join(dir, 'easy-a2.task.json'))
+    expect(easy.instructions.join('\n')).toContain('쉬운 판은 충실한 압축')
+    expect(easy.instructions.join('\n')).toContain('근거 → 결론')
+    expect(easy.instructions.join('\n')).toContain('300~500단어는 시독으로 조정할 가설')
+    expect(easy.instructions.join('\n')).toContain('원문에 없는 사건·대사·해석')
+    expect(easy.instructions.join('\n')).toContain('억지 반전·억지 절단')
   })
 
   it('입력 JSON 의 키 순서만 다르면 같은 결과(no-op)다', () => {
@@ -466,6 +474,42 @@ describe('잘못된 바이트 · 잘못된 UTF-16 입력(F3)', () => {
     expect(r.code).toBe(1)
     expect(r.out.editions[0].result.status).toBe('incomplete')
     expect(r.out.editions[0].result.errors.map((e: Json) => e.code)).toEqual(['result_invalid_utf8'])
+  })
+})
+
+describe('measure — completed edition diagnostics', () => {
+  it('writes hash-bound reports without requiring content approval and reruns without overwrites', () => {
+    const { root, dir } = exported()
+    copyFileSync(STORY_OUT, join(dir, 'story-b1.edition.out.json'))
+    copyFileSync(EASY_OUT, join(dir, 'easy-a2.edition.out.json'))
+    const dictionary = join(root, 'dictionary.json')
+    writeFileSync(dictionary, JSON.stringify({ revision: 'test-lexicon-1', entries: [{ word: 'rock', v_level: 2 }] }))
+    const args = ['measure', '--root', root, '--work', WORK, '--dictionary', dictionary]
+    const result = cli(args)
+    expect(result.code, JSON.stringify(result.out.errors)).toBe(0)
+    expect(result.out.measurements).toHaveLength(2)
+    expect(result.out.files.every((file: Json) => file.outcome === 'written')).toBe(true)
+    const state = dirState(dir)
+    const again = cli(args)
+    expect(again.code).toBe(0)
+    expect(again.out.files.every((file: Json) => file.outcome === 'unchanged')).toBe(true)
+    expect(dirState(dir)).toEqual(state)
+    expect(result.out.measurements[0].unknown.length).toBeGreaterThan(0)
+    expect(result.out.measurements[0].basis).toBe('dictionary_measurement')
+    writeFileSync(dictionary, JSON.stringify({ revision: 'test-lexicon-2', entries: [{ word: 'rock', v_level: 2 }] }))
+    expect(cli(args).out.files.every((file: Json) => file.outcome === 'written')).toBe(true)
+    for (const [file, hash] of Object.entries(state)) expect(fileSha(join(dir, file))).toBe(hash)
+  })
+
+  it('distinguishes missing bodies and invalid dictionary data from successful measurement', () => {
+    const { root } = exported()
+    const dictionary = join(root, 'dictionary.json')
+    const args = ['measure', '--root', root, '--work', WORK, '--dictionary', dictionary]
+    writeFileSync(dictionary, JSON.stringify({ revision: 'empty', entries: [] }))
+    expect(cli(args).code).toBe(2)
+    writeFileSync(dictionary, JSON.stringify({ revision: 'bad', entries: [{ word: 'rock', v_level: 30 }] }))
+    expect(cli(args).code).toBe(1)
+    expect(cli(['measure', '--root', root, '--work', WORK]).code).toBe(1)
   })
 })
 
