@@ -19,10 +19,12 @@ const review = {
   schema: 'lcp-story/review@1', review_id: `external-${createHash('sha256').update(rawBytes).digest('hex').slice(0, 20)}`,
   binding: task.binding, reviewer: raw.reviewer, provenance: raw.provenance,
   checks: raw.checks, issues: raw.issues, verdict: raw.verdict,
-  recommendations: raw.recommendations, reviewed_at: `${date}T00:00:00+09:00`, review_time_precision: 'day',
+  ...(raw.recommendations === undefined ? {} : { recommendations: raw.recommendations }),
+  reviewed_at: `${date}T00:00:00+09:00`, review_time_precision: 'day',
   external_source_sha256: createHash('sha256').update(rawBytes).digest('hex'),
 }
-assert(raw.verdict === 'changes_requested', 'This importer is limited to the supplied changes request')
+assert(['approve', 'changes_requested', 'hold', 'reject'].includes(raw.verdict), 'Unsupported supplied verdict')
+assert(typeof raw.edition_version_id === 'string', 'Explicit supplied version required')
 assert(raw.edition_sha256 === task.binding.edition_sha256 && raw.activities_sha256 === task.binding.activities_sha256, 'Supplied review binding mismatch')
 const checked = validateReview(review, { edition_key: task.binding.edition_key, current_binding: task.binding, now: new Date() })
 assert(checked.value, `Invalid supplied review envelope: ${checked.errors.map(error => error.code).join(',')}`)
@@ -46,10 +48,11 @@ async function main() {
     const response = must(await client.rpc('story_admin_submit_review', { p_edition_version_id: raw.edition_version_id, p_review: checked.value!.review }), 'Record unchanged external review')
     const stored = must(await client.rpc('story_admin_get_bundle', { p_edition_version_id: raw.edition_version_id }), 'Verify review')
     const exact = stored.reviews.find((row: any) => row.review.external_source_sha256 === review.external_source_sha256)
-    assert(exact && exact.qualifies === false, 'Changes request must not qualify for publication')
+    assert(exact, 'Supplied review was not stored')
+    if (raw.verdict !== 'approve') assert(exact.qualifies === false, 'Non-approval must not qualify for publication')
     for (const key of ['reviewer', 'provenance', 'checks', 'issues', 'verdict', 'recommendations']) assert.deepEqual(exact.review[key], raw[key], `Stored ${key} changed`)
     writeFileSync(resolve(arg('--out')), `${JSON.stringify(checked.value!.review, null, 2)}\n`, { flag: 'wx' })
-    console.log(JSON.stringify({ edition_version_id: raw.edition_version_id, review: response, verdict: raw.verdict, supplied_content_unchanged: true, publication: 'NOT_RUN', reviewed_time_precision: 'day' }))
+    console.log(JSON.stringify({ edition_version_id: raw.edition_version_id, review: response, verdict: raw.verdict, qualifies: exact.qualifies, supplied_content_unchanged: true, publication: 'NOT_RUN', reviewed_time_precision: 'day' }))
   } finally { await client.auth.signOut({ scope: 'local' }) }
 }
 main().catch(error => { console.error({ message: error.message }); process.exitCode = 1 })
