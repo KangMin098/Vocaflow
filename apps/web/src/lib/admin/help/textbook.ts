@@ -74,13 +74,14 @@ export const TBP_HELP: HelpRegistry = {
           ],
           procedure: [
             { title: '① 문항 제작', detail: 'item-drain-export.mjs --type <유형> --band <밴드> --articles <글 id 목록> → 에이전트가 채움 → item-drain-import.mjs ... --commit --bank-run <id> --maker-model claude --maker-session <세션>. 후보 행(candidate)이 함께 생깁니다. 재실행 안전: 이미 있는 (유형, 글)은 건너뜁니다.' },
-            { title: '② 역할별 청크', detail: 'bank-review-export.mjs --run <id> — 역할마다 다른 파일 · 출제자는 가림판(chunk-NN.setter.blind.json). 읽기만 합니다.' },
-            { title: '③ 출제자 두 걸음', detail: '가림 답(chunk-NN.setter.blind.out.json) → bank-review-reveal.mjs 가 정답을 붙인 chunk-NN.setter.json 을 엽니다(가림 답이 잠깁니다 · 이미 연 청크는 덮지 않음) → 같은 세션이 판정. Codex 쪽은 bank-codex-review.mjs(기본 미리보기 · --execute 가 있어야 부름 · 검수 드레인 실행으로만).' },
-            { title: '④ 적재 · 판정', detail: 'bank-review-import.mjs --run <id> --commit(거른 사유를 모두 찍습니다 · upsert 라 재실행 안전) → bank-item-sync.mjs --run <id> --commit(같은 입력이면 같은 상태).' },
-            { title: '⑤ 품목 엮기', detail: 'bank-compose.mjs --spec <자리 명세> [--commit] [--open] — admitted · 판 일치 문항에서 단원(유형 하나) × 꼭지 × 문항, 같은 글 두 번 없음. 모자라면 open 하지 않습니다. 같은 (run, 자리, 판)은 다시 엮지 않습니다.' },
+            { title: '② 역할별 청크', detail: 'bank-review-export.mjs --run <id> [--changed-only] — 역할마다 다른 파일 · 출제자의 가림판은 **가림판만 든 폴더**(blind/chunk-NN.setter.blind.json)에 따로 둡니다. 읽기만 합니다. 앞 회차의 파일은 지우지 않고 round-NN/ 으로 옮기고, 실행 기록(codex-runs.jsonl)은 남습니다. --changed-only 는 지금 판의 판정이 하나도 없는 문항(고친 문항 · 아직 안 본 문항)만 냅니다.' },
+            { title: '③ 출제자 두 걸음', detail: '가림 답(blind/chunk-NN.setter.blind.out.json) → bank-review-reveal.mjs 가 정답을 붙인 chunk-NN.setter.json 을 엽니다(가림 답이 잠깁니다 · 이미 연 청크는 덮지 않음) → 같은 세션이 판정. Codex 쪽은 bank-codex-review.mjs(기본 미리보기 · --execute 가 있어야 부름 · 검수 드레인 실행으로만). 가림 걸음은 blind/ 폴더를 작업 폴더로 삼아 돕니다. 끝난 출력의 지적문에 한글이 없는 문항이 있으면 그 호출은 실패(종료 3)이고 출력은 .broken-*.json 으로 옮겨집니다 — 같은 명령을 다시 돌립니다.' },
+            { title: '④ 적재 · 판정', detail: 'bank-review-import.mjs --run <id> --commit(거른 사유를 모두 찍습니다 · upsert 라 재실행 안전 · 지적문에 한글이 한 자도 없는 판정과 문항을 고친 세션의 판정은 넣지 않습니다) → bank-item-sync.mjs --run <id> --commit(같은 입력이면 같은 상태).' },
+            { title: '④-2 고쳐서 다시 받기(revise 한 번)', detail: 'bank-item-revise.mjs --run <id> --export(held 문항 + 세 역할의 지적 → revise/held.json) → 집필 세션이 held.out.json 을 씀 → bank-item-revise.mjs --run <id> --apply <파일> --reviser-session <세션> --commit(형식 관문에 다시 대고 선지 · 정답 · 해설만 고칩니다 · 지문이 달라지면 거절 · 앞 값은 revise/before-*.json · 고친 세션은 bank_item.review_summary.revisions 에) → sync → export --changed-only → 세 역할 → 적재 → sync. 재실행 안전: 같은 파일을 다시 적용하면 「같음」 으로 넘어갑니다.' },
+            { title: '⑤ 품목 엮기', detail: 'bank-compose.mjs --spec <자리 명세> [--commit] [--open] — admitted · 판 일치 문항에서 단원(유형 하나) × 꼭지 × 문항, 같은 글 두 번 없음. 모자라면 open 하지 않습니다. 같은 (run, 자리, 판)은 다시 엮지 않습니다. 한 실행에 유형이 같은 자리가 둘이면 명세의 batches(maker_batch 목록)나 articles_file(글 id 목록)로 후보를 좁히고, 닮은 소재의 글은 apart_articles(묶음마다 하나만 실림)로 갈라 놓습니다.' },
           ],
           verify: [
-            'bank-smoke.mjs --commit — 합성 행으로 ①~⑤ 를 끝까지 돌리고 스스로 치웁니다(2026-11-16 10/10).',
+            'bank-smoke.mjs --commit — 합성 행으로 ①~⑤ 를 끝까지 돌리고 스스로 치웁니다(2026-11-16 10/10 · S27 고침 뒤에도 10/10).',
             'bank-db-smoke.sql — 학습자 함수의 접근 규칙(꼭지에 없는 문항 채점 거절 · 다른 학습자 진행 못 읽음 · 정답이 채점 전에 안 나감 · 바뀐 문항 거절). 끝에 예외로 되돌립니다.',
           ],
           recovery: [
@@ -90,6 +91,8 @@ export const TBP_HELP: HelpRegistry = {
         },
         cautions: [
           'bank_item 의 상태를 손으로 admitted 로 쓰지 않습니다 — 판정자는 bank-item-sync.mjs 하나입니다.',
+          '고쳐서 다시 받는 줄은 **지문을 고치지 못합니다.** 검수자가 지문 자체(사실 · 인과 · 끊긴 결말)를 지적한 문항은 선지를 고쳐도 held 로 남을 수 있습니다(시범 2026-11-16: revise 의 다수가 지문 지적). 그런 문항은 changed:false 로 두고 억지로 고치지 않습니다.',
+          '시범(pilot-20261116)에서 Codex 가 쓴 판정 일부는 지적문의 한글이 ? 로 깨진 채 DB 에 있습니다(판정 값은 온전). 목록: 조율 폴더 _f/pilot/garbled-reviews.json. 고치지 않았습니다.',
           '기존 3인 검수 드레인(item-review-drain-*)은 그대로 돕니다. 그 기록에는 모델 · 세션이 없어 은행 관문을 통과하지 못합니다.',
           '자동 Codex 리뷰는 없습니다(2026-10-10). bank-codex-review.mjs 는 사람이나 작업 세션이 명시적으로 부르는 검수 드레인 실행입니다.',
         ],

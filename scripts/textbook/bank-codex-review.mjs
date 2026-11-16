@@ -5,18 +5,27 @@
 // 한 번에 청크 하나 · 역할 하나 · **새 세션 하나**. 세션 이름을 출력 파일의 reviewer_session 으로 쓰게 지시한다.
 //
 // 기본은 미리보기(무엇을 넘길지 · 명령만 찍는다). --execute 가 있어야 실제로 codex 를 부른다.
-// 실행 기록: <청크 폴더>/codex-runs.jsonl 에 한 줄(시각 · 청크 · 역할 · 세션 · 종료 코드).
+// 실행 기록: <청크 폴더>/codex-runs.jsonl 에 한 줄(시각 · 청크 · 역할 · 세션 · 종료 코드 · 걸린 초 · 깨진 문항 수).
+//   이 기록은 다시 내보내도 지워지지 않는다(bank-review-export 가 앞 회차를 round-NN/ 으로 옮길 뿐이다).
 //
-// 실행: pnpm dlx tsx scripts/textbook/bank-codex-review.mjs --run <id> --chunk 01 --persona setter|tutor [--step blind|open] [--execute]
-//   setter 는 두 걸음: --step blind(가림판 → chunk-NN.setter.blind.out.json) → bank-review-reveal.mjs → --step open(→ chunk-NN.setter.out.json)
-//   codex 실행 파일: 환경 변수 CODEX_BIN(없으면 PATH 의 `codex`). stdin 은 닫아 둔다(대기 멈춤 방지).
+// S27 에서 고친 것 둘:
+//   ① **가림판의 격리** — 출제자 1걸음(--step blind)은 `blind/` 폴더를 작업 폴더로 삼아 돈다. 그 폴더에는 가림판만 있고,
+//      지시문은 저장소의 다른 파일을 가리키지 않는다(명세를 읽으라고 하지 않는다 — 할 일을 지시문에 다 적는다).
+//   ② **깨진 한글** — 시범에서 Codex 가 쓴 16파일 가운데 6파일의 지적문이 전부 `?` 로 저장됐다. 지시에 UTF-8 저장을 못 박고,
+//      끝난 뒤 출력의 지적문 · 확인 기록에 한글이 없는 문항이 하나라도 있으면 **그 호출을 실패로** 친다
+//      (출력 파일을 `.broken-<시각>.json` 으로 옮긴다 — 다시 돌릴 수 있게 자리를 비운다 · 종료 코드 3).
+//
+// 실행: pnpm dlx tsx scripts/textbook/bank-codex-review.mjs --run <id> --chunk 01 --persona setter|tutor [--step blind|open] [--session <이름>] [--execute]
+//   setter 는 두 걸음: --step blind(blind/chunk-NN.setter.blind.json → .out.json) → bank-review-reveal.mjs → --step open(→ chunk-NN.setter.out.json)
+//   codex 실행 파일: 환경 변수 CODEX_BIN(없으면 PATH 의 `codex` — Windows 의 npm 전역 설치는 .cmd 라 실제 codex.exe 경로를 준다).
+//   stdin 은 닫아 둔다(대기 멈춤 방지).
 
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 
-import { arg, flag, requireRunId } from './_bank.mjs'
+import { arg, brokenReviewItems, flag, readJson, requireRunId } from './_bank.mjs'
 
 const RUN = requireRunId()
 const CHUNK = String(arg('chunk') ?? '').padStart(2, '0')
@@ -27,12 +36,11 @@ if (!/^\d{2}$/.test(CHUNK) || !['setter', 'tutor'].includes(PERSONA)) {
   process.exit(2)
 }
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
-const input =
-  PERSONA === 'setter'
-    ? path.join(DIR, STEP === 'blind' ? `chunk-${CHUNK}.setter.blind.json` : `chunk-${CHUNK}.setter.json`)
-    : path.join(DIR, `chunk-${CHUNK}.${PERSONA}.json`)
-const output =
-  PERSONA === 'setter' && STEP === 'blind' ? input.replace(/\.json$/, '.out.json') : input.replace(/\.json$/, '.out.json')
+const BLIND = PERSONA === 'setter' && STEP === 'blind'
+const input = BLIND
+  ? path.join(DIR, 'blind', `chunk-${CHUNK}.setter.blind.json`)
+  : path.join(DIR, PERSONA === 'setter' ? `chunk-${CHUNK}.setter.json` : `chunk-${CHUNK}.${PERSONA}.json`)
+const output = input.replace(/\.json$/, '.out.json')
 if (!fs.existsSync(input)) {
   console.error(`청크가 없다: ${path.relative(process.cwd(), input)}`)
   process.exit(1)
@@ -42,28 +50,59 @@ if (fs.existsSync(output)) {
   process.exit(1)
 }
 const session = arg('session') ?? `codex-${PERSONA}-${CHUNK}-${randomUUID().slice(0, 8)}` // 출제자 2걸음은 1걸음의 세션 이름을 --session 으로 넘긴다
-const prompt = [
-  `너는 교재 문항 검수의 「${PERSONA}」 역할 하나만 맡는다. 명세: scripts/textbook/bank-review/_PROMPT.md 를 먼저 읽는다.`,
-  `입력 파일 하나만 읽는다: ${path.relative(process.cwd(), input)}. 다른 역할의 파일 · 판정 · 저장소의 다른 파일을 열지 않는다.`,
-  PERSONA === 'setter' && STEP === 'blind'
-    ? '각 문항을 지문 · 발문 · 선지만 보고 풀어 blind_answer(1~5)를 적는다. 정답을 찾으려 다른 파일을 보지 않는다.'
-    : '각 문항에 verdict(pass/revise/fail) · findings · checked 를 명세대로 채운다. 이미 적힌 blind_answer 는 고치지 않는다.',
-  `파일 머리의 reviewer_model 은 "codex", reviewer_session 은 "${session}" 으로 적는다.`,
-  `결과를 ${path.relative(process.cwd(), output)} 한 파일로만 저장한다. DB · 네트워크 · 다른 파일 쓰기는 하지 않는다.`,
-].join('\n')
+// 가림 걸음은 blind/ 가 작업 폴더다 — 파일 이름만 말한다. 그 밖의 걸음은 저장소 루트에서 돈다.
+const cwd = BLIND ? path.dirname(input) : process.cwd()
+const rel = (p) => path.relative(cwd, p)
+const UTF8 = [
+  '파일은 UTF-8(BOM 없이)로 저장한다. 한글이 `?` 로 바뀌면 그 판정은 버려진다 — 한글이 든 내용을 셸 명령줄의 문자열 인자로 넘겨 쓰지 말고',
+  '파일 쓰기 도구(apply_patch)로 직접 쓰거나, 스크립트 파일을 UTF-8 로 만들어 그 스크립트가 쓰게 한다. 저장한 뒤 파일을 다시 읽어 한글이 그대로인지 확인한다.',
+].join(' ')
+const prompt = BLIND
+  ? [
+      '너는 영어 독해 문항 검수의 「출제자(setter)」 역할이다. 지금은 첫 걸음 — 정답을 모르는 채로 문항을 푼다.',
+      `이 폴더의 파일 하나만 읽는다: ${rel(input)}. 이 폴더 밖의 파일은 열지 않는다(다른 폴더를 찾아보지 않는다).`,
+      '문항마다 지문 · 발문 · 선지만 보고 풀어 `blind_answer` 에 고른 번호(1~5 정수)를 적는다. 그 밖의 칸은 고치지 않는다.',
+      `파일 머리의 reviewer_model 은 "codex", reviewer_session 은 "${session}" 으로 적는다.`,
+      `결과를 ${rel(output)} 한 파일로만 저장한다(입력과 같은 꼴의 JSON · UTF-8). DB · 네트워크 · 다른 파일 쓰기는 하지 않는다.`,
+    ].join('\n')
+  : [
+      `너는 교재 문항 검수의 「${PERSONA}」 역할 하나만 맡는다. 명세: scripts/textbook/bank-review/_PROMPT.md 를 먼저 읽는다.`,
+      `입력 파일 하나만 읽는다: ${rel(input)}. 다른 역할의 파일 · 판정 · 저장소의 다른 파일을 열지 않는다.`,
+      '각 문항에 verdict(pass/revise/fail) · findings · checked 를 명세대로 채운다(findings · checked 는 한국어로). 이미 적힌 blind_answer 는 고치지 않는다.',
+      `파일 머리의 reviewer_model 은 "codex", reviewer_session 은 "${session}" 으로 적는다.`,
+      `결과를 ${rel(output)} 한 파일로만 저장한다. DB · 네트워크 · 다른 파일 쓰기는 하지 않는다.`,
+      UTF8,
+    ].join('\n')
 const bin = process.env.CODEX_BIN || 'codex'
-const cmd = [bin, 'exec', '--sandbox', 'workspace-write', prompt]
+const cmd = [bin, 'exec', '--sandbox', 'workspace-write', ...(BLIND ? ['--skip-git-repo-check'] : []), prompt]
 
 console.log(`청크 ${CHUNK} · 역할 ${PERSONA}${PERSONA === 'setter' ? ' · ' + STEP : ''} · 세션 ${session}`)
-console.log(`  입력 ${path.relative(process.cwd(), input)}\n  출력 ${path.relative(process.cwd(), output)}`)
+console.log(`  작업 폴더 ${path.relative(process.cwd(), cwd) || '.'}\n  입력 ${path.relative(process.cwd(), input)}\n  출력 ${path.relative(process.cwd(), output)}`)
 if (!flag('execute')) {
   console.log('\n미리보기다. --execute 를 붙이면 codex 를 부른다.\n--- 넘길 지시 ---\n' + prompt)
   process.exit(0)
 }
-const r = spawnSync(cmd[0], cmd.slice(1), { stdio: ['ignore', 'inherit', 'inherit'], cwd: process.cwd() })
+const t0 = Date.now()
+const r = spawnSync(cmd[0], cmd.slice(1), { stdio: ['ignore', 'inherit', 'inherit'], cwd })
+let broken = []
+let exit = r.status ?? 1
+if (exit === 0 && !BLIND && fs.existsSync(output)) {
+  try {
+    broken = brokenReviewItems(readJson(output))
+  } catch (e) {
+    console.error(`출력을 읽지 못했다: ${e.message}`)
+    exit = 3
+  }
+  if (broken.length) {
+    const moved = output.replace(/\.json$/, `.broken-${Date.now().toString(36)}.json`)
+    fs.renameSync(output, moved)
+    console.error(`✗ 지적문 · 확인 기록에 한글이 없는 문항 ${broken.length}개 — 깨진 출력이다. ${path.relative(process.cwd(), moved)} 로 옮겼다. 같은 명령을 다시 돌린다.`)
+    exit = 3
+  }
+}
 fs.appendFileSync(
   path.join(DIR, 'codex-runs.jsonl'),
-  JSON.stringify({ at: new Date().toISOString(), run: RUN, chunk: CHUNK, persona: PERSONA, step: STEP, session, exit: r.status }) + '\n',
+  JSON.stringify({ at: new Date().toISOString(), run: RUN, chunk: CHUNK, persona: PERSONA, step: PERSONA === 'setter' ? STEP : null, session, exit, seconds: Math.round((Date.now() - t0) / 1000), broken: broken.length }) + '\n',
 )
-console.log(`codex 종료 ${r.status} · 출력 ${fs.existsSync(output) ? '있음' : '없음'}`)
-process.exit(r.status ?? 1)
+console.log(`codex 종료 ${exit} · 출력 ${fs.existsSync(output) ? '있음' : '없음'}`)
+process.exit(exit)

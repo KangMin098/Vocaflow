@@ -3,31 +3,34 @@
 // **은행 검수 ①/④ — 역할별 청크를 낸다(K1).** 기존 3인 검수(item-review-drain)의 세 역할을 그대로 쓰되,
 // 역할마다 **다른 파일**로 내 서로의 판정을 보지 못하게 하고, 출제자(setter)에게는 정답 · 해설을 지운 가림판을 준다.
 //
-//   chunk-NN.setter.blind.json   setter 1걸음 — 가림판. blind_answer 를 채워 chunk-NN.setter.blind.out.json 으로
-//   chunk-NN.analyst.json        정답 · 해설 포함. 채워 chunk-NN.analyst.out.json
-//   chunk-NN.tutor.json          정답 · 해설 포함. 채워 chunk-NN.tutor.out.json
+//   blind/chunk-NN.setter.blind.json   setter 1걸음 — 가림판. **가림판만 든 폴더**에 따로 둔다(정답이 든 파일과 같은 폴더에 두지 않는다 · S27).
+//                                      blind_answer 를 채워 blind/chunk-NN.setter.blind.out.json 으로
+//   chunk-NN.analyst.json              정답 · 해설 포함. 채워 chunk-NN.analyst.out.json
+//   chunk-NN.tutor.json                정답 · 해설 포함. 채워 chunk-NN.tutor.out.json
 //   (setter 2걸음은 bank-review-reveal.mjs 가 가림 답을 받은 뒤에 연다)
 //
 // 역할 배정(F1 §3 K1): 문항을 claude 가 만들었으면 setter = codex · analyst = claude 의 새 세션 · tutor = codex 의 다른 세션.
-//   각 청크에 `assign`(맡을 모델)을 적어 둔다 — 적재가 그대로 검사한다.
+//   각 청크에 `assign`(맡을 모델)을 적어 둔다 — 적재가 그대로 검사한다. 문항을 고친 세션(revisers)도 manifest 에 적는다 — 고친 세션은 검수하지 못한다.
 // 대상: bank_item 가운데 그 실행(run)의 candidate · in_review · held 문항. 판은 저장된 행에서 찍는다(reviewDigest).
-// 재실행 안전: 읽기만 한다 · 청크 폴더를 새로 쓴다(--dir 기본 scripts/textbook/bank-review/<run>).
+//   --changed-only: **지금 판의 판정이 하나도 없는 문항만**(고친 문항 · 아직 안 본 문항). 고치지 못해 held 로 남은 문항을 또 검수받지 않게(revise 는 한 번).
+// 재실행 안전: 읽기만 한다. 앞 회차의 파일은 지우지 않고 `round-NN/` 으로 옮긴다 · 실행 기록(codex-runs.jsonl)은 폴더에 그대로 남는다.
 //
-// 실행: pnpm dlx tsx scripts/textbook/bank-review-export.mjs --run <id> [--size 8] [--dir <폴더>]
+// 실행: pnpm dlx tsx scripts/textbook/bank-review-export.mjs --run <id> [--size 8] [--changed-only] [--dir <폴더>]
 
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { arg, gate, requireRunId, reviewDigest, selectIn, serviceDb, writeJson } from './_bank.mjs'
+import { arg, flag, gate, requireRunId, reviewDigest, selectIn, serviceDb, writeJson } from './_bank.mjs'
 
 const RUN = requireRunId()
 const SIZE = Number(arg('size') ?? 8)
+const CHANGED_ONLY = flag('changed-only')
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
 const db = await serviceDb()
 
 const { data: bank, error } = await db
   .from('bank_item')
-  .select('item_id, state, maker_model, maker_session, maker_batch')
+  .select('item_id, state, maker_model, maker_session, maker_batch, review_summary')
   .eq('run_id', RUN)
   .in('state', ['candidate', 'in_review', 'held'])
   .order('item_id')
@@ -36,13 +39,26 @@ if (!bank?.length) {
   console.log(`검수할 문항이 없다(run ${RUN} · candidate/in_review/held 0)`)
   process.exit(0)
 }
-const items = new Map((await selectIn(db, 'csat_dcp_items', 'id, type, v_level, payload, answer_key', 'id', bank.map((b) => b.item_id))).map((r) => [r.id, r]))
+const ids = bank.map((b) => b.item_id)
+const items = new Map((await selectIn(db, 'csat_dcp_items', 'id, type, v_level, payload, answer_key', 'id', ids)).map((r) => [r.id, r]))
+const reviewedNow = new Set()
+if (CHANGED_ONLY) {
+  for (const r of await selectIn(db, 'csat_item_reviews', 'id, item_id, reviewed_digest', 'item_id', ids)) {
+    const it = items.get(r.item_id)
+    if (it && r.reviewed_digest === reviewDigest(it.payload, it.answer_key)) reviewedNow.add(r.item_id)
+  }
+}
 
 const other = (m) => (String(m).toLowerCase() === 'claude' ? 'codex' : 'claude')
 const tasks = []
+let already = 0
 for (const b of bank) {
   const r = items.get(b.item_id)
   if (!r) continue
+  if (CHANGED_ONLY && reviewedNow.has(b.item_id)) {
+    already++
+    continue
+  }
   const maker = { model: b.maker_model, session: b.maker_session }
   tasks.push({
     id: r.id,
@@ -50,21 +66,37 @@ for (const b of bank) {
     v_level: r.v_level,
     reviewed_digest: reviewDigest(r.payload, r.answer_key),
     maker,
+    revisers: (b.review_summary?.revisions ?? []).map((v) => v.session).filter(Boolean),
     assign: { setter: other(maker.model), analyst: maker.model, tutor: other(maker.model) },
     payload: r.payload,
     answer_key: r.answer_key,
   })
 }
+if (!tasks.length) {
+  console.log(`내보낼 문항이 없다(run ${RUN} · 지금 판의 판정이 이미 있는 문항 ${already})`)
+  process.exit(0)
+}
 
-fs.rmSync(DIR, { recursive: true, force: true })
+// 앞 회차를 지우지 않는다 — round-NN/ 으로 옮긴다(실행 기록 codex-runs.jsonl 은 폴더에 남는다).
+fs.mkdirSync(DIR, { recursive: true })
+const old = fs.readdirSync(DIR).filter((f) => /^chunk-\d+\./.test(f) || f === 'manifest.json' || f === 'blind')
+if (old.length) {
+  const n = fs.readdirSync(DIR).filter((f) => /^round-\d+$/.test(f)).length + 1
+  const keep = path.join(DIR, `round-${String(n).padStart(2, '0')}`)
+  fs.mkdirSync(keep)
+  for (const f of old) fs.renameSync(path.join(DIR, f), path.join(keep, f))
+  console.log(`앞 회차의 파일 ${old.length}개를 ${path.relative(process.cwd(), keep)} 로 옮겼다`)
+}
+
 let n = 0
 for (let i = 0; i < tasks.length; i += SIZE) {
   n++
   const nn = String(n).padStart(2, '0')
   const part = tasks.slice(i, i + SIZE)
   const head = (persona) => ({ run: RUN, persona, model: part[0].assign[persona], note: `이 파일만 본다. 다른 역할의 파일 · 판정을 열지 않는다. 명세: scripts/textbook/bank-review/_PROMPT.md` })
-  writeJson(path.join(DIR, `chunk-${nn}.setter.blind.json`), {
+  writeJson(path.join(DIR, 'blind', `chunk-${nn}.setter.blind.json`), {
     ...head('setter'),
+    note: '이 폴더에는 가림판만 있다. 지문 · 발문 · 선지만 보고 풀어 blind_answer(1~5)를 적는다.',
     items: part.map((t) => ({ id: t.id, type: t.type, v_level: t.v_level, reviewed_digest: t.reviewed_digest, payload: gate.blindPayload(t.payload), blind_answer: null })),
     reviewer_model: '',
     reviewer_session: '',
@@ -81,7 +113,11 @@ for (let i = 0; i < tasks.length; i += SIZE) {
 writeJson(path.join(DIR, 'manifest.json'), {
   run: RUN,
   exported_at: new Date().toISOString(),
+  changed_only: CHANGED_ONLY,
   chunks: n,
-  items: tasks.map((t) => ({ id: t.id, maker: t.maker, assign: t.assign, reviewed_digest: t.reviewed_digest })),
+  items: tasks.map((t) => ({ id: t.id, maker: t.maker, revisers: t.revisers, assign: t.assign, reviewed_digest: t.reviewed_digest })),
 })
-console.log(`${path.relative(process.cwd(), DIR)} — 문항 ${tasks.length} · 청크 ${n} × 역할 셋(setter 는 가림판부터)`)
+console.log(
+  `${path.relative(process.cwd(), DIR)} — 문항 ${tasks.length} · 청크 ${n} × 역할 셋(setter 는 blind/ 의 가림판부터)` +
+    (CHANGED_ONLY ? ` · 지금 판의 판정이 이미 있어 뺀 문항 ${already}` : ''),
+)

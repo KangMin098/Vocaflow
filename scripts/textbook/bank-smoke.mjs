@@ -65,9 +65,9 @@ try {
   tsx('bank-review-export.mjs', ['--run', RUN, '--size', '8'])
   const ans = new Map(picked.map((p) => [p.id, Number(p.answer_key?.answer)]))
   const wrong = picked[3].id // 이 문항은 가림 답이 틀리게 → rejected 여야 한다
-  const blind = readJson(path.join(DIR, 'chunk-01.setter.blind.json'))
+  const blind = readJson(path.join(DIR, 'blind', 'chunk-01.setter.blind.json'))
   check('가림판에 정답 · 해설이 없다', blind.items.every((i) => !('answer_key' in i) && !JSON.stringify(i.payload).includes('rationale_ko')))
-  writeJson(path.join(DIR, 'chunk-01.setter.blind.out.json'), {
+  writeJson(path.join(DIR, 'blind', 'chunk-01.setter.blind.out.json'), {
     ...blind,
     reviewer_model: 'codex',
     reviewer_session: 'smoke-setter',
