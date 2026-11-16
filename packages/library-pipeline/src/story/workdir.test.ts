@@ -348,6 +348,8 @@ describe('export → 결과 → validate → review → plan 전체 흐름(합�
     const storyTask = readJson(join(dir, storyTaskName))
     expect(storyTaskName).toContain(storyTask.binding_sha256.slice(0, 12))
     expect(storyTask.required_checks).toContain('activities')
+    expect(storyTask.instructions).toContain(`필수 항목 키 목록: ${storyTask.required_checks.join(' · ')}`)
+    expect(storyTask.instructions.join('\n')).toContain('종합 항목으로 필수 키를 대체')
     expect(cli(['export', '--root', root, '--work', WORK, '--stage', 'review']).out.files.map((f: Json) => f.outcome)).toEqual(['unchanged', 'unchanged'])
 
     copyFileSync(REVIEW_OUT, join(dir, storyTask.output.file))

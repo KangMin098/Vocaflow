@@ -301,6 +301,7 @@ const EDITION_INSTRUCTIONS = [
 const REVIEW_INSTRUCTIONS = [
   '판본을 만든 세션은 이 검수를 하지 않는다(reviewer.session_id 는 producer.session_id 와 달라야 한다).',
   'edition 과 source.paragraphs 를 대조해 required_checks 를 모두 pass · fail · hold · not_checked 로 판정한다. 구조 검증 통과는 의미 보존 인증이 아니다.',
+  'checks[].check 는 아래 필수 항목 키 목록을 철자 그대로 사용해 항목별로 작성한다. reader_experience 같은 종합 항목으로 필수 키를 대체하거나 빠진 판정을 추정해 채우지 않는다.',
   '핵심 사건 · 인물 동기 · 인과 · 복선 · 어조의 훼손, 사실 오류는 critical 또는 major 문제로 적는다.',
   'reader-interest-v1 판본은 독자가 멈추고 싶은 지점(reader_stopping_points), 다음 회차를 읽을 이유(next_unit_interest), 밋밋해진 인물의 말투(character_voice), 쉬운 판의 근거 → 결론 단서 훼손(clue_preservation)을 원문과 대조한다. 지적은 issues.unit_ids로 위치를 남기고, 마지막 회차는 다음 회차 강요 대신 결말의 충족감을 본다.',
   'binding 은 그대로 둔다. 판본 · 활동 · 기준 · 원문이 바뀌면 이 검수는 옛 판 기록이 되고 새 검수 과제가 나온다.',
@@ -830,14 +831,15 @@ export function exportReviewTasks(opts: WorkOptions): CommandReport & { stage: '
       const h12 = e.report.review_binding_sha256.slice(0, 12)
       const outFile = WORK_FILES.reviewOut(e.report.edition_key, h12)
       const slot = policy.items.get(e.report.edition_key)!
+      const required = requiredChecks(e.result.edition)
       const doc = {
         schema: 'lcp-story/review-task@1',
         task_id: e.report.task_id,
         edition_key: e.report.edition_key,
         binding,
         binding_sha256: e.report.review_binding_sha256,
-        required_checks: requiredChecks(e.result.edition),
-        instructions: REVIEW_INSTRUCTIONS,
+        required_checks: required,
+        instructions: [...REVIEW_INSTRUCTIONS, `필수 항목 키 목록: ${required.join(' · ')}`],
         producer: e.result.edition.produced_by,
         source: {
           snapshot_id: source.snapshot.snapshot_id,
