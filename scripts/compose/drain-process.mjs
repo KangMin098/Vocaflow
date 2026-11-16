@@ -29,6 +29,14 @@ if (fs.existsSync(envPath)) {
 const commit = process.argv.includes('--commit')
 const bi = process.argv.indexOf('--batch')
 const batchId = bi >= 0 ? process.argv[bi + 1] : null
+// `--articles <파일>` — 글 id 목록으로 좁힌다(교재 은행 시범 · S25b). 없으면 예전과 같다.
+const onlyArticles = (() => {
+  const i = process.argv.indexOf('--articles')
+  if (i < 0) return null
+  const raw = fs.readFileSync(process.argv[i + 1], 'utf8').trim()
+  const ids = raw.startsWith('[') ? JSON.parse(raw) : raw.split(/\s+/)
+  return new Set(ids.map(String).filter(Boolean))
+})()
 
 const { createClient } = await import('@supabase/supabase-js')
 const {
@@ -70,7 +78,8 @@ let q = db
   .eq('status', 'queued')
 if (batchId) q = q.eq('compose_batch_id', batchId)
 
-const { data: rows, error } = await q
+const { data: allRows, error } = await q
+const rows = onlyArticles ? (allRows ?? []).filter((r) => onlyArticles.has(String(r.id))) : allRows
 if (error) throw new Error('조회 실패: ' + error.message)
 if (!rows?.length) {
   console.log('처리할 재저작 아티클이 없습니다 (queued 0건).')

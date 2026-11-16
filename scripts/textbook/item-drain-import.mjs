@@ -31,6 +31,17 @@ const arg = (n) => {
   return i >= 0 ? process.argv[i + 1] : null
 }
 const commit = process.argv.includes('--commit')
+// 은행 뼈대(K3 · F1 §3): `--bank-run <실행 id> --maker-model <claude|codex> --maker-session <세션> [--maker-batch <묶음>]` 이면
+//   적재한 문항마다 bank_item 후보 행(state candidate · 만든 쪽 · 실행 id)을 함께 쓴다. 이 행은 checkDrainItem 을 통과한
+//   문항에만 생기므로 review_summary.format = 'checkDrainItem' 으로 적는다(은행 관문 ③). 플래그가 없으면 예전과 같다.
+const BANK_RUN = (() => { const i = process.argv.indexOf('--bank-run'); return i >= 0 ? process.argv[i + 1] : null })()
+const MAKER_MODEL = (() => { const i = process.argv.indexOf('--maker-model'); return i >= 0 ? String(process.argv[i + 1]).toLowerCase() : null })()
+const MAKER_SESSION = (() => { const i = process.argv.indexOf('--maker-session'); return i >= 0 ? process.argv[i + 1] : null })()
+const MAKER_BATCH = (() => { const i = process.argv.indexOf('--maker-batch'); return i >= 0 ? process.argv[i + 1] : null })()
+if (BANK_RUN && (!/^[A-Za-z0-9-]{3,64}$/.test(BANK_RUN) || !MAKER_MODEL || !MAKER_SESSION)) {
+  console.error('--bank-run 에는 --maker-model · --maker-session 이 함께 필요하다(실행 id 는 글자 · 숫자 · 하이픈)')
+  process.exit(2)
+}
 // ⚠️ **--dir 만 주면 유형·학년이 기본값으로 들어간다.** 실제로 --dir .../main_point-v6
 // 만 주고 돌렸다가 요지 9문항이 'topic'/V3 로 적혔다(2026-08-31). 중복 검사도 기본값
 // 기준이라 "이미 있음 0" 을 내며 조용히 통과했다 — 잘못 꽂힌 줄은 아무도 안 본다.
@@ -197,6 +208,7 @@ if (!commit) {
 }
 
 let inserted = 0
+let bankInserted = 0
 for (let i = 0; i < freshUnique.length; i += 100) {
   const chunk = freshUnique.slice(i, i + 100).map((r) => ({
     kind: 'article',
@@ -217,15 +229,34 @@ for (let i = 0; i < freshUnique.length; i += 100) {
     paragraph_idx: 0,
     v_level: BAND,
   }))
-  const { error } = await db.from('csat_dcp_items').insert(chunk)
+  const { data: insertedRows, error } = await db.from('csat_dcp_items').insert(chunk).select('id, ref_id')
   if (error) {
     console.log(`  ✗ ${error.message}`)
     break
   }
   inserted += chunk.length
+  if (BANK_RUN) {
+    const bankRows = (insertedRows ?? []).map((r) => ({
+      item_id: r.id,
+      state: 'candidate',
+      source_article_id: r.ref_id,
+      maker_model: MAKER_MODEL,
+      maker_session: MAKER_SESSION,
+      maker_batch: MAKER_BATCH ?? path.basename(DIR),
+      review_summary: { format: 'checkDrainItem' },
+      run_id: BANK_RUN,
+    }))
+    const { error: be } = await db.from('bank_item').insert(bankRows)
+    if (be) {
+      console.log(`  ✗ bank_item 후보 행: ${be.message}`)
+      break
+    }
+    bankInserted += bankRows.length
+  }
 }
 
 console.log(`\n적재 완료 ${inserted}건`)
+if (BANK_RUN) console.log(`은행 후보 행 ${bankInserted}건(run ${BANK_RUN}) — 다음: bank-review-export.mjs --run ${BANK_RUN}`)
 console.log('이어서 확인할 것:')
 console.log('  pnpm dlx tsx scripts/textbook/coverage.mjs        (유형 커버리지)')
 console.log('  pnpm dlx tsx scripts/textbook/item-health-report.mjs  (정답 번호 쏠림)')

@@ -308,6 +308,17 @@ const MIN_PASSAGE_SENTENCES = 5
  *
  * 여러 배치를 쉼표로 잇는다: `--batch <uuid>,<uuid>`
  */
+/**
+ * 은행 뼈대(K3 · F1 §3): `--articles <파일>` — 글 id 목록(JSON 배열 또는 한 줄에 하나)으로 좁힌다.
+ * 시범 자리의 글만 그 유형으로 쓰게 한다. 없으면 예전과 같다.
+ */
+const ARTICLE_FILTER = (() => {
+  const f = arg('articles')
+  if (!f) return null
+  const raw = fs.readFileSync(f, 'utf8').trim()
+  const ids = raw.startsWith('[') ? JSON.parse(raw) : raw.split(/\s+/)
+  return new Set(ids.map(String).filter(Boolean))
+})()
 const BATCH_FILTER = (arg('batch') ?? '')
   .split(',')
   .map((s) => s.trim())
@@ -317,6 +328,7 @@ const withBody = (arts ?? [])
   // 철회된 논문은 지문으로 쓰지 않는다 — 판정은 volume-pool 한 곳에 있다(조판과 같은 잣대).
   .filter((a) => !a.display_only && !isRetractedTitle(a.title) && String(a.content ?? '').trim())
   .filter((a) => !BATCH_FILTER.length || BATCH_FILTER.includes(String(a.compose_batch_id)))
+  .filter((a) => !ARTICLE_FILTER || ARTICLE_FILTER.has(String(a.id)))
 
 /** 이 유형이 장문 묶음(43~45)인가 — 지문을 자르지 않고 통째로 쓴다. */
 const IS_LONG = spec.long === true
