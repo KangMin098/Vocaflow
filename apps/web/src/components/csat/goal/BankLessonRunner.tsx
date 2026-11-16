@@ -1,0 +1,108 @@
+// apps/web/src/components/csat/goal/BankLessonRunner.tsx
+//
+// 교재 꼭지 하나를 푸는 화면(S25 §1-4) — 공장의 연습 부품 DcpPlayer 를 그대로 쓰고 채점만 은행 함수로 바꾼다.
+//   열면 bank_lesson_start → 문항마다 bank_grade_item(그 꼭지의 문항인가 확인 → grade_dcp_item) → 해설(DcpPlayer 그대로)
+//   → 꼭지의 문항을 다 채점하면 bank_lesson_finish → 학습지도로 돌아가기.
+//   · 채점 실패는 오답이 아니다(dcp.ts DcpGradeFailed). 전송이 끊긴 것은 「결과 모름」 으로 둔다(같은 답을 두 번 기록하지 않게).
+//   · 여기서 맞힌 것은 칸 상태 · 판정에 들어가지 않는다 — 완료 화면도 그렇게 말한다.
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+import { DcpPlayer } from '@/components/practice/DcpPlayer'
+import { track } from '@/lib/analytics/client'
+import { BANK_NOTE, typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
+import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
+
+const API = '/api/csat/goal-reach'
+type Started = 'starting' | 'started' | 'failed'
+
+async function send(body: Record<string, unknown>): Promise<{ ok: boolean; json: Record<string, unknown> | null; status: number }> {
+  const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' })
+  const json = (await res.json().catch(() => null)) as Record<string, unknown> | null
+  return { ok: res.ok, json, status: res.status }
+}
+
+export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow; items: DcpItem[]; dropped: number }) {
+  const [started, setStarted] = useState<Started>('starting')
+  const [finish, setFinish] = useState<'none' | 'saving' | 'saved' | 'failed'>('none')
+  const graded = useRef(new Set<string>())
+  const sawExplanation = useRef(false)
+
+  const start = useCallback(async () => {
+    setStarted('starting')
+    try {
+      const r = await send({ action: 'lesson_start', lessonId: lesson.lessonId })
+      setStarted(r.ok ? 'started' : 'failed')
+      if (r.ok) track({ name: 'csat_goal_bank_lesson_started', props: { questions: items.length } })
+    } catch {
+      setStarted('failed')
+    }
+  }, [lesson.lessonId, items.length])
+  useEffect(() => { void start() }, [start])
+
+  const saveFinish = useCallback(async () => {
+    setFinish('saving')
+    try {
+      const r = await send({ action: 'lesson_finish', lessonId: lesson.lessonId, explanationOpened: sawExplanation.current })
+      setFinish(r.ok ? 'saved' : 'failed')
+      if (r.ok) track({ name: 'csat_goal_bank_lesson_finished', props: { questions: items.length, explanation_opened: sawExplanation.current } })
+    } catch {
+      setFinish('failed')
+    }
+  }, [lesson.lessonId, items.length])
+
+  const grade = useCallback(async (itemId: string, answer: Record<string, unknown>): Promise<DcpGradeResult> => {
+    let r: Awaited<ReturnType<typeof send>>
+    try {
+      r = await send({ action: 'lesson_grade', lessonId: lesson.lessonId, itemId, answer })
+    } catch {
+      return { ok: false, error: '연결이 끊겨 채점 결과를 모르는 채예요. 학습지도로 돌아가 이 꼭지를 다시 열어 주세요.', outcomeUnknown: true }
+    }
+    const j = r.json ?? {}
+    if (!r.ok) return { ok: false, error: typeof j.error === 'string' ? j.error : '채점을 처리하지 못해 이 답은 기록되지 않았어요. 다시 제출해 주세요.' }
+    if (j.ok === true && typeof j.correct === 'boolean') {
+      return { ok: true, correct: j.correct, attemptId: typeof j.attemptId === 'string' ? j.attemptId : null, answerKey: j.answerKey && typeof j.answerKey === 'object' ? (j.answerKey as Record<string, unknown>) : null }
+    }
+    return { ok: false, error: typeof j.error === 'string' ? j.error : '채점 결과를 읽지 못했어요.' }
+  }, [lesson.lessonId])
+
+  const onGraded = useCallback((item: DcpItem, res: { correct: boolean; answerKey: Record<string, unknown> | null }) => {
+    graded.current.add(item.id)
+    // 틀리면 해설이 함께 펼쳐진다(DcpPlayer) — 그 꼭지에서 해설을 본 것으로 적는다
+    if (!res.correct && res.answerKey) sawExplanation.current = true
+    if (graded.current.size >= items.length) void saveFinish()
+  }, [items.length, saveFinish])
+
+  const doneCopy = useCallback(({ total, correct }: { total: number; correct: number }) => ({
+    title: '이 꼭지를 마쳤어요',
+    body: `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요.`,
+  }), [])
+
+  return (
+    <main className="mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="bank-lesson" data-lesson={lesson.lessonId}>
+      <header className="mb-4">
+        <h1 className="text-xl font-semibold">{lesson.unitNo}단원 {lesson.lessonNo}꼭지 — {typeLabel(lesson.itemType)} {items.length}문항</h1>
+        <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-note">약 {lesson.estMinutes}분 · {BANK_NOTE}</p>
+        {lesson.done && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-again">이미 마친 꼭지예요. 다시 풀면 풀이 기록은 더해지지만 마친 수는 그대로예요.</p>}
+        {dropped > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-dropped">이 꼭지의 문항 {dropped}개는 화면이 그릴 수 없어 뺐어요.</p>}
+      </header>
+      {started === 'starting' && <p role="status" data-testid="bank-lesson-starting">꼭지를 여는 중이에요…</p>}
+      {started === 'failed' && (
+        <div role="alert" data-testid="bank-lesson-start-failed">
+          <p>이 꼭지를 시작으로 저장하지 못했어요. 잠시 뒤 다시 해 주세요.</p>
+          <button type="button" onClick={() => void start()} className="mt-2 min-h-[44px] rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">다시 시도</button>
+        </div>)}
+      {started === 'started' && (
+        <DcpPlayer items={items} grade={grade} onGraded={onGraded} backHref="/csat/goal" backCta="학습지도로 돌아가기" doneCopy={doneCopy} />
+      )}
+      {finish === 'saving' && <p role="status" className="mt-3" data-testid="bank-lesson-finishing">마친 것으로 저장하는 중이에요…</p>}
+      {finish === 'saved' && <p role="status" className="mt-3" data-testid="bank-lesson-finished">마친 것으로 저장했어요. 학습지도의 이번 주 꼭지 수에 들어가요.</p>}
+      {finish === 'failed' && (
+        <div role="alert" className="mt-3" data-testid="bank-lesson-finish-failed">
+          <p>마친 것으로 저장하지 못했어요. 푼 답은 저장돼 있어요.</p>
+          <button type="button" onClick={() => void saveFinish()} className="mt-2 min-h-[44px] rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">다시 저장</button>
+        </div>)}
+    </main>
+  )
+}

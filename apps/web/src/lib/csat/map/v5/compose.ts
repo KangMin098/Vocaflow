@@ -10,7 +10,7 @@ import { BASES, gradeOfScore, parseCell, scoreTarget, type Basis, type CellId, t
 import type { ItemExplanation } from './explain'
 import { gapOf, type Gap } from './gap'
 import { guidanceFor, judgeCheckpoint, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
-import { allocate, BASELINE, METHODS, planLines, weeklyProgress, type Allocation, type MethodId, type PlanChoice, type PlanLine, type WeekSlot } from './plan'
+import { allocate, BASELINE, METHODS, planLines, productPickOf, weeklyProgress, type Allocation, type MethodId, type PlanChoice, type PlanLine, type WeekSlot } from './plan'
 
 export interface ComposeInput {
   asOf: string
@@ -44,6 +44,11 @@ export interface ComposeInput {
   done: { cell: CellId; week: number; done: boolean }[]
   /** 이미 학습자가 고른 점검(칸 × 점검 기준일) — 다시 묻지 않는다 */
   decided: { cell: CellId; dueOn: string }[]
+  /**
+   * 품목을 놓은 줄에서 마친 꼭지(S25 · F1 §3 K4) — 그 줄의 칸 · 마친 시각. **진행률에만 쓴다**(칸 상태 · 판정 · 점검은 응답지로만).
+   * 품목을 놓은 줄은 「한 것 표시」 대신 이것으로 그 주에 한 것을 센다(주당 꼭지 수를 다 마치면 그 줄을 한 것으로 본다)
+   */
+  lessonsDone?: { cell: CellId; at: string }[]
 }
 export interface FrozenPlan { savedAt: string; goalVersionId: number | null; lines: PlanLine[]; alloc: Allocation }
 type Json = Record<string, unknown>
@@ -51,9 +56,11 @@ const cellsOf = (v: unknown): CellId[] => (Array.isArray(v) ? v.filter((c): c is
 /** 저장한 계획 한 판(jsonb) → 굳은 계획. 모양이 어긋난 값은 버리거나 운영 기준량으로 읽는다(지어내지 않는다) */
 export function frozenPlanOf(row: { lines: unknown; allocation: unknown; goalVersionId: number | null; savedAt: string }): FrozenPlan {
   const n = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d)
-  const lines: PlanLine[] = (Array.isArray(row.lines) ? (row.lines as Json[]) : []).filter((l) => typeof l.cell === 'string' && parseCell(l.cell) !== null).map((l) => ({
+  const lines: PlanLine[] = (Array.isArray(row.lines) ? (row.lines as Json[]) : []).filter((l) => typeof l.cell === 'string' && parseCell(l.cell) !== null).map((l): PlanLine => ({
     cell: l.cell as CellId, method: METHODS.some((m) => m.id === l.method) ? (l.method as MethodId) : 'basic', material: 'past_items', itemsPerWeek: n(l.itemsPerWeek, BASELINE.itemsPerWeek), weeks: n(l.weeks, BASELINE.weeksPerCell), check: 'biweekly',
     source: l.source === 'learner' ? 'learner' : 'baseline', included: l.included !== false, ...(l.closed === true ? { closed: true } : {}),
+    // 품목을 놓은 줄(S25) — 품목 값이 온전할 때만 bank_product 로 읽는다(아니면 기출 줄 그대로)
+    ...(l.material === 'bank_product' && productPickOf(l.product) ? { material: 'bank_product' as const, product: productPickOf(l.product)! } : {}),
   }))
   const a = row.allocation && typeof row.allocation === 'object' ? (row.allocation as Json) : {}
   const o = a.options && typeof a.options === 'object' ? (a.options as Json) : {}
@@ -87,7 +94,7 @@ export interface GoalReachView {
   lines: PlanLine[]
   alloc: Allocation | null
   /** 이번 주 진행 — 학습자의 「한 것 표시」(체크만으로는 칸 상태가 바뀌지 않는다) */
-  progress: { week: number; cells: { cell: CellId; done: boolean }[]; planned: number; done: number; rate: number | null } | null
+  progress: { week: number; cells: { cell: CellId; done: boolean; lessons?: { done: number; planned: number } }[]; planned: number; done: number; rate: number | null } | null
   outlook: Outlook | null
   replan: Proposal[]
   /** 풀 회차 추천(문항을 주지 않는다 — 밖에서 풀고 응답지를 넣는다) */
@@ -189,10 +196,19 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   // 진행률 = 학습자의 「한 것 표시」. 같은 칸 · 주차는 가장 늦은 표시가 지금 값
   const doneNow = new Map<string, boolean>()
   for (const d of input.done) doneNow.set(`${d.week}|${d.cell}`, d.done)
+  // 품목을 놓은 줄은 꼭지 완료로만 — 그 줄의 「한 것 표시」 는 쓰지 않는다(같은 것을 두 군데서 묻지 않는다)
+  const bankLine = new Map(lines.filter((l) => l.material === 'bank_product' && l.product).map((l) => [l.cell, l.product!.lessonsPerWeek]))
+  const lessonsIn = new Map<string, number>()
+  for (const d of input.lessonsDone ?? []) {
+    if (!bankLine.has(d.cell) || !Number.isFinite(Date.parse(d.at))) continue
+    const w = Math.floor((Date.parse(`${day(d.at)}T00:00:00Z`) - anchor) / (7 * DAY)) + 1
+    lessonsIn.set(`${w}|${d.cell}`, (lessonsIn.get(`${w}|${d.cell}`) ?? 0) + 1)
+  }
+  for (const w of alloc.weeks) for (const cell of w.cells) { const per = bankLine.get(cell); if (per !== undefined) doneNow.set(`${w.week}|${cell}`, (lessonsIn.get(`${w.week}|${cell}`) ?? 0) >= per) }
   const marksOf = (week: number): Record<string, number> => Object.fromEntries(lines.filter((l) => doneNow.get(`${week}|${l.cell}`) === true).map((l) => [l.cell, l.itemsPerWeek]))
   const slot = alloc.weeks.find((w) => w.week === weekNow)
   const wp = slot && input.planAsOf ? weeklyProgress(lines, alloc, weekNow, marksOf(weekNow)) : null
-  const progress = wp && slot ? { week: weekNow, cells: slot.cells.map((cell) => ({ cell, done: doneNow.get(`${weekNow}|${cell}`) === true })), planned: slot.cells.length, done: slot.cells.filter((cell) => doneNow.get(`${weekNow}|${cell}`) === true).length, rate: wp.rate } : null
+  const progress = wp && slot ? { week: weekNow, cells: slot.cells.map((cell) => ({ cell, done: doneNow.get(`${weekNow}|${cell}`) === true, ...(bankLine.has(cell) ? { lessons: { done: Math.min(lessonsIn.get(`${weekNow}|${cell}`) ?? 0, bankLine.get(cell)!), planned: bankLine.get(cell)! } } : {}) })), planned: slot.cells.length, done: slot.cells.filter((cell) => doneNow.get(`${weekNow}|${cell}`) === true).length, rate: wp.rate } : null
   // 전망에는 끝난 지난주의 진행률을 쓴다(막 시작한 주의 0% 로 「위험」 이 뜨지 않게)
   const prev = alloc.weeks.find((w) => w.week === weekNow - 1)
   const lastWeekRate = prev && input.planAsOf && prev.cells.length ? prev.cells.filter((cell) => doneNow.get(`${prev.week}|${cell}`) === true).length / prev.cells.length : null

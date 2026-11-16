@@ -216,6 +216,17 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     kind: 'lab',
     section: '학습 관리',
   },
+  // 학습지도 v5 의 교재 꼭지 화면(S25) — 같은 스위치 뒤. 「이번 주에 할 것」 의 [풀기] 에서만 들어온다. 그래서 `lab`.
+  {
+    path: '/csat/goal/lesson/[productId]/[lessonId]',
+    screen: 'csat-goal-lesson',
+    label: '교재 꼭지',
+    says: '계획에 넣은 교재의 꼭지 하나(2문항)를 풀고 학습지도로 돌아간다(스위치 뒤 · 아직 열지 않음).',
+    group: 'app',
+    kind: 'lab',
+    dynamic: true,
+    section: '학습 관리',
+  },
   // 듣기 근거 추적 도구(로컬 픽스처 · T-0157) — 파일은 있었으나 매니페스트에 빠져 있었다(2026-10-28 회귀가 잡음).
   {
     path: '/csat/listening',
