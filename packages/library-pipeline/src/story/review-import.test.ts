@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ReviewArtifactSchema, EditionArtifactSchema } from './schema'
-import { requiredChecks } from './validate'
+import { requiredChecks, validateReview } from './validate'
 import { sha256Canonical } from './canonical'
 
 const fixture = (name: string) => JSON.parse(readFileSync(new URL(`./fixtures/gull-rock.${name}.json`, import.meta.url), 'utf8'))
@@ -26,5 +26,23 @@ describe('external review import preserves assessments', () => {
   it('does not alter legacy review canonical hashes', () => {
     const raw = fixture('story-b1.review.synthetic.out')
     expect(sha256Canonical(ReviewArtifactSchema.parse(raw))).toBe(sha256Canonical(raw))
+  })
+  const scheduledIssue = { id: 'A1', severity: 'major', status: 'open', unit: 'u1', quote: 'A source-dependent sentence.', problem: 'The meaning changed.', fix: 'Restore the source meaning.' }
+  it('preserves every scheduled issue field and its canonical hash', () => {
+    const raw = { ...fixture('story-b1.review.synthetic.out'), verdict: 'changes_requested', issues: [scheduledIssue] }
+    const parsed = ReviewArtifactSchema.parse(raw)
+    expect(parsed.issues).toEqual(raw.issues)
+    expect(sha256Canonical(parsed)).toBe(sha256Canonical(raw))
+    expect(parsed.issues[0]).not.toHaveProperty('issue_id')
+    expect(ReviewArtifactSchema.safeParse({ ...raw, issues: [{ ...scheduledIssue, severity: 'low' }] }).success).toBe(false)
+    expect(ReviewArtifactSchema.safeParse({ ...raw, issues: [{ ...scheduledIssue, status: 'ignored' }] }).success).toBe(false)
+    expect(ReviewArtifactSchema.safeParse({ ...raw, issues: [{ ...scheduledIssue, issue_id: 'conflicting-alias' }] }).success).toBe(false)
+  })
+  it('rejects duplicate IDs across formats and retains critical-issue restrictions', () => {
+    const original = fixture('story-b1.review.synthetic.out')
+    const check = (issues: unknown[], verdict = 'changes_requested') => validateReview({ ...original, issues, verdict }, { edition_key: original.binding.edition_key, current_binding: original.binding, now: new Date('2026-10-25T12:00:00+09:00') }).errors.map(error => error.code)
+    expect(check([scheduledIssue, { issue_id: 'A1', severity: 'minor', status: 'resolved', unit_ids: ['u1'], summary: 'Same ID under the other format.' }])).toContain('duplicate_id')
+    expect(check([{ ...scheduledIssue, severity: 'critical', status: 'accepted_risk' }])).toContain('critical_issue_accepted')
+    expect(check([{ ...scheduledIssue, severity: 'critical' }], 'approve')).toContain('review_inconsistent')
   })
 })

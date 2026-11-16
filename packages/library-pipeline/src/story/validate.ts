@@ -716,8 +716,9 @@ export function validateReview(
   })
   const issueIds = new Set<string>()
   rv.issues.forEach((it, i) => {
-    if (issueIds.has(it.issue_id)) errors.push({ code: 'duplicate_id', path: `review.issues[${i}]`, message: `issue_id ${it.issue_id} 가 중복이다` })
-    issueIds.add(it.issue_id)
+    const id = 'issue_id' in it ? it.issue_id : it.id
+    if (issueIds.has(id)) errors.push({ code: 'duplicate_id', path: `review.issues[${i}]`, message: `issue_id ${id} 가 중복이다` })
+    issueIds.add(id)
     if (it.severity === 'critical' && it.status === 'accepted_risk') {
       errors.push({ code: 'critical_issue_accepted', path: `review.issues[${i}]`, message: '치명 문제는 위험 수용으로 닫을 수 없다' })
     }

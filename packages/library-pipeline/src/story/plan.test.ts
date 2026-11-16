@@ -265,6 +265,12 @@ describe('실제 원천 형태의 변형 — 결속된 독립 승인만 후보�
       issues: [{ issue_id: 'i1', severity: 'major', status: 'open', unit_ids: ['u4'], summary: '인과가 약해졌다' }],
     })
     expect(reasonCodes(decide(e, 'story-b1', story, [evidence(e, 'story-b1', story, major)]))).toContain('major_issue_open:i1')
+    const scheduledMajor = aiReview(e, 'story-b1', story, {
+      issues: [{ id: 'A1', severity: 'major', status: 'open', unit: 'u4', quote: 'A changed clue.', problem: 'The source clue was weakened.', fix: 'Restore the clue.' }],
+    })
+    const blocked = decide(e, 'story-b1', story, [evidence(e, 'story-b1', story, scheduledMajor)])
+    expect(blocked.status).toBe('hold')
+    expect(reasonCodes(blocked)).toContain('major_issue_open:A1')
   })
 
   it('두 검수가 엇갈리면(승인 + 보류) 보류다', () => {

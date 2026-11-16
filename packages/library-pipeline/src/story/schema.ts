@@ -452,7 +452,7 @@ export const ReviewArtifactSchema = z
           .strict(),
       )
       .min(1),
-    issues: z.array(
+    issues: z.array(z.union([
       z
         .object({
           // External reviewers' case-sensitive labels are preserved (e.g. E1-baker-shoulders).
@@ -463,7 +463,17 @@ export const ReviewArtifactSchema = z
           summary: Text,
         })
         .strict(),
-    ),
+      // Scheduled reviewers' original issue format is retained, never translated into another issue.
+      z.object({
+        id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/),
+        severity: z.enum(['critical', 'major', 'minor']),
+        status: z.enum(['open', 'resolved', 'accepted_risk']),
+        unit: Slug,
+        quote: Text,
+        problem: Text,
+        fix: Text,
+      }).strict(),
+    ])),
     verdict: z.enum(['approve', 'changes_requested', 'hold', 'reject']),
     reviewed_at: IsoTime,
     review_time_precision: z.literal('day').optional(),
