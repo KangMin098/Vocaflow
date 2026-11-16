@@ -91,7 +91,7 @@ describe('자리가 밀린 응답지 · 시험 날짜 · 넣던 답 되살리기
   it('그 시험이 있기 전 날짜는 받지 않는다 — 아는 것은 해와 달까지라 그 달 1일이 아래 끝', () => {
     expect(['2025', '2014A', 'M2706', 'M2609', 'H2603G1', 'H2510G3'].map(earliestTakenDate)).toEqual(['2024-11-01', '2013-11-01', '2026-06-01', '2025-09-01', '2026-03-01', '2025-10-01'])
     expect(['엉뚱', 'M2713', ''].map(earliestTakenDate)).toEqual([null, null, null])
-    expect(tooEarlySays('M2706', '2025-10-01', '2027학년도 6월 모의평가')).toBe('2027학년도 6월 모의평가은 2026년 6월에 치른 시험이에요 — 그보다 앞선 날짜에는 볼 수 없었어요. 「실제로 본 날짜」 를 확인해 주세요.')
+    expect(tooEarlySays('M2706', '2025-10-01', '2027학년도 6월 모의평가')).toBe('2027학년도 6월 모의평가 — 2026년 6월에 치른 시험이에요. 그보다 앞선 날짜에는 볼 수 없었어요. 「실제로 본 날짜」 를 확인해 주세요.')
     expect([tooEarlySays('M2706', '2026-06-01'), tooEarlySays('M2706', '2026-10-01'), tooEarlySays('엉뚱', '2000-01-01'), tooEarlySays('2025', '')]).toEqual([null, null, null, null])
     // 저장 전 확인(서버)과 화면이 같은 함수를 쓴다
     expect(fs.readFileSync(path.resolve(__dirname, '../server.ts'), 'utf8')).toContain('const early = tooEarlySays(b.examId, b.takenAt, examLabelOf(b.examId))')

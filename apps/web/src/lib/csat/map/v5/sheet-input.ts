@@ -86,7 +86,7 @@ export function tooEarlySays(examId: string, takenAt: string, label?: string | n
   const first = earliestTakenDate(examId)
   if (!first || !/^\d{4}-\d{2}-\d{2}$/.test(takenAt) || takenAt >= first) return null
   const [y, mo] = first.split('-').map(Number)
-  return `${label ?? '이 시험'}은 ${y}년 ${mo}월에 치른 시험이에요 — 그보다 앞선 날짜에는 볼 수 없었어요. 「실제로 본 날짜」 를 확인해 주세요.`
+  return `${label ?? '이 시험'} — ${y}년 ${mo}월에 치른 시험이에요. 그보다 앞선 날짜에는 볼 수 없었어요. 「실제로 본 날짜」 를 확인해 주세요.`
 }
 
 /** 넣던 응답지(S22) — 새로 고쳐도 되살리려고 브라우저(이 탭)에만 잠깐 둔다. 서버에는 저장 전까지 아무것도 보내지 않는다 */
