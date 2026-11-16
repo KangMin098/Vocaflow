@@ -9,11 +9,13 @@ import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { examLabelOf } from '@/lib/csat/exam-id'
+
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
-import { sameSheets, type SameSheet } from './sheet-input'
+import { sameSheets, tooEarlySays, type SameSheet } from './sheet-input'
 import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
@@ -97,7 +99,7 @@ export async function saveRecordMeta(db: SupabaseClient, userId: string, raw: un
 /** 점수만 넣은 기록 — 답 45개가 없다(정보가 없는 회차 · 사설 모의고사 포함). 지도는 비고 풀 회차를 추천한다 */
 export async function saveScoreRecord(db: SupabaseClient, userId: string, raw: unknown, today: string): Promise<{ id: string }> {
   const b = obj(raw)
-  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   if (typeof b.examLabel !== 'string' || b.examLabel.trim().length < 1 || b.examLabel.length > 60) throw new GoalReachInputError('어느 시험인지 적어 주세요')
   if (typeof b.takenAt !== 'string' || !DATE.test(b.takenAt) || b.takenAt > today || b.takenAt < '2010-01-01') throw new GoalReachInputError('시험 본 날짜를 확인해 주세요')
   const listening = intIn(b.listening, 0, 37), reading = intIn(b.reading, 0, 63)
@@ -165,7 +167,7 @@ async function insertPlan(db: SupabaseClient, userId: string, now: Date, draft: 
  */
 export async function savePlan(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ planId: number; view: GoalReachView }> {
   const b = obj(raw)
-  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   const data = await loadGoalReach(db, userId)
   const rebuild = b.rebuild === true && data.plan !== null
   // 다시 만들 때는 앞서 고른 방법 · 분량은 잇되 순서는 지금의 채울 칸 순서를 따른다
@@ -225,6 +227,9 @@ export async function precheckSheet(db: SupabaseClient, userId: string, raw: unk
   const b = obj(raw)
   if (typeof b.examId !== 'string' || b.examId.length < 1 || b.examId.length > 20) throw new GoalReachInputError('시험을 골라 주세요')
   if (typeof b.takenAt !== 'string' || !DATE.test(b.takenAt)) throw new GoalReachInputError('본 날짜를 넣어 주세요')
+  // 그 시험이 있기 전 날짜는 받지 않는다(S22) — 까닭을 말한다. 저장은 기존 API 가 하므로 여기(저장 전 확인)에서 막는다
+  const early = tooEarlySays(b.examId, b.takenAt, examLabelOf(b.examId))
+  if (early) throw new GoalReachInputError(early)
   const choices = obj(b.choices)
   const { data: sess, error } = await db.from('csat_dx_session').select('id, created_at').eq('user_id', userId).eq('exam_id', b.examId).eq('taken_at', b.takenAt).order('created_at', { ascending: true }).limit(20)
   if (error) throw new Error(`시험 기록 조회 실패: ${error.message}`)
@@ -241,7 +246,7 @@ export async function precheckSheet(db: SupabaseClient, userId: string, raw: unk
 /** 기준 고르기 · 바꾸기 — 학습자가 고른 것을 기록한다(추가만). 실제 학년은 묻지 않는다. 앞 기준의 기록은 지우지 않는다(「지난 기준 기록」) */
 export async function chooseBasis(db: SupabaseClient, userId: string, raw: unknown): Promise<{ ok: true }> {
   const b = obj(raw)
-  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   if (!isBasis(b.basis)) throw new GoalReachInputError('고를 수 없는 기준이에요')
   const { data: prior } = await db.from('csat_goal_basis').select('id').eq('user_id', userId).eq('client_key', b.clientKey).maybeSingle()
   if (prior) return { ok: true }
@@ -253,7 +258,7 @@ export async function chooseBasis(db: SupabaseClient, userId: string, raw: unkno
 /** 고1 · 고2 기준의 목표 — 그 기준의 등급 · 목표일 · 주간 시간(추가만). 고3 · 수능 기준의 목표는 기존 목표 API 를 그대로 쓴다 */
 export async function saveBasisGoal(db: SupabaseClient, userId: string, raw: unknown, today: string): Promise<{ ok: true }> {
   const b = obj(raw)
-  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   if (b.basis !== 'g1' && b.basis !== 'g2') throw new GoalReachInputError('이 기준의 목표는 여기서 정하지 않아요')
   const data = await loadGoalReach(db, userId)
   if (data.basis.current !== b.basis) throw new GoalReachInputError('지금 고른 기준과 달라요. 기준을 먼저 골라 주세요')
@@ -294,7 +299,7 @@ export function basicsImpactOf(data: GoalReachData, now: Date): BasicsImpact | n
  */
 export async function chooseCheckMethod(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView; checks: ShortChecksView; basicsImpact: BasicsImpact | null }> {
   const b = obj(raw)
-  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   const { methodId } = await recordCheckMethod(db, userId, b, now)
   const data = await loadGoalReach(db, userId)
   if (data.plan && !data.plan.dailyBasics) {
@@ -312,7 +317,7 @@ export async function placeCheck(): Promise<never> {
 /** 2주 점검에서 학습자가 고른 것을 기록하고 계획에 반영한다(같은 방법 유지 · 다른 방법 · 난도 낮추기). 판정은 서버가 다시 계산한 것만 쓴다 */
 export async function chooseAfterCheck(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView }> {
   const b = obj(raw)
-  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청 키 형식이 맞지 않아요')
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   const { view, data } = await loadGoalReachView(db, userId, now)
   const check = view.checkpoints.find((c) => c.cell === b.cell && c.dueOn === b.dueOn)
   if (!check) throw new GoalReachInputError('지금 고를 점검이 아니에요')

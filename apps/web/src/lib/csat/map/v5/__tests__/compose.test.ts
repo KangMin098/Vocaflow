@@ -157,7 +157,7 @@ describe('계획 · 한 것 표시 · 2주 점검 · 조정', () => {
     expect(v.lines.find((l) => l.cell === 'R3-D2')).toMatchObject({ method: 'evidence_first', itemsPerWeek: 5, source: 'learner' })
     expect(v.alloc!.coverage).toBeLessThan(1)
     expect(v.outlook!.level).toBe('risk')
-    expect(v.outlook!.levers).toEqual(expect.arrayContaining(['주간 시간 늘리기', '목표일 늦추기', '우선 칸 줄이기']))
+    expect(v.outlook!.levers).toEqual(expect.arrayContaining(['주간 시간 늘리기', '목표일 늦추기', '계획에 넣은 칸 줄이기']))
   })
   it('주간 진행은 학습자의 한 것 표시로 — 표시만으로는 칸 상태가 바뀌지 않는다', () => {
     const at = '2026-10-17T03:00:00.000Z' // 1주차
@@ -187,7 +187,7 @@ describe('계획 · 한 것 표시 · 2주 점검 · 조정', () => {
     const not = composeGoalReach(base({ records: [rec, bad1, bad2], scores: score, planAsOf, done: [{ cell: 'R3-D2', week: 2, done: true }] }))
     const c = not.checkpoints[0]
     expect(c.result).toMatchObject({ outcome: 'not_filled', newItems: [1, 4], before: { state: 'empty', count: [1, 4] }, after: { state: 'empty', count: [2, 8] } })
-    expect(c.result.message).toBe('그 뒤로 넣은 응답지에서 4문항 중 1개 맞힘 — 이 방법으로는 아직 달라지지 않았어요')
+    expect(c.result.message).toBe('그 뒤로 넣은 응답지에서 4문항 중 1개 맞힘 — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요')
     expect(c.result.proposals.map((p) => p.kind)).toEqual(['other_method', 'other_method', 'lower_level', 'keep_basic'])
     expect(not.outlook).toMatchObject({ level: 'caution' })
     expect(not.outlook!.reasons.join(' ')).toContain('최근 점검 1칸 중 0칸이 채워졌어요')

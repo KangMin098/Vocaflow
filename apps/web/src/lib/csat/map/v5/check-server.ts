@@ -64,17 +64,17 @@ export async function startCheck(db: SupabaseClient, userId: string, raw: Row, b
   const rows = await loadShortChecks(db, userId)
   if (rows === null) throw new CheckInputError('이 확인은 아직 준비 중이에요')
   const pick = pickCheckSet((await openSets(db, tool, basis)).map((s) => s.setId), doneSetIds(rows, tool))
-  if (!pick) throw new CheckInputError('낼 수 있는 묶음이 없어요')
+  if (!pick) throw new CheckInputError('지금 낼 수 있는 확인 문항이 없어요')
   const set = await loadCheckSet(db, tool, pick.setId)
   if (set.status !== 'ok') throw new Error('짧은 확인 재료 조회 실패')
   const v = set.value
   if (v?.tool === 'vocab_check') return { tool: v.tool, setId: v.setId, materialRev: v.materialRev, repeat: pick.repeat, items: v.items.map((i) => ({ id: i.ref, word: i.word, options: i.options })) }
   if (v?.tool === 'speed_check') return { tool: v.tool, setId: v.setId, materialRev: v.materialRev, repeat: pick.repeat, passages: v.passages }
-  throw new CheckInputError('낼 수 있는 묶음이 없어요')
+  throw new CheckInputError('지금 낼 수 있는 확인 문항이 없어요')
 }
 
 const cellOf = (v: unknown): string | null => (typeof v === 'string' && parseCell(v) ? v : null)
-const keyOf = (v: unknown): string => { if (typeof v !== 'string' || !UUID.test(v)) throw new CheckInputError('요청 키 형식이 맞지 않아요'); return v }
+const keyOf = (v: unknown): string => { if (typeof v !== 'string' || !UUID.test(v)) throw new CheckInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요'); return v }
 const setIdOf = (v: unknown): string => { if (typeof v !== 'string' || v.length < 1 || v.length > 80) throw new CheckInputError('없는 묶음이에요'); return v }
 
 function speedInputs(raw: unknown): SpeedPassageInput[] {

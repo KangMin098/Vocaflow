@@ -51,6 +51,8 @@ export interface SessionView {
   reportGrade: Grade | null
   solvedThrough: number | null
   answered: number
+  /** 넣은 범위(전체 45 · 독해만 28)에서 답이 없고 「시간이 없어 못 풂」 표시도 없는 문항 수 — 0 보다 크면 「답이 모자란 채 넣음」 */
+  unanswered: number
   guessed: number
   timedOut: number
   seenBefore: number
@@ -292,7 +294,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
       id, examId, kind: examKind(examId), counts, track, noLevel, scope, takenAt, enteredAt,
       rawScore: scope === 'full' ? num(s.raw_score) : null, readingScore, grade: scope === 'full' ? grade(s.grade) : null, marksAsked,
       reportRawScore: num(meta?.report_raw_score), reportGrade: grade(meta?.report_grade), solvedThrough: num(meta?.solved_through),
-      answered: mine.filter((r) => r.chosen_option !== null).length, guessed: mine.filter((r) => r.confidence === 'guess').length, timedOut: mine.filter((r) => r.confidence === 'timeout').length, seenBefore: items.filter((i) => i.seenBefore).length,
+      answered: mine.filter((r) => r.chosen_option !== null).length, unanswered: Math.max(0, (scope === 'reading' ? 28 : 45) - mine.filter((r) => (scope === 'reading' ? (r.item_no as number) >= 18 : true) && (r.chosen_option !== null || r.confidence === 'timeout')).length), guessed: mine.filter((r) => r.confidence === 'guess').length, timedOut: mine.filter((r) => r.confidence === 'timeout').length, seenBefore: items.filter((i) => i.seenBefore).length,
       wrong: wrongItemsOf(record, (itemId) => withPage.has(itemId)),
     })
   }

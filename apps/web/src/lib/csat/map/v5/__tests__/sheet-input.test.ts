@@ -6,7 +6,7 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { bulkFillSays, parseAnswerString } from '../sheet-input'
+import { bulkFillSays, bulkMismatch, draftWorthKeeping, earliestTakenDate, parseAnswerString, readSheetDraft, SHIFT_ASK, tooEarlySays } from '../sheet-input'
 
 describe('숫자열을 답으로', () => {
   it('붙여 쓴 것 · 띄어 쓴 것 · 쉼표 · 줄바꿈을 같은 답으로 읽는다', () => {
@@ -41,7 +41,7 @@ describe('채운 결과를 그대로 말한다', () => {
     expect(says('2'.repeat(28), 28, 18)).toBe('18번부터 28문항을 채웠어요.')
   })
   it('모자라면 어디부터 그대로인지 · 넘치면 쓰지 않은 수 · 읽지 못한 글자가 있으면 자리를 확인하라고', () => {
-    expect(says('12345', 45, 1)).toBe('1번부터 5문항을 채웠어요. 숫자가 5개라 6번부터는 그대로예요.')
+    expect(says('12345', 45, 1)).toBe('1번부터 5문항을 채웠어요. 숫자가 5개라 6번부터는 그대로예요. 한 칸씩 밀렸을 수 있어요 — 몇 번부터인지 확인해 주세요.')
     expect(says('1'.repeat(47), 45, 1)).toContain('뒤의 2개는 쓰지 않았어요')
     expect(says('12a3', 45, 1)).toContain('답으로 읽지 못한 글자 1개(a)는 건너뛰었어요')
   })
@@ -68,5 +68,53 @@ describe('응답지 입력 화면의 키보드 약속(소스에서)', () => {
   it('보류 관문이 가린 응답지는 「없음」 으로 삼키지 않고 말한다', () => {
     expect(src).toContain('data-testid="held-note"')
     expect(fs.readFileSync(path.resolve(__dirname, '../load.ts'), 'utf8')).toContain('held: { sheets: allSessRows.length - sessRows.length, failed: gateFailed }')
+  })
+})
+
+describe('자리가 밀린 응답지 · 시험 날짜 · 넣던 답 되살리기(S22)', () => {
+  const src = fs.readFileSync(path.resolve(__dirname, '../../../../../components/csat/goal/GoalReachScreen.tsx'), 'utf8')
+  it('자릿수가 문항 수와 다르면 모자랄 때도 넘칠 때도 같은 말로 묻는다', () => {
+    const says = (text: string) => bulkFillSays(parseAnswerString(text, 45), 45, 1)
+    expect(says('1'.repeat(44))).toBe(`1번부터 44문항을 채웠어요. 숫자가 44개라 45번부터는 그대로예요. ${SHIFT_ASK}`)
+    expect(says('1'.repeat(46))).toBe(`1번부터 45문항을 채웠어요. 숫자가 46개예요 — 뒤의 1개는 쓰지 않았어요. ${SHIFT_ASK}`)
+    expect(says('1'.repeat(45))).not.toContain('밀렸을')
+    expect([bulkMismatch(44, 45), bulkMismatch(46, 45), bulkMismatch(45, 45), bulkMismatch(null, 45), bulkMismatch(27, 28), bulkMismatch(28, 28)]).toEqual([true, true, false, false, true, false])
+  })
+  it('화면: 저장 전에 자리 밀림을 묻고(빈칸 확인보다 먼저), 모자란 채 넣은 기록에는 표시가 남는다', () => {
+    expect(src).toContain("if (bulkMismatch(bulkRead, 46 - from) && !skip.shift) { setAsk({ kind: 'shift', read: bulkRead!, want: 46 - from }); return }")
+    expect(src.indexOf("setAsk({ kind: 'shift'")).toBeLessThan(src.indexOf("setAsk({ kind: 'blank'"))
+    expect(src).toContain('data-testid="sheet-shift"')
+    expect(src).toContain('data-testid="record-unanswered">답이 모자란 채 넣음({s.unanswered}문항)')
+    const load = fs.readFileSync(path.resolve(__dirname, '../load.ts'), 'utf8')
+    expect(load).toContain("unanswered: Math.max(0, (scope === 'reading' ? 28 : 45) - mine.filter((r) => (scope === 'reading' ? (r.item_no as number) >= 18 : true) && (r.chosen_option !== null || r.confidence === 'timeout')).length)")
+  })
+  it('그 시험이 있기 전 날짜는 받지 않는다 — 아는 것은 해와 달까지라 그 달 1일이 아래 끝', () => {
+    expect(['2025', '2014A', 'M2706', 'M2609', 'H2603G1', 'H2510G3'].map(earliestTakenDate)).toEqual(['2024-11-01', '2013-11-01', '2026-06-01', '2025-09-01', '2026-03-01', '2025-10-01'])
+    expect(['엉뚱', 'M2713', ''].map(earliestTakenDate)).toEqual([null, null, null])
+    expect(tooEarlySays('M2706', '2025-10-01', '2027학년도 6월 모의평가')).toBe('2027학년도 6월 모의평가 — 2026년 6월에 치른 시험이에요. 그보다 앞선 날짜에는 볼 수 없었어요. 「실제로 본 날짜」 를 확인해 주세요.')
+    expect([tooEarlySays('M2706', '2026-06-01'), tooEarlySays('M2706', '2026-10-01'), tooEarlySays('엉뚱', '2000-01-01'), tooEarlySays('2025', '')]).toEqual([null, null, null, null])
+    // 저장 전 확인(서버)과 화면이 같은 함수를 쓴다
+    expect(fs.readFileSync(path.resolve(__dirname, '../server.ts'), 'utf8')).toContain('const early = tooEarlySays(b.examId, b.takenAt, examLabelOf(b.examId))')
+    // 날짜 칸에 min 을 달지 않는다 — 달면 브라우저 말풍선만 뜨고 까닭(어느 달에 치른 시험인지)을 말하는 우리 문장이 나오지 않는다(자동 실행에서 확인)
+    expect(src).not.toContain('min={earliestTakenDate')
+    expect(src).toContain("const early = tooEarlySays(examId, takenAt, exams.find((x) => x.id === examId)?.label)")
+  })
+  it('넣던 응답지 — 이 탭에만 잠깐 두고, 꼴이 맞지 않거나 다른 기준의 것은 버린다', () => {
+    const d = { basis: 'kice3', examId: '2025', scope: 'full', takenAt: '2026-11-01', takenTime: '', choices: { 1: 3, 2: null, 3: 9, 99: 1 }, marks: { 1: 'guess' }, seen: {}, marksAsked: true, finished: 'yes', through: '', reportScore: '', reportGrade: '', bulkRead: 44 }
+    const back = readSheetDraft(JSON.stringify(d), 'kice3')!
+    expect(back.choices).toEqual({ 1: 3, 2: null }) // 1~5 가 아닌 답 · 없는 문항 번호는 버린다
+    expect([back.examId, back.takenAt, back.marksAsked, back.finished, back.bulkRead]).toEqual(['2025', '2026-11-01', true, 'yes', 44])
+    expect(readSheetDraft(JSON.stringify(d), 'g1')).toBeNull()
+    expect([readSheetDraft(null, 'kice3'), readSheetDraft('{깨진', 'kice3'), readSheetDraft(JSON.stringify({ ...d, examId: '', choices: {} }), 'kice3')]).toEqual([null, null, null])
+    expect([draftWorthKeeping({ examId: '', choices: {} }), draftWorthKeeping({ examId: '', choices: { 5: 2 } }), draftWorthKeeping({ examId: '2025', choices: {} })]).toEqual([false, true, true])
+    // 서버에는 저장 전까지 보내지 않는다(브라우저 저장소만) · 저장되면 지운다
+    expect(src).toContain('window.sessionStorage.setItem(SHEET_DRAFT_KEY, JSON.stringify(d))')
+    expect(src).toMatch(/dropDraft\(\)\s*\n\s*reload\(\)/)
+    expect(src).toContain('data-testid="sheet-restored"')
+  })
+  it('「절반 이상 맞히는 중」 — 규칙(흔들림 ≥ 0.50)과 같은 말', () => {
+    expect(src).toContain("' · 절반 이상 맞히는 중'")
+    expect(src).not.toContain('절반 넘게')
+    expect(fs.readFileSync(path.resolve(__dirname, '../gap.ts'), 'utf8')).toContain('overHalf: status.n > 0 && (status.rate ?? 0) >= SHAKY_RATE')
   })
 })
