@@ -124,6 +124,13 @@ describe('export — 원자적 생성 · 재실행 no-op · 덮기 거부', () =
     expect(craft[4]).toContain('정보 묶음에 따라 문단을 나눈다')
     expect(craft[5]).toContain('현대화 판의 회차별 맥락 주석')
     expect(task.instructions.some((instruction: string) => instruction.startsWith('본작업 작법 보완'))).toBe(false)
+    for (const exportedTask of [task, easy]) {
+      expect(exportedTask.submission_checklist).toHaveLength(7)
+      expect(exportedTask.submission_checklist.every((item: string) => exportedTask.instructions.includes(item))).toBe(true)
+      expect(exportedTask.submission_checklist.join('\n')).toContain('전편을 통독')
+      expect(exportedTask.submission_checklist.join('\n')).toContain('gloss 풀이 주석')
+      expect(exportedTask.submission_checklist.join('\n')).toContain('방향·범위·정도')
+    }
   })
 
   it('입력 JSON 의 키 순서만 다르면 같은 결과(no-op)다', () => {

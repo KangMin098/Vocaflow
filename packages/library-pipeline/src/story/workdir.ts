@@ -273,6 +273,16 @@ export function listLeftoverTemps(paths: WorkPaths): string[] {
 
 // ── 과제 파일 ──────────────────────────────────────────────────────────────
 
+const SUBMISSION_CHECKLIST = [
+  '교정 단계 — 현대화 판은 제출 전 철자·문법·대명사·문장부호를 기계 검사하고 전편을 통독한다. 기계 검사 결과와 통독 범위를 따로 남기며 독립 검수 승인으로 표시하지 않는다.',
+  '부분 수정 뒤 앞뒤 확인 — 문장을 바꾸면 앞 문장의 지시 대상과 다음 대사의 문법·의미 연결을 다시 읽는다.',
+  '현대화 판 최소 풀이 — 외국어 인용, 화폐·직업·복식 등 시대 어휘에 원문 앵커와 회차가 결속된 gloss 풀이 주석을 단다. 원문 의미와 유머를 설명하고 결말을 앞당겨 알려 주지 않는다.',
+  '용어 일관성 — 한 판본 안에서 같은 물건은 같은 낱말로 쓴다. 처음에 푼 용어와 뒤에 재등장하는 용어를 전편에서 대조한다.',
+  '쉬운 판 대화 — 인물의 성격·유머가 실린 대화를 간접 서술로 요약하지 않고 직접 대사로 보존한다.',
+  '쉬운 판 재미 요소 — 편집 기준의 이 작품의 재미·어조 항목을 본문의 실제 대목과 대조한다. 낮은 어휘 점수로 재미 보존을 대신 판정하지 않는다.',
+  '수치·나이·시간 — 쉬운 말로 바꾼 수치·나이·시간 표현의 방향·범위·정도를 원문과 대조한다. 원문의 모순은 임의로 고치지 않고 생략 사유나 맥락 주석으로 알린다.',
+]
+
 const EDITION_INSTRUCTIONS = [
   '이 과제의 source.paragraphs 만 근거로 쓴다. 다른 판본 · 기억 · 외부 본문을 섞지 않는다.',
   '작업을 시작하면 output.reservation 파일을 먼저 만들고, output.template 을 채운 뒤 그 파일을 output.file 이름으로 바꾼다.',
@@ -285,6 +295,7 @@ const EDITION_INSTRUCTIONS = [
   '활동은 production.activities 에 있는 종류만 판단 구조(choose_evidence · order_events · original_bridge)로 만든다. 사실 정답(factual)과 허용 가능한 해석(interpretive)을 구분하고 자유서술 채점 · 해설 덤프를 만들지 않는다.',
   '원본 오디오 · 삽화 · 퀴즈를 자동으로 가져오지 않는다. 자산을 쓰면 assets 에 권리 · 본문 정합 상태를 사실대로 적는다.',
   'produced_by 에 실제 에이전트와 세션을 적는다. 이 판본의 검수는 다른 세션이 한다.',
+  ...SUBMISSION_CHECKLIST,
 ]
 
 const REVIEW_INSTRUCTIONS = [
@@ -329,6 +340,7 @@ function editionTaskDoc(work: string, source: SourceContext, policy: PolicyConte
     kind: item.kind,
     binding,
     instructions: item.kind === 'easy_reader' ? [...EDITION_INSTRUCTIONS, ...EASY_READER_INSTRUCTIONS] : EDITION_INSTRUCTIONS,
+    submission_checklist: SUBMISSION_CHECKLIST,
     rules: {
       normalization: TEXT_NORMALIZATION,
       offsets: 'utf16-code-units half-open [start,end) within one paragraph; quote === text.slice(start,end)',
