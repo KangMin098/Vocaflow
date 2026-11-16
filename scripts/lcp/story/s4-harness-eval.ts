@@ -493,7 +493,11 @@ export async function runAction(action: string, rawArgs: unknown[], db: FakeStor
       const artifact = EditionArtifactSchema.parse(bundle.data.version.artifact)
       const target = bundle.data.slot.production.target as Json
       // Synthetic fixture dictionary only; the pure production measurement function remains real.
-      const dictionary = storyMeasurementWords(artifact).map(word => ({ word, v_level: target.language.v_level_min as number }))
+      const dictionary = storyMeasurementWords(artifact).map(word => ({
+        word,
+        // Synthetic contrast for the browser: one difficult story word, all other words basic.
+        v_level: word === 'lighthouse' ? Math.min(11, (target.language.v_level_max as number) + 1) : 0,
+      }))
       fn = 'story_admin_store_measurement'; rpcArgs = { p_version_id: args[0], p_report: measureStoryEdition(artifact, dictionary, target.language, 'synthetic-harness-dictionary@1') }
     }
     const result = await callStoryRpc(client, fn, rpcArgs)

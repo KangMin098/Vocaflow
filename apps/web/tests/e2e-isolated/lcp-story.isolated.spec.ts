@@ -454,6 +454,12 @@ test.describe('이야기 판본 줄', () => {
           await measurement.getByRole('button', { name: '사전으로 계측 생성' }).click()
           await sx(measurement).toContainText('회차별 길이')
           await sx(measurement).toContainText('합격 판정이 아닙니다')
+          await sx(measurement).toContainText('목표 상한 V')
+          const harder = measurement.locator('details').filter({ has: page.locator('summary', { hasText: /^목표 상한보다 어려운 낱말/ }) })
+          await sx(harder).toContainText('lighthouse')
+          await sx(harder).not.toContainText(/\bthe ·/)
+          expect(await measurement.getByText('lighthouse ·', { exact: false }).evaluate(element => element.getBoundingClientRect().top))
+            .toBeLessThan(await measurement.getByRole('table').evaluate(element => element.getBoundingClientRect().top))
           await sx(page.getByRole('region', { name: '작품별 제작 현황' })).toContainText('본문 제출 1')
           await shot(page, shotName('08b-measurement-board'))
 

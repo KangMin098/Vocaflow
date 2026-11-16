@@ -75,6 +75,7 @@ export function StoryReaderReview({ bundle }: { bundle: StoryBundle }) {
         <p className={hint}>{checks.length ? '독자 관점 항목' : '기존 검수 형식 · 새 독자 관점 항목 없음'}</p>
         <dl className="grid gap-2">{checks.map((check, index) => <div key={index}><dt className="text-sm font-medium">{READER_CHECK_LABELS[String(check.check)]} · {String(check.verdict)}</dt><dd className={hint}>{typeof check.note === 'string' ? check.note : ''}</dd></div>)}</dl>
         {issues.map((issue, index) => <p key={index} className={hint}>{String(issue.status)} · {String(issue.severity)} · {Array.isArray(issue.unit_ids) && issue.unit_ids.length ? `회차 ${issue.unit_ids.join(', ')}` : '판본 전체'}: {typeof issue.summary === 'string' ? issue.summary : ''}</p>)}
+        {Array.isArray(raw.recommendations) && <ul className={hint}>{raw.recommendations.map((note, index) => <li key={index}>{String(note)}</li>)}</ul>}
       </div>
     })}
   </section>
@@ -94,15 +95,19 @@ export function StoryMeasurementView({ report }: { report: Record<string, unknow
   const hasCeiling = hasRange && groups.some(group => typeof group.data.at_or_below_max_ratio === 'number')
   const units = Array.isArray(report.units) ? report.units.map(record) : []
   const outside = Array.isArray(report.outside_range) ? report.outside_range.map(record) : []
+  const semantics = record(report.metrics)
+  const hardOnly = semantics.outside_range === 'above_max_only'
+  const harder = hasRange ? outside.filter(word => typeof word.v_level === 'number' && word.v_level > Number(target.v_level_max)) : []
   const unknown = Array.isArray(report.unknown) ? report.unknown.map(record) : []
   return <div className="flex flex-col gap-3 break-keep">
     <p className={hint}>사전 계측은 검수 자료입니다. 편집 목표나 합격 판정이 아닙니다.</p>
     {hasCeiling && <dl className="flex flex-wrap gap-4 text-sm" aria-label="목표 상한 이하 비율">{groups.map(group => <div key={group.name}><dt>목표 상한 V{String(target.v_level_max)} 이하 · {group.name}</dt><dd>{percent(group.data.at_or_below_max_ratio)}</dd></div>)}</dl>}
+    <details open><summary className={`min-h-11 cursor-pointer py-3 text-sm font-medium ${focus}`}>목표 상한보다 어려운 낱말 · {harder.length}종</summary><ul className="grid gap-1 text-sm">{harder.map((word, index) => <li key={index}>{String(word.word)} · {String(word.frequency)}회 · V{String(word.v_level)}{word.proper_noun === true ? ' · 고유명사' : ''}</li>)}</ul></details>
     <dl className={`flex flex-wrap gap-4 ${hasCeiling ? hint : 'text-sm'}`} aria-label="목표 구간 일치 비율">{groups.map(group => <div key={group.name}><dt>{bandLabel} · {group.name}</dt><dd>{percent(group.data.within_range_ratio)}</dd></div>)}</dl>
-    <p className={hint}>구간 일치는 목표 최솟값부터 최댓값까지의 낱말만 셉니다. 더 쉬운 낱말도 구간 밖에 포함되므로 낮은 구간 일치율이 읽기 어려움이나 난도 실패를 뜻하지 않습니다.{!hasCeiling && ' 이 보고에는 상한 이하 비율이 없습니다. 사전으로 다시 계측하면 확인할 수 있습니다.'}</p>
-    {groups.some(group => typeof group.data.below_range === 'number' && typeof group.data.above_range === 'number') && <dl className={`flex flex-wrap gap-4 ${hint}`} aria-label="구간 밖 낱말 빈도">{groups.filter(group => typeof group.data.below_range === 'number' && typeof group.data.above_range === 'number').map(group => <div key={group.name}><dt>{group.name}</dt><dd>구간 아래 {String(group.data.below_range)}회 · 구간 위 {String(group.data.above_range)}회</dd></div>)}</dl>}
+    <p className={hint}>구간 일치는 목표 최솟값부터 최댓값까지의 낱말만 세는 보조 지표입니다. 낮은 구간 일치율이 읽기 어려움을 뜻하지 않습니다.{!hardOnly && ' 이전 보고의 구간 밖 목록에는 기초 어휘도 포함돼 위 목록에서는 상한 초과 낱말만 골랐습니다.'}{!hasCeiling && ' 이 보고에는 상한 이하 비율이 없습니다. 사전으로 다시 계측하면 확인할 수 있습니다.'}</p>
+    {groups.some(group => typeof group.data.below_range === 'number' && typeof group.data.above_range === 'number') && <dl className={`flex flex-wrap gap-4 ${hint}`} aria-label="목표 수준별 낱말 빈도">{groups.filter(group => typeof group.data.below_range === 'number' && typeof group.data.above_range === 'number').map(group => <div key={group.name}><dt>{group.name}</dt><dd>기초 어휘 {String(group.data.below_range)}회 · 상한 초과 {String(group.data.above_range)}회</dd></div>)}</dl>}
     <div className="overflow-x-auto"><table className="w-full text-left text-sm"><caption className="text-left">회차별 길이</caption><thead><tr><th scope="col">회차</th><th scope="col">단어</th><th scope="col">문장</th><th scope="col">평균 문장 길이</th></tr></thead><tbody>{units.map((unit, index) => <tr key={index} className="border-t border-[var(--bd)]"><th scope="row" className="py-2 font-normal">{String(unit.order)} · {typeof unit.title === 'string' ? unit.title : String(unit.unit_id)}</th><td>{String(unit.words)}</td><td>{String(unit.sentences)}</td><td>{typeof unit.mean_sentence_words === 'number' ? unit.mean_sentence_words.toFixed(1) : '—'}</td></tr>)}</tbody></table></div>
-    {[['목표 구간 밖(아래·위)', outside], ['사전 미등재', unknown]] .map(([label, words]) => <details key={String(label)}><summary className={`min-h-11 cursor-pointer py-3 text-sm font-medium ${focus}`}>{String(label)} · {Array.isArray(words) ? words.length : 0}</summary><ul className="grid gap-1 text-sm">{Array.isArray(words) && words.map((word, index) => { const item = record(word); return <li key={index}>{String(item.word)} · {String(item.frequency)}회 · V{item.v_level === null ? '미등재' : String(item.v_level)}{item.proper_noun === true ? ' · 고유명사' : ''}</li> })}</ul></details>)}
+    <details><summary className={`min-h-11 cursor-pointer py-3 text-sm font-medium ${focus}`}>사전 미등재 · {unknown.length}종</summary><ul className="grid gap-1 text-sm">{unknown.map((word, index) => <li key={index}>{String(word.word)} · {String(word.frequency)}회{word.proper_noun === true ? ' · 고유명사' : ''}</li>)}</ul></details>
     {Array.isArray(report.limitations) && <ul className={hint}>{report.limitations.map((item, index) => <li key={index}>{String(item)}</li>)}</ul>}
   </div>
 }

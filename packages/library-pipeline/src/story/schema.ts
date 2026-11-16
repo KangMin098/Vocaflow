@@ -82,6 +82,8 @@ export const REVIEW_CHECKS = [
   'next_unit_interest',
   'character_voice',
   'clue_preservation',
+  // Supplied external aggregate assessment; never substitutes the four required profile checks.
+  'reader_experience',
 ] as const
 
 const EditionKind = z.enum(EDITION_KINDS)
@@ -453,7 +455,8 @@ export const ReviewArtifactSchema = z
     issues: z.array(
       z
         .object({
-          issue_id: Slug,
+          // External reviewers' case-sensitive labels are preserved (e.g. E1-baker-shoulders).
+          issue_id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/),
           severity: z.enum(['critical', 'major', 'minor']),
           status: z.enum(['open', 'resolved', 'accepted_risk']),
           unit_ids: z.array(Slug),
@@ -463,6 +466,9 @@ export const ReviewArtifactSchema = z
     ),
     verdict: z.enum(['approve', 'changes_requested', 'hold', 'reject']),
     reviewed_at: IsoTime,
+    review_time_precision: z.literal('day').optional(),
+    external_source_sha256: Sha256.optional(),
+    recommendations: z.array(Text).optional(),
   })
   .strict()
 

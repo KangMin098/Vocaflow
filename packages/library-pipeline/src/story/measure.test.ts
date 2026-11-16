@@ -55,8 +55,70 @@ describe('dictionary-backed Story measurement', () => {
       { word: 'the', v_level: 1 }, { word: 'bird', v_level: 2 }, { word: 'sing', v_level: 5 }, { word: 'mysterious', v_level: 9 },
     ], { v_level_min: 5, v_level_max: 6 }, 'band-test')
     expect(result.coverage.including_proper_nouns).toMatchObject({
-      tokens: 5, within_range: 1, below_range: 2, above_range: 1, outside_range: 3, unknown: 1,
+      tokens: 5, within_range: 1, below_range: 2, above_range: 1, outside_range: 1, unknown: 1,
       at_or_below_max: 3, within_range_ratio: 0.2, at_or_below_max_ratio: 0.6,
     })
+    expect(result.outside_range.map((entry) => entry.word)).toEqual(['mysterious'])
+    expect(result.metrics).toEqual({ primary_coverage: 'at_or_below_max_ratio', outside_range: 'above_max_only', legacy_band: 'within_range_ratio' })
+  })
+
+  it('handles missing/null pronouns and reflexives as explicit V0 fallback without inventing levels for content words', () => {
+    const result = measureStoryEdition(edition('His hat was shining. We blamed ourselves. Come in.'), [
+      { word: 'his', v_level: null }, { word: 'hat', v_level: 1 }, { word: 'shine', v_level: 5 },
+      { word: 'shin', v_level: 9 }, { word: 'blame', v_level: 2 }, { word: 'come', v_level: 1 },
+    ], { v_level_min: 5, v_level_max: 6 }, 'regression')
+    expect(result.coverage.including_proper_nouns).toMatchObject({ tokens: 9, unknown: 0, outside_range: 0, at_or_below_max: 9, function_word_fallback: 5 })
+    const words = storyMeasurementWords(edition('shining ourselves in.'))
+    expect(words).toContain('shine')
+    expect(words).toContain('ourselves')
+    expect(words).toContain('in')
+    expect(words).not.toContain('shin')
+    expect(words).not.toContain('ourself')
+    expect(words).not.toContain('in.')
+    expect(measureStoryEdition(edition('Harbourward.'), [], { v_level_min: 0, v_level_max: 6 }, 'empty').unknown[0]?.v_level).toBeNull()
+    expect(measureStoryEdition(edition('His.'), [{ word: 'his', v_level: 9 }], { v_level_min: 0, v_level_max: 6 }, 'classified').coverage.including_proper_nouns.function_word_fallback).toBe(0)
+    expect(measureStoryEdition(edition('Someone knows nothing.'), [{ word: 'know', v_level: 2 }], { v_level_min: 0, v_level_max: 6 }, 'indefinite').unknown).toEqual([])
+  })
+
+  it('distinguishes shining/shine from legitimate shin and shinning, retaining irregular nouns and verbs', () => {
+    const result = measureStoryEdition(edition('He hurt his shin while shining a light. They were shinning up the tree. Geese flew.'), [
+      { word: 'hurt', v_level: 2 }, { word: 'shin', v_level: 8 }, { word: 'shine', v_level: 5 },
+      { word: 'light', v_level: 2 }, { word: 'tree', v_level: 1 }, { word: 'goose', v_level: 8 }, { word: 'fly', v_level: 4 },
+    ], { v_level_min: 5, v_level_max: 6 }, 'inflections')
+    expect(result.unknown).toEqual([])
+    expect(result.outside_range.find((entry) => entry.word === 'shin')?.frequency).toBe(2)
+    expect(result.outside_range.find((entry) => entry.word === 'goose')?.frequency).toBe(1)
+    expect(result.outside_range.some((entry) => entry.word === 'shine')).toBe(false)
+    expect(storyMeasurementWords(edition('She was hoping and hopping.'))).toEqual(expect.arrayContaining(['hope', 'hop']))
+  })
+
+  it('keeps sentence-initial common words in the denominator while excluding person and work names supported by context', () => {
+    const artifact = edition('Careful, or you will fall. Chance gave us a problem. Ice covered the windows. Fine birds they were. Sherlock Holmes met Henry Baker. Holmes spoke to Baker. The Blue Carbuncle shone.')
+    const result = measureStoryEdition(artifact, [
+      { word: 'careful', v_level: 2 }, { word: 'chance', v_level: 2 }, { word: 'ice', v_level: null }, { word: 'fine', v_level: 2 },
+      { word: 'fall', v_level: 1 }, { word: 'give', v_level: 1 }, { word: 'problem', v_level: 2 }, { word: 'cover', v_level: 2 },
+      { word: 'window', v_level: 1 }, { word: 'bird', v_level: 1 }, { word: 'meet', v_level: 1 }, { word: 'speak', v_level: 2 },
+      { word: 'baker', v_level: 4 }, { word: 'blue', v_level: 1 }, { word: 'carbuncle', v_level: 9 }, { word: 'shine', v_level: 5 },
+    ], { v_level_min: 5, v_level_max: 6 }, 'proper-names')
+    expect(result.unknown.find((entry) => entry.word === 'ice')).toMatchObject({ proper_noun: false })
+    expect(result.unknown.find((entry) => entry.word === 'holmes')).toMatchObject({ proper_noun: true, frequency: 2 })
+    expect(result.outside_range.find((entry) => entry.word === 'carbuncle')).toMatchObject({ proper_noun: true })
+    const nameTokens = result.coverage.including_proper_nouns.tokens - result.coverage.excluding_proper_nouns.tokens
+    expect(nameTokens).toBe(8) // Sherlock/Holmes, Henry/Baker, Holmes/Baker, Blue/Carbuncle.
+  })
+
+  it('accounts for possessive grammar and actual abbreviations without generating fake content words', () => {
+    const result = measureStoryEdition(edition("Holmes's hat isn't mine. It's his. Come in. Dr. Watson waited. U.S.A."), [
+      { word: 'hat', v_level: 1 }, { word: 'come', v_level: 1 }, { word: 'wait', v_level: 1 },
+    ], { v_level_min: 0, v_level_max: 6 }, 'grammar')
+    expect(result.grammar_markers?.possessive_s).toBe(1)
+    expect(result.grammar_markers!.excluded_nonlexical).toBeGreaterThanOrEqual(2)
+    expect(result.unknown.map((entry) => entry.word)).toEqual(expect.arrayContaining(['holmes', 'watson']))
+    for (const word of ["'s", 'in.', 'dr.', 'u.s.a.']) expect(result.unknown.map((entry) => entry.word)).not.toContain(word)
+    expect(result.algorithm?.version).toBe('story-measure-v2')
+    expect(result.algorithm?.function_words).toBe('story-function-words-v1')
+    expect(result.algorithm?.resource_sha256).toMatch(/^[a-f0-9]{64}$/)
+    const contracted = measureStoryEdition(edition("Let's go."), [{ word: 'let', v_level: 1 }, { word: 'go', v_level: 1 }], { v_level_min: 0, v_level_max: 6 }, 'pronoun-contraction')
+    expect(contracted.coverage.including_proper_nouns).toMatchObject({ tokens: 3, unknown: 0, function_word_fallback: 1 })
   })
 })

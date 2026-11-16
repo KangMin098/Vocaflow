@@ -6,6 +6,7 @@ type ReaderProps = Extract<PublicEvent, { name: 'story_reader_action' }>['props'
 export function storyEventDimensions(release: Pick<StoryCatalogRelease, 'workKey' | 'editionKey'>): Pick<ReaderProps, 'work' | 'edition'> {
   const known: Record<string, NonNullable<ReaderProps['work']>> = {
     'doyle-blue-carbuncle': 'blue_carbuncle',
+    'doyle-red-headed-league': 'red_headed_league',
     'blue-carbuncle': 'blue_carbuncle', 'the-adventure-of-the-blue-carbuncle': 'blue_carbuncle',
     'red-headed-league': 'red_headed_league', 'speckled-band': 'speckled_band',
     'a-scandal-in-bohemia': 'scandal_bohemia', 'monkeys-paw': 'monkeys_paw',

@@ -28,6 +28,7 @@ describe('Story production operations', () => {
   })
   it('shows measured coverage and unknowns without turning them into pass scores', () => {
     const html = renderToString(createElement(StoryMeasurementView, { report: {
+      target_range: { v_level_min: 5, v_level_max: 6 },
       coverage: { including_proper_nouns: { within_range_ratio: .9 }, excluding_proper_nouns: { within_range_ratio: null } },
       units: [{ unit_id: 'u1', order: 1, title: 'A Hat', words: 310, sentences: 31, mean_sentence_words: 10 }],
       outside_range: [{ word: 'carbuncle', frequency: 2, v_level: 10, proper_noun: false }], unknown: [],
@@ -38,7 +39,7 @@ describe('Story production operations', () => {
     expect(html).toContain('합격 판정이 아닙니다')
     expect(html).not.toContain('aria-label="목표 상한 이하 비율"')
     expect(html).toContain('이 보고에는 상한 이하 비율이 없습니다')
-    expect(html).toContain('더 쉬운 낱말도 구간 밖에 포함')
+    expect(html).toContain('상한 초과 낱말만')
   })
   it('distinguishes low literal band coverage from high coverage at or below the target ceiling', () => {
     const group = { within_range_ratio: .032, at_or_below_max_ratio: .978, below_range: 946, above_range: 22 }
@@ -53,8 +54,19 @@ describe('Story production operations', () => {
     expect(html).toContain('V5–6 구간 일치')
     expect(html).toContain('3.2%')
     expect(html.indexOf('97.8%')).toBeLessThan(html.indexOf('3.2%'))
-    expect(readable).toContain('구간 아래 946회 · 구간 위 22')
-    expect(html).toContain('목표 구간 밖(아래·위)')
+    expect(readable).toContain('기초 어휘 946회 · 상한 초과 22')
+    expect(html).toContain('목표 상한보다 어려운 낱말')
+    expect(html).not.toContain('목표 구간 밖(아래·위)')
     expect(html).not.toContain('이 보고에는 상한 이하 비율이 없습니다')
+  })
+  it('shows only genuinely harder words before surface metrics, even for a legacy report', () => {
+    const html = renderToString(createElement(StoryMeasurementView, { report: {
+      target_range: { v_level_min: 5, v_level_max: 6 },
+      coverage: {}, units: [{ order: 1, title: 'Length table' }], unknown: [],
+      outside_range: [{ word: 'ordinary-basic-word', v_level: 1, frequency: 40 }, { word: 'carbuncle', v_level: 10, frequency: 2 }],
+    } }))
+    expect(html).toContain('carbuncle')
+    expect(html).not.toContain('ordinary-basic-word')
+    expect(html.indexOf('carbuncle')).toBeLessThan(html.indexOf('Length table'))
   })
 })

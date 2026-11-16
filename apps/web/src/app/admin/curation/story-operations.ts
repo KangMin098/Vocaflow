@@ -26,6 +26,7 @@ export function productionSummary(slots: StorySlotRow[]) {
 }
 
 export const READER_CHECK_LABELS: Record<string, string> = {
+  reader_experience: '독자 관점 종합(외부 검수 원본)',
   reader_stopping_points: '멈추고 싶은 지점',
   next_unit_interest: '다음 회차를 읽을 이유',
   character_voice: '인물의 말투와 생동감',

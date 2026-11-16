@@ -115,6 +115,15 @@ describe('export — 원자적 생성 · 재실행 no-op · 덮기 거부', () =
     expect(easy.instructions.join('\n')).toContain('300~500단어는 시독으로 조정할 가설')
     expect(easy.instructions.join('\n')).toContain('원문에 없는 사건·대사·해석')
     expect(easy.instructions.join('\n')).toContain('억지 반전·억지 절단')
+    const craft = easy.instructions.filter((instruction: string) => instruction.startsWith('본작업 작법 보완')) as string[]
+    expect(craft).toHaveLength(6)
+    expect(craft[0]).toContain('지시어·재등장을 전편에서 찾아')
+    expect(craft[1]).toContain('속성·방향·정도를 다시 대조')
+    expect(craft[2]).toContain('실제 내용·생략 범위·이유를 개별 기록')
+    expect(craft[3]).toContain('읽을 이유')
+    expect(craft[4]).toContain('정보 묶음에 따라 문단을 나눈다')
+    expect(craft[5]).toContain('현대화 판의 회차별 맥락 주석')
+    expect(task.instructions.some((instruction: string) => instruction.startsWith('본작업 작법 보완'))).toBe(false)
   })
 
   it('입력 JSON 의 키 순서만 다르면 같은 결과(no-op)다', () => {

@@ -15,11 +15,12 @@ const work = process.argv[process.argv.indexOf('--work') + 1]
 assert(process.argv.includes('--work') && work, '--work directory required')
 const folder = resolve(repo, work)
 const json = (file: string) => JSON.parse(readFileSync(resolve(folder, file), 'utf8'))
+const option = (name: string) => { const index = process.argv.indexOf(name); return index >= 0 ? process.argv[index + 1] : undefined }
 const snapshot = validateSnapshot(json('source.snapshot.json'), new Date())
 assert(snapshot.value, 'Invalid source snapshot')
 const policy = validatePolicy(json('policy.json'), snapshot.value)
 assert(policy.value, 'Invalid editorial policy')
-const artifact = json('easy-b1.edition.out.json')
+const artifact = json(option('--edition') ?? 'easy-b1.edition.out.json')
 const checked = validateEdition(artifact, { source: snapshot.value, policy: policy.value, edition_key: artifact.edition_key, task_id: artifact.task_id })
 assert(checked.value, 'Structural edition validation failed')
 const config = parseEnv(readFileSync('D:/workspace/Vocaflow-main-serving/apps/web/.env.local', 'utf8'))
@@ -38,7 +39,16 @@ async function main() {
     // Resolve the exact existing policy through a published sibling's guarded bundle.
     const siblings = slots.filter((slot: any) => slot.work_key === snapshot.value!.snapshot.work.work_key && slot.latest_version_id)
     let matched: any = null
+    if (option('--registration')) {
+      const registration = JSON.parse(readFileSync(resolve(repo, option('--registration')!), 'utf8'))
+      assert(registration.development_project_confirmed === true && (registration.rights_id || registration.rights_verified_from_version), 'Source-specific rights receipt required')
+      assert(registration.source.identity_sha256 === artifact.binding.source_identity_sha256, 'Registered source differs')
+      const registered = registration.policies.find((row: any) => row.edition_key === artifact.edition_key && row.target_sha256 === artifact.binding.target_sha256 && row.policy_sha256 === artifact.binding.policy_sha256)
+      assert(registered, 'Registered production target differs')
+      matched = candidates.find((slot: any) => slot.slot_id === registered.slot_id && slot.policy_id === registered.policy_id && slot.source_id === registration.source.source_id)
+    }
     for (const sibling of siblings) {
+      if (matched) break
       const bundle = must(await client.rpc('story_admin_get_bundle', { p_edition_version_id: sibling.latest_version_id }), 'Existing policy')
       if (bundle.source.identity_sha256 === artifact.binding.source_identity_sha256 && bundle.policy.policy_sha256 === artifact.binding.policy_sha256) {
         const production = bundle.policy.policy.production.find((item: any) => item.edition_key === artifact.edition_key)
@@ -55,7 +65,7 @@ async function main() {
     const bundle = must(await client.rpc('story_admin_get_bundle', { p_edition_version_id: row.edition_version_id }), 'Verify submission')
     assert(bundle.reviews.length === 0 && bundle.releases.length === 0, 'Unexpected review or release')
     const receipt = { development_project_confirmed: true, ...row, slot_id: matched.slot_id, rights_ok: bundle.rights_ok, units: artifact.units.length, content_review: 'NOT_RUN', witness: 'NOT_RUN', publication: 'NOT_RUN' }
-    writeFileSync(resolve(folder, 'submission.json'), `${JSON.stringify(receipt, null, 2)}\n`, { flag: 'wx' })
+    writeFileSync(resolve(folder, option('--receipt') ?? 'submission.json'), `${JSON.stringify(receipt, null, 2)}\n`, { flag: 'wx' })
     console.log(JSON.stringify(receipt))
   } finally { await client.auth.signOut({ scope: 'local' }) }
 }
