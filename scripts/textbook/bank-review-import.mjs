@@ -2,8 +2,9 @@
 //
 // **은행 검수 ③/④ — 세 역할의 판정을 적재한다.** csat_item_reviews 에 기존 열 + reviewer_model · reviewer_session · blind_answer.
 // 거르는 것(넣지 않고 사유를 찍는다 — bank-gate.ts rejectBankReviewRow):
-//   정의 밖 역할 · 판정 / 모델 · 세션이 빔 / 만든 세션이 검수함 / checked 없는 pass / 판(digest) 없음
-//   setter: 만든 쪽과 같은 모델 · 가림 답 없음 · **잠긴 가림 답(setter.blind.out)과 다름**
+//   정의 밖 역할 · 판정 / 모델 · 세션이 빔 / 만든 세션 · **고친 세션**이 검수함 / checked 없는 pass / 판(digest) 없음
+//   **지적문 · 확인 기록에 한글이 한 자도 없음(깨진 출력 — S27)**
+//   setter: 만든 쪽과 같은 모델 · 가림 답 없음 · **잠긴 가림 답(blind/…setter.blind.out)과 다름**
 //   청크의 assign(맡을 모델)과 다른 모델이 쓴 역할 파일 · 세 역할 가운데 두 역할의 세션이 같음
 // 적재한 문항은 bank_item.state = in_review(판정은 bank-item-sync 가 한다).
 // 재실행 안전: unique(item_id, persona) 에 upsert — 행이 늘지 않고 마지막 판정이 남는다. --commit 없이는 쓰지 않는다.
@@ -21,9 +22,10 @@ const COMMIT = flag('commit')
 const manifest = readJson(path.join(DIR, 'manifest.json'))
 const metaById = new Map(manifest.items.map((m) => [m.id, m]))
 
+const BLIND = path.join(DIR, 'blind')
 const blindById = new Map()
-for (const f of fs.readdirSync(DIR).filter((f) => /^chunk-\d+\.setter\.blind\.out\.json$/.test(f))) {
-  const b = readJson(path.join(DIR, f))
+for (const f of (fs.existsSync(BLIND) ? fs.readdirSync(BLIND) : []).filter((f) => /^chunk-\d+\.setter\.blind\.out\.json$/.test(f))) {
+  const b = readJson(path.join(BLIND, f))
   for (const it of b.items ?? []) blindById.set(it.id, { answer: Number(it.blind_answer), session: b.reviewer_session, model: b.reviewer_model })
 }
 
@@ -58,6 +60,10 @@ for (const f of fs.readdirSync(DIR).filter((f) => /^chunk-\d+\.(setter|analyst|t
     const why = gate.rejectBankReviewRow(row, meta.maker)
     if (why) {
       skipped.push(`${it.id}/${persona}: ${why}`)
+      continue
+    }
+    if ((meta.revisers ?? []).some((s) => String(s).trim().toLowerCase() === row.reviewer_session.toLowerCase())) {
+      skipped.push(`${it.id}/${persona}: 문항을 고친 세션이 검수했다`)
       continue
     }
     if (row.reviewer_model !== String(meta.assign[persona]).toLowerCase()) {

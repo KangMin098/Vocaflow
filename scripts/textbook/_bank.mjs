@@ -32,16 +32,36 @@ export async function serviceDb() {
   return createClient(url, key, { auth: { persistSession: false } })
 }
 
-/** `.in()` 을 200개씩 끊어 끝까지 읽는다. */
-export async function selectIn(db, table, columns, column, values) {
+/**
+ * `.in()` 을 100개씩 끊어 **끝까지** 읽는다.
+ * PostgREST 는 한 응답을 1,000행에서 자른다 — 값 하나에 행이 여럿인 표(글 → 문항 · 문항 → 검수)는 묶음 하나가 1,000행을 넘는다
+ * (시범에서 글 200편의 문항을 물어 조용히 잘렸다). 그래서 묶음마다 쪽을 넘겨 읽는다.
+ *   key: 쪽 넘김의 차례를 정하는 유일 열(기본 'id'). 유일 열이 없는 표는 key = null — 그때는 묶음이 1,000행에 닿으면 멈춘다(조용히 자르지 않는다).
+ */
+export const SELECT_PAGE = 1000
+export async function selectIn(db, table, columns, column, values, key = 'id') {
   const out = []
-  for (let i = 0; i < values.length; i += 200) {
-    const { data, error } = await db.from(table).select(columns).in(column, values.slice(i, i + 200))
-    if (error) throw new Error(`${table}: ${error.message}`)
-    out.push(...(data ?? []))
+  for (let i = 0; i < values.length; i += 100) {
+    const part = values.slice(i, i + 100)
+    // 쪽 넘김은 OFFSET 이 아니라 열쇠(key > 마지막 값)로 — 뒤 쪽이 앞을 다시 훑지 않는다(offset-paging-budget).
+    const cols = !key || columns === '*' || columns.split(',').some((c) => c.trim() === key) ? columns : `${columns}, ${key}`
+    let last = null
+    for (;;) {
+      let q = db.from(table).select(cols).in(column, part).limit(SELECT_PAGE)
+      if (key) q = last == null ? q.order(key) : q.order(key).gt(key, last)
+      const { data, error } = await q
+      if (error) throw new Error(`${table}: ${error.message}`)
+      out.push(...(data ?? []))
+      if ((data?.length ?? 0) < SELECT_PAGE) break
+      if (!key) throw new Error(`${table}: 한 묶음이 ${SELECT_PAGE}행에 닿았다 — 유일 열(key)을 줘 쪽을 넘겨 읽는다`)
+      last = data[data.length - 1][key]
+    }
   }
   return out
 }
+
+/** 검수 파일의 문항 가운데 지적문 · 확인 기록이 깨진(한글 0자) 것의 id. */
+export const brokenReviewItems = (file) => (file?.items ?? []).filter((it) => gate.reviewTextBroken({ checked: it.checked, findings: it.findings })).map((it) => it.id)
 
 export const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
 export const writeJson = (p, v) => {

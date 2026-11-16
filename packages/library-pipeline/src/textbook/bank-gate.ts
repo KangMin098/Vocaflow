@@ -23,6 +23,7 @@ export interface BankReviewRow {
   persona: string
   verdict: string
   checked?: readonly unknown[] | null
+  findings?: readonly unknown[] | null
   reviewer_model?: string | null
   reviewer_session?: string | null
   blind_answer?: number | null
@@ -115,6 +116,17 @@ export function judgeBankItem(input: BankJudgeInput): BankJudgement {
   return { state, conditions, reasons }
 }
 
+/**
+ * 지적문 · 확인 기록이 **글자는 있는데 한글이 한 자도 없다** = 깨진 출력(시범에서 Codex 가 쓴 16파일 가운데 6파일이
+ * 한글을 전부 `?` 로 저장했다 — 판정 값은 온전해 적재를 통과했고 고쳐 쓰는 쪽이 지적을 읽지 못했다).
+ * 검수 명세가 한국어라 정상 출력에는 한글이 반드시 있다. 글자가 아예 없는 것은 다른 규칙(pass_without_checked)이 본다.
+ */
+export function reviewTextBroken(row: Pick<BankReviewRow, 'checked' | 'findings'>): boolean {
+  const text = [...(row.checked ?? []), ...(row.findings ?? [])].map((x) => (typeof x === 'string' ? x : JSON.stringify(x ?? ''))).join(' ')
+  if (!/[A-Za-z?�가-힣]/.test(text)) return false
+  return !/[가-힣]/.test(text)
+}
+
 /** 적재 때 한 판정 행을 거른다(빈 값을 넣지 않는다). 거르면 사유, 받으면 null. */
 export function rejectBankReviewRow(row: BankReviewRow, maker: { model?: string | null; session?: string | null }): string | null {
   if (!(BANK_PERSONAS as readonly string[]).includes(row.persona)) return `persona_unknown:${row.persona || '빈 값'}`
@@ -124,6 +136,7 @@ export function rejectBankReviewRow(row: BankReviewRow, maker: { model?: string 
   if (norm(row.reviewer_session) === norm(maker.session)) return 'reviewer_is_maker_session'
   if (row.verdict === 'pass' && !(Array.isArray(row.checked) && row.checked.some((x) => String(x).trim())))
     return 'pass_without_checked'
+  if (reviewTextBroken(row)) return 'review_text_not_korean'
   if (row.persona === 'setter') {
     if (norm(row.reviewer_model) === norm(maker.model)) return 'setter_same_model_as_maker'
     const b = Number(row.blind_answer)
@@ -163,6 +176,8 @@ export interface BankProductSpec {
   seed: string
   /** 같은 자리의 다른 품목이 이미 쓴 글(자리 사이 겹침 금지). */
   excludeArticles?: ReadonlySet<string>
+  /** 한 품목에 함께 싣지 않을 글의 묶음(닮은 소재 — 서로 단서가 된다). 묶음마다 하나만 실린다. */
+  apartArticles?: readonly (readonly string[])[]
 }
 
 export interface ComposedProduct {
@@ -191,6 +206,7 @@ export function composeBankProduct(spec: BankProductSpec, candidates: readonly B
     for (const c of pool) {
       if (picked.length >= need) break
       if (used.has(c.article_id) || usedItems.has(c.item_id)) continue
+      if ((spec.apartArticles ?? []).some((g) => g.includes(c.article_id) && g.some((a) => a !== c.article_id && used.has(a)))) continue
       picked.push(c)
       used.add(c.article_id)
       usedItems.add(c.item_id)

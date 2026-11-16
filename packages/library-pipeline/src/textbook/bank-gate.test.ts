@@ -6,6 +6,7 @@ import {
   judgeBankItem,
   passageBand,
   rejectBankReviewRow,
+  reviewTextBroken,
   stableOrder,
   type BankCandidate,
   type BankJudgeInput,
@@ -135,6 +136,30 @@ describe('composeBankProduct', () => {
     const out = composeBankProduct({ ...spec, excludeArticles: new Set(['topic-a0', 'topic-a1']) }, [...cands('topic', 8), ...cands('main_point', 8)])
     expect(out.shortfall).toEqual([{ unit: 1, item_type: 'topic', need: 8, have: 6 }])
     expect(out.articleIds).not.toContain('topic-a0')
+  })
+})
+
+describe('S27 — 깨진 지적문 · 닮은 소재 갈라 놓기', () => {
+  it('글자는 있는데 한글이 없으면 깨진 출력이다', () => {
+    expect(reviewTextBroken({ checked: ['??? "The tadpoles fled" ?? ???'], findings: [] })).toBe(true)
+    expect(reviewTextBroken({ checked: [], findings: ['only English text'] })).toBe(true)
+    expect(reviewTextBroken({ checked: ['오답 넷의 탈락 이유를 확인'], findings: ['"fled to a ditch" 는 지문과 다르다'] })).toBe(false)
+    expect(reviewTextBroken({ checked: [], findings: [] })).toBe(false)
+    expect(reviewTextBroken({ checked: [], findings: [{ note: '선지 ② 가 약하다' }] })).toBe(false)
+  })
+  it('적재가 한글 없는 판정을 거른다', () => {
+    const row = { persona: 'tutor', verdict: 'revise', checked: [], findings: ['?? ??? ??'], reviewer_model: 'codex', reviewer_session: 's-tutor', reviewed_digest: 'a'.repeat(64) }
+    expect(rejectBankReviewRow(row, { model: 'claude', session: 's-maker' })).toBe('review_text_not_korean')
+    expect(rejectBankReviewRow({ ...row, findings: ['해설이 지문과 다르다'] }, { model: 'claude', session: 's-maker' })).toBeNull()
+  })
+  it('함께 싣지 않을 글의 묶음에서는 하나만 실린다', () => {
+    const cands = ['a', 'b', 'c', 'd'].map((x) => ({ item_id: 'i-' + x, type: 'topic', article_id: 'art-' + x, digest: 'd' }))
+    const spec = { unitTypes: ['topic'], lessonsPerUnit: 1, itemsPerLesson: 3, seed: 's' }
+    const free = composeBankProduct(spec, cands)
+    expect(free.articleIds).toHaveLength(3)
+    const apart = composeBankProduct({ ...spec, apartArticles: [['art-a', 'art-b', 'art-c']] }, cands)
+    expect(apart.articleIds.filter((a) => ['art-a', 'art-b', 'art-c'].includes(a))).toHaveLength(1)
+    expect(apart.shortfall).toEqual([{ unit: 1, item_type: 'topic', need: 3, have: 2 }])
   })
 })
 
