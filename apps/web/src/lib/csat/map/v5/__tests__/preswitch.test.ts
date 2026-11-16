@@ -19,6 +19,7 @@ import { base, items, listening, rec } from './bases.fixtures'
 
 const read = (rel: string) => fs.readFileSync(path.resolve(__dirname, rel), 'utf8')
 const SCREEN = read('../../../../../components/csat/goal/GoalReachScreen.tsx')
+const RUNNER = read('../../../../../components/csat/goal/BankLessonRunner.tsx')
 
 describe('응답지 중복 저장 방지(§1-1)', () => {
   const KEY = '514323434251511231154125423324225434434125533'
@@ -78,12 +79,16 @@ describe('자리 밀림 방지(§1-6)', () => {
 
 describe('분석 이벤트 9개(§1-4)', () => {
   const src = read('../../../../analytics/events.ts')
-  const NAMES = ['csat_goal_basis_chosen', 'csat_goal_target_set', 'csat_goal_sheet_saved', 'csat_goal_plan_saved', 'csat_goal_plan_kept', 'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method']
+  const NINE = ['csat_goal_basis_chosen', 'csat_goal_target_set', 'csat_goal_sheet_saved', 'csat_goal_plan_saved', 'csat_goal_plan_kept', 'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method']
+  // S25 교재 은행 셋 — DB 허용 목록은 승인 대기 파일(_pending_funnel_events_csat_goal_bank.sql)에 있다
+  const BANK = ['csat_goal_bank_product_added', 'csat_goal_bank_lesson_started', 'csat_goal_bank_lesson_finished']
+  const NAMES = [...NINE, ...BANK]
   const decl = (name: string) => { const m = new RegExp(`\\{ name: '${name}'; props: \\{([^}]*)\\} \\}`).exec(src); if (!m) throw new Error(`${name} 선언 없음`); return m[1] }
   it('아홉 개가 형 · 등록부 · DB 마이그레이션 세 곳에 같은 이름으로 있다', () => {
     const sql = read('../../../../../../../../supabase/migrations/20261115181000_funnel_events_csat_goal.sql')
     expect((src.match(/name: 'csat_goal_[a-z_]+'/g) ?? []).map((x) => x.slice(7, -1)).sort()).toEqual([...NAMES].sort())
-    for (const n of NAMES) { expect(src, n).toContain(`  ${n}: true,`); expect(sql, n).toContain(`'${n}'`) }
+    const pending = read('../../../../../../../../supabase/migrations/_pending_funnel_events_csat_goal_bank.sql')
+    for (const n of NAMES) { expect(src, n).toContain(`  ${n}: true,`); expect(NINE.includes(n) ? sql : pending, n).toContain(`'${n}'`) }
   })
   it('속성은 숫자 · 불리언 · 닫힌 열거형만 — 자유 문자열이 없다', () => {
     for (const n of NAMES) for (const part of decl(n).split(';').map((x) => x.trim()).filter(Boolean)) {
@@ -92,11 +97,11 @@ describe('분석 이벤트 9개(§1-4)', () => {
     }
   })
   it('속성에 정오 · 점수 · 등급 · 칸 · 회차 · 낱말이 없다 — 누가 무엇을 틀렸는지는 이벤트로 나가지 않는다', () => {
-    const ALLOWED = new Set(['basis', 'first', 'from_suggestion', 'weeks_left', 'weekly_hours', 'scope', 'answered', 'marks_asked', 'bulk_used', 'exam_matches_basis', 'kind', 'lines', 'excluded', 'weeks', 'daily_basics', 'outcome', 'choice', 'tool', 'repeat', 'from_cell', 'how', 'evidence'])
+    const ALLOWED = new Set(['basis', 'first', 'from_suggestion', 'weeks_left', 'weekly_hours', 'scope', 'answered', 'marks_asked', 'bulk_used', 'exam_matches_basis', 'kind', 'lines', 'excluded', 'weeks', 'daily_basics', 'outcome', 'choice', 'tool', 'repeat', 'from_cell', 'how', 'evidence', 'lessons_per_week', 'questions', 'explanation_opened'])
     const keys = NAMES.flatMap((n) => decl(n).split(';').map((x) => x.trim().split(':')[0]).filter(Boolean))
     for (const k of keys) { expect(ALLOWED.has(k), k).toBe(true); expect(k, k).not.toMatch(/correct|wrong|score|grade|^cells?$|cell_id|exam_id|^exam$|word|item|rate|wpm|^answers?$/) }
     // 화면에서 보내는 곳도 그 이름들뿐이다
-    const sent = [...SCREEN.matchAll(/track\(\{ name: '(csat_goal_[a-z_]+)'/g)].map((m) => m[1])
+    const sent = [...(SCREEN + RUNNER).matchAll(/track\(\{ name: '(csat_goal_[a-z_]+)'/g)].map((m) => m[1])
     expect([...new Set(sent)].sort()).toEqual([...NAMES].sort())
   })
 })

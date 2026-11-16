@@ -18,7 +18,9 @@ import type { BasisInfo } from '@/lib/csat/map/v5/basis'
 import { BASES, BASIS_LABEL, BASIS_TABLE, MIN_ITEMS, parseCell, scoreTarget, TASKS, taskOf, tasksOf, type Basis, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
 import { EXAM_KIND_LABEL, type ExamKind } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
-import { BASELINE, methodsForCell, methodOf, type MethodId, type PlanChoice } from '@/lib/csat/map/v5/plan'
+import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
+import { BANK_NOTE, itemsOf, lessonsOf, PASSAGE_BAND_LABEL, typeLabel, type BankOffer, type WeekTask } from '@/lib/csat/map/v5/bank'
+import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswerString, readSheetDraft, reviewGroups, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
@@ -66,6 +68,8 @@ interface Props {
   basis: BasisInfo
   /** 보류 관문이 가린 응답지 — 수와 판정 실패 여부 */
   held: { sheets: number; failed: boolean }
+  /** 교재 은행(S25) — 칸마다 고를 수 있는 교재 · 이번 주에 할 것. 없거나 비면 계획 화면은 지금과 같다 */
+  bank?: BankView | null
 }
 /** 풀고 있는 어휘 확인 — 서버가 준 정답 없는 문항 */
 type CheckRun =
@@ -76,6 +80,7 @@ type Run = (fn: () => Promise<void>) => Promise<void>
 
 export function GoalReachScreen(props: Props) {
   const [view, setView] = useState(props.initial)
+  const [bank, setBank] = useState<BankView | null>(props.bank ?? null)
   const [checks, setChecks] = useState(props.checks)
   const [checkRun, setCheckRun] = useState<CheckRun | null>(null)
   const [basicsImpact, setBasicsImpact] = useState(props.basicsImpact)
@@ -184,9 +189,11 @@ export function GoalReachScreen(props: Props) {
             <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
               onStart={() => startCheck(tool, null)} onQuit={() => skipCheck(tool, checkRun?.cell ?? null)} onSubmit={submitCheck} onMethod={chooseMethod} />))}
           <Plan key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
-            onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice('계획을 저장했어요. 고른 대로 계획해요.') })}
+            bank={bank}
+            onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
+              for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice('계획을 저장했어요. 고른 대로 계획해요.') })}
             onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })}
-            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice('바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요.') })}
+            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice('바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요.') })}
             onKeep={() => run(async () => { const out = await post({ action: 'keep_plan' }); setView(out.view as GoalReachView); track({ name: 'csat_goal_plan_kept', props: { basis: view.basis } }); setNotice('지금 계획 그대로 둘게요.') })} />
           <Checkpoints view={view} busy={busy} onChoose={(cell, dueOn, kind, method) => run(async () => {
             const outcome = view.checkpoints.find((c) => c.cell === cell && c.dueOn === dueOn)?.result.outcome
@@ -686,20 +693,23 @@ function GapList({ view, checksAvailable, busy, onStart, onSkip }: { view: GoalR
   )
 }
 
-function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, onSave, onDone, onRebuild, onKeep }: { view: GoalReachView; hasPlan: boolean; busy: boolean; basicsMethods: BasicsMethod[]; onSave: (choices: PlanChoice[], dailyBasics: boolean) => void; onDone: (cell: CellId, done: boolean) => void; onRebuild: () => void; onKeep: () => void }) {
+function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDone, onRebuild, onKeep }: { view: GoalReachView; hasPlan: boolean; busy: boolean; basicsMethods: BasicsMethod[]; bank: BankView | null; onSave: (choices: PlanChoice[], dailyBasics: boolean) => void; onDone: (cell: CellId, done: boolean) => void; onRebuild: () => void; onKeep: () => void }) {
   const hasPlan = hadPlan || view.planFrozen
   // 굳은 계획에서 주기가 끝난 줄은 지난 주의 기록으로만 남는다 — 고치는 표에는 열려 있는 줄만 둔다
   const lines = view.lines.filter((l) => !l.closed)
-  const [draft, setDraft] = useState<Record<string, { method: MethodId; itemsPerWeek: number; included: boolean }>>(() => Object.fromEntries(view.lines.map((l) => [l.cell, { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }])))
+  const [draft, setDraft] = useState<Record<string, PlanDraftLine>>(() => Object.fromEntries(view.lines.map((l) => [l.cell, { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included, product: l.product ?? null }])))
+  const offers = bank?.offers ?? {}
+  const anyBank = lines.some((l) => (offers[l.cell]?.length ?? 0) > 0 || l.product)
   // 짧은 확인에서 방법을 골랐으면 기초 줄이 켜진 채로 시작한다(아직 저장한 계획이 없을 때도)
   const [basics, setBasics] = useState((view.alloc ? view.alloc.basicsMinutes > 0 : false) || (!hadPlan && !view.planFrozen && basicsMethods.length > 0))
   if (!view.alloc || (lines.length === 0 && !view.planChange && view.alloc.weeks.every((w) => w.cells.length === 0))) return null
   const a = view.alloc
-  const choices = (): PlanChoice[] => lines.map((l, i) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }; return { cell: l.cell, method: d.method, itemsPerWeek: d.itemsPerWeek, included: d.included, priority: i } })
+  const choices = (): PlanChoice[] => lines.map((l, i) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included, product: l.product ?? null }; return { cell: l.cell, method: d.method, itemsPerWeek: d.itemsPerWeek, included: d.included, priority: i, ...(d.product ? { product: d.product } : {}) } })
   return (
     <section className={`${box} mt-6`} aria-labelledby="plan-h" data-testid="plan">
       <h2 id="plan-h" className="text-lg font-semibold">계획</h2>
-      <p className="mt-1 text-[var(--t2)]">분량은 예측이 아니라 계획을 짜려고 정한 시작값이에요(한 칸에 주당 {BASELINE.itemsPerWeek}문항 · {BASELINE.weeksPerCell}주 뒤 점검에서 시작). 연습은 앱 밖에서 해요. 방법과 분량은 바꿀 수 있고, 고른 대로 계획해요.{hasPlan ? ' 저장한 계획은 내가 고치기 전에는 바뀌지 않아요 — 응답지를 넣거나 주가 바뀌어도 그대로예요.' : ''}</p>
+      {bank?.week && <WeekTasks tasks={bank.week} />}
+      <p className="mt-1 text-[var(--t2)]">분량은 예측이 아니라 계획을 짜려고 정한 시작값이에요(한 칸에 주당 {BASELINE.itemsPerWeek}문항 · {BASELINE.weeksPerCell}주 뒤 점검에서 시작). 연습은 앱 밖에서 해요.{anyBank ? ' 교재를 놓은 줄은 그 교재의 꼭지를 앱에서 풀어요.' : ''} 방법과 분량은 바꿀 수 있고, 고른 대로 계획해요.{hasPlan ? ' 저장한 계획은 내가 고치기 전에는 바뀌지 않아요 — 응답지를 넣거나 주가 바뀌어도 그대로예요.' : ''}</p>
       {view.planChange && (
         <div role="status" className="mt-3 rounded-md border border-[var(--bd)] p-3" data-testid="plan-change">
           <h3 className="font-semibold">{view.planChange.added.length + view.planChange.removed.length > 0 ? '채울 칸이 바뀌었어요' : '목표가 바뀌었어요'} — 계획을 고칠까요?</h3>
@@ -716,13 +726,13 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, onSave, onDone, onR
         </div>)}
       {lines.length > 0 && <table className="mt-3 w-full text-left">
         <thead><tr className="text-[var(--t2)]"><th scope="col" className="py-1 pr-3 font-normal">넣기</th><th scope="col" className="pr-3 font-normal">채울 칸</th><th scope="col" className="pr-3 font-normal">방법</th><th scope="col" className="pr-3 font-normal">자료</th><th scope="col" className="pr-3 font-normal">주당 문항</th><th scope="col" className="font-normal">확인</th></tr></thead>
-        <tbody>{lines.map((l) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included }; const set = (p: Partial<typeof d>) => setDraft((prev) => ({ ...prev, [l.cell]: { ...d, ...p } })); return (
+        <tbody>{lines.map((l) => { const d = draft[l.cell] ?? { method: l.method, itemsPerWeek: l.itemsPerWeek, included: l.included, product: l.product ?? null }; const set = (p: Partial<typeof d>) => setDraft((prev) => ({ ...prev, [l.cell]: { ...d, ...p } })); return (
           <tr key={l.cell} className="border-t border-[var(--bd)] align-top" data-testid="plan-line" data-cell={l.cell}>
             <td className="py-2 pr-3"><input type="checkbox" className="h-5 w-5" aria-label={`${cellName(l.cell)} 계획에 넣기`} checked={d.included} onChange={(e) => set({ included: e.target.checked })} data-testid={`plan-include-${l.cell}`} /></td>
             <td className="pr-3">{cellName(l.cell)}{isListening(l.cell) && <span className="block text-[var(--t2)]" data-testid="listening-note">듣기 — 앱 밖에서 연습해요. 빼도 돼요.</span>}{a.unplaced.includes(l.cell) && <span className="block text-[var(--danger,#9C3A30)]">지금 시간으로는 배분하지 못했어요</span>}</td>
             <td className="pr-3"><select aria-label={`${cellName(l.cell)} 방법`} className={field} value={d.method} onChange={(e) => set({ method: e.target.value as MethodId })} data-testid={`plan-method-${l.cell}`}>{methodsForCell(l.cell).map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select><span className="block text-[var(--t2)]">{methodOf(d.method).how}</span></td>
-            <td className="pr-3">앱 밖에서(교재는 준비 중)</td>
-            <td className="pr-3"><input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} /></td>
+            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} onPick={(product) => set({ product })} /> : '앱 밖에서(교재는 준비 중)'}</td>
+            <td className="pr-3">{d.product ? <LessonsPerWeek cell={l.cell} pick={d.product} onPick={(product) => set({ product })} /> : <input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} />}</td>
             <td>2주 뒤 점검 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
       </table>}
@@ -748,13 +758,70 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, onSave, onDone, onR
         {hasPlan && view.progress && view.progress.cells.length > 0 && (
           <fieldset className="mt-3" data-testid="progress">
             <legend className="font-semibold">이번 주({view.progress.week}주차) 한 것 표시 — {view.progress.planned}칸 중 {view.progress.done}칸</legend>
-            <div className="mt-1 flex flex-col">{view.progress.cells.map((c) => (
+            <div className="mt-1 flex flex-col">{view.progress.cells.map((c) => c.lessons ? (
+              <p key={c.cell} className="flex min-h-[44px] items-center gap-2" data-testid={`lessons-${c.cell}`} data-done={c.lessons.done} data-planned={c.lessons.planned}>{cellName(c.cell)} — 교재 {c.lessons.planned}꼭지 중 {c.lessons.done}꼭지 마침</p>
+            ) : (
               <label key={c.cell} className="flex min-h-[44px] items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={c.done} disabled={busy} onChange={(e) => onDone(c.cell, e.target.checked)} data-testid={`done-${c.cell}`} /> {cellName(c.cell)}</label>))}</div>
             <p className="text-[var(--t2)]">표시는 진행을 보는 데만 써요. 칸의 상태는 응답지를 넣어야 바뀌어요.</p>
           </fieldset>)}
         {view.replan.length > 0 && <ul className="mt-2 list-disc pl-5" data-testid="replan">{view.replan.map((p) => <li key={p.label}>{p.label}</li>)}</ul>}
       </div>
     </section>
+  )
+}
+
+type PlanDraftLine = { method: MethodId; itemsPerWeek: number; included: boolean; product: ProductPick | null }
+/** 교재 한 줄의 꼬리표 — 사실만(유형 · 문항 수 · 지문 수준) */
+const offerFacts = (o: BankOffer) => `${o.itemTypes.map(typeLabel).join(' · ')} · ${lessonsOf(o)}꼭지 ${itemsOf(o)}문항(꼭지당 ${o.itemsPerLesson}문항 · 약 ${o.lessonMinutes}분) · ${PASSAGE_BAND_LABEL[o.passageBand]}`
+
+/** 계획 줄의 「자료」 — 이 칸에 맞춘 교재가 있으면 넣기/빼기 */
+function Material({ cell, offers, pick, onPick }: { cell: CellId; offers: BankOffer[]; pick: ProductPick | null; onPick: (p: ProductPick | null) => void }) {
+  return (
+    <div data-testid={`plan-material-${cell}`} data-material={pick ? 'bank_product' : 'past_items'}>
+      <p>{pick ? `교재: ${pick.title}` : '앱 밖에서(기출)'}</p>
+      {pick && !offers.some((o) => o.id === pick.id) && <button type="button" className={`${btn} mt-1`} onClick={() => onPick(null)} aria-label={`${cellName(cell)}에서 교재 「${pick.title}」 빼기`} data-testid={`plan-product-remove-${cell}`}>교재 빼기</button>}
+      {offers.map((o) => (
+        <div key={o.id} className="mt-1" data-testid="bank-offer" data-product={o.id}>
+          <p className="text-[var(--t2)]">{o.title} — {offerFacts(o)}</p>
+          {pick?.id === o.id
+            ? <button type="button" className={`${btn} mt-1`} onClick={() => onPick(null)} aria-label={`${cellName(cell)}에서 교재 「${o.title}」 빼기`} data-testid={`plan-product-remove-${cell}`}>교재 빼기</button>
+            : <button type="button" className={`${btn} mt-1`} onClick={() => onPick({ id: o.id, title: o.title, lessonsPerWeek: LESSONS_PER_WEEK.base })} aria-label={`${cellName(cell)}에 교재 「${o.title}」 넣기`} data-testid={`plan-product-add-${cell}`}>이 교재 넣기</button>}
+        </div>))}
+      <p className="mt-1 text-[var(--t2)]" data-testid="bank-note">{BANK_NOTE}</p>
+    </div>
+  )
+}
+/** 교재를 놓은 줄의 분량 — 주당 꼭지 수(문항 수는 꼭지 × 2) */
+function LessonsPerWeek({ cell, pick, onPick }: { cell: CellId; pick: ProductPick; onPick: (p: ProductPick) => void }) {
+  const opts = Array.from({ length: LESSONS_PER_WEEK.max - LESSONS_PER_WEEK.min + 1 }, (_, i) => LESSONS_PER_WEEK.min + i)
+  return (
+    <label className="flex flex-col">
+      <span className="sr-only">{cellName(cell)} 주당 꼭지 수</span>
+      <select className={field} value={pick.lessonsPerWeek} onChange={(e) => onPick({ ...pick, lessonsPerWeek: Number(e.target.value) })} data-testid={`plan-lessons-${cell}`}>{opts.map((n) => <option key={n} value={n}>주 {n}꼭지</option>)}</select>
+      <span className="text-[var(--t2)]">{pick.lessonsPerWeek * LESSON_ITEMS}문항</span>
+    </label>
+  )
+}
+/** 계획 맨 위 「이번 주에 할 것」 — 교재를 놓은 줄이 있을 때만 */
+function WeekTasks({ tasks }: { tasks: WeekTask[] }) {
+  return (
+    <div className="mt-3 rounded-md border border-[var(--bd)] p-3" data-testid="week-tasks" role="group" aria-labelledby="week-tasks-h">
+      <h3 id="week-tasks-h" className="font-semibold">이번 주에 할 것</h3>
+      <ul className="mt-1 flex flex-col gap-2">{tasks.map((t) => t.kind === 'bank' ? (
+        <li key={t.cell} data-testid="week-task" data-kind="bank" data-cell={t.cell}>
+          <p>{cellName(t.cell)} — 교재 「{t.title}」 · 이번 주 {t.perWeek}꼭지 중 {Math.min(t.doneThisWeek, t.perWeek)}꼭지 마침 <span className="text-[var(--t2)]">(전체 {t.total}꼭지 중 {t.finished}꼭지)</span></p>
+          {t.next.length > 0 ? (
+            <ol className="mt-1 flex flex-col gap-1">{t.next.map((n) => (
+              <li key={n.lessonId} className="flex flex-wrap items-center gap-2" data-testid="week-lesson" data-lesson={n.lessonId}>
+                <span>{n.unitNo}단원 {n.lessonNo}꼭지 · {typeLabel(n.itemType)} {n.items}문항 · 약 {n.estMinutes}분</span>
+                <Link className={linkBox} href={`/csat/goal/lesson/${t.productId}/${n.lessonId}`} data-testid="week-lesson-open" aria-label={`${n.unitNo}단원 ${n.lessonNo}꼭지 풀기`}>풀기</Link>
+              </li>))}</ol>
+          ) : <p className="text-[var(--t2)]" data-testid="week-task-done">{t.finished >= t.total ? '이 교재의 꼭지를 모두 마쳤어요.' : '이번 주 꼭지를 다 마쳤어요.'}</p>}
+        </li>
+      ) : (
+        <li key={t.cell} data-testid="week-task" data-kind="outside" data-cell={t.cell}>{cellName(t.cell)} — 앱 밖에서 · {t.itemsPerWeek}문항</li>
+      ))}</ul>
+    </div>
   )
 }
 

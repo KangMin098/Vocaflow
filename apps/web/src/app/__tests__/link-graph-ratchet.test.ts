@@ -41,9 +41,14 @@ const SCRIPT = join(ROOT, 'scripts', 'audit', 'learner-linkgraph.mjs')
  * (`/csat/practice/[slug]` 는 2026-10-09 E11 에서 기출 문항 확인 과제 아래 진입 링크를 달아 목록에서 뺐다.)
  * · `/csat/goal` — 학습지도 v5 「목표까지」. 엔진 스위치(`CSAT_MAP_ENGINE=v5` · 기본 꺼짐) 뒤에 있고, 꺼져 있으면 `/csat` 으로 돌려보낸다.
  *                    **들어오는 링크를 일부러 달지 않았다**(2026-11-15 사용자 결정 — `docs/csat-learner/v5/SWITCH_PLAN.md` §5-1 ㉠ 「링크 없이 주소로만」).
- *                    스위치를 켜고 홈 · 레일에 링크를 달기로 정하면 이 목록에서 뺀다(그때 아래 「허용 목록이 낡지 않았다」 가 알려 준다).
+ *                    2026-11-16(S25) 같은 스위치 뒤의 교재 꼭지 화면(`/csat/goal/lesson/…`)이 「학습지도로 돌아가기」 로 이 주소를 건다 —
+ *                    그래서 링크 그래프로는 고아가 아니게 되어 이 목록에서 뺐다. **스위치 밖에서 들어오는 링크가 없다는 결정은 그대로**이고,
+ *                    그것은 아래 「/csat/goal 로 가는 링크는 학습지도 v5 안에만 있다」 가 지킨다.
  */
-const ALLOWED_ORPHAN_PAGES = ['/csat/goal', '/csat/listening', '/join/[code]']
+const ALLOWED_ORPHAN_PAGES = ['/csat/listening', '/join/[code]']
+/** 학습지도 v5 의 파일 — 이 안에서만 `/csat/goal` 로 가는 링크를 둔다(SWITCH_PLAN §5-1 ㉠) */
+// learner-routes.ts 는 화면 목록(라우트 등록부)이지 링크가 아니다 — 2026-11-15 부터 있던 등록 줄
+const GOAL_AREA = ['apps/web/src/app/(app)/csat/goal/', 'apps/web/src/components/csat/goal/', 'apps/web/src/lib/csat/map/v5/', 'apps/web/src/lib/framework/learner-routes.ts']
 
 /**
  * 앱이 부르지 않는 것이 정상인 API — 손으로/외부에서 부른다.
@@ -109,6 +114,15 @@ describe('링크 그래프 라쳇', () => {
   it('허용 목록이 낡지 않았다 — 이미 링크가 붙은 화면을 계속 예외로 두지 않는다', () => {
     const stale = ALLOWED_ORPHAN_PAGES.filter((r) => !report.orphanLearnerPages.includes(r))
     expect(stale).toEqual([])
+  })
+
+  it('/csat/goal 로 가는 링크는 학습지도 v5 안에만 있다 — 스위치 밖 화면은 이 주소를 걸지 않는다', () => {
+    const files = execFileSync('git', ['ls-files', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => /\.(tsx?|mjs)$/.test(p))
+    // 시험 파일은 주소를 문자열로 다룰 뿐 링크가 아니다 — 화면 · 라이브러리 소스만 본다
+    const outside = files
+      .filter((p) => !GOAL_AREA.some((dir) => p.startsWith(dir)) && !p.includes('/__tests__/'))
+      .filter((p) => /["'`]\/csat\/goal(["'`/?#]|\$\{)/.test(readFileSync(join(ROOT, p), 'utf8')))
+    expect(outside).toEqual([])
   })
 
   it('아무도 안 부르는 API 는 허용 목록뿐이다', () => {

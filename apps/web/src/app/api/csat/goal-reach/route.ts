@@ -20,6 +20,9 @@
 //   POST { action: 'basis', clientKey, basis: g1|g2|kice3, suggested? }      지도의 기준 고르기 · 바꾸기(학습자가 고른다 — 학년을 묻지 않는다)
 //   POST { action: 'basis_goal', clientKey, basis: g1|g2, grade, date, weeklyMinutes }   고1 · 고2 기준의 목표(고3 · 수능은 기존 목표 API)
 //   POST { action: 'place_check' } → 410(닫은 경로 — 문항을 배치하지 않는다)
+//   POST { action: 'lesson_start' | 'lesson_finish', lessonId, explanationOpened? }   교재 꼭지의 시작 · 끝(은행 함수 · 학습자 세션)
+//   POST { action: 'lesson_grade', lessonId, itemId, answer }                       교재 꼭지 문항 채점(bank_grade_item — 판정은 은행 함수 하나)
+//   GET · 'plan' 응답에는 bank(칸마다 고를 수 있는 교재 · 이번 주에 할 것)가 함께 온다. 교재의 풀이는 칸 상태 · 판정에 들어가지 않는다
 // 목표(등급 · 목표일 · 주간 시간)는 기존 PUT /api/csat/diagnosis/map/goal, 답 45개는 기존 POST /api/csat/diagnosis/sessions(flags 포함)을 그대로 쓴다.
 
 import { NextResponse } from 'next/server'
@@ -29,10 +32,19 @@ import { loadCurrentBasis } from '@/lib/csat/map/v5/load'
 import { failure, learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { CheckInputError, loadShortChecksView, skipCheck, startCheck, submitCheck } from '@/lib/csat/map/v5/check-server'
 import { isV5 } from '@/lib/csat/map/v5/engine'
+import { BankInputError, bankClient, lessonFinish, lessonGrade, lessonStart, loadBankView } from '@/lib/csat/map/v5/bank-server'
+import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import type { Basis } from '@/lib/csat/map/v5/definition'
 import { basicsImpactOf, chooseAfterCheck, chooseBasis, chooseCheckMethod, precheckSheet, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+
+/** 화면의 교재 부분 — 계획 단계에서만 읽는다 */
+async function bankOf(view: GoalReachView | undefined, basis: Basis) {
+  return view?.stage === 'ready' ? loadBankView(await bankClient(), basis, view) : null
+}
+const needSession = async () => { const db = await bankClient(); if (!db) throw new BankInputError('로그인 정보를 확인하지 못했어요'); return db }
 
 const off = () => NextResponse.json({ error: '지금은 쓸 수 없는 화면이에요' }, { status: 404 })
 
@@ -43,7 +55,7 @@ export async function GET() {
   try {
     const now = goalNow()
     const { view, data } = await loadGoalReachView(ctx.db, ctx.userId, now)
-    return NextResponse.json({ view, checks: await loadShortChecksView(ctx.db, ctx.userId, now, data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(data, now) }, { headers: { 'cache-control': 'no-store' } })
+    return NextResponse.json({ view, checks: await loadShortChecksView(ctx.db, ctx.userId, now, data.basis.current ?? 'kice3'), basicsImpact: basicsImpactOf(data, now), bank: await bankOf(view, data.basis.current ?? 'kice3') }, { headers: { 'cache-control': 'no-store' } })
   } catch (e) {
     return failure(e)
   }
@@ -60,7 +72,10 @@ export async function POST(req: Request) {
       case 'record_meta': return NextResponse.json(await saveRecordMeta(ctx.db, ctx.userId, body))
       // 본 날짜의 상한은 언제나 실제 오늘이다(시계를 옮긴 화면 확인에서도 미래 날짜는 받지 않는다)
       case 'score_record': return NextResponse.json(await saveScoreRecord(ctx.db, ctx.userId, body, todayKst(new Date())))
-      case 'plan': return NextResponse.json(await savePlan(ctx.db, ctx.userId, body, now))
+      case 'plan': { const out = await savePlan(ctx.db, ctx.userId, body, now); return NextResponse.json({ ...out, bank: await bankOf(out.view, out.view?.basis ?? 'kice3') }) }
+      case 'lesson_start': return NextResponse.json(await lessonStart(await needSession(), body))
+      case 'lesson_grade': return NextResponse.json(await lessonGrade(await needSession(), body))
+      case 'lesson_finish': return NextResponse.json(await lessonFinish(await needSession(), body))
       case 'keep_plan': return NextResponse.json(await keepPlan(ctx.db, ctx.userId, now))
       case 'done': return NextResponse.json(await markDone(ctx.db, ctx.userId, body, now))
       case 'after_check': return NextResponse.json(await chooseAfterCheck(ctx.db, ctx.userId, body, now))
@@ -77,6 +92,7 @@ export async function POST(req: Request) {
     }
   } catch (e) {
     if (e instanceof GoalReachClosedError) return NextResponse.json({ error: e.message, code: 'closed' }, { status: 410 })
+    if (e instanceof BankInputError) return NextResponse.json({ error: e.message }, { status: 400 })
     if (e instanceof CheckInputError) return NextResponse.json({ error: e.message }, { status: 400 })
     if (e instanceof GoalReachInputError) return NextResponse.json({ error: e.message }, { status: 400 })
     return failure(e)

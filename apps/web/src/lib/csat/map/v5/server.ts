@@ -18,7 +18,9 @@ import type { ShortChecksView } from './check-view'
 import { sameSheets, tooEarlySays, type SameSheet } from './sheet-input'
 import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
-import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
+import { LESSONS_PER_WEEK, levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice, type PlanLine } from './plan'
+import { bankClient, loadLessonsDone } from './bank-server'
+import { itemTypesForCell, offerFitsCell, offerOf, type BankOffer } from './bank'
 
 export class GoalReachInputError extends Error {}
 /** 닫은 경로를 부르면 내는 오류 — 라우트가 410 으로 답한다 */
@@ -35,7 +37,7 @@ export { goalNow } from './server-clock'
 
 /** 계획을 고치는 중의 계산 — 저장 직전에만 쓴다. mode: edit = 굳은 줄의 방법 · 분량만 · rebuild = 지금의 채울 칸으로 */
 export interface PlanDraft { choices: PlanChoice[]; dailyBasics: boolean; mode: 'edit' | 'rebuild'; again?: CellId[] }
-function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft): ComposeInput {
+function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lessonsDone: ComposeInput['lessonsDone'] = []): ComposeInput {
   const basis: Basis = data.basis.current ?? 'kice3'
   return {
     asOf, basis, pastBases: data.basis.past,
@@ -60,13 +62,17 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft): Compo
     takenExamIds: data.sessions.map((s) => s.examId),
     done: data.done,
     decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn })),
+    lessonsDone,
   }
 }
 
 /** 화면 한 벌 — 응답지 · 점수 기록 · 계획 · 한 것 표시만 읽는다(문항 풀은 읽지 않는다) */
-export async function loadGoalReachView(db: SupabaseClient, userId: string, now: Date, override?: PlanDraft, labels?: Map<string, string>): Promise<{ view: GoalReachView; data: GoalReachData }> {
+export async function loadGoalReachView(db: SupabaseClient, userId: string, now: Date, override?: PlanDraft, labels?: Map<string, string>, bank?: SupabaseClient | null): Promise<{ view: GoalReachView; data: GoalReachData }> {
   const data = await loadGoalReach(db, userId, labels)
-  return { view: composeGoalReach(inputOf(data, now.toISOString(), override)), data }
+  // 품목을 놓은 줄이 있을 때만 은행의 꼭지 완료를 읽는다(학습자 세션으로) — 진행률에만 들어간다
+  const bankLines: PlanLine[] = (data.plan?.frozen.lines ?? []).filter((l) => l.material === 'bank_product' && l.product)
+  const lessonsDone = bankLines.length ? await loadLessonsDone(bank === undefined ? await bankClient() : bank, bankLines) : []
+  return { view: composeGoalReach(inputOf(data, now.toISOString(), override, lessonsDone)), data }
 }
 
 async function ownSession(db: SupabaseClient, userId: string, sessionId: unknown): Promise<string> {
@@ -128,6 +134,13 @@ function parseChoices(raw: unknown): PlanChoice[] {
     if (c.itemsPerWeek !== undefined) out.itemsPerWeek = intIn(c.itemsPerWeek, 1, 40) ?? undefined
     if (c.included !== undefined) out.included = c.included === true
     if (c.priority !== undefined) out.priority = intIn(c.priority, 0, 999) ?? undefined
+    // 은행 품목 — id 와 주당 꼭지 수만 받는다(제목은 서버가 은행에서 다시 읽는다 · verifyProducts)
+    if (c.product !== undefined && c.product !== null) {
+      const p = obj(c.product)
+      if (typeof p.id !== 'string' || !UUID.test(p.id)) throw new GoalReachInputError('교재 번호 형식이 맞지 않아요')
+      const n = intIn(p.lessonsPerWeek ?? LESSONS_PER_WEEK.base, LESSONS_PER_WEEK.min, LESSONS_PER_WEEK.max)!
+      out.product = { id: p.id.toLowerCase(), title: '', lessonsPerWeek: n }
+    }
     return out
   })
 }
@@ -171,7 +184,8 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
   const data = await loadGoalReach(db, userId)
   const rebuild = b.rebuild === true && data.plan !== null
   // 다시 만들 때는 앞서 고른 방법 · 분량은 잇되 순서는 지금의 채울 칸 순서를 따른다
-  const choices: PlanChoice[] = rebuild ? data.plan!.choices.map((c) => ({ cell: c.cell, method: c.method, itemsPerWeek: c.itemsPerWeek, included: c.included })) : parseChoices(b.choices ?? [])
+  const choices: PlanChoice[] = rebuild ? data.plan!.choices.map((c) => ({ cell: c.cell, method: c.method, itemsPerWeek: c.itemsPerWeek, included: c.included, ...(c.product ? { product: c.product } : {}) })) : parseChoices(b.choices ?? [])
+  if (!rebuild) await verifyProducts(choices, data.basis.current ?? 'kice3')
   const dailyBasics = rebuild ? data.plan!.dailyBasics : b.dailyBasics === true
   const before = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
   const log: Log = []
@@ -181,6 +195,9 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
     if (c.itemsPerWeek !== undefined && c.itemsPerWeek !== p?.itemsPerWeek) log.push({ cell: c.cell, field: 'amount', from: p?.itemsPerWeek ?? null, to: c.itemsPerWeek })
     if (c.included !== undefined && c.included !== (p?.included ?? true)) log.push({ cell: c.cell, field: 'include', from: p?.included ?? true, to: c.included })
     if (c.priority !== undefined && c.priority !== p?.priority) log.push({ cell: c.cell, field: 'order', from: p?.priority ?? null, to: c.priority })
+    // 자료 고르기(교재 넣기 · 빼기 · 주당 꼭지 수) — 선택 기록의 「candidate」 칸에 남긴다
+    const pick = (x: PlanChoice | undefined) => (x?.product ? { material: 'bank_product', id: x.product.id, lessonsPerWeek: x.product.lessonsPerWeek } : { material: 'past_items' })
+    if (JSON.stringify(pick(c)) !== JSON.stringify(pick(p))) log.push({ cell: c.cell, field: 'candidate', from: pick(p), to: pick(c) })
   }
   if (dailyBasics !== (data.plan?.dailyBasics ?? false)) log.push({ cell: null, field: 'daily_basics', from: data.plan?.dailyBasics ?? false, to: dailyBasics })
   if (rebuild) {
@@ -194,6 +211,22 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
     }
   }
   return insertPlan(db, userId, now, { choices, dailyBasics, mode: data.plan && !rebuild ? 'edit' : 'rebuild' }, data.plan ? (rebuild ? 'new_record' : 'learner_edit') : 'initial', b.clientKey, data.plan?.methodHistory ?? {}, log)
+}
+
+/** 고른 품목이 정말 그 칸에 열린 품목인가 — 은행 함수로 다시 읽어 확인하고 제목을 은행의 것으로 채운다(화면이 보낸 제목은 쓰지 않는다) */
+async function verifyProducts(choices: PlanChoice[], basis: Basis): Promise<void> {
+  const picked = choices.filter((c) => c.product)
+  if (!picked.length) return
+  const db = await bankClient()
+  if (!db) throw new GoalReachInputError('교재를 확인하지 못했어요. 잠시 뒤 다시 저장해 주세요')
+  for (const c of picked) {
+    const p = parseCell(c.cell)!
+    const { data, error } = await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: itemTypesForCell(c.cell) })
+    if (error) throw new Error(`교재 목록 읽기 실패: ${error.message}`)
+    const offer = (Array.isArray(data) ? data : []).map((r) => offerOf(r as Record<string, unknown>)).find((o): o is BankOffer => o !== null && o.id === c.product!.id && offerFitsCell(o, basis, c.cell))
+    if (!offer) throw new GoalReachInputError('이 칸에서 고를 수 없는 교재예요')
+    c.product = { ...c.product!, title: offer.title }
+  }
 }
 
 /** 「지금 계획 그대로」 — 채울 칸이 바뀌었다는 알림에 계획을 고치지 않겠다고 답한 것을 기록한다(추가만). 같은 주 · 같은 채울 칸으로는 다시 묻지 않는다 */
@@ -212,6 +245,8 @@ export async function markDone(db: SupabaseClient, userId: string, raw: unknown,
   if (!view.progress || !data.plan) throw new GoalReachInputError('저장한 계획이 먼저 필요해요')
   const line = view.progress.cells.find((c) => c.cell === b.cell)
   if (!line) throw new GoalReachInputError('이번 주 계획에 없는 칸이에요')
+  // 교재를 놓은 줄은 꼭지를 마치면 저절로 센다 — 손으로 표시하지 않는다(같은 것을 두 군데서 묻지 않는다)
+  if (line.lessons) throw new GoalReachInputError('교재를 놓은 줄은 꼭지를 마치면 저절로 표시돼요')
   const { error } = await db.from('csat_goal_done').insert({ user_id: userId, plan_id: data.plan.id, cell: line.cell, week: view.progress.week, done: b.done === true })
   if (error) throw new Error(`한 것 표시 저장 실패: ${error.message}`)
   return { view: (await loadGoalReachView(db, userId, now)).view }

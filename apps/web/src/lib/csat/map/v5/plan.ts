@@ -38,11 +38,29 @@ export const BASELINE = {
   dailyBasicsMinutes: 10,
 } as const
 
+/** 은행 품목을 놓은 줄의 품목(S25 · F1 §3 K4) — 학습지도는 품목의 id · 제목 · 주당 꼭지 수만 적는다 */
+export interface ProductPick { id: string; title: string; lessonsPerWeek: number }
+/** 꼭지 하나의 문항 수(F1 §3 K2) · 주당 꼭지 수의 범위와 기본값 */
+export const LESSON_ITEMS = 2
+export const LESSONS_PER_WEEK = { min: 1, max: 4, base: 4 } as const
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+/** 저장 · 입력에서 온 품목 값을 읽는다 — 형식이 맞지 않으면 null(그 줄은 기출 그대로) */
+export function productPickOf(v: unknown): ProductPick | null {
+  if (!v || typeof v !== 'object') return null
+  const p = v as Record<string, unknown>
+  const n = p.lessonsPerWeek
+  if (typeof p.id !== 'string' || !UUID_RE.test(p.id) || typeof p.title !== 'string' || !p.title.trim() || p.title.length > 200) return null
+  if (typeof n !== 'number' || !Number.isInteger(n) || n < LESSONS_PER_WEEK.min || n > LESSONS_PER_WEEK.max) return null
+  return { id: p.id, title: p.title, lessonsPerWeek: n }
+}
+
 export interface PlanLine {
   cell: CellId
   method: MethodId
-  /** 자료 — 지금은 기출만 연다(교재 연결은 별도 지시) */
-  material: 'past_items'
+  /** 자료 — 기출(앱 밖) 또는 은행 품목(꼭지를 앱에서 푼다) */
+  material: 'past_items' | 'bank_product'
+  /** material = bank_product 일 때만 — 주당 문항 = 주당 꼭지 × 2(LESSON_ITEMS) */
+  product?: ProductPick
   itemsPerWeek: number
   weeks: number
   /** 확인 방법 */
@@ -61,6 +79,8 @@ export interface PlanChoice {
   included?: boolean
   /** 순서를 앞으로 당긴다(작을수록 먼저) */
   priority?: number
+  /** 은행 품목을 놓는다(없으면 기출) */
+  product?: ProductPick
 }
 export interface PlanGoal { targetDate: string; weeklyMinutes: number; dailyBasics: boolean }
 
@@ -72,7 +92,10 @@ export function planLines(order: Pick<GapCell, 'cell'>[], choices: PlanChoice[] 
     const method = ch?.method && methodsForCell(g.cell).some((m) => m.id === ch.method) ? ch.method : 'basic'
     const amount = ch?.itemsPerWeek !== undefined && Number.isInteger(ch.itemsPerWeek) && ch.itemsPerWeek >= 1 && ch.itemsPerWeek <= 40 ? ch.itemsPerWeek : BASELINE.itemsPerWeek
     const included = ch?.included ?? true
-    const changed = method !== 'basic' || amount !== BASELINE.itemsPerWeek || !included || ch?.priority !== undefined
+    const product = ch?.product ? productPickOf(ch.product) : null
+    const changed = method !== 'basic' || amount !== BASELINE.itemsPerWeek || !included || ch?.priority !== undefined || product !== null
+    // 품목을 놓은 줄 — 주당 문항은 주당 꼭지 × 꼭지 문항 수로 정한다(학습자가 문항 수 대신 꼭지 수를 고른다)
+    if (product) return { line: { cell: g.cell, method, material: 'bank_product', product, itemsPerWeek: product.lessonsPerWeek * LESSON_ITEMS, weeks: BASELINE.weeksPerCell, check: 'biweekly', source: 'learner', included }, rank: ch?.priority ?? 1000 + i }
     return { line: { cell: g.cell, method, material: 'past_items', itemsPerWeek: amount, weeks: BASELINE.weeksPerCell, check: 'biweekly', source: changed ? 'learner' : 'baseline', included }, rank: ch?.priority ?? 1000 + i }
   })
   return lines.sort((a, b) => a.rank - b.rank).map((x) => x.line)

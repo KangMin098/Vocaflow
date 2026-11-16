@@ -21,7 +21,7 @@ import type { PoolItem } from './check'
 import { explanationsOf, type ItemExplanation, type SheetWrong } from './explain'
 import { loadFollowupRows } from './explain-load'
 import { countsTowardCells, examKind, g3ListeningCell, hakListeningPlace, isHakExam, trackOfExam, wrongItemsOf, type AnalyzeItem, type ExamInfo, type ExamKind } from './input-only'
-import type { MethodId, PlanChoice } from './plan'
+import { productPickOf, type MethodId, type PlanChoice } from './plan'
 
 type Row = Record<string, unknown>
 const KST = '+09:00'
@@ -328,7 +328,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     exams,
     plan: p ? {
       id: p.id as number, createdAt: String(p.created_at), asOf: String(p.as_of), reason: String(p.reason), goalVersionId: num(p.goal_version_id),
-      choices: lines.filter((l) => l.source === 'learner' && l.closed !== true).map((l) => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}) })),
+      choices: lines.filter((l) => l.source === 'learner' && l.closed !== true).map((l) => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}), ...(l.material === 'bank_product' && productPickOf(l.product) ? { product: productPickOf(l.product)! } : {}) })),
       dailyBasics: alloc?.dailyBasics === true,
       methodHistory: alloc?.methodHistory && typeof alloc.methodHistory === 'object' ? (alloc.methodHistory as Record<string, MethodId[]>) : {},
       frozen: frozenPlanOf({ lines: p.lines, allocation: p.allocation, goalVersionId: num(p.goal_version_id), savedAt: str(alloc?.savedAt) ?? String(p.created_at) }),
