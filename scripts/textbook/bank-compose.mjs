@@ -89,17 +89,25 @@ const { data: prod, error: ep } = await db
   .select('id')
   .single()
 if (ep) throw new Error('bank_product: ' + ep.message)
-for (const u of out.units) {
-  const { data: unit, error: eu } = await db.from('bank_unit').insert({ product_id: prod.id, no: u.no, item_type: u.item_type }).select('id').single()
-  if (eu) throw new Error('bank_unit: ' + eu.message)
-  for (const l of u.lessons) {
-    const { data: lesson, error: el } = await db.from('bank_lesson').insert({ unit_id: unit.id, no: l.no, est_minutes: minutes }).select('id').single()
-    if (el) throw new Error('bank_lesson: ' + el.message)
-    if (!l.items.length) continue
-    const rows = l.items.map((it, i) => ({ lesson_id: lesson.id, pos: i + 1, item_id: it.item_id, item_digest: it.digest }))
-    const { error: ei } = await db.from('bank_lesson_item').insert(rows)
-    if (ei) throw new Error('bank_lesson_item: ' + ei.message)
-  }
+// 층마다 한 번에 넣는다(단원 → 꼭지 → 차례) — 루프 안 단건 쓰기를 만들지 않는다(row-write-budget).
+const { data: unitRows, error: eu } = await db
+  .from('bank_unit')
+  .insert(out.units.map((u) => ({ product_id: prod.id, no: u.no, item_type: u.item_type })))
+  .select('id, no')
+if (eu) throw new Error('bank_unit: ' + eu.message)
+const unitId = new Map(unitRows.map((r) => [r.no, r.id]))
+const { data: lessonRows, error: el } = await db
+  .from('bank_lesson')
+  .insert(out.units.flatMap((u) => u.lessons.map((l) => ({ unit_id: unitId.get(u.no), no: l.no, est_minutes: minutes }))))
+  .select('id, unit_id, no')
+if (el) throw new Error('bank_lesson: ' + el.message)
+const lessonId = new Map(lessonRows.map((r) => [`${r.unit_id}:${r.no}`, r.id]))
+const itemRows = out.units.flatMap((u) =>
+  u.lessons.flatMap((l) => l.items.map((it, i) => ({ lesson_id: lessonId.get(`${unitId.get(u.no)}:${l.no}`), pos: i + 1, item_id: it.item_id, item_digest: it.digest }))),
+)
+if (itemRows.length) {
+  const { error: ei } = await db.from('bank_lesson_item').insert(itemRows)
+  if (ei) throw new Error('bank_lesson_item: ' + ei.message)
 }
 if (OPEN && !out.shortfall.length) {
   const { error: eo } = await db.from('bank_product').update({ state: 'open', opened_at: new Date().toISOString() }).eq('id', prod.id)

@@ -114,11 +114,13 @@ for (let i = 0; i < rows.length; i += 100) {
   written += chunk.length
 }
 const ids = [...new Set(rows.map((r) => r.item_id))]
-for (let i = 0; i < ids.length; i += 200) {
+// 한 실행의 문항은 수백 개 안쪽이다 — 한 번의 update(루프 안 단건 쓰기를 만들지 않는다 · row-write-budget).
+if (ids.length > 400) throw new Error(`문항이 ${ids.length}개 — 한 실행은 400개 안쪽으로 나눈다`)
+if (ids.length) {
   const { error } = await db
     .from('bank_item')
     .update({ state: 'in_review', updated_at: new Date().toISOString() })
-    .in('item_id', ids.slice(i, i + 200))
+    .in('item_id', ids)
     .eq('run_id', RUN)
     .in('state', ['candidate', 'held'])
   if (error) throw new Error('bank_item: ' + error.message)

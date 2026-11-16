@@ -74,9 +74,14 @@ if (!COMMIT) {
   console.log('\n--commit 을 붙이면 상태를 쓴다.')
   process.exit(0)
 }
-for (const c of changes) {
-  const { item_id, ...set } = c
-  const { error: e3 } = await db.from('bank_item').update(set).eq('item_id', item_id).eq('run_id', RUN)
-  if (e3) throw new Error(`bank_item ${item_id}: ${e3.message}`)
+// 한 번에 upsert — 루프 안 단건 쓰기를 만들지 않는다(row-write-budget). 바뀌지 않는 열은 지금 행에서 그대로 싣는다.
+const byId = new Map(bank.map((b) => [b.item_id, b]))
+const upserts = changes.map((c) => {
+  const b = byId.get(c.item_id)
+  return { ...c, source_article_id: b.source_article_id, maker_model: b.maker_model, maker_session: b.maker_session, maker_batch: b.maker_batch, run_id: RUN }
+})
+for (let i = 0; i < upserts.length; i += 200) {
+  const { error: e3 } = await db.from('bank_item').upsert(upserts.slice(i, i + 200), { onConflict: 'item_id' })
+  if (e3) throw new Error(`bank_item: ${e3.message}`)
 }
 console.log(`상태 ${changes.length}건을 썼다.`)
