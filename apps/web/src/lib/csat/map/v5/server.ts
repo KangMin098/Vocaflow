@@ -9,11 +9,13 @@ import 'server-only'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { examLabelOf } from '@/lib/csat/exam-id'
+
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
-import { sameSheets, type SameSheet } from './sheet-input'
+import { sameSheets, tooEarlySays, type SameSheet } from './sheet-input'
 import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice } from './plan'
@@ -225,6 +227,9 @@ export async function precheckSheet(db: SupabaseClient, userId: string, raw: unk
   const b = obj(raw)
   if (typeof b.examId !== 'string' || b.examId.length < 1 || b.examId.length > 20) throw new GoalReachInputError('시험을 골라 주세요')
   if (typeof b.takenAt !== 'string' || !DATE.test(b.takenAt)) throw new GoalReachInputError('본 날짜를 넣어 주세요')
+  // 그 시험이 있기 전 날짜는 받지 않는다(S22) — 까닭을 말한다. 저장은 기존 API 가 하므로 여기(저장 전 확인)에서 막는다
+  const early = tooEarlySays(b.examId, b.takenAt, examLabelOf(b.examId))
+  if (early) throw new GoalReachInputError(early)
   const choices = obj(b.choices)
   const { data: sess, error } = await db.from('csat_dx_session').select('id, created_at').eq('user_id', userId).eq('exam_id', b.examId).eq('taken_at', b.takenAt).order('created_at', { ascending: true }).limit(20)
   if (error) throw new Error(`시험 기록 조회 실패: ${error.message}`)

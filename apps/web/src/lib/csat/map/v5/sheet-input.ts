@@ -62,12 +62,63 @@ export function reviewGroups(choices: Readonly<Record<number, number | null | un
 /** 답을 넣지 않은 문항 번호 */
 export const blankNumbers = (choices: Readonly<Record<number, number | null | undefined>>, from: number, to = 45): number[] => Array.from({ length: to - from + 1 }, (_, i) => i + from).filter((no) => choices[no] == null)
 
+/** 자릿수가 문항 수와 다를 때 하는 말(모자랄 때 · 넘칠 때 · 저장 전 확인이 같은 말을 쓴다 — S22) */
+export const SHIFT_ASK = '한 칸씩 밀렸을 수 있어요 — 몇 번부터인지 확인해 주세요.'
+/** 한꺼번에 넣은 숫자의 수가 문항 수와 다른가 — 다르면 저장 전에 한 번 묻는다 */
+export const bulkMismatch = (read: number | null, want: number): boolean => read !== null && read > 0 && read !== want
+
+/**
+ * 그 시험을 볼 수 있었던 가장 이른 날(S22) — 「실제로 본 날짜」 의 아래 끝.
+ * 회차 id 에서 아는 것은 치른 해와 달까지다(날은 모른다) → 그 달의 1일. 수능은 11월, 모의평가 · 학력평가는 id 의 달.
+ * id 를 읽지 못하면 null(아래 끝을 두지 않는다 — 지어내지 않는다).
+ */
+export function earliestTakenDate(examId: string): string | null {
+  const s = /^(\d{4})[AB]?$/.exec(examId)
+  if (s) return `${Number(s[1]) - 1}-11-01`
+  const m = /^M(\d{2})(\d{2})$/.exec(examId)
+  if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12) return `${2000 + Number(m[1]) - 1}-${m[2]}-01`
+  const h = /^H(\d{2})(\d{2})G[123]$/.exec(examId)
+  if (h && Number(h[2]) >= 1 && Number(h[2]) <= 12) return `${2000 + Number(h[1])}-${h[2]}-01`
+  return null
+}
+/** 본 날짜가 그 시험보다 앞서면 까닭을 말하는 문장, 괜찮으면 null */
+export function tooEarlySays(examId: string, takenAt: string, label?: string | null): string | null {
+  const first = earliestTakenDate(examId)
+  if (!first || !/^\d{4}-\d{2}-\d{2}$/.test(takenAt) || takenAt >= first) return null
+  const [y, mo] = first.split('-').map(Number)
+  return `${label ?? '이 시험'}은 ${y}년 ${mo}월에 치른 시험이에요 — 그보다 앞선 날짜에는 볼 수 없었어요. 「실제로 본 날짜」 를 확인해 주세요.`
+}
+
+/** 넣던 응답지(S22) — 새로 고쳐도 되살리려고 브라우저(이 탭)에만 잠깐 둔다. 서버에는 저장 전까지 아무것도 보내지 않는다 */
+export interface SheetDraft {
+  basis: string; examId: string; scope: 'full' | 'reading'; takenAt: string; takenTime: string
+  choices: Record<number, number | null>; marks: Record<number, string>; seen: Record<number, boolean>
+  marksAsked: boolean; finished: 'yes' | 'no' | ''; through: string; reportScore: string; reportGrade: string; bulkRead: number | null
+}
+export const SHEET_DRAFT_KEY = 'vf.csat-goal.sheet-draft.v1'
+/** 남겨 둘 만한 것이 있는가 — 회차를 골랐거나 답을 하나라도 넣었을 때만 */
+export const draftWorthKeeping = (d: Pick<SheetDraft, 'examId' | 'choices'>): boolean => d.examId !== '' || Object.values(d.choices).some((v) => v !== null && v !== undefined)
+/** 임시 보관 글을 읽는다 — 꼴이 맞지 않거나 다른 기준에서 넣던 것이면 버린다(null) */
+export function readSheetDraft(raw: string | null, basis: string): SheetDraft | null {
+  if (!raw) return null
+  try {
+    const d = JSON.parse(raw) as Partial<SheetDraft>
+    if (!d || typeof d !== 'object' || d.basis !== basis || typeof d.examId !== 'string' || typeof d.choices !== 'object' || d.choices === null) return null
+    const choices: Record<number, number | null> = {}
+    for (const [no, v] of Object.entries(d.choices)) { const n = Number(no); if (Number.isInteger(n) && n >= 1 && n <= 45 && (v === null || (typeof v === 'number' && v >= 1 && v <= 5))) choices[n] = v }
+    const draft: SheetDraft = { basis, examId: d.examId, scope: d.scope === 'reading' ? 'reading' : 'full', takenAt: typeof d.takenAt === 'string' ? d.takenAt : '', takenTime: typeof d.takenTime === 'string' ? d.takenTime : '', choices,
+      marks: d.marks && typeof d.marks === 'object' ? d.marks : {}, seen: d.seen && typeof d.seen === 'object' ? d.seen : {}, marksAsked: d.marksAsked === true, finished: d.finished === 'yes' || d.finished === 'no' ? d.finished : '',
+      through: typeof d.through === 'string' ? d.through : '', reportScore: typeof d.reportScore === 'string' ? d.reportScore : '', reportGrade: typeof d.reportGrade === 'string' ? d.reportGrade : '', bulkRead: typeof d.bulkRead === 'number' ? d.bulkRead : null }
+    return draftWorthKeeping(draft) ? draft : null
+  } catch { return null }
+}
+
 /** 채운 결과를 한 줄로 — 모자라거나 넘치거나 읽지 못한 글자가 있으면 그대로 말한다 */
 export function bulkFillSays(p: ParsedAnswers, want: number, from: number): string {
   if (p.read === 0) return p.skipped.length > 0 ? '답으로 읽을 수 있는 숫자가 없어요. 1~5 와 0(답 없음)만 써 주세요.' : '숫자를 넣어 주세요.'
   const parts = [`${from}번부터 ${p.answers.length}문항을 채웠어요.`]
-  if (p.read < want) parts.push(`숫자가 ${p.read}개라 ${from + p.read}번부터는 그대로예요.`)
-  if (p.read > want) parts.push(`숫자가 ${p.read}개예요 — 뒤의 ${p.read - want}개는 쓰지 않았어요. 자리가 밀리지 않았는지 확인해 주세요.`)
+  if (p.read < want) parts.push(`숫자가 ${p.read}개라 ${from + p.read}번부터는 그대로예요. ${SHIFT_ASK}`)
+  if (p.read > want) parts.push(`숫자가 ${p.read}개예요 — 뒤의 ${p.read - want}개는 쓰지 않았어요. ${SHIFT_ASK}`)
   if (p.skipped.length > 0) parts.push(`답으로 읽지 못한 글자 ${p.skipped.length}개(${[...new Set(p.skipped)].slice(0, 5).join(' ')})는 건너뛰었어요 — 자리가 밀리지 않았는지 확인해 주세요.`)
   return parts.join(' ')
 }

@@ -19,7 +19,7 @@ import { BASES, BASIS_LABEL, BASIS_TABLE, MIN_ITEMS, parseCell, scoreTarget, TAS
 import { EXAM_KIND_LABEL, type ExamKind } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, methodsForCell, methodOf, type MethodId, type PlanChoice } from '@/lib/csat/map/v5/plan'
-import { blankNumbers, bulkFillSays, parseAnswerString, reviewGroups, type SameSheet } from '@/lib/csat/map/v5/sheet-input'
+import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, earliestTakenDate, parseAnswerString, readSheetDraft, reviewGroups, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
@@ -289,6 +289,8 @@ function StarterExams({ basis, exams }: { basis: Basis; exams: ExamOption[] }) {
 type MarkChoice = 'none' | 'guess' | 'timeout'
 function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { view: GoalReachView; sessions: SessionView[]; scoreRecords: ScoreRecordView[]; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void }) {
   const [mode, setMode] = useState<'none' | 'sheet' | 'score'>('none')
+  // 넣던 응답지가 이 탭에 남아 있으면(새로 고침) 응답지 칸을 연 채로 시작한다 — 첫 그림 뒤에 본다(서버가 그린 것과 어긋나지 않게)
+  useEffect(() => { try { if (readSheetDraft(window.sessionStorage.getItem(SHEET_DRAFT_KEY), view.basis)) setMode('sheet') } catch { /* 저장소를 못 쓰는 브라우저 — 되살리지 않을 뿐이다 */ } }, [view.basis])
   const examLabel = useMemo(() => new Map(exams.map((e) => [e.id, e.label])), [exams])
   const rows = [...sessions.map((s) => ({ key: s.id, takenAt: s.takenAt, enteredAt: s.enteredAt, label: examLabel.get(s.examId) ?? s.examId, kind: 'sheet' as const, s, r: null as ScoreRecordView | null })), ...scoreRecords.map((r) => ({ key: r.id, takenAt: r.takenAt, enteredAt: r.enteredAt, label: r.examLabel, kind: 'score' as const, s: null as SessionView | null, r }))].sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt))
   const lastSheet = [...sessions].sort((a, b) => Date.parse(b.takenAt) - Date.parse(a.takenAt))[0]
@@ -307,7 +309,7 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { v
                 {s ? (s.scope === 'full' ? `${s.rawScore ?? '—'}점${s.grade ? ` · ${s.grade}등급` : ''}` : `독해 ${s.readingScore ?? '—'}점`) : `${r!.total !== null ? `${r!.total}점` : '—'}${r!.grade ? ` · ${r!.grade}등급` : ''}`}
                 {s && s.scope === 'full' && s.reportRawScore !== null && s.reportRawScore !== s.rawScore && <span role="note" className="block text-[var(--danger,#9C3A30)]" data-testid="score-mismatch">성적표({s.reportRawScore}점)와 채점 결과가 달라요 — 입력한 답을 확인해 주세요</span>}
               </td>
-              <td className="pr-3">{s ? (s.marksAsked ? `찍음 ${s.guessed} · 시간이 없어 못 풂 ${s.timedOut}${s.seenBefore ? ` · 전에 풀어 본 문항 ${s.seenBefore}` : ''}` : '찍음 여부 모름') : '점수만'}</td>
+              <td className="pr-3">{s ? (s.marksAsked ? `찍음 ${s.guessed} · 시간이 없어 못 풂 ${s.timedOut}${s.seenBefore ? ` · 전에 풀어 본 문항 ${s.seenBefore}` : ''}` : '찍음 여부 모름') : '점수만'}{s && s.unanswered > 0 && <span className="block text-[var(--t2)]" data-testid="record-unanswered">답이 모자란 채 넣음({s.unanswered}문항)</span>}</td>
               <td className="text-[var(--t2)]">{dayText(enteredAt)}</td>
             </tr>))}</tbody>
         </table>
@@ -341,26 +343,37 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { v
 
 function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void }) {
   // 저장 전 확인 — blank = 답을 넣지 않은 문항이 있다 · same = 같은 회차 · 같은 날짜의 기록이 이미 있다
-  const [ask, setAsk] = useState<null | { kind: 'blank'; numbers: number[] } | { kind: 'same'; existing: SameSheet[] }>(null)
+  const [ask, setAsk] = useState<null | { kind: 'shift'; read: number; want: number } | { kind: 'blank'; numbers: number[] } | { kind: 'same'; existing: SameSheet[] }>(null)
+  // 넣던 응답지(이 탭에 잠깐 둔 것) — 이 칸은 누른 뒤에만 그려지므로 처음 값으로 바로 읽어도 된다
+  const [draft0] = useState<SheetDraft | null>(() => { try { return readSheetDraft(window.sessionStorage.getItem(SHEET_DRAFT_KEY), basis) } catch { return null } })
+  const [restored, setRestored] = useState(draft0 !== null)
+  const [bulkRead, setBulkRead] = useState<number | null>(draft0?.bulkRead ?? null)
   const [bulkUsed, setBulkUsed] = useState(false)
   // 같은 내용을 다시 보낼 때는 같은 요청 키를 쓴다 — 첫 요청은 저장됐는데 둘째(딸린 정보)가 실패했을 때, 다시 눌러도 기록이 하나 더 생기지 않는다
   const sent = useRef<{ sig: string; key: string } | null>(null)
-  const [examId, setExamId] = useState('')
-  const [scope, setScope] = useState<'full' | 'reading'>('full')
-  const [takenAt, setTakenAt] = useState('')
-  const [takenTime, setTakenTime] = useState('')
-  const [choices, setChoices] = useState<Record<number, number | null>>({})
-  const [marks, setMarks] = useState<Record<number, MarkChoice>>({})
-  const [seen, setSeen] = useState<Record<number, boolean>>({})
-  const [marksAsked, setMarksAsked] = useState(false)
-  const [finished, setFinished] = useState<'yes' | 'no' | ''>('')
-  const [through, setThrough] = useState('')
-  const [reportScore, setReportScore] = useState('')
-  const [reportGrade, setReportGrade] = useState('')
+  const [examId, setExamId] = useState(draft0?.examId ?? '')
+  const [scope, setScope] = useState<'full' | 'reading'>(draft0?.scope ?? 'full')
+  const [takenAt, setTakenAt] = useState(draft0?.takenAt ?? '')
+  const [takenTime, setTakenTime] = useState(draft0?.takenTime ?? '')
+  const [choices, setChoices] = useState<Record<number, number | null>>(draft0?.choices ?? {})
+  const [marks, setMarks] = useState<Record<number, MarkChoice>>((draft0?.marks ?? {}) as Record<number, MarkChoice>)
+  const [seen, setSeen] = useState<Record<number, boolean>>(draft0?.seen ?? {})
+  const [marksAsked, setMarksAsked] = useState(draft0?.marksAsked ?? false)
+  const [finished, setFinished] = useState<'yes' | 'no' | ''>(draft0?.finished ?? '')
+  const [through, setThrough] = useState(draft0?.through ?? '')
+  const [reportScore, setReportScore] = useState(draft0?.reportScore ?? '')
+  const [reportGrade, setReportGrade] = useState(draft0?.reportGrade ?? '')
   const [bulk, setBulk] = useState('')
   const [bulkNote, setBulkNote] = useState<string | null>(null)
   const groups = useMemo(() => (['suneung', 'mock', 'hak_g3', 'hak_g2', 'hak_g1'] as ExamKind[]).map((k) => ({ kind: k, list: exams.filter((e) => e.kind === k) })).filter((g) => g.list.length > 0), [exams])
   const from = scope === 'reading' ? 18 : 1
+  // 넣는 동안 이 탭에만 잠깐 둔다(새로 고쳐도 되살리려고) — 서버에는 저장 전까지 아무것도 보내지 않는다. 저장되면 지운다
+  useEffect(() => {
+    const d: SheetDraft = { basis, examId, scope, takenAt, takenTime, choices, marks, seen, marksAsked, finished, through, reportScore, reportGrade, bulkRead }
+    try { if (draftWorthKeeping(d)) window.sessionStorage.setItem(SHEET_DRAFT_KEY, JSON.stringify(d)); else window.sessionStorage.removeItem(SHEET_DRAFT_KEY) } catch { /* 저장소를 못 쓰면 되살리지 않을 뿐이다 */ }
+  }, [basis, examId, scope, takenAt, takenTime, choices, marks, seen, marksAsked, finished, through, reportScore, reportGrade, bulkRead])
+  const dropDraft = () => { try { window.sessionStorage.removeItem(SHEET_DRAFT_KEY) } catch { /* 없음 */ } }
+  const clearAll = () => { setExamId(''); setScope('full'); setTakenAt(''); setTakenTime(''); setChoices({}); setMarks({}); setSeen({}); setMarksAsked(false); setFinished(''); setThrough(''); setReportScore(''); setReportGrade(''); setBulk(''); setBulkNote(null); setBulkRead(null); setAsk(null); setRestored(false); dropDraft() }
   /** 그 문항의 답 묶음으로 초점을 옮긴다 — 고른 답이 있으면 그 단추, 없으면 1번 단추(한 문항에 탭 정지점 하나) */
   const focusRow = (no: number) => { if (no < from || no > 45) return; const el = document.querySelector<HTMLElement>(`[data-sheet-row="${no}"] [tabindex="0"]`); el?.focus() }
   const choose = (no: number, c: number | null) => setChoices((p) => ({ ...p, [no]: c }))
@@ -385,12 +398,18 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
     const want = 46 - from, p = parseAnswerString(bulk, want)
     if (p.answers.length > 0) { setBulkUsed(true); setChoices((prev) => { const next = { ...prev }; p.answers.forEach((a, i) => { next[from + i] = a }); return next }) }
     setBulkNote(bulkFillSays(p, want, from))
+    setBulkRead(p.read > 0 ? p.read : null)
   }
   const answered = Array.from({ length: 46 - from }, (_, i) => i + from).filter((no) => (choices[no] ?? null) !== null).length
   const metaOf = () => ({ scope, takenTime: takenTime || null, reportRawScore: reportScore === '' ? null : Number(reportScore), reportGrade: reportGrade === '' ? null : Number(reportGrade), solvedThrough: finished === 'yes' ? 45 : finished === 'no' && through !== '' ? Number(through) : null, marksAsked, seenBefore: Object.entries(seen).filter(([no, v]) => v && Number(no) >= from).map(([no]) => Number(no)) })
   const allChoices = () => { const all: Record<number, number | null> = {}; for (let no = 1; no <= 45; no++) all[no] = no >= from ? choices[no] ?? null : null; return all }
   /** 저장 — skip: 이미 물어본 확인은 다시 묻지 않는다 */
-  const save = (skip: { blank?: boolean } = {}) => run(async () => {
+  const save = (skip: { blank?: boolean; shift?: boolean } = {}) => run(async () => {
+    // 그 시험이 있기 전 날짜는 받지 않는다(서버의 저장 전 확인도 같은 것을 본다)
+    const early = tooEarlySays(examId, takenAt, exams.find((x) => x.id === examId)?.label)
+    if (early) throw new Error(early)
+    // 한꺼번에 넣은 숫자의 수가 문항 수와 다르면 한 칸씩 밀렸을 수 있다 — 저장 전에 한 번 묻는다
+    if (bulkMismatch(bulkRead, 46 - from) && !skip.shift) { setAsk({ kind: 'shift', read: bulkRead!, want: 46 - from }); return }
     const blank = blankNumbers(choices, from)
     if (blank.length > 0 && !skip.blank) { setAsk({ kind: 'blank', numbers: blank }); return }
     const all = allChoices()
@@ -407,18 +426,20 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
     track({ name: 'csat_dx_attempt_saved', props: { ready: Boolean(saved.ready), retake: false, answered: answeredAll } })
     const kind = exams.find((x) => x.id === examId)?.kind
     track({ name: 'csat_goal_sheet_saved', props: { basis, scope, answered: answeredAll, marks_asked: marksAsked, bulk_used: bulkUsed, exam_matches_basis: (kind === 'hak_g1' ? 'g1' : kind === 'hak_g2' ? 'g2' : 'kice3') === basis } })
+    dropDraft()
     reload()
   })
   /** 넣어 둔 기록은 그대로 두고 딸린 정보(끝까지 풀었는지 · 표시를 물었는지 · 성적표 점수 · 전에 풀어 본 문항)만 다시 저장한다. 답은 바꾸지 않는다 */
-  const fixMeta = (sessionId: string) => run(async () => { await post({ action: 'record_meta', sessionId, ...metaOf() }); reload() })
+  const fixMeta = (sessionId: string) => run(async () => { await post({ action: 'record_meta', sessionId, ...metaOf() }); dropDraft(); reload() })
   const submit = (e: FormEvent) => { e.preventDefault(); setAsk(null); void save() }
   return (
     <form onSubmit={submit} className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="sheet-form">
+      {restored && <p role="status" className="mb-3 rounded-md border border-[var(--bd)] p-3" data-testid="sheet-restored">넣던 응답지를 되살렸어요. 아직 저장된 것이 아니에요 — 이 브라우저에만 잠깐 두었던 것이에요. <button type="button" className={`${btn} ml-2`} onClick={clearAll} data-testid="sheet-restored-clear">비우고 새로 넣기</button></p>}
       <p className="text-[var(--t2)]" data-testid="sheet-scope-note">정답과 문항 정보가 있는 수능 · 모의평가 · 학력평가만 응답지로 넣을 수 있어요. {basis === 'kice3' ? '목록에 없는 회차와 사설 모의고사는 「점수만 넣기」 로 넣어 주세요.' : `목록에 없는 회차와 사설 모의고사는 ${BASIS_LABEL[basis]} 기준에서는 넣을 수 없어요.`}</p>
       <div className="mt-3 flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1"><span>회차</span>
           <select className={field} value={examId} onChange={(e) => setExamId(e.target.value)} required data-testid="sheet-exam"><option value="">고르기</option>{groups.map((g) => <optgroup key={g.kind} label={EXAM_KIND_LABEL[g.kind]}>{g.list.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</optgroup>)}</select></label>
-        <label className="flex flex-col gap-1"><span>실제로 본 날짜</span><input className={field} type="date" value={takenAt} onChange={(e) => setTakenAt(e.target.value)} required data-testid="sheet-date" /></label>
+        <label className="flex flex-col gap-1"><span>실제로 본 날짜</span><input className={field} type="date" value={takenAt} min={earliestTakenDate(examId) ?? undefined} onChange={(e) => setTakenAt(e.target.value)} required data-testid="sheet-date" /></label>
         <label className="flex flex-col gap-1"><span>본 시각(선택)</span><input className={field} type="time" value={takenTime} onChange={(e) => setTakenTime(e.target.value)} data-testid="sheet-time" /></label>
         <label className="flex flex-col gap-1"><span>성적표 원점수(선택)</span><input className={`${field} w-24`} type="number" min="0" max="100" value={reportScore} onChange={(e) => setReportScore(e.target.value)} data-testid="sheet-report-score" /></label>
         <label className="flex flex-col gap-1"><span>성적표 등급(선택)</span><input className={`${field} w-20`} type="number" min="1" max="9" value={reportGrade} onChange={(e) => setReportGrade(e.target.value)} /></label>
@@ -474,13 +495,22 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
         <ol className="mt-1 grid grid-cols-2 gap-x-6 gap-y-1 md:grid-cols-3">{reviewGroups(choices, from).map((g) => (
           <li key={g.from} className="flex gap-2 tabular-nums" data-testid="sheet-review-group" data-from={g.from} data-blank={g.blank}><span className="w-16 text-[var(--t2)]">{g.from}~{g.to}번</span><span className="font-semibold tracking-wider">{g.text}</span></li>))}</ol>
       </div>
+      {ask?.kind === 'shift' && (
+        <div role="alertdialog" aria-labelledby="sheet-shift-h" className={`${box} mt-4`} data-testid="sheet-shift" data-read={ask.read} data-want={ask.want}>
+          <h3 id="sheet-shift-h" className="font-semibold">한꺼번에 넣은 숫자가 {ask.read}개예요 — 문항은 {ask.want}개예요</h3>
+          <p className="mt-1">{SHIFT_ASK} 위 「넣은 답 다시 보기」 에서 종이의 답과 다섯 개씩 견줘 보세요.{ask.read < ask.want ? ' 이대로 저장하면 「답이 모자란 채 넣음」 으로 남아요.' : ''}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className={btnMain} disabled={busy} onClick={() => { setAsk(null); window.requestAnimationFrame(() => focusRow(from)) }} data-testid="sheet-shift-back">돌아가서 확인</button>
+            <button type="button" className={btn} disabled={busy} onClick={() => { setAsk(null); void save({ shift: true }) }} data-testid="sheet-shift-save">확인했어요 — 이대로 저장</button>
+          </div>
+        </div>)}
       {ask?.kind === 'blank' && (
         <div role="alertdialog" aria-labelledby="sheet-blank-h" className={`${box} mt-4`} data-testid="sheet-blank">
           <h3 id="sheet-blank-h" className="font-semibold">답을 넣지 않은 문항 {ask.numbers.length}개 — 이대로 저장할까요?</h3>
           <p className="mt-1">{ask.numbers.join(' · ')}번. 답을 넣지 않은 문항은 틀린 것으로 세요. 빠뜨린 것이면 돌아가서 넣어 주세요.</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button type="button" className={btn} disabled={busy} onClick={() => { const first = ask.numbers[0]; setAsk(null); window.requestAnimationFrame(() => focusRow(first)) }} data-testid="sheet-blank-back">돌아가서 넣기</button>
-            <button type="button" className={btnMain} disabled={busy} onClick={() => { setAsk(null); void save({ blank: true }) }} data-testid="sheet-blank-save">이대로 저장</button>
+            <button type="button" className={btnMain} disabled={busy} onClick={() => { setAsk(null); void save({ blank: true, shift: true }) }} data-testid="sheet-blank-save">이대로 저장</button>
           </div>
         </div>)}
       {ask?.kind === 'same' && (
@@ -632,7 +662,7 @@ function GapList({ view, checksAvailable, busy, onStart, onSkip }: { view: GoalR
           {step.toFill.length === 0 ? <p className="mt-1 text-[var(--t2)]">이 등급의 칸은 모두 안정이에요.</p> : (
             <ol className="mt-1 list-decimal pl-6">{step.toFill.map((g) => { const gd = guide.get(g.cell); return (
               <li key={g.cell} className="mt-2" data-testid="gap-cell" data-cell={g.cell}>
-                {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 넘게 맞히는 중' : ''})</span>
+                {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 이상 맞히는 중' : ''})</span>
                 {g.unstable && <span className="block text-[var(--t2)]" data-testid="unstable-cell" data-cell={g.cell}>이 칸은 기준이 아직 불안정해요 — 기준표를 만든 자료에 따라 필요 칸에 들어왔다 나갔다 했어요.</span>}
                 {gd && (
                   <dl className="mt-1 grid grid-cols-1 gap-x-6 gap-y-1 border-l-2 border-[var(--bd)] pl-3 md:grid-cols-[10rem_1fr]" data-testid="guidance" data-lacking={String(gd.lacking)}>
@@ -651,7 +681,7 @@ function GapList({ view, checksAvailable, busy, onStart, onSkip }: { view: GoalR
                   </dl>)}
               </li>) })}</ol>)}
         </div>))}
-      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 배점이 큰 유형 먼저 → 이미 절반 넘게 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — 등급별 응시자 통계에 맞춘 모형의 값이고 실제 학습자로 확인된 것이 아니에요.</p>
+      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 배점이 큰 유형 먼저 → 이미 절반 이상 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — 등급별 응시자 통계에 맞춘 모형의 값이고 실제 학습자로 확인된 것이 아니에요.</p>
     </section>
   )
 }
