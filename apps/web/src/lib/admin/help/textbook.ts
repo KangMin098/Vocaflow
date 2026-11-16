@@ -58,6 +58,42 @@ export const TBP_HELP: HelpRegistry = {
           { title: '문항 계획과 검수', detail: '유형별 문항과 보충 계획, 검수 드레인 결과를 펼쳐 확인합니다. DB 적재는 각 드레인의 절차와 재실행 조건을 따릅니다.' },
         ],
       },
+      // 2026-11-16 S25 — 교재 은행 뼈대(F1). 화면은 아직 없다 — 운영 절차의 정본으로 여기에 둔다(AGENTS.md ②).
+      '교재 은행': {
+        diagrams: [{ kind: 'flow', caption: '은행에 들어가는 길', nodes: [{ label: '후보', says: '형식 관문을 지난 문항 · 만든 쪽 기록' }, { label: '역할별 검수', says: '출제자는 다른 모델이 가림 풀이' }, { label: '들임', says: '일곱 조건 · 지금 판이 같을 때만' }, { label: '품목', says: '단원 · 꼭지 · 문항 차례' }] }],
+        summary: '은행의 문항은 **bank_item.state = admitted 이고 들인 판이 지금 문항과 같은 것**뿐입니다. 기존 csat_dcp_items(83만)는 테스트 데이터로 보고 은행이 읽지 않습니다(지우지 않음). 학습자는 bank_products_for · bank_product_outline · bank_lesson_items · bank_grade_item · bank_lesson_start/finish · bank_progress 함수로만 닿습니다.',
+        steps: [
+          { title: '들어가는 조건 일곱', detail: '① 원글 원천 적격(csat_source_is_eligible) ② 원글이 자체 작성(source = original) ③ 형식 관문(checkDrainItem — item-drain-import 가 후보 행을 만들 때 통과) ④ 만든 쪽(모델 · 세션) 기록 ⑤ 지금 판에서 세 역할(setter · analyst · tutor) 모두 pass ⑥ 출제자는 만든 쪽과 **다른 모델**이 정답을 가린 채 먼저 풀고 고른 답 = 정답 ⑦ 세 역할이 서로 다른 세션 · 만든 세션은 검수하지 않음. 판정은 bank-item-sync.mjs 하나가 합니다(packages/library-pipeline/src/textbook/bank-gate.ts).' },
+          { title: '문항이 바뀌면', detail: '들인 판(admitted_digest = bank_item_digest(payload, answer_key))이 지금 문항과 다르면 읽는 함수가 그 문항을 내지 않고 채점도 거절합니다. 고친 문항은 세 역할을 다시 받고 sync 를 다시 돌립니다.' },
+        ],
+        drain: {
+          what: '시범 자리의 글 → 문항 → 역할별 검수 → 상태 → 품목. 실제 데이터로 돌리는 것은 시범 생산(S26) 승인 뒤입니다. 걸음마다의 명령은 vocaflow-csat-redesign-20261114/_f/BANK_RUNBOOK.md.',
+          prerequisites: [
+            '마이그레이션 20261116150000~150300(개발 DB 적용됨 · 되돌리기 _rollback_ 파일)',
+            '실행 id 하나(--run · 글자 · 숫자 · 하이픈) — 모든 bank_* 행에 적혀 격리 · 되돌리기의 열쇠가 됩니다',
+          ],
+          procedure: [
+            { title: '① 문항 제작', detail: 'item-drain-export.mjs --type <유형> --band <밴드> --articles <글 id 목록> → 에이전트가 채움 → item-drain-import.mjs ... --commit --bank-run <id> --maker-model claude --maker-session <세션>. 후보 행(candidate)이 함께 생깁니다. 재실행 안전: 이미 있는 (유형, 글)은 건너뜁니다.' },
+            { title: '② 역할별 청크', detail: 'bank-review-export.mjs --run <id> — 역할마다 다른 파일 · 출제자는 가림판(chunk-NN.setter.blind.json). 읽기만 합니다.' },
+            { title: '③ 출제자 두 걸음', detail: '가림 답(chunk-NN.setter.blind.out.json) → bank-review-reveal.mjs 가 정답을 붙인 chunk-NN.setter.json 을 엽니다(가림 답이 잠깁니다 · 이미 연 청크는 덮지 않음) → 같은 세션이 판정. Codex 쪽은 bank-codex-review.mjs(기본 미리보기 · --execute 가 있어야 부름 · 검수 드레인 실행으로만).' },
+            { title: '④ 적재 · 판정', detail: 'bank-review-import.mjs --run <id> --commit(거른 사유를 모두 찍습니다 · upsert 라 재실행 안전) → bank-item-sync.mjs --run <id> --commit(같은 입력이면 같은 상태).' },
+            { title: '⑤ 품목 엮기', detail: 'bank-compose.mjs --spec <자리 명세> [--commit] [--open] — admitted · 판 일치 문항에서 단원(유형 하나) × 꼭지 × 문항, 같은 글 두 번 없음. 모자라면 open 하지 않습니다. 같은 (run, 자리, 판)은 다시 엮지 않습니다.' },
+          ],
+          verify: [
+            'bank-smoke.mjs --commit — 합성 행으로 ①~⑤ 를 끝까지 돌리고 스스로 치웁니다(2026-11-16 10/10).',
+            'bank-db-smoke.sql — 학습자 함수의 접근 규칙(꼭지에 없는 문항 채점 거절 · 다른 학습자 진행 못 읽음 · 정답이 채점 전에 안 나감 · 바뀐 문항 거절). 끝에 예외로 되돌립니다.',
+          ],
+          recovery: [
+            '실행 하나를 되돌리기: bank_product(run_id) 삭제(단원 · 꼭지 · 차례는 함께 지워짐) → bank_item(run_id) 삭제. 새 문항(csat_dcp_items) · 검수 행의 삭제는 따로 승인 — 지우지 않아도 은행은 읽지 않습니다.',
+            '표 자체는 _rollback_20261116150300 → 150200 → 150100 → 150000 차례.',
+          ],
+        },
+        cautions: [
+          'bank_item 의 상태를 손으로 admitted 로 쓰지 않습니다 — 판정자는 bank-item-sync.mjs 하나입니다.',
+          '기존 3인 검수 드레인(item-review-drain-*)은 그대로 돕니다. 그 기록에는 모델 · 세션이 없어 은행 관문을 통과하지 못합니다.',
+          '자동 Codex 리뷰는 없습니다(2026-10-10). bank-codex-review.mjs 는 사람이나 작업 세션이 명시적으로 부르는 검수 드레인 실행입니다.',
+        ],
+      },
     },
     screen: {
       summary:
