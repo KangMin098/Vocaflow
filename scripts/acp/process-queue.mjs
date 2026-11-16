@@ -175,6 +175,19 @@ async function main() {
   const onlyFeeds = (arg('feed') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
 
   /**
+   * `--articles <파일>` — 글 id 목록(JSON 배열 또는 한 줄에 하나)으로 좁힌다(교재 은행 시범 · S25b).
+   * 없으면 예전과 같다. ⚠️ 이 큐는 `compose_batch_id is null` 인 글만 본다 — 자체 작성 글(source='original')은
+   * 배치가 있어 여기서 집히지 않는다. 자체 작성 글은 `scripts/compose/drain-process.mjs --articles` 로 올린다.
+   */
+  const onlyArticles = (() => {
+  const i = process.argv.indexOf('--articles')
+  if (i < 0) return null
+  const raw = fs.readFileSync(process.argv[i + 1], 'utf8').trim()
+  const ids = raw.startsWith('[') ? JSON.parse(raw) : raw.split(/\s+/)
+  return new Set(ids.map(String).filter(Boolean))
+})()
+
+  /**
    * `--narrative` — **사람이 나오고 말을 하는 글만 처리한다.**
    *
    * 실측 2026-09-06: Gutenberg 수확 36,635편 중 **33,052편이 `article_v_level` 없이**
@@ -198,6 +211,7 @@ async function main() {
       .is('compose_batch_id', null)
     if (onlySources.length) q = q.in('source', onlySources)
     if (onlyFeeds.length) q = q.in('feed_id', onlyFeeds)
+    if (onlyArticles) q = q.in('id', [...onlyArticles])
     if (fitOnly) q = q.gt('csat_fit->>pass', '0')
     return q.order('created_at', { ascending: true }).order('id', { ascending: true })
   })

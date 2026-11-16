@@ -1,0 +1,151 @@
+// packages/library-pipeline/src/textbook/bank-gate.test.ts
+import { describe, expect, it } from 'vitest'
+import {
+  blindPayload,
+  composeBankProduct,
+  judgeBankItem,
+  passageBand,
+  rejectBankReviewRow,
+  stableOrder,
+  type BankCandidate,
+  type BankJudgeInput,
+  type BankReviewRow,
+} from './bank-gate'
+
+const D = 'a'.repeat(64)
+const D2 = 'b'.repeat(64)
+const review = (persona: string, over: Partial<BankReviewRow> = {}): BankReviewRow => ({
+  persona,
+  verdict: 'pass',
+  checked: ['근거 확인'],
+  reviewer_model: persona === 'analyst' ? 'claude' : 'codex',
+  reviewer_session: `s-${persona}`,
+  blind_answer: persona === 'setter' ? 3 : null,
+  reviewed_digest: D,
+  ...over,
+})
+const base = (over: Partial<BankJudgeInput> = {}): BankJudgeInput => ({
+  sourceEligible: true,
+  sourceOriginal: true,
+  formatPass: true,
+  maker: { model: 'claude', session: 's-make' },
+  answer: 3,
+  currentDigest: D,
+  reviews: [review('setter'), review('analyst'), review('tutor')],
+  ...over,
+})
+
+describe('judgeBankItem — 일곱 조건', () => {
+  it('모두 참이면 admitted', () => {
+    const j = judgeBankItem(base())
+    expect(j.state).toBe('admitted')
+    expect(Object.values(j.conditions).every(Boolean)).toBe(true)
+  })
+  it('① 원천 부적격 → rejected', () => {
+    const j = judgeBankItem(base({ sourceEligible: false }))
+    expect(j.state).toBe('rejected')
+    expect(j.conditions[1]).toBe(false)
+  })
+  it('② 자체 작성이 아님 → rejected', () => {
+    expect(judgeBankItem(base({ sourceOriginal: false })).state).toBe('rejected')
+  })
+  it('③ 형식 관문 실패 → rejected', () => {
+    expect(judgeBankItem(base({ formatPass: false })).state).toBe('rejected')
+  })
+  it('④ 만든 쪽 기록 없음 → held', () => {
+    const j = judgeBankItem(base({ maker: { model: 'claude', session: '' } }))
+    expect(j.state).toBe('held')
+    expect(j.conditions[4]).toBe(false)
+  })
+  it('⑤ 한 역할이 revise → held · fail → rejected · 덜 봄 → in_review', () => {
+    expect(judgeBankItem(base({ reviews: [review('setter'), review('analyst', { verdict: 'revise' }), review('tutor')] })).state).toBe('held')
+    expect(judgeBankItem(base({ reviews: [review('setter'), review('analyst'), review('tutor', { verdict: 'fail' })] })).state).toBe('rejected')
+    expect(judgeBankItem(base({ reviews: [review('setter'), review('analyst')] })).state).toBe('in_review')
+  })
+  it('⑥ 가림 답이 정답과 다르면 rejected · 출제자가 만든 쪽과 같은 모델이면 admitted 아님', () => {
+    expect(judgeBankItem(base({ reviews: [review('setter', { blind_answer: 2 }), review('analyst'), review('tutor')] })).state).toBe('rejected')
+    const same = judgeBankItem(base({ reviews: [review('setter', { reviewer_model: 'claude' }), review('analyst'), review('tutor')] }))
+    expect(same.state).toBe('held')
+    expect(same.conditions[6]).toBe(false)
+  })
+  it('⑦ 세 역할의 세션이 겹치거나 만든 세션이면 admitted 아님', () => {
+    const dup = judgeBankItem(base({ reviews: [review('setter'), review('analyst', { reviewer_session: 's-setter' }), review('tutor')] }))
+    expect(dup.state).toBe('held')
+    expect(dup.conditions[7]).toBe(false)
+    const maker = judgeBankItem(base({ reviews: [review('setter'), review('analyst', { reviewer_session: 's-make' }), review('tutor')] }))
+    expect(maker.conditions[7]).toBe(false)
+  })
+  it('문항이 바뀌면(판이 다르면) 옛 판정은 세지 않는다 → in_review', () => {
+    const j = judgeBankItem(base({ currentDigest: D2 }))
+    expect(j.state).toBe('in_review')
+    expect(j.reasons.some((r) => r.startsWith('stale_or_unknown_reviews'))).toBe(true)
+  })
+})
+
+describe('rejectBankReviewRow', () => {
+  const maker = { model: 'claude', session: 's-make' }
+  it('정상 행은 받는다', () => {
+    expect(rejectBankReviewRow(review('setter'), maker)).toBeNull()
+    expect(rejectBankReviewRow(review('analyst'), maker)).toBeNull()
+  })
+  it('빈 모델 · 세션 · 만든 세션 · 도장 pass · 가림 답 없음 · 같은 모델 출제자 · 판 없음을 거른다', () => {
+    expect(rejectBankReviewRow(review('tutor', { reviewer_model: '' }), maker)).toBe('reviewer_model_missing')
+    expect(rejectBankReviewRow(review('tutor', { reviewer_session: '' }), maker)).toBe('reviewer_session_missing')
+    expect(rejectBankReviewRow(review('tutor', { reviewer_session: 's-make' }), maker)).toBe('reviewer_is_maker_session')
+    expect(rejectBankReviewRow(review('tutor', { checked: [] }), maker)).toBe('pass_without_checked')
+    expect(rejectBankReviewRow(review('setter', { blind_answer: null }), maker)).toBe('setter_blind_answer_missing')
+    expect(rejectBankReviewRow(review('setter', { reviewer_model: 'claude' }), maker)).toBe('setter_same_model_as_maker')
+    expect(rejectBankReviewRow(review('tutor', { reviewed_digest: null }), maker)).toBe('digest_missing')
+    expect(rejectBankReviewRow(review('nobody'), maker)).toMatch(/^persona_unknown/)
+  })
+})
+
+describe('blindPayload', () => {
+  it('정답 · 해설을 지운다', () => {
+    const p = blindPayload({ passage: 'x', choices: ['a'], answer: 2, rationale_ko: 'r', explanation_ko: 'e' })
+    expect(p).toEqual({ passage: 'x', choices: ['a'] })
+  })
+})
+
+const cands = (type: string, n: number, articlePrefix = type): BankCandidate[] =>
+  Array.from({ length: n }, (_, i) => ({ item_id: `${type}-${i}`, type, article_id: `${articlePrefix}-a${i}`, digest: D }))
+
+describe('composeBankProduct', () => {
+  const spec = { unitTypes: ['topic', 'main_point'], lessonsPerUnit: 4, itemsPerLesson: 2, seed: 'S' }
+  it('2 단원 × 4 꼭지 × 2 문항 = 16 · 같은 글 되풀이 없음', () => {
+    const out = composeBankProduct(spec, [...cands('topic', 12), ...cands('main_point', 12)])
+    expect(out.shortfall).toEqual([])
+    expect(out.articleIds).toHaveLength(16)
+    expect(new Set(out.articleIds).size).toBe(16)
+    expect(out.units.map((u) => u.item_type)).toEqual(['topic', 'main_point'])
+  })
+  it('결정론 — 입력 순서가 달라도 같은 결과', () => {
+    const a = [...cands('topic', 12), ...cands('main_point', 12)]
+    const x = composeBankProduct(spec, a)
+    const y = composeBankProduct(spec, [...a].reverse())
+    expect(x).toEqual(y)
+  })
+  it('같은 글에서 나온 두 유형의 문항이 한 품목에 둘 다 들어가지 않는다', () => {
+    const shared: BankCandidate[] = [...cands('topic', 10, 'g'), ...cands('main_point', 10, 'g')]
+    const out = composeBankProduct(spec, shared)
+    expect(new Set(out.articleIds).size).toBe(out.articleIds.length)
+    expect(out.shortfall.length).toBeGreaterThan(0)
+  })
+  it('모자라면 채우지 않고 shortfall 에 적는다 · 다른 자리가 쓴 글을 뺀다', () => {
+    const out = composeBankProduct({ ...spec, excludeArticles: new Set(['topic-a0', 'topic-a1']) }, [...cands('topic', 8), ...cands('main_point', 8)])
+    expect(out.shortfall).toEqual([{ unit: 1, item_type: 'topic', need: 8, have: 6 }])
+    expect(out.articleIds).not.toContain('topic-a0')
+  })
+})
+
+describe('stableOrder · passageBand', () => {
+  it('씨앗이 같으면 같은 차례', () => {
+    expect(stableOrder(['a', 'b', 'c'], (x) => x, 's')).toEqual(stableOrder(['c', 'a', 'b'], (x) => x, 's'))
+  })
+  it('기준 범위로 아래 · 범위 안 · 위', () => {
+    expect(passageBand('g1', [2.0, 2.1, 2.2]).band).toBe('below')
+    expect(passageBand('kice3', [3.0, 3.1, 3.3]).band).toBe('in')
+    expect(passageBand('kice3', [3.6, 3.7]).band).toBe('above')
+    expect(passageBand('g1', []).median).toBeNull()
+  })
+})
