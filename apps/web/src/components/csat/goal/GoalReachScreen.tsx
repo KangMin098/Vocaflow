@@ -19,7 +19,7 @@ import { BASES, BASIS_LABEL, BASIS_TABLE, MIN_ITEMS, parseCell, scoreTarget, TAS
 import { EXAM_KIND_LABEL, type ExamKind } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, methodsForCell, methodOf, type MethodId, type PlanChoice } from '@/lib/csat/map/v5/plan'
-import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, earliestTakenDate, parseAnswerString, readSheetDraft, reviewGroups, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
+import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswerString, readSheetDraft, reviewGroups, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
@@ -439,7 +439,7 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
       <div className="mt-3 flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1"><span>회차</span>
           <select className={field} value={examId} onChange={(e) => setExamId(e.target.value)} required data-testid="sheet-exam"><option value="">고르기</option>{groups.map((g) => <optgroup key={g.kind} label={EXAM_KIND_LABEL[g.kind]}>{g.list.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</optgroup>)}</select></label>
-        <label className="flex flex-col gap-1"><span>실제로 본 날짜</span><input className={field} type="date" value={takenAt} min={earliestTakenDate(examId) ?? undefined} onChange={(e) => setTakenAt(e.target.value)} required data-testid="sheet-date" /></label>
+        <label className="flex flex-col gap-1"><span>실제로 본 날짜</span><input className={field} type="date" value={takenAt} onChange={(e) => setTakenAt(e.target.value)} required data-testid="sheet-date" /></label>
         <label className="flex flex-col gap-1"><span>본 시각(선택)</span><input className={field} type="time" value={takenTime} onChange={(e) => setTakenTime(e.target.value)} data-testid="sheet-time" /></label>
         <label className="flex flex-col gap-1"><span>성적표 원점수(선택)</span><input className={`${field} w-24`} type="number" min="0" max="100" value={reportScore} onChange={(e) => setReportScore(e.target.value)} data-testid="sheet-report-score" /></label>
         <label className="flex flex-col gap-1"><span>성적표 등급(선택)</span><input className={`${field} w-20`} type="number" min="1" max="9" value={reportGrade} onChange={(e) => setReportGrade(e.target.value)} /></label>
