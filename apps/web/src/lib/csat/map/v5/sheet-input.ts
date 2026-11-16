@@ -3,6 +3,8 @@
 // 응답지 입력을 줄이는 순수 함수(S13 §1-3) — 답 45개를 하나씩 누르지 않고 숫자열로 넣는다.
 // 여기서는 글자를 답으로 바꾸기만 한다. 채점 · 저장은 기존 경로 그대로다(화면이 고른 답을 그대로 보낸다).
 
+import { parseExamId } from '@/lib/csat/exam-id'
+
 /** 숫자열에서 「답 없음」 으로 읽는 글자 */
 const BLANK = new Set(['0', '-', '.', '_', 'x', 'X'])
 
@@ -73,13 +75,8 @@ export const bulkMismatch = (read: number | null, want: number): boolean => read
  * id 를 읽지 못하면 null(아래 끝을 두지 않는다 — 지어내지 않는다).
  */
 export function earliestTakenDate(examId: string): string | null {
-  const s = /^(\d{4})[AB]?$/.exec(examId)
-  if (s) return `${Number(s[1]) - 1}-11-01`
-  const m = /^M(\d{2})(\d{2})$/.exec(examId)
-  if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12) return `${2000 + Number(m[1]) - 1}-${m[2]}-01`
-  const h = /^H(\d{2})(\d{2})G[123]$/.exec(examId)
-  if (h && Number(h[2]) >= 1 && Number(h[2]) <= 12) return `${2000 + Number(h[1])}-${h[2]}-01`
-  return null
+  const p = parseExamId(examId)
+  return p ? `${p.examYear}-${String(p.month).padStart(2, '0')}-01` : null
 }
 /** 본 날짜가 그 시험보다 앞서면 까닭을 말하는 문장, 괜찮으면 null */
 export function tooEarlySays(examId: string, takenAt: string, label?: string | null): string | null {
