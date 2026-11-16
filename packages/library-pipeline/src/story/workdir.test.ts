@@ -128,6 +128,7 @@ describe('export — 원자적 생성 · 재실행 no-op · 덮기 거부', () =
       expect(exportedTask.submission_checklist).toHaveLength(7)
       expect(exportedTask.submission_checklist.every((item: string) => exportedTask.instructions.includes(item))).toBe(true)
       expect(exportedTask.submission_checklist.join('\n')).toContain('전편을 통독')
+      expect(exportedTask.submission_checklist.join('\n')).toContain('고친 문장의 앞뒤 두 문장을 함께 다시 읽기')
       expect(exportedTask.submission_checklist.join('\n')).toContain('gloss 풀이 주석')
       expect(exportedTask.submission_checklist.join('\n')).toContain('방향·범위·정도')
     }

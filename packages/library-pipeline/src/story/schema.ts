@@ -469,6 +469,7 @@ export const ReviewArtifactSchema = z
     review_time_precision: z.literal('day').optional(),
     external_source_sha256: Sha256.optional(),
     recommendations: z.array(Text).optional(),
+    method: Text.optional(),
   })
   .strict()
 

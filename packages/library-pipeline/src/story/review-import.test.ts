@@ -17,6 +17,8 @@ describe('external review import preserves assessments', () => {
     expect(parsed.issues).toEqual(raw.issues)
     expect(parsed.verdict).toBe(verdict)
     expect(parsed.recommendations).toEqual(raw.recommendations)
+    const method = 'Read the complete revision and compare its changes with the earlier independent review.'
+    expect(ReviewArtifactSchema.parse({ ...raw, method }).method).toBe(method)
     const edition = EditionArtifactSchema.parse({ ...fixture('story-b1.edition.out'), review_profile: 'reader-interest-v1' })
     expect(requiredChecks(edition)).toContain('clue_preservation')
     expect(parsed.checks.some(check => check.check === 'clue_preservation')).toBe(false)
