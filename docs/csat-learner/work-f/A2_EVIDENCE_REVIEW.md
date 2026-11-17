@@ -149,3 +149,39 @@
 - 학습자 화면은 바뀌지 않는다(published 중 최신 판만 읽는다). 원인 확인 행도 지금은 그대로 열려 있다.
 
 > ⚠ **발행되면 이 304문항에 묶인 원인 확인 행 240(열린 것 223)이 닫힌다.** `csat_cause_probe.analysis_version` 이 지금 발행 판본에 묶여 있고, 화면은 판본이 같을 때만 연다. 발행 전에 사용자 결정이 필요하다 — 닫힘을 감수하든지, 새 판본에 맞춘 행을 새로 만들든지. 트랙 A 요청 R-6(`work-f-data/requests/research.md`).
+
+## 10. 새 판에 독립 검수를 붙이면 무슨 일이 생기나 — DB 함수 조사 (2026-11-17 · 조회만)
+
+`pg_trigger` · `pg_get_functiondef` 로 `csat_item_analyses` · `csat_analysis_reviews` · `csat_independent_reviews` · `csat_review_runs` 의 트리거와 그 함수를 모두 읽었다. `csat_item_analyses.status` 를 바꾸는 함수도 public 스키마 전체에서 찾았다.
+
+| 트리거 / 함수 | 언제 | 하는 일 | 새 판(in_review)에 검수를 붙이면 |
+|---|---|---|---|
+| `csat_demote_on_review_change` | `csat_analysis_reviews` 행 INSERT · UPDATE · DELETE 뒤 | **그 리뷰가 달린 분석 id 하나**만, 서로 다른 페르소나 pass 가 3 미만이고 그 행이 published 이면 in_review 로 내린다 | 새 판 id 는 published 가 아니라 아무 일 없다. 발행 판은 다른 id 라 건드리지 않는다 |
+| `csat_hold_on_review_withdraw` | `csat_independent_reviews` 행 DELETE · UPDATE 뒤(pass 가 철회될 때만) | 그 분석 id 가 published 학평이면 in_review 로 | INSERT 에는 반응하지 않는다. 철회해도 대상은 그 분석 id 뿐 |
+| `csat_independent_review_stamp` | `csat_independent_reviews` INSERT · UPDATE 앞 | 원문 · 정답 · 분석 · 단위 해시와 시각을 박제 | 상태를 바꾸지 않는다 |
+| `csat_review_run_check` · `csat_chart_review_run_guard` | `csat_review_runs` INSERT 앞 | 블라인드 순서 · 재검수 부모 · 공유 지문 노출 검사 | 상태를 바꾸지 않는다 |
+| `csat_guard_published` | `csat_item_analyses` INSERT · UPDATE(status 등) 앞 | **status 가 published 로 바뀔 때만** 검사한다. 평가원은 3 페르소나 pass, 학평은 유효 독립 검수 3 · 단위 해시 · 도표 이미지가 없으면 거부 | 문지기일 뿐 스스로 발행하지 않는다 |
+| `csat_hold_on_analysis_change` | `csat_item_analyses` UPDATE 앞 | published 학평 분석의 내용이 바뀌면 in_review 로 | 새 판 insert 와 무관 |
+| `csat_hold_on_item_change` · `csat_visual_head_guard` | `csat_items` 원문 · 도표 이미지 head 변경 | 그 문항의 published 분석을 모두 in_review 로 | 검수와 무관하다 — **문항 원문을 고치면(예: H1906G1#32 선지 정정) 발행 판이 내려간다** |
+| `csat_publish_hakpyeong(p_analyses)` | 사람이 부를 때만(review-drain `publish`) | 받은 분석 id 를 published 로 UPDATE(게이트가 판정) | **자동 호출 없음** |
+
+**결론**
+- **자동 발행은 없다.** 3 pass 가 모여도 status 는 그대로다. 발행은 `review-drain.mjs publish`(학평 · csat_publish_hakpyeong) 또는 평가원 적재기의 UPDATE 로만 일어난다.
+- **발행 판 강등도 없다.** 검수 행에 반응하는 트리거는 모두 그 검수가 달린 분석 id 하나만 대상으로 한다.
+
+**남는 위험(자동이 아니라 사람이 부를 때)**
+1. `review-drain.mjs publish` 를 `--items` 없이 부르면 **학평의 미발행 최신 판 전부**를 집는다(`latestHakpyeong` · status ≠ published). 새 판에 3 pass 가 모인 뒤라면 그대로 발행되고 원인 확인 행이 닫힌다. 반드시 `--items` 로 범위를 정해 부른다. 지금도 이미 3 pass 인 미발행 판(H1803G1#29 · H1806G2#27)이 이 경로로 발행될 수 있다.
+2. `review-drain.mjs export` 를 `--items` 없이 부르면 작업 F 새 판 186(학평)이 다른 대기 판과 함께 검수 청크에 섞인다. 섞여도 위험은 아니고 검수량만 는다.
+3. 학평 문항 원문(`csat_items`)을 고치면 발행 판이 in_review 로 내려간다(`csat_hold_on_item_change`). A-4 의 H1906G1#32 선지 정정은 그 문항에 발행 판이 없어 영향이 없다.
+
+## 11. major 묶음 독립 검수 입력 (2026-11-17 · 파일만)
+
+- 대상: 새 판 가운데 major 고침(L3 작업 메모 · C2 방어 문장 · C4 틀 문장 · E1 잘린 인용)이 든 **114문항**(학평 111 · 평가원 3).
+- 사전 검사: `review-drain.mjs precheck --items <111>`(읽기만) — **실패 0**.
+- 입력: `D:/workspace/work-f-data/research/a2/review-input/`
+  - `rchunk-a2fix-20261117T1300-001~014.json`: 학평 111문항 · 14청크. 기존 review-drain 청크 형식(`analysis_id · item_id · version · need`)이다. 같은 지문의 장문 문항은 같은 청크에 넣었다.
+  - `kice-major.json`: 평가원 3문항(2014B#26 · 2015#35 · 2018#29). 평가원은 독립 검수 드레인이 없다. 기존 경로는 csat_analysis_reviews 3 페르소나다.
+  - `index.json` · `README.md`
+- 만든 도구: `scripts/csat/work-f/a2-review-input.mjs`(조회만).
+- 필요한 검수: 114 × 3 = **342건**. 검수 주체는 분석 작성자(`work-f-a2-newver-20261117`)와 달라야 한다. 이 문항들의 옛 판을 검수하며 정답을 이미 본 실행 id 는 블라인드에 쓸 수 없다 — 새 실행 id 를 쓴다.
+- 발행은 하지 않는다. 검수가 끝나도 `publish --items` 는 사용자 결정 뒤다(원인 확인 행 닫힘 · §8-1).
