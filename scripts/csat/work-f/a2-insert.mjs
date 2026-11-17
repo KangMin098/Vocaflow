@@ -14,7 +14,7 @@
 //     「검수 소견이 틀로 찍혔다」 규칙만은 예외로 센다 — 이 새 판의 reviews 는 기계 재검사 기록이고, 발행 전 독립 검수가 따로 붙는다
 //   · 이미 같은 analyst_run 으로 들어간 문항은 건너뛴다(재실행 안전)
 //
-// 실행(저장소 루트): node scripts/csat/work-f/a2-insert.mjs [--root D:/workspace/work-f-data/research/a2/new-version] [--commit]
+// 실행(저장소 루트): node scripts/csat/work-f/a2-insert.mjs [--root D:/workspace/work-f-data/research/a2/new-version] [--source a2-fix-20261117] [--commit]
 // 출력: <root>/insert-report.json(미리보기 · 실제 넣은 행 id)
 
 import { execFileSync } from 'node:child_process'
@@ -28,6 +28,9 @@ const argv = process.argv.slice(2)
 const ri = argv.indexOf('--root')
 const ROOT = path.resolve(ri >= 0 ? argv[ri + 1] : 'D:/workspace/work-f-data/research/a2/new-version')
 const COMMIT = argv.includes('--commit')
+const si = argv.indexOf('--source')
+// 묶음 표지 — 1차 a2-fix-20261117 · 2차(독립 검수 revise 반영) a2-fix2-20261117
+const SOURCE = si >= 0 ? argv[si + 1] : 'a2-fix-20261117'
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 const ENV_FILE = path.join(REPO, 'apps/web/.env.local')
 
@@ -89,7 +92,11 @@ for (const { set, file, a } of rows) {
   const maxV = Math.max(0, ...mine.map((r) => r.version))
   const pubV = Math.max(0, ...mine.filter((r) => r.status === 'published').map((r) => r.version))
   if (mine.some((r) => r.analyst_run === a.analyst_run)) { skipped.push({ item_id: a.item_id, reason: '같은 analyst_run 행이 이미 있다(재실행)' }); continue }
-  if (pubV !== a.base_version) { skipped.push({ item_id: a.item_id, reason: `발행 판본이 바뀌었다(파일 v${a.base_version} · 지금 v${pubV})` }); continue }
+  // 1차 새 판은 발행 판을 바탕으로(base_kind 없음 · 지금 최신 발행이 base 여야), 2차는 1차 새 판을 바탕으로 만들었다
+  // (base_kind 'latest' · 그 뒤로 더 새 행이 생기지 않았어야 — 누가 그사이 다른 판을 넣었으면 그 판을 보지 못한 채 덮는 셈이다)
+  if (a.base_kind === 'latest') {
+    if (maxV !== a.base_version) { skipped.push({ item_id: a.item_id, reason: `바탕 판 뒤에 새 판이 생겼다(파일 v${a.base_version} · 지금 최대 v${maxV})` }); continue }
+  } else if (pubV !== a.base_version) { skipped.push({ item_id: a.item_id, reason: `발행 판본이 바뀌었다(파일 v${a.base_version} · 지금 v${pubV})` }); continue }
   if (set === 'hakpyeong' && units.get(a.item_id)?.units_hash !== a.units_hash) { skipped.push({ item_id: a.item_id, reason: '근거 단위 목록이 바뀌었다' }); continue }
   plan.push({
     set, file,
@@ -97,7 +104,7 @@ for (const { set, file, a } of rows) {
       item_id: a.item_id,
       version: maxV + 1,
       status: 'in_review',
-      source: 'a2-fix-20261117', // 이 묶음을 찾는 표지(다른 교정 묶음과 같은 방식)
+      source: SOURCE, // 이 묶음을 찾는 표지(다른 교정 묶음과 같은 방식)
       analyst_run: a.analyst_run,
       measured_ability: a.measured_ability,
       design_intent: a.design_intent,

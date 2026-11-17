@@ -182,7 +182,7 @@ if (RULE_SCAN) {
     byRule[h.rule].items.add(h.item_id)
   }
   const summary = Object.fromEntries(Object.entries(byRule).map(([k, v]) => [k, { hits: v.hits, items: v.items.size }]))
-  const outFile = path.join(OUT, 'rule-scan.json')
+  const outFile = path.join(OUT, opt('scan-name', 'rule-scan.json'))
   fs.writeFileSync(outFile, JSON.stringify({ population: ids.length, fingerprint, summary, hits }, null, 2))
   console.log('규칙별 후보:', JSON.stringify(summary))
   console.log(`→ ${outFile}`)

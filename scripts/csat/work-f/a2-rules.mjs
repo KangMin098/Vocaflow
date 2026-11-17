@@ -11,6 +11,12 @@
 //   cut      E1  quote 가 밑줄 · 번호 표지 바로 앞에서 잘려 핵심 낱말이 빠짐
 //   long     L2  학습자 칸의 한 문장이 200자 초과
 //   jargon   L1  설명 없는 전문 용어(확정 결함에 나온 낱말 목록)
+//   ── 2라운드(새 판 독립 검수 revise 에서 나온 모양 · 2026-11-17) ──
+//   defend        X1  검수 반론에 답하는 방어 문장(「~라는 주장은 아니다」 「~만으로 기각하지 않는다」 「규칙으로 삼지 않는다」)
+//   trap_negate   C5  함정 이름을 how_to_reject 가 스스로 부정(trap 「첫 등장 위반」 인데 「첫 등장 … 금지하지 않는다」)
+//   vocab_template X1 장문 어휘 출제 의도의 틀 문구(「나머지 넷은 뜻이 생소하거나 상식과 어긋나 보이게」 · 「생소한 어휘 오답 유인」)
+//   quote_marker  E1  정답이 아닌 선지 번호 표지(① · (a))만 든 정답 근거 인용 — 화면 강조가 다른 선지를 가리킨다
+//   set_leak      H2  장문 세트의 다른 문항(어휘 42번 등)의 정답을 이 문항 해설이 말함
 
 const LEARNER_FIELDS = (a) => {
   const out = []
@@ -56,6 +62,12 @@ export const TEMPLATE_WHY = /근거 단위와 극성이 반대이므로|근거 �
 // L1 — 확정 결함에 나온 설명 없는 용어(괄호 풀이가 바로 붙어 있으면 결함이 아니다)
 export const JARGON = ['극성', '총론', '각론', '화행', '환언', '귀결', '통사', '유비', '환유', '임자', '전칭', '진릿값', '분열문', '층위', '후치수식', '대동사', '선행어', '머리 명사', '한정어', '정관사구']
 
+// 「지문은 ~을 주장하지 않는다」는 내용 판단이라 정당하다 — 그 꼴은 넣지 않는다(눈 확인 2026-11-17)
+export const DEFEND = /(라는 주장은 아니|규칙은 아니|규칙이 아니|규칙으로 삼지 않|규칙으로 만들지 않|만으로 (?:기각|배제|틀리)지 않|이유만으로 배제하지 않|무조건 (?:금지|배제)하지 않|금지하지 않는다|금지되지(?:는)? 않|필수 규칙)/
+export const VOCAB_TEMPLATE = /생소하거나 상식과 어긋나|생소한 어휘 오답 유인/
+const CIRC = ['①', '②', '③', '④', '⑤']
+const LETTER = ['(a)', '(b)', '(c)', '(d)', '(e)']
+
 /** 문항 기록(a2-sample 의 record 모양) → 규칙별 후보 */
 export function ruleHits(rec) {
   const a = rec.analysis ?? {}
@@ -88,6 +100,35 @@ export function ruleHits(rec) {
   for (const { where, t } of fields) {
     for (const s of sentencesKo(t)) if (s.length > 200) { add('long', 'L2', where, s.trim(), `${s.length}자`); break }
   }
+  // ── 2라운드 규칙 ──
+  for (const { where, t } of fields) {
+    if (where.endsWith('.trap')) continue
+    // how_to_reject 의 양보 문장은 concede(C2)가 이미 잡는다 — 같은 문장을 두 규칙으로 세지 않는다
+    for (const s of sentencesKo(t)) if (DEFEND.test(s) && !(where.endsWith('.how_to_reject') && CONCEDE.test(s))) add('defend', 'X1', where, s.trim(), '검수 반론에 답하는 방어 문장')
+  }
+  for (const c of a.choice_analysis ?? []) {
+    if (c.verdict !== 'distractor' || !c.trap || typeof c.how_to_reject !== 'string') continue
+    // 라벨의 첫 낱말을 그대로 정규식에 넣는다 — 라벨에 괄호 · 기호가 섞여 있어(「독립분사구문(other…」) 이스케이프한다
+    const core = String(c.trap).split(/[\s·-]/)[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    // 「지문 밖 상식」 의 「지문」 처럼 흔한 첫 낱말은 「지문은 … 않는다」 같은 정상 배제 문장에 걸린다 — 라벨 전체의 앞 두 낱말 · 양보 표현만 본다
+    const head = String(c.trap).split(/\s/).slice(0, 2).join(' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    if (core.length >= 2 && new RegExp(`(${head}|${core}(?:[^.]{0,10}))[^.]{0,25}(만으로|무조건|금지하지 않|기각하지 않)`).test(c.how_to_reject)) add('trap_negate', 'C5', `choice_analysis[n=${c.n}].how_to_reject`, c.how_to_reject, `trap 「${c.trap}」 을 배제 근거가 부정`)
+  }
+  for (const [where, t] of [['design_intent', a.design_intent], ...((a.difficulty?.drivers ?? []).map((d, i) => [`difficulty.drivers[${i + 1}]`, d]))]) {
+    if (typeof t === 'string' && VOCAB_TEMPLATE.test(t)) add('vocab_template', 'X1', where, t, '장문 어휘 틀 문구')
+  }
+  if (typeof q === 'string' && q.trim() && ['R-VOCAB', 'R-GRAMMAR', 'X-VOCAB', 'R-REFER', 'X-REFER'].includes(rec.type_id)) {
+    const ans = rec.answers?.length ? rec.answers : rec.answer != null ? [rec.answer] : []
+    const marks = [...CIRC, ...LETTER].filter((m) => q.includes(m))
+    const own = ans.flatMap((n) => [CIRC[n - 1], LETTER[n - 1]])
+    if (marks.length && !marks.some((m) => own.includes(m))) add('quote_marker', 'E1', 'answer_locus.quote', q, `인용 속 표지 ${marks.join('')} · 정답 ${ans.join(',')}`)
+  }
+  if (rec.no === 41 || (rec.no >= 43 && rec.no <= 45)) {
+    for (const { where, t } of fields) {
+      if (/\([a-e]\)\s*[A-Za-z-]+[^.]{0,40}(부적절|어색한 낱말|공유 어휘|어휘 문항)/.test(t)) add('set_leak', 'H2', where, t.slice(0, 200), '같은 지문 다른 문항(어휘) 정답을 말함')
+    }
+  }
+
   const seen = new Set()
   for (const { where, t } of fields) {
     for (const w of JARGON) {
