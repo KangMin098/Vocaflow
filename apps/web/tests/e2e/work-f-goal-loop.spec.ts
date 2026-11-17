@@ -355,10 +355,14 @@ test.describe('B-2 2단계(실제 시각의 서버)', () => {
       await check(L, '8 두 주 뒤에도 교재 진행이 보인다(E2E-B-4)', async () => {
         expect(state!.lessonDone, '1단계에서 꼭지를 마치지 못했다').toBe(true)
         const paused = page.getByTestId('week-paused')
-        if (await paused.isVisible().catch(() => false)) {
+        const pausedShown = await paused.isVisible().catch(() => false)
+        const cpBank = page.locator(`[data-testid="checkpoint"][data-cell="${state!.bankCell}"] [data-testid="checkpoint-bank"]`)
+        // 어느 쪽이 실제로 화면에 나왔는지 남긴다(2라운드 — 리드 요청)
+        record(L, '8 (기록) 화면에 나온 것', true, `week-paused ${pausedShown ? '보임' : '없음'} · checkpoint-bank ${(await cpBank.isVisible().catch(() => false)) ? '보임' : '없음'} · week-tasks ${(await page.getByTestId('week-tasks').isVisible().catch(() => false)) ? '보임' : '없음'} — ${((await paused.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 160)}`)
+        if (pausedShown) {
           await expect(paused.locator(`[data-cell="${state!.bankCell}"]`)).toContainText('2주가 지나 이 칸을 점검할 때예요')
           await expect(paused).toContainText(/중 1꼭지 마침/)
-          await expect(page.locator(`[data-testid="checkpoint"][data-cell="${state!.bankCell}"] [data-testid="checkpoint-bank"]`)).toContainText(/중 1꼭지 마침/)
+          await expect(cpBank).toContainText(/중 1꼭지 마침/)
         } else {
           await expect(page.getByTestId('week-tasks').locator('[data-kind="bank"]')).toContainText(/중 1꼭지\)/)
         }
