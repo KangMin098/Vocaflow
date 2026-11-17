@@ -83,6 +83,7 @@ export const TBP_HELP: HelpRegistry = {
           ],
           verify: [
             'bank-smoke.mjs --commit — 합성 행으로 ①~⑤ 를 끝까지 돌리고 스스로 치웁니다(2026-11-16 10/10 · S27 고침 뒤에도 10/10).',
+            'bank-grade-direct-smoke.sql — 직접 채점의 문(은행 밖 문항 · 꼭지에 없는 문항 · 못 든 문항 · 판이 바뀐 문항 · 닫힌 품목 · 비로그인 거절 · 정답은 채점 뒤에만). 끝에 예외로 되돌립니다(2026-11-17 기대값 그대로).',
             'bank-db-smoke.sql — 학습자 함수의 접근 규칙(꼭지에 없는 문항 채점 거절 · 다른 학습자 진행 못 읽음 · 정답이 채점 전에 안 나감 · 바뀐 문항 거절). 끝에 예외로 되돌립니다.',
           ],
           recovery: [
@@ -94,7 +95,7 @@ export const TBP_HELP: HelpRegistry = {
           'bank_item 의 상태를 손으로 admitted 로 쓰지 않습니다 — 판정자는 bank-item-sync.mjs 하나입니다.',
           '고쳐서 다시 받는 줄은 **지문을 고치지 못합니다.** 검수자가 지문 자체(사실 · 인과 · 끊긴 결말)를 지적한 문항은 선지를 고쳐도 held 로 남을 수 있습니다(시범 2026-11-16: revise 의 다수가 지문 지적). 그런 문항은 changed:false 로 두고 억지로 고치지 않습니다.',
           '시범(pilot-20261116)에서 Codex 가 쓴 판정 일부는 지적문의 한글이 ? 로 깨진 채 DB 에 있습니다(판정 값은 온전). 목록: 조율 폴더 _f/pilot/garbled-reviews.json. 고치지 않았습니다.',
-          '**대기 글에서 만든 문항(원장 길)은 은행에 들어가고 품목으로 엮이지만 학습자 채점에서 막힙니다** — grade_dcp_item 이 csat_source_is_gradeable(글 상태 준비/발행 + 적격 판정 행)을 묻습니다. 그 함수를 고치기 전에는 대기 글이 든 품목을 open 하지 않습니다(2026-11-17 S31).',
+          '은행 문항은 bank_grade_item 이 직접 채점합니다(20261117173000 · S32) — 열린 품목의 그 꼭지에 실린 · 지금 판의 은행 문항에만 열립니다. 그래서 대기 글에서 만든 문항(원장 길)이 든 품목도 열 수 있습니다. grade_dcp_item · csat_source_is_gradeable 은 그대로라, 같은 문항을 은행 밖의 길(일반 연습)로는 풀 수 없습니다. 시험: scripts/textbook/bank-grade-direct-smoke.sql(끝에 되돌림).',
           '--maker-model 은 claude 또는 codex 로만 적습니다. 다른 글자(예: 모델 판 이름)를 적으면 검수 내보내기가 맡을 모델을 뒤집어 적재가 48건을 모두 거릅니다(S31 실측).',
           '기존 3인 검수 드레인(item-review-drain-*)은 그대로 돕니다. 그 기록에는 모델 · 세션이 없어 은행 관문을 통과하지 못합니다.',
           '자동 Codex 리뷰는 없습니다(2026-10-10). bank-codex-review.mjs 는 사람이나 작업 세션이 명시적으로 부르는 검수 드레인 실행입니다.',
