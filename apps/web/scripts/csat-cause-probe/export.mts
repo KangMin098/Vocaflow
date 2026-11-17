@@ -17,7 +17,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { arg, serviceDb, writeJson } from '../csat-lecture/env.mts'
 import { byIdChunks, keysetAll } from '../csat-lecture/keyset.mts'
-import { buildProbeSet, CLOSED_KINDS, PROBE_KINDS, type ProbeKind, type ProbeSet, type ProbeSource } from '../../src/lib/csat/cause-probe/build'
+import { buildProbeSet, CLOSED_KINDS, PROBE_KINDS, SCREEN_MISMATCH_REASON, type ProbeKind, type ProbeSet, type ProbeSource } from '../../src/lib/csat/cause-probe/build'
 import { splitSentences } from '../../src/lib/csat/passage-skeleton'
 
 if (!arg('out')) throw new Error('--out 이 필요하다')
@@ -69,6 +69,16 @@ const sentencesOf = (id: string): string[] => {
   return splitSentences(p).map((r) => p.slice(r.start, r.end).trim()).filter(Boolean)
 }
 
+// probe-7 — 글 채우기에 넘기는 문장 번호가 화면 문장 지도(passage-skeleton 의 splitSentences(passage) — 구운 골격과 같은 함수)와 같은가.
+// 문장 단위 표에서 온 목록만 다를 수 있다. 삽입 표시 「( ① )」 와 공백은 빼고 문장마다 앞 40자를 견준다
+const screenNorm = (x: string) => x.replace(/[(（]\s*[①②③④⑤]\s*[)）]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40)
+const matchesScreen = (id: string, ss: string[]): boolean => {
+  if (sentenceSource.get(id) !== 'units') return true
+  const p = items.get(id)?.passage ?? ''
+  const screen = splitSentences(p).map((r) => p.slice(r.start, r.end).trim()).filter(Boolean)
+  return screen.length === ss.length && ss.every((x, i) => screenNorm(x) === screenNorm(screen[i]))
+}
+
 // 사전 뜻 — 필수 낱말(과 간단한 굴절 후보)만 읽는다. 뜻 후보 전체를 넘긴다(문맥 뜻은 글 채우기가 고른다)
 const forms = (w: string) => { const x = w.toLowerCase().trim(); return [x, x.replace(/ies$/, 'y'), x.replace(/es$/, ''), x.replace(/s$/, ''), x.replace(/ed$/, ''), x.replace(/d$/, ''), x.replace(/ing$/, ''), x.replace(/ing$/, 'e'), x.replace(/ly$/, '')] }
 const want = new Set<string>()
@@ -95,6 +105,7 @@ for (const [id, a] of [...latest.entries()].sort(([x], [y]) => x.localeCompare(y
     distractors: (a.choice_analysis ?? []).filter((c) => c?.n != null && c.verdict !== 'correct').map((c) => ({ n: c.n!, whyTempting: c.why_tempting ?? null, howToReject: c.how_to_reject ?? null })),
     meaningOf,
   }
+  src.sentencesMatchScreen = matchesScreen(id, src.sentences)
   sets.set(id, { ...buildProbeSet(src), typeId: it.type_id })
 }
 const list = [...sets.values()]
@@ -117,6 +128,7 @@ for (const k of PROBE_KINDS) {
   }
   cov[k] = { made, share: Number((made / total).toFixed(4)), ready, skip_reasons: reasons, by_type: byType }
 }
+cov.screen_mismatch = list.filter((s) => s.skipped.some((x) => x.reason === SCREEN_MISMATCH_REASON) || s.hintSkip === SCREEN_MISMATCH_REASON).length
 cov.at_least_one = list.filter((s) => s.minis.length >= 1).length
 cov.none = list.filter((s) => s.minis.length === 0).length
 cov.hints = {

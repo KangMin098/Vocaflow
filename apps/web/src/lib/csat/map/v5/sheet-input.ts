@@ -86,6 +86,19 @@ export function tooEarlySays(examId: string, takenAt: string, label?: string | n
   return `${label ?? '이 시험'} — ${y}년 ${mo}월에 치른 시험이에요. 그보다 앞선 날짜에는 볼 수 없었어요. 「실제로 본 날짜」 를 확인해 주세요.`
 }
 
+/** 서울 날짜(YYYY-MM-DD) — 계산 기준 시각(ISO)에서. 시각은 부르는 쪽이 준다 */
+export const seoulDay = (iso: string): string | null => {
+  const t = Date.parse(iso)
+  return Number.isNaN(t) ? null : new Date(t + 9 * 3_600_000).toISOString().slice(0, 10)
+}
+/** 본 날짜가 오늘(계산 기준 시각의 서울 날짜)보다 뒤면 까닭을 말하는 문장, 괜찮으면 null(작업 F · E2E-B-3 — 전에는 「입력 형식이 맞지 않아요」 만 보였다) */
+export function tooLateSays(takenAt: string, nowIso: string): string | null {
+  const today = seoulDay(nowIso)
+  if (!today || !/^\d{4}-\d{2}-\d{2}$/.test(takenAt) || takenAt <= today) return null
+  const [y, m, d] = takenAt.split('-').map(Number)
+  return `본 날짜(${y}년 ${m}월 ${d}일)가 오늘보다 뒤예요. 시험을 실제로 본 날을 넣어 주세요.`
+}
+
 /** 넣던 응답지(S22) — 새로 고쳐도 되살리려고 브라우저(이 탭)에만 잠깐 둔다. 서버에는 저장 전까지 아무것도 보내지 않는다 */
 export interface SheetDraft {
   basis: string; examId: string; scope: 'full' | 'reading'; takenAt: string; takenTime: string
