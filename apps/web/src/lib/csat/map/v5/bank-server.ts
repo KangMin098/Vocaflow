@@ -77,7 +77,8 @@ export async function loadBankView(db: SupabaseClient | null, basis: Basis, view
     const found = (rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: types }), '교재 목록')).map(offerOf).filter((o): o is BankOffer => o !== null && offerFitsCell(o, basis, l.cell))
     if (found.length) offers[l.cell] = found
   }
-  const lessons = await lessonRowsFor(db, open)
+  // 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽는다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
+  const lessons = await lessonRowsFor(db, view.lines)
   return { offers, week: weekTasksOf(view.lines, view.progress, lessons), lessons }
 }
 

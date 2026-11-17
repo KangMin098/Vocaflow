@@ -87,3 +87,37 @@ it('고정본 판은 계획 · 주차 · 한 것 표시를 모두 그린다', ()
   expect(VIEW.stage).toBe('ready')
   for (const id of ['plan', 'plan-line', 'week', 'progress']) expect(GOLDEN).toContain(`data-testid="${id}"`)
 })
+
+// 작업 F(E2E-B-1 · B-2 · B-4) — 채울 칸의 「교재」 가 계획 줄과 같은 말을 한다 · 표는 가로 상자 안 · 점검을 기다리는 교재 줄
+describe('작업 F — 채울 칸의 「교재」 · 표 상자 · 점검을 기다리는 교재 줄', () => {
+  it('E2E-B-1 — 그 칸에 맞는 열린 교재가 있으면 「준비 중」 이 아니라 넣을 수 있는 교재를 말한다(추정 · AI 검수 문장과 함께)', () => {
+    const html = render({ bank: { offers: { 'R3-D2': [offer] }, week: null, lessons: {} } satisfies BankView })
+    const dd = html.match(/<li[^>]*data-testid="gap-cell" data-cell="R3-D2">[\s\S]*?data-testid="guidance-textbook">([\s\S]*?)<\/dd>/)
+    expect(dd?.[1]).toContain('넣을 수 있는 교재 1개 — 「주제 · 요지 연습 1」')
+    expect(dd?.[1]).toContain(BANK_NOTE)
+    // 교재가 없는 칸은 그대로 「준비 중」
+    expect(html).toMatch(/data-cell="R2-D2">[\s\S]*?data-testid="guidance-textbook">준비 중<\/dd>/)
+  })
+  it('E2E-B-2 — 지도 표 · 계획 표는 키보드로 닿는 이름 있는 가로 상자 안에 있다', () => {
+    expect(GOLDEN).toMatch(/<div class="mt-3 overflow-x-auto \[contain:paint\]" tabindex="0" role="region" aria-label="지도 표[^"]*"><table/)
+    expect(GOLDEN).toMatch(/<div class="mt-3 overflow-x-auto \[contain:paint\]" tabindex="0" role="region" aria-label="계획 표[^"]*" data-testid="plan-table-box"><table/)
+  })
+  it('E2E-B-4 — 2주가 지나 점검을 기다리는 교재 줄: 「이번 주에 할 것」 자리에 까닭 · 점검 옆에 교재 진행 사실', () => {
+    const sheet = rec('e1', '2026-10-30', 'kice3', [items('R3-D2', 1, 3), items('R2-D2', 1, 3), items('R4-D3', 1, 3)])
+    const pick = { id: P, title: '주제 · 요지 연습 1', lessonsPerWeek: 2 }
+    const first = composeGoalReach(base({ records: [sheet], choices: [{ cell: 'R3-D2', product: pick }] }))
+    const frozen: FrozenPlan = { savedAt: '2026-11-01T03:00:00.000Z', goalVersionId: 1, lines: first.lines, alloc: first.alloc! }
+    const view = composeGoalReach(base({ records: [sheet], planAsOf: '2026-11-01T03:00:00.000Z', frozen, asOf: '2026-11-17T03:00:00.000Z', lessonsDone: [{ cell: 'R3-D2', at: '2026-11-02T05:00:00.000Z' }] }))
+    expect(view.checkDue).toBe(true)
+    expect(view.lines.find((l) => l.cell === 'R3-D2')?.closed).toBe(true)
+    const outline = Array.from({ length: 8 }, (_, i) => ({ unit_no: i < 4 ? 1 : 2, item_type: 'topic', lesson_id: L(i + 1), lesson_no: (i % 4) + 1, est_minutes: 9, item_count: 2 }))
+    const lessons = { [P]: lessonRowsOf(outline, [{ lesson_id: L(1), done: true, correct: 1, attempted: 2, last_at: '2026-11-02T05:00:00.000Z' }]) }
+    const week = weekTasksOf(view.lines, view.progress, lessons)
+    const html = render({ initial: view, bank: { offers: {}, week, lessons } satisfies BankView })
+    expect(week).toBeNull() // 닫힌 교재 줄은 「이번 주에 할 것」 을 만들지 않는다(계산 그대로)
+    expect(html).not.toContain('data-testid="week-tasks"')
+    expect(html).toContain('data-testid="week-paused-line" data-cell="R3-D2"')
+    expect(html).toContain('2주가 지나 이 칸을 점검할 때예요')
+    expect(html).toMatch(/data-testid="checkpoint-bank">교재 「주제 · 요지 연습 1」 — 전체 8꼭지 중 1꼭지 마침\. 교재에서 푼 것은 칸 상태와 점검에 넣지 않아요/)
+  })
+})
