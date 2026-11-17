@@ -2,7 +2,8 @@
 //
 // **검수를 통과한 미니 문항 · 힌트를 `csat_cause_probe` 에 싣는다(S6 §1-3).** 개발 DB · 서비스 키. 기본은 dry-run, `--commit` 일 때만 쓴다.
 //
-//   npx tsx scripts/csat-cause-probe/load.mts --dir <_s/cause-evidence 폴더> --work <묶음 폴더> --group <묶음 이름> --batch <배치 이름> --rev <probe-N> [--items a,b] [--close-failed] [--commit]
+//   npx tsx scripts/csat-cause-probe/load.mts --dir <_s/cause-evidence 폴더> --work <묶음 폴더> --group <묶음 이름> --batch <배치 이름> --rev <probe-N> [--items a,b] [--exclude <기록 id,…>] [--close-failed] [--commit]
+//   [--exclude] 검수 기록 id(예: hint|H2410G3#38)를 싣지 않는다 — 검수 뒤 규칙이 바뀌어 더는 만들지 않는 기록을 뺄 때(작업 F · probe-7)
 //
 // 싣는 것(재실행 안전 — **이미 있는 probe_id 는 덮어쓰지 않고 건너뛴다**(수 출력 · 작업 F). 새 행만 insert):
 //   · 낱말 · 문장 · 대조 · 지칭 · 힌트: **문항별 3 검수에서 3명 모두 통과로 본 것만**(review.method per_item_3 · S8 §0-1 — 그 전에는 2명 이상)
@@ -25,6 +26,7 @@ const group = need('group')
 const batch = need('batch')
 const rev = need('rev')
 const only = arg('items') ? new Set(arg('items')!.split(',')) : null
+const exclude = new Set((arg('exclude') ?? '').split(',').filter(Boolean))
 const commit = process.argv.includes('--commit')
 const closeFailed = process.argv.includes('--close-failed')
 const GIST = new Set(['R-PURPOSE', 'R-MOOD', 'R-CLAIM', 'R-GIST', 'R-TOPIC', 'R-TITLE', 'X-TITLE'])
@@ -49,7 +51,7 @@ for (const f of fs.readdirSync(work).filter((x) => /^review-\d+\.json$/.test(x))
   }
 }
 
-const filled = (JSON.parse(fs.readFileSync(path.join(work, 'filled.json'), 'utf8')) as Rec[]).filter((r) => r.group === group && (!only || only.has(r.item.item_id)))
+const filled = (JSON.parse(fs.readFileSync(path.join(work, 'filled.json'), 'utf8')) as Rec[]).filter((r) => r.group === group && (!only || only.has(r.item.item_id)) && !exclude.has(r.id))
 const db = await serviceDb()
 // 지금 발행 판본 — 문항 페이지가 읽는 것과 같은 값(csat_item_analyses 의 published 가운데 가장 큰 version)
 const ids = [...new Set(filled.map((r) => r.item.item_id))]
