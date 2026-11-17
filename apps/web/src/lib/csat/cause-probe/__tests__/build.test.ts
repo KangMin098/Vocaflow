@@ -1,7 +1,7 @@
 // apps/web/src/lib/csat/cause-probe/__tests__/build.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildProbeSet, CLOSED_KINDS, complexity, EVIDENCE_IS_ANSWER_TYPES, HINT_MIN_STEPS, NO_RELATION_STEP_TYPES, hintStepLeaks, trimLeakyHint, type ProbeSource } from '../build'
+import { buildProbeSet, CLOSED_KINDS, SCREEN_MISMATCH_REASON, complexity, EVIDENCE_IS_ANSWER_TYPES, HINT_MIN_STEPS, NO_RELATION_STEP_TYPES, hintStepLeaks, trimLeakyHint, type ProbeSource } from '../build'
 
 const MEANINGS: Record<string, string> = { secrecy: '비밀', supply: '공급', demand: '수요', profitability: '수익성', commodities: '상품' }
 const base = (over: Partial<ProbeSource> = {}): ProbeSource => ({
@@ -32,12 +32,12 @@ const base = (over: Partial<ProbeSource> = {}): ProbeSource => ({
 })
 const kinds = (s: ReturnType<typeof buildProbeSet>) => s.minis.map((m) => m.kind)
 
-describe('buildProbeSet(probe-6)', () => {
+describe('buildProbeSet(probe-7)', () => {
   it('빈칸 문항 — 낱말 · 문장 · 근거 · 대조 · 지칭을 만들고 단순 발문은 발문 미니 문항을 내지 않는다', () => {
     const s = buildProbeSet(base())
     expect(kinds(s)).toEqual(['vocab', 'sentence', 'evidence', 'contrast', 'ref'])
     expect(s.skipped).toEqual([{ kind: 'stem', reason: '단순 발문' }])
-    expect(s.rev).toBe('probe-6')
+    expect(s.rev).toBe('probe-7')
   })
   it('문장 — 근거 문장이 아니라 그 곁의 가장 복잡한 문장을 겨냥한다(밑줄 · 빈칸 문장 제외)', () => {
     const m = buildProbeSet(base()).minis.find((x) => x.kind === 'sentence')!
@@ -138,5 +138,14 @@ describe('buildProbeSet(probe-6)', () => {
     expect(whole.lastStep).toBe(5)
     // 전체가 아니면 예전 그대로(여유 한 문장)
     expect(buildProbeSet(base({ typeId: 'R-BLANK2', evidenceSentences: [3] })).hints!.steps[1].text).toBe('2번 ~ 4번 문장 사이에 답의 근거가 있어요.')
+  })
+  it('probe-7 — 문장 번호가 화면 문장 지도와 다르면 번호를 쓰는 것(문장 · 지칭 · 근거 · 힌트)을 만들지 않는다', () => {
+    const s = buildProbeSet(base({ sentencesMatchScreen: false }))
+    expect(kinds(s)).toEqual(['vocab', 'contrast'])
+    expect(s.skipped.filter((x) => x.reason === SCREEN_MISMATCH_REASON).map((x) => x.kind)).toEqual(['sentence', 'evidence', 'ref'])
+    expect(s.hints).toBeNull()
+    expect(s.hintSkip).toBe(SCREEN_MISMATCH_REASON)
+    // 생략 · true 는 예전 그대로
+    expect(buildProbeSet(base({ sentencesMatchScreen: true }))).toEqual(buildProbeSet(base()))
   })
 })

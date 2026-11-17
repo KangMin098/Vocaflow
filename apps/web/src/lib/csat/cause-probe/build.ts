@@ -25,7 +25,12 @@
 //   이미 실린 행(probe-3 · 관문 통과분)은 그대로 둔다 — 새 규칙은 앞으로 만드는 것부터.
 // probe-5(작업 F · A-1): 힌트 ② 의 문장 범위가 지문 전체이면(①「힌트 없이」 보다 주는 것이 없다 — 검수 a · b 가 같은 6건을 떨어뜨림)
 //   앞뒤 한 문장 여유를 빼고 근거 문장만으로 좁힌다. 그래도 지문 전체이면 ② 를 「단서의 종류」 한 줄(글 채우기)로 바꾼다.
-export const PROBE_REV = 'probe-6'
+// probe-7(작업 F · A-1): 글 채우기가 본 문장 목록(문장 단위 표)의 번호가 화면 문장 지도(splitSentences(passage) — 옛 형식 삽입 문항은 주어진 문장이 1번)와
+//   다른 문항은 번호를 쓰는 것(문장 · 지칭 · 근거 미니 문항, 힌트)을 만들지 않는다. 판정은 내보내기가 두 목록을 대 보고 `sentencesMatchScreen` 으로 넘긴다.
+export const PROBE_REV = 'probe-7'
+/** probe-7 — 번호를 쓰는 것을 만들지 않는 사유 */
+export const SCREEN_MISMATCH_REASON = '문장 번호가 화면 문장 지도와 다름'
+const NUMBERED_KINDS: ReadonlySet<ProbeKind> = new Set<ProbeKind>(['sentence', 'ref', 'evidence'])
 /** 다시 풀기를 여는 힌트 단계 수의 하한 */
 export const HINT_MIN_STEPS = 3
 export type ProbeKind = 'vocab' | 'sentence' | 'evidence' | 'contrast' | 'ref' | 'stem'
@@ -50,6 +55,8 @@ export interface ProbeSource {
   distractors: { n: number; whyTempting: string | null; howToReject: string | null }[]
   /** 낱말 → 사전 뜻 후보(문맥 뜻은 글 채우기가 고른다) */
   meaningOf: (word: string) => string | null
+  /** probe-7 — sentences 의 번호가 화면 문장 지도의 번호와 같은가(모르면 생략 = 같다고 본다) */
+  sentencesMatchScreen?: boolean
 }
 
 export interface Mini {
@@ -309,10 +316,12 @@ function hintPlan(src: ProbeSource): HintPlan | string {
 export function buildProbeSet(src: ProbeSource): ProbeSet {
   const minis: Mini[] = []
   const skipped: Skip[] = []
+  const numbersOk = src.sentencesMatchScreen !== false
   for (const r of [vocabMini(src), sentenceMini(src), evidenceMini(src), contrastMini(src), refMini(src), stemMini(src)]) {
     if ('reason' in r) skipped.push(r)
+    else if (!numbersOk && NUMBERED_KINDS.has(r.kind)) skipped.push({ kind: r.kind, reason: SCREEN_MISMATCH_REASON })
     else minis.push(r)
   }
-  const h = hintPlan(src)
+  const h = numbersOk ? hintPlan(src) : SCREEN_MISMATCH_REASON
   return { itemId: src.itemId, rev: PROBE_REV, minis, skipped, hints: typeof h === 'string' ? null : h, hintSkip: typeof h === 'string' ? h : null }
 }
