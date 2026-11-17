@@ -15,7 +15,7 @@ import { composeGoalReach, type ComposeInput, type GoalReachView } from './compo
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
-import { sameSheets, tooEarlySays, type SameSheet } from './sheet-input'
+import { sameSheets, tooEarlySays, tooLateSays, type SameSheet } from './sheet-input'
 import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { LESSONS_PER_WEEK, levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice, type PlanLine } from './plan'
@@ -258,13 +258,16 @@ export async function markDone(db: SupabaseClient, userId: string, raw: unknown,
  * 같은 회차를 **다른 날** 다시 본 것은 날짜가 달라 여기 걸리지 않는다 — 따로 들어간다.
  * 읽는 것: 본인 기록의 id · 넣은 시각 · 본인이 고른 답. 정오 · 점수 칸은 읽지 않는다.
  */
-export async function precheckSheet(db: SupabaseClient, userId: string, raw: unknown): Promise<{ existing: SameSheet[] }> {
+export async function precheckSheet(db: SupabaseClient, userId: string, raw: unknown, now?: Date): Promise<{ existing: SameSheet[] }> {
   const b = obj(raw)
   if (typeof b.examId !== 'string' || b.examId.length < 1 || b.examId.length > 20) throw new GoalReachInputError('시험을 골라 주세요')
   if (typeof b.takenAt !== 'string' || !DATE.test(b.takenAt)) throw new GoalReachInputError('본 날짜를 넣어 주세요')
   // 그 시험이 있기 전 날짜는 받지 않는다(S22) — 까닭을 말한다. 저장은 기존 API 가 하므로 여기(저장 전 확인)에서 막는다
   const early = tooEarlySays(b.examId, b.takenAt, examLabelOf(b.examId))
   if (early) throw new GoalReachInputError(early)
+  // 오늘보다 뒤 날짜도 저장 전에 까닭을 말한다(작업 F · E2E-B-3) — 저장 API 는 「입력 형식이 맞지 않아요」 만 말한다
+  const late = now ? tooLateSays(b.takenAt, now.toISOString()) : null
+  if (late) throw new GoalReachInputError(late)
   const choices = obj(b.choices)
   const { data: sess, error } = await db.from('csat_dx_session').select('id, created_at').eq('user_id', userId).eq('exam_id', b.examId).eq('taken_at', b.takenAt).order('created_at', { ascending: true }).limit(20)
   if (error) throw new Error(`시험 기록 조회 실패: ${error.message}`)

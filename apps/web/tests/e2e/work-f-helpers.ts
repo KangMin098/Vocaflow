@@ -91,7 +91,10 @@ export const overflowCulprits = (page: Page) => page.evaluate(() => {
   const out: string[] = []
   for (const el of Array.from(document.querySelectorAll('body *'))) {
     const r = (el as HTMLElement).getBoundingClientRect()
-    if (r.right > w + 1 && r.width > 0 && !(el.parentElement && el.parentElement.getBoundingClientRect().right > w + 1)) {
+    // 가로 스크롤 상자 안에서 잘려 보이는 것은 페이지를 넓히지 않는다 — 건너뛴다
+    let clipped = false
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if ((ox === 'auto' || ox === 'scroll' || ox === 'hidden') && a.getBoundingClientRect().right <= w + 1) { clipped = true; break } }
+    if (!clipped && r.right > w + 1 && r.width > 0 && !(el.parentElement && el.parentElement.getBoundingClientRect().right > w + 1)) {
       const tid = el.closest('[data-testid]')?.getAttribute('data-testid') ?? ''
       out.push(`${el.tagName.toLowerCase()}${tid ? `@${tid}` : ''}:${Math.round(r.right)}`)
       if (out.length >= 6) break

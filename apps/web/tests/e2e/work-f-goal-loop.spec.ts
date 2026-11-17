@@ -350,11 +350,18 @@ test.describe('B-2 2단계(실제 시각의 서버)', () => {
       const asOf = await serverAsOf(ctx)
       expect(Math.abs(realNow().getTime() - Date.parse(asOf ?? '1970-01-01')), `서버 시계 ${asOf} — 2단계는 CSAT_GOAL_TEST_NOW 없이 띄운다`).toBeLessThan(86_400_000)
 
-      // 8 두 주 뒤의 「이번 주에 할 것」 · 꼭지 진행이 남아 있다
-      // E2E-B-4: 2주 주기가 끝나면 교재 줄이 닫혀(closed) 점검을 고르기 전까지 「이번 주에 할 것」 이 통째로 사라지고, 점검 문장은 교재 진행(8꼭지 중 1꼭지)을 말하지 않는다
-      await check(L, '8 두 주 뒤에도 교재 진행이 남아 있다(E2E-B-4)', async () => {
+      // 8 두 주 뒤 — 교재 줄의 2주가 끝나 점검을 기다리면 「이번 주에 할 것」 자리가 그 까닭과 교재 진행을 말한다(E2E-B-4 · 2026-11-17 고침).
+      //   점검을 기다리지 않으면(줄이 열려 있으면) 「이번 주에 할 것」 에 교재 진행이 그대로 보인다
+      await check(L, '8 두 주 뒤에도 교재 진행이 보인다(E2E-B-4)', async () => {
         expect(state!.lessonDone, '1단계에서 꼭지를 마치지 못했다').toBe(true)
-        await expect(page.getByTestId('week-tasks').locator('[data-kind="bank"]')).toContainText(/중 1꼭지\)/)
+        const paused = page.getByTestId('week-paused')
+        if (await paused.isVisible().catch(() => false)) {
+          await expect(paused.locator(`[data-cell="${state!.bankCell}"]`)).toContainText('2주가 지나 이 칸을 점검할 때예요')
+          await expect(paused).toContainText(/중 1꼭지 마침/)
+          await expect(page.locator(`[data-testid="checkpoint"][data-cell="${state!.bankCell}"] [data-testid="checkpoint-bank"]`)).toContainText(/중 1꼭지 마침/)
+        } else {
+          await expect(page.getByTestId('week-tasks').locator('[data-kind="bank"]')).toContainText(/중 1꼭지\)/)
+        }
       })
 
       // 9 2주 점검
