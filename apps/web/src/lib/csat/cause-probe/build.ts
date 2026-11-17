@@ -25,7 +25,7 @@
 //   이미 실린 행(probe-3 · 관문 통과분)은 그대로 둔다 — 새 규칙은 앞으로 만드는 것부터.
 // probe-5(작업 F · A-1): 힌트 ② 의 문장 범위가 지문 전체이면(①「힌트 없이」 보다 주는 것이 없다 — 검수 a · b 가 같은 6건을 떨어뜨림)
 //   앞뒤 한 문장 여유를 빼고 근거 문장만으로 좁힌다. 그래도 지문 전체이면 ② 를 「단서의 종류」 한 줄(글 채우기)로 바꾼다.
-export const PROBE_REV = 'probe-5'
+export const PROBE_REV = 'probe-6'
 /** 다시 풀기를 여는 힌트 단계 수의 하한 */
 export const HINT_MIN_STEPS = 3
 export type ProbeKind = 'vocab' | 'sentence' | 'evidence' | 'contrast' | 'ref' | 'stem'
@@ -231,8 +231,10 @@ export const EVIDENCE_IS_ANSWER_TYPES: ReadonlySet<string> = new Set(['R-CLAIM',
  * 5단계(근거 문장 사이의 관계 설명)를 두지 않는 유형(S16 §0-4) — 관계 설명이 정답을 말해 버린다:
  * 함축 의미(R-IMPLY — 영어 선지를 우리말로 풀어 쓰게 된다) · 장문 내용 불일치(X-FACT — 선지와 반대되는 내용을 그대로 말한다).
  * S12 검수에서 이 두 유형의 떨어진 힌트 5건이 모두 5단계에서 났다. 4단계(문장 해석)까지는 둔다.
+ * probe-6(작업 F · A-1): 내용 일치 · 불일치(R-FACT)도 더한다 — 1 · 2차 검수에서 R-FACT 5단계 힌트 8개가 모두 떨어졌다(「어긋나는 사실 + 그 선지를 보라」 가 곧 답).
+ *   이미 4단계인 X-FACT 는 9개 중 8개가 통과했다.
  */
-export const NO_RELATION_STEP_TYPES: ReadonlySet<string> = new Set(['R-IMPLY', 'X-FACT'])
+export const NO_RELATION_STEP_TYPES: ReadonlySet<string> = new Set(['R-IMPLY', 'X-FACT', 'R-FACT'])
 
 const HINT_STOP = new Set(['that', 'this', 'with', 'from', 'have', 'been', 'were', 'will', 'would', 'their', 'there', 'which', 'when', 'what', 'more', 'than', 'they', 'them', 'into', 'about', 'also', 'such', 'other', 'some', 'only'])
 /** 내용어 — 영어는 4자 이상(흔한 기능어 제외) · 우리말은 2자 이상 낱말의 앞 두 글자(조사 · 어미가 달라도 같은 낱말로 본다) */
