@@ -16,7 +16,7 @@ import type { CellMap, CellState, CellStatus, LumpStatus } from '@/lib/csat/map/
 import type { GoalReachView, GradeTrackView } from '@/lib/csat/map/v5/compose'
 import type { BasisInfo } from '@/lib/csat/map/v5/basis'
 import { BASES, BASIS_LABEL, BASIS_TABLE, MIN_ITEMS, parseCell, scoreTarget, TASKS, taskOf, tasksOf, type Basis, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
-import { EXAM_KIND_LABEL, type ExamKind } from '@/lib/csat/map/v5/input-only'
+import { EXAM_KIND_LABEL, type ExamKind, type NoItemPage } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
 import { BANK_NOTE, itemsOf, lessonsOf, PASSAGE_BAND_LABEL, typeLabel, type BankOffer, type LessonRow, type WeekTask } from '@/lib/csat/map/v5/bank'
@@ -183,7 +183,7 @@ export function GoalReachScreen(props: Props) {
       {view.stage === 'ready' && (
         <>
           <Current view={view} goal={props.goal} />
-          <MapTable view={view} />
+          <MapTable view={view} sessions={props.sessions} exams={props.exams} />
           <GapList view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
             <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
@@ -341,7 +341,7 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { v
           <ul className="mt-2 flex flex-wrap gap-2">{lastSheet.wrong.map((w) => (
             <li key={w.itemId} data-testid="analyze-item">{w.hasItemPage
               ? <Link className={linkBox} href={`/csat/item/${toItemSlug(w.itemId)}?dx=${lastSheet.id}`}>{w.no}번{w.mark === 'guess' ? ' · 찍음' : w.mark === 'timeout' ? ' · 시간이 없어 못 풂' : ''}</Link>
-              : <span className={`${linkBox} text-[var(--t2)]`}>{w.no}번 · 분석 자료 없음</span>}</li>))}</ul>
+              : <span className={`${linkBox} text-[var(--t2)]`} data-testid="analyze-item-none" data-reason={w.noPage ?? 'not_ready'}>{w.no}번 · {NO_PAGE_TEXT[w.noPage ?? 'not_ready']}</span>}</li>))}</ul>
         </div>
       )}
     </section>
@@ -622,12 +622,12 @@ function HakListening({ lump, testid }: { lump: LumpStatus; testid: string }) {
     <p className="mt-3 border-t border-[var(--bd)] pt-3" data-testid={testid} data-state={lump.state} data-n={lump.n} data-correct={lump.correct}>
       <span className="font-semibold">학력평가 듣기</span> <span className="text-[var(--t2)]">(유형 구분 없이 한 덩어리 · 응답지 {lump.records}회)</span> — <span aria-hidden="true">{STATE_MARK[lump.state]} </span>{STATE_LABEL[lump.state]} · <span className="tabular-nums">{countText(lump)}</span>
       {lump.guessedCorrect > 0 && <span className="text-[var(--t2)]"> · 찍어서 맞힌 {lump.guessedCorrect}개는 빼고 셌어요</span>}
-      <span className="block text-[var(--t2)]">학력평가 듣기는 어느 유형인지 나눈 자료가 없어 위 듣기 세 유형 칸에 넣지 않았어요.</span>
+      <span className="block text-[var(--t2)]">학력평가 듣기는 이 기준에서 유형을 나누지 않고 한 덩어리로 봐서, 위 듣기 세 유형 칸에 넣지 않았어요.</span>
     </p>
   )
 }
 
-function MapTable({ view }: { view: GoalReachView }) {
+function MapTable({ view, sessions = [], exams = [] }: { view: GoalReachView; sessions?: SessionView[]; exams?: ExamOption[] }) {
   const need = new Set(view.gap?.order.map((g) => g.cell) ?? [])
   return (
     <section className={`${box} mt-6`} aria-labelledby="map-h" data-testid="cell-map">
@@ -636,9 +636,35 @@ function MapTable({ view }: { view: GoalReachView }) {
       <p className="mt-1 text-[var(--t2)]" data-testid="level-note">난도는 그 시험을 본 사람들의 오답률로 나눈 네 단계예요. 1단계가 가장 쉬워요.</p>
       <CellGrid map={view.map} tasks={tasksOf(view.basis)} need={need} idPrefix="cell-" />
       {view.noLevel > 0 && <p className="mt-2 text-[var(--t2)]" data-testid="no-level-note">난도 정보가 없는 {view.noLevel}문항은 세지 않았어요.</p>}
-      {view.basis !== 'kice3' && <p className="mt-2 text-[var(--t2)]" data-testid="hak-listening-note">듣기는 유형을 나눈 자료가 없어 한 덩어리로 봐요. 난도 단계는 그 회차 응시자 통계로 붙였고, 통계가 없는 회차의 듣기는 세지 않아요.</p>}
+      {view.basis !== 'kice3' && <p className="mt-2 text-[var(--t2)]" data-testid="hak-listening-note">듣기는 이 기준에서 유형을 나누지 않고 한 덩어리로 봐요. 난도 단계는 그 회차 응시자 통계로 붙였고, 통계가 없는 회차의 듣기는 세지 않아요.</p>}
       {view.hakListening && <HakListening lump={view.hakListening} testid="hak-listening" />}
+      <ListeningEmpty view={view} sessions={sessions} exams={exams} />
     </section>
+  )
+}
+
+/** 「분석할 문항」 링크를 못 낼 때의 까닭(작업 F · R-1) */
+const NO_PAGE_TEXT: Record<NoItemPage, string> = { listening: '듣기 문항은 아직 기출분석에 없어요', chart: '도표 문항은 분석을 준비 중이에요', not_ready: '이 문항은 분석을 준비 중이에요' }
+/**
+ * 듣기 칸이 모두 0문항일 때 — 무엇을 넣으면 채워지는지 말한다(작업 F · R-3). 까닭이 기록에 있을 때만 그린다:
+ * 독해만 넣은 응답지(듣기 1~17번을 세지 않는다) · 난도 정보(응시자 통계)가 없어 듣기를 세지 않은 회차. 칸 상태 · 계산은 그대로다.
+ */
+function ListeningEmpty({ view, sessions, exams }: { view: GoalReachView; sessions: SessionView[]; exams: ExamOption[] }) {
+  const listening = Object.values(view.map.cells).filter((c) => c.task.startsWith('L'))
+  if (listening.some((c) => c.n > 0) || (view.hakListening?.n ?? 0) > 0) return null
+  const mine = sessions.filter((s) => s.track === view.basis)
+  const readingOnly = mine.filter((s) => s.scope === 'reading').length
+  const label = new Map(exams.map((e) => [e.id, e.label]))
+  const noStats = [...new Set(mine.filter((s) => s.scope === 'full' && (s.listeningUncounted ?? 0) > 0).map((s) => label.get(s.examId) ?? s.examId))]
+  if (readingOnly === 0 && noStats.length === 0) return null
+  return (
+    <div className="mt-3 border-t border-[var(--bd)] pt-3" role="note" data-testid="listening-empty" data-reading-only={readingOnly} data-no-stats={noStats.length}>
+      <p className="font-semibold">듣기 칸이 비어 있는 까닭</p>
+      <ul className="mt-1 list-disc pl-5">
+        {readingOnly > 0 && <li data-testid="listening-empty-reading">독해만 넣은 응답지 {readingOnly}회는 듣기(1~17번)를 세지 않아요. 위 「응답지 넣기」 에서 범위를 「전체(듣기 1~17번 + 독해)」 로 넣으면 듣기 칸이 채워져요.</li>}
+        {noStats.length > 0 && <li data-testid="listening-empty-nostats">{noStats.join(' · ')} — 이 회차는 듣기 문항의 난도 정보(응시자 통계)가 없어 듣기를 칸에 세지 않아요. 난도 정보가 있는 다른 회차의 응답지를 넣으면 채워져요.</li>}
+      </ul>
+    </div>
   )
 }
 

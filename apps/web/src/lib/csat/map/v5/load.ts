@@ -58,6 +58,8 @@ export interface SessionView {
   seenBefore: number
   /** 틀린 문항 — 기출분석의 「분석할 문항」 으로 넘긴다 */
   wrong: AnalyzeItem[]
+  /** 전체로 넣은 기록에서 난도 정보가 없어 칸에 세지 않은 듣기 문항 수(독해만 넣은 기록은 0 — 범위가 까닭이다) */
+  listeningUncounted?: number
 }
 export interface ScoreRecordView { id: string; examLabel: string; takenAt: string; enteredAt: string; total: number | null; listening: number | null; reading: number | null; grade: Grade | null }
 export interface GoalView { versionId: number; targetGrade: Grade | null; targetScore: number | null; targetDate: string | null; weeklyMinutes: number | null }
@@ -129,14 +131,26 @@ const mapKey = (r: Row) => `${r.item_id}\u0000${r.codebook_rev}`
 const afterMapKey = (a: Row) => `item_id.gt.${quoted(a.item_id)},and(item_id.eq.${quoted(a.item_id)},codebook_rev.gt.${quoted(a.codebook_rev)})`
 
 /** 문항 id(`2026#31`) → 칸. 대응표의 최신 행을 쓰고, 단계가 비었으면 유형 평균 */
-export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Promise<{ cells: Map<string, ItemCell>; withPage: Set<string> }> {
+/**
+ * 문항 → 칸 · 「분석할 문항」 링크를 낼 수 있는가(작업 F · R-1).
+ * 링크 = 문항 화면(`/csat/item/[slug]` → `loadCsatItemExplain`)이 실제로 여는 문항 — 학습자 뷰 `csat_items_public` 에 있고(학력평가는 발행 분석이 있을 때만 실린다)
+ * 발행 분석이 있는 문항. 전에는 `csat_items` 의 in_scope · body_ok 만 봐서 학평 도표 문항이 404 로 가고, 본문 판정이 false 인데 화면이 열리는 문항에는 링크가 없었다.
+ * 링크를 못 내면 까닭(noPage)을 하나 붙인다 — 칸 · 계산에는 쓰지 않는다. 보류 시험은 문항 화면이 따로 막는다(지금처럼).
+ */
+export type NoPageReason = 'listening' | 'chart' | 'not_ready'
+export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Promise<{ cells: Map<string, ItemCell>; withPage: Set<string>; noPage: Map<string, NoPageReason> }> {
   const ids = [...new Set(itemIds)]
-  const out = new Map<string, ItemCell>(), withPage = new Set<string>()
-  if (ids.length === 0) return { cells: out, withPage }
+  const out = new Map<string, ItemCell>(), withPage = new Set<string>(), noPage = new Map<string, NoPageReason>()
+  if (ids.length === 0) return { cells: out, withPage, noPage }
   const types = new Map<string, string>()
   for (const part of chunks(ids, 300)) {
     const rows = must(await db.from('csat_items').select('id, type_id, in_scope, body_ok').in('id', part), '문항') as Row[]
-    for (const r of rows) { if (str(r.id) && str(r.type_id)) types.set(r.id as string, r.type_id as string); if (r.in_scope === true && r.body_ok === true) withPage.add(r.id as string) }
+    for (const r of rows) { if (str(r.id) && str(r.type_id)) types.set(r.id as string, r.type_id as string) }
+    const open = new Set((must(await db.from('csat_items_public').select('id').in('id', part), '문항 화면') as Row[]).map((r) => r.id as string))
+    // 발행 분석은 문항마다 판본이 여러 행이다 — 50문항씩 읽어 한 번의 응답 상한(PAGE)에 닿지 않게 하고, 닿으면 멈춘다(capped)
+    const analysed = new Set<string>()
+    for (const few of chunks(part, 50)) for (const r of capped(must(await db.from('csat_item_analyses').select('item_id').in('status', ['published']).in('item_id', few).limit(PAGE), '발행 분석') as Row[], PAGE, '발행 분석')) analysed.add(r.item_id as string)
+    for (const id of part) if (open.has(id) && analysed.has(id)) withPage.add(id)
     const maps = must(await db.from('csat_skeleton_item_map').select('item_id, primary_task, level, section, created_at').in('item_id', part).order('created_at', { ascending: true }), '문항 대응표') as Row[]
     for (const r of maps) {
       const id = r.item_id as string, [examId, no] = id.split('#')
@@ -152,7 +166,8 @@ export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Prom
     const typeId = types.get(id) ?? null, task = taskOfType(typeId), [examId, no] = id.split('#')
     out.set(id, { itemId: id, examId, no: Number(no), task, level: typeMeanLevel(typeId, task), levelFromTypeMean: true, typeId, section: Number(no) <= 17 ? 'listening' : 'reading' })
   }
-  return { cells: out, withPage }
+  for (const id of ids) if (!withPage.has(id)) noPage.set(id, Number(id.split('#')[1]) <= 17 ? 'listening' : types.get(id) === 'R-CHART' ? 'chart' : 'not_ready')
+  return { cells: out, withPage, noPage }
 }
 
 /**
@@ -252,7 +267,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
   }
   const examIds = [...new Set(sessRows.map((s) => s.exam_id as string))]
   for (const part of chunks(examIds, 20)) for (const k of capped(must(await db.from('csat_dx_answer_key').select('exam_id, no, points').in('exam_id', part).limit(PAGE), '배점') as Row[], PAGE, '배점')) points.set(`${k.exam_id}#${k.no}`, k.points as number)
-  const { cells, withPage } = await loadItemCells(db, sessRows.flatMap((s) => Array.from({ length: 45 }, (_, i) => `${s.exam_id}#${i + 1}`)))
+  const { cells, withPage, noPage } = await loadItemCells(db, sessRows.flatMap((s) => Array.from({ length: 45 }, (_, i) => `${s.exam_id}#${i + 1}`)))
   // 학력평가 듣기(1~17번)의 단계 — 문항 · 과제 대응이 없어 그 회차 응답 통계의 오답률 대역으로 붙인다(필요 수준표를 만든 방식 그대로). 통계가 없는 회차는 단계를 모른다(세지 않는다).
   // 통계 값은 단계를 정하는 데만 쓰고 화면으로 보내지 않는다.
   const lumpLevels = new Map<string, Level>()
@@ -295,7 +310,9 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
       rawScore: scope === 'full' ? num(s.raw_score) : null, readingScore, grade: scope === 'full' ? grade(s.grade) : null, marksAsked,
       reportRawScore: num(meta?.report_raw_score), reportGrade: grade(meta?.report_grade), solvedThrough: num(meta?.solved_through),
       answered: mine.filter((r) => r.chosen_option !== null).length, unanswered: Math.max(0, (scope === 'reading' ? 28 : 45) - mine.filter((r) => (scope === 'reading' ? (r.item_no as number) >= 18 : true) && (r.chosen_option !== null || r.confidence === 'timeout')).length), guessed: mine.filter((r) => r.confidence === 'guess').length, timedOut: mine.filter((r) => r.confidence === 'timeout').length, seenBefore: items.filter((i) => i.seenBefore).length,
-      wrong: wrongItemsOf(record, (itemId) => withPage.has(itemId)),
+      wrong: wrongItemsOf(record, (itemId) => withPage.has(itemId), (itemId) => noPage.get(itemId) ?? 'not_ready'),
+      // 듣기(1~17번) 가운데 난도 정보(응시자 통계 · 대응표 단계)가 없어 칸에 세지 않은 문항 수 — 화면이 「왜 듣기 칸이 비었나」 를 말한다(작업 F · R-3)
+      listeningUncounted: scope === 'full' ? items.filter((i) => Number(i.itemId?.split('#')[1]) <= 17 && (i.lump ? i.lumpLevel == null : i.level == null)).length : 0,
     })
   }
   const checks: SavedCheck[] = capped(must(checkRes, '점검') as Row[], 500, '점검').map((r) => ({
