@@ -113,9 +113,12 @@ async function afterContrast(L: string, page: Page) {
     await keep.click()
     await expect(keep).toHaveText('내 기준에 담았어요')
   })
-  // E2E-A-1: 지시문의 「Workspace에 담기」 — 문항 화면에 그런 동작이 없다(담는 곳은 「내 기준」 · 「내 원리」 뿐)
-  await check(L, '담기 — 「Workspace에 담기」 동작이 있다(E2E-A-1)', async () => {
-    expect(await page.getByRole('button', { name: /Workspace에 담|워크스페이스에 담/ }).count()).toBeGreaterThan(0)
+  // E2E-A-1(트랙 A S38): 지시문의 「Workspace에 담기」 = 「내 기준에 담기」(Workspace 는 학습자 화면에 쓰지 않는 내부 말).
+  //   담은 기준은 「내 공식」(/csat/formulas)에 쌓인다 — 담은 뒤 그곳으로 가는 링크가 있고, 열면 담은 문장이 보여야 한다.
+  await check(L, '담기 — 담은 기준을 다시 볼 곳으로 가는 링크(E2E-A-1)', async () => {
+    const go = page.getByTestId('criterion-kept-link')
+    await expect(go).toBeVisible()
+    await expect(go).toHaveAttribute('href', '/csat/formulas')
   })
   const opened = await check(L, '학습 정리로 간다', async () => {
     expect(await openSummary(page), '대조 뒤 「더 깊이」 · 도크 어디에도 학습 정리가 없다').toBe(true)
@@ -406,14 +409,14 @@ test.describe('E2E-A-3 재현 — 보류 판정 실패(서버 service role 키�
     await p.ctx.close()
   })
 
-  // 기대(고친 뒤) — 판정 실패를 실패로 말하고 다시 불러오는 길을 준다. 고치기 전에는 실패가 맞다 → test.fail(고치면 이 표시를 걷는다)
+  // 기대 — 판정 실패를 실패로 말하고 다시 불러오는 길을 준다(트랙 A S38 에서 고침 · test.fail 걷음)
   test('E2E-A-3 기대 — 판정 실패를 「기간」 이 아니라 「확인하지 못했어요 · 다시 불러오기」 로 말한다', async ({ browser }) => {
-    test.fail(true, 'E2E-A-3 — 트랙 A 가 고치기 전에는 「풀이 기록을 모으는 기간」 이라고 말해 실패한다(요청서 E2E-A-3)')
     const p = await openHeld(browser, 'wf-gatefail-b')
     const held = p.page.getByTestId('item-held')
     await expect(held).toBeVisible({ timeout: 120_000 })
     await expect(held).not.toContainText('풀이 기록을 모으는 기간')
     await expect(held).toContainText(/확인하지 못했어요|불러오지 못했어요/)
+    await expect(held).toHaveAttribute('data-reason', 'gate_failure')
     await expect(p.page.getByRole('link', { name: /다시 불러오기/ }).or(p.page.getByRole('button', { name: /다시 불러오기/ }))).toBeVisible()
     await p.ctx.close()
   })

@@ -50,7 +50,7 @@ for (const b of bank) {
     const span = spanRows.get(src.span_id) ?? null
     const fit =
       ledger && span && ledger.article_id === b.source_article_id && span.ledger_id === ledger.id
-        ? LEDGER.ledgerSourceEligible({ type: itemTypes.get(b.item_id), passage: itemTypes.get(b.item_id) === 'insert' ? String(LEDGER.insertPassage(it.payload, Number(it.answer_key?.position)) ?? '') : String(it.payload?.passage ?? ''), articleContent: String(bodies.get(b.source_article_id) ?? ''), ledger, span, spanText: itemTypes.get(b.item_id) === 'insert' ? LEDGER.ledgerSpanText(String(bodies.get(b.source_article_id) ?? ''), span) : null })
+        ? LEDGER.ledgerSourceEligible({ type: itemTypes.get(b.item_id), passage: String(LEDGER.ledgerRestoredPassage(itemTypes.get(b.item_id), it.payload, it.answer_key) ?? ''),articleContent: String(bodies.get(b.source_article_id) ?? ''), ledger, span, spanText: itemTypes.get(b.item_id) === 'insert' ? LEDGER.ledgerSpanText(String(bodies.get(b.source_article_id) ?? ''), span) : null })
         : { ok: false, reason: 'no_ledger_row' }
     eligible = fit.ok
     sourceCheck = { basis: 'ledger', ok: fit.ok, reason: fit.ok ? null : fit.reason }
