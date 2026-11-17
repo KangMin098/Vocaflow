@@ -52,7 +52,8 @@ async function hydrated(page: Page, testId: string) {
 }
 /** 응답지(시험 기록)를 API 로 넣는다 — 화면 입력은 B-2 가 본다 */
 async function putSheet(storage: Storage, basis: 'kice3' | 'g1', exam: string, wrong: Record<number, number>, takenAt: string): Promise<string> {
-  const api = await request.newContext({ baseURL: BASE, storageState: storage })
+  // 개발 서버의 첫 API 호출은 라우트를 컴파일하느라 10초를 넘길 수 있다 — 요청 상한을 넉넉히(2026-11-17 2라운드에서 10초 초과로 실패)
+  const api = await request.newContext({ baseURL: BASE, storageState: storage, timeout: 180_000 })
   try {
     const b = await api.post('/api/csat/goal-reach', { data: { action: 'basis', clientKey: crypto.randomUUID(), basis } })
     expect(b.status(), `기준 저장 ${await b.text()}`).toBe(200)
@@ -365,6 +366,55 @@ test.describe('A-3 기출분석 한 바퀴(엔진 · 학평 스위치를 환경 
       expect(await axeViolations(page, '[data-testid="pane-contrast"]')).toEqual([])
     })
     await check(L, '콘솔 · 서버 오류 없음', async () => { expect(p.errors).toEqual([]) })
+    await p.ctx.close()
+  })
+})
+
+// ───────────── E2E-A-3 재현 — 보류 판정이 「실패」 했을 때 화면이 하는 말 ─────────────
+// 보류 판정(embargo-gate)은 **서버**가 service role 클라이언트로 부르는 RPC 다 — 브라우저의 route 가로채기로는 닿지 않는다.
+// 그래서 판정만 확실히 실패하는 **개발 서버**를 따로 띄운다(제품 코드 · DB 는 그대로):
+//   SUPABASE_SERVICE_ROLE_KEY=invalid-for-e2e CSAT_MAP_ENGINE=v5 NEXT_DIST_DIR=.next-workf npx next dev -p 3150
+//   (Next 는 이미 있는 환경 변수를 .env.local 로 덮지 않는다 → service role 호출만 401 로 실패한다. 학습자 세션 · 가입은 anon 키라 그대로 된다)
+//   WORKF_PHASE=p3-gatefail [WORKF_SERVER_LOG=<그 서버의 출력 파일>] PLAYWRIGHT_BASE_URL=http://localhost:3150 npx playwright test tests/e2e/work-f-analysis-loop.spec.ts -g "E2E-A-3"
+// 보류 중이 아닌 문항(2025학년도 수능 38번)이 「잠시 닫혀 있어요 · 풀이 기록을 모으는 기간이 끝나면」 으로 열린다 — 실제 까닭은 판정 실패다.
+// 기대(고친 뒤): 확인하지 못했다고 말하고 다시 불러오는 길을 준다. 고치기 전에는 실패가 맞다 → test.fail. 고치면 이 표시를 걷는다.
+test.describe('E2E-A-3 재현 — 보류 판정 실패(서버 service role 키를 틀리게 띄운 개발 서버)', () => {
+  test.skip(PHASE !== 'p3-gatefail', 'WORKF_PHASE=p3-gatefail 로 판정이 실패하도록 띄운 개발 서버에서만 돈다(건너뜀은 통과가 아니다)')
+
+  async function openHeld(browser: Browser, short: string) {
+    const acc = await freshAccount(browser, short)
+    console.log(`[work-f] E2E-A-3 재현 합성 계정 ${acc.email}`)
+    const p = await newPage(browser, acc.storageState)
+    await p.page.goto(`/csat/item/${KICE.slug}`, { waitUntil: 'domcontentloaded', timeout: 180_000 })
+    return p
+  }
+
+  // 재현 자체 — 고치기 전에도 · 뒤에도 통과해야 한다(실패하면 재현 환경이 틀린 것이다)
+  test('E2E-A-3 재현 — 판정이 실패하면 보류 중이 아닌 문항(2025-38)이 닫힌 화면으로 열린다 · 서버 기록에 gate_failure', async ({ browser }) => {
+    const L = 'E2E-A-3 재현'
+    const p = await openHeld(browser, 'wf-gatefail-a')
+    const held = p.page.getByTestId('item-held')
+    await expect(held, '판정 실패가 재현되지 않았다 — 서버를 SUPABASE_SERVICE_ROLE_KEY=invalid-for-e2e 로 띄웠는가').toBeVisible({ timeout: 120_000 })
+    record(L, '닫힌 화면의 말', true, ((await held.textContent()) ?? '').trim())
+    const log = process.env.WORKF_SERVER_LOG
+    if (log) {
+      const fs = await import('node:fs')
+      const n = fs.readFileSync(log, 'utf8').split('gate_failure').length - 1
+      record(L, '서버 기록의 gate_failure', n > 0, `${n}줄`)
+      expect(n, '서버 기록에 gate_failure 가 없다 — 실제 보류일 수 있다').toBeGreaterThan(0)
+    }
+    await p.ctx.close()
+  })
+
+  // 기대(고친 뒤) — 판정 실패를 실패로 말하고 다시 불러오는 길을 준다. 고치기 전에는 실패가 맞다 → test.fail(고치면 이 표시를 걷는다)
+  test('E2E-A-3 기대 — 판정 실패를 「기간」 이 아니라 「확인하지 못했어요 · 다시 불러오기」 로 말한다', async ({ browser }) => {
+    test.fail(true, 'E2E-A-3 — 트랙 A 가 고치기 전에는 「풀이 기록을 모으는 기간」 이라고 말해 실패한다(요청서 E2E-A-3)')
+    const p = await openHeld(browser, 'wf-gatefail-b')
+    const held = p.page.getByTestId('item-held')
+    await expect(held).toBeVisible({ timeout: 120_000 })
+    await expect(held).not.toContainText('풀이 기록을 모으는 기간')
+    await expect(held).toContainText(/확인하지 못했어요|불러오지 못했어요/)
+    await expect(p.page.getByRole('link', { name: /다시 불러오기/ }).or(p.page.getByRole('button', { name: /다시 불러오기/ }))).toBeVisible()
     await p.ctx.close()
   })
 })
