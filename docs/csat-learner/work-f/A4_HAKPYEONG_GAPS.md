@@ -75,3 +75,39 @@ H2603G2 37(본문)
 
 - 지도의 「분석할 문항」 링크 조건(`withPage`)이 **발행 분석 유무를 보지 않는다** — 학평 79문항은 링크가 나가는데 눌러 보면 404 다(`csat_items_public` 이 발행 분석 없는 학평을 싣지 않는다). 지금은 학습지도 스위치가 꺼져 있어 학습자에게 보이지 않지만, 고1 · 고2 기준을 여는 날 회차마다 도표 문항이 404 가 된다. 요청서: `D:/workspace/work-f-data/requests/research.md` R-1.
 - 본문 의심 26문항은 반대로 화면이 있는데 링크가 없다(같은 요청서 R-1 에 함께).
+
+## 6. 분석 초안 13판 — 파일까지 준비함 (2026-11-17 · DB 적재 안 함)
+
+> 학평 분석 발행은 사용자 결정(공개 범위)과 묶여 있어 **적재하지 않았다.** 초안은 기존 분석 드레인과 같은 청크 · out 형식이고 기존 검수 게이트를 통과했다.
+> 위치: `D:/workspace/work-f-data/research/a4/drafts/` — 그 아래 `scripts/csat/data/corpus-hakpyeong.json`(대상 13문항 원장 · DB 에서 만듦) · `scripts/csat/analysis-drain-hakpyeong/chunk-*.json`(입력 7) · `chunk-*.out.json`(분석 7).
+> 만든 도구: `scripts/csat/work-f/a4-drain-export.mjs`(조회만 · `--root` 아래에만 쓴다). 기존 `analysis-drain-export.mjs` 를 그대로 못 쓴 까닭: 원장 · 작업 폴더가 실행 위치 기준 gitignore 경로이고 main-serving 의 원장은 파일럿 6문항뿐이라 대상이 없다(main-serving 에는 쓰지 않는다).
+
+### 6-1. 대상과 판단
+
+| 묶음 | 문항 | 한 일 |
+|---|---|---|
+| 분석 행 없음 | H1906G1#31 · #33 · #34(R-BLANK) · H2403G2#20(R-CLAIM) | 새 분석 |
+| 본문 의심 · 분석 없음 | H1903G1#28(R-GRAMMAR) · H1906G1#32(R-BLANK) · #36 · #37(R-ORDER) · #38 · #39(R-INSERT) | 원문 문제지 PDF(2019년 3월 · 6월 고1)와 대조 — **5문항은 지문 · 선지가 원문과 같다**(각주만 빠짐 · `body_ok` 판정이 지나쳤다). **H1906G1#32 는 선지 ①이 DB 에 `counting from` 으로 잘려 있다(원문 `counting from 0`)** — 원문으로 분석하고 `body_recovered: true` |
+| 독립 검수 pass 2 · 새 판 | H1806G2#28 · H2503G1#40 · H2603G1#40 | 앞 판(in_review v1)에 독립 검수 analyst 가 단 revise 소견만 반영 — 함정 라벨 3곳 · 유인 서술 2곳 · H2603G1#40 출제 의도의 어색한 끝 문장 삭제. 나머지는 앞 판 그대로 |
+
+리드 지시의 「새 판 필요 2」는 실측 3문항이다(pass 2 인 in_review 판이 H1806G2#28 · H2503G1#40 · H2603G1#40 셋). 독립 검수 3명 pass 인 2문항(H1803G1#29 · H1806G2#27)은 분석을 고칠 것이 없어 초안에 넣지 않았다 — 남은 것은 발행 전환뿐이다.
+
+### 6-2. 검증
+
+- `analysis-drain-validate.mjs --set hakpyeong --strict --chunk <7개>`(cwd = drafts): **PASS · 오류 0 · 경고 1**(H2503G1#40 함정 2종 — analyst 소견대로 ②도 「반대 진술」로 바꾼 결과라 그대로 둠).
+- `analysis-drain-import.mjs --set hakpyeong --chunk <7개>`(미리보기 · `--commit` 없음 · DB 쓰기 없음): **적재 대상 13 · 건너뜀 0** — 근거 단위 목록 해시 · 원문 해시 · 정답 해시가 DB 현재 값과 모두 맞는다.
+- 분석의 `reviews`(setter · analyst · tutor)는 **작성자(이 줄)의 자체 점검**이다. 학평 발행 게이트는 이것을 세지 않고 `csat_independent_reviews` 만 센다.
+
+### 6-3. 적재하려면 — 순서 (사용자 결정 1번 뒤 · 리드 지시로)
+
+1. **(먼저 결정)** H1906G1#32 선지 ① 문자열 정정(`csat_items.choices` 기존 행 UPDATE — 사용자 결정). 고치지 않으면 독립 검수자가 블라인드 풀이에서 잘린 선지를 본다. 고치면 원문 해시가 바뀌므로 2번을 그 문항만 다시 한다.
+2. 실행 공간 결정 — 학평 원장 · 작업 폴더는 gitignore 다. 둘 중 하나:
+   - (가) drafts 를 그대로 쓴다: `cd D:/workspace/work-f-data/research/a4/drafts` 에서 저장소 스크립트를 경로로 부른다(이번 검증과 같은 방식).
+   - (나) 공식 작업 폴더로 옮긴다: drafts 의 `chunk-*.json` · `.out.json` 을 main-serving `scripts/csat/analysis-drain-hakpyeong/` 에 복사하고, 대상 13문항을 그 원장에 합친다(원장 덮어쓰기라 main 담당과 조율).
+3. `node --env-file=<apps/web/.env.local> <repo>/scripts/csat/analysis-drain-import.mjs --set hakpyeong --chunk <7개> --commit` — 게이트를 다시 돌린 뒤 **새 행 13개를 `in_review` 로** 넣는다(각 문항 최대 version + 1 · 기존 행 무변경 · 발행 시도 안 함).
+4. 독립 검수(`scripts/csat/review-drain.mjs`) — 분석 작성자(`analyst_run = work-f-research-20261117-a4`)와 **다른 실행 주체**가 한다.
+   - 새 분석 10문항: 페르소나 3 × 블라인드(`start → solve → reveal → submit`) = **30건**
+   - 새 판 3문항: 같은 문항 · 페르소나의 최초 블라인드 풀이가 있으므로 `rereview → submit` × 3 페르소나 = **9건**(앞 판의 pass 는 새 판 id 에 이어지지 않는다)
+   - 합계 **39건**. 반려가 나오면 그 문항만 고쳐 새 판 → 재검수.
+5. 발행 — `review-drain.mjs publish --items <…>`(트리거 `csat_guard_published` 가 유효 페르소나 3 · 근거 단위 해시를 판정). **학평 공개 범위가 넓어지는 단계라 사용자 결정 1번.** 이미 3명 pass 인 H1803G1#29 · H1806G2#27 도 여기서 함께.
+6. 지도 링크 — 본문 의심 6문항(+ 발행 분석이 이미 있는 26문항)은 `body_ok` 재판정(기존 행 UPDATE — 사용자 결정) 또는 트랙 B 의 R-1 수정(링크 조건을 「화면이 열리는가」로) 뒤에야 지도에서 링크가 생긴다.
