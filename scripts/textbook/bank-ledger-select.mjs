@@ -21,6 +21,7 @@ import { arg, selectIn, serviceDb, writeJson } from './_bank.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
+const G = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/passage-gate.ts')).href)
 const { itemWordSpec, isPrintablePassage, firstDefect } = await import('@vocaflow/library-pipeline')
 
 const basis = arg('basis')
@@ -33,6 +34,8 @@ if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || vl.length !== 2 || !vl.every(Number.isFi
   console.error('--basis <g1|g2|kice3> --vl <아래,위> --types <유형,…> --band <학년 밴드> --out <파일> 이 필요하다')
   process.exit(2)
 }
+// S34 지문 관문: --passage-gate 면 지문 관문(bank_passage_review)의 지금 판정이 pass 인 구간만 고른다(판정이 없거나 light_fix · reject 면 뺀다).
+const PASSAGE_GATE = process.argv.includes('--passage-gate')
 const exclude = new Set(String(arg('exclude') ?? '').split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => String(x?.article_id ?? x))))
 
 const db = await serviceDb()
@@ -65,6 +68,8 @@ const hasType = new Map()
 // 문장 넣기는 옛 결정론 문항(문단 번호 0…)이 준비 글 대부분에 붙어 있다 — 원장 길의 문항은 문단 번호 LEDGER_INSERT_PARAGRAPH_IDX 로 따로 넣으므로 그것만 「이미 있음」 으로 센다.
 for (const r of had) if (r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
 
+// 지문 관문의 판정(--passage-gate 일 때만 읽는다)
+const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []
 const drop = {}
 const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
 const byLedger = new Map(ledger.map((l) => [l.id, l]))
@@ -92,6 +97,10 @@ for (const s of ordered) {
     continue
   }
   if (L.sha256Hex(a.content) !== l.content_sha256) { no('본문이 판정 뒤에 바뀜'); continue }
+  if (PASSAGE_GATE) {
+    const latest = G.latestGate(gateRows, s.span_content_sha256)
+    if (!G.gateAllowsItems(latest)) { no(`지문 관문: ${latest?.verdict ?? '판정 없음'}`); continue }
+  }
   const text = L.ledgerSpanText(a.content, s)
   if (!text || L.sha256Hex(text) !== s.span_content_sha256) { no('구간 글자가 원장과 다름'); continue }
   if (!isPrintablePassage(text)) { no('인쇄할 수 없는 자국'); continue }
