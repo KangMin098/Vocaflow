@@ -257,7 +257,8 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
       await page.keyboard.press('Space')
       await expect(page.getByTestId('sheet-finished-yes')).toBeChecked()
       await tabTo(page, 'sheet-1-1', 400)
-      for (const d of sheetOf(KEYS.H2603G1, [20, 21, 22, 23, 24, 31, 32])) await page.keyboard.press(d)
+      // 사람이 누르는 빠르기(키 사이 약 60ms) — 지연 없이 45번을 몰아 누르면 2026-11-17 한 번 두 키가 빠졌다(43/45 · 사람 속도에서는 재현 안 됨 · 기록만)
+      for (const d of sheetOf(KEYS.H2603G1, [20, 21, 22, 23, 24, 31, 32])) { await page.keyboard.press(d, { delay: 30 }); await page.waitForTimeout(30) }
       await expect(page.getByTestId('sheet-progress')).toHaveText('45문항 중 45문항에 답을 넣었어요.')
     })
     await narrow('응답지 입력')
@@ -383,6 +384,12 @@ test.describe('B-2 2단계(실제 시각의 서버)', () => {
           expect(await axeViolations(page, '[data-testid="checkpoints"]')).toEqual([])
         })
       }
+      // 계획 진행 상자 — 제목 이름(순조 · 주의 · 손볼 때)과 바꿔 말한 까닭(data-says)을 남긴다(f-sim S-2 · 2라운드)
+      const outlook = page.getByTestId('outlook')
+      if (await outlook.isVisible().catch(() => false)) record(L, '9 (기록) 계획 진행', true, `data-level ${await outlook.getAttribute('data-level')} · data-says ${await outlook.getAttribute('data-says') ?? '없음'} — ${((await outlook.textContent()) ?? '').replace(/\s+/g, ' ').slice(0, 160)}`)
+      await check(L, '9 계획 진행 제목은 용어표의 이름(순조 · 주의 · 손볼 때)', async () => {
+        if (await outlook.isVisible().catch(() => false)) await expect(outlook.locator('h3')).toHaveText(/^계획 진행 — (순조|주의|손볼 때)$/)
+      })
       const before = await mapStates(page)
 
       // 10 두 번째 응답지
@@ -416,4 +423,60 @@ test.describe('B-2 2단계(실제 시각의 서버)', () => {
       await ctx.close()
     })
   }
+})
+
+// ───────────── 새 안내 두 상황(f-sim S-3 · S-8 · 2라운드) — 한 바퀴에는 없는 상황이라 짧게 따로 ─────────────
+test.describe('B-2 새 안내(실제 시각의 서버)', () => {
+  test.skip(PHASE !== 'p2', 'WORKF_PHASE=p2 로 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
+  const daysAhead = (n: number) => new Date(realNow().getTime() + n * 86_400_000 + 9 * 3_600_000).toISOString().slice(0, 10)
+  /** 준비는 API 로 — 기준 · 목표(고3 · 수능) · 응답지 한 장 */
+  async function prepare(browser: Browser, short: string, goal: { grade: number; date: string; weeklyMinutes: number }, wrong: number[]) {
+    const acc = await freshAccount(browser, short)
+    console.log(`[work-f] 새 안내 합성 계정 ${acc.email}`)
+    const api = await browser.newContext({ storageState: acc.storageState, baseURL: BASE })
+    api.setDefaultTimeout(180_000)
+    expect((await api.request.post('/api/csat/goal-reach', { data: { action: 'basis', clientKey: crypto.randomUUID(), basis: 'kice3' }, timeout: 180_000 })).status()).toBe(200)
+    const g = await api.request.put('/api/csat/diagnosis/map/goal', { data: { target: [90, 80, 70, 60, 50, 40][goal.grade - 1], grade: goal.grade, exam: 'suneung', date: goal.date, budget: { weeklyMinutes: goal.weeklyMinutes }, expectedGoalVersion: null, clientKey: crypto.randomUUID() }, timeout: 180_000 })
+    expect(g.status(), await g.text()).toBe(200)
+    const choices = Object.fromEntries([...sheetOf(KEYS['2024'], wrong)].map((d, i) => [i + 1, Number(d)]))
+    const saved = await api.request.post('/api/csat/diagnosis/sessions', { data: { examId: '2024', mode: 'live', takenAt: daysAgo(5), clientKey: crypto.randomUUID(), choices, flags: {} }, timeout: 180_000 })
+    expect(saved.status(), await saved.text()).toBe(200)
+    await api.close()
+    return openGoal(browser, acc.storageState)
+  }
+
+  test('S-8 — 실제 점수가 이미 목표 등급보다 높으면 그 사실을 말한다', async ({ browser }) => {
+    const L = 'B-2 새 안내 S-8'
+    // 거의 다 맞힌 응답지(1등급) · 목표 4등급
+    const { ctx, page, errors } = await prepare(browser, 'wf-goal-above', { grade: 4, date: inMonths(5), weeklyMinutes: 300 }, [31])
+    await check(L, '목표 줄 아래 「이미 높아요」', async () => {
+      await expect(page.getByTestId('above-target')).toContainText('목표(4등급)보다 이미 높아요')
+      record(L, '(기록) 화면의 말', true, ((await page.getByTestId('above-target').textContent()) ?? '').trim())
+    })
+    await check(L, 'axe', async () => { expect(await axeViolations(page, '[data-testid="current"]')).toEqual([]) })
+    await check(L, '콘솔 · 서버 오류 없음', async () => { expect(errors).toEqual([]) })
+    await ctx.close()
+  })
+
+  test('S-3 — 목표일까지 2주 미만이면 「주간 시간 늘리기」 를 빼고 그 까닭을 말한다', async ({ browser }) => {
+    const L = 'B-2 새 안내 S-3'
+    // 목표일 엿새 뒤 · 주 1시간 · 많이 틀린 응답지 → 배분이 모자라고(coverage < 1) 남은 주가 한 칸 주기(2주)보다 짧다
+    const { ctx, page, errors } = await prepare(browser, 'wf-goal-short', { grade: 1, date: daysAhead(6), weeklyMinutes: 60 }, [20, 21, 22, 23, 24, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42])
+    await check(L, '배분 부족 상자에 「2주가 들어가지 않아요」', async () => {
+      await expect(page.getByTestId('shortfall')).toBeVisible()
+      await expect(page.getByTestId('shortfall-period')).toContainText('한 칸 주기(2주)가 들어가지 않아요')
+      record(L, '(기록) 배분 부족 상자', true, ((await page.getByTestId('shortfall').textContent()) ?? '').replace(/\s+/g, ' ').slice(0, 200))
+    })
+    await check(L, '계획 진행에서 「주간 시간 늘리기」 를 권하지 않는다', async () => {
+      const outlook = page.getByTestId('outlook')
+      if (await outlook.isVisible().catch(() => false)) {
+        await expect(outlook).not.toContainText('주간 시간 늘리기')
+        await expect(outlook.locator('h3')).toHaveText(/^계획 진행 — (순조|주의|손볼 때)$/)
+        record(L, '(기록) 계획 진행', true, ((await outlook.textContent()) ?? '').replace(/\s+/g, ' ').slice(0, 200))
+      }
+    })
+    await check(L, 'axe', async () => { expect(await axeViolations(page, '[data-testid="goal-reach"]')).toEqual([]) })
+    await check(L, '콘솔 · 서버 오류 없음', async () => { expect(errors).toEqual([]) })
+    await ctx.close()
+  })
 })
