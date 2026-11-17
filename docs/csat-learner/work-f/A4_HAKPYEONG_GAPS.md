@@ -123,3 +123,16 @@ H2603G2 37(본문)
 - 미리보기(`node scripts/csat/work-f/a4-insert.mjs`): 게이트 오류 0 · **넣을 12**(분석 없던 9문항은 v1, 새 판 3문항 H1806G2#28 · H2603G1#40 · H2503G1#40 은 v2) · 건너뜀 1(H1906G1#32). 쓰기는 없다.
 - 위험 조사(`A2_EVIDENCE_REVIEW.md` §10): 넣어도, 검수를 붙여도 자동 발행 · 발행 판 강등은 없다. 다만 이 12문항 가운데 9문항은 **발행 판이 아예 없는 문항**이다. 발행하는 순간 학습자 뷰(`csat_items_public`)에 처음 나타난다 — 학평 공개 범위가 넓어지므로 사용자 결정 1번과 묶인다. `review-drain.mjs publish` 를 `--items` 없이 부르면 이 행들도 대상이 된다(3 pass 가 모인 뒤).
 - 적재: 리드 확인 뒤 `node scripts/csat/work-f/a4-insert.mjs --commit` → 결과 `D:/workspace/work-f-data/research/a4/a4-insert-report.json`.
+
+### 6-5. 적재 결과 (2026-11-17 22:00 KST · 리드 승인 뒤)
+
+- 실행: `node scripts/csat/work-f/a4-insert.mjs --commit`. 게이트 오류 0을 다시 확인한 뒤 **12행 insert**(건너뜀 1 = H1906G1#32 · 오류 0). 결과 `D:/workspace/work-f-data/research/a4/a4-insert-report.json`.
+- 확인(넣기 전후 DB 조회):
+  - `source = 'a4-fill-20261117'` 행 **12** · 문항 12(문항당 1행) · status **전부 in_review** · analyst_run `work-f-research-20261117-a4`
+  - 분석이 없던 9문항은 v1, H1806G2#28 · H2603G1#40 · H2503G1#40 은 v2
+  - **다른 판 불변**: 옛 v1 세 행(in_review · claude-code-drain)은 상태 · 출처 · 작성 시각이 넣기 전과 같다. 13문항 모두 published 행이 넣기 전에도 뒤에도 0이다. H1906G1#32 는 행이 생기지 않았다.
+- 학습자 화면은 바뀌지 않는다. 13문항 모두 발행 분석이 없어 문항 화면은 여전히 404다.
+- 남은 것:
+  - 독립 검수 12 × 3 = 36건(review-drain)
+  - H1906G1#32 선지 ① 정정 결정
+  - 발행. 9문항은 발행하는 순간 처음 공개되므로 사용자 결정 1번과 묶인다. `review-drain publish` 는 반드시 `--items` 와 함께 부른다(요청 R-6).
