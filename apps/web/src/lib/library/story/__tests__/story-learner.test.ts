@@ -181,6 +181,7 @@ const DEFAULT_RPC: Record<string, RpcHandler> = {
   story_reader_context: (args) => ok(contextData(Number(args?.p_unit_index ?? 0))),
   story_read_unit: (args) => ok(unitRow(Number(args?.p_unit_index))),
   story_unit_context_notes: (args) => ok({ release_key: args?.p_release_key, unit_index: args?.p_unit_index, notes: [] }),
+  story_unit_reading_supports: (args) => ok({ release_key: args?.p_release_key, unit_index: args?.p_unit_index, glosses: [], context_notes: [] }),
   story_record_position: (args) =>
     ok([
       {
@@ -224,6 +225,39 @@ describe('Story redesign boundaries', () => {
     expect(await reader(f, '1')).toMatchObject({ status: 'signed_out' })
     expect(rpcNames(f)).not.toContain('story_preview_unit')
     expect(rpcNames(f)).not.toContain('story_read_unit')
+    expect(rpcNames(f)).not.toContain('story_unit_reading_supports')
+  })
+
+  it('loads stored supports for the anonymous first unit only after a bound preview body', async () => {
+    const f = fake({ user: null, rpc: {
+      story_preview_unit: () => ok({ context: contextData(0, { progress: null, toc: contextData().toc.map((u: Json) => ({ ...u, completed: false })) }), body: unitRow(0) }),
+      story_unit_reading_supports: () => ok({ release_key: RK, unit_index: 0, glosses: [{ id: 'g', text: '  저장된 풀이 그대로  ' }], context_notes: [{ id: 'c', text: '현재 회차의 주석' }] }),
+    } })
+    expect(await reader(f, '0')).toMatchObject({ status: 'preview', readingSupports: { status: 'ready', releaseKey: RK, unitIndex: 0, glosses: [{ id: 'g', text: '  저장된 풀이 그대로  ' }] } })
+    expect(f.rpcCalls.find(c => c.fn === 'story_unit_reading_supports')?.args).toEqual({ p_release_key: RK, p_unit_index: 0 })
+    expect(rpcNames(f)).not.toContain('story_unit_context_notes')
+    expect(rpcNames(f)).not.toContain('story_record_position')
+    expect(rpcNames(f)).not.toContain('story_complete_unit')
+  })
+
+  it('loads supports for a signed-in unit without recording position or completion', async () => {
+    const f = fake({ rpc: { story_unit_reading_supports: () => ok({ release_key: RK, unit_index: 1, glosses: [{ id: 'g', text: '풀이' }], context_notes: [{ id: 'c', text: '맥락' }] }) } })
+    expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { text: BODY }, readingSupports: { status: 'ready', unitIndex: 1, contextNotes: [{ id: 'c', text: '맥락' }] } })
+    expect(rpcNames(f)).not.toContain('story_record_position'); expect(rpcNames(f)).not.toContain('story_complete_unit')
+  })
+
+  it('keeps support errors distinct from empty support while leaving a readable body usable', async () => {
+    for (const [response, reason] of [[dbError('missing', 'PGRST202'), 'not_ready'], [ok({ release_key: RK, unit_index: 2, glosses: [], context_notes: [] }), 'invalid'], [dbError('network'), 'temporary']] as const) {
+      const f = fake({ rpc: { story_unit_reading_supports: () => response } })
+      expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { text: BODY }, readingSupports: { status: 'unavailable', reason } })
+    }
+  })
+
+  it('does not request supports for an entry page, invalid body, or blocked learner', async () => {
+    for (const [f, unit] of [[fake(), undefined], [fake({ rpc: { story_read_unit: () => dbError('story:release_unavailable') } }), '1'], [fake({ profile: { status: 'suspended' } }), '1']] as const) {
+      await reader(f, unit)
+      expect(rpcNames(f)).not.toContain('story_unit_reading_supports')
+    }
   })
 
   it('a withdrawn preview fails closed even if catalog retains a stale row', async () => {
@@ -456,7 +490,7 @@ describe('loadStoryReaderPage', () => {
   it('?unit=1: 문맥 · 본문 모두 같은 발행 키 · 단위 · 본문은 저장값 그대로', async () => {
     const f = fake()
     const s = await reader(f, '1')
-    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_read_unit', 'story_unit_context_notes', 'story_discovery', 'story_release_extras', 'story_release_extras'])
+    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_read_unit', 'story_unit_context_notes', 'story_unit_reading_supports', 'story_discovery', 'story_release_extras', 'story_release_extras'])
     expect(f.rpcCalls[0].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
     expect(f.rpcCalls[1].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
     expect(f.rpcCalls[2].args).toEqual({ p_release_key: RK, p_unit_index: 1 })

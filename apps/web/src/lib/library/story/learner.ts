@@ -7,6 +7,7 @@
 // U1(T-0187 · dev 원장20261026110732) `public.story_release_guidance(p_release_key text default null)`(supabase/migrations/20261026110732_lcp_story_u1_guidance.sql) ·
 // W2(T-0189 · 미적용 제안) `public.story_unit_context_notes(p_release_key text, p_unit_index integer) returns jsonb`
 // (supabase/migrations/_pending_lcp_story_w2_context_notes.sql — 함수가 없으면 「불러오지 못함」).
+// `story_unit_reading_supports`는 실제 본문 확인 뒤의 읽기 전용 도움이다. 비로그인은 공개 첫 회차만, 나머지는 학습자 판정을 따른다.
 //
 // 학습자 판정 = DB story.require_learner 와 같다: 쿠키 세션의 auth.getUser() 사용자가 있어야 하고, user_profiles.status 가
 //   'suspended' · 'deleted' 면 막는다(프로필 행이 없으면 막지 않는다 — isUsableAccount). 프로필 조회가 실패하면 닫는다(학습자 RPC 를 부르지 않는다).
@@ -35,6 +36,7 @@ import type {
   StoryCompletionLabel,
   StoryContextNote,
   StoryContextNotesView,
+  StoryReadingSupportsView,
   StoryCoverage,
   StoryKind,
   StoryLearnerFailure,
@@ -85,6 +87,7 @@ export type StoryLearnerRpcName =
   | 'story_complete_unit'
   | 'story_release_guidance'
   | 'story_unit_context_notes'
+  | 'story_unit_reading_supports'
   | 'story_unit_activity'
   | 'story_discovery'
   | 'story_preview_unit'
@@ -202,6 +205,7 @@ const STORY_CODE_MAP: Readonly<Record<string, StoryLearnerFailureCode>> = {
   'story:reader_context_mismatch': 'reader_data_invalid',
   'story:guidance_mismatch': 'reader_data_invalid',
   'story:context_notes_mismatch': 'reader_data_invalid',
+  'story:reading_supports_mismatch': 'reader_data_invalid',
   'story:activity_locked': 'activity_locked',
   'story:activity_unsupported': 'activity_unavailable',
   'story:activity_not_found': 'activity_unavailable',
@@ -220,6 +224,7 @@ const MAY_BE_MISSING: readonly StoryLearnerRpcName[] = [
   'story_reader_context',
   'story_release_guidance',
   'story_unit_context_notes',
+  'story_unit_reading_supports',
   // T-0228 — 근거 선택 활동(사용자 승인 전 · 미적용일 수 있다)
   'story_unit_activity',
 ]
@@ -482,6 +487,37 @@ async function loadContextNotes(client: StoryLearnerClient, releaseKey: string, 
   const parsed = parseStoryContextNotes(res.data, { releaseKey, unitIndex })
   if (!parsed) return { status: 'unavailable', reason: 'invalid' }
   return { status: 'ready', ...parsed }
+}
+
+/** 새 RPC의 좁은 공개 응답만 허용한다. 잘못된 결속·빈 문구·중복 ID는 도움 없음이 아니라 invalid다. */
+export function parseStoryReadingSupports(
+  data: unknown,
+  expected: { releaseKey: string; unitIndex: number },
+): Extract<StoryReadingSupportsView, { status: 'ready' }> | null {
+  if (!isRecord(data) || Object.keys(data).some(k => !['release_key', 'unit_index', 'glosses', 'context_notes'].includes(k))) return null
+  if (data.release_key !== expected.releaseKey || !isStoryReleaseKey(data.release_key)) return null
+  if (data.unit_index !== expected.unitIndex || !isUnitIndex(data.unit_index)) return null
+  const seen = new Set<string>()
+  const notes = (raw: unknown): StoryContextNote[] | null => {
+    if (!Array.isArray(raw)) return null
+    const out: StoryContextNote[] = []
+    for (const row of raw) {
+      if (!isRecord(row) || Object.keys(row).some(k => !['id', 'text'].includes(k))) return null
+      if (!nonEmpty(row.id) || seen.has(row.id) || typeof row.text !== 'string' || row.text.trim() === '') return null
+      seen.add(row.id)
+      out.push({ id: row.id, text: row.text })
+    }
+    return out
+  }
+  const glosses = notes(data.glosses), contextNotes = notes(data.context_notes)
+  if (!glosses || !contextNotes) return null
+  return { status: 'ready', releaseKey: data.release_key, unitIndex: data.unit_index, glosses, contextNotes }
+}
+
+async function loadReadingSupports(client: StoryLearnerClient, releaseKey: string, unitIndex: number): Promise<StoryReadingSupportsView> {
+  const res = await callRpc(client, 'story_unit_reading_supports', { p_release_key: releaseKey, p_unit_index: unitIndex })
+  if (!res.ok) return { status: 'unavailable', reason: guidanceReason(res) }
+  return parseStoryReadingSupports(res.data, { releaseKey, unitIndex }) ?? { status: 'unavailable', reason: 'invalid' }
 }
 
 /** `story_my_progress()` 전체. */
@@ -934,7 +970,7 @@ function catalogMatchesContext(row: StoryCatalogRelease, ctx: StoryReaderContext
 /**
  * 독서 화면 판정. 순서: 입력 형식(RPC 전) → 학습자 판정(비로그인 → signed_out · 차단 → blocked, 학습자 RPC 없음) →
  * story_reader_context(unit ?? 0) → `?unit=` 이 있으면 story_read_unit(같은 발행 키 · 단위 · 단위 수 · 제목에 결속) →
- * 본문이 있으면 story_unit_context_notes(실패 = contextNotes unavailable · 독서는 그대로) →
+ * 본문이 있으면 기존 맥락 주석과 story_unit_reading_supports(실패 = unavailable · 독서는 그대로) →
  * 서가 재관찰(이 발행본의 서가 메타 = release · 같은 작품의 다른 발행본 = siblings · 조회 성공인데 이 발행본이 없으면 unavailable ·
  * 조회 실패면 release · siblings 모두 null). 위치 기록 · 단위 완료를 부르지 않는다.
  */
@@ -961,7 +997,7 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
       if (!body || !context || !release || body.releaseKey !== releaseKey || body.unitIndex !== 0 || body.unitCount !== context.unitCount || !catalogMatchesContext(release, context)) {
         return { status: 'unavailable', failure: fail('reader_data_invalid') }
       }
-      return { status: 'preview', release, unit: body, loginHref: loginUrlWithReturn(`${readerHrefForPreview(releaseKey)}?unit=${body.unitCount > 1 ? 1 : 0}`), guidance: await guidanceForRelease(client, rows!, releaseKey) }
+      return { status: 'preview', release, unit: body, loginHref: loginUrlWithReturn(`${readerHrefForPreview(releaseKey)}?unit=${body.unitCount > 1 ? 1 : 0}`), guidance: await guidanceForRelease(client, rows!, releaseKey), readingSupports: await loadReadingSupports(client, releaseKey, 0) }
     }
     if (!learner.ok) return readerFailureState(client, learner, ctxReq)
 
@@ -988,12 +1024,13 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
     }
     // 맥락 설명은 본문을 받은 단위 화면에서만 · 본문 뒤에 부른다. 실패해도 본문 · 진도 판정은 그대로다(unavailable 로만 남는다).
     const contextNotes = body === null ? null : await loadContextNotes(client, releaseKey, body.unitIndex)
+    const readingSupports = body === null ? null : await loadReadingSupports(client, releaseKey, body.unitIndex)
 
     // 마지막 서가 조회 = 이용 가능 재관찰. 조회는 됐는데 이 발행본이 없으면(읽는 사이 철회 · 권리 보류) 앞서 읽은 본문을 보이지 않고 닫는다.
     // 조회 실패는 「정보를 불러오지 못함」(release · siblings 모두 null)이다.
     const rows = await catalogRows(client)
     if (!rows) {
-      return { status: 'ready', viewerId: learner.userId, context, release: null, unit: body, siblings: null, otherWorks: null, guidance: GUIDANCE_NOT_LOADED, contextNotes }
+      return { status: 'ready', viewerId: learner.userId, context, release: null, unit: body, siblings: null, otherWorks: null, guidance: GUIDANCE_NOT_LOADED, contextNotes, readingSupports }
     }
     const release = rows.find((r) => r.releaseKey === context.releaseKey)
     if (!release) return { status: 'unavailable', failure: fail('release_unavailable') }
@@ -1008,7 +1045,7 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
     const otherWorks = new Set(rows.filter((r) => r.workKey !== context.workKey).map((r) => r.workKey)).size
     // 선택 안내는 작품 입구(?unit 없음)에서만 보인다 — 단위 화면에서는 부르지 않는다. 실패해도 독서는 그대로다.
     const guidance = unit === null ? await guidanceForRelease(client, rows, releaseKey) : GUIDANCE_NOT_LOADED
-    return { status: 'ready', viewerId: learner.userId, context, release, unit: body, siblings, otherWorks, guidance, contextNotes, extras, nextStory }
+    return { status: 'ready', viewerId: learner.userId, context, release, unit: body, siblings, otherWorks, guidance, contextNotes, readingSupports, extras, nextStory }
   } catch {
     return { status: 'unavailable', failure: fail('temporary') }
   }

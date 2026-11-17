@@ -277,6 +277,23 @@ describe('서버 거부 — 읽은 뒤에도 개인 내용 폐기 + refresh + �
   })
 })
 
+describe('완료 저장과 다음 단위 이동의 순서', () => {
+  it('완료 액션이 끝나기 전에는 위치 저장/이동을 보내지 않고, 끝나면 다음 단위로 이동한다', async () => {
+    const d = deferred<DoneResult>()
+    const { session, recordPosition, navigate } = setup({ actions: { completeUnit: () => d.promise } })
+    const marking = session.complete(1)
+    expect(session.getSnapshot().completing).toEqual([1])
+    await session.go(2, 'navigate')
+    expect(recordPosition).not.toHaveBeenCalled()
+    expect(navigate).not.toHaveBeenCalled()
+    d.resolve(done(1, 2))
+    await marking
+    await session.go(2, 'navigate')
+    expect(recordPosition).toHaveBeenCalledTimes(1)
+    expect(navigate).toHaveBeenCalledWith(`/library/stories/${KEY_A}?unit=2`)
+  })
+})
+
 describe('낡은 응답', () => {
   it('화면이 떠난 뒤(발행본 교체 · 언마운트) 도착한 응답은 버린다', async () => {
     const d = deferred<PosResult>()
