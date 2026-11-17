@@ -1,7 +1,7 @@
 // packages/library-pipeline/src/textbook/ledger-line.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { ledgerParagraphs, ledgerSentences, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
+import { buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
 
 const BODY = 'First point stands here. Second point follows it! Does a third one ask?\n\n  Another paragraph begins. It ends "quietly." \r\nLast line alone.'
 
@@ -63,6 +63,7 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
       [{ edit_need: 'adapt' }, 'topic', 'edit_need'],
       [{}, 'mood', 'type_edits_passage'],
       [{}, 'blank', 'type_edits_passage'],
+      [{ item_types: { insert: 'no' } }, 'insert', 'type_not_fit'],
       [{ item_types: { topic: 'no' } }, 'topic', 'type_not_fit'],
       [{ item_types: null }, 'topic', 'type_not_fit'],
       [{ mean_v: 3.12 }, 'topic', 'vocab_range'],
@@ -108,5 +109,48 @@ describe('ledgerSourceEligible — K1 ① 을 원장으로', () => {
     expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, passage: false } })).toEqual({ ok: false, reason: 'not_passage' })
     expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, edit_need: 'adapt' } })).toEqual({ ok: false, reason: 'edit_need' })
     expect(ledgerSourceEligible({ ...ok, type: 'blank' })).toEqual({ ok: false, reason: 'type_edits_passage' })
+  })
+})
+
+describe('문장 넣기(insert) — 구간에서 한 문장을 뺀다', () => {
+  const S = ['The first sentence opens the whole topic here.', 'However, this second one turns against that view.', 'A third sentence then gives one clear example.', 'That example shows why the turn matters so much.', 'The fifth sentence closes the short argument well.', 'Finally a sixth one adds a brief closing remark.']
+  const SPAN = `${S.slice(0, 3).join(' ')}
+
+${S.slice(3).join(' ')}`
+  const RATIONALE = '주어진 문장의 "That example" 은 바로 앞 문장의 예시를 받으므로 셋째 문장 뒤에만 들어간다. 다른 자리에서는 가리키는 예시가 아직 나오지 않았다.'
+
+  it('문단이 나뉜 구간도 문장으로 편다 — 이은 글자가 구간의 낱말과 같다', () => {
+    expect(insertSentences(SPAN)).toEqual(S)
+    expect(insertNormalized(SPAN)).toBe(S.join(' '))
+  })
+  it('문장이 5~10개가 아니거나 6낱말보다 짧은 문장이 있으면 못 쓴다', () => {
+    expect(insertSentences(S.slice(0, 4).join(' '))).toBeNull()
+    expect(insertSentences([...S.slice(0, 5), 'Too short here.'].join(' '))).toBeNull()
+  })
+  it('뺀 문장을 정답 자리에 끼우면 구간이 되살아난다', () => {
+    const payload = buildInsertPayload(S, 3)
+    expect(payload).toEqual({ remaining: [S[0], S[1], S[2], S[4], S[5]], insert_sentence: S[3], gap_count: 6 })
+    expect(insertPassage(payload, 3)).toBe(S.join(' '))
+    expect(insertPassage(payload, 2)).not.toBe(S.join(' '))
+    expect(insertPassage(payload, 9)).toBeNull()
+  })
+  it('형식 관문: 정답 자리 1~5 · 해설에 한글과 인용', () => {
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 3), position: 3, rationale_ko: RATIONALE })).toEqual([])
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 0), position: 0, rationale_ko: RATIONALE })).toContain('정답 자리가 1~5(그리고 문장 수 안)가 아니다')
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 3), position: 3, rationale_ko: '짧다' })).toContain('해설이 비었거나 너무 짧다')
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 3), position: 3, rationale_ko: 'x'.repeat(50) })).toContain('해설에 한글이 없다')
+    expect(checkLedgerInsertItem({ payload: null, position: 1, rationale_ko: RATIONALE })).toEqual(['문항의 재료(remaining · insert_sentence)가 없다'])
+  })
+  it('K1 ① — 지금 본문에서 다시 꺼낸 구간과 견준다: 문장을 고치거나 자리를 틀리게 적으면 풀린다', () => {
+    const body = `Intro line stands alone here.
+${SPAN}`
+    const spanText = ledgerSpanText(body, { para_from: 2, para_to: 3, sentence_from: 'p2.s1', sentence_to: 'p3.s3' })!
+    expect(spanText).toBe(SPAN)
+    const payload = buildInsertPayload(S, 3)
+    const base = { type: 'insert', articleContent: body, ledger: { decision: 'use', rubric_version: '1.1', content_sha256: sha256Hex(body) }, span: { passage: true, span_content_sha256: sha256Hex(SPAN), self_contained: 'yes', edit_need: 'none' }, spanText }
+    expect(ledgerSourceEligible({ ...base, passage: insertPassage(payload, 3)! })).toEqual({ ok: true })
+    expect(ledgerSourceEligible({ ...base, passage: insertPassage(payload, 2)! })).toEqual({ ok: false, reason: 'passage_not_span' })
+    expect(ledgerSourceEligible({ ...base, passage: insertPassage({ ...payload, insert_sentence: 'That example shows why it matters.' }, 3)! })).toEqual({ ok: false, reason: 'passage_not_span' })
+    expect(ledgerSourceEligible({ ...base, spanText: null, passage: insertPassage(payload, 3)! })).toEqual({ ok: false, reason: 'span_not_reproduced' })
   })
 })

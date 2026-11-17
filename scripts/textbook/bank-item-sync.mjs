@@ -33,9 +33,9 @@ const arts = new Map((await selectIn(db, 'library_articles', 'id, source', 'id',
 // 원장 길의 문항: 원장 행 · 구간 · 지금 본문을 한꺼번에 읽는다.
 const viaLedger = bank.filter((b) => b.review_summary?.source?.basis === 'ledger')
 const ledgerRows = new Map((await selectIn(db, 'source_ledger', 'id, article_id, decision, rubric_version, content_sha256', 'id', [...new Set(viaLedger.map((b) => b.review_summary.source.ledger_id))])).map((r) => [r.id, r]))
-const spanRows = new Map((await selectIn(db, 'source_ledger_span', 'id, ledger_id, passage, span_content_sha256, self_contained, edit_need', 'id', [...new Set(viaLedger.map((b) => b.review_summary.source.span_id))])).map((r) => [r.id, r]))
+const spanRows = new Map((await selectIn(db, 'source_ledger_span', 'id, ledger_id, passage, span_content_sha256, self_contained, edit_need, para_from, para_to, sentence_from, sentence_to', 'id', [...new Set(viaLedger.map((b) => b.review_summary.source.span_id))])).map((r) => [r.id, r]))
 const bodies = new Map((await selectIn(db, 'library_articles', 'id, content', 'id', [...new Set(viaLedger.map((b) => b.source_article_id))])).map((a) => [a.id, a.content]))
-const itemTypes = new Map((await selectIn(db, 'csat_dcp_items', 'id, type', 'id', viaLedger.map((b) => b.item_id))).map((r) => [r.id, r.type]))
+const itemTypes = new Map((await selectIn(db, 'csat_dcp_items', 'id, type', 'id', ids)).map((r) => [r.id, r.type]))
 
 const tally = {}
 const changes = []
@@ -50,7 +50,7 @@ for (const b of bank) {
     const span = spanRows.get(src.span_id) ?? null
     const fit =
       ledger && span && ledger.article_id === b.source_article_id && span.ledger_id === ledger.id
-        ? LEDGER.ledgerSourceEligible({ type: itemTypes.get(b.item_id), passage: String(it.payload?.passage ?? ''), articleContent: String(bodies.get(b.source_article_id) ?? ''), ledger, span })
+        ? LEDGER.ledgerSourceEligible({ type: itemTypes.get(b.item_id), passage: itemTypes.get(b.item_id) === 'insert' ? String(LEDGER.insertPassage(it.payload, Number(it.answer_key?.position)) ?? '') : String(it.payload?.passage ?? ''), articleContent: String(bodies.get(b.source_article_id) ?? ''), ledger, span, spanText: itemTypes.get(b.item_id) === 'insert' ? LEDGER.ledgerSpanText(String(bodies.get(b.source_article_id) ?? ''), span) : null })
         : { ok: false, reason: 'no_ledger_row' }
     eligible = fit.ok
     sourceCheck = { basis: 'ledger', ok: fit.ok, reason: fit.ok ? null : fit.reason }
@@ -63,9 +63,10 @@ for (const b of bank) {
   const j = gate.judgeBankItem({
     sourceEligible: eligible === true && it.ref_id === b.source_article_id,
     sourceOriginal: arts.get(b.source_article_id)?.source === 'original',
-    formatPass: b.review_summary?.format === 'checkDrainItem',
+    formatPass: ['checkDrainItem', 'checkLedgerInsertItem'].includes(b.review_summary?.format),
     maker: { model: b.maker_model, session: b.maker_session },
-    answer: Number(it.answer_key?.answer) || null,
+    // 가림 답과 견줄 정답: 선지형은 answer, 문장 넣기는 position(1~5).
+    answer: Number(itemTypes.get(b.item_id) === 'insert' ? it.answer_key?.position : it.answer_key?.answer) || null,
     currentDigest: reviewDigest(it.payload, it.answer_key),
     reviews: reviews.filter((r) => r.item_id === b.item_id),
   })

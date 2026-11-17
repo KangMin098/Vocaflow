@@ -247,6 +247,43 @@ describe('planLoad — 건너뛰기 · 묶음 · 거부', () => {
   })
 })
 
+describe('여러 무리의 적재용 파일을 차례로 받는다(S33) — 같은 유일 키는 건너뛴다', () => {
+  const asExisting = (plan: ReturnType<typeof planLoad>): ExistingLedger[] =>
+    plan.insert.map((b) => ({ id: String(b.ledger?.id), identity: b.identity, result_sha256: String(b.ledger?.result_sha256), spanIndexes: b.spans.map((s) => s.span_index as number) }))
+
+  it('둘째 무리에 첫 무리와 같은 글(같은 유일 키)이 섞여 있으면 그 글만 건너뛰고 새 글만 넣는다', () => {
+    const groupA = { ledger: [ledgerRow(1), ledgerRow(2)], spans: [spanRow(1, 0), spanRow(2, 0)] }
+    const groupB = { ledger: [ledgerRow(2), ledgerRow(3)], spans: [spanRow(2, 0), spanRow(3, 0), spanRow(3, 1)] }
+    const first = planLoad({ ...groupA, knownArticles: known(1, 2, 3), existing: [], newId })
+    const second = planLoad({ ...groupB, knownArticles: known(1, 2, 3), existing: asExisting(first), newId })
+    expect(second.rejected).toEqual([])
+    expect(second.skipped).toBe(1)
+    expect(second.insert.map((b) => b.article_id)).toEqual([uuid(3)])
+    expect(second.rows).toEqual({ ledger: 1, span: 2 })
+    // 차례를 바꿔도 끝에 든 글은 같다(무리의 차례가 결과를 바꾸지 않는다)
+    const firstB = planLoad({ ...groupB, knownArticles: known(1, 2, 3), existing: [], newId })
+    const secondA = planLoad({ ...groupA, knownArticles: known(1, 2, 3), existing: asExisting(firstB), newId })
+    expect([...firstB.insert, ...secondA.insert].map((b) => b.article_id).sort()).toEqual([uuid(1), uuid(2), uuid(3)])
+  })
+
+  it('같은 글이라도 본문 해시가 다르면 다른 유일 키다 — 둘째 무리의 판정이 따로 들어간다(앞 행은 그대로)', () => {
+    const first = planLoad({ ledger: [ledgerRow(1)], spans: [spanRow(1, 0)], knownArticles: known(1), existing: [], newId })
+    const changed = ledgerRow(1, { id: uuid(2001), content_sha256: sha('f') })
+    const second = planLoad({ ledger: [changed], spans: [spanRow(1, 0, { id: uuid(6001), ledger_id: uuid(2001) })], knownArticles: known(1), existing: asExisting(first), newId })
+    expect(second.skipped).toBe(0)
+    expect(second.insert).toHaveLength(1)
+    expect(second.insert[0].identity).not.toBe(first.insert[0].identity)
+  })
+
+  it('같은 무리를 다시 받으면 넣을 것이 0 이다', () => {
+    const group = { ledger: [ledgerRow(1), ledgerRow(2)], spans: [spanRow(1, 0), spanRow(2, 0)] }
+    const first = planLoad({ ...group, knownArticles: known(1, 2), existing: [], newId })
+    const again = planLoad({ ...group, knownArticles: known(1, 2), existing: asExisting(first), newId })
+    expect(again.rows).toEqual({ ledger: 0, span: 0 })
+    expect(again.skipped).toBe(2)
+  })
+})
+
 describe('batchBundles — 500행 단위 · 글 하나는 쪼개지 않는다', () => {
   const bundle = (n: number, spans: number, withLedger = true): LoadBundle => ({ identity: String(n), article_id: uuid(n), ledger: withLedger ? ledgerRow(n) : null, spans: Array.from({ length: spans }, (_, i) => spanRow(n, i)) })
   const rows = (b: LoadBundle[]) => b.reduce((s, x) => s + (x.ledger ? 1 : 0) + x.spans.length, 0)

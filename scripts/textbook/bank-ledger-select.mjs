@@ -10,7 +10,8 @@
 //
 // 실행:
 //   pnpm dlx tsx scripts/textbook/bank-ledger-select.mjs --basis kice3 --vl 3.12,3.5 --types topic,main_point --band 6 --need 40 --out <파일.json>
-//     [--exclude <글 id 목록 JSON>]   이미 다른 자리가 쓴 글을 뺀다
+//     [--exclude <글 id 목록 JSON>]   이미 다른 자리가 쓴 글을 뺀다(여러 파일은 쉼표로)
+//   --types insert 는 문장 넣기 — 고른 구간에 문장 목록과 원장의 삽입 후보를 싣는다(bank-insert-drain.mjs 가 읽는다)
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -32,7 +33,7 @@ if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || vl.length !== 2 || !vl.every(Number.isFi
   console.error('--basis <g1|g2|kice3> --vl <아래,위> --types <유형,…> --band <학년 밴드> --out <파일> 이 필요하다')
   process.exit(2)
 }
-const exclude = new Set(arg('exclude') ? JSON.parse(fs.readFileSync(arg('exclude'), 'utf8')).map(String) : [])
+const exclude = new Set(String(arg('exclude') ?? '').split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => String(x?.article_id ?? x))))
 
 const db = await serviceDb()
 // 원장 전체를 고유 키 차례로 읽는다(1,000행에서 잘리지 않게).
@@ -59,9 +60,10 @@ const spans = await selectIn(
   ledger.map((l) => l.id),
 )
 const arts = new Map((await selectIn(db, 'library_articles', 'id, title, source, status, content, display_only', 'id', [...new Set(ledger.map((l) => l.article_id))])).map((a) => [a.id, a]))
-const had = await selectIn(db, 'csat_dcp_items', 'id, ref_id, type', 'ref_id', [...arts.keys()])
+const had = await selectIn(db, 'csat_dcp_items', 'id, ref_id, type, paragraph_idx', 'ref_id', [...arts.keys()])
 const hasType = new Map()
-for (const r of had) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
+// 문장 넣기는 옛 결정론 문항(문단 번호 0…)이 준비 글 대부분에 붙어 있다 — 원장 길의 문항은 문단 번호 LEDGER_INSERT_PARAGRAPH_IDX 로 따로 넣으므로 그것만 「이미 있음」 으로 센다.
+for (const r of had) if (r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
 
 const drop = {}
 const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
@@ -95,6 +97,19 @@ for (const s of ordered) {
   if (!isPrintablePassage(text)) { no('인쇄할 수 없는 자국'); continue }
   if (firstDefect(text)) { no('추출 결함'); continue }
   const type = able.sort((x, y) => count[x.t] - count[y.t] || types.indexOf(x.t) - types.indexOf(y.t))[0].t
+  // 문장 넣기(S33): 구간이 5~10문장 · 문장마다 6낱말 이상이고, 문장을 이으면 구간과 낱말까지 같아야 한다(문단 나눔은 편다).
+  // 뺄 문장의 후보는 원장의 삽입 후보(deep.insert_candidates) 가운데 자리 1~5 인 것 — 없으면 집필 쪽이 고른다.
+  let insert = null
+  if (type === 'insert') {
+    const sentences = L.insertSentences(text)
+    if (!sentences) { no('문장 넣기: 5~10문장 · 문장마다 6낱말 이상이 아님'); continue }
+    const ids = L.ledgerParagraphs(a.content).filter((p) => p.n >= s.para_from && p.n <= s.para_to).flatMap((p) => L.ledgerSentences(p.text, p.n).map((x) => x.id))
+    const first = ids.indexOf(s.sentence_from)
+    const candidates = (Array.isArray(s.deep?.insert_candidates) ? s.deep.insert_candidates : [])
+      .map((c) => ({ position: ids.indexOf(c?.sentence_id) - first, clue: c?.clue?.phrase ?? null }))
+      .filter((c) => c.position >= 1 && c.position <= 5 && c.position < sentences.length)
+    insert = { sentences, candidates, normalized_sha256: L.sha256Hex(L.insertNormalized(text)) }
+  }
   count[type]++
   usedArticle.add(a.id)
   picked.push({
@@ -103,6 +118,7 @@ for (const s of ordered) {
     passage: text,
     ledger: { ledger_id: l.id, span_id: s.id, rubric: l.rubric_version, content_sha256: l.content_sha256, span_content_sha256: s.span_content_sha256, level: s.level, mean_v: s.mean_v, word_count: s.word_count, edit_need: s.edit_need, article_status: a.status },
     deep: L.makerDeep(type, s.deep),
+    ...(insert ? { insert } : {}),
   })
 }
 writeJson(out, picked)
