@@ -1,6 +1,6 @@
 // apps/web/src/components/csat/goal/__tests__/bank-screen.test.tsx
 // 학습지도 계획 화면의 교재 은행 부분(S25 §1 · §2).
-//   · 고정본: 교재가 없을 때(bank 없음 · null · 빈 목록) 계획 화면이 바꾸기 전(S25 착수 때 브랜치 HEAD 의 화면)과 글자까지 같다
+//   · 고정본: 교재가 없을 때(bank 없음 · null · 빈 목록) 계획 화면이 글자까지 같다 — S25 착수 때 화면으로 만들고, S37(v5-canon-1.12)에서 「준비 중」 → 「아직 없어요 + 앱 밖에서 할 것」 문구만 바꿔 다시 만들었다
 //   · 교재가 있을 때: 자료 칸에 교재 한 줄 · 넣기/빼기 · 사실만 말하는 꼬리표 · 「추정」 · 「AI 검수만」 · 주당 꼭지 수 1~4
 //   · 「이번 주에 할 것」: 다음 꼭지와 [풀기] · 교재가 없는 칸은 「앱 밖에서」 · 교재 줄의 진행은 꼭지 수(손 표시 없음)
 import fs from 'node:fs'
@@ -8,7 +8,7 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { BANK_NOTE, lessonRowsOf, offerOf, weekTasksOf } from '@/lib/csat/map/v5/bank'
+import { BANK_NOTE, lessonRowsOf, noOfferSays, offerOf, offersForCell, weekTasksOf } from '@/lib/csat/map/v5/bank'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { composeGoalReach, type FrozenPlan } from '@/lib/csat/map/v5/compose'
 import { base, items, rec } from '@/lib/csat/map/v5/__tests__/bases.fixtures'
@@ -19,7 +19,7 @@ import { renderScreen, VIEW } from './bank-golden.fixture'
 const GOLDEN = fs.readFileSync(path.resolve(__dirname, 'goal-screen-no-bank.golden.html'), 'utf8')
 const P = '11111111-2222-4333-8444-555555555555'
 const L = (n: number) => `aaaaaaaa-bbbb-4ccc-8ddd-${String(n).padStart(12, '0')}`
-const offer = offerOf({ id: P, title: '주제 · 요지 연습 1', basis: 'kice3', map_task: 'R3', item_types: ['topic', 'main_point'], units: 2, lessons_per_unit: 4, items_per_lesson: 2, lesson_minutes: 9, passage_band: 'in', passage_vl_avg: 3.1, edition: 1 })!
+const offer = offersForCell([offerOf({ id: P, title: '주제 · 요지 연습 1', basis: 'kice3', map_task: 'R3', item_types: ['topic', 'main_point'], units: 2, lessons_per_unit: 4, items_per_lesson: 2, lesson_minutes: 9, passage_band: 'in', passage_vl_avg: 3.1, edition: 1 })!], 'kice3', 'R3-D2')[0]
 const render = (extra: Record<string, unknown> = {}) => renderScreen(GoalReachScreen as never, extra)
 
 describe('고정본 — 교재가 없으면 계획 화면이 지금과 글자까지 같다', () => {
@@ -34,16 +34,17 @@ describe('교재가 있는 칸', () => {
   const html = render({ bank: { offers: { 'R3-D2': [offer] }, week: null, lessons: {} } satisfies BankView })
   it('자료 칸에 교재 한 줄 · 사실만(유형 · 문항 수 · 지문 수준) · 추정 · AI 검수만', () => {
     expect(html).toContain('data-testid="plan-material-R3-D2"')
-    expect(html).toContain('주제 · 요지 연습 1 — 주제 · 요지 · 8꼭지 16문항(꼭지당 2문항 · 약 9분) · 기준 범위 안의 글')
+    expect(html).toContain('주제 · 요지 연습 1 — 주제 · 요지 · 8꼭지 16문항(꼭지당 2문항 · 약 9분) · 기준 범위 안의 글 · 주 4꼭지면 약 2주')
     expect(html).toContain(BANK_NOTE)
     expect(BANK_NOTE).toMatch(/추정한 교재/)
     expect(BANK_NOTE).toMatch(/AI 검수만 거쳤어요/)
     expect(html).toContain('교재를 놓은 줄은 그 교재의 꼭지를 앱에서 풀어요.')
   })
-  it('넣기 단추는 보이는 이름 + 칸을 밝힌 이름(접근성) · 교재가 없는 칸은 지금 문구 그대로', () => {
+  it('넣기 단추는 보이는 이름 + 칸을 밝힌 이름(접근성) · 교재가 없는 칸은 「아직 없어요」 + 앱 밖에서 할 것(S37)', () => {
     expect(html).toMatch(/aria-label="[^"]*에 교재 「주제 · 요지 연습 1」 넣기"[^>]*data-testid="plan-product-add-R3-D2"/)
     expect(html).toContain('data-testid="plan-amount-R3-D2"')
-    expect(html).toContain('앱 밖에서(교재는 준비 중)')
+    expect(html).toContain(noOfferSays('R2-D2', 8))
+    expect(html).not.toContain('교재는 준비 중')
   })
 })
 
@@ -95,8 +96,8 @@ describe('작업 F — 채울 칸의 「교재」 · 표 상자 · 점검을 기
     const dd = html.match(/<li[^>]*data-testid="gap-cell" data-cell="R3-D2">[\s\S]*?data-testid="guidance-textbook">([\s\S]*?)<\/dd>/)
     expect(dd?.[1]).toContain('넣을 수 있는 교재 1개 — 「주제 · 요지 연습 1」')
     expect(dd?.[1]).toContain(BANK_NOTE)
-    // 교재가 없는 칸은 그대로 「준비 중」
-    expect(html).toMatch(/data-cell="R2-D2">[\s\S]*?data-testid="guidance-textbook">준비 중<\/dd>/)
+    // 교재가 없는 칸은 「아직 없어요」 + 앱 밖에서 할 것(S37 · 「준비 중」 이라는 약속을 하지 않는다)
+    expect(html).toMatch(/data-cell="R2-D2">[\s\S]*?data-testid="guidance-textbook"><span data-testid="gap-no-offer">이 칸에 맞는 교재가 아직 없어요\./)
   })
   it('E2E-B-2 — 지도 표 · 계획 표는 키보드로 닿는 이름 있는 가로 상자 안에 있다', () => {
     expect(GOLDEN).toMatch(/<div class="mt-3 overflow-x-auto \[contain:paint\]" tabindex="0" role="region" aria-label="지도 표[^"]*"><table/)

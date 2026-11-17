@@ -11,7 +11,7 @@ import { parseItem } from '@/lib/learner/dcp-parse'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
 
-import { itemTypesForCell, lessonRowsOf, lessonsDoneOf, offerFitsCell, offerOf, weekTasksOf, type BankOffer, type LessonRow, type WeekTask } from './bank'
+import { fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, weekTasksOf, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
 import { parseCell, type Basis, type CellId } from './definition'
 import type { PlanLine } from './plan'
 
@@ -62,23 +62,47 @@ export async function loadLessonsDone(db: SupabaseClient | null, lines: PlanLine
   return bank.flatMap((l) => lessonsDoneOf(l.cell, byProduct[l.product!.id] ?? []))
 }
 
+/**
+ * 학습자가 고른 교재를 서버가 다시 확인한다(S37 규칙 B) — 그 칸에 지금 보이는 교재여야 하고, 붙는 꼴(fit)은 서버가 다시 낸다(화면이 보낸 값을 쓰지 않는다).
+ * 이미 그 줄에 놓여 있던 교재(keep)는 정확한 교재가 새로 열려 목록에서 밀려도 그대로 둔다 — 학습자가 고른 것을 서버가 몰래 빼지 않는다.
+ */
+export async function verifyPick(db: SupabaseClient, basis: Basis, cell: CellId, productId: string, keep: boolean): Promise<{ title: string; fit: Fit } | null> {
+  const p = parseCell(cell)
+  if (!p) return null
+  const found = rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: itemTypesNearCell(cell) }), '교재 목록').map(offerOf).filter((o): o is BankOffer => o !== null)
+  const mine = found.find((o) => o.id === productId)
+  if (!mine) return null
+  const f = fitOf(mine, basis, cell)
+  if (!f) return null
+  if (keep) return { title: mine.title, fit: f.fit }
+  // 이웃 단 교재를 새로 넣을 때 — 정확 단 교재를 다 풀었는지 알려면 진행을 읽는다(그 교재들만)
+  const exactIds = found.filter((o) => fitOf(o, basis, cell)?.tier === 'exact').map((o) => o.id)
+  const finished = new Set<string>()
+  if (f.tier === 'neighbor') for (const id of exactIds) { const rs = await productLessons(db, id); if (rs.length > 0 && rs.every((r) => r.done)) finished.add(id) }
+  return offersForCell(found, basis, cell, finished).some((o) => o.id === productId) ? { title: mine.title, fit: f.fit } : null
+}
+
 /** 화면의 은행 부분 — 칸마다 고를 수 있는 품목 · 이번 주에 할 것. 품목이 하나도 없으면 offers 가 비고 week 는 null(화면이 지금과 같다) */
-export interface BankView { offers: Record<string, BankOffer[]>; week: WeekTask[] | null; lessons: Record<string, LessonRow[]> }
+export interface BankView { offers: Record<string, CellOffer[]>; week: WeekTask[] | null; lessons: Record<string, LessonRow[]> }
 export const EMPTY_BANK: BankView = { offers: {}, week: null, lessons: {} }
 
 export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null }): Promise<BankView> {
   if (!db) return EMPTY_BANK
   const open = view.lines.filter((l) => !l.closed)
-  const offers: Record<string, BankOffer[]> = {}
+  // 교재 진행은 먼저 읽는다 — 다 푼 교재는 맨 뒤로 가고, 그 칸의 교재를 다 풀었으면 이웃을 「다음에 해 볼 수 있는 것」 으로 보인다(규칙 B)
+  const lessons = await lessonRowsFor(db, view.lines)
+  const finished = new Set(Object.entries(lessons).filter(([, rs]) => rs.length > 0 && rs.every((r) => r.done)).map(([id]) => id))
+  const offers: Record<string, CellOffer[]> = {}
   for (const l of open) {
     const p = parseCell(l.cell)
-    const types = itemTypesForCell(l.cell)
+    const types = itemTypesNearCell(l.cell)
     if (!p || !types.length) continue
-    const found = (rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: types }), '교재 목록')).map(offerOf).filter((o): o is BankOffer => o !== null && offerFitsCell(o, basis, l.cell))
-    if (found.length) offers[l.cell] = found
+    // 정확 + 한 단계 이웃 유형으로 한 번에 찾고, 붙는 꼴은 학습지도가 가른다(fitOf · offersForCell) — 두 단계 이상 다른 유형이 든 품목은 여기서 빠진다
+    const found = (rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: types }), '교재 목록')).map(offerOf).filter((o): o is BankOffer => o !== null)
+    const shown = offersForCell(found, basis, l.cell, finished)
+    if (shown.length) offers[l.cell] = shown
   }
-  // 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽는다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
-  const lessons = await lessonRowsFor(db, view.lines)
+  // 위에서 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽었다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
   return { offers, week: weekTasksOf(view.lines, view.progress, lessons), lessons }
 }
 

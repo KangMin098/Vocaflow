@@ -7,6 +7,7 @@
 
 import type { GapCell } from './gap'
 import { parseCell, taskOf, type CellId, type Level, type Section } from './definition'
+import { FITS, type Fit } from './bank'
 
 export type MethodId = 'basic' | 'evidence_first' | 'lower_level' | 'timed_set'
 export interface MethodDef { id: MethodId; label: string; how: string; sections: Section[] }
@@ -39,7 +40,8 @@ export const BASELINE = {
 } as const
 
 /** 은행 품목을 놓은 줄의 품목(S25 · F1 §3 K4) — 학습지도는 품목의 id · 제목 · 주당 꼭지 수만 적는다 */
-export interface ProductPick { id: string; title: string; lessonsPerWeek: number }
+/** 계획 줄의 교재 — fit 은 저장할 때 서버가 낸 붙는 꼴(S37 규칙 B · 굳은 계획이 「그때 무엇이라고 말했는지」 를 남긴다 · 옛 줄에는 없다) */
+export interface ProductPick { id: string; title: string; lessonsPerWeek: number; fit?: Fit }
 /** 꼭지 하나의 문항 수(F1 §3 K2) · 주당 꼭지 수의 범위와 기본값 */
 export const LESSON_ITEMS = 2
 export const LESSONS_PER_WEEK = { min: 1, max: 4, base: 4 } as const
@@ -51,7 +53,8 @@ export function productPickOf(v: unknown): ProductPick | null {
   const n = p.lessonsPerWeek
   if (typeof p.id !== 'string' || !UUID_RE.test(p.id) || typeof p.title !== 'string' || !p.title.trim() || p.title.length > 200) return null
   if (typeof n !== 'number' || !Number.isInteger(n) || n < LESSONS_PER_WEEK.min || n > LESSONS_PER_WEEK.max) return null
-  return { id: p.id, title: p.title, lessonsPerWeek: n }
+  const fit = typeof p.fit === 'string' && (FITS as readonly string[]).includes(p.fit) ? (p.fit as Fit) : undefined
+  return { id: p.id, title: p.title, lessonsPerWeek: n, ...(fit ? { fit } : {}) }
 }
 
 export interface PlanLine {

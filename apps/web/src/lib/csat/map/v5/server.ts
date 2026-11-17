@@ -19,8 +19,7 @@ import { sameSheets, tooEarlySays, tooLateSays, type SameSheet } from './sheet-i
 import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { LESSONS_PER_WEEK, levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice, type PlanLine } from './plan'
-import { bankClient, loadLessonsDone } from './bank-server'
-import { itemTypesForCell, offerFitsCell, offerOf, type BankOffer } from './bank'
+import { bankClient, loadLessonsDone, verifyPick } from './bank-server'
 
 export class GoalReachInputError extends Error {}
 /** 닫은 경로를 부르면 내는 오류 — 라우트가 410 으로 답한다 */
@@ -185,7 +184,7 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
   const rebuild = b.rebuild === true && data.plan !== null
   // 다시 만들 때는 앞서 고른 방법 · 분량은 잇되 순서는 지금의 채울 칸 순서를 따른다
   const choices: PlanChoice[] = rebuild ? data.plan!.choices.map((c) => ({ cell: c.cell, method: c.method, itemsPerWeek: c.itemsPerWeek, included: c.included, ...(c.product ? { product: c.product } : {}) })) : parseChoices(b.choices ?? [])
-  if (!rebuild) await verifyProducts(choices, data.basis.current ?? 'kice3')
+  if (!rebuild) await verifyProducts(choices, data.basis.current ?? 'kice3', data.plan?.choices ?? [])
   const dailyBasics = rebuild ? data.plan!.dailyBasics : b.dailyBasics === true
   const before = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
   const log: Log = []
@@ -214,18 +213,17 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
 }
 
 /** 고른 품목이 정말 그 칸에 열린 품목인가 — 은행 함수로 다시 읽어 확인하고 제목을 은행의 것으로 채운다(화면이 보낸 제목은 쓰지 않는다) */
-async function verifyProducts(choices: PlanChoice[], basis: Basis): Promise<void> {
+async function verifyProducts(choices: PlanChoice[], basis: Basis, prior: PlanChoice[]): Promise<void> {
   const picked = choices.filter((c) => c.product)
   if (!picked.length) return
   const db = await bankClient()
   if (!db) throw new GoalReachInputError('교재를 확인하지 못했어요. 잠시 뒤 다시 저장해 주세요')
   for (const c of picked) {
-    const p = parseCell(c.cell)!
-    const { data, error } = await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: itemTypesForCell(c.cell) })
-    if (error) throw new Error(`교재 목록 읽기 실패: ${error.message}`)
-    const offer = (Array.isArray(data) ? data : []).map((r) => offerOf(r as Record<string, unknown>)).find((o): o is BankOffer => o !== null && o.id === c.product!.id && offerFitsCell(o, basis, c.cell))
-    if (!offer) throw new GoalReachInputError('이 칸에서 고를 수 없는 교재예요')
-    c.product = { ...c.product!, title: offer.title }
+    // 규칙 B(S37) — 그 칸에 지금 보이는 교재인지 · 붙는 꼴(fit)은 서버가 다시 낸다. 이미 놓여 있던 교재는 목록에서 밀려도 그대로 둔다
+    const keep = prior.some((p) => p.cell === c.cell && p.product?.id === c.product!.id)
+    const ok = await verifyPick(db, basis, c.cell, c.product!.id, keep)
+    if (!ok) throw new GoalReachInputError('이 칸에서 고를 수 없는 교재예요')
+    c.product = { ...c.product!, title: ok.title, fit: ok.fit }
   }
 }
 
