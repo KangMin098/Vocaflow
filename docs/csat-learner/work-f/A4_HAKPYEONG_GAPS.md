@@ -136,3 +136,9 @@ H2603G2 37(본문)
   - 독립 검수 12 × 3 = 36건(review-drain)
   - H1906G1#32 선지 ① 정정 결정
   - 발행. 9문항은 발행하는 순간 처음 공개되므로 사용자 결정 1번과 묶인다. `review-drain publish` 는 반드시 `--items` 와 함께 부른다(요청 R-6).
+
+### 6-6. 독립 검수 입력 (2026-11-17 · 파일만)
+
+- `D:/workspace/work-f-data/research/a4/review-input/`: review-drain 청크 2개(8 + 4문항) · `index.json` · `README.md`(명령). 도구는 `scripts/csat/work-f/a2-review-input.mjs --source a4-fill-20261117`.
+- 사전 검사 `review-drain.mjs precheck --items <12>`(읽기만): 실패 0. 필요한 검수 36건.
+- 실행 id 겹침(`csat_review_runs` 조회): 이 12문항의 기존 실행은 옛 v1 세 문항의 `vf-20261025-*-t6` 블라인드 9개뿐이다. 검수자 `work-f-a2rev-*-20261117` 은 실행이 없어 **겹치지 않는다**.

@@ -12,6 +12,7 @@
 // 평가원: 독립 검수 드레인이 없다(review-drain 은 학평만). 대상 문항 · 분석 id 목록만 낸다.
 //
 // 실행(저장소 루트): node scripts/csat/work-f/a2-review-input.mjs --now <ISO> [--size 8] [--out D:/workspace/work-f-data/research/a2/review-input]
+//   --source <값>  다른 묶음(예: a4-fill-20261117)의 in_review 행 **전부**를 대상으로 한다(그때는 major 거르기 없음)
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -35,12 +36,21 @@ for (const line of fs.existsSync('apps/web/.env.local') ? fs.readFileSync('apps/
 }
 const db = createScriptClient({ quiet: true })
 
-const report = JSON.parse(fs.readFileSync(REPORT, 'utf8'))
-const major = report.items.filter((i) => i.tags.some((t) => t.startsWith('major:')))
-const ids = major.map((i) => i.item_id)
+const SOURCE = arg('source', 'a2-fix-20261117')
 const rows = []
+let major
+if (SOURCE === 'a2-fix-20261117') {
+  const report = JSON.parse(fs.readFileSync(REPORT, 'utf8'))
+  major = report.items.filter((i) => i.tags.some((t) => t.startsWith('major:')))
+} else {
+  const { data, error } = await db.from('csat_item_analyses').select('item_id').eq('source', SOURCE).eq('status', 'in_review').order('item_id').limit(1000)
+  if (error) throw new Error(error.message)
+  if (data.length >= 1000) throw new Error('대상이 1000행에 닿았다')
+  major = data.map((r) => ({ item_id: r.item_id, tags: [SOURCE] }))
+}
+const ids = major.map((i) => i.item_id)
 for (let i = 0; i < ids.length; i += 50) {
-  const { data, error } = await db.from('csat_item_analyses').select('id,item_id,version,status,analyst_run').eq('source', 'a2-fix-20261117').in('item_id', ids.slice(i, i + 50)).limit(200)
+  const { data, error } = await db.from('csat_item_analyses').select('id,item_id,version,status,analyst_run').eq('source', SOURCE).in('item_id', ids.slice(i, i + 50)).limit(200)
   if (error) throw new Error(error.message)
   rows.push(...data)
 }
@@ -78,8 +88,8 @@ const chunks = []
 let cur = []
 const flush = () => {
   if (!cur.length) return
-  const name = `rchunk-a2fix-${stamp}-${String(chunks.length + 1).padStart(3, '0')}.json`
-  fs.writeFileSync(path.join(OUT, name), JSON.stringify({ created_at: NOW, source: 'a2-fix-20261117 major', items: cur.map(entry) }, null, 1))
+  const name = `rchunk-${SOURCE === 'a2-fix-20261117' ? 'a2fix' : SOURCE.replace(/[^a-z0-9]+/gi, '')}-${stamp}-${String(chunks.length + 1).padStart(3, '0')}.json`
+  fs.writeFileSync(path.join(OUT, name), JSON.stringify({ created_at: NOW, source: SOURCE === 'a2-fix-20261117' ? 'a2-fix-20261117 major' : SOURCE, items: cur.map(entry) }, null, 1))
   chunks.push({ file: name, items: cur.slice() })
   cur = []
 }
