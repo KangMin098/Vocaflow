@@ -1,13 +1,15 @@
 // apps/web/src/lib/csat/goal-sim/__tests__/v5-findings.test.ts
 //
 // 가상 학습자(B-1)가 찾은 학습지도 v5 의 말 문제 — 재현 테스트(트랙 B 요청서 requests/sim.md 의 근거).
-// `it.fails` 는 **고쳐졌을 때의 기대**를 적은 것이다: 지금은 결함이 있어 실패하고(그래서 이 묶음은 통과), 트랙 B 가 고치면 빨개진다 → 그때 `it` 으로 바꾼다.
-// 학습지도 계산(v5)은 고치지 않는다 — 부르기만 한다.
+// `it.fails` 는 **고쳐졌을 때의 기대**를 적은 것이다: 지금은 결함이 있어 실패하고(그래서 이 묶음은 통과), 고치면 빨개진다 → 그때 `it` 으로 바꾼다.
+// F1 · F2 · F3 은 화면의 말(outlook-says.ts — 계산값 그대로 · 표시만)로 고쳤다(2라운드) — 「지금」 은 계산값 그대로임을, 「고침」 은 화면이 하는 말을 본다.
+// F4 는 점검 판정 계산을 바꿔야 해서 정본 제안(B1_CANON_PROPOSALS.md)으로 남겼다 — it.fails 그대로.
 
 import { describe, expect, it } from 'vitest'
 
 import { composeGoalReach, type ComposeInput } from '@/lib/csat/map/v5/compose'
 import { marginCells } from '@/lib/csat/map/v5/definition'
+import { NO_CELLS_REASON, outlookSays, WEEKLY_LEVER } from '@/lib/csat/map/v5/outlook-says'
 
 import { examCatalog, makeSheet, seeded } from '../sheet'
 import { criterionOf, thetaForScore } from '../model'
@@ -39,8 +41,11 @@ describe('F1 · 필요 수준표가 빈 등급을 목표로 하면 「채울 칸
     expect(v.outlook?.level).toBe('on_track')
     expect(v.outlook?.reasons[0]).toContain('채울 칸이 남아 있지 않아요')
   })
-  it.fails('기대 — 표가 없는 목표에서는 「채울 칸 없음 = 다 됐다」 로 읽히는 말을 하지 않는다', () => {
-    expect(v.outlook?.reasons.join(' ')).not.toContain('채울 칸이 남아 있지 않아요')
+  it('고침(화면의 말) — 표가 없는 목표에서는 「채울 칸 없음 = 다 됐다」 로 읽히는 말을 하지 않는다', () => {
+    const says = outlookSays(v, 7)!
+    expect(says.why).toBe('no_table')
+    expect(says.reasons).not.toContain(NO_CELLS_REASON)
+    expect(says.reasons[0]).toContain('7등급에 필요한 칸 기준표가 아직 없어요')
   })
 })
 
@@ -58,8 +63,11 @@ describe('F2 · 계획 뒤 응답지를 다시 넣지 않으면 점검은 모두
     expect(v.checkpoints.every((c) => c.result.outcome === 'insufficient')).toBe(true)
     expect(v.outlook?.level).toBe('on_track')
   })
-  it.fails('기대 — 점검이 모두 판단 불가면 전망이 그 사실을 말한다(「순조」 만 내지 않는다)', () => {
-    expect(v.outlook?.level === 'on_track' && v.outlook.reasons.every((r) => !r.includes('응답지'))).toBe(false)
+  it('고침(화면의 말) — 확인할 응답지가 없다는 사실을 첫 사유로 말한다(제목 이름 「순조」 는 용어표 그대로 — 정본 제안 P-2)', () => {
+    const says = outlookSays(v, 3)!
+    expect(says.why).toBe('no_new_sheet')
+    expect(says.reasons[0]).toContain('응답지')
+    expect(says.levers[0]).toBe('추천 회차를 풀고 응답지 넣기')
   })
 })
 
@@ -75,8 +83,10 @@ describe('F3 · 목표일까지 2주가 안 되면 「주간 시간 늘리기」
     const more = composeGoalReach(input({ goal: { targetGrade: 3, targetDate: at(10).slice(0, 10), weeklyMinutes: 3000 }, records: [s.record], scores: [{ takenAt: s.record.takenAt, total: s.total, grade: null, source: 'sheet' }], takenExamIds: [exams[0].id], planAsOf: at(0) }))
     expect(more.alloc?.coverage).toBe(0)
   })
-  it.fails('기대 — 남은 주가 한 칸 주기(2주)보다 짧으면 「주간 시간 늘리기」 를 내놓지 않는다', () => {
-    expect(v.outlook?.levers).not.toContain('주간 시간 늘리기')
+  it('고침(화면의 말) — 남은 주가 한 칸 주기(2주)보다 짧으면 「주간 시간 늘리기」 를 내놓지 않고 까닭을 말한다', () => {
+    const says = outlookSays(v, 3)!
+    expect(says.levers).not.toContain(WEEKLY_LEVER)
+    expect(says.reasons.join(' ')).toContain('한 칸 주기(2주)가 들어가지 않아요')
   })
 })
 
