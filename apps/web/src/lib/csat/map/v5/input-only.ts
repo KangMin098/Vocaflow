@@ -144,8 +144,10 @@ export function guidanceFor(cell: CellId, status: CellStatus, records: LearnerRe
   }
 }
 
-export interface AnalyzeItem { itemId: string; no: number; cell: CellId | null; mark: 'none' | 'guess' | 'timeout'; hasItemPage: boolean }
-/** 응답지의 틀린 문항 — 기출분석의 「분석할 문항」 으로 넘긴다. hasItemPage = 문항 정보가 있어 길을 낼 수 있는가 */
-export function wrongItemsOf(record: LearnerRecord, hasItemPage: (itemId: string) => boolean): AnalyzeItem[] {
-  return record.items.filter((it) => it.itemId && !(it.correct && it.mark === 'none')).map((it) => ({ itemId: it.itemId!, no: Number(it.itemId!.split('#')[1]), cell: it.task && it.level ? (`${it.task}-D${it.level}` as CellId) : null, mark: it.mark, hasItemPage: hasItemPage(it.itemId!) })).sort((a, b) => a.no - b.no)
+/** 링크를 낼 수 없는 까닭 — 듣기 문항 · 도표 문항(분석 준비 중) · 그 밖에 아직 분석이 없는 문항(작업 F · R-1) */
+export type NoItemPage = 'listening' | 'chart' | 'not_ready'
+export interface AnalyzeItem { itemId: string; no: number; cell: CellId | null; mark: 'none' | 'guess' | 'timeout'; hasItemPage: boolean; noPage?: NoItemPage }
+/** 응답지의 틀린 문항 — 기출분석의 「분석할 문항」 으로 넘긴다. hasItemPage = 문항 화면이 실제로 열리는가 · noPageOf = 못 열 때의 까닭(주면 붙인다) */
+export function wrongItemsOf(record: LearnerRecord, hasItemPage: (itemId: string) => boolean, noPageOf?: (itemId: string) => NoItemPage): AnalyzeItem[] {
+  return record.items.filter((it) => it.itemId && !(it.correct && it.mark === 'none')).map((it): AnalyzeItem => { const page = hasItemPage(it.itemId!); return { itemId: it.itemId!, no: Number(it.itemId!.split('#')[1]), cell: it.task && it.level ? (`${it.task}-D${it.level}` as CellId) : null, mark: it.mark, hasItemPage: page, ...(!page && noPageOf ? { noPage: noPageOf(it.itemId!) } : {}) } }).sort((a, b) => a.no - b.no)
 }

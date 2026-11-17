@@ -121,3 +121,40 @@ describe('작업 F — 채울 칸의 「교재」 · 표 상자 · 점검을 기
     expect(html).toMatch(/data-testid="checkpoint-bank">교재 「주제 · 요지 연습 1」 — 전체 8꼭지 중 1꼭지 마침\. 교재에서 푼 것은 칸 상태와 점검에 넣지 않아요/)
   })
 })
+
+// 작업 F(R-1 · R-2 · R-3) — 「분석할 문항」 을 못 열 때의 까닭 · 학평 듣기 문구 · 빈 듣기 칸의 까닭
+describe('작업 F — 링크 까닭 · 학평 듣기 문구 · 빈 듣기 칸', () => {
+  const session = (over: Record<string, unknown>) => ({
+    id: 's1', examId: '2025', kind: 'suneung', counts: true, track: 'kice3', noLevel: 0, scope: 'full', takenAt: '2026-10-30T03:00:00.000Z', enteredAt: '2026-10-30T04:00:00.000Z',
+    rawScore: 80, readingScore: 60, grade: 2, marksAsked: false, reportRawScore: null, reportGrade: null, solvedThrough: null, answered: 45, unanswered: 0, guessed: 0, timedOut: 0, seenBefore: 0,
+    wrong: [], listeningUncounted: 0, ...over,
+  })
+  it('R-1 — 링크를 못 내는 문항은 까닭별로 말한다(듣기 · 도표 · 준비 중)', () => {
+    const wrong = [
+      { itemId: '2025#3', no: 3, cell: null, mark: 'none', hasItemPage: false, noPage: 'listening' },
+      { itemId: '2025#25', no: 25, cell: null, mark: 'none', hasItemPage: false, noPage: 'chart' },
+      { itemId: '2025#31', no: 31, cell: 'R4-D3', mark: 'none', hasItemPage: true },
+      { itemId: '2025#40', no: 40, cell: null, mark: 'guess', hasItemPage: false },
+    ]
+    const html = render({ sessions: [session({ wrong })], exams: [{ id: '2025', label: '2025학년도 수능', kind: 'suneung', year: 2025 }] })
+    expect(html).toContain('data-reason="listening">3번 · 듣기 문항은 아직 기출분석에 없어요')
+    expect(html).toContain('data-reason="chart">25번 · 도표 문항은 분석을 준비 중이에요')
+    expect(html).toContain('href="/csat/item/2025-31?dx=s1"')
+    expect(html).toContain('data-reason="not_ready">40번 · 이 문항은 분석을 준비 중이에요')
+    expect(html).not.toContain('분석 자료 없음')
+  })
+  it('R-2 — 학평 듣기를 한 덩어리로 보는 까닭은 「자료가 없어서」 가 아니라 이 기준에서 나누지 않아서다', () => {
+    const src = fs.readFileSync(path.resolve(__dirname, '../GoalReachScreen.tsx'), 'utf8')
+    expect(src).not.toMatch(/나눈 자료가 없어/)
+    expect(src).toContain('듣기는 이 기준에서 유형을 나누지 않고 한 덩어리로 봐요.')
+  })
+  it('R-3 — 듣기 칸이 모두 0문항이고 독해만 넣은 기록 · 난도 정보 없는 회차가 있으면 무엇을 넣으면 채워지는지 말한다', () => {
+    const exams = [{ id: '2025', label: '2025학년도 수능', kind: 'suneung', year: 2025 }, { id: '2016', label: '2016학년도 수능', kind: 'suneung', year: 2016 }]
+    const html = render({ sessions: [session({ id: 'a', scope: 'reading' }), session({ id: 'b', examId: '2016', listeningUncounted: 17 })], exams })
+    expect(html).toContain('data-testid="listening-empty" data-reading-only="1" data-no-stats="1"')
+    expect(html).toContain('독해만 넣은 응답지 1회는 듣기(1~17번)를 세지 않아요')
+    expect(html).toContain('2016학년도 수능 — 이 회차는 듣기 문항의 난도 정보(응시자 통계)가 없어 듣기를 칸에 세지 않아요')
+    // 까닭이 기록에 없으면(전체로 넣었고 모두 셌다) 그리지 않는다 — 고정본 그대로
+    expect(render({ sessions: [session({})], exams })).not.toContain('data-testid="listening-empty"')
+  })
+})

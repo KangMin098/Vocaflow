@@ -18,6 +18,7 @@ function fakeDb(tables: Record<string, Row[]>, key: Record<string, string>) {
         select: () => q,
         in: (col: string, ids: string[]) => { rows = rows.filter((r) => ids.includes(r[col] as string)); return q },
         order: () => q,
+        limit: () => q,
         then: (ok: (v: { data: Row[]; error: null }) => unknown) => Promise.resolve({ data: rows, error: null }).then(ok),
       }
       void key
@@ -51,5 +52,30 @@ describe('문항 → 칸', () => {
     expect(ITEMS.map((i) => { const c = cells.get(i.id as string)!; return [c.itemId, `${c.task}-D${c.level}`, c.levelFromTypeMean] })).toEqual([
       ['H2510G3#25', 'E2-D2', false], ['H2407G3#25', 'E2-D3', false], ['H1803G3#29', 'S2-D2', false],
     ])
+  })
+})
+
+// 작업 F · R-1 — 「분석할 문항」 링크는 문항 화면이 실제로 여는 문항에만(학습자 뷰에 있고 발행 분석이 있다). 못 내면 까닭 하나
+describe('문항 화면 링크(withPage · noPage)', () => {
+  it('학습자 뷰 + 발행 분석이 있어야 링크 — 학평 도표는 「도표」, 듣기는 「듣기」, 그 밖은 「준비 중」. 칸은 그대로', async () => {
+    const { loadItemCells } = await import('../load')
+    const items: Row[] = [
+      { id: 'H2509G1#25', type_id: 'R-CHART', in_scope: true, body_ok: true }, // 본문은 있으나 발행 분석이 없어 뷰에 없다 → 링크 없음(전에는 링크 → 404)
+      { id: 'H2509G1#30', type_id: 'R-VOCAB', in_scope: true, body_ok: false }, // 본문 판정은 false 지만 화면이 열린다 → 링크(전에는 없음)
+      { id: 'H2509G1#5', type_id: 'L-PURPOSE', in_scope: true, body_ok: false },
+      { id: 'H2509G1#40', type_id: 'R-SUMMARY', in_scope: true, body_ok: true }, // 뷰에는 있는데 발행 분석 행이 없다 → 링크 없음
+    ]
+    const db = fakeDb({
+      csat_items: items, csat_skeleton_item_map: [],
+      csat_items_public: [{ id: 'H2509G1#30' }, { id: 'H2509G1#40' }],
+      csat_item_analyses: [{ item_id: 'H2509G1#30', status: 'published' }, { item_id: 'H2509G1#30', status: 'published' }],
+    }, {})
+    const ids = items.map((i) => i.id as string)
+    const { withPage, noPage, cells } = await loadItemCells(db, ids)
+    expect([...withPage]).toEqual(['H2509G1#30'])
+    expect(Object.fromEntries(noPage)).toEqual({ 'H2509G1#25': 'chart', 'H2509G1#5': 'listening', 'H2509G1#40': 'not_ready' })
+    // 칸은 링크와 상관없다 — 앞 테스트(대응표 없음)와 같은 규칙
+    const before = await loadItemCells(fakeDb({ csat_items: items, csat_skeleton_item_map: [] }, {}), ids)
+    expect([...cells.values()]).toEqual([...before.cells.values()])
   })
 })
