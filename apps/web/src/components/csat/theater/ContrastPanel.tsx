@@ -143,6 +143,7 @@ export function ContrastPanel({
 /**
  * 기준 한 줄(설계서 §3-3) — 대조 아래에 선다. 문항에서 얻은 기준인지 유형 공통 문장인지 라벨로 가른다.
  * 「내 기준에 담기」 가 저장하는 문장은 여기 보인 문장 그대로다(`lib/csat/attempts/criterion.ts`).
+ * 담은 문장은 「내 공식」(/csat/formulas)에 쌓인다 — 담은 뒤 그곳으로 가는 길을 한 줄로 보인다(작업 F E2E-A-1 · S38).
  */
 export function CriterionLine({ criterion, kept, onKeep }: { criterion: Criterion; kept: boolean; onKeep: () => void }) {
   return (
@@ -170,6 +171,15 @@ export function CriterionLine({ criterion, kept, onKeep }: { criterion: Criterio
       <button type="button" className={styles.contrastPick} onClick={onKeep} disabled={kept} data-testid="criterion-keep">
         {kept ? '내 기준에 담았어요' : '내 기준에 담기'}
       </button>
+      {kept ? (
+        <p className={`${styles.criterionText} break-keep`} data-testid="criterion-kept-where">
+          담은 기준은{' '}
+          <Link href="/csat/formulas" className="underline underline-offset-4" data-testid="criterion-kept-link">
+            내 공식
+          </Link>
+          에서 다시 볼 수 있어요.
+        </p>
+      ) : null}
     </section>
   )
 }

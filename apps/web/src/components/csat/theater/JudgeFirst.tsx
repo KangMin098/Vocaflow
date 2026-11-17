@@ -57,7 +57,16 @@ export function JudgeFirst({
   onSkip,
   onSentence,
   paperReady = false,
+  sentencesFailed = false,
+  onRetrySentences,
+  givenFirst = false,
 }: {
+  /** 문장 넣기 — 지문의 1번 문장이 종이 문제지에서는 지문 위 상자의 「주어진 문장」 이다(작업 F author 2 · S38). 번호는 그대로 두고 말로 밝힌다 */
+  givenFirst?: boolean
+  /** 문장 목록(지도)을 읽지 못했나 — 칸을 말없이 빼지 않고 「불러오지 못했어요 · 다시 불러오기」 를 보인다(E2E-A-2) */
+  sentencesFailed?: boolean
+  /** 다시 불러오기(없으면 페이지를 다시 연다) */
+  onRetrySentences?: () => void
   /** 왼쪽 원문 열에 기기 문제지의 글자가 떠 있나 — 떠 있으면 짚은 문장이 원문 위에 표시된다 */
   paperReady?: boolean
   /** 문장 길이들(지도) — 막대 폭만 쓴다. 비어 있으면 근거 문장 칸이 없다 */
@@ -130,7 +139,7 @@ export function JudgeFirst({
           <legend className="break-keep">그 답을 정한 문장 하나{sentence != null ? ` · ${sentence + 1}번째 문장` : ''}</legend>
           <div className={styles.gateSentences}>
             {sentences.map((chars, i) => (
-              <button key={i} type="button" aria-pressed={sentence === i} disabled={pending} onClick={() => pickSentence(i)} aria-label={`근거 ${i + 1}번째 문장`} data-testid={`judge-sentence-${i}`}>
+              <button key={i} type="button" aria-pressed={sentence === i} disabled={pending} onClick={() => pickSentence(i)} aria-label={givenFirst && i === 0 ? '근거 1번째 문장(주어진 문장)' : `근거 ${i + 1}번째 문장`} data-testid={`judge-sentence-${i}`}>
                 <span className={styles.gateNo}>{i + 1}</span>
                 <span className={styles.gateBar} style={{ width: `${Math.max(12, Math.round((100 * chars) / max))}%` }} aria-hidden />
               </button>
@@ -140,6 +149,23 @@ export function JudgeFirst({
           <p className={`${styles.judgeHint} break-keep`} data-testid="judge-hint" data-paper={paperReady}>
             {paperReady ? '번호를 누르면 왼쪽 원문에서 그 문장이 표시돼요.' : '번호는 지문의 문장 순서예요. 왼쪽에 문제지가 열리면 누른 문장이 원문에 표시돼요.'}
           </p>
+          {givenFirst ? (
+            <p className={`${styles.judgeHint} break-keep`} data-testid="judge-given-first">
+              1번은 문제지에서 지문 위 상자에 따로 있는 「주어진 문장」 이에요. 지문 본문은 2번부터예요.
+            </p>
+          ) : null}
+        </fieldset>
+      ) : sentencesFailed ? (
+        <fieldset className={styles.gateField} data-testid="judge-sentences-failed">
+          <legend className="break-keep">그 답을 정한 문장 하나</legend>
+          <p className={`${styles.judgeHint} break-keep`} role="status">
+            문장 목록을 지금 불러오지 못했어요. 이대로 확정하면 근거 문장 없이 답만 저장돼요.
+          </p>
+          <div className={styles.gateRow}>
+            <button type="button" className={styles.gateWord} disabled={pending} onClick={() => (onRetrySentences ? onRetrySentences() : window.location.reload())} data-testid="judge-sentences-retry">
+              다시 불러오기
+            </button>
+          </div>
         </fieldset>
       ) : null}
 

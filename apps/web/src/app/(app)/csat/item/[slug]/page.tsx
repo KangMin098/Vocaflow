@@ -37,7 +37,7 @@ import { pickNextItem } from '@/lib/csat/next-item'
 import { loadSessionCatalog, type LearnerCatalog } from '@/lib/csat/session/catalog'
 import { examOrder } from '@/lib/csat/session/model'
 import { isKiceExam } from '@/lib/csat/exam-id'
-import { canRevealItem } from '@/lib/csat/embargo-gate'
+import { itemRevealDecision } from '@/lib/csat/embargo-gate'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadItemPrinciple } from '@/lib/knowledge/product-server'
 import { theaterMinutes } from '@/lib/csat/theater'
@@ -87,14 +87,14 @@ export default async function CsatItemTheaterPage({
   const retQ = browseReturn(first(sp.ret)) ? `&ret=${encodeURIComponent(browseReturn(first(sp.ret))!)}` : ''
   const carry = `${retQ}${fromMap ? `&from=map${mapCtxQ}` : ''}`
   const itemId = fromItemSlug(slug)
-  const { item, error, held } = await loadCsatItemExplain(itemId)
+  const { item, error, held, gateFailed } = await loadCsatItemExplain(itemId)
   // 보류 시험 문항(오답 원인 Pilot 수집 중) — 정답 · 분석 · 뼈대 · 강의 개요를 화면 데이터에 싣지 않는다(embargo-gate · Pilot 1c8e122fb)
+  //   판정 자체가 실패했으면(연결 끊김 — fail-closed 로 닫힘) 「기간」 이 아니라 「확인하지 못했어요 · 다시 불러오기」(E2E-A-3)
+  const retryHref = `/csat/item/${encodeURIComponent(slug)}${carry ? `?${carry.slice(1)}` : ''}`
   if (held) {
     return (
       <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 해설</>}>
-        <p className="mx-auto max-w-2xl break-keep py-10 text-sm leading-relaxed text-[var(--t2)]" data-testid="item-held">
-          이 회차의 해설은 지금 잠시 닫혀 있어요. 풀이 기록을 모으는 기간이 끝나면 다시 열려요.
-        </p>
+        <ItemHeldNotice failed={Boolean(gateFailed)} retryHref={retryHref} />
       </CsatShell>
     )
   }
@@ -153,12 +153,11 @@ export default async function CsatItemTheaterPage({
   }
 
   // 마지막 관문 — 처음 판정과 골격 판정 사이에 보류가 시작됐으면 이미 읽은 정답 · 해설 · 강의 개요를 내지 않는다(Codex P1)
-  if (!(await canRevealItem(item.id))) {
+  const lastGate = await itemRevealDecision([item.id])
+  if (lastGate.failed || lastGate.held.has(item.id)) {
     return (
       <CsatShell place="item" exams={await railExams()} pill={<><BookOpen size={13} aria-hidden="true" />기출 해설</>}>
-        <p className="mx-auto max-w-2xl break-keep py-10 text-sm leading-relaxed text-[var(--t2)]" data-testid="item-held">
-          이 회차의 해설은 지금 잠시 닫혀 있어요. 풀이 기록을 모으는 기간이 끝나면 다시 열려요.
-        </p>
+        <ItemHeldNotice failed={lastGate.failed} retryHref={retryHref} />
       </CsatShell>
     )
   }
@@ -227,6 +226,7 @@ export default async function CsatItemTheaterPage({
       initialJudgmentView={parsedScene.judgmentView}
       sceneNormalized={parsedScene.normalized}
       map={map}
+      mapFailed={loaded.mapFailed}
       itemId={item.id}
       // 문항 사이를 옮길 때(비교 상대) 이어 갈 문맥 — 서가 조건(ret) · 지도 복귀(from=map · task · ws · step). 모두 검증한 값
       carry={carry}
@@ -339,5 +339,23 @@ export default async function CsatItemTheaterPage({
         body
       )}
     </CsatShell>
+  )
+}
+
+/** 문항을 내보내지 않을 때의 한 줄 — 보류 기간(embargo)과 판정 실패(연결 끊김 · fail-closed)를 다른 말로(E2E-A-3) */
+function ItemHeldNotice({ failed, retryHref }: { failed: boolean; retryHref: string }) {
+  return (
+    <div className="mx-auto max-w-2xl break-keep py-10 text-sm leading-relaxed text-[var(--t2)]" data-testid="item-held" data-reason={failed ? 'gate_failure' : 'embargo'}>
+      {failed ? (
+        <>
+          <p>이 문항을 열 수 있는지 지금 확인하지 못했어요. 연결이 잠깐 끊겼을 수 있어요.</p>
+          <p className="mt-3">
+            <a href={retryHref} className="underline underline-offset-4" data-testid="item-held-retry">다시 불러오기</a>
+          </p>
+        </>
+      ) : (
+        <p>이 회차의 해설은 지금 잠시 닫혀 있어요. 풀이 기록을 모으는 기간이 끝나면 다시 열려요.</p>
+      )}
+    </div>
   )
 }

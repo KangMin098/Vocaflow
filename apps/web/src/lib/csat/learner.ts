@@ -14,7 +14,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import { examLabelOf, examOrder, schoolYearOf } from './exam-id'
 import { createCsatClient, selectScopeItems } from './client'
-import { canRevealItem, embargoedItemIds } from './embargo-gate'
+import { embargoedItemIds, itemRevealDecision } from './embargo-gate'
 import { examFilter, inScope as inScopeId, KICE_SCOPE, reportKey, SCOPES, type CsatScope } from './scope'
 import { pagedSelect, pagedSelectIn } from '@/lib/supabase/paged-select'
 import { learnerText } from './learner-text'
@@ -572,10 +572,14 @@ export async function loadCsatTypeItems(
 export async function loadCsatItemExplain(
   id: string,
   opts: { admin?: boolean } = {},
-): Promise<{ item: CsatItemExplain | null; error: string | null; held?: true }> {
+): Promise<{ item: CsatItemExplain | null; error: string | null; held?: true; gateFailed?: true }> {
   // 보류 시험 문항(오답 원인 Pilot 수집 중)이면 정답 · 분석을 읽기 전에 멈춘다 — 판정 실패도 보류(embargo-gate).
+  //   gateFailed = 보류가 아니라 판정 자체가 실패한 것(연결 끊김 등) — 화면만 다른 말을 한다(E2E-A-3). held 는 둘 다 true(fail-closed).
   // 관리자 검수 화면(인증된 관리자 경로)은 관문 밖이다 — 막으면 보류 문항이 관리자에게 404 가 된다(Codex P2)
-  if (!opts.admin && !(await canRevealItem(id))) return { item: null, error: null, held: true }
+  if (!opts.admin) {
+    const d = await itemRevealDecision([id])
+    if (d.failed || d.held.has(id)) return { item: null, error: null, held: true, ...(d.failed ? { gateFailed: true as const } : {}) }
+  }
   const db = await csatDb()
   const [itemRes, aRes] = await Promise.all([
     db.from('csat_items_public').select('id, exam_id, no, points, answer, type_id').eq('id', id).maybeSingle(),
