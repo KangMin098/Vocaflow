@@ -7,18 +7,29 @@
 ## 누가 무엇을 맡나(F1 §3 K1)
 | 역할 | 맡는 쪽(문항을 claude 가 만들었을 때) | 파일 |
 |---|---|---|
-| `setter` 출제자 | **codex** — 만든 쪽과 다른 모델 | 1걸음 `chunk-NN.setter.blind.json` → 2걸음 `chunk-NN.setter.json` |
+| `setter` 출제자 | **codex** — 만든 쪽과 다른 모델 | 1걸음 `blind/chunk-NN.setter.blind.json`(가림판만 든 폴더) → 2걸음 `chunk-NN.setter.json` |
 | `analyst` 오답 분석가 | claude — **문항을 만든 세션이 아닌 새 세션** | `chunk-NN.analyst.json` |
 | `tutor` 강사 | codex — setter 와 **다른 세션** | `chunk-NN.tutor.json` |
 문항을 codex 가 만들었으면 둘을 바꾼다. 청크 머리의 `model` 이 맡을 모델이다 — 적재가 다르면 넣지 않는다.
 
 ## 출제자 — 두 걸음
-1. **가림판**: 지문 · 발문 · 선지만 있다. 풀어서 문항마다 `blind_answer`(1~5)를 적고, 파일 머리에 `reviewer_model` · `reviewer_session` 을 적어 `chunk-NN.setter.blind.out.json` 으로 저장한다. 정답을 찾으려고 다른 파일을 보지 않는다.
+1. **가림판**: 지문 · 발문 · 선지만 있다. 풀어서 문항마다 `blind_answer`(1~5)를 적고, 파일 머리에 `reviewer_model` · `reviewer_session` 을 적어 `blind/chunk-NN.setter.blind.out.json` 으로 저장한다. 이 걸음은 `blind/` 폴더 안에서만 일한다 — 그 폴더 밖의 파일을 열지 않는다.
 2. `bank-review-reveal.mjs` 가 정답 · 해설을 붙인 `chunk-NN.setter.json` 을 연다(가림 답은 여기서 잠긴다 — 나중에 고칠 수 없다). **같은 세션**이 기존 명세대로 `verdict` · `findings` · `checked` 를 채워 `chunk-NN.setter.out.json` 으로 저장한다.
 - 가림 답이 정답과 다르면 그 문항은 은행에 들어가지 못한다. 고른 답이 왜 달랐는지를 `findings` 에 적는다(정답이 둘로 읽히는가 · 근거가 없는가).
 
 ## 오답 분석가 · 강사
 - 기존 명세의 그 역할 그대로. 정답 · 해설을 본다. `verdict` · `findings` · `checked` 를 채워 `chunk-NN.<역할>.out.json`.
+
+## 문장 넣기(type = insert · S33)
+- 선지가 없다. `payload.remaining` 은 지문에서 문장 하나를 뺀 나머지(차례 그대로), `payload.insert_sentence` 는 뺀 「주어진 문장」 이다.
+- 자리 p = 주어진 문장이 `remaining[p]` 앞(= 앞에서 p번째 문장 바로 뒤)에 들어간다. 정답은 `answer_key.position`(1~5).
+- 출제자 가림판: 어느 자리인지 풀어 `blind_answer` 에 p(1~5 정수)를 적는다.
+- 세 역할이 보는 것: **넣을 자리가 하나뿐인가**(이웃 자리에 넣어도 말이 되면 revise 또는 fail) · 주어진 문장의 단서(지시어 · 대명사 · 연결어)가 앞뒤 문장과 실제로 물리는가 · 문장을 빼도 단서가 남아 답이 너무 뻔하지 않은가 · 해설(`answer_key.rationale_ko`)이 단서를 정확히 인용하고 다른 자리가 안 되는 이유를 말하는가.
+- 고칠 수 있는 것은 해설뿐이다(문장은 지문이라 못 고친다). 자리가 하나로 안 정해지면 `fail`.
+
+## 글자
+- `findings` · `checked` 는 **한국어**로 쓰고 파일은 **UTF-8(BOM 없이)** 로 저장한다. 한글이 `?` 로 바뀐 판정은 버려진다(러너가 그 호출을 실패로 치고 적재도 거른다) — 한글이 든 내용을 셸 명령줄의 문자열 인자로 넘겨 쓰지 말고 파일 쓰기 도구로 직접 쓴다. 저장한 뒤 다시 읽어 확인한다.
+- 지문 자체의 흠(사실 · 인과 · 끊긴 결말)은 `findings` 에서 「지문:」 으로 시작해 선지 · 해설의 흠과 구별해 적는다(지문은 이 줄에서 고치지 못한다).
 
 ## 채우는 꼴(파일 머리 + 문항)
 ```json
@@ -29,9 +40,9 @@
 ```
 
 ## 적재가 거르는 것(넣지 않고 사유를 찍는다)
-정의 밖 역할 · 판정 / 모델 · 세션이 빔 / 만든 세션 / 맡을 모델과 다른 모델 / checked 없는 pass / 판이 내보낸 판과 다름 /
+정의 밖 역할 · 판정 / 모델 · 세션이 빔 / 만든 세션 · 문항을 고친 세션 / 맡을 모델과 다른 모델 / checked 없는 pass / 지적문 · 확인 기록에 한글 0자 / 판이 내보낸 판과 다름 /
 출제자: 가림 답 없음 · 만든 쪽과 같은 모델 · 잠긴 가림 답 · 세션과 다름 / 한 문항에서 두 역할의 세션이 같음.
 
 ## 그다음
 `bank-review-import.mjs --run <id> --commit` → `bank-item-sync.mjs --run <id> --commit`(상태 판정) → `bank-compose.mjs`.
-`revise` 는 문항을 고쳐 **세 역할을 다시** 받는다(판이 바뀌므로 옛 판정은 저절로 세지 않는다).
+`revise` 는 문항을 **한 번** 고쳐 세 역할을 다시 받는다(판이 바뀌므로 옛 판정은 저절로 세지 않는다): `bank-item-revise.mjs --export` → 집필 세션이 `revise/held.out.json` → `--apply … --reviser-session <세션> --commit` → sync → `bank-review-export.mjs --changed-only`. 고칠 수 있는 것은 선지 · 정답 · 해설뿐이다.

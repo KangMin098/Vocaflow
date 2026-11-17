@@ -227,13 +227,26 @@ const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABA
 // ⚠️ 페이징 없이 읽으면 PostgREST 가 1,000행에서 자른다 — 실측 2026-08-30:
 //   status ready/published 원글이 **6,633편**, V5 만 3,055편이다.
 //   `scan-unpaged-queries.mjs` 가 이 자리를 잡아냈다.
-const arts = await fetchAllPaged(db, (q) =>
-  q
-    .from('library_articles')
-    .select('id, title, content, article_v_level, display_only, status, word_count, compose_batch_id')
-    .in('status', ['ready', 'published'])
-    .eq('article_v_level', BAND)
-    .order('id'))
+/**
+ * 원장 길(S31): `--ledger-spans <파일>` — bank-ledger-select.mjs 가 고른 구간 목록. 이때 글은 상태(준비/대기) · 학년 밴드로 거르지 않고
+ * 그 목록의 글만 읽으며, 지문은 창으로 자르지 않고 **구간의 글자 그대로** 쓴다(원장이 판정한 바로 그 글자). 구간의 깊은 값을 과제에 함께 싣는다.
+ * 없으면 예전과 같다(준비 글 · 창).
+ */
+const LEDGER_SPANS = (() => {
+  const f = arg('ledger-spans')
+  if (!f) return null
+  return new Map(JSON.parse(fs.readFileSync(f, 'utf8')).filter((r) => r.type === TYPE).map((r) => [String(r.article_id), r]))
+})()
+const ARTICLE_COLUMNS = 'id, title, content, article_v_level, display_only, status, word_count, compose_batch_id'
+const arts = LEDGER_SPANS
+  ? await fetchAllIn(db, 'library_articles', ARTICLE_COLUMNS, 'id', [...LEDGER_SPANS.keys()], ['id'])
+  : await fetchAllPaged(db, (q) =>
+      q
+        .from('library_articles')
+        .select(ARTICLE_COLUMNS)
+        .in('status', ['ready', 'published'])
+        .eq('article_v_level', BAND)
+        .order('id'))
 // ⚠️ **지문이 창(90~200어) 안이어야 한다.** 조합기가 문항 지문을 그 창으로 거르므로,
 //   창 밖 글로 문항을 만들면 **적재는 되는데 책에는 영영 안 실린다.**
 //   실측(2026-08-21): V5 에 생성형 30문항을 만들었는데 26개가 이 이유로 걸려 4개만 실렸다.
@@ -352,6 +365,11 @@ const parasOf = (content) =>
  *   문단이 정확히 넷이고 전체가 260~400어여야 한다.
  */
 function passageOf(a) {
+  // 원장 길: 구간의 글자를 그대로 쓴다 — 정제도 창도 대지 않는다(글자가 바뀌면 원장의 해시와 어긋난다).
+  if (LEDGER_SPANS) {
+    const text = LEDGER_SPANS.get(String(a.id))?.passage ?? null
+    return text && isPrintablePassage(text) ? text : null
+  }
   if (IS_LONG) {
     const ps = parasOf(a.content)
     if (ps.length !== LONG_PARAGRAPHS) return null
@@ -684,6 +702,8 @@ const tasks = todo.slice(0, need).map((a) => ({
   passage: TYPE === 'long_order' ? shuffledOf(a).passage : passages.get(a.id),
   // 장문은 문단이 곧 (A)(B)(C)(D) 다. 배치가 문단 경계를 짐작하지 않도록 갈라서 준다.
   ...(IS_LONG ? longFields(a) : {}),
+  // 원장 길: 구간의 출처(적재가 은행 후보 행에 적는다)와 깊은 값. **깊은 값은 재료다 — 문항에 싣지 않고, 통과 근거도 아니다.**
+  ...(LEDGER_SPANS ? { ledger: LEDGER_SPANS.get(String(a.id)).ledger, deep: LEDGER_SPANS.get(String(a.id)).deep } : {}),
   // ↓ 여기를 채운다
   choices: [],
   answer: 0,

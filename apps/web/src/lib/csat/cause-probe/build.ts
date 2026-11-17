@@ -23,7 +23,14 @@
 // probe-4(S15 §0-1): 근거 문장이 곧 정답인 유형(주장 · 요지 · 주제 · 제목 · 빈칸 · 요약)의 힌트는 3단계(낱말 뜻)에서 끝낸다 — 근거 문장 해석이 정답을 말해 버린다.
 //   그 밖의 유형은 마지막 단계 글이 정답 선지와 내용어가 크게 겹치면 그 단계를 버린다(`trimLeakyHint` — 검수 전에 거른다).
 //   이미 실린 행(probe-3 · 관문 통과분)은 그대로 둔다 — 새 규칙은 앞으로 만드는 것부터.
-export const PROBE_REV = 'probe-4'
+// probe-5(작업 F · A-1): 힌트 ② 의 문장 범위가 지문 전체이면(①「힌트 없이」 보다 주는 것이 없다 — 검수 a · b 가 같은 6건을 떨어뜨림)
+//   앞뒤 한 문장 여유를 빼고 근거 문장만으로 좁힌다. 그래도 지문 전체이면 ② 를 「단서의 종류」 한 줄(글 채우기)로 바꾼다.
+// probe-7(작업 F · A-1): 글 채우기가 본 문장 목록(문장 단위 표)의 번호가 화면 문장 지도(splitSentences(passage) — 옛 형식 삽입 문항은 주어진 문장이 1번)와
+//   다른 문항은 번호를 쓰는 것(문장 · 지칭 · 근거 미니 문항, 힌트)을 만들지 않는다. 판정은 내보내기가 두 목록을 대 보고 `sentencesMatchScreen` 으로 넘긴다.
+export const PROBE_REV = 'probe-7'
+/** probe-7 — 번호를 쓰는 것을 만들지 않는 사유 */
+export const SCREEN_MISMATCH_REASON = '문장 번호가 화면 문장 지도와 다름'
+const NUMBERED_KINDS: ReadonlySet<ProbeKind> = new Set<ProbeKind>(['sentence', 'ref', 'evidence'])
 /** 다시 풀기를 여는 힌트 단계 수의 하한 */
 export const HINT_MIN_STEPS = 3
 export type ProbeKind = 'vocab' | 'sentence' | 'evidence' | 'contrast' | 'ref' | 'stem'
@@ -48,6 +55,8 @@ export interface ProbeSource {
   distractors: { n: number; whyTempting: string | null; howToReject: string | null }[]
   /** 낱말 → 사전 뜻 후보(문맥 뜻은 글 채우기가 고른다) */
   meaningOf: (word: string) => string | null
+  /** probe-7 — sentences 의 번호가 화면 문장 지도의 번호와 같은가(모르면 생략 = 같다고 본다) */
+  sentencesMatchScreen?: boolean
 }
 
 export interface Mini {
@@ -229,8 +238,10 @@ export const EVIDENCE_IS_ANSWER_TYPES: ReadonlySet<string> = new Set(['R-CLAIM',
  * 5단계(근거 문장 사이의 관계 설명)를 두지 않는 유형(S16 §0-4) — 관계 설명이 정답을 말해 버린다:
  * 함축 의미(R-IMPLY — 영어 선지를 우리말로 풀어 쓰게 된다) · 장문 내용 불일치(X-FACT — 선지와 반대되는 내용을 그대로 말한다).
  * S12 검수에서 이 두 유형의 떨어진 힌트 5건이 모두 5단계에서 났다. 4단계(문장 해석)까지는 둔다.
+ * probe-6(작업 F · A-1): 내용 일치 · 불일치(R-FACT)도 더한다 — 1 · 2차 검수에서 R-FACT 5단계 힌트 8개가 모두 떨어졌다(「어긋나는 사실 + 그 선지를 보라」 가 곧 답).
+ *   이미 4단계인 X-FACT 는 9개 중 8개가 통과했다.
  */
-export const NO_RELATION_STEP_TYPES: ReadonlySet<string> = new Set(['R-IMPLY', 'X-FACT'])
+export const NO_RELATION_STEP_TYPES: ReadonlySet<string> = new Set(['R-IMPLY', 'X-FACT', 'R-FACT'])
 
 const HINT_STOP = new Set(['that', 'this', 'with', 'from', 'have', 'been', 'were', 'will', 'would', 'their', 'there', 'which', 'when', 'what', 'more', 'than', 'they', 'them', 'into', 'about', 'also', 'such', 'other', 'some', 'only'])
 /** 내용어 — 영어는 4자 이상(흔한 기능어 제외) · 우리말은 2자 이상 낱말의 앞 두 글자(조사 · 어미가 달라도 같은 낱말로 본다) */
@@ -273,8 +284,12 @@ function hintPlan(src: ProbeSource): HintPlan | string {
   if (!src.sentences.length) return '문장 단위 자료 없음'
   if (!src.evidenceSentences.length) return '정답 근거 문장 번호 없음'
   if (!inRange(src)) return '근거 문장 번호가 문장 단위 범위 밖'
-  const lo = Math.max(1, Math.min(...src.evidenceSentences) - 1)
-  const hi = Math.min(src.sentences.length, Math.max(...src.evidenceSentences) + 1)
+  const total = src.sentences.length
+  let lo = Math.max(1, Math.min(...src.evidenceSentences) - 1)
+  let hi = Math.min(total, Math.max(...src.evidenceSentences) + 1)
+  // probe-5: 범위가 지문 전체면 여유 없이 근거 문장만으로 좁힌다 · 그래도 전체면 ② 는 범위 대신 단서의 종류
+  if (lo === 1 && hi === total) { lo = Math.min(...src.evidenceSentences); hi = Math.max(...src.evidenceSentences) }
+  const rangeIsWhole = lo === 1 && hi === total
   // 선지가 자리 · 밑줄인 유형: 근거 범위 · 논리 관계 설명이 곧 답이다 → ② 는 단서의 종류만, 마지막 단계는 ④ 까지
   const answerIsPlace = POSITION_TYPES.has(t) || WORD_CHOICE_TYPES.has(t)
   // 요지형 유형: 관계 설명이 정답 선지를 다시 말한다 → 마지막 단계는 ④(문장 해석)까지
@@ -283,7 +298,7 @@ function hintPlan(src: ProbeSource): HintPlan | string {
   const threeOnly = EVIDENCE_IS_ANSWER_TYPES.has(t)
   const steps: HintStep[] = [
     { n: 1, status: 'ready', text: '힌트 없이 한 번 더 풀어 보세요.' },
-    answerIsPlace
+    answerIsPlace || rangeIsWhole
       ? { n: 2, status: 'needs_authoring', text: null, target: { want: '답의 자리 · 번호를 말하지 않고, 어떤 종류의 단서(지시어 · 연결어 · 반복되는 낱말 · 문장 성분)를 볼지만 알려 주는 한 줄' } }
       : { n: 2, status: 'ready', text: `${lo}번 ~ ${hi}번 문장 사이에 답의 근거가 있어요.` },
     { n: 3, status: 'needs_authoring', text: null, target: { words: src.requiredVocab.slice(0, 6), want: '정답 판단에 필요한 낱말 2~3개의 **이 글에서의 뜻**(선지에 나온 낱말 · 정답 낱말 · 밑줄 낱말은 빼고)' } },
@@ -301,10 +316,12 @@ function hintPlan(src: ProbeSource): HintPlan | string {
 export function buildProbeSet(src: ProbeSource): ProbeSet {
   const minis: Mini[] = []
   const skipped: Skip[] = []
+  const numbersOk = src.sentencesMatchScreen !== false
   for (const r of [vocabMini(src), sentenceMini(src), evidenceMini(src), contrastMini(src), refMini(src), stemMini(src)]) {
     if ('reason' in r) skipped.push(r)
+    else if (!numbersOk && NUMBERED_KINDS.has(r.kind)) skipped.push({ kind: r.kind, reason: SCREEN_MISMATCH_REASON })
     else minis.push(r)
   }
-  const h = hintPlan(src)
+  const h = numbersOk ? hintPlan(src) : SCREEN_MISMATCH_REASON
   return { itemId: src.itemId, rev: PROBE_REV, minis, skipped, hints: typeof h === 'string' ? null : h, hintSkip: typeof h === 'string' ? h : null }
 }

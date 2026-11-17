@@ -4,6 +4,8 @@
 // 단원(유형 하나) × 꼭지 × 문항을 결정론으로 엮어 bank_product → bank_unit → bank_lesson → bank_lesson_item 에 쓴다.
 // 규칙: 한 품목 안에 같은 글 두 번 없음 · 명세의 exclude_runs 에 적힌 다른 품목이 쓴 글도 뺀다(자리 사이 겹침 금지) ·
 //       모자라면 채우지 않고 멈춘다(shortfall) · 지문 수준 = 실린 글의 낱말 수준 평균(vrl_components.weighted_avg)의 가운데 값.
+// 자리 거름(S27 — 한 실행에 유형이 같은 자리가 둘이면 서로의 문항이 섞인다): 명세의 `batches`(bank_item.maker_batch 목록) · `articles_file`(글 id 목록 JSON)
+//   이 있으면 그 문항 · 그 글만 후보다. `apart_articles`(글 id 묶음의 배열)는 한 품목에 함께 싣지 않을 글 — 묶음마다 하나만 실린다(닮은 소재).
 // 품목은 draft 로 쓴다. --open 이면 shortfall 이 없을 때만 open 으로.
 // 재실행 안전: 같은 명세 · 같은 재고 → 같은 차례. 같은 (run, slot) 의 품목이 이미 있으면 거절한다(고치려면 revision 을 올린 새 명세).
 //
@@ -38,8 +40,12 @@ const exclude = new Set()
 for (const p of (existing ?? []).filter((p) => (spec.exclude_slots ?? []).includes(p.spec?.slot)))
   for (const a of p.spec?.article_ids ?? []) exclude.add(a)
 
-const { data: bank, error } = await db.from('bank_item').select('item_id, source_article_id').eq('run_id', spec.run).eq('state', 'admitted')
+const { data: bankAll, error } = await db.from('bank_item').select('item_id, source_article_id, maker_batch, review_summary').eq('run_id', spec.run).eq('state', 'admitted')
 if (error) throw new Error('bank_item: ' + error.message)
+const onlyBatches = Array.isArray(spec.batches) && spec.batches.length ? new Set(spec.batches.map(String)) : null
+const onlyArticles = spec.articles_file ? new Set(readJson(spec.articles_file).map(String)) : null
+const bank = bankAll.filter((b) => (!onlyBatches || onlyBatches.has(String(b.maker_batch))) && (!onlyArticles || onlyArticles.has(String(b.source_article_id))))
+if (onlyBatches || onlyArticles) console.log(`자리 거름 — 은행 문항 ${bankAll.length} 가운데 ${bank.length}`)
 const items = new Map((await selectIn(db, 'csat_dcp_items', 'id, type, payload, answer_key', 'id', bank.map((b) => b.item_id))).map((r) => [r.id, r]))
 const arts = new Map((await selectIn(db, 'library_articles', 'id, vrl_components', 'id', [...new Set(bank.map((b) => b.source_article_id))])).map((a) => [a.id, a]))
 
@@ -52,11 +58,12 @@ for (const b of bank) {
   if (!it || !spec.unit_types.includes(it.type)) continue
   const { data: digest, error: ed } = await db.rpc('bank_item_digest', { p_payload: it.payload, p_answer_key: it.answer_key })
   if (ed) throw new Error('bank_item_digest: ' + ed.message)
-  candidates.push({ item_id: b.item_id, type: it.type, article_id: b.source_article_id, digest, vl_avg: Number(arts.get(b.source_article_id)?.vrl_components?.weighted_avg) })
+  candidates.push({ item_id: b.item_id, type: it.type, article_id: b.source_article_id, digest, // 낱말 수준: 원장 길의 문항은 구간의 낱말 평균(원장 mean_v — 범위를 정할 때 쓴 것과 같은 계산), 그 밖은 글의 weighted_avg.
+    vl_avg: Number(b.review_summary?.source?.basis === 'ledger' ? b.review_summary.source.mean_v : arts.get(b.source_article_id)?.vrl_components?.weighted_avg) })
 }
 
 const out = gate.composeBankProduct(
-  { unitTypes: spec.unit_types, lessonsPerUnit: spec.lessons_per_unit, itemsPerLesson: spec.items_per_lesson, seed: `${spec.run}:${spec.slot}:${spec.revision ?? 1}`, excludeArticles: exclude },
+  { unitTypes: spec.unit_types, lessonsPerUnit: spec.lessons_per_unit, itemsPerLesson: spec.items_per_lesson, seed: `${spec.run}:${spec.slot}:${spec.revision ?? 1}`, excludeArticles: exclude, apartArticles: spec.apart_articles ?? [] },
   candidates,
 )
 const level = gate.passageBand(spec.basis, out.units.flatMap((u) => u.lessons.flatMap((l) => l.items.map((i) => i.vl_avg))))

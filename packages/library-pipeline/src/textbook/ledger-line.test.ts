@@ -1,0 +1,156 @@
+// packages/library-pipeline/src/textbook/ledger-line.test.ts
+import { describe, expect, it } from 'vitest'
+
+import { buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
+
+const BODY = 'First point stands here. Second point follows it! Does a third one ask?\n\n  Another paragraph begins. It ends "quietly." \r\nLast line alone.'
+
+describe('ledgerParagraphs · ledgerSentences — 원장이 가른 방식 그대로', () => {
+  it('줄바꿈마다 문단 · 앞뒤 공백 뗌 · 빈 줄 버림 · 1부터', () => {
+    expect(ledgerParagraphs(BODY)).toEqual([
+      { n: 1, text: 'First point stands here. Second point follows it! Does a third one ask?' },
+      { n: 2, text: 'Another paragraph begins. It ends "quietly."' },
+      { n: 3, text: 'Last line alone.' },
+    ])
+    expect(ledgerParagraphs('')).toEqual([])
+  })
+  it('문장 번호 pN.sM · 글자 위치는 문단 안', () => {
+    const p = ledgerParagraphs(BODY)[0]!
+    const ss = ledgerSentences(p.text, p.n)
+    expect(ss.map((s) => s.id)).toEqual(['p1.s1', 'p1.s2', 'p1.s3'])
+    expect(p.text.slice(ss[1]!.start, ss[1]!.end)).toBe('Second point follows it!')
+  })
+})
+
+describe('ledgerSpanText — 구간의 글자 그대로', () => {
+  it('한 문단의 문장 범위', () => {
+    expect(ledgerSpanText(BODY, { para_from: 1, para_to: 1, sentence_from: 'p1.s2', sentence_to: 'p1.s3' })).toBe('Second point follows it! Does a third one ask?')
+  })
+  it('여러 문단 — 문단 사이는 빈 줄 하나 · 끝 문단은 끝 문장까지만', () => {
+    expect(ledgerSpanText(BODY, { para_from: 1, para_to: 2, sentence_from: 'p1.s3', sentence_to: 'p2.s1' })).toBe('Does a third one ask?\n\nAnother paragraph begins.')
+  })
+  it('없는 문단 · 없는 문장 · 거꾸로 된 범위는 null', () => {
+    expect(ledgerSpanText(BODY, { para_from: 3, para_to: 4, sentence_from: 'p3.s1', sentence_to: 'p4.s1' })).toBeNull()
+    expect(ledgerSpanText(BODY, { para_from: 1, para_to: 1, sentence_from: 'p1.s9', sentence_to: 'p1.s9' })).toBeNull()
+    expect(ledgerSpanText(BODY, { para_from: 1, para_to: 1, sentence_from: 'p1.s3', sentence_to: 'p1.s1' })).toBeNull()
+  })
+})
+
+const span = (over: Partial<LedgerSpanFacts> = {}): LedgerSpanFacts => ({
+  decision: 'use',
+  rubric_version: '1.1',
+  passage: true,
+  level: 'H3',
+  mean_v: 3.3,
+  word_count: 150,
+  edit_need: 'light',
+  self_contained: 'yes',
+  item_types: { topic: 'yes', main_point: 'yes', mood: 'no', blank: 'yes' },
+  ...over,
+})
+const GA = { basis: 'kice3' as const, vlRange: [3.12, 3.5] as const, words: { min: 90, max: 200 } }
+
+describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
+  it('맞는 구간은 통과', () => expect(ledgerSpanFit(span(), 'topic', GA)).toEqual({ ok: true }))
+  it('글의 상태는 조건이 아니다 — 판정 · 수준 · 유형 · 낱말 범위 · 낱말 수로만 가른다', () => {
+    const cases: [Partial<LedgerSpanFacts>, string, string][] = [
+      [{ decision: 'adapt' }, 'topic', 'decision_not_use'],
+      [{ rubric_version: '1' }, 'topic', 'rubric'],
+      [{ passage: false }, 'topic', 'not_passage'],
+      [{ level: 'H2' }, 'topic', 'level'],
+      [{ level: 'above' }, 'topic', 'level'],
+      [{ self_contained: 'needs_trim' }, 'topic', 'not_self_contained'],
+      [{ edit_need: 'adapt' }, 'topic', 'edit_need'],
+      [{}, 'mood', 'type_edits_passage'],
+      [{}, 'blank', 'type_edits_passage'],
+      [{ item_types: { insert: 'no' } }, 'insert', 'type_not_fit'],
+      [{ item_types: { topic: 'no' } }, 'topic', 'type_not_fit'],
+      [{ item_types: null }, 'topic', 'type_not_fit'],
+      [{ mean_v: 3.12 }, 'topic', 'vocab_range'],
+      [{ mean_v: 3.51 }, 'topic', 'vocab_range'],
+      [{ mean_v: null }, 'topic', 'vocab_range'],
+      [{ word_count: 89 }, 'topic', 'words'],
+      [{ word_count: 201 }, 'topic', 'words'],
+    ]
+    for (const [over, type, reason] of cases) expect(ledgerSpanFit(span(over), type, GA)).toEqual({ ok: false, reason })
+  })
+  it('범위의 위 끝은 들어간다 · 기준이 바뀌면 수준도 바뀐다', () => {
+    expect(ledgerSpanFit(span({ mean_v: 3.5 }), 'topic', GA).ok).toBe(true)
+    expect(ledgerSpanFit(span({ level: 'H1', mean_v: 2.8 }), 'topic', { basis: 'g1', vlRange: [2.38, 3.12], words: GA.words }).ok).toBe(true)
+  })
+})
+
+describe('makerDeep — 재료만 고른다', () => {
+  const deep = { thesis_en: 'T', thesis_ko: '논지', title_candidates_en: ['A'], blank_candidates: [{ phrase: 'x' }], order_fit: { verdict: 'mostly' }, adapt_notes_ko: '고칠 곳', syntax_points: [1], background_needed_ko: '' }
+  it('유형에 쓸모 있는 값만 · 빈 값은 뺀다 · 없으면 null', () => {
+    expect(makerDeep('topic', deep)).toEqual({ thesis_en: 'T', thesis_ko: '논지', title_candidates_en: ['A'] })
+    expect(makerDeep('blank', deep)).toEqual({ thesis_en: 'T', thesis_ko: '논지', blank_candidates: [{ phrase: 'x' }] })
+    expect(makerDeep('topic', null)).toBeNull()
+    expect(makerDeep('topic', { syntax_points: [1] })).toBeNull()
+  })
+})
+
+describe('ledgerSourceEligible — K1 ① 을 원장으로', () => {
+  const passage = ledgerSpanText(BODY, { para_from: 1, para_to: 1, sentence_from: 'p1.s1', sentence_to: 'p1.s3' })!
+  const ok = {
+    type: 'topic',
+    passage,
+    articleContent: BODY,
+    ledger: { decision: 'use', rubric_version: '1.1', content_sha256: sha256Hex(BODY) },
+    span: { passage: true, span_content_sha256: sha256Hex(passage), self_contained: 'yes', edit_need: 'none' },
+  }
+  it('판정 use · 본문 그대로 · 지문 = 구간이면 적격', () => expect(ledgerSourceEligible(ok)).toEqual({ ok: true }))
+  it('본문이 판정 뒤에 바뀌면 풀린다', () => expect(ledgerSourceEligible({ ...ok, articleContent: BODY + ' ' })).toEqual({ ok: false, reason: 'body_changed' }))
+  it('문항의 지문이 구간과 한 글자라도 다르면 안 된다', () => expect(ledgerSourceEligible({ ...ok, passage: passage.replace('First', 'first') })).toEqual({ ok: false, reason: 'passage_not_span' }))
+  it('원장 행이 없거나 · use 가 아니거나 · 지문 구간이 아니거나 · 지문을 고치는 유형이면 안 된다', () => {
+    expect(ledgerSourceEligible({ ...ok, ledger: null }).ok).toBe(false)
+    expect(ledgerSourceEligible({ ...ok, ledger: { ...ok.ledger, decision: 'adapt' } })).toEqual({ ok: false, reason: 'decision_not_use' })
+    expect(ledgerSourceEligible({ ...ok, ledger: { ...ok.ledger, rubric_version: '1' } })).toEqual({ ok: false, reason: 'rubric' })
+    expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, passage: false } })).toEqual({ ok: false, reason: 'not_passage' })
+    expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, edit_need: 'adapt' } })).toEqual({ ok: false, reason: 'edit_need' })
+    expect(ledgerSourceEligible({ ...ok, type: 'blank' })).toEqual({ ok: false, reason: 'type_edits_passage' })
+  })
+})
+
+describe('문장 넣기(insert) — 구간에서 한 문장을 뺀다', () => {
+  const S = ['The first sentence opens the whole topic here.', 'However, this second one turns against that view.', 'A third sentence then gives one clear example.', 'That example shows why the turn matters so much.', 'The fifth sentence closes the short argument well.', 'Finally a sixth one adds a brief closing remark.']
+  const SPAN = `${S.slice(0, 3).join(' ')}
+
+${S.slice(3).join(' ')}`
+  const RATIONALE = '주어진 문장의 "That example" 은 바로 앞 문장의 예시를 받으므로 셋째 문장 뒤에만 들어간다. 다른 자리에서는 가리키는 예시가 아직 나오지 않았다.'
+
+  it('문단이 나뉜 구간도 문장으로 편다 — 이은 글자가 구간의 낱말과 같다', () => {
+    expect(insertSentences(SPAN)).toEqual(S)
+    expect(insertNormalized(SPAN)).toBe(S.join(' '))
+  })
+  it('문장이 5~10개가 아니거나 6낱말보다 짧은 문장이 있으면 못 쓴다', () => {
+    expect(insertSentences(S.slice(0, 4).join(' '))).toBeNull()
+    expect(insertSentences([...S.slice(0, 5), 'Too short here.'].join(' '))).toBeNull()
+  })
+  it('뺀 문장을 정답 자리에 끼우면 구간이 되살아난다', () => {
+    const payload = buildInsertPayload(S, 3)
+    expect(payload).toEqual({ remaining: [S[0], S[1], S[2], S[4], S[5]], insert_sentence: S[3], gap_count: 6 })
+    expect(insertPassage(payload, 3)).toBe(S.join(' '))
+    expect(insertPassage(payload, 2)).not.toBe(S.join(' '))
+    expect(insertPassage(payload, 9)).toBeNull()
+  })
+  it('형식 관문: 정답 자리 1~5 · 해설에 한글과 인용', () => {
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 3), position: 3, rationale_ko: RATIONALE })).toEqual([])
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 0), position: 0, rationale_ko: RATIONALE })).toContain('정답 자리가 1~5(그리고 문장 수 안)가 아니다')
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 3), position: 3, rationale_ko: '짧다' })).toContain('해설이 비었거나 너무 짧다')
+    expect(checkLedgerInsertItem({ payload: buildInsertPayload(S, 3), position: 3, rationale_ko: 'x'.repeat(50) })).toContain('해설에 한글이 없다')
+    expect(checkLedgerInsertItem({ payload: null, position: 1, rationale_ko: RATIONALE })).toEqual(['문항의 재료(remaining · insert_sentence)가 없다'])
+  })
+  it('K1 ① — 지금 본문에서 다시 꺼낸 구간과 견준다: 문장을 고치거나 자리를 틀리게 적으면 풀린다', () => {
+    const body = `Intro line stands alone here.
+${SPAN}`
+    const spanText = ledgerSpanText(body, { para_from: 2, para_to: 3, sentence_from: 'p2.s1', sentence_to: 'p3.s3' })!
+    expect(spanText).toBe(SPAN)
+    const payload = buildInsertPayload(S, 3)
+    const base = { type: 'insert', articleContent: body, ledger: { decision: 'use', rubric_version: '1.1', content_sha256: sha256Hex(body) }, span: { passage: true, span_content_sha256: sha256Hex(SPAN), self_contained: 'yes', edit_need: 'none' }, spanText }
+    expect(ledgerSourceEligible({ ...base, passage: insertPassage(payload, 3)! })).toEqual({ ok: true })
+    expect(ledgerSourceEligible({ ...base, passage: insertPassage(payload, 2)! })).toEqual({ ok: false, reason: 'passage_not_span' })
+    expect(ledgerSourceEligible({ ...base, passage: insertPassage({ ...payload, insert_sentence: 'That example shows why it matters.' }, 3)! })).toEqual({ ok: false, reason: 'passage_not_span' })
+    expect(ledgerSourceEligible({ ...base, spanText: null, passage: insertPassage(payload, 3)! })).toEqual({ ok: false, reason: 'span_not_reproduced' })
+  })
+})

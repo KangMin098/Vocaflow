@@ -1,6 +1,6 @@
 // scripts/textbook/bank-review-reveal.mjs
 //
-// **은행 검수 ②/④ — 출제자의 두 번째 걸음을 연다.** 가림 답(chunk-NN.setter.blind.out.json)을 받은 문항에 한해
+// **은행 검수 ②/④ — 출제자의 두 번째 걸음을 연다.** 가림 답(blind/chunk-NN.setter.blind.out.json)을 받은 문항에 한해
 // 정답 · 해설을 붙인 chunk-NN.setter.json 을 만든다. 가림 답은 여기서 **잠긴다**(setter.json 에 적고, 적재가 두 값을 대조한다).
 // 가림 답이 빈 문항 · 모델 · 세션이 빈 파일은 열지 않는다(건너뛴 수를 찍는다).
 // 재실행 안전: 이미 연 청크(chunk-NN.setter.json)는 덮지 않는다 — 가림 답을 나중에 고칠 수 없게.
@@ -14,6 +14,7 @@ import { arg, readJson, requireRunId, writeJson } from './_bank.mjs'
 
 const RUN = requireRunId()
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
+const BLIND = path.join(DIR, 'blind') // 가림판만 든 폴더(S27)
 const manifest = readJson(path.join(DIR, 'manifest.json'))
 const keyById = new Map()
 for (const f of fs.readdirSync(DIR).filter((f) => /^chunk-\d+\.analyst\.json$/.test(f)))
@@ -21,14 +22,14 @@ for (const f of fs.readdirSync(DIR).filter((f) => /^chunk-\d+\.analyst\.json$/.t
 
 let opened = 0
 const skipped = []
-for (const f of fs.readdirSync(DIR).filter((f) => /^chunk-\d+\.setter\.blind\.out\.json$/.test(f)).sort()) {
+for (const f of (fs.existsSync(BLIND) ? fs.readdirSync(BLIND) : []).filter((f) => /^chunk-\d+\.setter\.blind\.out\.json$/.test(f)).sort()) {
   const nn = f.match(/^chunk-(\d+)/)[1]
   const target = path.join(DIR, `chunk-${nn}.setter.json`)
   if (fs.existsSync(target)) {
     skipped.push(`${f}: 이미 열렸다(가림 답이 잠겼다)`)
     continue
   }
-  const blind = readJson(path.join(DIR, f))
+  const blind = readJson(path.join(BLIND, f))
   if (!String(blind.reviewer_model ?? '').trim() || !String(blind.reviewer_session ?? '').trim()) {
     skipped.push(`${f}: reviewer_model · reviewer_session 이 비었다`)
     continue

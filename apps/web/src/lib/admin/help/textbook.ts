@@ -63,7 +63,7 @@ export const TBP_HELP: HelpRegistry = {
         diagrams: [{ kind: 'flow', caption: '은행에 들어가는 길', nodes: [{ label: '후보', says: '형식 관문을 지난 문항 · 만든 쪽 기록' }, { label: '역할별 검수', says: '출제자는 다른 모델이 가림 풀이' }, { label: '들임', says: '일곱 조건 · 지금 판이 같을 때만' }, { label: '품목', says: '단원 · 꼭지 · 문항 차례' }] }],
         summary: '은행의 문항은 **bank_item.state = admitted 이고 들인 판이 지금 문항과 같은 것**뿐입니다. 기존 csat_dcp_items(83만)는 테스트 데이터로 보고 은행이 읽지 않습니다(지우지 않음). 학습자는 bank_products_for · bank_product_outline · bank_lesson_items · bank_grade_item · bank_lesson_start/finish · bank_progress 함수로만 닿습니다.',
         steps: [
-          { title: '들어가는 조건 일곱', detail: '① 원글 원천 적격(csat_source_is_eligible) ② 원글이 자체 작성(source = original) ③ 형식 관문(checkDrainItem — item-drain-import 가 후보 행을 만들 때 통과) ④ 만든 쪽(모델 · 세션) 기록 ⑤ 지금 판에서 세 역할(setter · analyst · tutor) 모두 pass ⑥ 출제자는 만든 쪽과 **다른 모델**이 정답을 가린 채 먼저 풀고 고른 답 = 정답 ⑦ 세 역할이 서로 다른 세션 · 만든 세션은 검수하지 않음. 판정은 bank-item-sync.mjs 하나가 합니다(packages/library-pipeline/src/textbook/bank-gate.ts).' },
+          { title: '들어가는 조건 일곱', detail: '① 원글 원천 적격(csat_source_is_eligible — 원장 길의 문항은 대신 원장 판정 use · 판정한 본문 = 지금 본문 · 문항의 지문 = 판정한 구간) ② 원글이 자체 작성(source = original) ③ 형식 관문(checkDrainItem — item-drain-import 가 후보 행을 만들 때 통과) ④ 만든 쪽(모델 · 세션) 기록 ⑤ 지금 판에서 세 역할(setter · analyst · tutor) 모두 pass ⑥ 출제자는 만든 쪽과 **다른 모델**이 정답을 가린 채 먼저 풀고 고른 답 = 정답 ⑦ 세 역할이 서로 다른 세션 · 만든 세션은 검수하지 않음. 판정은 bank-item-sync.mjs 하나가 합니다(packages/library-pipeline/src/textbook/bank-gate.ts).' },
           { title: '문항이 바뀌면', detail: '들인 판(admitted_digest = bank_item_digest(payload, answer_key))이 지금 문항과 다르면 읽는 함수가 그 문항을 내지 않고 채점도 거절합니다. 고친 문항은 세 역할을 다시 받고 sync 를 다시 돌립니다.' },
         ],
         drain: {
@@ -73,14 +73,19 @@ export const TBP_HELP: HelpRegistry = {
             '실행 id 하나(--run · 글자 · 숫자 · 하이픈) — 모든 bank_* 행에 적혀 격리 · 되돌리기의 열쇠가 됩니다',
           ],
           procedure: [
+            { title: '⓪ 글 고르기 — 원장 길(S31 · 선택)', detail: 'bank-ledger-select.mjs --basis <g1|g2|kice3> --vl <아래,위> --types <유형,…> --band <밴드> --need <수> --out <파일> — 글의 상태(준비/대기)가 아니라 원천 원장(source_ledger · source_ledger_span)의 구간으로 고릅니다: 자체 작성 글 · 판정 use · 지문 구간 · 구간 수준 = 기준의 학년 · 그 유형에 맞음 · 구간 낱말 평균이 자리 범위 안 · 지문 낱말 수가 형식 관문의 창 안. 지문은 구간의 글자 그대로입니다. 조회만 합니다 · 재실행 안전(같은 원장 → 같은 목록). 이어서 ① 을 --articles 대신 --ledger-spans <그 파일> 로 돌리면 과제에 구간 출처와 깊은 값(논지 · 주제문 · 제목 후보 등 — 재료일 뿐 통과 근거가 아님)이 함께 실리고, 적재가 후보 행에 출처(review_summary.source)를 적습니다. 규칙의 근거: 조율 폴더 _f/LINE_LEDGER_RULE.md.' },
+            { title: '⓪-1 지문 관문(S34)', detail: '문항을 만들기 전에 다른 모델(Codex)이 지문만 읽고 판정합니다 — 사실 오류 · 결론 비약 · 앞뒤 충돌 · 깨진 문장 · 문법 → pass / light_fix(무엇을) / reject(이유). bank-passage-gate.mjs --export --run <실행> (--spans <목록> · --items-run <실행> · --open-products) → bank-codex-review.mjs --run <실행> --chunk NN --persona passage --execute(지문 파일만 든 passage/ 폴더가 작업 폴더) → bank-passage-gate.mjs --import --run <실행> --commit. 판정은 bank_passage_review 에 추가만 · 마지막 행이 지금 판정. 고르기에 --passage-gate 를 주면 지금 판정이 pass 인 구간만 고릅니다(light_fix 도 이번에는 쓰지 않음). 지금 판정 = 모델별 마지막 판정을 합친 것(S35 · 두 모델 교차): 둘 다 reject 일 때만 reject · 둘 다 pass 면 pass · 한쪽만 걸면 light_fix · 한 모델만 봤으면 그 판정. 교차 판정은 --recheck <앞 실행> 으로 걸린 지문을 다시 내 다른 모델(Claude 새 세션)이 판정합니다. 재실행 안전: 이미 판정된 · 이미 청크로 나간 지문은 다시 내지 않고, 적재는 같은 (지문, 실행, 세션)을 건너뜁니다.' },
+            { title: '⓪-2 문장 넣기 — 원장 길(S33 · 멈춤)', detail: 'bank-ledger-select.mjs --types insert 로 고른 구간(5~10문장 · 문장마다 6낱말 이상)을 bank-insert-drain.mjs --export 가 과제로 냅니다 → 집필 세션이 뺄 문장(position 1~5)과 해설을 채움 → bank-insert-drain.mjs --import … --commit(형식 관문 checkLedgerInsertItem · 문장을 이으면 원장 구간과 같아야 함 · 문단 번호 900 으로 넣어 옛 결정론 insert 와 겹치지 않음). 출제자 가림 답 = 자리 번호. 2026-11-17 첫 통과 2/7 로 멈춤 — 다시 쓰기 전에 사용자 결정이 필요합니다(조율 폴더 STATUS_A S33).' },
             { title: '① 문항 제작', detail: 'item-drain-export.mjs --type <유형> --band <밴드> --articles <글 id 목록> → 에이전트가 채움 → item-drain-import.mjs ... --commit --bank-run <id> --maker-model claude --maker-session <세션>. 후보 행(candidate)이 함께 생깁니다. 재실행 안전: 이미 있는 (유형, 글)은 건너뜁니다.' },
-            { title: '② 역할별 청크', detail: 'bank-review-export.mjs --run <id> — 역할마다 다른 파일 · 출제자는 가림판(chunk-NN.setter.blind.json). 읽기만 합니다.' },
-            { title: '③ 출제자 두 걸음', detail: '가림 답(chunk-NN.setter.blind.out.json) → bank-review-reveal.mjs 가 정답을 붙인 chunk-NN.setter.json 을 엽니다(가림 답이 잠깁니다 · 이미 연 청크는 덮지 않음) → 같은 세션이 판정. Codex 쪽은 bank-codex-review.mjs(기본 미리보기 · --execute 가 있어야 부름 · 검수 드레인 실행으로만).' },
-            { title: '④ 적재 · 판정', detail: 'bank-review-import.mjs --run <id> --commit(거른 사유를 모두 찍습니다 · upsert 라 재실행 안전) → bank-item-sync.mjs --run <id> --commit(같은 입력이면 같은 상태).' },
-            { title: '⑤ 품목 엮기', detail: 'bank-compose.mjs --spec <자리 명세> [--commit] [--open] — admitted · 판 일치 문항에서 단원(유형 하나) × 꼭지 × 문항, 같은 글 두 번 없음. 모자라면 open 하지 않습니다. 같은 (run, 자리, 판)은 다시 엮지 않습니다.' },
+            { title: '② 역할별 청크', detail: 'bank-review-export.mjs --run <id> [--changed-only] — 역할마다 다른 파일 · 출제자의 가림판은 **가림판만 든 폴더**(blind/chunk-NN.setter.blind.json)에 따로 둡니다. 읽기만 합니다. 앞 회차의 파일은 지우지 않고 round-NN/ 으로 옮기고, 실행 기록(codex-runs.jsonl)은 남습니다. --changed-only 는 지금 판의 판정이 하나도 없는 문항(고친 문항 · 아직 안 본 문항)만 냅니다.' },
+            { title: '③ 출제자 두 걸음', detail: '가림 답(blind/chunk-NN.setter.blind.out.json) → bank-review-reveal.mjs 가 정답을 붙인 chunk-NN.setter.json 을 엽니다(가림 답이 잠깁니다 · 이미 연 청크는 덮지 않음) → 같은 세션이 판정. Codex 쪽은 bank-codex-review.mjs(기본 미리보기 · --execute 가 있어야 부름 · 검수 드레인 실행으로만). 가림 걸음은 blind/ 폴더를 작업 폴더로 삼아 돕니다. 끝난 출력의 지적문에 한글이 없는 문항이 있으면 그 호출은 실패(종료 3)이고 출력은 .broken-*.json 으로 옮겨집니다 — 같은 명령을 다시 돌립니다.' },
+            { title: '④ 적재 · 판정', detail: 'bank-review-import.mjs --run <id> --commit(거른 사유를 모두 찍습니다 · upsert 라 재실행 안전 · 지적문에 한글이 한 자도 없는 판정과 문항을 고친 세션의 판정은 넣지 않습니다) → bank-item-sync.mjs --run <id> --commit(같은 입력이면 같은 상태).' },
+            { title: '④-2 고쳐서 다시 받기(revise 한 번)', detail: 'bank-item-revise.mjs --run <id> --export(held 문항 + 세 역할의 지적 → revise/held.json) → 집필 세션이 held.out.json 을 씀 → bank-item-revise.mjs --run <id> --apply <파일> --reviser-session <세션> --commit(형식 관문에 다시 대고 선지 · 정답 · 해설만 고칩니다 · 지문이 달라지면 거절 · 앞 값은 revise/before-*.json · 고친 세션은 bank_item.review_summary.revisions 에) → sync → export --changed-only → 세 역할 → 적재 → sync. 재실행 안전: 같은 파일을 다시 적용하면 「같음」 으로 넘어갑니다.' },
+            { title: '⑤ 품목 엮기', detail: 'bank-compose.mjs --spec <자리 명세> [--commit] [--open] — admitted · 판 일치 문항에서 단원(유형 하나) × 꼭지 × 문항, 같은 글 두 번 없음. 모자라면 open 하지 않습니다. 같은 (run, 자리, 판)은 다시 엮지 않습니다. 한 실행에 유형이 같은 자리가 둘이면 명세의 batches(maker_batch 목록)나 articles_file(글 id 목록)로 후보를 좁히고, 닮은 소재의 글은 apart_articles(묶음마다 하나만 실림)로 갈라 놓습니다.' },
           ],
           verify: [
-            'bank-smoke.mjs --commit — 합성 행으로 ①~⑤ 를 끝까지 돌리고 스스로 치웁니다(2026-11-16 10/10).',
+            'bank-smoke.mjs --commit — 합성 행으로 ①~⑤ 를 끝까지 돌리고 스스로 치웁니다(2026-11-16 10/10 · S27 고침 뒤에도 10/10).',
+            'bank-grade-direct-smoke.sql — 직접 채점의 문(은행 밖 문항 · 꼭지에 없는 문항 · 못 든 문항 · 판이 바뀐 문항 · 닫힌 품목 · 비로그인 거절 · 정답은 채점 뒤에만). 끝에 예외로 되돌립니다(2026-11-17 기대값 그대로).',
             'bank-db-smoke.sql — 학습자 함수의 접근 규칙(꼭지에 없는 문항 채점 거절 · 다른 학습자 진행 못 읽음 · 정답이 채점 전에 안 나감 · 바뀐 문항 거절). 끝에 예외로 되돌립니다.',
           ],
           recovery: [
@@ -90,6 +95,10 @@ export const TBP_HELP: HelpRegistry = {
         },
         cautions: [
           'bank_item 의 상태를 손으로 admitted 로 쓰지 않습니다 — 판정자는 bank-item-sync.mjs 하나입니다.',
+          '고쳐서 다시 받는 줄은 **지문을 고치지 못합니다.** 검수자가 지문 자체(사실 · 인과 · 끊긴 결말)를 지적한 문항은 선지를 고쳐도 held 로 남을 수 있습니다(시범 2026-11-16: revise 의 다수가 지문 지적). 그런 문항은 changed:false 로 두고 억지로 고치지 않습니다.',
+          '시범(pilot-20261116)에서 Codex 가 쓴 판정 일부는 지적문의 한글이 ? 로 깨진 채 DB 에 있습니다(판정 값은 온전). 목록: 조율 폴더 _f/pilot/garbled-reviews.json. 고치지 않았습니다.',
+          '은행 문항은 bank_grade_item 이 직접 채점합니다(20261117173000 · S32) — 열린 품목의 그 꼭지에 실린 · 지금 판의 은행 문항에만 열립니다. 그래서 대기 글에서 만든 문항(원장 길)이 든 품목도 열 수 있습니다. grade_dcp_item · csat_source_is_gradeable 은 그대로라, 같은 문항을 은행 밖의 길(일반 연습)로는 풀 수 없습니다. 시험: scripts/textbook/bank-grade-direct-smoke.sql(끝에 되돌림).',
+          '--maker-model 은 claude 또는 codex 로만 적습니다. 다른 글자(예: 모델 판 이름)를 적으면 검수 내보내기가 맡을 모델을 뒤집어 적재가 48건을 모두 거릅니다(S31 실측).',
           '기존 3인 검수 드레인(item-review-drain-*)은 그대로 돕니다. 그 기록에는 모델 · 세션이 없어 은행 관문을 통과하지 못합니다.',
           '자동 Codex 리뷰는 없습니다(2026-10-10). bank-codex-review.mjs 는 사람이나 작업 세션이 명시적으로 부르는 검수 드레인 실행입니다.',
         ],
