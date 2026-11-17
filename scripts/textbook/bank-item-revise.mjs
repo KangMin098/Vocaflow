@@ -18,7 +18,6 @@
 // 실행: pnpm dlx tsx scripts/textbook/bank-item-revise.mjs --run <id> --export
 //       pnpm dlx tsx scripts/textbook/bank-item-revise.mjs --run <id> --apply <held.out.json> --reviser-session <세션> [--reviser-model claude] [--commit]
 
-import fs from 'node:fs'
 import path from 'node:path'
 
 import { arg, checkDrainItem, flag, readJson, requireRunId, reviewDigest, selectIn, serviceDb, writeJson } from './_bank.mjs'
@@ -46,6 +45,9 @@ if (flag('export')) {
         v_level: it.v_level,
         passage: it.payload.passage,
         stem_ko: it.payload.stem_ko,
+        // 요약(요약문) · 함축(밑줄)은 그 글자를 봐야 고칠 수 있다(S33: 요약문 없이 내보내 고치는 쪽이 낱말을 요약문에 못 대 봤다). 이 줄에서 고치지는 못한다.
+        ...(it.payload.summary_sentence ? { summary_sentence: it.payload.summary_sentence } : {}),
+        ...(it.payload.underline ? { underline: it.payload.underline } : {}),
         choices: it.payload.choices,
         answer: it.answer_key.answer,
         rationale_ko: it.answer_key.rationale_ko,

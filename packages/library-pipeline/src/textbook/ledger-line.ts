@@ -112,7 +112,7 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (span.level !== LEDGER_LEVEL_FOR_BASIS[slot.basis]) return no('level')
   if (span.self_contained !== 'yes') return no('not_self_contained')
   if (span.edit_need !== 'none' && span.edit_need !== 'light') return no('edit_need')
-  if (!LEDGER_VERBATIM_TYPES.has(type)) return no('type_edits_passage')
+  if (!LEDGER_VERBATIM_TYPES.has(type) && type !== 'insert') return no('type_edits_passage')
   if (span.item_types?.[type] !== 'yes') return no('type_not_fit')
   if (span.mean_v == null || !(span.mean_v > slot.vlRange[0] && span.mean_v <= slot.vlRange[1])) return no('vocab_range')
   if (span.word_count < slot.words.min || span.word_count > slot.words.max) return no('words')
@@ -144,10 +144,12 @@ export function makerDeep(type: string, deep: Record<string, unknown> | null): R
 
 export interface LedgerSourceInput {
   type: string
-  /** 문항의 지문(payload.passage). */
+  /** 문항의 지문(payload.passage). 문장 넣기는 정답 자리에 문장을 끼워 되살린 글자(insertPassage). */
   passage: string
   /** 지금 글 본문. */
   articleContent: string
+  /** 문장 넣기에서만: 지금 본문에서 다시 꺼낸 구간의 글자(ledgerSpanText). */
+  spanText?: string | null
   ledger: { decision: string; rubric_version: string; content_sha256: string } | null
   span: { passage: boolean; span_content_sha256: string; self_contained: string; edit_need: string } | null
 }
@@ -164,8 +166,78 @@ export function ledgerSourceEligible(input: LedgerSourceInput): LedgerFit {
   if (!input.span.passage) return no('not_passage')
   if (input.span.self_contained !== 'yes') return no('not_self_contained')
   if (input.span.edit_need !== 'none' && input.span.edit_need !== 'light') return no('edit_need')
-  if (!LEDGER_VERBATIM_TYPES.has(input.type)) return no('type_edits_passage')
+  if (!LEDGER_VERBATIM_TYPES.has(input.type) && input.type !== 'insert') return no('type_edits_passage')
   if (sha256Hex(input.articleContent) !== input.ledger.content_sha256) return no('body_changed')
+  if (input.type === 'insert') {
+    // 문장 넣기: 지금 본문에서 구간을 다시 꺼내(원장 해시와 맞는지 보고) 문단 나눔만 편 글자와 견준다.
+    if (typeof input.spanText !== 'string' || sha256Hex(input.spanText) !== input.span.span_content_sha256) return no('span_not_reproduced')
+    if (insertNormalized(input.spanText) !== input.passage) return no('passage_not_span')
+    return { ok: true }
+  }
   if (sha256Hex(input.passage) !== input.span.span_content_sha256) return no('passage_not_span')
   return { ok: true }
+}
+
+// ── 문장 넣기(insert · S33) ─────────────────────────────────────────────────
+// 구간에서 문장 하나를 빼 「주어진 문장」 으로 삼고, 남은 문장 사이의 자리 가운데 하나가 정답이다(기존 DCP insert 의 꼴 그대로:
+// payload { remaining, insert_sentence, gap_count } · answer_key { position }). position p = 주어진 문장이 remaining[p] 앞에 들어간다.
+// 은행의 가림 답 칸이 1~5 라서 정답 자리는 1~5 로 한정한다(0 = 맨 앞은 쓰지 않는다 — 첫 문장은 빼지 않는다).
+
+export const LEDGER_INSERT_SENTENCES = { min: 5, max: 10 } as const
+export const LEDGER_INSERT_MIN_WORDS = 6
+/** 원장 길의 문장 넣기 문항이 쓰는 문단 번호 — 옛 결정론 문항(문단 번호 0…)과 유일 키가 겹치지 않게. 문단이 아니라 구간 전체라는 표시다. */
+export const LEDGER_INSERT_PARAGRAPH_IDX = 900
+
+const wordsOf = (s: string) => s.split(/\s+/).filter(Boolean).length
+
+/** 문장 넣기가 견주는 글자 — 구간의 글자에서 문단 나눔 · 줄바꿈을 빈칸 하나로 바꾼 것(문항은 문장 목록이라 문단 나눔을 싣지 못한다). */
+export const insertNormalized = (spanText: string): string => spanText.split(/\s+/).filter(Boolean).join(' ')
+
+/** 구간의 글자를 문장으로 가른다(문단마다 갈라 차례로 잇는다) — 문장을 빈칸 하나로 이으면 구간과 낱말까지 같을 때만. 아니면 null. */
+export function insertSentences(spanText: string): string[] | null {
+  const ss = ledgerParagraphs(spanText).flatMap((p) => ledgerSentences(p.text, p.n).map((s) => p.text.slice(s.start, s.end)))
+  if (ss.join(' ') !== insertNormalized(spanText)) return null
+  if (ss.length < LEDGER_INSERT_SENTENCES.min || ss.length > LEDGER_INSERT_SENTENCES.max) return null
+  if (ss.some((s) => wordsOf(s) < LEDGER_INSERT_MIN_WORDS)) return null
+  return ss
+}
+
+export interface InsertPayload {
+  remaining: string[]
+  insert_sentence: string
+  gap_count: number
+}
+
+/** 문장 목록과 뺄 문장의 번호(0부터)로 문항의 재료를 만든다. 정답 자리 = 그 번호. */
+export function buildInsertPayload(sentences: readonly string[], index: number): InsertPayload {
+  return { remaining: sentences.filter((_, i) => i !== index), insert_sentence: sentences[index] ?? '', gap_count: sentences.length }
+}
+
+/** 문항의 재료를 정답 자리에 다시 끼워 지문을 되살린다(원장 구간과 견주는 글자). */
+export function insertPassage(payload: Partial<InsertPayload> | null | undefined, position: number): string | null {
+  const remaining = payload?.remaining
+  const sentence = payload?.insert_sentence
+  if (!Array.isArray(remaining) || typeof sentence !== 'string' || !Number.isInteger(position)) return null
+  if (position < 0 || position > remaining.length) return null
+  return [...remaining.slice(0, position), sentence, ...remaining.slice(position)].join(' ')
+}
+
+/** 문장 넣기의 형식 관문(K1 ③) — 빈 배열이면 통과. */
+export function checkLedgerInsertItem(row: { payload: Partial<InsertPayload> | null; position: unknown; rationale_ko: unknown }): string[] {
+  const why: string[] = []
+  const p = row.payload
+  const position = Number(row.position)
+  if (!p || !Array.isArray(p.remaining) || typeof p.insert_sentence !== 'string') return ['문항의 재료(remaining · insert_sentence)가 없다']
+  const n = p.remaining.length + 1
+  if (n < LEDGER_INSERT_SENTENCES.min || n > LEDGER_INSERT_SENTENCES.max) why.push(`문장이 ${n}개 — ${LEDGER_INSERT_SENTENCES.min}~${LEDGER_INSERT_SENTENCES.max}개여야 한다`)
+  if (p.gap_count !== n) why.push('gap_count 가 문장 수와 다르다')
+  if ([...p.remaining, p.insert_sentence].some((s) => typeof s !== 'string' || wordsOf(s) < LEDGER_INSERT_MIN_WORDS)) why.push(`${LEDGER_INSERT_MIN_WORDS}낱말보다 짧은 문장이 있다`)
+  if (!Number.isInteger(position) || position < 1 || position > 5 || position > p.remaining.length) why.push('정답 자리가 1~5(그리고 문장 수 안)가 아니다')
+  const rationale = String(row.rationale_ko ?? '').trim()
+  if (rationale.length < 40) why.push('해설이 비었거나 너무 짧다')
+  else {
+    if (![...rationale].some((c) => c >= '가' && c <= '힣')) why.push('해설에 한글이 없다')
+    if (!rationale.includes('"') && !rationale.includes('“') && !rationale.includes("'")) why.push('해설에 지문의 영어를 인용하지 않았다')
+  }
+  return why
 }
