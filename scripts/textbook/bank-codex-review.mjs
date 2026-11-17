@@ -15,7 +15,9 @@
 //      끝난 뒤 출력의 지적문 · 확인 기록에 한글이 없는 문항이 하나라도 있으면 **그 호출을 실패로** 친다
 //      (출력 파일을 `.broken-<시각>.json` 으로 옮긴다 — 다시 돌릴 수 있게 자리를 비운다 · 종료 코드 3).
 //
-// 실행: pnpm dlx tsx scripts/textbook/bank-codex-review.mjs --run <id> --chunk 01 --persona setter|tutor [--step blind|open] [--session <이름>] [--execute]
+// S34: --persona passage — 지문 관문(bank-passage-gate.mjs 가 낸 passage/chunk-NN.passage.json). 지문 파일만 든 passage/ 폴더가 작업 폴더다.
+//   --dir 기본은 scripts/textbook/bank-passage/<실행>. 지시는 passage-gate.ts gatePrompt.
+// 실행: pnpm dlx tsx scripts/textbook/bank-codex-review.mjs --run <id> --chunk 01 --persona setter|tutor|passage [--step blind|open] [--session <이름>] [--execute]
 //   setter 는 두 걸음: --step blind(blind/chunk-NN.setter.blind.json → .out.json) → bank-review-reveal.mjs → --step open(→ chunk-NN.setter.out.json)
 //   codex 실행 파일: 환경 변수 CODEX_BIN(없으면 PATH 의 `codex` — Windows 의 npm 전역 설치는 .cmd 라 실제 codex.exe 경로를 준다).
 //   stdin 은 닫아 둔다(대기 멈춤 방지).
@@ -24,6 +26,7 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { arg, brokenReviewItems, flag, readJson, requireRunId } from './_bank.mjs'
 
@@ -31,13 +34,16 @@ const RUN = requireRunId()
 const CHUNK = String(arg('chunk') ?? '').padStart(2, '0')
 const PERSONA = arg('persona')
 const STEP = arg('step') ?? 'blind'
-if (!/^\d{2}$/.test(CHUNK) || !['setter', 'tutor'].includes(PERSONA)) {
-  console.error('--chunk NN · --persona setter|tutor 가 필요하다(analyst 는 claude 쪽)')
+if (!/^\d{2}$/.test(CHUNK) || !['setter', 'tutor', 'passage'].includes(PERSONA)) {
+  console.error('--chunk NN · --persona setter|tutor|passage 가 필요하다(analyst 는 claude 쪽)')
   process.exit(2)
 }
-const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
-const BLIND = PERSONA === 'setter' && STEP === 'blind'
-const input = BLIND
+const PASSAGE = PERSONA === 'passage'
+const DIR = path.resolve(arg('dir') ?? (PASSAGE ? `scripts/textbook/bank-passage/${RUN}` : `scripts/textbook/bank-review/${RUN}`))
+const BLIND = (PERSONA === 'setter' && STEP === 'blind') || PASSAGE
+const input = PASSAGE
+  ? path.join(DIR, 'passage', `chunk-${CHUNK}.passage.json`)
+  : BLIND
   ? path.join(DIR, 'blind', `chunk-${CHUNK}.setter.blind.json`)
   : path.join(DIR, PERSONA === 'setter' ? `chunk-${CHUNK}.setter.json` : `chunk-${CHUNK}.${PERSONA}.json`)
 const output = input.replace(/\.json$/, '.out.json')
@@ -57,7 +63,10 @@ const UTF8 = [
   '파일은 UTF-8(BOM 없이)로 저장한다. 한글이 `?` 로 바뀌면 그 판정은 버려진다 — 한글이 든 내용을 셸 명령줄의 문자열 인자로 넘겨 쓰지 말고',
   '파일 쓰기 도구(apply_patch)로 직접 쓰거나, 스크립트 파일을 UTF-8 로 만들어 그 스크립트가 쓰게 한다. 저장한 뒤 파일을 다시 읽어 한글이 그대로인지 확인한다.',
 ].join(' ')
-const prompt = BLIND
+const G = PASSAGE ? await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../packages/library-pipeline/src/textbook/passage-gate.ts')).href) : null
+const prompt = PASSAGE
+  ? [G.gatePrompt(rel(input), rel(output), session), UTF8].join('\n')
+  : BLIND
   ? [
       '너는 영어 독해 문항 검수의 「출제자(setter)」 역할이다. 지금은 첫 걸음 — 정답을 모르는 채로 문항을 푼다.',
       `이 폴더의 파일 하나만 읽는다: ${rel(input)}. 이 폴더 밖의 파일은 열지 않는다(다른 폴더를 찾아보지 않는다).`,
@@ -87,9 +96,10 @@ const t0 = Date.now()
 const r = spawnSync(cmd[0], cmd.slice(1), { stdio: ['ignore', 'inherit', 'inherit'], cwd })
 let broken = []
 let exit = r.status ?? 1
-if (exit === 0 && !BLIND && fs.existsSync(output)) {
+if (exit === 0 && (!BLIND || PASSAGE) && fs.existsSync(output)) {
   try {
-    broken = brokenReviewItems(readJson(output))
+    // 지문 관문: 확인 기록에 한글이 한 자도 없으면 깨진 출력이다(지적문 규칙과 같다).
+    broken = PASSAGE ? (readJson(output).items ?? []).filter((it) => !(it.checked ?? []).some((c) => /[가-힣]/.test(String(c)))).map((it) => it.key) : brokenReviewItems(readJson(output))
   } catch (e) {
     console.error(`출력을 읽지 못했다: ${e.message}`)
     exit = 3
@@ -103,7 +113,7 @@ if (exit === 0 && !BLIND && fs.existsSync(output)) {
 }
 fs.appendFileSync(
   path.join(DIR, 'codex-runs.jsonl'),
-  JSON.stringify({ at: new Date().toISOString(), run: RUN, chunk: CHUNK, persona: PERSONA, step: PERSONA === 'setter' ? STEP : null, session, exit, seconds: Math.round((Date.now() - t0) / 1000), broken: broken.length }) + '\n',
+  JSON.stringify({ at: new Date().toISOString(), run: RUN, chunk: CHUNK, persona: PERSONA, step: PERSONA === 'setter' ? STEP : null, ...(PASSAGE ? { gate: 'passage' } : {}), session, exit, seconds: Math.round((Date.now() - t0) / 1000), broken: broken.length }) + '\n',
 )
 console.log(`codex 종료 ${exit} · 출력 ${fs.existsSync(output) ? '있음' : '없음'}`)
 process.exit(exit)
