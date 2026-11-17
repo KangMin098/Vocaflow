@@ -35,6 +35,7 @@ if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || vl.length !== 2 || !vl.every(Number.isFi
   process.exit(2)
 }
 // S34 지문 관문: --passage-gate 면 지문 관문(bank_passage_review)의 지금 판정이 pass 인 구간만 고른다(판정이 없거나 light_fix · reject 면 뺀다).
+//   S35: 지금 판정 = 모델별 마지막 판정을 합친 것(둘 다 reject → reject · 둘 다 pass → pass · 그 밖 light_fix · 한 모델뿐이면 그 판정).
 const PASSAGE_GATE = process.argv.includes('--passage-gate')
 const exclude = new Set(String(arg('exclude') ?? '').split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => String(x?.article_id ?? x))))
 
@@ -69,7 +70,7 @@ const hasType = new Map()
 for (const r of had) if (r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
 
 // 지문 관문의 판정(--passage-gate 일 때만 읽는다)
-const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []
+const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at, reviewer_model', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []
 const drop = {}
 const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
 const byLedger = new Map(ledger.map((l) => [l.id, l]))
@@ -98,7 +99,8 @@ for (const s of ordered) {
   }
   if (L.sha256Hex(a.content) !== l.content_sha256) { no('본문이 판정 뒤에 바뀜'); continue }
   if (PASSAGE_GATE) {
-    const latest = G.latestGate(gateRows, s.span_content_sha256)
+    // S35: 두 모델 교차 — 모델별 마지막 판정을 합친 「지금 판정」(passage-gate.ts currentGate)
+    const latest = G.currentGate(gateRows, s.span_content_sha256)
     if (!G.gateAllowsItems(latest)) { no(`지문 관문: ${latest?.verdict ?? '판정 없음'}`); continue }
   }
   const text = L.ledgerSpanText(a.content, s)

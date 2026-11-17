@@ -49,6 +49,25 @@ if (flag('export')) {
   }
   for (const f of list('spans')) for (const r of readJson(f)) add(r.passage, r.article_id, r.ledger?.span_id, { kind: 'span', file: path.basename(f), type: r.type })
 
+  // S35 교차 판정: --recheck <앞 관문 실행> — 그 실행이 낸 지문 가운데 판정이 --recheck-verdicts(기본 reject,light_fix)인 것과
+  //   --recheck-keys <지문 해시 목록 JSON> 을 다시 낸다(다른 모델이 따로 판정하게). 앞 실행의 판정은 지문 파일에 싣지 않는다.
+  if (arg('recheck')) {
+    const srcDir = path.resolve(`scripts/textbook/bank-passage/${arg('recheck')}`)
+    const srcManifest = readJson(path.join(srcDir, 'manifest.json'))
+    const texts = new Map()
+    for (const f of fs.readdirSync(path.join(srcDir, 'passage')).filter((n) => /^chunk-\d+\.passage\.json$/.test(n))) for (const it of readJson(path.join(srcDir, 'passage', f)).items ?? []) texts.set(it.key, it.passage)
+    const want = new Set(String(arg('recheck-verdicts') ?? 'reject,light_fix').split(','))
+    const { data: prev, error } = await db.from('bank_passage_review').select('passage_sha256, verdict, created_at').eq('run_id', arg('recheck')).limit(1000)
+    if (error) throw new Error(error.message)
+    const keys = new Set(prev.filter((r) => want.has(r.verdict)).map((r) => r.passage_sha256))
+    if (arg('recheck-keys')) for (const k of readJson(arg('recheck-keys'))) keys.add(String(k))
+    for (const k of keys) {
+      const m = srcManifest.passages[k]
+      if (!texts.has(k) || !m) throw new Error(`앞 실행에 없는 지문: ${k}`)
+      add(texts.get(k), m.article_id, m.span_id, { kind: 'recheck', run: arg('recheck'), verdict: prev.find((r) => r.passage_sha256 === k)?.verdict ?? null })
+    }
+  }
+
   // 은행 문항 → 지문. 원장 길이면 구간의 글자(문장 넣기 포함), 아니면 문항의 지문(payload.passage).
   const fromItems = async (bankRows) => {
     const items = new Map((await selectIn(db, 'csat_dcp_items', 'id, type, ref_id, payload', 'id', bankRows.map((b) => b.item_id))).map((r) => [r.id, r]))
@@ -71,7 +90,8 @@ if (flag('export')) {
   for (const run of list('items-run')) {
     const { data, error } = await db.from('bank_item').select('item_id, run_id, state, source_article_id, review_summary').eq('run_id', run).limit(1000)
     if (error) throw new Error(error.message)
-    await fromItems(data)
+    // --admitted-only: 은행에 든 문항의 지문만(바꿔 넣을 여분을 고를 때 · S35)
+    await fromItems(flag('admitted-only') ? data.filter((b) => b.state === 'admitted') : data)
   }
   let productIds = list('products')
   if (flag('open-products')) {

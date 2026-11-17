@@ -1,7 +1,7 @@
 // packages/library-pipeline/src/textbook/passage-gate.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { checkGateHead, checkGateVerdict, gateAllowsItems, gatePrompt, latestGate } from './passage-gate'
+import { checkGateHead, checkGateVerdict, currentGate, gateAllowsItems, gatePrompt, latestGate } from './passage-gate'
 
 const KEY = 'a'.repeat(64)
 const ok = { key: KEY, verdict: 'pass', reasons: [], fix: '', checked: ['사실 · 논리 · 문법을 차례로 확인했다.'] }
@@ -16,6 +16,7 @@ describe('checkGateVerdict — 판정 하나의 꼴', () => {
   it('pass 가 아닌데 이유가 없으면 · light_fix 에 고칠 것이 없으면 거부', () => {
     expect(checkGateVerdict({ ...ok, verdict: 'reject' })).toContain('pass 가 아닌데 이유가 없다')
     expect(checkGateVerdict({ ...ok, verdict: 'light_fix', reasons: [reason] })).toContain('light_fix 인데 고칠 것(fix)이 비었다')
+    expect(checkGateVerdict({ ...ok, verdict: 'light_fix', reasons: [reason], fix: '"orbits" → "is orbited by"' })).toEqual([])
   })
   it('정해진 값 밖의 판정 · 갈래 · 한글 없는 설명 · 확인 기록 없음 · 해시 아닌 열쇠를 거부', () => {
     expect(checkGateVerdict({ ...ok, verdict: 'maybe' })).toEqual(['verdict 가 pass · light_fix · reject 가 아니다'])
@@ -55,5 +56,22 @@ describe('gatePrompt — 지문만 · 폴더 밖 금지 · 기준 다섯', () =>
   it('입력 · 출력 · 세션을 말하고 다섯 갈래를 다 적는다', () => {
     const p = gatePrompt('chunk-01.passage.json', 'chunk-01.passage.out.json', 'codex-passage-01-x')
     for (const s of ['chunk-01.passage.json', 'chunk-01.passage.out.json', 'codex-passage-01-x', 'fact', 'unsupported_conclusion', 'contradiction', 'broken_sentence', 'grammar', '폴더 밖']) expect(p).toContain(s)
+  })
+})
+
+describe('currentGate — 두 모델 교차(S35)', () => {
+  const row = (model: string, verdict: string, at: string, key = KEY) => ({ passage_sha256: key, created_at: at, verdict, reviewer_model: model })
+  it('둘 다 reject 일 때만 reject · 둘 다 pass 면 pass · 한쪽만 걸면 light_fix', () => {
+    expect(currentGate([row('codex', 'reject', '1'), row('claude', 'reject', '2')], KEY)?.verdict).toBe('reject')
+    expect(currentGate([row('codex', 'reject', '1'), row('claude', 'pass', '2')], KEY)?.verdict).toBe('light_fix')
+    expect(currentGate([row('codex', 'pass', '1'), row('claude', 'reject', '2')], KEY)?.verdict).toBe('light_fix')
+    expect(currentGate([row('codex', 'light_fix', '1'), row('claude', 'reject', '2')], KEY)?.verdict).toBe('light_fix')
+    expect(currentGate([row('codex', 'pass', '1'), row('claude', 'pass', '2')], KEY)).toEqual({ verdict: 'pass', byModel: { codex: 'pass', claude: 'pass' }, crossed: true })
+  })
+  it('모델마다 가장 늦은 행 · 한 모델뿐이면 그 판정 · 없으면 null', () => {
+    expect(currentGate([row('codex', 'pass', '1'), row('codex', 'reject', '3'), row('Claude', 'reject', '2')], KEY)?.verdict).toBe('reject')
+    expect(currentGate([row('codex', 'reject', '1')], KEY)).toEqual({ verdict: 'reject', byModel: { codex: 'reject' }, crossed: false })
+    expect(currentGate([row('codex', 'reject', '1', 'b'.repeat(64))], KEY)).toBeNull()
+    expect(gateAllowsItems(currentGate([row('codex', 'pass', '1'), row('claude', 'light_fix', '2')], KEY))).toBe(false)
   })
 })
