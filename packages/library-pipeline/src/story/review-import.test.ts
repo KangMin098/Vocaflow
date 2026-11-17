@@ -52,7 +52,11 @@ describe('external review import preserves assessments', () => {
     const parsed = ReviewArtifactSchema.parse(raw)
     expect(parsed).toEqual(raw)
     expect(sha256Canonical(parsed)).toBe(sha256Canonical(raw))
-    for (const unit of ['', 'e01, ', 'e01,,e04', 'e01 / e04', 'e01, <script>']) {
+    for (const unit of ['목차', 's01,s06,s10,s12,s16 외', 'e01, e04, e06, e07, e10']) {
+      const labelled = { ...raw, issues: [{ ...issue, unit }] }
+      expect(ReviewArtifactSchema.parse(labelled)).toEqual(labelled)
+    }
+    for (const unit of ['', ' ', 'e01, <script>', 'e01\u0000']) {
       expect(ReviewArtifactSchema.safeParse({ ...raw, issues: [{ ...issue, unit }] }).success).toBe(false)
     }
     const check = (verdict: string) => validateReview({ ...raw, verdict, issues: [{ ...issue, severity: 'critical' }] }, { edition_key: original.binding.edition_key, current_binding: original.binding, now: new Date('2026-10-25T12:00:00+09:00') })
