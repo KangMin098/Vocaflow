@@ -40,7 +40,7 @@ const exclude = new Set()
 for (const p of (existing ?? []).filter((p) => (spec.exclude_slots ?? []).includes(p.spec?.slot)))
   for (const a of p.spec?.article_ids ?? []) exclude.add(a)
 
-const { data: bankAll, error } = await db.from('bank_item').select('item_id, source_article_id, maker_batch').eq('run_id', spec.run).eq('state', 'admitted')
+const { data: bankAll, error } = await db.from('bank_item').select('item_id, source_article_id, maker_batch, review_summary').eq('run_id', spec.run).eq('state', 'admitted')
 if (error) throw new Error('bank_item: ' + error.message)
 const onlyBatches = Array.isArray(spec.batches) && spec.batches.length ? new Set(spec.batches.map(String)) : null
 const onlyArticles = spec.articles_file ? new Set(readJson(spec.articles_file).map(String)) : null
@@ -58,7 +58,8 @@ for (const b of bank) {
   if (!it || !spec.unit_types.includes(it.type)) continue
   const { data: digest, error: ed } = await db.rpc('bank_item_digest', { p_payload: it.payload, p_answer_key: it.answer_key })
   if (ed) throw new Error('bank_item_digest: ' + ed.message)
-  candidates.push({ item_id: b.item_id, type: it.type, article_id: b.source_article_id, digest, vl_avg: Number(arts.get(b.source_article_id)?.vrl_components?.weighted_avg) })
+  candidates.push({ item_id: b.item_id, type: it.type, article_id: b.source_article_id, digest, // 낱말 수준: 원장 길의 문항은 구간의 낱말 평균(원장 mean_v — 범위를 정할 때 쓴 것과 같은 계산), 그 밖은 글의 weighted_avg.
+    vl_avg: Number(b.review_summary?.source?.basis === 'ledger' ? b.review_summary.source.mean_v : arts.get(b.source_article_id)?.vrl_components?.weighted_avg) })
 }
 
 const out = gate.composeBankProduct(

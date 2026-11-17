@@ -1,0 +1,113 @@
+// scripts/textbook/bank-ledger-select.mjs
+//
+// **생산 줄의 글 고르기 — 원장에서 읽는다(S31).** 글의 상태(준비/대기)가 아니라 원천 원장의 구간으로 고른다.
+// 규칙은 packages/.../textbook/ledger-line.ts (근거 _f/LINE_LEDGER_RULE.md):
+//   자체 작성 글(source = original) · 판정 use · 지문 구간 · 구간 수준 = 기준의 학년(kice3 → H3) · 그 유형에 맞음(item_types = yes) ·
+//   구간 낱말 평균이 자리 범위 안 · 지문 낱말 수가 형식 관문의 창 안 · 판정한 본문 = 지금 본문 · 구간 글자의 해시가 원장과 같음.
+// 지문은 글 전체가 아니라 **구간의 글자 그대로**다. 한 글은 한 유형에만(유형 사이 수를 맞춰 번갈아).
+// 내보낸 파일은 item-drain-export.mjs --ledger-spans <파일> 이 읽는다(문항 쓰는 쪽에 구간의 깊은 값을 함께 준다).
+// 조회만 한다. 재실행 안전: 같은 원장 · 같은 인자 → 같은 목록(글 id 차례).
+//
+// 실행:
+//   pnpm dlx tsx scripts/textbook/bank-ledger-select.mjs --basis kice3 --vl 3.12,3.5 --types topic,main_point --band 6 --need 40 --out <파일.json>
+//     [--exclude <글 id 목록 JSON>]   이미 다른 자리가 쓴 글을 뺀다
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+import { arg, selectIn, serviceDb, writeJson } from './_bank.mjs'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
+const { itemWordSpec, isPrintablePassage, firstDefect } = await import('@vocaflow/library-pipeline')
+
+const basis = arg('basis')
+const vl = String(arg('vl') ?? '').split(',').map(Number)
+const types = String(arg('types') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+const band = Number(arg('band'))
+const need = Number(arg('need') ?? 40)
+const out = arg('out')
+if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || vl.length !== 2 || !vl.every(Number.isFinite) || !types.length || !Number.isInteger(band) || !out) {
+  console.error('--basis <g1|g2|kice3> --vl <아래,위> --types <유형,…> --band <학년 밴드> --out <파일> 이 필요하다')
+  process.exit(2)
+}
+const exclude = new Set(arg('exclude') ? JSON.parse(fs.readFileSync(arg('exclude'), 'utf8')).map(String) : [])
+
+const db = await serviceDb()
+// 원장 전체를 고유 키 차례로 읽는다(1,000행에서 잘리지 않게).
+async function readAll(table, columns, filter) {
+  const rows = []
+  let last = null
+  for (;;) {
+    let q = filter(db.from(table).select(columns)).order('id').limit(1000)
+    if (last) q = q.gt('id', last)
+    const { data, error } = await q
+    if (error) throw new Error(`${table}: ${error.message}`)
+    rows.push(...data)
+    if (data.length < 1000) break
+    last = data[data.length - 1].id
+  }
+  return rows
+}
+const ledger = await readAll('source_ledger', 'id, article_id, rubric_version, decision, content_sha256', (q) => q.eq('rubric_version', L.LEDGER_RUBRIC))
+const spans = await selectIn(
+  db,
+  'source_ledger_span',
+  'id, ledger_id, span_index, para_from, para_to, sentence_from, sentence_to, passage, level, mean_v, word_count, edit_need, self_contained, item_types, deep, span_content_sha256, genre, domain, structure',
+  'ledger_id',
+  ledger.map((l) => l.id),
+)
+const arts = new Map((await selectIn(db, 'library_articles', 'id, title, source, status, content, display_only', 'id', [...new Set(ledger.map((l) => l.article_id))])).map((a) => [a.id, a]))
+const had = await selectIn(db, 'csat_dcp_items', 'id, ref_id, type', 'ref_id', [...arts.keys()])
+const hasType = new Map()
+for (const r of had) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
+
+const drop = {}
+const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
+const byLedger = new Map(ledger.map((l) => [l.id, l]))
+const picked = []
+const count = Object.fromEntries(types.map((t) => [t, 0]))
+const usedArticle = new Set()
+const ordered = [...spans].sort((a, b) => {
+  const x = String(byLedger.get(a.ledger_id).article_id).localeCompare(String(byLedger.get(b.ledger_id).article_id))
+  return x || a.span_index - b.span_index
+})
+for (const s of ordered) {
+  if (picked.length >= need) break
+  const l = byLedger.get(s.ledger_id)
+  const a = arts.get(l.article_id)
+  if (!a || a.source !== 'original') { no('자체 작성 글이 아님'); continue }
+  if (a.display_only || !String(a.content ?? '').trim()) { no('본문 없음 · 표시 전용'); continue }
+  if (exclude.has(String(a.id)) || usedArticle.has(a.id)) { no('이미 쓴 글'); continue }
+  const facts = { ...s, decision: l.decision, rubric_version: l.rubric_version }
+  // 수를 맞춰 번갈아: 맞는 유형 가운데 지금까지 덜 뽑힌 것.
+  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: vl, words: itemWordSpec(t, band) }) }))
+  const able = fits.filter((f) => f.fit.ok && !(hasType.get(a.id)?.has(f.t)))
+  if (!able.length) {
+    const first = fits.find((f) => !f.fit.ok)
+    no(first ? `구간 조건: ${first.fit.reason}` : '그 유형의 옛 문항 있음')
+    continue
+  }
+  if (L.sha256Hex(a.content) !== l.content_sha256) { no('본문이 판정 뒤에 바뀜'); continue }
+  const text = L.ledgerSpanText(a.content, s)
+  if (!text || L.sha256Hex(text) !== s.span_content_sha256) { no('구간 글자가 원장과 다름'); continue }
+  if (!isPrintablePassage(text)) { no('인쇄할 수 없는 자국'); continue }
+  if (firstDefect(text)) { no('추출 결함'); continue }
+  const type = able.sort((x, y) => count[x.t] - count[y.t] || types.indexOf(x.t) - types.indexOf(y.t))[0].t
+  count[type]++
+  usedArticle.add(a.id)
+  picked.push({
+    article_id: a.id,
+    type,
+    passage: text,
+    ledger: { ledger_id: l.id, span_id: s.id, rubric: l.rubric_version, content_sha256: l.content_sha256, span_content_sha256: s.span_content_sha256, level: s.level, mean_v: s.mean_v, word_count: s.word_count, edit_need: s.edit_need, article_status: a.status },
+    deep: L.makerDeep(type, s.deep),
+  })
+}
+writeJson(out, picked)
+console.log(`원장 글 ${ledger.length} · 구간 ${spans.length} → 고른 구간 ${picked.length}(${Object.entries(count).map(([t, n]) => `${t} ${n}`).join(' · ')})`)
+console.log(`  글 상태: ${Object.entries(picked.reduce((m, p) => ((m[p.ledger.article_status] = (m[p.ledger.article_status] ?? 0) + 1), m), {})).map(([k, n]) => `${k} ${n}`).join(' · ') || '-'}`)
+console.log('  뺀 것(첫 이유):')
+for (const [k, n] of Object.entries(drop).sort((a, b) => b[1] - a[1])) console.log(`    ${String(n).padStart(5)}  ${k}`)
+console.log(`  → ${out}`)

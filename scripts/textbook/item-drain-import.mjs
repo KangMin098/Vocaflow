@@ -47,6 +47,12 @@ if (BANK_RUN && (!/^[A-Za-z0-9-]{3,64}$/.test(BANK_RUN) || !MAKER_MODEL || !MAKE
 // 기준이라 "이미 있음 0" 을 내며 조용히 통과했다 — 잘못 꽂힌 줄은 아무도 안 본다.
 // 그래서 **폴더 이름을 정본으로 삼는다.** <유형>-v<학년> 을 파싱해 채우고, 명시한
 // 값과 어긋나면 넣기 전에 멈춘다.
+// 은행의 역할 배정(bank-review-export)은 만든 모델을 claude · codex 둘로만 가른다 — 다른 글자가 들어오면 맡을 모델이 뒤집혀
+// 검수 적재가 전부 거른다(S31 실측: 'claude-fable-5-2' 로 적어 48건이 걸렸다). 여기서 막는다.
+if (BANK_RUN && !['claude', 'codex'].includes(MAKER_MODEL)) {
+  console.error(`--maker-model 은 claude 또는 codex 여야 한다(받은 값 ${MAKER_MODEL}) — 모델 판 이름은 --maker-session 쪽에 적는다`)
+  process.exit(2)
+}
 const dirArg = arg('dir')
 const dirName = dirArg ? path.basename(path.resolve(dirArg)) : null
 const fromDir = dirName ? /^(.+)-v([0-9]+)$/.exec(dirName) : null
@@ -236,6 +242,8 @@ for (let i = 0; i < freshUnique.length; i += 100) {
   }
   inserted += chunk.length
   if (BANK_RUN) {
+    // 원장 길(S31): 과제에 구간 출처가 있으면 후보 행에 적는다 — 판정(bank-item-sync)이 이 출처로 원천 적격을 본다.
+    const ledgerOf = new Map(freshUnique.filter((r) => r.ledger?.span_id).map((r) => [r.article_id, r.ledger]))
     const bankRows = (insertedRows ?? []).map((r) => ({
       item_id: r.id,
       state: 'candidate',
@@ -243,7 +251,7 @@ for (let i = 0; i < freshUnique.length; i += 100) {
       maker_model: MAKER_MODEL,
       maker_session: MAKER_SESSION,
       maker_batch: MAKER_BATCH ?? path.basename(DIR),
-      review_summary: { format: 'checkDrainItem' },
+      review_summary: { format: 'checkDrainItem', ...(ledgerOf.has(r.ref_id) ? { source: { basis: 'ledger', ...ledgerOf.get(r.ref_id) } } : {}) },
       run_id: BANK_RUN,
     }))
     const { error: be } = await db.from('bank_item').insert(bankRows)
