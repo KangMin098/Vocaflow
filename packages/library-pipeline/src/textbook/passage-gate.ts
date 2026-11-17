@@ -69,7 +69,8 @@ export function checkGateVerdict(item: GateItem): string[] {
     }
     if (v !== 'pass' && reasons.length === 0) why.push('pass 가 아닌데 이유가 없다')
   }
-  if (v === 'light_fix' && !hasHangul(String(item.fix ?? ''))) why.push('light_fix 인데 고칠 것(fix)이 비었다')
+  // 고칠 것은 영어 바꿈표("A" → "B")만으로도 충분하다 — 깨진 한글은 이유 설명 · 확인 기록이 잡는다(S35: 바꿈표만 쓴 판정 5건을 거르던 것을 고침).
+  if (v === 'light_fix' && !String(item.fix ?? '').trim()) why.push('light_fix 인데 고칠 것(fix)이 비었다')
   const checked = Array.isArray(item.checked) ? item.checked : null
   if (!checked || !checked.some((c) => hasHangul(String(c)))) why.push('확인 기록(checked)이 비었거나 한글이 없다')
   return why
@@ -99,4 +100,40 @@ export function gatePrompt(input: string, output: string, session: string): stri
     `파일 머리의 reviewer_model 은 "codex", reviewer_session 은 "${session}" 으로 적는다. key 와 passage 는 고치지 않는다.`,
     `결과를 ${output} 한 파일로만 저장한다(입력과 같은 꼴의 JSON). DB · 네트워크 · 다른 파일 쓰기는 하지 않는다.`,
   ].join('\n')
+}
+
+// ── 두 모델 교차(S35) ───────────────────────────────────────────────────────
+// 모델마다 그 지문의 가장 늦은 판정을 하나씩 잡고 합친다:
+//   두 모델 모두 reject → reject · 두 모델 모두 pass → pass · 그 밖(한쪽만 걸거나 둘 다 light_fix) → light_fix
+//   한 모델만 판정했으면 그 판정 그대로(교차가 아직 없는 지문).
+// 판정 행은 추가만 한다 — 이 함수는 행을 읽어 「지금 판정」 을 계산할 뿐이다.
+
+export interface GateRow {
+  passage_sha256: string
+  created_at: string
+  verdict: string
+  reviewer_model: string
+}
+
+export interface CurrentGate {
+  verdict: GateVerdict
+  /** 모델별 가장 늦은 판정. */
+  byModel: Record<string, string>
+  crossed: boolean
+}
+
+export function currentGate(rows: readonly GateRow[], passageSha: string): CurrentGate | null {
+  const latest = new Map<string, GateRow>()
+  for (const r of rows) {
+    if (r.passage_sha256 !== passageSha) continue
+    const model = String(r.reviewer_model).toLowerCase()
+    const prev = latest.get(model)
+    if (!prev || r.created_at > prev.created_at) latest.set(model, r)
+  }
+  if (!latest.size) return null
+  const byModel = Object.fromEntries([...latest].map(([m, r]) => [m, r.verdict]))
+  const verdicts = Object.values(byModel)
+  if (verdicts.length === 1) return { verdict: verdicts[0] as GateVerdict, byModel, crossed: false }
+  const verdict: GateVerdict = verdicts.every((v) => v === 'reject') ? 'reject' : verdicts.every((v) => v === 'pass') ? 'pass' : 'light_fix'
+  return { verdict, byModel, crossed: true }
 }
