@@ -2,7 +2,9 @@
 //
 // **은행 검수 ④/④ — 검수 기록을 문항 상태로 옮긴다(K1 의 판정자는 이 스크립트 하나).**
 // 문항마다 일곱 조건(bank-gate.ts judgeBankItem)을 지금 값으로 다시 본다:
-//   ① csat_source_is_eligible(원글) ② 원글 source = 'original' ③ 형식 관문 — bank_item 후보 행은 item-drain-import 가
+//   ① csat_source_is_eligible(원글) — 또는 원장 길(S31 · 후보 행의 review_summary.source.basis = 'ledger'):
+//      원장 판정 use · 판정한 본문 = 지금 본문 · 문항의 지문 = 판정한 구간(ledger-line.ts ledgerSourceEligible)
+//   ② 원글 source = 'original' ③ 형식 관문 — bank_item 후보 행은 item-drain-import 가
 //   checkDrainItem 을 통과한 문항에만 만든다(review_summary.format 에 적힌다) ④ maker_model · maker_session
 //   ⑤ 지금 판(reviewDigest)의 세 역할 pass ⑥ setter 모델 ≠ 만든 모델 · 가림 답 = 정답 ⑦ 세 역할 세션이 서로 다르고 만든 세션이 아님
 // admitted 로 옮길 때 admitted_digest = DB 함수 bank_item_digest(payload, answer_key) — 읽는 함수가 같은 계산으로 대조한다.
@@ -11,7 +13,12 @@
 //
 // 실행: pnpm dlx tsx scripts/textbook/bank-item-sync.mjs --run <id> [--commit]
 
+import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
 import { flag, gate, requireRunId, reviewDigest, selectIn, serviceDb } from './_bank.mjs'
+
+const LEDGER = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../packages/library-pipeline/src/textbook/ledger-line.ts')).href)
 
 const RUN = requireRunId()
 const COMMIT = flag('commit')
@@ -23,14 +30,36 @@ const ids = bank.map((b) => b.item_id)
 const items = new Map((await selectIn(db, 'csat_dcp_items', 'id, ref_id, payload, answer_key', 'id', ids)).map((r) => [r.id, r]))
 const reviews = await selectIn(db, 'csat_item_reviews', 'id, item_id, persona, verdict, checked, reviewer_model, reviewer_session, blind_answer, reviewed_digest', 'item_id', ids)
 const arts = new Map((await selectIn(db, 'library_articles', 'id, source', 'id', [...new Set(bank.map((b) => b.source_article_id))])).map((a) => [a.id, a]))
+// 원장 길의 문항: 원장 행 · 구간 · 지금 본문을 한꺼번에 읽는다.
+const viaLedger = bank.filter((b) => b.review_summary?.source?.basis === 'ledger')
+const ledgerRows = new Map((await selectIn(db, 'source_ledger', 'id, article_id, decision, rubric_version, content_sha256', 'id', [...new Set(viaLedger.map((b) => b.review_summary.source.ledger_id))])).map((r) => [r.id, r]))
+const spanRows = new Map((await selectIn(db, 'source_ledger_span', 'id, ledger_id, passage, span_content_sha256, self_contained, edit_need', 'id', [...new Set(viaLedger.map((b) => b.review_summary.source.span_id))])).map((r) => [r.id, r]))
+const bodies = new Map((await selectIn(db, 'library_articles', 'id, content', 'id', [...new Set(viaLedger.map((b) => b.source_article_id))])).map((a) => [a.id, a.content]))
+const itemTypes = new Map((await selectIn(db, 'csat_dcp_items', 'id, type', 'id', viaLedger.map((b) => b.item_id))).map((r) => [r.id, r.type]))
 
 const tally = {}
 const changes = []
 for (const b of bank) {
   const it = items.get(b.item_id)
   if (!it) continue
-  const { data: eligible, error: e1 } = await db.rpc('csat_source_is_eligible', { p_article_id: b.source_article_id })
-  if (e1) throw new Error('csat_source_is_eligible: ' + e1.message)
+  const src = b.review_summary?.source?.basis === 'ledger' ? b.review_summary.source : null
+  let eligible = false
+  let sourceCheck
+  if (src) {
+    const ledger = ledgerRows.get(src.ledger_id) ?? null
+    const span = spanRows.get(src.span_id) ?? null
+    const fit =
+      ledger && span && ledger.article_id === b.source_article_id && span.ledger_id === ledger.id
+        ? LEDGER.ledgerSourceEligible({ type: itemTypes.get(b.item_id), passage: String(it.payload?.passage ?? ''), articleContent: String(bodies.get(b.source_article_id) ?? ''), ledger, span })
+        : { ok: false, reason: 'no_ledger_row' }
+    eligible = fit.ok
+    sourceCheck = { basis: 'ledger', ok: fit.ok, reason: fit.ok ? null : fit.reason }
+  } else {
+    const { data, error: e1 } = await db.rpc('csat_source_is_eligible', { p_article_id: b.source_article_id })
+    if (e1) throw new Error('csat_source_is_eligible: ' + e1.message)
+    eligible = data === true
+    sourceCheck = { basis: 'eligibility', ok: eligible, reason: null }
+  }
   const j = gate.judgeBankItem({
     sourceEligible: eligible === true && it.ref_id === b.source_article_id,
     sourceOriginal: arts.get(b.source_article_id)?.source === 'original',
@@ -45,6 +74,7 @@ for (const b of bank) {
     ...(b.review_summary ?? {}),
     conditions: j.conditions,
     reasons: j.reasons,
+    source_check: sourceCheck,
     reviews: reviews.filter((r) => r.item_id === b.item_id).map((r) => ({ id: r.id, persona: r.persona, verdict: r.verdict, model: r.reviewer_model, session: r.reviewer_session, blind_answer: r.blind_answer })),
   }
   let admitted_digest = null
