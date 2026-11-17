@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { composeGoalReach } from '../compose'
-import { aboveTargetSays, NO_CELLS_REASON, outlookSays, periodTooShort, WEEKLY_LEVER } from '../outlook-says'
+import { aboveTargetSays, NO_CELLS_REASON, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, WEEKLY_LEVER } from '../outlook-says'
 import { base, EXAMS, kiceScenes, rec, items, sheetOf } from './bases.fixtures'
 
 describe('해당 상황이 아니면 그대로', () => {
@@ -53,6 +53,19 @@ describe('S-3 남은 주가 2주 미만', () => {
     const says = outlookSays(v, 3)!
     expect(says.levers).not.toContain(WEEKLY_LEVER)
     expect(says.reasons.at(-1)).toContain('주간 시간을 늘려도 배분되지 않아요')
+  })
+})
+
+describe('S-3 남은 날이 한 주도 안 됨(엿새)', () => {
+  it('「0주」 라고 하지 않고 「2주가 안 남아」 로 말한다', () => {
+    const sheet = rec('e', '2026-10-30', 'kice3', [items('R3-D2', 1, 3), items('R2-D2', 1, 3)])
+    const v = composeGoalReach(base({ records: [sheet], goal: { targetGrade: 3, targetDate: '2026-11-07', weeklyMinutes: 300, versionId: 1 } }))
+    expect(v.alloc?.weeksAvailable).toBe(0)
+    expect(periodTooShort(v)).toBe(true)
+    const says = outlookSays(v, 3)!
+    expect(says.reasons).toContain(PERIOD_SHORT_SAYS)
+    expect(says.reasons.join(' ')).not.toContain('0주')
+    expect(PERIOD_SHORT_SAYS).toContain('목표일까지 2주가 안 남아')
   })
 })
 
