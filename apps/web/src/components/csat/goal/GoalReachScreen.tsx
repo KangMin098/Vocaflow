@@ -25,6 +25,7 @@ import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswe
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
+import { aboveTargetSays, outlookSays, periodTooShort } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
 // 「안정」 · 「흔들림」 은 제품 전체에서 한 벌의 이름이다(`memory-labels` 레지스트리) — 화면에서 다시 짓지 않고 거기서 가져온다.
@@ -570,6 +571,10 @@ function Recommend({ view }: { view: GoalReachView }) {
 
 function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null }) {
   const t = view.targetScore
+  const targetGrade = view.gap?.targetGrade ?? goal?.targetGrade ?? null
+  // 전망 계산값은 그대로 — 전망 규칙이 말하지 못하는 경우(채울 칸 0 인데 점수 미달 · 계획 뒤 응답지 없음 · 남은 주 2주 미만)만 화면이 바꿔 말한다
+  const says = outlookSays(view, targetGrade)
+  const above = view.stage === 'ready' ? aboveTargetSays(view, targetGrade) : null
   return (
     <section className={`${box} mt-6`} aria-labelledby="cur-h" data-testid="current">
       <h2 id="cur-h" className="text-lg font-semibold">지금과 목표</h2>
@@ -577,12 +582,13 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
         <div><dt className="text-[var(--t2)]">가장 최근 실제 시험</dt><dd data-testid="current-grade">{view.current.takenAt ? `${dayText(view.current.takenAt)} · ${view.current.score !== null ? `${view.current.score}점` : '점수 없음'}${view.current.grade ? ` · ${view.current.grade}등급` : ''}` : '전체(듣기 + 독해)를 넣은 시험 기록이 아직 없어요'}</dd></div>
         <div><dt className="text-[var(--t2)]">목표</dt><dd>{BASIS_LABEL[view.basis]} {goal?.targetGrade}등급 · {goal?.targetDate ? dayText(`${goal.targetDate}T12:00:00+09:00`) : ''}까지 · 주 {goal?.weeklyMinutes != null ? Math.round((goal.weeklyMinutes / 60) * 10) / 10 : '—'}시간{t ? ` · 독해 ${t.readingP25}~${t.readingP75}점 · 듣기 ${t.listeningP25}~${t.listeningP75}점 대` : ''}</dd></div>
       </dl>
+      {above && <p className="mt-2" data-testid="above-target">{above}</p>}
       <p className="mt-2 text-[var(--t2)]">등급은 실제 시험 점수로만 말해요. 아래 칸의 상태는 등급이 아니라 그 유형 · 난도에서 맞힌 개수예요.</p>
-      {view.outlook && (
-        <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="outlook" data-level={view.outlook.level}>
+      {view.outlook && says && (
+        <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="outlook" data-level={view.outlook.level} {...(says.why ? { 'data-says': says.why } : {})}>
           <h3 className="font-semibold">계획 진행 — {OUTLOOK_LABEL[view.outlook.level]}</h3>
-          <ul className="mt-1 list-disc pl-5">{view.outlook.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
-          {view.outlook.levers.length > 0 && <p className="mt-1">바꿀 수 있는 것: {view.outlook.levers.join(' · ')}</p>}
+          <ul className="mt-1 list-disc pl-5">{says.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
+          {says.levers.length > 0 && <p className="mt-1">바꿀 수 있는 것: {says.levers.join(' · ')}</p>}
           <p className="mt-1 text-[var(--t2)]">진행과 배분을 규칙으로 본 것이에요. 점수 예측이 아니에요.</p>
         </div>)}
       {view.stage === 'ready' && view.reached.cellsMet && <p className="mt-3" data-testid="reached" data-score-met={String(view.reached.scoreMet)}>{view.reached.scoreMet ? '목표에 닿았어요 — 목표 등급의 필요 칸이 모두 안정이고 실제 시험 점수도 목표 등급이에요.' : '목표 등급에 필요한 칸(필요 칸)은 모두 안정이에요. 실제 시험 점수로 확인해요 — 점수가 안 나오면 시간 배분과 긴 글을 살펴볼 수 있어요(긴 글은 아직 확인할 방법이 없어요).'}</p>}
@@ -772,7 +778,8 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
           <div role="status" className="mt-2 rounded-md border border-[var(--danger,#9C3A30)] p-3" data-testid="shortfall">
             <p>지금 시간으로는 계획한 칸의 {Math.round(a.coverage * 100)}%까지 배분돼요({a.placed.length + a.unplaced.length}칸 중 {a.placed.length}칸).</p>
             <ul className="mt-1 list-disc pl-5">
-              {a.options.needWeeklyMinutes !== null && <li>주간 시간을 약 {Math.ceil((a.options.needWeeklyMinutes / 60) * 10) / 10}시간으로 늘리기</li>}
+              {periodTooShort(view) && <li data-testid="shortfall-period">목표일까지 {a.weeksAvailable}주라 한 칸 주기({BASELINE.weeksPerCell}주)가 들어가지 않아요 — 주간 시간을 늘려도 배분되지 않아요</li>}
+              {a.options.needWeeklyMinutes !== null && !periodTooShort(view) && <li>주간 시간을 약 {Math.ceil((a.options.needWeeklyMinutes / 60) * 10) / 10}시간으로 늘리기</li>}
               {a.options.needWeeks !== null && <li>목표일을 약 {a.options.needWeeks}주 뒤로 늦추기</li>}
               {a.options.canLowerTarget && <li>목표 등급을 한 등급 바꾸기</li>}
               <li>계획에 넣은 칸 줄이기 — 위 표에서 칸을 빼거나 주당 문항 수를 줄이기</li>
