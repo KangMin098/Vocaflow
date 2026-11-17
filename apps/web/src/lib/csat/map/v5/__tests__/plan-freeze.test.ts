@@ -76,12 +76,12 @@ describe('채울 칸이 바뀌었어요 — 학습자가 고를 때만 다시 �
     expect(v.lines.find((l) => l.cell === 'R3-D2')).toMatchObject({ closed: true }) // 안정이 된 칸은 지난 주의 기록으로만 남는다
     expect(v.alloc!.weeks[0]).toEqual(saved.alloc.weeks[0]) // 지난 1주차는 굳은 그대로
     expect(weekCells(v)).toEqual([[1, ['R3-D2', 'R2-D2'], []], [2, ['R2-D2', 'V2-D2'], ['R2-D2']], [3, ['V2-D2'], ['V2-D2']]])
-    // 고친 판이 다시 굳는다 — 3주차에 봐도 같고, 점검은 주기가 시작된 주부터 센다
+    // 고친 판이 다시 굳는다 — 3주차에 봐도 같고, 점검은 주기가 시작된 주와 「계획한 날 다음 날」 가운데 늦은 쪽부터 센다(v5-canon-1.12 · 계획한 날 10-15 → 10-16)
     const next = freeze(v, now)
     const later = composeGoalReach(planned({ asOf: at('2026-10-31'), records: [first, second], frozen: next }))
     expect(weekCells(later)).toEqual(weekCells(v))
     expect(later.planChange).toBeNull()
-    expect(later.checkpoints.map((c) => [c.cell, c.since.slice(0, 10), c.dueOn])).toEqual([['R2-D2', '2026-10-15', '2026-10-29']])
+    expect(later.checkpoints.map((c) => [c.cell, c.since.slice(0, 10), c.dueOn])).toEqual([['R2-D2', '2026-10-16', '2026-10-29']])
   })
   it('방법 · 분량만 고치면 굳은 줄의 칸은 바뀌지 않는다(새 채울 칸을 몰래 넣지 않는다)', () => {
     const v = composeGoalReach(planned({ asOf: now, records: [first, second], choices: [{ cell: 'R2-D2', itemsPerWeek: 5 }], draft: { mode: 'edit' } }))

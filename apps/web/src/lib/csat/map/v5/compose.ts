@@ -222,7 +222,10 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
       // 이 주기가 시작된 주 — 앞 주로 거슬러 가되 앞선 주기의 점검 주에서 멈춘다(같은 칸을 다시 계획한 경우)
       let startWeek = w
       for (let p = alloc.weeks.find((x) => x.week === startWeek.week - 1); p && p.cells.includes(cell) && !p.checkDue.includes(cell); p = alloc.weeks.find((x) => x.week === startWeek.week - 1)) startWeek = p
-      const since = `${startWeek.startsOn}T00:00:00.000Z`
+      // 계획을 세운 날까지 본 응답지는 그 계획의 근거라 점검에 넣지 않는다(작업 F S-4 · v5-canon-1.12) — 주기 시작과 「계획한 날 다음 날」 가운데 늦은 쪽부터 센다
+      const cycleStart = `${startWeek.startsOn}T00:00:00.000Z`
+      const afterPlan = new Date(Date.parse(`${day(input.planAsOf)}T00:00:00.000Z`) + DAY).toISOString()
+      const since = afterPlan > cycleStart ? afterPlan : cycleStart
       const dueOn = new Date(Date.parse(`${w.startsOn}T00:00:00Z`) + 7 * DAY).toISOString().slice(0, 10)
       if (decided.has(`${cell}|${dueOn}`)) continue
       const method = lines.find((l) => l.cell === cell)?.method ?? 'basic'

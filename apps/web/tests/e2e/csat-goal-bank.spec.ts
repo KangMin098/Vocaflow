@@ -69,8 +69,9 @@ test('교재 넣기 → 이번 주에 할 것 → 한 꼭지 풀기 → 꼭지 �
   await expect(material).toBeVisible()
   const offers = material.getByTestId('bank-offer')
   test.skip((await offers.count()) === 0, '은행에 R3-D2 에 맞는 열린 교재가 없다 — 합성 교재 SQL 을 먼저 넣는다(건너뜀은 통과가 아니다)')
-  await expect(material.getByTestId('bank-note')).toContainText('이 칸에 맞춘 것으로 추정한 교재예요')
-  await expect(material.getByTestId('bank-note')).toContainText('AI 검수만 거쳤어요')
+  // S37 규칙 B — 교재마다 붙는 꼴의 말(정확 = 「추정한 교재」 · AI 검수만)
+  await expect(material.getByTestId('bank-fit-says').first()).toContainText('이 칸에 맞춘 것으로 추정한 교재예요')
+  await expect(material.getByTestId('bank-fit-says').first()).toContainText('AI 검수만 거쳤어요')
   await axe(page, '[data-testid="plan"]', '계획 — 교재 고르기')
   const before = await mapStates(page)
 

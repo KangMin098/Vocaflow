@@ -3,7 +3,7 @@
 // 가상 학습자(B-1)가 찾은 학습지도 v5 의 말 문제 — 재현 테스트(트랙 B 요청서 requests/sim.md 의 근거).
 // `it.fails` 는 **고쳐졌을 때의 기대**를 적은 것이다: 지금은 결함이 있어 실패하고(그래서 이 묶음은 통과), 고치면 빨개진다 → 그때 `it` 으로 바꾼다.
 // F1 · F2 · F3 은 화면의 말(outlook-says.ts — 계산값 그대로 · 표시만)로 고쳤다(2라운드) — 「지금」 은 계산값 그대로임을, 「고침」 은 화면이 하는 말을 본다.
-// F4 는 점검 판정 계산을 바꿔야 해서 정본 제안(B1_CANON_PROPOSALS.md)으로 남겼다 — it.fails 그대로.
+// F4 는 S37(v5-canon-1.12)에서 점검 판정의 시작을 「계획한 날 다음 날」 로 고쳤다 — 「지금」 단언을 지우고 「고침」 을 it 으로 바꿨다.
 
 import { describe, expect, it } from 'vitest'
 
@@ -97,12 +97,7 @@ describe('F4 · 계획을 세운 날 본 응답지(계획의 근거)가 2주 점
   const plan = composeGoalReach({ ...base, planAsOf: at(0) })
   const frozen = { savedAt: at(0), goalVersionId: null, lines: plan.lines, alloc: plan.alloc! }
   const v = composeGoalReach({ ...base, asOf: at(15), planAsOf: at(0), frozen })
-  it('지금 — 연습 전 응답지 하나로 점검 판정(채워짐 / 안 채워짐)이 나온다', () => {
-    expect(v.checkpoints.length).toBeGreaterThan(0)
-    expect(v.checkpoints.some((c) => c.result.outcome === 'filled' || c.result.outcome === 'not_filled')).toBe(true)
-    expect(v.checkpoints.every((c) => c.since <= s.record.takenAt)).toBe(true)
-  })
-  it.fails('기대 — 계획을 세우기 전(또는 그 근거가 된) 응답지는 점검 판정에 넣지 않는다', () => {
+  it('고침 — 계획을 세우기 전(또는 그 근거가 된) 응답지는 점검 판정에 넣지 않는다(S37 · v5-canon-1.12)', () => {
     expect(v.checkpoints.every((c) => c.result.outcome === 'insufficient')).toBe(true)
   })
 })
