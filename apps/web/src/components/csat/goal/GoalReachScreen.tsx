@@ -25,7 +25,7 @@ import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswe
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
-import { aboveTargetSays, outlookSays, periodTooShort } from '@/lib/csat/map/v5/outlook-says'
+import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
 // 「안정」 · 「흔들림」 은 제품 전체에서 한 벌의 이름이다(`memory-labels` 레지스트리) — 화면에서 다시 짓지 않고 거기서 가져온다.
@@ -778,7 +778,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
           <div role="status" className="mt-2 rounded-md border border-[var(--danger,#9C3A30)] p-3" data-testid="shortfall">
             <p>지금 시간으로는 계획한 칸의 {Math.round(a.coverage * 100)}%까지 배분돼요({a.placed.length + a.unplaced.length}칸 중 {a.placed.length}칸).</p>
             <ul className="mt-1 list-disc pl-5">
-              {periodTooShort(view) && <li data-testid="shortfall-period">목표일까지 {a.weeksAvailable}주라 한 칸 주기({BASELINE.weeksPerCell}주)가 들어가지 않아요 — 주간 시간을 늘려도 배분되지 않아요</li>}
+              {periodTooShort(view) && <li data-testid="shortfall-period">{PERIOD_SHORT_SAYS}</li>}
               {a.options.needWeeklyMinutes !== null && !periodTooShort(view) && <li>주간 시간을 약 {Math.ceil((a.options.needWeeklyMinutes / 60) * 10) / 10}시간으로 늘리기</li>}
               {a.options.needWeeks !== null && <li>목표일을 약 {a.options.needWeeks}주 뒤로 늦추기</li>}
               {a.options.canLowerTarget && <li>목표 등급을 한 등급 바꾸기</li>}

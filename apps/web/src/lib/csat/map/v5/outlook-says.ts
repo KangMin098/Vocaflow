@@ -16,6 +16,8 @@ import { BASELINE } from './plan'
 export const NO_CELLS_REASON = '채울 칸이 남아 있지 않아요 — 실제 시험 점수로 확인해요'
 export const WEEKLY_LEVER = '주간 시간 늘리기'
 const DAY = 86_400_000
+/** S-3 의 말 — 남은 주는 온전한 주로 내림한 값이라(엿새 남으면 0주) 주 수를 적지 않고 「2주가 안 남아」 로 말한다 */
+export const PERIOD_SHORT_SAYS = `목표일까지 ${BASELINE.weeksPerCell}주가 안 남아 한 칸 주기(${BASELINE.weeksPerCell}주)가 들어가지 않아요 — 주간 시간을 늘려도 배분되지 않아요`
 
 export interface OutlookSays {
   reasons: string[]
@@ -55,7 +57,7 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
   // S-3 — 남은 주가 2주보다 짧으면 시간을 늘려도 배분되지 않는다
   if (periodTooShort(v)) {
     levers = levers.filter((l) => l !== WEEKLY_LEVER)
-    const say = `목표일까지 ${v.alloc!.weeksAvailable}주라 한 칸 주기(${BASELINE.weeksPerCell}주)가 들어가지 않아요 — 주간 시간을 늘려도 배분되지 않아요`
+    const say = PERIOD_SHORT_SAYS
     if (!reasons.includes(say)) reasons.push(say)
   }
   return { reasons, levers, why }
