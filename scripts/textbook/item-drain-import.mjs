@@ -79,6 +79,8 @@ console.log('유형 ' + TYPE + ' · V' + BAND + ' · ' + path.basename(DIR))
 const { createClient } = await import('@supabase/supabase-js')
 const { checkDrainItem, answerLengthBias, LONGEST_ANSWER_MAX } =
   await import('@vocaflow/library-pipeline')
+const { pathToFileURL, fileURLToPath } = await import('node:url')
+const LEDGER = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../packages/library-pipeline/src/textbook/ledger-line.ts')).href)
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false },
 })
@@ -102,8 +104,24 @@ const ok = []
 for (const r of rows) {
   // 관문 한 벌. 밴드를 함께 넘긴다 — 안 넘기면 초등 몫을 고등 창으로 재게 된다.
   const v = checkDrainItem(r, TYPE, BAND)
-  if (!v.ok) skipped.push([r.source_title ?? r.article_id, v.reason])
-  else ok.push({ ...r, choices: v.choices, answer: v.answer, passage: v.passage })
+  if (!v.ok) {
+    skipped.push([r.source_title ?? r.article_id, v.reason])
+    continue
+  }
+  // 원장 길(S38): 정답으로 되살린 지문이 원장 구간과 글자까지 같아야 한다(K1 ① 을 적재 때 미리 본다 — 판정은 bank-item-sync 가 다시 본다).
+  //   지문을 고치지 않는 유형은 지문 그대로 · 빈칸은 정답 선지를 넣어 되살린다. 문장 넣기는 bank-insert-drain.mjs 가 따로 본다.
+  if (r.ledger?.span_content_sha256 && TYPE !== 'insert') {
+    const restored = LEDGER.ledgerRestoredPassage(TYPE, { passage: v.passage, choices: v.choices }, { answer: v.answer })
+    if (restored == null) {
+      skipped.push([r.source_title ?? r.article_id, `원장 길: 지문을 되살릴 수 없다(${TYPE === 'blank' ? '빈칸 표시가 하나가 아니거나 정답 선지가 비었다' : '이 유형은 원장 길에 없다'})`])
+      continue
+    }
+    if (LEDGER.sha256Hex(restored) !== r.ledger.span_content_sha256) {
+      skipped.push([r.source_title ?? r.article_id, `원장 길: 정답으로 되살린 지문이 원장 구간과 다르다${TYPE === 'blank' ? '(정답 선지가 지운 말과 글자까지 같아야 한다)' : '(지문을 고쳤다)'}`])
+      continue
+    }
+  }
+  ok.push({ ...r, choices: v.choices, answer: v.answer, passage: v.passage })
 }
 console.log(`  넣을 수 있는 것 ${ok.length} · **건너뛴 것 ${skipped.length}**`)
 for (const [who, m] of skipped) console.log(`    · ${String(who).slice(0, 40)}: ${m}`)

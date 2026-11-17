@@ -18,8 +18,13 @@ export const LEDGER_RUBRICS: readonly string[] = ['1.1-sub', LEDGER_RUBRIC]
 /** 지도의 기준 → 원장의 구간 수준. 'below' · 'above' 는 어느 기준에도 쓰지 않는다. */
 export const LEDGER_LEVEL_FOR_BASIS: Record<'g1' | 'g2' | 'kice3', string> = { g1: 'H1', g2: 'H2', kice3: 'H3' }
 
-/** 지문을 고치지 않고 싣는 유형 — 문항의 지문이 구간과 글자까지 같아야 한다. 지문을 고치는 유형(빈칸 등)은 아직 원장 길에 없다. */
+/** 지문을 고치지 않고 싣는 유형 — 문항의 지문이 구간과 글자까지 같아야 한다. */
 export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'main_point', 'title', 'claim', 'purpose', 'implication', 'content_match', 'summary'])
+/**
+ * 지문을 고치지만 **정답으로 되돌리면 구간 글자가 되살아나는** 유형 — 원장 길이 받는다(되살린 글자 = 판정한 구간).
+ * insert(S33): 주어진 문장을 정답 자리에 끼움 · blank(S38): 빈칸에 정답 선지를 넣음. 어휘 · 어법은 아직 받지 않는다(화면 채점이 없다).
+ */
+export const LEDGER_RESTORE_TYPES: ReadonlySet<string> = new Set(['insert', 'blank'])
 
 export const sha256Hex = (text: string): string => createHash('sha256').update(text, 'utf8').digest('hex')
 
@@ -114,7 +119,7 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (span.level !== LEDGER_LEVEL_FOR_BASIS[slot.basis]) return no('level')
   if (span.self_contained !== 'yes') return no('not_self_contained')
   if (span.edit_need !== 'none' && span.edit_need !== 'light') return no('edit_need')
-  if (!LEDGER_VERBATIM_TYPES.has(type) && type !== 'insert') return no('type_edits_passage')
+  if (!LEDGER_VERBATIM_TYPES.has(type) && !LEDGER_RESTORE_TYPES.has(type)) return no('type_edits_passage')
   if (span.item_types?.[type] !== 'yes') return no('type_not_fit')
   if (span.mean_v == null || !(span.mean_v > slot.vlRange[0] && span.mean_v <= slot.vlRange[1])) return no('vocab_range')
   if (span.word_count < slot.words.min || span.word_count > slot.words.max) return no('words')
@@ -146,7 +151,7 @@ export function makerDeep(type: string, deep: Record<string, unknown> | null): R
 
 export interface LedgerSourceInput {
   type: string
-  /** 문항의 지문(payload.passage). 문장 넣기는 정답 자리에 문장을 끼워 되살린 글자(insertPassage). */
+  /** 문항의 지문(payload.passage). 문장 넣기 · 빈칸은 정답으로 되살린 글자(ledgerRestoredPassage). */
   passage: string
   /** 지금 글 본문. */
   articleContent: string
@@ -168,7 +173,7 @@ export function ledgerSourceEligible(input: LedgerSourceInput): LedgerFit {
   if (!input.span.passage) return no('not_passage')
   if (input.span.self_contained !== 'yes') return no('not_self_contained')
   if (input.span.edit_need !== 'none' && input.span.edit_need !== 'light') return no('edit_need')
-  if (!LEDGER_VERBATIM_TYPES.has(input.type) && input.type !== 'insert') return no('type_edits_passage')
+  if (!LEDGER_VERBATIM_TYPES.has(input.type) && !LEDGER_RESTORE_TYPES.has(input.type)) return no('type_edits_passage')
   if (sha256Hex(input.articleContent) !== input.ledger.content_sha256) return no('body_changed')
   if (input.type === 'insert') {
     // 문장 넣기: 지금 본문에서 구간을 다시 꺼내(원장 해시와 맞는지 보고) 문단 나눔만 편 글자와 견준다.
@@ -242,4 +247,37 @@ export function checkLedgerInsertItem(row: { payload: Partial<InsertPayload> | n
     if (!rationale.includes('"') && !rationale.includes('“') && !rationale.includes("'")) why.push('해설에 지문의 영어를 인용하지 않았다')
   }
   return why
+}
+
+// ── 빈칸(blank · S38) ───────────────────────────────────────────────────────
+// 구간에서 낱말(구) 하나를 `____` 로 지우고, 지운 말 그대로를 정답 선지로 둔다(기존 DCP blank 꼴 그대로: payload { passage, choices } ·
+// answer_key { answer }). 원장 대조 = 빈칸에 정답 선지를 넣어 되살린 글자가 판정한 구간과 글자까지 같은가(넣기 대조와 같은 자리).
+
+/** 빈칸 표시 — 은행 blank 은 밑줄 4개. 밑줄이 3개 이상 이어진 것은 모두 빈칸 표시 후보로 센다(표시가 둘이면 거절하려고). */
+export const LEDGER_BLANK_MARK = '____'
+const BLANK_RUN = /_{3,}/g
+
+/** 빈칸 표시가 정확히 하나(그리고 밑줄 4개)일 때만 그 자리에 말을 넣어 글을 되살린다. 표시가 없거나 둘 이상이거나 넣을 말이 비면 null. */
+export function blankRestored(passage: unknown, fill: unknown): string | null {
+  if (typeof passage !== 'string' || typeof fill !== 'string' || !fill.trim() || fill.includes('_')) return null
+  const runs = passage.match(BLANK_RUN) ?? []
+  if (runs.length !== 1 || runs[0] !== LEDGER_BLANK_MARK) return null
+  return passage.replace(LEDGER_BLANK_MARK, fill)
+}
+
+/**
+ * 원장 길이 문항에서 판정한 구간의 글자를 되살리는 법(K1 ①) — 유형마다 하나.
+ * 지문을 고치지 않는 유형은 지문 그대로 · 넣기는 정답 자리에 문장을 끼움(문단 나눔은 펴진 글자) · 빈칸은 정답 선지를 넣음.
+ * 되살릴 수 없으면 null(원장 길로 받지 않는다). 어휘 · 어법도 같은 자리에 더할 수 있다(지금은 받지 않음).
+ */
+export function ledgerRestoredPassage(type: string, payload: Record<string, unknown> | null | undefined, answerKey: Record<string, unknown> | null | undefined): string | null {
+  if (type === 'insert') return insertPassage(payload as Partial<InsertPayload> | null, Number(answerKey?.position))
+  if (type === 'blank') {
+    const choices = payload?.choices
+    const answer = Number(answerKey?.answer)
+    if (!Array.isArray(choices) || !Number.isInteger(answer) || answer < 1 || answer > choices.length) return null
+    return blankRestored(payload?.passage, choices[answer - 1])
+  }
+  if (LEDGER_VERBATIM_TYPES.has(type)) return typeof payload?.passage === 'string' ? payload.passage : null
+  return null
 }

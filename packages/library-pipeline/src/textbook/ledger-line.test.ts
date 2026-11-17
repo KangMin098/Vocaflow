@@ -1,7 +1,7 @@
 // packages/library-pipeline/src/textbook/ledger-line.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
+import { blankRestored, buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerRestoredPassage, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
 
 const BODY = 'First point stands here. Second point follows it! Does a third one ask?\n\n  Another paragraph begins. It ends "quietly." \r\nLast line alone.'
 
@@ -63,7 +63,8 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
       [{ self_contained: 'needs_trim' }, 'topic', 'not_self_contained'],
       [{ edit_need: 'adapt' }, 'topic', 'edit_need'],
       [{}, 'mood', 'type_edits_passage'],
-      [{}, 'blank', 'type_edits_passage'],
+      [{}, 'vocab', 'type_edits_passage'],
+      [{ item_types: { blank: 'no' } }, 'blank', 'type_not_fit'],
       [{ item_types: { insert: 'no' } }, 'insert', 'type_not_fit'],
       [{ item_types: { topic: 'no' } }, 'topic', 'type_not_fit'],
       [{ item_types: null }, 'topic', 'type_not_fit'],
@@ -75,6 +76,7 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     ]
     for (const [over, type, reason] of cases) expect(ledgerSpanFit(span(over), type, GA)).toEqual({ ok: false, reason })
   })
+  it('빈칸은 원장 길이 받는다(S38 — 정답으로 되살리는 유형)', () => expect(ledgerSpanFit(span(), 'blank', GA)).toEqual({ ok: true }))
   it('범위의 위 끝은 들어간다 · 기준이 바뀌면 수준도 바뀐다', () => {
     expect(ledgerSpanFit(span({ mean_v: 3.5 }), 'topic', GA).ok).toBe(true)
     expect(ledgerSpanFit(span({ level: 'H1', mean_v: 2.8 }), 'topic', { basis: 'g1', vlRange: [2.38, 3.12], words: GA.words }).ok).toBe(true)
@@ -109,7 +111,7 @@ describe('ledgerSourceEligible — K1 ① 을 원장으로', () => {
     expect(ledgerSourceEligible({ ...ok, ledger: { ...ok.ledger, rubric_version: '1' } })).toEqual({ ok: false, reason: 'rubric' })
     expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, passage: false } })).toEqual({ ok: false, reason: 'not_passage' })
     expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, edit_need: 'adapt' } })).toEqual({ ok: false, reason: 'edit_need' })
-    expect(ledgerSourceEligible({ ...ok, type: 'blank' })).toEqual({ ok: false, reason: 'type_edits_passage' })
+    expect(ledgerSourceEligible({ ...ok, type: 'grammar' })).toEqual({ ok: false, reason: 'type_edits_passage' })
   })
 })
 
@@ -153,5 +155,46 @@ ${SPAN}`
     expect(ledgerSourceEligible({ ...base, passage: insertPassage(payload, 2)! })).toEqual({ ok: false, reason: 'passage_not_span' })
     expect(ledgerSourceEligible({ ...base, passage: insertPassage({ ...payload, insert_sentence: 'That example shows why it matters.' }, 3)! })).toEqual({ ok: false, reason: 'passage_not_span' })
     expect(ledgerSourceEligible({ ...base, spanText: null, passage: insertPassage(payload, 3)! })).toEqual({ ok: false, reason: 'span_not_reproduced' })
+  })
+})
+
+describe('빈칸(blank · S38) — 정답 선지로 되살린 글자 = 판정한 구간', () => {
+  const SPAN = ['Builders once judged a hall by its decoration.', 'They learned that acoustics shape whatever the ear receives, and a fine hall is judged by how it shapes sound.'].join(String.fromCharCode(10, 10))
+  const body = ['Intro line stands alone here.', SPAN].join(String.fromCharCode(10))
+  const blanked = SPAN.replace('by how it shapes sound', '____')
+  const choices = ['by the size of its seats', 'by how it shapes sound', 'by the gold on its walls', 'by how loudly it echoes', 'by who designed its roof']
+  const base = { type: 'blank', articleContent: body, ledger: { decision: 'use', rubric_version: '1.1-sub', content_sha256: sha256Hex(body) }, span: { passage: true, span_content_sha256: sha256Hex(SPAN), self_contained: 'yes', edit_need: 'none' } }
+  it('빈칸에 정답 선지를 넣으면 구간이 되살아난다 — 문단 나눔도 그대로', () => {
+    expect(blankRestored(blanked, choices[1])).toBe(SPAN)
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 2 })).toBe(SPAN)
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 2 })! })).toEqual({ ok: true })
+  })
+  it('정답이 틀리면(다른 선지를 넣으면) 구간과 달라 풀린다', () => {
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 3 })! })).toEqual({ ok: false, reason: 'passage_not_span' })
+  })
+  it('정답 선지가 지운 말과 한 글자라도 다르면(바꿔 쓴 말) 풀린다', () => {
+    const para = choices.map((c, i) => (i === 1 ? 'by how it shapes the sound' : c))
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: blanked, choices: para }, { answer: 2 })! })).toEqual({ ok: false, reason: 'passage_not_span' })
+  })
+  it('빈칸이 없거나 둘이거나 · 밑줄 개수가 다르거나 · 넣을 말이 비면 되살리지 않는다', () => {
+    expect(blankRestored(SPAN, 'x')).toBeNull()
+    expect(blankRestored(blanked.replace('decoration', '____'), choices[1])).toBeNull()
+    expect(blankRestored(SPAN.replace('by how it shapes sound', '_____'), choices[1])).toBeNull()
+    expect(blankRestored(SPAN.replace('by how it shapes sound', '___'), choices[1])).toBeNull()
+    expect(blankRestored(blanked, '  ')).toBeNull()
+    expect(blankRestored(blanked, 'a ____ b')).toBeNull()
+  })
+  it('정답 번호가 선지 밖이면 되살리지 않는다 · 지문 밖 고침도 잡는다', () => {
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 6 })).toBeNull()
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 0 })).toBeNull()
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices: null }, { answer: 2 })).toBeNull()
+    const touched = blanked.replace('Builders once', 'Builders long ago')
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: touched, choices }, { answer: 2 })! })).toEqual({ ok: false, reason: 'passage_not_span' })
+  })
+  it('유형별 되살리기: 그대로 싣는 유형은 지문 그대로 · 넣기는 정답 자리 · 받지 않는 유형은 null', () => {
+    expect(ledgerRestoredPassage('topic', { passage: SPAN }, { answer: 1 })).toBe(SPAN)
+    expect(ledgerRestoredPassage('insert', buildInsertPayload(['A b c d e f.', 'G h i j k l.', 'M n o p q r.'], 1) as unknown as Record<string, unknown>, { position: 1 })).toBe('A b c d e f. G h i j k l. M n o p q r.')
+    expect(ledgerRestoredPassage('vocab', { passage: SPAN }, { answer: 1 })).toBeNull()
+    expect(ledgerRestoredPassage('grammar', { passage: SPAN }, { answer: 1 })).toBeNull()
   })
 })
