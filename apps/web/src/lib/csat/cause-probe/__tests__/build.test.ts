@@ -32,12 +32,12 @@ const base = (over: Partial<ProbeSource> = {}): ProbeSource => ({
 })
 const kinds = (s: ReturnType<typeof buildProbeSet>) => s.minis.map((m) => m.kind)
 
-describe('buildProbeSet(probe-4)', () => {
+describe('buildProbeSet(probe-5)', () => {
   it('빈칸 문항 — 낱말 · 문장 · 근거 · 대조 · 지칭을 만들고 단순 발문은 발문 미니 문항을 내지 않는다', () => {
     const s = buildProbeSet(base())
     expect(kinds(s)).toEqual(['vocab', 'sentence', 'evidence', 'contrast', 'ref'])
     expect(s.skipped).toEqual([{ kind: 'stem', reason: '단순 발문' }])
-    expect(s.rev).toBe('probe-4')
+    expect(s.rev).toBe('probe-5')
   })
   it('문장 — 근거 문장이 아니라 그 곁의 가장 복잡한 문장을 겨냥한다(밑줄 · 빈칸 문장 제외)', () => {
     const m = buildProbeSet(base()).minis.find((x) => x.kind === 'sentence')!
@@ -127,5 +127,16 @@ describe('buildProbeSet(probe-4)', () => {
     expect(h.steps[1].text).toBe('1번 ~ 3번 문장 사이에 답의 근거가 있어요.')
     expect(h.lastStep).toBe(5)
     expect(buildProbeSet(base())).toEqual(buildProbeSet(base()))
+  })
+  it('힌트 ② — 범위가 지문 전체면 근거 문장만으로 좁히고, 그래도 전체면 단서의 종류(글 채우기)로 바꾼다(probe-5)', () => {
+    const four = base({ typeId: 'R-FACT', sentences: base().sentences.slice(0, 4) })
+    // 근거 [2,3] → 여유 포함 1~4 = 지문 전체 → 근거만 2~3
+    expect(buildProbeSet({ ...four, evidenceSentences: [2, 3] }).hints!.steps[1].text).toBe('2번 ~ 3번 문장 사이에 답의 근거가 있어요.')
+    // 근거 [1,4] → 좁혀도 전체 → ② 는 글 채우기
+    const whole = buildProbeSet({ ...four, evidenceSentences: [1, 4] }).hints!
+    expect(whole.steps[1]).toMatchObject({ n: 2, status: 'needs_authoring', text: null })
+    expect(whole.lastStep).toBe(5)
+    // 전체가 아니면 예전 그대로(여유 한 문장)
+    expect(buildProbeSet(base({ typeId: 'R-FACT', evidenceSentences: [3] })).hints!.steps[1].text).toBe('2번 ~ 4번 문장 사이에 답의 근거가 있어요.')
   })
 })

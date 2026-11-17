@@ -23,7 +23,9 @@
 // probe-4(S15 §0-1): 근거 문장이 곧 정답인 유형(주장 · 요지 · 주제 · 제목 · 빈칸 · 요약)의 힌트는 3단계(낱말 뜻)에서 끝낸다 — 근거 문장 해석이 정답을 말해 버린다.
 //   그 밖의 유형은 마지막 단계 글이 정답 선지와 내용어가 크게 겹치면 그 단계를 버린다(`trimLeakyHint` — 검수 전에 거른다).
 //   이미 실린 행(probe-3 · 관문 통과분)은 그대로 둔다 — 새 규칙은 앞으로 만드는 것부터.
-export const PROBE_REV = 'probe-4'
+// probe-5(작업 F · A-1): 힌트 ② 의 문장 범위가 지문 전체이면(①「힌트 없이」 보다 주는 것이 없다 — 검수 a · b 가 같은 6건을 떨어뜨림)
+//   앞뒤 한 문장 여유를 빼고 근거 문장만으로 좁힌다. 그래도 지문 전체이면 ② 를 「단서의 종류」 한 줄(글 채우기)로 바꾼다.
+export const PROBE_REV = 'probe-5'
 /** 다시 풀기를 여는 힌트 단계 수의 하한 */
 export const HINT_MIN_STEPS = 3
 export type ProbeKind = 'vocab' | 'sentence' | 'evidence' | 'contrast' | 'ref' | 'stem'
@@ -273,8 +275,12 @@ function hintPlan(src: ProbeSource): HintPlan | string {
   if (!src.sentences.length) return '문장 단위 자료 없음'
   if (!src.evidenceSentences.length) return '정답 근거 문장 번호 없음'
   if (!inRange(src)) return '근거 문장 번호가 문장 단위 범위 밖'
-  const lo = Math.max(1, Math.min(...src.evidenceSentences) - 1)
-  const hi = Math.min(src.sentences.length, Math.max(...src.evidenceSentences) + 1)
+  const total = src.sentences.length
+  let lo = Math.max(1, Math.min(...src.evidenceSentences) - 1)
+  let hi = Math.min(total, Math.max(...src.evidenceSentences) + 1)
+  // probe-5: 범위가 지문 전체면 여유 없이 근거 문장만으로 좁힌다 · 그래도 전체면 ② 는 범위 대신 단서의 종류
+  if (lo === 1 && hi === total) { lo = Math.min(...src.evidenceSentences); hi = Math.max(...src.evidenceSentences) }
+  const rangeIsWhole = lo === 1 && hi === total
   // 선지가 자리 · 밑줄인 유형: 근거 범위 · 논리 관계 설명이 곧 답이다 → ② 는 단서의 종류만, 마지막 단계는 ④ 까지
   const answerIsPlace = POSITION_TYPES.has(t) || WORD_CHOICE_TYPES.has(t)
   // 요지형 유형: 관계 설명이 정답 선지를 다시 말한다 → 마지막 단계는 ④(문장 해석)까지
@@ -283,7 +289,7 @@ function hintPlan(src: ProbeSource): HintPlan | string {
   const threeOnly = EVIDENCE_IS_ANSWER_TYPES.has(t)
   const steps: HintStep[] = [
     { n: 1, status: 'ready', text: '힌트 없이 한 번 더 풀어 보세요.' },
-    answerIsPlace
+    answerIsPlace || rangeIsWhole
       ? { n: 2, status: 'needs_authoring', text: null, target: { want: '답의 자리 · 번호를 말하지 않고, 어떤 종류의 단서(지시어 · 연결어 · 반복되는 낱말 · 문장 성분)를 볼지만 알려 주는 한 줄' } }
       : { n: 2, status: 'ready', text: `${lo}번 ~ ${hi}번 문장 사이에 답의 근거가 있어요.` },
     { n: 3, status: 'needs_authoring', text: null, target: { words: src.requiredVocab.slice(0, 6), want: '정답 판단에 필요한 낱말 2~3개의 **이 글에서의 뜻**(선지에 나온 낱말 · 정답 낱말 · 밑줄 낱말은 빼고)' } },

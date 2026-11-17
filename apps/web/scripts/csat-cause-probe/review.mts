@@ -93,11 +93,19 @@ function pack() {
     stemSample = { total: stems.length, sampled: picked.size }
   }
   let n = 0
-  for (let i = 0; i < list.length; i += size) { n += 1; writeJson(path.join(work, `review-${String(n).padStart(2, '0')}.json`), list.slice(i, i + size).map((r) => ({ id: r.id, what: r.what, kind: r.kind, ...(r.what === 'mini' ? { mini: r.mini } : { steps: r.steps }), item: r.item }))) }
+  for (let i = 0; i < list.length; i += size) { n += 1; writeJson(path.join(work, `review-${String(n).padStart(2, '0')}.json`), list.slice(i, i + size).map((r) => ({ id: r.id, what: r.what, kind: r.kind, ...(r.what === 'mini' ? { mini: shownMini(r.mini) } : { steps: r.steps }), item: r.item }))) }
   writeJson(path.join(work, 'filled.json'), recs)
   const cnt = recs.reduce<Record<string, number>>((m, r) => { const k = `${r.group}:${r.kind}`; m[k] = (m[k] ?? 0) + 1; return m }, {})
   writeJson(path.join(work, 'pack-summary.json'), { filled: cnt, dropped, review_records: list.length, chunks: n, stem_sample: stemSample })
   console.log(JSON.stringify({ filled: cnt, dropped, review_records: list.length, chunks: n, stem_sample: stemSample }))
+}
+// 검수자에게는 **학습자에게 실제로 나가는 것만** 보인다(작업 F · A-1) — 대조의 howToReject(본 문항 해설 메모) · 글 채우기 지시문(want · flag · dictionary · candidates)은
+// 적재(load.mts)가 싣지 않는 칸인데, 검수 입력에 남아 있어 「메모가 정답을 말한다」 로 떨어진 대조가 1차 묶음에서 7건 나왔다. filled.json 은 그대로 둔다
+const SHOWN_TARGET_KEYS = ['word', 'sentence', 'option', 'optionText', 'expr', 'sentence_index', 'antecedent_sentence_index', 'evidence_sentence', 'polarity', 'demand']
+function shownMini(mini: Record<string, unknown> | undefined) {
+  if (!mini) return mini
+  const t = (mini.target ?? {}) as Record<string, unknown>
+  return { ...mini, target: Object.fromEntries(SHOWN_TARGET_KEYS.filter((k) => t[k] != null).map((k) => [k, t[k]])) }
 }
 function flagsOfReady(kind: string, mini: Record<string, unknown>) { return kind === 'stem' ? { ...(mini.target as Record<string, unknown>) } : {} }
 
