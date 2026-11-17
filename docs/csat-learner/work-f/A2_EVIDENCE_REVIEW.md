@@ -207,7 +207,20 @@
 - **블라인드 풀이 — 두 기준으로 나눈다**
   - **DB 부모 풀이 기준**: 세 실행 모두 `start`(새 블라인드)가 거부돼 333건 전부 `rereview`, 곧 옛 판 검수의 블라인드 풀이에 이어 붙였다. 부모 풀이의 정답 일치는 페르소나마다 110/111이다. 세 부모가 모두 틀린 문항은 H1811G1#36 하나다(정답 ⑤ · 부모 답 ① · ② · ④). 이 문항은 tutor · analyst 가 revise 했다.
   - 부모 풀이는 이 실행들이 아니라 옛 판 검수자(132개 실행 id)의 것이다. 그래서 「새 판에 대한 블라인드」가 아니라 「같은 문항의 이전 블라인드 + 새 판 공개 검토」다.
-  - **로컬 선풀이 기준**: 리드 보고로는 analyst · tutor 가 110/111을 따로 남겼다고 한다. 하지만 파일 위치를 찾지 못해 이 문서에는 집계하지 않았다(리드에게 위치를 물음). setter 는 선풀이가 없다. `research/a2/presolve/` 에는 setter 의 A-4 문항 6줄만 있다.
+  - **로컬 선풀이 기준**(`research/a2/presolve/` · 검수자가 rereview 정답 공개 전에 따로 적은 풀이):
+    - analyst 110/111(틀림 H1811G1#36 — ① 골랐고 정답 ⑤).
+    - tutor 110/111(틀림 H2011G2#39 — ④ 골랐고 정답 ③). tutor-major.tsv 에는 시각 칸이 없다(시각을 적으라는 지시 전에 쓴 것).
+    - setter 는 major 선풀이가 0건이다.
+  - **절차 메모(analyst)**: major 111 · A-4 rereview 3 모두 원문을 얻는 길이 rereview 출력뿐이었다. 그래서 rereview 를 먼저 실행해 파일로 받고, 정답 칸을 가린 채 원문 · 선지만 보고 풀어 기록한 뒤 정답을 열었다. 정답이 든 파일이 풀이보다 먼저 생긴 셈이다. prior_review(다른 검수자의 옛 소견)는 걸러서 보지 않았다.
+- **setter 판정은 「독립성 미흡(다른 검수자 소견 노출)」 으로 표시한다**: setter 는 선풀이가 없고, rereview 출력의 `prior_review_on_old_analysis`(다른 검수자의 옛 소견)를 잘라내지 않고 읽었다(리드 · setter 정정 보고).
+- **3 pass 를 두 가지로 센다**
+
+| 기준 | 통과 문항 |
+|---|---:|
+| (가) setter · analyst · tutor 셋 다 센 것(DB 유효 페르소나 3) | **83 / 111** |
+| (나) 독립으로 인정되는 analyst · tutor 둘만 센 것(둘 다 pass) | **97 / 111** |
+
+- **권고**: 발행 전에 setter 판정은 새 실행으로 다시 받아야 한다. 새 실행에서는 정답 공개 전 선풀이를 기록하고 prior_review 를 차단한다.
 - revise 소견 전문: `research/a2/review-result/revise-findings.txt` · 덤프 `dump.json`.
 
 ### 12-2. revise 사유 묶음과 출처(발행 판에 있던 것인가 · 새 판이 만든 것인가)
@@ -258,3 +271,26 @@
   - insert 미리보기(`a2-insert.mjs --root …/new-version-r2 --source a2-fix2-20261117`): 넣을 38 · 건너뜀 0. 바탕 판 뒤에 새 판이 생기지 않았는지 확인한다(base_kind latest).
   - 고친 뒤 규칙 재검사(a2-next-version): 남은 후보 0.
 - 적재는 리드 확인 뒤다. 발행에는 2차 판의 독립 검수가 다시 필요하다(38 × 3). 2차 판도 발행하면 원인 확인 행이 닫힌다(§8-1).
+
+### 12-6. 2차 새 판 적재 결과 (2026-11-17 · 리드 승인 뒤)
+
+- 실행: `node scripts/csat/work-f/a2-insert.mjs --root D:/workspace/work-f-data/research/a2/new-version-r2 --source a2-fix2-20261117 --commit`. 게이트 내용 오류 0(평가원 0 · 학평은 틀 8만)을 확인한 뒤 **38행 insert**(건너뜀 0 · 오류 0).
+- 확인(넣기 전후 스냅샷 `new-version-r2/snapshot-before.json` · `snapshot-after.json`):
+  - `source = 'a2-fix2-20261117'` 38행 · 문항당 1행 · 전부 in_review · version 은 모두 「넣기 전 최대 + 1」
+  - **기존 행 변경 0** — 38문항의 기존 151행(발행 판 · 1차 새 판 a2-fix-20261117 포함)은 id · version · status · source · updated_at 이 넣기 전과 같다(151 → 189)
+- 1차 새 판의 결함 20판은 지우지 않고 그대로 둔다(기존 행 UPDATE · DELETE 금지).
+- **발행할 때는 각 문항의 최신 in_review(2차 · `a2-fix2-20261117`)를 기준으로 한다.** 1차 행(`a2-fix-20261117`)은 고쳐진 이전 단계라 발행 대상이 아니다. `review-drain publish --items` 로 2차 행만 집어야 한다. 학평 `latestHakpyeong` 은 최신 version 을 집으므로 2차가 대상이 된다.
+
+### 12-7. A-4 초안 12판 독립 검수 집계 (2026-11-17)
+
+- 검수자는 major 와 같은 세 실행이다. **3 pass = 12 / 12**(setter · analyst · tutor 각 12 pass · revise 0).
+- 블라인드 종류별 일치:
+
+| 종류 | 문항 | DB 풀이 기준 일치 | 로컬 선풀이 일치 |
+|---|---|---|---|
+| 새 블라인드(start) — 분석이 없던 9문항 | 9 × 3 | setter 9/9 · analyst 9/9 · tutor 9/9 | tutor 9/9(tutor-a4.tsv 는 12문항 전부를 기록) |
+| rereview — 옛 v1 이 있던 3문항(H1806G2#28 · H2503G1#40 · H2603G1#40) | 3 × 3 | 부모 풀이 3/3(세 페르소나) | setter 3/3 · analyst 3/3 · tutor 3/3 |
+
+- A-4 의 setter 는 정상이다(새 블라인드 9 · rereview 3 은 선풀이를 남기고 prior_review 를 잘라냄).
+- minor 소견 1: H1806G2#28 선지 4의 근거(convert A into B)는 that/what 을 가르는 근거가 아니다(analyst). pass 판정이라 이번에 고치지 않았다.
+- 발행은 하지 않는다. 9문항은 발행하는 순간 처음 공개된다(사용자 결정 · `A4_HAKPYEONG_GAPS.md` §6-5).

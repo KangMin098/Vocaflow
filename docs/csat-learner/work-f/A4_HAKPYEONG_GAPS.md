@@ -142,3 +142,9 @@ H2603G2 37(본문)
 - `D:/workspace/work-f-data/research/a4/review-input/`: review-drain 청크 2개(8 + 4문항) · `index.json` · `README.md`(명령). 도구는 `scripts/csat/work-f/a2-review-input.mjs --source a4-fill-20261117`.
 - 사전 검사 `review-drain.mjs precheck --items <12>`(읽기만): 실패 0. 필요한 검수 36건.
 - 실행 id 겹침(`csat_review_runs` 조회): 이 12문항의 기존 실행은 옛 v1 세 문항의 `vf-20261025-*-t6` 블라인드 9개뿐이다. 검수자 `work-f-a2rev-*-20261117` 은 실행이 없어 **겹치지 않는다**.
+
+### 6-7. 독립 검수 결과 (2026-11-17)
+
+- **3 pass = 12 / 12**(setter · analyst · tutor 각 12 pass). 새 블라인드 9문항 풀이 일치 9/9(세 페르소나). rereview 3문항은 부모 풀이 · 로컬 선풀이 모두 3/3. 상세 `A2_EVIDENCE_REVIEW.md` §12-7.
+- tutor 가 문항 데이터 이상을 적었다: H1906G1#38 · #39 — passage 가 주어진 문장 구분 없이 시작하고, choices 가 ①~⑤ 대신 본문 조각이다. 요청 R-8 에 묶었다.
+- 발행은 사용자 결정 뒤다(9문항 첫 공개).
