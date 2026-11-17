@@ -55,7 +55,7 @@ async function readAll(table, columns, filter) {
   }
   return rows
 }
-const ledger = await readAll('source_ledger', 'id, article_id, rubric_version, decision, content_sha256', (q) => q.eq('rubric_version', L.LEDGER_RUBRIC))
+const ledger = await readAll('source_ledger', 'id, article_id, rubric_version, decision, content_sha256', (q) => q.in('rubric_version', L.LEDGER_RUBRICS))
 const spans = await selectIn(
   db,
   'source_ledger_span',
@@ -79,7 +79,9 @@ const count = Object.fromEntries(types.map((t) => [t, 0]))
 const usedArticle = new Set()
 const ordered = [...spans].sort((a, b) => {
   const x = String(byLedger.get(a.ledger_id).article_id).localeCompare(String(byLedger.get(b.ledger_id).article_id))
-  return x || a.span_index - b.span_index
+  // S36: 같은 글이면 재분할 토막(1.1-sub)을 먼저 본다 — 한 글은 한 번만 쓰이므로 토막이 맞으면 토막이 뽑힌다.
+  const r = L.LEDGER_RUBRICS.indexOf(byLedger.get(a.ledger_id).rubric_version) - L.LEDGER_RUBRICS.indexOf(byLedger.get(b.ledger_id).rubric_version)
+  return x || r || a.span_index - b.span_index
 })
 for (const s of ordered) {
   if (picked.length >= need) break

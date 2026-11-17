@@ -83,6 +83,8 @@ describe('checkLedgerRow — 표의 CHECK 와 같은 규칙', () => {
     expect(checkLedgerRow(ledgerRow(1, { decision: 'keep' }))).toContain('decision 이 허용 값이 아니다')
     expect(checkLedgerRow(ledgerRow(1, { content_sha256: 'ABC' }))).toContain('content_sha256 가 sha256 꼴이 아니다')
     expect(checkLedgerRow(ledgerRow(1, { source_note: '  ' }))).toContain('source_note 가 비었다')
+    expect(checkLedgerRow(ledgerRow(1, { rubric_version: '1.1-sub' }))).toEqual([])
+    expect(checkLedgerRow(ledgerRow(1, { rubric_version: '1.1-subx' }))).toContain('rubric_version 꼴이 아니다')
     expect(checkLedgerRow(ledgerRow(1, { rubric_version: 'v1' }))).toContain('rubric_version 꼴이 아니다')
     expect(checkLedgerRow(ledgerRow(1, { extra: 1 }))).toContain('모르는 열 extra')
   })

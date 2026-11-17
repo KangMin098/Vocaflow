@@ -56,6 +56,7 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     const cases: [Partial<LedgerSpanFacts>, string, string][] = [
       [{ decision: 'adapt' }, 'topic', 'decision_not_use'],
       [{ rubric_version: '1' }, 'topic', 'rubric'],
+      [{ rubric_version: '1.2-sub' }, 'topic', 'rubric'],
       [{ passage: false }, 'topic', 'not_passage'],
       [{ level: 'H2' }, 'topic', 'level'],
       [{ level: 'above' }, 'topic', 'level'],

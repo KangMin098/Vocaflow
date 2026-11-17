@@ -12,6 +12,8 @@
 import { createHash } from 'node:crypto'
 
 export const LEDGER_RUBRIC = '1.1'
+/** 원장 길이 읽는 판(S36) — 재분할 토막 '1.1-sub' 와 원판 '1.1'. 같은 글이면 토막을 먼저 본다(이 차례). */
+export const LEDGER_RUBRICS: readonly string[] = ['1.1-sub', LEDGER_RUBRIC]
 
 /** 지도의 기준 → 원장의 구간 수준. 'below' · 'above' 는 어느 기준에도 쓰지 않는다. */
 export const LEDGER_LEVEL_FOR_BASIS: Record<'g1' | 'g2' | 'kice3', string> = { g1: 'H1', g2: 'H2', kice3: 'H3' }
@@ -106,7 +108,7 @@ export type LedgerFit = { ok: true } | { ok: false; reason: string }
 /** 이 구간이 그 자리 · 그 유형의 지문이 될 수 있는가. 이유는 닫힌 값 — 세어서 보고한다. */
 export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerSlot): LedgerFit {
   const no = (reason: string): LedgerFit => ({ ok: false, reason })
-  if (span.rubric_version !== LEDGER_RUBRIC) return no('rubric')
+  if (!LEDGER_RUBRICS.includes(span.rubric_version)) return no('rubric')
   if (span.decision !== 'use') return no('decision_not_use')
   if (!span.passage) return no('not_passage')
   if (span.level !== LEDGER_LEVEL_FOR_BASIS[slot.basis]) return no('level')
@@ -161,7 +163,7 @@ export interface LedgerSourceInput {
 export function ledgerSourceEligible(input: LedgerSourceInput): LedgerFit {
   const no = (reason: string): LedgerFit => ({ ok: false, reason })
   if (!input.ledger || !input.span) return no('no_ledger_row')
-  if (input.ledger.rubric_version !== LEDGER_RUBRIC) return no('rubric')
+  if (!LEDGER_RUBRICS.includes(input.ledger.rubric_version)) return no('rubric')
   if (input.ledger.decision !== 'use') return no('decision_not_use')
   if (!input.span.passage) return no('not_passage')
   if (input.span.self_contained !== 'yes') return no('not_self_contained')
