@@ -10,6 +10,7 @@ import type { ExamInfo } from '@/lib/csat/map/v5/input-only'
 import { runLearner, type FlagCode, type RunResult } from './loop'
 import { BANDS, gradeRange, thetaForScore, type BandId, type Criterion, type ModelParams, type Offsets, type SimExam } from './model'
 import { ASSUMPTIONS, type AssumptionId } from './practice'
+import type { CheckPolicy } from './policy'
 
 export interface Profile { id: string; offsets: Offsets }
 export interface LearnerSpec { id: string; profile: string; startScore: number; theta: number; offsets: Offsets }
@@ -104,6 +105,8 @@ export interface GridInput {
   weeklyMinutes: number
   targetDays: number
   seed: string
+  /** 2주 점검의 칸 판정 안(S38) — 없으면 지금 그대로 */
+  policy?: CheckPolicy
   bands?: readonly BandId[]
   assumptions?: readonly AssumptionId[]
 }
@@ -117,7 +120,7 @@ export function runGrid(g: GridInput): { summaries: CellSummary[]; runs: { band:
       const results = learners.map((l) => {
         const result = runLearner({
           criterion: g.criterion, exams: g.exams, catalog: g.catalog, params: g.params, ability: { theta: l.theta, offsets: l.offsets }, assumption: a,
-          targetGrade, start: g.start, cycles: g.cycles, sheetEveryWeeks: 2, weeklyMinutes: g.weeklyMinutes, targetDays: g.targetDays, seed: `${g.seed}|${g.criterion.id}|${l.id}`,
+          targetGrade, start: g.start, cycles: g.cycles, sheetEveryWeeks: 2, weeklyMinutes: g.weeklyMinutes, targetDays: g.targetDays, seed: `${g.seed}|${g.criterion.id}|${l.id}`, policy: g.policy,
         })
         runs.push({ band: band.id, assumption: a.id, learner: l, result })
         return result
