@@ -26,6 +26,7 @@ import { createScriptClient } from '../../lib/supabase-client.mjs'
 import { exportAnswerHash, loadCurrentUnits, unitsForAgent } from '../lib-units-db.mjs'
 import { distractorsAreTrue } from '../lib-analysis-rules.mjs'
 import { CONCEDE, MEMO_PATTERNS, sentencesKo } from './a2-rules.mjs'
+import { answerMarkerQuote, applyOp, duplicatesIn, quoteHasForeignMarker } from './a2-edit-ops.mjs'
 
 const argv = process.argv.slice(2)
 const arg = (n, d = null) => {
@@ -35,7 +36,8 @@ const arg = (n, d = null) => {
 const NOW = arg('now')
 if (!NOW || Number.isNaN(Date.parse(NOW))) throw new Error('--now <ISO 시각> 이 필요하다(시각은 주입한다)')
 const A2 = path.resolve(arg('root', 'D:/workspace/work-f-data/research/a2'))
-const OUT = path.join(A2, 'new-version')
+// --out 으로 다른 폴더에 다시 만들 수 있다(이미 적재한 판의 원본 폴더를 덮지 않고 도구 수정을 대조할 때)
+const OUT = path.resolve(arg('out', path.join(A2, 'new-version')))
 const BUNDLES = new Set(String(arg('bundles', 'major,sample,l2')).split(',').map((s) => s.trim()).filter(Boolean))
 const RUN = `work-f-a2-newver-${NOW.slice(0, 10).replace(/-/g, '')}`
 // 판단이 갈려 고치지 않기로 한 규칙 후보(눈 확인 결과 · A2_EVIDENCE_REVIEW.md §4)
@@ -58,52 +60,10 @@ const must = (r, label) => {
   return r.data ?? []
 }
 
-// ── 필드 경로 ──────────────────────────────────────────────────────
-function parsePath(p) {
-  let m
-  if ((m = /^choice_analysis\[n=(\d)\]\.(\w+)$/.exec(p))) return { kind: 'choice', n: +m[1], key: m[2] }
-  if ((m = /^solve_procedure\[(\d+)\]\.(step|on_fail)$/.exec(p))) return { kind: 'step', i: +m[1], key: m[2] }
-  if ((m = /^answer_locus\.(quote|reasoning)$/.exec(p))) return { kind: 'locus', key: m[1] }
-  if (['measured_ability', 'design_intent'].includes(p)) return { kind: 'top', key: p }
-  if ((m = /^difficulty\.drivers\[(\d+)\]$/.exec(p))) return { kind: 'driver', i: +m[1] }
-  if (p.startsWith('hint')) return { kind: 'hint' }
-  return null
-}
-/** 경로가 가리키는 칸들(번호가 0부터인지 1부터인지 검수자마다 달라 solve_procedure 는 같은 key 전부를 후보로) */
-function slots(a, p) {
-  const P = parsePath(p)
-  if (!P || P.kind === 'hint') return []
-  if (P.kind === 'top') return [{ get: () => a[P.key], set: (v) => (a[P.key] = v), path: p }]
-  if (P.kind === 'driver') { const d = a.difficulty?.drivers ?? []; return P.i >= 1 && P.i <= d.length ? [{ get: () => d[P.i - 1], set: (v) => (d[P.i - 1] = v), path: p }] : [] }
-  if (P.kind === 'locus') return [{ get: () => a.answer_locus?.[P.key], set: (v) => (a.answer_locus[P.key] = v), path: p }]
-  if (P.kind === 'choice') {
-    const c = (a.choice_analysis ?? []).find((x) => x.n === P.n)
-    return c ? [{ get: () => c[P.key], set: (v) => (c[P.key] = v), path: p }] : []
-  }
-  const sp = a.solve_procedure ?? []
-  const order = [P.i - 1, P.i, ...sp.keys()].filter((i, k, arr) => i >= 0 && i < sp.length && arr.indexOf(i) === k)
-  return order.map((i) => ({ get: () => sp[i][P.key], set: (v) => (sp[i][P.key] = v), path: `solve_procedure[${i + 1}].${P.key}` }))
-}
-const tidy = (s) => String(s).replace(/\s{2,}/g, ' ').replace(/\s+([.,])/g, '$1').trim()
-
-/** 한 고침 적용 — 성공하면 기록을 돌려준다 */
-function applyOp(a, op) {
-  for (const sl of slots(a, op.field)) {
-    const cur = sl.get()
-    if (typeof cur !== 'string' && op.op !== 'set') continue
-    if (op.op === 'set') { sl.set(op.text); return { ...op, field: sl.path, applied: true } }
-    if (!cur.includes(op.find)) continue
-    if (op.op === 'replace') sl.set(tidy(cur.replace(op.find, op.text)))
-    else if (op.op === 'delete') sl.set(tidy(cur.replace(op.find, '')))
-    return { ...op, field: sl.path, applied: true }
-  }
-  return { ...op, applied: false }
-}
-
 // ── 입력 ──────────────────────────────────────────────────────────
 const confirmed = readJson(path.join(A2, 'confirmed.json'))
 const scan = readJson(path.join(A2, 'rule-scan.json'))
-const manualFile = path.join(OUT, 'manual-edits.json')
+const manualFile = path.resolve(arg('manual', path.join(A2, 'new-version', 'manual-edits.json')))
 const manual = fs.existsSync(manualFile) ? readJson(manualFile) : { edits: [] }
 
 const ops = new Map() // item_id → op[]
@@ -236,6 +196,17 @@ for (const id of targetIds) {
         }
       }
       if (q !== op.quote) { log.push({ kind: 'cut', field: 'answer_locus.quote', note: '다른 고침(검수자 제안)이 quote 를 이미 바꿨다', applied: false, resolved: true }); continue }
+      // 늘린 인용에 정답이 아닌 선지 표지가 들어가면 화면 강조가 다른 선지를 가리킨다 — 그때는 정답 표지가 든 문장으로 바꾼다(2026-11-17 검수)
+      const answersOf = it.answers?.length ? it.answers : it.answer != null ? [it.answer] : []
+      if (full && quoteHasForeignMarker(full, answersOf, it.type_id)) {
+        const pick = answerMarkerQuote({ passage: it.passage, units: isHak ? unitsNow.get(id)?.units : null, answers: answersOf })
+        if (pick) {
+          a.answer_locus.quote = pick.quote
+          if (pick.unit != null && !(a.answer_locus.sentence_index ?? []).includes(pick.unit)) a.answer_locus.sentence_index = [...(a.answer_locus.sentence_index ?? []), pick.unit].sort((x, y) => x - y)
+          log.push({ kind: 'cut', field: 'answer_locus.quote', from: q, to: pick.quote, note: '정답 표지 문장으로', applied: true })
+          continue
+        }
+      }
       if (full && full !== q) { a.answer_locus.quote = full.trim(); log.push({ kind: 'cut', field: 'answer_locus.quote', from: q, to: full.trim(), applied: true }) }
       else todo.push({ item_id: id, rule: 'cut', reason: '잘린 quote 를 문장 끝까지 늘릴 수 없다', quote: q })
       continue
@@ -258,6 +229,10 @@ for (const id of targetIds) {
   const texts = [a.measured_ability, a.design_intent, a.answer_locus?.reasoning, ...(a.choice_analysis ?? []).flatMap((c) => [c.why_correct, c.why_tempting, c.how_to_reject]), ...(a.solve_procedure ?? []).flatMap((s) => [s.step, s.on_fail])].filter((x) => typeof x === 'string')
   const memoLeft = texts.flatMap((t) => sentencesKo(t)).filter((s) => MEMO_PATTERNS.some((re) => re.test(s)))
   if (!applied.length) { skipped.push({ item_id: id, reason: '적용된 고침 없음(todo 참조)' }); continue }
+  // 고침이 만든 「같은 문장 두 번」 — 발행 판본에 이미 있던 겹침은 세지 않는다
+  const before = new Set(duplicatesIn(b).flatMap((d) => d.pairs.map((p) => `${d.field}|${p.a}`)))
+  const dupNew = duplicatesIn(a).flatMap((d) => d.pairs.filter((p) => !before.has(`${d.field}|${p.a}`)).map((p) => ({ field: d.field, ...p })))
+  if (dupNew.length) todo.push({ item_id: id, rule: 'duplicate', reason: '고친 뒤 같은 문장이 두 번 남았다', pairs: dupNew })
   results.push({ id, isHak, base: b, a, applied, memoLeft, it, tags: [...why.get(id)] })
 }
 
