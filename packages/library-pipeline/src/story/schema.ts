@@ -468,7 +468,8 @@ export const ReviewArtifactSchema = z
         id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/),
         severity: z.enum(['critical', 'major', 'minor']),
         status: z.enum(['open', 'resolved', 'accepted_risk']),
-        unit: Slug,
+        // A scheduled observation can cover several units; keep its original location label.
+        unit: z.string().refine(value => value.split(/,\s*/).every(part => SLUG_RE.test(part))),
         quote: Text,
         problem: Text,
         fix: Text,

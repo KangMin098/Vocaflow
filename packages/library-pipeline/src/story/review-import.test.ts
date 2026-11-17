@@ -45,4 +45,18 @@ describe('external review import preserves assessments', () => {
     expect(check([{ ...scheduledIssue, severity: 'critical', status: 'accepted_risk' }])).toContain('critical_issue_accepted')
     expect(check([{ ...scheduledIssue, severity: 'critical' }], 'approve')).toContain('review_inconsistent')
   })
+  it('keeps a multi-unit scheduled observation unchanged without weakening its verdict', () => {
+    const original = fixture('story-b1.review.synthetic.out')
+    const issue = { ...scheduledIssue, unit: 'e01, e04, e06, e07, e10' }
+    const raw = { ...original, verdict: 'changes_requested', issues: [issue] }
+    const parsed = ReviewArtifactSchema.parse(raw)
+    expect(parsed).toEqual(raw)
+    expect(sha256Canonical(parsed)).toBe(sha256Canonical(raw))
+    for (const unit of ['', 'e01, ', 'e01,,e04', 'e01 / e04', 'e01, <script>']) {
+      expect(ReviewArtifactSchema.safeParse({ ...raw, issues: [{ ...issue, unit }] }).success).toBe(false)
+    }
+    const check = (verdict: string) => validateReview({ ...raw, verdict, issues: [{ ...issue, severity: 'critical' }] }, { edition_key: original.binding.edition_key, current_binding: original.binding, now: new Date('2026-10-25T12:00:00+09:00') })
+    expect(check('changes_requested').value).not.toBeNull()
+    expect(check('approve').errors.map(error => error.code)).toContain('review_inconsistent')
+  })
 })
