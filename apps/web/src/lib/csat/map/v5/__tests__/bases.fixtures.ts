@@ -16,11 +16,11 @@ export const listening = (right: number, wrong: number, tag = '', lumpLevel: Lev
 /** 로더가 하는 것과 같다 — 고1 · 고2 응답지는 reference 로 들어온다(기준별로 다시 가르는 것은 엔진) */
 export const rec = (id: string, day: string, track: Track, parts: RecordItem[][]): LearnerRecord => ({ id, kind: track === 'kice3' ? 'exam' : 'reference', track, takenAt: `${day}T03:00:00.000Z`, enteredAt: `${day}T12:00:00.000Z`, marksAsked: true, items: parts.flat() })
 export const base = (over: Partial<ComposeInput> = {}): ComposeInput => ({ asOf: NOW, goal: { targetGrade: 3, targetDate: '2026-12-27', weeklyMinutes: 300, versionId: 1 }, records: [], scores: [], choices: [], dailyBasics: false, planAsOf: null, methodHistory: {}, exams: [], takenExamIds: [], done: [], decided: [], ...over })
-/** 그 기준 · 그 등급의 여유 판에서 지정한 칸만 빼고 전부 4문항 중 4 */
+/** 그 기준 · 그 등급의 여유 판에서 지정한 칸만 빼고 전부 5문항 중 5(v5-canon-1.14 — 안정은 5문항 이상) */
 export const sheetOf = (basis: Basis, grade: 1 | 2 | 3 | 4 | 5 | 6, id: string, day: string, weak: [CellId, number, number][]) => {
   const cells = marginCells(grade, basis).filter((c) => !weak.some(([w]) => w === c))
-  const reading = cells.filter((c) => !c.startsWith('L0-')).map((c) => items(c, 4, 0, id))
-  const listen = basis === 'kice3' ? [] : cells.filter((c) => c.startsWith('L0-')).map((c) => listening(4, 0, id, Number(c.slice(-1)) as Level))
+  const reading = cells.filter((c) => !c.startsWith('L0-')).map((c) => items(c, 5, 0, id))
+  const listen = basis === 'kice3' ? [] : cells.filter((c) => c.startsWith('L0-')).map((c) => listening(5, 0, id, Number(c.slice(-1)) as Level))
   return rec(id, day, basis, [...reading, ...listen, ...weak.map(([c, r, w]) => (c.startsWith('L0-') ? listening(r, w, `${id}w`, Number(c.slice(-1)) as Level) : items(c, r, w, id)))])
 }
 export const EXAMS: ExamInfo[] = [

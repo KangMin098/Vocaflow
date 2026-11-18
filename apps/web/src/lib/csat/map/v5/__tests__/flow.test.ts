@@ -16,7 +16,7 @@ const items = (cell: CellId, right: number, wrong: number): RecordItem[] => {
 }
 const exam = (id: string, day: string, parts: RecordItem[][]): LearnerRecord => ({ id, kind: 'exam', takenAt: `${day}T09:00:00.000Z`, enteredAt: `${day}T21:00:00.000Z`, marksAsked: true, items: parts.flat() })
 /** 주어진 칸은 전부 맞히고(안정) 나머지 지정 칸은 지정한 대로 */
-const mapWith = (stable: CellId[], other: [CellId, number, number][]) => cellMap([exam('e', '2026-10-13', [...stable.map((c) => items(c, 4, 0)), ...other.map(([c, r, w]) => items(c, r, w))])], AS_OF)
+const mapWith = (stable: CellId[], other: [CellId, number, number][]) => cellMap([exam('e', '2026-10-13', [...stable.map((c) => items(c, 5, 0)), ...other.map(([c, r, w]) => items(c, r, w))])], AS_OF)
 
 describe('격차', () => {
   it('여유 판 − 안정 칸 = 채울 칸 · 배점이 큰 과제 먼저 · 절반 넘게 맞히는 칸 먼저', () => {
@@ -25,10 +25,20 @@ describe('격차', () => {
     const map = mapWith(margin3.filter((c) => !need.includes(c)), [['R3-D2', 2, 2], ['R2-D2', 1, 3], ['V2-D2', 3, 1]])
     const gap = gapOf(map, 3, 4)
     expect(gap.steps).toHaveLength(1)
-    // V2-D2 는 3/4 = 안정이라 빠진다. R3(12.2점)이 R2(11.0점)보다 먼저
-    expect(gap.order.map((g) => g.cell)).toEqual(['R3-D2', 'R2-D2'])
+    // 약한 칸 R3(12.2점)이 R2(11.0점)보다 먼저. V2-D2 는 3/4 = 안정(문항 적음) — 빠지지 않고 「확인할 칸」 으로 뒤에(v5-canon-1.14 · S-6 · S-7)
+    expect(gap.order.map((g) => g.cell)).toEqual(['R3-D2', 'R2-D2', 'V2-D2'])
+    expect(gap.order.map((g) => g.kind)).toEqual(['weak', 'weak', 'confirm'])
     expect(gap.order[0]).toMatchObject({ overHalf: true, pointsPerExam: 12.2 })
-    expect(gap.steps[0]).toMatchObject({ marginTotal: margin3.length, marginStable: margin3.length - 2 })
+    expect(gap.order[2].status).toMatchObject({ state: 'stable_few', n: 4, correct: 3 })
+    expect(gap.steps[0]).toMatchObject({ marginTotal: margin3.length, marginStable: margin3.length - 3 })
+  })
+  it('S-6 — 약한 칸이 먼저 · 확인할 칸(자료 부족 · 안정(문항 적음))은 배점이 커도 뒤 · 채울 칸에서 빠지지 않는다', () => {
+    const margin3 = marginCells(3)
+    const need: CellId[] = ['R2-D2', 'R3-D2', 'V2-D2']
+    // R3-D2(배점 가장 큼)는 2문항 = 자료 부족 · V2-D2 는 1/4 = 비어 있음 · R2-D2 는 4/4 = 안정(문항 적음)
+    const map = mapWith(margin3.filter((c) => !need.includes(c)), [['R3-D2', 2, 0], ['V2-D2', 1, 3], ['R2-D2', 4, 0]])
+    const gap = gapOf(map, 3, null)
+    expect(gap.order.map((g) => [g.cell, g.kind, g.status.state])).toEqual([['V2-D2', 'weak', 'empty'], ['R3-D2', 'confirm', 'insufficient'], ['R2-D2', 'confirm', 'stable_few']])
   })
   it('두 등급 이상 차이는 한 등급씩 단계 목표 · 앞 단계의 칸은 뒤 단계에 다시 나오지 않는다', () => {
     expect(stepGrades(5, 2)).toEqual([4, 3, 2])

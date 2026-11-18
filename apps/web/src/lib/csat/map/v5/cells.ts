@@ -9,7 +9,7 @@
 //   5-보. **칸 상태의 재료는 입력한 응답지(kind exam)뿐이다**(설계서 §0-보). 앱 풀이 · 기출분석 기록 · 교재 기록 · 참고 기록은 칸 상태를 바꾸지 않는다.
 //   6. 센 문항이 3개 미만이면 「자료 부족」.
 
-import { cellId, MIN_ITEMS, parseCell, SHAKY_RATE, STABLE_RATE, WINDOW_DAYS, WINDOW_EXAMS, type CellId, type Level, type TaskId } from './definition'
+import { cellId, MIN_ITEMS, parseCell, SHAKY_RATE, STABLE_MIN_ITEMS, STABLE_RATE, WINDOW_DAYS, WINDOW_EXAMS, type CellId, type Level, type TaskId } from './definition'
 
 export type Mark = 'none' | 'guess' | 'timeout'
 /**
@@ -49,7 +49,8 @@ export interface LearnerRecord {
   items: RecordItem[]
 }
 
-export type CellState = 'stable' | 'shaky' | 'empty' | 'insufficient'
+/** stable_few = 「안정(문항 적음)」(v5-canon-1.14 · S-7) — 0.75 이상인데 문항이 3~4개뿐. 안정으로 세지 않는다(채울 칸에 남고 「확인할 칸」 이다) */
+export type CellState = 'stable' | 'stable_few' | 'shaky' | 'empty' | 'insufficient'
 export interface CellStatus {
   cell: CellId
   task: TaskId
@@ -81,7 +82,7 @@ export const byTakenAt = (a: LearnerRecord, b: LearnerRecord) => ms(a.takenAt) -
 
 const countable = (it: RecordItem) => it.task !== null && it.level !== null && !it.seenBefore
 export const stateOf = (n: number, correct: number): CellState =>
-  n < MIN_ITEMS ? 'insufficient' : correct / n >= STABLE_RATE ? 'stable' : correct / n >= SHAKY_RATE ? 'shaky' : 'empty'
+  n < MIN_ITEMS ? 'insufficient' : correct / n >= STABLE_RATE ? (n >= STABLE_MIN_ITEMS ? 'stable' : 'stable_few') : correct / n >= SHAKY_RATE ? 'shaky' : 'empty'
 
 /** 창 고르기 — asOf 까지의 기출 기록 가운데 「최근 시험 3회부터」 와 「최근 8주」 중 센 문항이 더 많은 쪽 */
 export function windowOf(records: LearnerRecord[], asOf: string): { rule: 'exams' | 'days' | 'none'; from: string | null; inWindow: LearnerRecord[]; history: LearnerRecord[] } {
