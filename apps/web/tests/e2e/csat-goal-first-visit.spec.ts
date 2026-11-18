@@ -76,7 +76,10 @@ test('처음 온 학습자 — 응답지 → 목표 → 계획 → 첫 꼭지 �
   await page.getByTestId('sheet-bulk').fill(sheet([20, 24, 31, 33, 34, 37]))
   await page.getByTestId('sheet-bulk-fill').click()
   rows.push(await look(page, '04a-sheet-form', '[data-testid="goal-reach"]'))
-  await afterReload(page, () => page.getByTestId('sheet-save').click())
+  // 답을 다 넣으면 45줄 아래 저장 단추로 바로 간다(LONG_B 후속 · 응답지 입력 편의)
+  await page.getByTestId('sheet-go-save').click()
+  await expect(page.getByTestId('sheet-save')).toBeFocused()
+  await afterReload(page, () => page.keyboard.press('Enter'))
   rows.push(await look(page, '04b-after-sheet', '[data-testid="goal-reach"]'))
 
   // 계획 — 교재가 보이는 첫 칸에 교재를 넣는다(그 밖의 칸은 운영 기준량 그대로)
