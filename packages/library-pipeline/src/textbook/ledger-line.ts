@@ -18,8 +18,8 @@ export const LEDGER_RUBRICS: readonly string[] = ['1.1-sub', LEDGER_RUBRIC]
 /** 지도의 기준 → 원장의 구간 수준. 'below' · 'above' 는 어느 기준에도 쓰지 않는다. */
 export const LEDGER_LEVEL_FOR_BASIS: Record<'g1' | 'g2' | 'kice3', string> = { g1: 'H1', g2: 'H2', kice3: 'H3' }
 
-/** 지문을 고치지 않고 싣는 유형 — 문항의 지문이 구간과 글자까지 같아야 한다. */
-export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'main_point', 'title', 'claim', 'purpose', 'implication', 'content_match', 'summary'])
+/** 지문을 고치지 않고 싣는 유형 — 문항의 지문이 구간과 글자까지 같아야 한다. mood(S45 · 심경 19번 — R5 상황 · 의도의 길)도 지문을 그대로 싣는다. */
+export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'main_point', 'title', 'claim', 'purpose', 'mood', 'implication', 'content_match', 'summary'])
 /**
  * 지문을 고치지만 **정답으로 되돌리면 구간 글자가 되살아나는** 유형 — 원장 길이 받는다(되살린 글자 = 판정한 구간).
  * insert(S33): 주어진 문장을 정답 자리에 끼움 · blank(S38): 빈칸에 정답 선지를 넣음. 어휘 · 어법은 아직 받지 않는다(화면 채점이 없다).
