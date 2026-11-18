@@ -66,6 +66,8 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
       [{}, 'vocab', 'type_edits_passage'],
       [{ item_types: { blank: 'no' } }, 'blank', 'type_not_fit'],
       [{ item_types: { insert: 'no' } }, 'insert', 'type_not_fit'],
+      [{ genre: 'letter_notice' }, 'topic', 'genre_type'],
+      [{ genre: 'letter_notice' }, 'main_point', 'genre_type'],
       [{ item_types: { topic: 'no' } }, 'topic', 'type_not_fit'],
       [{ item_types: null }, 'topic', 'type_not_fit'],
       [{ mean_v: 3.12 }, 'topic', 'vocab_range'],
@@ -75,6 +77,10 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
       [{ word_count: 201 }, 'topic', 'words'],
     ]
     for (const [over, type, reason] of cases) expect(ledgerSpanFit(span(over), type, GA)).toEqual({ ok: false, reason })
+  })
+  it('편지 · 안내문 갈래는 목적 쪽으로만 — 주제 · 요지 · 제목 · 요약은 거르고 목적은 받는다(S42)', () => {
+    expect(ledgerSpanFit(span({ genre: 'letter_notice', item_types: { purpose: 'yes' } }), 'purpose', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ genre: 'expository' }), 'topic', GA)).toEqual({ ok: true })
   })
   it('빈칸은 원장 길이 받는다(S38 — 정답으로 되살리는 유형)', () => expect(ledgerSpanFit(span(), 'blank', GA)).toEqual({ ok: true }))
   it('범위의 위 끝은 들어간다 · 기준이 바뀌면 수준도 바뀐다', () => {
