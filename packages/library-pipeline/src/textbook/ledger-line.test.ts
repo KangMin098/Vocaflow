@@ -62,7 +62,7 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
       [{ level: 'above' }, 'topic', 'level'],
       [{ self_contained: 'needs_trim' }, 'topic', 'not_self_contained'],
       [{ edit_need: 'adapt' }, 'topic', 'edit_need'],
-      [{}, 'mood', 'type_edits_passage'],
+      [{}, 'order', 'type_edits_passage'],
       [{}, 'vocab', 'type_edits_passage'],
       [{ item_types: { blank: 'no' } }, 'blank', 'type_not_fit'],
       [{ item_types: { insert: 'no' } }, 'insert', 'type_not_fit'],
@@ -101,6 +101,10 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     expect(ledgerSpanFit(span({ genre: 'expository' }), 'topic', GA)).toEqual({ ok: true })
   })
   it('빈칸은 원장 길이 받는다(S38 — 정답으로 되살리는 유형)', () => expect(ledgerSpanFit(span(), 'blank', GA)).toEqual({ ok: true }))
+  it('심경은 원장 길이 지문 그대로 받는다(S45) · 판정이 맞지 않으면 거른다', () => {
+    expect(ledgerSpanFit(span({ genre: 'narrative', item_types: { mood: 'yes' } }), 'mood', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ item_types: { mood: 'no' } }), 'mood', GA)).toEqual({ ok: false, reason: 'type_not_fit' })
+  })
   it('범위의 위 끝은 들어간다 · 기준이 바뀌면 수준도 바뀐다', () => {
     expect(ledgerSpanFit(span({ mean_v: 3.5 }), 'topic', GA).ok).toBe(true)
     expect(ledgerSpanFit(span({ level: 'H1', mean_v: 2.8 }), 'topic', { basis: 'g1', vlRange: [2.38, 3.12], words: GA.words }).ok).toBe(true)
