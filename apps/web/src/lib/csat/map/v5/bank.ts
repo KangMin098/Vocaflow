@@ -8,6 +8,7 @@
 //   · 품목의 풀이는 칸 상태 · 판정에 들어가지 않는다 — 여기 값은 계획의 실행 면(「이번 주에 할 것」 · 꼭지 완료 수)에만 쓴다.
 
 import { parseCell, taskOfType, typeMeanLevel, type Basis, type CellId } from './definition'
+import mixData from './cell-type-mix.data.json'
 import type { PlanLine } from './plan'
 
 /** 공장 문항 유형(csat_dcp_items.type) → 평가원 유형 id(TYPE_TABLE 의 키) */
@@ -121,6 +122,8 @@ export interface CellOffer extends BankOffer {
   next: boolean
   /** 지문의 실제 시험 띠가 이 기준에 맞는가(S45 §3 · CSAT_MAP_BAND_FIT=1 이고 띠 값이 충분할 때만 있다 — 없으면 키도 없다) */
   band?: BandFitInfo
+  /** 그 칸의 실제 기출 문항 가운데 이 교재 유형의 몫(S47 · CSAT_MAP_CELL_MIX=1 이고 이웃 단 교재일 때만 — 없으면 키도 없다) */
+  mix?: CellMixFit
 }
 /** 칸에 한 번에 보이는 교재 수 — 나머지는 「더 보기」 */
 export const OFFERS_SHOWN = 3
@@ -186,8 +189,8 @@ export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, fi
 
 const typeList = (types: string[]) => [...new Set(types)].map(typeLabel).join(' · ')
 /** 교재 곁의 말 — 붙는 꼴마다(S30 §2-3). 「딱 맞는」 · 「추천」 은 쓰지 않는다 */
-export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { band?: BandFitInfo }, cell: CellId): string {
-  const says = typeFitSays(o, cell)
+export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { band?: BandFitInfo; mix?: CellMixFit }, cell: CellId): string {
+  const says = o.mix ? `${typeFitSays(o, cell)} ${mixFitSays(o.mix)}` : typeFitSays(o, cell)
   return o.band ? `${says} ${bandSays(o.band)}` : says
 }
 function typeFitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'>, cell: CellId): string {
@@ -328,6 +331,66 @@ export function withBandFit(offers: Record<string, CellOffer[]>, counts: Record<
       const c = counts[o.id]
       const band = c ? bandFitOf(c, basis) : null
       return band ? { ...o, band } : o
+    })
+  }
+  return out
+}
+
+// ── 칸의 실제 기출 유형 구성(S47 · CSAT_MAP_CELL_MIX=1 일 때만 · engine.ts cellMixOn) ─────────────────────────
+// 「정확히 맞는 교재 유형이 없는 칸」(R3-D1 · R2-D2 · R4-D2 · E2 …)은 유형 평균 단계로는 이웃만 닿지만, 그 칸의 실제 기출 문항은 대부분 그 이웃 유형의
+// 덜(더) 틀리는 문항이다(예: 고3 · 수능 R3-D1 = 주장 · 요지 93%). 그 사실을 곁의 말에만 덧붙인다 — 교재를 고르는 규칙 B · 붙는 꼴(fit) · 칸 상태 · 판정은 그대로다.
+// 자료 = cell-type-mix.data.json(개발 DB 의 응답 통계 단계 문항 3,528 · 2026-11-18). 유형 평균 대신 이 구성으로 「정확」 을 가르는 것은 정본을 바꾸므로 제안만(_f/B_CELL_TYPE_COVERAGE.md §3).
+
+/** 평가원 유형 이름 — 공장 유형이 아닌 것까지(칸 구성을 말할 때) */
+const KICE_TYPE_LABEL: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(Object.entries(FACTORY_TYPE).map(([f, k]) => [k, FACTORY_TYPE_LABEL[f]])),
+  'R-NOTICE': '안내문', 'R-FACT': '내용 일치', 'R-CHART': '도표', 'X-FACT': '장문 내용 일치', 'X-REFER': '장문 지칭', 'X-ORDER': '장문 순서',
+  'X-TITLE': '장문 제목', 'X-VOCAB': '장문 어휘', 'X-BLANK': '장문 빈칸', 'X-BLANK2': '장문 빈칸(두 개)', 'R-BLANK2': '빈칸(두 개)',
+}
+export const kiceTypeLabel = (t: string) => KICE_TYPE_LABEL[t] ?? t
+/** 칸 구성을 말하는 최소 기출 문항 수 — 이보다 적으면 말하지 않는다 */
+export const MIX_MIN_ITEMS = 8
+const MIX = (mixData as unknown as { cells: Record<string, Record<string, Record<string, number>>> }).cells
+/** 그 기준 · 칸의 실제 기출 문항 유형 구성(많은 순) */
+export function cellTypeMix(basis: Basis, cell: CellId): { type: string; n: number; share: number }[] {
+  const m = MIX[basis]?.[cell] ?? {}
+  const total = Object.values(m).reduce((a, n) => a + n, 0)
+  return Object.entries(m).map(([type, n]) => ({ type, n, share: n / total })).sort((a, b) => b.n - a.n || a.type.localeCompare(b.type))
+}
+const pct = (x: number) => `${Math.round(x * 100)}%`
+/** 칸 구성 한 줄 — 「이 칸의 실제 기출 문항(n개)은 주장 51% · 요지 42% …」(10% 이상만 · 셋까지). 문항이 적으면 null */
+export function cellMixSays(basis: Basis, cell: CellId): string | null {
+  const mix = cellTypeMix(basis, cell)
+  const total = mix.reduce((a, m) => a + m.n, 0)
+  if (total < MIX_MIN_ITEMS) return null
+  const top = mix.filter((m) => m.share >= 0.1).slice(0, 3)
+  const rest = 1 - top.reduce((a, m) => a + m.share, 0)
+  return `이 칸의 실제 기출 문항(${total}개)은 ${top.map((m) => `${kiceTypeLabel(m.type)} ${pct(m.share)}`).join(' · ')}${rest >= 0.005 ? ` · 그 밖 ${pct(rest)}` : ''}이에요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.`
+}
+/** 이웃 단 교재가 그 칸의 실제 기출에서 차지하는 몫 */
+export interface CellMixFit { share: number; examItems: number; types: string[] }
+export function cellMixFitOf(o: Pick<BankOffer, 'itemTypes'>, basis: Basis, cell: CellId): CellMixFit | null {
+  const mix = cellTypeMix(basis, cell)
+  const examItems = mix.reduce((a, m) => a + m.n, 0)
+  if (examItems < MIX_MIN_ITEMS) return null
+  const kice = new Set(o.itemTypes.map((t) => FACTORY_TYPE[t]).filter(Boolean))
+  const share = mix.filter((m) => kice.has(m.type)).reduce((a, m) => a + m.n, 0) / examItems
+  return { share, examItems, types: [...new Set(o.itemTypes)] }
+}
+/** 이웃 교재 곁에 덧붙는 말 — 그 칸의 실제 기출이 이 유형인지(유형 평균 단계와 다른 사실) */
+export function mixFitSays(m: CellMixFit): string {
+  if (m.share >= 0.5) return `다만 이 칸의 실제 기출 문항 ${m.examItems}개 가운데 ${pct(m.share)}가 이 교재와 같은 유형(${typeList(m.types)})이에요 — 같은 유형 가운데 이 칸 난도의 문항이에요.`
+  if (m.share >= 0.2) return `이 칸의 실제 기출 문항 ${m.examItems}개 가운데 ${pct(m.share)}가 이 교재와 같은 유형(${typeList(m.types)})이에요.`
+  return `이 칸의 실제 기출 문항에는 이 교재의 유형이 적어요(${m.examItems}개 가운데 ${pct(m.share)}).`
+}
+/** 이웃 단 교재에 칸 구성 몫을 붙인다(순수). 정확 단 · 말할 것이 없는 교재는 그대로(키도 붙이지 않는다) */
+export function withCellMix(offers: Record<string, CellOffer[]>, basis: Basis): Record<string, CellOffer[]> {
+  const out: Record<string, CellOffer[]> = {}
+  for (const [cell, xs] of Object.entries(offers)) {
+    out[cell] = xs.map((o) => {
+      if (o.tier !== 'neighbor') return o
+      const mix = cellMixFitOf(o, basis, cell as CellId)
+      return mix ? { ...o, mix } : o
     })
   }
   return out

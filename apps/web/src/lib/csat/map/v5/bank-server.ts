@@ -11,9 +11,9 @@ import { parseItem } from '@/lib/learner/dcp-parse'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
 
-import { fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, weekTasksOf, withBandFit, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
+import { cellMixSays, fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, weekTasksOf, withBandFit, withCellMix, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
 import { parseCell, type Basis, type CellId } from './definition'
-import { bandFitOn } from './engine'
+import { bandFitOn, cellMixOn } from './engine'
 import type { PlanLine } from './plan'
 
 type Row = Record<string, unknown>
@@ -84,7 +84,11 @@ export async function verifyPick(db: SupabaseClient, basis: Basis, cell: CellId,
 }
 
 /** 화면의 은행 부분 — 칸마다 고를 수 있는 품목 · 이번 주에 할 것. 품목이 하나도 없으면 offers 가 비고 week 는 null(화면이 지금과 같다) */
-export interface BankView { offers: Record<string, CellOffer[]>; week: WeekTask[] | null; lessons: Record<string, LessonRow[]> }
+export interface BankView {
+  offers: Record<string, CellOffer[]>; week: WeekTask[] | null; lessons: Record<string, LessonRow[]>
+  /** 정확히 맞는 교재가 없는 칸의 실제 기출 유형 구성 한 줄(S47 · CSAT_MAP_CELL_MIX=1 일 때만 — 꺼지면 키도 없다) */
+  mix?: Record<string, string>
+}
 export const EMPTY_BANK: BankView = { offers: {}, week: null, lessons: {} }
 
 export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null }, env: Record<string, string | undefined> = process.env): Promise<BankView> {
@@ -104,7 +108,16 @@ export async function loadBankView(db: SupabaseClient | null, basis: Basis, view
     if (shown.length) offers[l.cell] = shown
   }
   // 위에서 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽었다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
-  return { offers: bandFitOn(env) ? await withBands(db, offers, basis) : offers, week: weekTasksOf(view.lines, view.progress, lessons), lessons }
+  const out: BankView = { offers: bandFitOn(env) ? await withBands(db, offers, basis) : offers, week: weekTasksOf(view.lines, view.progress, lessons), lessons }
+  if (!cellMixOn(env)) return out
+  // 칸 구성(S47) — 정확 단 교재가 없는 독해 칸에만(교재가 없거나 이웃 교재뿐). 말만 덧붙는다
+  const mix: Record<string, string> = {}
+  for (const l of open) {
+    if ((out.offers[l.cell] ?? []).some((o) => o.tier === 'exact')) continue
+    const say = cellMixSays(basis, l.cell)
+    if (say) mix[l.cell] = say
+  }
+  return { ...out, offers: withCellMix(out.offers, basis), ...(Object.keys(mix).length ? { mix } : {}) }
 }
 
 /**
