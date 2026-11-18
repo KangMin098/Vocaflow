@@ -37,6 +37,11 @@ if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || vl.length !== 2 || !vl.every(Number.isFi
 // S34 지문 관문: --passage-gate 면 지문 관문(bank_passage_review)의 지금 판정이 pass 인 구간만 고른다(판정이 없거나 light_fix · reject 면 뺀다).
 //   S35: 지금 판정 = 모델별 마지막 판정을 합친 것(둘 다 reject → reject · 둘 다 pass → pass · 그 밖 light_fix · 한 모델뿐이면 그 판정).
 const PASSAGE_GATE = process.argv.includes('--passage-gate')
+// S43 띠 길(기본 꺼짐): --band-rule 이면 학년 기준을 실제 시험 띠(source_ledger_span_band)로 — 띠 판정이 있는 구간은 띠로, 없으면 1.1 수준으로.
+//   --band-ruler <판>(기본 exam-band-2.1) · 띠 값은 판정한 구간 해시가 지금 구간과 같을 때만 쓴다. --no-vocab-range 는 낱말 평균 거름을 끈다(겹침 재기용).
+const BAND_RULE = process.argv.includes('--band-rule')
+const BAND_RULER = arg('band-ruler') ?? 'exam-band-2.1'
+const SKIP_VOCAB = process.argv.includes('--no-vocab-range')
 const exclude = new Set(String(arg('exclude') ?? '').split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => String(x?.article_id ?? x))))
 
 const db = await serviceDb()
@@ -71,6 +76,8 @@ for (const r of had) if (r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INS
 
 // 지문 관문의 판정(--passage-gate 일 때만 읽는다)
 const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at, reviewer_model', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []
+const bandRows = BAND_RULE ? (await selectIn(db, 'source_ledger_span_band', 'span_id, ruler_version, span_content_sha256, exam_band, band_fit', 'span_id', spans.map((s) => s.id))).filter((b) => b.ruler_version === BAND_RULER) : []
+const bandOf = new Map(bandRows.map((b) => [b.span_id, b]))
 const drop = {}
 const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
 const byLedger = new Map(ledger.map((l) => [l.id, l]))
@@ -90,9 +97,10 @@ for (const s of ordered) {
   if (!a || a.source !== 'original') { no('자체 작성 글이 아님'); continue }
   if (a.display_only || !String(a.content ?? '').trim()) { no('본문 없음 · 표시 전용'); continue }
   if (exclude.has(String(a.id)) || usedArticle.has(a.id)) { no('이미 쓴 글'); continue }
-  const facts = { ...s, decision: l.decision, rubric_version: l.rubric_version }
+  const bandRow = bandOf.get(s.id)
+  const facts = { ...s, decision: l.decision, rubric_version: l.rubric_version, band: bandRow && bandRow.span_content_sha256 === s.span_content_sha256 ? bandRow : null }
   // 수를 맞춰 번갈아: 맞는 유형 가운데 지금까지 덜 뽑힌 것.
-  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: vl, words: itemWordSpec(t, band) }) }))
+  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: vl, words: itemWordSpec(t, band), bandRule: BAND_RULE, skipVocabRange: SKIP_VOCAB }) }))
   const able = fits.filter((f) => f.fit.ok && !(hasType.get(a.id)?.has(f.t)))
   if (!able.length) {
     const first = fits.find((f) => !f.fit.ok)
