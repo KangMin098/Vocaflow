@@ -1,6 +1,6 @@
 // scripts/textbook/newtext-articles.mjs
 //
-// **새 지문(작업 E 집필)을 library_articles 에 넣는 길 — 지금은 미리보기만(S39).** 넣지 않는다.
+// **새 지문(작업 E 집필)을 library_articles 에 넣는 길(S39 미리보기 · S40 --commit 승인).**
 // 원장(source_ledger)은 library_articles 의 글을 가리킨다. 작업 E 의 통과 지문을 교재 재료로 쓰려면 먼저 글 행이 있어야 하고,
 // 그 뒤 원장 판정은 작업 D 의 1.1 길(census-export1_1 → 실행 → census-ledger-export → source-ledger-load.mjs)을 그대로 탄다.
 // 설계 · 권장: vocaflow-csat-redesign-20261114/_f/s39/NEWTEXT_LEDGER_PATH.md · 규칙: ./_newtext.mjs(순수 · 시험)
@@ -10,10 +10,11 @@
 // 거르는 것: 되읽기 판정이 use 가 아님 · 되읽기한 본문과 다름 · 「직접 검수 전 사용 금지」 깃발 · 같은 source_id · 같은 본문(기존 자체 작성 글).
 // 쓰일 자리(g1 · g2 · kice3)는 원장 판정 뒤에 정해진다 — 여기서는 되읽기 수준 · 작업 E 의 낱말 평균으로 어림만 한다.
 //
-// 실행(조회만 · DB 쓰기 없음):
-//   pnpm dlx tsx scripts/textbook/newtext-articles.mjs --batch-dir <…/_h/write/out/batch1> --out <미리보기.json>
-//   --commit 은 열리지 않았다(검수 세션이 설계를 본 뒤 연다).
-// 재실행 안전: 같은 입력 → 같은 미리보기(id · 차례 고정).
+// 실행:
+//   pnpm dlx tsx scripts/textbook/newtext-articles.mjs --batch-dir <…/_h/write/out/batch1> --out <미리보기.json> [--commit]
+//   --commit(S40 사용자 승인): 묶음 1행(없을 때만) + 글 행을 넣는다(status queued — 원장 판정 전에는 은행에 쓰이지 않는다).
+//   넣은 뒤 같은 id 를 다시 읽어 본문 해시 · 묶음 · 상태를 확인한다.
+// 재실행 안전: 같은 입력 → 같은 미리보기(id · 차례 고정) · 이미 넣은 글은 「같은 source_id 가 이미 있음」 으로 빠져 다시 넣지 않는다(0).
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -21,10 +22,7 @@ import path from 'node:path'
 import { arg, serviceDb, writeJson } from './_bank.mjs'
 import { planNewtextArticle, sha256, stableUuid } from './_newtext.mjs'
 
-if (process.argv.includes('--commit')) {
-  console.error('--commit 은 아직 열지 않았다(S39 — 미리보기까지 · 검수 세션이 _f/s39/NEWTEXT_LEDGER_PATH.md 를 본 뒤)')
-  process.exit(2)
-}
+const COMMIT = process.argv.includes('--commit')
 const dir = arg('batch-dir')
 const out = arg('out')
 if (!dir || !out) {
@@ -91,3 +89,39 @@ writeJson(out, {
 })
 console.log(JSON.stringify(summary, null, 1))
 console.log(`  → ${out}`)
+
+if (!COMMIT) {
+  console.log('미리보기 — 쓰지 않았다(쓰려면 --commit)')
+  process.exit(0)
+}
+if (!rows.length) {
+  console.log('넣을 글 0 — 쓰지 않았다')
+  process.exit(0)
+}
+// 묶음(없을 때만) → 글 행(100행씩) → 다시 읽어 확인
+const { data: haveBatch, error: eb } = await db.from('article_compose_batches').select('id').eq('id', batchId).maybeSingle()
+if (eb) throw new Error(`article_compose_batches: ${eb.message}`)
+if (!haveBatch) {
+  const { error } = await db.from('article_compose_batches').insert({ id: batchId, topic: `작업 E 집필 ${group} — ${rows.length}편(원장 판정 전)`, status: 'done' })
+  if (error) throw new Error(`묶음 넣기: ${error.message}`)
+  console.log(`묶음 1행을 넣었다 — ${batchId}`)
+} else console.log(`묶음은 이미 있다 — ${batchId}`)
+let inserted = 0
+for (let i = 0; i < rows.length; i += 100) {
+  const chunk = rows.slice(i, i + 100).map((r) => r.library_article)
+  const { error } = await db.from('library_articles').insert(chunk)
+  if (error) throw new Error(`글 행 넣기(${i}~): ${error.message} — 앞의 ${inserted}행은 들어갔다 · 다시 돌리면 들어간 것은 건너뛴다`)
+  inserted += chunk.length
+  console.log(`  글 ${inserted}/${rows.length}`)
+}
+const ids = rows.map((r) => r.library_article.id)
+const back = []
+for (let i = 0; i < ids.length; i += 200) {
+  const { data, error } = await db.from('library_articles').select('id, content, compose_batch_id, status, source, license_class, copyright_safe_in_kr, display_only').in('id', ids.slice(i, i + 200))
+  if (error) throw new Error(`다시 읽기: ${error.message}`)
+  back.push(...data)
+}
+const want = new Map(rows.map((r) => [r.library_article.id, r.library_article]))
+const bad = back.filter((b) => sha256(b.content) !== sha256(want.get(b.id).content) || b.compose_batch_id !== batchId || b.status !== 'queued' || b.source !== 'original' || b.license_class !== 'cc0' || b.display_only)
+console.log(`확인 — 넣은 ${inserted} · 다시 읽음 ${back.length} · 어긋남 ${bad.length}`)
+if (back.length !== inserted || bad.length) process.exit(1)
