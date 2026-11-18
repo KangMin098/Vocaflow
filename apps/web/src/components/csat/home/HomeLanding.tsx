@@ -25,6 +25,7 @@ import { mapReturnQuery, type MapReturnCtx } from '@/lib/csat/map-return'
 import { MapPreparing } from '../diagnosis/map/MapPreparing'
 import styles from '../space/space.module.css'
 import { ContinueCard } from './ContinueCard'
+import { GoalEntryMapNote } from './GoalEntry'
 import { CsatRail } from './CsatRail'
 import home from './home.module.css'
 import l from './home-landing.module.css'
@@ -278,6 +279,8 @@ export function HomeLanding({
 
           {/* ② 핵심 학습 지도 */}
           <section className={l.map} aria-label="학습 지도" data-testid="home-map" data-map={map}>
+            {/* 두 지도를 둘 다 둔다(SWITCH_PLAN §5 #2 ㉠) — 스위치가 켜졌을 때만 어느 지도가 무엇인지 한 줄 + 「목표까지」(S45) */}
+            <GoalEntryMapNote />
             {(map === 'ok' || map === 'withheld') && mapSlot ? (
               mapSlot
             ) : map === 'preparing' ? (
