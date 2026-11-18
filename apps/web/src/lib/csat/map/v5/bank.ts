@@ -7,7 +7,7 @@
 //     그래서 화면은 「이 칸에 맞춘 것으로 추정한 교재예요」 라고 말한다(문항의 응답 통계로 잰 단계가 아니다).
 //   · 품목의 풀이는 칸 상태 · 판정에 들어가지 않는다 — 여기 값은 계획의 실행 면(「이번 주에 할 것」 · 꼭지 완료 수)에만 쓴다.
 
-import { parseCell, taskOfType, typeMeanLevel, type Basis, type CellId } from './definition'
+import { basisTypeMeanLevel, parseCell, taskOfType, typeMeanLevel, type Basis, type CellId } from './definition'
 import mixData from './cell-type-mix.data.json'
 import type { PlanLine } from './plan'
 
@@ -25,11 +25,18 @@ export const FACTORY_TYPE_LABEL: Readonly<Record<string, string>> = {
 export const typeLabel = (t: string) => FACTORY_TYPE_LABEL[t] ?? t
 export const PASSAGE_BAND_LABEL: Readonly<Record<string, string>> = { below: '기준보다 쉬운 글', in: '기준 범위 안의 글', above: '기준보다 어려운 글' }
 
+/**
+ * 교재 맞춤에 쓰는 유형 평균표(v5-canon-1.15 · S48) — 없으면(지금 · 스위치 꺼짐) 평가원 평균. `{ basis, byBasis: true }` 이면 고1 · 고2 기준은 그 학년 학평 평균
+ * (definition.basisTypeMean · CSAT_MAP_CELL_MIX=1 일 때 서버가 정한다 · 화면은 BankView.byBasis 를 받아 같은 표로 말한다). 칸 상태 · 판정에는 쓰지 않는다.
+ */
+export interface TypeRule { basis: Basis; byBasis: true }
+const kiceLevelOf = (t: string, rule?: TypeRule | null) => (FACTORY_TYPE[t] ? (rule?.byBasis ? basisTypeMeanLevel(FACTORY_TYPE[t], rule.basis) : typeMeanLevel(FACTORY_TYPE[t], null)) : null)
+
 /** 그 칸에 닿는 공장 유형 — 과제가 같고 유형 평균 단계가 칸의 단계와 같은 것(정본 v5) */
-export function itemTypesForCell(cell: CellId): string[] {
+export function itemTypesForCell(cell: CellId, rule?: TypeRule | null): string[] {
   const p = parseCell(cell)
   if (!p) return []
-  return Object.entries(FACTORY_TYPE).filter(([, kice]) => taskOfType(kice) === p.task && typeMeanLevel(kice, null) === p.level).map(([t]) => t)
+  return Object.entries(FACTORY_TYPE).filter(([t, kice]) => taskOfType(kice) === p.task && kiceLevelOf(t, rule) === p.level).map(([t]) => t)
 }
 
 /** bank_products_for 의 한 행(꼬리표) */
@@ -52,10 +59,10 @@ export function offerOf(r: Row): BankOffer | null {
   return { id: r.id, title: r.title, basis: r.basis, mapTask: String(r.map_task ?? ''), itemTypes: types, units, lessonsPerUnit: lpu, itemsPerLesson: ipl, lessonMinutes: min, passageBand: r.passage_band, passageVlAvg: vl, edition: int(r.edition) ?? 1 }
 }
 /** 품목이 그 칸에 맞는가 — 기준 · 과제가 같고 **모든** 유형이 그 칸에 닿을 때만(하나라도 다른 단계면 그 칸의 교재가 아니다) */
-export function offerFitsCell(o: BankOffer, basis: Basis, cell: CellId): boolean {
+export function offerFitsCell(o: BankOffer, basis: Basis, cell: CellId, byBasis = false): boolean {
   const p = parseCell(cell)
   if (!p || o.basis !== basis || o.mapTask !== p.task) return false
-  const ok = new Set(itemTypesForCell(cell))
+  const ok = new Set(itemTypesForCell(cell, byBasis ? { basis, byBasis } : null))
   return o.itemTypes.every((t) => ok.has(t))
 }
 export const lessonsOf = (o: Pick<BankOffer, 'units' | 'lessonsPerUnit'>) => o.units * o.lessonsPerUnit
@@ -128,30 +135,31 @@ export interface CellOffer extends BankOffer {
 /** 칸에 한 번에 보이는 교재 수 — 나머지는 「더 보기」 */
 export const OFFERS_SHOWN = 3
 
-const levelOfFactoryType = (t: string) => (FACTORY_TYPE[t] ? typeMeanLevel(FACTORY_TYPE[t], null) : null)
+const levelOfFactoryType = (t: string, rule?: TypeRule | null) => kiceLevelOf(t, rule)
 const taskOfFactoryType = (t: string) => (FACTORY_TYPE[t] ? taskOfType(FACTORY_TYPE[t]) : null)
 
 /** 그 칸 근처(같은 과제 · 한 단계 안)에 닿는 공장 유형 — 은행 조회에 넘긴다(정확 + 이웃) */
-export function itemTypesNearCell(cell: CellId): string[] {
+export function itemTypesNearCell(cell: CellId, rule?: TypeRule | null): string[] {
   const p = parseCell(cell)
   if (!p) return []
-  return Object.keys(FACTORY_TYPE).filter((t) => { const l = levelOfFactoryType(t); return taskOfFactoryType(t) === p.task && l !== null && Math.abs(l - p.level) <= 1 })
+  return Object.keys(FACTORY_TYPE).filter((t) => { const l = levelOfFactoryType(t, rule); return taskOfFactoryType(t) === p.task && l !== null && Math.abs(l - p.level) <= 1 })
 }
 /** 한 단계 이웃 칸에만 닿는 유형(정확히 닿는 유형은 없다) — 0 일 때 「이 칸은 … 가운데 덜/더 틀리는 문항들」 */
-function neighbourTypes(cell: CellId): { easier: string[]; harder: string[] } {
+function neighbourTypes(cell: CellId, rule?: TypeRule | null): { easier: string[]; harder: string[] } {
   const p = parseCell(cell)
   if (!p) return { easier: [], harder: [] }
-  const at = (d: number) => Object.keys(FACTORY_TYPE).filter((t) => taskOfFactoryType(t) === p.task && levelOfFactoryType(t) === p.level + d)
+  const at = (d: number) => Object.keys(FACTORY_TYPE).filter((t) => taskOfFactoryType(t) === p.task && levelOfFactoryType(t, rule) === p.level + d)
   return { easier: at(-1), harder: at(1) }
 }
 
 /** 교재가 칸에 붙는 꼴 — 기준 · 과제가 다르거나 두 단계 이상 다른 유형이 들었으면 null(보이지 않음) */
-export function fitOf(o: Pick<BankOffer, 'basis' | 'mapTask' | 'itemTypes'>, basis: Basis, cell: CellId): { fit: Fit; share: number; tier: 'exact' | 'neighbor' } | null {
+export function fitOf(o: Pick<BankOffer, 'basis' | 'mapTask' | 'itemTypes'>, basis: Basis, cell: CellId, byBasis = false): { fit: Fit; share: number; tier: 'exact' | 'neighbor' } | null {
   const p = parseCell(cell)
   if (!p || o.basis !== basis || o.mapTask !== p.task || !o.itemTypes.length) return null
+  const rule: TypeRule | null = byBasis ? { basis, byBasis } : null
   const diffs: number[] = []
   for (const t of o.itemTypes) {
-    const l = levelOfFactoryType(t)
+    const l = levelOfFactoryType(t, rule)
     if (l === null || taskOfFactoryType(t) !== p.task) return null
     diffs.push(l - p.level)
   }
@@ -169,12 +177,12 @@ const BAND_ORDER = { in: 0, below: 1, above: 2 } as const
  * 한 칸에 보일 교재 — 정확 단이 있으면 그것만(다 풀었으면 그 뒤에 이웃을 「다음에 해 볼 수 있는 것」 으로) · 없으면 이웃 단(쉬운 쪽 먼저).
  * 순서: 안 푼 것 → 지문 수준이 기준 범위 안 → 판이 새 것. 화면은 앞의 셋(OFFERS_SHOWN)을 먼저 보이고 나머지는 「더 보기」.
  */
-export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, finished: ReadonlySet<string> = new Set()): CellOffer[] {
+export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, finished: ReadonlySet<string> = new Set(), byBasis = false): CellOffer[] {
   const seen = new Set<string>()
   const fitted: CellOffer[] = []
   for (const o of found) {
     if (seen.has(o.id)) continue
-    const f = fitOf(o, basis, cell)
+    const f = fitOf(o, basis, cell, byBasis)
     if (!f) continue
     seen.add(o.id)
     fitted.push({ ...o, ...f, finished: finished.has(o.id), next: false })
@@ -189,13 +197,13 @@ export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, fi
 
 const typeList = (types: string[]) => [...new Set(types)].map(typeLabel).join(' · ')
 /** 교재 곁의 말 — 붙는 꼴마다(S30 §2-3). 「딱 맞는」 · 「추천」 은 쓰지 않는다 */
-export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { band?: BandFitInfo; mix?: CellMixFit }, cell: CellId): string {
-  const says = o.mix ? `${typeFitSays(o, cell)} ${mixFitSays(o.mix)}` : typeFitSays(o, cell)
+export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { band?: BandFitInfo; mix?: CellMixFit }, cell: CellId, rule?: TypeRule | null): string {
+  const says = o.mix ? `${typeFitSays(o, cell, rule)} ${mixFitSays(o.mix)}` : typeFitSays(o, cell, rule)
   return o.band ? `${says} ${bandSays(o.band)}` : says
 }
-function typeFitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'>, cell: CellId): string {
+function typeFitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'>, cell: CellId, rule?: TypeRule | null): string {
   const p = parseCell(cell)
-  const lv = (t: string) => (p ? (levelOfFactoryType(t) ?? p.level) - p.level : 0)
+  const lv = (t: string) => (p ? (levelOfFactoryType(t, rule) ?? p.level) - p.level : 0)
   const lead = o.next ? '이 칸의 교재를 다 풀었어요. 다음에 해 볼 수 있는 것 — ' : '이 칸에 맞춘 교재는 아직 없어요. '
   if (o.fit === 'exact') return BANK_NOTE
   if (o.fit === 'harder') return `${lead}이것은 같은 과제의 한 단계 어려운 유형(${typeList(o.itemTypes)}) 교재예요. 많이 틀려도 이 칸의 상태는 바뀌지 않아요. AI 검수만 거쳤어요.`
@@ -232,17 +240,17 @@ export function newEditionSays(basis: Basis, cell: CellId, offers: readonly Pick
  * 교재 풀이는 칸 상태에 들어가지 않으므로(정본 규칙 7) 「다 풀었다」 가 「채워졌다」 가 아니라는 것도 함께 말한다.
  */
 export const allDoneOf = (offers: readonly Pick<CellOffer, 'finished' | 'next'>[]) => offers.length > 0 && offers.every((o) => o.finished) && !offers.some((o) => o.next)
-export function allDoneSays(cell: CellId, itemsPerWeek: number): string {
-  const exact = itemTypesForCell(cell)
+export function allDoneSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule | null): string {
+  const exact = itemTypesForCell(cell, rule)
   const what = exact.length ? `이 칸의 유형(${typeList(exact)})을` : '이 칸의 기출을'
   return `이 칸의 교재를 다 풀었어요. 다음 교재는 아직 없어요 — 「교재 빼기」 를 누르면 이 줄은 앱 밖에서 ${what} 주 ${itemsPerWeek}문항 연습하는 줄로 이어 가요. 칸이 채워졌는지는 다음 응답지로 봐요.`
 }
 
-export function noOfferSays(cell: CellId, itemsPerWeek: number): string {
-  const exact = itemTypesForCell(cell)
+export function noOfferSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule | null): string {
+  const exact = itemTypesForCell(cell, rule)
   const head = '이 칸에 맞는 교재가 아직 없어요.'
   if (exact.length) return `${head} 앱 밖에서 이 칸의 유형(${typeList(exact)})을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
-  const { easier, harder } = neighbourTypes(cell)
+  const { easier, harder } = neighbourTypes(cell, rule)
   const fact = harder.length ? ` 이 칸은 ${typeList(harder)} 가운데 덜 틀리는 문항들이에요.` : easier.length ? ` 이 칸은 ${typeList(easier)} 가운데 더 틀리는 문항들이에요.` : ''
   return `${head}${fact} 앱 밖에서 이 칸의 기출을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
 }

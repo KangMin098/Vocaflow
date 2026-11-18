@@ -79,7 +79,7 @@ test('고3 · 수능 기준만 — 기준 고르기 · 학평 문항 링크가 �
   await expect(analyze.getByTestId('analyze-item-none').first()).toContainText('학력평가 문항 화면은 아직 열지 않았어요')
 
   // 첫 응답지 안내
-  await expect(page.getByTestId('gap-first-sheet')).toContainText('응답지 한 장으로는 대부분 확인할 칸이에요 — 두세 장 넣으면 약한 칸이 가려져요.')
+  await expect(page.getByTestId('gap-first-sheet')).toContainText('응답지 한 장으로는 대부분 확인할 칸이에요 — 두세 장을 넣으면 약한 칸이 가려져요.')
   const axe = await new AxeBuilder({ page }).include('[data-testid="basis-bar"]').include('[data-testid="analyze"]').include('[data-testid="gap"]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
   expect(axe.violations.map((v) => `${v.id}(${v.impact}) ×${v.nodes.length}`)).toEqual([])
   if (SHOTS) { await page.getByTestId('basis-bar').screenshot({ path: `${SHOTS}/s41-basis.png` }); await analyze.screenshot({ path: `${SHOTS}/s41-analyze.png` }) }
