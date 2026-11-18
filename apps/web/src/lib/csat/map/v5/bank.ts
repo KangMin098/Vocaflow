@@ -9,17 +9,21 @@
 
 import { basisTypeMeanLevel, parseCell, taskOfType, typeMeanLevel, type Basis, type CellId } from './definition'
 import mixData from './cell-type-mix.data.json'
+import type { EditionNote } from './edition'
 import type { PlanLine } from './plan'
 
 /** 공장 문항 유형(csat_dcp_items.type) → 평가원 유형 id(TYPE_TABLE 의 키) */
 export const FACTORY_TYPE: Readonly<Record<string, string>> = {
   purpose: 'R-PURPOSE', mood: 'R-MOOD', refer: 'R-REFER', irrelevant: 'R-IRRELEVANT',
+  // 내용 일치(S49 · 작업 A S47 의 원장 길) — 평가원 유형 R-FACT(선지-본문 대응 E2). 어휘 `vocab_choice` 는 아직 넣지 않는다:
+  // 꼭지 화면(dcp-parse · 교재용 유형)과 채점 함수(bank_grade_item)가 그 유형을 받지 않아, 열면 문항 없는 꼭지가 된다(작업 A 에 넘김)
+  content_match: 'R-FACT',
   claim: 'R-CLAIM', main_point: 'R-GIST', topic: 'R-TOPIC', title: 'R-TITLE', summary: 'R-SUMMARY',
   order: 'R-ORDER', insert: 'R-INSERT', vocab: 'R-VOCAB', grammar: 'R-GRAMMAR', blank: 'R-BLANK', implication: 'R-IMPLY',
 }
 /** 화면에 쓰는 유형 이름 */
 export const FACTORY_TYPE_LABEL: Readonly<Record<string, string>> = {
-  purpose: '목적', mood: '심경', refer: '지칭', irrelevant: '무관한 문장', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
+  purpose: '목적', mood: '심경', refer: '지칭', irrelevant: '무관한 문장', content_match: '내용 일치', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
   summary: '요약', order: '순서', insert: '문장 넣기', vocab: '어휘', grammar: '어법', blank: '빈칸', implication: '함축',
 }
 export const typeLabel = (t: string) => FACTORY_TYPE_LABEL[t] ?? t
@@ -69,9 +73,18 @@ export const lessonsOf = (o: Pick<BankOffer, 'units' | 'lessonsPerUnit'>) => o.u
 export const itemsOf = (o: Pick<BankOffer, 'units' | 'lessonsPerUnit' | 'itemsPerLesson'>) => o.units * o.lessonsPerUnit * o.itemsPerLesson
 
 /** 차례 한 줄(bank_product_outline) 과 그 꼭지의 내 진행(bank_progress)을 합친 것 */
-export interface LessonRow { lessonId: string; unitNo: number; lessonNo: number; itemType: string; estMinutes: number; items: number; done: boolean; correct: number; attempted: number; lastAt: string | null }
+export interface LessonRow {
+  lessonId: string; unitNo: number; lessonNo: number; itemType: string; estMinutes: number; items: number; done: boolean; correct: number; attempted: number; lastAt: string | null
+  /** 닫힌 판의 꼭지(S49) — 차례 함수가 닫힌 판을 내주지 않아 내 진행으로만 안다. 마친 기록은 세고, 지금은 열 수 없다 */
+  closed?: true
+}
 export function lessonRowsOf(outline: Row[], progress: Row[]): LessonRow[] {
   const prog = new Map(progress.filter((p) => typeof p.lesson_id === 'string').map((p) => [p.lesson_id as string, p]))
+  // 차례가 비었는데 내 진행이 있다 = 닫힌 판(bank_progress 는 판 상태를 보지 않는다) — 마친 꼭지가 계획 진행에서 사라지지 않게 진행으로 꼭지를 세운다
+  if (!outline.length && prog.size) return [...prog.values()].filter((p) => UUID.test(p.lesson_id as string)).map((p): LessonRow => ({
+    lessonId: p.lesson_id as string, unitNo: int(p.unit_no) ?? 0, lessonNo: int(p.lesson_no) ?? 0, itemType: '', estMinutes: 0, items: 0,
+    done: p.done === true, correct: int(p.correct) ?? 0, attempted: int(p.attempted) ?? 0, lastAt: typeof p.last_at === 'string' ? p.last_at : null, closed: true,
+  })).sort((a, b) => a.unitNo - b.unitNo || a.lessonNo - b.lessonNo)
   return outline.filter((o) => typeof o.lesson_id === 'string' && UUID.test(o.lesson_id as string)).map((o) => {
     const p = prog.get(o.lesson_id as string)
     return {
@@ -85,13 +98,15 @@ export const lessonsDoneOf = (cell: CellId, rows: LessonRow[]): { cell: CellId; 
 
 /** 「이번 주에 할 것」 한 줄 */
 export type WeekTask =
-  | { kind: 'bank'; cell: CellId; productId: string; title: string; perWeek: number; doneThisWeek: number; next: LessonRow[]; total: number; finished: number }
+  | { kind: 'bank'; cell: CellId; productId: string; title: string; perWeek: number; doneThisWeek: number; next: LessonRow[]; total: number; finished: number
+      /** 새 판(S49) — moved 새 판으로 이었다 · kept 하던 판을 끝까지 · waiting 하던 판이 닫혀 남은 꼭지를 아직 못 연다. 없으면 키도 없다 */
+      edition?: 'moved' | 'kept' | 'waiting' }
   | { kind: 'outside'; cell: CellId; itemsPerWeek: number }
 /**
  * 이번 주 계획 칸마다 할 것 — 품목을 놓은 줄은 다음 꼭지(이번 주에 남은 수만큼) · 아닌 줄은 「앱 밖에서 — 유형 · 문항 수」.
  * 듣기 칸도 앱 밖이다. 품목이 놓인 줄이 하나도 없으면 null(화면이 지금과 같다)
  */
-export function weekTasksOf(lines: PlanLine[], progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null, lessons: Record<string, LessonRow[]>): WeekTask[] | null {
+export function weekTasksOf(lines: PlanLine[], progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null, lessons: Record<string, LessonRow[]>, editions: readonly EditionNote[] = []): WeekTask[] | null {
   if (!progress || !lines.some((l) => l.material === 'bank_product' && l.product && !l.closed)) return null
   return progress.cells.map((c): WeekTask => {
     const line = lines.find((l) => l.cell === c.cell)
@@ -99,7 +114,11 @@ export function weekTasksOf(lines: PlanLine[], progress: { cells: { cell: CellId
       const rows = lessons[line.product.id] ?? []
       const doneThisWeek = c.lessons?.done ?? 0
       const left = Math.max(0, line.product.lessonsPerWeek - doneThisWeek)
-      return { kind: 'bank', cell: c.cell, productId: line.product.id, title: line.product.title, perWeek: line.product.lessonsPerWeek, doneThisWeek, next: rows.filter((r) => !r.done).slice(0, left), total: rows.length, finished: rows.filter((r) => r.done).length }
+      const note = editions.find((n) => n.cell === c.cell && (n.kind === 'moved' ? n.to : n.productId) === line.product!.id)
+      // 하던 판의 꼭지를 모두 마쳤으면 알릴 것이 없다(새 판은 계획 줄의 교재 목록에 보인다)
+      const allDone = rows.length > 0 && rows.every((r) => r.done)
+      const edition = !note ? null : note.kind === 'moved' ? 'moved' : allDone ? null : rows.every((r) => r.closed) ? 'waiting' : 'kept'
+      return { kind: 'bank', cell: c.cell, productId: line.product.id, title: line.product.title, perWeek: line.product.lessonsPerWeek, doneThisWeek, next: rows.filter((r) => !r.done && !r.closed).slice(0, left), total: rows.length, finished: rows.filter((r) => r.done).length, ...(edition ? { edition } : {}) }
     }
     return { kind: 'outside', cell: c.cell, itemsPerWeek: line?.itemsPerWeek ?? 0 }
   })
@@ -224,10 +243,11 @@ export const weeksAtBase = (o: Pick<BankOffer, 'units' | 'lessonsPerUnit'>, perW
  * 같은 칸의 새 판을 작업 A 가 만들고 있는 칸(S46 §1-4 · `_f/B_EVAL_LOOP.md` §3 의 17권 — 2026-11-18). 여기 있는 칸에서만 「새 판 준비 중」 이라고 말한다
  * — 만들지 않는 칸에 「준비 중」 을 약속하지 않는다(S37). 새 판이 열리면 그 칸은 이 목록에서 뺀다(열린 교재가 목록에 보이므로 말이 겹치지 않게).
  */
+// S49: 새 판이 열린 칸을 뺐다 — 고1 R3-D2(2권째 0e7b8b3b) · 고2 R3-D3(제목 · 요약 54a82af3) · 고3 · 수능 R3-D2(2권째 c8eae1a2) · R4-D3(함축 16e9bfcd)
 export const NEW_EDITION_CELLS: Record<Basis, readonly CellId[]> = {
-  g1: ['R3-D2', 'R3-D1', 'R4-D2'],
-  g2: ['R3-D3', 'R2-D3', 'R2-D2', 'E2-D1', 'E2-D2', 'V2-D3', 'R5-D1'],
-  kice3: ['R3-D2', 'R3-D1', 'R4-D3', 'R2-D3', 'E2-D1', 'V2-D3', 'R5-D1'],
+  g1: ['R3-D1', 'R4-D2'],
+  g2: ['R2-D3', 'R2-D2', 'E2-D1', 'E2-D2', 'V2-D3', 'R5-D1'],
+  kice3: ['R3-D1', 'R2-D3', 'E2-D1', 'V2-D3', 'R5-D1'],
 }
 /** 그 칸의 교재를 다 풀었고(한 권 이상 끝남 · 아직 안 푼 교재 없음) 작업 A 가 새 판을 만드는 칸일 때만 그 사실 한 줄 */
 export function newEditionSays(basis: Basis, cell: CellId, offers: readonly Pick<CellOffer, 'finished'>[]): string | null {
