@@ -176,6 +176,14 @@ describe('유형별 조건', () => {
     expect(checkDrainItem(ok, 'summary', 5).ok).toBe(true)
   })
 
+  it('내용 일치는 선지마다 지문에 그대로 있는 근거 줄이 있어야 한다(S47)', () => {
+    const ev = ['word0 word1 word2', 'word3 word4 word5', 'word6 word7 word8', 'word9 word10 word11', 'word12 word13 word14']
+    expect(checkDrainItem(base(), 'content_match', 5).ok).toBe(false)
+    expect(checkDrainItem(base({ evidence: ev }), 'content_match', 5).ok).toBe(true)
+    expect(checkDrainItem(base({ evidence: [...ev.slice(0, 4), 'not in the passage'] }), 'content_match', 5).reason).toMatch(/⑤ 의 근거 줄/)
+    expect(checkDrainItem(base({ evidence: [...ev.slice(0, 4), 'word12'] }), 'content_match', 5).ok).toBe(false)
+  })
+
   it('함의 유형은 밑줄 구절이 지문에 그대로 있어야 한다', () => {
     expect(checkDrainItem(base({ underline: '없는 구절' }), 'implication', 5).ok).toBe(false)
     expect(checkDrainItem(base({ underline: 'word0 word1' }), 'implication', 5).ok).toBe(true)
