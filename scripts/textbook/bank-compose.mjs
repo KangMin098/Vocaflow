@@ -23,6 +23,8 @@
 
 import { arg, flag, gate, readJson, selectIn, serviceDb } from './_bank.mjs'
 
+const { LEDGER_GENRE_EXCLUDED_TYPES: LEDGER_GENRE_EXCLUDED } = await import(new URL('../../packages/library-pipeline/src/textbook/ledger-line.ts', import.meta.url).href)
+
 const specPath = arg('spec')
 if (!specPath) {
   console.error('--spec <자리 명세 JSON> 이 필요하다')
@@ -51,10 +53,12 @@ const { data: bankAll, error } = await db.from('bank_item').select('item_id, sou
 if (error) throw new Error('bank_item: ' + error.message)
 const BASIS_BAND = { g1: 'hak1', g2: 'hak2', kice3: 'top' }[spec.basis]
 const itemBand = new Map()
+const itemGenre = new Map()
 if (spec.band_rule) {
   if (!BASIS_BAND) throw new Error(`띠 길: 기준 ${spec.basis} 의 띠가 없다`)
   const sids = [...new Set(bankAll.map((b) => b.review_summary?.source?.span_id).filter(Boolean))]
-  const spanRows = new Map((await selectIn(db, 'source_ledger_span', 'id, span_content_sha256', 'id', sids)).map((r) => [r.id, r]))
+  const spanRows = new Map((await selectIn(db, 'source_ledger_span', 'id, span_content_sha256, genre', 'id', sids)).map((r) => [r.id, r]))
+  for (const b of bankAll) { const g = spanRows.get(b.review_summary?.source?.span_id)?.genre; if (g) itemGenre.set(b.item_id, g) }
   const bandRows = (await selectIn(db, 'source_ledger_span_band', 'span_id, ruler_version, span_content_sha256, exam_band, band_fit', 'span_id', sids)).filter((r) => r.ruler_version === (spec.band_ruler ?? 'exam-band-2.1') && spanRows.get(r.span_id)?.span_content_sha256 === r.span_content_sha256)
   const bySpan = new Map(bandRows.map((r) => [r.span_id, r]))
   const fromFile = spec.item_bands_file ? readJson(spec.item_bands_file) : {}
@@ -83,6 +87,8 @@ for (const b of bank) {
   if (!current) continue
   const it = items.get(b.item_id)
   if (!it || !spec.unit_types.includes(it.type)) continue
+  // 띠 길(S48): 편지 · 안내문 구간의 주제 · 요지 · 제목 · 요약 문항은 싣지 않는다(S42 갈래 거름 — 거름 전에 만든 옛 문항도)
+  if (spec.band_rule && LEDGER_GENRE_EXCLUDED[itemGenre.get(b.item_id)]?.includes(it.type)) continue
   const { data: digest, error: ed } = await db.rpc('bank_item_digest', { p_payload: it.payload, p_answer_key: it.answer_key })
   if (ed) throw new Error('bank_item_digest: ' + ed.message)
   candidates.push({ item_id: b.item_id, type: it.type, article_id: b.source_article_id, digest, // 낱말 수준: 원장 길의 문항은 구간의 낱말 평균(원장 mean_v — 범위를 정할 때 쓴 것과 같은 계산), 그 밖은 글의 weighted_avg.
