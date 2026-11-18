@@ -119,6 +119,8 @@ export interface CellOffer extends BankOffer {
   finished: boolean
   /** 그 칸의 교재를 다 푼 뒤 「다음에 해 볼 수 있는 것」 으로 보이는 이웃 */
   next: boolean
+  /** 지문의 실제 시험 띠가 이 기준에 맞는가(S45 §3 · CSAT_MAP_BAND_FIT=1 이고 띠 값이 충분할 때만 있다 — 없으면 키도 없다) */
+  band?: BandFitInfo
 }
 /** 칸에 한 번에 보이는 교재 수 — 나머지는 「더 보기」 */
 export const OFFERS_SHOWN = 3
@@ -184,7 +186,11 @@ export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, fi
 
 const typeList = (types: string[]) => [...new Set(types)].map(typeLabel).join(' · ')
 /** 교재 곁의 말 — 붙는 꼴마다(S30 §2-3). 「딱 맞는」 · 「추천」 은 쓰지 않는다 */
-export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'>, cell: CellId): string {
+export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { band?: BandFitInfo }, cell: CellId): string {
+  const says = typeFitSays(o, cell)
+  return o.band ? `${says} ${bandSays(o.band)}` : says
+}
+function typeFitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'>, cell: CellId): string {
   const p = parseCell(cell)
   const lv = (t: string) => (p ? (levelOfFactoryType(t) ?? p.level) - p.level : 0)
   const lead = o.next ? '이 칸의 교재를 다 풀었어요. 다음에 해 볼 수 있는 것 — ' : '이 칸에 맞춘 교재는 아직 없어요. '
@@ -203,6 +209,17 @@ export const weeksAtBase = (o: Pick<BankOffer, 'units' | 'lessonsPerUnit'>, perW
  * 그 칸에 보일 교재가 없을 때의 말(S30 §3-1) — 지어내지 않는다: 없다고 말하고 대신 할 것을 말한다.
  * 유형 이름은 그 칸에 평균으로 닿는 유형이 있을 때만 쓴다. 정확히 닿는 유형이 없는 칸은 이웃 유형의 사실만 말한다.
  */
+/**
+ * 그 칸의 교재를 모두 풀었고 다음에 해 볼 교재(이웃)도 없을 때(S45 · 평가 고리 ④) — 막다른 길이 아니라 다음 길을 말한다.
+ * 교재 풀이는 칸 상태에 들어가지 않으므로(정본 규칙 7) 「다 풀었다」 가 「채워졌다」 가 아니라는 것도 함께 말한다.
+ */
+export const allDoneOf = (offers: readonly Pick<CellOffer, 'finished' | 'next'>[]) => offers.length > 0 && offers.every((o) => o.finished) && !offers.some((o) => o.next)
+export function allDoneSays(cell: CellId, itemsPerWeek: number): string {
+  const exact = itemTypesForCell(cell)
+  const what = exact.length ? `이 칸의 유형(${typeList(exact)})을` : '이 칸의 기출을'
+  return `이 칸의 교재를 다 풀었어요. 다음 교재는 아직 없어요 — 「교재 빼기」 를 누르면 이 줄은 앱 밖에서 ${what} 주 ${itemsPerWeek}문항 연습하는 줄로 이어 가요. 칸이 채워졌는지는 다음 응답지로 봐요.`
+}
+
 export function noOfferSays(cell: CellId, itemsPerWeek: number): string {
   const exact = itemTypesForCell(cell)
   const head = '이 칸에 맞는 교재가 아직 없어요.'
@@ -210,4 +227,93 @@ export function noOfferSays(cell: CellId, itemsPerWeek: number): string {
   const { easier, harder } = neighbourTypes(cell)
   const fact = harder.length ? ` 이 칸은 ${typeList(harder)} 가운데 덜 틀리는 문항들이에요.` : easier.length ? ` 이 칸은 ${typeList(easier)} 가운데 더 틀리는 문항들이에요.` : ''
   return `${head}${fact} 앱 밖에서 이 칸의 기출을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
+}
+
+// ── 띠 맞춤(S45 §3 · CSAT_MAP_BAND_FIT=1 일 때만 · engine.ts bandFitOn) ─────────────────────────────
+// 교재 지문마다 작업 A 의 「실제 시험 띠」(source_ledger_span_band · 잣대 exam-band-2.1)를 읽어, 그 분포가 학습자 기준의 띠에 맞는지 말한다.
+// 붙는 꼴(fit · 유형 단계)과 따로다 — 교재를 고르는 규칙 B · 칸 상태 · 판정에 들어가지 않고 곁의 말에만 덧붙는다.
+// 띠 값이 없거나 적은 교재(띠를 잰 지문이 절반 미만)는 아무 말도 더하지 않는다(지금 그대로).
+
+/** 실제 시험 띠 — 낮은 것부터. below = 고1 학평보다 쉬움 · top = 고3 학평 · 평가원 모의 · 수능 띠 · above = 수능보다 어려움 */
+export type ExamBand = 'below' | 'hak1' | 'hak2' | 'top' | 'above'
+export const EXAM_BANDS: readonly ExamBand[] = ['below', 'hak1', 'hak2', 'top', 'above']
+/**
+ * 기준 → 그 기준의 시험 띠. 출처: 띠 표 제안 원문(`_g/census/out/exam-band/PROPOSAL_ledger_band.sql` 29행 ·
+ * 표 정의 `supabase/migrations/20261118150000_source_ledger_span_band.sql` 의 근거) — 「LEDGER_LEVEL_FOR_BASIS 대신 { g1:'hak1', g2:'hak2', kice3:'top' } 를 이 표의 exam_band 로 본다」.
+ * 같은 원문 11행: top = 고3·수능 띠(고3 학평 · 평가원 모의 · 수능).
+ */
+export const BAND_OF_BASIS: Readonly<Record<Basis, ExamBand>> = { g1: 'hak1', g2: 'hak2', kice3: 'top' }
+const BAND_RANK: Record<ExamBand, number> = { below: 0, hak1: 1, hak2: 2, top: 3, above: 4 }
+/** 이 몫 이상의 지문에 띠 값이 있어야 말한다 */
+export const BAND_MIN_COVERAGE = 0.5
+
+/** same 이 기준에 맞음 · lower 한 단계 아래 · higher 한 단계 위 · spread 한쪽으로 모이지 않음 */
+export type BandFit = 'same' | 'lower' | 'higher' | 'spread'
+export interface BandFitInfo {
+  fit: BandFit
+  /** 교재의 지문(문항) 수 · 그 가운데 띠를 잰 수 */
+  total: number; banded: number
+  /** 잰 지문 가운데 기준 띠 · 그보다 아래 · 위 */
+  same: number; lower: number; higher: number
+}
+/** 품목 하나의 띠 세기 — 띠 값이 없는 지문은 none */
+export interface ProductBandCount { total: number; bands: Partial<Record<ExamBand, number>> }
+
+/**
+ * 띠 분포 → 이 기준에 맞는가(순수). 잰 지문이 절반 미만이면 null(말하지 않음).
+ * 잰 지문의 절반 이상이 기준 띠면 same · 아니면 한 단계 아래 띠가 절반 이상이면 lower · 한 단계 위면 higher · 그 밖은 spread.
+ */
+export function bandFitOf(count: ProductBandCount, basis: Basis): BandFitInfo | null {
+  const target = BAND_RANK[BAND_OF_BASIS[basis]]
+  let banded = 0, same = 0, lower = 0, higher = 0, below1 = 0, above1 = 0
+  for (const b of EXAM_BANDS) {
+    const n = count.bands[b] ?? 0
+    if (!Number.isInteger(n) || n <= 0) continue
+    const d = BAND_RANK[b] - target
+    banded += n
+    if (d === 0) same += n
+    else if (d < 0) { lower += n; if (d === -1) below1 += n }
+    else { higher += n; if (d === 1) above1 += n }
+  }
+  const total = Math.max(count.total, banded)
+  if (banded === 0 || banded < total * BAND_MIN_COVERAGE) return null
+  const fit: BandFit = same * 2 >= banded ? 'same' : below1 * 2 >= banded ? 'lower' : above1 * 2 >= banded ? 'higher' : 'spread'
+  return { fit, total, banded, same, lower, higher }
+}
+
+/** 띠의 말 — 짧게. 잰 지문 수를 함께 밝힌다 */
+export function bandSays(b: BandFitInfo): string {
+  const of = `(지문 ${b.total}편 가운데 ${b.banded}편을 잰 값)`
+  if (b.fit === 'same') return `지문은 이 기준의 시험 수준에 맞아요${of}.`
+  if (b.fit === 'lower') return `지문은 이 기준보다 한 단계 아래 시험 수준이에요${of}.`
+  if (b.fit === 'higher') return `지문은 이 기준보다 한 단계 위 시험 수준이에요${of}.`
+  return `지문의 시험 수준이 고르지 않아요 — 이 기준 ${b.same}편 · 아래 ${b.lower}편 · 위 ${b.higher}편${of}.`
+}
+
+/** bank_product_bands 의 행(product_id · exam_band(없으면 null) · n) → 품목별 세기. 꼴이 맞지 않는 행은 버린다 */
+export function productBandCountsOf(rows: Row[]): Record<string, ProductBandCount> {
+  const out: Record<string, ProductBandCount> = {}
+  for (const r of rows) {
+    const n = int(r.n)
+    if (typeof r.product_id !== 'string' || !UUID.test(r.product_id) || !n || n < 0) continue
+    const band = r.exam_band
+    if (band !== null && band !== undefined && !(EXAM_BANDS as readonly unknown[]).includes(band)) continue
+    const c = (out[r.product_id] ??= { total: 0, bands: {} })
+    c.total += n
+    if (band) c.bands[band as ExamBand] = (c.bands[band as ExamBand] ?? 0) + n
+  }
+  return out
+}
+
+/** 칸마다의 교재에 띠 맞춤을 붙인다(순수). 말할 것이 없는 교재는 그대로(키도 붙이지 않는다) */
+export function withBandFit(offers: Record<string, CellOffer[]>, counts: Record<string, ProductBandCount>, basis: Basis): Record<string, CellOffer[]> {
+  const out: Record<string, CellOffer[]> = {}
+  for (const [cell, xs] of Object.entries(offers)) {
+    out[cell] = xs.map((o) => {
+      const c = counts[o.id]
+      const band = c ? bandFitOf(c, basis) : null
+      return band ? { ...o, band } : o
+    })
+  }
+  return out
 }

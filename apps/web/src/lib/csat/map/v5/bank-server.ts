@@ -11,8 +11,9 @@ import { parseItem } from '@/lib/learner/dcp-parse'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
 
-import { fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, weekTasksOf, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
+import { fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, weekTasksOf, withBandFit, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
 import { parseCell, type Basis, type CellId } from './definition'
+import { bandFitOn } from './engine'
 import type { PlanLine } from './plan'
 
 type Row = Record<string, unknown>
@@ -86,7 +87,7 @@ export async function verifyPick(db: SupabaseClient, basis: Basis, cell: CellId,
 export interface BankView { offers: Record<string, CellOffer[]>; week: WeekTask[] | null; lessons: Record<string, LessonRow[]> }
 export const EMPTY_BANK: BankView = { offers: {}, week: null, lessons: {} }
 
-export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null }): Promise<BankView> {
+export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null }, env: Record<string, string | undefined> = process.env): Promise<BankView> {
   if (!db) return EMPTY_BANK
   const open = view.lines.filter((l) => !l.closed)
   // 교재 진행은 먼저 읽는다 — 다 푼 교재는 맨 뒤로 가고, 그 칸의 교재를 다 풀었으면 이웃을 「다음에 해 볼 수 있는 것」 으로 보인다(규칙 B)
@@ -103,7 +104,23 @@ export async function loadBankView(db: SupabaseClient | null, basis: Basis, view
     if (shown.length) offers[l.cell] = shown
   }
   // 위에서 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽었다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
-  return { offers, week: weekTasksOf(view.lines, view.progress, lessons), lessons }
+  return { offers: bandFitOn(env) ? await withBands(db, offers, basis) : offers, week: weekTasksOf(view.lines, view.progress, lessons), lessons }
+}
+
+/**
+ * 띠 맞춤(S45 §3 · CSAT_MAP_BAND_FIT=1 일 때만) — 보이는 교재의 지문 띠 분포를 bank_product_bands 로 읽어 곁의 말에 붙인다.
+ * 띠 표(source_ledger_span_band)는 서비스 키만 읽으므로 학습자 세션은 그 함수로만 닿는다(읽기만). 함수가 없거나 읽기에 실패하면 교재 목록을 그대로 둔다 — 띠는 덧붙이는 말이라 화면을 막지 않는다.
+ */
+async function withBands(db: SupabaseClient, offers: Record<string, CellOffer[]>, basis: Basis): Promise<Record<string, CellOffer[]>> {
+  const ids = [...new Set(Object.values(offers).flat().map((o) => o.id))]
+  if (!ids.length) return offers
+  try {
+    const { data, error } = (await db.rpc('bank_product_bands', { p_product_ids: ids })) as RpcOut
+    if (error || !Array.isArray(data)) return offers
+    return withBandFit(offers, productBandCountsOf(data as Row[]), basis)
+  } catch {
+    return offers
+  }
 }
 
 const uuidOf = (v: unknown, what: string): string => {

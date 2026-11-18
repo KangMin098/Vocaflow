@@ -19,3 +19,11 @@ export const isV5 = (env?: Record<string, string | undefined>) => mapEngine(env)
  */
 export const KICE3_ONLY_ENV = 'CSAT_GOAL_KICE3_ONLY' as const
 export const kice3Only = (env: Record<string, string | undefined> = process.env) => env[KICE3_ONLY_ENV] === '1'
+
+/**
+ * 「띠 맞춤」(S45 §3 · 기본 꺼짐). 서버 환경 변수 CSAT_MAP_BAND_FIT=1 일 때만 켜진다 — 시험 밖에서 켜지 않는다(공개 결정 전).
+ * 켜면: 칸에 보이는 교재마다 지문의 실제 시험 띠(source_ledger_span_band · exam-band-2.1) 분포를 읽어 「이 기준에 맞음 / 한 단계 아래 · 위」 를 교재 곁의 말에 덧붙인다.
+ * 띠 값이 없거나 적은(지문 절반 미만) 교재 · 읽기 실패는 지금 그대로다. 교재를 고르는 규칙(규칙 B) · 칸 상태는 바뀌지 않는다.
+ */
+export const BAND_FIT_ENV = 'CSAT_MAP_BAND_FIT' as const
+export const bandFitOn = (env: Record<string, string | undefined> = process.env) => env[BAND_FIT_ENV] === '1'
