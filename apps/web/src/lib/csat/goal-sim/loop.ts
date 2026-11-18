@@ -47,6 +47,8 @@ export interface RunInput {
   policy?: CheckPolicy
   /** S39 §1-5 · S-6 안: weakOnly = 「자료 부족」 칸은 연습 줄에서 빼고(확인할 칸) 흔들림 · 비어 있음 칸만 연습한다(합성 학습자의 선택으로 흉내) */
   gapRule?: 'all' | 'weakOnly'
+  /** LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값 · 없으면 now) */
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable'
 }
 
 export interface PointedCell { cell: CellId; state: string; n: number; trueP: number | null; trulyWeak: boolean | null; unstable: boolean }
@@ -141,7 +143,7 @@ export function runLearner(input: RunInput): RunResult {
   const flag = (code: FlagCode, round: number, detail: string) => flags.push({ code, round, detail })
   const view = (day: number, draft?: ComposeInput['draft']): GoalReachView => composeGoalReach({
     basis: criterion.basis, frozen, draft, asOf: at(day, 12), goal, records, scores, choices, dailyBasics: false, planAsOf, methodHistory,
-    exams: [...input.catalog], takenExamIds: taken, done, decided,
+    exams: [...input.catalog], takenExamIds: taken, done, decided, reachRule: input.reachRule,
   })
   const save = (day: number, draft?: ComposeInput['draft']) => { const x = view(day, draft); if (x.alloc) frozen = { savedAt: at(day, 12), goalVersionId: null, lines: x.lines, alloc: x.alloc } }
   const sit = (exam: SimExam, day: number) => {

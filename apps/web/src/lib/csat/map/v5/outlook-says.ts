@@ -9,7 +9,7 @@
 //   S-8 실제 점수가 이미 목표 등급보다 높다 — 그 사실을 말한다
 
 import type { GoalReachView } from './compose'
-import { marginCells, type Grade } from './definition'
+import { marginCells, type CellId, type Grade } from './definition'
 import { BASELINE } from './plan'
 
 /** 전망 규칙의 「채울 칸이 없음」 사유(check.ts outlook 의 문구) — 이 문장을 다른 말로 바꿔 보여 줄 때 찾는다 */
@@ -71,6 +71,16 @@ export function scoreMetCellsLeftSays(v: GoalReachView, targetGrade: Grade | nul
   if (v.stage !== 'ready' || targetGrade === null || v.reached.scoreMet !== true || v.reached.cellsMet || !v.gap || v.gap.order.length === 0) return null
   const left = v.gap.order.length
   return `최근 실제 시험 점수는 목표 등급(${targetGrade}등급)에 닿았어요. 다만 그 등급을 안정적으로 받으려면 채울 칸이 ${left}개 남았어요 — 칸은 다음 응답지로 하나씩 확인해요.`
+}
+
+/**
+ * LONG_B 3단계(스위치 CSAT_MAP_REACH_RULE=judgeable 일 때만 gap.unjudgeable 이 있다) — 응답지로 확인할 수 없는 칸을 정직하게 말한다.
+ * 「다음 응답지로 확인해요」 라고 약속하지 않는다: 그 칸은 시험마다 문항이 거의 없어 응답지 6장을 모아도 3문항이 안 된다.
+ */
+export function unjudgeableSays(v: GoalReachView, name: (cell: CellId) => string): string | null {
+  const cells = v.gap?.unjudgeable ?? []
+  if (v.stage !== 'ready' || cells.length === 0) return null
+  return `${cells.map(name).join(' · ')} 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.`
 }
 
 /** S-8 — 실제 점수의 등급이 이미 목표보다 높을 때 목표 줄에 붙이는 말(아니면 null) */
