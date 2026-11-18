@@ -1,7 +1,8 @@
 // apps/web/src/lib/csat/map/v5/gap.ts
 //
 // 격차(설계서 §2③ · 정본 §1-3) — 필요 수준표 여유 판 − 내 안정 칸 = 채울 칸. 순수 함수.
-//   순서: 다음 등급으로 가는 데 필요한 칸 먼저 → 회당 배점이 큰 과제 먼저 → 이미 절반 이상 맞히는 칸 먼저(흔들림의 경계 0.50 과 같다 — 정확히 절반도 든다).
+//   순서: 다음 등급으로 가는 데 필요한 칸 먼저 → (v5-canon-1.14 · S-6) **약한 칸**(흔들림 · 비어 있음) 먼저 · **확인할 칸**(자료 부족 · 안정(문항 적음)) 뒤 →
+//         회당 배점이 큰 과제 먼저 → 이미 절반 이상 맞히는 칸 먼저(흔들림의 경계 0.50 과 같다 — 정확히 절반도 든다). 확인할 칸도 채울 칸에서 빼지 않는다(순서와 말만 가른다).
 //   두 등급 이상 차이는 한 등급씩 단계 목표로 나눈다. 「지금 몇 등급」 은 실제 시험 점수로만 — 칸 상태로 등급을 말하지 않는다.
 
 import { statusOf, type CellMap, type CellStatus } from './cells'
@@ -17,6 +18,8 @@ export interface GapCell {
   overHalf: boolean
   /** 이 칸의 기준이 아직 불안정한가 — 표를 만든 자료의 분할에 따라 들어왔다 나갔다 했다(순서 · 채울 칸 여부는 바꾸지 않는다 · 표시만) */
   unstable: boolean
+  /** weak = 약한 칸(흔들림 · 비어 있음 — 응답지에서 틀리고 있다) · confirm = 확인할 칸(자료 부족 · 안정(문항 적음) — 다음 응답지에서 확인된다) · v5-canon-1.14 */
+  kind: 'weak' | 'confirm'
 }
 export interface GapStep {
   grade: Grade
@@ -42,8 +45,10 @@ export interface Gap {
   minimumMet: boolean
 }
 
+/** 확인할 칸 — 자료 부족 · 안정(문항 적음) */
+export const isConfirmState = (s: CellStatus['state']) => s === 'insufficient' || s === 'stable_few'
 const sortCells = (a: GapCell, b: GapCell) =>
-  b.pointsPerExam - a.pointsPerExam || Number(b.overHalf) - Number(a.overHalf) || (b.status.rate ?? -1) - (a.status.rate ?? -1) || (a.cell < b.cell ? -1 : 1)
+  Number(a.kind === 'confirm') - Number(b.kind === 'confirm') || b.pointsPerExam - a.pointsPerExam || Number(b.overHalf) - Number(a.overHalf) || (b.status.rate ?? -1) - (a.status.rate ?? -1) || (a.cell < b.cell ? -1 : 1)
 
 /** 단계 목표 등급의 목록 — 지금 등급 바로 위부터 목표까지. 지금 등급을 모르거나 이미 목표 이상이면 목표 한 단계 */
 export function stepGrades(currentGrade: Grade | null, targetGrade: Grade): Grade[] {
@@ -61,7 +66,7 @@ export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | nu
     const isStable = (c: CellId) => statusOf(map, c).state === 'stable'
     const toFill = margin.filter((c) => !isStable(c) && !taken.has(c)).map((cell): GapCell => {
       const status = statusOf(map, cell)
-      return { cell, step: grade, status, pointsPerExam: taskOf(status.task).pointsPerExam, overHalf: status.n > 0 && (status.rate ?? 0) >= SHAKY_RATE, unstable: shakySet.has(cell) }
+      return { cell, step: grade, status, pointsPerExam: taskOf(status.task).pointsPerExam, overHalf: status.n > 0 && (status.rate ?? 0) >= SHAKY_RATE, unstable: shakySet.has(cell), kind: isConfirmState(status.state) ? 'confirm' : 'weak' }
     }).sort(sortCells)
     for (const c of toFill) taken.add(c.cell)
     return { grade, toFill, marginTotal: margin.length, marginStable: margin.filter(isStable).length, exactTotal: exact.length, exactStable: exact.filter(isStable).length, unstableOutside: shaky.outOfTable }

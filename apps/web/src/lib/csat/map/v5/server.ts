@@ -12,6 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { examLabelOf } from '@/lib/csat/exam-id'
 
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
+import { kice3Only } from './engine'
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
@@ -284,6 +285,7 @@ export async function chooseBasis(db: SupabaseClient, userId: string, raw: unkno
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   if (!isBasis(b.basis)) throw new GoalReachInputError('고를 수 없는 기준이에요')
+  if (kice3Only() && b.basis !== 'kice3') throw new GoalReachInputError('지금은 고3 · 수능 기준만 열려 있어요')
   const { data: prior } = await db.from('csat_goal_basis').select('id').eq('user_id', userId).eq('client_key', b.clientKey).maybeSingle()
   if (prior) return { ok: true }
   const { error } = await db.from('csat_goal_basis').insert({ user_id: userId, basis: b.basis, kind: 'choose', suggested: isBasis(b.suggested) ? b.suggested : null, client_key: b.clientKey })
@@ -296,6 +298,7 @@ export async function saveBasisGoal(db: SupabaseClient, userId: string, raw: unk
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   if (b.basis !== 'g1' && b.basis !== 'g2') throw new GoalReachInputError('이 기준의 목표는 여기서 정하지 않아요')
+  if (kice3Only()) throw new GoalReachInputError('지금은 고3 · 수능 기준만 열려 있어요')
   const data = await loadGoalReach(db, userId)
   if (data.basis.current !== b.basis) throw new GoalReachInputError('지금 고른 기준과 달라요. 기준을 먼저 골라 주세요')
   const targetGrade = intIn(b.grade, 1, 9), minutes = intIn(b.weeklyMinutes, 1, 6000)

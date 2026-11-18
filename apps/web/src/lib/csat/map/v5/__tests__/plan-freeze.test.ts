@@ -15,8 +15,8 @@ const items = (cell: CellId, right: number, wrong: number, tag = ''): RecordItem
   return [...Array(right).fill(true), ...Array(wrong).fill(false)].map((correct: boolean, i) => ({ itemId: `${tag}${cell}#${20 + i}`, task: p.task as TaskId, level: p.level as Level, correct, mark: 'none', seenBefore: false }))
 }
 const exam = (id: string, day: string, parts: RecordItem[][]): LearnerRecord => ({ id, kind: 'exam', takenAt: `${day}T03:00:00.000Z`, enteredAt: `${day}T12:00:00.000Z`, marksAsked: true, items: parts.flat() })
-/** 3등급 여유 판에서 지정한 칸만 빼고 전부 4문항 중 4 */
-const sheet = (id: string, day: string, weak: [CellId, number, number][]) => exam(id, day, [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 4, 0, id)), ...weak.map(([c, r, w]) => items(c, r, w, id))])
+/** 3등급 여유 판에서 지정한 칸만 빼고 전부 5문항 중 5(1.14 — 안정은 5문항 이상) */
+const sheet = (id: string, day: string, weak: [CellId, number, number][]) => exam(id, day, [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 5, 0, id)), ...weak.map(([c, r, w]) => items(c, r, w, id))])
 const at = (day: string) => `${day}T03:00:00.000Z`
 const base = (over: Partial<ComposeInput> = {}): ComposeInput => ({ asOf: at('2026-10-15'), goal: { targetGrade: 3, targetDate: '2026-12-27', weeklyMinutes: 300, versionId: 1 }, records: [], scores: [], choices: [], dailyBasics: false, planAsOf: null, methodHistory: {}, exams: [], takenExamIds: [], done: [], decided: [], ...over })
 /** 저장 — 서버가 하는 것과 같다: 그 시점의 줄과 주차를 그대로 굳힌다 */

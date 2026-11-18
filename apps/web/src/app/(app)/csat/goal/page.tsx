@@ -8,7 +8,7 @@ import { redirect } from 'next/navigation'
 import { GoalReachScreen } from '@/components/csat/goal/GoalReachScreen'
 import { learnerSession } from '@/lib/csat/diagnosis/learner'
 import { loadShortChecksView } from '@/lib/csat/map/v5/check-server'
-import { isV5 } from '@/lib/csat/map/v5/engine'
+import { isV5, kice3Only } from '@/lib/csat/map/v5/engine'
 import { bankClient, loadBankView } from '@/lib/csat/map/v5/bank-server'
 import { EXAM_KIND_LABEL, examKind, examYear } from '@/lib/csat/map/v5/input-only'
 import { basicsImpactOf, goalNow, loadGoalReachView } from '@/lib/csat/map/v5/server'
@@ -37,8 +37,10 @@ export default async function GoalReachPage() {
     // 입력할 수 있는 회차 — 정답 · 문항 정보가 DB 에 있는 것. 종류 → 최근 학년도 순
     const order = { suneung: 0, mock: 1, hak_g3: 2, hak_g2: 3, hak_g1: 4 } as const
     const exams = data.exams.map((e) => ({ id: e.id, label: e.label === e.id ? `${EXAM_KIND_LABEL[examKind(e.id)]} ${e.id}` : e.label, kind: examKind(e.id), year: examYear(e.id) }))
+      // 「고3 · 수능 기준만」(S41)이면 고1 · 고2 학력평가 회차를 목록에서 뺀다(고3 학력평가는 이 기준의 응답지라 남는다)
+      .filter((e) => !kice3Only() || (e.kind !== 'hak_g1' && e.kind !== 'hak_g2'))
       .sort((a, b) => order[a.kind] - order[b.kind] || b.year - a.year || (a.id < b.id ? 1 : -1))
-    return <GoalReachScreen initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} />
+    return <GoalReachScreen initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
   } catch (e) {
     console.error('[csat-goal]', e)
     return <main className="break-keep p-6" role="alert"><h1>기록을 불러오지 못했어요</h1><p className="mt-3">저장된 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p></main>

@@ -35,8 +35,16 @@ describe('응답지 점검(누적 창)', () => {
     expect(r.message).toContain('이 칸 문항이 2개 모였어요')
   })
   it('최근 3회만 · 그보다 앞의 응답지는 창 밖', () => {
-    const recs = [exam('a', '2026-09-01', [items(CELL, 0, 5, 'a')]), exam('b', '2026-10-01', [items(CELL, 1, 0, 'b')]), exam('c', '2026-10-10', [items(CELL, 1, 0, 'c')]), exam('d', '2026-10-20', [items(CELL, 1, 0, 'd')])]
-    expect(judge(recs, '2026-10-16T00:00:00.000Z', '2026-10-30T12:00:00.000Z')).toMatchObject({ outcome: 'filled', newItems: [3, 3], window: { sheets: 3, fresh: 1 } })
+    const recs = [exam('a', '2026-09-01', [items(CELL, 0, 5, 'a')]), exam('b', '2026-10-01', [items(CELL, 2, 0, 'b')]), exam('c', '2026-10-10', [items(CELL, 2, 0, 'c')]), exam('d', '2026-10-20', [items(CELL, 2, 0, 'd')])]
+    expect(judge(recs, '2026-10-16T00:00:00.000Z', '2026-10-30T12:00:00.000Z')).toMatchObject({ outcome: 'filled', newItems: [6, 6], window: { sheets: 3, fresh: 1 } })
+  })
+  it('S-7 — 3~4문항에서 맞히고 있으면 채워짐이 아니라 모으는 중(5문항부터) · 못 미치면 바로 아직 안정 아님', () => {
+    const few = judge([exam('a', '2026-10-20', [items(CELL, 2, 0, 'a')]), exam('b', '2026-10-27', [items(CELL, 2, 0, 'b')])], '2026-10-16T00:00:00.000Z', '2026-10-30T12:00:00.000Z')
+    expect(few).toMatchObject({ outcome: 'collecting', newItems: [4, 4] })
+    expect(few.message).toContain('맞히고 있지만 문항이 4개뿐이에요. 5문항이 되면 채워졌는지 봐요')
+    expect(few.proposals[0]).toMatchObject({ kind: 'keep_basic', label: '같은 방법으로 이어 가기' })
+    const low = judge([exam('a', '2026-10-20', [items(CELL, 1, 2, 'a')])], '2026-10-16T00:00:00.000Z', '2026-10-30T12:00:00.000Z')
+    expect(low).toMatchObject({ outcome: 'not_filled', newItems: [1, 3] })
   })
   it('마지막 칸 판정 뒤로는 3회를 넘어도 이어 모은다', () => {
     const recs = ['10-01', '10-05', '10-09', '10-13'].map((d, i) => exam(`s${i}`, `2026-${d}`, [items(CELL, 1, 0, `s${i}`)]))

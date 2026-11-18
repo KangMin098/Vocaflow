@@ -22,7 +22,7 @@ const items = (cell: CellId, right: number, wrong: number, extra: Partial<Record
 const exam = (id: string, day: string, parts: RecordItem[][], extra: Partial<LearnerRecord> = {}): LearnerRecord => ({ id, kind: 'exam', takenAt: `${day}T03:00:00.000Z`, enteredAt: `${day}T12:00:00.000Z`, marksAsked: true, items: parts.flat(), ...extra })
 const base = (over: Partial<ComposeInput> = {}): ComposeInput => ({ asOf: NOW, goal: { targetGrade: 3, targetDate: '2026-12-27', weeklyMinutes: 300 }, records: [], scores: [], choices: [], dailyBasics: false, planAsOf: null, methodHistory: {}, exams: [], takenExamIds: [], done: [], decided: [], ...over })
 /** 3등급 여유 판에서 지정한 칸만 빼고 전부 안정 */
-const sheet = (id: string, day: string, weak: [CellId, number, number][], extra: Partial<LearnerRecord> = {}) => exam(id, day, [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 4, 0, {}, id)), ...weak.map(([c, r, w]) => items(c, r, w, {}, id))], extra)
+const sheet = (id: string, day: string, weak: [CellId, number, number][], extra: Partial<LearnerRecord> = {}) => exam(id, day, [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 5, 0, {}, id)), ...weak.map(([c, r, w]) => items(c, r, w, {}, id))], extra)
 const EXAMS: ExamInfo[] = [
   { id: '2026', label: '2026학년도 수능', cells: { 'R3-D2': 2, 'R2-D2': 1 } },
   { id: 'M2609', label: '2026학년도 9월 모의평가', cells: { 'R3-D2': 3 } },
@@ -142,8 +142,12 @@ describe('기록 규칙이 화면 한 벌에 그대로 걸린다', () => {
     expect(v.gap!.order.map((g) => g.cell)).toContain('R3-D2') // 다 맞혔어도 2문항이면 채워졌다고 하지 않는다
     expect(v.guidance.find((g) => g.cell === 'R3-D2')!.accumulate).toBe('지금 2문항 중 2개 맞힘 — 3문항이 되면 판단할 수 있어요')
     const two = composeGoalReach(base({ records: [one, exam('two', '2026-10-20', [items('R3-D2', 2, 0, {}, 'b')])] }))
-    expect(two.map.cells['R3-D2']).toMatchObject({ n: 4, correct: 4, state: 'stable' })
-    expect(two.gap!.order.map((g) => g.cell)).not.toContain('R3-D2')
+    // v5-canon-1.14 · S-7 — 4문항 다 맞혀도 「안정(문항 적음)」: 채울 칸에 「확인할 칸」 으로 남는다 · 5문항부터 안정
+    expect(two.map.cells['R3-D2']).toMatchObject({ n: 4, correct: 4, state: 'stable_few' })
+    expect(two.gap!.order.find((g) => g.cell === 'R3-D2')).toMatchObject({ kind: 'confirm' })
+    const three = composeGoalReach(base({ records: [one, exam('two', '2026-10-20', [items('R3-D2', 2, 0, {}, 'b')]), exam('three', '2026-10-27', [items('R3-D2', 1, 0, {}, 'c')])] }))
+    expect(three.map.cells['R3-D2']).toMatchObject({ n: 5, correct: 5, state: 'stable' })
+    expect(three.gap!.order.map((g) => g.cell)).not.toContain('R3-D2')
   })
 })
 

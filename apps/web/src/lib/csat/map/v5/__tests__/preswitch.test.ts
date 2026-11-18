@@ -80,14 +80,14 @@ describe('자리 밀림 방지(§1-6)', () => {
 describe('분석 이벤트 9개(§1-4)', () => {
   const src = read('../../../../analytics/events.ts')
   const NINE = ['csat_goal_basis_chosen', 'csat_goal_target_set', 'csat_goal_sheet_saved', 'csat_goal_plan_saved', 'csat_goal_plan_kept', 'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method']
-  // S25 교재 은행 셋 — DB 허용 목록은 승인 대기 파일(_pending_funnel_events_csat_goal_bank.sql)에 있다
+  // S25 교재 은행 셋 — DB 허용 목록은 20261118131000_funnel_events_csat_goal_bank.sql(개발 DB 적용 · S41)
   const BANK = ['csat_goal_bank_product_added', 'csat_goal_bank_lesson_started', 'csat_goal_bank_lesson_finished']
   const NAMES = [...NINE, ...BANK]
   const decl = (name: string) => { const m = new RegExp(`\\{ name: '${name}'; props: \\{([^}]*)\\} \\}`).exec(src); if (!m) throw new Error(`${name} 선언 없음`); return m[1] }
   it('아홉 개가 형 · 등록부 · DB 마이그레이션 세 곳에 같은 이름으로 있다', () => {
     const sql = read('../../../../../../../../supabase/migrations/20261115181000_funnel_events_csat_goal.sql')
     expect((src.match(/name: 'csat_goal_[a-z_]+'/g) ?? []).map((x) => x.slice(7, -1)).sort()).toEqual([...NAMES].sort())
-    const pending = read('../../../../../../../../supabase/migrations/_pending_funnel_events_csat_goal_bank.sql')
+    const pending = read('../../../../../../../../supabase/migrations/20261118131000_funnel_events_csat_goal_bank.sql')
     for (const n of NAMES) { expect(src, n).toContain(`  ${n}: true,`); expect(NINE.includes(n) ? sql : pending, n).toContain(`'${n}'`) }
   })
   it('속성은 숫자 · 불리언 · 닫힌 열거형만 — 자유 문자열이 없다', () => {
