@@ -130,6 +130,23 @@ export async function readByCursor(what: string, page: (after: Row | null) => Pr
 const mapKey = (r: Row) => `${r.item_id}\u0000${r.codebook_rev}`
 const afterMapKey = (a: Row) => `item_id.gt.${quoted(a.item_id)},and(item_id.eq.${quoted(a.item_id)},codebook_rev.gt.${quoted(a.codebook_rev)})`
 
+/**
+ * 저장된 계획 줄에서 학습자가 고른 것(방법 · 분량 · 교재)을 다시 읽는다.
+ *   열린 줄 = 지금 고른 것 그대로.
+ *   S39(v5-canon-1.13 · S38 결과 문서 §4): 주기가 끝나 **닫힌 교재 줄**은, 그 칸에 열린 줄이 없으면 교재와 방법을 잇는다 —
+ *   2주 점검에서 「한 주기 더」 · 「다시 만들기」 를 고르면 주당 1~3꼭지로 다 못 푼 교재가 그 칸의 새 줄에 그대로 놓인다(전에는 기출 줄로 돌아갔다).
+ */
+export function choicesOfSavedLines(lines: Row[]): PlanChoice[] {
+  const toChoice = (l: Row): PlanChoice => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}), ...(l.material === 'bank_product' && productPickOf(l.product) ? { product: productPickOf(l.product)! } : {}) })
+  const out = lines.filter((l) => l.source === 'learner' && l.closed !== true).map(toChoice)
+  const openCells = new Set(lines.filter((l) => l.closed !== true).map((l) => l.cell as string))
+  for (const l of lines) {
+    if (l.closed !== true || l.material !== 'bank_product' || !productPickOf(l.product) || openCells.has(l.cell as string) || out.some((c) => c.cell === l.cell)) continue
+    out.push({ cell: l.cell as CellId, method: l.method as MethodId, included: true, product: productPickOf(l.product)! })
+  }
+  return out
+}
+
 /** 문항 id(`2026#31`) → 칸. 대응표의 최신 행을 쓰고, 단계가 비었으면 유형 평균 */
 /**
  * 문항 → 칸 · 「분석할 문항」 링크를 낼 수 있는가(작업 F · R-1).
@@ -345,7 +362,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     exams,
     plan: p ? {
       id: p.id as number, createdAt: String(p.created_at), asOf: String(p.as_of), reason: String(p.reason), goalVersionId: num(p.goal_version_id),
-      choices: lines.filter((l) => l.source === 'learner' && l.closed !== true).map((l) => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}), ...(l.material === 'bank_product' && productPickOf(l.product) ? { product: productPickOf(l.product)! } : {}) })),
+      choices: choicesOfSavedLines(lines),
       dailyBasics: alloc?.dailyBasics === true,
       methodHistory: alloc?.methodHistory && typeof alloc.methodHistory === 'object' ? (alloc.methodHistory as Record<string, MethodId[]>) : {},
       frozen: frozenPlanOf({ lines: p.lines, allocation: p.allocation, goalVersionId: num(p.goal_version_id), savedAt: str(alloc?.savedAt) ?? String(p.created_at) }),

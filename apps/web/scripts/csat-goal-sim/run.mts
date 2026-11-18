@@ -38,6 +38,7 @@ const START = opt('--start', '2026-03-02T00:00:00.000Z')
 const SEED = opt('--seed', 'b1')
 const WANT = opt('--criteria', 'g1,g2,g3,suneung').split(',') as CriterionId[]
 const POLICY = policyOf(opt('--policy', 'now'))
+const GAP_RULE = opt('--gap-rule', 'all') as 'all' | 'weakOnly' // S39 §1-5 · S-6 안
 const TARGET_DAYS = 84, WEEKLY = 300
 
 const params = JSON.parse(fs.readFileSync(path.join(opt('--v2'), 'params.json'), 'utf8')) as { rev: string; a: number; c: number; mu: number; sigma: number; aByGroup?: Record<string, number> }
@@ -90,18 +91,18 @@ for (const c of CRITERIA.filter((x) => WANT.includes(x.id))) {
   const catalog = examCatalog(exams)
   levels.push(...levelTable(c.id, exams, params))
   const t0 = performance.now()
-  const grid = runGrid({ criterion: c, exams, catalog, params, profiles, perBand: PER_BAND, start: START, cycles: CYCLES, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: SEED, policy: POLICY })
+  const grid = runGrid({ criterion: c, exams, catalog, params, profiles, perBand: PER_BAND, start: START, cycles: CYCLES, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: SEED, policy: POLICY, gapRule: GAP_RULE })
   policyRows.push(...policyRowsOf(c.id, grid.runs))
   allSummaries.push(...grid.summaries)
   fs.writeFileSync(path.join(OUT, `runs-${c.id}.json`), JSON.stringify(grid.runs.map((r) => ({ band: r.band, assumption: r.assumption, learner: { id: r.learner.id, profile: r.learner.profile, startScore: r.learner.startScore }, result: r.result }))))
-  if (POLICY.id !== 'now') { console.log(`${c.label}: 회차 ${exams.length} · 안 ${POLICY.id} · ${((performance.now() - t0) / 1000).toFixed(1)}초`); continue } // 가장자리 경우는 안 0 에서만
+  if (POLICY.id !== 'now' || GAP_RULE !== 'all') { console.log(`${c.label}: 회차 ${exams.length} · 안 ${POLICY.id} · ${((performance.now() - t0) / 1000).toFixed(1)}초`); continue } // 가장자리 경우는 안 0 에서만
   const mid = BANDS.find((b) => b.id === 'mid')!
   const [lo, hi] = gradeRange(mid.grade)
   edges.push({ criterion: c.id, outcomes: runEdges({ criterion: c, exams, catalog, params, ability: { theta: thetaForScore(exams, {}, (lo + hi) / 2, params), offsets: {} }, start: START, seed: SEED }) })
   console.log(`${c.label}: 회차 ${exams.length}(건너뜀 ${ids.length - exams.length}) · ${((performance.now() - t0) / 1000).toFixed(1)}초`)
 }
 fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify({ ...meta, policy: POLICY, pools, skipped }, null, 1))
-fs.writeFileSync(path.join(OUT, 'policy.json'), JSON.stringify({ policy: POLICY, rows: policyRows }, null, 1))
+fs.writeFileSync(path.join(OUT, 'policy.json'), JSON.stringify({ policy: POLICY, gapRule: GAP_RULE, rows: policyRows }, null, 1))
 fs.writeFileSync(path.join(OUT, 'levels.json'), JSON.stringify(levels, null, 1))
 fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(allSummaries, null, 1))
 fs.writeFileSync(path.join(OUT, 'edges.json'), JSON.stringify(edges, null, 1))
@@ -123,6 +124,8 @@ interface PolicyRow {
   shake: number | null
   /** 목표 단계의 실제 약한 칸 가운데 지도가 안정이라 한 비율(놓침 · 모든 회차) */
   missRate: number | null
+  /** 연습한 칸 × 주 가운데 그때 참으로 약한 칸의 비율(S-6) */
+  practiceWeak: number | null
 }
 function policyRowsOf(criterion: string, runs: { band: string; assumption: string; result: RunResult }[]): PolicyRow[] {
   const r3 = (x: number) => Math.round(x * 1000) / 1000
@@ -144,6 +147,7 @@ function policyRowsOf(criterion: string, runs: { band: string; assumption: strin
       misjudge: known.length ? r3(wrong.length / known.length) : null, judgedPerLearner: mean(rs.map((r) => r.checkLog.filter((x) => x.outcome === 'filled' || x.outcome === 'not_filled').length)),
       roundsToReach: mean(reachRounds), reachedTrue: rs.filter((r) => r.reachedTrue).length,
       shake: mean(rs.map((r) => r.methodChanges + r.rebuilt)), missRate: mean(miss),
+      practiceWeak: (() => { const t = rs.reduce((a, r) => a + r.practiceWeak.total, 0); return t ? r3(rs.reduce((a, r) => a + r.practiceWeak.weak, 0) / t) : null })(),
     }
   })
 }

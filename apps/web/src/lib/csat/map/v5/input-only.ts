@@ -2,7 +2,7 @@
 //
 // 「학습지도는 결과 입력만」(설계서 C1 v2 §0-보 · S7) — 순수 함수. 학습지도는 문항을 내지 않는다.
 //   · 회차 추천: 아직 기록이 없는 수능 · 모의평가 · 학력평가 회차 가운데 무엇을 풀고 응답지를 넣으면 좋은지
-//   · 2주 점검의 판정: 그 사이에 **입력된 응답지**의 해당 칸 문항으로만 본다(3문항 미만이면 「아직 판단할 자료 부족」)
+//   · 2주 점검(v5-canon-1.13 · 두 층): 실행 점검은 compose 가 · 응답지 점검은 judgeCheckWindow — **입력된 응답지**로만 · 최근 3회 누적(새 것에 무게) · 3문항 미만이면 「모으는 중」
 //   · 안내(4단계): 응답지에서 계산되는 사실만 근거로 든다. 근거가 없으면 「판단할 자료 부족」 + 기본 방법. 교재는 「준비 중」
 //   · 분석할 문항: 응답지의 틀린 문항을 기출분석으로 넘기는 목록(문항 정보가 있는 것만 길을 낸다)
 
@@ -71,7 +71,53 @@ export function recommendExams(exams: ExamInfo[], takenExamIds: string[], gapCel
   }).sort((a, b) => rank[a.kind] - rank[b.kind] || b.year - a.year || b.gapItems - a.gapItems || (a.examId < b.examId ? 1 : -1)).slice(0, limit)
 }
 
+/** 칸 판정의 누적 창(v5-canon-1.13 · S39) — 최근 응답지 3회 · 한 회 앞마다 무게 × 0.5 */
+export const CHECK_WINDOW = { sheets: 3, decay: 0.5 } as const
+
 /**
+ * 2주 점검의 칸 판정(v5-canon-1.13 · 두 층 점검 + 누적 창 · S39). 판정 = 입력한 시험(응답지)으로만.
+ *   묶음 = 마지막 칸 판정 뒤에 넣은 응답지 ∪ 최근 응답지 3회(CHECK_WINDOW) · 새 것에 무게(한 회 앞마다 × 0.5)
+ *   판정하려면 ① 이번 주기 시작(계획한 날 다음 날) · 마지막 판정 가운데 늦은 쪽 뒤에 넣은 응답지가 하나 이상 ② 묶음의 그 칸 문항이 3개 이상
+ *   모자라면 「모으는 중」(collecting) — 막다른 「자료 부족」 이 아니다: 같은 방법으로 이어 가며 다음 응답지에서 이어 모은다
+ *   3문항 이상 · 무게 둔 정답률 0.75 이상 → 채워짐 / 그 밖 → 안 채워짐 + 다른 방법 · 난도 낮추기 제안
+ * 같은 방법을 두 번 이어 썼으면 그 방법은 제안 맨 뒤로 간다(없애지 않는다).
+ */
+export function judgeCheckWindow(input: { cell: CellId; since: string; lastJudgedAt: string | null; asOf: string; records: LearnerRecord[]; before: CellStatus; after: CellStatus; method: MethodId; methodHistory: MethodId[] }): CheckResult & { newItems: [number, number]; window: { sheets: number; fresh: number } } {
+  const { cell, method, methodHistory } = input
+  const until = Date.parse(input.asOf)
+  const judged = input.lastJudgedAt ? Date.parse(input.lastJudgedAt) : null
+  const start = Math.max(Date.parse(input.since), judged ?? -Infinity)
+  const sheets = input.records.filter((r) => r.kind === 'exam' && Date.parse(r.takenAt) <= until).sort((a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt))
+  const fresh = sheets.filter((r) => Date.parse(r.takenAt) >= start)
+  const fromJudged = judged ?? Date.parse(input.since)
+  const pool = sheets.filter((r, i) => Date.parse(r.takenAt) >= fromJudged || i >= sheets.length - CHECK_WINDOW.sheets)
+  let n = 0, correct = 0, wN = 0, wC = 0
+  pool.forEach((r, i) => {
+    const w = Math.pow(CHECK_WINDOW.decay, pool.length - 1 - i)
+    for (const it of r.items) if (it.task && it.level && !it.seenBefore && `${it.task}-D${it.level}` === cell) { n++; wN += w; if (it.correct && it.mark === 'none') { correct++; wC += w } }
+  })
+  const snap = (s: CellStatus) => ({ state: s.state, count: [s.correct, s.n] as [number, number] })
+  const base = { cell, before: snap(input.before), after: snap(input.after), newItems: [correct, n] as [number, number], window: { sheets: pool.length, fresh: fresh.length } }
+  const repeated = methodHistory.length >= 2 && methodHistory.slice(-2).every((m) => m === method)
+  const others = methodsForCell(cell).filter((m) => m.id !== method && m.id !== 'lower_level')
+  const lower = levelBelow(cell)
+  const keep: Proposal = { kind: 'keep_basic', method, label: repeated ? '같은 방법으로 한 번 더(두 번 해 봤어요)' : '같은 방법 유지' }
+  const change: Proposal[] = [...others.map((m): Proposal => ({ kind: 'other_method', method: m.id, label: `다른 방법: ${m.label}` })), ...(lower ? [{ kind: 'lower_level', cell: lower, method: 'lower_level', label: '난도를 한 단계 낮춰서' } as Proposal] : [])]
+  if (fresh.length === 0 || n < MIN_ITEMS) {
+    const goOn: Proposal = { ...keep, label: repeated ? '같은 방법으로 이어 가기(두 번 해 봤어요)' : '같은 방법으로 이어 가기' }
+    const message = fresh.length === 0
+      ? '이번 주기에 넣은 응답지가 아직 없어요 — 칸이 채워졌는지는 응답지로만 봐요. 다음 응답지를 넣으면 이어서 모아요(모으는 중)'
+      : `최근 응답지 ${pool.length}회에서 이 칸 문항이 ${n}개 모였어요(${n}문항 중 ${correct}개 맞힘) — ${MIN_ITEMS}문항이 되면 채워졌는지 봐요. 지금은 모으는 중이에요`
+    return { ...base, outcome: 'collecting', message, proposals: repeated ? [...change, goOn] : [goOn, ...change] }
+  }
+  const rate = wC / wN
+  const said = `최근 응답지 ${pool.length}회에서 ${n}문항 중 ${correct}개 맞힘(최근 것에 무게를 더 두면 ${Math.round(rate * 100)}%)`
+  if (rate >= STABLE_RATE) return { ...base, outcome: 'filled', message: `${said} — 이 칸이 채워졌어요`, proposals: [] }
+  return { ...base, outcome: 'not_filled', message: `${said} — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요`, proposals: [...change, keep] }
+}
+
+/**
+ * (v5-canon-1.12 까지의 판정 — 가상 학습자 도구가 견주는 데만 남긴다. 화면 · 계획은 judgeCheckWindow)
  * 2주 점검의 판정 — 계획한 칸의 주기가 끝났을 때, **그 사이에 입력된 응답지**의 해당 칸 문항으로만 본다.
  *   3문항 미만 → 「아직 판단할 자료 부족」 + 같은 방법 유지 또는 변경 가운데 학습자가 고른다
  *   3문항 이상 · 정답률 0.75 이상 → 채워짐 / 그 밖 → 안 채워짐 + 다른 방법 · 난도 낮추기 제안

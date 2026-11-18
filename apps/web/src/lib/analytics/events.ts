@@ -383,7 +383,7 @@ export type PublicEvent =
   | { name: 'csat_goal_bank_product_added'; props: { basis: 'g1' | 'g2' | 'kice3'; lessons_per_week: number } }
   | { name: 'csat_goal_bank_lesson_started'; props: { questions: number } }
   | { name: 'csat_goal_bank_lesson_finished'; props: { questions: number; explanation_opened: boolean } }
-  | { name: 'csat_goal_check_resolved'; props: { basis: 'g1' | 'g2' | 'kice3'; outcome: 'filled' | 'not_filled' | 'short_of_items' | 'insufficient'; choice: 'ack' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items' } }
+  | { name: 'csat_goal_check_resolved'; props: { basis: 'g1' | 'g2' | 'kice3'; outcome: 'filled' | 'not_filled' | 'short_of_items' | 'insufficient' | 'collecting'; choice: 'ack' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items' } }
   | { name: 'csat_goal_short_check_started'; props: { tool: 'vocab_check' | 'speed_check'; repeat: boolean; from_cell: boolean } }
   | { name: 'csat_goal_short_check_ended'; props: { tool: 'vocab_check' | 'speed_check' | 'none'; how: 'submitted' | 'skipped' | 'quit'; repeat: boolean } }
   | { name: 'csat_goal_short_check_method'; props: { tool: 'vocab_check' | 'speed_check'; evidence: 'verified' | 'unverified' } }

@@ -119,7 +119,8 @@ describe('작업 F — 채울 칸의 「교재」 · 표 상자 · 점검을 기
     expect(html).not.toContain('data-testid="week-tasks"')
     expect(html).toContain('data-testid="week-paused-line" data-cell="R3-D2"')
     expect(html).toContain('2주가 지나 이 칸을 점검할 때예요')
-    expect(html).toMatch(/data-testid="checkpoint-bank">교재 「주제 · 요지 연습 1」 — 전체 8꼭지 중 1꼭지 마침\. 교재에서 푼 것은 칸 상태와 점검에 넣지 않아요/)
+    // S39(v5-canon-1.13) — 실행 점검 안에 교재 진행 · 맞힌 비율(참고 · 응답지 점검이 아님)
+    expect(html).toMatch(/data-testid="checkpoint-bank">교재 「주제 · 요지 연습 1」 — 전체 8꼭지 중 1꼭지 마침( · 푼 문항 \d+개 중 \d+개 맞힘)?\. 교재 풀이는 참고예요 — 응답지 점검이 아니고, 칸 상태와 점검 결과에 넣지 않아요\./)
   })
 })
 

@@ -48,7 +48,7 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
   // S-2 — 계획 뒤로 확인할 응답지가 없다(점검은 응답지로만 판단한다)
   const start = planStart(v)
   const noSheetSince = start !== null && Date.parse(v.asOf) - Date.parse(`${start}T00:00:00Z`) >= BASELINE.weeksPerCell * 7 * DAY && (v.current.takenAt === null || v.current.takenAt.slice(0, 10) <= start)
-  const openAllShort = v.checkpoints.length > 0 && v.checkpoints.every((c) => c.result.outcome === 'insufficient')
+  const openAllShort = v.checkpoints.length > 0 && v.checkpoints.every((c) => c.result.outcome === 'insufficient' || c.result.outcome === 'collecting')
   if (why === null && o.level === 'on_track' && v.gap && v.gap.order.length > 0 && (noSheetSince || openAllShort)) {
     why = 'no_new_sheet'
     reasons = [noSheetSince ? '계획을 시작한 뒤로 넣은 응답지가 없어요 — 칸이 채워졌는지는 응답지로만 판단해요' : '점검할 칸의 문항이 든 응답지가 아직 부족해요 — 칸이 채워졌는지는 응답지로만 판단해요', ...reasons]
