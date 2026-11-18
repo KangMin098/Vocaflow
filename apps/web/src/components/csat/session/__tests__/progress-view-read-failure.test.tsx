@@ -18,9 +18,9 @@ describe('ProgressViewBody — 읽기 실패 · 서버 사본 못 읽음', () =>
     const h = html({ status: 'ok', record: EMPTY, reason: 'server_unavailable' })
     expect(h).toContain('data-sync="server_unavailable"')
     expect(h).toMatch(/role="status"[^>]*data-testid="formulas-server-unavailable"/)
-    expect(h).toContain('저장된 공식을 지금 불러오지 못했어요')
+    expect(h).toContain('저장된 기준을 지금 불러오지 못했어요')
     expect(h).toContain('data-testid="formulas-unknown"')
-    expect(h).not.toContain('아직 남긴 공식이 없어요')
+    expect(h).not.toContain('아직 담은 기준이 없어요')
     expect(h).not.toContain('첫 해부 시작하기')
     expect(h).toMatch(/<a [^>]*href="\/csat\/formulas"[^>]*data-testid="formulas-reload"/)
   })
@@ -35,7 +35,7 @@ describe('ProgressViewBody — 읽기 실패 · 서버 사본 못 읽음', () =>
   it('정상 동기화(reason null) + 빈 기록 → 기존 빈 상태 · 안내 없음', () => {
     const h = html({ status: 'ok', record: EMPTY, reason: null })
     expect(h).toContain('data-testid="formulas-empty"')
-    expect(h).toContain('아직 남긴 공식이 없어요')
+    expect(h).toContain('아직 담은 기준이 없어요')
     expect(h).toContain('첫 해부 시작하기')
     expect(h).not.toContain('formulas-server-unavailable')
     expect(h).toContain('data-sync="ok"')
@@ -51,9 +51,9 @@ describe('ProgressViewBody — 읽기 실패 · 서버 사본 못 읽음', () =>
     const h = html({ status: 'failed' })
     expect(h).not.toContain('공식을 펼치는 중')
     expect(h).toMatch(/role="alert"[^>]*data-testid="formulas-read-failed"/)
-    expect(h).toContain('공식을 지금 불러오지 못했어요')
+    expect(h).toContain('기준을 지금 불러오지 못했어요')
     expect(h).toMatch(/<a [^>]*href="\/csat\/formulas"[^>]*data-testid="formulas-reload"/)
-    expect(h).not.toContain('공식 수')
+    expect(h).not.toContain('기준 수')
   })
 
   it('loading 은 그대로', () => {

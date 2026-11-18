@@ -48,7 +48,7 @@ export function AnalysisWorkbench({ item, paper, model, focus, active, onSelect,
         {section.id === 'distractor' && <><p className={visual.meta}>{trapLabel} ┄┄ {item.distractor.family} {origin === 'tempt' ? '→' : '⊣'} 오답 {item.distractor.n}번</p><blockquote lang="en">{paper.choices[item.distractor.n - 1]}</blockquote></>}
         <p>{section.text}</p>
         <button disabled={loading} onClick={() => onPlay(index)} aria-label={`${section.title}부터 듣기`}>이 관계부터 듣기 →</button>
-        {section.id === 'pattern' && <><p>다른 소재에서도 같은 공식이 이어지는지 비교해 보세요.</p>{item.history.map(other => <Link key={other.id} className={styles.exploreRow} href={`/csat/dissect?item=${toItemSlug(other.id)}`}><span>{other.id.replace('#', ' · ')}번</span><strong>{other.topic}</strong><span>같은 공식 비교 →</span></Link>)}<Link href="/csat/formulas" className={styles.textButton}>내 공식 보기</Link></>}
+        {section.id === 'pattern' && <><p>다른 소재에서도 같은 공식이 이어지는지 비교해 보세요.</p>{item.history.map(other => <Link key={other.id} className={styles.exploreRow} href={`/csat/dissect?item=${toItemSlug(other.id)}`}><span>{other.id.replace('#', ' · ')}번</span><strong>{other.topic}</strong><span>같은 공식 비교 →</span></Link>)}<Link href="/csat/formulas" className={styles.textButton}>내 기준 보기</Link></>}
       </section>)}
     </div>
   </div>

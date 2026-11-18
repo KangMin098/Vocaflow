@@ -11,7 +11,7 @@ export function patternGroups(items: DissectionItem[]) {
 }
 export function patternPosition(items: DissectionItem[], record: DissectionRecord) {
   if (record.queue.some(q => items.some(i => i.formulaTag === q.tag))) return '다시 확인할 원리'
-  if (record.formulas.some(f => items.some(i => i.formulaTag === f.tag))) return '내 공식에 보관'
+  if (record.formulas.some(f => items.some(i => i.formulaTag === f.tag))) return '내 기준에 담김'
   if (record.predictions.some(p => items.some(i => i.id === p.item))) return '예측해 본 원리'
   if (record.inspected?.some(id => items.some(i => i.id === id))) return '분석을 읽은 원리'
   return '아직 탐색 전'

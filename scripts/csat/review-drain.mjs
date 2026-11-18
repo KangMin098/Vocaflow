@@ -32,6 +32,8 @@
 // ── 운영자 명령 ───────────────────────────────────────────────────────
 //   export  [--size 8] [--limit N] [--items H2603G3#18,...]   독립 검수가 필요한 학평 분석을 청크로(작업 중 제외)
 //   publish [--items ...]                                       독립 검수 3인이 모인 분석을 발행 시도(게이트가 판정)
+//           export · publish 는 사용자 결정 전 출처(lib-held-sources.mjs — a2-fix-20261117 · a2-fix2-20261117 · a4-fill-20261117)를 기본으로 뺀다.
+//           넣으려면 [--include-source <출처,…>](S39 · 작업 F R-6 — 집으면 열린 따라가 보기가 닫힌다)
 //   precheck [--items ...] [--out] [--commit]                   옛 분석도 근거 단위(V9)·지칭 배제(V10)·특정 내부 수리 메모(V11) 검사 — 실패는 교정.
 //                                                               --commit 은 결과를 csat_review_prechecks 에(관리자 화면 「검수 진행」)
 //   ledger-import [--commit | --sql-out _ledger-*.sql]           원장 2종 원자적 upsert / 검증된 단일 DML 파일 출력(DB 쓰기 없음)
@@ -53,6 +55,7 @@ import { execFileSync } from 'node:child_process'
 import { prepareReviewLedgers, reviewLedgerSql } from './lib-review-ledger.mjs'
 import { blindProtocolViolation } from './lib-review-blind-protocol.mjs'
 import { validateBlindSolutions } from './lib-review-solutions.mjs'
+import { heldSummary, parseIncludeSources, splitHeldSources } from './lib-held-sources.mjs'
 import { fileURLToPath } from 'node:url'
 // 기록하는 커밋은 «실행한 스크립트»의 저장소 것 — 다른 워크트리 cwd 에서 돌려도 섞이지 않게
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url))
@@ -176,7 +179,7 @@ async function chartItems(itemIds, analyses = []) {
 
 /** 학평 문항별 최신 분석 */
 async function latestHakpyeong() {
-  const rows = await all(() => db.from('csat_item_analyses').select('id, item_id, version, status, analyst_run').like('item_id', 'H%').order('item_id').order('version', { ascending: false }))
+  const rows = await all(() => db.from('csat_item_analyses').select('id, item_id, version, status, analyst_run, source').like('item_id', 'H%').order('item_id').order('version', { ascending: false }))
   const latest = new Map()
   for (const r of rows) if (!latest.has(r.item_id)) latest.set(r.item_id, r)
   return [...latest.values()]
@@ -452,7 +455,10 @@ switch (cmd) {
     const size = Number(arg('size', 8)) // 2026-09-29 시험: 8문항이 4문항보다 문항당 39.4% 싸고 심은 결함 검출은 같았다(확인한 결함 한정)
     const limit = arg('limit') ? Number(arg('limit')) : Infinity
     const only = arg('items') ? new Set(arg('items').split(',')) : null
-    const all0 = (await latestHakpyeong()).filter((a) => a.status !== 'published' && (!only || only.has(a.item_id)))
+    const pool = (await latestHakpyeong()).filter((a) => a.status !== 'published' && (!only || only.has(a.item_id)))
+    // 사용자 결정 전 출처는 빼고 수를 말한다(S39 · R-6)
+    const { kept: all0, held: heldSrc } = splitHeldSources(pool, parseIncludeSources(arg('include-source')))
+    if (heldSrc.length) console.log(`  ${heldSummary(heldSrc)}`)
     // 도표는 이미지 없이 검수할 수 없다 — 청크에서 빼되 **보류 건수로 남긴다**(조용히 제외하지 않는다 · DB 게이트도 발행 거부)
     const chartHeld = await chartItems(all0.map((a) => a.item_id),all0)
     const latest0 = all0.filter((a) => !chartHeld.has(a.item_id))
@@ -501,7 +507,10 @@ switch (cmd) {
   }
   case 'publish': {
     const only = arg('items') ? new Set(arg('items').split(',')) : null
-    const candidates = (await latestHakpyeong()).filter((a) => a.status !== 'published' && (!only || only.has(a.item_id)))
+    const pool = (await latestHakpyeong()).filter((a) => a.status !== 'published' && (!only || only.has(a.item_id)))
+    // 사용자 결정 전 출처는 발행하지 않는다 — --items 로 집어도 --include-source 없이는 뺀다(S39 · R-6)
+    const { kept: candidates, held: heldSrc } = splitHeldSources(pool, parseIncludeSources(arg('include-source')))
+    if (heldSrc.length) console.log(`  ${heldSummary(heldSrc)}`)
     const pre = await precheckMany(candidates)
     const latest = candidates.filter((a) => pre.has(a.id) && !pre.get(a.id).errors.length)
     // 발행은 서버 함수가 문항별 저장점으로 한다(csat_publish_hakpyeong) — 한 문항의 게이트 거부가 나머지를 막지 않고,
