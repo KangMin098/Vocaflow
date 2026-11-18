@@ -96,6 +96,11 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     // 이웃 띠 · 띠 밖 쉬움도 안 된다(정확한 띠만)
     expect(ledgerSpanFit(span({ band: { exam_band: 'below', band_fit: 'out' } }), 'topic', { ...ON, basis: 'g1' })).toEqual({ ok: false, reason: 'band' })
     expect(ledgerSpanFit(span({ level: 'H3', band: { exam_band: 'hak1', band_fit: 'edge' } }), 'topic', { ...ON, basis: 'g1' })).toEqual({ ok: true })
+    // LONG_A 8 「기초」: bandTarget below 면 below(out) 만 받고 기준 띠는 뺀다
+    const BASIC = { ...ON, basis: 'g1' as const, bandTarget: 'below' as const }
+    expect(ledgerSpanFit(span({ band: { exam_band: 'below', band_fit: 'out' } }), 'topic', BASIC)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ band: { exam_band: 'hak1', band_fit: 'in' } }), 'topic', BASIC)).toEqual({ ok: false, reason: 'band' })
+    expect(ledgerSpanFit(span({ band: null }), 'topic', BASIC)).toEqual({ ok: false, reason: 'no_band' })
     // 낱말 범위 거름을 끌 수 있다(겹침 재기용)
     expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', GA)).toEqual({ ok: false, reason: 'vocab_range' })
     expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', { ...GA, skipVocabRange: true })).toEqual({ ok: true })

@@ -51,7 +51,9 @@ for (const p of (existing ?? []).filter((p) => (spec.exclude_slots ?? []).includ
 const POOL_RUNS = Array.isArray(spec.pool_runs) && spec.pool_runs.length ? spec.pool_runs.map(String) : [spec.run]
 const { data: bankAll, error } = await db.from('bank_item').select('item_id, source_article_id, maker_batch, review_summary').in('run_id', POOL_RUNS).eq('state', 'admitted')
 if (error) throw new Error('bank_item: ' + error.message)
-const BASIS_BAND = { g1: 'hak1', g2: 'hak2', kice3: 'top' }[spec.basis]
+// LONG_A 8 「기초」 자리: 명세의 band_target: 'below' 면 기준 띠 대신 below(기준보다 쉬운 글) 문항만 · 지문 수준 below
+if (spec.band_target != null && spec.band_target !== 'below') throw new Error('band_target 는 below 만')
+const BASIS_BAND = spec.band_target ?? { g1: 'hak1', g2: 'hak2', kice3: 'top' }[spec.basis]
 const itemBand = new Map()
 const itemGenre = new Map()
 if (spec.band_rule) {
@@ -69,7 +71,7 @@ if (spec.band_rule) {
 }
 const bandOk = (id) => {
   const r = itemBand.get(id)
-  return !!r && r.exam_band === BASIS_BAND && r.band_fit !== 'out'
+  return !!r && r.exam_band === BASIS_BAND && (spec.band_target === 'below' || r.band_fit !== 'out')
 }
 const onlyBatches = Array.isArray(spec.batches) && spec.batches.length ? new Set(spec.batches.map(String)) : null
 const onlyArticles = spec.articles_file ? new Set(readJson(spec.articles_file).map(String)) : null
@@ -119,7 +121,7 @@ const { data: prod, error: ep } = await db
     lessons_per_unit: spec.lessons_per_unit,
     items_per_lesson: spec.items_per_lesson,
     lesson_minutes: minutes,
-    passage_band: spec.band_rule ? 'in' : level.band,
+    passage_band: spec.band_rule ? (spec.band_target === 'below' ? 'below' : 'in') : level.band,
     passage_vl_avg: level.median,
     revision: spec.revision ?? 1,
     state: 'draft',
