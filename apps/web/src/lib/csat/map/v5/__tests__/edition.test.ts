@@ -3,7 +3,7 @@
 // S49 — 계획이 교재의 새 판을 따라간다: 시작 안 한 교재는 새 판으로 · 시작한 교재는 하던 판을 끝까지 · 지난(닫힌) 줄 · 학습 기록은 그대로.
 import { describe, expect, it } from 'vitest'
 
-import { itemTypesForCell, lessonRowsOf, weekTasksOf } from '../bank'
+import { itemTypesForCell, lessonRowsOf, noOfferSays, weekTasksOf } from '../bank'
 import { closedProductIds, followEditions, latestOpenEdition, type EditionRow } from '../edition'
 import { followPlanEditions } from '../edition-server'
 import type { PlanChoice, PlanLine } from '../plan'
@@ -91,10 +91,11 @@ describe('닫힌 판의 꼭지(lessonRowsOf · weekTasksOf)', () => {
 })
 
 describe('내용 일치 유형(S49 §1-3)', () => {
-  it('content_match = 선지-본문 대응 D1(평가원 R-FACT 0.07 · 고2 학평 0.083) · 어휘 vocab_choice 는 아직 대응 없음', () => {
+  it('content_match = 선지-본문 대응 D1(평가원 R-FACT 0.07 · 고2 학평 0.083) · 어휘 vocab_choice = V2-D3(LONG_B 1단계)', () => {
     expect(itemTypesForCell('E2-D1')).toContain('content_match')
     expect(itemTypesForCell('E2-D1', { basis: 'g2', byBasis: true })).toContain('content_match')
-    expect(itemTypesForCell('V2-D3')).not.toContain('vocab_choice')
+    expect(itemTypesForCell('V2-D3')).toEqual(expect.arrayContaining(['vocab', 'vocab_choice']))
+    expect(noOfferSays('V2-D3', 8)).toContain('이 칸의 유형(어휘)을') // 이름이 두 번 나오지 않는다
   })
 })
 

@@ -8,6 +8,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { parseItem } from '@/lib/learner/dcp-parse'
+import { parseUnderlinePayload } from '@/lib/learner/dcp-underline'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
 
@@ -155,8 +156,22 @@ export async function loadLesson(db: SupabaseClient, productId: string, lessonId
   // 닫힌 판의 꼭지(S49)는 은행 함수가 문항을 내주지 않는다 — 빈 꼭지를 그리지 않고 없는 꼭지로 다룬다
   if (!lesson || lesson.closed) return null
   const raw = rows(await db.rpc('bank_lesson_items', { p_lesson_id: lessonId }), '꼭지 문항')
-  const items = raw.map(parseItem).filter((x): x is DcpItem => x !== null)
+  const items = raw.map(bankItemOf).filter((x): x is DcpItem => x !== null)
   return { lesson, items, dropped: raw.length - items.length }
+}
+
+/**
+ * 은행 꼭지의 문항 한 행 → 화면 문항. 공장 연습과 같은 parseItem 에 더해 **어휘 vocab_choice**(밑줄 다섯 중 하나 · LONG_B 1단계)를 받는다 —
+ * 공장 연습(처방)에서는 교재용 유형이라 여전히 빠지지만(dcp-types), 교재 은행의 꼭지는 그 유형으로 만든 교재이므로 밑줄 화면(DcpPlayer 의 underline)으로 그린다.
+ * 채점은 은행 함수 bank_grade_item 이 그 유형을 알아야 한다(작업 A · _f/S49_B_TO_A_editions.md §2) — 그 전에는 어휘 교재를 열지 않는다.
+ */
+export function bankItemOf(raw: unknown): DcpItem | null {
+  const r = raw as Row | null
+  if (r && r.type === 'vocab_choice' && typeof r.id === 'string') {
+    const payload = parseUnderlinePayload('vocab_choice', r.payload)
+    return payload ? { id: r.id, type: 'vocab_choice', paragraphIdx: typeof r.paragraph_idx === 'number' ? r.paragraph_idx : 0, payload } : null
+  }
+  return parseItem(raw)
 }
 
 /** 꼭지 시작 · 끝 · 채점 — API 의 세 동작 */
