@@ -15,15 +15,15 @@ import type { PlanLine } from './plan'
 /** 공장 문항 유형(csat_dcp_items.type) → 평가원 유형 id(TYPE_TABLE 의 키) */
 export const FACTORY_TYPE: Readonly<Record<string, string>> = {
   purpose: 'R-PURPOSE', mood: 'R-MOOD', refer: 'R-REFER', irrelevant: 'R-IRRELEVANT',
-  // 내용 일치(S49 · 작업 A S47 의 원장 길) — 평가원 유형 R-FACT(선지-본문 대응 E2). 어휘 `vocab_choice` 는 아직 넣지 않는다:
-  // 꼭지 화면(dcp-parse · 교재용 유형)과 채점 함수(bank_grade_item)가 그 유형을 받지 않아, 열면 문항 없는 꼭지가 된다(작업 A 에 넘김)
-  content_match: 'R-FACT',
+  // 내용 일치(S49 · 작업 A S47 의 원장 길) — 평가원 유형 R-FACT(선지-본문 대응 E2). 어휘 `vocab_choice` 도 R-VOCAB(V2) —
+  // 꼭지 화면은 dcp-parse.parseBankItem(작업 A LONG_A 1)이 밑줄 문항으로 받는다. 채점은 A 의 20261119060000(bank_grade_item vocab_choice 분기)이 개발 DB 에 적용된 뒤 — 그 전에는 어휘 교재를 열지 않는다
+  content_match: 'R-FACT', vocab_choice: 'R-VOCAB',
   claim: 'R-CLAIM', main_point: 'R-GIST', topic: 'R-TOPIC', title: 'R-TITLE', summary: 'R-SUMMARY',
   order: 'R-ORDER', insert: 'R-INSERT', vocab: 'R-VOCAB', grammar: 'R-GRAMMAR', blank: 'R-BLANK', implication: 'R-IMPLY',
 }
 /** 화면에 쓰는 유형 이름 */
 export const FACTORY_TYPE_LABEL: Readonly<Record<string, string>> = {
-  purpose: '목적', mood: '심경', refer: '지칭', irrelevant: '무관한 문장', content_match: '내용 일치', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
+  purpose: '목적', mood: '심경', refer: '지칭', irrelevant: '무관한 문장', content_match: '내용 일치', vocab_choice: '어휘', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
   summary: '요약', order: '순서', insert: '문장 넣기', vocab: '어휘', grammar: '어법', blank: '빈칸', implication: '함축',
 }
 export const typeLabel = (t: string) => FACTORY_TYPE_LABEL[t] ?? t
@@ -214,7 +214,7 @@ export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, fi
   return exact
 }
 
-const typeList = (types: string[]) => [...new Set(types)].map(typeLabel).join(' · ')
+const typeList = (types: string[]) => [...new Set(types.map(typeLabel))].join(' · ') // 이름으로 거른다 — vocab · vocab_choice 는 둘 다 「어휘」
 /** 교재 곁의 말 — 붙는 꼴마다(S30 §2-3). 「딱 맞는」 · 「추천」 은 쓰지 않는다 */
 export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { band?: BandFitInfo; mix?: CellMixFit }, cell: CellId, rule?: TypeRule | null): string {
   const says = o.mix ? `${typeFitSays(o, cell, rule)} ${mixFitSays(o.mix)}` : typeFitSays(o, cell, rule)
