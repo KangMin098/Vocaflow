@@ -132,6 +132,15 @@ describe('composeBankProduct', () => {
     expect(new Set(out.articleIds).size).toBe(out.articleIds.length)
     expect(out.shortfall.length).toBeGreaterThan(0)
   })
+  it('먼저 실을 문항(판 교체)은 결정론 차례와 상관없이 실리고 빈 자리만 다른 문항으로 채운다(S48)', () => {
+    const all = [...cands('topic', 12), ...cands('main_point', 12)]
+    const keep = new Set(['topic-11', 'topic-10', 'main_point-11'])
+    const out = composeBankProduct({ ...spec, preferItems: keep }, all)
+    const ids = out.units.flatMap((u) => u.lessons.flatMap((l) => l.items.map((i) => i.item_id)))
+    for (const k of keep) expect(ids).toContain(k)
+    expect(ids).toHaveLength(16)
+    expect(out.shortfall).toEqual([])
+  })
   it('모자라면 채우지 않고 shortfall 에 적는다 · 다른 자리가 쓴 글을 뺀다', () => {
     const out = composeBankProduct({ ...spec, excludeArticles: new Set(['topic-a0', 'topic-a1']) }, [...cands('topic', 8), ...cands('main_point', 8)])
     expect(out.shortfall).toEqual([{ unit: 1, item_type: 'topic', need: 8, have: 6 }])

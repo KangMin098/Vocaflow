@@ -120,8 +120,9 @@ export interface LedgerSlot {
   /** 그 유형 · 학년의 지문 낱말 수 범위(형식 관문과 같은 자). */
   words: { min: number; max: number }
   /**
-   * 띠 길(S43 · 기본 꺼짐): 켜면 학년 기준을 1.1 수준 대신 **실제 시험 띠**로 본다 — 띠 판정이 있는 구간은 띠로(그 기준의 띠 · out 아님),
-   * 띠 판정이 없는 구간은 지금처럼 1.1 수준으로.
+   * 띠 길: 켜면 학년 기준을 1.1 수준 대신 **실제 시험 띠**로 본다 — 그 기준의 띠와 정확히 같아야 한다(이웃 띠 · out 은 안 됨).
+   * S48(사용자 결정 2026-11-18 21:57 · 생산 기준 = 실제 시험 띠): 띠 판정이 없는 구간은 뺀다(no_band — 예전에는 1.1 수준으로 봤다).
+   * 생산 줄(bank-ledger-select)은 기본으로 켠다. 꺼 두면(값 없음) 예전 1.1 수준 규칙이다.
    */
   bandRule?: boolean
   /** 낱말 평균 범위 거름을 끈다(띠 길과 겹침을 재 보려고 · 기본 켜짐) */
@@ -136,7 +137,8 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (!LEDGER_RUBRICS.includes(span.rubric_version)) return no('rubric')
   if (span.decision !== 'use') return no('decision_not_use')
   if (!span.passage) return no('not_passage')
-  if (slot.bandRule && span.band) {
+  if (slot.bandRule) {
+    if (!span.band) return no('no_band')
     if (span.band.band_fit === 'out' || span.band.exam_band !== LEDGER_BAND_FOR_BASIS[slot.basis]) return no('band')
   } else if (span.level !== LEDGER_LEVEL_FOR_BASIS[slot.basis]) return no('level')
   if (span.self_contained !== 'yes') return no('not_self_contained')
