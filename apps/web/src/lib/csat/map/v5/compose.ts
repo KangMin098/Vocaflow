@@ -9,7 +9,7 @@ import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, 
 import { BASES, gradeOfScore, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import type { ItemExplanation } from './explain'
 import { gapOf, type Gap } from './gap'
-import { guidanceFor, judgeCheckpoint, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
+import { guidanceFor, judgeCheckWindow, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
 import { allocate, BASELINE, METHODS, planLines, productPickOf, weeklyProgress, type Allocation, type MethodId, type PlanChoice, type PlanLine, type WeekSlot } from './plan'
 
 export interface ComposeInput {
@@ -42,8 +42,11 @@ export interface ComposeInput {
   takenExamIds: string[]
   /** 학습자가 표시한 「한 것」 — 계획 줄 × 주차(가장 늦은 표시가 지금 값 · 입력 순서대로) */
   done: { cell: CellId; week: number; done: boolean }[]
-  /** 이미 학습자가 고른 점검(칸 × 점검 기준일) — 다시 묻지 않는다 */
-  decided: { cell: CellId; dueOn: string }[]
+  /**
+   * 이미 학습자가 고른 점검(칸 × 점검 기준일) — 다시 묻지 않는다.
+   * outcome · at(고른 시각)이 있으면 그 칸의 「마지막 칸 판정」 을 안다(filled · not_filled 만) — 누적 창이 그 뒤로 이어 모은다(v5-canon-1.13)
+   */
+  decided: { cell: CellId; dueOn: string; outcome?: string | null; at?: string | null }[]
   /**
    * 품목을 놓은 줄에서 마친 꼭지(S25 · F1 §3 K4) — 그 줄의 칸 · 마친 시각. **진행률에만 쓴다**(칸 상태 · 판정 · 점검은 응답지로만).
    * 품목을 놓은 줄은 「한 것 표시」 대신 이것으로 그 주에 한 것을 센다(주당 꼭지 수를 다 마치면 그 줄을 한 것으로 본다)
@@ -76,7 +79,11 @@ export function frozenPlanOf(row: { lines: unknown; allocation: unknown; goalVer
  * 그 기준의 목표 · 계획은 기준을 그쪽으로 바꾸면 열린다. past = 전에 골랐던 기준(「지난 기준 기록」)
  */
 export interface GradeTrackView { track: Track; map: CellMap; sheets: number; past: boolean; noLevel: number; listening: LumpStatus | null }
-export interface CheckpointView { cell: CellId; dueOn: string; since: string; method: MethodId; result: CheckResult & { newItems: [number, number] } }
+/**
+ * 2주 점검 한 칸 — 두 층(v5-canon-1.13): execution = 실행 점검(이 주기에 계획한 주 가운데 한 것으로 표시된 주 — 칸 상태 · 판정과 무관) ·
+ * result = 칸 판정(입력한 응답지로만 · 누적 창). window = 판정에 쓴 응답지 수 · 이번 주기에 새로 넣은 응답지 수
+ */
+export interface CheckpointView { cell: CellId; dueOn: string; since: string; method: MethodId; execution: { weeks: number; done: number }; result: CheckResult & { newItems: [number, number]; window?: { sheets: number; fresh: number } } }
 export interface GoalReachView {
   asOf: string
   /** need_sheet = 점수만 넣은 상태 — 응답지를 넣기 전까지 지도는 비어 있다 */
@@ -213,8 +220,10 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const prev = alloc.weeks.find((w) => w.week === weekNow - 1)
   const lastWeekRate = prev && input.planAsOf && prev.cells.length ? prev.cells.filter((cell) => doneNow.get(`${prev.week}|${cell}`) === true).length / prev.cells.length : null
 
-  // 2주 점검 — 주기가 끝난 칸. 판정은 그 칸의 주기가 시작된 뒤에 입력된 응답지의 해당 칸 문항으로만
+  // 2주 점검 — 주기가 끝난 칸. 두 층(v5-canon-1.13): 실행 점검(계획한 주 · 한 것) + 칸 판정(입력한 응답지 · 누적 창)
   const decided = new Set(input.decided.map((d) => `${d.cell}|${d.dueOn}`))
+  const lastJudged = new Map<string, string>()
+  for (const d of input.decided) if ((d.outcome === 'filled' || d.outcome === 'not_filled') && d.at && (!lastJudged.has(d.cell) || d.at > lastJudged.get(d.cell)!)) lastJudged.set(d.cell, d.at)
   const checkpoints: CheckpointView[] = []
   if (input.planAsOf) for (const w of alloc.weeks) {
     if (w.week >= weekNow) break
@@ -229,8 +238,11 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
       const dueOn = new Date(Date.parse(`${w.startsOn}T00:00:00Z`) + 7 * DAY).toISOString().slice(0, 10)
       if (decided.has(`${cell}|${dueOn}`)) continue
       const method = lines.find((l) => l.cell === cell)?.method ?? 'basic'
-      const result = judgeCheckpoint({ cell, since, asOf, records, before: statusOf(cellMap(records, new Date(Date.parse(since) - 1).toISOString()), cell), after: statusOf(map, cell), method, methodHistory: input.methodHistory[cell] ?? [] })
-      checkpoints.push({ cell, dueOn, since, method, result })
+      const result = judgeCheckWindow({ cell, since, lastJudgedAt: lastJudged.get(cell) ?? null, asOf, records, before: statusOf(cellMap(records, new Date(Date.parse(since) - 1).toISOString()), cell), after: statusOf(map, cell), method, methodHistory: input.methodHistory[cell] ?? [] })
+      // 실행 점검 — 이 주기(startWeek ~ w)에 그 칸을 계획한 주 가운데 한 것으로 표시된 주(교재 줄은 그 주의 꼭지를 다 마친 주)
+      const cycleWeeks = alloc.weeks.filter((x) => x.week >= startWeek.week && x.week <= w.week && x.cells.includes(cell))
+      const execution = { weeks: cycleWeeks.length, done: cycleWeeks.filter((x) => doneNow.get(`${x.week}|${cell}`) === true).length }
+      checkpoints.push({ cell, dueOn, since, method, execution, result })
     }
   }
   const judged = checkpoints.filter((c) => c.result.outcome === 'filled' || c.result.outcome === 'not_filled')

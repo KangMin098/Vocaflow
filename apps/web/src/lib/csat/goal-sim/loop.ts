@@ -14,6 +14,7 @@ import type { MethodId, PlanChoice } from '@/lib/csat/map/v5/plan'
 import { expectedScore, gradeRange, isTrulyWeak, trueCellRates, type Ability, type Boost, type Criterion, type ModelParams, type SimExam } from './model'
 import { practiceWeek, type Assumption } from './practice'
 import { makeSheet, seeded } from './sheet'
+import { judgeByPolicy, newPolicyState, POLICIES, type CheckPolicy, type PolicyOutcome } from './policy'
 
 const DAY = 86_400_000
 /** 「뚜렷이 약한」 칸의 문턱 — 안정 문턱(0.75)보다 0.10 아래(문턱 근처의 표집 흔들림과 구분하려는 보고용 값 · 가정) */
@@ -42,6 +43,10 @@ export interface RunInput {
   /** 첫 회차(없으면 회차 목록의 맨 앞) */
   firstExamId?: string
   seed: string
+  /** 2주 점검의 칸 판정 안(S38 · 없으면 지금 그대로 = 안 0) */
+  policy?: CheckPolicy
+  /** S39 §1-5 · S-6 안: weakOnly = 「자료 부족」 칸은 연습 줄에서 빼고(확인할 칸) 흔들림 · 비어 있음 칸만 연습한다(합성 학습자의 선택으로 흉내) */
+  gapRule?: 'all' | 'weakOnly'
 }
 
 export interface PointedCell { cell: CellId; state: string; n: number; trueP: number | null; trulyWeak: boolean | null; unstable: boolean }
@@ -99,6 +104,12 @@ export interface RunResult {
   rebuilt: number
   /** 2주 점검 판정의 수(filled · not_filled · insufficient …) */
   checkOutcomes: Record<string, number>
+  /** 점검마다 — 몇 주차 · 칸 · 안이 낸 판정 · 그때 참으로 약한가(오판을 센다 · S38) */
+  checkLog: { week: number; cell: CellId; outcome: PolicyOutcome; trulyWeak: boolean | null }[]
+  /** 점검 제안으로 방법을 바꾼 횟수(계획 흔들림 · 다시 만들기 rebuilt 와 따로) */
+  methodChanges: number
+  /** 연습한 칸 × 주 가운데 그때 참으로 약한 칸(S-6 을 잴 때) */
+  practiceWeak: { weak: number; total: number }
 }
 
 export function runLearner(input: RunInput): RunResult {
@@ -117,6 +128,16 @@ export function runLearner(input: RunInput): RunResult {
   const done: ComposeInput['done'] = [], decided: ComposeInput['decided'] = []
   const flags: Flag[] = []
   const checkOutcomes: Record<string, number> = {}
+  const policy = input.policy ?? POLICIES[0], pst = newPolicyState()
+  const checkLog: RunResult['checkLog'] = []
+  let methodChanges = 0
+  const practiceWeak = { weak: 0, total: 0 }
+  /** S-6 weakOnly — 지금 채울 칸 가운데 「자료 부족」 칸을 계획에서 뺀다(빼도 목록에는 남는다) */
+  const weakOnly = (vv: GoalReachView) => {
+    if (input.gapRule !== 'weakOnly' || !vv.gap) return
+    const unjudged = new Set(vv.gap.order.filter((g) => g.status.state === 'insufficient').map((g) => g.cell))
+    choices = [...choices.filter((c) => !unjudged.has(c.cell)), ...[...unjudged].map((cell) => ({ ...(choices.find((c) => c.cell === cell) ?? { cell }), included: false }))]
+  }
   const flag = (code: FlagCode, round: number, detail: string) => flags.push({ code, round, detail })
   const view = (day: number, draft?: ComposeInput['draft']): GoalReachView => composeGoalReach({
     basis: criterion.basis, frozen, draft, asOf: at(day, 12), goal, records, scores, choices, dailyBasics: false, planAsOf, methodHistory,
@@ -180,6 +201,7 @@ export function runLearner(input: RunInput): RunResult {
   const first = (input.firstExamId && input.exams.find((e) => e.id === input.firstExamId)) || input.exams[0]
   const s0 = sit(first, 0)
   planAsOf = at(0, 12)
+  weakOnly(view(0))
   save(0)
   let v = view(0)
   snap(0, 0, first.id, s0, v)
@@ -190,6 +212,7 @@ export function runLearner(input: RunInput): RunResult {
     v = view((week - 1) * 7 + 1)
     const cells = (v.progress?.cells ?? []).map((c) => c.cell)
     for (const c of cells) done.push({ cell: c, week, done: true })
+    if (cells.length) { const rw = trueCellRates(input.exams, ability, boost(), params); for (const c of cells) { practiceWeak.total++; if (isTrulyWeak(rw, c) === true) practiceWeak.weak++ } }
     byCell = practiceWeek(byCell, cells, assumption)
     const sheetWeek = input.sheetEveryWeeks !== null && week % input.sheetEveryWeeks === 0 && round < input.cycles
     let examId: string | null = null, observed: number | null = null
@@ -199,17 +222,23 @@ export function runLearner(input: RunInput): RunResult {
       if (ex) { observed = sit(ex, week * 7 - 1); examId = ex.id }
     }
     v = view(week * 7)
+    // 참 정답 확률은 이 주에 한 번만 잰다(오판을 셀 때 쓴다)
+    const ratesNow = v.checkpoints.length ? trueCellRates(input.exams, ability, boost(), params) : {}
     for (const c of v.checkpoints) {
-      checkOutcomes[c.result.outcome] = (checkOutcomes[c.result.outcome] ?? 0) + 1
-      if (c.result.outcome === 'insufficient') flag('checkpoint_insufficient', round, `${week}주 ${c.cell}: ${c.result.message}`)
-      decided.push({ cell: c.cell, dueOn: c.dueOn })
-      const pick = c.result.proposals[0]
+      // 제품이 낸 점검을 안대로 다시 판정한다(안 0 은 제품 판정 그대로)
+      const pj = judgeByPolicy(policy, pst, { cell: c.cell, since: c.since, asOf: at(week * 7, 12), records, method: c.method, methodHistory: methodHistory[c.cell] ?? [], product: c.result })
+      checkOutcomes[pj.outcome] = (checkOutcomes[pj.outcome] ?? 0) + 1
+      checkLog.push({ week, cell: c.cell, outcome: pj.outcome, trulyWeak: isTrulyWeak(ratesNow, c.cell) })
+      // 판정 없이 지난 점검 — 1.12 까지의 「자료 부족」 · 1.13 의 「모으는 중」
+      if (pj.outcome === 'insufficient' || pj.outcome === 'collecting') flag('checkpoint_insufficient', round, `${week}주 ${c.cell}: ${c.result.message}`)
+      decided.push({ cell: c.cell, dueOn: c.dueOn, outcome: c.result.outcome, at: at(week * 7, 12) })
+      const pick = pj.proposals[0]
       if (!pick) continue
       methodHistory[c.cell] = [...(methodHistory[c.cell] ?? []), c.method]
-      if (pick.kind !== 'keep_basic' && pick.method) choices = [...choices.filter((x) => x.cell !== c.cell), { cell: c.cell, method: pick.method }]
+      if (pick.kind !== 'keep_basic' && pick.method) { choices = [...choices.filter((x) => x.cell !== c.cell), { cell: c.cell, method: pick.method }]; methodChanges++ }
       save(week * 7, { mode: 'edit', again: [c.cell] })
     }
-    if (view(week * 7).planChange) { save(week * 7, { mode: 'rebuild' }); rebuilt++ }
+    if (view(week * 7).planChange) { weakOnly(view(week * 7)); save(week * 7, { mode: 'rebuild' }); rebuilt++ }
     if (sheetWeek) snap(round, week * 7, examId, observed, view(week * 7))
   }
   // 응답지를 다시 내지 않은 경우에도 끝 시점의 지도를 한 번 남긴다
@@ -223,7 +252,7 @@ export function runLearner(input: RunInput): RunResult {
     targetGrade: input.targetGrade, targetCut, startTrueScore: +startTrue.toFixed(2), endTrueScore: +endTrue.toFixed(2), reachedTrue,
     reachedObserved: last.observedGrade === null ? null : last.observedGrade <= input.targetGrade,
     closure: startTrue >= targetCut ? null : +((endTrue - startTrue) / (targetCut - startTrue)).toFixed(3),
-    rounds, flags, practicedCells: byCell, rebuilt, checkOutcomes,
+    rounds, flags, practicedCells: byCell, rebuilt, checkOutcomes, checkLog, methodChanges, practiceWeak,
   }
 }
 

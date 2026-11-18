@@ -906,29 +906,39 @@ function WeekPaused({ view, lessons }: { view: GoalReachView; lessons: Record<st
     </div>
   )
 }
-/** 점검 문장 옆의 교재 진행 사실 — 교재 풀이는 칸 상태 · 점검에 넣지 않는다는 것을 함께 말한다 */
-function CheckpointBank({ view, cell, lessons }: { view: GoalReachView; cell: CellId; lessons: Record<string, LessonRow[]> }) {
-  const line = view.lines.find((l) => l.cell === cell && l.material === 'bank_product' && l.product)
-  const fact = line?.product ? bankFact(line.product, lessons) : null
-  if (!fact) return null
-  return <p className="mt-1 text-[var(--t2)]" data-testid="checkpoint-bank">{fact}. 교재에서 푼 것은 칸 상태와 점검에 넣지 않아요 — 점검은 응답지로만 해요.</p>
+/**
+ * 실행 점검(v5-canon-1.13 · 두 층의 첫 층) — 이 주기에 계획한 주 가운데 한 것으로 표시된 주 · 교재 줄이면 꼭지 진행과 교재 풀이의 맞힌 비율.
+ * 교재 풀이의 맞힌 비율은 **참고**다 — 칸 상태 · 점검 결과 · 계획을 바꾸지 않는다(정본 §1-4 규칙 7). 칸이 채워졌는지는 아래 「응답지 점검」 이 응답지로만 본다.
+ */
+function CheckpointExecution({ view, c, lessons }: { view: GoalReachView; c: GoalReachView['checkpoints'][number]; lessons: Record<string, LessonRow[]> }) {
+  const line = view.lines.find((l) => l.cell === c.cell && l.material === 'bank_product' && l.product)
+  const rows = line?.product ? lessons[line.product.id] ?? [] : []
+  const tried = rows.reduce((n, r) => n + r.attempted, 0), right = rows.reduce((n, r) => n + r.correct, 0)
+  return (
+    <div className="mt-2" data-testid="checkpoint-execution" data-weeks={c.execution.weeks} data-done={c.execution.done}>
+      <p><span className="font-semibold">실행 점검</span> — 계획한 {c.execution.weeks}주 가운데 {c.execution.done}주를 한 것으로 표시했어요{line?.product ? '(교재 줄은 그 주의 꼭지를 다 마친 주)' : ''}.</p>
+      {line?.product && rows.length > 0 && (
+        <p className="text-[var(--t2)]" data-testid="checkpoint-bank">교재 「{line.product.title}」 — 전체 {rows.length}꼭지 중 {rows.filter((r) => r.done).length}꼭지 마침{tried > 0 ? ` · 푼 문항 ${tried}개 중 ${right}개 맞힘` : ''}. 교재 풀이는 참고예요 — 응답지 점검이 아니고, 칸 상태와 점검 결과에 넣지 않아요.</p>)}
+    </div>
+  )
 }
+const CHECK_OUTCOME_LABEL: Record<string, string> = { filled: '채워짐', not_filled: '아직 안정 아님', collecting: '모으는 중', insufficient: '자료 부족' }
 
 function Checkpoints({ view, lessons, busy, onChoose }: { view: GoalReachView; lessons: Record<string, LessonRow[]>; busy: boolean; onChoose: (cell: CellId, dueOn: string, kind: 'filled' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items', method?: MethodId) => void }) {
   if (!view.checkDue) return null
   return (
     <section className={`${box} mt-6`} aria-labelledby="chk-h" data-testid="checkpoints">
-      <h2 id="chk-h" className="text-lg font-semibold">2주 점검 — 응답지로 다시 볼 때예요</h2>
-      <p className="mt-1 text-[var(--t2)]">계획한 칸의 2주가 지났어요. 그 사이에 넣은 응답지의 그 칸 문항으로만 봐요. 문항이 3개가 안 되면 아직 판단할 자료가 부족하다고 봐요.</p>
+      <h2 id="chk-h" className="text-lg font-semibold">2주 점검 — 실행 점검과 응답지 점검</h2>
+      <p className="mt-1 text-[var(--t2)]">계획한 칸의 2주가 지났어요. 두 가지를 봐요. <b>실행 점검</b>은 계획대로 했는지예요(한 것 표시 · 교재 꼭지). <b>응답지 점검</b>은 칸이 채워졌는지를 넣은 응답지로만 봐요 — 최근 응답지 3회를 합쳐(최근 것에 무게를 더 둬요) 그 칸 문항이 3개 모이면 보고, 모자라면 다음 응답지에서 이어 모아요(모으는 중).</p>
       <Recommend view={view} />
       {view.checkpoints.map((c) => (
         <div key={`${c.cell}-${c.dueOn}`} className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="checkpoint" data-cell={c.cell} data-outcome={c.result.outcome}>
           <h3 className="font-semibold">{cellName(c.cell)} <span className="font-normal text-[var(--t2)]">· {methodOf(c.method).label} · 점검일 {c.dueOn}</span></h3>
-          <p className="mt-1" data-testid="checkpoint-message">{c.result.message}</p>
-          <CheckpointBank view={view} cell={c.cell} lessons={lessons} />
+          <CheckpointExecution view={view} c={c} lessons={lessons} />
+          <p className="mt-2" data-testid="checkpoint-message"><span className="font-semibold">응답지 점검 — {CHECK_OUTCOME_LABEL[c.result.outcome] ?? c.result.outcome}</span> · {c.result.message}</p>
           {c.result.outcome === 'filled' ? <button type="button" className={`${btn} mt-2`} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, 'filled')} data-testid={`ack-${c.cell}`}>확인했어요</button> : (
             <div className="mt-2" data-testid="proposals">
-              <p>{c.result.outcome === 'insufficient' ? '다음 응답지를 넣을 때까지 어떻게 할지 골라 주세요.' : '다음에 어떻게 할지 골라 주세요.'}</p>
+              <p>{c.result.outcome === 'collecting' ? '응답지를 모으는 동안 어떻게 할지 골라 주세요.' : c.result.outcome === 'insufficient' ? '다음 응답지를 넣을 때까지 어떻게 할지 골라 주세요.' : '다음에 어떻게 할지 골라 주세요.'}</p>
               <div className="mt-1 flex flex-wrap gap-2">{c.result.proposals.map((p) => <button key={`${p.kind}-${p.method ?? ''}`} type="button" className={btn} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, p.kind, p.method)} data-testid={`propose-${c.cell}-${p.kind}-${p.method ?? 'none'}`}>{p.label}</button>)}</div>
             </div>)}
         </div>))}

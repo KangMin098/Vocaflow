@@ -171,34 +171,37 @@ describe('계획 · 한 것 표시 · 2주 점검 · 조정', () => {
     expect(composeGoalReach(base({ records: [rec], scores: score, planAsOf })).outlook!.level).toBe('risk')
     expect(composeGoalReach(base({ records: [rec], scores: score, planAsOf, done: [{ cell: 'R3-D2', week: 2, done: true }] })).outlook!.level).not.toBe('risk')
   })
-  it('2주 점검 — 그 사이에 넣은 응답지가 없으면 「아직 판단할 자료 부족」 + 유지 또는 변경 중 선택', () => {
+  it('2주 점검 — 이번 주기에 넣은 응답지가 없으면 「모으는 중」(막다른 「자료 부족」 이 아니다 · v5-canon-1.13) + 이어 가기 또는 변경 중 선택 · 실행 점검', () => {
     const v = composeGoalReach(base({ records: [rec], scores: score, planAsOf, exams: EXAMS, takenExamIds: ['2024'] }))
     expect(v.checkDue).toBe(true)
     const c = v.checkpoints.find((x) => x.cell === 'R3-D2')!
     expect(c).toMatchObject({ dueOn: '2026-10-29', method: 'basic' })
-    expect(c.result).toMatchObject({ outcome: 'insufficient', newItems: [0, 0] })
-    expect(c.result.message).toContain('아직 판단할 자료가 부족해요')
-    expect(c.result.proposals[0]).toMatchObject({ kind: 'keep_basic', label: '같은 방법 유지' })
+    expect(c.result).toMatchObject({ outcome: 'collecting', window: { fresh: 0 } })
+    expect(c.result.message).toContain('이번 주기에 넣은 응답지가 아직 없어요')
+    expect(c.result.message).not.toContain('자료가 부족')
+    expect(c.result.proposals[0]).toMatchObject({ kind: 'keep_basic', label: '같은 방법으로 이어 가기' })
+    expect(c.execution).toEqual({ weeks: 2, done: 0 }) // 실행 점검 — 계획한 2주 · 한 것 표시 없음
     expect(c.result.proposals.map((p) => p.kind)).toEqual(expect.arrayContaining(['other_method', 'lower_level']))
     expect(v.recommend.length).toBeGreaterThan(0) // 점검 시점에 풀 회차를 추천한다
   })
-  it('2주 점검 — 그 사이에 넣은 응답지의 그 칸 문항으로만 본다: 안 채워짐 → 제안 · 채워짐 → 채울 칸에서 빠짐 · 전망이 따라 바뀐다', () => {
+  it('2주 점검 — 최근 응답지 3회 누적(새 것에 무게)으로 본다: 안 채워짐 → 제안 · 채워짐 · 전망이 따라 바뀐다(v5-canon-1.13)', () => {
     const bad1 = exam('n1', '2026-10-20', [items('R3-D2', 0, 2, {}, 'n1')]), bad2 = exam('n2', '2026-10-27', [items('R3-D2', 1, 1, {}, 'n2')])
     const not = composeGoalReach(base({ records: [rec, bad1, bad2], scores: score, planAsOf, done: [{ cell: 'R3-D2', week: 2, done: true }] }))
     const c = not.checkpoints[0]
-    expect(c.result).toMatchObject({ outcome: 'not_filled', newItems: [1, 4], before: { state: 'empty', count: [1, 4] }, after: { state: 'empty', count: [2, 8] } })
-    expect(c.result.message).toBe('그 뒤로 넣은 응답지에서 4문항 중 1개 맞힘 — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요')
+    expect(c.result).toMatchObject({ outcome: 'not_filled', newItems: [2, 8], window: { sheets: 3, fresh: 2 }, before: { state: 'empty', count: [1, 4] }, after: { state: 'empty', count: [2, 8] } })
+    expect(c.result.message).toBe('최근 응답지 3회에서 8문항 중 2개 맞힘(최근 것에 무게를 더 두면 31%) — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요')
+    expect(c.execution).toEqual({ weeks: 2, done: 1 }) // 실행 점검 — 2주차만 한 것으로 표시
     expect(c.result.proposals.map((p) => p.kind)).toEqual(['other_method', 'other_method', 'lower_level', 'keep_basic'])
     expect(not.outlook).toMatchObject({ level: 'caution' })
     expect(not.outlook!.reasons.join(' ')).toContain('최근 점검 1칸 중 0칸이 채워졌어요')
-    // 그 사이 응답지 2회에서 4문항을 다 맞힘 → 채워짐. 지도(최근 3회)는 5/8 흔들림이라 채울 칸에는 아직 남는다 — 판정과 지도는 따로 말한다
+    // 최근 3회(앞 회차 무게 × 0.5)에서 무게 둔 정답률 0.81 → 채워짐. 지도(최근 3회 · 무게 없음)는 5/8 흔들림이라 채울 칸에는 아직 남는다 — 판정과 지도는 따로 말한다
     const good1 = exam('g1', '2026-10-20', [items('R3-D2', 2, 0, {}, 'g1')]), good2 = exam('g2', '2026-10-27', [items('R3-D2', 2, 0, {}, 'g2')])
     const filled = composeGoalReach(base({ records: [rec, good1, good2], scores: score, planAsOf, done: [{ cell: 'R3-D2', week: 2, done: true }] }))
-    expect(filled.checkpoints[0].result).toMatchObject({ outcome: 'filled', newItems: [4, 4], proposals: [] })
+    expect(filled.checkpoints[0].result).toMatchObject({ outcome: 'filled', newItems: [5, 8], proposals: [] })
     expect(filled.map.cells['R3-D2']).toMatchObject({ n: 8, correct: 5, state: 'shaky' })
     expect(filled.outlook!.level).toBe('on_track')
-    // 문항이 2개뿐이면 다 맞혀도 판단하지 않는다
-    expect(composeGoalReach(base({ records: [rec, good1], scores: score, planAsOf })).checkpoints[0].result).toMatchObject({ outcome: 'insufficient', newItems: [2, 2] })
+    // 이번 주기 응답지에 그 칸 문항이 2개뿐이어도 누적 창(최근 3회)에 3문항이 넘으면 판정한다 — 새 것에 무게: (0.5×1 + 1×2) / (0.5×4 + 1×2) = 0.625
+    expect(composeGoalReach(base({ records: [rec, good1], scores: score, planAsOf })).checkpoints[0].result).toMatchObject({ outcome: 'not_filled', newItems: [3, 6], window: { sheets: 2, fresh: 1 } })
     // 이미 고른 점검은 다시 묻지 않는다
     expect(composeGoalReach(base({ records: [rec, bad1, bad2], scores: score, planAsOf, decided: [{ cell: 'R3-D2', dueOn: '2026-10-29' }] })).checkpoints).toEqual([])
   })

@@ -60,7 +60,7 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     exams: data.exams,
     takenExamIds: data.sessions.map((s) => s.examId),
     done: data.done,
-    decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn })),
+    decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn, outcome: typeof c.result?.outcome === 'string' ? c.result.outcome : null, at: c.resolvedAt })),
     lessonsDone,
   }
 }
@@ -205,7 +205,7 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
     // 판정(그때 계산된 것)은 기록으로 남긴다. 고른 것은 없다(chosen = null · closedBy = rebuild)
     const pending = (await loadGoalReachView(db, userId, now)).view.checkpoints
     if (pending.length) {
-      const { error } = await db.from('csat_goal_check').insert(pending.map((c) => ({ user_id: userId, plan_id: data.plan!.id, kind: 'biweekly', cell: c.cell, method: c.method, due_on: c.dueOn, items: [], short_of_items: c.result.outcome === 'insufficient', result: { ...c.result, chosen: null, closedBy: 'rebuild' }, resolved_at: now.toISOString() })))
+      const { error } = await db.from('csat_goal_check').insert(pending.map((c) => ({ user_id: userId, plan_id: data.plan!.id, kind: 'biweekly', cell: c.cell, method: c.method, due_on: c.dueOn, items: [], short_of_items: c.result.outcome === 'insufficient' || c.result.outcome === 'collecting', result: { ...c.result, chosen: null, closedBy: 'rebuild' }, resolved_at: now.toISOString() })))
       if (error) throw new Error(`점검 닫기 저장 실패: ${error.message}`)
     }
   }
@@ -359,7 +359,7 @@ export async function chooseAfterCheck(db: SupabaseClient, userId: string, raw: 
   if (!check) throw new GoalReachInputError('지금 고를 점검이 아니에요')
   const chosen = check.result.proposals.find((p) => p.kind === b.kind && (p.method ?? null) === (b.method ?? null)) ?? null
   if (check.result.outcome !== 'filled' && !chosen) throw new GoalReachInputError('제안에 없는 선택이에요')
-  const { error } = await db.from('csat_goal_check').insert({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: check.result.outcome === 'insufficient', result: { ...check.result, chosen: chosen ?? null }, resolved_at: now.toISOString() })
+  const { error } = await db.from('csat_goal_check').insert({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: check.result.outcome === 'insufficient' || check.result.outcome === 'collecting', result: { ...check.result, chosen: chosen ?? null }, resolved_at: now.toISOString() })
   if (error) throw new Error(`점검 결과 저장 실패: ${error.message}`)
   if (!chosen) return { view: (await loadGoalReachView(db, userId, now)).view }
   const history = { ...(data.plan?.methodHistory ?? {}), [check.cell]: [...(data.plan?.methodHistory?.[check.cell] ?? []), check.method] }

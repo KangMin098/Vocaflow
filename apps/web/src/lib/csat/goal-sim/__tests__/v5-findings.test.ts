@@ -58,9 +58,9 @@ describe('F2 · 계획 뒤 응답지를 다시 넣지 않으면 점검은 모두
   // 계획대로 「한 것 표시」 를 2주 다 했고, 응답지는 더 넣지 않았다
   const done = [1, 2].flatMap((week) => frozen.alloc.weeks.find((w) => w.week === week)!.cells.map((cell) => ({ cell, week, done: true })))
   const v = composeGoalReach({ ...base, asOf: at(15), planAsOf: at(0), frozen, done })
-  it('지금 — 2주 점검이 열렸고 전부 「insufficient」 · 전망 순조', () => {
+  it('지금 — 2주 점검이 열렸고 전부 판정 없음(1.13 「모으는 중」 · 1.12 까지 「insufficient」) · 전망 순조', () => {
     expect(v.checkpoints.length).toBeGreaterThan(0)
-    expect(v.checkpoints.every((c) => c.result.outcome === 'insufficient')).toBe(true)
+    expect(v.checkpoints.every((c) => c.result.outcome === 'collecting')).toBe(true)
     expect(v.outlook?.level).toBe('on_track')
   })
   it('고침(화면의 말) — 확인할 응답지가 없다는 사실을 첫 사유로 말한다(제목 이름 「순조」 는 용어표 그대로 — 정본 제안 P-2)', () => {
@@ -97,7 +97,7 @@ describe('F4 · 계획을 세운 날 본 응답지(계획의 근거)가 2주 점
   const plan = composeGoalReach({ ...base, planAsOf: at(0) })
   const frozen = { savedAt: at(0), goalVersionId: null, lines: plan.lines, alloc: plan.alloc! }
   const v = composeGoalReach({ ...base, asOf: at(15), planAsOf: at(0), frozen })
-  it('고침 — 계획을 세우기 전(또는 그 근거가 된) 응답지는 점검 판정에 넣지 않는다(S37 · v5-canon-1.12)', () => {
-    expect(v.checkpoints.every((c) => c.result.outcome === 'insufficient')).toBe(true)
+  it('고침 — 계획을 세우기 전(또는 그 근거가 된) 응답지만으로는 칸 판정을 하지 않는다(S37 · 1.13 은 이번 주기 응답지가 하나도 없으면 「모으는 중」)', () => {
+    expect(v.checkpoints.every((c) => c.result.outcome === 'collecting')).toBe(true)
   })
 })
