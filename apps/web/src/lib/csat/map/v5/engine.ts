@@ -27,3 +27,11 @@ export const kice3Only = (env: Record<string, string | undefined> = process.env)
  */
 export const BAND_FIT_ENV = 'CSAT_MAP_BAND_FIT' as const
 export const bandFitOn = (env: Record<string, string | undefined> = process.env) => env[BAND_FIT_ENV] === '1'
+
+/**
+ * 「칸의 실제 기출 유형 구성」(S47 · 기본 꺼짐). 서버 환경 변수 CSAT_MAP_CELL_MIX=1 일 때만 켜진다 — 시험 밖에서 켜지 않는다(공개 결정 전).
+ * 켜면: 정확히 맞는 교재가 없는 칸에서 (1) 이웃 교재 곁에 「이 칸의 실제 기출 n개 가운데 k% 가 이 교재와 같은 유형」 (2) 교재가 없는 칸에 「이 칸의 실제 기출은 …유형」 을 덧붙인다.
+ * 교재를 고르는 규칙 B · 붙는 꼴(fit) · 칸 상태 · 판정은 바뀌지 않는다(말만).
+ */
+export const CELL_MIX_ENV = 'CSAT_MAP_CELL_MIX' as const
+export const cellMixOn = (env: Record<string, string | undefined> = process.env) => env[CELL_MIX_ENV] === '1'
