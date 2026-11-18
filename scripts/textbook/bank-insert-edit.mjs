@@ -6,7 +6,7 @@
 // 원래 글 · 원장 · 문항은 그대로다(기존 행 수정 0). 새 글은 원장 판정 전이라 K1 ①(출처)이 서지 않는다 — 시험(검수 통과율)은 잴 수 있고,
 // 품목으로 열려면 새 글의 원장 판정(작업 G 의 1.1 길)과 지문 관문(교차)이 먼저다.
 //
-//   ① --export --spans <bank-ledger-select 의 목록(--types insert)> --dir <폴더> [--size 8] [--need 16]
+//   ① --export --spans <bank-ledger-select 의 목록(--types insert)> --dir <폴더> [--size 8] [--need 16] [--prefer-structure story_arc,process_sequence]
 //        → chunk-NN.json : 과제 { article_id, passage, sentences[], candidates[], deep, ledger, changes: [], position: 0, rationale_ko: '' }
 //        집필 세션이 changes([{ before, after, why_ko }] — before 는 지문에 정확히 한 번) · position(다듬은 글에서 뺄 문장 번호 1~5) · rationale_ko 를 채운다.
 //   ② --import --dir <폴더> --band <밴드> --bank-run <실행> --maker-model claude|codex --maker-session <세션> [--maker-batch <자리>] [--commit]
@@ -40,7 +40,10 @@ if (flag('export')) {
   const size = Number(arg('size') ?? 8)
   const need = Number(arg('need') ?? 16)
   const pending = new Set([...chunkFiles(), ...outFiles()].flatMap((f) => readJson(path.join(DIR, f)).map((t) => String(t.article_id))))
-  const todo = spans.filter((r) => !pending.has(String(r.article_id))).slice(0, need)
+  // LONG_A 6: --prefer-structure story_arc,process_sequence — 그 짜임(원장 structure)의 구간을 먼저(이야기 · 과정 글은 지칭이 한 자리 건너 이어지기 어렵다)
+  const prefer = String(arg('prefer-structure') ?? '').split(',').map((s) => s.trim()).filter(Boolean)
+  const rank = (r) => (prefer.length && prefer.includes(String(r.ledger?.structure ?? '')) ? 0 : 1)
+  const todo = spans.filter((r) => !pending.has(String(r.article_id))).sort((a, b) => rank(a) - rank(b)).slice(0, need)
   const start = Math.max(0, ...[...chunkFiles(), ...outFiles()].map((f) => Number(f.slice(6, 8)) + 1))
   const tasks = todo.map((r) => ({
     article_id: r.article_id,
@@ -50,6 +53,10 @@ if (flag('export')) {
       '이 글은 우리가 쓴 글이라 **지문을 조금 다듬을 수 있다.** 뺄 문장 하나를 정하고, 그 문장이 들어갈 자리가 하나뿐이 되도록 단서를 **양쪽에** 둔다: ' +
       '뺄 문장 안에 앞 문장을 받는 말(지시어 · 대명사 · 연결어 · 앞 문장의 낱말을 되받는 명사구)을, 그리고 뒤 문장 첫머리에 뺄 문장을 받는 말을 둔다. ' +
       '다른 자리(특히 바로 앞뒤 자리와 맨 끝)에 넣으면 지칭이 끊기거나 대조가 어긋나게 만든다. ' +
+      // LONG_A 6(S47 시험 6/16 의 까닭 「한 자리 건너서도 지칭된다 · 첫 문장의 쟁점도 받을 수 있다」): 앞 단서를 좁힌다
+      '**뺄 문장은 바로 앞 문장에만 처음 나오는 새 지시 대상을 받아야 한다** — 그 대상(사람 · 사물 · 사건 · 수치 · 단계)이 앞 문장에서 처음 등장하고, 그보다 앞 문장들에는 없어야 한다. ' +
+      '글 전체의 쟁점 · 주제어 · 여러 문장에 되풀이되는 낱말을 받는 문장(「This idea」 「such a view」 「the problem」 처럼 어느 자리에서도 읽히는 말)은 고르지 않는다. ' +
+      '뒤 문장 첫머리의 말도 뺄 문장에만 있는 대상을 받게 한다. 이야기 · 과정(차례가 있는 글)이면 시간 · 단계 순서를 단서로 쓴다. ' +
       '`changes` 는 [{ before, after, why_ko }] — before 는 지금 지문에 **정확히 한 번** 나오는 글자, after 는 바꿀 글자다. 문장을 더하거나 빼지 않는다(문장 수 · 문단 수 그대로) · 낱말 수는 ±15% 안 · 논지 · 사실은 바꾸지 않는다. ' +
       '`position` 은 다듬은 글을 문장으로 갈랐을 때 뺄 문장의 번호(0부터 · 1~5 만). `rationale_ko` 는 한국어 2~4문장: 양쪽 단서(영어를 따옴표로 그대로 인용)와 다른 자리가 왜 안 되는지. ' +
       '다듬어도 자리가 하나로 정해지지 않으면 과제를 결과에서 뺀다.',

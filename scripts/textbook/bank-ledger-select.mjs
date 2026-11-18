@@ -143,7 +143,7 @@ for (const s of ordered) {
     article_id: a.id,
     type,
     passage: text,
-    ledger: { ledger_id: l.id, span_id: s.id, rubric: l.rubric_version, content_sha256: l.content_sha256, span_content_sha256: s.span_content_sha256, level: s.level, mean_v: s.mean_v, word_count: s.word_count, edit_need: s.edit_need, article_status: a.status },
+    ledger: { ledger_id: l.id, span_id: s.id, rubric: l.rubric_version, content_sha256: l.content_sha256, span_content_sha256: s.span_content_sha256, level: s.level, mean_v: s.mean_v, word_count: s.word_count, edit_need: s.edit_need, article_status: a.status, genre: s.genre ?? null, structure: s.structure ?? null },
     deep: L.makerDeep(type, s.deep),
     ...(insert ? { insert } : {}),
   })
