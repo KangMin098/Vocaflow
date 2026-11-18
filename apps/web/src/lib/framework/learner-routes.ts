@@ -280,8 +280,8 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
   {
     path: '/csat/formulas',
     screen: 'csat-formulas',
-    label: '내 공식',
-    says: '모은 출제 공식 · 최근 예측 적중률 · 함정 계열 커버리지.',
+    label: '내 기준',
+    says: '담은 기준 · 최근 예측 적중률 · 함정 계열 커버리지.',
     group: 'main',
     kind: 'screen',
     section: '학습 관리',

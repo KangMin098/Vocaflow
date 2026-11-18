@@ -120,7 +120,7 @@ function DissectionBody({ draft, onDraft, item, paper, crop, seed, seq, typeName
       {predict && <button className={styles.primary} disabled={selection === null} onClick={submit}>{step === 1 ? '이 문장' : '이 예측으로 대조하기'}</button>}
       {compare && <button className={styles.primary} onClick={() => move(step === 1 ? 'predict2' : step === 2 ? 'predict3' : 'blueprint')}>{step === 3 ? '설계도 보기' : '다음 수 예측하기'}</button>}
       {phase === 'blueprint' && <button className={styles.primary} disabled={busy} onClick={() => seq === 3 ? void finish('transfer') : move('formula')}>{seq === 3 ? '오늘의 해부 마치기' : '공식 한 줄 남기기'}</button>}
-      {phase === 'formula' && <><button className={styles.primary} disabled={busy} onClick={() => void finish('save')}>내 공식에 넣기</button><button className={styles.textButton} disabled={busy} onClick={() => void finish('unsure')}>아직 모르겠음</button></>}
+      {phase === 'formula' && <><button className={styles.primary} disabled={busy} onClick={() => void finish('save')}>내 기준에 담기</button><button className={styles.textButton} disabled={busy} onClick={() => void finish('unsure')}>아직 모르겠음</button></>}
     </div>
   </article>
 }

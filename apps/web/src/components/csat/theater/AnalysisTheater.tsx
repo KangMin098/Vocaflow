@@ -2259,7 +2259,7 @@ export function AnalysisTheater({
                         이 문항 하나에서 얻은 잠정 원리예요. 다른 문항에도 통하는지는 성립 조건이 같을 때만입니다 — 「기출 비교」에서 검수된 사례로 경계를 확인하세요.
                       </p>
                       <button type="button" className={styles.back} onClick={savePrinciple} disabled={principleSaved} data-testid="principle-save">
-                        {principleSaved ? '내 원리에 저장됨' : '이 원리 저장'}
+                        {principleSaved ? '내 기준에 담았어요' : '내 기준에 담기'}
                       </button>
                     </section>
                   ) : null}

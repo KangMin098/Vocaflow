@@ -213,7 +213,7 @@ for (const width of [1280, 1440, 1728]) test(`해부 3수·설계도·공식·�
     if (item < 2) {
       await activate(page, '공식 한 줄 남기기')
       if (item === 0) await page.screenshot({ path: info.outputPath('formula.png'), fullPage: true })
-      await activate(page, item === 0 ? '내 공식에 넣기' : '아직 모르겠음')
+      await activate(page, item === 0 ? '내 기준에 담기' : '아직 모르겠음')
     } else await activate(page, '오늘의 해부 마치기')
   }
   await expect(page.getByTestId('finish')).toContainText('/9 적중')

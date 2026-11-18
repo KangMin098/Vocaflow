@@ -114,7 +114,7 @@ async function afterContrast(L: string, page: Page) {
     await expect(keep).toHaveText('내 기준에 담았어요')
   })
   // E2E-A-1(트랙 A S38): 지시문의 「Workspace에 담기」 = 「내 기준에 담기」(Workspace 는 학습자 화면에 쓰지 않는 내부 말).
-  //   담은 기준은 「내 공식」(/csat/formulas)에 쌓인다 — 담은 뒤 그곳으로 가는 링크가 있고, 열면 담은 문장이 보여야 한다.
+  //   담은 기준은 「내 기준」(/csat/formulas)에 쌓인다 — 담은 뒤 그곳으로 가는 링크가 있고, 열면 담은 문장이 보여야 한다.
   await check(L, '담기 — 담은 기준을 다시 볼 곳으로 가는 링크(E2E-A-1)', async () => {
     const go = page.getByTestId('criterion-kept-link')
     await expect(go).toBeVisible()
@@ -129,7 +129,7 @@ async function afterContrast(L: string, page: Page) {
     const keep = page.getByTestId('summary-keep')
     if (await keep.isVisible().catch(() => false)) {
       await keep.click()
-      await check(L, '학습 정리 — 원리 보관', async () => { await expect(keep).toContainText('내 원리에 보관됨') })
+      await check(L, '학습 정리 — 원리 보관', async () => { await expect(keep).toContainText('내 기준에 담았어요') })
     } else {
       record(L, '학습 정리 — 원리 보관 단추 없음(이 문항의 검수된 원리가 없거나 정답 확인 전)', true, (await page.getByTestId('learning-summary').textContent())?.replace(/\s+/g, ' ').slice(0, 100) ?? '')
     }

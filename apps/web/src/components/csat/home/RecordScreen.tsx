@@ -72,7 +72,7 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
                     <dd>{cov.families}</dd>
                   </div>
                   <div className={home.meter}>
-                    <dt>내 공식</dt>
+                    <dt>내 기준</dt>
                     <dd>{cov.formulas}</dd>
                   </div>
                 </dl>
@@ -107,7 +107,7 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
 
             <section className={home.section}>
               <h2 className={home.sectionHead}>
-                내 공식 <small>{rec?.record.formulas.length ?? 0}</small>
+                내 기준 <small>{rec?.record.formulas.length ?? 0}</small>
               </h2>
               {rec && rec.record.formulas.length ? (
                 <ul className={home.list}>
@@ -122,11 +122,11 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
                   ))}
                 </ul>
               ) : (
-                <p className={home.empty}>해부 끝에서 「내 공식으로 저장」을 고르면 여기에 쌓여요.</p>
+                <p className={home.empty}>해부 끝이나 문항 대조에서 「내 기준에 담기」를 고르면 여기에 쌓여요.</p>
               )}
               <p className={home.daysLegend}>
                 <Link href="/csat/formulas" className="underline underline-offset-4">
-                  공식 전체 보기
+                  내 기준 전체 보기
                 </Link>
               </p>
             </section>

@@ -116,7 +116,7 @@ export function SystemLearningSummary({
               </>
             ) : <p className={styles.summaryEmpty} data-testid="summary-principle-empty" data-state={disclosed ? 'none' : 'withheld'}>{disclosed ? '이 문항의 검수된 원리는 준비 중이에요.' : '이 문항의 원리는 정답을 확인한 뒤에 보여요.'}</p>}
             <div className={styles.summaryFooter}>
-              {canKeep ? <button type="button" onClick={onKeep} disabled={kept} data-testid="summary-keep"><BookOpen size={16} aria-hidden="true" />{kept ? '내 원리에 보관됨' : '이 원리 보관'}</button> : null}
+              {canKeep ? <button type="button" onClick={onKeep} disabled={kept} data-testid="summary-keep"><BookOpen size={16} aria-hidden="true" />{kept ? '내 기준에 담았어요' : '내 기준에 담기'}</button> : null}
               <button type="button" className={styles.summaryContinue} onClick={() => changeStage(2)}>준비된 활동으로 이어가기 <ArrowRight size={16} aria-hidden="true" /></button>
             </div>
           </div>
