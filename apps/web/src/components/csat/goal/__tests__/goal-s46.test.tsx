@@ -39,6 +39,7 @@ describe('같은 칸 새 판 준비 중(S46 §1-4)', () => {
   it('작업 A 가 만드는 칸에서 그 칸 교재를 다 풀었을 때만', () => {
     expect(NEW_EDITION_CELLS.kice3).toContain('R5-D1')
     expect(NEW_EDITION_CELLS.kice3).not.toContain('R3-D2') // S49 — 2권째가 열려 목록에서 뺐다
+    expect(NEW_EDITION_CELLS.g2).not.toContain('E2-D1') // LONG_B 후속 — 내용 일치 6a6d18f9 가 열렸다
     expect(newEditionSays('kice3', 'R5-D1', [{ finished: true }])).toBe('이 칸의 새 교재를 만들고 있어요 — 나오면 이 줄에 보여요. 그동안은 위처럼 이어 가요.')
     expect(newEditionSays('kice3', 'R5-D1', [{ finished: false }])).toBeNull() // 아직 안 푼 교재가 있다
     expect(newEditionSays('kice3', 'R5-D1', [])).toBeNull()

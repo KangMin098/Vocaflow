@@ -16,7 +16,7 @@ import type { PlanLine } from './plan'
 export const FACTORY_TYPE: Readonly<Record<string, string>> = {
   purpose: 'R-PURPOSE', mood: 'R-MOOD', refer: 'R-REFER', irrelevant: 'R-IRRELEVANT',
   // 내용 일치(S49 · 작업 A S47 의 원장 길) — 평가원 유형 R-FACT(선지-본문 대응 E2). 어휘 `vocab_choice` 도 R-VOCAB(V2) —
-  // 꼭지 화면은 dcp-parse.parseBankItem(작업 A LONG_A 1)이 밑줄 문항으로 받는다. 채점은 A 의 20261119060000(bank_grade_item vocab_choice 분기)이 개발 DB 에 적용된 뒤 — 그 전에는 어휘 교재를 열지 않는다
+  // 꼭지 화면은 dcp-parse.parseBankItem(작업 A LONG_A 1)이 밑줄 문항으로 받고, 채점은 bank_grade_item 의 vocab_choice 분기(20261119060000 · 개발 DB 적용 판 20261118204159)가 한다
   content_match: 'R-FACT', vocab_choice: 'R-VOCAB',
   claim: 'R-CLAIM', main_point: 'R-GIST', topic: 'R-TOPIC', title: 'R-TITLE', summary: 'R-SUMMARY',
   order: 'R-ORDER', insert: 'R-INSERT', vocab: 'R-VOCAB', grammar: 'R-GRAMMAR', blank: 'R-BLANK', implication: 'R-IMPLY',
@@ -244,9 +244,10 @@ export const weeksAtBase = (o: Pick<BankOffer, 'units' | 'lessonsPerUnit'>, perW
  * — 만들지 않는 칸에 「준비 중」 을 약속하지 않는다(S37). 새 판이 열리면 그 칸은 이 목록에서 뺀다(열린 교재가 목록에 보이므로 말이 겹치지 않게).
  */
 // S49: 새 판이 열린 칸을 뺐다 — 고1 R3-D2(2권째 0e7b8b3b) · 고2 R3-D3(제목 · 요약 54a82af3) · 고3 · 수능 R3-D2(2권째 c8eae1a2) · R4-D3(함축 16e9bfcd)
+// LONG_B 후속: 고2 E2-D1(내용 일치 6a6d18f9 · A LONG_A 2단계에서 엶)
 export const NEW_EDITION_CELLS: Record<Basis, readonly CellId[]> = {
   g1: ['R3-D1', 'R4-D2'],
-  g2: ['R2-D3', 'R2-D2', 'E2-D1', 'E2-D2', 'V2-D3', 'R5-D1'],
+  g2: ['R2-D3', 'R2-D2', 'E2-D2', 'V2-D3', 'R5-D1'],
   kice3: ['R3-D1', 'R2-D3', 'E2-D1', 'V2-D3', 'R5-D1'],
 }
 /** 그 칸의 교재를 다 풀었고(한 권 이상 끝남 · 아직 안 푼 교재 없음) 작업 A 가 새 판을 만드는 칸일 때만 그 사실 한 줄 */
