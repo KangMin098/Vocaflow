@@ -13,10 +13,10 @@ export interface NextStep { key: NextStepKey; says: string; href: string; cta: s
 export function nextStepOf(v: Pick<GoalReachView, 'stage' | 'planFrozen' | 'planChange' | 'checkpoints'>, week: readonly WeekTask[] | null = null): NextStep {
   if (v.stage === 'need_goal') return { key: 'goal', says: '목표 등급 · 목표일 · 주간 시간을 넣어요.', href: '#goal-h', cta: '목표 넣으러 가기' }
   if (v.stage === 'need_record' || v.stage === 'need_sheet') return { key: 'sheet', says: '밖에서 푼 시험의 응답지 한 장을 넣어요 — 넣으면 칸이 채워지고 계획이 나와요.', href: '#rec-h', cta: '응답지 넣으러 가기' }
-  if (!v.planFrozen) return { key: 'save_plan', says: '아래 계획을 확인하고 「계획 저장」 을 눌러요 — 저장해야 이번 주에 할 것이 나와요.', href: '#plan-h', cta: '계획으로 가기' }
+  if (!v.planFrozen) return { key: 'save_plan', says: '아래 계획을 확인하고 「이 계획으로 시작」 을 눌러요 — 시작해야 이번 주에 할 것이 나와요.', href: '#plan-h', cta: '계획으로 가기' }
   if (v.planChange) return { key: 'plan_change', says: '채울 칸이 바뀌었어요 — 계획을 고칠지, 지금 계획 그대로 갈지 골라요.', href: '#plan-h', cta: '계획으로 가기' }
   if (v.checkpoints.length > 0) return { key: 'checkpoints', says: `2주 점검 ${v.checkpoints.length}칸을 골라요 — 다 고르면 다음 주기의 「이번 주에 할 것」 이 나와요.`, href: '#chk-h', cta: '2주 점검으로 가기' }
   const lesson = (week ?? []).find((t): t is Extract<WeekTask, { kind: 'bank' }> => t.kind === 'bank' && t.next.length > 0)
   if (lesson) return { key: 'lesson', says: `이번 주 꼭지를 풀어요 — 교재 「${lesson.title}」 ${lesson.next.length}꼭지가 남았어요.`, href: '#week-tasks-h', cta: '이번 주에 할 것으로 가기' }
-  return { key: 'practice', says: '이번 주 계획대로 연습하고 계획 줄에서 「한 것 표시」 를 해요.', href: '#plan-h', cta: '계획으로 가기' }
+  return { key: 'practice', says: '이번 주 계획대로 연습하고 「이번 주 한 것 표시」 에서 한 칸을 체크해요.', href: '#plan-h', cta: '계획으로 가기' }
 }

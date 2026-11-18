@@ -48,11 +48,9 @@ async function productLessons(db: SupabaseClient, productId: string): Promise<Le
 /** 품목을 놓은 줄들의 꼭지(차례 + 내 진행) — 품목 id 별 */
 export async function lessonRowsFor(db: SupabaseClient, lines: PlanLine[]): Promise<Record<string, LessonRow[]>> {
   const ids = [...new Set(lines.filter((l) => l.material === 'bank_product' && l.product).map((l) => l.product!.id))]
-  const out: Record<string, LessonRow[]> = {}
-  for (const id of ids) {
-    out[id] = await productLessons(db, id)
-  }
-  return out
+  // 품목마다 따로 읽되 한꺼번에(LONG_B 후속 · 목표 화면 읽기 시간 — 전에는 품목 수만큼 차례로 기다렸다)
+  const got = await Promise.all(ids.map((id) => productLessons(db, id)))
+  return Object.fromEntries(ids.map((id, i) => [id, got[i]]))
 }
 
 /** 계획 진행에 넣을 마친 꼭지(칸 · 시각) — 품목을 놓은 줄이 없으면 은행을 부르지 않는다 */
@@ -105,15 +103,20 @@ export async function loadBankView(db: SupabaseClient | null, basis: Basis, view
   const byBasis = cellMixOn(env)
   const rule = byBasis ? ({ basis, byBasis } as const) : null
   const offers: Record<string, CellOffer[]> = {}
-  for (const l of open) {
-    const p = parseCell(l.cell)
-    const types = itemTypesNearCell(l.cell, rule)
-    if (!p || !types.length) continue
-    // 정확 + 한 단계 이웃 유형으로 한 번에 찾고, 붙는 꼴은 학습지도가 가른다(fitOf · offersForCell) — 두 단계 이상 다른 유형이 든 품목은 여기서 빠진다
-    const found = (rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: types }), '교재 목록')).map(offerOf).filter((o): o is BankOffer => o !== null)
-    const shown = offersForCell(found, basis, l.cell, finished, byBasis)
-    if (shown.length) offers[l.cell] = shown
+  // 정확 + 한 단계 이웃 유형으로 한 번에 찾고, 붙는 꼴은 학습지도가 가른다(fitOf · offersForCell) — 두 단계 이상 다른 유형이 든 품목은 여기서 빠진다.
+  // 줄마다의 조회는 한꺼번에 · 같은 (과제 · 유형 묶음)은 한 번만 부른다(LONG_B 후속 · 전에는 줄 수만큼 차례로 기다렸다). 결과 · 순서는 그대로
+  const asks = open.map((l) => ({ l, p: parseCell(l.cell), types: itemTypesNearCell(l.cell, rule) })).filter((a) => a.p && a.types.length)
+  const once = new Map<string, Promise<BankOffer[]>>()
+  const findFor = (task: string, types: string[]) => {
+    const key = `${task}|${types.join(',')}`
+    if (!once.has(key)) once.set(key, (async () => rows((await db.rpc('bank_products_for', { p_basis: basis, p_map_task: task, p_item_types: types })) as RpcOut, '교재 목록').map(offerOf).filter((o): o is BankOffer => o !== null))())
+    return once.get(key)!
   }
+  const found = await Promise.all(asks.map((a) => findFor(a.p!.task, a.types)))
+  asks.forEach((a, i) => {
+    const shown = offersForCell(found[i], basis, a.l.cell, finished, byBasis)
+    if (shown.length) offers[a.l.cell] = shown
+  })
   // 위에서 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽었다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
   const out: BankView = { offers: bandFitOn(env) ? await withBands(db, offers, basis) : offers, week: weekTasksOf(view.lines, view.progress, lessons, view.editions), lessons }
   if (!cellMixOn(env)) return out

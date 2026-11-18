@@ -13,7 +13,7 @@ describe('다음에 할 것(nextStepOf)', () => {
     expect(nextStepOf(v({ stage: 'need_goal' })).key).toBe('goal')
     expect(nextStepOf(v({ stage: 'need_record' }))).toMatchObject({ key: 'sheet', href: '#rec-h' })
     expect(nextStepOf(v({ stage: 'need_sheet' })).key).toBe('sheet')
-    expect(nextStepOf(v({ planFrozen: false }))).toMatchObject({ key: 'save_plan', href: '#plan-h', says: '아래 계획을 확인하고 「계획 저장」 을 눌러요 — 저장해야 이번 주에 할 것이 나와요.' })
+    expect(nextStepOf(v({ planFrozen: false }))).toMatchObject({ key: 'save_plan', href: '#plan-h', says: '아래 계획을 확인하고 「이 계획으로 시작」 을 눌러요 — 시작해야 이번 주에 할 것이 나와요.' })
   })
   it('저장 뒤 — 계획 고치기 물음 > 2주 점검 > 이번 주 꼭지 > 연습과 한 것 표시', () => {
     expect(nextStepOf(v({ planChange: { added: ['R3-D2'], removed: [], goalChanged: false, key: 'k' }, checkpoints: [{} as never] })).key).toBe('plan_change')

@@ -498,6 +498,8 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
         </div>
         <p id="sheet-bulk-help" className="mt-1 text-[var(--t2)]">예: 3 1 4 5 2 … 답을 적지 않은 문항은 0 으로 자리를 채워요. 채운 뒤 아래에서 하나씩 고칠 수 있어요.</p>
         {bulkNote && <p role="status" className="mt-1" data-testid="sheet-bulk-note">{bulkNote}</p>}
+        {/* LONG_B 후속(응답지 입력 편의) — 답을 다 넣었으면 45줄 아래의 「응답지 저장」 으로 바로 간다(내려가며 고칠 수도 있다) */}
+        {answered === 46 - from && <button type="button" className={`${btn} mt-2`} onClick={() => { const b = document.getElementById('sheet-save'); b?.scrollIntoView({ block: 'center' }); b?.focus() }} data-testid="sheet-go-save">답을 다 넣었어요 — 저장하러 가기</button>}
       </div>
       <p id="sheet-keys" className="mt-3 text-[var(--t2)]" data-testid="sheet-keys">키보드로 넣기: 문항에서 숫자 1~5 를 누르면 답이 들어가고 다음 문항으로 넘어가요. ↑ ↓ 로 문항을 옮기고, 0 이나 Backspace 로 지워요.{marksAsked ? ' 표시는 G(찍음) · T(시간이 없어 못 풂)를 누르거나 문항 옆에서 골라요.' : ''}</p>
       <p className="mt-1" role="status" data-testid="sheet-progress">{46 - from}문항 중 {answered}문항에 답을 넣었어요.</p>
@@ -553,7 +555,7 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
           </div>
           <p className="mt-1 text-[var(--t2)]">딸린 정보 = 끝까지 풀었는지 · 찍음 표시를 했는지 · 성적표 점수 · 전에 풀어 본 문항.</p>
         </div>)}
-      <button type="submit" className={`${btnMain} mt-4`} disabled={busy} data-testid="sheet-save">응답지 저장</button>
+      <button type="submit" id="sheet-save" className={`${btnMain} mt-4`} disabled={busy} data-testid="sheet-save">응답지 저장</button>
     </form>
   )
 }
