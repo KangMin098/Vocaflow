@@ -17,6 +17,7 @@
 //
 // 실행: pnpm dlx tsx scripts/textbook/bank-item-revise.mjs --run <id> --export
 //       pnpm dlx tsx scripts/textbook/bank-item-revise.mjs --run <id> --apply <held.out.json> --reviser-session <세션> [--reviser-model claude] [--commit]
+//       [--states held,in_review]  held 밖의 문항도 함께(S42 — 통과 문항에도 같은 흠이 있을 때) · 기본 held
 
 import path from 'node:path'
 
@@ -26,7 +27,10 @@ const RUN = requireRunId()
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`, 'revise')
 const db = await serviceDb()
 
-const { data: bank, error } = await db.from('bank_item').select('*').eq('run_id', RUN).eq('state', 'held').order('item_id')
+// --states held,in_review(S42): 한 집필 세션의 버릇처럼 통과 문항에도 같은 흠(조사 등)이 있을 때 함께 고친다. 기본은 held 만.
+const STATES = String(arg('states') ?? 'held').split(',').map((s) => s.trim()).filter((s) => ['held', 'in_review', 'candidate'].includes(s))
+if (!STATES.length) throw new Error('--states 는 held · in_review · candidate 가운데서')
+const { data: bank, error } = await db.from('bank_item').select('*').eq('run_id', RUN).in('state', STATES).order('item_id')
 if (error) throw new Error('bank_item: ' + error.message)
 const ids = bank.map((b) => b.item_id)
 const itemRows = await selectIn(db, 'csat_dcp_items', '*', 'id', ids)
@@ -85,7 +89,7 @@ for (const f of fixes) {
   }
   const it = items.get(f.id)
   if (!it) {
-    skipped.push(`${f.id}: 이 실행의 held 문항이 아니다`)
+    skipped.push(`${f.id}: 이 실행의 ${STATES.join('·')} 문항이 아니다`)
     continue
   }
   const v = checkDrainItem({ ...it.payload, article_id: it.ref_id, type: it.type, choices: f.choices, answer: f.answer, rationale_ko: f.rationale_ko }, it.type, it.v_level)

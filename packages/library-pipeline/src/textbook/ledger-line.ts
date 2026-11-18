@@ -98,7 +98,15 @@ export interface LedgerSpanFacts {
   edit_need: string
   self_contained: string
   item_types: Record<string, unknown> | null
+  /** 구간의 갈래(원장 genre) — 없으면 갈래 거름을 하지 않는다 */
+  genre?: string | null
 }
+
+/**
+ * 갈래 → 그 갈래로 만들지 않는 유형(S42). 편지 · 안내문은 글의 「목적 · 심경」 을 묻는 글이라 주제 · 요지 · 제목 · 요약을 붙이면
+ * 정답이 「~을 요청한다」 같은 목적 꼴이 되어 발문과 어긋났다(S41 고1 요지 2bf8339c). 목적 · 심경 쪽으로만 쓴다.
+ */
+export const LEDGER_GENRE_EXCLUDED_TYPES: Readonly<Record<string, readonly string[]>> = { letter_notice: ['topic', 'main_point', 'title', 'summary'] }
 
 export interface LedgerSlot {
   basis: keyof typeof LEDGER_LEVEL_FOR_BASIS
@@ -120,6 +128,7 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (span.self_contained !== 'yes') return no('not_self_contained')
   if (span.edit_need !== 'none' && span.edit_need !== 'light') return no('edit_need')
   if (!LEDGER_VERBATIM_TYPES.has(type) && !LEDGER_RESTORE_TYPES.has(type)) return no('type_edits_passage')
+  if (span.genre && LEDGER_GENRE_EXCLUDED_TYPES[span.genre]?.includes(type)) return no('genre_type')
   if (span.item_types?.[type] !== 'yes') return no('type_not_fit')
   if (span.mean_v == null || !(span.mean_v > slot.vlRange[0] && span.mean_v <= slot.vlRange[1])) return no('vocab_range')
   if (span.word_count < slot.words.min || span.word_count > slot.words.max) return no('words')
