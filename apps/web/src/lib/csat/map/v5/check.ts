@@ -52,7 +52,7 @@ export function resolveCheck(input: { cell: CellId; before: CellStatus; after: C
     // 같은 방법을 두 번 이어 썼으면 맨 뒤 — 없애지는 않는다(학습자는 다시 고를 수 있다)
     { kind: 'keep_basic', method, label: repeated ? '같은 방법으로 한 번 더(두 번 해 봤어요)' : '같은 방법으로 한 번 더' },
   ]
-  if (after.state === 'insufficient') proposals.unshift({ kind: 'more_items', label: '문항을 더 풀어 확인하기' })
+  if (after.state === 'insufficient' || after.state === 'stable_few') proposals.unshift({ kind: 'more_items', label: '문항을 더 풀어 확인하기' })
   return { ...base, outcome: 'not_filled', message: `${after.n}문항 중 ${after.correct}개 맞힘 — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요`, proposals }
 }
 

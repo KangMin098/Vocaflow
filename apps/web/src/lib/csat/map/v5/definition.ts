@@ -7,7 +7,7 @@
 import requirementsData from './requirements.data.json'
 import hakData from './requirements.hak.data.json'
 
-export const CANON_REV = 'v5-canon-1.13' as const
+export const CANON_REV = 'v5-canon-1.14' as const
 
 /** L0 = 학력평가 듣기(과제 구분 없는 한 덩어리) — 학력평가 기준에서만 칸이 된다. 평가원 듣기 3과제(L1 · L2 · L3)와 섞지 않는다 */
 export type TaskId = 'R5' | 'E2' | 'R1' | 'R6' | 'R3' | 'R2' | 'V2' | 'S2' | 'R4' | 'L1' | 'L2' | 'L3' | 'L0'
@@ -95,6 +95,8 @@ export function parseCell(cell: string): { task: TaskId; level: Level } | null {
 export const STABLE_RATE = 0.75
 export const SHAKY_RATE = 0.5
 export const MIN_ITEMS = 3
+/** 「안정」 으로 부르는 최소 문항 수(v5-canon-1.14 · S-7) — 3~4문항에서 0.75 이상이면 「안정(문항 적음)」(stable_few) · 채울 칸에 남는다 */
+export const STABLE_MIN_ITEMS = 5
 /** 「최근에 무게」 — 실제 시점 기준 최근 시험 3회 또는 최근 8주(더 많은 기록이 잡히는 쪽) */
 export const WINDOW_EXAMS = 3
 export const WINDOW_DAYS = 56

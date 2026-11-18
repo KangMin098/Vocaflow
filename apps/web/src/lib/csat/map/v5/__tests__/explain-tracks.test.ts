@@ -28,7 +28,7 @@ const items = (cell: CellId, right: number, wrong: number, tag = ''): RecordItem
 const listening = (right: number, wrong: number, tag = ''): RecordItem[] => [...Array(right).fill(true), ...Array(wrong).fill(false)].map((correct: boolean, i) => ({ itemId: `${tag}#${i + 1}`, task: null, level: null, lump: 'hak_listening', correct, mark: 'none', seenBefore: false }))
 const rec = (id: string, day: string, track: Track, parts: RecordItem[][]): LearnerRecord => ({ id, kind: track === 'kice3' ? 'exam' : 'reference', track, takenAt: `${day}T03:00:00.000Z`, enteredAt: `${day}T12:00:00.000Z`, marksAsked: true, items: parts.flat() })
 const base = (over: Partial<ComposeInput> = {}): ComposeInput => ({ asOf: NOW, goal: { targetGrade: 3, targetDate: '2026-12-27', weeklyMinutes: 300 }, records: [], scores: [], choices: [], dailyBasics: false, planAsOf: null, methodHistory: {}, exams: [], takenExamIds: [], done: [], decided: [], ...over })
-const kice = (id: string, day: string, weak: [CellId, number, number][]) => rec(id, day, 'kice3', [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 4, 0, id)), ...weak.map(([c, r, w]) => items(c, r, w, id))])
+const kice = (id: string, day: string, weak: [CellId, number, number][]) => rec(id, day, 'kice3', [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 5, 0, id)), ...weak.map(([c, r, w]) => items(c, r, w, id))])
 
 describe('표시 없는 문항은 「확실」 로 읽히지 않는다(§0-4)', () => {
   it('응답지의 sure 는 표시가 아니다 — 실제로 한 표시만 돌려준다', () => {

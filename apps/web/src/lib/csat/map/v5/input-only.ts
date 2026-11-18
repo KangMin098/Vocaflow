@@ -11,7 +11,7 @@ import { parseExamId } from '@/lib/csat/exam-id'
 import type { CellStatus, LearnerRecord, RecordItem, Track } from './cells'
 import type { CheckResult, Proposal } from './check'
 import type { ItemExplanation } from './explain'
-import { MIN_ITEMS, STABLE_RATE, parseCell, taskOf, type CellId } from './definition'
+import { MIN_ITEMS, STABLE_MIN_ITEMS, STABLE_RATE, parseCell, taskOf, type CellId } from './definition'
 import { levelBelow, methodsForCell, type MethodId } from './plan'
 
 export type ExamKind = 'suneung' | 'mock' | 'hak_g3' | 'hak_g2' | 'hak_g1'
@@ -112,6 +112,11 @@ export function judgeCheckWindow(input: { cell: CellId; since: string; lastJudge
   }
   const rate = wC / wN
   const said = `최근 응답지 ${pool.length}회에서 ${n}문항 중 ${correct}개 맞힘(최근 것에 무게를 더 두면 ${Math.round(rate * 100)}%)`
+  // v5-canon-1.14 · S-7 — 채워짐은 칸 지도의 「안정」 과 같은 문턱(5문항 이상). 3~4문항에서 맞히고 있으면 모으는 중으로 둔다(못 미치면 바로 「아직 안정 아님」)
+  if (rate >= STABLE_RATE && n < STABLE_MIN_ITEMS) {
+    const goOn: Proposal = { ...keep, label: repeated ? '같은 방법으로 이어 가기(두 번 해 봤어요)' : '같은 방법으로 이어 가기' }
+    return { ...base, outcome: 'collecting', message: `${said} — 맞히고 있지만 문항이 ${n}개뿐이에요. ${STABLE_MIN_ITEMS}문항이 되면 채워졌는지 봐요(모으는 중)`, proposals: repeated ? [...change, goOn] : [goOn, ...change] }
+  }
   if (rate >= STABLE_RATE) return { ...base, outcome: 'filled', message: `${said} — 이 칸이 채워졌어요`, proposals: [] }
   return { ...base, outcome: 'not_filled', message: `${said} — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요`, proposals: [...change, keep] }
 }
@@ -184,7 +189,7 @@ export function guidanceFor(cell: CellId, status: CellStatus, records: LearnerRe
   const section = taskOf(p.task).section
   return {
     cell, facts, lacking: facts.length === 0,
-    accumulate: status.n === 0 ? '아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요' : need > 0 ? `지금 ${status.n}문항 중 ${status.correct}개 맞힘 — 3문항이 되면 판단할 수 있어요` : `지금 ${status.n}문항 중 ${status.correct}개 맞힘`,
+    accumulate: status.n === 0 ? '아직 이 칸의 문항이 든 응답지가 없어요. 이 칸의 문항이 든 회차를 넣으면 개수가 보여요' : need > 0 ? `지금 ${status.n}문항 중 ${status.correct}개 맞힘 — 3문항이 되면 판단할 수 있어요` : status.state === 'stable_few' ? `지금 ${status.n}문항 중 ${status.correct}개 맞힘 — 맞히고 있지만 문항이 적어요. ${STABLE_MIN_ITEMS}문항이 되면 안정인지 확인돼요` : `지금 ${status.n}문항 중 ${status.correct}개 맞힘`,
     basicMethod: section === 'listening' ? '앱 밖에서 이 유형의 듣기를 연습하고, 확인은 응답지의 듣기 문항으로 해요' : '이 유형 · 이 난도의 기출을 앱 밖에서 풀고 틀린 문항을 기출분석에서 살펴봐요',
     textbook: 'preparing', itemExplanations: [],
   }

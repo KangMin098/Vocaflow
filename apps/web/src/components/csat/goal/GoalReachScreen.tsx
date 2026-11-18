@@ -30,8 +30,8 @@ import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMet
 
 // 「안정」 · 「흔들림」 은 제품 전체에서 한 벌의 이름이다(`memory-labels` 레지스트리) — 화면에서 다시 짓지 않고 거기서 가져온다.
 // 뜻은 다르다: 저쪽은 낱말의 기억 상태, 여기는 칸(유형 × 난도)에서 맞힌 비율의 구간이다(지도 설명 줄이 그 뜻을 풀어 준다).
-const STATE_LABEL: Record<CellState, string> = { stable: MEMORY_LABEL.stable.label, shaky: MEMORY_LABEL.shaky.label, empty: '비어 있음', insufficient: '자료 부족' }
-const STATE_MARK: Record<CellState, string> = { stable: '●', shaky: '◐', empty: '○', insufficient: '·' }
+const STATE_LABEL: Record<CellState, string> = { stable: MEMORY_LABEL.stable.label, stable_few: `${MEMORY_LABEL.stable.label}(문항 적음)`, shaky: MEMORY_LABEL.shaky.label, empty: '비어 있음', insufficient: '자료 부족' }
+const STATE_MARK: Record<CellState, string> = { stable: '●', stable_few: '◕', shaky: '◐', empty: '○', insufficient: '·' }
 const OUTLOOK_LABEL = { on_track: '순조', caution: '주의', risk: '손볼 때' } as const
 /** 전망 계산은 그대로인데 화면이 바꿔 말하는 경우의 제목(S37 · 작업 F S-1 · S-2 · v5-canon-1.12) — 점수 · 응답지로 확인이 먼저일 때 「순조」 라고 하지 않는다 */
 const OUTLOOK_CHECK_FIRST = '확인할 때'
@@ -702,8 +702,9 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
           {step.unstableOutside.length > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="unstable-outside">기준표를 만든 자료에 따라 필요 칸에 들어오기도 한 칸: {step.unstableOutside.map(cellName).join(', ')} — 지금 기준표에는 없어서 채울 칸으로 세지 않았어요.</p>}
           {step.toFill.length === 0 ? <p className="mt-1 text-[var(--t2)]">이 등급의 칸은 모두 안정이에요.</p> : (
             <ol className="mt-1 list-decimal pl-6">{step.toFill.map((g) => { const gd = guide.get(g.cell); return (
-              <li key={g.cell} className="mt-2" data-testid="gap-cell" data-cell={g.cell}>
-                {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 이상 맞히는 중' : ''})</span>
+              <li key={g.cell} className="mt-2" data-kind={g.kind} data-testid="gap-cell" data-cell={g.cell}>
+                <span className="font-semibold">{g.kind === 'weak' ? '약한 칸' : '확인할 칸'}</span> · {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 이상 맞히는 중' : ''})</span>
+                {g.kind === 'confirm' && <span className="block text-[var(--t2)]" data-testid="confirm-cell" data-cell={g.cell}>{g.status.state === 'stable_few' ? `맞히고 있지만 문항이 ${g.status.n}개뿐이에요 — 5문항이 모이면 안정인지 확인돼요.` : '응답지에서 이 칸 문항이 아직 3개가 안 돼요 — 다음 응답지에서 확인될 칸이에요.'} 약한 칸 뒤에 두었어요.</span>}
                 {g.unstable && <span className="block text-[var(--t2)]" data-testid="unstable-cell" data-cell={g.cell}>이 칸은 기준이 아직 불안정해요 — 기준표를 만든 자료에 따라 필요 칸에 들어왔다 나갔다 했어요.</span>}
                 {gd && (
                   <dl className="mt-1 grid grid-cols-1 gap-x-6 gap-y-1 border-l-2 border-[var(--bd)] pl-3 md:grid-cols-[10rem_1fr]" data-testid="guidance" data-lacking={String(gd.lacking)}>
@@ -722,7 +723,7 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
                   </dl>)}
               </li>) })}</ol>)}
         </div>))}
-      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 배점이 큰 유형 먼저 → 이미 절반 이상 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — 등급별 응시자 통계에 맞춘 모형의 값이고 실제 학습자로 확인된 것이 아니에요.</p>
+      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 약한 칸(흔들림 · 비어 있음) 먼저 · 확인할 칸(자료 부족 · 안정(문항 적음)) 뒤 → 배점이 큰 유형 먼저 → 이미 절반 이상 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — 등급별 응시자 통계에 맞춘 모형의 값이고 실제 학습자로 확인된 것이 아니에요.</p>
     </section>
   )
 }
