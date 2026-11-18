@@ -21,6 +21,8 @@ import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, ty
 import { loadGoalReach, type GoalReachData } from './load'
 import { LESSONS_PER_WEEK, levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice, type PlanLine } from './plan'
 import { bankClient, loadLessonsDone, verifyPick } from './bank-server'
+import { followPlanEditions } from './edition-server'
+import type { EditionNote } from './edition'
 
 export class GoalReachInputError extends Error {}
 /** 닫은 경로를 부르면 내는 오류 — 라우트가 410 으로 답한다 */
@@ -68,11 +70,23 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
 
 /** 화면 한 벌 — 응답지 · 점수 기록 · 계획 · 한 것 표시만 읽는다(문항 풀은 읽지 않는다) */
 export async function loadGoalReachView(db: SupabaseClient, userId: string, now: Date, override?: PlanDraft, labels?: Map<string, string>, bank?: SupabaseClient | null): Promise<{ view: GoalReachView; data: GoalReachData }> {
-  const data = await loadGoalReach(db, userId, labels)
+  const data = await withEditions(db, userId, await loadGoalReach(db, userId, labels))
   // 품목을 놓은 줄이 있을 때만 은행의 꼭지 완료를 읽는다(학습자 세션으로) — 진행률에만 들어간다
   const bankLines: PlanLine[] = (data.plan?.frozen.lines ?? []).filter((l) => l.material === 'bank_product' && l.product)
   const lessonsDone = bankLines.length ? await loadLessonsDone(bank === undefined ? await bankClient() : bank, bankLines) : []
-  return { view: composeGoalReach(inputOf(data, now.toISOString(), override, lessonsDone)), data }
+  const view = composeGoalReach(inputOf(data, now.toISOString(), override, lessonsDone))
+  return { view: data.editions?.length ? { ...view, editions: data.editions } : view, data }
+}
+
+/**
+ * 계획의 교재 줄이 닫힌 판이면 새 판으로 잇는다(S49 · edition.ts) — 아직 시작하지 않은 교재만. 하던 판은 그대로 두고 알린다.
+ * 읽을 때만 바꾼다(저장된 계획 행은 그대로 · 학습자가 다음에 저장하면 새 판 id 가 저장된다).
+ */
+async function withEditions(db: SupabaseClient, userId: string, data: GoalReachData): Promise<GoalReachData & { editions?: EditionNote[] }> {
+  if (!data.plan) return data
+  const f = await followPlanEditions(db, userId, { lines: data.plan.frozen.lines, choices: data.plan.choices })
+  if (!f.notes.length) return data
+  return { ...data, plan: { ...data.plan, choices: f.choices, frozen: { ...data.plan.frozen, lines: f.lines } }, editions: f.notes }
 }
 
 async function ownSession(db: SupabaseClient, userId: string, sessionId: unknown): Promise<string> {
@@ -181,11 +195,11 @@ async function insertPlan(db: SupabaseClient, userId: string, now: Date, draft: 
 export async function savePlan(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ planId: number; view: GoalReachView }> {
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
-  const data = await loadGoalReach(db, userId)
+  const data = await withEditions(db, userId, await loadGoalReach(db, userId))
   const rebuild = b.rebuild === true && data.plan !== null
   // 다시 만들 때는 앞서 고른 방법 · 분량은 잇되 순서는 지금의 채울 칸 순서를 따른다
   const choices: PlanChoice[] = rebuild ? data.plan!.choices.map((c) => ({ cell: c.cell, method: c.method, itemsPerWeek: c.itemsPerWeek, included: c.included, ...(c.product ? { product: c.product } : {}) })) : parseChoices(b.choices ?? [])
-  if (!rebuild) await verifyProducts(choices, data.basis.current ?? 'kice3', data.plan?.choices ?? [])
+  if (!rebuild) await verifyProducts(choices, data.basis.current ?? 'kice3', data.plan?.choices ?? [], new Set((data.editions ?? []).flatMap((n) => (n.kind === 'kept' ? [n.productId] : []))))
   const dailyBasics = rebuild ? data.plan!.dailyBasics : b.dailyBasics === true
   const before = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
   const log: Log = []
@@ -214,7 +228,7 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
 }
 
 /** 고른 품목이 정말 그 칸에 열린 품목인가 — 은행 함수로 다시 읽어 확인하고 제목을 은행의 것으로 채운다(화면이 보낸 제목은 쓰지 않는다) */
-async function verifyProducts(choices: PlanChoice[], basis: Basis, prior: PlanChoice[]): Promise<void> {
+async function verifyProducts(choices: PlanChoice[], basis: Basis, prior: PlanChoice[], keptClosed: ReadonlySet<string> = new Set()): Promise<void> {
   const picked = choices.filter((c) => c.product)
   if (!picked.length) return
   const db = await bankClient()
@@ -222,9 +236,11 @@ async function verifyProducts(choices: PlanChoice[], basis: Basis, prior: PlanCh
   for (const c of picked) {
     // 규칙 B(S37) — 그 칸에 지금 보이는 교재인지 · 붙는 꼴(fit)은 서버가 다시 낸다. 이미 놓여 있던 교재는 목록에서 밀려도 그대로 둔다
     const keep = prior.some((p) => p.cell === c.cell && p.product?.id === c.product!.id)
-    const ok = await verifyPick(db, basis, c.cell, c.product!.id, keep)
+    // 하던(닫힌) 판을 그대로 둔 줄(S49) — 은행 목록에는 열린 판만 나오므로 앞 계획의 제목 · 붙는 꼴을 그대로 쓴다
+    const before = keep && keptClosed.has(c.product!.id) ? prior.find((p) => p.cell === c.cell && p.product?.id === c.product!.id)?.product : undefined
+    const ok = before ? { title: before.title, fit: before.fit } : await verifyPick(db, basis, c.cell, c.product!.id, keep)
     if (!ok) throw new GoalReachInputError('이 칸에서 고를 수 없는 교재예요')
-    c.product = { ...c.product!, title: ok.title, fit: ok.fit }
+    c.product = { ...c.product!, title: ok.title, ...(ok.fit ? { fit: ok.fit } : {}) }
   }
 }
 

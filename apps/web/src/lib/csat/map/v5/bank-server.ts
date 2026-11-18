@@ -14,6 +14,7 @@ import { createClient } from '@/lib/supabase/server'
 import { cellMixSays, fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, weekTasksOf, withBandFit, withCellMix, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
 import { parseCell, type Basis, type CellId } from './definition'
 import { bandFitOn, cellMixOn } from './engine'
+import type { EditionNote } from './edition'
 import type { PlanLine } from './plan'
 
 type Row = Record<string, unknown>
@@ -95,7 +96,7 @@ export interface BankView {
 }
 export const EMPTY_BANK: BankView = { offers: {}, week: null, lessons: {} }
 
-export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null }, env: Record<string, string | undefined> = process.env): Promise<BankView> {
+export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null; editions?: EditionNote[] }, env: Record<string, string | undefined> = process.env): Promise<BankView> {
   if (!db) return EMPTY_BANK
   const open = view.lines.filter((l) => !l.closed)
   // 교재 진행은 먼저 읽는다 — 다 푼 교재는 맨 뒤로 가고, 그 칸의 교재를 다 풀었으면 이웃을 「다음에 해 볼 수 있는 것」 으로 보인다(규칙 B)
@@ -114,7 +115,7 @@ export async function loadBankView(db: SupabaseClient | null, basis: Basis, view
     if (shown.length) offers[l.cell] = shown
   }
   // 위에서 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽었다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
-  const out: BankView = { offers: bandFitOn(env) ? await withBands(db, offers, basis) : offers, week: weekTasksOf(view.lines, view.progress, lessons), lessons }
+  const out: BankView = { offers: bandFitOn(env) ? await withBands(db, offers, basis) : offers, week: weekTasksOf(view.lines, view.progress, lessons, view.editions), lessons }
   if (!cellMixOn(env)) return out
   // 칸 구성(S47) — 정확 단 교재가 없는 독해 칸에만(교재가 없거나 이웃 교재뿐). 말만 덧붙는다
   const mix: Record<string, string> = {}
@@ -151,7 +152,8 @@ const uuidOf = (v: unknown, what: string): string => {
 export async function loadLesson(db: SupabaseClient, productId: string, lessonId: string): Promise<{ lesson: LessonRow; items: DcpItem[]; dropped: number } | null> {
   uuidOf(productId, '교재 번호'); uuidOf(lessonId, '꼭지 번호')
   const lesson = (await productLessons(db, productId)).find((r) => r.lessonId === lessonId)
-  if (!lesson) return null
+  // 닫힌 판의 꼭지(S49)는 은행 함수가 문항을 내주지 않는다 — 빈 꼭지를 그리지 않고 없는 꼭지로 다룬다
+  if (!lesson || lesson.closed) return null
   const raw = rows(await db.rpc('bank_lesson_items', { p_lesson_id: lessonId }), '꼭지 문항')
   const items = raw.map(parseItem).filter((x): x is DcpItem => x !== null)
   return { lesson, items, dropped: raw.length - items.length }

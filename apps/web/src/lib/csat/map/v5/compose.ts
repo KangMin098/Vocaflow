@@ -7,6 +7,7 @@
 import { cellChanges, cellMap, lumpStatus, recordsForBasis, statusOf, trackRecords, type CellChange, type CellMap, type LearnerRecord, type LumpStatus, type Track } from './cells'
 import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, type Proposal } from './check'
 import { BASES, gradeOfScore, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
+import type { EditionNote } from './edition'
 import type { ItemExplanation } from './explain'
 import { gapOf, type Gap } from './gap'
 import { guidanceFor, judgeCheckWindow, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
@@ -117,6 +118,8 @@ export interface GoalReachView {
   planFrozen: boolean
   /** 채울 칸(또는 목표)이 굳은 계획과 달라졌다 — 「계획을 고칠까요?」 를 묻는다. added = 계획에 없는 새 채울 칸 · removed = 계획에 남아 있지만 이제 안정인 칸 */
   planChange: { added: CellId[]; removed: CellId[]; goalChanged: boolean; key: string } | null
+  /** 계획의 교재가 새 판으로 바뀐 것(S49 · 서버가 읽을 때 붙인다 — 없으면 키도 없다) */
+  editions?: EditionNote[]
   /** 다른 기준의 지도(지금 기준이 아닌 기준의 응답지 — 칸 상태만 · 지금 기준과 섞지 않는다) — 없으면 빈 배열 */
   tracks: GradeTrackView[]
   /** 학력평가 듣기 한 덩어리 칸(수능 기준 지도 쪽 — 고3 학력평가의 듣기 1~17번). 평가원 듣기 3과제 칸과 따로 */

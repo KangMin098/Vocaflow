@@ -19,6 +19,7 @@ import { BASES, BASIS_LABEL, BASIS_TABLE, marginCells, MIN_ITEMS, parseCell, sco
 import { EXAM_KIND_LABEL, type ExamKind, type NoItemPage } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
+import { EDITION_KEPT_SAYS, EDITION_MOVED_SAYS, EDITION_WAITING_SAYS } from '@/lib/csat/map/v5/edition'
 import { allDoneOf, allDoneSays, BANK_NOTE, newEditionSays, fitSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type TypeRule, type WeekTask } from '@/lib/csat/map/v5/bank'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswerString, readSheetDraft, reviewGroups, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
@@ -880,7 +881,8 @@ function WeekTasks({ tasks, offers }: { tasks: WeekTask[]; offers: Record<string
       <ul className="mt-1 flex flex-col gap-2">{tasks.map((t) => t.kind === 'bank' ? (
         <li key={t.cell} data-testid="week-task" data-kind="bank" data-cell={t.cell}>
           <p>{cellName(t.cell)} — 교재 「{t.title}」 · 이번 주 {t.perWeek}꼭지 중 {Math.min(t.doneThisWeek, t.perWeek)}꼭지 마침 <span className="text-[var(--t2)]">(전체 {t.total}꼭지 중 {t.finished}꼭지)</span></p>
-          {t.next.length > 0 ? (
+          {t.edition && <p className="text-[var(--t2)]" data-testid="week-task-edition" data-edition={t.edition}>{t.edition === 'moved' ? EDITION_MOVED_SAYS : t.edition === 'kept' ? EDITION_KEPT_SAYS : EDITION_WAITING_SAYS}</p>}
+          {t.edition === 'waiting' && t.finished < t.total ? null : t.next.length > 0 ? (
             <ol className="mt-1 flex flex-col gap-1">{t.next.map((n) => (
               <li key={n.lessonId} className="flex flex-wrap items-center gap-2" data-testid="week-lesson" data-lesson={n.lessonId}>
                 <span>{n.unitNo}단원 {n.lessonNo}꼭지 · {typeLabel(n.itemType)} {n.items}문항 · 약 {n.estMinutes}분</span>

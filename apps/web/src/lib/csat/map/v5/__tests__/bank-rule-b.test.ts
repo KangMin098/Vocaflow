@@ -82,7 +82,9 @@ describe('말', () => {
   it('0 일 때 — 없다고 말하고 대신 할 것 · 유형 이름은 그 칸에 평균으로 닿는 유형이 있을 때만 · 「준비 중」 약속 없음', () => {
     expect(noOfferSays('R3-D2' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 유형(주장 · 요지 · 주제)을 주 8문항 연습하고 「한 것 표시」 를 해요.')
     expect(noOfferSays('R2-D2' as CellId, 6)).toBe('이 칸에 맞는 교재가 아직 없어요. 이 칸은 순서 · 문장 넣기 가운데 덜 틀리는 문항들이에요. 앱 밖에서 이 칸의 기출을 주 6문항 연습하고 「한 것 표시」 를 해요.')
-    expect(noOfferSays('E2-D1' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 기출을 주 8문항 연습하고 「한 것 표시」 를 해요.')
+    // S49 — 내용 일치(content_match → R-FACT)가 공장 유형이 되어 E2-D1 은 유형 이름을 댄다
+    expect(noOfferSays('E2-D1' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 유형(내용 일치)을 주 8문항 연습하고 「한 것 표시」 를 해요.')
+    expect(noOfferSays('E2-D3' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 기출을 주 8문항 연습하고 「한 것 표시」 를 해요.')
     expect(noOfferSays('V2-D4' as CellId, 8)).toContain('이 칸은 어휘 가운데 더 틀리는 문항들이에요.')
     for (const c of ['R3-D2', 'R2-D2', 'E2-D1'] as CellId[]) expect(noOfferSays(c, 8)).not.toContain('준비 중')
   })
@@ -98,7 +100,8 @@ describe('은행 조회 유형 · 계획 줄의 fit', () => {
     expect(itemTypesNearCell('R4-D3' as CellId).sort()).toEqual(['blank', 'implication'])
     expect(itemTypesNearCell('R2-D2' as CellId).sort()).toEqual(['insert', 'order'])
     expect(itemTypesNearCell('R3-D1' as CellId).sort()).toEqual(['claim', 'main_point', 'topic'])
-    expect(itemTypesNearCell('E2-D1' as CellId)).toEqual([])
+    expect(itemTypesNearCell('E2-D1' as CellId)).toEqual(['content_match']) // S49
+    expect(itemTypesNearCell('E2-D3' as CellId)).toEqual([])
   })
   it('계획 줄의 product.fit — 닫힌 값만 받고, 없는 옛 줄도 읽는다', () => {
     const id = '11111111-2222-4333-8444-555555555555'

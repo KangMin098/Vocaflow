@@ -35,20 +35,21 @@ describe('점수로는 도달 · 칸으로는 아직(S46 §1-1)', () => {
 
 describe('같은 칸 새 판 준비 중(S46 §1-4)', () => {
   const P = '11111111-2222-4333-8444-555555555555'
-  const raw = offerOf({ id: P, title: '주제 · 요지 연습 1', basis: 'kice3', map_task: 'R3', item_types: ['topic', 'main_point'], units: 2, lessons_per_unit: 4, items_per_lesson: 2, lesson_minutes: 9, passage_band: 'in', passage_vl_avg: 3.1, edition: 1 })!
+  const raw = offerOf({ id: P, title: '목적 · 심경 연습 1', basis: 'kice3', map_task: 'R5', item_types: ['purpose', 'mood'], units: 2, lessons_per_unit: 4, items_per_lesson: 2, lesson_minutes: 9, passage_band: 'in', passage_vl_avg: 3.1, edition: 1 })!
   it('작업 A 가 만드는 칸에서 그 칸 교재를 다 풀었을 때만', () => {
-    expect(NEW_EDITION_CELLS.kice3).toContain('R3-D2')
-    expect(newEditionSays('kice3', 'R3-D2', [{ finished: true }])).toBe('이 칸의 새 교재를 만들고 있어요 — 나오면 이 줄에 보여요. 그동안은 위처럼 이어 가요.')
-    expect(newEditionSays('kice3', 'R3-D2', [{ finished: false }])).toBeNull() // 아직 안 푼 교재가 있다
-    expect(newEditionSays('kice3', 'R3-D2', [])).toBeNull()
+    expect(NEW_EDITION_CELLS.kice3).toContain('R5-D1')
+    expect(NEW_EDITION_CELLS.kice3).not.toContain('R3-D2') // S49 — 2권째가 열려 목록에서 뺐다
+    expect(newEditionSays('kice3', 'R5-D1', [{ finished: true }])).toBe('이 칸의 새 교재를 만들고 있어요 — 나오면 이 줄에 보여요. 그동안은 위처럼 이어 가요.')
+    expect(newEditionSays('kice3', 'R5-D1', [{ finished: false }])).toBeNull() // 아직 안 푼 교재가 있다
+    expect(newEditionSays('kice3', 'R5-D1', [])).toBeNull()
     expect(newEditionSays('kice3', 'R6-D2', [{ finished: true }])).toBeNull() // 만들지 않는 칸 — 약속하지 않는다
   })
   it('화면 — 다 푼 교재 칸에 「다음 교재 없음」 과 함께 · 아직 안 풀었으면 없음', () => {
     const view = composeGoalReach(base({ records: [sheet] }))
-    const render = (finished: boolean) => renderScreen(GoalReachScreen as never, { initial: view, bank: { offers: { 'R3-D2': offersForCell([raw], 'kice3', 'R3-D2', finished ? new Set([P]) : new Set()) }, week: null, lessons: {} } satisfies BankView })
+    const render = (finished: boolean) => renderScreen(GoalReachScreen as never, { initial: view, bank: { offers: { 'R5-D1': offersForCell([raw], 'kice3', 'R5-D1', finished ? new Set([P]) : new Set()) }, week: null, lessons: {} } satisfies BankView })
     const done = render(true)
-    expect(done).toContain('data-testid="bank-all-done-R3-D2"')
-    expect(done).toContain('data-testid="bank-new-edition-R3-D2">이 칸의 새 교재를 만들고 있어요')
+    expect(done).toContain('data-testid="bank-all-done-R5-D1"')
+    expect(done).toContain('data-testid="bank-new-edition-R5-D1">이 칸의 새 교재를 만들고 있어요')
     expect(render(false)).not.toContain('bank-new-edition')
   })
 })
