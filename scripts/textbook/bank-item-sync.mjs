@@ -50,7 +50,7 @@ for (const b of bank) {
     const span = spanRows.get(src.span_id) ?? null
     const fit =
       ledger && span && ledger.article_id === b.source_article_id && span.ledger_id === ledger.id
-        ? LEDGER.ledgerSourceEligible({ type: itemTypes.get(b.item_id), passage: itemTypes.get(b.item_id) === 'insert' ? String(LEDGER.insertPassage(it.payload, Number(it.answer_key?.position)) ?? '') : String(it.payload?.passage ?? ''), articleContent: String(bodies.get(b.source_article_id) ?? ''), ledger, span, spanText: itemTypes.get(b.item_id) === 'insert' ? LEDGER.ledgerSpanText(String(bodies.get(b.source_article_id) ?? ''), span) : null })
+        ? LEDGER.ledgerSourceEligible({ type: itemTypes.get(b.item_id), passage: String(LEDGER.ledgerRestoredPassage(itemTypes.get(b.item_id), it.payload, it.answer_key) ?? ''),articleContent: String(bodies.get(b.source_article_id) ?? ''), ledger, span, spanText: ['insert', 'vocab_choice'].includes(itemTypes.get(b.item_id)) ? LEDGER.ledgerSpanText(String(bodies.get(b.source_article_id) ?? ''), span) : null })
         : { ok: false, reason: 'no_ledger_row' }
     eligible = fit.ok
     sourceCheck = { basis: 'ledger', ok: fit.ok, reason: fit.ok ? null : fit.reason }
@@ -63,10 +63,10 @@ for (const b of bank) {
   const j = gate.judgeBankItem({
     sourceEligible: eligible === true && it.ref_id === b.source_article_id,
     sourceOriginal: arts.get(b.source_article_id)?.source === 'original',
-    formatPass: ['checkDrainItem', 'checkLedgerInsertItem'].includes(b.review_summary?.format),
+    formatPass: ['checkDrainItem', 'checkLedgerInsertItem', 'checkLedgerVocabItem'].includes(b.review_summary?.format),
     maker: { model: b.maker_model, session: b.maker_session },
-    // 가림 답과 견줄 정답: 선지형은 answer, 문장 넣기는 position(1~5).
-    answer: Number(itemTypes.get(b.item_id) === 'insert' ? it.answer_key?.position : it.answer_key?.answer) || null,
+    // 가림 답과 견줄 정답: 선지형은 answer, 문장 넣기 · 어휘(S47)는 position(1~5).
+    answer: Number(['insert', 'vocab_choice'].includes(itemTypes.get(b.item_id)) ? it.answer_key?.position : it.answer_key?.answer) || null,
     currentDigest: reviewDigest(it.payload, it.answer_key),
     reviews: reviews.filter((r) => r.item_id === b.item_id),
   })

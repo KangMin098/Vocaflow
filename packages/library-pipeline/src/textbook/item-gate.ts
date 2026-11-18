@@ -64,6 +64,8 @@ export interface DrainItemRow {
   summary_sentence?: string | null
   underline?: string | null
   swapped?: { to?: string | null } | null
+  /** 내용 일치(S47): 선지마다 그 선지를 판정하는 지문의 영어 한 줄 */
+  evidence?: unknown[] | null
 }
 
 export interface ItemGateVerdict {
@@ -140,6 +142,14 @@ export function checkDrainItem(r: DrainItemRow, type: string, band: number): Ite
     return no('요약 유형인데 `(A)`·`(B)` 가 든 요약문이 없다')
   if (type === 'implication' && !passage.includes(String(r.underline ?? '\0')))
     return no('함의 유형인데 밑줄 구절이 지문에 그대로 있지 않다')
+  // 내용 일치(S47 · E2 선지-본문 대응): 선지마다 그 선지를 판정하는 지문의 영어 한 줄(evidence[i]) — 일치하는 넷은 받치는 줄,
+  //   정답(일치하지 않는 것)은 그 선지가 어긋나는 줄. 셋 낱말 이상 · 지문에 글자 그대로. 학습자가 선지마다 본문의 자리를 찾아 대 보게 하는 장치다.
+  if (type === 'content_match') {
+    const ev = Array.isArray(r.evidence) ? r.evidence : null
+    if (!ev || ev.length !== 5) return no('내용 일치 유형인데 선지마다의 근거 줄(evidence 다섯)이 없다')
+    const bad = ev.findIndex((e) => typeof e !== 'string' || e.trim().split(/\s+/).length < 3 || !passage.includes(e.trim()))
+    if (bad >= 0) return no(`내용 일치 유형인데 ${'①②③④⑤'[bad]} 의 근거 줄이 지문에 그대로 없다(셋 낱말 이상 · 글자 그대로)`)
+  }
   // ── 장문 묶음(43~45) ────────────────────────────────────────────────
   if (type.startsWith('long_') && parasCount(passage) !== 4)
     return no(`장문인데 문단이 ${parasCount(passage)}개 — 넷이어야 (A)(B)(C)(D) 가 선다`)

@@ -22,7 +22,7 @@ import type { MeaningSupportView } from '@/lib/csat/meaning-support/labels'
 import type { SkeletonSentence } from '@/lib/csat/passage-skeleton'
 import type { MapAnchor } from '@/lib/csat/passage-map-model'
 import { loadRevealScope } from '@/lib/csat/embargo-gate'
-import { loadRevealedSkeleton, primeLearnerHakpyeongSkeletons, revealedSkeletonSiblings, skeletonSiblings } from '@/lib/csat/skeleton'
+import { loadRevealedSkeletonState, primeLearnerHakpyeongSkeletons, revealedSkeletonSiblings, skeletonSiblings } from '@/lib/csat/skeleton'
 import { CIRCLED, maskDisclosureSteps, theaterBlocks, theaterSteps, type TheaterStep } from '@/lib/csat/theater'
 import { lectureOutline } from '@/lib/csat/lecture/store'
 import { buildChecks } from '@/lib/csat/understanding-check'
@@ -37,11 +37,13 @@ export interface TheaterLoad {
   steps: TheaterStep[]
   /** 지도 문장(첫 응답용 — 길이만 · 근거 인용 없음). 지도를 세울 수 없으면 null */
   mapSentences: SkeletonSentence[] | null
+  /** 지도를 세우지 못한 까닭이 「읽기 실패」(공개 판정 실패 · 학평 골격 캐시 실패)인가 — 그러면 화면이 말없이 근거 칸을 빼지 않고 다시 불러오기를 보인다(E2E-A-2) */
+  mapFailed: boolean
   /** 판단 도구 근거 연결용 units_hash — 원문 이해 배포 결속 · 지도 분할 일치일 때만(아니면 null) */
   boundUnitsHash: string | null
   /** 원문 이해 교수 설명(첫 응답에는 없다 — null) */
   meaningSupport: MeaningSupportView | null
-  skeleton: Awaited<ReturnType<typeof loadRevealedSkeleton>>
+  skeleton: Awaited<ReturnType<typeof loadRevealedSkeletonState>>['skeleton']
   /** 지도를 세울 수 있나(골격이 정답 · 오답 자리를 하나라도 찾았다) — 앵커 자체는 공개 응답에만 */
   mapReady: boolean
   siblings: TheaterSibling[]
@@ -56,7 +58,8 @@ export interface TheaterLoad {
 export async function loadTheaterAnswer(item: CsatItemExplain): Promise<TheaterLoad> {
   // 지도는 **구워 둔 골격**에서만 온다(DB 의 지문을 런타임에 만지는 경로가 없어야 한다).
   await primeLearnerHakpyeongSkeletons((await createClient()) as unknown as SupabaseClient)
-  const skeleton = await loadRevealedSkeleton(item.id)
+  const skeletonState = await loadRevealedSkeletonState(item.id)
+  const skeleton = skeletonState.skeleton
   const anchors: MapAnchor[] = [
     ...(item.answer != null && !item.answer_unknown && item.why_correct
       ? [{ id: 'answer', label: CIRCLED[item.answer] ?? String(item.answer), kind: 'answer' as const, detail: item.why_correct }]
@@ -144,6 +147,7 @@ export async function loadTheaterAnswer(item: CsatItemExplain): Promise<TheaterL
     reveal: { ...reveal, meaningSupport: ms.reveal, mapSentences: mapReady ? sentences.reveal : null, steps: lectureSteps },
     steps: neutralSteps(lectureSteps),
     mapSentences: mapReady ? sentences.initial : null,
+    mapFailed: !skeleton && skeletonState.failed,
     meaningSupport: ms.initial,
     // 판단 도구 근거 연결(T-0145 C2)의 독립 결속 — 원문 이해 배포 기록(분석 판본 · units_hash · 공개 레코드 해시)과 지도 골격 문장 길이가 모두 맞을 때만 units_hash 를 준다.
     // 같은 v3 의 units_hash 를 그대로 넘기면 자기 대조라 다른 분할을 막지 못한다(T-0152 R152-03). 결속이 없으면 null — 도구가 근거 강조를 끈다

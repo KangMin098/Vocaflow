@@ -301,7 +301,7 @@ export function SpaceScreen({
               <p className={home.breadth} data-testid="breadth">
                 {cov ? (
                   <>
-                    본 유형 <b>{cov.types}</b>/{ATLAS_TYPES.length} · 만난 함정 계열 <b>{cov.families}</b> · 내 공식 <b>{cov.formulas}</b>
+                    본 유형 <b>{cov.types}</b>/{ATLAS_TYPES.length} · 만난 함정 계열 <b>{cov.families}</b> · 내 기준 <b>{cov.formulas}</b>
                   </>
                 ) : (
                   '기록을 확인하는 중…'

@@ -1,6 +1,6 @@
 // apps/web/src/components/csat/session/ProgressView.tsx
 //
-// 내 공식 — 기출분석공간(3B) 판면: 수치 줄(공식 수 · 예측 적중률 · 함정 계열) → 유형별 공식 목록 → 출처 문항.
+// 내 기준(옛 이름 「내 공식」 · S39) — 기출분석공간(3B) 판면: 수치 줄(공식 수 · 예측 적중률 · 함정 계열) → 유형별 공식 목록 → 출처 문항.
 // 2026-10-10 1440 통합: 일반 앱 셸의 Tines 히어로 · 파스텔 수치 카드 · 삽화를 걷고 「내 기록」과 같은 3B 부품(meters · list)으로.
 // 기록은 다른 화면과 같이 서버 사본과 합쳐 읽는다(G1). 다음 행동은 하나 — 공식이 있으면 그 공식으로 해부, 없으면 첫 해부.
 // T-0456 과 같은 규칙 — 서버 사본을 못 읽은 것(reason=server_unavailable)은 「공식 0 · 아직 남긴 공식이 없어요」 가 아니다.
@@ -39,11 +39,11 @@ export function ProgressView({ catalog }: { catalog: DissectionCatalog }) {
 
 /** 순수 판면 — 상태를 받아 그린다(테스트는 이것을 SSR 로 확인한다) */
 export function ProgressViewBody({ catalog, state }: { catalog: DissectionCatalog; state: ProgressViewState }) {
-  if (state.status === 'loading') return <p className={home.empty} aria-busy="true">공식을 펼치는 중…</p>
+  if (state.status === 'loading') return <p className={home.empty} aria-busy="true">기준을 펼치는 중…</p>
   if (state.status === 'failed') {
     return (
       <section className={home.section} role="alert" data-testid="formulas-read-failed">
-        <p className={`${home.empty} break-keep`}>공식을 지금 불러오지 못했어요 — 남긴 공식이 사라진 게 아니에요.</p>
+        <p className={`${home.empty} break-keep`}>기준을 지금 불러오지 못했어요 — 담은 기준이 사라진 게 아니에요.</p>
         <p className={home.daysLegend}><a href={SELF_HREF} className="inline-flex min-h-11 items-center underline underline-offset-4" data-testid="formulas-reload">다시 열기</a></p>
       </section>
     )
@@ -56,16 +56,16 @@ export function ProgressViewBody({ catalog, state }: { catalog: DissectionCatalo
   const pct = stats.total ? Math.round((100 * stats.seen) / stats.total) : 0
   return <div data-csat-formulas data-sync={unavailable ? 'server_unavailable' : 'ok'}>
     <section className={home.section}>
-      <h2 className={home.sectionHead}>내 공식 <small>직접 대조해 남긴 출제 공식 — 유형 → 공식 → 출처</small></h2>
+      <h2 className={home.sectionHead}>내 기준 <small>직접 대조해 담은 기준 — 유형 → 기준 → 출처</small></h2>
       {unavailable ? (
         <p className={`${home.empty} break-keep`} role="status" data-testid="formulas-server-unavailable">
           <CloudOff size={13} aria-hidden="true" className="mr-1 inline align-[-2px]" />
-          저장된 공식을 지금 불러오지 못했어요 — 이 기기의 기록만 보여요. 공식이 사라진 게 아니에요.{' '}
+          저장된 기준을 지금 불러오지 못했어요 — 이 기기의 기록만 보여요. 기준이 사라진 게 아니에요.{' '}
           <a href={SELF_HREF} className="underline underline-offset-4" data-testid="formulas-reload">다시 불러오기</a>
         </p>
       ) : null}
       <dl className={home.meters} data-testid="formula-metrics">
-        <div className={home.meter}><dt>공식 수</dt><dd>{stats.formulas}</dd></div>
+        <div className={home.meter}><dt>기준 수</dt><dd>{stats.formulas}</dd></div>
         <div className={home.meter}><dt>예측 적중률 <small>최근 30수</small></dt><dd>{stats.hit === null ? '—' : `${stats.hit}%`}</dd></div>
         <div className={home.meter}>
           <dt>만난 함정 계열</dt>
@@ -79,11 +79,11 @@ export function ProgressViewBody({ catalog, state }: { catalog: DissectionCatalo
       unavailable ? (
         // 서버 사본을 못 읽은 채 기기 기록이 비었다 — 「아직 없음 · 첫 해부」 가 아니라 「못 읽음」 이다
         <section className={home.section} data-testid="formulas-unknown">
-          <p className={`${home.empty} break-keep`}>이 기기에는 남긴 공식이 없고, 저장된 공식은 지금 확인하지 못했어요. 잠시 뒤 다시 불러와 주세요.</p>
+          <p className={`${home.empty} break-keep`}>이 기기에는 담은 기준이 없고, 저장된 기준은 지금 확인하지 못했어요. 잠시 뒤 다시 불러와 주세요.</p>
         </section>
       ) : (
         <section className={home.section} data-testid="formulas-empty">
-          <p className={home.empty}>아직 남긴 공식이 없어요. 해부에서 예측하고 대조한 뒤 「내 공식으로 저장」을 고르면 여기에 쌓여요.</p>
+          <p className={home.empty}>아직 담은 기준이 없어요. 해부에서 예측하고 대조한 뒤 「내 기준에 담기」를 고르면 여기에 쌓여요.</p>
           <p className={home.daysLegend}><Link href="/csat/dissect" className="underline underline-offset-4">첫 해부 시작하기</Link></p>
         </section>
       )

@@ -16,7 +16,7 @@ import type { PlanLine } from './plan'
 export const FACTORY_TYPE: Readonly<Record<string, string>> = {
   purpose: 'R-PURPOSE', mood: 'R-MOOD', refer: 'R-REFER', irrelevant: 'R-IRRELEVANT',
   // 내용 일치(S49 · 작업 A S47 의 원장 길) — 평가원 유형 R-FACT(선지-본문 대응 E2). 어휘 `vocab_choice` 도 R-VOCAB(V2) —
-  // 꼭지 화면은 LONG_B 1단계에서 받게 했다(bank-server.bankItemOf). 채점 함수(bank_grade_item)가 받기 전에는 어휘 교재를 열지 않는다(작업 A)
+  // 꼭지 화면은 dcp-parse.parseBankItem(작업 A LONG_A 1)이 밑줄 문항으로 받는다. 채점은 A 의 20261119060000(bank_grade_item vocab_choice 분기)이 개발 DB 에 적용된 뒤 — 그 전에는 어휘 교재를 열지 않는다
   content_match: 'R-FACT', vocab_choice: 'R-VOCAB',
   claim: 'R-CLAIM', main_point: 'R-GIST', topic: 'R-TOPIC', title: 'R-TITLE', summary: 'R-SUMMARY',
   order: 'R-ORDER', insert: 'R-INSERT', vocab: 'R-VOCAB', grammar: 'R-GRAMMAR', blank: 'R-BLANK', implication: 'R-IMPLY',

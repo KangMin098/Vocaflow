@@ -36,7 +36,8 @@ export type Row = Record<string, unknown>
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const SHA = /^[0-9a-f]{64}$/
-const RUBRIC = /^[0-9]+([.][0-9]+)?$/
+// S36: 재분할 토막의 판 이름 '1.1-sub' 도 받는다(표 CHECK 20261118050000 과 같은 꼴).
+const RUBRIC = /^[0-9]+([.][0-9]+)?(-sub)?$/
 const SENTENCE_ID = /^p[1-9][0-9]*\.s[1-9][0-9]*$/
 
 const isStr = (v: unknown): v is string => typeof v === 'string'

@@ -23,6 +23,27 @@ describe('JudgeFirst', () => {
 
   it('문장 지도가 없으면 근거 문장 칸 없이 답만 받는다', () => {
     expect(html({ sentences: [] })).not.toContain('judge-sentence-')
+    expect(html({ sentences: [] })).not.toContain('judge-sentences-failed')
+  })
+
+  it('문장 지도를 읽지 못했으면(E2E-A-2) 칸을 말없이 빼지 않는다 — 불러오지 못함 · 답만 저장됨 · 다시 불러오기', () => {
+    const h = html({ sentences: [], sentencesFailed: true })
+    expect(h).toContain('data-testid="judge-sentences-failed"')
+    expect(h).toContain('문장 목록을 지금 불러오지 못했어요. 이대로 확정하면 근거 문장 없이 답만 저장돼요.')
+    expect(tag(h, 'judge-sentences-retry')).not.toContain('disabled')
+    expect(h).toContain('다시 불러오기')
+    expect(tag(h, 'judge-submit')).toContain('disabled') // 답을 고르기 전에는 그대로 잠김
+    // 문장이 있으면 실패 표시는 나오지 않는다
+    expect(html({ sentencesFailed: true })).not.toContain('judge-sentences-failed')
+  })
+
+  it('문장 넣기 — 1번이 지문 위 상자의 주어진 문장이라고 밝힌다(번호는 그대로 · 작업 F author 2)', () => {
+    const h = html({ givenFirst: true })
+    expect(h).toContain('data-testid="judge-given-first"')
+    expect(h).toContain('1번은 문제지에서 지문 위 상자에 따로 있는 「주어진 문장」 이에요.')
+    expect(tag(h, 'judge-sentence-0')).toContain('aria-label="근거 1번째 문장(주어진 문장)"')
+    expect(tag(h, 'judge-sentence-1')).toContain('aria-label="근거 2번째 문장"')
+    expect(html()).not.toContain('judge-given-first')
   })
 
   it('시험 기록 채움 — 고른 답이 눌린 채 잠기고 확정이 열린다', () => {

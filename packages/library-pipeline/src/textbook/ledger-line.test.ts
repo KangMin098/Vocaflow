@@ -1,7 +1,8 @@
 // packages/library-pipeline/src/textbook/ledger-line.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
+import * as L from './ledger-line'
+import { implicationUnderlineProblem, blankRestored, buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerRestoredPassage, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
 
 const BODY = 'First point stands here. Second point follows it! Does a third one ask?\n\n  Another paragraph begins. It ends "quietly." \r\nLast line alone.'
 
@@ -56,14 +57,18 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     const cases: [Partial<LedgerSpanFacts>, string, string][] = [
       [{ decision: 'adapt' }, 'topic', 'decision_not_use'],
       [{ rubric_version: '1' }, 'topic', 'rubric'],
+      [{ rubric_version: '1.2-sub' }, 'topic', 'rubric'],
       [{ passage: false }, 'topic', 'not_passage'],
       [{ level: 'H2' }, 'topic', 'level'],
       [{ level: 'above' }, 'topic', 'level'],
       [{ self_contained: 'needs_trim' }, 'topic', 'not_self_contained'],
       [{ edit_need: 'adapt' }, 'topic', 'edit_need'],
-      [{}, 'mood', 'type_edits_passage'],
-      [{}, 'blank', 'type_edits_passage'],
+      [{}, 'order', 'type_edits_passage'],
+      [{}, 'vocab', 'type_edits_passage'],
+      [{ item_types: { blank: 'no' } }, 'blank', 'type_not_fit'],
       [{ item_types: { insert: 'no' } }, 'insert', 'type_not_fit'],
+      [{ genre: 'letter_notice' }, 'topic', 'genre_type'],
+      [{ genre: 'letter_notice' }, 'main_point', 'genre_type'],
       [{ item_types: { topic: 'no' } }, 'topic', 'type_not_fit'],
       [{ item_types: null }, 'topic', 'type_not_fit'],
       [{ mean_v: 3.12 }, 'topic', 'vocab_range'],
@@ -73,6 +78,36 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
       [{ word_count: 201 }, 'topic', 'words'],
     ]
     for (const [over, type, reason] of cases) expect(ledgerSpanFit(span(over), type, GA)).toEqual({ ok: false, reason })
+  })
+  it('띠 길(S43 · S48 생산 기본) — 켜면 띠로만 고르고 띠 판정이 없는 구간은 뺀다', () => {
+    const top = { exam_band: 'top', band_fit: 'edge' }
+    // 꺼짐: 띠가 있어도 1.1 수준으로만
+    expect(ledgerSpanFit(span({ level: 'H2', band: top }), 'topic', GA)).toEqual({ ok: false, reason: 'level' })
+    const ON = { ...GA, bandRule: true }
+    // 켜짐: 1.1 은 H2 지만 띠가 top 이면 고3(kice3) 자리에 든다
+    expect(ledgerSpanFit(span({ level: 'H2', band: top }), 'topic', ON)).toEqual({ ok: true })
+    // 1.1 은 H3 이지만 띠가 hak2 면 고3 자리에서 빠진다
+    expect(ledgerSpanFit(span({ band: { exam_band: 'hak2', band_fit: 'in' } }), 'topic', ON)).toEqual({ ok: false, reason: 'band' })
+    // 띠 밖(out)은 쓰지 않는다
+    expect(ledgerSpanFit(span({ band: { exam_band: 'above', band_fit: 'out' } }), 'topic', ON)).toEqual({ ok: false, reason: 'band' })
+    // 띠 판정이 없으면 뺀다(S48)
+    expect(ledgerSpanFit(span({ band: null }), 'topic', ON)).toEqual({ ok: false, reason: 'no_band' })
+    expect(ledgerSpanFit(span({ level: 'H2', band: null }), 'topic', ON)).toEqual({ ok: false, reason: 'no_band' })
+    // 이웃 띠 · 띠 밖 쉬움도 안 된다(정확한 띠만)
+    expect(ledgerSpanFit(span({ band: { exam_band: 'below', band_fit: 'out' } }), 'topic', { ...ON, basis: 'g1' })).toEqual({ ok: false, reason: 'band' })
+    expect(ledgerSpanFit(span({ level: 'H3', band: { exam_band: 'hak1', band_fit: 'edge' } }), 'topic', { ...ON, basis: 'g1' })).toEqual({ ok: true })
+    // 낱말 범위 거름을 끌 수 있다(겹침 재기용)
+    expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', GA)).toEqual({ ok: false, reason: 'vocab_range' })
+    expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', { ...GA, skipVocabRange: true })).toEqual({ ok: true })
+  })
+  it('편지 · 안내문 갈래는 목적 쪽으로만 — 주제 · 요지 · 제목 · 요약은 거르고 목적은 받는다(S42)', () => {
+    expect(ledgerSpanFit(span({ genre: 'letter_notice', item_types: { purpose: 'yes' } }), 'purpose', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ genre: 'expository' }), 'topic', GA)).toEqual({ ok: true })
+  })
+  it('빈칸은 원장 길이 받는다(S38 — 정답으로 되살리는 유형)', () => expect(ledgerSpanFit(span(), 'blank', GA)).toEqual({ ok: true }))
+  it('심경은 원장 길이 지문 그대로 받는다(S45) · 판정이 맞지 않으면 거른다', () => {
+    expect(ledgerSpanFit(span({ genre: 'narrative', item_types: { mood: 'yes' } }), 'mood', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ item_types: { mood: 'no' } }), 'mood', GA)).toEqual({ ok: false, reason: 'type_not_fit' })
   })
   it('범위의 위 끝은 들어간다 · 기준이 바뀌면 수준도 바뀐다', () => {
     expect(ledgerSpanFit(span({ mean_v: 3.5 }), 'topic', GA).ok).toBe(true)
@@ -108,7 +143,7 @@ describe('ledgerSourceEligible — K1 ① 을 원장으로', () => {
     expect(ledgerSourceEligible({ ...ok, ledger: { ...ok.ledger, rubric_version: '1' } })).toEqual({ ok: false, reason: 'rubric' })
     expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, passage: false } })).toEqual({ ok: false, reason: 'not_passage' })
     expect(ledgerSourceEligible({ ...ok, span: { ...ok.span, edit_need: 'adapt' } })).toEqual({ ok: false, reason: 'edit_need' })
-    expect(ledgerSourceEligible({ ...ok, type: 'blank' })).toEqual({ ok: false, reason: 'type_edits_passage' })
+    expect(ledgerSourceEligible({ ...ok, type: 'grammar' })).toEqual({ ok: false, reason: 'type_edits_passage' })
   })
 })
 
@@ -152,5 +187,97 @@ ${SPAN}`
     expect(ledgerSourceEligible({ ...base, passage: insertPassage(payload, 2)! })).toEqual({ ok: false, reason: 'passage_not_span' })
     expect(ledgerSourceEligible({ ...base, passage: insertPassage({ ...payload, insert_sentence: 'That example shows why it matters.' }, 3)! })).toEqual({ ok: false, reason: 'passage_not_span' })
     expect(ledgerSourceEligible({ ...base, spanText: null, passage: insertPassage(payload, 3)! })).toEqual({ ok: false, reason: 'span_not_reproduced' })
+  })
+})
+
+describe('빈칸(blank · S38) — 정답 선지로 되살린 글자 = 판정한 구간', () => {
+  const SPAN = ['Builders once judged a hall by its decoration.', 'They learned that acoustics shape whatever the ear receives, and a fine hall is judged by how it shapes sound.'].join(String.fromCharCode(10, 10))
+  const body = ['Intro line stands alone here.', SPAN].join(String.fromCharCode(10))
+  const blanked = SPAN.replace('by how it shapes sound', '____')
+  const choices = ['by the size of its seats', 'by how it shapes sound', 'by the gold on its walls', 'by how loudly it echoes', 'by who designed its roof']
+  const base = { type: 'blank', articleContent: body, ledger: { decision: 'use', rubric_version: '1.1-sub', content_sha256: sha256Hex(body) }, span: { passage: true, span_content_sha256: sha256Hex(SPAN), self_contained: 'yes', edit_need: 'none' } }
+  it('빈칸에 정답 선지를 넣으면 구간이 되살아난다 — 문단 나눔도 그대로', () => {
+    expect(blankRestored(blanked, choices[1])).toBe(SPAN)
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 2 })).toBe(SPAN)
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 2 })! })).toEqual({ ok: true })
+  })
+  it('정답이 틀리면(다른 선지를 넣으면) 구간과 달라 풀린다', () => {
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 3 })! })).toEqual({ ok: false, reason: 'passage_not_span' })
+  })
+  it('정답 선지가 지운 말과 한 글자라도 다르면(바꿔 쓴 말) 풀린다', () => {
+    const para = choices.map((c, i) => (i === 1 ? 'by how it shapes the sound' : c))
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: blanked, choices: para }, { answer: 2 })! })).toEqual({ ok: false, reason: 'passage_not_span' })
+  })
+  it('빈칸이 없거나 둘이거나 · 밑줄 개수가 다르거나 · 넣을 말이 비면 되살리지 않는다', () => {
+    expect(blankRestored(SPAN, 'x')).toBeNull()
+    expect(blankRestored(blanked.replace('decoration', '____'), choices[1])).toBeNull()
+    expect(blankRestored(SPAN.replace('by how it shapes sound', '_____'), choices[1])).toBeNull()
+    expect(blankRestored(SPAN.replace('by how it shapes sound', '___'), choices[1])).toBeNull()
+    expect(blankRestored(blanked, '  ')).toBeNull()
+    expect(blankRestored(blanked, 'a ____ b')).toBeNull()
+  })
+  it('정답 번호가 선지 밖이면 되살리지 않는다 · 지문 밖 고침도 잡는다', () => {
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 6 })).toBeNull()
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices }, { answer: 0 })).toBeNull()
+    expect(ledgerRestoredPassage('blank', { passage: blanked, choices: null }, { answer: 2 })).toBeNull()
+    const touched = blanked.replace('Builders once', 'Builders long ago')
+    expect(ledgerSourceEligible({ ...base, passage: ledgerRestoredPassage('blank', { passage: touched, choices }, { answer: 2 })! })).toEqual({ ok: false, reason: 'passage_not_span' })
+  })
+  it('유형별 되살리기: 그대로 싣는 유형은 지문 그대로 · 넣기는 정답 자리 · 받지 않는 유형은 null', () => {
+    expect(ledgerRestoredPassage('topic', { passage: SPAN }, { answer: 1 })).toBe(SPAN)
+    expect(ledgerRestoredPassage('insert', buildInsertPayload(['A b c d e f.', 'G h i j k l.', 'M n o p q r.'], 1) as unknown as Record<string, unknown>, { position: 1 })).toBe('A b c d e f. G h i j k l. M n o p q r.')
+    expect(ledgerRestoredPassage('vocab', { passage: SPAN }, { answer: 1 })).toBeNull()
+    expect(ledgerRestoredPassage('grammar', { passage: SPAN }, { answer: 1 })).toBeNull()
+  })
+})
+
+describe('함축(implication · S41) — 밑줄 구절 형식', () => {
+  const P = 'Old maps left blank spaces where nobody had been. A blank space was an invitation to go and look. Modern maps fill every corner, and the invitation quietly disappears.'
+  it('지문에 한 번 · 2~15낱말 · 문장 안의 표현이면 통과', () => {
+    expect(implicationUnderlineProblem(P, 'the invitation quietly disappears')).toBeNull()
+    expect(implicationUnderlineProblem(P, 'an invitation to go and look')).toBeNull()
+  })
+  it('없거나 · 두 번 있거나 · 한 낱말이거나 · 문장 전체거나 · 앞뒤 빈칸 · 빈 값이면 이유를 낸다', () => {
+    expect(implicationUnderlineProblem(P, 'a promise to stay home')).toBe('밑줄 구절이 지문에 그대로 있지 않다')
+    expect(implicationUnderlineProblem(P, 'blank space')).toMatch(/두 번 이상/)
+    expect(implicationUnderlineProblem(P, 'Modern')).toMatch(/1낱말/)
+    expect(implicationUnderlineProblem(P, 'A blank space was an invitation to go and look.')).toMatch(/문장 전체/)
+    expect(implicationUnderlineProblem(P, 'A blank space was an invitation to go and look')).toMatch(/문장 전체/)
+    expect(implicationUnderlineProblem(P, ' quietly disappears')).toMatch(/앞뒤에 빈칸/)
+    expect(implicationUnderlineProblem(P, '')).toBe('밑줄 구절이 비었다')
+    expect(implicationUnderlineProblem(P, null)).toBe('밑줄 구절이 비었다')
+  })
+})
+
+describe('어휘(vocab_choice · S47) — 원장 되살림 길', () => {
+  const S = ['People often assume that memory works like a recording.', 'In fact, each recall rebuilds the event from pieces.', 'This is why vivid memories can still be wrong.', 'Confidence does not guarantee accuracy.', 'Careful witnesses therefore check their stories against records.']
+  const marks = [
+    { sentenceIdx: 0, word: 'assume' },
+    { sentenceIdx: 1, word: 'rebuilds' },
+    { sentenceIdx: 2, word: 'vivid' },
+    { sentenceIdx: 3, word: 'guarantee' },
+    { sentenceIdx: 4, word: 'check' },
+  ]
+  const R = '「' + 'x'.repeat(10) + '」 "rebuilds" 는 앞의 "recording" 과 맞서야 하므로 ② 의 낱말이 어색하다. 나머지는 문맥에 맞는다.'
+  it('정답 자리의 낱말만 바꾸고 · 되돌리면 구간 글자가 된다', () => {
+    const p = L.buildVocabPayload(S, marks, 2, 'copies')
+    expect(p.sentences[1]).toBe('In fact, each recall copies the event from pieces.')
+    expect(p.underlines.map((u) => u.label)).toEqual(['①', '②', '③', '④', '⑤'])
+    expect(p.underlines[1]!.word).toBe('copies')
+    expect(L.vocabRestored(p, { position: 2, original: 'rebuilds' })).toBe(S.join(' '))
+    expect(L.ledgerRestoredPassage('vocab_choice', p as never, { position: 2, original: 'rebuilds' })).toBe(S.join(' '))
+    expect(L.checkLedgerVocabItem({ payload: p, position: 2, original: 'rebuilds', rationale_ko: R })).toEqual([])
+  })
+  it('형식 관문 — 밑줄 낱말이 문장에 한 번 · 차례 · 원래 낱말과 다름', () => {
+    const p = L.buildVocabPayload(S, marks, 2, 'copies')
+    expect(L.checkLedgerVocabItem({ payload: p, position: 2, original: 'copies', rationale_ko: R }).join()).toMatch(/같다/)
+    const twice = L.buildVocabPayload(['the the cat sat here now.', ...S.slice(1)], [{ sentenceIdx: 0, word: 'the' }, ...marks.slice(1)], 3, 'dull')
+    expect(L.checkLedgerVocabItem({ payload: twice, position: 3, original: 'vivid', rationale_ko: R }).join()).toMatch(/한 번만/)
+    const order = L.buildVocabPayload(S, [marks[1]!, marks[0]!, ...marks.slice(2)], 3, 'dull')
+    expect(L.checkLedgerVocabItem({ payload: order, position: 3, original: 'vivid', rationale_ko: R }).join()).toMatch(/차례/)
+  })
+  it('원장 구간 적합은 vocab 판정을 본다', () => {
+    expect(ledgerSpanFit(span({ item_types: { vocab: 'yes' } }), 'vocab_choice', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ item_types: { vocab: 'no' } }), 'vocab_choice', GA)).toEqual({ ok: false, reason: 'type_not_fit' })
   })
 })

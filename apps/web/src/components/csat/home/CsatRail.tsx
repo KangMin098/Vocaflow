@@ -39,7 +39,7 @@ export const PERSONAL_LINKS = [
   { place: 'continue', href: '/csat?view=continue', label: '이어서 · 복습', Icon: History },
   { place: 'record', href: '/csat/record', label: '내 기록', Icon: BookMarked },
   { place: 'diagnosis', href: '/csat/diagnosis', label: '내 진단', Icon: Stethoscope },
-  { place: 'formulas', href: '/csat/formulas', label: '내 공식', Icon: NotebookPen },
+  { place: 'formulas', href: '/csat/formulas', label: '내 기준', Icon: NotebookPen },
   { place: 'practice', href: '/csat/practice', label: '연습 · 주장과 근거', Icon: FlaskConical },
   // 기존 3문항 해부 흐름 — 「처음이라면」은 시작 묶음(/csat 의 오늘 할 일)으로 옮겼고 해부는 메뉴로 남긴다(2026-11-14)
   { place: 'dissect', href: '/csat/dissect', label: '기출 해부', Icon: Sparkles },

@@ -178,6 +178,11 @@ export interface BankProductSpec {
   excludeArticles?: ReadonlySet<string>
   /** 한 품목에 함께 싣지 않을 글의 묶음(닮은 소재 — 서로 단서가 된다). 묶음마다 하나만 실린다. */
   apartArticles?: readonly (readonly string[])[]
+  /**
+   * 먼저 실을 문항(S48 판 교체): 옛 판에서 그대로 남길 문항 — 단원마다 이 문항들을 결정론 차례보다 앞에 둔다.
+   * 그래서 새 판은 남길 문항을 모두 싣고, 빈 자리만 다른 문항으로 채운다(옛 판과 다른 문항 수 = 바꾼 수).
+   */
+  preferItems?: ReadonlySet<string>
 }
 
 export interface ComposedProduct {
@@ -197,11 +202,13 @@ export function composeBankProduct(spec: BankProductSpec, candidates: readonly B
   const shortfall: ComposedProduct['shortfall'] = []
   spec.unitTypes.forEach((type, ui) => {
     const need = spec.lessonsPerUnit * spec.itemsPerLesson
-    const pool = stableOrder(
+    const ordered = stableOrder(
       candidates.filter((c) => c.type === type),
       (c) => c.item_id,
       `${spec.seed}:u${ui + 1}`,
     )
+    const prefer = spec.preferItems
+    const pool = prefer?.size ? [...ordered.filter((c) => prefer.has(c.item_id)), ...ordered.filter((c) => !prefer.has(c.item_id))] : ordered
     const picked: BankCandidate[] = []
     for (const c of pool) {
       if (picked.length >= need) break

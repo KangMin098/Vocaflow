@@ -7,6 +7,12 @@
 // 자리 거름(S27 — 한 실행에 유형이 같은 자리가 둘이면 서로의 문항이 섞인다): 명세의 `batches`(bank_item.maker_batch 목록) · `articles_file`(글 id 목록 JSON)
 //   이 있으면 그 문항 · 그 글만 후보다. `apart_articles`(글 id 묶음의 배열)는 한 품목에 함께 싣지 않을 글 — 묶음마다 하나만 실린다(닮은 소재).
 // 품목은 draft 로 쓴다. --open 이면 shortfall 이 없을 때만 open 으로.
+// S48 띠(생산 기준 = 실제 시험 띠): 명세의 `band_rule: true` 면 문항 지문의 띠가 기준의 띠(고1 hak1 · 고2 hak2 · 고3·수능 top)와 같고
+//   band_fit 이 out 이 아닌 문항만 후보다 — 띠는 원장 길 문항이면 그 구간의 띠(source_ledger_span_band · 해시 같을 때만),
+//   `item_bands_file`(문항 id → { exam_band, band_fit } JSON · 파일럿처럼 구간이 없는 문항의 지문을 직접 판 것)이 있으면 그 값. 띠가 없으면 뺀다.
+//   `pool_runs`(실행 id 목록)를 주면 그 실행들의 문항을 함께 후보로 삼는다(판 교체 — 옛 판의 문항 + 다른 실행의 띠 맞는 문항). 품목의 run_id 는 `run`.
+//   지문 수준(passage_band)은 띠 길이면 'in'(모든 문항이 기준 띠) · 낱말 평균 가운데 값은 그대로 적는다.
+//   `keep_items`(문항 id 목록)는 먼저 싣는다 — 판 교체에서 옛 판의 띠 맞는 문항을 남기고 어긋난 자리만 바꾼다.
 // 재실행 안전: 같은 명세 · 같은 재고 → 같은 차례. 같은 (run, slot) 의 품목이 이미 있으면 거절한다(고치려면 revision 을 올린 새 명세).
 //
 // 명세 예(_f/work-a/slot-ga.json):
@@ -16,6 +22,8 @@
 // 실행: pnpm dlx tsx scripts/textbook/bank-compose.mjs --spec <파일> [--commit] [--open]
 
 import { arg, flag, gate, readJson, selectIn, serviceDb } from './_bank.mjs'
+
+const { LEDGER_GENRE_EXCLUDED_TYPES: LEDGER_GENRE_EXCLUDED } = await import(new URL('../../packages/library-pipeline/src/textbook/ledger-line.ts', import.meta.url).href)
 
 const specPath = arg('spec')
 if (!specPath) {
@@ -40,12 +48,35 @@ const exclude = new Set()
 for (const p of (existing ?? []).filter((p) => (spec.exclude_slots ?? []).includes(p.spec?.slot)))
   for (const a of p.spec?.article_ids ?? []) exclude.add(a)
 
-const { data: bankAll, error } = await db.from('bank_item').select('item_id, source_article_id, maker_batch, review_summary').eq('run_id', spec.run).eq('state', 'admitted')
+const POOL_RUNS = Array.isArray(spec.pool_runs) && spec.pool_runs.length ? spec.pool_runs.map(String) : [spec.run]
+const { data: bankAll, error } = await db.from('bank_item').select('item_id, source_article_id, maker_batch, review_summary').in('run_id', POOL_RUNS).eq('state', 'admitted')
 if (error) throw new Error('bank_item: ' + error.message)
+const BASIS_BAND = { g1: 'hak1', g2: 'hak2', kice3: 'top' }[spec.basis]
+const itemBand = new Map()
+const itemGenre = new Map()
+if (spec.band_rule) {
+  if (!BASIS_BAND) throw new Error(`띠 길: 기준 ${spec.basis} 의 띠가 없다`)
+  const sids = [...new Set(bankAll.map((b) => b.review_summary?.source?.span_id).filter(Boolean))]
+  const spanRows = new Map((await selectIn(db, 'source_ledger_span', 'id, span_content_sha256, genre', 'id', sids)).map((r) => [r.id, r]))
+  for (const b of bankAll) { const g = spanRows.get(b.review_summary?.source?.span_id)?.genre; if (g) itemGenre.set(b.item_id, g) }
+  const bandRows = (await selectIn(db, 'source_ledger_span_band', 'span_id, ruler_version, span_content_sha256, exam_band, band_fit', 'span_id', sids)).filter((r) => r.ruler_version === (spec.band_ruler ?? 'exam-band-2.1') && spanRows.get(r.span_id)?.span_content_sha256 === r.span_content_sha256)
+  const bySpan = new Map(bandRows.map((r) => [r.span_id, r]))
+  const fromFile = spec.item_bands_file ? readJson(spec.item_bands_file) : {}
+  for (const b of bankAll) {
+    const r = bySpan.get(b.review_summary?.source?.span_id) ?? fromFile[b.item_id] ?? null
+    if (r) itemBand.set(b.item_id, r)
+  }
+}
+const bandOk = (id) => {
+  const r = itemBand.get(id)
+  return !!r && r.exam_band === BASIS_BAND && r.band_fit !== 'out'
+}
 const onlyBatches = Array.isArray(spec.batches) && spec.batches.length ? new Set(spec.batches.map(String)) : null
 const onlyArticles = spec.articles_file ? new Set(readJson(spec.articles_file).map(String)) : null
-const bank = bankAll.filter((b) => (!onlyBatches || onlyBatches.has(String(b.maker_batch))) && (!onlyArticles || onlyArticles.has(String(b.source_article_id))))
-if (onlyBatches || onlyArticles) console.log(`자리 거름 — 은행 문항 ${bankAll.length} 가운데 ${bank.length}`)
+const bankSlot = bankAll.filter((b) => (!onlyBatches || onlyBatches.has(String(b.maker_batch))) && (!onlyArticles || onlyArticles.has(String(b.source_article_id))))
+if (onlyBatches || onlyArticles) console.log(`자리 거름 — 은행 문항 ${bankAll.length} 가운데 ${bankSlot.length}`)
+const bank = spec.band_rule ? bankSlot.filter((b) => bandOk(b.item_id)) : bankSlot
+if (spec.band_rule) console.log(`띠 거름(${BASIS_BAND}) — ${bankSlot.length} 가운데 ${bank.length} · 띠 없음 ${bankSlot.filter((b) => !itemBand.has(b.item_id)).length} · 다른 띠 ${bankSlot.filter((b) => itemBand.has(b.item_id) && !bandOk(b.item_id)).length}`)
 const items = new Map((await selectIn(db, 'csat_dcp_items', 'id, type, payload, answer_key', 'id', bank.map((b) => b.item_id))).map((r) => [r.id, r]))
 const arts = new Map((await selectIn(db, 'library_articles', 'id, vrl_components', 'id', [...new Set(bank.map((b) => b.source_article_id))])).map((a) => [a.id, a]))
 
@@ -56,6 +87,8 @@ for (const b of bank) {
   if (!current) continue
   const it = items.get(b.item_id)
   if (!it || !spec.unit_types.includes(it.type)) continue
+  // 띠 길(S48): 편지 · 안내문 구간의 주제 · 요지 · 제목 · 요약 문항은 싣지 않는다(S42 갈래 거름 — 거름 전에 만든 옛 문항도)
+  if (spec.band_rule && LEDGER_GENRE_EXCLUDED[itemGenre.get(b.item_id)]?.includes(it.type)) continue
   const { data: digest, error: ed } = await db.rpc('bank_item_digest', { p_payload: it.payload, p_answer_key: it.answer_key })
   if (ed) throw new Error('bank_item_digest: ' + ed.message)
   candidates.push({ item_id: b.item_id, type: it.type, article_id: b.source_article_id, digest, // 낱말 수준: 원장 길의 문항은 구간의 낱말 평균(원장 mean_v — 범위를 정할 때 쓴 것과 같은 계산), 그 밖은 글의 weighted_avg.
@@ -63,7 +96,7 @@ for (const b of bank) {
 }
 
 const out = gate.composeBankProduct(
-  { unitTypes: spec.unit_types, lessonsPerUnit: spec.lessons_per_unit, itemsPerLesson: spec.items_per_lesson, seed: `${spec.run}:${spec.slot}:${spec.revision ?? 1}`, excludeArticles: exclude, apartArticles: spec.apart_articles ?? [] },
+  { unitTypes: spec.unit_types, lessonsPerUnit: spec.lessons_per_unit, itemsPerLesson: spec.items_per_lesson, seed: `${spec.run}:${spec.slot}:${spec.revision ?? 1}`, excludeArticles: exclude, apartArticles: spec.apart_articles ?? [], preferItems: new Set(spec.keep_items ?? []) },
   candidates,
 )
 const level = gate.passageBand(spec.basis, out.units.flatMap((u) => u.lessons.flatMap((l) => l.items.map((i) => i.vl_avg))))
@@ -86,7 +119,7 @@ const { data: prod, error: ep } = await db
     lessons_per_unit: spec.lessons_per_unit,
     items_per_lesson: spec.items_per_lesson,
     lesson_minutes: minutes,
-    passage_band: level.band,
+    passage_band: spec.band_rule ? 'in' : level.band,
     passage_vl_avg: level.median,
     revision: spec.revision ?? 1,
     state: 'draft',

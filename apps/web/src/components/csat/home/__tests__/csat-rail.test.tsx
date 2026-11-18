@@ -19,7 +19,7 @@ describe('CSAT 공통 메뉴', () => {
     const html = render(place)
     expect(signature(html)).toEqual(signature(render('home')))
     expect(html).toContain('data-collapsed="false"')
-    for (const label of ['이어서 · 복습', '내 기록', '내 진단', '내 공식', '연습 · 주장과 근거', '기출 찾기']) expect(html).toContain(label)
+    for (const label of ['이어서 · 복습', '내 기록', '내 진단', '내 기준', '연습 · 주장과 근거', '기출 찾기']) expect(html).toContain(label)
   })
   it('「처음이라면」은 시작 묶음으로 가고, 3문항 해부는 「기출 해부」 메뉴로 남는다', () => {
     const html = render('home')
