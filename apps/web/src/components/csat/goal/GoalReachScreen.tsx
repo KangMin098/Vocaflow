@@ -19,13 +19,13 @@ import { BASES, BASIS_LABEL, BASIS_TABLE, marginCells, MIN_ITEMS, parseCell, sco
 import { EXAM_KIND_LABEL, type ExamKind, type NoItemPage } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
-import { allDoneOf, allDoneSays, BANK_NOTE, fitSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type WeekTask } from '@/lib/csat/map/v5/bank'
+import { allDoneOf, allDoneSays, BANK_NOTE, newEditionSays, fitSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type WeekTask } from '@/lib/csat/map/v5/bank'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswerString, readSheetDraft, reviewGroups, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
-import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort } from '@/lib/csat/map/v5/outlook-says'
+import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, scoreMetCellsLeftSays } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
 // 「안정」 · 「흔들림」 은 제품 전체에서 한 벌의 이름이다(`memory-labels` 레지스트리) — 화면에서 다시 짓지 않고 거기서 가져온다.
@@ -204,7 +204,18 @@ export function GoalReachScreen(props: Props) {
             const outcome = view.checkpoints.find((c) => c.cell === cell && c.dueOn === dueOn)?.result.outcome
             const out = await post({ action: 'after_check', clientKey: uuid(), cell, dueOn, kind, ...(method ? { method } : {}) })
             if (outcome && outcome !== 'pending') track({ name: 'csat_goal_check_resolved', props: { basis: view.basis, outcome, choice: kind === 'filled' ? 'ack' : kind } })
-            setView(out.view as GoalReachView); setNotice('고른 대로 계획을 고쳤어요.') })} />
+            setView(out.view as GoalReachView); setNotice('고른 대로 계획을 고쳤어요.') })}
+            onKeepAll={() => run(async () => {
+              // 모으는 중인 칸을 한 번에 — 칸마다 「같은 방법으로 이어 가기」(그 칸이 낸 제안 그대로)를 차례로 고른다. 다른 칸(아직 안정 아님 · 채워짐)은 건드리지 않는다
+              let last: GoalReachView | null = null
+              for (const c of keepAllOf(view)) {
+                const p = c.result.proposals.find((x) => x.kind === 'keep_basic')!
+                const out = await post({ action: 'after_check', clientKey: uuid(), cell: c.cell, dueOn: c.dueOn, kind: p.kind, ...(p.method ? { method: p.method } : {}) })
+                track({ name: 'csat_goal_check_resolved', props: { basis: view.basis, outcome: 'collecting', choice: 'keep_basic' } })
+                last = out.view as GoalReachView
+              }
+              if (last) { setView(last); setNotice('모으는 중인 칸을 같은 방법으로 이어 가요.') }
+            })} />
         </>
       )}
       {view.tracks.map((t) => <OtherBasis key={t.track} t={t} />)}
@@ -580,6 +591,7 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
   // 전망 계산값은 그대로 — 전망 규칙이 말하지 못하는 경우(채울 칸 0 인데 점수 미달 · 계획 뒤 응답지 없음 · 남은 주 2주 미만)만 화면이 바꿔 말한다
   const says = outlookSays(view, targetGrade)
   const above = view.stage === 'ready' ? aboveTargetSays(view, targetGrade) : null
+  const scoreMet = scoreMetCellsLeftSays(view, targetGrade)
   return (
     <section className={`${box} mt-6`} aria-labelledby="cur-h" data-testid="current">
       <h2 id="cur-h" className="text-lg font-semibold">지금과 목표</h2>
@@ -588,6 +600,7 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
         <div><dt className="text-[var(--t2)]">목표</dt><dd>{BASIS_LABEL[view.basis]} {goal?.targetGrade}등급 · {goal?.targetDate ? dayText(`${goal.targetDate}T12:00:00+09:00`) : ''}까지 · 주 {goal?.weeklyMinutes != null ? Math.round((goal.weeklyMinutes / 60) * 10) / 10 : '—'}시간{t ? ` · 독해 ${t.readingP25}~${t.readingP75}점 · 듣기 ${t.listeningP25}~${t.listeningP75}점 대` : ''}</dd></div>
       </dl>
       {above && <p className="mt-2" data-testid="above-target">{above}</p>}
+      {scoreMet && <p className="mt-2" data-testid="score-met-cells-left">{scoreMet}</p>}
       <p className="mt-2 text-[var(--t2)]">등급은 실제 시험 점수로만 말해요. 아래 칸의 상태는 등급이 아니라 그 유형 · 난도에서 맞힌 개수예요.</p>
       {view.outlook && says && (
         <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="outlook" data-level={view.outlook.level} {...(says.why ? { 'data-says': says.why } : {})}>
@@ -770,7 +783,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
             <td className="py-2 pr-3"><input type="checkbox" className="h-5 w-5" aria-label={`${cellName(l.cell)} 계획에 넣기`} checked={d.included} onChange={(e) => set({ included: e.target.checked })} data-testid={`plan-include-${l.cell}`} /></td>
             <td className="pr-3">{cellName(l.cell)}{isListening(l.cell) && <span className="block text-[var(--t2)]" data-testid="listening-note">듣기 — 앱 밖에서 연습해요. 빼도 돼요.</span>}{a.unplaced.includes(l.cell) && <span className="block text-[var(--danger,#9C3A30)]">지금 시간으로는 배분하지 못했어요</span>}</td>
             <td className="pr-3"><select aria-label={`${cellName(l.cell)} 방법`} className={field} value={d.method} onChange={(e) => set({ method: e.target.value as MethodId })} data-testid={`plan-method-${l.cell}`}>{methodsForCell(l.cell).map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select><span className="block text-[var(--t2)]">{methodOf(d.method).how}</span></td>
-            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek)}</span>}</td>
+            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek)}</span>}</td>
             <td className="pr-3">{d.product ? <LessonsPerWeek cell={l.cell} pick={d.product} onPick={(product) => set({ product })} /> : <input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} />}</td>
             <td>2주 뒤 점검 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
@@ -820,7 +833,8 @@ const FIT_SHORT: Record<Fit, string> = { exact: '이 칸에 맞춘 것으로 추
  * 계획 줄의 「자료」 — 규칙 B(S37 · v5-canon-1.12): 정확히 닿는 교재 먼저 · 없을 때만 한 단계 이웃을 밝혀서 · 셋까지 보이고 나머지는 「더 보기」.
  * 교재마다 붙는 꼴의 말(fitSays)을 곁에 둔다. 한 칸에 한 번에 한 권.
  */
-function Material({ cell, offers, pick, onPick, itemsPerWeek = BASELINE.itemsPerWeek }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; onPick: (p: ProductPick | null) => void; itemsPerWeek?: number }) {
+function Material({ cell, offers, pick, onPick, itemsPerWeek = BASELINE.itemsPerWeek, basis }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; onPick: (p: ProductPick | null) => void; itemsPerWeek?: number; basis?: Basis }) {
+  const edition = basis ? newEditionSays(basis, cell, offers.filter((o) => o.fit === 'exact' || o.finished)) : null
   const [all, setAll] = useState(false)
   const shown = all ? offers : offers.slice(0, OFFERS_SHOWN)
   return (
@@ -839,6 +853,7 @@ function Material({ cell, offers, pick, onPick, itemsPerWeek = BASELINE.itemsPer
             : <button type="button" className={`${btn} mt-1`} onClick={() => onPick({ id: o.id, title: o.title, lessonsPerWeek: LESSONS_PER_WEEK.base, fit: o.fit })} aria-label={`${cellName(cell)}에 교재 「${o.title}」 넣기`} data-testid={`plan-product-add-${cell}`}>{pick ? '이 교재로 바꾸기' : '이 교재 넣기'}</button>}
         </div>))}
       {allDoneOf(offers) && <p className="mt-2" role="note" data-testid={`bank-all-done-${cell}`}>{allDoneSays(cell, itemsPerWeek)}</p>}
+      {edition && <p className="mt-1 text-[var(--t2)]" data-testid={`bank-new-edition-${cell}`}>{edition}</p>}
       {offers.length > OFFERS_SHOWN && <button type="button" className={`${btn} mt-2`} aria-expanded={all} onClick={() => setAll(!all)} data-testid={`bank-more-${cell}`}>{all ? '접기' : `교재 ${offers.length - OFFERS_SHOWN}개 더 보기`}</button>}
     </div>
   )
@@ -920,9 +935,12 @@ function CheckpointExecution({ view, c, lessons }: { view: GoalReachView; c: Goa
   const line = view.lines.find((l) => l.cell === c.cell && l.material === 'bank_product' && l.product)
   const rows = line?.product ? lessons[line.product.id] ?? [] : []
   const tried = rows.reduce((n, r) => n + r.attempted, 0), right = rows.reduce((n, r) => n + r.correct, 0)
+  // S46 — 교재를 이 주기 전에 다 마쳐 이번 주기에 할 꼭지가 없었다(「0주」 와 「8꼭지 중 8꼭지」 가 어긋나 보이지 않게 까닭을 말한다)
+  const doneBefore = rows.length > 0 && rows.every((r) => r.done && r.lastAt !== null && r.lastAt < c.since)
   return (
     <div className="mt-2" data-testid="checkpoint-execution" data-weeks={c.execution.weeks} data-done={c.execution.done}>
       <p><span className="font-semibold">실행 점검</span> — 계획한 {c.execution.weeks}주 가운데 {c.execution.done}주를 한 것으로 표시했어요{line?.product ? '(교재 줄은 그 주의 꼭지를 다 마친 주)' : ''}.</p>
+      {doneBefore && <p data-testid="checkpoint-bank-done-before">이 교재는 이 주기 전에 다 마쳐서 이번 주기에 할 꼭지가 없었어요 — 그래서 0주로 나와요. 이 칸에서 다음에 할 것은 계획 줄에서 골라요.</p>}
       {line?.product && rows.length > 0 && (
         <p className="text-[var(--t2)]" data-testid="checkpoint-bank">교재 「{line.product.title}」 — 전체 {rows.length}꼭지 중 {rows.filter((r) => r.done).length}꼭지 마침{tried > 0 ? ` · 푼 문항 ${tried}개 중 ${right}개 맞힘` : ''}. 교재 풀이는 참고예요 — 응답지 점검이 아니고, 칸 상태와 점검 결과에 넣지 않아요.</p>)}
     </div>
@@ -930,12 +948,38 @@ function CheckpointExecution({ view, c, lessons }: { view: GoalReachView; c: Goa
 }
 const CHECK_OUTCOME_LABEL: Record<string, string> = { filled: '채워짐', not_filled: '아직 안정 아님', collecting: '모으는 중', insufficient: '자료 부족' }
 
-function Checkpoints({ view, lessons, busy, onChoose }: { view: GoalReachView; lessons: Record<string, LessonRow[]>; busy: boolean; onChoose: (cell: CellId, dueOn: string, kind: 'filled' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items', method?: MethodId) => void }) {
+/** 모으는 중이고 「같은 방법으로 이어 가기」 를 내는 점검 칸(S46) */
+const keepAllOf = (view: GoalReachView) => view.checkpoints.filter((c) => c.result.outcome === 'collecting' && c.result.proposals.some((p) => p.kind === 'keep_basic'))
+/**
+ * 2주 점검의 「다음에 할 것」(S46 §1-2) — 점검 칸이 여럿이면 긴 목록 속에서 할 일이 흩어진다. 셈만 모아 순서대로 말한다(새 판단 없음).
+ * 점검을 다 고르기 전에는 「이번 주에 할 것」 이 나오지 않는다는 것도 말한다(굳은 계획 — 점검을 고르면 다음 주기가 선다).
+ */
+function CheckpointNextSteps({ view, busy, onKeepAll }: { view: GoalReachView; busy: boolean; onKeepAll?: () => void }) {
+  const cps = view.checkpoints
+  if (cps.length < 2) return null
+  const n = (o: string) => cps.filter((c) => c.result.outcome === o).length
+  const collecting = n('collecting') + n('insufficient'), notFilled = n('not_filled'), filled = n('filled'), keepAll = keepAllOf(view).length
+  return (
+    <div className="mt-3 rounded-md border border-[var(--bd)] p-3" data-testid="checkpoint-next" role="group" aria-labelledby="chk-next-h">
+      <h3 id="chk-next-h" className="font-semibold">다음에 할 것 — 점검할 칸 {cps.length}개</h3>
+      <ol className="mt-1 list-decimal pl-6">
+        {collecting > 0 && <li data-testid="next-sheet">응답지를 한 장 더 넣어요 — 아래 「풀 회차 추천」 가운데 하나를 풀고 「응답지 넣기」. 모으는 중인 {collecting}칸이 그 응답지로 이어서 확인돼요.</li>}
+        {notFilled > 0 && <li data-testid="next-choose">「아직 안정 아님」 {notFilled}칸은 방법을 하나씩 골라요 — 같은 방법을 두 번 했으면 다른 방법이 앞에 있어요.</li>}
+        {filled > 0 && <li data-testid="next-ack">「채워짐」 {filled}칸은 「확인했어요」 를 눌러요.</li>}
+        <li>칸을 모두 고르면 「이번 주에 할 것」 이 다시 나와요.</li>
+      </ol>
+      {keepAll > 1 && onKeepAll && <button type="button" className={`${btn} mt-2`} disabled={busy} onClick={onKeepAll} data-testid="keep-all-collecting">모으는 중인 {keepAll}칸은 모두 같은 방법으로 이어 가기</button>}
+    </div>
+  )
+}
+function Checkpoints({ view, lessons, busy, onChoose, onKeepAll }: { view: GoalReachView; lessons: Record<string, LessonRow[]>; busy: boolean; onKeepAll?: () => void; onChoose: (cell: CellId, dueOn: string, kind: 'filled' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items', method?: MethodId) => void }) {
   if (!view.checkDue) return null
   return (
     <section className={`${box} mt-6`} aria-labelledby="chk-h" data-testid="checkpoints">
       <h2 id="chk-h" className="text-lg font-semibold">2주 점검 — 실행 점검과 응답지 점검</h2>
       <p className="mt-1 text-[var(--t2)]">계획한 칸의 2주가 지났어요. 두 가지를 봐요. <b>실행 점검</b>은 계획대로 했는지예요(한 것 표시 · 교재 꼭지). <b>응답지 점검</b>은 칸이 채워졌는지를 넣은 응답지로만 봐요 — 최근 응답지 3회를 합쳐(최근 것에 무게를 더 둬요) 그 칸 문항이 3개 모이면 보고, 모자라면 다음 응답지에서 이어 모아요(모으는 중).</p>
+      {(() => { const say = scoreMetCellsLeftSays(view, view.gap?.targetGrade ?? null); return say ? <p className="mt-2" data-testid="checkpoints-score-met">{say}</p> : null })()}
+      <CheckpointNextSteps view={view} busy={busy} onKeepAll={onKeepAll} />
       <Recommend view={view} />
       {view.checkpoints.map((c) => (
         <div key={`${c.cell}-${c.dueOn}`} className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="checkpoint" data-cell={c.cell} data-outcome={c.result.outcome}>

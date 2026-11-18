@@ -1,5 +1,6 @@
 - feat(csat-map): 학습지도 v5 교재 은행 연결(S25 · 스위치 뒤) — 칸에 맞춘 교재 넣기/빼기 · 주당 꼭지 수 · 「이번 주에 할 것」 · 꼭지 화면(공장 연습 부품 · 은행 함수) · 교재 줄 진행은 꼭지 완료 수 · 정본 `v5-canon-1.11`(칸 상태 · 판정 무변경 · DB 구조 변경 없음)
 # CHANGELOG
+- feat(csat-map): 학습지도 v5 평가 화면의 말 맞추기(S46 · 스위치 뒤) — 점수로는 목표 · 칸으로는 아직을 한 문장에(목표 줄 · 2주 점검) · 2주 점검 「다음에 할 것」 요약과 모으는 중 칸 한 번에 이어 가기 · 앞 주기에 다 마친 교재의 「0주」 까닭 · 같은 칸 새 교재 준비 중(작업 A 가 만드는 칸에서만)
 - feat(csat-map): 학습지도 v5 평가 고리 두 바퀴(S45 §1 · 스위치 뒤) — 합성 학습자 셋으로 진단→계획→교재→2주 점검→응답지→다시 계획→다음 교재→도달/아직 확인(e2e csat-goal-eval-loop) · 다 푼 칸에 다음 교재가 없을 때 계획 줄이 다음 길을 말함(allDoneSays)
 - feat(csat-map): 학습지도 v5 들어오는 길(S45 §2 · 스위치 CSAT_MAP_ENGINE=v5 에 묶음 · 기본 꺼짐) — 기출 홈 지도 곁 · 기출분석공간 레일에 「목표까지」 링크 + 두 지도 안내 한 줄(홈 · /csat/goal) · 서버 레이아웃이 isV5() 를 내려 줌 · 꺼지면 그리지 않음 · 매니페스트는 lab 유지 · link-graph-ratchet 이 GoalEntry 밖 링크와 묶이지 않은 링크를 막음(SWITCH_PLAN §5 #1 ㉡)
 - feat(csat-map): 학습지도 v5 띠 맞춤(S45 §3 · 스위치 CSAT_MAP_BAND_FIT 기본 꺼짐) — 교재 지문의 실제 시험 띠(source_ledger_span_band · exam-band-2.1) 분포로 「이 기준에 맞음 / 한 단계 아래 · 위」 를 교재 곁의 말에 덧붙임(g1=hak1 · g2=hak2 · kice3=top · 잰 지문 절반 미만이면 말 없음) · 읽기 함수 `bank_product_bands` 는 제안만(`_pending_bank_product_bands.sql` · 미적용 — 없으면 지금 그대로) · 꺼짐 = 지금과 같음 시험(`band-fit.test.ts`)

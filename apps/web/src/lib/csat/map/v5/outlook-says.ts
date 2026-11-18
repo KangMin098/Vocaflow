@@ -63,6 +63,16 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
   return { reasons, levers, why }
 }
 
+/**
+ * S46 — 실제 점수로는 목표 등급에 닿았는데 칸으로는 아직(도달 확인 = 점수 + 최소선 · 정본 그대로). 두 사실을 한 문장에 함께 말해
+ * 「목표에 닿았다」 와 「채울 칸 8개」 가 서로 어긋나 보이지 않게 한다. 아니면 null.
+ */
+export function scoreMetCellsLeftSays(v: GoalReachView, targetGrade: Grade | null): string | null {
+  if (v.stage !== 'ready' || targetGrade === null || v.reached.scoreMet !== true || v.reached.cellsMet || !v.gap || v.gap.order.length === 0) return null
+  const left = v.gap.order.length
+  return `최근 실제 시험 점수는 목표 등급(${targetGrade}등급)에 닿았어요. 다만 그 등급을 안정적으로 받으려면 채울 칸이 ${left}개 남았어요 — 칸은 다음 응답지로 하나씩 확인해요.`
+}
+
 /** S-8 — 실제 점수의 등급이 이미 목표보다 높을 때 목표 줄에 붙이는 말(아니면 null) */
 export function aboveTargetSays(v: GoalReachView, targetGrade: Grade | null): string | null {
   if (targetGrade === null || v.current.grade === null || v.current.grade >= targetGrade) return null
