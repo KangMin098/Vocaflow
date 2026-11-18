@@ -13,21 +13,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { parseExamId } from '../../src/lib/csat/exam-id'
-import { runGrid, type Profile } from '../../src/lib/csat/goal-sim/cohort'
+import { runGrid } from '../../src/lib/csat/goal-sim/cohort'
 import { runEdges } from '../../src/lib/csat/goal-sim/edges'
-import { BANDS, CRITERIA, levelTable, thetaForScore, gradeRange, type CriterionId, type SimExam, type SimItem } from '../../src/lib/csat/goal-sim/model'
+import { BANDS, CRITERIA, levelTable, thetaForScore, gradeRange, type CriterionId } from '../../src/lib/csat/goal-sim/model'
 import { ASSUMPTIONS } from '../../src/lib/csat/goal-sim/practice'
 import { policyOf } from '../../src/lib/csat/goal-sim/policy'
 import type { RunResult } from '../../src/lib/csat/goal-sim/loop'
 import { examCatalog } from '../../src/lib/csat/goal-sim/sheet'
-import { isTaskId, levelOfWrongRate, type TaskId } from '../../src/lib/csat/map/v5/definition'
-/* eslint-disable @typescript-eslint/ban-ts-comment -- 저장소 스크립트(형 선언이 없는 자바스크립트 모듈)를 가져온다 */
-// @ts-ignore
-import { loadListeningTasks } from '../../../../scripts/csat/virtual/materials.mjs'
-// @ts-ignore
-import { TYPE_OFFSETS, withB } from '../../../../scripts/csat/virtual/model.mjs'
-/* eslint-enable @typescript-eslint/ban-ts-comment */
+
+import { loadMaterials } from './materials.mts'
 
 const argv = process.argv
 const opt = (k: string, d?: string): string => { const i = argv.indexOf(k); if (i >= 0 && argv[i + 1]) return argv[i + 1]; if (d !== undefined) return d; throw new Error(`${k} 가 필요하다`) }
@@ -41,41 +35,9 @@ const POLICY = policyOf(opt('--policy', 'now'))
 const GAP_RULE = opt('--gap-rule', 'all') as 'all' | 'weakOnly' // S39 §1-5 · S-6 안
 const TARGET_DAYS = 84, WEEKLY = 300
 
-const params = JSON.parse(fs.readFileSync(path.join(opt('--v2'), 'params.json'), 'utf8')) as { rev: string; a: number; c: number; mu: number; sigma: number; aByGroup?: Record<string, number> }
-const LT: Map<string, { task: string | null }> = loadListeningTasks(opt('--listening'))
-const G3L: Record<string, string> = JSON.parse(fs.readFileSync(opt('--g3-listening'), 'utf8')).items
-
-interface Raw { item_id: string; exam_id: string; no: number; section: 'reading' | 'listening'; type_id: string | null; answer: number; points: number; primary_task: string | null; observed: { choice_rates?: number[] } | null }
-const byExam = new Map<string, Raw[]>()
-for (const line of fs.readFileSync(path.join(opt('--materials'), 'items.jsonl'), 'utf8').split('\n')) {
-  if (!line.trim()) continue
-  const r = JSON.parse(line) as Raw
-  const list = byExam.get(r.exam_id) ?? []
-  list.push(r); byExam.set(r.exam_id, list)
-}
-const labelOf = new Map<string, string>((JSON.parse(fs.readFileSync(path.join(opt('--materials'), 'exams.json'), 'utf8')) as { id: string; label: string }[]).map((e) => [e.id, e.label]))
-
-/** 문항의 과제 — 독해 = 대응표 주 과제 · 평가원 듣기 = 듣기 구조화의 유형 · 고3 학평 듣기 = 문항 대응표 · 고1 · 고2 학평 듣기 = 한 덩어리(L0) */
-function taskOf(r: Raw): TaskId | null {
-  if (r.section === 'reading') return isTaskId(r.primary_task) ? r.primary_task : null
-  if (/G[12]$/.test(r.exam_id)) return 'L0'
-  const t = /G3$/.test(r.exam_id) ? G3L[r.item_id] : LT.get(r.item_id)?.task
-  return isTaskId(t) ? t : null
-}
-const skipped: Record<string, string> = {}
-function examOf(id: string): SimExam | null {
-  const raw = (byExam.get(id) ?? []).slice().sort((a, b) => a.no - b.no)
-  if (raw.length !== 45 || raw.some((r) => r.observed?.choice_rates?.length !== 5)) { skipped[id] = '선지 선택률 45문항이 없다'; return null }
-  const pre = raw.map((r) => { const rates = r.observed!.choice_rates!; const task = taskOf(r); return { ...r, task: r.section === 'listening' ? null : task, simTask: task, prs: rates[r.answer - 1] } })
-  const listening = pre.filter((r) => r.section === 'listening')
-  if (listening.some((r) => r.simTask === null)) { skipped[id] = '듣기 과제 대응이 없다'; return null }
-  const withAb = withB(pre, params) as (typeof pre[number] & { a: number; b: number })[]
-  const items: SimItem[] = withAb.map((r) => ({ itemId: r.item_id, examId: r.exam_id, no: r.no, section: r.section, task: r.simTask, level: r.simTask ? levelOfWrongRate(1 - r.prs) : null, points: r.points, a: r.a, b: r.b }))
-  return { id, label: labelOf.get(id) ?? id, items }
-}
-const order = (id: string) => { const p = parseExamId(id); return p ? p.examYear * 100 + p.month : 0 }
-
-const profiles: Profile[] = Object.entries(TYPE_OFFSETS as Record<string, Record<string, number>>).map(([id, offsets]) => ({ id, offsets }))
+// 재료 읽기는 materials.mts(LONG_B 2단계에서 떼어 냄 · 동작 그대로)
+const M = loadMaterials({ materials: opt('--materials'), v2: opt('--v2'), listening: opt('--listening'), g3Listening: opt('--g3-listening') })
+const params = M.params, profiles = M.profiles, skipped = M.skipped
 fs.mkdirSync(OUT, { recursive: true })
 const meta = {
   synthetic: true, generatedBy: 'apps/web/scripts/csat-goal-sim/run.mts', params_rev: params.rev, start: START, seed: SEED, perBand: PER_BAND, cycles: CYCLES, targetDays: TARGET_DAYS, weeklyMinutes: WEEKLY,
@@ -85,9 +47,8 @@ const meta = {
 const policyRows: PolicyRow[] = []
 const allSummaries: unknown[] = [], levels: unknown[] = [], edges: unknown[] = [], pools: Record<string, { exams: number; skipped: number }> = {}
 for (const c of CRITERIA.filter((x) => WANT.includes(x.id))) {
-  const ids = [...byExam.keys()].filter((id) => c.ofExam(id)).sort((a, b) => order(b) - order(a))
-  const exams = ids.map(examOf).filter((e): e is SimExam => e !== null)
-  pools[c.id] = { exams: exams.length, skipped: ids.length - exams.length }
+  const { exams, skipped: nSkipped } = M.examsOf(c)
+  pools[c.id] = { exams: exams.length, skipped: nSkipped }
   const catalog = examCatalog(exams)
   levels.push(...levelTable(c.id, exams, params))
   const t0 = performance.now()
@@ -99,7 +60,7 @@ for (const c of CRITERIA.filter((x) => WANT.includes(x.id))) {
   const mid = BANDS.find((b) => b.id === 'mid')!
   const [lo, hi] = gradeRange(mid.grade)
   edges.push({ criterion: c.id, outcomes: runEdges({ criterion: c, exams, catalog, params, ability: { theta: thetaForScore(exams, {}, (lo + hi) / 2, params), offsets: {} }, start: START, seed: SEED }) })
-  console.log(`${c.label}: 회차 ${exams.length}(건너뜀 ${ids.length - exams.length}) · ${((performance.now() - t0) / 1000).toFixed(1)}초`)
+  console.log(`${c.label}: 회차 ${exams.length}(건너뜀 ${nSkipped}) · ${((performance.now() - t0) / 1000).toFixed(1)}초`)
 }
 fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify({ ...meta, policy: POLICY, pools, skipped }, null, 1))
 fs.writeFileSync(path.join(OUT, 'policy.json'), JSON.stringify({ policy: POLICY, gapRule: GAP_RULE, rows: policyRows }, null, 1))
