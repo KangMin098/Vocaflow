@@ -4,6 +4,7 @@
 
 import type { DcpItem } from './dcp'
 import { isChoiceDcpType, isPlayableDcpType } from './dcp-types'
+import { isUnderlineChoiceDcpType, parseUnderlinePayload } from './dcp-underline'
 
 /**
  * prescribe_today practice 블록의 raw 문항 하나를 DcpItem 으로 검증·정규화. 부적격이면 null.
@@ -77,4 +78,20 @@ export function parseItem(raw: unknown): DcpItem | null {
     }
   }
   return null
+}
+
+/**
+ * 교재 은행 꼭지(bank_lesson_items)의 문항 — parseItem 에 **밑줄 고르기(vocab_choice)** 를 더한 것.
+ *
+ * 은행 채점(`bank_grade_item`)은 vocab_choice 를 받는다(마이그레이션 20261119060000). 일반 연습 채점(`grade_dcp_item`)은
+ * 아직 받지 않으므로 parseItem(처방 · 공장 연습)은 그대로 두고, 은행 꼭지 화면만 이 함수를 쓴다.
+ */
+export function parseBankItem(raw: unknown): DcpItem | null {
+  const item = parseItem(raw)
+  if (item) return item
+  const r = raw as Record<string, unknown> | null
+  if (!r || typeof r.id !== 'string' || !isUnderlineChoiceDcpType(r.type)) return null
+  const payload = parseUnderlinePayload(r.type, r.payload)
+  if (!payload) return null
+  return { id: r.id, type: r.type, paragraphIdx: typeof r.paragraph_idx === 'number' ? r.paragraph_idx : 0, payload }
 }

@@ -7,7 +7,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { parseItem } from '@/lib/learner/dcp-parse'
+import { parseBankItem } from '@/lib/learner/dcp-parse'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
 
@@ -155,7 +155,7 @@ export async function loadLesson(db: SupabaseClient, productId: string, lessonId
   // 닫힌 판의 꼭지(S49)는 은행 함수가 문항을 내주지 않는다 — 빈 꼭지를 그리지 않고 없는 꼭지로 다룬다
   if (!lesson || lesson.closed) return null
   const raw = rows(await db.rpc('bank_lesson_items', { p_lesson_id: lessonId }), '꼭지 문항')
-  const items = raw.map(parseItem).filter((x): x is DcpItem => x !== null)
+  const items = raw.map(parseBankItem).filter((x): x is DcpItem => x !== null)
   return { lesson, items, dropped: raw.length - items.length }
 }
 
