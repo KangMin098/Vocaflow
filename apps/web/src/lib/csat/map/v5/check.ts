@@ -19,7 +19,8 @@ export function pickCheckItems(cell: CellId, pool: PoolItem[], solved: Set<strin
   return { items, shortOfItems: items.length < MIN_ITEMS }
 }
 
-export type CheckOutcome = 'filled' | 'not_filled' | 'short_of_items' | 'pending' | 'insufficient'
+/** insufficient = v5-canon-1.12 까지의 「자료 부족」(저장된 옛 점검에 남아 있다) · collecting = 1.13 의 「모으는 중」(두 층 점검 — 막다른 말이 아니다) */
+export type CheckOutcome = 'filled' | 'not_filled' | 'short_of_items' | 'pending' | 'insufficient' | 'collecting'
 export interface Proposal { kind: 'other_method' | 'lower_level' | 'keep_basic' | 'more_items'; method?: MethodId; cell?: CellId; label: string }
 export interface CheckResult {
   cell: CellId

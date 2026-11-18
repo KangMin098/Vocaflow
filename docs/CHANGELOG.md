@@ -1,5 +1,6 @@
 - feat(csat-map): 학습지도 v5 교재 은행 연결(S25 · 스위치 뒤) — 칸에 맞춘 교재 넣기/빼기 · 주당 꼭지 수 · 「이번 주에 할 것」 · 꼭지 화면(공장 연습 부품 · 은행 함수) · 교재 줄 진행은 꼭지 완료 수 · 정본 `v5-canon-1.11`(칸 상태 · 판정 무변경 · DB 구조 변경 없음)
 # CHANGELOG
+- feat(csat-map): 학습지도 v5 2주 점검 두 층 + 누적 창(S39 · 스위치 뒤) — 실행 점검(계획한 주 · 한 것 · 교재 꼭지와 맞힌 비율은 참고) + 응답지 점검(최근 응답지 3회 · 새 것에 무게 × 0.5 · 모자라면 「모으는 중」 · 막다른 「자료 부족」 없앰) · 주당 1~3꼭지 교재가 2주 점검 뒤에도 이어진다 · 정본 `v5-canon-1.13` · DB 구조 변경 없음
 - feat(csat-map): 학습지도 v5 교재와 칸을 잇는 규칙 B(S37 · 스위치 뒤) — 정확한 교재 먼저 · 없을 때만 한 단계 이웃을 붙는 꼴(fit)과 함께 · 셋까지 + 더 보기 · 「아직 없어요 + 앱 밖에서 할 것」 · 작업 F S-1 · S-2(채울 칸 0 · 응답지 없음일 때 「확인할 때」) · S-4(계획한 날까지의 응답지는 2주 점검에 넣지 않음) · E2E-B-5(학평 듣기 정본 문구) · 정본 `v5-canon-1.12` · DB 구조 변경 없음
 - feat(textbook): 지문 관문 두 모델 교차(S35) — 지금 판정 = 모델별 마지막 판정을 합침(둘 다 reject → reject · 둘 다 pass → pass · 그 밖 light_fix) · `bank-passage-gate --recheck` · `--admitted-only` · 고칠 것은 영어 바꿈표만으로도 받음. Codex 가 건 66지문을 Claude 새 세션이 다시 보니 둘 다 reject 3. 열린 빈칸 품목의 reject 문항 1을 여분으로 바꾼 판 2(초안). 마이그레이션 0
 - feat(textbook): 은행 지문 관문(S34) — 문항을 만들기 전에 Codex 가 지문만 읽고 pass / light_fix / reject(`bank-passage-gate.mjs` · `bank-codex-review --persona passage` · 새 표 `bank_passage_review` · `20261117213000_bank_passage_review.sql` · 사용자 승인 적용 · 개발 DB) · 고르기 `--passage-gate`. S33 지문 흠 22건 중 20건을 잡음(reject 12 · light_fix 8). 순서 다섯 선지형은 유형 키 추가가 기존 제약 변경이라 멈춤(제안 SQL 만)

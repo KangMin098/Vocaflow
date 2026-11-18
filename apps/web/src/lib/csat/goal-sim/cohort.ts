@@ -107,6 +107,8 @@ export interface GridInput {
   seed: string
   /** 2주 점검의 칸 판정 안(S38) — 없으면 지금 그대로 */
   policy?: CheckPolicy
+  /** S-6 안(S39 §1-5) */
+  gapRule?: 'all' | 'weakOnly'
   bands?: readonly BandId[]
   assumptions?: readonly AssumptionId[]
 }
@@ -120,7 +122,7 @@ export function runGrid(g: GridInput): { summaries: CellSummary[]; runs: { band:
       const results = learners.map((l) => {
         const result = runLearner({
           criterion: g.criterion, exams: g.exams, catalog: g.catalog, params: g.params, ability: { theta: l.theta, offsets: l.offsets }, assumption: a,
-          targetGrade, start: g.start, cycles: g.cycles, sheetEveryWeeks: 2, weeklyMinutes: g.weeklyMinutes, targetDays: g.targetDays, seed: `${g.seed}|${g.criterion.id}|${l.id}`, policy: g.policy,
+          targetGrade, start: g.start, cycles: g.cycles, sheetEveryWeeks: 2, weeklyMinutes: g.weeklyMinutes, targetDays: g.targetDays, seed: `${g.seed}|${g.criterion.id}|${l.id}`, policy: g.policy, gapRule: g.gapRule,
         })
         runs.push({ band: band.id, assumption: a.id, learner: l, result })
         return result
