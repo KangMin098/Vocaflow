@@ -26,7 +26,7 @@ import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswe
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
-import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, scoreMetCellsLeftSays } from '@/lib/csat/map/v5/outlook-says'
+import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, scoreMetCellsLeftSays, unjudgeableSays } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
 // 「안정」 · 「흔들림」 은 제품 전체에서 한 벌의 이름이다(`memory-labels` 레지스트리) — 화면에서 다시 짓지 않고 거기서 가져온다.
@@ -602,6 +602,7 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
       </dl>
       {above && <p className="mt-2" data-testid="above-target">{above}</p>}
       {scoreMet && <p className="mt-2" data-testid="score-met-cells-left">{scoreMet}</p>}
+      {(() => { const say = unjudgeableSays(view, cellName); return say ? <p className="mt-2" data-testid="unjudgeable-cells">{say}</p> : null })()}
       <p className="mt-2 text-[var(--t2)]">등급은 실제 시험 점수로만 말해요. 아래 칸의 상태는 등급이 아니라 그 유형 · 난도에서 맞힌 개수예요.</p>
       {view.outlook && says && (
         <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="outlook" data-level={view.outlook.level} {...(says.why ? { 'data-says': says.why } : {})}>

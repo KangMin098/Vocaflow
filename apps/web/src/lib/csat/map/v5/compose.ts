@@ -6,7 +6,7 @@
 
 import { cellChanges, cellMap, lumpStatus, recordsForBasis, statusOf, trackRecords, type CellChange, type CellMap, type LearnerRecord, type LumpStatus, type Track } from './cells'
 import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, type Proposal } from './check'
-import { BASES, gradeOfScore, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
+import { BASES, gradeOfScore, parseCell, REACH_WINDOW_EXAMS, scoreTarget, WINDOW_EXAMS, type Basis, type CellId, type Grade } from './definition'
 import type { EditionNote } from './edition'
 import type { ItemExplanation } from './explain'
 import { gapOf, type Gap } from './gap'
@@ -53,6 +53,8 @@ export interface ComposeInput {
    * 품목을 놓은 줄은 「한 것 표시」 대신 이것으로 그 주에 한 것을 센다(주당 꼭지 수를 다 마치면 그 줄을 한 것으로 본다)
    */
   lessonsDone?: { cell: CellId; at: string }[]
+  /** 도달 최소선 규칙(LONG_B 3단계 · 스위치 CSAT_MAP_REACH_RULE 뒤 · 없으면 now = 정본 그대로) */
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable'
 }
 export interface FrozenPlan { savedAt: string; goalVersionId: number | null; lines: PlanLine[]; alloc: Allocation }
 type Json = Record<string, unknown>
@@ -159,7 +161,8 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const anchors = examAnchors(asOf, goal.targetDate, basis, input.exams)
   if (sheets.length === 0 && scores.length === 0) return { ...empty, anchors, stage: 'need_record' }
 
-  const gap = gapOf(map, target, currentGrade, basis)
+  const rule = input.reachRule ?? 'now'
+  const gap = gapOf(map, target, currentGrade, basis, rule === 'few_full' ? { fewFull: true, windowFull: map.window.records >= WINDOW_EXAMS } : rule === 'long_window' ? { longMap: cellMap(records, asOf, REACH_WINDOW_EXAMS) } : rule === 'judgeable' ? { fewFull: true, windowFull: map.window.records >= WINDOW_EXAMS, longMap: cellMap(records, asOf, REACH_WINDOW_EXAMS), skipUnjudgeable: true } : {})
   const gapCells = gap.order.map((g) => g.cell)
   const recommend = recommendExams(input.exams, input.takenExamIds, gapCells, 5, basis)
   // 점수만 넣은 학습자 — 지도는 비어 있다. 기출 한 회를 풀고 응답지를 넣으라고 안내하고 회차를 추천한다

@@ -24,6 +24,7 @@ import { loadMaterials } from './materials.mts'
 const argv = process.argv
 const opt = (k: string, d?: string): string => { const i = argv.indexOf(k); if (i >= 0 && argv[i + 1]) return argv[i + 1]; if (d !== undefined) return d; throw new Error(`${k} 가 필요하다`) }
 const OUT = opt('--out'), CYCLES = Number(opt('--cycles', '6')), SEED = opt('--seed', 'long1'), WITH_DRAFTS = argv.includes('--with-drafts')
+const REACH = opt('--reach-rule', 'now') as 'now' | 'few_full' | 'long_window' | 'judgeable' // LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값)
 const START = '2026-03-02T00:00:00.000Z', WEEKLY = 300, TARGET_DAYS = CYCLES * 14
 const M = loadMaterials({ materials: opt('--materials'), v2: opt('--v2'), listening: opt('--listening'), g3Listening: opt('--g3-listening') })
 const products = (JSON.parse(fs.readFileSync(opt('--products'), 'utf8')) as { rows: Record<string, unknown>[] }).rows
@@ -36,6 +37,7 @@ type BookUse = 'exact' | 'neighbor' | 'ran_out' | 'none'
 interface Row {
   basis: Basis; start: Grade; target: Grade; assumption: string; startTrue: number; endTrue: number; targetCut: number
   /** 지도의 도달 표시가 처음 나온 응답지 회차(0 = 첫 응답지) · 없으면 null */
+  trueByRound: boolean[]; shownByRound: boolean[]; cellsByRound: boolean[]
   reachedRound: number | null; scoreMetRound: number | null; cellsMetRound: number | null; trueReachRound: number | null
   rounds: { round: number; grade: Grade | null; trueScore: number; toFill: number; byState: Record<string, number>; outlook: string | null; reason: string | null; reached: string; checkpoints: number; planChange: boolean; books: Record<BookUse, number>; ranOut: string[]; noBook: string[] }[]
   /** 끝났을 때 남은 칸의 까닭 — 자료 부족(응답지 문항 < 문턱) · 흔들림 · 비어 있음 */
@@ -72,7 +74,7 @@ for (const b of BASES) {
   for (const lv of LEVELS) {
     const learner = cohortOf(lv.start, exams, M.params, M.profiles, 1)[0]
     for (const a of ASSUMPTIONS) {
-      const r = runLearner({ criterion, exams, catalog, params: M.params, ability: { theta: learner.theta, offsets: learner.offsets }, assumption: a, targetGrade: lv.target, start: START, cycles: CYCLES, sheetEveryWeeks: 2, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: `${SEED}|${b.criterion}|${lv.start}` })
+      const r = runLearner({ criterion, exams, catalog, params: M.params, ability: { theta: learner.theta, offsets: learner.offsets }, assumption: a, targetGrade: lv.target, start: START, cycles: CYCLES, sheetEveryWeeks: 2, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: `${SEED}|${b.criterion}|${lv.start}`, reachRule: REACH })
       const bk = books(b.basis, r)
       const first = (f: (s: RunResult['rounds'][number]) => boolean) => { const i = r.rounds.findIndex(f); return i >= 0 ? r.rounds[i].round : null }
       const last = r.rounds[r.rounds.length - 1]
@@ -80,6 +82,7 @@ for (const b of BASES) {
       for (const p of last.pointed) endLeft[p.state] = (endLeft[p.state] ?? 0) + 1
       rows.push({
         basis: b.basis, start: lv.start, target: lv.target, assumption: a.id, startTrue: +r.startTrueScore.toFixed(1), endTrue: +r.endTrueScore.toFixed(1), targetCut: r.targetCut,
+        trueByRound: r.rounds.map((s) => s.trueScore >= r.targetCut), shownByRound: r.rounds.map((s) => s.reached.cellsMet && s.reached.scoreMet === true), cellsByRound: r.rounds.map((s) => s.reached.cellsMet),
         reachedRound: first((s) => s.reached.cellsMet && s.reached.scoreMet === true), scoreMetRound: first((s) => s.reached.scoreMet === true), cellsMetRound: first((s) => s.reached.cellsMet),
         trueReachRound: first((s) => s.trueScore >= r.targetCut),
         rounds: r.rounds.map((s, i) => {
@@ -94,7 +97,7 @@ for (const b of BASES) {
   console.log(`${criterion.label}: 회차 ${exams.length}`)
 }
 fs.mkdirSync(OUT, { recursive: true })
-fs.writeFileSync(path.join(OUT, `long-loop${WITH_DRAFTS ? '-drafts' : ''}.json`), JSON.stringify({ synthetic: true, cycles: CYCLES, start: START, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: SEED, withDrafts: WITH_DRAFTS, products: products.map((p) => p.id.slice(0, 8)), rows }, null, 1))
+fs.writeFileSync(path.join(OUT, `long-loop${WITH_DRAFTS ? '-drafts' : ''}${REACH !== 'now' ? `-${REACH}` : ''}.json`), JSON.stringify({ synthetic: true, reachRule: REACH, cycles: CYCLES, start: START, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: SEED, withDrafts: WITH_DRAFTS, products: products.map((p) => p.id.slice(0, 8)), rows }, null, 1))
 for (const r of rows.filter((x) => x.assumption === 'middle')) {
   console.log(`${r.basis} ${r.start}→${r.target} 참 ${r.startTrue}→${r.endTrue}(목표 ${r.targetCut}) 도달표시 ${r.reachedRound ?? '-'} 점수 ${r.scoreMetRound ?? '-'} 칸 ${r.cellsMetRound ?? '-'} 참도달 ${r.trueReachRound ?? '-'} · 남은 칸 ${JSON.stringify(r.endLeft)} · 교재 떨어짐 ${r.rounds.reduce((a, x) => a + x.books.ran_out, 0)} 없음 ${r.rounds.reduce((a, x) => a + x.books.none, 0)}`)
 }

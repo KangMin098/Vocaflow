@@ -118,6 +118,8 @@ export const STABLE_MIN_ITEMS = 5
 /** 「최근에 무게」 — 실제 시점 기준 최근 시험 3회 또는 최근 8주(더 많은 기록이 잡히는 쪽) */
 export const WINDOW_EXAMS = 3
 export const WINDOW_DAYS = 56
+/** 도달 최소선을 볼 때만 쓰는 긴 창(제안 · 스위치 CSAT_MAP_REACH_RULE=long_window 뒤) — 회차당 1문항 안팎인 칸도 5문항에 닿게 */
+export const REACH_WINDOW_EXAMS = 6
 
 // ── 필요 수준표(듣기 포함 100점 · 합성 응답지에서 산출 — 정본 §1-3 · §5) ──
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9

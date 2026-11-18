@@ -6,7 +6,7 @@
 //   두 등급 이상 차이는 한 등급씩 단계 목표로 나눈다. 「지금 몇 등급」 은 실제 시험 점수로만 — 칸 상태로 등급을 말하지 않는다.
 
 import { statusOf, type CellMap, type CellStatus } from './cells'
-import { exactCells, marginCells, parseCell, SHAKY_RATE, taskOf, unstableCells, type Basis, type CellId, type Grade } from './definition'
+import { exactCells, marginCells, MIN_ITEMS, parseCell, SHAKY_RATE, taskOf, unstableCells, type Basis, type CellId, type Grade } from './definition'
 
 export interface GapCell {
   cell: CellId
@@ -43,6 +43,8 @@ export interface Gap {
   order: GapCell[]
   /** 목표 등급의 딱 맞춘 판이 전부 안정인가(도달 확인의 최소선 — 실제 시험 점수와 함께 본다) */
   minimumMet: boolean
+  /** 최소선에서 뺀 「응답지로 확인할 수 없는 칸」(LONG_B 3단계 · reach rule judgeable 일 때만 · 없으면 키도 없다) */
+  unjudgeable?: CellId[]
 }
 
 /** 확인할 칸 — 자료 부족 · 안정(문항 적음) */
@@ -58,7 +60,14 @@ export function stepGrades(currentGrade: Grade | null, targetGrade: Grade): Grad
   return out
 }
 
-export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | null, basis: Basis = 'kice3'): Gap {
+/**
+ * 도달 최소선의 규칙(LONG_B 3단계 · 스위치 뒤 제안) — 없으면 지금 정본(딱 맞춘 판 칸이 모두 stable).
+ * fewFull: 창이 다 찼을 때 stable_few 도 채운 것으로 · longMap: 안정이 아닌 칸을 긴 창 지도로 다시 본다
+ */
+export interface ReachCheck { fewFull?: boolean; windowFull?: boolean; longMap?: CellMap | null
+  /** 긴 창으로도 문항이 MIN_ITEMS 미만인 칸을 최소선에서 뺀다(그 칸은 unjudgeable 로 따로 돌려준다) */
+  skipUnjudgeable?: boolean }
+export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | null, basis: Basis = 'kice3', reach: ReachCheck = {}): Gap {
   const taken = new Set<CellId>()
   const steps: GapStep[] = stepGrades(currentGrade, targetGrade).map((grade) => {
     const margin = marginCells(grade, basis), exact = exactCells(grade, basis)
@@ -74,8 +83,22 @@ export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | nu
   const exactTarget = exactCells(targetGrade, basis)
   return {
     targetGrade, currentGrade, steps, order: steps.flatMap((s) => s.toFill),
-    minimumMet: exactTarget.length > 0 && exactTarget.every((c) => statusOf(map, c).state === 'stable'),
+    ...minimumOf(map, exactTarget, reach),
   }
+}
+
+/** 최소선(LONG_B 3단계 규칙 포함) — 규칙이 없으면 지금 정본 그대로(딱 맞춘 판 칸이 모두 stable) */
+function minimumOf(map: CellMap, exact: CellId[], reach: ReachCheck): { minimumMet: boolean; unjudgeable?: CellId[] } {
+  const skip = reach.skipUnjudgeable && reach.windowFull && reach.longMap ? exact.filter((c) => statusOf(map, c).state === 'insufficient' && statusOf(reach.longMap!, c).n < MIN_ITEMS) : []
+  const judged = exact.filter((c) => !skip.includes(c))
+  const met = (c: CellId) => {
+    const st = statusOf(map, c).state
+    if (st === 'stable') return true
+    if (reach.fewFull && reach.windowFull && st === 'stable_few') return true
+    return reach.longMap ? statusOf(reach.longMap, c).state === 'stable' : false
+  }
+  const minimumMet = judged.length > 0 && judged.every(met) && (skip.length === 0 || judged.some((c) => statusOf(map, c).state === 'stable'))
+  return reach.skipUnjudgeable ? { minimumMet, unjudgeable: skip } : { minimumMet }
 }
 
 /** 점수만 넣은 학습자의 시작 점검 — 현재 등급과 목표 사이의 칸을 우선(지도가 비어 있으므로 여유 판 전체가 대상) */

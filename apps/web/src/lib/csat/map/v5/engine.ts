@@ -35,3 +35,15 @@ export const bandFitOn = (env: Record<string, string | undefined> = process.env)
  */
 export const CELL_MIX_ENV = 'CSAT_MAP_CELL_MIX' as const
 export const cellMixOn = (env: Record<string, string | undefined> = process.env) => env[CELL_MIX_ENV] === '1'
+
+/**
+ * 「도달」 의 칸 최소선 — 문항이 적은 칸(LONG_B 3단계 · 제안 `_f/B_REACH_RULE_PROPOSAL.md` · 기본 꺼짐 = 지금 정본 그대로).
+ * 서버 환경 변수 CSAT_MAP_REACH_RULE = few_full | long_window 일 때만. 칸 상태 · 채울 칸 · 판정은 바뀌지 않고 **목표 도달 표시(minimumMet)만** 바뀐다.
+ *   few_full    — 창(응답지 3장)이 이미 다 찼는데도 문항이 3~4개뿐인 「안정(문항 적음)」 칸은 최소선을 채운 것으로 센다(응답지를 더 넣어도 그 칸 문항은 늘지 않는다)
+ *   long_window — 최소선을 볼 때만, 안정이 아닌 칸을 최근 응답지 REACH_WINDOW_EXAMS(6)장으로 다시 센다(5문항 · 0.75 문턱은 그대로)
+ *   judgeable   — few_full + 긴 창(6장)으로도 문항이 3개 미만인 칸은 「응답지로 확인할 수 없는 칸」 으로 최소선에서 빼고 따로 말한다(확인할 수 있는 칸이 하나 이상 안정이어야 한다)
+ */
+export const REACH_RULE_ENV = 'CSAT_MAP_REACH_RULE' as const
+export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable'
+export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable']
+export const reachRuleOf = (env: Record<string, string | undefined> = process.env): ReachRule => { const v = env[REACH_RULE_ENV]; return (REACH_RULES as readonly (string | undefined)[]).includes(v) ? (v as ReachRule) : 'now' }

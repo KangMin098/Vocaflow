@@ -12,7 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { examLabelOf } from '@/lib/csat/exam-id'
 
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
-import { kice3Only } from './engine'
+import { kice3Only, reachRuleOf } from './engine'
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
@@ -65,6 +65,8 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     done: data.done,
     decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn, outcome: typeof c.result?.outcome === 'string' ? c.result.outcome : null, at: c.resolvedAt })),
     lessonsDone,
+    // 도달 최소선(LONG_B 3단계 · 스위치 CSAT_MAP_REACH_RULE · 꺼지면 정본 그대로)
+    ...(reachRuleOf() !== 'now' ? { reachRule: reachRuleOf() } : {}),
   }
 }
 
