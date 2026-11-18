@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { composeGoalReach } from '../compose'
-import { aboveTargetSays, NO_CELLS_REASON, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, WEEKLY_LEVER } from '../outlook-says'
+import { aboveTargetSays, NO_CELLS_REASON, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, WEEKLY_LEVER, ON_TRACK_REASON, UNSAVED_PLAN_REASON } from '../outlook-says'
 import { base, EXAMS, kiceScenes, rec, items, sheetOf } from './bases.fixtures'
 
 describe('해당 상황이 아니면 그대로', () => {
@@ -16,7 +16,9 @@ describe('해당 상황이 아니면 그대로', () => {
       const says = outlookSays(v, input.goal?.targetGrade ?? null)
       if (!v.outlook) { expect(says, name).toBeNull(); continue }
       if (says?.why) continue
-      expect(says, name).toEqual({ reasons: v.outlook.reasons, levers: v.outlook.levers, why: null })
+      // LONG_B 4 — 계획을 저장하기 전에는 「진행이 계획을 따라가고 있어요」 를 배분만 말하는 문장으로 바꾼다(나머지는 그대로)
+      const reasons = v.planFrozen || v.stage !== 'ready' ? v.outlook.reasons : v.outlook.reasons.map((r) => (r === ON_TRACK_REASON ? UNSAVED_PLAN_REASON : r))
+      expect(says, name).toEqual({ reasons, levers: v.outlook.levers, why: null })
     }
   })
   it('계산값을 바꾸지 않는다(입력 view 를 고치지 않음)', () => {

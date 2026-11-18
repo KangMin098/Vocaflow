@@ -318,12 +318,14 @@ export function DcpChoiceItem({
         </p>
       )}
 
+      {/* radiogroup 안의 li 는 목록 항목이 아니다 — li 에 role="none" 을 주어 radio 를 radiogroup 이 바로 갖게 한다(axe listitem · LONG_B 4단계) */}
+
       <ol className="flex flex-col gap-2" role="radiogroup" aria-label="선택지">
         {choices.map((choice, i) => {
           const no = i + 1
           const selected = picked === no
           return (
-            <li key={no}>
+            <li key={no} role="none">
               <button
                 type="button"
                 role="radio"
@@ -458,12 +460,14 @@ export function DcpUnderlineChoiceItem({
         ))}
       </p>
 
+      {/* radiogroup 안의 li 는 목록 항목이 아니다 — li 에 role="none" 을 주어 radio 를 radiogroup 이 바로 갖게 한다(axe listitem · LONG_B 4단계) */}
+
       <ol className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="밑줄 친 낱말">
         {underlines.map((u, i) => {
           const no = i + 1
           const selected = picked === no
           return (
-            <li key={no}>
+            <li key={no} role="none">
               <button
                 type="button"
                 role="radio"

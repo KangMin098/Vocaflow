@@ -7,6 +7,7 @@
 // 제목의 이름(순조 · 주의 · 손볼 때)은 용어표(정본 §0-1)의 것이라 바꾸지 않는다 — 이름을 더하는 것은 정본 제안(B1_CANON_PROPOSALS.md P-2).
 //   S-3 목표일까지 남은 주가 한 칸 주기(2주)보다 짧다 — 「주간 시간 늘리기」 를 빼고 그 까닭을 말한다
 //   S-8 실제 점수가 이미 목표 등급보다 높다 — 그 사실을 말한다
+//   LONG_B 5 관리 고리 — 2주 점검을 2주 넘게 안 고름 · 4주 넘게(오래 쉼) · 지난 주기 계획을 절반도 못 함: 그 사실을 첫 사유로 · 「진행이 계획을 따라가고 있어요」 는 뺀다
 
 import type { GoalReachView } from './compose'
 import { marginCells, type CellId, type Grade } from './definition'
@@ -15,6 +16,13 @@ import { BASELINE } from './plan'
 /** 전망 규칙의 「채울 칸이 없음」 사유(check.ts outlook 의 문구) — 이 문장을 다른 말로 바꿔 보여 줄 때 찾는다 */
 export const NO_CELLS_REASON = '채울 칸이 남아 있지 않아요 — 실제 시험 점수로 확인해요'
 export const WEEKLY_LEVER = '주간 시간 늘리기'
+/** 전망 규칙의 「순조」 사유(check.ts outlook) — 관리 고리의 사실이 있으면 이 문장은 맞지 않아 뺀다 */
+export const ON_TRACK_REASON = '계획한 칸이 남은 기간의 주마다 나뉘어 들어가고(배분), 진행이 계획을 따라가고 있어요'
+/** 2주 점검을 이만큼 넘게 안 고르면 말한다 · 이만큼이면 「오래 쉼」 */
+export const CHECK_WAIT_DAYS = 14
+/** 계획을 저장하기 전의 「순조」 사유 — 배분은 되지만 아직 진행은 없다(LONG_B 4) */
+export const UNSAVED_PLAN_REASON = '계획한 칸이 남은 기간의 주마다 나뉘어 들어가요(배분) — 계획을 저장하면 시작해요'
+export const LONG_BREAK_DAYS = 28
 const DAY = 86_400_000
 /** S-3 의 말 — 남은 주는 온전한 주로 내림한 값이라(엿새 남으면 0주) 주 수를 적지 않고 「2주가 안 남아」 로 말한다 */
 export const PERIOD_SHORT_SAYS = `목표일까지 ${BASELINE.weeksPerCell}주가 안 남아 한 칸 주기(${BASELINE.weeksPerCell}주)가 들어가지 않아요 — 주간 시간을 늘려도 배분되지 않아요`
@@ -23,7 +31,7 @@ export interface OutlookSays {
   reasons: string[]
   levers: string[]
   /** 왜 바꿔 말했는가(테스트 · data 속성용) — 없으면 null */
-  why: 'no_table' | 'cells_met_score_short' | 'no_new_sheet' | null
+  why: 'no_table' | 'cells_met_score_short' | 'no_new_sheet' | 'long_break' | 'checks_waiting' | 'plan_behind' | null
 }
 
 /** 계획을 시작한 날(굳은 계획의 첫 주) — 없으면 null */
@@ -54,6 +62,15 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
     reasons = [noSheetSince ? '계획을 시작한 뒤로 넣은 응답지가 없어요 — 칸이 채워졌는지는 응답지로만 판단해요' : '점검할 칸의 문항이 든 응답지가 아직 부족해요 — 칸이 채워졌는지는 응답지로만 판단해요', ...reasons]
     levers = [...new Set(['추천 회차를 풀고 응답지 넣기', ...levers])]
   }
+  // LONG_B 4 — 계획을 아직 저장하지 않았는데 「진행이 계획을 따라가고 있어요」 는 맞지 않는다(배분만 말한다)
+  if (!v.planFrozen && v.stage === 'ready') reasons = reasons.map((x) => (x === ON_TRACK_REASON ? UNSAVED_PLAN_REASON : x))
+  // LONG_B 5 — 관리 고리: 점검을 오래 안 고름(다음 주기가 안 열린다) · 오래 쉼 · 지난 주기 계획을 절반도 못 함
+  const care = careOf(v)
+  if (care.length) {
+    reasons = [...care.map((c) => c.say), ...reasons.filter((x) => x !== ON_TRACK_REASON)]
+    levers = [...new Set([...care.flatMap((c) => c.levers), ...levers])]
+    why = why ?? care[0].why
+  }
   // S-3 — 남은 주가 2주보다 짧으면 시간을 늘려도 배분되지 않는다
   if (periodTooShort(v)) {
     levers = levers.filter((l) => l !== WEEKLY_LEVER)
@@ -61,6 +78,19 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
     if (!reasons.includes(say)) reasons.push(say)
   }
   return { reasons, levers, why }
+}
+
+/** 관리 고리의 사실(LONG_B 5) — 화면 한 벌의 2주 점검(기준일 · 실행 점검)만 읽는다. 무거운 것부터 */
+export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting' | 'plan_behind'; say: string; levers: string[] }[] {
+  if (v.stage !== 'ready' || v.checkpoints.length === 0) return []
+  const out: ReturnType<typeof careOf> = []
+  const oldest = v.checkpoints.map((c) => c.dueOn).sort()[0]
+  const waited = Math.floor((Date.parse(v.asOf) - Date.parse(`${oldest}T00:00:00Z`)) / DAY)
+  if (waited >= LONG_BREAK_DAYS) out.push({ why: 'long_break', say: `2주 점검이 ${Math.floor(waited / 7)}주째 그대로예요 — 오래 쉬었다면 응답지 한 장을 넣고 점검을 고른 뒤 계획을 다시 세워요. 남은 기간에 맞춰 다시 나눠요`, levers: ['응답지 한 장 넣기', '2주 점검 고르기', '계획 다시 세우기(분량 줄이기)'] })
+  else if (waited >= CHECK_WAIT_DAYS) out.push({ why: 'checks_waiting', say: `2주 점검을 ${Math.floor(waited / 7)}주째 기다리고 있어요 — 점검을 고르면 다음 주기의 「이번 주에 할 것」 이 나와요`, levers: ['2주 점검 고르기'] })
+  const weeks = v.checkpoints.reduce((a, c) => a + c.execution.weeks, 0), done = v.checkpoints.reduce((a, c) => a + c.execution.done, 0)
+  if (weeks > 0 && done * 2 < weeks) out.push({ why: 'plan_behind', say: `지난 주기에 계획한 칸 × 주 ${weeks}개 가운데 ${done}개를 했다고 표시했어요 — 분량을 줄여 다시 세우면 남은 기간에 맞춰 나눠요`, levers: ['분량 줄이기', '계획 다시 세우기(분량 줄이기)'] })
+  return out
 }
 
 /**
