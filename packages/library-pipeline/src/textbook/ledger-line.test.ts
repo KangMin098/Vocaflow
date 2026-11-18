@@ -78,7 +78,7 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     ]
     for (const [over, type, reason] of cases) expect(ledgerSpanFit(span(over), type, GA)).toEqual({ ok: false, reason })
   })
-  it('띠 길(S43 · 기본 꺼짐) — 켜면 띠 판정이 있는 구간은 띠로, 없는 구간은 1.1 수준으로', () => {
+  it('띠 길(S43 · S48 생산 기본) — 켜면 띠로만 고르고 띠 판정이 없는 구간은 뺀다', () => {
     const top = { exam_band: 'top', band_fit: 'edge' }
     // 꺼짐: 띠가 있어도 1.1 수준으로만
     expect(ledgerSpanFit(span({ level: 'H2', band: top }), 'topic', GA)).toEqual({ ok: false, reason: 'level' })
@@ -89,9 +89,12 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     expect(ledgerSpanFit(span({ band: { exam_band: 'hak2', band_fit: 'in' } }), 'topic', ON)).toEqual({ ok: false, reason: 'band' })
     // 띠 밖(out)은 쓰지 않는다
     expect(ledgerSpanFit(span({ band: { exam_band: 'above', band_fit: 'out' } }), 'topic', ON)).toEqual({ ok: false, reason: 'band' })
-    // 띠 판정이 없으면 1.1 수준으로
-    expect(ledgerSpanFit(span({ band: null }), 'topic', ON)).toEqual({ ok: true })
-    expect(ledgerSpanFit(span({ level: 'H2', band: null }), 'topic', ON)).toEqual({ ok: false, reason: 'level' })
+    // 띠 판정이 없으면 뺀다(S48)
+    expect(ledgerSpanFit(span({ band: null }), 'topic', ON)).toEqual({ ok: false, reason: 'no_band' })
+    expect(ledgerSpanFit(span({ level: 'H2', band: null }), 'topic', ON)).toEqual({ ok: false, reason: 'no_band' })
+    // 이웃 띠 · 띠 밖 쉬움도 안 된다(정확한 띠만)
+    expect(ledgerSpanFit(span({ band: { exam_band: 'below', band_fit: 'out' } }), 'topic', { ...ON, basis: 'g1' })).toEqual({ ok: false, reason: 'band' })
+    expect(ledgerSpanFit(span({ level: 'H3', band: { exam_band: 'hak1', band_fit: 'edge' } }), 'topic', { ...ON, basis: 'g1' })).toEqual({ ok: true })
     // 낱말 범위 거름을 끌 수 있다(겹침 재기용)
     expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', GA)).toEqual({ ok: false, reason: 'vocab_range' })
     expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', { ...GA, skipVocabRange: true })).toEqual({ ok: true })

@@ -9,7 +9,7 @@
 // 조회만 한다. 재실행 안전: 같은 원장 · 같은 인자 → 같은 목록(글 id 차례).
 //
 // 실행:
-//   pnpm dlx tsx scripts/textbook/bank-ledger-select.mjs --basis kice3 --vl 3.12,3.5 --types topic,main_point --band 6 --need 40 --out <파일.json>
+//   pnpm dlx tsx scripts/textbook/bank-ledger-select.mjs --basis kice3 --types topic,main_point --band 6 --need 40 --out <파일.json>   (S48: 띠 길 기본)
 //     [--exclude <글 id 목록 JSON>]   이미 다른 자리가 쓴 글을 뺀다(여러 파일은 쉼표로)
 //   --types insert 는 문장 넣기 — 고른 구간에 문장 목록과 원장의 삽입 후보를 싣는다(bank-insert-drain.mjs 가 읽는다)
 
@@ -30,18 +30,23 @@ const types = String(arg('types') ?? '').split(',').map((s) => s.trim()).filter(
 const band = Number(arg('band'))
 const need = Number(arg('need') ?? 40)
 const out = arg('out')
-if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || vl.length !== 2 || !vl.every(Number.isFinite) || !types.length || !Number.isInteger(band) || !out) {
-  console.error('--basis <g1|g2|kice3> --vl <아래,위> --types <유형,…> --band <학년 밴드> --out <파일> 이 필요하다')
-  process.exit(2)
-}
 // S34 지문 관문: --passage-gate 면 지문 관문(bank_passage_review)의 지금 판정이 pass 인 구간만 고른다(판정이 없거나 light_fix · reject 면 뺀다).
 //   S35: 지금 판정 = 모델별 마지막 판정을 합친 것(둘 다 reject → reject · 둘 다 pass → pass · 그 밖 light_fix · 한 모델뿐이면 그 판정).
 const PASSAGE_GATE = process.argv.includes('--passage-gate')
-// S43 띠 길(기본 꺼짐): --band-rule 이면 학년 기준을 실제 시험 띠(source_ledger_span_band)로 — 띠 판정이 있는 구간은 띠로, 없으면 1.1 수준으로.
-//   --band-ruler <판>(기본 exam-band-2.1) · 띠 값은 판정한 구간 해시가 지금 구간과 같을 때만 쓴다. --no-vocab-range 는 낱말 평균 거름을 끈다(겹침 재기용).
-const BAND_RULE = process.argv.includes('--band-rule')
+// S48 띠 길이 기본(사용자 결정 2026-11-18 21:57 · 생산 기준 = 실제 시험 띠): 학년 기준을 실제 시험 띠(source_ledger_span_band)로 —
+//   고1 = hak1 · 고2 = hak2 · 고3·수능 = top 와 정확히 같은 띠만(이웃 띠 · below · above 안 됨) · 띠 판정이 없는 구간은 뺀다(no_band).
+//   낱말 평균 범위 거름(--vl)은 띠와 함께 쓰면 고1 · 고2 띠 안 구간의 60% 이상을 잘못 버려(G5 · S43) 기본으로 끈다 — 낱말 평균은 목록에 기록만 한다.
+//   지문 낱말 수 창(형식 관문의 자)은 그대로다(창 밖 지문은 문항이 돼도 책에 못 실린다).
+//   예전 규칙: --level-rule(1.1 수준 · --vl 필요) · 띠 길에서 낱말 범위를 다시 켜려면 --vocab-range(--vl 필요).
+//   --band-ruler <판>(기본 exam-band-2.1) · 띠 값은 판정한 구간 해시가 지금 구간과 같을 때만 쓴다.
+const BAND_RULE = !process.argv.includes('--level-rule')
 const BAND_RULER = arg('band-ruler') ?? 'exam-band-2.1'
-const SKIP_VOCAB = process.argv.includes('--no-vocab-range')
+const SKIP_VOCAB = BAND_RULE ? !process.argv.includes('--vocab-range') : process.argv.includes('--no-vocab-range')
+if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || (!SKIP_VOCAB && (vl.length !== 2 || !vl.every(Number.isFinite))) || !types.length || !Number.isInteger(band) || !out) {
+  console.error('--basis <g1|g2|kice3> --types <유형,…> --band <학년 밴드> --out <파일> 이 필요하다(낱말 범위를 쓰면 --vl <아래,위> 도)')
+  process.exit(2)
+}
+console.log(`고르기 규칙: ${BAND_RULE ? `실제 시험 띠(${BAND_RULER} · ${L.LEDGER_BAND_FOR_BASIS[basis]} 만)` : '1.1 수준(예전)'} · 낱말 범위 ${SKIP_VOCAB ? '끔' : `켬(${vl.join('~')})`}`)
 const exclude = new Set(String(arg('exclude') ?? '').split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => String(x?.article_id ?? x))))
 
 const db = await serviceDb()
@@ -100,7 +105,7 @@ for (const s of ordered) {
   const bandRow = bandOf.get(s.id)
   const facts = { ...s, decision: l.decision, rubric_version: l.rubric_version, band: bandRow && bandRow.span_content_sha256 === s.span_content_sha256 ? bandRow : null }
   // 수를 맞춰 번갈아: 맞는 유형 가운데 지금까지 덜 뽑힌 것.
-  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: vl, words: itemWordSpec(t, band), bandRule: BAND_RULE, skipVocabRange: SKIP_VOCAB }) }))
+  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: SKIP_VOCAB ? [0, 99] : vl, words: itemWordSpec(t, band), bandRule: BAND_RULE, skipVocabRange: SKIP_VOCAB }) }))
   const able = fits.filter((f) => f.fit.ok && !(hasType.get(a.id)?.has(f.t)))
   if (!able.length) {
     const first = fits.find((f) => !f.fit.ok)
