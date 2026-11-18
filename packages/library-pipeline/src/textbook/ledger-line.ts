@@ -100,7 +100,12 @@ export interface LedgerSpanFacts {
   item_types: Record<string, unknown> | null
   /** 구간의 갈래(원장 genre) — 없으면 갈래 거름을 하지 않는다 */
   genre?: string | null
+  /** 실제 시험 띠(source_ledger_span_band · S43) — 판정이 없으면 null. 자리의 bandRule 이 켜졌을 때만 읽는다 */
+  band?: { exam_band: string; band_fit: string } | null
 }
+
+/** 지도의 기준 → 실제 시험 띠(S43 · G3 잣대 exam-band-2.1). below · above 와 band_fit out 은 어느 기준에도 쓰지 않는다. */
+export const LEDGER_BAND_FOR_BASIS: Record<'g1' | 'g2' | 'kice3', string> = { g1: 'hak1', g2: 'hak2', kice3: 'top' }
 
 /**
  * 갈래 → 그 갈래로 만들지 않는 유형(S42). 편지 · 안내문은 글의 「목적 · 심경」 을 묻는 글이라 주제 · 요지 · 제목 · 요약을 붙이면
@@ -114,6 +119,13 @@ export interface LedgerSlot {
   vlRange: readonly [number, number]
   /** 그 유형 · 학년의 지문 낱말 수 범위(형식 관문과 같은 자). */
   words: { min: number; max: number }
+  /**
+   * 띠 길(S43 · 기본 꺼짐): 켜면 학년 기준을 1.1 수준 대신 **실제 시험 띠**로 본다 — 띠 판정이 있는 구간은 띠로(그 기준의 띠 · out 아님),
+   * 띠 판정이 없는 구간은 지금처럼 1.1 수준으로.
+   */
+  bandRule?: boolean
+  /** 낱말 평균 범위 거름을 끈다(띠 길과 겹침을 재 보려고 · 기본 켜짐) */
+  skipVocabRange?: boolean
 }
 
 export type LedgerFit = { ok: true } | { ok: false; reason: string }
@@ -124,13 +136,15 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (!LEDGER_RUBRICS.includes(span.rubric_version)) return no('rubric')
   if (span.decision !== 'use') return no('decision_not_use')
   if (!span.passage) return no('not_passage')
-  if (span.level !== LEDGER_LEVEL_FOR_BASIS[slot.basis]) return no('level')
+  if (slot.bandRule && span.band) {
+    if (span.band.band_fit === 'out' || span.band.exam_band !== LEDGER_BAND_FOR_BASIS[slot.basis]) return no('band')
+  } else if (span.level !== LEDGER_LEVEL_FOR_BASIS[slot.basis]) return no('level')
   if (span.self_contained !== 'yes') return no('not_self_contained')
   if (span.edit_need !== 'none' && span.edit_need !== 'light') return no('edit_need')
   if (!LEDGER_VERBATIM_TYPES.has(type) && !LEDGER_RESTORE_TYPES.has(type)) return no('type_edits_passage')
   if (span.genre && LEDGER_GENRE_EXCLUDED_TYPES[span.genre]?.includes(type)) return no('genre_type')
   if (span.item_types?.[type] !== 'yes') return no('type_not_fit')
-  if (span.mean_v == null || !(span.mean_v > slot.vlRange[0] && span.mean_v <= slot.vlRange[1])) return no('vocab_range')
+  if (!slot.skipVocabRange && (span.mean_v == null || !(span.mean_v > slot.vlRange[0] && span.mean_v <= slot.vlRange[1]))) return no('vocab_range')
   if (span.word_count < slot.words.min || span.word_count > slot.words.max) return no('words')
   return { ok: true }
 }
