@@ -77,7 +77,8 @@ const arts = new Map((await selectIn(db, 'library_articles', 'id, title, source,
 const had = await selectIn(db, 'csat_dcp_items', 'id, ref_id, type, paragraph_idx', 'ref_id', [...arts.keys()])
 const hasType = new Map()
 // 문장 넣기는 옛 결정론 문항(문단 번호 0…)이 준비 글 대부분에 붙어 있다 — 원장 길의 문항은 문단 번호 LEDGER_INSERT_PARAGRAPH_IDX 로 따로 넣으므로 그것만 「이미 있음」 으로 센다.
-for (const r of had) if (r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
+// 어휘(vocab_choice · S47)도 옛 결정론 문항이 글마다 붙어 있다 — 원장 길 문항(문단 번호 LEDGER_VOCAB_PARAGRAPH_IDX)만 센다.
+for (const r of had) if ((r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) && (r.type !== 'vocab_choice' || r.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX)) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
 
 // 지문 관문의 판정(--passage-gate 일 때만 읽는다)
 const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at, reviewer_model', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []

@@ -1,6 +1,7 @@
 // packages/library-pipeline/src/textbook/ledger-line.test.ts
 import { describe, expect, it } from 'vitest'
 
+import * as L from './ledger-line'
 import { implicationUnderlineProblem, blankRestored, buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerRestoredPassage, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
 
 const BODY = 'First point stands here. Second point follows it! Does a third one ask?\n\n  Another paragraph begins. It ends "quietly." \r\nLast line alone.'
@@ -245,5 +246,38 @@ describe('함축(implication · S41) — 밑줄 구절 형식', () => {
     expect(implicationUnderlineProblem(P, ' quietly disappears')).toMatch(/앞뒤에 빈칸/)
     expect(implicationUnderlineProblem(P, '')).toBe('밑줄 구절이 비었다')
     expect(implicationUnderlineProblem(P, null)).toBe('밑줄 구절이 비었다')
+  })
+})
+
+describe('어휘(vocab_choice · S47) — 원장 되살림 길', () => {
+  const S = ['People often assume that memory works like a recording.', 'In fact, each recall rebuilds the event from pieces.', 'This is why vivid memories can still be wrong.', 'Confidence does not guarantee accuracy.', 'Careful witnesses therefore check their stories against records.']
+  const marks = [
+    { sentenceIdx: 0, word: 'assume' },
+    { sentenceIdx: 1, word: 'rebuilds' },
+    { sentenceIdx: 2, word: 'vivid' },
+    { sentenceIdx: 3, word: 'guarantee' },
+    { sentenceIdx: 4, word: 'check' },
+  ]
+  const R = '「' + 'x'.repeat(10) + '」 "rebuilds" 는 앞의 "recording" 과 맞서야 하므로 ② 의 낱말이 어색하다. 나머지는 문맥에 맞는다.'
+  it('정답 자리의 낱말만 바꾸고 · 되돌리면 구간 글자가 된다', () => {
+    const p = L.buildVocabPayload(S, marks, 2, 'copies')
+    expect(p.sentences[1]).toBe('In fact, each recall copies the event from pieces.')
+    expect(p.underlines.map((u) => u.label)).toEqual(['①', '②', '③', '④', '⑤'])
+    expect(p.underlines[1]!.word).toBe('copies')
+    expect(L.vocabRestored(p, { position: 2, original: 'rebuilds' })).toBe(S.join(' '))
+    expect(L.ledgerRestoredPassage('vocab_choice', p as never, { position: 2, original: 'rebuilds' })).toBe(S.join(' '))
+    expect(L.checkLedgerVocabItem({ payload: p, position: 2, original: 'rebuilds', rationale_ko: R })).toEqual([])
+  })
+  it('형식 관문 — 밑줄 낱말이 문장에 한 번 · 차례 · 원래 낱말과 다름', () => {
+    const p = L.buildVocabPayload(S, marks, 2, 'copies')
+    expect(L.checkLedgerVocabItem({ payload: p, position: 2, original: 'copies', rationale_ko: R }).join()).toMatch(/같다/)
+    const twice = L.buildVocabPayload(['the the cat sat here now.', ...S.slice(1)], [{ sentenceIdx: 0, word: 'the' }, ...marks.slice(1)], 3, 'dull')
+    expect(L.checkLedgerVocabItem({ payload: twice, position: 3, original: 'vivid', rationale_ko: R }).join()).toMatch(/한 번만/)
+    const order = L.buildVocabPayload(S, [marks[1]!, marks[0]!, ...marks.slice(2)], 3, 'dull')
+    expect(L.checkLedgerVocabItem({ payload: order, position: 3, original: 'vivid', rationale_ko: R }).join()).toMatch(/차례/)
+  })
+  it('원장 구간 적합은 vocab 판정을 본다', () => {
+    expect(ledgerSpanFit(span({ item_types: { vocab: 'yes' } }), 'vocab_choice', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ item_types: { vocab: 'no' } }), 'vocab_choice', GA)).toEqual({ ok: false, reason: 'type_not_fit' })
   })
 })

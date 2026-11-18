@@ -257,7 +257,8 @@ for (let i = 0; i < freshUnique.length; i += 100) {
       underline: r.underline ?? null,
       summary_sentence: r.summary_sentence ?? null,
     },
-    answer_key: { answer: r.answer, rationale_ko: String(r.rationale_ko).trim() },
+    // 내용 일치(S47): 선지마다의 근거 줄은 정답 키에 둔다(풀이 전에는 보이지 않는다 · 채점 뒤 해설과 함께)
+    answer_key: { answer: r.answer, rationale_ko: String(r.rationale_ko).trim(), ...(TYPE === 'content_match' && Array.isArray(r.evidence) ? { evidence: r.evidence.map((e) => String(e).trim()) } : {}) },
     paragraph_idx: 0,
     v_level: BAND,
   }))

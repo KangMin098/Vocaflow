@@ -72,6 +72,7 @@ const prompt = PASSAGE
       `이 폴더의 파일 하나만 읽는다: ${rel(input)}. 이 폴더 밖의 파일은 열지 않는다(다른 폴더를 찾아보지 않는다).`,
       '문항마다 지문 · 발문 · 선지만 보고 풀어 `blind_answer` 에 고른 번호(1~5 정수)를 적는다. 그 밖의 칸은 고치지 않는다.',
       'type 이 insert(문장 넣기)인 문항은 선지가 없다: payload.remaining 의 문장들 사이 어디에 payload.insert_sentence 가 들어가야 글이 이어지는지 고르고, 그 문장이 remaining[p] 앞(= 앞에서 p번째 문장 바로 뒤)에 들어간다고 보면 `blind_answer` 에 p(1~5 정수)를 적는다.',
+      'type 이 vocab_choice(어휘)인 문항도 선지가 없다: payload.sentences 가 지문이고 payload.underlines 다섯(①~⑤ · sentenceIdx 번째 문장의 word)이 밑줄 친 낱말이다. 문맥상 낱말의 쓰임이 적절하지 않은 것의 번호(1~5)를 `blind_answer` 에 적는다.',
       `파일 머리의 reviewer_model 은 "codex", reviewer_session 은 "${session}" 으로 적는다.`,
       `결과를 ${rel(output)} 한 파일로만 저장한다(입력과 같은 꼴의 JSON · UTF-8). DB · 네트워크 · 다른 파일 쓰기는 하지 않는다.`,
     ].join('\n')
