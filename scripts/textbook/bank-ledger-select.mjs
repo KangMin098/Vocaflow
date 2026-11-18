@@ -41,12 +41,15 @@ const PASSAGE_GATE = process.argv.includes('--passage-gate')
 //   --band-ruler <판>(기본 exam-band-2.1) · 띠 값은 판정한 구간 해시가 지금 구간과 같을 때만 쓴다.
 const BAND_RULE = !process.argv.includes('--level-rule')
 const BAND_RULER = arg('band-ruler') ?? 'exam-band-2.1'
+// LONG_A 8 「기초」 자리: --band-target below — 기준 띠 대신 below(기준보다 쉬운 글) 구간만(띠 길에서만)
+const BAND_TARGET = arg('band-target') === 'below' ? 'below' : undefined
+if (arg('band-target') && !BAND_TARGET) throw new Error('--band-target 는 below 만')
 const SKIP_VOCAB = BAND_RULE ? !process.argv.includes('--vocab-range') : process.argv.includes('--no-vocab-range')
 if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || (!SKIP_VOCAB && (vl.length !== 2 || !vl.every(Number.isFinite))) || !types.length || !Number.isInteger(band) || !out) {
   console.error('--basis <g1|g2|kice3> --types <유형,…> --band <학년 밴드> --out <파일> 이 필요하다(낱말 범위를 쓰면 --vl <아래,위> 도)')
   process.exit(2)
 }
-console.log(`고르기 규칙: ${BAND_RULE ? `실제 시험 띠(${BAND_RULER} · ${L.LEDGER_BAND_FOR_BASIS[basis]} 만)` : '1.1 수준(예전)'} · 낱말 범위 ${SKIP_VOCAB ? '끔' : `켬(${vl.join('~')})`}`)
+console.log(`고르기 규칙: ${BAND_RULE ? `실제 시험 띠(${BAND_RULER} · ${BAND_TARGET ?? L.LEDGER_BAND_FOR_BASIS[basis]} 만)` : '1.1 수준(예전)'} · 낱말 범위 ${SKIP_VOCAB ? '끔' : `켬(${vl.join('~')})`}`)
 const exclude = new Set(String(arg('exclude') ?? '').split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => String(x?.article_id ?? x))))
 
 const db = await serviceDb()
@@ -106,7 +109,7 @@ for (const s of ordered) {
   const bandRow = bandOf.get(s.id)
   const facts = { ...s, decision: l.decision, rubric_version: l.rubric_version, band: bandRow && bandRow.span_content_sha256 === s.span_content_sha256 ? bandRow : null }
   // 수를 맞춰 번갈아: 맞는 유형 가운데 지금까지 덜 뽑힌 것.
-  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: SKIP_VOCAB ? [0, 99] : vl, words: itemWordSpec(t, band), bandRule: BAND_RULE, skipVocabRange: SKIP_VOCAB }) }))
+  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: SKIP_VOCAB ? [0, 99] : vl, words: itemWordSpec(t, band), bandRule: BAND_RULE, bandTarget: BAND_TARGET, skipVocabRange: SKIP_VOCAB }) }))
   const able = fits.filter((f) => f.fit.ok && !(hasType.get(a.id)?.has(f.t)))
   if (!able.length) {
     const first = fits.find((f) => !f.fit.ok)
@@ -143,7 +146,7 @@ for (const s of ordered) {
     article_id: a.id,
     type,
     passage: text,
-    ledger: { ledger_id: l.id, span_id: s.id, rubric: l.rubric_version, content_sha256: l.content_sha256, span_content_sha256: s.span_content_sha256, level: s.level, mean_v: s.mean_v, word_count: s.word_count, edit_need: s.edit_need, article_status: a.status },
+    ledger: { ledger_id: l.id, span_id: s.id, rubric: l.rubric_version, content_sha256: l.content_sha256, span_content_sha256: s.span_content_sha256, level: s.level, mean_v: s.mean_v, word_count: s.word_count, edit_need: s.edit_need, article_status: a.status, genre: s.genre ?? null, structure: s.structure ?? null },
     deep: L.makerDeep(type, s.deep),
     ...(insert ? { insert } : {}),
   })

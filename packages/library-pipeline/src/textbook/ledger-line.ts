@@ -128,6 +128,11 @@ export interface LedgerSlot {
    * 생산 줄(bank-ledger-select)은 기본으로 켠다. 꺼 두면(값 없음) 예전 1.1 수준 규칙이다.
    */
   bandRule?: boolean
+  /**
+   * LONG_A 8 「기초」 자리: 띠 길에서 기준의 띠 대신 이 띠를 본다 — 지금은 'below'(기준보다 쉬운 글)만.
+   * below 는 언제나 band_fit out 이므로 out 을 받는다. 그 밖 조건(유형 · 낱말 수 창 · 자족 등)은 그대로.
+   */
+  bandTarget?: 'below'
   /** 낱말 평균 범위 거름을 끈다(띠 길과 겹침을 재 보려고 · 기본 켜짐) */
   skipVocabRange?: boolean
 }
@@ -142,7 +147,9 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (!span.passage) return no('not_passage')
   if (slot.bandRule) {
     if (!span.band) return no('no_band')
-    if (span.band.band_fit === 'out' || span.band.exam_band !== LEDGER_BAND_FOR_BASIS[slot.basis]) return no('band')
+    if (slot.bandTarget) {
+      if (span.band.exam_band !== slot.bandTarget) return no('band')
+    } else if (span.band.band_fit === 'out' || span.band.exam_band !== LEDGER_BAND_FOR_BASIS[slot.basis]) return no('band')
   } else if (span.level !== LEDGER_LEVEL_FOR_BASIS[slot.basis]) return no('level')
   if (span.self_contained !== 'yes') return no('not_self_contained')
   if (span.edit_need !== 'none' && span.edit_need !== 'light') return no('edit_need')
