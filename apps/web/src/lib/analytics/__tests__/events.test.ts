@@ -188,7 +188,7 @@ describe('허용 이벤트 목록', () => {
     // 학습지도 v5 「목표까지」(S14 — 속성에 정오 · 점수 · 등급 · 칸 · 회차 · 낱말 없음: csat/map/v5/__tests__/preswitch.test.ts)
     'csat_goal_basis_chosen', 'csat_goal_target_set', 'csat_goal_sheet_saved', 'csat_goal_plan_saved', 'csat_goal_plan_kept',
     'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method',
-    // S25 교재 은행 셋 — DB 허용 목록은 _pending_funnel_events_csat_goal_bank.sql(미적용)
+    // S25 교재 은행 셋 — DB 허용 목록은 20261118131000_funnel_events_csat_goal_bank.sql(개발 DB 적용 · S41)
     'csat_goal_bank_product_added', 'csat_goal_bank_lesson_started', 'csat_goal_bank_lesson_finished',
     // 2026-10-10 — 학습 지도 rev4 Workspace 2종. DB 허용 목록은 20261008160000_learning_sessions_integrated 에 이미 있다
     'csat_workspace_opened',

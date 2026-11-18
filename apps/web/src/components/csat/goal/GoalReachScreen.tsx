@@ -73,6 +73,8 @@ interface Props {
   held: { sheets: number; failed: boolean }
   /** 교재 은행(S25) — 칸마다 고를 수 있는 교재 · 이번 주에 할 것. 없거나 비면 계획 화면은 지금과 같다 */
   bank?: BankView | null
+  /** 「고3 · 수능 기준만」(S41 · 서버 환경 변수 CSAT_GOAL_KICE3_ONLY=1) — 기준 바꾸기를 숨긴다. 없으면 꺼짐 */
+  kice3Only?: boolean
 }
 /** 풀고 있는 어휘 확인 — 서버가 준 정답 없는 문항 */
 type CheckRun =
@@ -149,7 +151,7 @@ export function GoalReachScreen(props: Props) {
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
       {props.basis.current === null ? <BasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
-        <BasisBar info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} />
+        <BasisBar info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} />
         <GoalForm goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
           // 고3 · 수능 기준의 목표는 기존 목표 API 그대로 · 고1 · 고2 기준의 목표는 그 기준의 등급으로 따로 저장한다(다른 기준으로 옮기지 않는다)
           if (view.basis === 'kice3') { await post({ target: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1], grade: g.grade, exam: 'suneung', date: g.date, budget: { weeklyMinutes: g.minutes }, expectedGoalVersion: props.goal?.versionId ?? null, clientKey: uuid() }, '/api/csat/diagnosis/map/goal', 'PUT'); track({ name: 'csat_map_goal_set', props: { goal: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1] } }) }
@@ -267,17 +269,18 @@ function BasisPicker({ info, busy, first, onChoose }: { info: BasisInfo; busy: b
 }
 
 /** 지금의 기준과 그 한계 — 늘 화면 위에 둔다. 가장 최근 응답지가 다른 시험이면 그 기준을 제안만 한다(바꾸는 것은 학습자) */
-function BasisBar({ info, basis, busy, onChoose }: { info: BasisInfo; basis: Basis; busy: boolean; onChoose: (b: Basis, fromSuggestion?: boolean) => void }) {
+function BasisBar({ info, basis, busy, onChoose, kice3Only = false }: { info: BasisInfo; basis: Basis; busy: boolean; onChoose: (b: Basis, fromSuggestion?: boolean) => void; kice3Only?: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <section className={box} aria-labelledby="basis-h" data-testid="basis-bar" data-basis={basis} data-chosen={String(info.chosen)}>
       <h2 id="basis-h" className="text-lg font-semibold">지도의 기준 — {BASIS_LABEL[basis]}</h2>
       <p className="mt-1 text-[var(--t2)]">{BASIS_TABLE[basis]}{info.chosen ? ' · 내가 고른 기준이에요' : ' · 넣은 응답지에 맞춰 잡은 기준이에요(바꿀 수 있어요)'}</p>
       <ul className="mt-2 list-disc pl-5 text-[var(--t2)]" data-testid="basis-limits">{limitsOf(basis).map((l) => <li key={l}>{l}</li>)}</ul>
-      {info.suggested !== null && info.suggested !== basis && (
+      {kice3Only && <p className="mt-2" data-testid="basis-kice3-only">지금은 고3 · 수능 기준만 열려 있어요. 고1 · 고2 기준은 준비가 끝나면 열어요.</p>}
+      {!kice3Only && info.suggested !== null && info.suggested !== basis && (
         <p className="mt-2" role="note" data-testid="basis-suggest">가장 최근에 넣은 응답지는 {BASIS_LABEL[info.suggested]} 시험이에요. <button type="button" className={`${btn} ml-1`} disabled={busy} onClick={() => onChoose(info.suggested!, true)} data-testid="basis-suggest-apply">{BASIS_LABEL[info.suggested]} 기준으로 보기</button></p>)}
-      <button type="button" className={`${btn} mt-2`} onClick={() => setOpen(!open)} aria-expanded={open} data-testid="basis-change">기준 바꾸기</button>
-      {open && <BasisPicker info={info} busy={busy} first={false} onChoose={onChoose} />}
+      {!kice3Only && <button type="button" className={`${btn} mt-2`} onClick={() => setOpen(!open)} aria-expanded={open} data-testid="basis-change">기준 바꾸기</button>}
+      {!kice3Only && open && <BasisPicker info={info} busy={busy} first={false} onChoose={onChoose} />}
     </section>
   )
 }
@@ -652,7 +655,7 @@ function MapTable({ view, sessions = [], exams = [] }: { view: GoalReachView; se
 }
 
 /** 「분석할 문항」 링크를 못 낼 때의 까닭(작업 F · R-1) */
-const NO_PAGE_TEXT: Record<NoItemPage, string> = { listening: '듣기 문항은 아직 기출분석에 없어요', chart: '도표 문항은 분석을 준비 중이에요', not_ready: '이 문항은 분석을 준비 중이에요' }
+const NO_PAGE_TEXT: Record<NoItemPage, string> = { listening: '듣기 문항은 아직 기출분석에 없어요', chart: '도표 문항은 분석을 준비 중이에요', not_ready: '이 문항은 분석을 준비 중이에요', hak_closed: '학력평가 문항 화면은 아직 열지 않았어요' }
 /**
  * 듣기 칸이 모두 0문항일 때 — 무엇을 넣으면 채워지는지 말한다(작업 F · R-3). 까닭이 기록에 있을 때만 그린다:
  * 독해만 넣은 응답지(듣기 1~17번을 세지 않는다) · 난도 정보(응시자 통계)가 없어 듣기를 세지 않은 회차. 칸 상태 · 계산은 그대로다.
@@ -696,11 +699,12 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
   return (
     <section className={`${box} mt-6`} aria-labelledby="gap-h" data-testid="gap">
       <h2 id="gap-h" className="text-lg font-semibold">채울 칸 — 목표 등급의 필요 칸에서 내 안정 칸을 뺀 것</h2>
+      {view.map.window.records === 1 && view.gap.order.some((g) => g.kind === 'confirm') && <p className="mt-1" role="note" data-testid="gap-first-sheet">응답지 한 장으로는 대부분 확인할 칸이에요 — 두세 장 넣으면 약한 칸이 가려져요.</p>}
       {view.gap.order.length === 0 ? <GapNone view={view} /> : view.gap.steps.map((step) => (
         <div key={step.grade} className="mt-3" data-testid={`gap-step-${step.grade}`}>
           <h3 className="font-semibold">{view.gap!.steps.length > 1 ? `중간 목표 ${step.grade}등급` : `${step.grade}등급`} — 필요 칸 {step.marginTotal}개 중 {step.marginStable}개 안정</h3>
           {step.unstableOutside.length > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="unstable-outside">기준표를 만든 자료에 따라 필요 칸에 들어오기도 한 칸: {step.unstableOutside.map(cellName).join(', ')} — 지금 기준표에는 없어서 채울 칸으로 세지 않았어요.</p>}
-          {step.toFill.length === 0 ? <p className="mt-1 text-[var(--t2)]">이 등급의 칸은 모두 안정이에요.</p> : (
+          {step.toFill.length === 0 ? <p className="mt-1 text-[var(--t2)]" data-testid="gap-step-empty">{step.marginStable < step.marginTotal ? '이 등급의 채울 칸은 앞 단계에 모두 들어 있어요.' : '이 등급의 칸은 모두 안정이에요.'}</p> : (
             <ol className="mt-1 list-decimal pl-6">{step.toFill.map((g) => { const gd = guide.get(g.cell); return (
               <li key={g.cell} className="mt-2" data-kind={g.kind} data-testid="gap-cell" data-cell={g.cell}>
                 <span className="font-semibold">{g.kind === 'weak' ? '약한 칸' : '확인할 칸'}</span> · {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 이상 맞히는 중' : ''})</span>
