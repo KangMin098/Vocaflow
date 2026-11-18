@@ -6,8 +6,9 @@
 
 import requirementsData from './requirements.data.json'
 import hakData from './requirements.hak.data.json'
+import hakTypeMeanData from './type-mean.hak.data.json'
 
-export const CANON_REV = 'v5-canon-1.14' as const
+export const CANON_REV = 'v5-canon-1.15' as const
 
 /** L0 = 학력평가 듣기(과제 구분 없는 한 덩어리) — 학력평가 기준에서만 칸이 된다. 평가원 듣기 3과제(L1 · L2 · L3)와 섞지 않는다 */
 export type TaskId = 'R5' | 'E2' | 'R1' | 'R6' | 'R3' | 'R2' | 'V2' | 'S2' | 'R4' | 'L1' | 'L2' | 'L3' | 'L0'
@@ -83,6 +84,23 @@ export function typeMeanLevel(typeId: string | null | undefined, task: TaskId | 
   if (typeId && TYPE_TABLE[typeId]) return levelOfWrongRate(TYPE_TABLE[typeId].meanWrong)
   if (task === 'L1' || task === 'L2' || task === 'L3') return levelOfWrongRate(LISTENING_MEAN_WRONG[task])
   return null
+}
+
+/**
+ * 교재 맞춤의 유형 평균(v5-canon-1.15 · S48 · S47 ㉣) — 고1 · 고2 기준은 그 학년 학력평가(2022~2026)의 유형 평균, 고3 · 수능은 평가원 평균(TYPE_TABLE).
+ * **교재가 어느 칸에 붙는지에만 쓴다** — 칸 상태 · 판정 · 문항 단계에는 쓰지 않는다(그쪽은 typeMeanLevel · 응답 통계 그대로).
+ * 그 학년 문항이 HAK_TYPE_MIN_ITEMS 미만이거나 없는 유형(지칭 R-REFER — 2022~ 학평에 단독 지칭 문항이 없다)은 평가원 평균으로 둔다.
+ */
+export const HAK_TYPE_MIN_ITEMS = 10
+const HAK_TYPE_MEAN = (hakTypeMeanData as unknown as { grades: Record<'g1' | 'g2', Record<string, [number, number]>> }).grades
+export function basisTypeMean(typeId: string, basis: Basis): { meanWrong: number; source: 'hak' | 'kice' } | null {
+  const hak = basis === 'kice3' ? undefined : HAK_TYPE_MEAN[basis]?.[typeId]
+  if (hak && hak[1] >= HAK_TYPE_MIN_ITEMS) return { meanWrong: hak[0], source: 'hak' }
+  return TYPE_TABLE[typeId] ? { meanWrong: TYPE_TABLE[typeId].meanWrong, source: 'kice' } : null
+}
+export function basisTypeMeanLevel(typeId: string, basis: Basis): Level | null {
+  const m = basisTypeMean(typeId, basis)
+  return m ? levelOfWrongRate(m.meanWrong) : null
 }
 
 export const cellId = (task: TaskId, level: Level): CellId => `${task}-D${level}`

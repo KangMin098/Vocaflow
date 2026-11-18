@@ -114,6 +114,7 @@ describe('loadBankView', () => {
     expect(on.mix?.['E2-D1']).toMatch(/^이 칸의 실제 기출 문항\(246개\)은 안내문 46%/)
     const strip = { ...on, offers: Object.fromEntries(Object.entries(on.offers).map(([c, xs]) => [c, xs.map(({ mix: _m, ...o }) => { void _m; return o })])) }
     delete (strip as { mix?: unknown }).mix
+    delete (strip as { byBasis?: unknown }).byBasis
     expect(strip).toEqual(off)
   })
 })

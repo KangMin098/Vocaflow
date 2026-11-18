@@ -67,20 +67,22 @@ export async function loadLessonsDone(db: SupabaseClient | null, lines: PlanLine
  * 학습자가 고른 교재를 서버가 다시 확인한다(S37 규칙 B) — 그 칸에 지금 보이는 교재여야 하고, 붙는 꼴(fit)은 서버가 다시 낸다(화면이 보낸 값을 쓰지 않는다).
  * 이미 그 줄에 놓여 있던 교재(keep)는 정확한 교재가 새로 열려 목록에서 밀려도 그대로 둔다 — 학습자가 고른 것을 서버가 몰래 빼지 않는다.
  */
-export async function verifyPick(db: SupabaseClient, basis: Basis, cell: CellId, productId: string, keep: boolean): Promise<{ title: string; fit: Fit } | null> {
+export async function verifyPick(db: SupabaseClient, basis: Basis, cell: CellId, productId: string, keep: boolean, env: Record<string, string | undefined> = process.env): Promise<{ title: string; fit: Fit } | null> {
   const p = parseCell(cell)
   if (!p) return null
-  const found = rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: itemTypesNearCell(cell) }), '교재 목록').map(offerOf).filter((o): o is BankOffer => o !== null)
+  // 교재 맞춤의 유형 평균표(v5-canon-1.15 · S48) — 스위치가 켜지면 고1 · 고2 는 그 학년 학평 평균. 화면 목록(loadBankView)과 같은 표로 다시 확인한다
+  const byBasis = cellMixOn(env)
+  const found = rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: itemTypesNearCell(cell, byBasis ? { basis, byBasis } : null) }), '교재 목록').map(offerOf).filter((o): o is BankOffer => o !== null)
   const mine = found.find((o) => o.id === productId)
   if (!mine) return null
-  const f = fitOf(mine, basis, cell)
+  const f = fitOf(mine, basis, cell, byBasis)
   if (!f) return null
   if (keep) return { title: mine.title, fit: f.fit }
   // 이웃 단 교재를 새로 넣을 때 — 정확 단 교재를 다 풀었는지 알려면 진행을 읽는다(그 교재들만)
-  const exactIds = found.filter((o) => fitOf(o, basis, cell)?.tier === 'exact').map((o) => o.id)
+  const exactIds = found.filter((o) => fitOf(o, basis, cell, byBasis)?.tier === 'exact').map((o) => o.id)
   const finished = new Set<string>()
   if (f.tier === 'neighbor') for (const id of exactIds) { const rs = await productLessons(db, id); if (rs.length > 0 && rs.every((r) => r.done)) finished.add(id) }
-  return offersForCell(found, basis, cell, finished).some((o) => o.id === productId) ? { title: mine.title, fit: f.fit } : null
+  return offersForCell(found, basis, cell, finished, byBasis).some((o) => o.id === productId) ? { title: mine.title, fit: f.fit } : null
 }
 
 /** 화면의 은행 부분 — 칸마다 고를 수 있는 품목 · 이번 주에 할 것. 품목이 하나도 없으면 offers 가 비고 week 는 null(화면이 지금과 같다) */
@@ -88,6 +90,8 @@ export interface BankView {
   offers: Record<string, CellOffer[]>; week: WeekTask[] | null; lessons: Record<string, LessonRow[]>
   /** 정확히 맞는 교재가 없는 칸의 실제 기출 유형 구성 한 줄(S47 · CSAT_MAP_CELL_MIX=1 일 때만 — 꺼지면 키도 없다) */
   mix?: Record<string, string>
+  /** 교재 맞춤에 기준별 유형 평균표를 썼다(v5-canon-1.15 · S48 · CSAT_MAP_CELL_MIX=1 일 때만 true — 꺼지면 키도 없다). 화면은 같은 표로 교재 곁의 말을 낸다 */
+  byBasis?: true
 }
 export const EMPTY_BANK: BankView = { offers: {}, week: null, lessons: {} }
 
@@ -97,14 +101,16 @@ export async function loadBankView(db: SupabaseClient | null, basis: Basis, view
   // 교재 진행은 먼저 읽는다 — 다 푼 교재는 맨 뒤로 가고, 그 칸의 교재를 다 풀었으면 이웃을 「다음에 해 볼 수 있는 것」 으로 보인다(규칙 B)
   const lessons = await lessonRowsFor(db, view.lines)
   const finished = new Set(Object.entries(lessons).filter(([, rs]) => rs.length > 0 && rs.every((r) => r.done)).map(([id]) => id))
+  const byBasis = cellMixOn(env)
+  const rule = byBasis ? ({ basis, byBasis } as const) : null
   const offers: Record<string, CellOffer[]> = {}
   for (const l of open) {
     const p = parseCell(l.cell)
-    const types = itemTypesNearCell(l.cell)
+    const types = itemTypesNearCell(l.cell, rule)
     if (!p || !types.length) continue
     // 정확 + 한 단계 이웃 유형으로 한 번에 찾고, 붙는 꼴은 학습지도가 가른다(fitOf · offersForCell) — 두 단계 이상 다른 유형이 든 품목은 여기서 빠진다
     const found = (rows(await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: types }), '교재 목록')).map(offerOf).filter((o): o is BankOffer => o !== null)
-    const shown = offersForCell(found, basis, l.cell, finished)
+    const shown = offersForCell(found, basis, l.cell, finished, byBasis)
     if (shown.length) offers[l.cell] = shown
   }
   // 위에서 닫힌(2주가 끝난) 교재 줄의 꼭지도 읽었다 — 점검을 기다리는 동안 화면이 교재 진행 사실을 말한다(작업 F · E2E-B-4). 이번 주에 할 것은 열린 줄만 본다(weekTasksOf)
@@ -117,7 +123,7 @@ export async function loadBankView(db: SupabaseClient | null, basis: Basis, view
     const say = cellMixSays(basis, l.cell)
     if (say) mix[l.cell] = say
   }
-  return { ...out, offers: withCellMix(out.offers, basis), ...(Object.keys(mix).length ? { mix } : {}) }
+  return { ...out, offers: withCellMix(out.offers, basis), ...(Object.keys(mix).length ? { mix } : {}), byBasis: true }
 }
 
 /**

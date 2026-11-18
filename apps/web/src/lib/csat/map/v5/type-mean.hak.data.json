@@ -1,0 +1,8 @@
+{
+ "rev": "hak-type-mean-2022-2026",
+ "note": "고1 · 고2 학력평가 독해 유형별 평균 오답률 — 개발 DB csat_skeleton_item_map(section=reading · level_source=response_stats) ⋈ csat_items.type_id, 회차 H2201~H2611(2022~2026년 학력평가 · 필요 수준표 「2022~2026년 학력평가 기준」 과 같은 해) 을 2026-11-18 에 읽은 값. 각 학년 19회차. 교재 맞춤(S48 · v5-canon-1.15 · CSAT_MAP_CELL_MIX=1)에만 쓴다 — 칸 상태 · 판정에 쓰지 않는다. 문항이 HAK_TYPE_MIN_ITEMS 미만인 유형 · 없는 유형(지칭 R-REFER 등)은 평가원 평균(TYPE_TABLE)을 쓴다.",
+ "grades": {
+  "g1": {"R-BLANK": [0.477, 76], "R-CHART": [0.155, 19], "R-CLAIM": [0.126, 19], "R-FACT": [0.106, 19], "R-GIST": [0.181, 19], "R-GRAMMAR": [0.383, 19], "R-IMPLY": [0.404, 19], "R-INSERT": [0.492, 38], "R-IRRELEVANT": [0.361, 19], "R-MOOD": [0.111, 19], "R-NOTICE": [0.073, 38], "R-ORDER": [0.366, 38], "R-PURPOSE": [0.087, 19], "R-SUMMARY": [0.407, 19], "R-TITLE": [0.285, 19], "R-TOPIC": [0.262, 19], "R-VOCAB": [0.402, 19], "X-FACT": [0.214, 19], "X-ORDER": [0.217, 19], "X-REFER": [0.239, 19], "X-TITLE": [0.353, 19], "X-VOCAB": [0.466, 19]},
+  "g2": {"R-BLANK": [0.517, 76], "R-CHART": [0.147, 19], "R-CLAIM": [0.149, 19], "R-FACT": [0.083, 19], "R-GIST": [0.224, 19], "R-GRAMMAR": [0.395, 19], "R-IMPLY": [0.397, 19], "R-INSERT": [0.528, 38], "R-IRRELEVANT": [0.356, 19], "R-MOOD": [0.101, 19], "R-NOTICE": [0.066, 38], "R-ORDER": [0.465, 38], "R-PURPOSE": [0.081, 19], "R-SUMMARY": [0.467, 19], "R-TITLE": [0.333, 19], "R-TOPIC": [0.315, 19], "R-VOCAB": [0.461, 19], "X-FACT": [0.152, 19], "X-ORDER": [0.177, 19], "X-REFER": [0.236, 19], "X-TITLE": [0.433, 19], "X-VOCAB": [0.467, 19]}
+ }
+}

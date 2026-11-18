@@ -17,7 +17,7 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 describe('첫 응답지 안내', () => {
   it('응답지 한 장이고 확인할 칸이 있으면 한 줄 · 두 장이면 없다', () => {
-    expect(html([one])).toContain('<p class="mt-1" role="note" data-testid="gap-first-sheet">응답지 한 장으로는 대부분 확인할 칸이에요 — 두세 장 넣으면 약한 칸이 가려져요.</p>')
+    expect(html([one])).toContain('<p class="mt-1" role="note" data-testid="gap-first-sheet">응답지 한 장으로는 대부분 확인할 칸이에요 — 두세 장을 넣으면 약한 칸이 가려져요.</p>')
     expect(html([one, two])).not.toContain('data-testid="gap-first-sheet"')
   })
 })
@@ -30,7 +30,7 @@ describe('앞 단계에 넘어간 단계', () => {
     expect(empty.some((s) => s.marginStable < s.marginTotal)).toBe(true)
     const out = renderScreen(GoalReachScreen as never, { initial: v })
     for (const s of empty) {
-      const said = s.marginStable < s.marginTotal ? '이 등급의 채울 칸은 앞 단계에 모두 들어 있어요.' : '이 등급의 칸은 모두 안정이에요.'
+      const said = s.marginStable < s.marginTotal ? '이 등급에 필요한 칸은 앞 단계에 모두 들어 있어요.' : '이 등급의 칸은 모두 안정이에요.'
       expect(out).toMatch(new RegExp(`data-testid="gap-step-${s.grade}"[\\s\\S]*?data-testid="gap-step-empty">${esc(said)}</p>`))
     }
   })
