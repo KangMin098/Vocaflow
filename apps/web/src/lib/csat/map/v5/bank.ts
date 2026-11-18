@@ -210,6 +210,21 @@ export const weeksAtBase = (o: Pick<BankOffer, 'units' | 'lessonsPerUnit'>, perW
  * 유형 이름은 그 칸에 평균으로 닿는 유형이 있을 때만 쓴다. 정확히 닿는 유형이 없는 칸은 이웃 유형의 사실만 말한다.
  */
 /**
+ * 같은 칸의 새 판을 작업 A 가 만들고 있는 칸(S46 §1-4 · `_f/B_EVAL_LOOP.md` §3 의 17권 — 2026-11-18). 여기 있는 칸에서만 「새 판 준비 중」 이라고 말한다
+ * — 만들지 않는 칸에 「준비 중」 을 약속하지 않는다(S37). 새 판이 열리면 그 칸은 이 목록에서 뺀다(열린 교재가 목록에 보이므로 말이 겹치지 않게).
+ */
+export const NEW_EDITION_CELLS: Record<Basis, readonly CellId[]> = {
+  g1: ['R3-D2', 'R3-D1', 'R4-D2'],
+  g2: ['R3-D3', 'R2-D3', 'R2-D2', 'E2-D1', 'E2-D2', 'V2-D3', 'R5-D1'],
+  kice3: ['R3-D2', 'R3-D1', 'R4-D3', 'R2-D3', 'E2-D1', 'V2-D3', 'R5-D1'],
+}
+/** 그 칸의 교재를 다 풀었고(한 권 이상 끝남 · 아직 안 푼 교재 없음) 작업 A 가 새 판을 만드는 칸일 때만 그 사실 한 줄 */
+export function newEditionSays(basis: Basis, cell: CellId, offers: readonly Pick<CellOffer, 'finished'>[]): string | null {
+  if (!NEW_EDITION_CELLS[basis].includes(cell) || offers.length === 0 || offers.some((o) => !o.finished)) return null
+  return '이 칸의 새 교재를 만들고 있어요 — 나오면 이 줄에 보여요. 그동안은 위처럼 이어 가요.'
+}
+
+/**
  * 그 칸의 교재를 모두 풀었고 다음에 해 볼 교재(이웃)도 없을 때(S45 · 평가 고리 ④) — 막다른 길이 아니라 다음 길을 말한다.
  * 교재 풀이는 칸 상태에 들어가지 않으므로(정본 규칙 7) 「다 풀었다」 가 「채워졌다」 가 아니라는 것도 함께 말한다.
  */
