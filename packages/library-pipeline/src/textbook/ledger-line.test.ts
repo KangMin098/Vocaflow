@@ -1,7 +1,7 @@
 // packages/library-pipeline/src/textbook/ledger-line.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { blankRestored, buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerRestoredPassage, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
+import { implicationUnderlineProblem, blankRestored, buildInsertPayload, checkLedgerInsertItem, insertNormalized, insertPassage, insertSentences, ledgerParagraphs, ledgerSentences, ledgerRestoredPassage, ledgerSourceEligible, ledgerSpanFit, ledgerSpanText, makerDeep, sha256Hex, type LedgerSpanFacts } from './ledger-line'
 
 const BODY = 'First point stands here. Second point follows it! Does a third one ask?\n\n  Another paragraph begins. It ends "quietly." \r\nLast line alone.'
 
@@ -196,5 +196,23 @@ describe('빈칸(blank · S38) — 정답 선지로 되살린 글자 = 판정한
     expect(ledgerRestoredPassage('insert', buildInsertPayload(['A b c d e f.', 'G h i j k l.', 'M n o p q r.'], 1) as unknown as Record<string, unknown>, { position: 1 })).toBe('A b c d e f. G h i j k l. M n o p q r.')
     expect(ledgerRestoredPassage('vocab', { passage: SPAN }, { answer: 1 })).toBeNull()
     expect(ledgerRestoredPassage('grammar', { passage: SPAN }, { answer: 1 })).toBeNull()
+  })
+})
+
+describe('함축(implication · S41) — 밑줄 구절 형식', () => {
+  const P = 'Old maps left blank spaces where nobody had been. A blank space was an invitation to go and look. Modern maps fill every corner, and the invitation quietly disappears.'
+  it('지문에 한 번 · 2~15낱말 · 문장 안의 표현이면 통과', () => {
+    expect(implicationUnderlineProblem(P, 'the invitation quietly disappears')).toBeNull()
+    expect(implicationUnderlineProblem(P, 'an invitation to go and look')).toBeNull()
+  })
+  it('없거나 · 두 번 있거나 · 한 낱말이거나 · 문장 전체거나 · 앞뒤 빈칸 · 빈 값이면 이유를 낸다', () => {
+    expect(implicationUnderlineProblem(P, 'a promise to stay home')).toBe('밑줄 구절이 지문에 그대로 있지 않다')
+    expect(implicationUnderlineProblem(P, 'blank space')).toMatch(/두 번 이상/)
+    expect(implicationUnderlineProblem(P, 'Modern')).toMatch(/1낱말/)
+    expect(implicationUnderlineProblem(P, 'A blank space was an invitation to go and look.')).toMatch(/문장 전체/)
+    expect(implicationUnderlineProblem(P, 'A blank space was an invitation to go and look')).toMatch(/문장 전체/)
+    expect(implicationUnderlineProblem(P, ' quietly disappears')).toMatch(/앞뒤에 빈칸/)
+    expect(implicationUnderlineProblem(P, '')).toBe('밑줄 구절이 비었다')
+    expect(implicationUnderlineProblem(P, null)).toBe('밑줄 구절이 비었다')
   })
 })

@@ -249,6 +249,29 @@ export function checkLedgerInsertItem(row: { payload: Partial<InsertPayload> | n
   return why
 }
 
+// ── 함축(implication · S41) ─────────────────────────────────────────────────
+// 지문은 구간 글자 그대로(그대로 싣는 유형) · 밑줄은 지문의 구절 하나. 화면(DcpChoiceItem PassageBody)은 지문에서 **처음 나오는 자리**에
+// 밑줄을 친다 — 같은 구절이 두 번 있으면 다른 자리에 밑줄이 갈 수 있어 정확히 한 번만 받는다.
+
+export const LEDGER_IMPLICATION_WORDS = { min: 2, max: 15 } as const
+
+/** 함축 문항의 밑줄 형식(K1 ③ 원장 길) — 문제가 없으면 null, 있으면 이유 하나. */
+export function implicationUnderlineProblem(passage: unknown, underline: unknown): string | null {
+  if (typeof passage !== 'string' || typeof underline !== 'string' || !underline.trim()) return '밑줄 구절이 비었다'
+  if (underline !== underline.trim()) return '밑줄 구절 앞뒤에 빈칸이 있다'
+  if (/[\r\n]/.test(underline)) return '밑줄 구절에 줄바꿈이 있다'
+  const first = passage.indexOf(underline)
+  if (first < 0) return '밑줄 구절이 지문에 그대로 있지 않다'
+  if (passage.indexOf(underline, first + 1) >= 0) return '밑줄 구절이 지문에 두 번 이상 있다 — 화면이 다른 자리에 밑줄을 칠 수 있다'
+  const n = wordsOf(underline)
+  if (n < LEDGER_IMPLICATION_WORDS.min || n > LEDGER_IMPLICATION_WORDS.max) return `밑줄 구절이 ${n}낱말 — ${LEDGER_IMPLICATION_WORDS.min}~${LEDGER_IMPLICATION_WORDS.max}낱말이어야 한다`
+  const sentence = ledgerParagraphs(passage)
+    .flatMap((p) => ledgerSentences(p.text, p.n).map((s) => p.text.slice(s.start, s.end)))
+    .find((s) => s.includes(underline))
+  if (sentence && sentence.replace(/[.!?…"'”’)\s]+$/, '') === underline.replace(/[.!?…"'”’)\s]+$/, '')) return '밑줄이 문장 전체다 — 함축은 문장 안의 표현에 친다'
+  return null
+}
+
 // ── 빈칸(blank · S38) ───────────────────────────────────────────────────────
 // 구간에서 낱말(구) 하나를 `____` 로 지우고, 지운 말 그대로를 정답 선지로 둔다(기존 DCP blank 꼴 그대로: payload { passage, choices } ·
 // answer_key { answer }). 원장 대조 = 빈칸에 정답 선지를 넣어 되살린 글자가 판정한 구간과 글자까지 같은가(넣기 대조와 같은 자리).

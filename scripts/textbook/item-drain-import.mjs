@@ -116,6 +116,14 @@ for (const r of rows) {
       skipped.push([r.source_title ?? r.article_id, `원장 길: 지문을 되살릴 수 없다(${TYPE === 'blank' ? '빈칸 표시가 하나가 아니거나 정답 선지가 비었다' : '이 유형은 원장 길에 없다'})`])
       continue
     }
+    // 함축(S41): 밑줄 구절이 지문에 정확히 한 번 · 2~15낱말 · 문장 전체가 아님(화면은 처음 나오는 자리에 밑줄을 친다)
+    if (TYPE === 'implication') {
+      const why = LEDGER.implicationUnderlineProblem(v.passage, r.underline)
+      if (why) {
+        skipped.push([r.source_title ?? r.article_id, `원장 길(함축): ${why}`])
+        continue
+      }
+    }
     if (LEDGER.sha256Hex(restored) !== r.ledger.span_content_sha256) {
       skipped.push([r.source_title ?? r.article_id, `원장 길: 정답으로 되살린 지문이 원장 구간과 다르다${TYPE === 'blank' ? '(정답 선지가 지운 말과 글자까지 같아야 한다)' : '(지문을 고쳤다)'}`])
       continue
