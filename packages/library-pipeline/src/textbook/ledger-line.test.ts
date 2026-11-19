@@ -69,6 +69,8 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
       [{ item_types: { insert: 'no' } }, 'insert', 'type_not_fit'],
       [{ genre: 'letter_notice' }, 'topic', 'genre_type'],
       [{ genre: 'letter_notice' }, 'main_point', 'genre_type'],
+      [{ genre: 'narrative', item_types: { implication: 'yes' } }, 'implication', 'genre_type'],
+      [{ genre: 'letter_notice', item_types: { implication: 'yes' } }, 'implication', 'genre_type'],
       [{ item_types: { topic: 'no' } }, 'topic', 'type_not_fit'],
       [{ item_types: null }, 'topic', 'type_not_fit'],
       [{ mean_v: 3.12 }, 'topic', 'vocab_range'],
@@ -105,6 +107,8 @@ describe('ledgerSpanFit — 자리 · 유형에 맞는 구간', () => {
     expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', GA)).toEqual({ ok: false, reason: 'vocab_range' })
     expect(ledgerSpanFit(span({ mean_v: 2.0 }), 'topic', { ...GA, skipVocabRange: true })).toEqual({ ok: true })
   })
+    // 설명문의 함축은 그대로 된다(S50)
+    expect(ledgerSpanFit(span({ genre: 'expository', item_types: { implication: 'yes' } }), 'implication', GA)).toEqual({ ok: true })
   it('편지 · 안내문 갈래는 목적 쪽으로만 — 주제 · 요지 · 제목 · 요약은 거르고 목적은 받는다(S42)', () => {
     expect(ledgerSpanFit(span({ genre: 'letter_notice', item_types: { purpose: 'yes' } }), 'purpose', GA)).toEqual({ ok: true })
     expect(ledgerSpanFit(span({ genre: 'expository' }), 'topic', GA)).toEqual({ ok: true })
