@@ -41,7 +41,7 @@ describe('DcpRevisitView — 틀린 문항 다시 보기', () => {
   it('원인 기록 칩이 없고 「요약으로」 하나 — 44px · focus-visible', () => {
     expect(html).not.toContain('어떤 점이 어려웠나요')
     for (const l of ['단어를 몰랐어요', '문장 해석이 어려웠어요', '시간이 부족했어요']) expect(html).not.toContain(l)
-    expect(html).toMatch(/<button[^>]*min-h-\[44px\][^>]*focus-visible:ring-2[^>]*>요약으로/)
+    expect(html).toMatch(/<button[^>]*min-h-\[44px\][^>]*focus-visible:outline-2[^>]*>요약으로/) // S55 — 바깥 글자색 테두리(dcp-primary-focus)
     expect(html).toMatch(/<h2[^>]*tabindex="-1"/)
   })
   it('렌더해도 채점 · 원인 기록을 부르지 않는다', () => {
