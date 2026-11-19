@@ -11,6 +11,8 @@
 //   그다음: bank-item-sync --commit(판이 바뀐 문항은 in_review 로) → bank-review-export --changed-only(판이 바뀐 문항만) → 세 역할 → 적재 → sync.
 //
 // held.out.json 의 꼴: 배열. 원소 { "id", "changed": true|false, "choices": [5], "answer": 1~5, "rationale_ko": "…", "note": "무엇을 고쳤나 / 왜 못 고쳤나" }
+//   어휘(vocab_choice · LONG_A): { "id", "changed", "marks": [{ sentenceIdx, word }×5 — 원래 문장의 원래 낱말], "position": 1~5, "replaced": "바꿀 낱말", "rationale_ko", "note" }
+//   내보내기가 원래 문장(sentences) · 지금 밑줄(marks · 원래 낱말) · 정답 자리 · 바꾼 낱말을 싣는다. 되살린 글자가 같아야 받는다(밑줄 자리 · 바꿀 낱말만 바뀐다).
 //   changed:false 는 건드리지 않는다(지문을 고쳐야만 풀리는 지적 등 — 억지로 고치지 않는다).
 // 재실행 안전: 같은 파일을 다시 적용하면 이미 같은 값인 문항은 「같음」 으로 세고 넘어간다(판이 바뀌지 않는다 · 기록도 늘지 않는다).
 // --commit 없이는 쓰지 않는다.
@@ -21,7 +23,23 @@
 
 import path from 'node:path'
 
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
 import { arg, checkDrainItem, flag, readJson, requireRunId, reviewDigest, selectIn, serviceDb, writeJson } from './_bank.mjs'
+
+// 어휘(vocab_choice · S47 원장 길) — 선지가 아니라 밑줄 다섯 · 정답 자리 · 바꾼 낱말이다(LONG_A: 밑줄 자리를 옮겨 고치는 길)
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
+/** 어휘 문항의 원래 문장들(정답 자리의 바꾼 낱말을 원래 낱말로 되돌린 것) · 원래 낱말 기준 밑줄 다섯 */
+function vocabOriginal(it) {
+  const pl = it.payload ?? {}
+  const pos = Number(it.answer_key?.position)
+  const original = String(it.answer_key?.original ?? '')
+  if (!Array.isArray(pl.sentences) || !Array.isArray(pl.underlines) || !pl.underlines[pos - 1] || !original) return null
+  // 바꾼 낱말을 원래 낱말로 「바꿔 넣는」 것 = 되돌리기(buildVocabPayload 가 정답 자리 문장의 그 낱말 하나만 바꾼다)
+  const { sentences } = L.buildVocabPayload(pl.sentences, pl.underlines, pos, original)
+  return { sentences, marks: pl.underlines.map((m, i) => ({ sentenceIdx: m.sentenceIdx, word: i === pos - 1 ? original : m.word })) }
+}
 
 const RUN = requireRunId()
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`, 'revise')
@@ -37,12 +55,18 @@ const itemRows = await selectIn(db, 'csat_dcp_items', '*', 'id', ids)
 const items = new Map(itemRows.map((r) => [r.id, r]))
 
 if (flag('export')) {
-  const reviews = await selectIn(db, 'csat_item_reviews', 'id, item_id, persona, verdict, findings, reviewed_digest', 'item_id', ids)
+  const reviewsAll = await selectIn(db, 'csat_item_reviews', 'id, item_id, persona, verdict, findings, reviewed_digest', 'item_id', ids)
   const out = bank
     .filter((b) => items.has(b.item_id))
     .map((b) => {
       const it = items.get(b.item_id)
       const now = reviewDigest(it.payload, it.answer_key)
+      const reviews = reviewsAll.filter((r) => r.item_id === it.id && r.reviewed_digest === now).map((r) => ({ persona: r.persona, verdict: r.verdict, findings: r.findings }))
+      if (it.type === 'vocab_choice') {
+        // 어휘: 원래 문장 · 원래 낱말 밑줄 다섯 · 정답 자리 · 바꾼 낱말 — 고치는 쪽은 marks · position · replaced · rationale_ko 를 다시 쓴다
+        const o = vocabOriginal(it)
+        return { id: it.id, type: it.type, v_level: it.v_level, sentences: o?.sentences ?? null, marks: o?.marks ?? null, position: it.answer_key.position, replaced: it.payload.underlines?.[Number(it.answer_key.position) - 1]?.word ?? null, rationale_ko: it.answer_key.rationale_ko, revised_before: (b.review_summary?.revisions ?? []).length, reviews }
+      }
       return {
         id: it.id,
         type: it.type,
@@ -56,7 +80,7 @@ if (flag('export')) {
         answer: it.answer_key.answer,
         rationale_ko: it.answer_key.rationale_ko,
         revised_before: (b.review_summary?.revisions ?? []).length,
-        reviews: reviews.filter((r) => r.item_id === it.id && r.reviewed_digest === now).map((r) => ({ persona: r.persona, verdict: r.verdict, findings: r.findings })),
+        reviews,
       }
     })
   const file = path.join(DIR, 'held.json')
@@ -90,6 +114,27 @@ for (const f of fixes) {
   const it = items.get(f.id)
   if (!it) {
     skipped.push(`${f.id}: 이 실행의 ${STATES.join('·')} 문항이 아니다`)
+    continue
+  }
+  if (it.type === 'vocab_choice') {
+    // 어휘: 원래 문장에서 밑줄 다섯(marks) · 정답 자리 · 바꿀 낱말을 다시 정한다. 되살린 글자가 지금 문항의 되살린 글자와 같아야 한다(지문은 못 고친다).
+    const o = vocabOriginal(it)
+    const marks = Array.isArray(f.marks) ? f.marks.map((m) => ({ sentenceIdx: Number(m?.sentenceIdx), word: String(m?.word ?? '') })) : []
+    const position = Number(f.position)
+    if (!o || marks.length !== 5 || !Number.isInteger(position)) { skipped.push(`${f.id}: 어휘 — marks 다섯 · position 이 없다`); continue }
+    const payload = { ...it.payload, ...L.buildVocabPayload(o.sentences, marks, position, String(f.replaced ?? '')) }
+    const answer_key = { ...it.answer_key, position, original: marks[position - 1].word, rationale_ko: String(f.rationale_ko ?? '').trim() }
+    const why = L.checkLedgerVocabItem({ payload, position, original: answer_key.original, rationale_ko: answer_key.rationale_ko })
+    marks.forEach((m, i) => { if (L.wordCount(String(o.sentences[m.sentenceIdx] ?? ''), m.word) !== 1) why.push(`${i + 1} 의 원래 낱말이 그 문장에 한 번만 있지 않다`) })
+    if (L.vocabRestored(payload, answer_key) !== L.vocabRestored(it.payload, it.answer_key)) why.push('되살린 글자가 지금 문항과 다르다(문장을 고쳤다)')
+    if (why.length) { skipped.push(`${f.id}: 어휘 관문 — ${why.join(' / ')}`); continue }
+    const from = reviewDigest(it.payload, it.answer_key)
+    const to = reviewDigest(payload, answer_key)
+    if (from === to) { same++; continue }
+    before.push({ id: it.id, payload: it.payload, answer_key: it.answer_key })
+    itemUpserts.push({ ...it, payload, answer_key })
+    const b = byBank.get(it.id)
+    bankUpserts.push({ ...b, review_summary: { ...(b.review_summary ?? {}), revisions: [...(b.review_summary?.revisions ?? []), { at, model: MODEL, session: SESSION, from, to, note: String(f.note ?? '').slice(0, 400) }] }, updated_at: at })
     continue
   }
   // 내용 일치(S47)의 선지마다 근거 줄은 answer_key.evidence 에 있다 — 고친 판에 새 근거가 오면 그것, 없으면 지금 근거로 관문에 댄다(LONG_A)
