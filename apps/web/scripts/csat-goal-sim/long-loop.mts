@@ -17,7 +17,7 @@ import { criterionOf, gradeRange, type CriterionId } from '../../src/lib/csat/go
 import { ASSUMPTIONS } from '../../src/lib/csat/goal-sim/practice'
 import { examCatalog } from '../../src/lib/csat/goal-sim/sheet'
 import { itemTypesNearCell, offerOf, offersForCell, type BankOffer } from '../../src/lib/csat/map/v5/bank'
-import { parseCell, taskOf, type Basis, type CellId, type Grade } from '../../src/lib/csat/map/v5/definition'
+import { exactCells, parseCell, taskOf, type Basis, type CellId, type Grade } from '../../src/lib/csat/map/v5/definition'
 
 import { loadMaterials } from './materials.mts'
 
@@ -39,7 +39,8 @@ interface Row {
   /** 지도의 도달 표시가 처음 나온 응답지 회차(0 = 첫 응답지) · 없으면 null */
   trueByRound: boolean[]; shownByRound: boolean[]; cellsByRound: boolean[]
   reachedRound: number | null; scoreMetRound: number | null; cellsMetRound: number | null; trueReachRound: number | null
-  rounds: { round: number; grade: Grade | null; score: number | null; trueScore: number; toFill: number; byState: Record<string, number>; outlook: string | null; reason: string | null; reached: string; checkpoints: number; planChange: boolean; books: Record<BookUse, number>; ranOut: string[]; noBook: string[] }[]
+  /** S50 — 회차마다 목표 등급 딱 맞춘 판 칸 가운데 채울 칸으로 남은 것 · 그 칸에 그 바퀴 교재가 놓였는지(정확 · 이웃) — 교재 보조 신호 비교(aux-compare.mts)용 */
+  rounds: { round: number; grade: Grade | null; score: number | null; trueScore: number; exactLeft: { cell: CellId; state: string; n: number; trueP: number | null; book: 'exact' | 'neighbor' | null }[]; toFill: number; byState: Record<string, number>; outlook: string | null; reason: string | null; reached: string; checkpoints: number; planChange: boolean; books: Record<BookUse, number>; ranOut: string[]; noBook: string[] }[]
   /** 끝났을 때 남은 칸의 까닭 — 자료 부족(응답지 문항 < 문턱) · 흔들림 · 비어 있음 */
   endLeft: Record<string, number>
   /** 끝났을 때 남은 칸 — 칸 · 상태 · 그 칸의 응답 문항 수 · 참 정답 확률 */
@@ -47,21 +48,21 @@ interface Row {
 }
 
 /** 한 학습자의 교재 장부 — 바퀴마다 가리킨 독해 칸에 안 푼 교재 한 권 */
-function books(basis: Basis, r: RunResult): { perRound: { books: Record<BookUse, number>; ranOut: string[]; noBook: string[] }[] } {
+function books(basis: Basis, r: RunResult): { perRound: { books: Record<BookUse, number>; ranOut: string[]; noBook: string[]; placed: Record<string, 'exact' | 'neighbor'> }[] } {
   const finished = new Set<string>(), everHad = new Set<string>()
   const perRound = r.rounds.map((s) => {
     const out: Record<BookUse, number> = { exact: 0, neighbor: 0, ran_out: 0, none: 0 }
-    const ranOut: string[] = [], noBook: string[] = [], usedNow: string[] = []
+    const ranOut: string[] = [], noBook: string[] = [], usedNow: string[] = [], placed: Record<string, 'exact' | 'neighbor'> = {}
     for (const p of s.pointed) {
       const c = parseCell(p.cell)
       if (!c || taskOf(c.task).section !== 'reading' || p.state === 'stable') continue
       const types = itemTypesNearCell(p.cell)
       const found = products.filter((o) => o.basis === basis && o.mapTask === c.task && o.itemTypes.some((t) => types.includes(t)))
       const pick = offersForCell(found, basis, p.cell, finished).find((o) => !o.finished && !usedNow.includes(o.id))
-      if (pick) { out[pick.tier] += 1; usedNow.push(pick.id); everHad.add(p.cell) } else if (everHad.has(p.cell)) { out.ran_out += 1; ranOut.push(p.cell) } else { out.none += 1; noBook.push(p.cell) }
+      if (pick) { out[pick.tier] += 1; usedNow.push(pick.id); everHad.add(p.cell); placed[p.cell] = pick.tier } else if (everHad.has(p.cell)) { out.ran_out += 1; ranOut.push(p.cell) } else { out.none += 1; noBook.push(p.cell) }
     }
     for (const id of usedNow) finished.add(id) // 그 바퀴(2주)에 다 푼다
-    return { books: out, ranOut, noBook }
+    return { books: out, ranOut, noBook, placed }
   })
   return { perRound }
 }
@@ -76,6 +77,7 @@ for (const b of BASES) {
     for (const a of ASSUMPTIONS) {
       const r = runLearner({ criterion, exams, catalog, params: M.params, ability: { theta: learner.theta, offsets: learner.offsets }, assumption: a, targetGrade: lv.target, start: START, cycles: CYCLES, sheetEveryWeeks: 2, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: `${SEED}|${b.criterion}|${lv.start}`, reachRule: REACH })
       const bk = books(b.basis, r)
+      const exact = new Set<string>(exactCells(lv.target, b.basis))
       const first = (f: (s: RunResult['rounds'][number]) => boolean) => { const i = r.rounds.findIndex(f); return i >= 0 ? r.rounds[i].round : null }
       const last = r.rounds[r.rounds.length - 1]
       const endLeft: Record<string, number> = {}
@@ -88,7 +90,9 @@ for (const b of BASES) {
         rounds: r.rounds.map((s, i) => {
           const byState: Record<string, number> = {}
           for (const p of s.pointed) byState[p.state] = (byState[p.state] ?? 0) + 1
-          return { round: s.round, grade: s.observedGrade, score: s.observedScore, trueScore: +s.trueScore.toFixed(1), toFill: s.pointed.length, byState, outlook: s.outlook, reason: s.outlookReasons[0] ?? null, reached: `${s.reached.cellsMet ? '칸○' : '칸×'}${s.reached.scoreMet === null ? '' : s.reached.scoreMet ? '점수○' : '점수×'}`, checkpoints: s.checkpoints.length, planChange: s.planChange, ...bk.perRound[i] }
+          const { placed, ...ledger } = bk.perRound[i]
+          const exactLeft = s.pointed.filter((p) => exact.has(p.cell)).map((p) => ({ cell: p.cell, state: p.state, n: p.n, trueP: p.trueP, book: placed[p.cell] ?? null }))
+          return { round: s.round, grade: s.observedGrade, score: s.observedScore, trueScore: +s.trueScore.toFixed(1), exactLeft, toFill: s.pointed.length, byState, outlook: s.outlook, reason: s.outlookReasons[0] ?? null, reached: `${s.reached.cellsMet ? '칸○' : '칸×'}${s.reached.scoreMet === null ? '' : s.reached.scoreMet ? '점수○' : '점수×'}`, checkpoints: s.checkpoints.length, planChange: s.planChange, ...ledger }
         }),
         endLeft, endCells: last.pointed.map((p) => ({ cell: p.cell, state: p.state, n: p.n, trueP: p.trueP === null ? null : +p.trueP.toFixed(2) })),
       })
