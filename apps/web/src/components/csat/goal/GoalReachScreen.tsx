@@ -22,7 +22,7 @@ import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, typ
 import { EDITION_KEPT_SAYS, EDITION_MOVED_SAYS, EDITION_WAITING_SAYS } from '@/lib/csat/map/v5/edition'
 import { allDoneOf, allDoneSays, BANK_NOTE, newEditionSays, fitSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type TypeRule, type WeekTask } from '@/lib/csat/map/v5/bank'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
-import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, parseAnswerString, readSheetDraft, reviewGroups, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
+import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, keyFor, KEPT_SAYS, OFFLINE_SAYS, parseAnswerString, readSheetDraft, reviewGroups, sendSheet, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SentSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
@@ -50,8 +50,9 @@ const btnMain = `${btnBase} bg-[var(--p)] text-[var(--on-p,#fff)]`
 const field = 'min-h-[44px] rounded-md border border-[var(--bd)] bg-[var(--bg)] px-3 text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const linkBox = 'inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 
-async function post(body: Record<string, unknown>, url = '/api/csat/goal-reach', method = 'POST'): Promise<Record<string, unknown>> {
-  const res = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+export async function post(body: Record<string, unknown>, url = '/api/csat/goal-reach', method = 'POST'): Promise<Record<string, unknown>> {
+  // 서버에 닿지 못하면(연결 끊김) 브라우저의 영어 메시지 대신 우리말로(S53)
+  const res = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => { throw new Error(OFFLINE_SAYS) })
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
   if (!res.ok) throw new Error(typeof json.error === 'string' ? json.error : '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요')
   return json
@@ -94,7 +95,9 @@ type CheckRun =
   | { tool: 'vocab_check'; cell: CellId | null; setId: string; repeat: boolean; items: { id: string; word: string; options: string[] }[] }
   | { tool: 'speed_check'; cell: CellId | null; setId: string; repeat: boolean; passages: { ref: string; passage: string; words: number; statements: string[] }[] }
 const TOOL_PANEL: Record<LiveTool, string> = { vocab_check: 'vocab-check-h', speed_check: 'speed-check-h' }
-type Run = (fn: () => Promise<void>) => Promise<void>
+/** where — 실패를 어디에 말하는가(S53): 응답지 · 점수 입력은 그 저장 단추 옆, 나머지는 화면 위 */
+type ErrorAt = 'top' | 'sheet' | 'score'
+type Run = (fn: () => Promise<void>, where?: ErrorAt) => Promise<void>
 
 export function GoalReachScreen(props: Props) {
   const [view, setView] = useState(props.initial)
@@ -103,11 +106,11 @@ export function GoalReachScreen(props: Props) {
   const [checkRun, setCheckRun] = useState<CheckRun | null>(null)
   const [basicsImpact, setBasicsImpact] = useState(props.basicsImpact)
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<{ says: string; at: ErrorAt } | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-  const run = useCallback<Run>(async (fn) => {
+  const run = useCallback<Run>(async (fn, where = 'top') => {
     setBusy(true); setError(null); setNotice(null)
-    try { await fn() } catch (e) { setError(e instanceof Error ? e.message : '저장하지 못했어요') } finally { setBusy(false) }
+    try { await fn() } catch (e) { setError({ says: e instanceof Error ? e.message : '저장하지 못했어요', at: where }) } finally { setBusy(false) }
   }, [])
   const reload = useCallback(() => { window.location.reload() }, [])
   // 교재만 다시 읽는다(S51) — 목표 · 계획 · 기록은 그대로 두고 화면의 교재 부분만 바꾼다. 다시 실패하면 교재 자리의 말이 그대로 남는다
@@ -169,7 +172,7 @@ export function GoalReachScreen(props: Props) {
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
       {props.basis.current !== null && (() => { const n = nextStepOf(view, props.bank?.week ?? null); return <p className={`${box} mb-4`} data-testid="next-step" data-key={n.key}><strong>다음에 할 것</strong> — {n.says} <a href={n.href} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="next-step-link">{n.cta}</a></p> })()}
-      {error && <p role="alert" className={`${box} mb-4 border-[var(--danger,#9C3A30)]`} data-testid="goal-error">{error}</p>}
+      {error?.at === 'top' && <p role="alert" className={`${box} mb-4 border-[var(--danger,#9C3A30)]`} data-testid="goal-error">{error.says}</p>}
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
       {props.basis.current === null ? <BasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
@@ -188,7 +191,7 @@ export function GoalReachScreen(props: Props) {
         <p role="status" className={`${box} mt-6`} data-testid="held-note" data-failed={String(props.held.failed)}>{props.held.failed
           ? `넣어 둔 응답지 ${props.held.sheets}개를 지금 보여 줄 수 있는지 확인하지 못해 잠시 가려 두었어요. 저장된 기록은 그대로예요 — 잠시 뒤 다시 열어 주세요. 아래 지도와 채울 칸은 그 응답지 없이 계산한 것이에요.`
           : `넣어 둔 응답지 ${props.held.sheets}개는 아직 공개 전인 시험이라 지금은 지도에 넣지 않았어요. 저장된 기록은 그대로이고, 시험이 공개되면 지도에 들어가요.`}</p>)}
-      {props.basis.current !== null && <Records view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} />}
+      {props.basis.current !== null && <Records view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} />}
 
       {props.basis.current !== null && view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하고 응답지를 넣으면 채울 칸이 나와요.</p>}
       {view.stage === 'need_record' && (
@@ -334,7 +337,7 @@ function StarterExams({ basis, exams }: { basis: Basis; exams: ExamOption[] }) {
 }
 
 type MarkChoice = 'none' | 'guess' | 'timeout'
-function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { view: GoalReachView; sessions: SessionView[]; scoreRecords: ScoreRecordView[]; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void }) {
+function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error = null }: { view: GoalReachView; sessions: SessionView[]; scoreRecords: ScoreRecordView[]; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void; error?: { says: string; at: ErrorAt } | null }) {
   const [mode, setMode] = useState<'none' | 'sheet' | 'score'>('none')
   // 넣던 응답지가 이 탭에 남아 있으면(새로 고침) 응답지 칸을 연 채로 시작한다 — 첫 그림 뒤에 본다(서버가 그린 것과 어긋나지 않게)
   useEffect(() => { try { if (readSheetDraft(window.sessionStorage.getItem(SHEET_DRAFT_KEY), view.basis)) setMode('sheet') } catch { /* 저장소를 못 쓰는 브라우저 — 되살리지 않을 뿐이다 */ } }, [view.basis])
@@ -365,8 +368,8 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { v
         <button type="button" className={btn} onClick={() => setMode(mode === 'sheet' ? 'none' : 'sheet')} aria-expanded={mode === 'sheet'} data-testid="open-sheet">응답지 넣기</button>
         {view.basis === 'kice3' && <button type="button" className={btn} onClick={() => setMode(mode === 'score' ? 'none' : 'score')} aria-expanded={mode === 'score'} data-testid="open-score">점수만 넣기</button>}
       </div>
-      {mode === 'sheet' && <SheetForm basis={view.basis} exams={exams} busy={busy} run={run} reload={reload} />}
-      {mode === 'score' && <ScoreForm busy={busy} run={run} reload={reload} />}
+      {mode === 'sheet' && <SheetForm basis={view.basis} exams={exams} busy={busy} run={run} reload={reload} error={error?.at === 'sheet' ? error.says : null} />}
+      {mode === 'score' && <ScoreForm busy={busy} run={run} reload={reload} error={error?.at === 'score' ? error.says : null} />}
       {view.changes.since && view.changes.cells.length > 0 && (
         <div className="mt-4" data-testid="changes">
           <h3 className="font-semibold">달라진 것 — {dayText(view.changes.since)} 시험 뒤</h3>
@@ -388,7 +391,12 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload }: { v
   )
 }
 
-function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void }) {
+/** 저장 실패를 저장 단추 바로 위에서 말한다(S53) — 45문항 아래의 단추를 누른 학습자에게 화면 맨 위의 말은 보이지 않는다. 넣은 것은 그대로임을 함께 */
+export function SaveFailed({ says, testid }: { says: string; testid: string }) {
+  return <p role="alert" className={`${box} mt-4 border-[var(--danger,#9C3A30)]`} data-testid={testid}>{says} {KEPT_SAYS}</p>
+}
+
+export function SheetForm({ basis, exams, busy, run, reload, error = null }: { basis: Basis; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void; error?: string | null }) {
   // 저장 전 확인 — blank = 답을 넣지 않은 문항이 있다 · same = 같은 회차 · 같은 날짜의 기록이 이미 있다
   const [ask, setAsk] = useState<null | { kind: 'shift'; read: number; want: number } | { kind: 'blank'; numbers: number[] } | { kind: 'same'; existing: SameSheet[] }>(null)
   // 넣던 응답지(이 탭에 잠깐 둔 것) — 이 칸은 누른 뒤에만 그려지므로 처음 값으로 바로 읽어도 된다
@@ -396,8 +404,8 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
   const [restored, setRestored] = useState(draft0 !== null)
   const [bulkRead, setBulkRead] = useState<number | null>(draft0?.bulkRead ?? null)
   const [bulkUsed, setBulkUsed] = useState(false)
-  // 같은 내용을 다시 보낼 때는 같은 요청 키를 쓴다 — 첫 요청은 저장됐는데 둘째(딸린 정보)가 실패했을 때, 다시 눌러도 기록이 하나 더 생기지 않는다
-  const sent = useRef<{ sig: string; key: string } | null>(null)
+  // 같은 내용을 다시 보낼 때는 같은 요청 키를 쓴다 — 응답지는 저장됐는데 딸린 정보가 실패했거나 연결이 끊겨 결과를 모를 때, 다시 눌러도 기록이 하나 더 생기지 않고 「이미 넣은 기록」 을 잘못 묻지 않는다(sendSheet)
+  const sent = useRef<SentSheet | null>(null)
   const [examId, setExamId] = useState(draft0?.examId ?? '')
   const [scope, setScope] = useState<'full' | 'reading'>(draft0?.scope ?? 'full')
   const [takenAt, setTakenAt] = useState(draft0?.takenAt ?? '')
@@ -460,24 +468,20 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
     const blank = blankNumbers(choices, from)
     if (blank.length > 0 && !skip.blank) { setAsk({ kind: 'blank', numbers: blank }); return }
     const all = allChoices()
-    // 같은 학습자 · 같은 회차 · 같은 실제 날짜의 기록이 이미 있으면 새로 만들지 않는다(다른 날 다시 본 것은 날짜가 달라 따로 들어간다)
-    const pre = (await post({ action: 'sheet_precheck', examId, takenAt, choices: all })) as { existing?: SameSheet[] }
-    if (pre.existing && pre.existing.length > 0) { setAsk({ kind: 'same', existing: pre.existing }); return }
     const flags: Record<number, string> = {}
     if (marksAsked) for (const [no, m] of Object.entries(marks)) if (m !== 'none' && Number(no) >= from) flags[Number(no)] = m
-    const sig = JSON.stringify([examId, takenAt, all, flags])
-    if (sent.current?.sig !== sig) sent.current = { sig, key: uuid() }
-    const saved = await post({ examId, mode: 'live', takenAt, clientKey: sent.current.key, choices: all, flags }, '/api/csat/diagnosis/sessions')
-    await post({ action: 'record_meta', sessionId: saved.sessionId, ...metaOf() })
+    const out = await sendSheet((b, url) => post(b, url), sent, { examId, takenAt, choices: all, flags, meta: metaOf() }, uuid)
+    if (out.kind === 'same') { setAsk({ kind: 'same', existing: out.existing }); return }
+    const saved = out.saved
     const answeredAll = Object.values(all).filter((v) => v !== null).length
     track({ name: 'csat_dx_attempt_saved', props: { ready: Boolean(saved.ready), retake: false, answered: answeredAll } })
     const kind = exams.find((x) => x.id === examId)?.kind
     track({ name: 'csat_goal_sheet_saved', props: { basis, scope, answered: answeredAll, marks_asked: marksAsked, bulk_used: bulkUsed, exam_matches_basis: (kind === 'hak_g1' ? 'g1' : kind === 'hak_g2' ? 'g2' : 'kice3') === basis } })
     dropDraft()
     reload()
-  })
+  }, 'sheet')
   /** 넣어 둔 기록은 그대로 두고 딸린 정보(끝까지 풀었는지 · 표시를 물었는지 · 성적표 점수 · 전에 풀어 본 문항)만 다시 저장한다. 답은 바꾸지 않는다 */
-  const fixMeta = (sessionId: string) => run(async () => { await post({ action: 'record_meta', sessionId, ...metaOf() }); dropDraft(); reload() })
+  const fixMeta = (sessionId: string) => run(async () => { await post({ action: 'record_meta', sessionId, ...metaOf() }); dropDraft(); reload() }, 'sheet')
   const submit = (e: FormEvent) => { e.preventDefault(); setAsk(null); void save() }
   return (
     <form onSubmit={submit} className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="sheet-form">
@@ -574,17 +578,20 @@ function SheetForm({ basis, exams, busy, run, reload }: { basis: Basis; exams: E
           </div>
           <p className="mt-1 text-[var(--t2)]">딸린 정보 = 끝까지 풀었는지 · 찍음 표시를 했는지 · 성적표 점수 · 전에 풀어 본 문항.</p>
         </div>)}
+      {error && <SaveFailed says={error} testid="sheet-error" />}
       <button type="submit" id="sheet-save" className={`${btnMain} mt-4`} disabled={busy} data-testid="sheet-save">응답지 저장</button>
     </form>
   )
 }
 
-function ScoreForm({ busy, run, reload }: { busy: boolean; run: Run; reload: () => void }) {
+export function ScoreForm({ busy, run, reload, error = null }: { busy: boolean; run: Run; reload: () => void; error?: string | null }) {
   const [f, setF] = useState({ examLabel: '', takenAt: '', listening: '', reading: '', total: '', grade: '' })
+  // 같은 내용이면 같은 요청 키(S53) — 연결이 끊겨 결과를 모른 채 다시 눌러도 점수 기록이 두 번 들어가지 않는다(서버가 키로 한 번만 저장)
+  const sent = useRef<{ sig: string; key: string } | null>(null)
   const n = (v: string) => (v === '' ? null : Number(v))
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }))
   return (
-    <form className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="score-form" onSubmit={(e) => { e.preventDefault(); void run(async () => { await post({ action: 'score_record', clientKey: uuid(), examLabel: f.examLabel, takenAt: f.takenAt, listening: n(f.listening), reading: n(f.reading), total: n(f.total), grade: n(f.grade) }); reload() }) }}>
+    <form className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="score-form" onSubmit={(e) => { e.preventDefault(); void run(async () => { await post({ action: 'score_record', clientKey: keyFor(sent, JSON.stringify(f), uuid), examLabel: f.examLabel, takenAt: f.takenAt, listening: n(f.listening), reading: n(f.reading), total: n(f.total), grade: n(f.grade) }); reload() }, 'score') }}>
       <p className="text-[var(--t2)]">답을 모르거나 목록에 없는 시험(사설 모의고사 포함)은 점수만 넣어요. 점수는 「가장 최근 실제 시험」 에만 쓰이고 지도는 채워지지 않아요. 듣기와 독해를 나눠 넣으면 더 정확해요.</p>
       <div className="mt-3 flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1"><span>시험 이름</span><input className={field} value={f.examLabel} onChange={set('examLabel')} maxLength={60} required placeholder="예: 10월 학력평가" data-testid="score-label" /></label>
@@ -595,6 +602,7 @@ function ScoreForm({ busy, run, reload }: { busy: boolean; run: Run; reload: () 
         <label className="flex flex-col gap-1"><span>등급</span><input className={`${field} w-20`} type="number" min="1" max="9" value={f.grade} onChange={set('grade')} data-testid="score-grade" /></label>
         <button type="submit" className={btnMain} disabled={busy} data-testid="score-save">점수 저장</button>
       </div>
+      {error && <SaveFailed says={error} testid="score-error" />}
     </form>
   )
 }

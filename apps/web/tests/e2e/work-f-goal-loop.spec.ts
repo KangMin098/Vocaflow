@@ -311,12 +311,12 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
     await page.getByTestId('sheet-bulk').fill(KEYS['2025'])
     await page.getByTestId('sheet-bulk-fill').click()
     await page.getByTestId('sheet-save').click()
-    await check(L, '내일 날짜의 응답지 — 날짜가 틀렸다고 말한다(E2E-B-3)', async () => {
-      const err = page.getByTestId('goal-error')
+    await check(L, '내일 날짜의 응답지 — 날짜가 틀렸다고 말한다(E2E-B-3)', async () => { // S53: 응답지 저장 실패는 저장 단추 옆(sheet-error)에서 말한다
+      const err = page.getByTestId('sheet-error')
       await expect(err).toBeVisible({ timeout: 30_000 })
       await expect(err).toContainText(/날짜|미래|오늘/)
     })
-    record(L, '(참고) 내일 날짜에 화면이 한 말', true, ((await page.getByTestId('goal-error').textContent().catch(() => '')) ?? '').trim().slice(0, 160))
+    record(L, '(참고) 내일 날짜에 화면이 한 말', true, ((await page.getByTestId('sheet-error').textContent().catch(() => '')) ?? '').trim().slice(0, 160))
     await check(L, '내일 날짜의 응답지는 저장되지 않는다', async () => {
       await page.reload({ waitUntil: 'load' })
       await page.getByTestId('goal-reach').waitFor({ timeout: 180_000 })
