@@ -1,3 +1,4 @@
+- feat(csat-map): 전망 중간 신호 「채울 칸이 두 주기째 줄지 않음」(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL 기본 꺼짐) · fix(csat-goal): 교재 조회 실패가 목표 화면 전체를 지우지 않고 교재 자리만 「다시 불러오기」(S51) · 도달 · 보조 신호 비교 도구 reach-compare · aux-compare
 - feat(csat-map): 학습지도 v5 교재 은행 연결(S25 · 스위치 뒤) — 칸에 맞춘 교재 넣기/빼기 · 주당 꼭지 수 · 「이번 주에 할 것」 · 꼭지 화면(공장 연습 부품 · 은행 함수) · 교재 줄 진행은 꼭지 완료 수 · 정본 `v5-canon-1.11`(칸 상태 · 판정 무변경 · DB 구조 변경 없음)
 # CHANGELOG
 - feat(csat-map): 학습지도 v5 「도달」 의 칸 최소선 안 셋(LONG_B 3 · 스위치 CSAT_MAP_REACH_RULE 기본 꺼짐 · 정본 그대로) — 시험마다 문항이 거의 없는 칸 때문에 도달이 안 나오던 것(긴 평가 고리 36회 중 0) · judgeable = 응답지로 확인할 수 없는 칸을 빼고 말함 · 긴 평가 고리 도구 long-loop.mts · 어휘 vocab_choice → R-VOCAB
