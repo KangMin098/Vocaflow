@@ -564,3 +564,376 @@ test.describe('미검증 메우기(실제 시각)', () => {
     await ctx.close()
   })
 })
+
+// ───────────── 6단계 화면 확인(2026-11-19 · f3) ─────────────
+// 서버는 시험용 중계(work-f-supa-proxy.mjs)를 거쳐 Supabase 에 닿는다 — NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:3160 로 두 단계 모두 띄운다
+// (로그인 쿠키 이름이 주소에 따라 달라서 두 단계가 같은 주소여야 계정을 이어 쓸 수 있다). 스위치 파일이 없으면 중계는 그대로 전달만 한다.
+//   f3p1: 서버 시계 실제−15일 — 고3·수능 계획 세운 학습자 준비(B-W1 재검수용) · 고2 키보드 한 바퀴(첫 꼭지 끝까지 · 학습지도로 돌아오기)
+//   f3p2: 실제 시각 — B-W1 재검수(중계 스위치) · 고2 키보드 2주 점검 · 꼭지 상호작용(390 · 1440 키보드) · 사람 속도로 돌아온 뒤 남은 꼭지 수
+//   WORKF_PROXY_FLAG(스위치 파일) · WORKF_PROXY_LOG(막은 요청 기록)는 중계와 같은 경로를 준다.
+const PROXY_FLAG = process.env.WORKF_PROXY_FLAG || ''
+const PROXY_LOG = process.env.WORKF_PROXY_LOG || ''
+const flagOn = (mode: 'drop' | '500') => { if (PROXY_FLAG) fs.writeFileSync(PROXY_FLAG, mode) }
+const flagOff = () => { if (PROXY_FLAG && fs.existsSync(PROXY_FLAG)) fs.unlinkSync(PROXY_FLAG) }
+const blockedCount = () => (PROXY_LOG && fs.existsSync(PROXY_LOG) ? fs.readFileSync(PROXY_LOG, 'utf8').split('\n').filter(Boolean).length : 0)
+const f3State = (name: string) => path.join(DIR, 'state', `f3-${name}.json`)
+
+/** 키보드 걷기 도구 — Tab 수 · 누르기 전 초점 표시 · 단계별 성공/막힘을 모은다 */
+function keyboardWalker(page: Page, tag: string) {
+  const hops: Record<string, unknown>[] = []
+  const steps: Record<string, unknown>[] = []
+  let last = '(시작 전)'
+  const tk = async (ids: string | string[], max = 200): Promise<string> => {
+    const want = Array.isArray(ids) ? ids : [ids]
+    for (let i = 0; i <= max; i++) {
+      const at = await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute('data-testid') ?? null)
+      if (at && want.includes(at)) { hops.push({ to: at, tabs: i, ring: await focusRing(page) }); return at }
+      await page.keyboard.press('Tab')
+    }
+    throw new Error(`Tab ${max}번으로 ${want.join(' / ')} 에 닿지 못했다`)
+  }
+  const tsel = async (name: string, test: (el: { tag: string; role: string | null; text: string; testid: string | null }) => boolean, max = 300) => {
+    let tabs = 0
+    for (; tabs <= max; tabs++) {
+      const el = await page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return a ? { tag: a.tagName.toLowerCase(), role: a.getAttribute('role'), text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 60), testid: a.getAttribute('data-testid') } : null })
+      if (el && test(el)) { hops.push({ to: name, tabs, ring: await focusRing(page) }); return }
+      await page.keyboard.press('Tab')
+    }
+    throw new Error(`Tab ${max}번으로 「${name}」 에 닿지 못했다`)
+  }
+  const step = async (name: string, fn: () => Promise<void>) => {
+    try {
+      await fn()
+      steps.push({ step: name, ok: true })
+      last = name
+      console.log(`[walk] ${tag} 키보드 · ${name} · 됨`)
+      return true
+    } catch (e) {
+      const msg = (e instanceof Error ? e.message : String(e)).split(/\r?\n/)[0].slice(0, 200)
+      steps.push({ step: name, ok: false, msg, ring: await focusRing(page).catch(() => null) })
+      console.log(`[walk] ${tag} 키보드 · ${name} · 막힘 — ${msg}`)
+      await page.screenshot({ path: path.join(SHOTS, `${tag}-kbd-blocked-${name.replace(/[^a-z0-9-]/gi, '_').slice(0, 30)}.png`) }).catch(() => {})
+      return false
+    }
+  }
+  return { tk, tsel, step, hops, steps, last: () => last }
+}
+
+/** 꼭지 한 문항을 키보드로 — 선지(Space) → 제출(Enter) → 다음/마치기(Enter) */
+async function kbdLessonItem(page: Page, k: ReturnType<typeof keyboardWalker>, n: number) {
+  await k.tsel(`문항 ${n} 선지`, (e) => e.role === 'radio')
+  await page.keyboard.press('Space')
+  await expect(page.locator('[role="radio"][aria-checked="true"]')).toHaveCount(1)
+  await k.tsel(`문항 ${n} 제출`, (e) => e.tag === 'button' && e.text === '제출', 60)
+  await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: /^(다음|마치기)/ }).first().waitFor({ timeout: 60_000 })
+  await k.tsel(`문항 ${n} 다음`, (e) => e.tag === 'button' && /^(다음|마치기)/.test(e.text), 200)
+  await page.keyboard.press('Enter')
+}
+
+test.describe('6단계 1 — 서버 시계 실제−15일(f3p1)', () => {
+  test.skip(PHASE !== 'f3p1', 'WORKF_WALK_PHASE=f3p1 로 중계 · 시계를 옮긴 서버에서만 돈다(건너뜀은 통과가 아니다)')
+
+  test('F3 준비 — 고3·수능 계획을 세운 학습자(B-W1 재검수용)', async ({ browser }) => {
+    await firstWalk(browser, 'kice3')
+  })
+
+  test('F3 고2 키보드 — 기준 → 응답지 → 목표 → 계획 → 첫 꼭지 두 문항 → 학습지도로 돌아오기', async ({ browser }) => {
+    const acc = await freshAccount(browser, 'wf-f3-g2kbd')
+    console.log(`[walk] 고2 키보드 합성 계정 ${acc.email}`)
+    const ctx = await browser.newContext({ storageState: acc.storageState, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/api/analytics/')) errors.push(`${r.status()} ${new URL(r.url()).pathname}`) })
+    await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+    await settle(page)
+    const k = keyboardWalker(page, 'g2')
+    await page.locator('body').click({ position: { x: 1, y: 1 } }) // 마우스는 시작점(문서 맨 앞) 한 번만
+    let ok = await k.step('기준 고2', async () => { await k.tk(['basis-g1', 'basis-g2', 'basis-kice3']); for (let i = 0; i < 4 && !(await page.getByTestId('basis-g2').isChecked()); i++) await page.keyboard.press('ArrowDown'); await expect(page.getByTestId('basis-g2')).toBeChecked(); await k.tk('basis-save'); await reloadAfter(page, () => page.keyboard.press('Enter')) })
+    if (ok) ok = await k.step('응답지', async () => {
+      await k.tk('open-sheet', 400); await page.keyboard.press('Enter'); await page.getByTestId('sheet-exam').waitFor()
+      await k.tk('sheet-exam'); await arrowSelect(page, 'sheet-exam', 'H2603G2', 300)
+      await k.tk('sheet-date'); expect(await typeDate(page, 'sheet-date', daysAgo(20)), '날짜를 키보드로 넣지 못함').toBe(true)
+      const at = await k.tk(['sheet-finished-yes', 'sheet-finished-no']); if (at === 'sheet-finished-no') await page.keyboard.press('ArrowUp'); await page.keyboard.press('Space')
+      await k.tk('sheet-1-1', 400)
+      for (const d of sheetOf(keyOf('H2603G2'), CFG.g2.wrong)) { await page.keyboard.press(d, { delay: 30 }); await page.waitForTimeout(30) }
+      await expect(page.getByTestId('sheet-progress')).toHaveText('45문항 중 45문항에 답을 넣었어요.')
+      await k.tk('sheet-save', 600); await reloadAfter(page, () => page.keyboard.press('Enter'))
+    })
+    if (ok) ok = await k.step('목표', async () => {
+      await k.tk('goal-grade', 400); await arrowSelect(page, 'goal-grade', '2')
+      await k.tk('goal-date'); expect(await typeDate(page, 'goal-date', inMonths(5)), '목표일을 키보드로 넣지 못함').toBe(true)
+      await k.tk('goal-hours'); await page.keyboard.type('6')
+      await k.tk('goal-save'); await reloadAfter(page, () => page.keyboard.press('Enter'))
+    })
+    let bankCell: string | null = null
+    if (ok) for (const c of await page.getByTestId('plan-line').evaluateAll((els) => els.map((e) => e.getAttribute('data-cell') ?? ''))) if (!bankCell && (await page.getByTestId(`plan-material-${c}`).getByTestId('bank-offer').count().catch(() => 0)) > 0) bankCell = c
+    if (ok && bankCell) ok = await k.step('교재 넣기 · 계획 시작', async () => {
+      await k.tk(`plan-product-add-${bankCell}`, 3000); await page.keyboard.press('Enter'); await expect(page.getByTestId(`plan-lessons-${bankCell}`)).toBeVisible()
+      await k.tk('plan-save', 3000); await page.keyboard.press('Enter'); await expect(page.getByTestId('goal-notice')).toContainText('계획을 저장했어요', { timeout: 120_000 })
+      await page.reload({ waitUntil: 'load' }); await settle(page); await page.locator('body').click({ position: { x: 1, y: 1 } })
+    })
+    if (ok) ok = await k.step('풀기', async () => { await k.tk('week-lesson-open', 3000); await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), page.keyboard.press('Enter')]); await page.getByRole('radio').first().waitFor({ timeout: 180_000 }) })
+    if (ok) ok = await k.step('꼭지 1번', async () => { await page.locator('body').click({ position: { x: 1, y: 1 } }); await kbdLessonItem(page, k, 1) })
+    if (ok) ok = await k.step('꼭지 2번 · 마치기', async () => { await kbdLessonItem(page, k, 2); await expect(page.getByTestId('bank-lesson-finished')).toBeVisible({ timeout: 60_000 }) })
+    if (ok) ok = await k.step('학습지도로 돌아가기', async () => { await k.tsel('학습지도로 돌아가기', (e) => e.tag === 'a' && e.text.includes('학습지도로 돌아가기'), 60); await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.keyboard.press('Enter')]); await settle(page) })
+    await page.screenshot({ path: path.join(SHOTS, 'g2kbd-p1-last.png') })
+    fs.mkdirSync(path.dirname(f3State('g2kbd')), { recursive: true })
+    fs.writeFileSync(f3State('g2kbd'), JSON.stringify({ email: acc.email, storage: acc.storageState, bankCell }))
+    writeLine({ phase: PHASE, id: 'g2-keyboard-p1', email: acc.email, bankCell, lastKeyboardPoint: k.last(), steps: k.steps, hops: k.hops, errors })
+    await ctx.close()
+  })
+})
+
+test.describe('6단계 2 — 실제 시각(f3p2)', () => {
+  test.skip(PHASE !== 'f3p2', 'WORKF_WALK_PHASE=f3p2 로 중계를 거치는 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
+
+  test('F3-1 B-W1 재검수 — 교재 조회만 실패해도 학습지도가 남고, 다시 불러오기로 돌아오는가(1440)', async ({ browser }) => {
+    expect(PROXY_FLAG, 'WORKF_PROXY_FLAG(중계 스위치 파일)를 준다').not.toBe('')
+    const st = JSON.parse(fs.readFileSync(statePath('kice3'), 'utf8')) as { email: string; storage: Storage; bankCell: string | null }
+    console.log(`[walk] B-W1 이어 쓰는 합성 계정 ${st.email} · 넣은 교재 칸 ${st.bankCell}`)
+    const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    const out: Record<string, unknown> = { phase: PHASE, id: 'bw1', email: st.email, bankCell: st.bankCell }
+    const blocked0 = blockedCount()
+    flagOn('drop')
+    try {
+      await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+      await page.getByTestId('goal-reach').or(page.getByRole('heading', { name: '기록을 불러오지 못했어요' })).first().waitFor({ timeout: 180_000 })
+      out.wholePageFailed = await page.getByRole('heading', { name: '기록을 불러오지 못했어요' }).isVisible().catch(() => false)
+      out.blockedOnLoad = blockedCount() - blocked0
+      const seen = async (id: string) => (await page.getByTestId(id).count()) > 0 && (await page.getByTestId(id).first().isVisible().catch(() => false))
+      out.remains = { cellMap: await seen('cell-map'), gap: await seen('gap'), plan: await seen('plan'), checkpoints: await seen('checkpoints'), nextStep: await page.getByTestId('next-step').getAttribute('data-key').catch(() => null) }
+      out.failedBox = { box: await seen('bank-failed'), reload: await seen('bank-reload'), weekFailed: await seen('week-bank-failed'), gapFailed: await page.getByTestId('gap-bank-failed').count(), text: ((await page.getByTestId('bank-failed').textContent().catch(() => '')) ?? '').trim().slice(0, 200) }
+      if (st.bankCell) out.pickedTitleKept = ((await page.getByTestId(`plan-material-${st.bankCell}`).textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 160)
+      await page.screenshot({ path: path.join(SHOTS, 'bw1-failed-top.png') })
+      await page.screenshot({ path: path.join(SHOTS, 'bw1-failed-full.png'), fullPage: true })
+      try { out.axe = await axeViolations(page, '[data-testid="bank-failed"]') } catch (e) { out.axe = [`axe 실패: ${String(e).slice(0, 80)}`] }
+      // 키보드로 「교재 다시 불러오기」 에 닿는가 — 문서 맨 앞에서 Tab 만
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      const k = keyboardWalker(page, 'bw1')
+      out.keyboardReach = await k.step('교재 다시 불러오기에 닿기', async () => { await k.tk('bank-reload', 400) })
+      out.reloadHop = k.hops[k.hops.length - 1] ?? null
+      // 아직 실패 중에 누른다(이번에는 500) — 다시 실패한 한 줄
+      flagOn('500')
+      await page.keyboard.press('Enter')
+      await page.getByTestId('bank-failed-again').waitFor({ timeout: 60_000 }).catch(() => {})
+      out.againLine = ((await page.getByTestId('bank-failed-again').textContent().catch(() => '')) ?? '').trim()
+      await page.screenshot({ path: path.join(SHOTS, 'bw1-failed-again.png') })
+      // 회복시킨 뒤 다시 누른다(키보드 Enter) — 교재가 돌아오는가
+      flagOff()
+      await page.getByTestId('bank-reload').focus()
+      await page.keyboard.press('Enter')
+      await expect(page.getByTestId('bank-failed')).toHaveCount(0, { timeout: 120_000 }).catch(() => {})
+      out.recovered = { failedGone: (await page.getByTestId('bank-failed').count()) === 0, offers: await page.getByTestId('bank-offer').count(), weekTasks: await seen('week-tasks'), weekPaused: await seen('week-paused'), pickedTitle: st.bankCell ? ((await page.getByTestId(`plan-material-${st.bankCell}`).textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 120) : null, focusAfter: await focusRing(page) }
+      await page.screenshot({ path: path.join(SHOTS, 'bw1-recovered-top.png') })
+      out.blockedTotal = blockedCount() - blocked0
+    } finally {
+      flagOff()
+    }
+    out.errors = errors
+    writeLine(out)
+    console.log(`[walk] B-W1 ${JSON.stringify(out).slice(0, 900)}`)
+    await ctx.close()
+  })
+
+  test('F3-2 고2 키보드 — 2주 점검 → 이번 주에 할 것 → 다음 꼭지 열기', async ({ browser }) => {
+    const st = JSON.parse(fs.readFileSync(f3State('g2kbd'), 'utf8')) as { email: string; storage: Storage }
+    console.log(`[walk] 고2 키보드 이어 쓰는 계정 ${st.email}`)
+    const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+    await settle(page)
+    const k = keyboardWalker(page, 'g2p2')
+    const before = { next: await page.getByTestId('next-step').getAttribute('data-key').catch(() => null), checkpoints: await page.getByTestId('checkpoint').count() }
+    await page.locator('body').click({ position: { x: 1, y: 1 } })
+    let ok = await k.step('다음에 할 것 링크', async () => { await k.tk('next-step-link', 60); await page.keyboard.press('Enter'); await page.waitForTimeout(500) })
+    // 링크로 옮긴 뒤 초점이 점검 구역에 가는가(아니면 다시 문서 처음부터 Tab)
+    const afterLink = await focusRing(page)
+    if (ok) ok = await k.step('모으는 중인 칸 모두 이어 가기', async () => {
+      const id = await k.tk(['keep-all-collecting', ...(await page.locator('[data-testid^="ack-"]').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid') ?? '')))], 3000)
+      await page.keyboard.press('Enter')
+      await expect(page.getByTestId('goal-notice')).toBeVisible({ timeout: 240_000 })
+      void id
+    })
+    if (ok) { await page.reload({ waitUntil: 'load' }); await settle(page); await page.locator('body').click({ position: { x: 1, y: 1 } }) }
+    const mid = { next: await page.getByTestId('next-step').getAttribute('data-key').catch(() => null), checkpoints: await page.getByTestId('checkpoint').count(), weekTasks: await page.getByTestId('week-tasks').isVisible().catch(() => false) }
+    // 아직 남은 점검이 있으면 하나씩(제안 첫 단추) 키보드로
+    for (let i = 0; ok && i < 15 && (await page.getByTestId('checkpoint').count()) > 0; i++) {
+      ok = await k.step(`점검 하나 고르기 ${i + 1}`, async () => {
+        await k.tsel('점검 제안 단추', (e) => e.tag === 'button' && !!e.testid && /^(propose-|ack-)/.test(e.testid), 3000)
+        await page.keyboard.press('Enter')
+        await expect(page.getByTestId('goal-notice')).toBeVisible({ timeout: 60_000 })
+        await page.reload({ waitUntil: 'load' }); await settle(page); await page.locator('body').click({ position: { x: 1, y: 1 } })
+      })
+    }
+    if (ok) ok = await k.step('다음 꼭지 풀기', async () => { await k.tk('week-lesson-open', 3000); await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), page.keyboard.press('Enter')]); await page.getByRole('radio').first().waitFor({ timeout: 180_000 }) })
+    await page.screenshot({ path: path.join(SHOTS, 'g2kbd-p2-last.png') })
+    writeLine({ phase: PHASE, id: 'g2-keyboard-p2', email: st.email, before, afterLink, mid, lastKeyboardPoint: k.last(), steps: k.steps, hops: k.hops })
+    await ctx.close()
+  })
+
+  test('F3-3 꼭지 상호작용 — 본문 문장 짚기 · 다른 선지 하나와 견주어 보기(390 마우스 · 1440 키보드)', async ({ browser }) => {
+    const acc = await freshAccount(browser, 'wf-f3-inter')
+    console.log(`[walk] 꼭지 상호작용 합성 계정 ${acc.email}`)
+    const l = LESSONS.find((x) => x.key === 'summary-g1-4f25e2c5')!
+    const ctx = await browser.newContext({ storageState: acc.storageState, viewport: NARROW, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    await page.goto(`/csat/goal/lesson/${l.product}/${l.lesson}`, { waitUntil: 'load', timeout: 180_000 })
+    await page.getByRole('radio').first().waitFor({ timeout: 180_000 })
+    const shot = async (name: string) => { await page.screenshot({ path: path.join(SHOTS, `inter-${name}.png`), fullPage: true }) }
+    const state = async () => ({
+      evidence: await page.getByTestId('meaning-evidence').isVisible().catch(() => false),
+      pickedCompare: await page.getByTestId('meaning-evidence-compare').isVisible().catch(() => false),
+      compareToggle: await page.getByTestId('meaning-compare-toggle').isVisible().catch(() => false),
+      compareTask: await page.getByTestId('meaning-compare-task').isVisible().catch(() => false),
+      compareResult: await page.getByTestId('meaning-compare-result').isVisible().catch(() => false),
+      after: ((await page.getByTestId('meaning-compare').innerText().catch(() => '')) ?? '').replace(/\s+/g, ' ').slice(-400),
+      overflowX: await overflowX(page),
+    })
+    // 390 · 마우스 — 1번 문항: 오답(첫 보기) → 본문 문장 짚기 → 견주기
+    await page.getByRole('radio').first().click(); await page.getByRole('button', { name: '제출' }).click()
+    await page.getByTestId('meaning-evidence').waitFor({ timeout: 60_000 }).catch(() => {})
+    const m: Record<string, unknown> = { s0: await state() }
+    await shot('390-1-feedback')
+    await page.getByTestId('meaning-evidence-list').locator('button').nth(1).click()
+    m.s1 = await state(); await shot('390-2-evidence-picked')
+    await page.getByTestId('meaning-compare-toggle').click()
+    m.s2 = await state(); await shot('390-3-compare-open')
+    await page.locator('[aria-label="견줄 선택지"] button').first().click()
+    m.s3 = await state()
+    await page.getByTestId('meaning-compare-list').locator('button').nth(2).click()
+    m.s4 = await state(); await shot('390-4-compare-result')
+    try { m.axe = await axeViolations(page, '[data-testid="meaning-evidence"], [data-testid="meaning-compare"]') } catch (e) { m.axe = [`axe 실패: ${String(e).slice(0, 80)}`] }
+    // 1440 · 키보드 — 2번 문항
+    await page.getByRole('button', { name: /^(다음|마치기)/ }).first().click()
+    await page.setViewportSize(WIDE)
+    await page.getByRole('radio').first().waitFor({ timeout: 60_000 })
+    const k = keyboardWalker(page, 'inter')
+    await page.locator('body').click({ position: { x: 1, y: 1 } })
+    let ok = await k.step('2번 선지 · 제출', async () => {
+      await k.tsel('선지', (e) => e.role === 'radio'); await page.keyboard.press('Space')
+      await k.tsel('제출', (e) => e.tag === 'button' && e.text === '제출', 60); await page.keyboard.press('Enter')
+      await page.getByTestId('meaning-evidence').waitFor({ timeout: 60_000 })
+    })
+    const kb: Record<string, unknown> = {}
+    if (ok) ok = await k.step('본문 문장 짚기(Enter)', async () => {
+      let tabs = 0
+      for (; tabs < 200; tabs++) { if (await page.evaluate(() => !!document.activeElement?.closest('[data-testid="meaning-evidence-list"]'))) break; await page.keyboard.press('Tab') }
+      k.hops.push({ to: '근거 문장 후보(첫 문장)', tabs, ring: await focusRing(page) })
+      await page.keyboard.press('Enter'); await expect(page.getByTestId('meaning-evidence-compare')).toBeVisible()
+    })
+    kb.afterPick = await state()
+    if (ok) ok = await k.step('견주어 보기 열기', async () => { await k.tk('meaning-compare-toggle', 200); await page.keyboard.press('Enter'); await expect(page.locator('[aria-label="견줄 선택지"]')).toBeVisible() })
+    if (ok) ok = await k.step('견줄 선택지 고르기', async () => { await page.keyboard.press('Tab'); await page.keyboard.press('Enter'); await expect(page.getByTestId('meaning-compare-task')).toBeVisible() })
+    if (ok) ok = await k.step('견주기 근거 문장 고르기', async () => {
+      // 견주기 목록의 첫 문장까지 Tab
+      for (let i = 0; i < 40; i++) { if (await page.evaluate(() => !!document.activeElement?.closest('[data-testid="meaning-compare-list"]'))) break; await page.keyboard.press('Tab') }
+      await page.keyboard.press('Enter'); await expect(page.getByTestId('meaning-compare-result')).toBeVisible()
+    })
+    kb.afterCompare = await state()
+    await page.screenshot({ path: path.join(SHOTS, 'inter-1440-kbd-compare-result.png'), fullPage: true })
+    writeLine({ phase: PHASE, id: 'interaction', email: acc.email, mouse390: m, keyboard1440: { steps: k.steps, hops: k.hops, ...kb, last: k.last() }, errors })
+    await ctx.close()
+  })
+
+  test('F3-4 사람 속도로 꼭지를 풀고 돌아왔을 때 남은 꼭지 수(B-W20)', async ({ browser }) => {
+    test.setTimeout(1_200_000)
+    const acc = await freshAccount(browser, 'wf-f3-speed')
+    console.log(`[walk] 사람 속도 합성 계정 ${acc.email}`)
+    const w = await openWalk(browser, 'kice3', acc.storageState)
+    const { page } = w
+    await page.setViewportSize(WIDE)
+    // 준비(마우스) — 고3·수능 · 응답지 · 목표 · 교재 넣기 · 계획 시작
+    await page.getByTestId('basis-kice3').check(); await reloadAfter(page, () => page.getByTestId('basis-save').click())
+    await page.getByTestId('open-sheet').click(); await page.getByTestId('sheet-exam').selectOption('2024'); await page.getByTestId('sheet-date').fill(daysAgo(20)); await page.getByTestId('sheet-finished-yes').check()
+    await page.getByTestId('sheet-bulk').fill(sheetOf(keyOf('2024'), CFG.kice3.wrong)); await page.getByTestId('sheet-bulk-fill').click()
+    await reloadAfter(page, () => page.getByTestId('sheet-save').click())
+    await page.getByTestId('goal-grade').selectOption('2'); await page.getByTestId('goal-date').fill(inMonths(5)); await page.getByTestId('goal-hours').fill('6')
+    await reloadAfter(page, () => page.getByTestId('goal-save').click())
+    let bankCell: string | null = null
+    for (const c of await page.getByTestId('plan-line').evaluateAll((els) => els.map((e) => e.getAttribute('data-cell') ?? ''))) if (!bankCell && (await page.getByTestId(`plan-material-${c}`).getByTestId('bank-offer').count().catch(() => 0)) > 0) bankCell = c
+    await page.getByTestId(`plan-product-add-${bankCell}`).first().click()
+    await page.getByTestId('plan-save').click(); await expect(page.getByTestId('goal-notice')).toContainText('계획을 저장했어요', { timeout: 120_000 })
+    await page.reload({ waitUntil: 'load' }); await settle(page)
+    const read = async () => ({ next: ((await page.getByTestId('next-step').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 120), week: ((await page.getByTestId('week-tasks').locator('[data-kind="bank"]').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 140) })
+    const rows: Record<string, unknown>[] = [{ when: '시작', ...(await read()) }]
+    /** 꼭지 하나 — 각 동작 사이에 pause 밀리초를 쉰다. 학습지도 → 꼭지(Link) → 학습지도(Link) 의 걸린 시간을 남긴다 */
+    const lesson = async (label: string, pause: number) => {
+      const t0 = realNow().getTime()
+      await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), page.getByTestId('week-lesson-open').first().click()])
+      await page.getByRole('radio').first().waitFor({ timeout: 180_000 })
+      for (let i = 0; i < 2; i++) {
+        await page.waitForTimeout(pause); await page.getByRole('radio').first().click()
+        await page.waitForTimeout(pause); await page.getByRole('button', { name: '제출' }).click()
+        await page.getByRole('button', { name: /^(다음|마치기)/ }).first().waitFor({ timeout: 60_000 })
+        await page.waitForTimeout(pause); await page.getByRole('button', { name: /^(다음|마치기)/ }).first().click()
+      }
+      await page.getByTestId('bank-lesson-finished').waitFor({ timeout: 60_000 })
+      await page.waitForTimeout(pause)
+      await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.getByRole('link', { name: '학습지도로 돌아가기' }).click()])
+      await page.getByTestId('goal-reach').waitFor({ timeout: 180_000 })
+      const seconds = Math.round((realNow().getTime() - t0) / 1000)
+      rows.push({ when: `${label} — 돌아온 직후(Link · 꼭지 ${seconds}초)`, ...(await read()) })
+      await page.screenshot({ path: path.join(SHOTS, `speed-${label}-back.png`) })
+      await page.reload({ waitUntil: 'load' }); await settle(page)
+      rows.push({ when: `${label} — 새로 고친 뒤`, ...(await read()) })
+    }
+    // A: 동작마다 2초(꼭지 전체 30초 안쪽 — Next 라우터 캐시의 동적 화면 유지 30초 안) · B: 동작마다 15초(1분 넘게 — 사람이 읽고 푸는 쪽)
+    await lesson('A-동작마다2초', 2_000)
+    await lesson('B-동작마다15초', 15_000)
+    writeLine({ phase: PHASE, id: 'speed', email: acc.email, bankCell, rows })
+    console.log(`[walk] 사람 속도 ${JSON.stringify(rows)}`)
+    await w.close()
+  })
+})
+
+test.describe('6단계 2 덧 — 열린 교재 줄의 이름(f3p2)', () => {
+  test.skip(PHASE !== 'f3p2', 'WORKF_WALK_PHASE=f3p2 로 중계를 거치는 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
+  // F3-1 의 계정은 2주가 지나 교재 줄이 닫혀(점검 대기) 계획 표에 그 줄이 없다 — 계획을 막 세운(교재 줄이 열린) 학습자로 「넣은 교재 이름」 만 따로 본다
+  test('F3-1b B-W1 — 교재 조회가 실패해도 이미 넣은 교재 이름이 계획 줄에 남는가(1440)', async ({ browser }) => {
+    expect(PROXY_FLAG, 'WORKF_PROXY_FLAG(중계 스위치 파일)를 준다').not.toBe('')
+    const acc = await freshAccount(browser, 'wf-f3-bw1b')
+    console.log(`[walk] B-W1(열린 줄) 합성 계정 ${acc.email}`)
+    const w = await openWalk(browser, 'kice3', acc.storageState)
+    const { page } = w
+    await page.setViewportSize(WIDE)
+    await page.getByTestId('basis-kice3').check(); await reloadAfter(page, () => page.getByTestId('basis-save').click())
+    await page.getByTestId('open-sheet').click(); await page.getByTestId('sheet-exam').selectOption('2024'); await page.getByTestId('sheet-date').fill(daysAgo(20)); await page.getByTestId('sheet-finished-yes').check()
+    await page.getByTestId('sheet-bulk').fill(sheetOf(keyOf('2024'), CFG.kice3.wrong)); await page.getByTestId('sheet-bulk-fill').click()
+    await reloadAfter(page, () => page.getByTestId('sheet-save').click())
+    await page.getByTestId('goal-grade').selectOption('2'); await page.getByTestId('goal-date').fill(inMonths(5)); await page.getByTestId('goal-hours').fill('6')
+    await reloadAfter(page, () => page.getByTestId('goal-save').click())
+    let bankCell: string | null = null
+    for (const c of await page.getByTestId('plan-line').evaluateAll((els) => els.map((e) => e.getAttribute('data-cell') ?? ''))) if (!bankCell && (await page.getByTestId(`plan-material-${c}`).getByTestId('bank-offer').count().catch(() => 0)) > 0) bankCell = c
+    const title = ((await page.getByTestId(`plan-material-${bankCell}`).getByTestId('bank-offer').first().textContent()) ?? '').split(' — ')[0].trim()
+    await page.getByTestId(`plan-product-add-${bankCell}`).first().click()
+    await page.getByTestId('plan-save').click(); await expect(page.getByTestId('goal-notice')).toContainText('계획을 저장했어요', { timeout: 120_000 })
+    const out: Record<string, unknown> = { phase: PHASE, id: 'bw1-open-line', email: acc.email, bankCell, title }
+    flagOn('drop')
+    try {
+      await page.reload({ waitUntil: 'load' }); await settle(page)
+      const line = page.locator(`[data-testid="plan-line"][data-cell="${bankCell}"]`)
+      out.failedBox = await page.getByTestId('bank-failed').isVisible().catch(() => false)
+      out.lineText = ((await line.textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 300)
+      out.titleKept = title ? (out.lineText as string).includes(title.slice(0, 12)) : null
+      out.weekFailed = await page.getByTestId('week-bank-failed').isVisible().catch(() => false)
+      await line.screenshot({ path: path.join(SHOTS, 'bw1b-failed-plan-line.png') }).catch(() => {})
+      await page.getByTestId('plan').screenshot({ path: path.join(SHOTS, 'bw1b-failed-plan.png') }).catch(() => {})
+    } finally {
+      flagOff()
+    }
+    writeLine(out)
+    console.log(`[walk] B-W1(열린 줄) ${JSON.stringify(out).slice(0, 700)}`)
+    await w.close()
+  })
+})
