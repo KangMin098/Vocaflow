@@ -32,7 +32,7 @@ import { loadCurrentBasis } from '@/lib/csat/map/v5/load'
 import { failure, learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { CheckInputError, loadShortChecksView, skipCheck, startCheck, submitCheck } from '@/lib/csat/map/v5/check-server'
 import { isV5 } from '@/lib/csat/map/v5/engine'
-import { BankInputError, bankClient, lessonFinish, lessonGrade, lessonStart, loadBankView } from '@/lib/csat/map/v5/bank-server'
+import { BankInputError, bankClient, lessonFinish, lessonGrade, lessonStart, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { Basis } from '@/lib/csat/map/v5/definition'
 import { basicsImpactOf, chooseAfterCheck, chooseBasis, chooseCheckMethod, precheckSheet, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
@@ -40,9 +40,9 @@ import { basicsImpactOf, chooseAfterCheck, chooseBasis, chooseCheckMethod, prech
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-/** 화면의 교재 부분 — 계획 단계에서만 읽는다 */
+/** 화면의 교재 부분 — 계획 단계에서만 읽는다. 교재 읽기만 실패하면 저장 · 목표 응답은 그대로 내고 교재는 failed 로(S51 · 저장은 이미 끝났다) */
 async function bankOf(view: GoalReachView | undefined, basis: Basis) {
-  return view?.stage === 'ready' ? loadBankView(await bankClient(), basis, view) : null
+  return view?.stage === 'ready' ? loadBankViewSafe(await bankClient(), basis, view) : null
 }
 const needSession = async () => { const db = await bankClient(); if (!db) throw new BankInputError('로그인 정보를 확인하지 못했어요'); return db }
 

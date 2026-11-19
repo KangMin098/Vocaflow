@@ -57,6 +57,17 @@ async function post(body: Record<string, unknown>, url = '/api/csat/goal-reach',
   return json
 }
 
+/** 교재만 다시 읽기(S51) — 화면 읽기 API 를 다시 불러 교재 부분만 가져온다. 연결 실패 · 오류 응답 · 교재 읽기 또 실패면 null(화면은 실패 말을 그대로 둔다) */
+export async function bankAgain(get: typeof fetch = fetch): Promise<BankView | null> {
+  try {
+    const res = await get('/api/csat/goal-reach', { cache: 'no-store' })
+    const json = (await res.json().catch(() => ({}))) as { bank?: BankView | null }
+    return res.ok && json.bank && !json.bank.failed ? json.bank : null
+  } catch {
+    return null
+  }
+}
+
 interface ExamOption { id: string; label: string; kind: ExamKind; year: number }
 interface Props {
   initial: GoalReachView
@@ -99,6 +110,13 @@ export function GoalReachScreen(props: Props) {
     try { await fn() } catch (e) { setError(e instanceof Error ? e.message : '저장하지 못했어요') } finally { setBusy(false) }
   }, [])
   const reload = useCallback(() => { window.location.reload() }, [])
+  // 교재만 다시 읽는다(S51) — 목표 · 계획 · 기록은 그대로 두고 화면의 교재 부분만 바꾼다. 다시 실패하면 교재 자리의 말이 그대로 남는다
+  const [bankRetry, setBankRetry] = useState<'idle' | 'loading' | 'again'>('idle')
+  const reloadBank = useCallback(async () => {
+    setBankRetry('loading')
+    const again = await bankAgain()
+    if (again) { setBank(again); setBankRetry('idle') } else setBankRetry('again')
+  }, [])
   const chooseBasis = (basis: Basis, fromSuggestion = false) => run(async () => {
     await post({ action: 'basis', clientKey: uuid(), basis, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) })
     track({ name: 'csat_goal_basis_chosen', props: { basis, first: !props.basis.chosen, from_suggestion: fromSuggestion } })
@@ -193,6 +211,7 @@ export function GoalReachScreen(props: Props) {
         <>
           <Current view={view} goal={props.goal} />
           <MapTable view={view} sessions={props.sessions} exams={props.exams} />
+          {bank?.failed && <BankFailed retry={bankRetry} onRetry={reloadBank} />}
           <GapList view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
             <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
@@ -742,7 +761,7 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
                       </>)}</dd>
                     </>)}
                     <dt className="text-[var(--t2)]">방법</dt><dd>{gd.basicMethod}</dd>
-                    <dt className="text-[var(--t2)]">교재</dt><dd data-testid="guidance-textbook"><GapTextbook cell={g.cell} offers={bank?.offers[g.cell] ?? []} mix={bank?.mix?.[g.cell] ?? null} rule={ruleOf(view, bank)} pick={view.lines.find((l) => l.cell === g.cell && !l.closed)?.product ?? null} /></dd>
+                    <dt className="text-[var(--t2)]">교재</dt><dd data-testid="guidance-textbook">{bank?.failed && !view.lines.some((l) => l.cell === g.cell && !l.closed && l.product) ? <span data-testid="gap-bank-failed">{BANK_FAILED_SHORT}</span> : <GapTextbook cell={g.cell} offers={bank?.offers[g.cell] ?? []} mix={bank?.mix?.[g.cell] ?? null} rule={ruleOf(view, bank)} pick={view.lines.find((l) => l.cell === g.cell && !l.closed)?.product ?? null} />}</dd>
                     {offersShortCheck(gd) && (<><dt className="text-[var(--t2)]">짧은 확인(5~10분 · 시험 아님)</dt><dd><ShortCheck cell={g.cell} live={checksAvailable} busy={busy} onStart={onStart} onSkip={onSkip} /></dd></>)}
                   </dl>)}
               </li>) })}</ol>)}
@@ -768,7 +787,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
   return (
     <section className={`${box} mt-6`} aria-labelledby="plan-h" data-testid="plan">
       <h2 id="plan-h" className="text-lg font-semibold">계획</h2>
-      {bank?.week ? <WeekTasks tasks={bank.week} offers={bank.offers} /> : <WeekPaused view={view} lessons={bank?.lessons ?? {}} />}
+      {bank?.failed ? <p className="mt-3" data-testid="week-bank-failed">이번 주에 할 교재 꼭지는 교재를 다시 불러오면 보여요 — 위의 「교재 다시 불러오기」 를 눌러요.</p> : bank?.week ? <WeekTasks tasks={bank.week} offers={bank.offers} /> : <WeekPaused view={view} lessons={bank?.lessons ?? {}} />}
       <p className="mt-1 text-[var(--t2)]">분량은 예측이 아니라 계획을 짜려고 정한 시작값이에요(한 칸에 주당 {BASELINE.itemsPerWeek}문항 · {BASELINE.weeksPerCell}주 뒤 점검에서 시작). 연습은 앱 밖에서 해요.{anyBank ? ' 교재를 놓은 줄은 그 교재의 꼭지를 앱에서 풀어요.' : ''} 방법과 분량은 바꿀 수 있고, 고른 대로 계획해요.{hasPlan ? ' 저장한 계획은 내가 고치기 전에는 바뀌지 않아요 — 응답지를 넣거나 주가 바뀌어도 그대로예요.' : ''}</p>
       {view.planChange && (
         <div role="status" className="mt-3 rounded-md border border-[var(--bd)] p-3" data-testid="plan-change">
@@ -791,7 +810,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
             <td className="py-2 pr-3"><input type="checkbox" className="h-5 w-5" aria-label={`${cellName(l.cell)} 계획에 넣기`} checked={d.included} onChange={(e) => set({ included: e.target.checked })} data-testid={`plan-include-${l.cell}`} /></td>
             <td className="pr-3">{cellName(l.cell)}{isListening(l.cell) && <span className="block text-[var(--t2)]" data-testid="listening-note">듣기 — 앱 밖에서 연습해요. 빼도 돼요.</span>}{a.unplaced.includes(l.cell) && <span className="block text-[var(--danger,#9C3A30)]">지금 시간으로는 배분하지 못했어요</span>}</td>
             <td className="pr-3"><select aria-label={`${cellName(l.cell)} 방법`} className={field} value={d.method} onChange={(e) => set({ method: e.target.value as MethodId })} data-testid={`plan-method-${l.cell}`}>{methodsForCell(l.cell).map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select><span className="block text-[var(--t2)]">{methodOf(d.method).how}</span></td>
-            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
+            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{bank?.failed && !isListening(l.cell) ? BANK_FAILED_SHORT : isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
             <td className="pr-3">{d.product ? <LessonsPerWeek cell={l.cell} pick={d.product} onPick={(product) => set({ product })} /> : <input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} />}</td>
             <td>2주 뒤 점검 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
@@ -903,6 +922,16 @@ function WeekTasks({ tasks, offers }: { tasks: WeekTask[]; offers: Record<string
   )
 }
 
+/** 교재 읽기 실패(S51 · 작업 F B-W1) — 교재 자리에서만 말하고 다시 불러온다. 목표 · 지도 · 계획 · 기록은 그대로 보인다 */
+const BANK_FAILED_SHORT = '교재를 지금 불러오지 못했어요 — 위의 「교재 다시 불러오기」 로 다시 불러와요.'
+function BankFailed({ retry, onRetry }: { retry: 'idle' | 'loading' | 'again'; onRetry: () => void }) {
+  return (
+    <div role="status" className={`${box} mt-6`} data-testid="bank-failed">
+      <p><strong>교재를 지금 불러오지 못했어요.</strong> 목표 · 지도 · 계획과 저장된 기록은 그대로예요 — 교재 목록과 이번 주 꼭지만 비어 있어요.</p>
+      {retry === 'again' && <p className="mt-1" data-testid="bank-failed-again">다시 불러오기도 실패했어요. 잠시 뒤 다시 눌러 주세요.</p>}
+      <button type="button" className={`${btn} mt-2`} disabled={retry === 'loading'} onClick={onRetry} data-testid="bank-reload">{retry === 'loading' ? '불러오는 중…' : '교재 다시 불러오기'}</button>
+    </div>)
+}
 /** 채울 칸의 「교재」 — 계획 줄과 같은 말을 한다(작업 F · E2E-B-1 · S37 규칙 B). 보일 교재가 없으면 없다고 말하고 대신 할 것을 말한다 */
 function GapTextbook({ cell, offers, pick, mix = null, rule = null }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; mix?: string | null; rule?: TypeRule | null }) {
   if (pick) return <>계획에 넣은 교재 「{pick.title}」 — 아래 계획에서 꼭지를 풀어요. <span className="text-[var(--t2)]">{pick.fit && pick.fit !== 'exact' ? `${FIT_SHORT[pick.fit]}이에요. AI 검수만 거쳤어요.` : BANK_NOTE}</span></>
