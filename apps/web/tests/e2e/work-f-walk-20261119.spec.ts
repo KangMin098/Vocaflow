@@ -937,3 +937,241 @@ test.describe('6단계 2 덧 — 열린 교재 줄의 이름(f3p2)', () => {
     await w.close()
   })
 })
+
+// ───────────── 7단계 화면 재검(2026-11-20 · f4) ─────────────
+// B 의 S54(main 1e4ecfe64 · B-W21 교재 실패 안내가 첫 화면에 · B-W22 다시 불러온 뒤 초점)와 S55(main 804eb6008 · B-W18 꼭지 주 단추 초점)를
+// 6단계와 같은 중계 · 같은 합성 계정으로 다시 본다. 실제 시각 서버(f4) · 중계 주소 그대로.
+// 상태 파일은 6단계 것(walk-kice3.json · f3-g2kbd.json)을 WORKF_WALK_DIR/state 에 복사해 둔다.
+/** 지금 초점 요소의 초점 테두리 색과 둘레 색의 대비(WCAG 1.4.11 · 3:1 이상이어야 보인다) */
+const focusContrast = (page: Page) => page.evaluate(() => {
+  const a = document.activeElement as HTMLElement | null
+  if (!a || a === document.body) return { at: 'body' }
+  // 계산된 색은 rgb() · color(display-p3 …) · oklab() 로 나온다 — 상대 휘도(0~1)와 불투명도로 바꾼다(display-p3 는 sRGB 감마로 근사)
+  type C = { y: number; a: number }
+  const parse = (c: string): C | null => {
+    const nums = (s: string) => s.split(/[\s,/]+/).filter(Boolean).map((t) => (t.endsWith('%') ? parseFloat(t) / 100 : Number(t)))
+    const lin = (s: number) => (s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4))
+    const yOf = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b
+    let m = c.match(/^rgba?\(([^)]+)\)/)
+    if (m) { const v = nums(m[1]); return { y: yOf(lin(v[0] / 255), lin(v[1] / 255), lin(v[2] / 255)), a: v.length > 3 ? v[3] : 1 } }
+    m = c.match(/^color\((?:display-p3|srgb) ([^)]+)\)/)
+    if (m) { const v = nums(m[1]); return { y: yOf(lin(v[0]), lin(v[1]), lin(v[2])), a: v.length > 3 ? v[3] : 1 } }
+    m = c.match(/^oklab\(([^)]+)\)/)
+    if (m) {
+      const [L, A, B, al] = nums(m[1])
+      const l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3
+      const mm = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3
+      const s = (L - 0.0894841775 * A - 1.291485548 * B) ** 3
+      const cl = (x: number) => Math.min(1, Math.max(0, x))
+      return { y: yOf(cl(4.0767416621 * l - 3.3077115913 * mm + 0.2309699292 * s), cl(-1.2684380046 * l + 2.6097574011 * mm - 0.3413193965 * s), cl(-0.0041960863 * l - 0.7034186147 * mm + 1.707614701 * s)), a: al ?? 1 }
+    }
+    return null
+  }
+  const ratio = (x: C, z: C) => Math.round(((Math.max(x.y, z.y) + 0.05) / (Math.min(x.y, z.y) + 0.05)) * 100) / 100
+  const bgOf = (el: HTMLElement | null): { c: C; raw: string } => {
+    for (let e = el; e; e = e.parentElement) { const raw = getComputedStyle(e).backgroundColor; const c = parse(raw); if (c && c.a > 0) return { c, raw } }
+    return { c: { y: 1, a: 1 }, raw: '(바탕 없음 · 흰색으로 봄)' }
+  }
+  const st = getComputedStyle(a)
+  const hasOutline = st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) > 0
+  const ring = hasOutline ? parse(st.outlineColor) : null
+  const own = parse(st.backgroundColor)
+  const around = bgOf(a.parentElement)
+  return {
+    at: a.getAttribute('data-testid') || a.id || a.tagName.toLowerCase(),
+    text: (a.innerText || '').trim().slice(0, 30),
+    focusVisible: a.matches(':focus-visible'),
+    outline: hasOutline ? `${st.outlineStyle} ${st.outlineWidth} offset ${st.outlineOffset} ${st.outlineColor}` : 'none',
+    boxShadow: st.boxShadow.slice(0, 120),
+    ownBg: st.backgroundColor,
+    aroundBg: around.raw,
+    ringVsOwn: ring && own && own.a > 0 ? ratio(ring, own) : null,
+    ringVsAround: ring ? ratio(ring, around.c) : null,
+  }
+})
+/** 초점 요소 둘레를 16px 넉넉히 잘라 찍는다(띄운 테두리까지 보이게) */
+async function shotFocus(page: Page, name: string): Promise<string | null> {
+  const r = await page.evaluate(() => {
+    const a = document.activeElement as HTMLElement | null
+    if (!a || a === document.body) return null
+    a.scrollIntoView({ block: 'center' })
+    const b = a.getBoundingClientRect()
+    return { x: b.x, y: b.y, w: b.width, h: b.height }
+  })
+  if (!r) return null
+  const pad = 16
+  const file = path.join(SHOTS, `${name}.png`)
+  await page.screenshot({ path: file, clip: { x: Math.max(0, r.x - pad), y: Math.max(0, r.y - pad), width: r.w + pad * 2, height: r.h + pad * 2 } })
+  return path.basename(file)
+}
+const activeId = (page: Page) => page.evaluate(() => { const a = document.activeElement as HTMLElement | null; return !a || a === document.body ? 'body' : a.getAttribute('data-testid') || a.id || a.tagName.toLowerCase() })
+/** 요소가 맨 위(스크롤 0)에서 1440×900 첫 화면 안에 다 들어오는가 */
+const inFirstScreen = (page: Page, id: string) => page.getByTestId(id).first().evaluate((el) => {
+  const r = el.getBoundingClientRect()
+  const top = Math.round(r.top + window.scrollY)
+  const bottom = Math.round(r.bottom + window.scrollY)
+  return { top, bottom, viewport: window.innerHeight, inFirstScreen: top >= 0 && bottom <= window.innerHeight }
+}).catch(() => null)
+
+test.describe('7단계 — S54 · S55 재검(f4)', () => {
+  test.skip(PHASE !== 'f4', 'WORKF_WALK_PHASE=f4 로 중계를 거치는 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
+
+  test('F4-1 S54 — 교재 조회 실패 안내가 1440 첫 화면에 보이고, 다시 불러온 뒤 키보드 초점이 남는가', async ({ browser }) => {
+    expect(PROXY_FLAG, 'WORKF_PROXY_FLAG(중계 스위치 파일)를 준다').not.toBe('')
+    const st = JSON.parse(fs.readFileSync(statePath('kice3'), 'utf8')) as { email: string; storage: Storage; bankCell: string | null }
+    console.log(`[walk] S54 이어 쓰는 합성 계정 ${st.email} · 넣은 교재 칸 ${st.bankCell}`)
+    const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    const out: Record<string, unknown> = { phase: PHASE, id: 's54', email: st.email, bankCell: st.bankCell }
+    const textOf = async (id: string) => ((await page.getByTestId(id).first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 300)
+    const blocked0 = blockedCount()
+    flagOn('drop')
+    try {
+      // ① 실패 중 첫 화면(1440×900 · 스크롤 0)
+      await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+      await page.getByTestId('goal-reach').or(page.getByRole('heading', { name: '기록을 불러오지 못했어요' })).first().waitFor({ timeout: 180_000 })
+      out.wholePageFailed = await page.getByRole('heading', { name: '기록을 불러오지 못했어요' }).isVisible().catch(() => false)
+      out.blockedOnLoad = blockedCount() - blocked0
+      await page.evaluate(() => window.scrollTo(0, 0))
+      out.firstScreen = {
+        nextStepKey: await page.getByTestId('next-step').getAttribute('data-key').catch(() => null),
+        nextStepText: await textOf('next-step'),
+        failedInsideNextStep: await page.getByTestId('next-step').getByTestId('next-step-bank-failed').count(),
+        nextStep: await inFirstScreen(page, 'next-step'),
+        topReload: await inFirstScreen(page, 'next-step-bank-reload'),
+        boxBelow: await inFirstScreen(page, 'bank-failed'),
+        gapNoOffer: await page.getByTestId('gap-no-offer').count(),
+      }
+      await page.screenshot({ path: path.join(SHOTS, 's54-failed-first-screen.png') })
+      try { out.axe = await axeViolations(page, '[data-testid="next-step"]') } catch (e) { out.axe = [`axe 실패: ${String(e).slice(0, 80)}`] }
+      // ② 키보드 — 문서 맨 앞에서 Tab 만으로 맨 위 「교재 다시 불러오기」
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      const k = keyboardWalker(page, 's54')
+      out.reachTop = await k.step('맨 위 교재 다시 불러오기에 닿기', async () => { await k.tk('next-step-bank-reload', 100) })
+      out.reachTopHop = k.hops[k.hops.length - 1] ?? null
+      // ③ 아직 실패 중에 누른다(500) — 다시 실패 말 · 초점이 어디 남는가
+      flagOn('500')
+      await page.keyboard.press('Enter')
+      await page.getByTestId('next-step-bank-again').waitFor({ timeout: 60_000 }).catch(() => {})
+      await page.waitForTimeout(400)
+      out.again = { line: await textOf('next-step-bank-again'), focusAt: await activeId(page), ring: await focusRing(page) }
+      await page.screenshot({ path: path.join(SHOTS, 's54-again-top.png') })
+      // ④ 회복시킨 뒤 키보드로 다시 누른다 — 초점이 단추를 떠났으면 지금 자리에서 Tab 으로 다시 찾아간 수를 남긴다
+      flagOff()
+      if ((await activeId(page)) !== 'next-step-bank-reload') {
+        // 거꾸로 한 번(Shift+Tab)이면 돌아오는가 — 학습자가 할 수 있는 가장 짧은 길
+        await page.keyboard.press('Shift+Tab')
+        out.againShiftTab = await focusRing(page)
+        const before = k.hops.length
+        out.againRefocus = await k.step('다시 실패 뒤 맨 위 단추로 돌아가기', async () => { await k.tk('next-step-bank-reload', 100) })
+        out.againRefocusHop = k.hops.length > before ? k.hops[k.hops.length - 1] : null
+      }
+      await page.keyboard.press('Enter')
+      await expect(page.getByTestId('bank-failed')).toHaveCount(0, { timeout: 120_000 }).catch(() => {})
+      await page.waitForTimeout(600)
+      out.recoveredTop = {
+        failedGone: (await page.getByTestId('bank-failed').count()) === 0,
+        topFailedGone: (await page.getByTestId('next-step-bank-failed').count()) === 0,
+        notice: await textOf('goal-notice'),
+        noticeRole: await page.getByTestId('goal-notice').getAttribute('role').catch(() => null),
+        nextStepKey: await page.getByTestId('next-step').getAttribute('data-key').catch(() => null),
+        nextStepText: await textOf('next-step'),
+        focusAt: await activeId(page),
+        ring: await focusRing(page),
+        contrast: await focusContrast(page),
+        offers: await page.getByTestId('bank-offer').count(),
+      }
+      await page.screenshot({ path: path.join(SHOTS, 's54-recovered-top.png') })
+      out.recoveredTopShot = await shotFocus(page, 's54-recovered-top-focus')
+      // ⑤ 실패 상자 쪽 — 다시 실패시킨 채 새로 연다 → 지도 아래 「교재 다시 불러오기」(bank-reload) → 회복 → 「채울 칸」 제목으로 가는가
+      flagOn('drop')
+      await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+      await page.getByTestId('bank-failed').waitFor({ timeout: 180_000 })
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      const k2 = keyboardWalker(page, 's54box')
+      out.reachBox = await k2.step('실패 상자 교재 다시 불러오기에 닿기', async () => { await k2.tk('bank-reload', 400) })
+      out.reachBoxHop = k2.hops[k2.hops.length - 1] ?? null
+      flagOff()
+      await page.keyboard.press('Enter')
+      await expect(page.getByTestId('bank-failed')).toHaveCount(0, { timeout: 120_000 }).catch(() => {})
+      await page.waitForTimeout(600)
+      out.recoveredBox = {
+        failedGone: (await page.getByTestId('bank-failed').count()) === 0,
+        notice: await textOf('goal-notice'),
+        focusAt: await activeId(page),
+        ring: await focusRing(page),
+        gapHeadingTabindex: await page.locator('#gap-h').getAttribute('tabindex').catch(() => null),
+        gapHeadingText: ((await page.locator('#gap-h').textContent().catch(() => '')) ?? '').trim().slice(0, 60),
+      }
+      await page.screenshot({ path: path.join(SHOTS, 's54-recovered-box.png') })
+      // 제목에서 Tab 한 번 — 다음 초점이 돌아온 교재 쪽인가
+      await page.keyboard.press('Tab')
+      out.afterBoxTab = await focusRing(page)
+      out.blockedTotal = blockedCount() - blocked0
+    } finally {
+      flagOff()
+    }
+    out.errors = errors
+    writeLine(out)
+    console.log(`[walk] S54 ${JSON.stringify(out).slice(0, 1500)}`)
+    await ctx.close()
+  })
+
+  test('F4-2 S55 — 꼭지 「제출」 · 「다음」 · 「마치기」 · 「학습지도로 돌아가기」 키보드 초점이 보이는가(1440)', async ({ browser }) => {
+    const out: Record<string, unknown> = { phase: PHASE, id: 's55', tried: [] as unknown[] }
+    for (const file of [f3State('g2kbd'), statePath('kice3')].filter((p) => fs.existsSync(p))) {
+      const st = JSON.parse(fs.readFileSync(file, 'utf8')) as { email: string; storage: Storage }
+      const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+      await muteAnalytics(ctx)
+      const page = await ctx.newPage()
+      const errors: string[] = []
+      page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+      await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+      await settle(page)
+      const open = page.getByTestId('week-lesson-open').first()
+      if ((await open.count()) === 0) { (out.tried as unknown[]).push({ email: st.email, noLesson: true }); await ctx.close(); continue }
+      // 꼭지 열기는 마우스로(경로는 6단계에서 키보드로 확인함) — 이번에 보는 것은 꼭지 안 단추의 초점
+      await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), open.click()])
+      await page.getByRole('radio').first().waitFor({ timeout: 180_000 })
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      const k = keyboardWalker(page, 's55')
+      const rings: Record<string, unknown>[] = []
+      // 단추에 transition-all 이 있어 초점 테두리 색이 바뀌는 중에 재면 틀린다 — 바로 잰 값과 0.8초 뒤 값을 둘 다 남긴다
+      const see = async (name: string) => {
+        const now = await focusContrast(page)
+        await page.waitForTimeout(800)
+        rings.push({ name, ring: await focusRing(page), contrastAtOnce: now, contrast: await focusContrast(page), shot: await shotFocus(page, `s55-${name}`) })
+      }
+      for (let n = 1; n <= 6; n++) {
+        const ok = await k.step(`문항 ${n}`, async () => {
+          await k.tsel(`문항 ${n} 선지`, (e) => e.role === 'radio')
+          await page.keyboard.press('Space')
+          await expect(page.locator('[role="radio"][aria-checked="true"]')).toHaveCount(1)
+          await k.tsel(`문항 ${n} 제출`, (e) => e.tag === 'button' && e.text === '제출', 60)
+          await see(`submit-${n}`)
+          await page.keyboard.press('Enter')
+          await page.getByRole('button', { name: /^(다음|마치기|요약으로)/ }).first().waitFor({ timeout: 60_000 })
+          await k.tsel(`문항 ${n} 다음`, (e) => e.tag === 'button' && /^(다음|마치기|요약으로)/.test(e.text), 200)
+          const label = await page.evaluate(() => (document.activeElement as HTMLElement | null)?.innerText.trim() ?? '')
+          await see(`${label.startsWith('마치기') ? 'finish' : label.startsWith('요약으로') ? 'summary' : 'next'}-${n}`)
+          await page.keyboard.press('Enter')
+          await expect.poll(async () => (await page.getByTestId('bank-lesson-finished').count()) > 0 || (await page.locator('[role="radio"][aria-checked="true"]').count()) === 0, { timeout: 60_000 }).toBe(true)
+        })
+        if (!ok || (await page.getByTestId('bank-lesson-finished').count()) > 0) break
+      }
+      await k.step('학습지도로 돌아가기', async () => {
+        await expect(page.getByTestId('bank-lesson-finished')).toBeVisible({ timeout: 60_000 })
+        await k.tsel('학습지도로 돌아가기', (e) => e.tag === 'a' && e.text.includes('학습지도로 돌아가기'), 60)
+        await see('back')
+      })
+      out.done = { email: st.email, steps: k.steps, rings, errors }
+      await ctx.close()
+      break
+    }
+    writeLine(out)
+    console.log(`[walk] S55 ${JSON.stringify(out).slice(0, 1500)}`)
+  })
+})
