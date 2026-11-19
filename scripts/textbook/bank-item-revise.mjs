@@ -92,7 +92,9 @@ for (const f of fixes) {
     skipped.push(`${f.id}: 이 실행의 ${STATES.join('·')} 문항이 아니다`)
     continue
   }
-  const v = checkDrainItem({ ...it.payload, article_id: it.ref_id, type: it.type, choices: f.choices, answer: f.answer, rationale_ko: f.rationale_ko }, it.type, it.v_level)
+  // 내용 일치(S47)의 선지마다 근거 줄은 answer_key.evidence 에 있다 — 고친 판에 새 근거가 오면 그것, 없으면 지금 근거로 관문에 댄다(LONG_A)
+  const evidence = Array.isArray(f.evidence) ? f.evidence : it.answer_key?.evidence
+  const v = checkDrainItem({ ...it.payload, article_id: it.ref_id, type: it.type, choices: f.choices, answer: f.answer, rationale_ko: f.rationale_ko, ...(evidence ? { evidence } : {}) }, it.type, it.v_level)
   if (!v.ok) {
     skipped.push(`${f.id}: 형식 관문 — ${v.reason}`)
     continue
@@ -102,7 +104,7 @@ for (const f of fixes) {
     continue
   }
   const payload = { ...it.payload, choices: v.choices }
-  const answer_key = { ...it.answer_key, answer: v.answer, rationale_ko: String(f.rationale_ko).trim() }
+  const answer_key = { ...it.answer_key, answer: v.answer, rationale_ko: String(f.rationale_ko).trim(), ...(Array.isArray(f.evidence) ? { evidence: f.evidence } : {}) }
   const from = reviewDigest(it.payload, it.answer_key)
   const to = reviewDigest(payload, answer_key)
   if (from === to) {
