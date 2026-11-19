@@ -69,6 +69,19 @@ export async function bankAgain(get: typeof fetch = fetch): Promise<BankView | n
   }
 }
 
+/** 교재를 다시 불러온 뒤 초점(S54 · 작업 F B-W22) — 누른 단추가 사라져도 초점이 문서 처음으로 빠지지 않게.
+ *  맨 위 「다음에 할 것」 에서 눌렀으면 그 줄의 링크(다음 행동)로, 교재 실패 상자에서 눌렀으면 돌아온 교재가 놓인 「채울 칸」 제목으로 */
+export type BankRetryFrom = 'top' | 'box'
+export const BANK_BACK_SAYS = '교재를 다시 불러왔어요 — 칸의 교재와 이번 주 꼭지가 채워졌어요.'
+export function focusAfterBank(from: BankRetryFrom, doc: Pick<Document, 'querySelector'> = document) {
+  const el = (from === 'top' ? doc.querySelector<HTMLElement>('[data-testid="next-step-link"]') : null) ?? doc.querySelector<HTMLElement>('#gap-h')
+  if (!el) return null
+  // 제목은 원래 초점을 받지 않는다 — 이때만 받게 한다(교재가 없을 때의 화면 글자는 그대로)
+  if (el.tagName === 'H2' && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+  el.focus()
+  return el.tagName === 'H2' ? 'gap-h' : 'next-step-link'
+}
+
 interface ExamOption { id: string; label: string; kind: ExamKind; year: number }
 interface Props {
   initial: GoalReachView
@@ -115,10 +128,13 @@ export function GoalReachScreen(props: Props) {
   const reload = useCallback(() => { window.location.reload() }, [])
   // 교재만 다시 읽는다(S51) — 목표 · 계획 · 기록은 그대로 두고 화면의 교재 부분만 바꾼다. 다시 실패하면 교재 자리의 말이 그대로 남는다
   const [bankRetry, setBankRetry] = useState<'idle' | 'loading' | 'again'>('idle')
-  const reloadBank = useCallback(async () => {
+  const reloadBank = useCallback(async (from: BankRetryFrom) => {
     setBankRetry('loading')
     const again = await bankAgain()
-    if (again) { setBank(again); setBankRetry('idle') } else setBankRetry('again')
+    if (!again) { setBankRetry('again'); return }
+    setBank(again); setBankRetry('idle'); setNotice(BANK_BACK_SAYS)
+    // 실패 말과 단추가 사라진 뒤(다음 그리기) 초점을 옮긴다(S54 · B-W22)
+    window.requestAnimationFrame(() => { focusAfterBank(from) })
   }, [])
   const chooseBasis = (basis: Basis, fromSuggestion = false) => run(async () => {
     await post({ action: 'basis', clientKey: uuid(), basis, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) })
@@ -171,7 +187,14 @@ export function GoalReachScreen(props: Props) {
         <p className="mt-1 text-[var(--t2)]" data-testid="term-cell">칸은 문제 유형 하나와 난도 한 단계가 만나는 자리예요. 채울 칸은 목표 등급에 필요한데 아직 안정이 아닌 칸이에요.</p>
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
-      {props.basis.current !== null && (() => { const n = nextStepOf(view, props.bank?.week ?? null); return <p className={`${box} mb-4`} data-testid="next-step" data-key={n.key}><strong>다음에 할 것</strong> — {n.says} <a href={n.href} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="next-step-link">{n.cta}</a></p> })()}
+      {props.basis.current !== null && (() => {
+        const n = nextStepOf(view, bank?.week ?? null)
+        const line = <><strong>다음에 할 것</strong> — {n.says} <a href={n.href} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="next-step-link">{n.cta}</a></>
+        // 교재 실패 중이면 같은 상자 안에 이유와 다시 불러오기(S54 · B-W21) — 아니면 전과 같은 한 줄
+        return view.stage === 'ready' && bank?.failed
+          ? <div className={`${box} mb-4`} data-testid="next-step" data-key={n.key}><p>{line}</p><NextStepBankFailed retry={bankRetry} onRetry={() => { void reloadBank('top') }} /></div>
+          : <p className={`${box} mb-4`} data-testid="next-step" data-key={n.key}>{line}</p>
+      })()}
       {error?.at === 'top' && <p role="alert" className={`${box} mb-4 border-[var(--danger,#9C3A30)]`} data-testid="goal-error">{error.says}</p>}
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
@@ -214,7 +237,7 @@ export function GoalReachScreen(props: Props) {
         <>
           <Current view={view} goal={props.goal} />
           <MapTable view={view} sessions={props.sessions} exams={props.exams} />
-          {bank?.failed && <BankFailed retry={bankRetry} onRetry={reloadBank} />}
+          {bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}
           <GapList view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
             <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
@@ -938,6 +961,15 @@ function BankFailed({ retry, onRetry }: { retry: 'idle' | 'loading' | 'again'; o
       <p><strong>교재를 지금 불러오지 못했어요.</strong> 목표 · 지도 · 계획과 저장된 기록은 그대로예요 — 교재 목록과 이번 주 꼭지만 비어 있어요.</p>
       {retry === 'again' && <p className="mt-1" data-testid="bank-failed-again">다시 불러오기도 실패했어요. 잠시 뒤 다시 눌러 주세요.</p>}
       <button type="button" className={`${btn} mt-2`} disabled={retry === 'loading'} onClick={onRetry} data-testid="bank-reload">{retry === 'loading' ? '불러오는 중…' : '교재 다시 불러오기'}</button>
+    </div>)
+}
+/** 「다음에 할 것」 안의 교재 실패(S54 · 작업 F B-W21) — 맨 위에서 이번 주 꼭지가 비어 있는 이유와 다시 불러오기에 바로 닿게. 교재가 없다고 말하지 않는다 */
+export function NextStepBankFailed({ retry, onRetry }: { retry: 'idle' | 'loading' | 'again'; onRetry: () => void }) {
+  return (
+    <div role="status" className="mt-2 border-t border-[var(--bd)] pt-2" data-testid="next-step-bank-failed">
+      <p>교재를 지금 불러오지 못해 칸의 교재와 이번 주 꼭지가 비어 있어요. 목표 · 지도 · 계획과 저장된 기록은 그대로예요.</p>
+      {retry === 'again' && <p className="mt-1" data-testid="next-step-bank-again">다시 불러오기도 실패했어요. 잠시 뒤 다시 눌러 주세요.</p>}
+      <button type="button" className={`${btn} mt-2`} disabled={retry === 'loading'} onClick={onRetry} data-testid="next-step-bank-reload">{retry === 'loading' ? '불러오는 중…' : '교재 다시 불러오기'}</button>
     </div>)
 }
 /** 채울 칸의 「교재」 — 계획 줄과 같은 말을 한다(작업 F · E2E-B-1 · S37 규칙 B). 보일 교재가 없으면 없다고 말하고 대신 할 것을 말한다 */
