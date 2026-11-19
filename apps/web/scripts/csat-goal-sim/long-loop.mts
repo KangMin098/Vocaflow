@@ -39,7 +39,7 @@ interface Row {
   /** 지도의 도달 표시가 처음 나온 응답지 회차(0 = 첫 응답지) · 없으면 null */
   trueByRound: boolean[]; shownByRound: boolean[]; cellsByRound: boolean[]
   reachedRound: number | null; scoreMetRound: number | null; cellsMetRound: number | null; trueReachRound: number | null
-  rounds: { round: number; grade: Grade | null; trueScore: number; toFill: number; byState: Record<string, number>; outlook: string | null; reason: string | null; reached: string; checkpoints: number; planChange: boolean; books: Record<BookUse, number>; ranOut: string[]; noBook: string[] }[]
+  rounds: { round: number; grade: Grade | null; score: number | null; trueScore: number; toFill: number; byState: Record<string, number>; outlook: string | null; reason: string | null; reached: string; checkpoints: number; planChange: boolean; books: Record<BookUse, number>; ranOut: string[]; noBook: string[] }[]
   /** 끝났을 때 남은 칸의 까닭 — 자료 부족(응답지 문항 < 문턱) · 흔들림 · 비어 있음 */
   endLeft: Record<string, number>
   /** 끝났을 때 남은 칸 — 칸 · 상태 · 그 칸의 응답 문항 수 · 참 정답 확률 */
@@ -88,7 +88,7 @@ for (const b of BASES) {
         rounds: r.rounds.map((s, i) => {
           const byState: Record<string, number> = {}
           for (const p of s.pointed) byState[p.state] = (byState[p.state] ?? 0) + 1
-          return { round: s.round, grade: s.observedGrade, trueScore: +s.trueScore.toFixed(1), toFill: s.pointed.length, byState, outlook: s.outlook, reason: s.outlookReasons[0] ?? null, reached: `${s.reached.cellsMet ? '칸○' : '칸×'}${s.reached.scoreMet === null ? '' : s.reached.scoreMet ? '점수○' : '점수×'}`, checkpoints: s.checkpoints.length, planChange: s.planChange, ...bk.perRound[i] }
+          return { round: s.round, grade: s.observedGrade, score: s.observedScore, trueScore: +s.trueScore.toFixed(1), toFill: s.pointed.length, byState, outlook: s.outlook, reason: s.outlookReasons[0] ?? null, reached: `${s.reached.cellsMet ? '칸○' : '칸×'}${s.reached.scoreMet === null ? '' : s.reached.scoreMet ? '점수○' : '점수×'}`, checkpoints: s.checkpoints.length, planChange: s.planChange, ...bk.perRound[i] }
         }),
         endLeft, endCells: last.pointed.map((p) => ({ cell: p.cell, state: p.state, n: p.n, trueP: p.trueP === null ? null : +p.trueP.toFixed(2) })),
       })
