@@ -37,7 +37,7 @@ describe('① B-W21 — 「다음에 할 것」 에서 교재 실패와 다시 �
     expect(again).toContain('data-testid="next-step-bank-again"')
     expect(again).toMatch(/role="status"/)
     const loading = renderToStaticMarkup(<NextStepBankFailed retry="loading" onRetry={() => {}} />)
-    expect(loading).toMatch(/disabled=""[^>]*data-testid="next-step-bank-reload"[^>]*>불러오는 중/)
+    expect(loading).toMatch(/aria-disabled="true"[^>]*data-testid="next-step-bank-reload"[^>]*>불러오는 중/) // S57 — disabled 는 초점을 떨어뜨린다
   })
 })
 
