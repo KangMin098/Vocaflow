@@ -12,6 +12,7 @@
 import type { GoalReachView } from './compose'
 import { marginCells, type CellId, type Grade } from './definition'
 import { BASELINE } from './plan'
+import { STALL_LEVERS, stallSays } from './stall'
 
 /** 전망 규칙의 「채울 칸이 없음」 사유(check.ts outlook 의 문구) — 이 문장을 다른 말로 바꿔 보여 줄 때 찾는다 */
 export const NO_CELLS_REASON = '채울 칸이 남아 있지 않아요 — 실제 시험 점수로 확인해요'
@@ -31,7 +32,7 @@ export interface OutlookSays {
   reasons: string[]
   levers: string[]
   /** 왜 바꿔 말했는가(테스트 · data 속성용) — 없으면 null */
-  why: 'no_table' | 'cells_met_score_short' | 'no_new_sheet' | 'long_break' | 'checks_waiting' | 'plan_behind' | null
+  why: 'no_table' | 'cells_met_score_short' | 'no_new_sheet' | 'long_break' | 'checks_waiting' | 'plan_behind' | 'stalled' | null
 }
 
 /** 계획을 시작한 날(굳은 계획의 첫 주) — 없으면 null */
@@ -81,8 +82,11 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
 }
 
 /** 관리 고리의 사실(LONG_B 5) — 화면 한 벌의 2주 점검(기준일 · 실행 점검)만 읽는다. 무거운 것부터 */
-export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting' | 'plan_behind'; say: string; levers: string[] }[] {
-  if (v.stage !== 'ready' || v.checkpoints.length === 0) return []
+export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting' | 'plan_behind' | 'stalled'; say: string; levers: string[] }[] {
+  if (v.stage !== 'ready') return []
+  // S52 — 채울 칸이 두 주기째 줄지 않음(스위치가 켜져 compose 가 v.stall 을 셌을 때만)
+  const stalled = v.stall ? [{ why: 'stalled' as const, say: stallSays(v.stall), levers: [...STALL_LEVERS] }] : []
+  if (v.checkpoints.length === 0) return stalled
   const out: ReturnType<typeof careOf> = []
   const oldest = v.checkpoints.map((c) => c.dueOn).sort()[0]
   const waited = Math.floor((Date.parse(v.asOf) - Date.parse(`${oldest}T00:00:00Z`)) / DAY)
@@ -90,7 +94,7 @@ export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting'
   else if (waited >= CHECK_WAIT_DAYS) out.push({ why: 'checks_waiting', say: `2주 점검을 ${Math.floor(waited / 7)}주째 기다리고 있어요 — 점검을 고르면 다음 주기의 「이번 주에 할 것」 이 나와요`, levers: ['2주 점검 고르기'] })
   const weeks = v.checkpoints.reduce((a, c) => a + c.execution.weeks, 0), done = v.checkpoints.reduce((a, c) => a + c.execution.done, 0)
   if (weeks > 0 && done * 2 < weeks) out.push({ why: 'plan_behind', say: `지난 주기에 계획한 칸 × 주 ${weeks}개 가운데 ${done}개를 했다고 표시했어요 — 분량을 줄여 다시 세우면 남은 기간에 맞춰 나눠요`, levers: ['분량 줄이기', '계획 다시 세우기(분량 줄이기)'] })
-  return out
+  return [...out, ...stalled]
 }
 
 /**

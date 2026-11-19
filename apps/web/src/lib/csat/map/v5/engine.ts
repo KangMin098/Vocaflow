@@ -44,6 +44,12 @@ export const cellMixOn = (env: Record<string, string | undefined> = process.env)
  *   judgeable   — few_full + 긴 창(6장)으로도 문항이 3개 미만인 칸은 「응답지로 확인할 수 없는 칸」 으로 최소선에서 빼고 따로 말한다(확인할 수 있는 칸이 하나 이상 안정이어야 한다)
  */
 export const REACH_RULE_ENV = 'CSAT_MAP_REACH_RULE' as const
+/**
+ * 전망 중간 신호(S52 · 기본 꺼짐) — 「채울 칸이 두 주기째 줄지 않음」 을 관리 고리의 한 줄로(stall.ts). CSAT_MAP_OUTLOOK_STALL=1 일 때만.
+ * 전망 규칙(순조 · 주의 · 손볼 때)의 계산은 바꾸지 않고 화면의 사유 한 줄만 더한다. 채택 · 공개는 사용자 결정(_f/B_DECISIONS_FOR_USER.md).
+ */
+export const OUTLOOK_STALL_ENV = 'CSAT_MAP_OUTLOOK_STALL' as const
+export const outlookStallOn = (env: Record<string, string | undefined> = process.env) => env[OUTLOOK_STALL_ENV] === '1'
 export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable'
 export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable']
 export const reachRuleOf = (env: Record<string, string | undefined> = process.env): ReachRule => { const v = env[REACH_RULE_ENV]; return (REACH_RULES as readonly (string | undefined)[]).includes(v) ? (v as ReachRule) : 'now' }

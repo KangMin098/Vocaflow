@@ -9,9 +9,10 @@ import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, 
 import { BASES, gradeOfScore, parseCell, REACH_WINDOW_EXAMS, scoreTarget, WINDOW_EXAMS, type Basis, type CellId, type Grade } from './definition'
 import type { EditionNote } from './edition'
 import type { ItemExplanation } from './explain'
-import { gapOf, type Gap } from './gap'
+import { gapOf, type Gap, type ReachCheck } from './gap'
 import { guidanceFor, judgeCheckWindow, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
 import { allocate, BASELINE, METHODS, planLines, productPickOf, weeklyProgress, type Allocation, type MethodId, type PlanChoice, type PlanLine, type WeekSlot } from './plan'
+import { stallOf, type Stall } from './stall'
 
 export interface ComposeInput {
   asOf: string
@@ -55,6 +56,8 @@ export interface ComposeInput {
   lessonsDone?: { cell: CellId; at: string }[]
   /** 도달 최소선 규칙(LONG_B 3단계 · 스위치 CSAT_MAP_REACH_RULE 뒤 · 없으면 now = 정본 그대로) */
   reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable'
+  /** 전망 중간 신호(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL) — true 일 때만 view.stall 을 센다 */
+  outlookStall?: boolean
 }
 export interface FrozenPlan { savedAt: string; goalVersionId: number | null; lines: PlanLine[]; alloc: Allocation }
 type Json = Record<string, unknown>
@@ -116,6 +119,8 @@ export interface GoalReachView {
   anchors: { month: string; label: string }[]
   changes: { since: string | null; cells: CellChange[] }
   reached: { cellsMet: boolean; scoreMet: boolean | null }
+  /** 채울 칸이 두 주기째 줄지 않음(S52 · 스위치가 켜졌고 조건이 다 설 때만 · stall.ts) */
+  stall?: Stall
   /** 저장한 계획이 굳어 있는가 — 굳은 계획의 줄 · 주차는 학습자가 고를 때만 바뀐다 */
   planFrozen: boolean
   /** 채울 칸(또는 목표)이 굳은 계획과 달라졌다 — 「계획을 고칠까요?」 를 묻는다. added = 계획에 없는 새 채울 칸 · removed = 계획에 남아 있지만 이제 안정인 칸 */
@@ -162,7 +167,8 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   if (sheets.length === 0 && scores.length === 0) return { ...empty, anchors, stage: 'need_record' }
 
   const rule = input.reachRule ?? 'now'
-  const gap = gapOf(map, target, currentGrade, basis, rule === 'few_full' ? { fewFull: true, windowFull: map.window.records >= WINDOW_EXAMS } : rule === 'long_window' ? { longMap: cellMap(records, asOf, REACH_WINDOW_EXAMS) } : rule === 'judgeable' ? { fewFull: true, windowFull: map.window.records >= WINDOW_EXAMS, longMap: cellMap(records, asOf, REACH_WINDOW_EXAMS), skipUnjudgeable: true } : {})
+  const reachAt = (m: CellMap, at: string): ReachCheck => (rule === 'few_full' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS } : rule === 'long_window' ? { longMap: cellMap(records, at, REACH_WINDOW_EXAMS) } : rule === 'judgeable' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS, longMap: cellMap(records, at, REACH_WINDOW_EXAMS), skipUnjudgeable: true } : {})
+  const gap = gapOf(map, target, currentGrade, basis, reachAt(map, asOf))
   const gapCells = gap.order.map((g) => g.cell)
   const recommend = recommendExams(input.exams, input.takenExamIds, gapCells, 5, basis)
   // 점수만 넣은 학습자 — 지도는 비어 있다. 기출 한 회를 풀고 응답지를 넣으라고 안내하고 회차를 추천한다
@@ -259,6 +265,9 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const lastSheet = ordered.at(-1)
   const changes = lastSheet && ordered.length > 1 ? { since: lastSheet.takenAt, cells: cellChanges(cellMap(records, new Date(Date.parse(lastSheet.takenAt) - 1).toISOString()), map) } : { since: null, cells: [] }
   // 채울 칸이 굳은 계획과 달라졌는가 — 알리기만 하고, 계획은 학습자가 고를 때만 다시 만든다. 「그대로 두기」 를 고른 주 · 채울 칸 조합은 다시 묻지 않는다
+  // 전망 중간 신호(S52) — 주기 경계마다 그때까지의 응답지 · 점수로 채울 칸을 다시 센다(스위치가 켜졌을 때만)
+  const gradeAt = (at: string) => { const s = scores.filter((x) => Date.parse(x.takenAt) <= Date.parse(at)).at(-1); return s ? (s.grade ?? (s.total !== null ? gradeOfScore(s.total) : null)) : null }
+  const stall = input.outlookStall ? stallOf({ planAsOf: input.planAsOf, asOf, sheetTimes: sheets.map((r) => r.takenAt), scores: scores.map((s) => ({ takenAt: s.takenAt, grade: s.grade ?? (s.total !== null ? gradeOfScore(s.total) : null) })), targetGrade: target, countAt: (at) => { const m = cellMap(records, at); return gapOf(m, target, gradeAt(at), basis, reachAt(m, at)).order.length } }) : null
   let planChange: GoalReachView['planChange'] = null
   if (frozen && !input.draft) {
     const ahead = aheadOf(frozen), known = new Set(frozen.lines.filter(openIn(frozen, ahead)).map((l) => l.cell))
@@ -276,5 +285,6 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     lines, alloc, progress, outlook: view, replan: replanProposals(alloc, lastWeekRate),
     recommend, checkpoints, checkDue: checkpoints.length > 0, anchors, changes,
     reached: { cellsMet: gap.minimumMet, scoreMet: current.grade === null ? null : current.grade <= target },
+    ...(stall ? { stall } : {}),
   }
 }
