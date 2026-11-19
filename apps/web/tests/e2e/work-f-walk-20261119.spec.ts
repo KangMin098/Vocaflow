@@ -1,0 +1,288 @@
+// apps/web/tests/e2e/work-f-walk-20261119.spec.ts
+//
+// **작업 F · 학습자 경로 검수(2026-11-19 · F1 §1-2) — 처음 온 학습자로 「목표까지」 를 걷는다.** 고치지 않고 찾아서 적는다.
+//   새 합성 계정 둘(고1 기준 · 고3 · 수능 기준): 기준 → 응답지 입력 → 목표 → 계획(교재 넣기) → 첫 꼭지(교재 은행 꼭지 화면 · 실제로 풀기) → 2주 점검.
+//   조작은 좁은 너비(390px)에서 한다. 화면마다 넓은 화면(1440)과 좁은 너비(390) 사진을 둘 다 찍고, 아래를 한 줄씩 남긴다(WORKF_WALK_LOG · JSON 줄):
+//     ① 맨 위 「다음에 할 것」 한 줄(data-key · 문장 · 링크가 가리키는 곳이 화면에 있는가) · 첫 화면(접기 위)에 보이는 누를 것
+//     ② 화면 글에 나온 낯선 말(칸 · 채울 칸 · 안정 · 흔들림 · 최소선 · 띠 · 원장 · 기준표 · 꼭지 …)의 수와, 같은 화면에 풀이가 있는가
+//     ③ 가로 넘침 · 화면 밖 요소 · 44px 미만 누를 것(390)
+//     ④ 콘솔 오류 · 실패 요청(4xx · 5xx)
+//   390px 에서 누를 수 없으면(가려짐 · 화면 밖) 그 사실을 남기고 1440 에서 한 번 더 누른다 — 막힌 곳을 찾되 걷기는 끝까지 간다.
+//
+// 두 단계(2주 점검은 서버 시계를 옮겨야 보인다 — work-f-goal-loop 과 같은 방식):
+//   1단계: CSAT_MAP_ENGINE=v5 CSAT_MAP_CELL_MIX=1 CSAT_MAP_BAND_FIT=1 CSAT_GOAL_TEST_NOW=<실제−15일> NEXT_DIST_DIR=.next-workf npx next dev -p 3150
+//          WORKF_WALK_PHASE=p1 WORKF_WALK_DIR=D:/workspace/work-f-data/f2/walk PLAYWRIGHT_BASE_URL=http://localhost:3150 npx playwright test tests/e2e/work-f-walk-20261119.spec.ts
+//   2단계: 같은 스위치에서 CSAT_GOAL_TEST_NOW 만 빼고 다시 띄운 뒤 WORKF_WALK_PHASE=p2
+// 스위치는 **로컬 개발 서버 환경 변수로만** 켠다(공개 아님 · 코드 기본값 · DB 공개 상태 무변경). 고1 기준을 걷기 위해 CSAT_GOAL_KICE3_ONLY 는 켜지 않는다.
+// 학평 문항 화면(판단 먼저 스위치)은 켜지 않고 열지 않는다 — 이 걷기는 「분석할 문항」 링크가 있는지만 본다.
+// ⚠️ 개발 DB 에 실제로 쓴다(합성 계정의 기준 · 응답지 · 목표 · 계획 · 교재 꼭지 기록). 분석 이벤트는 가로챈다.
+// WORKF_WALK_PHASE 가 없으면 전부 건너뛴다 — 건너뜀은 통과가 아니다. 실제 학습 성과는 재지 않는다.
+
+import fs from 'node:fs'
+import path from 'node:path'
+
+import { expect, test, type Browser, type Page } from '@playwright/test'
+
+import { freshAccount } from './utils/fresh-account'
+import { BASE, KEYS, axeViolations, daysAgo, inMonths, muteAnalytics, overflowCulprits, overflowX, realNow, sheetOf, type Storage } from './work-f-helpers'
+
+const PHASE = process.env.WORKF_WALK_PHASE
+const DIR = process.env.WORKF_WALK_DIR || 'D:/workspace/work-f-data/f2/walk'
+const SHOTS = path.join(DIR, 'shots')
+const LOG = path.join(DIR, `walk-${PHASE ?? 'none'}.jsonl`)
+const WIDE = { width: 1440, height: 900 }
+const NARROW = { width: 390, height: 844 }
+
+type Basis = 'g1' | 'kice3'
+const CFG: Record<Basis, { label: string; exam: string; wrong: number[]; grade: number }> = {
+  // 중심 의미 · 빈칸 · 내용 일치 · 순서 문항을 고루 틀린 응답지 — 교재가 있는 칸과 없는 칸이 함께 채울 칸이 되게
+  g1: { label: '고1 학력평가', exam: 'H2603G1', wrong: [20, 21, 22, 23, 24, 25, 26, 29, 31, 32, 33, 36, 37, 38], grade: 2 },
+  kice3: { label: '고3 · 수능', exam: '2024', wrong: [20, 22, 23, 24, 25, 26, 29, 31, 32, 33, 36, 37, 38, 39], grade: 2 },
+}
+
+/** 화면 글에서 찾는 말 — 학습자가 처음 보면 낯설 수 있는 것(풀이가 같은 화면에 있는지 함께 본다) */
+const TERMS = ['칸', '채울 칸', '필요 칸', '안정', '흔들림', '비어 있음', '자료 부족', '최소선', '띠', '원장', '기준표', '난도', '꼭지', '도달', '약한 칸', '확인할 칸', '문항 적음', '이웃', '규칙 B', '주기', '배분', '기초를 매일']
+/** 풀이로 보는 문장 — 화면에 있으면 그 말은 「풀이 있음」 으로 친다 */
+const GLOSS: Record<string, RegExp> = {
+  칸: /칸은 문제 유형 하나와 난도 한 단계가 만나는 자리/,
+  '채울 칸': /채울 칸은 목표 등급에 필요한데/,
+  안정: /안정 = |안정은 /,
+  흔들림: /흔들림 = |흔들림은 /,
+  '비어 있음': /비어 있음 = /,
+  '자료 부족': /자료 부족 = /,
+  난도: /난도는 그 시험을 본 사람들의 오답률로/,
+  꼭지: /꼭지는 |꼭지\(/,
+}
+
+interface Walk { basis: Basis; page: Page; errors: string[]; failed: string[]; step: number; blocked: string[] }
+
+function writeLine(o: Record<string, unknown>) {
+  fs.mkdirSync(DIR, { recursive: true })
+  fs.appendFileSync(LOG, `${JSON.stringify(o)}\n`)
+}
+
+/** 화면 하나를 넓은 화면 · 좁은 너비로 보고 남긴다. 조작은 좁은 너비로 돌아와서 한다 */
+async function look(w: Walk, id: string, note = '') {
+  const { page } = w
+  w.step += 1
+  const tag = `${w.basis}-${String(w.step).padStart(2, '0')}-${id}`
+  fs.mkdirSync(SHOTS, { recursive: true })
+  const out: Record<string, unknown> = { phase: PHASE, basis: w.basis, step: w.step, id, url: new URL(page.url()).pathname + new URL(page.url()).hash, note, at: realNow().toISOString() }
+  for (const [name, vp] of [['wide', WIDE], ['narrow', NARROW]] as const) {
+    await page.setViewportSize(vp)
+    await page.waitForTimeout(400)
+    await page.screenshot({ path: path.join(SHOTS, `${tag}-${name}.png`), fullPage: true })
+    const facts = await page.evaluate(({ vh, terms }) => {
+      const main = document.querySelector('main') ?? document.body
+      const text = (main as HTMLElement).innerText
+      const visible = (el: Element) => { const r = (el as HTMLElement).getBoundingClientRect(); const s = getComputedStyle(el as HTMLElement); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' }
+      const actions = Array.from(main.querySelectorAll('a[href], button, input[type="submit"]')).filter(visible)
+      const aboveFold = actions.filter((el) => { const r = el.getBoundingClientRect(); return r.top + window.scrollY < vh }).map((el) => ((el as HTMLElement).innerText || (el as HTMLInputElement).value || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 40)).filter(Boolean)
+      const small = Array.from(main.querySelectorAll('a[href], button, input, select, [role="radio"], [role="button"]')).filter(visible).filter((el) => {
+        const r = el.getBoundingClientRect()
+        // 글 안의 줄 링크(문장 속)는 따로 센다 — 여기서는 단추 · 입력만
+        return el.tagName !== 'A' ? (r.height < 44 || r.width < 24) : false
+      }).map((el) => `${el.tagName.toLowerCase()}${el.getAttribute('data-testid') ? `@${el.getAttribute('data-testid')}` : ''}:${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`)
+      const counts: Record<string, number> = {}
+      for (const t of terms) { const n = text.split(t).length - 1; if (n > 0) counts[t] = n }
+      const next = document.querySelector('[data-testid="next-step"]')
+      const link = document.querySelector('[data-testid="next-step-link"]') as HTMLAnchorElement | null
+      const href = link?.getAttribute('href') ?? null
+      const target = href && href.startsWith('#') ? document.getElementById(href.slice(1)) : null
+      return {
+        aboveFold: aboveFold.slice(0, 12), aboveFoldCount: aboveFold.length,
+        small: small.slice(0, 12), smallCount: small.length,
+        terms: counts, text: text.slice(0, 20000),
+        next: next ? { key: next.getAttribute('data-key'), says: (next as HTMLElement).innerText.replace(/\s+/g, ' ').trim(), href, targetExists: href ? (href.startsWith('#') ? target !== null : true) : null, targetVisible: target ? visible(target) : null } : null,
+      }
+    }, { vh: vp.height, terms: TERMS })
+    const glossed = Object.keys(facts.terms).filter((t) => GLOSS[t]?.test(facts.text))
+    const ox = await overflowX(page)
+    out[name] = { overflowX: ox, culprits: ox > 0 ? await overflowCulprits(page) : [], aboveFold: facts.aboveFold, aboveFoldCount: facts.aboveFoldCount, small: facts.small, smallCount: facts.smallCount, terms: facts.terms, glossed, next: facts.next }
+  }
+  out.errors = w.errors.splice(0)
+  out.failed = w.failed.splice(0)
+  out.blocked = w.blocked.splice(0)
+  try { out.axe = await axeViolations(page, 'main') } catch (e) { out.axe = [`axe 실패: ${String(e).slice(0, 80)}`] }
+  writeLine(out)
+  console.log(`[walk] ${tag} · next=${JSON.stringify((out.narrow as { next: unknown }).next)} · 390 넘침 ${(out.narrow as { overflowX: number }).overflowX} · 오류 ${(out.errors as string[]).length} · 실패 요청 ${(out.failed as string[]).length} · 막힘 ${(out.blocked as string[]).length}`)
+  await page.setViewportSize(NARROW)
+}
+
+/** 좁은 너비에서 누른다 — 안 되면 막힘으로 남기고 넓은 화면에서 한 번 더 */
+async function act(w: Walk, what: string, fn: () => Promise<void>) {
+  await w.page.setViewportSize(NARROW)
+  try {
+    await fn()
+  } catch (e) {
+    const msg = (e instanceof Error ? e.message : String(e)).split(/\r?\n/)[0].slice(0, 200)
+    w.blocked.push(`390 에서 「${what}」 못 함 — ${msg}`)
+    await w.page.setViewportSize(WIDE)
+    await fn()
+    await w.page.setViewportSize(NARROW)
+  }
+}
+
+async function openWalk(browser: Browser, basis: Basis, storage: Storage, url = '/csat/goal'): Promise<Walk & { close: () => Promise<void> }> {
+  const ctx = await browser.newContext({ storageState: storage, viewport: NARROW, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+  await muteAnalytics(ctx)
+  const page = await ctx.newPage()
+  const w: Walk = { basis, page, errors: [], failed: [], step: PHASE === 'p2' ? 20 : 0, blocked: [] }
+  page.on('pageerror', (e) => w.errors.push(`pageerror ${String(e).slice(0, 200)}`))
+  page.on('console', (m) => { if (m.type() === 'error') w.errors.push(m.text().slice(0, 200)) })
+  page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/api/analytics/')) w.failed.push(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`) })
+  await page.goto(url, { waitUntil: 'load', timeout: 180_000 })
+  await settle(page)
+  return { ...w, close: () => ctx.close() }
+}
+/** 화면 전체가 「기록을 불러오지 못했어요」 로 바뀐 경우 — 사실로 남기고(PAGE_FAILS) 한 번 다시 연다(걷기는 이어 간다) */
+const PAGE_FAILS: string[] = []
+async function settle(page: Page) {
+  const ok = page.getByTestId('goal-reach')
+  const failed = page.getByRole('heading', { name: '기록을 불러오지 못했어요' })
+  await ok.or(failed).first().waitFor({ timeout: 180_000 })
+  if (await failed.isVisible().catch(() => false)) {
+    const why = `「기록을 불러오지 못했어요」 화면(${new URL(page.url()).pathname}) — 다시 열기 단추 없음 · 다시 열어 이어 감`
+    PAGE_FAILS.push(why)
+    writeLine({ phase: PHASE, id: 'page-failed', url: page.url().replace(BASE, ''), why })
+    await page.reload({ waitUntil: 'load' })
+    await ok.waitFor({ timeout: 180_000 })
+  }
+}
+async function reloadAfter(page: Page, fn: () => Promise<void>) {
+  await Promise.all([page.waitForEvent('load', { timeout: 180_000 }), fn()])
+  await settle(page)
+}
+const statePath = (basis: Basis) => path.join(DIR, 'state', `walk-${basis}.json`)
+
+test.describe.configure({ mode: 'default' })
+test.setTimeout(900_000)
+
+test.describe('1단계 — 처음 온 학습자(서버 시계 실제−15일)', () => {
+  test.skip(PHASE !== 'p1', 'WORKF_WALK_PHASE=p1 로 시계를 옮긴 서버에서만 돈다(건너뜀은 통과가 아니다)')
+  for (const basis of ['g1', 'kice3'] as const) {
+    test(`${CFG[basis].label} — 기준 → 응답지 → 목표 → 계획 → 첫 꼭지`, async ({ browser }) => {
+      const cfg = CFG[basis]
+      const acc = await freshAccount(browser, `wf-walk-${basis}`)
+      console.log(`[walk] ${basis} 합성 계정 ${acc.email}`)
+      const w = await openWalk(browser, basis, acc.storageState)
+      const { page } = w
+      await look(w, 'first-visit', '처음 들어온 화면 — 기준 고르기')
+      await act(w, '기준 고르기', async () => { await page.getByTestId(`basis-${basis}`).check() })
+      await act(w, '이 기준으로 보기', async () => { await reloadAfter(page, () => page.getByTestId('basis-save').click()) })
+      await look(w, 'basis-chosen', '기준을 고른 뒤 — 목표 · 응답지')
+
+      // 응답지 먼저(지시의 순서: 응답지 입력 → 목표). 다음에 할 것이 목표를 가리켜도 응답지를 먼저 넣을 수 있는지 본다
+      await act(w, '응답지 넣기 열기', async () => { await page.getByTestId('open-sheet').click({ timeout: 15_000 }) })
+      await act(w, '회차 · 날짜 · 다 풀었음', async () => {
+        await page.getByTestId('sheet-exam').selectOption(cfg.exam, { timeout: 15_000 })
+        await page.getByTestId('sheet-date').fill(daysAgo(20))
+        await page.getByTestId('sheet-finished-yes').check({ timeout: 15_000 })
+      })
+      await act(w, '한꺼번에 넣기 → 아래 칸에 채우기', async () => {
+        await page.getByTestId('sheet-bulk').fill(sheetOf(KEYS[cfg.exam], cfg.wrong), { timeout: 15_000 })
+        await page.getByTestId('sheet-bulk-fill').click({ timeout: 15_000 })
+        await expect(page.getByTestId('sheet-progress')).toHaveText('45문항 중 45문항에 답을 넣었어요.')
+      })
+      await look(w, 'sheet-filled', '응답지 45문항을 넣고 저장 전')
+      if (await page.getByTestId('sheet-go-save').isVisible().catch(() => false)) await act(w, '저장하러 가기', async () => { await page.getByTestId('sheet-go-save').click({ timeout: 15_000 }) })
+      await act(w, '응답지 저장', async () => { await reloadAfter(page, () => page.getByTestId('sheet-save').click({ timeout: 15_000 })) })
+      // 저장 전 확인(답 없음 · 같은 기록 · 밀림)이 뜨면 그대로 저장
+      for (const id of ['sheet-blank-save', 'sheet-shift-save']) if (await page.getByTestId(id).isVisible().catch(() => false)) await act(w, id, async () => { await reloadAfter(page, () => page.getByTestId(id).click()) })
+      await look(w, 'sheet-saved', '응답지를 저장한 뒤 — 목표 전')
+
+      await act(w, '목표 넣기', async () => {
+        await page.getByTestId('goal-grade').selectOption(String(cfg.grade), { timeout: 15_000 })
+        await page.getByTestId('goal-date').fill(inMonths(5))
+        await page.getByTestId('goal-hours').fill('6')
+      })
+      await act(w, '목표 저장', async () => { await reloadAfter(page, () => page.getByTestId('goal-save').click({ timeout: 15_000 })) })
+      await look(w, 'goal-saved', '목표까지 넣은 뒤 — 지도 · 채울 칸 · 계획(저장 전)')
+
+      // 계획 — 교재가 있는 첫 줄에 교재를 넣고 그대로 시작(다른 줄은 건드리지 않는다 — 처음 온 학습자가 할 법한 대로)
+      const cells = await page.getByTestId('plan-line').evaluateAll((els) => els.map((e) => e.getAttribute('data-cell') ?? ''))
+      let bankCell: string | null = null
+      for (const c of cells) if (!bankCell && (await page.getByTestId(`plan-material-${c}`).getByTestId('bank-offer').count().catch(() => 0)) > 0) bankCell = c
+      writeLine({ phase: PHASE, basis, id: 'plan-lines', cells, bankCell })
+      if (bankCell) await act(w, `교재 넣기(${bankCell})`, async () => { await page.getByTestId(`plan-product-add-${bankCell}`).first().click({ timeout: 15_000 }) })
+      await look(w, 'plan-before-save', `계획 저장 전 — 교재 넣은 칸 ${bankCell ?? '없음'}`)
+      await act(w, '이 계획으로 시작', async () => {
+        await page.getByTestId('plan-save').click({ timeout: 15_000 })
+        await expect(page.getByTestId('goal-notice')).toContainText('계획을 저장했어요', { timeout: 120_000 })
+      })
+      await page.reload({ waitUntil: 'load' })
+      await settle(page)
+      await look(w, 'plan-saved', '계획을 시작한 뒤 — 이번 주에 할 것')
+
+      // 첫 꼭지 — 「이번 주에 할 것」 의 [풀기]. 이번 주에 없으면 그 사실을 남긴다(처음 온 학습자는 다른 줄을 빼지 않는다)
+      const open = page.getByTestId('week-lesson-open').first()
+      const hasLesson = await open.isVisible().catch(() => false)
+      writeLine({ phase: PHASE, basis, id: 'first-lesson-available', hasLesson, weekTasks: await page.getByTestId('week-tasks').isVisible().catch(() => false) })
+      let lessonDone = false
+      if (hasLesson) {
+        await act(w, '풀기', async () => { await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), open.click({ timeout: 15_000 })]) })
+        await page.getByTestId('bank-lesson').waitFor({ timeout: 180_000 })
+        await expect(page.getByTestId('bank-lesson-starting')).toHaveCount(0, { timeout: 60_000 })
+        await look(w, 'lesson-open', '꼭지 화면 — 첫 문항')
+        for (let i = 0; i < 6; i++) {
+          if (await page.getByTestId('dcp-done-title').isVisible().catch(() => false)) break
+          // 고를 것: 선지 · 밑줄 낱말 모두 role=radio(DcpItems) — 첫 보기를 고른다(맞고 틀림은 서버가 정한다)
+          await act(w, `문항 ${i + 1} 답 고르기`, async () => { await page.getByRole('radio').first().click({ timeout: 15_000 }) })
+          await act(w, `문항 ${i + 1} 제출`, async () => { await page.getByRole('button', { name: '제출' }).click({ timeout: 15_000 }) })
+          await page.getByRole('button', { name: /^(다음|마치기|요약으로)$/ }).first().waitFor({ timeout: 60_000 })
+          if (i === 0) await look(w, 'lesson-feedback', '첫 문항 제출 뒤 — 채점 · 해설')
+          await act(w, `문항 ${i + 1} 다음`, async () => { await page.getByRole('button', { name: /^(다음|마치기)$/ }).first().click({ timeout: 15_000 }) })
+        }
+        await expect(page.getByTestId('bank-lesson-finished')).toBeVisible({ timeout: 60_000 })
+        lessonDone = true
+        await look(w, 'lesson-done', '꼭지를 마친 화면')
+        await act(w, '학습지도로 돌아가기', async () => { await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.getByRole('link', { name: '학습지도로 돌아가기' }).click({ timeout: 15_000 })]) })
+        await settle(page)
+        await look(w, 'back-after-lesson', '꼭지를 마치고 돌아온 학습지도')
+      }
+      fs.mkdirSync(path.dirname(statePath(basis)), { recursive: true })
+      fs.writeFileSync(statePath(basis), JSON.stringify({ email: acc.email, storage: acc.storageState, bankCell, lessonDone }))
+      await w.close()
+    })
+  }
+})
+
+test.describe('2단계 — 2주 뒤(실제 시각)', () => {
+  test.skip(PHASE !== 'p2', 'WORKF_WALK_PHASE=p2 로 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
+  for (const basis of ['g1', 'kice3'] as const) {
+    test(`${CFG[basis].label} — 2주 점검`, async ({ browser }) => {
+      expect(fs.existsSync(statePath(basis)), '1단계 기록이 없다').toBe(true)
+      const st = JSON.parse(fs.readFileSync(statePath(basis), 'utf8')) as { email: string; storage: Storage; bankCell: string | null; lessonDone: boolean }
+      console.log(`[walk] ${basis} 이어 쓰는 합성 계정 ${st.email}`)
+      const w = await openWalk(browser, basis, st.storage)
+      const { page } = w
+      await look(w, 'two-weeks-later', '2주 뒤 처음 연 화면')
+      const link = page.getByTestId('next-step-link')
+      if (await link.isVisible().catch(() => false)) {
+        await act(w, '다음에 할 것 링크', async () => { await link.click({ timeout: 15_000 }) })
+        await page.waitForTimeout(800)
+        await page.screenshot({ path: path.join(SHOTS, `${basis}-${String(w.step + 1).padStart(2, '0')}-after-next-link-narrow-viewport.png`) })
+        writeLine({ phase: PHASE, basis, id: 'after-next-link', url: page.url().replace(BASE, ''), viewportTopText: await page.evaluate(() => { const el = document.elementFromPoint(195, 120); return (el as HTMLElement | null)?.closest('section')?.querySelector('h2,h3')?.textContent ?? null }) })
+      }
+      await look(w, 'checkpoints', '2주 점검 — 고르기 전')
+      const choice = page.getByTestId('proposals').first().locator('button').first()
+      const ack = page.locator('[data-testid^="ack-"]').first()
+      if (await choice.isVisible().catch(() => false)) await act(w, '점검 제안 하나 고르기', async () => { await choice.click({ timeout: 15_000 }); await expect(page.getByTestId('goal-notice')).toBeVisible({ timeout: 60_000 }) })
+      else if (await ack.isVisible().catch(() => false)) await act(w, '확인했어요', async () => { await ack.click({ timeout: 15_000 }); await expect(page.getByTestId('goal-notice')).toBeVisible({ timeout: 60_000 }) })
+      await look(w, 'checkpoint-chosen', '점검 하나를 고른 뒤')
+      await page.reload({ waitUntil: 'load' })
+      await settle(page)
+      await look(w, 'after-checkpoints-reload', '점검을 고르고 다시 연 화면')
+      // 남은 칸을 한꺼번에(「모으는 중인 n칸은 모두 같은 방법으로 이어 가기」) — 다 고르면 「이번 주에 할 것」 이 다시 나오는가
+      const all = page.getByTestId('keep-all-collecting')
+      if (await all.isVisible().catch(() => false)) {
+        await act(w, '모으는 중인 칸 모두 이어 가기', async () => { await all.click({ timeout: 15_000 }); await expect(page.getByTestId('goal-notice')).toBeVisible({ timeout: 60_000 }) })
+        await page.reload({ waitUntil: 'load' })
+        await settle(page)
+        writeLine({ phase: PHASE, basis, id: 'after-keep-all', next: await page.getByTestId('next-step').getAttribute('data-key').catch(() => null), weekTasks: await page.getByTestId('week-tasks').isVisible().catch(() => false), lessonOpen: await page.getByTestId('week-lesson-open').count(), checkpointsLeft: await page.getByTestId('checkpoint').count() })
+        await look(w, 'after-keep-all', '남은 점검 칸을 모두 「같은 방법으로 이어 가기」 로 고른 뒤')
+      }
+      await w.close()
+    })
+  }
+})
