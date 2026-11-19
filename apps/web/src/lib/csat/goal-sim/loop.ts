@@ -49,6 +49,8 @@ export interface RunInput {
   gapRule?: 'all' | 'weakOnly'
   /** LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값 · 없으면 now) */
   reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable'
+  /** S52 — 전망 중간 신호를 센다(스위치 CSAT_MAP_OUTLOOK_STALL 과 같은 길) */
+  outlookStall?: boolean
 }
 
 export interface PointedCell { cell: CellId; state: string; n: number; trueP: number | null; trulyWeak: boolean | null; unstable: boolean }
@@ -62,6 +64,8 @@ export interface RoundSnap {
   trueScore: number
   stage: GoalReachView['stage']
   pointed: PointedCell[]
+  /** S52 — 그 회차 화면에 「채울 칸이 두 주기째 줄지 않음」 이 섰는가(outlookStall 일 때만 의미) */
+  stall: boolean
   /** 가리킨 칸 가운데 실제로 약한 칸의 비율(판정할 수 있는 칸만) · 앞 3칸 */
   precision: number | null
   precisionTop3: number | null
@@ -143,7 +147,7 @@ export function runLearner(input: RunInput): RunResult {
   const flag = (code: FlagCode, round: number, detail: string) => flags.push({ code, round, detail })
   const view = (day: number, draft?: ComposeInput['draft']): GoalReachView => composeGoalReach({
     basis: criterion.basis, frozen, draft, asOf: at(day, 12), goal, records, scores, choices, dailyBasics: false, planAsOf, methodHistory,
-    exams: [...input.catalog], takenExamIds: taken, done, decided, reachRule: input.reachRule,
+    exams: [...input.catalog], takenExamIds: taken, done, decided, reachRule: input.reachRule, outlookStall: input.outlookStall,
   })
   const save = (day: number, draft?: ComposeInput['draft']) => { const x = view(day, draft); if (x.alloc) frozen = { savedAt: at(day, 12), goalVersionId: null, lines: x.lines, alloc: x.alloc } }
   const sit = (exam: SimExam, day: number) => {
@@ -175,7 +179,7 @@ export function runLearner(input: RunInput): RunResult {
     const missedClear = clearWeak.filter((c) => !pointedSet.has(c))
     const trueScore = expectedScore(input.exams, ability, boost(), params)
     const s: RoundSnap = {
-      round, day, examId, observedScore: observed, observedGrade: v.current.grade, trueScore: +trueScore.toFixed(2), stage: v.stage, pointed,
+      round, day, examId, observedScore: observed, observedGrade: v.current.grade, trueScore: +trueScore.toFixed(2), stage: v.stage, pointed, stall: !!v.stall,
       precision: judged.length ? judged.filter((p) => p.trulyWeak).length / judged.length : null,
       precisionTop3: top.length ? top.filter((p) => p.trulyWeak).length / top.length : null,
       missedWeak, weakInMargin: weakInMargin.length,
