@@ -286,3 +286,92 @@ test.describe('2단계 — 2주 뒤(실제 시각)', () => {
     })
   }
 })
+
+// ───────────── 꼭지 화면 확인(2026-11-19 리드 추가 · 좁은 너비 390) ─────────────
+// 교재 풀이자들이 자료 꼴만 보고 짐작한 화면 위험을 실제 화면으로 가른다(확인됨 / 아님 / 미검증).
+// 꼭지 화면은 계획 여부를 보지 않는다(bank_lesson_open = 열린 품목이면 열림) — 그래서 주소로 바로 연다. 화면 모양은 계획에서 [풀기] 로 연 것과 같다.
+//   WORKF_WALK_PHASE=lessons(실제 시각 서버 · 엔진 스위치만 있으면 된다) · 결과는 walk-lessons.jsonl · shots/lesson-*.png
+const LESSONS: { key: string; what: string; product: string; lesson: string }[] = [
+  { key: 'vocab-g2-0739ae46', what: '어휘(고2)', product: '0739ae46-d57e-4135-83d5-c1c5bed1fc2b', lesson: '8c2e557a-391c-46b9-a484-f4d37ab94c93' },
+  { key: 'vocab-kice3-9a7d4cb1', what: '어휘(고3)', product: '9a7d4cb1-1d17-4c1d-a0ce-fd878b4a4540', lesson: 'cac01e3a-7fee-497a-8104-68a62becac39' },
+  { key: 'summary-g1-4f25e2c5', what: '요약(고1)', product: '4f25e2c5-eddc-4553-b6c8-ee2e2a056ec9', lesson: '190feec1-07c6-4953-962b-a01a81b26b6a' },
+  { key: 'summary-kice3-725360be', what: '요약(고3)', product: '725360be-c307-4289-9e14-3f9eb994a773', lesson: 'f9106962-8d50-4428-bc85-f6acb8423512' },
+  { key: 'implication-kice3-16e9bfcd', what: '함축(고3)', product: '16e9bfcd-7560-4e39-ae67-348b48883321', lesson: 'f6d82ea9-bb24-45e8-8c6e-55ba2373e07e' },
+  { key: 'implication-g1-b6bfa792', what: '함축(고1)', product: 'b6bfa792-e355-4eff-8de8-9b67409b58bb', lesson: '4cb897f7-624b-4a31-a5fe-a1b1dfb72571' },
+  { key: 'content-g1-ba67b29b', what: '내용 일치(고1)', product: 'ba67b29b-1542-44a8-a11e-3e5ee6dcbb27', lesson: 'f6e55429-3ee3-4932-85d8-a45d82ca95e1' },
+  { key: 'content-g2-6a6d18f9', what: '내용 일치(고2)', product: '6a6d18f9-8a51-4784-b5b3-652af1413f60', lesson: '9b4ab47e-b10e-434f-b79b-f34f62c85cd8' },
+  { key: 'content-kice3-e85462b2', what: '내용 일치(고3)', product: 'e85462b2-752a-4756-8be7-eed0438ce7a0', lesson: 'a7b06e2f-1ad6-4c5a-86e3-f284bf70d1aa' },
+]
+
+test.describe('꼭지 화면 확인(390)', () => {
+  test.skip(PHASE !== 'lessons', 'WORKF_WALK_PHASE=lessons 서버에서만 돈다(건너뜀은 통과가 아니다)')
+  test('어휘 · 요약 · 함축 · 내용 일치 꼭지 — 첫 문항 화면', async ({ browser }) => {
+    const acc = await freshAccount(browser, 'wf-walk-lessons')
+    console.log(`[walk] 꼭지 확인 합성 계정 ${acc.email}`)
+    const ctx = await browser.newContext({ storageState: acc.storageState, viewport: NARROW, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
+    page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/api/analytics/')) errors.push(`${r.status()} ${new URL(r.url()).pathname}`) })
+    fs.mkdirSync(SHOTS, { recursive: true })
+    for (const l of LESSONS) {
+      await page.goto(`/csat/goal/lesson/${l.product}/${l.lesson}`, { waitUntil: 'load', timeout: 180_000 })
+      const opened = await page.getByTestId('bank-lesson').or(page.getByTestId('bank-lesson-unavailable')).first().waitFor({ timeout: 180_000 }).then(() => true).catch(() => false)
+      if (!opened || (await page.getByTestId('bank-lesson-unavailable').isVisible().catch(() => false))) {
+        writeLine({ phase: PHASE, id: 'lesson-check', key: l.key, what: l.what, opened: false, says: ((await page.locator('main').textContent().catch(() => '')) ?? '').slice(0, 200) })
+        continue
+      }
+      await expect(page.getByTestId('bank-lesson-starting')).toHaveCount(0, { timeout: 60_000 })
+      await page.getByRole('radio').first().waitFor({ timeout: 60_000 })
+      await page.waitForTimeout(400)
+      await page.screenshot({ path: path.join(SHOTS, `lesson-${l.key}-narrow.png`), fullPage: true })
+      const facts = await page.evaluate(() => {
+        const item = document.querySelector('[data-testid="dcp-item-start"]') ?? document.querySelector('section[aria-label]')
+        const root = (item ?? document.body) as HTMLElement
+        const stemEl = root.querySelector('p') as HTMLElement | null
+        const stem = stemEl?.innerText.trim() ?? ''
+        // 어휘: 번호(sup)와 밑줄 낱말(u)이 같은 줄에 붙어 있는가 · 지문이 문장마다 줄을 나누는가
+        const sups = Array.from(root.querySelectorAll('sup'))
+        const pairs = sups.map((s) => {
+          const u = s.nextElementSibling as HTMLElement | null
+          const a = s.getBoundingClientRect()
+          const b = u?.getBoundingClientRect()
+          return { label: s.textContent ?? '', word: u?.textContent ?? '', sameLine: !!b && Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < 14 && a.right <= b.left + 4, wordWraps: u ? u.getClientRects().length > 1 : false }
+        })
+        const passageP = sups[0]?.closest('p') ?? null
+        let sentenceStarts: number[] = []
+        let sentences = 0
+        if (passageP) {
+          const left = passageP.getBoundingClientRect().left + parseFloat(getComputedStyle(passageP).paddingLeft)
+          const spans = Array.from(passageP.children) as HTMLElement[]
+          sentences = spans.length
+          sentenceStarts = spans.map((sp) => { const r = sp.getClientRects()[0]; return r ? Math.round(r.left - left) : -1 })
+        }
+        // 요약: 요약문 상자(점선 테두리)와 지문 상자 사이 · (A)(B) 자리가 따로 꾸며졌는가
+        const ps = Array.from(root.querySelectorAll('p')) as HTMLElement[]
+        const dashed = ps.find((p) => getComputedStyle(p).borderTopStyle === 'dashed')
+        const passageBox = (Array.from(root.querySelectorAll('div')) as HTMLElement[]).find((d) => getComputedStyle(d).borderTopStyle === 'solid' && d.querySelector('p') && (d.innerText.length > 200)) ?? null
+        const gap = dashed && passageBox ? Math.round(dashed.getBoundingClientRect().top - passageBox.getBoundingClientRect().bottom) : null
+        const slotStyled = dashed ? Array.from(dashed.querySelectorAll('*')).some((e) => /\(A\)|\(B\)/.test(e.textContent ?? '')) : null
+        // 함축: 지문 안 밑줄(u)
+        const passageU = passageBox ? (Array.from(passageBox.querySelectorAll('u')) as HTMLElement[]).map((u) => u.innerText.slice(0, 60)) : []
+        // 내용 일치: 발문의 「않는」 이 따로 강조되는가(발문 줄 안의 강조 요소)
+        const emph = stemEl ? Array.from(stemEl.querySelectorAll('strong,b,em,u,mark,span')).filter((e) => /않/.test(e.textContent ?? '')).map((e) => `${e.tagName.toLowerCase()}:${e.textContent ?? ''}`) : []
+        return {
+          stem, stemWeight: stemEl ? getComputedStyle(stemEl).fontWeight : null,
+          vocab: sups.length ? { markers: sups.length, pairs, sentences, sentenceStarts } : null,
+          summary: dashed ? { text: dashed.innerText.slice(0, 220), gapPx: gap, slotStyled } : null,
+          passageUnderline: passageU,
+          stemEmphasis: emph,
+          overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        }
+      })
+      writeLine({ phase: PHASE, id: 'lesson-check', key: l.key, what: l.what, opened: true, ...facts })
+      console.log(`[walk] 꼭지 ${l.key} · 발문 「${facts.stem.slice(0, 40)}」 · 어휘 ${facts.vocab ? `${facts.vocab.markers}개 · 붙음 ${facts.vocab.pairs.filter((x) => x.sameLine).length}` : '-'} · 요약 상자 ${facts.summary ? `간격 ${facts.summary.gapPx}px` : '-'} · 지문 밑줄 ${facts.passageUnderline.length}`)
+    }
+    writeLine({ phase: PHASE, id: 'lesson-check-errors', errors })
+    await ctx.close()
+  })
+})
