@@ -91,8 +91,24 @@ export interface BankView {
   mix?: Record<string, string>
   /** 교재 맞춤에 기준별 유형 평균표를 썼다(v5-canon-1.15 · S48 · CSAT_MAP_CELL_MIX=1 일 때만 true — 꺼지면 키도 없다). 화면은 같은 표로 교재 곁의 말을 낸다 */
   byBasis?: true
+  /** 이번 교재 읽기가 실패했다(S51 · 작업 F B-W1) — 목록 · 이번 주 · 꼭지는 비었다. 화면은 교재 자리에서만 그 사실을 말하고 다시 불러오기를 둔다 */
+  failed?: true
 }
 export const EMPTY_BANK: BankView = { offers: {}, week: null, lessons: {} }
+export const FAILED_BANK: BankView = { offers: {}, week: null, lessons: {}, failed: true }
+
+/**
+ * 목표 화면 · API 가 쓰는 교재 읽기(S51) — 교재 조회(bank_products_for · 차례 · 진행) 하나가 실패해도 목표 · 지도 · 계획 · 저장된 기록은 그대로 그린다.
+ * 교재는 계획의 실행 면이라, 실패하면 FAILED_BANK 를 내고 화면이 교재 자리에서 다시 불러오게 한다. 목표 자체의 읽기 실패 · 로그인 오류는 여기 오기 전에 난다(기존 계약 그대로).
+ */
+export async function loadBankViewSafe(...args: Parameters<typeof loadBankView>): Promise<BankView> {
+  try {
+    return await loadBankView(...args)
+  } catch (e) {
+    console.error('[csat-goal-bank]', e)
+    return FAILED_BANK
+  }
+}
 
 export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null; editions?: EditionNote[] }, env: Record<string, string | undefined> = process.env): Promise<BankView> {
   if (!db) return EMPTY_BANK
