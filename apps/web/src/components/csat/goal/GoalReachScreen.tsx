@@ -73,6 +73,14 @@ export async function bankAgain(get: typeof fetch = fetch): Promise<BankView | n
  *  맨 위 「다음에 할 것」 에서 눌렀으면 그 줄의 링크(다음 행동)로, 교재 실패 상자에서 눌렀으면 돌아온 교재가 놓인 「채울 칸」 제목으로 */
 export type BankRetryFrom = 'top' | 'box'
 export const BANK_BACK_SAYS = '교재를 다시 불러왔어요 — 칸의 교재와 이번 주 꼭지가 채워졌어요.'
+/** 다시 불러오기가 또 실패했을 때(S57 · 작업 F B-W25) — 초점이 문서 처음(body)으로 빠지지 않게 누른 그 단추로.
+ *  이미 그 단추에 있으면 건드리지 않는다(화면 읽기가 같은 이름을 두 번 읽지 않게) */
+export function focusAfterRetryFail(from: BankRetryFrom, doc: Pick<Document, 'querySelector' | 'activeElement'> = document) {
+  const el = doc.querySelector<HTMLElement>(from === 'top' ? '[data-testid="next-step-bank-reload"]' : '[data-testid="bank-reload"]')
+  if (!el) return null
+  if (doc.activeElement !== el) el.focus()
+  return from === 'top' ? 'next-step-bank-reload' : 'bank-reload'
+}
 export function focusAfterBank(from: BankRetryFrom, doc: Pick<Document, 'querySelector'> = document) {
   const el = (from === 'top' ? doc.querySelector<HTMLElement>('[data-testid="next-step-link"]') : null) ?? doc.querySelector<HTMLElement>('#gap-h')
   if (!el) return null
@@ -128,10 +136,19 @@ export function GoalReachScreen(props: Props) {
   const reload = useCallback(() => { window.location.reload() }, [])
   // 교재만 다시 읽는다(S51) — 목표 · 계획 · 기록은 그대로 두고 화면의 교재 부분만 바꾼다. 다시 실패하면 교재 자리의 말이 그대로 남는다
   const [bankRetry, setBankRetry] = useState<'idle' | 'loading' | 'again'>('idle')
+  // 진행 중에는 다시 보내지 않는다(S57) — 단추는 disabled 대신 aria-disabled 라 눌려도 여기서 막는다
+  const bankInFlight = useRef(false)
   const reloadBank = useCallback(async (from: BankRetryFrom) => {
+    if (bankInFlight.current) return
+    bankInFlight.current = true
     setBankRetry('loading')
-    const again = await bankAgain()
-    if (!again) { setBankRetry('again'); return }
+    const again = await bankAgain().finally(() => { bankInFlight.current = false })
+    if (!again) {
+      setBankRetry('again')
+      // 또 실패: 누른 단추에 초점을 남긴다(S57 · B-W25) — 「잠시 뒤 다시 눌러 주세요」 의 그 단추
+      window.requestAnimationFrame(() => { focusAfterRetryFail(from) })
+      return
+    }
     setBank(again); setBankRetry('idle'); setNotice(BANK_BACK_SAYS)
     // 실패 말과 단추가 사라진 뒤(다음 그리기) 초점을 옮긴다(S54 · B-W22)
     window.requestAnimationFrame(() => { focusAfterBank(from) })
@@ -960,7 +977,7 @@ function BankFailed({ retry, onRetry }: { retry: 'idle' | 'loading' | 'again'; o
     <div role="status" className={`${box} mt-6`} data-testid="bank-failed">
       <p><strong>교재를 지금 불러오지 못했어요.</strong> 목표 · 지도 · 계획과 저장된 기록은 그대로예요 — 교재 목록과 이번 주 꼭지만 비어 있어요.</p>
       {retry === 'again' && <p className="mt-1" data-testid="bank-failed-again">다시 불러오기도 실패했어요. 잠시 뒤 다시 눌러 주세요.</p>}
-      <button type="button" className={`${btn} mt-2`} disabled={retry === 'loading'} onClick={onRetry} data-testid="bank-reload">{retry === 'loading' ? '불러오는 중…' : '교재 다시 불러오기'}</button>
+      <button type="button" className={`${btn} mt-2 aria-disabled:opacity-50`} aria-disabled={retry === 'loading' || undefined} onClick={retry === 'loading' ? undefined : onRetry} data-testid="bank-reload">{retry === 'loading' ? '불러오는 중…' : '교재 다시 불러오기'}</button>
     </div>)
 }
 /** 「다음에 할 것」 안의 교재 실패(S54 · 작업 F B-W21) — 맨 위에서 이번 주 꼭지가 비어 있는 이유와 다시 불러오기에 바로 닿게. 교재가 없다고 말하지 않는다 */
@@ -969,7 +986,7 @@ export function NextStepBankFailed({ retry, onRetry }: { retry: 'idle' | 'loadin
     <div role="status" className="mt-2 border-t border-[var(--bd)] pt-2" data-testid="next-step-bank-failed">
       <p>교재를 지금 불러오지 못해 칸의 교재와 이번 주 꼭지가 비어 있어요. 목표 · 지도 · 계획과 저장된 기록은 그대로예요.</p>
       {retry === 'again' && <p className="mt-1" data-testid="next-step-bank-again">다시 불러오기도 실패했어요. 잠시 뒤 다시 눌러 주세요.</p>}
-      <button type="button" className={`${btn} mt-2`} disabled={retry === 'loading'} onClick={onRetry} data-testid="next-step-bank-reload">{retry === 'loading' ? '불러오는 중…' : '교재 다시 불러오기'}</button>
+      <button type="button" className={`${btn} mt-2 aria-disabled:opacity-50`} aria-disabled={retry === 'loading' || undefined} onClick={retry === 'loading' ? undefined : onRetry} data-testid="next-step-bank-reload">{retry === 'loading' ? '불러오는 중…' : '교재 다시 불러오기'}</button>
     </div>)
 }
 /** 채울 칸의 「교재」 — 계획 줄과 같은 말을 한다(작업 F · E2E-B-1 · S37 규칙 B). 보일 교재가 없으면 없다고 말하고 대신 할 것을 말한다 */
