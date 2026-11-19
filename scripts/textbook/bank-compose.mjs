@@ -22,6 +22,7 @@
 // 실행: pnpm dlx tsx scripts/textbook/bank-compose.mjs --spec <파일> [--commit] [--open]
 
 import { arg, flag, gate, readJson, selectIn, serviceDb } from './_bank.mjs'
+import { articleRoots, productFamilyRoots } from './_family.mjs'
 
 const { LEDGER_GENRE_EXCLUDED_TYPES: LEDGER_GENRE_EXCLUDED } = await import(new URL('../../packages/library-pipeline/src/textbook/ledger-line.ts', import.meta.url).href)
 
@@ -97,9 +98,20 @@ for (const b of bank) {
     vl_avg: Number(b.review_summary?.source?.basis === 'ledger' ? b.review_summary.source.mean_v : arts.get(b.source_article_id)?.vrl_components?.weighted_avg) })
 }
 
+// S50(F 의 A-F1): 글 가족(adapted_from_id 의 뿌리)으로 겹침을 막는다 —
+//   ① 다른 열린 · 초안 품목(이 판이 바꾸는 옛 판 spec.replaces 는 빼고)에 같은 가족의 글이 있으면 후보에서 뺀다
+//   ② 한 품목 안에서 같은 가족의 글 둘(원래 글 · 고친 글)은 apart 묶음으로 하나만 싣는다
+const roots = await articleRoots(db, candidates.map((c) => c.article_id))
+const blocked = await productFamilyRoots(db, { except: spec.replaces ? [spec.replaces] : [] })
+const famOf = (id) => roots.get(String(id)) ?? String(id)
+const fresh = candidates.filter((c) => !blocked.has(famOf(c.article_id)))
+if (fresh.length < candidates.length) console.log(`가족 거름 — 다른 권에 같은 가족의 글이 있는 후보 ${candidates.length - fresh.length} 뺌`)
+const families = new Map()
+for (const c of fresh) families.set(famOf(c.article_id), (families.get(famOf(c.article_id)) ?? new Set()).add(String(c.article_id)))
+const familyApart = [...families.values()].filter((s) => s.size > 1).map((s) => [...s])
 const out = gate.composeBankProduct(
-  { unitTypes: spec.unit_types, lessonsPerUnit: spec.lessons_per_unit, itemsPerLesson: spec.items_per_lesson, seed: `${spec.run}:${spec.slot}:${spec.revision ?? 1}`, excludeArticles: exclude, apartArticles: spec.apart_articles ?? [], preferItems: new Set(spec.keep_items ?? []) },
-  candidates,
+  { unitTypes: spec.unit_types, lessonsPerUnit: spec.lessons_per_unit, itemsPerLesson: spec.items_per_lesson, seed: `${spec.run}:${spec.slot}:${spec.revision ?? 1}`, excludeArticles: exclude, apartArticles: [...(spec.apart_articles ?? []), ...familyApart], preferItems: new Set(spec.keep_items ?? []) },
+  fresh,
 )
 const level = gate.passageBand(spec.basis, out.units.flatMap((u) => u.lessons.flatMap((l) => l.items.map((i) => i.vl_avg))))
 console.log(`자리 ${spec.slot} — 후보 ${candidates.length} · 실을 문항 ${out.articleIds.length} · 지문 수준 ${level.band}(${level.median})`)

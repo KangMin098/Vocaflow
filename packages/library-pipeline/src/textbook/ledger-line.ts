@@ -114,7 +114,11 @@ export const LEDGER_BAND_FOR_BASIS: Record<'g1' | 'g2' | 'kice3', string> = { g1
  * 갈래 → 그 갈래로 만들지 않는 유형(S42). 편지 · 안내문은 글의 「목적 · 심경」 을 묻는 글이라 주제 · 요지 · 제목 · 요약을 붙이면
  * 정답이 「~을 요청한다」 같은 목적 꼴이 되어 발문과 어긋났다(S41 고1 요지 2bf8339c). 목적 · 심경 쪽으로만 쓴다.
  */
-export const LEDGER_GENRE_EXCLUDED_TYPES: Readonly<Record<string, readonly string[]>> = { letter_notice: ['topic', 'main_point', 'title', 'summary'] }
+// S50(F 의 A-F3): 함축(21번)은 설명 · 논증문의 비유 표현을 묻는다 — 이야기 글의 밑줄은 인물의 행동 · 사실 묘사가 되어 「행동 이유 추론」 이 됐다(고1 함축 8편 중 6편이 서사).
+export const LEDGER_GENRE_EXCLUDED_TYPES: Readonly<Record<string, readonly string[]>> = {
+  letter_notice: ['topic', 'main_point', 'title', 'summary', 'implication'],
+  narrative: ['implication'],
+}
 
 export interface LedgerSlot {
   basis: keyof typeof LEDGER_LEVEL_FOR_BASIS

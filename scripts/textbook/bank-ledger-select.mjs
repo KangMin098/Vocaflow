@@ -18,6 +18,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { arg, selectIn, serviceDb, writeJson } from './_bank.mjs'
+import { articleRoots } from './_family.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
@@ -93,6 +94,10 @@ const byLedger = new Map(ledger.map((l) => [l.id, l]))
 const picked = []
 const count = Object.fromEntries(types.map((t) => [t, 0]))
 const usedArticle = new Set()
+// S50(F 의 A-F1): 「이미 쓴 글」 을 글 가족(adapted_from_id 의 뿌리)으로 본다 — 고친 글(fix-…) · 원래 글이 서로 다른 권에 실리지 않게
+const rootOf = await articleRoots(db, [...arts.keys(), ...exclude])
+const familyRoot = (id) => rootOf.get(String(id)) ?? String(id)
+const excludeRoots = new Set([...exclude].map(familyRoot))
 const ordered = [...spans].sort((a, b) => {
   const x = String(byLedger.get(a.ledger_id).article_id).localeCompare(String(byLedger.get(b.ledger_id).article_id))
   // S36: 같은 글이면 재분할 토막(1.1-sub)을 먼저 본다 — 한 글은 한 번만 쓰이므로 토막이 맞으면 토막이 뽑힌다.
@@ -106,6 +111,7 @@ for (const s of ordered) {
   if (!a || a.source !== 'original') { no('자체 작성 글이 아님'); continue }
   if (a.display_only || !String(a.content ?? '').trim()) { no('본문 없음 · 표시 전용'); continue }
   if (exclude.has(String(a.id)) || usedArticle.has(a.id)) { no('이미 쓴 글'); continue }
+  if (excludeRoots.has(familyRoot(a.id)) || usedArticle.has(familyRoot(a.id))) { no('이미 쓴 글의 가족(고친 글 · 원래 글)'); continue }
   const bandRow = bandOf.get(s.id)
   const facts = { ...s, decision: l.decision, rubric_version: l.rubric_version, band: bandRow && bandRow.span_content_sha256 === s.span_content_sha256 ? bandRow : null }
   // 수를 맞춰 번갈아: 맞는 유형 가운데 지금까지 덜 뽑힌 것.
@@ -142,6 +148,7 @@ for (const s of ordered) {
   }
   count[type]++
   usedArticle.add(a.id)
+  usedArticle.add(familyRoot(a.id))
   picked.push({
     article_id: a.id,
     type,
