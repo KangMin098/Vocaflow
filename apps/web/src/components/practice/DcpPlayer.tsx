@@ -47,6 +47,7 @@ export function DcpPlayer({
   doneCopy,
   onGraded,
   onBack,
+  backFresh = false,
   revisit = false,
   causeChips = true,
   causeHref,
@@ -79,6 +80,11 @@ export function DcpPlayer({
   onGraded?: (item: DcpItem, result: DcpGradeOk) => void
   /** 완료 화면의 돌아가기를 눌렀다(계측용) */
   onBack?: () => void
+  /**
+   * 돌아갈 화면이 방금 푼 결과로 바뀌는 곳이면 켠다(S56 · 작업 F B-W20) — 화면 안 이동(Link)은 라우터 캐시에 남은
+   * 옛 화면(예: 학습지도의 남은 꼭지 수)을 30초 동안 보여 준다. 켜면 같은 주소로 문서 전체를 새로 읽는다. 기록은 다시 쓰지 않는다(이동뿐).
+   */
+  backFresh?: boolean
   /**
    * 완료 화면의 「이미 본 해설 다시 보기」(opt-in). 세션 · 자료 경계를 확인한 호출자(기사 연습 다리 · 합성 dev)만 켠다.
    * 끄면 피드백 기록을 아예 모으지 않는다(예전 동작).
@@ -367,14 +373,10 @@ export function DcpPlayer({
             {custom ? custom.body : `${total}문항 중 ${correctCount}문항을 맞혔어요. 꾸준함이 실력이 돼요.`}
           </p>
         </div>
-        <Link
-          href={backHref}
-          onClick={onBack}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] no-underline shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] active:bg-[var(--p-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)]"
-        >
+        <BackLink href={backHref} fresh={backFresh} onClick={onBack}>
           <Home size={16} strokeWidth={2} aria-hidden />
           {backCta}
-        </Link>
+        </BackLink>
         {doneChoice && (
           <Link
             href={doneChoice.href}
@@ -544,6 +546,14 @@ export function shouldFocusFeedback({ intent, phase, active, body }: { intent: b
   if (!intent || phase !== 'graded') return false
   const a = active as { isConnected?: boolean } | null
   return !a || a === body || a.isConnected === false
+}
+
+/** 완료 화면의 돌아가기(S56) — fresh 면 문서 전체 이동(<a>), 아니면 화면 안 이동(Link). 모양 · 초점(S55)은 같다 */
+export function BackLink({ href, fresh, onClick, children }: { href: string; fresh: boolean; onClick?: () => void; children: ReactNode }) {
+  const className = 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] no-underline shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] active:bg-[var(--p-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)]'
+  return fresh
+    ? <a href={href} onClick={onClick} className={className} data-testid="dcp-back" data-fresh="true">{children}</a>
+    : <Link href={href} onClick={onClick} className={className} data-testid="dcp-back">{children}</Link>
 }
 
 // ── T-0249 — 다음 · 마치기 뒤 초점 인계(순수) ──

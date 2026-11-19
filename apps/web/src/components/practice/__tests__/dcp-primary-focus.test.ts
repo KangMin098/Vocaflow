@@ -21,11 +21,11 @@ function classNear(src: string, marker: string): string {
   return m![1]
 }
 
-/** 완료 화면의 돌아가기 링크(<Link href={backHref} …>)의 className */
+/** 완료 화면의 돌아가기 링크(BackLink · S56)의 className */
 function linkClass(src: string): string {
-  const at = src.indexOf('href={backHref}')
+  const at = src.indexOf('export function BackLink')
   expect(at).toBeGreaterThan(0)
-  return /className="([^"]+)"/.exec(src.slice(at))![1]
+  return /const className = '([^']+)'/.exec(src.slice(at))![1]
 }
 
 describe('꼭지 주 단추의 초점 테두리', () => {
