@@ -50,6 +50,12 @@ export const REACH_RULE_ENV = 'CSAT_MAP_REACH_RULE' as const
  */
 export const OUTLOOK_STALL_ENV = 'CSAT_MAP_OUTLOOK_STALL' as const
 export const outlookStallOn = (env: Record<string, string | undefined> = process.env) => env[OUTLOOK_STALL_ENV] === '1'
+/**
+ * 교재 풀이 칸 보조 한 줄(S66 ②㉡ · 기본 꺼짐) — 채울 칸마다 정확 교재를 최근 2주에 안정적으로 맞혔으면 그 칸 아래 한 줄(bank-aux.ts).
+ * CSAT_MAP_BANK_AUX=1 일 때만. 칸 상태 · 채울 칸 · 도달 · 계획의 계산은 바꾸지 않는다(말만 더한다).
+ */
+export const BANK_AUX_ENV = 'CSAT_MAP_BANK_AUX' as const
+export const bankAuxOn = (env: Record<string, string | undefined> = process.env) => env[BANK_AUX_ENV] === '1'
 /*   judgeable2  — judgeable + 점수 조건 「최근 두 장 연속 목표 등급 이상」(S66 · B_DECISIONS ①㉣ 채택 · 정본 후보 v5-canon-1.16 · 모의 거짓 0) */
 export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2'
 export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable', 'judgeable2']
