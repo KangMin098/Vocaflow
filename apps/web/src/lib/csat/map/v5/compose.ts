@@ -23,7 +23,7 @@ export interface ComposeInput {
   goal: { targetGrade: Grade | null; targetDate: string | null; weeklyMinutes: number | null; versionId?: number | null } | null
   records: LearnerRecord[]
   /** 실제 시험 점수(응답지 채점 또는 점수만 넣은 기록) — 「지금 몇 등급」 은 이것으로만 말한다 */
-  scores: { takenAt: string; total: number | null; grade: Grade | null; source: 'sheet' | 'score_only' }[]
+  scores: { takenAt: string; total: number | null; grade: Grade | null; source: 'sheet' | 'score_only'; /** 응답지 회차 id — 연속 판정에서 같은 회차를 한 번만 센다(F 17단계) */ examId?: string }[]
   choices: PlanChoice[]
   dailyBasics: boolean
   /** 계획을 처음 세운 실제 시점(주차의 기준) — 없으면 asOf(아직 저장한 계획이 없다) */
@@ -144,6 +144,15 @@ export function twoInRowMet(scores: { grade: number | null; total: number | null
   return inRowMet(scores, target, 2)
 }
 /** 최근 k 기록 연속 목표 이상(judgeable3 은 k = 3) — 가장 최근 기록이 없으면 null · 모자라면 false */
+/**
+ * 연속 판정에 쓸 기록 — 같은 회차(examId)를 다시 넣은 것은 가장 최근 하나만 남긴다(F 17단계 되물음: 같은 회차를 날짜만 바꿔 세 번 넣으면 「세 번 연속」 이 되던 것).
+ * 회차 id 가 없는 기록(점수만 넣은 것)은 그대로 둔다. 순서는 시각 순 그대로.
+ */
+export function distinctExamScores<T extends { examId?: string }>(scores: readonly T[]): T[] {
+  const lastAt = new Map<string, number>()
+  scores.forEach((s, i) => { if (s.examId) lastAt.set(s.examId, i) })
+  return scores.filter((s, i) => !s.examId || lastAt.get(s.examId) === i)
+}
 export function inRowMet(scores: { grade: number | null; total: number | null }[], target: number, k: number): boolean | null {
   const g = (s: { grade: number | null; total: number | null } | undefined) => (s ? s.grade ?? (s.total !== null ? gradeOfScore(s.total) : null) : null)
   if (g(scores.at(-1)) === null) return null
@@ -298,9 +307,9 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     lines, alloc, progress, outlook: view, replan: replanProposals(alloc, lastWeekRate),
     recommend, checkpoints, checkDue: checkpoints.length > 0, anchors, changes,
     reached: rule === 'judgeable3'
-      ? { cellsMet: gap.minimumMet, scoreMet: inRowMet(scores, target, 3), scoreRule: 'three_in_row' as const }
+      ? { cellsMet: gap.minimumMet, scoreMet: inRowMet(distinctExamScores(scores), target, 3), scoreRule: 'three_in_row' as const }
       : rule === 'judgeable2'
-      ? { cellsMet: gap.minimumMet, scoreMet: twoInRowMet(scores, target), scoreRule: 'two_in_row' as const }
+      ? { cellsMet: gap.minimumMet, scoreMet: twoInRowMet(distinctExamScores(scores), target), scoreRule: 'two_in_row' as const }
       : { cellsMet: gap.minimumMet, scoreMet: current.grade === null ? null : current.grade <= target },
     ...(stall ? { stall } : {}),
   }

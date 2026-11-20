@@ -300,7 +300,7 @@ export function noOfferSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule 
   const head = plan ? BOOK_PLAN_HEAD[plan] : '이 칸에 맞는 교재가 아직 없어요.'
   if (exact.length) return `${head} 앱 밖에서 이 칸의 유형(${typeList(exact)})을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
   const { easier, harder } = neighbourTypes(cell, rule)
-  const fact = harder.length ? ` 이 칸은 ${typeList(harder)} 가운데 덜 틀리는 문항들이에요.` : easier.length ? ` 이 칸은 ${typeList(easier)} 가운데 더 틀리는 문항들이에요.` : ''
+  const fact = harder.length ? ` 이 칸은 ${typeList(harder)} 가운데 쉬운 편(오답률이 낮은 편) 문항들이에요.` : easier.length ? ` 이 칸은 ${typeList(easier)} 가운데 어려운 편(오답률이 높은 편) 문항들이에요.` : ''
   return `${head}${fact} 앱 밖에서 이 칸의 기출을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
 }
 

@@ -86,7 +86,7 @@ describe('말', () => {
     // S49 — 내용 일치(content_match → R-FACT)가 공장 유형이 되어 E2-D1 은 유형 이름을 댄다
     expect(noOfferSays('E2-D1' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 유형(내용 일치)을 주 8문항 연습하고 「한 것 표시」 를 해요.')
     expect(noOfferSays('E2-D3' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 기출을 주 8문항 연습하고 「한 것 표시」 를 해요.')
-    expect(noOfferSays('V2-D4' as CellId, 8)).toContain('이 칸은 어휘 가운데 더 틀리는 문항들이에요.')
+    expect(noOfferSays('V2-D4' as CellId, 8)).toContain('이 칸은 어휘 가운데 어려운 편(오답률이 높은 편) 문항들이에요.')
     for (const c of ['R3-D2', 'R2-D2', 'E2-D1'] as CellId[]) expect(noOfferSays(c, 8)).not.toContain('준비 중')
   })
   it('기간은 넣지 않고 보여 주기만(주 4꼭지 기준) · 칸에 한 번에 보이는 교재 셋', () => {

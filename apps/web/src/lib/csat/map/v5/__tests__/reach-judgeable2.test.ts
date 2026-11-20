@@ -54,3 +54,14 @@ describe('judgeable3 — 세 기록 연속(지시판 B 3번 권고)', () => {
     expect(reachRuleOf({ CSAT_MAP_REACH_RULE: 'judgeable3' })).toBe('judgeable3')
   })
 })
+
+describe('같은 회차를 다시 넣으면 연속에 한 번만(F 17단계)', () => {
+  it('distinctExamScores: 같은 회차는 가장 최근 하나 · 회차 없는 기록은 그대로', async () => {
+    const { distinctExamScores, inRowMet } = await import('../compose')
+    const rows = [{ grade: 2, total: null, examId: 'H2603G1' }, { grade: 2, total: null, examId: 'H2603G1' }, { grade: 2, total: null, examId: 'H2603G1' }]
+    expect(distinctExamScores(rows)).toHaveLength(1)
+    expect(inRowMet(distinctExamScores(rows), 2, 3)).toBe(false)
+    const mixed = [{ grade: 2, total: null, examId: 'A' }, { grade: 3, total: null }, { grade: 2, total: null, examId: 'A' }, { grade: 2, total: null, examId: 'B' }]
+    expect(distinctExamScores(mixed).map((r) => r.examId ?? '-')).toEqual(['-', 'A', 'B'])
+  })
+})
