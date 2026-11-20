@@ -12,6 +12,7 @@
 //   pnpm dlx tsx scripts/textbook/bank-ledger-select.mjs --basis kice3 --types topic,main_point --band 6 --need 40 --out <파일.json>   (S48: 띠 길 기본)
 //     [--exclude <글 id 목록 JSON>]   이미 다른 자리가 쓴 글을 뺀다(여러 파일은 쉼표로)
 //   --types insert 는 문장 넣기 — 고른 구간에 문장 목록과 원장의 삽입 후보를 싣는다(bank-insert-drain.mjs 가 읽는다)
+//   --types irrelevant 는 무관한 문장(수능 35번) — 고른 구간에 문장 목록을 싣는다(bank-irrelevant-drain.mjs 가 읽는다)
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -82,7 +83,8 @@ const had = await selectIn(db, 'csat_dcp_items', 'id, ref_id, type, paragraph_id
 const hasType = new Map()
 // 문장 넣기는 옛 결정론 문항(문단 번호 0…)이 준비 글 대부분에 붙어 있다 — 원장 길의 문항은 문단 번호 LEDGER_INSERT_PARAGRAPH_IDX 로 따로 넣으므로 그것만 「이미 있음」 으로 센다.
 // 어휘(vocab_choice · S47)도 옛 결정론 문항이 글마다 붙어 있다 — 원장 길 문항(문단 번호 LEDGER_VOCAB_PARAGRAPH_IDX)만 센다.
-for (const r of had) if ((r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) && (r.type !== 'vocab_choice' || r.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX)) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
+// 무관한 문장(irrelevant)도 옛 결정론 문항(남의 글 문장을 끼운 것 · 문단 번호 0…)이 있다 — 원장 길 문항(LEDGER_IRRELEVANT_PARAGRAPH_IDX)만 센다.
+for (const r of had) if ((r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) && (r.type !== 'vocab_choice' || r.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX) && (r.type !== 'irrelevant' || r.paragraph_idx === L.LEDGER_IRRELEVANT_PARAGRAPH_IDX)) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
 
 // 지문 관문의 판정(--passage-gate 일 때만 읽는다)
 const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at, reviewer_model', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []
@@ -146,6 +148,13 @@ for (const s of ordered) {
       .filter((c) => c.position >= 1 && c.position <= 5 && c.position < sentences.length)
     insert = { sentences, candidates, normalized_sha256: L.sha256Hex(L.insertNormalized(text)) }
   }
+  // 무관한 문장: 구간이 5~8문장 · 문장마다 6낱말 이상 — 앞 문장들이 도입, 마지막 넷이 번호 문장이 된다(끼울 문장은 bank-irrelevant-drain 의 집필이 쓴다).
+  let irrelevant = null
+  if (type === 'irrelevant') {
+    const sentences = L.irrelevantSentences(text)
+    if (!sentences) { no('무관한 문장: 5~8문장 · 문장마다 6낱말 이상이 아님'); continue }
+    irrelevant = { sentences, normalized_sha256: L.sha256Hex(L.insertNormalized(text)) }
+  }
   count[type]++
   usedArticle.add(a.id)
   usedArticle.add(familyRoot(a.id))
@@ -156,6 +165,7 @@ for (const s of ordered) {
     ledger: { ledger_id: l.id, span_id: s.id, rubric: l.rubric_version, content_sha256: l.content_sha256, span_content_sha256: s.span_content_sha256, level: s.level, mean_v: s.mean_v, word_count: s.word_count, edit_need: s.edit_need, article_status: a.status, genre: s.genre ?? null, structure: s.structure ?? null },
     deep: L.makerDeep(type, s.deep),
     ...(insert ? { insert } : {}),
+    ...(irrelevant ? { irrelevant } : {}),
   })
 }
 writeJson(out, picked)
