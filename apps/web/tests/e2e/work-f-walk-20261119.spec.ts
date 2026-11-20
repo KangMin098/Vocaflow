@@ -1821,7 +1821,11 @@ test.describe('13단계 2 — 켠 상태 · 실제 시각(f13p2)', () => {
     const final = await f12Look(page, 'final')
     // 화면 맨 위 상태 · 다음에 할 것 · 전망 글(뜻이 통하는지 보려고 글을 남긴다)
     const textOf = async (id: string) => ((await page.getByTestId(id).first().textContent().catch(() => null)) ?? '').replace(/\s+/g, ' ').trim().slice(0, 600)
-    const read = { next: await textOf('next-step'), reached: await textOf('reached'), unjudgeable: await textOf('unjudgeable-cells'), outlook: await textOf('outlook'), gap: await textOf('gap') }
+    const read = { next: await textOf('next-step'), reached: await textOf('reached'), unjudgeable: await textOf('unjudgeable-cells'), outlook: await textOf('outlook'), gap: await textOf('gap'),
+      // B-W26(14단계) — 도달 판단에서 뺀 칸 · 도달 뒤 남은 칸 · 채울 칸마다의 표시 · 낯선 말 풀이
+      reachSkipped: await textOf('reach-skipped-cells'), reachedLeft: await textOf('reached-cells-left'),
+      reachMarks: await page.getByTestId('gap-reach-mark').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-cell') ?? ''}: ${(e as HTMLElement).innerText.trim()}`)),
+      gapTerms: await textOf('gap-terms') }
     writeLine({ phase: PHASE, id: 'f13-p2', email: st.email, afterLink, steps: k.steps, lesson2, sheets, final, read, pageFails: PAGE_FAILS })
     console.log(`[walk] F13-2 ${JSON.stringify({ steps: k.steps.map((s) => `${String(s.step)}:${String(s.ok)}`), lesson2, sheets, final, read }).slice(0, 4000)}`)
     await w.close()
