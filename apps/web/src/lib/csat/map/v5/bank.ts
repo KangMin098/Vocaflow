@@ -280,9 +280,24 @@ export function allDoneSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule 
   return `이 칸의 교재를 다 풀었어요. 다음 교재는 아직 없어요 — 「교재 빼기」 를 누르면 이 줄은 앱 밖에서 ${what} 주 ${itemsPerWeek}문항 연습하는 줄로 이어 가요. 칸이 채워졌는지는 다음 응답지로 봐요.`
 }
 
-export function noOfferSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule | null): string {
+/**
+ * 교재를 만들지 않기로 정한 칸(작업 A `_f/A_TO_B_s65-cells-20261121.md` · B 결정 2026-11-21) — 표시만 · 칸 상태 · 판정 · 계획 배분은 그대로.
+ *   none          교재 없는 칸 — 정확 유형(지칭)은 원장 길 유형이 칸에 붙지 않고 띠 맞는 이야기 글도 없다. 앱 밖 기출로 연습.
+ *   neighbor_only 이웃 품목만 — 정확 유형이 없어 같은 과제의 한 단계 이웃 유형 교재로만 잇는다(나오면 이 줄에 이웃 교재가 보인다).
+ */
+export const CELL_BOOK_PLAN: Partial<Record<Basis, Partial<Record<CellId, 'none' | 'neighbor_only'>>>> = {
+  g1: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
+  g2: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
+}
+export const cellBookPlan = (basis: Basis | null | undefined, cell: CellId) => (basis ? CELL_BOOK_PLAN[basis]?.[cell] ?? null : null)
+const BOOK_PLAN_HEAD = {
+  none: '이 칸은 교재를 만들지 않는 칸이에요(교재 없는 칸 — 이 칸의 문항은 시험과 같은 길이의 이야기 글로만 맞게 만들 수 있는데, 그런 글이 아직 모이지 않았어요).',
+  neighbor_only: '이 칸에 꼭 맞춘 교재는 만들지 않고, 같은 과제의 한 단계 이웃 유형 교재로 이어 가요 — 그 교재가 나오면 이 줄에 보여요.',
+} as const
+export function noOfferSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule | null, basis?: Basis | null): string {
   const exact = itemTypesForCell(cell, rule)
-  const head = '이 칸에 맞는 교재가 아직 없어요.'
+  const plan = cellBookPlan(basis, cell)
+  const head = plan ? BOOK_PLAN_HEAD[plan] : '이 칸에 맞는 교재가 아직 없어요.'
   if (exact.length) return `${head} 앱 밖에서 이 칸의 유형(${typeList(exact)})을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
   const { easier, harder } = neighbourTypes(cell, rule)
   const fact = harder.length ? ` 이 칸은 ${typeList(harder)} 가운데 덜 틀리는 문항들이에요.` : easier.length ? ` 이 칸은 ${typeList(easier)} 가운데 더 틀리는 문항들이에요.` : ''

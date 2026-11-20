@@ -846,7 +846,7 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
                       </>)}</dd>
                     </>)}
                     <dt className="text-[var(--t2)]">방법</dt><dd>{gd.basicMethod}</dd>
-                    <dt className="text-[var(--t2)]">교재</dt><dd data-testid="guidance-textbook">{bank?.failed && !view.lines.some((l) => l.cell === g.cell && !l.closed && l.product) ? <span data-testid="gap-bank-failed">{BANK_FAILED_SHORT}</span> : <GapTextbook cell={g.cell} offers={bank?.offers[g.cell] ?? []} mix={bank?.mix?.[g.cell] ?? null} rule={ruleOf(view, bank)} pick={view.lines.find((l) => l.cell === g.cell && !l.closed)?.product ?? null} />}</dd>
+                    <dt className="text-[var(--t2)]">교재</dt><dd data-testid="guidance-textbook">{bank?.failed && !view.lines.some((l) => l.cell === g.cell && !l.closed && l.product) ? <span data-testid="gap-bank-failed">{BANK_FAILED_SHORT}</span> : <GapTextbook basis={view.basis} cell={g.cell} offers={bank?.offers[g.cell] ?? []} mix={bank?.mix?.[g.cell] ?? null} rule={ruleOf(view, bank)} pick={view.lines.find((l) => l.cell === g.cell && !l.closed)?.product ?? null} />}</dd>
                     {offersShortCheck(gd) && (<><dt className="text-[var(--t2)]">짧은 확인(5~10분 · 시험 아님)</dt><dd><ShortCheck cell={g.cell} live={checksAvailable} busy={busy} onStart={onStart} onSkip={onSkip} /></dd></>)}
                   </dl>)}
               </li>) })}</ol>)}
@@ -905,7 +905,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
             <td className="py-2 pr-3"><input type="checkbox" className="h-5 w-5" aria-label={`${cellName(l.cell)} 계획에 넣기`} checked={d.included} onChange={(e) => set({ included: e.target.checked })} data-testid={`plan-include-${l.cell}`} /></td>
             <td className="pr-3">{cellName(l.cell)}{isListening(l.cell) && <span className="block text-[var(--t2)]" data-testid="listening-note">듣기 — 앱 밖에서 연습해요. 빼도 돼요.</span>}{a.unplaced.includes(l.cell) && <span className="block text-[var(--danger,#9C3A30)]">지금 시간으로는 배분하지 못했어요</span>}</td>
             <td className="pr-3"><select aria-label={`${cellName(l.cell)} 방법`} className={field} value={d.method} onChange={(e) => set({ method: e.target.value as MethodId })} data-testid={`plan-method-${l.cell}`}>{methodsForCell(l.cell).map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select><span className="block text-[var(--t2)]">{methodOf(d.method).how}</span></td>
-            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{bank?.failed && !isListening(l.cell) ? BANK_FAILED_SHORT : isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
+            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{bank?.failed && !isListening(l.cell) ? BANK_FAILED_SHORT : isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule, view.basis)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
             <td className="pr-3">{d.product ? <LessonsPerWeek cell={l.cell} pick={d.product} onPick={(product) => set({ product })} /> : <input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} />}</td>
             <td>2주 뒤 점검 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
@@ -1037,10 +1037,10 @@ export function NextStepBankFailed({ retry, onRetry }: { retry: 'idle' | 'loadin
     </div>)
 }
 /** 채울 칸의 「교재」 — 계획 줄과 같은 말을 한다(작업 F · E2E-B-1 · S37 규칙 B). 보일 교재가 없으면 없다고 말하고 대신 할 것을 말한다 */
-function GapTextbook({ cell, offers, pick, mix = null, rule = null }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; mix?: string | null; rule?: TypeRule | null }) {
+function GapTextbook({ cell, offers, pick, mix = null, rule = null, basis = null }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; mix?: string | null; rule?: TypeRule | null; basis?: Basis | null }) {
   if (pick) return <>계획에 넣은 교재 「{pick.title}」 — 아래 계획에서 꼭지를 풀어요. <span className="text-[var(--t2)]">{pick.fit && pick.fit !== 'exact' ? `${FIT_SHORT[pick.fit]}예요. AI 검수만 거쳤어요.` : BANK_NOTE}</span></>
-  if (offers.length === 0) return <span data-testid="gap-no-offer">{isListening(cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(cell, BASELINE.itemsPerWeek, rule)}{mix ? <span className="block text-[var(--t2)]" data-testid={`gap-cell-mix-${cell}`}>{mix}</span> : null}</span>
-  const exact = offers.every((o) => o.tier === 'exact')
+  if (offers.length === 0) return <span data-testid="gap-no-offer">{isListening(cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(cell, BASELINE.itemsPerWeek, rule, basis)}{mix ? <span className="block text-[var(--t2)]" data-testid={`gap-cell-mix-${cell}`}>{mix}</span> : null}</span>
+  const exact = offers.some((o) => o.tier === 'exact')
   return <>아래 계획의 {cellName(cell)} 줄에서 넣을 수 있는 교재 {offers.length}개 — {offers.slice(0, OFFERS_SHOWN).map((o) => `「${o.title}」`).join(' · ')}{offers.length > OFFERS_SHOWN ? ` 외 ${offers.length - OFFERS_SHOWN}개` : ''}. <span className="text-[var(--t2)]">{exact ? BANK_NOTE : '이 칸에 맞춘 교재는 아직 없어 같은 과제의 한 단계 이웃 유형 교재를 보여 줘요 — 무엇이 다른지는 계획 줄에 적어 두었어요.'}</span></>
 }
 /** 채울 칸이 0 일 때(S37 · 작업 F S-1) — 점수가 목표 미만이면 「다 됐다」 로 읽히는 말을 하지 않고 그 까닭을 말한다(계산값 그대로) */
