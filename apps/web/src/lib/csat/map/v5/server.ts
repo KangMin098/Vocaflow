@@ -48,7 +48,7 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     scores: [
       // 「지금 몇 등급」 은 이 기준의 시험 점수로만 말한다 — 다른 기준의 응답지와 독해만 넣은 기록은 쓰지 않는다(기준 사이의 환산 없음).
       // 점수만 넣은 기록은 어느 기준의 시험인지 알 수 없어 고3 · 수능 기준에서만 쓴다(지금까지와 같다)
-      ...data.sessions.filter((s) => s.track === basis && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
+      ...data.sessions.filter((s) => s.track === basis && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const, examId: s.examId })),
       ...(basis !== 'kice3' ? [] : data.scoreRecords).map((s) => ({ takenAt: s.takenAt, total: s.total ?? (s.listening !== null && s.reading !== null ? s.listening + s.reading : null), grade: s.grade, source: 'score_only' as const })),
     ],
     choices: override?.choices ?? data.plan?.choices ?? [],

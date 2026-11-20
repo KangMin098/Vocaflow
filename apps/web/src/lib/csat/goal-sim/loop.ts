@@ -154,7 +154,7 @@ export function runLearner(input: RunInput): RunResult {
   const save = (day: number, draft?: ComposeInput['draft']) => { const x = view(day, draft); if (x.alloc) frozen = { savedAt: at(day, 12), goalVersionId: null, lines: x.lines, alloc: x.alloc } }
   const sit = (exam: SimExam, day: number) => {
     const s = makeSheet(exam, criterion, ability, boost(), params, rand, at(day), at(day, 10))
-    records.push(s.record); scores.push({ takenAt: s.record.takenAt, total: s.total, grade: null, source: 'sheet' }); taken.push(exam.id)
+    records.push(s.record); scores.push({ takenAt: s.record.takenAt, total: s.total, grade: null, source: 'sheet', examId: exam.id }); taken.push(exam.id)
     return s.total
   }
   const pickExam = (v: GoalReachView, round: number): SimExam | null => {
