@@ -22,7 +22,9 @@ export const RELATIONS = [
   { key: 'unsure', label: '아직 판단하기 어려워요' },
 ] as const
 export type RelationKey = (typeof RELATIONS)[number]['key']
-export const RELATION_NOTE = '내 판단을 표시했어요. 등록된 해설과 다시 견주어 볼 수 있어요. 이 판단은 채점하지 않아요.'
+/** 견주기 결과의 해설 자리(S58 · B-W24) — 해설 문장은 위 「정답」 상자에 한 번만 */
+export const COMPARE_EXPLANATION_REF = '해설은 위 채점 결과 아래에 있어요 — 그 해설과 짚은 문장을 견주어 보세요.'
+export const RELATION_NOTE ='내 판단을 표시했어요. 등록된 해설과 다시 견주어 볼 수 있어요. 이 판단은 채점하지 않아요.'
 
 /**
  * 근거 후보가 이보다 많으면 목록 높이를 묶고 안에서 스크롤한다 — 긴 발췌(예: 274어 → 28문장)에서 목록만 1,400px 가 되어
@@ -340,8 +342,9 @@ export function MeaningEvidence({
                       </div>
                       <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
                         <p className="mb-1 font-display text-[11.5px] font-[700] text-[var(--t2)]">해설</p>
+                        {/* S58 · B-W24 — 같은 해설은 채점 아래 「정답」 상자(DcpPlayer ExplanationNote)에 이미 있다. 여기서는 그쪽을 가리키기만 한다 */}
                         {explanation ? (
-                          <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">{explanation}</p>
+                          <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]" data-testid="meaning-compare-explanation-ref">{COMPARE_EXPLANATION_REF}</p>
                         ) : (
                           <p className="break-keep font-body text-[12.5px] text-[var(--t2)]">이 문항에는 등록된 해설이 없어요.</p>
                         )}
