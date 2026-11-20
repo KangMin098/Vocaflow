@@ -45,6 +45,8 @@ export interface Gap {
   minimumMet: boolean
   /** 최소선에서 뺀 「응답지로 확인할 수 없는 칸」(LONG_B 3단계 · reach rule judgeable 일 때만 · 없으면 키도 없다) */
   unjudgeable?: CellId[]
+  /** judgeable3(skipBelow) 가 최소선에서 뺀 「지금 창 문항이 적은 자료 부족」 칸(B-W26 · 표시만 · skipBelow 규칙일 때만 키가 있다) */
+  reachSkipped?: CellId[]
 }
 
 /** 확인할 칸 — 자료 부족 · 안정(문항 적음) */
@@ -91,7 +93,7 @@ export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | nu
 }
 
 /** 최소선(LONG_B 3단계 규칙 포함) — 규칙이 없으면 지금 정본 그대로(딱 맞춘 판 칸이 모두 stable) */
-function minimumOf(map: CellMap, exact: CellId[], reach: ReachCheck): { minimumMet: boolean; unjudgeable?: CellId[] } {
+function minimumOf(map: CellMap, exact: CellId[], reach: ReachCheck): { minimumMet: boolean; unjudgeable?: CellId[]; reachSkipped?: CellId[] } {
   const skip = reach.skipBelow !== undefined
     ? exact.filter((c) => statusOf(map, c).state === 'insufficient' && statusOf(map, c).n < reach.skipBelow!)
     : reach.skipUnjudgeable && reach.windowFull && reach.longMap ? exact.filter((c) => statusOf(map, c).state === 'insufficient' && statusOf(reach.longMap!, c).n < MIN_ITEMS) : []
@@ -104,6 +106,7 @@ function minimumOf(map: CellMap, exact: CellId[], reach: ReachCheck): { minimumM
     return reach.longMap ? statusOf(reach.longMap, c).state === 'stable' : false
   }
   const minimumMet = judged.length > 0 && judged.every(met) && (skip.length === 0 || judged.some((c) => statusOf(map, c).state === 'stable'))
+  if (reach.skipBelow !== undefined) return { minimumMet, reachSkipped: skip }
   return reach.skipUnjudgeable ? { minimumMet, unjudgeable: skip } : { minimumMet }
 }
 
