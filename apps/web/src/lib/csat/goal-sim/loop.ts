@@ -87,6 +87,8 @@ export interface RoundSnap {
   allocOptions: { needWeeklyMinutes: number | null; needWeeks: number | null } | null
   /** 지도의 도달 표시 — 목표 등급 최소선 칸이 모두 안정인가 · 실제 점수가 목표 이상인가 */
   reached: GoalReachView['reached']
+  /** judgeable3 가 도달 최소선에서 뺀 칸(gap.reachSkipped 그대로 · 다른 규칙이면 빈 목록) */
+  reachSkipped: string[]
   planChange: boolean
   checkpoints: string[]
 }
@@ -187,7 +189,7 @@ export function runLearner(input: RunInput): RunResult {
       coverage: v.alloc ? +v.alloc.coverage.toFixed(2) : null, weeksAvailable: v.alloc?.weeksAvailable ?? null, outlook: v.outlook?.level ?? null,
       outlookReasons: v.outlook?.reasons ?? [], outlookLevers: v.outlook?.levers ?? [],
       allocOptions: v.alloc ? { needWeeklyMinutes: v.alloc.options.needWeeklyMinutes, needWeeks: v.alloc.options.needWeeks } : null,
-      missedClear, clearWeakInMargin: clearWeak.length, reached: v.reached, planChange: v.planChange !== null,
+      missedClear, clearWeakInMargin: clearWeak.length, reached: v.reached, reachSkipped: v.gap?.reachSkipped ?? [], planChange: v.planChange !== null,
       checkpoints: v.checkpoints.map((c) => `${c.cell}:${c.result.outcome}`),
     }
     rounds.push(s)
