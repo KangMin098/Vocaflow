@@ -101,8 +101,11 @@ for (const r of rows) {
   }
 }
 const db = await serviceDb()
+// --paragraph-idx <n>(기본 902): 같은 글을 다시 쓴 판(화제 전환 탈락 고쳐 쓰기 · 2026-11-21)은 903 처럼 다른 문단 번호로 넣는다 — 옛 문항을 지우지 않고 새 판 품목이 새 문항을 싣는다.
+const PIDX = arg('paragraph-idx') ? Number(arg('paragraph-idx')) : L.LEDGER_IRRELEVANT_PARAGRAPH_IDX
+if (!Number.isInteger(PIDX) || PIDX < 902) throw new Error('--paragraph-idx 는 902 이상 정수')
 // 옛 결정론 irrelevant 문항(남의 글 문장 · 문단 번호 0…)은 그대로 두고, 원장 길의 문항은 문단 번호 LEDGER_IRRELEVANT_PARAGRAPH_IDX 로 넣는다(유일 키 kind · ref_id · type · paragraph_idx).
-const had = new Set((await selectIn(db, 'csat_dcp_items', 'id, ref_id, type, paragraph_idx', 'ref_id', ok.map((r) => r.article_id))).filter((x) => x.type === 'irrelevant' && x.paragraph_idx === L.LEDGER_IRRELEVANT_PARAGRAPH_IDX).map((x) => x.ref_id))
+const had = new Set((await selectIn(db, 'csat_dcp_items', 'id, ref_id, type, paragraph_idx', 'ref_id', ok.map((r) => r.article_id))).filter((x) => x.type === 'irrelevant' && x.paragraph_idx === PIDX).map((x) => x.ref_id))
 const fresh = ok.filter((r) => !had.has(r.article_id))
 console.log(`무관한 문장 · V${BAND} — 채운 것 ${rows.length} · 넣을 수 있는 것 ${ok.length} · **건너뛴 것 ${skipped.length}** · 이미 있음 ${ok.length - fresh.length} · **새로 넣을 것 ${fresh.length}**`)
 for (const [who, m] of skipped) console.log(`    · ${String(who).slice(0, 8)}: ${m}`)
@@ -118,7 +121,7 @@ if (!flag('commit')) {
 }
 const { data: inserted, error } = await db
   .from('csat_dcp_items')
-  .insert(fresh.map((r) => ({ kind: 'article', ref_id: r.article_id, type: 'irrelevant', item_role: 'practice', payload: r.payload, answer_key: { position: r.position, rationale_ko: String(r.rationale_ko).trim() }, paragraph_idx: L.LEDGER_IRRELEVANT_PARAGRAPH_IDX, v_level: BAND })))
+  .insert(fresh.map((r) => ({ kind: 'article', ref_id: r.article_id, type: 'irrelevant', item_role: 'practice', payload: r.payload, answer_key: { position: r.position, rationale_ko: String(r.rationale_ko).trim() }, paragraph_idx: PIDX, v_level: BAND })))
   .select('id, ref_id')
 if (error) throw new Error('csat_dcp_items: ' + error.message)
 const ledgerOf = new Map(fresh.map((r) => [r.article_id, r.ledger]))
