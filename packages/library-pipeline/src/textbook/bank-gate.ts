@@ -106,18 +106,14 @@ export function judgeBankItem(input: BankJudgeInput): BankJudgement {
   const stale = input.reviews.length - current.length
   if (stale > 0) reasons.push(`stale_or_unknown_reviews:${stale}`)
 
-  const oo = input.optionsOnly ?? null
-  if (oo?.solved) reasons.push('options_only_solvable')
-  else if (oo?.required && !oo.complete) reasons.push('options_only_missing')
+  // 선지만 풀이는 진단만(2026-11-21 보정: 기출 38/40 · F 좋은 문항 8/8 이 풀림 — 가르지 못한다). 상태를 바꾸지 않는다.
   const conditions = { 1: c1, 2: c2, 3: c3, 4: c4, 5: c5, 6: c6, 7: c7 } as BankJudgement['conditions']
   const verdicts = [...byPersona.values()].map((r) => r.verdict)
   let state: BankJudgement['state']
   if (!c1 || !c2 || !c3) state = 'rejected'
-  else if (oo?.solved) state = 'rejected'
   else if (verdicts.includes('fail') || (setter != null && setter.blind_answer != null && !blindOk)) state = 'rejected'
   else if (verdicts.includes('revise')) state = 'held'
   else if (!allThree) state = 'in_review'
-  else if (Object.values(conditions).every(Boolean) && oo?.required && !oo.complete) state = 'in_review'
   else if (Object.values(conditions).every(Boolean)) state = 'admitted'
   else state = 'held'
   return { state, conditions, reasons }
@@ -296,7 +292,8 @@ export interface OptionsOnlyRecord {
 
 /**
  * 선지만 풀이 기록을 판정한다. 지금 판(digest)의 기록만 센다 · 만든 세션 · 모델 · 세션이 빈 기록은 세지 않는다.
- *   solved: 어느 차례든 정답을 맞힘 → 탈락 · complete: 두 차례 기록이 다 있음 · answer 0 = 「못 고름」(맞힘 아님).
+ *   진단만(2026-11-21 보정: 기출 38/40 · F 좋은 문항 8/8 이 풀려 가르지 못함): solved 는 늘 false — 탈락시키지 않는다.
+ *   solvedBy: 정답을 맞힌 차례(진단) · complete: 두 차례 기록이 다 있음 · answer 0 = 「못 고름」(맞힘 아님).
  */
 export function judgeOptionsOnly(records: readonly OptionsOnlyRecord[], input: { answer: number | null; currentDigest: string; makerSession?: string | null }) {
   const valid = records.filter(
@@ -304,5 +301,5 @@ export function judgeOptionsOnly(records: readonly OptionsOnlyRecord[], input: {
   )
   const solvedBy = valid.filter((r) => input.answer != null && Number(r.answer) === Number(input.answer)).map((r) => r.pass)
   const complete = OPTIONS_ONLY_PASSES.every((p) => valid.some((r) => r.pass === p))
-  return { solved: solvedBy.length > 0, solvedBy, complete }
+  return { solved: false, solvedBy, complete }
 }

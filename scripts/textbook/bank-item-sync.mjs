@@ -12,10 +12,10 @@
 // 재실행 안전: 같은 입력 → 같은 상태. --commit 없이는 쓰지 않는다.
 //
 // K1 선지만 풀이(2026-11-21): <dir>/optonly/*.options.out.json · optonly-last/*.last_sentence.out.json 을 읽어 review_summary.options_only 에 쌓고
-//   (판별 digest · 세션 · 모델 · 답) 어느 차례든 정답을 맞히면 rejected(options_only_solvable). 만든 세션 · 다른 차례와 같은 세션의 기록은 세지 않는다.
-//   --require-optonly: 선지형 문항은 두 차례 기록이 다 있어야 admitted(없으면 in_review). 없으면 기록이 있을 때만 본다(옛 실행 재동기화가 풀리지 않게).
+//   options_only_judgement(solvedBy · complete)를 진단으로만 남긴다 — 상태를 바꾸지 않는다(2026-11-21 보정: 기출 38/40 · F 좋은 문항 8/8 이 풀림).
+//   --require-optonly 는 아무 일도 하지 않는다(옛 명령 호환).
 //
-// 실행: pnpm dlx tsx scripts/textbook/bank-item-sync.mjs --run <id> [--dir <검수 폴더>] [--require-optonly] [--commit]
+// 실행: pnpm dlx tsx scripts/textbook/bank-item-sync.mjs --run <id> [--dir <검수 폴더>] [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -27,7 +27,7 @@ const LEDGER = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(i
 
 const RUN = requireRunId()
 const COMMIT = flag('commit')
-const REQUIRE_OO = flag('require-optonly')
+if (flag('require-optonly')) console.log('--require-optonly: 선지만 풀이는 진단만이라 이 플래그는 무시한다.')
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
 // 선지만 풀이 기록(파일) — 문항 id → [{pass, answer, reviewer_model, reviewer_session, digest}]
 const ooFiles = new Map()
@@ -91,7 +91,7 @@ for (const b of bank) {
   // 두 차례가 같은 세션이면(1차를 본 눈으로 2차를 풂) 그 판의 기록은 독립이 아니다 — 세지 않는다
   const ooValid = ooRecords.filter((r) => !ooRecords.some((o) => o !== r && o.digest === r.digest && o.pass !== r.pass && o.reviewer_session === r.reviewer_session))
   const ooApplies = !!gate.optionsOnlyPayload(itemTypes.get(b.item_id), it.payload, 'options')
-  const oo = ooApplies ? { ...gate.judgeOptionsOnly(ooValid, { answer: answerNo, currentDigest: digestNow, makerSession: b.maker_session }), required: REQUIRE_OO } : null
+  const oo = ooApplies ? { ...gate.judgeOptionsOnly(ooValid, { answer: answerNo, currentDigest: digestNow, makerSession: b.maker_session }), required: false } : null
   const j = gate.judgeBankItem({
     optionsOnly: oo,
     sourceEligible: eligible === true && it.ref_id === b.source_article_id,

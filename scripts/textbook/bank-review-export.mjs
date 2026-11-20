@@ -10,7 +10,7 @@
 //   (setter 2걸음은 bank-review-reveal.mjs 가 가림 답을 받은 뒤에 연다)
 //   optonly/chunk-NN.options.json      K1 선지만 풀이 1차 — 발문 + 선지만(지문 · 정답 없음). 새 Claude 세션이 optonly_answer 를 채워 .out.json
 //   optonly-last/chunk-NN.last_sentence.json  2차 — 발문 + 선지 + 지문 마지막 문장. 1차와 **다른** 새 세션. 면제 유형(넣기 · 순서 · 무관 · 지칭 · 어휘)은 싣지 않는다
-//                                      어느 차례든 맞히면 bank-item-sync 가 rejected(options_only_solvable)
+//                                      bank-item-sync 가 진단으로만 남긴다(상태 불변 · 2026-11-21 보정)
 //
 // 역할 배정(F1 §3 K1): 문항을 claude 가 만들었으면 setter = codex · analyst = claude 의 새 세션 · tutor = codex 의 다른 세션.
 //   각 청크에 `assign`(맡을 모델)을 적어 둔다 — 적재가 그대로 검사한다. 문항을 고친 세션(revisers)도 manifest 에 적는다 — 고친 세션은 검수하지 못한다.

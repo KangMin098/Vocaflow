@@ -187,7 +187,7 @@ describe('stableOrder · passageBand', () => {
   })
 })
 
-describe('K1 선지만 풀이 관문', () => {
+describe('K1 선지만 풀이 — 진단만', () => {
   const rec = (pass: string, answer: number, over: Partial<OptionsOnlyRecord> = {}): OptionsOnlyRecord => ({ pass, answer, reviewer_model: 'claude', reviewer_session: `s-oo-${pass}`, digest: D, ...over })
   it('면제 유형 · 선지 없음은 null, 선지형은 지문을 싣지 않는다', () => {
     expect(optionsOnlyPayload('insert', { choices: ['a', 'b'] }, 'options')).toBeNull()
@@ -196,16 +196,16 @@ describe('K1 선지만 풀이 관문', () => {
     expect(p).toEqual({ stem_ko: '주제', choices: ['a', 'b', 'c', 'd', 'e'] })
     expect(optionsOnlyPayload('topic', { passage: 'One. Two is "last."', choices: ['a', 'b'] }, 'last_sentence')!.last_sentence).toBe('Two is "last."')
   })
-  it('어느 차례든 맞히면 solved · 못 고름(0) · 낡은 판 · 만든 세션은 세지 않는다', () => {
+  it('맞힌 차례는 solvedBy 진단 · solved 는 늘 false · 못 고름(0) · 낡은 판 · 만든 세션은 세지 않는다', () => {
     const j = (rs: OptionsOnlyRecord[]) => judgeOptionsOnly(rs, { answer: 3, currentDigest: D, makerSession: 's-make' })
-    expect(j([rec('options', 1), rec('last_sentence', 3)])).toMatchObject({ solved: true, solvedBy: ['last_sentence'], complete: true })
+    expect(j([rec('options', 1), rec('last_sentence', 3)])).toMatchObject({ solved: false, solvedBy: ['last_sentence'], complete: true })
     expect(j([rec('options', 0), rec('last_sentence', 2)])).toMatchObject({ solved: false, complete: true })
     expect(j([rec('options', 3, { digest: D2 })])).toMatchObject({ solved: false, complete: false })
-    expect(j([rec('options', 3, { reviewer_session: 's-make' })]).solved).toBe(false)
+    expect(j([rec('options', 3, { reviewer_session: 's-make' })]).solvedBy).toEqual([])
   })
-  it('solved 면 rejected · required 인데 기록이 덜 차면 in_review · 다 차고 못 풀면 admitted', () => {
-    expect(judgeBankItem(base({ optionsOnly: { solved: true, complete: true, required: false } }))).toMatchObject({ state: 'rejected', reasons: expect.arrayContaining(['options_only_solvable']) })
-    expect(judgeBankItem(base({ optionsOnly: { solved: false, complete: false, required: true } })).state).toBe('in_review')
+  it('선지만 풀이는 상태를 바꾸지 않는다(풀려도 · 기록이 덜 차도 admitted)', () => {
+    expect(judgeBankItem(base({ optionsOnly: { solved: true, complete: true, required: false } }))).toMatchObject({ state: 'admitted', reasons: [] })
+    expect(judgeBankItem(base({ optionsOnly: { solved: false, complete: false, required: true } })).state).toBe('admitted')
     expect(judgeBankItem(base({ optionsOnly: { solved: false, complete: true, required: true } })).state).toBe('admitted')
     expect(judgeBankItem(base({ optionsOnly: null })).state).toBe('admitted')
   })

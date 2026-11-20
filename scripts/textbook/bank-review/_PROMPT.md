@@ -61,11 +61,11 @@
 - 정답 자리는 권 안에서 고르게(같은 번호가 꼭지 안에서 이어지지 않게).
 - 본보기(F 가 꼽은 좋은 문항): 0050fafe · 87b83fe7 · 747023eb · d417ece8 · 89423532 · fd0150be · e8f967f4 · 7fefad2b · 5070197f · 90a600ef.
 
-## 선지만 풀이(K1 관문 · type 이 insert · order · order_choice · irrelevant · long_reference · vocab_choice 이면 면제)
+## 선지만 풀이(진단만 · 탈락 사유 아님 · type 이 insert · order · order_choice · irrelevant · long_reference · vocab_choice 이면 면제)
 - `bank-review-export.mjs` 가 `optonly/chunk-NN.options.json`(발문 · 선지만) 과 `optonly-last/chunk-NN.last_sentence.json`(발문 · 선지 · 지문 마지막 문장) 을 낸다. 지문 · 정답 · 해설은 없다.
 - 차례마다 **새 Claude 세션 하나**(문항을 만든 · 고친 세션이 아니고, 두 차례가 서로 다른 세션)가 그 폴더 안의 파일 하나만 읽는다. 다른 폴더 · 다른 역할 파일을 열지 않는다.
 - 선지 낱말 · 상식 · 소거로 가장 그럴듯한 답을 `optonly_answer`(1~5)에 적는다. 근거가 전혀 없으면 찍지 말고 0. 파일 머리에 `reviewer_model: "claude"` · `reviewer_session` 을 적어 `chunk-NN.<차례>.out.json` 으로 같은 폴더에 저장한다.
-- `bank-item-sync.mjs` 가 읽어 **어느 차례든 정답을 맞히면 `rejected`(options_only_solvable · 선지만으로 풀림)**. 지금 판(digest)의 기록만 센다 — 선지를 고치면 다시 푼다. `--require-optonly` 면 두 차례 기록이 다 있어야 admitted.
+- `bank-item-sync.mjs` 가 읽어 `review_summary.options_only_judgement`(solvedBy · complete)에 **진단으로만** 남긴다 — 상태를 바꾸지 않고 탈락 사유가 아니다. 보정(2026-11-21): 평가원 기출 38/40 · F 좋은 문항 8/8 이 선지만으로 풀려 좋은 문항과 나쁜 문항을 가르지 못했다. `--require-optonly` 는 무시된다.
 
 ## 글자
 - `findings` · `checked` 는 **한국어**로 쓰고 파일은 **UTF-8(BOM 없이)** 로 저장한다. 한글이 `?` 로 바뀐 판정은 버려진다(러너가 그 호출을 실패로 치고 적재도 거른다) — 한글이 든 내용을 셸 명령줄의 문자열 인자로 넘겨 쓰지 말고 파일 쓰기 도구로 직접 쓴다. 저장한 뒤 다시 읽어 확인한다.
@@ -84,5 +84,5 @@
 출제자: 가림 답 없음 · 만든 쪽과 같은 모델 · 잠긴 가림 답 · 세션과 다름 / 한 문항에서 두 역할의 세션이 같음.
 
 ## 그다음
-`bank-review-import.mjs --run <id> --commit` → `bank-item-sync.mjs --run <id> --require-optonly --commit`(상태 판정 · 선지만 풀이 포함) → `bank-compose.mjs`.
+`bank-review-import.mjs --run <id> --commit` → `bank-item-sync.mjs --run <id> --commit`(상태 판정 · 선지만 풀이는 진단 기록) → `bank-compose.mjs`.
 `revise` 는 문항을 **한 번** 고쳐 세 역할을 다시 받는다(판이 바뀌므로 옛 판정은 저절로 세지 않는다): `bank-item-revise.mjs --export` → 집필 세션이 `revise/held.out.json` → `--apply … --reviser-session <세션> --commit` → sync → `bank-review-export.mjs --changed-only`. 고칠 수 있는 것은 선지 · 정답 · 해설뿐이다.
