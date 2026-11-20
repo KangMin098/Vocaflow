@@ -1830,20 +1830,23 @@ test.describe('15단계 — 새 유형 첫 권 16문항(f13p2)', () => {
 // B 공개 직전 권고 스위치(_f/B_LAUNCH_FINAL.md §1): CSAT_MAP_ENGINE=v5 · CSAT_GOAL_KICE3_ONLY=1 · CSAT_MAP_REACH_RULE=judgeable3 · CSAT_MAP_BANK_AUX=1 · CSAT_MAP_CELL_MIX=1 · CSAT_MAP_BAND_FIT=1(로컬 서버만).
 //   f13p1(서버 시계 실제−15일): 처음 온 고3 · 수능 학습자 — 응답지 → 목표 → 계획(교재) → 첫 꼭지(firstWalk · 390 조작 · 390/1440 사진)
 //   f13p2(실제 시각): 2주 점검(키보드 1440) → 다음 꼭지(키보드) → 응답지 세 장(모두 맞힘 · 날짜 12 · 7 · 2일 전) → 도달 표시 · 확인할 수 없는 칸 · 교재 보조 한 줄
-const F13_SHEETS: [string, number][] = [['2025', 12], ['M2706', 7], ['2024', 2]]
+// 17단계(2026-11-21): F13_BASIS=g1|g2 로 같은 틀을 고1 · 고2 학습자(학평 기준)로 돈다 — 학평 회차가 적어 같은 회차를 날짜만 달리 넣는다
+const F13B = (process.env.F13_BASIS ?? 'kice3') as Basis
+const F13_SHEETS_BY: Record<Basis, [string, number][]> = { kice3: [['2025', 12], ['M2706', 7], ['2024', 2]], g1: [['H2609G1', 12], ['H2603G1', 7], ['H2609G1', 2]], g2: [['H2603G2', 12], ['H2603G2', 7], ['H2603G2', 2]] }
+const F13_SHEETS = F13_SHEETS_BY[F13B]
 test.describe('13단계 1 — 켠 상태 · 서버 시계 실제−15일(f13p1)', () => {
   test.skip(PHASE !== 'f13p1', 'WORKF_WALK_PHASE=f13p1 서버에서만 돈다(건너뜀은 통과가 아니다)')
   test('F13-1 처음 온 고3 · 수능 학습자 — 응답지 → 목표 → 계획 → 첫 꼭지', async ({ browser }) => {
-    await firstWalk(browser, 'kice3')
+    await firstWalk(browser, F13B)
   })
 })
 test.describe('13단계 2 — 켠 상태 · 실제 시각(f13p2)', () => {
   test.skip(PHASE !== 'f13p2', 'WORKF_WALK_PHASE=f13p2 서버에서만 돈다(건너뜀은 통과가 아니다)')
   test('F13-2 2주 점검 → 다음 꼭지 → 응답지 세 장 → 도달 표시(키보드 1440 · 390/1440 사진)', async ({ browser }) => {
     test.setTimeout(1_800_000)
-    const st = JSON.parse(fs.readFileSync(statePath('kice3'), 'utf8')) as { email: string; storage: Storage; bankCell: string | null; lessonDone: boolean }
+    const st = JSON.parse(fs.readFileSync(statePath(F13B), 'utf8')) as { email: string; storage: Storage; bankCell: string | null; lessonDone: boolean }
     console.log(`[walk] F13-2 이어 쓰는 합성 계정 ${st.email}`)
-    const w = await openWalk(browser, 'kice3', st.storage)
+    const w = await openWalk(browser, F13B, st.storage)
     const { page } = w
     await page.setViewportSize(WIDE)
     await look(w, 'p2-open', '2주 뒤 처음 연 학습지도')
@@ -1899,7 +1902,10 @@ test.describe('13단계 2 — 켠 상태 · 실제 시각(f13p2)', () => {
       reachSkipped: await textOf('reach-skipped-cells'), reachedLeft: await textOf('reached-cells-left'),
       reachMarks: await page.getByTestId('gap-reach-mark').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-cell') ?? ''}: ${(e as HTMLElement).innerText.trim()}`)),
       gapTerms: await textOf('gap-terms') }
-    writeLine({ phase: PHASE, id: 'f13-p2', email: st.email, afterLink, steps: k.steps, lesson2, sheets, final, read, pageFails: PAGE_FAILS })
+    // 17단계: s65 칸 결정 말(「교재 없는 칸」 · 「이웃 품목만」) — 화면 글에서 그 말이 든 줄을 모은다
+    const bankLines = await page.evaluate(() => Array.from(new Set(document.body.innerText.split(/\n+/).map((s) => s.trim()).filter((s) => /교재 없는|이웃 품목|맞는 교재가 아직/.test(s))))).catch(() => [] as string[])
+    ;(read as Record<string, unknown>).bankLines = bankLines.slice(0, 20)
+    writeLine({ phase: PHASE, id: 'f13-p2', basis: F13B, email: st.email, afterLink, steps: k.steps, lesson2, sheets, final, read, pageFails: PAGE_FAILS })
     console.log(`[walk] F13-2 ${JSON.stringify({ steps: k.steps.map((s) => `${String(s.step)}:${String(s.ok)}`), lesson2, sheets, final, read }).slice(0, 4000)}`)
     await w.close()
   })
