@@ -67,6 +67,10 @@ if (flag('export')) {
         const o = vocabOriginal(it)
         return { id: it.id, type: it.type, v_level: it.v_level, sentences: o?.sentences ?? null, marks: o?.marks ?? null, position: it.answer_key.position, replaced: it.payload.underlines?.[Number(it.answer_key.position) - 1]?.word ?? null, rationale_ko: it.answer_key.rationale_ko, revised_before: (b.review_summary?.revisions ?? []).length, reviews }
       }
+      if (it.type === 'insert') {
+        // 문장 넣기(S64): 해설만 고친다 — 남은 문장 · 주어진 문장 · 정답 자리를 보여 준다
+        return { id: it.id, type: it.type, v_level: it.v_level, remaining: it.payload.remaining, insert_sentence: it.payload.insert_sentence, position: it.answer_key.position, rationale_ko: it.answer_key.rationale_ko, revised_before: (b.review_summary?.revisions ?? []).length, reviews }
+      }
       return {
         id: it.id,
         type: it.type,
@@ -128,6 +132,22 @@ for (const f of fixes) {
     marks.forEach((m, i) => { if (L.wordCount(String(o.sentences[m.sentenceIdx] ?? ''), m.word) !== 1) why.push(`${i + 1} 의 원래 낱말이 그 문장에 한 번만 있지 않다`) })
     if (L.vocabRestored(payload, answer_key) !== L.vocabRestored(it.payload, it.answer_key)) why.push('되살린 글자가 지금 문항과 다르다(문장을 고쳤다)')
     if (why.length) { skipped.push(`${f.id}: 어휘 관문 — ${why.join(' / ')}`); continue }
+    const from = reviewDigest(it.payload, it.answer_key)
+    const to = reviewDigest(payload, answer_key)
+    if (from === to) { same++; continue }
+    before.push({ id: it.id, payload: it.payload, answer_key: it.answer_key })
+    itemUpserts.push({ ...it, payload, answer_key })
+    const b = byBank.get(it.id)
+    bankUpserts.push({ ...b, review_summary: { ...(b.review_summary ?? {}), revisions: [...(b.review_summary?.revisions ?? []), { at, model: MODEL, session: SESSION, from, to, note: String(f.note ?? '').slice(0, 400) }] }, updated_at: at })
+    continue
+  }
+  if (it.type === 'insert') {
+    // 문장 넣기(S64): 해설만 고친다 — 남은 문장 · 주어진 문장 · 정답 자리는 그대로여야 한다(다르면 거른다)
+    if (f.position != null && Number(f.position) !== Number(it.answer_key.position)) { skipped.push(`${f.id}: 넣기 — 정답 자리는 이 줄에서 바꾸지 않는다`); continue }
+    const rationale = String(f.rationale_ko ?? '').trim()
+    if (rationale.length < 40) { skipped.push(`${f.id}: 넣기 — 해설이 너무 짧다`); continue }
+    const payload = it.payload
+    const answer_key = { ...it.answer_key, rationale_ko: rationale }
     const from = reviewDigest(it.payload, it.answer_key)
     const to = reviewDigest(payload, answer_key)
     if (from === to) { same++; continue }
