@@ -3,7 +3,8 @@
 // DCP 문항 한 행 → DcpItem(순수). dcp-actions('use server')에서 그대로 옮겼다 — 학습지도의 교재 꼭지 화면도 같은 검증을 쓴다(검증을 두 벌 두지 않는다).
 
 import type { DcpItem } from './dcp'
-import { isChoiceDcpType, isPlayableDcpType } from './dcp-types'
+import type { DcpChoicePayload } from './dcp'
+import { isBankChoiceDcpType, isBankGradedOnlyType, isChoiceDcpType, isPlayableDcpType } from './dcp-types'
 import { isUnderlineChoiceDcpType, parseUnderlinePayload } from './dcp-underline'
 
 /**
@@ -16,6 +17,12 @@ import { isUnderlineChoiceDcpType, parseUnderlinePayload } from './dcp-underline
  *   확인해** 의도를 코드에 남긴다.
  */
 export function parseItem(raw: unknown): DcpItem | null {
+  // 은행 채점만 받는 유형(order_choice)은 일반 채점이 모른다 — 처방 · 공장 연습에 내보내면 「채점 못 함」 이 된다.
+  if (isBankGradedOnlyType((raw as Record<string, unknown> | null)?.type)) return null
+  return parsePlayable(raw)
+}
+
+function parsePlayable(raw: unknown): DcpItem | null {
   const r = raw as Record<string, unknown> | null
   if (!r || typeof r.id !== 'string') return null
   const type = r.type
@@ -87,11 +94,38 @@ export function parseItem(raw: unknown): DcpItem | null {
  * 아직 받지 않으므로 parseItem(처방 · 공장 연습)은 그대로 두고, 은행 꼭지 화면만 이 함수를 쓴다.
  */
 export function parseBankItem(raw: unknown): DcpItem | null {
-  const item = parseItem(raw)
+  const item = parsePlayable(raw)
   if (item) return item
   const r = raw as Record<string, unknown> | null
+  if (r && typeof r.id === 'string' && isBankChoiceDcpType(r.type)) {
+    const payload = parseIrrelevantPayload(r.payload)
+    return payload ? { id: r.id, type: r.type, paragraphIdx: typeof r.paragraph_idx === 'number' ? r.paragraph_idx : 0, payload } : null
+  }
   if (!r || typeof r.id !== 'string' || !isUnderlineChoiceDcpType(r.type)) return null
   const payload = parseUnderlinePayload(r.type, r.payload)
   if (!payload) return null
   return { id: r.id, type: r.type, paragraphIdx: typeof r.paragraph_idx === 'number' ? r.paragraph_idx : 0, payload }
+}
+
+const CIRCLED = ['①', '②', '③', '④', '⑤'] as const
+/** 무관한 문장의 묻는 말 — 저장 payload 에는 없다(수능 35번 꼴) */
+export const IRRELEVANT_STEM_KO = '다음 글에서 전체 흐름과 관계 없는 문장은?'
+
+/**
+ * 무관한 문장(irrelevant) 저장 꼴 `{intro, sentences[5]}` → 선택지 화면 꼴.
+ * 지문 = intro + ①~⑤ 를 붙인 다섯 문장(한 문단) · 선택지 = 다섯 문장. 다섯이 아니거나 빈 문장이 있으면 null.
+ */
+export function parseIrrelevantPayload(raw: unknown): DcpChoicePayload | null {
+  const p = raw as { intro?: unknown; sentences?: unknown } | null
+  if (!p || typeof p.intro !== 'string' || !p.intro.trim()) return null
+  if (!Array.isArray(p.sentences) || p.sentences.length !== 5) return null
+  if (!p.sentences.every((s) => typeof s === 'string' && s.trim().length > 0)) return null
+  const sentences = (p.sentences as string[]).map((s) => s.trim())
+  return {
+    passage: `${p.intro.trim()} ${sentences.map((s, i) => `${CIRCLED[i]} ${s}`).join(' ')}`,
+    choices: sentences,
+    stemKo: IRRELEVANT_STEM_KO,
+    underline: null,
+    summarySentence: null,
+  }
 }

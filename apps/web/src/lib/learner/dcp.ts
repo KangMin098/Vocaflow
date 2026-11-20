@@ -6,7 +6,7 @@
 //   insert : payload.{remaining, insert_sentence, gap_count} · 제출 {position:슬롯 0..remaining.length}
 //   선택지 9종 : payload.{passage, choices[5], stem_ko, …} · 제출 {choice:1..5}
 
-import type { ChoiceDcpType } from './dcp-types'
+import type { BankChoiceDcpType, ChoiceDcpType } from './dcp-types'
 import type { DcpUnderlinePayload, UnderlineChoiceDcpType } from './dcp-underline'
 
 /**
@@ -14,7 +14,7 @@ import type { DcpUnderlinePayload, UnderlineChoiceDcpType } from './dcp-underlin
  * 두 목록이 조용히 어긋난다(이 저장소가 이름 레지스트리에서 이미 겪은 실패다).
  */
 // 밑줄 선택(UnderlineChoiceDcpType)은 화면 계약만 있다 — DB 채점 확장 승인 전에는 parseItem 이 만들지 않는다(dcp-underline.ts)
-export type DcpItemType = 'order' | 'insert' | ChoiceDcpType | UnderlineChoiceDcpType
+export type DcpItemType = 'order' | 'insert' | ChoiceDcpType | UnderlineChoiceDcpType | BankChoiceDcpType
 
 export interface DcpOrderPayload {
   presented: string[]

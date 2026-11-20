@@ -51,10 +51,10 @@ describe('칸 구성의 말', () => {
   it('고3 · 수능 R3-D1 — 유형 평균으로는 이웃만이지만 실제 기출은 주장 · 요지', () => {
     const mix = cellTypeMix('kice3', 'R3-D1')
     expect(mix.slice(0, 2).map((m) => m.type)).toEqual(['R-CLAIM', 'R-GIST'])
-    expect(cellMixSays('kice3', 'R3-D1')).toBe('이 칸의 실제 기출 문항(67개)은 주장 51% · 요지 42% · 그 밖 7%이에요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.')
+    expect(cellMixSays('kice3', 'R3-D1')).toBe('이 칸의 실제 기출 문항(67개)은 주장 51% · 요지 42% · 그 밖 7%예요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.')
   })
   it('공장 유형이 없는 칸(E2)도 평가원 유형 이름으로 말한다', () => {
-    expect(cellMixSays('g1', 'E2-D2')).toBe('이 칸의 실제 기출 문항(70개)은 장문 내용 일치 34% · 도표 31% · 내용 일치 20% · 그 밖 14%이에요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.')
+    expect(cellMixSays('g1', 'E2-D2')).toBe('이 칸의 실제 기출 문항(70개)은 장문 내용 일치 34% · 도표 31% · 내용 일치 20% · 그 밖 14%예요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.')
   })
   it('문항이 적은 칸 · 듣기 · 없는 칸은 말하지 않는다', () => {
     expect(cellTypeMix('kice3', 'R6-D1').reduce((a, m) => a + m.n, 0)).toBeLessThan(MIX_MIN_ITEMS)

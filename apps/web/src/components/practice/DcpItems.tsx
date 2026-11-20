@@ -381,22 +381,41 @@ export function DcpChoiceItem({
  *   못 찾았다고 지문을 안 그리면 문항이 통째로 사라진다.
  */
 function PassageBody({ passage, underline }: { passage: string; underline: string | null }) {
-  const at = underline ? passage.indexOf(underline) : -1
+  // 빈 줄은 문단 나눔이다 — 글의 순서(order_choice)의 주어진 글 · (A)(B)(C) 가 한 덩어리로 붙으면 순서를 매길 수 없다.
+  const paragraphs = passageParagraphs(passage)
+  let marked = false
   return (
-    <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
-      <p className="font-body text-[13px] leading-[1.75] text-[var(--t1)]">
-        {at < 0 || !underline ? (
-          passage
-        ) : (
-          <>
-            {passage.slice(0, at)}
-            <u className="underline decoration-[var(--p)] decoration-2 underline-offset-4">{underline}</u>
-            {passage.slice(at + underline.length)}
-          </>
-        )}
-      </p>
+    <div className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
+      {paragraphs.map((para, i) => {
+        const at = !marked && underline ? para.body.indexOf(underline) : -1
+        if (at >= 0) marked = true
+        return (
+          <p key={i} className="font-body text-[13px] leading-[1.75] text-[var(--t1)]">
+            {para.label && <strong className="font-[700]">{para.label} </strong>}
+            {at < 0 || !underline ? (
+              para.body
+            ) : (
+              <>
+                {para.body.slice(0, at)}
+                <u className="underline decoration-[var(--p)] decoration-2 underline-offset-4">{underline}</u>
+                {para.body.slice(at + underline.length)}
+              </>
+            )}
+          </p>
+        )
+      })}
     </div>
   )
+}
+
+/** 지문 → 문단(빈 줄로 나눔). 문단 머리의 (A)(B)(C) 는 굵게 그리도록 따로 뗀다. 빈 줄이 없으면 한 문단 그대로 */
+export function passageParagraphs(passage: string): { label: string | null; body: string }[] {
+  const parts = passage.split(/\r?\n\s*\r?\n/).map((x) => x.trim()).filter(Boolean)
+  if (parts.length <= 1) return [{ label: null, body: passage }]
+  return parts.map((x) => {
+    const m = /^(\([A-E]\))\s+([\s\S]*)$/.exec(x)
+    return m ? { label: m[1]!, body: m[2]! } : { label: null, body: x }
+  })
 }
 
 // ── 공용 제출 버튼 ──

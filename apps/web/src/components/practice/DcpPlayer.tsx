@@ -24,7 +24,7 @@ import {
   pickExplanationText,
 } from '@/lib/learner/dcp'
 
-import { isChoiceDcpType } from '@/lib/learner/dcp-types'
+import { isBankChoiceDcpType, isChoiceDcpType } from '@/lib/learner/dcp-types'
 import { isUnderlineChoiceDcpType, type DcpUnderlinePayload } from '@/lib/learner/dcp-underline'
 import { gradeDcpItem, recordDcpErrorCause } from '@/lib/learner/dcp-actions'
 import { OUTCOME_UNKNOWN_COPY } from '@/lib/learner/article-practice-contract'
@@ -490,7 +490,7 @@ export function DcpPlayer({
             submitting={phase === 'grading'}
             onSubmit={handleSubmit}
           />
-        ) : isChoiceDcpType(item.type) ? (
+        ) : isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type) ? (
           <DcpChoiceItem
             payload={item.payload as DcpChoicePayload}
             submitting={phase === 'grading'}
@@ -695,10 +695,10 @@ function Feedback({
               ? '정확해요! 문맥에 맞지 않는 낱말을 찾았어요.'
               : isMeaningEvidenceType(item.type)
               ? '정확해요! 고른 답이 맞았어요.'
-              : isChoiceDcpType(item.type)
+              : isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)
               ? '정확해요! 근거를 잘 찾았어요.'
               : '정확해요! 문장 흐름을 잘 잡았어요.'
-            : isChoiceDcpType(item.type) || isUnderlineChoiceDcpType(item.type)
+            : isChoiceDcpType(item.type) || isUnderlineChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)
               ? '아쉬워요 — 정답과 근거를 함께 볼게요.'
               : '아쉬워요 — 정답 흐름을 함께 볼게요.'}
         </p>
@@ -877,8 +877,9 @@ function Reveal({ item, answerKey }: { item: DcpItem; answerKey: Record<string, 
     )
   }
   // ── 선택지 9종 — 정답 번호 + 해설 ──
-  if (isChoiceDcpType(item.type)) {
-    const answer = answerKey.answer
+  // 무관한 문장(은행 · irrelevant)은 정답 자리를 answer_key.position 에 둔다 — 같은 번호 꼴이라 함께 그린다
+  if (isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)) {
+    const answer = isBankChoiceDcpType(item.type) ? answerKey.position : answerKey.answer
     const p = item.payload as DcpChoicePayload
     if (typeof answer !== 'number') return null
     return (
