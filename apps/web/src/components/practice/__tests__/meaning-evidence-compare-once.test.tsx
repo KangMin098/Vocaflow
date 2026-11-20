@@ -9,7 +9,7 @@ vi.mock('react', async () => {
   return { ...actual, useState: (init: unknown) => actual.useState(h.seed.length ? h.seed.shift() : init) }
 })
 
-import { MeaningEvidence } from '../MeaningEvidence'
+import { COMPARE_EXPLANATION_REF, MeaningEvidence } from '../MeaningEvidence'
 
 const SENTS = ['The bakery opens early.', 'People line up.', 'The owner bakes by hand.']
 const CHOICES = ['a', 'b', 'c', 'd', 'e']
@@ -22,13 +22,15 @@ const render = (seed: unknown[], explanation: string | null = EXPL) => {
 const count = (html: string, s: string) => html.split(s).length - 1
 
 describe('MeaningEvidence 견주기 완료 — 중복 없음(B-W24)', () => {
-  it('근거 짚기 + 견주기 완료: 해설 · 문장 목록이 한 번씩, 견주기 결과 쪽에 남는다', () => {
+  it('근거 짚기 + 견주기 완료: 문장 목록은 견주기 쪽 한 번 · 해설 문장은 여기서 다시 쓰지 않고 위 채점 해설을 가리킨다(S58)', () => {
     const html = render([0, false, true, 3, 1])
-    expect(count(html, EXPL)).toBe(1)
+    // 해설 문장은 DcpPlayer 의 채점 아래 「정답」 상자(ExplanationNote)에 한 번 — 이 부품은 다시 쓰지 않는다
+    expect(count(html, EXPL)).toBe(0)
+    expect(count(html, COMPARE_EXPLANATION_REF)).toBe(1)
+    expect(html.indexOf('data-testid="meaning-compare-explanation-ref"')).toBeGreaterThan(html.indexOf('data-testid="meaning-compare-result"'))
     expect(count(html, 'data-testid="meaning-evidence-list"')).toBe(0)
     expect(count(html, 'data-testid="meaning-compare-list"')).toBe(1)
     expect(count(html, 'role="group" aria-label="근거 문장 후보"')).toBe(0)
-    expect(html.indexOf(EXPL)).toBeGreaterThan(html.indexOf('data-testid="meaning-compare-result"'))
     // 처음 짚은 문장은 그대로 보이고, 판정하지 않는다는 안내도 남는다
     expect(html).toContain('data-testid="meaning-evidence-compare"')
     expect(html).toContain('판정하지 않아요')
@@ -45,5 +47,16 @@ describe('MeaningEvidence 견주기 완료 — 중복 없음(B-W24)', () => {
     expect(count(choosing, EXPL)).toBe(1)
     expect(choosing).toContain('data-testid="meaning-evidence-list"')
     expect(choosing).toContain('data-testid="meaning-compare-list"')
+  })
+})
+
+describe('한 화면의 해설은 한 번(S58 · B-W24)', () => {
+  it('DcpPlayer 는 채점 아래 ExplanationNote 로 해설을 먼저 그리고, 그 아래 MeaningEvidence 를 둔다', async () => {
+    const fs = await import('node:fs')
+    const path = await import('node:path')
+    const src = fs.readFileSync(path.resolve(__dirname, '../DcpPlayer.tsx'), 'utf8')
+    const note = src.indexOf('<ExplanationNote answerKey={result.answerKey} />')
+    expect(note).toBeGreaterThan(0)
+    expect(src.indexOf('<MeaningEvidence', note)).toBeGreaterThan(note)
   })
 })
