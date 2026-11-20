@@ -1513,7 +1513,7 @@ test.describe('9단계 — B-W19 · B-W23 · B-W24 · S56 주 중간(f9)', () =>
     await ctx.close()
   })
 
-  test('F9-2 B-W24 — 견주기를 끝낸 화면에 해설 · 문장 목록이 한 번씩만 있는가(390 · 1440)', async ({ browser }) => {
+  test('F9-2 B-W24 — 견주기를 끝낸 화면에 해설 · 문장 목록이 한 번씩만 있는가 · 견주기 결과에 해설 가리킴(S58 · 390 · 1440)', async ({ browser }) => {
     const acc = await freshAccount(browser, 'wf-f9-cmp')
     console.log(`[walk] F9-2 합성 계정 ${acc.email}`)
     const l = LESSONS.find((x) => x.key === 'summary-g1-4f25e2c5')!
@@ -1536,6 +1536,8 @@ test.describe('9단계 — B-W19 · B-W23 · B-W24 · S56 주 중간(f9)', () =>
         explanationHeads: heads,
         explanationTimes: ex ? text.split(ex).length - 1 : null,
         overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        // S58(10단계) — 견주기 결과 쪽 해설 자리의 가리킴 말
+        ref: (document.querySelector('[data-testid="meaning-compare-explanation-ref"]') as HTMLElement | null)?.innerText.trim() ?? null,
       }
     }, expl)
     const runOne = async (w: 'w390' | 'w1440') => {
