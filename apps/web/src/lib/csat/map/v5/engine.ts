@@ -50,6 +50,7 @@ export const REACH_RULE_ENV = 'CSAT_MAP_REACH_RULE' as const
  */
 export const OUTLOOK_STALL_ENV = 'CSAT_MAP_OUTLOOK_STALL' as const
 export const outlookStallOn = (env: Record<string, string | undefined> = process.env) => env[OUTLOOK_STALL_ENV] === '1'
-export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable'
-export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable']
+/*   judgeable2  — judgeable + 점수 조건 「최근 두 장 연속 목표 등급 이상」(S66 · B_DECISIONS ①㉣ 채택 · 정본 후보 v5-canon-1.16 · 모의 거짓 0) */
+export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2'
+export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable', 'judgeable2']
 export const reachRuleOf = (env: Record<string, string | undefined> = process.env): ReachRule => { const v = env[REACH_RULE_ENV]; return (REACH_RULES as readonly (string | undefined)[]).includes(v) ? (v as ReachRule) : 'now' }
