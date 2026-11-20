@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { composeGoalReach } from '@/lib/csat/map/v5/compose'
 import { outlook } from '@/lib/csat/map/v5/check'
 import { exactCells, marginCells } from '@/lib/csat/map/v5/definition'
-import { reachedCellsLeftSays, reachSkippedSays } from '@/lib/csat/map/v5/outlook-says'
+import { outlookSays, reachedCellsLeftSays, reachSkippedSays } from '@/lib/csat/map/v5/outlook-says'
 import { base, sheetOf } from '@/lib/csat/map/v5/__tests__/bases.fixtures'
 
 import { GoalReachScreen } from '../GoalReachScreen'
@@ -39,7 +39,7 @@ describe('B-W26 — judgeable3 도달 · 남은 칸 · 뺀 칸', () => {
   })
 
   it('뺀 칸을 이름으로 · 도달 판단이 무엇을 센 것인지', () => {
-    expect(reachSkippedSays(view, name)).toBe(`${fewCell} 칸은 지금 응답지에 문항이 아직 적어(자료 부족) 목표 도달 판단에서 뺐어요 — 응답지를 더 넣어 문항이 모이면 다시 판단에 넣어요.`)
+    expect(reachSkippedSays(view, name)).toBe(`「${fewCell}」 칸은 지금 응답지에 문항이 아직 적어(자료 부족) 목표 도달 판단에서 뺐어요 — 응답지를 더 넣어 문항이 모이면 다시 판단에 넣어요.`)
     const step = view.gap!.steps.find((s) => s.grade === 3)!
     const said = reachedCellsLeftSays(view)!
     expect(said).toContain(`도달 판단은 3등급에 꼭 필요한 칸 ${step.exactTotal - 1}개(문항이 적어 뺀 1칸은 빼고)로 봐요.`)
@@ -70,6 +70,13 @@ describe('낮음 — 문구', () => {
     const o = outlook({ alloc, remainingCells: 3, recentProgressRate: 0, recentChecks: { filled: 0, resolved: 0 } })
     expect(o.reasons).toContain('지난주 계획한 칸의 0%를 마쳤어요')
     expect(o.reasons.join(' ')).not.toContain('최근 계획한 분량')
+  })
+  it('화면 문구 — 0% 옆에 이번 주 꼭지는 주가 끝나면 센다는 말 · 뺀 칸은 낫표로 나눈다', () => {
+    const view = composeGoalReach(base({ records: [records[0]!] }))
+    const v = { ...view, outlook: { level: 'risk', reasons: ['지난주 계획한 칸의 0%를 마쳤어요'], levers: [] } } as never
+    expect(outlookSays(v, 3)!.reasons).toContain('지난주 계획한 칸의 0%를 마쳤어요(이번 주에 마친 꼭지는 이 주가 끝나면 셈에 들어가요)')
+    const two = { ...view, stage: 'ready', gap: { ...view.gap!, reachSkipped: ['L2-D2', 'R2-D1'] } } as never
+    expect(reachSkippedSays(two, (c) => `${c} 이름 · 난도`)).toMatch(/^「L2-D2 이름 · 난도」, 「R2-D1 이름 · 난도」 칸은/)
   })
   it('채울 칸 아래 낱말 풀이', () => {
     const html = renderScreen(GoalReachScreen as never, { initial: composeGoalReach(base({ records: [records[0]!] })) })

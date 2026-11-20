@@ -63,6 +63,8 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
     reasons = [noSheetSince ? '계획을 시작한 뒤로 넣은 응답지가 없어요 — 칸이 채워졌는지는 응답지로만 판단해요' : '점검할 칸의 문항이 든 응답지가 아직 부족해요 — 칸이 채워졌는지는 응답지로만 판단해요', ...reasons]
     levers = [...new Set(['추천 회차를 풀고 응답지 넣기', ...levers])]
   }
+  // B-W26 낮음 — 진행률은 끝난 지난주만 센다. 이번 주에 마친 꼭지가 0% 옆에 보이면 어긋나 보이니 무엇을 센 것인지 붙인다(값은 그대로)
+  reasons = reasons.map((r) => (/^지난주 계획한 칸의 \d+%를 마쳤어요$/.test(r) ? `${r}(이번 주에 마친 꼭지는 이 주가 끝나면 셈에 들어가요)` : r))
   // LONG_B 4 — 계획을 아직 저장하지 않았는데 「진행이 계획을 따라가고 있어요」 는 맞지 않는다(배분만 말한다)
   if (!v.planFrozen && v.stage === 'ready') reasons = reasons.map((x) => (x === ON_TRACK_REASON ? UNSAVED_PLAN_REASON : x))
   // LONG_B 5 — 관리 고리: 점검을 오래 안 고름(다음 주기가 안 열린다) · 오래 쉼 · 지난 주기 계획을 절반도 못 함
@@ -114,7 +116,7 @@ export function scoreMetCellsLeftSays(v: GoalReachView, targetGrade: Grade | nul
 export function unjudgeableSays(v: GoalReachView, name: (cell: CellId) => string): string | null {
   const cells = v.gap?.unjudgeable ?? []
   if (v.stage !== 'ready' || cells.length === 0) return null
-  return `${cells.map(name).join(' · ')} 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.`
+  return `${cells.map((c) => `「${name(c)}」`).join(', ')} 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.`
 }
 
 /** S-8 — 실제 점수의 등급이 이미 목표보다 높을 때 목표 줄에 붙이는 말(아니면 null) */
@@ -130,7 +132,7 @@ export function aboveTargetSays(v: GoalReachView, targetGrade: Grade | null): st
 export function reachSkippedSays(v: GoalReachView, name: (cell: CellId) => string): string | null {
   const cells = v.gap?.reachSkipped ?? []
   if (v.stage !== 'ready' || cells.length === 0) return null
-  return `${cells.map(name).join(' · ')} 칸은 지금 응답지에 문항이 아직 적어(자료 부족) 목표 도달 판단에서 뺐어요 — 응답지를 더 넣어 문항이 모이면 다시 판단에 넣어요.`
+  return `${cells.map((c) => `「${name(c)}」`).join(', ')} 칸은 지금 응답지에 문항이 아직 적어(자료 부족) 목표 도달 판단에서 뺐어요 — 응답지를 더 넣어 문항이 모이면 다시 판단에 넣어요.`
 }
 
 /**
