@@ -122,3 +122,27 @@ export function aboveTargetSays(v: GoalReachView, targetGrade: Grade | null): st
   if (targetGrade === null || v.current.grade === null || v.current.grade >= targetGrade) return null
   return `가장 최근 실제 시험은 ${v.current.grade}등급으로, 목표(${targetGrade}등급)보다 이미 높아요 — 목표 등급을 올리면 다음 등급에 필요한 칸을 안내해요.`
 }
+
+/**
+ * B-W26 — judgeable3(skipBelow) 가 도달 최소선에서 뺀 칸을 이름으로 말한다(표시만 · 판정값은 그대로). 뺀 칸이 없으면 null.
+ * unjudgeable(judgeable · judgeable2)과 달리 이 칸은 응답지가 쌓이면 다시 판단에 들어온다.
+ */
+export function reachSkippedSays(v: GoalReachView, name: (cell: CellId) => string): string | null {
+  const cells = v.gap?.reachSkipped ?? []
+  if (v.stage !== 'ready' || cells.length === 0) return null
+  return `${cells.map(name).join(' · ')} 칸은 지금 응답지에 문항이 아직 적어(자료 부족) 목표 도달 판단에서 뺐어요 — 응답지를 더 넣어 문항이 모이면 다시 판단에 넣어요.`
+}
+
+/**
+ * B-W26 — 도달 표시와 남은 채울 칸이 같은 화면에 있을 때, 도달 판단이 무엇을 센 것인지 말한다(표시만).
+ * 도달은 목표 등급의 「꼭 필요한 칸(딱 맞춘 판)」 으로 보고, 「필요 칸 N개 중 M개 안정」 은 넉넉히 잡은 필요 칸(여유 판)을 센 수다.
+ */
+export function reachedCellsLeftSays(v: GoalReachView): string | null {
+  if (v.stage !== 'ready' || !v.reached.cellsMet || !v.gap || v.gap.order.length === 0) return null
+  const gap = v.gap
+  const step = gap.steps.find((s) => s.grade === gap.targetGrade)
+  if (!step) return null
+  const skipped = (gap.reachSkipped ?? gap.unjudgeable ?? []).length
+  const skipText = skipped > 0 ? `(문항이 적어 뺀 ${skipped}칸은 빼고)` : ''
+  return `도달 판단은 ${step.grade}등급에 꼭 필요한 칸 ${step.exactTotal - skipped}개${skipText}로 봐요. 아래 「필요 칸 ${step.marginTotal}개 중 ${step.marginStable}개 안정」 은 넉넉히 잡은 필요 칸 전체를 센 것이고, 남은 칸 ${gap.order.length}개는 목표 등급을 더 안정적으로 받기 위해 채우는 칸이에요 — 도달 표시와는 따로 봐요.`
+}

@@ -15,7 +15,7 @@ import { MEMORY_LABEL } from '@/lib/framework/memory-labels'
 import type { CellMap, CellState, CellStatus, LumpStatus } from '@/lib/csat/map/v5/cells'
 import type { GoalReachView, GradeTrackView } from '@/lib/csat/map/v5/compose'
 import type { BasisInfo } from '@/lib/csat/map/v5/basis'
-import { BASES, BASIS_LABEL, BASIS_TABLE, marginCells, MIN_ITEMS, parseCell, scoreTarget, TASKS, taskOf, tasksOf, type Basis, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
+import { BASES, BASIS_LABEL, BASIS_TABLE, exactCells, marginCells, MIN_ITEMS, parseCell, scoreTarget, STABLE_MIN_ITEMS, TASKS, taskOf, tasksOf, type Basis, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
 import { EXAM_KIND_LABEL, type ExamKind, type NoItemPage } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
@@ -28,7 +28,7 @@ import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
 import { nextStepOf } from '@/lib/csat/map/v5/next-step'
-import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, scoreMetCellsLeftSays, unjudgeableSays } from '@/lib/csat/map/v5/outlook-says'
+import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, reachedCellsLeftSays, reachSkippedSays, scoreMetCellsLeftSays, unjudgeableSays } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
 // 「안정」 · 「흔들림」 은 제품 전체에서 한 벌의 이름이다(`memory-labels` 레지스트리) — 화면에서 다시 짓지 않고 거기서 가져온다.
@@ -703,6 +703,7 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
       {above && <p className="mt-2" data-testid="above-target">{above}</p>}
       {scoreMet && <p className="mt-2" data-testid="score-met-cells-left">{scoreMet}</p>}
       {(() => { const say = unjudgeableSays(view, cellName); return say ? <p className="mt-2" data-testid="unjudgeable-cells">{say}</p> : null })()}
+      {(() => { const say = reachSkippedSays(view, cellName); return say ? <p className="mt-2 break-keep" data-testid="reach-skipped-cells">{say}</p> : null })()}
       <p className="mt-2 text-[var(--t2)]">등급은 실제 시험 점수로만 말해요. 아래 칸의 상태는 등급이 아니라 그 유형 · 난도에서 맞힌 개수예요.</p>
       {view.outlook && says && (
         <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="outlook" data-level={view.outlook.level} {...(says.why ? { 'data-says': says.why } : {})}>
@@ -713,6 +714,7 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
         </div>)}
       {view.stage === 'ready' && view.reached.cellsMet && <p className="mt-3" data-testid="reached" data-score-met={String(view.reached.scoreMet)}>{view.reached.scoreMet ? (view.reached.scoreRule === 'three_in_row' ? THREE_IN_ROW_SAYS : view.reached.scoreRule === 'two_in_row' ? TWO_IN_ROW_SAYS : '목표에 닿았어요 — 목표 등급의 필요 칸이 모두 안정이고 실제 시험 점수도 목표 등급이에요.') : '목표 등급에 필요한 칸(필요 칸)은 모두 안정이에요. 실제 시험 점수로 확인해요 — 점수가 안 나오면 시간 배분과 긴 글을 살펴볼 수 있어요(긴 글은 아직 확인할 방법이 없어요).'}</p>}
       {view.stage === 'ready' && view.reached.cellsMet && <p className="mt-1 text-[var(--t2)]" data-testid="state-pointer">안정 · 흔들림 같은 칸의 상태는 아래 지도에 풀이가 있어요.</p>}
+      {(() => { const say = reachedCellsLeftSays(view); return say ? <p className="mt-1 break-keep" data-testid="reached-cells-left">{say}</p> : null })()}
       {view.anchors.length > 0 && <p className="mt-3 text-[var(--t2)]" data-testid="anchors">점검에 쓰는 시험: {view.anchors.map((a) => { const m = `${Number(a.month.slice(5))}월`; return `${a.month.slice(0, 4)}년 ${a.label.startsWith(m) ? a.label : `${m} ${a.label}`}` }).join(' · ')} — 시험을 보면 응답지를 넣어 주세요. 가장 확실한 근거예요.</p>}
     </section>
   )
@@ -811,6 +813,11 @@ function OtherBasis({ t }: { t: GradeTrackView }) {
 function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view: GoalReachView; bank: BankView | null; checksAvailable: boolean; busy: boolean; onStart: (tool: LiveTool, cell: CellId) => void; onSkip: (cell: CellId) => void }) {
   if (!view.gap) return null
   const guide = new Map(view.guidance.map((g) => [g.cell, g]))
+  // B-W26 — 도달 판단에서 뺀 칸 · (도달했을 때) 도달 판단 밖의 칸을 칸마다 밝힌다(표시만)
+  const skipped = new Set<CellId>(view.gap.reachSkipped ?? view.gap.unjudgeable ?? [])
+  const judgedCells = new Set<CellId>(exactCells(view.gap.targetGrade, view.basis))
+  const reachMark = (cell: CellId): string | null => skipped.has(cell) ? '도달 판단에서 뺀 칸 — 지금 응답지에 이 칸 문항이 적어 목표 도달을 판단할 때 세지 않았어요.'
+    : view.stage === 'ready' && view.reached.cellsMet && !judgedCells.has(cell) ? '도달 판단 밖의 칸 — 꼭 필요한 칸이 아니라 넉넉히 잡은 필요 칸이에요. 도달 표시와 따로 채워요.' : null
   return (
     <section className={`${box} mt-6`} aria-labelledby="gap-h" data-testid="gap">
       <h2 id="gap-h" className="text-lg font-semibold">채울 칸 — 목표 등급의 필요 칸에서 내 안정 칸을 뺀 것</h2>
@@ -824,6 +831,7 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
               <li key={g.cell} className="mt-2" data-kind={g.kind} data-testid="gap-cell" data-cell={g.cell}>
                 <span className="font-semibold">{g.kind === 'weak' ? '약한 칸' : '확인할 칸'}</span> · {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 이상 맞히는 중' : ''})</span>
                 {g.kind === 'confirm' && <span className="block text-[var(--t2)]" data-testid="confirm-cell" data-cell={g.cell}>{g.status.state === 'stable_few' ? `맞히고 있지만 문항이 ${g.status.n}개뿐이에요 — 5문항이 모이면 안정인지 확인돼요.` : '응답지에서 이 칸 문항이 아직 3개가 안 돼요 — 다음 응답지에서 확인될 칸이에요.'} 약한 칸 뒤에 두었어요.</span>}
+                {(() => { const m = reachMark(g.cell); return m ? <span className="block break-keep text-[var(--t2)]" data-testid="gap-reach-mark" data-cell={g.cell}>{m}</span> : null })()}
                 {bank?.aux?.[g.cell] && <span className="block break-keep text-[var(--t2)]" role="note" data-testid={`bank-aux-${g.cell}`}>{bankAuxSays(bank.aux[g.cell])}</span>}
                 {g.unstable && <span className="block text-[var(--t2)]" data-testid="unstable-cell" data-cell={g.cell}>이 칸은 기준이 아직 불안정해요 — 기준표를 만든 자료에 따라 필요 칸에 들어왔다 나갔다 했어요.</span>}
                 {gd && (
@@ -843,6 +851,16 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
                   </dl>)}
               </li>) })}</ol>)}
         </div>))}
+      <dl className="mt-3 break-keep text-[var(--t2)]" data-testid="gap-terms">
+        <div><dt className="inline font-semibold">약한 칸</dt> <dd className="inline">— 응답지에서 틀리고 있는 칸(흔들림 · 비어 있음).</dd></div>
+        <div><dt className="inline font-semibold">확인할 칸</dt> <dd className="inline">— 문항이 모자라 아직 판단하지 못한 칸(자료 부족 · 안정(문항 적음)).</dd></div>
+        <div><dt className="inline font-semibold">문항 적음</dt> <dd className="inline">— 맞히고 있지만 이 칸 문항이 {STABLE_MIN_ITEMS}개가 안 돼 안정이라고 굳히지 않은 상태.</dd></div>
+        <div><dt className="inline font-semibold">주기</dt> <dd className="inline">— 한 칸을 {BASELINE.weeksPerCell}주 동안 연습한 뒤 점검으로 확인하는 한 바퀴.</dd></div>
+        <div><dt className="inline font-semibold">배분</dt> <dd className="inline">— 주간 시간 안에서 주마다 어느 칸을 할지 나눈 것.</dd></div>
+        <div><dt className="inline font-semibold">기준표</dt> <dd className="inline">— 등급별로 어느 칸이 필요한지 정한 표.</dd></div>
+        <div><dt className="inline font-semibold">이웃 유형</dt> <dd className="inline">— 같은 과제에서 난도가 한 단계 쉽거나 어려운 유형.</dd></div>
+        <div><dt className="inline font-semibold">기초를 매일 조금씩</dt> <dd className="inline">— 칸과 따로 하루 {BASELINE.dailyBasicsMinutes}분씩 어휘 · 문장을 다지는 계획 줄.</dd></div>
+      </dl>
       <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 약한 칸(흔들림 · 비어 있음) 먼저 · 확인할 칸(자료 부족 · 안정(문항 적음)) 뒤 → 배점이 큰 유형 먼저 → 이미 절반 이상 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — 등급별 응시자 통계에 맞춘 모형의 값이고 실제 학습자로 확인된 것이 아니에요.</p>
     </section>
   )
