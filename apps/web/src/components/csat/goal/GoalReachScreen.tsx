@@ -75,6 +75,28 @@ export type BankRetryFrom = 'top' | 'box'
 export const BANK_BACK_SAYS = '교재를 다시 불러왔어요 — 칸의 교재와 이번 주 꼭지가 채워졌어요.'
 /** 다시 불러오기가 또 실패했을 때(S57 · 작업 F B-W25) — 초점이 문서 처음(body)으로 빠지지 않게 누른 그 단추로.
  *  이미 그 단추에 있으면 건드리지 않는다(화면 읽기가 같은 이름을 두 번 읽지 않게) */
+/** 다시 읽기 전후로 초점 자리를 잇는다(B-W19) — 브라우저 저장소가 막혀도 화면은 그대로(초점만 처음으로) */
+export const FOCUS_KEY = 'csat-goal-focus-after-reload'
+export function rememberFocus(id: string, store: Pick<Storage, 'setItem'> | null = typeof window === 'undefined' ? null : window.sessionStorage) {
+  try { store?.setItem(FOCUS_KEY, id) } catch { /* 저장소를 못 쓰면 초점만 처음으로 */ }
+}
+export function restoreFocus(store: Pick<Storage, 'getItem' | 'removeItem'> | null = typeof window === 'undefined' ? null : window.sessionStorage, doc: Pick<Document, 'getElementById'> | null = typeof document === 'undefined' ? null : document) {
+  let id: string | null = null
+  try { id = store?.getItem(FOCUS_KEY) ?? null; store?.removeItem(FOCUS_KEY) } catch { return null }
+  const el = id && doc ? doc.getElementById(id) : null
+  if (!el) return null
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+  el.focus()
+  return id
+}
+/** 다시 읽지 않는 저장(계획) 뒤 — 저장 단추가 잠기며 빠진 초점을 그 구역 제목으로(B-W19) */
+export function focusSection(id: string, doc: Pick<Document, 'getElementById'> = document) {
+  const el = doc.getElementById(id)
+  if (!el) return null
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+  el.focus()
+  return id
+}
 export function focusAfterRetryFail(from: BankRetryFrom, doc: Pick<Document, 'querySelector' | 'activeElement'> = document) {
   const el = doc.querySelector<HTMLElement>(from === 'top' ? '[data-testid="next-step-bank-reload"]' : '[data-testid="bank-reload"]')
   if (!el) return null
@@ -133,7 +155,9 @@ export function GoalReachScreen(props: Props) {
     setBusy(true); setError(null); setNotice(null)
     try { await fn() } catch (e) { setError({ says: e instanceof Error ? e.message : '저장하지 못했어요', at: where }) } finally { setBusy(false) }
   }, [])
-  const reload = useCallback(() => { window.location.reload() }, [])
+  // 저장 뒤 다시 읽어도 초점이 문서 처음으로 가지 않게(B-W19) — 저장한 구역의 제목을 적어 두고 다시 연 뒤 그 제목으로
+  const reload = useCallback((to?: string) => { if (to) rememberFocus(to); window.location.reload() }, [])
+  useEffect(() => { restoreFocus() }, [])
   // 교재만 다시 읽는다(S51) — 목표 · 계획 · 기록은 그대로 두고 화면의 교재 부분만 바꾼다. 다시 실패하면 교재 자리의 말이 그대로 남는다
   const [bankRetry, setBankRetry] = useState<'idle' | 'loading' | 'again'>('idle')
   // 진행 중에는 다시 보내지 않는다(S57) — 단추는 disabled 대신 aria-disabled 라 눌려도 여기서 막는다
@@ -156,7 +180,7 @@ export function GoalReachScreen(props: Props) {
   const chooseBasis = (basis: Basis, fromSuggestion = false) => run(async () => {
     await post({ action: 'basis', clientKey: uuid(), basis, ...(props.basis.suggested ? { suggested: props.basis.suggested } : {}) })
     track({ name: 'csat_goal_basis_chosen', props: { basis, first: !props.basis.chosen, from_suggestion: fromSuggestion } })
-    reload()
+    reload('basis-h')
   })
   /** 지금 풀고 있거나 방금 끝낸 확인이 「다시 하기」 였는가 */
   const repeatOf = (tool: LiveTool | null) => (tool && checkRun?.tool === tool ? checkRun.repeat : false)
@@ -224,7 +248,7 @@ export function GoalReachScreen(props: Props) {
             await post({ action: 'basis_goal', clientKey: uuid(), basis: view.basis, grade: g.grade, date: g.date, weeklyMinutes: g.minutes })
             track({ name: 'csat_goal_target_set', props: { basis: view.basis, weeks_left: Math.max(0, Math.round((Date.parse(`${g.date}T00:00:00+09:00`) - Date.parse(view.asOf)) / (7 * 86_400_000))), weekly_hours: Math.round((g.minutes / 60) * 10) / 10 } })
           }
-          reload()
+          reload('goal-h')
         })} />
       </>)}
       {props.held.sheets > 0 && (
@@ -262,9 +286,9 @@ export function GoalReachScreen(props: Props) {
           <Plan key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
             bank={bank}
             onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
-              for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice('계획을 저장했어요. 고른 대로 계획해요.') })}
+              for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice('계획을 저장했어요. 고른 대로 계획해요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
             onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })}
-            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice('바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요.') })}
+            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice('바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
             onKeep={() => run(async () => { const out = await post({ action: 'keep_plan' }); setView(out.view as GoalReachView); track({ name: 'csat_goal_plan_kept', props: { basis: view.basis } }); setNotice('지금 계획 그대로 둘게요.') })} />
           <Checkpoints view={view} lessons={bank?.lessons ?? {}} busy={busy} onChoose={(cell, dueOn, kind, method) => run(async () => {
             const outcome = view.checkpoints.find((c) => c.cell === cell && c.dueOn === dueOn)?.result.outcome
@@ -377,7 +401,7 @@ function StarterExams({ basis, exams }: { basis: Basis; exams: ExamOption[] }) {
 }
 
 type MarkChoice = 'none' | 'guess' | 'timeout'
-function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error = null }: { view: GoalReachView; sessions: SessionView[]; scoreRecords: ScoreRecordView[]; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void; error?: { says: string; at: ErrorAt } | null }) {
+function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error = null }: { view: GoalReachView; sessions: SessionView[]; scoreRecords: ScoreRecordView[]; exams: ExamOption[]; busy: boolean; run: Run; reload: (to?: string) => void; error?: { says: string; at: ErrorAt } | null }) {
   const [mode, setMode] = useState<'none' | 'sheet' | 'score'>('none')
   // 넣던 응답지가 이 탭에 남아 있으면(새로 고침) 응답지 칸을 연 채로 시작한다 — 첫 그림 뒤에 본다(서버가 그린 것과 어긋나지 않게)
   useEffect(() => { try { if (readSheetDraft(window.sessionStorage.getItem(SHEET_DRAFT_KEY), view.basis)) setMode('sheet') } catch { /* 저장소를 못 쓰는 브라우저 — 되살리지 않을 뿐이다 */ } }, [view.basis])
@@ -436,7 +460,7 @@ export function SaveFailed({ says, testid }: { says: string; testid: string }) {
   return <p role="alert" className={`${box} mt-4 border-[var(--danger,#9C3A30)]`} data-testid={testid}>{says} {KEPT_SAYS}</p>
 }
 
-export function SheetForm({ basis, exams, busy, run, reload, error = null }: { basis: Basis; exams: ExamOption[]; busy: boolean; run: Run; reload: () => void; error?: string | null }) {
+export function SheetForm({ basis, exams, busy, run, reload, error = null }: { basis: Basis; exams: ExamOption[]; busy: boolean; run: Run; reload: (to?: string) => void; error?: string | null }) {
   // 저장 전 확인 — blank = 답을 넣지 않은 문항이 있다 · same = 같은 회차 · 같은 날짜의 기록이 이미 있다
   const [ask, setAsk] = useState<null | { kind: 'shift'; read: number; want: number } | { kind: 'blank'; numbers: number[] } | { kind: 'same'; existing: SameSheet[] }>(null)
   // 넣던 응답지(이 탭에 잠깐 둔 것) — 이 칸은 누른 뒤에만 그려지므로 처음 값으로 바로 읽어도 된다
@@ -518,10 +542,10 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null }: { b
     const kind = exams.find((x) => x.id === examId)?.kind
     track({ name: 'csat_goal_sheet_saved', props: { basis, scope, answered: answeredAll, marks_asked: marksAsked, bulk_used: bulkUsed, exam_matches_basis: (kind === 'hak_g1' ? 'g1' : kind === 'hak_g2' ? 'g2' : 'kice3') === basis } })
     dropDraft()
-    reload()
+    reload('rec-h')
   }, 'sheet')
   /** 넣어 둔 기록은 그대로 두고 딸린 정보(끝까지 풀었는지 · 표시를 물었는지 · 성적표 점수 · 전에 풀어 본 문항)만 다시 저장한다. 답은 바꾸지 않는다 */
-  const fixMeta = (sessionId: string) => run(async () => { await post({ action: 'record_meta', sessionId, ...metaOf() }); dropDraft(); reload() }, 'sheet')
+  const fixMeta = (sessionId: string) => run(async () => { await post({ action: 'record_meta', sessionId, ...metaOf() }); dropDraft(); reload('rec-h') }, 'sheet')
   const submit = (e: FormEvent) => { e.preventDefault(); setAsk(null); void save() }
   return (
     <form onSubmit={submit} className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="sheet-form">
@@ -624,14 +648,14 @@ export function SheetForm({ basis, exams, busy, run, reload, error = null }: { b
   )
 }
 
-export function ScoreForm({ busy, run, reload, error = null }: { busy: boolean; run: Run; reload: () => void; error?: string | null }) {
+export function ScoreForm({ busy, run, reload, error = null }: { busy: boolean; run: Run; reload: (to?: string) => void; error?: string | null }) {
   const [f, setF] = useState({ examLabel: '', takenAt: '', listening: '', reading: '', total: '', grade: '' })
   // 같은 내용이면 같은 요청 키(S53) — 연결이 끊겨 결과를 모른 채 다시 눌러도 점수 기록이 두 번 들어가지 않는다(서버가 키로 한 번만 저장)
   const sent = useRef<{ sig: string; key: string } | null>(null)
   const n = (v: string) => (v === '' ? null : Number(v))
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((p) => ({ ...p, [k]: e.target.value }))
   return (
-    <form className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="score-form" onSubmit={(e) => { e.preventDefault(); void run(async () => { await post({ action: 'score_record', clientKey: keyFor(sent, JSON.stringify(f), uuid), examLabel: f.examLabel, takenAt: f.takenAt, listening: n(f.listening), reading: n(f.reading), total: n(f.total), grade: n(f.grade) }); reload() }, 'score') }}>
+    <form className="mt-4 border-t border-[var(--bd)] pt-4" data-testid="score-form" onSubmit={(e) => { e.preventDefault(); void run(async () => { await post({ action: 'score_record', clientKey: keyFor(sent, JSON.stringify(f), uuid), examLabel: f.examLabel, takenAt: f.takenAt, listening: n(f.listening), reading: n(f.reading), total: n(f.total), grade: n(f.grade) }); reload('rec-h') }, 'score') }}>
       <p className="text-[var(--t2)]">답을 모르거나 목록에 없는 시험(사설 모의고사 포함)은 점수만 넣어요. 점수는 「가장 최근 실제 시험」 에만 쓰이고 지도는 채워지지 않아요. 듣기와 독해를 나눠 넣으면 더 정확해요.</p>
       <div className="mt-3 flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1"><span>시험 이름</span><input className={field} value={f.examLabel} onChange={set('examLabel')} maxLength={60} required placeholder="예: 10월 학력평가" data-testid="score-label" /></label>
@@ -918,7 +942,7 @@ function Material({ cell, offers, pick, onPick, itemsPerWeek = BASELINE.itemsPer
     <div data-testid={`plan-material-${cell}`} data-material={pick ? 'bank_product' : 'past_items'}>
       <p>{pick ? `교재: ${pick.title}` : '앱 밖에서(기출)'}</p>
       {pick && !offers.some((o) => o.id === pick.id) && (<>
-        {pick.fit && <p className="text-[var(--t2)]" data-testid="bank-pick-fit" data-fit={pick.fit}>{FIT_SHORT[pick.fit]}이에요. AI 검수만 거쳤어요.</p>}
+        {pick.fit && <p className="text-[var(--t2)]" data-testid="bank-pick-fit" data-fit={pick.fit}>{FIT_SHORT[pick.fit]}예요. AI 검수만 거쳤어요.</p>}
         <button type="button" className={`${btn} mt-1`} onClick={() => onPick(null)} aria-label={`${cellName(cell)}에서 교재 「${pick.title}」 빼기`} data-testid={`plan-product-remove-${cell}`}>교재 빼기</button>
       </>)}
       {shown.map((o) => (
@@ -991,7 +1015,7 @@ export function NextStepBankFailed({ retry, onRetry }: { retry: 'idle' | 'loadin
 }
 /** 채울 칸의 「교재」 — 계획 줄과 같은 말을 한다(작업 F · E2E-B-1 · S37 규칙 B). 보일 교재가 없으면 없다고 말하고 대신 할 것을 말한다 */
 function GapTextbook({ cell, offers, pick, mix = null, rule = null }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; mix?: string | null; rule?: TypeRule | null }) {
-  if (pick) return <>계획에 넣은 교재 「{pick.title}」 — 아래 계획에서 꼭지를 풀어요. <span className="text-[var(--t2)]">{pick.fit && pick.fit !== 'exact' ? `${FIT_SHORT[pick.fit]}이에요. AI 검수만 거쳤어요.` : BANK_NOTE}</span></>
+  if (pick) return <>계획에 넣은 교재 「{pick.title}」 — 아래 계획에서 꼭지를 풀어요. <span className="text-[var(--t2)]">{pick.fit && pick.fit !== 'exact' ? `${FIT_SHORT[pick.fit]}예요. AI 검수만 거쳤어요.` : BANK_NOTE}</span></>
   if (offers.length === 0) return <span data-testid="gap-no-offer">{isListening(cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(cell, BASELINE.itemsPerWeek, rule)}{mix ? <span className="block text-[var(--t2)]" data-testid={`gap-cell-mix-${cell}`}>{mix}</span> : null}</span>
   const exact = offers.every((o) => o.tier === 'exact')
   return <>아래 계획의 {cellName(cell)} 줄에서 넣을 수 있는 교재 {offers.length}개 — {offers.slice(0, OFFERS_SHOWN).map((o) => `「${o.title}」`).join(' · ')}{offers.length > OFFERS_SHOWN ? ` 외 ${offers.length - OFFERS_SHOWN}개` : ''}. <span className="text-[var(--t2)]">{exact ? BANK_NOTE : '이 칸에 맞춘 교재는 아직 없어 같은 과제의 한 단계 이웃 유형 교재를 보여 줘요 — 무엇이 다른지는 계획 줄에 적어 두었어요.'}</span></>
