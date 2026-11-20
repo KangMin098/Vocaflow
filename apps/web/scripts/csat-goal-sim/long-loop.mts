@@ -25,7 +25,7 @@ const argv = process.argv
 const opt = (k: string, d?: string): string => { const i = argv.indexOf(k); if (i >= 0 && argv[i + 1]) return argv[i + 1]; if (d !== undefined) return d; throw new Error(`${k} 가 필요하다`) }
 const OUT = opt('--out'), CYCLES = Number(opt('--cycles', '6')), SEED = opt('--seed', 'long1'), WITH_DRAFTS = argv.includes('--with-drafts')
 const STALL = argv.includes('--stall') // S52 — 전망 중간 신호(스위치 CSAT_MAP_OUTLOOK_STALL 과 같은 길)를 세어 회차마다 남긴다
-const REACH = opt('--reach-rule', 'now') as 'now' | 'few_full' | 'long_window' | 'judgeable' // LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값)
+const REACH = opt('--reach-rule', 'now') as 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' // LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값)
 const START = '2026-03-02T00:00:00.000Z', WEEKLY = 300, TARGET_DAYS = CYCLES * 14
 const M = loadMaterials({ materials: opt('--materials'), v2: opt('--v2'), listening: opt('--listening'), g3Listening: opt('--g3-listening') })
 const products = (JSON.parse(fs.readFileSync(opt('--products'), 'utf8')) as { rows: Record<string, unknown>[] }).rows

@@ -48,7 +48,7 @@ export interface RunInput {
   /** S39 §1-5 · S-6 안: weakOnly = 「자료 부족」 칸은 연습 줄에서 빼고(확인할 칸) 흔들림 · 비어 있음 칸만 연습한다(합성 학습자의 선택으로 흉내) */
   gapRule?: 'all' | 'weakOnly'
   /** LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값 · 없으면 now) */
-  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable'
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2'
   /** S52 — 전망 중간 신호를 센다(스위치 CSAT_MAP_OUTLOOK_STALL 과 같은 길) */
   outlookStall?: boolean
 }
