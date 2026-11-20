@@ -81,7 +81,8 @@ describe('말', () => {
   })
   it('0 일 때 — 없다고 말하고 대신 할 것 · 유형 이름은 그 칸에 평균으로 닿는 유형이 있을 때만 · 「준비 중」 약속 없음', () => {
     expect(noOfferSays('R3-D2' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 유형(주장 · 요지 · 주제)을 주 8문항 연습하고 「한 것 표시」 를 해요.')
-    expect(noOfferSays('R2-D2' as CellId, 6)).toBe('이 칸에 맞는 교재가 아직 없어요. 이 칸은 순서 · 문장 넣기 가운데 덜 틀리는 문항들이에요. 앱 밖에서 이 칸의 기출을 주 6문항 연습하고 「한 것 표시」 를 해요.')
+    // R2-D2 는 글의 순서 다섯 선지형(order_choice · B 정본 R2-D1 · R2-D2)이 정확히 닿는다(2026-11-20)
+    expect(noOfferSays('R2-D2' as CellId, 6)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 유형(글의 순서)을 주 6문항 연습하고 「한 것 표시」 를 해요.')
     // S49 — 내용 일치(content_match → R-FACT)가 공장 유형이 되어 E2-D1 은 유형 이름을 댄다
     expect(noOfferSays('E2-D1' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 유형(내용 일치)을 주 8문항 연습하고 「한 것 표시」 를 해요.')
     expect(noOfferSays('E2-D3' as CellId, 8)).toBe('이 칸에 맞는 교재가 아직 없어요. 앱 밖에서 이 칸의 기출을 주 8문항 연습하고 「한 것 표시」 를 해요.')
@@ -98,7 +99,7 @@ describe('말', () => {
 describe('은행 조회 유형 · 계획 줄의 fit', () => {
   it('정확 + 한 단계 이웃 유형으로 한 번에 찾는다(과제가 같은 것만)', () => {
     expect(itemTypesNearCell('R4-D3' as CellId).sort()).toEqual(['blank', 'implication'])
-    expect(itemTypesNearCell('R2-D2' as CellId).sort()).toEqual(['insert', 'order'])
+    expect(itemTypesNearCell('R2-D2' as CellId).sort()).toEqual(['insert', 'order', 'order_choice'])
     expect(itemTypesNearCell('R3-D1' as CellId).sort()).toEqual(['claim', 'main_point', 'topic'])
     expect(itemTypesNearCell('E2-D1' as CellId)).toEqual(['content_match']) // S49
     expect(itemTypesNearCell('E2-D3' as CellId)).toEqual([])

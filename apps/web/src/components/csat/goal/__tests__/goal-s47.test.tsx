@@ -17,7 +17,7 @@ const view = composeGoalReach(base({ records: [sheet] }))
 
 describe('칸 구성 한 줄(S47)', () => {
   const cell = view.lines.find((l) => !l.closed && !l.cell.startsWith('L'))!.cell as CellId
-  const say = cellMixSays('kice3', cell) ?? '이 칸의 실제 기출 문항(10개)은 순서 50% · 문장 넣기 50%이에요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.'
+  const say = cellMixSays('kice3', cell) ?? '이 칸의 실제 기출 문항(10개)은 순서 50% · 문장 넣기 50%예요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.'
   const render = (mix?: Record<string, string>) => renderScreen(GoalReachScreen as never, { initial: view, bank: { offers: {}, week: null, lessons: {}, ...(mix ? { mix } : {}) } satisfies BankView })
   it('받으면 계획 줄 · 채울 칸의 「교재 없음」 말 아래에 그린다', () => {
     const html = render({ [cell]: say })
