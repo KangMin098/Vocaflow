@@ -1753,6 +1753,79 @@ test.describe('12단계 — S66 도달 말 · 확인할 수 없는 칸 · 교재
   })
 })
 
+// ───────────── 15단계 새 유형 첫 권 16문항(2026-11-20 · 지시판 NOW_F 22:49) ─────────────
+// 무관한 문장(R6-D2) 첫 권 — 꼭지마다 홀수 꼭지는 정답 · 짝수 꼭지는 오답을 내고 채점 말 · 해설 공개 · 선지 수 · 「Unknown type」 을 본다.
+// 정답은 개발 DB(서비스 키 · 읽기만)에서 읽는다. 꼭지마다 첫 문항 채점 화면을 390 · 1440 으로 찍는다.
+const F15_PRODUCT = process.env.F15_PRODUCT ?? 'bf15cd76'
+test.describe('15단계 — 새 유형 첫 권 16문항(f13p2)', () => {
+  test.skip(PHASE !== 'f13p2', 'WORKF_WALK_PHASE=f13p2 서버에서만 돈다(건너뜀은 통과가 아니다)')
+  test('F15-1 새 유형 권 16문항 정답/오답 제출 · 해설 공개(390 · 1440)', async ({ browser }) => {
+    test.setTimeout(1_500_000)
+    const db = workfDb()
+    expect(db, '개발 DB 서비스 키(읽기용)').not.toBeNull()
+    const prods = (await db!.from('bank_product').select('id, title, state').limit(500)).data ?? []
+    const prod = prods.find((p) => String(p.id).startsWith(F15_PRODUCT))
+    expect(prod, `교재 ${F15_PRODUCT}`).toBeTruthy()
+    const { acc, ctx, page, errors } = await f12Open(browser, 'wf-f15-new')
+    if (await page.getByTestId('basis-kice3').count()) await f12Basis(page, 'kice3')
+    await f12Sheet(page, '2024', CFG.kice3.wrong, 20)
+    await f12Goal(page, 2)
+    const units = (await db!.from('bank_unit').select('id, no').eq('product_id', prod!.id).order('no').limit(10)).data ?? []
+    const lessons = (await db!.from('bank_lesson').select('id, unit_id, no').in('unit_id', units.map((u) => u.id)).limit(20)).data ?? []
+    const unitNo = new Map(units.map((u) => [u.id, u.no as number]))
+    lessons.sort((a, b) => (unitNo.get(a.unit_id) ?? 0) - (unitNo.get(b.unit_id) ?? 0) || (a.no as number) - (b.no as number))
+    const items: Record<string, unknown>[] = []
+    let li = 0
+    for (const l of lessons) {
+      li += 1
+      const wantRight = li % 2 === 1
+      const links = (await db!.from('bank_lesson_item').select('pos, item_id').eq('lesson_id', l.id).order('pos').limit(10)).data ?? []
+      const keys = (await db!.from('csat_dcp_items').select('id, type, answer_key').in('id', links.map((x) => x.item_id)).limit(10)).data ?? []
+      const meta = new Map(keys.map((k) => [k.id as string, { type: k.type as string, ans: Number((k.answer_key as { answer?: number; position?: number } | null)?.answer ?? (k.answer_key as { position?: number } | null)?.position) }]))
+      await page.goto(`/csat/goal/lesson/${prod!.id}/${l.id}`, { waitUntil: 'load', timeout: 180_000 })
+      await page.getByRole('radio').first().waitFor({ timeout: 180_000 }).catch(() => {})
+      await expect(page.getByTestId('bank-lesson-starting')).toHaveCount(0, { timeout: 60_000 }).catch(() => {})
+      let n = 0
+      for (const x of links) {
+        n += 1
+        const m = meta.get(x.item_id as string)
+        const radios = await page.getByRole('radio').count()
+        const unknown = await page.getByText(/Unknown type/i).count()
+        const row: Record<string, unknown> = { lesson: li, n, item: String(x.item_id).slice(0, 8), type: m?.type, key: m?.ans, radios, unknown }
+        if (!radios || !m || !Number.isFinite(m.ans)) { row.stuck = true; items.push(row); break }
+        const pick = wantRight ? m.ans : (m.ans % radios) + 1
+        row.pick = pick
+        await page.getByRole('radio').nth(pick - 1).click({ timeout: 15_000 })
+        await page.getByRole('button', { name: '제출' }).click({ timeout: 15_000 })
+        await page.getByRole('button', { name: /^(다음|마치기|요약으로)/ }).first().waitFor({ timeout: 60_000 })
+        const title = ((await page.getByTestId('dcp-feedback-title').first().textContent().catch(() => '')) ?? '').trim()
+        const saidRight = /정확|맞/.test(title) && !/틀|아니/.test(title)
+        row.title = title.slice(0, 80)
+        row.graded = saidRight === wantRight ? 'ok' : 'MISGRADE'
+        const fb = page.locator('[data-testid^="dcp-feedback"]')
+        row.feedback = ((await fb.evaluateAll((els) => els.map((e) => (e as HTMLElement).innerText).join(' | ')).catch(() => '')) ?? '').replace(/\s+/g, ' ').slice(0, 500)
+        row.unknownAfter = await page.getByText(/Unknown type/i).count()
+        if (n === 1) {
+          for (const [name, vp] of [['1440', WIDE], ['390', NARROW]] as const) {
+            await page.setViewportSize(vp); await page.waitForTimeout(400)
+            if (name === '390') row.overflow390 = await overflowX(page)
+            await page.screenshot({ path: path.join(SHOTS, `f15-l${li}-${wantRight ? 'right' : 'wrong'}-${name}.png`), fullPage: true })
+          }
+          await page.setViewportSize(WIDE)
+        }
+        items.push(row)
+        await page.getByRole('button', { name: /^(다음|마치기)/ }).first().click({ timeout: 15_000 })
+      }
+      await page.getByTestId('bank-lesson-finished').waitFor({ timeout: 60_000 }).catch(() => {})
+      items.push({ lesson: li, finished: await page.getByTestId('bank-lesson-finished').count() > 0 })
+    }
+    const out = { phase: PHASE, id: 'f15-new', email: acc.email, product: prod, lessons: lessons.length, items, errors, pageFails: PAGE_FAILS }
+    writeLine(out)
+    console.log(`[walk] F15-1 ${JSON.stringify(out).slice(0, 4000)}`)
+    await ctx.close()
+  })
+})
+
 // ───────────── 13단계 켠 상태 전체 걷기(2026-11-20 · f13 · 지시판 NOW_F 20:00 1번) ─────────────
 // B 공개 직전 권고 스위치(_f/B_LAUNCH_FINAL.md §1): CSAT_MAP_ENGINE=v5 · CSAT_GOAL_KICE3_ONLY=1 · CSAT_MAP_REACH_RULE=judgeable3 · CSAT_MAP_BANK_AUX=1 · CSAT_MAP_CELL_MIX=1 · CSAT_MAP_BAND_FIT=1(로컬 서버만).
 //   f13p1(서버 시계 실제−15일): 처음 온 고3 · 수능 학습자 — 응답지 → 목표 → 계획(교재) → 첫 꼭지(firstWalk · 390 조작 · 390/1440 사진)
