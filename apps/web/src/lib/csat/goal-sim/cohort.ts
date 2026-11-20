@@ -110,7 +110,7 @@ export interface GridInput {
   /** S-6 안(S39 §1-5) */
   gapRule?: 'all' | 'weakOnly'
   /** 도달 최소선 규칙(S66 · 스위치 CSAT_MAP_REACH_RULE 와 같은 값) — 없으면 정본 */
-  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2'
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
   bands?: readonly BandId[]
   assumptions?: readonly AssumptionId[]
 }

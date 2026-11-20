@@ -57,6 +57,7 @@ export const outlookStallOn = (env: Record<string, string | undefined> = process
 export const BANK_AUX_ENV = 'CSAT_MAP_BANK_AUX' as const
 export const bankAuxOn = (env: Record<string, string | undefined> = process.env) => env[BANK_AUX_ENV] === '1'
 /*   judgeable2  — judgeable + 점수 조건 「최근 두 장 연속 목표 등급 이상」(S66 · B_DECISIONS ①㉣ 채택 · 정본 후보 v5-canon-1.16 · 모의 거짓 0) */
-export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2'
-export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable', 'judgeable2']
+/*   judgeable3  — (권고 · 지시판 B 3번 측정) 칸: 「문항 적은 안정」 인정 + 지금 창 문항 5 미만 「부족」 칸 제외 · 점수: 최근 세 기록 연속 목표 이상 */
+export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
+export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable', 'judgeable2', 'judgeable3']
 export const reachRuleOf = (env: Record<string, string | undefined> = process.env): ReachRule => { const v = env[REACH_RULE_ENV]; return (REACH_RULES as readonly (string | undefined)[]).includes(v) ? (v as ReachRule) : 'now' }
