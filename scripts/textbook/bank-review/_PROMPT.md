@@ -46,6 +46,27 @@
 - 세 역할이 보는 것: **다섯이 각각 한 사람으로만 읽히는가**(두 사람 다로 읽히면 revise 또는 fail) · 넷이 정말 같은 사람인가 · 구절 안에 이름이 붙어 답이 거저 보이지 않는가 · 해설이 근거 영어를 인용해 다섯 모두의 대상을 밝히는가.
 - 고칠 수 있는 것은 해설뿐이다(지문 · 구절은 못 고친다). 대상이 하나로 안 정해지는 자리가 있으면 `fail`.
 
+## 함축(implication · 수능 21번)
+- 밑줄은 **비유 · 압축 표현**이어야 한다. 글자 그대로의 사실 · 행동 묘사 밑줄은 `fail`(밑줄은 지문이라 못 고친다).
+- 정답은 밑줄의 낱말을 되풀이하지 않고 글의 논지에서 추론한 뜻을 말한다. 밑줄 앞뒤 한 문장을 바꿔 쓴 것뿐이면 표면 대응이다.
+- 오답 가운데 **밑줄을 글자 그대로 읽은 함정**이 하나 있어야 한다 · 오답마다 탈락 이유가 따로 있어야 한다.
+- **표면 대응(본문 한 문장과 선지 낱말 맞추기)만으로 풀리면 `fail`** — 새 구간으로 다시 만든다.
+
+## 선지 규칙(유형 공통 · 2026-11-21 · 정본 `scripts/textbook/choice-rule.mjs`)
+세 역할 모두 선지가 있는 문항에서 이것을 본다. 어기면 `revise`(선지 · 정답 · 해설은 고칠 수 있다), 고쳐도 표면 대응을 벗어날 수 없으면 `fail`.
+- 정답은 논지를 **추상화해 바꿔 말한다** — 지문 낱말 · 구를 옮기지 않는다(특히 결론 문장 · 빈칸 앞뒤 문장). 빈칸은 예외(정답 = 지운 말)지만 앞뒤 문장이 같은 말로 되풀이하는 자리의 빈칸은 흠이다.
+- 오답은 「부분만 맞음 · 과잉 일반화 · 통념 · 원인과 결과 뒤집기」 에서 나온다. **화제 이탈 오답은 많아야 하나.**
+- **절대어**(only · never · always · all · every · 전혀 · 늘 · 항상 · 모든 · 오직)가 선지에 있으면 소거 단서다 → `revise`.
+- 어휘: 바꾼 낱말이 같은 문장의 although · but · not A but B 표지로 바로 뒤집혀 보이면(한 절 안에서 풀림) `revise`.
+- 정답 자리는 권 안에서 고르게(같은 번호가 꼭지 안에서 이어지지 않게).
+- 본보기(F 가 꼽은 좋은 문항): 0050fafe · 87b83fe7 · 747023eb · d417ece8 · 89423532 · fd0150be · e8f967f4 · 7fefad2b · 5070197f · 90a600ef.
+
+## 선지만 풀이(K1 관문 · type 이 insert · order · order_choice · irrelevant · long_reference · vocab_choice 이면 면제)
+- `bank-review-export.mjs` 가 `optonly/chunk-NN.options.json`(발문 · 선지만) 과 `optonly-last/chunk-NN.last_sentence.json`(발문 · 선지 · 지문 마지막 문장) 을 낸다. 지문 · 정답 · 해설은 없다.
+- 차례마다 **새 Claude 세션 하나**(문항을 만든 · 고친 세션이 아니고, 두 차례가 서로 다른 세션)가 그 폴더 안의 파일 하나만 읽는다. 다른 폴더 · 다른 역할 파일을 열지 않는다.
+- 선지 낱말 · 상식 · 소거로 가장 그럴듯한 답을 `optonly_answer`(1~5)에 적는다. 근거가 전혀 없으면 찍지 말고 0. 파일 머리에 `reviewer_model: "claude"` · `reviewer_session` 을 적어 `chunk-NN.<차례>.out.json` 으로 같은 폴더에 저장한다.
+- `bank-item-sync.mjs` 가 읽어 **어느 차례든 정답을 맞히면 `rejected`(options_only_solvable · 선지만으로 풀림)**. 지금 판(digest)의 기록만 센다 — 선지를 고치면 다시 푼다. `--require-optonly` 면 두 차례 기록이 다 있어야 admitted.
+
 ## 글자
 - `findings` · `checked` 는 **한국어**로 쓰고 파일은 **UTF-8(BOM 없이)** 로 저장한다. 한글이 `?` 로 바뀐 판정은 버려진다(러너가 그 호출을 실패로 치고 적재도 거른다) — 한글이 든 내용을 셸 명령줄의 문자열 인자로 넘겨 쓰지 말고 파일 쓰기 도구로 직접 쓴다. 저장한 뒤 다시 읽어 확인한다.
 - 지문 자체의 흠(사실 · 인과 · 끊긴 결말)은 `findings` 에서 「지문:」 으로 시작해 선지 · 해설의 흠과 구별해 적는다(지문은 이 줄에서 고치지 못한다).
@@ -63,5 +84,5 @@
 출제자: 가림 답 없음 · 만든 쪽과 같은 모델 · 잠긴 가림 답 · 세션과 다름 / 한 문항에서 두 역할의 세션이 같음.
 
 ## 그다음
-`bank-review-import.mjs --run <id> --commit` → `bank-item-sync.mjs --run <id> --commit`(상태 판정) → `bank-compose.mjs`.
+`bank-review-import.mjs --run <id> --commit` → `bank-item-sync.mjs --run <id> --require-optonly --commit`(상태 판정 · 선지만 풀이 포함) → `bank-compose.mjs`.
 `revise` 는 문항을 **한 번** 고쳐 세 역할을 다시 받는다(판이 바뀌므로 옛 판정은 저절로 세지 않는다): `bank-item-revise.mjs --export` → 집필 세션이 `revise/held.out.json` → `--apply … --reviser-session <세션> --commit` → sync → `bank-review-export.mjs --changed-only`. 고칠 수 있는 것은 선지 · 정답 · 해설뿐이다.

@@ -8,6 +8,9 @@
 //   chunk-NN.analyst.json              정답 · 해설 포함. 채워 chunk-NN.analyst.out.json
 //   chunk-NN.tutor.json                정답 · 해설 포함. 채워 chunk-NN.tutor.out.json
 //   (setter 2걸음은 bank-review-reveal.mjs 가 가림 답을 받은 뒤에 연다)
+//   optonly/chunk-NN.options.json      K1 선지만 풀이 1차 — 발문 + 선지만(지문 · 정답 없음). 새 Claude 세션이 optonly_answer 를 채워 .out.json
+//   optonly-last/chunk-NN.last_sentence.json  2차 — 발문 + 선지 + 지문 마지막 문장. 1차와 **다른** 새 세션. 면제 유형(넣기 · 순서 · 무관 · 지칭 · 어휘)은 싣지 않는다
+//                                      어느 차례든 맞히면 bank-item-sync 가 rejected(options_only_solvable)
 //
 // 역할 배정(F1 §3 K1): 문항을 claude 가 만들었으면 setter = codex · analyst = claude 의 새 세션 · tutor = codex 의 다른 세션.
 //   각 청크에 `assign`(맡을 모델)을 적어 둔다 — 적재가 그대로 검사한다. 문항을 고친 세션(revisers)도 manifest 에 적는다 — 고친 세션은 검수하지 못한다.
@@ -88,7 +91,7 @@ if (!tasks.length) {
 
 // 앞 회차를 지우지 않는다 — round-NN/ 으로 옮긴다(실행 기록 codex-runs.jsonl 은 폴더에 남는다).
 fs.mkdirSync(DIR, { recursive: true })
-const old = fs.readdirSync(DIR).filter((f) => /^chunk-\d+\./.test(f) || f === 'manifest.json' || f === 'blind')
+const old = fs.readdirSync(DIR).filter((f) => /^chunk-\d+\./.test(f) || ['manifest.json', 'blind', 'optonly', 'optonly-last'].includes(f))
 if (old.length) {
   const n = fs.readdirSync(DIR).filter((f) => /^round-\d+$/.test(f)).length + 1
   const keep = path.join(DIR, `round-${String(n).padStart(2, '0')}`)
@@ -110,6 +113,22 @@ for (let i = 0; i < tasks.length; i += SIZE) {
     reviewer_model: '',
     reviewer_session: '',
   })
+  for (const [pass, sub] of [['options', 'optonly'], ['last_sentence', 'optonly-last']]) {
+    const oo = part.map((t) => ({ t, p: gate.optionsOnlyPayload(t.type, t.payload, pass) })).filter((x) => x.p)
+    if (!oo.length) continue
+    writeJson(path.join(DIR, sub, `chunk-${nn}.${pass}.json`), {
+      run: RUN,
+      persona: 'optonly',
+      pass,
+      model: 'claude',
+      note:
+        '이 폴더 밖의 파일을 열지 않는다. 지문 없이 발문 · 선지' + (pass === 'last_sentence' ? ' · 지문 마지막 문장' : '') +
+        '만 보고 답을 고른다. 근거 없이 찍지 말고 고를 수 없으면 0. optonly_answer(0~5)를 채워 .out.json 으로. 명세: scripts/textbook/bank-review/_PROMPT.md 「선지만 풀이」',
+      items: oo.map(({ t, p }) => ({ id: t.id, type: t.type, reviewed_digest: t.reviewed_digest, payload: p, optonly_answer: null })),
+      reviewer_model: '',
+      reviewer_session: '',
+    })
+  }
   for (const persona of ['analyst', 'tutor']) {
     writeJson(path.join(DIR, `chunk-${nn}.${persona}.json`), {
       ...head(persona),

@@ -37,6 +37,9 @@ const commit = process.argv.includes('--commit')
 const BANK_RUN = (() => { const i = process.argv.indexOf('--bank-run'); return i >= 0 ? process.argv[i + 1] : null })()
 const MAKER_MODEL = (() => { const i = process.argv.indexOf('--maker-model'); return i >= 0 ? String(process.argv[i + 1]).toLowerCase() : null })()
 const MAKER_SESSION = (() => { const i = process.argv.indexOf('--maker-session'); return i >= 0 ? process.argv[i + 1] : null })()
+// --paragraph-idx <n>(기본 0): 같은 글 · 같은 원장 구간에 고쳐 쓴 판을 옛 문항을 지우지 않고 다른 문단 번호로 넣는다(유일 키 kind · ref_id · type · paragraph_idx · 2026-11-21).
+const PIDX = (() => { const i = process.argv.indexOf('--paragraph-idx'); return i >= 0 ? Number(process.argv[i + 1]) : 0 })()
+if (!Number.isInteger(PIDX) || PIDX < 0) { console.error('--paragraph-idx 는 0 이상 정수'); process.exit(2) }
 const MAKER_BATCH = (() => { const i = process.argv.indexOf('--maker-batch'); return i >= 0 ? process.argv[i + 1] : null })()
 if (BANK_RUN && (!/^[A-Za-z0-9-]{3,64}$/.test(BANK_RUN) || !MAKER_MODEL || !MAKER_SESSION)) {
   console.error('--bank-run 에는 --maker-model · --maker-session 이 함께 필요하다(실행 id 는 글자 · 숫자 · 하이픈)')
@@ -157,8 +160,8 @@ if (bias.enough) {
 
 // ── 이미 있는 것 ────────────────────────────────────────────────────
 const existing = new Set(
-  (await fetchAllIn(db, 'csat_dcp_items', 'id, ref_id, type, kind', 'ref_id', ok.map((r) => r.article_id), ['ref_id', 'id'], (q) => q.eq('kind', 'article')))
-    .filter((r) => r.kind === 'article' && r.type === TYPE)
+  (await fetchAllIn(db, 'csat_dcp_items', 'id, ref_id, type, kind, paragraph_idx', 'ref_id', ok.map((r) => r.article_id), ['ref_id', 'id'], (q) => q.eq('kind', 'article')))
+    .filter((r) => r.kind === 'article' && r.type === TYPE && r.paragraph_idx === PIDX)
     .map((r) => r.ref_id),
 )
 const fresh = ok.filter((r) => !existing.has(r.article_id))
@@ -259,7 +262,7 @@ for (let i = 0; i < freshUnique.length; i += 100) {
     },
     // 내용 일치(S47): 선지마다의 근거 줄은 정답 키에 둔다(풀이 전에는 보이지 않는다 · 채점 뒤 해설과 함께)
     answer_key: { answer: r.answer, rationale_ko: String(r.rationale_ko).trim(), ...(TYPE === 'content_match' && Array.isArray(r.evidence) ? { evidence: r.evidence.map((e) => String(e).trim()) } : {}) },
-    paragraph_idx: 0,
+    paragraph_idx: PIDX,
     v_level: BAND,
   }))
   const { data: insertedRows, error } = await db.from('csat_dcp_items').insert(chunk).select('id, ref_id')

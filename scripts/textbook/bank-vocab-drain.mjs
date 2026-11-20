@@ -18,6 +18,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { arg, flag, readJson, selectIn, serviceDb, writeJson } from './_bank.mjs'
+import { VOCAB_RULE_KO } from './choice-rule.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
@@ -55,7 +56,8 @@ if (flag('export')) {
       '`sentences` 는 지문을 문장으로 가른 것이다(0부터). 밑줄을 그을 낱말 다섯을 고른다 — `marks` 에 { sentenceIdx, word }(word 는 그 문장에 **글자 그대로 한 번만** 나오는 낱말 하나 · 지문 차례대로 · 다섯이 서로 다른 자리)를 적는다. ' +
       '정답 자리 `position`(1~5)의 낱말을 문맥에 어색한 낱말 `replaced` 로 바꾼다(반의어나 뜻이 어긋나는 낱말 · 품사와 꼴은 그대로 맞춘다 · 그 문장에서 원래 낱말만 바뀐다). ' +
       '밑줄은 글의 논리가 걸린 내용어(동사 · 형용사 · 명사 · 부사)에 긋는다 — 앞뒤 문맥으로 쓰임을 판단할 수 있어야 한다. 나머지 넷은 원래 낱말 그대로이고 문맥에 맞아야 한다(어색해 보이는 원래 낱말은 고르지 않는다). ' +
-      '`rationale_ko` 는 한국어 2~4문장: 정답 자리가 왜 어색한지(앞뒤의 영어를 따옴표로 그대로 인용) · 원래 들어갈 말 · 나머지가 왜 맞는지.',
+      '`rationale_ko` 는 한국어 2~4문장: 정답 자리가 왜 어색한지(앞뒤의 영어를 따옴표로 그대로 인용) · 원래 들어갈 말 · 나머지가 왜 맞는지. ' +
+      VOCAB_RULE_KO,
     sentences,
     deep: r.deep,
     ledger: r.ledger,

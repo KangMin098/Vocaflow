@@ -11,17 +11,39 @@
 // 사람이 손으로 admitted 를 쓰지 않는다. 이미 admitted 인 문항도 다시 본다(문항이 바뀌었으면 풀린다).
 // 재실행 안전: 같은 입력 → 같은 상태. --commit 없이는 쓰지 않는다.
 //
-// 실행: pnpm dlx tsx scripts/textbook/bank-item-sync.mjs --run <id> [--commit]
+// K1 선지만 풀이(2026-11-21): <dir>/optonly/*.options.out.json · optonly-last/*.last_sentence.out.json 을 읽어 review_summary.options_only 에 쌓고
+//   (판별 digest · 세션 · 모델 · 답) 어느 차례든 정답을 맞히면 rejected(options_only_solvable). 만든 세션 · 다른 차례와 같은 세션의 기록은 세지 않는다.
+//   --require-optonly: 선지형 문항은 두 차례 기록이 다 있어야 admitted(없으면 in_review). 없으면 기록이 있을 때만 본다(옛 실행 재동기화가 풀리지 않게).
+//
+// 실행: pnpm dlx tsx scripts/textbook/bank-item-sync.mjs --run <id> [--dir <검수 폴더>] [--require-optonly] [--commit]
 
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { flag, gate, requireRunId, reviewDigest, selectIn, serviceDb } from './_bank.mjs'
+import { arg, flag, gate, readJson, requireRunId, reviewDigest, selectIn, serviceDb } from './_bank.mjs'
 
 const LEDGER = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../packages/library-pipeline/src/textbook/ledger-line.ts')).href)
 
 const RUN = requireRunId()
 const COMMIT = flag('commit')
+const REQUIRE_OO = flag('require-optonly')
+const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
+// 선지만 풀이 기록(파일) — 문항 id → [{pass, answer, reviewer_model, reviewer_session, digest}]
+const ooFiles = new Map()
+for (const [sub, pass] of [['optonly', 'options'], ['optonly-last', 'last_sentence']]) {
+  const d = path.join(DIR, sub)
+  for (const f of (fs.existsSync(d) ? fs.readdirSync(d) : []).filter((f) => /^chunk-\d+\./.test(f) && f.endsWith(`.${pass}.out.json`))) {
+    const file = readJson(path.join(d, f))
+    for (const it of file.items ?? []) {
+      const a = Number(it.optonly_answer)
+      if (!Number.isInteger(a) || a < 0 || a > 5) continue
+      const list = ooFiles.get(it.id) ?? []
+      list.push({ pass, answer: a, reviewer_model: String(file.reviewer_model ?? '').trim().toLowerCase(), reviewer_session: String(file.reviewer_session ?? '').trim(), digest: it.reviewed_digest ?? null })
+      ooFiles.set(it.id, list)
+    }
+  }
+}
 const db = await serviceDb()
 
 const { data: bank, error } = await db.from('bank_item').select('*').eq('run_id', RUN).neq('state', 'retired').order('item_id')
@@ -60,14 +82,25 @@ for (const b of bank) {
     eligible = data === true
     sourceCheck = { basis: 'eligibility', ok: eligible, reason: null }
   }
+  const answerNo = Number(['insert', 'vocab_choice', 'irrelevant'].includes(itemTypes.get(b.item_id)) ? it.answer_key?.position : it.answer_key?.answer) || null
+  const digestNow = reviewDigest(it.payload, it.answer_key)
+  // 앞서 쌓인 기록 + 파일 기록(같은 차례 · 판 · 세션은 파일 쪽이 덮는다)
+  const ooKey = (r) => `${r.pass}|${r.digest}|${r.reviewer_session}`
+  const ooMerged = new Map([...(b.review_summary?.options_only ?? []), ...(ooFiles.get(b.item_id) ?? [])].map((r) => [ooKey(r), r]))
+  const ooRecords = [...ooMerged.values()]
+  // 두 차례가 같은 세션이면(1차를 본 눈으로 2차를 풂) 그 판의 기록은 독립이 아니다 — 세지 않는다
+  const ooValid = ooRecords.filter((r) => !ooRecords.some((o) => o !== r && o.digest === r.digest && o.pass !== r.pass && o.reviewer_session === r.reviewer_session))
+  const ooApplies = !!gate.optionsOnlyPayload(itemTypes.get(b.item_id), it.payload, 'options')
+  const oo = ooApplies ? { ...gate.judgeOptionsOnly(ooValid, { answer: answerNo, currentDigest: digestNow, makerSession: b.maker_session }), required: REQUIRE_OO } : null
   const j = gate.judgeBankItem({
+    optionsOnly: oo,
     sourceEligible: eligible === true && it.ref_id === b.source_article_id,
     sourceOriginal: arts.get(b.source_article_id)?.source === 'original',
     formatPass: ['checkDrainItem', 'checkLedgerInsertItem', 'checkLedgerVocabItem', 'checkLedgerOrderItem', 'checkLedgerReferenceItem', 'checkLedgerIrrelevantItem'].includes(b.review_summary?.format),
     maker: { model: b.maker_model, session: b.maker_session },
     // 가림 답과 견줄 정답: 선지형은 answer, 문장 넣기 · 어휘(S47)는 position(1~5).
-    answer: Number(['insert', 'vocab_choice', 'irrelevant'].includes(itemTypes.get(b.item_id)) ? it.answer_key?.position : it.answer_key?.answer) || null,
-    currentDigest: reviewDigest(it.payload, it.answer_key),
+    answer: answerNo,
+    currentDigest: digestNow,
     reviews: reviews.filter((r) => r.item_id === b.item_id),
   })
   tally[j.state] = (tally[j.state] ?? 0) + 1
@@ -76,6 +109,7 @@ for (const b of bank) {
     conditions: j.conditions,
     reasons: j.reasons,
     source_check: sourceCheck,
+    ...(ooRecords.length ? { options_only: ooRecords, options_only_judgement: oo } : {}),
     reviews: reviews.filter((r) => r.item_id === b.item_id).map((r) => ({ id: r.id, persona: r.persona, verdict: r.verdict, model: r.reviewer_model, session: r.reviewer_session, blind_answer: r.blind_answer })),
   }
   let admitted_digest = null
@@ -84,7 +118,8 @@ for (const b of bank) {
     if (e2) throw new Error('bank_item_digest: ' + e2.message)
     admitted_digest = d
   }
-  const unchanged = b.state === j.state && (j.state !== 'admitted' || b.admitted_digest === admitted_digest)
+  const ooChanged = ooRecords.length !== (b.review_summary?.options_only ?? []).length
+  const unchanged = !ooChanged && b.state === j.state && (j.state !== 'admitted' || b.admitted_digest === admitted_digest)
   if (!unchanged)
     changes.push({
       item_id: b.item_id,
