@@ -1281,8 +1281,14 @@ test.describe('8단계 — S57 · S56 재검(f5)', () => {
 
   test('F5-2 S56 — 키보드로 꼭지를 마치고 30초 안에 「학습지도로 돌아가기」 를 누르면 새로 고치지 않아도 남은 · 마친 꼭지 수가 맞는가(1440)', async ({ browser }) => {
     test.setTimeout(900_000)
-    const out: Record<string, unknown> = { phase: PHASE, id: 's56', tried: [] as unknown[] }
-    for (const file of [statePath('kice3'), f3State('g2kbd')].filter((p) => fs.existsSync(p))) {
+    await runS56(browser, [statePath('kice3'), f3State('g2kbd')], 's56')
+  })
+})
+
+/** S56 확인 한 번 — 상태 파일의 계정으로 학습지도를 열고 키보드로 꼭지를 마친 뒤 30초 안에 돌아와 새로 고치기 전후 꼭지 수를 견준다(8단계 F5-2 · 9단계 F9-3 이 같이 쓴다) */
+async function runS56(browser: Browser, files: string[], id: string) {
+    const out: Record<string, unknown> = { phase: PHASE, id, tried: [] as unknown[] }
+    for (const file of files.filter((p) => fs.existsSync(p))) {
       const st = readState(file)
       const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
       await muteAnalytics(ctx)
@@ -1382,6 +1388,234 @@ test.describe('8단계 — S57 · S56 재검(f5)', () => {
       break
     }
     writeLine(out)
-    console.log(`[walk] S56 ${JSON.stringify(out).slice(0, 1800)}`)
+    console.log(`[walk] ${id} ${JSON.stringify(out).slice(0, 1800)}`)
+    return out
+}
+
+// ───────────── 9단계 화면 재검(2026-11-20 · f9) ─────────────
+// B 의 B-W19 · B-W23(main e8e5340a7) · B-W24(main b136116d8)를 실제 시각 개발 서버(중계 주소 그대로)에서 본다.
+//   F9-1 새 합성 계정(고2) · 1440 · 키보드만: 기준 → 응답지 → 목표 → 계획 → 목표 바꿔 「고치기」 → 꼭지 한 문항 제출 — 저장마다 초점 자리 · 넣은 교재 곁 말(B-W23)
+//   F9-2 새 합성 계정 · 요약 꼭지 직행: 견주기 전 · 끝낸 뒤의 해설 · 문장 목록 개수(390 · 1440)
+//   F9-3 F9-1 계정으로 주 중간 꼭지(남은 2개 이상)를 마치고 30초 안에 돌아오기(S56 · runS56 재사용)
+/** 초점 자리 — 다시 열린 화면이 다 그려지고 restoreFocus 가 돈 뒤에 잰다 */
+async function focusAfter(page: Page, want: string) {
+  await page.waitForTimeout(800)
+  const at = await activeId(page)
+  return { want, at, ok: at === want, ring: await focusRing(page), contrast: await focusContrast(page) }
+}
+/** 넣은 교재 곁 말(B-W23) — 「…교재예요」 · 옛 「…교재이에요」 문장 */
+const fitCopy = (page: Page) => page.evaluate(() => {
+  const text = (document.querySelector('main') as HTMLElement | null)?.innerText ?? ''
+  const hits = (re: RegExp) => (text.match(re) ?? []).map((s) => s.trim())
+  const pickFit = Array.from(document.querySelectorAll('[data-testid="bank-pick-fit"]')).map((e) => (e as HTMLElement).innerText.trim())
+  return { good: hits(/[^\n.]{0,40}교재예요\. AI 검수만 거쳤어요\./g), bad: hits(/[^\n.]{0,40}(교재이에요|이에요\. AI 검수만)/g), pickFit }
+})
+const f9State = path.join(DIR, 'state', 'f9-g2.json')
+
+test.describe('9단계 — B-W19 · B-W23 · B-W24 · S56 주 중간(f9)', () => {
+  test.skip(PHASE !== 'f9', 'WORKF_WALK_PHASE=f9 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
+
+  test('F9-1 B-W19 · B-W23 — 저장마다 초점이 그 구역 제목으로 가는가 · 넣은 교재 곁 말(1440 · 키보드)', async ({ browser }) => {
+    test.setTimeout(1_200_000)
+    const acc = await freshAccount(browser, 'wf-f9-g2')
+    console.log(`[walk] F9-1 합성 계정 ${acc.email}`)
+    const ctx = await browser.newContext({ storageState: acc.storageState, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('/api/analytics/')) errors.push(`${r.status()} ${new URL(r.url()).pathname}`) })
+    await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+    await settle(page)
+    const k = keyboardWalker(page, 'f9')
+    const focus: Record<string, unknown> = {}
+    const out: Record<string, unknown> = { phase: PHASE, id: 'f9-bw19-23', email: acc.email }
+    await page.locator('body').click({ position: { x: 1, y: 1 } })
+    let ok = await k.step('기준 저장', async () => {
+      await k.tk(['basis-g1', 'basis-g2', 'basis-kice3'])
+      for (let i = 0; i < 4 && !(await page.getByTestId('basis-g2').isChecked()); i++) await page.keyboard.press('ArrowDown')
+      await expect(page.getByTestId('basis-g2')).toBeChecked()
+      await k.tk('basis-save'); await reloadAfter(page, () => page.keyboard.press('Enter'))
+      focus.basis = await focusAfter(page, 'basis-h'); await shotFocus(page, 'f9-focus-basis')
+    })
+    if (ok) ok = await k.step('응답지 저장', async () => {
+      await k.tk('open-sheet', 400); await page.keyboard.press('Enter'); await page.getByTestId('sheet-exam').waitFor()
+      await k.tk('sheet-exam'); await arrowSelect(page, 'sheet-exam', 'H2603G2', 300)
+      await k.tk('sheet-date'); expect(await typeDate(page, 'sheet-date', daysAgo(20)), '날짜를 키보드로 넣지 못함').toBe(true)
+      const at = await k.tk(['sheet-finished-yes', 'sheet-finished-no']); if (at === 'sheet-finished-no') await page.keyboard.press('ArrowUp'); await page.keyboard.press('Space')
+      await k.tk('sheet-1-1', 400)
+      for (const d of sheetOf(keyOf('H2603G2'), CFG.g2.wrong)) { await page.keyboard.press(d, { delay: 30 }); await page.waitForTimeout(30) }
+      await expect(page.getByTestId('sheet-progress')).toHaveText('45문항 중 45문항에 답을 넣었어요.')
+      await k.tk('sheet-save', 600); await reloadAfter(page, () => page.keyboard.press('Enter'))
+      focus.sheet = await focusAfter(page, 'rec-h'); await shotFocus(page, 'f9-focus-sheet')
+    })
+    if (ok) ok = await k.step('목표 저장', async () => {
+      await k.tk('goal-grade', 400); await arrowSelect(page, 'goal-grade', '2')
+      await k.tk('goal-date'); expect(await typeDate(page, 'goal-date', inMonths(5)), '목표일을 키보드로 넣지 못함').toBe(true)
+      await k.tk('goal-hours'); await page.keyboard.type('6')
+      await k.tk('goal-save'); await reloadAfter(page, () => page.keyboard.press('Enter'))
+      focus.goal = await focusAfter(page, 'goal-h'); await shotFocus(page, 'f9-focus-goal')
+    })
+    // 교재 — 맞춤이 이웃(exact 아님)인 제안이 있는 칸을 먼저 고른다(B-W23 곁 말이 나오는 경우)
+    let bankCell: string | null = null
+    let fit: string | null = null
+    if (ok) {
+      const offers = await page.getByTestId('bank-offer').evaluateAll((els) => els.map((e) => ({ cell: (e.closest('[data-testid^="plan-material-"]')?.getAttribute('data-testid') ?? '').replace('plan-material-', ''), fit: e.getAttribute('data-fit') })))
+      const pick = offers.find((o) => o.cell && o.fit && o.fit !== 'exact') ?? offers.find((o) => o.cell)
+      bankCell = pick?.cell ?? null; fit = pick?.fit ?? null
+      out.offers = offers
+    }
+    if (ok && bankCell) ok = await k.step('교재 넣기', async () => {
+      await k.tk(`plan-product-add-${bankCell}`, 3000); await page.keyboard.press('Enter'); await expect(page.getByTestId(`plan-lessons-${bankCell}`)).toBeVisible()
+      out.copyBeforeSave = await fitCopy(page)
+    })
+    if (ok) ok = await k.step('계획 저장', async () => {
+      await k.tk('plan-save', 3000); await page.keyboard.press('Enter')
+      await expect(page.getByTestId('goal-notice')).toContainText('계획을 저장했어요', { timeout: 120_000 })
+      focus.plan = await focusAfter(page, 'plan-h'); await shotFocus(page, 'f9-focus-plan')
+    })
+    if (ok) {
+      await page.reload({ waitUntil: 'load' }); await settle(page)
+      out.copyAfterSave = await fitCopy(page)
+      await page.screenshot({ path: path.join(SHOTS, 'f9-bw23-after-save.png'), fullPage: true })
+    }
+    // 다시 세우기 — 목표 등급을 바꿔 「고치기」 단추가 나오게 한 뒤 Enter
+    if (ok) ok = await k.step('목표 바꿔 계획 고치기', async () => {
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      await k.tk('goal-grade', 600); await arrowSelect(page, 'goal-grade', '3')
+      await k.tk('goal-save', 50); await reloadAfter(page, () => page.keyboard.press('Enter'))
+      focus.goalEdit = await focusAfter(page, 'goal-h')
+      const has = (await page.getByTestId('plan-rebuild').count()) > 0
+      out.rebuildShown = has
+      if (!has) return
+      await k.tk('plan-rebuild', 3000); await page.keyboard.press('Enter')
+      await expect(page.getByTestId('goal-notice')).toContainText('계획을 고쳤어요', { timeout: 120_000 })
+      focus.rebuild = await focusAfter(page, 'plan-h'); await shotFocus(page, 'f9-focus-rebuild')
+      out.copyAfterRebuild = await fitCopy(page)
+    })
+    if (ok) ok = await k.step('꼭지 한 문항 제출', async () => {
+      await page.reload({ waitUntil: 'load' }); await settle(page)
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      await k.tk('week-lesson-open', 3000)
+      await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), page.keyboard.press('Enter')])
+      await page.getByRole('radio').first().waitFor({ timeout: 180_000 })
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      await k.tsel('선지', (e) => e.role === 'radio'); await page.keyboard.press('Space')
+      await k.tsel('제출', (e) => e.tag === 'button' && e.text === '제출', 60); await page.keyboard.press('Enter')
+      await page.getByRole('button', { name: /^(다음|마치기|요약으로)/ }).first().waitFor({ timeout: 60_000 })
+      focus.submit = await focusAfter(page, 'dcp-feedback-title'); await shotFocus(page, 'f9-focus-submit')
+    })
+    out.focus = focus; out.steps = k.steps; out.bankCell = bankCell; out.fit = fit; out.errors = errors
+    fs.mkdirSync(path.dirname(f9State), { recursive: true })
+    fs.writeFileSync(f9State, JSON.stringify({ email: acc.email, storage: await ctx.storageState(), bankCell }))
+    writeLine(out)
+    console.log(`[walk] F9-1 ${JSON.stringify({ focus: Object.fromEntries(Object.entries(focus).map(([a, v]) => [a, (v as { at: string }).at])), steps: k.steps.map((s) => `${String(s.step)}:${String(s.ok)}`), fit, bankCell, copy: out.copyAfterSave, rebuildShown: out.rebuildShown, errors })}`)
+    await ctx.close()
+  })
+
+  test('F9-2 B-W24 — 견주기를 끝낸 화면에 해설 · 문장 목록이 한 번씩만 있는가(390 · 1440)', async ({ browser }) => {
+    const acc = await freshAccount(browser, 'wf-f9-cmp')
+    console.log(`[walk] F9-2 합성 계정 ${acc.email}`)
+    const l = LESSONS.find((x) => x.key === 'summary-g1-4f25e2c5')!
+    const ctx = await browser.newContext({ storageState: acc.storageState, viewport: NARROW, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    await page.goto(`/csat/goal/lesson/${l.product}/${l.lesson}`, { waitUntil: 'load', timeout: 180_000 })
+    await page.getByRole('radio').first().waitFor({ timeout: 180_000 })
+    /** 해설 문장이 화면에 몇 번 · 문장 목록(근거 · 견주기)이 몇 개 · 「해설」 머리가 몇 개 */
+    const count = (expl: string | null) => page.evaluate((ex) => {
+      const root = document.querySelector('main') as HTMLElement
+      const text = root.innerText
+      const heads = Array.from(root.querySelectorAll('p')).filter((p) => p.innerText.trim() === '해설').length
+      return {
+        evidenceList: document.querySelectorAll('[data-testid="meaning-evidence-list"]').length,
+        compareList: document.querySelectorAll('[data-testid="meaning-compare-list"]').length,
+        result: document.querySelectorAll('[data-testid="meaning-compare-result"]').length,
+        explanationHeads: heads,
+        explanationTimes: ex ? text.split(ex).length - 1 : null,
+        overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }
+    }, expl)
+    const runOne = async (w: 'w390' | 'w1440') => {
+      await page.getByRole('radio').first().click(); await page.getByRole('button', { name: '제출' }).click()
+      await page.getByTestId('meaning-evidence').waitFor({ timeout: 60_000 })
+      const r: Record<string, unknown> = { before: await count(null) }
+      await page.getByTestId('meaning-evidence-list').locator('button').nth(1).click()
+      const expl = await page.getByTestId('meaning-evidence-compare').locator('p.font-body').first().textContent().catch(() => null)
+      const key = expl ? expl.trim().slice(0, 60) : null
+      r.explanation = key
+      r.picked = await count(key)
+      await page.screenshot({ path: path.join(SHOTS, `f9-bw24-${w}-picked.png`), fullPage: true })
+      await page.getByTestId('meaning-compare-toggle').click()
+      await page.locator('[aria-label="견줄 선택지"] button').first().click()
+      r.compareOpen = await count(key)
+      await page.getByTestId('meaning-compare-list').locator('button').nth(2).click()
+      await page.getByTestId('meaning-compare-result').waitFor({ timeout: 30_000 })
+      r.done = await count(key)
+      await page.screenshot({ path: path.join(SHOTS, `f9-bw24-${w}-done.png`), fullPage: true })
+      const d = r.done as Awaited<ReturnType<typeof count>>
+      r.once = d.evidenceList + d.compareList === 1 && (key ? d.explanationTimes === 1 : d.explanationHeads <= 1)
+      return r
+    }
+    const out: Record<string, unknown> = { phase: PHASE, id: 'f9-bw24', email: acc.email }
+    out.w390 = await runOne('w390')
+    await page.getByRole('button', { name: /^(다음|마치기)/ }).first().click()
+    await page.setViewportSize(WIDE)
+    await page.getByRole('radio').first().waitFor({ timeout: 60_000 })
+    out.w1440 = await runOne('w1440')
+    out.errors = errors
+    writeLine(out)
+    console.log(`[walk] F9-2 ${JSON.stringify(out).slice(0, 2500)}`)
+    await ctx.close()
+  })
+
+  test('F9-3 S56 주 중간 — 꼭지가 둘 이상 남은 주에 하나를 마치고 돌아오면 새로 고치지 않아도 수가 맞는가(1440)', async ({ browser }) => {
+    test.setTimeout(900_000)
+    expect(fs.existsSync(f9State), 'F9-1 계정 상태 파일').toBe(true)
+    await runS56(browser, [f9State], 'f9-s56-mid')
+  })
+
+  test('F9-4 B-W19 남은 둘 — 목표를 바꿔 「고치기」 뒤 · 꼭지 「제출」 뒤 초점(F9-1 계정 · 1440 · 키보드)', async ({ browser }) => {
+    test.setTimeout(900_000)
+    const st = readState(f9State)
+    const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+    await settle(page)
+    const k = keyboardWalker(page, 'f9b')
+    const focus: Record<string, unknown> = {}
+    const out: Record<string, unknown> = { phase: PHASE, id: 'f9-bw19-rest', email: st.email }
+    await page.locator('body').click({ position: { x: 1, y: 1 } })
+    const ok = await k.step('목표 바꿔 계획 고치기', async () => {
+      await k.tk('goal-grade', 600); await arrowSelect(page, 'goal-grade', '3')
+      await k.tk('goal-save', 50); await reloadAfter(page, () => page.keyboard.press('Enter'))
+      focus.goalEdit = await focusAfter(page, 'goal-h')
+      out.rebuildShown = (await page.getByTestId('plan-rebuild').count()) > 0
+      if (!out.rebuildShown) return
+      await k.tk('plan-rebuild', 3000); await page.keyboard.press('Enter')
+      await expect(page.getByTestId('goal-notice')).toContainText('계획을 고쳤어요', { timeout: 120_000 })
+      focus.rebuild = await focusAfter(page, 'plan-h'); await shotFocus(page, 'f9-focus-rebuild')
+    })
+    if (ok) await k.step('꼭지 한 문항 제출', async () => {
+      await page.reload({ waitUntil: 'load' }); await settle(page)
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      await k.tk('week-lesson-open', 3000)
+      await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), page.keyboard.press('Enter')])
+      await page.getByRole('radio').first().waitFor({ timeout: 180_000 })
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      await k.tsel('선지', (e) => e.role === 'radio'); await page.keyboard.press('Space')
+      await k.tsel('제출', (e) => e.tag === 'button' && e.text === '제출', 60); await page.keyboard.press('Enter')
+      await page.getByRole('button', { name: /^(다음|마치기|요약으로)/ }).first().waitFor({ timeout: 60_000 })
+      focus.submit = await focusAfter(page, 'dcp-feedback-title'); await shotFocus(page, 'f9-focus-submit')
+    })
+    out.focus = focus; out.steps = k.steps; out.errors = errors
+    writeLine(out)
+    console.log(`[walk] F9-4 ${JSON.stringify(out).slice(0, 2500)}`)
+    await ctx.close()
   })
 })
