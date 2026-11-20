@@ -11,6 +11,7 @@
 // 실행:
 //   pnpm dlx tsx scripts/textbook/bank-ledger-select.mjs --basis kice3 --types topic,main_point --band 6 --need 40 --out <파일.json>   (S48: 띠 길 기본)
 //     [--exclude <글 id 목록 JSON>]   이미 다른 자리가 쓴 글을 뺀다(여러 파일은 쉼표로)
+//   --types order_choice 는 순서 다섯 선지형 — 고른 구간에 문장 목록을 싣는다(bank-order-drain.mjs 가 읽는다)
 //   --types insert 는 문장 넣기 — 고른 구간에 문장 목록과 원장의 삽입 후보를 싣는다(bank-insert-drain.mjs 가 읽는다)
 //   --types irrelevant 는 무관한 문장(수능 35번) — 고른 구간에 문장 목록을 싣는다(bank-irrelevant-drain.mjs 가 읽는다)
 
@@ -84,7 +85,7 @@ const hasType = new Map()
 // 문장 넣기는 옛 결정론 문항(문단 번호 0…)이 준비 글 대부분에 붙어 있다 — 원장 길의 문항은 문단 번호 LEDGER_INSERT_PARAGRAPH_IDX 로 따로 넣으므로 그것만 「이미 있음」 으로 센다.
 // 어휘(vocab_choice · S47)도 옛 결정론 문항이 글마다 붙어 있다 — 원장 길 문항(문단 번호 LEDGER_VOCAB_PARAGRAPH_IDX)만 센다.
 // 무관한 문장(irrelevant)도 옛 결정론 문항(남의 글 문장을 끼운 것 · 문단 번호 0…)이 있다 — 원장 길 문항(LEDGER_IRRELEVANT_PARAGRAPH_IDX)만 센다.
-for (const r of had) if ((r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) && (r.type !== 'vocab_choice' || r.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX) && (r.type !== 'irrelevant' || r.paragraph_idx === L.LEDGER_IRRELEVANT_PARAGRAPH_IDX)) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
+for (const r of had) if ((r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) && (r.type !== 'vocab_choice' || r.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX) && (r.type !== 'irrelevant' || r.paragraph_idx === L.LEDGER_IRRELEVANT_PARAGRAPH_IDX) && (r.type !== 'order_choice' || r.paragraph_idx === L.LEDGER_ORDER_PARAGRAPH_IDX)) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
 
 // 지문 관문의 판정(--passage-gate 일 때만 읽는다)
 const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at, reviewer_model', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []
@@ -155,6 +156,13 @@ for (const s of ordered) {
     if (!sentences) { no('무관한 문장: 5~8문장 · 문장마다 6낱말 이상이 아님'); continue }
     irrelevant = { sentences, normalized_sha256: L.sha256Hex(L.insertNormalized(text)) }
   }
+  // 순서 다섯 선지형(order_choice): 구간이 6~14문장이고 문장을 이으면 구간과 같아야 한다(문단 나눔은 편다). 자를 자리는 집필 쪽이 고른다.
+  let order = null
+  if (type === 'order_choice') {
+    const sentences = L.orderSentences(text)
+    if (!sentences) { no('순서: 6~14문장이 아님'); continue }
+    order = { sentences, normalized_sha256: L.sha256Hex(L.insertNormalized(text)) }
+  }
   count[type]++
   usedArticle.add(a.id)
   usedArticle.add(familyRoot(a.id))
@@ -166,6 +174,7 @@ for (const s of ordered) {
     deep: L.makerDeep(type, s.deep),
     ...(insert ? { insert } : {}),
     ...(irrelevant ? { irrelevant } : {}),
+    ...(order ? { order } : {}),
   })
 }
 writeJson(out, picked)
