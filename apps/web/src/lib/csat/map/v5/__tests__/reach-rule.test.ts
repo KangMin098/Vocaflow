@@ -66,7 +66,7 @@ describe('말 — 응답지로 확인할 수 없는 칸', () => {
   const v = { stage: 'ready', gap: { unjudgeable: ['L2-D2', 'R1-D1'] } } as never
   it('칸 이름과 함께 · 「다음 응답지로 확인」 을 약속하지 않는다 · 없으면 null', () => {
     const s = unjudgeableSays(v, (c) => `이름(${c})`)!
-    expect(s).toBe('이름(L2-D2) · 이름(R1-D1) 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.')
+    expect(s).toBe('「이름(L2-D2)」, 「이름(R1-D1)」 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.')
     expect(unjudgeableSays({ stage: 'ready', gap: { unjudgeable: [] } } as never, String)).toBeNull()
     expect(unjudgeableSays({ stage: 'ready', gap: {} } as never, String)).toBeNull()
   })
