@@ -1175,3 +1175,213 @@ test.describe('7단계 — S54 · S55 재검(f4)', () => {
     console.log(`[walk] S55 ${JSON.stringify(out).slice(0, 1500)}`)
   })
 })
+
+// ───────────── 8단계 화면 재검(2026-11-20 · f5) ─────────────
+// B 의 S57(main 629ce7059 · B-W25 다시 불러오기가 또 실패할 때 초점)과 S56(main c5d37a4d3 · B-W20 꼭지 뒤 학습지도 진행 수치)을
+// 최신 로컬 main 으로 띄운 개발 서버 한 번의 실행에서 7단계와 같은 중계 · 같은 합성 계정으로 본다.
+// 상태 파일은 7단계 것을 WORKF_WALK_DIR/state 에 복사해 두고, 각 시험이 끝나면 새로 받은 쿠키로 덮어쓴다.
+/** 학습지도 글에서 꼭지 수를 읽는다 — 「N꼭지가 남았어요」 · 「이번 주 W꼭지 중 D꼭지 마침」 · 「전체 T꼭지 중 A꼭지」 */
+function lessonCounts(next: string, week: string) {
+  const one = (re: RegExp, s: string) => { const m = s.match(re); return m ? Number(m[1]) : null }
+  const wk = week.match(/이번 주 (\d+)꼭지 중 (\d+)꼭지 마침/)
+  const all = week.match(/전체 (\d+)꼭지 중 (\d+)꼭지/)
+  return { left: one(/(\d+)꼭지가 남았어요/, next), weekTotal: wk ? Number(wk[1]) : null, weekDone: wk ? Number(wk[2]) : null, allTotal: all ? Number(all[1]) : null, allDone: all ? Number(all[2]) : null }
+}
+type F5State = { email: string; storage: Storage; bankCell?: string | null }
+const readState = (file: string) => JSON.parse(fs.readFileSync(file, 'utf8')) as F5State
+async function keepState(ctx: Awaited<ReturnType<Browser['newContext']>>, file: string, st: F5State) {
+  fs.writeFileSync(file, JSON.stringify({ ...st, storage: await ctx.storageState() }))
+}
+
+test.describe('8단계 — S57 · S56 재검(f5)', () => {
+  test.skip(PHASE !== 'f5', 'WORKF_WALK_PHASE=f5 로 중계를 거치는 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
+
+  test('F5-1 S57 — 교재 조회가 계속 실패할 때 맨 위 · 아래 상자 「교재 다시 불러오기」 를 Enter 로 눌러 또 실패해도 초점이 그 단추에 남는가', async ({ browser }) => {
+    test.setTimeout(900_000)
+    expect(PROXY_FLAG, 'WORKF_PROXY_FLAG(중계 스위치 파일)를 준다').not.toBe('')
+    const file = statePath('kice3')
+    const st = readState(file)
+    console.log(`[walk] S57 이어 쓰는 합성 계정 ${st.email} · 넣은 교재 칸 ${st.bankCell}`)
+    const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    const out: Record<string, unknown> = { phase: PHASE, id: 's57', email: st.email, bankCell: st.bankCell }
+    const textOf = async (id: string) => ((await page.getByTestId(id).first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim().slice(0, 300)
+    const btnState = (id: string) => page.getByTestId(id).first().evaluate((el) => ({ ariaDisabled: el.getAttribute('aria-disabled'), disabled: (el as HTMLButtonElement).disabled, text: (el.textContent ?? '').trim() })).catch(() => null)
+    /** 한쪽 단추 — 계속 실패 중 키보드로 닿아 Enter 를 두 번(둘째는 진행 중에 Enter 를 한 번 더 — 요청이 하나만 나가야 한다) 누르고 매번 초점을 잰다.
+     *  그다음 실패를 풀고 같은 자리에서 Enter — S54 의 성공 초점(맨 위 → 2주 점검 링크 · 상자 → 「채울 칸」 제목)이 그대로인가 */
+    const side = async (from: 'top' | 'box') => {
+      const btn = from === 'top' ? 'next-step-bank-reload' : 'bank-reload'
+      const againId = from === 'top' ? 'next-step-bank-again' : 'bank-failed-again'
+      const r: Record<string, unknown> = { btn }
+      flagOn('drop')
+      await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+      await page.getByTestId('bank-failed').waitFor({ timeout: 180_000 })
+      r.loadFailed = { box: await page.getByTestId('bank-failed').isVisible(), top: await page.getByTestId('next-step-bank-failed').isVisible().catch(() => false), againBefore: await page.getByTestId(againId).count() }
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      const k = keyboardWalker(page, `s57-${from}`)
+      r.reach = await k.step(`${from} 교재 다시 불러오기에 닿기`, async () => { await k.tk(btn, 400) })
+      r.reachHop = k.hops[k.hops.length - 1] ?? null
+      const presses: Record<string, unknown>[] = []
+      for (let n = 1; n <= 2; n++) {
+        const b0 = blockedCount()
+        const t0 = realNow().getTime()
+        await page.keyboard.press('Enter')
+        const during = await btnState(btn)
+        let secondEnter: unknown = null
+        if (n === 2) { await page.keyboard.press('Enter'); secondEnter = { whileLoading: during?.ariaDisabled === 'true' } }
+        await page.getByTestId(againId).waitFor({ timeout: 60_000 }).catch(() => {})
+        await expect.poll(async () => (await btnState(btn))?.ariaDisabled ?? null, { timeout: 60_000 }).toBe(null).catch(() => {})
+        await page.waitForTimeout(400)
+        const focusAt = await activeId(page)
+        const atOnce = await focusContrast(page)
+        await page.waitForTimeout(800)
+        presses.push({ n, ms: realNow().getTime() - t0, during, secondEnter, after: await btnState(btn), again: await textOf(againId), focusAt, focusOnPressed: focusAt === btn, ring: await focusRing(page), contrastAtOnce: atOnce, contrast: await focusContrast(page), blockedRequests: blockedCount() - b0, shot: await shotFocus(page, `s57-${from}-again-${n}`) })
+      }
+      r.presses = presses
+      await page.screenshot({ path: path.join(SHOTS, `s57-${from}-again.png`) })
+      // 초점이 남은 단추에서 Tab 한 번 · Shift+Tab 한 번 — 앞뒤로 오가도 그 자리 근처인가(문서 처음으로 가지 않는가)
+      await page.keyboard.press('Tab')
+      r.afterTab = await activeId(page)
+      await page.keyboard.press('Shift+Tab')
+      r.backShiftTab = await activeId(page)
+      // 실패를 풀고 같은 자리에서 Enter — S54 성공 초점이 그대로인가
+      flagOff()
+      r.focusBeforeRecover = await activeId(page)
+      await page.keyboard.press('Enter')
+      await expect(page.getByTestId('bank-failed')).toHaveCount(0, { timeout: 120_000 }).catch(() => {})
+      await page.waitForTimeout(600)
+      r.recovered = {
+        failedGone: (await page.getByTestId('bank-failed').count()) === 0,
+        notice: await textOf('goal-notice'),
+        focusAt: await activeId(page),
+        ring: await focusRing(page),
+        contrast: await focusContrast(page),
+        offers: await page.getByTestId('bank-offer').count(),
+      }
+      r.recoveredShot = await shotFocus(page, `s57-${from}-recovered-focus`)
+      return r
+    }
+    const blocked0 = blockedCount()
+    try {
+      out.top = await side('top')
+      out.box = await side('box')
+    } finally {
+      flagOff()
+    }
+    out.blockedTotal = blockedCount() - blocked0
+    out.errors = errors
+    await keepState(ctx, file, st)
+    writeLine(out)
+    console.log(`[walk] S57 ${JSON.stringify(out).slice(0, 1500)}`)
+    await ctx.close()
+  })
+
+  test('F5-2 S56 — 키보드로 꼭지를 마치고 30초 안에 「학습지도로 돌아가기」 를 누르면 새로 고치지 않아도 남은 · 마친 꼭지 수가 맞는가(1440)', async ({ browser }) => {
+    test.setTimeout(900_000)
+    const out: Record<string, unknown> = { phase: PHASE, id: 's56', tried: [] as unknown[] }
+    for (const file of [statePath('kice3'), f3State('g2kbd')].filter((p) => fs.existsSync(p))) {
+      const st = readState(file)
+      const ctx = await browser.newContext({ storageState: st.storage, viewport: WIDE, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+      await muteAnalytics(ctx)
+      const page = await ctx.newPage()
+      const errors: string[] = []
+      page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+      const read = async () => {
+        const next = ((await page.getByTestId('next-step').textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim()
+        const week = ((await page.getByTestId('week-tasks').locator('[data-kind="bank"]').first().textContent().catch(() => '')) ?? '').replace(/\s+/g, ' ').trim()
+        return { next: next.slice(0, 160), week: week.slice(0, 200), ...lessonCounts(next, week) }
+      }
+      await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+      await settle(page)
+      const open = page.getByTestId('week-lesson-open').first()
+      if ((await open.count()) === 0) { (out.tried as unknown[]).push({ email: st.email, noLesson: true, now: await read() }); await keepState(ctx, file, st); await ctx.close(); continue }
+      // 꼭지 화면을 미리 한 번 그려 둔다(개발 서버의 첫 컴파일 시간이 30초 안을 잡아먹지 않게) — 브라우저로 열지 않고 요청만
+      const href = await open.getAttribute('href')
+      if (href) await ctx.request.get(href, { timeout: 180_000 }).catch(() => null)
+      // 학습지도를 새로 연다 — 여기부터 돌아올 때까지가 Next 라우터 캐시(동적 화면 30초)가 살아 있는 구간
+      await page.goto('/csat/goal', { waitUntil: 'load', timeout: 180_000 })
+      await settle(page)
+      const tGoal = realNow().getTime()
+      const before = await read()
+      // 학습지도 문서에 표시를 남긴다 — 돌아온 화면에 표시가 없으면 문서 전체 이동(S56 의 고침), 남아 있으면 화면 안 이동
+      await page.evaluate(() => { (window as unknown as { __wfMark?: string }).__wfMark = 'goal-before-lesson' })
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      const k = keyboardWalker(page, 's56')
+      const marks: Record<string, number> = {}
+      const openOk = await k.step('꼭지 열기', async () => {
+        await k.tk('week-lesson-open', 300)
+        await Promise.all([page.waitForURL(/\/csat\/goal\/lesson\//, { timeout: 180_000 }), page.keyboard.press('Enter')])
+        await page.getByRole('radio').first().waitFor({ timeout: 180_000 })
+      })
+      marks.lessonOpen = realNow().getTime() - tGoal
+      if (!openOk) { (out.tried as unknown[]).push({ email: st.email, openFailed: true, steps: k.steps }); await ctx.close(); continue }
+      await page.locator('body').click({ position: { x: 1, y: 1 } })
+      for (let n = 1; n <= 6; n++) {
+        const ok = await k.step(`문항 ${n}`, async () => {
+          await k.tsel(`문항 ${n} 선지`, (e) => e.role === 'radio')
+          await page.keyboard.press('Space')
+          await expect(page.locator('[role="radio"][aria-checked="true"]')).toHaveCount(1)
+          await k.tsel(`문항 ${n} 제출`, (e) => e.tag === 'button' && e.text === '제출', 60)
+          await page.keyboard.press('Enter')
+          await page.getByRole('button', { name: /^(다음|마치기|요약으로)/ }).first().waitFor({ timeout: 60_000 })
+          await k.tsel(`문항 ${n} 다음`, (e) => e.tag === 'button' && /^(다음|마치기|요약으로)/.test(e.text), 200)
+          await page.keyboard.press('Enter')
+          await expect.poll(async () => (await page.getByTestId('bank-lesson-finished').count()) > 0 || (await page.locator('[role="radio"][aria-checked="true"]').count()) === 0, { timeout: 60_000 }).toBe(true)
+        })
+        if (!ok || (await page.getByTestId('bank-lesson-finished').count()) > 0) break
+      }
+      const finishedOk = await page.getByTestId('bank-lesson-finished').waitFor({ timeout: 60_000 }).then(() => true).catch(() => false)
+      const tFinished = realNow().getTime()
+      marks.finished = tFinished - tGoal
+      let backRing: Record<string, unknown> | null = null
+      let backLink: unknown = null
+      const backOk = finishedOk && await k.step('학습지도로 돌아가기에 닿기', async () => {
+        await k.tsel('학습지도로 돌아가기', (e) => e.tag === 'a' && e.text.includes('학습지도로 돌아가기'), 60)
+        // S55 의 보이는 초점 — 바로 잰 값과 0.8초 뒤(색 전환 200ms 가 끝난 뒤) 값
+        const atOnce = await focusContrast(page)
+        await page.waitForTimeout(800)
+        backRing = { ring: await focusRing(page), contrastAtOnce: atOnce, contrast: await focusContrast(page), shot: await shotFocus(page, 's56-back-focus') }
+        backLink = await page.evaluate(() => { const a = document.activeElement as HTMLAnchorElement | null; return a ? { testid: a.getAttribute('data-testid'), fresh: a.getAttribute('data-fresh'), href: a.getAttribute('href') } : null })
+      })
+      const r: Record<string, unknown> = { email: st.email, file: path.basename(file), before, steps: k.steps, finishedOk, backRing, backLink, errors }
+      if (backOk) {
+        marks.backPress = realNow().getTime() - tGoal
+        r.finishToBackSec = Math.round((marks.backPress - marks.finished) / 100) / 10
+        await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.keyboard.press('Enter')])
+        await page.getByTestId('goal-reach').waitFor({ timeout: 180_000 })
+        await settle(page)
+        marks.arrived = realNow().getTime() - tGoal
+        r.goalToArriveSec = Math.round(marks.arrived / 100) / 10
+        r.within30 = marks.arrived < 30_000
+        r.navigation = await page.evaluate(() => ({
+          markKept: (window as unknown as { __wfMark?: string }).__wfMark ?? null,
+          navType: (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type ?? null,
+          focusAt: document.activeElement === document.body ? 'body' : (document.activeElement as HTMLElement | null)?.getAttribute('data-testid') ?? (document.activeElement as HTMLElement | null)?.tagName.toLowerCase() ?? null,
+        }))
+        r.afterNoReload = await read()
+        await page.screenshot({ path: path.join(SHOTS, 's56-back-no-reload.png') })
+        await page.reload({ waitUntil: 'load' })
+        await settle(page)
+        r.afterReload = await read()
+        await page.screenshot({ path: path.join(SHOTS, 's56-back-reloaded.png') })
+        const a = r.afterNoReload as ReturnType<typeof lessonCounts>
+        const b = r.afterReload as ReturnType<typeof lessonCounts>
+        r.check = {
+          sameAsReload: a.left === b.left && a.weekDone === b.weekDone && a.allDone === b.allDone,
+          doneUpByOne: before.allDone != null && a.allDone === before.allDone + 1,
+          leftDownByOne: before.left != null && a.left != null ? a.left === before.left - 1 : null,
+        }
+      }
+      r.marksMs = marks
+      out.done = r
+      await keepState(ctx, file, st)
+      await ctx.close()
+      break
+    }
+    writeLine(out)
+    console.log(`[walk] S56 ${JSON.stringify(out).slice(0, 1800)}`)
+  })
+})
