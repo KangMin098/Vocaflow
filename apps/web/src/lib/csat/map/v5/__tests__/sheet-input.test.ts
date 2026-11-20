@@ -117,7 +117,7 @@ describe('자리가 밀린 응답지 · 시험 날짜 · 넣던 답 되살리기
     expect([draftWorthKeeping({ examId: '', choices: {} }), draftWorthKeeping({ examId: '', choices: { 5: 2 } }), draftWorthKeeping({ examId: '2025', choices: {} })]).toEqual([false, true, true])
     // 서버에는 저장 전까지 보내지 않는다(브라우저 저장소만) · 저장되면 지운다
     expect(src).toContain('window.sessionStorage.setItem(SHEET_DRAFT_KEY, JSON.stringify(d))')
-    expect(src).toMatch(/dropDraft\(\)\s*\n\s*reload\(\)/)
+    expect(src).toMatch(/dropDraft\(\)\s*\n\s*reload\('rec-h'\)/) // B-W19 — 저장 뒤 시험 기록 제목으로
     expect(src).toContain('data-testid="sheet-restored"')
   })
   it('「절반 이상 맞히는 중」 — 규칙(흔들림 ≥ 0.50)과 같은 말', () => {

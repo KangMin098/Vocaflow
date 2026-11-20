@@ -94,7 +94,7 @@ export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow
           <button type="button" onClick={() => void start()} className="mt-2 min-h-[44px] rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">다시 시도</button>
         </div>)}
       {started === 'started' && (
-        <DcpPlayer items={items} grade={grade} onGraded={onGraded} backHref="/csat/goal" backCta="학습지도로 돌아가기" backFresh doneCopy={doneCopy} />
+        <DcpPlayer items={items} grade={grade} onGraded={onGraded} backHref="/csat/goal" backCta="학습지도로 돌아가기" backFresh feedbackFocus doneCopy={doneCopy} />
       )}
       {finish === 'saving' && <p role="status" className="mt-3" data-testid="bank-lesson-finishing">마친 것으로 저장하는 중이에요…</p>}
       {finish === 'saved' && <p role="status" className="mt-3" data-testid="bank-lesson-finished">마친 것으로 저장했어요. 학습지도의 이번 주 꼭지 수에 들어가요.</p>}
