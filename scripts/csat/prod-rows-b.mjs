@@ -2,6 +2,7 @@
 //
 // 운영으로 옮길 B 쪽 「행」 묶음 — 내보내기 + 미리보기(지시판 B 2번 · FINAL_PATH 2). **개발 DB 읽기만** · 운영에는 아무것도 하지 않는다.
 //   대상(학습지도 화면이 읽는 자료 표):
+//     csat_items              문항(평가원 행 · FK 대상 · 맨 앞)
 //     csat_skeleton_item_map  문항 → 칸 대응(주 과제 · 단계) — 평가원 행(기본) · --with-hak 이면 학평 행도
 //     csat_skeleton_marker    대응 표지(보조)
 //     csat_check_material     짧은 확인 재료
@@ -52,6 +53,8 @@ async function hakItemIds() {
 }
 
 const TABLES = [
+  // 문항(평가원 802 · 학평 H* 뺌) — 아래 표들의 FK 대상. A 묶음은 싣지 않는다(A_PROD_ROW_BUNDLE 「B 질문 답」 ①) · 운영 공개 전 권리 판단은 사용자 몫
+  { name: 'csat_items', examCol: 'exam_id' },
   { name: 'csat_skeleton_item_map', itemCol: 'item_id' },
   { name: 'csat_skeleton_marker', itemCol: 'item_id' },
   { name: 'csat_check_material' },
