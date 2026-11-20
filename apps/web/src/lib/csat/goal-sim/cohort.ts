@@ -109,6 +109,8 @@ export interface GridInput {
   policy?: CheckPolicy
   /** S-6 안(S39 §1-5) */
   gapRule?: 'all' | 'weakOnly'
+  /** 도달 최소선 규칙(S66 · 스위치 CSAT_MAP_REACH_RULE 와 같은 값) — 없으면 정본 */
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2'
   bands?: readonly BandId[]
   assumptions?: readonly AssumptionId[]
 }
@@ -122,7 +124,7 @@ export function runGrid(g: GridInput): { summaries: CellSummary[]; runs: { band:
       const results = learners.map((l) => {
         const result = runLearner({
           criterion: g.criterion, exams: g.exams, catalog: g.catalog, params: g.params, ability: { theta: l.theta, offsets: l.offsets }, assumption: a,
-          targetGrade, start: g.start, cycles: g.cycles, sheetEveryWeeks: 2, weeklyMinutes: g.weeklyMinutes, targetDays: g.targetDays, seed: `${g.seed}|${g.criterion.id}|${l.id}`, policy: g.policy, gapRule: g.gapRule,
+          targetGrade, start: g.start, cycles: g.cycles, sheetEveryWeeks: 2, weeklyMinutes: g.weeklyMinutes, targetDays: g.targetDays, seed: `${g.seed}|${g.criterion.id}|${l.id}`, policy: g.policy, gapRule: g.gapRule, ...(g.reachRule && g.reachRule !== 'now' ? { reachRule: g.reachRule } : {}),
         })
         runs.push({ band: band.id, assumption: a.id, learner: l, result })
         return result

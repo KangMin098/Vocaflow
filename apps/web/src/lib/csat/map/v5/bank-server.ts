@@ -13,7 +13,8 @@ import { createClient } from '@/lib/supabase/server'
 
 import { cellMixSays, fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, weekTasksOf, withBandFit, withCellMix, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
 import { parseCell, type Basis, type CellId } from './definition'
-import { bandFitOn, cellMixOn } from './engine'
+import { bankAuxFor, type BankAux } from './bank-aux'
+import { bandFitOn, bankAuxOn, cellMixOn } from './engine'
 import type { EditionNote } from './edition'
 import type { PlanLine } from './plan'
 
@@ -93,6 +94,8 @@ export interface BankView {
   byBasis?: true
   /** 이번 교재 읽기가 실패했다(S51 · 작업 F B-W1) — 목록 · 이번 주 · 꼭지는 비었다. 화면은 교재 자리에서만 그 사실을 말하고 다시 불러오기를 둔다 */
   failed?: true
+  /** 교재 풀이 칸 보조 한 줄의 근거(S66 ②㉡ · CSAT_MAP_BANK_AUX=1 이고 조건을 채운 칸이 있을 때만 — 꺼지면 키도 없다). 칸 상태 · 계산값에 쓰지 않는다 */
+  aux?: Record<string, BankAux>
 }
 export const EMPTY_BANK: BankView = { offers: {}, week: null, lessons: {} }
 export const FAILED_BANK: BankView = { offers: {}, week: null, lessons: {}, failed: true }
@@ -110,7 +113,15 @@ export async function loadBankViewSafe(...args: Parameters<typeof loadBankView>)
   }
 }
 
-export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null; editions?: EditionNote[] }, env: Record<string, string | undefined> = process.env): Promise<BankView> {
+export async function loadBankView(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null; editions?: EditionNote[]; asOf?: string; gap?: { order: { cell: CellId }[] } | null }, env: Record<string, string | undefined> = process.env): Promise<BankView> {
+  const out = await loadBankViewBase(db, basis, view, env)
+  if (!bankAuxOn(env) || out === EMPTY_BANK || !view.asOf || !view.gap) return out
+  // 교재 풀이 칸 보조 한 줄(S66 ②㉡) — 이미 읽은 꼭지 진행(bank_progress)만 쓴다. 새 읽기 없음
+  const aux = bankAuxFor(view.gap.order.map((g) => g.cell), view.lines, out.lessons, view.asOf)
+  return Object.keys(aux).length ? { ...out, aux } : out
+}
+
+async function loadBankViewBase(db: SupabaseClient | null, basis: Basis, view: { lines: PlanLine[]; progress: { cells: { cell: CellId; lessons?: { done: number; planned: number } }[] } | null; editions?: EditionNote[] }, env: Record<string, string | undefined>): Promise<BankView> {
   if (!db) return EMPTY_BANK
   const open = view.lines.filter((l) => !l.closed)
   // 교재 진행은 먼저 읽는다 — 다 푼 교재는 맨 뒤로 가고, 그 칸의 교재를 다 풀었으면 이웃을 「다음에 해 볼 수 있는 것」 으로 보인다(규칙 B)

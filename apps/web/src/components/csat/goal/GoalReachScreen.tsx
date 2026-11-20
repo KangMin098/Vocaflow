@@ -21,6 +21,7 @@ import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/l
 import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
 import { EDITION_KEPT_SAYS, EDITION_MOVED_SAYS, EDITION_WAITING_SAYS } from '@/lib/csat/map/v5/edition'
 import { allDoneOf, allDoneSays, BANK_NOTE, newEditionSays, fitSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type TypeRule, type WeekTask } from '@/lib/csat/map/v5/bank'
+import { bankAuxSays } from '@/lib/csat/map/v5/bank-aux'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, keyFor, KEPT_SAYS, OFFLINE_SAYS, parseAnswerString, readSheetDraft, reviewGroups, sendSheet, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SentSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
@@ -822,6 +823,7 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
               <li key={g.cell} className="mt-2" data-kind={g.kind} data-testid="gap-cell" data-cell={g.cell}>
                 <span className="font-semibold">{g.kind === 'weak' ? '약한 칸' : '확인할 칸'}</span> · {cellName(g.cell)} — {STATE_LABEL[g.status.state]} · {countText(g.status)} <span className="text-[var(--t2)]">(회당 약 {g.pointsPerExam}점{g.overHalf ? ' · 절반 이상 맞히는 중' : ''})</span>
                 {g.kind === 'confirm' && <span className="block text-[var(--t2)]" data-testid="confirm-cell" data-cell={g.cell}>{g.status.state === 'stable_few' ? `맞히고 있지만 문항이 ${g.status.n}개뿐이에요 — 5문항이 모이면 안정인지 확인돼요.` : '응답지에서 이 칸 문항이 아직 3개가 안 돼요 — 다음 응답지에서 확인될 칸이에요.'} 약한 칸 뒤에 두었어요.</span>}
+                {bank?.aux?.[g.cell] && <span className="block break-keep text-[var(--t2)]" role="note" data-testid={`bank-aux-${g.cell}`}>{bankAuxSays(bank.aux[g.cell])}</span>}
                 {g.unstable && <span className="block text-[var(--t2)]" data-testid="unstable-cell" data-cell={g.cell}>이 칸은 기준이 아직 불안정해요 — 기준표를 만든 자료에 따라 필요 칸에 들어왔다 나갔다 했어요.</span>}
                 {gd && (
                   <dl className="mt-1 grid grid-cols-1 gap-x-6 gap-y-1 border-l-2 border-[var(--bd)] pl-3 md:grid-cols-[10rem_1fr]" data-testid="guidance" data-lacking={String(gd.lacking)}>
