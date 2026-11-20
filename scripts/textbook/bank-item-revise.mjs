@@ -13,6 +13,8 @@
 // held.out.json 의 꼴: 배열. 원소 { "id", "changed": true|false, "choices": [5], "answer": 1~5, "rationale_ko": "…", "note": "무엇을 고쳤나 / 왜 못 고쳤나" }
 //   어휘(vocab_choice · LONG_A): { "id", "changed", "marks": [{ sentenceIdx, word }×5 — 원래 문장의 원래 낱말], "position": 1~5, "replaced": "바꿀 낱말", "rationale_ko", "note" }
 //   내보내기가 원래 문장(sentences) · 지금 밑줄(marks · 원래 낱말) · 정답 자리 · 바꾼 낱말을 싣는다. 되살린 글자가 같아야 받는다(밑줄 자리 · 바꿀 낱말만 바뀐다).
+//   무관한 문장(irrelevant · S65): { "id", "changed", "position"(그대로), "rationale_ko", "note" } — 해설만 고친다. 내보내기는 도입(intro) · 번호 문장 ①~⑤(끼운 문장 포함 · 학습자가 보는 그대로) · 정답 자리 · 해설을 싣는다.
+//   정답 자리 · payload 가 달라지면 거절하고, checkLedgerIrrelevantItem 관문에 다시 댄다.
 //   changed:false 는 건드리지 않는다(지문을 고쳐야만 풀리는 지적 등 — 억지로 고치지 않는다).
 // 재실행 안전: 같은 파일을 다시 적용하면 이미 같은 값인 문항은 「같음」 으로 세고 넘어간다(판이 바뀌지 않는다 · 기록도 늘지 않는다).
 // --commit 없이는 쓰지 않는다.
@@ -70,6 +72,11 @@ if (flag('export')) {
       if (it.type === 'insert') {
         // 문장 넣기(S64): 해설만 고친다 — 남은 문장 · 주어진 문장 · 정답 자리를 보여 준다
         return { id: it.id, type: it.type, v_level: it.v_level, remaining: it.payload.remaining, insert_sentence: it.payload.insert_sentence, position: it.answer_key.position, rationale_ko: it.answer_key.rationale_ko, revised_before: (b.review_summary?.revisions ?? []).length, reviews }
+      }
+      if (it.type === 'irrelevant') {
+        // 무관한 문장(S65): 해설만 고친다 — 번호 문장을 학습자가 보는 ①~⑤ 그대로 보여 준다
+        const circ = ['①', '②', '③', '④', '⑤']
+        return { id: it.id, type: it.type, v_level: it.v_level, intro: it.payload.intro, numbered: (it.payload.sentences ?? []).map((t, i) => `${circ[i] ?? i + 1} ${t}`), position: it.answer_key.position, rationale_ko: it.answer_key.rationale_ko, revised_before: (b.review_summary?.revisions ?? []).length, reviews }
       }
       return {
         id: it.id,
@@ -148,6 +155,23 @@ for (const f of fixes) {
     if (rationale.length < 40) { skipped.push(`${f.id}: 넣기 — 해설이 너무 짧다`); continue }
     const payload = it.payload
     const answer_key = { ...it.answer_key, rationale_ko: rationale }
+    const from = reviewDigest(it.payload, it.answer_key)
+    const to = reviewDigest(payload, answer_key)
+    if (from === to) { same++; continue }
+    before.push({ id: it.id, payload: it.payload, answer_key: it.answer_key })
+    itemUpserts.push({ ...it, payload, answer_key })
+    const b = byBank.get(it.id)
+    bankUpserts.push({ ...b, review_summary: { ...(b.review_summary ?? {}), revisions: [...(b.review_summary?.revisions ?? []), { at, model: MODEL, session: SESSION, from, to, note: String(f.note ?? '').slice(0, 400) }] }, updated_at: at })
+    continue
+  }
+  if (it.type === 'irrelevant') {
+    // 무관한 문장(S65): 해설만 고친다 — 정답 자리 · payload 는 그대로여야 한다(다르면 거른다)
+    if (f.position != null && Number(f.position) !== Number(it.answer_key.position)) { skipped.push(`${f.id}: 무관 — 정답 자리는 이 줄에서 바꾸지 않는다`); continue }
+    if (f.payload != null && JSON.stringify(f.payload) !== JSON.stringify(it.payload)) { skipped.push(`${f.id}: 무관 — payload(번호 문장)는 이 줄에서 바꾸지 않는다`); continue }
+    const payload = it.payload
+    const answer_key = { ...it.answer_key, rationale_ko: String(f.rationale_ko ?? '').trim() }
+    const why = L.checkLedgerIrrelevantItem({ payload, position: answer_key.position, rationale_ko: answer_key.rationale_ko })
+    if (why.length) { skipped.push(`${f.id}: 무관 관문 — ${why.join(' / ')}`); continue }
     const from = reviewDigest(it.payload, it.answer_key)
     const to = reviewDigest(payload, answer_key)
     if (from === to) { same++; continue }
