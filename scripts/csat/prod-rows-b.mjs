@@ -70,7 +70,7 @@ for (const t of TABLES) {
     if (/column .*id.* does not exist/i.test(String(e))) rows = await all(t.name, t.itemCol ?? t.examCol ?? 'created_at')
     else throw e
   }
-  const kept = WITH_HAK ? rows : t.itemCol ? rows.filter((r) => !hak.has(r[t.itemCol])) : t.examCol ? rows.filter((r) => !/^H/i.test(String(r[t.examCol] ?? ''))) : rows
+  const kept = WITH_HAK ? rows : t.itemCol ? rows.filter((r) => !hak.has(r[t.itemCol]) && !/^H/i.test(String(r[t.itemCol] ?? ''))) : t.examCol ? rows.filter((r) => !/^H/i.test(String(r[t.examCol] ?? ''))) : rows
   const body = kept.map((r) => JSON.stringify(r)).join('\n') + (kept.length ? '\n' : '')
   const file = path.join(OUT, `${t.name}.jsonl`)
   fs.writeFileSync(file, body)
