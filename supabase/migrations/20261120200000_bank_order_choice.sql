@@ -1,8 +1,9 @@
 -- supabase/migrations/20261120200000_bank_order_choice.sql
--- 글의 순서 다섯 선지형(order_choice · 수능 36 · 37번)을 은행 문항으로 — **준비만 · 적용하지 않았다(2026-11-20).**
+-- 글의 순서 다섯 선지형(order_choice · 수능 36 · 37번)을 은행 문항으로 — 개발 DB 적용 2026-11-20 21시대(자동 승인 · 적용 본문 sha256 c3df5dc5…).
+
 --   ① csat_dcp_items 의 type CHECK 에 'order_choice' 하나를 더한다(순수 추가 · 기존 행 영향 없음).
 --      목록은 2026-11-20 개발 DB 의 pg_get_constraintdef 그대로 + 'order_choice'.
---   ② bank_grade_item 의 선지형 목록에 'order_choice' 한 줄 — 본문은 20261119060000 과 같다(그 밖 변경 0).
+--   ② bank_grade_item 의 선지형 목록에 'order_choice' 한 줄 + 무관한 문장(irrelevant)을 vocab_choice 와 같은 position 분기로(B 확인 2026-11-20 21시대) — 본문은 20261119060000 과 같다(그 밖 변경 0).
 --      채점: {choice:1..5} = answer_key.answer. grade_dcp_item(은행 밖)은 바꾸지 않는다.
 -- 되돌리기: _rollback_20261120200000_bank_order_choice.sql (order_choice 행이 0 일 때만 — 있으면 CHECK 복원이 실패한다).
 begin;
@@ -52,7 +53,8 @@ BEGIN
     IF coalesce(p_answer->>'choice', '') !~ '^[1-5]$' THEN RAISE EXCEPTION 'Bad choice'; END IF;
     v_choice := (p_answer->>'choice')::int;
     v_correct := v_choice = (it.answer_key->>'answer')::int;
-  ELSIF it.type = 'vocab_choice' THEN
+  ELSIF it.type IN ('vocab_choice', 'irrelevant') THEN
+    -- vocab_choice: 밑줄 다섯 중 어색하게 바꾼 자리 · irrelevant(S65 · 수능 35번): ①~⑤ 가운데 끼운 문장 자리 — 둘 다 answer_key.position(1부터)
     -- 밑줄 다섯 중 하나 — 고른 번호 = 어색하게 바꾼 자리(answer_key.position · 1부터)
     IF coalesce(p_answer->>'choice', '') !~ '^[1-5]$' THEN RAISE EXCEPTION 'Bad choice'; END IF;
     IF coalesce(it.answer_key->>'position', '') !~ '^[1-5]$' THEN RAISE EXCEPTION 'Item has no position'; END IF;
