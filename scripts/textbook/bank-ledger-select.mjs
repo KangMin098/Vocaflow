@@ -12,6 +12,7 @@
 //   pnpm dlx tsx scripts/textbook/bank-ledger-select.mjs --basis kice3 --types topic,main_point --band 6 --need 40 --out <파일.json>   (S48: 띠 길 기본)
 //     [--exclude <글 id 목록 JSON>]   이미 다른 자리가 쓴 글을 뺀다(여러 파일은 쉼표로)
 //   --types order_choice 는 순서 다섯 선지형 — 고른 구간에 문장 목록을 싣는다(bank-order-drain.mjs 가 읽는다)
+//   --types long_reference 는 장문 지칭 — 원장 1.1 item_types 에 지칭 열쇠가 없어 이야기 구간(갈래 narrative 또는 짜임 story_arc)으로 고른다(bank-reference-drain.mjs)
 //   --types insert 는 문장 넣기 — 고른 구간에 문장 목록과 원장의 삽입 후보를 싣는다(bank-insert-drain.mjs 가 읽는다)
 //   --types irrelevant 는 무관한 문장(수능 35번) — 고른 구간에 문장 목록을 싣는다(bank-irrelevant-drain.mjs 가 읽는다)
 
@@ -53,6 +54,11 @@ if (!L.LEDGER_LEVEL_FOR_BASIS[basis] || (!SKIP_VOCAB && (vl.length !== 2 || !vl.
   process.exit(2)
 }
 console.log(`고르기 규칙: ${BAND_RULE ? `실제 시험 띠(${BAND_RULER} · ${BAND_TARGET ?? L.LEDGER_BAND_FOR_BASIS[basis]} 만)` : '1.1 수준(예전)'} · 낱말 범위 ${SKIP_VOCAB ? '끔' : `켬(${vl.join('~')})`}`)
+// --words <아래,위>: 지문 낱말 수 창을 그 값으로 바꾼다(형식 관문의 자 대신). 장문 지칭(long_reference)의 기본 창은 장문 260~400어라
+//   원장 구간이 거의 닿지 않는다 — 학평 단일 지문 지칭(150~260어 안팎)을 고를 때 쓴다. 바꾼 창은 목록 머리에 찍힌다.
+const WORDS = arg('words') ? (([min, max]) => ({ min, max }))(String(arg('words')).split(',').map(Number)) : null
+if (WORDS && !(WORDS.min > 0 && WORDS.max > WORDS.min)) throw new Error('--words <아래,위> 가 바르지 않다')
+if (WORDS) console.log(`지문 낱말 수 창: ${WORDS.min}~${WORDS.max}(--words)`)
 const exclude = new Set(String(arg('exclude') ?? '').split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map((x) => String(x?.article_id ?? x))))
 
 const db = await serviceDb()
@@ -85,7 +91,8 @@ const hasType = new Map()
 // 문장 넣기는 옛 결정론 문항(문단 번호 0…)이 준비 글 대부분에 붙어 있다 — 원장 길의 문항은 문단 번호 LEDGER_INSERT_PARAGRAPH_IDX 로 따로 넣으므로 그것만 「이미 있음」 으로 센다.
 // 어휘(vocab_choice · S47)도 옛 결정론 문항이 글마다 붙어 있다 — 원장 길 문항(문단 번호 LEDGER_VOCAB_PARAGRAPH_IDX)만 센다.
 // 무관한 문장(irrelevant)도 옛 결정론 문항(남의 글 문장을 끼운 것 · 문단 번호 0…)이 있다 — 원장 길 문항(LEDGER_IRRELEVANT_PARAGRAPH_IDX)만 센다.
-for (const r of had) if ((r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) && (r.type !== 'vocab_choice' || r.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX) && (r.type !== 'irrelevant' || r.paragraph_idx === L.LEDGER_IRRELEVANT_PARAGRAPH_IDX) && (r.type !== 'order_choice' || r.paragraph_idx === L.LEDGER_ORDER_PARAGRAPH_IDX)) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
+// 장문 지칭(long_reference)도 옛 문항(문단 번호 0)과 갈라 원장 길 문항(LEDGER_REFERENCE_PARAGRAPH_IDX)만 센다.
+for (const r of had) if ((r.type !== 'insert' || r.paragraph_idx === L.LEDGER_INSERT_PARAGRAPH_IDX) && (r.type !== 'vocab_choice' || r.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX) && (r.type !== 'irrelevant' || r.paragraph_idx === L.LEDGER_IRRELEVANT_PARAGRAPH_IDX) && (r.type !== 'order_choice' || r.paragraph_idx === L.LEDGER_ORDER_PARAGRAPH_IDX) && (r.type !== 'long_reference' || r.paragraph_idx === L.LEDGER_REFERENCE_PARAGRAPH_IDX)) hasType.set(r.ref_id, (hasType.get(r.ref_id) ?? new Set()).add(r.type))
 
 // 지문 관문의 판정(--passage-gate 일 때만 읽는다)
 const gateRows = PASSAGE_GATE ? await selectIn(db, 'bank_passage_review', 'id, passage_sha256, verdict, created_at, reviewer_model', 'passage_sha256', [...new Set(spans.map((s) => s.span_content_sha256))]) : []
@@ -118,7 +125,7 @@ for (const s of ordered) {
   const bandRow = bandOf.get(s.id)
   const facts = { ...s, decision: l.decision, rubric_version: l.rubric_version, band: bandRow && bandRow.span_content_sha256 === s.span_content_sha256 ? bandRow : null }
   // 수를 맞춰 번갈아: 맞는 유형 가운데 지금까지 덜 뽑힌 것.
-  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: SKIP_VOCAB ? [0, 99] : vl, words: itemWordSpec(t, band), bandRule: BAND_RULE, bandTarget: BAND_TARGET, skipVocabRange: SKIP_VOCAB }) }))
+  const fits = types.map((t) => ({ t, fit: L.ledgerSpanFit(facts, t, { basis, vlRange: SKIP_VOCAB ? [0, 99] : vl, words: WORDS ?? itemWordSpec(t, band),bandRule: BAND_RULE, bandTarget: BAND_TARGET, skipVocabRange: SKIP_VOCAB }) }))
   const able = fits.filter((f) => f.fit.ok && !(hasType.get(a.id)?.has(f.t)))
   if (!able.length) {
     const first = fits.find((f) => !f.fit.ok)

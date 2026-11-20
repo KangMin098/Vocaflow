@@ -343,3 +343,48 @@ describe('무관한 문장(irrelevant) — 원장 길', () => {
     expect(ledgerSourceEligible({ ...base, passage, spanText: 'other' })).toEqual({ ok: false, reason: 'span_not_reproduced' })
   })
 })
+
+describe('장문 지칭(long_reference) — 지문 그대로 · 넷 같음 하나 다름', () => {
+  const P =
+    'Tomas emptied a tin of seed onto the bench. Ivo had saved it from a plant that died. He warned Tomas that the seed was too old.\n\n' +
+    'Tomas pressed each one into the soil, and he covered the tray with cloth. Later he wrote the date beside the mark. ' +
+    'Tomas leaned over it, so eager that he knocked the cloth onto the floor. In the end he agreed to leave the weak ones.'
+  const marks = [
+    { phrase: 'He warned Tomas', expression: 'He', referent: 'Ivo' },
+    { phrase: 'he covered the tray', expression: 'he', referent: 'Tomas' },
+    { phrase: 'he wrote the date', expression: 'he', referent: 'Tomas' },
+    { phrase: 'he knocked the cloth', expression: 'he', referent: 'Tomas' },
+    { phrase: 'he agreed to leave', expression: 'he', referent: 'Tomas' },
+  ]
+  const R = '(a)의 He 는 Ivo 다. 앞 문장 "Ivo had saved it" 에서 씨앗을 준 사람이 경고한다. 나머지 넷은 모두 Tomas 를 받는다.'
+  it('지칭은 그대로 싣는 유형 · 이야기 구간만(item_types 열쇠 없음)', () => {
+    expect(L.LEDGER_VERBATIM_TYPES.has('long_reference')).toBe(true)
+    expect(ledgerSpanFit(span({ genre: 'narrative', item_types: {} }), 'long_reference', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ genre: 'expository', structure: 'story_arc', item_types: {} }), 'long_reference', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ genre: 'expository', structure: 'problem_solution' }), 'long_reference', GA)).toEqual({ ok: false, reason: 'not_narrative' })
+  })
+  it('정답 자리 = 하나만 다른 사람', () => {
+    expect(L.referenceOddPosition(marks.map((m) => m.referent))).toBe(1)
+    expect(L.referenceOddPosition(['A', 'A', 'B', 'B', 'A'])).toBeNull()
+    expect(L.referenceOddPosition(['A', 'A', 'A', 'A', 'A'])).toBeNull()
+  })
+  it('형식 관문 통과 · 재료는 기존 long_reference 꼴 · 지문 그대로', () => {
+    expect(L.checkLedgerReferenceItem({ passage: P, marks, answer: 1, rationale_ko: R })).toEqual([])
+    const p = L.buildReferencePayload(P, marks)
+    expect(p.passage).toBe(P)
+    expect(p.choices).toEqual(marks.map((m) => m.phrase))
+    expect(p.referents.map((r) => r.label)).toEqual(['(a)', '(b)', '(c)', '(d)', '(e)'])
+    expect(ledgerRestoredPassage('long_reference', p as unknown as Record<string, unknown>, { answer: 1 })).toBe(P)
+  })
+  it('형식 관문이 거르는 것', () => {
+    const bad = (over: Partial<Parameters<typeof L.checkLedgerReferenceItem>[0]>) => L.checkLedgerReferenceItem({ passage: P, marks, answer: 1, rationale_ko: R, ...over })
+    expect(bad({ answer: 2 }).join()).toContain('다른 사람을 가리키는 자리 1')
+    expect(bad({ marks: [marks[1], marks[0], ...marks.slice(2)] }).join()).toContain('차례대로')
+    expect(bad({ marks: [{ ...marks[0]!, phrase: 'He warned Tomás' }, ...marks.slice(1)] }).join()).toContain('그대로 있지 않다')
+    expect(bad({ marks: [{ ...marks[0]!, phrase: 'Tomas' }, ...marks.slice(1)] }).join()).toContain('두 번 이상')
+    expect(bad({ marks: [{ ...marks[0]!, expression: 'she' }, ...marks.slice(1)] }).join()).toContain('한 번만')
+    expect(bad({ marks: marks.map((m) => ({ ...m, referent: 'Tomas' })) }).join()).toContain('넷 같음')
+    expect(bad({ marks: marks.slice(0, 4) }).join()).toContain('다섯')
+    expect(bad({ rationale_ko: '짧다' }).join()).toContain('해설')
+  })
+})

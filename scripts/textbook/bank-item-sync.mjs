@@ -63,7 +63,7 @@ for (const b of bank) {
   const j = gate.judgeBankItem({
     sourceEligible: eligible === true && it.ref_id === b.source_article_id,
     sourceOriginal: arts.get(b.source_article_id)?.source === 'original',
-    formatPass: ['checkDrainItem', 'checkLedgerInsertItem', 'checkLedgerVocabItem', 'checkLedgerOrderItem'].includes(b.review_summary?.format),
+    formatPass: ['checkDrainItem', 'checkLedgerInsertItem', 'checkLedgerVocabItem', 'checkLedgerOrderItem', 'checkLedgerReferenceItem'].includes(b.review_summary?.format),
     maker: { model: b.maker_model, session: b.maker_session },
     // 가림 답과 견줄 정답: 선지형은 answer, 문장 넣기 · 어휘(S47)는 position(1~5).
     answer: Number(['insert', 'vocab_choice', 'irrelevant'].includes(itemTypes.get(b.item_id)) ? it.answer_key?.position : it.answer_key?.answer) || null,
