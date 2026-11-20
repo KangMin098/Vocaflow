@@ -38,3 +38,19 @@ describe('스위치 값', () => {
     expect(reachRuleOf({})).toBe('now')
   })
 })
+
+describe('judgeable3 — 세 기록 연속(지시판 B 3번 권고)', () => {
+  it('inRowMet k=3: 최근 셋 모두 목표 이상일 때만', async () => {
+    const { inRowMet } = await import('../compose')
+    expect(inRowMet([s(2), s(2), s(2)], 2, 3)).toBe(true)
+    expect(inRowMet([s(3), s(2), s(2), s(2)], 2, 3)).toBe(true) // 앞의 넷째는 보지 않음 — 셋만
+    expect(inRowMet([s(3), s(2), s(2)], 2, 3)).toBe(false)
+    expect(inRowMet([s(2), s(3), s(2)], 2, 3)).toBe(false)
+    expect(inRowMet([s(2), s(2)], 2, 3)).toBe(false) // 둘뿐 = 확인 중
+    expect(inRowMet([], 2, 3)).toBeNull()
+  })
+  it('스위치 값 judgeable3', () => {
+    expect(REACH_RULES).toContain('judgeable3')
+    expect(reachRuleOf({ CSAT_MAP_REACH_RULE: 'judgeable3' })).toBe('judgeable3')
+  })
+})

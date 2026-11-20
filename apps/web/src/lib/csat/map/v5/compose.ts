@@ -6,7 +6,7 @@
 
 import { cellChanges, cellMap, lumpStatus, recordsForBasis, statusOf, trackRecords, type CellChange, type CellMap, type LearnerRecord, type LumpStatus, type Track } from './cells'
 import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, type Proposal } from './check'
-import { BASES, gradeOfScore, parseCell, REACH_WINDOW_EXAMS, scoreTarget, WINDOW_EXAMS, type Basis, type CellId, type Grade } from './definition'
+import { BASES, gradeOfScore, parseCell, REACH_WINDOW_EXAMS, scoreTarget, STABLE_MIN_ITEMS, WINDOW_EXAMS, type Basis, type CellId, type Grade } from './definition'
 import type { EditionNote } from './edition'
 import type { ItemExplanation } from './explain'
 import { gapOf, type Gap, type ReachCheck } from './gap'
@@ -55,7 +55,7 @@ export interface ComposeInput {
    */
   lessonsDone?: { cell: CellId; at: string }[]
   /** 도달 최소선 규칙(LONG_B 3단계 · 스위치 CSAT_MAP_REACH_RULE 뒤 · 없으면 now = 정본 그대로) */
-  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2'
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
   /** 전망 중간 신호(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL) — true 일 때만 view.stall 을 센다 */
   outlookStall?: boolean
 }
@@ -119,7 +119,7 @@ export interface GoalReachView {
   anchors: { month: string; label: string }[]
   changes: { since: string | null; cells: CellChange[] }
   /** scoreRule: 점수 조건의 꼴 — 없으면 최근 한 장(정본) · two_in_row = 최근 두 장 연속 목표 이상(S66 · judgeable2) */
-  reached: { cellsMet: boolean; scoreMet: boolean | null; scoreRule?: 'two_in_row' }
+  reached: { cellsMet: boolean; scoreMet: boolean | null; scoreRule?: 'two_in_row' | 'three_in_row' }
   /** 채울 칸이 두 주기째 줄지 않음(S52 · 스위치가 켜졌고 조건이 다 설 때만 · stall.ts) */
   stall?: Stall
   /** 저장한 계획이 굳어 있는가 — 굳은 계획의 줄 · 주차는 학습자가 고를 때만 바뀐다 */
@@ -141,10 +141,14 @@ const DAY = 86_400_000
 
 /** 점수 조건 「두 장 연속 목표 이상」(S66) — 가장 최근 두 기록의 등급이 모두 목표 이상. 기록이 없으면 null(모름) · 하나뿐이면 false(아직 확인 중) */
 export function twoInRowMet(scores: { grade: number | null; total: number | null }[], target: number): boolean | null {
+  return inRowMet(scores, target, 2)
+}
+/** 최근 k 기록 연속 목표 이상(judgeable3 은 k = 3) — 가장 최근 기록이 없으면 null · 모자라면 false */
+export function inRowMet(scores: { grade: number | null; total: number | null }[], target: number, k: number): boolean | null {
   const g = (s: { grade: number | null; total: number | null } | undefined) => (s ? s.grade ?? (s.total !== null ? gradeOfScore(s.total) : null) : null)
-  const a = g(scores.at(-1)), b = g(scores.at(-2))
-  if (a === null) return null
-  return a <= target && b !== null && b <= target
+  if (g(scores.at(-1)) === null) return null
+  for (let i = 1; i <= k; i++) { const v = g(scores.at(-i)); if (v === null || v > target) return false }
+  return true
 }
 
 export function composeGoalReach(input: ComposeInput): GoalReachView {
@@ -176,7 +180,7 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   if (sheets.length === 0 && scores.length === 0) return { ...empty, anchors, stage: 'need_record' }
 
   const rule = input.reachRule ?? 'now'
-  const reachAt = (m: CellMap, at: string): ReachCheck => (rule === 'few_full' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS } : rule === 'long_window' ? { longMap: cellMap(records, at, REACH_WINDOW_EXAMS) } : rule === 'judgeable' || rule === 'judgeable2' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS, longMap: cellMap(records, at, REACH_WINDOW_EXAMS), skipUnjudgeable: true } : {})
+  const reachAt = (m: CellMap, at: string): ReachCheck => (rule === 'few_full' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS } : rule === 'long_window' ? { longMap: cellMap(records, at, REACH_WINDOW_EXAMS) } : rule === 'judgeable3' ? { fewAny: true, skipBelow: STABLE_MIN_ITEMS } : rule === 'judgeable' || rule === 'judgeable2' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS, longMap: cellMap(records, at, REACH_WINDOW_EXAMS), skipUnjudgeable: true } : {})
   const gap = gapOf(map, target, currentGrade, basis, reachAt(map, asOf))
   const gapCells = gap.order.map((g) => g.cell)
   const recommend = recommendExams(input.exams, input.takenExamIds, gapCells, 5, basis)
@@ -293,7 +297,9 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     guidance: gap.order.map((g) => ({ ...guidanceFor(g.cell, g.status, records, asOf), itemExplanations: exps.filter((e) => e.cell === g.cell) })),
     lines, alloc, progress, outlook: view, replan: replanProposals(alloc, lastWeekRate),
     recommend, checkpoints, checkDue: checkpoints.length > 0, anchors, changes,
-    reached: rule === 'judgeable2'
+    reached: rule === 'judgeable3'
+      ? { cellsMet: gap.minimumMet, scoreMet: inRowMet(scores, target, 3), scoreRule: 'three_in_row' as const }
+      : rule === 'judgeable2'
       ? { cellsMet: gap.minimumMet, scoreMet: twoInRowMet(scores, target), scoreRule: 'two_in_row' as const }
       : { cellsMet: gap.minimumMet, scoreMet: current.grade === null ? null : current.grade <= target },
     ...(stall ? { stall } : {}),

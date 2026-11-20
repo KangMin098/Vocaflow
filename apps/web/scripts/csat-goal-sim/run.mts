@@ -33,7 +33,7 @@ const SEED = opt('--seed', 'b1')
 const WANT = opt('--criteria', 'g1,g2,g3,suneung').split(',') as CriterionId[]
 const POLICY = policyOf(opt('--policy', 'now'))
 const GAP_RULE = opt('--gap-rule', 'all') as 'all' | 'weakOnly'
-const REACH = opt('--reach-rule', 'now') as 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' // S66 — 도달 규칙(결과 runs-*.json 의 reached 에 반영) // S39 §1-5 · S-6 안
+const REACH = opt('--reach-rule', 'now') as 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3' // S66 — 도달 규칙(결과 runs-*.json 의 reached 에 반영) // S39 §1-5 · S-6 안
 const TARGET_DAYS = 84, WEEKLY = 300
 
 // 재료 읽기는 materials.mts(LONG_B 2단계에서 떼어 냄 · 동작 그대로)
