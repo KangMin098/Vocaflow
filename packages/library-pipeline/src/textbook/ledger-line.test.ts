@@ -290,3 +290,101 @@ describe('어휘(vocab_choice · S47) — 원장 되살림 길', () => {
     expect(ledgerSpanFit(span({ item_types: { vocab: 'no' } }), 'vocab_choice', GA)).toEqual({ ok: false, reason: 'type_not_fit' })
   })
 })
+
+describe('무관한 문장(irrelevant) — 원장 길', () => {
+  const SIX = [
+    'Cities have long relied on trees to cool their streets in summer.',
+    'A single mature tree can shade a whole sidewalk for hours each day.',
+    'This shade lowers the temperature that pedestrians actually feel.',
+    'Trees also release water vapor, which further cools the surrounding air.',
+    'As a result, neighborhoods with more trees use less energy for air conditioning.',
+    'Planners therefore treat urban forests as part of the cooling system itself.',
+  ]
+  const spanText = `${SIX.slice(0, 3).join(' ')}\n\n${SIX.slice(3).join(' ')}`
+  const ADDED = 'Some tree species are prized mainly for the beautiful color of their autumn leaves.'
+  const RAT = '끼운 문장 "autumn leaves" 는 나무를 말하지만 단풍의 아름다움으로 화제를 돌려, 나무가 도시를 식힌다는 흐름에서 벗어난다. 빼면 그늘과 수증기의 냉각 효과가 그대로 이어진다.'
+
+  it('문장 가름 — 5~8문장 · 문단 나눔은 편다', () => {
+    expect(L.irrelevantSentences(spanText)).toEqual(SIX)
+    expect(L.irrelevantSentences(SIX.slice(0, 4).join(' '))).toBeNull()
+    expect(L.irrelevantSentences([...SIX, ...SIX.slice(0, 3)].join(' '))).toBeNull()
+  })
+  it('intro = 앞 문장들 · ①~⑤ = 마지막 넷 + 끼운 문장 · 빼면 구간이 되살아난다', () => {
+    const p = L.buildIrrelevantPayload(SIX, 3, ADDED)
+    expect(p.intro).toBe(SIX.slice(0, 2).join(' '))
+    expect(p.sentences).toEqual([SIX[2], SIX[3], ADDED, SIX[4], SIX[5]])
+    expect(L.irrelevantRestored(p, { position: 3 })).toBe(insertNormalized(spanText))
+    expect(ledgerRestoredPassage('irrelevant', p as never, { position: 3 })).toBe(insertNormalized(spanText))
+    expect(L.irrelevantRestored(p, { position: 2 })).not.toBe(insertNormalized(spanText))
+    expect(L.irrelevantRestored(p, { position: 6 })).toBeNull()
+    expect(L.irrelevantRestored({ intro: '', sentences: p.sentences }, { position: 3 })).toBeNull()
+  })
+  it('형식 관문', () => {
+    const p = L.buildIrrelevantPayload(SIX, 5, ADDED)
+    expect(L.checkLedgerIrrelevantItem({ payload: p, position: 5, rationale_ko: RAT })).toEqual([])
+    expect(L.checkLedgerIrrelevantItem({ payload: p, position: 0, rationale_ko: RAT })).toContain('정답 자리가 1~5 가 아니다')
+    expect(L.checkLedgerIrrelevantItem({ payload: L.buildIrrelevantPayload(SIX, 1, 'Autumn leaves fall slowly here.'), position: 1, rationale_ko: RAT }).join()).toMatch(/끼운 문장이 5낱말/)
+    expect(L.checkLedgerIrrelevantItem({ payload: L.buildIrrelevantPayload(SIX, 2, SIX[4]!), position: 2, rationale_ko: RAT })).toContain('끼운 문장이 지문의 문장과 같다')
+    expect(L.checkLedgerIrrelevantItem({ payload: p, position: 5, rationale_ko: '짧다' })).toContain('해설이 비었거나 너무 짧다')
+    expect(L.checkLedgerIrrelevantItem({ payload: { intro: 'x', sentences: SIX.slice(0, 4) }, position: 1, rationale_ko: RAT }).join()).toMatch(/다섯이어야/)
+    expect(L.checkLedgerIrrelevantItem({ payload: null, position: 1, rationale_ko: RAT })).toHaveLength(1)
+  })
+  it('자리 맞춤 — irrelevant · insert · order 가운데 하나가 yes 면 맞음', () => {
+    expect(ledgerSpanFit(span({ item_types: { insert: 'yes' } }), 'irrelevant', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ item_types: { order: 'yes', irrelevant: 'no' } }), 'irrelevant', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ item_types: { topic: 'yes' } }), 'irrelevant', GA)).toEqual({ ok: false, reason: 'type_not_fit' })
+  })
+  it('K1 ① — 구간을 다시 꺼내 펴서 되살린 글자와 견준다', () => {
+    const content = `Title line here.\n${spanText}`
+    const passage = L.irrelevantRestored(L.buildIrrelevantPayload(SIX, 4, ADDED), { position: 4 })!
+    const base = { type: 'irrelevant', articleContent: content, spanText, ledger: { decision: 'use', rubric_version: '1.1', content_sha256: sha256Hex(content) }, span: { passage: true, span_content_sha256: sha256Hex(spanText), self_contained: 'yes', edit_need: 'none' } }
+    expect(ledgerSourceEligible({ ...base, passage })).toEqual({ ok: true })
+    expect(ledgerSourceEligible({ ...base, passage: passage + ' x' })).toEqual({ ok: false, reason: 'passage_not_span' })
+    expect(ledgerSourceEligible({ ...base, passage, spanText: 'other' })).toEqual({ ok: false, reason: 'span_not_reproduced' })
+  })
+})
+
+describe('장문 지칭(long_reference) — 지문 그대로 · 넷 같음 하나 다름', () => {
+  const P =
+    'Tomas emptied a tin of seed onto the bench. Ivo had saved it from a plant that died. He warned Tomas that the seed was too old.\n\n' +
+    'Tomas pressed each one into the soil, and he covered the tray with cloth. Later he wrote the date beside the mark. ' +
+    'Tomas leaned over it, so eager that he knocked the cloth onto the floor. In the end he agreed to leave the weak ones.'
+  const marks = [
+    { phrase: 'He warned Tomas', expression: 'He', referent: 'Ivo' },
+    { phrase: 'he covered the tray', expression: 'he', referent: 'Tomas' },
+    { phrase: 'he wrote the date', expression: 'he', referent: 'Tomas' },
+    { phrase: 'he knocked the cloth', expression: 'he', referent: 'Tomas' },
+    { phrase: 'he agreed to leave', expression: 'he', referent: 'Tomas' },
+  ]
+  const R = '(a)의 He 는 Ivo 다. 앞 문장 "Ivo had saved it" 에서 씨앗을 준 사람이 경고한다. 나머지 넷은 모두 Tomas 를 받는다.'
+  it('지칭은 그대로 싣는 유형 · 이야기 구간만(item_types 열쇠 없음)', () => {
+    expect(L.LEDGER_VERBATIM_TYPES.has('long_reference')).toBe(true)
+    expect(ledgerSpanFit(span({ genre: 'narrative', item_types: {} }), 'long_reference', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ genre: 'expository', structure: 'story_arc', item_types: {} }), 'long_reference', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ genre: 'expository', structure: 'problem_solution' }), 'long_reference', GA)).toEqual({ ok: false, reason: 'not_narrative' })
+  })
+  it('정답 자리 = 하나만 다른 사람', () => {
+    expect(L.referenceOddPosition(marks.map((m) => m.referent))).toBe(1)
+    expect(L.referenceOddPosition(['A', 'A', 'B', 'B', 'A'])).toBeNull()
+    expect(L.referenceOddPosition(['A', 'A', 'A', 'A', 'A'])).toBeNull()
+  })
+  it('형식 관문 통과 · 재료는 기존 long_reference 꼴 · 지문 그대로', () => {
+    expect(L.checkLedgerReferenceItem({ passage: P, marks, answer: 1, rationale_ko: R })).toEqual([])
+    const p = L.buildReferencePayload(P, marks)
+    expect(p.passage).toBe(P)
+    expect(p.choices).toEqual(marks.map((m) => m.phrase))
+    expect(p.referents.map((r) => r.label)).toEqual(['(a)', '(b)', '(c)', '(d)', '(e)'])
+    expect(ledgerRestoredPassage('long_reference', p as unknown as Record<string, unknown>, { answer: 1 })).toBe(P)
+  })
+  it('형식 관문이 거르는 것', () => {
+    const bad = (over: Partial<Parameters<typeof L.checkLedgerReferenceItem>[0]>) => L.checkLedgerReferenceItem({ passage: P, marks, answer: 1, rationale_ko: R, ...over })
+    expect(bad({ answer: 2 }).join()).toContain('다른 사람을 가리키는 자리 1')
+    expect(bad({ marks: [marks[1], marks[0], ...marks.slice(2)] }).join()).toContain('차례대로')
+    expect(bad({ marks: [{ ...marks[0]!, phrase: 'He warned Tomás' }, ...marks.slice(1)] }).join()).toContain('그대로 있지 않다')
+    expect(bad({ marks: [{ ...marks[0]!, phrase: 'Tomas' }, ...marks.slice(1)] }).join()).toContain('두 번 이상')
+    expect(bad({ marks: [{ ...marks[0]!, expression: 'she' }, ...marks.slice(1)] }).join()).toContain('한 번만')
+    expect(bad({ marks: marks.map((m) => ({ ...m, referent: 'Tomas' })) }).join()).toContain('넷 같음')
+    expect(bad({ marks: marks.slice(0, 4) }).join()).toContain('다섯')
+    expect(bad({ rationale_ko: '짧다' }).join()).toContain('해설')
+  })
+})

@@ -28,6 +28,7 @@ import path from 'node:path'
 
 import { loadEnv, fetchAllIn, fetchAllPaged, isRetractedTitle } from './volume-pool.mjs'
 import { pickFreeSlots } from './chunk-slots.mjs'
+import { CHOICE_RULE_KO } from './choice-rule.mjs'
 import { peopleRatio, speechCount, SPEECH_FLOOR } from '../csat/lib-narrative.mjs'
 
 loadEnv()
@@ -88,7 +89,9 @@ const TYPES = {
       // S50(F 의 A-F3 — 세 학년 함축 평균 3.25 · 12문항 중 10이 「그 학년 시험보다 쉬움」): 학평 · 수능 21번의 결을 지킨다
       '**밑줄은 비유 · 압축된 추상 표현**이어야 한다(서사 속 인물의 행동 · 사실 묘사는 고르지 않는다 — 그 글로는 이 유형을 만들지 않는다). ' +
       '**정답은 밑줄의 함의를 다른 층위의 말로** 다시 쓴다: 밑줄의 낱말을 되풀이하지 않고, 밑줄 바로 앞뒤 문장 하나를 그대로 바꿔 말한 것도 안 된다(글 전체의 논지와 밑줄을 이어야 풀리게). ' +
-      '**오답에 절대어(every · only · never · always · all · completely · no one 등)를 쓰지 않는다** — 그 낱말만 지워도 답이 남는 요령이 생긴다. 오답은 글의 다른 부분에는 맞는 말 · 밑줄 앞부분만 읽은 뜻 · 반대 방향 · 사전적 뜻 · 한 단계 비약으로, 다섯이 모두 그럴듯하게.',
+      '**오답에 절대어(every · only · never · always · all · completely · no one 등)를 쓰지 않는다** — 그 낱말만 지워도 답이 남는 요령이 생긴다. 오답은 글의 다른 부분에는 맞는 말 · 밑줄 앞부분만 읽은 뜻 · 반대 방향 · 사전적 뜻 · 한 단계 비약으로, 다섯이 모두 그럴듯하게. ' +
+      // S65(F 92c96bf9 · 342cb173 — 함축이 표면 대응으로 풀림): 비유 밑줄 · 글자 그대로 읽은 함정
+      '오답 하나는 **밑줄을 글자 그대로 읽은 뜻**(literal-reading 함정)으로 둔다. 비유 · 압축 표현이 없는 구간이면 함축 문항을 만들지 않는다 — **정답이 본문 한 문장과 표면 대응으로 풀리면 실패**다.',
   },
   main_point: {
     number: '22',
@@ -694,6 +697,8 @@ if (!needArg && todo.length > DEFAULT_NEED) {
   )
 }
 
+// 선지가 지문에 묶인 유형(순서 · 지칭 · 넣기 · 무관)은 선지 규칙을 붙이지 않는다
+const CHOICE_TYPES_EXEMPT = new Set(['insert', 'order', 'order_choice', 'irrelevant', 'long_reference', 'long_order', 'vocab_choice'])
 const tasks = todo.slice(0, need).map((a) => ({
   article_id: a.id,
   type: TYPE,
@@ -701,7 +706,8 @@ const tasks = todo.slice(0, need).map((a) => ({
   type_label: spec.label,
   stem_ko: stemForBand(spec.stem, BAND),
   choice_language: spec.choiceLang,
-  guide: spec.guide,
+  // 선지형은 유형 공통 선지 규칙을 붙인다(scripts/textbook/choice-rule.mjs — 한 곳)
+  guide: CHOICE_TYPES_EXEMPT.has(TYPE) ? spec.guide : `${spec.guide} ${CHOICE_RULE_KO}`,
   source_title: a.title,
   // 짧은 유형은 **창(90~200어)에 맞게 자른 구간**, 장문은 **글 전체**다 — 위 `passageOf` 주석 참조.
   passage: TYPE === 'long_order' ? shuffledOf(a).passage : passages.get(a.id),

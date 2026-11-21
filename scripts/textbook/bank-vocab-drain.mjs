@@ -9,7 +9,7 @@
 //   ① --export --spans <bank-ledger-select 의 목록(--types vocab_choice)> --dir <폴더> [--size 8] [--need 16]
 //        → <폴더>/chunk-NN.json : 과제 { article_id, sentences[], deep, ledger, normalized_sha256, marks: [], position: 0, replaced: '', rationale_ko: '' }
 //        집필 세션이 marks(밑줄 다섯 = { sentenceIdx, word } · 원래 낱말 · 지문 차례) · position(1~5) · replaced(바꿔 넣을 낱말) · rationale_ko 를 채워 chunk-NN.out.json 으로.
-//   ② --import --dir <폴더> --band <밴드> --bank-run <실행> --maker-model claude|codex --maker-session <세션> [--maker-batch <자리>] [--commit]
+//   ② --import --dir <폴더> --band <밴드> --bank-run <실행> --maker-model claude|codex --maker-session <세션> [--maker-batch <자리>] [--paragraph-idx <n>(기본 901)] [--commit]
 //        형식 관문(checkLedgerVocabItem)과 되살림(원장 구간과 글자가 같음)을 지난 것만 csat_dcp_items(type vocab_choice · 문단 번호 901) + bank_item 후보 행.
 // 재실행 안전: 내보내기는 읽기만 · 이미 청크에 나간 글은 건너뛴다. 적재는 이미 있는 (글, vocab_choice, 901)을 건너뛴다. 건너뛴 수를 찍는다.
 
@@ -18,6 +18,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { arg, flag, readJson, selectIn, serviceDb, writeJson } from './_bank.mjs'
+import { VOCAB_RULE_KO } from './choice-rule.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
@@ -55,7 +56,8 @@ if (flag('export')) {
       '`sentences` 는 지문을 문장으로 가른 것이다(0부터). 밑줄을 그을 낱말 다섯을 고른다 — `marks` 에 { sentenceIdx, word }(word 는 그 문장에 **글자 그대로 한 번만** 나오는 낱말 하나 · 지문 차례대로 · 다섯이 서로 다른 자리)를 적는다. ' +
       '정답 자리 `position`(1~5)의 낱말을 문맥에 어색한 낱말 `replaced` 로 바꾼다(반의어나 뜻이 어긋나는 낱말 · 품사와 꼴은 그대로 맞춘다 · 그 문장에서 원래 낱말만 바뀐다). ' +
       '밑줄은 글의 논리가 걸린 내용어(동사 · 형용사 · 명사 · 부사)에 긋는다 — 앞뒤 문맥으로 쓰임을 판단할 수 있어야 한다. 나머지 넷은 원래 낱말 그대로이고 문맥에 맞아야 한다(어색해 보이는 원래 낱말은 고르지 않는다). ' +
-      '`rationale_ko` 는 한국어 2~4문장: 정답 자리가 왜 어색한지(앞뒤의 영어를 따옴표로 그대로 인용) · 원래 들어갈 말 · 나머지가 왜 맞는지.',
+      '`rationale_ko` 는 한국어 2~4문장: 정답 자리가 왜 어색한지(앞뒤의 영어를 따옴표로 그대로 인용) · 원래 들어갈 말 · 나머지가 왜 맞는지. ' +
+      VOCAB_RULE_KO,
     sentences,
     deep: r.deep,
     ledger: r.ledger,
@@ -80,6 +82,9 @@ if (!Number.isInteger(BAND) || !RUN || !/^[A-Za-z0-9-]{3,64}$/.test(RUN) || !['c
   console.error('--band <밴드> --bank-run <실행> --maker-model claude|codex --maker-session <세션> 이 필요하다')
   process.exit(2)
 }
+// --paragraph-idx <n>(기본 901): 같은 글을 고쳐 쓴 판을 옛 문항을 지우지 않고 다른 문단 번호로 넣는다(item-drain-import.mjs 와 같음 · 2026-11-21).
+const PIDX = arg('paragraph-idx') == null ? L.LEDGER_VOCAB_PARAGRAPH_IDX : Number(arg('paragraph-idx'))
+if (!Number.isInteger(PIDX) || PIDX < 0) { console.error('--paragraph-idx 는 0 이상 정수'); process.exit(2) }
 const rows = outFiles().flatMap((f) => readJson(path.join(DIR, f)).map((r) => ({ ...r, __file: f })))
 const ok = []
 const skipped = []
@@ -102,7 +107,7 @@ for (const r of rows) {
   }
 }
 const db = await serviceDb()
-const had = new Set((await selectIn(db, 'csat_dcp_items', 'id, ref_id, type, paragraph_idx', 'ref_id', ok.map((r) => r.article_id))).filter((x) => x.type === 'vocab_choice' && x.paragraph_idx === L.LEDGER_VOCAB_PARAGRAPH_IDX).map((x) => x.ref_id))
+const had = new Set((await selectIn(db, 'csat_dcp_items', 'id, ref_id, type, paragraph_idx', 'ref_id', ok.map((r) => r.article_id))).filter((x) => x.type === 'vocab_choice' && x.paragraph_idx === PIDX).map((x) => x.ref_id))
 const fresh = ok.filter((r) => !had.has(r.article_id))
 console.log(`어휘 · V${BAND} — 채운 것 ${rows.length} · 넣을 수 있는 것 ${ok.length} · **건너뛴 것 ${skipped.length}** · 이미 있음 ${ok.length - fresh.length} · **새로 넣을 것 ${fresh.length}**`)
 for (const [who, m] of skipped) console.log(`    · ${String(who).slice(0, 8)}: ${m}`)
@@ -118,7 +123,7 @@ if (!flag('commit')) {
 }
 const { data: inserted, error } = await db
   .from('csat_dcp_items')
-  .insert(fresh.map((r) => ({ kind: 'article', ref_id: r.article_id, type: 'vocab_choice', item_role: 'practice', payload: r.payload, answer_key: { position: r.position, original: r.original, rationale_ko: String(r.rationale_ko).trim() }, paragraph_idx: L.LEDGER_VOCAB_PARAGRAPH_IDX, v_level: BAND })))
+  .insert(fresh.map((r) => ({ kind: 'article', ref_id: r.article_id, type: 'vocab_choice', item_role: 'practice', payload: r.payload, answer_key: { position: r.position, original: r.original, rationale_ko: String(r.rationale_ko).trim() }, paragraph_idx: PIDX, v_level: BAND })))
   .select('id, ref_id')
 if (error) throw new Error('csat_dcp_items: ' + error.message)
 const ledgerOf = new Map(fresh.map((r) => [r.article_id, r.ledger]))

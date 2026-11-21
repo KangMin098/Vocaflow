@@ -297,3 +297,39 @@ describe('지칭 추론 — 자리표는 지문에 나오는 차례여야 한다
     expect(v.reason ?? '').not.toContain('자리표')
   })
 })
+
+describe('지칭 — 짧은 글 창(학평 꼴 150~230어)도 받는다', () => {
+  const sentence = 'Mina handed the map to her sister before she left the station at dawn.'
+  const passageOf = (n: number) => Array.from({ length: n }, () => sentence).join(' ')
+  const row = (passage: string) => ({
+    article_id: '11111111-2222-3333-4444-555555555555',
+    source_title: 'The Map',
+    choices: ['her sister', 'she left', 'the station', 'at dawn', 'the map'],
+    answer: 1,
+    passage,
+    rationale_ko: '근거: "Mina handed the map to her sister" 나머지 넷은 지문 그대로다.',
+  })
+  const words = (p: string) => p.split(/\s+/).length
+
+  it('한 문단 · 190어 지칭은 길이 · 문단 조건에 안 걸린다', () => {
+    const p = passageOf(14)
+    expect(words(p)).toBeGreaterThanOrEqual(150)
+    expect(words(p)).toBeLessThanOrEqual(230)
+    const v = checkDrainItem(row(p), 'long_reference', 8)
+    expect(v.reason ?? '').not.toContain('인쇄할 수 없다')
+    expect(v.reason ?? '').not.toContain('문단이')
+  })
+
+  it('두 창 사이(240어)는 여전히 막는다', () => {
+    const p = passageOf(17)
+    expect(words(p)).toBeGreaterThan(230)
+    expect(words(p)).toBeLessThan(260)
+    const v = checkDrainItem(row(p), 'long_reference', 8)
+    expect(v.ok).toBe(false)
+  })
+
+  it('다른 장문 유형은 짧은 창을 받지 않는다', () => {
+    const v = checkDrainItem(row(passageOf(14)), 'long_match', 8)
+    expect(v.ok).toBe(false)
+  })
+})

@@ -18,16 +18,20 @@ export const LEDGER_RUBRICS: readonly string[] = ['1.1-sub', LEDGER_RUBRIC]
 /** 지도의 기준 → 원장의 구간 수준. 'below' · 'above' 는 어느 기준에도 쓰지 않는다. */
 export const LEDGER_LEVEL_FOR_BASIS: Record<'g1' | 'g2' | 'kice3', string> = { g1: 'H1', g2: 'H2', kice3: 'H3' }
 
-/** 지문을 고치지 않고 싣는 유형 — 문항의 지문이 구간과 글자까지 같아야 한다. mood(S45 · 심경 19번 — R5 상황 · 의도의 길)도 지문을 그대로 싣는다. */
-export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'main_point', 'title', 'claim', 'purpose', 'mood', 'implication', 'content_match', 'summary'])
+/** 지문을 고치지 않고 싣는 유형 — 문항의 지문이 구간과 글자까지 같아야 한다. mood(S45 · 심경 19번 — R5 상황 · 의도의 길)도 지문을 그대로 싣는다.
+ * long_reference(장문 지칭 · 수능 44번 · 학평 지칭)도 지문을 그대로 싣고 선택지만 지문의 구절이다. */
+export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'main_point', 'title', 'claim', 'purpose', 'mood', 'implication', 'content_match', 'summary', 'long_reference'])
 /**
  * 지문을 고치지만 **정답으로 되돌리면 구간 글자가 되살아나는** 유형 — 원장 길이 받는다(되살린 글자 = 판정한 구간).
  * insert(S33): 주어진 문장을 정답 자리에 끼움 · blank(S38): 빈칸에 정답 선지를 넣음 ·
  * vocab_choice(S47 · 수능 30번 어휘): 밑줄 다섯 가운데 정답 자리의 낱말을 원래 낱말(answer_key.original)로 되돌림. 어법은 아직 받지 않는다.
+ * irrelevant(수능 35번 무관한 문장): 집필 세션이 끼운 문장 하나(정답 자리)를 빼면 구간 글자가 되살아남.
  */
-export const LEDGER_RESTORE_TYPES: ReadonlySet<string> = new Set(['insert', 'blank', 'vocab_choice'])
+export const LEDGER_RESTORE_TYPES: ReadonlySet<string> = new Set(['insert', 'blank', 'vocab_choice', 'grammar_choice', 'irrelevant', 'order_choice'])
+/** 되살린 글자를 문단 나눔을 편 구간 글자(insertNormalized)와 견주는 유형 — 대조할 때 지금 본문에서 구간을 다시 꺼낸다(spanText). */
+export const LEDGER_SPAN_NORMALIZED_TYPES: ReadonlySet<string> = new Set(['insert', 'vocab_choice', 'grammar_choice', 'irrelevant', 'order_choice'])
 /** 문항 유형 → 원장 구간 판정(item_types)의 열쇠. 어휘 문항(vocab_choice)은 원장에서 vocab 으로 판정한다. */
-export const ledgerItemTypeKey = (type: string): string => (type === 'vocab_choice' ? 'vocab' : type)
+export const ledgerItemTypeKey = (type: string): string => (type === 'vocab_choice' ? 'vocab' : type === 'order_choice' ? 'order' : type)
 
 export const sha256Hex = (text: string): string => createHash('sha256').update(text, 'utf8').digest('hex')
 
@@ -105,6 +109,8 @@ export interface LedgerSpanFacts {
   genre?: string | null
   /** 실제 시험 띠(source_ledger_span_band · S43) — 판정이 없으면 null. 자리의 bandRule 이 켜졌을 때만 읽는다 */
   band?: { exam_band: string; band_fit: string } | null
+  /** 구간의 짜임(원장 structure) — 지칭은 item_types 열쇠가 없어 갈래 · 짜임으로 고른다 */
+  structure?: string | null
 }
 
 /** 지도의 기준 → 실제 시험 띠(S43 · G3 잣대 exam-band-2.1). below · above 와 band_fit out 은 어느 기준에도 쓰지 않는다. */
@@ -159,11 +165,20 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (span.edit_need !== 'none' && span.edit_need !== 'light') return no('edit_need')
   if (!LEDGER_VERBATIM_TYPES.has(type) && !LEDGER_RESTORE_TYPES.has(type)) return no('type_edits_passage')
   if (span.genre && LEDGER_GENRE_EXCLUDED_TYPES[span.genre]?.includes(type)) return no('genre_type')
-  if (span.item_types?.[ledgerItemTypeKey(type)] !== 'yes') return no('type_not_fit')
+  if (type === 'long_reference') {
+    // 원장 1.1 의 item_types 16칸에는 지칭 열쇠가 없다 — 이야기 글(갈래 narrative 또는 짜임 story_arc)만 받는다.
+    if (!isReferenceStory(span)) return no('not_narrative')
+  } else if (type === 'irrelevant') {
+  // 무관한 문장: 원장의 irrelevant 판정은 yes 가 63구간뿐(「글 안에 무관 문장이 설 자리」) — 문장 사이 결속을 본 insert · order 의 yes 도 받는다(끼울 문장은 집필이 쓴다).
+    if (!LEDGER_IRRELEVANT_FIT_KEYS.some((k) => span.item_types?.[k] === 'yes')) return no('type_not_fit')
+  } else if (span.item_types?.[ledgerItemTypeKey(type)] !== 'yes') return no('type_not_fit')
   if (!slot.skipVocabRange && (span.mean_v == null || !(span.mean_v > slot.vlRange[0] && span.mean_v <= slot.vlRange[1]))) return no('vocab_range')
   if (span.word_count < slot.words.min || span.word_count > slot.words.max) return no('words')
   return { ok: true }
 }
+
+/** 지칭 문항을 만들 수 있는 이야기 구간인가(갈래 narrative 또는 짜임 story_arc). */
+export const isReferenceStory = (span: { genre?: string | null; structure?: string | null }): boolean => span.genre === 'narrative' || span.structure === 'story_arc'
 
 /**
  * 문항 쓰는 쪽에 주는 구간의 깊은 값 — **재료이지 통과 근거가 아니다.** 유형에 쓸모 있는 것만 고른다.
@@ -182,6 +197,8 @@ export function makerDeep(type: string, deep: Record<string, unknown> | null): R
     blank: ['blank_candidates'],
     insert: ['insert_candidates', 'order_fit'],
     order: ['order_fit'],
+    irrelevant: ['order_fit'],
+    order_choice: ['order_fit', 'reference_chains'],
   }
   const out: Record<string, unknown> = {}
   for (const k of [...common, ...(byType[type] ?? [])]) if (deep[k] !== undefined && deep[k] !== null && deep[k] !== '') out[k] = deep[k]
@@ -214,7 +231,7 @@ export function ledgerSourceEligible(input: LedgerSourceInput): LedgerFit {
   if (input.span.edit_need !== 'none' && input.span.edit_need !== 'light') return no('edit_need')
   if (!LEDGER_VERBATIM_TYPES.has(input.type) && !LEDGER_RESTORE_TYPES.has(input.type)) return no('type_edits_passage')
   if (sha256Hex(input.articleContent) !== input.ledger.content_sha256) return no('body_changed')
-  if (input.type === 'insert' || input.type === 'vocab_choice') {
+  if (LEDGER_SPAN_NORMALIZED_TYPES.has(input.type)) {
     // 문장 넣기 · 어휘(S47): 지금 본문에서 구간을 다시 꺼내(원장 해시와 맞는지 보고) 문단 나눔만 편 글자와 견준다.
     if (typeof input.spanText !== 'string' || sha256Hex(input.spanText) !== input.span.span_content_sha256) return no('span_not_reproduced')
     if (insertNormalized(input.spanText) !== input.passage) return no('passage_not_span')
@@ -368,6 +385,99 @@ export function checkLedgerVocabItem(row: { payload: Partial<VocabPayload> | nul
   return why
 }
 
+// ── 장문 지칭(long_reference · 수능 44번 · 학평 지칭) ─────────────────────────
+// 기존 DCP long_reference 의 꼴 그대로(개발 DB 실측 2026-11-20): payload { passage, choices[5], stem_ko } · answer_key { answer, rationale_ko }.
+// 선택지 = 지문에서 글자 그대로 따온 구절(가리키는 말을 품은 짧은 구절). 지문은 구간 글자 그대로라 원장 대조는 지문 해시 그대로다.
+// 원장 길은 payload.referents[{ label, expression }] 와 answer_key.referents(가리키는 사람 다섯)를 더 싣는다 — 지금 화면 · 채점은 읽지 않는다.
+// 다섯 가운데 넷이 같은 사람, 하나만 다른 사람 — 그 자리가 정답(answer 1~5).
+
+/** 원장 길 지칭 문항의 문단 번호 — 옛 문항(문단 번호 0)과 유일 키가 겹치지 않게(넣기 900 · 어휘 901). */
+export const LEDGER_REFERENCE_PARAGRAPH_IDX = 902
+export const LEDGER_REFERENCE_LABELS =['(a)', '(b)', '(c)', '(d)', '(e)'] as const
+export const LEDGER_REFERENCE_PHRASE_WORDS = { min: 2, max: 12 } as const
+export const LEDGER_REFERENCE_STEM = '밑줄 친 (a)~(e) 중에서 가리키는 대상이 나머지 넷과 다른 것은?'
+
+export interface ReferenceMark {
+  /** 지문에서 글자 그대로 따온 구절 — 지문에 정확히 한 번 */
+  phrase: string
+  /** 구절 안의 가리키는 말(대명사 · 명사구) — 구절 안에 낱말 경계로 정확히 한 번 */
+  expression: string
+  /** 가리키는 사람(지문의 이름 그대로) */
+  referent: string
+}
+export interface ReferencePayload {
+  passage: string
+  choices: string[]
+  stem_ko: string
+  referents: { label: string; expression: string }[]
+}
+
+/** 구간 글자 · 표시 다섯으로 문항의 재료를 만든다. 지문은 손대지 않는다. */
+export function buildReferencePayload(passage: string, marks: readonly ReferenceMark[]): ReferencePayload {
+  return {
+    passage,
+    choices: marks.map((m) => m.phrase),
+    stem_ko: LEDGER_REFERENCE_STEM,
+    referents: marks.map((m, i) => ({ label: LEDGER_REFERENCE_LABELS[i] ?? '', expression: m.expression })),
+  }
+}
+
+/** 표시 다섯의 가리키는 사람에서 정답 자리(1~5)를 낸다 — 넷이 같고 하나만 다를 때만. 아니면 null. */
+export function referenceOddPosition(referents: readonly string[]): number | null {
+  if (referents.length !== 5) return null
+  const norm = referents.map((r) => String(r ?? '').trim().toLowerCase())
+  if (norm.some((r) => !r)) return null
+  const counts = new Map<string, number>()
+  for (const r of norm) counts.set(r, (counts.get(r) ?? 0) + 1)
+  if (counts.size !== 2 || ![...counts.values()].includes(4)) return null
+  return norm.findIndex((r) => counts.get(r) === 1) + 1
+}
+
+/** 지칭의 형식 관문(K1 ③) — 빈 배열이면 통과. 지문이 구간 글자 그대로인지는 ledgerSourceEligible · 적재기가 본다. */
+export function checkLedgerReferenceItem(row: { passage: unknown; marks: unknown; answer: unknown; rationale_ko: unknown }): string[] {
+  const why: string[] = []
+  if (typeof row.passage !== 'string' || !row.passage.trim()) return ['지문이 없다']
+  const passage = row.passage
+  if (!Array.isArray(row.marks)) return ['표시(marks)가 없다']
+  const marks = row.marks as Partial<ReferenceMark>[]
+  if (marks.length !== 5) why.push(`표시가 ${marks.length}개 — 다섯이어야 한다`)
+  let prev = -1
+  marks.forEach((m, i) => {
+    const label = LEDGER_REFERENCE_LABELS[i] ?? String(i + 1)
+    const phrase = typeof m?.phrase === 'string' ? m.phrase : ''
+    const expression = typeof m?.expression === 'string' ? m.expression.trim() : ''
+    if (!phrase.trim()) {
+      why.push(`${label} 의 구절이 비었다`)
+      return
+    }
+    if (phrase !== phrase.trim() || /[\r\n]/.test(phrase)) why.push(`${label} 의 구절 앞뒤에 빈칸이나 줄바꿈이 있다`)
+    const at = passage.indexOf(phrase)
+    if (at < 0) why.push(`${label} 의 구절이 지문에 그대로 있지 않다`)
+    else {
+      if (passage.indexOf(phrase, at + 1) >= 0) why.push(`${label} 의 구절이 지문에 두 번 이상 있다`)
+      if (at <= prev) why.push('표시가 지문 차례대로가 아니다')
+      prev = at
+    }
+    const n = wordsOf(phrase)
+    if (n < LEDGER_REFERENCE_PHRASE_WORDS.min || n > LEDGER_REFERENCE_PHRASE_WORDS.max) why.push(`${label} 의 구절이 ${n}낱말 — ${LEDGER_REFERENCE_PHRASE_WORDS.min}~${LEDGER_REFERENCE_PHRASE_WORDS.max}낱말이어야 한다`)
+    if (!expression) why.push(`${label} 의 가리키는 말이 비었다`)
+    else if (wordCount(phrase, expression) !== 1) why.push(`${label} 의 가리키는 말 "${expression}" 이 구절에 한 번만 있지 않다`)
+    if (typeof m?.referent !== 'string' || !m.referent.trim()) why.push(`${label} 의 가리키는 사람이 비었다`)
+  })
+  const odd = referenceOddPosition(marks.map((m) => String(m?.referent ?? '')))
+  if (odd === null) why.push('가리키는 사람이 「넷 같음 · 하나 다름」 이 아니다')
+  const answer = Number(row.answer)
+  if (!Number.isInteger(answer) || answer < 1 || answer > 5) why.push('정답 자리가 1~5 가 아니다')
+  else if (odd !== null && odd !== answer) why.push(`정답 자리 ${answer} 가 다른 사람을 가리키는 자리 ${odd} 와 다르다`)
+  const rationale = String(row.rationale_ko ?? '').trim()
+  if (rationale.length < 40) why.push('해설이 비었거나 너무 짧다')
+  else {
+    if (![...rationale].some((c) => c >= '가' && c <= '힣')) why.push('해설에 한글이 없다')
+    if (!rationale.includes('"') && !rationale.includes('“') && !rationale.includes("'")) why.push('해설에 지문의 영어를 인용하지 않았다')
+  }
+  return why
+}
+
 // ── 함축(implication · S41) ─────────────────────────────────────────────────
 // 지문은 구간 글자 그대로(그대로 싣는 유형) · 밑줄은 지문의 구절 하나. 화면(DcpChoiceItem PassageBody)은 지문에서 **처음 나오는 자리**에
 // 밑줄을 친다 — 같은 구절이 두 번 있으면 다른 자리에 밑줄이 갈 수 있어 정확히 한 번만 받는다.
@@ -414,7 +524,9 @@ export function blankRestored(passage: unknown, fill: unknown): string | null {
  */
 export function ledgerRestoredPassage(type: string, payload: Record<string, unknown> | null | undefined, answerKey: Record<string, unknown> | null | undefined): string | null {
   if (type === 'insert') return insertPassage(payload as Partial<InsertPayload> | null, Number(answerKey?.position))
-  if (type === 'vocab_choice') return vocabRestored(payload as Partial<VocabPayload> | null, answerKey)
+  if (type === 'irrelevant') return irrelevantRestored(payload as Partial<IrrelevantPayload> | null, answerKey)
+  if (type === 'order_choice') return orderRestored(payload as Partial<OrderPayload> | null, answerKey)
+  if (type === 'vocab_choice' || type === 'grammar_choice') return vocabRestored(payload as Partial<VocabPayload> | null, answerKey)
   if (type === 'blank') {
     const choices = payload?.choices
     const answer = Number(answerKey?.answer)
@@ -423,4 +535,173 @@ export function ledgerRestoredPassage(type: string, payload: Record<string, unkn
   }
   if (LEDGER_VERBATIM_TYPES.has(type)) return typeof payload?.passage === 'string' ? payload.passage : null
   return null
+}
+
+// ── 무관한 문장(irrelevant · 수능 35번) ─────────────────────────────────────
+// 기존 DCP irrelevant 의 꼴 그대로: payload { intro, sentences[5] } · answer_key { position, rationale_ko }(옛 결정론 문항은 foreign_ref · overlap_gap).
+// 구간의 앞 문장들 = intro(번호 없음), 마지막 네 문장 + 집필 세션이 쓴 문장 하나 = ① ~ ⑤. 끼운 문장의 자리가 정답(1~5).
+// 끼운 문장을 빼고 intro 와 나머지 넷을 빈칸 하나로 이으면 구간의 글자(문단 나눔만 편 것)가 되살아나야 한다 — 원장 길의 K1 ①.
+
+/** 무관한 문장 자리로 받는 원장 판정 열쇠 — 하나라도 yes 면 맞음. */
+export const LEDGER_IRRELEVANT_FIT_KEYS: readonly string[] = ['irrelevant', 'insert', 'order']
+/** 원장 길의 무관한 문장 문항이 쓰는 문단 번호 — 옛 결정론 문항(문단 번호 0…)과 유일 키가 겹치지 않게. */
+export const LEDGER_IRRELEVANT_PARAGRAPH_IDX = 902
+/** 구간의 문장 수 — intro 1~4문장 + 번호 붙는 넷. */
+export const LEDGER_IRRELEVANT_SENTENCES = { min: 5, max: 8 } as const
+export const LEDGER_IRRELEVANT_ADDED_WORDS = { min: 8, max: 40 } as const
+
+export interface IrrelevantPayload {
+  intro: string
+  sentences: string[]
+}
+
+/** 구간 글자 → 문장 목록(문장 넣기와 같은 가름 · 문장마다 6낱말 이상). 5~8문장이 아니거나 이어 붙인 글자가 구간과 다르면 null. */
+export function irrelevantSentences(spanText: string): string[] | null {
+  const ss = ledgerParagraphs(spanText).flatMap((p) => ledgerSentences(p.text, p.n).map((s) => p.text.slice(s.start, s.end)))
+  if (ss.join(' ') !== insertNormalized(spanText)) return null
+  if (ss.length < LEDGER_IRRELEVANT_SENTENCES.min || ss.length > LEDGER_IRRELEVANT_SENTENCES.max) return null
+  if (ss.some((s) => wordsOf(s) < LEDGER_INSERT_MIN_WORDS)) return null
+  return ss
+}
+
+/** 구간 문장 목록 · 정답 자리(1~5) · 끼울 문장으로 문항의 재료를 만든다. 끼운 문장이 ①~⑤ 의 position 번째가 된다. */
+export function buildIrrelevantPayload(sentences: readonly string[], position: number, added: string): IrrelevantPayload {
+  const cut = Math.max(0, sentences.length - 4)
+  const body = sentences.slice(cut)
+  const at = Math.min(Math.max(position - 1, 0), body.length)
+  return { intro: sentences.slice(0, cut).join(' '), sentences: [...body.slice(0, at), added.trim(), ...body.slice(at)] }
+}
+
+/** 끼운 문장(정답 자리)을 빼고 지문을 되살린다(원장 구간과 견주는 글자 — 빈칸 하나로 잇는다). */
+export function irrelevantRestored(payload: Partial<IrrelevantPayload> | null | undefined, answerKey: Record<string, unknown> | null | undefined): string | null {
+  const intro = payload?.intro
+  const ss = payload?.sentences
+  const position = Number(answerKey?.position)
+  if (typeof intro !== 'string' || !intro.trim() || !Array.isArray(ss) || !Number.isInteger(position) || position < 1 || position > ss.length) return null
+  return [intro, ...ss.filter((_, i) => i !== position - 1)].join(' ')
+}
+
+/** 무관한 문장의 형식 관문(K1 ③) — 빈 배열이면 통과. */
+export function checkLedgerIrrelevantItem(row: { payload: Partial<IrrelevantPayload> | null; position: unknown; rationale_ko: unknown }): string[] {
+  const why: string[] = []
+  const p = row.payload
+  if (!p || typeof p.intro !== 'string' || !Array.isArray(p.sentences)) return ['문항의 재료(intro · sentences)가 없다']
+  if (!p.intro.trim()) why.push('도입(intro)이 비었다')
+  if (p.sentences.length !== 5) why.push(`번호 문장이 ${p.sentences.length}개 — 다섯이어야 한다`)
+  if (p.sentences.some((s) => typeof s !== 'string' || wordsOf(s) < LEDGER_INSERT_MIN_WORDS)) why.push(`${LEDGER_INSERT_MIN_WORDS}낱말보다 짧은 문장이 있다`)
+  const position = Number(row.position)
+  if (!Number.isInteger(position) || position < 1 || position > 5) why.push('정답 자리가 1~5 가 아니다')
+  else {
+    const added = String(p.sentences[position - 1] ?? '')
+    const n = wordsOf(added)
+    if (n < LEDGER_IRRELEVANT_ADDED_WORDS.min || n > LEDGER_IRRELEVANT_ADDED_WORDS.max) why.push(`끼운 문장이 ${n}낱말 — ${LEDGER_IRRELEVANT_ADDED_WORDS.min}~${LEDGER_IRRELEVANT_ADDED_WORDS.max}낱말이어야 한다`)
+    if (/[\r\n]/.test(added)) why.push('끼운 문장에 줄바꿈이 있다')
+    if (!/[.!?]["'”’)]?$/.test(added.trim())) why.push('끼운 문장이 문장부호로 끝나지 않는다')
+    if (p.sentences.some((s, i) => i !== position - 1 && String(s).trim() === added.trim()) || (added.trim() && p.intro.includes(added.trim()))) why.push('끼운 문장이 지문의 문장과 같다')
+  }
+  const rationale = String(row.rationale_ko ?? '').trim()
+  if (rationale.length < 40) why.push('해설이 비었거나 너무 짧다')
+  else {
+    if (![...rationale].some((c) => c >= '가' && c <= '힣')) why.push('해설에 한글이 없다')
+    if (!rationale.includes('"') && !rationale.includes('“') && !rationale.includes("'")) why.push('해설에 지문의 영어를 인용하지 않았다')
+  }
+  return why
+}
+
+// ── 글의 순서 다섯 선지형(order_choice · 수능 36 · 37번) ─────────────────────
+// 시험지 꼴 그대로: 주어진 글(intro) + (A)(B)(C) 세 덩이 + 고정 선지 다섯(① (A)-(C)-(B) … ⑤ (C)-(B)-(A) · (A)-(B)-(C) 는 시험에 없다).
+// payload { passage, intro, parts{A,B,C}, choices[5], stem_ko } · answer_key { answer(1~5), rationale_ko }.
+// passage = 「intro\n\n(A) …\n\n(B) …\n\n(C) …」 — 선지형 화면(passage + choices)이 고치지 않고 그대로 보여 준다.
+// 원장 대조(K1 ①): 정답 선지의 차례로 intro + 덩이를 빈칸 하나로 이으면 구간 글자(문단 나눔을 편 것)와 같아야 한다.
+// 집필 쪽이 정하는 것: 문장 목록에서 자를 자리 셋(cuts) · 정답 번호(answer) — 라벨(A·B·C)은 정답 번호에서 저절로 정해진다.
+
+export const LEDGER_ORDER_PARAGRAPH_IDX = 902
+export const ORDER_LETTERS = ['A', 'B', 'C'] as const
+export type OrderLetter = (typeof ORDER_LETTERS)[number]
+/** 고정 선지 — 수능 · 학평 36 · 37번과 같은 차례. */
+export const ORDER_CHOICES = ['(A) - (C) - (B)', '(B) - (A) - (C)', '(B) - (C) - (A)', '(C) - (A) - (B)', '(C) - (B) - (A)'] as const
+const ORDER_SEQ: readonly (readonly OrderLetter[])[] = [
+  ['A', 'C', 'B'],
+  ['B', 'A', 'C'],
+  ['B', 'C', 'A'],
+  ['C', 'A', 'B'],
+  ['C', 'B', 'A'],
+]
+export const ORDER_STEM_KO = '주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?'
+export const LEDGER_ORDER_SENTENCES = { min: 6, max: 14 } as const
+/** 주어진 글 · 덩이 하나가 갖는 문장 수 */
+export const LEDGER_ORDER_INTRO_SENTENCES = { min: 1, max: 3 } as const
+export const LEDGER_ORDER_PART_SENTENCES = { min: 1, max: 5 } as const
+
+export interface OrderPayload {
+  passage: string
+  intro: string
+  parts: Record<OrderLetter, string>
+  choices: string[]
+  stem_ko: string
+}
+
+/** 순서 문항이 쓸 문장 목록 — 문장을 빈칸 하나로 이으면 구간(문단 나눔을 편 것)과 같을 때만. 못 쓰면 null. */
+export function orderSentences(spanText: string): string[] | null {
+  const ss = ledgerParagraphs(spanText).flatMap((p) => ledgerSentences(p.text, p.n).map((s) => p.text.slice(s.start, s.end)))
+  if (ss.join(' ') !== insertNormalized(spanText)) return null
+  if (ss.length < LEDGER_ORDER_SENTENCES.min || ss.length > LEDGER_ORDER_SENTENCES.max) return null
+  return ss
+}
+
+export const orderPassage = (intro: string, parts: Record<OrderLetter, string>): string => [intro, ...ORDER_LETTERS.map((k) => `(${k}) ${parts[k]}`)].join('\n\n')
+
+/**
+ * 문장 목록 · 자를 자리 셋(cuts = [첫 덩이의 첫 문장, 둘째 덩이의 첫 문장, 셋째 덩이의 첫 문장] — 0부터) · 정답 번호(1~5)로 재료를 만든다.
+ * 글의 차례로 n번째 덩이에 정답 선지의 n번째 라벨을 붙인다. 자리가 틀리면 null.
+ */
+export function buildOrderPayload(sentences: readonly string[], cuts: readonly number[], answer: number): OrderPayload | null {
+  const seq = ORDER_SEQ[answer - 1]
+  if (!seq || cuts.length !== 3 || !cuts.every(Number.isInteger)) return null
+  const [a, b, c] = cuts as [number, number, number]
+  if (!(a >= 1 && b > a && c > b && c < sentences.length)) return null
+  const chunks = [sentences.slice(0, a), sentences.slice(a, b), sentences.slice(b, c), sentences.slice(c)].map((x) => x.join(' '))
+  const parts = { A: '', B: '', C: '' } as Record<OrderLetter, string>
+  seq.forEach((k, i) => (parts[k] = chunks[i + 1]!))
+  return { passage: orderPassage(chunks[0]!, parts), intro: chunks[0]!, parts, choices: [...ORDER_CHOICES], stem_ko: ORDER_STEM_KO }
+}
+
+/** 정답 선지의 차례로 덩이를 이어 지문을 되살린다(원장 구간과 견주는 글자 — 빈칸 하나로 잇는다). */
+export function orderRestored(payload: Partial<OrderPayload> | null | undefined, answerKey: Record<string, unknown> | null | undefined): string | null {
+  const seq = ORDER_SEQ[Number(answerKey?.answer) - 1]
+  const intro = payload?.intro
+  const parts = payload?.parts
+  if (!seq || typeof intro !== 'string' || !parts || ORDER_LETTERS.some((k) => typeof parts[k] !== 'string' || !parts[k].trim())) return null
+  return [intro, ...seq.map((k) => parts[k])].join(' ')
+}
+
+const sentenceCount = (text: string) => ledgerSentences(text, 1).length
+
+/** 순서의 형식 관문(K1 ③) — 빈 배열이면 통과. */
+export function checkLedgerOrderItem(row: { payload: Partial<OrderPayload> | null; answer: unknown; rationale_ko: unknown }): string[] {
+  const why: string[] = []
+  const p = row.payload
+  if (!p || typeof p.intro !== 'string' || !p.parts || typeof p.passage !== 'string') return ['문항의 재료(intro · parts · passage)가 없다']
+  const n = sentenceCount(p.intro)
+  if (n < LEDGER_ORDER_INTRO_SENTENCES.min || n > LEDGER_ORDER_INTRO_SENTENCES.max) why.push(`주어진 글이 ${n}문장 — ${LEDGER_ORDER_INTRO_SENTENCES.min}~${LEDGER_ORDER_INTRO_SENTENCES.max}문장이어야 한다`)
+  for (const k of ORDER_LETTERS) {
+    const t = p.parts[k]
+    if (typeof t !== 'string' || !t.trim()) {
+      why.push(`(${k}) 가 비었다`)
+      continue
+    }
+    const m = sentenceCount(t)
+    if (m < LEDGER_ORDER_PART_SENTENCES.min || m > LEDGER_ORDER_PART_SENTENCES.max) why.push(`(${k}) 가 ${m}문장 — ${LEDGER_ORDER_PART_SENTENCES.min}~${LEDGER_ORDER_PART_SENTENCES.max}문장이어야 한다`)
+  }
+  if (!why.length && p.passage !== orderPassage(p.intro, p.parts as Record<OrderLetter, string>)) why.push('passage 가 주어진 글 + (A)(B)(C) 꼴과 다르다')
+  if (!Array.isArray(p.choices) || p.choices.length !== 5 || p.choices.some((c, i) => c !== ORDER_CHOICES[i])) why.push('선지가 고정 다섯 차례가 아니다')
+  const answer = Number(row.answer)
+  if (!Number.isInteger(answer) || answer < 1 || answer > 5) why.push('정답이 1~5 가 아니다')
+  const rationale = String(row.rationale_ko ?? '').trim()
+  if (rationale.length < 40) why.push('해설이 비었거나 너무 짧다')
+  else {
+    if (![...rationale].some((c) => c >= '가' && c <= '힣')) why.push('해설에 한글이 없다')
+    if (!rationale.includes('"') && !rationale.includes('“') && !rationale.includes("'")) why.push('해설에 지문의 영어를 인용하지 않았다')
+  }
+  return why
 }

@@ -40,6 +40,8 @@ export interface BankJudgeInput {
   /** 지금 문항의 검수 판(reviewDigest(payload, answer_key)). */
   currentDigest: string
   reviews: readonly BankReviewRow[]
+  /** K1 선지만 풀이 관문. 없으면 보지 않는다(면제 유형). required 면 두 차례 기록이 다 있어야 admitted. */
+  optionsOnly?: { solved: boolean; complete: boolean; required: boolean } | null
 }
 
 export interface BankJudgement {
@@ -104,6 +106,7 @@ export function judgeBankItem(input: BankJudgeInput): BankJudgement {
   const stale = input.reviews.length - current.length
   if (stale > 0) reasons.push(`stale_or_unknown_reviews:${stale}`)
 
+  // 선지만 풀이는 진단만(2026-11-21 보정: 기출 38/40 · F 좋은 문항 8/8 이 풀림 — 가르지 못한다). 상태를 바꾸지 않는다.
   const conditions = { 1: c1, 2: c2, 3: c3, 4: c4, 5: c5, 6: c6, 7: c7 } as BankJudgement['conditions']
   const verdicts = [...byPersona.values()].map((r) => r.verdict)
   let state: BankJudgement['state']
@@ -250,3 +253,53 @@ export function passageBand(basis: keyof typeof BANK_BASIS_RANGE, values: readon
 
 /** 꼭지 예상 분(임시 규칙 — BANK §3: 문항당 4분). */
 export const BANK_MINUTES_PER_ITEM = 4
+
+// ── K1 선지만 풀이 관문(2026-11-21 · F 진단 「정답 = 지문 낱말 표면 대응 · 오답 = 절대어 · 화제 이탈 → 소거로 풀림」) ──
+// 새 Claude 세션이 지문 없이 발문 + 선지만(1차) · 발문 + 선지 + 지문 마지막 문장(2차) 보고 푼다. 어느 쪽이든 맞히면 `rejected`(선지만으로 풀림).
+// 선지가 없거나 선지가 지문에 묶인 유형은 면제한다.
+export const OPTIONS_ONLY_EXEMPT_TYPES: ReadonlySet<string> = new Set(['insert', 'order', 'order_choice', 'irrelevant', 'long_reference', 'vocab_choice', 'grammar_choice'])
+export const OPTIONS_ONLY_PASSES = ['options', 'last_sentence'] as const
+export type OptionsOnlyPass = (typeof OPTIONS_ONLY_PASSES)[number]
+
+/** 지문의 마지막 문장(문장 끝 부호 기준 · 따옴표 · 괄호 포함). */
+export function lastSentence(passage: unknown): string {
+  const t = String(passage ?? '').replace(/\s+/g, ' ').trim()
+  if (!t) return ''
+  const parts = t.match(/[^.!?]+(?:[.!?]+["'”’)\]]*|$)/g) ?? [t]
+  const s = parts.map((x) => x.trim()).filter(Boolean)
+  return s[s.length - 1] ?? ''
+}
+
+/** 선지만 풀이판. 면제 유형 · 선지 없음이면 null. 지문 · 정답 · 해설은 싣지 않는다. */
+export function optionsOnlyPayload(type: string, payload: Record<string, unknown> | null | undefined, pass: OptionsOnlyPass): Record<string, unknown> | null {
+  if (OPTIONS_ONLY_EXEMPT_TYPES.has(type)) return null
+  const p = payload ?? {}
+  if (!Array.isArray(p.choices) || p.choices.length < 2) return null
+  const out: Record<string, unknown> = { stem_ko: p.stem_ko ?? null, choices: p.choices }
+  if (p.summary_sentence) out.summary_sentence = p.summary_sentence
+  if (p.underline) out.underline = p.underline
+  if (pass === 'last_sentence') out.last_sentence = lastSentence(p.passage)
+  return out
+}
+
+export interface OptionsOnlyRecord {
+  pass: string
+  answer: number | null
+  reviewer_model?: string | null
+  reviewer_session?: string | null
+  digest?: string | null
+}
+
+/**
+ * 선지만 풀이 기록을 판정한다. 지금 판(digest)의 기록만 센다 · 만든 세션 · 모델 · 세션이 빈 기록은 세지 않는다.
+ *   진단만(2026-11-21 보정: 기출 38/40 · F 좋은 문항 8/8 이 풀려 가르지 못함): solved 는 늘 false — 탈락시키지 않는다.
+ *   solvedBy: 정답을 맞힌 차례(진단) · complete: 두 차례 기록이 다 있음 · answer 0 = 「못 고름」(맞힘 아님).
+ */
+export function judgeOptionsOnly(records: readonly OptionsOnlyRecord[], input: { answer: number | null; currentDigest: string; makerSession?: string | null }) {
+  const valid = records.filter(
+    (r) => r.digest === input.currentDigest && norm(r.reviewer_model) && norm(r.reviewer_session) && norm(r.reviewer_session) !== norm(input.makerSession) && (OPTIONS_ONLY_PASSES as readonly string[]).includes(r.pass),
+  )
+  const solvedBy = valid.filter((r) => input.answer != null && Number(r.answer) === Number(input.answer)).map((r) => r.pass)
+  const complete = OPTIONS_ONLY_PASSES.every((p) => valid.some((r) => r.pass === p))
+  return { solved: false, solvedBy, complete }
+}

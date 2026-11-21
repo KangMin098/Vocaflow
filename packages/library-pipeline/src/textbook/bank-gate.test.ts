@@ -4,6 +4,9 @@ import {
   blindPayload,
   composeBankProduct,
   judgeBankItem,
+  judgeOptionsOnly,
+  optionsOnlyPayload,
+  type OptionsOnlyRecord,
   passageBand,
   rejectBankReviewRow,
   reviewTextBroken,
@@ -181,5 +184,29 @@ describe('stableOrder · passageBand', () => {
     expect(passageBand('kice3', [3.0, 3.1, 3.3]).band).toBe('in')
     expect(passageBand('kice3', [3.6, 3.7]).band).toBe('above')
     expect(passageBand('g1', []).median).toBeNull()
+  })
+})
+
+describe('K1 선지만 풀이 — 진단만', () => {
+  const rec = (pass: string, answer: number, over: Partial<OptionsOnlyRecord> = {}): OptionsOnlyRecord => ({ pass, answer, reviewer_model: 'claude', reviewer_session: `s-oo-${pass}`, digest: D, ...over })
+  it('면제 유형 · 선지 없음은 null, 선지형은 지문을 싣지 않는다', () => {
+    expect(optionsOnlyPayload('insert', { choices: ['a', 'b'] }, 'options')).toBeNull()
+    expect(optionsOnlyPayload('vocab_choice', { choices: ['a', 'b'] }, 'options')).toBeNull()
+    const p = optionsOnlyPayload('topic', { passage: 'One. Two is last.', stem_ko: '주제', choices: ['a', 'b', 'c', 'd', 'e'], underline: null }, 'options')!
+    expect(p).toEqual({ stem_ko: '주제', choices: ['a', 'b', 'c', 'd', 'e'] })
+    expect(optionsOnlyPayload('topic', { passage: 'One. Two is "last."', choices: ['a', 'b'] }, 'last_sentence')!.last_sentence).toBe('Two is "last."')
+  })
+  it('맞힌 차례는 solvedBy 진단 · solved 는 늘 false · 못 고름(0) · 낡은 판 · 만든 세션은 세지 않는다', () => {
+    const j = (rs: OptionsOnlyRecord[]) => judgeOptionsOnly(rs, { answer: 3, currentDigest: D, makerSession: 's-make' })
+    expect(j([rec('options', 1), rec('last_sentence', 3)])).toMatchObject({ solved: false, solvedBy: ['last_sentence'], complete: true })
+    expect(j([rec('options', 0), rec('last_sentence', 2)])).toMatchObject({ solved: false, complete: true })
+    expect(j([rec('options', 3, { digest: D2 })])).toMatchObject({ solved: false, complete: false })
+    expect(j([rec('options', 3, { reviewer_session: 's-make' })]).solvedBy).toEqual([])
+  })
+  it('선지만 풀이는 상태를 바꾸지 않는다(풀려도 · 기록이 덜 차도 admitted)', () => {
+    expect(judgeBankItem(base({ optionsOnly: { solved: true, complete: true, required: false } }))).toMatchObject({ state: 'admitted', reasons: [] })
+    expect(judgeBankItem(base({ optionsOnly: { solved: false, complete: false, required: true } })).state).toBe('admitted')
+    expect(judgeBankItem(base({ optionsOnly: { solved: false, complete: true, required: true } })).state).toBe('admitted')
+    expect(judgeBankItem(base({ optionsOnly: null })).state).toBe('admitted')
   })
 })
