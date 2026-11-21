@@ -1918,3 +1918,52 @@ test.describe('13단계 2 — 켠 상태 · 실제 시각(f13p2)', () => {
     await w.close()
   })
 })
+
+// ───────────── 고3 새 판 연기 확인(2026-11-21 · 지시판 13:35) ─────────────
+// 8유형 권마다 첫 꼭지를 정답 · 오답 번갈아 제출 → 오채점 0 · 해설 · 꼭지 마침. 정답은 개발 DB 읽기로 미리 뽑은 f19/smoke-lessons.json.
+//   WORKF_WALK_PHASE=k3smoke · 결과 walk-k3smoke.jsonl · shots/k3smoke-*.png
+test.describe('고3 새 판 연기 확인', () => {
+  test.skip(PHASE !== 'k3smoke', 'WORKF_WALK_PHASE=k3smoke 서버에서만 돈다(건너뜀은 통과가 아니다)')
+  test('8유형 첫 꼭지 — 정답 · 오답 번갈아 제출', async ({ browser }) => {
+    test.setTimeout(1_200_000)
+    const plan = JSON.parse(fs.readFileSync('D:/workspace/work-f-data/f19/smoke-lessons.json', 'utf8')) as { what: string; product: string; lesson: string; items: { id: string; type: string; answer: number }[] }[]
+    const acc = await freshAccount(browser, 'wf-k3smoke')
+    const ctx = await browser.newContext({ storageState: acc.storageState, viewport: { width: 1440, height: 900 }, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
+    await muteAnalytics(ctx)
+    const page = await ctx.newPage()
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(`pageerror ${String(e).slice(0, 200)}`))
+    page.on('response', (r) => { if (r.status() >= 500) errors.push(`${r.status()} ${new URL(r.url()).pathname}`) })
+    fs.mkdirSync(SHOTS, { recursive: true })
+    let n = 0
+    for (const l of plan) {
+      await page.goto(`/csat/goal/lesson/${l.product}/${l.lesson}`, { waitUntil: 'load', timeout: 180_000 })
+      const ok = await page.getByTestId('bank-lesson').waitFor({ timeout: 180_000 }).then(() => true).catch(() => false)
+      if (!ok) { writeLine({ phase: PHASE, id: 'k3smoke', what: l.what, opened: false, says: ((await page.locator('main').textContent().catch(() => '')) ?? '').slice(0, 200) }); continue }
+      await expect(page.getByTestId('bank-lesson-starting')).toHaveCount(0, { timeout: 60_000 })
+      for (let i = 0; i < l.items.length; i++) {
+        const it = l.items[i]
+        const wantRight = n++ % 2 === 0
+        await page.getByRole('radio').first().waitFor({ timeout: 60_000 })
+        const radios = await page.getByRole('radio').count()
+        const pick = wantRight ? it.answer : (it.answer % radios) + 1
+        await page.getByRole('radio').nth(pick - 1).click({ timeout: 15_000 })
+        await page.getByRole('button', { name: '제출' }).click({ timeout: 15_000 })
+        const title = page.getByTestId('dcp-feedback-title')
+        await title.waitFor({ timeout: 60_000 })
+        const said = (await title.innerText()).trim()
+        const saidRight = /정확해요/.test(said)
+        const fb = ((await page.locator('main').innerText().catch(() => '')) ?? '')
+        const after = fb.slice(fb.indexOf(said))
+        const explain = after.replace(said, '').trim().length
+        const showsAnswer = /정답/.test(after)
+        await page.screenshot({ path: path.join(SHOTS, `k3smoke-${l.what}-${i + 1}.png`), fullPage: true })
+        writeLine({ phase: PHASE, id: 'k3smoke', what: l.what, item: it.id.slice(0, 8), radios, answer: it.answer, pick, wantRight, saidRight, misgraded: wantRight !== saidRight, explainChars: explain, showsAnswer })
+        await page.getByRole('button', { name: /^(다음|마치기)$/ }).first().click({ timeout: 15_000 })
+      }
+      const done = await page.getByTestId('bank-lesson-finished').waitFor({ timeout: 60_000 }).then(() => true).catch(() => false)
+      writeLine({ phase: PHASE, id: 'k3smoke-done', what: l.what, finished: done })
+    }
+    writeLine({ phase: PHASE, id: 'k3smoke-errors', errors: [...new Set(errors)].slice(0, 20) })
+  })
+})
