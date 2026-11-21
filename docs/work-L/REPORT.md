@@ -11,7 +11,7 @@
 | 브라우저 음성 · 원어민 성우 양쪽 | 통과(성우는 단위 테스트) | 그림은 문장 id 만 따른다. 브라우저 음성은 e2e ③④, 성우(문장 id 없음)는 `panel-cursor` 단위 6 — §5-3 |
 | 모바일 · reduced-motion · 비가시 정지 | 통과 | e2e ⑤-a/b/c |
 | 스펙 스키마·검증, 개발 DB 테이블·시드 1건 | 통과 | `packages/lineart/src/schema.ts` · `spec.schema.json` · `book_lineart_specs` 적용 · 시드 1행(파일과 deep-equal 확인) |
-| 번들 | 추정 통과(실 빌드 미확인) | §6 — 패널 청크 22.1 KB gzip(esbuild 추정) · 꺼짐 초기 번들의 라인아트 모듈 0 B, 붙이개 +0.25 KB. `next build` 는 메모리 부족으로 중단됨 |
+| 번들 | 통과 | §6 — 실빌드: 그림 청크 22.9 KB gzip(≤60) · 꺼짐 초기 번들의 라인아트 모듈 0 B(붙일 자리 · 런타임 표 +388 B, +0.13%) |
 
 ## 1. L-0 현황 파악 (코드 수정 전 조사)
 
@@ -152,18 +152,26 @@ supabase/migrations/20261121160000_book_lineart_specs.sql (+ _rollback_)
 
 ## 6. 번들
 
-측정 방법: Next 프로덕션 빌드(`next build`)를 돌렸으나 **시스템 메모리 부족으로 Claude Code 가 빌드 프로세스를 중단**했다(빌드 자체 오류 아님 · 지침상 임의 재실행하지 않음). 그래서 같은 소스를 esbuild 0.21.5(저장소 node_modules 에 있는 판)로 `--bundle --minify` 해 gzip -9 로 쟀다. react · react-dom · lucide-react · next 는 공유 청크라 제외(external). Next(SWC) 청크와 몇 % 차이가 날 수 있는 **추정치**다 — 실제 빌드 청크 수치는 메모리 여유가 있을 때 `next build` 를 다시 돌려 확인해야 한다(§8-7).
+측정: Next 14.2.35 프로덕션 컴파일(`next build --no-lint --experimental-build-mode compile`, `NEXT_DIST_DIR` 분리) 두 번 — **작업 후**(현재 코드)와 **기준선**(같은 트리에서 기존 4파일 `page.tsx` · `layout.tsx` · `text-content-context.tsx` · `FloatingAudioPlayer.tsx` 만 작업 전 `fa6d150f2` 판으로 잠시 되돌림 → 측정 뒤 git 으로 복원). 크기는 `app-build-manifest.json` 의 `/(main)/text/[id]/page` JS 와 `static/chunks` 를 gzip -9 로 잰 값. lint · 타입 검사는 따로 통과시켰으므로(§5-1) 빌드에서는 껐다 — 첫 시도(전체 빌드)는 메모리 부족으로 중단돼 메모리를 덜 쓰는 컴파일 모드로 다시 돌렸다.
 
 | 청크 | 언제 받나 | raw | gzip | 목표 |
 |---|---|---|---|---|
-| `LineArtPanel` + `@vocaflow/lineart`(무대 · 리그 · 세트 · lib) | 켤 때만(next/dynamic ssr:false) | 58,794 B | **22,652 B (22.1 KB)** | ≤ 60 KB gzip — 통과 |
-| └ 그중 `@vocaflow/lineart` 입구 단독 | — | 56,069 B | 21,475 B | — |
-| `LineArtControls`(펼침 · 스위치 · 칩) | 스펙 있는 장에서만(React.lazy) | 3,727 B | 1,693 B | — |
-| zod | 클라이언트에 없음 | — | 0 | 패널 번들에 `zod` 문자열 0회 |
+| 그림 청크 `LineArtPanel` + `@vocaflow/lineart`(무대 · 리그 · 세트 · lib) | 켤 때만(next/dynamic ssr:false) | 74,394 B | **23,418 B (22.9 KB)** | ≤ 60 KB gzip — **통과** |
+| 붙이개 청크 `LineArtControls`(펼침 · 스위치 · 칩) | 스펙 있는 장에서만(React.lazy) | 6,948 B | 2,809 B | — |
+| zod | 클라이언트 청크에 없음(서버 API 만) | — | 0 | — |
 
-옵션 꺼짐일 때 초기 번들(`/text/[id]` 진입 JS):
-- **라인아트 모듈 코드 = 0 B.** 무대 · 리그 · 세트 · 스키마는 모두 동적 import 뒤에 있다(e2e ⑥: 스펙 없는 책에서 라인아트 청크 요청 0 · API 요청 0 — 실제 dev 서버 네트워크 기록).
-- 붙이개 코드 증가(같은 방법, 수정 전 HEAD 대 수정 후, 의존성 모두 external): `page.tsx` 5,031 → 5,188 B gzip(+157 B) · `FloatingAudioPlayer.tsx` 4,995 → 5,084 B gzip(+89 B) — **합 약 +0.25 KB gzip**. `lazy(() => import(...))` 두 줄 · Suspense 분기 · `optionSlot` 분기다. 이 0.25 KB 는 「라인아트를 붙일 자리」 라 0 으로 만들 수 없다 — 지시의 「초기 번들 증가 0」 은 라인아트 모듈 기준으로 충족, 붙이개 몇백 바이트는 여기에 수치로 남긴다.
+옵션 꺼짐 — `/text/[id]` 초기 JS(25파일):
+
+| | raw | gzip |
+|---|---|---|
+| 기준선(작업 전) | 1,031,443 B | 293,367 B |
+| 작업 후 | 1,032,667 B | 293,755 B |
+| 차이 | +1,224 B | **+388 B (+0.13%)** |
+
+- **라인아트 모듈 코드는 초기 번들에 0 B** — 그림 · 붙이개 청크 둘 다 초기 목록에 없다(`initial:false`). 스펙 없는 책은 두 청크 모두 요청하지 않는다(e2e ⑥).
+- +388 B 의 내역: page 청크 +271 B(`lazy(() => import())` 두 개 · Suspense 분기 · `optionSlot` 분기) · webpack 런타임 +95 B(지연 청크 두 개의 URL 표 — 지연 로드면 피할 수 없는 항목) · 나머지 22개 공유 청크 각 +0~2 B(새 모듈이 생겨 모듈 id 자릿수가 늘어난 번호 재배열 — 코드 변화 없음).
+- 지시의 「옵션 꺼짐일 때 초기 번들 증가 0」 은 **라인아트 모듈 기준으로 충족**한다. 붙일 자리(지연 import 지점)와 런타임 청크 표 0.38 KB 는 어떤 지연 로드 방식으로도 0 이 될 수 없어 수치로 남긴다.
+- 참고(교차 확인): esbuild 단독 추정은 그림 22.1 KB · 붙이개 1.7 KB 로 실빌드와 같은 범위였다.
 
 ## 7. 화면
 
@@ -179,4 +187,3 @@ supabase/migrations/20261121160000_book_lineart_specs.sql (+ _rollback_)
 4. **LCP Story 리더 연결** — `story.release_units` 는 `/text/[id]` 와 다른 리더라 이번에는 붙이지 않았다. Story 단위에 스펙 키(release_key + unit)를 두고 같은 `LineArtSpread` 를 StoryReader 에 감싸면 된다.
 5. **관리자 화면** — `book_lineart_specs` 편집 · 미리보기 · 발행(현재는 MCP 시드만). 화면을 만들면 `lib/admin/help/<pipeline>.ts` 도움말을 같은 커밋에.
 6. 실제 학습 효과(이해 · 유지)는 측정하지 않았다 — 학습자 검증 전에는 주장하지 않는다.
-7. **실 빌드 번들 수치** — `next build` 가 메모리 부족으로 중단돼 §6 은 esbuild 추정치다. 메모리 여유가 있을 때 `NEXT_DIST_DIR=.next-build-lineart next build` 후 `app-build-manifest.json` 의 `/(main)/text/[id]/page` 파일 gzip 합과 라인아트 청크를 다시 잰다.
