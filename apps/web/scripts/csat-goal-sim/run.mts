@@ -34,6 +34,7 @@ const WANT = opt('--criteria', 'g1,g2,g3,suneung').split(',') as CriterionId[]
 const POLICY = policyOf(opt('--policy', 'now'))
 const GAP_RULE = opt('--gap-rule', 'all') as 'all' | 'weakOnly'
 const REACH = opt('--reach-rule', 'now') as 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3' // S66 — 도달 규칙(결과 runs-*.json 의 reached 에 반영) // S39 §1-5 · S-6 안
+const REACH_CONFIRM = argv.includes('--reach-confirm') // 거짓 표시 줄이기 2 — reached.confirm(CSAT_MAP_REACH_CONFIRM)
 const TARGET_DAYS = 84, WEEKLY = 300
 
 // 재료 읽기는 materials.mts(LONG_B 2단계에서 떼어 냄 · 동작 그대로)
@@ -53,7 +54,7 @@ for (const c of CRITERIA.filter((x) => WANT.includes(x.id))) {
   const catalog = examCatalog(exams)
   levels.push(...levelTable(c.id, exams, params))
   const t0 = performance.now()
-  const grid = runGrid({ criterion: c, exams, catalog, params, profiles, perBand: PER_BAND, start: START, cycles: CYCLES, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: SEED, policy: POLICY, gapRule: GAP_RULE, reachRule: REACH })
+  const grid = runGrid({ criterion: c, exams, catalog, params, profiles, perBand: PER_BAND, start: START, cycles: CYCLES, weeklyMinutes: WEEKLY, targetDays: TARGET_DAYS, seed: SEED, policy: POLICY, gapRule: GAP_RULE, reachRule: REACH, reachConfirm: REACH_CONFIRM })
   policyRows.push(...policyRowsOf(c.id, grid.runs))
   allSummaries.push(...grid.summaries)
   fs.writeFileSync(path.join(OUT, `runs-${c.id}.json`), JSON.stringify(grid.runs.map((r) => ({ band: r.band, assumption: r.assumption, learner: { id: r.learner.id, profile: r.learner.profile, startScore: r.learner.startScore }, result: r.result }))))

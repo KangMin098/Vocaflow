@@ -3,7 +3,8 @@
 // DCP 문항 한 행 → DcpItem(순수). dcp-actions('use server')에서 그대로 옮겼다 — 학습지도의 교재 꼭지 화면도 같은 검증을 쓴다(검증을 두 벌 두지 않는다).
 
 import type { DcpItem } from './dcp'
-import type { DcpChoicePayload } from './dcp'
+import type { DcpChoicePayload, DcpInsertPayload } from './dcp'
+import { ledgerInsertSlots, parseReferentMarks } from './dcp-referents'
 import { isBankChoiceDcpType, isBankGradedOnlyType, isChoiceDcpType, isPlayableDcpType } from './dcp-types'
 import { isUnderlineChoiceDcpType, parseUnderlinePayload } from './dcp-underline'
 
@@ -95,8 +96,8 @@ function parsePlayable(raw: unknown): DcpItem | null {
  */
 export function parseBankItem(raw: unknown): DcpItem | null {
   const item = parsePlayable(raw)
-  if (item) return item
   const r = raw as Record<string, unknown> | null
+  if (item) return bankView(item, r)
   if (r && typeof r.id === 'string' && isBankChoiceDcpType(r.type)) {
     const payload = parseIrrelevantPayload(r.payload)
     return payload ? { id: r.id, type: r.type, paragraphIdx: typeof r.paragraph_idx === 'number' ? r.paragraph_idx : 0, payload } : null
@@ -105,6 +106,25 @@ export function parseBankItem(raw: unknown): DcpItem | null {
   const payload = parseUnderlinePayload(r.type, r.payload)
   if (!payload) return null
   return { id: r.id, type: r.type, paragraphIdx: typeof r.paragraph_idx === 'number' ? r.paragraph_idx : 0, payload }
+}
+
+/**
+ * 은행 꼭지에서만 시험지 꼴로 바꾼다(처방 · 공장 연습 화면은 그대로) — 채점 계약은 바꾸지 않는다.
+ * · 넣기(원장 길 문단 900): 정답 자리 1~5 뿐 → ①~⑤ 다섯 자리만 연다(뒷자리를 열면 「답이 아닌 자리」 가 드러난다).
+ * · 지칭(long_reference + referents): 지문 속 지칭어에 (a)~(e) 를 붙이고 선택지는 「(a) her」 꼴 — 표시가 성립 안 하면 예전 그대로.
+ */
+function bankView(item: DcpItem, r: Record<string, unknown> | null): DcpItem {
+  if (item.type === 'insert') {
+    const p = item.payload as DcpInsertPayload
+    const slots = ledgerInsertSlots(item.paragraphIdx, p.remaining.length)
+    return slots ? { ...item, payload: { ...p, slots } } : item
+  }
+  if (item.type === 'long_reference') {
+    const p = item.payload as DcpChoicePayload
+    const marks = parseReferentMarks(p.passage, p.choices, (r?.payload as { referents?: unknown } | null)?.referents)
+    return marks ? { ...item, payload: { ...p, marks, choices: marks.map((m) => `${m.label} ${m.expression}`) } } : item
+  }
+  return item
 }
 
 const CIRCLED = ['①', '②', '③', '④', '⑤'] as const

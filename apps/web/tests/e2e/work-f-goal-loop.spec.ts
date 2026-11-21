@@ -144,7 +144,10 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
       console.log(`[work-f] ${L} 계획 줄 ${cells.join(' ')} · 교재 있는 칸 ${state.bankCell} · 없는 칸 ${state.noBankCell}`)
       await check(L, '5 교재 은행에 맞는 교재가 없는 칸이 그 사실을 말한다', async () => {
         expect(state.noBankCell, '교재가 없는 계획 줄이 없다(이 응답지로는 확인 못 함)').not.toBeNull()
-        await expect(page.locator(`[data-testid="plan-line"][data-cell="${state.noBankCell}"]`)).toContainText('앱 밖에서(교재는 준비 중)')
+        // 계획 줄의 교재 자리는 `plan-no-offer-<칸>` 에 noOfferSays 의 말(「…교재… 앱 밖에서 …」)을 둔다(옛 「앱 밖에서(교재는 준비 중)」 문구는 없어졌다)
+        const says = page.getByTestId(`plan-no-offer-${state.noBankCell}`)
+        await expect(says).toContainText('교재')
+        await expect(says).toContainText('앱 밖에서')
       })
       const okBank = await check(L, '5 채울 칸에 맞는 열린 교재가 계획 줄에 나온다', async () => { expect(state.bankCell, `계획 줄 ${cells.join(' ')} 어디에도 교재가 없다`).not.toBeNull() })
       if (okBank) {
@@ -157,7 +160,8 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
         const material = page.getByTestId(`plan-material-${cell}`)
         state.productId = await material.getByTestId('bank-offer').first().getAttribute('data-product')
         await check(L, '5 교재 줄의 한계 표기(추정 · AI 검수)', async () => {
-          await expect(material.getByTestId('bank-note')).toContainText('AI 검수만 거쳤어요')
+          // 한계 표기는 교재마다 `bank-fit-says`(fitSays — 맞춤 · 이웃 · 띠 말 + AI 검수)에 있다(옛 `bank-note` 자리는 없어졌다)
+          await expect(material.getByTestId('bank-fit-says').first()).toContainText('AI 검수만 거쳤어요')
         })
         await material.getByTestId(`plan-product-add-${cell}`).first().click()
         await page.getByTestId(`plan-lessons-${cell}`).selectOption('2')

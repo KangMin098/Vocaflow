@@ -7,7 +7,7 @@
 
 import { composeGoalReach, type ComposeInput, type FrozenPlan, type GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { LearnerRecord } from '@/lib/csat/map/v5/cells'
-import { gradeOfScore, marginCells, type CellId, type Grade } from '@/lib/csat/map/v5/definition'
+import { exactCells, gradeOfScore, marginCells, type CellId, type Grade } from '@/lib/csat/map/v5/definition'
 import type { ExamInfo } from '@/lib/csat/map/v5/input-only'
 import type { MethodId, PlanChoice } from '@/lib/csat/map/v5/plan'
 
@@ -49,6 +49,8 @@ export interface RunInput {
   gapRule?: 'all' | 'weakOnly'
   /** LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값 · 없으면 now) */
   reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
+  /** 거짓 표시 줄이기 2 — 스위치 CSAT_MAP_REACH_CONFIRM 과 같은 값(reached.confirm) */
+  reachConfirm?: boolean
   /** S52 — 전망 중간 신호를 센다(스위치 CSAT_MAP_OUTLOOK_STALL 과 같은 길) */
   outlookStall?: boolean
 }
@@ -89,6 +91,8 @@ export interface RoundSnap {
   reached: GoalReachView['reached']
   /** judgeable3 가 도달 최소선에서 뺀 칸(gap.reachSkipped 그대로 · 다른 규칙이면 빈 목록) */
   reachSkipped: string[]
+  /** 거짓 표시 줄이기 2 — 목표 등급 최소선(딱 맞춘 판) 칸의 그 회차 상태 · 문항 수(뺀 칸 포함 · 견주기용 기록) */
+  reachCells: { cell: string; state: string; n: number }[]
   planChange: boolean
   checkpoints: string[]
 }
@@ -149,7 +153,7 @@ export function runLearner(input: RunInput): RunResult {
   const flag = (code: FlagCode, round: number, detail: string) => flags.push({ code, round, detail })
   const view = (day: number, draft?: ComposeInput['draft']): GoalReachView => composeGoalReach({
     basis: criterion.basis, frozen, draft, asOf: at(day, 12), goal, records, scores, choices, dailyBasics: false, planAsOf, methodHistory,
-    exams: [...input.catalog], takenExamIds: taken, done, decided, reachRule: input.reachRule, outlookStall: input.outlookStall,
+    exams: [...input.catalog], takenExamIds: taken, done, decided, reachRule: input.reachRule, ...(input.reachConfirm ? { reachConfirm: true } : {}), outlookStall: input.outlookStall,
   })
   const save = (day: number, draft?: ComposeInput['draft']) => { const x = view(day, draft); if (x.alloc) frozen = { savedAt: at(day, 12), goalVersionId: null, lines: x.lines, alloc: x.alloc } }
   const sit = (exam: SimExam, day: number) => {
@@ -189,7 +193,7 @@ export function runLearner(input: RunInput): RunResult {
       coverage: v.alloc ? +v.alloc.coverage.toFixed(2) : null, weeksAvailable: v.alloc?.weeksAvailable ?? null, outlook: v.outlook?.level ?? null,
       outlookReasons: v.outlook?.reasons ?? [], outlookLevers: v.outlook?.levers ?? [],
       allocOptions: v.alloc ? { needWeeklyMinutes: v.alloc.options.needWeeklyMinutes, needWeeks: v.alloc.options.needWeeks } : null,
-      missedClear, clearWeakInMargin: clearWeak.length, reached: v.reached, reachSkipped: v.gap?.reachSkipped ?? [], planChange: v.planChange !== null,
+      missedClear, clearWeakInMargin: clearWeak.length, reached: v.reached, reachSkipped: v.gap?.reachSkipped ?? [], reachCells: exactCells(input.targetGrade, criterion.basis).map((c) => { const st = v.map.cells[c]; return { cell: c, state: st?.state ?? 'insufficient', n: st?.n ?? 0 } }), planChange: v.planChange !== null,
       checkpoints: v.checkpoints.map((c) => `${c.cell}:${c.result.outcome}`),
     }
     rounds.push(s)

@@ -58,6 +58,8 @@ export interface ComposeInput {
   reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
   /** 전망 중간 신호(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL) — true 일 때만 view.stall 을 센다 */
   outlookStall?: boolean
+  /** 거짓 표시 줄이기 2(스위치 CSAT_MAP_REACH_CONFIRM · 기본 꺼짐) — 도달 표시를 두 기록 연속일 때만 「확정」, 처음은 「한 번 더 확인」(판정값 cellsMet · scoreMet 은 그대로) */
+  reachConfirm?: boolean
 }
 export interface FrozenPlan { savedAt: string; goalVersionId: number | null; lines: PlanLine[]; alloc: Allocation }
 type Json = Record<string, unknown>
@@ -119,7 +121,9 @@ export interface GoalReachView {
   anchors: { month: string; label: string }[]
   changes: { since: string | null; cells: CellChange[] }
   /** scoreRule: 점수 조건의 꼴 — 없으면 최근 한 장(정본) · two_in_row = 최근 두 장 연속 목표 이상(S66 · judgeable2) */
-  reached: { cellsMet: boolean; scoreMet: boolean | null; scoreRule?: 'two_in_row' | 'three_in_row' }
+  reached: { cellsMet: boolean; scoreMet: boolean | null; scoreRule?: 'two_in_row' | 'three_in_row'
+    /** reachConfirm 이 켜지고 지금 도달(cellsMet · scoreMet)일 때만 — 바로 앞 기록 시점에도 도달이었으면 confirmed, 아니면 tentative(「도달한 것 같아요 — 한 번 더 확인」) */
+    confirm?: 'tentative' | 'confirmed' }
   /** 채울 칸이 두 주기째 줄지 않음(S52 · 스위치가 켜졌고 조건이 다 설 때만 · stall.ts) */
   stall?: Stall
   /** 저장한 계획이 굳어 있는가 — 굳은 계획의 줄 · 주차는 학습자가 고를 때만 바뀐다 */
@@ -160,6 +164,12 @@ export function inRowMet(scores: { grade: number | null; total: number | null }[
   return true
 }
 
+/** 거짓 표시 줄이기 2 — 지금 도달이면 앞 기록 시점의 도달 여부로 확정 · 한 번 더 확인을 붙인다(prevReached 가 null 이면 스위치 꺼짐 = 그대로) */
+export function withConfirm(r: GoalReachView['reached'], prevReached: (() => boolean) | null): GoalReachView['reached'] {
+  if (!prevReached || !(r.cellsMet && r.scoreMet === true)) return r
+  return { ...r, confirm: prevReached() ? 'confirmed' : 'tentative' }
+}
+
 export function composeGoalReach(input: ComposeInput): GoalReachView {
   const { asOf, goal } = input
   const basis: Basis = input.basis ?? 'kice3'
@@ -192,6 +202,12 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const reachAt = (m: CellMap, at: string): ReachCheck => (rule === 'few_full' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS } : rule === 'long_window' ? { longMap: cellMap(records, at, REACH_WINDOW_EXAMS) } : rule === 'judgeable3' ? { fewAny: true, skipBelow: STABLE_MIN_ITEMS } : rule === 'judgeable' || rule === 'judgeable2' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS, longMap: cellMap(records, at, REACH_WINDOW_EXAMS), skipUnjudgeable: true } : {})
   const gap = gapOf(map, target, currentGrade, basis, reachAt(map, asOf))
   const gapCells = gap.order.map((g) => g.cell)
+  const reachedOf = (cellsMet: boolean, sc: typeof scores): GoalReachView['reached'] => {
+    const last1 = sc.at(-1), g1 = last1 ? last1.grade ?? (last1.total !== null ? gradeOfScore(last1.total) : null) : null
+    return rule === 'judgeable3' ? { cellsMet, scoreMet: inRowMet(distinctExamScores(sc), target, 3), scoreRule: 'three_in_row' as const }
+      : rule === 'judgeable2' ? { cellsMet, scoreMet: twoInRowMet(distinctExamScores(sc), target), scoreRule: 'two_in_row' as const }
+      : { cellsMet, scoreMet: g1 === null ? null : g1 <= target }
+  }
   const recommend = recommendExams(input.exams, input.takenExamIds, gapCells, 5, basis)
   // 점수만 넣은 학습자 — 지도는 비어 있다. 기출 한 회를 풀고 응답지를 넣으라고 안내하고 회차를 추천한다
   if (sheets.length === 0) return { ...empty, anchors, gap, recommend, stage: 'need_sheet' }
@@ -306,11 +322,17 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     guidance: gap.order.map((g) => ({ ...guidanceFor(g.cell, g.status, records, asOf), itemExplanations: exps.filter((e) => e.cell === g.cell) })),
     lines, alloc, progress, outlook: view, replan: replanProposals(alloc, lastWeekRate),
     recommend, checkpoints, checkDue: checkpoints.length > 0, anchors, changes,
-    reached: rule === 'judgeable3'
-      ? { cellsMet: gap.minimumMet, scoreMet: inRowMet(distinctExamScores(scores), target, 3), scoreRule: 'three_in_row' as const }
-      : rule === 'judgeable2'
-      ? { cellsMet: gap.minimumMet, scoreMet: twoInRowMet(distinctExamScores(scores), target), scoreRule: 'two_in_row' as const }
-      : { cellsMet: gap.minimumMet, scoreMet: current.grade === null ? null : current.grade <= target },
+    reached: withConfirm(reachedOf(gap.minimumMet, scores), input.reachConfirm ? () => {
+      // 가장 최근 응답지 · 점수 기록을 넣기 바로 전 — 그 앞의 모든 기록(연습 기록 포함)으로 같은 판정을 다시 한다
+      const times = [...sheets.map((r) => r.takenAt), ...scores.map((x) => x.takenAt)].map((t) => Date.parse(t))
+      if (times.length < 2) return false
+      const prev = Math.max(...times) - 1, at = new Date(prev).toISOString()
+      const prevScores = scores.filter((x) => Date.parse(x.takenAt) <= prev), pl = prevScores.at(-1)
+      const pm = cellMap(records, at)
+      const pg = gapOf(pm, target, pl ? pl.grade ?? (pl.total !== null ? gradeOfScore(pl.total) : null) : null, basis, reachAt(pm, at))
+      const r = reachedOf(pg.minimumMet, prevScores)
+      return r.cellsMet && r.scoreMet === true
+    } : null),
     ...(stall ? { stall } : {}),
   }
 }

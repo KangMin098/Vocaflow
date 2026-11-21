@@ -38,6 +38,8 @@ const STATE_MARK: Record<CellState, string> = { stable: '●', stable_few: '◕'
 const OUTLOOK_LABEL = { on_track: '순조', caution: '주의', risk: '손볼 때' } as const
 /** 전망 계산은 그대로인데 화면이 바꿔 말하는 경우의 제목(S37 · 작업 F S-1 · S-2 · v5-canon-1.12) — 점수 · 응답지로 확인이 먼저일 때 「순조」 라고 하지 않는다 */
 const OUTLOOK_CHECK_FIRST = '확인할 때'
+/** 계획을 저장하기 전 — 따라갈 진행이 없으니 「순조」 라 하지 않는다(작업 F B-W7) */
+const OUTLOOK_NOT_STARTED = '시작 전'
 const cellName = (cell: CellId) => { const p = parseCell(cell)!; return `${taskOf(p.task).name} · 난도 ${p.level}단계` }
 const isListening = (cell: CellId) => taskOf(parseCell(cell)!.task).section === 'listening'
 const countText = (s: Pick<CellStatus, 'n' | 'correct'>) => (s.n === 0 ? '넣은 문항 없음' : `${s.n}문항 중 ${s.correct}개 맞힘`)
@@ -100,6 +102,8 @@ export function focusSection(id: string, doc: Pick<Document, 'getElementById'> =
 }
 /** 도달 표시 — 두 장 연속 규칙(S66 · ①㉣)일 때의 말: 닿았다고 단정하지 않고 확인 중으로 말한다 */
 export const TWO_IN_ROW_SAYS = '두 번 연속 목표 등급이 나왔어요 — 확인할 수 있는 필요 칸도 모두 안정이에요. 다음 응답지로 한 번 더 확인해요.'
+/** 거짓 표시 줄이기 2(CSAT_MAP_REACH_CONFIRM) — 처음 도달은 확정으로 말하지 않는다 */
+export const REACH_TENTATIVE_SAYS = '목표에 닿은 것 같아요 — 한 번 더 확인해요. 다음 응답지에서도 목표 등급이 나오고 필요 칸이 안정이면 도달로 봐요.'
 export const THREE_IN_ROW_SAYS = '세 번 연속 목표 등급이 나왔어요 — 확인할 수 있는 필요 칸도 안정이에요. 목표에 닿은 것으로 봐요(문항이 적은 칸은 다음 응답지로 계속 확인해요).'
 export function focusAfterRetryFail(from: BankRetryFrom, doc: Pick<Document, 'querySelector' | 'activeElement'> = document) {
   const el = doc.querySelector<HTMLElement>(from === 'top' ? '[data-testid="next-step-bank-reload"]' : '[data-testid="bank-reload"]')
@@ -290,9 +294,9 @@ export function GoalReachScreen(props: Props) {
           <Plan key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
             bank={bank}
             onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
-              for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice('계획을 저장했어요. 고른 대로 계획해요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
+              for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
             onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })}
-            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice('바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
+            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice(`바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요. ${planDiffSays(view, out.view as GoalReachView)}`); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
             onKeep={() => run(async () => { const out = await post({ action: 'keep_plan' }); setView(out.view as GoalReachView); track({ name: 'csat_goal_plan_kept', props: { basis: view.basis } }); setNotice('지금 계획 그대로 둘게요.') })} />
           <Checkpoints view={view} lessons={bank?.lessons ?? {}} busy={busy} onChoose={(cell, dueOn, kind, method) => run(async () => {
             const outcome = view.checkpoints.find((c) => c.cell === cell && c.dueOn === dueOn)?.result.outcome
@@ -301,14 +305,22 @@ export function GoalReachScreen(props: Props) {
             setView(out.view as GoalReachView); setNotice('고른 대로 계획을 고쳤어요.') })}
             onKeepAll={() => run(async () => {
               // 모으는 중인 칸을 한 번에 — 칸마다 「같은 방법으로 이어 가기」(그 칸이 낸 제안 그대로)를 차례로 고른다. 다른 칸(아직 안정 아님 · 채워짐)은 건드리지 않는다
+              // 칸마다 한 요청이라 오래 걸린다(작업 F B-W6) — 몇 칸째인지 말하고, 중간에 실패하면 몇 칸까지 됐는지 말한다
               let last: GoalReachView | null = null
-              for (const c of keepAllOf(view)) {
+              const all = keepAllOf(view)
+              for (const [i, c] of all.entries()) {
+                setNotice(keepAllProgressSays(i, all.length))
                 const p = c.result.proposals.find((x) => x.kind === 'keep_basic')!
-                const out = await post({ action: 'after_check', clientKey: uuid(), cell: c.cell, dueOn: c.dueOn, kind: p.kind, ...(p.method ? { method: p.method } : {}) })
+                let out: Record<string, unknown>
+                try { out = await post({ action: 'after_check', clientKey: uuid(), cell: c.cell, dueOn: c.dueOn, kind: p.kind, ...(p.method ? { method: p.method } : {}) }) } catch (e) {
+                  if (last) setView(last)
+                  setNotice(null)
+                  throw new Error(keepAllFailedSays(i, all.length, e instanceof Error ? e.message : null))
+                }
                 track({ name: 'csat_goal_check_resolved', props: { basis: view.basis, outcome: 'collecting', choice: 'keep_basic' } })
                 last = out.view as GoalReachView
               }
-              if (last) { setView(last); setNotice('모으는 중인 칸을 같은 방법으로 이어 가요.') }
+              if (last) { setView(last); setNotice(`모으는 중인 ${all.length}칸을 모두 같은 방법으로 이어 가요.`) }
             })} />
         </>
       )}
@@ -707,12 +719,12 @@ function Current({ view, goal }: { view: GoalReachView; goal: GoalView | null })
       <p className="mt-2 text-[var(--t2)]">등급은 실제 시험 점수로만 말해요. 아래 칸의 상태는 등급이 아니라 그 유형 · 난도에서 맞힌 개수예요.</p>
       {view.outlook && says && (
         <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="outlook" data-level={view.outlook.level} {...(says.why ? { 'data-says': says.why } : {})}>
-          <h3 className="font-semibold" data-testid="outlook-title">계획 진행 — {says.why && view.outlook.level === 'on_track' ? OUTLOOK_CHECK_FIRST : OUTLOOK_LABEL[view.outlook.level]}</h3>
+          <h3 className="font-semibold" data-testid="outlook-title">계획 진행 — {!view.planFrozen && view.outlook.level === 'on_track' ? OUTLOOK_NOT_STARTED : says.why && view.outlook.level === 'on_track' ? OUTLOOK_CHECK_FIRST : OUTLOOK_LABEL[view.outlook.level]}</h3>
           <ul className="mt-1 list-disc pl-5">{says.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
           {says.levers.length > 0 && <p className="mt-1">바꿀 수 있는 것: {says.levers.join(' · ')}</p>}
           <p className="mt-1 text-[var(--t2)]">진행과 배분을 규칙으로 본 것이에요. 점수 예측이 아니에요.</p>
         </div>)}
-      {view.stage === 'ready' && view.reached.cellsMet && <p className="mt-3" data-testid="reached" data-score-met={String(view.reached.scoreMet)}>{view.reached.scoreMet ? (view.reached.scoreRule === 'three_in_row' ? THREE_IN_ROW_SAYS : view.reached.scoreRule === 'two_in_row' ? TWO_IN_ROW_SAYS : '목표에 닿았어요 — 목표 등급의 필요 칸이 모두 안정이고 실제 시험 점수도 목표 등급이에요.') : '목표 등급에 필요한 칸(필요 칸)은 모두 안정이에요. 실제 시험 점수로 확인해요 — 점수가 안 나오면 시간 배분과 긴 글을 살펴볼 수 있어요(긴 글은 아직 확인할 방법이 없어요).'}</p>}
+      {view.stage === 'ready' && view.reached.cellsMet && <p className="mt-3" data-testid="reached" data-score-met={String(view.reached.scoreMet)} data-confirm={view.reached.confirm}>{view.reached.scoreMet ? (view.reached.confirm === 'tentative' ? REACH_TENTATIVE_SAYS : view.reached.scoreRule === 'three_in_row' ? THREE_IN_ROW_SAYS : view.reached.scoreRule === 'two_in_row' ? TWO_IN_ROW_SAYS : '목표에 닿았어요 — 목표 등급의 필요 칸이 모두 안정이고 실제 시험 점수도 목표 등급이에요.') : '목표 등급에 필요한 칸(필요 칸)은 모두 안정이에요. 실제 시험 점수로 확인해요 — 점수가 안 나오면 시간 배분과 긴 글을 살펴볼 수 있어요(긴 글은 아직 확인할 방법이 없어요).'}</p>}
       {view.stage === 'ready' && view.reached.cellsMet && <p className="mt-1 text-[var(--t2)]" data-testid="state-pointer">안정 · 흔들림 같은 칸의 상태는 아래 지도에 풀이가 있어요.</p>}
       {(() => { const say = reachedCellsLeftSays(view); return say ? <p className="mt-1 break-keep" data-testid="reached-cells-left">{say}</p> : null })()}
       {view.anchors.length > 0 && <p className="mt-3 text-[var(--t2)]" data-testid="anchors">점검에 쓰는 시험: {view.anchors.map((a) => { const m = `${Number(a.month.slice(5))}월`; return `${a.month.slice(0, 4)}년 ${a.label.startsWith(m) ? a.label : `${m} ${a.label}`}` }).join(' · ')} — 시험을 보면 응답지를 넣어 주세요. 가장 확실한 근거예요.</p>}
@@ -929,7 +941,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
           </div>)}
         {a.weeks.length > 0 && (
           <ol className="mt-2 grid grid-cols-1 gap-1 md:grid-cols-2">{a.weeks.filter((w) => w.cells.length > 0).map((w) => (
-            <li key={w.week} data-testid="week" data-week={w.week} data-cells={w.cells.join(' ')} className="border-b border-[var(--bd)] py-1">{w.week}주차({w.startsOn}~){view.progress && w.week < view.progress.week ? ' · 지난 주' : ''}: {w.cells.map(cellName).join(', ')} <span className="text-[var(--t2)]">· {w.minutes}분{w.checkDue.length ? ` · 점검 ${w.checkDue.length}칸` : ''}</span></li>))}</ol>)}
+            <li key={w.week} data-testid="week" data-week={w.week} data-cells={w.cells.join(' ')} className="border-b border-[var(--bd)] py-1">{w.week}주차({monthDay(w.startsOn)}부터){view.progress && w.week < view.progress.week ? ' · 지난 주' : ''}: {w.cells.map(cellName).join(', ')} <span className="text-[var(--t2)]">· {w.minutes}분{w.checkDue.length ? ` · 점검 ${w.checkDue.length}칸` : ''}</span></li>))}</ol>)}
         {hasPlan && view.progress && view.progress.cells.length > 0 && (
           <fieldset className="mt-3" data-testid="progress">
             <legend className="font-semibold">이번 주({view.progress.week}주차) 한 것 표시 — {view.progress.planned}칸 중 {view.progress.done}칸</legend>
@@ -937,9 +949,9 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
               <p key={c.cell} className="flex min-h-[44px] items-center gap-2" data-testid={`lessons-${c.cell}`} data-done={c.lessons.done} data-planned={c.lessons.planned}>{cellName(c.cell)} — 교재 {c.lessons.planned}꼭지 중 {c.lessons.done}꼭지 마침</p>
             ) : (
               <label key={c.cell} className="flex min-h-[44px] items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={c.done} disabled={busy} onChange={(e) => onDone(c.cell, e.target.checked)} data-testid={`done-${c.cell}`} /> {cellName(c.cell)}</label>))}</div>
-            <p className="text-[var(--t2)]">표시는 진행을 보는 데만 써요. 칸의 상태는 응답지를 넣어야 바뀌어요.</p>
+            <p className="text-[var(--t2)]" data-testid="progress-how">이번 주에 그 칸을 앱 밖에서 연습했으면 표시해요. 교재 줄은 꼭지를 마치면 저절로 세요. 표시는 진행을 보는 데만 써요. 칸의 상태는 응답지를 넣어야 바뀌어요.</p>
           </fieldset>)}
-        {view.replan.length > 0 && <ul className="mt-2 list-disc pl-5" data-testid="replan">{view.replan.map((p) => <li key={p.label}>{p.label}</li>)}</ul>}
+        {hasPlan && view.replan.length > 0 && <Replan view={view} />}
       </div>
     </section>
   )
@@ -1003,6 +1015,7 @@ function WeekTasks({ tasks, offers }: { tasks: WeekTask[]; offers: Record<string
   return (
     <div className="mt-3 rounded-md border border-[var(--bd)] p-3" data-testid="week-tasks" role="group" aria-labelledby="week-tasks-h">
       <h3 id="week-tasks-h" className="font-semibold">이번 주에 할 것</h3>
+      {tasks.some((t) => t.kind === 'bank') && <p className="text-[var(--t2)]" data-testid="week-tasks-carry">못 다 푼 꼭지는 없어지지 않고 다음 주에 이어서 나와요.</p>}
       <ul className="mt-1 flex flex-col gap-2">{tasks.map((t) => t.kind === 'bank' ? (
         <li key={t.cell} data-testid="week-task" data-kind="bank" data-cell={t.cell}>
           <p>{cellName(t.cell)} — 교재 「{t.title}」 · 이번 주 {t.perWeek}꼭지 중 {Math.min(t.doneThisWeek, t.perWeek)}꼭지 마침 <span className="text-[var(--t2)]">(전체 {t.total}꼭지 중 {t.finished}꼭지)</span></p>
@@ -1095,8 +1108,42 @@ function CheckpointExecution({ view, c, lessons }: { view: GoalReachView; c: Goa
     </div>
   )
 }
+/** 날짜(YYYY-MM-DD…)를 「11월 2일」 로 — 화면에 ISO 날짜를 그대로 보이지 않는다 */
+export const monthDay = (iso: string): string => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`
+/** 밀렸을 때 다시 짜기의 각 제안 — 무엇을 어디서 바꾸고 그러면 무엇이 달라지는지(제안 계산값은 그대로) */
+export function replanHowSays(p: { kind: string; label: string }, hasLessons: boolean): string {
+  if (p.kind === 'more_items') return `한 주 분량 줄이기 — 위 표의 「주당 문항」${hasLessons ? '(교재 줄은 「주 n꼭지」)' : ''}을 줄여요. 한 주에 할 양이 줄어 따라가기 쉬워져요.`
+  if (p.kind === 'keep_basic') return `${p.label} — 위 표에서 그 칸의 「넣기」 를 끄면 이번 계획에서 빠지고, 다음에 계획을 고칠 때 다시 넣을 수 있어요.`
+  return p.label
+}
+/** 밀린 계획 다시 짜기(작업 B 실행 화면 점검) — 제안 글만 있던 자리를 할 일 · 결과 · 가는 곳으로 */
+function Replan({ view }: { view: GoalReachView }) {
+  const hasLessons = view.lines.some((l) => !l.closed && l.material === 'bank_product')
+  return (
+    <div className="mt-3 rounded-md border border-[var(--bd)] p-3" data-testid="replan" role="group" aria-labelledby="replan-h">
+      <h4 id="replan-h" className="font-semibold">밀렸을 때 — 계획 다시 짜기</h4>
+      <ul className="mt-1 list-disc pl-5">{view.replan.map((p) => <li key={p.kind} data-testid={`replan-${p.kind}`}>{replanHowSays(p, hasLessons)}</li>)}</ul>
+      <p className="mt-1 text-[var(--t2)]">바꾼 뒤 「고친 계획 저장」 을 누르면 이번 주부터 다시 나눠요. 지난 주의 계획과 한 것 표시는 그대로예요.</p>
+      <a href="#plan-h" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="replan-go">계획 표로 가기</a>
+    </div>)
+}
+type WeekCells = { minutes: number; cells: readonly string[] }
+/** 계획을 고쳐 저장한 뒤 — 주차 배분에서 무엇이 바뀌었는지 한 줄(바뀐 주 수 · 이번 주 분) */
+export function planDiffSays(prev: GoalReachView, next: GoalReachView): string {
+  const before = new Map((prev.alloc?.weeks ?? []).map((w) => [w.week, w as WeekCells]))
+  const after = new Map((next.alloc?.weeks ?? []).map((w) => [w.week, w as WeekCells]))
+  const same = (a?: WeekCells, b?: WeekCells) => !!a && !!b && a.minutes === b.minutes && a.cells.join() === b.cells.join()
+  const changed = [...new Set([...before.keys(), ...after.keys()])].filter((k) => { const a = before.get(k), b = after.get(k); return ((a?.cells.length ?? 0) > 0 || (b?.cells.length ?? 0) > 0) && !same(a, b) }).length
+  if (changed === 0) return '주차 배분은 그대로예요.'
+  const now = next.progress?.week
+  const a = now !== undefined ? before.get(now)?.minutes ?? 0 : 0, b = now !== undefined ? after.get(now)?.minutes ?? 0 : 0
+  return `주차 배분에서 ${changed}개 주가 바뀌었어요${now !== undefined && a !== b ? ` — 이번 주 ${a}분 → ${b}분` : ''}. 아래 「주차 배분」 에서 확인해요.`
+}
 const CHECK_OUTCOME_LABEL: Record<string, string> = { filled: '채워짐', not_filled: '아직 안정 아님', collecting: '모으는 중', insufficient: '자료 부족' }
 
+/** 한꺼번에 이어 가기의 진행 · 중간 실패 말(작업 F B-W6) */
+export const keepAllProgressSays = (done: number, total: number) => `모으는 중인 칸을 저장하고 있어요 — ${total}칸 중 ${done}칸 저장했어요.`
+export const keepAllFailedSays = (done: number, total: number, why: string | null) => `${total}칸 중 ${done}칸까지 저장하고 멈췄어요${why ? `(${why})` : ''}. 저장된 칸은 그대로예요 — 단추를 다시 누르면 남은 칸만 이어서 저장해요.`
 /** 모으는 중이고 「같은 방법으로 이어 가기」 를 내는 점검 칸(S46) */
 const keepAllOf = (view: GoalReachView) => view.checkpoints.filter((c) => c.result.outcome === 'collecting' && c.result.proposals.some((p) => p.kind === 'keep_basic'))
 /**
@@ -1132,7 +1179,7 @@ function Checkpoints({ view, lessons, busy, onChoose, onKeepAll }: { view: GoalR
       <Recommend view={view} />
       {view.checkpoints.map((c) => (
         <div key={`${c.cell}-${c.dueOn}`} className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="checkpoint" data-cell={c.cell} data-outcome={c.result.outcome}>
-          <h3 className="font-semibold">{cellName(c.cell)} <span className="font-normal text-[var(--t2)]">· {methodOf(c.method).label} · 점검일 {c.dueOn}</span></h3>
+          <h3 className="font-semibold">{cellName(c.cell)} <span className="font-normal text-[var(--t2)]">· {methodOf(c.method).label} · 점검일 {monthDay(c.dueOn)}</span></h3>
           <CheckpointExecution view={view} c={c} lessons={lessons} />
           <p className="mt-2" data-testid="checkpoint-message"><span className="font-semibold">응답지 점검 — {CHECK_OUTCOME_LABEL[c.result.outcome] ?? c.result.outcome}</span> · {c.result.message}</p>
           {c.result.outcome === 'filled' ? <button type="button" className={`${btn} mt-2`} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, 'filled')} data-testid={`ack-${c.cell}`}>확인했어요</button> : (

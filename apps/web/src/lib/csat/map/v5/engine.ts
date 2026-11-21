@@ -68,6 +68,12 @@ export const BANK_AUX_ENV = 'CSAT_MAP_BANK_AUX' as const
 export const bankAuxOn = (env: Record<string, string | undefined> = process.env) => env[BANK_AUX_ENV] === '1'
 /*   judgeable2  — judgeable + 점수 조건 「최근 두 장 연속 목표 등급 이상」(S66 · B_DECISIONS ①㉣ 채택 · 정본 후보 v5-canon-1.16 · 모의 거짓 0) */
 /*   judgeable3  — (권고 · 지시판 B 3번 측정) 칸: 「문항 적은 안정」 인정 + 지금 창 문항 5 미만 「부족」 칸 제외 · 점수: 최근 세 기록 연속 목표 이상 */
+/**
+ * 도달 표시 두 단계(거짓 표시 줄이기 2 · 기본 꺼짐) — CSAT_MAP_REACH_CONFIRM=1 일 때만. 판정(cellsMet · scoreMet)은 그대로 두고
+ * 처음 도달은 「도달한 것 같아요 — 한 번 더 확인」, 바로 앞 기록 시점에도 도달이었으면 확정으로 말한다(모의 b1 · b2 에서 확정 거짓 표시 학습자 48→28 · 38→15).
+ */
+export const REACH_CONFIRM_ENV = 'CSAT_MAP_REACH_CONFIRM' as const
+export const reachConfirmOn = (env: Record<string, string | undefined> = process.env) => env[REACH_CONFIRM_ENV] === '1'
 export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
 export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable', 'judgeable2', 'judgeable3']
 export const reachRuleOf = (env: Record<string, string | undefined> = process.env): ReachRule => { const v = env[REACH_RULE_ENV]; return (REACH_RULES as readonly (string | undefined)[]).includes(v) ? (v as ReachRule) : 'now' }
