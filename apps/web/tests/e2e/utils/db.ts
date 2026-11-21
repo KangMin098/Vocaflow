@@ -14,7 +14,8 @@ const ENV_PATH = path.resolve(process.cwd(), '.env.local');
 function readEnv(key: string): string | undefined {
   try {
     const env = fs.readFileSync(ENV_PATH, 'utf8');
-    return env.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1]?.trim();
+    // 값이 따옴표로 싸여 있을 수 있다("…" · '…') — 벗겨서 돌려준다
+    return env.match(new RegExp(`^${key}=(.*)$`, 'm'))?.[1]?.trim().replace(/^(["'])(.*)\1$/, '$2');
   } catch {
     return process.env[key];
   }

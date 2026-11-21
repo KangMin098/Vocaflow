@@ -22,6 +22,8 @@ export type EditionNote =
 export const EDITION_MOVED_SAYS = '교재가 시험 수준에 더 맞게 새 판으로 바뀌었어요.'
 /** 하던 판을 그대로 풀 때 */
 export const EDITION_KEPT_SAYS = '이 교재는 시험 수준에 더 맞게 새 판이 나왔어요 — 하던 판을 끝까지 풀어요. 지금까지 마친 꼭지는 그대로 남아요.'
+/** 계획 표의 교재 곁 한 줄(하던 판이 닫혔을 때) — 새 판 이름을 알면 함께 말한다 */
+export const editionKeptPlanSays = (nextTitle: string | null) => `이 교재는 새 판이 나왔어요${nextTitle ? `(「${nextTitle}」)` : ''} — 하던 판을 끝까지 풀 수 있어요.`
 /** 하던 판이 닫혀 남은 꼭지를 아직 열 수 없을 때(은행 함수가 닫힌 판의 꼭지를 받기 전) */
 export const EDITION_WAITING_SAYS = '이 교재는 시험 수준에 더 맞게 새 판으로 바뀌었어요. 하던 판의 남은 꼭지를 이어 풀 수 있게 준비하고 있어요 — 지금까지 마친 꼭지는 그대로 남아요.'
 
