@@ -351,7 +351,7 @@ export type PublicEvent =
    * 영어 진단(/csat/diagnosis) — 진입과 내부 상호작용(D2). 수치·불리언·닫힌 열거형만(D3).
    * 질문: 진단 화면에 온 사람이 시험 기록까지 가는가.
    */
-  | { name: 'csat_dx_viewed'; props: { screen: 'attempt' | 'report' } }
+  | { name: 'csat_dx_viewed'; props: { screen: 'attempt' | 'report' | 'patterns' } }
   | { name: 'csat_dx_attempt_saved'; props: { ready: boolean; retake: boolean; answered: number } }
   /**
    * 학습 지도(내 진단 · 시험 기록 옆 「학습 지도」 탭) — 진입과 내부 상호작용(D2). 수치·불리언·닫힌 열거형만(D3).

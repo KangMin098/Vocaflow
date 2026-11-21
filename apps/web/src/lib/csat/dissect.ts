@@ -53,6 +53,8 @@ export interface Formula {
   conditions?: string
   limit?: string
   from?: 'theater'
+  /** 「내 말로 고쳐 쓰기」 한 문장(B3) — 원문(text)과 다를 때만 둔다. 보일 때는 이것을 먼저 */
+  mine?: string
 }
 export interface DissectionRecord {
   drafts?: Record<string, DissectionDraft>

@@ -14,7 +14,7 @@ import { track } from '@/lib/analytics/client'
 import { activeSet, dueNow } from '@/lib/csat/continuity'
 import type { RailExam } from '@/lib/csat/rail-data'
 
-export type DiagnosisScreen = 'report' | 'attempt'
+export type DiagnosisScreen = 'report' | 'attempt' | 'patterns'
 
 export function DiagnosisShell({ exams, screen, children }: { exams: RailExam[]; screen: DiagnosisScreen; children: React.ReactNode }) {
   const rec = useCsatRecord()

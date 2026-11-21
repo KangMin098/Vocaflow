@@ -60,7 +60,10 @@ export function JudgeFirst({
   sentencesFailed = false,
   onRetrySentences,
   givenFirst = false,
+  v2 = false,
 }: {
+  /** CSAT_ANALYSIS_V2 — 주 행동(확정)만 크게, 「바로 해설 보기」 는 아래 작은 글 링크로 물러난다 */
+  v2?: boolean
   /** 문장 넣기 — 지문의 1번 문장이 종이 문제지에서는 지문 위 상자의 「주어진 문장」 이다(작업 F author 2 · S38). 번호는 그대로 두고 말로 밝힌다 */
   givenFirst?: boolean
   /** 문장 목록(지도)을 읽지 못했나 — 칸을 말없이 빼지 않고 「불러오지 못했어요 · 다시 불러오기」 를 보인다(E2E-A-2) */
@@ -189,13 +192,22 @@ export function JudgeFirst({
       ) : null}
 
       <div className={styles.gateActions}>
-        <button type="button" className={styles.gatePrimary} disabled={picked == null || pending} onClick={submit} data-testid="judge-submit">
+        <button type="button" className={v2 ? `${styles.gatePrimary} ${styles.gatePrimaryBig}` : styles.gatePrimary} disabled={picked == null || pending} onClick={submit} data-testid="judge-submit">
           {pending ? '채점하는 중…' : '확정하고 대조'}
         </button>
-        <button type="button" className={styles.gateQuiet} disabled={pending} onClick={onSkip} data-testid="judge-skip">
-          바로 해설 보기
-        </button>
+        {v2 ? null : (
+          <button type="button" className={styles.gateQuiet} disabled={pending} onClick={onSkip} data-testid="judge-skip">
+            바로 해설 보기
+          </button>
+        )}
       </div>
+      {v2 ? (
+        <p className={styles.judgeSkipLine}>
+          <button type="button" className={styles.gateLink} disabled={pending} onClick={onSkip} data-testid="judge-skip">
+            판단 없이 바로 해설 보기
+          </button>
+        </p>
+      ) : null}
     </section>
   )
 }

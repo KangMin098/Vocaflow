@@ -62,7 +62,7 @@ import type { MeaningNote } from '@/lib/csat/meaning-note'
 import { touchedItems, withView } from '@/lib/csat/continuity'
 import { pickNextItem } from '@/lib/csat/next-item'
 import { distractorsAreTrue, teachingModelOf } from '@/lib/csat/teaching-contract'
-import { toItemSlug } from '@/lib/csat/item-slug'
+import { fromItemSlug, toItemSlug } from '@/lib/csat/item-slug'
 import { REVEAL_FAILED_TEXT, revealFailureReason, type RevealFailure } from '@/lib/csat/theater-reveal-failure'
 import { createClient as createBrowserClient } from '@/lib/supabase/client'
 import { loadSyncedDissectionRecord, updateDissectionRecord } from '@/lib/csat/session/store'
@@ -82,6 +82,7 @@ import type { Pattern, Transform } from '@/lib/csat/design'
 import { committedOf, grade, type GateCommit, type GateKey } from '@/lib/csat/reveal-gate'
 import { answerWithheld, boundaryGate, gateBlocks, gatedLiveKey, type AnswerGateState } from '@/lib/csat/lecture/answer-gate'
 import { contrastOrder } from '@/lib/csat/attempts/contrast-order'
+import { loopSummary } from '@/lib/csat/attempts/loop-summary'
 import { nextAvailableScene } from '@/lib/csat/inquiry/scene-availability'
 import { criterionFormula, criterionOf, criterionTagSeed } from '@/lib/csat/attempts/criterion'
 import { paperSentenceRanges } from '@/lib/csat/attempts/paper-ranges'
@@ -99,6 +100,10 @@ import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
 import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNextView } from './ContrastPanel'
 import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
+import { LoopRail, loopStage } from './LoopRail'
+import { LoopSummaryCard } from './LoopSummaryCard'
+import { CriterionCard } from './CriterionCard'
+import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
@@ -318,7 +323,10 @@ export function AnalysisTheater({
   initialOverview = false,
   judge = null,
   availableScenes,
+  v2 = false,
 }: {
+  /** 한 바퀴 뼈대(CSAT_ANALYSIS_V2) — 켜면 단계 표시 · 끝 정리 카드 등 새 화면 */
+  v2?: boolean
   /** 이 문항에 자료가 있는 장면(서버가 전체 자료로 계산) — 없으면 일곱 장면 전부(예전 동작) */
   availableScenes?: readonly SceneId[]
   initialOverview?: boolean
@@ -594,6 +602,8 @@ export function AnalysisTheater({
       pickCompared(record)
       // 이 문항을 출처로 저장한 기준들 — 정답 공개 뒤 문항별 원리가 오면 태그가 달라지므로 태그 집합째로 든다
       setSavedTags(new Set(record.formulas.filter((f) => f.sources.includes(itemId)).map((f) => f.tag)))
+      // 재확인 문항(v2) — 이 문항 · 출발 문항 · 같은 유형에서 담은 내 기준을 판단 전에 먼저 보인다
+      if (v2 && judge?.phase === 'delayed') setRecheckCriteria(criteriaForItem(record.formulas, { itemId, typeId, srcItemId: judge.src ? fromItemSlug(judge.src) : null }))
       const { session: s, resumed } = opened as { session: LearningSession; resumed: boolean }
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
       // 남긴다(viewed_first · 시도 없음). 같은 문항의 Practice · 확인 과제가 독립 수행으로 잘못 세지지 않게 한다.
@@ -763,14 +773,15 @@ export function AnalysisTheater({
   const [savedTags, setSavedTags] = useState<ReadonlySet<string>>(new Set())
   const principleSaved = principleTag != null && savedTags.has(principleTag)
   const principleSaving = useRef(false)
-  const savePrinciple = () => {
+  const [recheckCriteria, setRecheckCriteria] = useState<CriterionView[]>([])
+  const savePrinciple = (mine?: string) => {
     if (!criterion || !principleTag || principleSaved) return
     const tag = principleTag
     void persistPrinciple({
       pending: principleSaving,
       save: () => persist((r) => {
         const prev = r.formulas.find((f) => f.tag === tag)
-        const f = criterionFormula(criterion, { tag, typeId, itemId, prevSources: prev?.sources ?? [] })
+        const f = v2 ? keepCriterion(criterion, { tag, typeId, itemId, prev, mine }) : criterionFormula(criterion, { tag, typeId, itemId, prevSources: prev?.sources ?? [] })
         return { ...r, formulas: [...r.formulas.filter((x) => x.tag !== tag), f], updatedAt: Date.now() }
       }),
       onSaved: () => {
@@ -1289,6 +1300,8 @@ export function AnalysisTheater({
     [judged, revealed, gate.answer, skipMain],
   )
   const contrastOn = contrast && Boolean(revealed) && !withheld
+  // 「이 문항에서 얻은 것」 의 재확인 날 계산 기준 시각 — 화면이 선 때 한 번 읽어 순수 함수에 주입한다
+  const [summaryNow] = useState(() => new Date())
   // 대조가 열리면 초점을 그 판으로 옮긴다(누른 단추가 사라지므로 문서 밖으로 빠지지 않게)
   const contrastTracked = useRef(false)
   useEffect(() => {
@@ -1859,10 +1872,17 @@ export function AnalysisTheater({
 
         {/* ── 메인 작업 프레임 ─────────────────────────────── */}
         <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id} data-judging={judging || probing != null}>
+          {v2 && judge ? <LoopRail stage={loopStage({ phase: judge.phase, judging, probing: probing != null, contrastOn, criterionKept: principleSaved })} /> : null}
           {probing ? (
             <div className={styles.judgeFirstPane}>
               <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={() => void finishProbe()} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
             </div>
+          ) : null}
+          {judging && recheckCriteria.length ? (
+            <aside className={`${styles.recheckCriteria} break-keep`} aria-label="이 문항에 쓸 내 기준" data-testid="recheck-criteria">
+              <b>먼저 내 기준을 떠올려 보세요</b>
+              <ul>{recheckCriteria.map((c) => <li key={c.tag}>{c.text}</li>)}</ul>
+            </aside>
           ) : null}
           {judging ? (
             <div className={styles.judgeFirstPane}>
@@ -1879,6 +1899,7 @@ export function AnalysisTheater({
                 paperReady={paperStatus === 'ready'}
                 sentencesFailed={mapFailed && !(map?.sentences ?? []).length}
                 givenFirst={typeId === 'R-INSERT'}
+                v2={v2}
               />
             </div>
           ) : null}
@@ -2069,8 +2090,10 @@ export function AnalysisTheater({
                     }}
                     foldedOpen={contrastFolded}
                     onFoldedOpen={setContrastFolded}
+                    v2={v2}
+                    sentenceCount={map?.sentences?.length ?? 0}
                   />
-                  {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
+                  {criterion ? (v2 ? <CriterionCard criterion={criterion} kept={principleSaved} onKeep={(text) => savePrinciple(text)} /> : <CriterionLine criterion={criterion} kept={principleSaved} onKeep={() => savePrinciple()} />) : null}
                   {/* 적용 링크 옆에 「다른 기출 찾기」 — 검수된 비교 쌍이 없는 문항에서도 지금 유형으로 다른 기출을 고를 수 있게(비교 쌍은 만들지 않는다) */}
                   <div className={styles.applyRow} data-testid="contrast-next-row">
                     <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
@@ -2080,6 +2103,17 @@ export function AnalysisTheater({
                       </button>
                     ) : null}
                   </div>
+                  {v2 ? (
+                    <LoopSummaryCard
+                      summary={loopSummary({
+                        outcome: judged,
+                        temptingLine: judged && !judged.isCorrect ? (() => { const b = blocks.find((x) => x.key === `analysis:reject:${judged.choice}`); return b && (b.temptingCount ?? 0) > 0 ? b.body[0] ?? null : null })() : null,
+                        answerSentences: map?.placements?.find((p) => p.id === 'answer')?.sentences ?? [],
+                        criterion: criterion?.statement ?? null,
+                        now: summaryNow,
+                      })}
+                    />
+                  ) : null}
                   <DeeperMenu
                     open={deeperOpen}
                     onOpen={setDeeperOpen}
@@ -2258,7 +2292,7 @@ export function AnalysisTheater({
                       <p className="break-keep">
                         이 문항 하나에서 얻은 잠정 원리예요. 다른 문항에도 통하는지는 성립 조건이 같을 때만입니다 — 「기출 비교」에서 검수된 사례로 경계를 확인하세요.
                       </p>
-                      <button type="button" className={styles.back} onClick={savePrinciple} disabled={principleSaved} data-testid="principle-save">
+                      <button type="button" className={styles.back} onClick={() => savePrinciple()} disabled={principleSaved} data-testid="principle-save">
                         {principleSaved ? '내 기준에 담았어요' : '내 기준에 담기'}
                       </button>
                     </section>
