@@ -44,8 +44,9 @@ export const PASSAGE_BAND_LABEL: Readonly<Record<string, string>> = { below: '�
 export interface TypeRule { basis: Basis; byBasis: true }
 const kiceLevelOf = (t: string, rule?: TypeRule | null) => (FACTORY_TYPE[t] ? (rule?.byBasis ? basisTypeMeanLevel(FACTORY_TYPE[t], rule.basis) : typeMeanLevel(FACTORY_TYPE[t], null)) : null)
 /** 유형 평균 단계 대신 정해 둔 칸 단계(B 정본) — 한 유형이 같은 과제의 여러 단계에 닿는다. 기준(basis)과 무관 */
-// 지칭(지시판의 refer = DB 이름 long_reference · X-REFER)도 R1-D1 · R1-D2 둘에 닿는다(빈 칸 표 3번 줄 · 지시판 17:35). 옛 이름 refer(R-REFER · R1-D1 기출의 3%)는 DB 에 없어 그대로 둔다
-export const FACTORY_TYPE_LEVELS: Readonly<Record<string, readonly number[]>> = { order_choice: [1, 2], long_reference: [1, 2] }
+// 지칭 규격 판정(검수 세션 2026-11-21 20:45): 짧은 글 지칭(학평 단일 지문 꼴 · 밑줄 다섯) refer → R1-D1, 장문 지칭(수능 43~45 꼴) long_reference → R1-D2.
+// 장문 권이 열리기 전에는 refer 가 R1-D2 의 이웃 품목으로 잡힌다(가장 가까운 단계 1). 기준(고1 · 고2 · 고3)과 무관
+export const FACTORY_TYPE_LEVELS: Readonly<Record<string, readonly number[]>> = { order_choice: [1, 2], refer: [1], long_reference: [2] }
 /** 그 공장 유형이 닿는 단계들 */
 const levelsOfFactoryType = (t: string, rule?: TypeRule | null): readonly number[] => {
   if (FACTORY_TYPE_LEVELS[t]) return FACTORY_TYPE_LEVELS[t]

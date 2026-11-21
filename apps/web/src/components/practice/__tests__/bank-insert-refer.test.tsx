@@ -86,6 +86,13 @@ describe('지칭 — long_reference + referents', () => {
     expect(html).toContain('data-testid="referent-passage"')
     expect(html.match(/<u /g)?.length).toBe(5)
   })
+  it('짧은 글 지칭 refer 도 같은 꼴(밑줄 다섯 · 선지 (a)~(e)) — 판정 20:45', () => {
+    const it0 = parseBankItem({ ...referRow, type: 'refer' })!
+    const p = it0.payload as DcpChoicePayload
+    expect(p.choices).toEqual(['(a) She', '(b) she', '(c) her', '(d) her', '(e) she'])
+    const html = renderToStaticMarkup(<DcpChoiceItem payload={p} submitting={false} onSubmit={() => {}} />)
+    expect(html.match(/<u /g)?.length).toBe(5)
+  })
   it('표시가 성립 안 하면 예전 그대로(문항을 잃지 않는다)', () => {
     const it0 = parseBankItem({ ...referRow, payload: { ...referRow.payload, referents: undefined } })!
     expect((it0.payload as DcpChoicePayload).choices).toEqual(CHOICES)
@@ -100,15 +107,17 @@ describe('칸 대응 · 이름표', () => {
     expect(typeLabel('long_reference')).toBe('지칭')
     expect(typeLabel('insert')).toBe('문장 넣기')
   })
-  it('기준별로 지칭은 R1-D1 · R1-D2 둘(단계 규칙) · 넣기는 R2 칸 하나에 정확히 붙는다', () => {
+  it('기준별로 짧은 글 지칭 refer 는 R1-D1 · 장문 long_reference 는 R1-D2(단계 규칙 · 판정 20:45) · 넣기는 R2 칸 하나에 정확히 붙는다', () => {
     const cells = ['R1-D1', 'R1-D2', 'R1-D3', 'R2-D1', 'R2-D2', 'R2-D3', 'R2-D4'] as const
     const at = (t: string) => cells.filter((c) => itemTypesForCell(c).includes(t))
-    expect(at('long_reference')).toEqual(['R1-D1', 'R1-D2'])
+    expect(at('refer')).toEqual(['R1-D1'])
+    expect(at('long_reference')).toEqual(['R1-D2'])
     expect(at('insert')).toHaveLength(1)
     expect(at('insert')[0]!.startsWith('R2-')).toBe(true)
     for (const basis of ['g1', 'g2'] as const) {
       const byBasis = cells.filter((c) => itemTypesForCell(c, { basis, byBasis: true }).includes('long_reference'))
-      expect(byBasis).toEqual(['R1-D1', 'R1-D2'])
+      expect(byBasis).toEqual(['R1-D2'])
+      expect(cells.filter((c) => itemTypesForCell(c, { basis, byBasis: true }).includes('refer'))).toEqual(['R1-D1'])
     }
   })
 })

@@ -74,8 +74,8 @@ describe('칸 구성의 말', () => {
   })
   it('몫이 적으면 적다고 말한다(지어내지 않는다)', () => {
     const [o] = offers([row(1, { map_task: 'R1', item_types: ['refer'] })])
-    const [shown] = withCellMix({ 'R1-D1': offersForCell([o], 'kice3', 'R1-D1') }, 'kice3')['R1-D1']
-    expect(fitSays(shown, 'R1-D1')).toContain('이 칸의 실제 기출 문항에는 이 교재의 유형이 적어요(32개 가운데 3%).')
+    const [shown] = withCellMix({ 'R1-D2': offersForCell([o], 'kice3', 'R1-D2') }, 'kice3')['R1-D2']
+    expect(fitSays(shown, 'R1-D2')).toContain('이 칸의 실제 기출 문항에는 이 교재의 유형이 적어요(30개 가운데 17%).')
   })
   it('정확 단 교재에는 붙지 않는다', () => {
     const exact = offersForCell(offers([row(1)]), 'kice3', 'R3-D2')

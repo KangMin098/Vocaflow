@@ -111,7 +111,7 @@ export function parseBankItem(raw: unknown): DcpItem | null {
 /**
  * 은행 꼭지에서만 시험지 꼴로 바꾼다(처방 · 공장 연습 화면은 그대로) — 채점 계약은 바꾸지 않는다.
  * · 넣기(원장 길 문단 900): 정답 자리 1~5 뿐 → ①~⑤ 다섯 자리만 연다(뒷자리를 열면 「답이 아닌 자리」 가 드러난다).
- * · 지칭(long_reference + referents): 지문 속 지칭어에 (a)~(e) 를 붙이고 선택지는 「(a) her」 꼴 — 표시가 성립 안 하면 예전 그대로.
+ * · 지칭(long_reference · 짧은 글 refer + referents): 지문 속 지칭어에 (a)~(e) 를 붙이고 선택지는 「(a) her」 꼴 — 표시가 성립 안 하면 예전 그대로.
  */
 function bankView(item: DcpItem, r: Record<string, unknown> | null): DcpItem {
   if (item.type === 'insert') {
@@ -119,7 +119,7 @@ function bankView(item: DcpItem, r: Record<string, unknown> | null): DcpItem {
     const slots = ledgerInsertSlots(item.paragraphIdx, p.remaining.length)
     return slots ? { ...item, payload: { ...p, slots } } : item
   }
-  if (item.type === 'long_reference') {
+  if (item.type === 'long_reference' || item.type === 'refer') {
     const p = item.payload as DcpChoicePayload
     const marks = parseReferentMarks(p.passage, p.choices, (r?.payload as { referents?: unknown } | null)?.referents)
     return marks ? { ...item, payload: { ...p, marks, choices: marks.map((m) => `${m.label} ${m.expression}`) } } : item
