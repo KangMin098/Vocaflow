@@ -6,7 +6,7 @@
 import Link from 'next/link'
 import { readerScopeQuery, readerWordsHref } from '@/lib/wordvault/source-filter'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { SpellForge } from '@/components/spellforge/SpellForge'
@@ -49,6 +49,10 @@ import { useToast } from '@/components/ui/Toast'
 import { annotateSupport } from './text-content-helpers'
 import { chapterProgressPercent } from './chapter-progress'
 import { ArticlePracticeEntry } from './article-practice-entry'
+
+// 작업 L — 「라인아트 보기」 붙이개. 발행 스펙이 있는 장(ctx.lineArt)에서만 받는다 — 없는 글은 이 청크를 받지 않는다.
+const LineArtSpread = lazy(() => import('@/components/lineart/LineArtControls').then((m) => ({ default: m.LineArtSpread })))
+const LineArtChip = lazy(() => import('@/components/lineart/LineArtControls').then((m) => ({ default: m.LineArtChip })))
 
 const MODE_STATUS: Record<ModeKey, ModeStatus> = {
   listen: 'done',
@@ -595,6 +599,27 @@ export default function WorkspacePage({ params }: PageProps) {
     )
   }
 
+  const universe = (
+    <ReadingUniverse
+      paragraphs={paragraphs}
+      illustrations={ctx?.illustrations ?? null}
+      isFocusMode={isFocusMode}
+      onWordHover={handleWordHover}
+      onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}
+      playingSentenceId={playingSentenceId}
+      chapterMeta={chapterMeta}
+      articleSourceHref={ctx?.articleSourceHref ?? null}
+      anchorSentenceId={visibleChapterAnchor?.sentenceId ?? anchorSentenceId}
+      anchorAutoMove={visibleChapterAnchor ? false : anchorAutoMove}
+      onAnchorMoved={onAnchorMoved}
+      onSupportTap={handleSupportTap}
+      onWordLookup={handleWordLookup}
+      lookupScope={ctx.textId ?? ''}
+    />
+  )
+  // 작업 L — 그림의 순차 애니메이션 · 장면 페이드는 음성이 실제로 재생 중일 때만(따라읽기 포함)
+  const lineArtPlaying = isShadow ? shadow.state.sentenceIdx !== null : effectiveSource === 'browser' && tts.state.state === 'playing'
+
   return (
     <div ref={sourceReaderRef} className="min-h-screen bg-[var(--reading-bg)]">
       <UnifiedHeader
@@ -634,22 +659,16 @@ export default function WorkspacePage({ params }: PageProps) {
         />
       )}
 
-      <ReadingUniverse
-        paragraphs={paragraphs}
-        illustrations={ctx?.illustrations ?? null}
-        isFocusMode={isFocusMode}
-        onWordHover={handleWordHover}
-        onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}
-        playingSentenceId={playingSentenceId}
-        chapterMeta={chapterMeta}
-        articleSourceHref={ctx?.articleSourceHref ?? null}
-        anchorSentenceId={visibleChapterAnchor?.sentenceId ?? anchorSentenceId}
-        anchorAutoMove={visibleChapterAnchor ? false : anchorAutoMove}
-        onAnchorMoved={onAnchorMoved}
-        onSupportTap={handleSupportTap}
-        onWordLookup={handleWordLookup}
-        lookupScope={ctx.textId ?? ''}
-      />
+      {/* 작업 L — 라인아트: 스펙 있는 장만 펼침으로 감싼다(불러오는 동안은 본문 그대로). 끔이면 화면은 지금과 같다. */}
+      {ctx?.lineArt ? (
+        <Suspense fallback={universe}>
+          <LineArtSpread textId={text.id} sentenceId={playingSentenceId} playing={lineArtPlaying}>
+            {universe}
+          </LineArtSpread>
+        </Suspense>
+      ) : (
+        universe
+      )}
 
       {/* R0 — 이 기사의 발췌 연습: 있음 → 링크 · 없음 → 없음 · 조회 실패 → 안내 + 연습 페이지 링크(T-0204) */}
       <ArticlePracticeEntry practice={ctx?.articlePractice} />
@@ -724,6 +743,13 @@ export default function WorkspacePage({ params }: PageProps) {
           chapterAudio={chapterAudio}
           source={effectiveSource}
           onSourceChange={handleSourceChange}
+          optionSlot={
+            ctx?.lineArt ? (
+              <Suspense fallback={null}>
+                <LineArtChip />
+              </Suspense>
+            ) : undefined
+          }
         />
       )}
 

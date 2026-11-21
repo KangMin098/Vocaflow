@@ -2309,3 +2309,10 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 - **I2**: `content_qualification.annotation_ref` · `annotation_hash` + CHECK `content_qualification_annotation_bound` · 배포 등록부 `supply_current_annotation`(RLS · anon/authenticated/service_role 권한 없음 · 배포 소유자만) · 정의자 함수 `supply_annotation_matches(uuid)` · 공급 시 현재 주석 = 자격 주석 검사. 등록부가 비어 있으면 csat_item 신규 공급은 모두 거절된다.
 - **납품↔G2**: 표 `workspace_delivery_attempt`(추가 전용 · 본인 RLS `wda_owner_read` · 학습자 쓰기 권한 없음) · 부분 고유 인덱스 `workspace_delivery_attempt_first_exposure (user_id, exposure_key) where first_exposure` · RPC `workspace_delivery_attempt_record(uuid, bigint, uuid)`(정의자 · search_path 고정 · anon 불가) · 내부 `r5_exposure_key(text, text)`. 기존 `learning_task_attempts` 변경 · 백필 없음.
 - 상세 · 검증 SQL · 복구: [R5_DB_APPROVAL_PACKAGE](./csat-learner/v62/R5_DB_APPROVAL_PACKAGE.md) §3–§5.
+
+## 라인아트 장면 스펙 — `book_lineart_specs` ([20261121160000](../supabase/migrations/20261121160000_book_lineart_specs.sql) · 작업 L · 2026-11-21 개발 DB 적용)
+- 열: `id` uuid PK · `book_id` → `library_books(id)` on delete cascade · `chapter_idx` int ≥1 · `version` int ≥1 · `status` draft|published|archived · `spec` jsonb(CHECK: object · `version`='1' · `lines` 배열) · `created_at`. UNIQUE `(book_id, chapter_idx, version)` · 부분 고유 인덱스 `book_lineart_specs_one_published`(장마다 발행본 하나).
+- RLS: `book_lineart_specs_read_published` — anon · authenticated 는 `status='published'` 행만 SELECT. 쓰기 정책 없음(service_role 만 · 시드는 MCP).
+- spec 계약: `packages/lineart/spec.schema.json` + `validateSpec`(장면에 없는 배우 · 알 수 없는 세트/동사/자세 거부 · `lines[].sentence` 증가). `lines[].sentence` = `library_chapters_master.sentence_offsets` 순번(DB 문장), `content_hash` = 장 본문 sha256 — 본문이 바뀌면 화면이 토글을 숨기고 API 는 409.
+- 시드(2026-11-21): A Study in Scarlet(`b7706416-…c310c`) 1장 v1 published — 10장면 · 30줄(DB 문장 2–31). 원본 `packages/lineart/specs/a-study-in-scarlet.ch1.json`.
+- 되돌리기: `_rollback_20261121160000_book_lineart_specs.sql`(drop table).
