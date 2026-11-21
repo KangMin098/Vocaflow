@@ -28,34 +28,18 @@ import fs from 'node:fs';
 
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
+import { loginFresh } from './utils/fresh-account';
 
 import { TAP_MIN, TAP_MIN_TEXT_WIDTH, describeOffender, scanTapTargets } from './utils/tap-target';
-
-const RUNTIME_USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password: process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? (() => { throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local (CI: 저장소 시크릿)') })(),
-};
 
 const STATE_PATH = 'playwright-auth/.auth-csat-atlas.json';
 
 /** 데스크톱 접힘 기준 — CLAUDE.md I8 이 정한 뷰포트. */
 const FOLD = { width: 1280, height: 900 };
 
+// 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
 async function loginRuntimeUser(page: Page) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    await page.goto('/login', { waitUntil: 'networkidle' });
-    await page.waitForTimeout(800);
-    await page.fill('input[type="email"]', RUNTIME_USER.email);
-    await page.fill('input[type="password"]', RUNTIME_USER.password);
-    await page.click('button[type="submit"]');
-    try {
-      await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 25_000 });
-      return;
-    } catch (e) {
-      if (attempt === 2) throw e;
-      await page.waitForTimeout(2_000);
-    }
-  }
+  await loginFresh(page, 'atlas');
 }
 
 async function axeViolations(page: Page) {
@@ -82,10 +66,6 @@ test.describe('기출 분석 — 허브·유형·계획', () => {
   test.beforeAll(async ({ browser }) => {
     // 미리 구운 세션이 있으면 로그인 폼을 거치지 않는다(사유는 `42-csat-item-map` 머리말).
     // ⚠️ 건너뛴 사실을 크게 남긴다 — 조용히 건너뛰면 로그인이 깨져도 이 스펙은 초록이다.
-    if (fs.existsSync(STATE_PATH)) {
-      console.log(`[45] 미리 구운 세션을 쓴다 (${STATE_PATH}) — 로그인 폼은 거치지 않았다`);
-      return;
-    }
     test.setTimeout(150_000);
     const page = await browser.newPage({ storageState: undefined });
     await loginRuntimeUser(page);

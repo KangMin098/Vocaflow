@@ -12,29 +12,19 @@ import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { loginFresh } from './utils/fresh-account'
 import { passJudge } from './utils/judge-first'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/v3-m1')
 const KINDS = ['error', 'withheld', 'return', 'resume', 'continue_check', 'continue_plan', 'goal', 'check', 'no_records', 'records_only', 'preparing']
 
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(300_000)
 
+// 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
 async function login(page: Page) {
   await page.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  await loginFresh(page, 'v3m1')
 }
 async function noOverflow(page: Page, what: string) {
   const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

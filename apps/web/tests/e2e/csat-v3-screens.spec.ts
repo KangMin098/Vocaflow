@@ -6,15 +6,8 @@
 import { writeFileSync, mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { expect, test, type BrowserContext } from '@playwright/test'
+import { freshAccount } from './utils/fresh-account'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const SHOTS = path.resolve('test-results-csat-learner/v3-screens')
 const SCENES = ['task', 'meaning', 'judgment', 'design', 'compare', 'principle', 'explain'] as const
 // 대표: 빈칸(전 장면) · 순서 · 삽입 · 어법 · 도표 · 3차 배치 표본(요지 · 심경)
@@ -42,12 +35,9 @@ test.beforeAll(async ({ browser }) => {
   const ctx = await browser.newContext()
   await ctx.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
   const page = await ctx.newPage()
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.waitForTimeout(800)
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  // 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
+  await ctx.addCookies((await freshAccount(browser, 'v3screens')).storageState.cookies)
+  await page.goto('/hub', { waitUntil: 'domcontentloaded', timeout: 120_000 })
   storage = await ctx.storageState()
   await ctx.close()
   mkdirSync(SHOTS, { recursive: true })

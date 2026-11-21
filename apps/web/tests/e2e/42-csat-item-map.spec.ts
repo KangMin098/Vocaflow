@@ -28,6 +28,7 @@ import path from 'node:path';
 
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
+import { loginFresh } from './utils/fresh-account';
 
 /** 앵커 수 1~5 각각, 모든 앵커가 문장 자리를 가진 평가원 문항 하나(회차 · 번호 순 첫 문항). 커밋된 skeleton-data 정본에서 센다 */
 function pickByAnchorCount(): (readonly [string, number])[] {
@@ -45,11 +46,6 @@ function pickByAnchorCount(): (readonly [string, number])[] {
   return [1, 2, 3, 4, 5].filter((n) => out.has(n)).map((n) => [out.get(n)!, n] as const)
 }
 
-const RUNTIME_USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password: process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? (() => { throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local (CI: 저장소 시크릿)') })(),
-};
-
 const STATE_PATH = 'playwright-auth/.auth-csat-item-map.json';
 
 /**
@@ -58,21 +54,9 @@ const STATE_PATH = 'playwright-auth/.auth-csat-item-map.json';
  */
 const ITEM_SLUG = 'M2309-42';
 
+// 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
 async function loginRuntimeUser(page: Page) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    await page.goto('/login', { waitUntil: 'networkidle' });
-    await page.waitForTimeout(800);
-    await page.fill('input[type="email"]', RUNTIME_USER.email);
-    await page.fill('input[type="password"]', RUNTIME_USER.password);
-    await page.click('button[type="submit"]');
-    try {
-      await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 25_000 });
-      return;
-    } catch (e) {
-      if (attempt === 2) throw e;
-      await page.waitForTimeout(2_000);
-    }
-  }
+  await loginFresh(page, 'map');
 }
 
 async function axeViolations(page: Page) {
@@ -106,10 +90,6 @@ test.describe('기출 문항 해설 — 지문 지도', () => {
     //
     // ⚠️ **건너뛴 사실을 크게 남긴다.** 조용히 건너뛰면 로그인이 깨져도 이 스펙은 초록이다.
     //    로그인 폼 자체의 회귀는 `20-auth-flows` 가 따로 본다 — 그쪽을 이 길로 검증하면 안 된다.
-    if (fs.existsSync(STATE_PATH)) {
-      console.log(`[42] 미리 구운 세션을 쓴다 (${STATE_PATH}) — 로그인 폼은 거치지 않았다`)
-      return
-    }
     // ⚠️ 훅 기본 제한은 **30초**인데 위 로그인은 2회 시도 × 25초라 **최대 50초+** 다.
     //    그래서 로그인이 조금만 느려도 훅이 먼저 죽고, 실패 메시지는 «beforeAll 시간 초과» 라
     //    **로그인이 문제인지 망이 문제인지 구별이 안 된다**(실측 2026-09-15: 망이 살아난 뒤에도
