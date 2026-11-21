@@ -1,0 +1,125 @@
+{
+  "reviewer": "rv-v3p-48",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2018#24~2023#25",
+      "verdict": "pass",
+      "content_hash": "6e0d923c8084a16e",
+      "codes": [],
+      "why": "전칭 진술·시점/집단별 최상급 진술 대응이 판독값과 맞다"
+    },
+    {
+      "pair_id": "2018#24~2021#25",
+      "verdict": "revise",
+      "content_hash": "b8a95b85110b07fb",
+      "codes": [
+        "P1"
+      ],
+      "why": "둘째 대응은 「두 해 모두 최저」(시점별 최상급)와 「2012년 대소가 2019년에 뒤집힘」(두 항목 대소 역전)으로 확인 조건이 다르다 — 둘째 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2018#28~2025#29",
+      "verdict": "pass",
+      "content_hash": "9881b6800db1c5dc",
+      "codes": [],
+      "why": "what 뒤 절의 목적어 자리가 비어 what 이 맞다는 같은 규칙이 두 원문에서 확인된다"
+    },
+    {
+      "pair_id": "2018#28~2021#29",
+      "verdict": "pass",
+      "content_hash": "eed4b0e974901a63",
+      "codes": [],
+      "why": "두 정답 모두 완전한 절 앞 what 을 여부의 whether 로 고쳐야 하는 같은 오류다"
+    },
+    {
+      "pair_id": "2018#45~2026#45",
+      "verdict": "revise",
+      "content_hash": "d55ae5ef6cf44971",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(숨겼다/처음부터 환영 — 원문과 정반대 서술)은 성립한다. 둘째 대응은 원문 문장을 그대로 옮긴 참 선지끼리라 판정 조건이 없다(같은 이유로 2019#45~M2106#45 는 not_applicable) — 둘째 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2017#45~2018#45",
+      "verdict": "revise",
+      "content_hash": "797ae0804dd7e318",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(외면했다/숨겼다)은 성립한다. 둘째 대응(피아노를 쳐 봄 · 태워 줌)은 원문 줄을 그대로 옮긴 참 선지끼리라 같은 설계를 보여 주지 않는다 — 삭제한다"
+    },
+    {
+      "pair_id": "2019#25~M2506#25",
+      "verdict": "revise",
+      "content_hash": "0df92dfc63eee0b9",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(앞 절 맞고 뒤 비교 방향 반대)은 좋다. 둘째 대응은 배수(3배 넘음)와 두 격차의 대소 비교로 계산 조건이 달라 「계산하면 성립」 외의 공통점이 없다 — 둘째 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2018#24~2019#25",
+      "verdict": "revise",
+      "content_hash": "fe0bc0b244980784",
+      "codes": [
+        "P1"
+      ],
+      "why": "두 대응 모두 확인 조건이 다르다 — 「모두 증가」(전칭 방향) 대 「3배 넘음」(배수), 「1위→2위」(한 항목 순위 변화) 대 「상위 셋 중 Taiwan 만 남음」(목록 포함 여부). 같은 설계를 보여 주지 않으므로 not_applicable 로 바꾸거나 같은 진술 구조끼리 다시 짝짓는다"
+    },
+    {
+      "pair_id": "2016#28~2019#29",
+      "verdict": "pass",
+      "content_hash": "ae172bfd9c6a6af2",
+      "codes": [],
+      "why": "tossed·carved 는 수동 관계 과거분사, their·those 는 복수 지시 대상에 맞춘 형태로 각각 같은 규칙이다"
+    },
+    {
+      "pair_id": "2019#29~M2606#29",
+      "verdict": "pass",
+      "content_hash": "e0c996100ca367ec",
+      "codes": [],
+      "why": "수동 분사 대응과 바로 앞 명사가 아닌 핵심 명사(pile, Changes)에 수를 맞춘 대응이 원문과 맞다"
+    },
+    {
+      "pair_id": "2019#45~M2106#45",
+      "verdict": "pass",
+      "content_hash": "207253a625994c12",
+      "codes": [],
+      "why": "not_applicable 이유가 맞다 — 계속 잡은 행동의 부정 첨가와 light→「무거웠다」 반의어 치환은 변형 방식이 다르다"
+    },
+    {
+      "pair_id": "2019#45~M2509#45",
+      "verdict": "pass",
+      "content_hash": "6410a3cc2de75f02",
+      "codes": [],
+      "why": "두 정답 모두 원문 극성(긍정/부정)을 뒤집은 같은 변형이며 방향 차이를 limitation 이 밝힌다"
+    },
+    {
+      "pair_id": "2020#25~M2506#25",
+      "verdict": "revise",
+      "content_hash": "e8104d3a09e68b17",
+      "codes": [
+        "P1"
+      ],
+      "why": "둘째 대응(36%·5% 대 Spain 58%)은 판독값을 그대로 옮긴 참 선지끼리라 같은 설계가 없고, 오른쪽 ①은 최대 판정까지 포함해 조건도 다르다 — 둘째 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2020#25~M2209#25",
+      "verdict": "pass",
+      "content_hash": "2a6e4c72b7ad0d57",
+      "codes": [],
+      "why": "여러 칸에 기준을 거는 같은 겉모양의 진술이 왼쪽은 모든 칸 충족(참), 오른쪽은 Virginia 120% 한 칸 위반(거짓)으로 판정이 실제로 갈려 contrast 가 맞다"
+    },
+    {
+      "pair_id": "2020#29~2023#29",
+      "verdict": "revise",
+      "content_hash": "1fc6b318087ac2c6",
+      "codes": [
+        "P6"
+      ],
+      "why": "not_applicable 이 아니다 — 왼쪽 정답 ④ inhabited(목적어 their world 를 취해 능동 inhabiting 이어야 함)와 오른쪽 ③ associated(meanings 가 연관되는 쪽이라 수동이 맞음)는 「명사 뒤 분사의 능동·수동 판정」이라는 같은 규칙에서 판정이 갈리는 contrast 대응이 성립한다"
+    }
+  ]
+}

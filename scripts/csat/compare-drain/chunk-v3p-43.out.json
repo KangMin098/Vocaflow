@@ -117,7 +117,7 @@
     {
       "pair_id": "2018#27~2020#27",
       "status": "ok",
-      "kind": "contrast",
+      "kind": "same_structure",
       "left": {
         "id": "2018#27",
         "units_hash": "c30cbf9c6b2d9235",
@@ -128,7 +128,7 @@
         "units_hash": "d08efc3bb375ddfc",
         "inquiry_hash": "e8488ea10043798c"
       },
-      "focus": "원문의 only 표지는 선지가 그 한정 범위 안에 있으면 맞고, 범위를 넘으면 틀린다.",
+      "focus": "원문의 한 항목 값을 다른 값으로 바꾼 선지는 두 문항에서 같은 방식으로 원문과 어긋난다.",
       "mappings": [
         {
           "left": {
@@ -144,25 +144,17 @@
               3
             ],
             "choices": [
-              2
+              3
             ]
           },
-          "relation": "왼쪽 「두 개 코스」는 only one 의 범위를 넘고 오른쪽 「주민들만」은 residents only 와 같은 폭이다"
+          "relation": "왼쪽 「두 개의 코스를 선택」은 only one 의 수량을, 오른쪽 「직접 방문하여 제출」은 by email 의 수단을 다른 값으로 바꾼 값 치환 선지다"
         }
       ],
-      "shared_conditions": [],
-      "decisive_differences": [
-        {
-          "text": "only 한정이 있는 줄에서 선지가 그 범위 안이면 맞고(오른쪽 2번) 범위 밖이면 틀린다(왼쪽 3번)",
-          "left_sentences": [
-            2
-          ],
-          "right_sentences": [
-            3
-          ]
-        }
+      "shared_conditions": [
+        "원문이 정한 값 한 성분을 다른 값으로 바꾼 선지는 원문과 어긋난다"
       ],
-      "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 정답 방향이 서로 반대다. 이 비교는 only 한정 범위 대조에 한정된다."
+      "decisive_differences": [],
+      "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 정답 방향이 반대다. 바뀐 값의 종류(수량 대 수단)가 다르며 이 비교는 값 치환 선지에 한정된다."
     },
     {
       "pair_id": "2021#27~M2609#28",
@@ -572,7 +564,7 @@
     {
       "pair_id": "2023#27~2026#28",
       "status": "ok",
-      "kind": "contrast",
+      "kind": "same_structure",
       "left": {
         "id": "2023#27",
         "units_hash": "d1d70c1f7040d029",
@@ -583,15 +575,15 @@
         "units_hash": "9feee04dcf54fe88",
         "inquiry_hash": "3d8d8fb4cfc29dda"
       },
-      "focus": "원문의 포괄 표지(every day · All)와 같은 폭의 선지는 맞고, 일부·특정 때로 좁힌 선지는 틀린다.",
+      "focus": "원문의 전칭 범위(every day · All)를 일부 때·일부 대상으로 좁힌 선지는 두 문항에서 같은 방식으로 틀린다.",
       "mappings": [
         {
           "left": {
             "sentences": [
-              4
+              3
             ],
             "choices": [
-              4
+              2
             ]
           },
           "right": {
@@ -602,22 +594,14 @@
               1
             ]
           },
-          "relation": "왼쪽 「모든 야외 활동」은 All outdoor ... as usual 과 같은 폭이고 오른쪽 「일부 지점」은 All branches 를 일부로 좁힌다"
+          "relation": "왼쪽 「주말에만」은 every day 를, 오른쪽 「일부 지점」은 All branches 를 좁혀 원문 범위보다 작게 말한다"
         }
       ],
-      "shared_conditions": [],
-      "decisive_differences": [
-        {
-          "text": "왼쪽 선지는 원문 All 과 같은 범위로 말해 맞고 오른쪽 선지는 같은 All 을 일부로 좁혀 틀린다",
-          "left_sentences": [
-            4
-          ],
-          "right_sentences": [
-            3
-          ]
-        }
+      "shared_conditions": [
+        "원문이 전체로 말한 범위를 일부로 좁힌 선지는 원문과 어긋난다"
       ],
-      "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 정답 방향이 서로 반대다. 이 비교는 포괄 표지 대조에 한정된다."
+      "decisive_differences": [],
+      "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽에서는 이 선지가 정답이고 오른쪽에서는 오답이다. 좁혀진 대상(시간 대 장소)이 다르며 이 비교는 범위 좁히기 선지에 한정된다."
     },
     {
       "pair_id": "2023#27~M2006#28",

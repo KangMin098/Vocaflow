@@ -1,0 +1,117 @@
+{
+  "reviewer": "rv-v3p-47",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2015#28~M2106#29",
+      "verdict": "pass",
+      "content_hash": "e744485afa6085b6",
+      "codes": [],
+      "why": "meaning·depending 모두 절의 주어 뒤 정동사 자리에 -ing 가 와서 틀린 같은 오류다"
+    },
+    {
+      "pair_id": "2015#45~M2609#45",
+      "verdict": "pass",
+      "content_hash": "e7c5dea043374335",
+      "codes": [],
+      "why": "not_applicable 이유가 맞다 — passed→「불합격」은 반의어 치환, hit a home run→「치지 못했다」는 부정어 첨가로 변형 방식이 다르다"
+    },
+    {
+      "pair_id": "2015#45~M2206#45",
+      "verdict": "pass",
+      "content_hash": "3f673defbf80d6b8",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2016#24~2021#25",
+      "verdict": "pass",
+      "content_hash": "dd479239bfc7c440",
+      "codes": [],
+      "why": "모든 항목 비교 진술, 두 부분 진술 대응이 판독값과 맞다"
+    },
+    {
+      "pair_id": "2016#24~M2706#25",
+      "verdict": "pass",
+      "content_hash": "eec778c798c192a6",
+      "codes": [],
+      "why": "두 정답이 모두 실제 극값 위치와 어긋난 최소·최저 진술이라 거짓↔거짓 같은 규칙이다"
+    },
+    {
+      "pair_id": "2015#28~2016#28",
+      "verdict": "pass",
+      "content_hash": "8a7285c7d82a4f7d",
+      "codes": [],
+      "why": "meaning·causing 모두 주어 뒤 정동사 부재로 틀린 같은 오류다"
+    },
+    {
+      "pair_id": "2016#28~M2606#29",
+      "verdict": "pass",
+      "content_hash": "ea63935d6560bb2e",
+      "codes": [],
+      "why": "tossed·distanced 모두 명사 뒤 수동 과거분사로 같은 규칙이다"
+    },
+    {
+      "pair_id": "2016#45~M2409#45",
+      "verdict": "pass",
+      "content_hash": "c56628cf4a42eaca",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2016#45~M2109#45",
+      "verdict": "pass",
+      "content_hash": "519d78ff5b259e1a",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2017#24~M2606#25",
+      "verdict": "pass",
+      "content_hash": "c1a87fdf83f3db3e",
+      "codes": [],
+      "why": "각 집단·해 최대 진술과 기준값 미만 진술 대응이 판독값과 맞다"
+    },
+    {
+      "pair_id": "2017#24~M2406#25",
+      "verdict": "revise",
+      "content_hash": "e6130497a4f0e34c",
+      "codes": [
+        "P1"
+      ],
+      "why": "둘째 대응(5%·28% 대 34.2%)은 「수치를 그대로 읽어 옮김」뿐이라 같은 설계를 보여 주지 않는다 — 둘째 대응을 삭제하고 기준값 미만/초과 대응만 남긴다"
+    },
+    {
+      "pair_id": "2017#28~2023#29",
+      "verdict": "revise",
+      "content_hash": "f63f1d26d7e8c6ca",
+      "codes": [
+        "P1"
+      ],
+      "why": "왼쪽 ② depressed 는 patients 앞에서 chronically ill 과 병렬된 형용사적 전치 수식이지 「앞 명사를 뒤에서 꾸미는」 분사가 아니며, 감정 형용사라 능동·수동 판정 대상도 아니다. focus·relation 이 원문과 맞지 않는다 — 대응을 삭제하고 not_applicable 로 바꾸거나 다른 수동 분사 선지를 찾는다"
+    },
+    {
+      "pair_id": "2017#28~M2309#29",
+      "verdict": "revise",
+      "content_hash": "9da43351775167ab",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응은 what(선행사 없음, 보어 자리 채움)과 that(선행사 gray areas 를 받는 주격 관계대명사)으로, 두 낱말을 가르는 조건(선행사 유무)이 정반대인데 같은 규칙으로 묶었다 — 첫 대응을 삭제하고 수동태 대응(are used · be evaluated)만 남긴다"
+    },
+    {
+      "pair_id": "2017#45~2025#45",
+      "verdict": "pass",
+      "content_hash": "49fd3676a727d98e",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2017#45~2021#45",
+      "verdict": "pass",
+      "content_hash": "6811607681df203f",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    }
+  ]
+}
