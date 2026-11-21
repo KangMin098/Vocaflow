@@ -47,6 +47,7 @@ createRoot(document.getElementById('root')).render(composed
       h('p', { id: 'after' }, '낱말 미리보기')))
 window.__ready = true`
 const NEXT_STUBS: Record<string, string> = {
+  navigation: `export function useRouter() { return { push() {} } } export function usePathname() { return '/library/vocab' }`,
   link: `import { createElement } from 'react'
     export default function Link({ href, prefetch, ...p }) { return createElement('a', { href: typeof href === 'string' ? href : '#', ...p }) }`,
   image: `import { createElement } from 'react'
@@ -77,6 +78,7 @@ async function build(css: string): Promise<string> {
     plugins: [{
       name: 'alias',
       setup(b) {
+        b.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: 'navigation', namespace: 'next-stub' }))
         b.onResolve({ filter: /^next\/link$/ }, () => ({ path: 'link', namespace: 'next-stub' }))
         b.onResolve({ filter: /^next\/image$/ }, () => ({ path: 'image', namespace: 'next-stub' }))
         b.onLoad({ filter: /.*/, namespace: 'next-stub' }, (a) => ({ contents: NEXT_STUBS[a.path], loader: 'jsx', resolveDir: WEB }))
