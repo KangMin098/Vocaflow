@@ -10,7 +10,7 @@ import { GoalReachScreen } from '@/components/csat/goal/GoalReachScreen'
 import { learnerSession } from '@/lib/csat/diagnosis/learner'
 import { loadShortChecksView } from '@/lib/csat/map/v5/check-server'
 import { isV5, kice3Only } from '@/lib/csat/map/v5/engine'
-import { bankClient, loadBankView } from '@/lib/csat/map/v5/bank-server'
+import { bankClient, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
 import { EXAM_KIND_LABEL, examKind, examYear } from '@/lib/csat/map/v5/input-only'
 import { basicsImpactOf, goalNow, loadGoalReachView } from '@/lib/csat/map/v5/server'
 import { railExams } from '@/lib/csat/rail-data'
@@ -31,8 +31,8 @@ export default async function GoalReachPage() {
     const now = goalNow()
     const bankDb = await bankClient()
     const { view, data } = await loadGoalReachView(db, userId, now, undefined, labels, bankDb)
-    // 교재 은행(S25) — 칸마다 고를 수 있는 교재 · 이번 주에 할 것. 교재가 없으면 화면은 지금과 같다
-    const bank = view.stage === 'ready' ? await loadBankView(bankDb, data.basis.current ?? 'kice3', view) : null
+    // 교재 은행(S25) — 칸마다 고를 수 있는 교재 · 이번 주에 할 것. 교재가 없으면 화면은 지금과 같다 · 읽기가 실패하면 교재 자리만 「다시 불러오기」(S51)
+    const bank = view.stage === 'ready' ? await loadBankViewSafe(bankDb, data.basis.current ?? 'kice3', view) : null
     // 짧은 확인(2층 근거 도구)은 지도 화면 한 벌과 따로 읽는다 — 그 결과는 칸 상태 · 채울 칸 · 전망에 들어가지 않는다
     const checks = await loadShortChecksView(db, userId, now, data.basis.current ?? 'kice3')
     // 입력할 수 있는 회차 — 정답 · 문항 정보가 DB 에 있는 것. 종류 → 최근 학년도 순
@@ -51,6 +51,6 @@ export default async function GoalReachPage() {
     </>)
   } catch (e) {
     console.error('[csat-goal]', e)
-    return <main className="break-keep p-6" role="alert"><h1>기록을 불러오지 못했어요</h1><p className="mt-3">저장된 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p></main>
+    return <main className="break-keep p-6" role="alert"><h1>기록을 불러오지 못했어요</h1><p className="mt-3">저장된 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p><a href="/csat/goal" className="mt-3 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="goal-reload">다시 불러오기</a></main>
   }
 }

@@ -45,6 +45,8 @@ export interface Gap {
   minimumMet: boolean
   /** 최소선에서 뺀 「응답지로 확인할 수 없는 칸」(LONG_B 3단계 · reach rule judgeable 일 때만 · 없으면 키도 없다) */
   unjudgeable?: CellId[]
+  /** judgeable3(skipBelow) 가 최소선에서 뺀 「지금 창 문항이 적은 자료 부족」 칸(B-W26 · 표시만 · skipBelow 규칙일 때만 키가 있다) */
+  reachSkipped?: CellId[]
 }
 
 /** 확인할 칸 — 자료 부족 · 안정(문항 적음) */
@@ -66,7 +68,10 @@ export function stepGrades(currentGrade: Grade | null, targetGrade: Grade): Grad
  */
 export interface ReachCheck { fewFull?: boolean; windowFull?: boolean; longMap?: CellMap | null
   /** 긴 창으로도 문항이 MIN_ITEMS 미만인 칸을 최소선에서 뺀다(그 칸은 unjudgeable 로 따로 돌려준다) */
-  skipUnjudgeable?: boolean }
+  skipUnjudgeable?: boolean
+  /** judgeable3(지시판 B 3번 · 안 C1): 창이 덜 찼어도 stable_few 를 채운 것으로 · 지금 창 문항이 skipBelow 미만인 「부족」 칸은 최소선에서 뺀다 */
+  fewAny?: boolean
+  skipBelow?: number }
 export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | null, basis: Basis = 'kice3', reach: ReachCheck = {}): Gap {
   const taken = new Set<CellId>()
   const steps: GapStep[] = stepGrades(currentGrade, targetGrade).map((grade) => {
@@ -88,16 +93,20 @@ export function gapOf(map: CellMap, targetGrade: Grade, currentGrade: Grade | nu
 }
 
 /** 최소선(LONG_B 3단계 규칙 포함) — 규칙이 없으면 지금 정본 그대로(딱 맞춘 판 칸이 모두 stable) */
-function minimumOf(map: CellMap, exact: CellId[], reach: ReachCheck): { minimumMet: boolean; unjudgeable?: CellId[] } {
-  const skip = reach.skipUnjudgeable && reach.windowFull && reach.longMap ? exact.filter((c) => statusOf(map, c).state === 'insufficient' && statusOf(reach.longMap!, c).n < MIN_ITEMS) : []
+function minimumOf(map: CellMap, exact: CellId[], reach: ReachCheck): { minimumMet: boolean; unjudgeable?: CellId[]; reachSkipped?: CellId[] } {
+  const skip = reach.skipBelow !== undefined
+    ? exact.filter((c) => statusOf(map, c).state === 'insufficient' && statusOf(map, c).n < reach.skipBelow!)
+    : reach.skipUnjudgeable && reach.windowFull && reach.longMap ? exact.filter((c) => statusOf(map, c).state === 'insufficient' && statusOf(reach.longMap!, c).n < MIN_ITEMS) : []
   const judged = exact.filter((c) => !skip.includes(c))
   const met = (c: CellId) => {
     const st = statusOf(map, c).state
     if (st === 'stable') return true
     if (reach.fewFull && reach.windowFull && st === 'stable_few') return true
+    if (reach.fewAny && st === 'stable_few') return true
     return reach.longMap ? statusOf(reach.longMap, c).state === 'stable' : false
   }
   const minimumMet = judged.length > 0 && judged.every(met) && (skip.length === 0 || judged.some((c) => statusOf(map, c).state === 'stable'))
+  if (reach.skipBelow !== undefined) return { minimumMet, reachSkipped: skip }
   return reach.skipUnjudgeable ? { minimumMet, unjudgeable: skip } : { minimumMet }
 }
 

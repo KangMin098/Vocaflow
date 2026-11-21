@@ -29,7 +29,7 @@ import {
 } from './work-f-helpers'
 
 const PHASE = process.env.WORKF_PHASE
-type Basis = 'g1' | 'kice3'
+type Basis = 'g1' | 'g2' | 'kice3'
 interface Cfg {
   basis: Basis
   label: string
@@ -41,6 +41,8 @@ interface Cfg {
 const CFG: Record<Basis, Cfg> = {
   kice3: { basis: 'kice3', label: '고3 · 수능', grade: 1, first: { exam: '2024', wrong: [20, 22, 23, 24, 31, 32, 36, 37] }, second: { exam: '2025', wrong: [29, 30, 39] } },
   g1: { basis: 'g1', label: '고1 학력평가', grade: 2, first: { exam: 'H2603G1', wrong: [20, 21, 22, 23, 24, 31, 32, 36, 37, 38] }, second: { exam: 'H2609G1', wrong: [29, 30, 39] } },
+  // 고2 — 고1 걷기 그대로(같은 목표 등급 · 같은 틀린 번호). 두 번째 응답지는 정답을 가진 H2509G2(H2609G2 정답은 e2e 에 없다)
+  g2: { basis: 'g2', label: '고2 학력평가', grade: 2, first: { exam: 'H2603G2', wrong: [20, 21, 22, 23, 24, 31, 32, 36, 37, 38] }, second: { exam: 'H2509G2', wrong: [29, 30, 39] } },
 }
 
 test.describe.configure({ mode: 'default' }) // 한 테스트의 실패(소프트 확인 포함)가 다른 테스트를 건너뛰게 하지 않는다 — 워커는 하나라 차례로 돈다
@@ -77,7 +79,7 @@ async function sheetBulk(page: Page, exam: string, takenAt: string, answers: str
 test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
   test.skip(PHASE !== 'p1', 'WORKF_PHASE=p1 로 시계를 옮긴 서버에서만 돈다(건너뜀은 통과가 아니다)')
 
-  for (const basis of ['kice3', 'g1'] as const) {
+  for (const basis of ['kice3', 'g1', 'g2'] as const) {
     const cfg = CFG[basis]
     const L = `B-2 ${cfg.label}`
     test(`${L} — 기준 → 목표 → 응답지 → 채울 칸 → 계획(교재) → 이번 주에 할 것 → 꼭지 완료`, async ({ browser }) => {
@@ -109,7 +111,7 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
       await check(L, '2 목표 저장', async () => { await expect(page.getByTestId('stage-need-record')).toBeVisible() })
       await check(L, '2 응답지 전 빈 상태가 무엇을 넣을지 말한다', async () => {
         await expect(page.getByTestId('stage-need-record')).toContainText('응답지')
-        if (basis === 'g1') expect(await page.getByTestId('starter-exam').count()).toBeGreaterThan(0)
+        if (basis !== 'kice3') expect(await page.getByTestId('starter-exam').count()).toBeGreaterThan(0)
       })
 
       // 3 응답지 — 서버 시계(실제−15일)보다 닷새 앞에 본 시험
@@ -142,7 +144,10 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
       console.log(`[work-f] ${L} 계획 줄 ${cells.join(' ')} · 교재 있는 칸 ${state.bankCell} · 없는 칸 ${state.noBankCell}`)
       await check(L, '5 교재 은행에 맞는 교재가 없는 칸이 그 사실을 말한다', async () => {
         expect(state.noBankCell, '교재가 없는 계획 줄이 없다(이 응답지로는 확인 못 함)').not.toBeNull()
-        await expect(page.locator(`[data-testid="plan-line"][data-cell="${state.noBankCell}"]`)).toContainText('앱 밖에서(교재는 준비 중)')
+        // 계획 줄의 교재 자리는 `plan-no-offer-<칸>` 에 noOfferSays 의 말(「…교재… 앱 밖에서 …」)을 둔다(옛 「앱 밖에서(교재는 준비 중)」 문구는 없어졌다)
+        const says = page.getByTestId(`plan-no-offer-${state.noBankCell}`)
+        await expect(says).toContainText('교재')
+        await expect(says).toContainText('앱 밖에서')
       })
       const okBank = await check(L, '5 채울 칸에 맞는 열린 교재가 계획 줄에 나온다', async () => { expect(state.bankCell, `계획 줄 ${cells.join(' ')} 어디에도 교재가 없다`).not.toBeNull() })
       if (okBank) {
@@ -155,7 +160,8 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
         const material = page.getByTestId(`plan-material-${cell}`)
         state.productId = await material.getByTestId('bank-offer').first().getAttribute('data-product')
         await check(L, '5 교재 줄의 한계 표기(추정 · AI 검수)', async () => {
-          await expect(material.getByTestId('bank-note')).toContainText('AI 검수만 거쳤어요')
+          // 한계 표기는 교재마다 `bank-fit-says`(fitSays — 맞춤 · 이웃 · 띠 말 + AI 검수)에 있다(옛 `bank-note` 자리는 없어졌다)
+          await expect(material.getByTestId('bank-fit-says').first()).toContainText('AI 검수만 거쳤어요')
         })
         await material.getByTestId(`plan-product-add-${cell}`).first().click()
         await page.getByTestId(`plan-lessons-${cell}`).selectOption('2')
@@ -311,12 +317,12 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
     await page.getByTestId('sheet-bulk').fill(KEYS['2025'])
     await page.getByTestId('sheet-bulk-fill').click()
     await page.getByTestId('sheet-save').click()
-    await check(L, '내일 날짜의 응답지 — 날짜가 틀렸다고 말한다(E2E-B-3)', async () => {
-      const err = page.getByTestId('goal-error')
+    await check(L, '내일 날짜의 응답지 — 날짜가 틀렸다고 말한다(E2E-B-3)', async () => { // S53: 응답지 저장 실패는 저장 단추 옆(sheet-error)에서 말한다
+      const err = page.getByTestId('sheet-error')
       await expect(err).toBeVisible({ timeout: 30_000 })
       await expect(err).toContainText(/날짜|미래|오늘/)
     })
-    record(L, '(참고) 내일 날짜에 화면이 한 말', true, ((await page.getByTestId('goal-error').textContent().catch(() => '')) ?? '').trim().slice(0, 160))
+    record(L, '(참고) 내일 날짜에 화면이 한 말', true, ((await page.getByTestId('sheet-error').textContent().catch(() => '')) ?? '').trim().slice(0, 160))
     await check(L, '내일 날짜의 응답지는 저장되지 않는다', async () => {
       await page.reload({ waitUntil: 'load' })
       await page.getByTestId('goal-reach').waitFor({ timeout: 180_000 })
@@ -340,7 +346,7 @@ test.describe('B-2 1단계(서버 시계를 15일 앞에 둔 서버)', () => {
 test.describe('B-2 2단계(실제 시각의 서버)', () => {
   test.skip(PHASE !== 'p2', 'WORKF_PHASE=p2 로 실제 시각 서버에서만 돈다(건너뜀은 통과가 아니다)')
 
-  for (const basis of ['kice3', 'g1'] as const) {
+  for (const basis of ['kice3', 'g1', 'g2'] as const) {
     const cfg = CFG[basis]
     const L = `B-2 ${cfg.label}`
     test(`${L} — 2주 점검 → 두 번째 응답지 → 달라진 지도`, async ({ browser }) => {

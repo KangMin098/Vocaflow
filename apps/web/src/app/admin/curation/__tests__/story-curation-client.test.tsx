@@ -25,6 +25,7 @@ const actions = vi.hoisted(() => ({
 const search = vi.hoisted(() => ({ value: 'line=story' }))
 
 vi.mock('@/app/admin/curation/story-actions', () => actions)
+vi.mock('@/app/admin/curation/redesign-actions', () => ({ arrangeStorySeriesAction: vi.fn(), storeStoryMeasurementAction: vi.fn(), measureStoryVersionAction: vi.fn() }))
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(search.value) }))
 
 import {

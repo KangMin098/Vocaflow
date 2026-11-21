@@ -10,6 +10,7 @@
 //   POST { action: 'keep_plan' }                                 채울 칸이 바뀌었지만 지금 계획 그대로 둔다
 //   POST { action: 'done', cell, done }                         이번 주 계획 줄의 「한 것 표시」
 //   POST { action: 'after_check', clientKey, cell, dueOn, kind, method? }   2주 점검에서 고른 것
+//   POST { action: 'after_check_keep_all', clientKey }                    2주 점검 — 모으는 중인 칸을 모두 「같은 방법으로 이어 가기」(요청 하나 · 대상은 서버가 고른다)
 //   POST { action: 'check_start', tool: 'vocab_check' | 'speed_check' }     짧은 확인 — 낼 묶음(정답 없는 투영 · 아직 하지 않은 묶음이 먼저)
 //   POST { action: 'check_submit', clientKey, tool: 'vocab_check', setId, cell?, answers: { [문항 id]: 0~4 } }   0 = 「모르겠어요」. 서버가 채점 · 계산 · 저장
 //   POST { action: 'check_submit', clientKey, tool: 'speed_check', setId, cell?, passages: [{ ref, seconds, statements: (true|false|null)[], away }] }
@@ -32,17 +33,17 @@ import { loadCurrentBasis } from '@/lib/csat/map/v5/load'
 import { failure, learnerContext, readJson } from '@/lib/csat/diagnosis/route-helpers'
 import { CheckInputError, loadShortChecksView, skipCheck, startCheck, submitCheck } from '@/lib/csat/map/v5/check-server'
 import { isV5 } from '@/lib/csat/map/v5/engine'
-import { BankInputError, bankClient, lessonFinish, lessonGrade, lessonStart, loadBankView } from '@/lib/csat/map/v5/bank-server'
+import { BankInputError, bankClient, lessonFinish, lessonGrade, lessonStart, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { Basis } from '@/lib/csat/map/v5/definition'
-import { basicsImpactOf, chooseAfterCheck, chooseBasis, chooseCheckMethod, precheckSheet, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
+import { basicsImpactOf, chooseAfterCheck, chooseBasis, keepAllCollecting, chooseCheckMethod, precheckSheet, saveBasisGoal, GoalReachClosedError, GoalReachInputError, goalNow, keepPlan, loadGoalReachView, markDone, placeCheck, savePlan, saveRecordMeta, saveScoreRecord } from '@/lib/csat/map/v5/server'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-/** 화면의 교재 부분 — 계획 단계에서만 읽는다 */
+/** 화면의 교재 부분 — 계획 단계에서만 읽는다. 교재 읽기만 실패하면 저장 · 목표 응답은 그대로 내고 교재는 failed 로(S51 · 저장은 이미 끝났다) */
 async function bankOf(view: GoalReachView | undefined, basis: Basis) {
-  return view?.stage === 'ready' ? loadBankView(await bankClient(), basis, view) : null
+  return view?.stage === 'ready' ? loadBankViewSafe(await bankClient(), basis, view) : null
 }
 const needSession = async () => { const db = await bankClient(); if (!db) throw new BankInputError('로그인 정보를 확인하지 못했어요'); return db }
 
@@ -79,6 +80,7 @@ export async function POST(req: Request) {
       case 'keep_plan': return NextResponse.json(await keepPlan(ctx.db, ctx.userId, now))
       case 'done': return NextResponse.json(await markDone(ctx.db, ctx.userId, body, now))
       case 'after_check': return NextResponse.json(await chooseAfterCheck(ctx.db, ctx.userId, body, now))
+      case 'after_check_keep_all': return NextResponse.json(await keepAllCollecting(ctx.db, ctx.userId, body, now))
       // 짧은 확인은 지금 고른 기준의 값에 견준다(트랙 A 의 기준별 값) — 기준은 서버가 읽는다(화면이 보낸 값을 쓰지 않는다)
       case 'check_start': return NextResponse.json(await startCheck(ctx.db, ctx.userId, body, await loadCurrentBasis(ctx.db, ctx.userId)), { headers: { 'cache-control': 'no-store' } })
       case 'check_submit': return NextResponse.json(await submitCheck(ctx.db, ctx.userId, body, now, await loadCurrentBasis(ctx.db, ctx.userId)))

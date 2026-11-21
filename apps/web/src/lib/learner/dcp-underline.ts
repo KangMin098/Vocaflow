@@ -13,7 +13,8 @@
 //   그 전까지 `PLAYABLE_DCP_TYPES` 에 넣지 않고, 격리 개발 화면(/dev/vocab-practice)에서 합성 문항으로만 돌린다.
 // ⚠️ 화면에서 풀 수 있다는 사실은 공급 자격이 아니다 — 지도 연습(guided_practice) 후보일 뿐, 독립 확인 · 전이 평가가 아니다.
 
-export const UNDERLINE_CHOICE_DCP_TYPES = ['vocab_choice'] as const
+// 어법 `grammar_choice`(수능 29번 꼴 · 2026-11-21 B②) — 교재 은행 꼭지만 채점한다(bank_grade_item 의 밑줄 분기 확장 · 초안 _f/B_GRAMMAR_READY.md).
+export const UNDERLINE_CHOICE_DCP_TYPES = ['vocab_choice', 'grammar_choice'] as const
 export type UnderlineChoiceDcpType = (typeof UNDERLINE_CHOICE_DCP_TYPES)[number]
 
 export function isUnderlineChoiceDcpType(type: unknown): type is UnderlineChoiceDcpType {
@@ -40,6 +41,7 @@ export interface DcpUnderlinePayload {
 
 const STEM: Record<UnderlineChoiceDcpType, string> = {
   vocab_choice: '밑줄 친 낱말 중 문맥상 쓰임이 적절하지 않은 것은?',
+  grammar_choice: '다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?',
 }
 
 /** 낱말이 문장 안에 실제로 있는가(대소문자 무시 · 단어 경계) */

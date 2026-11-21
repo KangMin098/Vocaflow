@@ -151,7 +151,7 @@ export interface CatalogGrouping {
   orphanHistory: StoryProgressRow[]
 }
 
-const KIND_ORDER: Record<StoryKind, number> = { story_edition: 0, easy_reader: 1 }
+const KIND_ORDER: Record<StoryKind, number> = { story_edition: 1, easy_reader: 0 }
 
 /** 발행본을 작품(workKey)별로, 그 안에서 편집 목표별로 묶는다. 처음 나온 순서를 지킨다. */
 export function groupCatalogByWork(
@@ -201,7 +201,13 @@ export function groupCatalogByWork(
     if (work) work.history.push(row)
     else orphanHistory.push(row)
   }
-  return { works: [...byWork.values()], orphanHistory }
+  const metadata = (key: string) => releases.find((r) => r.workKey === key)
+  const works = [...byWork.values()].sort((a, b) => {
+    const left = metadata(a.workKey)
+    const right = metadata(b.workKey)
+    return (left?.seriesKey ?? '~').localeCompare(right?.seriesKey ?? '~') || (left?.seriesPosition ?? 0) - (right?.seriesPosition ?? 0)
+  })
+  return { works, orphanHistory }
 }
 
 /** 작품 = 서로 다른 workKey 수 · 판본 = 서로 다른 발행본 수. */

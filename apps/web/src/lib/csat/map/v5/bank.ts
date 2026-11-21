@@ -19,12 +19,20 @@ export const FACTORY_TYPE: Readonly<Record<string, string>> = {
   // 꼭지 화면은 dcp-parse.parseBankItem(작업 A LONG_A 1)이 밑줄 문항으로 받고, 채점은 bank_grade_item 의 vocab_choice 분기(20261119060000 · 개발 DB 적용 판 20261118204159)가 한다
   content_match: 'R-FACT', vocab_choice: 'R-VOCAB',
   claim: 'R-CLAIM', main_point: 'R-GIST', topic: 'R-TOPIC', title: 'R-TITLE', summary: 'R-SUMMARY',
+  // 글의 순서 다섯 선지형(작업 A · 2026-11-20 · 마이그레이션 20261120200000_bank_order_choice) — 평가원 R-ORDER 와 같은 과제 R2.
+  // 단계는 유형 평균(R-ORDER D3)이 아니라 B 정본으로 R2-D1 · R2-D2 에 붙인다(FACTORY_TYPE_LEVELS). 'order' 보다 앞에 둬 R-ORDER 의 평가원 이름은 「순서」 로 남는다.
+  order_choice: 'R-ORDER',
+  // 지칭(교재 · 장문 43~45 꼴 long_reference · 2026-11-21 B) — DB 유형 이름은 long_reference('refer' 는 DB CHECK 에 없다).
+  // 평가원 장문 지칭은 X-REFER(R1) — 학평 · 평가원 칸 섞임에서 R1 칸 문항 대부분이 X-REFER 다(cell-type-mix.data.json).
+  long_reference: 'X-REFER',
+  // 어법 5밑줄(수능 29번 꼴 · 2026-11-21 B②) — DB 유형 이름은 grammar_choice('grammar' 는 DB CHECK 에 없다). 저장 꼴은 vocab_choice 와 같다(dcp-underline).
+  grammar_choice: 'R-GRAMMAR',
   order: 'R-ORDER', insert: 'R-INSERT', vocab: 'R-VOCAB', grammar: 'R-GRAMMAR', blank: 'R-BLANK', implication: 'R-IMPLY',
 }
 /** 화면에 쓰는 유형 이름 */
 export const FACTORY_TYPE_LABEL: Readonly<Record<string, string>> = {
-  purpose: '목적', mood: '심경', refer: '지칭', irrelevant: '무관한 문장', content_match: '내용 일치', vocab_choice: '어휘', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
-  summary: '요약', order: '순서', insert: '문장 넣기', vocab: '어휘', grammar: '어법', blank: '빈칸', implication: '함축',
+  purpose: '목적', mood: '심경', refer: '지칭', long_reference: '지칭', irrelevant: '무관한 문장', content_match: '내용 일치', vocab_choice: '어휘', grammar_choice: '어법', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
+  summary: '요약', order_choice: '글의 순서', order: '순서', insert: '문장 넣기', vocab: '어휘', grammar: '어법', blank: '빈칸', implication: '함축',
 }
 export const typeLabel = (t: string) => FACTORY_TYPE_LABEL[t] ?? t
 export const PASSAGE_BAND_LABEL: Readonly<Record<string, string>> = { below: '기준보다 쉬운 글', in: '기준 범위 안의 글', above: '기준보다 어려운 글' }
@@ -35,12 +43,25 @@ export const PASSAGE_BAND_LABEL: Readonly<Record<string, string>> = { below: '�
  */
 export interface TypeRule { basis: Basis; byBasis: true }
 const kiceLevelOf = (t: string, rule?: TypeRule | null) => (FACTORY_TYPE[t] ? (rule?.byBasis ? basisTypeMeanLevel(FACTORY_TYPE[t], rule.basis) : typeMeanLevel(FACTORY_TYPE[t], null)) : null)
+/** 유형 평균 단계 대신 정해 둔 칸 단계(B 정본) — 한 유형이 같은 과제의 여러 단계에 닿는다. 기준(basis)과 무관 */
+// 지칭 규격 판정(검수 세션 2026-11-21 20:45): 짧은 글 지칭(학평 단일 지문 꼴 · 밑줄 다섯) refer → R1-D1, 장문 지칭(수능 43~45 꼴) long_reference → R1-D2.
+// 장문 권이 열리기 전에는 refer 가 R1-D2 의 이웃 품목으로 잡힌다(가장 가까운 단계 1). 기준(고1 · 고2 · 고3)과 무관
+export const FACTORY_TYPE_LEVELS: Readonly<Record<string, readonly number[]>> = { order_choice: [1, 2], refer: [1], long_reference: [2] }
+/** 그 공장 유형이 닿는 단계들 */
+const levelsOfFactoryType = (t: string, rule?: TypeRule | null): readonly number[] => {
+  if (FACTORY_TYPE_LEVELS[t]) return FACTORY_TYPE_LEVELS[t]
+  const l = kiceLevelOf(t, rule)
+  return l === null ? [] : [l]
+}
+/** 칸 단계에 가장 가까운 그 유형의 단계(없으면 null) */
+const nearestLevel = (t: string, level: number, rule?: TypeRule | null): number | null =>
+  levelsOfFactoryType(t, rule).reduce<number | null>((best, l) => (best === null || Math.abs(l - level) < Math.abs(best - level) ? l : best), null)
 
 /** 그 칸에 닿는 공장 유형 — 과제가 같고 유형 평균 단계가 칸의 단계와 같은 것(정본 v5) */
 export function itemTypesForCell(cell: CellId, rule?: TypeRule | null): string[] {
   const p = parseCell(cell)
   if (!p) return []
-  return Object.entries(FACTORY_TYPE).filter(([t, kice]) => taskOfType(kice) === p.task && kiceLevelOf(t, rule) === p.level).map(([t]) => t)
+  return Object.entries(FACTORY_TYPE).filter(([t, kice]) => taskOfType(kice) === p.task && levelsOfFactoryType(t, rule).includes(p.level)).map(([t]) => t)
 }
 
 /** bank_products_for 의 한 행(꼬리표) */
@@ -154,20 +175,19 @@ export interface CellOffer extends BankOffer {
 /** 칸에 한 번에 보이는 교재 수 — 나머지는 「더 보기」 */
 export const OFFERS_SHOWN = 3
 
-const levelOfFactoryType = (t: string, rule?: TypeRule | null) => kiceLevelOf(t, rule)
 const taskOfFactoryType = (t: string) => (FACTORY_TYPE[t] ? taskOfType(FACTORY_TYPE[t]) : null)
 
 /** 그 칸 근처(같은 과제 · 한 단계 안)에 닿는 공장 유형 — 은행 조회에 넘긴다(정확 + 이웃) */
 export function itemTypesNearCell(cell: CellId, rule?: TypeRule | null): string[] {
   const p = parseCell(cell)
   if (!p) return []
-  return Object.keys(FACTORY_TYPE).filter((t) => { const l = levelOfFactoryType(t, rule); return taskOfFactoryType(t) === p.task && l !== null && Math.abs(l - p.level) <= 1 })
+  return Object.keys(FACTORY_TYPE).filter((t) => { const l = nearestLevel(t, p.level, rule); return taskOfFactoryType(t) === p.task && l !== null && Math.abs(l - p.level) <= 1 })
 }
 /** 한 단계 이웃 칸에만 닿는 유형(정확히 닿는 유형은 없다) — 0 일 때 「이 칸은 … 가운데 덜/더 틀리는 문항들」 */
 function neighbourTypes(cell: CellId, rule?: TypeRule | null): { easier: string[]; harder: string[] } {
   const p = parseCell(cell)
   if (!p) return { easier: [], harder: [] }
-  const at = (d: number) => Object.keys(FACTORY_TYPE).filter((t) => taskOfFactoryType(t) === p.task && levelOfFactoryType(t, rule) === p.level + d)
+  const at = (d: number) => Object.keys(FACTORY_TYPE).filter((t) => taskOfFactoryType(t) === p.task && nearestLevel(t, p.level, rule) === p.level + d)
   return { easier: at(-1), harder: at(1) }
 }
 
@@ -178,7 +198,7 @@ export function fitOf(o: Pick<BankOffer, 'basis' | 'mapTask' | 'itemTypes'>, bas
   const rule: TypeRule | null = byBasis ? { basis, byBasis } : null
   const diffs: number[] = []
   for (const t of o.itemTypes) {
-    const l = levelOfFactoryType(t, rule)
+    const l = nearestLevel(t, p.level, rule)
     if (l === null || taskOfFactoryType(t) !== p.task) return null
     diffs.push(l - p.level)
   }
@@ -215,18 +235,27 @@ export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, fi
 }
 
 const typeList = (types: string[]) => [...new Set(types.map(typeLabel))].join(' · ') // 이름으로 거른다 — vocab · vocab_choice 는 둘 다 「어휘」
+/** 이웃 교재의 짧은 말 — 교재 유형이 칸 유형과 같으면 「같은 유형(…)의 한 단계 어려운 난도 교재」, 다르면 「같은 과제의 한 단계 어려운 유형(…) 교재」(F 17단계 · 칸 카드와 계획 줄이 같은 말) */
+export function neighborKindSays(o: Pick<CellOffer, 'fit' | 'itemTypes'> & { mix?: CellMixFit }, cell: CellId, rule?: TypeRule | null): string | null {
+  if (o.fit !== 'harder' && o.fit !== 'easier') return null
+  const way = o.fit === 'harder' ? '어려운' : '쉬운'
+  // 칸 유형은 규칙 표(itemTypesForCell)나 그 칸 실제 기출의 유형 섞임(mix — 절반 넘게 같은 유형)으로 안다(F 17단계 재검: 화면은 mix 로만 알았다)
+  const sameType = typeList(o.itemTypes) !== '' && ((o.mix?.share ?? 0) >= 0.5 || o.itemTypes.every((t) => new Set(itemTypesForCell(cell, rule).map(typeLabel)).has(typeLabel(t))))
+  return sameType ? `같은 유형(${typeList(o.itemTypes)})의 한 단계 ${way} 난도 교재` : `같은 과제의 한 단계 ${way} 유형(${typeList(o.itemTypes)}) 교재`
+}
 /** 교재 곁의 말 — 붙는 꼴마다(S30 §2-3). 「딱 맞는」 · 「추천」 은 쓰지 않는다 */
 export function fitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { band?: BandFitInfo; mix?: CellMixFit }, cell: CellId, rule?: TypeRule | null): string {
   const says = o.mix ? `${typeFitSays(o, cell, rule)} ${mixFitSays(o.mix)}` : typeFitSays(o, cell, rule)
   return o.band ? `${says} ${bandSays(o.band)}` : says
 }
-function typeFitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'>, cell: CellId, rule?: TypeRule | null): string {
+function typeFitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' | 'lessonsPerUnit'> & { mix?: CellMixFit }, cell: CellId, rule?: TypeRule | null): string {
   const p = parseCell(cell)
-  const lv = (t: string) => (p ? (levelOfFactoryType(t, rule) ?? p.level) - p.level : 0)
+  const lv = (t: string) => (p ? (nearestLevel(t, p.level, rule) ?? p.level) - p.level : 0)
   const lead = o.next ? '이 칸의 교재를 다 풀었어요. 다음에 해 볼 수 있는 것 — ' : '이 칸에 맞춘 교재는 아직 없어요. '
   if (o.fit === 'exact') return BANK_NOTE
-  if (o.fit === 'harder') return `${lead}이것은 같은 과제의 한 단계 어려운 유형(${typeList(o.itemTypes)}) 교재예요. 많이 틀려도 이 칸의 상태는 바뀌지 않아요. AI 검수만 거쳤어요.`
-  if (o.fit === 'easier') return `${lead}이것은 같은 과제의 한 단계 쉬운 유형(${typeList(o.itemTypes)}) 교재예요. 다 맞혀도 이 칸이 채워진 것은 아니에요 — 칸은 시험 기록으로만 바뀌어요. AI 검수만 거쳤어요.`
+  // 교재 유형 이름이 이 칸 유형 이름과 같으면 다른 것은 유형이 아니라 난도 단계다(F 17단계 낮음)
+  if (o.fit === 'harder') return `${lead}이것은 ${neighborKindSays(o, cell, rule)}예요. 많이 틀려도 이 칸의 상태는 바뀌지 않아요. AI 검수만 거쳤어요.`
+  if (o.fit === 'easier') return `${lead}이것은 ${neighborKindSays(o, cell, rule)}예요. 다 맞혀도 이 칸이 채워진 것은 아니에요 — 칸은 시험 기록으로만 바뀌어요. AI 검수만 거쳤어요.`
   const total = lessonsOf(o), here = o.itemTypes.filter((t) => lv(t) === 0), other = o.itemTypes.filter((t) => lv(t) !== 0)
   const k = Math.round((total * here.length) / o.itemTypes.length)
   const way = other.every((t) => lv(t) < 0) ? '쉬운' : other.every((t) => lv(t) > 0) ? '어려운' : '쉽거나 어려운'
@@ -267,12 +296,27 @@ export function allDoneSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule 
   return `이 칸의 교재를 다 풀었어요. 다음 교재는 아직 없어요 — 「교재 빼기」 를 누르면 이 줄은 앱 밖에서 ${what} 주 ${itemsPerWeek}문항 연습하는 줄로 이어 가요. 칸이 채워졌는지는 다음 응답지로 봐요.`
 }
 
-export function noOfferSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule | null): string {
+/**
+ * 교재를 만들지 않기로 정한 칸(작업 A `_f/A_TO_B_s65-cells-20261121.md` · B 결정 2026-11-21) — 표시만 · 칸 상태 · 판정 · 계획 배분은 그대로.
+ *   none          교재 없는 칸 — 정확 유형(지칭)은 원장 길 유형이 칸에 붙지 않고 띠 맞는 이야기 글도 없다. 앱 밖 기출로 연습.
+ *   neighbor_only 이웃 품목만 — 정확 유형이 없어 같은 과제의 한 단계 이웃 유형 교재로만 잇는다(나오면 이 줄에 이웃 교재가 보인다).
+ */
+export const CELL_BOOK_PLAN: Partial<Record<Basis, Partial<Record<CellId, 'none' | 'neighbor_only'>>>> = {
+  g1: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
+  g2: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
+}
+export const cellBookPlan = (basis: Basis | null | undefined, cell: CellId) => (basis ? CELL_BOOK_PLAN[basis]?.[cell] ?? null : null)
+const BOOK_PLAN_HEAD = {
+  none: '이 칸은 교재를 만들지 않는 칸이에요(교재 없는 칸 — 이 칸의 문항은 시험과 같은 길이의 이야기 글로만 맞게 만들 수 있는데, 그런 글이 아직 모이지 않았어요).',
+  neighbor_only: '이 칸에 꼭 맞춘 교재는 만들지 않고, 같은 과제의 한 단계 이웃 유형 교재로 이어 가요 — 그 교재가 나오면 이 줄에 보여요.',
+} as const
+export function noOfferSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule | null, basis?: Basis | null): string {
   const exact = itemTypesForCell(cell, rule)
-  const head = '이 칸에 맞는 교재가 아직 없어요.'
+  const plan = cellBookPlan(basis, cell)
+  const head = plan ? BOOK_PLAN_HEAD[plan] : '이 칸에 맞는 교재가 아직 없어요.'
   if (exact.length) return `${head} 앱 밖에서 이 칸의 유형(${typeList(exact)})을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
   const { easier, harder } = neighbourTypes(cell, rule)
-  const fact = harder.length ? ` 이 칸은 ${typeList(harder)} 가운데 덜 틀리는 문항들이에요.` : easier.length ? ` 이 칸은 ${typeList(easier)} 가운데 더 틀리는 문항들이에요.` : ''
+  const fact = harder.length ? ` 이 칸은 ${typeList(harder)} 가운데 쉬운 편(오답률이 낮은 편) 문항들이에요.` : easier.length ? ` 이 칸은 ${typeList(easier)} 가운데 어려운 편(오답률이 높은 편) 문항들이에요.` : ''
   return `${head}${fact} 앱 밖에서 이 칸의 기출을 주 ${itemsPerWeek}문항 연습하고 「한 것 표시」 를 해요.`
 }
 
@@ -394,7 +438,7 @@ export function cellMixSays(basis: Basis, cell: CellId): string | null {
   if (total < MIX_MIN_ITEMS) return null
   const top = mix.filter((m) => m.share >= 0.1).slice(0, 3)
   const rest = 1 - top.reduce((a, m) => a + m.share, 0)
-  return `이 칸의 실제 기출 문항(${total}개)은 ${top.map((m) => `${kiceTypeLabel(m.type)} ${pct(m.share)}`).join(' · ')}${rest >= 0.005 ? ` · 그 밖 ${pct(rest)}` : ''}이에요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.`
+  return `이 칸의 실제 기출 문항(${total}개)은 ${top.map((m) => `${kiceTypeLabel(m.type)} ${pct(m.share)}`).join(' · ')}${rest >= 0.005 ? ` · 그 밖 ${pct(rest)}` : ''}예요 — 앱 밖에서 연습할 때 이 유형의 기출을 골라요.`
 }
 /** 이웃 단 교재가 그 칸의 실제 기출에서 차지하는 몫 */
 export interface CellMixFit { share: number; examItems: number; types: string[] }

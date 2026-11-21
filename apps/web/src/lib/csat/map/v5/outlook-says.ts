@@ -12,6 +12,7 @@
 import type { GoalReachView } from './compose'
 import { marginCells, type CellId, type Grade } from './definition'
 import { BASELINE } from './plan'
+import { STALL_LEVERS, stallSays } from './stall'
 
 /** 전망 규칙의 「채울 칸이 없음」 사유(check.ts outlook 의 문구) — 이 문장을 다른 말로 바꿔 보여 줄 때 찾는다 */
 export const NO_CELLS_REASON = '채울 칸이 남아 있지 않아요 — 실제 시험 점수로 확인해요'
@@ -31,7 +32,7 @@ export interface OutlookSays {
   reasons: string[]
   levers: string[]
   /** 왜 바꿔 말했는가(테스트 · data 속성용) — 없으면 null */
-  why: 'no_table' | 'cells_met_score_short' | 'no_new_sheet' | 'long_break' | 'checks_waiting' | 'plan_behind' | null
+  why: 'no_table' | 'cells_met_score_short' | 'no_new_sheet' | 'long_break' | 'checks_waiting' | 'plan_behind' | 'stalled' | null
 }
 
 /** 계획을 시작한 날(굳은 계획의 첫 주) — 없으면 null */
@@ -62,6 +63,8 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
     reasons = [noSheetSince ? '계획을 시작한 뒤로 넣은 응답지가 없어요 — 칸이 채워졌는지는 응답지로만 판단해요' : '점검할 칸의 문항이 든 응답지가 아직 부족해요 — 칸이 채워졌는지는 응답지로만 판단해요', ...reasons]
     levers = [...new Set(['추천 회차를 풀고 응답지 넣기', ...levers])]
   }
+  // B-W26 낮음 — 진행률은 끝난 지난주만 센다. 이번 주에 마친 꼭지가 0% 옆에 보이면 어긋나 보이니 무엇을 센 것인지 붙인다(값은 그대로)
+  reasons = reasons.map((r) => (/^지난주 계획한 칸의 \d+%를 마쳤어요$/.test(r) ? `${r}(이번 주에 마친 꼭지는 이 주가 끝나면 셈에 들어가요)` : r))
   // LONG_B 4 — 계획을 아직 저장하지 않았는데 「진행이 계획을 따라가고 있어요」 는 맞지 않는다(배분만 말한다)
   if (!v.planFrozen && v.stage === 'ready') reasons = reasons.map((x) => (x === ON_TRACK_REASON ? UNSAVED_PLAN_REASON : x))
   // LONG_B 5 — 관리 고리: 점검을 오래 안 고름(다음 주기가 안 열린다) · 오래 쉼 · 지난 주기 계획을 절반도 못 함
@@ -77,20 +80,25 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
     const say = PERIOD_SHORT_SAYS
     if (!reasons.includes(say)) reasons.push(say)
   }
+  // 17:35 ⑤(R10) — 같은 뜻을 두 번 말하지 않는다: 「분량 줄이기」 와 「계획 다시 세우기(분량 줄이기)」 가 함께 나오면 괄호 쪽 하나만(제안 · 판정 값은 그대로)
+  levers = levers.filter((l) => !levers.some((m) => m !== l && m.includes(`(${l})`)))
   return { reasons, levers, why }
 }
 
 /** 관리 고리의 사실(LONG_B 5) — 화면 한 벌의 2주 점검(기준일 · 실행 점검)만 읽는다. 무거운 것부터 */
-export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting' | 'plan_behind'; say: string; levers: string[] }[] {
-  if (v.stage !== 'ready' || v.checkpoints.length === 0) return []
+export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting' | 'plan_behind' | 'stalled'; say: string; levers: string[] }[] {
+  if (v.stage !== 'ready') return []
+  // S52 — 채울 칸이 두 주기째 줄지 않음(스위치가 켜져 compose 가 v.stall 을 셌을 때만)
+  const stalled = v.stall ? [{ why: 'stalled' as const, say: stallSays(v.stall), levers: [...STALL_LEVERS] }] : []
+  if (v.checkpoints.length === 0) return stalled
   const out: ReturnType<typeof careOf> = []
   const oldest = v.checkpoints.map((c) => c.dueOn).sort()[0]
   const waited = Math.floor((Date.parse(v.asOf) - Date.parse(`${oldest}T00:00:00Z`)) / DAY)
   if (waited >= LONG_BREAK_DAYS) out.push({ why: 'long_break', say: `2주 점검이 ${Math.floor(waited / 7)}주째 그대로예요 — 오래 쉬었다면 응답지 한 장을 넣고 점검을 고른 뒤 계획을 다시 세워요. 남은 기간에 맞춰 다시 나눠요`, levers: ['응답지 한 장 넣기', '2주 점검 고르기', '계획 다시 세우기(분량 줄이기)'] })
   else if (waited >= CHECK_WAIT_DAYS) out.push({ why: 'checks_waiting', say: `2주 점검을 ${Math.floor(waited / 7)}주째 기다리고 있어요 — 점검을 고르면 다음 주기의 「이번 주에 할 것」 이 나와요`, levers: ['2주 점검 고르기'] })
   const weeks = v.checkpoints.reduce((a, c) => a + c.execution.weeks, 0), done = v.checkpoints.reduce((a, c) => a + c.execution.done, 0)
-  if (weeks > 0 && done * 2 < weeks) out.push({ why: 'plan_behind', say: `지난 주기에 계획한 칸 × 주 ${weeks}개 가운데 ${done}개를 했다고 표시했어요 — 분량을 줄여 다시 세우면 남은 기간에 맞춰 나눠요`, levers: ['분량 줄이기', '계획 다시 세우기(분량 줄이기)'] })
-  return out
+  if (weeks > 0 && done * 2 < weeks) out.push({ why: 'plan_behind', say: `지난 주기에 계획한 칸 × 주 ${weeks}개 가운데 ${done}개를 했다고 표시했어요 — 분량을 줄여 다시 세우면 남은 기간에 맞춰 나눠요`, levers: ['계획 다시 세우기(분량 줄이기)'] })
+  return [...out, ...stalled]
 }
 
 /**
@@ -110,11 +118,35 @@ export function scoreMetCellsLeftSays(v: GoalReachView, targetGrade: Grade | nul
 export function unjudgeableSays(v: GoalReachView, name: (cell: CellId) => string): string | null {
   const cells = v.gap?.unjudgeable ?? []
   if (v.stage !== 'ready' || cells.length === 0) return null
-  return `${cells.map(name).join(' · ')} 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.`
+  return `${cells.map((c) => `「${name(c)}」`).join(', ')} 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.`
 }
 
 /** S-8 — 실제 점수의 등급이 이미 목표보다 높을 때 목표 줄에 붙이는 말(아니면 null) */
 export function aboveTargetSays(v: GoalReachView, targetGrade: Grade | null): string | null {
   if (targetGrade === null || v.current.grade === null || v.current.grade >= targetGrade) return null
   return `가장 최근 실제 시험은 ${v.current.grade}등급으로, 목표(${targetGrade}등급)보다 이미 높아요 — 목표 등급을 올리면 다음 등급에 필요한 칸을 안내해요.`
+}
+
+/**
+ * B-W26 — judgeable3(skipBelow) 가 도달 최소선에서 뺀 칸을 이름으로 말한다(표시만 · 판정값은 그대로). 뺀 칸이 없으면 null.
+ * unjudgeable(judgeable · judgeable2)과 달리 이 칸은 응답지가 쌓이면 다시 판단에 들어온다.
+ */
+export function reachSkippedSays(v: GoalReachView, name: (cell: CellId) => string): string | null {
+  const cells = v.gap?.reachSkipped ?? []
+  if (v.stage !== 'ready' || cells.length === 0) return null
+  return `${cells.map((c) => `「${name(c)}」`).join(', ')} 칸은 지금 응답지에 문항이 아직 적어(자료 부족) 목표 도달 판단에서 뺐어요 — 응답지를 더 넣어 문항이 모이면 다시 판단에 넣어요.`
+}
+
+/**
+ * B-W26 — 도달 표시와 남은 채울 칸이 같은 화면에 있을 때, 도달 판단이 무엇을 센 것인지 말한다(표시만).
+ * 도달은 목표 등급의 「꼭 필요한 칸(딱 맞춘 판)」 으로 보고, 「필요 칸 N개 중 M개 안정」 은 넉넉히 잡은 필요 칸(여유 판)을 센 수다.
+ */
+export function reachedCellsLeftSays(v: GoalReachView): string | null {
+  if (v.stage !== 'ready' || !v.reached.cellsMet || !v.gap || v.gap.order.length === 0) return null
+  const gap = v.gap
+  const step = gap.steps.find((s) => s.grade === gap.targetGrade)
+  if (!step) return null
+  const skipped = (gap.reachSkipped ?? gap.unjudgeable ?? []).length
+  const skipText = skipped > 0 ? `(문항이 적어 뺀 ${skipped}칸은 빼고)` : ''
+  return `도달 판단은 ${step.grade}등급에 꼭 필요한 칸 ${step.exactTotal - skipped}개${skipText}로 봐요. 아래 「필요 칸 ${step.marginTotal}개 중 ${step.marginStable}개 안정」 은 넉넉히 잡은 필요 칸 전체를 센 것이고, 남은 칸 ${gap.order.length}개는 목표 등급을 더 안정적으로 받기 위해 채우는 칸이에요 — 도달 표시와는 따로 봐요.`
 }

@@ -22,7 +22,7 @@ import {
   shouldHandOffReloadFocus,
   type StoryActivityState,
 } from '../story-activity-view'
-import { STORY_ACTIVITY_SLOTS } from '../story-activity-slots'
+const STORY_ACTIVITY_SLOTS = [{ releaseKey: 'lsr_58490bbd38131e1b2e536c5fe08179e8', activityId: 'why-horner-is-safe', afterUnitId: 'u16', afterUnitIndex: 15 }]
 import { tokenizeWords } from '../story-view'
 
 const RK = `lsr_${'a'.repeat(32)}`
@@ -169,8 +169,9 @@ describe('화면 소스 결속', () => {
     expect(src).not.toMatch(/track\(|localStorage|sessionStorage|completeUnit|recordPosition/)
   })
   it('StoryReader 는 연결 단위 · same 확인 · 두 액션이 있을 때만 붙이고 단위 키로 새로 시작한다', () => {
-    expect(reader).toMatch(/activitySlotFor\(STORY_ACTIVITY_SLOTS, releaseKey, unit\.unitIndex\)/)
-    expect(reader).toMatch(/\{activitySlot && loadActivity && submitActivity && verified \? \(/)
+    expect(reader).toContain('state.extras?.activities ?? []')
+    expect(reader).not.toContain('STORY_ACTIVITY_SLOTS')
+    expect(reader).toMatch(/loadActivity && submitActivity && verified \? activitySlots\.map/)
     expect(reader).toMatch(/key=\{`activity:\$\{releaseKey\}:\$\{unit\.unitIndex\}:\$\{activitySlot\.activityId\}`\}/)
     expect(reader).toMatch(/revisit=\{unitRevisit\}/)
     // 리뷰 P2 — 다시 확인 강조는 본인 · 발행본 · 단위 · 인증 세대에 묶이고, 결속이 바뀌면 버린다(돌아와도 되살아나지 않는다)

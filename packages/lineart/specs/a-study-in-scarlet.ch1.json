@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "book": "A Study in Scarlet — Chapter 1. Mr. Sherlock Holmes (Standard Ebooks)",
+  "content_hash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+  "scenes": {
+    "london78": {
+      "title": "런던, 1878년 — 의학 학위를 받다",
+      "set": "street", "tau": 0.42,
+      "cam": { "x": 400, "y": 300, "z": 1.3 },
+      "actors": { "watson": { "x": -40, "dir": 1 } }
+    },
+    "bombay": {
+      "title": "봄베이 부두 — 인도에 내리다",
+      "set": "harbour", "tau": 0.55,
+      "cam": { "x": 300, "y": 320, "z": 1.4 },
+      "actors": { "watson_army": { "x": -40, "dir": 1 }, "officer": { "x": 420, "dir": -1 } }
+    },
+    "candahar": {
+      "title": "아프가니스탄 산길 — 칸다하르 요새",
+      "set": "frontier", "tau": 0.6,
+      "cam": { "x": 400, "y": 320, "z": 1.3 },
+      "actors": { "watson_army": { "x": 230, "dir": 1 }, "officer": { "x": 150, "dir": 1 } }
+    },
+    "maiwand": {
+      "title": "마이완드 전투",
+      "set": "frontier", "tau": 0.68,
+      "cam": { "x": 420, "y": 330, "z": 1.5 },
+      "actors": {
+        "watson_army": { "x": 300, "dir": 1 },
+        "officer": { "x": 420, "dir": -1 },
+        "murray": { "x": -80, "dir": 1 },
+        "packhorse": { "x": -220, "dir": 1 }
+      }
+    },
+    "peshawar": {
+      "title": "페샤와르 기지 병원",
+      "set": "ward", "tau": 0.5,
+      "cam": { "x": 440, "y": 330, "z": 1.35 },
+      "actors": { "watson_army": { "x": 230, "dir": 1, "pose": "hurt" } }
+    },
+    "portsmouth": {
+      "title": "포츠머스 부두 — 영국으로 돌아오다",
+      "set": "harbour", "tau": 0.33,
+      "cam": { "x": 420, "y": 320, "z": 1.35 },
+      "actors": { "watson": { "x": 560, "dir": -1 } }
+    },
+    "strand": {
+      "title": "런던 스트랜드 — 호텔 생활",
+      "set": "street", "tau": 0.4,
+      "cam": { "x": 420, "y": 320, "z": 1.3 },
+      "actors": { "watson": { "x": -40, "dir": 1 } }
+    },
+    "criterion": {
+      "title": "크라이테리언 바 — 스탬퍼드를 만나다",
+      "set": "bar", "tau": 0.5,
+      "cam": { "x": 420, "y": 330, "z": 1.4 },
+      "actors": {
+        "watson": { "x": 400, "dir": 1, "pose": "pocket" },
+        "stamford": { "x": -60, "dir": 1 },
+        "barman": { "x": 860, "dir": -1 }
+      }
+    },
+    "hansom_ride": {
+      "title": "런던 거리 — 이륜 마차로 홀번까지",
+      "set": "street", "tau": 0.5,
+      "cam": { "x": 480, "y": 300, "z": 1.15 },
+      "actors": { "hansom": { "x": -220, "dir": 1, "holding": true } }
+    },
+    "holborn": {
+      "title": "홀번 식당 — 점심 자리의 대화",
+      "set": "bar", "tau": 0.52,
+      "cam": { "x": 400, "y": 340, "z": 1.7 },
+      "actors": {
+        "watson": { "x": 350, "dir": 1 },
+        "stamford": { "x": 470, "dir": -1, "pose": "talk" },
+        "barman": { "x": 860, "dir": -1 }
+      }
+    }
+  },
+  "lines": [
+    { "sentence": 2, "anchor": "In the year 1878", "s": "london78",
+      "do": [["watson", "walk", 380, 0, "pocket"], ["watson", "tip", 0, 2.8]],
+      "cam": { "x": 380, "y": 330, "z": 1.6 } },
+    { "sentence": 3, "anchor": "Having completed my studies", "s": "london78",
+      "do": [["watson", "pose", "salute", 0.2]],
+      "cam": { "x": 380, "y": 345, "z": 2 } },
+
+    { "sentence": 4, "anchor": "The regiment was stationed", "s": "bombay",
+      "do": [["watson_army", "walk", 250, 0.2, "stand"]],
+      "cam": { "x": 300, "y": 330, "z": 1.5 } },
+    { "sentence": 5, "anchor": "On landing at Bombay", "s": "bombay",
+      "do": [["officer", "pose", "point"], ["watson_army", "pose", "surprised", 0.6]],
+      "cam": { "x": 330, "y": 345, "z": 1.9 } },
+
+    { "sentence": 6, "anchor": "I followed, however", "s": "candahar",
+      "do": [["watson_army", "walk", 520, 0, "salute"], ["officer", "walk", 440, 0.4]],
+      "cam": { "x": 560, "y": 310, "z": 1.3 } },
+
+    { "sentence": 7, "anchor": "The campaign brought honours", "s": "maiwand",
+      "do": [["officer", "pose", "talk"], ["watson_army", "pose", "pocket", 0.5]] },
+    { "sentence": 8, "anchor": "I was removed from my brigade", "s": "maiwand",
+      "do": [["@", "lights", 1, 0.3], ["officer", "walk", 760, 0.4], ["watson_army", "pose", "point", 1.2]],
+      "cam": { "x": 440, "y": 310, "z": 1.25 }, "tau": 0.72 },
+    { "sentence": 9, "anchor": "There I was struck on the shoulder", "s": "maiwand",
+      "do": [["watson_army", "jump", 0, 0.3], ["watson_army", "pose", "hurt", 0.35]],
+      "cam": { "x": 300, "y": 345, "z": 2 } },
+    { "sentence": 10, "anchor": "I should have fallen into the hands", "s": "maiwand",
+      "do": [["murray", "walk", 230, 0, "hold"], ["packhorse", "walk", 120, 0.4],
+             ["watson_army", "vanish", 0, 7.5], ["packhorse", "hold", true, 7.6],
+             ["murray", "walk", -160, 8.2], ["packhorse", "walk", -300, 8.4]],
+      "cam": { "x": 260, "y": 320, "z": 1.4 } },
+
+    { "sentence": 11, "anchor": "Worn with pain", "s": "peshawar",
+      "do": [["watson_army", "walk", 300, 0, "hurt"]],
+      "cam": { "x": 330, "y": 340, "z": 1.7 } },
+    { "sentence": 12, "anchor": "Here I rallied", "s": "peshawar",
+      "do": [["watson_army", "walk", 470, 0, "pocket"], ["watson_army", "pose", "hurt", 5.5]],
+      "cam": { "x": 470, "y": 330, "z": 1.4 } },
+    { "sentence": 13, "anchor": "For months my life was despaired of", "s": "peshawar",
+      "do": [["watson_army", "pose", "hurt"]],
+      "cam": { "x": 470, "y": 350, "z": 1.9 }, "tau": 0.92 },
+
+    { "sentence": 14, "anchor": "I was dispatched, accordingly", "s": "portsmouth",
+      "do": [["watson", "walk", 300, 0.3, "pocket"]],
+      "cam": { "x": 340, "y": 330, "z": 1.5 } },
+    { "sentence": 15, "anchor": "I had neither kith nor kin", "s": "portsmouth",
+      "do": [["watson", "face", 1, 0.2]],
+      "cam": { "x": 300, "y": 350, "z": 2 } },
+
+    { "sentence": 16, "anchor": "Under such circumstances", "s": "strand",
+      "do": [["watson", "walk", 300, 0, "pocket"]],
+      "cam": { "x": 320, "y": 320, "z": 1.3 } },
+    { "sentence": 17, "anchor": "There I stayed for some time", "s": "strand",
+      "do": [["watson", "walk", 620, 0, "stand"]],
+      "cam": { "x": 600, "y": 330, "z": 1.5 }, "tau": 0.62 },
+    { "sentence": 18, "anchor": "So alarming did the state of my finances", "s": "strand",
+      "do": [["watson", "pose", "surprised"]],
+      "cam": { "x": 620, "y": 350, "z": 2 } },
+    { "sentence": 19, "anchor": "Choosing the latter alternative", "s": "strand",
+      "do": [["watson", "tip", 0, 0.2], ["watson", "walk", 1060, 1.8]],
+      "cam": { "x": 700, "y": 320, "z": 1.3 }, "tau": 0.45 },
+
+    { "sentence": 20, "anchor": "On the very day", "s": "criterion",
+      "do": [["stamford", "walk", 320, 0, "point"], ["watson", "face", -1, 8], ["watson", "pose", "surprised", 8.1]],
+      "cam": { "x": 360, "y": 345, "z": 1.9 } },
+    { "sentence": 21, "anchor": "The sight of a friendly face", "s": "criterion",
+      "do": [["watson", "pose", "shake"], ["stamford", "pose", "shake", 0.3]] },
+    { "sentence": 22, "anchor": "In old days Stamford", "s": "criterion",
+      "do": [["watson", "pose", "talk"], ["stamford", "pose", "pocket", 0.4]] },
+    { "sentence": 23, "anchor": "In the exuberance of my joy", "s": "criterion",
+      "do": [["watson", "pose", "point"], ["stamford", "walk", 1080, 1.2], ["watson", "walk", 1080, 1.6]],
+      "cam": { "x": 600, "y": 320, "z": 1.3 } },
+
+    { "sentence": 24, "anchor": "Whatever have you been doing", "s": "hansom_ride",
+      "do": [["hansom", "walk", 520, 0]],
+      "cam": { "x": 480, "y": 330, "z": 1.35 } },
+    { "sentence": 25, "anchor": "You are as thin as a lath", "s": "hansom_ride",
+      "do": [["hansom", "walk", 1300, 0.6]],
+      "cam": { "x": 680, "y": 320, "z": 1.2 } },
+
+    { "sentence": 26, "anchor": "Poor devil!", "s": "holborn",
+      "do": [["stamford", "pose", "surprised"], ["watson", "pose", "pocket", 0.3]] },
+    { "sentence": 27, "anchor": "What are you up to now?", "s": "holborn",
+      "do": [["stamford", "pose", "talk"]],
+      "cam": { "x": 440, "y": 345, "z": 2 } },
+    { "sentence": 28, "anchor": "Trying to solve the problem", "s": "holborn",
+      "do": [["watson", "pose", "talk"], ["stamford", "pose", "pocket", 0.3]],
+      "cam": { "x": 380, "y": 345, "z": 2 } },
+    { "sentence": 29, "anchor": "A fellow who is working at the chemical laboratory", "s": "holborn",
+      "do": [["stamford", "pose", "point"], ["watson", "pose", "surprised", 0.8]],
+      "cam": { "x": 420, "y": 340, "z": 1.7 } },
+    { "sentence": 30, "anchor": "He was bemoaning himself", "s": "holborn",
+      "do": [["stamford", "pose", "talk"], ["watson", "pose", "stand", 0.4]] },
+    { "sentence": 31, "anchor": "I should prefer having a partner", "s": "holborn",
+      "do": [["watson", "pose", "up"], ["watson", "jump", 0, 0.2], ["stamford", "pose", "pocket", 0.6]],
+      "cam": { "x": 400, "y": 330, "z": 1.6 } }
+  ]
+}

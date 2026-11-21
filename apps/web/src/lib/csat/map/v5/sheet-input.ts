@@ -132,3 +132,42 @@ export function bulkFillSays(p: ParsedAnswers, want: number, from: number): stri
   if (p.skipped.length > 0) parts.push(`답으로 읽지 못한 글자 ${p.skipped.length}개(${[...new Set(p.skipped)].slice(0, 5).join(' ')})는 건너뛰었어요 — 자리가 밀리지 않았는지 확인해 주세요.`)
   return parts.join(' ')
 }
+
+// ── 저장 실패 뒤 다시 저장(S53) ────────────────────────────────────────────────
+/** 저장 요청이 서버에 닿지 못했을 때(연결 끊김 · 시간 초과) — 브라우저의 영어 메시지(「Failed to fetch」) 대신 */
+export const OFFLINE_SAYS = '연결이 끊겨 저장하지 못했어요. 잠시 뒤 다시 저장해 주세요.'
+/** 실패한 저장 단추 옆에 붙이는 말 — 넣은 것은 화면에 그대로 있다 */
+export const KEPT_SAYS = '넣은 것은 이 화면에 그대로 있어요 — 고칠 것이 있으면 고친 뒤 다시 저장해 주세요.'
+
+type Post = (body: Record<string, unknown>, url?: string) => Promise<Record<string, unknown>>
+/** 같은 내용으로 보낸 기록 — key: 요청 키(서버가 이 키로 한 번만 저장한다) · posted: 응답지 저장을 한 번 보냈다(결과 모름 포함) · saved: 저장된 응답 */
+export interface SentSheet { sig: string; key: string; posted?: true; saved?: Record<string, unknown> }
+export interface SheetSend { examId: string; takenAt: string; choices: Record<number, number | null>; flags: Record<number, string>; meta: Record<string, unknown> }
+
+/** 같은 내용이면 같은 요청 키 — 점수만 넣기처럼 한 번에 끝나는 저장도 다시 눌러 두 번 들어가지 않게 */
+export function keyFor(sent: { current: { sig: string; key: string } | null }, sig: string, newKey: () => string): string {
+  if (sent.current?.sig !== sig) sent.current = { sig, key: newKey() }
+  return sent.current.key
+}
+
+/**
+ * 응답지 저장(세 걸음: 같은 기록 확인 → 응답지 → 딸린 정보). 실패한 뒤 같은 내용으로 다시 누르면
+ *   - 응답지를 이미 한 번 보냈으면(서버에 닿았는지 모름) 같은 기록 확인을 건너뛰고 같은 요청 키로 다시 보낸다 — 서버는 처음 저장한 기록을 돌려준다(「이미 넣은 기록이에요」 를 잘못 묻지 않는다)
+ *   - 응답지는 저장됐고 딸린 정보만 실패했으면 딸린 정보만 다시 보낸다
+ * 내용(회차 · 날짜 · 답 · 표시)이 바뀌면 처음부터(새 요청 키).
+ */
+export async function sendSheet(post: Post, sent: { current: SentSheet | null }, s: SheetSend, newKey: () => string): Promise<{ kind: 'same'; existing: SameSheet[] } | { kind: 'saved'; saved: Record<string, unknown> }> {
+  keyFor(sent, JSON.stringify([s.examId, s.takenAt, s.choices, s.flags]), newKey)
+  const cur = sent.current!
+  if (!cur.saved) {
+    if (!cur.posted) {
+      // 같은 학습자 · 같은 회차 · 같은 실제 날짜의 기록이 이미 있으면 새로 만들지 않는다(다른 날 다시 본 것은 날짜가 달라 따로 들어간다)
+      const pre = (await post({ action: 'sheet_precheck', examId: s.examId, takenAt: s.takenAt, choices: s.choices })) as { existing?: SameSheet[] }
+      if (pre.existing && pre.existing.length > 0) return { kind: 'same', existing: pre.existing }
+      cur.posted = true
+    }
+    cur.saved = await post({ examId: s.examId, mode: 'live', takenAt: s.takenAt, clientKey: cur.key, choices: s.choices, flags: s.flags }, '/api/csat/diagnosis/sessions')
+  }
+  await post({ action: 'record_meta', sessionId: cur.saved.sessionId, ...s.meta })
+  return { kind: 'saved', saved: cur.saved }
+}

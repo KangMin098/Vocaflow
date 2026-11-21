@@ -656,6 +656,9 @@ const BASE_REQUIRED_CHECKS: readonly ReviewCheckId[] = [
 /** 이 판본의 검수가 반드시 다뤄야 하는 항목. 활동 · 자산이 있으면 그 항목도. */
 export function requiredChecks(edition: EditionArtifact): ReviewCheckId[] {
   const out = [...BASE_REQUIRED_CHECKS]
+  if (edition.review_profile === 'reader-interest-v1') {
+    out.push('reader_stopping_points', 'next_unit_interest', 'character_voice', 'clue_preservation')
+  }
   if (edition.activities.length > 0) out.push('activities')
   if (edition.assets.length > 0) out.push('assets')
   return out
@@ -713,8 +716,9 @@ export function validateReview(
   })
   const issueIds = new Set<string>()
   rv.issues.forEach((it, i) => {
-    if (issueIds.has(it.issue_id)) errors.push({ code: 'duplicate_id', path: `review.issues[${i}]`, message: `issue_id ${it.issue_id} 가 중복이다` })
-    issueIds.add(it.issue_id)
+    const id = 'issue_id' in it ? it.issue_id : it.id
+    if (issueIds.has(id)) errors.push({ code: 'duplicate_id', path: `review.issues[${i}]`, message: `issue_id ${id} 가 중복이다` })
+    issueIds.add(id)
     if (it.severity === 'critical' && it.status === 'accepted_risk') {
       errors.push({ code: 'critical_issue_accepted', path: `review.issues[${i}]`, message: '치명 문제는 위험 수용으로 닫을 수 없다' })
     }

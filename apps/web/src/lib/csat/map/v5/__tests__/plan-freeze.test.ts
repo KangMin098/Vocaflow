@@ -64,7 +64,7 @@ describe('저장한 계획은 굳는다', () => {
     expect(after.outlook!.level).toBe('on_track') // 지난주 2칸 중 2칸 — 채울 칸이 바뀌어도 그대로
     expect(after.alloc!.weeks[0]).toEqual(before.alloc!.weeks[0])
     // 한 것 표시가 없는 지난주는 응답지를 넣어도 「한 것」 이 되지 않는다(줄이 사라져 진행률이 지워지지 않는다)
-    expect(composeGoalReach(planned({ asOf: at('2026-10-24'), records: [first, second] })).outlook!.reasons.join(' ')).toContain('최근 계획한 분량의 0%를 했어요')
+    expect(composeGoalReach(planned({ asOf: at('2026-10-24'), records: [first, second] })).outlook!.reasons.join(' ')).toContain('지난주 계획한 칸의 0%를 마쳤어요')
   })
 })
 

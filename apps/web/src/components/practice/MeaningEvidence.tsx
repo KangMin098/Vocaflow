@@ -22,7 +22,9 @@ export const RELATIONS = [
   { key: 'unsure', label: '아직 판단하기 어려워요' },
 ] as const
 export type RelationKey = (typeof RELATIONS)[number]['key']
-export const RELATION_NOTE = '내 판단을 표시했어요. 등록된 해설과 다시 견주어 볼 수 있어요. 이 판단은 채점하지 않아요.'
+/** 견주기 결과의 해설 자리(S58 · B-W24) — 해설 문장은 위 「정답」 상자에 한 번만 */
+export const COMPARE_EXPLANATION_REF = '해설은 위 채점 결과 아래에 있어요 — 그 해설과 짚은 문장을 견주어 보세요.'
+export const RELATION_NOTE ='내 판단을 표시했어요. 등록된 해설과 다시 견주어 볼 수 있어요. 이 판단은 채점하지 않아요.'
 
 /**
  * 근거 후보가 이보다 많으면 목록 높이를 묶고 안에서 스크롤한다 — 긴 발췌(예: 274어 → 28문장)에서 목록만 1,400px 가 되어
@@ -140,6 +142,9 @@ export function MeaningEvidence({
   const [relation, setRelation] = useState<RelationKey | null>(null)
   const others = chosen && choices ? choices.map((text, i) => ({ n: i + 1, text })).filter((c) => c.n !== chosen.n && c.text.trim()) : []
   const targetText = target != null ? choices?.[target - 1] ?? null : null
+  // B-W24 — 견주기를 끝까지 한 상태(결과가 보일 때)는 해설 · 문장 목록을 견주기 결과 쪽 한 번만 그린다.
+  //   위쪽 근거 목록 · 해설 카드를 숨기고, 학습자가 지금 조작하는 견주기 목록 · 결과를 남긴다(채점 · 기록 변화 없음)
+  const compareDone = compareOpen && target != null && !!targetText && others.length > 0 && comparePicked != null
   // 건너뛴 **그 순간 한 번만** 안내로 포커스를 옮긴다 — 매 렌더 ref 콜백으로 옮기면 부모가 다시 그릴 때마다
   //   학습자가 Tab 으로 옮긴 포커스(다음 단추 등)를 빼앗았다(리뷰 P3)
   const skippedRef = useRef<HTMLParagraphElement>(null)
@@ -200,8 +205,8 @@ export function MeaningEvidence({
         </p>
         <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)]">정답 확인이 아니라 연습이에요 — 근거가 되는 문장은 여러 개일 수 있어요.</p>
       </div>
-      <EvidenceLongListHint n={sentences.length} />
-      <div role="group" aria-label="근거 문장 후보" className={evidenceListClass(sentences.length)} data-testid="meaning-evidence-list">
+      {!compareDone && <EvidenceLongListHint n={sentences.length} />}
+      {!compareDone && <div role="group" aria-label="근거 문장 후보" className={evidenceListClass(sentences.length)} data-testid="meaning-evidence-list">
         {sentences.map((s, i) => (
           <button
             key={i}
@@ -218,8 +223,9 @@ export function MeaningEvidence({
             {s}
           </button>
         ))}
-      </div>
+      </div>}
       {picked === null ? (
+        compareDone ? null : (
         <button
           type="button"
           onClick={() => setSkipped(true)}
@@ -228,25 +234,30 @@ export function MeaningEvidence({
         >
           아직 찾기 어려워요 · 건너뛰기
         </button>
+        )
       ) : (
         <div className="grid gap-3 md:grid-cols-2" data-testid="meaning-evidence-compare" aria-live="polite">
           <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
             <p className="mb-1 font-display text-[11.5px] font-[700] text-[var(--t2)]">내가 짚은 문장</p>
             <p className="font-english text-[13.5px] leading-relaxed text-[var(--t1)]">{sentences[picked]}</p>
           </div>
-          <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
-            <p className="mb-1 font-display text-[11.5px] font-[700] text-[var(--t2)]">해설</p>
-            {explanation ? (
-              <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">{explanation}</p>
-            ) : (
-              <p className="break-keep font-body text-[12.5px] text-[var(--t2)]" data-testid="meaning-evidence-no-explanation">
-                이 문항에는 등록된 해설이 없어요.
-              </p>
-            )}
-          </div>
-          <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)] md:col-span-2">
-            해설이 말하는 근거와 내가 짚은 문장이 같은 내용을 가리키는지 견주어 보세요. 다른 문장을 다시 짚어도 돼요.
-          </p>
+          {!compareDone && (
+            <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
+              <p className="mb-1 font-display text-[11.5px] font-[700] text-[var(--t2)]">해설</p>
+              {explanation ? (
+                <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">{explanation}</p>
+              ) : (
+                <p className="break-keep font-body text-[12.5px] text-[var(--t2)]" data-testid="meaning-evidence-no-explanation">
+                  이 문항에는 등록된 해설이 없어요.
+                </p>
+              )}
+            </div>
+          )}
+          {!compareDone && (
+            <p className="break-keep font-body text-[12px] leading-relaxed text-[var(--t2)] md:col-span-2">
+              해설이 말하는 근거와 내가 짚은 문장이 같은 내용을 가리키는지 견주어 보세요. 다른 문장을 다시 짚어도 돼요.
+            </p>
+          )}
         </div>
       )}
       {picked !== null && reviewedQuotes && sentences[picked] && (
@@ -331,8 +342,9 @@ export function MeaningEvidence({
                       </div>
                       <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
                         <p className="mb-1 font-display text-[11.5px] font-[700] text-[var(--t2)]">해설</p>
+                        {/* S58 · B-W24 — 같은 해설은 채점 아래 「정답」 상자(DcpPlayer ExplanationNote)에 이미 있다. 여기서는 그쪽을 가리키기만 한다 */}
                         {explanation ? (
-                          <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">{explanation}</p>
+                          <p className="break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]" data-testid="meaning-compare-explanation-ref">{COMPARE_EXPLANATION_REF}</p>
                         ) : (
                           <p className="break-keep font-body text-[12.5px] text-[var(--t2)]">이 문항에는 등록된 해설이 없어요.</p>
                         )}

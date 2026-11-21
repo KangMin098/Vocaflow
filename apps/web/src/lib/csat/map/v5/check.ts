@@ -78,8 +78,8 @@ export function outlook(input: { alloc: Allocation; remainingCells: number; rece
     if (alloc.options.canLowerTarget) levers.push('목표 등급 바꾸기')
   }
   if (rate !== null) {
-    if (rate < 0.3) { raise('risk'); reasons.push(`최근 계획한 분량의 ${Math.round(rate * 100)}%를 했어요`); levers.push('분량 줄이기', '순서 다시 잡기') }
-    else if (rate < 0.7) { raise('caution'); reasons.push(`최근 계획한 분량의 ${Math.round(rate * 100)}%를 했어요`); levers.push('분량 줄이기') }
+    if (rate < 0.3) { raise('risk'); reasons.push(`지난주 계획한 칸의 ${Math.round(rate * 100)}%를 마쳤어요`); levers.push('분량 줄이기', '순서 다시 잡기') }
+    else if (rate < 0.7) { raise('caution'); reasons.push(`지난주 계획한 칸의 ${Math.round(rate * 100)}%를 마쳤어요`); levers.push('분량 줄이기') }
   }
   if (recentChecks.resolved > 0 && recentChecks.filled / recentChecks.resolved < 0.5) {
     raise('caution'); reasons.push(`최근 점검 ${recentChecks.resolved}칸 중 ${recentChecks.filled}칸이 채워졌어요`); levers.push('방법 바꾸기', '난도 낮추기')

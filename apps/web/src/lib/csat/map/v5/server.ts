@@ -11,8 +11,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { examLabelOf } from '@/lib/csat/exam-id'
 
-import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
-import { kice3Only, reachRuleOf } from './engine'
+import { composeGoalReach, keepAllOf, type ComposeInput, type GoalReachView } from './compose'
+import { kice3Only, outlookStallOn, reachConfirmOn, reachRuleOf } from './engine'
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
@@ -48,7 +48,7 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     scores: [
       // 「지금 몇 등급」 은 이 기준의 시험 점수로만 말한다 — 다른 기준의 응답지와 독해만 넣은 기록은 쓰지 않는다(기준 사이의 환산 없음).
       // 점수만 넣은 기록은 어느 기준의 시험인지 알 수 없어 고3 · 수능 기준에서만 쓴다(지금까지와 같다)
-      ...data.sessions.filter((s) => s.track === basis && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
+      ...data.sessions.filter((s) => s.track === basis && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const, examId: s.examId })),
       ...(basis !== 'kice3' ? [] : data.scoreRecords).map((s) => ({ takenAt: s.takenAt, total: s.total ?? (s.listening !== null && s.reading !== null ? s.listening + s.reading : null), grade: s.grade, source: 'score_only' as const })),
     ],
     choices: override?.choices ?? data.plan?.choices ?? [],
@@ -67,6 +67,10 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     lessonsDone,
     // 도달 최소선(LONG_B 3단계 · 스위치 CSAT_MAP_REACH_RULE · 꺼지면 정본 그대로)
     ...(reachRuleOf() !== 'now' ? { reachRule: reachRuleOf() } : {}),
+    // 전망 중간 신호(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL · 꺼지면 키도 없다)
+    ...(outlookStallOn() ? { outlookStall: true } : {}),
+    // 도달 표시 두 단계(거짓 표시 줄이기 2 · 스위치 CSAT_MAP_REACH_CONFIRM · 꺼지면 키도 없다)
+    ...(reachConfirmOn() ? { reachConfirm: true } : {}),
   }
 }
 
@@ -391,4 +395,25 @@ export async function chooseAfterCheck(db: SupabaseClient, userId: string, raw: 
   // 고른 칸은 이번 주부터 한 주기를 더 한다(같은 방법 유지도 마찬가지). 다른 줄은 굳은 그대로다
   const out = await insertPlan(db, userId, now, { choices: [...choices.values()], dailyBasics: data.plan?.dailyBasics ?? false, mode: 'edit', again: [check.cell] }, 'check_adjust', b.clientKey, history, log)
   return { view: out.view }
+}
+
+/**
+ * 2주 점검 「모으는 중인 n칸은 모두 같은 방법으로 이어 가기」 — 요청 하나로(B_RUN_SCREENS_SWEEP R3 남김 · 17:35 ⑤).
+ * 칸마다 after_check(keep_basic)를 한 것과 같은 결과다: 점검 기록 n행을 한 번에 넣고, 그 칸들을 이번 주부터 한 주기 더 하는 계획을 한 번 만든다.
+ * 대상은 서버가 지금 화면 한 벌에서 다시 고른다(화면이 보낸 칸 목록을 믿지 않는다). 이미 모두 골랐으면(다시 누름) 아무것도 쓰지 않고 화면만 돌려준다.
+ */
+export async function keepAllCollecting(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView; kept: number }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
+  const { view, data } = await loadGoalReachView(db, userId, now)
+  const all = keepAllOf(view)
+  if (all.length === 0) return { view, kept: 0 }
+  const picks = all.map((check) => ({ check, chosen: check.result.proposals.find((p) => p.kind === 'keep_basic')! }))
+  const { error } = await db.from('csat_goal_check').insert(picks.map(({ check, chosen }) => ({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: true, result: { ...check.result, chosen }, resolved_at: now.toISOString() })))
+  if (error) throw new Error(`점검 결과 저장 실패: ${error.message}`)
+  const history: Record<string, MethodId[]> = { ...(data.plan?.methodHistory ?? {}) }
+  for (const { check } of picks) history[check.cell] = [...(history[check.cell] ?? []), check.method]
+  const log: Log = picks.map(({ check, chosen }) => ({ cell: check.cell, field: 'adjust', offered: check.result.proposals, from: check.method, to: chosen }))
+  const out = await insertPlan(db, userId, now, { choices: data.plan?.choices ?? [], dailyBasics: data.plan?.dailyBasics ?? false, mode: 'edit', again: picks.map((p) => p.check.cell) }, 'check_adjust', b.clientKey, history, log)
+  return { view: out.view, kept: picks.length }
 }

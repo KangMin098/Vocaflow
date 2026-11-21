@@ -262,7 +262,7 @@ export function WordLookupPopover({ surface, anchorRect, onClose, desktopLearner
         ) : result?.found ? (
           <FoundBody result={result} surface={surface} />
         ) : result?.matchVia === 'proper_noun' ? (
-          <ProperNounBody />
+          isHonorific(surface) ? <HonorificBody /> : <ProperNounBody />
         ) : (
           <NotFoundBody />
         )}
@@ -440,6 +440,28 @@ function ProperNounBody() {
       <p className="font-body text-[13px] font-[600] text-[var(--t2)]">이름이에요 (인명·지명)</p>
       <p className="font-body text-[11px] leading-relaxed text-[var(--t2)]">
         등장인물이나 장소 이름이라 따로 외울 단어는 아니에요. 읽으면서 누구·어디인지만 잡아두면 돼요.
+      </p>
+    </div>
+  )
+}
+
+/**
+ * 호칭(Mr·Mrs·Dr …)은 코퍼스에서 늘 대문자라 `proper_noun_forms` 증거에 걸리지만 이름이 아니다.
+ * 「이름이에요」라고 하면 학습자가 "Mr" 를 사람 이름으로 오해한다(F 걷기 2026-11-21 · Hound I).
+ */
+const HONORIFICS = new Set(['mr', 'mrs', 'ms', 'miss', 'dr', 'st', 'sir', 'madam', 'messrs', 'prof', 'rev', 'capt', 'col', 'gen', 'lt', 'sgt'])
+
+export function isHonorific(surface: string | null | undefined): boolean {
+  if (!surface) return false
+  return HONORIFICS.has(surface.trim().replace(/\.$/, '').toLowerCase())
+}
+
+function HonorificBody() {
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="font-body text-[13px] font-[600] text-[var(--t2)]">호칭이에요 (이름 앞에 붙는 말)</p>
+      <p className="font-body text-[11px] leading-relaxed text-[var(--t2)]">
+        Mr.·Mrs.·Dr. 처럼 사람 이름 앞에 붙어 「~씨·~부인·~박사」를 뜻해요. 바로 뒤 이름과 함께 읽으면 돼요.
       </p>
     </div>
   )

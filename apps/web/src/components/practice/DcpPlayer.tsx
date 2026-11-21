@@ -24,7 +24,7 @@ import {
   pickExplanationText,
 } from '@/lib/learner/dcp'
 
-import { isChoiceDcpType } from '@/lib/learner/dcp-types'
+import { isBankChoiceDcpType, isChoiceDcpType } from '@/lib/learner/dcp-types'
 import { isUnderlineChoiceDcpType, type DcpUnderlinePayload } from '@/lib/learner/dcp-underline'
 import { gradeDcpItem, recordDcpErrorCause } from '@/lib/learner/dcp-actions'
 import { OUTCOME_UNKNOWN_COPY } from '@/lib/learner/article-practice-contract'
@@ -47,6 +47,7 @@ export function DcpPlayer({
   doneCopy,
   onGraded,
   onBack,
+  backFresh = false,
   revisit = false,
   causeChips = true,
   causeHref,
@@ -60,8 +61,11 @@ export function DcpPlayer({
   feedbackFocus = false,
   blankContextCompare = false,
   outcomeUnknownNotice = true,
+  regionLabel = '구문 연습',
 }: {
   items: DcpItem[]
+  /** 화면 읽기에 들리는 영역 이름(opt-in) — 없으면 「구문 연습」. 교재 꼭지처럼 구문 연습이 아닌 자리만 바꾼다 */
+  regionLabel?: string
   /** 온 곳으로 돌아가는 경로 — 페이지가 `?from=` 을 검증해 넘긴다(하드코딩 `/hub` 였다). */
   backHref?: string
   backCta?: string
@@ -79,6 +83,11 @@ export function DcpPlayer({
   onGraded?: (item: DcpItem, result: DcpGradeOk) => void
   /** 완료 화면의 돌아가기를 눌렀다(계측용) */
   onBack?: () => void
+  /**
+   * 돌아갈 화면이 방금 푼 결과로 바뀌는 곳이면 켠다(S56 · 작업 F B-W20) — 화면 안 이동(Link)은 라우터 캐시에 남은
+   * 옛 화면(예: 학습지도의 남은 꼭지 수)을 30초 동안 보여 준다. 켜면 같은 주소로 문서 전체를 새로 읽는다. 기록은 다시 쓰지 않는다(이동뿐).
+   */
+  backFresh?: boolean
   /**
    * 완료 화면의 「이미 본 해설 다시 보기」(opt-in). 세션 · 자료 경계를 확인한 호출자(기사 연습 다리 · 합성 dev)만 켠다.
    * 끄면 피드백 기록을 아예 모으지 않는다(예전 동작).
@@ -345,7 +354,7 @@ export function DcpPlayer({
     }
     return (
       <section
-        aria-label="구문 연습 완료"
+        aria-label={`${regionLabel} 완료`}
         className="flex flex-col items-center gap-4 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-8 text-center shadow-[var(--sh-sm)]"
       >
         <span
@@ -361,20 +370,16 @@ export function DcpPlayer({
             data-testid="dcp-done-title"
             className="rounded-[var(--r-sm)] font-display text-[18px] font-[800] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
           >
-            {custom ? custom.title : items.every((x) => isUnderlineChoiceDcpType(x.type)) ? '어휘 연습을 마쳤어요' : '오늘 구문 연습을 마쳤어요'}
+            {custom ? custom.title : items.every((x) => x.type === 'vocab_choice') ? '어휘 연습을 마쳤어요' : items.every((x) => x.type === 'grammar_choice') ? '어법 연습을 마쳤어요' : '오늘 구문 연습을 마쳤어요'}
           </h2>
           <p className="mt-1 break-keep font-body text-[13px] text-[var(--t2)]" data-testid="dcp-done-body">
             {custom ? custom.body : `${total}문항 중 ${correctCount}문항을 맞혔어요. 꾸준함이 실력이 돼요.`}
           </p>
         </div>
-        <Link
-          href={backHref}
-          onClick={onBack}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] no-underline shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] active:bg-[var(--p-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)]"
-        >
+        <BackLink href={backHref} fresh={backFresh} onClick={onBack}>
           <Home size={16} strokeWidth={2} aria-hidden />
           {backCta}
-        </Link>
+        </BackLink>
         {doneChoice && (
           <Link
             href={doneChoice.href}
@@ -419,7 +424,7 @@ export function DcpPlayer({
   if (!item) return null
 
   return (
-    <section aria-label="구문 연습" className="flex flex-col gap-4">
+    <section aria-label={regionLabel} className="flex flex-col gap-4">
       {/* 진행 */}
       <div className="flex items-center gap-3">
         <span className="font-mono text-[12px] font-[700] text-[var(--t2)]">
@@ -488,7 +493,7 @@ export function DcpPlayer({
             submitting={phase === 'grading'}
             onSubmit={handleSubmit}
           />
-        ) : isChoiceDcpType(item.type) ? (
+        ) : isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type) ? (
           <DcpChoiceItem
             payload={item.payload as DcpChoicePayload}
             submitting={phase === 'grading'}
@@ -544,6 +549,14 @@ export function shouldFocusFeedback({ intent, phase, active, body }: { intent: b
   if (!intent || phase !== 'graded') return false
   const a = active as { isConnected?: boolean } | null
   return !a || a === body || a.isConnected === false
+}
+
+/** 완료 화면의 돌아가기(S56) — fresh 면 문서 전체 이동(<a>), 아니면 화면 안 이동(Link). 모양 · 초점(S55)은 같다 */
+export function BackLink({ href, fresh, onClick, children }: { href: string; fresh: boolean; onClick?: () => void; children: ReactNode }) {
+  const className = 'inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] no-underline shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] active:bg-[var(--p-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)]'
+  return fresh
+    ? <a href={href} onClick={onClick} className={className} data-testid="dcp-back" data-fresh="true">{children}</a>
+    : <Link href={href} onClick={onClick} className={className} data-testid="dcp-back">{children}</Link>
 }
 
 // ── T-0249 — 다음 · 마치기 뒤 초점 인계(순수) ──
@@ -682,13 +695,15 @@ function Feedback({
           {/* 유형마다 '무엇을 잘했는지' 가 다르다 — 한 문장으로 뭉개면 선택지 유형에서 어색해진다. */}
           {correct
             ? isUnderlineChoiceDcpType(item.type)
-              ? '정확해요! 문맥에 맞지 않는 낱말을 찾았어요.'
+              ? item.type === 'grammar_choice'
+                ? '정확해요! 어법상 틀린 자리를 찾았어요.'
+                : '정확해요! 문맥에 맞지 않는 낱말을 찾았어요.'
               : isMeaningEvidenceType(item.type)
               ? '정확해요! 고른 답이 맞았어요.'
-              : isChoiceDcpType(item.type)
+              : isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)
               ? '정확해요! 근거를 잘 찾았어요.'
               : '정확해요! 문장 흐름을 잘 잡았어요.'
-            : isChoiceDcpType(item.type) || isUnderlineChoiceDcpType(item.type)
+            : isChoiceDcpType(item.type) || isUnderlineChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)
               ? '아쉬워요 — 정답과 근거를 함께 볼게요.'
               : '아쉬워요 — 정답 흐름을 함께 볼게요.'}
         </p>
@@ -772,7 +787,7 @@ function Feedback({
       <button
         type="button"
         onClick={onNext}
-        className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)]"
+        className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)]"
       >
         {review === true ? '요약으로' : isLast ? '마치기' : '다음'}
         <ArrowRight size={15} strokeWidth={2.25} aria-hidden />
@@ -859,7 +874,7 @@ function Reveal({ item, answerKey }: { item: DcpItem; answerKey: Record<string, 
           </span>
           <p className="min-w-0 flex-1 break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">
             {u.label} <span className="font-serif line-through">{u.word}</span>
-            {original ? <> → <span className="font-serif font-[700]">{original}</span> 가 와야 뜻이 이어져요</> : null}
+            {original ? <> → <span className="font-serif font-[700]">{original}</span> {item.type === 'grammar_choice' ? '가 어법에 맞아요' : '가 와야 뜻이 이어져요'}</> : null}
           </p>
         </div>
         <ExplanationNote answerKey={answerKey} />
@@ -867,8 +882,9 @@ function Reveal({ item, answerKey }: { item: DcpItem; answerKey: Record<string, 
     )
   }
   // ── 선택지 9종 — 정답 번호 + 해설 ──
-  if (isChoiceDcpType(item.type)) {
-    const answer = answerKey.answer
+  // 무관한 문장(은행 · irrelevant)은 정답 자리를 answer_key.position 에 둔다 — 같은 번호 꼴이라 함께 그린다
+  if (isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)) {
+    const answer = isBankChoiceDcpType(item.type) ? answerKey.position : answerKey.answer
     const p = item.payload as DcpChoicePayload
     if (typeof answer !== 'number') return null
     return (

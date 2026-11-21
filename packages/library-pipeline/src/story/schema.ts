@@ -78,6 +78,12 @@ export const REVIEW_CHECKS = [
   'naturalness',
   'activities',
   'assets',
+  'reader_stopping_points',
+  'next_unit_interest',
+  'character_voice',
+  'clue_preservation',
+  // Supplied external aggregate assessment; never substitutes the four required profile checks.
+  'reader_experience',
 ] as const
 
 const EditionKind = z.enum(EDITION_KINDS)
@@ -377,6 +383,8 @@ const AssetDeclSchema = z
 export const EditionArtifactSchema = z
   .object({
     schema: z.literal('lcp-story/edition@1'),
+    /** Absent on immutable legacy artifacts; new exports require reader-centred review. */
+    review_profile: z.literal('reader-interest-v1').optional(),
     task_id: z.string().min(1),
     binding: EditionBindingSchema,
     edition_key: Slug,
@@ -444,19 +452,35 @@ export const ReviewArtifactSchema = z
           .strict(),
       )
       .min(1),
-    issues: z.array(
+    issues: z.array(z.union([
       z
         .object({
-          issue_id: Slug,
+          // External reviewers' case-sensitive labels are preserved (e.g. E1-baker-shoulders).
+          issue_id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/),
           severity: z.enum(['critical', 'major', 'minor']),
           status: z.enum(['open', 'resolved', 'accepted_risk']),
           unit_ids: z.array(Slug),
           summary: Text,
         })
         .strict(),
-    ),
+      // Scheduled reviewers' original issue format is retained, never translated into another issue.
+      z.object({
+        id: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/),
+        severity: z.enum(['critical', 'major', 'minor']),
+        status: z.enum(['open', 'resolved', 'accepted_risk']),
+        // External location labels also include 목차 or a list followed by 외; they are not unit IDs.
+        unit: Text.refine(value => !/[<>\u0000-\u001F]/u.test(value)),
+        quote: Text,
+        problem: Text,
+        fix: Text,
+      }).strict(),
+    ])),
     verdict: z.enum(['approve', 'changes_requested', 'hold', 'reject']),
     reviewed_at: IsoTime,
+    review_time_precision: z.literal('day').optional(),
+    external_source_sha256: Sha256.optional(),
+    recommendations: z.array(Text).optional(),
+    method: Text.optional(),
   })
   .strict()
 

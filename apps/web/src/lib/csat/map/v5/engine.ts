@@ -19,6 +19,16 @@ export const isV5 = (env?: Record<string, string | undefined>) => mapEngine(env)
  */
 export const KICE3_ONLY_ENV = 'CSAT_GOAL_KICE3_ONLY' as const
 export const kice3Only = (env: Record<string, string | undefined> = process.env) => env[KICE3_ONLY_ENV] === '1'
+/**
+ * 「학평 원문 노출」(S41 쪼개기 · 학평 권리 결정 A 안 「원문 없이 고1 · 고2 켜기」 용). 서버 환경 변수 CSAT_HAK_TEXT.
+ * 값이 정확히 "0" 일 때만 닫힌다 — 없거나 다른 값이면 지금 그대로 열림(개발 미리 걷기는 원문 포함이었으므로 기본값을 바꾸지 않는다).
+ * 닫으면: 목표 화면 「분석할 문항」 에서 학력평가 문항 화면 링크를 내지 않고(hak_closed) · 학습자 문항 화면이 학평 골격(근거 인용 = 지문 조각)을 읽지 않는다.
+ * 고1 · 고2 기준(기준 고르기 · 목표 · 학평 응답지 회차)은 CSAT_GOAL_KICE3_ONLY 만 본다. KICE3_ONLY=1 이면 학평 링크도 지금처럼 닫힌다.
+ */
+export const HAK_TEXT_ENV = 'CSAT_HAK_TEXT' as const
+export const hakTextOff = (env: Record<string, string | undefined> = process.env) => env[HAK_TEXT_ENV] === '0'
+/** 목표 화면이 학력평가 문항 화면 링크를 내도 되나 — KICE3_ONLY 도 아니고 CSAT_HAK_TEXT=0 도 아닐 때만 */
+export const hakItemLinksOpen = (env: Record<string, string | undefined> = process.env) => !kice3Only(env) && !hakTextOff(env)
 
 /**
  * 「띠 맞춤」(S45 §3 · 기본 꺼짐). 서버 환경 변수 CSAT_MAP_BAND_FIT=1 일 때만 켜진다 — 시험 밖에서 켜지 않는다(공개 결정 전).
@@ -44,6 +54,26 @@ export const cellMixOn = (env: Record<string, string | undefined> = process.env)
  *   judgeable   — few_full + 긴 창(6장)으로도 문항이 3개 미만인 칸은 「응답지로 확인할 수 없는 칸」 으로 최소선에서 빼고 따로 말한다(확인할 수 있는 칸이 하나 이상 안정이어야 한다)
  */
 export const REACH_RULE_ENV = 'CSAT_MAP_REACH_RULE' as const
-export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable'
-export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable']
+/**
+ * 전망 중간 신호(S52 · 기본 꺼짐) — 「채울 칸이 두 주기째 줄지 않음」 을 관리 고리의 한 줄로(stall.ts). CSAT_MAP_OUTLOOK_STALL=1 일 때만.
+ * 전망 규칙(순조 · 주의 · 손볼 때)의 계산은 바꾸지 않고 화면의 사유 한 줄만 더한다. 채택 · 공개는 사용자 결정(_f/B_DECISIONS_FOR_USER.md).
+ */
+export const OUTLOOK_STALL_ENV = 'CSAT_MAP_OUTLOOK_STALL' as const
+export const outlookStallOn = (env: Record<string, string | undefined> = process.env) => env[OUTLOOK_STALL_ENV] === '1'
+/**
+ * 교재 풀이 칸 보조 한 줄(S66 ②㉡ · 기본 꺼짐) — 채울 칸마다 정확 교재를 최근 2주에 안정적으로 맞혔으면 그 칸 아래 한 줄(bank-aux.ts).
+ * CSAT_MAP_BANK_AUX=1 일 때만. 칸 상태 · 채울 칸 · 도달 · 계획의 계산은 바꾸지 않는다(말만 더한다).
+ */
+export const BANK_AUX_ENV = 'CSAT_MAP_BANK_AUX' as const
+export const bankAuxOn = (env: Record<string, string | undefined> = process.env) => env[BANK_AUX_ENV] === '1'
+/*   judgeable2  — judgeable + 점수 조건 「최근 두 장 연속 목표 등급 이상」(S66 · B_DECISIONS ①㉣ 채택 · 정본 후보 v5-canon-1.16 · 모의 거짓 0) */
+/*   judgeable3  — (권고 · 지시판 B 3번 측정) 칸: 「문항 적은 안정」 인정 + 지금 창 문항 5 미만 「부족」 칸 제외 · 점수: 최근 세 기록 연속 목표 이상 */
+/**
+ * 도달 표시 두 단계(거짓 표시 줄이기 2 · 기본 꺼짐) — CSAT_MAP_REACH_CONFIRM=1 일 때만. 판정(cellsMet · scoreMet)은 그대로 두고
+ * 처음 도달은 「도달한 것 같아요 — 한 번 더 확인」, 바로 앞 기록 시점에도 도달이었으면 확정으로 말한다(모의 b1 · b2 에서 확정 거짓 표시 학습자 48→28 · 38→15).
+ */
+export const REACH_CONFIRM_ENV = 'CSAT_MAP_REACH_CONFIRM' as const
+export const reachConfirmOn = (env: Record<string, string | undefined> = process.env) => env[REACH_CONFIRM_ENV] === '1'
+export type ReachRule = 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
+export const REACH_RULES: readonly ReachRule[] = ['now', 'few_full', 'long_window', 'judgeable', 'judgeable2', 'judgeable3']
 export const reachRuleOf = (env: Record<string, string | undefined> = process.env): ReachRule => { const v = env[REACH_RULE_ENV]; return (REACH_RULES as readonly (string | undefined)[]).includes(v) ? (v as ReachRule) : 'now' }

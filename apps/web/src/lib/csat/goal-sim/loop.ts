@@ -7,7 +7,7 @@
 
 import { composeGoalReach, type ComposeInput, type FrozenPlan, type GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { LearnerRecord } from '@/lib/csat/map/v5/cells'
-import { gradeOfScore, marginCells, type CellId, type Grade } from '@/lib/csat/map/v5/definition'
+import { exactCells, gradeOfScore, marginCells, type CellId, type Grade } from '@/lib/csat/map/v5/definition'
 import type { ExamInfo } from '@/lib/csat/map/v5/input-only'
 import type { MethodId, PlanChoice } from '@/lib/csat/map/v5/plan'
 
@@ -48,7 +48,11 @@ export interface RunInput {
   /** S39 §1-5 · S-6 안: weakOnly = 「자료 부족」 칸은 연습 줄에서 빼고(확인할 칸) 흔들림 · 비어 있음 칸만 연습한다(합성 학습자의 선택으로 흉내) */
   gapRule?: 'all' | 'weakOnly'
   /** LONG_B 3단계 — 도달 최소선 규칙(스위치 CSAT_MAP_REACH_RULE 와 같은 값 · 없으면 now) */
-  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable'
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
+  /** 거짓 표시 줄이기 2 — 스위치 CSAT_MAP_REACH_CONFIRM 과 같은 값(reached.confirm) */
+  reachConfirm?: boolean
+  /** S52 — 전망 중간 신호를 센다(스위치 CSAT_MAP_OUTLOOK_STALL 과 같은 길) */
+  outlookStall?: boolean
 }
 
 export interface PointedCell { cell: CellId; state: string; n: number; trueP: number | null; trulyWeak: boolean | null; unstable: boolean }
@@ -62,6 +66,8 @@ export interface RoundSnap {
   trueScore: number
   stage: GoalReachView['stage']
   pointed: PointedCell[]
+  /** S52 — 그 회차 화면에 「채울 칸이 두 주기째 줄지 않음」 이 섰는가(outlookStall 일 때만 의미) */
+  stall: boolean
   /** 가리킨 칸 가운데 실제로 약한 칸의 비율(판정할 수 있는 칸만) · 앞 3칸 */
   precision: number | null
   precisionTop3: number | null
@@ -83,6 +89,10 @@ export interface RoundSnap {
   allocOptions: { needWeeklyMinutes: number | null; needWeeks: number | null } | null
   /** 지도의 도달 표시 — 목표 등급 최소선 칸이 모두 안정인가 · 실제 점수가 목표 이상인가 */
   reached: GoalReachView['reached']
+  /** judgeable3 가 도달 최소선에서 뺀 칸(gap.reachSkipped 그대로 · 다른 규칙이면 빈 목록) */
+  reachSkipped: string[]
+  /** 거짓 표시 줄이기 2 — 목표 등급 최소선(딱 맞춘 판) 칸의 그 회차 상태 · 문항 수(뺀 칸 포함 · 견주기용 기록) */
+  reachCells: { cell: string; state: string; n: number }[]
   planChange: boolean
   checkpoints: string[]
 }
@@ -143,12 +153,12 @@ export function runLearner(input: RunInput): RunResult {
   const flag = (code: FlagCode, round: number, detail: string) => flags.push({ code, round, detail })
   const view = (day: number, draft?: ComposeInput['draft']): GoalReachView => composeGoalReach({
     basis: criterion.basis, frozen, draft, asOf: at(day, 12), goal, records, scores, choices, dailyBasics: false, planAsOf, methodHistory,
-    exams: [...input.catalog], takenExamIds: taken, done, decided, reachRule: input.reachRule,
+    exams: [...input.catalog], takenExamIds: taken, done, decided, reachRule: input.reachRule, ...(input.reachConfirm ? { reachConfirm: true } : {}), outlookStall: input.outlookStall,
   })
   const save = (day: number, draft?: ComposeInput['draft']) => { const x = view(day, draft); if (x.alloc) frozen = { savedAt: at(day, 12), goalVersionId: null, lines: x.lines, alloc: x.alloc } }
   const sit = (exam: SimExam, day: number) => {
     const s = makeSheet(exam, criterion, ability, boost(), params, rand, at(day), at(day, 10))
-    records.push(s.record); scores.push({ takenAt: s.record.takenAt, total: s.total, grade: null, source: 'sheet' }); taken.push(exam.id)
+    records.push(s.record); scores.push({ takenAt: s.record.takenAt, total: s.total, grade: null, source: 'sheet', examId: exam.id }); taken.push(exam.id)
     return s.total
   }
   const pickExam = (v: GoalReachView, round: number): SimExam | null => {
@@ -175,7 +185,7 @@ export function runLearner(input: RunInput): RunResult {
     const missedClear = clearWeak.filter((c) => !pointedSet.has(c))
     const trueScore = expectedScore(input.exams, ability, boost(), params)
     const s: RoundSnap = {
-      round, day, examId, observedScore: observed, observedGrade: v.current.grade, trueScore: +trueScore.toFixed(2), stage: v.stage, pointed,
+      round, day, examId, observedScore: observed, observedGrade: v.current.grade, trueScore: +trueScore.toFixed(2), stage: v.stage, pointed, stall: !!v.stall,
       precision: judged.length ? judged.filter((p) => p.trulyWeak).length / judged.length : null,
       precisionTop3: top.length ? top.filter((p) => p.trulyWeak).length / top.length : null,
       missedWeak, weakInMargin: weakInMargin.length,
@@ -183,7 +193,7 @@ export function runLearner(input: RunInput): RunResult {
       coverage: v.alloc ? +v.alloc.coverage.toFixed(2) : null, weeksAvailable: v.alloc?.weeksAvailable ?? null, outlook: v.outlook?.level ?? null,
       outlookReasons: v.outlook?.reasons ?? [], outlookLevers: v.outlook?.levers ?? [],
       allocOptions: v.alloc ? { needWeeklyMinutes: v.alloc.options.needWeeklyMinutes, needWeeks: v.alloc.options.needWeeks } : null,
-      missedClear, clearWeakInMargin: clearWeak.length, reached: v.reached, planChange: v.planChange !== null,
+      missedClear, clearWeakInMargin: clearWeak.length, reached: v.reached, reachSkipped: v.gap?.reachSkipped ?? [], reachCells: exactCells(input.targetGrade, criterion.basis).map((c) => { const st = v.map.cells[c]; return { cell: c, state: st?.state ?? 'insufficient', n: st?.n ?? 0 } }), planChange: v.planChange !== null,
       checkpoints: v.checkpoints.map((c) => `${c.cell}:${c.result.outcome}`),
     }
     rounds.push(s)

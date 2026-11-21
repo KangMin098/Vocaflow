@@ -115,10 +115,10 @@ describe('loadStoryReturnTarget — 공개 서가 메타만', () => {
     const c = { rpc: async (fn: string) => (calls.push(fn), res), auth: {}, from: () => { throw new Error('no table reads') } } as unknown as StoryLearnerClient
     return { c, calls }
   }
-  it('ok · 범위 밖 단위 · 서가에 없음(철회/보류/미발행) · 조회 실패를 구분한다 · story_catalog 만 부른다', async () => {
+  it('ok · 범위 밖 단위 · 서가에 없음(철회/보류/미발행) · 조회 실패를 구분한다 · story_discovery 만 부른다', async () => {
     const ok = client({ data: [row(RK)], error: null })
     expect(await loadStoryReturnTarget({ client: ok.c }, { releaseKey: RK, unitIndex: 2 })).toEqual({ status: 'ok', releaseKey: RK, unitIndex: 2, title: 'The Gull', unitCount: 3 })
-    expect(ok.calls).toEqual(['story_catalog'])
+    expect(ok.calls).toEqual(['story_discovery'])
     expect(await loadStoryReturnTarget({ client: client({ data: [row(RK)], error: null }).c }, { releaseKey: RK, unitIndex: 3 })).toEqual({ status: 'bad_unit', releaseKey: RK, title: 'The Gull', unitCount: 3 })
     expect(await loadStoryReturnTarget({ client: client({ data: [], error: null }).c }, { releaseKey: RK, unitIndex: 0 })).toEqual({ status: 'unavailable' })
     expect(await loadStoryReturnTarget({ client: client({ data: null, error: { message: 'down' } }).c }, { releaseKey: RK, unitIndex: 1 })).toEqual({ status: 'error', releaseKey: RK, unitIndex: 1 })

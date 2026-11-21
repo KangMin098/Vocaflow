@@ -30,7 +30,7 @@ describe('parseUnderlinePayload', () => {
     expect(parseUnderlinePayload('vocab_choice', { ...RAW, underlines: [RAW.underlines[1], RAW.underlines[0], ...RAW.underlines.slice(2)] })).toBeNull()
     expect(parseUnderlinePayload('vocab_choice', { ...RAW, underlines: [{ ...RAW.underlines[0]!, sentenceIdx: 9 }, ...RAW.underlines.slice(1)] })).toBeNull()
     expect(parseUnderlinePayload('vocab_choice', { ...RAW, underlines: [{ ...RAW.underlines[0]!, word: 'absent' }, ...RAW.underlines.slice(1)] })).toBeNull()
-    expect(parseUnderlinePayload('grammar_choice', RAW)).toBeNull()
+    expect(parseUnderlinePayload('grammar_fix', RAW)).toBeNull()
   })
 })
 

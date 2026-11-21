@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vocaflow.app/schemas/lineart-spec.v1.json",
+  "title": "Vocaflow line-art scene spec v1",
+  "$comment": "교차 규칙(장면에 있는 배우만 · 동사별 값 · sentence 증가)은 @vocaflow/lineart/schema validateSpec 이 추가로 검사한다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "scenes",
+    "lines"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "book": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "scenes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "set",
+          "tau",
+          "actors"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "set": {
+            "enum": [
+              "street",
+              "lab",
+              "baker",
+              "harbour",
+              "frontier",
+              "ward",
+              "bar"
+            ]
+          },
+          "tau": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "cam": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -400,
+                "maximum": 1400
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 480
+              },
+              "z": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 4
+              }
+            }
+          },
+          "actors": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "holmes",
+                "watson",
+                "stamford",
+                "watson_army",
+                "murray",
+                "officer",
+                "barman",
+                "packhorse",
+                "hansom"
+              ]
+            },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -400,
+                  "maximum": 1400
+                },
+                "dir": {
+                  "enum": [
+                    1,
+                    -1
+                  ]
+                },
+                "pose": {
+                  "enum": [
+                    "stand",
+                    "pocket",
+                    "wave",
+                    "shake",
+                    "point",
+                    "up",
+                    "surprised",
+                    "hold",
+                    "talk",
+                    "tip",
+                    "salute",
+                    "hurt"
+                  ]
+                },
+                "holding": {
+                  "type": "boolean"
+                },
+                "hidden": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sentence",
+          "s"
+        ],
+        "properties": {
+          "sentence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "anchor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "s": {
+            "type": "string"
+          },
+          "do": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "prefixItems": [
+                {
+                  "enum": [
+                    "holmes",
+                    "watson",
+                    "stamford",
+                    "watson_army",
+                    "murray",
+                    "officer",
+                    "barman",
+                    "packhorse",
+                    "hansom",
+                    "@"
+                  ]
+                },
+                {
+                  "enum": [
+                    "walk",
+                    "pose",
+                    "face",
+                    "hold",
+                    "jump",
+                    "tip",
+                    "vanish",
+                    "appear",
+                    "lights"
+                  ]
+                },
+                {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean"
+                  ]
+                },
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 12
+                },
+                {
+                  "enum": [
+                    "stand",
+                    "pocket",
+                    "wave",
+                    "shake",
+                    "point",
+                    "up",
+                    "surprised",
+                    "hold",
+                    "talk",
+                    "tip",
+                    "salute",
+                    "hurt"
+                  ]
+                }
+              ],
+              "items": false
+            }
+          },
+          "cam": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": -400,
+                "maximum": 1400
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 480
+              },
+              "z": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 4
+              }
+            }
+          },
+          "tau": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -16,12 +16,15 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useRef, useState, type MouseEvent } from 'react'
 import { Clock, BookImage, BookOpen, Layers, Volume2 } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { Dialog, DialogColumns, DialogSection } from '@/components/ui/Dialog'
 import { BTN, DIALOG } from '@/components/ui/tines-kit'
 import { VocabSpreadSheet } from '@/components/library/vocab/VocabSpreadSheet'
+import { BookPreviewDialog } from '@/components/library/books/BookPreviewDialog'
 import { bookCover } from '@/lib/library/book-cover'
 import { judgeIPlusOne } from '@/lib/library/i-plus-one'
 import { formatReadingTime } from '@/lib/library/reading-time'
@@ -73,6 +76,8 @@ interface BookVariant {
   mine?: MyProgress
   ctaHref: string
   ctaLabel: string
+  /** 공용 도서의 첫 장 미리보기(학습 등록 없이 열기). */
+  canPreview?: boolean
   /** v07 CCP — 만화 진입(포맷 선택). 발행 만화가 있는 도서에서만 non-null */
   comicHref?: string | null
   comicLabel?: string
@@ -162,6 +167,16 @@ function tagsOf(v: DetailVariant): string[] {
 }
 
 export function NetflixDetailSheet({ variant, onClose }: Props) {
+  const router = useRouter()
+  const afterUnwindRef = useRef<(() => void) | null>(null)
+  const [previewOpen, setPreviewOpen] = useState(false)
+  const navigate = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.currentTarget.target === '_blank') return
+    event.preventDefault()
+    const href = event.currentTarget.getAttribute('href')!
+    afterUnwindRef.current = () => router.push(href)
+    onClose()
+  }
   // 마운트 = 열림. Esc · 바깥 · 뒤로가기 · 포커스 가둠 · 스크롤 잠금은 Dialog 의 계약이다.
   if (!variant) return null
 
@@ -176,6 +191,7 @@ export function NetflixDetailSheet({ variant, onClose }: Props) {
   return (
     <Dialog
       onClose={onClose}
+      afterUnwindRef={afterUnwindRef}
       size="xl"
       crumbs={crumbsOf(variant)}
       title={
@@ -205,7 +221,7 @@ export function NetflixDetailSheet({ variant, onClose }: Props) {
           )}
         </>
       }
-      footer={<Footer variant={variant} onClose={onClose} />}
+      footer={<Footer variant={variant} onClose={onClose} onNavigate={navigate} onPreview={() => setPreviewOpen(true)} />}
     >
       <DialogColumns
         main={
@@ -217,6 +233,10 @@ export function NetflixDetailSheet({ variant, onClose }: Props) {
         }
         side={<SideColumn variant={variant} />}
       />
+      {variant.type === 'book' && previewOpen && (
+        <BookPreviewDialog key={variant.id} bookId={variant.id} title={variant.title} author={variant.author}
+          cefrLevel={variant.cefrLevel} wordCount={variant.wordCount} onClose={() => setPreviewOpen(false)} />
+      )}
     </Dialog>
   )
 }
@@ -792,7 +812,7 @@ function VocabBody({ v }: { v: VocabVariant }) {
 // ─── 바닥 CTA ────────────────────────────────────────────
 // `Dialog` 가 `<footer>` 와 가로선·여백을 그린다 — 여기서는 버튼만 낸다(footer 중첩 금지).
 // 참조의 바닥은 알약 버튼 줄이다: 2차는 테두리, 1차는 꽉 찬 보라.
-function Footer({ variant, onClose }: { variant: DetailVariant; onClose: () => void }) {
+function Footer({ variant, onClose, onNavigate, onPreview }: { variant: DetailVariant; onClose: () => void; onNavigate: (event: MouseEvent<HTMLAnchorElement>) => void; onPreview: () => void }) {
   if (variant.type === 'vocab') {
     return (
       <>
@@ -800,7 +820,7 @@ function Footer({ variant, onClose }: { variant: DetailVariant; onClose: () => v
           닫기
         </button>
         {variant.secondaryHref && variant.secondaryLabel && (
-          <Link href={variant.secondaryHref} onClick={onClose} className={`${BTN.soft} ml-auto`}>
+          <Link href={variant.secondaryHref} onClick={onNavigate} className={`${BTN.soft} ml-auto`}>
             <Volume2 size={14} aria-hidden />
             {variant.secondaryLabel}
           </Link>
@@ -837,16 +857,22 @@ function Footer({ variant, onClose }: { variant: DetailVariant; onClose: () => v
       <button type="button" onClick={onClose} className={`${BTN.secondary} ${showUnenroll ? 'ml-auto' : ''}`}>
         나중에
       </button>
+      {variant.type === 'book' && variant.canPreview && (
+        <button type="button" onClick={onPreview} className={BTN.soft}>
+          <BookOpen size={14} aria-hidden />
+          본문 미리보기
+        </button>
+      )}
       {/* 포맷 선택 — 만화 발행 도서만. 본문 CTA 와 동등 위계(강요 아님) */}
       {variant.type === 'book' && variant.comicHref && (
-        <Link href={variant.comicHref} onClick={onClose} className={`${BTN.soft} ${showUnenroll ? '' : 'ml-auto'}`}>
+        <Link href={variant.comicHref} onClick={onNavigate} className={`${BTN.soft} ${showUnenroll ? '' : 'ml-auto'}`}>
           <BookImage size={14} aria-hidden />
           {variant.comicLabel ?? '만화로 읽기'}
         </Link>
       )}
       <Link
         href={variant.ctaHref}
-        onClick={onClose}
+        onClick={onNavigate}
         className={`${BTN.primary} ${showUnenroll || hasComic ? '' : 'ml-auto'}`}
       >
         {variant.ctaLabel}
