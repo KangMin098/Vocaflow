@@ -1022,3 +1022,13 @@
   .rail[data-collapsed='true'] .railStart, .rail[data-collapsed='true'] .railSearch { width: 44px; padding: 0; font-size: 0; gap: 0; }
   .rail[data-collapsed='true'] .railStart svg, .rail[data-collapsed='true'] .railSearch svg { width: 18px; height: 18px; }
 }
+
+/* 2차 ①(CSAT_ANALYSIS_V2 문항 화면) — 좁은 폭에서 레일의 내 자료 · 바로가기가 세로로 쌓여 오른쪽으로 삐져나오던 것: 한 줄 가로 띠 안에 눕힌다 */
+@media (max-width: 899px) {
+  .root:has([data-v2="on"]) > .rail { min-width: 0; max-width: 100vw; }
+  .root:has([data-v2='on']) .railShortcuts,
+  .root:has([data-v2='on']) .railPersonal,
+  .root:has([data-v2='on']) .railFooter { display: flex; flex-direction: row; align-items: center; gap: 4px; flex-shrink: 0; }
+  .root:has([data-v2='on']) .railStart,
+  .root:has([data-v2='on']) .railSearch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; white-space: nowrap; }
+}
