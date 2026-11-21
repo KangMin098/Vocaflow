@@ -62,7 +62,7 @@ import type { MeaningNote } from '@/lib/csat/meaning-note'
 import { touchedItems, withView } from '@/lib/csat/continuity'
 import { pickNextItem } from '@/lib/csat/next-item'
 import { distractorsAreTrue, teachingModelOf } from '@/lib/csat/teaching-contract'
-import { toItemSlug } from '@/lib/csat/item-slug'
+import { fromItemSlug, toItemSlug } from '@/lib/csat/item-slug'
 import { REVEAL_FAILED_TEXT, revealFailureReason, type RevealFailure } from '@/lib/csat/theater-reveal-failure'
 import { createClient as createBrowserClient } from '@/lib/supabase/client'
 import { loadSyncedDissectionRecord, updateDissectionRecord } from '@/lib/csat/session/store'
@@ -102,6 +102,8 @@ import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNext
 import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
 import { LoopRail, loopStage } from './LoopRail'
 import { LoopSummaryCard } from './LoopSummaryCard'
+import { CriterionCard } from './CriterionCard'
+import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
@@ -600,6 +602,8 @@ export function AnalysisTheater({
       pickCompared(record)
       // 이 문항을 출처로 저장한 기준들 — 정답 공개 뒤 문항별 원리가 오면 태그가 달라지므로 태그 집합째로 든다
       setSavedTags(new Set(record.formulas.filter((f) => f.sources.includes(itemId)).map((f) => f.tag)))
+      // 재확인 문항(v2) — 이 문항 · 출발 문항 · 같은 유형에서 담은 내 기준을 판단 전에 먼저 보인다
+      if (v2 && judge?.phase === 'delayed') setRecheckCriteria(criteriaForItem(record.formulas, { itemId, typeId, srcItemId: judge.src ? fromItemSlug(judge.src) : null }))
       const { session: s, resumed } = opened as { session: LearningSession; resumed: boolean }
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
       // 남긴다(viewed_first · 시도 없음). 같은 문항의 Practice · 확인 과제가 독립 수행으로 잘못 세지지 않게 한다.
@@ -769,14 +773,15 @@ export function AnalysisTheater({
   const [savedTags, setSavedTags] = useState<ReadonlySet<string>>(new Set())
   const principleSaved = principleTag != null && savedTags.has(principleTag)
   const principleSaving = useRef(false)
-  const savePrinciple = () => {
+  const [recheckCriteria, setRecheckCriteria] = useState<CriterionView[]>([])
+  const savePrinciple = (mine?: string) => {
     if (!criterion || !principleTag || principleSaved) return
     const tag = principleTag
     void persistPrinciple({
       pending: principleSaving,
       save: () => persist((r) => {
         const prev = r.formulas.find((f) => f.tag === tag)
-        const f = criterionFormula(criterion, { tag, typeId, itemId, prevSources: prev?.sources ?? [] })
+        const f = v2 ? keepCriterion(criterion, { tag, typeId, itemId, prev, mine }) : criterionFormula(criterion, { tag, typeId, itemId, prevSources: prev?.sources ?? [] })
         return { ...r, formulas: [...r.formulas.filter((x) => x.tag !== tag), f], updatedAt: Date.now() }
       }),
       onSaved: () => {
@@ -1873,6 +1878,12 @@ export function AnalysisTheater({
               <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={() => void finishProbe()} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
             </div>
           ) : null}
+          {judging && recheckCriteria.length ? (
+            <aside className={`${styles.recheckCriteria} break-keep`} aria-label="이 문항에 쓸 내 기준" data-testid="recheck-criteria">
+              <b>먼저 내 기준을 떠올려 보세요</b>
+              <ul>{recheckCriteria.map((c) => <li key={c.tag}>{c.text}</li>)}</ul>
+            </aside>
+          ) : null}
           {judging ? (
             <div className={styles.judgeFirstPane}>
               <JudgeFirst
@@ -2082,7 +2093,7 @@ export function AnalysisTheater({
                     v2={v2}
                     sentenceCount={map?.sentences?.length ?? 0}
                   />
-                  {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
+                  {criterion ? (v2 ? <CriterionCard criterion={criterion} kept={principleSaved} onKeep={(text) => savePrinciple(text)} /> : <CriterionLine criterion={criterion} kept={principleSaved} onKeep={() => savePrinciple()} />) : null}
                   {/* 적용 링크 옆에 「다른 기출 찾기」 — 검수된 비교 쌍이 없는 문항에서도 지금 유형으로 다른 기출을 고를 수 있게(비교 쌍은 만들지 않는다) */}
                   <div className={styles.applyRow} data-testid="contrast-next-row">
                     <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
@@ -2281,7 +2292,7 @@ export function AnalysisTheater({
                       <p className="break-keep">
                         이 문항 하나에서 얻은 잠정 원리예요. 다른 문항에도 통하는지는 성립 조건이 같을 때만입니다 — 「기출 비교」에서 검수된 사례로 경계를 확인하세요.
                       </p>
-                      <button type="button" className={styles.back} onClick={savePrinciple} disabled={principleSaved} data-testid="principle-save">
+                      <button type="button" className={styles.back} onClick={() => savePrinciple()} disabled={principleSaved} data-testid="principle-save">
                         {principleSaved ? '내 기준에 담았어요' : '내 기준에 담기'}
                       </button>
                     </section>
