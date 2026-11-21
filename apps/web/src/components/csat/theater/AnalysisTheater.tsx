@@ -99,6 +99,7 @@ import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
 import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNextView } from './ContrastPanel'
 import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
+import { LoopRail, loopStage } from './LoopRail'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
@@ -318,7 +319,10 @@ export function AnalysisTheater({
   initialOverview = false,
   judge = null,
   availableScenes,
+  v2 = false,
 }: {
+  /** 한 바퀴 뼈대(CSAT_ANALYSIS_V2) — 켜면 단계 표시 · 끝 정리 카드 등 새 화면 */
+  v2?: boolean
   /** 이 문항에 자료가 있는 장면(서버가 전체 자료로 계산) — 없으면 일곱 장면 전부(예전 동작) */
   availableScenes?: readonly SceneId[]
   initialOverview?: boolean
@@ -1859,6 +1863,7 @@ export function AnalysisTheater({
 
         {/* ── 메인 작업 프레임 ─────────────────────────────── */}
         <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id} data-judging={judging || probing != null}>
+          {v2 && judge ? <LoopRail stage={loopStage({ phase: judge.phase, judging, probing: probing != null, contrastOn, criterionKept: principleSaved })} /> : null}
           {probing ? (
             <div className={styles.judgeFirstPane}>
               <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={() => void finishProbe()} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
