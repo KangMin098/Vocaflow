@@ -1926,7 +1926,7 @@ test.describe('고3 새 판 연기 확인', () => {
   test.skip(PHASE !== 'k3smoke', 'WORKF_WALK_PHASE=k3smoke 서버에서만 돈다(건너뜀은 통과가 아니다)')
   test('8유형 첫 꼭지 — 정답 · 오답 번갈아 제출', async ({ browser }) => {
     test.setTimeout(1_200_000)
-    const plan = JSON.parse(fs.readFileSync('D:/workspace/work-f-data/f19/smoke-lessons.json', 'utf8')) as { what: string; product: string; lesson: string; items: { id: string; type: string; answer: number }[] }[]
+    const plan = JSON.parse(fs.readFileSync(process.env.SMOKE_PLAN ?? 'D:/workspace/work-f-data/f19/smoke-lessons.json', 'utf8')) as { what: string; product: string; lesson: string; items: { id: string; type: string; answer: number }[] }[]
     const acc = await freshAccount(browser, 'wf-k3smoke')
     const ctx = await browser.newContext({ storageState: acc.storageState, viewport: { width: 1440, height: 900 }, baseURL: BASE, locale: 'ko-KR', timezoneId: 'Asia/Seoul' })
     await muteAnalytics(ctx)
