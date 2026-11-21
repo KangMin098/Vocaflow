@@ -219,6 +219,16 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     kind: 'lab',
     section: '학습 관리',
   },
+  // 내 오답 패턴(B6 · 2026-11-22) — `CSAT_ANALYSIS_V2` 스위치 뒤(꺼지면 `/csat/diagnosis` 로). 같은 까닭으로 `lab`.
+  {
+    path: '/csat/patterns',
+    screen: 'csat-patterns',
+    label: '내 오답 패턴',
+    says: '유형별 오답 · 근거 문장을 못 짚은 비율 · 같은 계열 오답 재선택을 막대로 보고 그 문항을 다시 연다(스위치 뒤).',
+    group: 'app',
+    kind: 'lab',
+    section: '학습 관리',
+  },
   // 학습지도 v5 의 교재 꼭지 화면(S25) — 같은 스위치 뒤. 「이번 주에 할 것」 의 [풀기] 에서만 들어온다. 그래서 `lab`.
   {
     path: '/csat/goal/lesson/[productId]/[lessonId]',

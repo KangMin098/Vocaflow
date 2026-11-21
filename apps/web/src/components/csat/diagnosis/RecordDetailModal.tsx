@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react'
 import type { ExamReport, WrongItem } from '@/lib/csat/diagnosis/engine/exam-report'
 import { TYPE_GROUP_LABEL, type RecordSummary } from '@/lib/csat/diagnosis/engine/exam-summary'
 import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
+import type { EntryRow } from '@/lib/csat/patterns/entry-order'
 
 import s from './board.module.css'
 import { useModalFocus } from './useModalFocus'
@@ -44,6 +45,7 @@ export function RecordDetailModal({
   closeHref,
   diagnosisHref,
   deleteEndpoint,
+  entry,
 }: {
   record: Trend
   wrongs: WrongItem[]
@@ -54,6 +56,8 @@ export function RecordDetailModal({
   /** 진단 개요에서 이 시험을 강조해 여는 주소 */
   diagnosisHref: string
   deleteEndpoint: string
+  /** B5 「무엇부터」 순서 · 까닭(CSAT_ANALYSIS_V2 일 때만 서버가 계산해 넘긴다). 있으면 이 순서가 앞선다 */
+  entry?: EntryRow[] | null
 }) {
   const router = useRouter()
   const dialogRef = useModalFocus<HTMLDivElement>()
@@ -95,7 +99,8 @@ export function RecordDetailModal({
   const rankOf = new Map((summary?.wrong.order ?? []).map((no, i) => [no, i]))
   const mustSet = summary?.wrong.must ? new Set(summary.wrong.must) : null
   // 다시 볼 수 있는 문항(문항 화면 링크가 있는 것)을 앞에 — 듣기처럼 열 화면이 없는 문항이 맨 위를 차지하지 않게(2026-11-14 화면 확인)
-  const ordered = summary ? [...wrongs].sort((a, b) => (a.itemId ? 0 : 1) - (b.itemId ? 0 : 1) || (rankOf.get(a.no) ?? 99) - (rankOf.get(b.no) ?? 99) || a.no - b.no) : wrongs
+  const entryOf = new Map((entry ?? []).map((e) => [e.no, e]))
+  const ordered = entry && entry.length ? [...wrongs].sort((a, b) => (entryOf.get(a.no)?.rank ?? 99) - (entryOf.get(b.no)?.rank ?? 99) || a.no - b.no) : summary ? [...wrongs].sort((a, b) => (a.itemId ? 0 : 1) - (b.itemId ? 0 : 1) || (rankOf.get(a.no) ?? 99) - (rankOf.get(b.no) ?? 99) || a.no - b.no) : wrongs
   const shown = ordered.filter((w) => !q.trim() || String(w.no) === q.trim() || name(w.typeId).includes(q.trim()) || (w.trap ?? '').includes(q.trim()))
   const sheetText = record.answers
     .map((a) => `${String(a.no).padStart(2, ' ')}  ${a.chosen ? CIRCLED[a.chosen] : '·'}  ${a.correct ? '' : '✕'}`)
@@ -285,7 +290,7 @@ export function RecordDetailModal({
             <section className={s.section}>
               <div>
                 <div className={s.sectionTitle}>틀린 문항</div>
-                <div className={s.sectionDesc}>{summary ? (summary.wrong.must ? `목표 ${summary.goal}점 기준으로 맞혀야 했던 문항이 먼저, 그 안에서는 다른 응시자가 많이 맞힌 문항이 위예요. 다시 볼 화면이 없는 문항(듣기)은 아래에 있어요.` : '다른 응시자가 많이 맞힌 문항이 위예요. 목표를 정하면 목표 기준으로 먼저 볼 문항을 가려요.') : '문항을 누르면 그 문항으로, 유형을 누르면 진단의 유형 탭으로 가요.'}</div>
+                <div className={`${s.sectionDesc} break-keep`}>{entry && entry.length ? '무엇부터 볼지 정했어요 — 놓친 곳을 따라가 볼 수 있는 문항이 먼저, 그다음 많은 응시자가 맞혔는데 틀린 문항이에요. 줄마다 까닭을 적었어요.' : summary ? (summary.wrong.must ? `목표 ${summary.goal}점 기준으로 맞혀야 했던 문항이 먼저, 그 안에서는 다른 응시자가 많이 맞힌 문항이 위예요. 다시 볼 화면이 없는 문항(듣기)은 아래에 있어요.` : '다른 응시자가 많이 맞힌 문항이 위예요. 목표를 정하면 목표 기준으로 먼저 볼 문항을 가려요.') : '문항을 누르면 그 문항으로, 유형을 누르면 진단의 유형 탭으로 가요.'}</div>
               </div>
               <label className={s.search} style={{ width: '100%', minHeight: 48 }}>
                 <Search size={15} aria-hidden="true" />
@@ -305,6 +310,7 @@ export function RecordDetailModal({
                             <span>
                               {w.itemId ? <Link className={s.rowLink} style={{ minHeight: 0 }} href={itemDxHref(w.itemId, w.sessionId)}>{w.no}번 다시 보기</Link> : `${w.no}번`}
                               <span className={s.whoSub}>고른 답 {w.chosen ? CIRCLED[w.chosen] : '비움'}{mustSet?.has(w.no) ? ' · 목표 기준 먼저' : ''}</span>
+                              {entryOf.get(w.no) && <span className={`${s.whoSub} break-keep`} data-testid="entry-reason">{entryOf.get(w.no)!.rank}번째 · {entryOf.get(w.no)!.reason}</span>}
                             </span>
                           </span>
                         </td>

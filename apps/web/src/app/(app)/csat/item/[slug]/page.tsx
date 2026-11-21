@@ -188,6 +188,7 @@ export default async function CsatItemTheaterPage({
   const theater = (
     <AnalysisTheater
       judge={judge}
+      v2={process.env.CSAT_ANALYSIS_V2 === '1'}
       availableScenes={loaded.scenes}
       title={`${item.exam_label} ${item.no}번`}
       examLabel={item.exam_label}

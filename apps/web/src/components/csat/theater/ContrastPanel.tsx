@@ -44,7 +44,13 @@ export function ContrastPanel({
   onPick,
   foldedOpen,
   onFoldedOpen,
+  v2 = false,
+  sentenceCount = 0,
 }: {
+  /** CSAT_ANALYSIS_V2 — 내 선택 ↔ 정답 한눈 견줌 · 많이 고른 선지도 접음 · 근거 자리 띠 */
+  v2?: boolean
+  /** 지문 문장 수(근거 자리 띠의 칸 수) — 0 이면 띠를 그리지 않는다 */
+  sentenceCount?: number
   order: ContrastOrder
   /** 판단 결과 — 건너뛰었으면 null */
   outcome: ContrastOutcome | null
@@ -114,6 +120,94 @@ export function ContrastPanel({
           {!can ? '지문에서 자리를 찾지 못한 선지예요' : on ? '왼쪽에 비추는 중 — 끄기' : '왼쪽에서 이 선지의 자리 보기'}
         </button>
       </article>
+    )
+  }
+
+  /** 오답 블록의 「왜 끌리나」 · 「어떻게 걸러내나」 첫 문단 한 줄 */
+  const firstOf = (n: number, part: 'tempting' | 'reject'): string | null => {
+    const src = blockOf(n)
+    if (!src?.body.length) return null
+    const k = src.temptingCount ?? 0
+    if (part === 'tempting') return k > 0 ? plain(src.body[0]) : null
+    const t = k > 0 ? src.body[k] : src.body[0]
+    return t != null ? plain(t) : null
+  }
+
+  if (v2 && order.open.length && answerNo != null) {
+    const ans = answerNo
+    const mine = order.open.find((b) => b.kind === 'mine')?.n ?? null
+    const rest = [...order.open.filter((b) => b.kind === 'main').map((b) => b.n), ...order.folded].sort((a, b) => a - b)
+    const ansS = sentencesOf(ans)
+    const myS = outcome?.evidenceSentence ?? null
+    const answerText = blockOf(ans)?.body[0]
+    const side = (n: number, role: 'mine' | 'answer') => {
+      const can = sentencesOf(n).length > 0
+      const on = picked === n
+      return (
+        <article className={styles.versusSide} data-role={role} data-live={on} data-testid={`contrast-${role}-${n}`}>
+          <h3 className={styles.contrastHead}>
+            <span>{role === 'mine' ? '내가 고른 선지' : '정답 선지'}</span>
+            <b>{CIRCLED[n]}</b>
+          </h3>
+          {role === 'mine' ? (
+            <>
+              <p className="break-keep" data-part="tempting"><b className={styles.contrastLabel}>끌린 까닭</b>{firstOf(n, 'tempting') ?? '아직 없음'}</p>
+              <p className="break-keep" data-part="reject"><b className={styles.contrastLabel}>걸러내는 법</b>{firstOf(n, 'reject') ?? '아직 없음'}</p>
+            </>
+          ) : (
+            <p className="break-keep" data-part="answer"><b className={styles.contrastLabel}>정답인 까닭</b>{answerText ? plain(answerText) : '이 문항은 정답 근거 설명이 아직 없어요.'}</p>
+          )}
+          <button type="button" className={styles.contrastPick} aria-pressed={on} disabled={!can} onClick={() => onPick(on ? null : n)} data-testid={`contrast-pick-${n}`}>
+            {!can ? '지문에서 자리를 찾지 못한 선지예요' : on ? '왼쪽에 비추는 중 — 끄기' : '왼쪽에서 이 선지의 자리 보기'}
+          </button>
+        </article>
+      )
+    }
+    return (
+      <div className={styles.contrast} data-testid="contrast-panel" data-v2="true" data-case={outcome ? (outcome.isCorrect ? 'correct' : 'wrong') : 'skipped'}>
+        {sentenceCount > 0 ? (
+          <figure className={styles.evidenceStrip} data-testid="contrast-strip">
+            <ol aria-label="지문의 문장 자리">
+              {Array.from({ length: sentenceCount }, (_, i) => {
+                const isAns = ansS.includes(i)
+                const isMine = myS === i
+                return (
+                  <li key={i} data-answer={isAns || undefined} data-mine={isMine || undefined} data-testid={`strip-${i}`}>
+                    <span>{i + 1}</span>
+                    {isAns || isMine ? <em className="break-keep">{isAns && isMine ? '짚음 · 근거' : isAns ? '근거' : '짚음'}</em> : null}
+                  </li>
+                )
+              })}
+            </ol>
+            <figcaption className="break-keep">
+              {myS == null ? '근거 문장은 짚지 않았어요' : `내가 짚은 문장 ${myS + 1}번째`} · 정답 근거 {sentenceText(ansS) ?? '자리를 찾지 못함'}
+            </figcaption>
+          </figure>
+        ) : null}
+        {mine != null ? (
+          <div className={styles.versus} data-testid="contrast-versus">
+            {side(mine, 'mine')}
+            {side(ans, 'answer')}
+          </div>
+        ) : (
+          <>
+            {outcome?.isCorrect ? (
+              <p className="break-keep" data-testid="contrast-evidence-match" data-match={outcome.evidenceMatch ?? 'none'}>
+                {outcome.evidenceMatch ? '답도 근거 문장도 맞았어요.' : '답은 맞았어요. 짚은 문장과 정답 근거를 견주어 보세요.'}
+              </p>
+            ) : null}
+            {side(ans, 'answer')}
+          </>
+        )}
+        {rest.length ? (
+          <section data-testid="contrast-folded">
+            <button type="button" className={styles.contrastFold} aria-expanded={foldedOpen} onClick={() => onFoldedOpen(!foldedOpen)} data-testid="contrast-folded-toggle">
+              {foldedOpen ? '나머지 선지 접기' : `나머지 선지 ${rest.map((n) => CIRCLED[n]).join(' ')} 보기`}
+            </button>
+            {foldedOpen ? <div className={styles.contrast}>{rest.map((n) => block(n, 'rest'))}</div> : null}
+          </section>
+        ) : null}
+      </div>
     )
   }
 
