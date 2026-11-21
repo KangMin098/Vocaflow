@@ -1,0 +1,132 @@
+{
+  "reviewer": "rv-v3p-43",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2015#26~2019#27",
+      "verdict": "pass",
+      "content_hash": "52782ecdfdd1da42",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "2020#27~M2106#28",
+      "verdict": "revise",
+      "content_hash": "9324511bd6289213",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(residents only 로 「만」이 참 vs or 로 「이메일로만」이 거짓)은 contrast 로 성립한다. 둘째 대응은 왼쪽 3번이 이메일→직접 방문 치환, 오른쪽 3번이 or→「만」 좁히기라 의미 변환이 다르고 오른쪽 3번을 첫 대응과 중복 사용한다 — 둘째 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2018#27~2020#27",
+      "verdict": "revise",
+      "content_hash": "1fb7647eb666ffd8",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(only one 을 넘은 「두 개」 거짓 vs residents only 와 같은 폭인 참)은 contrast 로 성립한다. 둘째 대응은 Lunch is not provided 극성 반전(왼쪽 4번)과 제출 수단 치환(오른쪽 3번)이라 요구 조건이 다르다 — 삭제한다"
+    },
+    {
+      "pair_id": "2021#27~M2609#28",
+      "verdict": "pass",
+      "content_hash": "4fbf137461cc454f",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "2021#27~M1809#27",
+      "verdict": "revise",
+      "content_hash": "1180a8ed043fa92e",
+      "codes": [
+        "P1",
+        "P2"
+      ],
+      "why": "첫 대응(부정 표지 뒤집기)은 맞다. 둘째 대응은 왼쪽 1번이 only by credit card 와 맞는 참, 오른쪽 5번이 이메일 등록 안내를 부정한 거짓이라 판정이 갈리고 변환 종류도 다르다 — same_structure 쌍 안에 둘 수 없으므로 삭제한다"
+    },
+    {
+      "pair_id": "2016#26~2021#28",
+      "verdict": "pass",
+      "content_hash": "e38d9324ab01a636",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "2021#28~M2506#28",
+      "verdict": "revise",
+      "content_hash": "da30343c9575106c",
+      "codes": [
+        "P1"
+      ],
+      "why": "오른쪽 3번은 B 코스의 값을 A 코스에 붙인 이름표 바꾸기지만, 왼쪽 3번 「중급자」는 원문 어느 이름표의 값도 아닌 단순 값 바꾸기(Beginner→중급)다. 이름표 바꾸기끼리로 다시 짝짓거나 첫 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2022#27~2023#28",
+      "verdict": "revise",
+      "content_hash": "c777ff106d23917f",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(All participants 와 같은 폭 참 vs only 를 넘는 「모든 학생」 거짓)은 contrast 로 맞다. 둘째 대응은 단위 바꾸기(two weeks→두 달)와 제한 제거(limited to one→제한 없음)라 의미 변환이 다르다 — 삭제한다"
+    },
+    {
+      "pair_id": "2019#28~2022#27",
+      "verdict": "revise",
+      "content_hash": "78102f3567db2a08",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 4번과 오른쪽 5번은 둘 다 원문 줄과 맞는 참이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "2022#28~M2006#28",
+      "verdict": "pass",
+      "content_hash": "cc0072ac22ed8b31",
+      "codes": [],
+      "why": "「언제든지」·「제한이 없다」가 원문의 시간·수량 제한을 지운 거짓이고, 두 정답이 괄호·줄을 그대로 옮긴 참이라 대응이 맞다"
+    },
+    {
+      "pair_id": "2022#28~M2506#28",
+      "verdict": "revise",
+      "content_hash": "98b4fb252424d569",
+      "codes": [
+        "P1"
+      ],
+      "why": "대상 줄·참가비 괄호 대응은 맞다. 둘째 대응은 왼쪽 「평일」이 요일 치환, 오른쪽 「2일 동안」이 기간 늘리기라 의미 변환이 다르다 — 삭제하거나 기간 늘리기끼리 짝짓는다"
+    },
+    {
+      "pair_id": "2023#27~2026#28",
+      "verdict": "revise",
+      "content_hash": "24e3e05dd3077d58",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(All 과 같은 폭 참 vs All branches 를 좁힌 거짓)은 contrast 로 맞다. 둘째 대응은 every day→「주말에만」 범위 좁히기와 Four→「다섯 번」 수치 바꾸기라 변환이 다르다 — 삭제한다"
+    },
+    {
+      "pair_id": "2023#27~M2006#28",
+      "verdict": "revise",
+      "content_hash": "f447605d06c47f10",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응에서 왼쪽 「주말에만」은 every day 를 좁힌 것, 오른쪽 「제한이 없다」는 limited 를 없앤 것이라 범위 변환 방향이 반대다. 「반대 범위」 한 규칙으로 묶이지 않는다 — 제한 제거끼리 또는 범위 좁히기끼리로 다시 짝짓는다"
+    },
+    {
+      "pair_id": "2018#27~2024#27",
+      "verdict": "pass",
+      "content_hash": "b46e039b60019c2e",
+      "codes": [],
+      "why": "only one 과 no later than 2 days before 의 제한을 푼 거짓, 조건·한정어까지 같은 참의 대응이 2·4번/4번 문장과 맞다"
+    },
+    {
+      "pair_id": "2024#27~M2509#28",
+      "verdict": "revise",
+      "content_hash": "fc4102729422a4d7",
+      "codes": [
+        "P1"
+      ],
+      "why": "오른쪽 「11월 30일부터」는 to 에 붙은 끝 날짜를 시작으로 바꾼 것이지만 왼쪽 「당일 예약」은 기한 제한(2일 전까지)을 푼 것이라 끝점 바꾸기가 아니다. focus·shared 의 「끝점을 바꾼다」가 왼쪽에 성립하지 않는다 — 기한 제한 풀기끼리로 다시 짝짓거나 첫 대응을 삭제한다"
+    }
+  ]
+}

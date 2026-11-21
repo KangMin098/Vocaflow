@@ -1,7 +1,7 @@
 {
  "note": "v3 비교 쌍 — scripts/csat/compare-v3-build.mjs 가 생성. 손으로 고치지 말 것.",
  "criteria": "pair-v1.0",
- "count": 749,
+ "count": 800,
  "pairs": {
   "2014A#23~M2609#18": {
    "kind": "same_structure",
@@ -496,6 +496,372 @@
     "right": {
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014A#29~2016#26": {
+   "kind": "same_structure",
+   "focus": "숫자가 안내문의 다른 항목에 붙어 있거나 필수 조건을 없애는 선지는 틀리고, 정답은 해당 항목에 붙은 값 그대로를 말한다.",
+   "left": "2014A#29",
+   "right": "2016#26",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 $5 는 일반 입장료에 붙은 값이고 오른쪽 12 는 전시 기업 수에 붙은 값인데, 선지가 그 수를 다른 대상(어린이 입장료·세미나 수)에 옮겨 붙였다"
+    },
+    {
+     "left": {
+      "sentences": [
+       3,
+       6
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「추가 비용 없이」는 추가 요금 표기와, 오른쪽 「예약 없이 참가」는 Booking is essential 과 맞서, 둘 다 안내문이 요구하는 조건을 없앤 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 정답은 주차 할인 줄, 오른쪽 정답은 Total Pass 줄(includes buffet lunch)의 성분과 그대로 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "수치·조건은 그것이 붙은 항목(대상)과 함께 대어야 한다",
+    "필수·추가 조건을 없애 말하는 선지는 해당 줄과 반대라 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽에는 각주가 잘려 확인 불가인 선지가 하나 있고 오른쪽에는 없다. 이 비교는 값의 소속 항목 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "1d6344cd649f7f97",
+     "inquiry_hash": "8e14971237a2b8ef",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "f7123d338abdb2e5",
+     "inquiry_hash": "6be9fcf8132590ec",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014A#29~M2106#28": {
+   "kind": "same_structure",
+   "focus": "두 안내문 모두 선지가 비용 항목(추가 요금·보험)의 포함 여부를 뒤집으면 틀리고, 정답은 안내문 항목 한 줄의 성분을 그대로 옮긴 선지다.",
+   "left": "2014A#29",
+   "right": "M2106#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3,
+       6
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 「추가 비용 없이」가 추가 요금(3, 6번)과 반대이고, 오른쪽은 「보험 포함」이 insurance not included 와 반대라, 두 선지 모두 비용 항목의 부담·포함 방향을 뒤집었다"
+    },
+    {
+     "left": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 정답은 주차 할인 줄(6번)의 방문객·할인 성분과, 오른쪽 정답은 학습 목록 한 줄(5번)의 how to choose the right tools 와 성분 단위로 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "선지의 비용·혜택 성분을 안내문 해당 줄과 하나씩 대면 어긋난 선지가 지워진다",
+    "정답은 안내문 항목 한 줄과 성분이 모두 맞는 선지다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽에는 휴관 각주가 잘려 확인할 수 없는 선지가 있고 오른쪽에는 그런 선지가 없다. 이 비교는 비용 항목 대조와 정답 대조까지만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "1d6344cd649f7f97",
+     "inquiry_hash": "8e14971237a2b8ef",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "a5b4b908688ad4d7",
+     "inquiry_hash": "0a4182104e776865",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2014A#30~2015#26": {
+   "kind": "same_structure",
+   "focus": "안내문 항목과 그대로 맞는 선지끼리, 원문과 한 성분만 어긋난 선지끼리 두 문항에서 같은 방식으로 판정된다.",
+   "left": "2014A#30",
+   "right": "2015#26",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 5번 선지(국립공원 입장 할인)와 오른쪽 5번 선지(무료 음료 포함)는 모두 목록 한 줄과 그대로 맞는다"
+    },
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 뉴스레터 주기 monthly 와 오른쪽 오전은 한 성분(주기어·시간대)만 원문과 어긋난다 — 나머지 성분(뉴스레터·세 시간)은 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "목록 줄과 대 보아 그대로 맞는 선지는 참이고 한 성분만 바뀐 선지는 거짓이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "발문은 왼쪽이 불일치, 오른쪽이 일치를 묻는 방향 차이만 있고 선지 대조 방식은 같다. 한 성분만 어긋난 선지를 찾는 일반 규칙을 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "7528f7123acc1426",
+     "inquiry_hash": "cda195b6e8670acb",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "10d90903977fbe12",
+     "inquiry_hash": "177f8dfea9eb5cf1",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014A#30~M2106#28": {
+   "kind": "same_structure",
+   "focus": "안내문 목록 항목과 그대로 맞는 선지끼리, 값 하나가 원문과 다른 선지끼리 두 문항에서 같은 방식으로 판정된다.",
+   "left": "2014A#30",
+   "right": "M2106#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 2번 선지(월간 잡지 1년)와 오른쪽 5번 선지(도구 선택 방법)는 둘 다 목록 항목과 그대로 맞는다"
+    },
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 3번은 뉴스레터에 붙은 주기어가 weekly 인데 선지가 monthly 라 어긋나고, 오른쪽 1번은 행사일이 하루인데 이틀이라 어긋난다 — 둘 다 값 하나가 원문과 다르다"
+    }
+   ],
+   "shared_conditions": [
+    "목록 항목과 그대로 맞는 선지는 참이고 값 하나가 바뀐 선지는 거짓이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "발문은 왼쪽이 불일치, 오른쪽이 일치를 묻는 방향 차이만 있다. 안내문 장르가 같은 두 문항에 한정한다.",
+   "binding": {
+    "left": {
+     "units_hash": "7528f7123acc1426",
+     "inquiry_hash": "cda195b6e8670acb",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "a5b4b908688ad4d7",
+     "inquiry_hash": "0a4182104e776865",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2014A#31~M2706#28": {
+   "kind": "same_structure",
+   "focus": "원문과 맞는 선지끼리, 한 성분만 바뀐 선지끼리 두 문항에서 같은 방식으로 판정된다.",
+   "left": "2014A#31",
+   "right": "M2706#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「전화로」는 원문 by e-mail 의 수단만, 오른쪽 「연기」는 cancelled 의 처리만 바꾼 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 이메일 수신과 오른쪽 음식·음료 판매는 모두 원문 줄과 그대로 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 줄과 그대로 맞는 선지는 참이고 한 성분(수단·처리)만 바뀐 선지는 거짓이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "발문은 왼쪽이 불일치, 오른쪽이 일치를 묻는 방향 차이만 있고 선지 대조 방식은 같다.",
+   "binding": {
+    "left": {
+     "units_hash": "fe1fd40ceaa272ed",
+     "inquiry_hash": "790c403f0f98f653",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "b90af64f5a73a45d",
+     "inquiry_hash": "97183c7724aa0704",
      "analysis_version": 4
     }
    }
@@ -3980,6 +4346,228 @@
     }
    }
   },
+  "2015#26~2019#27": {
+   "kind": "same_structure",
+   "focus": "원문의 부정 표지(non-refundable · No ... necessary)를 선지가 반대로 말하면 틀리고, 줄 그대로 옮긴 선지는 맞는다.",
+   "left": "2015#26",
+   "right": "2019#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「환불이 가능하다」는 All tickets are non-refundable 과, 오른쪽 「사전 예약이 필요하다」는 No advanced reservations are necessary 와 반대다"
+    },
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 무료 음료 포함과 오른쪽 분실 귀중품 면책은 각각 안내 줄을 그대로 옮긴 선지라 원문과 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 항목에 붙은 부정 표지를 선지가 뒤집었는지로 선지가 가려진다",
+    "줄 그대로 옮긴 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치하는 것을, 오른쪽은 일치하지 않는 것을 고르는 발문이라 왼쪽에서는 맞는 선지가, 오른쪽에서는 어긋난 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "10d90903977fbe12",
+     "inquiry_hash": "177f8dfea9eb5cf1",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c98e0d4fa9547457",
+     "inquiry_hash": "4fb5ddb78165627b",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#26~2026#27": {
+   "kind": "contrast",
+   "focus": "선지의 범위가 원문의 all 과 같은 폭이면 맞고 일부로 좁히면 틀리며, 줄 그대로의 선지는 발문 방향에 따라 판정이 갈린다.",
+   "left": "2015#26",
+   "right": "2026#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「영화 전공 학생에게만」은 all university students 를 좁히고 오른쪽 「모든 학년」은 students of all grades 와 같은 폭이다"
+    },
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 무료 음료 포함과 오른쪽 우승자 무선 스피커는 모두 원문 줄을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "같은 all 표지에서 왼쪽 선지는 범위를 좁혀 틀리고 오른쪽 선지는 같은 폭으로 말해 맞는다",
+     "left_sentences": [
+      1
+     ],
+     "right_sentences": [
+      3
+     ]
+    },
+    {
+     "text": "줄 그대로의 선지가 왼쪽에서는 정답이고 오른쪽에서는 불일치를 묻는 발문 때문에 오답이다",
+     "left_sentences": [
+      1
+     ],
+     "right_sentences": [
+      5
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이다. 범위 한정어 대조에 한정한다.",
+   "binding": {
+    "left": {
+     "units_hash": "10d90903977fbe12",
+     "inquiry_hash": "177f8dfea9eb5cf1",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "5821b83891fb77c0",
+     "inquiry_hash": "cc6557ae5b5138d9",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2015#26~M2309#27": {
+   "kind": "same_structure",
+   "focus": "요금 줄의 포함 항목을 그대로 옮긴 선지끼리, 한 성분만 바뀐 선지끼리 두 문항에서 같은 방식으로 판정된다.",
+   "left": "2015#26",
+   "right": "M2309#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 무료 음료 포함과 오른쪽 찻잔 포함은 요금 줄의 포함 항목을 그대로 옮긴 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「오전」은 시간대 한 성분만, 오른쪽 「일주일 전」은 기한 값만 원문과 다르다"
+    }
+   ],
+   "shared_conditions": [
+    "포함 항목을 그대로 옮긴 선지는 참이고 한 성분만 바뀐 선지는 거짓이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "발문은 왼쪽이 일치, 오른쪽이 불일치를 묻는 방향 차이만 있다. 한 성분이 바뀐 선지는 시간대와 기한으로 바뀐 대상이 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "10d90903977fbe12",
+     "inquiry_hash": "177f8dfea9eb5cf1",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "20179b5a634cb7c5",
+     "inquiry_hash": "ec8a6c1dd02c8b78",
+     "analysis_version": 4
+    }
+   }
+  },
   "2015#26~M2609#28": {
    "kind": "same_structure",
    "focus": "두 오답은 모두 안내문의 값(제작 / 인원)을 다른 주체·항목에 붙여 읽어 지워진다.",
@@ -4124,6 +4712,55 @@
      "units_hash": "b90af64f5a73a45d",
      "inquiry_hash": "97183c7724aa0704",
      "analysis_version": 4
+    }
+   }
+  },
+  "2015#27~M2506#28": {
+   "kind": "same_structure",
+   "focus": "비용 줄의 값과 그대로 맞는 선지는 두 문항에서 같은 방식으로 맞다.",
+   "left": "2015#27",
+   "right": "M2506#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 FREE program 줄과 오른쪽 (lunch included) 괄호는 모두 비용 줄의 값이 선지와 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "비용 줄의 값과 맞는 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 묻고 오른쪽은 일치를 묻는다. 두 문항의 제출 수단 선지는 어긋나는 방식(수단 치환 대 or 좁히기)이 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "0b8df97d47d8c568",
+     "inquiry_hash": "4ba8d6167e8163c2",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "c7810a7906674541",
+     "inquiry_hash": "53807fbec718313a",
+     "analysis_version": 5
     }
    }
   },
@@ -6467,6 +7104,76 @@
     }
    }
   },
+  "2016#26~2021#28": {
+   "kind": "same_structure",
+   "focus": "필수·제한 조건을 없애 말한 선지는 틀리고, 목록·괄호 항목을 그대로 옮긴 선지가 정답이다.",
+   "left": "2016#26",
+   "right": "2021#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「예약하지 않아도」는 Booking is essential 과, 오른쪽 「제한이 없다」는 limited to eight 와 맞서 둘 다 조건을 없앤 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 정답은 Total Pass 괄호(includes buffet lunch)를, 오른쪽 정답은 Topics 목록의 Special Effects 를 그대로 옮긴다"
+    }
+   ],
+   "shared_conditions": [
+    "필수·제한 조건 문구를 없애 말하는 선지는 원문과 반대라 지워진다",
+    "정답은 안내문 줄 한 항목과 그대로 맞는 선지다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며, 이 비교는 조건 문구 대조와 정답 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "f7123d338abdb2e5",
+     "inquiry_hash": "6be9fcf8132590ec",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "b987067ec6a37a28",
+     "inquiry_hash": "4e37fbf2f8fffb14",
+     "analysis_version": 5
+    }
+   }
+  },
   "2016#26~M2609#28": {
    "kind": "same_structure",
    "focus": "두 안내문 오답은 선지의 숫자가 지문에 있지만 다른 항목(전시 기업 수, 3등 인원)에 붙은 값이어서 지워진다.",
@@ -6574,6 +7281,104 @@
      "units_hash": "b90af64f5a73a45d",
      "inquiry_hash": "97183c7724aa0704",
      "analysis_version": 4
+    }
+   }
+  },
+  "2016#27~2026#28": {
+   "kind": "same_structure",
+   "focus": "기간·횟수 같은 수치를 원문 값보다 부풀린 선지가 두 문항에서 같은 방식으로 지워진다.",
+   "left": "2016#27",
+   "right": "2026#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「두 달」은 Dates 한 달보다, 오른쪽 「다섯 번」은 Gold 행 네 번보다 크게 말해 원문 수치와 어긋난다"
+    }
+   ],
+   "shared_conditions": [
+    "수치 선지는 그 수치가 붙은 항목의 값과 대면 어긋남이 드러난다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 고르는 발문이라 이 선지가 정답이고 오른쪽은 오답이다. 수치 대조만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "775c6c66ac9e4352",
+     "inquiry_hash": "38d68045ec25c667",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "9feee04dcf54fe88",
+     "inquiry_hash": "3d8d8fb4cfc29dda",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2016#27~M2106#28": {
+   "kind": "same_structure",
+   "focus": "행사 기간을 정한 날짜 줄과 맞지 않게 기간을 늘려 말한 선지가 두 문항에서 같은 방식으로 지워진다.",
+   "left": "2016#27",
+   "right": "M2106#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「두 달」은 Dates 가 November 1－30 한 달이라, 오른쪽 「이틀」은 행사일이 8월 18일 하루라 모두 날짜 줄과 어긋난다"
+    }
+   ],
+   "shared_conditions": [
+    "기간 선지는 날짜 줄이 정한 범위와 대면 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 묻는 발문이라 이 선지가 정답이고 오른쪽은 일치를 묻는 발문이라 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "775c6c66ac9e4352",
+     "inquiry_hash": "38d68045ec25c667",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "a5b4b908688ad4d7",
+     "inquiry_hash": "0a4182104e776865",
+     "analysis_version": 5
     }
    }
   },
@@ -8552,6 +9357,192 @@
     }
    }
   },
+  "2017#26~2024#28": {
+   "kind": "same_structure",
+   "focus": "원문이 분명히 밝힌 사실을 부정으로 말하는 선지가 두 문항에서 같은 방식으로 지워진다.",
+   "left": "2017#26",
+   "right": "2024#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「판매되지 않는다」는 All exhibits are for sale 과, 오른쪽 「주제가 정해져 있지 않다」는 Theme 항목과 반대라 둘 다 사실을 부정해 틀리다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 촬영 허용과 오른쪽 3분 초과 불가는 허용·제한 줄과 방향까지 그대로 맞는 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 긍정 사실을 부정으로 뒤집은 선지는 해당 줄로 지워진다",
+    "허용·제한 줄과 방향까지 맞는 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 묻고 오른쪽은 일치를 묻는다. 왼쪽 부정 선지가 정답, 오른쪽은 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "c03ed7980763c64a",
+     "inquiry_hash": "511ace67b6a86132",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "7c044b321c0dd1b0",
+     "inquiry_hash": "e74d3bda6b2d14e0",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2017#26~2026#28": {
+   "kind": "same_structure",
+   "focus": "원문 문구의 긍정·부정 방향을 뒤집은 선지가 두 문항에서 같은 방식으로 지워진다.",
+   "left": "2017#26",
+   "right": "2026#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 All exhibits are for sale 을 「판매되지 않는다」로, 오른쪽은 not transferable 을 「양도할 수 있다」로 뒤집어 모두 원문과 반대다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 방향(판매됨·양도 불가)을 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 고르는 발문이라 뒤집은 선지가 정답이고 오른쪽은 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "c03ed7980763c64a",
+     "inquiry_hash": "511ace67b6a86132",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "9feee04dcf54fe88",
+     "inquiry_hash": "3d8d8fb4cfc29dda",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2017#27~M2206#27": {
+   "kind": "same_structure",
+   "focus": "원문의 금지(not permitted · No ...)를 허용으로 뒤집은 선지는 틀리고, 무료·포함 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "2017#27",
+   "right": "M2206#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「잔디밭에 앉는 것이 허용된다」는 Sitting on lawns is not permitted 와, 오른쪽 「촬영이 허용된다」는 No photography 와 반대다"
+    },
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 연날리기·모래성 쌓기 무료와 오른쪽 참가비에 만들기 포함은 원문 줄의 무료·포함을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 금지 표지를 허용으로 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 오른쪽에서는 뒤집은 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "182ae0816aa85e08",
+     "inquiry_hash": "e8c6c433b54f17a0",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "abab4777fc30f372",
+     "inquiry_hash": "1fa3bac646151301",
+     "analysis_version": 4
+    }
+   }
+  },
   "2017#27~M2609#28": {
    "kind": "same_structure",
    "focus": "두 안내문 오답은 항목 줄에 적힌 부정·취소 조건(cancelled in the event of rain, no participation fee)의 극성을 뒤집어 지워진다.",
@@ -10299,6 +11290,298 @@
     "right": {
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#26~2023#28": {
+   "kind": "contrast",
+   "focus": "원문 대상 줄과 같은 폭으로 말한 선지는 맞고 한정어를 넘어 넓힌 선지는 틀리며, 목록 항목과 그대로 맞는 선지는 정답 방향이 발문에 달린다.",
+   "left": "2018#26",
+   "right": "2023#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「고등학생 대상」은 원문과 같고 오른쪽 「모든 학생」은 only for high school students 를 넘는다"
+    },
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 수준별 훈련과 오른쪽 창의성 심사 기준은 모두 안내문 항목과 그대로 맞는다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "오른쪽 1번 선지는 원문 only 한정을 「모든」으로 넓혀 틀리지만 왼쪽 1번은 같은 폭으로 말해 맞다",
+     "left_sentences": [
+      1
+     ],
+     "right_sentences": [
+      2
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 묻는 발문이라 맞는 선지가 지워지고 오른쪽은 일치를 묻는 발문이라 맞는 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "f9e19bb170049bd3",
+     "inquiry_hash": "58b2519d1e785023",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "b3339b96ecc9309f",
+     "inquiry_hash": "f32383b1967a76db",
+     "analysis_version": 6
+    }
+   }
+  },
+  "2018#26~M2309#28": {
+   "kind": "contrast",
+   "focus": "원문의 대상·물품 줄과 그대로 맞는 선지와, 같은 줄의 한정어를 넓히거나 줄여 말한 선지는 판정이 갈린다.",
+   "left": "2018#26",
+   "right": "M2309#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「고등학생 대상」은 원문 대상과 같고 오른쪽 「학부모도」는 students only 를 넘어 선지가 대상을 넓힌다"
+    },
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 공 · 티셔츠 제공은 원문과 같고 오른쪽 「일부만」은 All participants 를 줄여 범위가 다르다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "대상·범위 선지가 원문 한정어(students only · All)와 같은 폭이면 맞고 넓히거나 줄이면 틀린다",
+     "left_sentences": [
+      1,
+      2
+     ],
+     "right_sentences": [
+      3,
+      4
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 묻고 오른쪽은 일치를 묻는 발문이라 정답 방향도 다르다. 이 비교는 대상·범위 한정어 대조에 한정한다.",
+   "binding": {
+    "left": {
+     "units_hash": "f9e19bb170049bd3",
+     "inquiry_hash": "58b2519d1e785023",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "1a475257e00ed324",
+     "inquiry_hash": "74e2e3ec57f05d84",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2018#27~2024#27": {
+   "kind": "same_structure",
+   "focus": "원문의 제한 표지(only one · no later than)를 선지가 풀어 버리면 틀리고, 연령·조건·결과를 그대로 옮긴 선지는 맞는다.",
+   "left": "2018#27",
+   "right": "2024#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「두 개 코스」는 only one 과, 오른쪽 「당일 예약」은 no later than 2 days before 와 맞서 둘 다 제한을 풀어 버린다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 완주 시 메달과 오른쪽 17세 이상만 참가는 조건·한정어까지 원문 줄과 그대로 같다"
+    }
+   ],
+   "shared_conditions": [
+    "제한 표지를 풀어 말한 선지는 그 줄로 지워진다",
+    "조건과 한정어까지 같은 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 정답 방향이 서로 반대다.",
+   "binding": {
+    "left": {
+     "units_hash": "c30cbf9c6b2d9235",
+     "inquiry_hash": "4c01a149560a217d",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "39a684f3a4a19524",
+     "inquiry_hash": "2ff6b7eb48d7a88d",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2018#27~2025#28": {
+   "kind": "same_structure",
+   "focus": "원문의 부정 표지를 긍정으로 뒤집은 선지는 틀리고, 조건·활동·시제까지 그대로 옮긴 선지가 정답이다.",
+   "left": "2018#27",
+   "right": "2025#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 「점심 식사가 제공된다」는 Lunch is not provided 와, 오른쪽 「주차가 가능하다」는 Parking is not available 과 반대다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 완주 시 메달과 오른쪽 눈 조각 경연 11개 팀은 조건·대상·수치까지 원문과 그대로 같다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 부정 표지(not provided · not available)를 긍정으로 뒤집은 선지는 지워진다",
+    "조건과 수치까지 그대로 옮긴 선지가 정답이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며 이 비교는 극성 대조와 정답 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "c30cbf9c6b2d9235",
+     "inquiry_hash": "4c01a149560a217d",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "d18ff92c115a9aad",
+     "inquiry_hash": "ab90e3414fe0715f",
      "analysis_version": 4
     }
    }
@@ -12441,6 +13724,104 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "2019#27~M2706#28": {
+   "kind": "same_structure",
+   "focus": "원문의 No·not 부정 표지를 선지가 긍정으로 뒤집으면 두 문항에서 같은 방식으로 틀린다.",
+   "left": "2019#27",
+   "right": "M2706#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「사전 예약이 필요하다」는 No advanced reservations are necessary 와, 오른쪽 「주차가 가능하다」는 Parking is not available 과 반대다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 부정 표지(No · not)를 긍정으로 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 고르는 발문이라 이 선지가 정답이고 오른쪽은 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "c98e0d4fa9547457",
+     "inquiry_hash": "4fb5ddb78165627b",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "b90af64f5a73a45d",
+     "inquiry_hash": "97183c7724aa0704",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2019#28~2022#27": {
+   "kind": "same_structure",
+   "focus": "원문 줄을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 참이 된다.",
+   "left": "2019#28",
+   "right": "2022#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「아무것도 놓지 않아야 한다」와 오른쪽 「참가자 전원이 티셔츠」는 각각 원문 줄을 그대로 옮겨 금지·범위 방향까지 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 줄의 금지·범위 방향까지 그대로 옮긴 선지는 참이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "발문은 왼쪽이 일치, 오른쪽이 불일치를 묻는 방향 차이만 있다. 두 문항의 어긋난 선지(극성 반전·단위 변경)는 서로 다른 방식이라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "a80632a2fadc4fd0",
+     "inquiry_hash": "65a5c595b993cf8a",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "6aa5e5c3eab0a21b",
+     "inquiry_hash": "f458a3a73a67c37d",
+     "analysis_version": 5
     }
    }
   },
@@ -14696,6 +16077,408 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "2020#27~M2106#28": {
+   "kind": "contrast",
+   "focus": "선지의 「~만」이 원문의 only 로 뒷받침되면 맞고, 원문이 or 로 다른 수단을 열어 두면 같은 「만」이 틀린다.",
+   "left": "2020#27",
+   "right": "M2106#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「주민들만」은 residents only 와 같은 폭이고 오른쪽 「이메일로만」은 Call ..., or email 의 두 창구를 한 가지로 좁힌다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "왼쪽은 원문에 only 가 있어 「만」이 맞고 오른쪽 원문은 or 로 다른 창구를 열어 두어 「만」이 틀린다",
+     "left_sentences": [
+      3
+     ],
+     "right_sentences": [
+      3
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이다. 이 비교는 「만」 한정어 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "d08efc3bb375ddfc",
+     "inquiry_hash": "e8488ea10043798c",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "a5b4b908688ad4d7",
+     "inquiry_hash": "0a4182104e776865",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2020#28~2025#27": {
+   "kind": "same_structure",
+   "focus": "값이 붙는 단위·범위(팀당, 모든 카드)를 선지가 바꾸면 틀리고, 조건과 결과를 그대로 옮긴 선지는 맞는다.",
+   "left": "2020#28",
+   "right": "2025#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「한 사람당 100달러」는 팀당 참가비의 단위를, 오른쪽 「5일 패스에만」은 모든 카드에 걸린 혜택의 범위를 바꾼 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 20달러 추가 기부 조건과 오른쪽 미사용·30일 조건은 조건과 결과가 원문과 그대로 같다"
+    }
+   ],
+   "shared_conditions": [
+    "값은 그것이 붙는 단위·범위와 함께 대어야 한다",
+    "조건과 결과를 그대로 옮긴 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 정답 방향이 서로 반대다.",
+   "binding": {
+    "left": {
+     "units_hash": "1d4c190965a0ad07",
+     "inquiry_hash": "c59312a3006ec52c",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "123566aa1b9588c2",
+     "inquiry_hash": "6a23e7bb7d5291aa",
+     "analysis_version": 7
+    }
+   }
+  },
+  "2020#28~M2006#27": {
+   "kind": "same_structure",
+   "focus": "원문이 밝힌 제공·참가 자격을 선지가 반대로 말하면 틀리고, 조건·결과가 그대로 같은 선지는 맞는다.",
+   "left": "2020#28",
+   "right": "M2006#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「라켓은 제공되지 않는다」는 ※ 의 provided 와, 오른쪽 「전문가들이 참가」는 only amateurs 와 반대다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 20달러 추가 기부 시 기술 강습과 오른쪽 챔피언 트로피는 조건·결과가 원문과 그대로 같다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 제공·자격 표지를 반대로 말한 선지는 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 오른쪽에서는 반대로 말한 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "1d4c190965a0ad07",
+     "inquiry_hash": "c59312a3006ec52c",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "00d2a6d57459e8f8",
+     "inquiry_hash": "7c5bb57ac06df7e5",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2020#28~M2106#27": {
+   "kind": "same_structure",
+   "focus": "원문에서 짝지어진 두 요소(주최·지원 대상, 부위·동작)의 역할을 서로 바꿔 말하면 틀린다.",
+   "left": "2020#28",
+   "right": "M2106#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       11,
+       12
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 주최(Cliffield Community Center)와 지원 대상(Salke 병원)을, 오른쪽은 귀(시작)와 모자(정지)를 서로 바꿔 짝을 틀리게 했다"
+    }
+   ],
+   "shared_conditions": [
+    "짝지어진 두 요소는 각각 어느 쪽에 붙는지 원문 줄로 확인해야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 오른쪽에서는 바꿔 말한 선지가 정답이다. 이 비교는 역할 짝 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "1d4c190965a0ad07",
+     "inquiry_hash": "c59312a3006ec52c",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "7c4eab380f50d608",
+     "inquiry_hash": "7053c227fd340434",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2020#28~M2109#28": {
+   "kind": "same_structure",
+   "focus": "값이 붙는 단위·조건(팀당, 기한 내)을 선지가 바꾸거나 원문 방향을 뒤집으면 틀리고, 조건·결과를 그대로 옮긴 선지는 맞는다.",
+   "left": "2020#28",
+   "right": "M2109#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 「한 사람당 100달러」는 팀당 참가비의 단위를, 오른쪽 「9월 18일까지 10달러」는 기한 내 $7 의 조건을 바꾼 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「라켓은 제공되지 않는다」는 ※ 의 provided 와, 오른쪽 「이메일로 할 수 없다」는 문의를 이메일로 보내라는 줄과 반대다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 20달러 추가 기부 시 기술 강습과 오른쪽 자기 시 낭독은 원문 줄을 그대로 옮긴 정답이다"
+    }
+   ],
+   "shared_conditions": [
+    "값은 그것이 붙는 단위·조건과 함께 대어야 한다",
+    "원문 방향을 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며 이 비교는 단위·조건과 방향 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "1d4c190965a0ad07",
+     "inquiry_hash": "c59312a3006ec52c",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "178094ee9ba73da8",
+     "inquiry_hash": "e04f3ff6ae23b45c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2020#28~M2209#27": {
+   "kind": "same_structure",
+   "focus": "원문이 밝힌 제공·고려 여부를 선지가 반대로 말하면 틀리고, 조건·내용을 그대로 옮긴 선지는 맞는다.",
+   "left": "2020#28",
+   "right": "M2209#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「라켓은 제공되지 않는다」는 ※ 의 provided 와, 오른쪽 「고려된다」는 not considered 와 반대다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 20달러 추가 기부 시 기술 강습과 오른쪽 가족과 차를 포함해야 한다는 조건은 원문 줄과 그대로 같다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 제공·고려 표지를 반대로 말한 선지는 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 오른쪽에서는 반대로 말한 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "1d4c190965a0ad07",
+     "inquiry_hash": "c59312a3006ec52c",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c9582d18c2c08973",
+     "inquiry_hash": "8ea9e129c346f826",
+     "analysis_version": 3
     }
    }
   },
@@ -17275,6 +19058,153 @@
     }
    }
   },
+  "2021#27~M1809#27": {
+   "kind": "same_structure",
+   "focus": "원문이 부정으로 밝힌 사실을 선지가 긍정으로 뒤집으면 두 문항에서 같은 방식으로 틀린다.",
+   "left": "2021#27",
+   "right": "M1809#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「헬멧이 제공된다」는 not provided 와, 오른쪽 「참가비가 있다」는 free of charge 와 반대다"
+    }
+   ],
+   "shared_conditions": [
+    "원문이 밝힌 사실(제공 안 됨·무료)을 반대로 말한 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이다. 이 비교는 부정 표지를 뒤집은 선지에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "ba4ec4ab2d0f1b87",
+     "inquiry_hash": "e9731f071560dc32",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "7e5a603ddbea44d4",
+     "inquiry_hash": "01a88974aa836961",
+     "analysis_version": 6
+    }
+   }
+  },
+  "2021#27~M2609#28": {
+   "kind": "same_structure",
+   "focus": "원문이 부정으로 밝힌 항목(not provided · no fee)을 선지가 긍정으로 뒤집으면 두 문항에서 같은 방식으로 틀린다.",
+   "left": "2021#27",
+   "right": "M2609#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「헬멧이 제공된다」는 Helmets are not provided 와, 오른쪽 「참가비가 있다」는 There is no participation fee 와 반대다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 부정 표지(not · no)를 긍정으로 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를 고르는 발문이라 뒤집은 선지가 정답이고 오른쪽은 일치를 고르는 발문이라 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "ba4ec4ab2d0f1b87",
+     "inquiry_hash": "e9731f071560dc32",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "fee35feea75ea3e4",
+     "inquiry_hash": "49d9faa752688363",
+     "analysis_version": 6
+    }
+   }
+  },
+  "2021#28~M2506#28": {
+   "kind": "same_structure",
+   "focus": "이름표(항목) 아래 값을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 맞는다.",
+   "left": "2021#28",
+   "right": "M2506#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 Topics 의 Special Effects 와 오른쪽 Participation Fee 괄호의 lunch included 는 이름표 아래 값을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "선지의 값은 그것이 속한 이름표(항목) 아래의 값과 대어야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치를 고르는 발문이다. 이 비교는 이름표 아래 값을 그대로 옮긴 선지에 한정되며 어긋난 선지(값 바꾸기 대 이름표 바꾸기)는 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "b987067ec6a37a28",
+     "inquiry_hash": "4e37fbf2f8fffb14",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "c7810a7906674541",
+     "inquiry_hash": "53807fbec718313a",
+     "analysis_version": 5
+    }
+   }
+  },
   "2021#31~M2706#31": {
    "kind": "same_structure",
    "focus": "눈에 띄는 낱말(temple · ecosystem)이 끌어오는 배경지식 선지는 지문 스스로의 규정이나 예시 목록에 대 보면 지워진다.",
@@ -19588,6 +21518,201 @@
     }
    }
   },
+  "2022#27~2023#28": {
+   "kind": "contrast",
+   "focus": "선지의 「전원·모든」이 원문의 범위와 같은 폭이면 맞고, 원문 한정어를 넘으면 틀린다.",
+   "left": "2022#27",
+   "right": "2023#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「참가자 전원」은 All participants 와 같은 폭이고 오른쪽 「Valestown 의 모든 학생」은 only for high school students 를 넘는다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "「모든」류 선지는 원문 범위와 같은 폭이면(왼쪽 5번) 맞고 원문 only 를 넘으면(오른쪽 1번) 틀린다",
+     "left_sentences": [
+      5
+     ],
+     "right_sentences": [
+      2
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이다. 범위 선지 대조에 한정한다.",
+   "binding": {
+    "left": {
+     "units_hash": "6aa5e5c3eab0a21b",
+     "inquiry_hash": "f458a3a73a67c37d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "b3339b96ecc9309f",
+     "inquiry_hash": "f32383b1967a76db",
+     "analysis_version": 6
+    }
+   }
+  },
+  "2022#28~M2006#28": {
+   "kind": "same_structure",
+   "focus": "원문의 제한을 지우는 포괄 표현(언제든지·제한이 없다)은 틀리고, 줄·괄호 그대로의 선지가 정답이다.",
+   "left": "2022#28",
+   "right": "M2006#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「언제든지」는 10 p.m.~7 a.m. 촬영 금지와, 오른쪽 「제한이 없다」는 limited to four 와 맞서 둘 다 원문의 제한을 지운다"
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 정답은 (dinner and breakfast included) 괄호를, 오른쪽 정답은 No photo editing is allowed 를 그대로 옮긴다"
+    }
+   ],
+   "shared_conditions": [
+    "포괄 표현이 원문의 제한과 부딪치면 그 선지는 틀린다",
+    "정답은 원문 줄의 방향과 대상이 그대로 같은 선지다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며, 이 비교는 제한 문구 대조와 정답 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "5e0b14c4e7bc6254",
+     "inquiry_hash": "1705b803cf0bc5d3",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "8a13cfe6a1f799e4",
+     "inquiry_hash": "0b4a17a80f7cd767",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2022#28~M2506#28": {
+   "kind": "same_structure",
+   "focus": "참가 대상을 원문의 한정 범위 밖으로 말한 선지는 틀리고, 참가비 괄호를 그대로 옮긴 선지가 정답이다.",
+   "left": "2022#28",
+   "right": "M2506#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「7세 이하」는 ages 8 to 12 와, 오른쪽 「모든 전공」은 First-year students majoring in geography 와 맞지 않아 대상 줄이 선지를 지운다"
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 (dinner and breakfast included) 와 오른쪽 (lunch included) 는 참가비 괄호를 그대로 옮긴 정답이다"
+    }
+   ],
+   "shared_conditions": [
+    "참가 대상 선지는 해당 줄의 한정 범위와 대어야 한다",
+    "참가비 괄호의 포함 항목을 그대로 옮긴 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며 이 비교는 대상·참가비 줄 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "5e0b14c4e7bc6254",
+     "inquiry_hash": "1705b803cf0bc5d3",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c7810a7906674541",
+     "inquiry_hash": "53807fbec718313a",
+     "analysis_version": 5
+    }
+   }
+  },
   "2022#31~M2706#32": {
    "kind": "same_structure",
    "focus": "두 빈칸 오답은 앞 문장들이 세운 축(참 · 거짓 / 감추지 못함)에 없는 개념(유용성 / 듣는 척)을 끌어와 지워진다.",
@@ -21164,6 +23289,55 @@
     }
    }
   },
+  "2023#27~M2006#28": {
+   "kind": "same_structure",
+   "focus": "원문 줄의 방향을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 맞는다.",
+   "left": "2023#27",
+   "right": "M2006#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 무료 테니스장과 오른쪽 사진 편집 불가는 원문 줄의 방향이 그대로 같은 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 줄의 허용·금지 방향이 그대로 같은 선지는 참이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이다. 두 문항의 어긋난 선지(범위 좁히기 대 제한 없애기)는 방향이 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "d1d70c1f7040d029",
+     "inquiry_hash": "f4e879eb41d3e6cd",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "8a13cfe6a1f799e4",
+     "inquiry_hash": "0b4a17a80f7cd767",
+     "analysis_version": 5
+    }
+   }
+  },
   "2023#28~M2609#28": {
    "kind": "same_structure",
    "focus": "안내문 불일치 오답은 해당 항목 한 줄의 의무 · 부정 표현과 정반대 진술이라 그 줄 하나로 지워진다.",
@@ -22541,6 +24715,143 @@
     "right": {
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2024#27~M2509#28": {
+   "kind": "same_structure",
+   "focus": "원문 줄을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 맞는다.",
+   "left": "2024#27",
+   "right": "M2509#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 전문 다이버와 하는 스노클링과 오른쪽 선정 위원회 결정은 원문 줄을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 줄의 주체·조건을 그대로 옮긴 선지는 참이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이다. 두 문항의 어긋난 선지(기한 제한 풀기 대 끝 날짜를 시작으로 바꾸기)는 변환이 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "39a684f3a4a19524",
+     "inquiry_hash": "2ff6b7eb48d7a88d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "84ccfb11c86cc7c4",
+     "inquiry_hash": "bf99472dfbbefe1b",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2024#28~2025#28": {
+   "kind": "same_structure",
+   "focus": "기간·주기 수치를 부풀리거나 원문의 긍정·부정을 뒤집은 선지는 틀리고, 수치와 방향이 그대로 같은 선지가 정답이다.",
+   "left": "2024#28",
+   "right": "2025#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「한 달」은 12월 1일~14일 2주보다, 오른쪽 「열흘」은 7 days 보다 크게 말해 기간 수치가 원문과 어긋난다"
+    },
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 길이 3분 초과 불가와 오른쪽 11개 팀 참가는 수치·방향이 원문과 그대로 같다"
+    },
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 「주제가 정해져 있지 않다」는 Theme 항목과, 오른쪽 「주차가 가능하다」는 Parking is not available 과 반대다"
+    }
+   ],
+   "shared_conditions": [
+    "기간·횟수 수치 선지는 원문 값과 대어 부풀린 선지를 지운다",
+    "원문의 긍정·부정을 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며 이 비교는 수치와 극성 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "7c044b321c0dd1b0",
+     "inquiry_hash": "e74d3bda6b2d14e0",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "d18ff92c115a9aad",
+     "inquiry_hash": "ab90e3414fe0715f",
      "analysis_version": 4
     }
    }
@@ -26313,6 +28624,171 @@
     }
    }
   },
+  "2026#28~M2109#28": {
+   "kind": "same_structure",
+   "focus": "조건에 묶인 값을 다른 조건의 값으로 말하거나 원문 방향을 뒤집은 선지는 틀리고, 방법·활동을 그대로 옮긴 선지가 정답이다.",
+   "left": "2026#28",
+   "right": "M2109#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 「스탠다드 패스로 신발 대여 할인」은 Silver 행의 조건을, 오른쪽 「9월 18일까지 10달러」는 기한 내 $7 대신 정가를 가져와 조건과 값의 짝이 틀렸다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「양도할 수 있다」는 not transferable 과, 오른쪽 「이메일로 할 수 없다」는 문의를 이메일로 보내라는 줄과 반대다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 only online 과 오른쪽 자기 시 낭독은 원문 줄을 그대로 옮긴 정답이다"
+    }
+   ],
+   "shared_conditions": [
+    "조건에 묶인 값은 그 조건과 함께 대어야 한다",
+    "원문의 방향을 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며 이 비교는 조건·값 짝과 방향 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "9feee04dcf54fe88",
+     "inquiry_hash": "3d8d8fb4cfc29dda",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "178094ee9ba73da8",
+     "inquiry_hash": "e04f3ff6ae23b45c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2026#28~M2306#27": {
+   "kind": "contrast",
+   "focus": "선지의 범위가 원문 All 과 같은 폭이면 맞고 일부로 좁히면 틀리며, 금지를 허용으로 뒤집은 선지는 두 문항 모두 틀린다.",
+   "left": "2026#28",
+   "right": "M2306#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「일부 지점」은 All branches 를 좁히고 오른쪽 「전액」은 All profits 와 같은 폭이다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「양도할 수 있다」는 not transferable 과, 오른쪽 「구입이 가능하다」는 but not for purchase 와 반대다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "같은 All 표지에서 왼쪽 선지는 일부로 좁혀 틀리고 오른쪽 선지는 같은 폭이라 맞는다",
+     "left_sentences": [
+      3
+     ],
+     "right_sentences": [
+      2
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 두 번째 대응의 선지는 오른쪽에서 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "9feee04dcf54fe88",
+     "inquiry_hash": "3d8d8fb4cfc29dda",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c7462b6353cee18b",
+     "inquiry_hash": "dec2bf3b239f0833",
+     "analysis_version": 4
+    }
+   }
+  },
   "2026#28~M2609#28": {
    "kind": "same_structure",
    "focus": "두 안내문 오답 모두 지문에 실제 있는 값을 옆 항목의 이름표에 붙여(Silver 의 신발 할인 → Standard / 접수 기간 → 심사 기간) 지워진다.",
@@ -28023,6 +30499,142 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "M1809#27~M2006#27": {
+   "kind": "same_structure",
+   "focus": "원문이 허용·제한 한쪽을 밝혔는데 선지가 반대쪽으로 말하면 틀리고, 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "M1809#27",
+   "right": "M2006#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「이메일로는 등록 불가」는 이메일 등록 안내와, 오른쪽 「전문가들이 참가」는 only amateurs 와 반대로 말한 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 Design originality 항목과 오른쪽 챔피언 트로피 수여는 원문 항목을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "원문이 밝힌 허용·제한을 반대로 말한 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 오른쪽에서는 반대로 말한 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "7e5a603ddbea44d4",
+     "inquiry_hash": "01a88974aa836961",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "00d2a6d57459e8f8",
+     "inquiry_hash": "7c5bb57ac06df7e5",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M1809#27~M2206#28": {
+   "kind": "same_structure",
+   "focus": "다른 일정 항목의 날짜·시각을 가져온 선지는 틀리고, 목록 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "M1809#27",
+   "right": "M2206#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「시상식은 20일 금요일」은 심사 일정의 날짜를, 오른쪽 「첫 상영 10시」는 두 번째 상영 시각을 가져와 항목이 바뀌었다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 Design originality 심사 기준과 오른쪽 현장 판매 항목은 목록 항목을 그대로 옮긴 정답이다"
+    }
+   ],
+   "shared_conditions": [
+    "날짜·시각은 그것이 붙은 항목과 함께 대어야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며 이 비교는 일정 항목의 소속 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "7e5a603ddbea44d4",
+     "inquiry_hash": "01a88974aa836961",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "598fcdb7adb42e4f",
+     "inquiry_hash": "278d5e1a6d153a74",
+     "analysis_version": 3
     }
    }
   },
@@ -30198,6 +32810,55 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "M2006#28~M2406#27": {
+   "kind": "same_structure",
+   "focus": "원문의 한정 표지(No · only)를 그대로 옮긴 선지는 두 문항에서 같은 방식으로 참이 된다.",
+   "left": "M2006#28",
+   "right": "M2406#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 사진 편집 불가는 No photo editing 을, 오른쪽 초급자만은 for beginners only 를 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 한정 표지를 그대로 옮긴 선지는 참이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "발문은 왼쪽이 일치, 오른쪽이 불일치를 묻는 방향 차이만 있다. 두 문항의 어긋난 선지는 방식이 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "8a13cfe6a1f799e4",
+     "inquiry_hash": "0b4a17a80f7cd767",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "f0426e4e91e8315c",
+     "inquiry_hash": "f38a9c0715d01668",
+     "analysis_version": 6
     }
    }
   },
@@ -32656,6 +35317,124 @@
     "right": {
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2106#27~M2406#28": {
+   "kind": "same_structure",
+   "focus": "원문에서 짝지어진 항목(부위·동작, 강좌·요일)의 짝을 서로 바꿔 말하면 틀리고, 목록 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "M2106#27",
+   "right": "M2406#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       11,
+       12
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「모자를 누르면 시작」은 귀·모자와 시작·정지의 짝을, 오른쪽 「만화 그리기가 월요일」은 강좌와 요일의 짝을 원문과 다르게 맞췄다"
+    },
+    {
+     "left": {
+      "sentences": [
+       13
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 다섯 곡 중 선택과 오른쪽 월 수강료의 간식 포함은 목록 항목을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "짝지어진 항목은 같은 줄에서 어떤 쌍으로 묶였는지 확인해야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 짝이 바뀐 선지가 정답이고 오른쪽 선지는 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "7c4eab380f50d608",
+     "inquiry_hash": "7053c227fd340434",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "2e012a5d52180d3f",
+     "inquiry_hash": "d80020380bdc2ead",
+     "analysis_version": 3
+    }
+   }
+  },
+  "M2106#28~M2109#27": {
+   "kind": "same_structure",
+   "focus": "목록 항목을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 맞는다.",
+   "left": "M2106#28",
+   "right": "M2109#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 도구 선택 방법과 오른쪽 창의성·유용성 심사 기준은 목록 항목을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "목록 항목을 그대로 옮긴 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이다. 두 문항의 어긋난 선지는 범위를 좁힌 것과 넓힌 것으로 변환 방향이 반대라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "a5b4b908688ad4d7",
+     "inquiry_hash": "0a4182104e776865",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "576a503b0c20c67a",
+     "inquiry_hash": "1c550c91921c4ba7",
      "analysis_version": 4
     }
    }
@@ -35486,6 +38265,74 @@
     }
    }
   },
+  "M2109#27~M2309#28": {
+   "kind": "same_structure",
+   "focus": "원문의 인원·수량 제한을 선지가 풀어 말하면 틀리고, 제출·신청 방법을 그대로 옮긴 선지는 맞는다.",
+   "left": "M2109#27",
+   "right": "M2309#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「두 개까지」는 limited to one 과, 오른쪽 「제한이 없다」는 Limited to 50 과 맞서 둘 다 수량 제한을 풀었다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 과학 실험실 제출과 오른쪽 QR 코드 신청은 원문 줄의 방법을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "수량 제한 표지를 풀어 말한 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 선지가 정답이고 오른쪽 선지는 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "576a503b0c20c67a",
+     "inquiry_hash": "1c550c91921c4ba7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "1a475257e00ed324",
+     "inquiry_hash": "74e2e3ec57f05d84",
+     "analysis_version": 3
+    }
+   }
+  },
   "M2109#31~M2706#32": {
    "kind": "same_structure",
    "focus": "두 빈칸 모두 빈칸을 풀어 쓰거나 이유가 되는 문장(5~7번의 해석 부재 · No wonder 가 받는 비밀 누설)이 빈칸을 정해, 그 문장과 맞지 않는 오답이 같은 확인으로 지워진다.",
@@ -37191,6 +40038,144 @@
     "right": {
      "units_hash": "2bf9b27ca8a23807",
      "inquiry_hash": "36c24187319792d9",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2206#27~M2506#28": {
+   "kind": "same_structure",
+   "focus": "참가비 포함 항목을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 맞는다.",
+   "left": "M2206#27",
+   "right": "M2506#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 참가비에 치즈 만들기 포함과 오른쪽 참가비에 점심 포함은 참가비 줄의 포함 항목을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "포함 항목은 참가비 줄과 대어 맞는지 가린다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이다. 이 비교는 참가비 포함 항목 대조에 한정되며 두 문항의 어긋난 선지(금지를 허용으로, 복수 수단을 단일로)는 서로 다른 방식이라 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "abab4777fc30f372",
+     "inquiry_hash": "1fa3bac646151301",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c7810a7906674541",
+     "inquiry_hash": "53807fbec718313a",
+     "analysis_version": 5
+    }
+   }
+  },
+  "M2206#28~M2706#28": {
+   "kind": "same_structure",
+   "focus": "시각을 다른 일정 항목의 것으로 말하거나 낱말 하나를 바꾼 선지는 틀리고, 판매 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "M2206#28",
+   "right": "M2706#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「첫 상영 오후 10시」는 두 번째 상영 시각을, 오른쪽 「영화는 6시」는 행사 시작 시각을 가져와 일정 항목의 시각이 바뀌었다"
+    },
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「도서관」은 children’s hospital 에서, 오른쪽 「연기」는 cancelled 에서 낱말 하나만 바뀐 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 아이스크림·핫도그 현장 판매와 오른쪽 음식·음료 판매는 판매 줄을 그대로 옮긴 정답이다"
+    }
+   ],
+   "shared_conditions": [
+    "시각·낱말은 그것이 붙은 일정 항목과 함께 대어야 한다",
+    "판매 줄을 그대로 옮긴 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 일치하는 것을 고르며 이 비교는 항목별 시각·낱말 대조에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "598fcdb7adb42e4f",
+     "inquiry_hash": "278d5e1a6d153a74",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "b90af64f5a73a45d",
+     "inquiry_hash": "97183c7724aa0704",
      "analysis_version": 4
     }
    }
@@ -39068,6 +42053,143 @@
     "right": {
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2209#27~M2509#28": {
+   "kind": "same_structure",
+   "focus": "원문의 부정·제한 표지(not considered · only one)를 반대로 말한 선지는 틀리고, 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "M2209#27",
+   "right": "M2509#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「고려된다」는 not considered 를, 오른쪽 「두 개 제출」은 only one 을 반대로 말해 원문의 부정·제한 표지와 어긋난다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 10개 선정·시상과 오른쪽 선정 위원회 결정은 원문 항목을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "부정·제한 표지를 반대로 말한 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽에서는 반대로 말한 선지가 정답이고 오른쪽에서는 오답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "c9582d18c2c08973",
+     "inquiry_hash": "8ea9e129c346f826",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "84ccfb11c86cc7c4",
+     "inquiry_hash": "bf99472dfbbefe1b",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2209#28~M2409#27": {
+   "kind": "same_structure",
+   "focus": "운영 요일 범위(Monday to Friday · weekdays)를 선지가 주말로 말하면 틀리고, 기한·가능성 조건을 그대로 옮긴 선지는 맞는다.",
+   "left": "M2209#28",
+   "right": "M2409#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「주말에 진행」은 Monday to Friday 와, 오른쪽 「주말에 진행」은 Open on weekdays 와 맞서 요일 범위어가 선지를 지운다"
+    },
+    {
+     "left": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 9월 5일까지 취소 시 환불과 오른쪽 날씨에 따른 취소 가능은 기한·가능성 조건이 원문과 그대로 같다"
+    }
+   ],
+   "shared_conditions": [
+    "요일 범위어(Monday to Friday · weekdays)는 선지의 요일과 대어야 한다",
+    "조건과 가능성까지 그대로 옮긴 선지는 원문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 오른쪽에서는 주말로 말한 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "5e1fdecf814f8c6c",
+     "inquiry_hash": "b430224ebc45a508",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "7f642730c8503139",
+     "inquiry_hash": "9bfd2d3ead55d8bf",
      "analysis_version": 4
     }
    }
@@ -41045,6 +44167,192 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "M2306#27~M2406#28": {
+   "kind": "same_structure",
+   "focus": "원문이 막거나 제한한 것을 선지가 허용·무제한으로 말하면 틀리고, 시각·포함 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "M2306#27",
+   "right": "M2406#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「구입이 가능하다」는 but not for purchase 와, 오른쪽 「제한이 없다」는 Only 10 kids 와 맞서 원문이 막은 것을 풀어 말했다"
+    },
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 티켓 5 p.m. 판매 시작과 오른쪽 간식 포함은 원문 줄을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "원문이 막거나 제한한 것을 풀어 말한 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽에서는 풀어 말한 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "c7462b6353cee18b",
+     "inquiry_hash": "dec2bf3b239f0833",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "2e012a5d52180d3f",
+     "inquiry_hash": "d80020380bdc2ead",
+     "analysis_version": 3
+    }
+   }
+  },
+  "M2306#28~M2309#27": {
+   "kind": "same_structure",
+   "focus": "조건·수단·포함 항목을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 맞는다.",
+   "left": "M2306#28",
+   "right": "M2309#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 날씨 취소 시 문자 공지와 오른쪽 찻잔 포함은 조건·수단·포함 항목이 원문과 그대로 같다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 조건·수단·포함 항목과 그대로 같은 선지는 참이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이다. 두 문항의 어긋난 선지(다른 일정 항목의 시각 붙이기 대 원문에 없는 기한 값)는 변환이 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "43b8ffdf5868992a",
+     "inquiry_hash": "ec847e1273f8911c",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "20179b5a634cb7c5",
+     "inquiry_hash": "ec8a6c1dd02c8b78",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2306#28~M2406#27": {
+   "kind": "same_structure",
+   "focus": "활동과 시각의 짝을 다른 활동의 시각으로 말하면 틀리고, 조건·제공 항목을 그대로 옮긴 선지는 맞는다.",
+   "left": "M2306#28",
+   "right": "M2406#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「9시에 모여 이동」과 오른쪽 「팀 경기 1시」는 각각 다른 활동(경험 공유·Skill Drills)의 시각을 가져온 선지다"
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 날씨 취소 시 문자 공지와 오른쪽 수건 무료 제공은 원문 줄을 그대로 옮긴 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "활동의 시각은 그 활동 줄의 시각과 대어야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 오른쪽에서는 짝이 어긋난 선지가 정답이다.",
+   "binding": {
+    "left": {
+     "units_hash": "43b8ffdf5868992a",
+     "inquiry_hash": "ec847e1273f8911c",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "f0426e4e91e8315c",
+     "inquiry_hash": "f38a9c0715d01668",
+     "analysis_version": 6
     }
    }
   },
@@ -56753,6 +60061,62 @@
    "M2509#24~M2706#24",
    "M2609#24~M2706#24"
   ],
+  "2014A#29": [
+   "2014A#29~2016#26",
+   "2014A#29~M2106#28"
+  ],
+  "2016#26": [
+   "2014A#29~2016#26",
+   "2016#26~2021#28",
+   "2016#26~M2609#28",
+   "2016#26~M2706#28"
+  ],
+  "M2106#28": [
+   "2014A#29~M2106#28",
+   "2014A#30~M2106#28",
+   "2016#27~M2106#28",
+   "2020#27~M2106#28",
+   "M2106#28~M2109#27",
+   "M2106#28~M2609#28",
+   "M2106#28~M2706#28"
+  ],
+  "2014A#30": [
+   "2014A#30~2015#26",
+   "2014A#30~M2106#28"
+  ],
+  "2015#26": [
+   "2014A#30~2015#26",
+   "2015#26~2019#27",
+   "2015#26~2026#27",
+   "2015#26~M2309#27",
+   "2015#26~M2609#28",
+   "2015#26~M2706#28"
+  ],
+  "2014A#31": [
+   "2014A#31~M2706#28"
+  ],
+  "M2706#28": [
+   "2014A#31~M2706#28",
+   "2015#26~M2706#28",
+   "2016#26~M2706#28",
+   "2017#27~M2706#28",
+   "2018#27~M2706#28",
+   "2019#27~M2706#28",
+   "2020#28~M2706#28",
+   "2023#28~M2706#28",
+   "2024#28~M2706#28",
+   "2026#28~M2706#28",
+   "M1809#27~M2706#28",
+   "M2006#28~M2706#28",
+   "M2106#28~M2706#28",
+   "M2206#28~M2706#28",
+   "M2209#28~M2706#28",
+   "M2309#28~M2706#28",
+   "M2506#28~M2706#28",
+   "M2509#28~M2706#28",
+   "M2606#28~M2706#28",
+   "M2609#28~M2706#28"
+  ],
   "2014A#33": [
    "2014A#33~M2706#32"
   ],
@@ -57325,9 +60689,16 @@
    "2015#23~M2609#24",
    "2015#23~M2706#24"
   ],
-  "2015#26": [
-   "2015#26~M2609#28",
-   "2015#26~M2706#28"
+  "2019#27": [
+   "2015#26~2019#27",
+   "2019#27~M2706#28"
+  ],
+  "2026#27": [
+   "2015#26~2026#27"
+  ],
+  "M2309#27": [
+   "2015#26~M2309#27",
+   "M2306#28~M2309#27"
   ],
   "M2609#28": [
    "2015#26~M2609#28",
@@ -57335,6 +60706,7 @@
    "2017#27~M2609#28",
    "2019#28~M2609#28",
    "2020#28~M2609#28",
+   "2021#27~M2609#28",
    "2023#28~M2609#28",
    "2024#28~M2609#28",
    "2026#28~M2609#28",
@@ -57348,24 +60720,16 @@
    "M2606#28~M2609#28",
    "M2609#28~M2706#28"
   ],
-  "M2706#28": [
-   "2015#26~M2706#28",
-   "2016#26~M2706#28",
-   "2017#27~M2706#28",
-   "2018#27~M2706#28",
-   "2020#28~M2706#28",
-   "2023#28~M2706#28",
-   "2024#28~M2706#28",
-   "2026#28~M2706#28",
-   "M1809#27~M2706#28",
-   "M2006#28~M2706#28",
-   "M2106#28~M2706#28",
-   "M2209#28~M2706#28",
-   "M2309#28~M2706#28",
-   "M2506#28~M2706#28",
-   "M2509#28~M2706#28",
-   "M2606#28~M2706#28",
-   "M2609#28~M2706#28"
+  "2015#27": [
+   "2015#27~M2506#28"
+  ],
+  "M2506#28": [
+   "2015#27~M2506#28",
+   "2021#28~M2506#28",
+   "2022#28~M2506#28",
+   "M2206#27~M2506#28",
+   "M2506#28~M2609#28",
+   "M2506#28~M2706#28"
   ],
   "2015#30": [
    "2015#30~M2406#30"
@@ -57557,9 +60921,21 @@
    "2016#23~M2609#24",
    "2016#23~M2706#24"
   ],
-  "2016#26": [
-   "2016#26~M2609#28",
-   "2016#26~M2706#28"
+  "2021#28": [
+   "2016#26~2021#28",
+   "2021#28~M2506#28"
+  ],
+  "2016#27": [
+   "2016#27~2026#28",
+   "2016#27~M2106#28"
+  ],
+  "2026#28": [
+   "2016#27~2026#28",
+   "2017#26~2026#28",
+   "2026#28~M2109#28",
+   "2026#28~M2306#27",
+   "2026#28~M2609#28",
+   "2026#28~M2706#28"
   ],
   "2016#31": [
    "2016#31~M2706#31"
@@ -57623,9 +60999,24 @@
    "2017#23~M2609#24",
    "2017#23~M2706#24"
   ],
+  "2017#26": [
+   "2017#26~2024#28",
+   "2017#26~2026#28"
+  ],
+  "2024#28": [
+   "2017#26~2024#28",
+   "2024#28~2025#28",
+   "2024#28~M2609#28",
+   "2024#28~M2706#28"
+  ],
   "2017#27": [
+   "2017#27~M2206#27",
    "2017#27~M2609#28",
    "2017#27~M2706#28"
+  ],
+  "M2206#27": [
+   "2017#27~M2206#27",
+   "M2206#27~M2506#28"
   ],
   "2017#32": [
    "2017#32~M2706#31"
@@ -57686,8 +61077,34 @@
    "2018#23~M2609#24",
    "2018#23~M2706#24"
   ],
+  "2018#26": [
+   "2018#26~2023#28",
+   "2018#26~M2309#28"
+  ],
+  "2023#28": [
+   "2018#26~2023#28",
+   "2022#27~2023#28",
+   "2023#28~M2609#28",
+   "2023#28~M2706#28"
+  ],
+  "M2309#28": [
+   "2018#26~M2309#28",
+   "M2109#27~M2309#28",
+   "M2309#28~M2609#28",
+   "M2309#28~M2706#28"
+  ],
   "2018#27": [
+   "2018#27~2024#27",
+   "2018#27~2025#28",
    "2018#27~M2706#28"
+  ],
+  "2024#27": [
+   "2018#27~2024#27",
+   "2024#27~M2509#28"
+  ],
+  "2025#28": [
+   "2018#27~2025#28",
+   "2024#28~2025#28"
   ],
   "2018#31": [
    "2018#31~M2706#31"
@@ -57780,7 +61197,12 @@
    "2019#24~M2706#24"
   ],
   "2019#28": [
+   "2019#28~2022#27",
    "2019#28~M2609#28"
+  ],
+  "2022#27": [
+   "2019#28~2022#27",
+   "2022#27~2023#28"
   ],
   "2019#32": [
    "2019#32~M2706#32"
@@ -57841,9 +61263,36 @@
    "2020#24~M2609#24",
    "2020#24~M2706#24"
   ],
+  "2020#27": [
+   "2020#27~M2106#28"
+  ],
   "2020#28": [
+   "2020#28~2025#27",
+   "2020#28~M2006#27",
+   "2020#28~M2106#27",
+   "2020#28~M2109#28",
+   "2020#28~M2209#27",
    "2020#28~M2609#28",
    "2020#28~M2706#28"
+  ],
+  "2025#27": [
+   "2020#28~2025#27"
+  ],
+  "M2006#27": [
+   "2020#28~M2006#27",
+   "M1809#27~M2006#27"
+  ],
+  "M2106#27": [
+   "2020#28~M2106#27",
+   "M2106#27~M2406#28"
+  ],
+  "M2109#28": [
+   "2020#28~M2109#28",
+   "2026#28~M2109#28"
+  ],
+  "M2209#27": [
+   "2020#28~M2209#27",
+   "M2209#27~M2509#28"
   ],
   "2020#31": [
    "2020#31~M2706#31"
@@ -57912,6 +61361,17 @@
   "2021#24": [
    "2021#24~M2609#24",
    "2021#24~M2706#24"
+  ],
+  "2021#27": [
+   "2021#27~M1809#27",
+   "2021#27~M2609#28"
+  ],
+  "M1809#27": [
+   "2021#27~M1809#27",
+   "M1809#27~M2006#27",
+   "M1809#27~M2206#28",
+   "M1809#27~M2609#28",
+   "M1809#27~M2706#28"
   ],
   "2021#31": [
    "2021#31~M2706#31"
@@ -57988,6 +61448,17 @@
   "2022#24": [
    "2022#24~M2609#24"
   ],
+  "2022#28": [
+   "2022#28~M2006#28",
+   "2022#28~M2506#28"
+  ],
+  "M2006#28": [
+   "2022#28~M2006#28",
+   "2023#27~M2006#28",
+   "M2006#28~M2406#27",
+   "M2006#28~M2609#28",
+   "M2006#28~M2706#28"
+  ],
   "2022#31": [
    "2022#31~M2706#32"
   ],
@@ -58033,9 +61504,8 @@
   "2023#24": [
    "2023#24~M2706#24"
   ],
-  "2023#28": [
-   "2023#28~M2609#28",
-   "2023#28~M2706#28"
+  "2023#27": [
+   "2023#27~M2006#28"
   ],
   "2023#31": [
    "2023#31~M2706#32"
@@ -58084,9 +61554,11 @@
    "2024#24~M2609#24",
    "2024#24~M2706#24"
   ],
-  "2024#28": [
-   "2024#28~M2609#28",
-   "2024#28~M2706#28"
+  "M2509#28": [
+   "2024#27~M2509#28",
+   "M2209#27~M2509#28",
+   "M2509#28~M2606#28",
+   "M2509#28~M2706#28"
   ],
   "2024#31": [
    "2024#31~M2706#31"
@@ -58198,9 +61670,9 @@
   "2026#24": [
    "2026#24~M2609#24"
   ],
-  "2026#28": [
-   "2026#28~M2609#28",
-   "2026#28~M2706#28"
+  "M2306#27": [
+   "2026#28~M2306#27",
+   "M2306#27~M2406#28"
   ],
   "2026#31": [
    "2026#31~M2706#31",
@@ -58249,9 +61721,9 @@
    "M1809#23~M2609#24",
    "M1809#23~M2706#24"
   ],
-  "M1809#27": [
-   "M1809#27~M2609#28",
-   "M1809#27~M2706#28"
+  "M2206#28": [
+   "M1809#27~M2206#28",
+   "M2206#28~M2706#28"
   ],
   "M1809#31": [
    "M1809#31~M2706#31"
@@ -58312,9 +61784,9 @@
    "M2006#24~M2609#24",
    "M2006#24~M2706#24"
   ],
-  "M2006#28": [
-   "M2006#28~M2609#28",
-   "M2006#28~M2706#28"
+  "M2406#27": [
+   "M2006#28~M2406#27",
+   "M2306#28~M2406#27"
   ],
   "M2006#32": [
    "M2006#32~M2706#31"
@@ -58379,9 +61851,14 @@
    "M2106#24~M2609#24",
    "M2106#24~M2706#24"
   ],
-  "M2106#28": [
-   "M2106#28~M2609#28",
-   "M2106#28~M2706#28"
+  "M2406#28": [
+   "M2106#27~M2406#28",
+   "M2306#27~M2406#28",
+   "M2406#28~M2609#28"
+  ],
+  "M2109#27": [
+   "M2106#28~M2109#27",
+   "M2109#27~M2309#28"
   ],
   "M2106#31": [
    "M2106#31~M2706#32"
@@ -58575,7 +62052,11 @@
    "M2209#24~M2706#24"
   ],
   "M2209#28": [
+   "M2209#28~M2409#27",
    "M2209#28~M2706#28"
+  ],
+  "M2409#27": [
+   "M2209#28~M2409#27"
   ],
   "M2209#31": [
    "M2209#31~M2706#31",
@@ -58639,6 +62120,8 @@
    "M2306#24~M2706#24"
   ],
   "M2306#28": [
+   "M2306#28~M2309#27",
+   "M2306#28~M2406#27",
    "M2306#28~M2609#28"
   ],
   "M2306#31": [
@@ -58701,10 +62184,6 @@
   "M2309#24": [
    "M2309#24~M2609#24"
   ],
-  "M2309#28": [
-   "M2309#28~M2609#28",
-   "M2309#28~M2706#28"
-  ],
   "M2309#31": [
    "M2309#31~M2706#31"
   ],
@@ -58755,9 +62234,6 @@
   "M2406#24": [
    "M2406#24~M2609#24",
    "M2406#24~M2706#24"
-  ],
-  "M2406#28": [
-   "M2406#28~M2609#28"
   ],
   "M2406#31": [
    "M2406#31~M2706#31",
@@ -58866,10 +62342,6 @@
   "M2506#24": [
    "M2506#24~M2609#24"
   ],
-  "M2506#28": [
-   "M2506#28~M2609#28",
-   "M2506#28~M2706#28"
-  ],
   "M2506#31": [
    "M2506#31~M2706#31",
    "M2506#31~M2706#32"
@@ -58957,10 +62429,6 @@
   ],
   "M2606#24": [
    "M2509#24~M2606#24"
-  ],
-  "M2509#28": [
-   "M2509#28~M2606#28",
-   "M2509#28~M2706#28"
   ],
   "M2606#28": [
    "M2509#28~M2606#28",

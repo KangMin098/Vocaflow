@@ -1,0 +1,121 @@
+{
+  "reviewer": "rv-v3p-45",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2020#28~M2109#28",
+      "verdict": "pass",
+      "content_hash": "c91751f71fdc3516",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "M2206#27~M2506#28",
+      "verdict": "revise",
+      "content_hash": "be3ad30040dc775c",
+      "codes": [
+        "P1"
+      ],
+      "why": "둘째 대응의 왼쪽 5번은 No photography 를 허용으로 뒤집은 극성 반전, 오른쪽 5번은 or 로 열린 두 수단을 「이메일로만」으로 좁힌 것이라 의미 변환이 반대 방향이다(limitation 도 인정). 둘째 대응을 삭제하고 shared 둘째 항목을 뺀다"
+    },
+    {
+      "pair_id": "2017#27~M2206#27",
+      "verdict": "pass",
+      "content_hash": "d5cce67999a4f0f3",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "M2206#28~M2706#28",
+      "verdict": "pass",
+      "content_hash": "5836ec9cc29bff3b",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "M1809#27~M2206#28",
+      "verdict": "pass",
+      "content_hash": "b4ecd8555a788730",
+      "codes": [],
+      "why": "다른 일정 항목의 날짜·시각을 가져온 거짓(4번/3번)과 목록 항목을 옮긴 두 정답의 대응이 4번/4·5번 문장과 맞다"
+    },
+    {
+      "pair_id": "M2209#27~M2509#28",
+      "verdict": "pass",
+      "content_hash": "fd5f9e9c43c36448",
+      "codes": [],
+      "why": "not considered 와 only one 의 부정·제한 표지를 반대로 말한 거짓, 항목을 옮긴 참의 대응이 맞다"
+    },
+    {
+      "pair_id": "2020#28~M2209#27",
+      "verdict": "pass",
+      "content_hash": "1d0a7ae5f37f5faa",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "M2306#27~M2406#28",
+      "verdict": "pass",
+      "content_hash": "fc650c5b04e60b84",
+      "codes": [],
+      "why": "not for purchase·Only 10 의 제한을 풀어 말한 거짓, 원문 줄을 옮긴 참의 대응이 맞다"
+    },
+    {
+      "pair_id": "2026#28~M2306#27",
+      "verdict": "pass",
+      "content_hash": "b203c3f4e0644d8f",
+      "codes": [],
+      "why": "All 표지에서 왼쪽 1번은 좁혀 거짓, 오른쪽 1번은 같은 폭이라 참으로 내용 판정이 갈리고 대응 문장(3번/2번)이 맞다"
+    },
+    {
+      "pair_id": "M2306#28~M2309#27",
+      "verdict": "revise",
+      "content_hash": "dce00ebc5802c8f2",
+      "codes": [
+        "P1"
+      ],
+      "why": "왼쪽 3번은 다른 일정 항목의 시각(9시 = 경험 공유)을 홀 집합에 붙인 항목 바꾸기이고, 오른쪽 5번은 원문에 없는 값(일주일 전)으로 기한을 바꾼 것이라 의미 변환이 다르다. 항목 바꾸기끼리로 다시 짝짓거나 첫 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2015#26~M2309#27",
+      "verdict": "revise",
+      "content_hash": "59030d147d57c79d",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 5번·오른쪽 4번은 둘 다 참, 왼쪽 2번·오른쪽 5번은 둘 다 거짓이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "M2006#28~M2406#27",
+      "verdict": "revise",
+      "content_hash": "b62603fdef3d823d",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 4번·오른쪽 2번은 둘 다 원문 줄과 맞는 참이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "M2306#28~M2406#27",
+      "verdict": "pass",
+      "content_hash": "2d71c7a9e6c1e1fa",
+      "codes": [],
+      "why": "두 선지 모두 다른 활동의 시각을 가져와 활동·시각 짝이 어긋난 거짓이고 4번/3번 문장 대응이 맞다"
+    },
+    {
+      "pair_id": "2015#26~M2409#27",
+      "verdict": "revise",
+      "content_hash": "d620a213e287d8af",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 5번·오른쪽 4번은 둘 다 참, 왼쪽 4번·오른쪽 2번은 둘 다 거짓이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "M2209#28~M2409#27",
+      "verdict": "pass",
+      "content_hash": "95a94ea3fcdb6465",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    }
+  ]
+}
