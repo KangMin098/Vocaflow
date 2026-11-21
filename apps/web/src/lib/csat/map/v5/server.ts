@@ -12,7 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { examLabelOf } from '@/lib/csat/exam-id'
 
 import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
-import { kice3Only, outlookStallOn, reachRuleOf } from './engine'
+import { kice3Only, outlookStallOn, reachConfirmOn, reachRuleOf } from './engine'
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
@@ -69,6 +69,8 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     ...(reachRuleOf() !== 'now' ? { reachRule: reachRuleOf() } : {}),
     // 전망 중간 신호(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL · 꺼지면 키도 없다)
     ...(outlookStallOn() ? { outlookStall: true } : {}),
+    // 도달 표시 두 단계(거짓 표시 줄이기 2 · 스위치 CSAT_MAP_REACH_CONFIRM · 꺼지면 키도 없다)
+    ...(reachConfirmOn() ? { reachConfirm: true } : {}),
   }
 }
 

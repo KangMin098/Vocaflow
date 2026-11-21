@@ -24,7 +24,9 @@ const render = (extra: Record<string, unknown> = {}) => renderScreen(GoalReachSc
 
 describe('고정본 — 교재가 없으면 계획 화면이 지금과 글자까지 같다', () => {
   it('bank 없음 · null · 빈 목록', () => {
-    expect(render()).toBe(GOLDEN)
+    // 고정본을 다시 만들 때만: UPDATE_GOLDEN=1 (goal-g1g2-golden 과 같은 방식)
+    if (process.env.UPDATE_GOLDEN) fs.writeFileSync(path.resolve(__dirname, 'goal-screen-no-bank.golden.html'), render())
+    else expect(render()).toBe(GOLDEN)
     expect(render({ bank: null })).toBe(GOLDEN)
     expect(render({ bank: { offers: {}, week: null, lessons: {} } satisfies BankView })).toBe(GOLDEN)
   })

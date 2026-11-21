@@ -61,8 +61,11 @@ export function DcpPlayer({
   feedbackFocus = false,
   blankContextCompare = false,
   outcomeUnknownNotice = true,
+  regionLabel = '구문 연습',
 }: {
   items: DcpItem[]
+  /** 화면 읽기에 들리는 영역 이름(opt-in) — 없으면 「구문 연습」. 교재 꼭지처럼 구문 연습이 아닌 자리만 바꾼다 */
+  regionLabel?: string
   /** 온 곳으로 돌아가는 경로 — 페이지가 `?from=` 을 검증해 넘긴다(하드코딩 `/hub` 였다). */
   backHref?: string
   backCta?: string
@@ -351,7 +354,7 @@ export function DcpPlayer({
     }
     return (
       <section
-        aria-label="구문 연습 완료"
+        aria-label={`${regionLabel} 완료`}
         className="flex flex-col items-center gap-4 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg)] p-8 text-center shadow-[var(--sh-sm)]"
       >
         <span
@@ -421,7 +424,7 @@ export function DcpPlayer({
   if (!item) return null
 
   return (
-    <section aria-label="구문 연습" className="flex flex-col gap-4">
+    <section aria-label={regionLabel} className="flex flex-col gap-4">
       {/* 진행 */}
       <div className="flex items-center gap-3">
         <span className="font-mono text-[12px] font-[700] text-[var(--t2)]">

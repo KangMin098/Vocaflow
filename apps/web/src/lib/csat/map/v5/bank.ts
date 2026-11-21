@@ -22,11 +22,14 @@ export const FACTORY_TYPE: Readonly<Record<string, string>> = {
   // 글의 순서 다섯 선지형(작업 A · 2026-11-20 · 마이그레이션 20261120200000_bank_order_choice) — 평가원 R-ORDER 와 같은 과제 R2.
   // 단계는 유형 평균(R-ORDER D3)이 아니라 B 정본으로 R2-D1 · R2-D2 에 붙인다(FACTORY_TYPE_LEVELS). 'order' 보다 앞에 둬 R-ORDER 의 평가원 이름은 「순서」 로 남는다.
   order_choice: 'R-ORDER',
+  // 지칭(교재 · 장문 43~45 꼴 long_reference · 2026-11-21 B) — DB 유형 이름은 long_reference('refer' 는 DB CHECK 에 없다).
+  // 평가원 장문 지칭은 X-REFER(R1) — 학평 · 평가원 칸 섞임에서 R1 칸 문항 대부분이 X-REFER 다(cell-type-mix.data.json).
+  long_reference: 'X-REFER',
   order: 'R-ORDER', insert: 'R-INSERT', vocab: 'R-VOCAB', grammar: 'R-GRAMMAR', blank: 'R-BLANK', implication: 'R-IMPLY',
 }
 /** 화면에 쓰는 유형 이름 */
 export const FACTORY_TYPE_LABEL: Readonly<Record<string, string>> = {
-  purpose: '목적', mood: '심경', refer: '지칭', irrelevant: '무관한 문장', content_match: '내용 일치', vocab_choice: '어휘', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
+  purpose: '목적', mood: '심경', refer: '지칭', long_reference: '지칭', irrelevant: '무관한 문장', content_match: '내용 일치', vocab_choice: '어휘', claim: '주장', main_point: '요지', topic: '주제', title: '제목',
   summary: '요약', order_choice: '글의 순서', order: '순서', insert: '문장 넣기', vocab: '어휘', grammar: '어법', blank: '빈칸', implication: '함축',
 }
 export const typeLabel = (t: string) => FACTORY_TYPE_LABEL[t] ?? t

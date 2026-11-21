@@ -7,6 +7,7 @@
 //   선택지 9종 : payload.{passage, choices[5], stem_ko, …} · 제출 {choice:1..5}
 
 import type { BankChoiceDcpType, ChoiceDcpType } from './dcp-types'
+import type { ReferentMark } from './dcp-referents'
 import type { DcpUnderlinePayload, UnderlineChoiceDcpType } from './dcp-underline'
 
 /**
@@ -23,6 +24,8 @@ export interface DcpInsertPayload {
   remaining: string[]
   insert_sentence: string
   gap_count: number
+  /** 여는 자리(0..remaining.length 중 일부) — 원장 길 교재 넣기는 시험지처럼 ①~⑤ 다섯 자리만(dcp-referents.ledgerInsertSlots). 없으면 모든 자리 */
+  slots?: number[] | null
 }
 
 /**
@@ -41,6 +44,8 @@ export interface DcpChoicePayload {
   underline: string | null
   /** 요약 유형의 (A)…(B) 문장. 없으면 null. */
   summarySentence: string | null
+  /** 지칭(교재 long_reference) — 지문 속 (a)~(e) 지칭어 표시. 없으면 null(dcp-referents.parseReferentMarks) */
+  marks?: ReferentMark[] | null
 }
 
 export interface DcpItem {
