@@ -19,6 +19,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { canRevealItem, isItemHeld, itemRevealDecision, type RevealScope } from './embargo-gate'
 import { HAKPYEONG_ID_PREFIX } from './exam-id'
+import { hakTextOff } from './map/v5/engine'
 import type { AnchorOrigin, SkeletonSentence } from './passage-skeleton'
 
 const DATA_DIR = path.join(process.cwd(), 'src/lib/csat/skeleton-data')
@@ -40,6 +41,8 @@ interface SkeletonRow { item_id: string; exam_id: string; exam_label: string; da
 
 /** 학습자 로더가 요청 앞머리에서 부른다. 실패하면 학평 골격 없이(평가원만) 선다 — 화면은 골격을 안 그린다 */
 export async function primeLearnerHakpyeongSkeletons(learnerDb: SupabaseClient): Promise<void> {
+  // 학평 원문 닫힘(CSAT_HAK_TEXT=0 · 권리 결정 A 안)이면 학평 골격(근거 인용 = 지문 조각)을 읽지 않는다 — 평가원만 선다
+  if (hakTextOff()) { hak = null; hakFailed = false; return }
   if (hak && Date.now() - hak.at < HAK_TTL_MS) return
   hakLoading ??= (async () => {
     try {

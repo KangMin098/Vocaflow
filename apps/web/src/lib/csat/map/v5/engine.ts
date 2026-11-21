@@ -19,6 +19,16 @@ export const isV5 = (env?: Record<string, string | undefined>) => mapEngine(env)
  */
 export const KICE3_ONLY_ENV = 'CSAT_GOAL_KICE3_ONLY' as const
 export const kice3Only = (env: Record<string, string | undefined> = process.env) => env[KICE3_ONLY_ENV] === '1'
+/**
+ * 「학평 원문 노출」(S41 쪼개기 · 학평 권리 결정 A 안 「원문 없이 고1 · 고2 켜기」 용). 서버 환경 변수 CSAT_HAK_TEXT.
+ * 값이 정확히 "0" 일 때만 닫힌다 — 없거나 다른 값이면 지금 그대로 열림(개발 미리 걷기는 원문 포함이었으므로 기본값을 바꾸지 않는다).
+ * 닫으면: 목표 화면 「분석할 문항」 에서 학력평가 문항 화면 링크를 내지 않고(hak_closed) · 학습자 문항 화면이 학평 골격(근거 인용 = 지문 조각)을 읽지 않는다.
+ * 고1 · 고2 기준(기준 고르기 · 목표 · 학평 응답지 회차)은 CSAT_GOAL_KICE3_ONLY 만 본다. KICE3_ONLY=1 이면 학평 링크도 지금처럼 닫힌다.
+ */
+export const HAK_TEXT_ENV = 'CSAT_HAK_TEXT' as const
+export const hakTextOff = (env: Record<string, string | undefined> = process.env) => env[HAK_TEXT_ENV] === '0'
+/** 목표 화면이 학력평가 문항 화면 링크를 내도 되나 — KICE3_ONLY 도 아니고 CSAT_HAK_TEXT=0 도 아닐 때만 */
+export const hakItemLinksOpen = (env: Record<string, string | undefined> = process.env) => !kice3Only(env) && !hakTextOff(env)
 
 /**
  * 「띠 맞춤」(S45 §3 · 기본 꺼짐). 서버 환경 변수 CSAT_MAP_BAND_FIT=1 일 때만 켜진다 — 시험 밖에서 켜지 않는다(공개 결정 전).

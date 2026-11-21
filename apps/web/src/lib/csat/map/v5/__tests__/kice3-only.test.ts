@@ -64,7 +64,7 @@ describe('소스 — 로더 · 페이지가 스위치를 읽는다', () => {
     const load = read('../load.ts'), page = read('../../../../../app/(app)/csat/goal/page.tsx')
     expect(load).toContain('const basis = kice3Only() ? limitToKice3(basis0) : basis0')
     expect(load).toContain("if (kice3Only()) return 'kice3'")
-    expect(load).toContain("kice3Only() && isHakExam(examId) ? wrongItemsOf(record, () => false, () => 'hak_closed')")
+    expect(load).toContain("!hakItemLinksOpen() && isHakExam(examId) ? wrongItemsOf(record, () => false, () => 'hak_closed')")
     expect(page).toContain(".filter((e) => !kice3Only() || (e.kind !== 'hak_g1' && e.kind !== 'hak_g2'))")
     expect(page).toContain('kice3Only={kice3Only()}')
   })
