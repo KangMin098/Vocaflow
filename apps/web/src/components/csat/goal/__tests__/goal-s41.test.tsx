@@ -50,3 +50,16 @@ describe('고3 · 수능 기준만(S41 · 기본 꺼짐)', () => {
     expect(off).not.toContain('basis-kice3-only')
   })
 })
+
+describe('채울 칸 순서 설명 — 기준표 출처 말이 기준을 따른다(B g1 · g2 품질)', () => {
+  it('고3 · 수능은 응시자 통계 모형 · 고1 · 고2 는 학력평가 등급 비율', () => {
+    const k = html([one])
+    expect(k).toContain('등급별 응시자 통계에 맞춘 모형의 값이고')
+    for (const b of ['g1', 'g2'] as const) {
+      const g = rec(`h${b}`, '2026-10-30', b, [items('R3-D2', 1, 3), items('R2-D2', 4, 0), items('V2-D2', 2, 0)])
+      const out = renderScreen(GoalReachScreen as never, { initial: composeGoalReach(base({ basis: b, records: [g] })), basis: basisInfo([], [{ track: b, takenAt: '2026-10-30T03:00:00.000Z' }]) })
+      expect(out).toContain('학력평가의 등급 비율로 만든 값이고')
+      expect(out).not.toContain('응시자 통계에 맞춘 모형의 값')
+    }
+  })
+})

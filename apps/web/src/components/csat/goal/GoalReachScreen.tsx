@@ -19,7 +19,7 @@ import { BASES, BASIS_LABEL, BASIS_TABLE, exactCells, marginCells, MIN_ITEMS, pa
 import { EXAM_KIND_LABEL, type ExamKind, type NoItemPage } from '@/lib/csat/map/v5/input-only'
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
-import { EDITION_KEPT_SAYS, EDITION_MOVED_SAYS, EDITION_WAITING_SAYS } from '@/lib/csat/map/v5/edition'
+import { EDITION_KEPT_SAYS, EDITION_MOVED_SAYS, EDITION_WAITING_SAYS, editionKeptPlanSays } from '@/lib/csat/map/v5/edition'
 import { allDoneOf, allDoneSays, BANK_NOTE, newEditionSays, fitSays, neighborKindSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type TypeRule, type WeekTask } from '@/lib/csat/map/v5/bank'
 import { bankAuxSays } from '@/lib/csat/map/v5/bank-aux'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
@@ -861,7 +861,7 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
         <div><dt className="inline font-semibold">이웃 유형</dt> <dd className="inline">— 같은 과제에서 난도가 한 단계 쉽거나 어려운 유형.</dd></div>
         <div><dt className="inline font-semibold">기초를 매일 조금씩</dt> <dd className="inline">— 칸과 따로 하루 {BASELINE.dailyBasicsMinutes}분씩 어휘 · 문장을 다지는 계획 줄.</dd></div>
       </dl>
-      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 약한 칸(흔들림 · 비어 있음) 먼저 · 확인할 칸(자료 부족 · 안정(문항 적음)) 뒤 → 배점이 큰 유형 먼저 → 이미 절반 이상 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — 등급별 응시자 통계에 맞춘 모형의 값이고 실제 학습자로 확인된 것이 아니에요.</p>
+      <p className="mt-3 text-[var(--t2)]">순서: 다음 등급에 필요한 칸 먼저 → 약한 칸(흔들림 · 비어 있음) 먼저 · 확인할 칸(자료 부족 · 안정(문항 적음)) 뒤 → 배점이 큰 유형 먼저 → 이미 절반 이상 맞히는 칸 먼저. 필요 칸은 「{BASIS_TABLE[view.basis]}」 에서 나왔어요 — {view.basis === 'kice3' ? '등급별 응시자 통계에 맞춘 모형의 값' : '학력평가의 등급 비율로 만든 값'}이고 실제 학습자로 확인된 것이 아니에요.</p>
     </section>
   )
 }
@@ -905,7 +905,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
             <td className="py-2 pr-3"><input type="checkbox" className="h-5 w-5" aria-label={`${cellName(l.cell)} 계획에 넣기`} checked={d.included} onChange={(e) => set({ included: e.target.checked })} data-testid={`plan-include-${l.cell}`} /></td>
             <td className="pr-3">{cellName(l.cell)}{isListening(l.cell) && <span className="block text-[var(--t2)]" data-testid="listening-note">듣기 — 앱 밖에서 연습해요. 빼도 돼요.</span>}{a.unplaced.includes(l.cell) && <span className="block text-[var(--danger,#9C3A30)]">지금 시간으로는 배분하지 못했어요</span>}</td>
             <td className="pr-3"><select aria-label={`${cellName(l.cell)} 방법`} className={field} value={d.method} onChange={(e) => set({ method: e.target.value as MethodId })} data-testid={`plan-method-${l.cell}`}>{methodsForCell(l.cell).map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select><span className="block text-[var(--t2)]">{methodOf(d.method).how}</span></td>
-            <td className="pr-3">{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{bank?.failed && !isListening(l.cell) ? BANK_FAILED_SHORT : isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule, view.basis)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
+            <td className="pr-3">{(() => { const kept = d.product ? view.editions?.find((n) => n.kind === 'kept' && n.cell === l.cell && n.productId === d.product!.id) : undefined; if (!kept || kept.kind !== 'kept') return null; const nextTitle = kept.next ? (offers[l.cell] ?? []).find((o) => o.id === kept.next)?.title ?? null : null; return <span className="mb-1 block text-[var(--t2)] break-keep" data-testid={`plan-edition-kept-${l.cell}`} data-next={kept.next ?? ''}>{editionKeptPlanSays(nextTitle)}</span> })()}{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{bank?.failed && !isListening(l.cell) ? BANK_FAILED_SHORT : isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule, view.basis)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
             <td className="pr-3">{d.product ? <LessonsPerWeek cell={l.cell} pick={d.product} onPick={(product) => set({ product })} /> : <input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} />}</td>
             <td>2주 뒤 점검 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
