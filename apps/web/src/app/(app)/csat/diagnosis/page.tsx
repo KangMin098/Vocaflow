@@ -60,7 +60,7 @@ export default async function DiagnosisPage({ searchParams }: { searchParams: { 
   const asOf = mapData?.now ? parseAsOf(searchParams.asof, mapData.now) : undefined
   // B5 들어오기(CSAT_ANALYSIS_V2) — 지도 위 약한 칸 → 그 칸의 내 오답 기출
   const v2 = process.env.CSAT_ANALYSIS_V2 === '1'
-  const weakStrip = v2 && tab === 'map' ? <WeakCellLinks cells={weakCellLinks(report.weakest, report.wrongAll, BASE)} name={(id) => typeNames[id] ?? id} /> : null
+  const weakStrip = v2 && tab === 'map' ? <WeakCellLinks cells={weakCellLinks(report.weakest, report.wrongAll, BASE)} name={(id) => typeNames[id] ?? id} patternsHref="/csat/patterns" /> : null
   const mapBody = tab === 'map' ? mapData ? <MapScreen data={mapData} view={parseMapView(searchParams.view)} base={BASE} asOf={asOf} restore={parseMapReturn(returnQueryOf(searchParams))} legacy={searchParams.map_legacy === '1'} /> : <MapPreparing /> : undefined
   const mapSlot = mapBody && weakStrip ? <>{weakStrip}{mapBody}</> : mapBody
   const record = searchParams.record ? report.trend.find((t) => t.sessionId === searchParams.record) : undefined

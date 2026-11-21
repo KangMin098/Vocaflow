@@ -1,0 +1,123 @@
+// apps/web/src/lib/csat/patterns/wrong-patterns.ts
+//
+// B6 내 오답 패턴 — 순수 함수(CSAT_ANALYSIS_V2). 판정이 분명한 것만 센다:
+//   ① 유형별 오답 수 — 시험 기록 오답 + 앱에서 처음 판단해 틀린 문항(같은 문항은 한 번)
+//   ② 근거 문장을 못 짚은 비율 — 처음 판단 가운데 서버가 근거 일치를 판정한 것(evidenceMatch 가 참/거짓)만 분모
+//   ③ 같은 계열 오답을 다시 고른 횟수 — 검수된 함정 계열이 붙은 오답만. 계열 자료가 하나도 없으면 null(「자료 준비 중」)
+// 비율의 분모가 0 이면 null 이다(0% 가 아니다). 숫자와 글을 함께 낸다(색만으로 말하지 않는다).
+
+import { itemDxHref } from '../diagnosis/item-link'
+
+export interface PatternExamWrong {
+  itemId: string | null
+  sessionId: string
+  typeId: string
+  /** 검수된 함정 계열(C1~C9) — 없으면 null */
+  family: string | null
+}
+
+export interface PatternJudgment {
+  itemRef: string
+  typeId: string | null
+  isCorrect: boolean
+  evidenceMatch: boolean | null
+}
+
+export interface PatternLink {
+  itemId: string
+  href: string
+}
+
+export interface TypeBar {
+  typeId: string
+  wrong: number
+  /** 그 유형 오답 목록(시험 기록 · 유형 좁힘) */
+  href: string
+}
+
+export interface EvidenceStat {
+  judged: number
+  missed: number
+  /** 0~1 · 분모 0 이면 null */
+  rate: number | null
+  /** 근거를 못 짚은 문항(다시 보기) */
+  items: PatternLink[]
+}
+
+export interface FamilyBar {
+  family: string
+  wrong: number
+  /** 같은 계열을 다시 고른 횟수 = 오답 수 − 1 */
+  repeats: number
+  items: PatternLink[]
+}
+
+export interface WrongPatterns {
+  types: TypeBar[]
+  evidence: EvidenceStat
+  /** null = 계열 자료 준비 중 */
+  families: FamilyBar[] | null
+  /** 한 줄 해석 */
+  summary: string
+}
+
+const linkOf = (itemId: string, sessionId: string | null): PatternLink => ({ itemId, href: itemDxHref(itemId, sessionId) })
+
+export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judgments: readonly PatternJudgment[], base: string, familyName: (f: string) => string = (f) => f, typeName: (t: string) => string = (t) => t): WrongPatterns {
+  // ① 유형별 오답 수
+  const seen = new Set<string>()
+  const typeCount = new Map<string, number>()
+  const bump = (typeId: string) => typeCount.set(typeId, (typeCount.get(typeId) ?? 0) + 1)
+  for (const w of examWrongs) {
+    if (w.itemId) {
+      if (seen.has(w.itemId)) continue
+      seen.add(w.itemId)
+    }
+    bump(w.typeId)
+  }
+  for (const j of judgments) {
+    if (j.isCorrect || !j.typeId || seen.has(j.itemRef)) continue
+    seen.add(j.itemRef)
+    bump(j.typeId)
+  }
+  const types = [...typeCount.entries()]
+    .map(([typeId, wrong]) => ({ typeId, wrong, href: `${base}?tab=records&view=wrong&type=${encodeURIComponent(typeId)}` }))
+    .sort((a, b) => b.wrong - a.wrong || a.typeId.localeCompare(b.typeId))
+
+  // ② 근거 문장
+  const judged = judgments.filter((j) => j.evidenceMatch !== null)
+  const missedRows = judged.filter((j) => j.evidenceMatch === false)
+  const evidence: EvidenceStat = {
+    judged: judged.length,
+    missed: missedRows.length,
+    rate: judged.length ? missedRows.length / judged.length : null,
+    items: [...new Set(missedRows.map((j) => j.itemRef))].map((id) => linkOf(id, null)),
+  }
+
+  // ③ 같은 계열 재선택
+  const withFamily = examWrongs.filter((w) => w.family !== null)
+  let families: FamilyBar[] | null = null
+  if (withFamily.length > 0) {
+    const m = new Map<string, PatternExamWrong[]>()
+    for (const w of withFamily) m.set(w.family as string, [...(m.get(w.family as string) ?? []), w])
+    families = [...m.entries()]
+      .map(([family, rows]) => ({
+        family,
+        wrong: rows.length,
+        repeats: rows.length - 1,
+        items: rows.flatMap((r) => (r.itemId ? [linkOf(r.itemId, r.sessionId)] : [])),
+      }))
+      .sort((a, b) => b.wrong - a.wrong || a.family.localeCompare(b.family))
+  }
+
+  return { types, evidence, families, summary: summarize(types, evidence, families, familyName, typeName) }
+}
+
+export function summarize(types: readonly TypeBar[], evidence: EvidenceStat, families: readonly FamilyBar[] | null, familyName: (f: string) => string, typeName: (t: string) => string = (t) => t): string {
+  if (types.length === 0 && evidence.judged === 0) return '아직 틀린 문항 기록이 없어요. 시험을 기록하거나 문항을 판단하면 패턴이 보여요.'
+  const top = families?.find((f) => f.repeats > 0)
+  if (top) return `「${familyName(top.family)}」 계열의 오답을 ${top.wrong}번 골랐어요 — 같은 함정에 ${top.repeats}번 다시 끌렸어요.`
+  if (evidence.rate !== null && evidence.judged >= 3 && evidence.rate >= 0.5) return `판단한 ${evidence.judged}문항 가운데 ${evidence.missed}문항에서 정답 근거 문장을 못 짚었어요 — 답보다 근거를 먼저 찾아 보세요.`
+  if (types[0]) return `오답이 가장 많은 유형은 「${typeName(types[0].typeId)}」(${types[0].wrong}개)예요 — 그 유형 문항부터 다시 보세요.`
+  return `판단한 ${evidence.judged}문항 가운데 근거 문장을 못 짚은 문항은 ${evidence.missed}개예요.`
+}

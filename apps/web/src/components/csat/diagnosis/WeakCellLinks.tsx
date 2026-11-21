@@ -7,8 +7,8 @@ import Link from 'next/link'
 
 import type { WeakCellLink } from '@/lib/csat/patterns/entry-order'
 
-export function WeakCellLinks({ cells, name }: { cells: readonly WeakCellLink[]; name: (typeId: string) => string }) {
-  if (cells.length === 0) return null
+export function WeakCellLinks({ cells, name, patternsHref }: { cells: readonly WeakCellLink[]; name: (typeId: string) => string; patternsHref?: string }) {
+  if (cells.length === 0 && !patternsHref) return null
   return (
     <section aria-labelledby="weak-cells-title" data-testid="weak-cell-links" className="break-keep" style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 0' }}>
       <h2 id="weak-cells-title" style={{ fontSize: 15, fontWeight: 600, color: 'var(--t1)', margin: 0 }}>약한 칸에서 내 오답 기출로</h2>
@@ -27,6 +27,7 @@ export function WeakCellLinks({ cells, name }: { cells: readonly WeakCellLink[];
           </li>
         ))}
       </ul>
+      {patternsHref && <Link href={patternsHref} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: 'var(--t1)', textDecoration: 'underline', alignSelf: 'flex-start' }}>내 오답 패턴 보기</Link>}
     </section>
   )
 }
