@@ -24,9 +24,25 @@ async function send(body: Record<string, unknown>): Promise<{ ok: boolean; json:
   return { ok: res.ok, json, status: res.status }
 }
 
-export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow; items: DcpItem[]; dropped: number }) {
+/** 꼭지를 마친 뒤 서버가 알려 준 다음 꼭지 — undefined = 모름(읽지 못함 · 교재 번호 없음) · null = 이 교재를 모두 마침 */
+export type NextLesson = { productId: string; lessonId: string; unitNo: number; lessonNo: number } | null | undefined
+export const nextLessonOfJson = (j: Record<string, unknown> | null): NextLesson => {
+  if (!j || !('next' in j)) return undefined
+  const n = j.next as Record<string, unknown> | null
+  if (n === null) return null
+  return n && typeof n.productId === 'string' && typeof n.lessonId === 'string' && typeof n.unitNo === 'number' && typeof n.lessonNo === 'number' ? { productId: n.productId, lessonId: n.lessonId, unitNo: n.unitNo, lessonNo: n.lessonNo } : undefined
+}
+/** 마친 뒤 「다음 꼭지 풀기」 자리(17:35 ⑤) — 다음 꼭지가 있으면 단추, 다 마쳤으면 그 말, 모르면 아무것도 */
+export function NextLessonLink({ next }: { next: NextLesson }) {
+  if (next === undefined) return null
+  if (next === null) return <p className="mt-2" data-testid="bank-lesson-all-done">이 교재의 꼭지를 모두 마쳤어요. 학습지도의 계획 표에서 이 칸의 다음 할 것을 골라요.</p>
+  return <Link href={`/csat/goal/lesson/${next.productId}/${next.lessonId}`} className="mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-next">다음 꼭지 풀기 — {next.unitNo}단원 {next.lessonNo}꼭지</Link>
+}
+
+export function BankLessonRunner({ lesson, items, dropped, productId }: { lesson: LessonRow; items: DcpItem[]; dropped: number; productId?: string }) {
   const [started, setStarted] = useState<Started>('starting')
   const [finish, setFinish] = useState<'none' | 'saving' | 'saved' | 'failed'>('none')
+  const [next, setNext] = useState<NextLesson>(undefined)
   const graded = useRef(new Set<string>())
   const sawExplanation = useRef(false)
 
@@ -45,13 +61,14 @@ export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow
   const saveFinish = useCallback(async () => {
     setFinish('saving')
     try {
-      const r = await send({ action: 'lesson_finish', lessonId: lesson.lessonId, explanationOpened: sawExplanation.current })
+      const r = await send({ action: 'lesson_finish', lessonId: lesson.lessonId, explanationOpened: sawExplanation.current, ...(productId ? { productId } : {}) })
+      if (r.ok) setNext(nextLessonOfJson(r.json))
       setFinish(r.ok ? 'saved' : 'failed')
       if (r.ok) track({ name: 'csat_goal_bank_lesson_finished', props: { questions: items.length, explanation_opened: sawExplanation.current } })
     } catch {
       setFinish('failed')
     }
-  }, [lesson.lessonId, items.length])
+  }, [lesson.lessonId, items.length, productId])
 
   const grade = useCallback(async (itemId: string, answer: Record<string, unknown>): Promise<DcpGradeResult> => {
     let r: Awaited<ReturnType<typeof send>>
@@ -77,7 +94,7 @@ export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow
 
   const doneCopy = useCallback(({ total, correct }: { total: number; correct: number }) => ({
     title: '이 꼭지를 마쳤어요',
-    body: `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요. 다음 꼭지는 학습지도의 「이번 주에 할 것」 에서 열어요.`,
+    body: `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요. 다음 꼭지는 학습지도의 「이번 주에 할 것」 에서도 열 수 있어요.`,
   }), [])
 
   return (
@@ -102,6 +119,7 @@ export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow
       )}
       {finish === 'saving' && <p role="status" className="mt-3" data-testid="bank-lesson-finishing">마친 것으로 저장하는 중이에요…</p>}
       {finish === 'saved' && <p role="status" className="mt-3" data-testid="bank-lesson-finished">마친 것으로 저장했어요. 학습지도의 이번 주 꼭지 수에 들어가요.</p>}
+      {finish === 'saved' && <NextLessonLink next={next} />}
       {finish === 'failed' && (
         <div role="alert" className="mt-3" data-testid="bank-lesson-finish-failed">
           <p>마친 것으로 저장하지 못했어요. 푼 답은 저장돼 있어요.</p>

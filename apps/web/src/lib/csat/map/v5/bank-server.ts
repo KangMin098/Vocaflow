@@ -13,7 +13,7 @@ import { createClient } from '@/lib/supabase/server'
 
 import { cellMixSays, fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, weekTasksOf, withBandFit, withCellMix, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
 import { parseCell, type Basis, type CellId } from './definition'
-import { bankAuxFor, type BankAux } from './bank-aux'
+import { bankAuxFor, nextLessonOf, type BankAux } from './bank-aux'
 import { bandFitOn, bankAuxOn, cellMixOn } from './engine'
 import type { EditionNote } from './edition'
 import type { PlanLine } from './plan'
@@ -196,12 +196,21 @@ export async function lessonStart(db: SupabaseClient, raw: unknown): Promise<{ s
   if (error) throw new BankInputError('이 꼭지를 지금 열 수 없어요')
   return { startedAt: String(data) }
 }
-export async function lessonFinish(db: SupabaseClient, raw: unknown): Promise<{ finishedAt: string }> {
+export async function lessonFinish(db: SupabaseClient, raw: unknown): Promise<{ finishedAt: string; next?: { productId: string; lessonId: string; unitNo: number; lessonNo: number } | null }> {
   const b = (raw as Row | null) ?? {}
   const lessonId = uuidOf(b.lessonId, '꼭지 번호')
   const { data, error } = await db.rpc('bank_lesson_finish', { p_lesson_id: lessonId, p_explanation_opened: b.explanationOpened === true })
   if (error) throw new BankInputError('꼭지를 마친 것으로 저장하지 못했어요')
-  return { finishedAt: String(data) }
+  const finishedAt = String(data)
+  // 다음 꼭지(17:35 ⑤) — 교재 번호를 보냈을 때만 · 읽기만 실패하면 마침 저장은 그대로 알리고 다음 꼭지는 모름(키 없음)
+  if (typeof b.productId !== 'string') return { finishedAt }
+  const productId = uuidOf(b.productId, '교재 번호')
+  try {
+    const next = nextLessonOf(await productLessons(db, productId), lessonId)
+    return { finishedAt, next: next ? { productId, ...next } : null }
+  } catch {
+    return { finishedAt }
+  }
 }
 /** 채점 — 실패는 오답이 아니다(dcp.ts DcpGradeFailed). 거부(코드 있음)는 기록이 없어 다시 내도 된다 */
 export async function lessonGrade(db: SupabaseClient, raw: unknown): Promise<DcpGradeResult> {
