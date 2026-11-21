@@ -1,5 +1,7 @@
 # Routes Map
 
+라인아트 스펙 API(2026-11-21, 작업 L): `GET /api/lineart/spec?text=<texts.id>` — 학습자 쿠키 세션(없으면 401)으로 본인 글(`v_text_content` RLS)의 장에 발행된 `book_lineart_specs` 를 읽어 `validateSpec` · 본문 sha256 대조 · 줄마다 읽기 화면 문장 id(anchor 확인)를 계산해 200 `{ok, spec, lineStarts}`(private max-age 300). 형식 400 · 없음 404 · 본문 바뀜/스펙 무효/문장 불일치 409 · 읽기 실패 500. 쓰기 없음. 부르는 곳 `components/lineart/LineArtPanel.tsx`(켬일 때만).
+
 AI 검수 창작 등록 API(2026-10-21, 단계 2A): `POST /api/admin/csat/authored-ai-review`는 `{action:preview|register,set_bytes,receipt,evidence}`만 받는다. evidence는 Claude·Codex 각각의 원본 input/result/session이며 입력·출력 해시, 명시적 exited 상태와 request_id를 대조한다. preview는 읽기·검증만(미등록/미출시), register는 admin 본인 세션으로 등록→AI 결정→자격→승인한다(curator 쓰기403). 전체 Origin·JSON·400000 UTF-8바이트 제한, no-store, 형식400·검수불일치422·저장실패503. 공유 DB SQL 미적용 상태에서는 등록하지 못한다. 사람 검토 진술·외부 권리 부여는 생성하지 않는다.
 
 Product Order 계보 API(2026-10-20): `/api/admin/csat/product-order-lineage` GET은 `user/workspace` UUID의 관리자·curator 조회, POST는 admin만 `register/link/withdraw`를 실행한다. Origin·JSON·크기를 제한하고 실제 정본·해시 검증을 통과한 신뢰 서버만 service RPC를 호출한다. 조회 미설치는 200 `not_installed`, 기록 미설치·DB 장애·결과 미확인은 503, 권한 403, 입력 400, 명시적 불변식 충돌 409다. 쓰기 응답은 `recorded_id/current=read_required/delivery=not_performed`이며 납품을 실행하지 않는다. 새 관리자 페이지·하위 메뉴는 없다. [계약](admin-restructure/product-order-lineage.md).
@@ -102,7 +104,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 |---|---|---|
 | `/text` | `(main)/text/page.tsx` | 허브 — **My Library**. `?view=books\|scripts\|vocab` 로 세 면(Books·Texts·Decks) 직접 진입 (v08.4 · 상단 Read 패널의 「내 라이브러리」 열이 이 주소를 쓴다) |
 | `/text/new` | `(main)/text/new/page.tsx` | 입력 — 단일 / 책 (챕터별) 모드 (v06.34) |
-| `/text/[id]` | `(main)/text/[id]/page.tsx` + `layout.tsx` | 워크스페이스 (ReadingUniverse + ChapterSidebar) |
+| `/text/[id]` | `(main)/text/[id]/page.tsx` + `layout.tsx` | 워크스페이스 (ReadingUniverse + ChapterSidebar) · 발행 라인아트 스펙이 있는 장은 「라인아트 보기」(작업 L) |
 | `/text/[id]/echo` | `(main)/text/[id]/echo/page.tsx` | EchoMatch 따라읽기 (v06.33) |
 | `/text/[id]/comic` | `(main)/text/[id]/comic/page.tsx` | Comic Reader (CCP) — 발행 만화 리더, 미발행 EmptyState degrade |
 

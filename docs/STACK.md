@@ -201,6 +201,13 @@ Word Learning Pipeline.
 `@vocaflow/design-tokens` 를 그대로 import 한다 — 영상과 제품이 같은 색·서체를 쓴다.
 상세: [VIDEO_FACTORY.md](./VIDEO_FACTORY.md)
 
+### `@vocaflow/lineart` (2026-11-21 · 작업 L)
+
+읽기 화면 「라인아트 보기」 무대 — 순수 TS + SVG, 이미지 · 영상 파일 없이 장면 스펙 JSON 으로 그린다.
+`src/lib/*` 는 [line-art-animation](https://github.com/JDhruv14/line-art-animation)(MIT © JDhruv14) 이식 — `LICENSE` · `NOTICE` 유지.
+입구 `.`(무대 · 계획 · 이름 목록, zod 없음 — 켬일 때만 동적 로드) · `./schema`(zod 검증 `validateSpec`, 서버 전용) · `./spec.schema.json`(JSON Schema 2020-12 계약).
+의존성 `zod` ^3.23.8 하나. 시드 SQL 생성 `node packages/lineart/scripts/seed-sql.mjs <spec> <book> <chapter>`.
+
 ---
 
 ## 외부 인프라

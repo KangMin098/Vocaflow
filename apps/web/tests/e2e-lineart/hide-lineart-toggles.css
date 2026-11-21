@@ -2,3 +2,7 @@
    옵션 꺼짐 픽셀 비교 전용 — 새로 생긴 토글 두 개(본문 스위치 · 플레이어 칩)만 보이지 않게 한다.
    토글은 자리를 차지하지 않게(absolute) 붙였으므로, 숨기면 작업 전 기준 이미지와 같아야 한다. */
 [data-lineart-toggle] { visibility: hidden !important; }
+
+/* 기존 KeyboardHints 는 마운트 8초 뒤 inline opacity 0.4 로 흐려진다(시간 의존 — 라인아트와 무관).
+   기준 이미지는 8초 전에 찍혔다 → 비교 때만 1 로 고정해 촬영 시각에 따른 흔들림을 없앤다. */
+div[class~="left-[264px]"][class~="bottom-6"][class~="z-50"] { opacity: 1 !important; }
