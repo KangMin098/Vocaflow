@@ -45,6 +45,8 @@ const CFG: Record<Basis, { label: string; exam: string; wrong: number[]; grade: 
 /** 공용 정답표(KEYS)에 없는 회차 — 2026년 3월 고2 학력평가 정답(1~45번 · csat-goal.spec.ts 와 같은 값) */
 const LOCAL_KEYS: Record<string, string> = {
   H2603G2: '132522145223114145152422433443155445243135233',
+  // 넷째 응답지용 고3 회차(개발 DB csat_dx_answer_key)
+  '2023': '323423532121443151331125452425221532454114554',
   // 17단계 이웃 카드 걷기용 — 개발 DB csat_dx_answer_key 1~45번 전부(2026-11-21 · 듣기 임시값 1 을 실제 정답으로 — 다 맞힌 학습자가 70점이 되어 점수 도달이 안 보이던 것)
   H2606G1: '451323145441551234525131524443212132533133224',
   H2606G2: '531344535451122134131234434323122532552415455',
@@ -1841,7 +1843,8 @@ const F13B = (process.env.F13_BASIS ?? 'kice3') as Basis
 const F13_SHEETS_BY: Record<Basis, [string, number][]> = { kice3: [['2025', 12], ['M2706', 7], ['2024', 2]], g1: [['H2609G1', 12], ['H2606G1', 7], ['H2603G1', 2]], g2: [['H2603G2', 12], ['H2606G2', 7], ['H2609G2', 2]] }
 // 응답지 세 장에서 틀릴 문항(F13_SHEET_WRONG="21,26,…") — 비우면 모두 맞힘. 이웃 카드 경로(B 17단계 답): 내용 일치 · 빈칸 · 함축을 계속 틀린 학습자
 const F13_SHEET_WRONG = (process.env.F13_SHEET_WRONG ?? '').split(',').map(Number).filter((n) => n > 0)
-const F13_SHEETS = F13_SHEETS_BY[F13B]
+// 넷째 응답지(F13_FOURTH="회차:며칠전") — 도달 「한 번 더 확인」 뒤 다음 응답지에서 「확정」 으로 바뀌는지 본다(지시판 20:45)
+const F13_SHEETS: [string, number][] = process.env.F13_FOURTH ? [...F13_SHEETS_BY[F13B], [process.env.F13_FOURTH.split(':')[0], Number(process.env.F13_FOURTH.split(':')[1] ?? 1)]] : F13_SHEETS_BY[F13B]
 test.describe('13단계 1 — 켠 상태 · 서버 시계 실제−15일(f13p1)', () => {
   test.skip(PHASE !== 'f13p1', 'WORKF_WALK_PHASE=f13p1 서버에서만 돈다(건너뜀은 통과가 아니다)')
   test('F13-1 처음 온 고3 · 수능 학습자 — 응답지 → 목표 → 계획 → 첫 꼭지', async ({ browser }) => {
