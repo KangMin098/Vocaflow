@@ -322,16 +322,24 @@ function TrapsTab({ report }: { report: ExamReport }) {
   )
 }
 
-function WrongTab({ report, name }: { report: ExamReport; name: (id: string) => string }) {
+function WrongTab({ report, name, typeFilter, base }: { report: ExamReport; name: (id: string) => string; typeFilter?: string; base: string }) {
   if (report.wrongAll.length === 0) return <Empty title="틀린 문항이 없어요" text="기록한 시험에서 틀린 문항이 여기에 모여요." />
+  const rows = typeFilter ? report.wrongAll.filter((w) => w.typeId === typeFilter) : report.wrongAll
   return (
+    <>
+    {typeFilter && (
+      <p className="break-keep" data-testid="wrong-type-filter" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, margin: 0 }}>
+        「{name(typeFilter)}」 유형의 내 오답 {rows.length}개만 보고 있어요.
+        <Link className={s.rowLink} href={`${base}?tab=records&view=wrong`}>모든 오답 보기</Link>
+      </p>
+    )}
     <div className={s.tableWrap}>
       <table className={s.table}>
         <thead>
           <tr><th>시험</th><th>번호</th><th>유형</th><th>고른 답</th><th>끌린 함정</th><th>해설</th></tr>
         </thead>
         <tbody>
-          {report.wrongAll.map((w) => (
+          {rows.map((w) => (
             <tr key={`${w.sessionId}-${w.no}`}>
               <td><span className={s.num} style={{ color: 'var(--t2)', marginRight: 10 }}>{short(w.takenAt)}</span>{w.examLabel}</td>
               <td className={s.num}>{w.no}</td>
@@ -344,6 +352,7 @@ function WrongTab({ report, name }: { report: ExamReport; name: (id: string) => 
         </tbody>
       </table>
     </div>
+    </>
   )
 }
 
@@ -358,6 +367,7 @@ export function DiagnosisBoard({
   focus,
   features,
   mapSlot,
+  wrongType,
 }: {
   report: ExamReport
   typeNames: Record<string, string>
@@ -372,6 +382,8 @@ export function DiagnosisBoard({
   features?: BoardFeatures
   /** 학습 지도 탭의 본문 — 페이지가 서버에서 로드해 그려 넘긴다 */
   mapSlot?: React.ReactNode
+  /** 틀린 문항 보기를 한 유형으로 좁힘(?type= · 학습지도 약한 칸에서 온 길) */
+  wrongType?: string
 }) {
   const focused = focus ? report.trend.find((t) => t.sessionId === focus) : undefined
   const name = (id: string) => typeNames[id] ?? id
@@ -403,7 +415,7 @@ export function DiagnosisBoard({
           ) : view === 'traps' ? (
             <TrapsTab report={report} />
           ) : view === 'wrong' ? (
-            <WrongTab report={report} name={name} />
+            <WrongTab report={report} name={name} typeFilter={wrongType} base={base} />
           ) : (
             <RecordsList trend={report.trend} base={base} addHref={addHref} />
           )}
