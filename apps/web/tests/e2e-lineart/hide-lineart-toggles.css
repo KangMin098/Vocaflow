@@ -1,0 +1,4 @@
+/* apps/web/tests/e2e-lineart/hide-lineart-toggles.css
+   옵션 꺼짐 픽셀 비교 전용 — 새로 생긴 토글 두 개(본문 스위치 · 플레이어 칩)만 보이지 않게 한다.
+   토글은 자리를 차지하지 않게(absolute) 붙였으므로, 숨기면 작업 전 기준 이미지와 같아야 한다. */
+[data-lineart-toggle] { visibility: hidden !important; }
