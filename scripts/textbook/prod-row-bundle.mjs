@@ -67,9 +67,13 @@ const batches = batchIds.length ? await selectIn(db, 'article_compose_batches', 
 // 6) 대응표(선택)
 let mapRows = []
 if (WITH_MAP) {
-  const { data, error } = await db.from('csat_skeleton_item_map').select('*').order('item_id').order('codebook_rev').limit(100000)
-  if (error) throw new Error(error.message)
-  mapRows = data
+  // PostgREST 는 한 번에 1000행에서 자른다 — .range() 로 끝까지 페이징(대응표는 1,800행이 넘는다)
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from('csat_skeleton_item_map').select('*').order('item_id').order('codebook_rev').range(from, from + 999)
+    if (error) throw new Error(error.message)
+    mapRows.push(...data)
+    if (data.length < 1000) break
+  }
 }
 
 // ── 넣는 순서(부모 → 자식) · 열쇠 ──
