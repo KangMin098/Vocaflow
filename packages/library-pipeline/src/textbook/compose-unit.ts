@@ -173,6 +173,16 @@ export const CSAT_ITEM_WORDS = { min: 90, max: 200 } as const
 export const CSAT_LONG_ITEM_WORDS = { min: 260, max: 400 } as const
 
 /**
+ * 짧은 글 지칭 창 — 학평 단일 지문 꼴(밑줄 다섯 · 150~230어).
+ *
+ * 지칭 문항은 DB 유형 이름이 `long_reference` 하나뿐이다. 장문(수능 43~45 · 260~400어)만
+ * 받으면 학평 꼴 지칭(R1-D1 기초 단계)이 전부 「인쇄할 수 없다」 로 걸린다(2026-11-21
+ * e8-014 · e8-016 지칭 글 186~218어 전량). 그래서 `long_reference` 는 **두 창 가운데
+ * 하나**에 들면 받는다 — 장문 창은 그대로 두고 이 창을 하나 더 둔다(검수 세션 판정 20:45).
+ */
+export const CSAT_SHORT_REFERENCE_WORDS = { min: 150, max: 230 } as const
+
+/**
  * 장문 묶음 유형 — 위 긴 창을 쓴다.
  *
  * 셋이 **한 지문에서 나온다**(수능 장문 (2) 43~45번). 그래서 한 단원에 셋이 함께 실려야

@@ -17,7 +17,7 @@
 //     DB 에 물어야 안다. 그래서 import 에 남긴다.
 
 import { hasArticleChrome, hasAcademicApparatus, hasSensitiveTopic } from './csat-format'
-import { itemWordSpec } from './compose-unit'
+import { CSAT_SHORT_REFERENCE_WORDS, itemWordSpec } from './compose-unit'
 import { EXPLANATION_MENTIONS_WRONG, EXPLANATION_QUOTES_SOURCE } from './explain-items'
 
 /** 선택지 하나의 최소 길이. "yes" 같은 것을 막는다. */
@@ -132,7 +132,12 @@ export function checkDrainItem(r: DrainItemRow, type: string, band: number): Ite
     return no('논문 서식이 지문에 남아 있다 — 그대로 인쇄된다(Citation·Funding·구조 초록 표제어)')
   if (hasSensitiveTopic(passage))
     return no('학교 교재에 실을 수 없는 소재다 — 형식이 멀쩡해도 지면에 못 올린다')
-  if (spec.max > 0 && (words < spec.min || words > spec.max))
+  // 지칭은 짧은 글 창(학평 꼴 · R1-D1)도 받는다 — `CSAT_SHORT_REFERENCE_WORDS` 주석.
+  const shortReference =
+    type === 'long_reference' &&
+    words >= CSAT_SHORT_REFERENCE_WORDS.min &&
+    words <= CSAT_SHORT_REFERENCE_WORDS.max
+  if (spec.max > 0 && !shortReference && (words < spec.min || words > spec.max))
     return no(`지문이 ${words}어 — 규격 ${spec.min}~${spec.max}어 밖이라 인쇄할 수 없다`)
 
   // 유형별 추가 조건 — 없으면 문항이 성립하지 않는다.
@@ -151,7 +156,8 @@ export function checkDrainItem(r: DrainItemRow, type: string, band: number): Ite
     if (bad >= 0) return no(`내용 일치 유형인데 ${'①②③④⑤'[bad]} 의 근거 줄이 지문에 그대로 없다(셋 낱말 이상 · 글자 그대로)`)
   }
   // ── 장문 묶음(43~45) ────────────────────────────────────────────────
-  if (type.startsWith('long_') && parasCount(passage) !== 4)
+  // 짧은 글 지칭(학평 꼴)은 한 문단 — 네 문단 조건은 장문 창일 때만.
+  if (type.startsWith('long_') && !shortReference && parasCount(passage) !== 4)
     return no(`장문인데 문단이 ${parasCount(passage)}개 — 넷이어야 (A)(B)(C)(D) 가 선다`)
   if (type === 'long_order' && choices.some((c) => (c.match(/\([B-D]\)/g) ?? []).length !== 3))
     return no('순서 유형인데 (B)(C)(D) 세 토막이 아닌 선택지가 있다 — 형식이 단서가 된다')
