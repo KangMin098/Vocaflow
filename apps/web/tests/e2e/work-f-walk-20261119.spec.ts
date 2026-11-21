@@ -249,7 +249,7 @@ async function firstWalk(browser: Browser, basis: Basis) {
       await expect(page.getByTestId('bank-lesson-finished')).toBeVisible({ timeout: 60_000 })
       lessonDone = true
       await look(w, 'lesson-done', '꼭지를 마친 화면')
-      await act(w, '학습지도로 돌아가기', async () => { await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.getByRole('link', { name: '학습지도로 돌아가기' }).click({ timeout: 15_000 })]) })
+      await act(w, '학습지도로 돌아가기', async () => { await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.getByTestId('dcp-back').click({ timeout: 15_000 })]) })
       await settle(page)
       await look(w, 'back-after-lesson', '꼭지를 마치고 돌아온 학습지도')
     }
@@ -890,7 +890,7 @@ test.describe('6단계 2 — 실제 시각(f3p2)', () => {
       }
       await page.getByTestId('bank-lesson-finished').waitFor({ timeout: 60_000 })
       await page.waitForTimeout(pause)
-      await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.getByRole('link', { name: '학습지도로 돌아가기' }).click()])
+      await Promise.all([page.waitForURL(/\/csat\/goal(\?|#|$)/, { timeout: 180_000 }), page.getByTestId('dcp-back').click()])
       await page.getByTestId('goal-reach').waitFor({ timeout: 180_000 })
       const seconds = Math.round((realNow().getTime() - t0) / 1000)
       rows.push({ when: `${label} — 돌아온 직후(Link · 꼭지 ${seconds}초)`, ...(await read()) })
