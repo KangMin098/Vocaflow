@@ -28,7 +28,7 @@ describe('parseBankItem', () => {
   it('밑줄이 그 문장에 없거나 다섯이 아니면 거른다 · 다른 교재 유형도 거른다', () => {
     expect(parseBankItem({ ...vocab, payload: { ...vocab.payload, underlines: marks.slice(0, 4) } })).toBeNull()
     expect(parseBankItem({ ...vocab, payload: { ...vocab.payload, underlines: marks.map((m, i) => (i === 0 ? { ...m, word: 'absent' } : m)) } })).toBeNull()
-    expect(parseBankItem({ ...vocab, type: 'grammar_choice' })).toBeNull()
+    expect(parseBankItem({ ...vocab, type: 'grammar_fix' })).toBeNull()
   })
   it('선택지 유형은 parseItem 과 같다', () => {
     const topic = { id: 't1', type: 'topic', paragraph_idx: 0, payload: { passage: 'A text.', choices: ['a', 'b', 'c', 'd', 'e'], stem_ko: '주제는?' } }

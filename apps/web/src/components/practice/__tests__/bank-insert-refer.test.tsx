@@ -100,16 +100,15 @@ describe('칸 대응 · 이름표', () => {
     expect(typeLabel('long_reference')).toBe('지칭')
     expect(typeLabel('insert')).toBe('문장 넣기')
   })
-  it('기준별로 지칭은 R1 칸 하나 · 넣기는 R2 칸 하나에 정확히 붙는다', () => {
+  it('기준별로 지칭은 R1-D1 · R1-D2 둘(단계 규칙) · 넣기는 R2 칸 하나에 정확히 붙는다', () => {
     const cells = ['R1-D1', 'R1-D2', 'R1-D3', 'R2-D1', 'R2-D2', 'R2-D3', 'R2-D4'] as const
     const at = (t: string) => cells.filter((c) => itemTypesForCell(c).includes(t))
-    expect(at('long_reference')).toHaveLength(1)
-    expect(at('long_reference')[0]!.startsWith('R1-')).toBe(true)
+    expect(at('long_reference')).toEqual(['R1-D1', 'R1-D2'])
     expect(at('insert')).toHaveLength(1)
     expect(at('insert')[0]!.startsWith('R2-')).toBe(true)
     for (const basis of ['g1', 'g2'] as const) {
       const byBasis = cells.filter((c) => itemTypesForCell(c, { basis, byBasis: true }).includes('long_reference'))
-      expect(byBasis).toHaveLength(1)
+      expect(byBasis).toEqual(['R1-D1', 'R1-D2'])
     }
   })
 })
