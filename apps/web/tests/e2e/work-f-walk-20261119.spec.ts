@@ -43,7 +43,13 @@ const CFG: Record<Basis, { label: string; exam: string; wrong: number[]; grade: 
   g2: { label: '고2 학력평가', exam: 'H2603G2', wrong: [20, 21, 22, 23, 24, 25, 26, 29, 31, 32, 33, 36, 37, 38], grade: 2 },
 }
 /** 공용 정답표(KEYS)에 없는 회차 — 2026년 3월 고2 학력평가 정답(1~45번 · csat-goal.spec.ts 와 같은 값) */
-const LOCAL_KEYS: Record<string, string> = { H2603G2: '132522145223114145152422433443155445243135233' }
+const LOCAL_KEYS: Record<string, string> = {
+  H2603G2: '132522145223114145152422433443155445243135233',
+  // 17단계 이웃 카드 걷기용 — 독해 18~45번은 개발 DB csat_items_public 정답, 듣기 1~17번 · 25번(도표 · 공개 행 없음)은 1 로 채움(그 문항은 틀린 셈이 될 수 있다)
+  H2606G1: '111111111111111114525131124443212132533133224',
+  H2606G2: '111111111111111114131234134323122532552415455',
+  H2609G2: '111111111111111113152212123453211344533114332',
+}
 const keyOf = (exam: string) => KEYS[exam] ?? LOCAL_KEYS[exam]
 
 /** 화면 글에서 찾는 말 — 학습자가 처음 보면 낯설 수 있는 것(풀이가 같은 화면에 있는지 함께 본다) */
@@ -1832,7 +1838,9 @@ test.describe('15단계 — 새 유형 첫 권 16문항(f13p2)', () => {
 //   f13p2(실제 시각): 2주 점검(키보드 1440) → 다음 꼭지(키보드) → 응답지 세 장(모두 맞힘 · 날짜 12 · 7 · 2일 전) → 도달 표시 · 확인할 수 없는 칸 · 교재 보조 한 줄
 // 17단계(2026-11-21): F13_BASIS=g1|g2 로 같은 틀을 고1 · 고2 학습자(학평 기준)로 돈다 — 학평 회차가 적어 같은 회차를 날짜만 달리 넣는다
 const F13B = (process.env.F13_BASIS ?? 'kice3') as Basis
-const F13_SHEETS_BY: Record<Basis, [string, number][]> = { kice3: [['2025', 12], ['M2706', 7], ['2024', 2]], g1: [['H2609G1', 12], ['H2603G1', 7], ['H2609G1', 2]], g2: [['H2603G2', 12], ['H2603G2', 7], ['H2603G2', 2]] }
+const F13_SHEETS_BY: Record<Basis, [string, number][]> = { kice3: [['2025', 12], ['M2706', 7], ['2024', 2]], g1: [['H2609G1', 12], ['H2606G1', 7], ['H2603G1', 2]], g2: [['H2603G2', 12], ['H2606G2', 7], ['H2609G2', 2]] }
+// 응답지 세 장에서 틀릴 문항(F13_SHEET_WRONG="21,26,…") — 비우면 모두 맞힘. 이웃 카드 경로(B 17단계 답): 내용 일치 · 빈칸 · 함축을 계속 틀린 학습자
+const F13_SHEET_WRONG = (process.env.F13_SHEET_WRONG ?? '').split(',').map(Number).filter((n) => n > 0)
 const F13_SHEETS = F13_SHEETS_BY[F13B]
 test.describe('13단계 1 — 켠 상태 · 서버 시계 실제−15일(f13p1)', () => {
   test.skip(PHASE !== 'f13p1', 'WORKF_WALK_PHASE=f13p1 서버에서만 돈다(건너뜀은 통과가 아니다)')
@@ -1885,7 +1893,7 @@ test.describe('13단계 2 — 켠 상태 · 실제 시각(f13p2)', () => {
     for (const [exam, ago] of F13_SHEETS) {
       try {
         await page.setViewportSize(WIDE)
-        await f12Sheet(page, exam, [], ago)
+        await f12Sheet(page, exam, F13_SHEET_WRONG, ago)
         const l = await f12Look(page, `sheet-${exam}`)
         sheets.push({ exam, ago, ok: true, reached: l.reached, reachedScoreMet: l.reachedRule, unjudgeable: l.unjudgeable, aux: l.aux, overflow390: l.overflow390 })
       } catch (e) {
@@ -1903,7 +1911,7 @@ test.describe('13단계 2 — 켠 상태 · 실제 시각(f13p2)', () => {
       reachMarks: await page.getByTestId('gap-reach-mark').evaluateAll((els) => els.map((e) => `${e.getAttribute('data-cell') ?? ''}: ${(e as HTMLElement).innerText.trim()}`)),
       gapTerms: await textOf('gap-terms') }
     // 17단계: s65 칸 결정 말(「교재 없는 칸」 · 「이웃 품목만」) — 화면 글에서 그 말이 든 줄을 모은다
-    const bankLines = await page.evaluate(() => Array.from(new Set(document.body.innerText.split(/\n+/).map((s) => s.trim()).filter((s) => /교재 없는|이웃 품목|맞는 교재가 아직/.test(s))))).catch(() => [] as string[])
+    const bankLines = await page.evaluate(() => Array.from(new Set(document.body.innerText.split(/\n+/).map((s) => s.trim()).filter((s) => /교재 없는|이웃|한 단계 쉬운|한 단계 어려운|맞는 교재가 아직/.test(s))))).catch(() => [] as string[])
     ;(read as Record<string, unknown>).bankLines = bankLines.slice(0, 20)
     writeLine({ phase: PHASE, id: 'f13-p2', basis: F13B, email: st.email, afterLink, steps: k.steps, lesson2, sheets, final, read, pageFails: PAGE_FAILS })
     console.log(`[walk] F13-2 ${JSON.stringify({ steps: k.steps.map((s) => `${String(s.step)}:${String(s.ok)}`), lesson2, sheets, final, read }).slice(0, 4000)}`)
