@@ -82,7 +82,7 @@ for (const b of bank) {
     eligible = data === true
     sourceCheck = { basis: 'eligibility', ok: eligible, reason: null }
   }
-  const answerNo = Number(['insert', 'vocab_choice', 'irrelevant'].includes(itemTypes.get(b.item_id)) ? it.answer_key?.position : it.answer_key?.answer) || null
+  const answerNo = Number(['insert', 'vocab_choice', 'grammar_choice', 'irrelevant'].includes(itemTypes.get(b.item_id)) ? it.answer_key?.position : it.answer_key?.answer) || null
   const digestNow = reviewDigest(it.payload, it.answer_key)
   // 앞서 쌓인 기록 + 파일 기록(같은 차례 · 판 · 세션은 파일 쪽이 덮는다)
   const ooKey = (r) => `${r.pass}|${r.digest}|${r.reviewer_session}`

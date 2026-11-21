@@ -64,7 +64,7 @@ if (flag('export')) {
       const it = items.get(b.item_id)
       const now = reviewDigest(it.payload, it.answer_key)
       const reviews = reviewsAll.filter((r) => r.item_id === it.id && r.reviewed_digest === now).map((r) => ({ persona: r.persona, verdict: r.verdict, findings: r.findings }))
-      if (it.type === 'vocab_choice') {
+      if ((it.type === 'vocab_choice' || it.type === 'grammar_choice')) {
         // 어휘: 원래 문장 · 원래 낱말 밑줄 다섯 · 정답 자리 · 바꾼 낱말 — 고치는 쪽은 marks · position · replaced · rationale_ko 를 다시 쓴다
         const o = vocabOriginal(it)
         return { id: it.id, type: it.type, v_level: it.v_level, sentences: o?.sentences ?? null, marks: o?.marks ?? null, position: it.answer_key.position, replaced: it.payload.underlines?.[Number(it.answer_key.position) - 1]?.word ?? null, rationale_ko: it.answer_key.rationale_ko, revised_before: (b.review_summary?.revisions ?? []).length, reviews }
@@ -127,14 +127,14 @@ for (const f of fixes) {
     skipped.push(`${f.id}: 이 실행의 ${STATES.join('·')} 문항이 아니다`)
     continue
   }
-  if (it.type === 'vocab_choice') {
+  if ((it.type === 'vocab_choice' || it.type === 'grammar_choice')) {
     // 어휘: 원래 문장에서 밑줄 다섯(marks) · 정답 자리 · 바꿀 낱말을 다시 정한다. 되살린 글자가 지금 문항의 되살린 글자와 같아야 한다(지문은 못 고친다).
     const o = vocabOriginal(it)
     const marks = Array.isArray(f.marks) ? f.marks.map((m) => ({ sentenceIdx: Number(m?.sentenceIdx), word: String(m?.word ?? '') })) : []
     const position = Number(f.position)
     if (!o || marks.length !== 5 || !Number.isInteger(position)) { skipped.push(`${f.id}: 어휘 — marks 다섯 · position 이 없다`); continue }
     const payload = { ...it.payload, ...L.buildVocabPayload(o.sentences, marks, position, String(f.replaced ?? '')) }
-    const answer_key = { ...it.answer_key, position, original: marks[position - 1].word, rationale_ko: String(f.rationale_ko ?? '').trim() }
+    const answer_key = { ...it.answer_key, position, original: marks[position - 1].word, rationale_ko: String(f.rationale_ko ?? '').trim(), ...(f.rule ? { rule: String(f.rule) } : {}) }
     const why = L.checkLedgerVocabItem({ payload, position, original: answer_key.original, rationale_ko: answer_key.rationale_ko })
     marks.forEach((m, i) => { if (L.wordCount(String(o.sentences[m.sentenceIdx] ?? ''), m.word) !== 1) why.push(`${i + 1} 의 원래 낱말이 그 문장에 한 번만 있지 않다`) })
     if (L.vocabRestored(payload, answer_key) !== L.vocabRestored(it.payload, it.answer_key)) why.push('되살린 글자가 지금 문항과 다르다(문장을 고쳤다)')

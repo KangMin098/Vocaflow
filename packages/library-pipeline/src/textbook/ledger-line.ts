@@ -27,9 +27,9 @@ export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'mai
  * vocab_choice(S47 · 수능 30번 어휘): 밑줄 다섯 가운데 정답 자리의 낱말을 원래 낱말(answer_key.original)로 되돌림. 어법은 아직 받지 않는다.
  * irrelevant(수능 35번 무관한 문장): 집필 세션이 끼운 문장 하나(정답 자리)를 빼면 구간 글자가 되살아남.
  */
-export const LEDGER_RESTORE_TYPES: ReadonlySet<string> = new Set(['insert', 'blank', 'vocab_choice', 'irrelevant', 'order_choice'])
+export const LEDGER_RESTORE_TYPES: ReadonlySet<string> = new Set(['insert', 'blank', 'vocab_choice', 'grammar_choice', 'irrelevant', 'order_choice'])
 /** 되살린 글자를 문단 나눔을 편 구간 글자(insertNormalized)와 견주는 유형 — 대조할 때 지금 본문에서 구간을 다시 꺼낸다(spanText). */
-export const LEDGER_SPAN_NORMALIZED_TYPES: ReadonlySet<string> = new Set(['insert', 'vocab_choice', 'irrelevant', 'order_choice'])
+export const LEDGER_SPAN_NORMALIZED_TYPES: ReadonlySet<string> = new Set(['insert', 'vocab_choice', 'grammar_choice', 'irrelevant', 'order_choice'])
 /** 문항 유형 → 원장 구간 판정(item_types)의 열쇠. 어휘 문항(vocab_choice)은 원장에서 vocab 으로 판정한다. */
 export const ledgerItemTypeKey = (type: string): string => (type === 'vocab_choice' ? 'vocab' : type === 'order_choice' ? 'order' : type)
 
@@ -526,7 +526,7 @@ export function ledgerRestoredPassage(type: string, payload: Record<string, unkn
   if (type === 'insert') return insertPassage(payload as Partial<InsertPayload> | null, Number(answerKey?.position))
   if (type === 'irrelevant') return irrelevantRestored(payload as Partial<IrrelevantPayload> | null, answerKey)
   if (type === 'order_choice') return orderRestored(payload as Partial<OrderPayload> | null, answerKey)
-  if (type === 'vocab_choice') return vocabRestored(payload as Partial<VocabPayload> | null, answerKey)
+  if (type === 'vocab_choice' || type === 'grammar_choice') return vocabRestored(payload as Partial<VocabPayload> | null, answerKey)
   if (type === 'blank') {
     const choices = payload?.choices
     const answer = Number(answerKey?.answer)
