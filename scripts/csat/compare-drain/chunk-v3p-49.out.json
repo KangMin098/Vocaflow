@@ -1,0 +1,655 @@
+{
+  "chunk": "v3p-49",
+  "writer_run": "a2-sonnet-20261122-49",
+  "pairs": [
+    {
+      "pair_id": "2015#28~2020#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2015#28",
+        "units_hash": "65d791cf77710ac3",
+        "inquiry_hash": "af6080ea23703830"
+      },
+      "right": {
+        "id": "2020#29",
+        "units_hash": "569f6e99d3170ce5",
+        "inquiry_hash": "d94eba28cb13a7f3"
+      },
+      "focus": "주어와 동사 사이에 수식어가 끼어도 핵심 주어에 수를 맞춘 동사는 두 문항에서 같은 방식으로 어법상 맞다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              1
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 has helped 는 삽입된 in addition to 구가, 오른쪽 rely 는 about 구가 끼어 있어도 핵심 주어(This, Speculations)에 수를 맞춘 형태다"
+        }
+      ],
+      "shared_conditions": [
+        "주어와 동사 사이의 수식어를 걷어 내고 핵심 주어를 찾는다",
+        "핵심 주어의 수와 동사가 맞으면 어법상 맞다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 문항의 정답은 왼쪽이 정동사 자리의 -ing, 오른쪽이 분사의 능동·수동이라 서로 다르다. 이 비교는 맞는 선지끼리만 대응시킨다."
+    },
+    {
+      "pair_id": "2016#45~2020#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#45",
+        "units_hash": "9dffb550d31cb53c",
+        "inquiry_hash": "d932065a2a414ba2"
+      },
+      "right": {
+        "id": "2020#45",
+        "units_hash": "09d18116577c2306",
+        "inquiry_hash": "dbe087fa21f3b291"
+      },
+      "focus": "원문에서 소망·생각으로만 나온 내용을 실제로 일어난 일이나 한 말처럼 서술한 선지는 두 문항에서 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              32
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              4,
+              13,
+              14
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 「창가 자리에 앉았다」는 even though 절의 이루지 못한 바람(32번)을 실제 자리로, 오른쪽 「은퇴하겠다고 말했다」는 차 안에서의 생각(4번)을 폭포에서 한 말로 옮겼다. 실제 자리(복도 쪽)와 실제 발화(포기는 없다)는 다른 문장에 있다"
+        }
+      ],
+      "shared_conditions": [
+        "원문 문장의 지위(바람·생각·실제 사실·발화)를 확인한다",
+        "지위가 다른 내용을 사실이나 발화로 바꾼 선지는 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 Hannah 한 사람에 대한 진술로 한정된 발문이다. 이 비교는 두 정답 선지만 대응시키고 나머지 선지는 다루지 않는다."
+    },
+    {
+      "pair_id": "2020#45~M2409#45",
+      "status": "not_applicable",
+      "reason": "두 문항의 정답 선지가 서로 다른 방식으로 틀렸다(왼쪽은 생각으로만 나온 은퇴를 폭포에서 한 말로 옮김, 오른쪽은 거세게 분 바람을 잦아들었다는 반의어로 바꿈). 맞는 선지끼리는 한 문장을 그대로 옮긴 것뿐이라 대응으로 가를 조건이 없다."
+    },
+    {
+      "pair_id": "2015#25~2021#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2015#25",
+        "units_hash": "91ef22caad78bbfe",
+        "inquiry_hash": "50f78d656e495221"
+      },
+      "right": {
+        "id": "2021#25",
+        "units_hash": "df170c98e240927c",
+        "inquiry_hash": "75fcdd4e2afc3fed"
+      },
+      "focus": "선지가 건 수치·배수 기준은 해당 칸의 값으로 직접 대 보면, 기준이 깨진 선지가 두 문항에서 같은 방식으로 드러난다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              7
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 「세 배」는 실제 약 1.8배(29에서 53)와, 오른쪽 「5.0% 미만」은 스페인 2019년 5.4% 와 어긋나, 선지가 건 수치 기준이 해당 칸 값을 대면 깨진다"
+        },
+        {
+          "left": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 「각 항목이 늘었다」와 오른쪽 「각 나라 2019년이 더 큼」은 모든 칸에서 두 해 값을 대는 전칭 진술이고 둘 다 성립한다"
+        }
+      ],
+      "shared_conditions": [
+        "선지가 건 수치·배수 기준을 해당 칸 값으로 직접 계산해 본다",
+        "each 로 걸린 조건은 모든 칸에서 확인한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 한 항목의 배수 하나이고 오른쪽은 두 나라·두 해 네 칸에 걸린 기준이라 어긋나는 칸의 수가 다르다."
+    },
+    {
+      "pair_id": "2021#25~M2209#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#25",
+        "units_hash": "df170c98e240927c",
+        "inquiry_hash": "75fcdd4e2afc3fed"
+      },
+      "right": {
+        "id": "M2209#25",
+        "units_hash": "46c0d1fa4b1436e0",
+        "inquiry_hash": "e585cf52b28f2884"
+      },
+      "focus": "each·both 로 여러 칸에 같은 기준을 건 진술은 한 칸만 기준을 깨도 전체가 틀리고, 두 문항에서 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 「스페인·이탈리아 각각 두 해 모두 5.0% 미만」과 오른쪽 「Texas·Virginia 각각 50% 미만」은 여러 칸에 같은 기준을 거는 진술이고, 한 칸(스페인 2019년 5.4%, Virginia 120%)이 기준을 깨 둘 다 틀린다"
+        },
+        {
+          "left": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 영국이 가장 크다, 오른쪽 Pennsylvania 가 가장 적다 — 한 열의 값을 모두 훑어 최댓값·최솟값을 확인하는 진술이고 맞다"
+        }
+      ],
+      "shared_conditions": [
+        "each·both 로 걸린 기준은 모든 칸을 확인한다",
+        "한 칸만 기준을 깨도 진술 전체가 틀린다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽에서 어긋난 칸은 경계에 가까운 5.4%이고 오른쪽은 120%로 크게 벗어나 눈에 띄는 정도가 다르다. 이 차이는 판정을 가르지 않는다."
+    },
+    {
+      "pair_id": "2021#29~M2509#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#29",
+        "units_hash": "2007096e3666820d",
+        "inquiry_hash": "4558540876264f08"
+      },
+      "right": {
+        "id": "M2509#29",
+        "units_hash": "a6b560dfa6de3bec",
+        "inquiry_hash": "21d29a64c4e83c82"
+      },
+      "focus": "접속사·관계사는 뒤 절의 성분이 비었는지 완전한지와 맞아야 하며, 맞지 않는 선택은 두 문항에서 같은 방식으로 틀린다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 what 은 완전한 절 앞에, 오른쪽 whose 는 주어가 빠진 result from 절 앞에 놓여, 접속사·관계사가 요구하는 성분과 뒤 절의 실제 성분이 맞지 않는다"
+        },
+        {
+          "left": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 associated 와 오른쪽 employed 는 각각 restrictions·people 을 뒤에서 꾸며 수동 관계를 이루는 과거분사다"
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 뒤 절의 성분(주어·목적어·보어)이 비었는지 확인한다",
+        "접속사·관계사가 요구하는 성분과 맞지 않으면 틀린다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 절이 완전한데 빈자리용 what 을 쓴 경우이고 오른쪽은 주어가 빈데 소유격 whose 를 쓴 경우라 어긋난 방향이 반대다. 알맞은 낱말(whether, which)은 각각 따로 정해진다."
+    },
+    {
+      "pair_id": "2021#29~M2109#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#29",
+        "units_hash": "2007096e3666820d",
+        "inquiry_hash": "4558540876264f08"
+      },
+      "right": {
+        "id": "M2109#29",
+        "units_hash": "ffc02fcdb0c31d1e",
+        "inquiry_hash": "482a3dfacb6a9cff"
+      },
+      "focus": "뒤 절에 빈 성분이 없는데 빈자리를 채우는 what·which 를 쓰면, 두 문항에서 같은 방식으로 틀린다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              1
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 what 뒤 절과 오른쪽 which 뒤 the best is recognized and the rest are overlooked 는 모두 빈 성분이 없는 완전한 절인데 빈자리를 채우는 what·which 가 쓰였다"
+        },
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 does 는 동명사구 주어에, 오른쪽 is 는 The provision 에 맞춘 단수 동사이고 수식어 속 명사는 영향을 주지 않는다"
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 뒤 절에 빈 성분이 있는지 확인한다",
+        "완전한 절 앞에 빈자리를 채우는 낱말을 쓰면 틀린다"
+      ],
+      "decisive_differences": [],
+      "limitation": "고치는 방법이 왼쪽은 whether, 오른쪽은 in which 로 달라서 이 비교는 오류를 알아보는 단계만 다룬다."
+    },
+    {
+      "pair_id": "2014B#45~2021#45",
+      "status": "not_applicable",
+      "reason": "두 문항의 정답 선지가 서로 다른 방식으로 틀렸다(왼쪽은 알아차렸다는 원문을 부정으로 뒤집음, 오른쪽은 지문에 없는 게임을 끼워 넣음). 맞는 선지끼리는 한 문장을 그대로 옮긴 것뿐이라 대응으로 가를 조건이 없다."
+    },
+    {
+      "pair_id": "2021#45~M2406#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#45",
+        "units_hash": "483ba8d92d2f0e78",
+        "inquiry_hash": "c9812c63ab531a47"
+      },
+      "right": {
+        "id": "M2406#45",
+        "units_hash": "8bbe418c3baa52c0",
+        "inquiry_hash": "492694ec5602d19e"
+      },
+      "focus": "원문의 한 요소(활동·품목)를 다른 요소로 바꾼 선지는 해당 문장을 대 보면 두 문항에서 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              24,
+              28
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 「게임」은 영상으로 공부하던 모습(24·28번)을, 오른쪽 「요거트 스무디를 팔지 않았다」는 품절된 딸기 스무디(7번)를 요거트로 바꾼 것이다. 둘 다 원문의 한 요소를 다른 요소로 치환했다"
+        },
+        {
+          "left": {
+            "sentences": [
+              27
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              17
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽 방의 위치(주방 옆), 오른쪽 아버지의 클럽 가입 — 원문 문장의 사실을 그대로 옮긴 선지다"
+        }
+      ],
+      "shared_conditions": [
+        "원문 문장의 한 요소를 다른 것으로 바꾼 선지는 해당 문장과 대 보면 지워진다",
+        "원문 사실을 그대로 옮긴 선지는 일치한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 지문에 없는 활동을 끼운 것이고 오른쪽은 지문에 있는 다른 품목의 상태를 옮겨 붙인 것이라 바뀐 요소의 출처가 다르다."
+    },
+    {
+      "pair_id": "2014A#32~2022#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#32",
+        "units_hash": "bc437ae79fd60393",
+        "inquiry_hash": "f89f9f4a5791b90b"
+      },
+      "right": {
+        "id": "2022#25",
+        "units_hash": "420d834c54bb36d3",
+        "inquiry_hash": "67255cc25582303b"
+      },
+      "focus": "「같다」「변하지 않는다」는 진술은 두 칸을 직접 대 보면 값이 달라 틀리고, 두 문항에서 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽 「55-64와 65-74 의 연간 시간이 같다」와 오른쪽 「중남미는 변하지 않는다」는 같음·불변을 주장하지만 도표 값(205 대 216, 9% 대 7%)이 달라 틀린다"
+        },
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 75세 이상이 다른 모든 집단보다 많은 시간, 오른쪽 아시아태평양이 가장 크고 유럽의 세 배 넘음 — 최대를 나머지 칸과 대 보는 진술이고 맞다"
+        }
+      ],
+      "shared_conditions": [
+        "「같다·변하지 않는다」는 두 칸을 직접 대어 같은지 확인한다",
+        "「가장 ~」는 나머지 칸과 모두 비교한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 같은 시점의 두 집단 사이, 오른쪽은 두 시점 사이라 같음을 따지는 축이 다르다. 왼쪽에서 같은 것은 참여율(40%)이고 시간은 다르다."
+    },
+    {
+      "pair_id": "2022#25~2024#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#25",
+        "units_hash": "420d834c54bb36d3",
+        "inquiry_hash": "67255cc25582303b"
+      },
+      "right": {
+        "id": "2024#25",
+        "units_hash": "7a6f1308b36344f6",
+        "inquiry_hash": "b8808dc266baaa69"
+      },
+      "focus": "변화의 방향·유무를 말한 선지는 시점 사이의 값을 직접 대 보면, 어긋난 선지가 두 문항에서 같은 방식으로 드러난다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽 「중남미는 변하지 않는다」는 9%에서 7%로 줄어 틀리고, 오른쪽 「일본도 같다」는 6에서 11로 늘어 2019년이 2017년보다 낮다는 앞 절과 방향이 달라 틀린다"
+        },
+        {
+          "left": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 아시아태평양 46에서 60 증가, 오른쪽 Denmark 14에서 15, 20 — 시점별 값을 대어 증가 방향을 확인하는 진술이고 맞다"
+        }
+      ],
+      "shared_conditions": [
+        "시점 사이의 값을 직접 대어 변화 방향(증가·감소·불변)을 확인한다",
+        "방향이 값과 맞으면 일치한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "오른쪽은 앞 절은 맞고 뒤에 붙은 「일본도 같다」만 틀린 두 부분 구조이고, 왼쪽은 한 문장 전체가 틀리다."
+    },
+    {
+      "pair_id": "2022#29~M2309#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#29",
+        "units_hash": "381535ffbbdddb1a",
+        "inquiry_hash": "e81f22d1d9805ba2"
+      },
+      "right": {
+        "id": "M2309#29",
+        "units_hash": "c420dc02a9fc239b",
+        "inquiry_hash": "6e4ad0b883994435"
+      },
+      "focus": "and·or 로 이어진 동사는 앞 동사의 형태와 맞추면, 두 문항에서 같은 방식으로 병렬이 맞다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 differentiates 는 matures 와(3인칭 단수 현재), 오른쪽 have 는 rely 와(to 뒤 원형) and·or 로 병렬되어 앞 동사의 형태를 그대로 받는다"
+        }
+      ],
+      "shared_conditions": [
+        "and·or 로 이어진 앞 동사의 형태를 확인한다",
+        "같은 자리·같은 형태면 병렬이 맞다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 문항의 정답은 왼쪽이 명사절 접속사 선택, 오른쪽이 주어 자리의 동사원형이라 서로 다르다. 이 비교는 맞는 선지 하나만 다룬다."
+    },
+    {
+      "pair_id": "2022#29~M2706#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#29",
+        "units_hash": "381535ffbbdddb1a",
+        "inquiry_hash": "e81f22d1d9805ba2"
+      },
+      "right": {
+        "id": "M2706#29",
+        "units_hash": "c61daa82dd64f799",
+        "inquiry_hash": "067ef68d7275e4ad"
+      },
+      "focus": "what 은 선행사 없이 빈자리를 채우는 낱말이라, 완전한 절 앞이나 선행사 뒤에 쓰면 두 문항에서 같은 방식으로 틀린다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              8
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 What 은 완전한 절 cell metabolism and structure should be complex 앞에, 오른쪽 what 은 선행사 styles 뒤 주어가 빠진 절 앞에 쓰여 둘 다 what 이 설 자리가 아니다"
+        },
+        {
+          "left": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              7
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽 producing 과 오른쪽 Allowed 는 주절의 주어(어미 세포, 사치스러운 양식)와의 능동·수동 관계에 맞는 분사구문이다"
+        }
+      ],
+      "shared_conditions": [
+        "what 뒤 절에 빈 성분이 있는지, 앞에 선행사가 있는지 확인한다",
+        "조건에 맞지 않는 what 은 틀린다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 절이 완전한데 what, 오른쪽은 선행사가 있는데 what 을 쓴 오류라 고쳐야 할 낱말(that, which)이 다르다."
+    },
+    {
+      "pair_id": "2016#45~2022#45",
+      "status": "not_applicable",
+      "reason": "두 문항의 정답 선지가 서로 다른 방식으로 틀렸다(왼쪽은 이루지 못한 바람을 실제 자리로 옮김, 오른쪽은 놀랐다는 원문을 부정으로 뒤집음). 맞는 선지끼리는 한 문장을 그대로 옮긴 것뿐이라 대응으로 가를 조건이 없다."
+    },
+    {
+      "pair_id": "2022#45~M2606#45",
+      "status": "not_applicable",
+      "reason": "두 문항의 정답 선지가 서로 다른 방식으로 틀렸다(왼쪽은 놀랐다는 원문을 부정으로 뒤집음, 오른쪽은 값싸다는 평가를 비싸다로 바꿈). 같은 방식으로 바뀐 선지 쌍이 다른 조합에도 없다."
+    }
+  ]
+}
