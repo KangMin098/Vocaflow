@@ -370,7 +370,7 @@ export function DcpPlayer({
             data-testid="dcp-done-title"
             className="rounded-[var(--r-sm)] font-display text-[18px] font-[800] text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
           >
-            {custom ? custom.title : items.every((x) => isUnderlineChoiceDcpType(x.type)) ? '어휘 연습을 마쳤어요' : '오늘 구문 연습을 마쳤어요'}
+            {custom ? custom.title : items.every((x) => x.type === 'vocab_choice') ? '어휘 연습을 마쳤어요' : items.every((x) => x.type === 'grammar_choice') ? '어법 연습을 마쳤어요' : '오늘 구문 연습을 마쳤어요'}
           </h2>
           <p className="mt-1 break-keep font-body text-[13px] text-[var(--t2)]" data-testid="dcp-done-body">
             {custom ? custom.body : `${total}문항 중 ${correctCount}문항을 맞혔어요. 꾸준함이 실력이 돼요.`}
@@ -695,7 +695,9 @@ function Feedback({
           {/* 유형마다 '무엇을 잘했는지' 가 다르다 — 한 문장으로 뭉개면 선택지 유형에서 어색해진다. */}
           {correct
             ? isUnderlineChoiceDcpType(item.type)
-              ? '정확해요! 문맥에 맞지 않는 낱말을 찾았어요.'
+              ? item.type === 'grammar_choice'
+                ? '정확해요! 어법상 틀린 자리를 찾았어요.'
+                : '정확해요! 문맥에 맞지 않는 낱말을 찾았어요.'
               : isMeaningEvidenceType(item.type)
               ? '정확해요! 고른 답이 맞았어요.'
               : isChoiceDcpType(item.type) || isBankChoiceDcpType(item.type)
@@ -872,7 +874,7 @@ function Reveal({ item, answerKey }: { item: DcpItem; answerKey: Record<string, 
           </span>
           <p className="min-w-0 flex-1 break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">
             {u.label} <span className="font-serif line-through">{u.word}</span>
-            {original ? <> → <span className="font-serif font-[700]">{original}</span> 가 와야 뜻이 이어져요</> : null}
+            {original ? <> → <span className="font-serif font-[700]">{original}</span> {item.type === 'grammar_choice' ? '가 어법에 맞아요' : '가 와야 뜻이 이어져요'}</> : null}
           </p>
         </div>
         <ExplanationNote answerKey={answerKey} />
