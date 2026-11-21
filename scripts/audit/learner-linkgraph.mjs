@@ -203,6 +203,18 @@ const CATALOG_FILES = [
  * 레지스트리가 kind: 'redirect' 로 선언한 경로 — **목적지가 아니다.**
  * 옛 주소 호환용 별칭이라 들어오는 링크가 없는 게 정상이고, 고아로 세면 영영 안 사라진다.
  */
+/**
+ * next.config.mjs redirects() 의 고정 source(매개변수 없음) — 페이지 파일은 없지만 HTTP 307/308 로 살아 있는 경로.
+ * 예: `/library` → `/library/books`(R0-A11Y 2026-11-12 에 page redirect 를 설정 리다이렉트로 옮김). 죽은 링크가 아니다.
+ */
+const CONFIG_REDIRECTS = (() => {
+  const p = path.join(ROOT, 'apps/web/next.config.mjs')
+  if (!fs.existsSync(p)) return new Set()
+  const out = new Set()
+  for (const m of fs.readFileSync(p, 'utf8').matchAll(/source:\s*'(\/[^']*)'/g)) if (!m[1].includes(':') && !m[1].includes('(')) out.add(m[1])
+  return out
+})()
+
 function redirectAliases() {
   const f = 'apps/web/src/lib/framework/learner-routes.ts'
   const full = path.join(ROOT, f)
@@ -373,7 +385,7 @@ for (const f of files) {
       }
       if (ASSET.test(c)) continue
       // 닿는 곳이 하나도 없으면 죽은 링크 — 여기는 **느슨한** 판정이다.
-      if (!resolveLink(c, pageRoutes).length) dead.push({ file: rel, line: i + 1, url, kind: 'page' })
+      if (!resolveLink(c, pageRoutes).length && !CONFIG_REDIRECTS.has(c)) dead.push({ file: rel, line: i + 1, url, kind: 'page' })
       // 「이 화면을 가리킨 것이 있나」는 **엄격한** 판정이다(§resolveLink strictTemplate).
       for (const h of resolveLink(c, pageRoutes, true)) { if (h !== selfRoute) linkedPages.add(h) }
     }
