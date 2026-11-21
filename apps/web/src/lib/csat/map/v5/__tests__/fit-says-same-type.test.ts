@@ -23,3 +23,11 @@ describe('이웃 카드 말 — 같은 유형이면 난도 단계라고', () => 
     expect(s).toContain('같은 과제의 한 단계 쉬운 유형(')
   })
 })
+
+describe('이웃 카드 말 — 칸 실제 기출이 같은 유형이면(mix) 난도 단계라고', () => {
+  it('R4-D2 처럼 규칙 표에 유형이 없어도 mix 가 절반 넘으면', () => {
+    const s = fitSays({ next: false, units: 1, lessonsPerUnit: 4, fit: 'harder', itemTypes: ['blank'], mix: { share: 1, examItems: 22, types: ['blank'] } }, 'R4-D2' as CellId)
+    expect(s).toContain('한 단계 어려운 난도 교재')
+    expect(s).not.toContain('한 단계 어려운 유형')
+  })
+})
