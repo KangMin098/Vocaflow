@@ -20,7 +20,7 @@ import { EXAM_KIND_LABEL, type ExamKind, type NoItemPage } from '@/lib/csat/map/
 import type { GoalView, ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 import { BASELINE, LESSON_ITEMS, LESSONS_PER_WEEK, methodsForCell, methodOf, type MethodId, type PlanChoice, type ProductPick } from '@/lib/csat/map/v5/plan'
 import { EDITION_KEPT_SAYS, EDITION_MOVED_SAYS, EDITION_WAITING_SAYS } from '@/lib/csat/map/v5/edition'
-import { allDoneOf, allDoneSays, BANK_NOTE, newEditionSays, fitSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type TypeRule, type WeekTask } from '@/lib/csat/map/v5/bank'
+import { allDoneOf, allDoneSays, BANK_NOTE, newEditionSays, fitSays, neighborKindSays, itemsOf, lessonsOf, noOfferSays, OFFERS_SHOWN, PASSAGE_BAND_LABEL, typeLabel, weeksAtBase, type CellOffer, type Fit, type LessonRow, type TypeRule, type WeekTask } from '@/lib/csat/map/v5/bank'
 import { bankAuxSays } from '@/lib/csat/map/v5/bank-aux'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, keyFor, KEPT_SAYS, OFFLINE_SAYS, parseAnswerString, readSheetDraft, reviewGroups, sendSheet, SHEET_DRAFT_KEY, SHIFT_ASK, tooEarlySays, type SameSheet, type SentSheet, type SheetDraft } from '@/lib/csat/map/v5/sheet-input'
@@ -949,6 +949,11 @@ type PlanDraftLine = { method: MethodId; itemsPerWeek: number; included: boolean
 /** 교재 한 줄의 꼬리표 — 사실만(유형 · 문항 수 · 지문 수준 · 주 4꼭지면 걸리는 주). 기간은 학습자가 넣지 않고 보여 주기만 한다 */
 const offerFacts = (o: CellOffer) => `${[...new Set(o.itemTypes)].map(typeLabel).join(' · ')} · ${lessonsOf(o)}꼭지 ${itemsOf(o)}문항(꼭지당 ${o.itemsPerLesson}문항 · 약 ${o.lessonMinutes}분) · ${PASSAGE_BAND_LABEL[o.passageBand]} · 주 4꼭지면 약 ${weeksAtBase(o)}주`
 /** 계획에 놓인 교재의 붙는 꼴을 짧게(굳은 계획이 그때 저장한 값 · 옛 줄은 없다) */
+/** 계획에 넣은 교재 줄 — 그 교재가 지금 보이는 교재 가운데 있으면 칸 카드와 같은 판정(같은 유형이면 난도)으로 말한다 */
+function pickFitShort(pick: ProductPick, offers: CellOffer[], cell: CellId, rule: TypeRule | null): string {
+  const o = offers.find((x) => x.id === pick.id)
+  return (o && neighborKindSays({ ...o, fit: pick.fit ?? o.fit }, cell, rule)) || FIT_SHORT[pick.fit ?? 'exact']
+}
 const FIT_SHORT: Record<Fit, string> = { exact: '이 칸에 맞춘 것으로 추정한 교재', easier: '같은 과제의 한 단계 쉬운 유형 교재', harder: '같은 과제의 한 단계 어려운 유형 교재', mixed: '이 칸 유형과 한 단계 이웃 유형이 섞인 교재' }
 
 /**
@@ -965,7 +970,7 @@ function Material({ cell, offers, pick, onPick, itemsPerWeek = BASELINE.itemsPer
     <div data-testid={`plan-material-${cell}`} data-material={pick ? 'bank_product' : 'past_items'}>
       <p>{pick ? `교재: ${pick.title}` : '앱 밖에서(기출)'}</p>
       {pick && !offers.some((o) => o.id === pick.id) && (<>
-        {pick.fit && <p className="text-[var(--t2)]" data-testid="bank-pick-fit" data-fit={pick.fit}>{FIT_SHORT[pick.fit]}예요. AI 검수만 거쳤어요.</p>}
+        {pick.fit && <p className="text-[var(--t2)]" data-testid="bank-pick-fit" data-fit={pick.fit}>{pickFitShort(pick, offers, cell, rule)}예요. AI 검수만 거쳤어요.</p>}
         <button type="button" className={`${btn} mt-1`} onClick={() => onPick(null)} aria-label={`${cellName(cell)}에서 교재 「${pick.title}」 빼기`} data-testid={`plan-product-remove-${cell}`}>교재 빼기</button>
       </>)}
       {shown.map((o) => (
@@ -1038,7 +1043,7 @@ export function NextStepBankFailed({ retry, onRetry }: { retry: 'idle' | 'loadin
 }
 /** 채울 칸의 「교재」 — 계획 줄과 같은 말을 한다(작업 F · E2E-B-1 · S37 규칙 B). 보일 교재가 없으면 없다고 말하고 대신 할 것을 말한다 */
 function GapTextbook({ cell, offers, pick, mix = null, rule = null, basis = null }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; mix?: string | null; rule?: TypeRule | null; basis?: Basis | null }) {
-  if (pick) return <>계획에 넣은 교재 「{pick.title}」 — 아래 계획에서 꼭지를 풀어요. <span className="text-[var(--t2)]">{pick.fit && pick.fit !== 'exact' ? `${FIT_SHORT[pick.fit]}예요. AI 검수만 거쳤어요.` : BANK_NOTE}</span></>
+  if (pick) return <>계획에 넣은 교재 「{pick.title}」 — 아래 계획에서 꼭지를 풀어요. <span className="text-[var(--t2)]">{pick.fit && pick.fit !== 'exact' ? `${pickFitShort(pick, offers, cell, rule)}예요. AI 검수만 거쳤어요.` : BANK_NOTE}</span></>
   if (offers.length === 0) return <span data-testid="gap-no-offer">{isListening(cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(cell, BASELINE.itemsPerWeek, rule, basis)}{mix ? <span className="block text-[var(--t2)]" data-testid={`gap-cell-mix-${cell}`}>{mix}</span> : null}</span>
   const exact = offers.some((o) => o.tier === 'exact')
   return <>아래 계획의 {cellName(cell)} 줄에서 넣을 수 있는 교재 {offers.length}개 — {offers.slice(0, OFFERS_SHOWN).map((o) => `「${o.title}」`).join(' · ')}{offers.length > OFFERS_SHOWN ? ` 외 ${offers.length - OFFERS_SHOWN}개` : ''}. <span className="text-[var(--t2)]">{exact ? BANK_NOTE : '이 칸에 맞춘 교재는 아직 없어 같은 과제의 한 단계 이웃 유형 교재를 보여 줘요 — 무엇이 다른지는 계획 줄에 적어 두었어요.'}</span></>
