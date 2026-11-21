@@ -995,3 +995,34 @@
 .loopRail li[data-state='now'] .loopDot { background: var(--p); border-color: var(--p); color: var(--bg); }
 .loopRail li[data-state='done'] .loopDot { background: var(--t3); border-color: var(--t3); color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .loopRail li { transition: opacity var(--dur-2, 200ms); } }
+
+/* ── B1 · B2 (CSAT_ANALYSIS_V2) ─────────────────────── */
+.gatePrimaryBig { min-height: 52px; padding: 0 28px; font-size: 15px; font-weight: 600; }
+.judgeSkipLine { margin: 4px 0 0; }
+.gateLink { min-height: 44px; padding: 0 4px; font-size: 12px; color: var(--t3); text-decoration: underline; text-underline-offset: 3px; }
+.gateLink:hover:not(:disabled) { color: var(--t2); }
+.gateLink:focus-visible, .versusSide button:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 640px) { .versus { grid-template-columns: minmax(0, 1fr); } }
+.versusSide { padding: 12px; border: 1px solid var(--bd); border-radius: 10px; font-size: 13px; line-height: 1.7; color: var(--t1); }
+.versusSide p + p { margin-top: 6px; }
+.versusSide[data-role='mine'] { border-left: 3px dashed var(--risk, #9C3A30); }
+.versusSide[data-role='answer'] { border-left: 3px solid var(--stable, #2E7D5A); }
+.versusSide[data-live='true'] { background: var(--bg3); }
+.evidenceStrip { margin: 0; padding: 10px 12px; border: 1px solid var(--bd); border-radius: 10px; }
+.evidenceStrip ol { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.evidenceStrip li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 28px; font-size: 11.5px; color: var(--t3); }
+.evidenceStrip li span { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--bd); border-radius: 6px; }
+.evidenceStrip li[data-mine] span { border: 2px dashed var(--risk, #9C3A30); color: var(--t1); }
+.evidenceStrip li[data-answer] span { border: 2px solid var(--stable, #2E7D5A); background: color-mix(in srgb, var(--stable, #2E7D5A) 14%, var(--bg)); color: var(--t1); font-weight: 600; }
+.evidenceStrip li em { font-style: normal; font-size: 11px; color: var(--t2); }
+.evidenceStrip figcaption { margin-top: 8px; font-size: 12px; color: var(--t2); }
+.summaryCard { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--bd); border-radius: 12px; background: var(--bg2); }
+.summaryTitle { margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--t1); }
+.summaryList { display: grid; gap: 8px; margin: 0; }
+.summaryList > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 8px; font-size: 13px; line-height: 1.7; }
+@media (max-width: 640px) { .summaryList > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.summaryList dt { color: var(--t3); }
+.summaryList dd { margin: 0; color: var(--t1); }
+.summaryList > div[data-empty='true'] dd { color: var(--t3); }
+.summaryLine { display: block; color: var(--t2); }

@@ -82,6 +82,7 @@ import type { Pattern, Transform } from '@/lib/csat/design'
 import { committedOf, grade, type GateCommit, type GateKey } from '@/lib/csat/reveal-gate'
 import { answerWithheld, boundaryGate, gateBlocks, gatedLiveKey, type AnswerGateState } from '@/lib/csat/lecture/answer-gate'
 import { contrastOrder } from '@/lib/csat/attempts/contrast-order'
+import { loopSummary } from '@/lib/csat/attempts/loop-summary'
 import { nextAvailableScene } from '@/lib/csat/inquiry/scene-availability'
 import { criterionFormula, criterionOf, criterionTagSeed } from '@/lib/csat/attempts/criterion'
 import { paperSentenceRanges } from '@/lib/csat/attempts/paper-ranges'
@@ -100,6 +101,7 @@ import { GateDiff } from './PredictGate'
 import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNextView } from './ContrastPanel'
 import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
 import { LoopRail, loopStage } from './LoopRail'
+import { LoopSummaryCard } from './LoopSummaryCard'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
@@ -1293,6 +1295,8 @@ export function AnalysisTheater({
     [judged, revealed, gate.answer, skipMain],
   )
   const contrastOn = contrast && Boolean(revealed) && !withheld
+  // 「이 문항에서 얻은 것」 의 재확인 날 계산 기준 시각 — 화면이 선 때 한 번 읽어 순수 함수에 주입한다
+  const [summaryNow] = useState(() => new Date())
   // 대조가 열리면 초점을 그 판으로 옮긴다(누른 단추가 사라지므로 문서 밖으로 빠지지 않게)
   const contrastTracked = useRef(false)
   useEffect(() => {
@@ -1884,6 +1888,7 @@ export function AnalysisTheater({
                 paperReady={paperStatus === 'ready'}
                 sentencesFailed={mapFailed && !(map?.sentences ?? []).length}
                 givenFirst={typeId === 'R-INSERT'}
+                v2={v2}
               />
             </div>
           ) : null}
@@ -2074,6 +2079,8 @@ export function AnalysisTheater({
                     }}
                     foldedOpen={contrastFolded}
                     onFoldedOpen={setContrastFolded}
+                    v2={v2}
+                    sentenceCount={map?.sentences?.length ?? 0}
                   />
                   {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={savePrinciple} /> : null}
                   {/* 적용 링크 옆에 「다른 기출 찾기」 — 검수된 비교 쌍이 없는 문항에서도 지금 유형으로 다른 기출을 고를 수 있게(비교 쌍은 만들지 않는다) */}
@@ -2085,6 +2092,17 @@ export function AnalysisTheater({
                       </button>
                     ) : null}
                   </div>
+                  {v2 ? (
+                    <LoopSummaryCard
+                      summary={loopSummary({
+                        outcome: judged,
+                        temptingLine: judged && !judged.isCorrect ? (() => { const b = blocks.find((x) => x.key === `analysis:reject:${judged.choice}`); return b && (b.temptingCount ?? 0) > 0 ? b.body[0] ?? null : null })() : null,
+                        answerSentences: map?.placements?.find((p) => p.id === 'answer')?.sentences ?? [],
+                        criterion: criterion?.statement ?? null,
+                        now: summaryNow,
+                      })}
+                    />
+                  ) : null}
                   <DeeperMenu
                     open={deeperOpen}
                     onOpen={setDeeperOpen}
