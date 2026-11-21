@@ -1,0 +1,123 @@
+{
+  "reviewer": "rv-v3p-42",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014A#29~M2106#28",
+      "verdict": "pass",
+      "content_hash": "e3d897a14069c661",
+      "codes": [],
+      "why": "비용 항목 포함 방향을 뒤집은 1번·2번 선지와 한 줄 성분을 옮긴 두 정답의 대응이 3·6번/3번, 6·7번/5번 문장과 맞고, limitation 도 잘린 각주를 정확히 적었다"
+    },
+    {
+      "pair_id": "2014A#29~2016#26",
+      "verdict": "pass",
+      "content_hash": "6fb872956a02e0dc",
+      "codes": [],
+      "why": "다른 항목 값을 옮겨 붙인 선지(4번 $5·3번 12)와 필수·추가 조건을 없앤 선지(1번·5번), 두 정답의 대응이 원문 줄과 맞는다"
+    },
+    {
+      "pair_id": "2014A#30~2015#26",
+      "verdict": "revise",
+      "content_hash": "007961987f029fb0",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 5번·오른쪽 5번은 둘 다 참, 왼쪽 3번·오른쪽 2번은 둘 다 거짓이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "2014A#30~M2106#28",
+      "verdict": "revise",
+      "content_hash": "859b436e1e52bc3e",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 2번·오른쪽 5번은 둘 다 참, 왼쪽 3번·오른쪽 1번은 둘 다 거짓이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "2014A#31~M2706#28",
+      "verdict": "revise",
+      "content_hash": "d06967ab7abc6252",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 5번(전화)·오른쪽 5번(연기)은 둘 다 한 성분을 바꾼 거짓이고, 왼쪽 4번·오른쪽 4번은 둘 다 참이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "2014A#31~2026#28",
+      "verdict": "revise",
+      "content_hash": "e4302c0c2aae01e0",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 5번·오른쪽 5번은 둘 다 거짓, 왼쪽 3번·오른쪽 4번은 둘 다 참이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "2015#27~M2506#28",
+      "verdict": "revise",
+      "content_hash": "b9f61c2905251c86",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응에서 왼쪽 4번은 수단 자체를 바꾼 것(by email→직접 방문)이고 오른쪽 5번은 or 로 열린 두 수단을 하나로 좁힌 것(「이메일로만」)이라 의미 변환이 다르다. 수단 치환끼리 또는 or→「만」 좁히기끼리로 다시 짝짓거나 이 대응을 빼고 비용 줄 대응만 남긴다"
+    },
+    {
+      "pair_id": "2015#27~M2006#28",
+      "verdict": "revise",
+      "content_hash": "a8afd919ee0c001b",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(FREE program 참 vs No Entry Fee 를 뒤집은 거짓)은 같은 무료 단서에서 판정이 갈리는 contrast 로 성립한다. 그러나 둘째 대응은 제출 수단 치환(왼쪽 4번)과 개별 통지 극성 반전(오른쪽 3번)이라 요구 조건이 다르다 — 둘째 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2016#27~M2106#28",
+      "verdict": "pass",
+      "content_hash": "74e66c94a63ae451",
+      "codes": [],
+      "why": "두 선지 모두 날짜 줄이 정한 기간(한 달·하루)을 늘려 말한 거짓이고 4번/3번 문장 대응이 맞다. 발문 방향 차이는 limitation 에 적혀 있다"
+    },
+    {
+      "pair_id": "2016#27~2026#28",
+      "verdict": "pass",
+      "content_hash": "365ddaab63987e5d",
+      "codes": [],
+      "why": "왼쪽 「두 달」과 오른쪽 「다섯 번」 모두 원문 수치보다 크게 말한 거짓이고 4번/3번 문장 대응이 맞다"
+    },
+    {
+      "pair_id": "2017#26~2024#28",
+      "verdict": "pass",
+      "content_hash": "5cce8cf9891a0f5c",
+      "codes": [],
+      "why": "원문 긍정 사실을 부정으로 뒤집은 거짓(3번·1번)과 허용·제한 줄을 그대로 옮긴 참(4번·3번)의 대응 문장이 맞다"
+    },
+    {
+      "pair_id": "2017#26~2026#28",
+      "verdict": "pass",
+      "content_hash": "db92761a7815ff93",
+      "codes": [],
+      "why": "for sale→판매 안 됨, not transferable→양도 가능 모두 방향 뒤집기 거짓이며 4번/4번 문장 대응이 맞다"
+    },
+    {
+      "pair_id": "2018#26~M2309#28",
+      "verdict": "pass",
+      "content_hash": "5e233a1e7c6f5ee4",
+      "codes": [],
+      "why": "대상·범위 한정어(high school students / students only · All)에서 왼쪽은 같은 폭이라 참, 오른쪽은 넓히거나 줄여 거짓이라 내용 판정이 갈리며 대응 문장이 맞다"
+    },
+    {
+      "pair_id": "2018#26~2023#28",
+      "verdict": "pass",
+      "content_hash": "ee7b48092e0bc767",
+      "codes": [],
+      "why": "첫 대응은 대상 한정어 폭이 같으면 참(왼쪽 1번), only 를 넘으면 거짓(오른쪽 1번)으로 갈려 contrast 가 성립한다. 둘째 대응의 발문 방향 차이는 limitation 에 적혀 있다"
+    },
+    {
+      "pair_id": "2019#27~M2706#28",
+      "verdict": "pass",
+      "content_hash": "6911845855d1d5ed",
+      "codes": [],
+      "why": "No ... necessary 와 not available 의 부정 표지를 긍정으로 뒤집은 거짓 선지 대응이 2번/3번 문장과 맞다"
+    }
+  ]
+}

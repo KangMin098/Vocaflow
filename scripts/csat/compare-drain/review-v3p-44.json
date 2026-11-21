@@ -1,0 +1,121 @@
+{
+  "reviewer": "rv-v3p-44",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2025#27~M2609#28",
+      "verdict": "revise",
+      "content_hash": "17d352dc9bf31b80",
+      "codes": [
+        "P3"
+      ],
+      "why": "첫 대응(표 칸 범위를 잘못 잡은 거짓)은 맞다. 그러나 focus 「표의 값을 서로 비교한 선지가 정답이다」는 왼쪽에 성립하지 않는다 — 왼쪽 4번은 비교 선지도 아니고 불일치 발문에서 정답도 아니다. focus 를 첫 대응 범위로 줄이고 둘째 대응의 근거를 「원문 값과 맞는 참」으로 고친다"
+    },
+    {
+      "pair_id": "2020#28~2025#27",
+      "verdict": "pass",
+      "content_hash": "3ca698dbfc907d08",
+      "codes": [],
+      "why": "팀당→1인당, 모든 카드→5일 패스에만 둘 다 값이 걸린 단위·범위를 바꾼 거짓이고 조건·결과를 옮긴 참의 대응이 맞다"
+    },
+    {
+      "pair_id": "2024#28~2025#28",
+      "verdict": "pass",
+      "content_hash": "b34cf4a6b9255e31",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "2018#27~2025#28",
+      "verdict": "pass",
+      "content_hash": "fa61f6ce92582dc5",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "2015#26~2026#27",
+      "verdict": "pass",
+      "content_hash": "a7fa706ec0d5eaa1",
+      "codes": [],
+      "why": "all 표지에서 왼쪽 3번은 좁혀 거짓, 오른쪽 2번은 같은 폭이라 참으로 갈려 contrast 가 성립하고 대응 문장(1번/3번)이 맞다"
+    },
+    {
+      "pair_id": "2016#26~2026#27",
+      "verdict": "revise",
+      "content_hash": "42209aea4d80d86e",
+      "codes": [
+        "P2"
+      ],
+      "why": "왼쪽 4번·오른쪽 5번은 둘 다 참, 왼쪽 3번·오른쪽 4번은 둘 다 거짓이다. 대응한 선지끼리 내용 판정이 같다(참-참·거짓-거짓). 갈리는 것은 발문의 일치/불일치 방향뿐이라 같은 규칙의 사례이므로 kind 를 same_structure 로 바꾸고 발문 방향 차이는 limitation 으로 옮긴다"
+    },
+    {
+      "pair_id": "M1809#26~M2006#28",
+      "verdict": "revise",
+      "content_hash": "91ef63a3954c3ed1",
+      "codes": [
+        "P1"
+      ],
+      "why": "둘째 대응의 왼쪽 근거 문장 번호가 틀렸다 — Put all items into a box 는 원문 4번 문장이지 3번이 아니다(입력 v3 의 sentences 도 3으로 잘못 적혀 있음). left.sentences 를 [4] 로 고친다"
+    },
+    {
+      "pair_id": "M1809#26~M2406#28",
+      "verdict": "revise",
+      "content_hash": "a51eeb69e807cad2",
+      "codes": [
+        "P1"
+      ],
+      "why": "둘째 대응의 왼쪽 근거 Put all items into a box 는 원문 4번 문장인데 3번으로 적었다. left.sentences 를 [4] 로 고친다"
+    },
+    {
+      "pair_id": "M1809#27~M2006#27",
+      "verdict": "pass",
+      "content_hash": "2ccad717fd34475b",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "2020#28~M2006#27",
+      "verdict": "pass",
+      "content_hash": "83abcd36bf762b26",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "2020#28~M2106#27",
+      "verdict": "pass",
+      "content_hash": "ea61ecb6fcf48dad",
+      "codes": [],
+      "why": "주최·지원 대상, 귀·모자와 시작·정지의 짝을 바꾼 거짓 선지 대응이 1·2번/11·12번 문장과 맞다"
+    },
+    {
+      "pair_id": "M2106#27~M2406#28",
+      "verdict": "pass",
+      "content_hash": "1bcb73338b9c8aac",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "M2109#27~M2309#28",
+      "verdict": "pass",
+      "content_hash": "acc6a91fc48dfd79",
+      "codes": [],
+      "why": "same_structure 판정·대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건과 limitation 이 원문에 근거한다"
+    },
+    {
+      "pair_id": "M2106#28~M2109#27",
+      "verdict": "revise",
+      "content_hash": "29b308712bea5585",
+      "codes": [
+        "P1"
+      ],
+      "why": "왼쪽 「이메일로만」은 or 로 열린 범위를 좁힌 것, 오른쪽 「두 개까지」는 limited to one 을 넓힌 것으로 변환 방향이 반대다(limitation 도 인정). 같은 규칙의 대응이 아니므로 방향이 같은 사례로 다시 짝짓거나 첫 대응을 삭제한다"
+    },
+    {
+      "pair_id": "2026#28~M2109#28",
+      "verdict": "pass",
+      "content_hash": "330ee8610959b858",
+      "codes": [],
+      "why": "다른 조건(Silver 행·정가)의 값을 옮겨 붙인 거짓, 방향을 뒤집은 거짓, 두 정답의 대응이 원문 3·4번/5·6·8·9번 문장과 맞다"
+    }
+  ]
+}
