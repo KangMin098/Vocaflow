@@ -156,7 +156,7 @@ export function CauseProbe({
             </div>
           </fieldset>
           {marked ? (
-            <p className="break-keep text-[13px] text-[var(--t1)]" role="status" data-testid="probe-mini-result" data-correct={marked.correct}>
+            <p className={`${styles.feedback} break-keep text-[13px] text-[var(--t1)]`} role="status" data-testid="probe-mini-result" data-correct={marked.correct}>
               {marked.correct ? '여기는 맞게 봤어요.' : `여기서 어긋났어요. 맞는 보기는 ${marked.answer}번이에요.`}
             </p>
           ) : null}

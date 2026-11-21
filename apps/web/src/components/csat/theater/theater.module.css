@@ -1031,3 +1031,25 @@
 .recheckCriteria { margin: 10px 14px 0; padding: 10px 14px; border-left: 3px solid var(--p); background: var(--bg2, var(--bg)); font-size: 13px; line-height: 1.6; color: var(--t2); }
 .recheckCriteria b { color: var(--t1); font-weight: 600; }
 .recheckCriteria ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* B7 감각 — 고르면 강조가 따라오고, 맞음/틀림·단계 끝남이 조용히 움직인다(토큰 --dur-* / --ease*). 줄임 설정이면 이동·스케일 없이 페이드만. */
+.gateSentences button, .gateRow button, .explainChoices button, .summaryChoices button, .summaryBranch button,
+.evidenceBtn, .choicePick button, .contrastPick, .probeOptions button, .tabs button, .cmpFilters button, .viewSwitch button,
+.seg, .card, .loopRail li {
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), opacity var(--dur-normal) var(--ease);
+}
+.feedback { padding: 8px 10px; border-radius: 8px; border-left: 3px solid var(--bd); background: var(--bg2); }
+.feedback[data-correct='true'] { border-left-color: var(--stable, #2E7D5A); background: color-mix(in srgb, var(--stable, #2E7D5A) 7%, var(--bg)); }
+.feedback[data-correct='false'] { border-left-color: var(--shaky, #B5803A); background: color-mix(in srgb, var(--shaky, #B5803A) 8%, var(--bg)); }
+.done { animation: b7Rise var(--dur-slow) var(--ease-out, var(--ease)) both; }
+@keyframes b7Rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes b7Fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes b7Settle { 0% { opacity: 0; transform: translateY(3px); } 100% { opacity: 1; transform: none; } }
+@keyframes b7Nudge { 0%, 100% { transform: none; } 30% { transform: translateX(-3px); } 60% { transform: translateX(2px); } }
+.feedback[data-correct='true'] { animation: b7Settle var(--dur-normal) var(--ease-out, var(--ease)) both; }
+.feedback[data-correct='false'] { animation: b7Fade var(--dur-normal) var(--ease) both, b7Nudge var(--dur-normal) var(--ease) var(--dur-fast); }
+.loopRail li[data-state='now'] { animation: b7Fade var(--dur-normal) var(--ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  .done, .feedback[data-correct='true'], .feedback[data-correct='false'] { animation: b7Fade var(--dur-normal) var(--ease) both; }
+}
