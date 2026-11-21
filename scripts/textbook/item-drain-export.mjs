@@ -84,7 +84,11 @@ const TYPES = {
     choiceLang: 'en',
     guide:
       '`payload.underline` 에 밑줄 칠 구절을 **지문에 있는 그대로** 적는다(글자 한 개도 바꾸지 말 것). ' +
-      '정답은 그 구절이 이 글 안에서 갖는 뜻이고, 오답은 **구절의 사전적 뜻**이나 다른 문맥에서의 뜻으로 만든다.',
+      '정답은 그 구절이 이 글 안에서 갖는 뜻이고, 오답은 **구절의 사전적 뜻**이나 다른 문맥에서의 뜻으로 만든다. ' +
+      // S50(F 의 A-F3 — 세 학년 함축 평균 3.25 · 12문항 중 10이 「그 학년 시험보다 쉬움」): 학평 · 수능 21번의 결을 지킨다
+      '**밑줄은 비유 · 압축된 추상 표현**이어야 한다(서사 속 인물의 행동 · 사실 묘사는 고르지 않는다 — 그 글로는 이 유형을 만들지 않는다). ' +
+      '**정답은 밑줄의 함의를 다른 층위의 말로** 다시 쓴다: 밑줄의 낱말을 되풀이하지 않고, 밑줄 바로 앞뒤 문장 하나를 그대로 바꿔 말한 것도 안 된다(글 전체의 논지와 밑줄을 이어야 풀리게). ' +
+      '**오답에 절대어(every · only · never · always · all · completely · no one 등)를 쓰지 않는다** — 그 낱말만 지워도 답이 남는 요령이 생긴다. 오답은 글의 다른 부분에는 맞는 말 · 밑줄 앞부분만 읽은 뜻 · 반대 방향 · 사전적 뜻 · 한 단계 비약으로, 다섯이 모두 그럴듯하게.',
   },
   main_point: {
     number: '22',
@@ -139,7 +143,8 @@ const TYPES = {
     choiceLang: 'ko',
     guide:
       '선택지는 한국어 한 문장씩이다. **정답이 “일치하지 않는 것”** 이므로 나머지 넷은 지문에서 확인되는 사실이어야 한다. ' +
-      '정답은 지문의 사실을 **한 군데만 바꾼 것**으로 만든다(수·방향·주체). 지문에 없는 내용을 지어내지 않는다.',
+      '정답은 지문의 사실을 **한 군데만 바꾼 것**으로 만든다(수·방향·주체). 지문에 없는 내용을 지어내지 않는다. ' +
+      '`evidence` 에 선지 차례대로 다섯 줄: 그 선지를 판정하는 지문의 영어(셋 낱말 이상 · **글자 그대로**) — 일치하는 넷은 받치는 구절, 정답은 그 선지가 어긋나는 구절(S47 · 선지-본문 대응).',
   },
 
   // ── 장문 ② 서사문 43~45 — **한 지문에서 셋이 함께 나온다** ──────────────
@@ -227,13 +232,26 @@ const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABA
 // ⚠️ 페이징 없이 읽으면 PostgREST 가 1,000행에서 자른다 — 실측 2026-08-30:
 //   status ready/published 원글이 **6,633편**, V5 만 3,055편이다.
 //   `scan-unpaged-queries.mjs` 가 이 자리를 잡아냈다.
-const arts = await fetchAllPaged(db, (q) =>
-  q
-    .from('library_articles')
-    .select('id, title, content, article_v_level, display_only, status, word_count, compose_batch_id')
-    .in('status', ['ready', 'published'])
-    .eq('article_v_level', BAND)
-    .order('id'))
+/**
+ * 원장 길(S31): `--ledger-spans <파일>` — bank-ledger-select.mjs 가 고른 구간 목록. 이때 글은 상태(준비/대기) · 학년 밴드로 거르지 않고
+ * 그 목록의 글만 읽으며, 지문은 창으로 자르지 않고 **구간의 글자 그대로** 쓴다(원장이 판정한 바로 그 글자). 구간의 깊은 값을 과제에 함께 싣는다.
+ * 없으면 예전과 같다(준비 글 · 창).
+ */
+const LEDGER_SPANS = (() => {
+  const f = arg('ledger-spans')
+  if (!f) return null
+  return new Map(JSON.parse(fs.readFileSync(f, 'utf8')).filter((r) => r.type === TYPE).map((r) => [String(r.article_id), r]))
+})()
+const ARTICLE_COLUMNS = 'id, title, content, article_v_level, display_only, status, word_count, compose_batch_id'
+const arts = LEDGER_SPANS
+  ? await fetchAllIn(db, 'library_articles', ARTICLE_COLUMNS, 'id', [...LEDGER_SPANS.keys()], ['id'])
+  : await fetchAllPaged(db, (q) =>
+      q
+        .from('library_articles')
+        .select(ARTICLE_COLUMNS)
+        .in('status', ['ready', 'published'])
+        .eq('article_v_level', BAND)
+        .order('id'))
 // ⚠️ **지문이 창(90~200어) 안이어야 한다.** 조합기가 문항 지문을 그 창으로 거르므로,
 //   창 밖 글로 문항을 만들면 **적재는 되는데 책에는 영영 안 실린다.**
 //   실측(2026-08-21): V5 에 생성형 30문항을 만들었는데 26개가 이 이유로 걸려 4개만 실렸다.
@@ -352,6 +370,11 @@ const parasOf = (content) =>
  *   문단이 정확히 넷이고 전체가 260~400어여야 한다.
  */
 function passageOf(a) {
+  // 원장 길: 구간의 글자를 그대로 쓴다 — 정제도 창도 대지 않는다(글자가 바뀌면 원장의 해시와 어긋난다).
+  if (LEDGER_SPANS) {
+    const text = LEDGER_SPANS.get(String(a.id))?.passage ?? null
+    return text && isPrintablePassage(text) ? text : null
+  }
   if (IS_LONG) {
     const ps = parasOf(a.content)
     if (ps.length !== LONG_PARAGRAPHS) return null
@@ -684,10 +707,14 @@ const tasks = todo.slice(0, need).map((a) => ({
   passage: TYPE === 'long_order' ? shuffledOf(a).passage : passages.get(a.id),
   // 장문은 문단이 곧 (A)(B)(C)(D) 다. 배치가 문단 경계를 짐작하지 않도록 갈라서 준다.
   ...(IS_LONG ? longFields(a) : {}),
+  // 원장 길: 구간의 출처(적재가 은행 후보 행에 적는다)와 깊은 값. **깊은 값은 재료다 — 문항에 싣지 않고, 통과 근거도 아니다.**
+  ...(LEDGER_SPANS ? { ledger: LEDGER_SPANS.get(String(a.id)).ledger, deep: LEDGER_SPANS.get(String(a.id)).deep } : {}),
   // ↓ 여기를 채운다
   choices: [],
   answer: 0,
   rationale_ko: '',
+  // 내용 일치(S47): 선지마다 그 선지를 판정하는 지문의 영어 한 줄(형식 관문이 지문에 글자 그대로 있는지 본다)
+  ...(TYPE === 'content_match' ? { evidence: [] } : {}),
 }))
 
 fs.mkdirSync(DIR, { recursive: true })

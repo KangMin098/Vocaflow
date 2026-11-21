@@ -44,20 +44,25 @@ describe('응답지 중복 저장 방지(§1-1)', () => {
     expect(fn).not.toMatch(/is_correct|raw_score|grade/)
   })
   it('화면은 저장 전에 그 확인을 먼저 하고, 기록이 있으면 새로 만들지 않는다 · 같은 내용의 재시도는 같은 요청 키', () => {
+    // S53 부터 세 걸음은 sheet-input 의 sendSheet 가 한다(순서 · 같은 요청 키는 goal-s53-sheet-retry 가 실제로 돌려 본다)
     const save = SCREEN.slice(SCREEN.indexOf('const save = (skip'), SCREEN.indexOf('const fixMeta'))
-    expect(save.indexOf("action: 'sheet_precheck'")).toBeGreaterThan(0)
-    expect(save.indexOf("action: 'sheet_precheck'")).toBeLessThan(save.indexOf("'/api/csat/diagnosis/sessions'"))
-    expect(save).toContain("if (pre.existing && pre.existing.length > 0) { setAsk({ kind: 'same', existing: pre.existing }); return }")
-    expect(save).toContain('if (sent.current?.sig !== sig) sent.current = { sig, key: uuid() }')
-    expect(save).toContain('clientKey: sent.current.key')
+    expect(save).toContain("if (out.kind === 'same') { setAsk({ kind: 'same', existing: out.existing }); return }")
+    const send = read('../sheet-input.ts')
+    const fn = send.slice(send.indexOf('export async function sendSheet'))
+    expect(fn.indexOf("action: 'sheet_precheck'")).toBeGreaterThan(0)
+    expect(fn.indexOf("action: 'sheet_precheck'")).toBeLessThan(fn.indexOf("'/api/csat/diagnosis/sessions'"))
+    expect(fn).toContain("if (pre.existing && pre.existing.length > 0) return { kind: 'same', existing: pre.existing }")
+    expect(send).toContain('if (sent.current?.sig !== sig) sent.current = { sig, key: newKey() }')
+    expect(fn).toContain('clientKey: cur.key')
     expect(SCREEN).toContain('이미 넣은 기록이에요 — 고칠까요?')
     // 고치기 = 딸린 정보만. 넣어 둔 답은 바꾸지 않고, 기록을 지우지도 않는다
     const fix = SCREEN.slice(SCREEN.indexOf('const fixMeta'), SCREEN.indexOf('const submit = (e: FormEvent)', SCREEN.indexOf('const fixMeta')))
     expect(fix).toContain("action: 'record_meta', sessionId")
     expect(fix).not.toMatch(/diagnosis\/sessions|DELETE/)
   })
-  it('기존 시험 기록 API 의 본문 모양은 그대로다(v4 와 함께 쓴다)', () => {
-    expect(SCREEN).toContain("await post({ examId, mode: 'live', takenAt, clientKey: sent.current.key, choices: all, flags }, '/api/csat/diagnosis/sessions')")
+  it('기존 시험 기록 API 의 본문 모양은 그대로다(v4 와 함께 쓴다 · S53 부터 보내기는 sheet-input 의 sendSheet)', () => {
+    expect(read('../sheet-input.ts')).toContain("await post({ examId: s.examId, mode: 'live', takenAt: s.takenAt, clientKey: cur.key, choices: s.choices, flags: s.flags }, '/api/csat/diagnosis/sessions')")
+    expect(SCREEN).toContain('sendSheet((b, url) => post(b, url), sent, { examId, takenAt, choices: all, flags, meta: metaOf() }, uuid)')
   })
 })
 
@@ -80,14 +85,14 @@ describe('자리 밀림 방지(§1-6)', () => {
 describe('분석 이벤트 9개(§1-4)', () => {
   const src = read('../../../../analytics/events.ts')
   const NINE = ['csat_goal_basis_chosen', 'csat_goal_target_set', 'csat_goal_sheet_saved', 'csat_goal_plan_saved', 'csat_goal_plan_kept', 'csat_goal_check_resolved', 'csat_goal_short_check_started', 'csat_goal_short_check_ended', 'csat_goal_short_check_method']
-  // S25 교재 은행 셋 — DB 허용 목록은 승인 대기 파일(_pending_funnel_events_csat_goal_bank.sql)에 있다
+  // S25 교재 은행 셋 — DB 허용 목록은 20261118131000_funnel_events_csat_goal_bank.sql(개발 DB 적용 · S41)
   const BANK = ['csat_goal_bank_product_added', 'csat_goal_bank_lesson_started', 'csat_goal_bank_lesson_finished']
   const NAMES = [...NINE, ...BANK]
   const decl = (name: string) => { const m = new RegExp(`\\{ name: '${name}'; props: \\{([^}]*)\\} \\}`).exec(src); if (!m) throw new Error(`${name} 선언 없음`); return m[1] }
   it('아홉 개가 형 · 등록부 · DB 마이그레이션 세 곳에 같은 이름으로 있다', () => {
     const sql = read('../../../../../../../../supabase/migrations/20261115181000_funnel_events_csat_goal.sql')
     expect((src.match(/name: 'csat_goal_[a-z_]+'/g) ?? []).map((x) => x.slice(7, -1)).sort()).toEqual([...NAMES].sort())
-    const pending = read('../../../../../../../../supabase/migrations/_pending_funnel_events_csat_goal_bank.sql')
+    const pending = read('../../../../../../../../supabase/migrations/20261118131000_funnel_events_csat_goal_bank.sql')
     for (const n of NAMES) { expect(src, n).toContain(`  ${n}: true,`); expect(NINE.includes(n) ? sql : pending, n).toContain(`'${n}'`) }
   })
   it('속성은 숫자 · 불리언 · 닫힌 열거형만 — 자유 문자열이 없다', () => {

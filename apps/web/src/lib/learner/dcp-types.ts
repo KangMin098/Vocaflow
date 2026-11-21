@@ -55,7 +55,37 @@ export const CHOICE_DCP_TYPES = [
   //   원본을 저장하면 학습자가 찾을 것이 없다(적재기가 포함 여부를 검사한다).
   'long_title',
   'long_vocab',
+
+  // ── 글의 순서 다섯 선지형(수능 36 · 37번 · 2026-11-20 작업 A) ─────────────
+  // payload `{passage, intro, parts{A,B,C}, choices[5](고정 차례), stem_ko}` — passage 가 「주어진 글\n\n(A) …\n\n(B) …\n\n(C) …」
+  // 이라 선택지 화면이 그대로 받는다(문단은 빈 줄로 나눠 그린다 · DcpItems.PassageBody). 채점은 은행 `bank_grade_item` 의
+  // 선지형 목록(마이그레이션 20261120200000_bank_order_choice)이 {choice} = answer_key.answer 로 한다.
+  'order_choice',
+
+  // ── 짧은 글 지칭(학평 단일 지문 꼴 · 밑줄 다섯 · 지칭 규격 판정 2026-11-21 20:45) ─────────
+  // long_reference 와 같은 payload `{passage, choices[5], stem_ko, referents}` · 칸 R1-D1(bank.FACTORY_TYPE_LEVELS).
+  // DB CHECK · bank_grade_item 선지형 목록에 'refer' 가 들어가야 실을 수 있다(작업 A 마이그레이션) — 그 전엔 은행에 행이 없다.
+  'refer',
 ] as const
+
+/**
+ * 은행 꼭지(bank_lesson_items)에서만 선택지 화면으로 푸는 유형 — 처방 · 공장 연습(parseItem · grade_dcp_item)은 받지 않는다.
+ * 무관한 문장 `irrelevant`: 저장 꼴 `{intro, sentences[5]}` · answer_key `{position}` 을 parseBankItem 이 선택지 꼴로 바꾼다
+ * (지문 = intro + ①~⑤ 문장 · 선택지 = 다섯 문장). 제출은 {choice: 1..5} = position.
+ */
+export const BANK_CHOICE_DCP_TYPES = ['irrelevant'] as const
+
+/**
+ * 선택지 갈래에 있지만 **은행 채점(bank_grade_item)만** 받는 유형 — 일반 채점 grade_dcp_item 은 모른다('Unknown type').
+ * 그래서 parseItem(처방 · 공장 연습)은 버리고 parseBankItem 만 받는다. dcp-grade-records.integration 의 grade_dcp_item 대조에서도 뺀다.
+ */
+export const BANK_GRADED_ONLY_CHOICE_TYPES: readonly ChoiceDcpType[] = ['order_choice', 'refer']
+export const isBankGradedOnlyType = (type: unknown): boolean =>
+  typeof type === 'string' && (BANK_GRADED_ONLY_CHOICE_TYPES as readonly string[]).includes(type)
+export type BankChoiceDcpType = (typeof BANK_CHOICE_DCP_TYPES)[number]
+export function isBankChoiceDcpType(type: unknown): type is BankChoiceDcpType {
+  return typeof type === 'string' && (BANK_CHOICE_DCP_TYPES as readonly string[]).includes(type)
+}
 
 /** 학습자가 실제로 푸는 유형 전체. */
 export const PLAYABLE_DCP_TYPES = [...CORE_DCP_TYPES, ...CHOICE_DCP_TYPES] as const

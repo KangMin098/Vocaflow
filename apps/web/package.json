@@ -46,6 +46,7 @@
     "@tanstack/react-virtual": "^3.13.24",
     "@vocaflow/design-tokens": "workspace:*",
     "@vocaflow/library-pipeline": "workspace:*",
+    "@vocaflow/lineart": "workspace:*",
     "@vocaflow/types": "workspace:*",
     "@vocaflow/ui-shared": "workspace:*",
     "@vocaflow/vcb-curate-core": "workspace:*",

@@ -17,6 +17,7 @@ import { track } from '@/lib/analytics/client'
 import { RECENT_FROM } from '@/lib/csat/trap-atlas'
 import { EMPTY_SELECTION, finderItemHref } from '@/lib/csat/item-finder'
 import { ItemFinderDialog } from '../browse/ItemFinderDialog'
+import { GoalEntryRailLink } from './GoalEntry'
 
 import styles from '../space/space.module.css'
 
@@ -38,7 +39,7 @@ export const PERSONAL_LINKS = [
   { place: 'continue', href: '/csat?view=continue', label: '이어서 · 복습', Icon: History },
   { place: 'record', href: '/csat/record', label: '내 기록', Icon: BookMarked },
   { place: 'diagnosis', href: '/csat/diagnosis', label: '내 진단', Icon: Stethoscope },
-  { place: 'formulas', href: '/csat/formulas', label: '내 공식', Icon: NotebookPen },
+  { place: 'formulas', href: '/csat/formulas', label: '내 기준', Icon: NotebookPen },
   { place: 'practice', href: '/csat/practice', label: '연습 · 주장과 근거', Icon: FlaskConical },
   // 기존 3문항 해부 흐름 — 「처음이라면」은 시작 묶음(/csat 의 오늘 할 일)으로 옮겼고 해부는 메뉴로 남긴다(2026-11-14)
   { place: 'dissect', href: '/csat/dissect', label: '기출 해부', Icon: Sparkles },
@@ -130,6 +131,8 @@ export function CsatRail({
             <item.Icon size={15} aria-hidden="true" />{item.label}
             {item.place === 'continue' && dueCount ? <span className={styles.railCount} title="이어서 · 복습할 것">{n(dueCount)}</span> : null}
           </Link>)}
+          {/* 학습지도 v5 「목표까지」 — 엔진 스위치가 켜졌을 때만(꺼지면 null · S45) */}
+          <GoalEntryRailLink />
         </div>
         <div className={styles.railFooter}>
           <Link className={styles.railStart} href="/csat#csat-today" data-testid="home-start" onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'start', from: place === 'home' ? 'home' : 'rail' } })}><Sparkles size={14} aria-hidden="true" />처음이라면 여기서 시작</Link>

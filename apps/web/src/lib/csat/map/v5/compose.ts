@@ -6,11 +6,13 @@
 
 import { cellChanges, cellMap, lumpStatus, recordsForBasis, statusOf, trackRecords, type CellChange, type CellMap, type LearnerRecord, type LumpStatus, type Track } from './cells'
 import { examAnchors, outlook, replanProposals, type CheckResult, type Outlook, type Proposal } from './check'
-import { BASES, gradeOfScore, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
+import { BASES, gradeOfScore, parseCell, REACH_WINDOW_EXAMS, scoreTarget, STABLE_MIN_ITEMS, WINDOW_EXAMS, type Basis, type CellId, type Grade } from './definition'
+import type { EditionNote } from './edition'
 import type { ItemExplanation } from './explain'
-import { gapOf, type Gap } from './gap'
-import { guidanceFor, judgeCheckpoint, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
+import { gapOf, type Gap, type ReachCheck } from './gap'
+import { guidanceFor, judgeCheckWindow, recommendExams, type ExamInfo, type Guidance, type Recommendation } from './input-only'
 import { allocate, BASELINE, METHODS, planLines, productPickOf, weeklyProgress, type Allocation, type MethodId, type PlanChoice, type PlanLine, type WeekSlot } from './plan'
+import { stallOf, type Stall } from './stall'
 
 export interface ComposeInput {
   asOf: string
@@ -21,7 +23,7 @@ export interface ComposeInput {
   goal: { targetGrade: Grade | null; targetDate: string | null; weeklyMinutes: number | null; versionId?: number | null } | null
   records: LearnerRecord[]
   /** 실제 시험 점수(응답지 채점 또는 점수만 넣은 기록) — 「지금 몇 등급」 은 이것으로만 말한다 */
-  scores: { takenAt: string; total: number | null; grade: Grade | null; source: 'sheet' | 'score_only' }[]
+  scores: { takenAt: string; total: number | null; grade: Grade | null; source: 'sheet' | 'score_only'; /** 응답지 회차 id — 연속 판정에서 같은 회차를 한 번만 센다(F 17단계) */ examId?: string }[]
   choices: PlanChoice[]
   dailyBasics: boolean
   /** 계획을 처음 세운 실제 시점(주차의 기준) — 없으면 asOf(아직 저장한 계획이 없다) */
@@ -42,13 +44,22 @@ export interface ComposeInput {
   takenExamIds: string[]
   /** 학습자가 표시한 「한 것」 — 계획 줄 × 주차(가장 늦은 표시가 지금 값 · 입력 순서대로) */
   done: { cell: CellId; week: number; done: boolean }[]
-  /** 이미 학습자가 고른 점검(칸 × 점검 기준일) — 다시 묻지 않는다 */
-  decided: { cell: CellId; dueOn: string }[]
+  /**
+   * 이미 학습자가 고른 점검(칸 × 점검 기준일) — 다시 묻지 않는다.
+   * outcome · at(고른 시각)이 있으면 그 칸의 「마지막 칸 판정」 을 안다(filled · not_filled 만) — 누적 창이 그 뒤로 이어 모은다(v5-canon-1.13)
+   */
+  decided: { cell: CellId; dueOn: string; outcome?: string | null; at?: string | null }[]
   /**
    * 품목을 놓은 줄에서 마친 꼭지(S25 · F1 §3 K4) — 그 줄의 칸 · 마친 시각. **진행률에만 쓴다**(칸 상태 · 판정 · 점검은 응답지로만).
    * 품목을 놓은 줄은 「한 것 표시」 대신 이것으로 그 주에 한 것을 센다(주당 꼭지 수를 다 마치면 그 줄을 한 것으로 본다)
    */
   lessonsDone?: { cell: CellId; at: string }[]
+  /** 도달 최소선 규칙(LONG_B 3단계 · 스위치 CSAT_MAP_REACH_RULE 뒤 · 없으면 now = 정본 그대로) */
+  reachRule?: 'now' | 'few_full' | 'long_window' | 'judgeable' | 'judgeable2' | 'judgeable3'
+  /** 전망 중간 신호(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL) — true 일 때만 view.stall 을 센다 */
+  outlookStall?: boolean
+  /** 거짓 표시 줄이기 2(스위치 CSAT_MAP_REACH_CONFIRM · 기본 꺼짐) — 도달 표시를 두 기록 연속일 때만 「확정」, 처음은 「한 번 더 확인」(판정값 cellsMet · scoreMet 은 그대로) */
+  reachConfirm?: boolean
 }
 export interface FrozenPlan { savedAt: string; goalVersionId: number | null; lines: PlanLine[]; alloc: Allocation }
 type Json = Record<string, unknown>
@@ -76,7 +87,11 @@ export function frozenPlanOf(row: { lines: unknown; allocation: unknown; goalVer
  * 그 기준의 목표 · 계획은 기준을 그쪽으로 바꾸면 열린다. past = 전에 골랐던 기준(「지난 기준 기록」)
  */
 export interface GradeTrackView { track: Track; map: CellMap; sheets: number; past: boolean; noLevel: number; listening: LumpStatus | null }
-export interface CheckpointView { cell: CellId; dueOn: string; since: string; method: MethodId; result: CheckResult & { newItems: [number, number] } }
+/**
+ * 2주 점검 한 칸 — 두 층(v5-canon-1.13): execution = 실행 점검(이 주기에 계획한 주 가운데 한 것으로 표시된 주 — 칸 상태 · 판정과 무관) ·
+ * result = 칸 판정(입력한 응답지로만 · 누적 창). window = 판정에 쓴 응답지 수 · 이번 주기에 새로 넣은 응답지 수
+ */
+export interface CheckpointView { cell: CellId; dueOn: string; since: string; method: MethodId; execution: { weeks: number; done: number }; result: CheckResult & { newItems: [number, number]; window?: { sheets: number; fresh: number } } }
 export interface GoalReachView {
   asOf: string
   /** need_sheet = 점수만 넣은 상태 — 응답지를 넣기 전까지 지도는 비어 있다 */
@@ -105,11 +120,18 @@ export interface GoalReachView {
   checkDue: boolean
   anchors: { month: string; label: string }[]
   changes: { since: string | null; cells: CellChange[] }
-  reached: { cellsMet: boolean; scoreMet: boolean | null }
+  /** scoreRule: 점수 조건의 꼴 — 없으면 최근 한 장(정본) · two_in_row = 최근 두 장 연속 목표 이상(S66 · judgeable2) */
+  reached: { cellsMet: boolean; scoreMet: boolean | null; scoreRule?: 'two_in_row' | 'three_in_row'
+    /** reachConfirm 이 켜지고 지금 도달(cellsMet · scoreMet)일 때만 — 바로 앞 기록 시점에도 도달이었으면 confirmed, 아니면 tentative(「도달한 것 같아요 — 한 번 더 확인」) */
+    confirm?: 'tentative' | 'confirmed' }
+  /** 채울 칸이 두 주기째 줄지 않음(S52 · 스위치가 켜졌고 조건이 다 설 때만 · stall.ts) */
+  stall?: Stall
   /** 저장한 계획이 굳어 있는가 — 굳은 계획의 줄 · 주차는 학습자가 고를 때만 바뀐다 */
   planFrozen: boolean
   /** 채울 칸(또는 목표)이 굳은 계획과 달라졌다 — 「계획을 고칠까요?」 를 묻는다. added = 계획에 없는 새 채울 칸 · removed = 계획에 남아 있지만 이제 안정인 칸 */
   planChange: { added: CellId[]; removed: CellId[]; goalChanged: boolean; key: string } | null
+  /** 계획의 교재가 새 판으로 바뀐 것(S49 · 서버가 읽을 때 붙인다 — 없으면 키도 없다) */
+  editions?: EditionNote[]
   /** 다른 기준의 지도(지금 기준이 아닌 기준의 응답지 — 칸 상태만 · 지금 기준과 섞지 않는다) — 없으면 빈 배열 */
   tracks: GradeTrackView[]
   /** 학력평가 듣기 한 덩어리 칸(수능 기준 지도 쪽 — 고3 학력평가의 듣기 1~17번). 평가원 듣기 3과제 칸과 따로 */
@@ -120,6 +142,33 @@ export interface GoalReachView {
 
 const day = (iso: string) => iso.slice(0, 10)
 const DAY = 86_400_000
+
+/** 점수 조건 「두 장 연속 목표 이상」(S66) — 가장 최근 두 기록의 등급이 모두 목표 이상. 기록이 없으면 null(모름) · 하나뿐이면 false(아직 확인 중) */
+export function twoInRowMet(scores: { grade: number | null; total: number | null }[], target: number): boolean | null {
+  return inRowMet(scores, target, 2)
+}
+/** 최근 k 기록 연속 목표 이상(judgeable3 은 k = 3) — 가장 최근 기록이 없으면 null · 모자라면 false */
+/**
+ * 연속 판정에 쓸 기록 — 같은 회차(examId)를 다시 넣은 것은 가장 최근 하나만 남긴다(F 17단계 되물음: 같은 회차를 날짜만 바꿔 세 번 넣으면 「세 번 연속」 이 되던 것).
+ * 회차 id 가 없는 기록(점수만 넣은 것)은 그대로 둔다. 순서는 시각 순 그대로.
+ */
+export function distinctExamScores<T extends { examId?: string }>(scores: readonly T[]): T[] {
+  const lastAt = new Map<string, number>()
+  scores.forEach((s, i) => { if (s.examId) lastAt.set(s.examId, i) })
+  return scores.filter((s, i) => !s.examId || lastAt.get(s.examId) === i)
+}
+export function inRowMet(scores: { grade: number | null; total: number | null }[], target: number, k: number): boolean | null {
+  const g = (s: { grade: number | null; total: number | null } | undefined) => (s ? s.grade ?? (s.total !== null ? gradeOfScore(s.total) : null) : null)
+  if (g(scores.at(-1)) === null) return null
+  for (let i = 1; i <= k; i++) { const v = g(scores.at(-i)); if (v === null || v > target) return false }
+  return true
+}
+
+/** 거짓 표시 줄이기 2 — 지금 도달이면 앞 기록 시점의 도달 여부로 확정 · 한 번 더 확인을 붙인다(prevReached 가 null 이면 스위치 꺼짐 = 그대로) */
+export function withConfirm(r: GoalReachView['reached'], prevReached: (() => boolean) | null): GoalReachView['reached'] {
+  if (!prevReached || !(r.cellsMet && r.scoreMet === true)) return r
+  return { ...r, confirm: prevReached() ? 'confirmed' : 'tentative' }
+}
 
 export function composeGoalReach(input: ComposeInput): GoalReachView {
   const { asOf, goal } = input
@@ -149,8 +198,16 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const anchors = examAnchors(asOf, goal.targetDate, basis, input.exams)
   if (sheets.length === 0 && scores.length === 0) return { ...empty, anchors, stage: 'need_record' }
 
-  const gap = gapOf(map, target, currentGrade, basis)
+  const rule = input.reachRule ?? 'now'
+  const reachAt = (m: CellMap, at: string): ReachCheck => (rule === 'few_full' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS } : rule === 'long_window' ? { longMap: cellMap(records, at, REACH_WINDOW_EXAMS) } : rule === 'judgeable3' ? { fewAny: true, skipBelow: STABLE_MIN_ITEMS } : rule === 'judgeable' || rule === 'judgeable2' ? { fewFull: true, windowFull: m.window.records >= WINDOW_EXAMS, longMap: cellMap(records, at, REACH_WINDOW_EXAMS), skipUnjudgeable: true } : {})
+  const gap = gapOf(map, target, currentGrade, basis, reachAt(map, asOf))
   const gapCells = gap.order.map((g) => g.cell)
+  const reachedOf = (cellsMet: boolean, sc: typeof scores): GoalReachView['reached'] => {
+    const last1 = sc.at(-1), g1 = last1 ? last1.grade ?? (last1.total !== null ? gradeOfScore(last1.total) : null) : null
+    return rule === 'judgeable3' ? { cellsMet, scoreMet: inRowMet(distinctExamScores(sc), target, 3), scoreRule: 'three_in_row' as const }
+      : rule === 'judgeable2' ? { cellsMet, scoreMet: twoInRowMet(distinctExamScores(sc), target), scoreRule: 'two_in_row' as const }
+      : { cellsMet, scoreMet: g1 === null ? null : g1 <= target }
+  }
   const recommend = recommendExams(input.exams, input.takenExamIds, gapCells, 5, basis)
   // 점수만 넣은 학습자 — 지도는 비어 있다. 기출 한 회를 풀고 응답지를 넣으라고 안내하고 회차를 추천한다
   if (sheets.length === 0) return { ...empty, anchors, gap, recommend, stage: 'need_sheet' }
@@ -213,8 +270,10 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const prev = alloc.weeks.find((w) => w.week === weekNow - 1)
   const lastWeekRate = prev && input.planAsOf && prev.cells.length ? prev.cells.filter((cell) => doneNow.get(`${prev.week}|${cell}`) === true).length / prev.cells.length : null
 
-  // 2주 점검 — 주기가 끝난 칸. 판정은 그 칸의 주기가 시작된 뒤에 입력된 응답지의 해당 칸 문항으로만
+  // 2주 점검 — 주기가 끝난 칸. 두 층(v5-canon-1.13): 실행 점검(계획한 주 · 한 것) + 칸 판정(입력한 응답지 · 누적 창)
   const decided = new Set(input.decided.map((d) => `${d.cell}|${d.dueOn}`))
+  const lastJudged = new Map<string, string>()
+  for (const d of input.decided) if ((d.outcome === 'filled' || d.outcome === 'not_filled') && d.at && (!lastJudged.has(d.cell) || d.at > lastJudged.get(d.cell)!)) lastJudged.set(d.cell, d.at)
   const checkpoints: CheckpointView[] = []
   if (input.planAsOf) for (const w of alloc.weeks) {
     if (w.week >= weekNow) break
@@ -222,12 +281,18 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
       // 이 주기가 시작된 주 — 앞 주로 거슬러 가되 앞선 주기의 점검 주에서 멈춘다(같은 칸을 다시 계획한 경우)
       let startWeek = w
       for (let p = alloc.weeks.find((x) => x.week === startWeek.week - 1); p && p.cells.includes(cell) && !p.checkDue.includes(cell); p = alloc.weeks.find((x) => x.week === startWeek.week - 1)) startWeek = p
-      const since = `${startWeek.startsOn}T00:00:00.000Z`
+      // 계획을 세운 날까지 본 응답지는 그 계획의 근거라 점검에 넣지 않는다(작업 F S-4 · v5-canon-1.12) — 주기 시작과 「계획한 날 다음 날」 가운데 늦은 쪽부터 센다
+      const cycleStart = `${startWeek.startsOn}T00:00:00.000Z`
+      const afterPlan = new Date(Date.parse(`${day(input.planAsOf)}T00:00:00.000Z`) + DAY).toISOString()
+      const since = afterPlan > cycleStart ? afterPlan : cycleStart
       const dueOn = new Date(Date.parse(`${w.startsOn}T00:00:00Z`) + 7 * DAY).toISOString().slice(0, 10)
       if (decided.has(`${cell}|${dueOn}`)) continue
       const method = lines.find((l) => l.cell === cell)?.method ?? 'basic'
-      const result = judgeCheckpoint({ cell, since, asOf, records, before: statusOf(cellMap(records, new Date(Date.parse(since) - 1).toISOString()), cell), after: statusOf(map, cell), method, methodHistory: input.methodHistory[cell] ?? [] })
-      checkpoints.push({ cell, dueOn, since, method, result })
+      const result = judgeCheckWindow({ cell, since, lastJudgedAt: lastJudged.get(cell) ?? null, asOf, records, before: statusOf(cellMap(records, new Date(Date.parse(since) - 1).toISOString()), cell), after: statusOf(map, cell), method, methodHistory: input.methodHistory[cell] ?? [] })
+      // 실행 점검 — 이 주기(startWeek ~ w)에 그 칸을 계획한 주 가운데 한 것으로 표시된 주(교재 줄은 그 주의 꼭지를 다 마친 주)
+      const cycleWeeks = alloc.weeks.filter((x) => x.week >= startWeek.week && x.week <= w.week && x.cells.includes(cell))
+      const execution = { weeks: cycleWeeks.length, done: cycleWeeks.filter((x) => doneNow.get(`${x.week}|${cell}`) === true).length }
+      checkpoints.push({ cell, dueOn, since, method, execution, result })
     }
   }
   const judged = checkpoints.filter((c) => c.result.outcome === 'filled' || c.result.outcome === 'not_filled')
@@ -238,6 +303,9 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const lastSheet = ordered.at(-1)
   const changes = lastSheet && ordered.length > 1 ? { since: lastSheet.takenAt, cells: cellChanges(cellMap(records, new Date(Date.parse(lastSheet.takenAt) - 1).toISOString()), map) } : { since: null, cells: [] }
   // 채울 칸이 굳은 계획과 달라졌는가 — 알리기만 하고, 계획은 학습자가 고를 때만 다시 만든다. 「그대로 두기」 를 고른 주 · 채울 칸 조합은 다시 묻지 않는다
+  // 전망 중간 신호(S52) — 주기 경계마다 그때까지의 응답지 · 점수로 채울 칸을 다시 센다(스위치가 켜졌을 때만)
+  const gradeAt = (at: string) => { const s = scores.filter((x) => Date.parse(x.takenAt) <= Date.parse(at)).at(-1); return s ? (s.grade ?? (s.total !== null ? gradeOfScore(s.total) : null)) : null }
+  const stall = input.outlookStall ? stallOf({ planAsOf: input.planAsOf, asOf, sheetTimes: sheets.map((r) => r.takenAt), scores: scores.map((s) => ({ takenAt: s.takenAt, grade: s.grade ?? (s.total !== null ? gradeOfScore(s.total) : null) })), targetGrade: target, countAt: (at) => { const m = cellMap(records, at); return gapOf(m, target, gradeAt(at), basis, reachAt(m, at)).order.length } }) : null
   let planChange: GoalReachView['planChange'] = null
   if (frozen && !input.draft) {
     const ahead = aheadOf(frozen), known = new Set(frozen.lines.filter(openIn(frozen, ahead)).map((l) => l.cell))
@@ -254,6 +322,20 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     guidance: gap.order.map((g) => ({ ...guidanceFor(g.cell, g.status, records, asOf), itemExplanations: exps.filter((e) => e.cell === g.cell) })),
     lines, alloc, progress, outlook: view, replan: replanProposals(alloc, lastWeekRate),
     recommend, checkpoints, checkDue: checkpoints.length > 0, anchors, changes,
-    reached: { cellsMet: gap.minimumMet, scoreMet: current.grade === null ? null : current.grade <= target },
+    reached: withConfirm(reachedOf(gap.minimumMet, scores), input.reachConfirm ? () => {
+      // 가장 최근 응답지 · 점수 기록을 넣기 바로 전 — 그 앞의 모든 기록(연습 기록 포함)으로 같은 판정을 다시 한다
+      const times = [...sheets.map((r) => r.takenAt), ...scores.map((x) => x.takenAt)].map((t) => Date.parse(t))
+      if (times.length < 2) return false
+      const prev = Math.max(...times) - 1, at = new Date(prev).toISOString()
+      const prevScores = scores.filter((x) => Date.parse(x.takenAt) <= prev), pl = prevScores.at(-1)
+      const pm = cellMap(records, at)
+      const pg = gapOf(pm, target, pl ? pl.grade ?? (pl.total !== null ? gradeOfScore(pl.total) : null) : null, basis, reachAt(pm, at))
+      const r = reachedOf(pg.minimumMet, prevScores)
+      return r.cellsMet && r.scoreMet === true
+    } : null),
+    ...(stall ? { stall } : {}),
   }
 }
+
+/** 2주 점검에서 모으는 중이고 「같은 방법으로 이어 가기」(keep_basic)를 내는 칸(S46) — 「한꺼번에 이어 가기」 의 대상. 화면 · 서버가 같은 규칙을 쓴다 */
+export const keepAllOf = (view: Pick<GoalReachView, 'checkpoints'>) => view.checkpoints.filter((c) => c.result.outcome === 'collecting' && c.result.proposals.some((p) => p.kind === 'keep_basic'))

@@ -6,7 +6,7 @@ import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { bulkFillSays, bulkMismatch, draftWorthKeeping, earliestTakenDate, parseAnswerString, readSheetDraft, SHIFT_ASK, tooEarlySays } from '../sheet-input'
+import { bulkFillSays, bulkMismatch, draftWorthKeeping, earliestTakenDate, parseAnswerString, readSheetDraft, SHIFT_ASK, tooEarlySays, tooLateSays } from '../sheet-input'
 
 describe('숫자열을 답으로', () => {
   it('붙여 쓴 것 · 띄어 쓴 것 · 쉼표 · 줄바꿈을 같은 답으로 읽는다', () => {
@@ -99,6 +99,14 @@ describe('자리가 밀린 응답지 · 시험 날짜 · 넣던 답 되살리기
     expect(src).not.toContain('min={earliestTakenDate')
     expect(src).toContain("const early = tooEarlySays(examId, takenAt, exams.find((x) => x.id === examId)?.label)")
   })
+  it('오늘보다 뒤 날짜는 저장 전에 까닭을 말한다(작업 F · E2E-B-3) — 오늘은 서울 날짜 · 시각은 부르는 쪽이 준다', () => {
+    const now = '2026-11-17T16:30:00.000Z' // 서울 11월 18일 01:30
+    expect(tooLateSays('2026-11-19', now)).toBe('본 날짜(2026년 11월 19일)가 오늘보다 뒤예요. 시험을 실제로 본 날을 넣어 주세요.')
+    expect([tooLateSays('2026-11-18', now), tooLateSays('2026-11-01', now), tooLateSays('', now), tooLateSays('2026-11-19', '엉뚱')]).toEqual([null, null, null, null])
+    // 저장 전 확인(서버)이 실제 오늘로 본다 — 점수만 넣기와 같다
+    expect(fs.readFileSync(path.resolve(__dirname, '../server.ts'), 'utf8')).toContain('const late = now ? tooLateSays(b.takenAt, now.toISOString()) : null')
+    expect(fs.readFileSync(path.resolve(__dirname, '../../../../../app/api/csat/goal-reach/route.ts'), 'utf8')).toContain('precheckSheet(ctx.db, ctx.userId, body, new Date())')
+  })
   it('넣던 응답지 — 이 탭에만 잠깐 두고, 꼴이 맞지 않거나 다른 기준의 것은 버린다', () => {
     const d = { basis: 'kice3', examId: '2025', scope: 'full', takenAt: '2026-11-01', takenTime: '', choices: { 1: 3, 2: null, 3: 9, 99: 1 }, marks: { 1: 'guess' }, seen: {}, marksAsked: true, finished: 'yes', through: '', reportScore: '', reportGrade: '', bulkRead: 44 }
     const back = readSheetDraft(JSON.stringify(d), 'kice3')!
@@ -109,7 +117,7 @@ describe('자리가 밀린 응답지 · 시험 날짜 · 넣던 답 되살리기
     expect([draftWorthKeeping({ examId: '', choices: {} }), draftWorthKeeping({ examId: '', choices: { 5: 2 } }), draftWorthKeeping({ examId: '2025', choices: {} })]).toEqual([false, true, true])
     // 서버에는 저장 전까지 보내지 않는다(브라우저 저장소만) · 저장되면 지운다
     expect(src).toContain('window.sessionStorage.setItem(SHEET_DRAFT_KEY, JSON.stringify(d))')
-    expect(src).toMatch(/dropDraft\(\)\s*\n\s*reload\(\)/)
+    expect(src).toMatch(/dropDraft\(\)\s*\n\s*reload\('rec-h'\)/) // B-W19 — 저장 뒤 시험 기록 제목으로
     expect(src).toContain('data-testid="sheet-restored"')
   })
   it('「절반 이상 맞히는 중」 — 규칙(흔들림 ≥ 0.50)과 같은 말', () => {

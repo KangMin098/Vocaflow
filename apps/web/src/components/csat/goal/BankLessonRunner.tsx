@@ -7,6 +7,7 @@
 //   · 여기서 맞힌 것은 칸 상태 · 판정에 들어가지 않는다 — 완료 화면도 그렇게 말한다.
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
@@ -23,9 +24,25 @@ async function send(body: Record<string, unknown>): Promise<{ ok: boolean; json:
   return { ok: res.ok, json, status: res.status }
 }
 
-export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow; items: DcpItem[]; dropped: number }) {
+/** 꼭지를 마친 뒤 서버가 알려 준 다음 꼭지 — undefined = 모름(읽지 못함 · 교재 번호 없음) · null = 이 교재를 모두 마침 */
+export type NextLesson = { productId: string; lessonId: string; unitNo: number; lessonNo: number } | null | undefined
+export const nextLessonOfJson = (j: Record<string, unknown> | null): NextLesson => {
+  if (!j || !('next' in j)) return undefined
+  const n = j.next as Record<string, unknown> | null
+  if (n === null) return null
+  return n && typeof n.productId === 'string' && typeof n.lessonId === 'string' && typeof n.unitNo === 'number' && typeof n.lessonNo === 'number' ? { productId: n.productId, lessonId: n.lessonId, unitNo: n.unitNo, lessonNo: n.lessonNo } : undefined
+}
+/** 마친 뒤 「다음 꼭지 풀기」 자리(17:35 ⑤) — 다음 꼭지가 있으면 단추, 다 마쳤으면 그 말, 모르면 아무것도 */
+export function NextLessonLink({ next }: { next: NextLesson }) {
+  if (next === undefined) return null
+  if (next === null) return <p className="mt-2" data-testid="bank-lesson-all-done">이 교재의 꼭지를 모두 마쳤어요. 학습지도의 계획 표에서 이 칸의 다음 할 것을 골라요.</p>
+  return <Link href={`/csat/goal/lesson/${next.productId}/${next.lessonId}`} className="mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-next">다음 꼭지 풀기 — {next.unitNo}단원 {next.lessonNo}꼭지</Link>
+}
+
+export function BankLessonRunner({ lesson, items, dropped, productId }: { lesson: LessonRow; items: DcpItem[]; dropped: number; productId?: string }) {
   const [started, setStarted] = useState<Started>('starting')
   const [finish, setFinish] = useState<'none' | 'saving' | 'saved' | 'failed'>('none')
+  const [next, setNext] = useState<NextLesson>(undefined)
   const graded = useRef(new Set<string>())
   const sawExplanation = useRef(false)
 
@@ -44,13 +61,14 @@ export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow
   const saveFinish = useCallback(async () => {
     setFinish('saving')
     try {
-      const r = await send({ action: 'lesson_finish', lessonId: lesson.lessonId, explanationOpened: sawExplanation.current })
+      const r = await send({ action: 'lesson_finish', lessonId: lesson.lessonId, explanationOpened: sawExplanation.current, ...(productId ? { productId } : {}) })
+      if (r.ok) setNext(nextLessonOfJson(r.json))
       setFinish(r.ok ? 'saved' : 'failed')
       if (r.ok) track({ name: 'csat_goal_bank_lesson_finished', props: { questions: items.length, explanation_opened: sawExplanation.current } })
     } catch {
       setFinish('failed')
     }
-  }, [lesson.lessonId, items.length])
+  }, [lesson.lessonId, items.length, productId])
 
   const grade = useCallback(async (itemId: string, answer: Record<string, unknown>): Promise<DcpGradeResult> => {
     let r: Awaited<ReturnType<typeof send>>
@@ -76,28 +94,32 @@ export function BankLessonRunner({ lesson, items, dropped }: { lesson: LessonRow
 
   const doneCopy = useCallback(({ total, correct }: { total: number; correct: number }) => ({
     title: '이 꼭지를 마쳤어요',
-    body: `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요.`,
+    body: `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요. 다음 꼭지는 학습지도의 「이번 주에 할 것」 에서도 열 수 있어요.`,
   }), [])
 
   return (
     <main className="mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="bank-lesson" data-lesson={lesson.lessonId}>
       <header className="mb-4">
-        <h1 className="text-xl font-semibold">{lesson.unitNo}단원 {lesson.lessonNo}꼭지 — {typeLabel(lesson.itemType)} {items.length}문항</h1>
+        {/* 풀다가도 돌아갈 길(작업 F B-W11) — 중간에 나가면 마친 꼭지로 세지 않는다. 다 풀면 마친 화면의 돌아가기 하나만 남긴다(F 18:40 R8) */}
+        {finish === 'none' && <Link href="/csat/goal" className="mb-2 inline-flex min-h-[44px] items-center text-[var(--t2)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-back">← 학습지도로 돌아가기</Link>}
+        <h1 className="text-xl font-semibold"><span className="sr-only">교재 꼭지 — </span>{lesson.unitNo}단원 {lesson.lessonNo}꼭지 — {typeLabel(lesson.itemType)} {items.length}문항</h1>
         <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-note">약 {lesson.estMinutes}분 · {BANK_NOTE}</p>
+        <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-how">한 문항씩 답을 고르고 「제출」 해요. 문항을 다 풀어야 마친 꼭지로 세요 — 중간에 나가면 다음에 처음부터 풀어요.</p>
         {lesson.done && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-again">이미 마친 꼭지예요. 다시 풀면 풀이 기록은 더해지지만 마친 수는 그대로예요.</p>}
         {dropped > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-dropped">이 꼭지의 문항 {dropped}개는 화면이 그릴 수 없어 뺐어요.</p>}
       </header>
       {started === 'starting' && <p role="status" data-testid="bank-lesson-starting">꼭지를 여는 중이에요…</p>}
       {started === 'failed' && (
         <div role="alert" data-testid="bank-lesson-start-failed">
-          <p>이 꼭지를 시작으로 저장하지 못했어요. 잠시 뒤 다시 해 주세요.</p>
+          <p>이 꼭지를 열지 못했어요(연결이 끊겼을 수 있어요). 「다시 시도」 를 누르거나 위의 「학습지도로 돌아가기」 로 나가요 — 저장된 기록은 그대로예요.</p>
           <button type="button" onClick={() => void start()} className="mt-2 min-h-[44px] rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">다시 시도</button>
         </div>)}
       {started === 'started' && (
-        <DcpPlayer items={items} grade={grade} onGraded={onGraded} backHref="/csat/goal" backCta="학습지도로 돌아가기" doneCopy={doneCopy} />
+        <DcpPlayer regionLabel="교재 꼭지" items={items} grade={grade} onGraded={onGraded} backHref="/csat/goal" backCta="학습지도로 돌아가기" backFresh feedbackFocus doneCopy={doneCopy} />
       )}
       {finish === 'saving' && <p role="status" className="mt-3" data-testid="bank-lesson-finishing">마친 것으로 저장하는 중이에요…</p>}
       {finish === 'saved' && <p role="status" className="mt-3" data-testid="bank-lesson-finished">마친 것으로 저장했어요. 학습지도의 이번 주 꼭지 수에 들어가요.</p>}
+      {finish === 'saved' && <NextLessonLink next={next} />}
       {finish === 'failed' && (
         <div role="alert" className="mt-3" data-testid="bank-lesson-finish-failed">
           <p>마친 것으로 저장하지 못했어요. 푼 답은 저장돼 있어요.</p>

@@ -13,9 +13,10 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { examEmbargoDecision } from '@/lib/csat/embargo-gate'
 
-import { basisGoalOf, basisInfo, basisOfPlanGoal, type BasisInfo, type BasisRow } from './basis'
+import { basisGoalOf, basisInfo, basisOfPlanGoal, limitToKice3, type BasisInfo, type BasisRow } from './basis'
 import type { LearnerRecord, Mark, RecordItem, Track } from './cells'
 import { frozenPlanOf, type FrozenPlan } from './compose'
+import { hakItemLinksOpen, kice3Only } from './engine'
 import { cellId, isBasis, isGrade, isTaskId, levelOfWrongRate, typeMeanLevel, taskOfType, type Basis, type CellId, type Grade, type Level, type TaskId } from './definition'
 import type { PoolItem } from './check'
 import { explanationsOf, type ItemExplanation, type SheetWrong } from './explain'
@@ -58,6 +59,8 @@ export interface SessionView {
   seenBefore: number
   /** 틀린 문항 — 기출분석의 「분석할 문항」 으로 넘긴다 */
   wrong: AnalyzeItem[]
+  /** 전체로 넣은 기록에서 난도 정보가 없어 칸에 세지 않은 듣기 문항 수(독해만 넣은 기록은 0 — 범위가 까닭이다) */
+  listeningUncounted?: number
 }
 export interface ScoreRecordView { id: string; examLabel: string; takenAt: string; enteredAt: string; total: number | null; listening: number | null; reading: number | null; grade: Grade | null }
 export interface GoalView { versionId: number; targetGrade: Grade | null; targetScore: number | null; targetDate: string | null; weeklyMinutes: number | null }
@@ -128,15 +131,44 @@ export async function readByCursor(what: string, page: (after: Row | null) => Pr
 const mapKey = (r: Row) => `${r.item_id}\u0000${r.codebook_rev}`
 const afterMapKey = (a: Row) => `item_id.gt.${quoted(a.item_id)},and(item_id.eq.${quoted(a.item_id)},codebook_rev.gt.${quoted(a.codebook_rev)})`
 
+/**
+ * 저장된 계획 줄에서 학습자가 고른 것(방법 · 분량 · 교재)을 다시 읽는다.
+ *   열린 줄 = 지금 고른 것 그대로.
+ *   S39(v5-canon-1.13 · S38 결과 문서 §4): 주기가 끝나 **닫힌 교재 줄**은, 그 칸에 열린 줄이 없으면 교재와 방법을 잇는다 —
+ *   2주 점검에서 「한 주기 더」 · 「다시 만들기」 를 고르면 주당 1~3꼭지로 다 못 푼 교재가 그 칸의 새 줄에 그대로 놓인다(전에는 기출 줄로 돌아갔다).
+ */
+export function choicesOfSavedLines(lines: Row[]): PlanChoice[] {
+  const toChoice = (l: Row): PlanChoice => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}), ...(l.material === 'bank_product' && productPickOf(l.product) ? { product: productPickOf(l.product)! } : {}) })
+  const out = lines.filter((l) => l.source === 'learner' && l.closed !== true).map(toChoice)
+  const openCells = new Set(lines.filter((l) => l.closed !== true).map((l) => l.cell as string))
+  for (const l of lines) {
+    if (l.closed !== true || l.material !== 'bank_product' || !productPickOf(l.product) || openCells.has(l.cell as string) || out.some((c) => c.cell === l.cell)) continue
+    out.push({ cell: l.cell as CellId, method: l.method as MethodId, included: true, product: productPickOf(l.product)! })
+  }
+  return out
+}
+
 /** 문항 id(`2026#31`) → 칸. 대응표의 최신 행을 쓰고, 단계가 비었으면 유형 평균 */
-export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Promise<{ cells: Map<string, ItemCell>; withPage: Set<string> }> {
+/**
+ * 문항 → 칸 · 「분석할 문항」 링크를 낼 수 있는가(작업 F · R-1).
+ * 링크 = 문항 화면(`/csat/item/[slug]` → `loadCsatItemExplain`)이 실제로 여는 문항 — 학습자 뷰 `csat_items_public` 에 있고(학력평가는 발행 분석이 있을 때만 실린다)
+ * 발행 분석이 있는 문항. 전에는 `csat_items` 의 in_scope · body_ok 만 봐서 학평 도표 문항이 404 로 가고, 본문 판정이 false 인데 화면이 열리는 문항에는 링크가 없었다.
+ * 링크를 못 내면 까닭(noPage)을 하나 붙인다 — 칸 · 계산에는 쓰지 않는다. 보류 시험은 문항 화면이 따로 막는다(지금처럼).
+ */
+export type NoPageReason = 'listening' | 'chart' | 'not_ready'
+export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Promise<{ cells: Map<string, ItemCell>; withPage: Set<string>; noPage: Map<string, NoPageReason> }> {
   const ids = [...new Set(itemIds)]
-  const out = new Map<string, ItemCell>(), withPage = new Set<string>()
-  if (ids.length === 0) return { cells: out, withPage }
+  const out = new Map<string, ItemCell>(), withPage = new Set<string>(), noPage = new Map<string, NoPageReason>()
+  if (ids.length === 0) return { cells: out, withPage, noPage }
   const types = new Map<string, string>()
   for (const part of chunks(ids, 300)) {
     const rows = must(await db.from('csat_items').select('id, type_id, in_scope, body_ok').in('id', part), '문항') as Row[]
-    for (const r of rows) { if (str(r.id) && str(r.type_id)) types.set(r.id as string, r.type_id as string); if (r.in_scope === true && r.body_ok === true) withPage.add(r.id as string) }
+    for (const r of rows) { if (str(r.id) && str(r.type_id)) types.set(r.id as string, r.type_id as string) }
+    const open = new Set((must(await db.from('csat_items_public').select('id').in('id', part), '문항 화면') as Row[]).map((r) => r.id as string))
+    // 발행 분석은 문항마다 판본이 여러 행이다 — 50문항씩 읽어 한 번의 응답 상한(PAGE)에 닿지 않게 하고, 닿으면 멈춘다(capped)
+    const analysed = new Set<string>()
+    for (const few of chunks(part, 50)) for (const r of capped(must(await db.from('csat_item_analyses').select('item_id').in('status', ['published']).in('item_id', few).limit(PAGE), '발행 분석') as Row[], PAGE, '발행 분석')) analysed.add(r.item_id as string)
+    for (const id of part) if (open.has(id) && analysed.has(id)) withPage.add(id)
     const maps = must(await db.from('csat_skeleton_item_map').select('item_id, primary_task, level, section, created_at').in('item_id', part).order('created_at', { ascending: true }), '문항 대응표') as Row[]
     for (const r of maps) {
       const id = r.item_id as string, [examId, no] = id.split('#')
@@ -152,7 +184,8 @@ export async function loadItemCells(db: SupabaseClient, itemIds: string[]): Prom
     const typeId = types.get(id) ?? null, task = taskOfType(typeId), [examId, no] = id.split('#')
     out.set(id, { itemId: id, examId, no: Number(no), task, level: typeMeanLevel(typeId, task), levelFromTypeMean: true, typeId, section: Number(no) <= 17 ? 'listening' : 'reading' })
   }
-  return { cells: out, withPage }
+  for (const id of ids) if (!withPage.has(id)) noPage.set(id, Number(id.split('#')[1]) <= 17 ? 'listening' : types.get(id) === 'R-CHART' ? 'chart' : 'not_ready')
+  return { cells: out, withPage, noPage }
 }
 
 /**
@@ -215,6 +248,8 @@ export async function loadBasisRows(db: SupabaseClient, userId: string): Promise
  * 화면 한 벌(loadGoalReach)의 기준과 같은 규칙이다. 시험 종류는 회차 이름에서만 읽는다(점수 · 정오 칸을 읽지 않는다).
  */
 export async function loadCurrentBasis(db: SupabaseClient, userId: string): Promise<Basis> {
+  // 「고3 · 수능 기준만」(S41)이면 짧은 확인 · 교재도 늘 고3 · 수능 기준 값으로 본다
+  if (kice3Only()) return 'kice3'
   const rows = await loadBasisRows(db, userId)
   const chosen = rows.filter((r) => r.kind === 'choose').at(-1)?.basis
   if (chosen) return chosen
@@ -252,7 +287,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
   }
   const examIds = [...new Set(sessRows.map((s) => s.exam_id as string))]
   for (const part of chunks(examIds, 20)) for (const k of capped(must(await db.from('csat_dx_answer_key').select('exam_id, no, points').in('exam_id', part).limit(PAGE), '배점') as Row[], PAGE, '배점')) points.set(`${k.exam_id}#${k.no}`, k.points as number)
-  const { cells, withPage } = await loadItemCells(db, sessRows.flatMap((s) => Array.from({ length: 45 }, (_, i) => `${s.exam_id}#${i + 1}`)))
+  const { cells, withPage, noPage } = await loadItemCells(db, sessRows.flatMap((s) => Array.from({ length: 45 }, (_, i) => `${s.exam_id}#${i + 1}`)))
   // 학력평가 듣기(1~17번)의 단계 — 문항 · 과제 대응이 없어 그 회차 응답 통계의 오답률 대역으로 붙인다(필요 수준표를 만든 방식 그대로). 통계가 없는 회차는 단계를 모른다(세지 않는다).
   // 통계 값은 단계를 정하는 데만 쓰고 화면으로 보내지 않는다.
   const lumpLevels = new Map<string, Level>()
@@ -295,7 +330,10 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
       rawScore: scope === 'full' ? num(s.raw_score) : null, readingScore, grade: scope === 'full' ? grade(s.grade) : null, marksAsked,
       reportRawScore: num(meta?.report_raw_score), reportGrade: grade(meta?.report_grade), solvedThrough: num(meta?.solved_through),
       answered: mine.filter((r) => r.chosen_option !== null).length, unanswered: Math.max(0, (scope === 'reading' ? 28 : 45) - mine.filter((r) => (scope === 'reading' ? (r.item_no as number) >= 18 : true) && (r.chosen_option !== null || r.confidence === 'timeout')).length), guessed: mine.filter((r) => r.confidence === 'guess').length, timedOut: mine.filter((r) => r.confidence === 'timeout').length, seenBefore: items.filter((i) => i.seenBefore).length,
-      wrong: wrongItemsOf(record, (itemId) => withPage.has(itemId)),
+      // 「고3 · 수능 기준만」(S41) 또는 학평 원문 닫힘(CSAT_HAK_TEXT=0)이면 학력평가 문항 화면으로 가는 링크를 내지 않는다 — 학평 화면 권리 결정 전
+      wrong: !hakItemLinksOpen() && isHakExam(examId) ? wrongItemsOf(record, () => false, () => 'hak_closed') : wrongItemsOf(record, (itemId) => withPage.has(itemId), (itemId) => noPage.get(itemId) ?? 'not_ready'),
+      // 듣기(1~17번) 가운데 난도 정보(응시자 통계 · 대응표 단계)가 없어 칸에 세지 않은 문항 수 — 화면이 「왜 듣기 칸이 비었나」 를 말한다(작업 F · R-3)
+      listeningUncounted: scope === 'full' ? items.filter((i) => Number(i.itemId?.split('#')[1]) <= 17 && (i.lump ? i.lumpLevel == null : i.level == null)).length : 0,
     })
   }
   const checks: SavedCheck[] = capped(must(checkRes, '점검') as Row[], 500, '점검').map((r) => ({
@@ -304,7 +342,8 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     result: r.result && typeof r.result === 'object' ? (r.result as Row) : null, resolvedAt: str(r.resolved_at), createdAt: String(r.created_at),
   }))
   // 지금의 기준 — 고른 것 → 없으면 가장 최근 응답지의 시험 종류. 목표 · 계획 · 점검 · 한 것 표시는 이 기준의 것만 읽는다
-  const basis = basisInfo(basisRows, sessions.map((s) => ({ track: s.track, takenAt: s.takenAt })))
+  const basis0 = basisInfo(basisRows, sessions.map((s) => ({ track: s.track, takenAt: s.takenAt })))
+  const basis = kice3Only() ? limitToKice3(basis0) : basis0
   const now: Basis = basis.current ?? 'kice3'
   const g = (must(goalRes, '목표') as Row[])[0]
   const budget = g?.planning_budget && typeof g.planning_budget === 'object' ? (g.planning_budget as Row) : null
@@ -328,7 +367,7 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
     exams,
     plan: p ? {
       id: p.id as number, createdAt: String(p.created_at), asOf: String(p.as_of), reason: String(p.reason), goalVersionId: num(p.goal_version_id),
-      choices: lines.filter((l) => l.source === 'learner' && l.closed !== true).map((l) => ({ cell: l.cell as CellId, method: l.method as MethodId, itemsPerWeek: num(l.itemsPerWeek) ?? undefined, included: l.included !== false, ...(num(l.priority) !== null ? { priority: num(l.priority)! } : {}), ...(l.material === 'bank_product' && productPickOf(l.product) ? { product: productPickOf(l.product)! } : {}) })),
+      choices: choicesOfSavedLines(lines),
       dailyBasics: alloc?.dailyBasics === true,
       methodHistory: alloc?.methodHistory && typeof alloc.methodHistory === 'object' ? (alloc.methodHistory as Record<string, MethodId[]>) : {},
       frozen: frozenPlanOf({ lines: p.lines, allocation: p.allocation, goalVersionId: num(p.goal_version_id), savedAt: str(alloc?.savedAt) ?? String(p.created_at) }),

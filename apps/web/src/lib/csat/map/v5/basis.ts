@@ -20,6 +20,11 @@ export interface BasisInfo {
   past: Basis[]
 }
 
+/** 「고3 · 수능 기준만」(S41) — 고른 기준 · 제안 · 지난 기준에서 고1 · 고2 를 지운다. 지금 기준은 늘 kice3 */
+export function limitToKice3(info: BasisInfo): BasisInfo {
+  return { current: 'kice3', chosen: info.chosen && info.current === 'kice3', suggested: info.suggested === 'kice3' ? 'kice3' : null, past: [] }
+}
+
 export function basisInfo(rows: readonly BasisRow[], sheets: readonly { track: Basis; takenAt: string }[]): BasisInfo {
   const chosenRows = rows.filter((r) => r.kind === 'choose' && isBasis(r.basis)).sort((a, b) => a.id - b.id)
   const chosen = chosenRows.at(-1)?.basis ?? null

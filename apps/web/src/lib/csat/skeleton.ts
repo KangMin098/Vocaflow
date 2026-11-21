@@ -17,8 +17,9 @@ import path from 'node:path'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { canRevealItem, isItemHeld, type RevealScope } from './embargo-gate'
+import { canRevealItem, isItemHeld, itemRevealDecision, type RevealScope } from './embargo-gate'
 import { HAKPYEONG_ID_PREFIX } from './exam-id'
+import { hakTextOff } from './map/v5/engine'
 import type { AnchorOrigin, SkeletonSentence } from './passage-skeleton'
 
 const DATA_DIR = path.join(process.cwd(), 'src/lib/csat/skeleton-data')
@@ -33,11 +34,15 @@ const DATA_DIR = path.join(process.cwd(), 'src/lib/csat/skeleton-data')
 const HAK_TTL_MS = 5 * 60 * 1000
 let hak: { at: number; exams: Map<string, ExamFile> } | null = null
 let hakLoading: Promise<void> | null = null
+/** 마지막 학평 골격 읽기가 실패했나(지난 값 · 빈 것으로 서 있는 중) — 화면이 「골격 없음」 과 「못 읽음」 을 가른다(E2E-A-2) */
+let hakFailed = false
 
 interface SkeletonRow { item_id: string; exam_id: string; exam_label: string; data: ItemSkeleton }
 
 /** 학습자 로더가 요청 앞머리에서 부른다. 실패하면 학평 골격 없이(평가원만) 선다 — 화면은 골격을 안 그린다 */
 export async function primeLearnerHakpyeongSkeletons(learnerDb: SupabaseClient): Promise<void> {
+  // 학평 원문 닫힘(CSAT_HAK_TEXT=0 · 권리 결정 A 안)이면 학평 골격(근거 인용 = 지문 조각)을 읽지 않는다 — 평가원만 선다
+  if (hakTextOff()) { hak = null; hakFailed = false; return }
   if (hak && Date.now() - hak.at < HAK_TTL_MS) return
   hakLoading ??= (async () => {
     try {
@@ -61,8 +66,10 @@ export async function primeLearnerHakpyeongSkeletons(learnerDb: SupabaseClient):
       }
       for (const f of exams.values()) f.items.sort((a, b) => a.no - b.no)
       hak = { at: Date.now(), exams }
+      hakFailed = false
     } catch {
       // 못 읽으면 지난 값을 그대로 쓴다(없으면 빈 것) — 다음 요청이 다시 읽는다
+      hakFailed = true
       hak = hak ? { ...hak, at: Date.now() - HAK_TTL_MS + 30_000 } : { at: Date.now() - HAK_TTL_MS + 30_000, exams: new Map() }
     } finally {
       hakLoading = null
@@ -210,6 +217,17 @@ export function skeletonExamMeta(): { exam_id: string; label: string; items: num
 export async function loadRevealedSkeleton(itemId: string): Promise<ItemSkeleton | null> {
   if (!(await canRevealItem(itemId))) return null
   return loadItemSkeleton(itemId)
+}
+
+/**
+ * loadRevealedSkeleton + 「못 읽었나」(E2E-A-2 · S38). failed = 공개 판정이 실패했거나(연결 끊김 — fail-closed 로 골격을 내지 않음)
+ * 학평 골격 캐시를 못 읽어 이 문항의 골격이 없는 것. 「이 문항에는 골격이 없다」(failed = false)와 화면이 다른 말을 하게 한다.
+ */
+export async function loadRevealedSkeletonState(itemId: string): Promise<{ skeleton: ItemSkeleton | null; failed: boolean }> {
+  const d = await itemRevealDecision([itemId])
+  if (d.failed || d.held.has(itemId)) return { skeleton: null, failed: d.failed }
+  const skeleton = loadItemSkeleton(itemId)
+  return { skeleton, failed: !skeleton && itemId.startsWith(HAKPYEONG_ID_PREFIX) && hakFailed }
 }
 
 /** 같은 유형의 골격 보유 문항 — 이번 요청의 보류 범위(`loadRevealScope`)에 든 문항을 뺀다 */

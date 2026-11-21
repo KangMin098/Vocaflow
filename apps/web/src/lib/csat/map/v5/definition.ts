@@ -1,13 +1,14 @@
 // apps/web/src/lib/csat/map/v5/definition.ts
 //
-// 학습지도 뼈대 v5 정본(`docs/csat-learner/v5/codebook.md` · v5-canon-1.11)의 1층 정의 — 과제 12 × 난도 단계 D1~D4 · 등급별 필요 수준표.
+// 학습지도 뼈대 v5 정본(`docs/csat-learner/v5/codebook.md` · v5-canon-1.13)의 1층 정의 — 과제 12 × 난도 단계 D1~D4 · 등급별 필요 수준표.
 // 순수 자료. DB · 시계 · 환경을 읽지 않는다. 필요 수준표는 docs 의 grade-requirements-v2.json 사본(requirements.data.json — 테스트가 같은지 확인한다).
 // 경계 · 창 · 문턱은 전부 「다시 맞출 것」(정본 §4)이다 — 여기 상수 한 곳에서만 바꾼다.
 
 import requirementsData from './requirements.data.json'
 import hakData from './requirements.hak.data.json'
+import hakTypeMeanData from './type-mean.hak.data.json'
 
-export const CANON_REV = 'v5-canon-1.11' as const
+export const CANON_REV = 'v5-canon-1.15' as const
 
 /** L0 = 학력평가 듣기(과제 구분 없는 한 덩어리) — 학력평가 기준에서만 칸이 된다. 평가원 듣기 3과제(L1 · L2 · L3)와 섞지 않는다 */
 export type TaskId = 'R5' | 'E2' | 'R1' | 'R6' | 'R3' | 'R2' | 'V2' | 'S2' | 'R4' | 'L1' | 'L2' | 'L3' | 'L0'
@@ -39,8 +40,8 @@ export const TASKS: readonly TaskDef[] = [
   { id: 'L2', section: 'listening', name: '세부 정보 청취', canDo: '금액 · 할 일 · 이유 · 언급 · 그림 · 도표 세부를 듣고 고른다', pointsPerExam: 17.5 },
   { id: 'L3', section: 'listening', name: '관계 · 상황 추론', canDo: '대화 맥락으로 관계 · 상황에 맞는 말을 고른다', pointsPerExam: 12.0 },
 ]
-/** 학력평가 듣기 — 문항 · 유형 · 과제 대응이 없어 「듣기」 한 덩어리로 받는다. 단계는 그 회차 응답 통계 오답률의 대역(필요 수준표를 만든 방식 그대로). 배점은 듣기 17문항 37점 */
-export const HAK_LISTENING: TaskDef = { id: 'L0', section: 'listening', name: '듣기(유형 구분 없음)', canDo: '학력평가 듣기 문항을 듣고 푼다 — 유형을 나눈 자료가 없어 한 덩어리로 본다', pointsPerExam: 37 }
+/** 고1 · 고2 학력평가 듣기 — 이 기준에서는 유형을 나누지 않고(사용자 결정 2026-11-15 · S9 §0-3) 「듣기」 한 덩어리로 받는다. 단계는 그 회차 응답 통계 오답률의 대역(필요 수준표를 만든 방식 그대로). 배점은 듣기 17문항 37점 */
+export const HAK_LISTENING: TaskDef = { id: 'L0', section: 'listening', name: '듣기(유형 구분 없음)', canDo: '학력평가 듣기 문항을 듣고 푼다 — 이 기준에서는 유형을 나누지 않고 한 덩어리로 본다', pointsPerExam: 37 }
 const TASK_BY_ID = new Map([...TASKS, HAK_LISTENING].map((t) => [t.id, t]))
 
 // ── 기준(설계서 §0-보3) — 지도의 기준은 학습자가 고른다(실제 학년에 묶지 않는다). 기준 사이의 환산은 하지 않는다 ──
@@ -85,6 +86,23 @@ export function typeMeanLevel(typeId: string | null | undefined, task: TaskId | 
   return null
 }
 
+/**
+ * 교재 맞춤의 유형 평균(v5-canon-1.15 · S48 · S47 ㉣) — 고1 · 고2 기준은 그 학년 학력평가(2022~2026)의 유형 평균, 고3 · 수능은 평가원 평균(TYPE_TABLE).
+ * **교재가 어느 칸에 붙는지에만 쓴다** — 칸 상태 · 판정 · 문항 단계에는 쓰지 않는다(그쪽은 typeMeanLevel · 응답 통계 그대로).
+ * 그 학년 문항이 HAK_TYPE_MIN_ITEMS 미만이거나 없는 유형(지칭 R-REFER — 2022~ 학평에 단독 지칭 문항이 없다)은 평가원 평균으로 둔다.
+ */
+export const HAK_TYPE_MIN_ITEMS = 10
+const HAK_TYPE_MEAN = (hakTypeMeanData as unknown as { grades: Record<'g1' | 'g2', Record<string, [number, number]>> }).grades
+export function basisTypeMean(typeId: string, basis: Basis): { meanWrong: number; source: 'hak' | 'kice' } | null {
+  const hak = basis === 'kice3' ? undefined : HAK_TYPE_MEAN[basis]?.[typeId]
+  if (hak && hak[1] >= HAK_TYPE_MIN_ITEMS) return { meanWrong: hak[0], source: 'hak' }
+  return TYPE_TABLE[typeId] ? { meanWrong: TYPE_TABLE[typeId].meanWrong, source: 'kice' } : null
+}
+export function basisTypeMeanLevel(typeId: string, basis: Basis): Level | null {
+  const m = basisTypeMean(typeId, basis)
+  return m ? levelOfWrongRate(m.meanWrong) : null
+}
+
 export const cellId = (task: TaskId, level: Level): CellId => `${task}-D${level}`
 export function parseCell(cell: string): { task: TaskId; level: Level } | null {
   const m = /^([A-Z]\d)-D([1-4])$/.exec(cell)
@@ -95,9 +113,13 @@ export function parseCell(cell: string): { task: TaskId; level: Level } | null {
 export const STABLE_RATE = 0.75
 export const SHAKY_RATE = 0.5
 export const MIN_ITEMS = 3
+/** 「안정」 으로 부르는 최소 문항 수(v5-canon-1.14 · S-7) — 3~4문항에서 0.75 이상이면 「안정(문항 적음)」(stable_few) · 채울 칸에 남는다 */
+export const STABLE_MIN_ITEMS = 5
 /** 「최근에 무게」 — 실제 시점 기준 최근 시험 3회 또는 최근 8주(더 많은 기록이 잡히는 쪽) */
 export const WINDOW_EXAMS = 3
 export const WINDOW_DAYS = 56
+/** 도달 최소선을 볼 때만 쓰는 긴 창(제안 · 스위치 CSAT_MAP_REACH_RULE=long_window 뒤) — 회차당 1문항 안팎인 칸도 5문항에 닿게 */
+export const REACH_WINDOW_EXAMS = 6
 
 // ── 필요 수준표(듣기 포함 100점 · 합성 응답지에서 산출 — 정본 §1-3 · §5) ──
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9

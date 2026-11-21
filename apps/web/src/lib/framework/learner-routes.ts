@@ -207,6 +207,9 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
   // 학습지도 v5 「목표까지」 — 엔진 스위치(`CSAT_MAP_ENGINE=v5` · 기본 꺼짐) 뒤에 있다. 꺼져 있으면 `/csat` 으로 돌려보내고,
   // 들어오는 링크를 일부러 달지 않았다(2026-11-15 사용자 결정 · `docs/csat-learner/v5/SWITCH_PLAN.md` §5-1). 그래서 `lab` 이다 — 셸 · 사이트맵에 걸지 않는다.
   // 스위치를 켜고 링크를 달기로 정하면 `screen` 으로 바꾼다(그때 사이트맵에 나온다). 파일은 S6 부터 있었으나 매니페스트에 빠져 있었다(2026-11-15 전체 테스트가 잡음).
+  // 2026-11-18(S45 · §5 #1 ㉡): 기출 홈 · 레일에 「목표까지」 링크를 달았지만 **스위치에 묶었다**(`components/csat/home/GoalEntry.tsx` · 꺼지면 그리지 않는다).
+  // 그래도 `lab` 으로 둔다 — 사이트맵 · 셸은 이 표를 정적으로 읽어 스위치를 모른다. `screen` 이면 스위치가 꺼진 기본 상태에서도
+  // 사이트맵이 이 주소를 팔고, 누르면 `/csat` 으로 튕긴다. 스위치를 기본으로 켜는(사용자) 결정이 나면 그때 `screen` 으로 바꾼다.
   {
     path: '/csat/goal',
     screen: 'csat-goal',
@@ -280,8 +283,8 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
   {
     path: '/csat/formulas',
     screen: 'csat-formulas',
-    label: '내 공식',
-    says: '모은 출제 공식 · 최근 예측 적중률 · 함정 계열 커버리지.',
+    label: '내 기준',
+    says: '담은 기준 · 최근 예측 적중률 · 함정 계열 커버리지.',
     group: 'main',
     kind: 'screen',
     section: '학습 관리',

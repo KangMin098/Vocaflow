@@ -21,7 +21,7 @@ describe('v5 정의', () => {
     const root = path.resolve(__dirname, '../../../../../../../..')
     const doc = JSON.parse(fs.readFileSync(path.join(root, 'docs/csat-learner/v5/grade-requirements-v2.json'), 'utf8'))
     expect(requirementsData).toEqual(doc)
-    expect(CANON_REV).toBe('v5-canon-1.11')
+    expect(CANON_REV).toBe('v5-canon-1.15')
   })
   it('난도 단계 경계 · 유형 평균 규칙 · 여유 판은 딱 맞춘 판 이상', () => {
     expect([0.149, 0.15, 0.349, 0.35, 0.549, 0.55].map(levelOfWrongRate)).toEqual([1, 2, 2, 3, 3, 4])
@@ -41,25 +41,31 @@ describe('v5 정의', () => {
 })
 
 describe('칸 상태', () => {
-  it('경계 — 안정 0.75 이상 / 흔들림 0.50 이상 / 비어 있음 / 자료 부족(3개 미만)', () => {
+  it('경계 — 안정 0.75 이상 · 5문항 이상 / 안정(문항 적음) 3~4문항 / 흔들림 0.50 이상 / 비어 있음 / 자료 부족(3개 미만)', () => {
     expect(stateOf(2, 2)).toBe('insufficient')
-    expect(stateOf(4, 3)).toBe('stable')
+    // v5-canon-1.14 · S-7 — 3/4 · 3/3 · 4/4 는 「안정(문항 적음)」 · 5문항부터 「안정」
+    expect(stateOf(4, 3)).toBe('stable_few')
+    expect(stateOf(3, 3)).toBe('stable_few')
+    expect(stateOf(4, 4)).toBe('stable_few')
+    expect(stateOf(5, 4)).toBe('stable')
+    expect(stateOf(5, 3)).toBe('shaky')
+    expect(stateOf(8, 6)).toBe('stable')
     expect(stateOf(4, 2)).toBe('shaky')
     expect(stateOf(4, 1)).toBe('empty')
     expect(stateOf(3, 0)).toBe('empty')
   })
   it('개수를 함께 돌려준다 · 기록이 없는 칸은 자료 부족 0문항', () => {
     const map = cellMap([rec('a', '2026-10-01', many('R4', 3, 3, 1))], AS_OF)
-    expect(map.cells['R4-D3']).toMatchObject({ n: 4, correct: 3, state: 'stable', records: 1 })
+    expect(map.cells['R4-D3']).toMatchObject({ n: 4, correct: 3, state: 'stable_few', records: 1 })
     expect(statusOf(map, 'R2-D3')).toMatchObject({ n: 0, correct: 0, state: 'insufficient' })
   })
   it('찍음 표시 문항은 맞혔어도 정답으로 세지 않는다 · 못 풂은 틀린 것', () => {
     const items = [item('R3', 2, true), item('R3', 2, true), item('R3', 2, true, { mark: 'guess' }), item('R3', 2, false, { mark: 'timeout' })]
     const c = cellMap([rec('a', '2026-10-01', items)], AS_OF).cells['R3-D2']
     expect(c).toMatchObject({ n: 4, correct: 2, guessed: 1, guessedCorrect: 1, timedOut: 1, state: 'shaky' })
-    // 같은 답을 표시 없이 넣었다면 3/4 = 안정 — 표시가 없으면 칸이 부풀려진다
+    // 같은 답을 표시 없이 넣었다면 3/4 = 안정(문항 적음) — 표시가 없으면 칸이 부풀려진다
     const plain = cellMap([rec('a', '2026-10-01', items.map((i) => ({ ...i, mark: 'none' as Mark })), { marksAsked: false })], AS_OF).cells['R3-D2']
-    expect(plain).toMatchObject({ correct: 3, state: 'stable', marksUnknown: 4 })
+    expect(plain).toMatchObject({ correct: 3, state: 'stable_few', marksUnknown: 4 })
   })
   it('전에 풀어 본 문항과 응답지가 아닌 기록(앱 풀이 · 교재 · 참고 기록)은 칸 상태에 들어가지 않는다', () => {
     const seen = many('E2', 1, 3, 0).map((i) => ({ ...i, seenBefore: true }))

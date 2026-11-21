@@ -10,6 +10,7 @@ import { useRef, useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 
 import type { DcpChoicePayload, DcpInsertPayload, DcpOrderPayload } from '@/lib/learner/dcp'
+import { INSERT_SLOT_LABELS, splitByMarks, type ReferentMark } from '@/lib/learner/dcp-referents'
 import { splitSentence, type DcpUnderlinePayload } from '@/lib/learner/dcp-underline'
 import { PreEvidencePicker } from './PreEvidence'
 
@@ -154,7 +155,10 @@ export function DcpInsertItem({
   const isCurrent = (b: DcpInsertBinding) => sameInsertBinding(b, current.current)
 
   // 슬롯 0..remaining.length (각 문장 앞 + 마지막 뒤)
+  // 원장 길 교재 넣기는 ①~⑤ 다섯 자리만 연다(payload.slots) — 나머지 자리는 버튼 없이 문장만 잇는다
+  const allowed = Array.isArray(payload.slots) && payload.slots.length ? payload.slots.filter((x) => Number.isInteger(x) && x >= 0 && x <= remaining.length) : null
   const slots = Array.from({ length: remaining.length + 1 }, (_, i) => i)
+  const slotLabel = (slot: number) => (allowed ? INSERT_SLOT_LABELS[allowed.indexOf(slot)] ?? null : null)
 
   return (
     <div className="flex flex-col gap-3">
@@ -168,14 +172,17 @@ export function DcpInsertItem({
       <div className="flex flex-col gap-1">
         {slots.map((slot) => (
           <div key={slot} className="flex flex-col gap-1">
-            <SlotButton
-              selected={pos === slot}
-              disabled={submitting}
-              onClick={() => {
-                if (isCurrent(binding)) setPicked({ binding, pos: slot })
-              }}
-              index={slot}
-            />
+            {(!allowed || allowed.includes(slot)) && (
+              <SlotButton
+                selected={pos === slot}
+                disabled={submitting}
+                onClick={() => {
+                  if (isCurrent(binding)) setPicked({ binding, pos: slot })
+                }}
+                index={slot}
+                label={slotLabel(slot)}
+              />
+            )}
             {slot < remaining.length && (
               <p className="rounded-[var(--r-sm)] bg-[var(--bg)] px-3 py-2 font-body text-[13px] leading-relaxed text-[var(--t1)] [overflow-wrap:anywhere]">
                 {remaining[slot]}
@@ -251,18 +258,21 @@ function SlotButton({
   disabled,
   onClick,
   index,
+  label = null,
 }: {
   selected: boolean
   disabled: boolean
   onClick: () => void
   index: number
+  /** 시험지 자리 번호(①~⑤) — 있으면 버튼에 함께 보인다 */
+  label?: string | null
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={`${index + 1}번째 위치에 삽입`}
+      aria-label={label ? `${label} 자리에 삽입` : `${index + 1}번째 위치에 삽입`}
       aria-pressed={selected}
       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--r-sm)] border border-dashed px-3 font-display text-[12px] font-[700] transition-all duration-[var(--dur-normal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] disabled:opacity-50"
       style={
@@ -271,6 +281,7 @@ function SlotButton({
           : { borderColor: 'var(--bd)', background: 'transparent', color: 'var(--t3)' }
       }
     >
+      {label && <span aria-hidden>{label}</span>}
       {selected ? '여기에 삽입 ✓' : '↳ 여기'}
     </button>
   )
@@ -309,7 +320,7 @@ export function DcpChoiceItem({
     <div className="flex flex-col gap-3">
       <p className="font-display text-[13.5px] font-[700] leading-relaxed text-[var(--t1)]">{stemKo}</p>
 
-      <PassageBody passage={passage} underline={underline} />
+      <PassageBody passage={passage} underline={underline} marks={payload.marks ?? null} />
 
       {/* 요약 유형의 (A)…(B) 문장 — 지문과 선택지를 잇는 다리라 사이에 둔다. */}
       {summarySentence && (
@@ -318,12 +329,14 @@ export function DcpChoiceItem({
         </p>
       )}
 
+      {/* radiogroup 안의 li 는 목록 항목이 아니다 — li 에 role="none" 을 주어 radio 를 radiogroup 이 바로 갖게 한다(axe listitem · LONG_B 4단계) */}
+
       <ol className="flex flex-col gap-2" role="radiogroup" aria-label="선택지">
         {choices.map((choice, i) => {
           const no = i + 1
           const selected = picked === no
           return (
-            <li key={no}>
+            <li key={no} role="none">
               <button
                 type="button"
                 role="radio"
@@ -378,23 +391,71 @@ export function DcpChoiceItem({
  * ⚠️ 구절이 지문에 **그대로** 있을 때만 자른다. 없으면 밑줄 없이 지문을 그대로 그린다 —
  *   못 찾았다고 지문을 안 그리면 문항이 통째로 사라진다.
  */
-function PassageBody({ passage, underline }: { passage: string; underline: string | null }) {
-  const at = underline ? passage.indexOf(underline) : -1
+function PassageBody({ passage, underline, marks }: { passage: string; underline: string | null; marks: ReferentMark[] | null }) {
+  if (marks) return <ReferentPassage passage={passage} marks={marks} />
+  // 빈 줄은 문단 나눔이다 — 글의 순서(order_choice)의 주어진 글 · (A)(B)(C) 가 한 덩어리로 붙으면 순서를 매길 수 없다.
+  const paragraphs = passageParagraphs(passage)
+  let marked = false
   return (
-    <div className="rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
-      <p className="font-body text-[13px] leading-[1.75] text-[var(--t1)]">
-        {at < 0 || !underline ? (
-          passage
-        ) : (
-          <>
-            {passage.slice(0, at)}
-            <u className="underline decoration-[var(--p)] decoration-2 underline-offset-4">{underline}</u>
-            {passage.slice(at + underline.length)}
-          </>
-        )}
-      </p>
+    <div className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3">
+      {paragraphs.map((para, i) => {
+        const at = !marked && underline ? para.body.indexOf(underline) : -1
+        if (at >= 0) marked = true
+        return (
+          <p key={i} className="font-body text-[13px] leading-[1.75] text-[var(--t1)]">
+            {para.label && <strong className="font-[700]">{para.label} </strong>}
+            {at < 0 || !underline ? (
+              para.body
+            ) : (
+              <>
+                {para.body.slice(0, at)}
+                <u className="underline decoration-[var(--p)] decoration-2 underline-offset-4">{underline}</u>
+                {para.body.slice(at + underline.length)}
+              </>
+            )}
+          </p>
+        )
+      })}
     </div>
   )
+}
+
+/** 지칭 지문 — 지칭어마다 (a)~(e) 와 밑줄(교재 long_reference · dcp-referents). 문단을 넘어 차례로 찾는다 */
+function ReferentPassage({ passage, marks }: { passage: string; marks: ReferentMark[] }) {
+  let k = 0
+  return (
+    <div className="flex flex-col gap-2 rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3" data-testid="referent-passage">
+      {passageParagraphs(passage).map((para, i) => {
+        const { segments, next } = splitByMarks(para.body, marks, k)
+        k = next
+        return (
+          <p key={i} className="font-body text-[13px] leading-[1.75] text-[var(--t1)]">
+            {para.label && <strong className="font-[700]">{para.label} </strong>}
+            {segments.map((seg, j) =>
+              seg.mark ? (
+                <span key={j} className="whitespace-nowrap">
+                  <strong className="font-[700]">{seg.mark.label} </strong>
+                  <u className="underline decoration-[var(--p)] decoration-2 underline-offset-4">{seg.text}</u>
+                </span>
+              ) : (
+                <span key={j}>{seg.text}</span>
+              ),
+            )}
+          </p>
+        )
+      })}
+    </div>
+  )
+}
+
+/** 지문 → 문단(빈 줄로 나눔). 문단 머리의 (A)(B)(C) 는 굵게 그리도록 따로 뗀다. 빈 줄이 없으면 한 문단 그대로 */
+export function passageParagraphs(passage: string): { label: string | null; body: string }[] {
+  const parts = passage.split(/\r?\n\s*\r?\n/).map((x) => x.trim()).filter(Boolean)
+  if (parts.length <= 1) return [{ label: null, body: passage }]
+  return parts.map((x) => {
+    const m = /^(\([A-E]\))\s+([\s\S]*)$/.exec(x)
+    return m ? { label: m[1]!, body: m[2]! } : { label: null, body: x }
+  })
 }
 
 // ── 공용 제출 버튼 ──
@@ -404,7 +465,7 @@ function SubmitButton({ disabled, onClick }: { disabled: boolean; onClick: () =>
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ju)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-45"
+      className="inline-flex min-h-[44px] items-center justify-center rounded-[var(--r-md)] bg-[var(--ju)] px-5 font-display text-[14px] font-[700] text-[var(--on-ju)] shadow-[var(--sh-xs)] transition-all duration-[var(--dur-normal)] hover:bg-[var(--ju-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--t1)] disabled:cursor-not-allowed disabled:opacity-45"
     >
       제출
     </button>
@@ -458,12 +519,14 @@ export function DcpUnderlineChoiceItem({
         ))}
       </p>
 
+      {/* radiogroup 안의 li 는 목록 항목이 아니다 — li 에 role="none" 을 주어 radio 를 radiogroup 이 바로 갖게 한다(axe listitem · LONG_B 4단계) */}
+
       <ol className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="밑줄 친 낱말">
         {underlines.map((u, i) => {
           const no = i + 1
           const selected = picked === no
           return (
-            <li key={no}>
+            <li key={no} role="none">
               <button
                 type="button"
                 role="radio"

@@ -73,11 +73,15 @@ describe('CriterionLine', () => {
     expect(a).toContain('통하는 조건 A')
     expect(a).toContain('안 통하는 조건 B')
     expect(a).toContain('내 기준에 담기')
+    expect(a).not.toContain('criterion-kept-link')
     const b = renderToStaticMarkup(<CriterionLine criterion={{ ...item, source: 'type', label: '이 유형의 기준', whenNot: [] }} kept onKeep={noop} />)
     expect(b).toContain('data-source="type"')
     expect(b).toContain('이 유형의 기준')
     expect(b).not.toContain('안 통하는 조건')
     expect(b).toMatch(/disabled=""[^>]*data-testid="criterion-keep"/)
+    // 담은 뒤 — 담은 기준이 쌓이는 곳(내 기준)으로 가는 링크(E2E-A-1 · 이름은 S39)
+    const link = b.match(/<a[^>]*data-testid="criterion-kept-link"[^>]*>내 기준<\/a>/)?.[0] ?? ''
+    expect(link).toContain('href="/csat/formulas"')
   })
 })
 

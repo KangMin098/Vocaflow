@@ -15,7 +15,7 @@
 //   --changed-only: **지금 판의 판정이 하나도 없는 문항만**(고친 문항 · 아직 안 본 문항). 고치지 못해 held 로 남은 문항을 또 검수받지 않게(revise 는 한 번).
 // 재실행 안전: 읽기만 한다. 앞 회차의 파일은 지우지 않고 `round-NN/` 으로 옮긴다 · 실행 기록(codex-runs.jsonl)은 폴더에 그대로 남는다.
 //
-// 실행: pnpm dlx tsx scripts/textbook/bank-review-export.mjs --run <id> [--size 8] [--changed-only] [--dir <폴더>]
+// 실행: pnpm dlx tsx scripts/textbook/bank-review-export.mjs --run <id> [--size 8] [--changed-only] [--only-articles <글 id JSON>] [--states <상태,…>] [--dir <폴더>]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -25,14 +25,18 @@ import { arg, flag, gate, requireRunId, reviewDigest, selectIn, serviceDb, write
 const RUN = requireRunId()
 const SIZE = Number(arg('size') ?? 8)
 const CHANGED_ONLY = flag('changed-only')
+// --states <상태,…>(S47): 기본 candidate · in_review · held. 원장 판정 전이라 K1 ① 로 rejected 가 된 시험 묶음(넣기 다듬기)을 검수로 재려면 rejected 를 더한다 — 판정 기록만 쌓이고 상태는 판정기가 정한다
+const STATES = String(arg('states') ?? 'candidate,in_review,held').split(',').map((x) => x.trim()).filter(Boolean)
+// --only-articles <글 id 목록 JSON>[,…](S44): 그 글의 문항만 낸다 — 지문 관문(교차)에서 걸린 지문의 문항은 검수에 보내지 않는다(호출 · 토큰을 아낀다)
+const ONLY_ARTICLES = arg('only-articles') ? new Set(String(arg('only-articles')).split(',').filter(Boolean).flatMap((f) => JSON.parse(fs.readFileSync(f, 'utf8')).map(String))) : null
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
 const db = await serviceDb()
 
 const { data: bank, error } = await db
   .from('bank_item')
-  .select('item_id, state, maker_model, maker_session, maker_batch, review_summary')
+  .select('item_id, state, maker_model, maker_session, maker_batch, review_summary, source_article_id')
   .eq('run_id', RUN)
-  .in('state', ['candidate', 'in_review', 'held'])
+  .in('state', STATES)
   .order('item_id')
 if (error) throw new Error('bank_item: ' + error.message)
 if (!bank?.length) {
@@ -52,9 +56,14 @@ if (CHANGED_ONLY) {
 const other = (m) => (String(m).toLowerCase() === 'claude' ? 'codex' : 'claude')
 const tasks = []
 let already = 0
+let notGated = 0
 for (const b of bank) {
   const r = items.get(b.item_id)
   if (!r) continue
+  if (ONLY_ARTICLES && !ONLY_ARTICLES.has(String(b.source_article_id))) {
+    notGated++
+    continue
+  }
   if (CHANGED_ONLY && reviewedNow.has(b.item_id)) {
     already++
     continue
@@ -119,5 +128,6 @@ writeJson(path.join(DIR, 'manifest.json'), {
 })
 console.log(
   `${path.relative(process.cwd(), DIR)} — 문항 ${tasks.length} · 청크 ${n} × 역할 셋(setter 는 blind/ 의 가림판부터)` +
-    (CHANGED_ONLY ? ` · 지금 판의 판정이 이미 있어 뺀 문항 ${already}` : ''),
+    (CHANGED_ONLY ? ` · 지금 판의 판정이 이미 있어 뺀 문항 ${already}` : '') +
+    (ONLY_ARTICLES ? ` · 고른 글 밖이라 뺀 문항 ${notGated}` : ''),
 )

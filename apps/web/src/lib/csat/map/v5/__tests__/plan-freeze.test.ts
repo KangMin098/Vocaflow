@@ -15,8 +15,8 @@ const items = (cell: CellId, right: number, wrong: number, tag = ''): RecordItem
   return [...Array(right).fill(true), ...Array(wrong).fill(false)].map((correct: boolean, i) => ({ itemId: `${tag}${cell}#${20 + i}`, task: p.task as TaskId, level: p.level as Level, correct, mark: 'none', seenBefore: false }))
 }
 const exam = (id: string, day: string, parts: RecordItem[][]): LearnerRecord => ({ id, kind: 'exam', takenAt: `${day}T03:00:00.000Z`, enteredAt: `${day}T12:00:00.000Z`, marksAsked: true, items: parts.flat() })
-/** 3등급 여유 판에서 지정한 칸만 빼고 전부 4문항 중 4 */
-const sheet = (id: string, day: string, weak: [CellId, number, number][]) => exam(id, day, [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 4, 0, id)), ...weak.map(([c, r, w]) => items(c, r, w, id))])
+/** 3등급 여유 판에서 지정한 칸만 빼고 전부 5문항 중 5(1.14 — 안정은 5문항 이상) */
+const sheet = (id: string, day: string, weak: [CellId, number, number][]) => exam(id, day, [...marginCells(3).filter((c) => !weak.some(([w]) => w === c)).map((c) => items(c, 5, 0, id)), ...weak.map(([c, r, w]) => items(c, r, w, id))])
 const at = (day: string) => `${day}T03:00:00.000Z`
 const base = (over: Partial<ComposeInput> = {}): ComposeInput => ({ asOf: at('2026-10-15'), goal: { targetGrade: 3, targetDate: '2026-12-27', weeklyMinutes: 300, versionId: 1 }, records: [], scores: [], choices: [], dailyBasics: false, planAsOf: null, methodHistory: {}, exams: [], takenExamIds: [], done: [], decided: [], ...over })
 /** 저장 — 서버가 하는 것과 같다: 그 시점의 줄과 주차를 그대로 굳힌다 */
@@ -64,7 +64,7 @@ describe('저장한 계획은 굳는다', () => {
     expect(after.outlook!.level).toBe('on_track') // 지난주 2칸 중 2칸 — 채울 칸이 바뀌어도 그대로
     expect(after.alloc!.weeks[0]).toEqual(before.alloc!.weeks[0])
     // 한 것 표시가 없는 지난주는 응답지를 넣어도 「한 것」 이 되지 않는다(줄이 사라져 진행률이 지워지지 않는다)
-    expect(composeGoalReach(planned({ asOf: at('2026-10-24'), records: [first, second] })).outlook!.reasons.join(' ')).toContain('최근 계획한 분량의 0%를 했어요')
+    expect(composeGoalReach(planned({ asOf: at('2026-10-24'), records: [first, second] })).outlook!.reasons.join(' ')).toContain('지난주 계획한 칸의 0%를 마쳤어요')
   })
 })
 
@@ -76,12 +76,12 @@ describe('채울 칸이 바뀌었어요 — 학습자가 고를 때만 다시 �
     expect(v.lines.find((l) => l.cell === 'R3-D2')).toMatchObject({ closed: true }) // 안정이 된 칸은 지난 주의 기록으로만 남는다
     expect(v.alloc!.weeks[0]).toEqual(saved.alloc.weeks[0]) // 지난 1주차는 굳은 그대로
     expect(weekCells(v)).toEqual([[1, ['R3-D2', 'R2-D2'], []], [2, ['R2-D2', 'V2-D2'], ['R2-D2']], [3, ['V2-D2'], ['V2-D2']]])
-    // 고친 판이 다시 굳는다 — 3주차에 봐도 같고, 점검은 주기가 시작된 주부터 센다
+    // 고친 판이 다시 굳는다 — 3주차에 봐도 같고, 점검은 주기가 시작된 주와 「계획한 날 다음 날」 가운데 늦은 쪽부터 센다(v5-canon-1.12 · 계획한 날 10-15 → 10-16)
     const next = freeze(v, now)
     const later = composeGoalReach(planned({ asOf: at('2026-10-31'), records: [first, second], frozen: next }))
     expect(weekCells(later)).toEqual(weekCells(v))
     expect(later.planChange).toBeNull()
-    expect(later.checkpoints.map((c) => [c.cell, c.since.slice(0, 10), c.dueOn])).toEqual([['R2-D2', '2026-10-15', '2026-10-29']])
+    expect(later.checkpoints.map((c) => [c.cell, c.since.slice(0, 10), c.dueOn])).toEqual([['R2-D2', '2026-10-16', '2026-10-29']])
   })
   it('방법 · 분량만 고치면 굳은 줄의 칸은 바뀌지 않는다(새 채울 칸을 몰래 넣지 않는다)', () => {
     const v = composeGoalReach(planned({ asOf: now, records: [first, second], choices: [{ cell: 'R2-D2', itemsPerWeek: 5 }], draft: { mode: 'edit' } }))

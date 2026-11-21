@@ -290,6 +290,7 @@ export function AnalysisTheater({
   sceneNormalized = false,
   inquiry: initialInquiry = null,
   map: initialMap,
+  mapFailed = false,
   itemId,
   backHref,
   backTo = 'home',
@@ -354,6 +355,8 @@ export function AnalysisTheater({
   /** 탐구 데이터(오답 설계 · 원리) — 분석 버전이 같을 때만 서버가 넘긴다 */
   inquiry?: InquiryRecord | null
   map: TheaterMap | null
+  /** 지도를 읽지 못했나(판정 실패 · 연결 끊김) — 판단 먼저가 근거 칸을 말없이 빼지 않고 다시 불러오기를 보인다(E2E-A-2) */
+  mapFailed?: boolean
   /** 문항 id(`2026#31`) — 열람 기록용 */
   itemId: string
   /** 기출분석공간 홈 */
@@ -1874,6 +1877,8 @@ export function AnalysisTheater({
                 onSkip={skipToContrast}
                 onSentence={setJudgeSentence}
                 paperReady={paperStatus === 'ready'}
+                sentencesFailed={mapFailed && !(map?.sentences ?? []).length}
+                givenFirst={typeId === 'R-INSERT'}
               />
             </div>
           ) : null}
@@ -2254,7 +2259,7 @@ export function AnalysisTheater({
                         이 문항 하나에서 얻은 잠정 원리예요. 다른 문항에도 통하는지는 성립 조건이 같을 때만입니다 — 「기출 비교」에서 검수된 사례로 경계를 확인하세요.
                       </p>
                       <button type="button" className={styles.back} onClick={savePrinciple} disabled={principleSaved} data-testid="principle-save">
-                        {principleSaved ? '내 원리에 저장됨' : '이 원리 저장'}
+                        {principleSaved ? '내 기준에 담았어요' : '내 기준에 담기'}
                       </button>
                     </section>
                   ) : null}

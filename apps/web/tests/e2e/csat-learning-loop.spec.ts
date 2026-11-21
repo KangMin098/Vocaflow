@@ -417,7 +417,7 @@ test('12 M4 — 관계 다시 짚기(근거 · 바뀐 성분) · 원리 저장 �
 
   await openScene(p.page, 'principle')
   await p.page.getByTestId('principle-save').click()
-  await expect(p.page.getByTestId('principle-save')).toHaveText('내 원리에 저장됨')
+  await expect(p.page.getByTestId('principle-save')).toHaveText('내 기준에 담았어요')
 
   await openScene(p.page, 'compare')
   await expect(p.page.getByTestId('compare-pairs')).toBeVisible()

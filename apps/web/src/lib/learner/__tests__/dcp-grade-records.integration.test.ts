@@ -22,7 +22,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import { CHOICE_DCP_TYPES } from '../dcp-types'
+import { CHOICE_DCP_TYPES, isBankGradedOnlyType } from '../dcp-types'
 import { fetchVolumePracticeRows } from '@/lib/textbook/practice-rpc'
 import { allowMutatingSharedDbTests } from '@/test/shared-db-test-policy'
 
@@ -187,6 +187,8 @@ describe.skipIf(skip)('grade_dcp_item 이 관측을 남긴다 (integration)', ()
     // `Unknown type` 이 나오면 그 유형은 화면에서 "정답을 맞혀도 오답" 이 된다.
     const broken: string[] = []
     for (const type of CHOICE_DCP_TYPES) {
+      // 은행 채점(bank_grade_item)만 받는 유형(order_choice)은 parseItem 이 버려 일반 연습에 나오지 않는다 — grade_dcp_item 대조 대상이 아니다
+      if (isBankGradedOnlyType(type)) continue
       const item = await pickGradeableItem(type)
       // 재고가 없거나 **채점 가능한 원문이 없는** 유형은 건널 수밖에 없다.
       // (원문 차단은 이 테스트가 재는 것이 아니다 — 그것은 grade-band-is-fit 이 잰다.)

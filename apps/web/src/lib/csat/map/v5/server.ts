@@ -11,16 +11,18 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { examLabelOf } from '@/lib/csat/exam-id'
 
-import { composeGoalReach, type ComposeInput, type GoalReachView } from './compose'
+import { composeGoalReach, keepAllOf, type ComposeInput, type GoalReachView } from './compose'
+import { kice3Only, outlookStallOn, reachConfirmOn, reachRuleOf } from './engine'
 import type { Track } from './cells'
 import { loadShortChecksView, recordCheckMethod } from './check-server'
 import type { ShortChecksView } from './check-view'
-import { sameSheets, tooEarlySays, type SameSheet } from './sheet-input'
+import { sameSheets, tooEarlySays, tooLateSays, type SameSheet } from './sheet-input'
 import { CANON_REV, isBasis, parseCell, scoreTarget, type Basis, type CellId, type Grade } from './definition'
 import { loadGoalReach, type GoalReachData } from './load'
 import { LESSONS_PER_WEEK, levelBelow, methodsForCell, METHODS, type MethodId, type PlanChoice, type PlanLine } from './plan'
-import { bankClient, loadLessonsDone } from './bank-server'
-import { itemTypesForCell, offerFitsCell, offerOf, type BankOffer } from './bank'
+import { bankClient, loadLessonsDone, verifyPick } from './bank-server'
+import { followPlanEditions } from './edition-server'
+import type { EditionNote } from './edition'
 
 export class GoalReachInputError extends Error {}
 /** 닫은 경로를 부르면 내는 오류 — 라우트가 410 으로 답한다 */
@@ -46,7 +48,7 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     scores: [
       // 「지금 몇 등급」 은 이 기준의 시험 점수로만 말한다 — 다른 기준의 응답지와 독해만 넣은 기록은 쓰지 않는다(기준 사이의 환산 없음).
       // 점수만 넣은 기록은 어느 기준의 시험인지 알 수 없어 고3 · 수능 기준에서만 쓴다(지금까지와 같다)
-      ...data.sessions.filter((s) => s.track === basis && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const })),
+      ...data.sessions.filter((s) => s.track === basis && s.scope === 'full').map((s) => ({ takenAt: s.takenAt, total: s.rawScore, grade: s.grade, source: 'sheet' as const, examId: s.examId })),
       ...(basis !== 'kice3' ? [] : data.scoreRecords).map((s) => ({ takenAt: s.takenAt, total: s.total ?? (s.listening !== null && s.reading !== null ? s.listening + s.reading : null), grade: s.grade, source: 'score_only' as const })),
     ],
     choices: override?.choices ?? data.plan?.choices ?? [],
@@ -61,18 +63,36 @@ function inputOf(data: GoalReachData, asOf: string, override?: PlanDraft, lesson
     exams: data.exams,
     takenExamIds: data.sessions.map((s) => s.examId),
     done: data.done,
-    decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn })),
+    decided: data.checks.filter((c) => c.kind === 'biweekly' && c.resolvedAt !== null).map((c) => ({ cell: c.cell, dueOn: c.dueOn, outcome: typeof c.result?.outcome === 'string' ? c.result.outcome : null, at: c.resolvedAt })),
     lessonsDone,
+    // 도달 최소선(LONG_B 3단계 · 스위치 CSAT_MAP_REACH_RULE · 꺼지면 정본 그대로)
+    ...(reachRuleOf() !== 'now' ? { reachRule: reachRuleOf() } : {}),
+    // 전망 중간 신호(S52 · 스위치 CSAT_MAP_OUTLOOK_STALL · 꺼지면 키도 없다)
+    ...(outlookStallOn() ? { outlookStall: true } : {}),
+    // 도달 표시 두 단계(거짓 표시 줄이기 2 · 스위치 CSAT_MAP_REACH_CONFIRM · 꺼지면 키도 없다)
+    ...(reachConfirmOn() ? { reachConfirm: true } : {}),
   }
 }
 
 /** 화면 한 벌 — 응답지 · 점수 기록 · 계획 · 한 것 표시만 읽는다(문항 풀은 읽지 않는다) */
 export async function loadGoalReachView(db: SupabaseClient, userId: string, now: Date, override?: PlanDraft, labels?: Map<string, string>, bank?: SupabaseClient | null): Promise<{ view: GoalReachView; data: GoalReachData }> {
-  const data = await loadGoalReach(db, userId, labels)
+  const data = await withEditions(db, userId, await loadGoalReach(db, userId, labels))
   // 품목을 놓은 줄이 있을 때만 은행의 꼭지 완료를 읽는다(학습자 세션으로) — 진행률에만 들어간다
   const bankLines: PlanLine[] = (data.plan?.frozen.lines ?? []).filter((l) => l.material === 'bank_product' && l.product)
   const lessonsDone = bankLines.length ? await loadLessonsDone(bank === undefined ? await bankClient() : bank, bankLines) : []
-  return { view: composeGoalReach(inputOf(data, now.toISOString(), override, lessonsDone)), data }
+  const view = composeGoalReach(inputOf(data, now.toISOString(), override, lessonsDone))
+  return { view: data.editions?.length ? { ...view, editions: data.editions } : view, data }
+}
+
+/**
+ * 계획의 교재 줄이 닫힌 판이면 새 판으로 잇는다(S49 · edition.ts) — 아직 시작하지 않은 교재만. 하던 판은 그대로 두고 알린다.
+ * 읽을 때만 바꾼다(저장된 계획 행은 그대로 · 학습자가 다음에 저장하면 새 판 id 가 저장된다).
+ */
+async function withEditions(db: SupabaseClient, userId: string, data: GoalReachData): Promise<GoalReachData & { editions?: EditionNote[] }> {
+  if (!data.plan) return data
+  const f = await followPlanEditions(db, userId, { lines: data.plan.frozen.lines, choices: data.plan.choices })
+  if (!f.notes.length) return data
+  return { ...data, plan: { ...data.plan, choices: f.choices, frozen: { ...data.plan.frozen, lines: f.lines } }, editions: f.notes }
 }
 
 async function ownSession(db: SupabaseClient, userId: string, sessionId: unknown): Promise<string> {
@@ -181,11 +201,11 @@ async function insertPlan(db: SupabaseClient, userId: string, now: Date, draft: 
 export async function savePlan(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ planId: number; view: GoalReachView }> {
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
-  const data = await loadGoalReach(db, userId)
+  const data = await withEditions(db, userId, await loadGoalReach(db, userId))
   const rebuild = b.rebuild === true && data.plan !== null
   // 다시 만들 때는 앞서 고른 방법 · 분량은 잇되 순서는 지금의 채울 칸 순서를 따른다
   const choices: PlanChoice[] = rebuild ? data.plan!.choices.map((c) => ({ cell: c.cell, method: c.method, itemsPerWeek: c.itemsPerWeek, included: c.included, ...(c.product ? { product: c.product } : {}) })) : parseChoices(b.choices ?? [])
-  if (!rebuild) await verifyProducts(choices, data.basis.current ?? 'kice3')
+  if (!rebuild) await verifyProducts(choices, data.basis.current ?? 'kice3', data.plan?.choices ?? [], new Set((data.editions ?? []).flatMap((n) => (n.kind === 'kept' ? [n.productId] : []))))
   const dailyBasics = rebuild ? data.plan!.dailyBasics : b.dailyBasics === true
   const before = new Map((data.plan?.choices ?? []).map((c) => [c.cell, c]))
   const log: Log = []
@@ -206,7 +226,7 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
     // 판정(그때 계산된 것)은 기록으로 남긴다. 고른 것은 없다(chosen = null · closedBy = rebuild)
     const pending = (await loadGoalReachView(db, userId, now)).view.checkpoints
     if (pending.length) {
-      const { error } = await db.from('csat_goal_check').insert(pending.map((c) => ({ user_id: userId, plan_id: data.plan!.id, kind: 'biweekly', cell: c.cell, method: c.method, due_on: c.dueOn, items: [], short_of_items: c.result.outcome === 'insufficient', result: { ...c.result, chosen: null, closedBy: 'rebuild' }, resolved_at: now.toISOString() })))
+      const { error } = await db.from('csat_goal_check').insert(pending.map((c) => ({ user_id: userId, plan_id: data.plan!.id, kind: 'biweekly', cell: c.cell, method: c.method, due_on: c.dueOn, items: [], short_of_items: c.result.outcome === 'insufficient' || c.result.outcome === 'collecting', result: { ...c.result, chosen: null, closedBy: 'rebuild' }, resolved_at: now.toISOString() })))
       if (error) throw new Error(`점검 닫기 저장 실패: ${error.message}`)
     }
   }
@@ -214,18 +234,19 @@ export async function savePlan(db: SupabaseClient, userId: string, raw: unknown,
 }
 
 /** 고른 품목이 정말 그 칸에 열린 품목인가 — 은행 함수로 다시 읽어 확인하고 제목을 은행의 것으로 채운다(화면이 보낸 제목은 쓰지 않는다) */
-async function verifyProducts(choices: PlanChoice[], basis: Basis): Promise<void> {
+async function verifyProducts(choices: PlanChoice[], basis: Basis, prior: PlanChoice[], keptClosed: ReadonlySet<string> = new Set()): Promise<void> {
   const picked = choices.filter((c) => c.product)
   if (!picked.length) return
   const db = await bankClient()
   if (!db) throw new GoalReachInputError('교재를 확인하지 못했어요. 잠시 뒤 다시 저장해 주세요')
   for (const c of picked) {
-    const p = parseCell(c.cell)!
-    const { data, error } = await db.rpc('bank_products_for', { p_basis: basis, p_map_task: p.task, p_item_types: itemTypesForCell(c.cell) })
-    if (error) throw new Error(`교재 목록 읽기 실패: ${error.message}`)
-    const offer = (Array.isArray(data) ? data : []).map((r) => offerOf(r as Record<string, unknown>)).find((o): o is BankOffer => o !== null && o.id === c.product!.id && offerFitsCell(o, basis, c.cell))
-    if (!offer) throw new GoalReachInputError('이 칸에서 고를 수 없는 교재예요')
-    c.product = { ...c.product!, title: offer.title }
+    // 규칙 B(S37) — 그 칸에 지금 보이는 교재인지 · 붙는 꼴(fit)은 서버가 다시 낸다. 이미 놓여 있던 교재는 목록에서 밀려도 그대로 둔다
+    const keep = prior.some((p) => p.cell === c.cell && p.product?.id === c.product!.id)
+    // 하던(닫힌) 판을 그대로 둔 줄(S49) — 은행 목록에는 열린 판만 나오므로 앞 계획의 제목 · 붙는 꼴을 그대로 쓴다
+    const before = keep && keptClosed.has(c.product!.id) ? prior.find((p) => p.cell === c.cell && p.product?.id === c.product!.id)?.product : undefined
+    const ok = before ? { title: before.title, fit: before.fit } : await verifyPick(db, basis, c.cell, c.product!.id, keep)
+    if (!ok) throw new GoalReachInputError('이 칸에서 고를 수 없는 교재예요')
+    c.product = { ...c.product!, title: ok.title, ...(ok.fit ? { fit: ok.fit } : {}) }
   }
 }
 
@@ -258,13 +279,16 @@ export async function markDone(db: SupabaseClient, userId: string, raw: unknown,
  * 같은 회차를 **다른 날** 다시 본 것은 날짜가 달라 여기 걸리지 않는다 — 따로 들어간다.
  * 읽는 것: 본인 기록의 id · 넣은 시각 · 본인이 고른 답. 정오 · 점수 칸은 읽지 않는다.
  */
-export async function precheckSheet(db: SupabaseClient, userId: string, raw: unknown): Promise<{ existing: SameSheet[] }> {
+export async function precheckSheet(db: SupabaseClient, userId: string, raw: unknown, now?: Date): Promise<{ existing: SameSheet[] }> {
   const b = obj(raw)
   if (typeof b.examId !== 'string' || b.examId.length < 1 || b.examId.length > 20) throw new GoalReachInputError('시험을 골라 주세요')
   if (typeof b.takenAt !== 'string' || !DATE.test(b.takenAt)) throw new GoalReachInputError('본 날짜를 넣어 주세요')
   // 그 시험이 있기 전 날짜는 받지 않는다(S22) — 까닭을 말한다. 저장은 기존 API 가 하므로 여기(저장 전 확인)에서 막는다
   const early = tooEarlySays(b.examId, b.takenAt, examLabelOf(b.examId))
   if (early) throw new GoalReachInputError(early)
+  // 오늘보다 뒤 날짜도 저장 전에 까닭을 말한다(작업 F · E2E-B-3) — 저장 API 는 「입력 형식이 맞지 않아요」 만 말한다
+  const late = now ? tooLateSays(b.takenAt, now.toISOString()) : null
+  if (late) throw new GoalReachInputError(late)
   const choices = obj(b.choices)
   const { data: sess, error } = await db.from('csat_dx_session').select('id, created_at').eq('user_id', userId).eq('exam_id', b.examId).eq('taken_at', b.takenAt).order('created_at', { ascending: true }).limit(20)
   if (error) throw new Error(`시험 기록 조회 실패: ${error.message}`)
@@ -283,6 +307,7 @@ export async function chooseBasis(db: SupabaseClient, userId: string, raw: unkno
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   if (!isBasis(b.basis)) throw new GoalReachInputError('고를 수 없는 기준이에요')
+  if (kice3Only() && b.basis !== 'kice3') throw new GoalReachInputError('지금은 고3 · 수능 기준만 열려 있어요')
   const { data: prior } = await db.from('csat_goal_basis').select('id').eq('user_id', userId).eq('client_key', b.clientKey).maybeSingle()
   if (prior) return { ok: true }
   const { error } = await db.from('csat_goal_basis').insert({ user_id: userId, basis: b.basis, kind: 'choose', suggested: isBasis(b.suggested) ? b.suggested : null, client_key: b.clientKey })
@@ -295,6 +320,7 @@ export async function saveBasisGoal(db: SupabaseClient, userId: string, raw: unk
   const b = obj(raw)
   if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
   if (b.basis !== 'g1' && b.basis !== 'g2') throw new GoalReachInputError('이 기준의 목표는 여기서 정하지 않아요')
+  if (kice3Only()) throw new GoalReachInputError('지금은 고3 · 수능 기준만 열려 있어요')
   const data = await loadGoalReach(db, userId)
   if (data.basis.current !== b.basis) throw new GoalReachInputError('지금 고른 기준과 달라요. 기준을 먼저 골라 주세요')
   const targetGrade = intIn(b.grade, 1, 9), minutes = intIn(b.weeklyMinutes, 1, 6000)
@@ -358,7 +384,7 @@ export async function chooseAfterCheck(db: SupabaseClient, userId: string, raw: 
   if (!check) throw new GoalReachInputError('지금 고를 점검이 아니에요')
   const chosen = check.result.proposals.find((p) => p.kind === b.kind && (p.method ?? null) === (b.method ?? null)) ?? null
   if (check.result.outcome !== 'filled' && !chosen) throw new GoalReachInputError('제안에 없는 선택이에요')
-  const { error } = await db.from('csat_goal_check').insert({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: check.result.outcome === 'insufficient', result: { ...check.result, chosen: chosen ?? null }, resolved_at: now.toISOString() })
+  const { error } = await db.from('csat_goal_check').insert({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: check.result.outcome === 'insufficient' || check.result.outcome === 'collecting', result: { ...check.result, chosen: chosen ?? null }, resolved_at: now.toISOString() })
   if (error) throw new Error(`점검 결과 저장 실패: ${error.message}`)
   if (!chosen) return { view: (await loadGoalReachView(db, userId, now)).view }
   const history = { ...(data.plan?.methodHistory ?? {}), [check.cell]: [...(data.plan?.methodHistory?.[check.cell] ?? []), check.method] }
@@ -369,4 +395,25 @@ export async function chooseAfterCheck(db: SupabaseClient, userId: string, raw: 
   // 고른 칸은 이번 주부터 한 주기를 더 한다(같은 방법 유지도 마찬가지). 다른 줄은 굳은 그대로다
   const out = await insertPlan(db, userId, now, { choices: [...choices.values()], dailyBasics: data.plan?.dailyBasics ?? false, mode: 'edit', again: [check.cell] }, 'check_adjust', b.clientKey, history, log)
   return { view: out.view }
+}
+
+/**
+ * 2주 점검 「모으는 중인 n칸은 모두 같은 방법으로 이어 가기」 — 요청 하나로(B_RUN_SCREENS_SWEEP R3 남김 · 17:35 ⑤).
+ * 칸마다 after_check(keep_basic)를 한 것과 같은 결과다: 점검 기록 n행을 한 번에 넣고, 그 칸들을 이번 주부터 한 주기 더 하는 계획을 한 번 만든다.
+ * 대상은 서버가 지금 화면 한 벌에서 다시 고른다(화면이 보낸 칸 목록을 믿지 않는다). 이미 모두 골랐으면(다시 누름) 아무것도 쓰지 않고 화면만 돌려준다.
+ */
+export async function keepAllCollecting(db: SupabaseClient, userId: string, raw: unknown, now: Date): Promise<{ view: GoalReachView; kept: number }> {
+  const b = obj(raw)
+  if (typeof b.clientKey !== 'string' || !UUID.test(b.clientKey)) throw new GoalReachInputError('요청을 처리하지 못했어요. 화면을 새로 고친 뒤 다시 해 주세요')
+  const { view, data } = await loadGoalReachView(db, userId, now)
+  const all = keepAllOf(view)
+  if (all.length === 0) return { view, kept: 0 }
+  const picks = all.map((check) => ({ check, chosen: check.result.proposals.find((p) => p.kind === 'keep_basic')! }))
+  const { error } = await db.from('csat_goal_check').insert(picks.map(({ check, chosen }) => ({ user_id: userId, plan_id: data.plan?.id ?? null, kind: 'biweekly', cell: check.cell, method: check.method, due_on: check.dueOn, items: [], short_of_items: true, result: { ...check.result, chosen }, resolved_at: now.toISOString() })))
+  if (error) throw new Error(`점검 결과 저장 실패: ${error.message}`)
+  const history: Record<string, MethodId[]> = { ...(data.plan?.methodHistory ?? {}) }
+  for (const { check } of picks) history[check.cell] = [...(history[check.cell] ?? []), check.method]
+  const log: Log = picks.map(({ check, chosen }) => ({ cell: check.cell, field: 'adjust', offered: check.result.proposals, from: check.method, to: chosen }))
+  const out = await insertPlan(db, userId, now, { choices: data.plan?.choices ?? [], dailyBasics: data.plan?.dailyBasics ?? false, mode: 'edit', again: picks.map((p) => p.check.cell) }, 'check_adjust', b.clientKey, history, log)
+  return { view: out.view, kept: picks.length }
 }

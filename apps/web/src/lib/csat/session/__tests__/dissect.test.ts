@@ -32,7 +32,7 @@ describe('출제자의 수 — 학습자 세션 규칙', () => {
     rec.inspected = [a.id]
     expect(patternPosition([a, b], rec)).toBe('분석을 읽은 원리')
     const saved = recordDecision(rec, a, 'save', 0, [a, b])
-    expect(patternPosition([a, b], saved)).toBe('내 공식에 보관')
+    expect(patternPosition([a, b], saved)).toBe('내 기준에 담김')
     saved.queue = [{ tag: a.formulaTag, source: a.id, due: 100 }]
     expect(patternPosition([a, b], saved)).toBe('다시 확인할 원리')
     expect(recommendationReason(catalog(), [c, d, b], saved, 99)).toContain('첫 분석')

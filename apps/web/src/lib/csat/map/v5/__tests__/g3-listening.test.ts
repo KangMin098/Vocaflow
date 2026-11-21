@@ -50,8 +50,8 @@ describe('고3 · 수능 지도에서 달라지는 것 — 듣기 칸의 개수�
   it('앞: 듣기 칸에 들어가지 않고 따로 한 덩어리 · 뒤: 한 덩어리 줄이 없고 L1~L3 칸에 개수가 더해진다', () => {
     expect(a.hakListening).toMatchObject({ n: 17, correct: 12 })
     expect(b.hakListening).toBeNull()
-    expect(listen(a)).toEqual({ 'L1-D1': [4, 4], 'L2-D1': [4, 4], 'L2-D2': [4, 4], 'L3-D1': [4, 4], 'L3-D2': [4, 4] })
-    expect(listen(b)).toEqual({ 'L1-D1': [7, 8], 'L2-D1': [10, 12], 'L2-D2': [4, 4], 'L3-D1': [7, 9], 'L3-D2': [4, 4] })
+    expect(listen(a)).toEqual({ 'L1-D1': [5, 5], 'L2-D1': [5, 5], 'L2-D2': [5, 5], 'L3-D1': [5, 5], 'L3-D2': [5, 5] })
+    expect(listen(b)).toEqual({ 'L1-D1': [8, 9], 'L2-D1': [11, 13], 'L2-D2': [5, 5], 'L3-D1': [8, 10], 'L3-D2': [5, 5] })
   })
   it('독해 칸 · 독해 쪽 채울 칸은 그대로다', () => {
     expect(read(b)).toEqual(read(a))

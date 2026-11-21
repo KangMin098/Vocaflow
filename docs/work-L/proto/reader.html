@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocaflow Read · 라인아트 북 샘플</title>
+<style>
+:root{--vf:#4b2fc4;--vf-deep:#3a1f9a;--vf-soft:#ece8fd;--vf-dot:#a395ea;--ink:#232129;--ink2:#6b6676;--line:#e6e2ef;--bg:#f7f5fb;
+--paper:#fbf7ef;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);padding-bottom:132px}
+button{font-family:inherit;cursor:pointer}
+/* top nav */
+.nav{background:#fff;border-bottom:1px solid var(--line)}
+.nav .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:30px;height:64px;padding:0 18px}
+.logo{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:600;color:var(--vf);letter-spacing:-.3px}
+.logo i{width:27px;height:27px;border:2px solid var(--vf);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800}
+.nav a{font-size:14px;color:#3d3a48;text-decoration:none;font-weight:500}
+.nav a.on{color:var(--vf);border-bottom:2px solid var(--vf);padding-bottom:3px}
+.nav .sp{flex:1}
+.cls{background:var(--vf-deep);color:#fff;border:0;border-radius:22px;padding:11px 20px;font-weight:700;font-size:13px;letter-spacing:.5px}
+.srch{width:40px;height:40px;border-radius:50%;background:var(--vf-soft);border:0;color:var(--vf)}
+/* study tabs */
+.tabs{display:flex;justify-content:center;gap:10px;align-items:center;padding:12px 10px 4px;flex-wrap:wrap}
+.tabs .t{border:0;background:transparent;font-size:13px;color:#3d3a48;padding:9px 12px;border-radius:20px;font-weight:600}
+.tabs .t b{font-weight:600;color:var(--ink2);margin-left:3px;font-size:12px}
+.tabs .t::before{content:"●";font-size:9px;margin-right:6px;vertical-align:1px;color:var(--vf)}
+.tabs .t.word::before{color:#2b5fae}.tabs .t.prac::before{color:#c4346b}
+.tabs .t.read{background:var(--vf-deep);color:#fff;padding:10px 18px}.tabs .t.read::before{color:#fff}
+.tabs .sep{width:1px;height:22px;background:var(--line)}
+/* reader: existing single column; art-on adds the illustration pane (Little Fox layout) */
+.wrap{max-width:1180px;margin:0 auto;padding:8px 18px 0}
+.reader{position:relative;display:grid;grid-template-columns:minmax(0,640px);justify-content:center;gap:0}
+.artpane{display:none}
+.textpane{position:relative;padding:10px 4px 30px}
+.optbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+.opt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 12px 6px 8px;font-size:12.5px;font-weight:600;color:#4a4658}
+.opt .sw{width:30px;height:17px;border-radius:10px;background:#d9d4e6;position:relative;transition:background .2s}
+.opt .sw::after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .2s}
+.opt.on{border-color:#cfc6f5;color:var(--vf-deep)}.opt.on .sw{background:var(--vf)}.opt.on .sw::after{left:15px}
+.chap{font-family:var(--serif);font-size:15px;color:#3d3a48;margin:4px 0 14px}.chap span{color:var(--ink2);font-size:13px}
+#pageText{font-family:var(--serif);font-size:15.5px;line-height:1.85;color:#2a2620}
+#pageText .para{margin:0 0 18px}
+.sent{cursor:pointer;border-radius:4px;padding:1px 2px;margin:0 -2px;transition:background .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sent:hover{background:#f3f0fb}
+.sent .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vf-dot);margin:0 7px 2px 2px;vertical-align:middle}
+.sent.cur{background:var(--vf-soft)}
+.sent.cur .dot{width:15px;height:15px;margin:0 6px 2px 0;background:var(--vf);position:relative}
+.sent.cur .dot::after{content:"";position:absolute;left:5px;top:3.5px;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.sent .w{border-radius:3px;transition:background .1s,color .1s}
+.sent.cur .w.now{color:#fff;background:var(--vf);padding:0 2px;margin:0 -2px}
+.voc{border-bottom:1.5px dotted #6f6590;cursor:help}
+.voc.saved{border-bottom:2px solid #2b5fae;background:rgba(43,95,174,.06)}
+.sent .ko{display:none;font-family:var(--sans);font-size:13px;line-height:1.6;color:#7a7488;margin:2px 0 8px 24px}
+.show-ko .sent .ko{display:block}.show-ko .sent{display:block}
+/* line-art option on */
+.art-on .reader{grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border-radius:6px;
+  box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(40,30,60,.06),0 18px 40px rgba(40,30,60,.12)}
+.art-on .reader::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0,rgba(60,40,20,.07) 42%,rgba(60,40,20,.15) 50%,rgba(60,40,20,.07) 58%,transparent 100%)}
+.art-on .artpane{display:block;padding:28px 34px}
+.art-on .artpane>*{position:sticky}
+.art-on .art{top:20px}
+.art-on .textpane{padding:22px 34px 30px;max-height:calc(100vh - 250px);overflow:auto}
+.art-on #pageText{font-size:17px;line-height:2}
+.art{position:relative;border:1px solid #2b2722;padding:6px;background:#fff;box-shadow:0 0 0 4px var(--paper),0 0 0 5px #b9ae99}
+.art svg{display:block;width:100%;height:auto;transition:opacity .55s}
+.art svg.fade{opacity:0}
+.art svg .pp{fill:var(--paper)}
+.cap{margin-top:14px;text-align:center;font-family:var(--serif);font-style:italic;color:#7c7363;font-size:14px}
+.echo{position:sticky;bottom:6px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px rgba(40,30,60,.1);font-size:13.5px;font-weight:600;color:var(--vf-deep)}
+.echo .bar{height:5px;background:var(--vf-soft);border-radius:4px;margin-top:8px;overflow:hidden}
+.echo .bar i{display:block;height:100%;width:0;background:var(--vf)}
+.echo .bar i.run{animation:fill linear forwards}
+@keyframes fill{to{width:100%}}
+.note{font-size:12px;color:var(--ink2);line-height:1.6;max-width:760px;margin:16px auto 0}
+.chip.artToggle.on{background:var(--vf);border-color:var(--vf);color:#fff}
+/* vocab popover */
+#vpop{position:absolute;z-index:5;width:220px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(40,30,60,.16);font-family:var(--sans)}
+#vpop .vw{font-weight:700;font-size:17px}#vpop .vw span{font-weight:500;font-size:12px;color:var(--ink2);margin-left:6px}
+#vpop .vk{font-size:14px;margin:4px 0 10px;color:#3d3a48}
+#vpop .va{display:flex;gap:6px}#vpop button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:600}
+#vpop button.on{background:#eaf1fb;border-color:#bcd0ee;color:#2b5fae}
+/* bottom player */
+.player{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(40,30,60,.06);z-index:10}
+.player .in{max-width:900px;margin:0 auto;padding:10px 18px 12px;position:relative}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row1{gap:8px;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 11px;font-size:12px;font-weight:600;color:#5a5668}
+.chip.on{background:var(--vf);border-color:var(--vf);color:#fff}
+#closeBar{position:absolute;right:18px;top:10px;border:0;background:none;color:var(--vf);font-size:18px}
+#modes{display:flex;gap:2px}
+#modes button{border:0;background:none;font-size:12.5px;font-weight:600;color:#5a5668;padding:6px 9px;border-radius:14px}
+#modes button.on{background:var(--vf);color:#fff}
+.ib{border:0;background:none;color:var(--vf);font-size:18px;width:30px}
+#playBtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--vf);display:grid;place-items:center;box-shadow:0 4px 12px rgba(75,47,196,.35)}
+#playBtn::before{content:"";border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+#playBtn.on::before{border:0;width:12px;height:14px;margin:0;background:linear-gradient(90deg,#fff 0 4px,transparent 4px 8px,#fff 8px 12px)}
+.prog{flex:1;min-width:120px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--vf);transition:width .3s}
+#progNum{font-size:12px;color:var(--vf);font-weight:600;min-width:46px}
+#rateBtn{border:1px solid var(--line);background:#fff;border-radius:50%;width:38px;height:38px;font-size:12px;font-weight:700;color:var(--vf)}
+#voice{border:0;background:none;font-size:12px;font-weight:600;color:var(--vf);max-width:170px}
+#toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:#2b2738;color:#fff;font-size:13px;padding:10px 16px;border-radius:10px;z-index:20}
+@media (max-width:860px){
+  .nav .in{gap:14px;overflow-x:auto}.nav a:not(.on){display:none}
+  .art-on .reader{grid-template-columns:1fr}.art-on .reader::after{display:none}
+  .art-on .artpane{padding:14px 14px 0;position:sticky;top:0;z-index:3;background:var(--paper)}
+  .art-on .cap{display:none}
+  .art-on .textpane{padding:14px 16px 24px;max-height:none;overflow:visible}
+}
+</style></head>
+<body>
+<div class="nav"><div class="in">
+  <div class="logo"><i>V</i>vocaflow</div>
+  <a href="#">Today</a><a href="#" class="on">Read ▾</a><a href="#">Practice ▾</a><a href="#">CSAT</a><a href="#">Growth ▾</a>
+  <span class="sp"></span><button class="cls">CLASS ↗</button><button class="srch" aria-label="검색">⌕</button>
+</div></div>
+<div class="tabs">
+  <button class="t read">Read</button><span class="sep"></span>
+  <button class="t">읽기·듣기 <b>2/4</b> ▾</button>
+  <button class="t word">단어 <b id="wordCount">0/8</b> ▾</button>
+  <button class="t prac">연습 <b>0/6</b> ▾</button>
+</div>
+<div class="wrap">
+  <div class="reader" id="book">
+    <aside class="artpane">
+      <div class="art" id="art"></div>
+      <div class="cap" id="artTitle"></div>
+    </aside>
+    <section class="textpane">
+      <div class="optbar"><button class="artToggle opt" aria-pressed="false"><span class="sw"></span>라인아트 보기</button></div>
+      <div class="chap">• CHAPTER 1. A Study in Scarlet <span>— LCP 각색 · B1</span></div>
+      <div id="pageText"></div>
+      <div class="echo" id="echo" hidden>🎙 따라 말해 보세요<div class="bar"><i id="echoBar"></i></div></div>
+    </section>
+    <div id="vpop" hidden></div>
+  </div>
+  <p class="note">샘플 — 기존 읽기 화면은 그대로 두고, <b>라인아트 보기</b>를 켜면 왼쪽에 그림 패널이 붙어요(리틀팍스 구도). 그림은 line-art-animation(MIT) 라이브러리로 실시간 렌더링되며 이미지 파일은 없어요. 문장을 누르면 그 장면으로, 밑줄 단어를 누르면 뜻이 나와요. 음성은 브라우저 TTS(Edge 권장), 실서비스는 사전 생성 오디오 + 단어 타임스탬프로 바뀝니다.</p>
+</div>
+<div class="player"><div class="in">
+  <div class="row row1" id="engine"><button class="chip on" data-e="browser">🔈 브라우저 음성</button><button class="chip" data-e="native">🎙 원어민 성우</button><button class="chip" id="koBtn">해석</button><button class="chip artToggle" aria-pressed="false">🖼 라인아트</button></div>
+  <button id="closeBar" aria-label="정지">×</button>
+  <div class="row">
+    <div id="modes"><button data-m="sentence">문장</button><button data-m="page">단락</button><button data-m="all" class="on">전체</button><button data-m="repeat">따라하기</button></div>
+    <button class="ib" id="prevLine" aria-label="이전 문장">⏮</button>
+    <button id="playBtn" aria-label="재생"></button>
+    <button class="ib" id="nextLine" aria-label="다음 문장">⏭</button>
+    <div class="prog"><i id="progFill"></i></div><span id="progNum"></span>
+    <button id="rateBtn">1x</button>
+    <select id="voice" aria-label="음성"></select>
+  </div>
+</div></div>
+<div id="toast" hidden></div>
+<script>/*APP*/</script>
+</body></html>

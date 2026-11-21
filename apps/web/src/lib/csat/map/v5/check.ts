@@ -19,7 +19,8 @@ export function pickCheckItems(cell: CellId, pool: PoolItem[], solved: Set<strin
   return { items, shortOfItems: items.length < MIN_ITEMS }
 }
 
-export type CheckOutcome = 'filled' | 'not_filled' | 'short_of_items' | 'pending' | 'insufficient'
+/** insufficient = v5-canon-1.12 까지의 「자료 부족」(저장된 옛 점검에 남아 있다) · collecting = 1.13 의 「모으는 중」(두 층 점검 — 막다른 말이 아니다) */
+export type CheckOutcome = 'filled' | 'not_filled' | 'short_of_items' | 'pending' | 'insufficient' | 'collecting'
 export interface Proposal { kind: 'other_method' | 'lower_level' | 'keep_basic' | 'more_items'; method?: MethodId; cell?: CellId; label: string }
 export interface CheckResult {
   cell: CellId
@@ -51,7 +52,7 @@ export function resolveCheck(input: { cell: CellId; before: CellStatus; after: C
     // 같은 방법을 두 번 이어 썼으면 맨 뒤 — 없애지는 않는다(학습자는 다시 고를 수 있다)
     { kind: 'keep_basic', method, label: repeated ? '같은 방법으로 한 번 더(두 번 해 봤어요)' : '같은 방법으로 한 번 더' },
   ]
-  if (after.state === 'insufficient') proposals.unshift({ kind: 'more_items', label: '문항을 더 풀어 확인하기' })
+  if (after.state === 'insufficient' || after.state === 'stable_few') proposals.unshift({ kind: 'more_items', label: '문항을 더 풀어 확인하기' })
   return { ...base, outcome: 'not_filled', message: `${after.n}문항 중 ${after.correct}개 맞힘 — 아직 안정이 아니에요. 같은 방법으로 더 할지, 바꿀지 아래에서 골라요`, proposals }
 }
 
@@ -77,8 +78,8 @@ export function outlook(input: { alloc: Allocation; remainingCells: number; rece
     if (alloc.options.canLowerTarget) levers.push('목표 등급 바꾸기')
   }
   if (rate !== null) {
-    if (rate < 0.3) { raise('risk'); reasons.push(`최근 계획한 분량의 ${Math.round(rate * 100)}%를 했어요`); levers.push('분량 줄이기', '순서 다시 잡기') }
-    else if (rate < 0.7) { raise('caution'); reasons.push(`최근 계획한 분량의 ${Math.round(rate * 100)}%를 했어요`); levers.push('분량 줄이기') }
+    if (rate < 0.3) { raise('risk'); reasons.push(`지난주 계획한 칸의 ${Math.round(rate * 100)}%를 마쳤어요`); levers.push('분량 줄이기', '순서 다시 잡기') }
+    else if (rate < 0.7) { raise('caution'); reasons.push(`지난주 계획한 칸의 ${Math.round(rate * 100)}%를 마쳤어요`); levers.push('분량 줄이기') }
   }
   if (recentChecks.resolved > 0 && recentChecks.filled / recentChecks.resolved < 0.5) {
     raise('caution'); reasons.push(`최근 점검 ${recentChecks.resolved}칸 중 ${recentChecks.filled}칸이 채워졌어요`); levers.push('방법 바꾸기', '난도 낮추기')

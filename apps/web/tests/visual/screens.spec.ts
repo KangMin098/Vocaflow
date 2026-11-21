@@ -11,7 +11,7 @@ const style = fs.readFileSync(stylePath, 'utf8')
 const screens = [
   { path: '/fit', heading: '이 지문, 우리 반에 맞을까?', auth: false },
   { path: '/csat', heading: '다른 지문, 같은 설계.', auth: true },
-  { path: '/csat/formulas', heading: '내 공식', auth: true },
+  { path: '/csat/formulas', heading: '내 기준', auth: true },
 ]
 const requested = (process.env.DESIGN_ROUTES ?? '/fit').split(',').map(value => value.trim())
 const unknown = requested.filter(value => !screens.some(screen => screen.path === value))

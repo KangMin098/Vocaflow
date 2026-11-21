@@ -9,7 +9,7 @@
 //   5-보. **칸 상태의 재료는 입력한 응답지(kind exam)뿐이다**(설계서 §0-보). 앱 풀이 · 기출분석 기록 · 교재 기록 · 참고 기록은 칸 상태를 바꾸지 않는다.
 //   6. 센 문항이 3개 미만이면 「자료 부족」.
 
-import { cellId, MIN_ITEMS, parseCell, SHAKY_RATE, STABLE_RATE, WINDOW_DAYS, WINDOW_EXAMS, type CellId, type Level, type TaskId } from './definition'
+import { cellId, MIN_ITEMS, parseCell, SHAKY_RATE, STABLE_MIN_ITEMS, STABLE_RATE, WINDOW_DAYS, WINDOW_EXAMS, type CellId, type Level, type TaskId } from './definition'
 
 export type Mark = 'none' | 'guess' | 'timeout'
 /**
@@ -49,7 +49,8 @@ export interface LearnerRecord {
   items: RecordItem[]
 }
 
-export type CellState = 'stable' | 'shaky' | 'empty' | 'insufficient'
+/** stable_few = 「안정(문항 적음)」(v5-canon-1.14 · S-7) — 0.75 이상인데 문항이 3~4개뿐. 안정으로 세지 않는다(채울 칸에 남고 「확인할 칸」 이다) */
+export type CellState = 'stable' | 'stable_few' | 'shaky' | 'empty' | 'insufficient'
 export interface CellStatus {
   cell: CellId
   task: TaskId
@@ -81,15 +82,15 @@ export const byTakenAt = (a: LearnerRecord, b: LearnerRecord) => ms(a.takenAt) -
 
 const countable = (it: RecordItem) => it.task !== null && it.level !== null && !it.seenBefore
 export const stateOf = (n: number, correct: number): CellState =>
-  n < MIN_ITEMS ? 'insufficient' : correct / n >= STABLE_RATE ? 'stable' : correct / n >= SHAKY_RATE ? 'shaky' : 'empty'
+  n < MIN_ITEMS ? 'insufficient' : correct / n >= STABLE_RATE ? (n >= STABLE_MIN_ITEMS ? 'stable' : 'stable_few') : correct / n >= SHAKY_RATE ? 'shaky' : 'empty'
 
 /** 창 고르기 — asOf 까지의 기출 기록 가운데 「최근 시험 3회부터」 와 「최근 8주」 중 센 문항이 더 많은 쪽 */
-export function windowOf(records: LearnerRecord[], asOf: string): { rule: 'exams' | 'days' | 'none'; from: string | null; inWindow: LearnerRecord[]; history: LearnerRecord[] } {
+export function windowOf(records: LearnerRecord[], asOf: string, windowExams: number = WINDOW_EXAMS): { rule: 'exams' | 'days' | 'none'; from: string | null; inWindow: LearnerRecord[]; history: LearnerRecord[] } {
   const until = ms(asOf)
   const usable = records.filter((r) => countsForCells(r) && ms(r.takenAt) <= until).sort(byTakenAt)
   if (usable.length === 0) return { rule: 'none', from: null, inWindow: [], history: [] }
   const exams = usable
-  const examFrom = exams.length ? ms(exams[Math.max(0, exams.length - WINDOW_EXAMS)].takenAt) : null
+  const examFrom = exams.length ? ms(exams[Math.max(0, exams.length - windowExams)].takenAt) : null
   const dayFrom = until - WINDOW_DAYS * 86_400_000
   const size = (from: number | null) => (from === null ? -1 : usable.filter((r) => ms(r.takenAt) >= from).reduce((s, r) => s + r.items.filter(countable).length, 0))
   const byExams = size(examFrom), byDays = size(dayFrom)
@@ -99,8 +100,8 @@ export function windowOf(records: LearnerRecord[], asOf: string): { rule: 'exams
 }
 
 /** asOf 시점의 칸 상태 — 기록이 한 문항도 없는 칸은 결과에 없다(화면은 「자료 부족 · 0문항」 으로 그린다) */
-export function cellMap(records: LearnerRecord[], asOf: string): CellMap {
-  const w = windowOf(records, asOf)
+export function cellMap(records: LearnerRecord[], asOf: string, windowExams: number = WINDOW_EXAMS): CellMap {
+  const w = windowOf(records, asOf, windowExams)
   const cells: Record<string, CellStatus> = {}
   for (const r of w.inWindow) {
     const touched = new Set<string>()

@@ -3,13 +3,14 @@
 // 목표 도달 관리(뼈대 v5 · 설계서 C1 v2 §0-보) — 학습지도는 결과 입력만 받는다: 입력 · 지도 · 격차 · 안내 · 계획 · 점검 · 전망.
 // 엔진 스위치(CSAT_MAP_ENGINE=v5)가 켜져 있을 때만 연다. 꺼져 있으면 기존 학습지도(/csat)로 보낸다 — v4 경로는 그대로다.
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { GoalReachScreen } from '@/components/csat/goal/GoalReachScreen'
 import { learnerSession } from '@/lib/csat/diagnosis/learner'
 import { loadShortChecksView } from '@/lib/csat/map/v5/check-server'
-import { isV5 } from '@/lib/csat/map/v5/engine'
-import { bankClient, loadBankView } from '@/lib/csat/map/v5/bank-server'
+import { isV5, kice3Only } from '@/lib/csat/map/v5/engine'
+import { bankClient, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
 import { EXAM_KIND_LABEL, examKind, examYear } from '@/lib/csat/map/v5/input-only'
 import { basicsImpactOf, goalNow, loadGoalReachView } from '@/lib/csat/map/v5/server'
 import { railExams } from '@/lib/csat/rail-data'
@@ -30,17 +31,26 @@ export default async function GoalReachPage() {
     const now = goalNow()
     const bankDb = await bankClient()
     const { view, data } = await loadGoalReachView(db, userId, now, undefined, labels, bankDb)
-    // 교재 은행(S25) — 칸마다 고를 수 있는 교재 · 이번 주에 할 것. 교재가 없으면 화면은 지금과 같다
-    const bank = view.stage === 'ready' ? await loadBankView(bankDb, data.basis.current ?? 'kice3', view) : null
+    // 교재 은행(S25) — 칸마다 고를 수 있는 교재 · 이번 주에 할 것. 교재가 없으면 화면은 지금과 같다 · 읽기가 실패하면 교재 자리만 「다시 불러오기」(S51)
+    const bank = view.stage === 'ready' ? await loadBankViewSafe(bankDb, data.basis.current ?? 'kice3', view) : null
     // 짧은 확인(2층 근거 도구)은 지도 화면 한 벌과 따로 읽는다 — 그 결과는 칸 상태 · 채울 칸 · 전망에 들어가지 않는다
     const checks = await loadShortChecksView(db, userId, now, data.basis.current ?? 'kice3')
     // 입력할 수 있는 회차 — 정답 · 문항 정보가 DB 에 있는 것. 종류 → 최근 학년도 순
     const order = { suneung: 0, mock: 1, hak_g3: 2, hak_g2: 3, hak_g1: 4 } as const
     const exams = data.exams.map((e) => ({ id: e.id, label: e.label === e.id ? `${EXAM_KIND_LABEL[examKind(e.id)]} ${e.id}` : e.label, kind: examKind(e.id), year: examYear(e.id) }))
+      // 「고3 · 수능 기준만」(S41)이면 고1 · 고2 학력평가 회차를 목록에서 뺀다(고3 학력평가는 이 기준의 응답지라 남는다)
+      .filter((e) => !kice3Only() || (e.kind !== 'hak_g1' && e.kind !== 'hak_g2'))
       .sort((a, b) => order[a.kind] - order[b.kind] || b.year - a.year || (a.id < b.id ? 1 : -1))
-    return <GoalReachScreen initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} />
+    return (<>
+      {/* 두 지도를 둘 다 둔다(SWITCH_PLAN §5 #2 ㉠ · S45) — 이 화면이 어느 지도인지 한 줄. 이 페이지는 스위치가 켜졌을 때만 열린다 */}
+      <p className="mx-auto max-w-5xl break-keep px-6 pt-6 text-sm text-[var(--t2)]" data-testid="goal-two-maps">
+        이 화면은 밖에서 푼 시험의 응답지로 칸을 채우는 지도예요. 문항을 풀며 쌓는 학습 지도는{' '}
+        <Link href="/csat" className="inline-flex min-h-[44px] items-center font-semibold text-[var(--t1)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">기출 홈</Link>에 그대로 있어요.
+      </p>
+      <GoalReachScreen initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
+    </>)
   } catch (e) {
     console.error('[csat-goal]', e)
-    return <main className="break-keep p-6" role="alert"><h1>기록을 불러오지 못했어요</h1><p className="mt-3">저장된 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p></main>
+    return <main className="break-keep p-6" role="alert"><h1>기록을 불러오지 못했어요</h1><p className="mt-3">저장된 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p><a href="/csat/goal" className="mt-3 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="goal-reload">다시 불러오기</a></main>
   }
 }

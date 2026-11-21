@@ -367,6 +367,14 @@ Lexile·ATOS 는 글만 재고 LingQ 의 known-word 카운트는 이진값이라
 - `InsightPanel.tsx` (북마크·기억 상태)
 - `KeyboardHints.tsx`
 
+### 라인아트 보기 — 작업 L (2026-11-21 · `components/lineart/`)
+- 대상: `/text/[id]?mode=read` 중 `book_lineart_specs` 에 발행 스펙이 있고 본문 sha256 이 스펙 `content_hash` 와 같은 장(layout 깃발 `lineArt`). 그 밖의 글은 토글 · 청크 · API 호출이 없다.
+- 끔(기본): 본문 위 스위치 「라인아트 보기」 + 플레이어 옵션 칩 「라인아트」 만(둘 다 absolute · 자리 차지 없음). 켬/끔은 `lineart-pref.ts`(localStorage `vocaflow:lineart:on`, try/catch).
+- 켬: `LineArtControls.tsx` 의 펼침이 PC 는 왼쪽 4:3 그림(고정) + 오른쪽 본문 두 단, 좁은 화면은 그림이 위에 붙는다(높이 36dvh). `LineArtPanel.tsx`(next/dynamic ssr:false)가 `/api/lineart/spec` 로 스펙 + 줄→문장 표를 받아 `@vocaflow/lineart` 무대를 세운다.
+- 동기화: 재생 상태만 구독한다 — 지금 문장 id(브라우저 음성 · 따라읽기) → 그 문장 이전에 시작한 마지막 줄. 멈추면 마지막 문장을 붙든다. 원어민 성우(문장 id 없음)는 그림 아래 ◀ ▶ 로 넘긴다(`panel-cursor.ts`).
+- 멈춤: 화면 밖(IntersectionObserver) · 탭 숨김(visibilitychange) 이면 rAF 정지. `prefers-reduced-motion` 은 정지 그림.
+- 기존 학습 환경: 재생 · 하이라이트 · 문장 클릭 · 모드는 그대로(e2e 로 끔/켬 재생 흐름이 같음을 비교). 바뀐 기존 코드는 page.tsx 감싸기 · FloatingAudioPlayer `optionSlot`(없으면 종전과 같음) · layout 깃발뿐. 상세 [docs/work-L/REPORT.md](./work-L/REPORT.md).
+
 ### 소스 내비 (2026-08-30 정정)
 `components/wordvault/ScriptsChipNav.tsx` — 전체 + 구독 단어장(보라) + 스크립트(인디고) 칩 행.
 도서 컨텍스트(`?book=&chapter=`)로 들어오면 대신 `BrowseSourceBar.tsx` 가 챕터 셀렉터를 그린다.

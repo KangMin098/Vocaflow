@@ -44,11 +44,20 @@ const SCRIPT = join(ROOT, 'scripts', 'audit', 'learner-linkgraph.mjs')
  *                    2026-11-16(S25) 같은 스위치 뒤의 교재 꼭지 화면(`/csat/goal/lesson/…`)이 「학습지도로 돌아가기」 로 이 주소를 건다 —
  *                    그래서 링크 그래프로는 고아가 아니게 되어 이 목록에서 뺐다. **스위치 밖에서 들어오는 링크가 없다는 결정은 그대로**이고,
  *                    그것은 아래 「/csat/goal 로 가는 링크는 학습지도 v5 안에만 있다」 가 지킨다.
+ *                    2026-11-18(S45) §5 #1 을 ㉡ 으로 구현 — 기출 홈 · 레일의 「목표까지」 링크를 **스위치에 묶어** 단다(꺼지면 그리지 않는다).
+ *                    그 링크는 `GoalEntry.tsx` 한 파일에만 둘 수 있고, 아래 두 검사가 「그 밖 파일 0 · 그 파일은 스위치에 묶임」 을 지킨다.
  */
 const ALLOWED_ORPHAN_PAGES = ['/csat/listening', '/join/[code]']
 /** 학습지도 v5 의 파일 — 이 안에서만 `/csat/goal` 로 가는 링크를 둔다(SWITCH_PLAN §5-1 ㉠) */
 // learner-routes.ts 는 화면 목록(라우트 등록부)이지 링크가 아니다 — 2026-11-15 부터 있던 등록 줄
 const GOAL_AREA = ['apps/web/src/app/(app)/csat/goal/', 'apps/web/src/components/csat/goal/', 'apps/web/src/lib/csat/map/v5/', 'apps/web/src/lib/framework/learner-routes.ts']
+/**
+ * 스위치 밖 화면(기출 홈 · 레일)에서 `/csat/goal` 로 들어오는 길 — **스위치에 묶인 이 파일 하나만**(S45 · SWITCH_PLAN §5 #1 ㉡).
+ * 주소 문자열은 `GOAL_HREF` 한 번, 그 주소를 쓰는 조각은 모두 `if (!useGoalEntry()) return null` 로 시작하고,
+ * 켜짐 값은 서버 레이아웃이 `isV5()` 로만 넣는다(기본 꺼짐 → 아무것도 그리지 않는다). 사용자가 다른 안을 고르면 이 파일과 이 상수를 함께 지운다.
+ */
+const GOAL_ENTRY = 'apps/web/src/components/csat/home/GoalEntry.tsx'
+const GOAL_ENTRY_LAYOUT = 'apps/web/src/app/(app)/csat/layout.tsx'
 
 /**
  * 앱이 부르지 않는 것이 정상인 API — 손으로/외부에서 부른다.
@@ -116,13 +125,28 @@ describe('링크 그래프 라쳇', () => {
     expect(stale).toEqual([])
   })
 
-  it('/csat/goal 로 가는 링크는 학습지도 v5 안에만 있다 — 스위치 밖 화면은 이 주소를 걸지 않는다', () => {
-    const files = execFileSync('git', ['ls-files', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => /\.(tsx?|mjs)$/.test(p))
+  it('/csat/goal 로 가는 링크는 학습지도 v5 안과 스위치에 묶인 입구(GoalEntry)에만 있다 — 그 밖 화면은 이 주소를 걸지 않는다', () => {
+    // 아직 커밋 전인 새 파일도 본다(--others) — 새 화면이 커밋 전까지 이 검사를 비켜 가지 않게
+    const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => /\.(tsx?|mjs)$/.test(p) && existsSync(join(ROOT, p)))
     // 시험 파일은 주소를 문자열로 다룰 뿐 링크가 아니다 — 화면 · 라이브러리 소스만 본다
     const outside = files
-      .filter((p) => !GOAL_AREA.some((dir) => p.startsWith(dir)) && !p.includes('/__tests__/'))
+      .filter((p) => !GOAL_AREA.some((dir) => p.startsWith(dir)) && p !== GOAL_ENTRY && !p.includes('/__tests__/'))
       .filter((p) => /["'`]\/csat\/goal(["'`/?#]|\$\{)/.test(readFileSync(join(ROOT, p), 'utf8')))
     expect(outside).toEqual([])
+  })
+
+  it('스위치 밖 입구(GoalEntry)는 주소를 한 번만 적고, 그 주소를 쓰는 조각은 모두 스위치가 꺼지면 아무것도 그리지 않는다', () => {
+    const src = readFileSync(join(ROOT, GOAL_ENTRY), 'utf8')
+    expect(src.match(/["'`]\/csat\/goal(["'`/?#]|\$\{)/g) ?? []).toHaveLength(1)
+    expect(src).toContain("const GOAL_HREF = '/csat/goal'")
+    const uses = (src.match(/\{GOAL_HREF\}/g) ?? []).length
+    expect(uses).toBeGreaterThan(0)
+    expect((src.match(/if \(!useGoalEntry\(\)\) return null/g) ?? []).length).toBe(uses)
+    // 기본값은 꺼짐(공급자 없음 = false) · 켜짐 값을 넣는 곳은 서버 레이아웃의 isV5() 하나뿐
+    expect(src).toContain('createContext(false)')
+    expect(readFileSync(join(ROOT, GOAL_ENTRY_LAYOUT), 'utf8')).toMatch(/<GoalEntryProvider on=\{isV5\(\)\}>/)
+    const providers = execFileSync('git', ['grep', '--untracked', '-l', '<GoalEntryProvider', '--', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => p && !p.includes('/__tests__/'))
+    expect(providers).toEqual([GOAL_ENTRY_LAYOUT])
   })
 
   it('아무도 안 부르는 API 는 허용 목록뿐이다', () => {

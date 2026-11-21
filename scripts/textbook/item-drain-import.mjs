@@ -47,6 +47,12 @@ if (BANK_RUN && (!/^[A-Za-z0-9-]{3,64}$/.test(BANK_RUN) || !MAKER_MODEL || !MAKE
 // 기준이라 "이미 있음 0" 을 내며 조용히 통과했다 — 잘못 꽂힌 줄은 아무도 안 본다.
 // 그래서 **폴더 이름을 정본으로 삼는다.** <유형>-v<학년> 을 파싱해 채우고, 명시한
 // 값과 어긋나면 넣기 전에 멈춘다.
+// 은행의 역할 배정(bank-review-export)은 만든 모델을 claude · codex 둘로만 가른다 — 다른 글자가 들어오면 맡을 모델이 뒤집혀
+// 검수 적재가 전부 거른다(S31 실측: 'claude-fable-5-2' 로 적어 48건이 걸렸다). 여기서 막는다.
+if (BANK_RUN && !['claude', 'codex'].includes(MAKER_MODEL)) {
+  console.error(`--maker-model 은 claude 또는 codex 여야 한다(받은 값 ${MAKER_MODEL}) — 모델 판 이름은 --maker-session 쪽에 적는다`)
+  process.exit(2)
+}
 const dirArg = arg('dir')
 const dirName = dirArg ? path.basename(path.resolve(dirArg)) : null
 const fromDir = dirName ? /^(.+)-v([0-9]+)$/.exec(dirName) : null
@@ -73,6 +79,8 @@ console.log('유형 ' + TYPE + ' · V' + BAND + ' · ' + path.basename(DIR))
 const { createClient } = await import('@supabase/supabase-js')
 const { checkDrainItem, answerLengthBias, LONGEST_ANSWER_MAX } =
   await import('@vocaflow/library-pipeline')
+const { pathToFileURL, fileURLToPath } = await import('node:url')
+const LEDGER = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../packages/library-pipeline/src/textbook/ledger-line.ts')).href)
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
   auth: { persistSession: false },
 })
@@ -96,8 +104,32 @@ const ok = []
 for (const r of rows) {
   // 관문 한 벌. 밴드를 함께 넘긴다 — 안 넘기면 초등 몫을 고등 창으로 재게 된다.
   const v = checkDrainItem(r, TYPE, BAND)
-  if (!v.ok) skipped.push([r.source_title ?? r.article_id, v.reason])
-  else ok.push({ ...r, choices: v.choices, answer: v.answer, passage: v.passage })
+  if (!v.ok) {
+    skipped.push([r.source_title ?? r.article_id, v.reason])
+    continue
+  }
+  // 원장 길(S38): 정답으로 되살린 지문이 원장 구간과 글자까지 같아야 한다(K1 ① 을 적재 때 미리 본다 — 판정은 bank-item-sync 가 다시 본다).
+  //   지문을 고치지 않는 유형은 지문 그대로 · 빈칸은 정답 선지를 넣어 되살린다. 문장 넣기는 bank-insert-drain.mjs 가 따로 본다.
+  if (r.ledger?.span_content_sha256 && TYPE !== 'insert') {
+    const restored = LEDGER.ledgerRestoredPassage(TYPE, { passage: v.passage, choices: v.choices }, { answer: v.answer })
+    if (restored == null) {
+      skipped.push([r.source_title ?? r.article_id, `원장 길: 지문을 되살릴 수 없다(${TYPE === 'blank' ? '빈칸 표시가 하나가 아니거나 정답 선지가 비었다' : '이 유형은 원장 길에 없다'})`])
+      continue
+    }
+    // 함축(S41): 밑줄 구절이 지문에 정확히 한 번 · 2~15낱말 · 문장 전체가 아님(화면은 처음 나오는 자리에 밑줄을 친다)
+    if (TYPE === 'implication') {
+      const why = LEDGER.implicationUnderlineProblem(v.passage, r.underline)
+      if (why) {
+        skipped.push([r.source_title ?? r.article_id, `원장 길(함축): ${why}`])
+        continue
+      }
+    }
+    if (LEDGER.sha256Hex(restored) !== r.ledger.span_content_sha256) {
+      skipped.push([r.source_title ?? r.article_id, `원장 길: 정답으로 되살린 지문이 원장 구간과 다르다${TYPE === 'blank' ? '(정답 선지가 지운 말과 글자까지 같아야 한다)' : '(지문을 고쳤다)'}`])
+      continue
+    }
+  }
+  ok.push({ ...r, choices: v.choices, answer: v.answer, passage: v.passage })
 }
 console.log(`  넣을 수 있는 것 ${ok.length} · **건너뛴 것 ${skipped.length}**`)
 for (const [who, m] of skipped) console.log(`    · ${String(who).slice(0, 40)}: ${m}`)
@@ -225,7 +257,8 @@ for (let i = 0; i < freshUnique.length; i += 100) {
       underline: r.underline ?? null,
       summary_sentence: r.summary_sentence ?? null,
     },
-    answer_key: { answer: r.answer, rationale_ko: String(r.rationale_ko).trim() },
+    // 내용 일치(S47): 선지마다의 근거 줄은 정답 키에 둔다(풀이 전에는 보이지 않는다 · 채점 뒤 해설과 함께)
+    answer_key: { answer: r.answer, rationale_ko: String(r.rationale_ko).trim(), ...(TYPE === 'content_match' && Array.isArray(r.evidence) ? { evidence: r.evidence.map((e) => String(e).trim()) } : {}) },
     paragraph_idx: 0,
     v_level: BAND,
   }))
@@ -236,6 +269,8 @@ for (let i = 0; i < freshUnique.length; i += 100) {
   }
   inserted += chunk.length
   if (BANK_RUN) {
+    // 원장 길(S31): 과제에 구간 출처가 있으면 후보 행에 적는다 — 판정(bank-item-sync)이 이 출처로 원천 적격을 본다.
+    const ledgerOf = new Map(freshUnique.filter((r) => r.ledger?.span_id).map((r) => [r.article_id, r.ledger]))
     const bankRows = (insertedRows ?? []).map((r) => ({
       item_id: r.id,
       state: 'candidate',
@@ -243,7 +278,7 @@ for (let i = 0; i < freshUnique.length; i += 100) {
       maker_model: MAKER_MODEL,
       maker_session: MAKER_SESSION,
       maker_batch: MAKER_BATCH ?? path.basename(DIR),
-      review_summary: { format: 'checkDrainItem' },
+      review_summary: { format: 'checkDrainItem', ...(ledgerOf.has(r.ref_id) ? { source: { basis: 'ledger', ...ledgerOf.get(r.ref_id) } } : {}) },
       run_id: BANK_RUN,
     }))
     const { error: be } = await db.from('bank_item').insert(bankRows)
