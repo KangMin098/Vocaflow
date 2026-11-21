@@ -19,6 +19,7 @@
 // 클라이언트가 구운 `trap-atlas.json` 에서 읽는다. 학습 기록은 브라우저가 기기 + `/api/csat/state` 에서 읽는다.
 
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { redirect } from 'next/navigation'
@@ -28,6 +29,9 @@ import type { NeedId } from '@/components/csat/home/CsatRail'
 import { HomeLanding } from '@/components/csat/home/HomeLanding'
 import { ChangesPanel } from '@/components/csat/home/ChangesPanel'
 import { TodayPanel } from '@/components/csat/home/TodayPanel'
+import { RecheckPanel } from '@/components/csat/home/RecheckPanel'
+import { loadItemAnswers } from '@/lib/csat/attempts/item-answer'
+import { recheckToday, recheckTrail } from '@/lib/csat/recheck/due'
 import { MapScreen } from '@/components/csat/diagnosis/map/MapScreen'
 import { SpaceScreen } from '@/components/csat/space/SpaceScreen'
 import { learnerSession, loadHomeDiagnosis } from '@/lib/csat/diagnosis/learner'
@@ -130,6 +134,16 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
     exposures: () => loadExposureRows(admin, userId),
     typeNames: () => loadTypeNames(admin),
   })
+  // B4 「오늘 다시 볼 것」(CSAT_ANALYSIS_V2 에서만) — 서버 시도 기록으로 계산. 못 읽으면 칸을 싣지 않는다(0 으로 말하지 않는다)
+  let recheck: ReactNode = null
+  if (process.env.CSAT_ANALYSIS_V2 === '1') {
+    try {
+      const [answers, itemTypes, typeNames] = await Promise.all([loadItemAnswers(admin, userId), itemTypeMap(), loadTypeNames(admin)])
+      if (answers.status === 'ok') recheck = <RecheckPanel due={recheckToday(answers.answers, (ref) => itemTypes[ref], now)} trail={recheckTrail(answers.answers)} typeNames={typeNames} />
+    } catch (e) {
+      console.error('[csat-home recheck]', e)
+    }
+  }
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
+  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck ? <>{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
 }

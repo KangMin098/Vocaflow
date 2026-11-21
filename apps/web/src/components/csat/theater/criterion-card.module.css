@@ -1,0 +1,20 @@
+/* apps/web/src/components/csat/theater/criterion-card.module.css — 기준 카드(B3): 기준 · 조건 · 내 말로 고쳐 쓰기를 한 장에 */
+.card { padding: 16px 18px; border: 1px solid var(--bd); border-radius: 10px; background: var(--bg); }
+.label { margin: 0 0 6px; font-size: 12.5px; color: var(--t2); }
+.text { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.7; color: var(--t1); }
+.when { display: grid; gap: 4px; margin: 10px 0 0; font-size: 13px; line-height: 1.75; color: var(--t2); }
+.when div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px; }
+.when dt { color: var(--t3); }
+.when dd { margin: 0; }
+.edit { display: grid; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--bd); }
+.editLabel { font-size: 13px; color: var(--t2); }
+.input { width: 100%; min-height: 64px; padding: 8px 10px; border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); color: var(--t1); font: inherit; font-size: 14.5px; line-height: 1.6; resize: vertical; }
+.input:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.keep { min-height: 44px; padding: 0 16px; border: 1px solid var(--t1); border-radius: 8px; background: var(--t1); color: var(--bg); font-weight: 600; cursor: pointer; }
+.keep:focus-visible { outline: 2px solid var(--t1); outline-offset: 3px; }
+.keep:disabled { border-color: var(--bd); background: transparent; color: var(--t2); cursor: default; }
+.note { margin: 0; font-size: 13px; color: var(--t2); }
+.note a { color: var(--t1); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.note a:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .keep { transition: background var(--dur-fast, 150ms) var(--ease, ease); } }
