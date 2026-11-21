@@ -2223,10 +2223,10 @@ export function AnalysisTheater({
                     </p>
                   ) : null}
                   {relation && evidenceCollapsed ? relation : null}
-                  {/* 재생 상태 줄은 강의를 연 뒤에만 — 강의를 열지 않은 장면에 LIVE/READY 를 세워 두지 않는다(2026-11-14 A6) */}
+                  {/* 재생 상태 줄은 강의를 연 뒤에만 — 강의를 열지 않은 장면에 재생 상태를 세워 두지 않는다(2026-11-14 A6) */}
                   {lec && lectureStarted ? (
                     <p className={styles.status} data-testid="lecture-status">
-                      <span data-on={playing}>{playing ? 'LIVE' : 'READY'}</span>
+                      <span data-on={playing}>{playing ? '설명 중' : '멈춤'}</span>
                       {step ? `${step.kind} · ${Math.round(step.sec)}초` : '분석'}
                     </p>
                   ) : null}
