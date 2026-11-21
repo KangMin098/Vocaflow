@@ -16,7 +16,7 @@ import { examEmbargoDecision } from '@/lib/csat/embargo-gate'
 import { basisGoalOf, basisInfo, basisOfPlanGoal, limitToKice3, type BasisInfo, type BasisRow } from './basis'
 import type { LearnerRecord, Mark, RecordItem, Track } from './cells'
 import { frozenPlanOf, type FrozenPlan } from './compose'
-import { kice3Only } from './engine'
+import { hakItemLinksOpen, kice3Only } from './engine'
 import { cellId, isBasis, isGrade, isTaskId, levelOfWrongRate, typeMeanLevel, taskOfType, type Basis, type CellId, type Grade, type Level, type TaskId } from './definition'
 import type { PoolItem } from './check'
 import { explanationsOf, type ItemExplanation, type SheetWrong } from './explain'
@@ -330,8 +330,8 @@ export async function loadGoalReach(db: SupabaseClient, userId: string, labels: 
       rawScore: scope === 'full' ? num(s.raw_score) : null, readingScore, grade: scope === 'full' ? grade(s.grade) : null, marksAsked,
       reportRawScore: num(meta?.report_raw_score), reportGrade: grade(meta?.report_grade), solvedThrough: num(meta?.solved_through),
       answered: mine.filter((r) => r.chosen_option !== null).length, unanswered: Math.max(0, (scope === 'reading' ? 28 : 45) - mine.filter((r) => (scope === 'reading' ? (r.item_no as number) >= 18 : true) && (r.chosen_option !== null || r.confidence === 'timeout')).length), guessed: mine.filter((r) => r.confidence === 'guess').length, timedOut: mine.filter((r) => r.confidence === 'timeout').length, seenBefore: items.filter((i) => i.seenBefore).length,
-      // 「고3 · 수능 기준만」(S41)이면 학력평가 문항 화면으로 가는 링크를 내지 않는다 — 학평 화면 권리 결정 전
-      wrong: kice3Only() && isHakExam(examId) ? wrongItemsOf(record, () => false, () => 'hak_closed') : wrongItemsOf(record, (itemId) => withPage.has(itemId), (itemId) => noPage.get(itemId) ?? 'not_ready'),
+      // 「고3 · 수능 기준만」(S41) 또는 학평 원문 닫힘(CSAT_HAK_TEXT=0)이면 학력평가 문항 화면으로 가는 링크를 내지 않는다 — 학평 화면 권리 결정 전
+      wrong: !hakItemLinksOpen() && isHakExam(examId) ? wrongItemsOf(record, () => false, () => 'hak_closed') : wrongItemsOf(record, (itemId) => withPage.has(itemId), (itemId) => noPage.get(itemId) ?? 'not_ready'),
       // 듣기(1~17번) 가운데 난도 정보(응시자 통계 · 대응표 단계)가 없어 칸에 세지 않은 문항 수 — 화면이 「왜 듣기 칸이 비었나」 를 말한다(작업 F · R-3)
       listeningUncounted: scope === 'full' ? items.filter((i) => Number(i.itemId?.split('#')[1]) <= 17 && (i.lump ? i.lumpLevel == null : i.level == null)).length : 0,
     })
