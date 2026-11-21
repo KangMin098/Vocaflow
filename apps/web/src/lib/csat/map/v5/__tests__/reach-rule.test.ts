@@ -10,6 +10,7 @@ import { exactCells, parseCell, type CellId } from '../definition'
 import { reachRuleOf } from '../engine'
 import { gapOf } from '../gap'
 import { unjudgeableSays } from '../outlook-says'
+import { cellBookPlan } from '../bank'
 
 const st = (cell: CellId, n: number, correct: number, state: CellStatus['state']): CellStatus => {
   const p = parseCell(cell)!
@@ -69,5 +70,35 @@ describe('말 — 응답지로 확인할 수 없는 칸', () => {
     expect(s).toBe('「이름(L2-D2)」, 「이름(R1-D1)」 칸은 시험마다 문항이 거의 없어 응답지로는 확인할 수 없어요 — 목표 도달은 나머지 칸과 실제 시험 점수로 봐요.')
     expect(unjudgeableSays({ stage: 'ready', gap: { unjudgeable: [] } } as never, String)).toBeNull()
     expect(unjudgeableSays({ stage: 'ready', gap: {} } as never, String)).toBeNull()
+  })
+})
+
+// B_G1G2_QUALITY 남은 것 1 — 고1 · 고2(학평 등급표) 같은 장면. R1-D2 는 CELL_BOOK_PLAN 의 「교재 없는 칸」 이지만 도달 판정은 교재 계획을 보지 않는다(칸 상태만).
+describe.each(['g1', 'g2'] as const)('학평 등급표 %s — 최소선', (basis) => {
+  const exact = exactCells(3, basis)
+  const NOBOOK = 'R1-D2' as CellId
+  const allStable = (over: CellStatus[]) => mapOf([...exact.filter((c) => !over.some((o) => o.cell === c)).map((c) => st(c, 6, 6, 'stable')), ...over])
+  it('전제: 3등급 딱 맞춘 판에 교재 없는 칸 R1-D2 가 있다(고2 3등급에는 없다)', () => {
+    expect(cellBookPlan(basis, NOBOOK)).toBe('none')
+    expect(exact.includes(NOBOOK)).toBe(basis === 'g1')
+    expect(exactCells(2, basis)).toContain(NOBOOK)
+  })
+  it('모두 안정이면 도달 · 기준을 kice3 로 보면 판이 달라 도달이 아니다', () => {
+    expect(gapOf(allStable([]), 3, 4, basis).minimumMet).toBe(true)
+    expect(gapOf(allStable([]), 3, 4, 'kice3').minimumMet).toBe(false)
+  })
+  it('교재 없는 칸도 안정이 아니면 정본(now) 도달을 막는다 · judgeable3 는 문항이 적을 때만 빼고 reachSkipped 로 돌려준다', () => {
+    const g = 2 as const // R1-D2 가 두 기준 모두 딱 맞춘 판에 있는 등급
+    const ex2 = exactCells(g, basis)
+    const map = mapOf([...ex2.filter((c) => c !== NOBOOK).map((c) => st(c, 6, 6, 'stable')), st(NOBOOK, 1, 1, 'insufficient')])
+    const now = gapOf(map, g, 3, basis)
+    expect(now.minimumMet).toBe(false)
+    expect(now).not.toHaveProperty('reachSkipped')
+    const j3 = gapOf(map, g, 3, basis, { fewAny: true, skipBelow: 3 })
+    expect(j3.minimumMet).toBe(true)
+    expect(j3.reachSkipped).toEqual([NOBOOK])
+    // 문항이 모였는데 흔들리면 교재가 없어도 빼지 않고 막는다
+    const shaky = mapOf([...ex2.filter((c) => c !== NOBOOK).map((c) => st(c, 6, 6, 'stable')), st(NOBOOK, 6, 3, 'shaky')])
+    expect(gapOf(shaky, g, 3, basis, { fewAny: true, skipBelow: 3 })).toMatchObject({ minimumMet: false, reachSkipped: [] })
   })
 })
