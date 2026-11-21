@@ -61,6 +61,11 @@ export const CHOICE_DCP_TYPES = [
   // 이라 선택지 화면이 그대로 받는다(문단은 빈 줄로 나눠 그린다 · DcpItems.PassageBody). 채점은 은행 `bank_grade_item` 의
   // 선지형 목록(마이그레이션 20261120200000_bank_order_choice)이 {choice} = answer_key.answer 로 한다.
   'order_choice',
+
+  // ── 짧은 글 지칭(학평 단일 지문 꼴 · 밑줄 다섯 · 지칭 규격 판정 2026-11-21 20:45) ─────────
+  // long_reference 와 같은 payload `{passage, choices[5], stem_ko, referents}` · 칸 R1-D1(bank.FACTORY_TYPE_LEVELS).
+  // DB CHECK · bank_grade_item 선지형 목록에 'refer' 가 들어가야 실을 수 있다(작업 A 마이그레이션) — 그 전엔 은행에 행이 없다.
+  'refer',
 ] as const
 
 /**
@@ -74,7 +79,7 @@ export const BANK_CHOICE_DCP_TYPES = ['irrelevant'] as const
  * 선택지 갈래에 있지만 **은행 채점(bank_grade_item)만** 받는 유형 — 일반 채점 grade_dcp_item 은 모른다('Unknown type').
  * 그래서 parseItem(처방 · 공장 연습)은 버리고 parseBankItem 만 받는다. dcp-grade-records.integration 의 grade_dcp_item 대조에서도 뺀다.
  */
-export const BANK_GRADED_ONLY_CHOICE_TYPES: readonly ChoiceDcpType[] = ['order_choice']
+export const BANK_GRADED_ONLY_CHOICE_TYPES: readonly ChoiceDcpType[] = ['order_choice', 'refer']
 export const isBankGradedOnlyType = (type: unknown): boolean =>
   typeof type === 'string' && (BANK_GRADED_ONLY_CHOICE_TYPES as readonly string[]).includes(type)
 export type BankChoiceDcpType = (typeof BANK_CHOICE_DCP_TYPES)[number]
