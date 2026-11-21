@@ -1263,6 +1263,18 @@
       "class": "CORRECTNESS",
       "gate": "app 구현(2026-10-06): service role 경로(② 안전) · GET 은 embargoedItemIds 로 보류 문항 정오 칸 제거"
     },
+    "lib/csat/metrics/admin-metrics-server.ts": {
+      "class": "ADMIN_ONLY",
+      "gate": "B8 관리자 지표 — /admin/csat/metrics(requireAdmin)에서만 부름 · 집계 숫자만 반환"
+    },
+    "lib/csat/patterns/entry-server.ts": {
+      "class": "CORRECTNESS",
+      "gate": "B5 들어오기 — canRevealExam 으로 보류 시험 거부 · 정답률은 구간으로만 반환 · 정답 값 반환 없음"
+    },
+    "lib/csat/patterns/patterns-server.ts": {
+      "class": "CORRECTNESS_OWN_PRIOR",
+      "gate": "B6 내 오답 패턴 — 본인 기록 · csat_items 는 id · type_id 만 읽음"
+    },
     "lib/csat/browse.ts": {
       "class": "PUBLIC_CONTENT",
       "gate": "해설 유무만(정답 · 해설 본문 없음) — 학습자 RLS 로 읽어 보류 문항은 정책이 이미 뺀다"
