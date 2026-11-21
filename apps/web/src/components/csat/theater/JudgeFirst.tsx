@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { CIRCLED } from '@/lib/csat/theater'
 
+import { judgePickMode } from './judge-paper-pick'
 import styles from './theater.module.css'
 
 export interface JudgeCommit {
@@ -61,7 +62,13 @@ export function JudgeFirst({
   onRetrySentences,
   givenFirst = false,
   v2 = false,
+  paperStatus = null,
+  selectedSentence,
 }: {
+  /** 2차 ③ — 문제지 상태(v2 에서만 씀). ready 면 문장은 문제지 위에서 고르고 막대를 내보이지 않는다 · loading 이면 기다림 표시 */
+  paperStatus?: 'loading' | 'missing' | 'unreadable' | 'ready' | null
+  /** 문제지 위에서 고른 문장(0부터) — 화면이 내려 준다. undefined 면 이 칸이 스스로 들고 있다 */
+  selectedSentence?: number | null
   /** CSAT_ANALYSIS_V2 — 주 행동(확정)만 크게, 「바로 해설 보기」 는 아래 작은 글 링크로 물러난다 */
   v2?: boolean
   /** 문장 넣기 — 지문의 1번 문장이 종이 문제지에서는 지문 위 상자의 「주어진 문장」 이다(작업 F author 2 · S38). 번호는 그대로 두고 말로 밝힌다 */
@@ -97,6 +104,11 @@ export function JudgeFirst({
   const fromExam = examChoice != null
   const picked = fromExam ? examChoice : choice
   const max = Math.max(1, ...sentences)
+  const mode = judgePickMode(v2, paperStatus)
+  // 문제지 위에서 고른 문장을 이 칸의 값으로 받는다(제출에 실린다)
+  useEffect(() => {
+    if (selectedSentence !== undefined) setSentence(selectedSentence)
+  }, [selectedSentence])
   const pickSentence = (i: number) => {
     const next = sentence === i ? null : i
     setSentence(next)
@@ -137,7 +149,33 @@ export function JudgeFirst({
         ) : null}
       </fieldset>
 
-      {sentences.length ? (
+      {sentences.length && mode === 'paper' ? (
+        <fieldset className={styles.gateField} data-testid="judge-paper-pick">
+          <legend className="break-keep">그 답을 정한 문장 하나</legend>
+          <p className={`${styles.judgeHint} break-keep`} role="status" data-testid="judge-paper-picked" data-picked={sentence ?? ''}>
+            {sentence != null ? `${sentence + 1}번째 문장을 골랐어요. 다른 문장을 누르면 바뀌어요.` : '왼쪽 문제지에서 그 문장을 눌러 고르세요.'}
+          </p>
+          {sentence != null ? (
+            <div className={styles.gateRow}>
+              <button type="button" className={styles.gateWord} disabled={pending} onClick={() => pickSentence(sentence)} data-testid="judge-paper-clear">
+                고른 문장 풀기
+              </button>
+            </div>
+          ) : null}
+          {givenFirst ? (
+            <p className={`${styles.judgeHint} break-keep`} data-testid="judge-given-first">
+              문제지 맨 위 상자의 「주어진 문장」 도 고를 수 있어요.
+            </p>
+          ) : null}
+        </fieldset>
+      ) : sentences.length && mode === 'loading' ? (
+        <fieldset className={styles.gateField} data-testid="judge-paper-loading" aria-busy="true">
+          <legend className="break-keep">그 답을 정한 문장 하나</legend>
+          <p className={`${styles.judgeHint} break-keep`} role="status">
+            문제지를 여는 중이에요. 열리면 지문에서 문장을 직접 눌러 고를 수 있어요.
+          </p>
+        </fieldset>
+      ) : sentences.length ? (
         <fieldset className={styles.gateField}>
           <legend className="break-keep">그 답을 정한 문장 하나{sentence != null ? ` · ${sentence + 1}번째 문장` : ''}</legend>
           <div className={styles.gateSentences}>
@@ -150,7 +188,7 @@ export function JudgeFirst({
           </div>
           {/* 막대에는 번호와 길이뿐이다 — 어느 문장인지 알 길을 한 줄로 알린다(트랙 B 화면 확인 2026-11-14) */}
           <p className={`${styles.judgeHint} break-keep`} data-testid="judge-hint" data-paper={paperReady}>
-            {paperReady ? '번호를 누르면 왼쪽 원문에서 그 문장이 표시돼요.' : '번호는 지문의 문장 순서예요. 왼쪽에 문제지가 열리면 누른 문장이 원문에 표시돼요.'}
+            {v2 ? '문제지를 열면 문장을 직접 고를 수 있어요.' : paperReady ? '번호를 누르면 왼쪽 원문에서 그 문장이 표시돼요.' : '번호는 지문의 문장 순서예요. 왼쪽에 문제지가 열리면 누른 문장이 원문에 표시돼요.'}
           </p>
           {givenFirst ? (
             <p className={`${styles.judgeHint} break-keep`} data-testid="judge-given-first">

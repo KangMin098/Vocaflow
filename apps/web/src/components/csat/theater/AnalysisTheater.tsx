@@ -104,6 +104,7 @@ import { LoopRail, loopStage } from './LoopRail'
 import { LoopSummaryCard } from './LoopSummaryCard'
 import { CriterionCard } from './CriterionCard'
 import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
+import { skeletonSentenceForRange } from './judge-paper-pick'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
@@ -1600,6 +1601,8 @@ export function AnalysisTheater({
     if (id !== scene) selectScene(id)
   }
   const toolTabs = TABS.filter((t) => t.id !== 'analysis')
+  // 한 바퀴(판단 ~ 대조) 동안은 지금 단계의 주 행동 하나만 — 강의 · 읽기 · 진행 · 같은 유형 · 속도는 「더 깊이」 를 연 뒤(또는 대조를 나간 뒤)에만 낸다(2차 ②)
+  const loopFocus = v2 && Boolean(judge) && !deeperOpen && tab === 'analysis' && (judging || probing != null || contrastOn)
   const selectEnvironment = (next: boolean, how: 'push' | 'replace' = 'push') => {
     setOverview(next)
     setTab('analysis')
@@ -1656,7 +1659,7 @@ export function AnalysisTheater({
         ) : null}
         {/* 강의 도구 — 재생 · 속도 · 대본 · 진행(차례) · 같은 유형. 분석 장면을 강의 진행에 묶지 않는다 */}
         <div className={styles.barRight} role="group" aria-label="강의 도구" data-testid="lecture-tools">
-          {toolTabs.map(({ id, label, Icon }) => (
+          {loopFocus ? null : toolTabs.map(({ id, label, Icon }) => (
             <button key={id} type="button" className={styles.toolBtn} aria-pressed={tab === id} onClick={() => openTool(id)} data-testid={`tool-${id}`}>
               <Icon size={13} aria-hidden /> {label}
             </button>
@@ -1664,7 +1667,7 @@ export function AnalysisTheater({
           <button type="button" className={styles.iconBtn} onClick={sfx.toggle} aria-pressed={sfx.on} title="효과음" aria-label="효과음">
             {sfx.on ? <Volume2 size={15} aria-hidden /> : <VolumeX size={15} aria-hidden />}
           </button>
-          {lec ? (
+          {lec && !loopFocus ? (
             <button
               type="button"
               className={styles.rate}
@@ -1675,7 +1678,7 @@ export function AnalysisTheater({
               {lec.rate.toFixed(2).replace(/0$/, '')}×
             </button>
           ) : null}
-          {lec ? (
+          {lec && !loopFocus ? (
             <button
               ref={playBtnRef}
               type="button"
@@ -1833,8 +1836,13 @@ export function AnalysisTheater({
             <b>기출문제 원본</b>
             <span className={styles.railTime}>{examLabel}</span>
           </p>
+          {v2 ? (
+            <button type="button" className={styles.paperFold} aria-expanded={paperOpen} onClick={() => setPaperOpen((o) => !o)} data-testid="paper-fold">
+              {paperOpen ? '지문 접기' : '지문 펴기'}
+            </button>
+          ) : null}
           <div className={styles.stream}>
-            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} highlights={flowRanges.length ? flowRanges : undefined} mark={paperMarkReq} />
+            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} highlights={flowRanges.length ? flowRanges : undefined} mark={paperMarkReq} onSentenceSelect={v2 && judging && paperStatus === 'ready' && map?.sentences.length ? (r) => { const k = skeletonSentenceForRange(currentPassage, map.sentences.map((x) => x.chars), r); if (k != null) setJudgeSentence(judgeSentence === k ? null : k) } : undefined} />
           </div>
           {/* 문항 단위 행동 — 「마치기」 는 열람 종료이지 이해 판정이 아니다 */}
           <div className={styles.itemActions} data-testid="workspace-actions">
@@ -1897,6 +1905,8 @@ export function AnalysisTheater({
                 onSkip={skipToContrast}
                 onSentence={setJudgeSentence}
                 paperReady={paperStatus === 'ready'}
+                paperStatus={paperStatus}
+                selectedSentence={judgeSentence}
                 sentencesFailed={mapFailed && !(map?.sentences ?? []).length}
                 givenFirst={typeId === 'R-INSERT'}
                 v2={v2}

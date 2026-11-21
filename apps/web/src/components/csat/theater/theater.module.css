@@ -828,7 +828,6 @@
 .noteEvidence .back { align-self: flex-start; }
 
 @media (prefers-reduced-motion: reduce) { .dockTip { transition: none; } }
-.paperClamp { padding: 6px 16px; border-bottom: 1px solid var(--bd); background: var(--p-light); font-size: 11.5px; color: var(--t2); }
 /* 작업공간 조작 영역 보강 — 링크 · 원문 다시 놓기 · 문제지 링크 · 폭 손잡이(시각 선은 2px, 잡는 자리는 44px) */
 .crumbs .back { min-width: var(--csat-workspace-target); justify-content: center; }
 .paperAgain { min-height: var(--csat-workspace-target); }
