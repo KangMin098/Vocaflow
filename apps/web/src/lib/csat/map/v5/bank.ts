@@ -238,8 +238,11 @@ function typeFitSays(o: Pick<CellOffer, 'fit' | 'itemTypes' | 'next' | 'units' |
   const lv = (t: string) => (p ? (nearestLevel(t, p.level, rule) ?? p.level) - p.level : 0)
   const lead = o.next ? '이 칸의 교재를 다 풀었어요. 다음에 해 볼 수 있는 것 — ' : '이 칸에 맞춘 교재는 아직 없어요. '
   if (o.fit === 'exact') return BANK_NOTE
-  if (o.fit === 'harder') return `${lead}이것은 같은 과제의 한 단계 어려운 유형(${typeList(o.itemTypes)}) 교재예요. 많이 틀려도 이 칸의 상태는 바뀌지 않아요. AI 검수만 거쳤어요.`
-  if (o.fit === 'easier') return `${lead}이것은 같은 과제의 한 단계 쉬운 유형(${typeList(o.itemTypes)}) 교재예요. 다 맞혀도 이 칸이 채워진 것은 아니에요 — 칸은 시험 기록으로만 바뀌어요. AI 검수만 거쳤어요.`
+  // 교재 유형 이름이 이 칸 유형 이름과 같으면 다른 것은 유형이 아니라 난도 단계다(F 17단계 낮음)
+  const sameType = typeList(o.itemTypes) !== '' && o.itemTypes.every((t) => new Set(itemTypesForCell(cell, rule).map(typeLabel)).has(typeLabel(t)))
+  const kind = (way: string) => sameType ? `같은 유형(${typeList(o.itemTypes)})의 한 단계 ${way} 난도 교재` : `같은 과제의 한 단계 ${way} 유형(${typeList(o.itemTypes)}) 교재`
+  if (o.fit === 'harder') return `${lead}이것은 ${kind('어려운')}예요. 많이 틀려도 이 칸의 상태는 바뀌지 않아요. AI 검수만 거쳤어요.`
+  if (o.fit === 'easier') return `${lead}이것은 ${kind('쉬운')}예요. 다 맞혀도 이 칸이 채워진 것은 아니에요 — 칸은 시험 기록으로만 바뀌어요. AI 검수만 거쳤어요.`
   const total = lessonsOf(o), here = o.itemTypes.filter((t) => lv(t) === 0), other = o.itemTypes.filter((t) => lv(t) !== 0)
   const k = Math.round((total * here.length) / o.itemTypes.length)
   const way = other.every((t) => lv(t) < 0) ? '쉬운' : other.every((t) => lv(t) > 0) ? '어려운' : '쉽거나 어려운'
