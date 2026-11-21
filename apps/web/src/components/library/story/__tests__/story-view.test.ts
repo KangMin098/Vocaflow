@@ -33,8 +33,8 @@ describe('groupCatalogByWork · countWorksAndEditions', () => {
     const { works } = groupCatalogByWork(releases, null)
     expect(works.map((w) => w.workKey)).toEqual(['gull-rock', 'other-gull-rock'])
     expect(works[0].editions.map((g) => [g.kind, g.targetCefr])).toEqual([
-      ['story_edition', 'B1'],
       ['easy_reader', 'A2'],
+      ['story_edition', 'B1'],
     ])
     expect(countWorksAndEditions(releases)).toEqual({ works: 2, editions: 3 })
   })
@@ -66,9 +66,9 @@ describe('groupCatalogByWork · countWorksAndEditions', () => {
       release({ title: 'Gull Rock', hookText: 'Story hook.' }),
     ]
     const { works } = groupCatalogByWork(releases, null)
-    expect(works[0].editions[0].kind).toBe('story_edition')
-    expect(works[0].title).toBe('Gull Rock')
-    expect(works[0].hookText).toBe('Story hook.')
+    expect(works[0].editions[0].kind).toBe('easy_reader')
+    expect(works[0].title).toBe('Gull Rock (Easy)')
+    expect(works[0].hookText).toBe('Easy hook.')
     // Story Edition 이 없으면 맨 앞 묶음(Easy Reader)의 것이다.
     const onlyEasy = groupCatalogByWork([releases[0]], null)
     expect(onlyEasy.works[0].title).toBe('Gull Rock (Easy)')

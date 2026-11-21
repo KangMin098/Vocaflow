@@ -74,3 +74,5 @@ export { EVIDENCE_POLICY, countReleases, decideEdition, validateThemeCollection 
 export type { EditionDecision, EditionState, PlanReason, PlanStatus, ReadingIdentity, ReleasePreview, ReviewEvidence } from './plan'
 export { ATTESTATION_SCHEMA, ATTESTATION_VALIDATOR, buildValidationAttestation, snapshotFromStored } from './attest'
 export type { AttestationBinding, AttestationResult, AttestationStage, ValidationAttestation } from './attest'
+export { measureStoryEdition, storyMeasurementWords } from './measure'
+export type { StoryCoverage, StoryDictionaryRow, StoryMeasurement, StoryWordFrequency } from './measure'

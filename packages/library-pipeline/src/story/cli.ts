@@ -7,6 +7,7 @@
 import {
   exportEditionTasks,
   exportReviewTasks,
+  measureWork,
   planWork,
   validateWork,
   type CommandReport,
@@ -25,10 +26,12 @@ export const STORY_CLI_USAGE = `LCP Story 로컬 제작 CLI (DB · 네트워크 
   export   --root <dir> --work <name> --stage review [--now <ISO>]
   validate --root <dir> --work <name> [--now <ISO>]
   plan     --root <dir> --work <name> [--out plan.json] [--now <ISO>]
+  measure  --root <dir> --work <name> --dictionary <dictionary.json> [--now <ISO>]
 
   --root  작업 root(링크 불가). 저장소 안이라면 gitignore 된 work/lcp-story 를 쓴다.
   --work  작업 이름(a-z0-9-). 원천 · 기준이 바뀌면 새 이름으로 내보낸다(같은 이름 덮기 거부).
   --now   시각 주입(재현용). 없으면 실행 시각.
+  --dictionary  {revision, entries:[{word,v_level}]} 형태의 기존 사전 스냅숏. 누락/미분류는 unknown으로 센다.
 종료 코드: 0 성공 · 2 대기/후보 없음 · 1 오류`
 
 // Map 이라 `toString` · `constructor` · `__proto__` 같은 Object.prototype 이름이 명령으로 잡히지 않는다.
@@ -36,13 +39,14 @@ const ALLOWED: ReadonlyMap<string, ReadonlySet<string>> = new Map([
   ['export', new Set(['root', 'work', 'source', 'policy', 'stage', 'now'])],
   ['validate', new Set(['root', 'work', 'now'])],
   ['plan', new Set(['root', 'work', 'now', 'out'])],
+  ['measure', new Set(['root', 'work', 'now', 'dictionary'])],
 ])
 
 const ISO_WITH_OFFSET = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,9})?)?(Z|[+-]\d{2}:\d{2})$/
 
 interface ParsedArgs {
   command: string
-  values: Partial<Record<'root' | 'work' | 'source' | 'policy' | 'stage' | 'now' | 'out', string>>
+  values: Partial<Record<'root' | 'work' | 'source' | 'policy' | 'stage' | 'now' | 'out' | 'dictionary', string>>
 }
 
 type Parsed = ParsedArgs | { error: string }
@@ -127,6 +131,9 @@ export function runStoryCli(argv: readonly string[], io: CliIo): number {
     }
   } else if (command === 'validate') {
     report = validateWork({ root: values.root, work: values.work, now })
+  } else if (command === 'measure') {
+    if (!values.dictionary) return fail('measure는 --dictionary가 필요하다')
+    report = measureWork({ root: values.root, work: values.work, now, dictionaryPath: values.dictionary })
   } else {
     report = planWork({ root: values.root, work: values.work, now, out: values.out ?? null })
   }

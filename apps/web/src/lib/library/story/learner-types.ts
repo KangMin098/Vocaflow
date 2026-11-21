@@ -33,6 +33,17 @@ export interface StoryCatalogRelease {
   /** 편집 목표 CEFR(실측 아님) — 없으면 null. */
   targetCefr: string | null
   publishedAt: string
+  totalWords?: number
+  seriesKey?: string | null
+  seriesTitle?: string | null
+  seriesPosition?: number | null
+  switchUnitIndex?: number
+}
+
+export interface StoryReleaseExtras {
+  sourceTextSha256?: string
+  units: { unitIndex: number; sourceStart: number; sourceEnd: number }[]
+  activities: { releaseKey: string; activityId: string; afterUnitId: string; afterUnitIndex: number }[]
 }
 
 /** 편집 판단 등급(실측 아님). */
@@ -85,6 +96,11 @@ export interface StoryContextNote {
  */
 export type StoryContextNotesView =
   | { status: 'ready'; releaseKey: string; unitIndex: number; notes: StoryContextNote[] }
+  | { status: 'unavailable'; reason: StoryGuidanceUnavailableReason }
+
+/** 발행된 단위의 풀이·맥락 주석. 본문과 동일한 발행 키/단위 결속으로만 표시하며 저장 문구를 바꾸지 않는다. */
+export type StoryReadingSupportsView =
+  | { status: 'ready'; releaseKey: string; unitIndex: number; glosses: StoryContextNote[]; contextNotes: StoryContextNote[] }
   | { status: 'unavailable'; reason: StoryGuidanceUnavailableReason }
 
 /** `story_my_progress()` 한 행 — 이 학습자 것만. 철회 · 권리 보류된 발행본도 이력으로 남는다(releaseAvailable=false). */
@@ -258,11 +274,13 @@ export type StoryCatalogPageState =
       progressError: StoryLearnerFailure | null
       /** 시작 전 선택 안내(공개 · 로그인과 무관). 실패해도 서가는 그대로다. */
       guidance: StoryGuidanceState
+      readingTotals?: { completedStories: number; readWords: number } | null
     }
   | { status: 'error'; failure: StoryLearnerFailure }
 
 /** 독서 화면(`/library/stories/[releaseKey]?unit=N`)의 서버 판정. 로그인 · 차단 판정 전에는 본문 · 목차 · 앵커를 싣지 않는다. */
 export type StoryReaderPageState =
+  | { status: 'preview'; release: StoryCatalogRelease; unit: StoryUnitBody; loginHref: string; guidance: StoryReleaseGuidanceView; readingSupports?: StoryReadingSupportsView }
   | {
       status: 'signed_out'
       /** 지원되는 로그인 복귀 URL(`loginUrlWithReturn`). */
@@ -299,6 +317,10 @@ export type StoryReaderPageState =
       guidance: StoryReleaseGuidanceView
       /** 단위 화면(`?unit=`)의 시대적 맥락 설명. 작품 입구에서는 부르지 않아 null 이다. 실패해도 본문 · 진도는 그대로다. */
       contextNotes: StoryContextNotesView | null
+      /** 새 읽기 도움 RPC. 단위 본문을 읽은 뒤 조회하며 오류를 빈 도움으로 바꾸지 않는다. */
+      readingSupports?: StoryReadingSupportsView | null
+      extras?: StoryReleaseExtras | null
+      nextStory?: StoryCatalogRelease | null
     }
 
 // ── D5-I01 선택 낱말 저장(Story 단어 도움 → 내 단어장) ──────────────────────────────

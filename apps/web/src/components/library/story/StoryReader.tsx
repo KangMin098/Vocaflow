@@ -14,6 +14,7 @@
 // - 학습자 행동 구조: 단위 고르기 → 읽기 → 읽음 표시 → (원하면) 원문 인용 추적 · 단어 뜻.
 // - 작품 입구 · 로그인 전 화면은 시작 전 선택 안내(편집 판단 부담 · 접힌 주의 — U1)를 공개 정보로 보인다(필수 확인 · 자동 열림 없음).
 // - 단위 화면은 본문 뒤에 그 단위의 시대적 맥락 설명(접힌 <details> — W2)을 긍정 확인(same) 뒤에만 보인다(필수 확인 · 자동 열림 없음).
+// - 공개 첫 회차에는 그 회차에 결속된 풀이·맥락 주석도 접어서 보인다. 다른 회차의 공개 범위를 넓히거나 읽음 표시를 만들지 않는다.
 // - D4(UX01~04 · docs/lcp-story/D4_IMPLEMENTATION.md): 입구는 고르는 정보(첫 장면 첫 문장 · 편집 목표 · 부담 · 접힌 주의) → 시작 행동 →
 //   선택 펼침(첫 장면 전체 · 원천 · 도움 사용법) 순서. 단위 화면은 작은 작품 맥락 + 단위 제목(h1) · 도구 줄의 맥락 설명 진입(결속된
 //   ready 설명이 있을 때만). 이어 읽기는 「마지막으로 연 단위」의 첫머리. 전 단위 표시 뒤 다음 행동은 실제 서가 공급에 맞춰 본문 한 곳에만.
@@ -47,10 +48,11 @@ import type {
 import { storyVaultHref } from '@/lib/library/story/return-context'
 
 import { StoryActivity } from './StoryActivity'
-import { activitySlotFor } from './story-activity-view'
-import { STORY_ACTIVITY_SLOTS } from './story-activity-slots'
+import { storyEventDimensions } from './story-event'
+import { navigateStoryDocument } from './story-document-navigation'
 import { returnToCatalog, type CatalogReturnClick } from './story-catalog-return'
-import { CONTEXT_NOTES_ID, StoryContextNotes } from './StoryContextNotes'
+import { CONTEXT_NOTES_ID } from './StoryContextNotes'
+import { StoryReadingSupports, readingSupportContext } from './StoryReadingSupports'
 import { StoryGuidance } from './StoryGuidance'
 import { StorySourcePanel } from './StorySourcePanel'
 import { StoryUnitText, type StoryWordLookupProps } from './StoryUnitText'
@@ -99,7 +101,7 @@ export interface StoryReaderProps {
   state: StoryReaderPageState
   releaseKey: string
   actions: StoryReaderActions
-  /** 이동(기본 router.push(href, { scroll: false })). */
+  /** 이동(기본: 검증된 내부 회차 URL로 새 문서 열기). 하네스는 함수를 주입할 수 있다. */
   navigate?: (href: string) => void
   /** 계측 주입(기본 track). */
   onEvent?: (e: PublicEvent) => void
@@ -125,14 +127,17 @@ export function StoryReader(props: StoryReaderProps) {
   const router = useRouter()
   const viewerId = state.status === 'ready' ? state.viewerId : null
   const { guard, status: authStatus, recheck: recheckAuth } = useStoryAuthGuard(viewerId, props.authGuard)
-  const navigate = props.navigate ?? ((href: string) => router.push(href, { scroll: false }))
-  const emit = props.onEvent ?? track
+  const navigate = props.navigate ?? navigateStoryDocument
+  const emit = (event: PublicEvent) => {
+    const dimensions = state.status === 'ready' ? storyEventDimensions(state.context) : state.status === 'preview' ? storyEventDimensions(state.release) : null
+    ;(props.onEvent ?? track)(event.name === 'story_reader_action' && dimensions ? { ...event, props: { ...event.props, ...dimensions } } : event)
+  }
   const retry = props.onRetry ?? (() => router.refresh())
   const refresh = props.onRefresh ?? (() => router.refresh())
   const reload = props.onReload ?? (() => window.location.reload())
 
   // 인증 바뀜은 개인 내용이 있는 ready 에서만 화면을 바꾼다. blocked · unavailable 은 서버가 말한 이유를 그대로 보인다(바뀜 화면 · 자동 새로 고침 없음).
-  const decision = readerAuthDecision(state.status, authStatus)
+  const decision = readerAuthDecision(state.status === 'preview' ? 'signed_out' : state.status, authStatus)
   const refreshRef = useRef(refresh)
   refreshRef.current = refresh
   const refreshedFor = useRef<StoryAuthGuard | null>(null)
@@ -159,6 +164,7 @@ export function StoryReader(props: StoryReaderProps) {
     )
   }
 
+  if (state.status === 'preview') return <PreviewReader state={state} emit={emit} lookup={props.wordLookup} />
   if (state.status === 'signed_out') return <SignedOut loginHref={state.loginHref} release={state.release} guidance={state.guidance} />
 
   if (state.status === 'blocked') {
@@ -233,7 +239,7 @@ function ReadyReader({
   wordLookup?: ComponentType<StoryWordLookupProps>
 }) {
   const { context, unit, siblings } = state
-  // 서가 복귀 push 는 Link 와 같은 기본 이동(맨 위로 스크롤) — 단위 이동용 navigate(scroll:false)와 다르다.
+  // 서가 복귀는 기존 push+refresh를 유지한다. 단위 위치 저장 뒤의 navigate는 기본적으로 새 문서를 연다.
   const router = useRouter()
   const latest = useRef({ actions, navigate, emit, refresh })
   latest.current = { actions, navigate, emit, refresh }
@@ -380,7 +386,8 @@ function ReadyReader({
     )
   }
 
-  const navLocked = snap.navPending !== null || !verified
+  // RSC가 읽음 표시를 먼저 갱신해도 완료 액션 응답이 끝나기 전 다음 이동은 기다린다.
+  const navLocked = snap.navPending !== null || snap.completing.length > 0 || !verified
   const go = (target: number, reason: StoryPositionReason) => {
     void session.go(target, reason)
   }
@@ -409,7 +416,7 @@ function ReadyReader({
 
   // T-0228 근거 선택 활동 — 연결한 활동의 after_unit 단위 · 긍정 확인(same)된 본인 화면 · 조회/제출 액션이 있을 때만.
   // 「본문에서 다시 확인」은 단위 본문의 복귀 강조를 그대로 쓴다(누를 때마다 nonce). 단위가 바뀌면 그 단위 것만 쓴다.
-  const activitySlot = unit ? activitySlotFor(STORY_ACTIVITY_SLOTS, releaseKey, unit.unitIndex) : null
+  const activitySlots = unit ? (state.extras?.activities ?? []).filter((slot) => slot.releaseKey === releaseKey && slot.afterUnitIndex === unit.unitIndex) : []
   const loadActivity = actions.loadActivity
   const submitActivity = actions.submitActivity
   const unitRevisit = revisit && revisitContext !== null && revisit.context === revisitContext ? { wordIndex: revisit.wordIndex, nonce: revisit.nonce } : null
@@ -437,7 +444,7 @@ function ReadyReader({
       : null
 
   // 맥락 설명 진입(D4-UX02): 긍정 확인(same) 뒤 · 지금 발행본 · 단위에 결속된 ready 설명이 있을 때만. 오류 · 미적용 · 어긋남 · 0개면 없다.
-  const noteCount = unit ? boundContextNoteCount(state.contextNotes, releaseKey, unit.unitIndex) : 0
+  const noteCount = unit ? boundContextNoteCount(readingSupportContext(state.readingSupports, state.contextNotes, releaseKey, unit.unitIndex), releaseKey, unit.unitIndex) : 0
   const notesState = notesOpen.unit === unitIndex ? notesOpen : { unit: unitIndex, open: false, viaEntry: false }
   const openNotesFromEntry = () => {
     setNotesOpen({ unit: unitIndex, open: true, viaEntry: true })
@@ -543,16 +550,17 @@ function ReadyReader({
                 revisit={unitRevisit}
                 onRevisitReturn={unitRevisit ? returnToCompare : undefined}
               />
-              <StoryContextNotes
+              <StoryReadingSupports
                 key={`notes:${releaseKey}:${unit.unitIndex}`}
-                view={state.contextNotes}
+                view={state.readingSupports}
+                fallback={state.contextNotes}
                 releaseKey={releaseKey}
                 unitIndex={unit.unitIndex}
-                open={notesState.open}
-                onOpenChange={(open) => setNotesOpen((s) => ({ unit: unitIndex, open, viaEntry: open ? s.viaEntry && s.unit === unitIndex : false }))}
-                onReturn={notesState.viaEntry && notesEntry ? returnToNotesEntry : undefined}
+                contextOpen={notesState.open}
+                onContextOpenChange={(open) => setNotesOpen((s) => ({ unit: unitIndex, open, viaEntry: open ? s.viaEntry && s.unit === unitIndex : false }))}
+                onContextReturn={notesState.viaEntry && notesEntry ? returnToNotesEntry : undefined}
               />
-              {activitySlot && loadActivity && submitActivity && verified ? (
+              {loadActivity && submitActivity && verified ? activitySlots.map((activitySlot) => (
                 <StoryActivity
                   key={`activity:${releaseKey}:${unit.unitIndex}:${activitySlot.activityId}`}
                   slot={activitySlot}
@@ -565,7 +573,7 @@ function ReadyReader({
                     if (revisitContext !== null) setRevisit((r) => ({ context: revisitContext, wordIndex, nonce: (r?.nonce ?? 0) + 1, kind }))
                   }}
                 />
-              ) : null}
+              )) : null}
               <div className={styles.actionZone}>
                 <div className={styles.actionRow}>
                   <CompleteControl
@@ -594,6 +602,9 @@ function ReadyReader({
                     </p>
                   ) : null}
                 </div>
+                {view.fullyCompleted ? (
+                  <NextStory release={state.nextStory} siblings={context.kind === 'easy_reader' ? siblings : []} />
+                ) : null}
                 {view.fullyCompleted ? (
                   <AfterCompletion
                     otherWorks={state.otherWorks}
@@ -642,6 +653,7 @@ function ReadyReader({
               {/* D4-UX01 정보 순서: 고르는 데 필요한 것(첫 장면 · 편집 목표 · 부담 · 접힌 주의) → 시작 행동 → 선택해서 펼치는 상세(첫 장면 전체 · 원천 · 도움 사용법). */}
               <EntrySelection release={state.release} guidance={state.guidance} />
               <EntryMain view={view} next={next} releaseKey={releaseKey} navLocked={navLocked} onGo={go} otherWorks={state.otherWorks} onCatalogLeave={leaveToCatalog} />
+              {view.fullyCompleted ? <NextStory release={state.nextStory} siblings={context.kind === 'easy_reader' ? siblings : []} /> : null}
               <EntryDetails release={state.release} source={context.source} withHelp />
             </>
           )}
@@ -1136,7 +1148,7 @@ function Siblings({ siblings, onSwitch }: { siblings: StoryCatalogRelease[] | nu
           <ul className={styles.siblingList}>
             {siblings.map((sibling) => (
               <li key={sibling.releaseKey}>
-                <Link href={readerHref(sibling.releaseKey, null)} className={styles.siblingLink} onClick={onSwitch} data-story-sibling>
+                <Link href={readerHref(sibling.releaseKey, sibling.switchUnitIndex ?? 0)} className={styles.siblingLink} onClick={onSwitch} data-story-sibling>
                   {KIND_LABEL[sibling.kind].name}
                   <span>
                     {editorialTargetLabel(sibling.targetCefr)} · {COVERAGE_LABEL[sibling.coverage]} · {sibling.unitCount}단위
@@ -1149,6 +1161,36 @@ function Siblings({ siblings, onSwitch }: { siblings: StoryCatalogRelease[] | nu
       )}
     </section>
   )
+}
+
+function PreviewReader({ state, emit, lookup }: { state: Extract<StoryReaderPageState, { status: 'preview' }>; emit: (event: PublicEvent) => void; lookup?: ComponentType<StoryWordLookupProps> }) {
+  const sent = useRef(false)
+  useEffect(() => {
+    if (sent.current) return
+    sent.current = true
+    emit({ name: 'story_reader_action', props: { action: 'preview_start', kind: state.release.kind, coverage: state.release.coverage, unit_index: 0, completed: false, ...storyEventDimensions(state.release) } })
+  }, [emit, state.release])
+  return <article className={styles.page} data-story-reader="preview">
+    <header className={styles.head}>
+      <Link href={CATALOG_HREF} className={styles.crumb}>← Stories</Link>
+      <h1 className={styles.title} lang="en">{state.unit.unitTitle ?? state.release.title}</h1>
+      <p className={styles.meta}>첫 회차 · {state.release.kind === 'easy_reader' ? '쉬운 판' : '현대화 판'}</p>
+      <StoryGuidance view={state.guidance} />
+    </header>
+    <StoryUnitText text={state.unit.text} tracing={false} lookup={lookup} />
+    <StoryReadingSupports view={state.readingSupports} releaseKey={state.release.releaseKey} unitIndex={0} />
+    <p className={styles.statusText}>{state.unit.unitCount > 1 ? '다음 회차도 읽어 보세요. 로그인하면 읽은 위치와 단어를 저장할 수 있어요.' : '이야기를 읽었어요. 로그인하면 읽음 표시와 단어를 저장할 수 있어요.'}</p>
+    <Link className={styles.cta} href={state.loginHref}>{state.unit.unitCount > 1 ? '로그인하고 2회차 읽기' : '로그인하고 기록 남기기'}</Link>
+  </article>
+}
+
+function NextStory({ release, siblings }: { release?: StoryCatalogRelease | null; siblings: StoryCatalogRelease[] | null }) {
+  const modern = siblings?.find((r) => r.kind === 'story_edition')
+  if (!release && !modern) return null
+  return <section className={styles.asideBlock} aria-label="다음 이야기">
+    {release ? <><h2 className={styles.asideTitle}>다음 이야기</h2><p lang="en">{release.hookText}</p><Link className={styles.ctaSecondary} href={readerHref(release.releaseKey, 0)} onClick={() => track({ name: 'story_reader_action', props: { action: 'next_story_start', kind: release.kind, coverage: release.coverage, unit_index: 0, completed: false, ...storyEventDimensions(release) } })}>{release.title} · 첫 회차 읽기</Link></> : null}
+    {modern ? <Link className={styles.siblingLink} href={readerHref(modern.releaseKey, 0)}>같은 이야기를 현대화 판으로 읽기</Link> : null}
+  </section>
 }
 
 function SignedOut({

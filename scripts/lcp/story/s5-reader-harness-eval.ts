@@ -60,12 +60,12 @@ export class FakeLearnerDb {
   }
 
   private available(r: Release | undefined): r is Release {
-    return !!r && r.withdrawn_at === null && r.rights_ok
+    return !!r && r.withdrawn_at === null && r.rights_ok && r.hash_ok !== false
   }
 
   private openRelease(key: unknown): Release {
     const r = this.state.releases.find((x) => x.release_key === key && x.withdrawn_at === null)
-    if (!r || !r.rights_ok) throw new Raise('story:release_unavailable')
+    if (!this.available(r)) throw new Raise('story:release_unavailable')
     return r
   }
 
@@ -87,8 +87,57 @@ export class FakeLearnerDb {
     return p
   }
 
+  private readerContext(r: Release, idx: number, uid: string | null): Json {
+    const u = r.units.find((x) => x.unit_index === idx)
+    if (!u) throw new Raise('story:unit_not_found')
+    const p = uid ? this.progressOf(uid, r.release_key) : undefined
+    return {
+      release_key: r.release_key, work_key: r.work_key, edition_key: r.edition_key, kind: r.kind, coverage: r.coverage,
+      completion_label: r.completion_label, counts_as_work_completion: r.counts_as_work_completion, counts_as_original_text_completion: false,
+      title: r.title, unit_count: r.unit_count,
+      progress: p ? { last_unit_index: p.last_unit_index, furthest_unit_index: p.furthest_unit_index, completed_unit_count: p.completed_units.length, completed: p.completed_at !== null } : null,
+      toc: r.units.map((x) => ({ unit_index: x.unit_index, unit_title: x.unit_title, completed: !!p && p.completed_units.includes(x.unit_index) })),
+      unit: { unit_index: idx, unit_title: u.unit_title, anchors: u.anchors.map((a) => ({ paragraph: a.paragraph, start: a.start, end: a.end, quote: a.quote })), offset_unit: 'utf16_code_unit' },
+      source: { ...r.source },
+    }
+  }
+
   call(fn: string, args: Json, uid: string | null): unknown {
     switch (fn) {
+      case 'story_discovery':
+        return (this.call('story_catalog', {}, uid) as Json[]).map((row) => {
+          const release = this.state.releases.find((r) => r.release_key === row.release_key)!
+          return { ...row, total_words: release.units.reduce((sum, u) => sum + (u.body.match(/[A-Za-z][A-Za-z'’-]*/g) ?? []).length, 0), series_key: release.series_key ?? null, series_title: release.series_title ?? null, series_position: release.series_position ?? null }
+        })
+      case 'story_preview_unit': {
+        if (args.p_unit_index !== 0) throw new Raise('story:auth_required', '42501')
+        const r = this.openRelease(args.p_release_key)
+        const u = r.units.find((unit) => unit.unit_index === 0)
+        if (!u) throw new Raise('story:unit_not_found')
+        return { context: this.readerContext(r, 0, null), body: { release_key: r.release_key, unit_index: 0, unit_count: r.unit_count, unit_title: u.unit_title, unit_text: u.body } }
+      }
+      case 'story_release_extras': {
+        this.requireLearner(uid)
+        const r = this.openRelease(args.p_release_key)
+        return {
+          release_key: r.release_key,
+          units: r.units.map((unit) => ({ unit_index: unit.unit_index, source_start: Math.min(...unit.anchors.map((a) => a.start)), source_end: Math.max(...unit.anchors.map((a) => a.end)) })),
+          activities: (r.activities ?? []).map((activity) => ({ ...activity })),
+        }
+      }
+      case 'story_reading_totals': {
+        const me = this.requireLearner(uid)
+        const progress = this.state.progress.filter((p) => p.user_id === me)
+        const completed = new Set<string>()
+        let words = 0
+        for (const p of progress) {
+          const release = this.state.releases.find((r) => r.release_key === p.release_key)
+          if (!release) continue
+          if (p.completed_at && release.counts_as_work_completion) completed.add(release.work_key)
+          for (const unit of release.units) if (p.completed_units.includes(unit.unit_index)) words += (unit.body.match(/[A-Za-z][A-Za-z'’-]*/g) ?? []).length
+        }
+        return { completed_stories: completed.size, read_words: words }
+      }
       case 'story_catalog':
         // catalog_hide = 하네스 경합 흉내(읽기 문맥 · 본문 조회 뒤 서가 조회 사이에 철회 · 권리 보류가 끼어든 경우) — 서가에서만 빠진다
         return this.state.releases
@@ -152,16 +201,7 @@ export class FakeLearnerDb {
         if (typeof idx !== 'number' || idx < 0 || idx >= r.unit_count) throw new Raise('story:unit_not_found')
         const u = r.units.find((x) => x.unit_index === idx)
         if (!u) throw new Raise('story:unit_not_found')
-        const p = this.progressOf(me, r.release_key)
-        return {
-          release_key: r.release_key, work_key: r.work_key, edition_key: r.edition_key, kind: r.kind, coverage: r.coverage,
-          completion_label: r.completion_label, counts_as_work_completion: r.counts_as_work_completion, counts_as_original_text_completion: false,
-          title: r.title, unit_count: r.unit_count,
-          progress: p ? { last_unit_index: p.last_unit_index, furthest_unit_index: p.furthest_unit_index, completed_unit_count: p.completed_units.length, completed: p.completed_at !== null } : null,
-          toc: r.units.map((x) => ({ unit_index: x.unit_index, unit_title: x.unit_title, completed: !!p && p.completed_units.includes(x.unit_index) })),
-          unit: { unit_index: idx, unit_title: u.unit_title, anchors: u.anchors.map((a) => ({ paragraph: a.paragraph, start: a.start, end: a.end, quote: a.quote })), offset_unit: 'utf16_code_unit' },
-          source: { ...r.source },
-        }
+        return this.readerContext(r, idx, me)
       }
       case 'story_release_guidance': {
         // 미적용 제안 _pending_lcp_story_u1_guidance.sql 의 규칙: anon 포함 · 서가와 같은 이용 가능 범위 · 키 형식 오류 / 불가는 0행 ·

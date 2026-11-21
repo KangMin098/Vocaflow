@@ -7,6 +7,7 @@
 // U1(T-0187 · dev 원장20261026110732) `public.story_release_guidance(p_release_key text default null)`(supabase/migrations/20261026110732_lcp_story_u1_guidance.sql) ·
 // W2(T-0189 · 미적용 제안) `public.story_unit_context_notes(p_release_key text, p_unit_index integer) returns jsonb`
 // (supabase/migrations/_pending_lcp_story_w2_context_notes.sql — 함수가 없으면 「불러오지 못함」).
+// `story_unit_reading_supports`는 실제 본문 확인 뒤의 읽기 전용 도움이다. 비로그인은 공개 첫 회차만, 나머지는 학습자 판정을 따른다.
 //
 // 학습자 판정 = DB story.require_learner 와 같다: 쿠키 세션의 auth.getUser() 사용자가 있어야 하고, user_profiles.status 가
 //   'suspended' · 'deleted' 면 막는다(프로필 행이 없으면 막지 않는다 — isUsableAccount). 프로필 조회가 실패하면 닫는다(학습자 RPC 를 부르지 않는다).
@@ -35,6 +36,7 @@ import type {
   StoryCompletionLabel,
   StoryContextNote,
   StoryContextNotesView,
+  StoryReadingSupportsView,
   StoryCoverage,
   StoryKind,
   StoryLearnerFailure,
@@ -53,6 +55,7 @@ import type {
   StorySourceCoverage,
   StoryUnitBody,
   StoryUnitCompletionResult,
+  StoryReleaseExtras,
 } from './learner-types'
 
 // ── 의존성(좁은 인터페이스 — 실제 Supabase 쿠키 클라이언트는 페이지 · 액션 경계에서 이 모양으로 넘긴다) ────────────
@@ -84,7 +87,12 @@ export type StoryLearnerRpcName =
   | 'story_complete_unit'
   | 'story_release_guidance'
   | 'story_unit_context_notes'
+  | 'story_unit_reading_supports'
   | 'story_unit_activity'
+  | 'story_discovery'
+  | 'story_preview_unit'
+  | 'story_release_extras'
+  | 'story_reading_totals'
 
 /** 쿠키 세션 클라이언트(anon 키 + 사용자 JWT · 비로그인이면 anon). */
 export interface StoryLearnerClient {
@@ -197,6 +205,7 @@ const STORY_CODE_MAP: Readonly<Record<string, StoryLearnerFailureCode>> = {
   'story:reader_context_mismatch': 'reader_data_invalid',
   'story:guidance_mismatch': 'reader_data_invalid',
   'story:context_notes_mismatch': 'reader_data_invalid',
+  'story:reading_supports_mismatch': 'reader_data_invalid',
   'story:activity_locked': 'activity_locked',
   'story:activity_unsupported': 'activity_unavailable',
   'story:activity_not_found': 'activity_unavailable',
@@ -215,6 +224,7 @@ const MAY_BE_MISSING: readonly StoryLearnerRpcName[] = [
   'story_reader_context',
   'story_release_guidance',
   'story_unit_context_notes',
+  'story_unit_reading_supports',
   // T-0228 — 근거 선택 활동(사용자 승인 전 · 미적용일 수 있다)
   'story_unit_activity',
 ]
@@ -334,6 +344,9 @@ function parseCatalogRow(raw: unknown): StoryCatalogRelease | null {
     unitCount: unit_count,
     targetCefr: target_cefr,
     publishedAt: published_at,
+    ...(isCount(raw.total_words) ? { totalWords: raw.total_words } : {}),
+    ...(strOrNull(raw.series_key) && strOrNull(raw.series_title) && (raw.series_position === null || isCount(raw.series_position))
+      ? { seriesKey: raw.series_key, seriesTitle: raw.series_title, seriesPosition: raw.series_position } : {}),
   }
 }
 
@@ -474,6 +487,37 @@ async function loadContextNotes(client: StoryLearnerClient, releaseKey: string, 
   const parsed = parseStoryContextNotes(res.data, { releaseKey, unitIndex })
   if (!parsed) return { status: 'unavailable', reason: 'invalid' }
   return { status: 'ready', ...parsed }
+}
+
+/** 새 RPC의 좁은 공개 응답만 허용한다. 잘못된 결속·빈 문구·중복 ID는 도움 없음이 아니라 invalid다. */
+export function parseStoryReadingSupports(
+  data: unknown,
+  expected: { releaseKey: string; unitIndex: number },
+): Extract<StoryReadingSupportsView, { status: 'ready' }> | null {
+  if (!isRecord(data) || Object.keys(data).some(k => !['release_key', 'unit_index', 'glosses', 'context_notes'].includes(k))) return null
+  if (data.release_key !== expected.releaseKey || !isStoryReleaseKey(data.release_key)) return null
+  if (data.unit_index !== expected.unitIndex || !isUnitIndex(data.unit_index)) return null
+  const seen = new Set<string>()
+  const notes = (raw: unknown): StoryContextNote[] | null => {
+    if (!Array.isArray(raw)) return null
+    const out: StoryContextNote[] = []
+    for (const row of raw) {
+      if (!isRecord(row) || Object.keys(row).some(k => !['id', 'text'].includes(k))) return null
+      if (!nonEmpty(row.id) || seen.has(row.id) || typeof row.text !== 'string' || row.text.trim() === '') return null
+      seen.add(row.id)
+      out.push({ id: row.id, text: row.text })
+    }
+    return out
+  }
+  const glosses = notes(data.glosses), contextNotes = notes(data.context_notes)
+  if (!glosses || !contextNotes) return null
+  return { status: 'ready', releaseKey: data.release_key, unitIndex: data.unit_index, glosses, contextNotes }
+}
+
+async function loadReadingSupports(client: StoryLearnerClient, releaseKey: string, unitIndex: number): Promise<StoryReadingSupportsView> {
+  const res = await callRpc(client, 'story_unit_reading_supports', { p_release_key: releaseKey, p_unit_index: unitIndex })
+  if (!res.ok) return { status: 'unavailable', reason: guidanceReason(res) }
+  return parseStoryReadingSupports(res.data, { releaseKey, unitIndex }) ?? { status: 'unavailable', reason: 'invalid' }
 }
 
 /** `story_my_progress()` 전체. */
@@ -787,7 +831,7 @@ export function parseStoryUnitCompletion(data: unknown): Omit<StoryUnitCompletio
 export async function loadStoryCatalogPage(deps: StoryLearnerDeps): Promise<StoryCatalogPageState> {
   try {
     const client = deps.client
-    const cat = await callRpc(client, 'story_catalog', {})
+    const cat = await discovery(client)
     if (!cat.ok) return { status: 'error', failure: cat }
     const releases = parseStoryCatalog(cat.data)
     if (!releases) return { status: 'error', failure: fail('reader_data_invalid') }
@@ -816,7 +860,10 @@ export async function loadStoryCatalogPage(deps: StoryLearnerDeps): Promise<Stor
     if (!progress) {
       return { status: 'ready', signedIn: true, viewerId, releases, progress: null, progressError: fail('reader_data_invalid'), guidance }
     }
-    return { status: 'ready', signedIn: true, viewerId, releases, progress, progressError: null, guidance }
+    const totals = await callRpc(client, 'story_reading_totals', {})
+    const readingTotals = totals.ok && isRecord(totals.data) && isCount(totals.data.completed_stories) && isCount(totals.data.read_words)
+      ? { completedStories: totals.data.completed_stories, readWords: totals.data.read_words } : null
+    return { status: 'ready', signedIn: true, viewerId, releases, progress, progressError: null, guidance, readingTotals }
   } catch {
     return { status: 'error', failure: fail('temporary') }
   }
@@ -831,8 +878,52 @@ export interface StoryReaderRequest {
   returnPath: string
 }
 
+async function discovery(client: StoryLearnerClient) {
+  const result = await client.rpc('story_discovery', {})
+  if (result.error && isMissingFunction(result.error, String(result.error.message ?? ''))) return callRpc(client, 'story_catalog', {})
+  if (result.error) return mapStoryLearnerRpcError(result.error, 'story_discovery')
+  return { ok: true as const, data: result.data }
+}
+
+function readerHrefForPreview(key: string) { return `/library/stories/${key}` }
+
+async function loadExtras(client: StoryLearnerClient, releaseKey: string): Promise<StoryReleaseExtras | null> {
+  const result = await callRpc(client, 'story_release_extras', { p_release_key: releaseKey })
+  if (!result.ok || !isRecord(result.data) || result.data.release_key !== releaseKey || !Array.isArray(result.data.units) || !Array.isArray(result.data.activities)) return null
+  const units: StoryReleaseExtras['units'] = []
+  if (result.data.source_text_sha256 !== undefined && (typeof result.data.source_text_sha256 !== 'string' || !SHA256_RE.test(result.data.source_text_sha256))) return null
+  const activities: StoryReleaseExtras['activities'] = []
+  for (const raw of result.data.units) {
+    if (!isRecord(raw) || !isUnitIndex(raw.unit_index) || !isCount(raw.source_start) || !isCount(raw.source_end) || raw.source_end < raw.source_start) return null
+    units.push({ unitIndex: raw.unit_index, sourceStart: raw.source_start, sourceEnd: raw.source_end })
+  }
+  for (const raw of result.data.activities) {
+    if (!isRecord(raw) || !nonEmpty(raw.activity_id) || !nonEmpty(raw.after_unit_id) || !isUnitIndex(raw.after_unit_index)) return null
+    activities.push({ releaseKey, activityId: raw.activity_id, afterUnitId: raw.after_unit_id, afterUnitIndex: raw.after_unit_index })
+  }
+  return { units, activities, ...(typeof result.data.source_text_sha256 === 'string' ? { sourceTextSha256: result.data.source_text_sha256 } : {}) }
+}
+
+export function correspondingUnit(from: StoryReleaseExtras | null, to: StoryReleaseExtras | null, index: number): number {
+  if (from?.sourceTextSha256 && to?.sourceTextSha256 && from.sourceTextSha256 !== to.sourceTextSha256) return 0
+  const origin = from?.units.find((u) => u.unitIndex === index)
+  if (!origin || !to?.units.length) return 0
+  const ranked = [...to.units].sort((a, b) => {
+    const distance = (u: typeof a) => origin.sourceStart < u.sourceStart ? u.sourceStart - origin.sourceStart : origin.sourceStart > u.sourceEnd ? origin.sourceStart - u.sourceEnd : 0
+    return distance(a) - distance(b) || a.unitIndex - b.unitIndex
+  })
+  return ranked[0].unitIndex
+}
+
+export function chooseNextStory(rows: StoryCatalogRelease[], current: StoryCatalogRelease): StoryCatalogRelease | null {
+  const candidates = rows.filter((r) => r.workKey !== current.workKey)
+  const following = candidates.filter((r) => current.seriesKey && r.seriesKey === current.seriesKey && (r.seriesPosition ?? -1) > (current.seriesPosition ?? -1))
+  const pool = following.length ? following : candidates.filter((r) => !current.seriesKey || r.seriesKey !== current.seriesKey)
+  return [...pool].sort((a, b) => (a.seriesPosition ?? 0) - (b.seriesPosition ?? 0) || Number(b.kind === 'easy_reader') - Number(a.kind === 'easy_reader'))[0] ?? null
+}
+
 async function catalogRows(client: StoryLearnerClient): Promise<StoryCatalogRelease[] | null> {
-  const cat = await callRpc(client, 'story_catalog', {})
+  const cat = await discovery(client)
   return cat.ok ? parseStoryCatalog(cat.data) : null
 }
 
@@ -879,7 +970,7 @@ function catalogMatchesContext(row: StoryCatalogRelease, ctx: StoryReaderContext
 /**
  * 독서 화면 판정. 순서: 입력 형식(RPC 전) → 학습자 판정(비로그인 → signed_out · 차단 → blocked, 학습자 RPC 없음) →
  * story_reader_context(unit ?? 0) → `?unit=` 이 있으면 story_read_unit(같은 발행 키 · 단위 · 단위 수 · 제목에 결속) →
- * 본문이 있으면 story_unit_context_notes(실패 = contextNotes unavailable · 독서는 그대로) →
+ * 본문이 있으면 기존 맥락 주석과 story_unit_reading_supports(실패 = unavailable · 독서는 그대로) →
  * 서가 재관찰(이 발행본의 서가 메타 = release · 같은 작품의 다른 발행본 = siblings · 조회 성공인데 이 발행본이 없으면 unavailable ·
  * 조회 실패면 release · siblings 모두 null). 위치 기록 · 단위 완료를 부르지 않는다.
  */
@@ -895,6 +986,19 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
     const ctxReq = { releaseKey, returnPath: req.returnPath }
 
     const learner = await resolveStoryLearner(client)
+    if (!learner.ok && learner.code === 'auth_required' && unitIndex === 0) {
+      const preview = await callRpc(client, 'story_preview_unit', { p_release_key: releaseKey, p_unit_index: 0 })
+      if (!preview.ok) return { status: 'unavailable', failure: preview }
+      if (!isRecord(preview.data)) return { status: 'unavailable', failure: fail('reader_data_invalid') }
+      const body = parseStoryUnitBody(preview.data.body)
+      const context = parseStoryReaderContext(preview.data.context, { releaseKey, unitIndex: 0 })
+      const rows = await catalogRows(client)
+      const release = rows?.find((r) => r.releaseKey === releaseKey)
+      if (!body || !context || !release || body.releaseKey !== releaseKey || body.unitIndex !== 0 || body.unitCount !== context.unitCount || !catalogMatchesContext(release, context)) {
+        return { status: 'unavailable', failure: fail('reader_data_invalid') }
+      }
+      return { status: 'preview', release, unit: body, loginHref: loginUrlWithReturn(`${readerHrefForPreview(releaseKey)}?unit=${body.unitCount > 1 ? 1 : 0}`), guidance: await guidanceForRelease(client, rows!, releaseKey), readingSupports: await loadReadingSupports(client, releaseKey, 0) }
+    }
     if (!learner.ok) return readerFailureState(client, learner, ctxReq)
 
     const ctxRes = await callRpc(client, 'story_reader_context', { p_release_key: releaseKey, p_unit_index: unitIndex })
@@ -920,22 +1024,28 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
     }
     // 맥락 설명은 본문을 받은 단위 화면에서만 · 본문 뒤에 부른다. 실패해도 본문 · 진도 판정은 그대로다(unavailable 로만 남는다).
     const contextNotes = body === null ? null : await loadContextNotes(client, releaseKey, body.unitIndex)
+    const readingSupports = body === null ? null : await loadReadingSupports(client, releaseKey, body.unitIndex)
 
     // 마지막 서가 조회 = 이용 가능 재관찰. 조회는 됐는데 이 발행본이 없으면(읽는 사이 철회 · 권리 보류) 앞서 읽은 본문을 보이지 않고 닫는다.
     // 조회 실패는 「정보를 불러오지 못함」(release · siblings 모두 null)이다.
     const rows = await catalogRows(client)
     if (!rows) {
-      return { status: 'ready', viewerId: learner.userId, context, release: null, unit: body, siblings: null, otherWorks: null, guidance: GUIDANCE_NOT_LOADED, contextNotes }
+      return { status: 'ready', viewerId: learner.userId, context, release: null, unit: body, siblings: null, otherWorks: null, guidance: GUIDANCE_NOT_LOADED, contextNotes, readingSupports }
     }
     const release = rows.find((r) => r.releaseKey === context.releaseKey)
     if (!release) return { status: 'unavailable', failure: fail('release_unavailable') }
     if (!catalogMatchesContext(release, context)) return { status: 'unavailable', failure: fail('reader_data_invalid') }
-    const siblings = rows.filter((r) => r.workKey === context.workKey && r.releaseKey !== context.releaseKey)
+    const extras = await loadExtras(client, releaseKey)
+    const siblings = await Promise.all(rows.filter((r) => r.workKey === context.workKey && r.releaseKey !== context.releaseKey).map(async (row) => {
+      const target = await loadExtras(client, row.releaseKey)
+      return { ...row, switchUnitIndex: correspondingUnit(extras, target, unitIndex) }
+    }))
+    const nextStory = chooseNextStory(rows, release)
     // 다른 작품 수(D4-UX04) — 같은 서가 행에서 센다. 새 조회 · 추천 API 없음.
     const otherWorks = new Set(rows.filter((r) => r.workKey !== context.workKey).map((r) => r.workKey)).size
     // 선택 안내는 작품 입구(?unit 없음)에서만 보인다 — 단위 화면에서는 부르지 않는다. 실패해도 독서는 그대로다.
     const guidance = unit === null ? await guidanceForRelease(client, rows, releaseKey) : GUIDANCE_NOT_LOADED
-    return { status: 'ready', viewerId: learner.userId, context, release, unit: body, siblings, otherWorks, guidance, contextNotes }
+    return { status: 'ready', viewerId: learner.userId, context, release, unit: body, siblings, otherWorks, guidance, contextNotes, readingSupports, extras, nextStory }
   } catch {
     return { status: 'unavailable', failure: fail('temporary') }
   }

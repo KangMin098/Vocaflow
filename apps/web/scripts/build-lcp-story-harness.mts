@@ -94,6 +94,7 @@ if (/url\(\.\//.test(fontCss)) throw new Error('relative font url left in harnes
 const SERVER_ACTION_MODULES: Record<string, string> = {
   'src/app/admin/curation/actions.ts': '__action',
   'src/app/admin/curation/story-actions.ts': '__story',
+  'src/app/admin/curation/redesign-actions.ts': '__story',
 }
 const USE_SERVER = /^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*['"]use server['"]/
 

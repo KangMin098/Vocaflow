@@ -71,6 +71,12 @@ export interface ReaderRelease {
   published_at: string
   withdrawn_at: string | null
   rights_ok: boolean
+  /** Redesign harness-only integrity guard; false models a failed stored-artifact rehash. */
+  hash_ok?: boolean
+  series_key?: string | null
+  series_title?: string | null
+  series_position?: number | null
+  activities?: { activity_id: string; after_unit_id: string; after_unit_index: number }[]
   unit_count: number
   units: ReaderUnit[]
   source: ReaderSource
@@ -165,6 +171,11 @@ function build(): ReaderDbState {
     label: k,
     withdrawn_at: null,
     rights_ok: true,
+    hash_ok: true,
+    activities: [],
+    series_key: 'synthetic-shore-stories',
+    series_title: 'Shore Stories (synthetic)',
+    series_position: o.work_key === 'synthetic-gull-rock' ? 1 : 2,
     published_at: '2026-10-25T03:00:00.000Z',
     counts_as_work_completion: o.coverage === 'complete_work',
     completion_label: o.coverage === 'complete_work' ? 'adapted_full_work' : 'adapted_partial',

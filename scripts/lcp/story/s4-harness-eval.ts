@@ -27,6 +27,8 @@ import {
   publishStory,
   recordStoryRights,
   registerStoryCandidate,
+  requireStoryStaff,
+  callStoryRpc,
   submitStoryReview,
   withdrawStory,
   type StoryDeps,
@@ -36,6 +38,7 @@ import {
 } from '../../../apps/web/src/lib/library/story/admin'
 import { attestStoryValidation } from '../../../apps/web/src/lib/library/story/witness'
 import { sha256Canonical, sha256Hex } from '../../../packages/library-pipeline/src/story/canonical'
+import { EditionArtifactSchema, measureStoryEdition, storyMeasurementWords } from '../../../packages/library-pipeline/src/story/server'
 
 type Json = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -61,6 +64,8 @@ export interface FakeState {
   releases: Json[]
   faults: Record<string, Fault>
   rpc_log: { fn: string; actor: string | null; result: 'ok' | 'error' | 'network'; code?: string }[]
+  series?: Json[]
+  measurements?: Json[]
 }
 
 export function emptyState(): FakeState {
@@ -137,6 +142,34 @@ export class FakeStoryDb {
 
   call(fn: string, args: Json, actor: Actor | null, service: boolean): unknown {
     switch (fn) {
+      case 'story_admin_series': {
+        this.requireStaff(actor, 'curator')
+        return this.state.series ?? []
+      }
+      case 'story_admin_set_series': {
+        this.requireStaff(actor, 'curator')
+        const release = this.state.releases.find(row => row.release_key === args.p_release_key && !row.withdrawn_at)
+        if (!release) throw new StoryRaise('story:release_unavailable')
+        this.state.series ??= []
+        let series = this.state.series.find(row => row.series_key === args.p_series_key)
+        if (!series) { series = { series_key: args.p_series_key, title: args.p_title, entries: [] }; this.state.series.push(series) }
+        series.title = args.p_title
+        series.entries = [...series.entries.filter((row: Json) => row.release_key !== args.p_release_key), { release_key: args.p_release_key, position: args.p_position }]
+        return { series_key: args.p_series_key, release_key: args.p_release_key, position: args.p_position }
+      }
+      case 'story_admin_measurement': {
+        this.requireStaff(actor, 'curator')
+        return (this.state.measurements ?? []).filter(row => row.version_id === args.p_version_id).at(-1)?.report ?? null
+      }
+      case 'story_admin_store_measurement': {
+        this.requireStaff(actor, 'curator')
+        const version = this.state.versions.find(row => row.id === args.p_version_id)
+        if (!version || args.p_report?.edition_sha256 !== version.edition_sha256) throw new StoryRaise('story:measurement_mismatch')
+        const hash = sha256Hex(JSON.stringify(args.p_report))
+        this.state.measurements ??= []
+        if (!this.state.measurements.some(row => row.version_id === version.id && row.hash === hash)) this.state.measurements.push({ version_id: version.id, report: args.p_report, hash })
+        return { version_id: version.id, report_sha256: hash }
+      }
       case 'story_admin_register_source': {
         const uid = this.requireStaff(actor, 'curator')
         const p = args.p_snapshot as Json
@@ -446,6 +479,30 @@ export async function runAction(action: string, rawArgs: unknown[], db: FakeStor
   const service: StoryServiceClient = { rpc: async (fn, args) => db.rpc(fn, (args ?? {}) as Json, null, true) }
   const deps: StoryDeps = { client, now: () => now }
   const args = rawArgs.map(decode)
+  if (['readStorySeriesAction', 'readStoryMeasurementAction', 'storeStoryMeasurementAction', 'arrangeStorySeriesAction', 'measureStoryVersionAction'].includes(action)) {
+    const auth = await requireStoryStaff(client, 'curator')
+    if (!auth.ok) return auth
+    let fn = 'story_admin_series'
+    let rpcArgs: Json = {}
+    if (action === 'readStoryMeasurementAction') { fn = 'story_admin_measurement'; rpcArgs = { p_version_id: args[0] } }
+    if (action === 'storeStoryMeasurementAction') { fn = 'story_admin_store_measurement'; rpcArgs = { p_version_id: args[0], p_report: args[1] } }
+    if (action === 'arrangeStorySeriesAction') { const input = args[0] as Json; fn = 'story_admin_set_series'; rpcArgs = { p_series_key: input.seriesKey, p_title: input.title, p_release_key: input.releaseKey, p_position: input.position } }
+    if (action === 'measureStoryVersionAction') {
+      const bundle = await loadStoryBundle(deps, args[0])
+      if (!bundle.ok) return bundle
+      const artifact = EditionArtifactSchema.parse(bundle.data.version.artifact)
+      const target = bundle.data.slot.production.target as Json
+      // Synthetic fixture dictionary only; the pure production measurement function remains real.
+      const dictionary = storyMeasurementWords(artifact).map(word => ({
+        word,
+        // Synthetic contrast for the browser: one difficult story word, all other words basic.
+        v_level: word === 'lighthouse' ? Math.min(11, (target.language.v_level_max as number) + 1) : 0,
+      }))
+      fn = 'story_admin_store_measurement'; rpcArgs = { p_version_id: args[0], p_report: measureStoryEdition(artifact, dictionary, target.language, 'synthetic-harness-dictionary@1') }
+    }
+    const result = await callStoryRpc(client, fn, rpcArgs)
+    return result.ok ? { ok: true, viewer: auth.viewer, data: result.data } : result
+  }
   switch (action) {
     case 'listStorySlotsAction': return listStorySlots(deps)
     case 'loadStoryBundleAction': return loadStoryBundle(deps, args[0])

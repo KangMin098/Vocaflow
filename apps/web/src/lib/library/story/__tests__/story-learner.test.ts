@@ -28,6 +28,8 @@ import {
   parseStoryUnitParam,
   recordStoryPosition,
   resolveStoryLearner,
+  correspondingUnit,
+  chooseNextStory,
   type StoryLearnerClient,
   type StoryLearnerRpcResponse,
 } from '../learner'
@@ -170,12 +172,16 @@ function dbError(message: string, code?: string): StoryLearnerRpcResponse {
 }
 
 const DEFAULT_RPC: Record<string, RpcHandler> = {
-  story_catalog: () => ok(CATALOG),
+  story_discovery: () => ok(CATALOG),
+  story_reading_totals: () => ok({ completed_stories: 0, read_words: 0 }),
+  story_release_extras: (args) => ok({ release_key: args?.p_release_key, units: [], activities: [] }),
+  story_preview_unit: () => dbError('story:release_unavailable'),
   story_release_guidance: (args) => ok(args?.p_release_key ? GUIDANCE.filter((g) => g.release_key === args.p_release_key) : GUIDANCE),
   story_my_progress: () => ok([progressRow()]),
   story_reader_context: (args) => ok(contextData(Number(args?.p_unit_index ?? 0))),
   story_read_unit: (args) => ok(unitRow(Number(args?.p_unit_index))),
   story_unit_context_notes: (args) => ok({ release_key: args?.p_release_key, unit_index: args?.p_unit_index, notes: [] }),
+  story_unit_reading_supports: (args) => ok({ release_key: args?.p_release_key, unit_index: args?.p_unit_index, glosses: [], context_notes: [] }),
   story_record_position: (args) =>
     ok([
       {
@@ -199,6 +205,81 @@ const DEFAULT_RPC: Record<string, RpcHandler> = {
       },
     ]),
 }
+
+describe('Story redesign boundaries', () => {
+  it('anonymous first unit comes only from preview RPC; no authenticated reads or writes', async () => {
+    const f = fake({ user: null, rpc: {
+      story_preview_unit: () => ok({ context: contextData(0, { progress: null, toc: contextData().toc.map((u: Json) => ({ ...u, completed: false })) }), body: unitRow(0) }),
+    } })
+    const state = await reader(f, '0')
+    expect(state).toMatchObject({ status: 'preview', unit: { unitIndex: 0, text: BODY } })
+    if (state.status !== 'preview') throw new Error('preview required')
+    expect(state.loginHref).toContain(encodeURIComponent(`/library/stories/${RK}?unit=1`))
+    expect(rpcNames(f)).not.toContain('story_read_unit')
+    expect(rpcNames(f)).not.toContain('story_reader_context')
+    expect(rpcNames(f)).not.toContain('story_record_position')
+  })
+
+  it('anonymous later unit does not call preview or authenticated reader', async () => {
+    const f = fake({ user: null })
+    expect(await reader(f, '1')).toMatchObject({ status: 'signed_out' })
+    expect(rpcNames(f)).not.toContain('story_preview_unit')
+    expect(rpcNames(f)).not.toContain('story_read_unit')
+    expect(rpcNames(f)).not.toContain('story_unit_reading_supports')
+  })
+
+  it('loads stored supports for the anonymous first unit only after a bound preview body', async () => {
+    const f = fake({ user: null, rpc: {
+      story_preview_unit: () => ok({ context: contextData(0, { progress: null, toc: contextData().toc.map((u: Json) => ({ ...u, completed: false })) }), body: unitRow(0) }),
+      story_unit_reading_supports: () => ok({ release_key: RK, unit_index: 0, glosses: [{ id: 'g', text: '  저장된 풀이 그대로  ' }], context_notes: [{ id: 'c', text: '현재 회차의 주석' }] }),
+    } })
+    expect(await reader(f, '0')).toMatchObject({ status: 'preview', readingSupports: { status: 'ready', releaseKey: RK, unitIndex: 0, glosses: [{ id: 'g', text: '  저장된 풀이 그대로  ' }] } })
+    expect(f.rpcCalls.find(c => c.fn === 'story_unit_reading_supports')?.args).toEqual({ p_release_key: RK, p_unit_index: 0 })
+    expect(rpcNames(f)).not.toContain('story_unit_context_notes')
+    expect(rpcNames(f)).not.toContain('story_record_position')
+    expect(rpcNames(f)).not.toContain('story_complete_unit')
+  })
+
+  it('loads supports for a signed-in unit without recording position or completion', async () => {
+    const f = fake({ rpc: { story_unit_reading_supports: () => ok({ release_key: RK, unit_index: 1, glosses: [{ id: 'g', text: '풀이' }], context_notes: [{ id: 'c', text: '맥락' }] }) } })
+    expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { text: BODY }, readingSupports: { status: 'ready', unitIndex: 1, contextNotes: [{ id: 'c', text: '맥락' }] } })
+    expect(rpcNames(f)).not.toContain('story_record_position'); expect(rpcNames(f)).not.toContain('story_complete_unit')
+  })
+
+  it('keeps support errors distinct from empty support while leaving a readable body usable', async () => {
+    for (const [response, reason] of [[dbError('missing', 'PGRST202'), 'not_ready'], [ok({ release_key: RK, unit_index: 2, glosses: [], context_notes: [] }), 'invalid'], [dbError('network'), 'temporary']] as const) {
+      const f = fake({ rpc: { story_unit_reading_supports: () => response } })
+      expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { text: BODY }, readingSupports: { status: 'unavailable', reason } })
+    }
+  })
+
+  it('does not request supports for an entry page, invalid body, or blocked learner', async () => {
+    for (const [f, unit] of [[fake(), undefined], [fake({ rpc: { story_read_unit: () => dbError('story:release_unavailable') } }), '1'], [fake({ profile: { status: 'suspended' } }), '1']] as const) {
+      await reader(f, unit)
+      expect(rpcNames(f)).not.toContain('story_unit_reading_supports')
+    }
+  })
+
+  it('a withdrawn preview fails closed even if catalog retains a stale row', async () => {
+    const f = fake({ user: null })
+    expect(await reader(f, '0')).toMatchObject({ status: 'unavailable', failure: { code: 'release_unavailable' } })
+  })
+
+  it('edition switch matches source ranges instead of copying unit number', () => {
+    expect(correspondingUnit({ units: [{ unitIndex: 5, sourceStart: 500, sourceEnd: 600 }], activities: [] }, {
+      units: [{ unitIndex: 0, sourceStart: 0, sourceEnd: 300 }, { unitIndex: 1, sourceStart: 300, sourceEnd: 700 }], activities: [],
+    }, 5)).toBe(1)
+    expect(correspondingUnit({ sourceTextSha256: SHA_A, units: [{ unitIndex: 0, sourceStart: 0, sourceEnd: 20 }], activities: [] }, { sourceTextSha256: SHA_B, units: [{ unitIndex: 4, sourceStart: 0, sourceEnd: 20 }], activities: [] }, 0)).toBe(0)
+  })
+
+  it('next story prefers the next work in series and its easy edition; no fake supply', () => {
+    const base = { releaseKey: RK, workKey: 'a', editionKey: 'easy-b1', kind: 'easy_reader' as const, coverage: 'complete_work' as const, completionLabel: 'adapted_full_work' as const, title: 'A', hookText: 'A hook', unitCount: 2, targetCefr: 'B1', publishedAt: '2026-01-01', seriesKey: 'holmes', seriesPosition: 0 }
+    const modern = { ...base, releaseKey: RK_SIB, workKey: 'b', kind: 'story_edition' as const, seriesPosition: 1 }
+    const easy = { ...modern, releaseKey: RK_OTHER, kind: 'easy_reader' as const }
+    expect(chooseNextStory([base, modern, easy], base)?.releaseKey).toBe(RK_OTHER)
+    expect(chooseNextStory([base], base)).toBeNull()
+  })
+})
 
 function fake(opts: FakeOptions = {}): Fake {
   const log: string[] = []
@@ -305,7 +386,7 @@ describe('loadStoryCatalogPage', () => {
     expect(s).toMatchObject({ status: 'ready', signedIn: false, viewerId: null, progress: null, progressError: null })
     if (s.status !== 'ready') throw new Error('ready expected')
     expect(s.releases.map((r) => r.releaseKey)).toEqual([RK, RK_SIB, RK_OTHER])
-    expect(rpcNames(f)).toEqual(['story_catalog', 'story_release_guidance'])
+    expect(rpcNames(f)).toEqual(['story_discovery', 'story_release_guidance'])
   })
 
   it('로그인: 본인 진도 · viewerId = 쿠키 세션 uid · 위치 · 완료 RPC 없음', async () => {
@@ -329,22 +410,22 @@ describe('loadStoryCatalogPage', () => {
         releaseAvailable: true,
       },
     ])
-    expect(rpcNames(f)).toEqual(['story_catalog', 'story_release_guidance', 'story_my_progress'])
+    expect(rpcNames(f)).toEqual(['story_discovery', 'story_release_guidance', 'story_my_progress', 'story_reading_totals'])
     expect(f.rpcCalls.every((c) => !c.args || !Object.values(c.args).includes(UID))).toBe(true)
   })
 
   it('서가 실패는 error(빈 서가가 아니다) · 진도도 부르지 않는다', async () => {
-    const f = fake({ rpc: { story_catalog: () => dbError('fetch failed') } })
+    const f = fake({ rpc: { story_discovery: () => dbError('fetch failed') } })
     expect(await loadStoryCatalogPage({ client: f.client })).toMatchObject({ status: 'error', failure: { code: 'temporary', retryable: true } })
-    expect(rpcNames(f)).toEqual(['story_catalog'])
-    const g = fake({ rpc: { story_catalog: () => ok(null) } })
+    expect(rpcNames(f)).toEqual(['story_discovery'])
+    const g = fake({ rpc: { story_discovery: () => ok(null) } })
     expect(await loadStoryCatalogPage({ client: g.client })).toMatchObject({ status: 'error', failure: { code: 'reader_data_invalid' } })
-    const h = fake({ rpc: { story_catalog: () => { throw new Error('socket hang up') } } })
+    const h = fake({ rpc: { story_discovery: () => { throw new Error('socket hang up') } } })
     expect(await loadStoryCatalogPage({ client: h.client })).toMatchObject({ status: 'error', failure: { code: 'temporary' } })
   })
 
   it('빈 서가는 실패가 아니다', async () => {
-    const f = fake({ user: null, rpc: { story_catalog: () => ok([]) } })
+    const f = fake({ user: null, rpc: { story_discovery: () => ok([]) } })
     expect(await loadStoryCatalogPage({ client: f.client })).toMatchObject({ status: 'ready', releases: [] })
   })
 
@@ -369,13 +450,13 @@ describe('loadStoryCatalogPage', () => {
       progress: null,
       progressError: { code: 'account_blocked' },
     })
-    expect(rpcNames(f)).toEqual(['story_catalog', 'story_release_guidance'])
+    expect(rpcNames(f)).toEqual(['story_discovery', 'story_release_guidance'])
   })
 
   it('프로필 오류: 진도 RPC 없음 · progressError=temporary', async () => {
     const f = fake({ profileError: { message: 'x' } })
     expect(await loadStoryCatalogPage({ client: f.client })).toMatchObject({ status: 'ready', progress: null, progressError: { code: 'temporary' } })
-    expect(rpcNames(f)).toEqual(['story_catalog', 'story_release_guidance'])
+    expect(rpcNames(f)).toEqual(['story_discovery', 'story_release_guidance'])
   })
 })
 
@@ -385,7 +466,7 @@ describe('loadStoryReaderPage', () => {
   it('입구(?unit 없음): 읽기 문맥(unit 0)만 · 본문 RPC 없음 · 다른 판본은 같은 작품 · 자기 제외', async () => {
     const f = fake()
     const s = await reader(f)
-    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_catalog', 'story_release_guidance'])
+    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_discovery', 'story_release_extras', 'story_release_extras', 'story_release_guidance'])
     expect(f.rpcCalls[0].args).toEqual({ p_release_key: RK, p_unit_index: 0 })
     expect(s).toMatchObject({ status: 'ready', viewerId: UID, unit: null })
     if (s.status !== 'ready') throw new Error('ready expected')
@@ -409,7 +490,7 @@ describe('loadStoryReaderPage', () => {
   it('?unit=1: 문맥 · 본문 모두 같은 발행 키 · 단위 · 본문은 저장값 그대로', async () => {
     const f = fake()
     const s = await reader(f, '1')
-    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_read_unit', 'story_unit_context_notes', 'story_catalog'])
+    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_read_unit', 'story_unit_context_notes', 'story_unit_reading_supports', 'story_discovery', 'story_release_extras', 'story_release_extras'])
     expect(f.rpcCalls[0].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
     expect(f.rpcCalls[1].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
     expect(f.rpcCalls[2].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
@@ -446,20 +527,20 @@ describe('loadStoryReaderPage', () => {
       release: expect.objectContaining({ releaseKey: RK, hookText: 'A gull waits for something.' }),
       guidance: { status: 'ready', guidance: { releaseKey: RK, targetCefr: 'B1', cognitiveDemand: 'high', backgroundLoad: 'moderate', cautions: CAUTIONS } },
     })
-    expect(rpcNames(f)).toEqual(['story_catalog', 'story_release_guidance'])
+    expect(rpcNames(f)).toEqual(['story_discovery', 'story_release_guidance'])
     expect(JSON.stringify(s)).not.toContain(BODY)
   })
 
   it('비로그인 + 서가 실패 · 서가에 없는 키 → release null', async () => {
-    const f = fake({ user: null, rpc: { story_catalog: () => dbError('fetch failed') } })
-    expect(await reader(f)).toMatchObject({ status: 'signed_out', release: null })
-    const g = fake({ user: null, rpc: { story_catalog: () => ok([catalogRow(RK_OTHER)]) } })
-    expect(await reader(g)).toMatchObject({ status: 'signed_out', release: null })
+    const f = fake({ user: null, rpc: { story_discovery: () => dbError('fetch failed') } })
+    expect(await reader(f, '1')).toMatchObject({ status: 'signed_out', release: null })
+    const g = fake({ user: null, rpc: { story_discovery: () => ok([catalogRow(RK_OTHER)]) } })
+    expect(await reader(g, '1')).toMatchObject({ status: 'signed_out', release: null })
   })
 
   it('안전하지 않은 복귀 경로는 /login 으로만', async () => {
     const f = fake({ user: null })
-    const s = await loadStoryReaderPage({ client: f.client }, { releaseKey: RK, unitParam: undefined, returnPath: '//evil.example' })
+    const s = await loadStoryReaderPage({ client: f.client }, { releaseKey: RK, unitParam: '1', returnPath: '//evil.example' })
     expect(s).toMatchObject({ status: 'signed_out', loginHref: '/login' })
   })
 
@@ -541,21 +622,21 @@ describe('loadStoryReaderPage', () => {
   })
 
   it('서가 조회 실패 → release · siblings 모두 null(「없음」과 구분) · 본문은 그대로', async () => {
-    const f = fake({ rpc: { story_catalog: () => dbError('fetch failed') } })
+    const f = fake({ rpc: { story_discovery: () => dbError('fetch failed') } })
     const s = await reader(f, '1')
     expect(s).toMatchObject({ status: 'ready', release: null, siblings: null, unit: { text: BODY } })
-    const g = fake({ rpc: { story_catalog: () => ok({ not: 'an array' }) } })
+    const g = fake({ rpc: { story_discovery: () => ok({ not: 'an array' }) } })
     expect(await reader(g)).toMatchObject({ status: 'ready', release: null, siblings: null })
   })
 
   it('같은 작품이 자기뿐이면 siblings [] · release 는 자기 행', async () => {
-    const g = fake({ rpc: { story_catalog: () => ok([catalogRow(RK), catalogRow(RK_OTHER, 'other-work')]) } })
+    const g = fake({ rpc: { story_discovery: () => ok([catalogRow(RK), catalogRow(RK_OTHER, 'other-work')]) } })
     expect(await reader(g)).toMatchObject({ status: 'ready', siblings: [], release: { releaseKey: RK } })
   })
 
   it('본문을 읽은 뒤 서가 재관찰에서 이 발행본이 사라졌으면(철회 · 보류) unavailable · 본문을 싣지 않는다', async () => {
     for (const unit of ['1', undefined]) {
-      const f = fake({ rpc: { story_catalog: () => ok([catalogRow(RK_SIB, WORK, 'a2'), catalogRow(RK_OTHER, 'other-work')]) } })
+      const f = fake({ rpc: { story_discovery: () => ok([catalogRow(RK_SIB, WORK, 'a2'), catalogRow(RK_OTHER, 'other-work')]) } })
       const s = await reader(f, unit)
       expect(s).toEqual({ status: 'unavailable', failure: { ok: false, code: 'release_unavailable', message: STORY_LEARNER_MESSAGES.release_unavailable, retryable: false } })
       expect(JSON.stringify(s)).not.toContain(BODY)
@@ -565,7 +646,7 @@ describe('loadStoryReaderPage', () => {
 
   it('서가 행이 읽기 문맥과 다른 발행본을 말하면 reader_data_invalid', async () => {
     for (const o of [{ title: 'Other' }, { unit_count: 4 }, { edition_key: 'a2' }, { completion_label: 'adapted_partial' }]) {
-      const f = fake({ rpc: { story_catalog: () => ok([{ ...catalogRow(RK), ...o }]) } })
+      const f = fake({ rpc: { story_discovery: () => ok([{ ...catalogRow(RK), ...o }]) } })
       expect(await reader(f, '1')).toMatchObject({ status: 'unavailable', failure: { code: 'reader_data_invalid' } })
     }
   })
@@ -589,8 +670,8 @@ describe('미발행 · 철회 · 권리 보류 = story:release_unavailable', () 
   const unavailable = () => dbError('story:release_unavailable')
 
   it('서가: DB 가 목록에서 뺀 발행본은 직접 링크 비로그인 메타에도 없다', async () => {
-    const f = fake({ user: null, rpc: { story_catalog: () => ok([catalogRow(RK_OTHER, 'other-work')]) } })
-    expect(await reader(f)).toMatchObject({ status: 'signed_out', release: null })
+    const f = fake({ user: null, rpc: { story_discovery: () => ok([catalogRow(RK_OTHER, 'other-work')]) } })
+    expect(await reader(f, '1')).toMatchObject({ status: 'signed_out', release: null })
   })
 
   it('직접 링크(문맥) · 본문 → unavailable(release_unavailable)', async () => {
@@ -1081,9 +1162,9 @@ describe('선택 안내 — 공개 읽기 · 실패는 「주의 없음」이 �
   })
 
   it('빈 서가는 안내를 부르지 않는다(ready · 빈 목록)', async () => {
-    const f = fake({ user: null, rpc: { story_catalog: () => ok([]) } })
+    const f = fake({ user: null, rpc: { story_discovery: () => ok([]) } })
     expect(await loadStoryCatalogPage({ client: f.client })).toMatchObject({ guidance: { status: 'ready', byRelease: {} } })
-    expect(rpcNames(f)).toEqual(['story_catalog'])
+    expect(rpcNames(f)).toEqual(['story_discovery'])
   })
 
   it('함수 없음(SQL 미적용 · PGRST202 · 42883) → not_ready · 결속 거부 → invalid · 일시 오류 → temporary — 서가 · 진도는 그대로', async () => {
@@ -1195,18 +1276,18 @@ describe('선택 안내 — 공개 읽기 · 실패는 「주의 없음」이 �
   })
 
   it('비로그인 판본 화면: 서가에 없는 키 · 서가 실패면 안내를 부르지 않는다', async () => {
-    const f = fake({ user: null, rpc: { story_catalog: () => ok([catalogRow(RK_SIB)]) } })
-    expect(await reader(f)).toMatchObject({ status: 'signed_out', release: null, guidance: { status: 'unavailable' } })
-    expect(rpcNames(f)).toEqual(['story_catalog'])
-    const g = fake({ user: null, rpc: { story_catalog: () => dbError('down') } })
-    await reader(g)
-    expect(rpcNames(g)).toEqual(['story_catalog'])
+    const f = fake({ user: null, rpc: { story_discovery: () => ok([catalogRow(RK_SIB)]) } })
+    expect(await reader(f, '1')).toMatchObject({ status: 'signed_out', release: null, guidance: { status: 'unavailable' } })
+    expect(rpcNames(f)).toEqual(['story_discovery'])
+    const g = fake({ user: null, rpc: { story_discovery: () => dbError('down') } })
+    await reader(g, '1')
+    expect(rpcNames(g)).toEqual(['story_discovery'])
   })
 
   it('함수 없음은 안내 RPC 도 reader_not_ready(읽기 문맥과 같은 대응) · 다른 RPC 는 temporary 그대로', () => {
     const missing = { message: 'Could not find the function', code: 'PGRST202' }
     expect(mapStoryLearnerRpcError(missing, 'story_release_guidance')).toMatchObject({ code: 'reader_not_ready' })
-    expect(mapStoryLearnerRpcError(missing, 'story_catalog')).toMatchObject({ code: 'temporary' })
+    expect(mapStoryLearnerRpcError(missing, 'story_discovery')).toMatchObject({ code: 'temporary' })
     expect(mapStoryLearnerRpcError({ message: 'story:guidance_mismatch' }, 'story_release_guidance')).toMatchObject({ code: 'reader_data_invalid' })
   })
 })
@@ -1308,16 +1389,16 @@ describe('otherWorks — 같은 요청의 서가 행에서 이 작품 말고 열
       const f = fake()
       const s = await reader(f, unit)
       expect(s).toMatchObject({ status: 'ready', otherWorks: 1 })
-      expect(rpcNames(f).filter((n) => n === 'story_catalog')).toHaveLength(1)
+      expect(rpcNames(f).filter((n) => n === 'story_discovery')).toHaveLength(1)
     }
-    const only = fake({ rpc: { story_catalog: () => ok([catalogRow(RK), catalogRow(RK_SIB, WORK, 'a2')]) } })
+    const only = fake({ rpc: { story_discovery: () => ok([catalogRow(RK), catalogRow(RK_SIB, WORK, 'a2')]) } })
     expect(await reader(only)).toMatchObject({ status: 'ready', otherWorks: 0 })
-    const many = fake({ rpc: { story_catalog: () => ok([...CATALOG, catalogRow(`lsr_${'d'.repeat(32)}`, 'third-work'), catalogRow(`lsr_${'e'.repeat(32)}`, 'third-work', 'a2')]) } })
+    const many = fake({ rpc: { story_discovery: () => ok([...CATALOG, catalogRow(`lsr_${'d'.repeat(32)}`, 'third-work'), catalogRow(`lsr_${'e'.repeat(32)}`, 'third-work', 'a2')]) } })
     expect(await reader(many)).toMatchObject({ status: 'ready', otherWorks: 2 })
   })
 
   it('서가 조회 실패면 null(「다른 작품 없음」과 구분)', async () => {
-    const f = fake({ rpc: { story_catalog: () => dbError('down') } })
+    const f = fake({ rpc: { story_discovery: () => dbError('down') } })
     expect(await reader(f, '1')).toMatchObject({ status: 'ready', siblings: null, otherWorks: null })
   })
 })

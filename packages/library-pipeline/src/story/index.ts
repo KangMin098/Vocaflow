@@ -79,6 +79,7 @@ export {
   exportReviewTasks,
   openWorkDir,
   planWork,
+  measureWork,
   readResultFile,
   samePath,
   validateWork,
@@ -87,3 +88,5 @@ export {
 export { STORY_CLI_USAGE, parseStoryArgs, runStoryCli } from './cli'
 export { ATTESTATION_SCHEMA, ATTESTATION_VALIDATOR, buildValidationAttestation, snapshotFromStored } from './attest'
 export type { AttestationBinding, AttestationResult, AttestationStage, ValidationAttestation } from './attest'
+export { measureStoryEdition, storyMeasurementWords } from './measure'
+export type { StoryCoverage, StoryDictionaryRow, StoryMeasurement, StoryWordFrequency } from './measure'

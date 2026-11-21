@@ -182,7 +182,8 @@ export class StoryReaderSession {
 
   /** 시작 · 이어 읽기 · 이동 — 위치 기록이 성공하면 이벤트를 보내고 그 단위로 이동한다. */
   async go(unitIndex: number, reason: StoryPositionReason): Promise<void> {
-    if (this.snap.navPending || !this.canSend()) return
+    // 완료 액션의 RSC 재검증이 아직 처리 중이면 새 위치 액션/라우팅을 겹치지 않는다.
+    if (this.snap.navPending || this.snap.completing.length > 0 || !this.canSend()) return
     if (!Number.isInteger(unitIndex) || unitIndex < 0 || unitIndex >= this.opts.unitCount) return
     await this.sendPosition({ releaseKey: this.opts.releaseKey, unitIndex, reason, expectedViewerId: this.opts.viewerId })
   }

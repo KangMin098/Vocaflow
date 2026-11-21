@@ -195,7 +195,8 @@ export function decideEdition(input: EditionDecisionInput): EditionDecision {
     for (const issue of rv.issues) {
       if (issue.status !== 'open') continue
       if (issue.severity === 'critical' || issue.severity === 'major') {
-        reasons.push(reason('release', `${issue.severity}_issue_open:${issue.issue_id}`, `${issue.severity} 문제가 열려 있다`))
+        const id = 'issue_id' in issue ? issue.issue_id : issue.id
+        reasons.push(reason('release', `${issue.severity}_issue_open:${id}`, `${issue.severity} 문제가 열려 있다`))
         ok = false
       }
     }
