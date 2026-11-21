@@ -336,3 +336,6 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     ...(stall ? { stall } : {}),
   }
 }
+
+/** 2주 점검에서 모으는 중이고 「같은 방법으로 이어 가기」(keep_basic)를 내는 칸(S46) — 「한꺼번에 이어 가기」 의 대상. 화면 · 서버가 같은 규칙을 쓴다 */
+export const keepAllOf = (view: Pick<GoalReachView, 'checkpoints'>) => view.checkpoints.filter((c) => c.result.outcome === 'collecting' && c.result.proposals.some((p) => p.kind === 'keep_basic'))

@@ -80,6 +80,8 @@ export function outlookSays(v: GoalReachView, targetGrade: Grade | null): Outloo
     const say = PERIOD_SHORT_SAYS
     if (!reasons.includes(say)) reasons.push(say)
   }
+  // 17:35 ⑤(R10) — 같은 뜻을 두 번 말하지 않는다: 「분량 줄이기」 와 「계획 다시 세우기(분량 줄이기)」 가 함께 나오면 괄호 쪽 하나만(제안 · 판정 값은 그대로)
+  levers = levers.filter((l) => !levers.some((m) => m !== l && m.includes(`(${l})`)))
   return { reasons, levers, why }
 }
 
@@ -95,7 +97,7 @@ export function careOf(v: GoalReachView): { why: 'long_break' | 'checks_waiting'
   if (waited >= LONG_BREAK_DAYS) out.push({ why: 'long_break', say: `2주 점검이 ${Math.floor(waited / 7)}주째 그대로예요 — 오래 쉬었다면 응답지 한 장을 넣고 점검을 고른 뒤 계획을 다시 세워요. 남은 기간에 맞춰 다시 나눠요`, levers: ['응답지 한 장 넣기', '2주 점검 고르기', '계획 다시 세우기(분량 줄이기)'] })
   else if (waited >= CHECK_WAIT_DAYS) out.push({ why: 'checks_waiting', say: `2주 점검을 ${Math.floor(waited / 7)}주째 기다리고 있어요 — 점검을 고르면 다음 주기의 「이번 주에 할 것」 이 나와요`, levers: ['2주 점검 고르기'] })
   const weeks = v.checkpoints.reduce((a, c) => a + c.execution.weeks, 0), done = v.checkpoints.reduce((a, c) => a + c.execution.done, 0)
-  if (weeks > 0 && done * 2 < weeks) out.push({ why: 'plan_behind', say: `지난 주기에 계획한 칸 × 주 ${weeks}개 가운데 ${done}개를 했다고 표시했어요 — 분량을 줄여 다시 세우면 남은 기간에 맞춰 나눠요`, levers: ['분량 줄이기', '계획 다시 세우기(분량 줄이기)'] })
+  if (weeks > 0 && done * 2 < weeks) out.push({ why: 'plan_behind', say: `지난 주기에 계획한 칸 × 주 ${weeks}개 가운데 ${done}개를 했다고 표시했어요 — 분량을 줄여 다시 세우면 남은 기간에 맞춰 나눠요`, levers: ['계획 다시 세우기(분량 줄이기)'] })
   return [...out, ...stalled]
 }
 

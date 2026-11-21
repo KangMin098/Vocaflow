@@ -70,9 +70,9 @@ describe('점검 날 — 2주 점검', () => {
     expect(html).toMatch(/점검일 \d{1,2}월 \d{1,2}일/)
     expect(html).not.toMatch(/점검일 \d{4}-/)
   })
-  it('한꺼번에 이어 가기 — 진행과 중간 실패 말(B-W6)', () => {
-    expect(keepAllProgressSays(3, 11)).toBe('모으는 중인 칸을 저장하고 있어요 — 11칸 중 3칸 저장했어요.')
-    expect(keepAllFailedSays(3, 11, null)).toBe('11칸 중 3칸까지 저장하고 멈췄어요. 저장된 칸은 그대로예요 — 단추를 다시 누르면 남은 칸만 이어서 저장해요.')
+  it('한꺼번에 이어 가기 — 요청 하나(17:35 ⑤) · 진행과 실패 말', () => {
+    expect(keepAllProgressSays(11)).toBe('모으는 중인 11칸을 한 번에 저장하고 있어요.')
+    expect(keepAllFailedSays(11, null)).toBe('11칸을 저장하지 못했어요. 한 칸도 바뀌지 않았어요 — 단추를 다시 누르면 처음부터 저장해요.')
   })
   it('monthDay', () => { expect(monthDay('2026-01-05')).toBe('1월 5일') })
 })

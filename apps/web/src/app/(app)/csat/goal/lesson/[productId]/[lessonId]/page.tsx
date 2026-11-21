@@ -46,5 +46,5 @@ export default async function BankLessonPage({ params }: { params: Promise<{ pro
   }
   if (!got) return <Notice title="이 꼭지를 찾지 못했어요" body="교재가 닫혔거나 이 교재의 꼭지가 아니에요. 학습지도의 「이번 주에 할 것」 에서 다시 열어 주세요." />
   if (got.items.length === 0) return <Notice title="이 꼭지의 문항을 지금 풀 수 없어요" body="문항이 은행에서 빠졌거나 화면이 그릴 수 없는 꼴이에요. 학습지도로 돌아가 다른 꼭지를 풀어 주세요." />
-  return <BankLessonRunner lesson={got.lesson} items={got.items} dropped={got.dropped} />
+  return <BankLessonRunner lesson={got.lesson} items={got.items} dropped={got.dropped} productId={productId} />
 }
