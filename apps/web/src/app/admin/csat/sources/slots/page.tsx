@@ -3,6 +3,9 @@
 // 원천 자리표(읽기 전용 · 작업 S). 「자리」 = 학년 띠 × 공장 유형마다 보유/필요와 판정, 칸을 누르면 그 자리 글 목록.
 // 「원천」 = 원천별 수율 + 정책 값(임시 규칙 policy.ts). 데이터는 admin_source_* RPC — 오류는 0 으로 삼키지 않고 화면에 낸다.
 
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+
 import Link from 'next/link'
 import { Fragment } from 'react'
 
@@ -26,6 +29,7 @@ import { genreBaseline, genreTotals, sharesText, type GenreRow } from '@/lib/fac
 import { DEMAND_SLACK, demandGrid, demandTerm, EDITIONS_DEFAULT, isMissingRpc, PLAN_STATUS_LABEL, planStatus, type RoutePassRow, type RouteTypedRow } from '@/lib/factory/source-slots/demand-tab'
 import { countsText, originKinds, originLabel, type OriginKindRow } from '@/lib/factory/source-slots/origins'
 import { baselineRatios, BUNDLE_CONFUSION_SAMPLE, BUNDLE_LABEL, genreCell, genreCountsBySlot, type GenreCell } from '@/lib/factory/source-slots/genre-shortfall'
+import { writeTotal, yieldTable, type WriteYieldInput } from '@/lib/factory/source-slots/write-yield'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 import { createSlotOrderAction, saveDemandPlanAction, saveReuseRuleAction } from './actions'
@@ -172,14 +176,48 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
         </form>
       ) : null}
       {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} reuse={reuse.mode} planView={planView} />
-        : tab === 'demand' ? <DemandTab db={db} sources={sources} plans={plans.data} reuse={reuse.mode} planView={planView} />
+        : tab === 'demand' ? <DemandTab db={db} demand={demand} sources={sources} plans={plans.data} reuse={reuse.mode} planView={planView} />
         : tab === 'orders' ? <OrdersTab db={db} /> : tab === 'genre' ? <GenreTab db={db} /> : <SourcesTab db={db} />}
     </div>
   )
 }
 
+/** 집필량 실측 입력(scripts/source-order/write-yield.input.json) — 저장소 파일을 서버에서 읽는다. 못 읽으면 오류 문자열(통과율 모름으로 셈). */
+async function readWriteYield(): Promise<{ data: WriteYieldInput | null; error: string | null }> {
+  const f = path.resolve(process.cwd(), '../../scripts/source-order/write-yield.input.json')
+  try {
+    return { data: JSON.parse(await readFile(f, 'utf8')) as WriteYieldInput, error: null }
+  } catch (e) {
+    return { data: null, error: `write-yield.input.json: ${e instanceof Error ? e.message : String(e)}` }
+  }
+}
+
 /** 수요 — 수요원 × 띠 × 유형 필요 지문(설계 §1-3 계산식 그대로) · 수요원마다 제안/확정 · 근거 한 줄. */
-async function DemandTab({ db, sources, plans, reuse, planView }: { db: Db; sources: readonly DemandSource[]; plans: readonly DemandPlanRow[]; reuse: ReuseMode; planView: PlanView }) {
+async function DemandTab({ db, demand, sources, plans, reuse, planView }: { db: Db; demand: DemandSelection; sources: readonly DemandSource[]; plans: readonly DemandPlanRow[]; reuse: ReuseMode; planView: PlanView }) {
+  // 머리 한 줄(02:56) — 「써야 함」 모자람을 권당 글 수(WRITE_YIELD)로 다시 센 총 집필 편수. 자리표 탭과 같은 기본 격자(갈래 차원 없이).
+  const [counts, fitCounts, wy] = await Promise.all([
+    call<SlotCountRow>(db, 'admin_source_slot_counts'),
+    call<SlotFitRow>(db, 'admin_source_slot_fit_counts'),
+    readWriteYield(),
+  ])
+  const slotGrid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources, fits: fitCounts.data, reuse })
+  const wt = slotGrid ? writeTotal(slotGrid.cells.values(), wy.data ? yieldTable(wy.data) : []) : null
+  const head = (
+    <>
+      {counts.error ? <ErrorBox msg={`${counts.error} — 「써야 함」 집필 편수를 셈하지 않았습니다`} /> : null}
+      {fitCounts.error ? <ErrorBox msg={`${fitCounts.error} — 적합 표시 없이(as_type) 셈`} /> : null}
+      {wy.error ? <ErrorBox msg={`${wy.error} — 권당 글 수를 몰라 모든 써서 칸을 「통과율 모름」으로 셈`} /> : null}
+      {wt ? (
+        <p className={s.note}>
+          <strong>써야 함 총 집필 {wt.texts.toLocaleString()}편</strong>
+          {' '}— 모자람 {(wt.knownShort + wt.unknownShort + wt.zeroShort).toLocaleString()} 가운데 통과율 아는 {wt.knownCells}칸 {wt.knownShort.toLocaleString()}편 × 권당 글 ÷ 16
+          {wt.unknownCells ? ` · 통과율 모름 ${wt.unknownCells}칸 · 모자람 ${wt.unknownShort.toLocaleString()}편(셈 밖)` : ''}
+          {wt.zeroCells ? ` · 통과 0 ${wt.zeroCells}칸 · 모자람 ${wt.zeroShort.toLocaleString()}편(지금 길로 못 채움)` : ''}
+          <span className={s.flags}> (권당 글 = 16 ÷ 띠 × 예비 거름 × K1 · write-yield.input.json · {planView === 'proposed' ? '제안 포함' : '확정 기준'})</span>
+        </p>
+      ) : null}
+    </>
+  )
   // 길별 통과율 — 주문 결과만. 못 읽으면 오류를 보이고 모든 자리를 「아직 모름」으로(어림값으로 메우지 않는다).
   const [routes, typed] = await Promise.all([
     call<RoutePassRow>(db, 'admin_source_route_pass_rates'),
@@ -191,6 +229,7 @@ async function DemandTab({ db, sources, plans, reuse, planView }: { db: Db; sour
   const rowsWithNeed = SLOT_TYPES.filter((t) => SLOT_BANDS.some((b) => (byKey.get(`${b}:${t}`)?.sum ?? 0) > 0))
   return (
     <div className={s.scroll}>
+      {head}
       <p className={s.note}>
         <strong>필요 지문 = 필요 문항(Σ수요원 권 × 판 × 권당 지문 × 유형 몫 ÷ 겹쳐 쓰기) ÷ 길별 통과율 × 여유 {DEMAND_SLACK}</strong>
         {' '}— 셈된 자리 합 {g.total.toLocaleString()}편 · 통과율 아직 모름 {g.unknown}자리 · {planView === 'confirmed' ? '확정 계획만' : '제안 포함'} · 겹쳐 쓰기 {reuse === 'shared' ? '여러 권이 같이 씀(최댓값)' : '한 글은 한 권(합)'}
