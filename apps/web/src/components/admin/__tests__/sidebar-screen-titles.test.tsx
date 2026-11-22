@@ -24,10 +24,11 @@ function pages(dir: string): string[] {
   )
 }
 describe('관리자 화면 소속과 호환 경로', () => {
-  it('7개 상위와 23개 하위를 유지하며 코퍼스·진단·기준 책임을 분리한다', () => {
+  it('7개 상위와 24개 하위를 유지하며 코퍼스·진단·기준 책임을 분리한다', () => {
     expect(ADMIN_SECTIONS).toHaveLength(7)
     // 22 → 23 (2026-10-31 · c82eb8b7c): 학습자 영역에 「학습지도」 작업 공간(learners.learning-map · /admin/csat/learning-map) 추가
-    expect(ADMIN_SECTIONS.flatMap(section => section.workspaces)).toHaveLength(23)
+    // 23 → 24 (2026-11-22 ⑥): 학습자 영역에 「기출 학습 지표」(learners.csat-metrics · /admin/csat/metrics) 추가
+    expect(ADMIN_SECTIONS.flatMap(section => section.workspaces)).toHaveLength(24)
     expect(getAdminLocation('/admin/csat/learning-map')?.workspace?.id).toBe('learners.learning-map')
     expect(getAdminLocation('/admin/topic-corpus')?.workspace?.id).toBe('words.observations')
     expect(getAdminLocation('/admin/vrl/users')?.workspace?.id).toBe('learners.records')
