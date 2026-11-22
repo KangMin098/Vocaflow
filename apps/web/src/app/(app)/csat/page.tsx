@@ -30,6 +30,10 @@ import { HomeLanding } from '@/components/csat/home/HomeLanding'
 import { ChangesPanel } from '@/components/csat/home/ChangesPanel'
 import { TodayPanel } from '@/components/csat/home/TodayPanel'
 import { RecheckPanel } from '@/components/csat/home/RecheckPanel'
+import { WrongEntryPanel } from '@/components/csat/home/WrongEntryPanel'
+import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
+import { loadExamReport } from '@/lib/csat/diagnosis/report'
+import { loadEntryOrder } from '@/lib/csat/patterns/entry-server'
 import { loadItemAnswers } from '@/lib/csat/attempts/item-answer'
 import { recheckToday, recheckTrail } from '@/lib/csat/recheck/due'
 import { MapScreen } from '@/components/csat/diagnosis/map/MapScreen'
@@ -144,6 +148,26 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
       console.error('[csat-home recheck]', e)
     }
   }
+  // B5 「무엇부터」(CSAT_ANALYSIS_V2) — 가장 최근 응답지의 오답을 먼저 볼 순서로 첫 화면에(F 놓침 ⑪). 못 읽으면 칸을 싣지 않는다
+  let entry: ReactNode = null
+  if (process.env.CSAT_ANALYSIS_V2 === '1') {
+    try {
+      const { report, typeNames } = await loadExamReport(admin, userId)
+      const latest = report.latest ? report.trend.find((t) => t.sessionId === report.latest?.sessionId) : undefined
+      const wrongs = report.wrongLatest
+      if (latest && wrongs.length) {
+        const order = await loadEntryOrder(admin, latest.examId, wrongs)
+        const byNo = new Map(wrongs.map((w) => [w.no, w]))
+        const lines = order.flatMap((r) => {
+          const w = byNo.get(r.no)
+          return w?.itemId ? [{ no: r.no, href: itemDxHref(w.itemId, w.sessionId), typeName: typeNames[w.typeId] ?? '기출', reason: r.reason }] : []
+        }).slice(0, 3)
+        entry = <WrongEntryPanel examLabel={latest.label} lines={lines} total={wrongs.length} listHref={`/csat/diagnosis?tab=records&record=${latest.sessionId}`} />
+      }
+    } catch (e) {
+      console.error('[csat-home entry]', e)
+    }
+  }
   const mapSlot = mapData && (map === 'ok' || map === 'withheld') ? <MapScreen data={mapData} view="core" base="/csat/diagnosis" restore={restore} workspaceFirst /> : null
-  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck ? <>{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
+  return <HomeLanding exams={exams} map={map} mapSlot={mapSlot} focusKind={focusKind} returned={returned} restore={restore} progress={progress} todaySlot={today || recheck || entry ? <>{entry}{recheck}{today ? <><TodayPanel today={today} /><ChangesPanel changes={mapData?.v4?.changes ?? null} reassess={today.status === 'ok' ? today.reassess : null} hasRecord={(mapData?.v4?.sessions.length ?? 0) > 0} /></> : null}</> : null} todayCount={today?.status === 'ok' ? (today.starter ? today.starter.items.length : today.rows.length) : 0} />
 }

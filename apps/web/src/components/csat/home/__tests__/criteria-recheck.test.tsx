@@ -9,7 +9,7 @@ import type { Criterion } from '@/lib/csat/attempts/criterion'
 import { CriteriaBody } from '../CriteriaScreen'
 import { RecheckPanel } from '../RecheckPanel'
 
-const c: Criterion = { source: 'type', label: '이 유형의 기준', statement: '주장은 반복된다', when: ['통하는 때'], whenNot: ['안 통하는 때'] }
+const c: Criterion = { source: 'item', label: '이 문항의 기준', statement: '주장은 반복된다', when: ['통하는 때'], whenNot: ['안 통하는 때'] }
 
 describe('CriterionCard', () => {
   it('기준 · 조건 · 원문을 처음 값으로 둔 고쳐 쓰기 입력 · 담기 버튼', () => {

@@ -2,6 +2,7 @@
 //
 // 목표 도달 관리(뼈대 v5 · 설계서 C1 v2 §0-보) — 학습지도는 결과 입력만 받는다: 입력 · 지도 · 격차 · 안내 · 계획 · 점검 · 전망.
 // 엔진 스위치(CSAT_MAP_ENGINE=v5)가 켜져 있을 때만 연다. 꺼져 있으면 기존 학습지도(/csat)로 보낸다 — v4 경로는 그대로다.
+// 단 CSAT_ANALYSIS_V2 가 켜져 있으면 응답지 오답 목록(「무엇부터」 순서가 붙는 시험 기록 탭)으로 보낸다(F 놓침 ⑪ — 첫 화면으로 되돌려 길이 끊겼다).
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -21,7 +22,7 @@ export const metadata: Metadata = { title: '목표까지 — 학습지도' }
 export const dynamic = 'force-dynamic'
 
 export default async function GoalReachPage() {
-  if (!isV5()) redirect('/csat')
+  if (!isV5()) redirect(process.env.CSAT_ANALYSIS_V2 === '1' ? '/csat/diagnosis?tab=records' : '/csat')
   const { userId, identity } = await learnerSession()
   if (identity === 'unavailable') return <main className="break-keep p-6" role="alert"><h1>로그인 정보를 지금 확인하지 못했어요</h1><p className="mt-3">잠시 뒤 이 주소를 다시 열어 주세요.</p></main>
   if (!userId) redirect('/login?next=/csat/goal')

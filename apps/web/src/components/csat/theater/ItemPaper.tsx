@@ -27,6 +27,7 @@ import { splitSentences } from '@/lib/csat/passage-skeleton'
 import { highlightParts, type TextRange } from '@/lib/csat/reflow/text-highlights'
 
 import styles from './theater.module.css'
+import toneStyles from './paper-tones.module.css'
 import { OriginalPaperReader } from './OriginalPaperReader'
 
 const DEV = process.env.NODE_ENV === 'development'
@@ -56,7 +57,30 @@ export interface PaperPassage {
   status?: 'loading' | 'missing' | 'unreadable' | 'ready'
 }
 
-export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = null, highlights, onSentenceSelect, autoScroll = true, mark = null }: {
+/** 대조 단계 지문 위 표시(3차 ⑦) — 범위는 모두 지문 문자열 위치. flashKey 가 바뀔 때마다 flash 자리가 한 번 깜빡인다 */
+export interface PaperTones {
+  answer: TextRange[]
+  lure: TextRange[]
+  flash: TextRange[]
+  flashKey: number
+}
+
+const inRanges = (rs: readonly TextRange[], a: number, b: number) => rs.some((r) => r.start <= a && r.end >= b)
+
+/** 여러 갈래 범위를 겹치지 않는 조각으로 — 잘못된 범위는 버린다(highlightParts 와 같은 규칙) */
+export function toneParts(text: string, start: number, end: number, tones: PaperTones) {
+  const ok = (rs: readonly TextRange[]) => rs.filter((r) => Number.isInteger(r.start) && Number.isInteger(r.end) && r.start >= 0 && r.end <= text.length && r.end > r.start && r.start < end && r.end > start)
+  const answer = ok(tones.answer)
+  const lure = ok(tones.lure)
+  const flash = ok(tones.flash)
+  const cuts = [...new Set([start, end, ...[...answer, ...lure, ...flash].flatMap((r) => [Math.max(start, r.start), Math.min(end, r.end)])])].sort((x, y) => x - y)
+  return cuts.slice(0, -1).map((at, i) => {
+    const to = cuts[i + 1]
+    return { start: at, text: text.slice(at, to), answer: inRanges(answer, at, to), lure: inRanges(lure, at, to), flash: inRanges(flash, at, to) }
+  })
+}
+
+export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = null, highlights, onSentenceSelect, autoScroll = true, mark = null, tones = null }: {
   catalog: LearnerCatalog
   examId: string
   no: number
@@ -68,6 +92,8 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
   onSentenceSelect?: (range: TextRange) => void
   /** F08 — 원본 크롭 위에 짚을 밑줄: 고른 선지(choice) 또는 함축 밑줄 어구(implied). 대응이 확실할 때만 그린다 */
   mark?: CropMarkRequest | null
+  /** 대조 단계(지문이 열려 있을 때) — 정답 근거 · 끌린 구절 · 깜빡일 자리. 있으면 highlights 대신 이것으로 그린다 */
+  tones?: PaperTones | null
 }) {
   // null = 여는 중 · 'missing' = 기기에 이 회차 추출본이 없다
   const [paper, setPaper] = useState<CachedPaper | 'missing' | null>(null)
@@ -119,6 +145,14 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
   useEffect(() => {
     if (autoScroll && firstRange) markRef.current?.scrollIntoView({ block: 'center' })
   }, [firstRange?.start, firstRange?.end, highlights?.length, autoScroll]) // eslint-disable-line react-hooks/exhaustive-deps
+  // 대조 카드에서 선지를 누르면 그 자리를 열 가운데로 옮긴다
+  const flashRef = useRef<HTMLElement>(null)
+  const flashKey = tones?.flash.length ? tones.flashKey : null
+  useEffect(() => {
+    if (!autoScroll || flashKey == null) return
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    flashRef.current?.scrollIntoView?.({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
+  }, [flashKey, autoScroll])
 
   if (paper === null) {
     return (
@@ -163,7 +197,11 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
   const selectedRanges = highlights ?? (highlight ? [highlight] : [])
   const sentenceSpans = splitSentences(item.passage)
   const isSelected = (span: TextRange) => selectedRanges.some(r => r.start < span.end && r.end > span.start)
-  const renderText = (start: number, end: number) => highlightParts(item.passage, start, end, selectedRanges).map((part, i) => part.marked
+  const renderText = (start: number, end: number) => tones
+    ? toneParts(item.passage, start, end, tones).map((part, i, all) => part.answer || part.lure || part.flash
+      ? <mark key={part.flash ? `${part.start}:${tones.flashKey}` : part.start} ref={part.flash && !all.slice(0, i).some((x) => x.flash) ? flashRef : undefined} className={toneStyles.tone} data-answer={part.answer || undefined} data-lure={part.lure || undefined} data-flash={part.flash || undefined} data-testid="paper-tone">{part.text}</mark>
+      : <Fragment key={part.start}>{part.text}</Fragment>)
+    : highlightParts(item.passage, start, end, selectedRanges).map((part, i) => part.marked
     ? <mark key={part.start} ref={i === 0 || part.start === selectedRanges[0]?.start ? markRef : undefined} className={styles.paperMark} data-testid="paper-highlight">{part.text}</mark>
     : <Fragment key={part.start}>{part.text}</Fragment>)
 
@@ -205,6 +243,12 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
       <p className={styles.paperStem}>
         <b>{no}.</b> {item.stem}
       </p>
+      {tones && (tones.answer.length || tones.lure.length) ? (
+        <p className={toneStyles.legend} data-testid="paper-tone-legend">
+          {tones.answer.length ? <span className={toneStyles.legendAnswer}>정답 근거</span> : null}
+          {tones.lure.length ? <span className={toneStyles.legendLure}>내가 끌린 구절</span> : null}
+        </p>
+      ) : null}
       {onSentenceSelect ? <div className={styles.paperPassage} lang="en">{sentenceSpans.map((span, i) => <button type="button" className={styles.paperSentence} key={span.start} aria-label={`${i + 1}번 문장 · ${item.passage.slice(span.start, span.end)}`} aria-pressed={isSelected(span)} onClick={() => onSentenceSelect(span)}>{renderText(span.start, span.end)}</button>)}</div>
         : <p className={styles.paperPassage} lang="en">{renderText(0, item.passage.length)}</p>}
       {item.notes.length ? (

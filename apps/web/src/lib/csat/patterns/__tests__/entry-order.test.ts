@@ -43,13 +43,31 @@ describe('orderEntry', () => {
 })
 
 describe('weakCellLinks', () => {
-  it('다시 볼 오답이 있는 약한 칸만 · 유형 주소', () => {
+  const SID = '11111111-2222-3333-4444-555555555555'
+  it('다시 볼 오답이 있는 칸만 · 유형 주소 · 문항 화면 링크', () => {
     const out = weakCellLinks(
       [{ typeId: 'R-BLANK', answered: 6, correct: 2 }, { typeId: 'R-GIST', answered: 4, correct: 1 }],
-      [{ typeId: 'R-BLANK', itemId: 'x' }, { typeId: 'R-BLANK', itemId: null }, { typeId: 'R-GIST', itemId: null }],
+      [{ typeId: 'R-BLANK', itemId: '2026#31', no: 31, sessionId: SID, examLabel: '2026 수능' }, { typeId: 'R-BLANK', itemId: null, no: 32, sessionId: SID }, { typeId: 'R-GIST', itemId: null, no: 22, sessionId: SID }],
       '/csat/diagnosis',
     )
     expect(out).toHaveLength(1)
     expect(out[0]).toMatchObject({ typeId: 'R-BLANK', wrongWithScreen: 1, href: '/csat/diagnosis?tab=records&view=wrong&type=R-BLANK' })
+    expect(out[0].items).toHaveLength(1)
+    expect(out[0].items[0].href).toMatch(/^\/csat\/item\/.+\?dx=/)
+    expect(out[0].items[0].label).toBe('2026 수능 31번')
+  })
+  it('칸은 실제 오답 유형에서 — 최소 문항 수에 못 미친 유형도 오답이 있으면 뜬다 · 오답 많은 순', () => {
+    const out = weakCellLinks(
+      [{ typeId: 'R-BLANK', answered: 6, correct: 5 }],
+      [
+        { typeId: 'R-PURPOSE', itemId: 'a', no: 18, sessionId: SID },
+        { typeId: 'R-BLANK', itemId: 'b', no: 33, sessionId: SID },
+        { typeId: 'R-LONG', itemId: 'c', no: 41, sessionId: SID },
+        { typeId: 'R-LONG', itemId: 'd', no: 42, sessionId: SID },
+      ],
+      '/csat/diagnosis',
+    )
+    expect(out.map((c) => c.typeId)).toEqual(['R-LONG', 'R-BLANK', 'R-PURPOSE'])
+    expect(out[0].wrongWithScreen).toBe(2)
   })
 })

@@ -4,7 +4,7 @@
 // 지금 단계만 강조한다. 단계는 화면 상태에서 계산한다(순수 함수 `loopStage`) — 저장 상태를 따로 두지 않는다.
 import styles from './theater.module.css'
 
-export type LoopStage = 'judge' | 'miss' | 'contrast' | 'criterion' | 'apply' | 'recheck'
+export type LoopStage = 'judge' | 'miss' | 'contrast' | 'criterion' | 'apply' | 'recheck' | 'summary'
 
 export const LOOP_STAGES: ReadonlyArray<{ id: LoopStage; label: string }> = [
   { id: 'judge', label: '판단' },
@@ -13,6 +13,8 @@ export const LOOP_STAGES: ReadonlyArray<{ id: LoopStage; label: string }> = [
   { id: 'criterion', label: '기준' },
   { id: 'apply', label: '적용' },
   { id: 'recheck', label: '재확인' },
+  // 한 바퀴의 마지막 화면(3차 ⑩) — 단계 띠 끝 뒤에 선다
+  { id: 'summary', label: '얻은 것' },
 ]
 
 export interface LoopStageInput {
@@ -22,15 +24,19 @@ export interface LoopStageInput {
   probing: boolean
   contrastOn: boolean
   criterionKept: boolean
+  /** 대조 뒤 화면 단계(3차 ⑨ · LoopNextBar). 없으면 예전 규칙(담았으면 적용) */
+  step?: 'contrast' | 'criterion' | 'apply' | 'summary'
 }
 
 /** 지금 단계. 적용 · 재확인 문항은 그 문항 자체가 해당 단계다(판단 · 대조를 거쳐도 단계 표시는 그대로) */
 export function loopStage(i: LoopStageInput): LoopStage {
+  if (i.contrastOn && i.step === 'summary') return 'summary'
   if (i.phase === 'delayed') return 'recheck'
   if (i.phase === 'transfer') return 'apply'
   if (i.judging) return 'judge'
   if (i.probing) return 'miss'
-  if (i.contrastOn) return i.criterionKept ? 'apply' : 'contrast'
+  if (i.contrastOn && i.step && i.step !== 'contrast') return i.step
+  if (i.contrastOn) return i.step === 'contrast' ? 'contrast' : i.criterionKept ? 'apply' : 'contrast'
   return 'criterion'
 }
 
