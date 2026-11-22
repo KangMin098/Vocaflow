@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { SLOT_BANDS, SLOT_TYPES } from '../definition'
-import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parsePlanView, parseReuseRule, parseSlotSelection, slotKey, summarizeGaps, summarizeUnjudged, defaultOrderCount, orderKindFor, openOrdersBySlot, summarizeOrders, parseOrderForm, readOrderSources, orderDone, orderResultText, neighborReason, plainLedgerHeadline } from '../view'
+import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parsePlanView, parseReuseRule, parseSlotSelection, slotKey, summarizeGaps, summarizeUnjudged, defaultOrderCount, orderKindFor, openOrdersBySlot, summarizeOrders, parseOrderForm, readOrderSources, orderDone, orderResultText, neighborReason, plainLedgerHeadline, groupYieldRows, shortByVerdict, sourceGroupOf } from '../view'
 
 describe('buildSlotGrid', () => {
   it('모든 띠 × 유형 칸을 만들고 모르는 행을 센다', () => {
@@ -243,5 +243,27 @@ describe('멈춤 기준', () => {
     expect(parseOrderForm(f({ ...base, stopPct: '120' })).ok).toBe(false)
     expect(parseOrderForm(f({ ...base, stopRounds: '6' })).ok).toBe(false)
     expect(parseOrderForm(f({ ...base, stopRounds: '1.5' })).ok).toBe(false)
+  })
+})
+
+describe('17:03 검수', () => {
+  it('원천 묶음 · 소계', () => {
+    expect(sourceGroupOf('PLOS')).toBe('paper')
+    expect(sourceGroupOf('wikinews')).toBe('wikinews')
+    expect(sourceGroupOf('voa')).toBe('collected')
+    const y = (source: string, unjudged: number) => ({ source, articles: unjudged + 1, judged: 1, in_band: 0, below: 0, not_used: 0, unjudged })
+    const g = groupYieldRows([y('voa', 5), y('plos', 10), y('elife', 30), y('wikinews', 7), y('npr', 9)])
+    expect(g.map((x) => x.group)).toEqual(['paper', 'wikinews', 'collected'])
+    expect(g[0].rows.map((r) => r.source)).toEqual(['elife', 'plos'])
+    expect(g[0].subtotal.unjudged).toBe(40)
+    expect(g[2].subtotal).toMatchObject({ unjudged: 14, articles: 16, judged: 2 })
+    expect(g.reduce((n, x) => n + x.subtotal.unjudged, 0)).toBe(61)
+  })
+  it('모자람 나눔', () => {
+    expect(shortByVerdict([
+      { verdict: 'read', needed: 10, have: 4 }, { verdict: 'write', needed: 7, have: 1 },
+      { verdict: 'neighbor', needed: 5, have: 2 }, { verdict: 'enough', needed: 3, have: 9 }, { verdict: 'out', needed: 0, have: 0 },
+      { verdict: 'read', needed: 3, have: 8 },
+    ])).toEqual({ read: 6, write: 6, neighbor: 3 })
   })
 })

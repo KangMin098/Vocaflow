@@ -331,3 +331,40 @@ export function parseOrderForm(get: (k: string) => unknown): OrderFormResult {
     value: { kind, band, type, source: kind === 'read' ? source : null, targetCount: n, note: note ? note.slice(0, 500) : null, stopRule },
   }
 }
+
+/* ───────── 17:03 검수 — 원천 묶음 · 모자람 나눔 ───────── */
+
+/** 원천 묶음 — 논문(학술 4) · 위키뉴스 · 수집(나머지). */
+export type SourceGroup = 'paper' | 'wikinews' | 'collected'
+export const SOURCE_GROUPS: readonly SourceGroup[] = ['paper', 'wikinews', 'collected']
+export const SOURCE_GROUP_LABEL: Record<SourceGroup, string> = { paper: '논문', wikinews: '위키뉴스', collected: '수집' }
+const PAPER_SOURCES = new Set(['plos', 'europe_pmc', 'frontiers', 'elife'])
+export function sourceGroupOf(source: string): SourceGroup {
+  const s = source.trim().toLowerCase()
+  if (PAPER_SOURCES.has(s)) return 'paper'
+  if (s === 'wikinews') return 'wikinews'
+  return 'collected'
+}
+
+type YieldNums = { articles: number; judged: number; in_band: number; below: number; not_used: number; unjudged: number }
+const YIELD_KEYS: readonly (keyof YieldNums)[] = ['articles', 'judged', 'in_band', 'below', 'not_used', 'unjudged']
+
+/** 원천 표를 묶음별로 — 묶음 순서(논문 · 위키뉴스 · 수집) · 묶음 안은 미판정 큰 순 · 묶음 소계. 빈 묶음은 뺀다. */
+export function groupYieldRows<R extends { source: string } & { [K in keyof YieldNums]: number | null }>(
+  rows: readonly R[],
+): { group: SourceGroup; subtotal: YieldNums; rows: R[] }[] {
+  return SOURCE_GROUPS.map((group) => {
+    const rs = rows.filter((r) => sourceGroupOf(r.source) === group).sort((a, b) => num(b.unjudged) - num(a.unjudged))
+    const subtotal = Object.fromEntries(YIELD_KEYS.map((k) => [k, rs.reduce((n, r) => n + num(r[k]), 0)])) as YieldNums
+    return { group, subtotal, rows: rs }
+  }).filter((g) => g.rows.length > 0)
+}
+
+/** 모자람 나눔 — 읽어서 채울 수 있는(read) · 써야 하는(write) · 이웃으로(neighbor) 칸의 max(0, 필요 − 보유) 합. */
+export function shortByVerdict(cells: Iterable<{ verdict: string; needed: number; have: number }>): { read: number; write: number; neighbor: number } {
+  const out = { read: 0, write: 0, neighbor: 0 }
+  for (const r of Array.from(cells)) {
+    if (r.verdict === 'read' || r.verdict === 'write' || r.verdict === 'neighbor') out[r.verdict] += Math.max(0, r.needed - r.have)
+  }
+  return out
+}

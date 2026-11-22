@@ -4,6 +4,7 @@
 // 「원천」 = 원천별 수율 + 정책 값(임시 규칙 policy.ts). 데이터는 admin_source_* RPC — 오류는 0 으로 삼키지 않고 화면에 낸다.
 
 import Link from 'next/link'
+import { Fragment } from 'react'
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
@@ -15,7 +16,7 @@ import type { ReuseMode } from '@/lib/factory/source-slots/demand'
 import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/demand-sources'
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
-  applyPlans, buildSlotGrid, neighborReason, plainLedgerHeadline, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
+  applyPlans, buildSlotGrid, groupYieldRows, neighborReason, plainLedgerHeadline, shortByVerdict, SOURCE_GROUP_LABEL, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
   DEFAULT_STOP_PCT, DEFAULT_STOP_ROUNDS, defaultOrderCount, openOrdersBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
   slotKey, summarizeGaps, summarizeOrders, summarizeUnjudged, type PlanView, type SlotOrderRow,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
@@ -194,6 +195,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources, fits: fitCounts.data, reuse })
   const gapSum = summarizeGaps(gaps.data)
   const headline = yieldAll.error ? null : plainLedgerHeadline(yieldAll.data)
+  const shorts = grid ? shortByVerdict(grid.cells.values()) : null
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
   const openOrders = openOrdersBySlot(orders.data)
   const orderKind = selResult ? orderKindFor(selResult.verdict) : null
@@ -214,6 +216,13 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
           </strong>
         ) : null}
         {gaps.error ? <ErrorBox msg={gaps.error} /> : gapSum.total === 0 ? <span className={s.flags}> 적재 빠짐 없음</span> : null}
+        {shorts ? (
+          <p className={s.note}>
+            모자람 — 읽어서 채울 수 있는 {shorts.read.toLocaleString()} · 써야 하는 {shorts.write.toLocaleString()}
+            {shorts.neighbor ? ` · 이웃으로 ${shorts.neighbor.toLocaleString()}` : ''}
+            {planView === 'proposed' ? ' (제안 포함)' : ' (확정 기준)'}
+          </p>
+        ) : null}
         {!gaps.error && gapSum.total > 0 ? (
           <details className={s.flags}>
             <summary>빠짐 줄별로 보기({gapSum.items.length}줄)</summary>
@@ -355,19 +364,29 @@ async function SourcesTab({ db }: { db: Db }) {
   if (y.error) return <ErrorBox msg={y.error} />
   if (y.data.length === 0) return <p className={s.note}>원천 기록이 없습니다.</p>
   const un = summarizeUnjudged(y.data)
+  const groups = groupYieldRows(y.data)
   return (
     <div className={s.scroll}>
       <section className={un.total > 0 ? s.unjudged : s.gapLine} aria-label="미판정">
         <strong>미판정 {un.total.toLocaleString()}편</strong>
         {un.total > 0
-          ? <> — 판정해야 자리표 보유에 들어갑니다 · {un.items.map((i) => `${i.source} ${i.unjudged.toLocaleString()}`).join(' · ')}</>
+          ? <> — 판정해야 자리표 보유에 들어갑니다 · {groups.map((g) => `${SOURCE_GROUP_LABEL[g.group]} ${g.subtotal.unjudged.toLocaleString()}`).join(' · ')}</>
           : <> — 모든 원천 판정 끝</>}
       </section>
       <table className={s.list}>
         <caption className={s.srOnly}>원천별 수율과 정책</caption>
         <thead><tr><th scope="col">원천</th><th scope="col">글</th><th scope="col">판정</th><th scope="col">띠 안</th><th scope="col">띠 아래</th><th scope="col">안 씀</th><th scope="col">미판정</th><th scope="col">탈락 까닭</th><th scope="col">정책</th></tr></thead>
         <tbody>
-          {y.data.map((r) => {
+          {groups.map((g) => (
+            <Fragment key={g.group}>
+              <tr className={s.groupRow}>
+                <th scope="rowgroup">{SOURCE_GROUP_LABEL[g.group]} 소계 · {g.rows.length}곳</th>
+                <td>{g.subtotal.articles.toLocaleString()}</td><td>{g.subtotal.judged.toLocaleString()}</td>
+                <td>{g.subtotal.in_band.toLocaleString()}</td><td>{g.subtotal.below.toLocaleString()}</td>
+                <td>{g.subtotal.not_used.toLocaleString()}</td><td>{g.subtotal.unjudged.toLocaleString()}</td>
+                <td>—</td><td>—</td>
+              </tr>
+              {g.rows.map((r) => {
             const reasons = Object.entries(r.exclude_reasons ?? {}).sort((a, b) => Number(b[1]) - Number(a[1]))
             const policy = sourcePolicyOf(r.source)
             return (
@@ -378,7 +397,9 @@ async function SourcesTab({ db }: { db: Db }) {
                 <td>{SOURCE_POLICY_LABEL[policy]}</td>
               </tr>
             )
-          })}
+              })}
+            </Fragment>
+          ))}
         </tbody>
       </table>
       <p className={s.note}>정책은 임시 규칙입니다 — 학술 원천(plos · europe_pmc · frontiers · elife)은 보류, 나머지는 유지.</p>
