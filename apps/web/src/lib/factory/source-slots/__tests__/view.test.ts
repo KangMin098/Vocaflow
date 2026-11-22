@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { SLOT_BANDS, SLOT_TYPES } from '../definition'
-import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parsePlanView, parseReuseRule, parseSlotSelection, slotKey, summarizeGaps, summarizeUnjudged, defaultOrderCount, orderKindFor, openOrdersBySlot, summarizeOrders, parseOrderForm, readOrderSources, orderDone, orderResultText } from '../view'
+import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parsePlanView, parseReuseRule, parseSlotSelection, slotKey, summarizeGaps, summarizeUnjudged, defaultOrderCount, orderKindFor, openOrdersBySlot, summarizeOrders, parseOrderForm, readOrderSources, orderDone, orderResultText, neighborReason, plainLedgerHeadline } from '../view'
 
 describe('buildSlotGrid', () => {
   it('모든 띠 × 유형 칸을 만들고 모르는 행을 센다', () => {
@@ -202,5 +202,25 @@ describe('대상 밖 칸', () => {
     const one = buildSlotGrid([], { sources: [ser], demand: 'ser' })
     expect(one.planUnset.has(slotKey('below', 'topic'))).toBe(false)
     expect(one.planUnset.has(slotKey('hak1', 'topic'))).toBe(true)
+  })
+})
+
+describe('16:45 검수', () => {
+  it('이웃 품목 까닭 한 줄 · neighborHave', () => {
+    // 제목(title)의 이웃 = 주제 · 요지. 자기 보유 25, 이웃 합으로 필요를 넘기면 neighbor.
+    const g = buildSlotGrid([
+      { band: 'hak1', type: 'title', typed_spans: 25, all_spans: 9000, used_spans: 0 },
+      { band: 'hak1', type: 'topic', typed_spans: 100, all_spans: 9000, used_spans: 0 },
+      { band: 'hak1', type: 'main_point', typed_spans: 60, all_spans: 9000, used_spans: 0 },
+    ])
+    const r = g.cells.get(slotKey('hak1', 'title'))!
+    expect(r.neighborHave).toBe(160)
+    if (r.verdict === 'neighbor') expect(neighborReason(r)).toMatch(/구간 함께 씀 \+160$/)
+    expect(neighborReason({ ...r, verdict: 'read' })).toBeNull()
+    expect(g.cells.get(slotKey('hak1', 'blank'))!.neighborHave).toBe(0)
+  })
+  it('적재 빠짐 머리 한 줄', () => {
+    expect(plainLedgerHeadline([{ label: '전체 원장(비보관 글)', expected: 91136, loaded: 53717, missing: 37419 }])).toEqual({ total: 91136, judged: 53717, unread: 37419 })
+    expect(plainLedgerHeadline([{ label: '위키뉴스 원장', expected: 1, loaded: 1, missing: 0 }])).toBeNull()
   })
 })
