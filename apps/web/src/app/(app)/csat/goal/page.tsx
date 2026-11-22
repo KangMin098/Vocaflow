@@ -22,7 +22,8 @@ export const metadata: Metadata = { title: '목표까지 — 학습지도' }
 export const dynamic = 'force-dynamic'
 
 export default async function GoalReachPage() {
-  if (!isV5()) redirect(process.env.CSAT_ANALYSIS_V2 === '1' ? '/csat/diagnosis?tab=records' : '/csat')
+  // 엔진 꺼짐: V2 는 첫 화면의 「오답 — 무엇부터」 칸(WrongEntryPanel)으로 바로 — 시험 기록 표는 오답까지 한 번 더 눌러야 했다(F 2026-11-22)
+  if (!isV5()) redirect(process.env.CSAT_ANALYSIS_V2 === '1' ? '/csat#wrong-entry-head' : '/csat')
   const { userId, identity } = await learnerSession()
   if (identity === 'unavailable') return <main className="break-keep p-6" role="alert"><h1>로그인 정보를 지금 확인하지 못했어요</h1><p className="mt-3">잠시 뒤 이 주소를 다시 열어 주세요.</p></main>
   if (!userId) redirect('/login?next=/csat/goal')
