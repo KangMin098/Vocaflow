@@ -70,14 +70,16 @@ test('단서는 블록 첫 문장 안이면 된다(문장 중간 for instance �
 })
 
 test('넣기 꼴 검사 — 정답 자리 · 단서 위치', async () => {
-  const { insertPlanErrors } = await import('../_order-write.mjs')
+  const { insertPlanErrors, bankInsertGaps } = await import('../_order-write.mjs')
   const sents = Array.from({ length: 10 }, (_, i) => `Sentence ${i + 1} plain words here.`)
-  sents[5] = 'Because of this shift, sentence six moves on.'
-  sents[6] = 'Yet sentence seven follows.'
-  const plan = { answer: 3, given_sentence: 6, gaps: [3, 5, 7, 9, 11], cue: { word: 'this shift', refers_to: 5 }, forward: { word: 'Yet' } }
+  sents[3] = 'Because of this shift, sentence four moves on.'
+  sents[4] = 'Yet sentence five follows.'
+  const plan = { answer: 3, given_sentence: 4, gaps: [2, 3, 5, 6, 7], cue: { word: 'this shift', refers_to: 3 }, forward: { word: 'Yet' } }
   assert.deepEqual(insertPlanErrors(plan, 3, sents), [])
-  assert.ok(insertPlanErrors({ ...plan, gaps: [3, 4, 5, 7, 9] }, 3, sents).some((x) => x.includes('정답 자리')))
-  assert.ok(insertPlanErrors({ ...plan, cue: { word: 'nowhere', refers_to: 5 } }, 3, sents).some((x) => x.includes('단서')))
+  assert.deepEqual(bankInsertGaps(6), [2, 3, 4, 5, 7])
+  assert.ok(insertPlanErrors({ ...plan, gaps: [3, 5, 7, 9, 11] }, 3, sents).some((x) => x.includes('은행 자리')))
+  assert.ok(insertPlanErrors({ ...plan, given_sentence: 7 }, 3, sents).some((x) => x.includes('2..6')))
+  assert.ok(insertPlanErrors({ ...plan, cue: { word: 'nowhere', refers_to: 3 } }, 3, sents).some((x) => x.includes('단서')))
 })
 
 test('심경 · 목적 꼴 검사', async () => {
