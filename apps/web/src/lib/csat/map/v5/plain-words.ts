@@ -80,4 +80,4 @@ export function plainText(s: string): string {
 }
 
 /** 교재 이름 — 만든 사람용 꼬리 「(원장 구간)」 「(원장 토막)」 「(설계 글)」 을 뗀다(교재 행을 읽는 자리 offerOf · productPickOf 와 새 화면이 쓴다 · DB title 은 그대로) */
-export const bookTitle = (title: string): string => title.replace(/\s*\((?:원장[^)]*|설계 글)\)/g, '').trim()
+export const bookTitle = (title: string): string => title.replace(/\s*\((?:원장[^)]*|설계 글)\)/g, '').replace(/\s*·\s*\d+권째\s*$/, '').trim()

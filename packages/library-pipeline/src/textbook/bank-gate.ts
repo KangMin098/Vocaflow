@@ -257,7 +257,7 @@ export const BANK_MINUTES_PER_ITEM = 4
 // ── K1 선지만 풀이 관문(2026-11-21 · F 진단 「정답 = 지문 낱말 표면 대응 · 오답 = 절대어 · 화제 이탈 → 소거로 풀림」) ──
 // 새 Claude 세션이 지문 없이 발문 + 선지만(1차) · 발문 + 선지 + 지문 마지막 문장(2차) 보고 푼다. 어느 쪽이든 맞히면 `rejected`(선지만으로 풀림).
 // 선지가 없거나 선지가 지문에 묶인 유형은 면제한다.
-export const OPTIONS_ONLY_EXEMPT_TYPES: ReadonlySet<string> = new Set(['insert', 'order', 'order_choice', 'irrelevant', 'long_reference', 'vocab_choice', 'grammar_choice'])
+export const OPTIONS_ONLY_EXEMPT_TYPES: ReadonlySet<string> = new Set(['insert', 'order', 'order_choice', 'irrelevant', 'long_reference', 'refer', 'vocab_choice', 'grammar_choice'])
 export const OPTIONS_ONLY_PASSES = ['options', 'last_sentence'] as const
 export type OptionsOnlyPass = (typeof OPTIONS_ONLY_PASSES)[number]
 
