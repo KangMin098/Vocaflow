@@ -11,6 +11,7 @@ import { basisTypeMeanLevel, parseCell, taskOfType, typeMeanLevel, type Basis, t
 import mixData from './cell-type-mix.data.json'
 import type { EditionNote } from './edition'
 import type { PlanLine } from './plan'
+import { bookTitle } from './plain-words'
 
 /** 공장 문항 유형(csat_dcp_items.type) → 평가원 유형 id(TYPE_TABLE 의 키) */
 export const FACTORY_TYPE: Readonly<Record<string, string>> = {
@@ -81,7 +82,7 @@ export function offerOf(r: Row): BankOffer | null {
   if (r.basis !== 'g1' && r.basis !== 'g2' && r.basis !== 'kice3') return null
   if (r.passage_band !== 'below' && r.passage_band !== 'in' && r.passage_band !== 'above') return null
   const vl = typeof r.passage_vl_avg === 'number' ? r.passage_vl_avg : typeof r.passage_vl_avg === 'string' && Number.isFinite(Number(r.passage_vl_avg)) ? Number(r.passage_vl_avg) : null
-  return { id: r.id, title: r.title, basis: r.basis, mapTask: String(r.map_task ?? ''), itemTypes: types, units, lessonsPerUnit: lpu, itemsPerLesson: ipl, lessonMinutes: min, passageBand: r.passage_band, passageVlAvg: vl, edition: int(r.edition) ?? 1 }
+  return { id: r.id, title: bookTitle(r.title), basis: r.basis, mapTask: String(r.map_task ?? ''), itemTypes: types, units, lessonsPerUnit: lpu, itemsPerLesson: ipl, lessonMinutes: min, passageBand: r.passage_band, passageVlAvg: vl, edition: int(r.edition) ?? 1 }
 }
 /** 품목이 그 칸에 맞는가 — 기준 · 과제가 같고 **모든** 유형이 그 칸에 닿을 때만(하나라도 다른 단계면 그 칸의 교재가 아니다) */
 export function offerFitsCell(o: BankOffer, basis: Basis, cell: CellId, byBasis = false): boolean {

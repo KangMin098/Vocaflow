@@ -8,6 +8,7 @@
 import type { GapCell } from './gap'
 import { parseCell, taskOf, type CellId, type Level, type Section } from './definition'
 import { FITS, type Fit } from './bank'
+import { bookTitle } from './plain-words'
 
 export type MethodId = 'basic' | 'evidence_first' | 'lower_level' | 'timed_set'
 export interface MethodDef { id: MethodId; label: string; how: string; sections: Section[] }
@@ -54,7 +55,7 @@ export function productPickOf(v: unknown): ProductPick | null {
   if (typeof p.id !== 'string' || !UUID_RE.test(p.id) || typeof p.title !== 'string' || !p.title.trim() || p.title.length > 200) return null
   if (typeof n !== 'number' || !Number.isInteger(n) || n < LESSONS_PER_WEEK.min || n > LESSONS_PER_WEEK.max) return null
   const fit = typeof p.fit === 'string' && (FITS as readonly string[]).includes(p.fit) ? (p.fit as Fit) : undefined
-  return { id: p.id, title: p.title, lessonsPerWeek: n, ...(fit ? { fit } : {}) }
+  return { id: p.id, title: bookTitle(p.title), lessonsPerWeek: n, ...(fit ? { fit } : {}) }
 }
 
 export interface PlanLine {
