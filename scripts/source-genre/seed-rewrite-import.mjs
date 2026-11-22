@@ -28,6 +28,22 @@ if (!fs.existsSync(dir)) { console.error(`폴더 없음: ${dir}`); process.exit(
 const MIN_SOURCE_WORDS = 150
 const UA = { 'User-Agent': 'seed-rewrite-check/1.0 (similarity check)' }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const GAP_MS = Number(process.env.SEED_REWRITE_GAP_MS ?? 1500)
+let lastAt = 0
+/** 요청 속도 지키기 — 요청 사이 GAP_MS · 429/503 은 Retry-After(없으면 2·4·8·16초) 기다려 다시(최대 5번). rewrite-01 에서 위키 API 가 연달아 429 를 냈다. */
+async function politeFetch(url, init) {
+  for (let attempt = 0; ; attempt++) {
+    const wait = lastAt + GAP_MS - Date.now()
+    if (wait > 0) await sleep(wait)
+    lastAt = Date.now()
+    const res = await fetch(url, init)
+    if ((res.status !== 429 && res.status !== 503) || attempt >= 4) return res
+    const ra = Number(res.headers.get('retry-after'))
+    await sleep(Number.isFinite(ra) && ra > 0 ? ra * 1000 : 2000 * 2 ** attempt)
+  }
+}
+
 /** 원문 읽기 — 메모리 안 문자열만 돌려준다. 실패는 이유 코드만(원문 · 응답 본문을 담지 않음). */
 async function readSource(url) {
   const b = urlBlock(url)
@@ -38,13 +54,13 @@ async function readSource(url) {
     if (/(^|\.)wikipedia\.org$/.test(u.hostname) && u.pathname.startsWith('/wiki/')) {
       const api = new URL(`${u.protocol}//${u.hostname}/w/api.php`)
       for (const [k, v] of Object.entries({ action: 'query', prop: 'extracts', explaintext: '1', redirects: '1', titles: decodeURIComponent(u.pathname.slice(6)).replace(/_/g, ' '), format: 'json', formatversion: '2' })) api.searchParams.set(k, v)
-      const res = await fetch(api, { headers: UA })
-      if (!res.ok) return { problem: 'source_http' }
+      const res = await politeFetch(api, { headers: UA })
+      if (!res.ok) return { problem: `source_http:${res.status}` }
       const text = (await res.json())?.query?.pages?.[0]?.extract ?? ''
       return wordCount(text) >= MIN_SOURCE_WORDS ? { text } : { problem: 'source_too_short' }
     }
-    const res = await fetch(url, { headers: UA, redirect: 'follow' })
-    if (!res.ok) return { problem: 'source_http' }
+    const res = await politeFetch(url, { headers: UA, redirect: "follow" })
+    if (!res.ok) return { problem: `source_http:${res.status}` }
     const type = res.headers.get('content-type') ?? ''
     if (/pdf/i.test(type) || /\.pdf($|[?#])/i.test(url)) return { problem: 'source_pdf' }
     if (!/html|text/i.test(type)) return { problem: 'source_type' }
@@ -123,8 +139,10 @@ if (COMMIT && fresh.length) {
   }
 }
 const sims = fresh.map((x) => similaritySummary(x.sim))
+// 기준 바로 아래(6낱말 이상) 겹침 — 새 글(우리 글) 쪽 구간만 보인다(원문은 보이지 않는다). 일반 구인지 고유명인지 사람이 본다.
+const nearRuns = fresh.flatMap((x) => x.sim.runs.filter((r) => r.words >= 6).map((r) => ({ card_id: x.card.id, words: r.words, draft_span: String(x.draft.content).slice(r.start, r.end) })))
 console.log(JSON.stringify({
   run, commit: COMMIT, drafts, passed: passed.length, to_insert: fresh.length, inserted, batch: batchId, skipped, similarity_reasons: reasons,
-  max_longest_run: sims.reduce((a, s) => Math.max(a, s.longest_run), 0), max_covered: sims.reduce((a, s) => Math.max(a, s.covered), 0),
+  max_longest_run: sims.reduce((a, s) => Math.max(a, s.longest_run), 0), max_covered: sims.reduce((a, s) => Math.max(a, s.covered), 0), near_runs: nearRuns,
 }))
 if (COMMIT && fresh.length) console.log('이어서: scripts/acp/reprocess.mjs --missing-vocab --commit (어휘 · 밴드) → 원장 · 띠 적재 길로 보유 셈에 넣는다.')
