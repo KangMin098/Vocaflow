@@ -230,6 +230,21 @@ export function numberSameTitles<T extends { id: string; title: string; edition:
   }
   return xs
 }
+/**
+ * 그 칸에서 학습자에게 보이는 권 이름 — offersForCell 과 같이 「 · n권」 번호를 붙인 이름(저장 · 카드 제목이 목록과 같게 · V 08:45).
+ * 그 칸에 맞지 않는 권이면 원래 이름.
+ */
+export function shownTitleOf(found: BankOffer[], basis: Basis, cell: CellId, productId: string, byBasis = false): string | null {
+  const seen = new Set<string>()
+  const fitted: { id: string; title: string; edition: number }[] = []
+  for (const o of found) {
+    if (seen.has(o.id) || !fitOf(o, basis, cell, byBasis)) continue
+    seen.add(o.id)
+    fitted.push({ id: o.id, title: o.title, edition: o.edition })
+  }
+  numberSameTitles(fitted)
+  return fitted.find((o) => o.id === productId)?.title ?? found.find((o) => o.id === productId)?.title ?? null
+}
 export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, finished: ReadonlySet<string> = new Set(), byBasis = false): CellOffer[] {
   const seen = new Set<string>()
   const fitted: CellOffer[] = []

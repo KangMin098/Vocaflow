@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { BANK_NOTE, fitOf, fitSays, itemTypesNearCell, noOfferSays, offerOf, offersForCell, OFFERS_SHOWN, weeksAtBase, type BankOffer } from '../bank'
+import { BANK_NOTE, fitOf, fitSays, itemTypesNearCell, noOfferSays, offerOf, offersForCell, OFFERS_SHOWN, shownTitleOf, weeksAtBase, type BankOffer } from '../bank'
 import type { Basis, CellId } from '../definition'
 import { productPickOf } from '../plan'
 
@@ -121,5 +121,13 @@ describe('같은 칸 같은 이름의 권(V 21:05)', () => {
     expect(shown.map((o) => o.title).sort()).toEqual(['고3 요지 2주', '고3 주제 2주 · 1권', '고3 주제 2주 · 2권'])
     expect(shown.find((o) => o.id === a.id)!.title).toBe('고3 주제 2주 · 1권')
     expect(a.title).toBe('고3 주제 2주') // 받은 행은 고치지 않는다
+  })
+  it('shownTitleOf — 저장할 이름도 목록과 같은 번호(V 08:45 · 카드 제목에서 「 · 2권」 이 빠지던 것)', () => {
+    const a = offer(['topic', 'main_point'], { title: '고3 주제 2주' })
+    const b = offer(['topic', 'main_point'], { title: '고3 주제 2주' })
+    const shown = offersForCell([a, b], K, 'R3-D2')
+    expect(shownTitleOf([a, b], K, 'R3-D2', b.id)).toBe(shown.find((o) => o.id === b.id)!.title)
+    expect(shownTitleOf([a], K, 'R3-D2', a.id)).toBe('고3 주제 2주')
+    expect(a.title).toBe('고3 주제 2주')
   })
 })
