@@ -30,7 +30,7 @@ const OFFICIAL = [
   'leonardo.info', 'ibpa-online.org',
 ]
 const INSTITUTION_EXACT = [
-  'pmc.ncbi.nlm.nih.gov', 'worldbank.org', 'un.org', 'fao.org', 'canada.ca', 'publications.gc.ca', 'crpf.gov.in', 'wikisource.org',
+  'pmc.ncbi.nlm.nih.gov', 'worldbank.org', 'un.org', 'fao.org', 'canada.ca', 'publications.gc.ca', 'crpf.gov.in', 'wikisource.org', 'wikipedia.org',
   'gutenberg.org', 'openlibrary.org', 'worldcat.org', 'crossref.org', 'researchgate.net', 'citeseerx.ist.psu.edu', 'pubpub.org',
   'theatlantic.com', 'bostonreview.net', 'thenewatlantis.com', 'resilience.org', 'miemagazine.com', 'transportgeography.org',
   'nancykress.com', 'jasoncollins.blog', 'santiagoramonycajal.org', 'humanscience.org', 'sociology.org.uk', 'navdanyainternational.org',
