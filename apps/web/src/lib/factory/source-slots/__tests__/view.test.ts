@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { SLOT_BANDS, SLOT_TYPES } from '../definition'
-import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parseSlotSelection, slotKey, summarizeGaps } from '../view'
+import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parsePlanView, parseReuseRule, parseSlotSelection, slotKey, summarizeGaps, summarizeUnjudged } from '../view'
 
 describe('buildSlotGrid', () => {
   it('모든 띠 × 유형 칸을 만들고 모르는 행을 센다', () => {
@@ -93,9 +93,62 @@ describe('수요원 합산 · 계획 폼', () => {
   })
   it('parsePlanForm — 빈 칸 null · 범위 · 모르는 id', () => {
     const f = (o: Record<string, string>) => (k: string) => o[k]
-    expect(parsePlanForm(f({ demandId: 'ser', books: '3', passagesPerBook: '', itemsPerBook: '16', note: ' x ' }), ['ser'])).toEqual({ ok: true, value: { demandId: 'ser', books: 3, passagesPerBook: null, itemsPerBook: 16, note: 'x' } })
+    expect(parsePlanForm(f({ demandId: 'ser', books: '3', passagesPerBook: '', itemsPerBook: '16', note: ' x ' }), ['ser'])).toEqual({ ok: true, value: { demandId: 'ser', books: 3, passagesPerBook: null, itemsPerBook: 16, note: 'x', status: 'proposed', evidence: null } })
     expect(parsePlanForm(f({ demandId: 'ser', books: '0' }), ['ser']).ok).toBe(false)
     expect(parsePlanForm(f({ demandId: 'ser', books: '1.5' }), ['ser']).ok).toBe(false)
     expect(parsePlanForm(f({ demandId: 'map' }), ['ser']).ok).toBe(false)
+  })
+})
+
+describe('유형 적합 표시', () => {
+  const rows = [{ band: 'hak1', type: 'blank', typed_spans: 30, all_spans: 90, used_spans: 0 }]
+  it('표시가 있으면 적합 수를 보유로 · 유형 미확인 해제', () => {
+    const g = buildSlotGrid(rows, { fits: [{ band: 'hak1', type: 'blank', fit_marked: 12, fit_yes: 7 }] })
+    const r = g.cells.get(slotKey('hak1', 'blank'))
+    expect(r?.have).toBe(7)
+    expect(r?.typeUnconfirmed).toBe(false)
+    expect(g.fits.get(slotKey('hak1', 'blank'))).toEqual({ marked: 12, yes: 7 })
+  })
+  it('표시 0 이면 예전대로', () => {
+    const g = buildSlotGrid(rows, { fits: [{ band: 'hak1', type: 'blank', fit_marked: 0, fit_yes: 0 }, { band: 'zz', type: 'blank', fit_marked: 1, fit_yes: 1 }] })
+    const r = g.cells.get(slotKey('hak1', 'blank'))
+    expect(r?.have).toBe(30)
+    expect(r?.typeUnconfirmed).toBe(true)
+  })
+})
+
+describe('3단계 — 계획 상태 · 미판정 · 겹쳐 쓰기', () => {
+  const base = { genres: null, reuseWithOthers: null, evidence: [], books: null, passagesPerBook: null, itemsPerBook: null }
+  const a = { ...base, id: 'a', name: 'A', kind: 'series' as const, bands: ['hak1' as const], types: ['topic' as const] }
+  const b = { ...base, id: 'b', name: 'B', kind: 'series' as const, bands: ['hak1' as const], types: ['topic' as const] }
+  const plan = (id: string, status: string, books: number) => ({ demand_id: id, books, passages_per_book: 10, items_per_book: 10, note: null, updated_at: null, status, evidence: 'e' })
+  it('confirmed 보기는 확정 행만 얹는다', () => {
+    const plans = [plan('a', 'confirmed', 2), plan('b', 'proposed', 3)]
+    const c = applyPlans([a, b], plans, 'confirmed')
+    expect(c.find((s) => s.id === 'a')?.books).toBe(2)
+    expect(c.find((s) => s.id === 'b')?.books).toBeNull()
+    expect(applyPlans([a, b], plans, 'proposed').find((s) => s.id === 'b')?.books).toBe(3)
+    expect(parsePlanView('proposed')).toBe('proposed')
+    expect(parsePlanView('x')).toBe('confirmed')
+  })
+  it('확정은 근거 필수', () => {
+    const f = (o: Record<string, string>) => (k: string) => o[k]
+    expect(parsePlanForm(f({ demandId: 'a', status: 'confirmed' }), ['a']).ok).toBe(false)
+    const r = parsePlanForm(f({ demandId: 'a', status: 'confirmed', evidence: '계약서' }), ['a'])
+    expect(r.ok && r.value.status).toBe('confirmed')
+  })
+  it('shared 면 전체 = 최댓값 · one_open_book 이면 합', () => {
+    const plans = [plan('a', 'confirmed', 2), plan('b', 'confirmed', 4)]
+    const src = applyPlans([a, b], plans, 'confirmed')
+    const rows = [{ band: 'hak1', type: 'topic', typed_spans: 0, all_spans: 0, used_spans: 0 }]
+    const sum = buildSlotGrid(rows, { sources: src }).cells.get(slotKey('hak1', 'topic'))!.needed
+    const max = buildSlotGrid(rows, { sources: src, reuse: 'shared' }).cells.get(slotKey('hak1', 'topic'))!.needed
+    expect(max).toBeLessThan(sum)
+    expect(max).toBe(Math.ceil(40 / (21 / 32)))
+  })
+  it('미판정 요약 · 겹쳐 쓰기 규칙 읽기', () => {
+    expect(summarizeUnjudged([{ source: 'x', unjudged: 3 }, { source: 'y', unjudged: 0 }, { source: 'z', unjudged: 9 }])).toEqual({ total: 12, items: [{ source: 'z', unjudged: 9 }, { source: 'x', unjudged: 3 }] })
+    expect(parseReuseRule({ mode: 'shared' })).toEqual({ mode: 'shared', known: true })
+    expect(parseReuseRule(null)).toEqual({ mode: 'one_open_book', known: false })
   })
 })

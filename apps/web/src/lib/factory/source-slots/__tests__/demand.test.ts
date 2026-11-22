@@ -28,3 +28,14 @@ describe('demand', () => {
     expect(t.needed).toBe(demandNeeded(map, 'top', 'topic', mix))
   })
 })
+
+describe('totalNeeded mode', () => {
+  it('shared 는 최댓값, 기본은 합', () => {
+    const base = { genres: null, reuseWithOthers: null, evidence: [], itemsPerBook: 10, kind: 'series' as const, bands: ['hak1' as const], types: ['topic' as const] }
+    const srcs = [{ ...base, id: 'a', name: 'A', books: 1, passagesPerBook: 10 }, { ...base, id: 'b', name: 'B', books: 3, passagesPerBook: 10 }]
+    const sum = totalNeeded(srcs, 'hak1', 'topic').needed
+    const max = totalNeeded(srcs, 'hak1', 'topic', undefined, 'shared').needed
+    expect(max).toBe(totalNeeded([srcs[1]], 'hak1', 'topic').needed)
+    expect(sum).toBe(totalNeeded([srcs[0]], 'hak1', 'topic').needed + max)
+  })
+})

@@ -34,14 +34,21 @@ export function demandNeeded(source: DemandSource, band: SlotBand, type: SlotTyp
 }
 
 export interface DemandTotal { needed: number; unsetSources: string[] }
-/** 전체 필요량 = 수요원별 합. 계획 미정 수요원은 빼고 id 를 남긴다. */
-export function totalNeeded(sources: readonly DemandSource[], band: SlotBand, type: SlotType, mix?: Parameters<typeof cellsForSlot>[2]): DemandTotal {
+/** 겹쳐 쓰기 규칙(admin_source_slot_settings.reuse_rule.mode).
+ *  one_open_book = 한 글은 한 권에만 → 수요원별 필요의 합 · shared = 여러 권이 같은 글을 같이 씀 → 최댓값. */
+export type ReuseMode = 'one_open_book' | 'shared'
+export const REUSE_MODES: readonly ReuseMode[] = ['one_open_book', 'shared']
+/** 전체 필요량 = 수요원별 합(shared 면 최댓값). 계획 미정 수요원은 빼고 id 를 남긴다. */
+export function totalNeeded(
+  sources: readonly DemandSource[], band: SlotBand, type: SlotType,
+  mix?: Parameters<typeof cellsForSlot>[2], mode: ReuseMode = 'one_open_book',
+): DemandTotal {
   let needed = 0
   const unsetSources: string[] = []
   for (const s of sources) {
     const n = demandNeeded(s, band, type, mix)
     if (n == null) unsetSources.push(s.id)
-    else needed += n
+    else needed = mode === 'shared' ? Math.max(needed, n) : needed + n
   }
   return { needed, unsetSources }
 }

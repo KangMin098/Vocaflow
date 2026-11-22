@@ -41,3 +41,7 @@
 .planNote input { width: 260px; }
 .planField input:focus-visible { outline: 2px solid var(--admin); outline-offset: 2px; }
 .planSave { min-height: 44px; padding: 0 16px; border-radius: var(--r-sm); background: var(--p); color: var(--on-p); font-weight: 700; }
+.reuseForm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 12px; }
+.reuseSelect { min-height: 44px; margin-left: 6px; padding: 0 8px; border: 1px solid var(--bd-input); border-radius: var(--r-sm); background: var(--bg); color: var(--t1); font-size: 13px; }
+.reuseSelect:focus-visible { outline: 2px solid var(--admin); outline-offset: 2px; }
+.unjudged { font-size: 15px; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--warning); border-radius: var(--r-md); background: var(--warning-light); color: var(--warning-ink); }
