@@ -48,6 +48,15 @@ describe('① 회귀 — 주기 중간에 교재를 놓아도 앞 주의 「한 
   })
 })
 
+describe('① 회귀 — 꼭지를 마친 날은 서울 날짜로', () => {
+  it('2주차 첫날 한국 시각 오전 8시(UTC 앞날 23시)에 마친 꼭지는 2주차로 센다', () => {
+    const wk2 = Date.parse('2026-10-26T00:00:00+09:00') + 8 * 3_600_000
+    const four = Array(4).fill(new Date(wk2).toISOString()).map((a: string) => ({ cell: 'R3-D2' as const, at: a }))
+    const v = composeGoalReach(base({ records: [sheet], asOf: at(9), planAsOf: PLAN_AT, frozen, choices, lessonsDone: four }))
+    expect(v.progress!.cells.find((c) => c.cell === 'R3-D2')).toMatchObject({ done: true, lessons: { done: 4, planned: 4 } })
+  })
+})
+
 describe('④ 다음에 줄 교재가 없을 때', () => {
   const o = (finished: boolean, next: boolean) => ({ finished, next }) as Pick<CellOffer, 'finished' | 'next'>
   it('그 칸의 교재가 모두 끝났고 다음 교재가 없을 때만', () => {
