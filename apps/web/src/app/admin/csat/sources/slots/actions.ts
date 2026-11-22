@@ -11,7 +11,7 @@ import { redirect } from 'next/navigation'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import { REUSE_MODES } from '@/lib/factory/source-slots/demand'
 import { DEMAND_SOURCES } from '@/lib/factory/source-slots/demand-sources'
-import { parsePlanForm } from '@/lib/factory/source-slots/view'
+import { parseOrderForm, parsePlanForm } from '@/lib/factory/source-slots/view'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 const PATH = '/admin/csat/sources/slots'
@@ -48,4 +48,25 @@ export async function saveReuseRuleAction(form: FormData): Promise<void> {
   if (error) redirect(withQ('reuseError', `저장 실패 — ${error.message}`))
   revalidatePath(PATH)
   redirect(back)
+}
+
+/**
+ * 주문을 대기열에 넣는다 — admin_create_source_slot_order. **넣기만** 하고 실행은 일꾼이 한다.
+ * 다른 자리표 액션처럼 requireAdmin 뒤 서비스 역할로 부른다(64f77b570).
+ */
+export async function createSlotOrderAction(form: FormData): Promise<void> {
+  await requireAdmin(PATH)
+  const rawBack = String(form.get('back') ?? '')
+  const back = rawBack === PATH || rawBack.startsWith(`${PATH}?`) ? rawBack : PATH
+  const withQ = (k: string, v: string) => `${back}${back.includes('?') ? '&' : '?'}${k}=${encodeURIComponent(v)}#detail`
+  const parsed = parseOrderForm((k) => form.get(k))
+  if (!parsed.ok) redirect(withQ('orderError', parsed.error))
+  const v = parsed.value
+  const db = createAdminClient()
+  const { error } = await (db.rpc as unknown as RpcFn).bind(db)('admin_create_source_slot_order', {
+    p_kind: v.kind, p_band: v.band, p_type: v.type, p_source: v.source, p_target_count: v.targetCount, p_note: v.note,
+  })
+  if (error) redirect(withQ('orderError', `주문 실패 — ${error.message}`))
+  revalidatePath(PATH)
+  redirect(withQ('orderSaved', '1'))
 }

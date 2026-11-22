@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { SLOT_BANDS, SLOT_TYPES } from '../definition'
-import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parsePlanView, parseReuseRule, parseSlotSelection, slotKey, summarizeGaps, summarizeUnjudged } from '../view'
+import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parsePlanView, parseReuseRule, parseSlotSelection, slotKey, summarizeGaps, summarizeUnjudged, defaultOrderCount, orderKindFor, openOrdersBySlot, summarizeOrders, parseOrderForm, readOrderSources, orderDone, orderResultText } from '../view'
 
 describe('buildSlotGrid', () => {
   it('모든 띠 × 유형 칸을 만들고 모르는 행을 센다', () => {
@@ -150,5 +150,57 @@ describe('3단계 — 계획 상태 · 미판정 · 겹쳐 쓰기', () => {
     expect(summarizeUnjudged([{ source: 'x', unjudged: 3 }, { source: 'y', unjudged: 0 }, { source: 'z', unjudged: 9 }])).toEqual({ total: 12, items: [{ source: 'z', unjudged: 9 }, { source: 'x', unjudged: 3 }] })
     expect(parseReuseRule({ mode: 'shared' })).toEqual({ mode: 'shared', known: true })
     expect(parseReuseRule(null)).toEqual({ mode: 'one_open_book', known: false })
+  })
+})
+
+describe('주문', () => {
+  const o = (status: string, band = 'top', type = 'implication', t = 10, d = 3) => ({
+    id: status + band, kind: 'read', band, type, source: 'x', target_count: t, progress: { done: d }, stop_rule: null, status, note: null, result: null, created_at: null, updated_at: null,
+  })
+  it('기본 편수 = 모자람 · 종류', () => {
+    expect(defaultOrderCount({ needed: 50, have: 20 })).toBe(30)
+    expect(defaultOrderCount({ needed: 5, have: 20 })).toBe(0)
+    expect(orderKindFor('read')).toBe('read')
+    expect(orderKindFor('write')).toBe('write')
+    expect(orderKindFor('enough')).toBeNull()
+  })
+  it('열린 주문 수 · 요약', () => {
+    const rows = [o('queued'), o('running'), o('done'), o('stopped'), o('running', 'hak1', 'topic'), o('queued', 'zz')]
+    const m = openOrdersBySlot(rows)
+    expect(m.get(slotKey('top', 'implication'))).toBe(2)
+    expect(m.get(slotKey('hak1', 'topic'))).toBe(1)
+    const s = summarizeOrders(rows)
+    expect(s.open).toBe(4)
+    expect(s.openRemaining).toBe(28)
+    expect(s.byStatus.done).toBe(1)
+    expect(s.byStatus.stopped).toBe(1)
+  })
+  it('progress.done · result 한 줄', () => {
+    expect(orderDone({ progress: { done: '4' } })).toBe(4)
+    expect(orderDone({ progress: {} })).toBe(0)
+    expect(orderDone({ progress: null })).toBe(0)
+    expect(orderResultText(null)).toBe('—')
+    expect(orderResultText({ admitted: 3, rounds: [1] })).toBe('admitted 3 · rounds [1]')
+  })
+  it('주문 폼 · 원천 후보', () => {
+    const f = (x: Record<string, string>) => (k: string) => x[k]
+    expect(parseOrderForm(f({ kind: 'read', band: 'top', type: 'blank', targetCount: '5' })).ok).toBe(false)
+    expect(parseOrderForm(f({ kind: 'write', band: 'top', type: 'insert', source: 'x', targetCount: '5' }))).toEqual({ ok: true, value: { kind: 'write', band: 'top', type: 'insert', source: null, targetCount: 5, note: null } })
+    expect(parseOrderForm(f({ kind: 'read', band: 'top', type: 'blank', source: 'voa', targetCount: '0' })).ok).toBe(false)
+    expect(readOrderSources([{ source: 'a', unjudged: 1 }, { source: 'b', unjudged: 5 }, { source: 'c', unjudged: 0 }]).map((r) => r.source)).toEqual(['b', 'a'])
+  })
+})
+
+describe('대상 밖 칸', () => {
+  it('out 칸에는 계획 미정을 달지 않는다', () => {
+    const base = { genres: null, reuseWithOthers: null, evidence: [], books: null, passagesPerBook: null, itemsPerBook: null }
+    const ser = { ...base, id: 'ser', name: 'S', kind: 'series' as const, bands: ['hak1' as const, 'below' as const], types: ['topic' as const] }
+    const all = buildSlotGrid([], { sources: [ser] })
+    expect(all.cells.get(slotKey('below', 'topic'))?.verdict).toBe('out')
+    expect(all.unsetSources.has(slotKey('below', 'topic'))).toBe(false)
+    expect(all.unsetSources.get(slotKey('hak1', 'topic'))).toEqual(['ser'])
+    const one = buildSlotGrid([], { sources: [ser], demand: 'ser' })
+    expect(one.planUnset.has(slotKey('below', 'topic'))).toBe(false)
+    expect(one.planUnset.has(slotKey('hak1', 'topic'))).toBe(true)
   })
 })
