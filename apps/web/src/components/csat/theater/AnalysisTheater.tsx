@@ -2208,7 +2208,7 @@ export function AnalysisTheater({
                       {loopStep === 'apply' ? (
                         <div data-testid="loop-apply">
                           <h3 className="sr-only" tabIndex={-1} data-loop-head>같은 설계의 문항에 적용</h3>
-                          <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
+                          <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} primary criterionLine={criterion ? (principleSaved && principleTag ? keptMine.get(principleTag) ?? criterion.statement : criterion.statement) : null} />
                           {(() => {
                             const phase = judge?.phase ?? 'practice'
                             const reason = phase === 'practice' ? (applyNext ? null : 'no-pair') : judge?.src ? null : 'no-source'
@@ -2260,7 +2260,7 @@ export function AnalysisTheater({
                         </LoopSummaryCard>
                       ) : null}
                       </div>
-                      <LoopNextBar step={loopStep} hasCriterion={Boolean(criterion)} criterionKept={principleSaved} onNext={goLoopStep} />
+                      <LoopNextBar step={loopStep} hasCriterion={Boolean(criterion)} criterionKept={principleSaved} applyReady={(judge?.phase ?? 'practice') === 'practice' && Boolean(applyNext)} onNext={goLoopStep} />
                     </>
                   ) : (
                   <>

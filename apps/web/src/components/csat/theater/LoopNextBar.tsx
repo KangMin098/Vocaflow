@@ -31,26 +31,29 @@ export function loopNextLabel(next: LoopStep, o: { skippingKeep?: boolean } = {}
   return '다음: 이 문항에서 얻은 것 →'
 }
 
-export function LoopNextBar({ step, hasCriterion, criterionKept, onNext }: {
+export function LoopNextBar({ step, hasCriterion, criterionKept, applyReady = false, onNext }: {
   step: LoopStep
   hasCriterion: boolean
   criterionKept: boolean
+  /** 적용 단계에 갈 문항이 있다 — 그 링크가 주 행동이고 이 단추는 「건너뛰기」 로 물러난다 */
+  applyReady?: boolean
   onNext: (next: LoopStep) => void
 }) {
   const next = nextLoopStep(step, { hasCriterion })
   if (!next) return null
   // 기준 단계에서 아직 담지 않았으면 「내 기준에 담기」 가 주 행동이다 — 이 단추는 보조(테두리)로 물러난다
   const skippingKeep = step === 'criterion' && !criterionKept
+  const skippingApply = step === 'apply' && applyReady
   return (
     <div className={styles.bar} data-testid="loop-next-bar" data-step={step}>
       <button
         type="button"
-        className={skippingKeep ? styles.quiet : styles.primary}
+        className={skippingKeep || skippingApply ? styles.quiet : styles.primary}
         onClick={() => onNext(next)}
         data-testid="loop-next"
         data-next={next}
       >
-        {loopNextLabel(next, { skippingKeep })}
+        {skippingApply ? '건너뛰고 얻은 것 보기 →' : loopNextLabel(next, { skippingKeep })}
       </button>
     </div>
   )

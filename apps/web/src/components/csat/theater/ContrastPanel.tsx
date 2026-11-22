@@ -337,7 +337,7 @@ export interface ApplyNextView {
  * 적용 · 재확인 문항에서는 출발한 원 문항으로 돌아가는 링크. 같은 유형에서 고른 문항은 「같은 원리」 라고 부르지 않는다.
  * carry = 문항 사이를 옮길 때 이어 갈 문맥 조각(`&…` · 문항 페이지가 검증한 값).
  */
-export function ApplyNextLink({ phase, next, selfSlug, srcSlug, carry }: { phase: 'practice' | 'transfer' | 'delayed'; next: ApplyNextView | null; selfSlug: string; srcSlug: string | null; carry: string }) {
+export function ApplyNextLink({ phase, next, selfSlug, srcSlug, carry, primary = false, criterionLine = null }: { phase: 'practice' | 'transfer' | 'delayed'; next: ApplyNextView | null; selfSlug: string; srcSlug: string | null; carry: string; primary?: boolean; criterionLine?: string | null }) {
   if (phase !== 'practice') {
     if (!srcSlug) return null
     return (
@@ -348,11 +348,19 @@ export function ApplyNextLink({ phase, next, selfSlug, srcSlug, carry }: { phase
   }
   if (!next) return null
   return (
-    <p className={styles.applyNext} data-testid="apply-next" data-kind={next.kind}>
-      <Link href={`/csat/item/${next.slug}?phase=transfer&src=${selfSlug}${carry}`}>
-        {next.kind === 'pair' ? '같은 원리가 걸린 문항에 써 보기' : '같은 유형의 다른 문항에 써 보기'} · {next.label}
-      </Link>
-    </p>
+    <div className={primary ? styles.applyLead : undefined}>
+      {primary && criterionLine ? (
+        <div className={`${styles.applyCriterion} break-keep`} data-testid="apply-criterion">
+          <span>이 기준을 처음 보는 문항에 써 봐요</span>
+          <p>{criterionLine}</p>
+        </div>
+      ) : null}
+      <p className={`${styles.applyNext} ${primary ? styles.applyNextPrimary : ''}`} data-testid="apply-next" data-kind={next.kind} data-primary={primary || undefined}>
+        <Link href={`/csat/item/${next.slug}?phase=transfer&src=${selfSlug}${carry}`}>
+          {next.kind === 'pair' ? '같은 원리가 걸린 문항에 써 보기' : '같은 유형의 다른 문항에 써 보기'} · {next.label}{primary ? ' →' : ''}
+        </Link>
+      </p>
+    </div>
   )
 }
 
