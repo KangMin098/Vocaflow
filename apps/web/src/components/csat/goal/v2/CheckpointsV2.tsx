@@ -48,7 +48,7 @@ const cellName = (cell: CellId) => { const p = parseCell(cell); return p ? `${ta
 const monthDay = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]'
 const btn = `min-h-[44px] rounded-md border border-[var(--bd)] px-4 text-[var(--t1)] ${ring} disabled:opacity-50`
-const btnMain = `min-h-[44px] rounded-md border border-[var(--p)] bg-[var(--p)] px-4 font-semibold text-[var(--on-p,#fff)] ${ring} disabled:opacity-50`
+const btnMain = `min-h-[44px] rounded-md border border-[var(--t1)] bg-[var(--t1)] px-4 font-semibold text-[var(--bg)] ${ring} disabled:opacity-50`
 
 /** 카드 머리를 눌렀을 때 — 펼친 카드면 접고, 아니면 그 카드만 펼친다 */
 export const nextOpen = (open: string | null, key: string): string | null => (open === key ? null : key)

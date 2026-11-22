@@ -13,14 +13,20 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { track } from '@/lib/analytics/client'
 import { LessonFilledV2, PlanPositionBand } from './v2/PlanPositionBand'
+import { plainTree } from './v2/plainTree'
 import { BANK_NOTE, typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 
 const API = '/api/csat/goal-reach'
 type Started = 'starting' | 'started' | 'failed'
 
-async function send(body: Record<string, unknown>): Promise<{ ok: boolean; json: Record<string, unknown> | null; status: number }> {
-  const res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' })
+/** 응답을 기다리는 한도 — 넘으면 끊고 실패로 본다(「꼭지를 여는 중이에요…」 에 머물지 않고 「다시 시도」 가 나오게 · N 15:45 (가)) */
+export const SEND_TIMEOUT_MS = 20_000
+export async function send(body: Record<string, unknown>, timeoutMs = SEND_TIMEOUT_MS): Promise<{ ok: boolean; json: Record<string, unknown> | null; status: number }> {
+  const ac = new AbortController()
+  const timer = setTimeout(() => ac.abort(), timeoutMs)
+  let res: Response
+  try { res = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store', signal: ac.signal }) } finally { clearTimeout(timer) }
   const json = (await res.json().catch(() => null)) as Record<string, unknown> | null
   return { ok: res.ok, json, status: res.status }
 }
@@ -102,7 +108,7 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
     body: `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요. 다음 꼭지는 학습지도의 「이번 주에 할 것」 에서도 열 수 있어요.`,
   }), [])
 
-  return (
+  return <>{plainTree((
     <main className="mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="bank-lesson" data-lesson={lesson.lessonId}>
       {screenV2 && all.length > 0 && <PlanPositionBand all={all} lessonId={lesson.lessonId} finished={finish === 'saved'} />}
       <header className="mb-4">
@@ -134,5 +140,5 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
           <button type="button" onClick={() => void saveFinish()} className="mt-2 min-h-[44px] rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">다시 저장</button>
         </div>)}
     </main>
-  )
+  ), screenV2)}</>
 }

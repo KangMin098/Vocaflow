@@ -4,6 +4,8 @@
 // 「바꾸기」 는 onChange(cell) 만 부른다. 교재가 없는 줄에 교재가 있으면 카드에서 바로 「이 교재 넣기」(onPick — 저장은 화면이 pickChoices 로).
 'use client'
 
+import { useState } from 'react'
+
 import Link from 'next/link'
 
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
@@ -11,7 +13,7 @@ import { lessonsOf, type CellOffer } from '@/lib/csat/map/v5/bank'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import { plain, plainText } from '@/lib/csat/map/v5/plain-words'
 import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
-import { LESSONS_PER_WEEK, type PlanChoice } from '@/lib/csat/map/v5/plan'
+import { LESSONS_PER_WEEK, type PlanChoice, type WeekSlot } from '@/lib/csat/map/v5/plan'
 
 const cellName = (cell: CellId) => { const p = parseCell(cell)!; return `${taskOf(p.task).name} · 난도 ${p.level}단계` }
 const btnMain = 'inline-flex min-h-[44px] items-center rounded-md bg-[var(--t1)] px-4 font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50'
@@ -41,6 +43,35 @@ export function nextLessonOf(bank: BankView | null, productId: string): { href: 
   return r ? { href: `/csat/goal/lesson/${productId}/${r.lessonId}`, label: `${r.unitNo}단원 ${r.lessonNo}꼭지 풀기` } : null
 }
 
+/** 주 하나의 숫자 셋 — 자리 수 · 교재 꼭지 수(교재를 놓은 줄의 주당 꼭지) · 분 */
+export function weekCounts(view: GoalReachView, w: WeekSlot): { cells: number; lessons: number; minutes: number } {
+  const lessons = w.cells.reduce((n, c) => n + (view.lines.find((l) => l.cell === c && !l.closed)?.product?.lessonsPerWeek ?? 0), 0)
+  return { cells: w.cells.length, lessons, minutes: w.minutes }
+}
+
+/** 주 띠 — 주마다 숫자 셋, 누르면 그 주의 자리 이름을 아래에 편다(이번 주 강조 · 지난 주 흐리게) */
+export function WeekStrip({ view, weeks, now }: { view: GoalReachView; weeks: readonly WeekSlot[]; now: number | null }) {
+  const [open, setOpen] = useState<number | null>(null)
+  const shown = weeks.find((w) => w.week === open) ?? null
+  return (
+    <div data-testid="week-strip">
+      <ol className="mt-3 flex gap-1 overflow-x-auto pb-1 [contain:paint]" aria-label="주차 띠" data-testid="plan-v2-strip">{weeks.map((w) => {
+        const state = now === null ? 'next' : w.week < now ? 'past' : w.week === now ? 'now' : 'next'
+        const k = weekCounts(view, w)
+        return (
+          <li key={w.week} aria-current={state === 'now' ? 'step' : undefined} data-testid="plan-v2-week" data-week={w.week} data-state={state} className={`shrink-0 ${state === 'past' ? 'opacity-50' : ''}`}>
+            <button type="button" aria-expanded={open === w.week} onClick={() => setOpen(open === w.week ? null : w.week)} data-testid="plan-v2-week-toggle"
+              className={`min-h-[44px] min-w-[7.5rem] rounded-md px-2 py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${state === 'now' ? 'border-2 border-[var(--t1)] font-semibold' : 'border border-[var(--bd)]'}`}>
+              {w.week}주{state === 'now' ? ' · 이번 주' : ''}
+              <span className="block text-sm font-normal text-[var(--t2)] tabular-nums" data-testid="plan-v2-week-counts">{plain('칸')} {k.cells}개 · 교재 {k.lessons}꼭지 · 약 {k.minutes}분</span>
+            </button>
+          </li>)
+      })}</ol>
+      {shown && <p className="mt-2 break-keep" data-testid="plan-v2-week-cells" data-week={shown.week}>{shown.week}주에 할 {plain('칸')}: {shown.cells.map(cellName).join(' · ')}</p>}
+    </div>
+  )
+}
+
 export interface PlanWeeksV2Props { view: GoalReachView; bank: BankView | null; busy?: boolean; onChange?: (cell: CellId) => void; onPick?: (cell: CellId, offer: CellOffer) => void }
 
 export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick }: PlanWeeksV2Props) {
@@ -54,14 +85,7 @@ export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick }: Plan
   return (
     <section className="mt-6 rounded-md border border-[var(--bd)] p-4" aria-labelledby="plan-v2-h" data-testid="plan-v2">
       <h2 id="plan-v2-h" className="text-lg font-semibold">주마다 할 것</h2>
-      <ol className="mt-3 flex gap-1 overflow-x-auto [contain:paint]" aria-label="주차 띠" data-testid="plan-v2-strip">{weeks.map((w) => {
-        const state = now === null ? 'next' : w.week < now ? 'past' : w.week === now ? 'now' : 'next'
-        return (
-          <li key={w.week} aria-current={state === 'now' ? 'step' : undefined} data-testid="plan-v2-week" data-week={w.week} data-state={state}
-            className={`min-w-[5.5rem] shrink-0 rounded-md px-2 py-1 ${state === 'now' ? 'border-2 border-[var(--t1)] font-semibold' : 'border border-[var(--bd)]'} ${state === 'past' ? 'opacity-50' : ''}`}>
-            {w.week}주차{state === 'now' ? ' · 이번 주' : ''}<span className="block text-[var(--t2)] tabular-nums">{w.cells.length}{plain('칸')} · {w.minutes}분</span>
-          </li>)
-      })}</ol>
+      <WeekStrip view={view} weeks={weeks} now={now} />
       {thisWeek && thisWeek.cells.length > 0 ? (
         <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="plan-v2-cards">{thisWeek.cells.map((cell) => {
           const line = lineOf(cell)
