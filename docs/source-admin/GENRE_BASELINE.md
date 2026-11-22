@@ -1,7 +1,7 @@
 # 기출 갈래 기준표 (2026-11-22 · 작업 S · 17:24 ①)
 
 평가원 기출 29회차 · **802문항**(지문 있는 전부)의 지문 갈래. 표 `csat_item_genre`(개발 DB). 유형에서 바로 정한 값(도표 · 안내문 · 장문 이야기)은 `existing`, 나머지는 Claude 판정자 6명이 지문 전문을 읽고 붙인 `judged`(규칙 [GENRE_RULES](./GENRE_RULES.md) genre-judge-1 · 외부 전송 없음). 미판정 0.
-다시 내기: `scripts/source-genre/genre-baseline.mjs`(집계만 · 본문 안 읽음). 비율은 % · 낱말 = 지문 평균 낱말 수. admin 「갈래 기준」 탭이 같은 집계를 보인다.
+다시 내기: `scripts/source-genre/genre-baseline.mjs`(집계만 · 본문 안 읽음). 비율은 % · 낱말 = 지문 평균 낱말 수. admin 「갈래 기준」 탭이 같은 집계를 보인다(RPC `admin_csat_genre_baseline` · `genre.ts`). 두 쪽 공통 규칙: in_scope 문항만 · 「아직 판정 안 됨」 = mode · field · register · abstraction 가운데 하나라도 null · 비율 분모 = 그 열이 판정된 문항 · 낱말 평균 = 낱말 수 있는 문항만 · 폐지 유형은 표 밖(합에는 듦). 2026-11-22 다시 낸 값이 이 표와 같다(802 · 미판정 0 · 평균 179). X-VOCAB 은 22문항(장문 제목 29).
 
 ## 전체
 - 서술 방식: 설명 47 · 논증 20 · 서사 15 · 실용문 11 · 도표 4 · 전기 3

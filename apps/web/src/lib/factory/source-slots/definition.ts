@@ -43,6 +43,9 @@ export const slotTypeLabel = (t: string) => typeLabel(t)
 
 /** 설계 글이 있어야 서는 유형 — 보유가 모자라면 읽기가 아니라 쓰기로 채운다. */
 export const WRITE_TYPES: ReadonlySet<SlotType> = new Set<SlotType>(['order_choice', 'insert', 'long_reference', 'purpose', 'mood', 'implication', 'irrelevant'])
+/** 써서 채움 고정 — 보유가 있어도 원장 구간으로는 서지 않는다고 판정된 유형(보유와 무관하게 write).
+ *  implication: 유형 적합 표시 시범(FIT_RULES fit-implication-1) admitted 1/14 — 표시 전 19% 보다 오르지 않음(작업 N · 2026-11-22). */
+export const WRITE_FIXED: ReadonlySet<SlotType> = new Set<SlotType>(['implication'])
 /** 아무 설명문으로 서는 유형 — 보유는 띠 안 전체로 센다(as_type 수와 무관). */
 export const ANY_PASSAGE_TYPES: ReadonlySet<SlotType> = new Set<SlotType>(['vocab_choice', 'grammar_choice'])
 /** 이웃 유형 — 자기 보유가 모자라도 이웃 보유가 넉넉하면 이웃 품목으로 채운다. */
@@ -159,6 +162,7 @@ export function judgeSlot(input: SlotInput): SlotResult {
   }
   let verdict: SlotVerdict
   if (input.band === 'below' || input.cells <= 1) verdict = 'out'
+  else if (WRITE_FIXED.has(input.type)) verdict = 'write'
   else if (have >= needed) verdict = 'enough'
   else if ((input.neighborSpans ?? 0) + have >= needed && NEIGHBOR_TYPES[input.type]) verdict = 'neighbor'
   else if (WRITE_TYPES.has(input.type) || general.rate < 0.2) verdict = 'write'
