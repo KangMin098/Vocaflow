@@ -101,3 +101,14 @@ test('결과 — 목적 되읽기가 다른 목적이면 탈락', () => {
   const r = assessOrder(c, new Map([[slot.slot_id, a]]), judge)
   assert.ok(r.failures[0].reasons.some((x) => x.includes('다른 목적')))
 })
+
+test('지칭 꼴 검사 — 같은 성 · 다른 인물 하나 · 1인칭 없음', async () => {
+  const { referPlanErrors } = await import('../_order-write.mjs')
+  const sents = ['The coach met the swimmer at the pool.', 'She checked the clock.', 'She dove in.', 'Her time was slow.', 'She frowned at the board.', 'Then she smiled.']
+  const plan = { characters: { A: 'coach', B: 'swimmer' }, answer: 'b', pronouns: [
+    { label: 'a', sentence: 2, word: 'She', refers_to: 'A' }, { label: 'b', sentence: 3, word: 'She', refers_to: 'B' },
+    { label: 'c', sentence: 4, word: 'Her', refers_to: 'A' }, { label: 'd', sentence: 5, word: 'She', refers_to: 'A' }, { label: 'e', sentence: 6, word: 'she', refers_to: 'A' }] }
+  assert.deepEqual(referPlanErrors(plan, 'b', sents, sents.join(' ')), [])
+  assert.ok(referPlanErrors(plan, 'b', sents, sents.join(' ') + ' I left.').some((x) => x.includes('1인칭')))
+  assert.ok(referPlanErrors({ ...plan, pronouns: plan.pronouns.map((p, i) => (i === 0 ? { ...p, word: 'He' } : p)) }, 'b', sents, '').some((x) => x.includes('같은 성')))
+})
