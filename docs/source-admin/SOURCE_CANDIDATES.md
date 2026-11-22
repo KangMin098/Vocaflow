@@ -1,6 +1,14 @@
 <!-- docs/source-admin/SOURCE_CANDIDATES.md -->
 # 기출 갈래별 추가 원천 후보 (2026-11-22 조사)
 
+
+## 요지 (사용자용 · 30편 표본 판정 끝 · 2026-11-22)
+1. **Wikipedia(인문 · 사회 알찬 글)** — CC BY-SA 4.0(상업 ○ · 개작 ○ · 동일조건) · 표본 30: 학술서 꼴 30 · 스스로 섬 23 · 가볍게 고침 21 / 다시 씀 9 · 알찬 글 약 6천 → **권고: 학술서 꼴 첫째 원천으로 수집 시범(동일조건 표기 전제)**.
+2. **NARA(국립기록관리청 해설)** — CC0 문구 · 표본 30: 학술서 꼴 30 · 스스로 섬 24 · 가볍게 24 · 미국사 문서 해설에 치우침(분야 좁음) → **권고: 인문(역사) 보조 원천**.
+3. **Wikibooks · NPS** — Wikibooks(BY-SA) 학술 21 · 에세이 6 이나 스스로 섬 15/30 · 다시 씀 16 · NPS(PD) 학술 13 · 안내 11 · 스스로 섬 18 · 다시 씀 16 → **권고: 보류(품질 · 갈래 섞임)**.
+4. **PD 논픽션 · 에세이(1931 이전 · Wikisource)** — 표본 25: 에세이 꼴 12 · 스스로 섬 6 · 다시 씀 22(옛 문체 · 서문 · 헌사 11편 섞임) → **권고: 「각색」 길로도 비쌈 — 에세이 꼴은 「써서 채움」 이 더 싸다**.
+5. **OAPEN(CC BY 학술서)** — 라이선스 확인됨 · 이 네트워크에서 본문 403(API 거부) → 표본 0 · **권고: 다른 네트워크에서 받거나 접근 요청 — 사용자 결정 필요**. 학년 띠 안 비율은 아직 안 잼(띠 판정 별도).
+
 ## 2차 — 학술서 · 에세이 꼴 (2026-11-22, 우선순위)
 
 > 모자람의 74% 가 학술서 · 개론서 꼴 설명, 16% 가 에세이 꼴이고, 분야는 인문 · 사회가 절반을 넘는다 → 이 갈래부터 찾았다.
@@ -58,6 +66,18 @@
 | 3 | Wikibooks | [Wikibooks:Copyrights](https://en.wikibooks.org/wiki/Wikibooks:Copyrights) | "can be copied, modified, and redistributed if and only if" 같은 조건 · 저작자 표시 | 개작 ○ · 상업은 페이지에 따로 적혀 있지 않음(CC BY-SA 4.0 은 허용) · 동일조건 | 공정이용 · 외부 출처 추가 표시 요구 | 교양서 / 덤프 · API |
 | 4 | 미 국립공원청 (NPS) | [nps.gov/aboutus/disclaimer.htm](https://www.nps.gov/aboutus/disclaimer.htm) | "is generally considered in the public domain" · 상업 재게재 때 "reference to the original U.S. Government work" | 상업 ○(원 정부 저작물 표기) · 개작 ○ | "Some content is protected by third party rights" · 화살촉 상징 상표 | 실용 안내 · 인물 · 역사 해설 / 페이지 |
 | 5 | 미 국립기록관리청 (NARA) | [archives.gov 저작권 고지](https://www.archives.gov/global-pages/privacy.html#copyright) | "available for worldwide use and reuse under the terms of the Creative Commons CC0 1.0 Universal license" | 상업 ○ · 개작 ○ | "not all materials appearing on this website are in the public domain" · 기증 제한 · 초상권 | 역사 · 문서 해설 에세이 / 페이지 |
+
+### 30편 표본 받기 현황 (2026-11-22, `scripts/source-genre/work/cand-30/`)
+
+| 후보 | 받은 수 | 상업 이용 | 개작 | 비고 |
+|---|---|---|---|---|
+| OAPEN (CC BY 항목) | 0 | ○ | ○ | **막힘**: 이 IP 에서 REST API 는 "You address is not allowed to access this API", 책 쪽 · PDF bitstream 은 HTTP 403 (두 번 시도). OAI-PMH 메타데이터와 PDF 주소는 받힘. 다른 길로 DOAB OAI 를 봤지만 2026년 등록 책 링크 대부분(170건)이 다시 library.oapen.org 를 가리킴. 나머지는 다른 출판사(IntechOpen · MDPI · OpenEdition 등)라 OAPEN 표본이 아님. → 다른 네트워크에서 받거나 OAPEN 에 접근을 요청해야 함 |
+| Wikipedia | 30 | ○ | ○ (동일조건 · 고쳤음을 표시) | 알찬 글 · 인문/사회 10개 주제 |
+| Wikibooks | 30 | ○ (CC BY-SA 4.0 조건) | ○ (동일조건) | |
+| NARA | 30 | ○ | ○ | 미국 역사 핵심 문서(Milestone Documents) 해설 |
+| NPS | 30 | ○ (원 정부 저작물 표기) | ○ | 제3자 표기 단락은 거름 |
+| PD 교양 에세이 (Wikisource, 1931년 이전 출판) | 25 | ○ | ○ | **각색 가능성 측정용 · 지문 원천 아님**(고전 PD 퇴출 방침 유지) · 백과 항목 1편 빼고 저자 1편 정정 |
+| OpenStax · The Conversation · Noba · Aeon/Psyche | — | × | × 또는 ND | 제외 |
 
 **확인하지 못한 것**: DOAB(FAQ 404) · GOV.UK(약관은 "published under the Open Government Licence" 로 열었으나 OGL v3 본문 403 → 상업 · 개작 문구 미확인) · Open Book Publishers(429) · Pressbooks(403) · LoC 블로그(허락 문구 없음).
 **주의**: 2 · 3 은 동일조건이라 축약 · 문항화한 지문도 CC BY-SA 로 표시해야 한다. 4 · 5 는 학술서 꼴보다 해설 · 실용문 쪽이라 74% 모자람(학술서 꼴)을 직접 채우는 것은 사실상 OAPEN 하나다.
