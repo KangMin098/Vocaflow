@@ -362,6 +362,10 @@ describe('장문 지칭(long_reference) — 지문 그대로 · 넷 같음 하�
     expect(ledgerSpanFit(span({ genre: 'narrative', item_types: {} }), 'long_reference', GA)).toEqual({ ok: true })
     expect(ledgerSpanFit(span({ genre: 'expository', structure: 'story_arc', item_types: {} }), 'long_reference', GA)).toEqual({ ok: true })
     expect(ledgerSpanFit(span({ genre: 'expository', structure: 'problem_solution' }), 'long_reference', GA)).toEqual({ ok: false, reason: 'not_narrative' })
+    // 짧은 지칭(refer · R1-D1)도 같은 길 — 빠지면 적재 뒤 sync 가 전부 type_edits_passage 로 거부했다(2026-11-22).
+    expect(L.LEDGER_VERBATIM_TYPES.has('refer')).toBe(true)
+    expect(ledgerSpanFit(span({ genre: 'narrative', item_types: {} }), 'refer', GA)).toEqual({ ok: true })
+    expect(ledgerSpanFit(span({ genre: 'expository', structure: 'problem_solution' }), 'refer', GA)).toEqual({ ok: false, reason: 'not_narrative' })
   })
   it('정답 자리 = 하나만 다른 사람', () => {
     expect(L.referenceOddPosition(marks.map((m) => m.referent))).toBe(1)

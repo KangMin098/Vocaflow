@@ -20,7 +20,7 @@ export const LEDGER_LEVEL_FOR_BASIS: Record<'g1' | 'g2' | 'kice3', string> = { g
 
 /** 지문을 고치지 않고 싣는 유형 — 문항의 지문이 구간과 글자까지 같아야 한다. mood(S45 · 심경 19번 — R5 상황 · 의도의 길)도 지문을 그대로 싣는다.
  * long_reference(장문 지칭 · 수능 44번 · 학평 지칭)도 지문을 그대로 싣고 선택지만 지문의 구절이다. */
-export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'main_point', 'title', 'claim', 'purpose', 'mood', 'implication', 'content_match', 'summary', 'long_reference'])
+export const LEDGER_VERBATIM_TYPES: ReadonlySet<string> = new Set(['topic', 'main_point', 'title', 'claim', 'purpose', 'mood', 'implication', 'content_match', 'summary', 'long_reference', 'refer'])
 /**
  * 지문을 고치지만 **정답으로 되돌리면 구간 글자가 되살아나는** 유형 — 원장 길이 받는다(되살린 글자 = 판정한 구간).
  * insert(S33): 주어진 문장을 정답 자리에 끼움 · blank(S38): 빈칸에 정답 선지를 넣음 ·
@@ -165,7 +165,7 @@ export function ledgerSpanFit(span: LedgerSpanFacts, type: string, slot: LedgerS
   if (span.edit_need !== 'none' && span.edit_need !== 'light') return no('edit_need')
   if (!LEDGER_VERBATIM_TYPES.has(type) && !LEDGER_RESTORE_TYPES.has(type)) return no('type_edits_passage')
   if (span.genre && LEDGER_GENRE_EXCLUDED_TYPES[span.genre]?.includes(type)) return no('genre_type')
-  if (type === 'long_reference') {
+  if (type === 'long_reference' || type === 'refer') {
     // 원장 1.1 의 item_types 16칸에는 지칭 열쇠가 없다 — 이야기 글(갈래 narrative 또는 짜임 story_arc)만 받는다.
     if (!isReferenceStory(span)) return no('not_narrative')
   } else if (type === 'irrelevant') {
