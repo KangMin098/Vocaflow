@@ -3,8 +3,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { freshAccount } from './utils/fresh-account'
 
-test.use({ storageState: 'playwright-auth/.auth-csat-learner.json' })
+// 미리 구운 공유 계정 상태 파일 대신 새 합성 계정(@example.com)으로 — 파일이 없으면 «Error reading storage state» 로 떨어졌다(F2)
+let authState: Awaited<ReturnType<typeof freshAccount>>['storageState'] | undefined
+test.describe.configure({ timeout: 180_000 })
+test.use({ storageState: async ({ browser }, use) => { authState ??= (await freshAccount(browser, 'visual')).storageState; await use(authState) } })
 for (const width of [1280, 1440, 1728]) test(`출제 구조 양방향 탐색 ${width}px`, async ({ page }, info) => {
   test.setTimeout(180000)
   const errors: string[] = []
@@ -26,6 +30,8 @@ for (const width of [1280, 1440, 1728]) test(`출제 구조 양방향 탐색 ${w
   await expect(input.or(page.getByTestId('analysis-reading'))).toBeVisible({ timeout: 90000 })
   if (await input.count()) {
     const directory = 'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출'
+    // 종이 문제지 PDF 는 저장소 밖 개인 경로다 — 이 머신에 없으면 환경 사유로 건너뛴다(F2)
+    test.skip(!fs.existsSync(directory), '문제지 PDF 폴더 없음(환경) — paper-input 단계 이후를 판정할 수 없다')
     const file = fs.readdirSync(directory).find(f => f.includes('2026') && f.includes('영어') && f.endsWith('.pdf') && !f.includes('정답'))!
     await input.setInputFiles(path.join(directory, file))
   }

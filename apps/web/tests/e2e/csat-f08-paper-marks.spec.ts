@@ -9,16 +9,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
+import { loginFresh } from './utils/fresh-account'
 import { passJudge } from './utils/judge-first'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 const PAPER = process.env.CSAT_F08_PAPER_2026 || 'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출/2026_영어영역_문제지.pdf'
 const OTHER = process.env.CSAT_F08_PAPER_OTHER || 'C:/Users/Administrator/Documents/영어/모의평가/202706_영어영역_문제지.pdf'
 const SHOTS = path.resolve('test-results-csat-learner/f08')
@@ -27,13 +20,10 @@ test.describe.configure({ mode: 'serial' })
 test.setTimeout(300_000)
 test.skip(!fs.existsSync(PAPER), '공개 문제지 PDF 가 이 환경에 없다(저작물 — 저장소에 두지 않는다)')
 
+// 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
 async function login(page: Page) {
   await page.route('**/api/analytics/event', (route) => route.fulfill({ json: { ok: true } }))
-  await page.goto('/login', { waitUntil: 'networkidle' })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 60_000 })
+  await loginFresh(page, 'f08')
 }
 
 /** 문제지를 놓는다 — 처음이면 놓는 칸, 추출본만 있고 이번 탭에 원본이 없으면 「문제지 다시 놓기」 뒤 놓는 칸 */

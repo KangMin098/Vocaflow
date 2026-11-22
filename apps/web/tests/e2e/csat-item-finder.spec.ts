@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { passJudge } from './utils/judge-first'
+import { passJudge, reachLoopNav } from './utils/judge-first'
 import { loginFresh } from './utils/fresh-account'
 
 const SHOTS = path.resolve('test-results-csat-learner/item-finder')
@@ -58,6 +58,8 @@ async function hydrated(page: Page, testId: string) {
 }
 async function theaterReady(page: Page) {
   await expect(page.getByTestId('analysis-theater')).toBeVisible({ timeout: 120_000 })
+  // v2 한 바퀴 중 문항 머리의 「기출 찾기」 는 「이 문항에서 얻은 것」 뒤에만 선다(2차 ④) — 그 자리까지 간다
+  await reachLoopNav(page)
   await hydrated(page, 'item-finder-open-btn')
 }
 /** 다른 문항 하나(현재 문항 · 보류 제외) — 실제 API 의 공개 목록에서 */
@@ -94,6 +96,8 @@ for (const width of [1280, 1440]) {
       await expect(page.getByTestId('csat-rail')).toHaveAttribute('data-collapsed', rail === 'collapsed' ? 'true' : 'false')
 
       const trigger = page.getByTestId('item-finder-open-btn')
+      // 「얻은 것」 아래 칸은 판 스크롤 안에 있다 — 화면에 들여온 뒤 덮임을 잰다(화면 밖 좌표는 elementFromPoint 가 null)
+      await trigger.scrollIntoViewIfNeeded()
       // 보이는 면은 32px 이어도 버튼 상자(조작 영역)는 44 이상 — 위 · 아래 끝 점이 실제로 버튼에 닿는다(다른 요소에 덮이지 않음)
       const tb = (await trigger.boundingBox())!
       expect(tb.height, '트리거 조작 영역 높이').toBeGreaterThanOrEqual(44)
@@ -178,8 +182,7 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
     await page.getByTestId('ms-depth').locator('[data-depth="deep"]').click()
     await expect(page.getByTestId('ms-depth').locator('[data-depth="deep"]')).toHaveAttribute('aria-pressed', 'true', { timeout: 1000 })
   }).toPass({ timeout: 30_000 })
-  await page.getByTestId('ms-draft-open').click()
-  await page.getByTestId('ms-draft-text').fill('찾기 전 초안 — 남아 있어야 한다')
+  // 「내 설명」 초안 입력은 T-0091(97a140c2e)로 시스템 학습 정리가 되며 사라졌다 — 보존 대상은 의미 · 깊이 · 스크롤
   await page.evaluate(() => window.scrollTo(0, 240))
   const before = { url: page.url(), y: await page.evaluate(() => Math.round(window.scrollY)), unit: await page.getByTestId('ms-explain').getAttribute('data-unit') }
   expect(new URL(before.url).searchParams.get('meaning'), '준비: 의미 u2 가 주소에').toBe('u2')
@@ -192,7 +195,8 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
   })
 
   // 스크롤을 움직이지 않는 클릭(DOM click) — Playwright 클릭은 버튼을 먼저 화면으로 끌어와 기준 위치를 바꾼다
-  await page.getByTestId('item-finder-open-btn').evaluate((el) => (el as HTMLButtonElement).click())
+  // 원문 이해 장면 위에는 문항 머리 탭이 없다(v2 2차 ④) — 공통 메뉴의 「기출 찾기」(같은 팝업)로 연다
+  await page.getByTestId('home-finder-open').evaluate((el) => (el as HTMLButtonElement).click())
   await ready(page)
   // 조건 · 회차 · 문항 조작(주소를 바꾸지 않는다)
   await page.locator('[data-cond="kind-mock"]').click()
@@ -211,20 +215,18 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
   expect(page.url()).toBe(before.url)
   await expect(page.getByTestId('ms-explain')).toHaveAttribute('data-unit', before.unit!)
   await expect(page.getByTestId('ms-depth').locator('[data-depth="deep"]')).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByTestId('ms-draft-text')).toHaveValue('찾기 전 초안 — 남아 있어야 한다')
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(before.y)
   expect(await page.locator(paneSel).evaluate((el) => Math.round(el.scrollTop)), '판 스크롤').toBe(paneY)
   // 배경 클릭 · 뒤로가기도 취소
-  await page.getByTestId('item-finder-open-btn').click()
+  await page.getByTestId('home-finder-open').click()
   await ready(page)
-  await page.mouse.click(8, 450)
+  await page.mouse.click(1430, 450)
   await closedClean(page)
-  await page.getByTestId('item-finder-open-btn').click()
+  await page.getByTestId('home-finder-open').click()
   await ready(page)
   await page.goBack()
   await closedClean(page)
   expect(page.url()).toBe(before.url)
-  await expect(page.getByTestId('ms-draft-text')).toHaveValue('찾기 전 초안 — 남아 있어야 한다')
 })
 
 // ── 3. 다른 문항 이동 · 복귀 · 같은 문항 ─────────────────────────────────
@@ -279,6 +281,7 @@ test('3. 다른 문항 → 재검증 → 탐구 열기 · 찾기 전 문항으�
   // 앞으로 → 도착 문항 → 「찾기 전 문항으로」
   await page.goForward()
   await page.waitForURL((u) => u.pathname === `/csat/item/${target.slug}`, { timeout: 120_000 })
+  await reachLoopNav(page)
   await expect(page.getByTestId('item-finder-back')).toBeVisible({ timeout: 60_000 })
   await page.getByTestId('item-finder-back').click()
   await page.waitForURL((u) => u.pathname === '/csat/item/2026-34', { timeout: 120_000 })
@@ -377,7 +380,8 @@ test('5. 지도 홈 입구 → 찾기 → 문항 → 학습 지도로 · check=1
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
   await page.goto('/csat', { waitUntil: 'domcontentloaded' })
-  await expect(page.getByTestId('home-explore')).toBeVisible({ timeout: 120_000 })
+  // 지도 홈의 탐구 입구(home-explore)는 공통 메뉴로 옮겨졌다(2ccbdbe7b) — 찾기는 메뉴의 「기출 찾기」
+  await expect(page.getByTestId('csat-home')).toBeVisible({ timeout: 120_000 })
   await hydrated(page, 'home-finder-open')
   await page.getByTestId('home-finder-open').click()
   await ready(page)
@@ -435,6 +439,11 @@ test('7. 강의 재생 중 열기 → 멈춤 · 취소 뒤 자동 재개 없음 
   await login(page)
   await page.goto('/csat/item/2026-34?scene=task', { waitUntil: 'domcontentloaded' })
   await theaterReady(page)
+  // v2 — 한 바퀴 중 강의 도구는 「더 깊이」 를 연 뒤에 서고(2차 ②), 머리의 「더 보기」 안에 접혀 있다
+  const deeper = page.getByTestId('deeper-toggle')
+  if ((await deeper.isVisible()) && (await deeper.getAttribute('aria-expanded')) !== 'true') await deeper.click()
+  const more = page.getByTestId('item-more')
+  if ((await more.isVisible()) && (await more.getAttribute('aria-expanded')) !== 'true') await more.click()
   const play = page.getByRole('button', { name: /상영 시작|하이라이트만|멈춤|이어서|처음부터/ })
   await play.click()
   await expect(play).toHaveText(/멈춤/, { timeout: 60_000 })
