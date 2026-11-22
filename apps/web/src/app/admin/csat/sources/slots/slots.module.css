@@ -48,3 +48,4 @@
 /* 긴 제목(학술 글 등)이 표를 밀어 오른쪽 열이 잘리던 것 — 1440 사진 2026-11-22 */
 .list td:first-child { white-space: normal; min-width: 240px; max-width: 420px; overflow-wrap: anywhere; }
 .list td:last-child { white-space: normal; min-width: 240px; max-width: 420px; overflow-wrap: anywhere; }
+.groupRow th, .groupRow td { background: var(--bg2); font-weight: 700; border-top: 1px solid var(--bd-strong); }
