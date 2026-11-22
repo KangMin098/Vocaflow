@@ -46,3 +46,38 @@ describe('loopStage · 단계 띠', () => {
     expect(LOOP_STAGES[LOOP_STAGES.length - 1].id).toBe('summary')
   })
 })
+
+describe('단계 전환 · 빈 상태', () => {
+  it('focusLoopHead — 새 단계의 머리로 옮기고, 이미 머리에 있으면 다시 부르지 않는다', async () => {
+    const { focusLoopHead } = await import('../LoopNextBar')
+    let calls = 0
+    const head = { focus: () => { calls++ }, ownerDocument: { activeElement: null as unknown } }
+    const root = { querySelector: (sel: string) => (sel === '[data-loop-head]' ? head : null) } as unknown as ParentNode
+    expect(focusLoopHead(root)).toBe(head)
+    expect(calls).toBe(1)
+    head.ownerDocument.activeElement = head
+    focusLoopHead(root)
+    expect(calls).toBe(1)
+    expect(focusLoopHead({ querySelector: () => null } as unknown as ParentNode)).toBeNull()
+    expect(focusLoopHead(null)).toBeNull()
+  })
+  it('LoopEmpty — 까닭 한 줄 + 보조 행동 하나(링크 · 단추), 검정 주 단추가 아니다', async () => {
+    const { LoopEmpty, LOOP_EMPTY_TEXT } = await import('../LoopNextBar')
+    for (const reason of ['no-pair', 'no-source', 'not-kept', 'no-criterion'] as const) {
+      const html = renderToStaticMarkup(<LoopEmpty reason={reason} action={{ label: '다른 것 하기', onClick: noop }} />)
+      expect(html).toContain(LOOP_EMPTY_TEXT[reason])
+      expect(html).toContain('break-keep')
+      expect(html).toContain('data-testid="loop-empty-action"')
+      expect(html).not.toContain('없음')
+      expect(html).not.toMatch(/primary/)
+    }
+    const link = renderToStaticMarkup(<LoopEmpty reason="no-criterion" action={{ label: '내가 담은 기준 모아 보기', href: '/csat/criteria' }} />)
+    expect(link).toContain('href="/csat/criteria"')
+    const dialog = renderToStaticMarkup(<LoopEmpty reason="no-pair" action={{ label: '고르기', onClick: noop, dialog: true }} />)
+    expect(dialog).toContain('aria-haspopup="dialog"')
+  })
+  it('까닭 글에 내부 용어(쌍 · 슬러그 · src · null)가 없다', async () => {
+    const { LOOP_EMPTY_TEXT } = await import('../LoopNextBar')
+    for (const t of Object.values(LOOP_EMPTY_TEXT)) expect(t).not.toMatch(/쌍|슬러그|slug|src|null|transfer|criterion/i)
+  })
+})

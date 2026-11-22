@@ -10,7 +10,8 @@ import styles from './theater.module.css'
 
 const EMPTY = '아직 없음'
 
-export function LoopSummaryCard({ summary }: { summary: LoopSummary }) {
+/** criterionEmpty = 기준 줄이 비었을 때 「아직 없음」 대신 둘 것(까닭 한 줄 + 보조 행동 · LoopEmpty) */
+export function LoopSummaryCard({ summary, criterionEmpty }: { summary: LoopSummary; criterionEmpty?: React.ReactNode }) {
   const { why, where, criterion, recheck } = summary
   const rows: { key: string; label: string; value: React.ReactNode; empty: boolean }[] = [
     {
@@ -25,7 +26,7 @@ export function LoopSummaryCard({ summary }: { summary: LoopSummary }) {
       ) : EMPTY,
     },
     { key: 'where', label: '정답 근거 위치', empty: !where, value: where ?? EMPTY },
-    { key: 'criterion', label: '기준 한 줄', empty: !criterion, value: criterion ?? EMPTY },
+    { key: 'criterion', label: '기준 한 줄', empty: !criterion, value: criterion ?? criterionEmpty ?? EMPTY },
     {
       key: 'recheck',
       label: '다음 재확인',
@@ -35,7 +36,7 @@ export function LoopSummaryCard({ summary }: { summary: LoopSummary }) {
   ]
   return (
     <section className={styles.summaryCard} aria-labelledby="loop-summary-title" data-testid="loop-summary">
-      <h3 id="loop-summary-title" className={`${styles.summaryTitle} break-keep`}>이 문항에서 얻은 것</h3>
+      <h3 id="loop-summary-title" className={`${styles.summaryTitle} break-keep`} tabIndex={-1} data-loop-head>이 문항에서 얻은 것</h3>
       <dl className={styles.summaryList}>
         {rows.map((r, i) => (
           <div key={r.key} data-testid={`loop-summary-${r.key}`} data-empty={r.empty}>
