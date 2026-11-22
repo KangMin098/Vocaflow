@@ -10,7 +10,7 @@ import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { passJudge } from './utils/judge-first'
+import { passJudge, reachLoopNav } from './utils/judge-first'
 import { loginFresh } from './utils/fresh-account'
 
 const SHOTS = path.resolve('test-results-csat-learner/m5-explore')
@@ -74,8 +74,11 @@ for (const width of [1280, 1440]) {
 
     // ③ 삽입 2026#38 — 학습 지도에서 온 맥락(from=map)으로 비교 장면
     await page.goto('/csat/item/2026-38?scene=compare&from=map', { waitUntil: 'domcontentloaded' })
-    await passJudge(page, 'compare')
+    // v2 한 바퀴 — 「학습 지도로」 는 「이 문항에서 얻은 것」 에 선다(2차 ④). 거기서 확인한 뒤 「더 깊이」 로 비교 장면에 간다
+    await reachLoopNav(page)
     await expect(page.getByTestId('item-back-map')).toBeVisible()
+    if ((await page.getByTestId('deeper-toggle').getAttribute('aria-expanded')) !== 'true') await page.getByTestId('deeper-toggle').click()
+    await page.locator('[data-testid="deeper-scene"][data-scene="compare"]').click()
     const list = page.getByTestId('v3-pair-list')
     await expect(list).toBeVisible({ timeout: 60_000 })
     const options = page.getByTestId('v3-pair-option')
@@ -144,7 +147,8 @@ for (const width of [1280, 1440]) {
     await passJudge(page, 'compare')
     await expect(page.getByTestId('v3-pair')).toBeVisible({ timeout: 60_000 })
     expect(new URL(page.url()).searchParams.get('pair')).toBe(pairId)
-    await expect(page.getByTestId('item-back-map')).toBeVisible()
+    // 「학습 지도로」 링크는 v2 한 바퀴에서 「얻은 것」 에만 선다 — 복귀 맥락(from=map)이 주소에 남는지로 본다
+    expect(new URL(page.url()).searchParams.get('from')).toBe('map')
     await page.getByTestId('v3-compare-return').first().click()
     await page.waitForURL(/\/csat\/item\/2026-38/, { waitUntil: 'commit', timeout: 90_000 })
     // 돌아온 문항은 이미 해설을 본 문항 — 정답 자료는 누를 때만 받는다(「해설 다시 보기」) · 그 뒤 기출 비교 장면으로

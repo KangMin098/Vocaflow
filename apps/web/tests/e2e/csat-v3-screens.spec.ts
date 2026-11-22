@@ -4,6 +4,7 @@
 // 가로 넘침 · 「준비 중」 오표출 · 콘솔 오류를 기록한다(CSAT_V3_IMPLEMENTATION_PLAN §8). 모바일 폭은 대상 아님.
 //   PLAYWRIGHT_BASE_URL=http://localhost:3218 pnpm --filter web exec playwright test csat-v3-screens
 import { writeFileSync, mkdirSync } from 'node:fs'
+import { passJudge } from './utils/judge-first'
 import path from 'node:path'
 import { expect, test, type BrowserContext } from '@playwright/test'
 import { freshAccount } from './utils/fresh-account'
@@ -60,6 +61,8 @@ for (const v of VIEWS) {
         errors.length = 0
         await page.goto(`/csat/item/${it.slug}?scene=${scene}`, { waitUntil: 'domcontentloaded' })
         await page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => {})
+        // 판단 먼저(v2) — 정답 공개 전에는 해설 장면(비교 등)이 서지 않는다. 그 장면으로 공개해 연다
+        await passJudge(page, scene)
         await page.waitForTimeout(600)
         const m = await page.evaluate(() => ({
           url: location.pathname + location.search,
