@@ -2025,3 +2025,24 @@ p.dockL {
   .homeMapPanel { display: grid; gap: 16px; padding: 16px; min-width: 0; background: var(--m-bg); }
   .homeWorkspacePanel[hidden], .homeMapPanel[hidden] { display: none; }
 }
+
+/* 좁은 폭(390 등) — 학습 묶음 표를 줄 단위 목록으로: 한 줄 = 한 묶음. 머리 줄은 빼고
+   이름(+연결 항목) 아래 한 줄에 단계 · 수행량 · 상태 · 행동을 둔다. */
+@media (max-width: 640px) {
+  .wsCols { display: none; }
+  .wsRow,
+  .wsList[data-view='list'] .wsRow {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'main main main main' 'stage amt state acts';
+    gap: 4px 10px;
+    padding: 10px 8px;
+    min-height: 0;
+  }
+  .wsMain { grid-area: main; }
+  .wsStage { grid-area: stage; }
+  .wsAmt { grid-area: amt; }
+  .wsState { grid-area: state; white-space: normal; }
+  .wsActs { grid-area: acts; }
+  .wsTitle { white-space: normal; flex-wrap: wrap; }
+  .wsTasks .tChip { white-space: nowrap; }
+}

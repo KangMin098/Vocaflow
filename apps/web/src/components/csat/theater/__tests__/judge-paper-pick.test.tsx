@@ -5,7 +5,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
 import { JudgeFirst } from '../JudgeFirst'
-import { judgePickMode, skeletonSentenceForRange } from '../judge-paper-pick'
+import { judgePaperStatus, judgePickMode, skeletonSentenceForRange } from '../judge-paper-pick'
+import { PaperSentencePassage } from '../ItemPaper'
+import { paperVisible } from '../loop-layout'
 
 const noop = () => {}
 const html = (p: Partial<Parameters<typeof JudgeFirst>[0]> = {}) =>
@@ -53,5 +55,26 @@ describe('judge-paper-pick', () => {
   it('정답 · 근거 번호를 담지 않는다', () => {
     const h = html({ paperStatus: 'ready' })
     expect(h).not.toMatch(/answer|정답/)
+  })
+})
+
+describe('문제지 위 문장 단추(F 걷기 data-sentence 0 재현)', () => {
+  const passage = 'Cats sleep a lot. Dogs bark at night. Birds sing.'
+  it('문장마다 data-sentence 단추 — 버튼이라 Enter · Space 로도 고른다', () => {
+    const h = renderToStaticMarkup(<PaperSentencePassage passage={passage} isSelected={() => false} onSelect={noop} renderText={(a, b) => passage.slice(a, b)} />)
+    expect(h.match(/<button type="button"[^>]*data-sentence="\d"/g)).toHaveLength(3)
+    expect(h).toContain('data-sentence="1"')
+    expect(h).toContain('data-sentence="3"')
+    expect(h).toContain('aria-pressed="false"')
+    expect(h).not.toMatch(/answer|정답/)
+  })
+  it('좁은 화면에서 문제지가 접혀 있으면 막대 + 한 줄 · 보이면 문제지에서 고름', () => {
+    expect(judgePaperStatus('ready', false)).toBe('missing')
+    expect(judgePaperStatus('ready', true)).toBe('ready')
+    expect(judgePaperStatus('loading', false)).toBe('loading')
+    const h = html({ paperStatus: judgePaperStatus('ready', paperVisible(false, true)) })
+    expect(h.match(/data-testid="judge-sentence-/g)).toHaveLength(3)
+    expect(h).toContain('문제지를 열면 문장을 직접 고를 수 있어요.')
+    expect(judgePickMode(true, judgePaperStatus('ready', paperVisible(false, false)))).toBe('paper')
   })
 })

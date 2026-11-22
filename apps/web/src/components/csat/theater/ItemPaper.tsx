@@ -12,7 +12,7 @@
 //    (`process.env.NODE_ENV` 는 빌드 때 상수로 박힌다) — 학습자는 본인이 받은 PDF 를 놓는다.
 
 import { RotateCcw } from 'lucide-react'
-import { Fragment, useEffect, useState, useRef } from 'react'
+import { Fragment, useEffect, useState, useRef, type ReactNode } from 'react'
 
 import { PaperDrop } from '@/components/csat/session/PaperDrop'
 import { cropEntryOf, readPaper } from '@/lib/csat/reflow/read-paper'
@@ -29,6 +29,27 @@ import { highlightParts, type TextRange } from '@/lib/csat/reflow/text-highlight
 import styles from './theater.module.css'
 import toneStyles from './paper-tones.module.css'
 import { OriginalPaperReader } from './OriginalPaperReader'
+
+/**
+ * 판단 단계 — 지문 문장마다 단추 하나(data-sentence = 1부터 문제지 문장 순서). 누르기 · Enter · Space 로 고른다(button 기본 동작).
+ * 정답 근거는 모른다 — 고른 표시(aria-pressed)만 화면이 내려 준 범위로 그린다.
+ */
+export function PaperSentencePassage({ passage, isSelected, onSelect, renderText }: {
+  passage: string
+  isSelected: (span: TextRange) => boolean
+  onSelect: (span: TextRange) => void
+  renderText: (start: number, end: number) => ReactNode
+}) {
+  return (
+    <div className={styles.paperPassage} lang="en" data-testid="paper-sentence-pick">
+      {splitSentences(passage).map((span, i) => (
+        <button type="button" className={styles.paperSentence} key={span.start} data-sentence={i + 1} aria-label={`${i + 1}번 문장 · ${passage.slice(span.start, span.end)}`} aria-pressed={isSelected(span)} onClick={() => onSelect(span)}>
+          {renderText(span.start, span.end)}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 const DEV = process.env.NODE_ENV === 'development'
 
@@ -229,7 +250,7 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
         {onSentenceSelect && item.passage ? (
           <details className={styles.paperSentencePicker}>
             <summary>문장으로 근거 찾기</summary>
-            <div role="group" aria-label="원문 문장 선택">{sentenceSpans.map((span, i) => <button key={span.start} type="button" aria-label={`${i + 1}번 문장 · ${item.passage.slice(span.start, span.end)}`} aria-pressed={isSelected(span)} onClick={() => onSentenceSelect(span)}>{i + 1}</button>)}</div>
+            <div role="group" aria-label="원문 문장 선택">{sentenceSpans.map((span, i) => <button key={span.start} type="button" data-sentence={i + 1} aria-label={`${i + 1}번 문장 · ${item.passage.slice(span.start, span.end)}`} aria-pressed={isSelected(span)} onClick={() => onSentenceSelect(span)}>{i + 1}</button>)}</div>
             {selectedRanges.length ? <p lang="en">{selectedRanges.filter(r => r.start >= 0 && r.end <= item.passage.length).map(r => item.passage.slice(r.start, r.end)).join(' ')}</p> : null}
           </details>
         ) : null}
@@ -249,7 +270,7 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
           {tones.lure.length ? <span className={toneStyles.legendLure}>내가 끌린 구절</span> : null}
         </p>
       ) : null}
-      {onSentenceSelect ? <div className={styles.paperPassage} lang="en">{sentenceSpans.map((span, i) => <button type="button" className={styles.paperSentence} key={span.start} aria-label={`${i + 1}번 문장 · ${item.passage.slice(span.start, span.end)}`} aria-pressed={isSelected(span)} onClick={() => onSentenceSelect(span)}>{renderText(span.start, span.end)}</button>)}</div>
+      {onSentenceSelect ? <PaperSentencePassage passage={item.passage} isSelected={isSelected} onSelect={onSentenceSelect} renderText={renderText} />
         : <p className={styles.paperPassage} lang="en">{renderText(0, item.passage.length)}</p>}
       {item.notes.length ? (
         <p className={styles.paperNotes} lang="en">

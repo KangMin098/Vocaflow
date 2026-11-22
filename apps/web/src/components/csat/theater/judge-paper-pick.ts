@@ -31,3 +31,8 @@ export function judgePickMode(v2: boolean, paperStatus: 'loading' | 'missing' | 
   if (paperStatus === 'loading') return 'loading'
   return 'bars'
 }
+
+/** 판단 칸에 넘길 문제지 상태 — 글자는 읽었어도 좁은 화면에서 접혀 안 보이면 문제지 위에서 고를 수 없으니 막대로(「문제지를 열면…」 한 줄) */
+export function judgePaperStatus(status: 'loading' | 'missing' | 'unreadable' | 'ready', shown: boolean): 'loading' | 'missing' | 'unreadable' | 'ready' {
+  return status === 'ready' && !shown ? 'missing' : status
+}
