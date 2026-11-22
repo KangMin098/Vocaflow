@@ -1,0 +1,69 @@
+// scripts/source-order/__tests__/order-write.test.mjs — 집필 다리의 순수 판단
+import assert from 'node:assert/strict'
+import test from 'node:test'
+
+import { articleErrors, assessOrder, buildWriteChunk, sha256 } from '../_order-write.mjs'
+
+const req = { order_id: 'abc', group: 'order-abc', band: 'hak2', level: 'H2', target_type: 'order_choice', count: 3 }
+
+test('조각 — 자리 count 개 · 정답 돌림 · 수준 낱말 수', () => {
+  const c = buildWriteChunk(req)
+  assert.equal(c.slots.length, 3)
+  assert.deepEqual(c.slots.map((s) => s.assigned_answer), ['A-C-B', 'B-A-C', 'B-C-A'])
+  assert.deepEqual(c.rules.words, [150, 190])
+  assert.throws(() => buildWriteChunk({ ...req, target_type: 'implication' }), /규칙이 없다/)
+  assert.throws(() => buildWriteChunk({ ...req, count: 0 }))
+})
+
+const sent = (w, n) => `${w} ${'word '.repeat(n - 2).trim()} end.`
+function goodArticle(slot) {
+  const opens = { 2: 'At first', 5: 'The result', 8: 'Later on' }
+  const s = Array.from({ length: 10 }, (_, i) => sent(opens[i + 1] ?? 'Plain', 17))
+  const labels = slot.assigned_answer.split('-')
+  return {
+    slot_id: slot.slot_id, text: s.join(' '),
+    order_plan: { answer: slot.assigned_answer, intro: [1], segments: [[2, 3, 4], [5, 6, 7], [8, 9, 10]], labels,
+      cues: [{ segment: 1, sentence: 2, word: 'At first', link: 'example', points_back_to: 'x' }, { segment: 2, sentence: 5, word: 'The result', link: 'cause', points_back_to: 'y' }, { segment: 3, sentence: 8, word: 'Later on', link: 'time', points_back_to: 'z' }] },
+  }
+}
+
+test('주문 꼴 검사 — 맞는 글은 오류 0 · 낱말 · 라벨 어긋남은 잡는다', () => {
+  const slot = buildWriteChunk(req).slots[0]
+  const a = goodArticle(slot)
+  assert.deepEqual(articleErrors(a, slot), [])
+  assert.ok(articleErrors({ ...a, text: 'Short. Text.' }, slot).some((e) => e.startsWith('낱말')))
+  assert.ok(articleErrors({ ...a, order_plan: { ...a.order_plan, labels: ['A', 'B', 'C'] } }, slot).some((e) => e.includes('정답')))
+})
+
+test('결과 — 되읽기 낡음 · drop · 글 없음은 탈락, 나머지 통과', () => {
+  const c = buildWriteChunk(req)
+  const arts = new Map(c.slots.map((s) => [s.slot_id, goodArticle(s)]))
+  // 겹침을 피하려고 본문을 조금씩 다르게
+  let k = 0
+  for (const a of arts.values()) a.text = a.text.replace(/word/g, () => `w${k++}`)
+  arts.set(c.slots[2].slot_id, null)
+  const j = { results: [
+    { slot_id: c.slots[0].slot_id, text_sha256: sha256(arts.get(c.slots[0].slot_id).text), level_gap: 0, judgment: { decision: 'use' } },
+    { slot_id: c.slots[1].slot_id, text_sha256: sha256(arts.get(c.slots[1].slot_id).text), level_gap: 0, judgment: { decision: 'drop', reason_ko: '흐름' } },
+  ] }
+  const r = assessOrder(c, arts, j)
+  assert.equal(r.planned, 3)
+  assert.equal(r.passed, 1)
+  assert.deepEqual(r.failures.map((f) => f.id), [c.slots[1].slot_id, c.slots[2].slot_id])
+  assert.equal(assessOrder(c, arts, null).passed, 0)
+})
+
+test('판정자 조각 — 정답 · 설계 칸이 없다', async () => {
+  const { buildJudgeChunk } = await import('../_order-write.mjs')
+  const j = JSON.stringify(buildJudgeChunk(buildWriteChunk(req, { example: { id: 'x', target_requirement: 'r', order_plan: { answer: 'C-A-B' } } })))
+  assert.ok(!/assigned_answer|order_plan|C-A-B|A-C-B|target_requirement/.test(j))
+})
+
+test('단서는 블록 첫 문장 안이면 된다(문장 중간 for instance 허용) · 없으면 잡는다', () => {
+  const slot = buildWriteChunk(req).slots[0]
+  const a = goodArticle(slot)
+  const mid = { ...a, order_plan: { ...a.order_plan, cues: a.order_plan.cues.map((c) => (c.segment === 1 ? { ...c, word: 'word word' } : c)) } }
+  assert.ok(!articleErrors(mid, slot).some((e) => e.startsWith('단서')))
+  const gone = { ...a, order_plan: { ...a.order_plan, cues: a.order_plan.cues.map((c) => (c.segment === 1 ? { ...c, word: 'for instance' } : c)) } }
+  assert.ok(articleErrors(gone, slot).some((e) => e.startsWith('단서')))
+})
