@@ -16,8 +16,8 @@ describe('ProgressToGoalV2', () => {
     expect(changeSays(p.slice(0, 1))).toBeNull()
   })
   it('남은 것 한 줄은 약한 학습자에게만', () => {
-    expect(leftSays(6, 2, 2)).toBe('목표까지 남은 것: 채울 칸 2개 · 등급 4단계')
-    expect(leftSays(3, 2, 6)).toBe('목표까지 남은 것: 채울 칸 6개 · 등급 1단계')
+    expect(leftSays(6, 2, 2)).toBe('목표까지 남은 것: 채울 자리 2개 · 등급 4단계')
+    expect(leftSays(3, 2, 6)).toBe('목표까지 남은 것: 채울 자리 6개 · 등급 1단계')
     expect(leftSays(3, 2, 2)).toBeNull()
   })
   it('그래프 · 목표선 · 표 대안 · 남은 것', () => {
@@ -25,7 +25,7 @@ describe('ProgressToGoalV2', () => {
     expect((html.match(/data-testid="progress-v2-point"/g) ?? []).length).toBe(2)
     expect(html).toContain('progress-v2-target')
     expect(html).toMatch(/<table class="sr-only"/)
-    expect(html).toContain('목표까지 남은 것: 채울 칸 1개 · 등급 3단계')
+    expect(html).toContain('목표까지 남은 것: 채울 자리 1개 · 등급 3단계')
     expect(html).not.toContain('progress-v2-reached')
   })
   it('도달이면 도달 표시 · 남은 것 없음', () => {

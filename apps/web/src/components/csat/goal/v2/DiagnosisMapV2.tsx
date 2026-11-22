@@ -11,12 +11,13 @@ import { toItemSlug } from '@/lib/csat/item-slug'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import type { CellState, CellStatus } from '@/lib/csat/map/v5/cells'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import { plain } from '@/lib/csat/map/v5/plain-words'
 import { marginCells, MIN_ITEMS, parseCell, STABLE_MIN_ITEMS, taskOf, tasksOf, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
 
 export type MapTone = 'weak' | 'collecting' | 'stable' | 'none'
 export const TONE: Record<MapTone, { label: string; mark: string; color: string }> = {
   weak: { label: '약함', mark: '▲', color: '#9C3A30' },
-  collecting: { label: '모으는 중', mark: '◐', color: '#B5803A' },
+  collecting: { label: plain('모으는 중'), mark: '◐', color: '#B5803A' },
   stable: { label: '안정', mark: '●', color: '#2E7D5A' },
   none: { label: '자료 없음', mark: '○', color: '#8A8278' },
 }
@@ -59,10 +60,11 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
   return (
     <section className="mt-6 rounded-md border border-[var(--bd)] p-4" aria-labelledby="map-v2-h" data-testid="map-v2">
       <h2 id="map-v2-h" className="text-lg font-semibold">진단 지도</h2>
-      <p className="mt-1 break-keep text-[var(--t2)]">한 칸은 「유형 × 난도 자리」 하나예요. 굵은 테두리는 목표에 필요한 칸이에요. 칸을 누르면 까닭과 할 것이 아래에 나와요.</p>
+      <p className="mt-1 break-keep text-[var(--t2)]">한 칸은 「유형 × 난도 자리」 하나예요. 굵은 테두리는 {plain('필요 칸')}예요. 자리를 누르면 까닭과 할 것이 아래에 나와요.</p>
+      {view.map.window.records === 0 && <p className="mt-2 break-keep" role="note" data-testid="map-v2-empty">아직 넣은 시험 결과가 없어 모든 자리가 비어 있어요. <a href="#rec-h" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="map-v2-empty-cta">시험 결과 넣기</a></p>}
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 break-keep" data-testid="map-v2-legend">
         {(Object.keys(TONE) as MapTone[]).map((k) => <span key={k}><span aria-hidden="true" style={{ color: TONE[k].color }}>{TONE[k].mark}</span> {TONE[k].label}</span>)}
-        <span><span aria-hidden="true" className="inline-block h-3 w-3 border-2 border-[var(--t1)] align-middle" /> 목표에 필요한 칸</span>
+        <span><span aria-hidden="true" className="inline-block h-3 w-3 border-2 border-[var(--t1)] align-middle" /> {plain('필요 칸')}</span>
       </p>
       <div className="mt-3 overflow-x-auto [contain:paint]" tabIndex={0} role="region" aria-label="진단 지도 — 유형 × 난도">
         <table className="w-full min-w-[560px] text-left">
@@ -77,7 +79,7 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
                 const needed = need.has(cell)
                 return (
                   <td key={l} className="p-1">
-                    <button type="button" aria-expanded={open === cell} aria-controls="map-v2-detail" aria-label={`${cellName(cell)} — ${TONE[tone].label}${needed ? ' · 목표에 필요한 칸' : ''}`}
+                    <button type="button" aria-expanded={open === cell} aria-controls="map-v2-detail" aria-label={`${cellName(cell)} — ${TONE[tone].label}${needed ? ` · ${plain('필요 칸')}` : ''}`}
                       onClick={() => setOpen(nextOpen(open, cell))}
                       className={`flex min-h-[44px] w-full items-center gap-1 rounded-md px-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] ${needed ? 'border-2 border-[var(--t1)]' : 'border border-[var(--bd)]'}`}
                       style={{ boxShadow: `inset 4px 0 0 ${TONE[tone].color}` }}
@@ -98,9 +100,9 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
           const wrong = (guide.get(open)?.itemExplanations ?? []).filter((e) => e.itemRef)
           return (
             <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="map-v2-detail" data-cell={open}>
-              <h3 className="font-semibold">{cellName(open)}{need.has(open) ? ' · 목표에 필요한 칸' : ''}</h3>
+              <h3 className="font-semibold">{cellName(open)}{need.has(open) ? ` · ${plain('필요 칸')}` : ''}</h3>
               <p className="mt-1 break-keep" data-testid="map-v2-why">{cellWhy(st)}</p>
-              <p className="mt-1 break-keep" data-testid="map-v2-book">{bank?.failed ? '교재를 지금 불러오지 못했어요.' : book ? `교재: ${book.title}` : '이 칸에 맞는 교재는 아직 없어요 — 앱 밖에서 기출로 연습해요.'}</p>
+              <p className="mt-1 break-keep" data-testid="map-v2-book">{bank?.failed ? '교재를 지금 불러오지 못했어요.' : book ? `교재: ${book.title}` : '이 자리에 맞는 교재는 아직 없어요 — 앱 밖에서 기출로 연습해요.'}</p>
               {wrong.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2" data-testid="map-v2-wrong">{wrong.map((e) => (
                   <li key={`${e.dxSession}-${e.itemRef}`}><Link className={linkBox} href={`/csat/item/${toItemSlug(e.itemRef)}?dx=${e.dxSession}`} data-testid="map-v2-wrong-item">내 오답 {e.no}번 보기</Link></li>))}</ul>)}

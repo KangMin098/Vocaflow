@@ -7,6 +7,7 @@
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { lessonsOf } from '@/lib/csat/map/v5/bank'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import { plain } from '@/lib/csat/map/v5/plain-words'
 import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 
 const cellName = (cell: CellId) => { const p = parseCell(cell)!; return `${taskOf(p.task).name} · 난도 ${p.level}단계` }
@@ -15,7 +16,7 @@ const btn = 'inline-flex min-h-[44px] items-center rounded-md border border-[var
 /** 까닭 한 줄 — 그 칸 안내의 첫 사실, 없으면 누적 안내 */
 export function reasonOf(view: GoalReachView, cell: CellId): string {
   const g = view.guidance.find((x) => x.cell === cell)
-  if (!g) return '목표에 필요한 칸이라 계획에 넣었어요.'
+  if (!g) return `${plain('필요 칸')}라서 계획에 넣었어요.`
   return g.lacking || g.facts.length === 0 ? `아직 판단할 자료가 부족해요 — ${g.accumulate}` : g.facts[0]
 }
 
@@ -23,7 +24,7 @@ export interface PlanWeeksV2Props { view: GoalReachView; bank: BankView | null; 
 
 export function PlanWeeksV2({ view, bank, onChange }: PlanWeeksV2Props) {
   if (!view.planFrozen || !view.alloc) {
-    return <p className="mt-6 break-keep" data-testid="plan-v2-none">아래 계획을 확인하고 시작해요.</p>
+    return <p className="mt-6 break-keep" data-testid="plan-v2-none">아직 세운 계획이 없어요. <a href="#plan-h" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="plan-v2-none-cta">아래 계획을 확인하고 시작</a></p>
   }
   const weeks = view.alloc.weeks.filter((w) => w.cells.length > 0)
   const now = view.progress?.week ?? weeks[0]?.week ?? null
@@ -37,7 +38,7 @@ export function PlanWeeksV2({ view, bank, onChange }: PlanWeeksV2Props) {
         return (
           <li key={w.week} aria-current={state === 'now' ? 'step' : undefined} data-testid="plan-v2-week" data-week={w.week} data-state={state}
             className={`min-w-[5.5rem] shrink-0 rounded-md px-2 py-1 ${state === 'now' ? 'border-2 border-[var(--t1)] font-semibold' : 'border border-[var(--bd)]'} ${state === 'past' ? 'opacity-50' : ''}`}>
-            {w.week}주차{state === 'now' ? ' · 이번 주' : ''}<span className="block text-[var(--t2)] tabular-nums">{w.cells.length}칸 · {w.minutes}분</span>
+            {w.week}주차{state === 'now' ? ' · 이번 주' : ''}<span className="block text-[var(--t2)] tabular-nums">{w.cells.length}{plain('칸')} · {w.minutes}분</span>
           </li>)
       })}</ol>
       {thisWeek && thisWeek.cells.length > 0 ? (
@@ -53,7 +54,7 @@ export function PlanWeeksV2({ view, bank, onChange }: PlanWeeksV2Props) {
               {onChange && <button type="button" className={`${btn} mt-2`} onClick={() => onChange(cell)} aria-label={`${cellName(cell)} 교재 바꾸기`} data-testid="plan-v2-change">바꾸기</button>}
             </li>)
         })}</ul>
-      ) : <p className="mt-3 text-[var(--t2)]" data-testid="plan-v2-rest">이번 주에 배분된 칸이 없어요.</p>}
+      ) : <p className="mt-3 text-[var(--t2)]" data-testid="plan-v2-rest">이번 주에 나눠 둔 자리가 없어요 — 다음 주 띠를 봐요.</p>}
     </section>
   )
 }

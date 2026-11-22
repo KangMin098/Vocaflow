@@ -5,6 +5,7 @@
 'use client'
 
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import { plain } from '@/lib/csat/map/v5/plain-words'
 import { gradeOfScore } from '@/lib/csat/map/v5/definition'
 import type { ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 
@@ -31,7 +32,7 @@ export const MANY_CELLS = 5
 export function leftSays(current: number | null, target: number | null, cellsLeft: number): string | null {
   const steps = current !== null && target !== null ? current - target : null
   if (!((steps !== null && steps >= 3) || cellsLeft >= MANY_CELLS)) return null
-  return `목표까지 남은 것: 채울 칸 ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
+  return `목표까지 남은 것: ${plain('채울 칸')} ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
 }
 
 const W = 560, H = 220, L = 44, R = 16, T = 16, B = 40
@@ -55,9 +56,9 @@ export function ProgressToGoalV2({ view, scoreRecords, sessions = [] }: Progress
       {reached && (
         <div className="mt-2 rounded-md border-2 p-3" style={{ borderColor: '#2E7D5A' }} role="status" data-testid="progress-v2-reached">
           <p className="font-semibold" style={{ color: '#2E7D5A' }}><span aria-hidden="true">● </span>목표에 닿았어요</p>
-          <p className="text-[var(--t2)]">시험 결과도 {target}등급 안에 들고, 채울 칸도 다 채웠어요{view.reached.confirm === 'tentative' ? ' — 한 번 더 시험으로 확인해요' : ''}.</p>
+          <p className="text-[var(--t2)]">시험 결과도 {target}등급 안에 들고, 채울 자리도 다 채웠어요{view.reached.confirm === 'tentative' ? ' — 한 번 더 시험으로 확인해요' : ''}.</p>
         </div>)}
-      {points.length === 0 ? <p className="mt-2 text-[var(--t2)]" data-testid="progress-v2-empty">아직 등급이 나온 시험 결과가 없어요. 시험 결과를 넣으면 여기에 점으로 쌓여요.</p> : (<>
+      {points.length === 0 ? <p className="mt-2 text-[var(--t2)]" data-testid="progress-v2-empty">아직 등급이 나온 시험 결과가 없어요. 시험 결과를 넣으면 여기에 점으로 쌓여요. <a href="#rec-h" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="progress-v2-empty-cta">시험 결과 넣기</a></p> : (<>
         {change && <p className="mt-2 text-[var(--t1)]" data-testid="progress-v2-change">{change}</p>}
         <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full max-w-[560px]" role="img" aria-label={`시험 결과 ${points.length}번의 등급${target ? ` · 목표 ${target}등급` : ''}`} data-testid="progress-v2-chart">
           {[1, 3, 5, 7, 9].map((g) => <g key={g}><line x1={L} x2={W - R} y1={yOf(g)} y2={yOf(g)} stroke="var(--bd)" /><text x={L - 8} y={yOf(g) + 4} textAnchor="end" fontSize="12" fill="var(--t2)">{g}등급</text></g>)}

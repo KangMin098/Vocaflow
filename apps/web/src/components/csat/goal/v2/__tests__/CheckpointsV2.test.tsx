@@ -28,7 +28,7 @@ describe('CheckpointsV2', () => {
     expect(html).toMatch(/data-cell="R3-D2" data-outcome="not_filled" data-open="true"/)
     expect(html).toContain('propose-R3-D2-other_method-sentence')
     expect(html).toContain('다른 방법 1가지')
-    expect(html).toContain('모으는 중 2칸 같은 방법으로 이어 가기')
+    expect(html).toContain('문항 모으는 중 2자리 같은 방법으로 이어 가기')
     expect(html).toContain('min-h-[44px]')
     expect(html).not.toContain('실행 점검')
   })
