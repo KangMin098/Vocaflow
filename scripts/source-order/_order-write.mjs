@@ -15,7 +15,9 @@ export const LINKS = Object.freeze(['cause', 'contrast', 'time', 'general_specif
 const DEMONSTRATIVE = /^(this|these|that|those|such|it|they|the same)(\s|$)/i
 
 /** 공장 유형 → 옛 e8 target_type. 다리가 규칙을 가진 유형만. */
-export const WRITE_KIND = Object.freeze({ order_choice: 'order', insert: 'insertion', mood: 'mood', purpose: 'purpose', refer: 'reference' })
+export const WRITE_KIND = Object.freeze({ order_choice: 'order', insert: 'insertion', mood: 'mood', purpose: 'purpose', refer: 'reference', long_reference: 'long_reference' })
+/** 장문(43~45) 낱말 · 문장 수 — 수준과 무관하게 고정(기출 장문 길이). */
+export const LONG_WORDS = Object.freeze([260, 320])
 /** 지칭 — 다른 인물을 가리키는 밑줄(a..e)을 자리마다 돌린다. */
 export const REFER_ANSWERS = Object.freeze(['c', 'e', 'b', 'd', 'a'])
 const GENDER = Object.freeze({ he: 'm', him: 'm', his: 'm', she: 'f', her: 'f', hers: 'f' })
@@ -44,6 +46,20 @@ export function typeRules(kind, level) {
       'Cite the cue, its referent and the forward link in target_evidence (sentence number + exact quote + role).',
     ].join(' '),
     links: LINKS,
+  }
+  if (kind === 'long_reference') return {
+    kind,
+    words: [...LONG_WORDS],
+    sentences: [16, 26],
+    shape: 'long story in four paragraphs (A)(B)(C)(D) separated by blank lines · true order A-B-C-D · two same-gender characters · five underlined pronouns a..e (one per paragraph at least in B, C, D) · one refers to the other character',
+    requirement: [
+      `Write one original third-person story of ${LONG_WORDS[0]}-${LONG_WORDS[1]} words, 16-26 sentences, in exactly four paragraphs separated by a blank line (true order), for a CSAT long-passage set (order of (B)(C)(D), reference, content match).`,
+      'Paragraph 1 opens the situation; paragraphs 2-4 each open with a sentence that can only follow the paragraph before it (time and cause links that are not mere ordinals).',
+      'Two unnamed main characters of the SAME gender; refer_plan as in the reference rules: characters {A,B}, pronouns a..e in text order with sentence numbers counted over the whole text, all he/him/his or all she/her, exactly one refers to the minority character and its label = assigned_answer; long_plan = { paragraph_first_sentences: [n1, n2, n3, n4] }.',
+      'Include at least four concrete facts about events (for content-match options) without numbers or names. No first person outside quotations, no role-noun label beside an underlined pronoun, no third same-gender person.',
+      'Original prose, no real people or quotations.',
+    ].join(' '),
+    links: [],
   }
   if (kind === 'reference') return {
     kind,
@@ -119,7 +135,7 @@ export function buildWriteChunk(req, { example = null } = {}) {
     slot_id: `${req.group}-${String(i + 1).padStart(2, '0')}`,
     level: req.level,
     target_type: kind,
-    assigned_answer: kind === 'insertion' ? INSERT_ANSWERS[i % INSERT_ANSWERS.length] : kind === 'order' ? ORDER_ANSWERS[i % ORDER_ANSWERS.length] : kind === 'reference' ? REFER_ANSWERS[i % REFER_ANSWERS.length] : null,
+    assigned_answer: kind === 'insertion' ? INSERT_ANSWERS[i % INSERT_ANSWERS.length] : kind === 'order' ? ORDER_ANSWERS[i % ORDER_ANSWERS.length] : kind === 'reference' || kind === 'long_reference' ? REFER_ANSWERS[i % REFER_ANSWERS.length] : null,
     bounds: { words: rules.words, sentences: rules.sentences },
   }))
   return {
@@ -130,6 +146,7 @@ export function buildWriteChunk(req, { example = null } = {}) {
       file: 'articles/<slot_id>.article.json',
       shape: { article: { slot_id: '', title: '', text: '', thesis_en: '', thesis_ko: '', structure: '', target_type: kind, target_evidence: [{ sentence: 1, quote: '', role: '' }], key_vocab: [{ word: '', meaning_ko: '' }], self_check: { no_fabricated_facts: { ok: true, note: '' }, no_real_people: { ok: true, note: '' }, no_copied_sentences: { ok: true, note: '' } }, ...(kind === 'insertion'
         ? { insert_plan: { answer: 0, given_sentence: 0, gaps: [0, 0, 0, 0, 0], cue: { word: '', refers_to: 0 }, forward: { word: '' } } }
+        : kind === 'long_reference' ? { refer_plan: { characters: { A: '', B: '' }, pronouns: [{ label: 'a', sentence: 0, word: '', refers_to: 'A' }], answer: '' }, long_plan: { paragraph_first_sentences: [1, 0, 0, 0] } }
         : kind === 'reference' ? { refer_plan: { characters: { A: '', B: '' }, pronouns: [{ label: 'a', sentence: 0, word: '', refers_to: 'A' }], answer: '' } }
         : kind === 'mood' ? { mood_plan: { before: '', after: '', turn_sentence: 0, before_evidence: [0], after_evidence: [0] } }
         : kind === 'purpose' ? { purpose_plan: { purpose: '', purpose_sentence: 0, background_sentences: [0] } }
@@ -266,6 +283,11 @@ export function articleErrors(article, slot) {
   const sb = slot.bounds.sentences
   if (Array.isArray(sb) ? sents.length < sb[0] || sents.length > sb[1] : sents.length !== sb) e.push(`문장 ${sents.length} — ${Array.isArray(sb) ? sb.join('..') : sb} 이어야`)
   if (slot.target_type === 'mood') e.push(...moodPlanErrors(article.mood_plan, article.text, sents.length))
+  if (slot.target_type === 'long_reference') {
+    e.push(...referPlanErrors(article.refer_plan, slot.assigned_answer, sents, article.text))
+    const paras = String(article.text).trim().split(/\n\s*\n/)
+    if (paras.length !== 4) e.push(`문단 ${paras.length} — 넷이어야`)
+  }
   if (slot.target_type === 'reference') e.push(...referPlanErrors(article.refer_plan, slot.assigned_answer, sents, article.text))
   if (slot.target_type === 'purpose') e.push(...purposePlanErrors(article.purpose_plan, sents.length))
   if (slot.target_type === 'insertion') e.push(...insertPlanErrors(article.insert_plan, slot.assigned_answer, sents))

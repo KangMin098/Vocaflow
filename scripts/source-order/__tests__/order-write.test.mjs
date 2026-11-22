@@ -112,3 +112,11 @@ test('지칭 꼴 검사 — 같은 성 · 다른 인물 하나 · 1인칭 없음
   assert.ok(referPlanErrors(plan, 'b', sents, sents.join(' ') + ' I left.').some((x) => x.includes('1인칭')))
   assert.ok(referPlanErrors({ ...plan, pronouns: plan.pronouns.map((p, i) => (i === 0 ? { ...p, word: 'He' } : p)) }, 'b', sents, '').some((x) => x.includes('같은 성')))
 })
+
+test('장문 지칭 — 낱말 창 고정 · 문단 넷', () => {
+  const c = buildWriteChunk({ ...req, target_type: 'long_reference', count: 1 })
+  assert.deepEqual(c.rules.words, [260, 320])
+  const slot = c.slots[0]
+  const errs = articleErrors({ slot_id: slot.slot_id, text: 'One para only.' }, slot)
+  assert.ok(errs.some((x) => x.includes('문단')))
+})
