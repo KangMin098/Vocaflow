@@ -9,3 +9,15 @@
 .after a, .after button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--bd); border-radius: 8px; background: transparent; color: var(--t1); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
 .after a:focus-visible, .after button:focus-visible { outline: 2px solid var(--t1); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) { .primary, .quiet { transition: background var(--dur-fast, 150ms) var(--ease, ease); } }
+/* 빈 상태 — 까닭 한 줄 + 보조 행동 하나(테두리 단추 · 검정 아님) */
+.emptyState { display: grid; justify-items: start; gap: var(--s-2); padding: var(--s-3) 0; }
+.emptyAction { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--bd); border-radius: 8px; background: transparent; color: var(--t1); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+.emptyAction:hover { background: var(--bg2); }
+.emptyAction:focus-visible { outline: 2px solid var(--t1); outline-offset: 3px; }
+/* 단계 전환 — 새 카드가 짧게 페이드 + 작은 위 이동으로. 움직임 줄이기에서는 이동 없이 페이드만 */
+.stepIn:focus, .stepIn [data-loop-head]:focus { outline: none; }
+.stepIn [data-loop-head]:focus-visible { outline: 2px solid var(--t1); outline-offset: 3px; }
+@keyframes stepRise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes stepFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .stepIn { animation: stepRise var(--dur-slow) var(--ease-out) both; } }
+@media (prefers-reduced-motion: reduce) { .stepIn { animation: stepFade var(--dur-normal) var(--ease) both; } }

@@ -10,6 +10,7 @@ import type { TheaterBlock } from '@/lib/csat/theater'
 
 import { ContrastPanel } from '../ContrastPanel'
 import { JudgeFirst } from '../JudgeFirst'
+import { LoopEmpty } from '../LoopNextBar'
 import { LoopSummaryCard } from '../LoopSummaryCard'
 
 const blk = (key: string, body: string[], temptingCount = 0): TheaterBlock => ({ key, kind: key.includes('reject') ? 'reject' : 'answer', title: key, chips: [], body, quote: null, temptingCount })
@@ -70,5 +71,18 @@ describe('LoopSummaryCard', () => {
     expect(full).toContain('11월 23일(월) · 1일 뒤')
     const empty = renderToStaticMarkup(<LoopSummaryCard summary={loopSummary({ outcome: null, temptingLine: null, answerSentences: [], criterion: null, now })} />)
     expect(empty.match(/아직 없음/g)?.length).toBe(4)
+  })
+  it('기준 줄이 비면 까닭 한 줄 + 보조 행동으로 · 머리는 포커스 받는 자리', () => {
+    const now = new Date(2026, 10, 22)
+    const html = renderToStaticMarkup(
+      <LoopSummaryCard
+        summary={loopSummary({ outcome: null, temptingLine: null, answerSentences: [], criterion: null, now })}
+        criterionEmpty={<LoopEmpty reason="not-kept" action={{ label: '기준 한 줄 다시 보고 담기', onClick: noop }} />}
+      />,
+    )
+    expect(html.match(/아직 없음/g)?.length).toBe(3)
+    expect(html).toContain('data-testid="loop-empty-not-kept"')
+    expect(html).toContain('기준 한 줄 다시 보고 담기')
+    expect(html).toMatch(/<h3[^>]*data-loop-head/)
   })
 })

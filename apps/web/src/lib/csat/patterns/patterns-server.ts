@@ -62,11 +62,21 @@ export async function loadWrongPatterns(db: SupabaseClient, userId: string, base
   const practice = answers.status === 'ok' ? answers.answers.filter((a) => a.phase === 'practice') : []
   const raw = (material as { items: Record<string, RawMaterialItem> }).items
   const refs = [...new Set([...practice.map((a) => a.itemRef), ...report.wrongAll.flatMap((w) => (w.itemId ? [w.itemId] : []))])]
+  // csat_items 에는 analysis_version 열이 없다(b-walk 2026-11-22 — 그 열을 고르면 조회가 실패해 화면 전체가 「불러오지 못했어요」 였다).
+  // 분석 버전은 csat_item_analyses 의 published 최신 행에서 읽는다(learner.ts 의 문항 화면과 같은 기준).
   const items = refs.length
-    ? await selectByChunks<{ id: string; type_id: string | null; analysis_version: number | null }>(refs, 200, (chunk) => db.from('csat_items').select('id, type_id, analysis_version').in('id', chunk), 'csat_items')
+    ? await selectByChunks<{ id: string; type_id: string | null }>(refs, 200, (chunk) => db.from('csat_items').select('id, type_id').in('id', chunk), 'csat_items')
     : []
   const typeOf = new Map(items.map((i) => [i.id, i.type_id]))
-  const versions = new Map(items.filter((i) => raw[i.id]).map((i) => [i.id, i.analysis_version] as const))
+  const matRefs = items.filter((i) => raw[i.id]).map((i) => i.id)
+  const analyses = matRefs.length
+    ? await selectByChunks<{ item_id: string; version: number | null }>(matRefs, 200, (chunk) => db.from('csat_item_analyses').select('item_id, version').eq('status', 'published').in('item_id', chunk), 'csat_item_analyses')
+    : []
+  const versions = new Map<string, number | null>(matRefs.map((id) => [id, null]))
+  for (const a of analyses) {
+    const cur = versions.get(a.item_id)
+    if (typeof a.version === 'number' && (cur == null || a.version > cur)) versions.set(a.item_id, a.version)
+  }
   const held = versions.size ? await embargoedItemIds([...versions.keys()]) : new Set<string>()
   const mat = usableMaterial(versions, held, raw)
   const typeName = (t: string) => typeNames[t] ?? t
