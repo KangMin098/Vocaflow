@@ -366,7 +366,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                   <label className={s.planField}>원천
                     <select name="source" required defaultValue={orderSources[0]?.source ?? ''} className={s.reuseSelect}>
                       {orderSources.length === 0 ? <option value="">미판정 원천 없음</option> : null}
-                      {orderSources.map((o) => <option key={o.source} value={o.source}>{o.source} · {SLOT_BAND_LABEL[sel.band]} 맞음 {o.share == null ? '띠 모름' : `${Math.round(o.share * 100)}%`} · 미판정 {o.unjudged.toLocaleString()}</option>)}
+                      {orderSources.map((o) => <option key={o.source} value={o.source}>{o.source} · {SLOT_BAND_LABEL[sel.band]} 맞음 {o.share == null ? '띠 모름' : `${Math.round(o.share * 100)}%`}{o.smallSample ? ' (표본 적음)' : ''} · 미판정 {o.unjudged.toLocaleString()}</option>)}
                     </select>
                   </label>
                 ) : null}
