@@ -10,6 +10,7 @@ import { useState } from 'react'
 import { keepAllOf, type GoalReachView } from '@/lib/csat/map/v5/compose'
 import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 import type { LessonRow } from '@/lib/csat/map/v5/bank'
+import { plain } from '@/lib/csat/map/v5/plain-words'
 import { methodOf, type MethodId } from '@/lib/csat/map/v5/plan'
 
 export type CheckKind = 'filled' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items'
@@ -27,7 +28,7 @@ export const TONE: Record<string, { color: string; mark: string; label: string }
   filled: { color: '#2E7D5A', mark: '●', label: '채워짐' },
   not_filled: { color: '#9C3A30', mark: '▲', label: '더 해야 해요' },
   insufficient: { color: '#B5803A', mark: '◆', label: '시험 결과가 더 필요해요' },
-  collecting: { color: '#8A8278', mark: '○', label: '모으는 중' },
+  collecting: { color: '#8A8278', mark: '○', label: plain('모으는 중') },
 }
 const toneOf = (o: string) => TONE[o] ?? { color: '#8A8278', mark: '○', label: '기다리는 중' }
 
@@ -66,17 +67,17 @@ export function CheckpointsV2({ view, lessons, busy, onChoose, onKeepAll }: Chec
   if (!view.checkDue || cards.length === 0) return null
   const s = summaryOf(cards)
   const keepAll = keepAllOf(view).length
-  const heads: { key: keyof typeof s; tone: string; label: string }[] = [{ key: 'filled', tone: 'filled', label: '채워짐' }, { key: 'more', tone: 'not_filled', label: '더 해야' }, { key: 'collecting', tone: 'collecting', label: '모으는 중' }]
+  const heads: { key: keyof typeof s; tone: string; label: string }[] = [{ key: 'filled', tone: 'filled', label: '채워짐' }, { key: 'more', tone: 'not_filled', label: '더 해야' }, { key: 'collecting', tone: 'collecting', label: plain('모으는 중') }]
   return (
     <section className="mt-6 rounded-md border border-[var(--bd)] p-4 break-keep" aria-labelledby="chk-v2-h" data-testid="checkpoints-v2">
-      <h2 id="chk-v2-h" className="text-lg font-semibold text-[var(--t1)]">2주 점검 — 계획대로 했나, 시험 결과로 본 것</h2>
-      <p className="mt-1 text-[var(--t2)]">「칸」은 문제 유형과 난도로 나눈 한 자리예요. 2주가 지난 칸마다 다음에 어떻게 할지 하나씩 골라요.</p>
-      <ul className="mt-3 grid grid-cols-3 gap-2" data-testid="checkpoints-v2-summary">{heads.map((h) => { const t = toneOf(h.tone); return (
+      <h2 id="chk-v2-h" className="text-lg font-semibold text-[var(--t1)]">2주 점검 — {plain('실행 점검')}, {plain('응답지 점검')}</h2>
+      <p className="mt-1 text-[var(--t2)]">2주가 지난 자리마다 다음에 어떻게 할지 하나씩 골라요.</p>
+      <ul className="mt-3 grid grid-cols-3 gap-2 [&>li]:min-w-0" data-testid="checkpoints-v2-summary">{heads.map((h) => { const t = toneOf(h.tone); return (
         <li key={h.key} className="rounded-md border border-[var(--bd)] p-3" data-testid={`chk-sum-${h.key}`} data-count={s[h.key]}>
           <span className="block text-3xl font-semibold" style={{ color: t.color }}><span aria-hidden="true">{t.mark} </span>{s[h.key]}</span>
-          <span className="text-[var(--t2)]">{h.label} {s[h.key]}칸</span>
+          <span className="text-[var(--t2)]">{h.label} {s[h.key]}{plain('칸')}</span>
         </li>) })}</ul>
-      {keepAll > 1 && <button type="button" className={`${btn} mt-3`} disabled={busy} onClick={onKeepAll} data-testid="keep-all-collecting">{`모으는 중 ${keepAll}칸 같은 방법으로 이어 가기`}</button>}
+      {keepAll > 1 && <button type="button" className={`${btn} mt-3`} disabled={busy} onClick={onKeepAll} data-testid="keep-all-collecting">{`${plain('모으는 중')} ${keepAll}${plain('칸')} 같은 방법으로 이어 가기`}</button>}
       <ol className="mt-3 flex flex-col gap-2">{cards.map((c) => {
         const key = `${c.cell}|${c.dueOn}`, t = toneOf(c.result.outcome), shown = open === key
         const [main, ...rest] = c.result.outcome === 'filled' ? [] : c.result.proposals

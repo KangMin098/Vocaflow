@@ -41,7 +41,7 @@ export function GoalHeroV2({ view, goal, next }: { view: GoalReachView; goal: Go
         <div><p className="text-sm text-[var(--t2)]">지금</p><p className="text-3xl font-semibold" data-testid="hero-current">{current ? `${current}등급` : '—'}</p></div>
         <div aria-hidden="true" className="pb-2 text-2xl text-[var(--t2)]">→</div>
         <div><p className="text-sm text-[var(--t2)]">목표</p><p className="text-3xl font-semibold" data-testid="hero-target">{target ? `${target}등급` : '—'}</p></div>
-        <div className="ml-auto text-right"><p className="text-sm text-[var(--t2)]">목표일까지</p><p className="text-3xl font-semibold" data-testid="hero-days">{days === null ? '—' : `${days}일`}</p></div>
+        <div className="ml-auto min-w-0 text-right"><p className="text-sm text-[var(--t2)]">목표일까지</p><p className="text-3xl font-semibold" data-testid="hero-days">{days === null ? '—' : `${days}일`}</p></div>
       </div>
       {/* 등급 계단 — 9 → 1 을 왼쪽에서 오른쪽으로. 지금(●) · 목표(◎) · 사이(채울 길)를 모양 + 글자로(색만으로 말하지 않는다) */}
       <ol className="mt-4 grid grid-cols-9 gap-1" aria-label={`등급 계단: 지금 ${current ?? '없음'} · 목표 ${target ?? '없음'}`} data-testid="hero-stairs">
@@ -52,7 +52,7 @@ export function GoalHeroV2({ view, goal, next }: { view: GoalReachView; goal: Go
           const done = current !== null && g >= current
           const bg = isTarget ? 'var(--p)' : isCur ? '#2E7D5A' : between ? '#B5803A' : done ? '#2E7D5A33' : 'transparent'
           return (
-            <li key={g} className="flex flex-col items-center gap-1" data-grade={g} data-role={isCur ? 'current' : isTarget ? 'target' : between ? 'road' : 'other'}>
+            <li key={g} className="flex min-w-0 flex-col items-center gap-1" data-grade={g} data-role={isCur ? 'current' : isTarget ? 'target' : between ? 'road' : 'other'}>
               <span className="block w-full rounded-sm border border-[var(--bd)]" style={{ height: `${12 + i * 5}px`, background: bg }} />
               <span className="text-xs text-[var(--t2)]">{isCur ? '● ' : isTarget ? '◎ ' : ''}{g}</span>
             </li>)

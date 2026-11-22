@@ -37,6 +37,13 @@ describe('DiagnosisMapV2', () => {
     expect(nextOpen('R3-D2', 'R3-D2')).toBeNull()
     expect(nextOpen('R3-D2', 'R2-D3')).toBe('R2-D3')
   })
+  it('시험 결과 0 — 한 줄 안내와 넣기 링크', () => {
+    const v = viewOf(); (v.map as { window: { records: number } }).window.records = 0
+    const html = renderToString(<DiagnosisMapV2 view={v} bank={null} targetGrade={null} />)
+    expect(html).toContain('data-testid="map-v2-empty"')
+    expect(html).toMatch(/href="#rec-h"[^>]*data-testid="map-v2-empty-cta"/)
+    expect(renderToString(<DiagnosisMapV2 view={viewOf()} bank={null} targetGrade={null} />)).not.toContain('map-v2-empty')
+  })
   it('교재 없는 칸은 앱 밖 안내', () => {
     const html = renderToString(<DiagnosisMapV2 view={viewOf()} bank={null} targetGrade={null} defaultCell="R2-D3" />)
     expect(html).toContain('맞는 교재는 아직 없어요')
