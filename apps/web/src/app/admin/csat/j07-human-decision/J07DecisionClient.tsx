@@ -79,7 +79,7 @@ export function J07DecisionClient({ rows, statusError, unregistered, denied = nu
       <nav aria-label="결정 대상" data-testid="j07-set-selector" className="flex gap-2 text-[13px]">
         {SETS.map((s) => (
           <a key={s.id} href={s.id === 'v4.2' ? '?set=v4.2' : `?set=${s.id}`} aria-current={s.id === set ? 'page' : undefined}
-            className={`inline-flex min-h-[44px] items-center rounded-md border px-3 focus-visible:outline focus-visible:outline-2 ${s.id === set ? 'border-[var(--p)] font-[700] text-[var(--t1)]' : 'border-[var(--line)] text-[var(--t2)]'}`}>
+            className={`inline-flex min-h-[44px] items-center rounded-md border px-3 focus-visible:outline focus-visible:outline-2 ${s.id === set ? 'border-[var(--p)] font-[700] text-[var(--t1)]' : 'border-[var(--bd)] text-[var(--t2)]'}`}>
             {s.label}
           </a>
         ))}
@@ -100,7 +100,7 @@ export function J07DecisionClient({ rows, statusError, unregistered, denied = nu
       )}
       <table className="w-full border-collapse text-left text-[12px]">
         <thead>
-          <tr className="border-b border-[var(--line)] text-[var(--t2)]">
+          <tr className="border-b border-[var(--bd)] text-[var(--t2)]">
             <th className={th}>문항</th><th className={th}>역할</th><th className={th}>종류</th>
             <th className={th}>근거(basis)</th><th className={th}>범위(scope)</th><th className={th}>대상 해시</th>
             <th className={th}>현재 상태</th>
@@ -110,7 +110,7 @@ export function J07DecisionClient({ rows, statusError, unregistered, denied = nu
           {rows.map((r) => {
             const res = resultOf(r.key)
             return (
-              <tr key={r.key} className="border-b border-[var(--line)] text-[var(--t1)]">
+              <tr key={r.key} className="border-b border-[var(--bd)] text-[var(--t1)]">
                 <td className="py-2 pr-3 font-mono">{r.itemId}</td>
                 <td className="py-2 pr-3">{r.role}</td>
                 <td className="py-2 pr-3">{r.kind === 'gold' ? 'Gold' : '권리'}</td>
