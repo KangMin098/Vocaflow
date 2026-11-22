@@ -11,7 +11,7 @@ import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 type Status = 'done' | 'now' | 'todo'
 
 const STEPS = [
-  { key: 'sheet', title: '시험 결과', hint: '푼 시험의 응답지를 넣어요', href: '#rec-h', cta: '시험 결과 넣기' },
+  { key: 'sheet', title: '시험 결과', hint: '푼 시험에서 내가 고른 답을 넣어요', href: '#rec-h', cta: '시험 결과 넣기' },
   { key: 'goal', title: '목표', hint: '오르고 싶은 등급을 골라요', href: '#goal-h', cta: '목표 정하기' },
   { key: 'date', title: '기간', hint: '목표일과 한 주에 쓸 시간을 정해요', href: '#goal-h', cta: '기간 정하기' },
 ] as const

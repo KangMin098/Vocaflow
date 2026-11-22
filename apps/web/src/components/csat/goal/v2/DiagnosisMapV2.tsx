@@ -60,7 +60,7 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
   return (
     <section className="mt-6 rounded-md border border-[var(--bd)] p-4" aria-labelledby="map-v2-h" data-testid="map-v2">
       <h2 id="map-v2-h" className="text-lg font-semibold">진단 지도</h2>
-      <p className="mt-1 break-keep text-[var(--t2)]">한 칸은 「유형 × 난도 자리」 하나예요. 굵은 테두리는 {plain('필요 칸')}예요. 자리를 누르면 까닭과 할 것이 아래에 나와요.</p>
+      <p className="mt-1 break-keep text-[var(--t2)]">한 자리는 「유형 × 난도 자리」 하나예요. 굵은 테두리는 {plain('필요 칸')}예요. 자리를 누르면 까닭과 할 것이 아래에 나와요.</p>
       {view.map.window.records === 0 && <p className="mt-2 break-keep" role="note" data-testid="map-v2-empty">아직 넣은 시험 결과가 없어 모든 자리가 비어 있어요. <a href="#rec-h" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="map-v2-empty-cta">시험 결과 넣기</a></p>}
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 break-keep" data-testid="map-v2-legend">
         {(Object.keys(TONE) as MapTone[]).map((k) => <span key={k}><span aria-hidden="true" style={{ color: TONE[k].color }}>{TONE[k].mark}</span> {TONE[k].label}</span>)}

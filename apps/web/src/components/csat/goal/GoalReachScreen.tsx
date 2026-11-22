@@ -34,6 +34,7 @@ import { GoalHeroV2 } from './v2/GoalHeroV2'
 import { PlanWeeksV2 } from './v2/PlanWeeksV2'
 import { ProgressToGoalV2 } from './v2/ProgressToGoalV2'
 import { StartStepsV2 } from './v2/StartStepsV2'
+import { PlainContext, withPlain } from './v2/plainTree'
 import { V2_GLOSS_LINE, V2_INTRO } from '@/lib/csat/map/v5/plain-words'
 import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, reachedCellsLeftSays, reachSkippedSays, scoreMetCellsLeftSays, unjudgeableSays } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
@@ -238,6 +239,7 @@ export function GoalReachScreen(props: Props) {
   useEffect(() => { track({ name: 'csat_map_viewed', props: { goal: props.goal?.targetScore ?? 0 } }) }, [props.goal?.targetScore])
 
   return (
+    <PlainContext.Provider value={props.screenV2 === true}>
     <main className="mx-auto max-w-5xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="goal-reach">
       <header className="mb-6">
         <h1 className="text-2xl font-semibold">목표까지</h1>
@@ -264,8 +266,8 @@ export function GoalReachScreen(props: Props) {
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
       {props.basis.current === null ? <BasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
-        <BasisBar info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} />
-        <GoalForm goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
+        <PBasisBar plainOn={props.screenV2 === true} info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} />
+        <PGoalForm plainOn={props.screenV2 === true} goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
           // 고3 · 수능 기준의 목표는 기존 목표 API 그대로 · 고1 · 고2 기준의 목표는 그 기준의 등급으로 따로 저장한다(다른 기준으로 옮기지 않는다)
           if (view.basis === 'kice3') { await post({ target: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1], grade: g.grade, exam: 'suneung', date: g.date, budget: { weeklyMinutes: g.minutes }, expectedGoalVersion: props.goal?.versionId ?? null, clientKey: uuid() }, '/api/csat/diagnosis/map/goal', 'PUT'); track({ name: 'csat_map_goal_set', props: { goal: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1] } }) }
           else {
@@ -279,7 +281,7 @@ export function GoalReachScreen(props: Props) {
         <p role="status" className={`${box} mt-6`} data-testid="held-note" data-failed={String(props.held.failed)}>{props.held.failed
           ? `넣어 둔 응답지 ${props.held.sheets}개를 지금 보여 줄 수 있는지 확인하지 못해 잠시 가려 두었어요. 저장된 기록은 그대로예요 — 잠시 뒤 다시 열어 주세요. 아래 지도와 채울 칸은 그 응답지 없이 계산한 것이에요.`
           : `넣어 둔 응답지 ${props.held.sheets}개는 아직 공개 전인 시험이라 지금은 지도에 넣지 않았어요. 저장된 기록은 그대로이고, 시험이 공개되면 지도에 들어가요.`}</p>)}
-      {props.basis.current !== null && <Records view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} />}
+      {props.basis.current !== null && <PRecords plainOn={props.screenV2 === true} view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} />}
 
       {props.basis.current !== null && view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하고 응답지를 넣으면 채울 칸이 나와요.</p>}
       {view.stage === 'need_record' && (
@@ -290,7 +292,7 @@ export function GoalReachScreen(props: Props) {
       )}
       {view.stage === 'need_sheet' && (
         <>
-          <Current view={view} goal={props.goal} />
+          <PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
           <section className={`${box} mt-6`} aria-labelledby="sheet-h" data-testid="stage-need-sheet">
             <h2 id="sheet-h" className="text-lg font-semibold">기출 한 회차를 풀고 응답지를 넣어 주세요</h2>
             <p className="mt-1">점수만으로는 어느 유형 · 난도가 비었는지 알 수 없어요. 응답지를 넣기 전까지 지도에는 아무것도 놓이지 않아요.</p>
@@ -300,16 +302,16 @@ export function GoalReachScreen(props: Props) {
       )}
       {view.stage === 'ready' && (
         <>
-          <Current view={view} goal={props.goal} />
+          <PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
           {props.screenV2 && <ProgressToGoalV2 view={view} scoreRecords={props.scoreRecords} sessions={props.sessions} />}
           {props.screenV2 ? <DiagnosisMapV2 view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}
           {bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}
-          <GapList view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
+          <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
             <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
               onStart={() => startCheck(tool, null)} onQuit={() => skipCheck(tool, checkRun?.cell ?? null)} onSubmit={submitCheck} onMethod={chooseMethod} />))}
           {props.screenV2 && <PlanWeeksV2 view={view} bank={bank} onChange={(cell) => document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' })} />}
-          <Plan key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
+          <PPlan plainOn={props.screenV2 === true} key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
             bank={bank}
             onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
               for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
@@ -344,6 +346,7 @@ export function GoalReachScreen(props: Props) {
       )}
       {view.tracks.map((t) => <OtherBasis key={t.track} t={t} />)}
     </main>
+    </PlainContext.Provider>
   )
 }
 
@@ -888,8 +891,8 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
                       </>)}</dd>
                     </>)}
                     <dt className="text-[var(--t2)]">방법</dt><dd>{gd.basicMethod}</dd>
-                    <dt className="text-[var(--t2)]">교재</dt><dd data-testid="guidance-textbook">{bank?.failed && !view.lines.some((l) => l.cell === g.cell && !l.closed && l.product) ? <span data-testid="gap-bank-failed">{BANK_FAILED_SHORT}</span> : <GapTextbook basis={view.basis} cell={g.cell} offers={bank?.offers[g.cell] ?? []} mix={bank?.mix?.[g.cell] ?? null} rule={ruleOf(view, bank)} pick={view.lines.find((l) => l.cell === g.cell && !l.closed)?.product ?? null} />}</dd>
-                    {offersShortCheck(gd) && (<><dt className="text-[var(--t2)]">짧은 확인(5~10분 · 시험 아님)</dt><dd><ShortCheck cell={g.cell} live={checksAvailable} busy={busy} onStart={onStart} onSkip={onSkip} /></dd></>)}
+                    <dt className="text-[var(--t2)]">교재</dt><dd data-testid="guidance-textbook">{bank?.failed && !view.lines.some((l) => l.cell === g.cell && !l.closed && l.product) ? <span data-testid="gap-bank-failed">{BANK_FAILED_SHORT}</span> : <PGapTextbook basis={view.basis} cell={g.cell} offers={bank?.offers[g.cell] ?? []} mix={bank?.mix?.[g.cell] ?? null} rule={ruleOf(view, bank)} pick={view.lines.find((l) => l.cell === g.cell && !l.closed)?.product ?? null} />}</dd>
+                    {offersShortCheck(gd) && (<><dt className="text-[var(--t2)]">짧은 확인(5~10분 · 시험 아님)</dt><dd><PShortCheck cell={g.cell} live={checksAvailable} busy={busy} onStart={onStart} onSkip={onSkip} /></dd></>)}
                   </dl>)}
               </li>) })}</ol>)}
         </div>))}
@@ -924,7 +927,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
   return (
     <section className={`${box} mt-6`} aria-labelledby="plan-h" data-testid="plan">
       <h2 id="plan-h" className="text-lg font-semibold">계획</h2>
-      {bank?.failed ? <p className="mt-3" data-testid="week-bank-failed">이번 주에 할 교재 꼭지는 교재를 다시 불러오면 보여요 — 위의 「교재 다시 불러오기」 를 눌러요.</p> : bank?.week ? <WeekTasks tasks={bank.week} offers={bank.offers} /> : <WeekPaused view={view} lessons={bank?.lessons ?? {}} />}
+      {bank?.failed ? <p className="mt-3" data-testid="week-bank-failed">이번 주에 할 교재 꼭지는 교재를 다시 불러오면 보여요 — 위의 「교재 다시 불러오기」 를 눌러요.</p> : bank?.week ? <PWeekTasks tasks={bank.week} offers={bank.offers} /> : <PWeekPaused view={view} lessons={bank?.lessons ?? {}} />}
       {/* 계획 표 머리(R12 · 17:35 ⑤) — 한 문단에 몰던 네 사실을 짧은 줄로 나눈다(말은 그대로) */}
       <ul className="mt-1 list-disc pl-5 text-[var(--t2)]" data-testid="plan-head">
         <li>분량은 예측이 아니라 계획을 짜려고 정한 시작값이에요 — 한 칸에 주당 {BASELINE.itemsPerWeek}문항 · {BASELINE.weeksPerCell}주 뒤 점검에서 시작해요.</li>
@@ -953,8 +956,8 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
             <td className="py-2 pr-3"><input type="checkbox" className="h-5 w-5" aria-label={`${cellName(l.cell)} 계획에 넣기`} checked={d.included} onChange={(e) => set({ included: e.target.checked })} data-testid={`plan-include-${l.cell}`} /></td>
             <td className="pr-3">{cellName(l.cell)}{isListening(l.cell) && <span className="block text-[var(--t2)]" data-testid="listening-note">듣기 — 앱 밖에서 연습해요. 빼도 돼요.</span>}{a.unplaced.includes(l.cell) && <span className="block text-[var(--danger,#9C3A30)]">지금 시간으로는 배분하지 못했어요</span>}</td>
             <td className="pr-3"><select aria-label={`${cellName(l.cell)} 방법`} className={field} value={d.method} onChange={(e) => set({ method: e.target.value as MethodId })} data-testid={`plan-method-${l.cell}`}>{methodsForCell(l.cell).map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}</select><span className="block text-[var(--t2)]">{methodOf(d.method).how}</span></td>
-            <td className="pr-3">{(() => { const kept = d.product ? view.editions?.find((n) => n.kind === 'kept' && n.cell === l.cell && n.productId === d.product!.id) : undefined; if (!kept || kept.kind !== 'kept') return null; const nextTitle = kept.next ? (offers[l.cell] ?? []).find((o) => o.id === kept.next)?.title ?? null : null; return <span className="mb-1 block text-[var(--t2)] break-keep" data-testid={`plan-edition-kept-${l.cell}`} data-next={kept.next ?? ''}>{editionKeptPlanSays(nextTitle, d.product?.title ?? null)}</span> })()}{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <Material cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{bank?.failed && !isListening(l.cell) ? BANK_FAILED_SHORT : isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule, view.basis)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
-            <td className="pr-3">{d.product ? <LessonsPerWeek cell={l.cell} pick={d.product} onPick={(product) => set({ product })} /> : <input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} />}</td>
+            <td className="pr-3">{(() => { const kept = d.product ? view.editions?.find((n) => n.kind === 'kept' && n.cell === l.cell && n.productId === d.product!.id) : undefined; if (!kept || kept.kind !== 'kept') return null; const nextTitle = kept.next ? (offers[l.cell] ?? []).find((o) => o.id === kept.next)?.title ?? null : null; return <span className="mb-1 block text-[var(--t2)] break-keep" data-testid={`plan-edition-kept-${l.cell}`} data-next={kept.next ?? ''}>{editionKeptPlanSays(nextTitle, d.product?.title ?? null)}</span> })()}{(offers[l.cell]?.length ?? 0) > 0 || d.product ? <PMaterial cell={l.cell} offers={offers[l.cell] ?? []} pick={d.product} itemsPerWeek={d.itemsPerWeek} basis={view.basis} rule={rule} onPick={(product) => set({ product })} /> : <span data-testid={`plan-no-offer-${l.cell}`}>{bank?.failed && !isListening(l.cell) ? BANK_FAILED_SHORT : isListening(l.cell) ? '듣기 교재는 아직 없어요 — 앱 밖에서 연습해요.' : noOfferSays(l.cell, d.itemsPerWeek, rule, view.basis)}{bank?.mix?.[l.cell] ? <span className="block text-[var(--t2)]" data-testid={`cell-mix-${l.cell}`}>{bank.mix[l.cell]}</span> : null}</span>}</td>
+            <td className="pr-3">{d.product ? <PLessonsPerWeek cell={l.cell} pick={d.product} onPick={(product) => set({ product })} /> : <input aria-label={`${cellName(l.cell)} 주당 문항 수`} className={`${field} w-20`} type="number" min="1" max="40" value={d.itemsPerWeek} onChange={(e) => set({ itemsPerWeek: Math.max(1, Math.min(40, Number(e.target.value) || 1)) })} data-testid={`plan-amount-${l.cell}`} />}</td>
             <td>2주 뒤 점검 — 그 사이 넣은 응답지로</td>
           </tr>) })}</tbody>
       </table></div>}
@@ -987,7 +990,7 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
               <label key={c.cell} className="flex min-h-[44px] items-center gap-2"><input type="checkbox" className="h-5 w-5" checked={c.done} disabled={busy} onChange={(e) => onDone(c.cell, e.target.checked)} data-testid={`done-${c.cell}`} /> {cellName(c.cell)}</label>))}</div>
             <p className="text-[var(--t2)]" data-testid="progress-how">이번 주에 그 칸을 앱 밖에서 연습했으면 표시해요. 교재 줄은 꼭지를 마치면 저절로 세요. 표시는 진행을 보는 데만 써요. 칸의 상태는 응답지를 넣어야 바뀌어요.</p>
           </fieldset>)}
-        {hasPlan && view.replan.length > 0 && <Replan view={view} />}
+        {hasPlan && view.replan.length > 0 && <PReplan view={view} />}
       </div>
     </section>
   )
@@ -1472,3 +1475,18 @@ function CheckPanel({ tool, basis, available, v, run, busy, basicsImpact, onStar
     </section>
   )
 }
+
+/** 새 화면(screenV2)에서 옛 컴포넌트 글자를 쉬운 말로(plain-words) — 꺼짐이면 그대로 */
+const PBasisBar = withPlain(BasisBar)
+const PGoalForm = withPlain(GoalForm)
+const PRecords = withPlain(Records)
+const PCurrent = withPlain(Current)
+const PGapList = withPlain(GapList)
+const PPlan = withPlain(Plan)
+const PGapTextbook = withPlain(GapTextbook)
+const PMaterial = withPlain(Material)
+const PWeekTasks = withPlain(WeekTasks)
+const PWeekPaused = withPlain(WeekPaused)
+const PReplan = withPlain(Replan)
+const PShortCheck = withPlain(ShortCheck)
+const PLessonsPerWeek = withPlain(LessonsPerWeek)

@@ -7,6 +7,7 @@
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { GoalView } from '@/lib/csat/map/v5/load'
 import type { NextStep } from '@/lib/csat/map/v5/next-step'
+import { plainText } from '@/lib/csat/map/v5/plain-words'
 
 const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const
 
@@ -60,7 +61,7 @@ export function GoalHeroV2({ view, goal, next }: { view: GoalReachView; goal: Go
       </ol>
       <p className="mt-3 font-semibold" data-testid="hero-distance">{reached ? '목표에 닿았어요 — 다음 시험 결과로 한 번 더 확인해요.' : distanceSays(current, target, cellsLeft)}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--bd)] pt-4">
-        <p className="min-w-0 flex-1"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{next.says}</span></p>
+        <p className="min-w-0 flex-1"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{plainText(next.says)}</span></p>
         <a href={next.href} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">{next.cta}</a>
       </div>
     </section>
