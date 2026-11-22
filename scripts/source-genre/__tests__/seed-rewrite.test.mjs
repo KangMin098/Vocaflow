@@ -41,3 +41,13 @@ test('holdingRow — original · seed_card_id · 원문 없음', () => {
   assert.equal(row.source_url, '')
   assert.equal(row.content_hash.length, 64)
 })
+
+test('specRules — 띠 맞춤 지시(hak2 는 쉽게 쓰기 지시 · top 은 범위만)', async () => {
+  const { bandGuidance } = await import('../_seed-rewrite.mjs')
+  const r = specRules({ ...spec, band: 'hak2' })
+  assert.equal(r.band_fit.band, 'hak2')
+  assert.ok(r.band_fit.instructions.length >= 4)
+  assert.equal(r.band_fit.targets['clauses per sentence'], '0.33–0.57')
+  assert.equal(bandGuidance('top').instructions.length, 0)
+  assert.equal(bandGuidance('below'), null)
+})
