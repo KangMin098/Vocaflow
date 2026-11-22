@@ -12,6 +12,7 @@ import { IdentityUnavailable } from '@/components/csat/diagnosis/IdentityUnavail
 import { WrongPatternsView } from '@/components/csat/diagnosis/WrongPatternsView'
 import type { TrapFamily } from '@/lib/csat/diagnosis/engine/types'
 import { TRAP_FAMILY_NAME } from '@/lib/csat/diagnosis/labels'
+import { OPERATION_LABEL } from '@/lib/csat/inquiry/labels'
 import { learnerSession } from '@/lib/csat/diagnosis/learner'
 import { loadWrongPatterns } from '@/lib/csat/patterns/patterns-server'
 import { railExams } from '@/lib/csat/rail-data'
@@ -40,7 +41,7 @@ export default async function PatternsPage() {
           patterns={loaded.patterns}
           judgmentsReadable={loaded.judgmentsReadable}
           typeName={(t) => loaded.typeNames[t] ?? t}
-          familyName={(f) => TRAP_FAMILY_NAME[f as TrapFamily]?.admin ?? f}
+          familyName={(f) => TRAP_FAMILY_NAME[f as TrapFamily]?.admin ?? OPERATION_LABEL[f] ?? f}
         />
       ) : (
         <p role="alert" className="break-keep">오답 패턴을 지금 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>
