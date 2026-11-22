@@ -20,7 +20,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { arg, flag, readJson, selectIn, serviceDb, writeJson } from '../textbook/_bank.mjs'
 import { chunkList } from './_genre.mjs'
-import { GENRE_TO_REGISTER, mapLedgerSpan } from './_ledger-map.mjs'
+import { decideSpan } from './_attach-genre.mjs'
+import { mapLedgerSpan } from './_ledger-map.mjs'
 import { REGISTER_RUBRIC, REGISTERS } from './_register.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -33,11 +34,6 @@ const rows = Array.isArray(raw) ? raw.map((r) => (typeof r === 'string' ? { id: 
 const run = (arg('run') ?? `genre-${path.basename(idsFile).replace(/^W_/, '').replace(/-ids\.json$/, '')}`).replace(/[^A-Za-z0-9-]/g, '-').slice(0, 64)
 if (!/^[A-Za-z0-9-]{3,64}$/.test(run)) { console.error(`run 이름이 꼴에 안 맞는다: ${run}`); process.exit(2) }
 const dir = path.join(ROOT, 'scripts/source-genre/work', run)
-
-/** 유형 → register(규칙이 하나로 서는 유형만). */
-export const TYPE_REGISTER = { purpose: 'notice', mood: 'story', long_reference: 'story', emotion: 'story', reference: 'story', refer: 'story' }
-const TYPE_REASON = { notice: '유형 규칙 — 목적 유형(받는 이가 정해진 편지 · 공지 꼴)', story: '유형 규칙 — 심경 · 장문 유형(인물 · 사건 이야기 꼴)' }
-const GENRE_REASON = { story: '1.1 갈래 narrative → 이야기 꼴', notice: '1.1 갈래 letter_notice → 안내 · 편지 꼴', news: '1.1 갈래 news_report → 기사 꼴', academic: '1.1 갈래 research_report → 학술 꼴' }
 
 const db = await serviceDb()
 const ids = [...new Set(rows.map((r) => r.id).filter(Boolean))]
@@ -63,22 +59,15 @@ for (const s of spans) {
   const m = mapLedgerSpan(s)
   stats.mode[m.mode ?? 'unmapped'] = (stats.mode[m.mode ?? 'unmapped'] ?? 0) + 1
   stats.field[m.field ?? 'unmapped'] = (stats.field[m.field ?? 'unmapped'] ?? 0) + 1
-  if (have.get(s.id) === s.span_content_sha256) { stats.already++; continue }
-  if (!s.passage) { stats.not_passage++; continue }
   const spec = art?.composed_spec ?? {}
-  const type = spec.slot?.item_type ?? spec.target_type ?? bankType.get(art?.id) ?? null
-  let reg = TYPE_REGISTER[type] ?? null
-  let why = reg ? `${TYPE_REASON[reg]}(${type})` : null
-  let rule = reg ? 'type' : null
-  if (!reg && GENRE_TO_REGISTER[s.genre]) { reg = GENRE_TO_REGISTER[s.genre]; why = GENRE_REASON[reg]; rule = 'genre_1_1' }
-  if (!reg && REGISTERS.includes(cardReg.get(spec.seed_card_id))) { reg = cardReg.get(spec.seed_card_id); why = `씨앗 카드 판정 값(${reg}) — 같은 뼈대로 다시 쓴 글`; rule = 'seed_card' }
-  if (reg) {
-    stats.by_rule[rule]++
-    stats.register[reg] = (stats.register[reg] ?? 0) + 1
-    decided.push({ span_id: s.id, span_content_sha256: s.span_content_sha256, register: reg, reason_ko: why, run_id: run })
+  const d = decideSpan(s, { spec, bankType: bankType.get(art?.id), haveSha: have.get(s.id) ?? null, cardRegister: cardReg.get(spec.seed_card_id) ?? null, inChunk: pending.has(s.id) })
+  if (d.action === 'skip') { stats[d.reason]++; continue }
+  if (d.action === 'decided') {
+    stats.by_rule[d.rule]++
+    stats.register[d.register] = (stats.register[d.register] ?? 0) + 1
+    decided.push({ span_id: s.id, span_content_sha256: s.span_content_sha256, register: d.register, reason_ko: d.reason_ko, run_id: run })
     continue
   }
-  if (pending.has(s.id)) { stats.already_in_chunk++; continue }
   stats.to_judge++
   judge.push({ span: s, art })
 }
