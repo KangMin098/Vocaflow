@@ -56,7 +56,7 @@ if (mode === 'start') {
   const pick = pickOrder(list, { id: arg('id'), next: flag('next'), kind })
   if (pick.error) { console.error(`고를 주문 없음: ${pick.error}`); process.exit(pick.error.startsWith('no_queued_') ? 0 : 2) }
   if (kind === 'read') { await startRead(all.find((o) => o.id === pick.order.id), round); process.exit(0) }
-  const req = buildWriteRequest(pick.order)
+  const req = buildWriteRequest(pick.order, { count: arg('count') ? Number(arg('count')) : null, round })
   const file = path.join(ROOT, 'scripts/source-order/work', req.group, 'WRITE_REQUEST.json')
   console.log(JSON.stringify({ mode, commit: COMMIT, request: req, file: path.relative(ROOT, file) }, null, 2))
   if (COMMIT) {

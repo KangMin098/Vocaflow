@@ -22,6 +22,9 @@ test('buildWriteRequest — 띠 → 수준, 같은 주문 → 같은 요청', ()
   assert.equal(r.group, 'order-11111111')
   assert.deepEqual(buildWriteRequest(o()), r)
   assert.equal(buildWriteRequest(o({ band: 'hak1' })).level, 'H1')
+  const small = buildWriteRequest(o(), { count: 20, round: 2 })
+  assert.equal(small.count, 20)
+  assert.match(small.group, /-r2$/)
 })
 
 test('mergeRounds — 새 무리만 더하고 done 누계', () => {
