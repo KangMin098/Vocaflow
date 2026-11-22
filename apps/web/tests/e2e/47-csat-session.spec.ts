@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { freshAccount, type FreshAccount } from './utils/fresh-account'
 
-const state = 'playwright-auth/.auth-csat-learner.json'
 const directory = 'C:/Users/Administrator/Documents/영어/수능영어기출/수능기출'
 function pdf(year: string) {
   const candidates = fs.readdirSync(directory).filter(f => f.includes(year) && f.includes('영어') && f.endsWith('.pdf') && !f.includes('정답'))
@@ -30,7 +30,13 @@ async function activate(page: Page, name: string) {
   await page.keyboard.press('Enter')
 }
 
-test.use({ storageState: state })
+// 실행마다 새 합성 학습자 계정(utils/fresh-account) — 고정 계정 세션 파일에 기대지 않는다
+let account: FreshAccount['storageState'] | null = null
+test.beforeAll(async ({ browser }) => {
+  test.setTimeout(240_000)
+  account = (await freshAccount(browser, 'session')).storageState
+})
+test.use({ storageState: async ({}, use) => use(account ?? undefined) })
 for (const width of [1280, 1440, 1728]) test(`Learning Home 실제 패턴과 추천 ${width}px`, async ({ page }, info) => {
   test.setTimeout(120000)
   await page.setViewportSize({ width, height: 900 })
@@ -293,7 +299,8 @@ test('공유 주요 라우트와 어두운 테마 회귀', async ({ page }, info
 test('Gate 0 채움률과 관리자 접근 경계', async ({ page }, info) => {
   test.setTimeout(120000)
   await page.goto('/admin/csat/evidence')
-  if (process.env.CSAT_EXPECT_ADMIN_DENIED === '1') {
+  // 새 합성 계정은 관리자가 아니다 — 경계(거부)를 잰다. 관리자 채움률은 CSAT_EXPECT_ADMIN_DENIED=0 + 관리자 세션일 때만
+  if (process.env.CSAT_EXPECT_ADMIN_DENIED !== '0') {
     // requireAdmin redirects to /, whose signed-in landing redirects to /hub.
     await expect(page).toHaveURL(/\/hub$/)
     await expect(page.getByTestId('dissection-readiness')).toHaveCount(0)

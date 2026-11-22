@@ -13,15 +13,17 @@
 //   ④ F2 — 파일럿 여섯 화면의 **서버 HTML** 에 한국어 대본이 한 줄도 없다
 //   ⑤ 설명 블록을 누르면 그 블록을 설명하는 큐로 간다
 //
-// ⚠️ 세션은 이 스펙 전용 파일을 쓴다 — Gate 2 하네스가 같은 파일로 붙으면 토큰이 회전되어
-//    서로 로그인 화면으로 튕긴다(2026-09-16 에 겪었다).
+// 세션은 실행마다 새로 가입한 합성 계정이다(utils/fresh-account) — 고정 계정 세션 파일을 쓰지 않으니
+// Gate 2 하네스와 토큰 회전으로 서로 튕기던 문제(2026-09-16)도 생기지 않는다.
 
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
 import { test, expect, type Page } from '@playwright/test'
 
-const STATE_PATH = 'playwright-auth/.auth-csat-lecture.json'
+import { freshAccount, type FreshAccount } from './utils/fresh-account'
+
 const DATA = path.join('src/lib/csat/lecture-data')
 const PILOT = ['M2706#31', 'M2706#32', 'M2706#34', 'M2706#36', 'M2706#37', '2026#36']
 
@@ -56,13 +58,31 @@ function narration(itemId: string): string[] {
 }
 
 test.describe('해설 강의', () => {
-  test.use({ storageState: STATE_PATH })
-
-  test.beforeAll(() => {
-    if (!fs.existsSync(STATE_PATH)) {
-      throw new Error(`세션 파일이 없다 — npx tsx scripts/e2e-session.mts ${path.basename(STATE_PATH)}`)
+  let account: FreshAccount['storageState'] | null = null
+  test.beforeAll(async ({ browser }) => {
+    test.setTimeout(240_000)
+    account = (await freshAccount(browser, 'lecture')).storageState
+    // 전체 강의(정답 포함)는 이 학습자의 정답 공개가 원장에 먼저 있어야 열린다(api/csat/lecture · fail-closed).
+    // 새 계정이므로 앱의 공개 라우트(강의 버튼과 같은 source=lecture_full)로 쓰는 두 문항을 먼저 공개한다.
+    // 화면이 읽는 분석 판본(analysisVersion)은 공개 API 로 읽을 길이 없어 409(판본 다름)가 아닌 값을 찾는다 — 409 는 원장에 쓰지 않는다
+    const ctx = await browser.newContext({ storageState: account, baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000' })
+    try {
+      for (const slug of ['M2706-34', 'M2706-31']) {
+        let status = 0
+        for (const analysisVersion of [null, ...Array.from({ length: 40 }, (_, i) => i)]) {
+          const res = await ctx.request.post(`/api/csat/item/${slug}/judgment`, {
+            data: { analysisVersion, clientExposureId: crypto.randomUUID(), source: 'lecture_full', tool: null },
+          })
+          status = res.status()
+          if (status !== 409) break
+        }
+        if (status >= 400) throw new Error(`${slug} 정답 공개 기록 실패 ${status}`)
+      }
+    } finally {
+      await ctx.close()
     }
   })
+  test.use({ storageState: async ({}, use) => use(account ?? undefined) })
 
   test('① ② ③ 목소리 없는 기기 · 375px · 키보드만으로 끝까지', async ({ page }) => {
     test.setTimeout(300_000)
