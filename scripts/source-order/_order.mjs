@@ -154,3 +154,38 @@ export function readRound(stats) {
     pass_rate: passage > 0 ? Math.round(((Number(stats.band_spans) || 0) / passage) * 1000) / 1000 : 0,
   }
 }
+
+/** 조달 길 — 주문 note 의 route=P1~P6(없으면 null · 결과 표에 쓰지 않는다). */
+export function routeOfNote(note) {
+  const m = /\broute\s*=\s*(P[1-6])\b/.exec(String(note ?? ''))
+  return m ? m[1] : null
+}
+
+const BAND_RANK = { below: 0, hak1: 1, hak2: 2, top: 3, above: 4 }
+/**
+ * 읽기 라운드 → source_slot_order_result 한 행(admin_source_route_pass_rates 가 읽음).
+ *   inserted = 지문 구간 수 · passed = 주문 띠 in · edge 구간 · 나머지는 닫힌 탈락 코드로:
+ *   주문 띠보다 낮은 띠 → band_too_easy · 높은 띠(above 포함) → band_too_hard · 주문 띠인데 out → other · 띠 판정 없음 → other.
+ *   유형 자리에 실제로 붙은 수(typed)는 결과 표에 따로 칸이 없고 닫힌 코드에 type_mismatch 가 없어(DB CHECK) note 에 「typed=n/passed」 로 남긴다.
+ *   bands: [{ exam_band, band_fit }](그 무리 지문 구간의 띠 판정 · 해시 일치분). round = 주문 progress.rounds 안 차례(1부터) — 같은 라운드는 같은 행(멱등).
+ */
+export function readResultRow(order, { round, passageSpans, bands, typed, group }) {
+  const route = routeOfNote(order.note)
+  if (!route) return { row: null, why: 'no_route_in_note' }
+  const codes = {}
+  const add = (k, n = 1) => void (codes[k] = (codes[k] ?? 0) + n)
+  const want = BAND_RANK[order.band]
+  let passed = 0
+  for (const b of bands) {
+    if (b.exam_band === order.band && (b.band_fit === 'in' || b.band_fit === 'edge')) { passed++; continue }
+    const r = BAND_RANK[b.exam_band]
+    if (r == null || b.exam_band === order.band) add('other')
+    else add(r < want ? 'band_too_easy' : 'band_too_hard')
+  }
+  const missing = Math.max(0, passageSpans - bands.length)
+  if (missing) add('other', missing)
+  return {
+    row: { order_id: order.id, round, route, inserted: passageSpans, passed, reject_codes: codes, note: `group=${group} · typed=${typed}/${passed} (${order.type})` },
+    why: null,
+  }
+}
