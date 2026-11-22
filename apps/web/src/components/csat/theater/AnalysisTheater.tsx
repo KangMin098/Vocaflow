@@ -1739,6 +1739,10 @@ export function AnalysisTheater({
         {typeName ? <span className={styles.tag}>{typeName}</span> : null}
         {points ? <span className={styles.tag}>{points}점</span> : null}
         {loopNavLater ? null : headNav}
+        {/* 한 바퀴 동안 머리 탭은 접혀도, 지도에서 온 문항은 돌아갈 길 하나를 머리에 남긴다(얻은 것 화면에서는 headNav 안에 있다) */}
+        {loopNavLater && mapReturn && loopStep !== 'summary' ? (
+          <Link className={styles.back} href={mapReturn} data-testid="item-back-map">학습 지도로</Link>
+        ) : null}
         {v2 ? (
           <button type="button" className={styles.moreBtn} aria-expanded={moreOpen} aria-controls="item-lecture-tools" onClick={() => setMoreOpen((o) => !o)} data-testid="item-more">
             <MoreHorizontal size={15} aria-hidden /> 더 보기
