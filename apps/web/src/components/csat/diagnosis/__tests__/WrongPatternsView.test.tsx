@@ -21,6 +21,7 @@ describe('WrongPatternsView', () => {
     const html = render('C1')
     expect(html).toContain('빈칸')
     expect(html).toContain('2개')
+    expect(html).toContain('data-testid="pattern-top"')
     expect(html).toContain('1문항 중 1문항')
     expect(html).toContain('2번 고름 · 다시 1번')
     expect(html).toContain('이 패턴의 문항 다시 보기')

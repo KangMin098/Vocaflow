@@ -1,6 +1,6 @@
 // apps/web/src/components/csat/diagnosis/WrongPatternsView.tsx
 //
-// B6 내 오답 패턴 화면 본문(CSAT_ANALYSIS_V2) — 막대 셋(유형별 오답 수 · 근거 문장 못 짚은 비율 · 같은 계열 재선택) · 한 줄 해석 · 「이 패턴의 문항 다시 보기」.
+// B6 내 오답 패턴 화면 본문(CSAT_ANALYSIS_V2 · ⑥ 한 줄 해석 → 가장 큰 패턴 하나를 칸 그림으로 크게 → 아래) — 막대 셋(유형별 오답 수 · 근거 문장 못 짚은 비율 · 같은 계열 재선택) · 한 줄 해석 · 「이 패턴의 문항 다시 보기」.
 // 막대마다 숫자와 글을 함께 적는다(색만으로 말하지 않는다). 계열 자료가 없으면 그 구역은 「자료 준비 중」.
 // 막대 길이는 그 구역의 가장 큰 값 기준 비례(가장 큰 막대 = 가득). 상위 3 만 크게 · 나머지는 「나머지 n개」 로 접는다.
 // 줄마다 단추를 되풀이하지 않는다 — 줄 자체가 그 패턴의 문항으로 가는 링크다.
@@ -64,9 +64,32 @@ function Again({ href, count }: { href: string; count?: number }) {
   )
 }
 
+/** ⑥ 가장 큰 패턴 하나를 크게 — 그 유형이 전체 오답에서 차지하는 몫을 칸 그림으로(칸 하나 = 오답 하나, 최대 20칸) */
+function TopPattern({ name, wrong, total, href }: { name: string; wrong: number; total: number; href?: string }) {
+  const cells = Math.min(total, 20)
+  const filled = total > 0 ? Math.max(1, Math.round((wrong / total) * cells)) : 0
+  return (
+    <section aria-labelledby="pt-top" data-testid="pattern-top" style={{ ...card, gap: 12, padding: 20 }}>
+      <h2 id="pt-top" style={{ ...h2, fontSize: 15, color: 'var(--t2)', fontWeight: 500 }}>가장 많이 틀린 유형</h2>
+      <p style={{ margin: 0, display: 'flex', alignItems: 'baseline', gap: 12, flexWrap: 'wrap' }}>
+        <span style={{ fontSize: 28, fontWeight: 700, color: 'var(--t1)' }}>{name}</span>
+        <span style={{ fontSize: 16, color: 'var(--t1)', fontVariantNumeric: 'tabular-nums' }}>틀린 {total}문항 중 {wrong}문항</span>
+      </p>
+      <div aria-hidden="true" style={{ display: 'grid', gridTemplateColumns: `repeat(${cells}, minmax(0, 28px))`, gap: 4 }}>
+        {Array.from({ length: cells }, (_, i) => (
+          <span key={i} style={{ height: 28, borderRadius: 4, background: i < filled ? 'var(--p)' : 'var(--bg3)' }} />
+        ))}
+      </div>
+      {href && <span><Again href={href} count={wrong} /></span>}
+    </section>
+  )
+}
+
 export function WrongPatternsView({ patterns, typeName, familyName, judgmentsReadable = true }: { patterns: WrongPatterns; typeName: (t: string) => string; familyName: (f: string) => string; judgmentsReadable?: boolean }) {
   const { types, evidence, families } = patterns
   const typeMax = types[0]?.wrong ?? 0
+  const typeTotal = types.reduce((n, t) => n + t.wrong, 0)
+  const top = types[0]
   return (
     <div className="break-keep" data-testid="wrong-patterns" style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 880 }}>
       <header style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -74,9 +97,10 @@ export function WrongPatternsView({ patterns, typeName, familyName, judgmentsRea
         <p data-testid="pattern-summary" style={{ fontSize: 15, color: 'var(--t1)', margin: 0 }}>{patterns.summary}</p>
       </header>
 
+      {top && <TopPattern name={typeName(top.typeId)} wrong={top.wrong} total={typeTotal} href={top.href} />}
+
       <section aria-labelledby="pt-types" style={card}>
         <h2 id="pt-types" style={h2}>유형별 오답 수</h2>
-        <p style={sub}>시험 기록과 처음 판단에서 틀린 문항을 유형마다 한 번씩 셌어요.</p>
         {types.length === 0 ? (
           <p style={sub}>아직 틀린 문항이 없어요.</p>
         ) : (
@@ -113,7 +137,6 @@ export function WrongPatternsView({ patterns, typeName, familyName, judgmentsRea
           <p role="status" data-testid="family-preparing" style={sub}>자료 준비 중이에요 — 오답 선지의 계열이 검수되면 여기에 막대가 생겨요.</p>
         ) : (
           <>
-            <p style={sub}>고른 오답 선지의 계열(검수된 분석 판본과 맞는 문항)만 셌어요. 두 번째부터가 「다시 고른」 횟수예요.</p>
             <Ranked rows={families} restLabel="나머지 계열" render={(f, big) => (
               <Row key={f.family} href={f.items[0]?.href} aria={`${familyName(f.family)} ${f.wrong}번 고름 — 이 계열의 문항 다시 보기`}>
                 <Bar label={familyName(f.family)} value={f.wrong} max={families[0].wrong} text={`${f.wrong}번 고름 · 다시 ${f.repeats}번`} testId="family-bar" big={big} />

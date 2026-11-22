@@ -292,6 +292,14 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
         ]
       },
       {
+        "id": "learners.csat-metrics",
+        "label": "기출 학습 지표",
+        "href": "/admin/csat/metrics",
+        "paths": [
+          "/admin/csat/metrics"
+        ]
+      },
+      {
         "id": "learners.diagnostics",
         "label": "진단 운영",
         "href": "/admin/csat/diagnosis",
@@ -535,6 +543,7 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
 
 const OWNERS: readonly [string, string][] = [
   ['/admin/csat/learning-map', 'learners'],
+  ['/admin/csat/metrics', 'learners'],
   ['/admin/csat/diagnosis', 'learners'],
   ['/admin/csat/evidence', 'research'],
   ['/admin/csat/strategy', 'research'],

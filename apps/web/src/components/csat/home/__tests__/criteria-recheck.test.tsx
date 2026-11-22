@@ -32,11 +32,14 @@ describe('CriteriaBody', () => {
   it('빈 상태', () => {
     const html = renderToStaticMarkup(<CriteriaBody state={{ status: 'ok', formulas: [] }} typeNames={{}} />)
     expect(html).toContain('data-testid="criteria-empty"')
-    expect(html).toContain('href="/csat/browse"')
+    expect(html).toContain('href="/csat#csat-today"')
+    expect(html).toContain('한 바퀴의 기준 단계에서 담으면 여기 쌓여요')
   })
   it('유형 묶음 · 고쳐 쓴 글 · 출처 링크', () => {
     const html = renderToStaticMarkup(<CriteriaBody state={{ status: 'ok', formulas: [{ tag: 't', text: '원문', type: 'A', sources: ['2026#31'], from: 'theater', mine: '내 말' }] }} typeNames={{ A: '빈칸' }} />)
     expect(html).toContain('빈칸 · 1')
+    expect(html).toContain('data-testid="criteria-dist"')
+    expect(html).toContain('· 1개')
     expect(html).toContain('내 말')
     expect(html).toContain('원문: 원문')
     expect(html).toContain('href="/csat/item/2026-31"')
