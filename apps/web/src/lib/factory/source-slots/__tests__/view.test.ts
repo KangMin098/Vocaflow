@@ -185,7 +185,7 @@ describe('주문', () => {
   it('주문 폼 · 원천 후보', () => {
     const f = (x: Record<string, string>) => (k: string) => x[k]
     expect(parseOrderForm(f({ kind: 'read', band: 'top', type: 'blank', targetCount: '5' })).ok).toBe(false)
-    expect(parseOrderForm(f({ kind: 'write', band: 'top', type: 'insert', source: 'x', targetCount: '5' }))).toEqual({ ok: true, value: { kind: 'write', band: 'top', type: 'insert', source: null, targetCount: 5, note: null } })
+    expect(parseOrderForm(f({ kind: 'write', band: 'top', type: 'insert', source: 'x', targetCount: '5' }))).toEqual({ ok: true, value: { kind: 'write', band: 'top', type: 'insert', source: null, targetCount: 5, note: null, stopRule: null } })
     expect(parseOrderForm(f({ kind: 'read', band: 'top', type: 'blank', source: 'voa', targetCount: '0' })).ok).toBe(false)
     expect(readOrderSources([{ source: 'a', unjudged: 1 }, { source: 'b', unjudged: 5 }, { source: 'c', unjudged: 0 }]).map((r) => r.source)).toEqual(['b', 'a'])
   })
@@ -220,7 +220,28 @@ describe('16:45 검수', () => {
     expect(g.cells.get(slotKey('hak1', 'blank'))!.neighborHave).toBe(0)
   })
   it('적재 빠짐 머리 한 줄', () => {
-    expect(plainLedgerHeadline([{ label: '전체 원장(비보관 글)', expected: 91136, loaded: 53717, missing: 37419 }])).toEqual({ total: 91136, judged: 53717, unread: 37419 })
-    expect(plainLedgerHeadline([{ label: '위키뉴스 원장', expected: 1, loaded: 1, missing: 0 }])).toBeNull()
+    // 2026-11-22 DB 실측: 비보관 91,136 = 판정 끝 37,419 + 미판정 53,717 — 원천 탭(admin_source_yield) 합과 같아야 한다.
+    const rows = [
+      { articles: 91000, judged: 37400, unjudged: 53600 },
+      { articles: 136, judged: 19, unjudged: 117 },
+    ]
+    expect(plainLedgerHeadline(rows)).toEqual({ total: 91136, judged: 37419, unread: 53717 })
+    expect(plainLedgerHeadline([])).toBeNull()
+  })
+})
+
+describe('멈춤 기준', () => {
+  const f = (x: Record<string, string>) => (k: string) => x[k]
+  const base = { kind: 'read', band: 'top', type: 'blank', source: 'voa', targetCount: '5' }
+  it('기본값이면 null · 바꾸면 /100 · 범위 밖 거부', () => {
+    const d = parseOrderForm(f({ ...base, stopPct: '60', stopRounds: '2' }))
+    expect(d.ok && d.value.stopRule).toBeNull()
+    const e = parseOrderForm(f(base))
+    expect(e.ok && e.value.stopRule).toBeNull()
+    const c = parseOrderForm(f({ ...base, stopPct: '45', stopRounds: '3' }))
+    expect(c.ok && c.value.stopRule).toEqual({ min_pass_rate: 0.45, max_fail_rounds: 3 })
+    expect(parseOrderForm(f({ ...base, stopPct: '120' })).ok).toBe(false)
+    expect(parseOrderForm(f({ ...base, stopRounds: '6' })).ok).toBe(false)
+    expect(parseOrderForm(f({ ...base, stopRounds: '1.5' })).ok).toBe(false)
   })
 })

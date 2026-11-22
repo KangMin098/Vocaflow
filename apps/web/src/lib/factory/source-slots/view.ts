@@ -109,11 +109,17 @@ export function parseSlotSelection(band: unknown, type: unknown): { band: SlotBa
 
 export interface LedgerGapRow { label: string; expected: number | null; loaded: number | null; missing: number | null }
 
-/** 적재 빠짐 머리 한 줄(쉬운 말) — 「전체 원장」 줄에서 원글 · 판정 끝 · 아직 안 읽음. 그 줄이 없으면 null. */
-export function plainLedgerHeadline(rows: readonly LedgerGapRow[]): { total: number; judged: number; unread: number } | null {
-  const r = rows.find((x) => x.label.startsWith('전체 원장'))
-  if (!r) return null
-  return { total: num(r.expected), judged: num(r.loaded), unread: num(r.missing) }
+/** 머리 한 줄(쉬운 말) — 원천 탭과 같은 숫자가 되도록 admin_source_yield 의 articles · judged · unjudged 합으로 만든다.
+ *  ⚠️ ledger_gaps 「전체 원장」 줄의 loaded/missing 은 「원장에 실림/안 실림」이라 판정 끝/미판정과 뜻이 다르다
+ *  (2026-11-22 그 줄로 만들었다가 판정 끝 · 안 읽음이 거꾸로 보였다). 행이 없으면 null. */
+export function plainLedgerHeadline(
+  rows: readonly { articles: number | null; judged: number | null; unjudged: number | null }[],
+): { total: number; judged: number; unread: number } | null {
+  if (rows.length === 0) return null
+  return rows.reduce(
+    (a, r) => ({ total: a.total + num(r.articles), judged: a.judged + num(r.judged), unread: a.unread + num(r.unjudged) }),
+    { total: 0, judged: 0, unread: 0 },
+  )
 }
 
 /** 이웃 품목 칸의 까닭 한 줄 — 「주제 · 요지 구간 함께 씀 +n」. 이웃 판정이 아니면 null. */
@@ -291,10 +297,16 @@ export const readOrderSources = (rows: readonly { source: string; unjudged: numb
   summarizeUnjudged(rows).items.slice(0, n)
 
 export type OrderFormResult =
-  | { ok: true; value: { kind: OrderKind; band: SlotBand; type: SlotType; source: string | null; targetCount: number; note: string | null } }
+  | { ok: true; value: { kind: OrderKind; band: SlotBand; type: SlotType; source: string | null; targetCount: number; note: string | null; stopRule: StopRule | null } }
   | { ok: false; error: string }
 
-/** 주문 폼 검증 — 읽기는 원천 필수 · 편수 1~5000(표 CHECK 와 같음). */
+/** 멈춤 기준 — DB 표 기본과 같다(통과율 60% 미만이 2번 연속이면 멈춤). */
+export interface StopRule { min_pass_rate: number; max_fail_rounds: number }
+export const DEFAULT_STOP_PCT = 60
+export const DEFAULT_STOP_ROUNDS = 2
+
+/** 주문 폼 검증 — 읽기는 원천 필수 · 편수 1~5000(표 CHECK 와 같음) · 멈춤 기준 통과율 0~100% · 연속 실패 1~5.
+ *  멈춤 기준이 기본값(빈 칸 포함)이면 null — DB 표 기본을 쓴다. */
 export function parseOrderForm(get: (k: string) => unknown): OrderFormResult {
   const kind = get('kind')
   if (kind !== 'read' && kind !== 'write') return { ok: false, error: '주문 종류가 없습니다' }
@@ -306,6 +318,16 @@ export function parseOrderForm(get: (k: string) => unknown): OrderFormResult {
   if (!/^[0-9]+$/.test(raw)) return { ok: false, error: '편수는 정수입니다' }
   const n = Number(raw)
   if (n < 1 || n > 5000) return { ok: false, error: '편수는 1~5000 입니다' }
+  const pctRaw = String(get('stopPct') ?? '').trim()
+  const roundsRaw = String(get('stopRounds') ?? '').trim()
+  const pct = pctRaw === '' ? DEFAULT_STOP_PCT : Number(pctRaw)
+  const rounds = roundsRaw === '' ? DEFAULT_STOP_ROUNDS : Number(roundsRaw)
+  if (!Number.isFinite(pct) || pct < 0 || pct > 100) return { ok: false, error: '멈춤 통과율은 0~100% 입니다' }
+  if (!Number.isInteger(rounds) || rounds < 1 || rounds > 5) return { ok: false, error: '연속 실패 횟수는 1~5 정수입니다' }
+  const stopRule = pct === DEFAULT_STOP_PCT && rounds === DEFAULT_STOP_ROUNDS ? null : { min_pass_rate: pct / 100, max_fail_rounds: rounds }
   const note = String(get('note') ?? '').trim()
-  return { ok: true, value: { kind, band, type, source: kind === 'read' ? source : null, targetCount: n, note: note ? note.slice(0, 500) : null } }
+  return {
+    ok: true,
+    value: { kind, band, type, source: kind === 'read' ? source : null, targetCount: n, note: note ? note.slice(0, 500) : null, stopRule },
+  }
 }

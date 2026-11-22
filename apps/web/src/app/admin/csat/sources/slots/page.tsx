@@ -16,7 +16,7 @@ import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/de
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
   applyPlans, buildSlotGrid, neighborReason, plainLedgerHeadline, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
-  defaultOrderCount, openOrdersBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
+  DEFAULT_STOP_PCT, DEFAULT_STOP_ROUNDS, defaultOrderCount, openOrdersBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
   slotKey, summarizeGaps, summarizeOrders, summarizeUnjudged, type PlanView, type SlotOrderRow,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
@@ -177,11 +177,12 @@ function ErrorBox({ msg }: { msg: string }) {
 async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   db: Db; sp: SP; demand: DemandSelection; sources: readonly DemandSource[]; reuse: ReuseMode; planView: PlanView
 }) {
-  const [counts, gaps, fitCounts, orders] = await Promise.all([
+  const [counts, gaps, fitCounts, orders, yieldAll] = await Promise.all([
     call<SlotCountRow>(db, 'admin_source_slot_counts'),
     call<LedgerGapRow>(db, 'admin_source_ledger_gaps'),
     call<SlotFitRow>(db, 'admin_source_slot_fit_counts'),
     call<SlotOrderRow>(db, 'admin_source_slot_orders', { p_status: null }),
+    call<{ source: string; articles: number | null; judged: number | null; unjudged: number | null }>(db, 'admin_source_yield'),
   ])
   const sel = parseSlotSelection(sp.band, sp.type)
   const [spans, spanFits] = sel ? await Promise.all([
@@ -192,12 +193,12 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   // 적합 표시를 못 읽으면 표시 없이(as_type 셈) 판정하고 오류를 알린다 — 0 으로 삼키지 않는다.
   const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources, fits: fitCounts.data, reuse })
   const gapSum = summarizeGaps(gaps.data)
-  const headline = plainLedgerHeadline(gaps.data)
+  const headline = yieldAll.error ? null : plainLedgerHeadline(yieldAll.data)
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
   const openOrders = openOrdersBySlot(orders.data)
   const orderKind = selResult ? orderKindFor(selResult.verdict) : null
   // 읽기 주문의 원천 후보는 원천 탭의 미판정 큰 순 — 읽기 주문을 낼 수 있을 때만 읽는다.
-  const yieldRows = orderKind === 'read' ? await call<{ source: string; unjudged: number | null }>(db, 'admin_source_yield') : null
+  const yieldRows = orderKind === 'read' ? yieldAll : null
   const orderSources = yieldRows ? readOrderSources(yieldRows.data) : []
   const orderError = first(sp.orderError)
   const orderSaved = first(sp.orderSaved) === '1'
@@ -205,12 +206,14 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   return (
     <>
       <section className={s.gapLine} aria-label="적재 빠짐">
-        {gaps.error ? <ErrorBox msg={gaps.error} /> : headline ? (
+        {yieldAll.error ? <ErrorBox msg={yieldAll.error} /> : null}
+        {headline ? (
           <strong>
             원글 {headline.total.toLocaleString()}편 가운데 판정 끝 {headline.judged.toLocaleString()} · 아직 안 읽음 {headline.unread.toLocaleString()}
             <span className={s.flags}> (원천별은 <Link href={slotsHref({ tab: 'sources' })}>원천 탭</Link>)</span>
           </strong>
-        ) : gapSum.total === 0 ? <span>적재 빠짐 없음 — 원장이 기대한 만큼 실렸습니다.</span> : null}
+        ) : null}
+        {gaps.error ? <ErrorBox msg={gaps.error} /> : gapSum.total === 0 ? <span className={s.flags}> 적재 빠짐 없음</span> : null}
         {!gaps.error && gapSum.total > 0 ? (
           <details className={s.flags}>
             <summary>빠짐 줄별로 보기({gapSum.items.length}줄)</summary>
@@ -306,10 +309,12 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                   </label>
                 ) : null}
                 <label className={s.planField}>편수<input name="targetCount" inputMode="numeric" pattern="[0-9]*" required defaultValue={Math.min(5000, Math.max(1, defaultOrderCount(selResult)))} /></label>
+                <label className={s.planField}>멈춤 통과율(%)<input name="stopPct" inputMode="decimal" defaultValue={DEFAULT_STOP_PCT} /></label>
+                <label className={s.planField}>연속 실패(1~5)<input name="stopRounds" inputMode="numeric" pattern="[1-5]" defaultValue={DEFAULT_STOP_ROUNDS} /></label>
                 <label className={`${s.planField} ${s.planNote}`}>메모<input name="note" maxLength={500} /></label>
                 <button type="submit" className={s.planSave}>대기열에 넣기</button>
                 <p className={s.note}>
-                  주문은 대기열에 넣기만 합니다 — 실행은 일꾼이 합니다.{orderKind === 'read' ? ` 멈춤 조건: ${READ_ORDER_STOP_RULE}.` : ''}
+                  주문은 대기열에 넣기만 합니다 — 실행은 일꾼이 합니다. 멈춤: 통과율이 정한 % 미만인 회차가 정한 횟수만큼 이어지면 멈춤(기본 {READ_ORDER_STOP_RULE}).
                 </p>
                 {yieldRows?.error ? <ErrorBox msg={`${yieldRows.error} — 원천 후보를 못 읽음`} /> : null}
                 {orderError ? <p role="alert" className={s.error}>{orderError}</p> : orderSaved ? <p role="status" className={s.note}>대기열에 넣었습니다.</p> : null}
