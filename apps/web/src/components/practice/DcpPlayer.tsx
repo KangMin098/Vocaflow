@@ -857,6 +857,14 @@ function ExplanationNote({ answerKey }: { answerKey: Record<string, unknown> }) 
   )
 }
 
+/**
+ * 밑줄 고르기 정답 줄의 앞말 — 영어 낱말 뒤에 「가」 를 붙이면 받침에 따라 틀린 조사가 된다(「remaining 가」).
+ * 조사 없이 「어법에 맞는 꼴은 remaining」 · 「이 자리에 올 낱말은 limited」 로 말한다.
+ */
+export function underlineAnswerLead(type: string): string {
+  return type === 'grammar_choice' ? '어법에 맞는 꼴은' : '이 자리에 올 낱말은'
+}
+
 // 정답 공개 — order: 원래 순서 문장 / insert: 삽입 위치에 문장 배치
 function Reveal({ item, answerKey }: { item: DcpItem; answerKey: Record<string, unknown> }) {
   // ── 밑줄 선택(어휘) — 어색한 자리 번호 · 그 자리에 와야 할 낱말 · 해설 ──
@@ -874,7 +882,7 @@ function Reveal({ item, answerKey }: { item: DcpItem; answerKey: Record<string, 
           </span>
           <p className="min-w-0 flex-1 break-keep font-body text-[13px] leading-relaxed text-[var(--t1)]">
             {u.label} <span className="font-serif line-through">{u.word}</span>
-            {original ? <> → <span className="font-serif font-[700]">{original}</span> {item.type === 'grammar_choice' ? '가 어법에 맞아요' : '가 와야 뜻이 이어져요'}</> : null}
+            {original ? <> → {underlineAnswerLead(item.type)} <span className="font-serif font-[700]">{original}</span></> : null}
           </p>
         </div>
         <ExplanationNote answerKey={answerKey} />

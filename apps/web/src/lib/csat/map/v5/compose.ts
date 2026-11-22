@@ -258,7 +258,8 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
   const lessonsIn = new Map<string, number>()
   for (const d of input.lessonsDone ?? []) {
     if (!bankLine.has(d.cell) || !Number.isFinite(Date.parse(d.at))) continue
-    const w = Math.floor((Date.parse(`${day(d.at)}T00:00:00Z`) - anchor) / (7 * DAY)) + 1
+    // 마친 날은 서울 날짜로 센다(UTC 날짜면 한국 0~9시에 마친 꼭지가 앞날 · 앞 주로 들어갔다)
+    const w = Math.floor((Date.parse(`${day(new Date(Date.parse(d.at) + 9 * 3_600_000).toISOString())}T00:00:00Z`) - anchor) / (7 * DAY)) + 1
     lessonsIn.set(`${w}|${d.cell}`, (lessonsIn.get(`${w}|${d.cell}`) ?? 0) + 1)
   }
   // 지난 주의 「한 것 표시」 는 남긴다 — 표시는 교재가 없던 때만 저장된다(markDone 이 교재 줄을 막는다). 주기 중간에 교재를 놓으면
