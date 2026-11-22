@@ -64,6 +64,20 @@ describe('카드에서 교재 넣기(물음 5)', () => {
     expect(html).toContain('data-testid="plan-v2-add-R2-D3"')
     expect((html.match(/data-testid="plan-v2-change"/g) ?? []).length).toBe(1)
   })
+  it('같은 칸 정확 단 권이 둘 이상이면 「다른 권 n」 — 권마다 단추(V 08:45)', () => {
+    const two = { 'R2-D3': [
+      { id: 'p2', title: '순서 연습 · 1권', units: 1, lessonsPerUnit: 6, fit: 'exact', tier: 'exact', finished: false },
+      { id: 'p3', title: '순서 연습 · 2권', units: 1, lessonsPerUnit: 6, fit: 'exact', tier: 'exact', finished: false },
+    ] }
+    const html = renderToString(<PlanWeeksV2 view={viewOf()} bank={{ offers: two, week: null, lessons: {} } as never} onPick={() => {}} />).replace(/<!-- -->/g, '')
+    expect(html).toContain('다른 권 1')
+    expect(html).toContain('data-testid="plan-v2-add-other-p3"')
+    expect(html).toContain('aria-label="')
+    expect(html).not.toContain('plan-v2-add-other-p2')
+  })
+  it('권이 하나뿐이면 「다른 권」 없음', () => {
+    expect(renderToString(<PlanWeeksV2 view={viewOf()} bank={{ offers: { 'R2-D3': [{ ...offers['R2-D3'][0], tier: 'exact' }] }, week: null, lessons: {} } as never} onPick={() => {}} />)).not.toContain('plan-v2-other-books')
+  })
   it('onPick 없으면 넣기 단추 없음', () => {
     expect(renderToString(<PlanWeeksV2 view={viewOf()} bank={{ offers, week: null, lessons: {} } as never} />)).not.toContain('plan-v2-add')
   })

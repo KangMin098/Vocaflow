@@ -95,16 +95,25 @@ export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick }: Plan
           const offer = pick ? bank?.offers[cell]?.find((o) => o.id === pick.id) : undefined
           const first = !pick ? bank?.offers[cell]?.find((o) => !o.finished) : undefined
           const nb = !pick && !bank?.failed && (!first || first.tier === 'neighbor') ? noBookNext(view.basis, cell, bank?.offers[cell] ?? []) : null
+          // 같은 칸의 다른 정확 단 권(V 08:45) — 맨 앞 권 말고도 고를 수 있게
+          const others = first ? (bank?.offers[cell] ?? []).filter((o) => !o.finished && o.tier === 'exact' && o.id !== first.id) : []
           return (
             <li key={cell} className="rounded-md border border-[var(--bd)] p-3" data-testid="plan-v2-card" data-cell={cell}>
               <h3 className="font-semibold break-keep">{cellName(cell)}</h3>
-              <p className="mt-1 break-keep" data-testid="plan-v2-book">{pick ? `교재 「${bookTitle(pick.title)}」 · 이번 주 ${pick.lessonsPerWeek}꼭지${offer ? ` (전체 ${lessonsOf(offer)}꼭지)` : ''}` : nb ? nb.says : `앱 밖에서 기출로 · 주 ${line?.itemsPerWeek ?? 0}문항`}</p>
+              <p className="mt-1 break-keep" data-testid="plan-v2-book">{pick ? `교재 「${bookTitle(offer?.title ?? pick.title)}」 · 이번 주 ${pick.lessonsPerWeek}꼭지${offer ? ` (전체 ${lessonsOf(offer)}꼭지)` : ''}` : nb ? nb.says : `앱 밖에서 기출로 · 주 ${line?.itemsPerWeek ?? 0}문항`}</p>
               <p className="mt-1 break-keep text-[var(--t2)]" data-testid="plan-v2-reason">{reasonOf(view, cell)}</p>
               {pick && (() => { const n = nextLessonOf(bank, pick.id); return n ? <Link href={n.href} className={`${btnMain} mt-2`} data-testid="plan-v2-lesson-open" aria-label={`${cellName(cell)} ${n.label}`}>풀기</Link> : null })()}
               {first && onPick && (
                 <div className="mt-2 border-t border-[var(--bd)] pt-2" data-testid="plan-v2-offer" data-product={first.id}>
                   <p className="break-keep">{first.tier === 'neighbor' ? '비슷한 교재' : '앱에서 풀 수 있는 교재'}: 「{bookTitle(first.title)}」 · {lessonsOf(first)}꼭지</p>
                   <button type="button" className={`${btnMain} mt-2`} disabled={busy} onClick={() => onPick(cell, first)} aria-label={`${cellName(cell)}에 교재 「${bookTitle(first.title)}」 넣기`} data-testid={`plan-v2-add-${cell}`}>이 교재 넣기</button>
+                  {others.length > 0 && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2" data-testid="plan-v2-other-books">
+                      <span className="break-keep text-[var(--t2)]">다른 권 {others.length}</span>
+                      {others.map((o) => (
+                        <button key={o.id} type="button" className={btn} disabled={busy} onClick={() => onPick(cell, o)} aria-label={`${cellName(cell)}에 교재 「${bookTitle(o.title)}」 넣기`} data-testid={`plan-v2-add-other-${o.id}`}>{bookTitle(o.title)}</button>
+                      ))}
+                    </div>)}
                 </div>)}
               {nb?.kind === 'past' && <Link href={nb.href} className={`${btnMain} mt-2`} data-testid="plan-v2-past" data-items={nb.items}>{nb.cta}</Link>}
               {onChange && !(first && onPick) && nb?.kind !== 'past' && <button type="button" className={`${btn} mt-2`} onClick={() => onChange(cell)} aria-label={`${cellName(cell)} 교재 바꾸기`} data-testid="plan-v2-change">바꾸기</button>}

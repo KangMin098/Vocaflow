@@ -11,7 +11,7 @@ import { parseBankItem } from '@/lib/learner/dcp-parse'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 import { createClient } from '@/lib/supabase/server'
 
-import { cellMixSays, fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, weekTasksOf, withBandFit, withCellMix, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
+import { cellMixSays, fitOf, itemTypesNearCell, lessonRowsOf, lessonsDoneOf, offerOf, offersForCell, productBandCountsOf, shownTitleOf, weekTasksOf, withBandFit, withCellMix, type BankOffer, type CellOffer, type Fit, type LessonRow, type WeekTask } from './bank'
 import { parseCell, type Basis, type CellId } from './definition'
 import { bankAuxFor, nextLessonOf, type BankAux } from './bank-aux'
 import { bandFitOn, bankAuxOn, cellMixOn } from './engine'
@@ -77,12 +77,14 @@ export async function verifyPick(db: SupabaseClient, basis: Basis, cell: CellId,
   if (!mine) return null
   const f = fitOf(mine, basis, cell, byBasis)
   if (!f) return null
-  if (keep) return { title: mine.title, fit: f.fit }
+  // 이름은 목록과 같은 번호 붙은 이름(같은 칸 같은 이름의 권 「 · n권」) — 저장 뒤 카드 제목에서 번호가 빠지지 않게
+  const title = shownTitleOf(found, basis, cell, productId, byBasis) ?? mine.title
+  if (keep) return { title, fit: f.fit }
   // 이웃 단 교재를 새로 넣을 때 — 정확 단 교재를 다 풀었는지 알려면 진행을 읽는다(그 교재들만)
   const exactIds = found.filter((o) => fitOf(o, basis, cell, byBasis)?.tier === 'exact').map((o) => o.id)
   const finished = new Set<string>()
   if (f.tier === 'neighbor') for (const id of exactIds) { const rs = await productLessons(db, id); if (rs.length > 0 && rs.every((r) => r.done)) finished.add(id) }
-  return offersForCell(found, basis, cell, finished, byBasis).some((o) => o.id === productId) ? { title: mine.title, fit: f.fit } : null
+  return offersForCell(found, basis, cell, finished, byBasis).some((o) => o.id === productId) ? { title, fit: f.fit } : null
 }
 
 /** 화면의 은행 부분 — 칸마다 고를 수 있는 품목 · 이번 주에 할 것. 품목이 하나도 없으면 offers 가 비고 week 는 null(화면이 지금과 같다) */
