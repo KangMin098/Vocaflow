@@ -1075,3 +1075,10 @@
   .workspace[data-v2='on'][data-paper='closed'] .stream,
   .workspace[data-v2='on'][data-paper='closed'] .itemActions { display: none; }
 }
+
+/* 삽입 · 배열 미니 — 내가 고른 자리의 앞뒤 문장(누르면 원문에서 비춤) */
+.probeSeam { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; font-size: 13px; }
+.probeSeam button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line, #d8d2c8); border-radius: 6px; background: var(--bg, #fff); color: var(--t1, #222); }
+.probeSeam button:focus-visible { outline: 2px solid var(--p, #333); outline-offset: 2px; }
+.probeSeam button:disabled { opacity: .6; }
+.probeSeamGap { padding: 4px 10px; border: 1px dashed #9C3A30; border-radius: 6px; color: #9C3A30; }

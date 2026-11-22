@@ -23,6 +23,16 @@ const html = (p: Partial<Parameters<typeof CauseProbe>[0]> = {}) =>
 const tag = (h: string, testid: string) => h.match(new RegExp(`<button[^>]*data-testid="${testid}"[^>]*>`))?.[0] ?? ''
 
 describe('CauseProbe', () => {
+  it('삽입 · 배열 미니는 내가 고른 자리의 앞뒤 문장을 이음 띠로 보인다', () => {
+    const seamProbe: ProbeView = { minis: [{ probeId: 'X#38|contrast|2', kind: 'contrast', stem: '고른 자리의 앞 문장과 뒤 문장은 이어지나요?', options: ['이어진다', '끊긴다'], sentence: null, seam: { before: 4, after: 5 } }], hintSteps: 0 }
+    const h = html({ probe: seamProbe })
+    expect(h).toContain('data-testid="probe-seam"')
+    expect(h).toContain('앞뒤 문장 이음')
+    expect(h).toContain('앞 문장 4번')
+    expect(h).toContain('뒤 문장 5번')
+    expect(html()).not.toContain('probe-seam')
+  })
+
   it('첫 미니 문항의 물음과 보기만 선다 — 확인은 고르기 전에 잠기고 건너뛰기는 열려 있다', () => {
     const h = html()
     expect(h).toContain('data-stage="mini"')

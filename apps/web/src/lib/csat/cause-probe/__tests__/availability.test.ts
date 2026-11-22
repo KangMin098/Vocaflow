@@ -56,7 +56,7 @@ describe('projectProbes', () => {
     const v = projectProbes(rows.map((r) => ({ ...r, flags: { depth: true, mode: 'OPPOSITE' } }) as ProbeRow), 5, 2)!
     const text = JSON.stringify(v)
     expect(text).not.toMatch(/"answer"|"flags"|"review"|"target_option"|힌트 \d|OPPOSITE|"depth"/)
-    expect(Object.keys(v.minis[0]).sort()).toEqual(['kind', 'options', 'probeId', 'sentence', 'stem'])
+    expect(Object.keys(v.minis[0]).sort()).toEqual(['kind', 'options', 'probeId', 'seam', 'sentence', 'stem'])
     expect(v.minis.find((m) => m.kind === 'sentence')?.sentence).toBe(3)
     expect(v.minis.find((m) => m.kind === 'ref')?.sentence).toBe(4)
     expect(v.hintSteps).toBe(5)
