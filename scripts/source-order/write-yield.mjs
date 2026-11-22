@@ -45,7 +45,9 @@ for (const r of table) {
 md.push('', '## 주의', '')
 md.push('- 목적 · 심경 고3 K1 은 R5-D1 권(목적 · 심경 섞임) 결과라 두 유형에 같이 쓴다.')
 md.push('- 표본 20 미만 칸은 어림이다. 라운드마다 집필 지시(띠 맞춤 표)가 바뀌어 앞 라운드와 뒤 라운드 띠 맞음이 크게 다르다(예: 고3 목적 r1 0% → r3 100%) — 칸 값은 그 합이다.')
-md.push(`- 주문 결과 표 행은 dry-run 목록만 \`scripts/source-order/work/write-yield/order-result-rows.json\`(${rows.length}행 · 띠 단계 · route P4) — DB 에 넣지 않았다(사용자 승인 따로).`, '')
+md.push(`- 주문 결과 표 행은 dry-run 목록만 \`scripts/source-order/work/write-yield/order-result-rows.json\`(${rows.length}행 · 띠 단계 · route P4) — 2026-11-23 사용자 승인으로 42행 DB 적재(그 뒤 라운드는 order_id 를 못 찾으면 목록에서 빠진다).`)
+for (const n of input.unknown_notes ?? []) md.push(`- ${n}`)
+md.push('')
 md.push('## 다시 만들기', '', '```', 'node D:/workspace/Vocaflow-source-admin/scripts/source-order/write-yield.mjs', '```', '')
 fs.writeFileSync(path.join(ROOT, 'docs/source-admin/WRITE_YIELD.md'), md.join('\n') + '\n')
 
