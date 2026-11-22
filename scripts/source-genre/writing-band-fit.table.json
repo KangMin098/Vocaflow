@@ -1,6 +1,6 @@
 {
   "made_by": "scripts/source-genre/writing-band-fit.mjs",
-  "at": "2026-11-22T14:47:39.602Z",
+  "at": "2026-11-22T17:02:55.883Z",
   "judge_ref": {
     "hak1": {
       "abstraction": 1.666,
@@ -345,12 +345,13 @@
     },
     "insert": {
       "hak1": {
-        "n": 89,
-        "hit_rate": 0.303,
+        "n": 156,
+        "hit_rate": 0.455,
         "judged": {
           "hak2": 50,
           "top": 12,
-          "hak1": 27
+          "hak1": 71,
+          "below": 23
         },
         "exam_src": "기출 넣기 68편",
         "targets": {
@@ -386,11 +387,13 @@
         "raise": [
           "sent_mean",
           "vl_avg",
-          "passive_per_sent"
+          "hard_ratio",
+          "passive_per_sent",
+          "abstract_ratio",
+          "concepts_per_sent"
         ],
         "lower": [
           "judge_abstraction",
-          "judge_syntax",
           "judge_inference"
         ],
         "group": "expository",
@@ -426,19 +429,48 @@
             "judged": {
               "hak1": 15
             }
+          },
+          {
+            "round": "012809c6-r5",
+            "n": 6,
+            "hit_rate": 0.667,
+            "judged": {
+              "hak1": 4,
+              "below": 2
+            }
+          },
+          {
+            "round": "012809c6-r6",
+            "n": 3,
+            "hit_rate": 0,
+            "judged": {
+              "below": 3
+            }
+          },
+          {
+            "round": "012809c6-r7",
+            "n": 20,
+            "hit_rate": 1,
+            "judged": {
+              "hak1": 20
+            }
           }
         ]
       },
       "hak2": {
-        "n": 112,
-        "hit_rate": 0.571,
+        "n": 138,
+        "hit_rate": 0.587,
         "judged": {
-          "top": 42,
-          "hak2": 64,
-          "hak1": 6
+          "top": 43,
+          "hak2": 81,
+          "hak1": 14
         },
         "exam_src": "기출 넣기 70편",
         "targets": {
+          "sent_mean": [
+            19.031,
+            22.929
+          ],
           "vl_avg": [
             2.889,
             3.567
@@ -464,7 +496,10 @@
             5.857
           ]
         },
-        "raise": [],
+        "raise": [
+          "sent_mean",
+          "hard_ratio"
+        ],
         "lower": [
           "judge_abstraction",
           "judge_inference"
@@ -480,29 +515,41 @@
               "hak1": 3,
               "top": 2
             }
-          }
-        ],
-        "w_dropped": [
+          },
           {
-            "axis": "sent_mean",
-            "was": "raise",
-            "ok_median": 17,
-            "target": [
-              19.031,
-              22.929
-            ],
-            "ok_rounds": [
-              "12f85ea3"
-            ]
+            "round": "12f85ea3-r2",
+            "n": 3,
+            "hit_rate": 0,
+            "judged": {
+              "hak1": 3
+            }
+          },
+          {
+            "round": "12f85ea3-r3",
+            "n": 4,
+            "hit_rate": 0.75,
+            "judged": {
+              "top": 1,
+              "hak2": 3
+            }
+          },
+          {
+            "round": "12f85ea3-r4",
+            "n": 19,
+            "hit_rate": 0.737,
+            "judged": {
+              "hak2": 14,
+              "hak1": 5
+            }
           }
         ]
       },
       "top": {
-        "n": 100,
-        "hit_rate": 0.79,
+        "n": 109,
+        "hit_rate": 0.752,
         "judged": {
-          "top": 79,
-          "hak2": 21
+          "top": 82,
+          "hak2": 27
         },
         "exam_src": "기출 넣기 67편",
         "targets": {
@@ -540,9 +587,7 @@
           "concepts_per_sent",
           "judge_vocab"
         ],
-        "lower": [
-          "judge_abstraction"
-        ],
+        "lower": [],
         "group": "expository",
         "w_rounds": [
           {
@@ -552,6 +597,15 @@
             "judged": {
               "top": 18,
               "hak2": 12
+            }
+          },
+          {
+            "round": "eec0690e-r2",
+            "n": 9,
+            "hit_rate": 0.333,
+            "judged": {
+              "top": 3,
+              "hak2": 6
             }
           }
         ]
@@ -658,11 +712,11 @@
         "group": "narrative"
       },
       "top": {
-        "n": 90,
-        "hit_rate": 0.622,
+        "n": 128,
+        "hit_rate": 0.664,
         "judged": {
-          "hak2": 19,
-          "top": 56,
+          "hak2": 28,
+          "top": 85,
           "hak1": 15
         },
         "exam_src": "기출 장문 70편",
@@ -670,10 +724,6 @@
           "sent_mean": [
             13.652,
             23.045
-          ],
-          "hard_ratio": [
-            0.11,
-            0.205
           ],
           "clauses_per_sent": [
             0.277,
@@ -722,20 +772,71 @@
             "judged": {
               "top": 6
             }
+          },
+          {
+            "round": "db8344a7-r4",
+            "n": 4,
+            "hit_rate": 1,
+            "judged": {
+              "top": 4
+            }
+          },
+          {
+            "round": "db8344a7-r5",
+            "n": 18,
+            "hit_rate": 0.778,
+            "judged": {
+              "top": 14,
+              "hak2": 4
+            }
+          },
+          {
+            "round": "db8344a7-r6",
+            "n": 10,
+            "hit_rate": 0.5,
+            "judged": {
+              "top": 5,
+              "hak2": 5
+            }
+          },
+          {
+            "round": "db8344a7-r7",
+            "n": 6,
+            "hit_rate": 1,
+            "judged": {
+              "top": 6
+            }
           }
         ],
         "w_dropped": [
           {
             "axis": "vl_avg",
             "was": "lower",
-            "ok_median": 3.922,
+            "ok_median": 3.941,
             "target": [
               2.548,
               3.269
             ],
             "ok_rounds": [
               "db8344a7-r2",
-              "db8344a7-r3"
+              "db8344a7-r3",
+              "db8344a7-r4",
+              "db8344a7-r7"
+            ]
+          },
+          {
+            "axis": "hard_ratio",
+            "was": "lower",
+            "ok_median": 0.278,
+            "target": [
+              0.11,
+              0.205
+            ],
+            "ok_rounds": [
+              "db8344a7-r2",
+              "db8344a7-r3",
+              "db8344a7-r4",
+              "db8344a7-r7"
             ]
           }
         ]
@@ -928,10 +1029,11 @@
         "group": "narrative"
       },
       "hak2": {
-        "n": 19,
-        "hit_rate": 0,
+        "n": 29,
+        "hit_rate": 0.069,
         "judged": {
-          "hak1": 19
+          "hak2": 2,
+          "hak1": 27
         },
         "exam_src": "기출 심경 35편",
         "targets": {
@@ -965,8 +1067,6 @@
           ]
         },
         "raise": [
-          "vl_avg",
-          "hard_ratio",
           "abstract_ratio",
           "judge_abstraction",
           "judge_syntax",
@@ -975,24 +1075,21 @@
         ],
         "lower": [
           "sent_mean",
+          "clauses_per_sent",
           "concepts_per_sent"
         ],
         "group": "narrative"
       },
       "top": {
-        "n": 60,
-        "hit_rate": 0.183,
+        "n": 92,
+        "hit_rate": 0.261,
         "judged": {
-          "hak2": 30,
-          "top": 11,
-          "hak1": 19
+          "hak2": 48,
+          "top": 24,
+          "hak1": 20
         },
         "exam_src": "기출 심경 33편",
         "targets": {
-          "hard_ratio": [
-            0.063,
-            0.154
-          ],
           "passive_per_sent": [
             0,
             0.1
@@ -1084,6 +1181,18 @@
             ]
           },
           {
+            "axis": "hard_ratio",
+            "was": "lower",
+            "ok_median": 0.333,
+            "target": [
+              0.063,
+              0.154
+            ],
+            "ok_rounds": [
+              "6f297431-r4"
+            ]
+          },
+          {
             "axis": "clauses_per_sent",
             "was": "lower",
             "ok_median": 1.125,
@@ -1112,18 +1221,27 @@
     },
     "order_choice": {
       "hak1": {
-        "n": 92,
-        "hit_rate": 0.25,
+        "n": 131,
+        "hit_rate": 0.397,
         "judged": {
-          "hak1": 23,
+          "hak1": 52,
           "hak2": 59,
-          "top": 10
+          "top": 10,
+          "below": 10
         },
         "exam_src": "기출 순서 68편",
         "targets": {
           "sent_mean": [
             15.528,
             19.446
+          ],
+          "vl_avg": [
+            2.533,
+            3.142
+          ],
+          "hard_ratio": [
+            0.082,
+            0.182
           ],
           "clauses_per_sent": [
             0.382,
@@ -1142,7 +1260,11 @@
             4.953
           ]
         },
-        "raise": [],
+        "raise": [
+          "vl_avg",
+          "hard_ratio",
+          "abstract_ratio"
+        ],
         "lower": [
           "judge_abstraction",
           "judge_syntax",
@@ -1174,36 +1296,15 @@
             "judged": {
               "hak1": 16
             }
-          }
-        ],
-        "w_dropped": [
-          {
-            "axis": "vl_avg",
-            "was": "raise",
-            "ok_median": 2.426,
-            "target": [
-              2.533,
-              3.142
-            ],
-            "ok_rounds": [
-              "956b63f6",
-              "956b63f6-r2",
-              "956b63f6-r3"
-            ]
           },
           {
-            "axis": "hard_ratio",
-            "was": "raise",
-            "ok_median": 0.064,
-            "target": [
-              0.082,
-              0.182
-            ],
-            "ok_rounds": [
-              "956b63f6",
-              "956b63f6-r2",
-              "956b63f6-r3"
-            ]
+            "round": "956b63f6-r4",
+            "n": 19,
+            "hit_rate": 0.474,
+            "judged": {
+              "below": 10,
+              "hak1": 9
+            }
           }
         ]
       },
@@ -1410,19 +1511,15 @@
         "group": "practical"
       },
       "top": {
-        "n": 38,
-        "hit_rate": 0.026,
+        "n": 57,
+        "hit_rate": 0.351,
         "judged": {
           "hak2": 35,
-          "top": 1,
+          "top": 20,
           "hak1": 2
         },
         "exam_src": "기출 목적 34편",
         "targets": {
-          "vl_avg": [
-            2.461,
-            3.105
-          ],
           "abstract_ratio": [
             0.177,
             0.315
@@ -1430,7 +1527,6 @@
         },
         "raise": [
           "judge_abstraction",
-          "judge_syntax",
           "judge_vocab",
           "judge_inference"
         ],
@@ -1472,6 +1568,18 @@
             "target": [
               13.332,
               18
+            ],
+            "ok_rounds": [
+              "74925ffb-r3"
+            ]
+          },
+          {
+            "axis": "vl_avg",
+            "was": "lower",
+            "ok_median": 3.982,
+            "target": [
+              2.461,
+              3.105
             ],
             "ok_rounds": [
               "74925ffb-r3"
