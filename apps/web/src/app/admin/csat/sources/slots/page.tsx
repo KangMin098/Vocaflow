@@ -19,7 +19,7 @@ import {
   slotKey, summarizeGaps, summarizeUnjudged, type PlanView,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 import { saveDemandPlanAction, saveReuseRuleAction } from './actions'
 import s from './slots.module.css'
@@ -43,7 +43,7 @@ interface YieldRow {
   unjudged: number; exclude_reasons: Record<string, number> | null
 }
 
-type Db = Awaited<ReturnType<typeof createClient>>
+type Db = Awaited<ReturnType<typeof createAdminClient>>
 type Rpc<T> = { data: T[]; error: string | null }
 type RpcFn = (f: string, a?: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>
 
@@ -79,7 +79,7 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
   await requireAdmin('/admin/csat/sources/slots')
   const tab: Tab = first(searchParams.tab) === 'sources' ? 'sources' : 'slots'
   const demand = parseDemand(searchParams.demand, DEMAND_SOURCES)
-  const db = await createClient()
+  const db = createAdminClient()
   const planView = parsePlanView(searchParams.plan)
   const [plans, settings] = await Promise.all([
     call<DemandPlanRow>(db, 'admin_source_demand_plans_v2'),

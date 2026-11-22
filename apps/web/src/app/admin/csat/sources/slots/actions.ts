@@ -12,7 +12,7 @@ import { requireAdmin } from '@/lib/auth/require-admin'
 import { REUSE_MODES } from '@/lib/factory/source-slots/demand'
 import { DEMAND_SOURCES } from '@/lib/factory/source-slots/demand-sources'
 import { parsePlanForm } from '@/lib/factory/source-slots/view'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 
 const PATH = '/admin/csat/sources/slots'
 type RpcFn = (f: string, a?: Record<string, unknown>) => Promise<{ error: { message: string } | null }>
@@ -25,7 +25,7 @@ export async function saveDemandPlanAction(form: FormData): Promise<void> {
   const back = (q: Record<string, string>) => `${PATH}?${new URLSearchParams({ demand: demandId, ...q }).toString()}`
   if (!parsed.ok) redirect(back({ planError: parsed.error }))
   const v = parsed.value
-  const db = await createClient()
+  const db = createAdminClient()
   const { error } = await (db.rpc as unknown as RpcFn).bind(db)('admin_set_source_demand_plan_v2', {
     p_demand_id: v.demandId, p_books: v.books, p_passages_per_book: v.passagesPerBook, p_items_per_book: v.itemsPerBook, p_note: v.note,
     p_status: v.status, p_evidence: v.evidence,
@@ -43,7 +43,7 @@ export async function saveReuseRuleAction(form: FormData): Promise<void> {
   const withQ = (k: string, v: string) => `${back}${back.includes('?') ? '&' : '?'}${k}=${encodeURIComponent(v)}`
   const mode = String(form.get('mode') ?? '')
   if (!(REUSE_MODES as readonly string[]).includes(mode)) redirect(withQ('reuseError', '모르는 규칙입니다'))
-  const db = await createClient()
+  const db = createAdminClient()
   const { error } = await (db.rpc as unknown as RpcFn).bind(db)('admin_set_source_slot_reuse_rule', { p_mode: mode })
   if (error) redirect(withQ('reuseError', `저장 실패 — ${error.message}`))
   revalidatePath(PATH)
