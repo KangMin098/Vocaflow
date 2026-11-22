@@ -1,7 +1,7 @@
 {
  "note": "v3 비교 쌍 — scripts/csat/compare-v3-build.mjs 가 생성. 손으로 고치지 말 것.",
  "criteria": "pair-v1.0",
- "count": 832,
+ "count": 853,
  "pairs": {
   "2014A#23~M2609#18": {
    "kind": "same_structure",
@@ -2238,6 +2238,56 @@
     }
    }
   },
+  "2014A#44~M2109#44": {
+   "kind": "same_structure",
+   "focus": "같은 성별 인물이 둘일 때 밑줄 대명사는 같은 문장 앞 절에 나온 인물을 받아, 나머지 밑줄과 다른 인물이 된다.",
+   "left": "2014A#44",
+   "right": "M2109#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       19
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 6번 문장 (c) she 는 같은 문장 앞 절의 my mom 을, 오른쪽 19번 문장 (d) she 는 등위절로 이어진 앞 절 Grandmother 를 받아 각각 나머지 밑줄의 인물(할머니, Sally)과 다르다"
+    }
+   ],
+   "shared_conditions": [
+    "같은 성별 후보가 둘이면 밑줄 대명사가 든 문장의 앞 절에서 후보를 먼저 찾는다",
+    "단락의 중심 인물이 아니라 같은 문장 앞 절에 나온 인물이 선행사다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 선행사는 앞 절의 목적어 자리, 오른쪽은 앞 절의 주어 자리라 문장 안 역할은 다르다. 두 문항 모두 정답을 가리는 문장만 대응시켰다.",
+   "binding": {
+    "left": {
+     "units_hash": "cba903058b214f97",
+     "inquiry_hash": "b5bf8bf0c1a239ee",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "02aaaa46406df174",
+     "inquiry_hash": "2c0bac340e643d7e",
+     "analysis_version": 3
+    }
+   }
+  },
   "2014B#24~M2609#23": {
    "kind": "same_structure",
    "focus": "두 주제 문항 모두 오답 ③이 글의 틀은 유지하되 핵심 한 칸(전달 → 감독 · 사용 방식 → 자료 종류)을 지문이 쓰지 않는 말로 바꿔 지워진다.",
@@ -4031,6 +4081,110 @@
     }
    }
   },
+  "2014B#44~2017#44": {
+   "kind": "same_structure",
+   "focus": "단락에 두 인물이 함께 나올 때 밑줄 대명사는 바로 앞 문장의 주어와 그 행동 내용을 이어 받아 정한다.",
+   "left": "2014B#44",
+   "right": "2017#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22,
+       23
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 23번 문장 (e) He 는 22번 문장 주어 Dad 를, 오른쪽 8번 문장 (b) His 는 7번 문장 주어 Keith 와 그 연주 행동을 이어 각각 나머지 밑줄과 다른 인물을 가리킨다"
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 대명사는 바로 앞 문장의 주어를 이어 받는지 먼저 확인한다",
+    "밑줄 문장의 행동(회상, 연주)을 한 인물이 한 것으로 맞춰 본다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "오른쪽은 연주라는 행동 내용이 단서를 더하고, 왼쪽은 연달아 같은 주어가 서는 구조가 단서다. 두 문항 모두 정답을 가리는 문장만 대응시켰다.",
+   "binding": {
+    "left": {
+     "units_hash": "ef0c6e3578282e6f",
+     "inquiry_hash": "724aa2a040af6d59",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "21eacc446f42d377",
+     "inquiry_hash": "e0bcfdcca3803fe6",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2014B#44~M2506#44": {
+   "kind": "same_structure",
+   "focus": "밑줄 대명사는 바로 앞 문장의 주어와 서술·전달 동사를 이어 받아, 단락의 중심 인물과 다른 인물을 가리킬 수 있다.",
+   "left": "2014B#44",
+   "right": "M2506#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22,
+       23
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       15,
+       17
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 23번 문장 (e) He 는 22번 문장 주어 Dad 를, 오른쪽 17번 문장 (b) he 는 15번 문장 주어 Jeff 를 이어 각각 나머지 밑줄의 인물(할아버지, Garcia)과 다르다"
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 대명사는 바로 앞 문장의 주어와 이어지는 동사(described, said)로 지칭을 정한다",
+    "단락 중심 인물을 기본값으로 두지 않고 앞 문장 주어를 먼저 확인한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 서술 대명사, 오른쪽은 직접 인용의 전달부에 붙은 대명사다. 인용 안 대명사의 지칭은 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ef0c6e3578282e6f",
+     "inquiry_hash": "724aa2a040af6d59",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "57b4a037c0f192ad",
+     "inquiry_hash": "87eab3311ce34106",
+     "analysis_version": 4
+    }
+   }
+  },
   "2014B#45~2022#45": {
    "kind": "same_structure",
    "focus": "원문에 긍정으로 적힌 사실을 선지가 부정으로 뒤집으면 지문과 어긋난다.",
@@ -4976,6 +5130,55 @@
     }
    }
   },
+  "2015#25~2021#25": {
+   "kind": "same_structure",
+   "focus": "각 항목에 걸린 증가 진술은 모든 칸에서 두 해 값을 대 보면 두 문항에서 같은 방식으로 성립한다.",
+   "left": "2015#25",
+   "right": "2021#25",
+   "types": {
+    "left": "R-CHART",
+    "right": "R-CHART"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「각 항목이 늘었다」와 오른쪽 「각 나라 2019년이 더 큼」은 모든 칸에서 두 해 값을 대는 전칭 진술이고 둘 다 성립한다"
+    }
+   ],
+   "shared_conditions": [
+    "each 로 걸린 조건은 모든 칸에서 확인한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "참 선지끼리의 대응이다. 두 정답(배수 오류, 기준값 오류)은 서로 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "91ef22caad78bbfe",
+     "inquiry_hash": "50f78d656e495221",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "df170c98e240927c",
+     "inquiry_hash": "75fcdd4e2afc3fed",
+     "analysis_version": 5
+    }
+   }
+  },
   "2015#25~2024#25": {
    "kind": "same_structure",
    "focus": "각 항목이나 각 해에 모두 걸린 전칭·최대 진술은 모든 해의 값에 대어 모두 성립하면 참이다.",
@@ -5262,6 +5465,55 @@
     "right": {
      "units_hash": "20179b5a634cb7c5",
      "inquiry_hash": "ec8a6c1dd02c8b78",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#26~M2409#27": {
+   "kind": "same_structure",
+   "focus": "원문 값 한 성분을 다른 값으로 바꾼 선지는 두 문항에서 같은 방식으로 틀린다.",
+   "left": "2015#26",
+   "right": "M2409#27",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「오전에 세 시간」은 7:00 pm 의 시간대를, 오른쪽 「주말에」는 weekdays 를 다른 값으로 바꾼 값 치환 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "값 한 성분을 다른 값으로 바꾼 선지는 거짓이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "발문은 왼쪽이 일치, 오른쪽이 불일치를 묻는 방향 차이가 있다. 바뀐 값의 종류(시간대 대 요일)는 다르며 이 비교는 값 치환 선지에 한정된다.",
+   "binding": {
+    "left": {
+     "units_hash": "10d90903977fbe12",
+     "inquiry_hash": "177f8dfea9eb5cf1",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "7f642730c8503139",
+     "inquiry_hash": "9bfd2d3ead55d8bf",
      "analysis_version": 4
     }
    }
@@ -8119,6 +8371,108 @@
     }
    }
   },
+  "2016#25~M2106#26": {
+   "kind": "same_structure",
+   "focus": "원문 서술을 반대 의미의 어구로 치환한 선지는 해당 문장과 대어 보면 방향이 어긋나 불일치로 지워진다.",
+   "left": "2016#25",
+   "right": "M2106#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「적진과 멀리 떨어진 곳」은 in the middle of the enemy's camp 를, 오른쪽 「매우 인정받았다」는 poorly received 를 각각 반대 의미 어구로 바꾼 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "선지의 핵심 서술어를 원문 해당 문장의 서술어와 대어 방향이 반대인지 본다",
+    "반대 의미로 치환된 선지는 원문과 어긋나므로 불일치 선지다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 장소 관계, 오른쪽은 평가 방향이 바뀐 것이라 대조하는 어휘 종류가 다르다. 오른쪽은 6번 문장에서 책이 출판된 사실을 확인한 뒤 7번 문장의 평가와 대어 본다.",
+   "binding": {
+    "left": {
+     "units_hash": "d2dd10557b5f717d",
+     "inquiry_hash": "f3c6db2959fb3669",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "7e89805aad28ddcd",
+     "inquiry_hash": "6f25bbbce2a43046",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2016#25~M2309#26": {
+   "kind": "same_structure",
+   "focus": "원문 서술을 반대 의미의 어구로 치환한 선지는 해당 문장과 대어 보면 방향이 어긋나 불일치로 지워진다.",
+   "left": "2016#25",
+   "right": "M2309#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「적진과 멀리 떨어진 곳」은 in the middle of the enemy's camp 를, 오른쪽 「연구를 중단했다」는 continued his work 를 각각 반대 의미 어구로 바꾼 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "선지의 핵심 서술어를 원문 해당 문장의 서술어와 대어 방향이 반대인지 본다",
+    "반대 의미로 치환된 선지는 원문과 어긋나므로 불일치 선지다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 위치 관계, 오른쪽은 연구의 지속 여부가 바뀐 것이다. 오른쪽은 관계절 where 안의 서술을 읽어야 하고 왼쪽은 관계절 in which 안의 서술을 읽어야 한다는 공통점이 있으나 이 비교는 반의 치환만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "d2dd10557b5f717d",
+     "inquiry_hash": "f3c6db2959fb3669",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "4f38a52d40a61f30",
+     "inquiry_hash": "c4d1497933c8bdfc",
+     "analysis_version": 4
+    }
+   }
+  },
   "2016#26~2021#28": {
    "kind": "same_structure",
    "focus": "필수·제한 조건을 없애 말한 선지는 틀리고, 목록·괄호 항목을 그대로 옮긴 선지가 정답이다.",
@@ -10542,6 +10896,55 @@
     }
    }
   },
+  "2017#24~M2406#25": {
+   "kind": "same_structure",
+   "focus": "기준값을 넘거나 밑도는 진술은 해당 항목의 판독값과 대어 같은 방식으로 판정된다.",
+   "left": "2017#24",
+   "right": "M2406#25",
+   "types": {
+    "left": "R-CHART",
+    "right": "R-CHART"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「5% 미만」과 오른쪽 「50% 초과」는 모두 기준값 진술이 판독값과 맞는다"
+    }
+   ],
+   "shared_conditions": [
+    "기준값 진술은 해당 항목의 판독값과 대어 본다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 정답(and 로 묶인 진술, 비교 방향 반대)은 오류 방식이 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "e15e58dbc0cf882d",
+     "inquiry_hash": "878a9108ece8b5b8",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "4c1952ce82cbfebd",
+     "inquiry_hash": "51d749ff06753f92",
+     "analysis_version": 4
+    }
+   }
+  },
   "2017#24~M2606#25": {
    "kind": "same_structure",
    "focus": "각 집단이나 각 해에 걸린 최대 진술과 기준값 진술은 모든 값에 대어 맞는지 확인한다.",
@@ -10894,6 +11297,55 @@
      "units_hash": "b90af64f5a73a45d",
      "inquiry_hash": "97183c7724aa0704",
      "analysis_version": 4
+    }
+   }
+  },
+  "2017#28~M2309#29": {
+   "kind": "same_structure",
+   "focus": "주어가 동작을 당하는 쪽이면 be+과거분사 수동태가 맞다는 판정이 두 문항에서 같다.",
+   "left": "2017#28",
+   "right": "M2309#29",
+   "types": {
+    "left": "R-GRAMMAR",
+    "right": "R-GRAMMAR"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 are used 와 오른쪽 be evaluated 는 모두 주어가 동작을 당하는 쪽이라 be+과거분사 수동태가 맞다"
+    }
+   ],
+   "shared_conditions": [
+    "주어가 동작을 당하면 수동태가 맞다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정상 형태 선지끼리의 대응이다. 두 정답(was 의 수 일치, Learn)은 서로 다른 규칙이라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "a22d951d25d3046f",
+     "inquiry_hash": "823144779698901d",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c420dc02a9fc239b",
+     "inquiry_hash": "6e4ad0b883994435",
+     "analysis_version": 6
     }
    }
   },
@@ -11935,6 +12387,58 @@
     }
    }
   },
+  "2017#45~2018#45": {
+   "kind": "same_structure",
+   "focus": "인물의 행동·반응을 원문과 정반대로 서술한 선지는 해당 문장을 대 보면 두 문항에서 같은 방식으로 지워진다.",
+   "left": "2017#45",
+   "right": "2018#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       16,
+       18,
+       19
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       19,
+       20
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「보고도 외면했다」는 연민을 느끼고 연주하러 나간 반응(16번)을, 오른쪽 「숨겼다」는 직접 알린 행동(19·20번)을 정반대로 서술했다"
+    }
+   ],
+   "shared_conditions": [
+    "인물의 행동·반응을 원문 문장과 한 줄씩 대 보면 반대로 바뀐 선지가 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정반대로 바꾼 대상이 왼쪽은 감정에 따른 반응, 오른쪽은 알림이라는 행동이라 서로 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "21eacc446f42d377",
+     "inquiry_hash": "d125ef3210efb143",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "651687f4c389ea1e",
+     "inquiry_hash": "c744895237937123",
+     "analysis_version": 5
+    }
+   }
+  },
   "2018#18~M2609#18": {
    "kind": "same_structure",
    "focus": "두 목적 오답(유의 사항 안내, 강사 섭외)은 1번 문장이 밝히는 발신자(교사, 강사 본인)의 처지와 맞지 않는 행동을 발신자에게 붙여 지워진다.",
@@ -12545,6 +13049,56 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "2018#24~2021#25": {
+   "kind": "same_structure",
+   "focus": "두 시점에 걸친 진술은 시점마다 값을 따로 대 보아 모두 맞아야 일치하고, 그렇게 확인하면 두 문항에서 같은 방식으로 성립한다.",
+   "left": "2018#24",
+   "right": "2021#25",
+   "types": {
+    "left": "R-CHART",
+    "right": "R-CHART"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「네 종류 모두 증가」와 오른쪽 「각 나라 2019년이 2012년보다 큼」은 모든 항목의 두 해 값을 대는 전칭 진술이고 둘 다 성립한다"
+    }
+   ],
+   "shared_conditions": [
+    "두 시점을 걸친 진술은 시점마다 값을 따로 대 본다",
+    "모든 시점에서 맞으면 도표와 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정답 선지는 왼쪽이 배수(「두 배」) 오류, 오른쪽이 기준값(5.0% 미만) 오류로 서로 달라 이 비교에서 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "182fbbc08980487a",
+     "inquiry_hash": "0d6997d34d39fa2a",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "df170c98e240927c",
+     "inquiry_hash": "75fcdd4e2afc3fed",
+     "analysis_version": 5
     }
    }
   },
@@ -14125,6 +14679,58 @@
     }
    }
   },
+  "2018#45~2026#45": {
+   "kind": "same_structure",
+   "focus": "인물의 행동이나 태도를 원문과 정반대로 서술한 선지는 해당 문장을 대 보면 두 문항에서 같은 방식으로 지워진다.",
+   "left": "2018#45",
+   "right": "2026#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       19,
+       20
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       26,
+       27,
+       32
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「숨겼다」는 직접 알린 행동(19·20번)을, 오른쪽 「처음부터 환영했다」는 거절로 시작한 반응(26번)을 정반대로 서술했다"
+    }
+   ],
+   "shared_conditions": [
+    "인물의 행동·태도를 원문 문장과 한 줄씩 대 보면 반대로 바뀐 선지가 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정반대로 바꾼 방식이 왼쪽은 행동(숨김과 알림), 오른쪽은 태도(환영과 거절)로 조금 다르다. 이 비교는 그 차이를 판정 조건으로 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "651687f4c389ea1e",
+     "inquiry_hash": "c744895237937123",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "ac4a9343a8650153",
+     "inquiry_hash": "9bf87919d5014797",
+     "analysis_version": 4
+    }
+   }
+  },
   "2019#18~M2609#18": {
    "kind": "same_structure",
    "focus": "두 목적 오답 모두 부수 문장의 낱말(일정 / 열의·관심)을 빌려 오지만, 핵심 문장의 화행(알려 달라는 요청 / 결정 통보)과 방향이 반대라 지워진다.",
@@ -15146,6 +15752,107 @@
     "right": {
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2019#25~M2506#25": {
+   "kind": "same_structure",
+   "focus": "선지 안의 앞 절 수치가 도표와 맞아도 뒤에 붙은 비교의 방향이 반대면, 값을 읽어 비교하면 두 문항에서 같은 방식으로 틀린 선지가 드러난다.",
+   "left": "2019#25",
+   "right": "M2506#25",
+   "types": {
+    "left": "R-CHART",
+    "right": "R-CHART"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "두 선지 모두 앞 절의 수치(왼쪽 20배 이상, 오른쪽 Mexico 남성 41%)는 맞지만, 뒤에 붙은 비교(왼쪽 인도가 중국보다 위, 오른쪽 미국보다 작음)는 값을 대면 반대라 틀린다"
+    }
+   ],
+   "shared_conditions": [
+    "한 선지 안의 앞 절이 맞아도 뒤 절의 비교 방향까지 값으로 대 본다",
+    "값을 읽어 비교 방향을 확인하면 어긋난 절이 드러난다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 표, 오른쪽은 막대 도표라 값을 읽는 방식이 다르다. 이 비교는 앞 절은 맞고 뒤 비교만 반대인 두 부분 진술을 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "c8952c724f54e7df",
+     "inquiry_hash": "58cb8b9de6857634",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "48bc616d5609b2f7",
+     "inquiry_hash": "7aaa1b65ac92b326",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2019#26~M2409#26": {
+   "kind": "same_structure",
+   "focus": "원문의 동일·지속 표현을 반대 의미 어구로 치환한 선지는 해당 문장과 대어 보면 불일치로 지워진다.",
+   "left": "2019#26",
+   "right": "M2409#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「다른 제목으로」는 of the same name 을, 오른쪽 「활동을 중단」은 continued to perform 을 각각 반대 의미 어구로 바꾼 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "선지의 핵심 서술어를 원문 해당 문장의 서술어와 대어 방향이 반대인지 본다",
+    "반대 의미로 치환된 선지는 원문과 어긋나므로 불일치 선지다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 동일성(제목), 오른쪽은 활동의 지속 여부가 바뀐 것이라 대조하는 어휘 종류가 다르다. 오른쪽 선지는 「글쓰기에 매진」을 덧붙였지만 판정은 연주 중단 여부로 갈린다.",
+   "binding": {
+    "left": {
+     "units_hash": "747657addd869483",
+     "inquiry_hash": "cde0f293fb804fb0",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "0a4a92c236c236c2",
+     "inquiry_hash": "4d01767738f7ab41",
      "analysis_version": 4
     }
    }
@@ -17679,6 +18386,55 @@
     }
    }
   },
+  "2020#25~M2506#25": {
+   "kind": "same_structure",
+   "focus": "두 값의 차이를 직접 계산해 확인하는 선지는 두 문항에서 같은 방식으로 성립한다.",
+   "left": "2020#25",
+   "right": "M2506#25",
+   "types": {
+    "left": "R-CHART",
+    "right": "R-CHART"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 「11%p 높다」와 오른쪽 「격차가 Germany 에서 더 크다」는 두 값의 차이를 직접 계산해 확인하는 진술이고 계산하면 둘 다 성립한다"
+    }
+   ],
+   "shared_conditions": [
+    "도표에서 두 값을 읽고 차이를 계산해 확인한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 정답은 각각 차이값 오류(20%p)와 비교 방향 오류(Mexico 가 미국보다 작다)로 달라서 정답 선지는 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ebf07e43a10ab351",
+     "inquiry_hash": "21767b0088a4af5e",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "48bc616d5609b2f7",
+     "inquiry_hash": "7aaa1b65ac92b326",
+     "analysis_version": 5
+    }
+   }
+  },
   "2020#27~M2106#28": {
    "kind": "contrast",
    "focus": "선지의 「~만」이 원문의 only 로 뒷받침되면 맞고, 원문이 or 로 다른 수단을 열어 두면 같은 「만」이 틀린다.",
@@ -18217,6 +18973,63 @@
      "units_hash": "b90af64f5a73a45d",
      "inquiry_hash": "97183c7724aa0704",
      "analysis_version": 4
+    }
+   }
+  },
+  "2020#29~2023#29": {
+   "kind": "contrast",
+   "focus": "명사 뒤 분사는 그 명사가 동작의 주체인지 대상인지에 따라 능동·수동이 갈린다.",
+   "left": "2020#29",
+   "right": "2023#29",
+   "types": {
+    "left": "R-GRAMMAR",
+    "right": "R-GRAMMAR"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 inhabited 는 creatures 가 their world 에 사는 주체라 능동 inhabiting 이어야 해 틀리고, 오른쪽 associated 는 meanings 가 연관되는 대상이라 수동이 맞다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "꾸미는 명사가 동작의 주체인지 대상인지가 분사의 능동·수동을 가른다",
+     "left_sentences": [
+      5
+     ],
+     "right_sentences": [
+      5
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "정답 선지는 왼쪽이 분사 형태, 오른쪽이 재귀대명사 오류라 서로 다르다. 이 비교는 오른쪽의 정상 분사 선지와 왼쪽의 틀린 분사 선지만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "569f6e99d3170ce5",
+     "inquiry_hash": "d94eba28cb13a7f3",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "026b6ce005f0553e",
+     "inquiry_hash": "9c0735be63f2ff93",
+     "analysis_version": 5
     }
    }
   },
@@ -23324,6 +24137,63 @@
     }
    }
   },
+  "2022#25~2024#25": {
+   "kind": "contrast",
+   "focus": "앞 절이 맞는 진술에 다른 시점·대상으로 판단을 이어 붙인 선지는 이어 붙인 쪽의 값까지 대 보아야 판정된다.",
+   "left": "2022#25",
+   "right": "2024#25",
+   "types": {
+    "left": "R-CHART",
+    "right": "R-CHART"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 「2015년에도 그랬다」는 이어 붙인 판단이 2015년 값과 맞아 성립하고, 오른쪽 「일본도 같다」는 앞 절이 맞아도 일본 값(6→11)에서 반대라 틀린다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "이어 붙인 판단이 옮겨 간 시점·대상의 값과 맞는지가 판정을 가른다",
+     "left_sentences": [
+      6
+     ],
+     "right_sentences": [
+      5
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "왼쪽은 같은 대상의 다른 시점, 오른쪽은 다른 나라로 옮겨 붙인 판단이라 이어 붙인 방향이 다르다. 두 정답(불변 진술 오류, 일본 옮김 오류)은 이 비교에서 짝짓지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "420d834c54bb36d3",
+     "inquiry_hash": "67255cc25582303b",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "7a6f1308b36344f6",
+     "inquiry_hash": "b8808dc266baaa69",
+     "analysis_version": 5
+    }
+   }
+  },
   "2022#27~2023#28": {
    "kind": "contrast",
    "focus": "선지의 「전원·모든」이 원문의 범위와 같은 폭이면 맞고, 원문 한정어를 넘으면 틀린다.",
@@ -25145,6 +26015,57 @@
     }
    }
   },
+  "2023#26~M2106#26": {
+   "kind": "same_structure",
+   "focus": "평판·평가를 적은 문장의 평가어를 선지가 반의어로 바꾸면 그 문장과 극성이 어긋나 지워지며, 두 문항에서 같은 방식이다.",
+   "left": "2023#26",
+   "right": "M2106#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 「번역하기 쉽다고 알려져」는 8번 문장의 difficult 를, 오른쪽 「매우 인정받았다」는 7번 문장의 poorly received 를 반대 평가로 바꾼 것으로, 둘 다 평가어의 극성만 뒤집었다"
+    }
+   ],
+   "shared_conditions": [
+    "선지의 평가어를 해당 문장의 평가어와 대어 극성이 같은지 본다",
+    "Although·However 가 이끄는 문장에서는 대비 표지 뒤가 아니라 평가를 적은 쪽을 근거로 삼는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 알려진 평판이 Although 절 안에, 오른쪽은 평가가 However 뒤 별도 문장에 있다. 오른쪽 선지는 「매우」까지 덧붙어 있어 정도어 판단은 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "c9032d9505a33500",
+     "inquiry_hash": "89b819e0737041be",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "7e89805aad28ddcd",
+     "inquiry_hash": "6f25bbbce2a43046",
+     "analysis_version": 4
+    }
+   }
+  },
   "2023#27~2026#28": {
    "kind": "same_structure",
    "focus": "원문의 전칭 범위(every day · All)를 일부 때·일부 대상으로 좁힌 선지는 두 문항에서 같은 방식으로 틀린다.",
@@ -26620,6 +27541,56 @@
     "right": {
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2024#26~M2609#26": {
+   "kind": "same_structure",
+   "focus": "원문에서 앞선 사건과 뒤선 사건의 순서를 선지가 거꾸로 적으면, 해당 문장의 사건 순서와 대어 보면 불일치로 지워진다.",
+   "left": "2024#26",
+   "right": "M2609#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「박사 학위를 받기 전에 Bell Labs에서 일했다」는 학위 뒤 취업(and then)을, 오른쪽 「20년 이상 재직 후 1958년에 퇴임」은 1958년 시작 뒤 재직을 각각 앞뒤를 바꿔 적은 선지다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 적은 사건의 앞뒤를 원문 문장에서 각 사건이 놓인 순서와 직접 대어 본다",
+    "앞뒤가 뒤집힌 선지는 원문과 어긋나므로 불일치 선지다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 and then 으로 이어진 두 사건의 선후, 오른쪽은 한 해(1958)가 시작인지 끝인지의 순서라 순서 표지가 다르다. 두 정답이 지워지는 방식(순서 뒤집기)만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "516b238e2b001f68",
+     "inquiry_hash": "a475d8b2dac67e40",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "a44cd3c7d40b82e2",
+     "inquiry_hash": "fc15e0f59f6a7e15",
      "analysis_version": 4
     }
    }
@@ -32404,6 +33375,56 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "M1809#25~M2506#26": {
+   "kind": "same_structure",
+   "focus": "기준 사건 뒤에 일어났다고 적힌 일을 선지가 그 사건 앞의 시점으로 바꾸면 원문과 어긋나며, 두 문항에서 같은 방식이다.",
+   "left": "M1809#25",
+   "right": "M2506#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「제2차 세계 대전 이전에」는 6번 문장 Shortly after World War Ⅱ 의 after 를 앞 시점으로, 오른쪽 「생전에」는 9번 문장 after his death 의 사후를 생전으로 바꾼 것이다"
+    }
+   ],
+   "shared_conditions": [
+    "기준 사건(전쟁, 죽음)과 선지가 말하는 시점의 앞뒤를 대어 본다",
+    "after 가 적힌 문장의 시점을 선지가 앞쪽으로 바꾸면 불일치다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 기준 사건은 전쟁, 오른쪽은 인물의 죽음이다. 두 선지 모두 시점 어구만 바뀌었고 나머지 정보는 원문과 같다.",
+   "binding": {
+    "left": {
+     "units_hash": "94aa7a981b3db715",
+     "inquiry_hash": "e2f524f335da7e8d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "47eb1a88eeac6845",
+     "inquiry_hash": "6718c71180aaffb5",
+     "analysis_version": 5
     }
    }
   },
@@ -48259,6 +49280,56 @@
     }
    }
   },
+  "M2309#26~M2409#26": {
+   "kind": "same_structure",
+   "focus": "지속을 뜻하는 continued 를 선지가 중단으로 바꾸면 원문과 어긋나며, 두 문항에서 같은 방식으로 지워진다.",
+   "left": "M2309#26",
+   "right": "M2409#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「연구를 중단했다」는 5번 문장 where he continued his work 를, 오른쪽 「피아니스트 활동을 중단하고」는 9번 문장 continued to perform 을 각각 반의어로 바꾼 것이다"
+    }
+   ],
+   "shared_conditions": [
+    "continued 가 말한 활동의 지속을 선지가 중단으로 바꾸면 불일치다",
+    "지속하는 활동과 대상(Stanford 의 연구, 연주)은 문장 안에서 확인된다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 관계절, 오른쪽은 While 절과 주절 구조다. 오른쪽 선지는 「글쓰기에 매진」이라는 덧붙임도 있으나 이 비교는 continued 의 반의어 치환만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "4f38a52d40a61f30",
+     "inquiry_hash": "c4d1497933c8bdfc",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "0a4a92c236c236c2",
+     "inquiry_hash": "4d01767738f7ab41",
+     "analysis_version": 4
+    }
+   }
+  },
   "M2309#28~M2609#28": {
    "kind": "same_structure",
    "focus": "안내문의 한 줄이 명시한 극성(정원 50명 · 참가비 없음)을 반대로 뒤집은 선지가 두 문항에서 그 한 줄로 지워진다.",
@@ -61971,7 +63042,8 @@
    "2014A#27~M2306#29"
   ],
   "2023#29": [
-   "2014A#27~2023#29"
+   "2014A#27~2023#29",
+   "2020#29~2023#29"
   ],
   "M2306#29": [
    "2014A#27~M2306#29"
@@ -62004,6 +63076,7 @@
    "2015#26~2019#27",
    "2015#26~2026#27",
    "2015#26~M2309#27",
+   "2015#26~M2409#27",
    "2015#26~M2609#28",
    "2015#26~M2706#28"
   ],
@@ -62039,10 +63112,12 @@
   ],
   "2015#25": [
    "2014A#32~2015#25",
+   "2015#25~2021#25",
    "2015#25~2024#25"
   ],
   "2022#25": [
-   "2014A#32~2022#25"
+   "2014A#32~2022#25",
+   "2022#25~2024#25"
   ],
   "2025#25": [
    "2014A#32~2025#25"
@@ -62388,6 +63463,12 @@
    "M2606#43~M2609#43",
    "M2609#43~M2706#43"
   ],
+  "2014A#44": [
+   "2014A#44~M2109#44"
+  ],
+  "M2109#44": [
+   "2014A#44~M2109#44"
+  ],
   "2014B#24": [
    "2014B#24~M2609#23"
   ],
@@ -62416,7 +63497,9 @@
   ],
   "2021#25": [
    "2014B#29~2021#25",
+   "2015#25~2021#25",
    "2016#24~2021#25",
+   "2018#24~2021#25",
    "2021#25~M2209#25"
   ],
   "M2306#25": [
@@ -62558,6 +63641,16 @@
   "2014B#43": [
    "2014B#43~M2609#43"
   ],
+  "2014B#44": [
+   "2014B#44~2017#44",
+   "2014B#44~M2506#44"
+  ],
+  "2017#44": [
+   "2014B#44~2017#44"
+  ],
+  "M2506#44": [
+   "2014B#44~M2506#44"
+  ],
   "2014B#45": [
    "2014B#45~2022#45"
   ],
@@ -62653,7 +63746,8 @@
    "2015#23~M2706#24"
   ],
   "2024#25": [
-   "2015#25~2024#25"
+   "2015#25~2024#25",
+   "2022#25~2024#25"
   ],
   "2019#27": [
    "2015#26~2019#27",
@@ -62665,6 +63759,10 @@
   "M2309#27": [
    "2015#26~M2309#27",
    "M2306#28~M2309#27"
+  ],
+  "M2409#27": [
+   "2015#26~M2409#27",
+   "M2209#28~M2409#27"
   ],
   "M2609#28": [
    "2015#26~M2609#28",
@@ -62703,7 +63801,8 @@
    "2016#28~M2606#29"
   ],
   "2020#29": [
-   "2015#28~2020#29"
+   "2015#28~2020#29",
+   "2020#29~2023#29"
   ],
   "M2106#29": [
    "2015#28~M2106#29"
@@ -62908,6 +64007,18 @@
   "M2706#25": [
    "2016#24~M2706#25"
   ],
+  "2016#25": [
+   "2016#25~M2106#26",
+   "2016#25~M2309#26"
+  ],
+  "M2106#26": [
+   "2016#25~M2106#26",
+   "2023#26~M2106#26"
+  ],
+  "M2309#26": [
+   "2016#25~M2309#26",
+   "M2309#26~M2409#26"
+  ],
   "2021#28": [
    "2016#26~2021#28",
    "2021#28~M2506#28"
@@ -63002,7 +64113,11 @@
    "2017#23~M2706#24"
   ],
   "2017#24": [
+   "2017#24~M2406#25",
    "2017#24~M2606#25"
+  ],
+  "M2406#25": [
+   "2017#24~M2406#25"
   ],
   "M2606#25": [
    "2017#24~M2606#25"
@@ -63025,6 +64140,13 @@
   "M2206#27": [
    "2017#27~M2206#27",
    "M2206#27~M2506#28"
+  ],
+  "2017#28": [
+   "2017#28~M2309#29"
+  ],
+  "M2309#29": [
+   "2017#28~M2309#29",
+   "2022#29~M2309#29"
   ],
   "2017#32": [
    "2017#32~M2706#31"
@@ -63065,6 +64187,13 @@
    "2017#43~M2609#43",
    "2017#43~M2706#43"
   ],
+  "2017#45": [
+   "2017#45~2018#45"
+  ],
+  "2018#45": [
+   "2017#45~2018#45",
+   "2018#45~2026#45"
+  ],
   "2018#18": [
    "2018#18~M2609#18"
   ],
@@ -63086,6 +64215,7 @@
    "2018#23~M2706#24"
   ],
   "2018#24": [
+   "2018#24~2021#25",
    "2018#24~2023#25"
   ],
   "2023#25": [
@@ -63168,6 +64298,9 @@
    "2018#43~M2609#43",
    "2018#43~M2706#43"
   ],
+  "2026#45": [
+   "2018#45~2026#45"
+  ],
   "2019#18": [
    "2019#18~M2609#18",
    "2019#18~M2706#18"
@@ -63221,6 +64354,20 @@
   "2019#24": [
    "2019#24~M2609#24",
    "2019#24~M2706#24"
+  ],
+  "2019#25": [
+   "2019#25~M2506#25"
+  ],
+  "M2506#25": [
+   "2019#25~M2506#25",
+   "2020#25~M2506#25"
+  ],
+  "2019#26": [
+   "2019#26~M2409#26"
+  ],
+  "M2409#26": [
+   "2019#26~M2409#26",
+   "M2309#26~M2409#26"
   ],
   "2019#28": [
    "2019#28~2022#27",
@@ -63296,7 +64443,8 @@
    "2020#24~M2706#24"
   ],
   "2020#25": [
-   "2020#25~M2209#25"
+   "2020#25~M2209#25",
+   "2020#25~M2506#25"
   ],
   "M2209#25": [
    "2020#25~M2209#25",
@@ -63504,9 +64652,6 @@
   "2022#29": [
    "2022#29~M2309#29"
   ],
-  "M2309#29": [
-   "2022#29~M2309#29"
-  ],
   "2022#31": [
    "2022#31~M2706#32"
   ],
@@ -63551,6 +64696,9 @@
   ],
   "2023#24": [
    "2023#24~M2706#24"
+  ],
+  "2023#26": [
+   "2023#26~M2106#26"
   ],
   "2023#27": [
    "2023#27~2026#28",
@@ -63602,6 +64750,12 @@
   "2024#24": [
    "2024#24~M2609#24",
    "2024#24~M2706#24"
+  ],
+  "2024#26": [
+   "2024#26~M2609#26"
+  ],
+  "M2609#26": [
+   "2024#26~M2609#26"
   ],
   "M2509#28": [
    "2024#27~M2509#28",
@@ -63769,6 +64923,12 @@
   "M1809#23": [
    "M1809#23~M2609#24",
    "M1809#23~M2706#24"
+  ],
+  "M1809#25": [
+   "M1809#25~M2506#26"
+  ],
+  "M2506#26": [
+   "M1809#25~M2506#26"
   ],
   "M2206#28": [
    "M1809#27~M2206#28",
@@ -64103,9 +65263,6 @@
   "M2209#28": [
    "M2209#28~M2409#27",
    "M2209#28~M2706#28"
-  ],
-  "M2409#27": [
-   "M2209#28~M2409#27"
   ],
   "M2209#31": [
    "M2209#31~M2706#31",

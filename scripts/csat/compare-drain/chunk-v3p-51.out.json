@@ -1,0 +1,119 @@
+{
+  "chunk": "v3p-51",
+  "writer_run": "wr-v3p-51",
+  "pairs": [
+    {
+      "pair_id": "2021#26~2023#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(두 항 중 하나를 부정, 양보절 서술을 반의어로 치환)"
+    },
+    {
+      "pair_id": "2015#24~2022#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(이동 수단 값 교체, did not give up 을 긍정으로 뒤집기)"
+    },
+    {
+      "pair_id": "2016#25~2022#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(위치 관계 반의 치환, 부정어를 뺀 뒤집기)"
+    },
+    {
+      "pair_id": "2017#25~2023#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(공동 집필을 단독으로 한정, 양보절 서술을 반의어로 치환)"
+    },
+    {
+      "pair_id": "2023#26~2026#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(양보절 서술 반의 치환, 시점 표지의 범위를 넓힘)"
+    },
+    {
+      "pair_id": "2024#26~M2706#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(사건 순서 뒤집기, 두 연도 맞바꿈)"
+    },
+    {
+      "pair_id": "2024#26~M2609#26",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2024#26",
+        "units_hash": "516b238e2b001f68",
+        "inquiry_hash": "a475d8b2dac67e40"
+      },
+      "right": {
+        "id": "M2609#26",
+        "units_hash": "a44cd3c7d40b82e2",
+        "inquiry_hash": "fc15e0f59f6a7e15"
+      },
+      "focus": "원문에서 앞선 사건과 뒤선 사건의 순서를 선지가 거꾸로 적으면, 해당 문장의 사건 순서와 대어 보면 불일치로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              8
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 「박사 학위를 받기 전에 Bell Labs에서 일했다」는 학위 뒤 취업(and then)을, 오른쪽 「20년 이상 재직 후 1958년에 퇴임」은 1958년 시작 뒤 재직을 각각 앞뒤를 바꿔 적은 선지다"
+        }
+      ],
+      "shared_conditions": [
+        "선지가 적은 사건의 앞뒤를 원문 문장에서 각 사건이 놓인 순서와 직접 대어 본다",
+        "앞뒤가 뒤집힌 선지는 원문과 어긋나므로 불일치 선지다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 and then 으로 이어진 두 사건의 선후, 오른쪽은 한 해(1958)가 시작인지 끝인지의 순서라 순서 표지가 다르다. 두 정답이 지워지는 방식(순서 뒤집기)만 다룬다."
+    },
+    {
+      "pair_id": "2025#26~M2006#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(사망 시점 수치 교체, or 를 합친 크기로 바꿈)"
+    },
+    {
+      "pair_id": "2025#26~M2209#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(수치 값 교체, 긍정을 부정으로 뒤집기)"
+    },
+    {
+      "pair_id": "2026#26~M2406#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(시점 표지의 범위를 넓힘, 이동 장소를 반대로 치환)"
+    },
+    {
+      "pair_id": "2026#26~M1809#25",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(시점 표지의 범위를 넓힘, 이후를 이전으로 치환)"
+    },
+    {
+      "pair_id": "M1809#25~M2706#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(이후를 이전으로 치환, 두 연도 맞바꿈)"
+    },
+    {
+      "pair_id": "M1809#25~M2406#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(시점 전후 반의 치환, 이동 장소를 반대로 치환하고 내내를 덧붙임)"
+    },
+    {
+      "pair_id": "M2006#26~M2306#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(or 를 합친 크기로 바꿈, 임명과 사임의 선후 뒤집기)"
+    },
+    {
+      "pair_id": "M2006#26~M2106#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(or 를 합친 크기로 바꿈, 평가 방향 반의 치환)"
+    }
+  ]
+}

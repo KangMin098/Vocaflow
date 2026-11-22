@@ -1,0 +1,237 @@
+{
+  "chunk": "v3p-53",
+  "writer_run": "wr-v3p-53",
+  "pairs": [
+    {
+      "pair_id": "2018#25~M2409#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(긍정 서술에 부정어 첨가, 지속 동사 반의어 치환)"
+    },
+    {
+      "pair_id": "M1809#25~M2506#26",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M1809#25",
+        "units_hash": "94aa7a981b3db715",
+        "inquiry_hash": "e2f524f335da7e8d"
+      },
+      "right": {
+        "id": "M2506#26",
+        "units_hash": "47eb1a88eeac6845",
+        "inquiry_hash": "6718c71180aaffb5"
+      },
+      "focus": "기준 사건 뒤에 일어났다고 적힌 일을 선지가 그 사건 앞의 시점으로 바꾸면 원문과 어긋나며, 두 문항에서 같은 방식이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 「제2차 세계 대전 이전에」는 6번 문장 Shortly after World War Ⅱ 의 after 를 앞 시점으로, 오른쪽 「생전에」는 9번 문장 after his death 의 사후를 생전으로 바꾼 것이다"
+        }
+      ],
+      "shared_conditions": [
+        "기준 사건(전쟁, 죽음)과 선지가 말하는 시점의 앞뒤를 대어 본다",
+        "after 가 적힌 문장의 시점을 선지가 앞쪽으로 바꾸면 불일치다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽 기준 사건은 전쟁, 오른쪽은 인물의 죽음이다. 두 선지 모두 시점 어구만 바뀌었고 나머지 정보는 원문과 같다."
+    },
+    {
+      "pair_id": "2025#26~M2506#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(기간 수치 바꿈, 사후를 생전으로 바꾼 시점 치환)"
+    },
+    {
+      "pair_id": "2014B#30~M2509#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(during 을 after 로 바꾼 시점 관계 치환, 사건에 붙은 연도 값 바꿈)"
+    },
+    {
+      "pair_id": "M2306#26~M2509#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(사건 순서 뒤집기, 사건에 붙은 연도 값 바꿈)"
+    },
+    {
+      "pair_id": "M2409#26~M2606#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(지속 동사 반의어 치환, 학위 분야 바꿈)"
+    },
+    {
+      "pair_id": "M2206#26~M2606#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(부정어 첨가, 학위 분야 바꿈)"
+    },
+    {
+      "pair_id": "2022#26~M2609#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(did not give up 의 부정 뒤집기, 재직 시작과 퇴임의 시점 치환)"
+    },
+    {
+      "pair_id": "M2106#26~M2609#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(평가어 반의어 치환, 재직 시작과 퇴임의 시점 치환)"
+    },
+    {
+      "pair_id": "2021#26~M2706#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(활동 범위 좁힘, 쓴 해와 출판한 해의 혼동)"
+    },
+    {
+      "pair_id": "M2109#26~M2706#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(부정어 첨가, 쓴 해와 출판한 해의 혼동)"
+    },
+    {
+      "pair_id": "2014A#44~M2109#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#44",
+        "units_hash": "cba903058b214f97",
+        "inquiry_hash": "b5bf8bf0c1a239ee"
+      },
+      "right": {
+        "id": "M2109#44",
+        "units_hash": "02aaaa46406df174",
+        "inquiry_hash": "2c0bac340e643d7e"
+      },
+      "focus": "같은 성별 인물이 둘일 때 밑줄 대명사는 같은 문장 앞 절에 나온 인물을 받아, 나머지 밑줄과 다른 인물이 된다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              19
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽 6번 문장 (c) she 는 같은 문장 앞 절의 my mom 을, 오른쪽 19번 문장 (d) she 는 등위절로 이어진 앞 절 Grandmother 를 받아 각각 나머지 밑줄의 인물(할머니, Sally)과 다르다"
+        }
+      ],
+      "shared_conditions": [
+        "같은 성별 후보가 둘이면 밑줄 대명사가 든 문장의 앞 절에서 후보를 먼저 찾는다",
+        "단락의 중심 인물이 아니라 같은 문장 앞 절에 나온 인물이 선행사다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽 선행사는 앞 절의 목적어 자리, 오른쪽은 앞 절의 주어 자리라 문장 안 역할은 다르다. 두 문항 모두 정답을 가리는 문장만 대응시켰다."
+    },
+    {
+      "pair_id": "2014A#44~2018#44",
+      "status": "not_applicable",
+      "reason": "정답 대명사를 가리는 규칙이 다르다(앞 절 인물과 내용 연결로 정함, 직접화법 호격으로 화자를 가려 정함)"
+    },
+    {
+      "pair_id": "2014B#44~M2506#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#44",
+        "units_hash": "ef0c6e3578282e6f",
+        "inquiry_hash": "724aa2a040af6d59"
+      },
+      "right": {
+        "id": "M2506#44",
+        "units_hash": "57b4a037c0f192ad",
+        "inquiry_hash": "87eab3311ce34106"
+      },
+      "focus": "밑줄 대명사는 바로 앞 문장의 주어와 서술·전달 동사를 이어 받아, 단락의 중심 인물과 다른 인물을 가리킬 수 있다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              22,
+              23
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              15,
+              17
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 23번 문장 (e) He 는 22번 문장 주어 Dad 를, 오른쪽 17번 문장 (b) he 는 15번 문장 주어 Jeff 를 이어 각각 나머지 밑줄의 인물(할아버지, Garcia)과 다르다"
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 대명사는 바로 앞 문장의 주어와 이어지는 동사(described, said)로 지칭을 정한다",
+        "단락 중심 인물을 기본값으로 두지 않고 앞 문장 주어를 먼저 확인한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 서술 대명사, 오른쪽은 직접 인용의 전달부에 붙은 대명사다. 인용 안 대명사의 지칭은 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#44~2017#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#44",
+        "units_hash": "ef0c6e3578282e6f",
+        "inquiry_hash": "724aa2a040af6d59"
+      },
+      "right": {
+        "id": "2017#44",
+        "units_hash": "21eacc446f42d377",
+        "inquiry_hash": "e0bcfdcca3803fe6"
+      },
+      "focus": "단락에 두 인물이 함께 나올 때 밑줄 대명사는 바로 앞 문장의 주어와 그 행동 내용을 이어 받아 정한다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              22,
+              23
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 23번 문장 (e) He 는 22번 문장 주어 Dad 를, 오른쪽 8번 문장 (b) His 는 7번 문장 주어 Keith 와 그 연주 행동을 이어 각각 나머지 밑줄과 다른 인물을 가리킨다"
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 대명사는 바로 앞 문장의 주어를 이어 받는지 먼저 확인한다",
+        "밑줄 문장의 행동(회상, 연주)을 한 인물이 한 것으로 맞춰 본다"
+      ],
+      "decisive_differences": [],
+      "limitation": "오른쪽은 연주라는 행동 내용이 단서를 더하고, 왼쪽은 연달아 같은 주어가 서는 구조가 단서다. 두 문항 모두 정답을 가리는 문장만 대응시켰다."
+    }
+  ]
+}

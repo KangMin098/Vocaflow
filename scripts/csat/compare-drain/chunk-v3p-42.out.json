@@ -335,64 +335,8 @@
     },
     {
       "pair_id": "2014A#31~2026#28",
-      "status": "ok",
-      "kind": "same_structure",
-      "left": {
-        "id": "2014A#31",
-        "units_hash": "fe1fd40ceaa272ed",
-        "inquiry_hash": "790c403f0f98f653"
-      },
-      "right": {
-        "id": "2026#28",
-        "units_hash": "9feee04dcf54fe88",
-        "inquiry_hash": "3d8d8fb4cfc29dda"
-      },
-      "focus": "원문 값 한 성분을 다른 값으로 바꾼 선지는 틀리고, 원문 줄과 그대로 맞는 선지는 맞는다는 판정이 두 문항에서 같다.",
-      "mappings": [
-        {
-          "left": {
-            "sentences": [
-              3
-            ],
-            "choices": [
-              5
-            ]
-          },
-          "right": {
-            "sentences": [
-              3
-            ],
-            "choices": [
-              3
-            ]
-          },
-          "relation": "왼쪽 「전화로」는 이메일을 다른 수단으로, 오른쪽 「다섯 번」은 Four 를 다른 수로 바꾼 값 치환 선지라 원문과 어긋난다"
-        },
-        {
-          "left": {
-            "sentences": [
-              2
-            ],
-            "choices": [
-              3
-            ]
-          },
-          "right": {
-            "sentences": [
-              4
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "relation": "왼쪽 11월 30일까지 제출과 오른쪽 only online 은 원문 줄과 그대로 맞는다"
-        }
-      ],
-      "shared_conditions": [
-        "원문 줄과 그대로 맞는 선지는 참이고 값 한 성분만 다른 값으로 바꾼 선지는 거짓이다"
-      ],
-      "decisive_differences": [],
-      "limitation": "발문은 왼쪽이 불일치, 오른쪽이 일치를 묻는 방향 차이가 있다. 치환된 값의 종류(수단 대 수량)는 다르며, 이 비교는 값 치환 선지의 판정에 한정된다."
+      "status": "not_applicable",
+      "reason": "값을 바꾼 선지의 종류가 수단(이메일→전화)과 수량(Four→다섯)으로 달라 같은 판정 규칙이 아니고, 원문 줄을 그대로 옮긴 참 선지끼리는 판정 조건이 없다."
     },
     {
       "pair_id": "2015#27~M2506#28",
@@ -439,7 +383,7 @@
     {
       "pair_id": "2015#27~M2006#28",
       "status": "ok",
-      "kind": "same_structure",
+      "kind": "contrast",
       "left": {
         "id": "2015#27",
         "units_hash": "0b8df97d47d8c568",
@@ -450,7 +394,7 @@
         "units_hash": "8a13cfe6a1f799e4",
         "inquiry_hash": "0b4a17a80f7cd767"
       },
-      "focus": "원문 줄의 허용·무료 표지를 그대로 옮긴 선지는 두 문항에서 같은 방식으로 원문과 맞는다.",
+      "focus": "원문 표지를 그대로 옮긴 선지는 맞고 그 표지를 뒤집은 선지는 틀린다.",
       "mappings": [
         {
           "left": {
@@ -463,20 +407,28 @@
           },
           "right": {
             "sentences": [
-              3
+              2
             ],
             "choices": [
-              4
+              1
             ]
           },
-          "relation": "왼쪽 「무료 프로그램」은 FREE program 을, 오른쪽 「사진 편집이 허용되지 않는다」는 No photo editing 을 그대로 옮겨 원문과 맞는다"
+          "relation": "왼쪽 「무료 프로그램」은 FREE program 을 그대로 옮겨 맞고, 오른쪽 「참가비가 있다」는 No Entry Fee 를 뒤집어 틀린다"
         }
       ],
-      "shared_conditions": [
-        "원문 줄의 표지를 그대로 옮긴 선지는 원문과 맞는다"
+      "shared_conditions": [],
+      "decisive_differences": [
+        {
+          "text": "원문의 무료 표지를 그대로 옮겼는지 뒤집었는지가 판정을 가른다",
+          "left_sentences": [
+            2
+          ],
+          "right_sentences": [
+            2
+          ]
+        }
       ],
-      "decisive_differences": [],
-      "limitation": "왼쪽은 불일치를 묻는 발문이라 이 선지가 오답이고 오른쪽은 일치를 묻는 발문이라 정답이다. 이 비교는 원문 표지를 그대로 옮긴 선지에 한정된다."
+      "limitation": "왼쪽은 불일치를 묻는 발문이라 이 선지가 오답이고 오른쪽은 일치를 묻는 발문이라 이 선지도 오답이다. 이 비교는 무료·참가비 표지 하나에 한정된다."
     },
     {
       "pair_id": "2016#27~M2106#28",

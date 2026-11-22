@@ -190,45 +190,8 @@
     },
     {
       "pair_id": "2014A#32~M2306#25",
-      "status": "ok",
-      "kind": "same_structure",
-      "left": {
-        "id": "2014A#32",
-        "units_hash": "bc437ae79fd60393",
-        "inquiry_hash": "f89f9f4a5791b90b"
-      },
-      "right": {
-        "id": "M2306#25",
-        "units_hash": "31955be9afeef835",
-        "inquiry_hash": "44fe638e7dbab8ac"
-      },
-      "focus": "선지에 적힌 수치와 범위는 표·도표의 해당 항목 값과 하나씩 대어 맞는지 확인한다.",
-      "mappings": [
-        {
-          "left": {
-            "sentences": [
-              2
-            ],
-            "choices": [
-              1
-            ]
-          },
-          "right": {
-            "sentences": [
-              4
-            ],
-            "choices": [
-              2
-            ]
-          },
-          "relation": "왼쪽 참여율 29~58%·평균 46%와 오른쪽 Germany 891·884 는 모두 선지에 적힌 수치가 표·도표 판독값과 그대로 맞는다"
-        }
-      ],
-      "shared_conditions": [
-        "선지의 수치는 해당 항목의 판독값과 대어 맞는지 가린다"
-      ],
-      "decisive_differences": [],
-      "limitation": "두 정답(시간이 같다는 주장, 값이 줄었다는 주장)은 오류 방식이 달라 이 비교가 다루지 않는다."
+      "status": "not_applicable",
+      "reason": "남은 대응이 선지 수치가 표·도표 판독값과 그대로 같다는 것뿐이다. 왼쪽 범위·평균 진술과 오른쪽 두 해 값 진술은 확인할 조건이 달라 같은 설계를 보여 주지 않는다."
     },
     {
       "pair_id": "2014A#45~2025#45",
