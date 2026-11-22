@@ -27,10 +27,14 @@ export async function waitTheaterSettled(page: Page, timeout = 30_000): Promise<
 async function leaveContrastTo(page: Page, scene: string): Promise<void> {
   const toggle = page.getByTestId('deeper-toggle')
   // v2 한 바퀴: 「더 깊이」 는 대조 → 기준 → 적용 → 「이 문항에서 얻은 것」 에서만 선다 — 「다음」 단추로 그 자리까지 간다
+  const next = page.getByTestId('loop-next')
+  // 대조가 막 선 직후에는 붙박이 단추가 아직 없다(단계 전환 움직임) — 둘 중 하나가 설 때까지 기다린다
+  await toggle.or(next).first().waitFor({ state: 'visible', timeout: 30_000 }).catch(() => {})
   for (let i = 0; i < 4 && !(await toggle.isVisible().catch(() => false)); i++) {
-    const next = page.getByTestId('loop-next')
     if (!(await next.isVisible().catch(() => false))) break
+    const was = await next.getAttribute('data-next').catch(() => null)
     await next.click()
+    await expect.poll(async () => (await toggle.isVisible().catch(() => false)) || (await next.getAttribute('data-next').catch(() => null)) !== was, { timeout: 15_000 }).toBe(true)
   }
   if (!(await toggle.isVisible().catch(() => false))) return
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
@@ -39,6 +43,14 @@ async function leaveContrastTo(page: Page, scene: string): Promise<void> {
     // 더 깊이 목록에 없는 장면(옛 별칭 explain 등) — 공개된 뒤라 같은 주소를 다시 열면 옛 흐름으로 그 장면에 선다
     await page.reload({ waitUntil: 'domcontentloaded' })
     await waitTheaterSettled(page)
+    // v2: 다시 열면 「해설 다시 보기」 · 「내 판단과 대조 다시 보기」 문이 선다 — 열고 나서 도크의 그 장면으로
+    const reopen = page.getByTestId('judge-skipped-open').or(page.getByTestId('judge-prior-open')).first()
+    if (await reopen.isVisible().catch(() => false)) {
+      await reopen.click()
+      await expect(reopen).toHaveCount(0, { timeout: 30_000 })
+    }
+    const dockTarget = page.locator(`[data-testid="dock-scene"][data-scene="${scene}"]`).first()
+    if (await dockTarget.isVisible().catch(() => false)) await dockTarget.click()
     return
   }
   await target.click()
@@ -67,8 +79,16 @@ export async function passJudge(page: Page, scene?: string): Promise<boolean> {
         : null
   if (opener) {
     await opener.click()
-    await expect(page.getByTestId('pane-contrast')).toBeVisible({ timeout: 60_000 })
-    if (scene !== undefined) await leaveContrastTo(page, scene)
+    // 「바로 해설 보기」 는 대조로 가거나(판단 장면) 주소의 장면(예: task)으로 바로 선다 — 둘 중 하나를 기다린다
+    const contrast = page.getByTestId('pane-contrast')
+    await expect(contrast.or(page.getByTestId('inquiry-dock')).first()).toBeVisible({ timeout: 60_000 })
+    await expect(opener).toHaveCount(0, { timeout: 30_000 })
+    if (scene === undefined) return true
+    if (await contrast.isVisible().catch(() => false)) await leaveContrastTo(page, scene)
+    else {
+      const target = page.locator(`[data-testid="inquiry-dock"] [data-scene="${scene}"]`).first()
+      if ((await target.count()) > 0 && !page.url().includes(`scene=${scene}`)) await target.click()
+    }
     return true
   }
   if (scene === undefined) return false

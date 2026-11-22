@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { passJudge, reachLoopNav } from './utils/judge-first'
+import { passJudge, reachLoopNav, waitTheaterSettled } from './utils/judge-first'
 import { loginFresh } from './utils/fresh-account'
 
 const SHOTS = path.resolve('test-results-csat-learner/item-finder')
@@ -607,39 +607,24 @@ test('9. 열고 닫기 반복 · 뒤로/앞으로 — history 한 칸 · 역이�
 })
 
 // ── 10. 문항 왕복 뒤 복원(프레임 W3 통합) — 2번(취소 보존)과 다른 사례 ─────────────────
-test('10. 다른 문항 → 찾기 전 문항으로 · 브라우저 뒤로 — 장면 · 근거 · 판 스크롤 · 학습 정리 복원', async ({ page }) => {
+test('10. 다른 문항 → 찾기 전 문항으로 · 브라우저 뒤로 — 원래 문항 · 공개 상태 · 학습 정리 복원(v2)', async ({ page }) => {
+  // v2 한 바퀴: 2026#34 판단은 대화형 대조(옛 선택지 표 · v3-evidence 없음)이고, 문항 머리의 「기출 찾기」 · 「찾기 전 문항으로」 는
+  // 「이 문항에서 얻은 것」 에만 선다(2차 ④). 그래서 복원 대상은 「원래 문항 주소 · 공개된 상태(판단 단계로 돌아가지 않음) · 학습 정리」 다.
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
-  // scene=explain 옛 주소 → 학습 정리(T-0091 — 쓰는 초안이 없다)
   await page.goto('/csat/item/2026-34?scene=explain', { waitUntil: 'domcontentloaded' })
-  await passJudge(page, 'explain')
-  await expect(page.getByTestId('learning-summary')).toBeVisible({ timeout: 120_000 })
-  // 문항 성립 장면에서 근거 하나 고르고 판을 내린다
-  await page.locator('[data-testid="dock-scene"][data-scene="judgment"]').click()
-  await page.locator('button[data-choice="3"]').first().click()
-  const ev = page.locator('[data-testid="v3-evidence"][data-key="choice-3"]')
-  await ev.click()
-  await expect(ev).toHaveAttribute('aria-pressed', 'true')
-  const pane = page.locator('[data-testid="pane-explain"] [class*="blockPane"]')
-  const scrolled = await pane.evaluate((el) => {
-    el.scrollTop = Math.min(160, el.scrollHeight - el.clientHeight)
-    return Math.round(el.scrollTop)
-  })
+  await theaterReady(page)
   const origin = page.url()
   const target = await otherItem(page, '2026#34')
 
   const checkRestored = async (how: string) => {
-    await theaterReady(page)
-    expect(new URL(page.url()).searchParams.get('scene'), how).toBe('judgment')
-    await expect(page.locator('[data-testid="v3-evidence"][data-key="choice-3"]'), `${how} 근거`).toHaveAttribute('aria-pressed', 'true', { timeout: 30_000 })
-    await expect(page.getByTestId('map-chosen-evidence'), `${how} 지도 강조`).toBeVisible()
-    if (scrolled > 0) {
-      await expect.poll(() => page.locator('[data-testid="pane-explain"] [class*="blockPane"]').evaluate((el) => Math.round(el.scrollTop)), { message: `${how} 판 스크롤` }).toBeGreaterThanOrEqual(scrolled - 4)
-    }
-    await page.locator('[data-testid="dock-scene"][data-scene="explain"]').click()
-    await expect(page.getByTestId('learning-summary'), `${how} 학습 정리`).toBeVisible()
-    await expect(page.getByTestId('learning-summary').locator('textarea'), `${how} 서술 입력 없음`).toHaveCount(0)
-    await page.locator('[data-testid="dock-scene"][data-scene="judgment"]').click()
+    await page.waitForURL((u) => u.pathname === '/csat/item/2026-34', { timeout: 120_000 })
+    await waitTheaterSettled(page)
+    // 이미 공개한 문항 — 처음 판단 단계(judge-first 의 「바로 해설 보기」)로 되돌아가지 않는다
+    await expect(page.getByTestId('judge-skip'), `${how} 판단 단계 재진입 없음`).toHaveCount(0)
+    await reachLoopNav(page)
+    await expect(page.getByTestId('item-finder-open-btn'), `${how} 얻은 것 · 기출 찾기`).toBeVisible({ timeout: 60_000 })
+    await expect(page.getByTestId('map-chosen-evidence'), `${how} 다른 문항 근거 넘어오지 않음`).toHaveCount(0)
   }
 
   // (a) 기출 찾기 → 다른 문항 → 「찾기 전 문항으로」
@@ -650,12 +635,10 @@ test('10. 다른 문항 → 찾기 전 문항으로 · 브라우저 뒤로 — �
   await page.getByTestId('item-finder-open').click()
   await page.waitForURL((u) => u.pathname === `/csat/item/${target.slug}`, { timeout: 120_000 })
   await theaterReady(page)
-  // 다른 문항에는 원래 문항의 초안 · 근거가 넘어오지 않는다
   await expect(page.getByTestId('map-chosen-evidence')).toHaveCount(0)
   await page.getByTestId('item-finder-back').click()
-  await page.waitForURL((u) => u.pathname === '/csat/item/2026-34', { timeout: 120_000 })
-  expect(new URL(page.url()).searchParams.get('scene')).toBe('judgment')
   await checkRestored('찾기 전 문항으로')
+  expect(new URL(page.url()).searchParams.get('scene')).toBe(new URL(origin).searchParams.get('scene'))
 
   // (b) 다시 다른 문항 → 브라우저 뒤로
   await page.getByTestId('item-finder-open-btn').click()
@@ -666,8 +649,7 @@ test('10. 다른 문항 → 찾기 전 문항으로 · 브라우저 뒤로 — �
   await page.waitForURL((u) => u.pathname === `/csat/item/${target.slug}`, { timeout: 120_000 })
   await theaterReady(page)
   await page.goBack()
-  await page.waitForURL((u) => u.pathname === '/csat/item/2026-34', { timeout: 120_000 })
   await checkRestored('브라우저 뒤로')
-  evidence.roundTrip = { origin: new URL(origin).search, scrolled }
+  evidence.roundTrip = { origin: new URL(origin).search }
   saveEvidence()
 })
