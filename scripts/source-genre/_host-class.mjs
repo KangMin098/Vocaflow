@@ -54,10 +54,14 @@ const isPdf = (url) => /.pdf($|[?#])/i.test(url)
 /** 책 종류 — 전권 파일이 출판사 · 공인 OA 플랫폼 밖에 있으면 무단 사본으로 본다. */
 export const BOOK_KINDS = ['trade_nonfiction', 'university_textbook', 'academic_monograph']
 /** 전권 파일 주소 꼴 — .pdf · .epub · 저장소 내려받기 경로(bitstream · download · files/… · getfile). */
-export const isWholeFileUrl = (url) => isPdf(url) || /\.epub($|[?#])/i.test(url) || /\/(bitstream|download|downloads|getfile|files)\//i.test(new URL(url).pathname)
+export const isWholeFileUrl = (url) => isPdf(url) || /\.epub($|[?#])/i.test(url) || /\/(bitstream|bitstreams|download|downloads|getfile|files)\//i.test(new URL(url).pathname) || /\/download$/i.test(new URL(url).pathname)
 
 // 남의 파일을 긁어 둔 캐시 사본 — 책이면 저장소로 보지 않는다.
 const CACHE_COPY = ['citeseerx.ist.psu.edu']
+// 책 전권을 모아 둔 도서관 · 모음 호스트 — 책이면 어느 주소든 막는다(기관 호스트 예외 없음).
+const BOOK_DUMP = ['ndl.ethernet.edu.et']
+// 개인 교수 · 저자 페이지 꼴(users.* 호스트 · ~user · /people/ 경로).
+const isPersonalPage = (host, url) => /^users\./.test(host) || /\/(~[^/]+|people)\//i.test(new URL(url).pathname)
 const endsWith = (host, list) => list.find((d) => host === d || host.endsWith(`.${d}`))
 
 export const hostOf = (url) => {
@@ -73,7 +77,10 @@ export function classifyHost(url, kind, sourceKind = null) {
   let d
   if ((d = endsWith(host, UNOFFICIAL))) return { host, host_class: 'unofficial_copy', rule: `host:${d}` }
   if ((d = endsWith(host, OFFICIAL))) return { host, host_class: 'official_preview', rule: `host:${d}` }
+  if (BOOK_KINDS.includes(sourceKind) && endsWith(host, BOOK_DUMP)) return { host, host_class: 'unofficial_copy', rule: `book_dump_host:${sourceKind}` }
   if (BOOK_KINDS.includes(sourceKind) && isWholeFileUrl(url)) {
+    // 개인 교수 페이지의 전권: 교양서 · 교재는 아래에서 막고 학술 단행본만 확인 필요
+    if (sourceKind === 'academic_monograph' && isPersonalPage(host, url)) return { host, host_class: 'author_or_institution', needs_review: true, rule: 'book_file_personal_review:academic_monograph' }
     // 학술 단행본은 대학 저장소에 저자 원고(green OA · 장 단위)를 흔히 둔다 → 막지 않고 확인 필요. citeseerx(캐시 사본)는 저장소가 아니다.
     if (sourceKind === 'academic_monograph' && !endsWith(host, CACHE_COPY) && INSTITUTION_PATTERN.test(host)) {
       return { host, host_class: 'author_or_institution', needs_review: true, rule: 'book_file_repo_review:academic_monograph' }

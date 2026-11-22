@@ -45,6 +45,20 @@ test('책 종류 가드 — 출판사 · 공인 OA 플랫폼(OAPEN · DOAB)은 �
   assert.equal(classifyHost('https://www.example.edu/~author/book.html', '', 'trade_nonfiction').host_class, 'author_or_institution')
 })
 
+test('책 모음 호스트 · DSpace 7 내려받기 · 개인 교수 페이지', () => {
+  assert.equal(classifyHost('https://ndl.ethernet.edu.et/handle/123456789/1', '', 'academic_monograph').rule, 'book_dump_host:academic_monograph')
+  assert.equal(classifyHost('https://ndl.ethernet.edu.et/bitstream/123/1/x.pdf', '', 'trade_nonfiction').host_class, 'unofficial_copy')
+  assert.equal(classifyHost('https://ndl.ethernet.edu.et/bitstream/123/1/x.pdf', '', 'agency_report').host_class, 'author_or_institution')
+  assert.equal(isWholeFileUrl('https://repo.example.org/bitstreams/0a1b-2c3d/download'), true)
+  assert.equal(classifyHost('https://repo.example.org/bitstreams/0a1b-2c3d/download', '', 'university_textbook').host_class, 'unofficial_copy')
+  const metu = 'https://users.metu.edu.tr/someone/Handbook%20of%20Psychology.pdf'
+  assert.equal(classifyHost(metu, '', 'university_textbook').host_class, 'unofficial_copy')
+  assert.equal(classifyHost(metu, '', 'trade_nonfiction').host_class, 'unofficial_copy')
+  assert.equal(classifyHost(metu, '', 'academic_monograph').needs_review, true)
+  assert.equal(classifyHost('https://www.example.com/~prof/book.pdf', '', 'academic_monograph').rule, 'book_file_personal_review:academic_monograph')
+  assert.equal(classifyHost('https://www.example.com/people/prof/book.pdf', '', 'trade_nonfiction').host_class, 'unofficial_copy')
+})
+
 test('urlBlock · originRow — 책 종류가 넘어가 막힘 · public_scope unknown 은 건너뜀', () => {
   const url = 'http://digilib.uinsa.ac.id/12345/1/book.pdf'
   assert.equal(urlBlock(url).blocked, false)
