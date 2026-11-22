@@ -117,9 +117,15 @@ describe('같은 칸 같은 이름의 권(V 21:05)', () => {
     const a = offer(['topic', 'main_point'], { title: '고3 주제 2주' })
     const b = offer(['topic', 'main_point'], { title: '고3 주제 2주' })
     const c = offer(['topic', 'main_point'], { title: '고3 요지 2주' })
-    const shown = offersForCell([b, a, c], K, 'R3-D2')
+    // 받은 차례 = RPC 의 연 차례(edition · created_at · id) — 먼저 연 권(a)이 1권, id 가 앞서도 나중에 연 권(b)은 2권(V 09:15)
+    const late = { ...b, id: '00000000-0000-4000-8000-000000000000' }
+    const shown = offersForCell([a, late, c], K, 'R3-D2')
     expect(shown.map((o) => o.title).sort()).toEqual(['고3 요지 2주', '고3 주제 2주 · 1권', '고3 주제 2주 · 2권'])
     expect(shown.find((o) => o.id === a.id)!.title).toBe('고3 주제 2주 · 1권')
+    expect(shown.find((o) => o.id === late.id)!.title).toBe('고3 주제 2주 · 2권')
+    // 판이 앞서면 판이 먼저
+    const old = offersForCell([a, { ...late, edition: a.edition - 1 }], K, 'R3-D2')
+    expect(old.find((o) => o.id === late.id)!.title).toBe('고3 주제 2주 · 1권')
     expect(a.title).toBe('고3 주제 2주') // 받은 행은 고치지 않는다
   })
   it('shownTitleOf — 저장할 이름도 목록과 같은 번호(V 08:45 · 카드 제목에서 「 · 2권」 이 빠지던 것)', () => {

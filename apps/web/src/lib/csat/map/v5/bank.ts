@@ -219,14 +219,16 @@ const BAND_ORDER = { in: 0, below: 1, above: 2 } as const
  */
 /**
  * 같은 칸에 같은 이름의 권이 둘 이상이면 학습자가 가를 수 있게 이름 끝에 「 · n권」 을 붙인다(V 21:05 — 고1 V2-D3 두 권이 같은 이름).
- * 차례 = 판(edition) 오름차순 · 같으면 id 차례(결정적). 이름이 하나뿐인 권은 그대로. 제자리에서 고친다.
+ * 차례 = 판(edition) 오름차순 · 같으면 받은 차례(RPC 의 created_at 순 = 연 차례 · 결정적). 이름이 하나뿐인 권은 그대로. 제자리에서 고친다.
  */
 export function numberSameTitles<T extends { id: string; title: string; edition: number }>(xs: T[]): T[] {
   const groups = new Map<string, T[]>()
   for (const o of xs) groups.set(o.title, [...(groups.get(o.title) ?? []), o])
   for (const g of groups.values()) {
     if (g.length < 2) continue
-    ;[...g].sort((a, b) => a.edition - b.edition || (a.id < b.id ? -1 : 1)).forEach((o, i) => { o.title = `${o.title} · ${i + 1}권` })
+    // 판이 같으면 받은 차례 = 연 차례(bank_products_for 가 edition · created_at · id 로 정렬해 준다 — V 09:15 · id 차례는 새 권을 1권으로 만들었다)
+    const at = new Map(xs.map((o, i) => [o, i]))
+    ;[...g].sort((a, b) => a.edition - b.edition || at.get(a)! - at.get(b)!).forEach((o, i) => { o.title = `${o.title} · ${i + 1}권` })
   }
   return xs
 }
