@@ -6,6 +6,13 @@
 //               집필(씨앗 → 설계 → 집필 → 되읽기)은 에이전트/Codex 몫이다: e8-orders-r* · e8-continue 에 level · target_type · count 를 넘긴다.
 //   ② --import : 집필 결과(_h/write/out/<무리>/E8_RESULT.json)를 라운드로 더해 progress { done, rounds:[{group, planned, passed, pass_rate}] } 를
 //               admin_set_source_slot_order_status 로 넣는다. 상태 = 멈춤 규칙(DB 가 강제) > done ≥ target_count → done > running.
+// read 주문(kind=read · 원천을 읽어서 채움):
+//   ①' --start --kind read (--id | --next) [--round N] : 주문의 source 에서 원장 판정이 없는 글(권리 사용 가능 · 비보관 · 본문 있음)을
+//               target_count 만큼 id 차례로 골라 work/<무리>/READ_REQUEST.json(= census-export1_1 의 ids_file 꼴 { batch, count, rows:[{id, source_id}] })을 쓴다.
+//               판정(작업 G census 1.1 깊은 읽기 → census-ledger-export → source-ledger-load → 띠 v21 → band-rows-any → ledger-band-load)은 에이전트 몫.
+//               --round N(running 주문의 다음 라운드)은 앞 라운드에서 고른 글을 빼고 고른다(판정 전이어도 겹치지 않게).
+//   ②' --import --id <uuid> --group <무리,…> : 무리 글들의 원장 · 구간 · 띠를 세어 라운드 { planned, judged, passage_spans, passed(그 band in/edge 구간), typed, pass_rate = passed/passage_spans } 로 넣는다.
+//               done = passed 누계(그 띠 안 구간 수). 아직 하나도 적재 안 된 무리는 건너뛴다.
 // 기본은 미리보기(--dry-run) — 쓰려면 --commit. 재실행 안전: 요청 파일은 같은 주문 → 같은 내용 · 이미 넣은 무리는 다시 세지 않는다.
 // DB 는 서비스 역할(기존 로더 _bank.mjs serviceDb)로 RPC 만 부른다. 이 worktree 에 .env.local 이 없으면 cwd 를 main-serving 으로:
 //   cd D:/workspace/Vocaflow-main-serving
@@ -16,8 +23,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { arg, flag, serviceDb, writeJson } from '../textbook/_bank.mjs'
-import { buildWriteRequest, mergeRounds, nextStatus, pickOrder } from './_order.mjs'
+import { arg, flag, readJson, selectIn, serviceDb, writeJson } from '../textbook/_bank.mjs'
+import { AS_TYPE_TO_FIT } from '../source-fit/_fit.mjs'
+import { buildReadRequest, buildWriteRequest, mergeRounds, nextStatus, pickOrder, readGroup, readRound, selectReadCandidates } from './_order.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const E_OUT = arg('e-out') ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_h/write/out'
@@ -40,8 +48,14 @@ async function setStatus(id, status, progress, result) {
 }
 
 if (mode === 'start') {
-  const pick = pickOrder(await orders(), { id: arg('id'), next: flag('next') })
-  if (pick.error) { console.error(`고를 주문 없음: ${pick.error}`); process.exit(pick.error === 'no_queued_write' ? 0 : 2) }
+  const all = await orders()
+  const kind = arg('kind') ?? (arg('id') ? all.find((o) => o.id === arg('id'))?.kind : null) ?? 'write'
+  const round = Number(arg('round') ?? 1)
+  // 다음 라운드(--round > 1)는 running 주문도 받는다(같은 주문의 다음 묶음).
+  const list = round > 1 ? all.map((o) => (o.id === arg('id') && o.status === 'running' ? { ...o, status: 'queued' } : o)) : all
+  const pick = pickOrder(list, { id: arg('id'), next: flag('next'), kind })
+  if (pick.error) { console.error(`고를 주문 없음: ${pick.error}`); process.exit(pick.error.startsWith('no_queued_') ? 0 : 2) }
+  if (kind === 'read') { await startRead(all.find((o) => o.id === pick.order.id), round); process.exit(0) }
   const req = buildWriteRequest(pick.order)
   const file = path.join(ROOT, 'scripts/source-order/work', req.group, 'WRITE_REQUEST.json')
   console.log(JSON.stringify({ mode, commit: COMMIT, request: req, file: path.relative(ROOT, file) }, null, 2))
@@ -58,7 +72,8 @@ if (mode === 'import') {
   if (!id || !groups.length) { console.error('--id <uuid> --group <무리,…> 가 필요하다'); process.exit(2) }
   const order = (await orders()).find((o) => o.id === id)
   if (!order) { console.error('주문 없음'); process.exit(2) }
-  if (order.kind !== 'write' || !['running', 'queued'].includes(order.status)) { console.error(`집행 중인 write 주문이 아니다(${order.kind}/${order.status})`); process.exit(2) }
+  if (!['running', 'queued'].includes(order.status)) { console.error(`집행 중인 주문이 아니다(${order.kind}/${order.status})`); process.exit(2) }
+  if (order.kind === 'read') { await importRead(order, groups); process.exit(0) }
   const results = []
   const missing = []
   for (const g of groups) {
@@ -75,6 +90,75 @@ if (mode === 'import') {
     else {
       await setStatus(id, status, progress, status === 'running' ? null : { finished_by: 'order-run', done: progress.done, target: order.target_count })
       const after = (await orders()).find((o) => o.id === id)
+      console.log(`넣음 — DB 상태 ${after?.status}(멈춤 규칙은 DB 가 강제)`)
+    }
+  } else console.log('미리보기 — 쓰지 않았다(쓰려면 --commit)')
+}
+
+// ── read 주문 ────────────────────────────────────────────────────────────────
+async function readAllArticles(source) {
+  const rows = []
+  for (let last = null; ; ) {
+    let q = db.from('library_articles').select('id, source, source_id, status, copyright_safe_in_kr, display_only, content_hash').eq('source', source).neq('status', 'archived').order('id').limit(1000)
+    if (last) q = q.gt('id', last)
+    const { data, error } = await q
+    if (error) throw new Error(`library_articles: ${error.message}`)
+    rows.push(...data.map((a) => ({ ...a, has_content: Boolean(a.content_hash) })))
+    if (data.length < 1000) break
+    last = data[data.length - 1].id
+  }
+  return rows
+}
+
+async function startRead(order, round) {
+  if (!order.source) { console.error('read 주문에 source 가 없다'); process.exit(2) }
+  const rows = await readAllArticles(order.source)
+  const judged = new Set((await selectIn(db, 'source_ledger', 'id, article_id', 'article_id', rows.map((r) => r.id))).map((l) => l.article_id))
+  // 앞 라운드에서 이미 고른 글(판정 전일 수 있다)은 뺀다.
+  for (let r = 1; r < round; r++) {
+    const f = path.join(ROOT, 'scripts/source-order/work', readGroup(order, r), 'READ_REQUEST.json')
+    if (fs.existsSync(f)) for (const x of readJson(f).rows) judged.add(x.id)
+  }
+  const { picked, dropped } = selectReadCandidates(rows, judged, { source: order.source, count: order.target_count })
+  const req = buildReadRequest(order, picked, round)
+  const file = path.join(ROOT, 'scripts/source-order/work', req.batch, 'READ_REQUEST.json')
+  console.log(JSON.stringify({ mode, kind: 'read', commit: COMMIT, order_id: order.id, group: req.batch, source: order.source, population: rows.length, picked: picked.length, dropped, file: path.relative(ROOT, file) }, null, 2))
+  if (!picked.length) { console.log('고를 글 없음 — 판정이 없는 글이 남지 않았다'); return }
+  if (COMMIT) {
+    writeJson(file, req)
+    const prev = order.progress ?? {}
+    const groups = [...new Set([...(prev.read_groups ?? []), req.batch])]
+    await setStatus(order.id, 'running', { ...prev, read_groups: groups, request_file: path.relative(ROOT, file).split(path.sep).join('/') }, null)
+    console.log(`running · 요청 파일 ${file}`)
+    console.log('다음(에이전트): census-export1_1 에 이 ids 파일로 무리를 더해 깊은 읽기 → census-ledger-export → source-ledger-load → 띠 판정 → band-rows-any → ledger-band-load → --import')
+  } else console.log('미리보기 — 쓰지 않았다(쓰려면 --commit)')
+}
+
+async function importRead(order, groups) {
+  const stats = []
+  const missing = []
+  for (const g of groups) {
+    const f = path.join(ROOT, 'scripts/source-order/work', g, 'READ_REQUEST.json')
+    if (!fs.existsSync(f)) { missing.push(g); continue }
+    const ids = readJson(f).rows.map((r) => r.id)
+    const ledger = await selectIn(db, 'source_ledger', 'id, article_id', 'article_id', ids)
+    const spans = (await selectIn(db, 'source_ledger_span', 'id, ledger_id, passage, span_content_sha256', 'ledger_id', ledger.map((l) => l.id))).filter((s) => s.passage)
+    const sha = new Map(spans.map((s) => [s.id, s.span_content_sha256]))
+    const bands = (await selectIn(db, 'source_ledger_span_band', 'id, span_id, ruler_version, span_content_sha256, exam_band, band_fit, as_type', 'span_id', spans.map((s) => s.id)))
+      .filter((b) => b.ruler_version === 'exam-band-2.1' && b.span_content_sha256 === sha.get(b.span_id) && b.exam_band === order.band && ['in', 'edge'].includes(b.band_fit))
+    stats.push({ group: g, articles: ids.length, judged: new Set(ledger.map((l) => l.article_id)).size, passage_spans: spans.length,
+      band_spans: bands.length, typed_spans: bands.filter((b) => AS_TYPE_TO_FIT[b.as_type] === order.type).length })
+  }
+  const rounds = stats.map(readRound)
+  const notYet = stats.filter((_, i) => !rounds[i]).map((s) => s.group)
+  const { progress, added } = mergeRounds(order.progress, rounds.filter(Boolean))
+  const status = nextStatus(order, progress)
+  console.log(JSON.stringify({ mode, kind: 'read', commit: COMMIT, order_id: order.id, stats, skipped_missing_request: missing, skipped_not_loaded: notYet, added_rounds: added, progress, status }, null, 2))
+  if (COMMIT) {
+    if (!added) console.log('새 라운드 없음 — 쓰지 않았다')
+    else {
+      await setStatus(order.id, status, progress, status === 'running' ? null : { finished_by: 'order-run', done: progress.done, target: order.target_count })
+      const after = (await orders()).find((o) => o.id === order.id)
       console.log(`넣음 — DB 상태 ${after?.status}(멈춤 규칙은 DB 가 강제)`)
     }
   } else console.log('미리보기 — 쓰지 않았다(쓰려면 --commit)')

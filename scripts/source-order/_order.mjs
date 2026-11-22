@@ -7,9 +7,9 @@
 
 export const BAND_LEVEL = Object.freeze({ hak1: 'H1', hak2: 'H2', top: 'H3', below: 'M2' })
 
-/** 주문 고르기 — --id 면 그 주문(write · queued 여야), --next 면 가장 오래된 write · queued. 없으면 { error }. */
-export function pickOrder(orders, { id = null, next = false } = {}) {
-  const writable = (o) => o.kind === 'write' && o.status === 'queued'
+/** 주문 고르기 — --id 면 그 주문(kind · queued 여야), --next 면 가장 오래된 그 kind · queued. 없으면 { error }. */
+export function pickOrder(orders, { id = null, next = false, kind = 'write' } = {}) {
+  const writable = (o) => o.kind === kind && o.status === 'queued'
   if (id) {
     const o = orders.find((x) => x.id === id)
     if (!o) return { error: 'not_found' }
@@ -18,7 +18,7 @@ export function pickOrder(orders, { id = null, next = false } = {}) {
   }
   if (next) {
     const o = [...orders].filter(writable).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)) || String(a.id).localeCompare(String(b.id)))[0]
-    return o ? { order: o } : { error: 'no_queued_write' }
+    return o ? { order: o } : { error: `no_queued_${kind}` }
   }
   return { error: 'need_id_or_next' }
 }
@@ -54,7 +54,8 @@ export function mergeRounds(prev, results) {
     const planned = Number(r.planned) || 0
     const passed = Number(r.passed) || 0
     if (planned <= 0) continue
-    rounds.push({ group: r.group, planned, passed, pass_rate: Math.round((passed / planned) * 1000) / 1000 })
+    // read 라운드는 pass_rate 를 직접 준다(띠 안 비율 · readRound) — 없으면 통과/계획.
+    rounds.push({ ...r, group: r.group, planned, passed, pass_rate: r.pass_rate != null ? Number(r.pass_rate) : Math.round((passed / planned) * 1000) / 1000 })
     seen.add(r.group)
     added++
   }
@@ -75,4 +76,54 @@ export function nextStatus(order, progress) {
   if (shouldStop(order.stop_rule, progress)) return 'stopped'
   if ((progress?.done ?? 0) >= order.target_count) return 'done'
   return 'running'
+}
+
+// ── read 주문(원천을 읽어서 채움) ─────────────────────────────────────────────
+// 판정 길(작업 G census · 원장 1.1): census-export1_1(무리 LIST) → 깊은 읽기 실행 → census-ledger-export → source-ledger-load
+//   → 띠 판정(v21-judge) → _f/long-a/band-rows-any → ledger-band-load. 이 도구는 고를 글 목록(ids 파일)을 만들고, 적재 뒤 수율을 라운드로 되돌린다.
+
+/** 읽기 무리 이름 — 같은 주문 · 같은 라운드 → 같은 이름. */
+export const readGroup = (order, round = 1) => `order-${String(order.id).slice(0, 8)}-r${round}`
+
+/**
+ * 원장에 판정이 없는 글 고르기 — 권리 사용 가능(copyright_safe_in_kr) · 표시 전용 아님 · 본문 있음 · 보관 아님 · 그 원천.
+ *   rows: [{ id, source, source_id, status, copyright_safe_in_kr, display_only, has_content }] · judged: Set(원장에 있는 글 id)
+ * 순서는 id 차례(재실행 안전 — 같은 DB → 같은 목록). 빠진 까닭은 수로 돌려준다.
+ */
+export function selectReadCandidates(rows, judged, { source, count }) {
+  const drop = {}
+  const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
+  const out = []
+  for (const r of [...rows].sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
+    if (out.length >= count) break
+    if (r.source !== source) { no('other_source'); continue }
+    if (r.status === 'archived') { no('archived'); continue }
+    if (judged.has(r.id)) { no('already_judged'); continue }
+    if (r.copyright_safe_in_kr !== true) { no('rights'); continue }
+    if (r.display_only) { no('display_only'); continue }
+    if (!r.has_content) { no('empty_body'); continue }
+    out.push({ id: r.id, source_id: r.source_id })
+  }
+  return { picked: out, dropped: drop }
+}
+
+/** 읽기 요청(ids 파일 꼴 = census-export1_1 의 ids_file: { batch, count, rows:[{id, source_id}] } + 주문 꼬리표). */
+export function buildReadRequest(order, picked, round = 1) {
+  if (!order.source) throw new Error('read 주문에 source 가 없다')
+  return { batch: readGroup(order, round), order_id: order.id, source: order.source, band: order.band, target_type: order.type, count: picked.length, rows: picked }
+}
+
+/**
+ * 읽기 라운드 — 그 무리 글들의 적재 결과로.
+ *   stats: { group, articles(요청 글 수), judged(원장에 든 글), passage_spans, band_spans(그 band · in/edge · 해시 일치), typed_spans(그 중 as_type = 주문 유형) }
+ * pass_rate = band_spans / passage_spans(지문 구간 중 그 띠 안 비율) · 판정이 하나도 없으면 null 라운드(아직 적재 전 — 넣지 않는다).
+ */
+export function readRound(stats) {
+  if (!stats || !(stats.judged > 0)) return null
+  const passage = Number(stats.passage_spans) || 0
+  return {
+    group: stats.group, planned: Number(stats.articles) || 0, judged: stats.judged, passage_spans: passage,
+    passed: Number(stats.band_spans) || 0, typed: Number(stats.typed_spans) || 0,
+    pass_rate: passage > 0 ? Math.round(((Number(stats.band_spans) || 0) / passage) * 1000) / 1000 : 0,
+  }
 }

@@ -42,3 +42,30 @@ test('shouldStop · nextStatus — DB 규칙과 같다(0.5·0.4 → stopped)', (
   assert.equal(nextStatus(o(), { done: 20, rounds: [{ pass_rate: 0.9 }] }), 'done')
   assert.equal(nextStatus(o(), { done: 5, rounds: [{ pass_rate: 0.9 }] }), 'running')
 })
+
+test('read — 후보 고르기: 권리 · 보관 · 판정 · 본문 거름, id 차례, 수만큼', async () => {
+  const { selectReadCandidates } = await import('../_order.mjs')
+  const a = (id, over = {}) => ({ id, source: 'voa', source_id: `voa:${id}`, status: 'ready', copyright_safe_in_kr: true, display_only: false, has_content: true, ...over })
+  const rows = [a('c'), a('a'), a('b', { copyright_safe_in_kr: false }), a('d', { status: 'archived' }), a('e'), a('f', { has_content: false }), a('g', { source: 'plos' })]
+  const r = selectReadCandidates(rows, new Set(['e']), { source: 'voa', count: 5 })
+  assert.deepEqual(r.picked.map((x) => x.id), ['a', 'c'])
+  assert.deepEqual(r.dropped, { rights: 1, archived: 1, already_judged: 1, empty_body: 1, other_source: 1 })
+  assert.equal(selectReadCandidates(rows, new Set(), { source: 'voa', count: 1 }).picked.length, 1)
+})
+
+test('read — 요청 꼴(ids_file) · 라운드 수율 · 멈춤', async () => {
+  const { buildReadRequest, readRound, mergeRounds, nextStatus } = await import('../_order.mjs')
+  const order = o({ kind: 'read', source: 'voa', band: 'hak2', target_count: 30 })
+  const req = buildReadRequest(order, [{ id: 'x', source_id: 'voa:x' }], 2)
+  assert.equal(req.batch, 'order-11111111-r2')
+  assert.equal(req.count, 1)
+  assert.throws(() => buildReadRequest(o({ kind: 'read', source: null }), []))
+  assert.equal(readRound({ group: 'g', articles: 10, judged: 0 }), null)
+  const r1 = readRound({ group: 'g1', articles: 10, judged: 9, passage_spans: 10, band_spans: 5, typed_spans: 1 })
+  assert.equal(r1.pass_rate, 0.5)
+  const r2 = readRound({ group: 'g2', articles: 10, judged: 10, passage_spans: 10, band_spans: 4, typed_spans: 0 })
+  const { progress } = mergeRounds({}, [r1, r2])
+  assert.deepEqual(progress.rounds.map((r) => r.pass_rate), [0.5, 0.4])
+  assert.equal(progress.done, 9)
+  assert.equal(nextStatus(order, progress), 'stopped')
+})
