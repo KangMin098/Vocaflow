@@ -13,7 +13,7 @@ describe('칸별 교재 계획', () => {
       expect(cellBookPlan(b, 'R4-D2')).toBe('neighbor_only')
       expect(cellBookPlan(b, 'E2-D2')).toBe('neighbor_only')
     }
-    expect(CELL_BOOK_PLAN.kice3).toBeUndefined()
+    expect(CELL_BOOK_PLAN.kice3).toEqual({ 'R2-D4': 'neighbor_only', 'S2-D2': 'neighbor_only', 'S2-D4': 'neighbor_only' })
     expect(cellBookPlan('kice3', 'R1-D2')).toBeNull()
     expect(cellBookPlan(null, 'R1-D2')).toBeNull()
     expect(cellBookPlan('g1', 'R3-D1')).toBe('neighbor_only')

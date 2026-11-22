@@ -305,6 +305,8 @@ export function allDoneSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule 
 export const CELL_BOOK_PLAN: Partial<Record<Basis, Partial<Record<CellId, 'none' | 'neighbor_only'>>>> = {
   g1: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only', 'R3-D1': 'neighbor_only' },
   g2: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
+  // 고3 이웃만 — `_f/B_EMPTY_CELLS_20261121.md` §1 8~10행(정확 유형 없음 · 학습자 수요 0 · 11-21 B 결정)
+  kice3: { 'R2-D4': 'neighbor_only', 'S2-D2': 'neighbor_only', 'S2-D4': 'neighbor_only' },
 }
 export const cellBookPlan = (basis: Basis | null | undefined, cell: CellId) => (basis ? CELL_BOOK_PLAN[basis]?.[cell] ?? null : null)
 const BOOK_PLAN_HEAD = {
