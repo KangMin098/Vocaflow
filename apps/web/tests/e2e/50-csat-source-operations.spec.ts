@@ -5,10 +5,15 @@ import AxeBuilder from '@axe-core/playwright'
 for (const width of [390, 1280]) {
   test(`${width}: source queue reaches actual body, reasons and linkage`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 })
-    await page.goto('/admin/csat/sources')
-    const summary = page.getByRole('navigation', { name: '원문 운영 현황' })
+    // 옛 「원문 운영 현황」 요약 내비는 공정 관문·탭 구조로 바뀌었다(75c3f8951 · c8032b3b8).
+    // 같은 큐(반려 원문 · 문항 연결)는 적격 판정 탭 → 「사유 분해와 원문 재검증」 안의 「원문 검토 큐」에 있다.
+    // 주소에 view 가 있으면 「자세히 보기」가 펴진 채로 열린다.
+    await page.goto('/admin/csat/sources?view=eligibility', { timeout: 60000 })
+    const panel = page.locator('#panel-eligibility')
+    await panel.locator('summary', { hasText: '사유 분해와 원문 재검증' }).click()
+    const summary = panel.getByLabel('원문 검토 큐')
     await expect(summary).toBeVisible({ timeout: 30000 })
-    await summary.getByRole('button', { name: /반려 · 문항 연결/ }).click()
+    await summary.getByRole('button', { name: /반려 원문 · 문항 연결/ }).click()
     const list = page.getByRole('list', { name: '개별 원문 목록' })
     await expect(list.locator('li').first()).toBeVisible({ timeout: 30000 })
     await list.locator('button').first().click()

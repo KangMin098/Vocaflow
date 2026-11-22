@@ -50,6 +50,10 @@ export function scanTapTargets(opts: { min: number; minTextWidth: number }): Tap
     if (r0.width === 0 || r0.height === 0) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none') continue;
+    // 시각적으로 숨긴(sr-only) 요소는 화면에 누를 곳이 없다 — 「본문으로 이동」 건너뛰기 링크가
+    // 평소 1×44 로 잡혔다(실측 2026-11-22). 초점을 받으면 `focus:not-sr-only` 로 제 크기가 되므로
+    // 탭 대상이 아니다. 판정은 sr-only 의 정의(absolute + clip 0) 그대로.
+    if (cs.position === 'absolute' && /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(cs.clip)) continue;
 
     // 체크박스·라디오는 감싸는 label 이 탭 대상이다.
     let target: Element = el;

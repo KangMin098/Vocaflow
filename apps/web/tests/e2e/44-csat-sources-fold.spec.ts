@@ -1,15 +1,30 @@
 // apps/web/tests/e2e/44-csat-sources-fold.spec.ts
 import AxeBuilder from '@axe-core/playwright'
 import { test, expect, type Page } from '@playwright/test'
-import inventory from '../../src/lib/textbook/source-inventory-snapshot.json'
 
 const ROUTE = '/admin/csat/sources'
 const SHOTS = 'test-results-csat-learner/sources-redesign'
 async function open(page: Page, suffix = '') {
   const response = await page.goto(ROUTE + suffix)
   expect(response?.status()).toBe(200)
-  await expect(page.getByRole('heading', { name: '원문 적격', exact: true })).toBeVisible()
+  // 07ede105b(교재 공장 여덟 걸음) 뒤로 이 화면의 제목은 걸음 머리띠(StageFrame)의 「글감 모으기」·「글감 고르기」다.
+  // 화면이 섰다는 표지는 제목 문구 대신 원문 관리 탭 목록으로 본다.
+  // c8032b3b8(첫 화면 복잡도 해소) 뒤로 탭·표는 「자세히 보기」 안에 접혀 있다 — 기본 주소면 펴서 연다.
+  const more = page.locator('details').filter({ has: page.locator('summary', { hasText: '자세히 보기' }) })
+  if (!(await more.evaluate((el) => (el as HTMLDetailsElement).open))) await more.locator('summary').first().click()
+  await expect(page.getByRole('tablist', { name: '원문 관리 보기' })).toBeVisible()
 }
+// 236a10f3a 뒤로 원천별 표는 지금 DB 로 다시 센다 — 커밋된 스냅샷(source-inventory-snapshot.json)의 원천 수와 다르다.
+// 행 수는 화면이 스스로 말하는 「N개 원천」 줄과 맞춘다.
+async function shownCount(page: Page) {
+  const line = page.locator('#panel-sources [role=status]').filter({ hasText: /개 원천/ })
+  const [, n] = ((await line.textContent()) ?? '').match(/(\d+)개 원천/) ?? []
+  expect(Number(n)).toBeGreaterThan(0)
+  return Number(n)
+}
+// 각 행에는 원천 이름 단추와 「검토」 단추가 함께 있다 — 상세를 여는 것은 「검토」다.
+const reviewButtons = (page: Page) =>
+  page.locator('#panel-sources tbody').getByRole('button', { name: /검토$/ })
 async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true
@@ -20,13 +35,13 @@ for (const width of [1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 })
     await open(page)
     const rows = page.locator('#panel-sources tbody tr')
-    await expect(rows).toHaveCount(inventory.sources.length)
+    await expect(rows).toHaveCount(await shownCount(page))
     const box = await rows.first().boundingBox()
     expect(box!.y + box!.height).toBeLessThanOrEqual(900)
     console.log(`[sources ${width}] first row bottom ${Math.round(box!.y + box!.height)}px`)
     await noOverflow(page)
     await page.screenshot({ path: `${SHOTS}/after-${width}.png` })
-    await rows.first().getByRole('button').click()
+    await rows.first().getByRole('button', { name: /검토$/ }).click()
     await expect(page.locator('#source-detail-title')).toBeFocused()
     await expect(page.getByRole('link', { name: '원문 검수하기' })).toHaveAttribute(
       'href',
@@ -40,7 +55,7 @@ test('search/filter/sort, empty recovery, URL reload and browser history', async
   await open(page)
   await page.getByRole('searchbox', { name: '원천 검색' }).fill('PLOS')
   await expect(page.locator('#panel-sources tbody tr')).toHaveCount(1)
-  await page.locator('#panel-sources tbody button').click()
+  await reviewButtons(page).click()
   await expect(page).toHaveURL(/source=plos/)
   await page.reload()
   await expect(page.getByRole('searchbox')).toHaveValue('PLOS')
@@ -56,28 +71,27 @@ test('search/filter/sort, empty recovery, URL reload and browser history', async
   await page.getByRole('searchbox').fill('no-matching-source')
   await expect(page.getByText('조건에 맞는 원천이 없습니다')).toBeVisible()
   await page.getByRole('button', { name: '전체 원천 보기' }).click()
-  await expect(page.locator('#panel-sources tbody tr')).toHaveCount(inventory.sources.length)
+  const all = await shownCount(page)
+  await expect(page.locator('#panel-sources tbody tr')).toHaveCount(all)
   await page.getByLabel('확인할 항목', { exact: true }).selectOption('failed')
-  const failed = inventory.sources.filter(
-    (source) =>
-      'failed' in source.byStatus &&
-      typeof source.byStatus.failed === 'number' &&
-      source.byStatus.failed > 0
-  )
-  await expect(page.locator('#panel-sources tbody tr')).toHaveCount(failed.length)
+  await expect(page.locator('#panel-sources [role=status]').filter({ hasText: /개 원천/ })).toContainText('수집·처리 실패')
+  const failed = Number(((await page.locator('#panel-sources [role=status]').filter({ hasText: /개 원천/ }).textContent()) ?? '').match(/(\d+)개 원천/)?.[1])
+  expect(failed).toBeLessThanOrEqual(all)
+  await expect(page.locator('#panel-sources tbody tr')).toHaveCount(failed)
   await page.getByRole('button', { name: '필터 초기화' }).click()
   await page.getByLabel('정렬', { exact: true }).selectOption('total')
-  const most = [...inventory.sources].sort((a, b) => b.total - a.total)[0]
-  await expect(page.locator('#panel-sources tbody tr').first()).toHaveAttribute(
-    'data-source',
-    most.source
+  // 편수 많은 순 — 각 행 머리의 「<id> · N편」 을 읽어 내림차순인지 본다(지금 DB 값이라 원천 이름을 못 박지 않는다)
+  const totals = (await page.locator('#panel-sources tbody th small').allTextContents()).map((t) =>
+    Number((t.match(/([\d,]+)편/)?.[1] ?? '0').replace(/,/g, ''))
   )
+  expect(totals.length).toBeGreaterThan(1)
+  expect(totals).toEqual([...totals].sort((a, b) => b - a))
 })
 test('keyboard tabs and detail close restore focus; references stay reachable', async ({
   page,
 }) => {
   await open(page)
-  const first = page.locator('#panel-sources tbody button').first()
+  const first = reviewButtons(page).first()
   await first.focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('#source-detail-title')).toBeFocused()
@@ -92,7 +106,8 @@ test('keyboard tabs and detail close restore focus; references stay reachable', 
   await page.getByRole('tab', { name: '처리 안내' }).click()
   await expect(page.getByRole('heading', { name: '집계 갱신', exact: true })).toBeVisible()
   await expect(
-    page.locator('#panel-operations code').filter({ hasText: 'source-inventory-scan' })
+    // 236a10f3a 뒤로 원천 재고 갱신은 스캔 명령 대신 지금 DB 함수(「지금 다시 세기」)다 — 스냅샷일 때는 스캔 명령
+    page.locator('#panel-operations code').filter({ hasText: /source-inventory-scan|csat_source_inventory_live/ })
   ).toBeVisible()
 })
 test('390px and dark mode: all views and accessible controls', async ({ page }) => {
@@ -101,7 +116,7 @@ test('390px and dark mode: all views and accessible controls', async ({ page }) 
   await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
   await noOverflow(page)
   await page.screenshot({ path: `${SHOTS}/after-390-dark.png`, fullPage: true })
-  await page.locator('#panel-sources tbody button').first().click()
+  await reviewButtons(page).first().click()
   await noOverflow(page)
   await page.screenshot({ path: `${SHOTS}/detail-390-dark.png` })
   const detailViolations = await new AxeBuilder({ page })

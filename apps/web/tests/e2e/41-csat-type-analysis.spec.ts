@@ -90,7 +90,7 @@ test.describe('기출 유형 분석 — 학습자 표면', () => {
       await expect(page.getByText('이 유형은 아직 분석 중이에요.')).toHaveCount(0);
 
       // 분석 문항 수가 실제 숫자로 찍힌다 (NaN·0 방어)
-      const meta = page.locator('header p').first();
+      const meta = page.locator('header p').filter({ hasText: /기출 \d+문항/ }).first(); // 관리자 셸 사이드바 header p(「연구·기준」)를 피한다
       await expect(meta).toContainText(/기출 \d+문항/);
       await expect(meta).toContainText(/분석 \d+문항/);
 
