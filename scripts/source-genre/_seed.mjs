@@ -70,9 +70,13 @@ export function originRow(raw, run) {
 /** 이어진 낱말의 가장 긴 길이 — 끊김 부호에서 끊는다. */
 export function longestRun(text) {
   let best = 0
+  // 라틴 문자 낱말만 센다 — 한국어 어절 · 그 밖 문자는 끊는 자리(원문 보호 대상은 영어 원문)
   for (const part of str(text).split(/[,;:·•()[\]{}–—/|"“”]+|\s-\s/)) {
-    const n = part.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length
-    if (n > best) best = n
+    let n = 0
+    for (const w of part.split(/\s+/).filter(Boolean)) {
+      if (/^[\p{Script=Latin}\p{N}'’.!?-]*\p{Script=Latin}[\p{Script=Latin}\p{N}'’.!?-]*$/u.test(w)) { n++; if (n > best) best = n }
+      else if (/[\p{L}]/u.test(w)) n = 0
+    }
   }
   return best
 }

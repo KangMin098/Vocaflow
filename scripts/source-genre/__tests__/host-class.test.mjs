@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import { classifyHost, isWholeFileUrl } from '../_host-class.mjs'
-import { bookKey, originRow, planBookOrigins, urlBlock } from '../_seed.mjs'
+import { bookKey, LIMITS, longestRun, originRow, textProblem, planBookOrigins, urlBlock } from '../_seed.mjs'
 
 test('책 종류 가드 — 대학 digilib 에 올린 교양서 전권 PDF 는 증거 종류와 무관하게 무단 사본', () => {
   const url = 'http://digilib.uinsa.ac.id/12345/1/Thinking%20Fast%20and%20Slow.pdf'
@@ -80,6 +80,13 @@ test('planBookOrigins — 기존 원천 잇기 · 새 원천 · 막힘 · 확인
   assert.deepEqual(p.insert.map((x) => x.key), [bookKey(B, ok)])
   assert.equal(p.skip[bookKey(C, 'http://digilib.uinsa.ac.id/1/1/x.pdf')], 'origin_unofficial_url:book_file_off_publisher:trade_nonfiction')
   assert.equal(p.skip[bookKey(D, 'https://kar.kent.ac.uk/1/1/x.pdf')], 'origin_needs_review')
+})
+
+test('원문 꼴 검사 — 라틴 낱말만 센다: 한국어 긴 구 통과 · 영어 8낱말 막힘', () => {
+  assert.equal(textProblem('topic', '대가의 권위에 대한 지나친 숭배가 신진 연구자를 가로막는 문제', LIMITS.topic), null)
+  assert.equal(textProblem('topic', 'the quick brown fox jumps over the lazy dog', LIMITS.topic), 'run8_topic')
+  assert.equal(textProblem('topic', 'quick brown fox jumps over the lazy', LIMITS.topic), null)
+  assert.equal(longestRun('one two three 그리고 four five six seven eight'), 5)
 })
 
 test('urlBlock · originRow — 책 종류가 넘어가 막힘 · public_scope unknown 은 건너뜀', () => {
