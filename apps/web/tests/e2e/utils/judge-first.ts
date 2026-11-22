@@ -44,7 +44,7 @@ async function leaveContrastTo(page: Page, scene: string): Promise<void> {
     await page.reload({ waitUntil: 'domcontentloaded' })
     await waitTheaterSettled(page)
     // v2: 다시 열면 「해설 다시 보기」 · 「내 판단과 대조 다시 보기」 문이 선다 — 열고 나서 도크의 그 장면으로
-    const reopen = page.getByTestId('judge-skipped-open').or(page.getByTestId('judge-prior-open')).first()
+    const reopen = page.getByTestId('judge-skipped-open').or(page.getByTestId('judge-prior-open')).filter({ visible: true }).first()
     if (await reopen.isVisible().catch(() => false)) {
       await reopen.click()
       await expect(reopen).toHaveCount(0, { timeout: 30_000 })
@@ -120,6 +120,14 @@ export async function passJudge(page: Page, scene?: string): Promise<boolean> {
  */
 export async function reachLoopNav(page: Page): Promise<void> {
   await passJudge(page)
+  // 「바로 해설 보기」 가 장면으로 섰으면(대조 없음) 「해설 다시 보기」 문으로 대조를 연다
+  const reopen = page.getByTestId('judge-skipped-open').or(page.getByTestId('judge-prior-open')).filter({ visible: true }).first()
+  // 「여는 중…」 이 끝날 때까지(대조가 서거나 문이 다시 눌릴 수 있게 될 때까지)
+  await expect.poll(async () => (await page.getByTestId('pane-contrast').isVisible().catch(() => false)) || (await reopen.isEnabled().catch(() => false)) || !(await reopen.isVisible().catch(() => false)), { timeout: 60_000 }).toBe(true)
+  if (!(await page.getByTestId('pane-contrast').isVisible().catch(() => false)) && (await reopen.isVisible().catch(() => false))) {
+    await reopen.click()
+    await expect(page.getByTestId('pane-contrast')).toBeVisible({ timeout: 60_000 })
+  }
   const nav = page.getByTestId('after-loop-nav')
   for (let i = 0; i < 4; i++) {
     if (await nav.isVisible().catch(() => false)) return

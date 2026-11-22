@@ -437,7 +437,8 @@ test('6. 대조 아래 다른 기출 찾기(지금 유형) · 비교 쌍을 만�
 test('7. 강의 재생 중 열기 → 멈춤 · 취소 뒤 자동 재개 없음 · 명시적 재개 · 다른 문항은 새 무대', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await login(page)
-  await page.goto('/csat/item/2026-34?scene=task', { waitUntil: 'domcontentloaded' })
+  // 판단 전 task 장면은 경로 선택 창이다(B 9c551551a) — 장면 없이 열어 판단 → 대조 → 얻은 것 경로로 간다
+  await page.goto('/csat/item/2026-34', { waitUntil: 'domcontentloaded' })
   await theaterReady(page)
   // v2 — 한 바퀴 중 강의 도구는 「더 깊이」 를 연 뒤에 서고(2차 ②), 머리의 「더 보기」 안에 접혀 있다
   const deeper = page.getByTestId('deeper-toggle')
