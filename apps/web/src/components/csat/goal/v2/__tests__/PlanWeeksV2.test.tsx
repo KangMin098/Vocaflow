@@ -86,3 +86,14 @@ describe('주 띠 숫자 셋(검수 15:45 가)', () => {
     expect(html).not.toContain('plan-v2-week-cells')
   })
 })
+
+describe('교재 이름 꼬리 떼기(N 16:07)', () => {
+  it('카드 · 넣기 단추의 이름에 「(원장 …)」 이 없다', () => {
+    const v = viewOf()
+    ;(v.lines[0] as { product: { title: string } }).product.title = '빈칸 연습 1(원장 구간)'
+    const offers = { 'R2-D3': [{ id: 'p2', title: '순서 연습(원장 토막)', units: 1, lessonsPerUnit: 6, fit: 'exact', finished: false }] }
+    const html = renderToString(<PlanWeeksV2 view={v} bank={{ offers, week: null, lessons: {} } as never} onPick={() => {}} />)
+    expect(html).not.toContain('원장')
+    expect(html).toContain('「빈칸 연습 1」')
+  })
+})

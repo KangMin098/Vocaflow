@@ -11,7 +11,7 @@ import { toItemSlug } from '@/lib/csat/item-slug'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import type { CellState, CellStatus } from '@/lib/csat/map/v5/cells'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
-import { plain } from '@/lib/csat/map/v5/plain-words'
+import { bookTitle, plain } from '@/lib/csat/map/v5/plain-words'
 import { marginCells, MIN_ITEMS, parseCell, STABLE_MIN_ITEMS, taskOf, tasksOf, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
 
 export type MapTone = 'weak' | 'collecting' | 'stable' | 'none'
@@ -102,7 +102,7 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
             <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="map-v2-detail" data-cell={open}>
               <h3 className="font-semibold">{cellName(open)}{need.has(open) ? ` · ${plain('필요 칸')}` : ''}</h3>
               <p className="mt-1 break-keep" data-testid="map-v2-why">{cellWhy(st)}</p>
-              <p className="mt-1 break-keep" data-testid="map-v2-book">{bank?.failed ? '교재를 지금 불러오지 못했어요.' : book ? `교재: ${book.title}` : '이 자리에 맞는 교재는 아직 없어요 — 앱 밖에서 기출로 연습해요.'}</p>
+              <p className="mt-1 break-keep" data-testid="map-v2-book">{bank?.failed ? '교재를 지금 불러오지 못했어요.' : book ? `교재: ${bookTitle(book.title)}` : '이 자리에 맞는 교재는 아직 없어요 — 앱 밖에서 기출로 연습해요.'}</p>
               {wrong.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2" data-testid="map-v2-wrong">{wrong.map((e) => (
                   <li key={`${e.dxSession}-${e.itemRef}`}><Link className={linkBox} href={`/csat/item/${toItemSlug(e.itemRef)}?dx=${e.dxSession}`} data-testid="map-v2-wrong-item">내 오답 {e.no}번 보기</Link></li>))}</ul>)}

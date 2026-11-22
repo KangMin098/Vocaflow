@@ -1,7 +1,7 @@
 // apps/web/src/lib/csat/map/v5/__tests__/plain-words.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { GLOSS, PLAIN, plain, plainText, V2_GLOSS_LINE } from '../plain-words'
+import { bookTitle, GLOSS, PLAIN, plain, plainText, V2_GLOSS_LINE } from '../plain-words'
 
 describe('쉬운 말 표', () => {
   it('옛말마다 다른 쉬운 말', () => {
@@ -32,6 +32,9 @@ describe('N 15:45 물음 8 남은 말', () => {
   it('찍음 표시 · 평균 난도 · 원장 구간 · BANK_NOTE', () => {
     expect(plainText('찍음 표시를 받지 않은 기록이라 섞였을 수 있어요')).toBe('찍었는지 표시하지 않은 시험 결과라 섞였을 수 있어요')
     expect(plainText('이 칸에 맞춘 것으로 추정한 교재예요(유형의 평균 난도로 맞췄어요). AI 검수만 거쳤어요.')).toBe('이 자리에 맞춘 것으로 추정한 교재예요(이 유형 문제가 보통 얼마나 어려운지로 맞췄어요). AI 가 먼저 살펴본 교재예요.')
-    expect(plainText('흐름 2주(원장 구간)')).toBe('흐름 2주(지문 길이 단계)')
+    expect(plainText('흐름 2주(원장 구간)')).toBe('흐름 2주')
+    expect(plainText('무관한 문장 2주 · 2권째(원장 토막) — 무관한 문장')).toBe('무관한 문장 2주 · 2권째 — 무관한 문장')
+    expect(bookTitle('무관한 문장 2주(원장 구간)')).toBe('무관한 문장 2주')
+    expect(bookTitle('빈칸 연습 1')).toBe('빈칸 연습 1')
   })
 })

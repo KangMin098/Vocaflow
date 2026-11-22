@@ -49,7 +49,9 @@ const SENTENCE_RULES: readonly [RegExp, string][] = [
   [/유형의 평균 난도/g, '이 유형 문제의 보통 난도'],
   [/기준표/g, PLAIN.기준표],
   [/찍음 여부 모름/g, PLAIN['찍음 여부 모름']],
+  [/\s*\(원장[^)]*\)/g, ''],
   [/원장 구간/g, PLAIN['원장 구간']],
+  [/원장 토막/g, PLAIN['원장 구간']],
   [/사람이 아니라 AI 검수만 거쳤어요/g, '사람이 아니라 AI 가 먼저 살펴봤어요'],
   [/AI 검수만 거쳤어요/g, PLAIN['AI 검수만 거쳤어요']],
   [/\(배분\)/g, ''],
@@ -75,3 +77,6 @@ export function plainText(s: string): string {
   for (const [re, to] of SENTENCE_RULES) out = out.replace(re, to)
   return out.split(KEEP).join('빈칸')
 }
+
+/** 교재 이름 — 만든 사람용 꼬리 「(원장 구간)」 「(원장 토막)」 을 뗀다(새 화면에서만 쓴다) */
+export const bookTitle = (title: string): string => title.replace(/\s*\(원장[^)]*\)/g, '').trim()
