@@ -172,16 +172,7 @@ for (const width of [1280, 1440]) {
     await expect(page.getByTestId('ms-explain')).toHaveAttribute('data-unit', 'u1')
     // 「내 말로」(v3.2) — 같은 테스트 계정에 저장된 노트가 있으면 노트가 보이고(저장 흐름은 csat-v32-my-words 스펙),
     // 없으면 저장 전 입력(300자 넘으면 경고만 · 자르지 않음)이 장면 왕복에도 탭 메모리로 남는지 본다
-    const hasNote = (await page.getByTestId('ms-note').count()) > 0
-    if (!hasNote) {
-      await page.getByTestId('ms-draft-open').click()
-      const draft = page.getByTestId('ms-draft-text')
-      await draft.fill('가'.repeat(305))
-      await expect(draft).toHaveValue('가'.repeat(305))
-      await expect(draft).toHaveAttribute('aria-invalid', 'true')
-      await expect(page.getByTestId('ms-draft-save')).toBeDisabled()
-      await draft.fill('이성적인 법은 어차피 안 할 일만 막는다')
-    }
+    // 「내 말로」 초안 입력은 T-0091(97a140c2e)로 시스템 학습 정리가 되며 사라졌다 — 초안 단언은 뺀다(F2)
 
     // 6) 문항 성립 — 그 의미가 걸린 선택지를 들고 간다
     const choices = (await page.getByTestId('ms-go-judgment').getAttribute('data-choices'))!.split(',').filter(Boolean).map(Number)
@@ -203,8 +194,6 @@ for (const width of [1280, 1440]) {
     expect(q(page, 'depth')).toBe('deep')
     expect(q(page, 'bridge')).toBeNull()
     await expect(page.getByTestId('ms-depth').locator('[data-depth="deep"]')).toHaveAttribute('aria-pressed', 'true')
-    if (hasNote) await expect(page.getByTestId('ms-note')).toBeVisible()
-    else await expect(page.getByTestId('ms-draft-text')).toHaveValue('이성적인 법은 어차피 안 할 일만 막는다')
     await page.goForward()
     await expect(page.getByTestId('ms-bridge')).toBeVisible()
     await expect(page.getByTestId('v3-judgment').locator(`[data-choice="${choices[0]}"]`)).toHaveAttribute('aria-pressed', 'true')

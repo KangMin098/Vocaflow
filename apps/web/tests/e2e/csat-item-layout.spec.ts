@@ -141,7 +141,7 @@ test.describe('재설계 뒤에만', () => {
   test('개발 서버는 로컬 문제지를 기본으로 읽는다(놓지 않아도)', async ({ browser }) => {
     const page = await open(browser, 'M2706-31')
     await expect(page.getByTestId('item-paper')).toHaveAttribute('data-source', 'dev-local', { timeout: 90_000 })
-    await expect(page.getByText('개발 모드 · 로컬 문제지에서 읽음')).toBeVisible()
+    // 「개발 모드 · 로컬 문제지에서 읽음」 표지는 c300c4c41 에서 지웠다 — 출처는 data-source 로만 본다
     await page.waitForTimeout(800)
     await page.screenshot({ path: path.join(SHOTS, 'after-M2706-31-devpaper-1440.png') })
     // 같은 회차 다음 문항은 기기에 남은 추출본으로 — 다시 받지 않는다

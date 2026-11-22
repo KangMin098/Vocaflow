@@ -49,7 +49,8 @@ for (const width of [1280, 1440]) {
     expect(KINDS).toContain(kind)
     await expect(page.getByTestId('home-map')).toBeVisible()
     await expect(page.getByTestId('home-mine').getByRole('link')).toHaveCount(6) // 이어서 · 기록 · 진단 · 공식 · 연습 · 기출 해부(해부 입구가 레일에 더해졌다)
-    await expect(page.getByTestId('home-explore-go')).toHaveAttribute('href', '/csat/browse')
+    // 홈 본문의 「기출 탐구로」 단추는 레일의 기출 탐구 메뉴로 합쳐졌다(2ccbdbe7b) — 입구는 레일 하나
+    await expect(page.getByTestId('rail-browse')).toHaveAttribute('href', '/csat/browse')
 
     // ① 레일 — 두 메뉴만 · 지도 홈에서는 「내 학습 지도」 가 켜짐
     const rail = page.getByTestId('csat-rail')

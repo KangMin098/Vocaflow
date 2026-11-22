@@ -178,8 +178,7 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
     await page.getByTestId('ms-depth').locator('[data-depth="deep"]').click()
     await expect(page.getByTestId('ms-depth').locator('[data-depth="deep"]')).toHaveAttribute('aria-pressed', 'true', { timeout: 1000 })
   }).toPass({ timeout: 30_000 })
-  await page.getByTestId('ms-draft-open').click()
-  await page.getByTestId('ms-draft-text').fill('찾기 전 초안 — 남아 있어야 한다')
+  // 「내 설명」 초안 입력은 T-0091(97a140c2e)로 시스템 학습 정리가 되며 사라졌다 — 보존 대상은 의미 · 깊이 · 스크롤
   await page.evaluate(() => window.scrollTo(0, 240))
   const before = { url: page.url(), y: await page.evaluate(() => Math.round(window.scrollY)), unit: await page.getByTestId('ms-explain').getAttribute('data-unit') }
   expect(new URL(before.url).searchParams.get('meaning'), '준비: 의미 u2 가 주소에').toBe('u2')
@@ -211,7 +210,6 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
   expect(page.url()).toBe(before.url)
   await expect(page.getByTestId('ms-explain')).toHaveAttribute('data-unit', before.unit!)
   await expect(page.getByTestId('ms-depth').locator('[data-depth="deep"]')).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByTestId('ms-draft-text')).toHaveValue('찾기 전 초안 — 남아 있어야 한다')
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(before.y)
   expect(await page.locator(paneSel).evaluate((el) => Math.round(el.scrollTop)), '판 스크롤').toBe(paneY)
   // 배경 클릭 · 뒤로가기도 취소
@@ -224,7 +222,6 @@ test('2. 2026#34 원문 이해 상태 · 초안 · 스크롤 — 찾기 취소 �
   await page.goBack()
   await closedClean(page)
   expect(page.url()).toBe(before.url)
-  await expect(page.getByTestId('ms-draft-text')).toHaveValue('찾기 전 초안 — 남아 있어야 한다')
 })
 
 // ── 3. 다른 문항 이동 · 복귀 · 같은 문항 ─────────────────────────────────

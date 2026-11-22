@@ -234,7 +234,9 @@ test('C6 문항 해설에서 이 유형 목록으로 — 막다른 길이 없다
 test('C7 Today 에서 — 기출 이어서 한 줄로 멈춘 자리', async ({ browser }) => {
   const now = Date.now()
   const { page, click, clicks } = await fresh(browser, record({ completed: [{ id: '2026#31', at: now - 3_600_000 }], active: { items: ['2026#31', '2025#31', '2024#31'], index: 1, pairSeen: false, loci: {} }, updatedAt: now }))
-  await page.goto('/hub', { waitUntil: 'networkidle' })
+  // /hub 는 첫 컴파일 · 처방 조회로 networkidle 이 30초를 넘는다(F2 실측) — 문서 로드 뒤 대상 요소를 기다린다
+  await page.goto('/hub', { waitUntil: 'domcontentloaded', timeout: 120_000 })
+  await page.getByTestId('today-csat-continue').waitFor({ state: 'visible', timeout: 90_000 })
   await click('[data-testid="today-csat-continue"]')
   await page.waitForURL(/\/csat\/dissect\?resume=1/)
   report('C7', clicks(), 1)
