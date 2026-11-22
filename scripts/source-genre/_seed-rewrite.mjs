@@ -128,3 +128,29 @@ export function holdingRow({ draft, card, spec, rules, sim, batchId, run, checke
     },
   }
 }
+
+/** 띠 이름 → BANDS.json(작업 G 기출 범위표)의 띠 열쇠. top = 고3 학평 · 모의 · 수능 → 고3 학평(hak3) 열을 자로 쓴다. */
+export const BANDS_KEY = Object.freeze({ hak1: 'hak1', hak2: 'hak2', top: 'hak3' })
+/** 띠 맞춤 보고에 쓰는 축 — G 의 MODEL_KEYS 와 같은 열(길이 · 낱말 수는 유형에 끌려 뺀다 — BANDS.md). */
+export const FIT_AXES = ['sent_mean', 'vl_avg', 'vl_p90', 'hard_ratio', 'clauses_per_sent', 'passive_per_sent', 'nominal_ratio', 'abstract_ratio', 'connective_per100', 'concepts_per_sent']
+
+/**
+ * 측정값 하나하나를 목표 띠의 기출 산문 백분위 [p5, p25, p50, p75, p95] 에 대 본다(보고만 · 거르지 않음).
+ *   축: p25~p75 안 = in · p5~p95 안 = edge · 그 밖 = out(높음 high · 낮음 low).
+ *   글: 축 하나라도 out → out · edge 가 하나라도 → edge · 모두 in → in.
+ */
+export function bandFit(measured, prose, axes = FIT_AXES) {
+  const off = []
+  let worst = 'in'
+  for (const k of axes) {
+    const v = measured?.[k]
+    const p = prose?.[k]
+    if (typeof v !== 'number' || !Array.isArray(p) || p.length < 5) continue
+    const [p5, p25, , p75, p95] = p
+    const fit = v >= p25 && v <= p75 ? 'in' : v >= p5 && v <= p95 ? 'edge' : 'out'
+    if (fit === 'in') continue
+    off.push({ axis: k, value: Math.round(v * 1000) / 1000, fit, dir: v > p75 ? 'high' : 'low', range_p25_p75: [Math.round(p25 * 1000) / 1000, Math.round(p75 * 1000) / 1000] })
+    if (fit === 'out' || worst === 'in') worst = fit === 'out' ? 'out' : worst === 'out' ? 'out' : 'edge'
+  }
+  return { band_fit: worst, off_axes: off }
+}
