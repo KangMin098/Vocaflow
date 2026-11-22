@@ -43,8 +43,9 @@ export const TBP_HELP: HelpRegistry = {
         fields: [
           { label: '아직 판정 안 됨', detail: '서술 방식 · 분야 · 문체 가운데 하나라도 비어 있는 문항 수(csat_item_genre 행이 없거나 열이 null).' },
           { label: '그 밖 n%', detail: '5% 미만 값들을 한데 묶은 몫입니다.' },
+          { label: '기출 원천 종류', detail: '서지(제목)가 확인된 기출 원천(knowledge_csat_origins)을 원천 종류(학술 단행본 · 대학 교재 · 교양 논픽션 · 학술지 · 기관 보고서 · 웹) · 독자 수준 · 공개 · 분야 · 출간 연대로 셉니다. 아래 표는 유형 × 원천 종류(원천 수) — 장문 세트처럼 한 지문이 여러 유형이면 유형마다 한 번씩 셉니다. 「판정 전」은 종류 판정 드레인(scripts/source-genre/origins-export.mjs → origins-import.mjs)이 아직 안 채운 원천입니다. 같은 셈: scripts/source-genre/origins-summary.mjs.' },
         ],
-        cautions: ['읽기만 합니다(DB 함수 admin_csat_genre_baseline · 집계만 반환 · 지문 본문은 나오지 않음). 함수가 아직 없으면 붉은 오류 칸이 뜹니다 — 0 으로 보이지 않습니다.'],
+        cautions: ['「기출 원천 종류」 절은 DB 함수 admin_csat_origin_kinds 를 읽습니다(집계만 · 제목 · 저자 · 기출 문장은 나오지 않음). 함수가 없으면 그 절만 붉은 오류 칸이 뜹니다.', '읽기만 합니다(DB 함수 admin_csat_genre_baseline · 집계만 반환 · 지문 본문은 나오지 않음). 함수가 아직 없으면 붉은 오류 칸이 뜹니다 — 0 으로 보이지 않습니다.'],
       },
       '주문': {
         summary: '자리를 채우는 주문의 대기열입니다 — 종류(읽기 · 집필) · 자리 · 원천 · 편수 · 상태 · 진행(한 편수 / 편수) · 결과. 맨 위 줄은 열린 주문(대기 · 진행 중) 수와 남은 편수입니다. 진행 수는 실행기가 progress.done 에 씁니다.',

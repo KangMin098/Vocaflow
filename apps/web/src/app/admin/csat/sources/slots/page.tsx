@@ -23,6 +23,7 @@ import {
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
 import { genreBaseline, genreTotals, sharesText, type GenreRow } from '@/lib/factory/source-slots/genre'
+import { countsText, originKinds, originLabel, type OriginKindRow } from '@/lib/factory/source-slots/origins'
 import { baselineRatios, BUNDLE_CONFUSION_SAMPLE, BUNDLE_LABEL, genreCell, genreCountsBySlot, type GenreCell } from '@/lib/factory/source-slots/genre-shortfall'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -460,7 +461,50 @@ async function GenreTab({ db }: { db: Db }) {
       {retired.length ? (
         <p className={s.note}>폐지 유형은 표에서 뺐습니다(머리 합에는 듦): {retired.map((r) => `${r.type_id} ${r.items}`).join(' · ')}</p>
       ) : null}
+      <OriginKindsSection db={db} />
     </div>
+  )
+}
+
+/** 기출 원천 종류 — 서지 있는 knowledge_csat_origins 의 원천 종류 · 독자 수준 · 공개 · 분야 · 연대(RPC 집계만). */
+async function OriginKindsSection({ db }: { db: Db }) {
+  const o = await call<OriginKindRow>(db, 'admin_csat_origin_kinds')
+  return (
+    <section aria-labelledby="origin-kinds-h">
+      <h2 id="origin-kinds-h" className={s.note}><strong>기출 원천 종류</strong></h2>
+      {o.error ? <ErrorBox msg={o.error} /> : (() => {
+        const k = originKinds(o.data)
+        if (k.origins === 0) return <p className={s.note}>서지가 확인된 기출 원천이 없습니다.</p>
+        return (
+          <>
+            <p className={s.note}>
+              서지 있는 원천 <strong>{k.origins.toLocaleString()}</strong> · 종류 판정 전 {k.unjudged.toLocaleString()}
+              <span className={s.flags}> (원천 하나 = 지문 하나 · 유형 표는 장문 세트를 유형마다 셈)</span>
+            </p>
+            <ul className={s.note}>
+              <li className="break-keep">원천 종류: {countsText(k.margin.source_kind)}</li>
+              <li className="break-keep">독자 수준: {countsText(k.margin.audience_level)}</li>
+              <li className="break-keep">공개: {countsText(k.margin.oa_status)}</li>
+              <li className="break-keep">분야: {countsText(k.margin.field)}</li>
+              <li className="break-keep">출간 연대: {countsText(k.margin.decade, true)}</li>
+            </ul>
+            <table className={s.list}>
+              <caption className={s.srOnly}>유형별 기출 원천 종류</caption>
+              <thead><tr><th scope="col">유형</th><th scope="col">원천</th>{k.columns.map((c) => <th key={c} scope="col" className="break-keep">{originLabel(c)}</th>)}</tr></thead>
+              <tbody>
+                {k.types.map((t) => (
+                  <tr key={t.type_id}>
+                    <th scope="row" className="break-keep">{t.type_name}<span className={s.flags}> {t.type_id}</span></th>
+                    <td>{t.total.toLocaleString()}</td>
+                    {k.columns.map((c) => <td key={c}>{t.kinds[c] ? t.kinds[c].toLocaleString() : '—'}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )
+      })()}
+    </section>
   )
 }
 
