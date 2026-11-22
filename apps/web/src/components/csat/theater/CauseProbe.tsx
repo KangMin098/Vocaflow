@@ -80,7 +80,7 @@ export function CauseProbe({
 
   useEffect(() => {
     startedAt.current = Date.now()
-    onSentence?.(mini?.sentence != null ? mini.sentence - 1 : null)
+    onSentence?.(mini?.sentence != null ? mini.sentence - 1 : mini?.seam?.before != null ? mini.seam.before - 1 : mini?.seam?.after != null ? mini.seam.after - 1 : null)
     headRef.current?.focus()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i, step])
@@ -135,10 +135,17 @@ export function CauseProbe({
       {mini ? (
         <>
           <h2 id="cause-probe-title" ref={headRef} tabIndex={-1} className="break-keep">
-            <span className={styles.gateEyebrow}>{i + 1} / {probe.minis.length} · {KIND_LABEL[mini.kind]}</span>
+            <span className={styles.gateEyebrow}>{i + 1} / {probe.minis.length} · {mini.seam ? '앞뒤 문장 이음' : KIND_LABEL[mini.kind]}</span>
             <br />
             {mini.stem}
           </h2>
+          {mini.seam ? (
+            <div className={`${styles.probeSeam} break-keep`} data-testid="probe-seam" aria-label="내가 고른 자리의 앞뒤 문장">
+              <button type="button" disabled={mini.seam.before == null} onClick={() => mini.seam?.before != null && onSentence?.(mini.seam.before - 1)}>{mini.seam.before != null ? `앞 문장 ${mini.seam.before}번` : '글의 처음'}</button>
+              <span className={styles.probeSeamGap} aria-hidden="true">내가 고른 자리</span>
+              <button type="button" disabled={mini.seam.after == null} onClick={() => mini.seam?.after != null && onSentence?.(mini.seam.after - 1)}>{mini.seam.after != null ? `뒤 문장 ${mini.seam.after}번` : '글의 끝'}</button>
+            </div>
+          ) : null}
           <fieldset className={styles.gateField}>
             <legend className="sr-only">보기</legend>
             <div className={styles.probeOptions}>

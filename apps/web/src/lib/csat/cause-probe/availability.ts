@@ -72,6 +72,8 @@ export interface ProbeMiniView {
   options: string[]
   /** 원문에서 비출 문장 번호(1부터) — 문장 · 지칭 미니 문항 */
   sentence: number | null
+  /** 삽입 · 배열 미니 — 내가 고른 자리의 앞 · 뒤 문장 번호(1부터 · target.before/after) · 없으면 null */
+  seam?: { before: number | null; after: number | null } | null
 }
 export interface ProbeView {
   minis: ProbeMiniView[]
@@ -88,7 +90,11 @@ export function projectProbes(rows: readonly ProbeRow[], analysisVersion: number
     .map((r): ProbeMiniView => {
       const t = r.content.target ?? {}
       const s = typeof t.sentence === 'number' ? t.sentence : typeof t.sentence_index === 'number' ? t.sentence_index : null
-      return { probeId: r.probe_id, kind: r.kind as ProbeKind, stem: String(r.content.stem ?? ''), options: (r.content.options ?? []).map(String), sentence: s }
+      const num = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v > 0 ? v : null)
+      const before = num((t as Record<string, unknown>).before)
+      const after = num((t as Record<string, unknown>).after)
+      const seam = before != null || after != null ? { before, after } : null
+      return { probeId: r.probe_id, kind: r.kind as ProbeKind, stem: String(r.content.stem ?? ''), options: (r.content.options ?? []).map(String), sentence: s, seam }
     })
   return { minis, hintSteps: a.hintSteps }
 }
