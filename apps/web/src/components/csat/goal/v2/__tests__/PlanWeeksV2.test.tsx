@@ -25,8 +25,8 @@ describe('PlanWeeksV2', () => {
     expect((html.match(/data-testid="plan-v2-card"/g) ?? []).length).toBe(2)
     expect(html).toContain('교재 「빈칸 연습 1」 · 이번 주 4꼭지 (전체 8꼭지)')
     expect(html).toContain('같은 유형을 두 번 틀렸어요')
-    expect(html).toContain('주 6문항')
-    expect((html.match(/data-testid="plan-v2-change"/g) ?? []).length).toBe(2)
+    expect(html.replace(/<!-- -->/g, '')).toMatch(/교재 준비 중 · 지금은 기출 \d+문항으로/)
+    expect((html.match(/data-testid="plan-v2-change"/g) ?? []).length).toBe(1)
   })
   it('계획은 있는데 이번 주 자리가 없으면 한 줄', () => {
     const v = viewOf({ progress: { week: 9, cells: [], planned: 0, done: 0, rate: null } })
