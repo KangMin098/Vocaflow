@@ -1,0 +1,113 @@
+{
+ "reviewer": "rv-v3p-84-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2024#42~M2506#42",
+   "verdict": "pass",
+   "content_hash": "8c570ad181c1a039",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2024#42~M2309#42",
+   "verdict": "pass",
+   "content_hash": "c6b985cfa1079444",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "M2006#42~M2609#42",
+   "verdict": "pass",
+   "content_hash": "2a4698d3c77beee6",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "M2006#42~M2406#42",
+   "verdict": "revise",
+   "content_hash": "219c05e193d27a6e",
+   "codes": [
+    "P3"
+   ],
+   "why": "공통 조건 「인과 표지가 이끄는 앞 절의 내용에서 따라 나오는 방향」이 정답 대응과 맞지 않는다 — 왼쪽 since 절은 밑줄 뒤에 오는 이유절이고, 오른쪽 which 는 인과 표지가 아니라 앞 발견을 받는 관계절이다. 「밑줄 낱말은 같은 문장에서 인과·관계로 묶인 다른 절(so 앞 전제 · since 이유절 · which 가 받는 선행 사실)과 방향이 맞아야 한다」로 고치고 focus 의 which 를 인과 표지 목록에서 뺀다."
+  },
+  {
+   "pair_id": "2019#42~M2106#42",
+   "verdict": "pass",
+   "content_hash": "e4d0553862ab2849",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2021#42~M2106#42",
+   "verdict": "pass",
+   "content_hash": "820462b076a2904e",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "M2109#42~M2506#42",
+   "verdict": "pass",
+   "content_hash": "08d75fa81b5ac05f",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "M2109#42~M2309#42",
+   "verdict": "pass",
+   "content_hash": "d81eece5d03e3a9f",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "2026#42~M2206#42",
+   "verdict": "pass",
+   "content_hash": "28924dc50320e48e",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2025#42~M2206#42",
+   "verdict": "pass",
+   "content_hash": "f204ceaeb6c17c7c",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "M2209#42~M2506#42",
+   "verdict": "pass",
+   "content_hash": "b3e6b2673a0fbdcd",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "2021#42~M2209#42",
+   "verdict": "pass",
+   "content_hash": "c3e3e410065200c5",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "M2506#42~M2509#42",
+   "verdict": "pass",
+   "content_hash": "07b7c52b803b1a29",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2020#42~M2509#42",
+   "verdict": "pass",
+   "content_hash": "41c1a6df032281e9",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2019#42~M2606#42",
+   "verdict": "pass",
+   "content_hash": "ddc5f60166744182",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  }
+ ]
+}

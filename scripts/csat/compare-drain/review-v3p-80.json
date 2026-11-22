@@ -1,0 +1,117 @@
+{
+ "reviewer": "rv-v3p-80-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2014B#44~M2206#44",
+   "verdict": "pass",
+   "content_hash": "a4bb6b2f2bfaaf15",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "M2109#44~M2209#44",
+   "verdict": "pass",
+   "content_hash": "1e263706b7235306",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2020#44~M2209#44",
+   "verdict": "revise",
+   "content_hash": "4ca641b3e7aec6d2",
+   "codes": [
+    "P2"
+   ],
+   "why": "왼쪽 (b)는 정답, 오른쪽 (b)는 정답이 아닌 선지(Katie)다 — limitation 도 이를 인정한다. same_structure 는 정답끼리·오답끼리 같은 판정일 때만 성립한다. 이 대응은 한쪽 정답 선지와 다른 쪽 정답이 아닌 선지를 묶어 판정 쪽이 갈린다. 수정안: 양쪽 모두 정답이 아닌(또는 모두 정답인) 같은 규칙의 선지로 대응을 바꾸거나, 그런 짝이 없으면 not_applicable 로 돌린다."
+  },
+  {
+   "pair_id": "2016#25~M2306#26",
+   "verdict": "pass",
+   "content_hash": "1468f9c69f5083cb",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "M2306#26~M2506#26",
+   "verdict": "pass",
+   "content_hash": "7e866f1beabbbc84",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2018#44~M2306#44",
+   "verdict": "pass",
+   "content_hash": "bacc80b406983c1d",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "M2109#44~M2306#44",
+   "verdict": "pass",
+   "content_hash": "4dc1348bbf47119e",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2018#44~M2309#44",
+   "verdict": "pass",
+   "content_hash": "804ffaab4a167853",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2017#44~M2309#44",
+   "verdict": "revise",
+   "content_hash": "83960e306ff8ff56",
+   "codes": [
+    "P2"
+   ],
+   "why": "첫 대응이 왼쪽 (e)(정답 아님)와 오른쪽 (b)(정답)를 묶는다. 둘째 대응((d)↔(c), 모두 정답 아님)은 성립한다. 수정안: 첫 대응을 빼고 둘째 대응만으로 same_structure 를 유지하며 focus 를 청자 판별(오답끼리)로 고친다."
+  },
+  {
+   "pair_id": "2024#26~M2406#26",
+   "verdict": "pass",
+   "content_hash": "8d96160bd4eea76b",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2019#26~M2406#26",
+   "verdict": "pass",
+   "content_hash": "01a7def7412a7d64",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2020#44~M2406#44",
+   "verdict": "pass",
+   "content_hash": "3c4df1d4a1f97b49",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2017#44~M2406#44",
+   "verdict": "pass",
+   "content_hash": "67f6525acb743554",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2021#44~M2409#44",
+   "verdict": "pass",
+   "content_hash": "e220ac1c83a8a0f6",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2017#44~M2409#44",
+   "verdict": "revise",
+   "content_hash": "96cbab39b226c455",
+   "codes": [
+    "P2"
+   ],
+   "why": "왼쪽 (d)는 정답이 아니고 오른쪽 (c)는 정답이다 — limitation 도 이를 인정한다. same_structure 는 정답끼리·오답끼리 같은 판정일 때만 성립한다. 이 대응은 한쪽 정답 선지와 다른 쪽 정답이 아닌 선지를 묶어 판정 쪽이 갈린다. 수정안: 양쪽 모두 정답이 아닌(또는 모두 정답인) 같은 규칙의 선지로 대응을 바꾸거나, 그런 짝이 없으면 not_applicable 로 돌린다."
+  }
+ ]
+}

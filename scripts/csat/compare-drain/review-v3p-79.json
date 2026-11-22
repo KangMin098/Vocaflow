@@ -1,0 +1,115 @@
+{
+ "reviewer": "rv-v3p-79-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2025#26~M2309#26",
+   "verdict": "pass",
+   "content_hash": "099a87fb6f845db4",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2019#44~2025#44",
+   "verdict": "pass",
+   "content_hash": "6ec318a34577a1b5",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2014A#44~2025#44",
+   "verdict": "pass",
+   "content_hash": "2dc87dba4b800e98",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2026#26~M2409#26",
+   "verdict": "pass",
+   "content_hash": "7fc2d2d01ddc3620",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2026#44~M2506#44",
+   "verdict": "pass",
+   "content_hash": "c70788eef82bbe89",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2021#44~2026#44",
+   "verdict": "pass",
+   "content_hash": "80d1e808368fe292",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2018#44~M1809#44",
+   "verdict": "pass",
+   "content_hash": "9ee1272b922e1395",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2014A#44~M1809#44",
+   "verdict": "revise",
+   "content_hash": "65765672e35caaf2",
+   "codes": [
+    "P3"
+   ],
+   "why": "공통 조건 2 「주인공이 같은 문장 안에서 이미 따로 표시」가 왼쪽에 맞지 않는다. 2014A#44 6번 문장(I talked to my mom … and (c) she)에는 할머니가 표시되지 않고, 엄마가 직전 절의 새 인물이라 she 를 받는 것이 단서다. 수정안: 조건 2 를 「정답 대명사 직전 절·문장에 새 인물이 도입되어 가장 가까운 선행사가 된다」로 바꾸고, 오른쪽의 For Ricky 표시는 limitation 으로 돌린다."
+  },
+  {
+   "pair_id": "M2006#26~M2409#26",
+   "verdict": "pass",
+   "content_hash": "2fde914bdd9f83fb",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2017#44~M2006#44",
+   "verdict": "revise",
+   "content_hash": "8dabc5d6c95dc711",
+   "codes": [
+    "P2"
+   ],
+   "why": "두 대응 모두 왼쪽 (d)·(e)(정답 아님, Erik)와 오른쪽 (e)(정답)를 묶는다. same_structure 는 정답끼리·오답끼리 같은 판정일 때만 성립한다. 이 대응은 한쪽 정답 선지와 다른 쪽 정답이 아닌 선지를 묶어 판정 쪽이 갈린다. 수정안: 양쪽 모두 정답이 아닌(또는 모두 정답인) 같은 규칙의 선지로 대응을 바꾸거나, 그런 짝이 없으면 not_applicable 로 돌린다."
+  },
+  {
+   "pair_id": "2020#44~M2006#44",
+   "verdict": "pass",
+   "content_hash": "587fc1f4c1b869cd",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2018#44~M2106#44",
+   "verdict": "pass",
+   "content_hash": "52f11cdc97e481a7",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2017#44~M2106#44",
+   "verdict": "pass",
+   "content_hash": "c8ef60bb3669c775",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "M2206#26~M2609#26",
+   "verdict": "pass",
+   "content_hash": "8e11bd619ee76503",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2014A#44~M2206#44",
+   "verdict": "pass",
+   "content_hash": "8965c677f0559760",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  }
+ ]
+}

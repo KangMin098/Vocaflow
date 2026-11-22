@@ -34,7 +34,7 @@ export const RULES = {
   // 값 위치를 캡처해 자리표시자를 거른다
   'db url with password': /postgres(?:ql)?:\/\/[^:\s'"`]+:([^@\s'"`]{4,})@/,
   'env fallback secret': /process\.env(?:\.[A-Z0-9_]*(?:PASS|SECRET|TOKEN|API_?KEY)[A-Z0-9_]*|\[['"][A-Z0-9_]*(?:PASS|SECRET|TOKEN|API_?KEY)[A-Z0-9_]*['"]\])\s*(?:\|\||\?\?)\s*['"`]([^'"`]{6,})['"`]/,
-  'secret literal': /\b[A-Za-z_]*(?:password|passwd|pwd|secret|api_?key|token)[A-Za-z_]*\s*[:=]\s*['"`]([^'"`\s$]{8,})['"`]/i,
+  'secret literal': /\b[A-Za-z_]*(?:password|passwd|pwd|secret|api_?key|token(?!i[sz]))[A-Za-z_]*\s*[:=]\s*['"`]([^'"`\s$]{8,})['"`]/i,
 }
 
 export function scanTracked(root = ROOT) {

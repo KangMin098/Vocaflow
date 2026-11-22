@@ -1,0 +1,13 @@
+{
+ "reviewer": "rv-v3p-85-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "M2306#42~M2606#42",
+   "verdict": "pass",
+   "content_hash": "4b455118dcbd8c50",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  }
+ ]
+}

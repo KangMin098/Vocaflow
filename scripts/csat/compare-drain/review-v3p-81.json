@@ -1,0 +1,117 @@
+{
+ "reviewer": "rv-v3p-81-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2016#25~M2509#26",
+   "verdict": "pass",
+   "content_hash": "d8c6f98ba442111f",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "M2506#26~M2509#26",
+   "verdict": "pass",
+   "content_hash": "ea3175da62362557",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2020#44~M2509#44",
+   "verdict": "pass",
+   "content_hash": "0ee4b9659725c0b0",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2018#44~M2509#44",
+   "verdict": "pass",
+   "content_hash": "cf9dccb630078f9c",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "M2309#26~M2606#26",
+   "verdict": "pass",
+   "content_hash": "8a55bfb4d26940f3",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2018#44~M2606#44",
+   "verdict": "pass",
+   "content_hash": "0372f268db5033b4",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2021#44~M2606#44",
+   "verdict": "pass",
+   "content_hash": "4e190a95fcb56c05",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2014A#44~M2609#44",
+   "verdict": "revise",
+   "content_hash": "072532c3f63a01a5",
+   "codes": [
+    "P3"
+   ],
+   "why": "공통 조건 2 「같은 문장 안에 주인공이 따로 있어」가 왼쪽에 맞지 않는다. 2014A#44 6번 문장에는 할머니가 나오지 않고(I 는 화자), 직전 절에서 도입된 엄마가 가장 가까운 선행사라는 점이 단서다. 오른쪽 18번 문장은 Mike 가 주어로 있어 조건이 맞는다. 수정안: 조건 2 를 「정답 대명사 바로 앞에 새 인물이 도입되어 가장 가까운 선행사가 된다」로 고치고 주인공 표시 여부 차이는 limitation 에 적는다."
+  },
+  {
+   "pair_id": "2019#44~M2609#44",
+   "verdict": "pass",
+   "content_hash": "87a3c3fb91855f2a",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2016#25~M2706#26",
+   "verdict": "pass",
+   "content_hash": "9f39f5192153ddd8",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "M2106#26~M2706#26",
+   "verdict": "pass",
+   "content_hash": "36f3ccef996d68a8",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2020#44~M2706#44",
+   "verdict": "revise",
+   "content_hash": "9c75695b49c8532c",
+   "codes": [
+    "P2"
+   ],
+   "why": "왼쪽 (b)는 정답, 오른쪽 (c)는 정답이 아닌 선지(노부인)다 — limitation 도 이를 인정한다. same_structure 는 정답끼리·오답끼리 같은 판정일 때만 성립한다. 이 대응은 한쪽 정답 선지와 다른 쪽 정답이 아닌 선지를 묶어 판정 쪽이 갈린다. 수정안: 양쪽 모두 정답이 아닌(또는 모두 정답인) 같은 규칙의 선지로 대응을 바꾸거나, 그런 짝이 없으면 not_applicable 로 돌린다."
+  },
+  {
+   "pair_id": "M2506#44~M2706#44",
+   "verdict": "pass",
+   "content_hash": "d4dfd5497722caa8",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2014B#39~2025#38",
+   "verdict": "revise",
+   "content_hash": "0d588ffe6e89f19e",
+   "codes": [
+    "P6"
+   ],
+   "why": "not_applicable 이유가 원문과 맞지 않는다. 2025#38 정답 ④도 주어진 문장의 however 가 앞(4·5번 문장의 비밀 선택 이유 열거)을 잇고, 뒤 6번 문장 released·7번 문장 Such a predicament 가 주어진 문장의 유출 위험을 받아 위치가 정해진다(v3 조건 3). 왼쪽 ②의 So(앞 4번 문장)+뒤 5번 They(the news media)와 같은 「앞 연결 표지 + 뒤 지시 표현」 구조로, 2014B#39~M2309#39 를 same_structure 로 둔 것과도 어긋난다. 수정안: ok·same_structure 로 정답끼리 대응(left s1,4,5 ch2 ↔ right s1,5,6,7 ch4)을 쓰고, So(결과)와 however(전환)의 논리 차이는 limitation 에 적는다."
+  },
+  {
+   "pair_id": "2014B#39~M2309#39",
+   "verdict": "pass",
+   "content_hash": "7e7ad8363fcb012b",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  }
+ ]
+}

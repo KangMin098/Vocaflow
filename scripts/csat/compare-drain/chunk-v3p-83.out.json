@@ -1,0 +1,557 @@
+{
+ "chunk": "v3p-83",
+ "writer_run": "wr-v3p-83-20261122",
+ "pairs": [
+  {
+   "pair_id": "M2109#39~M2309#39",
+   "status": "not_applicable",
+   "reason": "왼쪽은 부정을 대체하는 Rather 와 it 의 선행어가, 오른쪽은 On top of the hurdles 가 받을 장애물 열거와 such calls 가 단서라 요구 조건이 서로 다르고 오답을 지우는 규칙도 대응하지 않는다.",
+   "left": {
+    "id": "M2109#39",
+    "units_hash": "f209acb50b9fc40d",
+    "inquiry_hash": "18cb7941e18d6810"
+   },
+   "right": {
+    "id": "M2309#39",
+    "units_hash": "9a06bc02a34c064e",
+    "inquiry_hash": "1babb41e68fd8805"
+   }
+  },
+  {
+   "pair_id": "2024#38~M2206#38",
+   "status": "not_applicable",
+   "reason": "왼쪽은 Yes, some 으로 일부 인정한 뒤 But 이 반박하는 양보 구조가, 오른쪽은 however 가 앞 정당화를 뒤집고 뒤 의문문이 문제를 전제하는 구조가 단서라 서로 다르다.",
+   "left": {
+    "id": "2024#38",
+    "units_hash": "55daa16d31b2c0c1",
+    "inquiry_hash": "f8d39cefbcecf6e2"
+   },
+   "right": {
+    "id": "M2206#38",
+    "units_hash": "9bdd2593f662c446",
+    "inquiry_hash": "91d01785179ecf14"
+   }
+  },
+  {
+   "pair_id": "2022#38~M2206#38",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2022#38",
+    "units_hash": "f80144425e54a395",
+    "inquiry_hash": "eb9e1e168ba6df18"
+   },
+   "right": {
+    "id": "M2206#38",
+    "units_hash": "9bdd2593f662c446",
+    "inquiry_hash": "91d01785179ecf14"
+   },
+   "focus": "뒤 문장의 지시어가 바로 앞 문장을 받는 사이에는 끼울 수 없고, 정답 자리는 뒤 문장이 주어진 문장을 받는 곳이다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "①은 3번 문장의 these fears · This is because 가 바로 앞 2번 문장을 받는 사이라 주어진 문장이 끼면 지시 대상이 바뀌거나 연결이 끊긴다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "정답 자리는 뒤 문장(the replaced human workers · they cannot observe)이 주어진 문장의 내용을 받아 이어진다."
+    }
+   ],
+   "shared_conditions": [
+    "뒤 문장의 지시어가 바로 앞 문장을 받는 연결은 주어진 문장으로 끊을 수 없다",
+    "정답 자리는 뒤 문장이 주어진 문장의 내용을 받는 곳이다"
+   ],
+   "decisive_differences": [],
+   "limitation": "정답 자리의 앞쪽 요구는 서로 다르다. 왼쪽은 also 가 더할 앞선 조치들, 오른쪽은 however 가 뒤집을 정당화다. 두 문항의 지시어 연결만 맞춘 비교다."
+  },
+  {
+   "pair_id": "M2206#39~M2406#38",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2206#39",
+    "units_hash": "6d7494e143696386",
+    "inquiry_hash": "d9ad948dc61c3973"
+   },
+   "right": {
+    "id": "M2406#38",
+    "units_hash": "a60c4311f4e1d72b",
+    "inquiry_hash": "e11e650faf279770"
+   },
+   "focus": "뒤 문장의 지시어가 받을 대상이 바뀌는 자리를 지우고, 뒤 문장이 주어진 문장을 받는 자리를 고른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "②는 4번 문장의 This · this formal character 가 3번 문장의 대상을 받는 사이라 주어진 문장이 끼면 지시 대상이 주어진 문장으로 바뀐다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "정답 ⑤는 주어진 문장 뒤 7번 문장의 this potential price · these values 가 주어진 문장의 내용을 선행어로 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "지시어로 이어진 두 문장 사이에 주어진 문장을 끼우면 지시 대상이 바뀐다",
+    "정답 자리 뒤 문장의 지시어가 주어진 문장의 내용을 받는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "주어진 문장의 앞쪽 단서는 서로 다르다. 왼쪽은 This is particularly true 가 받을 명제, 오른쪽은 Instead 가 대체할 부정 진술이다."
+  },
+  {
+   "pair_id": "2024#38~M2206#39",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2024#38",
+    "units_hash": "55daa16d31b2c0c1",
+    "inquiry_hash": "f8d39cefbcecf6e2"
+   },
+   "right": {
+    "id": "M2206#39",
+    "units_hash": "6d7494e143696386",
+    "inquiry_hash": "d9ad948dc61c3973"
+   },
+   "focus": "also · as well 로 앞 문장을 받는 두 문장 사이에는 주어진 문장을 끼울 수 없다는 규칙으로 오답을 지운다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 ②는 5번 문장 also 가, 오른쪽 ③은 5번 문장 as well 이 바로 앞 4번 문장에 더하는 짝이라 사이에 끼면 병렬이 끊긴다."
+    }
+   ],
+   "shared_conditions": [
+    "additive 표지(also · as well)로 이어진 두 문장 사이에는 새 진술을 끼울 수 없다"
+   ],
+   "decisive_differences": [],
+   "limitation": "한 오답 선지에 대한 대응만 성립한다. 정답 자리의 단서는 왼쪽 Yes, some 양보와 오른쪽 This is particularly true 로 서로 달라 맞추지 않았다."
+  },
+  {
+   "pair_id": "2025#39~M2409#38",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2025#39",
+    "units_hash": "bd6273aacff32af3",
+    "inquiry_hash": "707e403cefdc0b68"
+   },
+   "right": {
+    "id": "M2409#38",
+    "units_hash": "2f0885fde1701d8e",
+    "inquiry_hash": "ded932802810f5e8"
+   },
+   "focus": "뒤 문장의 지시 표현이 받던 앞 문장과 떼어 놓는 자리를 지우고, 뒤 문장이 주어진 문장을 받는 자리를 고른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "②는 In this context · This “undo” ability 가 바로 앞 문장을 받는 사이라 주어진 문장이 끼면 지시가 어긋나거나 끊긴다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       5,
+       6,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       6,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "정답 자리는 뒤 문장의 표지(Additionally · This microlevel access)가 주어진 문장의 내용에 이어진다."
+    }
+   ],
+   "shared_conditions": [
+    "지시 표현으로 이어진 앞뒤 문장 사이에는 주어진 문장을 끼울 수 없다",
+    "뒤 문장의 표지가 주어진 문장 내용에 이어지는 자리가 정답이다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽 주어진 문장은 통념을 뒤집는 In reality 이고 오른쪽은 이유절 전제(프로그래밍 조작)를 요구한다. 앞쪽 요구는 서로 다르다."
+  },
+  {
+   "pair_id": "M2306#39~M2409#38",
+   "status": "not_applicable",
+   "reason": "왼쪽은 This is particularly true 가 받을 명제와 대조 짝이, 오른쪽은 이유절의 전제 도입과 millisecond precision 을 되받는 문장이 단서라 서로 다르다.",
+   "left": {
+    "id": "M2306#39",
+    "units_hash": "864d9148fbc0d23d",
+    "inquiry_hash": "17b92ae2d5cefab4"
+   },
+   "right": {
+    "id": "M2409#38",
+    "units_hash": "2f0885fde1701d8e",
+    "inquiry_hash": "ded932802810f5e8"
+   }
+  },
+  {
+   "pair_id": "2022#38~M2409#39",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2022#38",
+    "units_hash": "f80144425e54a395",
+    "inquiry_hash": "eb9e1e168ba6df18"
+   },
+   "right": {
+    "id": "M2409#39",
+    "units_hash": "ea108ae39a40ca82",
+    "inquiry_hash": "21947a8b5eb45d0b"
+   },
+   "focus": "지시 표현이 받던 앞 문장과 떼어 놓는 자리를 지우고, 뒤 문장이 주어진 문장 내용에 이어지는 자리를 고른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 ①은 3번 문장의 these fears 가 2번 문장을, 오른쪽 ②는 4번 문장의 This sense 가 3번 문장을 받는 사이라 끼우면 지시 대상이 어긋난다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "정답 자리는 뒤 문장(the replaced human workers · This is because)이 주어진 문장 내용을 이어 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "지시어로 이어진 두 문장 사이를 끊는 자리는 오답이다",
+    "정답 자리는 뒤 문장이 주어진 문장 내용을 받는 곳이다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽 주어진 문장은 also 가 더할 앞선 조치들을, 오른쪽은 일반 감상자와 전문가의 대비를 요구한다. 지시어 연결 하나만 맞춘 비교다."
+  },
+  {
+   "pair_id": "M2209#38~M2409#39",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2209#38",
+    "units_hash": "16c8800100a11450",
+    "inquiry_hash": "ce97ebe05257d1c6"
+   },
+   "right": {
+    "id": "M2409#39",
+    "units_hash": "ea108ae39a40ca82",
+    "inquiry_hash": "21947a8b5eb45d0b"
+   },
+   "focus": "지시어로 이어진 사이를 끊는 자리를 지우고, 뒤 문장이 주어진 문장을 받는 자리를 고른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 ①은 3번 문장의 these fears 가 2번 문장을, 오른쪽 ②는 4번 문장의 This sense 가 3번 문장을 받는 사이라 끼우면 지시가 끊긴다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "정답 자리는 뒤 문장(This is because · 이어진 6번)이 주어진 문장 내용을 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "지시어로 이어진 두 문장 사이를 끊는 자리는 오답이다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽 주어진 문장은 시간 순서(고르기만 하던 단계 뒤)와 This knowledge 의 선행어를 요구하고 오른쪽은 전문가 대 일반인의 대비를 요구한다. 지시어 연결 하나만 맞춘 비교다."
+  },
+  {
+   "pair_id": "M2306#39~M2509#39",
+   "status": "not_applicable",
+   "reason": "왼쪽은 This makes sense 가 평가할 관찰과 대조 짝이, 오른쪽은 Unfortunately 가 반박할 요건과 To illustrate this 가 단서라 표지 종류가 서로 다르다.",
+   "left": {
+    "id": "M2306#39",
+    "units_hash": "864d9148fbc0d23d",
+    "inquiry_hash": "17b92ae2d5cefab4"
+   },
+   "right": {
+    "id": "M2509#39",
+    "units_hash": "37634eafd22cbb87",
+    "inquiry_hash": "1ab6d66ccc823858"
+   }
+  },
+  {
+   "pair_id": "M1809#39~M2509#39",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M1809#39",
+    "units_hash": "c11d3f8655e493e8",
+    "inquiry_hash": "69f72a08dac10d6f"
+   },
+   "right": {
+    "id": "M2509#39",
+    "units_hash": "37634eafd22cbb87",
+    "inquiry_hash": "1ab6d66ccc823858"
+   },
+   "focus": "대조 표지로 앞 진술을 뒤집는 주어진 문장이 놓이고, 뒤 문장의 this 가 그 문장을 받는 자리를 고른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       1,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "정답 자리는 주어진 문장이 앞 진술을 뒤집고(But · Unfortunately), 뒤 문장의 to realize this · To illustrate this 가 주어진 문장을 선행 명제로 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "주어진 문장이 앞 진술을 대조 표지로 뒤집는 자리여야 한다",
+    "뒤 문장의 this 가 주어진 문장을 선행 명제로 받아야 한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "정답 자리 하나의 대응이다. 왼쪽은 작곡 속도 인정을 But 이 뒤집고 오른쪽은 예측 요건을 Unfortunately 가 뒤집으며, 오답 선지의 배제 규칙은 맞추지 않았다."
+  },
+  {
+   "pair_id": "2022#42~M2506#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (c) abstract 는 같은 문장의 이유절이, 오른쪽 (e) coincide 는 앞 문장들이 반복한 개인 내 변이 진술이 방향을 정한다. 근거 종류가 달라 같은 구조로 묶지 않는다.",
+   "left": {
+    "id": "2022#42",
+    "units_hash": "48e1c1d9afb79bc6",
+    "inquiry_hash": "eda8ce300952dd93"
+   },
+   "right": {
+    "id": "M2506#42",
+    "units_hash": "20ad5acd904b3a73",
+    "inquiry_hash": "88d8082b443c2585"
+   }
+  },
+  {
+   "pair_id": "2022#42~M2306#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (c) 는 같은 문장의 이유절이, 오른쪽 (c) accurate 는 But occasionally 의 대조와 뒤 예문이 방향을 정해 단서 종류가 다르다.",
+   "left": {
+    "id": "2022#42",
+    "units_hash": "48e1c1d9afb79bc6",
+    "inquiry_hash": "eda8ce300952dd93"
+   },
+   "right": {
+    "id": "M2306#42",
+    "units_hash": "9040080e9be057cc",
+    "inquiry_hash": "f4bc1d1fe89c8714"
+   }
+  },
+  {
+   "pair_id": "2023#42~M2409#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (d) relaxed 는 뒤 6번 문장의 중환자실 사례가, 오른쪽 (e) challenging 은 If 조건과 첫 문장의 과소평가 방향이 근거라 단서 종류가 다르다.",
+   "left": {
+    "id": "2023#42",
+    "units_hash": "2ec10896a1a5bfdf",
+    "inquiry_hash": "6863ac8f069d64aa"
+   },
+   "right": {
+    "id": "M2409#42",
+    "units_hash": "9a7e66601779f0b0",
+    "inquiry_hash": "1f5e9854c9bf01ee"
+   }
+  },
+  {
+   "pair_id": "2019#42~2023#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (b) promoted 는 better ~ than 비교 구조가, 오른쪽 (d) relaxed 는 뒤 6번 문장의 중환자실 사례가 근거라 단서 종류가 다르다.",
+   "left": {
+    "id": "2019#42",
+    "units_hash": "dab8fbe251e23f2b",
+    "inquiry_hash": "326fc3dd1a527a3c"
+   },
+   "right": {
+    "id": "2023#42",
+    "units_hash": "2ec10896a1a5bfdf",
+    "inquiry_hash": "6863ac8f069d64aa"
+   }
+  }
+ ]
+}
