@@ -28,7 +28,12 @@ import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
 import { nextStepOf } from '@/lib/csat/map/v5/next-step'
+import { CheckpointsV2 } from './v2/CheckpointsV2'
+import { DiagnosisMapV2 } from './v2/DiagnosisMapV2'
 import { GoalHeroV2 } from './v2/GoalHeroV2'
+import { PlanWeeksV2 } from './v2/PlanWeeksV2'
+import { ProgressToGoalV2 } from './v2/ProgressToGoalV2'
+import { StartStepsV2 } from './v2/StartStepsV2'
 import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, reachedCellsLeftSays, reachSkippedSays, scoreMetCellsLeftSays, unjudgeableSays } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
@@ -240,6 +245,7 @@ export function GoalReachScreen(props: Props) {
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
       {props.screenV2 && props.basis.current !== null && <GoalHeroV2 view={view} goal={props.goal} next={nextStepOf(view, bank?.week ?? null)} />}
+      {props.screenV2 && props.basis.current !== null && <StartStepsV2 stage={view.stage} hasGoal={props.goal?.targetGrade != null} hasSheet={props.sessions.length > 0} hasDate={Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes)} />}
       {!props.screenV2 && props.basis.current !== null && (() => {
         const n = nextStepOf(view, bank?.week ?? null)
         const line = <><strong>다음에 할 것</strong> — {n.says} <a href={n.href} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="next-step-link">{n.cta}</a></>
@@ -289,12 +295,14 @@ export function GoalReachScreen(props: Props) {
       {view.stage === 'ready' && (
         <>
           <Current view={view} goal={props.goal} />
-          <MapTable view={view} sessions={props.sessions} exams={props.exams} />
+          {props.screenV2 && <ProgressToGoalV2 view={view} scoreRecords={props.scoreRecords} sessions={props.sessions} />}
+          {props.screenV2 ? <DiagnosisMapV2 view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}
           {bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}
           <GapList view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
             <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
               onStart={() => startCheck(tool, null)} onQuit={() => skipCheck(tool, checkRun?.cell ?? null)} onSubmit={submitCheck} onMethod={chooseMethod} />))}
+          {props.screenV2 && <PlanWeeksV2 view={view} bank={bank} onChange={(cell) => document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' })} />}
           <Plan key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
             bank={bank}
             onSave={(choices, dailyBasics) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
@@ -302,12 +310,13 @@ export function GoalReachScreen(props: Props) {
             onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })}
             onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice(`바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요. ${planDiffSays(view, out.view as GoalReachView)}`); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
             onKeep={() => run(async () => { const out = await post({ action: 'keep_plan' }); setView(out.view as GoalReachView); track({ name: 'csat_goal_plan_kept', props: { basis: view.basis } }); setNotice('지금 계획 그대로 둘게요.') })} />
-          <Checkpoints view={view} lessons={bank?.lessons ?? {}} busy={busy} onChoose={(cell, dueOn, kind, method) => run(async () => {
+          {(() => {
+            const onChoose: ChooseCheck = (cell, dueOn, kind, method) => run(async () => {
             const outcome = view.checkpoints.find((c) => c.cell === cell && c.dueOn === dueOn)?.result.outcome
             const out = await post({ action: 'after_check', clientKey: uuid(), cell, dueOn, kind, ...(method ? { method } : {}) })
             if (outcome && outcome !== 'pending') track({ name: 'csat_goal_check_resolved', props: { basis: view.basis, outcome, choice: kind === 'filled' ? 'ack' : kind } })
-            setView(out.view as GoalReachView); setNotice('고른 대로 계획을 고쳤어요.') })}
-            onKeepAll={() => run(async () => {
+            setView(out.view as GoalReachView); setNotice('고른 대로 계획을 고쳤어요.') })
+            const onKeepAll = () => run(async () => {
               // 모으는 중인 칸을 한 번에 — 요청 하나(after_check_keep_all · 17:35 ⑤). 대상은 서버가 지금 화면에서 다시 고르고, 칸마다 「같은 방법으로 이어 가기」 와 같은 결과를 한 번에 저장한다.
               // 실패하면 아무 칸도 저장되지 않는다(점검 기록은 한 번에 넣는다) — 다시 누르면 처음부터 한다
               const all = keepAllOf(view)
@@ -320,7 +329,11 @@ export function GoalReachScreen(props: Props) {
               const kept = typeof out.kept === 'number' ? out.kept : all.length
               for (let i = 0; i < kept; i++) track({ name: 'csat_goal_check_resolved', props: { basis: view.basis, outcome: 'collecting', choice: 'keep_basic' } })
               setView(out.view as GoalReachView); setNotice(`모으는 중인 ${kept}칸을 모두 같은 방법으로 이어 가요.`)
-            })} />
+            })
+            return props.screenV2
+              ? <CheckpointsV2 view={view} lessons={bank?.lessons ?? {}} busy={busy} onChoose={onChoose} onKeepAll={onKeepAll} />
+              : <Checkpoints view={view} lessons={bank?.lessons ?? {}} busy={busy} onChoose={onChoose} onKeepAll={onKeepAll} />
+          })()}
         </>
       )}
       {view.tracks.map((t) => <OtherBasis key={t.track} t={t} />)}

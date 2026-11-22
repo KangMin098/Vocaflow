@@ -261,7 +261,9 @@ export function composeGoalReach(input: ComposeInput): GoalReachView {
     const w = Math.floor((Date.parse(`${day(d.at)}T00:00:00Z`) - anchor) / (7 * DAY)) + 1
     lessonsIn.set(`${w}|${d.cell}`, (lessonsIn.get(`${w}|${d.cell}`) ?? 0) + 1)
   }
-  for (const w of alloc.weeks) for (const cell of w.cells) { const per = bankLine.get(cell); if (per !== undefined) doneNow.set(`${w.week}|${cell}`, (lessonsIn.get(`${w.week}|${cell}`) ?? 0) >= per) }
+  // 지난 주의 「한 것 표시」 는 남긴다 — 표시는 교재가 없던 때만 저장된다(markDone 이 교재 줄을 막는다). 주기 중간에 교재를 놓으면
+  // 덮어쓰기가 그 앞 주의 표시를 지워 실행 점검 · 「지난주 계획한 칸의 n%」 가 0 으로 떨어졌다
+  for (const w of alloc.weeks) for (const cell of w.cells) { const per = bankLine.get(cell); if (per !== undefined) { const k = `${w.week}|${cell}`; doneNow.set(k, (lessonsIn.get(k) ?? 0) >= per || (w.week < weekNow && doneNow.get(k) === true)) } }
   const marksOf = (week: number): Record<string, number> => Object.fromEntries(lines.filter((l) => doneNow.get(`${week}|${l.cell}`) === true).map((l) => [l.cell, l.itemsPerWeek]))
   const slot = alloc.weeks.find((w) => w.week === weekNow)
   const wp = slot && input.planAsOf ? weeklyProgress(lines, alloc, weekNow, marksOf(weekNow)) : null
