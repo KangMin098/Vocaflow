@@ -15,7 +15,10 @@ export const LINKS = Object.freeze(['cause', 'contrast', 'time', 'general_specif
 const DEMONSTRATIVE = /^(this|these|that|those|such|it|they|the same)(\s|$)/i
 
 /** 공장 유형 → 옛 e8 target_type. 다리가 규칙을 가진 유형만. */
-export const WRITE_KIND = Object.freeze({ order_choice: 'order', insert: 'insertion', mood: 'mood', purpose: 'purpose' })
+export const WRITE_KIND = Object.freeze({ order_choice: 'order', insert: 'insertion', mood: 'mood', purpose: 'purpose', refer: 'reference' })
+/** 지칭 — 다른 인물을 가리키는 밑줄(a..e)을 자리마다 돌린다. */
+export const REFER_ANSWERS = Object.freeze(['c', 'e', 'b', 'd', 'a'])
+const GENDER = Object.freeze({ he: 'm', him: 'm', his: 'm', she: 'f', her: 'f', hers: 'f' })
 /** 심경 · 목적 — 정답 표시(선지는 출제 몫)는 돌리지 않는다. 문장 수는 범위. */
 export const FREE_SENTENCES = Object.freeze({ mood: [8, 12], purpose: [7, 11] })
 /** 넣기 정답(①..⑤)을 자리마다 돌린다. */
@@ -41,6 +44,20 @@ export function typeRules(kind, level) {
       'Cite the cue, its referent and the forward link in target_evidence (sentence number + exact quote + role).',
     ].join(' '),
     links: LINKS,
+  }
+  if (kind === 'reference') return {
+    kind,
+    words: [lo, hi],
+    sentences: [8, 12],
+    shape: 'one-scene third-person story · two unnamed characters of the SAME gender · five underlined pronouns (a)..(e) · exactly one refers to the other character',
+    requirement: [
+      `Write one original one-scene third-person story of ${lo}-${hi} words and 8-12 sentences with exactly two unnamed main characters of the same gender (both he or both she), introduced by role nouns in sentence 1 or 2.`,
+      'Record refer_plan = { characters: { A: role noun, B: role noun }, pronouns: [{ label: "a".."e", sentence: n, word: he|him|his|she|her, refers_to: "A"|"B" }], answer: the label referring to the other character }. Labels a..e appear in text order; answer = assigned_answer.',
+      'Each pronoun must be the first occurrence of that word in its sentence and point to its character only from the action and logic of the scene (who did what), never from a nearby role-noun label like "the clerk said" in the same clause.',
+      'No first-person narrator (no I/me/my outside quotations), no third character of the same gender, no names. K1 failures were: only one character had that gender · I/she person cues · role-noun labels next to the pronoun.',
+      'Original prose, no real people, numbers or quotations. Cite each pronoun and its referent in target_evidence.',
+    ].join(' '),
+    links: [],
   }
   if (kind === 'mood') return {
     kind,
@@ -102,7 +119,7 @@ export function buildWriteChunk(req, { example = null } = {}) {
     slot_id: `${req.group}-${String(i + 1).padStart(2, '0')}`,
     level: req.level,
     target_type: kind,
-    assigned_answer: kind === 'insertion' ? INSERT_ANSWERS[i % INSERT_ANSWERS.length] : kind === 'order' ? ORDER_ANSWERS[i % ORDER_ANSWERS.length] : null,
+    assigned_answer: kind === 'insertion' ? INSERT_ANSWERS[i % INSERT_ANSWERS.length] : kind === 'order' ? ORDER_ANSWERS[i % ORDER_ANSWERS.length] : kind === 'reference' ? REFER_ANSWERS[i % REFER_ANSWERS.length] : null,
     bounds: { words: rules.words, sentences: rules.sentences },
   }))
   return {
@@ -113,6 +130,7 @@ export function buildWriteChunk(req, { example = null } = {}) {
       file: 'articles/<slot_id>.article.json',
       shape: { article: { slot_id: '', title: '', text: '', thesis_en: '', thesis_ko: '', structure: '', target_type: kind, target_evidence: [{ sentence: 1, quote: '', role: '' }], key_vocab: [{ word: '', meaning_ko: '' }], self_check: { no_fabricated_facts: { ok: true, note: '' }, no_real_people: { ok: true, note: '' }, no_copied_sentences: { ok: true, note: '' } }, ...(kind === 'insertion'
         ? { insert_plan: { answer: 0, given_sentence: 0, gaps: [0, 0, 0, 0, 0], cue: { word: '', refers_to: 0 }, forward: { word: '' } } }
+        : kind === 'reference' ? { refer_plan: { characters: { A: '', B: '' }, pronouns: [{ label: 'a', sentence: 0, word: '', refers_to: 'A' }], answer: '' } }
         : kind === 'mood' ? { mood_plan: { before: '', after: '', turn_sentence: 0, before_evidence: [0], after_evidence: [0] } }
         : kind === 'purpose' ? { purpose_plan: { purpose: '', purpose_sentence: 0, background_sentences: [0] } }
         : { order_plan: { answer: '', intro: [1], segments: [[2, 3, 4], [5, 6, 7], [8, 9, 10]], labels: ['', '', ''], cues: [{ segment: 1, sentence: 2, word: '', link: '', points_back_to: '' }] } }), review_flags: [] }, provenance: { writer: '', at: '' } },
@@ -179,6 +197,33 @@ export function insertPlanErrors(plan, answer, sents) {
   return e
 }
 
+/** 지칭 설계 — 같은 성 두 인물 · 밑줄 다섯(a..e 차례) · 다른 인물 하나 = 정답 · 1인칭 없음. */
+export function referPlanErrors(plan, answer, sents, text) {
+  const e = []
+  if (!plan) return ['refer_plan 없음']
+  if (!plan.characters?.A || !plan.characters?.B) e.push('인물 둘(A · B) 필요')
+  const ps = Array.isArray(plan.pronouns) ? plan.pronouns : []
+  if (ps.length !== 5 || ps.map((p) => p.label).join('') !== 'abcde') e.push('밑줄 다섯 a..e 차례')
+  const g = new Set(ps.map((p) => GENDER[String(p.word ?? '').toLowerCase()]))
+  if (g.has(undefined) || g.size !== 1) e.push('밑줄은 같은 성의 he/him/his 또는 she/her')
+  let last = 0
+  for (const p of ps) {
+    const s = sents[(p.sentence ?? 0) - 1]
+    if (!s || !new RegExp(`\\b${String(p.word).toLowerCase()}\\b`).test(s.toLowerCase())) e.push(`밑줄 ${p.label} 「${p.word}」 가 ${p.sentence}번 문장에 없다`)
+    if (p.sentence < last) e.push('밑줄이 글 차례가 아니다')
+    last = p.sentence ?? last
+  }
+  const counts = { A: 0, B: 0 }
+  for (const p of ps) if (p.refers_to in counts) counts[p.refers_to] += 1
+  const minority = counts.A === 1 ? 'A' : counts.B === 1 ? 'B' : null
+  if (!minority || counts.A + counts.B !== 5) e.push('다른 인물을 가리키는 밑줄은 정확히 하나')
+  else if (ps.find((p) => p.refers_to === minority)?.label !== answer) e.push(`정답 밑줄 ≠ 배정 ${answer}`)
+  if (plan.answer !== answer) e.push(`answer ${plan.answer} ≠ 배정 ${answer}`)
+  const outside = String(text ?? '').replace(/["“][^"”]*["”]/g, ' ')
+  if (/\b(I|me|my|mine)\b/.test(outside)) e.push('1인칭(I · me · my)이 따옴표 밖에 있다')
+  return e
+}
+
 /** 심경 설계 — 앞뒤 감정 · 전환 문장 · 양쪽 근거 둘 이상 · 감정어를 본문에 쓰지 않음. */
 export function moodPlanErrors(plan, text, n) {
   const e = []
@@ -221,6 +266,7 @@ export function articleErrors(article, slot) {
   const sb = slot.bounds.sentences
   if (Array.isArray(sb) ? sents.length < sb[0] || sents.length > sb[1] : sents.length !== sb) e.push(`문장 ${sents.length} — ${Array.isArray(sb) ? sb.join('..') : sb} 이어야`)
   if (slot.target_type === 'mood') e.push(...moodPlanErrors(article.mood_plan, article.text, sents.length))
+  if (slot.target_type === 'reference') e.push(...referPlanErrors(article.refer_plan, slot.assigned_answer, sents, article.text))
   if (slot.target_type === 'purpose') e.push(...purposePlanErrors(article.purpose_plan, sents.length))
   if (slot.target_type === 'insertion') e.push(...insertPlanErrors(article.insert_plan, slot.assigned_answer, sents))
   if (slot.target_type === 'order') {
@@ -269,6 +315,8 @@ export function assessOrder(chunk, articlesById, judge) {
         if (j.judgment?.insert_unique === false) reasons.push('되읽기: 넣을 자리가 하나로 정해지지 않음')
         if (j.judgment?.purpose_unique === false) reasons.push('되읽기: 목적이 하나로 정해지지 않음')
         if (slot.target_type === 'purpose' && j.judgment?.chosen_purpose && j.judgment.chosen_purpose !== a.purpose_plan?.purpose) reasons.push(`되읽기: 다른 목적(${j.judgment.chosen_purpose})으로 읽음`)
+        if (j.judgment?.refer_unique === false) reasons.push('되읽기: 다른 인물 밑줄이 하나로 정해지지 않음')
+        if (slot.target_type === 'reference' && j.judgment?.chosen_label && j.judgment.chosen_label !== slot.assigned_answer) reasons.push(`되읽기: 다른 밑줄(${j.judgment.chosen_label})을 고름`)
         if (j.judgment?.mood_unique === false) reasons.push('되읽기: 심경이 하나로 정해지지 않음')
         if (slot.target_type === 'mood' && j.judgment?.chosen_after && j.judgment.chosen_after !== a.mood_plan?.after && j.judgment.mood_match === false) reasons.push(`되읽기: 다른 심경(${j.judgment.chosen_before}→${j.judgment.chosen_after})으로 읽음`)
         if (slot.target_type === 'insertion' && j.judgment?.chosen_gap != null && j.judgment.chosen_gap !== slot.assigned_answer) reasons.push(`되읽기: 다른 자리(${j.judgment.chosen_gap})를 고름`)
