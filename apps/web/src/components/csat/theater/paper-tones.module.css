@@ -1,0 +1,19 @@
+/* apps/web/src/components/csat/theater/paper-tones.module.css */
+/* 대조 단계 · 지문 위 표시(3차 ⑦) — 정답 근거 = 초록 밑줄 · 내가 끌린 구절 = 빨간 점선 · 선지를 누르면 그 자리가 잠깐 깜빡 */
+.tone { color: inherit; background: none; border-radius: 2px; text-decoration-skip-ink: none; text-underline-offset: 4px; }
+.tone[data-answer] { text-decoration-line: underline; text-decoration-style: solid; text-decoration-thickness: 2px; text-decoration-color: var(--stable, #2E7D5A); }
+.tone[data-lure] { text-decoration-line: underline; text-decoration-style: dotted; text-decoration-thickness: 2px; text-decoration-color: var(--risk, #9C3A30); }
+.tone[data-answer][data-lure] { text-decoration-style: double; }
+.tone[data-flash] { background: color-mix(in srgb, var(--p) 18%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .tone[data-flash] { animation: toneBlink 1.2s var(--ease, ease) 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tone[data-flash] { animation: toneFade 1.2s ease 1; }
+}
+@keyframes toneBlink { 0%, 100% { background: transparent; } 25%, 75% { background: color-mix(in srgb, var(--p) 32%, transparent); } 50% { background: transparent; } }
+@keyframes toneFade { from { background: color-mix(in srgb, var(--p) 32%, transparent); } to { background: color-mix(in srgb, var(--p) 18%, transparent); } }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 0; font-size: 12px; color: var(--t2); }
+.legend span { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.legendAnswer { text-decoration-style: solid; text-decoration-color: var(--stable, #2E7D5A); }
+.legendLure { text-decoration-style: dotted; text-decoration-color: var(--risk, #9C3A30); }

@@ -4,6 +4,8 @@
 // 순서: 다시 볼 화면이 있는 문항 → 놓친 곳을 따라가 볼 수 있는 문항 → 응시자 정답률 구간이 높은데 틀린 문항 → 번호.
 // 정답률 숫자는 서버 안에서만 구간(말)으로 바꾼다 — 반환값에 숫자를 싣지 않는다(공통 계약 §6).
 
+import { itemDxHref } from '../diagnosis/item-link'
+
 /** 응시자 정답률 구간 — 화면에는 말로만 나간다 */
 export type RateBand = 'high' | 'mid' | 'low'
 
@@ -73,25 +75,53 @@ export interface WeakCellInput {
   correct: number
 }
 
+export interface WeakCellWrong {
+  typeId: string
+  itemId: string | null
+  no: number
+  sessionId: string
+  examLabel?: string
+}
+
 export interface WeakCellLink {
   typeId: string
   answered: number
   correct: number
   /** 그 유형의 내 오답 가운데 다시 볼 화면이 있는 수 */
   wrongWithScreen: number
+  /** 그 칸의 내 오답 목록(진단 보드) */
   href: string
+  /** 그 칸의 다시 볼 오답 문항 화면 — 최근 기록부터 최대 3 */
+  items: { href: string; label: string }[]
 }
 
-/** 학습지도 약한 칸 → 그 칸(유형)의 내 오답 기출 목록 주소. 다시 볼 오답이 없는 칸은 빼고, 많은 순 */
-export function weakCellLinks(weakest: readonly WeakCellInput[], wrongs: readonly { typeId: string; itemId: string | null }[], base: string, limit = 3): WeakCellLink[] {
-  return weakest
-    .map((t) => ({
-      typeId: t.typeId,
-      answered: t.answered,
-      correct: t.correct,
-      wrongWithScreen: wrongs.filter((w) => w.typeId === t.typeId && w.itemId !== null).length,
-      href: `${base}?tab=records&view=wrong&type=${encodeURIComponent(t.typeId)}`,
-    }))
-    .filter((c) => c.wrongWithScreen > 0)
+/**
+ * 학습지도 약한 칸 → 그 칸(유형)의 내 오답 기출. 칸은 **실제 다시 볼 오답이 있는 유형**에서 고른다(최소 문항 수로 거른
+ * 「약한 유형」 셋만 보면 오답과 맞지 않는 칸 하나만 남는다 — F 놓침4). 다시 볼 오답 많은 순 → 정답률 낮은 순 → 유형 id.
+ * `wrongs` 는 최근 기록부터(report.wrongAll 순서) — 문항 링크도 그 순서.
+ */
+export function weakCellLinks(types: readonly WeakCellInput[], wrongs: readonly WeakCellWrong[], base: string, limit = 3): WeakCellLink[] {
+  const stat = new Map(types.map((t) => [t.typeId, t]))
+  const byType = new Map<string, WeakCellWrong[]>()
+  for (const w of wrongs) {
+    if (!w.itemId || !w.typeId) continue
+    const list = byType.get(w.typeId) ?? []
+    if (!list.some((x) => x.itemId === w.itemId)) list.push(w)
+    byType.set(w.typeId, list)
+  }
+  const rateOf = (id: string) => { const t = stat.get(id); return t && t.answered > 0 ? t.correct / t.answered : 1 }
+  return [...byType.entries()]
+    .sort(([a, x], [b, y]) => y.length - x.length || rateOf(a) - rateOf(b) || (a < b ? -1 : a > b ? 1 : 0))
     .slice(0, limit)
+    .map(([typeId, list]) => {
+      const t = stat.get(typeId)
+      return {
+        typeId,
+        answered: t?.answered ?? list.length,
+        correct: t?.correct ?? 0,
+        wrongWithScreen: list.length,
+        href: `${base}?tab=records&view=wrong&type=${encodeURIComponent(typeId)}`,
+        items: list.slice(0, 3).map((w) => ({ href: itemDxHref(w.itemId as string, w.sessionId), label: w.examLabel ? `${w.examLabel} ${w.no}번` : `${w.no}번` })),
+      }
+    })
 }

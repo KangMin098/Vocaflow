@@ -61,6 +61,7 @@ import { useTheaterSfx } from '@/lib/csat/theater-sfx'
 import { track } from '@/lib/analytics/client'
 import type { MeaningNote } from '@/lib/csat/meaning-note'
 import { touchedItems, withView } from '@/lib/csat/continuity'
+import { examIdOf, isKiceExam } from '@/lib/csat/exam-id'
 import { pickNextItem } from '@/lib/csat/next-item'
 import { distractorsAreTrue, teachingModelOf } from '@/lib/csat/teaching-contract'
 import { fromItemSlug, toItemSlug } from '@/lib/csat/item-slug'
@@ -104,6 +105,8 @@ import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
 import { LoopRail, loopStage } from './LoopRail'
 import { LoopSummaryCard } from './LoopSummaryCard'
 import { CriterionCard } from './CriterionCard'
+import { LoopNextBar, type LoopStep } from './LoopNextBar'
+import nextBarStyles from './loop-next-bar.module.css'
 import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
 import { skeletonSentenceForRange } from './judge-paper-pick'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
@@ -446,9 +449,13 @@ export function AnalysisTheater({
   const revealedEarly = useRef(false)
   // ── 대조(설계서 §3-2) — 판단을 확정했거나 건너뛴 직후의 화면. 「더 깊이」 로 나가면 기존 장면 화면이다
   const [contrast, setContrast] = useState(false)
+  // 대조 뒤 한 바퀴 화면 단계(3차 ⑨ · v2) — 대조 → 기준 → 적용 → 얻은 것. 마지막 화면에 한 번 닿으면 loopDone(같은 유형 다음 · 마치기가 그때 드러난다)
+  const [loopStep, setLoopStep] = useState<LoopStep>('contrast')
+  const [loopDone, setLoopDone] = useState(false)
   // 지금 왼쪽(문장 지도 · 원문의 선지 표시)에 비추는 선지
   const [contrastPick, setContrastPick] = useState<number | null>(null)
   const [contrastFolded, setContrastFolded] = useState(false)
+  const [contrastFlash, setContrastFlash] = useState(0)
   // 건너뛴 열람의 「많이 고른 선지」 번호(판단 라우트 응답) — 확정한 판단은 judged 에 있다
   const [skipMain, setSkipMain] = useState<number | null>(null)
   // 대조 뒤에 권하는 적용 문항(서버가 고른 하나 · 없으면 null)
@@ -1203,9 +1210,12 @@ export function AnalysisTheater({
   // 저장된 예측과 출제자 답의 대조 · 완료 카드의 채점도 정답 공개다 — 동의 전에는 그리지 않는다(T-0140 r6 R6-01)
   const diff = mine && !withheld && revealed ? <GateDiff commit={mine} result={grade(mine, gate)} gateKey={gate} /> : null
   const nextLive = useMemo(() => {
+    // v2 — 「같은 유형 다음 문항」 은 평가원(수능 · 모평) 문항만 잇는다(학평 제외 · 3차 ⑨)
+    const kiceOnly = (id: string) => !v2 || isKiceExam(examIdOf(id))
+    // 처음 값(next)은 서버가 같은 규칙으로 고른 것이다(page.tsx)
     if (!seen) return next ? { ...next, revisit: false } : null
     const pick = pickNextItem(
-      siblings.map((x) => ({ id: x.id, slug: x.slug, exam_label: x.label, no: x.no, explained: true })),
+      siblings.filter((x) => kiceOnly(x.id)).map((x) => ({ id: x.id, slug: x.slug, exam_label: x.label, no: x.no, explained: true })),
       itemId,
       () => true,
       seen,
@@ -1213,7 +1223,7 @@ export function AnalysisTheater({
     // 기출 탐구에서 왔으면(backTo=browse · backHref = 검증된 서가 주소) 다음 문항도 같은 조건(ret)을 이어 간다(v3 M1)
     const ret = backTo === 'browse' ? `?ret=${encodeURIComponent(backHref)}` : ''
     return pick ? { href: `/csat/item/${pick.item.slug}${ret}`, label: `${pick.item.exam_label} ${pick.item.no}번`, revisit: pick.revisit } : null
-  }, [seen, next, siblings, itemId, backTo, backHref])
+  }, [seen, next, siblings, itemId, backTo, backHref, v2])
   const done =
     finished && session ? (
       <SessionDone
@@ -1567,6 +1577,12 @@ export function AnalysisTheater({
   // 원문 열(기기 문제지 글자) 위 문장 표시 — 판단 중에는 짚은 문장, 대조 중에는 고른 선지가 기대는 문장. 문제지가 없으면 비어 있다
   const flowSentences = judging || probing ? (judgeSentence != null ? [judgeSentence] : []) : contrast && contrastFocus ? contrastFocus : []
   const flowRanges = paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), flowSentences)
+  // 3차 ⑦ — 지문이 열려 있으면 대조를 지문 위에서: 정답 근거 초록 밑줄 · 내가 끌린 구절 빨간 점선 · 고른 선지 자리 깜빡. 공개 자료(제출 응답)가 온 뒤에만
+  const contrastOnPaper = v2 && contrastOn && paperOpen && paperStatus === 'ready' && Boolean(map?.sentences.length)
+  const toneRanges = (id: string | null) => (id ? paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), map?.placements.find((x) => x.id === id)?.sentences ?? []) : [])
+  const paperTones = contrastOnPaper
+    ? { answer: toneRanges('answer'), lure: toneRanges(judged && !judged.isCorrect ? `reject:${judged.choice}` : null), flash: contrastFocus ? flowRanges : [], flashKey: contrastFlash }
+    : null
   const mapFocus = checkFocus ?? (msActive ? (msMapOk && msSpeak.length ? msSpeak.map((n) => n - 1) : msMapOk && !msChip && msFocus.length ? msFocus.map((n) => n - 1) : null) : v3Linkable && v3Evidence ? v3Evidence.sentences.map((n) => n - 1) : null)
   const focusSummary = checkFocus ? checkFocus.map((n) => n + 1) : msActive ? (msMapOk && msFocus.length ? msFocus : []) : v3Linkable && v3Evidence ? v3Evidence.sentences : []
   // 이해 확인 「선택한 N번 문장 지도에서 보기」 — 명시적으로 누를 때만. 감춘 지도 · 없는 지도 · 문장 수 불일치 · 범위 밖이면 비추지 않는다.
@@ -1609,6 +1625,12 @@ export function AnalysisTheater({
   const loopFocus = v2 && Boolean(judge) && !deeperOpen && tab === 'analysis' && (judging || probing != null || contrastOn)
   // 한 바퀴 중(2차 ④) — 머리 탭(분석 환경 · 목록 · 기출 찾기)은 「이 문항에서 얻은 것」 뒤로 옮긴다
   const loopNavLater = v2 && Boolean(judge)
+  const loopHoldsNav = loopNavLater && !loopDone && !finished
+  const goLoopStep = (s: LoopStep) => {
+    setLoopStep(s)
+    if (s === 'summary') setLoopDone(true)
+    requestAnimationFrame(() => contrastRef.current?.scrollTo?.({ top: 0 }))
+  }
   const selectEnvironment = (next: boolean, how: 'push' | 'replace' = 'push') => {
     setOverview(next)
     setTab('analysis')
@@ -1859,7 +1881,7 @@ export function AnalysisTheater({
             </button>
           ) : null}
           <div className={styles.stream}>
-            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} highlights={flowRanges.length ? flowRanges : undefined} mark={paperMarkReq} onSentenceSelect={v2 && judging && paperStatus === 'ready' && map?.sentences.length ? (r) => { const k = skeletonSentenceForRange(currentPassage, map.sentences.map((x) => x.chars), r); if (k != null) setJudgeSentence(judgeSentence === k ? null : k) } : undefined} />
+            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} highlights={!paperTones && flowRanges.length ? flowRanges : undefined} tones={paperTones} mark={paperMarkReq} onSentenceSelect={v2 && judging && paperStatus === 'ready' && map?.sentences.length ? (r) => { const k = skeletonSentenceForRange(currentPassage, map.sentences.map((x) => x.chars), r); if (k != null) setJudgeSentence(judgeSentence === k ? null : k) } : undefined} />
           </div>
           {/* 문항 단위 행동 — 「마치기」 는 열람 종료이지 이해 판정이 아니다 */}
           <div className={styles.itemActions} data-testid="workspace-actions">
@@ -1873,7 +1895,8 @@ export function AnalysisTheater({
                 지난번 {resumedAt + 1}단계에서 이어서 봐요
               </p>
             ) : null}
-            <div className={styles.itemActionRow}>
+            {/* 한 바퀴(v2) 동안은 마치기 · 같은 유형 다음 문항을 감춘다 — 「이 문항에서 얻은 것」 에 닿은 뒤(또는 마친 문항)에만(3차 ⑨) */}
+            <div className={styles.itemActionRow} hidden={loopHoldsNav}>
               {session && !finished ? (
                 <button type="button" className={styles.finishBtn} onClick={finish} data-testid="finish-item">
                   이 문항 마치기
@@ -1897,7 +1920,7 @@ export function AnalysisTheater({
 
         {/* ── 메인 작업 프레임 ─────────────────────────────── */}
         <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id} data-judging={judging || probing != null}>
-          {v2 && judge ? <LoopRail stage={loopStage({ phase: judge.phase, judging, probing: probing != null, contrastOn, criterionKept: principleSaved })} /> : null}
+          {v2 && judge ? <LoopRail stage={loopStage({ phase: judge.phase, judging, probing: probing != null, contrastOn, criterionKept: principleSaved, step: loopStep })} /> : null}
           {probing ? (
             <div className={styles.judgeFirstPane}>
               <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={() => void finishProbe()} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
@@ -1959,7 +1982,8 @@ export function AnalysisTheater({
             </p>
           ) : null}
           <div className={styles.frameHead} data-testid="workspace-head">
-            <p className={styles.frameCrumb}>
+            {/* 한 바퀴(v2) 대조 화면에서는 속 이름(묶음 / 장면)을 내지 않는다 — 판 머리가 지금 단계를 말한다(3차 ⑩) */}
+            <p className={styles.frameCrumb} hidden={v2 && contrastOn}>
               <span>{group.label}</span>
               {sceneDef && sceneDef.label !== group.label ? (
                 <>
@@ -1985,6 +2009,7 @@ export function AnalysisTheater({
             <button
               type="button"
               className={styles.toolBtn}
+              hidden={contrastOnPaper}
               aria-pressed={evidenceCollapsed}
               onClick={() => {
                 if (!evidenceCollapsed) stashScene()
@@ -1993,7 +2018,7 @@ export function AnalysisTheater({
               }}
               data-testid="evidence-toggle"
             >
-              {evidenceCollapsed ? <PanelLeftOpen size={13} aria-hidden /> : <PanelLeftClose size={13} aria-hidden />} {evidenceCollapsed ? '근거 판 열기' : '근거 판 접기'}
+              {evidenceCollapsed ? <PanelLeftOpen size={13} aria-hidden /> : <PanelLeftClose size={13} aria-hidden />} {v2 ? (evidenceCollapsed ? '지문 지도 열기' : '지문 지도 접기') : evidenceCollapsed ? '근거 판 열기' : '근거 판 접기'}
             </button>
           </div>
 
@@ -2004,14 +2029,14 @@ export function AnalysisTheater({
               <TypeJudgment key={`${judgmentItem.id}@${judgmentItem.version.analysisVersion}:${judgmentItem.version.unitsHash}`} item={judgmentItem} reveal={judgmentReveal} stages={['first']} />
             </section>
           ) : null}
-          <div className={styles.panes} data-collapsed={evidenceCollapsed} ref={panesRef}>
-            {!evidenceCollapsed ? <EvidenceResizer panesRef={panesRef} /> : null}
-            {/* ── 근거·관계 판: 선택한 근거의 위치 · 관계 ── */}
-            {!evidenceCollapsed ? (
+          <div className={styles.panes} data-collapsed={evidenceCollapsed || contrastOnPaper} ref={panesRef}>
+            {!evidenceCollapsed && !contrastOnPaper ? <EvidenceResizer panesRef={panesRef} /> : null}
+            {/* ── 근거·관계 판: 선택한 근거의 위치 · 관계 · 대조를 지문 위에서 할 때는 빠진다(3차 ⑦) ── */}
+            {!evidenceCollapsed && !contrastOnPaper ? (
               <section className={styles.pane} aria-label="근거·관계" data-testid="pane-evidence" data-view={showRelation ? 'relation' : 'map'}>
                 <div className={styles.paneHead}>
                   <Code2 size={13} aria-hidden />
-                  <span className={styles.file}>근거·관계</span>
+                  <span className={styles.file}>{v2 ? '지문 지도' : '근거·관계'}</span>
                   {relation ? (
                     <span className={styles.viewSwitch} role="group" aria-label="근거 판 보기">
                       <button type="button" aria-pressed={!showRelation} onClick={() => setEvidenceView('map')} data-testid="evidence-view-map">
@@ -2087,9 +2112,9 @@ export function AnalysisTheater({
             <section className={styles.pane} aria-label={tab === 'analysis' ? '설명·판단' : '강의 도구'} data-testid="pane-explain">
               <div className={styles.paneHead}>
                 <Terminal size={13} aria-hidden />
-                <span className={styles.file}>{tab === 'analysis' ? (contrastOn ? '대조' : sceneDef?.label ?? '설명') : TABS.find((t) => t.id === tab)?.label}</span>
+                <span className={styles.file}>{tab === 'analysis' ? (contrastOn ? (v2 && loopStep !== 'contrast' ? ({ criterion: '기준', apply: '적용', summary: '이 문항에서 얻은 것' } as const)[loopStep] : '대조') : sceneDef?.label ?? '설명') : TABS.find((t) => t.id === tab)?.label}</span>
                 {tab === 'analysis' && contrastOn ? (
-                  <em>내 선택 → 정답 근거 → 기준</em>
+                  v2 ? null : <em>내 선택 → 정답 근거 → 기준</em>
                 ) : tab === 'analysis' && revealed && !withheld && judge ? (
                   <button type="button" className={styles.paneBack} onClick={() => setContrast(true)} data-testid="contrast-back">
                     대조로 돌아가기
@@ -2105,6 +2130,7 @@ export function AnalysisTheater({
 
               {tab === 'analysis' && contrastOn ? (
                 <div className={`${styles.paneBody} ${styles.blockPane}`} ref={contrastRef} tabIndex={-1} aria-label="대조" data-testid="pane-contrast">
+                  {!v2 || loopStep === 'contrast' ? (
                   <ContrastPanel
                     order={contrastPlan}
                     outcome={judged}
@@ -2113,14 +2139,59 @@ export function AnalysisTheater({
                     picked={contrastPick}
                     onPick={(n) => {
                       setContrastPick(n)
-                      if (n != null) { setEvidenceCollapsed(false); setEvidenceView('map') }
+                      if (contrastOnPaper) setContrastFlash((k) => k + 1)
+                      else if (n != null) { setEvidenceCollapsed(false); setEvidenceView('map') }
                     }}
                     foldedOpen={contrastFolded}
                     onFoldedOpen={setContrastFolded}
                     v2={v2}
                     sentenceCount={map?.sentences?.length ?? 0}
+                    onPaper={contrastOnPaper}
                   />
-                  {criterion ? (v2 ? <CriterionCard criterion={criterion} kept={principleSaved} onKeep={(text) => savePrinciple(text)} /> : <CriterionLine criterion={criterion} kept={principleSaved} onKeep={() => savePrinciple()} />) : null}
+                  ) : null}
+                  {v2 ? (
+                    <>
+                      {loopStep === 'criterion' && criterion ? <CriterionCard criterion={criterion} kept={principleSaved} onKeep={(text) => savePrinciple(text)} /> : null}
+                      {loopStep === 'apply' ? (
+                        <div data-testid="loop-apply">
+                          <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
+                          {!applyNext && (judge?.phase ?? 'practice') === 'practice' ? (
+                            <p className={`${nextBarStyles.empty} break-keep`} data-testid="loop-apply-empty">이 문항과 같은 설계로 짝지은 문항이 아직 없어요.</p>
+                          ) : null}
+                        </div>
+                      ) : null}
+                      {loopStep === 'summary' ? (
+                        <LoopSummaryCard
+                          summary={loopSummary({
+                            outcome: judged,
+                            temptingLine: judged && !judged.isCorrect ? (() => { const b = blocks.find((x) => x.key === `analysis:reject:${judged.choice}`); return b && (b.temptingCount ?? 0) > 0 ? b.body[0] ?? null : null })() : null,
+                            answerSentences: map?.placements?.find((p) => p.id === 'answer')?.sentences ?? [],
+                            // 담은 기준만 「기준 한 줄」 로 — 담지 않았으면 「아직 없음」(쌓이지 않은 것을 얻은 것처럼 말하지 않는다)
+                            criterion: principleSaved ? criterion?.statement ?? null : null,
+                            now: summaryNow,
+                          })}
+                        />
+                      ) : null}
+                      {loopStep === 'summary' ? (
+                        <div className={styles.afterLoopNav} role="group" aria-label="이 문항 다음에 볼 곳" data-testid="after-loop-nav">
+                          {headNav}
+                        </div>
+                      ) : null}
+                      {loopStep === 'summary' ? (
+                        <DeeperMenu
+                          open={deeperOpen}
+                          onOpen={setDeeperOpen}
+                          scenes={SCENES.filter((x) => !availableScenes || availableScenes.includes(x.id)).map((x) => ({ id: x.id, label: x.label }))}
+                          onScene={(id) => { setContrast(false); pickScene(id as SceneId); focusContrastBack() }}
+                          onOverview={() => selectEnvironment(true)}
+                          onLecture={lec && steps.length ? () => { setContrast(false); setTab('script'); focusContrastBack() } : null}
+                        />
+                      ) : null}
+                      <LoopNextBar step={loopStep} hasCriterion={Boolean(criterion)} criterionKept={principleSaved} onNext={goLoopStep} />
+                    </>
+                  ) : (
+                  <>
+                  {criterion ? <CriterionLine criterion={criterion} kept={principleSaved} onKeep={() => savePrinciple()} /> : null}
                   {/* 적용 링크 옆에 「다른 기출 찾기」 — 검수된 비교 쌍이 없는 문항에서도 지금 유형으로 다른 기출을 고를 수 있게(비교 쌍은 만들지 않는다) */}
                   <div className={styles.applyRow} data-testid="contrast-next-row">
                     <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
@@ -2130,22 +2201,6 @@ export function AnalysisTheater({
                       </button>
                     ) : null}
                   </div>
-                  {v2 ? (
-                    <LoopSummaryCard
-                      summary={loopSummary({
-                        outcome: judged,
-                        temptingLine: judged && !judged.isCorrect ? (() => { const b = blocks.find((x) => x.key === `analysis:reject:${judged.choice}`); return b && (b.temptingCount ?? 0) > 0 ? b.body[0] ?? null : null })() : null,
-                        answerSentences: map?.placements?.find((p) => p.id === 'answer')?.sentences ?? [],
-                        criterion: criterion?.statement ?? null,
-                        now: summaryNow,
-                      })}
-                    />
-                  ) : null}
-                  {loopNavLater ? (
-                    <div className={styles.afterLoopNav} role="group" aria-label="이 문항 다음에 볼 곳" data-testid="after-loop-nav">
-                      {headNav}
-                    </div>
-                  ) : null}
                   <DeeperMenu
                     open={deeperOpen}
                     onOpen={setDeeperOpen}
@@ -2154,6 +2209,8 @@ export function AnalysisTheater({
                     onOverview={() => selectEnvironment(true)}
                     onLecture={lec && steps.length ? () => { setContrast(false); setTab('script'); focusContrastBack() } : null}
                   />
+                  </>
+                  )}
                 </div>
               ) : null}
               {tab === 'analysis' && !contrastOn ? (
