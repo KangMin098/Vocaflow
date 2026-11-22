@@ -318,10 +318,11 @@ export function allDoneSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule 
  *   고1 R3-D1(주장) — 고1 띠 주장 문항이 14/16 뿐(당위 표현 글 소진 · 초안 da218585 · 작업 N1 2026-11-22) → 이웃 품목(주제 · 요지 R3-D2 권) 확정.
  */
 export const CELL_BOOK_PLAN: Partial<Record<Basis, Partial<Record<CellId, 'none' | 'neighbor_only'>>>> = {
-  g1: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only', 'R3-D1': 'neighbor_only' },
-  g2: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
+  // N 11-22 밤: 계획에 들어오는데(받는 칸 사실 셈 · 목표 1~8) 정확 유형 권이 은행에 없는 칸 넷 → 이웃만 — 고1 V2-D2 · 고2 V2-D4 · 고3 R3-D1 · 고3 V2-D2(이웃 권은 cell-book-plan 시험에 고정)
+  g1: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only', 'R3-D1': 'neighbor_only', 'V2-D2': 'neighbor_only' },
+  g2: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only', 'V2-D4': 'neighbor_only' },
   // 고3 이웃만 — `_f/B_EMPTY_CELLS_20261121.md` §1 8~10행(정확 유형 없음 · 학습자 수요 0 · 11-21 B 결정)
-  kice3: { 'R2-D4': 'neighbor_only', 'S2-D2': 'neighbor_only', 'S2-D4': 'neighbor_only' },
+  kice3: { 'R2-D4': 'neighbor_only', 'S2-D2': 'neighbor_only', 'S2-D4': 'neighbor_only', 'R3-D1': 'neighbor_only', 'V2-D2': 'neighbor_only' },
 }
 export const cellBookPlan = (basis: Basis | null | undefined, cell: CellId) => (basis ? CELL_BOOK_PLAN[basis]?.[cell] ?? null : null)
 const BOOK_PLAN_HEAD = {
