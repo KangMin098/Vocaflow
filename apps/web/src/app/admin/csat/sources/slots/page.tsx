@@ -21,6 +21,7 @@ import {
   slotKey, summarizeGaps, summarizeOrders, summarizeUnjudged, type PlanView, type SlotOrderRow,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
+import { genreBaseline, genreTotals, sharesText, type GenreRow } from '@/lib/factory/source-slots/genre'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 import { createSlotOrderAction, saveDemandPlanAction, saveReuseRuleAction } from './actions'
@@ -28,7 +29,7 @@ import s from './slots.module.css'
 
 export const dynamic = 'force-dynamic'
 
-const TABS = { slots: '자리', sources: '원천', orders: '주문' } as const
+const TABS = { slots: '자리', sources: '원천', orders: '주문', genre: '갈래 기준' } as const
 type Tab = keyof typeof TABS
 
 interface SpanRow {
@@ -69,7 +70,7 @@ const planUnset = (d: DemandSource) => d.kind !== 'map' && demandPlanUnset(d)
 /** 주소 조립 — 탭 · 수요원 · 자리를 함께 남긴다(하나를 바꿔도 나머지는 유지). */
 function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; band?: string; type?: string }): string {
   const q = new URLSearchParams()
-  if (p.tab === 'sources' || p.tab === 'orders') q.set('tab', p.tab)
+  if (p.tab === 'sources' || p.tab === 'orders' || p.tab === 'genre') q.set('tab', p.tab)
   if (p.demand && p.demand !== 'all') q.set('demand', p.demand)
   if (p.plan === 'proposed') q.set('plan', 'proposed')
   if (p.band && p.type) { q.set('band', p.band); q.set('type', p.type) }
@@ -80,7 +81,7 @@ function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; ba
 export default async function SourceSlotsPage({ searchParams = {} }: { searchParams?: SP }) {
   await requireAdmin('/admin/csat/sources/slots')
   const tabRaw = first(searchParams.tab)
-  const tab: Tab = tabRaw === 'sources' || tabRaw === 'orders' ? tabRaw : 'slots'
+  const tab: Tab = tabRaw === 'sources' || tabRaw === 'orders' || tabRaw === 'genre' ? tabRaw : 'slots'
   const demand = parseDemand(searchParams.demand, DEMAND_SOURCES)
   const db = createAdminClient()
   const planView = parsePlanView(searchParams.plan)
@@ -166,7 +167,7 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
         </form>
       ) : null}
       {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} reuse={reuse.mode} planView={planView} />
-        : tab === 'orders' ? <OrdersTab db={db} /> : <SourcesTab db={db} />}
+        : tab === 'orders' ? <OrdersTab db={db} /> : tab === 'genre' ? <GenreTab db={db} /> : <SourcesTab db={db} />}
     </div>
   )
 }
@@ -356,6 +357,46 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
         )}
       </section>
     </>
+  )
+}
+
+/** 갈래 기준 — 기출(in_scope) 유형마다 서술 방식 · 분야 · 문체 · 추상도 비율과 낱말 수 평균. RPC 는 집계만(본문 없음). */
+async function GenreTab({ db }: { db: Db }) {
+  const g = await call<GenreRow>(db, 'admin_csat_genre_baseline')
+  if (g.error) return <ErrorBox msg={g.error} />
+  const all = genreBaseline(g.data)
+  const rows = all.filter((r) => !r.retired)
+  const retired = all.filter((r) => r.retired)
+  if (all.length === 0) return <p className={s.note}>기출 문항이 없습니다.</p>
+  const t = genreTotals(all)
+  return (
+    <div className={s.scroll}>
+      <p className={s.note}>
+        <strong>기출 {t.items.toLocaleString()}문항</strong> · 아직 판정 안 됨 {t.unjudged.toLocaleString()}
+        <span className={s.flags}> (비율은 판정된 문항만 분모 · 규칙 docs/source-admin/GENRE_RULES.md)</span>
+      </p>
+      <table className={s.list}>
+        <caption className={s.srOnly}>기출 유형별 갈래 기준</caption>
+        <thead><tr><th scope="col">유형</th><th scope="col">문항</th><th scope="col">아직 판정 안 됨</th><th scope="col">서술 방식</th><th scope="col">분야</th><th scope="col">문체</th><th scope="col">추상도</th><th scope="col">낱말 수 평균</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.type_id}>
+              <th scope="row" className="break-keep">{r.type_name}<span className={s.flags}> {r.type_id}</span></th>
+              <td>{r.items.toLocaleString()}</td>
+              <td>{r.unjudged ? r.unjudged.toLocaleString() : '0'}</td>
+              <td className="break-keep">{sharesText(r.mode)}</td>
+              <td className="break-keep">{sharesText(r.field)}</td>
+              <td className="break-keep">{sharesText(r.register)}</td>
+              <td className="break-keep">{sharesText(r.abstraction)}</td>
+              <td>{r.wordsAvg ?? '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {retired.length ? (
+        <p className={s.note}>폐지 유형은 표에서 뺐습니다(머리 합에는 듦): {retired.map((r) => `${r.type_id} ${r.items}`).join(' · ')}</p>
+      ) : null}
+    </div>
   )
 }
 
