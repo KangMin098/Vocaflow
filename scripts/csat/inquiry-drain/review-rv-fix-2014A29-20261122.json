@@ -1,0 +1,14 @@
+{
+  "reviewer": "rv-fix-2014A29-20261122",
+  "verdicts": [
+    {
+      "id": "2014A#29",
+      "verdict": "revise",
+      "codes": [
+        "R1"
+      ],
+      "content_hash": "44c3e3c1ac20211c",
+      "why": "선지 3 의 meaning_ids 가 m2(주말은 오후 5시에 닫는다 · Weekends 9-5)인데 판정 근거는 Hours 별표 각주 first Monday of every month 다. 화면에서 선지 3 을 누르면 주말 마감 의미가 강조되어 휴관 주기 근거로 오해된다. 각주를 별도 의미(예: m6 · 5번 문장 · expression \"closed on the first Monday of every month\" · 매달 첫째 월요일만 휴관 · scope frequency/time)로 추가하고 선지 3 을 그것에 묶어야 한다. 그 밖에 distractors·principle·requirement·design·decisive 는 원문과 맞고 보류·잘림 잔재 없음, 정답 ⑤ 를 requirement·principle 에서 미리 흘리지 않음."
+    }
+  ]
+}

@@ -176,6 +176,20 @@
    "content_hash": "de6f57d7885c36ff",
    "criteria": "pair-v1.0",
    "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-40 의 pass(572d38b6d4785415) 승계"
+  },
+  {
+   "pair_id": "2014A#29~M2106#28",
+   "verdict": "pass",
+   "content_hash": "9cb350d3bec7c531",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-42 의 pass(e3d897a14069c661) 승계"
+  },
+  {
+   "pair_id": "2014A#29~2016#26",
+   "verdict": "pass",
+   "content_hash": "ae5494a9a5bcb209",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-42 의 pass(6fb872956a02e0dc) 승계"
   }
  ]
 }
