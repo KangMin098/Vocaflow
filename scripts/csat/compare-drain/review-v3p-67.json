@@ -1,0 +1,115 @@
+{
+  "reviewer": "rv-v3p-67",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2016#35~M2606#36",
+      "verdict": "pass",
+      "content_hash": "e7472667bc8fe168",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#36~M2606#37",
+      "verdict": "pass",
+      "content_hash": "e20ee87b5991f888",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2016#36~M2606#37",
+      "verdict": "pass",
+      "content_hash": "0fec05b83a463d03",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2206#37~M2606#37",
+      "verdict": "pass",
+      "content_hash": "1255fb601535dfe5",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2006#37~M2606#37",
+      "verdict": "pass",
+      "content_hash": "ff029482e84973ce",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2406#37~M2609#36",
+      "verdict": "revise",
+      "content_hash": "d382798da501f8a7",
+      "codes": [
+        "P1"
+      ],
+      "why": "왼쪽 M2406#37 ⑤ 근거 「However 가 뒤집을 부정적 느낌은 (B) 6번 문장에만 있다」가 원문과 맞지 않는다 — 주어진 글 1번 문장에 embarrassment and self-consciousness 가 이미 있어 (C) However 가 1번 바로 뒤에 오는 것 자체는 성립할 수 있다. ⑤가 지워지는 실제 이음매는 (C) 뒤에 (B)가 와 긍정 전환 뒤 다시 부정적 노출감(4~6번)으로 돌아가고, (A) 2번 loss of face 가 받을 8번 apology 와 떨어지는 점이다. 수정안: 왼쪽 대응을 M2406#37 ①(Maybe 추측이 7번 근거보다 앞섬)처럼 「첫 자리 표지의 근거 부재」가 원문으로 성립하는 선지로 바꾸거나 not_applicable"
+    },
+    {
+      "pair_id": "2017#36~M2609#36",
+      "verdict": "pass",
+      "content_hash": "a3b0ba41cc61cc3f",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2106#36~M2609#36",
+      "verdict": "pass",
+      "content_hash": "5173dd33e8d91e14",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#37~M2609#36",
+      "verdict": "pass",
+      "content_hash": "249dcbf7da6f0b9c",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2015#37~M2706#36",
+      "verdict": "pass",
+      "content_hash": "d28d27f08d1af8ee",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#37~M2706#36",
+      "verdict": "pass",
+      "content_hash": "703ee2a403c0a30a",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2017#36~M2706#36",
+      "verdict": "pass",
+      "content_hash": "428911d6592be64c",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#37~M2706#36",
+      "verdict": "pass",
+      "content_hash": "3cd570805210bb4d",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2406#37~M2706#37",
+      "verdict": "revise",
+      "content_hash": "5e434eabfde518dc",
+      "codes": [
+        "P1"
+      ],
+      "why": "두 번째 대응의 왼쪽 M2406#37 ⑤ 근거 「However 가 뒤집을 부정적 느낌은 (B) 6번 문장에만 있다」가 원문과 맞지 않는다 — 1번 문장에 embarrassment and self-consciousness 가 있다. 첫 번째 대응(① Maybe 추측이 (C) 7번보다 앞섬 ↔ M2706 ① By extension)은 성립한다. 수정안: 두 번째 대응을 삭제하거나 ⑤의 실제 실패 이음매((C)-(B)에서 긍정 전환 뒤 부정 묘사로 되돌아감, (A)가 8번 apology 와 떨어짐)로 고치되 그러면 오른쪽 ②(also 전제 부재)와 같은 규칙이 아니므로 대응에서 뺀다"
+    },
+    {
+      "pair_id": "2016#35~M2706#37",
+      "verdict": "pass",
+      "content_hash": "439d100ff8e36ecc",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    }
+  ]
+}

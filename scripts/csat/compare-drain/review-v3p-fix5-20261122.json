@@ -1,0 +1,427 @@
+{
+  "reviewer": "rv-v3p-fix5-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014A#28~M2406#30",
+      "verdict": "revise",
+      "content_hash": "e9dfbaf144fe3200",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2014A#28~2015#30",
+      "verdict": "pass",
+      "content_hash": "093c40f889f5ffd7",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014A#28~M1809#29",
+      "verdict": "pass",
+      "content_hash": "68a5b0b1e581573a",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014B#28~M2406#30",
+      "verdict": "revise",
+      "content_hash": "796c0f52ad841fed",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2014B#28~M2106#30",
+      "verdict": "pass",
+      "content_hash": "43ac2c93c37a12f6",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2015#30~2016#29",
+      "verdict": "pass",
+      "content_hash": "7bdb84153211a073",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2016#29~M2406#30",
+      "verdict": "revise",
+      "content_hash": "38a8b6657c169df2",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2016#29~2019#30",
+      "verdict": "pass",
+      "content_hash": "678cd87fce211973",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2017#29~M2406#30",
+      "verdict": "revise",
+      "content_hash": "e88586e9ec7a775c",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2015#30~2017#29",
+      "verdict": "pass",
+      "content_hash": "37a364e214d1e4e4",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2018#29~M2406#30",
+      "verdict": "revise",
+      "content_hash": "bb8714abed861135",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2019#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "63662843cebd35fa",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2019#30~2023#30",
+      "verdict": "pass",
+      "content_hash": "175884bb50d2cb95",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014B#28~2019#30",
+      "verdict": "pass",
+      "content_hash": "296a931e05bddb42",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "bcab060c3b219cd3",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2020#30~2025#30",
+      "verdict": "pass",
+      "content_hash": "e248ff0ee5963ef3",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#30~M2506#30",
+      "verdict": "pass",
+      "content_hash": "bbc60ab1857fe015",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "1d0439828709afa2",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2021#30~2025#30",
+      "verdict": "pass",
+      "content_hash": "fbe07720f8b80f9d",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#30~M2509#30",
+      "verdict": "pass",
+      "content_hash": "8f24e5d435bc3883",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2022#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "99b401b7e5ba29e4",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2022#30~M2509#30",
+      "verdict": "pass",
+      "content_hash": "113e59559d5931b9",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2022#30~2023#30",
+      "verdict": "pass",
+      "content_hash": "2959284365d10dbb",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2023#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "870ef71eac89216e",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2014B#28~2023#30",
+      "verdict": "pass",
+      "content_hash": "264d9e8e9cea21a5",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2023#30~M2006#30",
+      "verdict": "pass",
+      "content_hash": "b6c5687a6fa3c59d",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2024#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "9a34e7a7730f29e7",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2024#30~M2606#30",
+      "verdict": "pass",
+      "content_hash": "799825eb23d1bce8",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2024#30~M2106#30",
+      "verdict": "pass",
+      "content_hash": "4392890b5bd035e6",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2025#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "160b74398d493e57",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2025#30~M2206#30",
+      "verdict": "pass",
+      "content_hash": "0e1ea14a3e5660be",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2025#30~M2106#30",
+      "verdict": "pass",
+      "content_hash": "7f5e91f45d581461",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2026#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "229394825bfa286c",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2018#29~2026#30",
+      "verdict": "pass",
+      "content_hash": "26c4dfbfe18d3f01",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M1809#29~M2406#30",
+      "verdict": "revise",
+      "content_hash": "14799cae5b18e9a0",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2015#30~M1809#29",
+      "verdict": "pass",
+      "content_hash": "589ae21c1f0b29ea",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2006#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "5e9dfec237e5941b",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "2018#29~M2006#30",
+      "verdict": "pass",
+      "content_hash": "739f1f1550b8d252",
+      "codes": [],
+      "why": "두 선지 모두 한 칸·한 밑줄만 어긋나고, 그 낱말이 원문 근거 문장의 방향과 실제로 반대임을 확인했다. kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2106#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "b67c70512131b3ea",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2109#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "b4df758913f73fba",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2206#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "a32a2dc3140b64ab",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2209#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "91cb832b74947e03",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2309#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "3d9138a854ad50d9",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2406#30~M2409#30",
+      "verdict": "revise",
+      "content_hash": "fe342de11ffe27cb",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2406#30~M2506#30",
+      "verdict": "revise",
+      "content_hash": "a572e334fb4059d9",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2406#30~M2509#30",
+      "verdict": "revise",
+      "content_hash": "0be7bd8a0ac0d41b",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2406#30~M2606#30",
+      "verdict": "revise",
+      "content_hash": "574236d56d0e7323",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2406#30~M2609#30",
+      "verdict": "revise",
+      "content_hash": "8258dca5bae5c30d",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    },
+    {
+      "pair_id": "M2406#30~M2706#30",
+      "verdict": "revise",
+      "content_hash": "8e4beea8661cea33",
+      "codes": [
+        "P3",
+        "P1"
+      ],
+      "why": "M2406#30 ⑤(prepare·purposefully·independent)는 (A) prepare 도 틀린 칸이라 어긋난 칸이 둘이다(v3 decisive 도 두 칸을 든다). 공통 조건 「선지의 어긋난 낱말 하나가 반의어로 바뀌어 있다」가 이 선지에는 성립하지 않고, ⑤는 (A) 칸만으로도 지워져 (B) 칸 반의어 치환이 판정을 정한다는 대응이 상대 선지(한 칸만 틀림)와 같은 방식이 아니다. 「이 선지에는 (A) prepare 도 있으나」라는 단서는 limitation 이 아니라 관계 설명에만 있고 limitation 은 이 차이를 말하지 않는다. 수정안: 오른쪽을 M2406#30 ①(compensate·randomly·protective — (C) 한 칸만 틀림, 6번 문장 충분한 경험 뒤 independent 방향과 반대)로 바꾸거나, ⑤를 유지하려면 not_applicable 로 둔다"
+    }
+  ]
+}
