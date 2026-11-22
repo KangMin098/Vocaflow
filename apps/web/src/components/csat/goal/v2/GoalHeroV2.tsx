@@ -81,7 +81,7 @@ export function GoalHeroV2({ view, goal, next, onStartPlan, busy = false }: { vi
             </li>)
         })}
       </ol>
-      <p className="mt-3 break-keep font-semibold" data-testid="hero-distance">{reached ? `${REACHED_SAYS} — ${REACHED_NEXT_SAYS}` : distanceSays(current, target, cellsLeft, view.stage === 'ready' ? scorePendingSays(view.reached) : null)}</p>
+      <p className="mt-3 break-keep font-semibold" data-testid="hero-distance">{reached ? `${REACHED_SAYS} — ${REACHED_NEXT_SAYS}` : distanceSays(current, target, view.reached.cellsMet ? 0 : cellsLeft, view.stage === 'ready' ? scorePendingSays(view.reached) : null)}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--bd)] pt-4">
         <p className="min-w-0 flex-1 basis-[16rem] break-keep"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{startHere ? START_PLAN_SAYS : plainText(next.says)}</span></p>
         {startHere ? <button type="button" onClick={onStartPlan} disabled={busy} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] shrink-0 items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50">이 계획으로 시작</button>

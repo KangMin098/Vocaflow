@@ -63,3 +63,11 @@ describe('GoalHeroV2 — 계획 시작 전', () => {
     expect(h).toContain('이번 주에 풀 꼭지')
   })
 })
+
+describe('V 19:31 — 자리 조건은 채웠고 점수만 남음', () => {
+  it('cellsMet 이면 「채울 자리」 를 남은 것에 넣지 않는다(도달 규칙과 같은 말)', () => {
+    const h = renderToStaticMarkup(<GoalHeroV2 view={view({ gap: { targetGrade: 3, currentGrade: 1, order: [{ cell: 'R3-D2' }] } as never, reached: { cellsMet: true, scoreMet: false, scoreRule: 'three_in_row' } })} goal={null} next={{ key: 'lesson', says: 'x', href: '#', cta: 'y' }} />)
+    expect(h).toContain('등급은 닿았지만 아직 안정 전')
+    expect(h).not.toContain('채울 자리 1개')
+  })
+})

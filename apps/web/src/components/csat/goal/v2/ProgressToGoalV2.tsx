@@ -51,7 +51,7 @@ export function ProgressToGoalV2({ view, scoreRecords, sessions = [] }: Progress
   const current = points.length ? points[points.length - 1].grade : null
   const reached = view.reached.cellsMet && view.reached.scoreMet === true
   const change = changeSays(points)
-  const left = reached ? null : leftSays(current, target, cellsLeft, scorePendingSays(view.reached))
+  const left = reached ? null : leftSays(current, target, view.reached.cellsMet ? 0 : cellsLeft, scorePendingSays(view.reached))
   const xOf = (i: number) => (points.length < 2 ? (L + W - R) / 2 : L + (i / (points.length - 1)) * (W - L - R))
   return (
     <section className="mt-6 rounded-md border border-[var(--bd)] p-4 break-keep" aria-labelledby="progress-v2-h" data-testid="progress-to-goal-v2">
