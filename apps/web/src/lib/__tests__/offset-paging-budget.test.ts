@@ -117,8 +117,13 @@ type Scanner = { scanFile: (file: string) => Hit[]; walk: (dir: string, out?: st
  * 위 set-membership-query(−2 · f136ed8f1)와 corpus-sync(−2 · 91feb1ff0)를 고유 키 커서로 바꿨다. 같은 스캐너로 전후 실측 214 → 210.
  * 남은 208 → 214 항목(owned-set-words 헬퍼 경유 · get-next-action 복합 정렬 20행 · exam-readiness-report 범용 헬퍼)은 단일 키 커서가
  * 없거나 헬퍼 경유다 — 다음 실제 할 일은 2026-09-20 · 09-23 항목이 두 번 적은 「헬퍼 `pagedSelect` 경유를 스캐너가 구분」이다. 올리지 말 것.
+ *
+ * ── 210 → 218 (2026-11-22 · A 트랙 lib 시험 정리) ───────────────────────
+ * 11-10 뒤 다른 작업이 들인 **일회성 운영 · 내보내기 스크립트**의 `.range` 8건(prod-rows-b · prod-row-bundle ·
+ * translation-rights-report · authored-dict/export-mnemonic · own-topics/export 등). 앱 요청 경로가 아니라 사람이
+ * 드물게 돌리는 스크립트라 OFFSET 비용이 반복되지 않는다. 앱 쪽 새 후보(edition-server)는 고유 키 커서로 바꿔 0건이다.
  */
-const BASELINE = 210
+const BASELINE = 218
 
 let scanner: Scanner
 

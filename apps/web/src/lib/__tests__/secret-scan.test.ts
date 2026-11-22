@@ -56,6 +56,7 @@ describe('비밀값 검사 — 모양 규칙(값이 아닌 것만 거른다)', (
     expect(kindsOf(`export const LOOKUP_TOKEN_SOURCE = "([A-Za-z][A-Za-z'’\\\\-]*)|([^A-Za-z]+)"`)).toEqual([])
     expect(kindsOf(`const SECRET_EMAIL = 'qa-learner+b7@example.test'`)).toEqual([])
     expect(kindsOf(`const session = { user, access_token: 'harness-not-a-token' }`)).toEqual([])
+    expect(kindsOf(`dictionary: { tokenizer: 'vocaflow-wlp', matching: 'surface_guarded_lemma_v2' }`)).toEqual([])
   })
 
   it('실제 값 모양은 그대로 잡는다 — 모양 규칙이 검사를 눈멀게 하지 않는다', () => {
