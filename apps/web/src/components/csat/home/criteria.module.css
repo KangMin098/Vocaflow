@@ -18,3 +18,15 @@
 .dot[data-correct='true'] { background: #2E7D5A; color: var(--bg); }
 .dot[data-correct='false'] { border: 1.5px solid #9C3A30; color: #9C3A30; }
 .trailNote { margin: 6px 0 0; font-size: 12.5px; color: var(--t2); }
+.count { font-weight: 600; color: var(--t2); font-variant-numeric: tabular-nums; }
+.dist { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 22px; padding: 0; list-style: none; }
+.distRow { display: grid; grid-template-columns: minmax(80px, 160px) 1fr 48px; align-items: center; gap: 12px; }
+.distLabel { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; color: var(--t1); text-decoration: none; }
+.distLabel:focus-visible, .back:focus-visible, .moreSum:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; border-radius: 4px; }
+.distTrack { height: 8px; border-radius: 4px; background: var(--bg3); overflow: hidden; }
+.distFill { display: block; height: 100%; background: var(--t1); }
+.distNum { font-size: 13px; color: var(--t2); text-align: right; font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.back { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; color: var(--t1); text-decoration: underline; text-underline-offset: 3px; }
+.more { margin: 0; }
+.moreSum { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--t2); cursor: pointer; }

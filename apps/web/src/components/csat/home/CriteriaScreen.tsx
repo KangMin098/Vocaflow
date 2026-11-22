@@ -1,7 +1,7 @@
 // apps/web/src/components/csat/home/CriteriaScreen.tsx
 'use client'
 //
-// 「내 기준」 모아 보기(B3) — 해설 극장에서 담은 기준을 유형별로 묶고, 각 기준에서 출처 문항으로 되돌아간다.
+// 「내 기준」 모아 보기(B3 · ⑥) — 맨 위 담은 수 + 유형별 작은 막대 한 줄씩, 기준은 한 줄 + 출처 문항으로 돌아가기(나머지는 「자세히」).
 // 기록은 기기 + 서버 사본(`loadSyncedDissectionRecord` · /csat/formulas 와 같은 저장소). 묶음 규칙은 lib/csat/criteria.
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -29,17 +29,31 @@ export function CriteriaScreen({ typeNames }: { typeNames: Record<string, string
 
 export function CriteriaBody({ state, typeNames }: { state: CriteriaState; typeNames: Record<string, string> }) {
   const groups = state.status === 'ok' ? groupCriteria(state.formulas, typeNames) : []
+  const total = groups.reduce((n, g) => n + g.criteria.length, 0)
+  const max = groups.reduce((n, g) => Math.max(n, g.criteria.length), 0)
   return (
     <div className={styles.wrap} data-testid="criteria-screen" data-state={state.status}>
-      <h1 className={styles.heading}>내 기준</h1>
-      <p className={`${styles.lead} break-keep`}>문항을 대조하고 담은 기준이에요. 같은 유형이 다시 나오면 여기 적은 말로 먼저 판단해 보세요.</p>
+      <h1 className={styles.heading}>내 기준{total ? <span className={styles.count} data-testid="criteria-total"> · {total}개</span> : null}</h1>
       {state.status === 'loading' ? <p className={styles.lead} role="status">기록을 읽는 중이에요.</p> : null}
       {state.status === 'error' ? <p className={`${styles.empty} break-keep`} role="alert">기록을 읽지 못했어요. 잠시 뒤 다시 열어 주세요.</p> : null}
       {state.status === 'ok' && !groups.length ? (
         <div className={`${styles.empty} break-keep`} data-testid="criteria-empty">
-          <p>아직 담은 기준이 없어요. 문항에서 처음 판단과 대조를 마치면 기준 카드가 나와요. 내 말로 고쳐 담으면 여기에 유형별로 모여요.</p>
-          <Link className={styles.link} href="/csat/browse">풀 문항 고르러 가기</Link>
+          <p>한 바퀴의 기준 단계에서 담으면 여기 쌓여요.</p>
+          <Link className={styles.link} href="/csat#csat-today">첫 문항 풀러 가기</Link>
         </div>
+      ) : null}
+      {groups.length ? (
+        <ul className={styles.dist} aria-label="유형별 기준 수" data-testid="criteria-dist">
+          {groups.map((g) => (
+            <li key={g.typeId || 'other'} className={styles.distRow}>
+              <a className={`${styles.distLabel} break-keep`} href={`#crit-${g.typeId || 'other'}`}>{g.typeName}</a>
+              <span className={styles.distTrack} aria-hidden="true">
+                <span className={styles.distFill} style={{ width: `${Math.max(6, Math.round((g.criteria.length / max) * 100))}%` }} />
+              </span>
+              <span className={styles.distNum}>{g.criteria.length}개</span>
+            </li>
+          ))}
+        </ul>
       ) : null}
       {groups.map((g) => {
         const hid = `crit-${g.typeId || 'other'}`
@@ -47,23 +61,35 @@ export function CriteriaBody({ state, typeNames }: { state: CriteriaState; typeN
           <section key={hid} className={styles.group} aria-labelledby={hid} data-testid="criteria-group">
             <h2 id={hid} className={styles.groupHead}>{g.typeName} · {g.criteria.length}</h2>
             <ul className={styles.list}>
-              {g.criteria.map((c) => (
-                <li key={c.tag} className={styles.item} data-testid="criteria-item">
-                  <p className={`${styles.text} break-keep`}>{c.text}</p>
-                  {c.original ? <p className={`${styles.orig} break-keep`}>원문: {c.original}</p> : null}
-                  {c.conditions ? <p className={`${styles.cond} break-keep`}>통하는 조건: {c.conditions}</p> : null}
-                  {c.limit ? <p className={`${styles.cond} break-keep`}>안 통하는 조건: {c.limit}</p> : null}
-                  {c.sources.length ? (
-                    <ul className={styles.sources} aria-label="이 기준을 얻은 문항">
-                      {c.sources.map((s) => (
-                        <li key={s.itemId}>
-                          <Link className={styles.link} href={s.href} data-testid="criteria-source">{s.itemId.replace('#', ' ')}번으로 돌아가기</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </li>
-              ))}
+              {g.criteria.map((c) => {
+                const back = c.sources[0]
+                const more = c.original || c.conditions || c.limit || c.sources.length > 1
+                return (
+                  <li key={c.tag} className={styles.item} data-testid="criteria-item">
+                    <div className={styles.row}>
+                      <p className={`${styles.text} break-keep`}>{c.text}</p>
+                      {back ? <Link className={styles.back} href={back.href} data-testid="criteria-source">{back.itemId.replace('#', ' ')}번으로</Link> : null}
+                    </div>
+                    {more ? (
+                      <details className={styles.more}>
+                        <summary className={styles.moreSum}>자세히</summary>
+                        {c.original ? <p className={`${styles.orig} break-keep`}>원문: {c.original}</p> : null}
+                        {c.conditions ? <p className={`${styles.cond} break-keep`}>통하는 조건: {c.conditions}</p> : null}
+                        {c.limit ? <p className={`${styles.cond} break-keep`}>안 통하는 조건: {c.limit}</p> : null}
+                        {c.sources.length > 1 ? (
+                          <ul className={styles.sources} aria-label="이 기준을 얻은 다른 문항">
+                            {c.sources.slice(1).map((s) => (
+                              <li key={s.itemId}>
+                                <Link className={styles.link} href={s.href} data-testid="criteria-source">{s.itemId.replace('#', ' ')}번으로 돌아가기</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </details>
+                    ) : null}
+                  </li>
+                )
+              })}
             </ul>
           </section>
         )
