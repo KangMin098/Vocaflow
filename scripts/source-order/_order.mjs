@@ -5,7 +5,9 @@
 //   출력 = out/<무리>/articles/*.article.json + E8_RESULT.json { planned, passed, rate, by_level } + JUDGE.json(되읽기 판정).
 //   씨앗 · 설계 · 집필 · 되읽기는 Codex/에이전트가 돈다(e8-orders-r* → e8-continue). 이 도구는 그 입력(요청)을 만들고 결과를 주문에 되돌린다.
 
-export const BAND_LEVEL = Object.freeze({ hak1: 'H1', hak2: 'H2', top: 'H3', below: 'M2' })
+import { spanFit } from './_order-fit.mjs'
+
+export const BAND_LEVEL =Object.freeze({ hak1: 'H1', hak2: 'H2', top: 'H3', below: 'M2' })
 
 /** 주문 고르기 — --id 면 그 주문(kind · queued 여야), --next 면 가장 오래된 그 kind · queued. 없으면 { error }. */
 export function pickOrder(orders, { id = null, next = false, kind = 'write' } = {}) {
@@ -168,24 +170,36 @@ const BAND_RANK = { below: 0, hak1: 1, hak2: 2, top: 3, above: 4 }
  *   주문 띠보다 낮은 띠 → band_too_easy · 높은 띠(above 포함) → band_too_hard · 주문 띠인데 out → other · 띠 판정 없음 → other.
  *   유형 자리에 실제로 붙은 수(typed)는 결과 표에 따로 칸이 없고 닫힌 코드에 type_mismatch 가 없어(DB CHECK) note 에 「typed=n/passed」 로 남긴다.
  *   bands: [{ exam_band, band_fit }](그 무리 지문 구간의 띠 판정 · 해시 일치분). round = 주문 progress.rounds 안 차례(1부터) — 같은 라운드는 같은 행(멱등).
+ *   W6(_order-fit): spec(specForOrder) 와 fitOf(bands 와 같은 차례의 { mode, register, structure })를 주면 띠 통과 구간을 갈래 · 구조 요건으로 한 번 더 보고
+ *     안 맞음 까닭 genre_mismatch · structure_missing 을 reject_codes 에 더한다. passed 는 띠 통과 그대로(길별 통과율 정의 유지) — 그래서 이 두 코드는
+ *     「띠는 통과했지만 규격 밖」인 수이고, 끝까지 맞는 수는 note 의 fit=n/passed · 판정 없는 수는 genre?= · struct?= 로 남긴다(지어내지 않음).
  */
-export function readResultRow(order, { round, passageSpans, bands, typed, group }) {
+export function readResultRow(order, { round, passageSpans, bands, typed, group, spec, fitOf }) {
   const route = routeOfNote(order.note)
   if (!route) return { row: null, why: 'no_route_in_note' }
   const codes = {}
   const add = (k, n = 1) => void (codes[k] = (codes[k] ?? 0) + n)
   const want = BAND_RANK[order.band]
   let passed = 0
-  for (const b of bands) {
-    if (b.exam_band === order.band && (b.band_fit === 'in' || b.band_fit === 'edge')) { passed++; continue }
+  const fit = { pass: 0, genre: 0, structure: 0 }
+  bands.forEach((b, i) => {
+    if (b.exam_band === order.band && (b.band_fit === 'in' || b.band_fit === 'edge')) {
+      passed++
+      if (!fitOf) return
+      const f = spanFit(order, spec ?? null, { band: b, ...(fitOf[i] ?? {}) })
+      if (f.code) add(f.code)
+      else fit.pass++
+      for (const u of f.unjudged) fit[u]++
+      return
+    }
     const r = BAND_RANK[b.exam_band]
     if (r == null || b.exam_band === order.band) add('other')
     else add(r < want ? 'band_too_easy' : 'band_too_hard')
-  }
+  })
   const missing = Math.max(0, passageSpans - bands.length)
   if (missing) add('other', missing)
   return {
-    row: { order_id: order.id, round, route, inserted: passageSpans, passed, reject_codes: codes, note: `group=${group} · typed=${typed}/${passed} (${order.type})` },
+    row: { order_id: order.id, round, route, inserted: passageSpans, passed, reject_codes: codes, note: `group=${group} · typed=${typed}/${passed} (${order.type})${fitOf ? ` · fit=${fit.pass}/${passed} · genre?=${fit.genre} · struct?=${fit.structure}${spec ? '' : ' · spec?'}` : ''}` },
     why: null,
   }
 }

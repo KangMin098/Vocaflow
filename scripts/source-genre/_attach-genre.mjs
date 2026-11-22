@@ -32,3 +32,25 @@ export function decideSpan(span, { spec = {}, bankType = null, haveSha = null, c
   if (inChunk) return { action: 'skip', reason: 'already_in_chunk' }
   return { action: 'judge' }
 }
+
+/**
+ * W6 — 구조 요건 판정에 낼 구간인가. 유형의 요건 코드(자리 규격 structure_req 합 · 띠 무관)가 없으면 null(낼 것 없음),
+ * 지금 해시로 이미 판정됐거나(haveSha) 같은 run 청크에 이미 냈으면(inChunk) null. 아니면 판정자에게 줄 코드 목록.
+ */
+export function structureCodesFor(span, type, reqByType, { haveSha = null, inChunk = false } = {}) {
+  const codes = reqByType.get(type) ?? []
+  if (!span.passage || !codes.length) return null
+  if (haveSha && haveSha === span.span_content_sha256) return null
+  if (inChunk) return null
+  return codes
+}
+
+/** 자리 규격 행들 → 유형별 구조 요건 합집합(띠 무관 · 정렬). */
+export function structureReqByType(specRows) {
+  const m = new Map()
+  for (const r of specRows ?? []) {
+    if (!m.has(r.item_type)) m.set(r.item_type, new Set())
+    for (const c of r.structure_req ?? []) m.get(r.item_type).add(c)
+  }
+  return new Map([...m].map(([t, s]) => [t, [...s].sort()]).filter(([, a]) => a.length))
+}
