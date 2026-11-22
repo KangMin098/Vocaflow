@@ -66,7 +66,9 @@ describe('판단 먼저 — 화면 계약', () => {
 
   it('페이지가 화면에 넘기는 judge 에는 정답이 없다', () => {
     const judge = between(page, 'const judge = judgeable ?', '\n')
-    expect(judge).toBe('const judge = judgeable ? { examChoice, examMark, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior } : null')
+    expect(judge).toBe('const judge = judgeable ? { examChoice, examMark, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior, recheckFlow } : null')
+    // recheckFlow 는 이 문항의 시도를 빼고(앞 문항 · 적용 문항의 내 정오만) 재확인 칸은 비워 넘긴다
+    expect(page).toContain('r.answers.filter((a) => a.itemRef !== item.id)), recheck: null }')
     // prior 는 내가 고른 답 · 짚은 문장뿐 — 정오 · 정답은 서버 로더가 돌려주지 않는다
     const loader = between(read('src/lib/csat/attempts/answer-server.ts'), 'export async function loadOwnFirstAnswer', '\n}\n')
     expect(loader).toContain('return resp ? { choice: resp.choice, evidenceSentence: resp.evidenceSentence } : null')

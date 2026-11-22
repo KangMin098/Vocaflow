@@ -1,0 +1,12 @@
+/* apps/web/src/components/csat/theater/recheck-flow.module.css — 재확인 흐름 점 셋. 간격 --s-* · 모서리 --r-* · 색 토큰 · 글자 rem 단계(0.75 · 0.8125 · 0.875) */
+.flow { margin: var(--s-3) var(--s-4) 0; padding: var(--s-3) var(--s-4); border: 1px solid var(--bd); border-radius: var(--r-3xl); background: var(--bg2); }
+.head { margin: 0 0 var(--s-2); font-size: 0.875rem; font-weight: 600; color: var(--t1); }
+.dots { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-2) var(--s-4); margin: 0; padding: 0; list-style: none; }
+.step { display: grid; justify-items: center; gap: var(--s-1); min-width: var(--s-12); }
+.dot { display: inline-grid; place-items: center; width: var(--s-6); height: var(--s-6); border: 2px solid var(--t3); border-radius: var(--r-full); font-size: 0.8125rem; font-weight: 700; line-height: 1; color: var(--bg); }
+.step[data-state='right'] .dot { border-color: var(--success-ink); background: var(--success-ink); }
+.step[data-state='wrong'] .dot { border-color: var(--error-ink); background: var(--error-ink); border-radius: var(--r-md); }
+.step[data-state='none'] .dot { border-style: dashed; background: transparent; }
+.label { font-size: 0.8125rem; color: var(--t2); }
+.word { font-size: 0.75rem; font-weight: 600; color: var(--t1); }
+.step[data-state='none'] .word { font-weight: 400; color: var(--t3); }
