@@ -1,6 +1,6 @@
 {
  "$comment": "집필량 실측 입력(지시판 02:16). 출처는 행마다 source — vocaflow-csat-redesign-20261114 의 STATUS_W · STATUS_N · NOW_W · NOW_N · _f/W_order-*-ids.json · G 띠 판정. 못 찾은 값은 null(「모름」) — 0 으로 메우지 않는다. prefilter=null 은 예비 거름이 생기기 전(00:54 넣기 규격 전) 라운드 — 거름 없이 K1 에 들어감. origin=e8 은 작업 E 설계 글(W 주문 아님 · 띠 판정 없음).",
- "collected_at": "2026-11-23",
+ "collected_at": "2026-11-23(02:56 보충)",
  "grade_band": {
   "g1": "hak1",
   "g2": "hak2",
@@ -803,6 +803,32 @@
    "k1_in": 26,
    "k1_pass": 12,
    "source": "STATUS_N 20:58"
+  },
+  {
+   "type": "order",
+   "grade": "g1",
+   "run": "la-20261123-w-g1ord5(956b63f6 r4 hak1 9)",
+   "prefilter": {
+    "in": 9,
+    "pass": 9
+   },
+   "k1_in": 9,
+   "k1_pass": 8,
+   "source": "STATUS_W 02:44 · NOW_N W 02:44"
+  },
+  {
+   "type": "order",
+   "grade": "g2",
+   "run": "g2ordw → 고2 R2-D2 1권 7918c928(W 주문 순서 글 · 거름 전)",
+   "prefilter": null,
+   "k1_in": 21,
+   "k1_pass": 14,
+   "source": "_f/N_MAP_BOOKS.md 「g2 R2 순서: 1권 7918c928 (설계 글 g2ordw 21→14)」 · STATUS_W 22:50(g2ordw = W 넘겨준 대기 글)"
   }
+ ],
+ "unknown_notes": [
+  "고1 · 고2 목적 · 심경: 고2 R5-D1 2권 932b3b2f 는 admitted 24 만 있고 넣은 수 없음(STATUS_N 00:45) · 고1 R5-D1 은 analyst 26 통과 뒤 Codex 중(STATUS_N 01:5x · 04:0x) — K1 모름",
+  "지칭 2권째: la-20261123-w-k3ref2 16→8 은 이미 반영 · r1d1b2 11문항은 Codex 대기(STATUS_N 04:0x) — 더 없음",
+  "고2 순서 2권째 g2ord4 · g2ord5 는 Codex 대기(STATUS_N 04:0x) — 반영 안 함"
  ]
 }
