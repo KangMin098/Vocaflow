@@ -27,7 +27,7 @@ import { fileURLToPath } from 'node:url'
 
 import { arg, flag, readJson, selectIn, serviceDb, writeJson } from '../textbook/_bank.mjs'
 import { AS_TYPE_TO_FIT } from '../source-fit/_fit.mjs'
-import { buildReadRequest, buildWriteRequest, mergeRounds, nextStatus, pickOrder, readGroup, readRound, selectReadCandidates, selectReadFromDraft } from './_order.mjs'
+import { buildReadRequest, buildWriteRequest, mergeRounds, nextStatus, pickOrder, readGroup, readResultRow, readRound, selectReadCandidates, selectReadFromDraft } from './_order.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const E_OUT = arg('e-out') ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_h/write/out'
@@ -151,16 +151,32 @@ async function importRead(order, groups) {
     const ledger = await selectIn(db, 'source_ledger', 'id, article_id', 'article_id', ids)
     const spans = (await selectIn(db, 'source_ledger_span', 'id, ledger_id, passage, span_content_sha256', 'ledger_id', ledger.map((l) => l.id))).filter((s) => s.passage)
     const sha = new Map(spans.map((s) => [s.id, s.span_content_sha256]))
-    const bands = (await selectIn(db, 'source_ledger_span_band', 'id, span_id, ruler_version, span_content_sha256, exam_band, band_fit, as_type', 'span_id', spans.map((s) => s.id)))
-      .filter((b) => b.ruler_version === 'exam-band-2.1' && b.span_content_sha256 === sha.get(b.span_id) && b.exam_band === order.band && ['in', 'edge'].includes(b.band_fit))
+    const allBands = (await selectIn(db, 'source_ledger_span_band', 'id, span_id, ruler_version, span_content_sha256, exam_band, band_fit, as_type', 'span_id', spans.map((s) => s.id)))
+      .filter((b) => b.ruler_version === 'exam-band-2.1' && b.span_content_sha256 === sha.get(b.span_id))
+    const bands = allBands.filter((b) => b.exam_band === order.band && ['in', 'edge'].includes(b.band_fit))
     stats.push({ group: g, articles: ids.length, judged: new Set(ledger.map((l) => l.article_id)).size, passage_spans: spans.length,
-      band_spans: bands.length, typed_spans: bands.filter((b) => AS_TYPE_TO_FIT[b.as_type] === order.type).length })
+      band_spans: bands.length, typed_spans: bands.filter((b) => AS_TYPE_TO_FIT[b.as_type] === order.type).length, all_bands: allBands })
   }
   const rounds = stats.map(readRound)
   const notYet = stats.filter((_, i) => !rounds[i]).map((s) => s.group)
   const { progress, added } = mergeRounds(order.progress, rounds.filter(Boolean))
   const status = nextStatus(order, progress)
-  console.log(JSON.stringify({ mode, kind: 'read', commit: COMMIT, order_id: order.id, stats, skipped_missing_request: missing, skipped_not_loaded: notYet, added_rounds: added, progress, status }, null, 2))
+  // 결과 표(source_slot_order_result) — 라운드마다 한 행 · 라운드 번호 = progress.rounds 안 차례 · (order_id, round) 유일이라 다시 돌려도 한 행(멱등 · 같은 값이면 덮어씀).
+  const resultRows = []
+  for (const st of stats) {
+    const idx = progress.rounds.findIndex((r) => r.group === st.group)
+    if (idx < 0) continue
+    const { row, why } = readResultRow(order, { round: idx + 1, passageSpans: st.passage_spans, bands: st.all_bands, typed: st.typed_spans, group: st.group })
+    if (row) resultRows.push(row)
+    else console.log(`결과 표 건너뜀(${st.group}): ${why}`)
+  }
+  for (const st of stats) delete st.all_bands
+  console.log(JSON.stringify({ mode, kind: 'read', commit: COMMIT, order_id: order.id, stats, skipped_missing_request: missing, skipped_not_loaded: notYet, added_rounds: added, progress, status, result_rows: resultRows }, null, 2))
+  if (COMMIT && resultRows.length) {
+    const { error } = await db.from('source_slot_order_result').upsert(resultRows, { onConflict: 'order_id,round' })
+    if (error) throw new Error(`source_slot_order_result: ${error.message}`)
+    console.log(`결과 표 ${resultRows.length}행 넣음(같은 라운드는 덮어씀)`)
+  }
   if (COMMIT) {
     if (!added) console.log('새 라운드 없음 — 쓰지 않았다')
     else {

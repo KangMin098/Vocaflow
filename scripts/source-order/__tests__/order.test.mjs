@@ -87,3 +87,19 @@ test('read — 거름 초안(--ids)에서 고르기: 초안 차례 · 같은 관
   assert.deepEqual(r.picked, [{ id: 'e', source_id: 'se', candidate_paras: [[3, 4, 170]] }, { id: 'a', source_id: 'sa', candidate_paras: [[2, 2, 150]] }])
   assert.deepEqual(r.dropped, { already_judged: 1, rights: 1, source_id_changed: 1, not_in_db: 1, other_source: 1 })
 })
+
+test('read — 결과 표 한 행: route 는 note · 통과 = 주문 띠 in·edge · 나머지는 닫힌 코드 · typed 는 note', async () => {
+  const { readResultRow, routeOfNote } = await import('../_order.mjs')
+  assert.equal(routeOfNote('route=P2 논문 · 거름'), 'P2')
+  assert.equal(routeOfNote('거름만'), null)
+  const order = { id: 'o1', band: 'top', type: 'order_choice', note: 'route=P2 논문' }
+  const bands = [
+    { exam_band: 'top', band_fit: 'in' }, { exam_band: 'top', band_fit: 'edge' }, { exam_band: 'top', band_fit: 'out' },
+    { exam_band: 'hak2', band_fit: 'in' }, { exam_band: 'hak1', band_fit: 'edge' }, { exam_band: 'above', band_fit: 'out' },
+  ]
+  const { row } = readResultRow(order, { round: 1, passageSpans: 7, bands, typed: 1, group: 'g1' })
+  assert.deepEqual(row, { order_id: 'o1', round: 1, route: 'P2', inserted: 7, passed: 2, reject_codes: { other: 2, band_too_easy: 2, band_too_hard: 1 }, note: 'group=g1 · typed=1/2 (order_choice)' })
+  // 같은 입력 → 같은 행(멱등 upsert 의 열쇠 order_id · round)
+  assert.deepEqual(readResultRow(order, { round: 1, passageSpans: 7, bands, typed: 1, group: 'g1' }).row, row)
+  assert.deepEqual(readResultRow({ ...order, note: null }, { round: 1, passageSpans: 0, bands: [], typed: 0, group: 'g1' }), { row: null, why: 'no_route_in_note' })
+})
