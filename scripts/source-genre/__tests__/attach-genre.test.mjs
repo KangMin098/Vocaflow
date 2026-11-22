@@ -53,3 +53,18 @@ test('④ 판정 청크 — 설명 · 논증 · 단서 없음 · 같은 run 청�
   // 규칙으로 정해지는 구간은 청크에 냈어도 정한다(청크보다 규칙이 먼저)
   assert.equal(decideSpan(span(), { bankType: 'purpose', inChunk: true }).action, 'decided')
 })
+
+test('W6 구조 요건 — 유형 요건 합집합 · 낼 구간만', async () => {
+  const { structureCodesFor, structureReqByType } = await import('../_attach-genre.mjs')
+  const req = structureReqByType([
+    { item_type: 'order_choice', structure_req: ['unique_order_cue', 'first_sentence_cue'] },
+    { item_type: 'order_choice', structure_req: ['first_sentence_cue'] },
+    { item_type: 'topic', structure_req: [] },
+  ])
+  assert.deepEqual([...req], [['order_choice', ['first_sentence_cue', 'unique_order_cue']]])
+  assert.deepEqual(structureCodesFor(span(), 'order_choice', req), ['first_sentence_cue', 'unique_order_cue'])
+  assert.equal(structureCodesFor(span(), 'topic', req), null)
+  assert.equal(structureCodesFor(span({ passage: false }), 'order_choice', req), null)
+  assert.equal(structureCodesFor(span(), 'order_choice', req, { haveSha: SHA }), null)
+  assert.equal(structureCodesFor(span(), 'order_choice', req, { inChunk: true }), null)
+})

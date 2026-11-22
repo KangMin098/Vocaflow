@@ -27,6 +27,8 @@ import { fileURLToPath } from 'node:url'
 
 import { arg, flag, readJson, selectIn, serviceDb, writeJson } from '../textbook/_bank.mjs'
 import { AS_TYPE_TO_FIT } from '../source-fit/_fit.mjs'
+import { mapLedgerSpan } from '../source-genre/_ledger-map.mjs'
+import { specForOrder } from './_order-fit.mjs'
 import { buildReadRequest, buildWriteRequest, mergeRounds, nextStatus, pickOrder, readGroup, readResultRow, readRound, selectReadCandidates, selectReadFromDraft } from './_order.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -141,7 +143,14 @@ async function startRead(order, round) {
   } else console.log('미리보기 — 쓰지 않았다(쓰려면 --commit)')
 }
 
+/** 표가 아직 없음(마이그레이션 적용 전) — 그 판정만 「안 됨」으로 두고 넘어간다. 다른 오류는 던진다. */
+function missingTable(e) { return /PGRST205|42P01|could not find the table|does not exist/i.test(`${e?.code ?? ''} ${e?.message ?? ''}`) }
+
 async function importRead(order, groups) {
+  // W6 — 주문 규격(같은 띠 × 유형의 자리 규격 합) · 없으면 갈래 · 구조는 「판정 안 됨」.
+  const specRes = await db.from('source_slot_spec').select('band, item_type, genre_mix, structure_req').eq('band', order.band).eq('item_type', order.type)
+  if (specRes.error && !missingTable(specRes.error)) throw new Error(`source_slot_spec: ${specRes.error.message}`)
+  const spec = specForOrder(specRes.data ?? [], order.band, order.type)
   const stats = []
   const missing = []
   for (const g of groups) {
@@ -149,13 +158,23 @@ async function importRead(order, groups) {
     if (!fs.existsSync(f)) { missing.push(g); continue }
     const ids = readJson(f).rows.map((r) => r.id)
     const ledger = await selectIn(db, 'source_ledger', 'id, article_id', 'article_id', ids)
-    const spans = (await selectIn(db, 'source_ledger_span', 'id, ledger_id, passage, span_content_sha256', 'ledger_id', ledger.map((l) => l.id))).filter((s) => s.passage)
+    const spans = (await selectIn(db, 'source_ledger_span', 'id, ledger_id, passage, genre, domain, span_content_sha256', 'ledger_id', ledger.map((l) => l.id))).filter((s) => s.passage)
     const sha = new Map(spans.map((s) => [s.id, s.span_content_sha256]))
     const allBands = (await selectIn(db, 'source_ledger_span_band', 'id, span_id, ruler_version, span_content_sha256, exam_band, band_fit, as_type', 'span_id', spans.map((s) => s.id)))
       .filter((b) => b.ruler_version === 'exam-band-2.1' && b.span_content_sha256 === sha.get(b.span_id))
     const bands = allBands.filter((b) => b.exam_band === order.band && ['in', 'edge'].includes(b.band_fit))
+    // 갈래 = 1.1 genre → mode · register(source_span_register) / 구조 = source_span_structure(이 유형 · 해시 일치분) — 해시가 다르면 판정 없음으로.
+    const spanById = new Map(spans.map((s) => [s.id, s]))
+    const reg = new Map((await selectIn(db, 'source_span_register', 'span_id, span_content_sha256, register', 'span_id', spans.map((s) => s.id), 'span_id'))
+      .filter((r) => r.span_content_sha256 === sha.get(r.span_id)).map((r) => [r.span_id, r.register]))
+    let struct = new Map()
+    try {
+      struct = new Map((await selectIn(db, 'source_span_structure', 'id, span_id, span_content_sha256, item_type, missing', 'span_id', spans.map((s) => s.id)))
+        .filter((r) => r.item_type === order.type && r.span_content_sha256 === sha.get(r.span_id)).map((r) => [r.span_id, { missing: r.missing ?? [] }]))
+    } catch (e) { if (!missingTable(e)) throw e }
+    const fitOf = allBands.map((b) => ({ mode: mapLedgerSpan(spanById.get(b.span_id) ?? {}).mode, register: reg.get(b.span_id) ?? null, structure: struct.get(b.span_id) ?? null }))
     stats.push({ group: g, articles: ids.length, judged: new Set(ledger.map((l) => l.article_id)).size, passage_spans: spans.length,
-      band_spans: bands.length, typed_spans: bands.filter((b) => AS_TYPE_TO_FIT[b.as_type] === order.type).length, all_bands: allBands })
+      band_spans: bands.length, typed_spans: bands.filter((b) => AS_TYPE_TO_FIT[b.as_type] === order.type).length, all_bands: allBands, fit_of: fitOf })
   }
   const rounds = stats.map(readRound)
   const notYet = stats.filter((_, i) => !rounds[i]).map((s) => s.group)
@@ -166,12 +185,12 @@ async function importRead(order, groups) {
   for (const st of stats) {
     const idx = progress.rounds.findIndex((r) => r.group === st.group)
     if (idx < 0) continue
-    const { row, why } = readResultRow(order, { round: idx + 1, passageSpans: st.passage_spans, bands: st.all_bands, typed: st.typed_spans, group: st.group })
+    const { row, why } = readResultRow(order, { round: idx + 1, passageSpans: st.passage_spans, bands: st.all_bands, typed: st.typed_spans, group: st.group, spec, fitOf: st.fit_of })
     if (row) resultRows.push(row)
     else console.log(`결과 표 건너뜀(${st.group}): ${why}`)
   }
-  for (const st of stats) delete st.all_bands
-  console.log(JSON.stringify({ mode, kind: 'read', commit: COMMIT, order_id: order.id, stats, skipped_missing_request: missing, skipped_not_loaded: notYet, added_rounds: added, progress, status, result_rows: resultRows }, null, 2))
+  for (const st of stats) { delete st.all_bands; delete st.fit_of }
+  console.log(JSON.stringify({ mode, kind: 'read', commit: COMMIT, order_id: order.id, spec: spec && { structure_req: spec.structure_req, genre_cells: spec.genre_cells ? [...spec.genre_cells] : null }, stats, skipped_missing_request: missing, skipped_not_loaded: notYet, added_rounds: added, progress, status, result_rows: resultRows }, null, 2))
   if (COMMIT && resultRows.length) {
     const { error } = await db.from('source_slot_order_result').upsert(resultRows, { onConflict: 'order_id,round' })
     if (error) throw new Error(`source_slot_order_result: ${error.message}`)
