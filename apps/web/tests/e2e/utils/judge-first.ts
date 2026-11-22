@@ -26,6 +26,12 @@ export async function waitTheaterSettled(page: Page, timeout = 30_000): Promise<
 /** 대조(pane-contrast)에서 「더 깊이」 로 원하는 장면에 선다 */
 async function leaveContrastTo(page: Page, scene: string): Promise<void> {
   const toggle = page.getByTestId('deeper-toggle')
+  // v2 한 바퀴: 「더 깊이」 는 대조 → 기준 → 적용 → 「이 문항에서 얻은 것」 에서만 선다 — 「다음」 단추로 그 자리까지 간다
+  for (let i = 0; i < 4 && !(await toggle.isVisible().catch(() => false)); i++) {
+    const next = page.getByTestId('loop-next')
+    if (!(await next.isVisible().catch(() => false))) break
+    await next.click()
+  }
   if (!(await toggle.isVisible().catch(() => false))) return
   if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
   const target = page.locator(`[data-testid="deeper-scene"][data-scene="${scene}"]`)
@@ -85,4 +91,21 @@ export async function passJudge(page: Page, scene?: string): Promise<boolean> {
     if ((await target.count()) > 0) await target.click()
   }
   return used
+}
+
+/**
+ * 한 바퀴 중(CSAT_ANALYSIS_V2 2차 ④)에는 머리 탭(학습 지도로 · 이 유형 목록 · 서가 · 기출 찾기)이 머리에 없고
+ * 「이 문항에서 얻은 것」(loop summary) 의 after-loop-nav 에만 선다. 판단을 지나 대조 → 「다음」 단추로 얻은 것까지 간다.
+ * 머리 탭이 이미 보이면(판단 도구 없음 · v2 꺼짐) 그대로 돌아온다.
+ */
+export async function reachLoopNav(page: Page): Promise<void> {
+  await passJudge(page)
+  const nav = page.getByTestId('after-loop-nav')
+  for (let i = 0; i < 4; i++) {
+    if (await nav.isVisible().catch(() => false)) return
+    const next = page.getByTestId('loop-next')
+    if (!(await next.isVisible().catch(() => false))) break
+    await next.click()
+  }
+  await expect(nav.or(page.getByTestId('item-back-browse'))).toBeVisible({ timeout: 15_000 })
 }

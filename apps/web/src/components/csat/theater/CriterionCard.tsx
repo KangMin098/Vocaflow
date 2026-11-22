@@ -29,7 +29,7 @@ export function CriterionCard({ criterion, kept, onKeep }: CriterionCardProps) {
     return (
       <section className={styles.typeLine} aria-labelledby={`${id}-label`} data-testid="criterion-card" data-source="type">
         <p className="break-keep">
-          <span id={`${id}-label`} className={styles.typeLabel}>{criterion.label}</span> {criterion.statement}
+          <span id={`${id}-label`} className={styles.typeLabel} tabIndex={-1} data-loop-head>{criterion.label}</span> {criterion.statement}
         </p>
         <button type="button" className={styles.typeKeep} onClick={() => onKeep(criterion.statement)} disabled={kept} data-testid="criterion-keep">
           {kept ? '담았어요' : '담기'}
@@ -40,7 +40,7 @@ export function CriterionCard({ criterion, kept, onKeep }: CriterionCardProps) {
   }
   return (
     <section className={styles.card} aria-labelledby={`${id}-label`} data-testid="criterion-card" data-source={criterion.source}>
-      <h3 id={`${id}-label`} className={styles.label}>{criterion.label}</h3>
+      <h3 id={`${id}-label`} className={styles.label} tabIndex={-1} data-loop-head>{criterion.label}</h3>
       <p className={`${styles.text} break-keep`}>{criterion.statement}</p>
       {criterion.when.length || criterion.whenNot.length ? (
         <dl className={styles.when}>

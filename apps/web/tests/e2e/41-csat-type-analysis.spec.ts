@@ -17,67 +17,31 @@
 //
 //   · 계정: runtime-test-0705@vocaflow.dev
 //   · 읽기 전용 — DB 에 아무것도 쓰지 않는다(정리 불필요).
-import fs from 'node:fs';
 
 import { test, expect, type Page } from '@playwright/test';
+import { freshAccount } from './utils/fresh-account';
 
-const RUNTIME_USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password: process.env.PLAYWRIGHT_RUNTIME_PASSWORD ?? (() => { throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local (CI: 저장소 시크릿)') })(),
-};
-
-const STATE_PATH = 'playwright-auth/.auth-runtime-csat.json';
-
-async function loginRuntimeUser(page: Page) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    await page.goto('/login', { waitUntil: 'networkidle' });
-    await page.waitForTimeout(800);
-    await page.fill('input[type="email"]', RUNTIME_USER.email);
-    await page.fill('input[type="password"]', RUNTIME_USER.password);
-    await page.click('button[type="submit"]');
-    try {
-      await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 25_000 });
-      return;
-    } catch (e) {
-      if (attempt === 2) throw e;
-      await page.waitForTimeout(2_000);
-    }
-  }
+let authState: Awaited<ReturnType<import('@playwright/test').BrowserContext['storageState']>> | undefined;
+async function ensureAuth(browser: import('@playwright/test').Browser) {
+  authState ??= (await freshAccount(browser, 'ta')).storageState;
+  return authState;
 }
+
 
 test.describe('기출 유형 분석 — 학습자 표면', () => {
   test('로그인 없이는 /csat 이 로그인으로 보낸다', async ({ browser }) => {
-    const page = await browser.newPage({ storageState: undefined });
+    const page = await browser.newPage({ storageState: undefined, baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000' });
     await page.goto('/csat', { waitUntil: 'domcontentloaded', timeout: 30_000 });
     expect(page.url(), '/csat 이 비로그인에 열려 있다').toContain('/login');
     await page.close();
   });
 
   test.describe('로그인 상태', () => {
-    test.beforeAll(async ({ browser }) => {
-      // **미리 구운 세션이 있으면 로그인 폼을 거치지 않는다.**
-      //
-      // 이 머신은 «브라우저 → Supabase» 경로만 간헐적으로 막힌다(같은 시각 node 는 로그인
-      // 성공인데 폼은 "로그인 중..." 에서 멈춤 — 실측 2026-09-15). 그러면 화면 코드가 멀쩡해도
-      // 검증을 못 한다. `npx tsx scripts/e2e-session.mts .auth-runtime-csat.json` 이 굽는다.
-      //
-      // ⚠️ 훅 기본 제한은 **30초**인데 아래 로그인은 2회 시도 × 25초라 **최대 50초+** 다.
-      //    그래서 망이 멀쩡해도 느리면 훅이 먼저 죽고, 메시지가 «beforeAll 시간 초과» 라
-      //    **망 문제인지 코드 문제인지 구별이 안 된다.**
-      //
-      // ⚠️ 건너뛴 사실을 크게 남긴다 — 조용히 건너뛰면 로그인이 깨져도 이 스펙은 초록이다.
-      //    로그인 폼 자체의 회귀는 `20-auth-flows` 가 따로 본다.
-      if (fs.existsSync(STATE_PATH)) {
-        console.log(`[41] 미리 구운 세션을 쓴다 (${STATE_PATH}) — 로그인 폼은 거치지 않았다`);
-        return;
-      }
-      test.setTimeout(150_000);
-      const page = await browser.newPage({ storageState: undefined });
-      await loginRuntimeUser(page);
-      await page.context().storageState({ path: STATE_PATH });
-      await page.close();
-    });
-    test.use({ storageState: STATE_PATH });
+    // 로그인 상태는 테스트 픽스처 안에서 처음 한 번 새 계정을 만들어 쓴다(F2 · 2026-11-22).
+    // 옛 형태(beforeAll 이 파일을 쓰고 test.use 가 그 경로를 읽음)는 storageState 픽스처가 beforeAll 보다 먼저 풀려
+    // «Error reading storage state» 로 0ms 에 떨어졌다. 가입이 느릴 수 있어 이 묶음의 제한을 150초로 둔다.
+    test.describe.configure({ timeout: 150_000 });
+    test.use({ storageState: async ({ browser }, use) => { await use(await ensureAuth(browser)); } });
 
     test('허브 → 유형 상세 → 계획, 셋 다 실제 데이터로 찍힌다', async ({ page }) => {
       test.setTimeout(150_000);

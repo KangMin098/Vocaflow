@@ -9,6 +9,7 @@
 // 합성 학습자 검증이다 — 학습 효과를 말하지 않는다.
 // Run: pnpm --filter web test:e2e:r5 (starts the guarded server automatically).
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test'
+import { freshAccount } from './utils/fresh-account'
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -19,14 +20,6 @@ import { gradePractice, keyFromAnnotation, phaseOfType, practiceFeedback, type P
 import { serviceClient } from './utils/db'
 import { r5ReadOnlyBase } from './utils/r5-read-only-base'
 
-const USER = {
-  email: process.env.PLAYWRIGHT_RUNTIME_EMAIL || 'runtime-test-0705@vocaflow.dev',
-  password:
-    process.env.PLAYWRIGHT_RUNTIME_PASSWORD ??
-    (() => {
-      throw new Error('PLAYWRIGHT_RUNTIME_PASSWORD 가 없다 — apps/web/.env.local')
-    })(),
-}
 // Request this item; reservation may substitute another released practice item.
 const PRACTICE = '/csat/practice/claim-support?item=2022%2320'
 // Reservation can substitute another item. Bind clicks, grading and expected
@@ -79,11 +72,10 @@ test.beforeAll(async ({ browser }) => {
     return route.fulfill({ json: { ok: true } })
   })
   const page = await ctx.newPage()
-  await page.goto('/login', { waitUntil: 'domcontentloaded', timeout: 120_000 })
-  await page.fill('input[type="email"]', USER.email)
-  await page.fill('input[type="password"]', USER.password)
-  await page.click('button[type="submit"]')
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 30_000 })
+  // 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
+  // 가입은 일반 개발 서버에서(읽기 전용 서버는 가입 쓰기를 막는다) — localhost 쿠키는 포트와 무관하다
+  await ctx.addCookies((await freshAccount(browser, 'practice')).storageState.cookies)
+  await page.goto('/hub', { waitUntil: 'domcontentloaded', timeout: 120_000 })
   storage = await ctx.storageState()
   await ctx.close()
 })
