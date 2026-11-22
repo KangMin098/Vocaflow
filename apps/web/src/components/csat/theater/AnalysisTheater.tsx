@@ -1124,11 +1124,14 @@ export function AnalysisTheater({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 장면 메모리는 ref · 문항 id 로 충분
   }, [ms])
   // 원문 이해 주소의 무효값(모르는 의미 · 깊이 · 관계 · bridge) — 화면 상태뿐 아니라 **주소도** 정규형으로(history 를 쌓지 않는다)
+  //   원문 이해 자료가 공개 뒤에 오면(판단 먼저) 첫 렌더에는 ms 가 없다 — ms 가 처음 생긴 때 한 번 고친다
+  const msUrlNormalized = useRef(false)
   useEffect(() => {
-    if (!ms || !meaningNormalized) return
-    window.history.replaceState(window.history.state, '', msHref(initialScene, { unit: initialMeaning ?? ms.defaultUnitId, depth: initialDepth, rel: initialRelation, bridge: initialBridge }))
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 첫 렌더 한 번(서버가 정규화한 값)
-  }, [])
+    if (msUrlNormalized.current || !ms || !meaningNormalized) return
+    msUrlNormalized.current = true
+    window.history.replaceState(window.history.state, '', msHref(scene, { unit: initialMeaning ?? ms.defaultUnitId, depth: initialDepth, rel: initialRelation, bridge: initialBridge }))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 서버가 정규화한 첫 값으로 한 번
+  }, [ms])
   // 옛 장면 값(essence · structure · answer · distractor) · 무효값은 정규형으로 주소만 고친다(history 를 쌓지 않는다)
   useEffect(() => {
     if (!sceneNormalized) return
@@ -1417,6 +1420,13 @@ export function AnalysisTheater({
     if (!lec) return
     if (lecturePath === 'full') return lec.start(from, 'start', 'full')
     if (lecturePath === 'until' && untilOk) return lec.start(untilFrom(from), 'start', 'until')
+    // 정답이 이미 공개된 뒤(판단·대조를 마친 「얻은 것」 등) — 공개 경로를 물을 까닭이 없다. 선택 창은 머리 아래(화면 밖)에 떠서
+    // 누른 단추가 아무 일도 안 하는 것처럼 보였다 → 전체 경로로 바로 튼다(노출 원장은 이미 기록됨)
+    if (revealed && !answerHide) {
+      setLecturePath('full')
+      setAnswerConsent(true)
+      return lec.start(from, 'start', 'full')
+    }
     setChooser({ from, byLearner: true })
   }
   const choosePath = (p: 'self' | 'full' | 'until') => {
