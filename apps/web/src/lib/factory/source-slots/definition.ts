@@ -23,7 +23,7 @@ export const BAND_BASIS: Record<SlotBand, Basis | null> = { hak1: 'g1', hak2: 'g
 export type SlotVerdict = 'enough' | 'read' | 'write' | 'neighbor' | 'out'
 export const SLOT_VERDICTS: readonly SlotVerdict[] = ['enough', 'read', 'write', 'neighbor', 'out']
 export const SLOT_VERDICT_LABEL: Record<SlotVerdict, string> = {
-  enough: '충분', read: '읽어서 채움', write: '써서 채움', neighbor: '이웃 품목', out: '대상 밖',
+  enough: '충분', read: '읽어서 채움', write: '써서 채움', neighbor: '함께 씀', out: '대상 밖',
 }
 
 /** 원천 정책 값(닫힌 값) */
@@ -54,29 +54,52 @@ export const BOOKS_PER_SLOT = 2
 export const ITEMS_PER_BOOK = 16
 export const DEFAULT_PASS_RATE = 0.5
 
-/** K1 통과율 — admitted ÷ 적재(STATUS_A 기록 · _f/N_SOURCE_SLOTS.md 표 1 · 2026-11-22). 없으면 기본값 + 어림. */
-export const K1_PASS: Readonly<Partial<Record<SlotType, { admitted: number; loaded: number; note: string }>>> = {
-  topic: { admitted: 21, loaded: 32, note: 'k3fix' },
-  main_point: { admitted: 21, loaded: 32, note: 'k3fix' },
-  claim: { admitted: 21, loaded: 32, note: 'k3fix' },
-  title: { admitted: 21, loaded: 32, note: 'k3fix' },
-  summary: { admitted: 6, loaded: 12, note: '고3 첫 통과' },
-  blank: { admitted: 22, loaded: 80, note: 'k3fix2' },
-  implication: { admitted: 6, loaded: 31, note: 'k3impl3 · g2impl2' },
-  content_match: { admitted: 31, loaded: 40, note: 'g1cm · g2cm' },
-  vocab_choice: { admitted: 16, loaded: 27, note: 'k3vocab · v2d2' },
-  grammar_choice: { admitted: 24, loaded: 36, note: 'k3gram' },
-  irrelevant: { admitted: 9, loaded: 12, note: 'irr7' },
-  order_choice: { admitted: 3, loaded: 33, note: 'k3ord3 · g2ord2 · k3ord2' },
-  insert: { admitted: 2, loaded: 7, note: '첫 통과' },
-  long_reference: { admitted: 17, loaded: 19, note: 'k3ref2 · k3ref3' },
+/** K1 기록 하나 — admitted ÷ 적재(loaded) · note = 실행 이름. */
+export interface K1Record { admitted: number; loaded: number; note: string }
+/**
+ * K1 통과율을 글 종류 둘로 나눈다(작업 S ④ · 2026-11-22 · 근거 _f/N_SOURCE_SLOTS.md 표 1 · STATUS_A).
+ *   general  = 일반 글(원장 구간을 잘라 씀) — read 판정 · 「통과율 < 20% → 써서 채움」 판정에 쓴다.
+ *   designed = 설계 글(작업 E 가 유형에 맞춰 쓴 글) — write 칸(설계 글 유형)의 필요량에 쓴다.
+ *   나눌 근거가 없는 유형은 전체 값을 general 에 두고 designed 는 null(그 유형의 write 필요량도 general 로).
+ */
+export const K1_PASS: Readonly<Partial<Record<SlotType, { general: K1Record | null; designed: K1Record | null }>>> = {
+  topic: { general: { admitted: 21, loaded: 32, note: 'k3fix' }, designed: null },
+  main_point: { general: { admitted: 21, loaded: 32, note: 'k3fix' }, designed: null },
+  claim: { general: { admitted: 21, loaded: 32, note: 'k3fix' }, designed: null },
+  title: { general: { admitted: 21, loaded: 32, note: 'k3fix' }, designed: null },
+  summary: { general: { admitted: 6, loaded: 12, note: '고3 첫 통과' }, designed: null },
+  blank: { general: { admitted: 22, loaded: 80, note: 'k3fix2' }, designed: null },
+  implication: { general: { admitted: 6, loaded: 31, note: 'k3impl3 · g2impl2' }, designed: null },
+  content_match: { general: { admitted: 31, loaded: 40, note: 'g1cm · g2cm' }, designed: null },
+  vocab_choice: { general: { admitted: 16, loaded: 27, note: 'k3vocab · v2d2' }, designed: null },
+  grammar_choice: { general: { admitted: 24, loaded: 36, note: 'k3gram' }, designed: null },
+  irrelevant: { general: { admitted: 9, loaded: 12, note: 'irr7' }, designed: null },
+  // 순서: 일반 원장 구간 la-20261121-k3ord 강사 0/18(STATUS_A 94 · 99) · 설계 글(e8) k3ord3 0/12 · g2ord2 3/12 · k3ord2 0/9.
+  order_choice: { general: { admitted: 0, loaded: 18, note: 'la-20261121-k3ord(원장 구간)' }, designed: { admitted: 3, loaded: 33, note: 'k3ord3 · g2ord2 · k3ord2(e8 설계 글)' } },
+  insert: { general: { admitted: 2, loaded: 7, note: '첫 통과' }, designed: null },
+  // 지칭: 원장 이야기 구간 la-20261120-ref 1/5(STATUS_A 321) · 설계 글(E 이야기 글) k3ref2 9/10 · k3ref3 8/9.
+  long_reference: { general: { admitted: 1, loaded: 5, note: 'la-20261120-ref(원장 이야기 구간)' }, designed: { admitted: 17, loaded: 19, note: 'k3ref2 · k3ref3(E 이야기 글)' } },
 }
+/** 표본이 이보다 적으면 「어림」 */
+export const MIN_PASS_SAMPLE = 20
 
-export interface PassRate { rate: number; estimated: boolean }
-export function passRateOf(type: SlotType): PassRate {
+export type PassKind = 'general' | 'designed'
+export interface PassRate { rate: number; estimated: boolean; sample: number; kind: PassKind }
+function rateOf(r: K1Record | null | undefined, kind: PassKind): PassRate {
+  if (!r || r.loaded <= 0) return { rate: DEFAULT_PASS_RATE, estimated: true, sample: 0, kind }
+  // 통과 0 은 0% 로 두되(셈 불가) 필요량 쪽에서 기본값으로 바꾼다 — 판정(< 20% → 써서 채움)에는 0 그대로.
+  return { rate: r.admitted / r.loaded, estimated: r.loaded < MIN_PASS_SAMPLE, sample: r.loaded, kind }
+}
+/** 글 종류별 통과율. designed 가 없으면 general 로(kind 는 general). */
+export function passRateOf(type: SlotType, kind: PassKind = 'general'): PassRate {
   const r = K1_PASS[type]
-  if (!r || r.loaded <= 0 || r.admitted <= 0) return { rate: DEFAULT_PASS_RATE, estimated: true }
-  return { rate: r.admitted / r.loaded, estimated: false }
+  if (kind === 'designed' && r?.designed) return rateOf(r.designed, 'designed')
+  return rateOf(r?.general, 'general')
+}
+/** 필요량에 쓰는 통과율 — 설계 글 유형(WRITE_TYPES)은 설계 글 통과율 · 그 밖은 일반 글. 0% 면 기본값 + 어림(나눌 수 없다). */
+export function neededPassRate(type: SlotType): PassRate {
+  const p = passRateOf(type, WRITE_TYPES.has(type) ? 'designed' : 'general')
+  return p.rate > 0 ? p : { ...p, rate: DEFAULT_PASS_RATE, estimated: true }
 }
 
 type Mix = { cells: Record<string, Record<string, Record<string, number>>> }
@@ -90,7 +113,7 @@ export function cellsForSlot(band: SlotBand, type: SlotType, mix: Mix = mixData 
 }
 
 /** 필요량(글 수) = 칸 수 × 2권 × 16 ÷ 통과율. 칸이 0 이면 0. */
-export function neededPassages(cells: number, pass: PassRate): number {
+export function neededPassages(cells: number, pass: { rate: number; estimated?: boolean }): number {
   if (cells <= 0) return 0
   return Math.ceil((cells * BOOKS_PER_SLOT * ITEMS_PER_BOOK) / pass.rate)
 }
@@ -113,6 +136,8 @@ export interface SlotInput {
 export interface SlotResult {
   band: SlotBand; type: SlotType; cells: number
   passRate: number; passEstimated: boolean
+  /** 필요량에 쓴 통과율의 표본 수 · 글 종류 */
+  passSample: number; passKind: PassKind
   needed: number; have: number; typeUnconfirmed: boolean
   /** 이웃 유형(NEIGHBOR_TYPES) 보유 합 — 이웃이 없는 유형은 0 */
   neighborHave: number
@@ -121,13 +146,14 @@ export interface SlotResult {
 
 /** 한 자리의 판정. 규칙 순서는 SLOT_RULES.md §판정과 같다. */
 export function judgeSlot(input: SlotInput): SlotResult {
-  const pass = passRateOf(input.type)
+  const pass = neededPassRate(input.type)
+  const general = passRateOf(input.type, 'general')
   const anyPassage = ANY_PASSAGE_TYPES.has(input.type)
   const have = anyPassage ? input.allSpans : input.typedSpans
   const needed = input.neededOverride ?? neededPassages(input.cells, pass)
   const base = {
     band: input.band, type: input.type, cells: input.cells,
-    passRate: pass.rate, passEstimated: pass.estimated, needed, have,
+    passRate: pass.rate, passEstimated: pass.estimated, passSample: pass.sample, passKind: pass.kind, needed, have,
     typeUnconfirmed: !anyPassage && !input.hasFitMarks,
     neighborHave: NEIGHBOR_TYPES[input.type] ? input.neighborSpans ?? 0 : 0,
   }
@@ -135,7 +161,7 @@ export function judgeSlot(input: SlotInput): SlotResult {
   if (input.band === 'below' || input.cells <= 1) verdict = 'out'
   else if (have >= needed) verdict = 'enough'
   else if ((input.neighborSpans ?? 0) + have >= needed && NEIGHBOR_TYPES[input.type]) verdict = 'neighbor'
-  else if (WRITE_TYPES.has(input.type) || pass.rate < 0.2) verdict = 'write'
+  else if (WRITE_TYPES.has(input.type) || general.rate < 0.2) verdict = 'write'
   else verdict = 'read'
   return { ...base, verdict }
 }

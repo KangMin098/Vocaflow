@@ -122,7 +122,7 @@ export function plainLedgerHeadline(
   )
 }
 
-/** 이웃 품목 칸의 까닭 한 줄 — 「주제 · 요지 구간 함께 씀 +n」. 이웃 판정이 아니면 null. */
+/** 함께 씀(neighbor) 칸의 까닭 한 줄 — 「주제 · 요지 구간 함께 씀 +n」. 이웃 판정이 아니면 null. */
 export function neighborReason(r: { type: SlotType; verdict: string; neighborHave: number }): string | null {
   if (r.verdict !== 'neighbor') return null
   const ns = NEIGHBOR_TYPES[r.type]
@@ -360,7 +360,7 @@ export function groupYieldRows<R extends { source: string } & { [K in keyof Yiel
   }).filter((g) => g.rows.length > 0)
 }
 
-/** 모자람 나눔 — 읽어서 채울 수 있는(read) · 써야 하는(write) · 이웃으로(neighbor) 칸의 max(0, 필요 − 보유) 합. */
+/** 모자람 나눔 — 읽어서(read) · 써서(write) · 함께 씀(neighbor) 칸의 max(0, 필요 − 보유) 합. */
 export function shortByVerdict(cells: Iterable<{ verdict: string; needed: number; have: number }>): { read: number; write: number; neighbor: number } {
   const out = { read: 0, write: 0, neighbor: 0 }
   for (const r of Array.from(cells)) {

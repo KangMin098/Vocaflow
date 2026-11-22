@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { FACTORY_TYPE } from '@/lib/csat/map/v5/bank'
 import {
-  cellsForSlot, judgeSlot, judgeTable, neededPassages, passRateOf, SLOT_TYPES, type SlotInput,
+  cellsForSlot, judgeSlot, judgeTable, neededPassages, neededPassRate, passRateOf, SLOT_TYPES, type SlotInput,
 } from '../definition'
 
 const base: SlotInput = { band: 'top', type: 'topic', cells: 3, typedSpans: 0, allSpans: 1000 }
@@ -12,8 +12,8 @@ describe('source-slots definition', () => {
     for (const t of SLOT_TYPES) expect(FACTORY_TYPE[t]).toBeTruthy()
   })
   it('통과율: 기록이 있으면 admitted/loaded, 없으면 50% 어림', () => {
-    expect(passRateOf('topic')).toEqual({ rate: 21 / 32, estimated: false })
-    expect(passRateOf('purpose')).toEqual({ rate: 0.5, estimated: true })
+    expect(passRateOf('topic')).toEqual({ rate: 21 / 32, estimated: false, sample: 32, kind: 'general' })
+    expect(passRateOf('purpose')).toEqual({ rate: 0.5, estimated: true, sample: 0, kind: 'general' })
   })
   it('필요량 = 칸 × 2 × 16 ÷ 통과율(올림) · 칸 0 이면 0', () => {
     expect(neededPassages(1, { rate: 0.5, estimated: true })).toBe(64)
@@ -56,5 +56,24 @@ describe('source-slots definition', () => {
     ], { mix })
     expect(out[0].verdict).toBe('neighbor')
     expect(out[1].verdict).toBe('enough')
+  })
+})
+
+describe('K1 일반 글 / 설계 글', () => {
+  it('설계 글 유형의 필요량은 설계 글 통과율 · 없으면 일반 글', () => {
+    expect(neededPassRate('order_choice')).toMatchObject({ rate: 3 / 33, kind: 'designed', sample: 33, estimated: false })
+    expect(neededPassRate('long_reference')).toMatchObject({ rate: 17 / 19, kind: 'designed', estimated: true })
+    expect(neededPassRate('implication')).toMatchObject({ kind: 'general', sample: 31 })
+    expect(neededPassRate('topic').kind).toBe('general')
+  })
+  it('표본 20 미만은 어림 · 일반 글 0% 는 판정에선 0, 필요량엔 기본값', () => {
+    expect(passRateOf('summary').estimated).toBe(true)
+    expect(passRateOf('order_choice', 'general')).toMatchObject({ rate: 0, estimated: true, sample: 18 })
+  })
+  it('write 칸 필요량 = 칸 × 32 ÷ 설계 글 통과율 · 칸에 표본 · 종류', () => {
+    const r = judgeSlot({ band: 'top', type: 'long_reference', cells: 3, typedSpans: 0, allSpans: 0 })
+    expect(r.verdict).toBe('write')
+    expect(r.needed).toBe(Math.ceil(96 / (17 / 19)))
+    expect(r).toMatchObject({ passSample: 19, passKind: 'designed', passEstimated: true })
   })
 })
