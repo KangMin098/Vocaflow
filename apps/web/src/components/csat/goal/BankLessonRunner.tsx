@@ -13,6 +13,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { track } from '@/lib/analytics/client'
 import { LessonFilledV2, PlanPositionBand } from './v2/PlanPositionBand'
+import { plainText } from '@/lib/csat/map/v5/plain-words'
 import { plainTree } from './v2/plainTree'
 import { BANK_NOTE, typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
@@ -103,10 +104,11 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
     if (graded.current.size >= items.length) void saveFinish()
   }, [items.length, saveFinish])
 
-  const doneCopy = useCallback(({ total, correct }: { total: number; correct: number }) => ({
-    title: '이 꼭지를 마쳤어요',
-    body: `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요. 다음 꼭지는 학습지도의 「이번 주에 할 것」 에서도 열 수 있어요.`,
-  }), [])
+  // 끝 화면 글은 DcpPlayer 안에서 그려져 plainTree 가 닿지 않는다 — 새 화면이면 여기서 쉬운 말로(V 18:53 물음 8)
+  const doneCopy = useCallback(({ total, correct }: { total: number; correct: number }) => {
+    const body = `${total}문항 중 ${correct}문항을 맞혔어요. 교재 풀이는 계획의 진행(꼭지 완료 수)에만 쓰고, 칸의 상태는 응답지를 넣어야 바뀌어요. 다음 꼭지는 학습지도의 「이번 주에 할 것」 에서도 열 수 있어요.`
+    return { title: '이 꼭지를 마쳤어요', body: screenV2 ? plainText(body) : body }
+  }, [screenV2])
 
   return <>{plainTree((
     <main className="mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="bank-lesson" data-lesson={lesson.lessonId}>
