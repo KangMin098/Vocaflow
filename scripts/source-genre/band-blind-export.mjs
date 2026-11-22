@@ -27,6 +27,41 @@ const size = Number(argOf('size', '10'))
 const dir = path.join(ROOT, 'scripts/source-genre/work', run)
 if (fs.existsSync(dir)) { console.error(`있음(덮지 않음): ${dir}`); process.exit(2) }
 
+// 보충 기준 지문(S · band-anchors-s01.json) — 있으면 청크 criteria 에 함께 가리킨다(본문 없음 · unit · sha 만)
+const SUPP = argOf('supplement', path.join(ROOT, 'scripts/source-genre/band-anchors-s01.json'))
+const supp = fs.existsSync(SUPP) ? JSON.parse(fs.readFileSync(SUPP, 'utf8')) : null
+const criteriaOf = (anchorRef) => ({
+  rubric: `${G}/tools/census-band-judge21.mjs — systemPrompt(anchors, texts) · 잣대 2.1(띠 below · hak1 · hak2 · top · above · position low/mid/high · below_est · 네 축 1~5 · reason_ko)`,
+  anchors_file: `${EB}/ANCHORS21.json`,
+  anchor_texts: `${EB}/exam-passages.json (unit 으로 찾음 · 기출 원문 — 이 PC 밖으로 보내지 않는다)`,
+  anchors: anchorRef,
+  ...(supp ? {
+    supplement_file: SUPP.replace(/\\/g, '/'),
+    supplement_note: '보충 기준(ANCHORS21 에 더함): hak2 아래 끝(position low) · below 띠 중3 — 본문은 unit 으로 찾는다(기출 = exam-passages.json · 비기출 = G candidateSpans 의 그 무리). 각 basis 에 고른 근거.',
+    supplement: Object.fromEntries(Object.entries(supp.bands).map(([b, v]) => [b, v.anchors.map((a) => ({ unit: a.unit, sha256: a.passage_sha256, type: a.type }))])),
+  } : {}),
+})
+
+// --from <run>: 같은 글 · 같은 id · 같은 answer-key 로 청크만 다시 낸다(기준 지문 보강 뒤 재판정용)
+const from = argOf('from', null)
+if (from) {
+  const src = path.join(ROOT, 'scripts/source-genre/work', from)
+  const anchorsNow = JSON.parse(fs.readFileSync(`${EB}/ANCHORS21.json`, 'utf8')).bands
+  const anchorRef = Object.fromEntries(Object.entries(anchorsNow).map(([b, v]) => [b, { anchors: v.anchors.map((a) => a.unit), tests: v.tests.length }]))
+  fs.mkdirSync(dir, { recursive: true })
+  const files = fs.readdirSync(src).filter((f) => /^chunk-\d+\.json$/.test(f)).sort()
+  let n = 0
+  for (const f of files) {
+    const c = JSON.parse(fs.readFileSync(path.join(src, f), 'utf8'))
+    n += c.items.length
+    fs.writeFileSync(path.join(dir, f), JSON.stringify({ ...c, run, from, criteria: criteriaOf(anchorRef), items: c.items }, null, 1) + '\n')
+  }
+  const key = JSON.parse(fs.readFileSync(path.join(src, 'answer-key.json'), 'utf8'))
+  fs.writeFileSync(path.join(dir, 'answer-key.json'), JSON.stringify({ ...key, run, from }, null, 1) + '\n')
+  console.log(JSON.stringify({ run, from, dir: path.relative(ROOT, dir), chunks: files.length, items: n, supplement: supp ? Object.fromEntries(Object.entries(supp.bands).map(([b, v]) => [b, v.anchors.length])) : null }))
+  process.exit(0)
+}
+
 const nd = (f) => fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l))
 const judged = new Map()
 for (const f of fs.readdirSync(EB).filter((n) => /^v21-judge-.*\.ndjson$/.test(n)).sort()) for (const j of nd(path.join(EB, f))) if (!judged.has(j.key) && !j.key.startsWith('exam|')) judged.set(j.key, j)
@@ -70,12 +105,7 @@ for (let c = 0; c * size < picked.length; c++) {
   })
   fs.writeFileSync(path.join(dir, `chunk-${String(c + 1).padStart(2, '0')}.json`), JSON.stringify({
     run, chunk: c + 1, kind: 'band_blind_rejudge',
-    criteria: {
-      rubric: `${G}/tools/census-band-judge21.mjs — systemPrompt(anchors, texts) · 잣대 2.1(띠 below · hak1 · hak2 · top · above · position low/mid/high · below_est · 네 축 1~5 · reason_ko)`,
-      anchors_file: `${EB}/ANCHORS21.json`,
-      anchor_texts: `${EB}/exam-passages.json (unit 으로 찾음 · 기출 원문 — 이 PC 밖으로 보내지 않는다)`,
-      anchors: anchorRef,
-    },
+    criteria: criteriaOf(anchorRef),
     rules: ['판정 기준은 criteria.rubric 의 잣대 2.1 을 그대로 따른다(여기서 다시 쓰지 않음).', '이 글들의 이전 띠는 감췄다 — 기준 지문과 견줘 처음부터 판정한다.', '출력: chunk-NN.out.json { items: [{ id, band, position, below_est, abstraction, syntax, vocab, inference, reason_ko }] } — 잣대 2.1 출력과 같은 칸.'],
     items,
   }, null, 1) + '\n')

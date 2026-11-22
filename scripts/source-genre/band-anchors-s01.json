@@ -1,0 +1,237 @@
+{
+ "at": "2026-11-22T18:52:10.567Z",
+ "rule": "S 보충(지시판 03:50 ①) — ANCHORS21 은 그대로 · hak2.anchors 에 고2 아래 끝을 더하고 below 띠 기준(중3)을 새로 둔다 · 본문 없음(unit · sha · 지표 · 출처) · 고른 근거는 basis",
+ "extends": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/ANCHORS21.json",
+ "gaps": [
+  "잣대 2.1 로 판정된 기출 고2 지문은 ANCHORS21 시험용 15편뿐(position low 0) — 고2 아래 끝은 수치 모형으로 고름(judged=false · 쓰기 전 2.1 판정 권장)",
+  "기출 · 학평 가운데 2.1 below 판정 0편 — 중3 기준은 공개 비기출 글(below · 중3 판정)"
+ ],
+ "bands": {
+  "hak2": {
+   "anchors": [
+    {
+     "unit": "H2011G2#5b2027ecc79e",
+     "exam_id": "H2011G2",
+     "items": [
+      "H2011G2#43",
+      "H2011G2#44",
+      "H2011G2#45"
+     ],
+     "year": 2020,
+     "type": "X-FACT,X-ORDER,X-REFER",
+     "passage_sha256": "5b2027ecc79e07681dd32b5085015baca1a0c8a4ed5e418fa63244cff3b0ea58",
+     "band5": "hak2",
+     "position": "low",
+     "judged": false,
+     "basis": "G MODEL.json 점수 -0.659 — 기출 고2(733편 · ANCHORS21 제외) 가운데 낮은 쪽 · 유형마다 하나",
+     "metrics": {
+      "sent_mean": 8.923,
+      "vl_avg": 1.656,
+      "vl_p90": 3,
+      "hard_ratio": 0.031,
+      "clauses_per_sent": 0.128,
+      "passive_per_sent": 0.026,
+      "nominal_ratio": 0,
+      "abstract_ratio": 0,
+      "connective_per100": 0,
+      "concepts_per_sent": 2.308
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/exam-passages.json"
+    },
+    {
+     "unit": "H2109G2#c5776c1ffc13",
+     "exam_id": "H2109G2",
+     "items": [
+      "H2109G2#19"
+     ],
+     "year": 2021,
+     "type": "R-MOOD",
+     "passage_sha256": "c5776c1ffc13c23f29dd47d24597074df0d84f6192e7983b62238d3a457cb64b",
+     "band5": "hak2",
+     "position": "low",
+     "judged": false,
+     "basis": "G MODEL.json 점수 -0.608 — 기출 고2(733편 · ANCHORS21 제외) 가운데 낮은 쪽 · 유형마다 하나",
+     "metrics": {
+      "sent_mean": 12.083,
+      "vl_avg": 1.591,
+      "vl_p90": 4,
+      "hard_ratio": 0,
+      "clauses_per_sent": 0.583,
+      "passive_per_sent": 0.167,
+      "nominal_ratio": 0.167,
+      "abstract_ratio": 0.111,
+      "connective_per100": 0,
+      "concepts_per_sent": 2.25
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/exam-passages.json"
+    },
+    {
+     "unit": "H1806G2#bf04b203a0ad",
+     "exam_id": "H1806G2",
+     "items": [
+      "H1806G2#34"
+     ],
+     "year": 2018,
+     "type": "R-BLANK",
+     "passage_sha256": "bf04b203a0adc5449a0a43f59545dad95bcc8fb4812e3659113f7310a95a052b",
+     "band5": "hak2",
+     "position": "low",
+     "judged": false,
+     "basis": "G MODEL.json 점수 -0.516 — 기출 고2(733편 · ANCHORS21 제외) 가운데 낮은 쪽 · 유형마다 하나",
+     "metrics": {
+      "sent_mean": 16.889,
+      "vl_avg": 2.273,
+      "vl_p90": 4,
+      "hard_ratio": 0.03,
+      "clauses_per_sent": 1.333,
+      "passive_per_sent": 0.333,
+      "nominal_ratio": 0.156,
+      "abstract_ratio": 0.344,
+      "connective_per100": 1.316,
+      "concepts_per_sent": 4.111
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/exam-passages.json"
+    },
+    {
+     "unit": "H2003G2#2b490358935b",
+     "exam_id": "H2003G2",
+     "items": [
+      "H2003G2#18"
+     ],
+     "year": 2020,
+     "type": "R-PURPOSE",
+     "passage_sha256": "2b490358935b50bafa5094a6ed492bb69d996e0b6b0e6dd0ca82d005eb42a83f",
+     "band5": "hak2",
+     "position": "low",
+     "judged": false,
+     "basis": "G MODEL.json 점수 -0.5 — 기출 고2(733편 · ANCHORS21 제외) 가운데 낮은 쪽 · 유형마다 하나",
+     "metrics": {
+      "sent_mean": 14.857,
+      "vl_avg": 2.3,
+      "vl_p90": 5,
+      "hard_ratio": 0,
+      "clauses_per_sent": 0.857,
+      "passive_per_sent": 0,
+      "nominal_ratio": 0.105,
+      "abstract_ratio": 0.211,
+      "connective_per100": 0,
+      "concepts_per_sent": 3.714
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/exam-passages.json"
+    }
+   ]
+  },
+  "below": {
+   "anchors": [
+    {
+     "unit": "other|4de4a601-3ac1-4cb4-9119-cb286d084cf5|0",
+     "exam_id": null,
+     "items": [],
+     "year": null,
+     "type": "내용 일치",
+     "passage_sha256": "413e44d840c4dfb99b170c92e2c1803fa0b4b9f7717b51d1ddaa708e6402b7e8",
+     "band5": "below",
+     "below_est": "중3",
+     "judged": true,
+     "basis": "잣대 2.1 below · 중3 · G MODEL.json 점수 0.72(below · 중3 1356편 가운데 높은 쪽 · 유형마다 하나) · 판정 까닭: 지진 · 쓰나미 도달 시간을 나열한 사실 글로 hak1-13보다 쉽다. 중3 수준.",
+     "metrics": {
+      "sent_mean": 25.5,
+      "vl_avg": 4.182,
+      "vl_p90": 8,
+      "hard_ratio": 0.455,
+      "clauses_per_sent": 0.5,
+      "passive_per_sent": 0,
+      "nominal_ratio": 0.071,
+      "abstract_ratio": 0.071,
+      "connective_per100": 0,
+      "concepts_per_sent": 9
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/v21-judge-*.ndjson + candidates-other.ndjson · 본문은 G candidateSpans(other)",
+     "origin": "usgs",
+     "group": "other"
+    },
+    {
+     "unit": "unjudged-nonacademic-b|1d01a9e5-f7c1-4122-838f-072ba07a2f10|0",
+     "exam_id": null,
+     "items": [],
+     "year": null,
+     "type": "주제",
+     "passage_sha256": "49b6835b979675378e08641a7d46735fa6442111892fc1271e062474b04b2d73",
+     "band5": "below",
+     "below_est": "중3",
+     "judged": true,
+     "basis": "잣대 2.1 below · 중3 · G MODEL.json 점수 0.385(below · 중3 1356편 가운데 높은 쪽 · 유형마다 하나) · 판정 까닭: 심장 검사 종류를 나열한 단순 설명으로 hak1-2보다 분명히 쉽다. 전문 용어는 있으나 추론이 거의 없고 문장이 짧아 중3 수준.",
+     "metrics": {
+      "sent_mean": 17.6,
+      "vl_avg": 4.038,
+      "vl_p90": 8,
+      "hard_ratio": 0.308,
+      "clauses_per_sent": 0.2,
+      "passive_per_sent": 0,
+      "nominal_ratio": 0.154,
+      "abstract_ratio": 0.115,
+      "connective_per100": 0,
+      "concepts_per_sent": 5.6
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/v21-judge-*.ndjson + candidates-unjudged-nonacademic-b.ndjson · 본문은 G candidateSpans(unjudged-nonacademic-b)",
+     "origin": "nih_news_in_health",
+     "group": "unjudged-nonacademic-b"
+    },
+    {
+     "unit": "usable-nonacademic-b|5211d51b-a0ea-485a-98a3-ede4ded57cb0|0",
+     "exam_id": null,
+     "items": [],
+     "year": null,
+     "type": "요지",
+     "passage_sha256": "9543826c41ae8ac75c69d2f025fb7a6496c7beda97c2c0c090c3e406899da32e",
+     "band5": "below",
+     "below_est": "중3",
+     "judged": true,
+     "basis": "잣대 2.1 below · 중3 · G MODEL.json 점수 0.214(below · 중3 1356편 가운데 높은 쪽 · 유형마다 하나) · 판정 까닭: hak1-3보다 쉬움: 토종벌 서식지 조성 방법을 나열한 실용 안내문, 구문 단순, 추상도·추론 낮음(pollen, nectar, pesticide 정도가 어휘 부담).",
+     "metrics": {
+      "sent_mean": 24.25,
+      "vl_avg": 3.571,
+      "vl_p90": 7,
+      "hard_ratio": 0.214,
+      "clauses_per_sent": 0.75,
+      "passive_per_sent": 0.25,
+      "nominal_ratio": 0.029,
+      "abstract_ratio": 0.059,
+      "connective_per100": 0,
+      "concepts_per_sent": 7.5
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/v21-judge-*.ndjson + candidates-usable-nonacademic-b.ndjson · 본문은 G candidateSpans(usable-nonacademic-b)",
+     "origin": "usgs",
+     "group": "usable-nonacademic-b"
+    },
+    {
+     "unit": "triage-check|fade6333-78a9-42bf-b3aa-f58e1bf260c6|0",
+     "exam_id": null,
+     "items": [],
+     "year": null,
+     "type": "심경",
+     "passage_sha256": "12e1934b68191fd9922aad4bf66e56b4938c0b33b3d04f5505ce040b47c69db0",
+     "band5": "below",
+     "below_est": "중3",
+     "judged": true,
+     "basis": "잣대 2.1 below · 중3 · G MODEL.json 점수 0.124(below · 중3 1356편 가운데 높은 쪽 · 유형마다 하나) · 판정 까닭: 인터뷰 문답 형식의 짧은 개인 경험담으로 문장이 단순하다. 심경 이야기 기준(hak1-14)보다 분명히 쉽다.",
+     "metrics": {
+      "sent_mean": 23.5,
+      "vl_avg": 2.824,
+      "vl_p90": 8,
+      "hard_ratio": 0.176,
+      "clauses_per_sent": 1,
+      "passive_per_sent": 0.25,
+      "nominal_ratio": 0.2,
+      "abstract_ratio": 0.2,
+      "connective_per100": 0,
+      "concepts_per_sent": 4
+     },
+     "source": "D:/workspace/vocaflow-csat-redesign-20261114/_g/census/out/exam-band/v21-judge-*.ndjson + candidates-triage-check.ndjson · 본문은 G candidateSpans(triage-check)",
+     "origin": "wikinews",
+     "group": "triage-check"
+    }
+   ]
+  }
+ }
+}
