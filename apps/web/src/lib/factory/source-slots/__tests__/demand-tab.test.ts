@@ -1,6 +1,6 @@
 // apps/web/src/lib/factory/source-slots/__tests__/demand-tab.test.ts
 import { describe, expect, it } from 'vitest'
-import { DEMAND_SLACK, demandCell, demandGrid, demandTerm, planStatus, routePassFor } from '../demand-tab'
+import { DEMAND_SLACK, demandCell, demandGrid, demandTerm, isMissingRpc, planStatus, routePassFor } from '../demand-tab'
 import type { DemandSource } from '../demand-sources'
 
 const src = (p: Partial<DemandSource>): DemandSource => ({
@@ -56,5 +56,38 @@ describe('수요 탭 계산식', () => {
     expect(planStatus(src({ kind: 'map' }), null)).toBe('confirmed')
     expect(planStatus(src({}), { status: 'proposed' })).toBe('proposed')
     expect(planStatus(src({ books: null }), null)).toBe('unset')
+  })
+})
+
+describe('주문 결과 표 → 길별 통과율(03d7b665 dry-run 값)', () => {
+  // order-run --import dry-run: round 1 · P2 · inserted 86 · passed 51 · note typed=1/51 (order_choice) → RPC 합
+  const routes = [{ route: 'P2', item_type: 'order_choice', inserted: 86, passed: 51, pass_rate: '0.593', rough: false }]
+  const typed = [{ route: 'P2', item_type: 'order_choice', typed: 1, typed_of: 51 }]
+  const order = src({ bands: ['top'], types: ['order_choice'], books: 2, passagesPerBook: 10 })
+  it('구조 유형도 P4 결과가 없으면 결과 행이 있는 길을 쓴다 · 유형 붙음을 셈 줄에', () => {
+    expect(routePassFor('order_choice', routes, typed)).toEqual({ route: 'P2', rate: 0.593, rough: false, sample: 86, typed: { n: 1, of: 51 } })
+    const c = demandCell([order], 'top', 'order_choice', { routes, typed })
+    expect(c.needed).toBe(Math.ceil((20 / 0.593) * DEMAND_SLACK))
+    expect(c.formula).toContain('P2 골라 읽기 통과율 59%(표본 86 · 유형 붙음 1/51)')
+  })
+  it('P4 결과가 있으면 P4 먼저 · typed 못 읽으면 표시만 빠짐', () => {
+    const both = [...routes, { route: 'P4', item_type: 'order_choice', inserted: 10, passed: 8, pass_rate: 0.8, rough: true }]
+    expect(routePassFor('order_choice', both)?.route).toBe('P4')
+    expect(routePassFor('order_choice', routes)?.typed).toBeUndefined()
+  })
+  it('결과 행이 없으면 여전히 아직 모름', () => {
+    expect(demandCell([order], 'top', 'order_choice', { routes: [] }).needed).toBeNull()
+  })
+})
+
+describe('isMissingRpc — 적용 전 함수 없음만 조용히', () => {
+  const fn = 'admin_source_route_typed'
+  it('함수 없음은 참 · 권한 · 다른 함수 · 그 밖 오류는 거짓', () => {
+    expect(isMissingRpc(`${fn}: Could not find the function public.${fn} without parameters in the schema cache`, fn)).toBe(true)
+    expect(isMissingRpc(`${fn}: function public.${fn}() does not exist`, fn)).toBe(true)
+    expect(isMissingRpc(`${fn}: forbidden`, fn)).toBe(false)
+    expect(isMissingRpc(`${fn}: permission denied for function ${fn}`, fn)).toBe(false)
+    expect(isMissingRpc('admin_source_route_pass_rates: Could not find the function', fn)).toBe(false)
+    expect(isMissingRpc(null, fn)).toBe(false)
   })
 })

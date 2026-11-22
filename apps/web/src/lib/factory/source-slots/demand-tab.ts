@@ -53,19 +53,24 @@ export function demandTerm(source: DemandSource, band: SlotBand, type: SlotType,
 
 /** 길별 통과율 한 줄(RPC admin_source_route_pass_rates · 주문 결과 표). 표본 20 미만은 rough(「어림」). */
 export interface RoutePassRow { route: string; item_type: string; inserted: number | null; passed: number | null; pass_rate: number | string | null; rough: boolean | null }
-/** 조달 길 고르는 차례(설계 §4-2): 만들어 쓰는 · 구조 유형은 P4 만 · 그 밖은 P1 → P2 → P3 → P5 → P4 가운데 결과가 있는 첫 길. */
+/** 조달 길 고르는 차례(설계 §4-2): 만들어 쓰는 · 구조 유형은 P4 먼저 · 그 밖은 P1 → P2 → P3 → P5 → P4 가운데 결과가 있는 첫 길.
+ *  구조 유형도 P4 결과가 없고 다른 길(예: P2 논문 순서)에 주문 결과 행이 있으면 그 값을 쓴다(23:44 — 실제 결과가 있는데 「아직 모름」으로 두지 않는다 · 셈 줄에 쓴 길이 보인다). */
 export const ROUTE_ORDER = ['P1', 'P2', 'P3', 'P5', 'P4'] as const
 export const ROUTE_LABEL: Record<string, string> = { P1: 'P1 다시 분류', P2: 'P2 골라 읽기', P3: 'P3 각색', P4: 'P4 집필', P5: 'P5 새 원천', P6: 'P6 허락' }
 
-export interface RoutePass { route: string; rate: number; rough: boolean; sample: number }
+/** 유형 붙음 한 줄(RPC admin_source_route_typed · 결과 표 note 의 typed=n/m 합) — n = 유형 자리에 실제로 붙은 수 · m = 띠 통과. */
+export interface RouteTypedRow { route: string; item_type: string; typed: number | null; typed_of: number | null }
+export interface RoutePass { route: string; rate: number; rough: boolean; sample: number; typed?: { n: number; of: number } | null }
 /** 그 유형에 쓸 길과 통과율 · 결과가 있는 길이 없으면 null(「아직 모름」 — 숫자를 짓지 않는다). 통과 0 인 길도 그대로 돌려준다. */
-export function routePassFor(type: SlotType, rows: readonly RoutePassRow[]): RoutePass | null {
-  const order: readonly string[] = WRITE_TYPES.has(type) ? ['P4'] : ROUTE_ORDER
+export function routePassFor(type: SlotType, rows: readonly RoutePassRow[], typedRows: readonly RouteTypedRow[] = []): RoutePass | null {
+  const order: readonly string[] = WRITE_TYPES.has(type) ? ['P4', ...ROUTE_ORDER.filter((r) => r !== 'P4')] : ROUTE_ORDER
   for (const route of order) {
     const r = rows.find((x) => x.route === route && x.item_type === type)
     const inserted = Number(r?.inserted ?? 0)
     if (!r || !(inserted > 0) || r.pass_rate == null) continue
-    return { route, rate: Number(r.pass_rate), rough: r.rough ?? inserted < 20, sample: inserted }
+    const t = typedRows.find((x) => x.route === route && x.item_type === type)
+    const typed = t && t.typed != null && t.typed_of != null ? { n: Number(t.typed), of: Number(t.typed_of) } : null
+    return { route, rate: Number(r.pass_rate), rough: r.rough ?? inserted < 20, sample: inserted, ...(typed ? { typed } : {}) }
   }
   return null
 }
@@ -88,7 +93,7 @@ export interface DemandCell {
 /** 수요원 × 띠 × 유형 격자의 한 자리 — 계산식을 화면에 그대로(어느 길 통과율인지 함께). */
 export function demandCell(
   sources: readonly DemandSource[], band: SlotBand, type: SlotType,
-  opts: { reuse?: ReuseMode; slack?: number; mix?: Parameters<typeof cellsForSlot>[2]; routes?: readonly RoutePassRow[] } = {},
+  opts: { reuse?: ReuseMode; slack?: number; mix?: Parameters<typeof cellsForSlot>[2]; routes?: readonly RoutePassRow[]; typed?: readonly RouteTypedRow[] } = {},
 ): DemandCell {
   const reuse = opts.reuse ?? 'one_open_book'
   const slack = opts.slack ?? DEMAND_SLACK
@@ -96,14 +101,14 @@ export function demandCell(
   const known = terms.map((t) => t.term.base).filter((v): v is number => v != null)
   const sum = reuse === 'shared' ? Math.max(0, ...known) : known.reduce((a, b) => a + b, 0)
   const unset = terms.filter((t) => t.term.base == null).map((t) => t.id)
-  const p = routePassFor(type, opts.routes ?? [])
+  const p = routePassFor(type, opts.routes ?? [], opts.typed ?? [])
   const head = `필요 문항 ${reuse === 'shared' ? 'max' : 'Σ'} ${round1(sum)}`
   if (sum <= 0) return { band, type, terms, sum, pass: p, needed: 0, unset, formula: '필요 없음' }
   if (!p) {
-    const want = WRITE_TYPES.has(type) ? 'P4 집필' : 'P1 · P2 · P3 · P5 · P4'
+    const want = WRITE_TYPES.has(type) ? 'P4 · P1 · P2 · P3 · P5' : 'P1 · P2 · P3 · P5 · P4'
     return { band, type, terms, sum, pass: null, needed: null, unset, formula: `${head} ÷ 길 통과율 아직 모름(${want} 결과 없음) — 필요 지문 셈 못 함` }
   }
-  const rateText = `${ROUTE_LABEL[p.route] ?? p.route} 통과율 ${Math.round(p.rate * 100)}%(표본 ${p.sample}${p.rough ? ' · 어림' : ''})`
+  const rateText = `${ROUTE_LABEL[p.route] ?? p.route} 통과율 ${Math.round(p.rate * 100)}%(표본 ${p.sample}${p.rough ? ' · 어림' : ''}${p.typed ? ` · 유형 붙음 ${p.typed.n}/${p.typed.of}` : ''})`
   if (p.rate <= 0) return { band, type, terms, sum, pass: p, needed: null, unset, formula: `${head} ÷ ${rateText} — 통과 0, 이 길로는 셈 못 함` }
   const needed = Math.ceil((sum / p.rate) * slack)
   return { band, type, terms, sum, pass: p, needed, unset, formula: `${head} ÷ ${rateText} × 여유 ${slack} = ${needed.toLocaleString()}` }
@@ -122,4 +127,10 @@ export function planStatus(source: DemandSource, plan: { status?: string | null 
   if (plan) return plan.status === 'proposed' ? 'proposed' : 'confirmed'
   const types = typesOf(source)
   return source.books != null && source.passagesPerBook != null && types ? 'confirmed' : 'unset'
+}
+
+/** RPC 가 아직 없는 오류인가(마이그레이션 적용 전) — PostgREST PGRST202 「Could not find the function … in the schema cache」 · Postgres 「function … does not exist」. 덧붙이는 정보(유형 붙음)만 조용히 빼는 데 쓴다 — 권한 · 그 밖의 오류는 그대로 보인다. */
+export function isMissingRpc(error: string | null | undefined, fn: string): boolean {
+  if (!error || !error.includes(fn)) return false
+  return /could not find the function|PGRST202|function .* does not exist/i.test(error)
 }
