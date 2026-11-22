@@ -47,3 +47,4 @@
 .unjudged { font-size: 15px; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--warning); border-radius: var(--r-md); background: var(--warning-light); color: var(--warning-ink); }
 /* 긴 제목(학술 글 등)이 표를 밀어 오른쪽 열이 잘리던 것 — 1440 사진 2026-11-22 */
 .list td:first-child { white-space: normal; min-width: 240px; max-width: 420px; overflow-wrap: anywhere; }
+.list td:last-child { white-space: normal; min-width: 240px; max-width: 420px; overflow-wrap: anywhere; }
