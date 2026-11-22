@@ -113,7 +113,7 @@ export function WrongPatternsView({ patterns, typeName, familyName, judgmentsRea
           <p role="status" data-testid="family-preparing" style={sub}>자료 준비 중이에요 — 오답 선지의 계열이 검수되면 여기에 막대가 생겨요.</p>
         ) : (
           <>
-            <p style={sub}>검수된 함정 계열이 붙은 오답만 셌어요. 두 번째부터가 「다시 고른」 횟수예요.</p>
+            <p style={sub}>고른 오답 선지의 계열(검수된 분석 판본과 맞는 문항)만 셌어요. 두 번째부터가 「다시 고른」 횟수예요.</p>
             <Ranked rows={families} restLabel="나머지 계열" render={(f, big) => (
               <Row key={f.family} href={f.items[0]?.href} aria={`${familyName(f.family)} ${f.wrong}번 고름 — 이 계열의 문항 다시 보기`}>
                 <Bar label={familyName(f.family)} value={f.wrong} max={families[0].wrong} text={`${f.wrong}번 고름 · 다시 ${f.repeats}번`} testId="family-bar" big={big} />
