@@ -1,0 +1,113 @@
+{
+  "reviewer": "rv-v3p-52",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2023#26~M2106#26",
+      "verdict": "pass",
+      "content_hash": "6fb377369f9c3b65",
+      "codes": [],
+      "why": "same_structure: difficult → 「쉽다」, poorly received → 「매우 인정받았다」 모두 평가어 반의 치환 정답이다. Although/However 조건과 「매우」 정도어 한계가 원문에 맞다"
+    },
+    {
+      "pair_id": "M2106#26~M2409#26",
+      "verdict": "revise",
+      "content_hash": "6e0bedd5766a8dee",
+      "codes": [
+        "P6"
+      ],
+      "why": "not_applicable 사유(평가어 반의어 vs 병행 활동을 택일로)가 같은 청크군의 다른 판정과 어긋난다. M2409 ⑤ 「피아니스트 활동을 중단」은 2019#26~M2409#26·M2309#26~M2409#26 에서 continued 의 반의어 치환으로 same_structure 를 받았고, M2106 ③ 「매우 인정받았다」(poorly received 반의 치환)도 2016#25~M2106#26·2023#26~M2106#26 에서 반의 치환으로 묶였다. 두 정답 모두 원문 서술어를 반의어로 치환해 해당 문장과 극성이 어긋나는 같은 규칙이다 — status ok, same_structure 로 왼쪽 7번(③)↔오른쪽 9번(⑤) 대응을 쓰고 오른쪽 「글쓰기에 매진」 덧붙임은 limitation 에 둔다"
+    },
+    {
+      "pair_id": "M2109#26~M2309#26",
+      "verdict": "pass",
+      "content_hash": "be5c8d76cdb7dd5f",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2016#25~M2109#26",
+      "verdict": "pass",
+      "content_hash": "187fe7a3f81061a8",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2206#26~M2406#26",
+      "verdict": "pass",
+      "content_hash": "41fa13e06e35f316",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2023#26~M2206#26",
+      "verdict": "pass",
+      "content_hash": "54f31f8bbc6107d2",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2016#25~M2209#26",
+      "verdict": "pass",
+      "content_hash": "b1aa424ce988ffbf",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2024#26~M2209#26",
+      "verdict": "pass",
+      "content_hash": "ad0c8717f01dfa19",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2109#26~M2306#26",
+      "verdict": "pass",
+      "content_hash": "79934cfc46e02e58",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2206#26~M2306#26",
+      "verdict": "pass",
+      "content_hash": "2225d64bbb2cf82d",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2309#26~M2706#26",
+      "verdict": "pass",
+      "content_hash": "fcde5c7224c59468",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2309#26~M2506#26",
+      "verdict": "pass",
+      "content_hash": "ecd6771cbb4298af",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2406#26~M2706#26",
+      "verdict": "pass",
+      "content_hash": "1815deb0b7311dd7",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2021#26~M2406#26",
+      "verdict": "pass",
+      "content_hash": "d4a1cbc539c51482",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2309#26~M2409#26",
+      "verdict": "pass",
+      "content_hash": "132e05874fc16081",
+      "codes": [],
+      "why": "same_structure: 두 정답 모두 continued 를 「중단」으로 바꾼 반의 치환이고 관계절·While 구조 차이를 limitation 에 둔 것이 맞다"
+    }
+  ]
+}

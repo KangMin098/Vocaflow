@@ -117,7 +117,7 @@
     {
       "pair_id": "2018#27~2020#27",
       "status": "ok",
-      "kind": "same_structure",
+      "kind": "contrast",
       "left": {
         "id": "2018#27",
         "units_hash": "c30cbf9c6b2d9235",
@@ -128,7 +128,7 @@
         "units_hash": "d08efc3bb375ddfc",
         "inquiry_hash": "e8488ea10043798c"
       },
-      "focus": "원문의 한 항목 값을 다른 값으로 바꾼 선지는 두 문항에서 같은 방식으로 원문과 어긋난다.",
+      "focus": "「오직(only)」으로 한정한 원문 조건을 넘어서는 선지는 틀리고 같은 폭으로 옮긴 선지는 맞는다.",
       "mappings": [
         {
           "left": {
@@ -144,17 +144,25 @@
               3
             ],
             "choices": [
-              3
+              2
             ]
           },
-          "relation": "왼쪽 「두 개의 코스를 선택」은 only one 의 수량을, 오른쪽 「직접 방문하여 제출」은 by email 의 수단을 다른 값으로 바꾼 값 치환 선지다"
+          "relation": "왼쪽 「두 개의 코스」는 only one 의 한도를 넘어 틀리고, 오른쪽 「주민들만」은 residents only 와 같은 폭이라 맞는다"
         }
       ],
-      "shared_conditions": [
-        "원문이 정한 값 한 성분을 다른 값으로 바꾼 선지는 원문과 어긋난다"
+      "shared_conditions": [],
+      "decisive_differences": [
+        {
+          "text": "선지가 「오직」 조건의 한도를 넘는지 같은 폭인지가 판정을 가른다",
+          "left_sentences": [
+            2
+          ],
+          "right_sentences": [
+            3
+          ]
+        }
       ],
-      "decisive_differences": [],
-      "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 정답 방향이 반대다. 바뀐 값의 종류(수량 대 수단)가 다르며 이 비교는 값 치환 선지에 한정된다."
+      "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 정답 방향이 반대다. 이 비교는 only 로 한정한 조건에 한정된다."
     },
     {
       "pair_id": "2021#27~M2609#28",

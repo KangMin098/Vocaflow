@@ -4,45 +4,8 @@
   "pairs": [
     {
       "pair_id": "2025#27~M2609#28",
-      "status": "ok",
-      "kind": "same_structure",
-      "left": {
-        "id": "2025#27",
-        "units_hash": "123566aa1b9588c2",
-        "inquiry_hash": "6a23e7bb7d5291aa"
-      },
-      "right": {
-        "id": "M2609#28",
-        "units_hash": "fee35feea75ea3e4",
-        "inquiry_hash": "49d9faa752688363"
-      },
-      "focus": "원문의 값을 그대로 읽어 옮긴 선지는 두 문항에서 같은 방식으로 원문과 맞는다.",
-      "mappings": [
-        {
-          "left": {
-            "sentences": [
-              3
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "right": {
-            "sentences": [
-              4
-            ],
-            "choices": [
-              5
-            ]
-          },
-          "relation": "왼쪽 미사용 카드 30일 환불과 오른쪽 창의성 50% 선지는 모두 표·목록의 원문 값을 그대로 읽어 옮긴 선지다"
-        }
-      ],
-      "shared_conditions": [
-        "표나 목록의 값을 그것이 걸린 항목과 함께 그대로 옮긴 선지는 원문과 맞는다"
-      ],
-      "decisive_differences": [],
-      "limitation": "왼쪽은 일치하지 않는 것을, 오른쪽은 일치하는 것을 고르는 발문이라 왼쪽에서는 이 선지가 오답이고 오른쪽에서는 정답이다. 이 비교는 원문 값을 그대로 옮긴 선지에 한정된다."
+      "status": "not_applicable",
+      "reason": "참 선지끼리의 대응인데 왼쪽 ④ 는 환불 기간을 원문 그대로 옮긴 것이고 오른쪽 ⑤ 는 50%·30%·20% 를 비교해 가장 높은 비중을 판정해야 해 확인 조건이 다르다. 원문 그대로 옮긴 참 선지끼리는 같은 설계를 보여 주지 않는다."
     },
     {
       "pair_id": "2020#28~2025#27",
@@ -329,45 +292,8 @@
     },
     {
       "pair_id": "2016#26~2026#27",
-      "status": "ok",
-      "kind": "same_structure",
-      "left": {
-        "id": "2016#26",
-        "units_hash": "f7123d338abdb2e5",
-        "inquiry_hash": "6be9fcf8132590ec"
-      },
-      "right": {
-        "id": "2026#27",
-        "units_hash": "5821b83891fb77c0",
-        "inquiry_hash": "cc6557ae5b5138d9"
-      },
-      "focus": "원문 줄을 그대로 옮긴 선지는 두 문항에서 같은 방식으로 원문과 맞는다.",
-      "mappings": [
-        {
-          "left": {
-            "sentences": [
-              5
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "right": {
-            "sentences": [
-              5
-            ],
-            "choices": [
-              5
-            ]
-          },
-          "relation": "왼쪽 Total Pass 점심 뷔페 포함과 오른쪽 무선 스피커 수상은 원문 줄과 그대로 맞는다"
-        }
-      ],
-      "shared_conditions": [
-        "원문 줄과 그대로 맞는 선지는 참이다"
-      ],
-      "decisive_differences": [],
-      "limitation": "발문은 왼쪽이 일치, 오른쪽이 불일치를 묻는 방향 차이가 있어 왼쪽에서는 이 선지가 정답이고 오른쪽에서는 오답이다. 이 비교는 원문 줄을 그대로 옮긴 선지에 한정된다."
+      "status": "not_applicable",
+      "reason": "원문 줄을 그대로 옮긴 참 선지끼리만 대응해 학습자에게 보여 줄 판정 조건이 없다."
     },
     {
       "pair_id": "M1809#26~M2006#28",

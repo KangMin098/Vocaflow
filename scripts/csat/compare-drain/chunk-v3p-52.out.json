@@ -1,0 +1,158 @@
+{
+  "chunk": "v3p-52",
+  "writer_run": "wr-v3p-52",
+  "pairs": [
+    {
+      "pair_id": "2023#26~M2106#26",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2023#26",
+        "units_hash": "c9032d9505a33500",
+        "inquiry_hash": "89b819e0737041be"
+      },
+      "right": {
+        "id": "M2106#26",
+        "units_hash": "7e89805aad28ddcd",
+        "inquiry_hash": "6f25bbbce2a43046"
+      },
+      "focus": "평판·평가를 적은 문장의 평가어를 선지가 반의어로 바꾸면 그 문장과 극성이 어긋나 지워지며, 두 문항에서 같은 방식이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              8
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              6,
+              7
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 「번역하기 쉽다고 알려져」는 8번 문장의 difficult 를, 오른쪽 「매우 인정받았다」는 7번 문장의 poorly received 를 반대 평가로 바꾼 것으로, 둘 다 평가어의 극성만 뒤집었다"
+        }
+      ],
+      "shared_conditions": [
+        "선지의 평가어를 해당 문장의 평가어와 대어 극성이 같은지 본다",
+        "Although·However 가 이끄는 문장에서는 대비 표지 뒤가 아니라 평가를 적은 쪽을 근거로 삼는다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 알려진 평판이 Although 절 안에, 오른쪽은 평가가 However 뒤 별도 문장에 있다. 오른쪽 선지는 「매우」까지 덧붙어 있어 정도어 판단은 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "M2106#26~M2409#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(평가어 반의어 치환, 병행 활동을 택일로 바꿈)"
+    },
+    {
+      "pair_id": "M2109#26~M2309#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(despite 문장에 부정어 첨가, continued 의 반의어 치환)"
+    },
+    {
+      "pair_id": "2016#25~M2109#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(위치 반의어 치환, 부정어 첨가)"
+    },
+    {
+      "pair_id": "M2206#26~M2406#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(기록 경신에 부정어 첨가, 이동 방향 반의어 치환)"
+    },
+    {
+      "pair_id": "2023#26~M2206#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(평가어 반의어 치환, 부정어 첨가)"
+    },
+    {
+      "pair_id": "2016#25~M2209#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(위치 반의어 치환, 부정어 첨가)"
+    },
+    {
+      "pair_id": "2024#26~M2209#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(사건 순서 뒤집기, 부정어 첨가)"
+    },
+    {
+      "pair_id": "M2109#26~M2306#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(부정어 첨가, 사건 순서 뒤집기)"
+    },
+    {
+      "pair_id": "M2206#26~M2306#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(부정어 첨가, 사건 순서 뒤집기)"
+    },
+    {
+      "pair_id": "M2309#26~M2706#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(지속 동사 반의어 치환, 쓴 해와 출판한 해의 혼동)"
+    },
+    {
+      "pair_id": "M2309#26~M2506#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(지속 동사 반의어 치환, 사후를 생전으로 바꾼 시점 치환)"
+    },
+    {
+      "pair_id": "M2406#26~M2706#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(이동 방향 반의어 치환, 연도 값 혼동)"
+    },
+    {
+      "pair_id": "2021#26~M2406#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(활동 범위 좁힘, 이동 방향 반의어 치환)"
+    },
+    {
+      "pair_id": "M2309#26~M2409#26",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2309#26",
+        "units_hash": "4f38a52d40a61f30",
+        "inquiry_hash": "c4d1497933c8bdfc"
+      },
+      "right": {
+        "id": "M2409#26",
+        "units_hash": "0a4a92c236c236c2",
+        "inquiry_hash": "4d01767738f7ab41"
+      },
+      "focus": "지속을 뜻하는 continued 를 선지가 중단으로 바꾸면 원문과 어긋나며, 두 문항에서 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 「연구를 중단했다」는 5번 문장 where he continued his work 를, 오른쪽 「피아니스트 활동을 중단하고」는 9번 문장 continued to perform 을 각각 반의어로 바꾼 것이다"
+        }
+      ],
+      "shared_conditions": [
+        "continued 가 말한 활동의 지속을 선지가 중단으로 바꾸면 불일치다",
+        "지속하는 활동과 대상(Stanford 의 연구, 연주)은 문장 안에서 확인된다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 관계절, 오른쪽은 While 절과 주절 구조다. 오른쪽 선지는 「글쓰기에 매진」이라는 덧붙임도 있으나 이 비교는 continued 의 반의어 치환만 다룬다."
+    }
+  ]
+}

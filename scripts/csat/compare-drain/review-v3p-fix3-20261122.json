@@ -1,0 +1,184 @@
+{
+  "reviewer": "rv-v3p-fix3-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014A#31~2026#28",
+      "verdict": "pass",
+      "content_hash": "1dcb7e6fb9d8fb9e",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2015#27~M2006#28",
+      "verdict": "revise",
+      "content_hash": "345c1b56c1e1ab4a",
+      "codes": [
+        "P1",
+        "P2"
+      ],
+      "why": "대응한 왼쪽 ① 「무료 프로그램」은 FREE program 을 그대로 옮긴 참 선지이고 오른쪽 ① 「참가비가 있다」는 No Entry Fee 를 뒤집은 거짓 선지다 — 같은 표현이 판정에서 갈린 것이 아니라 충실한 선지와 극성 반전 선지를 나란히 놓은 것이라 한 대응 안의 두 선지가 같은 방식의 변형이 아니다(두 선지 모두 각 발문에서 오답). 왼쪽의 유일한 변형 선지 ④(email→직접 방문, 수단 치환)에 대응하는 수단 치환이 오른쪽에 없으므로 대응을 되살리지 말고 not_applicable 로 확정한다"
+    },
+    {
+      "pair_id": "2018#27~2020#27",
+      "verdict": "revise",
+      "content_hash": "40e9706a681d1065",
+      "codes": [
+        "P1",
+        "P2"
+      ],
+      "why": "왼쪽 ③ 「두 개의 코스」는 only one 의 수량을 바꾼 값 치환이고 선지에 「만」 한정이 없다. 오른쪽 ② 「주민들만」은 residents only 를 그대로 옮긴 참 선지다 — 원문 쪽 표지(only)만 같을 뿐 두 선지가 같은 방식의 변형이 아니어서 contrast 가 성립하지 않는다. 값 치환끼리(왼쪽 ③ 수량 ↔ 오른쪽 ③ 수단)도 이전 검수대로 종류가 다르다 — not_applicable 로 확정한다"
+    },
+    {
+      "pair_id": "2025#27~M2609#28",
+      "verdict": "pass",
+      "content_hash": "79a0f23e87ec418a",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2016#26~2026#27",
+      "verdict": "pass",
+      "content_hash": "525dddb86ce1e169",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M1809#26~M2006#28",
+      "verdict": "revise",
+      "content_hash": "f76124145bb14698",
+      "codes": [
+        "P6"
+      ],
+      "why": "not_applicable 사유(입력 v3 의 상자 넣기 문장 번호 오류)는 대응 성립 여부가 아니다. 첫 대응(No cash donations will be accepted → 「현금을 기부받는다」 ↔ No Entry Fee → 「참가비가 있다」)은 원문의 No 부정 표지를 긍정으로 뒤집은 같은 방식·같은 판정(거짓)으로 성립한다. 번호 오류가 걸린 둘째 대응은 원문 그대로의 참↔참이라 어차피 빼야 한다 — 둘째 대응과 focus 의 「그대로 옮긴 선지는 맞는다」를 지우고 status ok 로 첫 대응만 남긴다"
+    },
+    {
+      "pair_id": "M1809#26~M2406#28",
+      "verdict": "revise",
+      "content_hash": "521c1d3cab80e2b7",
+      "codes": [
+        "P6"
+      ],
+      "why": "not_applicable 사유(입력 v3 문장 번호 오류)는 둘째 대응(상자 넣기 ↔ 간식 포함, 원문 그대로의 참↔참)에만 걸린다. 첫 대응(No cash → 「현금을 기부받는다」 ↔ Only 10 kids → 「제한이 없다」)은 원문의 제한·부정 표지를 풀어 뒤집은 같은 방식으로 둘 다 거짓이라 성립한다 — 둘째 대응을 지우고 status ok 로 첫 대응만 남긴다"
+    },
+    {
+      "pair_id": "2015#26~M2409#27",
+      "verdict": "pass",
+      "content_hash": "18fa0e8d4b49d748",
+      "codes": [],
+      "why": "same_structure: 7:00 pm → 「오전」, weekdays → 「주말」 모두 시간 범주 값을 반대쪽으로 치환한 거짓 선지라 같은 방식·같은 판정이다. 발문 방향 차이는 limitation 에 있다"
+    },
+    {
+      "pair_id": "2014A#32~M2306#25",
+      "verdict": "pass",
+      "content_hash": "5cbfa75bdc45fdbc",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2017#24~M2406#25",
+      "verdict": "pass",
+      "content_hash": "480968e1e680d1da",
+      "codes": [],
+      "why": "same_structure: 「less than five percent」(판독 4%)와 「more than 50%」(판독 52.6%) 모두 기준값 대비 판독이 필요한 진술이고 둘 다 성립한다 — 원문 복사가 아니라 판독 판정 조건이 있다"
+    },
+    {
+      "pair_id": "2017#28~2023#29",
+      "verdict": "pass",
+      "content_hash": "4a4a5d8f5b9a464f",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2017#28~M2309#29",
+      "verdict": "pass",
+      "content_hash": "dc8307da114f4eaf",
+      "codes": [],
+      "why": "same_structure: are used · be evaluated 모두 주어가 동작을 당해 수동태가 맞다는 같은 규칙의 정상 선지다. 판정 규칙(능동/수동)이 실재해 단순 원문 복사 대응이 아니다"
+    },
+    {
+      "pair_id": "2018#24~2021#25",
+      "verdict": "pass",
+      "content_hash": "f3fefd7abf8428bd",
+      "codes": [],
+      "why": "same_structure: each of the four types / For each country 전칭 증가 진술을 모든 항목의 두 시점 값으로 확인해야 성립한다. 판정 조건이 실재하고 문장 번호가 맞다"
+    },
+    {
+      "pair_id": "2018#45~2026#45",
+      "verdict": "pass",
+      "content_hash": "748bf4c778881423",
+      "codes": [],
+      "why": "same_structure: 직접 알린 행동 → 「숨겼다」, 처음엔 거절(shook her head) → 「처음부터 환영」 모두 인물 행동·태도를 정반대로 서술한 정답이다"
+    },
+    {
+      "pair_id": "2017#45~2018#45",
+      "verdict": "pass",
+      "content_hash": "124e55f1bc6c011e",
+      "codes": [],
+      "why": "same_structure: took pity 하고 연주한 반응 → 「외면했다」, 직접 알림 → 「숨겼다」 모두 정반대 서술 정답이며 근거 문장이 맞다"
+    },
+    {
+      "pair_id": "2019#25~M2506#25",
+      "verdict": "pass",
+      "content_hash": "f78dfce9a79d0ad2",
+      "codes": [],
+      "why": "same_structure: 두 정답 모두 앞 절 수치는 맞고 덧붙은 비교(India>China, Mexico<US)가 값으로 반대인 같은 구조다"
+    },
+    {
+      "pair_id": "2018#24~2019#25",
+      "verdict": "revise",
+      "content_hash": "7c3c17beef709d0c",
+      "codes": [
+        "P6"
+      ],
+      "why": "사유는 참 선지끼리만 따졌다. 배수 진술끼리 대응이 실제로 성립한다 — 왼쪽 ④ 「2015년이 2010년의 두 배」(Fairtrade 1,064→1,572, 약 1.48배라 거짓)와 오른쪽 ① 「2016-2017 총수가 세 배 이상」(1,079,000 > 3×286,000 이라 참)은 같은 배수 계산 규칙에서 판정이 갈리는 contrast 다. status ok, kind contrast 로 대응시키고 가르는 조건은 「계산한 배수가 진술한 배수에 이르는지」로 쓴다"
+    },
+    {
+      "pair_id": "2020#25~M2506#25",
+      "verdict": "pass",
+      "content_hash": "12360c2577fd3d67",
+      "codes": [],
+      "why": "same_structure: 78→89 의 11%p, 독일 20 vs 멕시코 10 격차 모두 두 값 차이를 계산해야 성립하는 진술이다. 판정 조건이 실재한다"
+    },
+    {
+      "pair_id": "2020#29~2023#29",
+      "verdict": "pass",
+      "content_hash": "38e98b7dae38b2a9",
+      "codes": [],
+      "why": "contrast: 명사 뒤 분사의 능동·수동이라는 같은 규칙에서 inhabited(주체인데 수동형 — 틀림)와 associated(대상이라 수동 — 맞음)로 판정이 갈린다. 두 선지 모두 같은 자리의 같은 변형이다"
+    },
+    {
+      "pair_id": "2015#25~2021#25",
+      "verdict": "pass",
+      "content_hash": "fa47d0016da8da67",
+      "codes": [],
+      "why": "same_structure: each category / For each country 전칭 증가를 모든 칸의 두 해 값으로 확인해야 하는 같은 판정 조건이며 둘 다 성립한다"
+    },
+    {
+      "pair_id": "2021#45~M2406#45",
+      "verdict": "revise",
+      "content_hash": "ed160dced05f9c96",
+      "codes": [
+        "P1"
+      ],
+      "why": "두 선지의 변형 방식이 다르다 — 왼쪽 ④ 「게임을 하고 있었다」는 지문에 없는 활동을 끼운 것이고, 오른쪽 ② 「요거트 스무디를 팔지 않았다」는 지문에 있는 딸기 스무디의 품절 상태를 다른 품목으로 옮겨 붙인 것이다(limitation 도 출처가 다르다고 인정). 「한 요소를 다른 것으로」는 유형 이름만 같은 묶음이다 — not_applicable 로 바꾸거나 같은 방식(속성 옮겨 붙이기)끼리 다시 짝짓는다"
+    },
+    {
+      "pair_id": "2022#25~2024#25",
+      "verdict": "pass",
+      "content_hash": "53d98dd9ee146f08",
+      "codes": [],
+      "why": "contrast: 앞 절이 맞는 진술에 판단을 이어 붙인 같은 방식(as it was in 2015 / which was also true for Japan)에서 왼쪽은 2015년 값과 맞고 오른쪽은 일본 값(6→11)과 반대라 판정이 갈린다"
+    },
+    {
+      "pair_id": "2022#29~M2706#29",
+      "verdict": "revise",
+      "content_hash": "99ecf873801bb4e1",
+      "codes": [
+        "P1",
+        "P3"
+      ],
+      "why": "왼쪽 대응 서술이 원문과 맞지 않는다 — 3번 문장의 주절 주어는 A cell 이고 producing 의 의미상 주어는 바로 앞 when 절의 its mother cell 이다. relation 의 「주절의 주어(어미 세포)」와 shared 의 「주절 주어와의 능동·수동 관계」는 왼쪽에 그대로 적용되지 않는다. 수정안: 공통 조건을 「분사구문은 의미상 주어(왼쪽은 앞 절의 mother cell, 오른쪽은 주절의 styles and decorations)와의 능동·수동 관계로 판정한다」로 고치고 relation 도 같이 고친다"
+    }
+  ]
+}

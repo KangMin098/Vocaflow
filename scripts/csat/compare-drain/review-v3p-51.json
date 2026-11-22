@@ -1,0 +1,111 @@
+{
+  "reviewer": "rv-v3p-51",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2021#26~2023#26",
+      "verdict": "pass",
+      "content_hash": "9f8af568a9281404",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2015#24~2022#26",
+      "verdict": "pass",
+      "content_hash": "2fe26aca7d630d62",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2016#25~2022#26",
+      "verdict": "pass",
+      "content_hash": "f1dd4d523356b7b7",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2017#25~2023#26",
+      "verdict": "pass",
+      "content_hash": "35a24a5387b84184",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2023#26~2026#26",
+      "verdict": "pass",
+      "content_hash": "0619c15581bf1d5a",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2024#26~M2706#26",
+      "verdict": "pass",
+      "content_hash": "618439639a409edd",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2024#26~M2609#26",
+      "verdict": "pass",
+      "content_hash": "ec2a6d56cd4125c4",
+      "codes": [],
+      "why": "same_structure: and then 의 선후(학위→Bell Labs)와 1958 시작 뒤 재직을 각각 앞뒤로 뒤집은 두 정답이 같은 순서 뒤집기다. 문장·선지 번호가 원문과 맞다"
+    },
+    {
+      "pair_id": "2025#26~M2006#26",
+      "verdict": "pass",
+      "content_hash": "f0949012505987ee",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2025#26~M2209#26",
+      "verdict": "pass",
+      "content_hash": "3edd71d45454243c",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2026#26~M2406#26",
+      "verdict": "pass",
+      "content_hash": "3d02893eedcf3c21",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2026#26~M1809#25",
+      "verdict": "pass",
+      "content_hash": "f4f2352ea4141702",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M1809#25~M2706#26",
+      "verdict": "pass",
+      "content_hash": "0e4d482af74626b2",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M1809#25~M2406#26",
+      "verdict": "pass",
+      "content_hash": "fef1c1eb7563bcb7",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2006#26~M2306#26",
+      "verdict": "pass",
+      "content_hash": "91d3c52d30f472b2",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2006#26~M2106#26",
+      "verdict": "pass",
+      "content_hash": "6ae6f24669ca50e7",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    }
+  ]
+}

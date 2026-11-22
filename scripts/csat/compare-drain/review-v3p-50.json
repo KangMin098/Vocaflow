@@ -1,0 +1,117 @@
+{
+  "reviewer": "rv-v3p-50",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014B#30~M2006#26",
+      "verdict": "pass",
+      "content_hash": "85dff3ca618c5c3b",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2014B#30~2019#26",
+      "verdict": "revise",
+      "content_hash": "3f50c13d8c38b3ef",
+      "codes": [
+        "P1",
+        "P2"
+      ],
+      "why": "대응의 오른쪽 ③ 「졸업한 후 저널리스트로 일했다」는 3번 문장을 그대로 옮긴 참 선지라 왼쪽 ⑤(during→「돌아온 후」 시점 이동)와 같은 방식의 변형이 아니다. 「시점 표지를 대 본다」는 모든 일치 선지에 공통인 확인일 뿐 판정을 실제로 가르는 같은 단서가 아니다. 두 정답(시점 이동 / same name→다른 제목)도 방식이 달라 성립하는 대응이 없다 — not_applicable 로 바꾼다"
+    },
+    {
+      "pair_id": "2015#24~2017#25",
+      "verdict": "pass",
+      "content_hash": "4595aa20308044a2",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2015#24~M2209#26",
+      "verdict": "pass",
+      "content_hash": "d8a5e693f1d748d0",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2016#25~M2106#26",
+      "verdict": "pass",
+      "content_hash": "da1bbb6976b2b221",
+      "codes": [],
+      "why": "same_structure: 두 정답이 원문 서술어(in the middle of / poorly received)를 반의 어구로 치환한 같은 방식이고 대응 문장·선지 번호가 원문과 맞다"
+    },
+    {
+      "pair_id": "2016#25~M2309#26",
+      "verdict": "pass",
+      "content_hash": "a651a427208c8a4f",
+      "codes": [],
+      "why": "same_structure: in the middle of → 「멀리 떨어진」, continued → 「중단」 모두 반의 치환이며 관계절 근거 문장 번호가 맞다"
+    },
+    {
+      "pair_id": "2017#25~M2609#26",
+      "verdict": "revise",
+      "content_hash": "87897fb8b79411e4",
+      "codes": [
+        "P1",
+        "P2"
+      ],
+      "why": "왼쪽 ③ 「이주한 후에도 계속 만들었다」는 6번 문장 순서를 그대로 옮긴 참 선지라 오른쪽 ⑤(시작 연도 1958 을 퇴임으로 돌린 순서 뒤집기)와 같은 변형이 아니다 — 충실한 선지와 뒤집은 선지를 나란히 놓은 것이라 contrast 가 아니다. 왼쪽 정답(공동 집필→단독)은 순서 변형이 아니어서 대신 짝지을 선지가 없다 — not_applicable 로 바꾼다"
+    },
+    {
+      "pair_id": "2017#25~M2406#26",
+      "verdict": "pass",
+      "content_hash": "54b91b880e0acc73",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2016#25~2018#25",
+      "verdict": "pass",
+      "content_hash": "fc0a885dd244f8dd",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2018#25~M1809#25",
+      "verdict": "pass",
+      "content_hash": "841120dea5a8fcb8",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2019#26~M2409#26",
+      "verdict": "pass",
+      "content_hash": "4134e636a3189a84",
+      "codes": [],
+      "why": "same_structure: of the same name → 「다른 제목」, continued to perform → 「중단」 모두 반의 치환 정답이고 덧붙임(글쓰기)은 limitation 에 정확히 적혔다"
+    },
+    {
+      "pair_id": "2019#26~2026#26",
+      "verdict": "pass",
+      "content_hash": "be8f7294c6cf392c",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2020#26~2026#26",
+      "verdict": "pass",
+      "content_hash": "40d283e21b9f066a",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2020#26~M2006#26",
+      "verdict": "pass",
+      "content_hash": "84531095ea735f42",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2020#26~2021#26",
+      "verdict": "pass",
+      "content_hash": "03700b308b2d58c8",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    }
+  ]
+}
