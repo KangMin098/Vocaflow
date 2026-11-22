@@ -7,6 +7,16 @@
 .criterion[data-empty='true'] { border-color: var(--bd); background: var(--bg2); }
 .why { margin: 0; font-size: 0.9375rem; line-height: 1.75; color: var(--t1); }
 .why b { font-weight: 600; }
+.whyLine { margin: 0; }
+.whyMore { margin-top: var(--s-1); font-size: 0.875rem; color: var(--t2); }
+.whyMore summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--t2); }
+.whyMore summary:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; border-radius: 4px; }
+.whyMore p { margin: 0; line-height: 1.75; color: var(--t1); }
+/* 담지 않은 기준을 그 자리에서 담는 보조 단추 — 테두리만(검정은 다음 행동 하나) */
+.keep { margin-top: var(--s-3); display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); color: var(--t1); font-size: 0.875rem; cursor: pointer; }
+.keep:hover { border-color: var(--t1); }
+.keep:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; }
+.keep:disabled { opacity: 0.6; cursor: default; }
 .whyLabel { display: block; font-size: 0.75rem; color: var(--t2); }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 .fact { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--bd); border-radius: 999px; font-size: 0.8125rem; color: var(--t1); background: var(--bg); }

@@ -26,32 +26,52 @@ export function pickLoopNext(o: { apply: { href: string; kind: 'pair' | 'type' }
   return { href: '/csat', kind: 'home', label: '기출 홈으로 →' }
 }
 
-/** criterionEmpty = 기준 줄이 비었을 때 「아직 없음」 대신 둘 것(까닭 한 줄 + 보조 행동 · LoopEmpty) · next = 검정 단추 하나 · children = 그 아래 옅은 길 */
-export function LoopSummaryCard({ summary, criterionEmpty, next, children }: {
+/** 동그라미 번호 뒤 목적격 조사 — ①③⑥⑦⑧ 은 받침(일·삼·육·칠·팔) */
+const objParticle = (n: number) => ([1, 3, 6, 7, 8].includes(n) ? '을' : '를')
+
+/**
+ * criterionEmpty = 기준 자료 자체가 없을 때 「아직 없음」 대신 둘 것(까닭 한 줄 + 보조 행동 · LoopEmpty)
+ * onKeepCriterion = 담지 않은 기준을 그 자리에서 담는 보조 단추(검정은 다음 행동 하나 그대로) · next = 검정 단추 하나 · children = 그 아래 옅은 길
+ */
+export function LoopSummaryCard({ summary, criterionEmpty, onKeepCriterion, keeping, next, children }: {
   summary: LoopSummary
   criterionEmpty?: React.ReactNode
+  onKeepCriterion?: (() => void) | null
+  keeping?: boolean
   next?: LoopSummaryNext | null
   children?: React.ReactNode
 }) {
-  const { why, where, criterion, recheck } = summary
+  const { why, where, criterion, criterionKept, recheck } = summary
   return (
     <section className={styles.card} aria-labelledby="loop-summary-title" data-testid="loop-summary">
       <h3 id="loop-summary-title" className={`${styles.title} break-keep`} tabIndex={-1} data-loop-head>이 문항에서 얻은 것</h3>
 
-      <div className={styles.criterion} data-testid="loop-summary-criterion" data-empty={!criterion}>
-        <span className={`${styles.criterionLabel} break-keep`}>기준 한 줄</span>
+      <div className={styles.criterion} data-testid="loop-summary-criterion" data-empty={!criterion} data-kept={criterion ? criterionKept : undefined}>
+        <span className={`${styles.criterionLabel} break-keep`}>{criterion && !criterionKept ? '이 문항의 기준' : '기준 한 줄'}</span>
         {criterion ? <p className={`${styles.criterionText} break-keep`}>{criterion}</p> : <div className="break-keep">{criterionEmpty ?? EMPTY}</div>}
+        {criterion && !criterionKept && onKeepCriterion ? (
+          <button type="button" className={styles.keep} onClick={onKeepCriterion} disabled={keeping} data-testid="loop-summary-keep">내 기준에 담기</button>
+        ) : null}
       </div>
 
-      <p className={`${styles.why} break-keep`} data-testid="loop-summary-why" data-empty={!why}>
+      <div className={`${styles.why} break-keep`} data-testid="loop-summary-why" data-empty={!why}>
         <span className={styles.whyLabel}>{why && !why.correct ? '내가 끌린 까닭' : '내가 고른 답'}</span>
         {why ? (
-          <>
-            <b>{CIRCLED[why.choice]}</b> {why.correct ? '— 정답이었어요' : '— 오답이었어요'}
-            {why.line ? <> · {why.line}</> : null}
-          </>
-        ) : EMPTY}
-      </p>
+          why.correct || !why.short ? (
+            <p className={styles.whyLine}><b>{CIRCLED[why.choice]}</b> {why.correct ? '— 정답이었어요' : '— 오답이었어요'}</p>
+          ) : (
+            <>
+              <p className={styles.whyLine}><b>{CIRCLED[why.choice]}</b>{objParticle(why.choice)} 고른 까닭: {why.short}</p>
+              {why.line && why.line !== why.short ? (
+                <details className={styles.whyMore} data-testid="loop-summary-why-more">
+                  <summary>자세히</summary>
+                  <p>{why.line}</p>
+                </details>
+              ) : null}
+            </>
+          )
+        ) : <p className={styles.whyLine}>{EMPTY}</p>}
+      </div>
 
       <ul className={styles.facts} aria-label="근거와 다음 재확인">
         <li className={`${styles.fact} break-keep`} data-testid="loop-summary-where" data-empty={!where}>

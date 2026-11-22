@@ -47,6 +47,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject }
 
 import { PassageMap, type MapAnchor, type MapPlacement } from '@/components/csat/PassageMap'
 import { useLecture } from '@/components/csat/lecture/LectureStage'
+import { lureRanges } from './paper-lure'
 import { PAPER_FOLD_QUERY, contrastOnPaperFor, loopHoldsNavFor, paperVisible } from './loop-layout'
 import { preStopNotice, type PreStopRiskCode } from '@/lib/csat/lecture/disclosure-copy'
 import type { SkeletonSentence } from '@/lib/csat/passage-skeleton'
@@ -628,6 +629,7 @@ export function AnalysisTheater({
       pickCompared(record)
       // 이 문항을 출처로 저장한 기준들 — 정답 공개 뒤 문항별 원리가 오면 태그가 달라지므로 태그 집합째로 든다
       setSavedTags(new Set(record.formulas.filter((f) => f.sources.includes(itemId)).map((f) => f.tag)))
+      setKeptMine(new Map(record.formulas.filter((f) => f.sources.includes(itemId) && typeof (f as { mine?: unknown }).mine === 'string').map((f) => [f.tag, (f as { mine?: string }).mine as string])))
       // 재확인 문항(v2) — 이 문항 · 출발 문항 · 같은 유형에서 담은 내 기준을 판단 전에 먼저 보인다
       if (v2 && judge?.phase === 'transfer') setApplyCriterion(criteriaForItem(record.formulas, { itemId, typeId, srcItemId: judge.src ? fromItemSlug(judge.src) : null }, 1)[0] ?? null)
       if (v2 && judge?.phase === 'delayed') setRecheckCriteria(criteriaForItem(record.formulas, { itemId, typeId, srcItemId: judge.src ? fromItemSlug(judge.src) : null }))
@@ -798,6 +800,8 @@ export function AnalysisTheater({
   const criterion = criterionOf(inquiry?.principle ?? null, goal)
   const principleTag = criterion ? hashTag(criterionTagSeed(criterion, typeId)) : null
   const [savedTags, setSavedTags] = useState<ReadonlySet<string>>(new Set())
+  // 담은 기준을 내 말로 고쳐 썼으면 그 문장(태그별) — 「이 문항에서 얻은 것」 의 기준 한 줄
+  const [keptMine, setKeptMine] = useState<ReadonlyMap<string, string>>(new Map())
   const principleSaved = principleTag != null && savedTags.has(principleTag)
   const principleSaving = useRef(false)
   const [recheckCriteria, setRecheckCriteria] = useState<CriterionView[]>([])
@@ -806,15 +810,19 @@ export function AnalysisTheater({
   const savePrinciple = (mine?: string) => {
     if (!criterion || !principleTag || principleSaved) return
     const tag = principleTag
+    let mineKept: string | null = null
     void persistPrinciple({
       pending: principleSaving,
       save: () => persist((r) => {
         const prev = r.formulas.find((f) => f.tag === tag)
         const f = v2 ? keepCriterion(criterion, { tag, typeId, itemId, prev, mine }) : criterionFormula(criterion, { tag, typeId, itemId, prevSources: prev?.sources ?? [] })
+        mineKept = 'mine' in f && typeof f.mine === 'string' ? f.mine : null
         return { ...r, formulas: [...r.formulas.filter((x) => x.tag !== tag), f], updatedAt: Date.now() }
       }),
       onSaved: () => {
         setSavedTags((prev) => new Set([...prev, tag]))
+        const kept = mineKept
+        setKeptMine((prev) => { const m = new Map(prev); if (kept) m.set(tag, kept); else m.delete(tag); return m })
         track({ name: 'csat_principle_saved', props: { from: 'theater' } })
       },
       onFailed: () => setSaveFailed(true),
@@ -1611,9 +1619,17 @@ export function AnalysisTheater({
   // 3차 ⑦ — 지문이 열려 있으면 대조를 지문 위에서: 정답 근거 초록 밑줄 · 내가 끌린 구절 빨간 점선 · 고른 선지 자리 깜빡. 공개 자료(제출 응답)가 온 뒤에만
   const contrastOnPaper = contrastOnPaperFor({ v2, contrastOn, paperShown: paperVisible(paperOpen, narrow), paperReady: paperStatus === 'ready', mapSentences: map?.sentences.length ?? 0 })
   const toneRanges = (id: string | null) => (id ? paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), map?.placements.find((x) => x.id === id)?.sentences ?? []) : [])
-  const paperTones = contrastOnPaper
-    ? { answer: toneRanges('answer'), lure: toneRanges(judged && !judged.isCorrect ? `reject:${judged.choice}` : null), flash: contrastFocus ? flowRanges : [], flashKey: contrastFlash }
-    : null
+  // 정답 근거 = 문장 초록 밑줄 · 끌린 구절 = 끌린 까닭이 인용한 구절 자리만 빨간 점선(못 찾으면 그 문장) · 내가 짚은 문장 = 옅은 테
+  const paperTones = (() => {
+    if (!contrastOnPaper) return null
+    const answer = toneRanges('answer')
+    const lureId = judged && !judged.isCorrect ? `reject:${judged.choice}` : null
+    const lureBlock = lureId ? shownBlocks.find((b) => b.key === `analysis:${lureId}`) : undefined
+    const lure = lureId ? lureRanges({ passage: currentPassage, tempting: lureBlock?.body.slice(0, lureBlock.temptingCount ?? 0) ?? [], lureSentences: toneRanges(lureId), answer }) : []
+    const mine = judged?.evidenceSentence != null ? paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), [judged.evidenceSentence]) : []
+    const flash = !contrastFocus ? [] : contrastPick === gate.answer ? answer : judged && contrastPick === judged.choice && lure.length ? lure : flowRanges
+    return { answer, lure, mine, flash, flashKey: contrastFlash }
+  })()
   const mapFocus = checkFocus ?? (msActive ? (msMapOk && msSpeak.length ? msSpeak.map((n) => n - 1) : msMapOk && !msChip && msFocus.length ? msFocus.map((n) => n - 1) : null) : v3Linkable && v3Evidence ? v3Evidence.sentences.map((n) => n - 1) : null)
   const focusSummary = checkFocus ? checkFocus.map((n) => n + 1) : msActive ? (msMapOk && msFocus.length ? msFocus : []) : v3Linkable && v3Evidence ? v3Evidence.sentences : []
   // 이해 확인 「선택한 N번 문장 지도에서 보기」 — 명시적으로 누를 때만. 감춘 지도 · 없는 지도 · 문장 수 불일치 · 범위 밖이면 비추지 않는다.
@@ -2213,15 +2229,13 @@ export function AnalysisTheater({
                             outcome: judged,
                             temptingLine: judged && !judged.isCorrect ? (() => { const b = blocks.find((x) => x.key === `analysis:reject:${judged.choice}`); return b && (b.temptingCount ?? 0) > 0 ? b.body[0] ?? null : null })() : null,
                             answerSentences: map?.placements?.find((p) => p.id === 'answer')?.sentences ?? [],
-                            // 담은 기준만 「기준 한 줄」 로 — 담지 않았으면 「아직 없음」(쌓이지 않은 것을 얻은 것처럼 말하지 않는다)
-                            criterion: principleSaved ? criterion?.statement ?? null : null,
+                            // 담았으면 내 말로 고친 문장(없으면 원문) · 담지 않았으면 이 문항의 기준 문장을 보이고 그 자리에서 담게 한다
+                            criterion: criterion ? (principleSaved && principleTag ? keptMine.get(principleTag) ?? criterion.statement : criterion.statement) : null,
+                            criterionKept: principleSaved,
                             now: summaryNow,
                           })}
-                          criterionEmpty={
-                            criterion
-                              ? <LoopEmpty reason="not-kept" action={{ label: '기준 한 줄 다시 보고 담기', onClick: () => goLoopStep('criterion') }} />
-                              : <LoopEmpty reason="no-criterion" action={{ label: '내가 담은 기준 모아 보기', href: '/csat/criteria' }} />
-                          }
+                          criterionEmpty={<LoopEmpty reason="no-criterion" action={{ label: '내가 담은 기준 모아 보기', href: '/csat/criteria' }} />}
+                          onKeepCriterion={() => savePrinciple()}
                           next={pickLoopNext({ apply: (judge?.phase ?? 'practice') === 'practice' && applyNext ? { href: `/csat/item/${applyNext.slug}?phase=transfer&src=${toItemSlug(itemId)}${carry}`, kind: applyNext.kind } : null })}
                         >
                         <div className={styles.afterLoopNav} role="group" aria-label="이 문항 다음에 볼 곳" data-testid="after-loop-nav">

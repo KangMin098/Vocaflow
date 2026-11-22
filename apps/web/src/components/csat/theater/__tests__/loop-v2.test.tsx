@@ -67,33 +67,43 @@ describe('LoopSummaryCard', () => {
     const full = renderToStaticMarkup(<LoopSummaryCard summary={loopSummary({ outcome: { isCorrect: false, evidenceMatch: false, choice: 2 }, temptingLine: '끌린 한 줄', answerSentences: [6], criterion: '기준 한 줄', now })} />)
     expect(full).toContain('이 문항에서 얻은 것')
     expect(full).toContain('내가 끌린 까닭')
-    expect(full).toContain(' · 끌린 한 줄')
+    expect(full).toContain('를 고른 까닭: 끌린 한 줄')
     expect(full.indexOf('기준 한 줄</p>')).toBeLessThan(full.indexOf('내가 끌린 까닭'))
     expect(full).toContain('7번째 문장')
     expect(full).toContain('11월 23일(월)</b>')
     const empty = renderToStaticMarkup(<LoopSummaryCard summary={loopSummary({ outcome: null, temptingLine: null, answerSentences: [], criterion: null, now })} />)
     expect(empty.match(/아직 없음/g)?.length).toBe(4)
   })
-  it('기준 줄이 비면 까닭 한 줄 + 보조 행동으로 · 머리는 포커스 받는 자리', () => {
+  it('기준 자료가 없으면 까닭 한 줄 + 보조 행동으로 · 머리는 포커스 받는 자리', () => {
     const now = new Date(2026, 10, 22)
     const html = renderToStaticMarkup(
       <LoopSummaryCard
         summary={loopSummary({ outcome: null, temptingLine: null, answerSentences: [], criterion: null, now })}
-        criterionEmpty={<LoopEmpty reason="not-kept" action={{ label: '기준 한 줄 다시 보고 담기', onClick: noop }} />}
+        criterionEmpty={<LoopEmpty reason="no-criterion" action={{ label: '내가 담은 기준 모아 보기', href: '/csat/criteria' }} />}
       />,
     )
     expect(html.match(/아직 없음/g)?.length).toBe(3)
-    expect(html).toContain('data-testid="loop-empty-not-kept"')
-    expect(html).toContain('기준 한 줄 다시 보고 담기')
+    expect(html).toContain('data-testid="loop-empty-no-criterion"')
     expect(html).toMatch(/<h3[^>]*data-loop-head/)
   })
-  it('끌린 까닭은 자르지 않는다 · 다음 단추 하나', () => {
+  it('담지 않은 기준은 문장을 크게 보이고 보조 단추로 담는다 · 담았으면 단추 없음', () => {
     const now = new Date(2026, 10, 22)
-    const long = '가'.repeat(150)
+    const open = renderToStaticMarkup(<LoopSummaryCard onKeepCriterion={noop} next={pickLoopNext({ apply: null })} summary={loopSummary({ outcome: null, temptingLine: null, answerSentences: [], criterion: '이 문항의 기준', criterionKept: false, now })} />)
+    expect(open).toContain('이 문항의 기준</p>')
+    expect(open).toContain('data-testid="loop-summary-keep"')
+    expect(open.match(/data-testid="loop-summary-next"/g)?.length).toBe(1)
+    const kept = renderToStaticMarkup(<LoopSummaryCard onKeepCriterion={noop} summary={loopSummary({ outcome: null, temptingLine: null, answerSentences: [], criterion: '내 말 기준', criterionKept: true, now })} />)
+    expect(kept).toContain('내 말 기준</p>')
+    expect(kept).not.toContain('loop-summary-keep')
+  })
+  it('끌린 까닭 전체는 「자세히」 에 그대로 · 다음 단추 하나', () => {
+    const now = new Date(2026, 10, 22)
+    const long = '선지의 명사가 지문의 낱말과 '.repeat(4) + '그대로 겹쳐서, 3번 문장을 선수 명단 발표로 읽게 된다. 둘째 문장.'
     const next = pickLoopNext({ apply: { href: '/csat/item/x', kind: 'pair' } })
     const html = renderToStaticMarkup(<LoopSummaryCard next={next} summary={loopSummary({ outcome: { isCorrect: false, evidenceMatch: null, choice: 1 }, temptingLine: long, answerSentences: [0], criterion: 'c', now })} />)
     expect(html).toContain(long)
     expect(html).not.toContain('…')
+    expect(html).toContain('<summary>자세히</summary>')
     expect(html.match(/data-testid="loop-summary-next"/g)?.length).toBe(1)
     expect(html).toContain('같은 설계의 다른 문항으로 →')
   })
