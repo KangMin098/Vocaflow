@@ -107,6 +107,30 @@ export function selectReadCandidates(rows, judged, { source, count }) {
   return { picked: out, dropped: drop }
 }
 
+/**
+ * 거름 초안(paper-filter ORDER_DRAFT.json 의 articles)에서 고르기 — 초안 차례 그대로 · 같은 관문(selectReadCandidates 와 같음)을 다시 건다.
+ *   draft: [{ id, source, source_id, candidates:[[from, to, words]…] }] · rows/judged 는 selectReadCandidates 와 같음.
+ *   초안 글이 DB 에 없거나 source_id 가 다르면 not_in_db / source_id_changed 로 센다(조용히 빼지 않고 수로 돌려줌).
+ *   picked 에는 후보 문단 번호(candidate_paras)를 같이 싣는다.
+ */
+export function selectReadFromDraft(rows, judged, draft, { source, count }) {
+  const byId = new Map(rows.map((r) => [r.id, r]))
+  const drop = {}
+  const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
+  const out = []
+  for (const d of draft) {
+    if (out.length >= count) break
+    const r = byId.get(d.id)
+    if (d.source !== source) { no('other_source'); continue }
+    if (!r) { no('not_in_db'); continue }
+    if (r.source_id !== d.source_id) { no('source_id_changed'); continue }
+    const { picked, dropped } = selectReadCandidates([r], judged, { source, count: 1 })
+    if (!picked.length) { for (const k of Object.keys(dropped)) no(k); continue }
+    out.push({ ...picked[0], candidate_paras: (d.candidates ?? []).map((c) => [...c]) })
+  }
+  return { picked: out, dropped: drop }
+}
+
 /** 읽기 요청(ids 파일 꼴 = census-export1_1 의 ids_file: { batch, count, rows:[{id, source_id}] } + 주문 꼬리표). */
 export function buildReadRequest(order, picked, round = 1) {
   if (!order.source) throw new Error('read 주문에 source 가 없다')

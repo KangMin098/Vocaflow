@@ -69,3 +69,21 @@ test('read — 요청 꼴(ids_file) · 라운드 수율 · 멈춤', async () => 
   assert.equal(progress.done, 9)
   assert.equal(nextStatus(order, progress), 'stopped')
 })
+
+test('read — 거름 초안(--ids)에서 고르기: 초안 차례 · 같은 관문 · 후보 문단 번호 · 빠진 까닭은 수로', async () => {
+  const { selectReadFromDraft } = await import('../_order.mjs')
+  const row = (id, extra = {}) => ({ id, source: 'plos', source_id: 's' + id, status: 'ready', copyright_safe_in_kr: true, display_only: false, has_content: true, ...extra })
+  const rows = [row('a'), row('b'), row('c', { copyright_safe_in_kr: false }), row('d', { source_id: 'other' }), row('e')]
+  const draft = [
+    { id: 'e', source: 'plos', source_id: 'se', candidates: [[3, 4, 170]] },
+    { id: 'b', source: 'plos', source_id: 'sb', candidates: [[1, 1, 160]] },
+    { id: 'c', source: 'plos', source_id: 'sc', candidates: [] },
+    { id: 'd', source: 'plos', source_id: 'sd', candidates: [] },
+    { id: 'z', source: 'plos', source_id: 'sz', candidates: [] },
+    { id: 'x', source: 'elife', source_id: 'sx', candidates: [] },
+    { id: 'a', source: 'plos', source_id: 'sa', candidates: [[2, 2, 150]] },
+  ]
+  const r = selectReadFromDraft(rows, new Set(['b']), draft, { source: 'plos', count: 2 })
+  assert.deepEqual(r.picked, [{ id: 'e', source_id: 'se', candidate_paras: [[3, 4, 170]] }, { id: 'a', source_id: 'sa', candidate_paras: [[2, 2, 150]] }])
+  assert.deepEqual(r.dropped, { already_judged: 1, rights: 1, source_id_changed: 1, not_in_db: 1, other_source: 1 })
+})
