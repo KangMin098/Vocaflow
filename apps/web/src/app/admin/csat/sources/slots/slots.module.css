@@ -45,3 +45,5 @@
 .reuseSelect { min-height: 44px; margin-left: 6px; padding: 0 8px; border: 1px solid var(--bd-input); border-radius: var(--r-sm); background: var(--bg); color: var(--t1); font-size: 13px; }
 .reuseSelect:focus-visible { outline: 2px solid var(--admin); outline-offset: 2px; }
 .unjudged { font-size: 15px; padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--warning); border-radius: var(--r-md); background: var(--warning-light); color: var(--warning-ink); }
+/* 긴 제목(학술 글 등)이 표를 밀어 오른쪽 열이 잘리던 것 — 1440 사진 2026-11-22 */
+.list td:first-child { white-space: normal; min-width: 240px; max-width: 420px; overflow-wrap: anywhere; }

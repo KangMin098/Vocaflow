@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
 import {
-  SLOT_BAND_LABEL, SLOT_BANDS, SLOT_TYPES, SLOT_VERDICT_LABEL, SOURCE_POLICY_LABEL, slotTypeLabel,
+  isSlotBand, isSlotType, SLOT_BAND_LABEL, SLOT_BANDS, SLOT_TYPES, SLOT_VERDICT_LABEL, SOURCE_POLICY_LABEL, slotTypeLabel,
   type SlotVerdict,
 } from '@/lib/factory/source-slots/definition'
 import type { ReuseMode } from '@/lib/factory/source-slots/demand'
@@ -16,17 +16,18 @@ import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/de
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
   applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
-  slotKey, summarizeGaps, summarizeUnjudged, type PlanView,
+  defaultOrderCount, openOrdersBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
+  slotKey, summarizeGaps, summarizeOrders, summarizeUnjudged, type PlanView, type SlotOrderRow,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-import { saveDemandPlanAction, saveReuseRuleAction } from './actions'
+import { createSlotOrderAction, saveDemandPlanAction, saveReuseRuleAction } from './actions'
 import s from './slots.module.css'
 
 export const dynamic = 'force-dynamic'
 
-const TABS = { slots: '자리', sources: '원천' } as const
+const TABS = { slots: '자리', sources: '원천', orders: '주문' } as const
 type Tab = keyof typeof TABS
 
 interface SpanRow {
@@ -67,7 +68,7 @@ const planUnset = (d: DemandSource) => d.kind !== 'map' && demandPlanUnset(d)
 /** 주소 조립 — 탭 · 수요원 · 자리를 함께 남긴다(하나를 바꿔도 나머지는 유지). */
 function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; band?: string; type?: string }): string {
   const q = new URLSearchParams()
-  if (p.tab === 'sources') q.set('tab', 'sources')
+  if (p.tab === 'sources' || p.tab === 'orders') q.set('tab', p.tab)
   if (p.demand && p.demand !== 'all') q.set('demand', p.demand)
   if (p.plan === 'proposed') q.set('plan', 'proposed')
   if (p.band && p.type) { q.set('band', p.band); q.set('type', p.type) }
@@ -77,7 +78,8 @@ function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; ba
 
 export default async function SourceSlotsPage({ searchParams = {} }: { searchParams?: SP }) {
   await requireAdmin('/admin/csat/sources/slots')
-  const tab: Tab = first(searchParams.tab) === 'sources' ? 'sources' : 'slots'
+  const tabRaw = first(searchParams.tab)
+  const tab: Tab = tabRaw === 'sources' || tabRaw === 'orders' ? tabRaw : 'slots'
   const demand = parseDemand(searchParams.demand, DEMAND_SOURCES)
   const db = createAdminClient()
   const planView = parsePlanView(searchParams.plan)
@@ -156,7 +158,8 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
           {planError ? <p role="alert" className={s.error}>{planError}</p> : planSaved ? <p role="status" className={s.note}>저장했습니다.</p> : null}
         </form>
       ) : null}
-      {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} reuse={reuse.mode} planView={planView} /> : <SourcesTab db={db} />}
+      {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} reuse={reuse.mode} planView={planView} />
+        : tab === 'orders' ? <OrdersTab db={db} /> : <SourcesTab db={db} />}
     </div>
   )
 }
@@ -168,10 +171,11 @@ function ErrorBox({ msg }: { msg: string }) {
 async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   db: Db; sp: SP; demand: DemandSelection; sources: readonly DemandSource[]; reuse: ReuseMode; planView: PlanView
 }) {
-  const [counts, gaps, fitCounts] = await Promise.all([
+  const [counts, gaps, fitCounts, orders] = await Promise.all([
     call<SlotCountRow>(db, 'admin_source_slot_counts'),
     call<LedgerGapRow>(db, 'admin_source_ledger_gaps'),
     call<SlotFitRow>(db, 'admin_source_slot_fit_counts'),
+    call<SlotOrderRow>(db, 'admin_source_slot_orders', { p_status: null }),
   ])
   const sel = parseSlotSelection(sp.band, sp.type)
   const [spans, spanFits] = sel ? await Promise.all([
@@ -183,6 +187,13 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources, fits: fitCounts.data, reuse })
   const gapSum = summarizeGaps(gaps.data)
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
+  const openOrders = openOrdersBySlot(orders.data)
+  const orderKind = selResult ? orderKindFor(selResult.verdict) : null
+  // 읽기 주문의 원천 후보는 원천 탭의 미판정 큰 순 — 읽기 주문을 낼 수 있을 때만 읽는다.
+  const yieldRows = orderKind === 'read' ? await call<{ source: string; unjudged: number | null }>(db, 'admin_source_yield') : null
+  const orderSources = yieldRows ? readOrderSources(yieldRows.data) : []
+  const orderError = first(sp.orderError)
+  const orderSaved = first(sp.orderSaved) === '1'
 
   return (
     <>
@@ -221,6 +232,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                       if (!r) return <td key={b}>—</td>
                       const active = sel?.band === b && sel?.type === t
                       const k = slotKey(b, t)
+                      const openN = openOrders.get(k) ?? 0
                       const unsetHere = grid.planUnset.has(k)
                       const missing = (grid.unsetSources.get(k) ?? []).map((id) => sources.find((d) => d.id === id)?.name ?? id)
                       const fit = grid.fits.get(k)
@@ -239,6 +251,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                             <span className={s.nums}>{numsText}</span>
                             {flags ? <span className={s.flags}>{flags}</span> : null}
                             {missing.length ? <span className={s.flags} title={missing.join(' · ')}>계획 미정 {missing.length} · {missing.join(' · ')}</span> : null}
+                            {openN ? <span className={s.flags}>열린 주문 {openN}</span> : null}
                           </Link>
                         </td>
                       )
@@ -260,6 +273,35 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                 {SLOT_VERDICT_LABEL[selResult.verdict]} — 보유 {selResult.have} / 필요 {selResult.needed} · 칸 {selResult.cells} ·
                 통과율 {Math.round(selResult.passRate * 100)}%{selResult.passEstimated ? '(어림)' : ''} · 이미 씀 {grid.used.get(slotKey(sel.band, sel.type)) ?? 0}
               </p>
+            ) : null}
+            {orders.error ? <ErrorBox msg={orders.error} /> : null}
+            {sel && selResult && orderKind ? (
+              <form action={createSlotOrderAction} className={s.planForm} aria-label="이 자리 주문">
+                <input type="hidden" name="kind" value={orderKind} />
+                <input type="hidden" name="band" value={sel.band} />
+                <input type="hidden" name="type" value={sel.type} />
+                <input type="hidden" name="back" value={slotsHref({ demand, plan: planView, band: sel.band, type: sel.type })} />
+                <strong className={s.planTitle}>
+                  {orderKind === 'read' ? '읽기 주문' : '집필 주문'} — 모자람 {defaultOrderCount(selResult).toLocaleString()}편
+                  {openOrders.get(slotKey(sel.band, sel.type)) ? ` · 이미 열린 주문 ${openOrders.get(slotKey(sel.band, sel.type))}` : ''}
+                </strong>
+                {orderKind === 'read' ? (
+                  <label className={s.planField}>원천
+                    <select name="source" required defaultValue={orderSources[0]?.source ?? ''} className={s.reuseSelect}>
+                      {orderSources.length === 0 ? <option value="">미판정 원천 없음</option> : null}
+                      {orderSources.map((o) => <option key={o.source} value={o.source}>{o.source} · 미판정 {o.unjudged.toLocaleString()}</option>)}
+                    </select>
+                  </label>
+                ) : null}
+                <label className={s.planField}>편수<input name="targetCount" inputMode="numeric" pattern="[0-9]*" required defaultValue={Math.min(5000, Math.max(1, defaultOrderCount(selResult)))} /></label>
+                <label className={`${s.planField} ${s.planNote}`}>메모<input name="note" maxLength={500} /></label>
+                <button type="submit" className={s.planSave}>대기열에 넣기</button>
+                <p className={s.note}>
+                  주문은 대기열에 넣기만 합니다 — 실행은 일꾼이 합니다.{orderKind === 'read' ? ` 멈춤 조건: ${READ_ORDER_STOP_RULE}.` : ''}
+                </p>
+                {yieldRows?.error ? <ErrorBox msg={`${yieldRows.error} — 원천 후보를 못 읽음`} /> : null}
+                {orderError ? <p role="alert" className={s.error}>{orderError}</p> : orderSaved ? <p role="status" className={s.note}>대기열에 넣었습니다.</p> : null}
+              </form>
             ) : null}
             {spanFits?.error ? <ErrorBox msg={`${spanFits.error} — 유형 적합 열을 비움`} /> : null}
             {spans?.error ? <ErrorBox msg={spans.error} /> : spans && spans.data.length === 0 ? <p className={s.note}>이 자리에 걸린 글이 없습니다.</p> : spans ? (
@@ -323,6 +365,47 @@ async function SourcesTab({ db }: { db: Db }) {
         </tbody>
       </table>
       <p className={s.note}>정책은 임시 규칙입니다 — 학술 원천(plos · europe_pmc · frontiers · elife)은 보류, 나머지는 유지.</p>
+    </div>
+  )
+}
+
+async function OrdersTab({ db }: { db: Db }) {
+  const o = await call<SlotOrderRow>(db, 'admin_source_slot_orders', { p_status: null })
+  if (o.error) return <ErrorBox msg={o.error} />
+  const sum = summarizeOrders(o.data)
+  return (
+    <div className={s.scroll}>
+      <p className={s.gapLine}>
+        <strong>열린 주문 {sum.open}건 · 남은 {sum.openRemaining.toLocaleString()}편</strong>
+        {' — '}{Object.entries(sum.byStatus).map(([k, v]) => `${ORDER_STATUS_LABEL[k] ?? k} ${v}`).join(' · ') || '주문 없음'}
+      </p>
+      <p className={s.note}>주문은 대기열에 넣기만 합니다 — 실행은 일꾼이 합니다. 자리 칸을 눌러 상세에서 주문을 냅니다.</p>
+      {o.data.length === 0 ? null : (
+        <table className={s.list}>
+          <caption className={s.srOnly}>주문 대기열</caption>
+          <thead><tr><th scope="col">종류</th><th scope="col">자리</th><th scope="col">원천</th><th scope="col">편수</th><th scope="col">상태</th><th scope="col">진행</th><th scope="col">결과</th><th scope="col">넣은 때</th></tr></thead>
+          <tbody>
+            {o.data.map((r) => {
+              const band = isSlotBand(r.band) ? SLOT_BAND_LABEL[r.band] : r.band
+              return (
+                <tr key={r.id}>
+                  <td>{r.kind === 'read' ? '읽기' : r.kind === 'write' ? '집필' : r.kind}</td>
+                  <td>
+                    {isSlotBand(r.band) && isSlotType(r.type)
+                      ? <Link href={`${slotsHref({ band: r.band, type: r.type })}#detail`}>{band} · {slotTypeLabel(r.type)}</Link>
+                      : `${band} · ${r.type}`}
+                  </td>
+                  <td>{r.source ?? '—'}</td><td>{r.target_count ?? '—'}</td>
+                  <td>{ORDER_STATUS_LABEL[r.status] ?? r.status}</td>
+                  <td>{orderDone(r)} / {r.target_count ?? '—'}</td>
+                  <td>{orderResultText(r.result)}</td>
+                  <td>{r.created_at ? r.created_at.slice(0, 16).replace('T', ' ') : '—'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      )}
     </div>
   )
 }

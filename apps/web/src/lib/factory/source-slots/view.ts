@@ -93,6 +93,10 @@ export function buildSlotGrid(
     return t.needed
   }
   const cells = new Map(judgeTable(inputs, { hasFitMarks: opts.hasFitMarks, neededFor }).map((r) => [slotKey(r.band, r.type), r]))
+  // 대상 밖(out) 칸은 계획이 있어도 주문이 서지 않는다 — 「계획 미정」 줄을 달지 않는다(화면 소음).
+  for (const [k, r] of Array.from(cells)) {
+    if (r.verdict === 'out') { unsetSources.delete(k); planUnset.delete(k) }
+  }
   return { cells, used, unknownRows, unsetSources, planUnset, fits }
 }
 
@@ -197,4 +201,96 @@ export function parseReuseRule(rule: unknown): { mode: ReuseMode; known: boolean
   return typeof mode === 'string' && (REUSE_MODES as readonly string[]).includes(mode)
     ? { mode: mode as ReuseMode, known: true }
     : { mode: 'one_open_book', known: false }
+}
+
+/* ───────── 주문(작업 S 3단계) ───────── */
+
+export type OrderKind = 'read' | 'write'
+/** 주문 상태(표 CHECK) — queued · running · done · stopped. 멈춤은 stopped 하나다. */
+export const ORDER_OPEN_STATUSES: ReadonlySet<string> = new Set(['queued', 'running'])
+export const ORDER_STATUS_LABEL: Record<string, string> = {
+  queued: '대기', running: '진행 중', done: '끝', stopped: '멈춤',
+}
+/** 읽기 주문의 멈춤 조건 — 일꾼이 지킨다. 화면은 보여 주기만 한다. */
+export const READ_ORDER_STOP_RULE = '통과율 60% 미만 두 번이면 멈춤'
+
+/** admin_source_slot_orders() 한 행(created_at 최신순) */
+export interface SlotOrderRow {
+  id: string; kind: string; band: string; type: string; source: string | null
+  target_count: number | null; status: string
+  stop_rule: unknown; progress: unknown; result: unknown
+  note: string | null; created_by?: string | null; created_at: string | null; updated_at: string | null
+}
+
+/** 진행 수 = progress.done(실행기가 쓰는 열쇠). 없거나 숫자가 아니면 0. */
+export function orderDone(o: Pick<SlotOrderRow, 'progress'>): number {
+  const d = o.progress && typeof o.progress === 'object' ? (o.progress as Record<string, unknown>).done : undefined
+  const n = typeof d === 'string' ? Number(d) : d
+  return typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0
+}
+
+/** 결과 jsonb 한 줄 — 문자열이면 그대로, 객체면 「열쇠 값」을 이어 붙인다(최대 4개). */
+export function orderResultText(result: unknown): string {
+  if (result == null) return '—'
+  if (typeof result === 'string') return result || '—'
+  if (typeof result !== 'object') return String(result)
+  const parts = Object.entries(result as Record<string, unknown>).slice(0, 4)
+    .map(([k, v]) => `${k} ${typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v)}`)
+  return parts.length ? parts.join(' · ') : '—'
+}
+
+/** 판정 → 낼 수 있는 주문 종류. read · write 만 주문이 선다. */
+export const orderKindFor = (verdict: string): OrderKind | null => (verdict === 'read' ? 'read' : verdict === 'write' ? 'write' : null)
+
+/** 기본 편수 = 모자람(필요 − 보유 · 0 미만은 0). */
+export const defaultOrderCount = (r: { needed: number; have: number }) => Math.max(0, r.needed - r.have)
+
+/** 자리마다 열린 주문 수(대기 · 진행 중). */
+export function openOrdersBySlot(rows: readonly SlotOrderRow[]): Map<string, number> {
+  const m = new Map<string, number>()
+  for (const o of rows) {
+    if (!ORDER_OPEN_STATUSES.has(o.status) || !isSlotBand(o.band) || !isSlotType(o.type)) continue
+    const k = slotKey(o.band, o.type)
+    m.set(k, (m.get(k) ?? 0) + 1)
+  }
+  return m
+}
+
+/** 주문 열 요약 — 상태별 수 · 열린 주문의 남은 편수. */
+export function summarizeOrders(rows: readonly SlotOrderRow[]): { byStatus: Record<string, number>; open: number; openRemaining: number } {
+  const byStatus: Record<string, number> = {}
+  let open = 0
+  let openRemaining = 0
+  for (const o of rows) {
+    byStatus[o.status] = (byStatus[o.status] ?? 0) + 1
+    if (ORDER_OPEN_STATUSES.has(o.status)) {
+      open++
+      openRemaining += Math.max(0, num(o.target_count) - orderDone(o))
+    }
+  }
+  return { byStatus, open, openRemaining }
+}
+
+/** 읽기 주문 원천 후보 — 미판정 큰 순(최대 n). */
+export const readOrderSources = (rows: readonly { source: string; unjudged: number | null }[], n = 8) =>
+  summarizeUnjudged(rows).items.slice(0, n)
+
+export type OrderFormResult =
+  | { ok: true; value: { kind: OrderKind; band: SlotBand; type: SlotType; source: string | null; targetCount: number; note: string | null } }
+  | { ok: false; error: string }
+
+/** 주문 폼 검증 — 읽기는 원천 필수 · 편수 1~5000(표 CHECK 와 같음). */
+export function parseOrderForm(get: (k: string) => unknown): OrderFormResult {
+  const kind = get('kind')
+  if (kind !== 'read' && kind !== 'write') return { ok: false, error: '주문 종류가 없습니다' }
+  const band = get('band'); const type = get('type')
+  if (!isSlotBand(band) || !isSlotType(type)) return { ok: false, error: '자리가 맞지 않습니다' }
+  const source = String(get('source') ?? '').trim()
+  if (kind === 'read' && !source) return { ok: false, error: '읽기 주문은 원천을 고릅니다' }
+  const raw = String(get('targetCount') ?? '').trim()
+  if (!/^[0-9]+$/.test(raw)) return { ok: false, error: '편수는 정수입니다' }
+  const n = Number(raw)
+  if (n < 1 || n > 5000) return { ok: false, error: '편수는 1~5000 입니다' }
+  const note = String(get('note') ?? '').trim()
+  return { ok: true, value: { kind, band, type, source: kind === 'read' ? source : null, targetCount: n, note: note ? note.slice(0, 500) : null } }
 }
