@@ -1,0 +1,56 @@
+// scripts/source-genre/__tests__/host-class.test.mjs
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+
+import { classifyHost, isWholeFileUrl } from '../_host-class.mjs'
+import { originRow, urlBlock } from '../_seed.mjs'
+
+test('책 종류 가드 — 대학 digilib 에 올린 교양서 전권 PDF 는 증거 종류와 무관하게 무단 사본', () => {
+  const url = 'http://digilib.uinsa.ac.id/12345/1/Thinking%20Fast%20and%20Slow.pdf'
+  // 가드 전에는 기관 서버(.ac.id 꼴)로 author_or_institution 이었다
+  assert.equal(classifyHost(url, '').host_class, 'author_or_institution')
+  const c = classifyHost(url, '', 'trade_nonfiction')
+  assert.equal(c.host_class, 'unofficial_copy')
+  assert.equal(c.rule, 'book_file_off_publisher:trade_nonfiction')
+  assert.equal(classifyHost(url, 'publisher_excerpt', 'university_textbook').host_class, 'unofficial_copy')
+})
+
+test('학술 단행본 — 대학 저장소 사본은 확인 필요 · 캐시(citeseerx) · 그 밖 호스트는 막음', () => {
+  const repo = classifyHost('http://digilib.uinsa.ac.id/12345/1/book.pdf', '', 'academic_monograph')
+  assert.equal(repo.host_class, 'author_or_institution')
+  assert.equal(repo.needs_review, true)
+  assert.equal(repo.rule, 'book_file_repo_review:academic_monograph')
+  assert.equal(classifyHost('https://kar.kent.ac.uk/1234/1/chapter.pdf', '', 'academic_monograph').needs_review, true)
+  assert.equal(classifyHost('https://dspace.example.edu.in/bitstream/123/1/book.pdf', '', 'academic_monograph').needs_review, true)
+  assert.equal(classifyHost('https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=1.pdf', '', 'academic_monograph').host_class, 'unofficial_copy')
+  assert.equal(classifyHost('https://jetty.klnpa.org/files/book.pdf', '', 'academic_monograph').host_class, 'unofficial_copy')
+  // 교양서 · 대학 교재는 대학 저장소라도 막음
+  assert.equal(classifyHost('https://kar.kent.ac.uk/1234/1/book.pdf', '', 'trade_nonfiction').host_class, 'unofficial_copy')
+})
+
+test('책 종류 가드 — 확장자 없는 저장소 내려받기 경로 · epub', () => {
+  assert.equal(classifyHost('https://repository.example.edu/bitstream/handle/123/456/book?sequence=1', '', 'trade_nonfiction').host_class, 'unofficial_copy')
+  assert.equal(classifyHost('https://eprints.example.ac.uk/download/789', '', 'university_textbook').host_class, 'unofficial_copy')
+  assert.equal(classifyHost('https://lib.example.edu/files/book.epub', '', 'university_textbook').host_class, 'unofficial_copy')
+  assert.equal(isWholeFileUrl('https://example.edu/about/press'), false)
+})
+
+test('책 종류 가드 — 출판사 · 공인 OA 플랫폼(OAPEN · DOAB)은 허용 · 책 아닌 종류는 그대로', () => {
+  assert.equal(classifyHost('https://library.oapen.org/bitstream/handle/20.500.12657/1/book.pdf', '', 'academic_monograph').host_class, 'official_preview')
+  assert.equal(classifyHost('https://directory.doabooks.org/handle/20.500.12854/1', '', 'academic_monograph').host_class, 'official_preview')
+  assert.equal(classifyHost('https://link.springer.com/content/pdf/10.1007/978-3-030-1.pdf', '', 'academic_monograph').host_class, 'official_preview')
+  // 기관 보고서 · 저널은 책 가드 밖(기관이 스스로 낸 PDF)
+  assert.equal(classifyHost('https://www.worldbank.org/content/dam/report.pdf', '', 'agency_report').host_class, 'author_or_institution')
+  // 책이라도 전권 파일이 아닌 저자 · 기관 페이지는 그대로
+  assert.equal(classifyHost('https://www.example.edu/~author/book.html', '', 'trade_nonfiction').host_class, 'author_or_institution')
+})
+
+test('urlBlock · originRow — 책 종류가 넘어가 막힘 · public_scope unknown 은 건너뜀', () => {
+  const url = 'http://digilib.uinsa.ac.id/12345/1/book.pdf'
+  assert.equal(urlBlock(url).blocked, false)
+  assert.equal(urlBlock(url, 'trade_nonfiction').blocked, true)
+  const base = { title: 'A Book', url, closeness: 2, public_scope: 'author_open', source_kind: 'trade_nonfiction' }
+  assert.equal(originRow(base, 'r').problem, 'unofficial_url:book_file_off_publisher:trade_nonfiction')
+  assert.equal(originRow({ ...base, url: 'https://example.edu/~a/', public_scope: 'unknown' }, 'r').problem, 'public_scope_unknown')
+  assert.ok(originRow({ ...base, url: 'https://example.edu/~a/' }, 'r').row)
+})
