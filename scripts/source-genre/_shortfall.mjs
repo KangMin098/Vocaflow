@@ -9,6 +9,8 @@
 //     보정 없음 = LEDGER_DEFAULT_BUNDLE(대응표 어림) · 보정 = 혼동표 { 지금 genre: { 판정 묶음: 수 } } 비율로 나눔(표본 판정 기준).
 //   필요(묶음) = 자리 필요량 × 기출 기준 그 유형의 묶음 비율(올림) · 모자람 = max(0, 필요 − 보유).
 
+import { GENRE_TO_MODE } from './_ledger-map.mjs'
+
 export const BUNDLES = ['chart', 'practical', 'biography', 'narrative', 'news', 'essay', 'academic']
 export const BUNDLE_LABEL = {
   chart: '도표', practical: '실용(안내·편지)', biography: '전기', narrative: '서사·이야기', news: '기사', essay: '에세이(설명·논증)', academic: '설명·학술',
@@ -35,6 +37,11 @@ export const LEDGER_DEFAULT_BUNDLE = {
   narrative: 'narrative', biography: 'biography', letter_notice: 'practical', other: null,
 }
 export const ledgerBundle = (genre) => LEDGER_DEFAULT_BUNDLE[genre] ?? null
+
+/** register 다시 붙이기가 있는 구간 → 묶음. mode 는 지금 genre 대응(대응 없으면 설명으로 어림) · register 가 묶음을 가른다. */
+export function registerBundle(genre, register) {
+  return bundleOf(GENRE_TO_MODE[genre] ?? 'exposition', register)
+}
 
 /** 기출 문항 갈래 행들 → 유형(type_id)별 묶음 비율 { type_id: { n, judged, count, ratio } }. 묶음이 없는(mode 없음) 문항은 분모에서 뺀다. */
 export function baselineRatios(rows) {
