@@ -1,0 +1,4 @@
+{"reviewer":"rv-leakfix5-20261122","criteria":"inquiry-v1.2","verdicts":[
+{"id":"2018#29","verdict":"pass","content_hash":"f3a0369c4d7fa72a","why":"문장 7개 확인(3 논지 · 4 Rather incredibly · 5 On the contrary · 6 without which · 7 수사 의문). 앞 지적 해소: m7(6번 문장 without which … true nature of the site, condition)이 추가돼 choices ④ sentences [6] 과 meaning_ids [m7] 이 맞물린다. 오답 ①③④⑤ 판정·문장 번호와 정답 ②(lost→found) 근거가 원문과 맞고, conditions·principle 은 특정 밑줄이나 lost/found 방향을 지목하지 않아 누설 없다. 메모: ① 은 sentences 3·4·5·7 을 들면서 meaning_ids 가 m1 하나뿐이라 연결이 얇지만 판정 오류는 아니다."},
+{"id":"M2209#30","verdict":"pass","content_hash":"dd00448108f3ae16","why":"문장 6개 확인. 앞 지적 해소: m3 scope.note 가 「cannot 이 되살림을 부정해 팔리지 않은 좌석은 되살릴 수 없다는 뜻」으로 바뀌어 4번 문장에 없는 opportunity·「기회가 사라짐」 서술이 빠졌고, m4 의 「기회가 ~되었다」 가림과도 모순이 없다. 오답 ①②③⑤ 판정과 문장 번호(1~6)·의미 단위 연결이 원문·정답 4 와 맞고 conditions 는 다섯 밑줄에 같은 기준을 걸어 ④ 를 지목하지 않는다. 메모: design_hypothesis 의 「손실 방향」은 정답 공개 뒤 설명 층이라 허용, when_not 「관용 비유」 경계는 여전히 약하다."}
+]}

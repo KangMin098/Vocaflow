@@ -3253,7 +3253,7 @@
   },
   {
    "id": "2025#20",
-   "analysis_version": 4,
+   "analysis_version": 5,
    "status": "ok",
    "distractors": [
     {
@@ -3355,7 +3355,7 @@
      "polarity": "positive",
      "conditions": [
       "1~3번 문장의 통념과 4번 문장의 반박(we are too easily ignoring)을 구별한다",
-      "5번 문장 Rather 뒤의 처방(학습 성과와 연결된 게임 개발)이 주장이다"
+      "통념·양보(1~4번 문장)와 전환 뒤 처방(5번 문장 Rather 이후)을 갈라, 모든 선지를 어느 쪽 문장과 짝지어지는지로 똑같이 분류한다"
      ],
      "reading_scope": "1~6번 문장"
     },

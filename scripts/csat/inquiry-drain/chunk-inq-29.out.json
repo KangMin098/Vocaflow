@@ -1555,7 +1555,7 @@
     },
     {
       "id": "M2606#20",
-      "analysis_version": 4,
+      "analysis_version": 5,
       "status": "ok",
       "distractors": [
         {
@@ -1636,7 +1636,7 @@
         }
       ],
       "principle": {
-        "statement": "주장은 then 으로 앞 근거를 받는 마지막 처방 문장(일어나지 않을 일에 대한 걱정을 멈추라)이 정하고, To some extent 양보와 예시는 주장이 되지 않는다",
+        "statement": "주장은 then 으로 앞 근거를 받는 마지막 처방 문장이 정하고, To some extent 양보와 예시는 주장이 되지 않는다",
         "when_applies": [
           "양보(To some extent) → however → 근거 → then 처방 순의 논설인 경우",
           "예시가 처방과 다른 해결책(연습·계획)을 떠올리게 하는 상황인 경우"
