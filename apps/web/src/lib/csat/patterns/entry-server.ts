@@ -10,7 +10,6 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { probeAvailability, type ProbeRow } from '../cause-probe/availability'
 import { canRevealExam } from '../embargo-gate'
 import { selectSmall } from '../diagnosis/fetch'
-import { publishedAnalysisVersions } from './analysis-versions'
 import { orderEntry, type EntryRow } from './entry-order'
 
 export async function loadEntryOrder(db: SupabaseClient, examId: string, wrongs: readonly { no: number; itemId: string | null; chosen: number | null }[]): Promise<EntryRow[]> {
@@ -18,7 +17,7 @@ export async function loadEntryOrder(db: SupabaseClient, examId: string, wrongs:
   const ids = wrongs.flatMap((w) => (w.itemId ? [w.itemId] : []))
   const [stats, items, probes] = await Promise.all([
     selectSmall<{ no: number; correct_rate: number | string | null }>(() => db.from('csat_item_response_stats').select('no, correct_rate').eq('exam_id', examId).eq('verified', true), 'csat_item_response_stats'),
-    publishedAnalysisVersions(db, ids),
+    ids.length ? selectSmall<{ id: string; analysis_version: number | null }>(() => db.from('csat_items').select('id, analysis_version').in('id', ids), 'csat_items') : Promise.resolve([]),
     ids.length ? selectSmall<ProbeRow>(() => db.from('csat_cause_probe').select('probe_id,item_id,analysis_version,probe_rev,kind,state,content,answer,target_option,review').in('item_id', ids).eq('state', 'open'), 'csat_cause_probe') : Promise.resolve([]),
   ])
   const rate = new Map<number, number>()
@@ -26,7 +25,7 @@ export async function loadEntryOrder(db: SupabaseClient, examId: string, wrongs:
     const r = s.correct_rate === null ? NaN : Number(s.correct_rate)
     if (Number.isFinite(r)) rate.set(s.no, r)
   }
-  const version = items
+  const version = new Map(items.map((i) => [i.id, i.analysis_version ?? null]))
   const walkable = new Set<number>()
   for (const w of wrongs) {
     if (!w.itemId) continue
