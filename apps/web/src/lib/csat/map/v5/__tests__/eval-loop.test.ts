@@ -36,6 +36,18 @@ describe('① 실행 점검 — 교재 줄은 꼭지 완료로 센다', () => {
   })
 })
 
+describe('① 회귀 — 주기 중간에 교재를 놓아도 앞 주의 「한 것 표시」 를 센다', () => {
+  it('교재 없이 1주차를 한 것으로 표시 → 2주차부터 교재 · 꼭지 0 → 실행 1주 · 지난주 비율이 0% 가 아니다', () => {
+    const plain = composeGoalReach(base({ records: [sheet], asOf: PLAN_AT }))
+    const fz: FrozenPlan = { savedAt: PLAN_AT, goalVersionId: 1, lines: plain.lines.map((l) => (l.cell === 'R3-D2' ? { ...l, material: 'bank_product' as const, product: choices[0].product } : l)), alloc: plain.alloc! }
+    const marks = plain.alloc!.weeks.filter((w) => w.week === 1).flatMap((w) => w.cells.map((cell) => ({ cell, week: 1, done: true })))
+    const v = composeGoalReach(base({ records: [sheet], asOf: at(15), planAsOf: PLAN_AT, frozen: fz, choices, done: marks, lessonsDone: [] }))
+    expect(v.checkpoints.find((c) => c.cell === 'R3-D2')!.execution).toEqual({ weeks: 2, done: 1 })
+    const v2 = composeGoalReach(base({ records: [sheet], asOf: at(8), planAsOf: PLAN_AT, frozen: fz, choices, done: marks, lessonsDone: [] }))
+    expect(v2.outlook?.reasons ?? []).not.toContain('지난주 계획한 칸의 0%를 마쳤어요')
+  })
+})
+
 describe('④ 다음에 줄 교재가 없을 때', () => {
   const o = (finished: boolean, next: boolean) => ({ finished, next }) as Pick<CellOffer, 'finished' | 'next'>
   it('그 칸의 교재가 모두 끝났고 다음 교재가 없을 때만', () => {

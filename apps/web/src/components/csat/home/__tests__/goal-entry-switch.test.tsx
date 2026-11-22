@@ -36,6 +36,7 @@ describe('「목표까지」 입구 — 스위치에 묶임', () => {
 
   it('켜짐(v5)이면 레일에 「목표까지」 가 /csat/goal 로 있다', () => {
     vi.stubEnv('CSAT_MAP_ENGINE', 'v5')
+    vi.stubEnv('CSAT_MAP_SCREEN_V2', '1')
     const html = rail()
     const link = html.match(/<a\b[^>]*data-testid="rail-goal"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? ''
     expect(link).toContain('href="/csat/goal"')
@@ -45,6 +46,7 @@ describe('「목표까지」 입구 — 스위치에 묶임', () => {
 
   it('켜짐(v5)이면 홈에 레일 링크 + 지도 곁 두 지도 안내 한 줄과 링크가 있다(「판정」 낱말 없음)', () => {
     vi.stubEnv('CSAT_MAP_ENGINE', 'v5')
+    vi.stubEnv('CSAT_MAP_SCREEN_V2', '1')
     const html = home()
     expect(goalHrefs(html)).toEqual(['/csat/goal', '/csat/goal'])
     const note = html.match(/<p\b[^>]*data-testid="home-two-maps"[^>]*>[\s\S]*?<\/p>/)?.[0] ?? ''
@@ -57,8 +59,16 @@ describe('「목표까지」 입구 — 스위치에 묶임', () => {
     expect(html.indexOf('data-testid="home-two-maps"')).toBeGreaterThan(html.indexOf('data-testid="home-map"'))
   })
 
+  it('엔진 v5 여도 화면 v2 스위치가 꺼져 있으면 레일에 「목표까지」 가 없다', () => {
+    vi.stubEnv('CSAT_MAP_ENGINE', 'v5')
+    vi.stubEnv('CSAT_MAP_SCREEN_V2', '')
+    expect(goalHrefs(rail())).toEqual([])
+    expect(rail()).not.toContain('data-testid="rail-goal"')
+  })
+
   it('공급자 없이(레이아웃 밖) 그리면 꺼짐이다 — 기본값이 켜짐으로 새지 않는다', () => {
     vi.stubEnv('CSAT_MAP_ENGINE', 'v5')
+    vi.stubEnv('CSAT_MAP_SCREEN_V2', '1')
     const html = renderToStaticMarkup(<CsatRail place="home" exams={exams} dueCount={null} />)
     expect(goalHrefs(html)).toEqual([])
   })
