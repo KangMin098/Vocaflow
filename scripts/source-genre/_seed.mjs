@@ -94,9 +94,10 @@ export function cardProblem(card, origin) {
   if (!origin) return 'origin_missing'
   if (origin.public_scope === 'none') return 'origin_not_public'
   const url = str(card.source_url) || origin.source_url
-  const block = urlBlock(url)
+  const block = urlBlock(url, origin.source_kind ?? null)
   if (block.missing) return 'no_source_url'
   if (block.blocked) return `unofficial_url:${block.rule}`
+  if (block.needs_review) return 'url_needs_review'
   let p = textProblem('topic', card.topic, LIMITS.topic)
   if (p) return p
   if (!Array.isArray(card.key_terms) || card.key_terms.length < 1 || card.key_terms.length > LIMITS.terms) return 'bad_key_terms'
@@ -110,6 +111,34 @@ export function cardProblem(card, origin) {
   for (const k of ['mode', 'register', 'field']) if (card[k] != null && !GENRE_VALUES[k].includes(card[k])) return `bad_${k}`
   if (!Number.isInteger(card.closeness) || card.closeness < 0 || card.closeness > 5) return 'bad_closeness'
   return null
+}
+
+/**
+ * 원천 없이 만든 카드(origin_id 없음 · from_origin_id + source_url)의 원천 잇기 계획 — 순수 함수.
+ * cards: 카드 목록 · batch: next-batch.json items · existing: DB source_seed_origin 행(from_origin_id · source_url 포함).
+ * 키 = from_origin_id + source_url(같은 기출 출처에서 주소가 다른 원천이 있을 수 있다).
+ * 카드가 0장인 원천은 넣지 않는다(원천과 주소가 다른 저작이던 자리 등). 넣을 원천은 originRow 로 다시 거르고(막힘 · 확인 필요면 원천 · 카드 모두 건너뜀).
+ * → { insert: [{ key, row }], link: Map(key → 기존 원천 id | null(새로 넣을 것)), skip: { key: 까닭 } }
+ */
+export const bookKey = (fromOriginId, url) => `${fromOriginId}|${str(url)}`
+export function planBookOrigins(cards, batch, existing, run) {
+  const used = new Set(cards.filter((c) => c?.from_origin_id).map((c) => bookKey(c.from_origin_id, c.source_url)))
+  const have = new Map(existing.filter((o) => o.from_origin_id).map((o) => [bookKey(o.from_origin_id, o.source_url), o.id]))
+  const inBatch = new Map(batch.filter((b) => b?.from_origin_id).map((b) => [bookKey(b.from_origin_id, b.url ?? b.source_url), b]))
+  const insert = [], link = new Map(), skip = {}
+  for (const key of used) {
+    if (have.has(key)) { link.set(key, have.get(key)); continue }
+    const raw = inBatch.get(key)
+    if (!raw) { skip[key] = 'origin_not_in_batch'; continue }
+    const kind = ORIGIN_VALUES.source_kind.includes(raw.source_kind) ? raw.source_kind : null
+    const url = str(raw.url ?? raw.source_url)
+    if (url && urlBlock(url, kind).needs_review) { skip[key] = 'origin_needs_review'; continue }
+    const { row, problem } = originRow(raw, run)
+    if (problem) { skip[key] = `origin_${problem}`; continue }
+    insert.push({ key, row })
+    link.set(key, null)
+  }
+  return { insert, link, skip }
 }
 
 /** 카드 → source_seed_card 행(검사를 통과한 것만). */

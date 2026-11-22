@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 import { classifyHost, isWholeFileUrl } from '../_host-class.mjs'
-import { originRow, urlBlock } from '../_seed.mjs'
+import { bookKey, originRow, planBookOrigins, urlBlock } from '../_seed.mjs'
 
 test('책 종류 가드 — 대학 digilib 에 올린 교양서 전권 PDF 는 증거 종류와 무관하게 무단 사본', () => {
   const url = 'http://digilib.uinsa.ac.id/12345/1/Thinking%20Fast%20and%20Slow.pdf'
@@ -57,6 +57,29 @@ test('책 모음 호스트 · DSpace 7 내려받기 · 개인 교수 페이지',
   assert.equal(classifyHost(metu, '', 'academic_monograph').needs_review, true)
   assert.equal(classifyHost('https://www.example.com/~prof/book.pdf', '', 'academic_monograph').rule, 'book_file_personal_review:academic_monograph')
   assert.equal(classifyHost('https://www.example.com/people/prof/book.pdf', '', 'trade_nonfiction').host_class, 'unofficial_copy')
+})
+
+test('planBookOrigins — 기존 원천 잇기 · 새 원천 · 막힘 · 확인 필요 · 카드 0장 원천 제외', () => {
+  const A = 'a'.repeat(64), B = 'b'.repeat(64), C = 'c'.repeat(64), D = 'd'.repeat(64)
+  const ok = 'https://www.perlego.com/book/1/x'
+  const cards = [
+    { from_origin_id: A, source_url: ok }, { from_origin_id: A, source_url: ok },
+    { from_origin_id: B, source_url: ok },
+    { from_origin_id: C, source_url: 'http://digilib.uinsa.ac.id/1/1/x.pdf' },
+    { from_origin_id: D, source_url: 'https://kar.kent.ac.uk/1/1/x.pdf' },
+  ]
+  const base = { title: 'T', closeness: 5, public_scope: 'publisher_preview', source_kind: 'trade_nonfiction' }
+  const batch = [
+    { ...base, from_origin_id: B, url: ok },
+    { ...base, from_origin_id: C, url: 'http://digilib.uinsa.ac.id/1/1/x.pdf' },
+    { ...base, from_origin_id: D, url: 'https://kar.kent.ac.uk/1/1/x.pdf', source_kind: 'academic_monograph' },
+    { ...base, title: 'zero cards', from_origin_id: 'e'.repeat(64), url: ok },
+  ]
+  const p = planBookOrigins(cards, batch, [{ id: 'o1', from_origin_id: A, source_url: ok }], 'r')
+  assert.equal(p.link.get(bookKey(A, ok)), 'o1')
+  assert.deepEqual(p.insert.map((x) => x.key), [bookKey(B, ok)])
+  assert.equal(p.skip[bookKey(C, 'http://digilib.uinsa.ac.id/1/1/x.pdf')], 'origin_unofficial_url:book_file_off_publisher:trade_nonfiction')
+  assert.equal(p.skip[bookKey(D, 'https://kar.kent.ac.uk/1/1/x.pdf')], 'origin_needs_review')
 })
 
 test('urlBlock · originRow — 책 종류가 넘어가 막힘 · public_scope unknown 은 건너뜀', () => {
