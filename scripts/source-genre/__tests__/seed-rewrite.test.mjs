@@ -43,13 +43,16 @@ test('holdingRow — original · seed_card_id · 원문 없음', () => {
 })
 
 test('specRules — 띠 맞춤 지시(hak2 는 쉽게 쓰기 지시 · top 은 범위만)', async () => {
-  const { bandGuidance } = await import('../_seed-rewrite.mjs')
+  const { bandGuidance, setWritingTable, writingTable } = await import('../_seed-rewrite.mjs')
+  const saved = writingTable()
+  setWritingTable(null)
   const r = specRules({ ...spec, band: 'hak2' })
   assert.equal(r.band_fit.band, 'hak2')
   assert.ok(r.band_fit.instructions.length >= 4)
   assert.equal(r.band_fit.targets['clauses per sentence'], '0.33–0.57')
   assert.equal(bandGuidance('top').instructions.length, 0)
   assert.equal(bandGuidance('below'), null)
+  setWritingTable(saved)
 })
 
 test('bandFit — 축별 in/edge/out · 글은 가장 나쁜 축', async () => {
@@ -61,4 +64,18 @@ test('bandFit — 축별 in/edge/out · 글은 가장 나쁜 축', async () => {
   assert.deepEqual(e.off_axes.map((o) => [o.axis, o.dir]), [['sent_mean', 'high']])
   assert.equal(bandFit({ sent_mean: 25, abstract_ratio: 0.6 }, prose, ['sent_mean', 'abstract_ratio']).band_fit, 'out')
   assert.equal(bandFit({ sent_mean: 10 }, prose, ['sent_mean']).off_axes[0].dir, 'low')
+})
+
+test('bandGuidance — 유형 칸이 있으면 표에서(목표 범위 · 올릴/내릴 축 줄 · 갈래 줄)', async () => {
+  const { bandGuidance, setWritingTable, writingTable } = await import('../_seed-rewrite.mjs')
+  const saved = writingTable()
+  setWritingTable({ table: { mood: { hak2: { n: 19, hit_rate: 0, exam_src: '기출 심경 35편', group: 'narrative', targets: { vl_avg: [2.5, 3.1], sent_mean: [14, 18] }, raise: ['vl_avg', 'judge_inference'], lower: ['sent_mean'] } } } })
+  const g = bandGuidance('hak2', 'mood')
+  assert.equal(g.type, 'mood')
+  assert.equal(g.targets['mean word level (V-Level)'], '2.5–3.1')
+  assert.equal(g.instructions.length, 4)
+  assert.match(g.instructions[0], /narrative/)
+  assert.match(g.instructions[1], /Vocabulary up/)
+  assert.equal(bandGuidance('hak2', 'topic').source, 'band-wide targets (BAND_TARGETS)')
+  setWritingTable(saved)
 })

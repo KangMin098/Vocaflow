@@ -1,0 +1,1672 @@
+{
+  "made_by": "scripts/source-genre/writing-band-fit.mjs",
+  "at": "2026-11-22T12:47:38.410Z",
+  "judge_ref": {
+    "hak1": {
+      "abstraction": 1.666,
+      "syntax": 1.941,
+      "vocab": 2.481,
+      "inference": 1.574
+    },
+    "hak2": {
+      "abstraction": 2.456,
+      "syntax": 2.812,
+      "vocab": 3.262,
+      "inference": 2.41
+    },
+    "top": {
+      "abstraction": 3.719,
+      "syntax": 3.554,
+      "vocab": 3.924,
+      "inference": 3.478
+    }
+  },
+  "axis_ko": {
+    "sent_mean": "문장 길이",
+    "vl_avg": "낱말 수준",
+    "hard_ratio": "수준 6+ 비율",
+    "clauses_per_sent": "문장당 절",
+    "passive_per_sent": "문장당 수동",
+    "abstract_ratio": "추상 명사",
+    "concepts_per_sent": "문장당 개념"
+  },
+  "judge_ko": {
+    "abstraction": "추상도",
+    "syntax": "구문",
+    "vocab": "어휘",
+    "inference": "추론"
+  },
+  "type_ko": {
+    "order_choice": "순서",
+    "insert": "넣기",
+    "blank": "빈칸",
+    "implication": "함축",
+    "topic": "주제",
+    "main_point": "요지",
+    "claim": "주장",
+    "title": "제목",
+    "summary": "요약",
+    "irrelevant": "무관한 문장",
+    "purpose": "목적",
+    "mood": "심경",
+    "long_reference": "장문",
+    "content_match": "내용 일치"
+  },
+  "table": {
+    "blank": {
+      "hak1": {
+        "n": 59,
+        "hit_rate": 0.119,
+        "judged": {
+          "hak2": 42,
+          "top": 10,
+          "hak1": 7
+        },
+        "exam_src": "기출 빈칸 137편",
+        "targets": {
+          "sent_mean": [
+            17,
+            22.167
+          ],
+          "vl_avg": [
+            2.486,
+            3.143
+          ],
+          "hard_ratio": [
+            0.083,
+            0.171
+          ],
+          "clauses_per_sent": [
+            0.4,
+            0.833
+          ],
+          "passive_per_sent": [
+            0,
+            0.222
+          ],
+          "abstract_ratio": [
+            0.185,
+            0.333
+          ],
+          "concepts_per_sent": [
+            3.5,
+            5.167
+          ]
+        },
+        "raise": [
+          "sent_mean",
+          "vl_avg",
+          "hard_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 54,
+        "hit_rate": 0.315,
+        "judged": {
+          "top": 37,
+          "hak2": 17
+        },
+        "exam_src": "기출 빈칸 139편",
+        "targets": {
+          "sent_mean": [
+            17.746,
+            23.071
+          ],
+          "vl_avg": [
+            2.75,
+            3.452
+          ],
+          "hard_ratio": [
+            0.125,
+            0.229
+          ],
+          "clauses_per_sent": [
+            0.429,
+            0.857
+          ],
+          "passive_per_sent": [
+            0,
+            0.279
+          ],
+          "abstract_ratio": [
+            0.187,
+            0.36
+          ],
+          "concepts_per_sent": [
+            4,
+            5.857
+          ]
+        },
+        "raise": [
+          "hard_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 49,
+        "hit_rate": 0.959,
+        "judged": {
+          "top": 47,
+          "hak2": 2
+        },
+        "exam_src": "기출 빈칸 135편",
+        "targets": {
+          "sent_mean": [
+            18,
+            25.643
+          ],
+          "vl_avg": [
+            3.011,
+            3.73
+          ],
+          "hard_ratio": [
+            0.146,
+            0.267
+          ],
+          "clauses_per_sent": [
+            0.5,
+            0.889
+          ],
+          "passive_per_sent": [
+            0,
+            0.354
+          ],
+          "abstract_ratio": [
+            0.218,
+            0.377
+          ],
+          "concepts_per_sent": [
+            4.125,
+            6.071
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio"
+        ],
+        "lower": [
+          "abstract_ratio"
+        ],
+        "group": "expository"
+      }
+    },
+    "implication": {
+      "hak1": {
+        "n": 71,
+        "hit_rate": 0.056,
+        "judged": {
+          "hak2": 46,
+          "top": 21,
+          "hak1": 4
+        },
+        "exam_src": "기출 함축 31편",
+        "targets": {
+          "sent_mean": [
+            15.722,
+            20.095
+          ],
+          "vl_avg": [
+            2.488,
+            3.256
+          ],
+          "hard_ratio": [
+            0.093,
+            0.207
+          ],
+          "clauses_per_sent": [
+            0.333,
+            0.721
+          ],
+          "passive_per_sent": [
+            0,
+            0.279
+          ],
+          "abstract_ratio": [
+            0.203,
+            0.348
+          ],
+          "concepts_per_sent": [
+            3,
+            5.275
+          ]
+        },
+        "raise": [
+          "hard_ratio",
+          "abstract_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 67,
+        "hit_rate": 0.343,
+        "judged": {
+          "hak2": 23,
+          "top": 44
+        },
+        "exam_src": "기출 함축 31편",
+        "targets": {
+          "sent_mean": [
+            16.35,
+            24
+          ],
+          "vl_avg": [
+            2.864,
+            3.464
+          ],
+          "hard_ratio": [
+            0.139,
+            0.232
+          ],
+          "clauses_per_sent": [
+            0.354,
+            0.806
+          ],
+          "passive_per_sent": [
+            0,
+            0.125
+          ],
+          "abstract_ratio": [
+            0.183,
+            0.336
+          ],
+          "concepts_per_sent": [
+            3.613,
+            5.714
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 77,
+        "hit_rate": 0.935,
+        "judged": {
+          "top": 72,
+          "hak2": 5
+        },
+        "exam_src": "기출 함축 31편",
+        "targets": {
+          "sent_mean": [
+            16.717,
+            25.155
+          ],
+          "vl_avg": [
+            2.88,
+            3.464
+          ],
+          "hard_ratio": [
+            0.123,
+            0.238
+          ],
+          "clauses_per_sent": [
+            0.477,
+            0.764
+          ],
+          "passive_per_sent": [
+            0,
+            0.261
+          ],
+          "abstract_ratio": [
+            0.2,
+            0.382
+          ],
+          "concepts_per_sent": [
+            3.639,
+            5.813
+          ]
+        },
+        "raise": [],
+        "lower": [],
+        "group": "expository"
+      }
+    },
+    "insert": {
+      "hak1": {
+        "n": 89,
+        "hit_rate": 0.303,
+        "judged": {
+          "hak2": 50,
+          "top": 12,
+          "hak1": 27
+        },
+        "exam_src": "기출 넣기 68편",
+        "targets": {
+          "sent_mean": [
+            17.944,
+            21.143
+          ],
+          "vl_avg": [
+            2.618,
+            3.29
+          ],
+          "hard_ratio": [
+            0.074,
+            0.177
+          ],
+          "clauses_per_sent": [
+            0.286,
+            0.777
+          ],
+          "passive_per_sent": [
+            0.125,
+            0.286
+          ],
+          "abstract_ratio": [
+            0.155,
+            0.361
+          ],
+          "concepts_per_sent": [
+            4.202,
+            5.723
+          ]
+        },
+        "raise": [
+          "sent_mean",
+          "vl_avg",
+          "passive_per_sent"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 112,
+        "hit_rate": 0.571,
+        "judged": {
+          "top": 42,
+          "hak2": 64,
+          "hak1": 6
+        },
+        "exam_src": "기출 넣기 70편",
+        "targets": {
+          "sent_mean": [
+            19.031,
+            22.929
+          ],
+          "vl_avg": [
+            2.889,
+            3.567
+          ],
+          "hard_ratio": [
+            0.132,
+            0.249
+          ],
+          "clauses_per_sent": [
+            0.388,
+            0.857
+          ],
+          "passive_per_sent": [
+            0,
+            0.286
+          ],
+          "abstract_ratio": [
+            0.206,
+            0.417
+          ],
+          "concepts_per_sent": [
+            4.375,
+            5.857
+          ]
+        },
+        "raise": [
+          "sent_mean"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 100,
+        "hit_rate": 0.79,
+        "judged": {
+          "top": 79,
+          "hak2": 21
+        },
+        "exam_src": "기출 넣기 67편",
+        "targets": {
+          "sent_mean": [
+            20.268,
+            25.196
+          ],
+          "vl_avg": [
+            2.998,
+            3.561
+          ],
+          "hard_ratio": [
+            0.139,
+            0.247
+          ],
+          "clauses_per_sent": [
+            0.536,
+            1
+          ],
+          "passive_per_sent": [
+            0.125,
+            0.429
+          ],
+          "abstract_ratio": [
+            0.258,
+            0.441
+          ],
+          "concepts_per_sent": [
+            5.063,
+            6.464
+          ]
+        },
+        "raise": [
+          "sent_mean",
+          "concepts_per_sent",
+          "judge_vocab"
+        ],
+        "lower": [
+          "judge_abstraction"
+        ],
+        "group": "expository"
+      }
+    },
+    "long_reference": {
+      "hak1": {
+        "n": 24,
+        "hit_rate": 0.25,
+        "judged": {
+          "hak1": 6,
+          "hak2": 17,
+          "top": 1
+        },
+        "exam_src": "기출 장문 72편",
+        "targets": {
+          "sent_mean": [
+            13.149,
+            18.542
+          ],
+          "vl_avg": [
+            2.108,
+            3.081
+          ],
+          "hard_ratio": [
+            0.056,
+            0.166
+          ],
+          "clauses_per_sent": [
+            0.25,
+            0.613
+          ],
+          "passive_per_sent": [
+            0.037,
+            0.154
+          ],
+          "abstract_ratio": [
+            0.087,
+            0.284
+          ],
+          "concepts_per_sent": [
+            3,
+            4.9
+          ]
+        },
+        "raise": [
+          "clauses_per_sent",
+          "passive_per_sent",
+          "abstract_ratio"
+        ],
+        "lower": [
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "narrative"
+      },
+      "hak2": {
+        "n": 39,
+        "hit_rate": 0.667,
+        "judged": {
+          "hak2": 26,
+          "top": 13
+        },
+        "exam_src": "기출 장문 71편",
+        "targets": {
+          "sent_mean": [
+            13.356,
+            20.364
+          ],
+          "vl_avg": [
+            2.303,
+            3.09
+          ],
+          "hard_ratio": [
+            0.086,
+            0.182
+          ],
+          "clauses_per_sent": [
+            0.245,
+            0.727
+          ],
+          "passive_per_sent": [
+            0.013,
+            0.174
+          ],
+          "abstract_ratio": [
+            0.084,
+            0.295
+          ],
+          "concepts_per_sent": [
+            3.073,
+            4.916
+          ]
+        },
+        "raise": [
+          "passive_per_sent",
+          "abstract_ratio"
+        ],
+        "lower": [
+          "vl_avg",
+          "concepts_per_sent",
+          "judge_inference"
+        ],
+        "group": "narrative"
+      },
+      "top": {
+        "n": 90,
+        "hit_rate": 0.622,
+        "judged": {
+          "hak2": 19,
+          "top": 56,
+          "hak1": 15
+        },
+        "exam_src": "기출 장문 70편",
+        "targets": {
+          "sent_mean": [
+            13.652,
+            23.045
+          ],
+          "vl_avg": [
+            2.548,
+            3.269
+          ],
+          "hard_ratio": [
+            0.11,
+            0.205
+          ],
+          "clauses_per_sent": [
+            0.277,
+            0.686
+          ],
+          "passive_per_sent": [
+            0.042,
+            0.133
+          ],
+          "abstract_ratio": [
+            0.091,
+            0.25
+          ],
+          "concepts_per_sent": [
+            3.194,
+            5.245
+          ]
+        },
+        "raise": [
+          "judge_abstraction",
+          "judge_vocab"
+        ],
+        "lower": [
+          "vl_avg"
+        ],
+        "group": "narrative"
+      }
+    },
+    "main_point": {
+      "hak1": {
+        "n": 82,
+        "hit_rate": 0.159,
+        "judged": {
+          "hak2": 63,
+          "top": 6,
+          "hak1": 13
+        },
+        "exam_src": "기출 요지 34편",
+        "targets": {
+          "sent_mean": [
+            17.881,
+            23.325
+          ],
+          "vl_avg": [
+            2.396,
+            2.942
+          ],
+          "hard_ratio": [
+            0.068,
+            0.158
+          ],
+          "clauses_per_sent": [
+            0.518,
+            1
+          ],
+          "passive_per_sent": [
+            0,
+            0.238
+          ],
+          "abstract_ratio": [
+            0.214,
+            0.396
+          ],
+          "concepts_per_sent": [
+            3.244,
+            5.643
+          ]
+        },
+        "raise": [
+          "sent_mean",
+          "vl_avg",
+          "clauses_per_sent",
+          "abstract_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 81,
+        "hit_rate": 0.42,
+        "judged": {
+          "top": 47,
+          "hak2": 34
+        },
+        "exam_src": "기출 요지 34편",
+        "targets": {
+          "sent_mean": [
+            18.194,
+            25.375
+          ],
+          "vl_avg": [
+            2.583,
+            3.251
+          ],
+          "hard_ratio": [
+            0.085,
+            0.189
+          ],
+          "clauses_per_sent": [
+            0.458,
+            0.819
+          ],
+          "passive_per_sent": [
+            0,
+            0.222
+          ],
+          "abstract_ratio": [
+            0.2,
+            0.343
+          ],
+          "concepts_per_sent": [
+            3.635,
+            6.813
+          ]
+        },
+        "raise": [],
+        "lower": [
+          "judge_abstraction",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 79,
+        "hit_rate": 0.886,
+        "judged": {
+          "top": 70,
+          "hak2": 9
+        },
+        "exam_src": "기출 요지 34편",
+        "targets": {
+          "sent_mean": [
+            18.306,
+            23.482
+          ],
+          "vl_avg": [
+            2.864,
+            3.663
+          ],
+          "hard_ratio": [
+            0.118,
+            0.228
+          ],
+          "clauses_per_sent": [
+            0.388,
+            0.857
+          ],
+          "passive_per_sent": [
+            0.103,
+            0.25
+          ],
+          "abstract_ratio": [
+            0.243,
+            0.471
+          ],
+          "concepts_per_sent": [
+            4.144,
+            6.214
+          ]
+        },
+        "raise": [],
+        "lower": [],
+        "group": "expository"
+      }
+    },
+    "mood": {
+      "hak1": {
+        "n": 20,
+        "hit_rate": 1,
+        "judged": {
+          "hak1": 20
+        },
+        "exam_src": "기출 심경 35편",
+        "targets": {
+          "sent_mean": [
+            10.573,
+            13.607
+          ],
+          "vl_avg": [
+            2.016,
+            2.573
+          ],
+          "hard_ratio": [
+            0.036,
+            0.115
+          ],
+          "clauses_per_sent": [
+            0.111,
+            0.423
+          ],
+          "passive_per_sent": [
+            0,
+            0.106
+          ],
+          "abstract_ratio": [
+            0.018,
+            0.127
+          ],
+          "concepts_per_sent": [
+            1.905,
+            2.95
+          ]
+        },
+        "raise": [],
+        "lower": [
+          "sent_mean",
+          "concepts_per_sent"
+        ],
+        "group": "narrative"
+      },
+      "hak2": {
+        "n": 19,
+        "hit_rate": 0,
+        "judged": {
+          "hak1": 19
+        },
+        "exam_src": "기출 심경 35편",
+        "targets": {
+          "sent_mean": [
+            10.286,
+            14.263
+          ],
+          "vl_avg": [
+            2.252,
+            2.769
+          ],
+          "hard_ratio": [
+            0.062,
+            0.154
+          ],
+          "clauses_per_sent": [
+            0.16,
+            0.414
+          ],
+          "passive_per_sent": [
+            0,
+            0.106
+          ],
+          "abstract_ratio": [
+            0.068,
+            0.174
+          ],
+          "concepts_per_sent": [
+            2,
+            3.027
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio",
+          "abstract_ratio",
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_vocab",
+          "judge_inference"
+        ],
+        "lower": [
+          "sent_mean",
+          "concepts_per_sent"
+        ],
+        "group": "narrative"
+      },
+      "top": {
+        "n": 60,
+        "hit_rate": 0.183,
+        "judged": {
+          "hak2": 30,
+          "top": 11,
+          "hak1": 19
+        },
+        "exam_src": "기출 심경 33편",
+        "targets": {
+          "sent_mean": [
+            10.364,
+            12.846
+          ],
+          "vl_avg": [
+            2.188,
+            2.788
+          ],
+          "hard_ratio": [
+            0.063,
+            0.154
+          ],
+          "clauses_per_sent": [
+            0.176,
+            0.4
+          ],
+          "passive_per_sent": [
+            0,
+            0.1
+          ],
+          "abstract_ratio": [
+            0.042,
+            0.167
+          ],
+          "concepts_per_sent": [
+            2.077,
+            3
+          ]
+        },
+        "raise": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_vocab",
+          "judge_inference"
+        ],
+        "lower": [
+          "sent_mean",
+          "vl_avg",
+          "clauses_per_sent",
+          "concepts_per_sent"
+        ],
+        "group": "narrative"
+      }
+    },
+    "order_choice": {
+      "hak1": {
+        "n": 92,
+        "hit_rate": 0.25,
+        "judged": {
+          "hak1": 23,
+          "hak2": 59,
+          "top": 10
+        },
+        "exam_src": "기출 순서 68편",
+        "targets": {
+          "sent_mean": [
+            15.528,
+            19.446
+          ],
+          "vl_avg": [
+            2.533,
+            3.142
+          ],
+          "hard_ratio": [
+            0.082,
+            0.182
+          ],
+          "clauses_per_sent": [
+            0.382,
+            0.667
+          ],
+          "passive_per_sent": [
+            0,
+            0.222
+          ],
+          "abstract_ratio": [
+            0.153,
+            0.379
+          ],
+          "concepts_per_sent": [
+            3.452,
+            4.953
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 128,
+        "hit_rate": 0.508,
+        "judged": {
+          "top": 57,
+          "hak2": 65,
+          "hak1": 6
+        },
+        "exam_src": "기출 순서 69편",
+        "targets": {
+          "sent_mean": [
+            16.889,
+            21.875
+          ],
+          "vl_avg": [
+            2.667,
+            3.341
+          ],
+          "hard_ratio": [
+            0.103,
+            0.205
+          ],
+          "clauses_per_sent": [
+            0.429,
+            0.857
+          ],
+          "passive_per_sent": [
+            0.1,
+            0.25
+          ],
+          "abstract_ratio": [
+            0.19,
+            0.333
+          ],
+          "concepts_per_sent": [
+            4,
+            5.571
+          ]
+        },
+        "raise": [],
+        "lower": [
+          "judge_abstraction",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 118,
+        "hit_rate": 0.805,
+        "judged": {
+          "top": 95,
+          "hak2": 23
+        },
+        "exam_src": "기출 순서 67편",
+        "targets": {
+          "sent_mean": [
+            18.161,
+            22.723
+          ],
+          "vl_avg": [
+            3.066,
+            3.592
+          ],
+          "hard_ratio": [
+            0.162,
+            0.238
+          ],
+          "clauses_per_sent": [
+            0.4,
+            0.882
+          ],
+          "passive_per_sent": [
+            0,
+            0.317
+          ],
+          "abstract_ratio": [
+            0.178,
+            0.382
+          ],
+          "concepts_per_sent": [
+            3.917,
+            6.155
+          ]
+        },
+        "raise": [
+          "hard_ratio"
+        ],
+        "lower": [],
+        "group": "expository"
+      }
+    },
+    "purpose": {
+      "hak1": {
+        "n": 30,
+        "hit_rate": 0.733,
+        "judged": {
+          "hak2": 8,
+          "hak1": 22
+        },
+        "exam_src": "기출 목적 35편",
+        "targets": {
+          "sent_mean": [
+            12.625,
+            15.866
+          ],
+          "vl_avg": [
+            2.237,
+            2.734
+          ],
+          "hard_ratio": [
+            0.031,
+            0.097
+          ],
+          "clauses_per_sent": [
+            0.155,
+            0.375
+          ],
+          "passive_per_sent": [
+            0,
+            0.143
+          ],
+          "abstract_ratio": [
+            0.167,
+            0.304
+          ],
+          "concepts_per_sent": [
+            3.458,
+            4.438
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "abstract_ratio"
+        ],
+        "lower": [
+          "sent_mean"
+        ],
+        "group": "practical"
+      },
+      "hak2": {
+        "n": 20,
+        "hit_rate": 0.5,
+        "judged": {
+          "hak1": 10,
+          "hak2": 10
+        },
+        "exam_src": "기출 목적 34편",
+        "targets": {
+          "sent_mean": [
+            13.675,
+            16.405
+          ],
+          "vl_avg": [
+            2.3,
+            2.923
+          ],
+          "hard_ratio": [
+            0.064,
+            0.113
+          ],
+          "clauses_per_sent": [
+            0.333,
+            0.612
+          ],
+          "passive_per_sent": [
+            0,
+            0.143
+          ],
+          "abstract_ratio": [
+            0.16,
+            0.331
+          ],
+          "concepts_per_sent": [
+            3.514,
+            4.25
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio",
+          "abstract_ratio",
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_vocab",
+          "judge_inference"
+        ],
+        "lower": [
+          "sent_mean"
+        ],
+        "group": "practical"
+      },
+      "top": {
+        "n": 38,
+        "hit_rate": 0.026,
+        "judged": {
+          "hak2": 35,
+          "top": 1,
+          "hak1": 2
+        },
+        "exam_src": "기출 목적 34편",
+        "targets": {
+          "sent_mean": [
+            13.332,
+            18
+          ],
+          "vl_avg": [
+            2.461,
+            3.105
+          ],
+          "hard_ratio": [
+            0.098,
+            0.154
+          ],
+          "clauses_per_sent": [
+            0.286,
+            0.5
+          ],
+          "passive_per_sent": [
+            0,
+            0.143
+          ],
+          "abstract_ratio": [
+            0.177,
+            0.315
+          ],
+          "concepts_per_sent": [
+            3.438,
+            5.107
+          ]
+        },
+        "raise": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_vocab",
+          "judge_inference"
+        ],
+        "lower": [
+          "sent_mean",
+          "hard_ratio",
+          "clauses_per_sent",
+          "passive_per_sent",
+          "concepts_per_sent"
+        ],
+        "group": "practical"
+      }
+    },
+    "summary": {
+      "hak1": {
+        "n": 51,
+        "hit_rate": 0.078,
+        "judged": {
+          "top": 7,
+          "hak1": 4,
+          "hak2": 40
+        },
+        "exam_src": "기출 요약 34편",
+        "targets": {
+          "sent_mean": [
+            18.827,
+            23.563
+          ],
+          "vl_avg": [
+            2.516,
+            3.246
+          ],
+          "hard_ratio": [
+            0.073,
+            0.169
+          ],
+          "clauses_per_sent": [
+            0.458,
+            0.667
+          ],
+          "passive_per_sent": [
+            0.085,
+            0.27
+          ],
+          "abstract_ratio": [
+            0.154,
+            0.388
+          ],
+          "concepts_per_sent": [
+            4.05,
+            5.975
+          ]
+        },
+        "raise": [
+          "sent_mean",
+          "vl_avg",
+          "hard_ratio",
+          "concepts_per_sent"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 54,
+        "hit_rate": 0.37,
+        "judged": {
+          "top": 34,
+          "hak2": 20
+        },
+        "exam_src": "기출 요약 35편",
+        "targets": {
+          "sent_mean": [
+            18.545,
+            24
+          ],
+          "vl_avg": [
+            2.843,
+            3.612
+          ],
+          "hard_ratio": [
+            0.125,
+            0.224
+          ],
+          "clauses_per_sent": [
+            0.5,
+            0.804
+          ],
+          "passive_per_sent": [
+            0.125,
+            0.348
+          ],
+          "abstract_ratio": [
+            0.212,
+            0.327
+          ],
+          "concepts_per_sent": [
+            4.182,
+            5.857
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 54,
+        "hit_rate": 0.907,
+        "judged": {
+          "top": 49,
+          "hak2": 5
+        },
+        "exam_src": "기출 요약 34편",
+        "targets": {
+          "sent_mean": [
+            19.303,
+            24.719
+          ],
+          "vl_avg": [
+            3.069,
+            3.591
+          ],
+          "hard_ratio": [
+            0.175,
+            0.244
+          ],
+          "clauses_per_sent": [
+            0.388,
+            0.881
+          ],
+          "passive_per_sent": [
+            0.023,
+            0.365
+          ],
+          "abstract_ratio": [
+            0.17,
+            0.385
+          ],
+          "concepts_per_sent": [
+            4.723,
+            6
+          ]
+        },
+        "raise": [
+          "sent_mean",
+          "vl_avg",
+          "hard_ratio",
+          "concepts_per_sent"
+        ],
+        "lower": [
+          "abstract_ratio"
+        ],
+        "group": "expository"
+      }
+    },
+    "title": {
+      "hak1": {
+        "n": 53,
+        "hit_rate": 0.094,
+        "judged": {
+          "hak2": 43,
+          "top": 5,
+          "hak1": 5
+        },
+        "exam_src": "기출 제목 34편",
+        "targets": {
+          "sent_mean": [
+            15.229,
+            23.958
+          ],
+          "vl_avg": [
+            2.489,
+            3
+          ],
+          "hard_ratio": [
+            0.065,
+            0.154
+          ],
+          "clauses_per_sent": [
+            0.344,
+            0.969
+          ],
+          "passive_per_sent": [
+            0,
+            0.243
+          ],
+          "abstract_ratio": [
+            0.17,
+            0.382
+          ],
+          "concepts_per_sent": [
+            3.49,
+            6
+          ]
+        },
+        "raise": [],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 56,
+        "hit_rate": 0.393,
+        "judged": {
+          "hak2": 22,
+          "top": 34
+        },
+        "exam_src": "기출 제목 36편",
+        "targets": {
+          "sent_mean": [
+            16.867,
+            22.308
+          ],
+          "vl_avg": [
+            2.587,
+            3.558
+          ],
+          "hard_ratio": [
+            0.11,
+            0.242
+          ],
+          "clauses_per_sent": [
+            0.333,
+            0.754
+          ],
+          "passive_per_sent": [
+            0.075,
+            0.375
+          ],
+          "abstract_ratio": [
+            0.174,
+            0.343
+          ],
+          "concepts_per_sent": [
+            3.758,
+            6.293
+          ]
+        },
+        "raise": [],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 54,
+        "hit_rate": 0.87,
+        "judged": {
+          "top": 47,
+          "hak2": 7
+        },
+        "exam_src": "기출 제목 34편",
+        "targets": {
+          "sent_mean": [
+            19.917,
+            27.5
+          ],
+          "vl_avg": [
+            2.746,
+            3.746
+          ],
+          "hard_ratio": [
+            0.118,
+            0.25
+          ],
+          "clauses_per_sent": [
+            0.5,
+            0.851
+          ],
+          "passive_per_sent": [
+            0,
+            0.313
+          ],
+          "abstract_ratio": [
+            0.217,
+            0.388
+          ],
+          "concepts_per_sent": [
+            4.424,
+            6.702
+          ]
+        },
+        "raise": [
+          "sent_mean"
+        ],
+        "lower": [],
+        "group": "expository"
+      }
+    },
+    "topic": {
+      "hak1": {
+        "n": 57,
+        "hit_rate": 0.123,
+        "judged": {
+          "hak2": 41,
+          "top": 9,
+          "hak1": 7
+        },
+        "exam_src": "기출 주제 35편",
+        "targets": {
+          "sent_mean": [
+            18.071,
+            22.917
+          ],
+          "vl_avg": [
+            2.465,
+            3.323
+          ],
+          "hard_ratio": [
+            0.09,
+            0.182
+          ],
+          "clauses_per_sent": [
+            0.279,
+            0.733
+          ],
+          "passive_per_sent": [
+            0,
+            0.286
+          ],
+          "abstract_ratio": [
+            0.21,
+            0.375
+          ],
+          "concepts_per_sent": [
+            4.143,
+            6.1
+          ]
+        },
+        "raise": [
+          "sent_mean",
+          "hard_ratio",
+          "abstract_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "hak2": {
+        "n": 55,
+        "hit_rate": 0.364,
+        "judged": {
+          "top": 35,
+          "hak2": 20
+        },
+        "exam_src": "기출 주제 34편",
+        "targets": {
+          "sent_mean": [
+            16.878,
+            25.258
+          ],
+          "vl_avg": [
+            2.888,
+            3.494
+          ],
+          "hard_ratio": [
+            0.129,
+            0.236
+          ],
+          "clauses_per_sent": [
+            0.375,
+            0.875
+          ],
+          "passive_per_sent": [
+            0.076,
+            0.333
+          ],
+          "abstract_ratio": [
+            0.206,
+            0.462
+          ],
+          "concepts_per_sent": [
+            3.637,
+            6.958
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio"
+        ],
+        "lower": [
+          "judge_abstraction",
+          "judge_syntax",
+          "judge_inference"
+        ],
+        "group": "expository"
+      },
+      "top": {
+        "n": 55,
+        "hit_rate": 0.909,
+        "judged": {
+          "top": 50,
+          "hak2": 5
+        },
+        "exam_src": "기출 주제 34편",
+        "targets": {
+          "sent_mean": [
+            18.76,
+            24.792
+          ],
+          "vl_avg": [
+            3.018,
+            3.677
+          ],
+          "hard_ratio": [
+            0.141,
+            0.249
+          ],
+          "clauses_per_sent": [
+            0.373,
+            0.8
+          ],
+          "passive_per_sent": [
+            0,
+            0.4
+          ],
+          "abstract_ratio": [
+            0.261,
+            0.389
+          ],
+          "concepts_per_sent": [
+            4.925,
+            7.143
+          ]
+        },
+        "raise": [
+          "vl_avg",
+          "hard_ratio"
+        ],
+        "lower": [],
+        "group": "expository"
+      }
+    }
+  }
+}
