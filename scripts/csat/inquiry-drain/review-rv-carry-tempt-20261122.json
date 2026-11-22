@@ -1,0 +1,13 @@
+{
+ "reviewer": "rv-carry-tempt-20261122",
+ "criteria": "inquiry-v1.2",
+ "note": "기계 대조에 기댄 승계 — 분석 글만 바뀐 판본",
+ "verdicts": [
+  {
+   "id": "M2706#33",
+   "verdict": "pass",
+   "content_hash": "8cd6335ad04ac29b",
+   "why": "분석 판본 4→5 은 분석 글(why_tempting · how_to_reject · design_intent)만 바뀜 · 탐구 내용 칸 동일 · rv-v3-4142 의 pass(87764677719a8024) 승계"
+  }
+ ]
+}

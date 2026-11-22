@@ -169,6 +169,13 @@
    "content_hash": "427f8d794eaae9d2",
    "criteria": "pair-v1.0",
    "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-60 의 pass(8bec854956bdb8e6) 승계"
+  },
+  {
+   "pair_id": "M2609#32~M2706#33",
+   "verdict": "pass",
+   "content_hash": "de6f57d7885c36ff",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-40 의 pass(572d38b6d4785415) 승계"
   }
  ]
 }
