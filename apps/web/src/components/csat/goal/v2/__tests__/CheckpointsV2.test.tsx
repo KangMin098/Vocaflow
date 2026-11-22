@@ -2,7 +2,7 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { cardLine, CheckpointsV2, nextOpen, sortCards, summaryOf } from '../CheckpointsV2'
+import { cardLine, cardLines, CheckpointsV2, nextOpen, sortCards, summaryOf } from '../CheckpointsV2'
 import { viewOf } from './fixture'
 
 const cp = (cell: string, outcome: string, proposals: { kind: string; label: string; method?: string }[] = []) => ({
@@ -18,7 +18,8 @@ describe('CheckpointsV2', () => {
   it('급한 것 먼저 · 요약 셈', () => {
     expect(sortCards(cards as never).map((c) => c.result.outcome)).toEqual(['not_filled', 'insufficient', 'collecting', 'collecting', 'filled'])
     expect(summaryOf(cards as never)).toEqual({ filled: 1, more: 1, collecting: 3 })
-    expect(cardLine(cards[2] as never)).toBe('계획한 2주 중 1주 했어요 · 시험 결과로 본 것: R3-D2 결과')
+    expect(cardLine(cards[2] as never)).toBe('지난 2주: 1주 연습했어요. 시험 결과를 넣으면 이 자리가 채워졌는지 알 수 있어요.')
+    expect(cardLines({ ...(cards[2] as object), result: { ...(cards[2] as { result: object }).result, newItems: [0, 0], message: '이번 주기에 넣은 응답지가 아직 없어요 — 칸이 채워졌는지는 응답지로만 봐요' } } as never)).toEqual(['지난 2주: 1주 연습했어요.', '시험 결과를 넣으면 이 자리가 채워졌는지 알 수 있어요.'])
   })
   it('요약 머리 · 첫 카드만 펼침 · 주 행동 하나 + 다른 방법 접힘 · 한꺼번에 단추', () => {
     const html = renderToString(<CheckpointsV2 view={view} lessons={{}} busy={false} onChoose={noop} onKeepAll={noop} />)

@@ -40,7 +40,7 @@ const STATE_WHY: Record<CellState, string> = {
 }
 /** 자리 아래 까닭 한 줄 — 맞힌 수 / 문항 수 · 상태 이유 */
 export function cellWhy(st: Pick<CellStatus, 'n' | 'correct' | 'state'>): string {
-  if (st.n === 0) return '이 자리 문항이 든 응답지가 아직 없어요 — 응답지를 넣으면 채워져요.'
+  if (st.n === 0) return '이 자리 문항이 든 시험 결과가 아직 없어요 — 시험 결과를 넣으면 채워져요.'
   return `${st.n}문항 중 ${st.correct}개 맞힘 · ${STATE_WHY[st.state]}.`
 }
 /** 칸을 누를 때 — 같은 칸이면 접고, 다른 칸이면 그 칸을 편다 */

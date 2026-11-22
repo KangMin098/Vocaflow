@@ -257,7 +257,7 @@ export function GoalReachScreen(props: Props) {
         <h1 className="text-2xl font-semibold">목표까지</h1>
         {props.screenV2 ? (<>
         <p className="mt-2 text-[var(--t2)]" data-testid="intro-v2">{V2_INTRO}</p>
-        <p className="mt-1 text-[var(--t2)]" data-testid="term-cell">{V2_GLOSS_LINE}</p>
+        <details className="mt-1 text-[var(--t2)]" data-testid="term-cell-more"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">자리가 뭐예요?</summary><p data-testid="term-cell">{V2_GLOSS_LINE}</p></details>
         </>) : (<>
         <p className="mt-2 text-[var(--t2)]">여기서는 문제를 풀지 않아요. 밖에서 푼 수능 · 모의평가 · 학력평가의 응답지(내가 고른 답 45개)를 넣으면 지금 채워진 칸을 보여 주고, 목표 등급에 필요한 칸을 채울 계획을 세워요. 무엇을 할지는 내가 정해요.</p>
         <p className="mt-1 text-[var(--t2)]" data-testid="term-cell">칸은 문제 유형 하나와 난도 한 단계가 만나는 자리예요. 채울 칸은 목표 등급에 필요한데 아직 안정이 아닌 칸이에요.</p>
