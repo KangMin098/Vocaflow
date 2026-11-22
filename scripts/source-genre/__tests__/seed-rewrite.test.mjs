@@ -51,3 +51,14 @@ test('specRules — 띠 맞춤 지시(hak2 는 쉽게 쓰기 지시 · top 은 �
   assert.equal(bandGuidance('top').instructions.length, 0)
   assert.equal(bandGuidance('below'), null)
 })
+
+test('bandFit — 축별 in/edge/out · 글은 가장 나쁜 축', async () => {
+  const { bandFit } = await import('../_seed-rewrite.mjs')
+  const prose = { sent_mean: [12, 16, 20, 23, 29], abstract_ratio: [0.06, 0.17, 0.26, 0.35, 0.52] }
+  assert.equal(bandFit({ sent_mean: 18, abstract_ratio: 0.2 }, prose, ['sent_mean', 'abstract_ratio']).band_fit, 'in')
+  const e = bandFit({ sent_mean: 25, abstract_ratio: 0.2 }, prose, ['sent_mean', 'abstract_ratio'])
+  assert.equal(e.band_fit, 'edge')
+  assert.deepEqual(e.off_axes.map((o) => [o.axis, o.dir]), [['sent_mean', 'high']])
+  assert.equal(bandFit({ sent_mean: 25, abstract_ratio: 0.6 }, prose, ['sent_mean', 'abstract_ratio']).band_fit, 'out')
+  assert.equal(bandFit({ sent_mean: 10 }, prose, ['sent_mean']).off_axes[0].dir, 'low')
+})

@@ -13,12 +13,25 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { flag, readJson, requireRunId, selectIn, serviceDb } from '../textbook/_bank.mjs'
 import { urlBlock } from './_seed.mjs'
-import { draftProblem, holdingRow, htmlToText, similaritySummary, sourceIdOf, wordCount } from './_seed-rewrite.mjs'
+import { BANDS_KEY, bandFit, draftProblem, holdingRow, htmlToText, similaritySummary, sourceIdOf, wordCount } from './_seed-rewrite.mjs'
 import { checkSimilarity } from '../../apps/web/src/lib/factory/source-slots/similarity.ts'
+
+// 띠 측정(보고만 · 거르지 않음) — 작업 G 의 측정기(census-band-features · BANDS.json 을 만든 같은 자)를 고치지 않고 불러 쓴다.
+//   G 폴더가 없거나 불러오기에 실패하면 측정을 건너뛰고 band_measure: unavailable 로 찍는다(적재 판단에는 쓰지 않으므로 멈추지 않는다).
+const G_CENSUS = process.env.G_CENSUS_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census'
+let measure = null
+try {
+  const F = await import(pathToFileURL(path.join(G_CENSUS, 'tools/census-band-features.mjs')).href)
+  const ctx = await F.prepare()
+  const bands = JSON.parse(fs.readFileSync(path.join(G_CENSUS, 'out/exam-band/BANDS.json'), 'utf8')).bands
+  measure = { features: (t) => F.features(t, ctx), prose: (band) => bands[BANDS_KEY[band]]?.prose ?? null }
+} catch (e) {
+  console.error(`띠 측정기 불러오기 실패 — 측정 없이 진행: ${e.message}`)
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const run = requireRunId()
@@ -139,10 +152,21 @@ if (COMMIT && fresh.length) {
   }
 }
 const sims = fresh.map((x) => similaritySummary(x.sim))
+// 글마다 축별 측정값 · 목표 띠(자리의 band) 범위 안/밖 — 유사도를 통과한 글(passed · 이미 보유 포함)만 잰다.
+const bandReport = measure ? passed.map((x) => {
+  const m = measure.features(String(x.draft.content))
+  const fit = bandFit(m, measure.prose(x.spec.band))
+  return { card_id: x.card.id, band: x.spec.band, band_fit: fit.band_fit, off: fit.off_axes, off_axes: fit.off_axes.map((o) => `${o.axis} ${o.value} ${o.dir}(${o.fit} · p25–75 ${o.range_p25_p75.join('–')})`),
+    measured: Object.fromEntries(['sent_mean', 'vl_avg', 'hard_ratio', 'clauses_per_sent', 'passive_per_sent', 'abstract_ratio', 'concepts_per_sent'].map((k) => [k, typeof m[k] === 'number' ? Math.round(m[k] * 1000) / 1000 : null])) }
+}) : null
+const bandSummary = bandReport ? bandReport.reduce((o, r) => ((o[r.band_fit] = (o[r.band_fit] ?? 0) + 1), o), {}) : 'unavailable'
+const offCount = bandReport ? bandReport.flatMap((r) => r.off.map((o) => `${o.axis} ${o.dir}`)).reduce((o, k) => ((o[k] = (o[k] ?? 0) + 1), o), {}) : null
+if (bandReport) for (const r of bandReport) delete r.off
 // 기준 바로 아래(6낱말 이상) 겹침 — 새 글(우리 글) 쪽 구간만 보인다(원문은 보이지 않는다). 일반 구인지 고유명인지 사람이 본다.
 const nearRuns = fresh.flatMap((x) => x.sim.runs.filter((r) => r.words >= 6).map((r) => ({ card_id: x.card.id, words: r.words, draft_span: String(x.draft.content).slice(r.start, r.end) })))
 console.log(JSON.stringify({
   run, commit: COMMIT, drafts, passed: passed.length, to_insert: fresh.length, inserted, batch: batchId, skipped, similarity_reasons: reasons,
-  max_longest_run: sims.reduce((a, s) => Math.max(a, s.longest_run), 0), max_covered: sims.reduce((a, s) => Math.max(a, s.covered), 0), near_runs: nearRuns,
+  max_longest_run: sims.reduce((a, s) => Math.max(a, s.longest_run), 0), max_covered: sims.reduce((a, s) => Math.max(a, s.covered), 0), near_runs: nearRuns, band_measure: bandSummary, band_off_axes: offCount,
 }))
 if (COMMIT && fresh.length) console.log('이어서: scripts/acp/reprocess.mjs --missing-vocab --commit (어휘 · 밴드) → 원장 · 띠 적재 길로 보유 셈에 넣는다.')
+if (bandReport) for (const r of bandReport) console.log(JSON.stringify(r))
