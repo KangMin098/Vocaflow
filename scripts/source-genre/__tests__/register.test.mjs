@@ -32,3 +32,14 @@ test('판정 줄 검사 — 해시 일치만', () => {
   assert.equal(registerRowProblem(row, want, new Map([['s1', H2]])), 'hash_changed')
   assert.equal(registerRowProblem(row, want, new Map()), 'span_gone')
 })
+
+test('재판정 반영 — 다르면 교체 · 같으면 run 만 · 해시 바뀌면 건너뜀', async () => {
+  const { rejudgePatch } = await import('../_register.mjs')
+  const now = { span_id: 's1', span_content_sha256: H, register: 'essay', reason_ko: '옛 근거', run_id: 'genre-order-x' }
+  const j = { item_id: 's1', register: 'academic', reason_ko: ' 비인칭 설명 ' }
+  assert.deepEqual(rejudgePatch(now, j, H, 'rj'), { kind: 'changed', patch: { register: 'academic', reason_ko: '[이전 essay] 비인칭 설명', run_id: 'rj' } })
+  assert.deepEqual(rejudgePatch(now, { ...j, register: 'essay' }, H, 'rj'), { kind: 'same', patch: { run_id: 'rj' } })
+  assert.deepEqual(rejudgePatch(now, j, H2, 'rj'), { skip: 'row_hash_changed' })
+  assert.deepEqual(rejudgePatch({ ...now, run_id: 'rj' }, j, H, 'rj'), { skip: 'already_rejudged' })
+  assert.deepEqual(rejudgePatch(undefined, j, H, 'rj'), { skip: 'row_gone' })
+})
