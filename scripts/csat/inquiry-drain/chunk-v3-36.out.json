@@ -3416,7 +3416,7 @@
     },
     {
       "id": "M2506#30",
-      "analysis_version": 8,
+      "analysis_version": 10,
       "status": "ok",
       "distractors": [
         {
@@ -3470,7 +3470,7 @@
           "polarity": "negative",
           "conditions": [
             "양보(This is not to say)·대조(but instead·Alternatively) 표지가 정한 방향을 확인한다",
-            "7번 문장이 5~6번 문장의 요약으로 같은 방향인지 확인한다"
+            "모든 밑줄 자리에서 낱말이 같은 단락의 앞뒤 요약·부연 문장과 같은 방향인지 같은 기준으로 확인한다"
           ],
           "reading_scope": "1~8번 문장 전체"
         },

@@ -1,0 +1,174 @@
+{
+ "reviewer": "rv-v3p-carry-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2022#20~M2609#20",
+   "verdict": "pass",
+   "content_hash": "7f36a48ca755783b",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-14 의 pass(cc80f4a169177201) 승계"
+  },
+  {
+   "pair_id": "2022#20~M2706#20",
+   "verdict": "pass",
+   "content_hash": "40e4add4dafc1b13",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-14 의 pass(c22b063d72bd428e) 승계"
+  },
+  {
+   "pair_id": "2025#20~M2609#20",
+   "verdict": "pass",
+   "content_hash": "4b50a56c65c8251d",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-18 의 pass(68f7a9be62a72e86) 승계"
+  },
+  {
+   "pair_id": "2025#20~M2706#20",
+   "verdict": "pass",
+   "content_hash": "ac86921a2f4489cd",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-18 의 pass(a85bd0a3cc8c1154) 승계"
+  },
+  {
+   "pair_id": "2026#20~M2609#20",
+   "verdict": "pass",
+   "content_hash": "f5e90015d37e2d9c",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-19 의 pass(d404675e8f4882e5) 승계"
+  },
+  {
+   "pair_id": "2026#20~M2706#20",
+   "verdict": "pass",
+   "content_hash": "a1622bea88cac3eb",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-19 의 pass(00ac944a407af1bc) 승계"
+  },
+  {
+   "pair_id": "M2606#20~M2609#20",
+   "verdict": "pass",
+   "content_hash": "40561436e45a2c78",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-39 의 pass(77199b90aa9beab7) 승계"
+  },
+  {
+   "pair_id": "M2606#20~M2706#20",
+   "verdict": "pass",
+   "content_hash": "baf03ef8cb172762",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-39 의 pass(5f37ce2683eb3905) 승계"
+  },
+  {
+   "pair_id": "2015#30~2018#29",
+   "verdict": "pass",
+   "content_hash": "42cc47e85817a837",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-55 의 pass(2f01ea0b1e9c6259) 승계"
+  },
+  {
+   "pair_id": "2016#29~2018#29",
+   "verdict": "pass",
+   "content_hash": "a41f7e8c954b5f3e",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-55 의 pass(4fe825e3efe93150) 승계"
+  },
+  {
+   "pair_id": "2017#29~2018#29",
+   "verdict": "pass",
+   "content_hash": "67b39564909b7fb5",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-55 의 pass(ee298beebe26927c) 승계"
+  },
+  {
+   "pair_id": "2020#30~M2506#30",
+   "verdict": "pass",
+   "content_hash": "79873cfc7a71f784",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-fix5-20261122 의 pass(bbc60ab1857fe015) 승계"
+  },
+  {
+   "pair_id": "2018#29~2026#30",
+   "verdict": "pass",
+   "content_hash": "09fcc873440fd987",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-fix5-20261122 의 pass(26c4dfbfe18d3f01) 승계"
+  },
+  {
+   "pair_id": "2018#29~M1809#29",
+   "verdict": "pass",
+   "content_hash": "9639f389c65d9e08",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-57 의 pass(a99ef8bc364aa356) 승계"
+  },
+  {
+   "pair_id": "2018#29~M2006#30",
+   "verdict": "pass",
+   "content_hash": "875fe6e3b0e26276",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-fix5-20261122 의 pass(739f1f1550b8d252) 승계"
+  },
+  {
+   "pair_id": "M2106#30~M2209#30",
+   "verdict": "pass",
+   "content_hash": "ad0c275c832d0216",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-58 의 pass(4c6af6d2f9af3436) 승계"
+  },
+  {
+   "pair_id": "2015#30~M2209#30",
+   "verdict": "pass",
+   "content_hash": "b9dc67864ba7ca4e",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-58 의 pass(c1451dffee4a40d2) 승계"
+  },
+  {
+   "pair_id": "2014A#28~M2209#30",
+   "verdict": "pass",
+   "content_hash": "e6d0cf1333abaf16",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-58 의 pass(04da41629a19d0fe) 승계"
+  },
+  {
+   "pair_id": "2018#29~M2209#30",
+   "verdict": "pass",
+   "content_hash": "5944088ad8017652",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-59 의 pass(a4fd71a8ff7ae3b5) 승계"
+  },
+  {
+   "pair_id": "2015#30~M2506#30",
+   "verdict": "pass",
+   "content_hash": "002d3afe8845f9f9",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-59 의 pass(301382f07edd8cb9) 승계"
+  },
+  {
+   "pair_id": "2021#30~M2506#30",
+   "verdict": "pass",
+   "content_hash": "451c3627b042a01f",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-59 의 pass(430feefb31ca4fe6) 승계"
+  },
+  {
+   "pair_id": "M2006#30~M2506#30",
+   "verdict": "pass",
+   "content_hash": "002543028853b685",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-59 의 pass(3e7388968481d9ce) 승계"
+  },
+  {
+   "pair_id": "M2506#30~M2609#30",
+   "verdict": "pass",
+   "content_hash": "6d4347dd69c95985",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-60 의 pass(31a7143986f79b35) 승계"
+  },
+  {
+   "pair_id": "2018#29~M2706#30",
+   "verdict": "pass",
+   "content_hash": "427f8d794eaae9d2",
+   "criteria": "pair-v1.0",
+   "why": "쌍 대응 · 서술 동일 · 한쪽 탐구 레코드 고침(독립 재검수 통과)으로 inquiry_hash 만 바뀜 · rv-v3p-60 의 pass(8bec854956bdb8e6) 승계"
+  }
+ ]
+}
