@@ -1,0 +1,115 @@
+{
+  "reviewer": "rv-v3p-75-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014B#31~2018#34",
+      "verdict": "revise",
+      "content_hash": "c68572a75bce0d6b",
+      "codes": [
+        "P1"
+      ],
+      "why": "2014B#31③은 other 의 수식 대상 오결속, 2018#34①은 닮음 방향 반전이라 같은 요구 조건으로 대응하지 않는다(「바꿔 썼다」는 함정 이름만 같다). 같은 종류의 오류를 가진 선지로 바꾸거나 not_applicable."
+    },
+    {
+      "pair_id": "2018#34~2022#34",
+      "verdict": "pass",
+      "content_hash": "6016b4d4d438e191",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2014B#33~2018#34",
+      "verdict": "pass",
+      "content_hash": "02d5c18dfd01c255",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2019#31~M2706#32",
+      "verdict": "pass",
+      "content_hash": "59ebd1e46055348e",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2019#31~M2206#33",
+      "verdict": "pass",
+      "content_hash": "654d9c4ecb513347",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2019#31~2021#34",
+      "verdict": "pass",
+      "content_hash": "2dc57b611cb73189",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2019#31~M2606#31",
+      "verdict": "pass",
+      "content_hash": "1aba32f3b652cfd3",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2019#34~M2506#33",
+      "verdict": "pass",
+      "content_hash": "2366ad3557cb2f2d",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2019#34~M2506#32",
+      "verdict": "revise",
+      "content_hash": "234dc94f1f27390d",
+      "codes": [
+        "P1"
+      ],
+      "why": "2019#34④(연결 부정)와 M2506#32④(결말 경고와 반대)는 「문장과 반대」라는 일반 표지만 같고 무엇이 반대인지(연결 관계 / 결과의 성패)가 다르다. 2019#34④는 2019#34~M2506#33 에서 이미 연결 부정 대비로 쓰였다. not_applicable 로 돌리거나 같은 축의 선지로 대응을 다시 잡는다."
+    },
+    {
+      "pair_id": "2019#34~2021#33",
+      "verdict": "pass",
+      "content_hash": "24ac0a223f07165c",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2019#34~M2406#31",
+      "verdict": "pass",
+      "content_hash": "21fe1c8c19c03d9c",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2020#32~2026#31",
+      "verdict": "pass",
+      "content_hash": "7a60c3015217ab34",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2020#32~M2209#33",
+      "verdict": "pass",
+      "content_hash": "6d10e1b256cc082a",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2020#32~2024#32",
+      "verdict": "pass",
+      "content_hash": "cabd310788cb9064",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2020#32~M2106#33",
+      "verdict": "pass",
+      "content_hash": "8d8032450e45a5b9",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    }
+  ]
+}

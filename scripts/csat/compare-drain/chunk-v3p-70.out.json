@@ -1,0 +1,400 @@
+{
+ "chunk": "v3p-70",
+ "writer_run": "wr-v3p-70-20261122",
+ "pairs": [
+  {
+   "pair_id": "2014A#45~2016#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2014A#45",
+    "units_hash": "cba903058b214f97",
+    "inquiry_hash": "c89a609a0416b3f1"
+   },
+   "right": {
+    "id": "2016#45",
+    "units_hash": "9dffb550d31cb53c",
+    "inquiry_hash": "d932065a2a414ba2"
+   }
+  },
+  {
+   "pair_id": "2014A#45~2022#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2014A#45",
+    "units_hash": "cba903058b214f97",
+    "inquiry_hash": "c89a609a0416b3f1"
+   },
+   "right": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   }
+  },
+  {
+   "pair_id": "2014A#45~M2509#45",
+   "status": "ok",
+   "kind": "contrast",
+   "left": {
+    "id": "2014A#45",
+    "units_hash": "cba903058b214f97",
+    "inquiry_hash": "c89a609a0416b3f1"
+   },
+   "right": {
+    "id": "M2509#45",
+    "units_hash": "8fe5b84688a1a6ac",
+    "inquiry_hash": "b636d822fb221a34"
+   },
+   "focus": "지문의 부정 표현을 선지가 유지하면 일치이고 빼 버리면 반대 진술이 되는 대비",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 선지는 never 의 부정을 그대로 옮겨 일치이고, 오른쪽 선지는 not 을 뺀 긍정문이라 반대가 된다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "선지가 지문의 부정(never / not)을 유지했는가: 왼쪽 선지는 유지해 지문과 맞고, 오른쪽 선지는 부정을 빼서 지문과 어긋난다",
+     "left_sentences": [
+      3
+     ],
+     "right_sentences": [
+      30
+     ]
+    }
+   ],
+   "principle": {
+    "level": "bounded",
+    "statement": "인물 일치 문항에서 지문에 부정어가 있는 문장은 선지가 그 부정을 유지했는지로 일치 여부를 가른다",
+    "when_applies": [
+     "지문 문장에 never·not 같은 부정이 있고 선지가 그 내용을 다시 서술하는 경우"
+    ],
+    "when_not": [
+     "부정어가 없는 문장을 바꿔 쓴 선지"
+    ]
+   },
+   "limitation": "이 두 사례에 한정된다. 왼쪽은 부정 범위가 in school 로 한정되는 문장이고 오른쪽은 대사 안의 부정이라는 차이는 비교하지 않는다."
+  },
+  {
+   "pair_id": "2014B#45~2015#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2014B#45",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "cacd256ead2d3787"
+   },
+   "right": {
+    "id": "2015#45",
+    "units_hash": "44941cb8f248a86a",
+    "inquiry_hash": "b11cc77d27f6ac93"
+   },
+   "focus": "지문에 있는 사실의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       25
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문은 변화를 알아차렸다고 하고 선지는 알아차리지 못했다고 부정으로 뒤집는다 / 지문은 80퍼센트가 합격했다고 하고 선지는 불합격으로 뒤집는다"
+    }
+   ],
+   "shared_conditions": [
+    "지문이 서술한 사실을 선지가 정반대 극성으로 바꿔 놓았다",
+    "나머지 선지는 지문 문장과 그대로 대응해 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": {
+    "level": "bounded",
+    "statement": "일치하지 않는 것을 고르는 문항에서 지문 사실과 극성이 반대인 선지가 정답이 된다",
+    "when_applies": [
+     "지문이 사실을 직접 서술하고 선지가 그 사실의 반대를 말하는 경우"
+    ],
+    "when_not": [
+     "지문에 해당 사실이 없어 반대 여부를 따질 수 없는 선지"
+    ]
+   },
+   "limitation": "왼쪽은 부정어를 더해, 오른쪽은 반의어로 극성을 바꾼다는 표지 차이가 있다. 두 선지 모두 같은 규칙(극성 반대)으로 지워진다."
+  },
+  {
+   "pair_id": "2015#45~M2509#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2015#45",
+    "units_hash": "44941cb8f248a86a",
+    "inquiry_hash": "b11cc77d27f6ac93"
+   },
+   "right": {
+    "id": "M2509#45",
+    "units_hash": "8fe5b84688a1a6ac",
+    "inquiry_hash": "b636d822fb221a34"
+   },
+   "focus": "지문 서술의 극성을 선지가 반대로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문의 합격을 선지가 불합격으로, 지문의 not an expert 를 선지가 전문가라고 말했다로 각각 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 극성을 정반대로 바꿔 놓았다",
+    "다른 선지는 지문 문장과 그대로 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 반의어 교체, 오른쪽은 부정어 제거로 표지가 다르다. 같은 규칙으로 지워지는 두 오답이라는 점만 비교한다."
+  },
+  {
+   "pair_id": "2015#45~2017#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2015#45",
+    "units_hash": "44941cb8f248a86a",
+    "inquiry_hash": "b11cc77d27f6ac93"
+   },
+   "right": {
+    "id": "2017#45",
+    "units_hash": "21eacc446f42d377",
+    "inquiry_hash": "d125ef3210efb143"
+   },
+   "focus": "지문의 행동·결과를 선지가 반대 행동·결과로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       16,
+       19
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "지문의 합격을 선지가 불합격으로, 지문의 연민을 느끼고 연주하러 나감을 선지가 외면했다로 각각 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 나온 결과·태도의 정반대를 말한다",
+    "나머지 선지는 지문 문장과 일치한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 시험 결과의 반의어, 오른쪽은 태도 동사(외면)의 반대라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다."
+  },
+  {
+   "pair_id": "2015#45~2018#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2015#45",
+    "units_hash": "44941cb8f248a86a",
+    "inquiry_hash": "b11cc77d27f6ac93"
+   },
+   "right": {
+    "id": "2018#45",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "c744895237937123"
+   },
+   "focus": "지문의 사실을 선지가 반대 행위로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       19,
+       20
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "지문의 합격을 선지가 불합격으로, 지문에서 직접 알린 일을 선지가 숨겼다로 각각 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 직접 서술된 일의 반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 결과의 반의어, 오른쪽은 행위(알림→숨김)의 반대라는 차이가 있다. 같은 규칙으로 지워지는 두 오답이라는 점만 비교한다."
+  },
+  {
+   "pair_id": "2018#45~2021#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2018#45",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "c744895237937123"
+   },
+   "right": {
+    "id": "2021#45",
+    "units_hash": "483ba8d92d2f0e78",
+    "inquiry_hash": "c9812c63ab531a47"
+   }
+  },
+  {
+   "pair_id": "2019#45~2021#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2019#45",
+    "units_hash": "09add15228dfc301",
+    "inquiry_hash": "f05a1863f00c9fd7"
+   },
+   "right": {
+    "id": "2021#45",
+    "units_hash": "483ba8d92d2f0e78",
+    "inquiry_hash": "c9812c63ab531a47"
+   }
+  },
+  {
+   "pair_id": "2019#45~2023#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2019#45",
+    "units_hash": "09add15228dfc301",
+    "inquiry_hash": "f05a1863f00c9fd7"
+   },
+   "right": {
+    "id": "2023#45",
+    "units_hash": "136ea563470f2d3c",
+    "inquiry_hash": "af8566e5d44ab1fe"
+   }
+  },
+  {
+   "pair_id": "2016#45~2023#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2016#45",
+    "units_hash": "9dffb550d31cb53c",
+    "inquiry_hash": "d932065a2a414ba2"
+   },
+   "right": {
+    "id": "2023#45",
+    "units_hash": "136ea563470f2d3c",
+    "inquiry_hash": "af8566e5d44ab1fe"
+   }
+  },
+  {
+   "pair_id": "2022#45~2023#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   },
+   "right": {
+    "id": "2023#45",
+    "units_hash": "136ea563470f2d3c",
+    "inquiry_hash": "af8566e5d44ab1fe"
+   }
+  },
+  {
+   "pair_id": "2014B#45~2023#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2014B#45",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "cacd256ead2d3787"
+   },
+   "right": {
+    "id": "2023#45",
+    "units_hash": "136ea563470f2d3c",
+    "inquiry_hash": "af8566e5d44ab1fe"
+   }
+  },
+  {
+   "pair_id": "2022#45~2024#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   },
+   "right": {
+    "id": "2024#45",
+    "units_hash": "7ac82772b89e7f5b",
+    "inquiry_hash": "69c7834b6721dfc3"
+   }
+  },
+  {
+   "pair_id": "2020#45~2024#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답·오답이 서로 다른 종류의 단서(행위 방향·한정절·방문자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2020#45",
+    "units_hash": "09d18116577c2306",
+    "inquiry_hash": "dbe087fa21f3b291"
+   },
+   "right": {
+    "id": "2024#45",
+    "units_hash": "7ac82772b89e7f5b",
+    "inquiry_hash": "69c7834b6721dfc3"
+   }
+  }
+ ]
+}

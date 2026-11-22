@@ -1,0 +1,379 @@
+{
+ "chunk": "v3p-73",
+ "writer_run": "wr-v3p-73-20261122",
+ "pairs": [
+  {
+   "pair_id": "2022#45~M2306#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   },
+   "right": {
+    "id": "M2306#45",
+    "units_hash": "96f38596651b3390",
+    "inquiry_hash": "9cafef83416d4f56"
+   }
+  },
+  {
+   "pair_id": "2017#45~M2306#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2017#45",
+    "units_hash": "21eacc446f42d377",
+    "inquiry_hash": "d125ef3210efb143"
+   },
+   "right": {
+    "id": "M2306#45",
+    "units_hash": "96f38596651b3390",
+    "inquiry_hash": "9cafef83416d4f56"
+   }
+  },
+  {
+   "pair_id": "2016#45~M2309#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2016#45",
+    "units_hash": "9dffb550d31cb53c",
+    "inquiry_hash": "d932065a2a414ba2"
+   },
+   "right": {
+    "id": "M2309#45",
+    "units_hash": "83f6b11c9466abee",
+    "inquiry_hash": "b8d4af633dee113e"
+   }
+  },
+  {
+   "pair_id": "2026#45~M2309#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2026#45",
+    "units_hash": "ac4a9343a8650153",
+    "inquiry_hash": "9bf87919d5014797"
+   },
+   "right": {
+    "id": "M2309#45",
+    "units_hash": "83f6b11c9466abee",
+    "inquiry_hash": "b8d4af633dee113e"
+   },
+   "focus": "선지가 지문에 적힌 시점·순서를 거꾸로 말해 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       26,
+       27,
+       32
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       19,
+       20
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "지문에서 처음 반응은 거절이고 동의는 설득 뒤였는데 선지는 처음부터 환영했다고 하고, 지문은 점심 뒤에 기차를 타자고 했는데 선지는 점심 전이라고 한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 있는 시간적 순서를 반대로 말한다",
+    "나머지 선지는 지문 문장과 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 처음 반응과 이후 반응의 순서를 따라 읽어야 하고 오른쪽은 after 라는 표지가 직접 나온다. 순서 정보를 대조한다는 점만 같다."
+  },
+  {
+   "pair_id": "2014B#45~M2309#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2014B#45",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "cacd256ead2d3787"
+   },
+   "right": {
+    "id": "M2309#45",
+    "units_hash": "83f6b11c9466abee",
+    "inquiry_hash": "b8d4af633dee113e"
+   }
+  },
+  {
+   "pair_id": "2018#45~M2309#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2018#45",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "c744895237937123"
+   },
+   "right": {
+    "id": "M2309#45",
+    "units_hash": "83f6b11c9466abee",
+    "inquiry_hash": "b8d4af633dee113e"
+   }
+  },
+  {
+   "pair_id": "2022#45~M2406#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   },
+   "right": {
+    "id": "M2406#45",
+    "units_hash": "8bbe418c3baa52c0",
+    "inquiry_hash": "492694ec5602d19e"
+   },
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 지문에서 요거트 스무디를 샀다는 일을 선지는 팔지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 긍정 서술을 부정으로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "오른쪽은 품절된 것이 다른 메뉴(딸기 스무디)라는 혼동 요소가 있고 왼쪽에는 없다. 부정 삽입이라는 같은 규칙으로 지워진다는 점만 비교한다."
+  },
+  {
+   "pair_id": "2018#45~M2406#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2018#45",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "c744895237937123"
+   },
+   "right": {
+    "id": "M2406#45",
+    "units_hash": "8bbe418c3baa52c0",
+    "inquiry_hash": "492694ec5602d19e"
+   }
+  },
+  {
+   "pair_id": "2014B#45~M2406#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2014B#45",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "cacd256ead2d3787"
+   },
+   "right": {
+    "id": "M2406#45",
+    "units_hash": "8bbe418c3baa52c0",
+    "inquiry_hash": "492694ec5602d19e"
+   },
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       25,
+       28
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 변화를 알아차렸다는 일을 선지는 알아차리지 못했다로, 요거트 스무디를 샀다는 일을 선지는 팔지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 긍정 서술을 부정으로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "오른쪽에는 품절된 다른 메뉴가 나오는 혼동 요소가 있다. 이 비교는 부정 삽입이라는 같은 규칙만 다룬다."
+  },
+  {
+   "pair_id": "2026#45~M2406#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2026#45",
+    "units_hash": "ac4a9343a8650153",
+    "inquiry_hash": "9bf87919d5014797"
+   },
+   "right": {
+    "id": "M2406#45",
+    "units_hash": "8bbe418c3baa52c0",
+    "inquiry_hash": "492694ec5602d19e"
+   }
+  },
+  {
+   "pair_id": "2022#45~M2409#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   },
+   "right": {
+    "id": "M2409#45",
+    "units_hash": "066b27d4ab7cd178",
+    "inquiry_hash": "8e0a97143cbb6d13"
+   },
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 바람이 거세게 불었다는 일을 선지는 잦아들었다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 부정어 삽입, 오른쪽은 반의 표현 교체라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다."
+  },
+  {
+   "pair_id": "2026#45~M2409#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2026#45",
+    "units_hash": "ac4a9343a8650153",
+    "inquiry_hash": "9bf87919d5014797"
+   },
+   "right": {
+    "id": "M2409#45",
+    "units_hash": "066b27d4ab7cd178",
+    "inquiry_hash": "8e0a97143cbb6d13"
+   }
+  },
+  {
+   "pair_id": "M2409#45~M2509#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2409#45",
+    "units_hash": "066b27d4ab7cd178",
+    "inquiry_hash": "8e0a97143cbb6d13"
+   },
+   "right": {
+    "id": "M2509#45",
+    "units_hash": "8fe5b84688a1a6ac",
+    "inquiry_hash": "b636d822fb221a34"
+   },
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문에서 바람이 거세게 불었다는 일을 선지는 잦아들었다로, not a plant expert 를 선지는 전문가라고 말했다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 반의 표현 교체, 오른쪽은 부정어 제거라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다."
+  },
+  {
+   "pair_id": "2014B#45~M2506#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2014B#45",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "cacd256ead2d3787"
+   },
+   "right": {
+    "id": "M2506#45",
+    "units_hash": "57b4a037c0f192ad",
+    "inquiry_hash": "e09369fc8118c598"
+   }
+  },
+  {
+   "pair_id": "2017#45~M2506#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(시점 전후, 색상 교체, 한정절의 바람, 반의 행위 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2017#45",
+    "units_hash": "21eacc446f42d377",
+    "inquiry_hash": "d125ef3210efb143"
+   },
+   "right": {
+    "id": "M2506#45",
+    "units_hash": "57b4a037c0f192ad",
+    "inquiry_hash": "e09369fc8118c598"
+   }
+  }
+ ]
+}

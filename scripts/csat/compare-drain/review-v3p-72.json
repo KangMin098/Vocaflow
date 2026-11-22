@@ -1,0 +1,113 @@
+{
+ "reviewer": "rv-v3p-72-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2020#45~M2106#45",
+   "verdict": "revise",
+   "content_hash": "5709f44c9ab203b8",
+   "codes": [
+    "P6"
+   ],
+   "why": "2020 ③은 13번 대사 Giving up is not in my vocabulary 의 부정을 뒤집어 「그만두겠다고 말했다」로 만든 극성 반대이고, M2106 ②는 15번 light and full of joy 를 「무거웠다」로 뒤집은 극성 반대다. 작성자가 M2106~M2509 등에 적용한 같은 규칙(극성 반대)으로 대응이 성립하므로 ok · same_structure 로 2020 s13 ③ ↔ M2106 s15 ② 를 대응시키고, limitation 에 2020 은 4번 문장의 은퇴 생각이 함정 근거로 섞인다는 점을 적는다."
+  },
+  {
+   "pair_id": "2020#45~M2109#45",
+   "verdict": "pass",
+   "content_hash": "bf72c67686dd4e40",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2026#45~M2109#45",
+   "verdict": "pass",
+   "content_hash": "0a6c22db26482457",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2014B#45~M2109#45",
+   "verdict": "pass",
+   "content_hash": "8ea0be31c7f237fe",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2018#45~M2109#45",
+   "verdict": "pass",
+   "content_hash": "f34c880c33ca90ca",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2022#45~M2206#45",
+   "verdict": "pass",
+   "content_hash": "89b464e6018e06ab",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2019#45~M2206#45",
+   "verdict": "pass",
+   "content_hash": "735bce521d564d7b",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "M2206#45~M2509#45",
+   "verdict": "pass",
+   "content_hash": "03b79b98638c1794",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2017#45~M2206#45",
+   "verdict": "pass",
+   "content_hash": "defbe3a4bacbd0b8",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2022#45~M2209#45",
+   "verdict": "pass",
+   "content_hash": "0e0712829c4e5826",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "M2209#45~M2509#45",
+   "verdict": "pass",
+   "content_hash": "f30133c3c7c2e678",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2014B#45~M2209#45",
+   "verdict": "pass",
+   "content_hash": "724762318443c583",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2019#45~M2209#45",
+   "verdict": "pass",
+   "content_hash": "2a931679601f3a91",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2019#45~M2306#45",
+   "verdict": "pass",
+   "content_hash": "c2c135a4666c8851",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "M2306#45~M2509#45",
+   "verdict": "pass",
+   "content_hash": "ffbe20214f1fedf6",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  }
+ ]
+}

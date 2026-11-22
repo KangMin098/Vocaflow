@@ -1,0 +1,73 @@
+{
+  "reviewer": "rv-v3p-77-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014B#35~2024#34",
+      "verdict": "pass",
+      "content_hash": "df1ee57f06753475",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2017#31~2025#32",
+      "verdict": "pass",
+      "content_hash": "92f0a7c552143b64",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2025#32~M2309#31",
+      "verdict": "pass",
+      "content_hash": "840d3326fe68ab9f",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2014B#32~2025#32",
+      "verdict": "revise",
+      "content_hash": "7c968a3211b75ad7",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응은 성립하지만 둘째 대응의 2025#32④(이해를 넓힌다)는 두 대상의 역할을 맞바꾼 선지가 아니라 해방 대신 이해라는 다른 축을 넣은 선지다. 둘째 대응을 빼거나 실제 역할 뒤바뀜 선지로 바꾼다."
+    },
+    {
+      "pair_id": "2025#32~M2306#33",
+      "verdict": "revise",
+      "content_hash": "0317669318dda7b0",
+      "codes": [
+        "P6"
+      ],
+      "why": "NA 사유와 달리 양쪽 모두 방향 반대 오답(2025#32①: 해방과 반대 / M2306#33①: 5번 문장의 실제 원천과 반대)과 주체 뒤바뀜 오답(2025#32③ / M2306#33③)을 함께 가진다. 실제 대응이 성립하므로 ok 로 쓰고 매핑을 채운다."
+    },
+    {
+      "pair_id": "2026#33~M1809#33",
+      "verdict": "pass",
+      "content_hash": "f6b499132915d2b8",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2016#32~2026#33",
+      "verdict": "pass",
+      "content_hash": "f154a6c9c2cb4fd9",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2026#33~M2109#31",
+      "verdict": "pass",
+      "content_hash": "b51431d2b373e447",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2014B#33~2026#33",
+      "verdict": "pass",
+      "content_hash": "6b8d68d3e9ecb0e3",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    }
+  ]
+}
