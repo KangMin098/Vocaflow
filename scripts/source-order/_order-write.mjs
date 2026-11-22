@@ -35,11 +35,11 @@ export function typeRules(kind, level) {
     kind,
     words: [lo, hi],
     sentences: 10,
-    shape: 'one sentence k (3..10) is lifted out as the given sentence · five gaps sit before original sentences (11 = end) · the true gap = before k+1',
+    shape: 'one sentence k = assigned_answer + 1 (2..6) is lifted out as the given sentence · the bank puts gap p right after sentence p of the remaining text (p = 1..5) · the true gap = p = k-1',
     requirement: [
       `Write one original paragraph of ${lo}-${hi} words and exactly 10 sentences, in true order.`,
-      'One sentence k (3 to 10) will be lifted out as the given sentence; record insert_plan.given_sentence = k.',
-      'insert_plan.gaps = five ascending original sentence numbers (each 3..11, 11 = after the last sentence, never k itself) where the circled gaps sit before sentence n; the true gap is k+1 and must be gap number assigned_answer (1-based); insert_plan.answer = assigned_answer.',
+      'Sentence k = assigned_answer + 1 (so 2 to 6) will be lifted out as the given sentence; record insert_plan.given_sentence = k.',
+      'insert_plan.gaps = bankInsertGaps(k): the five original sentence numbers that the bank gaps sit before (gap p is after sentence p of the text without sentence k); insert_plan.answer = assigned_answer. Both neighbour gaps of the answer must break when the sentence is put there (quote the breaking words in target_evidence).',
       'The given sentence must contain exactly one backward cue (a referring word or connector; record insert_plan.cue.word) whose referent is in sentence k-1 only (insert_plan.cue.refers_to = k-1), and sentence k+1 must contain a forward link that needs the given sentence (insert_plan.forward.word inside sentence k+1; if k = 10 use an empty string).',
       'Without the given sentence there must be a visible break between k-1 and k+1 (a jump in logic or a reference with no antecedent); at every other gap the text must flow so the sentence cannot fit there.',
       'Do not echo a noun from sentence k-1 as a X then that X in the given sentence (surface-repetition giveaway); the pronoun or demonstrative of the given sentence must have only ONE possible antecedent in the whole text.',
@@ -189,20 +189,23 @@ export function orderPlanErrors(plan, answer) {
   return e
 }
 
-/** 넣기 설계 검사 — 주어진 문장 k · 다섯 자리 · 정답 자리 = k+1 · 뒤 단서는 k 에 · 앞 연결은 k+1 에. */
+/**
+ * 은행 넣기 자리 — 주어진 문장 k 를 뺀 글에서 자리 p(1..5)는 p번 문장 바로 뒤.
+ * 원문 문장 번호로 「그 앞에 자리가 놓이는 문장」 다섯을 돌려준다(정답 p = k-1 ↔ k+1 앞).
+ */
+export function bankInsertGaps(k) {
+  return [1, 2, 3, 4, 5].map((p) => (p + 1 < k ? p + 1 : p + 2))
+}
+
+/** 넣기 설계 검사 — 주어진 문장 k = 정답+1(2..6) · 자리는 은행 자리 · 뒤 단서는 k 에 · 앞 연결은 k+1 에. */
 export function insertPlanErrors(plan, answer, sents) {
   const e = []
   if (!plan) return ['insert_plan 없음']
   const k = plan.given_sentence
-  if (!Number.isInteger(k) || k < 3 || k > 10) e.push('given_sentence 는 3..10')
+  if (!Number.isInteger(k) || k < 2 || k > 6) e.push('given_sentence 는 2..6(은행 정답 1..5)')
+  else if (k - 1 !== answer) e.push(`given_sentence ${k} — 배정 정답 ${answer} 이면 ${answer + 1}`)
   const gaps = plan.gaps
-  if (!Array.isArray(gaps) || gaps.length !== 5 || gaps.some((g) => !Number.isInteger(g) || g < 3 || g > 11) || gaps.some((g, i) => i && g <= gaps[i - 1])) e.push('gaps 는 3..11 오름차순 다섯')
-  else {
-    if (gaps.includes(k)) e.push('주어진 문장 자리(k)는 자리로 쓰지 않는다')
-    const at = gaps.indexOf(k + 1)
-    if (at < 0) e.push('정답 자리(k+1)가 gaps 에 없다')
-    else if (at + 1 !== answer) e.push(`정답 자리 ${at + 1} ≠ 배정 ${answer}`)
-  }
+  if (Number.isInteger(k) && JSON.stringify(gaps) !== JSON.stringify(bankInsertGaps(k))) e.push(`gaps 는 은행 자리 ${bankInsertGaps(k).join(',')}`)
   if (plan.answer !== answer) e.push(`answer ${plan.answer} ≠ 배정 ${answer}`)
   const cue = String(plan.cue?.word ?? '').trim()
   if (!cue) e.push('뒤 단서 없음')
