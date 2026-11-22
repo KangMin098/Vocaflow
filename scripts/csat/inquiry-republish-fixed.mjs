@@ -88,5 +88,11 @@ for (const f of fs.readdirSync(CDIR).filter((x) => /^chunk-v3p-\d+\.out\.json$/.
 console.log(`공개 레코드 ${newHash.size} · 쌍 파일 ${touched.length} · 승계 ${carried.length}${WRITE ? '' : ' (예행 — 쓰지 않음)'}`)
 if (WRITE) {
   fs.writeFileSync(PUB, JSON.stringify(pubDoc, null, 1) + '\n')
-  if (carried.length) fs.writeFileSync(path.join(CDIR, `review-v3p-carry-${STAMP}.json`), JSON.stringify({ reviewer: `rv-v3p-carry-${STAMP}`, criteria: PAIR_CRITERIA_VERSION, verdicts: carried }, null, 1) + '\n')
+  if (carried.length) {
+    // 같은 날 앞선 승계를 덮지 않는다 — 기존 판정에 더한다(같은 쌍 · 같은 해시는 한 번)
+    const cf = path.join(CDIR, `review-v3p-carry-${STAMP}.json`)
+    const prev = fs.existsSync(cf) ? readJson(cf).verdicts : []
+    const seen = new Set(prev.map((v) => `${v.pair_id}|${v.content_hash}`))
+    fs.writeFileSync(cf, JSON.stringify({ reviewer: `rv-v3p-carry-${STAMP}`, criteria: PAIR_CRITERIA_VERSION, verdicts: [...prev, ...carried.filter((v) => !seen.has(`${v.pair_id}|${v.content_hash}`))] }, null, 1) + '\n')
+  }
 }
