@@ -33,7 +33,8 @@ describe('judge-paper-pick', () => {
     const h = html({ paperStatus: 'ready' })
     expect(h).not.toContain('judge-sentence-')
     expect(h).toContain('data-testid="judge-paper-pick"')
-    expect(h).toContain('왼쪽 문제지에서 그 문장을 눌러 고르세요.')
+    expect(h).toContain('문제지에서 그 문장을 눌러 고르세요.')
+    expect(h).not.toContain('왼쪽 문제지')
   })
 
   it('문제지를 여는 중에는 막대 대신 기다림 표시', () => {
