@@ -29,7 +29,10 @@ export function distanceSays(current: number | null, target: number | null, cell
   return `${steps}등급 더 올라가면 돼요${cellsLeft > 0 ? ` · 채울 자리 ${cellsLeft}개` : ''}`
 }
 
-export function GoalHeroV2({ view, goal, next }: { view: GoalReachView; goal: GoalView | null; next: NextStep }) {
+/** 계획을 아직 시작하지 않았을 때 머리의 단추가 바로 「이 계획으로 시작」 을 누른다(N 15:27 — 시작 단추가 계획 표 아래에 묻혀 막다름) */
+export const START_PLAN_SAYS = '추천 계획이 준비됐어요 — 시작하면 이번 주에 풀 꼭지가 바로 아래에 나와요. 고치고 싶으면 아래 계획 표에서 고쳐요.'
+export function GoalHeroV2({ view, goal, next, onStartPlan, busy = false }: { view: GoalReachView; goal: GoalView | null; next: NextStep; onStartPlan?: () => void; busy?: boolean }) {
+  const startHere = next.key === 'save_plan' && onStartPlan !== undefined
   const target = view.gap?.targetGrade ?? goal?.targetGrade ?? null
   const current = view.gap?.currentGrade ?? view.current.grade ?? null
   const cellsLeft = view.gap?.order.length ?? 0
@@ -61,8 +64,9 @@ export function GoalHeroV2({ view, goal, next }: { view: GoalReachView; goal: Go
       </ol>
       <p className="mt-3 font-semibold" data-testid="hero-distance">{reached ? '목표에 닿았어요 — 다음 시험 결과로 한 번 더 확인해요.' : distanceSays(current, target, cellsLeft)}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--bd)] pt-4">
-        <p className="min-w-0 flex-1"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{plainText(next.says)}</span></p>
-        <a href={next.href} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">{next.cta}</a>
+        <p className="min-w-0 flex-1"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{startHere ? START_PLAN_SAYS : plainText(next.says)}</span></p>
+        {startHere ? <button type="button" onClick={onStartPlan} disabled={busy} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50">이 계획으로 시작</button>
+          : <a href={next.href} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">{next.cta}</a>}
       </div>
     </section>
   )
