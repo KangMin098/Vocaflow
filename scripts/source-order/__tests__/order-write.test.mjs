@@ -120,3 +120,9 @@ test('장문 지칭 — 낱말 창 고정 · 문단 넷', () => {
   const errs = articleErrors({ slot_id: slot.slot_id, text: 'One para only.' }, slot)
   assert.ok(errs.some((x) => x.includes('문단')))
 })
+
+test('집필 규격에 유형 × 띠 맞춤(band_fit)이 붙는다', () => {
+  const c = buildWriteChunk({ ...req, target_type: 'mood', band: 'top', count: 1 })
+  assert.ok(c.rules.band_fit && Array.isArray(c.rules.band_fit.instructions))
+  assert.equal(c.rules.band_fit.band, 'top')
+})
