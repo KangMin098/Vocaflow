@@ -26,12 +26,12 @@ export function originKey(title, authors) {
 }
 
 /** 주소의 호스트 갈래 — 비공식 사본이면 { blocked: true, rule }. 주소가 없거나 못 읽으면 { blocked: false, missing }. */
-export function urlBlock(url) {
+export function urlBlock(url, sourceKind = null) {
   if (!str(url)) return { blocked: false, missing: true }
   if (!/^https?:\/\//.test(url)) return { blocked: true, rule: 'bad_url' }
-  const c = classifyHost(url, '')
+  const c = classifyHost(url, '', sourceKind)
   if (!c) return { blocked: true, rule: 'bad_url' }
-  return c.host_class === 'unofficial_copy' ? { blocked: true, rule: c.rule } : { blocked: false, host_class: c.host_class }
+  return c.host_class === 'unofficial_copy' ? { blocked: true, rule: c.rule } : { blocked: false, host_class: c.host_class, needs_review: !!c.needs_review }
 }
 
 /** 조사 파일 한 줄 → source_seed_origin 행. { row } 또는 { problem }. */
@@ -39,7 +39,9 @@ export function originRow(raw, run) {
   const title = str(raw?.title)
   if (!title || title.length > 500) return { problem: 'no_title' }
   const url = str(raw.url ?? raw.source_url ?? raw.evidence_url) || null
-  const block = urlBlock(url)
+  // 공개 범위를 모르면 넣지 않는다(PUBLIC_SCOPES 에 unknown 을 두지 않음 · 건너뛴 수로만 — src-scout 보고 2026-11-22)
+  if (raw.public_scope === 'unknown') return { problem: 'public_scope_unknown' }
+  const block = urlBlock(url, ORIGIN_VALUES.source_kind.includes(raw.source_kind) ? raw.source_kind : null)
   if (block.blocked) return { problem: `unofficial_url:${block.rule}` }
   const pick = (k, list) => (raw[k] == null || raw[k] === '' ? null : list.includes(raw[k]) ? raw[k] : undefined)
   const field = pick('field', ORIGIN_VALUES.field)
