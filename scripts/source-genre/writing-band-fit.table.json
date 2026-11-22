@@ -1,6 +1,6 @@
 {
   "made_by": "scripts/source-genre/writing-band-fit.mjs",
-  "at": "2026-11-22T17:02:55.883Z",
+  "at": "2026-11-22T18:21:23.743Z",
   "judge_ref": {
     "hak1": {
       "abstraction": 1.666,
@@ -607,6 +607,31 @@
               "top": 3,
               "hak2": 6
             }
+          },
+          {
+            "round": "eec0690e-r3",
+            "n": 16,
+            "hit_rate": 0.5,
+            "judged": {
+              "top": 8,
+              "hak2": 8
+            }
+          },
+          {
+            "round": "eec0690e-r4",
+            "n": 12,
+            "hit_rate": 1,
+            "judged": {
+              "top": 12
+            }
+          },
+          {
+            "round": "eec0690e-r5",
+            "n": 8,
+            "hit_rate": 1,
+            "judged": {
+              "top": 8
+            }
           }
         ]
       }
@@ -1071,14 +1096,64 @@
           "judge_abstraction",
           "judge_syntax",
           "judge_vocab",
-          "judge_inference"
+          "judge_inference",
+          "vl_avg",
+          "hard_ratio"
         ],
         "lower": [
           "sent_mean",
           "clauses_per_sent",
           "concepts_per_sent"
         ],
-        "group": "narrative"
+        "group": "narrative",
+        "w_axes": {
+          "n": 40,
+          "hit": 13,
+          "under": 27,
+          "over": 0,
+          "changes": [
+            {
+              "axis": "vl_avg",
+              "op": "add",
+              "to": "raise"
+            },
+            {
+              "axis": "hard_ratio",
+              "op": "add",
+              "to": "raise"
+            }
+          ],
+          "strong": {
+            "vl_avg": {
+              "dir": "up",
+              "hit_median": 3.283,
+              "miss_median": 2.35,
+              "hi": "13/20",
+              "lo": "0/20"
+            },
+            "hard_ratio": {
+              "dir": "up",
+              "hit_median": 0.217,
+              "miss_median": 0.068,
+              "hi": "12/20",
+              "lo": "1/20"
+            },
+            "judge_abstraction": {
+              "dir": "up",
+              "hit_median": 3,
+              "miss_median": 1,
+              "hi": "10/10",
+              "lo": "3/30"
+            },
+            "judge_inference": {
+              "dir": "up",
+              "hit_median": 2,
+              "miss_median": 1,
+              "hi": "6/6",
+              "lo": "7/34"
+            }
+          }
+        }
       },
       "top": {
         "n": 92,
@@ -1103,7 +1178,8 @@
           "judge_abstraction",
           "judge_syntax",
           "judge_vocab",
-          "judge_inference"
+          "judge_inference",
+          "abstract_ratio"
         ],
         "lower": [],
         "group": "narrative",
@@ -1216,7 +1292,36 @@
               "6f297431-r4"
             ]
           }
-        ]
+        ],
+        "w_axes": {
+          "n": 70,
+          "hit": 19,
+          "under": 51,
+          "over": 0,
+          "changes": [
+            {
+              "axis": "abstract_ratio",
+              "op": "add",
+              "to": "raise"
+            }
+          ],
+          "strong": {
+            "abstract_ratio": {
+              "dir": "up",
+              "hit_median": 0.146,
+              "miss_median": 0.083,
+              "hi": "14/35",
+              "lo": "5/35"
+            },
+            "judge_inference": {
+              "dir": "up",
+              "hit_median": 3,
+              "miss_median": 2,
+              "hi": "16/34",
+              "lo": "3/36"
+            }
+          }
+        }
       }
     },
     "order_choice": {
@@ -1347,10 +1452,16 @@
             5.571
           ]
         },
-        "raise": [],
+        "raise": [
+          "vl_avg",
+          "hard_ratio",
+          "abstract_ratio",
+          "judge_abstraction"
+        ],
         "lower": [
-          "judge_abstraction",
-          "judge_inference"
+          "judge_inference",
+          "sent_mean",
+          "clauses_per_sent"
         ],
         "group": "expository",
         "w_rounds": [
@@ -1362,8 +1473,120 @@
               "hak2": 12,
               "hak1": 3
             }
+          },
+          {
+            "round": "91954af1-r2",
+            "n": 14,
+            "hit_rate": 0.071,
+            "judged": {
+              "hak1": 13,
+              "hak2": 1
+            }
+          },
+          {
+            "round": "91954af1-r3",
+            "n": 15,
+            "hit_rate": 0.867,
+            "judged": {
+              "hak2": 13,
+              "hak1": 2
+            }
           }
-        ]
+        ],
+        "w_axes": {
+          "n": 44,
+          "hit": 26,
+          "under": 18,
+          "over": 0,
+          "changes": [
+            {
+              "axis": "sent_mean",
+              "op": "add",
+              "to": "lower"
+            },
+            {
+              "axis": "vl_avg",
+              "op": "add",
+              "to": "raise"
+            },
+            {
+              "axis": "hard_ratio",
+              "op": "add",
+              "to": "raise"
+            },
+            {
+              "axis": "clauses_per_sent",
+              "op": "add",
+              "to": "lower"
+            },
+            {
+              "axis": "abstract_ratio",
+              "op": "add",
+              "to": "raise"
+            },
+            {
+              "axis": "judge_abstraction",
+              "op": "drop",
+              "from": "lower"
+            },
+            {
+              "axis": "judge_abstraction",
+              "op": "add",
+              "to": "raise"
+            }
+          ],
+          "strong": {
+            "words": {
+              "dir": "down",
+              "hit_median": 170.5,
+              "miss_median": 188,
+              "hi": "7/21",
+              "lo": "19/23"
+            },
+            "sent_mean": {
+              "dir": "down",
+              "hit_median": 17.05,
+              "miss_median": 18.8,
+              "hi": "7/21",
+              "lo": "19/23"
+            },
+            "vl_avg": {
+              "dir": "up",
+              "hit_median": 3.017,
+              "miss_median": 2.525,
+              "hi": "18/22",
+              "lo": "8/22"
+            },
+            "hard_ratio": {
+              "dir": "up",
+              "hit_median": 0.136,
+              "miss_median": 0.079,
+              "hi": "17/22",
+              "lo": "9/22"
+            },
+            "clauses_per_sent": {
+              "dir": "down",
+              "hit_median": 0.65,
+              "miss_median": 0.85,
+              "hi": "6/15",
+              "lo": "20/29"
+            },
+            "abstract_ratio": {
+              "dir": "up",
+              "hit_median": 0.283,
+              "miss_median": 0.161,
+              "hi": "19/21",
+              "lo": "7/23"
+            },
+            "judge_abstraction": {
+              "dir": "up",
+              "hit_median": 3,
+              "miss_median": 2,
+              "hi": "8/8",
+              "lo": "18/36"
+            }
+          }
+        }
       },
       "top": {
         "n": 118,
@@ -1528,7 +1751,11 @@
         "raise": [
           "judge_abstraction",
           "judge_vocab",
-          "judge_inference"
+          "judge_inference",
+          "sent_mean",
+          "vl_avg",
+          "hard_ratio",
+          "abstract_ratio"
         ],
         "lower": [],
         "group": "practical",
@@ -1633,7 +1860,86 @@
               "74925ffb-r3"
             ]
           }
-        ]
+        ],
+        "w_axes": {
+          "n": 56,
+          "hit": 20,
+          "under": 36,
+          "over": 0,
+          "changes": [
+            {
+              "axis": "sent_mean",
+              "op": "add",
+              "to": "raise"
+            },
+            {
+              "axis": "vl_avg",
+              "op": "add",
+              "to": "raise"
+            },
+            {
+              "axis": "hard_ratio",
+              "op": "add",
+              "to": "raise"
+            },
+            {
+              "axis": "abstract_ratio",
+              "op": "add",
+              "to": "raise"
+            }
+          ],
+          "strong": {
+            "words": {
+              "dir": "up",
+              "hit_median": 166,
+              "miss_median": 155,
+              "hi": "16/27",
+              "lo": "4/29"
+            },
+            "sent_mean": {
+              "dir": "up",
+              "hit_median": 23.714,
+              "miss_median": 21.286,
+              "hi": "16/27",
+              "lo": "4/29"
+            },
+            "vl_avg": {
+              "dir": "up",
+              "hit_median": 3.956,
+              "miss_median": 3.07,
+              "hi": "20/28",
+              "lo": "0/28"
+            },
+            "hard_ratio": {
+              "dir": "up",
+              "hit_median": 0.278,
+              "miss_median": 0.158,
+              "hi": "20/28",
+              "lo": "0/28"
+            },
+            "abstract_ratio": {
+              "dir": "up",
+              "hit_median": 0.333,
+              "miss_median": 0.224,
+              "hi": "16/28",
+              "lo": "4/28"
+            },
+            "judge_abstraction": {
+              "dir": "up",
+              "hit_median": 3,
+              "miss_median": 2,
+              "hi": "13/16",
+              "lo": "7/40"
+            },
+            "judge_inference": {
+              "dir": "up",
+              "hit_median": 2.5,
+              "miss_median": 2,
+              "hi": "10/17",
+              "lo": "10/39"
+            }
+          }
+        }
       }
     },
     "summary": {
