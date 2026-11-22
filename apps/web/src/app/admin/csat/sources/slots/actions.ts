@@ -65,6 +65,7 @@ export async function createSlotOrderAction(form: FormData): Promise<void> {
   const db = createAdminClient()
   const { error } = await (db.rpc as unknown as RpcFn).bind(db)('admin_create_source_slot_order', {
     p_kind: v.kind, p_band: v.band, p_type: v.type, p_source: v.source, p_target_count: v.targetCount, p_note: v.note,
+    p_stop_rule: v.stopRule,
   })
   if (error) redirect(withQ('orderError', `주문 실패 — ${error.message}`))
   revalidatePath(PATH)
