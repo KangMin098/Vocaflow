@@ -4,6 +4,9 @@
 //   ① 유형별 오답 수 — 시험 기록 오답 + 앱에서 처음 판단해 틀린 문항(같은 문항은 한 번)
 //   ② 근거 문장을 못 짚은 비율 — 처음 판단 가운데 서버가 근거 일치를 판정한 것(evidenceMatch 가 참/거짓)만 분모
 //   ③ 같은 계열 오답을 다시 고른 횟수 — 검수된 함정 계열이 붙은 오답만. 계열 자료가 하나도 없으면 null(「자료 준비 중」)
+// A5 패턴 재료(서버가 판본 일치 · 보류 아님을 확인해 넘긴 문항만)가 있으면 ②는 고른 근거 문장 번호를 재료 근거와 대조하고,
+// ③은 고른 선지의 재료 오답 계열(null 계열 제외)로 센다. 옛 대체 경로(evidenceMatch · 원인 짚기 · 시험 기록 계열)는 재료가 없는 문항에만.
+// 재료는 이 함수 안에서만 쓰고 반환값에는 집계 숫자 · 링크만 남긴다(근거 번호 · 정답 없음).
 // 비율의 분모가 0 이면 null 이다(0% 가 아니다). 숫자와 글을 함께 낸다(색만으로 말하지 않는다).
 
 import { itemDxHref } from '../diagnosis/item-link'
@@ -14,6 +17,8 @@ export interface PatternExamWrong {
   typeId: string
   /** 검수된 함정 계열(C1~C9) — 없으면 null */
   family: string | null
+  /** 시험 기록에서 고른 선지 — 재료 계열 대조용 */
+  chosen?: number | null
 }
 
 export interface PatternJudgment {
@@ -21,7 +26,19 @@ export interface PatternJudgment {
   typeId: string | null
   isCorrect: boolean
   evidenceMatch: boolean | null
+  /** 고른 선지(1~5) — 재료 계열 대조용 · 없으면 null */
+  choice?: number | null
+  /** 판단 때 고른 근거 문장 번호 — 없으면 null */
+  evidenceSentence?: number | null
 }
+
+/** A5 재료 한 문항(서버가 판본 · 보류 관문을 거친 것만) — 반환값에 싣지 않는다 */
+export interface PatternMaterialItem {
+  evidence: readonly number[]
+  /** 오답 선지 번호 → 계열(null = 작은 묶음 · 집계 제외) */
+  wrong: Readonly<Record<string, string | null>>
+}
+
 
 /** 원인 짚기의 「근거 문장」 미니 문항 첫 독립 시도 — found = 정답 근거 문장을 골랐다 */
 export interface SentenceProbe {
@@ -71,7 +88,7 @@ export interface WrongPatterns {
 
 const linkOf = (itemId: string, sessionId: string | null): PatternLink => ({ itemId, href: itemDxHref(itemId, sessionId) })
 
-export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judgments: readonly PatternJudgment[], base: string, familyName: (f: string) => string = (f) => f, typeName: (t: string) => string = (t) => t, sentenceProbes: readonly SentenceProbe[] = []): WrongPatterns {
+export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judgments: readonly PatternJudgment[], base: string, familyName: (f: string) => string = (f) => f, typeName: (t: string) => string = (t) => t, sentenceProbes: readonly SentenceProbe[] = [], material: ReadonlyMap<string, PatternMaterialItem> = new Map()): WrongPatterns {
   // ① 유형별 오답 수
   const seen = new Set<string>()
   const typeCount = new Map<string, number>()
@@ -100,7 +117,10 @@ export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judg
   const verdicts: { itemRef: string; missed: boolean }[] = []
   let unpicked = 0
   for (const j of firstJudgment.values()) {
-    const v = j.evidenceMatch !== null ? j.evidenceMatch : probeOf.get(j.itemRef) ?? null
+    const mat = material.get(j.itemRef)
+    const v = mat
+      ? (j.evidenceSentence != null ? mat.evidence.includes(j.evidenceSentence) : null)
+      : j.evidenceMatch !== null ? j.evidenceMatch : probeOf.get(j.itemRef) ?? null
     if (v === null) unpicked++
     else verdicts.push({ itemRef: j.itemRef, missed: !v })
   }
@@ -114,11 +134,25 @@ export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judg
   }
 
   // ③ 같은 계열 재선택
-  const withFamily = examWrongs.filter((w) => w.family !== null)
+  const familyOf = (itemId: string | null, chosen: number | null | undefined, fallback: string | null): string | null => {
+    const mat = itemId ? material.get(itemId) : undefined
+    if (!mat) return fallback
+    return chosen != null ? mat.wrong[String(chosen)] ?? null : null
+  }
+  const withFamily: { family: string; itemId: string | null; sessionId: string | null }[] = []
+  for (const w of examWrongs) {
+    const f = familyOf(w.itemId, w.chosen, w.family)
+    if (f !== null) withFamily.push({ family: f, itemId: w.itemId, sessionId: w.sessionId })
+  }
+  for (const j of firstJudgment.values()) {
+    if (j.isCorrect || !material.has(j.itemRef)) continue
+    const f = familyOf(j.itemRef, j.choice, null)
+    if (f !== null) withFamily.push({ family: f, itemId: j.itemRef, sessionId: null })
+  }
   let families: FamilyBar[] | null = null
   if (withFamily.length > 0) {
-    const m = new Map<string, PatternExamWrong[]>()
-    for (const w of withFamily) m.set(w.family as string, [...(m.get(w.family as string) ?? []), w])
+    const m = new Map<string, typeof withFamily>()
+    for (const w of withFamily) m.set(w.family, [...(m.get(w.family) ?? []), w])
     families = [...m.entries()]
       .map(([family, rows]) => ({
         family,

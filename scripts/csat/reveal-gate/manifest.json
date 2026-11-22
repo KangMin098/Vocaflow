@@ -1273,7 +1273,7 @@
     },
     "lib/csat/patterns/patterns-server.ts": {
       "class": "CORRECTNESS_OWN_PRIOR",
-      "gate": "B6 내 오답 패턴 — 본인 기록 · csat_items 는 id · type_id 만 읽음"
+      "gate": "B6 내 오답 패턴 — 본인 기록 · csat_items 는 id · type_id · analysis_version 만 읽음 · A5 재료(정답 포함 JSON)는 embargoedItemIds 로 보류 문항을 빼고 판본 일치만 · 반환은 집계 숫자 · 링크만"
     },
     "lib/csat/browse.ts": {
       "class": "PUBLIC_CONTENT",
