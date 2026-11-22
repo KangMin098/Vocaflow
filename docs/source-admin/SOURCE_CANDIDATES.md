@@ -1,6 +1,73 @@
 <!-- docs/source-admin/SOURCE_CANDIDATES.md -->
 # 기출 갈래별 추가 원천 후보 (2026-11-22 조사)
 
+## 2차 — 학술서 · 에세이 꼴 (2026-11-22, 우선순위)
+
+> 모자람의 74% 가 학술서 · 개론서 꼴 설명, 16% 가 에세이 꼴이고, 분야는 인문 · 사회가 절반을 넘는다 → 이 갈래부터 찾았다.
+> **확인 방법**: 라이선스 문구는 근거 주소 페이지의 검색 발췌에서 확인했다(페이지 전문을 받아 읽지는 않음). 대부분 **책 · 글마다 라이선스가 다르다** → 수집 때 항목별 라이선스 필드로 CC BY · CC BY-SA · CC0 · PD 만 남긴다. NC · ND 는 제외한다.
+> 아직 수집하지 않는다. 1차와 같이 후보마다 30편 표본 판정을 거친 뒤 기준을 넘는 것만 수집한다.
+
+| # | 후보 | 주소 | 라이선스 근거 (검색 발췌로 확인) | 상업 · 개작 | 갈래 · 분야 | 어림 편수 | 받는 방법 |
+|---|---|---|---|---|---|---|---|
+| 1 | OAPEN Library | library.oapen.org | **확인** (2026-11-22 페이지 열람) [oapen.org/article/metadata](https://oapen.org/article/metadata): "Unless noted otherwise, all content is available under CC BY 4.0." · 상업 · 개작 문구는 따로 없음(CC BY 4.0 조건을 따름) · 항목 예외 있음 · library.oapen.org 는 접속 실패 | CC BY 항목만: 상업 ○ · 개작 ○ | 학술서 · 개론 / 인문 · 사회 다수 | 수만 권 (CC BY 비율은 표본으로 셈) | REST API(`rest/search?expand=metadata,bitstreams`) · OAI-PMH · CC 라이선스 MARCXML 묶음 · PDF |
+| 2 | Open Book Publishers | openbookpublishers.com | **미확인** — 사이트가 HTTP 429 로 열람 거부 · 검색 발췌상 CC BY 권장([PDF](https://cdn.openbookpublishers.com/Open_Book_Publishers_Publisher_Information_d1f530fa07.pdf)) · 책마다 확인 | CC BY 책: 상업 ○ · 개작 ○ | 학술서 · 개론 · 에세이 모음 / 인문 · 사회 중심 | 수백 권 | 책별 HTML · PDF · XML 무료 (OAPEN · DOAB 에도 실림) |
+| 3 | Pressbooks Directory | pressbooks.directory | **미확인** — 소개 페이지 HTTP 403 · pressbooks.directory 본문에 라이선스 문구 없음 · 검색 발췌상 라이선스 필터 있음([이용 안내](https://jwu.pressbooks.pub/userguide/chapter/how-to-use-the-pressbooks-directory/)) · 책마다 다름 | CC BY 필터 결과만: 상업 ○ · 개작 ○ | 열린 교재 개론 / 인문 · 사회 · 교육 | 6,500~8,500권 중 일부 | 디렉터리 필터 → 각 Pressbooks 사이트의 WP REST(`wp-json/pressbooks/v2/chapters`) · 내보내기 |
+| 4 | OpenStax 인문 · 사회 | openstax.org | **확인 — 제외** [Psychology 2e 머리말](https://openstax.org/books/psychology-2e/pages/preface) 현재 문구: "you can reuse and modify the material only for noncommercial purposes" · "Commercial use requires permission." · "This book may not be used in the training of large language models" (CC BY-NC-SA 4.0 로 바뀜, [licensing 공지](https://openstax.org/license)) | **상업 ✕ · NC → 제외** (예전 판 CC BY 사본만 따로 판단 필요) | 개론 / 심리 · 사회 · 경제 · 정치 · 철학 · 역사 | 책 십수 권 · 절 수천 | 페이지 · PDF |
+| 5 | Library of Congress 블로그 | blogs.loc.gov | **미확인** — [blogs.loc.gov/copyright/about](https://blogs.loc.gov/copyright/about/) 에는 글 자체의 재이용 허락 문구가 없고 댓글만 "The content of all comments is released into the public domain unless clearly stated otherwise." · [loc.gov/legal](https://www.loc.gov/legal/): "we generally do not own the rights to materials in our collections." (제3자 소장 자료 예외) · 직원 글 PD 는 §105 추론뿐 | 직원 글만 §105 로 PD 추정 · 외부 기고 · 소장 자료 인용 · 이미지 제외 | 에세이 · 해설 / 역사 · 문화 · 예술 · 법 | 수천 편 | 페이지 · 블로그 RSS |
+| 6 | Open Textbook Library | open.umn.edu/opentextbooks | [FAQ](https://open.umn.edu/opentextbooks/faq) · [인문 목록](https://open.umn.edu/opentextbooks/subjects/humanities): CC BY · BY-NC · BY-NC-SA 섞임 · 새 ND 책은 받지 않음 | 책마다 다름 → CC BY 만 | 개론 / 인문 · 사회 | 1,500권 안팎 중 일부 | 목록 → 책별 PDF · 웹 |
+| 7 | DOAB | doabooks.org | [메타데이터 안내](https://www.doabooks.org/en/doab/metadata-harvesting-and-content-dissemination): 메타데이터 CC0 · 책 권리는 책마다 다르고 설명에 적힘 | 책마다 다름 → CC BY 만 | 학술서 / 전 분야 (OAPEN 과 겹침 큼) | 수만 권 | OAI-PMH(`directory.doabooks.org/oai/`) · CSV · MARCXML → 원 출판사 PDF |
+| 8 | 미 연방 기관 해설 (1차) | 여러 .gov | [17 U.S.C. §105](https://www.govinfo.gov/content/pkg/USCODE-2020-title17/html/USCODE-2020-title17-chap1-sec105.htm) | 상업 ○ · 개작 ○ (계약자 · 제3자 자료 제외) | 해설 / 사회 · 자연 | 수천 | 페이지 |
+
+**제외 (ND · NC · 라이선스 아님)**
+- The Conversation — CC BY-ND ([재게재 지침](https://theconversation.com/republishing-guidelines)) · 개작 불가.
+- Aeon · Psyche — CC 아님, 신디케이션 계약 · 유료 ([Aeon](https://aeon.co/syndication) · [Psyche](https://psyche.co/syndication)).
+- Noba Project — CC BY-NC-SA ([noba.to](https://www.noba.to/)).
+- UCL Press — 기본 CC BY-NC 권장 ([라이선스 안내](https://uclpress.co.uk/publish-with-us/an-introduction-to-open-access-licensing/)) · CC BY 책은 OAPEN 필터로만 받는다.
+- PD 근대 논픽션 교양서 — 고전 PD 퇴출 방침(Gutenberg · SE)과 겹치고, 이번에 따로 확인한 근거가 없어 넣지 않았다.
+
+**상위 다섯 (근거)**
+1. **OAPEN (CC BY 필터)** — 학술서 꼴이 가장 크게 모자란 갈래와 바로 맞는다 · 인문 · 사회 비중이 크다 · API · 묶음 받기에 항목별 라이선스가 붙어 자동으로 거를 수 있다.
+2. **Open Book Publishers** — CC BY 기본 · 인문 · 사회 전문 · HTML/XML 원문이라 단락을 자르기 쉽다.
+3. ~~OpenStax 인문 · 사회~~ — **페이지를 열어 보니 현재 CC BY-NC-SA · 상업 이용 허가 필요 · LLM 학습 금지 → 제외.** 1차 표의 OpenStax 「확인」 세 줄도 이 판단에 따라 무효로 본다.
+
+> 페이지 실제 열람 결과(2026-11-22): 확인 1(OAPEN) · 확인 후 제외 1(OpenStax) · 미확인 3(OBP 429 · Pressbooks 403/문구 없음 · LoC 허락 문구 없음).
+
+### OpenStax 책별 라이선스 (2026-11-22 각 책 머리말을 열어 확인)
+
+1차 조사 때의 「CC BY 4.0」 은 **검색 결과 요약**(Psychology 2e 옛 머리말 발췌 · Open Textbook Library 목록)에서 온 것이고, 페이지를 직접 열어 본 것이 아니었다. 현재 머리말을 열어 보면 아래와 같다. 무엇이 언제 바뀌었는지는 [openstax.org/license](https://openstax.org/license)(제목 「An update on OpenStax licensing」)에서 본문을 받지 못해 확인하지 못했다.
+
+| 책 | 머리말 주소 | 라이선스 문구 (인용) | 판정 |
+|---|---|---|---|
+| Psychology 2e | openstax.org/books/psychology-2e/pages/preface | "licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA) license" | 제외 |
+| Introduction to Sociology 3e | …/introduction-sociology-3e/pages/preface | 같음 (CC BY-NC-SA) | 제외 |
+| Principles of Economics 3e | …/principles-economics-3e/pages/preface | 같음 (CC BY-NC-SA) | 제외 |
+| Introduction to Philosophy | …/introduction-philosophy/pages/preface | 같음 (CC BY NC-SA) | 제외 |
+| U.S. History | …/us-history/pages/preface | 같음 (CC BY NC-SA) | 제외 |
+| World History Vol. 1 | …/world-history-volume-1/pages/preface | 같음 (CC BY NC-SA) | 제외 |
+| Lifespan Development | …/lifespan-development/pages/preface | 같음 (CC BY NC-SA) | 제외 |
+| American Government 3e | …/american-government-3e/pages/preface | "licensed under a Creative Commons Attribution 4.0 International (CC BY) license" — 그러나 같은 쪽 재이용 안내에 "only for noncommercial purposes" | **불확실(문구 충돌)** |
+
+모든 책에 공통으로 "This book may not be used in the training of large language models" 가 있고, 상업 이용은 허가를 받아야 한다. → OpenStax 는 원천에서 뺀다.
+
+### 확인 다섯 (라이선스 페이지를 실제로 열어 확인, 2026-11-22)
+
+| # | 후보 | 라이선스 페이지 | 인용 | 상업 · 개작 | 예외 | 갈래 · 받는 방법 |
+|---|---|---|---|---|---|---|
+| 1 | OAPEN Library (CC BY 항목) | [oapen.org/article/metadata](https://oapen.org/article/metadata) | "Unless noted otherwise, all content is available under CC BY 4.0." | CC BY 4.0 조건 | 항목별 다른 라이선스 → 항목 필드로 거름 | 학술서 / REST API · OAI-PMH |
+| 2 | Wikipedia | [Wikimedia Terms of Use §7](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) | "these licenses do allow commercial uses of your contributions" · 고친 글은 "under CC BY-SA 4.0 or later" | 상업 ○ · 개작 ○ (**동일조건 · 고쳤음을 표시**) | 공정이용 콘텐츠 · 다른 라이선스 기능 | 백과 설명 · 인물 / 덤프 · API |
+| 3 | Wikibooks | [Wikibooks:Copyrights](https://en.wikibooks.org/wiki/Wikibooks:Copyrights) | "can be copied, modified, and redistributed if and only if" 같은 조건 · 저작자 표시 | 개작 ○ · 상업은 페이지에 따로 적혀 있지 않음(CC BY-SA 4.0 은 허용) · 동일조건 | 공정이용 · 외부 출처 추가 표시 요구 | 교양서 / 덤프 · API |
+| 4 | 미 국립공원청 (NPS) | [nps.gov/aboutus/disclaimer.htm](https://www.nps.gov/aboutus/disclaimer.htm) | "is generally considered in the public domain" · 상업 재게재 때 "reference to the original U.S. Government work" | 상업 ○(원 정부 저작물 표기) · 개작 ○ | "Some content is protected by third party rights" · 화살촉 상징 상표 | 실용 안내 · 인물 · 역사 해설 / 페이지 |
+| 5 | 미 국립기록관리청 (NARA) | [archives.gov 저작권 고지](https://www.archives.gov/global-pages/privacy.html#copyright) | "available for worldwide use and reuse under the terms of the Creative Commons CC0 1.0 Universal license" | 상업 ○ · 개작 ○ | "not all materials appearing on this website are in the public domain" · 기증 제한 · 초상권 | 역사 · 문서 해설 에세이 / 페이지 |
+
+**확인하지 못한 것**: DOAB(FAQ 404) · GOV.UK(약관은 "published under the Open Government Licence" 로 열었으나 OGL v3 본문 403 → 상업 · 개작 문구 미확인) · Open Book Publishers(429) · Pressbooks(403) · LoC 블로그(허락 문구 없음).
+**주의**: 2 · 3 은 동일조건이라 축약 · 문항화한 지문도 CC BY-SA 로 표시해야 한다. 4 · 5 는 학술서 꼴보다 해설 · 실용문 쪽이라 74% 모자람(학술서 꼴)을 직접 채우는 것은 사실상 OAPEN 하나다.
+4. **Pressbooks Directory (CC BY)** — 열린 교재 개론이 많고 라이선스 필터 · REST 로 장 단위 수집이 된다.
+5. **Library of Congress 블로그** — 에세이 꼴(16%)을 채울 공공 저작물 · 인문 · 역사 해설 · 외부 기고자 글만 빼면 된다.
+
+**2차 표본 판정 계획**: 위 다섯은 각 30편(책 · 글 무작위, 본문 단락 180~260낱말)으로 기출 갈래 맞음 비율 · 띠 안 비율을 본다. 라이선스 필드가 CC BY 가 아닌 항목 수도 함께 센다.
+
+---
+
 > **아직 수집하지 않는다.** 후보마다 **30편 표본 판정**(기출 갈래 맞음 비율 · 띠 안 비율)을 먼저 하고, 기준을 넘는 후보만 수집한다.
 > 이미 쓰는 원천은 뺐다: VOA · Wikinews · PLOS · Europe PMC · Frontiers · eLife · NIH · NASA · Global Storybooks · GDL · Project Gutenberg · Standard Ebooks.
 > 「확인」= 이번 검색에서 라이선스 근거를 직접 확인함. 「기억」= 널리 알려진 조건이지만 이번에 근거 페이지를 다시 열지 않음 → 표본 판정 전에 근거 페이지를 확인한다. 「불확실」= 후보에서 뺀다.
