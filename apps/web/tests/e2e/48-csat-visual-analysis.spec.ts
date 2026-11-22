@@ -3,8 +3,12 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { freshAccount } from './utils/fresh-account'
 
-test.use({ storageState: 'playwright-auth/.auth-csat-learner.json' })
+// 미리 구운 공유 계정 상태 파일 대신 새 합성 계정(@example.com)으로 — 파일이 없으면 «Error reading storage state» 로 떨어졌다(F2)
+let authState: Awaited<ReturnType<typeof freshAccount>>['storageState'] | undefined
+test.describe.configure({ timeout: 180_000 })
+test.use({ storageState: async ({ browser }, use) => { authState ??= (await freshAccount(browser, 'visual')).storageState; await use(authState) } })
 for (const width of [1280, 1440, 1728]) test(`출제 구조 양방향 탐색 ${width}px`, async ({ page }, info) => {
   test.setTimeout(180000)
   const errors: string[] = []

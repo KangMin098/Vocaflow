@@ -24,23 +24,22 @@
 //     지우지 않는다: 검증 계정의 기록이 쌓여 있어야 「내 기록」 칩이 있는 상태를 검사할 수 있고,
 //     **비우면 그 검사가 조용히 건너뛰어진다.** 이 표는 학습자별 RLS 라 다른 계정에 영향이 없다.
 
-import fs from 'node:fs';
 
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
-import { loginFresh } from './utils/fresh-account';
+import { freshAccount } from './utils/fresh-account';
 
 import { TAP_MIN, TAP_MIN_TEXT_WIDTH, describeOffender, scanTapTargets } from './utils/tap-target';
 
-const STATE_PATH = 'playwright-auth/.auth-csat-atlas.json';
+let authState: Awaited<ReturnType<import('@playwright/test').BrowserContext['storageState']>> | undefined;
+async function ensureAuth(browser: import('@playwright/test').Browser) {
+  authState ??= (await freshAccount(browser, 'atlas')).storageState;
+  return authState;
+}
 
 /** 데스크톱 접힘 기준 — CLAUDE.md I8 이 정한 뷰포트. */
 const FOLD = { width: 1280, height: 900 };
 
-// 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
-async function loginRuntimeUser(page: Page) {
-  await loginFresh(page, 'atlas');
-}
 
 async function axeViolations(page: Page) {
   const res = await new AxeBuilder({ page })
@@ -63,16 +62,11 @@ async function rows(page: Page): Promise<string[]> {
 }
 
 test.describe('기출 분석 — 허브·유형·계획', () => {
-  test.beforeAll(async ({ browser }) => {
-    // 미리 구운 세션이 있으면 로그인 폼을 거치지 않는다(사유는 `42-csat-item-map` 머리말).
-    // ⚠️ 건너뛴 사실을 크게 남긴다 — 조용히 건너뛰면 로그인이 깨져도 이 스펙은 초록이다.
-    test.setTimeout(150_000);
-    const page = await browser.newPage({ storageState: undefined });
-    await loginRuntimeUser(page);
-    await page.context().storageState({ path: STATE_PATH });
-    await page.close();
-  });
-  test.use({ storageState: STATE_PATH });
+  // 로그인 상태는 테스트 픽스처 안에서 처음 한 번 새 계정을 만들어 쓴다(F2 · 2026-11-22).
+  // 옛 형태(beforeAll 이 파일을 쓰고 test.use 가 그 경로를 읽음)는 storageState 픽스처가 beforeAll 보다 먼저 풀려
+  // «Error reading storage state» 로 0ms 에 떨어졌다. 가입이 느릴 수 있어 이 묶음의 제한을 150초로 둔다.
+  test.describe.configure({ timeout: 150_000 });
+  test.use({ storageState: async ({ browser }, use) => { await use(await ensureAuth(browser)); } });
 
   test('클릭 0 으로 센 결과가 접힌 위에서 끝난다', async ({ page }) => {
     const errors: string[] = [];
@@ -122,7 +116,7 @@ test.describe('기출 분석 — 허브·유형·계획', () => {
 
   test('서버 HTML 에 이미 수치가 있다 — JS 없이도 읽을 것이 남는다', async ({ browser }) => {
     // 히어로가 클라이언트에서만 그려지면 크롤러에게 이 화면은 빈 껍데기다(I6).
-    const ctx = await browser.newContext({ storageState: STATE_PATH, javaScriptEnabled: false });
+    const ctx = await browser.newContext({ baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000', storageState: await ensureAuth(browser), javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto('/admin/kice', { waitUntil: 'domcontentloaded', timeout: 45_000 });
     const html = await page.content();

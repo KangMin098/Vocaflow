@@ -28,7 +28,7 @@ import path from 'node:path';
 
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, type Page } from '@playwright/test';
-import { loginFresh } from './utils/fresh-account';
+import { freshAccount } from './utils/fresh-account';
 
 /** 앵커 수 1~5 각각, 모든 앵커가 문장 자리를 가진 평가원 문항 하나(회차 · 번호 순 첫 문항). 커밋된 skeleton-data 정본에서 센다 */
 function pickByAnchorCount(): (readonly [string, number])[] {
@@ -46,7 +46,11 @@ function pickByAnchorCount(): (readonly [string, number])[] {
   return [1, 2, 3, 4, 5].filter((n) => out.has(n)).map((n) => [out.get(n)!, n] as const)
 }
 
-const STATE_PATH = 'playwright-auth/.auth-csat-item-map.json';
+let authState: Awaited<ReturnType<import('@playwright/test').BrowserContext['storageState']>> | undefined;
+async function ensureAuth(browser: import('@playwright/test').Browser) {
+  authState ??= (await freshAccount(browser, 'map')).storageState;
+  return authState;
+}
 
 /**
  * 지도가 있는 문항 하나. `skeleton-data/M2309.json` 에 실재하고 앵커 3개(정답 + 오답 2)를 갖는다.
@@ -54,10 +58,6 @@ const STATE_PATH = 'playwright-auth/.auth-csat-item-map.json';
  */
 const ITEM_SLUG = 'M2309-42';
 
-// 공유 runtime 계정 대신 실행마다 새 합성 계정(@example.com)으로 로그인한다(utils/fresh-account 규칙 · 2026-11-22 F2).
-async function loginRuntimeUser(page: Page) {
-  await loginFresh(page, 'map');
-}
 
 async function axeViolations(page: Page) {
   const res = await new AxeBuilder({ page })
@@ -80,27 +80,11 @@ async function litSentences(page: Page): Promise<string[]> {
 }
 
 test.describe('기출 문항 해설 — 지문 지도', () => {
-  test.beforeAll(async ({ browser }) => {
-    // **미리 구운 세션이 있으면 로그인 폼을 거치지 않는다.**
-    //
-    // 이 머신은 «브라우저 → Supabase» 경로만 막힌다(같은 시각 node 는 401·로그인 성공,
-    // 브라우저 폼은 "로그인 중..." 에서 멈춤 — 실측 2026-09-15). 그러면 화면 코드가 멀쩡해도
-    // 검증을 못 한다. `scripts/e2e-session.mts` 가 Node 로 세션을 받아 쿠키로 구워 두면
-    // 브라우저는 그걸 들고 시작한다.
-    //
-    // ⚠️ **건너뛴 사실을 크게 남긴다.** 조용히 건너뛰면 로그인이 깨져도 이 스펙은 초록이다.
-    //    로그인 폼 자체의 회귀는 `20-auth-flows` 가 따로 본다 — 그쪽을 이 길로 검증하면 안 된다.
-    // ⚠️ 훅 기본 제한은 **30초**인데 위 로그인은 2회 시도 × 25초라 **최대 50초+** 다.
-    //    그래서 로그인이 조금만 느려도 훅이 먼저 죽고, 실패 메시지는 «beforeAll 시간 초과» 라
-    //    **로그인이 문제인지 망이 문제인지 구별이 안 된다**(실측 2026-09-15: 망이 살아난 뒤에도
-    //    같은 실패가 났고, 원인은 망이 아니라 이 숫자였다).
-    test.setTimeout(150_000);
-    const page = await browser.newPage({ storageState: undefined });
-    await loginRuntimeUser(page);
-    await page.context().storageState({ path: STATE_PATH });
-    await page.close();
-  });
-  test.use({ storageState: STATE_PATH });
+  // 로그인 상태는 테스트 픽스처 안에서 처음 한 번 새 계정을 만들어 쓴다(F2 · 2026-11-22).
+  // 옛 형태(beforeAll 이 파일을 쓰고 test.use 가 그 경로를 읽음)는 storageState 픽스처가 beforeAll 보다 먼저 풀려
+  // «Error reading storage state» 로 0ms 에 떨어졌다. 가입이 느릴 수 있어 이 묶음의 제한을 150초로 둔다.
+  test.describe.configure({ timeout: 150_000 });
+  test.use({ storageState: async ({ browser }, use) => { await use(await ensureAuth(browser)); } });
 
   test('클릭 0 으로 정답 근거가 지문 위에 이미 열려 있다', async ({ page }) => {
     const errors: string[] = [];
