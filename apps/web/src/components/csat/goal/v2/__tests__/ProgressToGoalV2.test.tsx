@@ -19,6 +19,8 @@ describe('ProgressToGoalV2', () => {
     expect(leftSays(6, 2, 2)).toBe('목표까지 남은 것: 채울 자리 2개 · 등급 4단계')
     expect(leftSays(3, 2, 6)).toBe('목표까지 남은 것: 채울 자리 6개 · 등급 1단계')
     expect(leftSays(3, 2, 2)).toBeNull()
+    expect(leftSays(2, 2, 14)).toBe('등급은 목표에 닿았어요 — 남은 자리 14개를 채우면 도달로 봐요')
+    expect(leftSays(1, 2, 0)).toBeNull()
   })
   it('그래프 · 목표선 · 표 대안 · 남은 것', () => {
     const html = renderToString(<ProgressToGoalV2 view={viewOf({ gap: { targetGrade: 2, order: [{ cell: 'R3-D2' }] }, reached: { cellsMet: false, scoreMet: false } })} scoreRecords={recs as never} />)

@@ -2,7 +2,7 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { PlanWeeksV2 } from '../PlanWeeksV2'
+import { nextLessonOf, pickChoices, PlanWeeksV2 } from '../PlanWeeksV2'
 import { viewOf } from './fixture'
 
 const bank = { offers: { 'R3-D2': [{ id: 'p1', title: '빈칸 연습 1', units: 2, lessonsPerUnit: 4 }] }, week: null, lessons: {} } as never
@@ -34,5 +34,44 @@ describe('PlanWeeksV2', () => {
   })
   it('onChange 없으면 바꾸기 단추 없음', () => {
     expect(renderToString(<PlanWeeksV2 view={viewOf()} bank={bank} />)).not.toContain('plan-v2-change')
+  })
+
+  describe('풀기 — 교재를 넣은 줄', () => {
+    const row = (lessonId: string, done: boolean) => ({ lessonId, unitNo: 1, lessonNo: Number(lessonId.slice(-1)), itemType: 'blank', estMinutes: 10, items: 4, done, correct: 0, attempted: 0, lastAt: null })
+    const bank = { offers: {}, week: null, lessons: { p1: [row('l1', true), row('l2', false)] } } as never
+    it('다음 꼭지는 마치지 않은 첫 꼭지', () => {
+      expect(nextLessonOf(bank, 'p1')).toEqual({ href: '/csat/goal/lesson/p1/l2', label: '1단원 2꼭지 풀기' })
+      expect(nextLessonOf(bank, 'none')).toBeNull()
+    })
+    it('이번 주 카드에 풀기', () => {
+      const html = renderToString(<PlanWeeksV2 view={viewOf()} bank={bank} />)
+      expect(html).toContain('href="/csat/goal/lesson/p1/l2"')
+      expect(html).not.toContain('plan-v2-later-books')
+    })
+    it('교재 칸이 이번 주 슬롯에 없어도(1440 막다른 길) 풀기가 남는다', () => {
+      const html = renderToString(<PlanWeeksV2 view={viewOf({ progress: { week: 3, cells: [], planned: 1, done: 0, rate: null } })} bank={bank} />)
+      expect(html).toMatch(/data-testid="plan-v2-later-book" data-cell="R3-D2"/)
+      expect(html).toContain('href="/csat/goal/lesson/p1/l2"')
+    })
+  })
+})
+
+describe('카드에서 교재 넣기(물음 5)', () => {
+  const offers = { 'R2-D3': [{ id: 'p2', title: '순서 연습', units: 1, lessonsPerUnit: 6, fit: 'exact', finished: false }] }
+  it('교재가 없는 줄에 교재가 있으면 이름 · 꼭지 · 「이 교재 넣기」', () => {
+    const html = renderToString(<PlanWeeksV2 view={viewOf()} bank={{ offers, week: null, lessons: {} } as never} onPick={() => {}} onChange={() => {}} />)
+    expect(html.replace(/<!-- -->/g, '')).toContain('「순서 연습」 · 6꼭지')
+    expect(html).toContain('data-testid="plan-v2-add-R2-D3"')
+    expect((html.match(/data-testid="plan-v2-change"/g) ?? []).length).toBe(1)
+  })
+  it('onPick 없으면 넣기 단추 없음', () => {
+    expect(renderToString(<PlanWeeksV2 view={viewOf()} bank={{ offers, week: null, lessons: {} } as never} />)).not.toContain('plan-v2-add')
+  })
+  it('pickChoices — 그 칸에만 교재 · 다른 줄은 그대로', () => {
+    const c = pickChoices(viewOf(), 'R2-D3', { id: 'p2', title: '순서 연습', fit: 'exact' })
+    expect(c.map((x) => x.cell)).toEqual(['R3-D2', 'R2-D3'])
+    expect(c[1].product).toMatchObject({ id: 'p2', lessonsPerWeek: 4 })
+    expect(c[0].product?.id).toBe('p1')
+    expect(c.map((x) => x.priority)).toEqual([0, 1])
   })
 })

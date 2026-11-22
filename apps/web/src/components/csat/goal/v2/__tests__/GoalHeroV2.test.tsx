@@ -21,6 +21,7 @@ describe('GoalHeroV2', () => {
     expect(distanceSays(5, 2, 3)).toBe('3등급 더 올라가면 돼요 · 채울 자리 3개')
     expect(distanceSays(null, 2, 0)).toContain('시험 결과를 넣으면')
     expect(distanceSays(2, 2, 0)).toBe('목표 등급에 닿았어요.')
+    expect(distanceSays(2, 2, 14)).toBe('등급은 목표에 닿았어요 — 남은 자리 14개를 채우면 도달로 봐요')
     expect(distanceSays(5, null, 0)).toContain('목표 등급을 정하면')
   })
   it('지금 · 목표 · 계단 · 오늘 할 일 단추 하나', () => {

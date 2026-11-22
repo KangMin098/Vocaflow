@@ -1,7 +1,7 @@
 // apps/web/src/lib/csat/map/v5/__tests__/plain-words.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { GLOSS, PLAIN, plain, V2_GLOSS_LINE } from '../plain-words'
+import { GLOSS, PLAIN, plain, plainText, V2_GLOSS_LINE } from '../plain-words'
 
 describe('쉬운 말 표', () => {
   it('옛말마다 다른 쉬운 말', () => {
@@ -11,5 +11,19 @@ describe('쉬운 말 표', () => {
   it('처음 풀이는 「유형 × 난도 자리」 를 밝힌다', () => {
     expect(GLOSS.칸).toContain('유형 × 난도 자리')
     expect(V2_GLOSS_LINE).toContain('채울 자리')
+  })
+})
+
+describe('물음 8 — 남은 어려운 말', () => {
+  it('자료 부족 · 기준표 · 배분 · 찍음 여부 · 원장 구간 · AI 검수', () => {
+    expect(plainText('판단할 자료 부족')).toBe('판단할 문항이 모자람')
+    expect(plainText('기준표')).toBe('등급별 필요 자리 표')
+    expect(plainText('주차 배분(주마다 어느 칸을 할지 나눈 것)')).toBe('주마다 나눈 것')
+    expect(plainText('지금 시간으로는 배분하지 못했어요')).toBe('지금 시간으로는 나누지 못했어요')
+    expect(plainText('들어가고(배분), 진행')).toBe('들어가고, 진행')
+    expect(plainText('찍음 여부 모름')).toBe('찍었는지 모름')
+    expect(plainText('원장 구간')).toBe('지문 길이 단계')
+    expect(plainText('맞춘 교재예요. AI 검수만 거쳤어요.')).toBe('맞춘 교재예요. AI 가 먼저 살펴본 교재예요.')
+    expect(plainText('사람이 아니라 AI 검수만 거쳤어요.')).toBe('사람이 아니라 AI 가 먼저 살펴봤어요.')
   })
 })

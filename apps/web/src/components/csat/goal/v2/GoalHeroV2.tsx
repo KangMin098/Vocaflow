@@ -25,7 +25,7 @@ export function distanceSays(current: number | null, target: number | null, cell
   if (target === null) return '목표 등급을 정하면 남은 거리가 보여요.'
   if (current === null) return cellsLeft > 0 ? `채울 자리 ${cellsLeft}개 남음 · 지금 등급은 시험 결과를 넣으면 보여요.` : '지금 등급은 시험 결과를 넣으면 보여요.'
   const steps = current - target
-  if (steps <= 0) return cellsLeft > 0 ? `등급은 목표에 닿았어요 · 굳혀야 할 자리 ${cellsLeft}개` : '목표 등급에 닿았어요.'
+  if (steps <= 0) return cellsLeft > 0 ? `등급은 목표에 닿았어요 — 남은 자리 ${cellsLeft}개를 채우면 도달로 봐요` : '목표 등급에 닿았어요.'
   return `${steps}등급 더 올라가면 돼요${cellsLeft > 0 ? ` · 채울 자리 ${cellsLeft}개` : ''}`
 }
 
