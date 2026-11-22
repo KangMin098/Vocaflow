@@ -144,7 +144,8 @@ describe('정답 공개 경로(2026-10-24 P1~P5)', () => {
     expect(overview).not.toMatch(/useEffect\(\(\) => \{[^}]*(onReveal|openAnalysis)/)
     // 호출은 위 네 곳 + 판단 먼저의 「바로 해설 보기」(2026-11-14 · skipToContrast — 학습자가 누른 단추의 처리기) — 효과(useEffect) 안에서 부르지 않는다
     //   + 전에 판단한 문항의 「내 판단과 대조 다시 보기」(reopenContrast — 역시 누른 단추의 처리기)
-    expect(theater.match(/requestReveal\(/g)?.length).toBe(6)
+    //   + 공개 뒤 「하이라이트만」(requestPlay — 누른 단추의 처리기 · 공개 뒤라 즉시 true)
+    expect(theater.match(/requestReveal\(/g)?.length).toBe(7)
     const reopen = theater.slice(theater.indexOf('const reopenContrast = () => {'), theater.indexOf('const contrastPlan = useMemo'))
     expect(reopen.match(/requestReveal\('judgment_scene'\)/g)?.length).toBe(1)
     //   선언 1 + 단추 2(전에 판단한 문항 · 전에 「바로 해설 보기」 로 건너뛴 문항 — 2026-11-15) — 둘 다 누른 단추의 처리기

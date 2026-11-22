@@ -111,7 +111,7 @@ import { withRecheckResult, type RecheckFlow as RecheckFlowData } from '@/lib/cs
 import { focusLoopHead, LoopEmpty, LoopNextBar, type LoopStep } from './LoopNextBar'
 import nextBarStyles from './loop-next-bar.module.css'
 import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
-import { skeletonSentenceForRange } from './judge-paper-pick'
+import { judgePaperStatus, skeletonSentenceForRange } from './judge-paper-pick'
 import { ApplyCriterionCard, ApplyOutcomeNote } from './ApplyCriterion'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
@@ -1423,9 +1423,13 @@ export function AnalysisTheater({
     // 정답이 이미 공개된 뒤(판단·대조를 마친 「얻은 것」 등) — 공개 경로를 물을 까닭이 없다. 선택 창은 머리 아래(화면 밖)에 떠서
     // 누른 단추가 아무 일도 안 하는 것처럼 보였다 → 전체 경로로 바로 튼다(노출 원장은 이미 기록됨)
     if (revealed && !answerHide) {
-      setLecturePath('full')
-      setAnswerConsent(true)
-      return lec.start(from, 'start', 'full')
+      // 동의는 공개 경로 한 곳(requestReveal)으로만 — 공개 뒤라 즉시 true
+      void requestReveal('lecture_full').then((ok) => {
+        if (!ok) return
+        setLecturePath('full')
+        lec.start(from, 'start', 'full')
+      })
+      return
     }
     setChooser({ from, byLearner: true })
   }
@@ -1909,7 +1913,7 @@ export function AnalysisTheater({
             </button>
           ) : null}
           <div className={styles.stream}>
-            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} highlights={!paperTones && flowRanges.length ? flowRanges : undefined} tones={paperTones} mark={paperMarkReq} onSentenceSelect={v2 && judging && paperStatus === 'ready' && map?.sentences.length ? (r) => { const k = skeletonSentenceForRange(currentPassage, map.sentences.map((x) => x.chars), r); if (k != null) setJudgeSentence(judgeSentence === k ? null : k) } : undefined} />
+            <ItemPaper key={itemId} catalog={paper.catalog} examId={paper.examId} no={paper.no} onPassageChange={setQuotePassage} highlight={msPaperMark} highlights={!paperTones && flowRanges.length ? flowRanges : undefined} tones={paperTones} mark={paperMarkReq} onSentenceSelect={v2 && judging && paperStatus === 'ready' && paperVisible(paperOpen, narrow) && map?.sentences.length ? (r) => { const k = skeletonSentenceForRange(currentPassage, map.sentences.map((x) => x.chars), r); if (k != null) setJudgeSentence(judgeSentence === k ? null : k) } : undefined} />
           </div>
           {/* 문항 단위 행동 — 「마치기」 는 열람 종료이지 이해 판정이 아니다 */}
           <div className={styles.itemActions} data-testid="workspace-actions">
@@ -1974,7 +1978,7 @@ export function AnalysisTheater({
                 onSkip={skipToContrast}
                 onSentence={setJudgeSentence}
                 paperReady={paperStatus === 'ready'}
-                paperStatus={paperStatus}
+                paperStatus={judgePaperStatus(paperStatus, paperVisible(paperOpen, narrow))}
                 selectedSentence={judgeSentence}
                 sentencesFailed={mapFailed && !(map?.sentences ?? []).length}
                 givenFirst={typeId === 'R-INSERT'}
