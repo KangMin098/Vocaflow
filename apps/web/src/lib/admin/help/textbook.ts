@@ -47,7 +47,26 @@ export const TBP_HELP: HelpRegistry = {
           '주문은 **대기열에 넣기만** 합니다 — 화면은 글을 읽거나 쓰지 않고, 실행은 일꾼이 합니다. 진행이 안 늘면 일꾼이 돌고 있는지부터 봅니다.',
           '같은 자리에 주문을 두 번 넣으면 두 건이 됩니다(재실행 안전 아님) — 넣기 전에 칸의 「열린 주문 n」을 확인합니다.',
           '읽기 주문의 멈춤 조건: 통과율 60% 미만이 두 번 나오면 주문이 「멈춤」(stopped)이 됩니다 — 실행기가 보고하는 순간 DB 함수가 강제합니다. 그 원천은 그 자리에 맞지 않는다는 신호입니다.',
+          '판정 · 집필 도구(작업 G census · 작업 E e8)는 저장소 밖 다른 작업의 것이라 주문 파일을 스스로 읽지 않습니다 — 아래 드레인의 「손으로 잇기」를 빼먹으면 주문은 running 인 채 진행이 영영 0 입니다.',
         ],
+        drain: {
+          what: '주문 하나를 실제 글로 바꾸는 집행 — scripts/source-order/order-run.mjs 가 주문 ↔ 요청 파일 ↔ 결과를 잇고, 판정 · 집필은 에이전트가 기존 도구로 돌립니다.',
+          prerequisites: [
+            '대기(queued) 주문이 있어야 합니다. 이 worktree 에 apps/web/.env.local 이 없으면 cwd 를 D:/workspace/Vocaflow-main-serving 으로 두고 스크립트를 절대 경로로 부릅니다(기존 로더가 cwd 의 .env.local 을 읽음).',
+            '모든 명령은 기본 미리보기 — 쓰려면 --commit.',
+          ],
+          procedure: [
+            { title: '① 읽기 주문 시작', detail: 'order-run.mjs --start --kind read (--id <주문> | --next) [--round N] --commit — 그 원천에서 원장 판정이 없는 글(권리 사용 가능 · 비보관 · 본문 있음)을 편수만큼 id 차례로 골라 scripts/source-order/work/order-<id 8자>-r<N>/READ_REQUEST.json 을 쓰고 주문을 running 으로 바꿉니다. 재실행 안전(같은 DB → 같은 목록 · 다음 라운드는 앞 라운드 글을 뺌).' },
+            { title: '② 읽기 — 손으로 잇기(census)', detail: '저장소 밖 _g/census/tools/census-export1_1.mjs 의 NEW_GROUPS 에 한 줄을 더합니다: \'order-xxxxxxxx-r1\': { ids_file: \'<READ_REQUEST.json 의 경로>\', keep: () => true, expected: <count> }. 그다음 기존 순서 그대로 — census-export1_1 --group <무리> → 깊은 읽기(1.1) 실행 → census-ledger-export --group <무리> --db token → source-ledger-load.mjs --dir <out/ledger/<무리>> --dry-run → --commit --batch 50(500행은 statement timeout) → 띠 판정(v21) → _f/long-a/band-rows-any.mjs <무리> → ledger-band-load.mjs --file <그 줄> --judged-at <판정 파일 시각> --commit. 적재 도구는 모두 이미 있는 것만 건너뜁니다(재실행 안전).' },
+            { title: '③ 집필 주문 시작 · 손으로 잇기(e8)', detail: 'order-run.mjs --start --next --commit → work/order-<id 8자>/WRITE_REQUEST.json(level H1|H2|H3 · target_type · count). 저장소 밖 _h/write/tools 의 e8-orders-r*(씨앗 · --level --count) → e8-continue(계획 · 집필 · 되읽기)를 그 값으로 부릅니다. 결과는 _h/write/out/<무리>/E8_RESULT.json. **주문 하나에 무리 하나** — E8_RESULT 에 유형별 통과 수가 없어 섞이면 진행이 많게 셉니다. 새 글은 newtext-articles.mjs 로 글 행을 넣고 ② 의 원장 길을 타야 자리표 보유에 들어옵니다.' },
+            { title: '④ 결과 되돌리기', detail: 'order-run.mjs --import --id <주문> --group <무리,…> --commit — 읽기는 그 무리 글의 지문 구간 중 주문 띠(in/edge · 해시 일치) 비율을, 집필은 통과/계획을 라운드 pass_rate 로 넣고 done 을 누계합니다. 이미 넣은 무리 · 아직 적재 전인 무리는 건너뜁니다(재실행 안전). 멈춤 규칙은 DB 함수가 강제합니다.' },
+          ],
+          verify: ['주문 탭의 진행(한 편수 / 편수)이 늘고, 끝나면 상태가 「완료」 또는 「멈춤」이 됩니다.', '자리 탭의 그 칸 보유가 늘었는지 봅니다(읽기 주문은 띠 판정까지 적재돼야 늡니다).'],
+          recovery: [
+            '「멈춤」이면 그 원천 · 띠의 수율이 멈춤 기준 아래라는 뜻입니다 — 같은 주문을 다시 돌리지 말고 다른 원천이나 집필 주문으로 바꿉니다. 기준이 원천에 비해 높았다면 새 주문을 낮은 멈춤 기준으로 넣습니다.',
+            '적재가 statement timeout 이면 source-ledger-load 를 --batch 50 으로 다시 돌립니다 — 앞 묶음까지 들어간 것은 건너뜁니다.',
+          ],
+        },
       },
       '원천': {
         summary: '맨 위 「미판정 n편」(원천별 · 큰 순)이 먼저입니다 — 판정되지 않은 글은 자리표 보유에 들어가지 않습니다. 아래 표는 원천별 글 · 판정 · 띠 안 · 띠 아래 · 안 씀 · 미판정과 많은 탈락 까닭 셋, 정책 값입니다.',
