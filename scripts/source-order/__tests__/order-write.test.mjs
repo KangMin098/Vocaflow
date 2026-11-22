@@ -91,3 +91,13 @@ test('심경 · 목적 꼴 검사', async () => {
   assert.deepEqual(purposePlanErrors({ purpose: 'request', purpose_sentence: 6, background_sentences: [2, 3] }, 9), [])
   assert.ok(purposePlanErrors({ purpose: 'request', purpose_sentence: 9, background_sentences: [2] }, 9).length > 0)
 })
+
+test('결과 — 목적 되읽기가 다른 목적이면 탈락', () => {
+  const c = buildWriteChunk({ ...req, target_type: 'purpose', count: 1 })
+  const slot = c.slots[0]
+  const text = Array.from({ length: 8 }, (_, i) => `Sentence number ${i + 1} has some ordinary words in it for the letter body here today.`).join(' ')
+  const a = { slot_id: slot.slot_id, text, purpose_plan: { purpose: 'request', purpose_sentence: 5, background_sentences: [2, 3] } }
+  const judge = { results: [{ slot_id: slot.slot_id, text_sha256: sha256(text), level_gap: 0, judgment: { decision: 'use', purpose_unique: true, chosen_purpose: 'thanks' } }] }
+  const r = assessOrder(c, new Map([[slot.slot_id, a]]), judge)
+  assert.ok(r.failures[0].reasons.some((x) => x.includes('다른 목적')))
+})
