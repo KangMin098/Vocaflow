@@ -280,3 +280,22 @@ describe('써서 채움 진행', () => {
     expect(m.size).toBe(1)
   })
 })
+
+describe('원천별 띠 분포 · 읽기 원천 순', () => {
+  it('그 띠 in·edge 비율 큰 순 · 띠 모름은 뒤 · 미판정 많다고 앞서지 않음', async () => {
+    const { bandMixBySource, rankReadSources, bandShare } = await import('../view')
+    const mix = bandMixBySource([
+      { source: 'voa', exam_band: 'below', band_fit: 'in', n: 83 }, { source: 'voa', exam_band: 'hak1', band_fit: 'edge', n: 17 },
+      { source: 'plos', exam_band: 'top', band_fit: 'in', n: 60 }, { source: 'plos', exam_band: 'top', band_fit: 'out', n: 40 },
+      { source: null, exam_band: 'top', band_fit: 'in', n: 5 },
+    ])
+    expect(mix.get('voa')).toEqual({ sample: 100, fit: { below: 83, hak1: 17 } })
+    expect(bandShare(mix.get('plos'), 'top')).toBe(0.6)
+    const yieldRows = [{ source: 'voa', unjudged: 3000 }, { source: 'plos', unjudged: 40 }, { source: 'nasa', unjudged: 9000 }, { source: 'done', unjudged: 0 }]
+    const r = rankReadSources(yieldRows, mix, 'top')
+    expect(r.map((x) => x.source)).toEqual(['plos', 'voa', 'nasa'])
+    expect(r[1].share).toBe(0)
+    expect(r[2]).toMatchObject({ share: null, mixText: '띠 모름' })
+    expect(r[0].mixText).toMatch(/고3 · 수능 60% · 표본 100$/)
+  })
+})

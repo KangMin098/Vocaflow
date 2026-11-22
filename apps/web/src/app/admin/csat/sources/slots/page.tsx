@@ -18,7 +18,7 @@ import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/de
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
   applyPlans, buildSlotGrid, groupYieldRows, neighborReason, plainLedgerHeadline, shortByVerdict, SOURCE_GROUP_LABEL, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
-  DEFAULT_STOP_PCT, DEFAULT_STOP_ROUNDS, defaultOrderCount, openOrdersBySlot, writtenBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
+  DEFAULT_STOP_PCT, DEFAULT_STOP_ROUNDS, defaultOrderCount, openOrdersBySlot, writtenBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, bandMixBySource, rankReadSources,
   slotKey, summarizeGaps, summarizeOrders, summarizeUnjudged, type PlanView, type SlotOrderRow,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
@@ -227,7 +227,9 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   const orderKind = selResult ? orderKindFor(selResult.verdict) : null
   // 읽기 주문의 원천 후보는 원천 탭의 미판정 큰 순 — 읽기 주문을 낼 수 있을 때만 읽는다.
   const yieldRows = orderKind === 'read' ? yieldAll : null
-  const orderSources = yieldRows ? readOrderSources(yieldRows.data) : []
+  const bandMix = orderKind === 'read' ? await call<{ source: string | null; exam_band: string | null; band_fit: string | null; n: number | null }>(db, 'admin_source_band_mix') : null
+  // 띠 분포를 못 읽으면 오류를 보이고 모든 원천을 「띠 모름」으로(미판정 큰 순) — 0 으로 삼키지 않는다.
+  const orderSources = yieldRows && sel ? rankReadSources(yieldRows.data, bandMixBySource(bandMix?.data ?? []), sel.band) : []
   const orderError = first(sp.orderError)
   const orderSaved = first(sp.orderSaved) === '1'
 
@@ -364,9 +366,21 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                   <label className={s.planField}>원천
                     <select name="source" required defaultValue={orderSources[0]?.source ?? ''} className={s.reuseSelect}>
                       {orderSources.length === 0 ? <option value="">미판정 원천 없음</option> : null}
-                      {orderSources.map((o) => <option key={o.source} value={o.source}>{o.source} · 미판정 {o.unjudged.toLocaleString()}</option>)}
+                      {orderSources.map((o) => <option key={o.source} value={o.source}>{o.source} · {SLOT_BAND_LABEL[sel.band]} 맞음 {o.share == null ? '띠 모름' : `${Math.round(o.share * 100)}%`} · 미판정 {o.unjudged.toLocaleString()}</option>)}
                     </select>
                   </label>
+                ) : null}
+                {orderKind === 'read' && bandMix?.error ? <ErrorBox msg={`${bandMix.error} — 띠 분포 없이 미판정 순`} /> : null}
+                {orderKind === 'read' && orderSources.length ? (
+                  <table className={s.list}>
+                    <caption className={s.note}>원천별 띠 분포(이미 띠 판정된 구간 · in·edge 비율) — {SLOT_BAND_LABEL[sel.band]}에 맞는 원천 순</caption>
+                    <thead><tr><th scope="col">원천</th><th scope="col">{SLOT_BAND_LABEL[sel.band]} 맞음</th><th scope="col">띠 분포</th><th scope="col">미판정</th></tr></thead>
+                    <tbody>
+                      {orderSources.map((o) => (
+                        <tr key={o.source}><th scope="row">{o.source}</th><td>{o.share == null ? '띠 모름' : `${Math.round(o.share * 100)}%`}</td><td className="break-keep">{o.mixText}</td><td>{o.unjudged.toLocaleString()}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
                 ) : null}
                 <label className={s.planField}>편수<input name="targetCount" inputMode="numeric" pattern="[0-9]*" required defaultValue={Math.min(5000, Math.max(1, defaultOrderCount(selResult)))} /></label>
                 <label className={s.planField}>멈춤 통과율(%)<input name="stopPct" inputMode="decimal" defaultValue={DEFAULT_STOP_PCT} /></label>
