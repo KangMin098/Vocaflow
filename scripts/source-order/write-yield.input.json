@@ -1,6 +1,6 @@
 {
  "$comment": "집필량 실측 입력(지시판 02:16). 출처는 행마다 source — vocaflow-csat-redesign-20261114 의 STATUS_W · STATUS_N · NOW_W · NOW_N · _f/W_order-*-ids.json · G 띠 판정. 못 찾은 값은 null(「모름」) — 0 으로 메우지 않는다. prefilter=null 은 예비 거름이 생기기 전(00:54 넣기 규격 전) 라운드 — 거름 없이 K1 에 들어감. origin=e8 은 작업 E 설계 글(W 주문 아님 · 띠 판정 없음).",
- "collected_at": "2026-11-23(02:56 보충)",
+ "collected_at": "2026-11-23(05:16 보충)",
  "grade_band": {
   "g1": "hak1",
   "g2": "hak2",
@@ -588,6 +588,74 @@
     "hak2": 6
    },
    "source": "vocaflow-csat-redesign-20261114/_f/W_order-eec0690e-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고3 넣기 eec0690e」)"
+  },
+  {
+   "round_name": "933c0aea",
+   "order_id": null,
+   "round": 1,
+   "type": "long_refer",
+   "grade": "g2",
+   "written": 5,
+   "judged": 5,
+   "bands": {
+    "hak2": 3,
+    "top": 2
+   },
+   "source": "vocaflow-csat-redesign-20261114/STATUS_W 04:49 · _f/W_order-933c0aea-ids.json (띠 · 원장 적재)"
+  },
+  {
+   "round_name": "933c0aea-r2",
+   "order_id": null,
+   "round": 2,
+   "type": "long_refer",
+   "grade": "g2",
+   "written": 9,
+   "judged": 9,
+   "bands": {
+    "hak1": 8,
+    "hak2": 1
+   },
+   "source": "vocaflow-csat-redesign-20261114/STATUS_W 04:58 정정 · _f/W_order-933c0aea-r2-ids.json (띠 · 원장 적재)"
+  },
+  {
+   "round_name": "933c0aea-r3",
+   "order_id": null,
+   "round": 3,
+   "type": "long_refer",
+   "grade": "g2",
+   "written": 10,
+   "judged": 10,
+   "bands": {
+    "hak2": 9,
+    "hak1": 1
+   },
+   "source": "vocaflow-csat-redesign-20261114/STATUS_W 05:07 · _f/W_order-933c0aea-r3-ids.json (띠 · 원장 적재)"
+  },
+  {
+   "round_name": "933c0aea-r4",
+   "order_id": null,
+   "round": 4,
+   "type": "long_refer",
+   "grade": "g2",
+   "written": 10,
+   "judged": 10,
+   "bands": {
+    "hak1": 10
+   },
+   "source": "vocaflow-csat-redesign-20261114/STATUS_W 05:16 (띠 · 원장 적재)"
+  },
+  {
+   "round_name": "a5cf572e",
+   "order_id": null,
+   "round": 1,
+   "type": "long_refer",
+   "grade": "g1",
+   "written": 15,
+   "judged": 15,
+   "bands": {
+    "hak1": 15
+   },
+   "source": "vocaflow-csat-redesign-20261114/STATUS_W 04:44 · _f/W_order-a5cf572e-ids.json"
   }
  ],
  "k1_rounds": [
@@ -829,6 +897,7 @@
  "unknown_notes": [
   "고1 · 고2 목적 · 심경: 고2 R5-D1 2권 932b3b2f 는 admitted 24 만 있고 넣은 수 없음(STATUS_N 00:45) · 고1 R5-D1 은 analyst 26 통과 뒤 Codex 중(STATUS_N 01:5x · 04:0x) — K1 모름",
   "지칭 2권째: la-20261123-w-k3ref2 16→8 은 이미 반영 · r1d1b2 11문항은 Codex 대기(STATUS_N 04:0x) — 더 없음",
-  "고2 순서 2권째 g2ord4 · g2ord5 는 Codex 대기(STATUS_N 04:0x) — 반영 안 함"
+  "고2 순서 2권째 g2ord4 · g2ord5 는 Codex 대기(STATUS_N 04:0x) — 반영 안 함",
+  "고2 장문 지칭 933c0aea: 띠 r1~r3 13/24(54%) · r3 만 9/10 · r4 0/10 → 누적 13/34. 출제 가능(W 블라인드 use) 12편(r1 03·04·05 + r2 1 + r3 8 · r3-06 fix 로 뺌 · STATUS_W 05:08). K1 미측정."
  ]
 }
