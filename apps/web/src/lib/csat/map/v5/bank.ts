@@ -217,6 +217,19 @@ const BAND_ORDER = { in: 0, below: 1, above: 2 } as const
  * 한 칸에 보일 교재 — 정확 단이 있으면 그것만(다 풀었으면 그 뒤에 이웃을 「다음에 해 볼 수 있는 것」 으로) · 없으면 이웃 단(쉬운 쪽 먼저).
  * 순서: 안 푼 것 → 지문 수준이 기준 범위 안 → 판이 새 것. 화면은 앞의 셋(OFFERS_SHOWN)을 먼저 보이고 나머지는 「더 보기」.
  */
+/**
+ * 같은 칸에 같은 이름의 권이 둘 이상이면 학습자가 가를 수 있게 이름 끝에 「 · n권」 을 붙인다(V 21:05 — 고1 V2-D3 두 권이 같은 이름).
+ * 차례 = 판(edition) 오름차순 · 같으면 id 차례(결정적). 이름이 하나뿐인 권은 그대로. 제자리에서 고친다.
+ */
+export function numberSameTitles<T extends { id: string; title: string; edition: number }>(xs: T[]): T[] {
+  const groups = new Map<string, T[]>()
+  for (const o of xs) groups.set(o.title, [...(groups.get(o.title) ?? []), o])
+  for (const g of groups.values()) {
+    if (g.length < 2) continue
+    ;[...g].sort((a, b) => a.edition - b.edition || (a.id < b.id ? -1 : 1)).forEach((o, i) => { o.title = `${o.title} · ${i + 1}권` })
+  }
+  return xs
+}
 export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, finished: ReadonlySet<string> = new Set(), byBasis = false): CellOffer[] {
   const seen = new Set<string>()
   const fitted: CellOffer[] = []
@@ -227,6 +240,7 @@ export function offersForCell(found: BankOffer[], basis: Basis, cell: CellId, fi
     seen.add(o.id)
     fitted.push({ ...o, ...f, finished: finished.has(o.id), next: false })
   }
+  numberSameTitles(fitted)
   const sort = (xs: CellOffer[]) => [...xs].sort((a, b) => Number(a.finished) - Number(b.finished) || FIT_ORDER[a.fit] - FIT_ORDER[b.fit] || BAND_ORDER[a.passageBand] - BAND_ORDER[b.passageBand] || b.edition - a.edition)
   const exact = sort(fitted.filter((o) => o.tier === 'exact'))
   const near = sort(fitted.filter((o) => o.tier === 'neighbor'))

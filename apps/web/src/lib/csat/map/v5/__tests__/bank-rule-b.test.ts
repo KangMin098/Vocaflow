@@ -111,3 +111,15 @@ describe('은행 조회 유형 · 계획 줄의 fit', () => {
     expect(productPickOf({ id, title: 't', lessonsPerWeek: 4 })).toEqual({ id, title: 't', lessonsPerWeek: 4 })
   })
 })
+
+describe('같은 칸 같은 이름의 권(V 21:05)', () => {
+  it('이름이 같은 권이 둘이면 「 · n권」 을 판 · id 차례로 붙이고, 하나뿐인 이름은 그대로', () => {
+    const a = offer(['topic', 'main_point'], { title: '고3 주제 2주' })
+    const b = offer(['topic', 'main_point'], { title: '고3 주제 2주' })
+    const c = offer(['topic', 'main_point'], { title: '고3 요지 2주' })
+    const shown = offersForCell([b, a, c], K, 'R3-D2')
+    expect(shown.map((o) => o.title).sort()).toEqual(['고3 요지 2주', '고3 주제 2주 · 1권', '고3 주제 2주 · 2권'])
+    expect(shown.find((o) => o.id === a.id)!.title).toBe('고3 주제 2주 · 1권')
+    expect(a.title).toBe('고3 주제 2주') // 받은 행은 고치지 않는다
+  })
+})
