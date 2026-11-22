@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url'
 
 import { selectIn, serviceDb, writeJson } from '../textbook/_bank.mjs'
 import { BANDS_KEY, FIT_AXES } from './_seed-rewrite.mjs'
+import { applyAxes } from './_band-fit-axes.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const G = process.env.G_CENSUS_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census'
@@ -173,6 +174,23 @@ for (const [type, bs] of Object.entries(table)) for (const [band, c] of Object.e
     for (const d of dropped) delete c.targets[d.axis]
   }
 }
+// ── 띠 맞음 축 보정(지시판 03:18) ── band-fit-axes.mjs 가 W 라운드 전량으로 잰 「맞은 글 / 벗어난 글」 축 차이 가운데
+// 근거 강한 축(_band-fit-axes.mjs 규칙)만 raise · lower 에 반영한다. 대상 칸은 띠 맞음이 낮다고 짚은 칸만(BAND_FIT_AXES.md).
+const AXES_FILE = path.join(ROOT, 'scripts/source-genre/work/band-fit-axes/band-fit-axes.json')
+const AXES_CELLS = new Set(['mood|hak2', 'mood|top', 'purpose|hak2', 'purpose|top', 'order_choice|hak2'])
+if (fs.existsSync(AXES_FILE)) {
+  for (const res of JSON.parse(fs.readFileSync(AXES_FILE, 'utf8')).cells) {
+    const c = table[res.type]?.[res.target]
+    if (!c || !AXES_CELLS.has(`${res.type}|${res.target}`)) continue
+    const { raise, lower, changes } = applyAxes(c, res)
+    if (!changes.length) continue
+    c.raise = raise
+    c.lower = lower
+    c.w_axes = { n: res.n, hit: res.hit, under: res.under, over: res.over, changes, strong: Object.fromEntries(Object.entries(res.axes).filter(([, v]) => v.strong).map(([k, v]) => [k, { dir: v.dir, hit_median: v.hit_median, miss_median: v.miss_median, hi: v.hi, lo: v.lo }])) }
+    // 올리라는 축의 기출 범위 하한이 맞은 글 중앙보다 낮으면 그대로 둔다 — 범위는 바꾸지 않는다(지시 방향만).
+  }
+}
+
 const tableFile = path.join(ROOT, 'scripts/source-genre/writing-band-fit.table.json')
 writeJson(tableFile, { made_by: 'scripts/source-genre/writing-band-fit.mjs', at: new Date().toISOString(), judge_ref: jRef, axis_ko: AXIS_KO, judge_ko: J_KO, type_ko: TYPE_KO, table })
 
