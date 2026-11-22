@@ -11,15 +11,17 @@ import {
   SLOT_BAND_LABEL, SLOT_BANDS, SLOT_TYPES, SLOT_VERDICT_LABEL, SOURCE_POLICY_LABEL, slotTypeLabel,
   type SlotVerdict,
 } from '@/lib/factory/source-slots/definition'
+import type { ReuseMode } from '@/lib/factory/source-slots/demand'
 import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/demand-sources'
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
-  applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parseSlotSelection, slotKey, summarizeGaps,
-  type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow,
+  applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
+  slotKey, summarizeGaps, summarizeUnjudged, type PlanView,
+  type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
 import { createClient } from '@/lib/supabase/server'
 
-import { saveDemandPlanAction } from './actions'
+import { saveDemandPlanAction, saveReuseRuleAction } from './actions'
 import s from './slots.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -32,6 +34,10 @@ interface SpanRow {
   as_type: string | null; level: string | null; quality: number | null; word_count: number | null
   used: boolean | null; exclude_reason: string | null
 }
+/** admin_source_span_fits(p_band, p_type) 한 행 — 표시 없는 구간은 행이 없다 */
+interface SpanFitRow { span_id: string; fit: string | null; reason: string | null }
+const FIT_LABEL: Record<string, string> = { yes: '적합', no: '부적합', unsure: '애매' }
+
 interface YieldRow {
   source: string; articles: number; judged: number; in_band: number; below: number; not_used: number
   unjudged: number; exclude_reasons: Record<string, number> | null
@@ -59,10 +65,11 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 const planUnset = (d: DemandSource) => d.kind !== 'map' && demandPlanUnset(d)
 
 /** 주소 조립 — 탭 · 수요원 · 자리를 함께 남긴다(하나를 바꿔도 나머지는 유지). */
-function slotsHref(p: { tab?: Tab; demand?: DemandSelection; band?: string; type?: string }): string {
+function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; band?: string; type?: string }): string {
   const q = new URLSearchParams()
   if (p.tab === 'sources') q.set('tab', 'sources')
   if (p.demand && p.demand !== 'all') q.set('demand', p.demand)
+  if (p.plan === 'proposed') q.set('plan', 'proposed')
   if (p.band && p.type) { q.set('band', p.band); q.set('type', p.type) }
   const qs = q.toString()
   return `/admin/csat/sources/slots${qs ? `?${qs}` : ''}`
@@ -73,8 +80,14 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
   const tab: Tab = first(searchParams.tab) === 'sources' ? 'sources' : 'slots'
   const demand = parseDemand(searchParams.demand, DEMAND_SOURCES)
   const db = await createClient()
-  const plans = await call<DemandPlanRow>(db, 'admin_source_demand_plans')
-  const sources = applyPlans(DEMAND_SOURCES, plans.data)
+  const planView = parsePlanView(searchParams.plan)
+  const [plans, settings] = await Promise.all([
+    call<DemandPlanRow>(db, 'admin_source_demand_plans_v2'),
+    call<{ reuse_rule: unknown }>(db, 'admin_source_slot_settings'),
+  ])
+  const sources = applyPlans(DEMAND_SOURCES, plans.data, planView)
+  const reuse = parseReuseRule(settings.data[0]?.reuse_rule)
+  const reuseError = first(searchParams.reuseError)
   const chosen = demand === 'all' ? null : sources.find((d) => d.id === demand) ?? null
   const plan = chosen ? plans.data.find((p) => p.demand_id === chosen.id) ?? null : null
   const planError = first(searchParams.planError)
@@ -91,33 +104,59 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
       </header>
       <nav className={s.tabs} aria-label="자리표 보기">
         {(Object.keys(TABS) as Tab[]).map((t) => (
-          <Link key={t} href={slotsHref({ tab: t, demand })}
+          <Link key={t} href={slotsHref({ tab: t, demand, plan: planView })}
             className={s.tab} aria-current={t === tab ? 'page' : undefined}>{TABS[t]}</Link>
         ))}
       </nav>
       <nav className={s.demand} aria-label="수요원">
         <span className={s.demandLabel}>수요원</span>
         {[{ id: 'all', name: '전체', unset: false }, ...sources.map((d) => ({ id: d.id, name: d.name, unset: planUnset(d) }))].map((d) => (
-          <Link key={d.id} href={slotsHref({ tab, demand: d.id })} className={s.demandChip} aria-current={d.id === demand ? 'true' : undefined}>
+          <Link key={d.id} href={slotsHref({ tab, demand: d.id, plan: planView })} className={s.demandChip} aria-current={d.id === demand ? 'true' : undefined}>
             {d.name}{d.unset ? <span className={s.flags}> · 계획 미정</span> : null}
           </Link>
         ))}
       </nav>
+      <div className={s.demand} role="group" aria-label="계획 보기 · 겹쳐 쓰기">
+        <span className={s.demandLabel}>계획 보기</span>
+        {(['confirmed', 'proposed'] as PlanView[]).map((v) => (
+          <Link key={v} href={slotsHref({ tab, demand, plan: v })} className={s.demandChip} aria-current={v === planView ? 'true' : undefined}>
+            {v === 'confirmed' ? '확정 기준' : '제안 포함'}
+          </Link>
+        ))}
+        <form action={saveReuseRuleAction} className={s.reuseForm}>
+          <label className={s.demandLabel}>겹쳐 쓰기
+            <select name="mode" defaultValue={reuse.mode} className={s.reuseSelect}>
+              <option value="one_open_book">한 글은 한 권에만(필요 = 합)</option>
+              <option value="shared">여러 권이 같이 씀(필요 = 최댓값)</option>
+            </select>
+          </label>
+          <input type="hidden" name="back" value={slotsHref({ tab, demand, plan: planView })} />
+          <button type="submit" className={s.demandChip}>바꾸기</button>
+          {!settings.error && !reuse.known ? <span className={s.flags}>저장된 규칙 없음 — 기본(한 권) 사용</span> : null}
+        </form>
+      </div>
+      {settings.error ? <ErrorBox msg={`${settings.error} — 기본(한 권) 규칙으로 셈`} /> : null}
+      {reuseError ? <p role="alert" className={s.error}>{reuseError}</p> : null}
       {plans.error ? <ErrorBox msg={plans.error} /> : null}
       {chosen && chosen.kind !== 'map' ? (
         <form action={saveDemandPlanAction} className={s.planForm} aria-label={`${chosen.name} 계획 값`}>
           <input type="hidden" name="demandId" value={chosen.id} />
-          <strong className={s.planTitle}>계획 값 — {chosen.name}</strong>
-          <label className={s.planField}>권 수<input name="books" inputMode="numeric" pattern="[0-9]*" defaultValue={chosen.books ?? ''} /></label>
-          <label className={s.planField}>권당 지문<input name="passagesPerBook" inputMode="numeric" pattern="[0-9]*" defaultValue={chosen.passagesPerBook ?? ''} /></label>
-          <label className={s.planField}>권당 문항<input name="itemsPerBook" inputMode="numeric" pattern="[0-9]*" defaultValue={chosen.itemsPerBook ?? ''} /></label>
-          <label className={`${s.planField} ${s.planNote}`}>메모(근거)<input name="note" maxLength={500} defaultValue={plan?.note ?? ''} /></label>
-          <button type="submit" className={s.planSave}>저장</button>
-          <p className={s.note}>빈 칸 = 계획 미정(0 으로 세지 않음). 정해진 계획만 넣습니다.{plan?.updated_at ? ` 마지막 저장 ${plan.updated_at.slice(0, 16).replace('T', ' ')}` : ''}</p>
+          <strong className={s.planTitle}>
+            계획 값 — {chosen.name} · {plan ? (planStatusOf(plan) === 'confirmed' ? '확정' : '제안') : '저장 없음'}
+          </strong>
+          {plan?.evidence ? <p className={s.note}>근거: {plan.evidence}</p> : null}
+          <label className={s.planField}>권 수<input name="books" inputMode="numeric" pattern="[0-9]*" defaultValue={plan?.books ?? chosen.books ?? ''} /></label>
+          <label className={s.planField}>권당 지문<input name="passagesPerBook" inputMode="numeric" pattern="[0-9]*" defaultValue={plan?.passages_per_book ?? chosen.passagesPerBook ?? ''} /></label>
+          <label className={s.planField}>권당 문항<input name="itemsPerBook" inputMode="numeric" pattern="[0-9]*" defaultValue={plan?.items_per_book ?? chosen.itemsPerBook ?? ''} /></label>
+          <label className={`${s.planField} ${s.planNote}`}>근거(확정에 필수)<input name="evidence" maxLength={500} defaultValue={plan?.evidence ?? ''} /></label>
+          <label className={`${s.planField} ${s.planNote}`}>메모<input name="note" maxLength={500} defaultValue={plan?.note ?? ''} /></label>
+          <button type="submit" name="status" value="proposed" className={s.demandChip}>제안으로 저장</button>
+          <button type="submit" name="status" value="confirmed" className={s.planSave}>확정</button>
+          <p className={s.note}>빈 칸 = 계획 미정(0 으로 세지 않음). 제안값은 「제안 포함」 보기에서만 셈에 들어갑니다.{plan?.updated_at ? ` 마지막 저장 ${plan.updated_at.slice(0, 16).replace('T', ' ')}` : ''}</p>
           {planError ? <p role="alert" className={s.error}>{planError}</p> : planSaved ? <p role="status" className={s.note}>저장했습니다.</p> : null}
         </form>
       ) : null}
-      {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} /> : <SourcesTab db={db} />}
+      {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} reuse={reuse.mode} planView={planView} /> : <SourcesTab db={db} />}
     </div>
   )
 }
@@ -126,14 +165,22 @@ function ErrorBox({ msg }: { msg: string }) {
   return <p role="alert" className={s.error}>불러오기 실패 — {msg}</p>
 }
 
-async function SlotsTab({ db, sp, demand, sources }: { db: Db; sp: SP; demand: DemandSelection; sources: readonly DemandSource[] }) {
-  const [counts, gaps] = await Promise.all([
+async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
+  db: Db; sp: SP; demand: DemandSelection; sources: readonly DemandSource[]; reuse: ReuseMode; planView: PlanView
+}) {
+  const [counts, gaps, fitCounts] = await Promise.all([
     call<SlotCountRow>(db, 'admin_source_slot_counts'),
     call<LedgerGapRow>(db, 'admin_source_ledger_gaps'),
+    call<SlotFitRow>(db, 'admin_source_slot_fit_counts'),
   ])
   const sel = parseSlotSelection(sp.band, sp.type)
-  const spans = sel ? await call<SpanRow>(db, 'admin_source_slot_spans', { p_band: sel.band, p_type: sel.type, p_limit: 200 }) : null
-  const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources })
+  const [spans, spanFits] = sel ? await Promise.all([
+    call<SpanRow>(db, 'admin_source_slot_spans', { p_band: sel.band, p_type: sel.type, p_limit: 200 }),
+    call<SpanFitRow>(db, 'admin_source_span_fits', { p_band: sel.band, p_type: sel.type }),
+  ]) : [null, null]
+  const fitBySpan = new Map((spanFits?.data ?? []).map((f) => [f.span_id, f]))
+  // 적합 표시를 못 읽으면 표시 없이(as_type 셈) 판정하고 오류를 알린다 — 0 으로 삼키지 않는다.
+  const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources, fits: fitCounts.data, reuse })
   const gapSum = summarizeGaps(gaps.data)
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
 
@@ -151,6 +198,7 @@ async function SlotsTab({ db, sp, demand, sources }: { db: Db; sp: SP; demand: D
 
       {counts.error || !grid ? <ErrorBox msg={counts.error ?? '자리 수를 읽지 못했습니다'} /> : (
         <>
+          {fitCounts.error ? <ErrorBox msg={`${fitCounts.error} — 적합 표시 없이 셈`} /> : null}
           {grid.unknownRows > 0 ? <p className={s.note}>정의에 없는 띠·유형 행 {grid.unknownRows}개는 표에 올리지 않았습니다.</p> : null}
           <ul className={s.legend} aria-label="판정 범례">
             {(Object.keys(SLOT_VERDICT_LABEL) as SlotVerdict[]).map((v) => (
@@ -175,12 +223,16 @@ async function SlotsTab({ db, sp, demand, sources }: { db: Db; sp: SP; demand: D
                       const k = slotKey(b, t)
                       const unsetHere = grid.planUnset.has(k)
                       const missing = (grid.unsetSources.get(k) ?? []).map((id) => sources.find((d) => d.id === id)?.name ?? id)
-                      const flags = [r.passEstimated ? '어림' : null, r.typeUnconfirmed ? '유형 미확인' : null].filter(Boolean).join(' · ')
+                      const fit = grid.fits.get(k)
+                      const flags = [
+                        r.passEstimated ? '어림' : null, r.typeUnconfirmed ? '유형 미확인' : null,
+                        fit && fit.marked > 0 ? `표시 ${fit.yes}/${fit.marked}` : null,
+                      ].filter(Boolean).join(' · ')
                       const verdictText = unsetHere ? '계획 미정' : SLOT_VERDICT_LABEL[r.verdict]
                       const numsText = unsetHere ? `보유 ${r.have.toLocaleString()}` : `${r.have.toLocaleString()} / ${r.needed.toLocaleString()}`
                       return (
                         <td key={b}>
-                          <Link href={`${slotsHref({ demand, band: b, type: t })}#detail`} scroll={false}
+                          <Link href={`${slotsHref({ demand, plan: planView, band: b, type: t })}#detail`} scroll={false}
                             className={`${s.cell} ${unsetHere ? s.vOut : VERDICT_CLASS[r.verdict]}`} aria-current={active ? 'true' : undefined}
                             aria-label={`${SLOT_BAND_LABEL[b]} ${slotTypeLabel(t)} — ${verdictText}, ${unsetHere ? numsText : `보유 ${r.have} / 필요 ${r.needed}`}${flags ? `, ${flags}` : ''}${missing.length ? `, 계획 미정 ${missing.length}: ${missing.join(' · ')}` : ''}`}>
                             <span className={s.verdict}>{verdictText}</span>
@@ -209,17 +261,23 @@ async function SlotsTab({ db, sp, demand, sources }: { db: Db; sp: SP; demand: D
                 통과율 {Math.round(selResult.passRate * 100)}%{selResult.passEstimated ? '(어림)' : ''} · 이미 씀 {grid.used.get(slotKey(sel.band, sel.type)) ?? 0}
               </p>
             ) : null}
+            {spanFits?.error ? <ErrorBox msg={`${spanFits.error} — 유형 적합 열을 비움`} /> : null}
             {spans?.error ? <ErrorBox msg={spans.error} /> : spans && spans.data.length === 0 ? <p className={s.note}>이 자리에 걸린 글이 없습니다.</p> : spans ? (
               <div className={s.scroll}>
                 <table className={s.list}>
                   <caption className={s.srOnly}>이 자리의 글 — 상위 200</caption>
-                  <thead><tr><th scope="col">제목</th><th scope="col">원천</th><th scope="col">띠 맞음</th><th scope="col">유형</th><th scope="col">수준</th><th scope="col">품질</th><th scope="col">낱말</th><th scope="col">씀</th><th scope="col">탈락 까닭</th></tr></thead>
+                  <thead><tr><th scope="col">제목</th><th scope="col">원천</th><th scope="col">띠 맞음</th><th scope="col">유형</th><th scope="col">수준</th><th scope="col">품질</th><th scope="col">낱말</th><th scope="col">씀</th><th scope="col">탈락 까닭</th><th scope="col">유형 적합</th></tr></thead>
                   <tbody>
                     {spans.data.map((x) => (
                       <tr key={x.span_id}>
                         <td>{x.title ?? x.article_id}</td><td>{x.source ?? '—'}</td><td>{x.band_fit ?? '—'}</td>
                         <td>{x.as_type ? slotTypeLabel(x.as_type) : '—'}</td><td>{x.level ?? '—'}</td><td>{x.quality ?? '—'}</td>
                         <td>{x.word_count ?? '—'}</td><td>{x.used ? '씀' : '안 씀'}</td><td>{x.exclude_reason ?? '—'}</td>
+                        <td>{spanFits?.error ? '읽기 실패' : (() => {
+                          const f = fitBySpan.get(x.span_id)
+                          if (!f?.fit) return '표시 없음'
+                          return `${FIT_LABEL[f.fit] ?? f.fit}${f.reason ? ` — ${f.reason}` : ''}`
+                        })()}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -237,8 +295,15 @@ async function SourcesTab({ db }: { db: Db }) {
   const y = await call<YieldRow>(db, 'admin_source_yield')
   if (y.error) return <ErrorBox msg={y.error} />
   if (y.data.length === 0) return <p className={s.note}>원천 기록이 없습니다.</p>
+  const un = summarizeUnjudged(y.data)
   return (
     <div className={s.scroll}>
+      <section className={un.total > 0 ? s.unjudged : s.gapLine} aria-label="미판정">
+        <strong>미판정 {un.total.toLocaleString()}편</strong>
+        {un.total > 0
+          ? <> — 판정해야 자리표 보유에 들어갑니다 · {un.items.map((i) => `${i.source} ${i.unjudged.toLocaleString()}`).join(' · ')}</>
+          : <> — 모든 원천 판정 끝</>}
+      </section>
       <table className={s.list}>
         <caption className={s.srOnly}>원천별 수율과 정책</caption>
         <thead><tr><th scope="col">원천</th><th scope="col">글</th><th scope="col">판정</th><th scope="col">띠 안</th><th scope="col">띠 아래</th><th scope="col">안 씀</th><th scope="col">미판정</th><th scope="col">탈락 까닭</th><th scope="col">정책</th></tr></thead>

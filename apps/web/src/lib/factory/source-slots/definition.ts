@@ -139,7 +139,7 @@ export function judgeSlot(input: SlotInput): SlotResult {
 
 /** 표 전체 — 띠 × 유형 입력의 칸 수는 cellsForSlot 으로 채운다. */
 export function judgeTable(
-  spans: ReadonlyArray<{ band: SlotBand; type: SlotType; typedSpans: number; allSpans: number }>,
+  spans: ReadonlyArray<{ band: SlotBand; type: SlotType; typedSpans: number; allSpans: number; hasFitMarks?: boolean }>,
   opts: { hasFitMarks?: boolean; mix?: Mix; neededFor?: (band: SlotBand, type: SlotType) => number | undefined } = {},
 ): SlotResult[] {
   const typed = new Map(spans.map((s) => [`${s.band}:${s.type}`, s.typedSpans]))
@@ -147,7 +147,7 @@ export function judgeTable(
     const neighbors = NEIGHBOR_TYPES[s.type] ?? []
     const neighborSpans = neighbors.reduce((n, t) => n + (typed.get(`${s.band}:${t}`) ?? 0), 0)
     return judgeSlot({
-      ...s, cells: cellsForSlot(s.band, s.type, opts.mix), neighborSpans, hasFitMarks: opts.hasFitMarks,
+      ...s, cells: cellsForSlot(s.band, s.type, opts.mix), neighborSpans, hasFitMarks: s.hasFitMarks ?? opts.hasFitMarks,
       neededOverride: opts.neededFor?.(s.band, s.type),
     })
   })
