@@ -2249,6 +2249,14 @@ export function AnalysisTheater({
                           onOverview={() => selectEnvironment(true)}
                           onLecture={lec && steps.length ? () => { setContrast(false); setTab('script'); focusContrastBack() } : null}
                         />
+                        {/* 한 바퀴 끝 — 지금 유형으로 다른 기출을 직접 고르는 옅은 길(비교 쌍은 만들지 않는다) */}
+                        {finder ? (
+                          <div className={styles.applyRow} data-testid="contrast-next-row">
+                            <button type="button" className={styles.findOther} onClick={() => openFinder('compare')} aria-haspopup="dialog" data-testid="contrast-find-other">
+                              다른 기출 찾기
+                            </button>
+                          </div>
+                        ) : null}
                         </LoopSummaryCard>
                       ) : null}
                       </div>

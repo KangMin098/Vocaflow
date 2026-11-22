@@ -33,4 +33,7 @@ describe('nextAvailableScene', () => {
     expect(nextAvailableScene('explain', ['task', 'judgment', 'explain'])).toBeNull()
     expect(nextAvailableScene('task', [])).toBeNull()
   })
+  it('선택지별 성립 조건(v3 choices)만 있어도 문항 성립 장면이 선다', () => {
+    expect(availableScenes({ ...none, hasJudgment: true })).toEqual(['judgment', 'explain'])
+  })
 })

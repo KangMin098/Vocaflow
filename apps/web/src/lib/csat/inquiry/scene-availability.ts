@@ -23,6 +23,8 @@ export interface SceneSupply {
   hasCompare: boolean
   /** 문항별 원리가 있나 */
   hasPrinciple: boolean
+  /** 선택지별 성립 조건(v3 choices)이 있나 — 문항 성립 장면의 v3 도구 자료 */
+  hasJudgment?: boolean
 }
 
 /** 자료가 있는 장면(정의 순서 그대로). 학습 정리는 그 밖의 장면이 하나라도 있으면 선다 */
@@ -32,7 +34,7 @@ export function availableScenes(s: SceneSupply): SceneId[] {
     // 머리 블록(문항 이름 · 유형 · 배점)만 있는 장면은 자료가 아니다 — 재는 능력 블록이나 유형 과제 정의가 있어야 한다
     task: s.blockKinds.includes('ability') || s.hasGoal,
     meaning: byBlock.has('meaning') || s.hasMeaning,
-    judgment: byBlock.has('judgment') || s.checks > 0,
+    judgment: byBlock.has('judgment') || s.checks > 0 || Boolean(s.hasJudgment),
     design: byBlock.has('design') || s.hasDesign,
     compare: s.hasCompare,
     principle: byBlock.has('principle') || s.hasPrinciple || s.hasGoal,
