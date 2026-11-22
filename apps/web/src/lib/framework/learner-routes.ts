@@ -219,6 +219,16 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     kind: 'lab',
     section: '학습 관리',
   },
+  // 내 기준 모아 보기(B3 · 2026-11-22) — `CSAT_ANALYSIS_V2` 스위치 뒤. 같은 까닭으로 `lab`.
+  {
+    path: '/csat/criteria',
+    screen: 'csat-criteria',
+    label: '내 기준',
+    says: '문항에서 내 말로 담은 기준을 유형별로 모아 보고 그 문항으로 되돌아간다(스위치 뒤).',
+    group: 'app',
+    kind: 'lab',
+    section: '학습 관리',
+  },
   // 내 오답 패턴(B6 · 2026-11-22) — `CSAT_ANALYSIS_V2` 스위치 뒤(꺼지면 `/csat/diagnosis` 로). 같은 까닭으로 `lab`.
   {
     path: '/csat/patterns',
@@ -373,7 +383,6 @@ export const LEARNER_ROUTES: LearnerRoute[] = [
     group: 'main',
     kind: 'lab',
   },
-  { path: '/library', screen: 'library', label: 'Library', group: 'main', kind: 'redirect' },
   {
     path: '/library/books',
     screen: 'library-books',
