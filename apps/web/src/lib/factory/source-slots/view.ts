@@ -277,6 +277,26 @@ export function openOrdersBySlot(rows: readonly SlotOrderRow[]): Map<string, num
   return m
 }
 
+/** 끝난 write 주문 한 건의 통과 글 수 — result.passed → result.done → progress.done 차례(숫자 아님 · 음수는 0). */
+export function writtenPassed(o: Pick<SlotOrderRow, 'result' | 'progress'>): number {
+  const num = (v: unknown) => { const n = typeof v === 'string' ? Number(v) : v; return typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : null }
+  const r = o.result && typeof o.result === 'object' ? (o.result as Record<string, unknown>) : {}
+  return num(r.passed) ?? num(r.done) ?? orderDone(o)
+}
+
+/** 자리별 「써서 채움 진행」 — 끝난(done) write 주문의 통과 글 합. 원장 길 밖이라 보유에는 더하지 않는다(따로 보인다). */
+export function writtenBySlot(rows: readonly SlotOrderRow[]): Map<string, number> {
+  const m = new Map<string, number>()
+  for (const o of rows) {
+    if (o.kind !== 'write' || o.status !== 'done' || !isSlotBand(o.band) || !isSlotType(o.type)) continue
+    const n = writtenPassed(o)
+    if (!n) continue
+    const k = slotKey(o.band, o.type)
+    m.set(k, (m.get(k) ?? 0) + n)
+  }
+  return m
+}
+
 /** 주문 열 요약 — 상태별 수 · 열린 주문의 남은 편수. */
 export function summarizeOrders(rows: readonly SlotOrderRow[]): { byStatus: Record<string, number>; open: number; openRemaining: number } {
   const byStatus: Record<string, number> = {}

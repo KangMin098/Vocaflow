@@ -17,7 +17,7 @@ import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/de
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
   applyPlans, buildSlotGrid, groupYieldRows, neighborReason, plainLedgerHeadline, shortByVerdict, SOURCE_GROUP_LABEL, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
-  DEFAULT_STOP_PCT, DEFAULT_STOP_ROUNDS, defaultOrderCount, openOrdersBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
+  DEFAULT_STOP_PCT, DEFAULT_STOP_ROUNDS, defaultOrderCount, openOrdersBySlot, writtenBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
   slotKey, summarizeGaps, summarizeOrders, summarizeUnjudged, type PlanView, type SlotOrderRow,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
@@ -199,6 +199,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   const shorts = grid ? shortByVerdict(grid.cells.values()) : null
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
   const openOrders = openOrdersBySlot(orders.data)
+  const written = writtenBySlot(orders.data)
   const orderKind = selResult ? orderKindFor(selResult.verdict) : null
   // 읽기 주문의 원천 후보는 원천 탭의 미판정 큰 순 — 읽기 주문을 낼 수 있을 때만 읽는다.
   const yieldRows = orderKind === 'read' ? yieldAll : null
@@ -257,6 +258,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                       const active = sel?.band === b && sel?.type === t
                       const k = slotKey(b, t)
                       const openN = openOrders.get(k) ?? 0
+                      const writtenN = written.get(k) ?? 0
                       const unsetHere = grid.planUnset.has(k)
                       const why = neighborReason(r)
                       const fit = grid.fits.get(k)
@@ -277,6 +279,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                             {flags ? <span className={s.flags}>{flags}</span> : null}
                             {why ? <span className={s.flags}>{why}</span> : null}
                             {openN ? <span className={s.flags}>열린 주문 {openN}</span> : null}
+                            {writtenN ? <span className={s.flags}>써서 채움 진행 {writtenN.toLocaleString()}</span> : null}
                           </Link>
                         </td>
                       )
@@ -297,6 +300,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
               <p className={s.note}>
                 {SLOT_VERDICT_LABEL[selResult.verdict]} — 보유 {selResult.have} / 필요 {selResult.needed} · 칸 {selResult.cells} ·
                 통과율 {Math.round(selResult.passRate * 100)}%({selResult.passKind === 'designed' ? '설계 글' : '일반 글'} · 표본 {selResult.passSample}{selResult.passEstimated ? ' · 어림' : ''}) · 이미 씀 {grid.used.get(slotKey(sel.band, sel.type)) ?? 0}
+                {written.get(slotKey(sel.band, sel.type)) ? <> · 써서 채움 진행 {written.get(slotKey(sel.band, sel.type))!.toLocaleString()}<span className={s.flags}>(끝난 집필 주문의 통과 글 · 원장 길 밖이라 보유에 더하지 않음)</span></> : null}
               </p>
             ) : null}
             {orders.error ? <ErrorBox msg={orders.error} /> : null}
