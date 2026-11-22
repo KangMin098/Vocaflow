@@ -17,7 +17,7 @@ import { waitTheaterSettled } from './utils/judge-first'
 const OPEN = { slug: 'M2509-40', answer: 1 } // 발문 · 문장 · 지칭 확인 문항 + 힌트 5단계
 const GATED = { slug: 'M2309-40', answer: 1 } // 발문 · 낱말 · 문장은 열려 있고, 5단계 단서는 관문(3명 모두 통과)으로 닫혔다
 const SKIP = { slug: '2025-38', answer: 4 } // 낱말 확인 문항 + 힌트 4단계
-const NONE = { slug: '2026-34', answer: 3 } // 확인 문항이 실려 있지 않은 문항
+const NONE = { slug: '2021-39', answer: 4 } // 확인 문항이 실려 있지 않은 문항(2026-34 에 확인 문항이 생겨 교체 · 2026-11-22 csat_cause_probe open 0행 확인)
 
 let storage: Awaited<ReturnType<BrowserContext['storageState']>>
 
