@@ -258,7 +258,7 @@ export function GoalReachScreen(props: Props) {
         </>)}
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
-      {props.screenV2 && <GoalHeroV2 view={view} goal={props.goal} next={props.basis.current === null ? BASIS_FIRST_STEP : nextStepOf(view, bank?.week ?? null)} />}
+      {props.screenV2 && <GoalHeroV2 view={view} goal={props.goal} busy={busy} onStartPlan={() => { (document.querySelector('[data-testid="plan-save"]') as HTMLButtonElement | null)?.click() }} next={props.basis.current === null ? BASIS_FIRST_STEP : nextStepOf(view, bank?.week ?? null)} />}
       {props.screenV2 && props.basis.current !== null && <StartStepsV2 stage={view.stage} hasGoal={props.goal?.targetGrade != null} hasSheet={props.sessions.length > 0} hasDate={Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes)} />}
       {!props.screenV2 && props.basis.current !== null && (() => {
         const n = nextStepOf(view, bank?.week ?? null)

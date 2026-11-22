@@ -37,3 +37,11 @@ describe('GoalHeroV2', () => {
     expect(h).toContain('목표에 닿았어요 —')
   })
 })
+
+describe('GoalHeroV2 — 계획 시작 전', () => {
+  it('오늘 할 일이 계획 저장이면 머리 단추가 바로 「이 계획으로 시작」', () => {
+    const h = renderToStaticMarkup(<GoalHeroV2 view={view()} goal={null} onStartPlan={() => {}} next={{ key: 'save_plan', says: 'x', href: '#plan-h', cta: '계획으로 가기' }} />)
+    expect(h).toMatch(/<button[^>]*data-testid="hero-cta"[^>]*>이 계획으로 시작<\/button>/)
+    expect(h).toContain('이번 주에 풀 꼭지')
+  })
+})
