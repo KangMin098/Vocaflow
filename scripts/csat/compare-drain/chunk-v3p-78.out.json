@@ -1,0 +1,372 @@
+{
+ "chunk": "v3p-78",
+ "writer_run": "wr-v3p-78-20261122",
+ "pairs": [
+  {
+   "pair_id": "2014B#30~M2106#26",
+   "status": "not_applicable",
+   "reason": "정답 선지의 어긋남이 서로 다르다. 한쪽은 병에 걸린 시점(이집트 체류 중인데 귀국 후라 함)이고 다른 쪽은 같은 책에 대한 평가 방향이다. 다른 선지 조합에서도 같은 규칙으로 지워지는 짝이 없다.",
+   "left": {
+    "id": "2014B#30",
+    "units_hash": "7ce8a294f4234b34",
+    "inquiry_hash": "a5609d99a29d7947"
+   },
+   "right": {
+    "id": "M2106#26",
+    "units_hash": "7e89805aad28ddcd",
+    "inquiry_hash": "6f25bbbce2a43046"
+   }
+  },
+  {
+   "pair_id": "2015#24~M1809#25",
+   "status": "not_applicable",
+   "reason": "Ehret 정답은 여행 수단(도보를 마차로)을 바꾼 것이고 뱀 정답은 유입 시점의 전후(대전 직후를 이전으로)를 뒤집은 것이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2015#24",
+    "units_hash": "ed84a922e45bb07f",
+    "inquiry_hash": "4752c52e7f78ef81"
+   },
+   "right": {
+    "id": "M1809#25",
+    "units_hash": "94aa7a981b3db715",
+    "inquiry_hash": "e2f524f335da7e8d"
+   }
+  },
+  {
+   "pair_id": "2015#24~M2309#26",
+   "status": "not_applicable",
+   "reason": "Ehret 정답은 수단 어구를 다른 수단으로 바꾼 것이고 Festinger 정답은 연구를 이어 갔다는 서술을 중단으로 뒤집은 것이라 판정 규칙이 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2015#24",
+    "units_hash": "ed84a922e45bb07f",
+    "inquiry_hash": "4752c52e7f78ef81"
+   },
+   "right": {
+    "id": "M2309#26",
+    "units_hash": "4f38a52d40a61f30",
+    "inquiry_hash": "c4d1497933c8bdfc"
+   }
+  },
+  {
+   "pair_id": "2017#25~M2506#26",
+   "status": "not_applicable",
+   "reason": "Forman 정답은 공동 집필을 단독으로 바꾼 행위자 수 어긋남이고 Rogers 정답은 사후 설치를 생전으로 바꾼 시점 어긋남이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2017#25",
+    "units_hash": "7ea344cf59370f8a",
+    "inquiry_hash": "ac0e922c8dee3923"
+   },
+   "right": {
+    "id": "M2506#26",
+    "units_hash": "47eb1a88eeac6845",
+    "inquiry_hash": "6718c71180aaffb5"
+   }
+  },
+  {
+   "pair_id": "2020#26~M2409#26",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2020#26",
+    "units_hash": "d3fdad78a5c5952d",
+    "inquiry_hash": "cc401fbe4652e19c"
+   },
+   "right": {
+    "id": "M2409#26",
+    "units_hash": "0a4a92c236c236c2",
+    "inquiry_hash": "4d01767738f7ab41"
+   },
+   "focus": "두 정답 선지 모두 원문 한 문장의 핵심 서술(불운/지속)을 반대 방향의 서술(행운/중단)로 뒤집은 진술이다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "8번 문장은 자녀 수를 세면 불운이 올 수 있다고 하고 9번 문장은 연주를 평생 이어 갔다고 한다. 두 정답 선지는 각각 「행운」과 「중단」으로 그 서술을 반대로 뒤집었다."
+    }
+   ],
+   "shared_conditions": [
+    "정답 선지가 대응하는 한 문장 안의 서술과 반대 방향이라, 그 한 문장만 맞대어 봐도 불일치로 가려진다.",
+    "나머지 네 선지는 각자 한 문장과 그대로 맞아 지워진다."
+   ],
+   "limitation": "뒤집힌 대상이 한쪽은 믿음의 결과(불운/행운)이고 다른 쪽은 활동의 지속 여부(계속/중단)라 의미 영역은 다르다. 이 비교는 반대 방향 치환이라는 공통 판정만 말한다."
+  },
+  {
+   "pair_id": "2020#26~M2309#26",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2020#26",
+    "units_hash": "d3fdad78a5c5952d",
+    "inquiry_hash": "cc401fbe4652e19c"
+   },
+   "right": {
+    "id": "M2309#26",
+    "units_hash": "4f38a52d40a61f30",
+    "inquiry_hash": "c4d1497933c8bdfc"
+   },
+   "focus": "두 정답 선지 모두 원문의 서술을 반대 방향(행운, 중단)으로 뒤집어 한 문장과 대조하면 불일치로 가려진다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "8번 문장은 자녀 수를 세면 불운이 올 수 있다고 하고 5번 문장은 연구를 이어 갔다고 한다. 정답 선지는 각각 「행운」과 「중단했다」로 그 서술을 뒤집었다."
+    }
+   ],
+   "shared_conditions": [
+    "정답 선지가 대응하는 한 문장 안의 서술과 반대 방향이다.",
+    "나머지 네 선지는 각자 한 문장과 그대로 맞는다."
+   ],
+   "limitation": "뒤집힌 대상(믿음의 결과 / 연구의 지속)이 다르다. 이 비교는 반대 방향 치환이라는 공통 판정만 말한다."
+  },
+  {
+   "pair_id": "2016#25~2021#26",
+   "status": "not_applicable",
+   "reason": "Protogenes 정답은 장소(적진 한가운데를 멀리 떨어진 곳으로)를 반대로 바꾼 것이고 Knight 정답은 병렬된 두 활동 중 하나를 부정한 것이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2016#25",
+    "units_hash": "d2dd10557b5f717d",
+    "inquiry_hash": "f3c6db2959fb3669"
+   },
+   "right": {
+    "id": "2021#26",
+    "units_hash": "306e2aeda4792fae",
+    "inquiry_hash": "7720c9c4ae2eba40"
+   }
+  },
+  {
+   "pair_id": "2022#26~2024#26",
+   "status": "not_applicable",
+   "reason": "Bramante 정답은 but 뒤 부정절의 극성 반전이고 Townes 정답은 학위와 취업의 순서 뒤집기라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2022#26",
+    "units_hash": "79aec22ea5737b0c",
+    "inquiry_hash": "e498593e31400924"
+   },
+   "right": {
+    "id": "2024#26",
+    "units_hash": "516b238e2b001f68",
+    "inquiry_hash": "a475d8b2dac67e40"
+   }
+  },
+  {
+   "pair_id": "2022#44~M2109#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2022#44",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "db260417935e327a"
+   },
+   "right": {
+    "id": "M2109#44",
+    "units_hash": "02aaaa46406df174",
+    "inquiry_hash": "2c0bac340e643d7e"
+   },
+   "focus": "두 문항 모두 동사의 목적어 자리 대명사는 같은 문장 주어와 다른 사람이라는 점으로 여성 두 인물 중 지칭을 가른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       18,
+       19
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       13
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 Anna 가 주어인 문장의 목적어 her 가 Anna 일 수 없어 Cora 로 가려지고, 오른쪽은 할머니가 주어인 문장의 목적어 her 가 할머니가 아니라 Sally 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "주어와 목적어가 같은 사람이면 재귀형을 써야 하므로, 목적어 대명사는 주어와 다른 인물을 가리킨다.",
+    "여성 인물이 둘이라 대명사 형태만으로는 임자가 정해지지 않는다."
+   ],
+   "limitation": "이 규칙이 왼쪽에서는 정답 (c)를 가르는 단서이고 오른쪽에서는 (c)를 나머지 넷 쪽에 묶는 단서다. 오른쪽 정답 (d)는 등위절 주어로 따로 가려진다."
+  },
+  {
+   "pair_id": "2020#44~2022#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2020#44",
+    "units_hash": "09d18116577c2306",
+    "inquiry_hash": "390ddff31d643405"
+   },
+   "right": {
+    "id": "2022#44",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "db260417935e327a"
+   },
+   "focus": "두 문항 모두 정답 대명사가 동사의 목적어 자리라 같은 문장 주어와 다른 대상을 가리킨다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       11,
+       12
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       18,
+       19
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 주어 She(Nina)가 바라보는 them 이 두 사람일 수 없어 연어로 가려지고, 오른쪽은 주어 Anna 가 좋아한 her 가 Anna 일 수 없어 Cora 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "목적어 대명사는 같은 문장 주어와 다른 대상이다.",
+    "그 대상은 앞 문장에서 이미 화제로 올라 있다."
+   ],
+   "limitation": "왼쪽은 복수 them 이 사람이 아닌 연어이고 오른쪽은 단수 her 가 다른 사람이다. 지칭 대상의 종류는 다르며 이 비교는 목적어 비동일 규칙만 말한다."
+  },
+  {
+   "pair_id": "2014A#44~2023#44",
+   "status": "not_applicable",
+   "reason": "왼쪽 정답은 앞 절에서 새로 등장한 인물(엄마)로 이어지는 대명사이고 오른쪽 정답은 직접 인용의 화자와 청자로 가려지는 you 라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2014A#44",
+    "units_hash": "cba903058b214f97",
+    "inquiry_hash": "b5bf8bf0c1a239ee"
+   },
+   "right": {
+    "id": "2023#44",
+    "units_hash": "136ea563470f2d3c",
+    "inquiry_hash": "af2a94a62197332c"
+   }
+  },
+  {
+   "pair_id": "2014B#44~2023#44",
+   "status": "not_applicable",
+   "reason": "왼쪽 정답은 직전 문장들의 주어가 아버지로 바뀌는 데서 가려지고 오른쪽 정답은 직접 인용의 화자와 청자 관계로 가려져 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2014B#44",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "724aa2a040af6d59"
+   },
+   "right": {
+    "id": "2023#44",
+    "units_hash": "136ea563470f2d3c",
+    "inquiry_hash": "af2a94a62197332c"
+   }
+  },
+  {
+   "pair_id": "2018#44~2024#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2018#44",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "22d3cc835abd90b9"
+   },
+   "right": {
+    "id": "2024#44",
+    "units_hash": "7ac82772b89e7f5b",
+    "inquiry_hash": "8475159fea6867e8"
+   },
+   "focus": "두 문항 모두 직접 인용의 호격과 앞뒤 주절로 화자를 정한 뒤 화자가 아닌 쪽으로 정답 대명사를 가린다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       21,
+       22,
+       23
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       13,
+       15
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 23번 인용이 Steve 를 부르므로 22번 He 가 Steve 일 수 없어 Dave 로 가려지고, 오른쪽은 15번 인용의 화자가 Clara 이므로 you 는 Emma 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "직접 인용의 화자를 정하는 근거가 인용 앞뒤 문장에 있다.",
+    "화자 판별 뒤에 정답 대명사가 나머지 넷과 다른 인물로 가려진다."
+   ],
+   "limitation": "왼쪽 대명사는 화자 자신(he)이고 오른쪽은 상대(you)라 대명사의 역할은 다르다. 이 비교는 화자 판별이라는 공통 절차만 말한다."
+  },
+  {
+   "pair_id": "2020#44~2024#44",
+   "status": "not_applicable",
+   "reason": "왼쪽 정답은 사람이 아닌 연어를 가리키는 복수 대명사이고 오른쪽 정답은 인용의 상대(you)라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2020#44",
+    "units_hash": "09d18116577c2306",
+    "inquiry_hash": "390ddff31d643405"
+   },
+   "right": {
+    "id": "2024#44",
+    "units_hash": "7ac82772b89e7f5b",
+    "inquiry_hash": "8475159fea6867e8"
+   }
+  },
+  {
+   "pair_id": "2025#26~M2609#26",
+   "status": "not_applicable",
+   "reason": "Enberg 정답은 수치(다음 해를 3년 뒤로)를 바꾼 것이고 Shannon 정답은 연도의 시작과 끝 순서를 뒤집은 것이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2025#26",
+    "units_hash": "c08941e28cad9880",
+    "inquiry_hash": "1df77a72c6674d9c"
+   },
+   "right": {
+    "id": "M2609#26",
+    "units_hash": "a44cd3c7d40b82e2",
+    "inquiry_hash": "fc15e0f59f6a7e15"
+   }
+  }
+ ]
+}

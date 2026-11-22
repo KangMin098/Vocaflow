@@ -1,0 +1,121 @@
+{
+ "reviewer": "rv-v3p-83-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "M2109#39~M2309#39",
+   "verdict": "revise",
+   "content_hash": "cbaace260e34f532",
+   "codes": [
+    "P6"
+   ],
+   "why": "대응이 성립한다. 왼쪽 Rather 의 부정 진술(5번)과 오른쪽 On top of the hurdles 의 장애물 열거·부담(6~7번)이 그 문장에서야 채워져 앞 자리가 선행 대상 미충족으로 지워지고, 정답 자리 뒤 문장(6번 organic development · 8번 such calls)이 주어진 문장을 받는다. 제안: 왼쪽 ②[3,4] ↔ 오른쪽 ③[5,6], 정답 왼쪽 ④[1,5,6] ↔ 오른쪽 ⑤[1,7,8] · same_structure."
+  },
+  {
+   "pair_id": "2024#38~M2206#38",
+   "verdict": "revise",
+   "content_hash": "39f0faa6d2c9411d",
+   "codes": [
+    "P6"
+   ],
+   "why": "대응이 성립한다. 두 정답 모두 앞 문장 내용을 받아 방향을 꺾는 주어진 문장(Yes, some 양보 · however 반전)이 앞 진술 바로 뒤에 놓이고, 뒤 문장(But many other contests · they cannot observe 의문)이 그 문장을 전제로 이어진다. 오답도 연결 짝 분리로 대응한다(왼쪽 ② also 4·5번 ↔ 오른쪽 ① This is because 2·3번). 제안: 정답 왼쪽 ③[1,5,6] ↔ 오른쪽 ②[1,3,4], 오답 왼쪽 ②[4,5] ↔ 오른쪽 ①[2,3] · same_structure · limitation 에 양보 후 반박 vs 반전 후 문제 제기 차이."
+  },
+  {
+   "pair_id": "2022#38~M2206#38",
+   "verdict": "pass",
+   "content_hash": "29c20725d48340f3",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "M2206#39~M2406#38",
+   "verdict": "pass",
+   "content_hash": "4b40e2285bf53dc8",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "2024#38~M2206#39",
+   "verdict": "pass",
+   "content_hash": "274e74df1b8249ff",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "2025#39~M2409#38",
+   "verdict": "pass",
+   "content_hash": "53d435c115d63f14",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "M2306#39~M2409#38",
+   "verdict": "revise",
+   "content_hash": "ae9e9d816ed061d7",
+   "codes": [
+    "P6"
+   ],
+   "why": "대응이 성립한다. 왼쪽 This 가 평가할 결과와 오른쪽 이유절이 전제하는 프로그래밍 조작이 모두 6번 문장에서 처음 나와 그 앞 자리(왼쪽 ①·② · 오른쪽 ①~③)가 선행 대상 미등장으로 지워지고, 정답 자리 뒤 문장(7번 이하 신뢰도 설명 · 8번 This microlevel access)이 주어진 문장을 받는다. 제안: 왼쪽 ②[5,6] ↔ 오른쪽 ③[1,6], 정답 왼쪽 ③[1,6,7] ↔ 오른쪽 ⑤[1,6,8] · same_structure · limitation 에 지시어 This vs 의미 전제의 차이."
+  },
+  {
+   "pair_id": "2022#38~M2409#39",
+   "verdict": "pass",
+   "content_hash": "cb15e797aa3cfda5",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "M2209#38~M2409#39",
+   "verdict": "revise",
+   "content_hash": "a44f66c0e9fe2cd4",
+   "codes": [
+    "P1"
+   ],
+   "why": "첫 대응 relation 의 왼쪽 설명이 다른 문항(2022#38)의 내용이다 — M2209#38 3번 문장에는 these fears 가 없다. 왼쪽 ①은 3번 문장 they 가 2번 The earliest humans 를 받는 사이라 과학자 문장이 끼면 주체가 바뀐다로 고친다. 정답 대응의 「이어진 6번」도 「6번 This knowledge · them 이 주어진 문장의 이해 · scientists 를 받는다」로 구체화한다."
+  },
+  {
+   "pair_id": "M2306#39~M2509#39",
+   "verdict": "revise",
+   "content_hash": "beff9623152b311d",
+   "codes": [
+    "P6"
+   ],
+   "why": "대응이 성립한다. 왼쪽 This 가 평가할 결과(6번)와 오른쪽 Unfortunately 가 되짚는 척도 · 예측 요건(5번)이 그 문장에서 처음 나와 앞 자리가 같은 규칙으로 지워지고, 정답 자리 뒤 문장(7번 이하 신뢰도 설명 · 6번 To illustrate this)이 주어진 문장을 받는다. 제안: 왼쪽 ①[4,5] ↔ 오른쪽 ③[4,5], 정답 왼쪽 ③[1,6,7] ↔ 오른쪽 ④[5,1,6] · same_structure."
+  },
+  {
+   "pair_id": "M1809#39~M2509#39",
+   "verdict": "pass",
+   "content_hash": "ab82cbeee08d26ef",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고, 두 근거가 같은 규칙으로 같은 판정을 받으며 공통 조건이 판정을 실제로 가른다. limitation 이 표지 모양 차이를 밝혀 일반화하지 않는다."
+  },
+  {
+   "pair_id": "2022#42~M2506#42",
+   "verdict": "pass",
+   "content_hash": "50cfcb6a7525e37d",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2022#42~M2306#42",
+   "verdict": "pass",
+   "content_hash": "9fca03a018fd38d6",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2023#42~M2409#42",
+   "verdict": "pass",
+   "content_hash": "00b93abefcba9a12",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  },
+  {
+   "pair_id": "2019#42~2023#42",
+   "verdict": "pass",
+   "content_hash": "bf7461b85004c827",
+   "codes": [],
+   "why": "두 정답의 결정 단서 종류가 실제로 달라(문장 안 근거 vs 다른 문장 근거 등) 같은 규칙으로 대응시키기 어렵다. not_applicable 이유가 원문과 맞다."
+  }
+ ]
+}

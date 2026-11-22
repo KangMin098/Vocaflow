@@ -1,0 +1,113 @@
+{
+ "reviewer": "rv-v3p-78-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2014B#30~M2106#26",
+   "verdict": "pass",
+   "content_hash": "1e2026ff913be429",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2015#24~M1809#25",
+   "verdict": "pass",
+   "content_hash": "a0e01864691de4a3",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2015#24~M2309#26",
+   "verdict": "pass",
+   "content_hash": "c1849fd9f41f9772",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2017#25~M2506#26",
+   "verdict": "pass",
+   "content_hash": "99e79f414cf5a4fb",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2020#26~M2409#26",
+   "verdict": "pass",
+   "content_hash": "5d147e3199113e68",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2020#26~M2309#26",
+   "verdict": "pass",
+   "content_hash": "6dee9aa12ee9c660",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2016#25~2021#26",
+   "verdict": "pass",
+   "content_hash": "c3e67f6b2b15c6d1",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2022#26~2024#26",
+   "verdict": "pass",
+   "content_hash": "5be7f54653336e70",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2022#44~M2109#44",
+   "verdict": "revise",
+   "content_hash": "924a52a0f331aca3",
+   "codes": [
+    "P2"
+   ],
+   "why": "왼쪽 (c)는 정답, 오른쪽 (c)는 나머지 넷 쪽 선지다. same_structure 는 정답끼리·오답끼리 같은 판정일 때만 성립한다. 이 대응은 한쪽 정답 선지와 다른 쪽 정답이 아닌 선지를 묶어 판정 쪽이 갈린다. 수정안: 양쪽 모두 정답이 아닌(또는 모두 정답인) 같은 규칙의 선지로 대응을 바꾸거나, 그런 짝이 없으면 not_applicable 로 돌린다. 예: 오른쪽 M2109#44 (c)를 같은 목적어 비동일 규칙의 정답 아닌 선지와 짝짓는 쌍(M2109#44~M2209#44 처럼)으로 두고 이 쌍은 not_applicable."
+  },
+  {
+   "pair_id": "2020#44~2022#44",
+   "verdict": "pass",
+   "content_hash": "f47dbb3f5dad36bc",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2014A#44~2023#44",
+   "verdict": "pass",
+   "content_hash": "cd784afd3d4c03dc",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2014B#44~2023#44",
+   "verdict": "pass",
+   "content_hash": "1f2362d2ff907def",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2018#44~2024#44",
+   "verdict": "pass",
+   "content_hash": "ee7d5cd453a2673c",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 양쪽 근거가 같은 규칙으로 같은 판정(정답/오답 쪽 일치)이다. 공통 조건이 판정을 실제로 가르며 limitation 이 차이를 한정한다."
+  },
+  {
+   "pair_id": "2020#44~2024#44",
+   "verdict": "pass",
+   "content_hash": "a115d578f1a5c9a8",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  },
+  {
+   "pair_id": "2025#26~M2609#26",
+   "verdict": "pass",
+   "content_hash": "8aa395ea044a4ab2",
+   "codes": [],
+   "why": "not_applicable 이유가 원문 정답 근거와 맞고, 다른 선지 조합에서도 같은 규칙의 대응이 보이지 않는다."
+  }
+ ]
+}

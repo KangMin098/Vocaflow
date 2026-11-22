@@ -1,0 +1,478 @@
+{
+ "chunk": "v3p-80",
+ "writer_run": "wr-v3p-80-20261122",
+ "pairs": [
+  {
+   "pair_id": "2014B#44~M2206#44",
+   "status": "not_applicable",
+   "reason": "왼쪽 정답은 직전 문장들의 주어가 아버지로 바뀌는 데서 가려지고 오른쪽 정답은 인용을 여는 화자 Rebecca 의 1인칭 I 라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2014B#44",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "724aa2a040af6d59"
+   },
+   "right": {
+    "id": "M2206#44",
+    "units_hash": "e461ae75c6451d98",
+    "inquiry_hash": "539994381d6902d5"
+   }
+  },
+  {
+   "pair_id": "M2109#44~M2209#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2109#44",
+    "units_hash": "02aaaa46406df174",
+    "inquiry_hash": "2c0bac340e643d7e"
+   },
+   "right": {
+    "id": "M2209#44",
+    "units_hash": "dd1afb49a674e9de",
+    "inquiry_hash": "4044070426ac7604"
+   },
+   "focus": "두 문항 모두 여성 인물이 둘이라 대명사 형태로는 가를 수 없고, 요청이나 제지 동사의 목적어는 주어와 다른 사람이라는 점으로 지칭을 정한다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       13
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 할머니가 asked 한 목적어 her 가 할머니가 아니라 Sally 이고, 오른쪽은 Sally 가 stopped 한 her 가 Sally 가 아니라 Katie 이다."
+    }
+   ],
+   "shared_conditions": [
+    "동사의 목적어 대명사는 같은 문장 주어와 다른 사람이다.",
+    "여성 인물이 둘이라 대명사 형태만으로는 임자가 정해지지 않는다."
+   ],
+   "limitation": "두 선지 모두 정답이 아니다. 왼쪽의 정답 (d)는 등위절의 주어 전환으로, 오른쪽의 정답 (a)는 같은 문장 속 다른 인물 표시로 따로 가려진다."
+  },
+  {
+   "pair_id": "2020#44~M2209#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2020#44",
+    "units_hash": "09d18116577c2306",
+    "inquiry_hash": "390ddff31d643405"
+   },
+   "right": {
+    "id": "M2209#44",
+    "units_hash": "dd1afb49a674e9de",
+    "inquiry_hash": "4044070426ac7604"
+   },
+   "focus": "두 문항 모두 동사의 목적어 대명사가 같은 문장 주어와 다른 대상이라는 점으로 지칭을 가른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       11,
+       12
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 주어 She(Nina)가 바라보는 them 이 연어로 가려지고, 오른쪽은 Sally 가 막아 세운 her 가 Katie 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "목적어 대명사는 같은 문장 주어와 다른 대상이다.",
+    "그 대상은 앞 문장에서 이미 화제로 올라 있다."
+   ],
+   "limitation": "왼쪽 them 은 사람이 아닌 연어이고 오른쪽 her 는 같은 성별의 다른 사람이다. 왼쪽에서는 정답 선지이고 오른쪽에서는 정답이 아닌 선지라 요구 쪽 역할도 다르다."
+  },
+  {
+   "pair_id": "2016#25~M2306#26",
+   "status": "not_applicable",
+   "reason": "Protogenes 정답은 장소(적진 한가운데를 멀리 떨어진 곳으로)를 반대로 바꾼 것이고 Buckland 정답은 임명과 사임의 순서를 뒤집은 것이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2016#25",
+    "units_hash": "d2dd10557b5f717d",
+    "inquiry_hash": "f3c6db2959fb3669"
+   },
+   "right": {
+    "id": "M2306#26",
+    "units_hash": "061e52c892415dd0",
+    "inquiry_hash": "79c1837629761f21"
+   }
+  },
+  {
+   "pair_id": "M2306#26~M2506#26",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2306#26",
+    "units_hash": "061e52c892415dd0",
+    "inquiry_hash": "79c1837629761f21"
+   },
+   "right": {
+    "id": "M2506#26",
+    "units_hash": "47eb1a88eeac6845",
+    "inquiry_hash": "6718c71180aaffb5"
+   },
+   "focus": "두 정답 선지 모두 원문의 after 가 정한 시점 순서를 반대 시점(전, 생전)으로 뒤집은 진술이다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 After Kidd resigned 가 임명을 사임 뒤로 정해 「사임 전에」가 어긋나고, 오른쪽은 after his death 가 설치를 사망 뒤로 정해 「생전에」가 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "원문 문장의 After 표지가 사건 순서를 정한다.",
+    "정답 선지는 그 순서를 반대 시점 표현으로 바꾸어 한 문장과 대조하면 지워진다."
+   ],
+   "limitation": "뒤집힌 기준점이 한쪽은 사임, 다른 쪽은 사망이라 사건의 종류는 다르다. 이 비교는 After 표지의 순서 뒤집기만 말한다."
+  },
+  {
+   "pair_id": "2018#44~M2306#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2018#44",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "22d3cc835abd90b9"
+   },
+   "right": {
+    "id": "M2306#44",
+    "units_hash": "96f38596651b3390",
+    "inquiry_hash": "e5d934cee955e198"
+   },
+   "focus": "두 문항 모두 정답 대명사가 인용 속 화자이고, 인용을 여는 문장의 상대 표시가 화자를 나머지 넷과 갈라 준다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       21,
+       22,
+       23
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 23번 인용이 Steve 를 불러 22번 He 가 Dave 로 가려지고, 오른쪽은 Steve replied to Noah 가 상대를 Noah 로 밝혀 I 가 Steve 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "인용이 부르거나 건네지는 상대는 말하는 사람이 아니다.",
+    "화자가 나머지 넷의 지칭 대상과 달라 정답이 된다."
+   ],
+   "limitation": "왼쪽은 호격 이름이 단서이고 오른쪽은 전달 동사의 to 대상이 단서이며, 대명사도 he 와 I 로 다르다. 이 비교는 상대 표시로 화자를 가리는 공통 절차만 말한다."
+  },
+  {
+   "pair_id": "M2109#44~M2306#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2109#44",
+    "units_hash": "02aaaa46406df174",
+    "inquiry_hash": "2c0bac340e643d7e"
+   },
+   "right": {
+    "id": "M2306#44",
+    "units_hash": "96f38596651b3390",
+    "inquiry_hash": "e5d934cee955e198"
+   },
+   "focus": "두 문항 모두 asked 의 목적어 대명사가 주어와 다른 사람이라는 점으로 두 인물 중 지칭을 정한다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       13
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 her grandmother asked (c) her 의 목적어가 Sally 이고, 오른쪽은 Steve asked (b) him 의 목적어가 Noah 이다."
+    }
+   ],
+   "shared_conditions": [
+    "asked 의 목적어 대명사는 같은 문장 주어와 다른 사람이다.",
+    "뒤 문장이 그 목적어 인물의 반응이나 행동으로 지칭을 확인한다."
+   ],
+   "limitation": "두 선지 모두 정답이 아니다. 정답은 왼쪽이 등위절 주어 전환, 오른쪽이 인용 속 화자라 따로 가려진다."
+  },
+  {
+   "pair_id": "2018#44~M2309#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2018#44",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "22d3cc835abd90b9"
+   },
+   "right": {
+    "id": "M2309#44",
+    "units_hash": "83f6b11c9466abee",
+    "inquiry_hash": "7ae6da513c587585"
+   },
+   "focus": "두 문항 모두 정답 대명사가 인용의 화자 쪽 또는 청자 쪽으로 정해지고 호격이 말하는 사람이 누구인지 가른다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       21,
+       22,
+       23
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       18,
+       19
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 23번 인용이 Steve 를 불러 He 가 Dave 로 가려지고, 오른쪽은 19번 인용이 Layla 를 불러 화자 Emilia 의 you 가 Layla 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "인용 안 호격이 화자가 아닌 쪽을 밝힌다.",
+    "정답 대명사는 그 호격 쪽과 화자 쪽의 구분으로 나머지 넷과 갈린다."
+   ],
+   "limitation": "왼쪽 정답은 화자 자신(he)이고 오른쪽 정답은 청자(you)라 대명사 역할이 다르다. 이 비교는 호격 단서의 공통 사용만 말한다."
+  },
+  {
+   "pair_id": "2017#44~M2309#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2017#44",
+    "units_hash": "21eacc446f42d377",
+    "inquiry_hash": "e0bcfdcca3803fe6"
+   },
+   "right": {
+    "id": "M2309#44",
+    "units_hash": "83f6b11c9466abee",
+    "inquiry_hash": "7ae6da513c587585"
+   },
+   "focus": "두 문항 모두 인용의 화자를 먼저 정한 뒤 you 와 호격이 듣는 사람을 가리킨다고 정한다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       18,
+       19
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 인용이 Erik 을 호격으로 불러 him 이 Erik 이고, 오른쪽은 19번 인용이 Layla 를 불러 you 가 Layla 이다."
+    },
+    {
+     "left": {
+      "sentences": [
+       16,
+       17,
+       18
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       26
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 Keith said 가 화자를 정해 you 가 Erik 이고, 오른쪽은 Layla 가 말하는 인용이라 you 가 Emilia 이다."
+    }
+   ],
+   "shared_conditions": [
+    "인용 안 you 와 호격은 말하는 사람이 아니라 듣는 사람이다.",
+    "화자는 인용 앞뒤 전달 동사의 주어로 정해진다."
+   ],
+   "limitation": "왼쪽의 정답은 소유격 His 의 연주자이고 오른쪽의 정답은 you 라 정답이 걸린 단서가 다르다. 이 비교는 청자 판별 절차만 말한다."
+  },
+  {
+   "pair_id": "2024#26~M2406#26",
+   "status": "not_applicable",
+   "reason": "Townes 정답은 학위와 취업의 순서 뒤집기이고 Renoir 정답은 전쟁 중 이동 사실을 계속 머물렀다로 바꾼 것이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2024#26",
+    "units_hash": "516b238e2b001f68",
+    "inquiry_hash": "a475d8b2dac67e40"
+   },
+   "right": {
+    "id": "M2406#26",
+    "units_hash": "cab7fe065a271fbe",
+    "inquiry_hash": "12e715c3569bdd0f"
+   }
+  },
+  {
+   "pair_id": "2019#26~M2406#26",
+   "status": "not_applicable",
+   "reason": "Rawlings 정답은 영화 제목이 같다는 단서를 다른 제목으로 바꾼 것이고 Renoir 정답은 이동 사실을 계속 머물렀다로 바꾼 것이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2019#26",
+    "units_hash": "747657addd869483",
+    "inquiry_hash": "cde0f293fb804fb0"
+   },
+   "right": {
+    "id": "M2406#26",
+    "units_hash": "cab7fe065a271fbe",
+    "inquiry_hash": "12e715c3569bdd0f"
+   }
+  },
+  {
+   "pair_id": "2020#44~M2406#44",
+   "status": "not_applicable",
+   "reason": "왼쪽 정답은 사람이 아닌 연어를 가리키는 them 이고 오른쪽 정답은 전화로 다시 알려 주는 새 인물(매니저)이라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2020#44",
+    "units_hash": "09d18116577c2306",
+    "inquiry_hash": "390ddff31d643405"
+   },
+   "right": {
+    "id": "M2406#44",
+    "units_hash": "8bbe418c3baa52c0",
+    "inquiry_hash": "d1c4ad68f20cae7f"
+   }
+  },
+  {
+   "pair_id": "2017#44~M2406#44",
+   "status": "not_applicable",
+   "reason": "왼쪽의 you 는 Keith said 로 화자를 정해 가리고 오른쪽의 you 는 이어지는 Ellen replied 응답으로 확인하므로 단서 종류가 다르다. 정답 선지도 각각 소유격 His 와 새 인물 she 로 갈려 대응이 없다.",
+   "left": {
+    "id": "2017#44",
+    "units_hash": "21eacc446f42d377",
+    "inquiry_hash": "e0bcfdcca3803fe6"
+   },
+   "right": {
+    "id": "M2406#44",
+    "units_hash": "8bbe418c3baa52c0",
+    "inquiry_hash": "d1c4ad68f20cae7f"
+   }
+  },
+  {
+   "pair_id": "2021#44~M2409#44",
+   "status": "not_applicable",
+   "reason": "왼쪽 정답은 주어 Felix 를 받는 소유격이 별칭으로 불리는 Sean 과 갈리는 경우이고 오른쪽 정답은 인용 속 you 가 개를 가리키는 경우라 단서 종류가 다르다. 다른 선지 조합에서도 대응이 없다.",
+   "left": {
+    "id": "2021#44",
+    "units_hash": "483ba8d92d2f0e78",
+    "inquiry_hash": "3db757e72a8025e5"
+   },
+   "right": {
+    "id": "M2409#44",
+    "units_hash": "066b27d4ab7cd178",
+    "inquiry_hash": "5405738afa454182"
+   }
+  },
+  {
+   "pair_id": "2017#44~M2409#44",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2017#44",
+    "units_hash": "21eacc446f42d377",
+    "inquiry_hash": "e0bcfdcca3803fe6"
+   },
+   "right": {
+    "id": "M2409#44",
+    "units_hash": "066b27d4ab7cd178",
+    "inquiry_hash": "5405738afa454182"
+   },
+   "focus": "두 문항 모두 인용 앞의 said 가 화자를 정하고 인용 안 you 가 화자가 아닌 마주 선 상대를 가리킨다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       16,
+       17,
+       18
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       16
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 Keith said 뒤 Only for you 의 you 가 빗속의 Erik 이고, 오른쪽은 Sean said 뒤 You must be as excited as I am 의 you 가 Sean 이 바라본 Toby 이다."
+    }
+   ],
+   "shared_conditions": [
+    "인용 앞 said 의 주어가 화자이고 you 는 그 화자가 아니다.",
+    "인용 직전 문장이 화자가 마주 본 대상을 밝혀 you 를 확인한다."
+   ],
+   "limitation": "왼쪽 you 는 사람이고 오른쪽 you 는 개이며, 왼쪽에서는 정답이 아닌 선지이고 오른쪽에서는 정답 선지다. 이 비교는 said 로 화자를 정하는 공통 절차만 말한다."
+  }
+ ]
+}

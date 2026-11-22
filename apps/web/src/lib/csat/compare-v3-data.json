@@ -1,7 +1,7 @@
 {
  "note": "v3 비교 쌍 — scripts/csat/compare-v3-build.mjs 가 생성. 손으로 고치지 말 것.",
  "criteria": "pair-v1.0",
- "count": 1083,
+ "count": 1113,
  "pairs": {
   "2014A#23~M2609#18": {
    "kind": "same_structure",
@@ -4649,6 +4649,60 @@
     "right": {
      "units_hash": "62341e933dc329ea",
      "inquiry_hash": "7623844c9acb06fe",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014B#39~M2309#39": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 주어진 문장이 앞 문장의 내용을 이어받는 연결 표지를 갖고, 바로 뒤 문장의 지시 표현이 주어진 문장의 명사구를 받아 위치가 정해진다.",
+   "left": "2014B#39",
+   "right": "M2309#39",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 주어진 문장의 So 가 4번 문장의 최후 수단 논리를 잇고 뒤 5번 문장 They 가 the news media 를 받으며, 오른쪽은 주어진 문장의 On top of the hurdles 가 7번 문장의 부담을 잇고 뒤 8번 문장 such calls 가 the phone call 을 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "주어진 문장 첫머리의 표지가 바로 앞 문장의 내용에 이어진다.",
+    "바로 뒤 문장의 대명사나 지시 표현이 주어진 문장의 명사구를 받는다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 표지는 결과를 이끄는 So 이고 오른쪽은 부담을 더하는 On top of 라 논리 관계는 다르다. 이 비교는 앞 연결 표지와 뒤 지시 표현이 함께 위치를 정한다는 공통 구조만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "63963f6c16d3c0fe",
+     "inquiry_hash": "5258c10fe1536c30",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "9a06bc02a34c064e",
+     "inquiry_hash": "1babb41e68fd8805",
      "analysis_version": 4
     }
    }
@@ -9894,6 +9948,83 @@
     }
    }
   },
+  "2015#39~2026#38": {
+   "kind": "same_structure",
+   "focus": "주어진 문장의 지시어가 받을 대상이 그 자리 앞에 이미 나와 있는지로 자리를 가린다.",
+   "left": "2015#39",
+   "right": "2026#38",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3,
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "①은 주어진 문장의 They · these internal narratives we form 이 받을 대상이 ① 앞에 아직 없어 탈락한다."
+    },
+    {
+     "left": {
+      "sentences": [
+       3,
+       1,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       6,
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "정답 자리는 바로 앞 문장이 지시 대상(연구팀 · 우리가 만든 서사)을 공급하고, 뒤 문장이 주어진 문장이 연 흐름을 이어 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "주어진 문장의 지시어가 받을 대상이 그 자리 앞에 먼저 나와 있어야 한다",
+    "그 자리 뒤 문장이 주어진 문장의 새 진술을 받아 이어져야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "한쪽은 대명사 They 와 also 가 더할 앞선 측정이, 다른 쪽은 서사 개념과 For example 이 받치는 일반 진술이 함께 걸려 있다. 이 비교는 지시 대상의 선행 여부만 맞춘다.",
+   "binding": {
+    "left": {
+     "units_hash": "bfa3a6fcbf55152f",
+     "inquiry_hash": "7aa92af04f63e37b",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "1f412cc306b16b62",
+     "inquiry_hash": "6ac852d2cc4e8e99",
+     "analysis_version": 5
+    }
+   }
+  },
   "2015#40~M2609#40": {
    "kind": "same_structure",
    "focus": "두 오답 낱말 쌍은 모두 한 칸은 지문과 맞고 다른 한 칸이 지문 진술과 반대 방향이라 지워진다.",
@@ -13528,6 +13659,161 @@
     }
    }
   },
+  "2016#38~2022#39": {
+   "kind": "same_structure",
+   "focus": "연결사로 이어진 두 문장 사이에는 끼울 수 없고, 열거가 끝난 뒤에 놓여야 한다는 규칙으로 자리를 가린다.",
+   "left": "2016#38",
+   "right": "2022#39",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 ④는 Moreover 로, 오른쪽 ③은 what’s worse 로 이어진 두 문장 사이라 주어진 문장이 끼면 그 연결이 끊겨 탈락한다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7,
+       8,
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "정답 자리는 이점 열거 · 점층 진술이 끝난 뒤에 놓이고, 뒤 문장이 주어진 문장을 이어 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "연결사(Moreover · what’s worse)로 묶인 두 문장 사이에는 주어진 문장이 들어갈 수 없다",
+    "정답 자리는 앞 열거 · 점층이 끝나고 뒤 문장이 주어진 문장을 받는 곳이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 주어진 문장에는 Even so 가 있어 앞 이점을 받는 반전이 문장 안에 있고, 오른쪽은 주어진 문장에 연결사가 없고 뒤 6번 문장 But 이 대비를 맡는다. 반전 표지의 위치는 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "753ec153910615d7",
+     "inquiry_hash": "46a9e12d51773f50",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "cd11df61c711b83b",
+     "inquiry_hash": "4779d495ac38a946",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2016#38~2025#39": {
+   "kind": "same_structure",
+   "focus": "반전 표지가 뒤집을 대상이 아직 나오지 않은 앞자리를 지우고, 대상이 나온 뒤 자리를 고른다.",
+   "left": "2016#38",
+   "right": "2025#39",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "①은 Even so · In reality 가 뒤집을 이점 인정 · 생애주기 통념이 아직 나오지 않아 탈락한다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7,
+       8,
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       5,
+       6,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "정답 자리는 뒤집을 내용(이점 · 비판받은 통념)이 모두 나온 뒤이고, 뒤 문장이 주어진 문장의 주장을 이어 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "반전 표지가 뒤집을 앞 진술이 그 자리 앞에 먼저 나와 있어야 한다",
+    "그 자리 뒤 문장이 주어진 문장의 주장을 이어야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 Even so(양보 후 반전), 오른쪽은 In reality(통념 반박)라는 서로 다른 표지다. 같은 규칙으로 앞자리가 지워진다는 점만 맞춘다.",
+   "binding": {
+    "left": {
+     "units_hash": "753ec153910615d7",
+     "inquiry_hash": "46a9e12d51773f50",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "bd6273aacff32af3",
+     "inquiry_hash": "707e403cefdc0b68",
+     "analysis_version": 5
+    }
+   }
+  },
   "2016#40~M2609#40": {
    "kind": "same_structure",
    "focus": "두 요약 오답은 한 칸은 맞지만 다른 칸이 지문 방향을 뒤집어(put aside, fade) 지워진다.",
@@ -16697,6 +16983,80 @@
     }
    }
   },
+  "2017#39~2020#38": {
+   "kind": "same_structure",
+   "focus": "주어진 문장의 결론 · 반전 표지가 받을 앞 진술보다 앞서 놓인 자리를 지운다.",
+   "left": "2017#39",
+   "right": "2020#38",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 ④는 Rather 가 뒤집을 부정 진술(7번)보다, 오른쪽 ③은 Thus 가 받을 전제(5번)보다 앞에 놓여 탈락한다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "정답 자리는 부정 진술 · 전제 뒤에 놓이고, 뒤 문장(It · Migrants, however)이 주어진 문장을 받아 이어진다."
+    }
+   ],
+   "shared_conditions": [
+    "주어진 문장의 표지(Rather · Thus)가 받을 앞 진술 뒤에 놓여야 한다",
+    "뒤 문장이 주어진 문장 내용을 받아야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 부정을 대체하는 Rather 이고 오른쪽은 전제에서 결론을 내는 Thus 라 표지가 하는 일은 다르다. 앞 진술보다 앞서는 자리를 지운다는 점만 맞춘다.",
+   "binding": {
+    "left": {
+     "units_hash": "27691f80e6d2bbb6",
+     "inquiry_hash": "9cf2bd918acaa5ec",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "fbddb39563c76112",
+     "inquiry_hash": "22e8d26149d44ee5",
+     "analysis_version": 4
+    }
+   }
+  },
   "2017#40~M2609#40": {
    "kind": "same_structure",
    "focus": "두 요약 오답은 한 칸은 맞지만 다른 칸(common, fade)이 지문의 방향과 어긋나 지워진다.",
@@ -17260,6 +17620,57 @@
     "right": {
      "units_hash": "483ba8d92d2f0e78",
      "inquiry_hash": "3db757e72a8025e5",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2017#44~M2106#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 인용 안의 호칭이 듣는 사람을 밝혀 대명사나 호칭이 그 인물을 가리킨다고 정한다.",
+   "left": "2017#44",
+   "right": "M2106#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       23,
+       24
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 인용이 Erik 이라 불러 him 이 Erik 이고, 오른쪽은 asked his dad 의 인용이 Son 으로 부르므로 Son 이 Steven 이다."
+    }
+   ],
+   "shared_conditions": [
+    "인용의 호칭이 듣는 사람의 이름이나 관계를 직접 밝힌다.",
+    "그 인물이 이야기의 주인공이라 나머지 밑줄 쪽과 같은 대상이 된다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지 모두 정답이 아니며 정답은 각각 소유격 His 와 1인칭 I 로 따로 가려진다. 이 비교는 호칭으로 청자를 정하는 절차만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "21eacc446f42d377",
+     "inquiry_hash": "e0bcfdcca3803fe6",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "c43f7b90bd4a845f",
+     "inquiry_hash": "b12fc8854bc0e2f0",
      "analysis_version": 4
     }
    }
@@ -20602,6 +21013,112 @@
     }
    }
   },
+  "2018#44~2024#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 직접 인용의 호격과 앞뒤 주절로 화자를 정한 뒤 화자가 아닌 쪽으로 정답 대명사를 가린다.",
+   "left": "2018#44",
+   "right": "2024#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       21,
+       22,
+       23
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       13,
+       15
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 23번 인용이 Steve 를 부르므로 22번 He 가 Steve 일 수 없어 Dave 로 가려지고, 오른쪽은 15번 인용의 화자가 Clara 이므로 you 는 Emma 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "직접 인용의 화자를 정하는 근거가 인용 앞뒤 문장에 있다.",
+    "화자 판별 뒤에 정답 대명사가 나머지 넷과 다른 인물로 가려진다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 대명사는 화자 자신(he)이고 오른쪽은 상대(you)라 대명사의 역할은 다르다. 이 비교는 화자 판별이라는 공통 절차만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "651687f4c389ea1e",
+     "inquiry_hash": "22d3cc835abd90b9",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "7ac82772b89e7f5b",
+     "inquiry_hash": "8475159fea6867e8",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#44~M2106#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 직접 인용 안의 호격이 가리키는 인물을 화자에서 제외해 정답 대명사를 다른 인물로 가른다.",
+   "left": "2018#44",
+   "right": "M2106#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       21,
+       22,
+       23
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       16,
+       17
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 23번 인용이 Steve 를 부르므로 22번 He 가 Steve 일 수 없어 Dave 이고, 오른쪽은 17번 인용이 Steven 을 부르므로 I 가 Steven 일 수 없어 아버지다."
+    }
+   ],
+   "shared_conditions": [
+    "인용 안 호격의 인물은 말하는 사람이 아니다.",
+    "호격 인물이 아닌 쪽이 정답 대명사가 되어 나머지 넷과 갈린다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 대명사는 3인칭 he 이고 오른쪽은 1인칭 I 라 형태가 다르다. 이 비교는 호격으로 화자를 가리는 절차만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "651687f4c389ea1e",
+     "inquiry_hash": "22d3cc835abd90b9",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c43f7b90bd4a845f",
+     "inquiry_hash": "b12fc8854bc0e2f0",
+     "analysis_version": 4
+    }
+   }
+  },
   "2018#44~M2109#44": {
    "kind": "same_structure",
    "focus": "목적어 대명사는 같은 동사의 주어와 다른 인물을 가리킨다.",
@@ -20649,6 +21166,111 @@
     "right": {
      "units_hash": "02aaaa46406df174",
      "inquiry_hash": "2c0bac340e643d7e",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2018#44~M2306#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 정답 대명사가 인용 속 화자이고, 인용을 여는 문장의 상대 표시가 화자를 나머지 넷과 갈라 준다.",
+   "left": "2018#44",
+   "right": "M2306#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       21,
+       22,
+       23
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 23번 인용이 Steve 를 불러 22번 He 가 Dave 로 가려지고, 오른쪽은 Steve replied to Noah 가 상대를 Noah 로 밝혀 I 가 Steve 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "인용이 부르거나 건네지는 상대는 말하는 사람이 아니다.",
+    "화자가 나머지 넷의 지칭 대상과 달라 정답이 된다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 호격 이름이 단서이고 오른쪽은 전달 동사의 to 대상이 단서이며, 대명사도 he 와 I 로 다르다. 이 비교는 상대 표시로 화자를 가리는 공통 절차만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "651687f4c389ea1e",
+     "inquiry_hash": "22d3cc835abd90b9",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "96f38596651b3390",
+     "inquiry_hash": "e5d934cee955e198",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2018#44~M2309#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 정답 대명사가 인용의 화자 쪽 또는 청자 쪽으로 정해지고 호격이 말하는 사람이 누구인지 가른다.",
+   "left": "2018#44",
+   "right": "M2309#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       21,
+       22,
+       23
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       18,
+       19
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 23번 인용이 Steve 를 불러 He 가 Dave 로 가려지고, 오른쪽은 19번 인용이 Layla 를 불러 화자 Emilia 의 you 가 Layla 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "인용 안 호격이 화자가 아닌 쪽을 밝힌다.",
+    "정답 대명사는 그 호격 쪽과 화자 쪽의 구분으로 나머지 넷과 갈린다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 정답은 화자 자신(he)이고 오른쪽 정답은 청자(you)라 대명사 역할이 다르다. 이 비교는 호격 단서의 공통 사용만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "651687f4c389ea1e",
+     "inquiry_hash": "22d3cc835abd90b9",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "83f6b11c9466abee",
+     "inquiry_hash": "7ae6da513c587585",
      "analysis_version": 3
     }
    }
@@ -23522,6 +24144,80 @@
     }
    }
   },
+  "2019#38~2020#39": {
+   "kind": "same_structure",
+   "focus": "뒤 문장의 연결사가 요구하는 방향을 주어진 문장이 바로 앞에서 공급하는지로 자리를 가린다.",
+   "left": "2019#38",
+   "right": "2020#39",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "정답 자리는 주어진 문장(필사본의 장점 · 걱정이 지나치다는 양보)이 긍정 방향을 세운 뒤 7번 But · 5번 Moreover 가 그 방향에서 이어진다."
+    },
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "④는 연결사 문장(But · Moreover) 앞에 주어진 문장의 방향이 없어 연결사가 받을 논조가 맞지 않는다."
+    }
+   ],
+   "shared_conditions": [
+    "뒤 문장의 연결사가 받을 방향의 진술이 바로 앞에 있어야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 연결사 But 은 주어진 문장의 장점을 깎고 오른쪽 Moreover 는 같은 방향으로 더한다. 또 왼쪽은 this way, 오른쪽은 this problem 이라는 지시어도 따로 걸린다.",
+   "binding": {
+    "left": {
+     "units_hash": "4accb1dee675e77a",
+     "inquiry_hash": "124087a49a9e4ddf",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "808ab1fef05f2cde",
+     "inquiry_hash": "19bcdc7440e767d0",
+     "analysis_version": 4
+    }
+   }
+  },
   "2019#40~M2609#40": {
    "kind": "same_structure",
    "focus": "두 요약문 모두 (A) 칸 오답(delayed / fade)이 원문 진술(먼 산출을 할인 / 재등장이 드묾)과 방향이 반대라 (B)가 맞아도 지워진다.",
@@ -25602,6 +26298,106 @@
      "units_hash": "48bc616d5609b2f7",
      "inquiry_hash": "7aaa1b65ac92b326",
      "analysis_version": 5
+    }
+   }
+  },
+  "2020#26~M2309#26": {
+   "kind": "same_structure",
+   "focus": "두 정답 선지 모두 원문의 서술을 반대 방향(행운, 중단)으로 뒤집어 한 문장과 대조하면 불일치로 가려진다.",
+   "left": "2020#26",
+   "right": "M2309#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "8번 문장은 자녀 수를 세면 불운이 올 수 있다고 하고 5번 문장은 연구를 이어 갔다고 한다. 정답 선지는 각각 「행운」과 「중단했다」로 그 서술을 뒤집었다."
+    }
+   ],
+   "shared_conditions": [
+    "정답 선지가 대응하는 한 문장 안의 서술과 반대 방향이다.",
+    "나머지 네 선지는 각자 한 문장과 그대로 맞는다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "뒤집힌 대상(믿음의 결과 / 연구의 지속)이 다르다. 이 비교는 반대 방향 치환이라는 공통 판정만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "d3fdad78a5c5952d",
+     "inquiry_hash": "cc401fbe4652e19c",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "4f38a52d40a61f30",
+     "inquiry_hash": "c4d1497933c8bdfc",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2020#26~M2409#26": {
+   "kind": "same_structure",
+   "focus": "두 정답 선지 모두 원문 한 문장의 핵심 서술(불운/지속)을 반대 방향의 서술(행운/중단)로 뒤집은 진술이다.",
+   "left": "2020#26",
+   "right": "M2409#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "8번 문장은 자녀 수를 세면 불운이 올 수 있다고 하고 9번 문장은 연주를 평생 이어 갔다고 한다. 두 정답 선지는 각각 「행운」과 「중단」으로 그 서술을 반대로 뒤집었다."
+    }
+   ],
+   "shared_conditions": [
+    "정답 선지가 대응하는 한 문장 안의 서술과 반대 방향이라, 그 한 문장만 맞대어 봐도 불일치로 가려진다.",
+    "나머지 네 선지는 각자 한 문장과 그대로 맞아 지워진다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "뒤집힌 대상이 한쪽은 믿음의 결과(불운/행운)이고 다른 쪽은 활동의 지속 여부(계속/중단)라 의미 영역은 다르다. 이 비교는 반대 방향 치환이라는 공통 판정만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "d3fdad78a5c5952d",
+     "inquiry_hash": "cc401fbe4652e19c",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "0a4a92c236c236c2",
+     "inquiry_hash": "4d01767738f7ab41",
+     "analysis_version": 4
     }
    }
   },
@@ -28389,6 +29185,58 @@
      "units_hash": "d47faef3665c9752",
      "inquiry_hash": "94d33bfb572a1aed",
      "analysis_version": 5
+    }
+   }
+  },
+  "2020#44~2022#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 정답 대명사가 동사의 목적어 자리라 같은 문장 주어와 다른 대상을 가리킨다.",
+   "left": "2020#44",
+   "right": "2022#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       11,
+       12
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       18,
+       19
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 주어 She(Nina)가 바라보는 them 이 두 사람일 수 없어 연어로 가려지고, 오른쪽은 주어 Anna 가 좋아한 her 가 Anna 일 수 없어 Cora 로 가려진다."
+    }
+   ],
+   "shared_conditions": [
+    "목적어 대명사는 같은 문장 주어와 다른 대상이다.",
+    "그 대상은 앞 문장에서 이미 화제로 올라 있다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 복수 them 이 사람이 아닌 연어이고 오른쪽은 단수 her 가 다른 사람이다. 지칭 대상의 종류는 다르며 이 비교는 목적어 비동일 규칙만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "09d18116577c2306",
+     "inquiry_hash": "390ddff31d643405",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "9fed3adacfc39d43",
+     "inquiry_hash": "db260417935e327a",
+     "analysis_version": 4
     }
    }
   },
@@ -31699,6 +32547,112 @@
     }
    }
   },
+  "2021#42~M2106#42": {
+   "kind": "same_structure",
+   "focus": "뒤따르는 설명이 정한 방향과 반대인 낱말을 부적절한 쓰임으로 가린다.",
+   "left": "2021#42",
+   "right": "M2106#42",
+   "types": {
+    "left": "X-VOCAB",
+    "right": "X-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10,
+       11
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 (d) complex 는 7·8번 문장이 복잡성이 개미가 아닌 상호작용에 있다고 설명하는 방향과, 오른쪽 (d) decrease 는 10·11번 문장이 그 작물이 물을 많이 쓴다고 설명하는 방향과 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말의 방향은 뒤따르는 설명 문장이 정한다",
+    "정답은 그 설명과 반대 방향의 낱말이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 같은 문장의 콜론 뒤와 7번 문장 인용이, 오른쪽은 다음 문장들의 설명이 방향을 정해 설명의 위치가 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "46de9390f0eb70d7",
+     "inquiry_hash": "dd0061c67474d475",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "161c5a84ac606394",
+     "inquiry_hash": "aa70239e38b0733a",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2021#42~M2209#42": {
+   "kind": "same_structure",
+   "focus": "뒤따르는 설명이 정한 방향과 반대인 낱말을 부적절한 쓰임으로 가린다.",
+   "left": "2021#42",
+   "right": "M2209#42",
+   "types": {
+    "left": "X-VOCAB",
+    "right": "X-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       10,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 (d) complex 는 7·8번 문장의 설명(복잡성은 상호작용에 있음)과, 오른쪽 (e) different 는 11번 문장의 이유(식단 차이가 효과를 가림)와 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말의 방향은 뒤따르는 설명 문장이 정한다",
+    "정답은 그 설명과 반대 방향의 낱말이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 설명은 같은 문장 콜론 뒤와 인용에 있고 오른쪽은 also 와 다음 문장의 이유에 있어 설명의 위치가 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "46de9390f0eb70d7",
+     "inquiry_hash": "dd0061c67474d475",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "76fd22aaf5a4bfac",
+     "inquiry_hash": "17b1290b97a90275",
+     "analysis_version": 3
+    }
+   }
+  },
   "2021#42~M2406#42": {
    "kind": "same_structure",
    "focus": "밑줄 낱말이 앞뒤 문장이 요구하는 방향과 반대로 쓰여 부적절하다.",
@@ -34019,6 +34973,156 @@
      "units_hash": "f763060adb4b7cca",
      "inquiry_hash": "0763d4e3820ce329",
      "analysis_version": 5
+    }
+   }
+  },
+  "2022#38~M2206#38": {
+   "kind": "same_structure",
+   "focus": "뒤 문장의 지시어가 바로 앞 문장을 받는 사이에는 끼울 수 없고, 정답 자리는 뒤 문장이 주어진 문장을 받는 곳이다.",
+   "left": "2022#38",
+   "right": "M2206#38",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "①은 3번 문장의 these fears · This is because 가 바로 앞 2번 문장을 받는 사이라 주어진 문장이 끼면 지시 대상이 바뀌거나 연결이 끊긴다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "정답 자리는 뒤 문장(the replaced human workers · they cannot observe)이 주어진 문장의 내용을 받아 이어진다."
+    }
+   ],
+   "shared_conditions": [
+    "뒤 문장의 지시어가 바로 앞 문장을 받는 연결은 주어진 문장으로 끊을 수 없다",
+    "정답 자리는 뒤 문장이 주어진 문장의 내용을 받는 곳이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정답 자리의 앞쪽 요구는 서로 다르다. 왼쪽은 also 가 더할 앞선 조치들, 오른쪽은 however 가 뒤집을 정당화다. 두 문항의 지시어 연결만 맞춘 비교다.",
+   "binding": {
+    "left": {
+     "units_hash": "f80144425e54a395",
+     "inquiry_hash": "eb9e1e168ba6df18",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "9bdd2593f662c446",
+     "inquiry_hash": "91d01785179ecf14",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2022#38~M2409#39": {
+   "kind": "same_structure",
+   "focus": "지시 표현이 받던 앞 문장과 떼어 놓는 자리를 지우고, 뒤 문장이 주어진 문장 내용에 이어지는 자리를 고른다.",
+   "left": "2022#38",
+   "right": "M2409#39",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 ①은 3번 문장의 these fears 가 2번 문장을, 오른쪽 ②는 4번 문장의 This sense 가 3번 문장을 받는 사이라 끼우면 지시 대상이 어긋난다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "정답 자리는 뒤 문장(the replaced human workers · This is because)이 주어진 문장 내용을 이어 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "지시어로 이어진 두 문장 사이를 끊는 자리는 오답이다",
+    "정답 자리는 뒤 문장이 주어진 문장 내용을 받는 곳이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 주어진 문장은 also 가 더할 앞선 조치들을, 오른쪽은 일반 감상자와 전문가의 대비를 요구한다. 지시어 연결 하나만 맞춘 비교다.",
+   "binding": {
+    "left": {
+     "units_hash": "f80144425e54a395",
+     "inquiry_hash": "eb9e1e168ba6df18",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "ea108ae39a40ca82",
+     "inquiry_hash": "21947a8b5eb45d0b",
+     "analysis_version": 3
     }
    }
   },
@@ -38246,6 +39350,57 @@
     }
    }
   },
+  "2024#38~M2206#39": {
+   "kind": "same_structure",
+   "focus": "also · as well 로 앞 문장을 받는 두 문장 사이에는 주어진 문장을 끼울 수 없다는 규칙으로 오답을 지운다.",
+   "left": "2024#38",
+   "right": "M2206#39",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 ②는 5번 문장 also 가, 오른쪽 ③은 5번 문장 as well 이 바로 앞 4번 문장에 더하는 짝이라 사이에 끼면 병렬이 끊긴다."
+    }
+   ],
+   "shared_conditions": [
+    "additive 표지(also · as well)로 이어진 두 문장 사이에는 새 진술을 끼울 수 없다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "한 오답 선지에 대한 대응만 성립한다. 정답 자리의 단서는 왼쪽 Yes, some 양보와 오른쪽 This is particularly true 로 서로 달라 맞추지 않았다.",
+   "binding": {
+    "left": {
+     "units_hash": "55daa16d31b2c0c1",
+     "inquiry_hash": "f8d39cefbcecf6e2",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "6d7494e143696386",
+     "inquiry_hash": "d9ad948dc61c3973",
+     "analysis_version": 3
+    }
+   }
+  },
   "2024#38~M2606#38": {
    "kind": "same_structure",
    "focus": "주어진 문장의 연결 표지(Yes · But)가 자리 앞뒤 문장의 연결 방향과 충돌하면 그 자리는 지워진다.",
@@ -38656,6 +39811,56 @@
      "units_hash": "f4891bf6194c6485",
      "inquiry_hash": "86ebbfa8dd30d877",
      "analysis_version": 5
+    }
+   }
+  },
+  "2024#42~M2309#42": {
+   "kind": "same_structure",
+   "focus": "같은 문장 안에서 앞 요소와 나란히 놓인 자리의 낱말이 그 요소의 방향을 뒤집는지로 부적절한 쓰임을 가린다.",
+   "left": "2024#42",
+   "right": "M2309#42",
+   "types": {
+    "left": "X-VOCAB",
+    "right": "X-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 (e) 는 thereby preserving ~ and running 으로 앞 요소(시간 확보 · 이득)와 나란히 묶이는 자리인데 위험을 무릅쓴다는 반대 방향이고, 오른쪽 (c) 는 세미콜론 앞 imperceptible 과 only occasionally 가 느린 진행을 말하는데 rapidly 가 반대 방향이다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말이 같은 문장 안에서 앞 요소와 나란히 이어져 같은 방향이어야 한다",
+    "정답 낱말은 그 방향을 뒤집어 문맥과 어긋난다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 thereby 와 and 의 병렬이, 오른쪽은 세미콜론 환언이 방향을 정하는 표지라 문장 안 단서의 모양은 다르다. 이 비교는 한 정답 선지끼리의 대응이다.",
+   "binding": {
+    "left": {
+     "units_hash": "d0009049fbd1434d",
+     "inquiry_hash": "6c9bc0906b70c00f",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "562ccc2b97d25282",
+     "inquiry_hash": "c46cf875bd75a9bd",
+     "analysis_version": 3
     }
    }
   },
@@ -40697,6 +41902,82 @@
     "right": {
      "units_hash": "b0b83afa53b94aa2",
      "inquiry_hash": "21a5d9783c5c164e",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2025#39~M2409#38": {
+   "kind": "same_structure",
+   "focus": "뒤 문장의 지시 표현이 받던 앞 문장과 떼어 놓는 자리를 지우고, 뒤 문장이 주어진 문장을 받는 자리를 고른다.",
+   "left": "2025#39",
+   "right": "M2409#38",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "②는 In this context · This “undo” ability 가 바로 앞 문장을 받는 사이라 주어진 문장이 끼면 지시가 어긋나거나 끊긴다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       5,
+       6,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       6,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "정답 자리는 뒤 문장의 표지(Additionally · This microlevel access)가 주어진 문장의 내용에 이어진다."
+    }
+   ],
+   "shared_conditions": [
+    "지시 표현으로 이어진 앞뒤 문장 사이에는 주어진 문장을 끼울 수 없다",
+    "뒤 문장의 표지가 주어진 문장 내용에 이어지는 자리가 정답이다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 주어진 문장은 통념을 뒤집는 In reality 이고 오른쪽은 이유절 전제(프로그래밍 조작)를 요구한다. 앞쪽 요구는 서로 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "bd6273aacff32af3",
+     "inquiry_hash": "707e403cefdc0b68",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "2f0885fde1701d8e",
+     "inquiry_hash": "ded932802810f5e8",
      "analysis_version": 4
     }
    }
@@ -45363,6 +46644,136 @@
      "units_hash": "f763060adb4b7cca",
      "inquiry_hash": "0763d4e3820ce329",
      "analysis_version": 5
+    }
+   }
+  },
+  "M1809#38~M2309#38": {
+   "kind": "same_structure",
+   "focus": "주어진 문장의 지시 표현이 받을 선행어가 앞에 나온 자리를 고른다.",
+   "left": "M1809#38",
+   "right": "M2309#38",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "①은 in this manner · they 가 받을 선행어(검색 행위 · social psychologists)가 ① 앞에 아직 없어 탈락한다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       4,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "정답 자리는 바로 앞 문장이 선행어를 처음 서술하고, 뒤 문장이 주어진 문장 내용을 이어 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "주어진 문장의 지시 표현이 받을 선행어가 그 자리 바로 앞에 있어야 한다",
+    "뒤 문장이 주어진 문장을 이어 받아야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽에는 Yes 양보와 But 반박의 짝을 깨지 않는다는 조건이 더 있고, 오른쪽에는 this sense 가 받을 정의가 필요하다. 이 비교는 선행어의 위치만 맞춘다.",
+   "binding": {
+    "left": {
+     "units_hash": "28cd200b54878c75",
+     "inquiry_hash": "3d91a4ada6207fc7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "676cfdbbdf0c16ca",
+     "inquiry_hash": "e9000279c4244287",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M1809#39~M2509#39": {
+   "kind": "same_structure",
+   "focus": "대조 표지로 앞 진술을 뒤집는 주어진 문장이 놓이고, 뒤 문장의 this 가 그 문장을 받는 자리를 고른다.",
+   "left": "M1809#39",
+   "right": "M2509#39",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       1,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "정답 자리는 주어진 문장이 앞 진술을 뒤집고(But · Unfortunately), 뒤 문장의 to realize this · To illustrate this 가 주어진 문장을 선행 명제로 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "주어진 문장이 앞 진술을 대조 표지로 뒤집는 자리여야 한다",
+    "뒤 문장의 this 가 주어진 문장을 선행 명제로 받아야 한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정답 자리 하나의 대응이다. 왼쪽은 작곡 속도 인정을 But 이 뒤집고 오른쪽은 예측 요건을 Unfortunately 가 뒤집으며, 오답 선지의 배제 규칙은 맞추지 않았다.",
+   "binding": {
+    "left": {
+     "units_hash": "c11d3f8655e493e8",
+     "inquiry_hash": "69f72a08dac10d6f",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "37634eafd22cbb87",
+     "inquiry_hash": "1ab6d66ccc823858",
+     "analysis_version": 4
     }
    }
   },
@@ -53876,6 +55287,56 @@
     }
    }
   },
+  "M2109#42~M2309#42": {
+   "kind": "same_structure",
+   "focus": "같은 문장 안에서 앞 절이 이미 정한 방향과 반대인 낱말을 부적절한 쓰임으로 가린다.",
+   "left": "M2109#42",
+   "right": "M2309#42",
+   "types": {
+    "left": "X-VOCAB",
+    "right": "X-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 (c) close 는 and 앞 절 we must struggle to understand 가, 오른쪽 (c) rapidly 는 세미콜론 앞 imperceptible 이 정한 방향과 반대라 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말이 속한 문장의 앞 절이 이미 방향을 정해 두었다",
+    "정답 낱말은 그 방향을 뒤집는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 잘 쓴 글과 못 쓴 글의 두 극 대조 안에서, 오른쪽은 기후 변화의 느린 진행 서술 안에서 방향이 정해진다. 이 비교는 한 정답 선지끼리의 대응이다.",
+   "binding": {
+    "left": {
+     "units_hash": "05e385c4e0e875c2",
+     "inquiry_hash": "4f0f0a79d80991dc",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "562ccc2b97d25282",
+     "inquiry_hash": "c46cf875bd75a9bd",
+     "analysis_version": 3
+    }
+   }
+  },
   "M2109#43~M2609#43": {
    "kind": "same_structure",
    "focus": "두 오답 배열 모두 다른 단락에서 먼저 주어져야 할 정보를 전제하는 표현(세 번째 자루 · 이름으로 부른 선수)을 그 정보보다 앞에 둔다.",
@@ -54023,6 +55484,107 @@
      "units_hash": "d47faef3665c9752",
      "inquiry_hash": "94d33bfb572a1aed",
      "analysis_version": 5
+    }
+   }
+  },
+  "M2109#44~M2209#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 여성 인물이 둘이라 대명사 형태로는 가를 수 없고, 요청이나 제지 동사의 목적어는 주어와 다른 사람이라는 점으로 지칭을 정한다.",
+   "left": "M2109#44",
+   "right": "M2209#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       13
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 할머니가 asked 한 목적어 her 가 할머니가 아니라 Sally 이고, 오른쪽은 Sally 가 stopped 한 her 가 Sally 가 아니라 Katie 이다."
+    }
+   ],
+   "shared_conditions": [
+    "동사의 목적어 대명사는 같은 문장 주어와 다른 사람이다.",
+    "여성 인물이 둘이라 대명사 형태만으로는 임자가 정해지지 않는다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지 모두 정답이 아니다. 왼쪽의 정답 (d)는 등위절의 주어 전환으로, 오른쪽의 정답 (a)는 같은 문장 속 다른 인물 표시로 따로 가려진다.",
+   "binding": {
+    "left": {
+     "units_hash": "02aaaa46406df174",
+     "inquiry_hash": "2c0bac340e643d7e",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "dd1afb49a674e9de",
+     "inquiry_hash": "4044070426ac7604",
+     "analysis_version": 3
+    }
+   }
+  },
+  "M2109#44~M2306#44": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 asked 의 목적어 대명사가 주어와 다른 사람이라는 점으로 두 인물 중 지칭을 정한다.",
+   "left": "M2109#44",
+   "right": "M2306#44",
+   "types": {
+    "left": "X-REFER",
+    "right": "X-REFER"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       13
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 her grandmother asked (c) her 의 목적어가 Sally 이고, 오른쪽은 Steve asked (b) him 의 목적어가 Noah 이다."
+    }
+   ],
+   "shared_conditions": [
+    "asked 의 목적어 대명사는 같은 문장 주어와 다른 사람이다.",
+    "뒤 문장이 그 목적어 인물의 반응이나 행동으로 지칭을 확인한다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지 모두 정답이 아니다. 정답은 왼쪽이 등위절 주어 전환, 오른쪽이 인용 속 화자라 따로 가려진다.",
+   "binding": {
+    "left": {
+     "units_hash": "02aaaa46406df174",
+     "inquiry_hash": "2c0bac340e643d7e",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "96f38596651b3390",
+     "inquiry_hash": "e5d934cee955e198",
+     "analysis_version": 3
     }
    }
   },
@@ -55857,6 +57419,81 @@
     "right": {
      "units_hash": "47fcf7dd704fecaa",
      "inquiry_hash": "d5bbba0ada9dfc9c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2206#39~M2406#38": {
+   "kind": "same_structure",
+   "focus": "뒤 문장의 지시어가 받을 대상이 바뀌는 자리를 지우고, 뒤 문장이 주어진 문장을 받는 자리를 고른다.",
+   "left": "M2206#39",
+   "right": "M2406#38",
+   "types": {
+    "left": "R-INSERT",
+    "right": "R-INSERT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "②는 4번 문장의 This · this formal character 가 3번 문장의 대상을 받는 사이라 주어진 문장이 끼면 지시 대상이 주어진 문장으로 바뀐다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       6,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "정답 ⑤는 주어진 문장 뒤 7번 문장의 this potential price · these values 가 주어진 문장의 내용을 선행어로 받는다."
+    }
+   ],
+   "shared_conditions": [
+    "지시어로 이어진 두 문장 사이에 주어진 문장을 끼우면 지시 대상이 바뀐다",
+    "정답 자리 뒤 문장의 지시어가 주어진 문장의 내용을 받는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "주어진 문장의 앞쪽 단서는 서로 다르다. 왼쪽은 This is particularly true 가 받을 명제, 오른쪽은 Instead 가 대체할 부정 진술이다.",
+   "binding": {
+    "left": {
+     "units_hash": "6d7494e143696386",
+     "inquiry_hash": "d9ad948dc61c3973",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "a60c4311f4e1d72b",
+     "inquiry_hash": "e11e650faf279770",
      "analysis_version": 4
     }
    }
@@ -58289,6 +59926,60 @@
     }
    }
   },
+  "M2209#42~M2506#42": {
+   "kind": "same_structure",
+   "focus": "앞 문장이 정한 요구(비슷해야 한다 · 달라진다)를 이어받는 문장에서 그 요구를 뒤집는 낱말을 가린다.",
+   "left": "M2209#42",
+   "right": "M2506#42",
+   "types": {
+    "left": "X-VOCAB",
+    "right": "X-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       10,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 (e) different 는 8번 문장의 similar 를 also 로 이어받는 자리에서, 오른쪽 (e) coincide 는 5·7번 문장의 변이 진술을 Therefore 로 이어받는 자리에서 앞서 정해진 방향을 뒤집는다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말은 앞 문장이 확립한 요구를 이어받는 문장 안에 있다",
+    "정답 낱말은 그 요구를 뒤집는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 집단이 비슷해야 한다는 요구가, 오른쪽은 개인 원칙이 달라진다는 사실이 확립 내용이라 요구의 성격은 반대 방향이다. 이 비교는 한 정답 선지끼리의 대응이다.",
+   "binding": {
+    "left": {
+     "units_hash": "76fd22aaf5a4bfac",
+     "inquiry_hash": "17b1290b97a90275",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "20ad5acd904b3a73",
+     "inquiry_hash": "88d8082b443c2585",
+     "analysis_version": 4
+    }
+   }
+  },
   "M2209#43~M2609#43": {
    "kind": "same_structure",
    "focus": "단락 첫머리가 다른 단락의 사건(다시 시작하려는 동작 · 첫 투구)을 전제하는데, 그 사건이 아직 나오지 않은 배열이 두 문항에서 같은 방식으로 지워진다.",
@@ -59101,6 +60792,56 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "M2306#26~M2506#26": {
+   "kind": "same_structure",
+   "focus": "두 정답 선지 모두 원문의 after 가 정한 시점 순서를 반대 시점(전, 생전)으로 뒤집은 진술이다.",
+   "left": "M2306#26",
+   "right": "M2506#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 After Kidd resigned 가 임명을 사임 뒤로 정해 「사임 전에」가 어긋나고, 오른쪽은 after his death 가 설치를 사망 뒤로 정해 「생전에」가 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "원문 문장의 After 표지가 사건 순서를 정한다.",
+    "정답 선지는 그 순서를 반대 시점 표현으로 바꾸어 한 문장과 대조하면 지워진다."
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "뒤집힌 기준점이 한쪽은 사임, 다른 쪽은 사망이라 사건의 종류는 다르다. 이 비교는 After 표지의 순서 뒤집기만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "061e52c892415dd0",
+     "inquiry_hash": "79c1837629761f21",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "47eb1a88eeac6845",
+     "inquiry_hash": "6718c71180aaffb5",
+     "analysis_version": 5
     }
    }
   },
@@ -60580,6 +62321,59 @@
     "right": {
      "units_hash": "54e417e31299d679",
      "inquiry_hash": "23aae4ee42751539",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2306#42~M2606#42": {
+   "kind": "same_structure",
+   "focus": "연결 표지(But occasionally · Similarly)가 요구하는 앞 문장과의 관계를 밑줄 낱말이 어기는지로 부적절한 쓰임을 가린다.",
+   "left": "M2306#42",
+   "right": "M2606#42",
+   "types": {
+    "left": "X-VOCAB",
+    "right": "X-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       9,
+       10
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 (c) accurate 는 But occasionally 가 7번 문장과 반대 경우여야 하는 자리에서 대조를 없애고, 오른쪽 (e) distinguishable 은 Similarly 가 2번 문장의 목표를 옮기는 자리에서 그 목표를 거스른다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말이 속한 문장의 연결 표지가 앞 문장과의 관계(대조 · 유사)를 정한다",
+    "정답 낱말은 그 관계를 어긴다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽 표지 But occasionally 는 대조를, 오른쪽 Similarly 는 유사를 요구해 낱말이 어기는 방향은 서로 반대다. 이 비교는 한 정답 선지끼리의 대응이다.",
+   "binding": {
+    "left": {
+     "units_hash": "9040080e9be057cc",
+     "inquiry_hash": "f4bc1d1fe89c8714",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "54d1c0c7a8d9c306",
+     "inquiry_hash": "aae5fa841e76ed44",
      "analysis_version": 4
     }
    }
@@ -76039,7 +77833,9 @@
    "2018#44~M2109#44",
    "2019#44~M2109#44",
    "2020#44~M2109#44",
-   "2021#44~M2109#44"
+   "2021#44~M2109#44",
+   "M2109#44~M2209#44",
+   "M2109#44~M2306#44"
   ],
   "2014A#45": [
    "2014A#45~M2509#45"
@@ -76188,6 +77984,14 @@
    "2016#35~M2706#37",
    "M2609#37~M2706#37"
   ],
+  "2014B#39": [
+   "2014B#39~M2309#39"
+  ],
+  "M2309#39": [
+   "2014B#39~M2309#39",
+   "M2309#39~M2706#38",
+   "M2309#39~M2706#39"
+  ],
   "2014B#40": [
    "2014B#40~M2609#40",
    "2014B#40~M2706#40"
@@ -76312,16 +78116,22 @@
    "2014B#44~2017#44",
    "2017#44~2019#44",
    "2017#44~2020#44",
-   "2017#44~2021#44"
+   "2017#44~2021#44",
+   "2017#44~M2106#44"
   ],
   "2018#44": [
    "2014B#44~2018#44",
+   "2018#44~2024#44",
+   "2018#44~M2106#44",
    "2018#44~M2109#44",
+   "2018#44~M2306#44",
+   "2018#44~M2309#44",
    "2018#44~M2506#44"
   ],
   "2020#44": [
    "2014B#44~2020#44",
    "2017#44~2020#44",
+   "2020#44~2022#44",
    "2020#44~M2109#44",
    "2020#44~M2506#44"
   ],
@@ -76745,6 +78555,14 @@
   "2015#38": [
    "2015#38~M2706#39"
   ],
+  "2015#39": [
+   "2015#39~2026#38"
+  ],
+  "2026#38": [
+   "2015#39~2026#38",
+   "2026#38~M2706#38",
+   "2026#38~M2706#39"
+  ],
   "2015#40": [
    "2015#40~M2609#40",
    "2015#40~M2706#40"
@@ -76881,6 +78699,7 @@
   ],
   "M2309#26": [
    "2016#25~M2309#26",
+   "2020#26~M2309#26",
    "M2309#26~M2409#26"
   ],
   "2021#28": [
@@ -76959,6 +78778,21 @@
   "2016#37": [
    "2016#37~M2706#38",
    "2016#37~M2706#39"
+  ],
+  "2016#38": [
+   "2016#38~2022#39",
+   "2016#38~2025#39"
+  ],
+  "2022#39": [
+   "2016#38~2022#39",
+   "2022#39~M2706#38",
+   "2022#39~M2706#39"
+  ],
+  "2025#39": [
+   "2016#38~2025#39",
+   "2025#39~M2409#38",
+   "2025#39~M2706#38",
+   "2025#39~M2706#39"
   ],
   "2016#40": [
    "2016#40~M2609#40",
@@ -77117,6 +78951,14 @@
    "2017#38~M2706#38",
    "2017#38~M2706#39"
   ],
+  "2017#39": [
+   "2017#39~2020#38"
+  ],
+  "2020#38": [
+   "2017#39~2020#38",
+   "2020#38~M2706#38",
+   "2020#38~M2706#39"
+  ],
   "2017#40": [
    "2017#40~M2609#40",
    "2017#40~M2706#40"
@@ -77133,6 +78975,10 @@
    "2017#44~2019#44",
    "2019#44~M2109#44",
    "2019#44~M2506#44"
+  ],
+  "M2106#44": [
+   "2017#44~M2106#44",
+   "2018#44~M2106#44"
   ],
   "2018#18": [
    "2018#18~M2609#18"
@@ -77299,6 +79145,16 @@
    "2018#43~M2609#43",
    "2018#43~M2706#43"
   ],
+  "2024#44": [
+   "2018#44~2024#44"
+  ],
+  "M2306#44": [
+   "2018#44~M2306#44",
+   "M2109#44~M2306#44"
+  ],
+  "M2309#44": [
+   "2018#44~M2309#44"
+  ],
   "2026#45": [
    "2018#45~2026#45",
    "2026#45~M2309#45",
@@ -77367,6 +79223,7 @@
   ],
   "M2409#26": [
    "2019#26~M2409#26",
+   "2020#26~M2409#26",
    "M2106#26~M2409#26",
    "M2309#26~M2409#26"
   ],
@@ -77423,6 +79280,14 @@
    "2019#37~2025#36",
    "2025#36~M2609#37"
   ],
+  "2019#38": [
+   "2019#38~2020#39"
+  ],
+  "2020#39": [
+   "2019#38~2020#39",
+   "2020#39~M2706#38",
+   "2020#39~M2706#39"
+  ],
   "2019#40": [
    "2019#40~M2609#40",
    "2019#40~M2706#40"
@@ -77440,6 +79305,8 @@
    "2019#42~2021#42",
    "2021#42~2025#42",
    "2021#42~2026#42",
+   "2021#42~M2106#42",
+   "2021#42~M2209#42",
    "2021#42~M2406#42",
    "2021#42~M2409#42"
   ],
@@ -77448,7 +79315,8 @@
    "2021#42~M2406#42"
   ],
   "M2506#42": [
-   "2019#42~M2506#42"
+   "2019#42~M2506#42",
+   "M2209#42~M2506#42"
   ],
   "2019#43": [
    "2019#43~M2609#43",
@@ -77498,6 +79366,10 @@
   "M2209#25": [
    "2020#25~M2209#25",
    "2021#25~M2209#25"
+  ],
+  "2020#26": [
+   "2020#26~M2309#26",
+   "2020#26~M2409#26"
   ],
   "2020#27": [
    "2020#27~M2106#28"
@@ -77569,14 +79441,6 @@
    "2026#37~M2206#37",
    "2026#37~M2409#36"
   ],
-  "2020#38": [
-   "2020#38~M2706#38",
-   "2020#38~M2706#39"
-  ],
-  "2020#39": [
-   "2020#39~M2706#38",
-   "2020#39~M2706#39"
-  ],
   "2020#40": [
    "2020#40~M2609#40",
    "2020#40~M2706#40"
@@ -77591,10 +79455,13 @@
    "2020#42~M2609#42"
   ],
   "M2306#42": [
-   "2020#42~M2306#42"
+   "2020#42~M2306#42",
+   "M2306#42~M2606#42"
   ],
   "M2309#42": [
-   "2020#42~M2309#42"
+   "2020#42~M2309#42",
+   "2024#42~M2309#42",
+   "M2109#42~M2309#42"
   ],
   "M2609#42": [
    "2020#42~M2609#42"
@@ -77602,6 +79469,9 @@
   "2020#43": [
    "2020#43~M2609#43",
    "2020#43~M2706#43"
+  ],
+  "2022#44": [
+   "2020#44~2022#44"
   ],
   "2021#18": [
    "2021#18~M2609#18",
@@ -77698,6 +79568,13 @@
   "2026#42": [
    "2021#42~2026#42"
   ],
+  "M2106#42": [
+   "2021#42~M2106#42"
+  ],
+  "M2209#42": [
+   "2021#42~M2209#42",
+   "M2209#42~M2506#42"
+  ],
   "M2409#42": [
    "2021#42~M2409#42"
   ],
@@ -77790,12 +79667,16 @@
    "2022#37~M2609#37"
   ],
   "2022#38": [
+   "2022#38~M2206#38",
+   "2022#38~M2409#39",
    "2022#38~M2606#38",
    "2022#38~M2706#38"
   ],
-  "2022#39": [
-   "2022#39~M2706#38",
-   "2022#39~M2706#39"
+  "M2206#38": [
+   "2022#38~M2206#38"
+  ],
+  "M2409#39": [
+   "2022#38~M2409#39"
   ],
   "2022#40": [
    "2022#40~M2609#40",
@@ -77934,7 +79815,12 @@
    "M1809#36~M2609#37"
   ],
   "2024#38": [
+   "2024#38~M2206#39",
    "2024#38~M2606#38"
+  ],
+  "M2206#39": [
+   "2024#38~M2206#39",
+   "M2206#39~M2406#38"
   ],
   "2024#39": [
    "2024#39~M2606#38",
@@ -77943,6 +79829,9 @@
   "2024#40": [
    "2024#40~M2609#40",
    "2024#40~M2706#40"
+  ],
+  "2024#42": [
+   "2024#42~M2309#42"
   ],
   "2024#43": [
    "2024#43~M2609#43",
@@ -77995,9 +79884,8 @@
    "2025#38~M2706#38",
    "2025#38~M2706#39"
   ],
-  "2025#39": [
-   "2025#39~M2706#38",
-   "2025#39~M2706#39"
+  "M2409#38": [
+   "2025#39~M2409#38"
   ],
   "2025#40": [
    "2025#40~M2609#40",
@@ -78053,10 +79941,6 @@
    "M2206#37~M2306#36",
    "M2206#37~M2606#37"
   ],
-  "2026#38": [
-   "2026#38~M2706#38",
-   "2026#38~M2706#39"
-  ],
   "2026#39": [
    "2026#39~M2706#38"
   ],
@@ -78098,7 +79982,8 @@
    "M1809#25~M2506#26"
   ],
   "M2506#26": [
-   "M1809#25~M2506#26"
+   "M1809#25~M2506#26",
+   "M2306#26~M2506#26"
   ],
   "M1809#26": [
    "M1809#26~M2006#28",
@@ -78121,9 +80006,21 @@
    "M1809#35~M2609#35",
    "M1809#35~M2706#35"
   ],
+  "M1809#38": [
+   "M1809#38~M2309#38"
+  ],
+  "M2309#38": [
+   "M1809#38~M2309#38",
+   "M2309#38~M2706#38",
+   "M2309#38~M2706#39"
+  ],
   "M1809#39": [
+   "M1809#39~M2509#39",
    "M1809#39~M2706#38",
    "M1809#39~M2706#39"
+  ],
+  "M2509#39": [
+   "M1809#39~M2509#39"
   ],
   "M1809#40": [
    "M1809#40~M2609#40",
@@ -78318,9 +80215,15 @@
   "M2109#41": [
    "M2109#41~M2609#41"
   ],
+  "M2109#42": [
+   "M2109#42~M2309#42"
+  ],
   "M2109#43": [
    "M2109#43~M2609#43",
    "M2109#43~M2706#43"
+  ],
+  "M2209#44": [
+   "M2109#44~M2209#44"
   ],
   "M2206#18": [
    "M2206#18~M2609#18"
@@ -78361,6 +80264,11 @@
    "M2306#36~M2406#37",
    "M2306#36~M2409#37",
    "M2306#36~M2609#37"
+  ],
+  "M2406#38": [
+   "M2206#39~M2406#38",
+   "M2406#38~M2706#38",
+   "M2406#38~M2706#39"
   ],
   "M2206#40": [
    "M2206#40~M2609#40",
@@ -78456,6 +80364,9 @@
   "M2306#24": [
    "M2306#24~M2706#24"
   ],
+  "M2306#26": [
+   "M2306#26~M2506#26"
+  ],
   "M2306#28": [
    "M2306#28~M2309#27",
    "M2306#28~M2406#27",
@@ -78495,6 +80406,9 @@
   "M2306#41": [
    "M2306#41~M2706#41"
   ],
+  "M2606#42": [
+   "M2306#42~M2606#42"
+  ],
   "M2306#43": [
    "M2306#43~M2609#43",
    "M2306#43~M2706#43"
@@ -78528,14 +80442,6 @@
   "M2309#35": [
    "M2309#35~M2609#35",
    "M2309#35~M2706#35"
-  ],
-  "M2309#38": [
-   "M2309#38~M2706#38",
-   "M2309#38~M2706#39"
-  ],
-  "M2309#39": [
-   "M2309#39~M2706#38",
-   "M2309#39~M2706#39"
   ],
   "M2309#40": [
    "M2309#40~M2609#40",
@@ -78584,10 +80490,6 @@
   "M2406#35": [
    "M2406#35~M2609#35",
    "M2406#35~M2706#35"
-  ],
-  "M2406#38": [
-   "M2406#38~M2706#38",
-   "M2406#38~M2706#39"
   ],
   "M2406#39": [
    "M2406#39~M2706#39"

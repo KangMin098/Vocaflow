@@ -1,0 +1,428 @@
+{
+ "chunk": "v3p-84",
+ "writer_run": "wr-v3p-84-20261122",
+ "pairs": [
+  {
+   "pair_id": "2024#42~M2506#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (e) running 은 thereby 로 묶인 두 결과의 방향이, 오른쪽 (e) coincide 는 앞 문장들이 반복한 개인 내 변이 진술이 근거라 단서 종류가 다르다.",
+   "left": {
+    "id": "2024#42",
+    "units_hash": "d0009049fbd1434d",
+    "inquiry_hash": "6c9bc0906b70c00f"
+   },
+   "right": {
+    "id": "M2506#42",
+    "units_hash": "20ad5acd904b3a73",
+    "inquiry_hash": "88d8082b443c2585"
+   }
+  },
+  {
+   "pair_id": "2024#42~M2309#42",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2024#42",
+    "units_hash": "d0009049fbd1434d",
+    "inquiry_hash": "6c9bc0906b70c00f"
+   },
+   "right": {
+    "id": "M2309#42",
+    "units_hash": "562ccc2b97d25282",
+    "inquiry_hash": "c46cf875bd75a9bd"
+   },
+   "focus": "같은 문장 안에서 앞 요소와 나란히 놓인 자리의 낱말이 그 요소의 방향을 뒤집는지로 부적절한 쓰임을 가린다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 (e) 는 thereby preserving ~ and running 으로 앞 요소(시간 확보 · 이득)와 나란히 묶이는 자리인데 위험을 무릅쓴다는 반대 방향이고, 오른쪽 (c) 는 세미콜론 앞 imperceptible 과 only occasionally 가 느린 진행을 말하는데 rapidly 가 반대 방향이다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말이 같은 문장 안에서 앞 요소와 나란히 이어져 같은 방향이어야 한다",
+    "정답 낱말은 그 방향을 뒤집어 문맥과 어긋난다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 thereby 와 and 의 병렬이, 오른쪽은 세미콜론 환언이 방향을 정하는 표지라 문장 안 단서의 모양은 다르다. 이 비교는 한 정답 선지끼리의 대응이다."
+  },
+  {
+   "pair_id": "M2006#42~M2609#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (e) promising 은 since 절의 근거(전체주의 정당화)와 평가 방향이, 오른쪽 (d) less routine 은 rich 대 lean 의 짝 예시가 단서라 서로 다르다.",
+   "left": {
+    "id": "M2006#42",
+    "units_hash": "e05fa90e096dd8f5",
+    "inquiry_hash": "777892a1e3a7f45a"
+   },
+   "right": {
+    "id": "M2609#42",
+    "units_hash": "0f18e9503d3e42ec",
+    "inquiry_hash": "5b471230e109f71d"
+   }
+  },
+  {
+   "pair_id": "M2006#42~M2406#42",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2006#42",
+    "units_hash": "e05fa90e096dd8f5",
+    "inquiry_hash": "777892a1e3a7f45a"
+   },
+   "right": {
+    "id": "M2406#42",
+    "units_hash": "61b207027a57dce1",
+    "inquiry_hash": "db86e0ee6f385429"
+   },
+   "focus": "인과 표지(so · which · since)로 이어진 절의 방향과 밑줄 낱말이 맞는지로 쓰임을 가린다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 (c) unsurprising 은 so 앞 전제에서, 오른쪽 (a) suppress 는 so 앞 가정에서 곧바로 따라 나오는 귀결이라 적절하다."
+    },
+    {
+     "left": {
+      "sentences": [
+       11,
+       12
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽 (e) promising 은 since 절의 부정적 근거와, 오른쪽 (b) block 은 which 가 받는 발견(다른 쟁점도 협상 가능)과 방향이 어긋나 부적절하다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말은 인과 표지가 이끄는 앞 절의 내용에서 따라 나오는 방향이어야 한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽 정답은 이유절이 정하는 평가 방향의 문제이고 오른쪽 정답은 관계절 which 가 받는 내용의 문제라 표지의 모양은 다르다. 첫 대응은 두 문항에서 모두 적절한 낱말끼리 짝지은 것이다."
+  },
+  {
+   "pair_id": "2019#42~M2106#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (b) promoted 는 better ~ than 비교가, 오른쪽 (d) decrease 는 뒤따르는 10·11번 문장의 설명이 방향을 정해 단서 종류가 다르다.",
+   "left": {
+    "id": "2019#42",
+    "units_hash": "dab8fbe251e23f2b",
+    "inquiry_hash": "326fc3dd1a527a3c"
+   },
+   "right": {
+    "id": "M2106#42",
+    "units_hash": "161c5a84ac606394",
+    "inquiry_hash": "aa70239e38b0733a"
+   }
+  },
+  {
+   "pair_id": "2021#42~M2106#42",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2021#42",
+    "units_hash": "46de9390f0eb70d7",
+    "inquiry_hash": "dd0061c67474d475"
+   },
+   "right": {
+    "id": "M2106#42",
+    "units_hash": "161c5a84ac606394",
+    "inquiry_hash": "aa70239e38b0733a"
+   },
+   "focus": "뒤따르는 설명이 정한 방향과 반대인 낱말을 부적절한 쓰임으로 가린다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10,
+       11
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 (d) complex 는 7·8번 문장이 복잡성이 개미가 아닌 상호작용에 있다고 설명하는 방향과, 오른쪽 (d) decrease 는 10·11번 문장이 그 작물이 물을 많이 쓴다고 설명하는 방향과 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말의 방향은 뒤따르는 설명 문장이 정한다",
+    "정답은 그 설명과 반대 방향의 낱말이다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 같은 문장의 콜론 뒤와 7번 문장 인용이, 오른쪽은 다음 문장들의 설명이 방향을 정해 설명의 위치가 다르다."
+  },
+  {
+   "pair_id": "M2109#42~M2506#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (c) close 는 Now consider the other extreme 의 반대 극 구조가, 오른쪽 (e) coincide 는 앞 문장들이 반복한 변이 진술이 근거라 단서 종류가 다르다.",
+   "left": {
+    "id": "M2109#42",
+    "units_hash": "05e385c4e0e875c2",
+    "inquiry_hash": "4f0f0a79d80991dc"
+   },
+   "right": {
+    "id": "M2506#42",
+    "units_hash": "20ad5acd904b3a73",
+    "inquiry_hash": "88d8082b443c2585"
+   }
+  },
+  {
+   "pair_id": "M2109#42~M2309#42",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2109#42",
+    "units_hash": "05e385c4e0e875c2",
+    "inquiry_hash": "4f0f0a79d80991dc"
+   },
+   "right": {
+    "id": "M2309#42",
+    "units_hash": "562ccc2b97d25282",
+    "inquiry_hash": "c46cf875bd75a9bd"
+   },
+   "focus": "같은 문장 안에서 앞 절이 이미 정한 방향과 반대인 낱말을 부적절한 쓰임으로 가린다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽 (c) close 는 and 앞 절 we must struggle to understand 가, 오른쪽 (c) rapidly 는 세미콜론 앞 imperceptible 이 정한 방향과 반대라 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말이 속한 문장의 앞 절이 이미 방향을 정해 두었다",
+    "정답 낱말은 그 방향을 뒤집는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 잘 쓴 글과 못 쓴 글의 두 극 대조 안에서, 오른쪽은 기후 변화의 느린 진행 서술 안에서 방향이 정해진다. 이 비교는 한 정답 선지끼리의 대응이다."
+  },
+  {
+   "pair_id": "2026#42~M2206#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (e) unlikely 는 Without 조건절이 정하는 결과 방향이, 오른쪽 (b) easier 는 다음 문장이 평가하는 적응력의 의미가 단서라 서로 다르다.",
+   "left": {
+    "id": "2026#42",
+    "units_hash": "450799188f6ecd9f",
+    "inquiry_hash": "248289a2cac09b46"
+   },
+   "right": {
+    "id": "M2206#42",
+    "units_hash": "b6c8eca877cf5a4f",
+    "inquiry_hash": "d320ea6cdd17970a"
+   }
+  },
+  {
+   "pair_id": "2025#42~M2206#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (e) excludes 는 앞 10번 문장의 조건과 11번 문장 목적어의 관계가, 오른쪽 (b) easier 는 4번 문장의 평가가 단서라 서로 다르다.",
+   "left": {
+    "id": "2025#42",
+    "units_hash": "79810314165774cf",
+    "inquiry_hash": "13a37f1c213ee342"
+   },
+   "right": {
+    "id": "M2206#42",
+    "units_hash": "b6c8eca877cf5a4f",
+    "inquiry_hash": "d320ea6cdd17970a"
+   }
+  },
+  {
+   "pair_id": "M2209#42~M2506#42",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2209#42",
+    "units_hash": "76fd22aaf5a4bfac",
+    "inquiry_hash": "17b1290b97a90275"
+   },
+   "right": {
+    "id": "M2506#42",
+    "units_hash": "20ad5acd904b3a73",
+    "inquiry_hash": "88d8082b443c2585"
+   },
+   "focus": "앞 문장이 정한 요구(비슷해야 한다 · 달라진다)를 이어받는 문장에서 그 요구를 뒤집는 낱말을 가린다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       10,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 (e) different 는 8번 문장의 similar 를 also 로 이어받는 자리에서, 오른쪽 (e) coincide 는 5·7번 문장의 변이 진술을 Therefore 로 이어받는 자리에서 앞서 정해진 방향을 뒤집는다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말은 앞 문장이 확립한 요구를 이어받는 문장 안에 있다",
+    "정답 낱말은 그 요구를 뒤집는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 집단이 비슷해야 한다는 요구가, 오른쪽은 개인 원칙이 달라진다는 사실이 확립 내용이라 요구의 성격은 반대 방향이다. 이 비교는 한 정답 선지끼리의 대응이다."
+  },
+  {
+   "pair_id": "2021#42~M2209#42",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2021#42",
+    "units_hash": "46de9390f0eb70d7",
+    "inquiry_hash": "dd0061c67474d475"
+   },
+   "right": {
+    "id": "M2209#42",
+    "units_hash": "76fd22aaf5a4bfac",
+    "inquiry_hash": "17b1290b97a90275"
+   },
+   "focus": "뒤따르는 설명이 정한 방향과 반대인 낱말을 부적절한 쓰임으로 가린다.",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       10,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 (d) complex 는 7·8번 문장의 설명(복잡성은 상호작용에 있음)과, 오른쪽 (e) different 는 11번 문장의 이유(식단 차이가 효과를 가림)와 어긋난다."
+    }
+   ],
+   "shared_conditions": [
+    "밑줄 낱말의 방향은 뒤따르는 설명 문장이 정한다",
+    "정답은 그 설명과 반대 방향의 낱말이다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽 설명은 같은 문장 콜론 뒤와 인용에 있고 오른쪽은 also 와 다음 문장의 이유에 있어 설명의 위치가 다르다."
+  },
+  {
+   "pair_id": "M2506#42~M2509#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (e) coincide 는 앞 문장들이 반복한 변이 진술이, 오른쪽 (c) sensitive 는 직유의 종속절이 단서라 서로 다르다.",
+   "left": {
+    "id": "M2506#42",
+    "units_hash": "20ad5acd904b3a73",
+    "inquiry_hash": "88d8082b443c2585"
+   },
+   "right": {
+    "id": "M2509#42",
+    "units_hash": "d1496d7d1a1b959b",
+    "inquiry_hash": "24f2a0a894a550e6"
+   }
+  },
+  {
+   "pair_id": "2020#42~M2509#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (d) Uncertainty 는 can bring this about 의 this 가 받을 결과가, 오른쪽 (c) sensitive 는 직유의 종속절이 단서라 서로 다르다.",
+   "left": {
+    "id": "2020#42",
+    "units_hash": "9baeb5df07979e84",
+    "inquiry_hash": "6ba33e19085cb94f"
+   },
+   "right": {
+    "id": "M2509#42",
+    "units_hash": "d1496d7d1a1b959b",
+    "inquiry_hash": "24f2a0a894a550e6"
+   }
+  },
+  {
+   "pair_id": "2019#42~M2606#42",
+   "status": "not_applicable",
+   "reason": "왼쪽 (b) promoted 는 better ~ than 비교가, 오른쪽 (e) distinguishable 은 Similarly 가 옮기는 목표가 단서라 서로 다르다.",
+   "left": {
+    "id": "2019#42",
+    "units_hash": "dab8fbe251e23f2b",
+    "inquiry_hash": "326fc3dd1a527a3c"
+   },
+   "right": {
+    "id": "M2606#42",
+    "units_hash": "54d1c0c7a8d9c306",
+    "inquiry_hash": "aae5fa841e76ed44"
+   }
+  }
+ ]
+}
