@@ -21,7 +21,9 @@ import { arg, flag, readJson, selectIn, serviceDb, writeJson } from './_bank.mjs
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
-const TYPE = 'long_reference'
+// --as-type refer(2026-11-22): 짧은 지칭(학평 단일 지문 · R1-D1) — 같은 꼴 · 같은 관문으로 DB 유형만 refer 로 싣는다(20261121230000_bank_refer).
+//   구간은 bank-ledger-select --types long_reference 로 고른 이야기 구간을 그대로 쓴다(--words 로 단일 지문 창).
+const TYPE = arg('as-type') === 'refer' ? 'refer' : 'long_reference'
 
 const dir = arg('dir')
 if (!dir || (!flag('export') && !flag('import'))) {
@@ -33,7 +35,7 @@ const chunkFiles = () => (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) =>
 const outFiles = () => (fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => /^chunk-\d+\.out\.json$/.test(f)).sort() : [])
 
 if (flag('export')) {
-  const spans = readJson(arg('spans')).filter((r) => r.type === TYPE && typeof r.passage === 'string')
+  const spans = readJson(arg('spans')).filter((r) => r.type === 'long_reference' && typeof r.passage === 'string')
   const size = Number(arg('size') ?? 8)
   const need = Number(arg('need') ?? 16)
   const pending = new Set([...chunkFiles(), ...outFiles()].flatMap((f) => readJson(path.join(DIR, f)).map((t) => String(t.article_id))))
