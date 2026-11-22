@@ -8,8 +8,9 @@ import { Fragment } from 'react'
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
 import { requireAdmin } from '@/lib/auth/require-admin'
+import { FACTORY_TYPE } from '@/lib/csat/map/v5/bank'
 import {
-  isSlotBand, isSlotType, SLOT_BAND_LABEL, SLOT_BANDS, SLOT_TYPES, SLOT_VERDICT_LABEL, SOURCE_POLICY_LABEL, slotTypeLabel,
+  ANY_PASSAGE_TYPES, isSlotBand, isSlotType, SLOT_BAND_LABEL, SLOT_BANDS, SLOT_TYPES, SLOT_VERDICT_LABEL, SOURCE_POLICY_LABEL, slotTypeLabel,
   type SlotVerdict,
 } from '@/lib/factory/source-slots/definition'
 import type { ReuseMode } from '@/lib/factory/source-slots/demand'
@@ -22,6 +23,7 @@ import {
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
 import { genreBaseline, genreTotals, sharesText, type GenreRow } from '@/lib/factory/source-slots/genre'
+import { baselineRatios, BUNDLE_CONFUSION_SAMPLE, BUNDLE_LABEL, genreCell, genreCountsBySlot, type GenreCell } from '@/lib/factory/source-slots/genre-shortfall'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 import { createSlotOrderAction, saveDemandPlanAction, saveReuseRuleAction } from './actions'
@@ -68,11 +70,12 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 const planUnset = (d: DemandSource) => d.kind !== 'map' && demandPlanUnset(d)
 
 /** 주소 조립 — 탭 · 수요원 · 자리를 함께 남긴다(하나를 바꿔도 나머지는 유지). */
-function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; band?: string; type?: string }): string {
+function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; band?: string; type?: string; view?: 'genre' | null }): string {
   const q = new URLSearchParams()
   if (p.tab === 'sources' || p.tab === 'orders' || p.tab === 'genre') q.set('tab', p.tab)
   if (p.demand && p.demand !== 'all') q.set('demand', p.demand)
   if (p.plan === 'proposed') q.set('plan', 'proposed')
+  if (p.view === 'genre') q.set('view', 'genre')
   if (p.band && p.type) { q.set('band', p.band); q.set('type', p.type) }
   const qs = q.toString()
   return `/admin/csat/sources/slots${qs ? `?${qs}` : ''}`
@@ -187,6 +190,13 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
     call<{ source: string; articles: number | null; judged: number | null; unjudged: number | null }>(db, 'admin_source_yield'),
   ])
   const sel = parseSlotSelection(sp.band, sp.type)
+  // 갈래 차원(?view=genre) — 기출 갈래 비율 × 필요 · 원장 genre 보유(보정 혼동표). 못 읽으면 오류를 보이고 기본 판정으로.
+  const view = first(sp.view) === 'genre' ? 'genre' as const : null
+  const [genreCounts, genreBase] = view ? await Promise.all([
+    call<{ band: string; type: string; genre: string | null; n: number }>(db, 'admin_source_slot_genre_counts'),
+    call<GenreRow>(db, 'admin_csat_genre_baseline'),
+  ]) : [null, null]
+  const genreError = genreCounts?.error ?? genreBase?.error ?? null
   const [spans, spanFits] = sel ? await Promise.all([
     call<SpanRow>(db, 'admin_source_slot_spans', { p_band: sel.band, p_type: sel.type, p_limit: 200 }),
     call<SpanFitRow>(db, 'admin_source_span_fits', { p_band: sel.band, p_type: sel.type }),
@@ -196,7 +206,21 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources, fits: fitCounts.data, reuse })
   const gapSum = summarizeGaps(gaps.data)
   const headline = yieldAll.error ? null : plainLedgerHeadline(yieldAll.data)
-  const shorts = grid ? shortByVerdict(grid.cells.values()) : null
+  const genreCells = new Map<string, GenreCell>()
+  if (view && grid && !genreError && genreCounts && genreBase) {
+    const bySlot = genreCountsBySlot(genreCounts.data)
+    const ratios = baselineRatios(genreBase.data)
+    for (const [k, r] of Array.from(grid.cells)) {
+      if (r.verdict === 'out') continue
+      const kice = FACTORY_TYPE[r.type]
+      const byGenre = bySlot.get(ANY_PASSAGE_TYPES.has(r.type) ? `${r.band}:*` : k) ?? {}
+      genreCells.set(k, genreCell(r, byGenre, kice ? ratios[kice]?.ratio ?? null : null))
+    }
+  }
+  const shorts = grid ? shortByVerdict(Array.from(grid.cells.values()).map((r) => {
+    const g = genreCells.get(slotKey(r.band, r.type))
+    return g ? { verdict: g.verdict, needed: r.needed, have: r.needed - g.short } : r
+  })) : null
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
   const openOrders = openOrdersBySlot(orders.data)
   const written = writtenBySlot(orders.data)
@@ -235,6 +259,12 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
       {counts.error || !grid ? <ErrorBox msg={counts.error ?? '자리 수를 읽지 못했습니다'} /> : (
         <>
           {fitCounts.error ? <ErrorBox msg={`${fitCounts.error} — 적합 표시 없이 셈`} /> : null}
+          <nav className={s.demandRow} aria-label="보기">
+            <Link href={slotsHref({ demand, plan: planView })} className={s.demandChip} aria-current={!view ? 'true' : undefined}>보유 전체</Link>
+            <Link href={slotsHref({ demand, plan: planView, view: 'genre' })} className={s.demandChip} aria-current={view ? 'true' : undefined}>기출 갈래에 맞춰</Link>
+          </nav>
+          {view && genreError ? <ErrorBox msg={`${genreError} — 갈래 없이 기본 판정`} /> : null}
+          {view && !genreError ? <p className={s.note}>칸 숫자 = 기출 갈래에 맞는 보유 / 필요. 필요를 그 유형 기출의 갈래 비율로 나누고, 원장 보유는 표본 {BUNDLE_CONFUSION_SAMPLE}편 혼동표로 갈래에 나눴습니다. 갈래 하나라도 모자라면 충분이 아닙니다.</p> : null}
           {grid.unknownRows > 0 ? <p className={s.note}>정의에 없는 띠·유형 행 {grid.unknownRows}개는 표에 올리지 않았습니다.</p> : null}
           <ul className={s.legend} aria-label="판정 범례">
             {(Object.keys(SLOT_VERDICT_LABEL) as SlotVerdict[]).map((v) => (
@@ -267,17 +297,22 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                         r.passEstimated ? '어림' : null, r.typeUnconfirmed ? '유형 미확인' : null,
                         fit && fit.marked > 0 ? `표시 ${fit.yes}/${fit.marked}` : null,
                       ].filter(Boolean).join(' · ')
-                      const verdictText = unsetHere ? '계획 미정' : SLOT_VERDICT_LABEL[r.verdict]
-                      const numsText = unsetHere ? `보유 ${r.have.toLocaleString()}` : `${r.have.toLocaleString()} / ${r.needed.toLocaleString()}`
+                      const gc = genreCells.get(k)
+                      const verdict = gc?.verdict ?? r.verdict
+                      const haveShown = gc ? gc.matchedHave : r.have
+                      const verdictText = unsetHere ? '계획 미정' : SLOT_VERDICT_LABEL[verdict]
+                      const numsText = unsetHere ? `보유 ${r.have.toLocaleString()}` : `${haveShown.toLocaleString()} / ${r.needed.toLocaleString()}`
+                      const gapLine = gc?.gapText ? `갈래 모자람: ${gc.gapText}` : null
                       return (
                         <td key={b}>
-                          <Link href={`${slotsHref({ demand, plan: planView, band: b, type: t })}#detail`} scroll={false}
-                            className={`${s.cell} ${unsetHere ? s.vOut : VERDICT_CLASS[r.verdict]}`} aria-current={active ? 'true' : undefined}
-                            aria-label={`${SLOT_BAND_LABEL[b]} ${slotTypeLabel(t)} — ${verdictText}, ${unsetHere ? numsText : `보유 ${r.have} / 필요 ${r.needed}`}${flags ? `, ${flags}` : ''}${why ? `, ${why}` : ''}`}>
+                          <Link href={`${slotsHref({ demand, plan: planView, band: b, type: t, view })}#detail`} scroll={false}
+                            className={`${s.cell} ${unsetHere ? s.vOut : VERDICT_CLASS[verdict]}`} aria-current={active ? 'true' : undefined}
+                            aria-label={`${SLOT_BAND_LABEL[b]} ${slotTypeLabel(t)} — ${verdictText}, ${unsetHere ? numsText : `${gc ? '갈래에 맞는 보유' : '보유'} ${haveShown} / 필요 ${r.needed}`}${flags ? `, ${flags}` : ''}${why ? `, ${why}` : ''}${gapLine ? `, ${gapLine}` : ''}`}>
                             <span className={s.verdict}>{verdictText}</span>
                             <span className={s.nums}>{numsText}</span>
                             {flags ? <span className={s.flags}>{flags}</span> : null}
                             {why ? <span className={s.flags}>{why}</span> : null}
+                            {gapLine ? <span className={s.flags}>{gapLine}</span> : null}
                             {openN ? <span className={s.flags}>열린 주문 {openN}</span> : null}
                             {writtenN ? <span className={s.flags}>써서 채움 진행 {writtenN.toLocaleString()}</span> : null}
                           </Link>
@@ -302,6 +337,17 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                 통과율 {Math.round(selResult.passRate * 100)}%({selResult.passKind === 'designed' ? '설계 글' : '일반 글'} · 표본 {selResult.passSample}{selResult.passEstimated ? ' · 어림' : ''}) · 이미 씀 {grid.used.get(slotKey(sel.band, sel.type)) ?? 0}
                 {written.get(slotKey(sel.band, sel.type)) ? <> · 써서 채움 진행 {written.get(slotKey(sel.band, sel.type))!.toLocaleString()}<span className={s.flags}>(끝난 집필 주문의 통과 글 · 원장 길 밖이라 보유에 더하지 않음)</span></> : null}
               </p>
+            ) : null}
+            {sel && genreCells.get(slotKey(sel.band, sel.type)) ? (
+              <table className={s.list}>
+                <caption className={s.note}>기출 갈래별 — 필요(필요 × 기출 비율) · 보유(혼동표로 나눔) · 모자람</caption>
+                <thead><tr><th scope="col">갈래</th><th scope="col">필요</th><th scope="col">보유</th><th scope="col">모자람</th></tr></thead>
+                <tbody>
+                  {genreCells.get(slotKey(sel.band, sel.type))!.rows.filter((x) => (x.need ?? 0) > 0 || x.have >= 1).map((x) => (
+                    <tr key={x.bundle}><th scope="row">{BUNDLE_LABEL[x.bundle]}</th><td>{x.need ?? '—'}</td><td>{Math.round(x.have).toLocaleString()}</td><td>{x.short == null ? '—' : x.short.toLocaleString()}</td></tr>
+                  ))}
+                </tbody>
+              </table>
             ) : null}
             {orders.error ? <ErrorBox msg={orders.error} /> : null}
             {sel && selResult && orderKind ? (
