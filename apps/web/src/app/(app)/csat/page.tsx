@@ -143,7 +143,7 @@ async function MapHome({ from, item, restore }: { from?: string; item?: string; 
   if (process.env.CSAT_ANALYSIS_V2 === '1') {
     try {
       const [answers, itemTypes, typeNames] = await Promise.all([loadItemAnswers(admin, userId), itemTypeMap(), loadTypeNames(admin)])
-      if (answers.status === 'ok') recheck = <RecheckPanel due={recheckToday(answers.answers, (ref) => itemTypes[ref], now)} trail={recheckTrail(answers.answers)} typeNames={typeNames} />
+      if (answers.status === 'ok') recheck = <RecheckPanel due={recheckToday(answers.answers, (ref) => itemTypes[ref], now, Object.keys(itemTypes))} trail={recheckTrail(answers.answers)} typeNames={typeNames} />
     } catch (e) {
       console.error('[csat-home recheck]', e)
     }

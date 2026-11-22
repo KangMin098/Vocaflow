@@ -50,13 +50,14 @@ describe('RecheckPanel', () => {
   it('N · phase=delayed 링크 · 점 줄을 글자로도', () => {
     const html = renderToStaticMarkup(
       <RecheckPanel
-        due={[{ itemRef: '2026#31', typeId: 'A', dueAt: '2026-11-21T00:00:00Z', reason: 'wrong', href: '/csat/item/2026-31?phase=delayed' }]}
+        due={[{ itemRef: '2026#31', typeId: 'A', dueAt: '2026-11-21T00:00:00Z', reason: 'wrong', href: '/csat/item/2025-31?phase=delayed&src=2026-31' }, { itemRef: '2026#40', typeId: 'A', dueAt: '2026-11-21T00:00:00Z', reason: 'wrong', href: null }]}
         trail={[{ itemRef: '2025#1', correct: true, at: 'x' }, { itemRef: '2025#2', correct: false, at: 'y' }]}
         typeNames={{ A: '빈칸' }}
       />,
     )
-    expect(html.replace(/<!-- -->/g, '')).toContain('오늘 다시 볼 것 1')
-    expect(html).toContain('href="/csat/item/2026-31?phase=delayed"')
+    expect(html.replace(/<!-- -->/g, '')).toContain('오늘 다시 볼 것 2')
+    expect(html).toContain('href="/csat/item/2025-31?phase=delayed&amp;src=2026-31"')
+    expect(html).toContain('같은 유형 문항이 아직 없어요')
     expect(html).toContain('맞음')
     expect(html).toContain('틀림')
     expect(html).toContain('처음에 틀린 문항')
