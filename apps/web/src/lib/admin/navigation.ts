@@ -143,6 +143,11 @@ export const ADMIN_SECTIONS: readonly AdminSection[] = [
             "href": "/admin/csat/sources"
           },
           {
+            "id": "source-slots",
+            "label": "원천 자리표",
+            "href": "/admin/csat/sources/slots"
+          },
+          {
             "id": "passage",
             "label": "지문 제작",
             "href": "/admin/csat/sourcing"
