@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { SLOT_BANDS, SLOT_TYPES } from '../definition'
-import { buildSlotGrid, demandPlanUnset, parseDemand, parseSlotSelection, slotKey, summarizeGaps } from '../view'
+import { applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanForm, parseSlotSelection, slotKey, summarizeGaps } from '../view'
 
 describe('buildSlotGrid', () => {
   it('모든 띠 × 유형 칸을 만들고 모르는 행을 센다', () => {
@@ -66,5 +66,36 @@ describe('demand', () => {
   it('demand 인자는 지금 격자를 바꾸지 않는다', () => {
     const rows = [{ band: 'hak1', type: 'topic', typed_spans: 5, all_spans: 9, used_spans: 0 }]
     expect(buildSlotGrid(rows, { demand: 'x' }).cells.get(slotKey('hak1', 'topic'))).toEqual(buildSlotGrid(rows).cells.get(slotKey('hak1', 'topic')))
+  })
+})
+
+describe('수요원 합산 · 계획 폼', () => {
+  const base = { bands: ['hak1' as const], genres: null, reuseWithOthers: null, evidence: [] }
+  const map = { ...base, id: 'map', name: '지도', kind: 'map' as const, books: null, passagesPerBook: null, itemsPerBook: null, bands: ['hak1' as const, 'hak2' as const, 'top' as const], types: 'all' as const }
+  const ser = { ...base, id: 'ser', name: '시리즈', kind: 'series' as const, books: null, passagesPerBook: null, itemsPerBook: null, types: ['topic' as const] }
+  const rows = [{ band: 'hak1', type: 'topic', typed_spans: 5, all_spans: 9, used_spans: 0 }]
+  it('전체 = 합 · 미정 수요원 id 를 남긴다', () => {
+    const g = buildSlotGrid(rows, { sources: [map, ser] })
+    const plain = buildSlotGrid(rows)
+    expect(g.cells.get(slotKey('hak1', 'topic'))?.needed).toBe(plain.cells.get(slotKey('hak1', 'topic'))?.needed)
+    expect(g.unsetSources.get(slotKey('hak1', 'topic'))).toEqual(['ser'])
+  })
+  it('계획을 얹으면 그 수요원 몫이 더해진다', () => {
+    const planned = applyPlans([map, ser], [{ demand_id: 'ser', books: 4, passages_per_book: 10, items_per_book: 20, note: null, updated_at: null }])
+    const one = buildSlotGrid(rows, { sources: planned, demand: 'ser' })
+    expect(one.cells.get(slotKey('hak1', 'topic'))?.needed).toBe(Math.ceil(40 / (21 / 32)))
+    expect(one.planUnset.size).toBe(0)
+    expect(one.cells.get(slotKey('hak2', 'topic'))?.needed).toBe(0)
+  })
+  it('하나 선택 · 계획 없음 → planUnset', () => {
+    const g = buildSlotGrid(rows, { sources: [map, ser], demand: 'ser' })
+    expect(g.planUnset.has(slotKey('hak1', 'topic'))).toBe(true)
+  })
+  it('parsePlanForm — 빈 칸 null · 범위 · 모르는 id', () => {
+    const f = (o: Record<string, string>) => (k: string) => o[k]
+    expect(parsePlanForm(f({ demandId: 'ser', books: '3', passagesPerBook: '', itemsPerBook: '16', note: ' x ' }), ['ser'])).toEqual({ ok: true, value: { demandId: 'ser', books: 3, passagesPerBook: null, itemsPerBook: 16, note: 'x' } })
+    expect(parsePlanForm(f({ demandId: 'ser', books: '0' }), ['ser']).ok).toBe(false)
+    expect(parsePlanForm(f({ demandId: 'ser', books: '1.5' }), ['ser']).ok).toBe(false)
+    expect(parsePlanForm(f({ demandId: 'map' }), ['ser']).ok).toBe(false)
   })
 })

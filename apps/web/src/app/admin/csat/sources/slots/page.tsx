@@ -11,14 +11,15 @@ import {
   SLOT_BAND_LABEL, SLOT_BANDS, SLOT_TYPES, SLOT_VERDICT_LABEL, SOURCE_POLICY_LABEL, slotTypeLabel,
   type SlotVerdict,
 } from '@/lib/factory/source-slots/definition'
-import { DEMAND_SOURCES } from '@/lib/factory/source-slots/demand-sources'
+import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/demand-sources'
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
-  buildSlotGrid, demandPlanUnset, parseDemand, parseSlotSelection, slotKey, summarizeGaps,
-  type DemandSelection, type DemandSourceLike, type LedgerGapRow, type SlotCountRow,
+  applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parseSlotSelection, slotKey, summarizeGaps,
+  type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow,
 } from '@/lib/factory/source-slots/view'
 import { createClient } from '@/lib/supabase/server'
 
+import { saveDemandPlanAction } from './actions'
 import s from './slots.module.css'
 
 export const dynamic = 'force-dynamic'
@@ -55,7 +56,7 @@ const VERDICT_CLASS: Record<SlotVerdict, string> = {
 
 type SP = Record<string, string | string[] | undefined>
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)
-const DEMANDS: readonly DemandSourceLike[] = DEMAND_SOURCES
+const planUnset = (d: DemandSource) => d.kind !== 'map' && demandPlanUnset(d)
 
 /** 주소 조립 — 탭 · 수요원 · 자리를 함께 남긴다(하나를 바꿔도 나머지는 유지). */
 function slotsHref(p: { tab?: Tab; demand?: DemandSelection; band?: string; type?: string }): string {
@@ -70,8 +71,14 @@ function slotsHref(p: { tab?: Tab; demand?: DemandSelection; band?: string; type
 export default async function SourceSlotsPage({ searchParams = {} }: { searchParams?: SP }) {
   await requireAdmin('/admin/csat/sources/slots')
   const tab: Tab = first(searchParams.tab) === 'sources' ? 'sources' : 'slots'
-  const demand = parseDemand(searchParams.demand, DEMANDS)
+  const demand = parseDemand(searchParams.demand, DEMAND_SOURCES)
   const db = await createClient()
+  const plans = await call<DemandPlanRow>(db, 'admin_source_demand_plans')
+  const sources = applyPlans(DEMAND_SOURCES, plans.data)
+  const chosen = demand === 'all' ? null : sources.find((d) => d.id === demand) ?? null
+  const plan = chosen ? plans.data.find((p) => p.demand_id === chosen.id) ?? null : null
+  const planError = first(searchParams.planError)
+  const planSaved = first(searchParams.planSaved) === '1'
 
   return (
     <div className={s.root}>
@@ -90,13 +97,27 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
       </nav>
       <nav className={s.demand} aria-label="수요원">
         <span className={s.demandLabel}>수요원</span>
-        {[{ id: 'all', name: '전체', unset: false }, ...DEMANDS.map((d) => ({ id: d.id, name: d.name, unset: demandPlanUnset(d) }))].map((d) => (
+        {[{ id: 'all', name: '전체', unset: false }, ...sources.map((d) => ({ id: d.id, name: d.name, unset: planUnset(d) }))].map((d) => (
           <Link key={d.id} href={slotsHref({ tab, demand: d.id })} className={s.demandChip} aria-current={d.id === demand ? 'true' : undefined}>
             {d.name}{d.unset ? <span className={s.flags}> · 계획 미정</span> : null}
           </Link>
         ))}
       </nav>
-      {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} /> : <SourcesTab db={db} />}
+      {plans.error ? <ErrorBox msg={plans.error} /> : null}
+      {chosen && chosen.kind !== 'map' ? (
+        <form action={saveDemandPlanAction} className={s.planForm} aria-label={`${chosen.name} 계획 값`}>
+          <input type="hidden" name="demandId" value={chosen.id} />
+          <strong className={s.planTitle}>계획 값 — {chosen.name}</strong>
+          <label className={s.planField}>권 수<input name="books" inputMode="numeric" pattern="[0-9]*" defaultValue={chosen.books ?? ''} /></label>
+          <label className={s.planField}>권당 지문<input name="passagesPerBook" inputMode="numeric" pattern="[0-9]*" defaultValue={chosen.passagesPerBook ?? ''} /></label>
+          <label className={s.planField}>권당 문항<input name="itemsPerBook" inputMode="numeric" pattern="[0-9]*" defaultValue={chosen.itemsPerBook ?? ''} /></label>
+          <label className={`${s.planField} ${s.planNote}`}>메모(근거)<input name="note" maxLength={500} defaultValue={plan?.note ?? ''} /></label>
+          <button type="submit" className={s.planSave}>저장</button>
+          <p className={s.note}>빈 칸 = 계획 미정(0 으로 세지 않음). 정해진 계획만 넣습니다.{plan?.updated_at ? ` 마지막 저장 ${plan.updated_at.slice(0, 16).replace('T', ' ')}` : ''}</p>
+          {planError ? <p role="alert" className={s.error}>{planError}</p> : planSaved ? <p role="status" className={s.note}>저장했습니다.</p> : null}
+        </form>
+      ) : null}
+      {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} /> : <SourcesTab db={db} />}
     </div>
   )
 }
@@ -105,14 +126,14 @@ function ErrorBox({ msg }: { msg: string }) {
   return <p role="alert" className={s.error}>불러오기 실패 — {msg}</p>
 }
 
-async function SlotsTab({ db, sp, demand }: { db: Db; sp: SP; demand: DemandSelection }) {
+async function SlotsTab({ db, sp, demand, sources }: { db: Db; sp: SP; demand: DemandSelection; sources: readonly DemandSource[] }) {
   const [counts, gaps] = await Promise.all([
     call<SlotCountRow>(db, 'admin_source_slot_counts'),
     call<LedgerGapRow>(db, 'admin_source_ledger_gaps'),
   ])
   const sel = parseSlotSelection(sp.band, sp.type)
   const spans = sel ? await call<SpanRow>(db, 'admin_source_slot_spans', { p_band: sel.band, p_type: sel.type, p_limit: 200 }) : null
-  const grid = counts.error ? null : buildSlotGrid(counts.data, { demand })
+  const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources })
   const gapSum = summarizeGaps(gaps.data)
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
 
@@ -130,7 +151,6 @@ async function SlotsTab({ db, sp, demand }: { db: Db; sp: SP; demand: DemandSele
 
       {counts.error || !grid ? <ErrorBox msg={counts.error ?? '자리 수를 읽지 못했습니다'} /> : (
         <>
-          {demand !== 'all' ? <p className={s.note}>수요원별 필요량은 아직 합산하지 않습니다 — 지금 표는 학습 지도 기준 계산입니다.</p> : null}
           {grid.unknownRows > 0 ? <p className={s.note}>정의에 없는 띠·유형 행 {grid.unknownRows}개는 표에 올리지 않았습니다.</p> : null}
           <ul className={s.legend} aria-label="판정 범례">
             {(Object.keys(SLOT_VERDICT_LABEL) as SlotVerdict[]).map((v) => (
@@ -152,15 +172,21 @@ async function SlotsTab({ db, sp, demand }: { db: Db; sp: SP; demand: DemandSele
                       const r = grid.cells.get(slotKey(b, t))
                       if (!r) return <td key={b}>—</td>
                       const active = sel?.band === b && sel?.type === t
+                      const k = slotKey(b, t)
+                      const unsetHere = grid.planUnset.has(k)
+                      const missing = (grid.unsetSources.get(k) ?? []).map((id) => sources.find((d) => d.id === id)?.name ?? id)
                       const flags = [r.passEstimated ? '어림' : null, r.typeUnconfirmed ? '유형 미확인' : null].filter(Boolean).join(' · ')
+                      const verdictText = unsetHere ? '계획 미정' : SLOT_VERDICT_LABEL[r.verdict]
+                      const numsText = unsetHere ? `보유 ${r.have.toLocaleString()}` : `${r.have.toLocaleString()} / ${r.needed.toLocaleString()}`
                       return (
                         <td key={b}>
                           <Link href={`${slotsHref({ demand, band: b, type: t })}#detail`} scroll={false}
-                            className={`${s.cell} ${VERDICT_CLASS[r.verdict]}`} aria-current={active ? 'true' : undefined}
-                            aria-label={`${SLOT_BAND_LABEL[b]} ${slotTypeLabel(t)} — ${SLOT_VERDICT_LABEL[r.verdict]}, 보유 ${r.have} / 필요 ${r.needed}${flags ? `, ${flags}` : ''}`}>
-                            <span className={s.verdict}>{SLOT_VERDICT_LABEL[r.verdict]}</span>
-                            <span className={s.nums}>{r.have.toLocaleString()} / {r.needed.toLocaleString()}</span>
+                            className={`${s.cell} ${unsetHere ? s.vOut : VERDICT_CLASS[r.verdict]}`} aria-current={active ? 'true' : undefined}
+                            aria-label={`${SLOT_BAND_LABEL[b]} ${slotTypeLabel(t)} — ${verdictText}, ${unsetHere ? numsText : `보유 ${r.have} / 필요 ${r.needed}`}${flags ? `, ${flags}` : ''}${missing.length ? `, 계획 미정 ${missing.length}: ${missing.join(' · ')}` : ''}`}>
+                            <span className={s.verdict}>{verdictText}</span>
+                            <span className={s.nums}>{numsText}</span>
                             {flags ? <span className={s.flags}>{flags}</span> : null}
+                            {missing.length ? <span className={s.flags} title={missing.join(' · ')}>계획 미정 {missing.length} · {missing.join(' · ')}</span> : null}
                           </Link>
                         </td>
                       )

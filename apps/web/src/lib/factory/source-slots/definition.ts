@@ -107,6 +107,8 @@ export interface SlotInput {
   neighborSpans?: number
   /** 원장 구간에 유형 적합 표시(fits_types)가 붙어 있는가 — 없으면 as_type 으로 센다 */
   hasFitMarks?: boolean
+  /** 필요량을 밖에서 정할 때(수요원 합산) — 판정 규칙은 그대로, needed 만 바꾼다. */
+  neededOverride?: number
 }
 export interface SlotResult {
   band: SlotBand; type: SlotType; cells: number
@@ -120,7 +122,7 @@ export function judgeSlot(input: SlotInput): SlotResult {
   const pass = passRateOf(input.type)
   const anyPassage = ANY_PASSAGE_TYPES.has(input.type)
   const have = anyPassage ? input.allSpans : input.typedSpans
-  const needed = neededPassages(input.cells, pass)
+  const needed = input.neededOverride ?? neededPassages(input.cells, pass)
   const base = {
     band: input.band, type: input.type, cells: input.cells,
     passRate: pass.rate, passEstimated: pass.estimated, needed, have,
@@ -138,13 +140,16 @@ export function judgeSlot(input: SlotInput): SlotResult {
 /** 표 전체 — 띠 × 유형 입력의 칸 수는 cellsForSlot 으로 채운다. */
 export function judgeTable(
   spans: ReadonlyArray<{ band: SlotBand; type: SlotType; typedSpans: number; allSpans: number }>,
-  opts: { hasFitMarks?: boolean; mix?: Mix } = {},
+  opts: { hasFitMarks?: boolean; mix?: Mix; neededFor?: (band: SlotBand, type: SlotType) => number | undefined } = {},
 ): SlotResult[] {
   const typed = new Map(spans.map((s) => [`${s.band}:${s.type}`, s.typedSpans]))
   return spans.map((s) => {
     const neighbors = NEIGHBOR_TYPES[s.type] ?? []
     const neighborSpans = neighbors.reduce((n, t) => n + (typed.get(`${s.band}:${t}`) ?? 0), 0)
-    return judgeSlot({ ...s, cells: cellsForSlot(s.band, s.type, opts.mix), neighborSpans, hasFitMarks: opts.hasFitMarks })
+    return judgeSlot({
+      ...s, cells: cellsForSlot(s.band, s.type, opts.mix), neighborSpans, hasFitMarks: opts.hasFitMarks,
+      neededOverride: opts.neededFor?.(s.band, s.type),
+    })
   })
 }
 
