@@ -59,11 +59,13 @@ export interface TypeFit {
 /**
  * 줄머리 인사말 — 편지·이메일의 첫 줄.
  *
+ * 받는 이는 이름(`Dear Ms. Kim,`)뿐 아니라 직함 · 집단(`Dear manager,` · `Dear residents,`)도 받는다 — 집필 편지 16편이 빠졌다(2026-11-23 W). `Dear me` 는 감탄이라 뺀다.
+ *
  * ⚠️ **줄머리로 못박는다.** 소설의 `“My dear Watson,”` 은 문장 한가운데 온다. 실측
  *   518편 중 편지 꼴로 걸린 것은 7편뿐이고, 줄머리 조건을 빼면 그 511편이 전부 들어온다.
  */
 const SALUTATION =
-  /(?:^|\n)[ \t]*(?:My dear|Dear)\s+[A-Z][A-Za-z.]{1,20}(?:\s+[A-Z][A-Za-z.]{1,20})?\s*[,:]|\bTo whom it may concern\b/
+  /(?:^|\n)[ \t]*(?:My dear|Dear)\s+(?!me\b)[A-Za-z][A-Za-z.]{1,20}(?:\s+[A-Za-z][A-Za-z.]{1,20})?\s*[,:]|\bTo whom it may concern\b/
 
 /** 2인칭 — 수신자를 부르는 가장 흔한 자국. */
 const SECOND_PERSON = /\byou(?:r|rs|rself|rselves)?\b/gi
