@@ -51,6 +51,8 @@ import { loadBoundJudgmentItem } from '@/app/api/csat/item/[slug]/judgment/bound
 import { judgeFirstEligible, loadDxChoice, loadOwnFirstAnswer } from '@/lib/csat/attempts/answer-server'
 import { examConfidence } from '@/lib/csat/cause-probe/server'
 import { parseJudgeEntry } from '@/lib/csat/attempts/entry'
+import { loadItemAnswers } from '@/lib/csat/attempts/item-answer'
+import { recheckFlowOf } from '@/lib/csat/recheck/flow'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -184,7 +186,13 @@ export default async function CsatItemTheaterPage({
   }
   // 이미 판단을 남긴 문항이면 그 판단(고른 답 · 짚은 문장)을 넘긴다 — 다시 열었을 때 내 판단과 대조를 되살린다. 정오 · 정답은 넘기지 않는다
   const prior = viewer ? await loadOwnFirstAnswer(createAdminClient() as unknown as SupabaseClient, viewer, item.id, judgeEntry.phase).catch(() => null) : null
-  const judge = judgeable ? { examChoice, examMark, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior } : null
+  // 재확인 진입 — 원 문항의 처음 · 적용 기록(맞음/틀림)만 넘긴다. 이 문항의 정오는 제출 응답이 채운다. 읽지 못하면 null(빈 흐름)
+  const recheckFlow = viewer && judgeEntry.phase === 'delayed' && judgeEntry.src
+    ? await loadItemAnswers(createAdminClient() as unknown as SupabaseClient, viewer)
+      .then((r) => (r.status === 'ok' ? { ...recheckFlowOf(fromItemSlug(judgeEntry.src as string), r.answers.filter((a) => a.itemRef !== item.id)), recheck: null } : null))
+      .catch(() => null)
+    : null
+  const judge = judgeable ? { examChoice, examMark, dx: examChoice != null ? judgeEntry.dx : null, phase: judgeEntry.phase, src: judgeEntry.src, prior, recheckFlow } : null
 
   const theater = (
     <AnalysisTheater

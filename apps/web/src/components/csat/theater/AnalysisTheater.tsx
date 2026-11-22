@@ -105,10 +105,13 @@ import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
 import { LoopRail, loopStage } from './LoopRail'
 import { LoopSummaryCard } from './LoopSummaryCard'
 import { CriterionCard } from './CriterionCard'
+import { RecheckFlow } from './RecheckFlow'
+import { withRecheckResult, type RecheckFlow as RecheckFlowData } from '@/lib/csat/recheck/flow'
 import { LoopNextBar, type LoopStep } from './LoopNextBar'
 import nextBarStyles from './loop-next-bar.module.css'
 import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
 import { skeletonSentenceForRange } from './judge-paper-pick'
+import { ApplyCriterionCard, ApplyOutcomeNote } from './ApplyCriterion'
 import { JudgeFirst, type ExamMark, type JudgeCommit, type JudgePhase } from './JudgeFirst'
 import type { ProbeView } from '@/lib/csat/cause-probe/availability'
 import { SelfExplain } from './SelfExplain'
@@ -336,7 +339,7 @@ export function AnalysisTheater({
   availableScenes?: readonly SceneId[]
   initialOverview?: boolean
   /** 판단 먼저(2026-11-14) — 서버가 채점할 수 있다고 확인한 문항에만 온다. examChoice · dx = 본인 시험 기록에서 읽은 답과 그 회차. 정답은 없다 */
-  judge?: { examChoice: number | null; examMark?: ExamMark | null; dx: string | null; phase: JudgePhase; src: string | null; prior?: { choice: number; evidenceSentence: number | null } | null } | null
+  judge?: { examChoice: number | null; examMark?: ExamMark | null; dx: string | null; phase: JudgePhase; src: string | null; prior?: { choice: number; evidenceSentence: number | null } | null; recheckFlow?: RecheckFlowData | null } | null
   title: string
   typeName: string | null
   points: number | null
@@ -615,6 +618,7 @@ export function AnalysisTheater({
       // 이 문항을 출처로 저장한 기준들 — 정답 공개 뒤 문항별 원리가 오면 태그가 달라지므로 태그 집합째로 든다
       setSavedTags(new Set(record.formulas.filter((f) => f.sources.includes(itemId)).map((f) => f.tag)))
       // 재확인 문항(v2) — 이 문항 · 출발 문항 · 같은 유형에서 담은 내 기준을 판단 전에 먼저 보인다
+      if (v2 && judge?.phase === 'transfer') setApplyCriterion(criteriaForItem(record.formulas, { itemId, typeId, srcItemId: judge.src ? fromItemSlug(judge.src) : null }, 1)[0] ?? null)
       if (v2 && judge?.phase === 'delayed') setRecheckCriteria(criteriaForItem(record.formulas, { itemId, typeId, srcItemId: judge.src ? fromItemSlug(judge.src) : null }))
       const { session: s, resumed } = opened as { session: LearningSession; resumed: boolean }
       // 예측 관문은 없다(F01 · 2026-10-10) — 문항을 열면 해설을 바로 본다. 그래서 이 열람은 「해설을 먼저 본」 공개로
@@ -786,6 +790,8 @@ export function AnalysisTheater({
   const principleSaved = principleTag != null && savedTags.has(principleTag)
   const principleSaving = useRef(false)
   const [recheckCriteria, setRecheckCriteria] = useState<CriterionView[]>([])
+  // 적용 문항(v2 · phase=transfer) — 출발 문항(src)에서 방금 담은 기준 한 줄. 판단 전 문항 위에, 제출 응답 뒤 결과 줄에 쓴다
+  const [applyCriterion, setApplyCriterion] = useState<CriterionView | null>(null)
   const savePrinciple = (mine?: string) => {
     if (!criterion || !principleTag || principleSaved) return
     const tag = principleTag
@@ -1932,6 +1938,7 @@ export function AnalysisTheater({
               <ul>{recheckCriteria.map((c) => <li key={c.tag}>{c.text}</li>)}</ul>
             </aside>
           ) : null}
+          {judging && applyCriterion ? <ApplyCriterionCard criterion={applyCriterion} srcLabel={judge?.src ? `${fromItemSlug(judge.src).replace('#', ' ')}번` : null} /> : null}
           {judging ? (
             <div className={styles.judgeFirstPane}>
               <JudgeFirst
@@ -1981,6 +1988,8 @@ export function AnalysisTheater({
               {!judged.stored ? <span>이미 해설을 본 문항이라 이 판단은 기록에 넣지 않았어요</span> : null}
             </p>
           ) : null}
+          {v2 && judged && judge?.phase === 'delayed' ? <RecheckFlow flow={withRecheckResult(judge.recheckFlow ?? null, judged.isCorrect)} /> : null}
+          {judged && v2 && judge?.phase === 'transfer' && applyCriterion ? <ApplyOutcomeNote outcome={{ isCorrect: judged.isCorrect, evidenceMatch: judged.evidenceMatch }} criterion={applyCriterion} /> : null}
           <div className={styles.frameHead} data-testid="workspace-head">
             {/* 한 바퀴(v2) 대조 화면에서는 속 이름(묶음 / 장면)을 내지 않는다 — 판 머리가 지금 단계를 말한다(3차 ⑩) */}
             <p className={styles.frameCrumb} hidden={v2 && contrastOn}>
