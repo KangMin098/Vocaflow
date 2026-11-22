@@ -1,0 +1,48 @@
+// apps/web/src/components/csat/goal/v2/PlanPositionBand.tsx
+//
+// 교재 꼭지 화면 위 「내 계획의 어디」 띠 · 마친 뒤 「이번 꼭지로 채운 것」(M5 · 물음 6).
+// 숫자는 이 교재의 꼭지 목록(bank 진행)에서만 센다 — 칸 상태는 응답지로만 바뀐다는 말을 그대로 둔다.
+'use client'
+
+import { typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
+
+/** 이 꼭지가 교재에서 몇째인지 · 마친 꼭지 수(지금 꼭지를 마쳤으면 더한다) */
+export function positionOf(all: readonly LessonRow[], lessonId: string, finished = false): { index: number; total: number; done: number } {
+  const open = all.filter((r) => !r.closed)
+  const index = open.findIndex((r) => r.lessonId === lessonId) + 1
+  const here = open.find((r) => r.lessonId === lessonId)
+  const done = open.filter((r) => r.done).length + (finished && here && !here.done ? 1 : 0)
+  return { index, total: open.length, done }
+}
+
+export function PlanPositionBand({ all, lessonId, finished }: { all: readonly LessonRow[]; lessonId: string; finished: boolean }) {
+  const p = positionOf(all, lessonId, finished)
+  const open = all.filter((r) => !r.closed)
+  const kind = open.find((r) => r.lessonId === lessonId)?.itemType
+  return (
+    <nav aria-label="내 계획에서 이 꼭지의 자리" className="mb-5 rounded-md border border-[var(--bd)] p-3" data-testid="plan-position" data-index={p.index} data-total={p.total} data-done={p.done}>
+      <p className="text-sm"><span className="text-[var(--t2)]">내 계획</span> · {kind ? `${typeLabel(kind)} 교재` : '교재'} · <strong>{p.total}꼭지 중 {p.index}번째</strong> · 마친 꼭지 {p.done}</p>
+      <ol className="mt-2 flex gap-1" aria-hidden="true">
+        {open.map((r) => {
+          const here = r.lessonId === lessonId
+          const done = r.done || (here && finished)
+          return <li key={r.lessonId} className="h-2 flex-1 rounded-sm border border-[var(--bd)]" style={{ background: done ? '#2E7D5A' : here ? 'var(--t1)' : 'transparent' }} data-state={done ? 'done' : here ? 'here' : 'left'} />
+        })}
+      </ol>
+    </nav>
+  )
+}
+
+export function LessonFilledV2({ all, lessonId, score }: { all: readonly LessonRow[]; lessonId: string; score: { total: number; correct: number } | null }) {
+  const p = positionOf(all, lessonId, true)
+  return (
+    <section className="mt-4 rounded-md border border-[var(--bd)] p-4" aria-labelledby="filled-h" data-testid="lesson-filled">
+      <h2 id="filled-h" className="text-lg font-semibold">이번 꼭지로 채운 것</h2>
+      <dl className="mt-2 grid grid-cols-2 gap-3">
+        <div><dt className="text-sm text-[var(--t2)]">맞힌 문항</dt><dd className="text-2xl font-semibold" data-testid="filled-score">{score ? `${score.correct} / ${score.total}` : '—'}</dd></div>
+        <div><dt className="text-sm text-[var(--t2)]">이 교재 마친 꼭지</dt><dd className="text-2xl font-semibold" data-testid="filled-done">{p.done} / {p.total}</dd></div>
+      </dl>
+      <p className="mt-2 text-sm text-[var(--t2)]">이번 주 계획의 꼭지 수에 들어가요. 지도의 자리 색은 다음 시험 결과를 넣을 때 바뀌어요.</p>
+    </section>
+  )
+}

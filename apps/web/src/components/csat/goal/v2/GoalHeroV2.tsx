@@ -1,0 +1,68 @@
+// apps/web/src/components/csat/goal/v2/GoalHeroV2.tsx
+//
+// 학습지도 첫 화면 맨 위(M1 · 물음 1 · 2) — 목표 등급 · 지금 등급 · 남은 거리(등급 계단) · 남은 날 + 오늘 할 일 하나(가장 큰 단추).
+// 숫자는 전부 view · goal 에서 바로 계산한다(상수 금지 I5). 등급은 실제 시험 점수로만 말한다 — 없으면 「아직 없음」.
+'use client'
+
+import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import type { GoalView } from '@/lib/csat/map/v5/load'
+import type { NextStep } from '@/lib/csat/map/v5/next-step'
+
+const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const
+
+/** 목표일까지 남은 날(서울 날짜 기준 · 지났으면 0) — 시각은 view.asOf 로 주입 */
+export function daysLeft(targetDate: string | null, asOf: string): number | null {
+  if (!targetDate) return null
+  const end = Date.parse(`${targetDate}T00:00:00+09:00`)
+  const now = Date.parse(asOf)
+  if (Number.isNaN(end) || Number.isNaN(now)) return null
+  return Math.max(0, Math.ceil((end - now) / 86_400_000))
+}
+
+/** 남은 거리 한 줄 — 등급 단계 · 채울 칸 수 */
+export function distanceSays(current: number | null, target: number | null, cellsLeft: number): string {
+  if (target === null) return '목표 등급을 정하면 남은 거리가 보여요.'
+  if (current === null) return cellsLeft > 0 ? `채울 자리 ${cellsLeft}개 남음 · 지금 등급은 시험 결과를 넣으면 보여요.` : '지금 등급은 시험 결과를 넣으면 보여요.'
+  const steps = current - target
+  if (steps <= 0) return cellsLeft > 0 ? `등급은 목표에 닿았어요 · 굳혀야 할 자리 ${cellsLeft}개` : '목표 등급에 닿았어요.'
+  return `${steps}등급 더 올라가면 돼요${cellsLeft > 0 ? ` · 채울 자리 ${cellsLeft}개` : ''}`
+}
+
+export function GoalHeroV2({ view, goal, next }: { view: GoalReachView; goal: GoalView | null; next: NextStep }) {
+  const target = view.gap?.targetGrade ?? goal?.targetGrade ?? null
+  const current = view.gap?.currentGrade ?? view.current.grade ?? null
+  const cellsLeft = view.gap?.order.length ?? 0
+  const days = daysLeft(goal?.targetDate ?? null, view.asOf)
+  const reached = view.stage === 'ready' && view.reached.cellsMet && view.reached.scoreMet === true
+  return (
+    <section className="mb-6 rounded-md border border-[var(--bd)] p-5" aria-labelledby="hero-h" data-testid="goal-hero" data-current={current ?? ''} data-target={target ?? ''}>
+      <h2 id="hero-h" className="sr-only">목표까지 남은 거리</h2>
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+        <div><p className="text-sm text-[var(--t2)]">지금</p><p className="text-3xl font-semibold" data-testid="hero-current">{current ? `${current}등급` : '—'}</p></div>
+        <div aria-hidden="true" className="pb-2 text-2xl text-[var(--t2)]">→</div>
+        <div><p className="text-sm text-[var(--t2)]">목표</p><p className="text-3xl font-semibold" data-testid="hero-target">{target ? `${target}등급` : '—'}</p></div>
+        <div className="ml-auto text-right"><p className="text-sm text-[var(--t2)]">목표일까지</p><p className="text-3xl font-semibold" data-testid="hero-days">{days === null ? '—' : `${days}일`}</p></div>
+      </div>
+      {/* 등급 계단 — 9 → 1 을 왼쪽에서 오른쪽으로. 지금(●) · 목표(◎) · 사이(채울 길)를 모양 + 글자로(색만으로 말하지 않는다) */}
+      <ol className="mt-4 grid grid-cols-9 gap-1" aria-label={`등급 계단: 지금 ${current ?? '없음'} · 목표 ${target ?? '없음'}`} data-testid="hero-stairs">
+        {[...GRADES].reverse().map((g, i) => {
+          const isCur = g === current
+          const isTarget = g === target
+          const between = current !== null && target !== null && g < current && g > target
+          const done = current !== null && g >= current
+          const bg = isTarget ? 'var(--p)' : isCur ? '#2E7D5A' : between ? '#B5803A' : done ? '#2E7D5A33' : 'transparent'
+          return (
+            <li key={g} className="flex flex-col items-center gap-1" data-grade={g} data-role={isCur ? 'current' : isTarget ? 'target' : between ? 'road' : 'other'}>
+              <span className="block w-full rounded-sm border border-[var(--bd)]" style={{ height: `${12 + i * 5}px`, background: bg }} />
+              <span className="text-xs text-[var(--t2)]">{isCur ? '● ' : isTarget ? '◎ ' : ''}{g}</span>
+            </li>)
+        })}
+      </ol>
+      <p className="mt-3 font-semibold" data-testid="hero-distance">{reached ? '목표에 닿았어요 — 다음 시험 결과로 한 번 더 확인해요.' : distanceSays(current, target, cellsLeft)}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--bd)] pt-4">
+        <p className="min-w-0 flex-1"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{next.says}</span></p>
+        <a href={next.href} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">{next.cta}</a>
+      </div>
+    </section>
+  )
+}
