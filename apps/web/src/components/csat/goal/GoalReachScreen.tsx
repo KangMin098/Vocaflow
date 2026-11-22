@@ -27,7 +27,7 @@ import { blankNumbers, bulkFillSays, bulkMismatch, draftWorthKeeping, keyFor, KE
 import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map/v5/short-check'
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
-import { nextStepOf } from '@/lib/csat/map/v5/next-step'
+import { nextStepOf, type NextStep } from '@/lib/csat/map/v5/next-step'
 import { CheckpointsV2 } from './v2/CheckpointsV2'
 import { DiagnosisMapV2 } from './v2/DiagnosisMapV2'
 import { GoalHeroV2 } from './v2/GoalHeroV2'
@@ -157,6 +157,8 @@ type CheckRun =
   | { tool: 'speed_check'; cell: CellId | null; setId: string; repeat: boolean; passages: { ref: string; passage: string; words: number; statements: string[] }[] }
 const TOOL_PANEL: Record<LiveTool, string> = { vocab_check: 'vocab-check-h', speed_check: 'speed-check-h' }
 /** where — 실패를 어디에 말하는가(S53): 응답지 · 점수 입력은 그 저장 단추 옆, 나머지는 화면 위 */
+/** 시험 종류를 아직 안 고른 학습자의 오늘 할 일(새 화면 머리 · 물음 1 · 2) */
+export const BASIS_FIRST_STEP: NextStep = { key: 'goal', says: '어떤 시험을 볼지 먼저 골라요 — 고르면 목표와 남은 거리가 여기에 그려져요.', href: '#basis-first', cta: '시험 종류 고르기' }
 type ErrorAt = 'top' | 'sheet' | 'score'
 type Run = (fn: () => Promise<void>, where?: ErrorAt) => Promise<void>
 
@@ -252,7 +254,7 @@ export function GoalReachScreen(props: Props) {
         </>)}
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
-      {props.screenV2 && props.basis.current !== null && <GoalHeroV2 view={view} goal={props.goal} next={nextStepOf(view, bank?.week ?? null)} />}
+      {props.screenV2 && <GoalHeroV2 view={view} goal={props.goal} next={props.basis.current === null ? BASIS_FIRST_STEP : nextStepOf(view, bank?.week ?? null)} />}
       {props.screenV2 && props.basis.current !== null && <StartStepsV2 stage={view.stage} hasGoal={props.goal?.targetGrade != null} hasSheet={props.sessions.length > 0} hasDate={Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes)} />}
       {!props.screenV2 && props.basis.current !== null && (() => {
         const n = nextStepOf(view, bank?.week ?? null)
@@ -394,7 +396,7 @@ const limitsOf = (basis: Basis): string[] => (basis === 'kice3' ? [
 function BasisPicker({ info, busy, first, onChoose }: { info: BasisInfo; busy: boolean; first: boolean; onChoose: (b: Basis) => void }) {
   const [pick, setPick] = useState<Basis | ''>(info.current ?? info.suggested ?? '')
   return (
-    <fieldset className={first ? box : 'mt-3'} data-testid="basis-picker">
+    <fieldset id={first ? 'basis-first' : undefined} className={first ? box : 'mt-3'} data-testid="basis-picker">
       <legend className="font-semibold">{first ? '지도(유형 × 난도 표)를 어느 시험 기준으로 볼지 골라 주세요' : '기준 바꾸기'}</legend>
       <p className="mt-1 text-[var(--t2)]">학년을 묻지 않아요 — 지금 준비하는 시험에 맞춰 골라요. 중학생이거나 처음이라면 고1 기준부터 시작하면 돼요. 나중에 바꿀 수 있어요.</p>
       <div className="mt-2 flex flex-col">{BASES.map((b) => (

@@ -64,7 +64,7 @@ export function StartStepsV2({ hasGoal, hasSheet, hasDate }: {
                     <a
                       href={s.href}
                       data-testid="start-steps-cta"
-                      className="mt-2 inline-flex min-h-[44px] items-center rounded-lg bg-[var(--t1)] px-4 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
+                      className="mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 font-semibold text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]"
                     >
                       {s.cta}
                     </a>
