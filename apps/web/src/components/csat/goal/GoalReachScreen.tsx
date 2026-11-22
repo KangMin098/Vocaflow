@@ -265,7 +265,7 @@ export function GoalReachScreen(props: Props) {
       {error?.at === 'top' && <p role="alert" className={`${box} mb-4 border-[var(--danger,#9C3A30)]`} data-testid="goal-error">{error.says}</p>}
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
-      {props.basis.current === null ? <BasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
+      {props.basis.current === null ? <PBasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
         <PBasisBar plainOn={props.screenV2 === true} info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} />
         <PGoalForm plainOn={props.screenV2 === true} goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
           // 고3 · 수능 기준의 목표는 기존 목표 API 그대로 · 고1 · 고2 기준의 목표는 그 기준의 등급으로 따로 저장한다(다른 기준으로 옮기지 않는다)
@@ -308,7 +308,7 @@ export function GoalReachScreen(props: Props) {
           {bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}
           <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
-            <CheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
+            <PCheckPanel key={tool} tool={tool} basis={view.basis} available={checks.available} v={tool === 'vocab_check' ? checks.vocab : checks.speed} run={checkRun?.tool === tool ? checkRun : null} busy={busy} basicsImpact={basicsImpact}
               onStart={() => startCheck(tool, null)} onQuit={() => skipCheck(tool, checkRun?.cell ?? null)} onSubmit={submitCheck} onMethod={chooseMethod} />))}
           {props.screenV2 && <PlanWeeksV2 view={view} bank={bank} onChange={(cell) => document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' })} />}
           <PPlan plainOn={props.screenV2 === true} key={checks.basicsMethods.map((m) => m.id).join(',') || 'no-basics-method'} view={view} hasPlan={props.hasPlan} busy={busy} basicsMethods={checks.basicsMethods}
@@ -344,7 +344,7 @@ export function GoalReachScreen(props: Props) {
           })()}
         </>
       )}
-      {view.tracks.map((t) => <OtherBasis key={t.track} t={t} />)}
+      {view.tracks.map((t) => <POtherBasis key={t.track} t={t} />)}
     </main>
     </PlainContext.Provider>
   )
@@ -418,7 +418,7 @@ function BasisBar({ info, basis, busy, onChoose, kice3Only = false }: { info: Ba
       {!kice3Only && info.suggested !== null && info.suggested !== basis && (
         <p className="mt-2" role="note" data-testid="basis-suggest">가장 최근에 넣은 응답지는 {BASIS_LABEL[info.suggested]} 시험이에요. <button type="button" className={`${btn} ml-1`} disabled={busy} onClick={() => onChoose(info.suggested!, true)} data-testid="basis-suggest-apply">{BASIS_LABEL[info.suggested]} 기준으로 보기</button></p>)}
       {!kice3Only && <button type="button" className={`${btn} mt-2`} onClick={() => setOpen(!open)} aria-expanded={open} data-testid="basis-change">기준 바꾸기</button>}
-      {!kice3Only && open && <BasisPicker info={info} busy={busy} first={false} onChoose={onChoose} />}
+      {!kice3Only && open && <PBasisPicker info={info} busy={busy} first={false} onChoose={onChoose} />}
     </section>
   )
 }
@@ -1490,3 +1490,6 @@ const PWeekPaused = withPlain(WeekPaused)
 const PReplan = withPlain(Replan)
 const PShortCheck = withPlain(ShortCheck)
 const PLessonsPerWeek = withPlain(LessonsPerWeek)
+const PBasisPicker = withPlain(BasisPicker)
+const PCheckPanel = withPlain(CheckPanel)
+const POtherBasis = withPlain(OtherBasis)
