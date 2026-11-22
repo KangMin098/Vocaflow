@@ -24,16 +24,19 @@ export function pickOrder(orders, { id = null, next = false, kind = 'write' } = 
 }
 
 /** 집필 요청 — 작업 E 실행기에 넘길 값. 무리 이름은 주문 id 에서 정해진다(재실행 안전: 같은 주문 → 같은 요청). */
-export function buildWriteRequest(order) {
+export function buildWriteRequest(order, { count = null, round = 1 } = {}) {
   const level = BAND_LEVEL[order.band]
   if (!level) throw new Error(`band ${order.band} 에 수준이 없다`)
+  const base = `order-${String(order.id).slice(0, 8)}`
   return {
     order_id: order.id,
-    group: `order-${String(order.id).slice(0, 8)}`,
+    // 라운드 2 부터는 무리 이름에 -r<N> 을 붙여 앞 라운드 파일과 겹치지 않게 한다.
+    group: round > 1 ? `${base}-r${round}` : base,
     band: order.band,
     level,
     target_type: order.type,
-    count: order.target_count,
+    // 작은 묶음(--count) — 주문 전체가 아니라 이번 라운드 편수만.
+    count: count ?? order.target_count,
     stop_rule: order.stop_rule ?? { min_pass_rate: 0.6, max_fail_rounds: 2 },
     note: order.note ?? null,
   }
