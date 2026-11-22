@@ -5,6 +5,7 @@
 //   보유 = library_articles(source='original' · 기존 집필 적재 길 write-drain-import 와 같은 꼴) — source_id 가 유일키라 재실행 안전.
 
 import crypto from 'node:crypto'
+import fs from 'node:fs'
 
 export const ROUTE = 'P4R'
 export const WRITTEN_BY = 'claude_code_seed_rewrite'
@@ -33,20 +34,72 @@ export const BAND_TARGETS = Object.freeze({
   top: { sent_mean: [17, 21], clauses_per_sent: [0.36, 0.57], passive_per_sent: [0, 0.14], abstract_ratio: [0.18, 0.28], concepts_per_sent: [4.0, 5.1], vl_avg: [2.83, 3.2], hard_ratio: [0.13, 0.19] },
 })
 
-/** 띠별 집필 지시 — 축별 목표 범위를 글로(집필자가 읽는 꼴). */
-export function bandGuidance(band) {
+/**
+ * 유형 × 띠 집필 맞춤 표 — scripts/source-genre/writing-band-fit.table.json(writing-band-fit.mjs 가 만든다 · 정본 설명 docs/source-admin/WRITING_BAND_FIT.md).
+ * 칸마다 목표 범위(그 유형 · 띠 기출 IQR) · 올릴 축(raise) · 내릴 축(lower — judge_* 는 잣대 2.1 판정 축).
+ * 표가 없거나 칸이 없으면 BAND_TARGETS(띠 전체 범위)로 물러선다.
+ */
+let WRITING_TABLE = null
+try { WRITING_TABLE = JSON.parse(fs.readFileSync(new URL('./writing-band-fit.table.json', import.meta.url), 'utf8')) } catch { WRITING_TABLE = null }
+export const writingTable = () => WRITING_TABLE
+export const setWritingTable = (t) => { WRITING_TABLE = t } // 시험용
+
+const AXIS_EN = { sent_mean: 'mean sentence length (words)', vl_avg: 'mean word level (V-Level)', hard_ratio: 'share of words at V-Level 6+', clauses_per_sent: 'clauses per sentence', passive_per_sent: 'passives per sentence', abstract_ratio: 'abstract-noun share of nouns', concepts_per_sent: 'distinct concepts (nouns) per sentence' }
+/** 축 · 방향 → 지시 한 줄(집필자가 읽는 꼴). 「수능 문체」는 낱말 수준은 올리고 추상도 · 추론 부담은 내리는 조합으로 맞춘다(표 실측 — 설명문 유형 거의 전부). */
+const AXIS_LINES = {
+  up: {
+    vl_avg: 'Vocabulary up: use exam-level general academic words (e.g. sustain, perceive, inevitable, constrain, alter) where a plain word would repeat — not discipline jargon.',
+    hard_ratio: 'Include roughly one harder word (V-Level 6+) in every 7–10 words, spread across the text; gloss none of them.',
+    sent_mean: 'Sentences a little longer: join closely linked short sentences with a participle or relative clause rather than adding new ideas.',
+    clauses_per_sent: 'Use a subordinate or relative clause in about every other sentence.',
+    passive_per_sent: 'Allow an occasional passive where the agent is unimportant (about one in five sentences).',
+    abstract_ratio: 'Name the idea behind the events with a few abstract nouns (e.g. tension, relief, intention, responsibility) instead of only concrete actions.',
+    concepts_per_sent: 'Give each sentence one more concrete noun detail (who, where, with what).',
+    judge_abstraction: 'Let the text rise from the concrete situation to one general point about people or society, stated in a sentence.',
+    judge_syntax: 'Vary sentence openings and structures (fronted adverbials, participle phrases, a cleft or inversion once).',
+    judge_vocab: 'Choose more precise, less frequent words for key verbs and adjectives (exam vocabulary, not jargon).',
+    judge_inference: 'Leave one step for the reader to infer (e.g. the feeling or purpose is shown by actions, not named outright).',
+  },
+  down: {
+    vl_avg: 'Vocabulary down: swap rare words for common ones except key_terms.',
+    hard_ratio: 'Keep V-Level 6+ words to about one in twelve.',
+    sent_mean: 'Shorter sentences: split any sentence over about 25 words.',
+    clauses_per_sent: 'At most one subordinate or relative clause per sentence.',
+    passive_per_sent: 'Prefer active voice; at most one passive in five sentences.',
+    abstract_ratio: 'No more than two abstract nouns (-tion/-ity/-ism/-ness) per sentence; anchor general claims in one concrete everyday case.',
+    concepts_per_sent: 'Fewer new nouns per sentence: keep one idea per sentence and reuse terms instead of adding new ones.',
+    judge_abstraction: 'Lower abstraction: show the idea through one ordinary, concrete case; do not build the text as definitions or a contrast of theories; avoid Latin/academic labels (a priori, onomastics, calque, hegemony).',
+    judge_syntax: 'Simpler structure: one main clause plus at most one dependent clause; no stacked prepositional phrases.',
+    judge_vocab: 'Plainer vocabulary for non-key words.',
+    judge_inference: 'Lower inference load: state the main point plainly once (topic or final sentence) and mark each logical link with a simple connective (but, so, because, for example); no metaphors that must be decoded.',
+  },
+}
+const GROUP_LINES = {
+  expository: 'CSAT style for exposition/argument: exam vocabulary density with explicit, step-by-step reasoning — richer words, plainer logic.',
+  narrative: 'CSAT style for narrative: a single scene with one character, past tense, the inner state shown through actions and perception, with some exam-level descriptive vocabulary.',
+  practical: 'CSAT style for letters/notices: a formal letter or notice to a named group, polite register (we are writing to…, we would appreciate…), with exam-level vocabulary and one clear request.',
+}
+
+/** 띠 × 유형 집필 지시. 유형 칸이 표에 있으면 그 칸의 목표 범위 · 올릴/내릴 축 지시 · 갈래 줄, 없으면 띠 전체 범위와 기본 줄. */
+export function bandGuidance(band, type = null) {
+  const cell = type ? WRITING_TABLE?.table?.[type]?.[band] : null
+  if (cell) {
+    const fmt = (v) => (Math.abs(v) >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 1000) / 1000)
+    const targets = Object.fromEntries(Object.entries(cell.targets).filter(([k]) => AXIS_EN[k]).map(([k, [lo, hi]]) => [AXIS_EN[k], `${fmt(lo)}–${fmt(hi)}`]))
+    const lines = [GROUP_LINES[cell.group] ?? GROUP_LINES.expository, ...cell.raise.map((k) => AXIS_LINES.up[k]).filter(Boolean), ...cell.lower.map((k) => AXIS_LINES.down[k]).filter(Boolean)]
+    return { band, type, source: `writing-band-fit table (${cell.exam_src} · our ${cell.n} drafts hit ${Math.round(cell.hit_rate * 100)}%)`, targets, raise: cell.raise, lower: cell.lower, instructions: lines }
+  }
   const t = BAND_TARGETS[band]
   if (!t) return null
   const r = (k) => `${t[k][0]}–${t[k][1]}`
   const easier = band === 'top' ? [] : [
-    'Abstraction: anchor every general claim in one concrete, everyday case (a classroom, a shop, a family habit) before or right after stating it; no more than two abstract nouns (-tion/-ity/-ism/-ness) in any sentence.',
-    'Inference: state the main point plainly once (topic or final sentence); make each logical link explicit with a simple connective (but, so, because, for example) instead of leaving it to be inferred; no extended metaphors that must be decoded.',
-    'Vocabulary: use only key_terms as technical words and gloss each in plain words the first time; avoid discipline jargon and Latin/academic labels (e.g. a priori, onomastics, calque, epistemic, hegemony); prefer common verbs over nominalisations ("decide" not "the decision-making process").',
-    'Syntax: mostly one main clause plus at most one subordinate or relative clause per sentence; few passives; no stacked prepositional phrases.',
-    'Skeleton: do not build the text as a list of definitions or a contrast of two theories; tell how one idea plays out in ordinary life.',
+    AXIS_LINES.down.judge_abstraction,
+    AXIS_LINES.down.judge_inference,
+    'Vocabulary: keep exam-level general words, but use only key_terms as technical words and gloss each in plain words the first time; prefer verbs over nominalisations.',
+    AXIS_LINES.down.judge_syntax,
   ]
   return {
-    band,
+    band, type, source: 'band-wide targets (BAND_TARGETS)',
     targets: { 'mean sentence length (words)': r('sent_mean'), 'clauses per sentence': r('clauses_per_sent'), 'passives per sentence': r('passive_per_sent'), 'abstract-noun share of nouns': r('abstract_ratio'), 'distinct concepts (nouns) per sentence': r('concepts_per_sent'), 'mean word level (V-Level)': r('vl_avg'), 'share of words at V-Level 6+': r('hard_ratio') },
     instructions: easier,
   }
@@ -63,7 +116,7 @@ export function specRules(spec) {
     structure_req: spec.structure_req ?? [],
     genre_mix: spec.genre_mix ?? null,
     edit_rules_ref: spec.edit_rules_ref ?? null,
-    band_fit: bandGuidance(spec.band),
+    band_fit: bandGuidance(spec.band, spec.item_type),
   }
 }
 
