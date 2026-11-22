@@ -4,7 +4,7 @@
  "min_family": 100,
  "families": {
   "agent": 132,
-  "none": 814,
+  "none": 813,
   "order": 616,
   "polarity": 457,
   "reference": 366,
@@ -93,7 +93,7 @@
    }
   },
   "2014A#29": {
-   "analysis_version": 5,
+   "analysis_version": 7,
    "answer": 5,
    "evidence": [
     6,
@@ -103,7 +103,7 @@
    "wrong": {
     "1": "polarity",
     "2": null,
-    "3": "none",
+    "3": null,
     "4": "reference"
    }
   },
@@ -12324,7 +12324,7 @@
    }
   },
   "M2706#33": {
-   "analysis_version": 4,
+   "analysis_version": 5,
    "answer": 2,
    "evidence": [
     5,

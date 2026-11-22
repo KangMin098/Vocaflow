@@ -1,0 +1,15 @@
+{
+  "reviewer": "rv-fix2-2014A29-20261122",
+  "criteria": "inquiry-v1.2",
+  "verdicts": [
+    {
+      "id": "2014A#29",
+      "verdict": "revise",
+      "codes": [
+        "R7"
+      ],
+      "why": "v3 meanings 의 R7-경계: (1) m2 의 expression 은 5번 문장 'Weekends: 9:00 a.m. － 5:00 p.m.' 뿐인데 meaning_ko 가 「평일(오후 6시)보다 한 시간 이르다」는 비교·수치를 주장하고 scope.note 도 「시작 시각은 평일과 같고」라 한다 — 평일 6시는 4번 문장(인용 밖)이며 이것이 선지 2 의 decisive 를 가른다. m2 는 인용을 5번 문장 범위(주말 5시 마감)로 줄이거나 4번 문장 Weekdays 를 별도 meaning 으로 세워 선지 2 의 meaning_ids 에 m2 와 함께 넣고, m2.sentences 를 [4,5] 로 맞춘다. (2) m6 의 meaning_ko 「매달 첫째 월요일에만 휴관한다」의 「에만」(배타)은 인용 'closed on the first Monday of every month' 에 없는 only 를 주장한다 — 「매달 첫째 월요일에 휴관한다」로 줄이고 scope.note 의 「매주가 아니다」는 대조 메모로 두거나 인용에 근거를 둔다. 보조 메모(pass 수준): 선지 1 의 decisive 가 6번 문장 Pottery Experience: $10 을 쓰는데 meaning_ids 는 m1(3번)뿐이라 6번 근거에 대응 meaning 이 없다. 그 밖은 이상 없음 — distractors 4 개의 truth·operation·preserved·altered·note 가 원문(3·5·6번)과 맞고, principle 경계도 진짜 경계이며 「보류·잘림」 잔재 없음, 정답 ⑤ 를 가리키는 선행 누설 없음(m4·m5 와 선지 5 의 판정은 6·7번과 일치, design 근거 수준 official/observation/hypothesis 적절·limitation 있음), 서로 모순 없음.",
+      "content_hash": "681dbcab271ab4c4"
+    }
+  ]
+}
