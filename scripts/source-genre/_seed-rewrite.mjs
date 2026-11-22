@@ -20,6 +20,38 @@ export const slotKey = (spec) => `${spec.demand_source}.${spec.band}.${spec.item
 /** 보유 행 유일키 — 같은 카드 · 같은 자리는 한 번만 들어간다. */
 export const sourceIdOf = (cardId, spec) => `original:seed-${cardId}-${spec.band}-${spec.item_type}`
 
+/**
+ * 띠 맞춤 목표 — 기출 산문 지문의 실측 범위(작업 G BANDS.json · 2026-11-18 · 5개 시험 띠 산문 지문 백분위)에서 띠마다 25~50 백분위 쪽을 잡는다.
+ * 왜(rewrite-01 · 2026-11-22): hak2 목표 19편이 잣대 2.1 에서 top 14 · hak2 4 · hak1 1. 낱말 수준(vl_avg 중앙 2.92 · 6+ 비율 0.12)은 hak2 중앙보다 낮았고,
+ *   밀어 올린 것은 추상 명사 비율(top 14편 중앙 0.43 > hak2 75백분위 0.35) · 문장당 절 0.9(> 0.83) · 수동 0.29(= 75백분위) · 문장 길이 22.4(≈ 75백분위)
+ *   그리고 판정 축 추상도 3.58(hak2 판정 평균 2.54 · top 3.87) · 추론 3.32(2.51 · 3.64) — 학문 용어(a priori · onomastics · calque …)와 「개념을 정의하고 구분하는」 뼈대.
+ * 값: 낱말 수준은 shared_dictionary v_level(평균 · 6 이상 비율) · 나머지는 BANDS.md 와 같은 측정.
+ */
+export const BAND_TARGETS = Object.freeze({
+  hak1: { sent_mean: [15, 18], clauses_per_sent: [0.3, 0.5], passive_per_sent: [0, 0.13], abstract_ratio: [0.15, 0.25], concepts_per_sent: [3.5, 4.7], vl_avg: [2.4, 2.75], hard_ratio: [0.07, 0.12] },
+  hak2: { sent_mean: [16, 20], clauses_per_sent: [0.33, 0.57], passive_per_sent: [0, 0.14], abstract_ratio: [0.17, 0.26], concepts_per_sent: [3.7, 4.7], vl_avg: [2.67, 3.03], hard_ratio: [0.1, 0.16] },
+  top: { sent_mean: [17, 21], clauses_per_sent: [0.36, 0.57], passive_per_sent: [0, 0.14], abstract_ratio: [0.18, 0.28], concepts_per_sent: [4.0, 5.1], vl_avg: [2.83, 3.2], hard_ratio: [0.13, 0.19] },
+})
+
+/** 띠별 집필 지시 — 축별 목표 범위를 글로(집필자가 읽는 꼴). */
+export function bandGuidance(band) {
+  const t = BAND_TARGETS[band]
+  if (!t) return null
+  const r = (k) => `${t[k][0]}–${t[k][1]}`
+  const easier = band === 'top' ? [] : [
+    'Abstraction: anchor every general claim in one concrete, everyday case (a classroom, a shop, a family habit) before or right after stating it; no more than two abstract nouns (-tion/-ity/-ism/-ness) in any sentence.',
+    'Inference: state the main point plainly once (topic or final sentence); make each logical link explicit with a simple connective (but, so, because, for example) instead of leaving it to be inferred; no extended metaphors that must be decoded.',
+    'Vocabulary: use only key_terms as technical words and gloss each in plain words the first time; avoid discipline jargon and Latin/academic labels (e.g. a priori, onomastics, calque, epistemic, hegemony); prefer common verbs over nominalisations ("decide" not "the decision-making process").',
+    'Syntax: mostly one main clause plus at most one subordinate or relative clause per sentence; few passives; no stacked prepositional phrases.',
+    'Skeleton: do not build the text as a list of definitions or a contrast of two theories; tell how one idea plays out in ordinary life.',
+  ]
+  return {
+    band,
+    targets: { 'mean sentence length (words)': r('sent_mean'), 'clauses per sentence': r('clauses_per_sent'), 'passives per sentence': r('passive_per_sent'), 'abstract-noun share of nouns': r('abstract_ratio'), 'distinct concepts (nouns) per sentence': r('concepts_per_sent'), 'mean word level (V-Level)': r('vl_avg'), 'share of words at V-Level 6+': r('hard_ratio') },
+    instructions: easier,
+  }
+}
+
 /** 자리 규격 → 집필 규칙(사람이 읽는 꼴). length_window 가 없으면 null(쓰지 않는다). */
 export function specRules(spec) {
   const lw = spec?.length_window
@@ -31,6 +63,7 @@ export function specRules(spec) {
     structure_req: spec.structure_req ?? [],
     genre_mix: spec.genre_mix ?? null,
     edit_rules_ref: spec.edit_rules_ref ?? null,
+    band_fit: bandGuidance(spec.band),
   }
 }
 
