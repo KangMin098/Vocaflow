@@ -153,7 +153,7 @@ export function JudgeFirst({
         <fieldset className={styles.gateField} data-testid="judge-paper-pick">
           <legend className="break-keep">그 답을 정한 문장 하나</legend>
           <p className={`${styles.judgeHint} break-keep`} role="status" data-testid="judge-paper-picked" data-picked={sentence ?? ''}>
-            {sentence != null ? `${sentence + 1}번째 문장을 골랐어요. 다른 문장을 누르면 바뀌어요.` : '왼쪽 문제지에서 그 문장을 눌러 고르세요.'}
+            {sentence != null ? `${sentence + 1}번째 문장을 골랐어요. 다른 문장을 누르면 바뀌어요.` : '문제지에서 그 문장을 눌러 고르세요.'}
           </p>
           {sentence != null ? (
             <div className={styles.gateRow}>
