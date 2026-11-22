@@ -69,6 +69,17 @@ describe('bearsPurpose — 목적(18번)을 떠받치는 글인가', () => {
     const dialogue = 'He looked up and said, "My dear Watson, you have been in Afghanistan, I perceive."'
     expect(bearsPurpose(dialogue).ok).toBe(false)
   })
+
+  // 집필 편지는 받는 이를 직함 · 집단으로 부른다 — 대문자 이름만 받던 판이 16편을 버렸다(2026-11-23).
+  it.each(['Dear manager,', 'Dear residents,', 'Dear Club Members,'])('직함 · 집단 인사말 %s 도 편지다', (hello) => {
+    const letter = `${hello}\n\nOur building will hold a safety check next Friday morning. Water will be off from nine to noon. Please fill a few bottles the night before.`
+    expect(bearsPurpose(letter).ok).toBe(true)
+  })
+
+  it('줄머리의 `Dear me` 는 감탄이지 인사말이 아니다', () => {
+    const exclaim = 'Dear me, what a dreadful storm it was that night. The old house shook until morning.'
+    expect(bearsPurpose(exclaim).ok).toBe(false)
+  })
 })
 
 describe('bearsType — 규칙이 없는 유형', () => {
