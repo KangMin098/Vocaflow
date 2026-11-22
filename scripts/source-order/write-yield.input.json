@@ -1,0 +1,808 @@
+{
+ "$comment": "집필량 실측 입력(지시판 02:16). 출처는 행마다 source — vocaflow-csat-redesign-20261114 의 STATUS_W · STATUS_N · NOW_W · NOW_N · _f/W_order-*-ids.json · G 띠 판정. 못 찾은 값은 null(「모름」) — 0 으로 메우지 않는다. prefilter=null 은 예비 거름이 생기기 전(00:54 넣기 규격 전) 라운드 — 거름 없이 K1 에 들어감. origin=e8 은 작업 E 설계 글(W 주문 아님 · 띠 판정 없음).",
+ "collected_at": "2026-11-23",
+ "grade_band": {
+  "g1": "hak1",
+  "g2": "hak2",
+  "g3": "top"
+ },
+ "band_rounds": [
+  {
+   "round_name": "012809c6",
+   "order_id": "012809c6-8c32-42c3-931f-f61a40052677",
+   "round": 1,
+   "type": "insert",
+   "grade": "g1",
+   "written": 20,
+   "judged": 20,
+   "bands": {
+    "hak1": 20
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-012809c6-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고1 R2 순서 · 넣기(956b63f6 · 012809c6)」)"
+  },
+  {
+   "round_name": "012809c6-r2",
+   "order_id": "012809c6-8c32-42c3-931f-f61a40052677",
+   "round": 2,
+   "type": "insert",
+   "grade": "g1",
+   "written": 18,
+   "judged": 18,
+   "bands": {
+    "below": 18
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-012809c6-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고1 R2 순서 · 넣기(956b63f6 · 012809c6)」)"
+  },
+  {
+   "round_name": "012809c6-r3",
+   "order_id": "012809c6-8c32-42c3-931f-f61a40052677",
+   "round": 3,
+   "type": "insert",
+   "grade": "g1",
+   "written": 5,
+   "judged": 5,
+   "bands": {
+    "hak1": 5
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-012809c6-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고1 R2 순서 · 넣기(956b63f6 · 012809c6)」)"
+  },
+  {
+   "round_name": "012809c6-r4",
+   "order_id": "012809c6-8c32-42c3-931f-f61a40052677",
+   "round": 4,
+   "type": "insert",
+   "grade": "g1",
+   "written": 15,
+   "judged": 15,
+   "bands": {
+    "hak1": 15
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-012809c6-r4-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고1 R2 순서 · 넣기(956b63f6 · 012809c6)」)"
+  },
+  {
+   "round_name": "012809c6-r5",
+   "order_id": "012809c6-8c32-42c3-931f-f61a40052677",
+   "round": 5,
+   "type": "insert",
+   "grade": "g1",
+   "written": 6,
+   "judged": 6,
+   "bands": {
+    "hak1": 4,
+    "below": 2
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-012809c6-r5-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고1 R2 순서 · 넣기(956b63f6 · 012809c6)」)"
+  },
+  {
+   "round_name": "012809c6-r6",
+   "order_id": "012809c6-8c32-42c3-931f-f61a40052677",
+   "round": 6,
+   "type": "insert",
+   "grade": "g1",
+   "written": 3,
+   "judged": 3,
+   "bands": {
+    "below": 3
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-012809c6-r6-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고1 R2 순서 · 넣기(956b63f6 · 012809c6)」)"
+  },
+  {
+   "round_name": "012809c6-r7",
+   "order_id": "012809c6-8c32-42c3-931f-f61a40052677",
+   "round": 7,
+   "type": "insert",
+   "grade": "g1",
+   "written": 20,
+   "judged": 20,
+   "bands": {
+    "hak1": 20
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-012809c6-r7-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고1 R2 순서 · 넣기(956b63f6 · 012809c6)」)"
+  },
+  {
+   "round_name": "0e44ac4f",
+   "order_id": "0e44ac4f-a493-4d1d-853e-d47f5e9d27cf",
+   "round": 1,
+   "type": "purpose",
+   "grade": "g2",
+   "written": 20,
+   "judged": 20,
+   "bands": {
+    "hak1": 10,
+    "hak2": 10
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-0e44ac4f-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_N 19:44 「집필 주문 g2 목적 0e44ac4f」)"
+  },
+  {
+   "round_name": "12f85ea3",
+   "order_id": "12f85ea3-39c4-4aaf-9ca9-cd60f9850c91",
+   "round": 1,
+   "type": "insert",
+   "grade": "g2",
+   "written": 30,
+   "judged": 30,
+   "bands": {
+    "hak2": 25,
+    "hak1": 3,
+    "top": 2
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-12f85ea3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_W 23:47 · NOW_W 22:45 「고2 넣기 12f85ea3」)"
+  },
+  {
+   "round_name": "12f85ea3-r2",
+   "order_id": "12f85ea3-39c4-4aaf-9ca9-cd60f9850c91",
+   "round": 2,
+   "type": "insert",
+   "grade": "g2",
+   "written": 3,
+   "judged": 3,
+   "bands": {
+    "hak1": 3
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-12f85ea3-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_W 23:47 · NOW_W 22:45 「고2 넣기 12f85ea3」)"
+  },
+  {
+   "round_name": "12f85ea3-r3",
+   "order_id": "12f85ea3-39c4-4aaf-9ca9-cd60f9850c91",
+   "round": 3,
+   "type": "insert",
+   "grade": "g2",
+   "written": 4,
+   "judged": 4,
+   "bands": {
+    "top": 1,
+    "hak2": 3
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-12f85ea3-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_W 23:47 · NOW_W 22:45 「고2 넣기 12f85ea3」)"
+  },
+  {
+   "round_name": "12f85ea3-r4",
+   "order_id": "12f85ea3-39c4-4aaf-9ca9-cd60f9850c91",
+   "round": 4,
+   "type": "insert",
+   "grade": "g2",
+   "written": 19,
+   "judged": 19,
+   "bands": {
+    "hak2": 14,
+    "hak1": 5
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-12f85ea3-r4-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_W 23:47 · NOW_W 22:45 「고2 넣기 12f85ea3」)"
+  },
+  {
+   "round_name": "18212b86",
+   "order_id": "18212b86-3a53-43fd-98bd-2b8e4f95591e",
+   "round": 1,
+   "type": "order",
+   "grade": "g3",
+   "written": 18,
+   "judged": 18,
+   "bands": {
+    "top": 16,
+    "hak2": 2
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-18212b86-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_N 19:54 「집필 주문(18212b86 · eec0690e · 6f297431)」 고3)"
+  },
+  {
+   "round_name": "6f297431",
+   "order_id": "6f297431-5f38-4835-85a8-f5f8a7735b34",
+   "round": 1,
+   "type": "mood",
+   "grade": "g3",
+   "written": 20,
+   "judged": 20,
+   "bands": {
+    "top": 6,
+    "hak2": 6,
+    "hak1": 8
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-6f297431-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「고3 R5-D1(목적 · 심경 6f297431)」)"
+  },
+  {
+   "round_name": "6f297431-r2",
+   "order_id": "6f297431-5f38-4835-85a8-f5f8a7735b34",
+   "round": 2,
+   "type": "mood",
+   "grade": "g3",
+   "written": 18,
+   "judged": 18,
+   "bands": {
+    "hak1": 11,
+    "hak2": 7
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-6f297431-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「고3 R5-D1(목적 · 심경 6f297431)」)"
+  },
+  {
+   "round_name": "6f297431-r3",
+   "order_id": "6f297431-5f38-4835-85a8-f5f8a7735b34",
+   "round": 3,
+   "type": "mood",
+   "grade": "g3",
+   "written": 15,
+   "judged": 15,
+   "bands": {
+    "hak2": 10,
+    "top": 4,
+    "hak1": 1
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-6f297431-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「고3 R5-D1(목적 · 심경 6f297431)」)"
+  },
+  {
+   "round_name": "6f297431-r4",
+   "order_id": "6f297431-5f38-4835-85a8-f5f8a7735b34",
+   "round": 4,
+   "type": "mood",
+   "grade": "g3",
+   "written": 4,
+   "judged": 4,
+   "bands": {
+    "top": 4
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-6f297431-r4-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「고3 R5-D1(목적 · 심경 6f297431)」)"
+  },
+  {
+   "round_name": "6f297431-r5",
+   "order_id": "6f297431-5f38-4835-85a8-f5f8a7735b34",
+   "round": 5,
+   "type": "mood",
+   "grade": "g3",
+   "written": 13,
+   "judged": 13,
+   "bands": {
+    "top": 5,
+    "hak2": 8
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-6f297431-r5-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「고3 R5-D1(목적 · 심경 6f297431)」)"
+  },
+  {
+   "round_name": "74925ffb",
+   "order_id": "74925ffb-5174-4ae3-9c8b-5ca28a261b0a",
+   "round": 1,
+   "type": "purpose",
+   "grade": "g3",
+   "written": 20,
+   "judged": 20,
+   "bands": {
+    "hak2": 18,
+    "hak1": 2
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-74925ffb-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「74925ffb 고3 목적」)"
+  },
+  {
+   "round_name": "74925ffb-r2",
+   "order_id": "74925ffb-5174-4ae3-9c8b-5ca28a261b0a",
+   "round": 2,
+   "type": "purpose",
+   "grade": "g3",
+   "written": 17,
+   "judged": 17,
+   "bands": {
+    "hak2": 16,
+    "top": 1
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-74925ffb-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「74925ffb 고3 목적」)"
+  },
+  {
+   "round_name": "74925ffb-r3",
+   "order_id": "74925ffb-5174-4ae3-9c8b-5ca28a261b0a",
+   "round": 3,
+   "type": "purpose",
+   "grade": "g3",
+   "written": 19,
+   "judged": 19,
+   "bands": {
+    "top": 19
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-74925ffb-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「74925ffb 고3 목적」)"
+  },
+  {
+   "round_name": "91954af1",
+   "order_id": "91954af1-719c-40d4-99f5-e2161f07754a",
+   "round": 1,
+   "type": "order",
+   "grade": "g2",
+   "written": 15,
+   "judged": 15,
+   "bands": {
+    "hak2": 12,
+    "hak1": 3
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-91954af1-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고2 순서 91954af1」)"
+  },
+  {
+   "round_name": "91954af1-r2",
+   "order_id": "91954af1-719c-40d4-99f5-e2161f07754a",
+   "round": 2,
+   "type": "order",
+   "grade": "g2",
+   "written": 14,
+   "judged": 14,
+   "bands": {
+    "hak1": 13,
+    "hak2": 1
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-91954af1-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고2 순서 91954af1」)"
+  },
+  {
+   "round_name": "91954af1-r3",
+   "order_id": "91954af1-719c-40d4-99f5-e2161f07754a",
+   "round": 3,
+   "type": "order",
+   "grade": "g2",
+   "written": 15,
+   "judged": 0,
+   "bands": {},
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-91954af1-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고2 순서 91954af1」)"
+  },
+  {
+   "round_name": "956b63f6",
+   "order_id": "956b63f6-81c2-45dd-b247-88df2b5e2445",
+   "round": 1,
+   "type": "order",
+   "grade": "g1",
+   "written": 15,
+   "judged": 15,
+   "bands": {
+    "hak1": 12,
+    "hak2": 3
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-956b63f6-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46)"
+  },
+  {
+   "round_name": "956b63f6-r2",
+   "order_id": "956b63f6-81c2-45dd-b247-88df2b5e2445",
+   "round": 2,
+   "type": "order",
+   "grade": "g1",
+   "written": 4,
+   "judged": 4,
+   "bands": {
+    "hak1": 4
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-956b63f6-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46)"
+  },
+  {
+   "round_name": "956b63f6-r3",
+   "order_id": "956b63f6-81c2-45dd-b247-88df2b5e2445",
+   "round": 3,
+   "type": "order",
+   "grade": "g1",
+   "written": 16,
+   "judged": 16,
+   "bands": {
+    "hak1": 16
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-956b63f6-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46)"
+  },
+  {
+   "round_name": "956b63f6-r4",
+   "order_id": "956b63f6-81c2-45dd-b247-88df2b5e2445",
+   "round": 4,
+   "type": "order",
+   "grade": "g1",
+   "written": 19,
+   "judged": 19,
+   "bands": {
+    "below": 10,
+    "hak1": 9
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-956b63f6-r4-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46)"
+  },
+  {
+   "round_name": "a1ec98db",
+   "order_id": "a1ec98db-2460-4908-919f-56e33d021a3d",
+   "round": 1,
+   "type": "long_refer",
+   "grade": "g3",
+   "written": 15,
+   "judged": 15,
+   "bands": {
+    "hak1": 15
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-a1ec98db-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:22 「a1ec98db 고3 장문」(R1-D2 · 계획 밖))"
+  },
+  {
+   "round_name": "a7e897c1",
+   "order_id": "a7e897c1-72b7-4b8d-8b28-a43d70d0c089",
+   "round": 1,
+   "type": "purpose",
+   "grade": "g1",
+   "written": 19,
+   "judged": 19,
+   "bands": {
+    "hak1": 18,
+    "hak2": 1
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-a7e897c1-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_N W 21:24 「고1 심경 · 목적 … a7e897c1 목적」)"
+  },
+  {
+   "round_name": "b1af7335",
+   "order_id": "b1af7335-9c34-40f5-95a8-d3e41f976401",
+   "round": 1,
+   "type": "mood",
+   "grade": "g2",
+   "written": 19,
+   "judged": 19,
+   "bands": {
+    "hak1": 19
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-b1af7335-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_N 19:44 「심경 b1af7335」 · STATUS_W 02:16 고2 심경 hak2)"
+  },
+  {
+   "round_name": "b1af7335-r2",
+   "order_id": "b1af7335-9c34-40f5-95a8-d3e41f976401",
+   "round": 2,
+   "type": "mood",
+   "grade": "g2",
+   "written": 10,
+   "judged": 10,
+   "bands": {
+    "hak2": 2,
+    "hak1": 8
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-b1af7335-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_N 19:44 「심경 b1af7335」 · STATUS_W 02:16 고2 심경 hak2)"
+  },
+  {
+   "round_name": "b1af7335-r3",
+   "order_id": "b1af7335-9c34-40f5-95a8-d3e41f976401",
+   "round": 3,
+   "type": "mood",
+   "grade": "g2",
+   "written": 11,
+   "judged": 11,
+   "bands": {
+    "hak2": 11
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-b1af7335-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: STATUS_N 19:44 「심경 b1af7335」 · STATUS_W 02:16 고2 심경 hak2)"
+  },
+  {
+   "round_name": "db63b375",
+   "order_id": "db63b375-6504-42cd-82e3-b8a7f0be2abd",
+   "round": 1,
+   "type": "mood",
+   "grade": "g1",
+   "written": 20,
+   "judged": 20,
+   "bands": {
+    "hak1": 20
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db63b375-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_N W 21:24 「db63b375 심경」)"
+  },
+  {
+   "round_name": "db8344a7",
+   "order_id": "db8344a7-c6a0-4903-adb8-cdcf6cb18189",
+   "round": 1,
+   "type": "refer",
+   "grade": "g3",
+   "written": 13,
+   "judged": 13,
+   "bands": {
+    "hak2": 13
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db8344a7-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「db8344a7 고3 지칭」)"
+  },
+  {
+   "round_name": "db8344a7-r2",
+   "order_id": "db8344a7-c6a0-4903-adb8-cdcf6cb18189",
+   "round": 2,
+   "type": "refer",
+   "grade": "g3",
+   "written": 16,
+   "judged": 16,
+   "bands": {
+    "top": 16
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db8344a7-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「db8344a7 고3 지칭」)"
+  },
+  {
+   "round_name": "db8344a7-r3",
+   "order_id": "db8344a7-c6a0-4903-adb8-cdcf6cb18189",
+   "round": 3,
+   "type": "refer",
+   "grade": "g3",
+   "written": 6,
+   "judged": 6,
+   "bands": {
+    "top": 6
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db8344a7-r3-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「db8344a7 고3 지칭」)"
+  },
+  {
+   "round_name": "db8344a7-r4",
+   "order_id": "db8344a7-c6a0-4903-adb8-cdcf6cb18189",
+   "round": 4,
+   "type": "refer",
+   "grade": "g3",
+   "written": 4,
+   "judged": 4,
+   "bands": {
+    "top": 4
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db8344a7-r4-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「db8344a7 고3 지칭」)"
+  },
+  {
+   "round_name": "db8344a7-r5",
+   "order_id": "db8344a7-c6a0-4903-adb8-cdcf6cb18189",
+   "round": 5,
+   "type": "refer",
+   "grade": "g3",
+   "written": 18,
+   "judged": 18,
+   "bands": {
+    "top": 14,
+    "hak2": 4
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db8344a7-r5-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「db8344a7 고3 지칭」)"
+  },
+  {
+   "round_name": "db8344a7-r6",
+   "order_id": "db8344a7-c6a0-4903-adb8-cdcf6cb18189",
+   "round": 6,
+   "type": "refer",
+   "grade": "g3",
+   "written": 10,
+   "judged": 10,
+   "bands": {
+    "top": 5,
+    "hak2": 5
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db8344a7-r6-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「db8344a7 고3 지칭」)"
+  },
+  {
+   "round_name": "db8344a7-r7",
+   "order_id": "db8344a7-c6a0-4903-adb8-cdcf6cb18189",
+   "round": 7,
+   "type": "refer",
+   "grade": "g3",
+   "written": 6,
+   "judged": 6,
+   "bands": {
+    "top": 6
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-db8344a7-r7-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 21:14 「db8344a7 고3 지칭」)"
+  },
+  {
+   "round_name": "eec0690e",
+   "order_id": "eec0690e-e6d4-44ba-852e-0b0311b69d2d",
+   "round": 1,
+   "type": "insert",
+   "grade": "g3",
+   "written": 30,
+   "judged": 30,
+   "bands": {
+    "top": 18,
+    "hak2": 12
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-eec0690e-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고3 넣기 eec0690e」)"
+  },
+  {
+   "round_name": "eec0690e-r2",
+   "order_id": "eec0690e-e6d4-44ba-852e-0b0311b69d2d",
+   "round": 2,
+   "type": "insert",
+   "grade": "g3",
+   "written": 9,
+   "judged": 9,
+   "bands": {
+    "top": 3,
+    "hak2": 6
+   },
+   "source": "vocaflow-csat-redesign-20261114/_f/W_order-eec0690e-r2-ids.json + _g/census/out/exam-band v21-judge (주문 학년: NOW_W 20:46 「고3 넣기 eec0690e」)"
+  }
+ ],
+ "k1_rounds": [
+  {
+   "type": "purpose_mood",
+   "grade": "g3",
+   "run": "la-20261122-w-k3r5 1권 d0685520",
+   "prefilter": null,
+   "k1_in": 26,
+   "k1_pass": 25,
+   "source": "STATUS_W 23:02 · STATUS_N 23:02"
+  },
+  {
+   "type": "purpose_mood",
+   "grade": "g3",
+   "run": "la-20261122-w-k3r5 2권 72de7d52",
+   "prefilter": null,
+   "k1_in": 13,
+   "k1_pass": 11,
+   "source": "STATUS_W 23:25"
+  },
+  {
+   "type": "refer",
+   "grade": "g3",
+   "run": "고3 R1-D1 1권 db6fd86c",
+   "prefilter": null,
+   "k1_in": 22,
+   "k1_pass": 16,
+   "source": "STATUS_W 00:27"
+  },
+  {
+   "type": "refer",
+   "grade": "g3",
+   "run": "la-20261123-w-k3ref2",
+   "prefilter": null,
+   "k1_in": 16,
+   "k1_pass": 8,
+   "source": "STATUS_W 01:23 · STATUS_N 01:3x"
+  },
+  {
+   "type": "insert",
+   "grade": "g3",
+   "run": "la-20261123-w-k3ins3",
+   "prefilter": {
+    "in": 2,
+    "pass": 2
+   },
+   "k1_in": 2,
+   "k1_pass": 1,
+   "source": "STATUS_W 02:10"
+  },
+  {
+   "type": "insert",
+   "grade": "g3",
+   "run": "n-k3-20261123-r2d3b",
+   "prefilter": {
+    "in": 35,
+    "pass": 15
+   },
+   "k1_in": null,
+   "k1_pass": null,
+   "source": "STATUS_N 02:4x(K1 은 analyst 중 — 모름)"
+  },
+  {
+   "type": "insert",
+   "grade": "g3",
+   "run": "E 설계 글 넣기 고3",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 28,
+   "k1_pass": 10,
+   "source": "STATUS_N 19:54(held 고침 뒤)"
+  },
+  {
+   "type": "order",
+   "grade": "g3",
+   "run": "E 설계 글 순서 고3",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 45,
+   "k1_pass": 15,
+   "source": "STATUS_N 19:54"
+  },
+  {
+   "type": "order",
+   "grade": "g3",
+   "run": "la-20261122-k3ordw",
+   "prefilter": null,
+   "k1_in": 27,
+   "k1_pass": 16,
+   "source": "STATUS_W 22:50"
+  },
+  {
+   "type": "mood",
+   "grade": "g3",
+   "run": "E 설계 글 심경 고3",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 4,
+   "k1_pass": 2,
+   "source": "STATUS_N 19:54"
+  },
+  {
+   "type": "insert",
+   "grade": "g2",
+   "run": "E 설계 글 넣기 고2(1차 · 2차)",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 63,
+   "k1_pass": 23,
+   "source": "STATUS_N 19:58"
+  },
+  {
+   "type": "insert",
+   "grade": "g2",
+   "run": "고2 R2-D3 2권째 0fbe1d25(eec0690e hak2 12 + 12f85ea3 hak2 25)",
+   "prefilter": null,
+   "k1_in": 37,
+   "k1_pass": 11,
+   "source": "STATUS_W 23:47 · STATUS_N 23:50"
+  },
+  {
+   "type": "order",
+   "grade": "g2",
+   "run": "E 설계 글 순서 고2(1차 · 2차)",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 51,
+   "k1_pass": 12,
+   "source": "STATUS_N 19:58"
+  },
+  {
+   "type": "mood",
+   "grade": "g2",
+   "run": "E 설계 글 심경 고2",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 17,
+   "k1_pass": 17,
+   "source": "STATUS_N 19:45(revise 뒤)"
+  },
+  {
+   "type": "purpose",
+   "grade": "g2",
+   "run": "E 설계 글 목적 고2",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 5,
+   "k1_pass": 2,
+   "source": "STATUS_N 19:45"
+  },
+  {
+   "type": "insert",
+   "grade": "g1",
+   "run": "E 설계 글 넣기 고1(재검 포함 누계)",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 16,
+   "k1_pass": 5,
+   "source": "STATUS_N 20:58"
+  },
+  {
+   "type": "insert",
+   "grade": "g1",
+   "run": "012809c6 1라운드 20",
+   "prefilter": null,
+   "k1_in": 20,
+   "k1_pass": 6,
+   "source": "STATUS_N 21:42"
+  },
+  {
+   "type": "insert",
+   "grade": "g1",
+   "run": "la-20261123-w-g1ins3",
+   "prefilter": {
+    "in": null,
+    "pass": 5
+   },
+   "k1_in": 5,
+   "k1_pass": 0,
+   "source": "STATUS_W 00:48(예비 거름에 넣은 수 모름)"
+  },
+  {
+   "type": "insert",
+   "grade": "g1",
+   "run": "la-20261123-w-g1ins4",
+   "prefilter": {
+    "in": 4,
+    "pass": 3
+   },
+   "k1_in": 3,
+   "k1_pass": 2,
+   "source": "STATUS_W 01:2x"
+  },
+  {
+   "type": "insert",
+   "grade": "g1",
+   "run": "고1 R2-D3 2권째 d5cf8fdf(새 거름 뒤)",
+   "prefilter": {
+    "in": null,
+    "pass": 20
+   },
+   "k1_in": 20,
+   "k1_pass": 13,
+   "source": "STATUS_W 01:49 · STATUS_N 01:5x(예비 거름에 넣은 수 모름)"
+  },
+  {
+   "type": "order",
+   "grade": "g1",
+   "run": "E 설계 글 순서 고1(재검 포함 누계)",
+   "origin": "e8",
+   "prefilter": null,
+   "k1_in": 26,
+   "k1_pass": 12,
+   "source": "STATUS_N 20:58"
+  }
+ ]
+}
