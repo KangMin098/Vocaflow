@@ -77,3 +77,11 @@ describe('K1 일반 글 / 설계 글', () => {
     expect(r).toMatchObject({ passSample: 19, passKind: 'designed', passEstimated: true })
   })
 })
+
+describe('함축 write 고정', () => {
+  it('보유가 필요보다 많아도 write · below 는 그대로 out', () => {
+    const r = judgeSlot({ band: 'top', type: 'implication', cells: 3, typedSpans: 100000, allSpans: 100000 })
+    expect(r.verdict).toBe('write')
+    expect(judgeSlot({ band: 'below', type: 'implication', cells: 3, typedSpans: 0, allSpans: 0 }).verdict).toBe('out')
+  })
+})
