@@ -23,6 +23,7 @@ import {
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
 import { genreBaseline, genreTotals, sharesText, type GenreRow } from '@/lib/factory/source-slots/genre'
+import { DEMAND_SLACK, demandGrid, demandTerm, EDITIONS_DEFAULT, PLAN_STATUS_LABEL, planStatus } from '@/lib/factory/source-slots/demand-tab'
 import { countsText, originKinds, originLabel, type OriginKindRow } from '@/lib/factory/source-slots/origins'
 import { baselineRatios, BUNDLE_CONFUSION_SAMPLE, BUNDLE_LABEL, genreCell, genreCountsBySlot, type GenreCell } from '@/lib/factory/source-slots/genre-shortfall'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -32,7 +33,7 @@ import s from './slots.module.css'
 
 export const dynamic = 'force-dynamic'
 
-const TABS = { slots: '자리', sources: '원천', orders: '주문', genre: '갈래 기준' } as const
+const TABS = { demand: '수요', slots: '자리', sources: '원천', orders: '주문', genre: '갈래 기준' } as const
 type Tab = keyof typeof TABS
 
 interface SpanRow {
@@ -73,7 +74,7 @@ const planUnset = (d: DemandSource) => d.kind !== 'map' && demandPlanUnset(d)
 /** 주소 조립 — 탭 · 수요원 · 자리를 함께 남긴다(하나를 바꿔도 나머지는 유지). */
 function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; band?: string; type?: string; view?: 'genre' | null }): string {
   const q = new URLSearchParams()
-  if (p.tab === 'sources' || p.tab === 'orders' || p.tab === 'genre') q.set('tab', p.tab)
+  if (p.tab === 'sources' || p.tab === 'orders' || p.tab === 'genre' || p.tab === 'demand') q.set('tab', p.tab)
   if (p.demand && p.demand !== 'all') q.set('demand', p.demand)
   if (p.plan === 'proposed') q.set('plan', 'proposed')
   if (p.view === 'genre') q.set('view', 'genre')
@@ -85,7 +86,7 @@ function slotsHref(p: { tab?: Tab; demand?: DemandSelection; plan?: PlanView; ba
 export default async function SourceSlotsPage({ searchParams = {} }: { searchParams?: SP }) {
   await requireAdmin('/admin/csat/sources/slots')
   const tabRaw = first(searchParams.tab)
-  const tab: Tab = tabRaw === 'sources' || tabRaw === 'orders' || tabRaw === 'genre' ? tabRaw : 'slots'
+  const tab: Tab = tabRaw === 'sources' || tabRaw === 'orders' || tabRaw === 'genre' || tabRaw === 'demand' ? tabRaw : 'slots'
   const demand = parseDemand(searchParams.demand, DEMAND_SOURCES)
   const db = createAdminClient()
   const planView = parsePlanView(searchParams.plan)
@@ -171,7 +172,65 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
         </form>
       ) : null}
       {tab === 'slots' ? <SlotsTab db={db} sp={searchParams} demand={demand} sources={sources} reuse={reuse.mode} planView={planView} />
+        : tab === 'demand' ? <DemandTab sources={sources} plans={plans.data} reuse={reuse.mode} planView={planView} />
         : tab === 'orders' ? <OrdersTab db={db} /> : tab === 'genre' ? <GenreTab db={db} /> : <SourcesTab db={db} />}
+    </div>
+  )
+}
+
+/** 수요 — 수요원 × 띠 × 유형 필요 지문(설계 §1-3 계산식 그대로) · 수요원마다 제안/확정 · 근거 한 줄. */
+function DemandTab({ sources, plans, reuse, planView }: { sources: readonly DemandSource[]; plans: readonly DemandPlanRow[]; reuse: ReuseMode; planView: PlanView }) {
+  const g = demandGrid(sources, { reuse })
+  const byKey = new Map(g.cells.map((c) => [`${c.band}:${c.type}`, c]))
+  const rowsWithNeed = SLOT_TYPES.filter((t) => SLOT_BANDS.some((b) => (byKey.get(`${b}:${t}`)?.needed ?? 0) > 0))
+  return (
+    <div className={s.scroll}>
+      <p className={s.note}>
+        <strong>필요 지문 = Σ수요원 (권 × 판 × 권당 지문 × 유형 몫) ÷ 겹쳐 쓰기 ÷ 통과율 × 여유 {DEMAND_SLACK}</strong>
+        {' '}— 합 {g.total.toLocaleString()}편 · {planView === 'confirmed' ? '확정 계획만' : '제안 포함'} · 겹쳐 쓰기 {reuse === 'shared' ? '여러 권이 같이 씀(최댓값)' : '한 글은 한 권(합)'}
+        <span className={s.flags}> (판 {EDITIONS_DEFAULT}: 판 값 없음 · 유형 몫: 값 없어 고르게 나눔 · 통과율: 표본 20 미만은 어림)</span>
+      </p>
+      <table className={s.list}>
+        <caption className={s.srOnly}>수요원 계획 상태와 근거</caption>
+        <thead><tr><th scope="col">수요원</th><th scope="col">상태</th><th scope="col">고1 주제 한 자리 셈(예)</th><th scope="col">근거</th></tr></thead>
+        <tbody>
+          {sources.map((d) => {
+            const plan = plans.find((p) => p.demand_id === d.id) ?? null
+            const st = planStatus(d, plan)
+            const shown = st === 'proposed' && planView === 'confirmed' ? '제안(확정 보기에서 셈 밖)' : PLAN_STATUS_LABEL[st]
+            return (
+              <tr key={d.id}>
+                <th scope="row" className="break-keep">{d.name}</th>
+                <td>{shown}</td>
+                <td className="break-keep">{demandTerm(d, 'hak1', 'topic').text}</td>
+                <td className="break-keep">{plan?.evidence ?? d.evidence[0] ?? '—'}</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      <table className={s.list}>
+        <caption className={s.srOnly}>띠 × 유형 필요 지문과 계산식</caption>
+        <thead><tr><th scope="col">유형</th>{SLOT_BANDS.map((b) => <th key={b} scope="col">{SLOT_BAND_LABEL[b]}</th>)}</tr></thead>
+        <tbody>
+          {rowsWithNeed.map((t) => (
+            <tr key={t}>
+              <th scope="row">{slotTypeLabel(t)}</th>
+              {SLOT_BANDS.map((b) => {
+                const c = byKey.get(`${b}:${t}`)!
+                return (
+                  <td key={b} className="break-keep">
+                    <strong>{c.needed ? c.needed.toLocaleString() : '—'}</strong>
+                    {c.needed ? <span className={s.flags}><br />{c.terms.filter((x) => x.term.base).map((x) => `${sources.find((d) => d.id === x.id)?.name.split(' ')[0] ?? x.id} ${x.term.text}`).join(' + ')}<br />{c.formula}</span> : null}
+                    {c.unset.length ? <span className={s.flags}><br />미정 {c.unset.length}곳 빠짐</span> : null}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {rowsWithNeed.length === 0 ? <p className={s.note}>필요가 셈해지는 자리가 없습니다 — 계획 값을 넣으세요.</p> : null}
     </div>
   )
 }
