@@ -51,8 +51,8 @@ if (mode === 'start') {
   const all = await orders()
   const kind = arg('kind') ?? (arg('id') ? all.find((o) => o.id === arg('id'))?.kind : null) ?? 'write'
   const round = Number(arg('round') ?? 1)
-  // 다음 라운드(--round > 1)는 running 주문도 받는다(같은 주문의 다음 묶음).
-  const list = round > 1 ? all.map((o) => (o.id === arg('id') && o.status === 'running' ? { ...o, status: 'queued' } : o)) : all
+  // 다음 라운드(--round > 1)는 running · done 주문도 받는다(같은 주문의 다음 묶음 — 집필 수는 찼지만 띠가 목표에 못 미친 주문을 다시 연다).
+  const list = round > 1 ? all.map((o) => (o.id === arg('id') && ['running', 'done'].includes(o.status) ? { ...o, status: 'queued' } : o)) : all
   const pick = pickOrder(list, { id: arg('id'), next: flag('next'), kind })
   if (pick.error) { console.error(`고를 주문 없음: ${pick.error}`); process.exit(pick.error.startsWith('no_queued_') ? 0 : 2) }
   if (kind === 'read') { await startRead(all.find((o) => o.id === pick.order.id), round); process.exit(0) }
