@@ -36,7 +36,7 @@ export function GoalHeroV2({ view, goal, next }: { view: GoalReachView; goal: Go
   const days = daysLeft(goal?.targetDate ?? null, view.asOf)
   const reached = view.stage === 'ready' && view.reached.cellsMet && view.reached.scoreMet === true
   return (
-    <section className="mb-6 rounded-md border border-[var(--bd)] p-5" aria-labelledby="hero-h" data-testid="goal-hero" data-current={current ?? ''} data-target={target ?? ''}>
+    <section id="goal-hero" className="mb-6 scroll-mt-4 rounded-md border border-[var(--bd)] p-5" aria-labelledby="hero-h" data-testid="goal-hero" data-current={current ?? ''} data-target={target ?? ''}>
       <h2 id="hero-h" className="sr-only">목표까지 남은 거리</h2>
       <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
         <div><p className="text-sm text-[var(--t2)]">지금</p><p className="text-3xl font-semibold" data-testid="hero-current">{current ? `${current}등급` : '—'}</p></div>
