@@ -1333,7 +1333,7 @@
    }
   },
   "2014A#29": {
-   "analysis_version": 5,
+   "analysis_version": 7,
    "review": "verified",
    "distractors": [
     {
@@ -1376,11 +1376,22 @@
     },
     {
      "n": 3,
-     "truth": "unknown",
-     "operation": "none",
-     "preserved": [],
-     "altered": [],
-     "note": "휴관 정보가 있어야 할 Hours 별표 각주가 원문에서 5번 문장 끝 'month.' 조각으로만 남아 휴관 주기를 확인할 수 없다. 기존 분석대로 판정을 보류하고, 모든 성분이 확인되는 선지 5로 답을 정한다."
+     "truth": "false",
+     "operation": "temporal",
+     "preserved": [
+      {
+       "component": "대상",
+       "text": "월요일 휴관"
+      }
+     ],
+     "altered": [
+      {
+       "component": "주기",
+       "from": "first Monday of every month",
+       "to": "매주 월요일"
+      }
+     ],
+     "note": "월요일 휴관이라는 대상은 유지하고 휴관 주기를 바꿨다. 5번 문장 Hours 별표 각주는 'closed on the first Monday of every month'라 매달 첫째 월요일만 쉬는데, 선지는 매주 월요일이라 한다."
     },
     {
      "n": 4,
@@ -1403,7 +1414,7 @@
     }
    ],
    "principle": {
-    "statement": "안내문 일치는 선지의 대상·조건·수치를 원문 해당 줄에 하나씩 대야 하고, 원문이 잘려 확인할 수 없는 성분은 판정을 보류한다",
+    "statement": "안내문 일치는 선지의 대상·조건·수치를 원문 해당 줄에 하나씩 대야 하고, 별표 각주의 주기 낱말(week·month)까지 읽어 대조한다",
     "when_applies": [
      "요금·시간이 표처럼 줄마다 이어 적힌 안내문",
      "선지가 활동이나 대상은 그대로 두고 비용 조건·길이 방향만 바꾼 경우"
@@ -1421,7 +1432,7 @@
      "polarity": "positive",
      "conditions": [
       "선지마다 대상·조건(비용·시간·나이)을 안내문 항목과 하나씩 맞춘다",
-      "휴관 각주는 원문에서 5번 문장 끝 month. 조각으로만 남아 확인할 수 없다",
+      "휴관 각주(first Monday of every month)의 주기 낱말까지 선지와 대조한다",
       "일치 선지는 모든 성분이 확인되어야 한다"
      ],
      "reading_scope": "3~7번 문장(요금·시간·주차 항목)"
@@ -1445,10 +1456,10 @@
        5
       ],
       "expression": "Weekends: 9:00 a.m. － 5:00 p.m.",
-      "meaning_ko": "주말은 오후 5시에 닫는다 — 평일(오후 6시)보다 한 시간 이르다",
+      "meaning_ko": "주말은 오전 9시에 열어 오후 5시에 닫는다",
       "scope": {
        "kind": "time",
-       "note": "시작 시각은 평일과 같고 마감만 다르다"
+       "note": "주말의 여닫는 시각만 말한다"
       }
      },
      {
@@ -1468,7 +1479,7 @@
       "sentences": [
        6
       ],
-      "expression": "A parking discount is available",
+      "expression": "A parking discount is available to museum visitors",
       "meaning_ko": "박물관 방문객은 주차 할인을 받을 수 있다",
       "scope": {
        "kind": "agent",
@@ -1486,6 +1497,42 @@
        "kind": "condition",
        "note": "도장은 할인을 받는 절차 조건이며 할인 자체를 부정하지 않는다"
       }
+     },
+     {
+      "id": "m6",
+      "sentences": [
+       5
+      ],
+      "expression": "closed on the first Monday of every month",
+      "meaning_ko": "매달 첫째 월요일에 휴관한다",
+      "scope": {
+       "kind": "condition",
+       "note": "휴관은 매달 한 번(첫째 월요일)이며 매주가 아니다"
+      }
+     },
+     {
+      "id": "m7",
+      "sentences": [
+       4
+      ],
+      "expression": "Weekdays: 9:00 a.m. － 6:00 p.m.",
+      "meaning_ko": "평일은 오전 9시에 열어 오후 6시에 닫는다",
+      "scope": {
+       "kind": "time",
+       "note": "평일의 여닫는 시각만 말한다"
+      }
+     },
+     {
+      "id": "m8",
+      "sentences": [
+       6
+      ],
+      "expression": "Pottery Experience: $10",
+      "meaning_ko": "도자기 체험 요금은 10달러다",
+      "scope": {
+       "kind": "condition",
+       "note": "체험에 따로 매기는 요금이다"
+      }
      }
     ],
     "choices": [
@@ -1500,7 +1547,8 @@
        6
       ],
       "meaning_ids": [
-       "m1"
+       "m1",
+       "m8"
       ]
      },
      {
@@ -1514,21 +1562,21 @@
        5
       ],
       "meaning_ids": [
+       "m7",
        "m2"
       ]
      },
      {
       "n": 3,
       "selected_as_answer": false,
-      "content_truth": "unknown",
+      "content_truth": "false",
       "requirement_fit": "fails",
-      "decisive": "Hours 의 별표 각주가 5번 문장 끝 month. 조각만 남아 휴관 요일·주기를 원문에서 확인할 수 없어 일치로 고를 근거가 없다",
+      "decisive": "5번 문장 Hours 별표 각주가 first Monday of every month 라 매달 첫째 월요일만 쉰다 — 매주 월요일은 주기를 바꾼 것이다",
       "sentences": [
-       4,
        5
       ],
       "meaning_ids": [
-       "m2"
+       "m6"
       ]
      },
      {
@@ -1568,7 +1616,7 @@
       },
       {
        "basis": "source_observation",
-       "text": "휴관 정보가 들어갈 각주 자리가 5번 문장 끝 month. 로 잘려 있어 3번 선지는 원문 입력만으로 판정할 수 없다",
+       "text": "Hours 별표 각주는 closed on the first Monday of every month 라 휴관은 매달 첫째 월요일이다",
        "sentences": [
         4,
         5
@@ -1584,7 +1632,7 @@
        ]
       }
      ],
-     "limitation": "원문 안내문의 휴관 각주가 입력에서 잘려 3번 선지의 실제 진위(원 시험지 기준)는 확인하지 못했다. 표 형식 안내문을 문장으로 옮기며 항목 경계가 일부 합쳐졌다."
+     "limitation": "표 형식 안내문을 문장으로 옮기며 항목 경계가 일부 합쳐졌다."
     }
    }
   },
@@ -198329,7 +198377,7 @@
    }
   },
   "M2706#33": {
-   "analysis_version": 4,
+   "analysis_version": 5,
    "review": "verified",
    "distractors": [
     {

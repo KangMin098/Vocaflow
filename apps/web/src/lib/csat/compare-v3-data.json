@@ -926,8 +926,8 @@
    "binding": {
     "left": {
      "units_hash": "1d6344cd649f7f97",
-     "inquiry_hash": "8e14971237a2b8ef",
-     "analysis_version": 5
+     "inquiry_hash": "3396f20988da7d54",
+     "analysis_version": 7
     },
     "right": {
      "units_hash": "f7123d338abdb2e5",
@@ -997,8 +997,8 @@
    "binding": {
     "left": {
      "units_hash": "1d6344cd649f7f97",
-     "inquiry_hash": "8e14971237a2b8ef",
-     "analysis_version": 5
+     "inquiry_hash": "3396f20988da7d54",
+     "analysis_version": 7
     },
     "right": {
      "units_hash": "a5b4b908688ad4d7",
@@ -72367,8 +72367,8 @@
     },
     "right": {
      "units_hash": "6938e9d6e75b07be",
-     "inquiry_hash": "87764677719a8024",
-     "analysis_version": 4
+     "inquiry_hash": "8cd6335ad04ac29b",
+     "analysis_version": 5
     }
    }
   },

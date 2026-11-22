@@ -1,0 +1,13 @@
+{
+  "reviewer": "rv-fix4-2014A29-20261122",
+  "verdicts": [
+    {
+      "id": "2014A#29",
+      "verdict": "pass",
+      "codes": [],
+      "content_hash": "3396f20988da7d54",
+      "criteria": "inquiry-v1.2",
+      "why": "7문장 나눔이 원문 항목 경계와 맞는다(Hours* 별표는 4, 각주는 5). 오답 1~4의 preserved·altered가 원문(for an additional fee·$10, 주말 5시<평일 6시, first Monday of every month, Children under 12: Free vs General $5)과 맞고, 선지마다 meaning_ids(m1+m8, m7+m2, m6, m3, m4+m5)가 판정 근거 문장을 가리킨다. meaning_ko는 인용 범위 안이다(m5의 안내 데스크는 같은 7번 문장에 있음). 보류·잘림 잔재 없고, requirement·principle은 정답을 흘리지 않으며 정답 ⑤ 판정(방문객·주차 할인·받을 수 있다, 도장은 절차)과 모순 없다."
+    }
+  ]
+}
