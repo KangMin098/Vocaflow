@@ -83,10 +83,10 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
   const planView = parsePlanView(searchParams.plan)
   const [plans, settings] = await Promise.all([
     call<DemandPlanRow>(db, 'admin_source_demand_plans_v2'),
-    call<{ reuse_rule: unknown }>(db, 'admin_source_slot_settings'),
+    call<{ key: string; value: unknown; updated_at: string | null }>(db, 'admin_source_slot_settings'),
   ])
   const sources = applyPlans(DEMAND_SOURCES, plans.data, planView)
-  const reuse = parseReuseRule(settings.data[0]?.reuse_rule)
+  const reuse = parseReuseRule(settings.data.find((r) => r.key === 'reuse_rule')?.value)
   const reuseError = first(searchParams.reuseError)
   const chosen = demand === 'all' ? null : sources.find((d) => d.id === demand) ?? null
   const plan = chosen ? plans.data.find((p) => p.demand_id === chosen.id) ?? null : null
