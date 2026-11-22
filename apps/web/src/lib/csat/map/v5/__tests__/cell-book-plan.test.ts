@@ -16,7 +16,8 @@ describe('칸별 교재 계획', () => {
     expect(CELL_BOOK_PLAN.kice3).toBeUndefined()
     expect(cellBookPlan('kice3', 'R1-D2')).toBeNull()
     expect(cellBookPlan(null, 'R1-D2')).toBeNull()
-    expect(cellBookPlan('g1', 'R3-D1')).toBeNull()
+    expect(cellBookPlan('g1', 'R3-D1')).toBe('neighbor_only')
+    expect(cellBookPlan('g2', 'R3-D1')).toBeNull()
   })
 
   it('교재 없는 칸은 「교재 없는 칸」 이라고 말하고 앱 밖 연습 길은 그대로 준다', () => {

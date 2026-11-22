@@ -300,9 +300,10 @@ export function allDoneSays(cell: CellId, itemsPerWeek: number, rule?: TypeRule 
  * 교재를 만들지 않기로 정한 칸(작업 A `_f/A_TO_B_s65-cells-20261121.md` · B 결정 2026-11-21) — 표시만 · 칸 상태 · 판정 · 계획 배분은 그대로.
  *   none          교재 없는 칸 — 정확 유형(지칭)은 원장 길 유형이 칸에 붙지 않고 띠 맞는 이야기 글도 없다. 앱 밖 기출로 연습.
  *   neighbor_only 이웃 품목만 — 정확 유형이 없어 같은 과제의 한 단계 이웃 유형 교재로만 잇는다(나오면 이 줄에 이웃 교재가 보인다).
+ *   고1 R3-D1(주장) — 고1 띠 주장 문항이 14/16 뿐(당위 표현 글 소진 · 초안 da218585 · 작업 N1 2026-11-22) → 이웃 품목(주제 · 요지 R3-D2 권) 확정.
  */
 export const CELL_BOOK_PLAN: Partial<Record<Basis, Partial<Record<CellId, 'none' | 'neighbor_only'>>>> = {
-  g1: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
+  g1: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only', 'R3-D1': 'neighbor_only' },
   g2: { 'R1-D2': 'none', 'R4-D2': 'neighbor_only', 'E2-D2': 'neighbor_only' },
 }
 export const cellBookPlan = (basis: Basis | null | undefined, cell: CellId) => (basis ? CELL_BOOK_PLAN[basis]?.[cell] ?? null : null)
