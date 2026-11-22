@@ -409,6 +409,8 @@ test('6. 대조 아래 다른 기출 찾기(지금 유형) · 비교 쌍을 만�
   // 진입점은 대조 화면 아래 · 적용 링크 옆(2026-11-15) — 판단 먼저(A6)가 자료 없는 장면을 도크에서 숨겨도 닿는다
   await page.goto('/csat/item/2026-34', { waitUntil: 'domcontentloaded' })
   expect(await passJudge(page), '판단 먼저 → 대조').toBe(true)
+  // v2 — 「다른 기출 찾기」 는 한 바퀴 끝(「이 문항에서 얻은 것」 · 더 깊이 아래)에 선다
+  await reachLoopNav(page)
   const nextRow = page.getByTestId('contrast-next-row')
   await expect(nextRow).toBeVisible({ timeout: 60_000 })
   await hydrated(page, 'contrast-find-other')

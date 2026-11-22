@@ -167,6 +167,7 @@ export async function loadTheaterAnswer(item: CsatItemExplain): Promise<TheaterL
       hasDesign: (full.inquiry?.v3?.design?.claims?.length ?? 0) > 0,
       hasCompare: full.comparePairs.length > 0 || full.v3Pairs.length > 0,
       hasPrinciple: Boolean(full.inquiry?.principle?.statement?.trim()),
+      hasJudgment: (full.inquiry?.v3?.choices?.length ?? 0) > 0,
     }),
   }
 }

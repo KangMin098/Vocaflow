@@ -202,6 +202,9 @@ function assertDistDirFree(distDir) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // dev 전용 — 기본(60초 · 페이지 5개)이면 긴 걷기 중 /csat/item 엔트리가 버려져, 뒤늦게 부르는
+  // 지연 청크(pdfjs-dist · ItemPaper 의 devPaper)가 404 가 된다(2026-11-22 dev3107 로그: 404 직후 /_not-found 컴파일).
+  onDemandEntries: { maxInactiveAge: 15 * 60 * 1000, pagesBufferLength: 20 },
   /**
    * **옛 교재 주소를 살린다.**
    *
