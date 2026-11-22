@@ -331,7 +331,9 @@ export function bandMixBySource(rows: readonly { source: string | null; exam_ban
   return m
 }
 
-export interface ReadSourceChoice { source: string; unjudged: number; sample: number; share: number | null; mixText: string }
+export interface ReadSourceChoice { source: string; unjudged: number; sample: number; share: number | null; mixText: string; smallSample: boolean }
+/** 띠 분포 표본이 이보다 작으면 「표본 적음」 — 비율이 커도 충분한 원천 뒤로(olh 표본 5 · 80% 가 앞서지 않게). */
+export const MIN_MIX_SAMPLE = 30
 /** 그 띠의 맞는 구간 비율 · 표본 · 「띠 모름」(판정 구간 0). */
 export function bandShare(mix: SourceBandMix | undefined, band: SlotBand): number | null {
   return mix && mix.sample > 0 ? (mix.fit[band] ?? 0) / mix.sample : null
@@ -339,6 +341,7 @@ export function bandShare(mix: SourceBandMix | undefined, band: SlotBand): numbe
 const pct = (v: number) => `${Math.round(v * 100)}%`
 /**
  * 읽기 주문 원천 후보 — 미판정이 남은 원천을 「그 자리 띠에 맞는 비율」 큰 순으로(같으면 미판정 큰 순), 띠 모름은 맨 뒤.
+ * 표본 MIN_MIX_SAMPLE 미만은 「표본 적음」으로 충분한 원천 뒤 · 띠 모름 앞.
  * 미판정이 많다고 그 띠 원천이 아니다(voa 100 → 띠 밑 83 · 통과 0) — 그래서 비율이 먼저다.
  */
 export function rankReadSources(yieldRows: readonly { source: string; unjudged: number | null }[], mix: Map<string, SourceBandMix>, band: SlotBand, n = 8): ReadSourceChoice[] {
@@ -346,10 +349,12 @@ export function rankReadSources(yieldRows: readonly { source: string; unjudged: 
     const m = mix.get(it.source)
     const share = bandShare(m, band)
     const mixText = !m || m.sample === 0 ? '띠 모름'
-      : `${(['hak1', 'hak2', 'top'] as const).map((b) => `${SLOT_BAND_LABEL[b]} ${pct((m.fit[b] ?? 0) / m.sample)}`).join(' · ')} · 표본 ${m.sample.toLocaleString()}`
-    return { source: it.source, unjudged: it.unjudged, sample: m?.sample ?? 0, share, mixText }
+      : `${(['hak1', 'hak2', 'top'] as const).map((b) => `${SLOT_BAND_LABEL[b]} ${pct((m.fit[b] ?? 0) / m.sample)}`).join(' · ')} · 표본 ${m.sample.toLocaleString()}${m.sample < MIN_MIX_SAMPLE ? ' (표본 적음)' : ''}`
+    const smallSample = share != null && (m?.sample ?? 0) < MIN_MIX_SAMPLE
+    return { source: it.source, unjudged: it.unjudged, sample: m?.sample ?? 0, share, mixText, smallSample }
   })
-  items.sort((a, b) => (a.share == null ? 1 : 0) - (b.share == null ? 1 : 0) || (b.share ?? 0) - (a.share ?? 0) || b.unjudged - a.unjudged)
+  const tier = (x: ReadSourceChoice) => (x.share == null ? 2 : x.smallSample ? 1 : 0)
+  items.sort((a, b) => tier(a) - tier(b) || (b.share ?? 0) - (a.share ?? 0) || b.unjudged - a.unjudged)
   return items.slice(0, n)
 }
 
