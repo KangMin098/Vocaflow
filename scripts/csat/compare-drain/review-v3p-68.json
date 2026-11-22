@@ -1,0 +1,115 @@
+{
+  "reviewer": "rv-v3p-68",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014B#38~M2706#37",
+      "verdict": "pass",
+      "content_hash": "020b186b45eed008",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2609#37~M2706#37",
+      "verdict": "pass",
+      "content_hash": "56ee3498b369b2cb",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2018#44~M2109#44",
+      "verdict": "pass",
+      "content_hash": "3a882fe87fe94906",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014B#44~2018#44",
+      "verdict": "pass",
+      "content_hash": "6e69244bfd3d7257",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2018#44~M2506#44",
+      "verdict": "pass",
+      "content_hash": "a64dcb33cd00c63b",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#42~M2506#42",
+      "verdict": "pass",
+      "content_hash": "530ea719f543f12e",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#42~M2406#42",
+      "verdict": "pass",
+      "content_hash": "37c7903a5630e251",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#42~2021#42",
+      "verdict": "pass",
+      "content_hash": "4c4c9ab2882eaaae",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#42~2022#42",
+      "verdict": "revise",
+      "content_hash": "8aca7d909da92f3f",
+      "codes": [
+        "P2"
+      ],
+      "why": "contrast 정의는 비슷한 표현·같은 단서가 한쪽에서 정답 쪽, 다른 쪽에서 오답 쪽으로 갈리는 경우다. 왼쪽 (b) promoted(better ~ than 비교)와 오른쪽 (e) unorganized(2번 무작위 진열 슈퍼마켓)는 단서·표현이 서로 무관하고, 「방향 점검을 하면 하나는 틀리고 하나는 맞다」는 어떤 오답 밑줄·정답 밑줄 짝에도 성립한다. 수정안: 같은 단서를 공유하는 짝으로 바꾸거나 not_applicable"
+    },
+    {
+      "pair_id": "2017#44~2019#44",
+      "verdict": "pass",
+      "content_hash": "c6924adb364028bd",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014A#44~2019#44",
+      "verdict": "revise",
+      "content_hash": "c4a715170f8ed016",
+      "codes": [
+        "P3"
+      ],
+      "why": "공통 조건 「She 의 후보 중 문장의 주어가 누구인지 확인 → 주어가 아닌 인물」이 왼쪽 판정을 정하지 않는다. 2014A#44 6번 I talked to my mom … and (c) she 의 주어 I 는 1인칭이라 애초에 she 후보가 아니고, 실제로 가르는 것은 같은 문장에 막 나온 my mom 과 5번 문장 her(할머니) 중 누구를 받느냐다. 오른쪽 27번 Olivia realized (e) she was right 는 주어 Olivia 와 앞 발화자 할머니를 실제로 가른다. 수정안: 왼쪽 relation·공통 조건을 「같은 문장에 새로 등장한 3인칭 인물(my mom)을 받는다」로 고치면 오른쪽과 같은 규칙이 아니므로 짝을 바꾸거나 not_applicable"
+    },
+    {
+      "pair_id": "2019#44~M2506#44",
+      "verdict": "pass",
+      "content_hash": "a942aecb97e2e49a",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#44~M2109#44",
+      "verdict": "pass",
+      "content_hash": "479e7ce84988e3f2",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#42~M2609#42",
+      "verdict": "pass",
+      "content_hash": "68aef7f465d815da",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#42~M2306#42",
+      "verdict": "pass",
+      "content_hash": "9b7df180c7d2a174",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    }
+  ]
+}

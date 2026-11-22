@@ -1,0 +1,665 @@
+{
+  "chunk": "v3p-69",
+  "writer_run": "wr-v3p-69",
+  "pairs": [
+    {
+      "pair_id": "2020#42~M2309#42",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2020#42",
+        "units_hash": "9baeb5df07979e84",
+        "inquiry_hash": "6ba33e19085cb94f"
+      },
+      "right": {
+        "id": "M2309#42",
+        "units_hash": "562ccc2b97d25282",
+        "inquiry_hash": "c46cf875bd75a9bd"
+      },
+      "focus": "밑줄 낱말이 앞뒤 문장이 요구하는 방향과 반대로 쓰여 부적절하다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              8
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽: (d) Uncertainty 는 6번 문장이 권하는 토론 · 사고의 결과이므로 확실성의 방향이어야 하는데 반대다. 오른쪽: (c) rapidly 는 같은 문장의 imperceptible · only occasionally 가 말하는 느리고 조용한 진행의 방향과 반대이고 8번 문장 gradually 가 그 방향을 확인한다. 두 선지 모두 요구되는 방향과 반대로 쓰인 낱말이다."
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 낱말의 방향을 앞뒤 문장이 세운 방향과 대 본다",
+        "낱말이 그 방향과 반대이면 문맥상 부적절하다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 확실 · 불확실의 방향을, 오른쪽은 빠름 · 느림의 방향을 뒤집는다. 이 비교는 방향이 뒤집힌 낱말이 부적절하다는 점검만 다루며 다른 오답 선지의 구성은 말하지 않는다."
+    },
+    {
+      "pair_id": "2020#42~2022#42",
+      "status": "not_applicable",
+      "kind": "contrast",
+      "left": {
+        "id": "2020#42",
+        "units_hash": "9baeb5df07979e84",
+        "inquiry_hash": "6ba33e19085cb94f"
+      },
+      "right": {
+        "id": "2022#42",
+        "units_hash": "48e1c1d9afb79bc6",
+        "inquiry_hash": "eda8ce300952dd93"
+      },
+      "focus": "같은 점검(낱말의 방향이 앞뒤 문장이 세운 방향과 같은가)에서 왼쪽 낱말은 반대여서 부적절하고 오른쪽 낱말은 같아서 적절하다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              10
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽: (d) Uncertainty 는 6번 문장이 권하는 토론 · 사고의 결과가 확실성이어야 하는 방향과 반대라 부적절하다. 오른쪽: (e) unorganized 는 10번 문장이 말을 못 배운 세상을 2번 문장의 무작위 진열 슈퍼마켓에 견주므로 같은 방향이라 적절하다. 같은 방향 점검인데 판정이 갈린다."
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 낱말의 방향을 앞뒤 문장이 세운 방향과 대 본다"
+      ],
+      "decisive_differences": [
+        {
+          "text": "왼쪽은 낱말이 앞 문장이 세운 방향(확실성)을 뒤집지만, 오른쪽은 낱말이 앞에서 서술된 무작위 진열의 방향과 같다",
+          "left_sentences": [
+            5,
+            6
+          ],
+          "right_sentences": [
+            2,
+            10
+          ]
+        }
+      ],
+      "limitation": "왼쪽 낱말은 방향이 뒤집혔고 오른쪽 낱말은 앞서 서술된 상태(무작위 진열)를 그대로 받는다. 이 비교는 방향 점검에서 판정이 갈리는 경우만 다루며 낱말의 품사나 난이도는 말하지 않는다.",
+      "reason": "왼쪽 (d) Uncertainty 는 5~6번 문장 토론 결과의 방향 단서로, 오른쪽 (e) unorganized 는 2 · 10번 문장의 무작위 진열 단서로 가려져 두 낱말이 공유하는 단서나 표현이 없다. 「방향 점검에서 판정이 갈린다」는 임의의 오답 · 정답 밑줄 짝에 성립한다."
+    },
+    {
+      "pair_id": "2020#44~M2506#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2020#44",
+        "units_hash": "09d18116577c2306",
+        "inquiry_hash": "390ddff31d643405"
+      },
+      "right": {
+        "id": "M2506#44",
+        "units_hash": "57b4a037c0f192ad",
+        "inquiry_hash": "87eab3311ce34106"
+      },
+      "focus": "대명사가 앞에서 세운 인물 주어를 이어받아 같은 인물을 가리킨다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              19,
+              20,
+              21
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽: 21번 문장이 주어를 Marie and Nina 로 세우고, 22~23번 표지판 문장(주어 Rocks)을 건너 24번 (d) They 가 이를 이어받으며 25번 문장 No one was there except them 이 두 사람임을 확인한다. 오른쪽: 19번 문장이 세운 문단 주체 Garcia 를 20번 문장 주어 His confidence 를 건너 21번 (c) he 가 이어받는다. 두 선지 모두 사이에 낀 사물 주어 문장을 건너 앞서 세운 인물 주어를 대명사가 이어받는다."
+        }
+      ],
+      "shared_conditions": [
+        "대명사가 가리킬 인물을 앞에서 주어로 세운 인물 가운데서 찾는다",
+        "그 주어를 이으면 가리키는 인물이 정해진다 — 사이에 낀 문장의 주어가 다른 사물이어도 건너뛴다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 두 사람을 묶는 복수 주어를, 오른쪽은 한 사람의 문단 주체를 잇는다. 두 대명사 모두 바로 앞 문장의 주어가 아니라 그보다 앞에서 세운 인물을 잇는다. 이 비교는 사이에 낀 문장을 건너 인물 주어를 잇는 대명사의 판정만 다룬다."
+    },
+    {
+      "pair_id": "2014B#44~2020#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#44",
+        "units_hash": "ef0c6e3578282e6f",
+        "inquiry_hash": "724aa2a040af6d59"
+      },
+      "right": {
+        "id": "2020#44",
+        "units_hash": "09d18116577c2306",
+        "inquiry_hash": "390ddff31d643405"
+      },
+      "focus": "대명사가 앞에서 세운 인물 주어를 이어받아 같은 인물을 가리킨다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              15,
+              16
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽: 15번 문장 주절 주어 my grandpa 가 바로 다음 16번 문장 (c) He 로 이어져 할아버지다. 오른쪽: 21번 문장이 주어를 Marie and Nina 로 세우고, 22~23번 표지판 문장(주어 Rocks)을 건너 24번 (d) They 가 이를 이어받는다. 두 선지 모두 앞서 세운 인물 주어를 대명사가 이어받아 나머지와 같은 인물을 가리킨다."
+        }
+      ],
+      "shared_conditions": [
+        "대명사가 가리킬 인물을 앞에서 주어로 세운 인물 가운데서 찾는다",
+        "그 주어를 이으면 가리키는 인물이 정해진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 바로 앞 문장의 단수 주어를 잇고, 오른쪽은 사이에 낀 표지판 문장(주어 Rocks)을 건너 두 사람을 묶는 복수 주어를 잇는다. 이 비교는 앞서 세운 인물 주어를 잇는 대명사의 판정만 다룬다."
+    },
+    {
+      "pair_id": "2017#44~2020#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2017#44",
+        "units_hash": "21eacc446f42d377",
+        "inquiry_hash": "e0bcfdcca3803fe6"
+      },
+      "right": {
+        "id": "2020#44",
+        "units_hash": "09d18116577c2306",
+        "inquiry_hash": "390ddff31d643405"
+      },
+      "focus": "같은 문장의 동사가 행위의 주체를 정하므로, 함께 나온 다른 인물 · 대상과 갈라 대명사가 가리키는 쪽을 정한다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5,
+              6,
+              8,
+              9
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              10,
+              11,
+              12,
+              13
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: (b) His left hand 의 연주자는 5 · 9번 문장이 Keith 로 정해, 같은 문단에서 감동하는 청중 Erik 과 갈린다. 오른쪽: 12번 문장에서 바라보는 She 는 Nina 한 명이므로 (b) them 은 두 사람이 아니라 11번 문장이 화제로 올린 연어다. 두 선지 모두 동사가 정하는 행위의 주체와 함께 나온 다른 쪽을 가려 나머지 넷과 다른 대상을 정한다."
+        }
+      ],
+      "shared_conditions": [
+        "같은 문장 · 문단에서 동사가 정하는 행위의 주체를 확인한다",
+        "주체와 함께 나온 다른 쪽을 가르면 가리키는 대상이 정해진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 연주하는 사람과 감동하는 청중을, 오른쪽은 바라보는 사람과 바라보이는 연어를 가른다. 단서의 종류(소유격 대 복수 대명사)가 다르다. 이 비교는 동사가 정하는 주체로 가르는 판정만 다룬다."
+    },
+    {
+      "pair_id": "2020#44~M2109#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2020#44",
+        "units_hash": "09d18116577c2306",
+        "inquiry_hash": "390ddff31d643405"
+      },
+      "right": {
+        "id": "M2109#44",
+        "units_hash": "02aaaa46406df174",
+        "inquiry_hash": "2c0bac340e643d7e"
+      },
+      "focus": "대명사가 앞에서 세운 인물 주어를 이어받아 같은 인물을 가리킨다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              6,
+              7
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽: 21번 문장이 주어를 Marie and Nina 로 세우고, 22~23번 표지판 문장(주어 Rocks)을 건너 24번 (d) They 가 이를 이어받는다. 오른쪽: 5 · 6번 문장이 세운 주어 Sally 가 바로 다음 7번 문장 (a) She 로 이어진다. 두 선지 모두 앞서 세운 인물 주어를 대명사가 이어받아 나머지와 같은 인물을 가리킨다."
+        }
+      ],
+      "shared_conditions": [
+        "대명사가 가리킬 인물을 앞에서 주어로 세운 인물 가운데서 찾는다",
+        "그 주어를 이으면 가리키는 인물이 정해진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 사이에 낀 표지판 문장(주어 Rocks)을 건너 두 사람을 묶는 복수 주어를 잇고, 오른쪽은 바로 앞 문장의 한 사람 주어를 잇는다. 이 비교는 앞서 세운 인물 주어를 잇는 대명사의 판정만 다룬다."
+    },
+    {
+      "pair_id": "2021#42~2025#42",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#42",
+        "units_hash": "46de9390f0eb70d7",
+        "inquiry_hash": "dd0061c67474d475"
+      },
+      "right": {
+        "id": "2025#42",
+        "units_hash": "79810314165774cf",
+        "inquiry_hash": "13a37f1c213ee342"
+      },
+      "focus": "밑줄 낱말이 앞뒤 문장이 요구하는 방향과 반대로 쓰여 부적절하다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              10,
+              11,
+              12
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽: (d) complex 는 7번 문장의 복잡성이 개미에 있지 않다는 말과 8번 문장 not the ant alone 이 요구하는 simple 의 방향과 반대다. 오른쪽: (e) excludes 는 10번 문장이 손을 조건으로 두고 11번 문장의 목적어가 강한 쥐기 · 회전 같은 손 작업이므로 requires 의 방향과 반대다. 두 선지 모두 요구되는 방향과 반대로 쓰인 낱말이다."
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 낱말의 방향을 앞뒤 문장이 세운 방향과 대 본다",
+        "낱말이 그 방향과 반대이면 문맥상 부적절하다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 복잡 · 단순의 방향을, 오른쪽은 배제 · 요구의 방향을 뒤집는다. 이 비교는 방향이 뒤집힌 낱말이 부적절하다는 점검만 다루며 다른 오답 선지의 구성은 말하지 않는다."
+    },
+    {
+      "pair_id": "2021#42~M2409#42",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#42",
+        "units_hash": "46de9390f0eb70d7",
+        "inquiry_hash": "dd0061c67474d475"
+      },
+      "right": {
+        "id": "M2409#42",
+        "units_hash": "9a7e66601779f0b0",
+        "inquiry_hash": "1f5e9854c9bf01ee"
+      },
+      "focus": "밑줄 낱말이 앞뒤 문장이 요구하는 방향과 반대로 쓰여 부적절하다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              11
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽: (d) complex 는 7번 문장의 복잡성이 개미에 있지 않다는 말과 8번 문장 not the ant alone 이 요구하는 simple 의 방향과 반대다. 오른쪽: (e) challenging 은 11번 문장 If 조건(출처를 기억하기 어렵다)에서 기억이 적다는 결론이 쉬워지는 방향이어야 하는데 반대다. 두 선지 모두 요구되는 방향과 반대로 쓰인 낱말이다."
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 낱말의 방향을 앞뒤 문장이 세운 방향과 대 본다",
+        "낱말이 그 방향과 반대이면 문맥상 부적절하다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 복잡 · 단순의 방향을, 오른쪽은 어려움 · 쉬움의 방향을 뒤집는다. 이 비교는 방향이 뒤집힌 낱말이 부적절하다는 점검만 다루며 다른 오답 선지의 구성은 말하지 않는다."
+    },
+    {
+      "pair_id": "2021#42~2026#42",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#42",
+        "units_hash": "46de9390f0eb70d7",
+        "inquiry_hash": "dd0061c67474d475"
+      },
+      "right": {
+        "id": "2026#42",
+        "units_hash": "450799188f6ecd9f",
+        "inquiry_hash": "248289a2cac09b46"
+      },
+      "focus": "밑줄 낱말이 앞뒤 문장이 요구하는 방향과 반대로 쓰여 부적절하다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽: (d) complex 는 7번 문장의 복잡성이 개미에 있지 않다는 말과 8번 문장 not the ant alone 이 요구하는 simple 의 방향과 반대다. 오른쪽: (e) unlikely 는 9번 문장 Without 조건 뒤의 귀결이 어색한 모조가 될 가능성이 높다는 방향이어야 하는데 반대다. 두 선지 모두 요구되는 방향과 반대로 쓰인 낱말이다."
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 낱말의 방향을 앞뒤 문장이 세운 방향과 대 본다",
+        "낱말이 그 방향과 반대이면 문맥상 부적절하다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 복잡 · 단순의 방향을, 오른쪽은 가능성이 높음 · 낮음의 방향을 뒤집는다. 이 비교는 방향이 뒤집힌 낱말이 부적절하다는 점검만 다루며 다른 오답 선지의 구성은 말하지 않는다."
+    },
+    {
+      "pair_id": "2021#42~M2406#42",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#42",
+        "units_hash": "46de9390f0eb70d7",
+        "inquiry_hash": "dd0061c67474d475"
+      },
+      "right": {
+        "id": "M2406#42",
+        "units_hash": "61b207027a57dce1",
+        "inquiry_hash": "db86e0ee6f385429"
+      },
+      "focus": "밑줄 낱말이 앞뒤 문장이 요구하는 방향과 반대로 쓰여 부적절하다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              3,
+              5
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: (d) complex 는 7번 문장의 복잡성이 개미에 있지 않다는 말과 8번 문장 not the ant alone 이 요구하는 simple 의 방향과 반대다. 오른쪽: (b) block 은 5번 문장의 발견(다른 쟁점도 협상 가능)이 3번 문장이 없다고 한 교환의 가능성을 보여 주므로 해결을 돕는 방향이어야 하는데 반대다. 두 선지 모두 요구되는 방향과 반대로 쓰인 낱말이다."
+        }
+      ],
+      "shared_conditions": [
+        "밑줄 낱말의 방향을 앞뒤 문장이 세운 방향과 대 본다",
+        "낱말이 그 방향과 반대이면 문맥상 부적절하다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 복잡 · 단순의 방향을, 오른쪽은 방해 · 도움의 방향을 뒤집는다. 이 비교는 방향이 뒤집힌 낱말이 부적절하다는 점검만 다루며 다른 오답 선지의 구성은 말하지 않는다."
+    },
+    {
+      "pair_id": "2014B#44~2021#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#44",
+        "units_hash": "ef0c6e3578282e6f",
+        "inquiry_hash": "724aa2a040af6d59"
+      },
+      "right": {
+        "id": "2021#44",
+        "units_hash": "483ba8d92d2f0e78",
+        "inquiry_hash": "3db757e72a8025e5"
+      },
+      "focus": "소유격 · 대명사가 같은 장면에 나온 다른 인물이 아니라 앞서 세운 주어를 받아, 나머지 넷과 다른 인물이 정해진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              21,
+              22,
+              23
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              29
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽: (e) He described 는 21 · 22번 문장이 연달아 주어로 세운 Dad 를 이어받아 할아버지가 아닌 아버지를 가리킨다. 오른쪽: 29번 문장 (e) his 는 주어 Felix 를 받고 at his little brother 가 상대를 Sean 으로 따로 세우므로 (e)만 Felix 다. 두 선지 모두 같은 장면의 다른 인물이 아니라 앞서 세운 주어를 받아 나머지 넷과 다른 인물이 정해진다."
+        }
+      ],
+      "shared_conditions": [
+        "대명사가 받는 주어가 누구인지 앞 문장 · 같은 문장에서 확인한다",
+        "그 주어를 받으면 같은 장면의 다른 인물과 갈라진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 앞 두 문장에 걸쳐 세워진 주어를, 오른쪽은 같은 문장의 주어를 받는다. 인물 쌍(아버지와 할아버지, Felix 와 Sean)도 다르다. 이 비교는 주어를 받는 대명사의 판정만 다룬다."
+    },
+    {
+      "pair_id": "2017#44~2021#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2017#44",
+        "units_hash": "21eacc446f42d377",
+        "inquiry_hash": "e0bcfdcca3803fe6"
+      },
+      "right": {
+        "id": "2021#44",
+        "units_hash": "483ba8d92d2f0e78",
+        "inquiry_hash": "3db757e72a8025e5"
+      },
+      "focus": "화자 · 주어와 구별되는 상대 인물을 가리키는 표현은 나머지와 같은 인물을 가리킨다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              16,
+              17,
+              18
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              23
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽: 17번 문장 Keith said 가 화자를 Keith 로 정하므로 18번 (d) you 는 듣는 쪽 Erik 이다. 오른쪽: 23번 문장에서 화난 Felix 를 괴롭히는 (d) his little brother 는 Felix 와 마주 선 Sean 이다. 두 선지 모두 화자 · 주어와 구별되는 상대 인물을 가리키며 나머지와 같은 인물이다."
+        }
+      ],
+      "shared_conditions": [
+        "화자나 주어가 누구인지 정한 뒤 상대 인물을 가른다",
+        "상대 인물을 가리키는 표현은 화자 · 주어와 다른 인물이다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 인용문의 청자(you), 오른쪽은 관계를 나타내는 명사구(his little brother)로 상대를 가리킨다. 이 비교는 화자 · 주어와 구별되는 상대를 가리키는 표현의 판정만 다룬다."
+    },
+    {
+      "pair_id": "2021#44~M2109#44",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2021#44",
+        "units_hash": "483ba8d92d2f0e78",
+        "inquiry_hash": "3db757e72a8025e5"
+      },
+      "right": {
+        "id": "M2109#44",
+        "units_hash": "02aaaa46406df174",
+        "inquiry_hash": "2c0bac340e643d7e"
+      },
+      "focus": "같은 문장에 따로 적힌 다른 인물과 구별해 주어를 정하면 나머지와 같은 인물이 정해진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              18,
+              19
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: 19번 문장이 관심 대상을 his brother Felix 로 따로 적으므로 주어 (c)는 18번 문장의 Sean 이다. 오른쪽: 9번 문장에서 다른 아이들(the others)과 따로 불리는 (b) She 는 8번 문장 주어 Sally 다. 두 선지 모두 같은 문장에 따로 적힌 다른 인물과 구별해 주어를 정한다."
+        }
+      ],
+      "shared_conditions": [
+        "같은 문장에 따로 적힌 다른 인물이 누구인지 확인한다",
+        "그 인물과 구별해 주어를 정하면 가리키는 인물이 정해진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 형 Felix 가, 오른쪽은 다른 아이들이 구별 대상이다. 이 비교는 같은 문장의 다른 인물과 주어를 가르는 판정만 다룬다."
+    },
+    {
+      "pair_id": "2014A#44~2021#44",
+      "status": "not_applicable",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#44",
+        "units_hash": "cba903058b214f97",
+        "inquiry_hash": "b5bf8bf0c1a239ee"
+      },
+      "right": {
+        "id": "2021#44",
+        "units_hash": "483ba8d92d2f0e78",
+        "inquiry_hash": "3db757e72a8025e5"
+      },
+      "focus": "같은 문장 안에 따로 적힌 다른 인물과 구별해 주어를 정하면 나머지와 같은 인물이 정해진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              9,
+              10
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              18,
+              19
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽: 10번 문장 but 이 화자 I 와 (d) she 의 주어를 갈라 she 는 9번 문장에서 케이크를 꾸민 할머니다. 오른쪽: 19번 문장이 관심 대상을 Felix 로 따로 적으므로 주어 (c)는 18번 문장의 Sean 이다. 두 선지 모두 같은 문장 안의 다른 인물과 구별해 주어를 정한다."
+        }
+      ],
+      "shared_conditions": [
+        "같은 문장에 따로 적힌 다른 인물이 누구인지 확인한다",
+        "그 인물과 구별해 주어를 정하면 가리키는 인물이 정해진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 but 이 주어를 가르고, 오른쪽은 관심 대상을 따로 적어 가른다. 이 비교는 같은 문장의 다른 인물과 주어를 가르는 판정만 다룬다.",
+      "reason": "왼쪽 10번 문장 I had only taught her … but (d) she 는 같은 문장에 적힌 her(할머니)와 같은 인물이고 주어 I 는 1인칭이라 후보가 아니다. 「같은 문장에 따로 적힌 다른 인물과 구별해 주어를 정한다」는 조건이 왼쪽에서는 반대로 작동하고, 오른쪽은 his brother Felix 와 구별해 Sean 을 정하므로 같은 규칙이 아니다."
+    }
+  ]
+}

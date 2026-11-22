@@ -1,0 +1,113 @@
+{
+  "reviewer": "rv-v3p-46",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2014A#27~2023#29",
+      "verdict": "pass",
+      "content_hash": "1fc56c60827cdbb7",
+      "codes": [],
+      "why": "두 대응 모두 같은 규칙(that+완전절, 명사 뒤 수동 과거분사)이 원문 밑줄에서 그대로 확인된다. 참↔참이지만 규칙 단위로 학습자가 같은 판정 절차를 볼 수 있다"
+    },
+    {
+      "pair_id": "2014A#27~M2306#29",
+      "verdict": "pass",
+      "content_hash": "f5e6ebbcce39e53a",
+      "codes": [],
+      "why": "supplied(수동)·governing(능동)은 같은 판정 규칙(명사와의 능동·수동 관계), make 원형·enable to 는 「앞 동사가 목적격보어를 정한다」는 같은 규칙이며 방향 차이를 limitation 이 밝힌다"
+    },
+    {
+      "pair_id": "2014A#32~2025#25",
+      "verdict": "pass",
+      "content_hash": "f12bc709d9a3a0a4",
+      "codes": [],
+      "why": "두 부분 비교 진술·전체 최대 진술 대응이 판독값과 맞고 같은 확인 절차다"
+    },
+    {
+      "pair_id": "2014A#32~M2306#25",
+      "verdict": "revise",
+      "content_hash": "ab0ea748b0d0c869",
+      "codes": [
+        "P1"
+      ],
+      "why": "대응이 「선지 수치가 판독값과 그대로 같다」뿐이다. 범위·평균 진술(왼쪽 ①)과 두 해 순위·값(오른쪽 ②)은 확인할 조건이 달라 같은 설계를 보여 주지 않는다 — 같은 진술 구조(예: 두 시점 순위 변화)를 가진 선지끼리 다시 짝짓거나 not_applicable 로 바꾼다"
+    },
+    {
+      "pair_id": "2014A#45~2025#45",
+      "verdict": "pass",
+      "content_hash": "2b0e9a8327685927",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2014A#45~2026#45",
+      "verdict": "pass",
+      "content_hash": "ddb407d09df54e60",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2014B#27~2015#28",
+      "verdict": "pass",
+      "content_hash": "6ca02df31ede6c88",
+      "codes": [],
+      "why": "두 정답이 모두 주어 뒤 정동사 자리의 -ing 형으로, 원문 4·5번 문장에서 정동사 부재가 확인된다. same_structure 정확"
+    },
+    {
+      "pair_id": "2014B#27~M2509#29",
+      "verdict": "pass",
+      "content_hash": "bda71472b5acb012",
+      "codes": [],
+      "why": "built·employed 는 명사 뒤 수동 과거분사, uncontrollably·evenly 는 동사·분사를 꾸미는 부사로 각각 같은 규칙이다"
+    },
+    {
+      "pair_id": "2014B#29~2021#25",
+      "verdict": "pass",
+      "content_hash": "6a31b67282f911f2",
+      "codes": [],
+      "why": "최대 진술·순위 진술 대응이 판독값과 맞고 같은 확인 절차다"
+    },
+    {
+      "pair_id": "2014B#29~M2306#25",
+      "verdict": "pass",
+      "content_hash": "e5193a870206f20f",
+      "codes": [],
+      "why": "순위 진술끼리의 대응이며 한 계열 순위 대 두 해 순위 유지라는 차이를 limitation 이 밝힌다. 왼쪽 ③의 앞 절(최고 참여율)은 대응 밖이라는 점만 메모"
+    },
+    {
+      "pair_id": "2014B#45~2017#45",
+      "verdict": "pass",
+      "content_hash": "097967e6526df00a",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2014B#45~2022#45",
+      "verdict": "pass",
+      "content_hash": "e8534d0fb373c146",
+      "codes": [],
+      "why": "noticed→「알아차리지 못했다」, Surprised→「놀라지 않았다」 모두 원문 긍정 서술을 부정으로 뒤집은 정답이라 같은 변형이다"
+    },
+    {
+      "pair_id": "2015#25~2024#25",
+      "verdict": "pass",
+      "content_hash": "47bf518131b032b6",
+      "codes": [],
+      "why": "두 대응 모두 모든 해·항목에 걸린 전칭·최대 진술로 같은 확인 절차다"
+    },
+    {
+      "pair_id": "2014A#32~2015#25",
+      "verdict": "pass",
+      "content_hash": "54c29d12031cfdcc",
+      "codes": [],
+      "why": "최대 진술 대응은 맞고, 예외를 둔 증가 진술 대 예외 없는 증가 진술의 차이를 limitation 이 밝힌다"
+    },
+    {
+      "pair_id": "2015#28~M2209#29",
+      "verdict": "pass",
+      "content_hash": "fa3707d3d2e2895a",
+      "codes": [],
+      "why": "삽입구를 걷어 낸 핵심 단수 주어(This, commonality)와 단수 동사 대응이 원문과 맞다"
+    }
+  ]
+}

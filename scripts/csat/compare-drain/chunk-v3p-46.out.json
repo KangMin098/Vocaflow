@@ -1,0 +1,627 @@
+{
+  "chunk": "v3p-46",
+  "writer_run": "wr-v3p-46",
+  "pairs": [
+    {
+      "pair_id": "2014A#27~2023#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#27",
+        "units_hash": "2a69be161185e9d6",
+        "inquiry_hash": "8d0c3faccd1b44a3"
+      },
+      "right": {
+        "id": "2023#29",
+        "units_hash": "026b6ce005f0553e",
+        "inquiry_hash": "9c0735be63f2ff93"
+      },
+      "focus": "밑줄 자리의 문법 요소가 그 자리의 조건을 갖추면 정상 형태이고, 두 문항에서 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 ② that 과 오른쪽 ① that 은 모두 뒤에 주어·동사를 갖춘 완전한 절이 와서 접속사 that 이 맞다"
+        },
+        {
+          "left": {
+            "sentences": [
+              1
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 ① supplied 와 오른쪽 ③ associated 는 모두 앞 명사를 뒤에서 꾸미는 수동 과거분사로 맞다"
+        }
+      ],
+      "shared_conditions": [
+        "접속사 that 은 뒤 절이 완전할 때 맞다",
+        "명사를 뒤에서 꾸미는 과거분사는 그 명사가 동작을 당하는 쪽일 때 맞다"
+      ],
+      "decisive_differences": [],
+      "limitation": "정상 형태 선지끼리의 대응이다. 두 문항의 정답(stop to operate, themselves)은 서로 다른 규칙으로 가려지며 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014A#27~M2306#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#27",
+        "units_hash": "2a69be161185e9d6",
+        "inquiry_hash": "8d0c3faccd1b44a3"
+      },
+      "right": {
+        "id": "M2306#29",
+        "units_hash": "dbc07d56843f5405",
+        "inquiry_hash": "6d3df8fbff96a033"
+      },
+      "focus": "동사가 뒤따르는 형태를 정하는 자리(수식 분사, 사역·허용 동사 뒤 보어)는 그 동사의 요구와 맞으면 정상이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 supplied 와 오른쪽 governing 은 모두 앞 명사를 뒤에서 꾸미는 분사로, 명사와의 능동·수동 관계에 맞는 형태다"
+        },
+        {
+          "left": {
+            "sentences": [
+              8
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 make us pay 의 원형부정사와 오른쪽 enable species to survive 의 to부정사는 각각 앞 동사가 요구하는 목적격보어 형태와 맞다"
+        }
+      ],
+      "shared_conditions": [
+        "분사는 꾸미는 명사와의 능동·수동 관계로 판정한다",
+        "목적격보어 형태는 앞 동사(make·enable)가 정한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽 분사는 수동, 오른쪽은 능동이라 방향이 다르다. 두 문항의 정답은 서로 다른 규칙(stop 뒤 형태, 관계대명사)이라 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014A#32~2025#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#32",
+        "units_hash": "bc437ae79fd60393",
+        "inquiry_hash": "f89f9f4a5791b90b"
+      },
+      "right": {
+        "id": "2025#25",
+        "units_hash": "bf34fae9538050a7",
+        "inquiry_hash": "b665daff66fed7e3"
+      },
+      "focus": "두 부분을 대조해 말한 진술은 각 부분을 도표 값에 따로 대 보아 둘 다 맞을 때 참이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 「최고 참여율 그러나 시간은 두 번째로 적음」과 오른쪽 「2020년보다 낮고 2022년보다 높음」은 모두 두 부분 비교가 값과 맞는다"
+        },
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 「다른 어느 집단보다 많다」와 오른쪽 「세 해 모두 가장 높다」는 모두 비교 대상 전체에 걸린 최대 진술이 값과 맞는다"
+        }
+      ],
+      "shared_conditions": [
+        "한 문장 안의 비교가 둘이면 둘 모두를 값에 대어야 한다",
+        "최대 진술은 비교 대상 전체의 값과 대어 본다"
+      ],
+      "decisive_differences": [],
+      "limitation": "값은 입력 분석의 판독값에 기댄다. 정답 선지(같은 시간 주장, 세 해 모두 20% 미만)는 서로 다른 오류 방식이라 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014A#32~M2306#25",
+      "status": "not_applicable",
+      "reason": "남은 대응이 선지 수치가 표·도표 판독값과 그대로 같다는 것뿐이다. 왼쪽 범위·평균 진술과 오른쪽 두 해 값 진술은 확인할 조건이 달라 같은 설계를 보여 주지 않는다."
+    },
+    {
+      "pair_id": "2014A#45~2025#45",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(할머니 이야기 방향 뒤집기, 혼자서와 함께 치환)"
+    },
+    {
+      "pair_id": "2014A#45~2026#45",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(이야기 방향 뒤집기, 처음 반응 뒤집기)"
+    },
+    {
+      "pair_id": "2014B#27~2015#28",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#27",
+        "units_hash": "e325a93b5fe77d93",
+        "inquiry_hash": "4df6e9ff0dd2bf85"
+      },
+      "right": {
+        "id": "2015#28",
+        "units_hash": "65d791cf77710ac3",
+        "inquiry_hash": "af6080ea23703830"
+      },
+      "focus": "주어 뒤 자리에 -ing 형이 와서 정동사가 없는 문장은 틀린 형태이며, 두 문항에서 같은 방식으로 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 sending out 과 오른쪽 meaning 은 모두 관계절·부사절을 빼면 주어 뒤에 정동사가 없어, sends·meant 같은 정동사여야 한다"
+        }
+      ],
+      "shared_conditions": [
+        "주절 주어 뒤 밑줄이 -ing 형이면 문장에 정동사가 있는지 확인한다",
+        "정동사가 없으면 정동사 형태로 고쳐야 한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 단수 주어에 맞춘 현재형, 오른쪽은 과거형으로 고친다는 시제 차이가 있다. 동사 형태 자리만 다룬다."
+    },
+    {
+      "pair_id": "2014B#27~M2509#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#27",
+        "units_hash": "e325a93b5fe77d93",
+        "inquiry_hash": "4df6e9ff0dd2bf85"
+      },
+      "right": {
+        "id": "M2509#29",
+        "units_hash": "a6b560dfa6de3bec",
+        "inquiry_hash": "21d29a64c4e83c82"
+      },
+      "focus": "밑줄이 앞 명사를 꾸미는 과거분사이거나 부사가 동사·분사를 꾸미면 정상 형태다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              10
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 built into life 와 오른쪽 employed in industry 는 모두 앞 명사를 뒤에서 꾸미는 수동 과거분사로 맞다"
+        },
+        {
+          "left": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 uncontrollably 와 오른쪽 evenly 는 모두 동사·분사를 꾸미는 부사 형태로 맞다"
+        }
+      ],
+      "shared_conditions": [
+        "명사 뒤 과거분사는 그 명사가 동작을 당하는 쪽일 때 맞다",
+        "동사·분사를 꾸미는 자리는 부사 형태가 맞다"
+      ],
+      "decisive_differences": [],
+      "limitation": "정상 형태 선지끼리의 대응이다. 두 문항의 정답(sending out, whose)은 서로 다른 규칙이라 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#29~2021#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#29",
+        "units_hash": "bc437ae79fd60393",
+        "inquiry_hash": "22e9f298981f3bf5"
+      },
+      "right": {
+        "id": "2021#25",
+        "units_hash": "df170c98e240927c",
+        "inquiry_hash": "75fcdd4e2afc3fed"
+      },
+      "focus": "최대 진술과 순위 진술은 비교 대상 전체의 값과 대어 보면 맞는지 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 「다른 어느 집단보다 많다」와 오른쪽 「여섯 나라 중 가장 크다」는 모두 전체 값 중 최대를 가리키며 판독값과 맞는다"
+        },
+        {
+          "left": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 「두 번째로 적다」와 오른쪽 「두 번째로 크다」는 모두 순위 진술이 값 순서와 맞는다"
+        }
+      ],
+      "shared_conditions": [
+        "최대·순위 진술은 비교 대상 전체의 값을 순서대로 놓고 대어 본다"
+      ],
+      "decisive_differences": [],
+      "limitation": "값은 입력 분석의 판독값에 기댄다. 두 정답(같은 시간 주장, both 의 5.0% 미만)은 오류 방식이 달라 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#29~M2306#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#29",
+        "units_hash": "bc437ae79fd60393",
+        "inquiry_hash": "22e9f298981f3bf5"
+      },
+      "right": {
+        "id": "M2306#25",
+        "units_hash": "31955be9afeef835",
+        "inquiry_hash": "44fe638e7dbab8ac"
+      },
+      "focus": "순위 진술은 표의 순서와 대어 맞는지 가린다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              3
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 「시간이 두 번째로 적다」와 오른쪽 「1~3위 순위를 유지했다」는 모두 값의 순서에서 위치를 읽어 맞는다"
+        }
+      ],
+      "shared_conditions": [
+        "순위 진술은 값을 순서대로 놓고 위치를 대 본다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 한 계열의 순위, 오른쪽은 두 해의 순위를 비교한다. 정답 선지는 서로 다른 오류 방식이라 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#45~2017#45",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(알아차리지 못했다는 부정 뒤집기, 외면했다는 반대 행동 치환)"
+    },
+    {
+      "pair_id": "2014B#45~2022#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#45",
+        "units_hash": "ef0c6e3578282e6f",
+        "inquiry_hash": "cacd256ead2d3787"
+      },
+      "right": {
+        "id": "2022#45",
+        "units_hash": "9fed3adacfc39d43",
+        "inquiry_hash": "0ca921b95b2802f6"
+      },
+      "focus": "원문에 긍정으로 적힌 사실을 선지가 부정으로 뒤집으면 지문과 어긋난다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              25
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 「알아차리지 못했다」는 noticed 를, 오른쪽 「놀라지 않았다」는 Surprised 를 부정으로 뒤집어 원문과 반대가 된다"
+        }
+      ],
+      "shared_conditions": [
+        "원문의 긍정 서술을 부정으로 뒤집은 선지는 그 문장으로 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 문항 모두 불일치를 고르는 발문이라 뒤집은 선지가 정답이다. 이 비교는 부정 뒤집기 한 가지만 다룬다."
+    },
+    {
+      "pair_id": "2015#25~2024#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2015#25",
+        "units_hash": "91ef22caad78bbfe",
+        "inquiry_hash": "50f78d656e495221"
+      },
+      "right": {
+        "id": "2024#25",
+        "units_hash": "7a6f1308b36344f6",
+        "inquiry_hash": "b8808dc266baaa69"
+      },
+      "focus": "각 항목이나 각 해에 모두 걸린 전칭·최대 진술은 모든 해의 값에 대어 모두 성립하면 참이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 「두 해 모두 사진이 가장 높다」와 오른쪽 「세 해 모두 Ireland 가 가장 높다」는 모든 해의 값에서 최대가 성립한다"
+        },
+        {
+          "left": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 「각 항목이 모두 늘었다」와 오른쪽 「세 해 모두 30% 미만」은 모든 항목·해에 걸린 진술이 값과 맞는다"
+        }
+      ],
+      "shared_conditions": [
+        "전칭 진술은 모든 항목·해의 값에 대어 반례가 없는지 확인한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 문항의 정답은 다른 오류(세 배, 다른 나라로 옮긴 판단)라 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2014A#32~2015#25",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#32",
+        "units_hash": "bc437ae79fd60393",
+        "inquiry_hash": "f89f9f4a5791b90b"
+      },
+      "right": {
+        "id": "2015#25",
+        "units_hash": "91ef22caad78bbfe",
+        "inquiry_hash": "50f78d656e495221"
+      },
+      "focus": "각 항목에 걸린 증가·최대 진술은 모든 값에 대어 맞는지 확인한다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽 「다른 어느 집단보다 많다」와 오른쪽 「두 해 모두 사진이 가장 높다」는 모두 비교 대상 전체의 최대가 값과 맞는다"
+        },
+        {
+          "left": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 「한 집단만 빼고 늘었다」와 오른쪽 「모든 항목이 늘었다」는 모두 증가 방향이 값 순서와 맞는다"
+        }
+      ],
+      "shared_conditions": [
+        "증가·최대 진술은 모든 값의 방향과 순서에 대어 본다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽 진술은 예외를 하나 두고 오른쪽은 예외가 없다. 정답(같은 시간, 세 배)은 오류 방식이 달라 이 비교가 다루지 않는다."
+    },
+    {
+      "pair_id": "2015#28~M2209#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2015#28",
+        "units_hash": "65d791cf77710ac3",
+        "inquiry_hash": "af6080ea23703830"
+      },
+      "right": {
+        "id": "M2209#29",
+        "units_hash": "841ed4cb43a1a4df",
+        "inquiry_hash": "5835177778bf3e58"
+      },
+      "focus": "주어와 정동사의 수 일치는 주어의 핵심 명사로 판정한다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              2
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽 This 와 오른쪽 commonality 는 단수 핵심 명사이고 has helped·is 가 그에 맞는 단수 정동사다"
+        }
+      ],
+      "shared_conditions": [
+        "삽입구·수식어를 빼고 핵심 주어를 찾아 정동사의 수를 확인한다"
+      ],
+      "decisive_differences": [],
+      "limitation": "정상 형태 선지끼리의 대응이다. 두 문항의 정답(meaning, which)은 서로 다른 규칙이라 이 비교가 다루지 않는다."
+    }
+  ]
+}

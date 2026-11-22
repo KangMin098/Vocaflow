@@ -1,0 +1,111 @@
+{
+  "reviewer": "rv-v3p-53",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2018#25~M2409#26",
+      "verdict": "pass",
+      "content_hash": "d69261703cff3032",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M1809#25~M2506#26",
+      "verdict": "pass",
+      "content_hash": "c45a748273725407",
+      "codes": [],
+      "why": "same_structure: Shortly after WWII → 「이전」, after his death → 「생전」 모두 after 기준 시점을 앞쪽으로 옮긴 같은 방식의 정답이다"
+    },
+    {
+      "pair_id": "2025#26~M2506#26",
+      "verdict": "pass",
+      "content_hash": "da452a7cd469b0e4",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2014B#30~M2509#26",
+      "verdict": "pass",
+      "content_hash": "78b471c39a64faeb",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2306#26~M2509#26",
+      "verdict": "pass",
+      "content_hash": "892d7e41d9710956",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2409#26~M2606#26",
+      "verdict": "pass",
+      "content_hash": "2ea58000b3c2b1d8",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2206#26~M2606#26",
+      "verdict": "pass",
+      "content_hash": "b0ac3307caae5350",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2022#26~M2609#26",
+      "verdict": "pass",
+      "content_hash": "e8431f2481061268",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2106#26~M2609#26",
+      "verdict": "pass",
+      "content_hash": "4d02a35671cb04c9",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2021#26~M2706#26",
+      "verdict": "pass",
+      "content_hash": "cc9a3bc67cd3c6e8",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "M2109#26~M2706#26",
+      "verdict": "pass",
+      "content_hash": "3a7733d0e04ff4ef",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2014A#44~M2109#44",
+      "verdict": "pass",
+      "content_hash": "bdb0023010e8686a",
+      "codes": [],
+      "why": "same_structure: (c) she 는 같은 문장 앞 절 my mom, (d) she 는 앞 등위절 주어 Grandmother 를 받아 각각 나머지 넷과 다르다. 앞 절 안 역할 차이(목적어/주어)를 limitation 에 밝혔다"
+    },
+    {
+      "pair_id": "2014A#44~2018#44",
+      "verdict": "pass",
+      "content_hash": "3ca7b86eb07e8fe6",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞는다 — 두 정답 선지의 변형 방식이 실제로 다르고, 다른 선지들에서도 같은 방식·같은 판정 규칙의 대응을 찾을 수 없다"
+    },
+    {
+      "pair_id": "2014B#44~M2506#44",
+      "verdict": "pass",
+      "content_hash": "33f7de893e2a9fc7",
+      "codes": [],
+      "why": "same_structure: (e) He 는 22번 주어 Dad, (b) he 는 15번 주어 Jeff(16~17번은 같은 인용의 분할)를 이어 각각 중심 인물과 다르다. 문장 번호가 맞다"
+    },
+    {
+      "pair_id": "2014B#44~2017#44",
+      "verdict": "pass",
+      "content_hash": "65b71b0a11fc041b",
+      "codes": [],
+      "why": "same_structure: (e) He ← 22번 Dad, (b) His ← 7번 Keith 와 연주 행동으로 각각 나머지 밑줄과 다른 인물을 가리킨다. 근거 문장이 원문과 맞다"
+    }
+  ]
+}

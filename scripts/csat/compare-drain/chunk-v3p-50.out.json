@@ -1,0 +1,197 @@
+{
+  "chunk": "v3p-50",
+  "writer_run": "wr-v3p-50",
+  "pairs": [
+    {
+      "pair_id": "2014B#30~M2006#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(병에 걸린 시점 표지 어긋남, or 를 합친 크기로 바꿈)"
+    },
+    {
+      "pair_id": "2014B#30~2019#26",
+      "status": "not_applicable",
+      "reason": "두 정답 선지의 변형 방식이 다르다(시점 이동, 같은 이름의 다른 제목). 오른쪽 대응 선지는 원문 그대로의 참 선지라 같은 방식의 변형이 아니고, 시점 표지를 대 보는 것은 모든 일치 선지에 공통인 확인이라 판정을 가르는 단서가 아니다."
+    },
+    {
+      "pair_id": "2015#24~2017#25",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(이동 수단 값 교체, 공동 집필을 단독으로 한정)"
+    },
+    {
+      "pair_id": "2015#24~M2209#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(수단 값 교체, 긍정을 부정으로 뒤집기)"
+    },
+    {
+      "pair_id": "2016#25~M2106#26",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#25",
+        "units_hash": "d2dd10557b5f717d",
+        "inquiry_hash": "f3c6db2959fb3669"
+      },
+      "right": {
+        "id": "M2106#26",
+        "units_hash": "7e89805aad28ddcd",
+        "inquiry_hash": "6f25bbbce2a43046"
+      },
+      "focus": "원문 서술을 반대 의미의 어구로 치환한 선지는 해당 문장과 대어 보면 방향이 어긋나 불일치로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              9,
+              10
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              6,
+              7
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 「적진과 멀리 떨어진 곳」은 in the middle of the enemy's camp 를, 오른쪽 「매우 인정받았다」는 poorly received 를 각각 반대 의미 어구로 바꾼 선지다"
+        }
+      ],
+      "shared_conditions": [
+        "선지의 핵심 서술어를 원문 해당 문장의 서술어와 대어 방향이 반대인지 본다",
+        "반대 의미로 치환된 선지는 원문과 어긋나므로 불일치 선지다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 장소 관계, 오른쪽은 평가 방향이 바뀐 것이라 대조하는 어휘 종류가 다르다. 오른쪽은 6번 문장에서 책이 출판된 사실을 확인한 뒤 7번 문장의 평가와 대어 본다."
+    },
+    {
+      "pair_id": "2016#25~M2309#26",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#25",
+        "units_hash": "d2dd10557b5f717d",
+        "inquiry_hash": "f3c6db2959fb3669"
+      },
+      "right": {
+        "id": "M2309#26",
+        "units_hash": "4f38a52d40a61f30",
+        "inquiry_hash": "c4d1497933c8bdfc"
+      },
+      "focus": "원문 서술을 반대 의미의 어구로 치환한 선지는 해당 문장과 대어 보면 방향이 어긋나 불일치로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              10
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽 「적진과 멀리 떨어진 곳」은 in the middle of the enemy's camp 를, 오른쪽 「연구를 중단했다」는 continued his work 를 각각 반대 의미 어구로 바꾼 선지다"
+        }
+      ],
+      "shared_conditions": [
+        "선지의 핵심 서술어를 원문 해당 문장의 서술어와 대어 방향이 반대인지 본다",
+        "반대 의미로 치환된 선지는 원문과 어긋나므로 불일치 선지다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 위치 관계, 오른쪽은 연구의 지속 여부가 바뀐 것이다. 오른쪽은 관계절 where 안의 서술을 읽어야 하고 왼쪽은 관계절 in which 안의 서술을 읽어야 한다는 공통점이 있으나 이 비교는 반의 치환만 다룬다."
+    },
+    {
+      "pair_id": "2017#25~M2609#26",
+      "status": "not_applicable",
+      "reason": "왼쪽 ③ 「이주한 후에도 계속 만들었다」는 원문 순서를 그대로 옮긴 참 선지이고 오른쪽 ⑤는 순서를 뒤집은 선지라 같은 변형이 아니다. 왼쪽 정답(공동 집필을 단독으로 바꿈)은 순서 변형이 아니어서 짝지을 선지가 없다."
+    },
+    {
+      "pair_id": "2017#25~M2406#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(공동 집필을 단독으로 한정, 미국 이동을 프랑스 체류로 바꿈)"
+    },
+    {
+      "pair_id": "2016#25~2018#25",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(반의 어구 치환, 부정어 첨가)"
+    },
+    {
+      "pair_id": "2018#25~M1809#25",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(부정어 첨가, 시점 반의 치환)"
+    },
+    {
+      "pair_id": "2019#26~M2409#26",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2019#26",
+        "units_hash": "747657addd869483",
+        "inquiry_hash": "cde0f293fb804fb0"
+      },
+      "right": {
+        "id": "M2409#26",
+        "units_hash": "0a4a92c236c236c2",
+        "inquiry_hash": "4d01767738f7ab41"
+      },
+      "focus": "원문의 동일·지속 표현을 반대 의미 어구로 치환한 선지는 해당 문장과 대어 보면 불일치로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              9
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽 「다른 제목으로」는 of the same name 을, 오른쪽 「활동을 중단」은 continued to perform 을 각각 반대 의미 어구로 바꾼 선지다"
+        }
+      ],
+      "shared_conditions": [
+        "선지의 핵심 서술어를 원문 해당 문장의 서술어와 대어 방향이 반대인지 본다",
+        "반대 의미로 치환된 선지는 원문과 어긋나므로 불일치 선지다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 동일성(제목), 오른쪽은 활동의 지속 여부가 바뀐 것이라 대조하는 어휘 종류가 다르다. 오른쪽 선지는 「글쓰기에 매진」을 덧붙였지만 판정은 연주 중단 여부로 갈린다."
+    },
+    {
+      "pair_id": "2019#26~2026#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(동일 제목을 다른 제목으로 치환, 한 시점 표지를 두 상에 모두 묶음)"
+    },
+    {
+      "pair_id": "2020#26~2026#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(불운을 행운으로 치환, 시점 표지의 범위를 넓힘)"
+    },
+    {
+      "pair_id": "2020#26~M2006#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(불운을 행운으로 치환, or 를 합친 크기로 바꿈)"
+    },
+    {
+      "pair_id": "2020#26~2021#26",
+      "status": "not_applicable",
+      "reason": "정답 선지가 서로 다른 방식으로 바뀌어 있다(반의 어구 치환, 두 항 중 하나를 부정)"
+    }
+  ]
+}

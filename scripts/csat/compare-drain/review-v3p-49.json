@@ -1,0 +1,119 @@
+{
+  "reviewer": "rv-v3p-49",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2015#28~2020#29",
+      "verdict": "pass",
+      "content_hash": "c10da91fb628b54e",
+      "codes": [],
+      "why": "수식어를 걷어 낸 핵심 주어(This, Speculations)에 수를 맞춘 동사 대응이 원문과 맞다"
+    },
+    {
+      "pair_id": "2016#45~2020#45",
+      "verdict": "pass",
+      "content_hash": "df432a050e1c9140",
+      "codes": [],
+      "why": "이루지 못한 바람(창가)과 차 안의 생각(은퇴)을 실제 사실·발화로 옮긴 같은 변형이며 원문 32·4·13·14번 문장과 맞다"
+    },
+    {
+      "pair_id": "2020#45~M2409#45",
+      "verdict": "pass",
+      "content_hash": "745c99f08ae74caf",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2015#25~2021#25",
+      "verdict": "revise",
+      "content_hash": "81ec5ba33910c6d1",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응은 배수 진술(세 배, 한 칸 계산)과 each·both 기준값 진술(네 칸 중 한 칸 위반)로 오류 방식이 달라 「수치 기준」이라는 이름만 같다 — 첫 대응을 삭제하고 전칭 증가 대응만 남기거나 not_applicable 로 바꾼다"
+    },
+    {
+      "pair_id": "2021#25~M2209#25",
+      "verdict": "pass",
+      "content_hash": "5c0a83f2da410709",
+      "codes": [],
+      "why": "each·both 기준을 한 칸이 깨 틀리는 거짓↔거짓 대응이 정확하고 최대·최소 대응도 맞다"
+    },
+    {
+      "pair_id": "2021#29~M2509#29",
+      "verdict": "pass",
+      "content_hash": "78f1077e610de726",
+      "codes": [],
+      "why": "접속사·관계사가 요구하는 성분과 뒤 절의 실제 성분 불일치라는 같은 확인 절차이며 방향 차이를 limitation 이 밝힌다. 분사 대응도 맞다"
+    },
+    {
+      "pair_id": "2021#29~M2109#29",
+      "verdict": "pass",
+      "content_hash": "35cd2cb9db61edca",
+      "codes": [],
+      "why": "완전한 절 앞 빈자리용 what·which 오류 대응과 단수 주어 수 일치 대응이 원문과 맞다"
+    },
+    {
+      "pair_id": "2014B#45~2021#45",
+      "verdict": "pass",
+      "content_hash": "e1e2bb7cd33aae14",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2021#45~M2406#45",
+      "verdict": "revise",
+      "content_hash": "e6e3a2aa7ed621b9",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응(공부→게임, 딸기→요거트 요소 치환)은 성립한다. 둘째 대응은 원문 문장을 그대로 옮긴 참 선지끼리라 판정 조건이 없다 — 삭제한다"
+    },
+    {
+      "pair_id": "2014A#32~2022#25",
+      "verdict": "pass",
+      "content_hash": "fc6727999f363e1b",
+      "codes": [],
+      "why": "「같다·변하지 않는다」 진술이 값 차이로 틀리는 거짓↔거짓 대응과 최대 진술 대응이 판독값과 맞다"
+    },
+    {
+      "pair_id": "2022#25~2024#25",
+      "verdict": "revise",
+      "content_hash": "27b24f766e6d8d6c",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응의 오른쪽 ④는 앞 절(핀란드 감소)은 맞고 which was also true for Japan 으로 판단을 다른 나라에 옮겨 붙인 오류인데, 왼쪽 ④는 한 항목의 「불변」 주장 오류라 변형 방식이 다르다 — 첫 대응을 삭제하거나, 오른쪽 ④를 두 부분 진술 구조를 가진 왼쪽 선지와 다시 짝짓는다"
+    },
+    {
+      "pair_id": "2022#29~M2309#29",
+      "verdict": "pass",
+      "content_hash": "8969ec604bf1eb34",
+      "codes": [],
+      "why": "and·or 병렬 동사가 앞 동사 형태를 받는 같은 규칙이 원문과 맞다"
+    },
+    {
+      "pair_id": "2022#29~M2706#29",
+      "verdict": "revise",
+      "content_hash": "a533615d4e453130",
+      "codes": [
+        "P1"
+      ],
+      "why": "첫 대응은 What+완전절(→That)과 선행사 뒤 what(→which)으로, what 이 틀린 조건(절 완전성 대 선행사 유무)이 서로 다르다 — 첫 대응을 삭제하고 분사구문 대응만 남기거나 같은 조건의 what 오류끼리 짝짓는다"
+    },
+    {
+      "pair_id": "2016#45~2022#45",
+      "verdict": "pass",
+      "content_hash": "490fe32f9590d1ef",
+      "codes": [],
+      "why": "not_applicable 이유가 원문과 맞다 — 두 정답 선지의 변형 방식이 실제로 다르고, 맞는 선지끼리는 원문 줄을 옮긴 것뿐이라 같은 설계로 보일 대응이 없다"
+    },
+    {
+      "pair_id": "2022#45~M2606#45",
+      "verdict": "pass",
+      "content_hash": "b6ad27ff88e987d8",
+      "codes": [],
+      "why": "not_applicable 이유가 맞다 — Surprised 의 부정 첨가와 cheap→「비싸다」 반의어 치환은 변형 방식이 다르다"
+    }
+  ]
+}

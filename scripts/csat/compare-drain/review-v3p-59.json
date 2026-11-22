@@ -1,0 +1,119 @@
+{
+  "reviewer": "rv-v3p-59",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2018#29~M2209#30",
+      "verdict": "pass",
+      "content_hash": "a4fd71a8ff7ae3b5",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2015#30~M2309#30",
+      "verdict": "pass",
+      "content_hash": "474b433de531ac0c",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2309#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "e182fc8058166022",
+      "codes": [
+        "P1"
+      ],
+      "why": "M2406#30 1번 선지의 protective 는 independent 의 반의어가 아니다(사전 지식을 「보호하는」이라는 다른 뜻의 낱말). 「한 낱말을 반의어로 치환」이라는 공통 조건과 relation 이 이 선지에 맞지 않고, 설명도 protective 가 왜 6번 문장과 어긋나는지(1번 문장: 사전 지식 의존=자율성 결여 → 경험 뒤엔 사전 지식에서 independent)를 말하지 않는다. 수정: 오른쪽을 「independent 자리에 의미가 다른 protective 를 넣어 1·6번 문장의 자율성 방향과 맞지 않는다」로 고치고 shared_conditions 의 「반의어 치환」을 「문맥 방향과 맞지 않는 낱말로 바꿈」으로 바꾸거나, 반의어 치환 쌍을 유지하려면 이 선지를 빼라"
+    },
+    {
+      "pair_id": "2019#30~M2309#30",
+      "verdict": "pass",
+      "content_hash": "023eb847ef6687c0",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2309#30~M2609#30",
+      "verdict": "pass",
+      "content_hash": "6da76ce2f39d009f",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2406#30~M2409#30",
+      "verdict": "revise",
+      "content_hash": "741501f2096a3c8b",
+      "codes": [
+        "P1"
+      ],
+      "why": "M2406#30 1번 선지의 protective 는 independent 의 반의어가 아니다(사전 지식을 「보호하는」이라는 다른 뜻의 낱말). 「한 낱말을 반의어로 치환」이라는 공통 조건과 relation 이 이 선지에 맞지 않고, 설명도 protective 가 왜 6번 문장과 어긋나는지(1번 문장: 사전 지식 의존=자율성 결여 → 경험 뒤엔 사전 지식에서 independent)를 말하지 않는다. 수정: 오른쪽을 「independent 자리에 의미가 다른 protective 를 넣어 1·6번 문장의 자율성 방향과 맞지 않는다」로 고치고 shared_conditions 의 「반의어 치환」을 「문맥 방향과 맞지 않는 낱말로 바꿈」으로 바꾸거나, 반의어 치환 쌍을 유지하려면 이 선지를 빼라"
+    },
+    {
+      "pair_id": "2015#30~M2409#30",
+      "verdict": "pass",
+      "content_hash": "ef9023f36bd796c0",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2409#30~M2609#30",
+      "verdict": "pass",
+      "content_hash": "452858ebbf4f44fe",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2019#30~M2409#30",
+      "verdict": "pass",
+      "content_hash": "aa6eba310a31d098",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2406#30~M2506#30",
+      "verdict": "revise",
+      "content_hash": "d606bef6021e458c",
+      "codes": [
+        "P1"
+      ],
+      "why": "M2406#30 1번 선지의 protective 는 independent 의 반의어가 아니다(사전 지식을 「보호하는」이라는 다른 뜻의 낱말). 「한 낱말을 반의어로 치환」이라는 공통 조건과 relation 이 이 선지에 맞지 않고, 설명도 protective 가 왜 6번 문장과 어긋나는지(1번 문장: 사전 지식 의존=자율성 결여 → 경험 뒤엔 사전 지식에서 independent)를 말하지 않는다. 수정: 오른쪽을 「independent 자리에 의미가 다른 protective 를 넣어 1·6번 문장의 자율성 방향과 맞지 않는다」로 고치고 shared_conditions 의 「반의어 치환」을 「문맥 방향과 맞지 않는 낱말로 바꿈」으로 바꾸거나, 반의어 치환 쌍을 유지하려면 이 선지를 빼라"
+    },
+    {
+      "pair_id": "2015#30~M2506#30",
+      "verdict": "pass",
+      "content_hash": "301382f07edd8cb9",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2021#30~M2506#30",
+      "verdict": "pass",
+      "content_hash": "430feefb31ca4fe6",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2006#30~M2506#30",
+      "verdict": "pass",
+      "content_hash": "3e7388968481d9ce",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2015#30~M2509#30",
+      "verdict": "pass",
+      "content_hash": "61bb41e6b2bbfa03",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2406#30~M2509#30",
+      "verdict": "revise",
+      "content_hash": "1d130b2df67fdb11",
+      "codes": [
+        "P1"
+      ],
+      "why": "M2406#30 1번 선지의 protective 는 independent 의 반의어가 아니다(사전 지식을 「보호하는」이라는 다른 뜻의 낱말). 「한 낱말을 반의어로 치환」이라는 공통 조건과 relation 이 이 선지에 맞지 않고, 설명도 protective 가 왜 6번 문장과 어긋나는지(1번 문장: 사전 지식 의존=자율성 결여 → 경험 뒤엔 사전 지식에서 independent)를 말하지 않는다. 수정: 오른쪽을 「independent 자리에 의미가 다른 protective 를 넣어 1·6번 문장의 자율성 방향과 맞지 않는다」로 고치고 shared_conditions 의 「반의어 치환」을 「문맥 방향과 맞지 않는 낱말로 바꿈」으로 바꾸거나, 반의어 치환 쌍을 유지하려면 이 선지를 빼라"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "reviewer": "rv-v3p-69",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2020#42~M2309#42",
+      "verdict": "pass",
+      "content_hash": "e9ffaaf1e7cfc43e",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#42~2022#42",
+      "verdict": "revise",
+      "content_hash": "5c5431887aaaed1c",
+      "codes": [
+        "P2"
+      ],
+      "why": "contrast 정의는 비슷한 표현·같은 단서가 한쪽에서 정답 쪽, 다른 쪽에서 오답 쪽으로 갈리는 경우다. 왼쪽 (d) Uncertainty(5~6번 minds-on 결과)와 오른쪽 (e) unorganized(2번 무작위 진열)는 단서·표현이 무관하고, 「방향 점검에서 판정이 갈린다」는 임의의 오답·정답 밑줄 짝에 성립한다. 수정안: 같은 단서를 공유하는 짝으로 바꾸거나 not_applicable"
+    },
+    {
+      "pair_id": "2020#44~M2506#44",
+      "verdict": "revise",
+      "content_hash": "d442287a02bf81d7",
+      "codes": [
+        "P3"
+      ],
+      "why": "공통 조건 「대명사 바로 앞 문장의 주어를 잇는다」가 두 문항 원문과 맞지 않는다. 2020#44 (d) They 의 바로 앞 문장은 22~23번 표지판(Rocks Are Slippery)으로 주어가 복수 Rocks 라, 이 조건대로 읽으면 오답이 된다 — 실제 근거는 21번 Marie and Nina 와 25번 except them 이다. M2506#44 (c) he 의 바로 앞 20번 문장 주어도 His confidence 다. 수정안: 공통 조건을 「사이에 낀 표지·비인칭 주어를 건너 앞서 세운 인물 주어를 잇는다」로 고치고 limitation 에 바로 앞 문장이 아니라는 점을 적는다"
+    },
+    {
+      "pair_id": "2014B#44~2020#44",
+      "verdict": "revise",
+      "content_hash": "7a10e07a541e982c",
+      "codes": [
+        "P3"
+      ],
+      "why": "공통 조건 「대명사 바로 앞 문장의 주어를 잇는다」가 오른쪽 원문과 맞지 않는다. 2020#44 (d) They 의 바로 앞은 22~23번 표지판 문장으로 주어가 복수 Rocks 라 이 조건대로면 They=Rocks 가 된다 — 실제 근거는 21번 Marie and Nina 와 25번 except them 이다. 왼쪽 2014B#44 (c) He 는 15번 주절 주어를 바로 잇는다. 수정안: 공통 조건을 「사이에 낀 비인칭 문장을 건너 앞서 세운 인물 주어를 잇는다」로 고치고 limitation 에 오른쪽은 바로 앞 문장이 아님을 적는다"
+    },
+    {
+      "pair_id": "2017#44~2020#44",
+      "verdict": "pass",
+      "content_hash": "a3231bcc9e9bc155",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#44~M2109#44",
+      "verdict": "revise",
+      "content_hash": "15eb9d2e75eaf05b",
+      "codes": [
+        "P3"
+      ],
+      "why": "공통 조건 「대명사 바로 앞 문장의 주어를 잇는다」가 왼쪽 원문과 맞지 않는다. 2020#44 (d) They 의 바로 앞은 22~23번 표지판(Rocks Are Slippery)으로 주어가 복수 Rocks 다 — 이 조건대로면 They 를 바위로 읽게 된다. 실제 근거는 21번 Marie and Nina 와 25번 except them 이다. 오른쪽 M2109#44 (a) She 는 6번 주어 Sally 를 바로 잇는다. 수정안: 공통 조건·limitation 을 바로 앞 문장이 아닌 경우를 포함하도록 고친다"
+    },
+    {
+      "pair_id": "2021#42~2025#42",
+      "verdict": "pass",
+      "content_hash": "cad2bf8bd92e171b",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#42~M2409#42",
+      "verdict": "pass",
+      "content_hash": "2fcdbe9920eea565",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#42~2026#42",
+      "verdict": "pass",
+      "content_hash": "4722f49fc6bce326",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#42~M2406#42",
+      "verdict": "pass",
+      "content_hash": "504f2a443e5bbce5",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014B#44~2021#44",
+      "verdict": "pass",
+      "content_hash": "309f61a18bcd02bd",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2017#44~2021#44",
+      "verdict": "pass",
+      "content_hash": "431dad674558fca7",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#44~M2109#44",
+      "verdict": "pass",
+      "content_hash": "e12909fc24b83ae6",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014A#44~2021#44",
+      "verdict": "revise",
+      "content_hash": "28263e0c7b441fa1",
+      "codes": [
+        "P3"
+      ],
+      "why": "왼쪽 2014A#44 10번 I had only taught her …, but (d) she had written 에서 같은 문장에 따로 적힌 다른 인물은 I 와 her(할머니)인데, (d) she 는 바로 그 her 와 같은 인물이다. 「같은 문장에 따로 적힌 다른 인물과 구별해 주어를 정한다」는 공통 조건이 왼쪽에서는 오히려 반대로 작동하고(I 는 1인칭이라 후보가 아님), 오른쪽 2021#44 19번은 his brother Felix 와 구별해 Sean 을 정한다. 수정안: 왼쪽을 다른 선지로 바꾸거나 not_applicable"
+    }
+  ]
+}
