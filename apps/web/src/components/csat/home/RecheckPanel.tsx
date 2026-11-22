@@ -1,6 +1,7 @@
 // apps/web/src/components/csat/home/RecheckPanel.tsx
 //
 // 「오늘 다시 볼 것 N」(B4) — 기출분석 첫 화면 맨 위. 목록 · 순서는 서버가 계산한다(lib/csat/recheck/due.ts).
+// 링크는 같은 유형의 다른 문항(?phase=delayed&src=원 문항) — 없으면 링크 없이 안내만.
 // 맞음/틀림 흐름은 점 줄 — 색만으로 말하지 않게 점 안에 ○ · ✕ 와 읽기용 낱말을 둔다.
 import Link from 'next/link'
 
@@ -25,13 +26,23 @@ export function RecheckPanel({ due, trail, typeNames }: { due: RecheckDue[]; tra
         <ol className={t.list}>
           {due.map((d, i) => (
             <li key={d.itemRef} className={t.row} data-first={i === 0}>
-              <Link className={t.link} href={d.href} data-testid="recheck-item">
-                <span className={t.kind}>{typeNames[d.typeId] ?? '기출'}</span>
-                <span className={`${t.title} break-keep`}>
-                  {d.itemRef.replace('#', ' ')}번 <span className={t.sub}>· {REASON[d.reason]}</span>
-                </span>
-                <span className={t.arrow} aria-hidden="true">→</span>
-              </Link>
+              {d.href ? (
+                <Link className={t.link} href={d.href} data-testid="recheck-item">
+                  <span className={t.kind}>{typeNames[d.typeId] ?? '기출'}</span>
+                  <span className={`${t.title} break-keep`}>
+                    {d.itemRef.replace('#', ' ')}번 <span className={t.sub}>· {REASON[d.reason]}</span>
+                  </span>
+                  <span className={t.arrow} aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                // 같은 유형의 다른 문항이 없으면 원 문항 재풀이로 보내지 않는다 — 링크 없이 까닭만
+                <p className={t.link} data-testid="recheck-item-none">
+                  <span className={t.kind}>{typeNames[d.typeId] ?? '기출'}</span>
+                  <span className={`${t.title} break-keep`}>
+                    {d.itemRef.replace('#', ' ')}번 <span className={t.sub}>· 같은 유형 문항이 아직 없어요</span>
+                  </span>
+                </p>
+              )}
             </li>
           ))}
         </ol>

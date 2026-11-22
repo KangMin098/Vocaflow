@@ -49,7 +49,46 @@ describe('recheckToday', () => {
     ]
     const due = recheckToday(xs, (r) => types[r], NOW)
     expect(due.map((d) => d.itemRef)).toEqual(['X#1', 'X#3', 'X#2'])
-    expect(due[0].href).toBe('/csat/item/X-1?phase=delayed')
+    // 후보 문항이 없으면 원 문항 재풀이 링크를 만들지 않는다
+    expect(due.every((d) => d.href === null)).toBe(true)
+  })
+})
+
+describe('recheckToday — 재확인 문항 고르기', () => {
+  const NOW2 = new Date('2026-11-22T09:00:00Z')
+  const types: Record<string, string> = {
+    '2025#31': 'T1', '2024#31': 'T1', '2023#31': 'T1', '2022#31': 'T1', 'H2405G3#31': 'T1',
+    '2025#20': 'T2', '2024#20': 'T2',
+    '2025#35': 'T3',
+  }
+  const pool = Object.keys(types)
+  const typeOf = (r: string) => types[r]
+
+  it('같은 유형의 다른 평가원 문항 · src 는 원 문항 · 학평 제외 · 아직 판단 안 한 것 우선 · 겹치지 않게', () => {
+    const xs = [
+      a('2025#31', 'practice', false, '2026-11-01T00:00:00Z'),
+      a('2024#31', 'practice', false, '2026-11-02T00:00:00Z'),
+      a('2022#31', 'practice', true, '2026-11-01T00:00:00Z', { evidenceMatch: true }),
+    ]
+    const due = recheckToday(xs, typeOf, NOW2, pool)
+    const byRef = Object.fromEntries(due.map((d) => [d.itemRef, d.href]))
+    // 판단 안 한 T1 평가원 문항은 2023#31 하나 → 가장 오래 밀린 2025#31 이 먼저 받는다
+    expect(byRef['2025#31']).toBe('/csat/item/2023-31?phase=delayed&src=2025-31')
+    // 다음은 이미 판단한 문항으로 물러난다(원 문항 · 학평 H2405 아님)
+    expect(byRef['2024#31']).toMatch(/^\/csat\/item\/20(22|25)-31\?phase=delayed&src=2024-31$/)
+    for (const h of Object.values(byRef)) expect(h).not.toContain('H2405')
+  })
+
+  it('결정적 — 같은 입력이면 같은 링크', () => {
+    const xs = [a('2025#20', 'practice', false, '2026-11-01T00:00:00Z')]
+    expect(recheckToday(xs, typeOf, NOW2, [...pool].reverse())).toEqual(recheckToday(xs, typeOf, NOW2, pool))
+    expect(recheckToday(xs, typeOf, NOW2, pool)[0].href).toBe('/csat/item/2024-20?phase=delayed&src=2025-20')
+  })
+
+  it('같은 유형의 다른 문항이 없으면 href 없음', () => {
+    const due = recheckToday([a('2025#35', 'practice', false, '2026-11-01T00:00:00Z')], typeOf, NOW2, pool)
+    expect(due).toHaveLength(1)
+    expect(due[0].href).toBeNull()
   })
 })
 
