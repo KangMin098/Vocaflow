@@ -198,8 +198,21 @@ let retries = 0
 export const PUSH_RETRY_MAX = 5
 export const pushDelay = (n: number) => 1500 * 2 ** Math.min(n, PUSH_RETRY_MAX - 1)
 
+/**
+ * 한 탭의 PUT 은 한 번에 하나(B 놓침 ⑭) — 문항 이동마다 진입 동기화 · 예약 전송 · pagehide 가 겹쳐 같은 탭의 두 PUT 이 같은 옛
+ * 행을 비교 갱신하다 한쪽이 409 로 밀려 콘솔 오류를 남겼다. 앞 전송이 끝난 뒤 보낸다 — 서버는 그때 최신 행을 다시 읽어 합친다.
+ * 다른 기기와의 진짜 충돌(409)은 아래 재전송이 조용히 처리한다(사용자에게 오류로 말하지 않는다).
+ */
+let inFlight: Promise<unknown> = Promise.resolve()
+
 /** `owner` 를 함께 보낸다 — 서버는 로그인한 계정과 다르면 403 으로 거절한다(T-0172 · 재전송 안 함) */
-async function putServer(record: DissectionRecord, owner: string | null): Promise<boolean> {
+function putServer(record: DissectionRecord, owner: string | null): Promise<boolean> {
+  const run = inFlight.then(() => putServerNow(record, owner))
+  inFlight = run.catch(() => undefined)
+  return run
+}
+
+async function putServerNow(record: DissectionRecord, owner: string | null): Promise<boolean> {
   try {
     const res = await fetch('/api/csat/state', {
       method: 'PUT',

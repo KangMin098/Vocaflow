@@ -24,6 +24,20 @@ export function CriterionCard({ criterion, kept, onKeep }: CriterionCardProps) {
   const [text, setText] = useState(criterion.statement)
   const id = useId()
   const empty = !text.trim()
+  // ⑮ 유형 공통 기준은 옅은 한 줄 — 문항별 기준(카드)과 모양을 가른다. 고쳐 쓰기 없이 그대로 담는다
+  if (criterion.source === 'type') {
+    return (
+      <section className={styles.typeLine} aria-labelledby={`${id}-label`} data-testid="criterion-card" data-source="type">
+        <p className="break-keep">
+          <span id={`${id}-label`} className={styles.typeLabel}>{criterion.label}</span> {criterion.statement}
+        </p>
+        <button type="button" className={styles.typeKeep} onClick={() => onKeep(criterion.statement)} disabled={kept} data-testid="criterion-keep">
+          {kept ? '담았어요' : '담기'}
+        </button>
+        {kept ? <Link href="/csat/criteria" className={styles.typeLink} data-testid="criterion-kept-link">내 기준 모아 보기</Link> : null}
+      </section>
+    )
+  }
   return (
     <section className={styles.card} aria-labelledby={`${id}-label`} data-testid="criterion-card" data-source={criterion.source}>
       <h3 id={`${id}-label`} className={styles.label}>{criterion.label}</h3>

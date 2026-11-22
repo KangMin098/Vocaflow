@@ -23,6 +23,12 @@ export interface PatternJudgment {
   evidenceMatch: boolean | null
 }
 
+/** 원인 짚기의 「근거 문장」 미니 문항 첫 독립 시도 — found = 정답 근거 문장을 골랐다 */
+export interface SentenceProbe {
+  itemRef: string
+  found: boolean
+}
+
 export interface PatternLink {
   itemId: string
   href: string
@@ -42,6 +48,8 @@ export interface EvidenceStat {
   rate: number | null
   /** 근거를 못 짚은 문항(다시 보기) */
   items: PatternLink[]
+  /** 판단했지만 근거 문장을 고르지 않았고 원인 짚기 근거 문항도 없는 문항 수 */
+  unpicked: number
 }
 
 export interface FamilyBar {
@@ -63,7 +71,7 @@ export interface WrongPatterns {
 
 const linkOf = (itemId: string, sessionId: string | null): PatternLink => ({ itemId, href: itemDxHref(itemId, sessionId) })
 
-export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judgments: readonly PatternJudgment[], base: string, familyName: (f: string) => string = (f) => f, typeName: (t: string) => string = (t) => t): WrongPatterns {
+export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judgments: readonly PatternJudgment[], base: string, familyName: (f: string) => string = (f) => f, typeName: (t: string) => string = (t) => t, sentenceProbes: readonly SentenceProbe[] = []): WrongPatterns {
   // ① 유형별 오답 수
   const seen = new Set<string>()
   const typeCount = new Map<string, number>()
@@ -84,14 +92,25 @@ export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judg
     .map(([typeId, wrong]) => ({ typeId, wrong, href: `${base}?tab=records&view=wrong&type=${encodeURIComponent(typeId)}` }))
     .sort((a, b) => b.wrong - a.wrong || a.typeId.localeCompare(b.typeId))
 
-  // ② 근거 문장
-  const judged = judgments.filter((j) => j.evidenceMatch !== null)
-  const missedRows = judged.filter((j) => j.evidenceMatch === false)
+  // ② 근거 문장 — 문항마다 처음 판단 하나(입력은 시각 순) · 판단의 근거 일치가 없으면 원인 짚기 근거 문항
+  const probeOf = new Map<string, boolean>()
+  for (const p of sentenceProbes) if (!probeOf.has(p.itemRef)) probeOf.set(p.itemRef, p.found)
+  const firstJudgment = new Map<string, PatternJudgment>()
+  for (const j of judgments) if (!firstJudgment.has(j.itemRef)) firstJudgment.set(j.itemRef, j)
+  const verdicts: { itemRef: string; missed: boolean }[] = []
+  let unpicked = 0
+  for (const j of firstJudgment.values()) {
+    const v = j.evidenceMatch !== null ? j.evidenceMatch : probeOf.get(j.itemRef) ?? null
+    if (v === null) unpicked++
+    else verdicts.push({ itemRef: j.itemRef, missed: !v })
+  }
+  const missedRows = verdicts.filter((v) => v.missed)
   const evidence: EvidenceStat = {
-    judged: judged.length,
+    judged: verdicts.length,
     missed: missedRows.length,
-    rate: judged.length ? missedRows.length / judged.length : null,
-    items: [...new Set(missedRows.map((j) => j.itemRef))].map((id) => linkOf(id, null)),
+    rate: verdicts.length ? missedRows.length / verdicts.length : null,
+    items: missedRows.map((v) => linkOf(v.itemRef, null)),
+    unpicked,
   }
 
   // ③ 같은 계열 재선택

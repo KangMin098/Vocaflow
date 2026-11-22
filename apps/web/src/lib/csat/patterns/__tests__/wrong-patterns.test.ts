@@ -43,4 +43,14 @@ describe('buildWrongPatterns', () => {
   it('기록이 없으면 안내', () => {
     expect(buildWrongPatterns([], [], '/b').summary).toContain('아직')
   })
+  it('판단에 근거 문장이 없으면 원인 짚기 근거 문항으로 · 둘 다 없으면 unpicked', () => {
+    const j = [
+      { itemRef: 'a#1', typeId: 'X', isCorrect: false, evidenceMatch: null },
+      { itemRef: 'a#2', typeId: 'X', isCorrect: false, evidenceMatch: null },
+      { itemRef: 'a#3', typeId: 'X', isCorrect: true, evidenceMatch: null },
+    ]
+    const q = buildWrongPatterns([], j, '/b', undefined, undefined, [{ itemRef: 'a#1', found: false }, { itemRef: 'a#2', found: true }])
+    expect(q.evidence).toMatchObject({ judged: 2, missed: 1, unpicked: 1 })
+    expect(buildWrongPatterns([], j, '/b').evidence).toMatchObject({ judged: 0, unpicked: 3, rate: null })
+  })
 })

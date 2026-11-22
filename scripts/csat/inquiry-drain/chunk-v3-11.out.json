@@ -3334,7 +3334,7 @@
     },
     {
       "id": "2018#29",
-      "analysis_version": 8,
+      "analysis_version": 11,
       "status": "ok",
       "distractors": [
         {
@@ -3391,10 +3391,10 @@
         }
       ],
       "principle": {
-        "statement": "반박 대상의 주장을 Rather incredibly 로 소개하는 문장에서는 그 주장의 낱말이 필자 논지와 반대 방향이어야 하므로, 필자 쪽 결론(지식이 사라진다)과 같은 낱말이 놓이면 어색하다",
+        "statement": "Rather incredibly 로 소개된 상대 주장은 On the contrary 이후 필자의 반박이 정면으로 부정하는 내용이어야 하므로, 인용된 주장 속 밑줄 낱말은 주장과 반박이 같은 쟁점에서 맞붙도록 주장의 방향을 정해야 한다",
         "when_applies": [
           "필자가 인용한 상대 주장을 On the contrary 로 반박하는 구조",
-          "인용된 주장 속 결과 낱말(found)이 반박의 핵심인 경우"
+          "인용된 주장 안의 밑줄 낱말이 그 주장의 성립 여부·방향을 정하는 경우"
         ],
         "when_not": [
           "인용 문장이 필자 자신의 견해를 지지하는 근거로 쓰인 경우",
@@ -3408,7 +3408,7 @@
           "polarity": "negative",
           "conditions": [
             "3번 문장의 논지(시간 요인 때문에 이윤 추구와 지식 탐구는 공존 불가)와 각 낱말이 맞는지 본다",
-            "②는 5번 On the contrary 가 반박하는 4번 주장의 내용이 무엇이어야 하는지로 판단한다"
+            "모든 밑줄 자리에서 낱말이 그 문장의 인용·반박·귀결 연결과 같은 방향인지 같은 기준으로 확인한다"
           ],
           "reading_scope": "3~7번 문장"
         },
@@ -3459,6 +3459,18 @@
             "scope": {
               "kind": "quantity",
               "note": "more than 이 10년을 넘는 기간"
+            }
+          },
+          {
+            "id": "m7",
+            "sentences": [
+              6
+            ],
+            "expression": "without which they would never have learned the true nature of the site",
+            "meaning_ko": "그 언어들을 배우지 않았다면 유적의 실체를 결코 알지 못했을 것이다 — 언어 학습이 해석의 필수 조건",
+            "scope": {
+              "kind": "condition",
+              "note": "without which 가 앞의 언어 학습을 해석의 필수 조건으로 고정한다"
             }
           },
           {
@@ -3543,7 +3555,7 @@
               6
             ],
             "meaning_ids": [
-              "m4"
+              "m7"
             ]
           },
           {
@@ -3585,7 +3597,7 @@
               ]
             }
           ],
-          "limitation": "실제 출제 과정은 확인할 수 없다. ②의 적절한 낱말은 lost 로 보았고, 발문이 원문에서 끝(「적절하지 않은 것은?」)이 잘려 있지만 판단에는 영향이 없다."
+          "limitation": "실제 출제 과정은 확인할 수 없다. ②의 적절한 낱말은 lost 로 보았다."
         }
       }
     },

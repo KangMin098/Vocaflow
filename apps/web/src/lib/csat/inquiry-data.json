@@ -34589,7 +34589,7 @@
    }
   },
   "2018#29": {
-   "analysis_version": 8,
+   "analysis_version": 11,
    "review": "verified",
    "distractors": [
     {
@@ -34646,10 +34646,10 @@
     }
    ],
    "principle": {
-    "statement": "반박 대상의 주장을 Rather incredibly 로 소개하는 문장에서는 그 주장의 낱말이 필자 논지와 반대 방향이어야 하므로, 필자 쪽 결론(지식이 사라진다)과 같은 낱말이 놓이면 어색하다",
+    "statement": "Rather incredibly 로 소개된 상대 주장은 On the contrary 이후 필자의 반박이 정면으로 부정하는 내용이어야 하므로, 인용된 주장 속 밑줄 낱말은 주장과 반박이 같은 쟁점에서 맞붙도록 주장의 방향을 정해야 한다",
     "when_applies": [
      "필자가 인용한 상대 주장을 On the contrary 로 반박하는 구조",
-     "인용된 주장 속 결과 낱말(found)이 반박의 핵심인 경우"
+     "인용된 주장 안의 밑줄 낱말이 그 주장의 성립 여부·방향을 정하는 경우"
     ],
     "when_not": [
      "인용 문장이 필자 자신의 견해를 지지하는 근거로 쓰인 경우",
@@ -34664,7 +34664,7 @@
      "polarity": "negative",
      "conditions": [
       "3번 문장의 논지(시간 요인 때문에 이윤 추구와 지식 탐구는 공존 불가)와 각 낱말이 맞는지 본다",
-      "②는 5번 On the contrary 가 반박하는 4번 주장의 내용이 무엇이어야 하는지로 판단한다"
+      "모든 밑줄 자리에서 낱말이 그 문장의 인용·반박·귀결 연결과 같은 방향인지 같은 기준으로 확인한다"
      ],
      "reading_scope": "3~7번 문장"
     },
@@ -34715,6 +34715,18 @@
       "scope": {
        "kind": "quantity",
        "note": "more than 이 10년을 넘는 기간"
+      }
+     },
+     {
+      "id": "m7",
+      "sentences": [
+       6
+      ],
+      "expression": "without which they would never have learned the true nature of the site",
+      "meaning_ko": "그 언어들을 배우지 않았다면 유적의 실체를 결코 알지 못했을 것이다 — 언어 학습이 해석의 필수 조건",
+      "scope": {
+       "kind": "condition",
+       "note": "without which 가 앞의 언어 학습을 해석의 필수 조건으로 고정한다"
       }
      },
      {
@@ -34799,7 +34811,7 @@
        6
       ],
       "meaning_ids": [
-       "m4"
+       "m7"
       ]
      },
      {
@@ -34841,7 +34853,7 @@
        ]
       }
      ],
-     "limitation": "실제 출제 과정은 확인할 수 없다. ②의 적절한 낱말은 lost 로 보았고, 발문이 원문에서 끝(「적절하지 않은 것은?」)이 잘려 있지만 판단에는 영향이 없다."
+     "limitation": "실제 출제 과정은 확인할 수 없다. ②의 적절한 낱말은 lost 로 보았다."
     }
    }
   },
@@ -61319,7 +61331,7 @@
    }
   },
   "2022#20": {
-   "analysis_version": 5,
+   "analysis_version": 6,
    "review": "verified",
    "distractors": [
     {
@@ -61400,7 +61412,7 @@
     }
    ],
    "principle": {
-    "statement": "주장은 흔한 실수(1번 문장)를 바로잡는 대안 문장이 정하며, 선지는 그 대안의 대상(소셜 미디어)과 기준(사업 목표)을 함께 담아야 한다",
+    "statement": "주장은 흔한 실수(1번 문장)를 바로잡는 not A but B 문장의 B 자리가 정하며, 부정된 A 쪽 처방이나 술어가 다른 곁가지 문장은 주장이 되지 않는다",
     "when_applies": [
      "지문이 흔한 오류를 먼저 들고 not A but B 로 대안을 제시하는 경우",
      "선지들이 지문 핵심어를 하나씩만 가져가는 경우"
@@ -61418,7 +61430,7 @@
      "polarity": "positive",
      "conditions": [
       "2번 문장 begins not with ~ but with 이 소셜 미디어 프로그램의 출발점을 무엇으로 정하는지 본다",
-      "선지의 주체(기업)와 근거(사업 목표)가 그 문장과 맞아야 한다"
+      "모든 선지에 대해 그 선지가 말하는 주체와 근거가 2번 문장의 출발점 지정과 같은 자리에 놓이는지 똑같이 대조한다"
      ],
      "reading_scope": "1~2번 문장과 5~6번 문장"
     },
@@ -81320,7 +81332,7 @@
    }
   },
   "2025#20": {
-   "analysis_version": 4,
+   "analysis_version": 5,
    "review": "verified",
    "distractors": [
     {
@@ -81423,7 +81435,7 @@
      "polarity": "positive",
      "conditions": [
       "1~3번 문장의 통념과 4번 문장의 반박(we are too easily ignoring)을 구별한다",
-      "5번 문장 Rather 뒤의 처방(학습 성과와 연결된 게임 개발)이 주장이다"
+      "통념·양보(1~4번 문장)와 전환 뒤 처방(5번 문장 Rather 이후)을 갈라, 모든 선지를 어느 쪽 문장과 짝지어지는지로 똑같이 분류한다"
      ],
      "reading_scope": "1~6번 문장"
     },
@@ -88154,7 +88166,7 @@
    }
   },
   "2026#20": {
-   "analysis_version": 4,
+   "analysis_version": 5,
    "review": "verified",
    "distractors": [
     {
@@ -88251,11 +88263,11 @@
      "requested": "필자가 당위로 주장하는 바(무엇을 · 누구의 것을 · 어디서 해야 하는가)를 고른다",
      "polarity": "positive",
      "conditions": [
-      "당위 문장(5번 문장 must be recognized)을 찾는다",
-      "그 주어 Their 가 가리키는 대상이 현대 작사가임을 1~2번 문장에서 확정한다",
-      "비교 대상(셰익스피어)이나 작사가가 이미 해 온 일의 서술을 처방으로 바꾼 선지를 거른다"
+      "당위 표현이 있는 문장을 찾는다",
+      "그 주어 Their 가 지시하는 대상을 1~2번 문장에서 확정한다",
+      "비교·배경으로 끌어온 대상의 서술과 당위가 걸린 대상의 서술을 구별해 모든 선지에 같은 기준을 적용한다"
      ],
-     "reading_scope": "1~2번 문장과 5번 문장(3~4번 문장은 수단 확인)"
+     "reading_scope": "1~5번 문장 전체(주어의 지시 대상과 당위 표현을 함께 확인)"
     },
     "meanings": [
      {
@@ -132645,7 +132657,7 @@
    }
   },
   "M2209#30": {
-   "analysis_version": 4,
+   "analysis_version": 6,
    "review": "verified",
    "distractors": [
     {
@@ -132704,8 +132716,8 @@
    "principle": {
     "statement": "밑줄 낱말 바로 뒤 since 이유절이 결과의 방향을 정하면, 낱말은 그 이유절과 같은 방향이어야 한다",
     "when_applies": [
-     "5번 문장처럼 공급이 수요를 넘었다는 이유절이 기회의 상실 쪽을 가리키는 경우",
-     "앞 문장(3·4번)이 저장 불가를 대조로 이미 세워 둔 경우"
+     "since 이유절이 앞서 밝힌 상황을 근거로 뒤 귀결의 방향을 정하는 경우",
+     "앞 문장들이 이미 제약이나 대조를 세워 두어 낱말이 그 흐름과 이어져야 하는 경우"
     ],
     "when_not": [
      "이유절 없이 낱말이 관용 비유로 쓰인 경우 — 문단 전체의 흐름으로 판단해야 한다"
@@ -132719,7 +132731,7 @@
      "polarity": "negative",
      "conditions": [
       "각 낱말이 앞뒤 문장의 논리(파생 수요·저장 불가·초과 공급)와 맞는지 본다",
-      "5번 문장은 since 절의 이유와 귀결이 맞아야 한다"
+      "모든 밑줄 자리에서 낱말이 그 문장의 이유·귀결 연결과 같은 방향인지 같은 기준으로 확인한다"
      ],
      "reading_scope": "1~6번 문장"
     },
@@ -132757,7 +132769,7 @@
       "meaning_ko": "팔리지 않은 좌석은 나중에 추가 용량으로 되살릴 수 없다",
       "scope": {
        "kind": "negation",
-       "note": "cannot 이 되살림을 부정해 기회가 사라짐을 뜻한다"
+       "note": "cannot 이 되살림을 부정해 팔리지 않은 좌석은 되살릴 수 없다는 뜻이다"
       }
      },
      {
@@ -168490,7 +168502,7 @@
    }
   },
   "M2506#30": {
-   "analysis_version": 8,
+   "analysis_version": 10,
    "review": "verified",
    "distractors": [
     {
@@ -168545,7 +168557,7 @@
      "polarity": "negative",
      "conditions": [
       "양보(This is not to say)·대조(but instead·Alternatively) 표지가 정한 방향을 확인한다",
-      "7번 문장이 5~6번 문장의 요약으로 같은 방향인지 확인한다"
+      "모든 밑줄 자리에서 낱말이 같은 단락의 앞뒤 요약·부연 문장과 같은 방향인지 같은 기준으로 확인한다"
      ],
      "reading_scope": "1~8번 문장 전체"
     },
@@ -179851,7 +179863,7 @@
    }
   },
   "M2606#20": {
-   "analysis_version": 4,
+   "analysis_version": 5,
    "review": "verified",
    "distractors": [
     {
@@ -179932,7 +179944,7 @@
     }
    ],
    "principle": {
-    "statement": "주장은 then 으로 앞 근거를 받는 마지막 처방 문장(일어나지 않을 일에 대한 걱정을 멈추라)이 정하고, To some extent 양보와 예시는 주장이 되지 않는다",
+    "statement": "주장은 then 으로 앞 근거를 받는 마지막 처방 문장이 정하고, To some extent 양보와 예시는 주장이 되지 않는다",
     "when_applies": [
      "양보(To some extent) → however → 근거 → then 처방 순의 논설인 경우",
      "예시가 처방과 다른 해결책(연습·계획)을 떠올리게 하는 상황인 경우"
@@ -179949,10 +179961,10 @@
      "requested": "필자가 글에서 주장하는 바(당위)를 고른다",
      "polarity": "positive",
      "conditions": [
-      "8번 문장의 처방(stop worrying)과 그 대상(겪지 않을 수 있는 일)을 담아야 한다",
+      "모든 선지를 마지막 then 처방 문장(8번)이 요구하는 행동과 그 행동의 대상에 똑같이 대조한다",
       "4번 문장의 양보와 5번 문장 however 이후의 주장을 구별한다"
      ],
-     "reading_scope": "4~8번 문장"
+     "reading_scope": "3~8번 문장"
     },
     "meanings": [
      {

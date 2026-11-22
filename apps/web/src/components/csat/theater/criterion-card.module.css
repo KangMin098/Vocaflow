@@ -18,3 +18,11 @@
 .note a { color: var(--t1); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 .note a:focus-visible { outline: 2px solid var(--t1); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { .keep { transition: background var(--dur-fast, 150ms) var(--ease, ease); } }
+/* ⑮ 유형 공통 기준 — 카드가 아니라 옅은 한 줄 */
+.typeLine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 10px; padding: 4px 0; border-top: 1px dashed var(--bd); font-size: 12.5px; color: var(--t2); }
+.typeLine p { flex: 1 1 240px; margin: 0; }
+.typeLabel { font-weight: 600; color: var(--t2); }
+.typeKeep { min-height: 44px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; color: var(--t2); text-decoration: underline; text-underline-offset: 3px; }
+.typeKeep:disabled { text-decoration: none; color: var(--t3); }
+.typeLink { display: inline-flex; align-items: center; min-height: 44px; font-size: 12.5px; color: var(--t2); text-decoration: underline; }
+.typeKeep:focus-visible, .typeLink:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }

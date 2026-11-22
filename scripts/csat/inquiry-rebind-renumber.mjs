@@ -33,7 +33,7 @@ const TARGETS = {
   '2023#30': [5, 6], 'M2106#33': [4, 5], 'M2109#30': [4, 5], 'M2109#40': [4, 5],
 }
 // --fix: 사실 오류 정정 판본 중 독립 재검수(rv-fix-20261114 · 새 해시에 묶인 판정)를 통과한 문항 — 승계 판정을 쓰지 않는다
-const FIX = ['--fix', '--fix2', '--fix3', '--fix4', '--fix5'].some((f) => process.argv.includes(f))
+const FIX = ['--fix', '--fix2', '--fix3', '--fix4', '--fix5', '--fix6', '--fix7'].some((f) => process.argv.includes(f))
 if (FIX) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { 'M2306#34': [4, 5], 'M2506#34': [5, 6] }) }
 // --revert: 발행을 되돌린 판본의 결속을 직전 판본 번호로 되돌린다(옛 해시의 기존 독립 판정이 다시 맞는다 · 판정 파일을 쓰지 않는다)
 const REVERT = process.argv.includes('--revert') || process.argv.includes('--revert2')
@@ -51,6 +51,10 @@ if (process.argv.includes('--revert2')) { for (const k of Object.keys(TARGETS)) 
 if (process.argv.includes('--fix4')) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2020#42': [5, 8], '2025#42': [5, 6], 'M2706#29': [5, 6], '2020#30': [8, 9], '2026#30': [8, 9] }) }
 // --fix5: 풀이 단계 2차 고침 판본 2건 — 탐구 자료 독립 판정 review-rv-leakfix2-20261114.json
 if (process.argv.includes('--fix5')) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2025#30': [6, 8], '2023#30': [6, 8] }) }
+// --fix6: A4 정답 누출 고침 판본 3건(leak-fix-2 · AI 3명 pass 후 2026-11-22 발행) — 탐구 자료 독립 판정 review-rv-leakfix3-20261122.json
+if (process.argv.includes('--fix6')) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2018#29': [8, 11], 'M2209#30': [4, 6], 'M2506#30': [8, 10] }) }
+// --fix7: A3 실측 — gold-fix-j01(2026-11-12) 발행 뒤 결속이 안 올라간 20번 4건 — 탐구 자료 독립 판정 review-rv-goldfix-20261122.json
+if (process.argv.includes('--fix7')) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2022#20': [5, 6], '2025#20': [4, 5], '2026#20': [4, 5], 'M2606#20': [4, 5] }) }
 // --insert: 삽입 유형 번호 칸 정정 5건(번호만 바뀜 → 승계) — 승계 판정은 review-rv-insert-renumber-20261115.json
 const INSERT = process.argv.includes('--insert')
 if (INSERT) { for (const k of Object.keys(TARGETS)) delete TARGETS[k]; Object.assign(TARGETS, { '2019#38': [4, 5], '2019#39': [4, 5], 'M2006#39': [4, 5], 'M2109#39': [3, 4], 'M2409#38': [3, 4] }) }

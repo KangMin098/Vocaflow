@@ -1,0 +1,11 @@
+/* apps/web/src/components/csat/theater/loop-next-bar.module.css — 한 바퀴 다음 행동 붙박이(3차 ⑨): 판 아래 같은 자리에 단추 하나 */
+.bar { position: sticky; bottom: 0; z-index: 2; display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; padding: 12px 0; border-top: 1px solid var(--bd); background: var(--bg); }
+.primary, .quiet { min-height: 44px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; word-break: keep-all; }
+.primary { border: 1px solid var(--t1); background: var(--t1); color: var(--bg); }
+.quiet { border: 1px solid var(--bd); background: transparent; color: var(--t2); }
+.primary:focus-visible, .quiet:focus-visible { outline: 2px solid var(--t1); outline-offset: 3px; }
+.empty { margin: 0; font-size: 14px; line-height: 1.7; color: var(--t2); }
+.after { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.after a, .after button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--bd); border-radius: 8px; background: transparent; color: var(--t1); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+.after a:focus-visible, .after button:focus-visible { outline: 2px solid var(--t1); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .primary, .quiet { transition: background var(--dur-fast, 150ms) var(--ease, ease); } }

@@ -1363,7 +1363,7 @@
     },
     {
       "id": "2018#29",
-      "analysis_version": 8,
+      "analysis_version": 11,
       "status": "ok",
       "distractors": [
         {
@@ -1420,10 +1420,10 @@
         }
       ],
       "principle": {
-        "statement": "반박 대상의 주장을 Rather incredibly 로 소개하는 문장에서는 그 주장의 낱말이 필자 논지와 반대 방향이어야 하므로, 필자 쪽 결론(지식이 사라진다)과 같은 낱말이 놓이면 어색하다",
+        "statement": "Rather incredibly 로 소개된 상대 주장은 On the contrary 이후 필자의 반박이 정면으로 부정하는 내용이어야 하므로, 인용된 주장 속 밑줄 낱말은 주장과 반박이 같은 쟁점에서 맞붙도록 주장의 방향을 정해야 한다",
         "when_applies": [
           "필자가 인용한 상대 주장을 On the contrary 로 반박하는 구조",
-          "인용된 주장 속 결과 낱말(found)이 반박의 핵심인 경우"
+          "인용된 주장 안의 밑줄 낱말이 그 주장의 성립 여부·방향을 정하는 경우"
         ],
         "when_not": [
           "인용 문장이 필자 자신의 견해를 지지하는 근거로 쓰인 경우",

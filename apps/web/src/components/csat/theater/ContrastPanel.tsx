@@ -8,6 +8,7 @@
 // 선택률 숫자는 없다. 「많이 고른 선지」 라는 말과 번호뿐이다(COMMON §6).
 
 import Link from 'next/link'
+import { useId, useState } from 'react'
 
 import type { ContrastBlock, ContrastOrder } from '@/lib/csat/attempts/contrast-order'
 import type { Criterion } from '@/lib/csat/attempts/criterion'
@@ -15,6 +16,7 @@ import type { MapPlacement } from '@/lib/csat/passage-map-model'
 import { CIRCLED, type TheaterBlock } from '@/lib/csat/theater'
 
 import styles from './theater.module.css'
+import gistStyles from './contrast-gist.module.css'
 
 export interface ContrastOutcome {
   isCorrect: boolean
@@ -33,6 +35,32 @@ const HEAD: Record<ContrastBlock['kind'], string> = {
 /** 분석 글에 남은 마크다운 굵게 표시(`**…**`)는 기호만 걷어 낸다 — 글자는 그대로 */
 const plain = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '$1')
 
+/** 첫 문장 하나와 나머지 — 「끌린 까닭」 등을 굵은 한 문장으로 먼저 보이고 나머지는 「자세히」 로 접는다(3차 ⑧) */
+export function splitGist(t: string): { head: string; rest: string } {
+  const m = /^(.+?[.!?。])(\s+)(\S[\s\S]*)$/.exec(t.trim())
+  return m ? { head: m[1], rest: m[3] } : { head: t.trim(), rest: '' }
+}
+
+function Gist({ label, text, part }: { label: string; text: string | null; part: string }) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const { head, rest } = splitGist(text ?? '아직 없음')
+  return (
+    <div className={gistStyles.gist} data-part={part}>
+      <b className={styles.contrastLabel}>{label}</b>
+      <p className={`${gistStyles.head} break-keep`}>{head}</p>
+      {rest ? (
+        <>
+          <button type="button" className={gistStyles.more} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)} data-testid={`gist-more-${part}`}>
+            {open ? '접기' : '자세히'}
+          </button>
+          <p id={id} className={`${gistStyles.rest} break-keep`} hidden={!open}>{rest}</p>
+        </>
+      ) : null}
+    </div>
+  )
+}
+
 const sentenceText = (xs: number[]) => (xs.length ? `${xs.map((n) => n + 1).join(' · ')}번째 문장` : null)
 
 export function ContrastPanel({
@@ -46,7 +74,10 @@ export function ContrastPanel({
   onFoldedOpen,
   v2 = false,
   sentenceCount = 0,
+  onPaper = false,
 }: {
+  /** 지문이 열려 있어 정답 근거 · 끌린 구절을 지문 위에 그린다(3차 ⑦) — 자리 띠를 빼고, 선지를 누르면 지문의 그 자리가 깜빡인다 */
+  onPaper?: boolean
   /** CSAT_ANALYSIS_V2 — 내 선택 ↔ 정답 한눈 견줌 · 많이 고른 선지도 접음 · 근거 자리 띠 */
   v2?: boolean
   /** 지문 문장 수(근거 자리 띠의 칸 수) — 0 이면 띠를 그리지 않는다 */
@@ -151,21 +182,28 @@ export function ContrastPanel({
           </h3>
           {role === 'mine' ? (
             <>
-              <p className="break-keep" data-part="tempting"><b className={styles.contrastLabel}>끌린 까닭</b>{firstOf(n, 'tempting') ?? '아직 없음'}</p>
-              <p className="break-keep" data-part="reject"><b className={styles.contrastLabel}>걸러내는 법</b>{firstOf(n, 'reject') ?? '아직 없음'}</p>
+              {/* ⑮ 끌린 까닭이 없는 유형(어휘 · 어법 등)이나 자료가 빠진 칸은 빈 칸을 보이지 않는다 */}
+              {firstOf(n, 'tempting') ? <Gist label="끌린 까닭" text={firstOf(n, 'tempting')} part="tempting" /> : null}
+              {firstOf(n, 'reject') ? <Gist label="걸러내는 법" text={firstOf(n, 'reject')} part="reject" /> : null}
             </>
           ) : (
-            <p className="break-keep" data-part="answer"><b className={styles.contrastLabel}>정답인 까닭</b>{answerText ? plain(answerText) : '이 문항은 정답 근거 설명이 아직 없어요.'}</p>
+            <Gist label="정답인 까닭" text={answerText ? plain(answerText) : '이 문항은 정답 근거 설명이 아직 없어요.'} part="answer" />
           )}
-          <button type="button" className={styles.contrastPick} aria-pressed={on} disabled={!can} onClick={() => onPick(on ? null : n)} data-testid={`contrast-pick-${n}`}>
-            {!can ? '지문에서 자리를 찾지 못한 선지예요' : on ? '왼쪽에 비추는 중 — 끄기' : '왼쪽에서 이 선지의 자리 보기'}
-          </button>
+          {onPaper ? (
+            <button type="button" className={styles.contrastPick} disabled={!can} onClick={() => onPick(n)} data-testid={`contrast-pick-${n}`}>
+              {!can ? '지문에서 자리를 찾지 못한 선지예요' : '지문에서 이 자리 보기'}
+            </button>
+          ) : (
+            <button type="button" className={styles.contrastPick} aria-pressed={on} disabled={!can} onClick={() => onPick(on ? null : n)} data-testid={`contrast-pick-${n}`}>
+              {!can ? '지문에서 자리를 찾지 못한 선지예요' : on ? '왼쪽에 비추는 중 — 끄기' : '왼쪽에서 이 선지의 자리 보기'}
+            </button>
+          )}
         </article>
       )
     }
     return (
       <div className={styles.contrast} data-testid="contrast-panel" data-v2="true" data-case={outcome ? (outcome.isCorrect ? 'correct' : 'wrong') : 'skipped'}>
-        {sentenceCount > 0 ? (
+        {sentenceCount > 0 && !onPaper ? (
           <figure className={styles.evidenceStrip} data-testid="contrast-strip">
             <ol aria-label="지문의 문장 자리">
               {Array.from({ length: sentenceCount }, (_, i) => {

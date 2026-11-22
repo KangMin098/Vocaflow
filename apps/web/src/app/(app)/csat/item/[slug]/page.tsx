@@ -36,7 +36,7 @@ import { lectureMeta, lectureOutline, loadLecture } from '@/lib/csat/lecture/sto
 import { pickNextItem } from '@/lib/csat/next-item'
 import { loadSessionCatalog, type LearnerCatalog } from '@/lib/csat/session/catalog'
 import { examOrder } from '@/lib/csat/session/model'
-import { isKiceExam } from '@/lib/csat/exam-id'
+import { examIdOf, isKiceExam } from '@/lib/csat/exam-id'
 import { itemRevealDecision } from '@/lib/csat/embargo-gate'
 import { loadTheaterAnswer } from '@/lib/csat/judgment-reveal'
 import { loadItemPrinciple } from '@/lib/knowledge/product-server'
@@ -123,7 +123,8 @@ export default async function CsatItemTheaterPage({
   // 검증된 「직접 정답 공개」 경계(없거나 대본이 바뀌었으면 verified=false — 「정답 직전까지」 경로를 내주지 않는다)
   const disclosure = lectureDisclosure(item.id, loadLecture(item.id))
 
-  const nextPick = pickNextItem(siblings, item.id, () => true)
+  // 「같은 유형 다음 문항」 — V2 경로는 평가원(수능 · 모평) 문항만 잇는다(학평 제외 · 3차 ⑨). 화면의 다시 고르기(AnalysisTheater nextLive)도 같은 규칙
+  const nextPick = pickNextItem(process.env.CSAT_ANALYSIS_V2 === '1' ? siblings.filter((s) => isKiceExam(examIdOf(s.id))) : siblings, item.id, () => true)
   // v3.1 원문 이해 교수 설명 — 로더가 결속을 확인하고 단위 ↔ 선지 연결(bridges)을 뺀 첫 응답용 projection 을 준다
   const msHit = { view: loaded.meaningSupport }
   const msParams = msHit.view
