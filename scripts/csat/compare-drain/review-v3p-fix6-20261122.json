@@ -1,0 +1,186 @@
+{
+  "reviewer": "rv-v3p-fix6-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2022#36~M2006#36",
+      "verdict": "pass",
+      "content_hash": "d3ac13f5191cfe70",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#37~2022#36",
+      "verdict": "pass",
+      "content_hash": "1a6ea33c47a30482",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2016#35~2023#37",
+      "verdict": "pass",
+      "content_hash": "e669e8fcc4f9cd9b",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2023#37~M2406#37",
+      "verdict": "revise",
+      "content_hash": "71a9fd0a8ecaabad",
+      "codes": [
+        "P3"
+      ],
+      "why": "오른쪽 relation 의 「1번은 중립적 정의라 뒤집을 부정적 느낌이 없다」는 원문과 어긋난다 — 1번에 caused by embarrassment and self-consciousness 가 있어 However 가 1번 뒤에서도 읽힌다. 수정안: However 가 뒤집는 것은 (B) 5~6번이 쌓은 「남이 속을 들여다보는 듯한 노출감 · 사라지고 싶은 마음」이고 (C) 7번 while we sometimes want to disappear 가 그것을 되받는다는 점을 근거로 쓰되, 1번에도 당혹이 언급됨을 limitation 에 밝히거나, 이 대응이 약하면 not_applicable 로 돌린다"
+    },
+    {
+      "pair_id": "2024#37~M2609#37",
+      "verdict": "pass",
+      "content_hash": "ffd15c22ea97784f",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2017#37~2024#37",
+      "verdict": "pass",
+      "content_hash": "9c48713b921d1320",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#37~2026#36",
+      "verdict": "pass",
+      "content_hash": "d82625145a0d9eba",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#37~2026#37",
+      "verdict": "pass",
+      "content_hash": "e7798eb4e695eacf",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2109#37~M2209#36",
+      "verdict": "pass",
+      "content_hash": "414303c03cba6007",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2017#36~M2209#36",
+      "verdict": "pass",
+      "content_hash": "b2c26f0e6ad984cb",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2209#36~M2609#37",
+      "verdict": "pass",
+      "content_hash": "2ef94dcb44ac552f",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2106#36~M2306#37",
+      "verdict": "revise",
+      "content_hash": "e842522912d4c3b4",
+      "codes": [
+        "P1"
+      ],
+      "why": "오른쪽 ③ (B)(C)(A)에서 (C) 9번 Actually 는 (B) 7~8번의 나쁜 사례 뒤에서도 「실은 이 경향을 이롭게 쓸 수 있다」로 자연스럽게 읽혀, Actually 만으로는 배열이 지워지지 않는다. 실제로 ③을 지우는 것은 (C) 뒤에 오는 (A)의 3~5번(quit 권고 · Although this is true · 예외 선언)이 이미 이로운 활용을 말한 (C) 뒤에서 거꾸로 된다는 점이다. 왼쪽 Thus(결론이 근거보다 앞섬)와 같은 종류의 연결사 대응이 성립하지 않으므로 오른쪽 근거를 바꾸거나 not_applicable"
+    },
+    {
+      "pair_id": "2016#35~M2306#37",
+      "verdict": "revise",
+      "content_hash": "63829e2c3739ea84",
+      "codes": [
+        "P1"
+      ],
+      "why": "오른쪽 ③의 Actually 근거가 성립하지 않는다 — (B) 7~8번 폐해 사례 바로 뒤에서 Actually 가 반대 방향 전환으로 그대로 읽힌다. 왼쪽 But(2번 Sure 양보와 떨어짐)과 같은 방식의 「반대 방향 연결사의 앞 짝 부재」가 오른쪽에는 없다. ③은 (A)가 (C) 뒤로 밀려 Although this is true · 예외 선언이 이로운 활용 뒤에 오는 순서 문제로 지워지므로 대응을 다시 찾거나 not_applicable"
+    },
+    {
+      "pair_id": "2016#36~M2309#36",
+      "verdict": "pass",
+      "content_hash": "8ad2fa4ac9f64b4c",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2109#37~M2309#36",
+      "verdict": "pass",
+      "content_hash": "d8d48c76ebcd6bd3",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2006#36~M2406#36",
+      "verdict": "pass",
+      "content_hash": "b6ca223409e4930e",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2006#36~M2409#37",
+      "verdict": "pass",
+      "content_hash": "913e7a6dbda6ffaa",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2306#36~M2409#37",
+      "verdict": "pass",
+      "content_hash": "41afb1a92685be12",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2209#37~M2506#37",
+      "verdict": "revise",
+      "content_hash": "b1c16934e9d524da",
+      "codes": [
+        "P1"
+      ],
+      "why": "limitation 이 스스로 밝히듯 왼쪽 ①은 They(1번 social robots 로 받을 수 있음)가 아니라 (B) 정의를 전제하는 내용 때문에, 오른쪽 ①은 Their 의 선행사 부재(지시어) 때문에 지워진다 — 지우는 단서의 종류가 달라 같은 대응이 아니다. 같은 종류(지시어↔지시어)의 짝을 찾지 못하면 not_applicable 로 돌린다"
+    },
+    {
+      "pair_id": "M2406#37~M2609#36",
+      "verdict": "revise",
+      "content_hash": "d463062fabb35904",
+      "codes": [
+        "P1"
+      ],
+      "why": "왼쪽 ①의 Maybe 는 연결사 · 지시어가 아닌 추측 부사이고 「추측이 확정 주장보다 먼저 온다」는 순서 제약이 원문에서 배열을 지우지 못한다(Maybe 문장은 1번 뒤에서도 문법 · 담화상 성립). 오른쪽 In this way(앞 방식을 받는 지시 연결어)와 단서 종류도 다르다. 왼쪽 ①은 2번 loss of face 가 받을 사회적 실수(8번 faux pas)가 (C)에 있다는 점으로 근거를 바꾸고 그 단서 종류에 맞는 상대를 찾거나 not_applicable"
+    },
+    {
+      "pair_id": "M2406#37~M2706#37",
+      "verdict": "revise",
+      "content_hash": "f73bf7795bdab343",
+      "codes": [
+        "P1"
+      ],
+      "why": "왼쪽 Maybe 추측은 앞 내용을 이어받는 표지가 아니어서 오른쪽 By extension(앞 규정을 확장하는 연결사)과 같은 종류의 단서가 아니며, Maybe 만으로 ①이 지워지지도 않는다. 왼쪽 근거를 2번 loss of face ↔ 8번 apology for a faux pas 의 내용 연결로 바꾸면 상대와 단서 종류가 달라지므로 같은 연결사 짝을 찾거나 not_applicable"
+    },
+    {
+      "pair_id": "2020#44~M2506#44",
+      "verdict": "pass",
+      "content_hash": "56b0a2f7f4cf7f98",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014B#44~2020#44",
+      "verdict": "pass",
+      "content_hash": "882950eb52502f52",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    },
+    {
+      "pair_id": "2020#44~M2109#44",
+      "verdict": "pass",
+      "content_hash": "62f88fcd756cb073",
+      "codes": [],
+      "why": "same_structure 판정 · 대응 문장 · 선지 번호가 원문과 입력 v3 decisive 에 맞고, 두 오답이 같은 종류의 단서로 같은 방식으로 지워지며 공통 조건 · limitation 이 원문 사실과 맞는다"
+    }
+  ]
+}
