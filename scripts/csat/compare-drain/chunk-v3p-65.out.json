@@ -1,0 +1,501 @@
+{
+  "chunk": "v3p-65",
+  "writer_run": "wr-v3p-65",
+  "pairs": [
+    {
+      "pair_id": "2020#36~M2309#36",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2020#36",
+        "units_hash": "9ae0f738142ee032",
+        "inquiry_hash": "002fc3bddf8e97cb"
+      },
+      "right": {
+        "id": "M2309#36",
+        "units_hash": "ae8019ab32f65061",
+        "inquiry_hash": "7b774635742bc276"
+      },
+      "focus": "두 문항 모두 지시·연결 표현을 가진 블록이 그것이 받을 내용보다 먼저 놓인 배열이 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              4
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              9
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: (B)를 첫 자리에 둔 배열. 4번 문장의 this question 이 받을 물음은 (C)의 6번 문장에 있고 주어진 글 1번 문장은 평서문이다. 오른쪽: (B)를 첫 자리에 둔 배열. 5번 문장의 the upper gates 와 the lock 이 소개 없이 나오고 lock 의 정의는 (C)의 9번 문장에 있다. 두 배열 모두 앞쪽 블록의 표현이 받을 내용이 뒤 블록에 있어 지워진다."
+        }
+      ],
+      "shared_conditions": [
+        "배열의 앞쪽 블록에 있는 지시·연결 표현이 가리킬 앞 내용이 그보다 먼저 나와 있는지 문장으로 찾는다",
+        "가리킬 내용이 그 블록보다 뒤에 처음 나오면 그 배열은 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 this question 이 앞선 물음을 요구하고 오른쪽은 정관사 대상이 앞선 소개를 요구한다. 이 비교는 (B)를 맨 앞에 둔 같은 배열만 다룬다."
+    },
+    {
+      "pair_id": "M2109#37~M2309#36",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2109#37",
+        "units_hash": "10409427313303f8",
+        "inquiry_hash": "581b8bbbbb0997cf"
+      },
+      "right": {
+        "id": "M2309#36",
+        "units_hash": "ae8019ab32f65061",
+        "inquiry_hash": "7b774635742bc276"
+      },
+      "focus": "순서·첨가를 나타내는 연결 표현이 이어받을 앞 단계가 그 자리에 없어 배열이 지워지는 같은 방식의 대응이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              10
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽: (B)(C)(A)처럼 (C)가 (B) 뒤로 가는 배열. 4번의 also 가 더할 첫 가치(기록 증거, 6번)가 also 보다 뒤에 놓인다. 오른쪽: (C)(A)(B) 배열. (A) 2번의 Then 은 앞 절차 단계를 잇는데 바로 앞이 (C) 10번의 정적인 형태 서술이라 이을 단계가 없다. 두 배열 모두 연결 표현이 이어받을 앞 항목이 그 자리에 없다."
+        }
+      ],
+      "shared_conditions": [
+        "연결 표현(also·Then)이 이어받을 앞 항목이나 앞 단계가 바로 앞에 있어야 한다",
+        "앞 항목이 뒤에 있거나 다른 성격의 문장이 끼면 배열이 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 첨가(also), 오른쪽은 절차의 시간 순서(Then)라 연결 관계가 다르다. 오른쪽 the upper gates 정관사 단서는 쓰지 않았다."
+    },
+    {
+      "pair_id": "2014A#37~M2309#36",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#37",
+        "units_hash": "343d2e27b3447247",
+        "inquiry_hash": "67925ff6123ffa2b"
+      },
+      "right": {
+        "id": "M2309#36",
+        "units_hash": "ae8019ab32f65061",
+        "inquiry_hash": "7b774635742bc276"
+      },
+      "focus": "두 문항 모두 지시·연결 표현을 가진 블록이 그것이 받을 내용보다 먼저 놓인 배열이 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              2,
+              7
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              10
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽: (C)를 주어진 글 바로 뒤에 둔 배열. 7번 문장의 He 와 it 이 받을 인물과 종이는 주어진 글에 없다. 오른쪽: (A)를 첫 자리에 둔 배열. 2번 문장의 the upper gates 는 (C)의 10번 문장 a pair of gates 로 먼저 소개돼야 한다. 두 배열 모두 앞쪽 블록의 표현이 받을 내용이 뒤 블록에 있어 지워진다."
+        }
+      ],
+      "shared_conditions": [
+        "배열의 앞쪽 블록에 있는 지시·연결 표현이 가리킬 앞 내용이 그보다 먼저 나와 있는지 문장으로 찾는다",
+        "가리킬 내용이 그 블록보다 뒤에 처음 나오면 그 배열은 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 인물·사물 대명사가 선행어를 요구하고 오른쪽은 정관사 대상이 앞선 소개를 요구한다. 이 비교는 서로 다른 블록을 앞세운 배열이며 표현이 받을 내용의 위치만 다룬다."
+    },
+    {
+      "pair_id": "M2109#37~M2309#37",
+      "status": "not_applicable",
+      "reason": "M2109#37 의 오답은 also 첨가 연결사가 받을 첫 가치의 위치로 지워지고 M2309#37 의 오답은 screwdriver 직유가 기대는 도구 비유(5번)의 순서로 지워진다. M2309#37 6번 the cultural notion 은 총칭이라 1번 Culture 로도 받을 수 있어 지시어 근거가 약하고 연결사 단서도 아니라 대응을 만들 수 없다.",
+      "left": {
+        "id": "M2109#37",
+        "units_hash": "10409427313303f8",
+        "inquiry_hash": "581b8bbbbb0997cf"
+      },
+      "right": {
+        "id": "M2309#37",
+        "units_hash": "448134fb70de5ba4",
+        "inquiry_hash": "738b383e809023b8"
+      }
+    },
+    {
+      "pair_id": "M2209#37~M2309#37",
+      "status": "not_applicable",
+      "reason": "M2209#37 의 오답은 For instance 예시 연결사가 받을 진술의 위치로 지워지고 M2309#37 의 오답은 screwdriver 직유가 기대는 도구 비유의 순서(내용 조건)로 지워져 단서 종류가 다르다. 다른 선지 조합에도 연결사끼리 겹치는 단서가 없다.",
+      "left": {
+        "id": "M2209#37",
+        "units_hash": "66b5fcfb1399fb3b",
+        "inquiry_hash": "36f9eecc22f46953"
+      },
+      "right": {
+        "id": "M2309#37",
+        "units_hash": "448134fb70de5ba4",
+        "inquiry_hash": "738b383e809023b8"
+      }
+    },
+    {
+      "pair_id": "M2306#36~M2309#37",
+      "status": "not_applicable",
+      "reason": "M2306#36 의 오답은 this prediction·the opposite 지시 표현의 선행 내용으로 지워지지만 M2309#37 의 오답은 도구 비유 순서(5번 도입 뒤 6번 screwdriver)로 지워진다. M2309#37 6번 the cultural notion 은 총칭이라 1번 Culture 로도 고정돼 지시어 근거가 약하므로 같은 종류의 단서로 대응할 수 없다.",
+      "left": {
+        "id": "M2306#36",
+        "units_hash": "d38ff6258782b177",
+        "inquiry_hash": "977136dc5741d065"
+      },
+      "right": {
+        "id": "M2309#37",
+        "units_hash": "448134fb70de5ba4",
+        "inquiry_hash": "738b383e809023b8"
+      }
+    },
+    {
+      "pair_id": "2020#37~M2309#37",
+      "status": "not_applicable",
+      "reason": "2020#37 의 오답은 This entailed 지시 표현 또는 Nor 연결사로 지워지지만 M2309#37 의 오답은 도구 비유 순서로 지워진다. M2309#37 6번 the cultural notion 은 총칭이라 지시어 근거가 약해 같은 종류의 단서로 겹치는 선지 조합이 없다.",
+      "left": {
+        "id": "2020#37",
+        "units_hash": "f1be8848fa501dfc",
+        "inquiry_hash": "0bc852d7b88dee22"
+      },
+      "right": {
+        "id": "M2309#37",
+        "units_hash": "448134fb70de5ba4",
+        "inquiry_hash": "738b383e809023b8"
+      }
+    },
+    {
+      "pair_id": "M2006#36~M2406#36",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2006#36",
+        "units_hash": "008d979772c3b7ff",
+        "inquiry_hash": "abc0420614c03347"
+      },
+      "right": {
+        "id": "M2406#36",
+        "units_hash": "c59f12e5b5e55481",
+        "inquiry_hash": "3b8056c061991e5a"
+      },
+      "focus": "지시 표현 바로 앞에 받을 내용이 아닌 문장이 서서 배열이 지워지는 같은 방식의 대응이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              4,
+              7
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽: (C)(A)(B) 배열. (B) 5번의 It 은 주어진 글의 Notation 을 받아야 하는데 바로 앞 (A) 끝 4번의 aural tradition 이 서서 It 이 그쪽을 가리키는 꼴이 된다. 오른쪽: (C)(B)(A) 배열. (B) 4번의 these computer bugs 가 받을 bug 는 (A)에서 처음 나오는데 바로 앞 (C) 7번에는 bug 가 없는 비유뿐이라 지시가 어긋난다. 두 배열 모두 지시 표현 앞에 받을 내용이 아닌 문장이 선다."
+        }
+      ],
+      "shared_conditions": [
+        "지시 표현(It·these computer bugs)이 받을 내용이 그 표현 바로 앞 자리에 와야 한다",
+        "바로 앞에 다른 내용이 서면 지시가 어긋나 배열이 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 대명사 It, 오른쪽은 지시 한정어 these 다. 왼쪽 (C) 첫 자리의 still 단서는 쓰지 않았다."
+    },
+    {
+      "pair_id": "M2109#37~M2406#36",
+      "status": "not_applicable",
+      "reason": "M2109#37 의 오답은 also 첨가 연결사가 받을 첫 가치의 위치로 지워지고 M2406#36 의 오답은 these computer bugs·all this code 지시 표현의 선행 내용으로 지워져 단서 종류가 다르다. 다른 선지 조합에도 연결사 단서가 M2406#36 에 없다.",
+      "left": {
+        "id": "M2109#37",
+        "units_hash": "10409427313303f8",
+        "inquiry_hash": "581b8bbbbb0997cf"
+      },
+      "right": {
+        "id": "M2406#36",
+        "units_hash": "c59f12e5b5e55481",
+        "inquiry_hash": "3b8056c061991e5a"
+      }
+    },
+    {
+      "pair_id": "M2406#36~M2609#37",
+      "status": "not_applicable",
+      "reason": "M2406#36 의 오답은 these computer bugs 지시 표현의 선행 내용으로 지워지고 M2609#37 의 오답은 Put simply 재진술 연결사 또는 대꾸 내용의 위치로 지워져 단서 종류가 다르다. 다른 선지 조합에도 지시어끼리 겹치는 단서가 M2609#37 에 없다.",
+      "left": {
+        "id": "M2406#36",
+        "units_hash": "c59f12e5b5e55481",
+        "inquiry_hash": "3b8056c061991e5a"
+      },
+      "right": {
+        "id": "M2609#37",
+        "units_hash": "f763060adb4b7cca",
+        "inquiry_hash": "0763d4e3820ce329"
+      }
+    },
+    {
+      "pair_id": "M2406#36~M2506#36",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2406#36",
+        "units_hash": "c59f12e5b5e55481",
+        "inquiry_hash": "3b8056c061991e5a"
+      },
+      "right": {
+        "id": "M2506#36",
+        "units_hash": "c0b06e093d1a9c2a",
+        "inquiry_hash": "e79275f4f3f3d214"
+      },
+      "focus": "두 문항 모두 지시·연결 표현을 가진 블록이 그것이 받을 내용보다 먼저 놓인 배열이 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              2,
+              4
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              6
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: (B)를 첫 자리에 둔 배열. 4번 문장의 these computer bugs 가 받을 bug 는 (A)의 2번 문장에서 처음 나온다. 오른쪽: (B)를 첫 자리에 둔 배열. 6번 문장의 the burnt areas 가 가리킬 구체적 소각 장면은 (A)에서 나오고 주어진 글 2번 문장은 관행만 말한다. 두 배열 모두 앞쪽 블록의 표현이 받을 내용이 뒤 블록에 있어 지워진다."
+        }
+      ],
+      "shared_conditions": [
+        "배열의 앞쪽 블록에 있는 지시·연결 표현이 가리킬 앞 내용이 그보다 먼저 나와 있는지 문장으로 찾는다",
+        "가리킬 내용이 그 블록보다 뒤에 처음 나오면 그 배열은 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 문항 모두 (B)를 맨 앞에 둔 배열이다. 왼쪽은 these computer bugs 가 앞선 명사를 요구하고 오른쪽은 the burnt areas 가 앞선 소각 장면을 요구한다. 이 비교는 받을 내용의 위치만 다룬다."
+    },
+    {
+      "pair_id": "M2006#36~M2409#37",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2006#36",
+        "units_hash": "008d979772c3b7ff",
+        "inquiry_hash": "abc0420614c03347"
+      },
+      "right": {
+        "id": "M2409#37",
+        "units_hash": "398ebd852e1730b5",
+        "inquiry_hash": "25439a10c5dad1ac"
+      },
+      "focus": "지시 표현이 받을 내용이 그 자리에 없어 배열이 지워지는 같은 방식의 대응이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              5
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: (C)(A)(B) 배열. (B) 5번의 It 은 주어진 글의 Notation 을 받아야 하는데 바로 앞 (A) 끝 4번의 aural tradition 이 서서 It 이 그쪽을 가리키는 꼴이 된다. 오른쪽: (B)가 첫 자리인 배열. 5번의 this area 가 받을 연구 영역이 주어진 글에 없다(2번은 정원사의 관찰). 두 배열 모두 지시 표현이 받을 내용이 그 자리에 없다."
+        }
+      ],
+      "shared_conditions": [
+        "지시 표현(It·this area)이 받을 내용이 바로 앞 자리에 있어야 한다",
+        "그 자리에 받을 내용이 없거나 다른 내용이 서면 배열이 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 앞 내용이 다른 문장으로 바뀌는 경우, 오른쪽은 앞 내용이 아예 없는 경우다. 왼쪽 (C) 첫 자리의 still 단서는 쓰지 않았다."
+    },
+    {
+      "pair_id": "2018#36~M2409#37",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2018#36",
+        "units_hash": "aaf335e0dcbe6a4a",
+        "inquiry_hash": "3c12357fe214cf57"
+      },
+      "right": {
+        "id": "M2409#37",
+        "units_hash": "398ebd852e1730b5",
+        "inquiry_hash": "25439a10c5dad1ac"
+      },
+      "focus": "두 문항 모두 (A)의 연결어가 이을 앞 내용이 뒤 블록에 있는 배열이 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              10
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              3,
+              6
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽: (A)를 첫 자리에 둔 배열. 4번 문장의 For example 이 예시할 표적화된 광고 진술은 (C)의 10번 문장에 있다. 오른쪽: (A)를 첫 자리에 둔 배열. 3번 문장의 In contrast 가 대조할 위험 감수 식물은 (B)의 6번 문장에 있다. 두 배열 모두 앞쪽 블록의 표현이 받을 내용이 뒤 블록에 있어 지워진다."
+        }
+      ],
+      "shared_conditions": [
+        "For example·In contrast 처럼 앞 진술을 전제하는 연결어의 상대가 어느 블록에 있는지 찾는다",
+        "그 상대가 (A)보다 뒤에 있는 배열은 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 문항 모두 (A)를 맨 앞에 둔 배열이다. 왼쪽은 For example 이 앞선 진술을 요구하고 오른쪽은 In contrast 가 앞선 짝을 요구한다. 이 비교는 연결어가 받을 내용의 위치만 다루며 예시와 대조의 의미 차이는 말하지 않는다."
+    },
+    {
+      "pair_id": "M2306#36~M2409#37",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2306#36",
+        "units_hash": "d38ff6258782b177",
+        "inquiry_hash": "977136dc5741d065"
+      },
+      "right": {
+        "id": "M2409#37",
+        "units_hash": "398ebd852e1730b5",
+        "inquiry_hash": "25439a10c5dad1ac"
+      },
+      "focus": "지시 표현이 받을 내용이 주어진 글에 없어 (B)를 첫 자리에 둔 배열이 지워지는 같은 방식의 대응이다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              8
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              5
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: (B)가 첫 자리인 배열. 8번의 this prediction 이 받을 예측 진술이 주어진 글(1~4번)에 없고 예측은 (C) 11번에서 처음 나온다. 오른쪽: (B)가 첫 자리인 배열. 5번의 this area 가 받을 연구 영역이 주어진 글에 없다(2번은 정원사의 관찰). 두 배열 모두 (B)의 지시 표현이 받을 내용이 주어진 글에 없다."
+        }
+      ],
+      "shared_conditions": [
+        "지시 표현(this prediction·this area)이 받을 내용이 주어진 글에 먼저 나와야 한다",
+        "받을 내용이 뒤 블록에만 있으면 배열이 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 예측 진술, 오른쪽은 연구 영역이라 받는 내용의 종류가 다르다. 이 비교는 지시 표현이 받을 내용의 위치만 다룬다."
+    },
+    {
+      "pair_id": "M2006#37~M2409#37",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2006#37",
+        "units_hash": "dce86470d39ca2a8",
+        "inquiry_hash": "db4e5215733ba429"
+      },
+      "right": {
+        "id": "M2409#37",
+        "units_hash": "398ebd852e1730b5",
+        "inquiry_hash": "25439a10c5dad1ac"
+      },
+      "focus": "두 문항 모두 지시·연결 표현을 가진 블록이 그것이 받을 내용보다 먼저 놓인 배열이 같은 방식으로 지워진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              3,
+              10
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              5
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "왼쪽: (A)를 첫 자리에 둔 배열. 3번 문장의 The blueprints 는 아직 소개되지 않은 명사를 정관사로 부르며 그 소개는 (C)의 10번 문장에 있다. 오른쪽: (B)를 첫 자리에 둔 배열. 5번 문장의 this area 가 받을 연구 영역은 주어진 글에 없다. 두 배열 모두 앞쪽 블록의 표현이 받을 내용이 뒤 블록에 있어 지워진다."
+        }
+      ],
+      "shared_conditions": [
+        "배열의 앞쪽 블록에 있는 지시·연결 표현이 가리킬 앞 내용이 그보다 먼저 나와 있는지 문장으로 찾는다",
+        "가리킬 내용이 그 블록보다 뒤에 처음 나오면 그 배열은 지워진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "왼쪽은 정관사가 앞선 소개를 요구하고 오른쪽은 this area 가 앞선 영역을 요구한다. 이 비교는 서로 다른 블록을 앞세운 배열이며 받을 내용의 위치만 다룬다."
+    }
+  ]
+}

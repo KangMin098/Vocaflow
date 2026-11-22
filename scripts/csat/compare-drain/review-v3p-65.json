@@ -1,0 +1,131 @@
+{
+  "reviewer": "rv-v3p-65",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2020#36~M2309#36",
+      "verdict": "pass",
+      "content_hash": "323cd0e88a341a61",
+      "codes": [],
+      "why": "same_structure 대응: 양쪽 오답 배열의 첫(앞쪽) 블록 지시·한정 표현이 받을 선행 내용이 뒤 블록에 있다는 주장이 원문 문장·블록·선지 번호와 맞고 단서 종류(지시 표현↔지시 표현 또는 연결사↔연결사)가 같다"
+    },
+    {
+      "pair_id": "M2109#37~M2309#36",
+      "verdict": "revise",
+      "content_hash": "9350c7a7a5f34037",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 also(첨가 연결사), 오른쪽은 정관사 the upper gates·the lock(지시). 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "2014A#37~M2309#36",
+      "verdict": "pass",
+      "content_hash": "fbd5cb6898a374f8",
+      "codes": [],
+      "why": "same_structure 대응: 양쪽 오답 배열의 첫(앞쪽) 블록 지시·한정 표현이 받을 선행 내용이 뒤 블록에 있다는 주장이 원문 문장·블록·선지 번호와 맞고 단서 종류(지시 표현↔지시 표현 또는 연결사↔연결사)가 같다"
+    },
+    {
+      "pair_id": "M2109#37~M2309#37",
+      "verdict": "revise",
+      "content_hash": "70545b95b22dcc95",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 also(첨가 연결사), 오른쪽은 screwdriver 직유가 기대는 (B) 5번 도구 비유. 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "M2209#37~M2309#37",
+      "verdict": "revise",
+      "content_hash": "4379f08b7bc887d0",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 For instance(예시 연결사), 오른쪽은 screwdriver 직유가 기대는 도구 비유(연결사 아님). 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "M2306#36~M2309#37",
+      "verdict": "revise",
+      "content_hash": "d5d3ad59b6f0f337",
+      "codes": [
+        "P1"
+      ],
+      "why": "오른쪽 M2309#37 6번 the cultural notion 은 총칭 표현으로 1번 문장 Culture 로도 고정돼 (B) 5번이 반드시 선행해야 한다는 지시 근거가 약하다. 입력 v3 decisive(c5)도 공구 비유가 (B) 5번 도구 도입보다 먼저 나온다는 비유 순서를 근거로 든다. 왼쪽 this prediction(지시)과 단서 종류가 갈린다. 수정안: not_applicable 또는 오른쪽 근거를 지시 표현으로 다시 찾기"
+    },
+    {
+      "pair_id": "2020#37~M2309#37",
+      "verdict": "revise",
+      "content_hash": "c8247e74f0848ea9",
+      "codes": [
+        "P1"
+      ],
+      "why": "왼쪽 2020#37 (C)의 the traditional view 는 주어진 글 1번 문장 Traditionally … 의 목표 서술로 이미 고정될 수 있어 (B) 4~5번만이 선행 규정이라는 주장이 성립하지 않는다. (C)를 첫 자리에서 지우는 실제 단서는 8번 문장 Nor 가 앞 부정문((A) 3번 does not allow)을 요구한다는 연결사 조건이다. 오른쪽 the cultural notion 도 총칭이라 지시 근거가 약하고 v3 decisive 는 비유 순서다. 수정안: not_applicable"
+    },
+    {
+      "pair_id": "M2006#36~M2406#36",
+      "verdict": "revise",
+      "content_hash": "a18e422eb7a91000",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 still basically aural 의 상 부사 전제, 오른쪽은 these computer bugs(지시). 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "M2109#37~M2406#36",
+      "verdict": "revise",
+      "content_hash": "3e93a098c2d8fea5",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 also(첨가 연결사), 오른쪽은 these computer bugs(지시). 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "M2406#36~M2609#37",
+      "verdict": "revise",
+      "content_hash": "29469da6b4e462d3",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 these computer bugs(지시), 오른쪽은 Put simply(재진술 연결사). 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "M2406#36~M2506#36",
+      "verdict": "pass",
+      "content_hash": "0c82e98dd1e3cb26",
+      "codes": [],
+      "why": "same_structure 대응: 양쪽 오답 배열의 첫(앞쪽) 블록 지시·한정 표현이 받을 선행 내용이 뒤 블록에 있다는 주장이 원문 문장·블록·선지 번호와 맞고 단서 종류(지시 표현↔지시 표현 또는 연결사↔연결사)가 같다"
+    },
+    {
+      "pair_id": "M2006#36~M2409#37",
+      "verdict": "revise",
+      "content_hash": "d04817b6b145c213",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 still basically aural 의 상 부사 전제, 오른쪽은 this area(지시). 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "2018#36~M2409#37",
+      "verdict": "pass",
+      "content_hash": "f7b82b646b9219b5",
+      "codes": [],
+      "why": "same_structure 대응: 양쪽 오답 배열의 첫(앞쪽) 블록 지시·한정 표현이 받을 선행 내용이 뒤 블록에 있다는 주장이 원문 문장·블록·선지 번호와 맞고 단서 종류(지시 표현↔지시 표현 또는 연결사↔연결사)가 같다"
+    },
+    {
+      "pair_id": "M2306#36~M2409#37",
+      "verdict": "revise",
+      "content_hash": "e48570829424272d",
+      "codes": [
+        "P1"
+      ],
+      "why": "단서 종류가 다르다 — 왼쪽은 단서 표현 없는 If 절 내용(단세포·다세포 짝의 어휘 도입 순서), 오른쪽은 In contrast(대조 연결사). 「지시·연결 표현이 받을 내용이 뒤 블록에 있다」로 묶었지만 같은 요구 조건이 아니다. 수정안: 같은 종류의 단서끼리 짝을 다시 고르거나 not_applicable"
+    },
+    {
+      "pair_id": "M2006#37~M2409#37",
+      "verdict": "pass",
+      "content_hash": "69f1c386ad791a4f",
+      "codes": [],
+      "why": "same_structure 대응: 양쪽 오답 배열의 첫(앞쪽) 블록 지시·한정 표현이 받을 선행 내용이 뒤 블록에 있다는 주장이 원문 문장·블록·선지 번호와 맞고 단서 종류(지시 표현↔지시 표현 또는 연결사↔연결사)가 같다"
+    }
+  ]
+}

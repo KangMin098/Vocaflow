@@ -1,0 +1,114 @@
+{
+  "reviewer": "rv-v3p-66",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "M2209#37~M2506#37",
+      "verdict": "revise",
+      "content_hash": "8e66515bdb60dfd8",
+      "codes": [
+        "P1",
+        "P3"
+      ],
+      "why": "왼쪽 M2209#37 은 주어진 글 1번 문장에 social robots(복수 명사)가 있어 (A)의 They 가 문법적으로 받을 명사가 앞에 있다. ① 이 지워지는 근거는 「받을 명사가 뒤 덩어리에만 있다」가 아니라 (A) 2번 might be motorized·3번 personal robotic assistants 가 (B) 4~5번의 정의(이동 능력 없음·사회적 존재감)를 전제한다는 내용 의존이다(v3 decisive 도 그렇게 쓴다). 오른쪽 M2506 은 1번 문장에 사람 명사가 없어 실제 선행사 부재다. 수정안: 공통 조건을 「(A)가 기대는 정의·선행사가 뒤 덩어리에 있다」로 넓히고 왼쪽 relation 을 정의 전제로 고치며, limitation 에 왼쪽은 대명사 부재가 아니라 내용 전제임을 적는다"
+    },
+    {
+      "pair_id": "2015#36~M2506#37",
+      "verdict": "pass",
+      "content_hash": "8f373dd3b1683603",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2021#36~M2506#37",
+      "verdict": "pass",
+      "content_hash": "5bd446e2b0a1189a",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2406#37~M2506#37",
+      "verdict": "pass",
+      "content_hash": "3fc0256b993fb125",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#37~M2509#36",
+      "verdict": "pass",
+      "content_hash": "f5eafebc2328a4b3",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2018#36~M2509#36",
+      "verdict": "pass",
+      "content_hash": "3c3fdc53c9b90589",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2017#37~M2509#36",
+      "verdict": "pass",
+      "content_hash": "74a24ed2563398c4",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014A#37~M2509#36",
+      "verdict": "pass",
+      "content_hash": "f32ceab9c38bf29b",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2018#37~M2509#37",
+      "verdict": "pass",
+      "content_hash": "705ac7fcdcdb07db",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2019#37~M2509#37",
+      "verdict": "pass",
+      "content_hash": "2bec42a9e9e01854",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2025#37~M2509#37",
+      "verdict": "pass",
+      "content_hash": "5f6129a5a76e8e3a",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2014A#37~M2509#37",
+      "verdict": "pass",
+      "content_hash": "fa1edc45edef6e79",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2015#36~M2606#36",
+      "verdict": "pass",
+      "content_hash": "44b4e0e81623c0a3",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "M2606#36~M2609#37",
+      "verdict": "pass",
+      "content_hash": "07aa309fde67bf14",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    },
+    {
+      "pair_id": "2015#37~M2606#36",
+      "verdict": "pass",
+      "content_hash": "8925f7c93f810f76",
+      "codes": [],
+      "why": "kind 와 대응 문장·선지 번호가 입력 v3 decisive 와 맞고, 공통 조건이 두 사례의 판정을 실제로 정하며 limitation 이 두 문항 사실과 맞는다"
+    }
+  ]
+}
