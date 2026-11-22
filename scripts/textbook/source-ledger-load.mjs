@@ -124,14 +124,17 @@ if (verify) {
 }
 
 // ── ④ 미리보기 ────────────────────────────────────────────────────────────
-const batches = L.batchBundles([...plan.insert, ...plan.fill], L.LOAD_BATCH_ROWS)
+// --batch <행>: 묶음 크기를 줄인다(기본 L.LOAD_BATCH_ROWS). 원장 지문 GIN 색인이 커져 500행 넣기가 statement timeout 에 걸릴 때(2026-11-22 · 175MB).
+const BATCH_ROWS = arg('batch') ? Number(arg('batch')) : L.LOAD_BATCH_ROWS
+if (!(Number.isInteger(BATCH_ROWS) && BATCH_ROWS >= 1 && BATCH_ROWS <= L.LOAD_BATCH_ROWS)) throw new Error(`--batch 는 1~${L.LOAD_BATCH_ROWS}`)
+const batches = L.batchBundles([...plan.insert, ...plan.fill], BATCH_ROWS)
 console.log(`넣을 글 ${plan.insert.length}편(구간 ${plan.insert.reduce((s, b) => s + b.spans.length, 0)}행${plan.withoutSpans ? ` · 구간 0개인 글 ${plan.withoutSpans}` : ''})`)
 console.log(`채움(글은 있고 구간이 빠진 글) ${plan.fill.length}편(구간 ${plan.fill.reduce((s, b) => s + b.spans.length, 0)}행)`)
 console.log(`건너뛸 글 ${plan.skipped}편${plan.skippedDifferent.length ? ` — 그 가운데 DB 의 결과 해시가 파일과 다른 글 ${plan.skippedDifferent.length}편(덮어쓰지 않는다): ${plan.skippedDifferent.slice(0, 5).join(' ')}` : ''}`)
 console.log(`거부 ${plan.rejected.length}건`)
 for (const r of plan.rejected.slice(0, 20)) console.log(`  ✗ [${r.kind}] ${r.article_id ?? '(글 id 없음)'} — ${r.reasons.slice(0, 3).join(' / ')}${r.reasons.length > 3 ? ` 외 ${r.reasons.length - 3}` : ''}`)
 if (plan.rejected.length > 20) console.log(`  … 외 ${plan.rejected.length - 20}건`)
-console.log(`쓰기 ${plan.rows.ledger + plan.rows.span}행(글 ${plan.rows.ledger} · 구간 ${plan.rows.span}) — ${batches.length}묶음(${L.LOAD_BATCH_ROWS}행 단위)`)
+console.log(`쓰기 ${plan.rows.ledger + plan.rows.span}행(글 ${plan.rows.ledger} · 구간 ${plan.rows.span}) — ${batches.length}묶음(${BATCH_ROWS}행 단위)`)
 
 if (!commit) {
   console.log('미리보기 — 쓰지 않았다(쓰려면 --commit)')
