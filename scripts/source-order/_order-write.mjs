@@ -6,6 +6,7 @@
 //                    · 직접 검토 깃발 · 본문 겹침. 여기에 주문 꼴 검사(낱말 수 · 문장 수 · 순서 설계)를 더한다.
 
 import crypto from 'node:crypto'
+import { bandGuidance } from '../source-genre/_seed-rewrite.mjs'
 
 /** 수준별 낱말 수 — e8-orders-r5.mjs WORDS 와 같은 값(order/insert · compose-unit CSAT_ITEM_WORDS 90..200 안). */
 export const LEVEL_WORDS = Object.freeze({ H1: [130, 170], H2: [150, 190], H3: [140, 168], M2: [110, 150] })
@@ -130,7 +131,8 @@ export function buildWriteChunk(req, { example = null } = {}) {
   if (!kind) throw new Error(`이 다리는 ${req.target_type} 집필 규칙이 없다(지금 ${Object.keys(WRITE_KIND).join(' · ')})`)
   const count = Number(req.count)
   if (!Number.isInteger(count) || count < 1 || count > 50) throw new Error(`count ${req.count} — 1..50 만`)
-  const rules = typeRules(kind, req.level)
+  // 유형 × 띠 집필 맞춤 표(S · WRITING_BAND_FIT) — 목표 띠 축 범위 · 올릴/내릴 축 지시를 규격에 붙인다.
+  const rules = { ...typeRules(kind, req.level), band_fit: bandGuidance(req.band, req.target_type) }
   const slots = Array.from({ length: count }, (_, i) => ({
     slot_id: `${req.group}-${String(i + 1).padStart(2, '0')}`,
     level: req.level,
