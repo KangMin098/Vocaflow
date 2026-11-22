@@ -9,6 +9,53 @@
 4. **PD 논픽션 · 에세이(1931 이전 · Wikisource)** — 표본 25: 에세이 꼴 12 · 스스로 섬 6 · 다시 씀 22(옛 문체 · 서문 · 헌사 11편 섞임) → **권고: 「각색」 길로도 비쌈 — 에세이 꼴은 「써서 채움」 이 더 싸다**.
 5. **OAPEN(CC BY 학술서)** — 라이선스 확인됨 · 이 네트워크에서 본문 403(API 거부) → 표본 0 · **권고: 다른 네트워크에서 받거나 접근 요청 — 사용자 결정 필요**. 학년 띠 안 비율은 아직 안 잼(띠 판정 별도).
 
+## 3차 — 딥서치 전체 목록 · 권리는 열 하나 (2026-11-22 19:00)
+
+> 근거: `vocaflow-csat-redesign-20261114/_f/REVIEW_SOURCE_DEEPSEARCH_20261122.md`. 권리는 거르는 기준이 아니라 열 하나다. A = CC BY · BY-SA · CC0 · PD · 미국 연방 / B = NC · ND 조건부 / C = 저작권.
+> B · C 원문은 저장소에 두지 않는다. 표본은 세션 scratchpad 의 `cand-deep/<이름>.json` 에만 있고, 저장소에는 나중에 판정 값과 주소만 남긴다.
+> 표본은 150~300낱말이고, 한 사이트에서 고정 간격으로 골라 문장 단위 원문 그대로 잘랐다. 줄바꿈 아래 「표본」 칸은 이번에 받은 수다.
+
+| 후보 | 갈래 | 권리 | 표본 | 비고 |
+|---|---|---|---|---|
+| OAPEN Library | 학술서 | A(CC BY 항목) · 책마다 | 0 | 이 IP 에서 API · PDF 403 |
+| DOAB | 학술서 색인 | 책마다 | — | 대부분 OAPEN 으로 연결됨 |
+| ANU Press (DOAB · OAPEN 아닌 출판사) | 학술서 | 미확인(책마다) | **30** | 책 HTML 장에서 받음 |
+| UCL Press | 학술서 | B(기본 CC BY-NC 권장) | 0 | 403 |
+| Open Book Publishers | 학술서 | A(CC BY 권장 · 미확인) | 0 | 429 |
+| JSTOR OA Books · Path to Open · Project MUSE Open · Luminos · punctum · MIT Press Direct OA · Bloomsbury/Springer/T&F/CUP/OUP OA | 학술서 | 책마다(B 많음) | — | 아직 시도 안 함 |
+| OpenStax 인문 · 사회 | 개론 | B(CC BY-NC-SA, 페이지 확인) | — | |
+| LibreTexts 인문 · 사회 | 개론 | 책마다(A/B) | **30** | 각 편 라이선스 아직 미확인 |
+| Pressbooks · Open Textbook Library · BCcampus | 개론 | 책마다(A/B) | **12** | 책 3권만 받힘(CC BY 1권 · CC BY-NC-SA 2권) |
+| Saylor · Open SUNY · Wikibooks | 개론 | B · A | Wikibooks 30(2차) | |
+| 상업 학술서 · 교양 논픽션(Routledge · OUP · CUP · MIT · Sage 등) | 학술서(기출 실제 출처) | C | — | 참고 · 주제 틀로만 쓴다 → 새로 집필 |
+| Internet Archive · HathiTrust · Gutenberg · Standard Ebooks · Wikisource | PD 논픽션 | A(PD) | PD 에세이 25(2차) | 각색 측정용 |
+| Aeon | 에세이 | C | **30** | |
+| Psyche | 에세이 | C | **30** | |
+| The Conversation | 해설 에세이 | B(CC BY-ND) | **30** | |
+| Knowable Magazine | 해설 | B(CC BY-ND) | 0 | 글 쪽 403 |
+| Greater Good (UC Berkeley) | 교양 해설 | C | **30** | |
+| JSTOR Daily | 교양 해설 | C | **30** | |
+| MIT Press Reader | 책 발췌 에세이 | C | 0 | 사이트맵 · 피드 403 |
+| Behavioral Scientist · Nautilus · Noema · Big Think · Quanta · Undark · Sapiens · Edge · Farnam Street · Psychology Today · HBR · Scientific American · New Scientist | 교양 에세이 | 대부분 C | — | 아직 시도 안 함 |
+| Stanford Encyclopedia of Philosophy | 개념 논증 | C | **30** | |
+| Internet Encyclopedia of Philosophy · Britannica | 개념 설명 | C | — | |
+| TED 대본 · MIT OCW · Open Yale | 구어 설명 | B(CC BY-NC(-ND/-SA)) | — | |
+| 가진 논문(PLOS 등) · S2ORC · PMC OA · CORE · DOAJ · SciELO | 논문 도입 · 논의 | A(대부분 CC BY) | — | 논문 발췌 표본은 S 가 진행 |
+| OANC · MASC | 말뭉치 | A(제한 없음) | — | |
+| BAWE · MICUSP | 학생 글 | 연구 조건 | — | 본보기로만 |
+| COCA · BNC 학술 구역 | 말뭉치 | 검색만 | — | |
+| Wikipedia · NARA · NPS | 백과 · 해설 · 실용 | A | 각 30(2차) | |
+| CommonLit · ReadWorks | 서사 · 교육용 | C/조건부 | — | |
+
+### 기출 실제 출처 분포 (공개 정리 글 기준 · 기출 원문은 검색창에 넣지 않음)
+- **출판사 · 형태**: 단행본 학술서 · 대학 교재 · 교양 논픽션의 한 문단이 주력이다. 2018년부터 5년간 31~40번 지문을 조사한 결과, 대부분 미국 대학원 수준 전공 서적과 전문 학술지에서 나왔다(임종성 교수 · 2차 자료 [tilnote](https://tilnote.io/pages/691a73a666ad82eb0edc0b2a) — 시사저널 원문은 이번에 찾지 못함).
+- **연계교재 사례**: EBS 연계교재 지문을 Google Books 로 찾은 정리 글이 있다. 예로 2025년 전공 계열 단행본 *Labwork to Leadership* 이 나오지만, 검색 후보일 뿐 확정되지 않은 항목이 많다([flowedu](https://flowedu.tistory.com/924)).
+- **분야**: 인류학 · 교육공학 · 심리학 · 유전공학 · 경제학 · 법철학(홉스 · 칸트) — 인문 · 사회 중심에 과학 · 기술이 섞인다(같은 2차 자료).
+- **수준**: 미국 대학원 전공 수준(임종성, 같은 2차 자료). 2026 수능과 2027 6월 모평에 대해서는 미국 대학 1학년 수준이며 교과서보다 최대 5학년 어렵다는 분석이 있다(사걱세 · [서울신문 2026-07-21](https://m.seoul.co.kr/news/2026/07/21/20260721500234)).
+- **한계**: 출판사별 수치 분포를 낸 공개 자료는 찾지 못했다. 위 내용은 사례와 정성 분석이다.
+
+---
+
 ## 2차 — 학술서 · 에세이 꼴 (2026-11-22, 우선순위)
 
 > 모자람의 74% 가 학술서 · 개론서 꼴 설명, 16% 가 에세이 꼴이고, 분야는 인문 · 사회가 절반을 넘는다 → 이 갈래부터 찾았다.
