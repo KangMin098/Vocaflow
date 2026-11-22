@@ -1,0 +1,115 @@
+{
+ "reviewer": "rv-v3p-73-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2022#45~M2306#45",
+   "verdict": "pass",
+   "content_hash": "4272bf6f16021396",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2017#45~M2306#45",
+   "verdict": "pass",
+   "content_hash": "c0f1d14caa76f817",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2016#45~M2309#45",
+   "verdict": "pass",
+   "content_hash": "b35342946ed11568",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2026#45~M2309#45",
+   "verdict": "pass",
+   "content_hash": "7180b607ff2baefb",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2014B#45~M2309#45",
+   "verdict": "pass",
+   "content_hash": "de83904d1e19d00c",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2018#45~M2309#45",
+   "verdict": "pass",
+   "content_hash": "c29535951d0f129b",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2022#45~M2406#45",
+   "verdict": "revise",
+   "content_hash": "23f365147f4d08d9",
+   "codes": [
+    "P1"
+   ],
+   "why": "M2406 ②의 판정 축은 부정 삽입이 아니라 품절된 대상의 교체다(7번 sold out 은 strawberry smoothie, 8번에서 yogurt smoothie 를 샀다). 「샀다 → 팔지 않았다」를 단순 부정으로 대응시킨 relation 이 원문 판정 근거와 맞지 않는다. not_applicable 로 바꾸거나, 대상 교체(어느 메뉴가 품절인가)를 결정 조건으로 적어 다시 쓴다."
+  },
+  {
+   "pair_id": "2018#45~M2406#45",
+   "verdict": "pass",
+   "content_hash": "96b7afde42a41595",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2014B#45~M2406#45",
+   "verdict": "revise",
+   "content_hash": "edabf23b1ed3fb4a",
+   "codes": [
+    "P1"
+   ],
+   "why": "M2406 ②는 품절 대상(7번 strawberry)과 구매 대상(8번 yogurt)을 바꾼 대상 혼동이 결정 근거이고, 2014B ⑤ 의 noticed → 알아차리지 못했다 같은 단순 부정 삽입이 아니다. relation 이 같은 의미 변환으로 대응하지 않으므로 not_applicable 로 바꾸거나 대상 교체를 가르는 조건으로 재작성한다."
+  },
+  {
+   "pair_id": "2026#45~M2406#45",
+   "verdict": "pass",
+   "content_hash": "bd5734609c3868c2",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2022#45~M2409#45",
+   "verdict": "pass",
+   "content_hash": "c209634891c401c9",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2026#45~M2409#45",
+   "verdict": "pass",
+   "content_hash": "5313262935586824",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "M2409#45~M2509#45",
+   "verdict": "pass",
+   "content_hash": "959bdb27c89d9c93",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2014B#45~M2506#45",
+   "verdict": "pass",
+   "content_hash": "d40a7a9cccf1096b",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2017#45~M2506#45",
+   "verdict": "pass",
+   "content_hash": "8513d4326ed7d8c9",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  }
+ ]
+}

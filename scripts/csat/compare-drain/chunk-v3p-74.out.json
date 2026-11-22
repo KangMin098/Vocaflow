@@ -1,0 +1,588 @@
+{
+  "chunk": "v3p-74",
+  "writer_run": "wr-v3p-74-20261122",
+  "pairs": [
+    {
+      "pair_id": "2020#45~M2506#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2020#45",
+        "units_hash": "09d18116577c2306",
+        "inquiry_hash": "dbe087fa21f3b291"
+      },
+      "right": {
+        "id": "M2506#45",
+        "units_hash": "57b4a037c0f192ad",
+        "inquiry_hash": "e09369fc8118c598"
+      },
+      "focus": "앞 장면의 값(생각·제안)을 뒤 장면의 결과(발화·구매)에 붙인 선지를 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              13,
+              14
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              25,
+              27,
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「그만두겠다고 말했다」는 차 안의 생각(4번 문장)을 폭포에서의 발화로, 「가리킨 색상의 옷을 샀다」는 처음 고른 옷(25번 문장)을 최종 구매(30번 문장)로 옮긴 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 이야기 앞부분에 나온 값을 뒤 장면의 행동 결과에 붙였다",
+        "뒤 장면 문장에서 실제 발화·구매 내용이 달라진 것이 확인된다"
+      ],
+      "limitation": "한쪽은 생각과 발화의 구분, 다른 쪽은 고른 물건과 산 물건의 구분이라 바뀐 값의 종류는 다르다."
+    },
+    {
+      "pair_id": "2016#45~M2506#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#45",
+        "units_hash": "9dffb550d31cb53c",
+        "inquiry_hash": "d932065a2a414ba2"
+      },
+      "right": {
+        "id": "M2506#45",
+        "units_hash": "57b4a037c0f192ad",
+        "inquiry_hash": "e09369fc8118c598"
+      },
+      "focus": "바람이나 처음 선택을 실제 결과로 서술한 선지를 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              32
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              25,
+              27,
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「창가 자리에 앉았다」는 even though 절의 이루지 못한 바람(32번 문장)을 실제 자리로, 「본인이 가리킨 색상의 옷을 구매했다」는 처음 가리킨 옷(25번 문장)을 실제 구매(27·30번 문장)로 서술한다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 원하거나 처음 고른 쪽을 실제로 이루어진 것으로 서술한다",
+        "실제 결과는 다른 절 또는 뒤 문장에 적혀 있다"
+      ],
+      "limitation": "실제 결과를 말하는 자리가 한쪽은 같은 문장의 주절, 다른 쪽은 뒤 장면의 문장이라 확인하는 위치가 다르다."
+    },
+    {
+      "pair_id": "2026#45~M2606#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2026#45",
+        "units_hash": "ac4a9343a8650153",
+        "inquiry_hash": "9bf87919d5014797"
+      },
+      "right": {
+        "id": "M2606#45",
+        "units_hash": "9ce53f9b7592e940",
+        "inquiry_hash": "6b1985436682eb04"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              26,
+              27,
+              32
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              29,
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「처음부터 환영했다」(26번 문장은 즉시 거절)와 「가격이 비싸다고 생각했다」(30번 문장은 They're really cheap)는 태도·평가의 방향이 반대로 서술된 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 시점 한정어(처음부터)가 함께 걸려 있고 다른 쪽은 평가어의 방향만 바뀌므로 확인할 단서의 수가 다르다."
+    },
+    {
+      "pair_id": "2014B#45~M2606#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#45",
+        "units_hash": "ef0c6e3578282e6f",
+        "inquiry_hash": "cacd256ead2d3787"
+      },
+      "right": {
+        "id": "M2606#45",
+        "units_hash": "9ce53f9b7592e940",
+        "inquiry_hash": "6b1985436682eb04"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              25,
+              26,
+              27,
+              28
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              29,
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「알아차리지 못했다」는 25번 문장의 noticed 를 부정으로, 「비싸다고 생각했다」는 30번 문장의 cheap 을 반대 평가로 바꾼 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 동사의 극성, 다른 쪽은 평가어의 방향이 바뀌었다."
+    },
+    {
+      "pair_id": "2018#45~M2606#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2018#45",
+        "units_hash": "651687f4c389ea1e",
+        "inquiry_hash": "c744895237937123"
+      },
+      "right": {
+        "id": "M2606#45",
+        "units_hash": "9ce53f9b7592e940",
+        "inquiry_hash": "6b1985436682eb04"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              19,
+              20
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              29,
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「출마 사실을 숨겼다」는 19·20번 문장에서 직접 알린 행동을, 「비싸다고 생각했다」는 30번 문장의 평가를 반대로 서술한 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 행동의 유무(알림 / 숨김), 다른 쪽은 평가의 방향이라 반전의 종류가 다르다."
+    },
+    {
+      "pair_id": "M2509#45~M2606#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2509#45",
+        "units_hash": "8fe5b84688a1a6ac",
+        "inquiry_hash": "b636d822fb221a34"
+      },
+      "right": {
+        "id": "M2606#45",
+        "units_hash": "9ce53f9b7592e940",
+        "inquiry_hash": "6b1985436682eb04"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              29,
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「전문가라고 말했다」는 30번 문장 I'm not a plant expert 의 부정어를 뺀 선지이고, 「비싸다고 생각했다」는 30번 문장의 cheap 을 반대 평가로 바꾼 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 부정어 제거, 다른 쪽은 평가어 반전이다."
+    },
+    {
+      "pair_id": "2016#45~M2609#45",
+      "status": "not_applicable",
+      "reason": "한쪽은 주절과 양보절의 구분(실제 자리와 바람)을, 다른 쪽은 사건의 부정 서술을 가려내는 문제라 같은 종류의 단서가 아니다."
+    },
+    {
+      "pair_id": "2022#45~M2609#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#45",
+        "units_hash": "9fed3adacfc39d43",
+        "inquiry_hash": "0ca921b95b2802f6"
+      },
+      "right": {
+        "id": "M2609#45",
+        "units_hash": "0612508de088ba30",
+        "inquiry_hash": "84ebd14acaccded6"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              8
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "「놀라지 않았다」는 9번 문장 Surprised 를, 「홈런을 치지 못했다」는 8번 문장 hit a home run 을 부정으로 바꾼 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "두 선지 모두 원문의 긍정 사건을 부정형으로 서술해 확인 단서가 같다. 정답 외 선지는 원문과 그대로 일치한다는 점도 같다."
+    },
+    {
+      "pair_id": "2026#45~M2609#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2026#45",
+        "units_hash": "ac4a9343a8650153",
+        "inquiry_hash": "9bf87919d5014797"
+      },
+      "right": {
+        "id": "M2609#45",
+        "units_hash": "0612508de088ba30",
+        "inquiry_hash": "84ebd14acaccded6"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              26,
+              27,
+              32
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              8
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "「처음부터 환영했다」는 26번 문장의 즉시 거절을, 「홈런을 치지 못했다」는 8번 문장의 홈런 사건을 부정으로 서술한 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 시점 한정어 확인이 추가로 필요하다."
+    },
+    {
+      "pair_id": "2018#45~M2609#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2018#45",
+        "units_hash": "651687f4c389ea1e",
+        "inquiry_hash": "c744895237937123"
+      },
+      "right": {
+        "id": "M2609#45",
+        "units_hash": "0612508de088ba30",
+        "inquiry_hash": "84ebd14acaccded6"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              19,
+              20
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              8
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "「출마 사실을 숨겼다」는 19·20번 문장의 직접 알림을, 「홈런을 치지 못했다」는 8번 문장의 홈런 사건을 반대로 서술한 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 인물의 행동, 다른 쪽은 사건의 발생 여부를 부정한다."
+    },
+    {
+      "pair_id": "2019#45~M2706#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2019#45",
+        "units_hash": "09add15228dfc301",
+        "inquiry_hash": "f05a1863f00c9fd7"
+      },
+      "right": {
+        "id": "M2706#45",
+        "units_hash": "d47faef3665c9752",
+        "inquiry_hash": "1e90e0fb1fabf37b"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              14,
+              30
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              18
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「애벌레를 잡지 않았다」는 14·30번 문장의 가득 찬 양동이를, 「재능을 칭찬했다」는 18번 문장의 no musical talent 발언을 반대로 서술한 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 행동의 유무, 다른 쪽은 발화의 평가 방향이 바뀌었다."
+    },
+    {
+      "pair_id": "2022#45~M2706#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#45",
+        "units_hash": "9fed3adacfc39d43",
+        "inquiry_hash": "0ca921b95b2802f6"
+      },
+      "right": {
+        "id": "M2706#45",
+        "units_hash": "d47faef3665c9752",
+        "inquiry_hash": "1e90e0fb1fabf37b"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              18
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「놀라지 않았다」는 9번 문장 Surprised 를, 「재능을 칭찬했다」는 18번 문장의 no musical talent 발언을 반대로 서술한 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 감정 상태의 부정, 다른 쪽은 발화 내용의 방향 반전이다."
+    },
+    {
+      "pair_id": "M2509#45~M2706#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "M2509#45",
+        "units_hash": "8fe5b84688a1a6ac",
+        "inquiry_hash": "b636d822fb221a34"
+      },
+      "right": {
+        "id": "M2706#45",
+        "units_hash": "d47faef3665c9752",
+        "inquiry_hash": "1e90e0fb1fabf37b"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              30
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              18
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「전문가라고 말했다」는 30번 문장의 부정어를 뺀 선지이고, 「재능을 칭찬했다」는 18번 문장의 no musical talent 를 반대 평가로 바꾼 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 부정어 제거, 다른 쪽은 평가 방향 반전이다."
+    },
+    {
+      "pair_id": "2014B#45~M2706#45",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#45",
+        "units_hash": "ef0c6e3578282e6f",
+        "inquiry_hash": "cacd256ead2d3787"
+      },
+      "right": {
+        "id": "M2706#45",
+        "units_hash": "d47faef3665c9752",
+        "inquiry_hash": "1e90e0fb1fabf37b"
+      },
+      "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              25,
+              26,
+              27,
+              28
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              18
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「알아차리지 못했다」는 25번 문장의 noticed 를 부정으로, 「재능을 칭찬했다」는 18번 문장의 no musical talent 를 반대로 서술한 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+        "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+      ],
+      "limitation": "한쪽은 인지 동사의 극성, 다른 쪽은 발화의 평가 방향이다."
+    },
+    {
+      "pair_id": "2018#34~M2006#34",
+      "status": "not_applicable",
+      "reason": "오답이 각각 방향 반전, 지문에 없는 상황 도입이라 서로 다른 종류의 단서다. 정답 근거(정체성 물음에 답하는 이득 / 양보절 뒤의 한정)도 대응하지 않는다."
+    }
+  ]
+}

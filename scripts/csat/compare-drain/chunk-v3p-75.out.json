@@ -1,0 +1,425 @@
+{
+  "chunk": "v3p-75",
+  "writer_run": "wr-v3p-75-20261122",
+  "pairs": [
+    {
+      "pair_id": "2014B#31~2018#34",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#31",
+        "units_hash": "4d8193a89528e216",
+        "inquiry_hash": "06677637f69b3a93"
+      },
+      "right": {
+        "id": "2018#34",
+        "units_hash": "bd29c4f469e40e31",
+        "inquiry_hash": "121af1a943d2c4dd"
+      },
+      "focus": "지문 속 대상의 방향·소속을 바꿔 쓴 선지를 그 대상이 정해진 문장으로 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              1
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "「다른 고객의 추가 요청」은 other 가 걸리는 대상(결과)을 고객으로 바꿔 놓았고, 「인간이 AI 를 닮는다」는 기계가 인간 능력을 닮는 방향을 뒤집었다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 지문에서 정해진 대상이나 방향을 바꿔 서술한다",
+        "그 대상은 빈칸 근처가 아닌 앞 문장에서 정해져 있다"
+      ],
+      "limitation": "대상·방향을 바꿨다는 점까지만 대응한다. 한쪽은 수식 대상의 오결속, 다른 쪽은 변화 방향의 반전이다."
+    },
+    {
+      "pair_id": "2018#34~2022#34",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2018#34",
+        "units_hash": "bd29c4f469e40e31",
+        "inquiry_hash": "121af1a943d2c4dd"
+      },
+      "right": {
+        "id": "2022#34",
+        "units_hash": "5fb20790c3c8d4f5",
+        "inquiry_hash": "d886a887fef525d1"
+      },
+      "focus": "지문에 나온 항목을 그 항목이 지문에서 맡은 역할과 다른 자리에 놓은 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              3,
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "「AI 가 도덕 딜레마를 푼다」는 잃을 수 있는 유일성 목록(5번 문장)의 한 항목을 이득으로, 「대안적 해석의 가능성」은 역사 서술이 늘리는 것(3·4번 문장)을 의심 대상으로 놓았다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 낱말이 지문에 실제로 나온다",
+        "그 낱말은 지문에서 빈칸이 요구하는 자리와 다른 역할로 쓰였다"
+      ],
+      "limitation": "지문 낱말의 역할 이동이라는 점만 대응한다. 두 문항의 정답은 반복된 물음에 답하는 말 / 이전 표상의 환상으로 서로 다른 근거로 정해진다."
+    },
+    {
+      "pair_id": "2014B#33~2018#34",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#33",
+        "units_hash": "2b5cf021fd9099a0",
+        "inquiry_hash": "85b972d6bc05e8c6"
+      },
+      "right": {
+        "id": "2018#34",
+        "units_hash": "bd29c4f469e40e31",
+        "inquiry_hash": "121af1a943d2c4dd"
+      },
+      "focus": "지문에 나오지만 이미 배제·부인된 내용과 두 항이 뒤바뀐 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              2,
+              5
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "「객관적 해결책을 드러낸다」(2번 문장은 supposedly 아래의 표방)와 「노동 해방」(6번 문장이 가장 큰 이득에서 배제한 실용적 이득)은 지문에 나오지만 이미 배제되거나 부인된 내용이다."
+        },
+        {
+          "left": {
+            "sentences": [
+              1,
+              7
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              1
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "「문화 가치를 강조하고 공리는 아니다」는 지문이 정한 두 항의 자리를, 「인간이 AI 를 닮는다」는 기계가 인간을 닮는 방향을 맞바꾼 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 내용이 지문에 한 번 나오되 지문이 부인하거나 배제한 것이다",
+        "선지가 두 항의 자리를 맞바꾼 형태다"
+      ],
+      "limitation": "두 배제 규칙(배제된 내용 / 자리 바꿈) 모두 대응하지만, 한쪽은 정책의 결과를 고르는 문제이고 다른 쪽은 이득을 고르는 문제라 정답 근거의 구조는 다르다."
+    },
+    {
+      "pair_id": "2019#31~M2706#32",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2019#31",
+        "units_hash": "ec3c4464b42b89d5",
+        "inquiry_hash": "69fa0eef2b84e849"
+      },
+      "right": {
+        "id": "M2706#32",
+        "units_hash": "6100e36d6653eda5",
+        "inquiry_hash": "514df2bf29b90bbd"
+      },
+      "focus": "글이 정한 방향과 반대 성격을 단언하는 선지와, 근거 없는 개념을 더한 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5,
+              8
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              7
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「일시적 공유」는 많이 공유될수록 기억이 고정된다는 5번 문장과, 「비언어 소통을 유지하기」는 비언어가 저절로 새어 나온다는 7번 문장과 반대 성격이다."
+        },
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              6,
+              7
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "「불법적인 공유」와 「주의를 기울이는 척」은 각각 지문에 없는 개념이라 빈칸 앞뒤 문장과 이어지지 않는다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 지문이 정한 성질과 반대를 단언한다",
+        "지문에 없는 개념을 더한 선지가 함께 있다"
+      ],
+      "limitation": "두 문항의 정답은 서로 다른 단서(공유의 양 / No wonder 가 받는 인용)로 정해지므로 배제 규칙만 대응한다."
+    },
+    {
+      "pair_id": "2019#31~M2206#33",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2019#31",
+        "units_hash": "ec3c4464b42b89d5",
+        "inquiry_hash": "69fa0eef2b84e849"
+      },
+      "right": {
+        "id": "M2206#33",
+        "units_hash": "dc42ecb3fd0c9cf6",
+        "inquiry_hash": "4883a1a812b0cc9d"
+      },
+      "focus": "글이 정한 방향과 반대 성격을 단언하는 선지와, 근거 없는 개념을 더한 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5,
+              8
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              7
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「일시적 공유」는 많이 공유될수록 기억이 고정된다는 5번 문장과, 「너무 자주 바뀌어 조절할 수 없다」는 장소를 조절할 수 있다는 7번 문장과 반대 성격이다."
+        },
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              7
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "「공유의 합리성」과 「환경친화 정책」은 각각 지문에 나오지 않는 개념이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 지문이 정한 성질과 반대를 단언한다",
+        "지문에 없는 개념을 더한 선지가 함께 있다"
+      ],
+      "limitation": "두 문항의 정답은 서로 다른 단서(공유의 양 / But 이 뒤집는 5번 문장)로 정해지므로 배제 규칙만 대응한다."
+    },
+    {
+      "pair_id": "2019#31~2021#34",
+      "status": "not_applicable",
+      "reason": "조건절의 극성 문제와 공유의 성질 문제로 오답을 지우는 단서의 종류가 다르다."
+    },
+    {
+      "pair_id": "2019#31~M2606#31",
+      "status": "not_applicable",
+      "reason": "정답이 각각 다른 근거(5번 문장의 공유량 / 3·4번 문장의 행동 목적)로 정해지고, 오답을 지우는 단서도 대응하지 않는다."
+    },
+    {
+      "pair_id": "2019#34~M2506#33",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2019#34",
+        "units_hash": "0c2b2d70d24b0ec0",
+        "inquiry_hash": "2ab303b825dce8ec"
+      },
+      "right": {
+        "id": "M2506#33",
+        "units_hash": "cbcba20f4bffcef4",
+        "inquiry_hash": "1d9e70eff6d9f97e"
+      },
+      "focus": "인과나 영향의 방향을 바꿔 쓴 선지와 관계를 끊어 버린 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              3,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「문화 도구가 뇌 기능을 안정시킨다」(도구가 뇌에 주는 결과)와 「제도가 주관적 해석으로 구성된다」(영향의 방향 맞바꿈)는 지문이 정한 영향의 방향을 뒤집은 선지다."
+        },
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "「영역이 고립되어 작동한다」는 영역들을 잇는 회로(5번 문장)와, 「독립적 결정을 옹호한다」는 훈련받은 사람의 결정도 제도에 좌우된다는 5번 문장과 관계가 끊겨 반대다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 영향·인과의 방향을 뒤집거나 연결 관계를 부정한다",
+        "지문이 사례로 방향과 연결을 이미 보였다"
+      ],
+      "limitation": "두 문항 모두 뇌·제도가 영향을 주고받는 관계를 다룬다는 점은 닮았지만, 한쪽은 뇌에서 도구로, 다른 쪽은 제도에서 사람으로 향하는 방향이다."
+    },
+    {
+      "pair_id": "2019#34~M2506#32",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2019#34",
+        "units_hash": "0c2b2d70d24b0ec0",
+        "inquiry_hash": "2ab303b825dce8ec"
+      },
+      "right": {
+        "id": "M2506#32",
+        "units_hash": "93c89340387497b3",
+        "inquiry_hash": "6c45c31f00a206fb"
+      },
+      "focus": "글의 논지와 반대 방향의 결과를 말하는 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              6,
+              7
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「뇌 영역이 고립되어 작동한다」는 시각 영역과 두정엽을 잇는 연결(5번 문장)과, 「예상치 못한 성공으로 이어진다」는 아이디어가 소리 없이 사라지는 결말을 경고한 7번 문장과 반대 방향이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 글의 논지 방향과 반대되는 결과를 말한다",
+        "반대임이 빈칸 앞뒤 한 문장으로 확인된다"
+      ],
+      "limitation": "방향 반대라는 배제 규칙만 대응한다. 두 문항의 정답은 각각 다른 단서(8번 문장의 재활용 / 3번 문장 선언문)로 정해진다."
+    },
+    {
+      "pair_id": "2019#34~2021#33",
+      "status": "not_applicable",
+      "reason": "오답이 지문에 없는 개념을 끌어오고 방향이 반대인 정도의 공통점만 있고, 정답 근거(In this way 가 받는 과정 요약 / 5번 문장이 줄어드는 축의 반대편)가 달라 같은 판단 구조로 보기 어렵다."
+    },
+    {
+      "pair_id": "2019#34~M2406#31",
+      "status": "not_applicable",
+      "reason": "정답을 정하는 단서(줄어드는 축의 반대편)와 오답을 지우는 단서가 각각 달라 대응이 성립하지 않는다."
+    },
+    {
+      "pair_id": "2020#32~2026#31",
+      "status": "not_applicable",
+      "reason": "한쪽은 실험 설정을 사례에서 역으로 추론하는 문제이고 다른 쪽은 Because 절의 이유를 고르는 문제라 단서의 종류가 다르다."
+    },
+    {
+      "pair_id": "2020#32~M2209#33",
+      "status": "not_applicable",
+      "reason": "한쪽 오답은 방향이 바뀐 인과이고 다른 쪽 오답은 지문에 없는 연령 개념이라 같은 종류의 단서가 아니다."
+    },
+    {
+      "pair_id": "2020#32~2024#32",
+      "status": "not_applicable",
+      "reason": "한쪽은 양보절과 반대되는 긍정 효과를, 다른 쪽은 사례 공통점을 요약하는 일을 요구해 오답 배제의 단서가 대응하지 않는다."
+    },
+    {
+      "pair_id": "2020#32~M2106#33",
+      "status": "not_applicable",
+      "reason": "정답 근거가 각각 실험 설정 추론과 확장 사례의 공통점 요약으로 서로 다르고, 오답을 지우는 단서도 대응하지 않는다."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "reviewer": "rv-v3p-74-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2020#45~M2506#45",
+      "verdict": "pass",
+      "content_hash": "7f5ef4f6890b1b68",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2016#45~M2506#45",
+      "verdict": "pass",
+      "content_hash": "b8e36b6574d9097c",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2026#45~M2606#45",
+      "verdict": "pass",
+      "content_hash": "1194d5cb9dc8c46c",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2014B#45~M2606#45",
+      "verdict": "revise",
+      "content_hash": "a182bdcd05a039d9",
+      "codes": [
+        "P6"
+      ],
+      "why": "2026#45~M2606#45 와 같은 「사실 극성 반전」 대비를 반복한다. 2014B#45(5)는 2014B#45~M2706#45 에도 같은 근거로 쓰인다. 중복이므로 not_applicable 로 돌리거나 이 쌍만의 다른 대비를 찾는다."
+    },
+    {
+      "pair_id": "2018#45~M2606#45",
+      "verdict": "revise",
+      "content_hash": "0c56791b32fe0b07",
+      "codes": [
+        "P6"
+      ],
+      "why": "M2606#45(5) 쪽 극성 반전 대비가 이미 2026#45·2014B#45 쌍에 있고, 2018#45(3)도 2018#45~M2609#45 에 같은 근거로 쓰인다. 사실상 같은 대비라 not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "M2509#45~M2606#45",
+      "verdict": "revise",
+      "content_hash": "b6325475107f1c65",
+      "codes": [
+        "P6"
+      ],
+      "why": "부정어 제거 / 평가 반전은 같은 극성 반전 대비의 반복이다(M2509#45~M2706#45 와도 겹친다). not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "2016#45~M2609#45",
+      "verdict": "pass",
+      "content_hash": "da69b8890408124a",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2022#45~M2609#45",
+      "verdict": "pass",
+      "content_hash": "c87dd47e35af91e0",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2026#45~M2609#45",
+      "verdict": "revise",
+      "content_hash": "b36d2793620d0861",
+      "codes": [
+        "P6"
+      ],
+      "why": "2026#45(5)와 M2609#45(2)가 각각 다른 쌍에서 이미 같은 극성 반전 대비로 쓰였다. 사실상 같은 근거·대비라 not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "2018#45~M2609#45",
+      "verdict": "revise",
+      "content_hash": "734d120699627b65",
+      "codes": [
+        "P6"
+      ],
+      "why": "양쪽 선지(2018#45③ · M2609#45②)가 이미 다른 쌍에서 같은 극성 반전 대비로 쓰였다. not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "2019#45~M2706#45",
+      "verdict": "pass",
+      "content_hash": "b82e86346186ec9e",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2022#45~M2706#45",
+      "verdict": "revise",
+      "content_hash": "e584548636fcb9d0",
+      "codes": [
+        "P6"
+      ],
+      "why": "2022#45② · M2706#45④ 모두 다른 쌍에서 같은 극성 반전 대비로 쓰였다. not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "M2509#45~M2706#45",
+      "verdict": "revise",
+      "content_hash": "030b88fa0f7ce06f",
+      "codes": [
+        "P6"
+      ],
+      "why": "M2509#45⑤ · M2706#45④ 모두 다른 쌍에서 같은 대비로 쓰였다. not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "2014B#45~M2706#45",
+      "verdict": "revise",
+      "content_hash": "4d349e774f7403c4",
+      "codes": [
+        "P6"
+      ],
+      "why": "2014B#45⑤ · M2706#45④ 모두 다른 쌍에서 같은 극성 반전 대비로 쓰였다. not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "2018#34~M2006#34",
+      "verdict": "pass",
+      "content_hash": "f4ea49d0f152b276",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    }
+  ]
+}

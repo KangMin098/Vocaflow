@@ -1,0 +1,113 @@
+{
+  "reviewer": "rv-v3p-76-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2022#32~M2109#34",
+      "verdict": "pass",
+      "content_hash": "bbb49722e1bd54c1",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2022#32~M2509#33",
+      "verdict": "pass",
+      "content_hash": "8f3b9314dd752a67",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2016#32~2022#32",
+      "verdict": "pass",
+      "content_hash": "7018af3f6d3665f1",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2015#31~2022#32",
+      "verdict": "pass",
+      "content_hash": "50e2250586bd2563",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2022#33~M2206#34",
+      "verdict": "pass",
+      "content_hash": "fee7b05347c4c5e2",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2020#33~2022#33",
+      "verdict": "pass",
+      "content_hash": "2ccdd6f6480bb0bf",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2014A#33~2022#33",
+      "verdict": "pass",
+      "content_hash": "cdb477a43ecf8430",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2021#34~2022#33",
+      "verdict": "pass",
+      "content_hash": "7a2c477ce684e275",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2016#34~2023#32",
+      "verdict": "pass",
+      "content_hash": "8408106c454fdb0b",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2019#33~2023#32",
+      "verdict": "pass",
+      "content_hash": "111e9ec6e10db238",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2023#32~M1809#32",
+      "verdict": "pass",
+      "content_hash": "35686c2800d24e4a",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2023#32~M2309#34",
+      "verdict": "revise",
+      "content_hash": "ef1acf77cc84aa4d",
+      "codes": [
+        "P1"
+      ],
+      "why": "2023#32③의 「속어 사용자 사이 문화 갈등」은 4번 문장 질병 직유의 매개(disease)를 문자 그대로 읽은 선지가 아니라 지문에 없는 개념이다. M2309#34④(literature 비유를 장르로 읽음)와 비유 오독으로 대응하지 않는다. not_applicable 로 돌린다."
+    },
+    {
+      "pair_id": "2024#34~M2006#33",
+      "verdict": "pass",
+      "content_hash": "fb2dd9798a5e101e",
+      "codes": [],
+      "why": "대응 문장·선지 번호와 kind 가 원문과 맞고 limitation 이 차이를 밝힌다."
+    },
+    {
+      "pair_id": "2024#34~M2306#32",
+      "verdict": "pass",
+      "content_hash": "e93e0faab48abba5",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    },
+    {
+      "pair_id": "2021#34~2024#34",
+      "verdict": "pass",
+      "content_hash": "115d3ea313436ef6",
+      "codes": [],
+      "why": "not_applicable 사유가 원문과 맞다."
+    }
+  ]
+}

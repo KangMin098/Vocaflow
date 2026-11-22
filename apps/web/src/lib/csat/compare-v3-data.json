@@ -1,7 +1,7 @@
 {
  "note": "v3 비교 쌍 — scripts/csat/compare-v3-build.mjs 가 생성. 손으로 고치지 말 것.",
  "criteria": "pair-v1.0",
- "count": 1044,
+ "count": 1083,
  "pairs": {
   "2014A#23~M2609#18": {
    "kind": "same_structure",
@@ -2729,6 +2729,72 @@
     }
    }
   },
+  "2014A#45~M2509#45": {
+   "kind": "contrast",
+   "focus": "지문의 부정 표현을 선지가 유지하면 일치이고 빼 버리면 반대 진술이 되는 대비",
+   "left": "2014A#45",
+   "right": "M2509#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 선지는 never 의 부정을 그대로 옮겨 일치이고, 오른쪽 선지는 not 을 뺀 긍정문이라 반대가 된다"
+    }
+   ],
+   "shared_conditions": [],
+   "decisive_differences": [
+    {
+     "text": "선지가 지문의 부정(never / not)을 유지했는가: 왼쪽 선지는 유지해 지문과 맞고, 오른쪽 선지는 부정을 빼서 지문과 어긋난다",
+     "left_sentences": [
+      3
+     ],
+     "right_sentences": [
+      30
+     ]
+    }
+   ],
+   "principle": {
+    "level": "bounded",
+    "statement": "인물 일치 문항에서 지문에 부정어가 있는 문장은 선지가 그 부정을 유지했는지로 일치 여부를 가른다",
+    "when_applies": [
+     "지문 문장에 never·not 같은 부정이 있고 선지가 그 내용을 다시 서술하는 경우"
+    ],
+    "when_not": [
+     "부정어가 없는 문장을 바꿔 쓴 선지"
+    ]
+   },
+   "limitation": "이 두 사례에 한정된다. 왼쪽은 부정 범위가 in school 로 한정되는 문장이고 오른쪽은 대사 안의 부정이라는 차이는 비교하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "cba903058b214f97",
+     "inquiry_hash": "c89a609a0416b3f1",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "8fe5b84688a1a6ac",
+     "inquiry_hash": "b636d822fb221a34",
+     "analysis_version": 5
+    }
+   }
+  },
   "2014B#24~M2609#23": {
    "kind": "same_structure",
    "focus": "두 주제 문항 모두 오답 ③이 글의 틀은 유지하되 핵심 한 칸(전달 → 감독 · 사용 방식 → 자료 종류)을 지문이 쓰지 않는 말로 바꿔 지워진다.",
@@ -3659,6 +3725,152 @@
      "units_hash": "6100e36d6653eda5",
      "inquiry_hash": "514df2bf29b90bbd",
      "analysis_version": 4
+    }
+   }
+  },
+  "2014B#33~2018#34": {
+   "kind": "same_structure",
+   "focus": "지문에 나오지만 이미 배제·부인된 내용과 두 항이 뒤바뀐 선지를 지운다.",
+   "left": "2014B#33",
+   "right": "2018#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "「객관적 해결책을 드러낸다」(2번 문장은 supposedly 아래의 표방)와 「노동 해방」(6번 문장이 가장 큰 이득에서 배제한 실용적 이득)은 지문에 나오지만 이미 배제되거나 부인된 내용이다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       7
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "「문화 가치를 강조하고 공리는 아니다」는 지문이 정한 두 항의 자리를, 「인간이 AI 를 닮는다」는 기계가 인간을 닮는 방향을 맞바꾼 선지다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 내용이 지문에 한 번 나오되 지문이 부인하거나 배제한 것이다",
+    "선지가 두 항의 자리를 맞바꾼 형태다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 배제 규칙(배제된 내용 / 자리 바꿈) 모두 대응하지만, 한쪽은 정책의 결과를 고르는 문제이고 다른 쪽은 이득을 고르는 문제라 정답 근거의 구조는 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "2b5cf021fd9099a0",
+     "inquiry_hash": "85b972d6bc05e8c6",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "bd29c4f469e40e31",
+     "inquiry_hash": "121af1a943d2c4dd",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014B#33~2026#33": {
+   "kind": "same_structure",
+   "focus": "지문이 정한 두 항의 자리를 선지가 맞바꾼 것을 앞 문장으로 지운다.",
+   "left": "2014B#33",
+   "right": "2026#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       7
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       6
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "「문화 가치를 강조하고 공리적 가치는 아니다」는 지문이 정한 두 항의 자리를, 「사용자가 설계안을 그린다」는 설계자와 사용자의 자리를 맞바꾼 선지다."
+    },
+    {
+     "left": {
+      "sentences": [
+       3,
+       5,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       6,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "정답은 앞 문장들이 정한 방향(불평등이 남음 / 사용자 참여)을 빈칸에서 이어 받는 말이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문이 정한 두 항의 위치를 바꿔 서술한다",
+    "지문 앞부분에서 각 항이 어디에 속하는지 정해져 있어 한 문장 대조로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "뒤바뀐 대상이 한쪽은 가치(공리 대 문화), 다른 쪽은 행위 주체(설계자 대 사용자)라 같은 종류의 뒤바뀜이라는 것까지만 말한다.",
+   "binding": {
+    "left": {
+     "units_hash": "2b5cf021fd9099a0",
+     "inquiry_hash": "85b972d6bc05e8c6",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "e3b063c3f4169175",
+     "inquiry_hash": "c2be5be65458786d",
+     "analysis_version": 5
     }
    }
   },
@@ -5278,6 +5490,65 @@
     }
    }
   },
+  "2014B#45~2015#45": {
+   "kind": "same_structure",
+   "focus": "지문에 있는 사실의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "left": "2014B#45",
+   "right": "2015#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       25
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문은 변화를 알아차렸다고 하고 선지는 알아차리지 못했다고 부정으로 뒤집는다 / 지문은 80퍼센트가 합격했다고 하고 선지는 불합격으로 뒤집는다"
+    }
+   ],
+   "shared_conditions": [
+    "지문이 서술한 사실을 선지가 정반대 극성으로 바꿔 놓았다",
+    "나머지 선지는 지문 문장과 그대로 대응해 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": {
+    "level": "bounded",
+    "statement": "일치하지 않는 것을 고르는 문항에서 지문 사실과 극성이 반대인 선지가 정답이 된다",
+    "when_applies": [
+     "지문이 사실을 직접 서술하고 선지가 그 사실의 반대를 말하는 경우"
+    ],
+    "when_not": [
+     "지문에 해당 사실이 없어 반대 여부를 따질 수 없는 선지"
+    ]
+   },
+   "limitation": "왼쪽은 부정어를 더해, 오른쪽은 반의어로 극성을 바꾼다는 표지 차이가 있다. 두 선지 모두 같은 규칙(극성 반대)으로 지워진다.",
+   "binding": {
+    "left": {
+     "units_hash": "ef0c6e3578282e6f",
+     "inquiry_hash": "cacd256ead2d3787",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "44941cb8f248a86a",
+     "inquiry_hash": "b11cc77d27f6ac93",
+     "analysis_version": 5
+    }
+   }
+  },
   "2014B#45~2022#45": {
    "kind": "same_structure",
    "focus": "원문에 긍정으로 적힌 사실을 선지가 부정으로 뒤집으면 지문과 어긋난다.",
@@ -5323,6 +5594,109 @@
     "right": {
      "units_hash": "9fed3adacfc39d43",
      "inquiry_hash": "0ca921b95b2802f6",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014B#45~M1809#45": {
+   "kind": "same_structure",
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "left": "2014B#45",
+   "right": "M1809#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       25,
+       28
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 변화를 알아차렸다는 일을 선지는 알아차리지 못했다로, 자랑스러워했다는 일을 선지는 자랑스러워하지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 긍정 서술을 부정으로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "부정어 삽입이라는 같은 표지다. 주어(grandpa 를 포함한 인물들과 Ricky)와 상황은 다르며 이 비교는 극성 반대만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "ef0c6e3578282e6f",
+     "inquiry_hash": "cacd256ead2d3787",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "a50e19f5b359a030",
+     "inquiry_hash": "284cc8d70c597723",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2014B#45~M2209#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 부정 삽입 또는 부정 제거로 뒤집어 불일치가 되는 구조",
+   "left": "2014B#45",
+   "right": "M2209#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       25,
+       28
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       16
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "지문에서 변화를 알아차렸다는 일을 선지는 알아차리지 못했다로, 대사 not that hard 를 선지는 어렵다고 말했다로 극성을 뒤집는다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 극성을 반대로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 부정을 넣고 오른쪽은 빼서 방향이 다르다. 같은 규칙으로 지워지는 두 오답이라는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "ef0c6e3578282e6f",
+     "inquiry_hash": "cacd256ead2d3787",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "dd1afb49a674e9de",
+     "inquiry_hash": "13ad4e9470f3e413",
      "analysis_version": 4
     }
    }
@@ -10150,6 +10524,158 @@
     }
    }
   },
+  "2015#45~2017#45": {
+   "kind": "same_structure",
+   "focus": "지문의 행동·결과를 선지가 반대 행동·결과로 바꿔 불일치가 되는 구조",
+   "left": "2015#45",
+   "right": "2017#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       16,
+       19
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "지문의 합격을 선지가 불합격으로, 지문의 연민을 느끼고 연주하러 나감을 선지가 외면했다로 각각 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 나온 결과·태도의 정반대를 말한다",
+    "나머지 선지는 지문 문장과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 시험 결과의 반의어, 오른쪽은 태도 동사(외면)의 반대라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "44941cb8f248a86a",
+     "inquiry_hash": "b11cc77d27f6ac93",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "21eacc446f42d377",
+     "inquiry_hash": "d125ef3210efb143",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#45~2018#45": {
+   "kind": "same_structure",
+   "focus": "지문의 사실을 선지가 반대 행위로 바꿔 불일치가 되는 구조",
+   "left": "2015#45",
+   "right": "2018#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       19,
+       20
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "지문의 합격을 선지가 불합격으로, 지문에서 직접 알린 일을 선지가 숨겼다로 각각 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 직접 서술된 일의 반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 결과의 반의어, 오른쪽은 행위(알림→숨김)의 반대라는 차이가 있다. 같은 규칙으로 지워지는 두 오답이라는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "44941cb8f248a86a",
+     "inquiry_hash": "b11cc77d27f6ac93",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "651687f4c389ea1e",
+     "inquiry_hash": "c744895237937123",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2015#45~M2509#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 반대로 바꿔 불일치가 되는 구조",
+   "left": "2015#45",
+   "right": "M2509#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       22
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문의 합격을 선지가 불합격으로, 지문의 not an expert 를 선지가 전문가라고 말했다로 각각 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 극성을 정반대로 바꿔 놓았다",
+    "다른 선지는 지문 문장과 그대로 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 반의어 교체, 오른쪽은 부정어 제거로 표지가 다르다. 같은 규칙으로 지워지는 두 오답이라는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "44941cb8f248a86a",
+     "inquiry_hash": "b11cc77d27f6ac93",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "8fe5b84688a1a6ac",
+     "inquiry_hash": "b636d822fb221a34",
+     "analysis_version": 5
+    }
+   }
+  },
   "2016#18~M2609#18": {
    "kind": "same_structure",
    "focus": "두 오답 목적은 모두 편지의 '변경' 용건은 맞게 짚은 듯하지만, 무엇을 어떻게 바꾸는지(캠프 주차 / 장소 이동)를 다르게 적어 지워진다.",
@@ -11920,6 +12446,58 @@
     }
    }
   },
+  "2016#32~2022#32": {
+   "kind": "same_structure",
+   "focus": "글의 변화·일시성 서술과 반대로 지속·영구를 말하는 선지를 지운다.",
+   "left": "2016#32",
+   "right": "2022#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "「영구적 정서 조정」과 「오래 지속되는 뉴스 기준에의 헌신」은 둘 다 글이 말하는 일시적 안도 / 더 빠른 편집으로의 이동과 반대로 지속성을 말하는 선지다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지속·영속 성격을 단언한다",
+    "글은 일시적이거나 옛것에서 벗어나는 흐름을 서술한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "지속성이 반대라는 점만 대응한다. 한쪽은 안도감이 오래가지 않는다는 한 문장, 다른 쪽은 형식의 이동 흐름이 근거라 반대 근거의 종류가 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "ec8790071144284f",
+     "inquiry_hash": "23d66f0d04c3868d",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "f58604d0a183c9d9",
+     "inquiry_hash": "9d633f5cf92f79fd",
+     "analysis_version": 5
+    }
+   }
+  },
   "2016#32~M2706#31": {
    "kind": "boundary",
    "focus": "반대 방향 빈칸 오답이 왼쪽(permanent)은 빈칸 다음 문장이 있어야 지워지고, 오른쪽(unstable)은 빈칸 문장 안의 prolong 목적어 제약만으로 지워진다.",
@@ -12063,6 +12641,58 @@
     "right": {
      "units_hash": "6100e36d6653eda5",
      "inquiry_hash": "514df2bf29b90bbd",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2016#34~2023#32": {
+   "kind": "same_structure",
+   "focus": "글이 정한 대중과의 관계 방향과 반대 방향의 선지를 지운다.",
+   "left": "2016#34",
+   "right": "2023#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "「대중의 관심에서 피할 곳」은 명성이 대중의 환호에 달렸다는 10번 문장과, 「외부인의 사회적 이동을 줄인다」는 도시가 사람을 끌어들인다는 6번 문장과 방향이 반대다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 글의 사람·대중 쪽으로 향하는 흐름과 반대다",
+    "빈칸 뒤 또는 앞 한 문장으로 반대 방향이 확인된다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "방향 반대 배제만 대응한다. 정답은 한쪽이 군중의 인정, 다른 쪽이 사람 간 노출이라 내용이 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "5fb4213b6f674814",
+     "inquiry_hash": "bf15e9413341b82f",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "fed4c98c84661cc5",
+     "inquiry_hash": "780fa51655dc4a25",
      "analysis_version": 4
     }
    }
@@ -13454,6 +14084,58 @@
     }
    }
   },
+  "2016#45~M2506#45": {
+   "kind": "same_structure",
+   "focus": "바람이나 처음 선택을 실제 결과로 서술한 선지를 가려낸다.",
+   "left": "2016#45",
+   "right": "M2506#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       32
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       25,
+       27,
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "「창가 자리에 앉았다」는 even though 절의 이루지 못한 바람(32번 문장)을 실제 자리로, 「본인이 가리킨 색상의 옷을 구매했다」는 처음 가리킨 옷(25번 문장)을 실제 구매(27·30번 문장)로 서술한다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 원하거나 처음 고른 쪽을 실제로 이루어진 것으로 서술한다",
+    "실제 결과는 다른 절 또는 뒤 문장에 적혀 있다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "실제 결과를 말하는 자리가 한쪽은 같은 문장의 주절, 다른 쪽은 뒤 장면의 문장이라 확인하는 위치가 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "9dffb550d31cb53c",
+     "inquiry_hash": "d932065a2a414ba2",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "57b4a037c0f192ad",
+     "inquiry_hash": "e09369fc8118c598",
+     "analysis_version": 4
+    }
+   }
+  },
   "2017#18~M2609#18": {
    "kind": "same_structure",
    "focus": "두 목적 오답은 이미 발신 측에 속한 사람(확보된 튜터, 발신자 자신인 강사)을 새로 구하는 글처럼 읽어 지워진다.",
@@ -14839,6 +15521,79 @@
      "units_hash": "6e20653ff6af6f61",
      "inquiry_hash": "66c4b305f35f2bdd",
      "analysis_version": 3
+    }
+   }
+  },
+  "2017#31~2025#32": {
+   "kind": "same_structure",
+   "focus": "앞 문장이 확정한 방향과 반대로 가는 선지를 빈칸에서 지운다.",
+   "left": "2017#31",
+   "right": "2025#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       6
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "둘 다 앞 문장이 정한 효과의 방향(인지적 흥미의 상실 / 해방)과 반대 방향의 말을 넣은 선지다."
+    },
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "정답은 각각 앞 문장이 말한 방향을 빈칸 문법에 맞게 옮긴 말이다."
+    }
+   ],
+   "shared_conditions": [
+    "빈칸 앞 문장이 결과의 방향(흥미 상실 / 해방)을 이미 정해 두었다",
+    "방향이 반대인 선지는 그 문장 하나로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "방향 반대라는 배제 규칙만 대응한다. 한쪽은 어휘 한 낱말(in and of themselves 와 결합), 다른 쪽은 문법적으로 이어지는 구절을 고르는 문제라 정답을 고르는 세부 절차는 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "a9316e40b71de025",
+     "inquiry_hash": "e64d372faae0d81f",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "74a013de0bee2134",
+     "inquiry_hash": "be3cc29da0ad0135",
+     "analysis_version": 4
     }
    }
   },
@@ -18541,6 +19296,57 @@
     }
    }
   },
+  "2018#34~2022#34": {
+   "kind": "same_structure",
+   "focus": "지문에 나온 항목을 그 항목이 지문에서 맡은 역할과 다른 자리에 놓은 선지를 지운다.",
+   "left": "2018#34",
+   "right": "2022#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "「AI 가 도덕 딜레마를 푼다」는 잃을 수 있는 유일성 목록(5번 문장)의 한 항목을 이득으로, 「대안적 해석의 가능성」은 역사 서술이 늘리는 것(3·4번 문장)을 의심 대상으로 놓았다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 낱말이 지문에 실제로 나온다",
+    "그 낱말은 지문에서 빈칸이 요구하는 자리와 다른 역할로 쓰였다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "지문 낱말의 역할 이동이라는 점만 대응한다. 두 문항의 정답은 반복된 물음에 답하는 말 / 이전 표상의 환상으로 서로 다른 근거로 정해진다.",
+   "binding": {
+    "left": {
+     "units_hash": "bd29c4f469e40e31",
+     "inquiry_hash": "121af1a943d2c4dd",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "5fb20790c3c8d4f5",
+     "inquiry_hash": "d886a887fef525d1",
+     "analysis_version": 5
+    }
+   }
+  },
   "2018#35~M2706#35": {
    "kind": "same_structure",
    "focus": "두 글 모두 정답 문장이 소재 낱말(SNS·아이 / mass)은 공유하지만 논지 사슬에 기여하지 않고, 빼면 다음 문장의 지시 표현이 앞 문장을 바로 받는다.",
@@ -21490,6 +22296,147 @@
     }
    }
   },
+  "2019#31~M2206#33": {
+   "kind": "same_structure",
+   "focus": "글이 정한 방향과 반대 성격을 단언하는 선지와, 근거 없는 개념을 더한 선지를 지운다.",
+   "left": "2019#31",
+   "right": "M2206#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "「일시적 공유」는 많이 공유될수록 기억이 고정된다는 5번 문장과, 「너무 자주 바뀌어 조절할 수 없다」는 장소를 조절할 수 있다는 7번 문장과 반대 성격이다."
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "「공유의 합리성」과 「환경친화 정책」은 각각 지문에 나오지 않는 개념이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문이 정한 성질과 반대를 단언한다",
+    "지문에 없는 개념을 더한 선지가 함께 있다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 정답은 서로 다른 단서(공유의 양 / But 이 뒤집는 5번 문장)로 정해지므로 배제 규칙만 대응한다.",
+   "binding": {
+    "left": {
+     "units_hash": "ec3c4464b42b89d5",
+     "inquiry_hash": "69fa0eef2b84e849",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "dc42ecb3fd0c9cf6",
+     "inquiry_hash": "4883a1a812b0cc9d",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2019#31~M2706#32": {
+   "kind": "same_structure",
+   "focus": "글이 정한 방향과 반대 성격을 단언하는 선지와, 근거 없는 개념을 더한 선지를 지운다.",
+   "left": "2019#31",
+   "right": "M2706#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       8
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "「일시적 공유」는 많이 공유될수록 기억이 고정된다는 5번 문장과, 「비언어 소통을 유지하기」는 비언어가 저절로 새어 나온다는 7번 문장과 반대 성격이다."
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "「불법적인 공유」와 「주의를 기울이는 척」은 각각 지문에 없는 개념이라 빈칸 앞뒤 문장과 이어지지 않는다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문이 정한 성질과 반대를 단언한다",
+    "지문에 없는 개념을 더한 선지가 함께 있다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 정답은 서로 다른 단서(공유의 양 / No wonder 가 받는 인용)로 정해지므로 배제 규칙만 대응한다.",
+   "binding": {
+    "left": {
+     "units_hash": "ec3c4464b42b89d5",
+     "inquiry_hash": "69fa0eef2b84e849",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "6100e36d6653eda5",
+     "inquiry_hash": "514df2bf29b90bbd",
+     "analysis_version": 4
+    }
+   }
+  },
   "2019#32~M2706#32": {
    "kind": "same_structure",
    "focus": "두 빈칸 오답(다수가 변화를 일으킴 / 비언어 해석) 모두 빈칸이 요구하는 행위자 쪽(소수 / 말하는 사람)을 상대 쪽(다수 / 듣는 사람)으로 바꿔 지워진다.",
@@ -21561,6 +22508,58 @@
     "right": {
      "units_hash": "6100e36d6653eda5",
      "inquiry_hash": "514df2bf29b90bbd",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2019#33~2023#32": {
+   "kind": "same_structure",
+   "focus": "지문에 나온 낱말을 재료로 쓰되 지문이 맺은 관계를 바꾼 선지를 지운다.",
+   "left": "2019#33",
+   "right": "2023#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       5,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "「기억과 전통의 모음」은 1번 문장 낱말을 쓰되 5·6번 문장의 선택·폐기 과정을 지우고, 「언어학자의 연구 환경」은 5번 문장에서 인용된 학자를 사람 간 접촉량을 말하는 문장의 주제로 올렸다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 실제로 나온 낱말이나 인물을 쓴다",
+    "그 낱말이 지문에서 맡은 역할(과정 / 인용)은 선지가 바꿔 놓았다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "낱말 재사용 유인이라는 점만 대응한다. 한쪽은 과정이 사라지고 다른 쪽은 역할이 승격되어 어긋나는 방식은 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "d206a940790d012b",
+     "inquiry_hash": "cd5ae7d18d495264",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "fed4c98c84661cc5",
+     "inquiry_hash": "780fa51655dc4a25",
      "analysis_version": 4
     }
    }
@@ -21706,6 +22705,76 @@
      "units_hash": "6100e36d6653eda5",
      "inquiry_hash": "514df2bf29b90bbd",
      "analysis_version": 4
+    }
+   }
+  },
+  "2019#34~M2506#33": {
+   "kind": "same_structure",
+   "focus": "인과나 영향의 방향을 바꿔 쓴 선지와 관계를 끊어 버린 선지를 지운다.",
+   "left": "2019#34",
+   "right": "M2506#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3,
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "「문화 도구가 뇌 기능을 안정시킨다」(도구가 뇌에 주는 결과)와 「제도가 주관적 해석으로 구성된다」(영향의 방향 맞바꿈)는 지문이 정한 영향의 방향을 뒤집은 선지다."
+    },
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "「영역이 고립되어 작동한다」는 영역들을 잇는 회로(5번 문장)와, 「독립적 결정을 옹호한다」는 훈련받은 사람의 결정도 제도에 좌우된다는 5번 문장과 관계가 끊겨 반대다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 영향·인과의 방향을 뒤집거나 연결 관계를 부정한다",
+    "지문이 사례로 방향과 연결을 이미 보였다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 뇌·제도가 영향을 주고받는 관계를 다룬다는 점은 닮았지만, 한쪽은 뇌에서 도구로, 다른 쪽은 제도에서 사람으로 향하는 방향이다.",
+   "binding": {
+    "left": {
+     "units_hash": "0c2b2d70d24b0ec0",
+     "inquiry_hash": "2ab303b825dce8ec",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "cbcba20f4bffcef4",
+     "inquiry_hash": "1d9e70eff6d9f97e",
+     "analysis_version": 5
     }
    }
   },
@@ -23168,6 +24237,109 @@
     }
    }
   },
+  "2019#45~M1809#45": {
+   "kind": "same_structure",
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "left": "2019#45",
+   "right": "M1809#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       14,
+       30
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 애벌레를 채웠다는 일을 선지는 잡지 않았다로, 아버지가 자랑스러워했다는 일을 선지는 자랑스러워하지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 긍정 서술을 not 형 부정문으로 바꿨다",
+    "나머지 선지는 지문 문장과 그대로 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 부정어 삽입이라는 같은 표지로 지워진다. 인물·장면은 서로 다르며 이 비교는 부정 삽입 여부만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "09add15228dfc301",
+     "inquiry_hash": "f05a1863f00c9fd7",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "a50e19f5b359a030",
+     "inquiry_hash": "284cc8d70c597723",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2019#45~M2209#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 부정 삽입 또는 부정 제거로 뒤집어 불일치가 되는 구조",
+   "left": "2019#45",
+   "right": "M2209#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       14,
+       30
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       16
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "지문에서 애벌레를 채웠다는 일을 선지는 잡지 않았다로, 대사 not that hard 를 선지는 어렵다고 말했다로 극성을 뒤집는다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 극성을 반대로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 부정을 넣고 오른쪽은 빼서 방향이 다르다. 같은 규칙으로 지워지는 두 오답이라는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "09add15228dfc301",
+     "inquiry_hash": "f05a1863f00c9fd7",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "dd1afb49a674e9de",
+     "inquiry_hash": "13ad4e9470f3e413",
+     "analysis_version": 4
+    }
+   }
+  },
   "2019#45~M2509#45": {
    "kind": "same_structure",
    "focus": "원문의 긍정·부정 극성을 뒤집은 선지는 해당 문장을 대 보면 두 문항에서 같은 방식으로 틀린다.",
@@ -23215,6 +24387,57 @@
      "units_hash": "8fe5b84688a1a6ac",
      "inquiry_hash": "b636d822fb221a34",
      "analysis_version": 5
+    }
+   }
+  },
+  "2019#45~M2706#45": {
+   "kind": "same_structure",
+   "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+   "left": "2019#45",
+   "right": "M2706#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       14,
+       30
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       18
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "「애벌레를 잡지 않았다」는 14·30번 문장의 가득 찬 양동이를, 「재능을 칭찬했다」는 18번 문장의 no musical talent 발언을 반대로 서술한 선지다."
+    }
+   ],
+   "shared_conditions": [
+    "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+    "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "한쪽은 행동의 유무, 다른 쪽은 발화의 평가 방향이 바뀌었다.",
+   "binding": {
+    "left": {
+     "units_hash": "09add15228dfc301",
+     "inquiry_hash": "f05a1863f00c9fd7",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "d47faef3665c9752",
+     "inquiry_hash": "1e90e0fb1fabf37b",
+     "analysis_version": 4
     }
    }
   },
@@ -27277,6 +28500,60 @@
     "right": {
      "units_hash": "57b4a037c0f192ad",
      "inquiry_hash": "87eab3311ce34106",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2020#45~M2506#45": {
+   "kind": "same_structure",
+   "focus": "앞 장면의 값(생각·제안)을 뒤 장면의 결과(발화·구매)에 붙인 선지를 가려낸다.",
+   "left": "2020#45",
+   "right": "M2506#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       13,
+       14
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       25,
+       27,
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "「그만두겠다고 말했다」는 차 안의 생각(4번 문장)을 폭포에서의 발화로, 「가리킨 색상의 옷을 샀다」는 처음 고른 옷(25번 문장)을 최종 구매(30번 문장)로 옮긴 선지다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 이야기 앞부분에 나온 값을 뒤 장면의 행동 결과에 붙였다",
+    "뒤 장면 문장에서 실제 발화·구매 내용이 달라진 것이 확인된다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "한쪽은 생각과 발화의 구분, 다른 쪽은 고른 물건과 산 물건의 구분이라 바뀐 값의 종류는 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "09d18116577c2306",
+     "inquiry_hash": "dbe087fa21f3b291",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "57b4a037c0f192ad",
+     "inquiry_hash": "e09369fc8118c598",
      "analysis_version": 4
     }
    }
@@ -32057,6 +33334,207 @@
     }
    }
   },
+  "2022#32~M2109#34": {
+   "kind": "same_structure",
+   "focus": "글이 짚은 변화의 방향·크기와 반대 성격의 선지를 앞 문장 한 곳으로 지운다.",
+   "left": "2022#32",
+   "right": "M2109#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       11
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "한쪽은 더 빠른 편집으로 옛 형식에서 벗어난다는 흐름과 「오래 지속되는 기준」이, 다른 쪽은 느린 누적(only a little better)과 「quickly achieve」가 서로 반대 성격이다."
+    },
+    {
+     "left": {
+      "sentences": [
+       2,
+       3,
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       7,
+       10,
+       11
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "정답은 빈칸 뒤 또는 앞의 설명 문장들이 풀어 주는 내용을 한 구절로 압축한 선지다."
+    }
+   ],
+   "shared_conditions": [
+    "글이 변화의 속도·방향을 이미 서술해 두었다",
+    "그 서술과 반대 성격의 선지는 해당 문장 하나로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "빈칸 구조는 다르다(not only A but B 의 B 자리 / 문장 중간 동사구). 방향 반대 선지를 지우는 부분만 대응한다.",
+   "binding": {
+    "left": {
+     "units_hash": "f58604d0a183c9d9",
+     "inquiry_hash": "9d633f5cf92f79fd",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "6b2766a3141004b1",
+     "inquiry_hash": "ea6381a980d39b89",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2022#32~M2509#33": {
+   "kind": "same_structure",
+   "focus": "not only A but B · not A but rather B 틀에서 부정되거나 이미 A 에 쓰인 내용을 반복하는 선지를 지운다.",
+   "left": "2022#32",
+   "right": "M2509#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       2
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "한쪽은 A(주제 선택)와 같은 축인 「최신 이슈 보도」가, 다른 쪽은 not due to necessity 가 부정한 「필요」(교통 부족)가 빈칸을 채워 대비 틀이 깨진다."
+    },
+    {
+     "left": {
+      "sentences": [
+       2,
+       3,
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       5,
+       6
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "정답은 대비 틀의 다른 쪽 항으로, 뒤 문장들이 풀어 쓰는 내용을 담는다."
+    }
+   ],
+   "shared_conditions": [
+    "빈칸이 not A but B 형 대비 틀의 B 자리다",
+    "A 와 같은 축이거나 부정된 항을 넣으면 대비가 성립하지 않는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "한쪽은 A 와 같은 축이라 지워지고 다른 쪽은 부정된 이유(필요)라 지워진다는 차이가 있어, 대비 틀이 깨진다는 점까지만 대응한다.",
+   "binding": {
+    "left": {
+     "units_hash": "f58604d0a183c9d9",
+     "inquiry_hash": "9d633f5cf92f79fd",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "3e0ad750f3e13830",
+     "inquiry_hash": "9e9fc8d8d4fa2f42",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2022#33~M2206#34": {
+   "kind": "same_structure",
+   "focus": "글이 앞에서 말한 사실과 정반대로 말하는 선지를 해당 문장으로 지운다.",
+   "left": "2022#33",
+   "right": "M2206#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "「공유 자원에 제한 없는 접근」은 감시자가 필요하다는 3번 문장과, 「영역 감각이 나쁘다」는 경계에 따라 반응이 달랐다는 5~6번 문장과 정반대다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 확정 서술과 반대 명제다",
+    "확정 서술이 빈칸 앞뒤에 있어 한 문장 대조로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "반대 명제 배제만 비교한다. 정답을 고르는 방식은 다르다(권리를 이어 받는 말 / 실험 결과의 일반화).",
+   "binding": {
+    "left": {
+     "units_hash": "b54ed8729386155b",
+     "inquiry_hash": "d13335f85d1acf72",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "abe880ce3c2f3b6b",
+     "inquiry_hash": "2fabbf71eb4b2644",
+     "analysis_version": 5
+    }
+   }
+  },
   "2022#34~M2706#31": {
    "kind": "boundary",
    "focus": "빈칸 동사의 대상 값을 뒤집은 오답이 오른쪽은 빈칸 문장 안의 동사 짝(manage-prolong)만으로 지워지지만, 왼쪽은 앞 문장을 읽어야 지워진다.",
@@ -33279,6 +34757,264 @@
     }
    }
   },
+  "2022#45~M1809#45": {
+   "kind": "same_structure",
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "left": "2022#45",
+   "right": "M1809#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 자랑스러워했다는 일을 선지는 자랑스러워하지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 감정·반응 서술을 not 형 부정으로 바꿨다",
+    "나머지 선지는 지문 문장과 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항 모두 감정 서술에 부정어를 삽입한 형태다. 이 비교는 극성 반대만 다루며 이야기 상황은 비교하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "9fed3adacfc39d43",
+     "inquiry_hash": "0ca921b95b2802f6",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "a50e19f5b359a030",
+     "inquiry_hash": "284cc8d70c597723",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2022#45~M2106#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "left": "2022#45",
+   "right": "M2106#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       15
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 가볍고 즐거운 발걸음을 선지는 무거웠다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 부정어 삽입, 오른쪽은 반의어 교체라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "9fed3adacfc39d43",
+     "inquiry_hash": "0ca921b95b2802f6",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c43f7b90bd4a845f",
+     "inquiry_hash": "0bf755024799783d",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2022#45~M2209#45": {
+   "kind": "same_structure",
+   "focus": "지문의 긍정 서술과 인용 속 부정 서술을 선지가 각각 반대 극성으로 바꿔 불일치가 되는 구조",
+   "left": "2022#45",
+   "right": "M2209#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       15,
+       16
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 대사 not that hard 를 선지는 어렵다고 말했다로 극성을 뒤집는다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 극성을 반대로 바꿨다",
+    "나머지 선지는 지문 문장과 그대로 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 부정 삽입, 오른쪽은 인용된 대사의 부정 제거라는 방향 차이가 있다. 두 오답이 같은 규칙(극성 반대)으로 지워진다는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "9fed3adacfc39d43",
+     "inquiry_hash": "0ca921b95b2802f6",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "dd1afb49a674e9de",
+     "inquiry_hash": "13ad4e9470f3e413",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2022#45~M2409#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "left": "2022#45",
+   "right": "M2409#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 바람이 거세게 불었다는 일을 선지는 잦아들었다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 부정어 삽입, 오른쪽은 반의 표현 교체라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "9fed3adacfc39d43",
+     "inquiry_hash": "0ca921b95b2802f6",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "066b27d4ab7cd178",
+     "inquiry_hash": "8e0a97143cbb6d13",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2022#45~M2609#45": {
+   "kind": "same_structure",
+   "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+   "left": "2022#45",
+   "right": "M2609#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "「놀라지 않았다」는 9번 문장 Surprised 를, 「홈런을 치지 못했다」는 8번 문장 hit a home run 을 부정으로 바꾼 선지다."
+    }
+   ],
+   "shared_conditions": [
+    "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+    "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지 모두 원문의 긍정 사건을 부정형으로 서술해 확인 단서가 같다. 정답 외 선지는 원문과 그대로 일치한다는 점도 같다.",
+   "binding": {
+    "left": {
+     "units_hash": "9fed3adacfc39d43",
+     "inquiry_hash": "0ca921b95b2802f6",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "0612508de088ba30",
+     "inquiry_hash": "84ebd14acaccded6",
+     "analysis_version": 4
+    }
+   }
+  },
   "2023#20~M2609#20": {
    "kind": "boundary",
    "focus": "지문에 나온 방안을 따르라는 오답이 왼쪽은 그 방안을 말한 문장 하나로 지워지지만, 오른쪽은 뒤따르는 문장들의 반박을 읽어야 지워진다.",
@@ -34055,6 +35791,78 @@
     "right": {
      "units_hash": "6100e36d6653eda5",
      "inquiry_hash": "514df2bf29b90bbd",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2023#32~M1809#32": {
+   "kind": "same_structure",
+   "focus": "예시나 인용으로만 쓰인 대상을 화제로 올린 선지와, 글의 흐름과 반대 방향의 선지를 지운다.",
+   "left": "2023#32",
+   "right": "M1809#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       8
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "「언어학자의 연구 환경」은 인용된 학자를, 「장소 선호」는 예시 무대인 가게를 화제로 승격해 5번 문장 / 5·8번 문장의 실제 화제를 벗어난다."
+    },
+    {
+     "left": {
+      "sentences": [
+       1,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       7
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "「외부인 이동 감소」와 「남과 비슷한 관점」은 각각 도시가 사람을 끌어들인다는 6번 문장, 같은 가게를 두고도 다르게 경험한다는 7번 문장과 반대다."
+    }
+   ],
+   "shared_conditions": [
+    "오답이 지문의 부차적 대상(인용 · 예시 무대)을 주제처럼 다룬다",
+    "주제 문장이 빈칸 앞뒤에 있어 한 문장씩 대조하면 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 배제 규칙(승격 / 방향 반대)이 모두 대응하지만, 정답을 고르는 단서는 다르다. 한쪽은 사람 간 접촉량, 다른 쪽은 4번 문장이 풀어 쓴 「특유의 파악」이다.",
+   "binding": {
+    "left": {
+     "units_hash": "fed4c98c84661cc5",
+     "inquiry_hash": "780fa51655dc4a25",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "f1680dd938523364",
+     "inquiry_hash": "6712bcd6092906bb",
      "analysis_version": 4
     }
    }
@@ -36077,6 +37885,77 @@
     "right": {
      "units_hash": "6100e36d6653eda5",
      "inquiry_hash": "514df2bf29b90bbd",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2024#34~M2006#33": {
+   "kind": "same_structure",
+   "focus": "지문이 정한 결합 관계를 단절 또는 충돌로 뒤집은 선지와 반대 방향의 선지를 지운다.",
+   "left": "2024#34",
+   "right": "M2006#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "「거리와 무관하게 생긴다」와 「소프트웨어가 하드웨어와 충돌한다」는 지문이 근거와 함께 정한 결합 관계(이동 방식이 전문가 자처의 근거 / 소프트가 하드에 스며듦)를 단절·충돌로 뒤집는다."
+    },
+    {
+     "left": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "「정책에 따라 갱신된다」와 「하드웨어가 소프트웨어보다 오래 간다」는 개인 사정이 논쟁을 좌우하는 흐름 / 하드웨어가 소프트웨어처럼 군다는 흐름과 방향이 반대다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문이 정한 관계의 방향이나 결합 여부를 반대로 단언한다",
+    "반대임이 빈칸 앞뒤의 서술 문장으로 확인된다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "관계를 뒤집은 선지를 지운다는 점만 대응한다. 한쪽은 사람과 거리의 관계, 다른 쪽은 물질과 소프트웨어의 관계라 소재가 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "265f1a148367e820",
+     "inquiry_hash": "5af7fa7b3d553991",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "b09416db58f85d23",
+     "inquiry_hash": "50438d410bfe2fdf",
      "analysis_version": 4
     }
    }
@@ -40708,6 +42587,77 @@
     }
    }
   },
+  "2026#33~M1809#33": {
+   "kind": "same_structure",
+   "focus": "선지가 지문에 없는 경로나 주체를 끌어오거나 역할을 바꿔 쓴 것을 지문의 관계로 지운다.",
+   "left": "2026#33",
+   "right": "M1809#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       6
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "사용자가 설계안을 그린다(설계자의 안에 반응하는 쪽이 아님) / 상담자가 문제의 출처가 된다(옛 이야기를 해체하도록 돕는 쪽이 아님)처럼 두 당사자의 역할이 바뀐 선지다."
+    },
+    {
+     "left": {
+      "sentences": [
+       4,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "사용자끼리 관점을 나누는 경로 / 다른 사람의 이야기와 연결하는 경로는 둘 다 지문에 나오지 않는다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 당사자 역할을 뒤집거나 지문에 없는 연결 경로를 더한다",
+    "그 역할은 빈칸 근처가 아니라 앞 문장들에서 정해져 있다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정답을 찾는 방식은 다르다. 한쪽은 사용자 주어로 옮긴 같은 내용을 찾고 다른 쪽은 These 가 받는 5번 문장의 대상을 찾는다.",
+   "binding": {
+    "left": {
+     "units_hash": "e3b063c3f4169175",
+     "inquiry_hash": "c2be5be65458786d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "7a28303ffa6fefbd",
+     "inquiry_hash": "7dfc83315a9ae054",
+     "analysis_version": 5
+    }
+   }
+  },
   "2026#35~M2609#35": {
    "kind": "same_structure",
    "focus": "두 무관 문장 문항에서 ③은 새 낱말(woodworking class / privilege)이 화제 이탈처럼 보이지만 앞 문장이 세운 짝을 채워 흐름 안에 있다.",
@@ -41539,6 +43489,112 @@
      "units_hash": "d47faef3665c9752",
      "inquiry_hash": "94d33bfb572a1aed",
      "analysis_version": 5
+    }
+   }
+  },
+  "2026#45~M2309#45": {
+   "kind": "same_structure",
+   "focus": "선지가 지문에 적힌 시점·순서를 거꾸로 말해 불일치가 되는 구조",
+   "left": "2026#45",
+   "right": "M2309#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       26,
+       27,
+       32
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       19,
+       20
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "지문에서 처음 반응은 거절이고 동의는 설득 뒤였는데 선지는 처음부터 환영했다고 하고, 지문은 점심 뒤에 기차를 타자고 했는데 선지는 점심 전이라고 한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 있는 시간적 순서를 반대로 말한다",
+    "나머지 선지는 지문 문장과 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 처음 반응과 이후 반응의 순서를 따라 읽어야 하고 오른쪽은 after 라는 표지가 직접 나온다. 순서 정보를 대조한다는 점만 같다.",
+   "binding": {
+    "left": {
+     "units_hash": "ac4a9343a8650153",
+     "inquiry_hash": "9bf87919d5014797",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "83f6b11c9466abee",
+     "inquiry_hash": "b8d4af633dee113e",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2026#45~M2606#45": {
+   "kind": "same_structure",
+   "focus": "원문 사실의 긍정·부정이나 평가 방향을 반대로 바꾼 선지를 해당 문장으로 가려낸다.",
+   "left": "2026#45",
+   "right": "M2606#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       26,
+       27,
+       32
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       29,
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "「처음부터 환영했다」(26번 문장은 즉시 거절)와 「가격이 비싸다고 생각했다」(30번 문장은 They're really cheap)는 태도·평가의 방향이 반대로 서술된 선지다."
+    }
+   ],
+   "shared_conditions": [
+    "불일치 선지는 원문 사실의 극성(했다 / 하지 않았다, 평가의 방향)이 반대로 바뀐 형태다",
+    "해당 사실이 한 문장에 직접 적혀 있어 문장 하나와 대조하면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "한쪽은 시점 한정어(처음부터)가 함께 걸려 있고 다른 쪽은 평가어의 방향만 바뀌므로 확인할 단서의 수가 다르다.",
+   "binding": {
+    "left": {
+     "units_hash": "ac4a9343a8650153",
+     "inquiry_hash": "9bf87919d5014797",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "9ce53f9b7592e940",
+     "inquiry_hash": "6b1985436682eb04",
+     "analysis_version": 4
     }
    }
   },
@@ -43913,6 +45969,57 @@
     "right": {
      "units_hash": "d47faef3665c9752",
      "inquiry_hash": "94d33bfb572a1aed",
+     "analysis_version": 5
+    }
+   }
+  },
+  "M1809#45~M2509#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 부정 삽입 또는 부정 제거로 뒤집어 불일치가 되는 구조",
+   "left": "M1809#45",
+   "right": "M2509#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문의 자랑스러워함을 선지는 자랑스러워하지 않았다로, 지문의 not an expert 를 선지는 전문가라고 말했다로 극성을 뒤집는다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 극성을 반대로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 부정을 넣고 오른쪽은 부정을 빼서 방향이 다르다. 두 오답이 같은 규칙(극성 반대)으로 지워진다는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "a50e19f5b359a030",
+     "inquiry_hash": "284cc8d70c597723",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "8fe5b84688a1a6ac",
+     "inquiry_hash": "b636d822fb221a34",
      "analysis_version": 5
     }
    }
@@ -49642,6 +51749,56 @@
     "right": {
      "units_hash": "d47faef3665c9752",
      "inquiry_hash": "94d33bfb572a1aed",
+     "analysis_version": 5
+    }
+   }
+  },
+  "M2106#45~M2509#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "left": "M2106#45",
+   "right": "M2509#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       15
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문의 가볍고 즐거운 발걸음을 선지는 무거웠다로, 지문의 not an expert 를 선지는 전문가라고 말했다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 반의어 교체, 오른쪽은 부정어 제거라는 표지 차이가 있다. 두 오답이 같은 규칙(극성 반대)으로 지워진다는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "c43f7b90bd4a845f",
+     "inquiry_hash": "0bf755024799783d",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "8fe5b84688a1a6ac",
+     "inquiry_hash": "b636d822fb221a34",
      "analysis_version": 5
     }
    }
@@ -56294,6 +58451,66 @@
     "right": {
      "units_hash": "d47faef3665c9752",
      "inquiry_hash": "94d33bfb572a1aed",
+     "analysis_version": 5
+    }
+   }
+  },
+  "M2209#45~M2509#45": {
+   "kind": "same_structure",
+   "focus": "인물의 대사에 들어 있는 부정을 선지가 빼 버려 불일치가 되는 구조",
+   "left": "M2209#45",
+   "right": "M2509#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       16
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 대사의 not that hard 를 선지가 어렵다고 말했다로, 오른쪽 대사의 not a plant expert 를 선지가 전문가라고 말했다로 각각 부정을 빼서 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "인물이 한 말에 부정어가 들어 있다",
+    "선지가 그 부정을 빼서 반대 내용을 말한 것으로 바꿨다",
+    "다른 선지는 지문 문장과 일치한다"
+   ],
+   "decisive_differences": [],
+   "principle": {
+    "level": "bounded",
+    "statement": "인물의 말을 옮긴 선지는 대사 속 부정어가 유지되었는지로 일치 여부를 가른다",
+    "when_applies": [
+     "지문 대사에 not 같은 부정이 있고 선지가 그 발화를 요약하는 경우"
+    ],
+    "when_not": [
+     "대사가 아닌 서술자 문장을 옮긴 선지"
+    ]
+   },
+   "limitation": "왼쪽 대사는 앞서 다른 인물이 한 really hard 와 섞이기 쉽다는 점이 더 있고, 이 비교는 두 사례의 부정 제거만 다룬다.",
+   "binding": {
+    "left": {
+     "units_hash": "dd1afb49a674e9de",
+     "inquiry_hash": "13ad4e9470f3e413",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "8fe5b84688a1a6ac",
+     "inquiry_hash": "b636d822fb221a34",
      "analysis_version": 5
     }
    }
@@ -63766,6 +65983,56 @@
     "right": {
      "units_hash": "d47faef3665c9752",
      "inquiry_hash": "94d33bfb572a1aed",
+     "analysis_version": 5
+    }
+   }
+  },
+  "M2409#45~M2509#45": {
+   "kind": "same_structure",
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "left": "M2409#45",
+   "right": "M2509#45",
+   "types": {
+    "left": "X-FACT",
+    "right": "X-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문에서 바람이 거세게 불었다는 일을 선지는 잦아들었다로, not a plant expert 를 선지는 전문가라고 말했다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 반의 표현 교체, 오른쪽은 부정어 제거라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다.",
+   "binding": {
+    "left": {
+     "units_hash": "066b27d4ab7cd178",
+     "inquiry_hash": "8e0a97143cbb6d13",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "8fe5b84688a1a6ac",
+     "inquiry_hash": "b636d822fb221a34",
      "analysis_version": 5
     }
    }
@@ -73400,6 +75667,7 @@
    "2014B#35~M2706#32",
    "2015#32~M2706#32",
    "2016#33~M2706#32",
+   "2019#31~M2706#32",
    "2019#32~M2706#32",
    "2019#33~M2706#32",
    "2021#32~M2706#32",
@@ -73773,6 +76041,18 @@
    "2020#44~M2109#44",
    "2021#44~M2109#44"
   ],
+  "2014A#45": [
+   "2014A#45~M2509#45"
+  ],
+  "M2509#45": [
+   "2014A#45~M2509#45",
+   "2015#45~M2509#45",
+   "2019#45~M2509#45",
+   "M1809#45~M2509#45",
+   "M2106#45~M2509#45",
+   "M2209#45~M2509#45",
+   "M2409#45~M2509#45"
+  ],
   "2014B#24": [
    "2014B#24~M2609#23"
   ],
@@ -73863,8 +76143,18 @@
    "2014B#32~M2706#32"
   ],
   "2014B#33": [
+   "2014B#33~2018#34",
+   "2014B#33~2026#33",
    "2014B#33~M2706#31",
    "2014B#33~M2706#32"
+  ],
+  "2018#34": [
+   "2014B#33~2018#34",
+   "2018#34~2022#34"
+  ],
+  "2026#33": [
+   "2014B#33~2026#33",
+   "2026#33~M1809#33"
   ],
   "2014B#34": [
    "2014B#34~2017#34",
@@ -74047,10 +76337,36 @@
    "2020#44~M2506#44"
   ],
   "2014B#45": [
-   "2014B#45~2022#45"
+   "2014B#45~2015#45",
+   "2014B#45~2022#45",
+   "2014B#45~M1809#45",
+   "2014B#45~M2209#45"
+  ],
+  "2015#45": [
+   "2014B#45~2015#45",
+   "2015#45~2017#45",
+   "2015#45~2018#45",
+   "2015#45~M2509#45"
   ],
   "2022#45": [
-   "2014B#45~2022#45"
+   "2014B#45~2022#45",
+   "2022#45~M1809#45",
+   "2022#45~M2106#45",
+   "2022#45~M2209#45",
+   "2022#45~M2409#45",
+   "2022#45~M2609#45"
+  ],
+  "M1809#45": [
+   "2014B#45~M1809#45",
+   "2019#45~M1809#45",
+   "2022#45~M1809#45",
+   "M1809#45~M2509#45"
+  ],
+  "M2209#45": [
+   "2014B#45~M2209#45",
+   "2019#45~M2209#45",
+   "2022#45~M2209#45",
+   "M2209#45~M2509#45"
   ],
   "2015#18": [
    "2015#18~M2609#22",
@@ -74472,6 +76788,15 @@
    "M2606#43~M2706#43",
    "M2609#43~M2706#43"
   ],
+  "2017#45": [
+   "2015#45~2017#45",
+   "2017#45~2018#45"
+  ],
+  "2018#45": [
+   "2015#45~2018#45",
+   "2017#45~2018#45",
+   "2018#45~2026#45"
+  ],
   "2016#18": [
    "2016#18~M2609#18",
    "2016#18~M2706#18"
@@ -74588,13 +76913,25 @@
   ],
   "2016#32": [
    "2016#32~2017#34",
+   "2016#32~2022#32",
    "2016#32~M2706#31"
+  ],
+  "2022#32": [
+   "2016#32~2022#32",
+   "2022#32~M2109#34",
+   "2022#32~M2509#33"
   ],
   "2016#33": [
    "2016#33~M2706#32"
   ],
   "2016#34": [
+   "2016#34~2023#32",
    "2016#34~M2706#31"
+  ],
+  "2023#32": [
+   "2016#34~2023#32",
+   "2019#33~2023#32",
+   "2023#32~M1809#32"
   ],
   "2016#35": [
    "2016#35~2023#37",
@@ -74640,10 +76977,16 @@
    "2016#43~M2706#43"
   ],
   "2016#45": [
-   "2016#45~2020#45"
+   "2016#45~2020#45",
+   "2016#45~M2506#45"
   ],
   "2020#45": [
-   "2016#45~2020#45"
+   "2016#45~2020#45",
+   "2020#45~M2506#45"
+  ],
+  "M2506#45": [
+   "2016#45~M2506#45",
+   "2020#45~M2506#45"
   ],
   "2017#18": [
    "2017#18~M2609#18"
@@ -74705,8 +77048,12 @@
    "2022#29~M2309#29"
   ],
   "2017#31": [
+   "2017#31~2025#32",
    "2017#31~M2306#33",
    "2017#31~M2606#33"
+  ],
+  "2025#32": [
+   "2017#31~2025#32"
   ],
   "M2306#33": [
    "2017#31~M2306#33",
@@ -74726,6 +77073,7 @@
   "M1809#33": [
    "2017#34~M1809#33",
    "2018#32~M1809#33",
+   "2026#33~M1809#33",
    "M1809#33~M2706#31"
   ],
   "M2109#33": [
@@ -74785,13 +77133,6 @@
    "2017#44~2019#44",
    "2019#44~M2109#44",
    "2019#44~M2506#44"
-  ],
-  "2017#45": [
-   "2017#45~2018#45"
-  ],
-  "2018#45": [
-   "2017#45~2018#45",
-   "2018#45~2026#45"
   ],
   "2018#18": [
    "2018#18~M2609#18"
@@ -74892,6 +77233,7 @@
   ],
   "M1809#32": [
    "2018#33~M1809#32",
+   "2023#32~M1809#32",
    "M1809#32~M2706#31"
   ],
   "M2209#32": [
@@ -74901,6 +77243,10 @@
   "M2706#34": [
    "2018#33~M2706#34",
    "M2609#31~M2706#34"
+  ],
+  "2022#34": [
+   "2018#34~2022#34",
+   "2022#34~M2706#31"
   ],
   "2018#35": [
    "2018#35~M2706#35"
@@ -74954,7 +77300,9 @@
    "2018#43~M2706#43"
   ],
   "2026#45": [
-   "2018#45~2026#45"
+   "2018#45~2026#45",
+   "2026#45~M2309#45",
+   "2026#45~M2606#45"
   ],
   "2019#18": [
    "2019#18~M2609#18",
@@ -75030,12 +77378,29 @@
    "2019#28~2022#27",
    "2022#27~2023#28"
   ],
+  "2019#31": [
+   "2019#31~M2206#33",
+   "2019#31~M2706#32"
+  ],
+  "M2206#33": [
+   "2019#31~M2206#33",
+   "M2206#33~M2706#31"
+  ],
   "2019#32": [
    "2019#32~M2706#32"
   ],
   "2019#33": [
+   "2019#33~2023#32",
    "2019#33~M2706#31",
    "2019#33~M2706#32"
+  ],
+  "2019#34": [
+   "2019#34~M2506#33"
+  ],
+  "M2506#33": [
+   "2019#34~M2506#33",
+   "M2506#33~M2706#31",
+   "M2506#33~M2706#32"
   ],
   "2019#35": [
    "2019#35~M2609#35",
@@ -75090,10 +77455,13 @@
    "2019#43~M2706#43"
   ],
   "2019#45": [
-   "2019#45~M2509#45"
+   "2019#45~M1809#45",
+   "2019#45~M2209#45",
+   "2019#45~M2509#45",
+   "2019#45~M2706#45"
   ],
-  "M2509#45": [
-   "2019#45~M2509#45"
+  "M2706#45": [
+   "2019#45~M2706#45"
   ],
   "2020#18": [
    "2020#18~M2609#18",
@@ -75384,8 +77752,22 @@
   "2022#31": [
    "2022#31~M2706#32"
   ],
-  "2022#34": [
-   "2022#34~M2706#31"
+  "M2109#34": [
+   "2022#32~M2109#34",
+   "M2109#34~M2706#31",
+   "M2109#34~M2706#32"
+  ],
+  "M2509#33": [
+   "2022#32~M2509#33",
+   "M2509#33~M2706#31"
+  ],
+  "2022#33": [
+   "2022#33~M2206#34"
+  ],
+  "M2206#34": [
+   "2022#33~M2206#34",
+   "M2206#34~M2706#31",
+   "M2206#34~M2706#32"
   ],
   "2022#35": [
    "2022#35~M2609#35",
@@ -75426,6 +77808,17 @@
   "2022#43": [
    "2022#43~M2609#43",
    "2022#43~M2706#43"
+  ],
+  "M2106#45": [
+   "2022#45~M2106#45",
+   "M2106#45~M2509#45"
+  ],
+  "M2409#45": [
+   "2022#45~M2409#45",
+   "M2409#45~M2509#45"
+  ],
+  "M2609#45": [
+   "2022#45~M2609#45"
   ],
   "2023#20": [
    "2023#20~M2609#20",
@@ -75524,6 +77917,13 @@
   ],
   "2024#33": [
    "2024#33~M2706#32"
+  ],
+  "2024#34": [
+   "2024#34~M2006#33"
+  ],
+  "M2006#33": [
+   "2024#34~M2006#33",
+   "M2006#33~M2706#31"
   ],
   "2024#35": [
    "2024#35~M2609#35"
@@ -75670,6 +78070,12 @@
    "2026#43~M2609#43",
    "2026#43~M2706#43"
   ],
+  "M2309#45": [
+   "2026#45~M2309#45"
+  ],
+  "M2606#45": [
+   "2026#45~M2606#45"
+  ],
   "M1809#18": [
    "M1809#18~M2706#18"
   ],
@@ -75756,9 +78162,6 @@
   ],
   "M2006#32": [
    "M2006#32~M2706#31"
-  ],
-  "M2006#33": [
-   "M2006#33~M2706#31"
   ],
   "M2006#34": [
    "M2006#34~M2706#31"
@@ -75901,10 +78304,6 @@
   "M2109#31": [
    "M2109#31~M2706#32"
   ],
-  "M2109#34": [
-   "M2109#34~M2706#31",
-   "M2109#34~M2706#32"
-  ],
   "M2109#35": [
    "M2109#35~M2609#35",
    "M2109#35~M2706#35"
@@ -75952,13 +78351,6 @@
   "M2206#32": [
    "M2206#32~M2706#31",
    "M2206#32~M2706#32"
-  ],
-  "M2206#33": [
-   "M2206#33~M2706#31"
-  ],
-  "M2206#34": [
-   "M2206#34~M2706#31",
-   "M2206#34~M2706#32"
   ],
   "M2206#35": [
    "M2206#35~M2609#35",
@@ -76292,10 +78684,6 @@
   "M2506#32": [
    "M2506#32~M2706#32"
   ],
-  "M2506#33": [
-   "M2506#33~M2706#31",
-   "M2506#33~M2706#32"
-  ],
   "M2506#34": [
    "M2506#34~M2706#32"
   ],
@@ -76385,9 +78773,6 @@
   "M2509#32": [
    "M2509#32~M2706#31",
    "M2509#32~M2706#32"
-  ],
-  "M2509#33": [
-   "M2509#33~M2706#31"
   ],
   "M2509#34": [
    "M2509#34~M2706#32"

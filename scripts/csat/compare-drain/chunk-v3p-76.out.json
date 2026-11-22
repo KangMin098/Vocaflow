@@ -1,0 +1,516 @@
+{
+  "chunk": "v3p-76",
+  "writer_run": "wr-v3p-76-20261122",
+  "pairs": [
+    {
+      "pair_id": "2022#32~M2109#34",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#32",
+        "units_hash": "f58604d0a183c9d9",
+        "inquiry_hash": "9d633f5cf92f79fd"
+      },
+      "right": {
+        "id": "M2109#34",
+        "units_hash": "6b2766a3141004b1",
+        "inquiry_hash": "ea6381a980d39b89"
+      },
+      "focus": "글이 짚은 변화의 방향·크기와 반대 성격의 선지를 앞 문장 한 곳으로 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              3,
+              11
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "한쪽은 더 빠른 편집으로 옛 형식에서 벗어난다는 흐름과 「오래 지속되는 기준」이, 다른 쪽은 느린 누적(only a little better)과 「quickly achieve」가 서로 반대 성격이다."
+        },
+        {
+          "left": {
+            "sentences": [
+              2,
+              3,
+              4
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              7,
+              10,
+              11
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "정답은 빈칸 뒤 또는 앞의 설명 문장들이 풀어 주는 내용을 한 구절로 압축한 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "글이 변화의 속도·방향을 이미 서술해 두었다",
+        "그 서술과 반대 성격의 선지는 해당 문장 하나로 지워진다"
+      ],
+      "limitation": "빈칸 구조는 다르다(not only A but B 의 B 자리 / 문장 중간 동사구). 방향 반대 선지를 지우는 부분만 대응한다."
+    },
+    {
+      "pair_id": "2022#32~M2509#33",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#32",
+        "units_hash": "f58604d0a183c9d9",
+        "inquiry_hash": "9d633f5cf92f79fd"
+      },
+      "right": {
+        "id": "M2509#33",
+        "units_hash": "3e0ad750f3e13830",
+        "inquiry_hash": "9e9fc8d8d4fa2f42"
+      },
+      "focus": "not only A but B · not A but rather B 틀에서 부정되거나 이미 A 에 쓰인 내용을 반복하는 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              2
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              2,
+              5
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "한쪽은 A(주제 선택)와 같은 축인 「최신 이슈 보도」가, 다른 쪽은 not due to necessity 가 부정한 「필요」(교통 부족)가 빈칸을 채워 대비 틀이 깨진다."
+        },
+        {
+          "left": {
+            "sentences": [
+              2,
+              3,
+              4
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              5,
+              6
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "정답은 대비 틀의 다른 쪽 항으로, 뒤 문장들이 풀어 쓰는 내용을 담는다."
+        }
+      ],
+      "shared_conditions": [
+        "빈칸이 not A but B 형 대비 틀의 B 자리다",
+        "A 와 같은 축이거나 부정된 항을 넣으면 대비가 성립하지 않는다"
+      ],
+      "limitation": "한쪽은 A 와 같은 축이라 지워지고 다른 쪽은 부정된 이유(필요)라 지워진다는 차이가 있어, 대비 틀이 깨진다는 점까지만 대응한다."
+    },
+    {
+      "pair_id": "2016#32~2022#32",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#32",
+        "units_hash": "ec8790071144284f",
+        "inquiry_hash": "23d66f0d04c3868d"
+      },
+      "right": {
+        "id": "2022#32",
+        "units_hash": "f58604d0a183c9d9",
+        "inquiry_hash": "9d633f5cf92f79fd"
+      },
+      "focus": "글의 변화·일시성 서술과 반대로 지속·영구를 말하는 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              4,
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「영구적 정서 조정」과 「오래 지속되는 뉴스 기준에의 헌신」은 둘 다 글이 말하는 일시적 안도 / 더 빠른 편집으로의 이동과 반대로 지속성을 말하는 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 지속·영속 성격을 단언한다",
+        "글은 일시적이거나 옛것에서 벗어나는 흐름을 서술한다"
+      ],
+      "limitation": "지속성이 반대라는 점만 대응한다. 한쪽은 안도감이 오래가지 않는다는 한 문장, 다른 쪽은 형식의 이동 흐름이 근거라 반대 근거의 종류가 다르다."
+    },
+    {
+      "pair_id": "2015#31~2022#32",
+      "status": "not_applicable",
+      "reason": "오답 배제 단서의 종류가 대응하지 않는다. 한쪽은 that 절의 사실 여부(착각인가 사실인가), 다른 쪽은 not only A but B 의 축 구분이다."
+    },
+    {
+      "pair_id": "2022#33~M2206#34",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2022#33",
+        "units_hash": "b54ed8729386155b",
+        "inquiry_hash": "d13335f85d1acf72"
+      },
+      "right": {
+        "id": "M2206#34",
+        "units_hash": "abe880ce3c2f3b6b",
+        "inquiry_hash": "2fabbf71eb4b2644"
+      },
+      "focus": "글이 앞에서 말한 사실과 정반대로 말하는 선지를 해당 문장으로 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "「공유 자원에 제한 없는 접근」은 감시자가 필요하다는 3번 문장과, 「영역 감각이 나쁘다」는 경계에 따라 반응이 달랐다는 5~6번 문장과 정반대다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 지문의 확정 서술과 반대 명제다",
+        "확정 서술이 빈칸 앞뒤에 있어 한 문장 대조로 지워진다"
+      ],
+      "limitation": "반대 명제 배제만 비교한다. 정답을 고르는 방식은 다르다(권리를 이어 받는 말 / 실험 결과의 일반화)."
+    },
+    {
+      "pair_id": "2020#33~2022#33",
+      "status": "not_applicable",
+      "reason": "오답이 지문에 없는 개념을 끌어온다는 점 외에 두 문항의 정답 근거와 배제 단서가 대응하지 않는다."
+    },
+    {
+      "pair_id": "2014A#33~2022#33",
+      "status": "not_applicable",
+      "reason": "한쪽은 주체 역할(지배자와 아랫사람)을 가르는 문제이고 다른 쪽은 규칙 변경 권리를 고르는 문제라 대응할 단서가 없다."
+    },
+    {
+      "pair_id": "2021#34~2022#33",
+      "status": "not_applicable",
+      "reason": "한쪽 오답은 조건절의 극성(성공 조건의 부정), 다른 쪽은 권리의 내용이라 같은 종류의 단서가 아니다."
+    },
+    {
+      "pair_id": "2016#34~2023#32",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#34",
+        "units_hash": "5fb4213b6f674814",
+        "inquiry_hash": "bf15e9413341b82f"
+      },
+      "right": {
+        "id": "2023#32",
+        "units_hash": "fed4c98c84661cc5",
+        "inquiry_hash": "780fa51655dc4a25"
+      },
+      "focus": "글이 정한 대중과의 관계 방향과 반대 방향의 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              9,
+              10
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「대중의 관심에서 피할 곳」은 명성이 대중의 환호에 달렸다는 10번 문장과, 「외부인의 사회적 이동을 줄인다」는 도시가 사람을 끌어들인다는 6번 문장과 방향이 반대다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 글의 사람·대중 쪽으로 향하는 흐름과 반대다",
+        "빈칸 뒤 또는 앞 한 문장으로 반대 방향이 확인된다"
+      ],
+      "limitation": "방향 반대 배제만 대응한다. 정답은 한쪽이 군중의 인정, 다른 쪽이 사람 간 노출이라 내용이 다르다."
+    },
+    {
+      "pair_id": "2019#33~2023#32",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2019#33",
+        "units_hash": "d206a940790d012b",
+        "inquiry_hash": "cd5ae7d18d495264"
+      },
+      "right": {
+        "id": "2023#32",
+        "units_hash": "fed4c98c84661cc5",
+        "inquiry_hash": "780fa51655dc4a25"
+      },
+      "focus": "지문에 나온 낱말을 재료로 쓰되 지문이 맺은 관계를 바꾼 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              5,
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「기억과 전통의 모음」은 1번 문장 낱말을 쓰되 5·6번 문장의 선택·폐기 과정을 지우고, 「언어학자의 연구 환경」은 5번 문장에서 인용된 학자를 사람 간 접촉량을 말하는 문장의 주제로 올렸다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 지문에 실제로 나온 낱말이나 인물을 쓴다",
+        "그 낱말이 지문에서 맡은 역할(과정 / 인용)은 선지가 바꿔 놓았다"
+      ],
+      "limitation": "낱말 재사용 유인이라는 점만 대응한다. 한쪽은 과정이 사라지고 다른 쪽은 역할이 승격되어 어긋나는 방식은 다르다."
+    },
+    {
+      "pair_id": "2023#32~M1809#32",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2023#32",
+        "units_hash": "fed4c98c84661cc5",
+        "inquiry_hash": "780fa51655dc4a25"
+      },
+      "right": {
+        "id": "M1809#32",
+        "units_hash": "f1680dd938523364",
+        "inquiry_hash": "6712bcd6092906bb"
+      },
+      "focus": "예시나 인용으로만 쓰인 대상을 화제로 올린 선지와, 글의 흐름과 반대 방향의 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              8
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "「언어학자의 연구 환경」은 인용된 학자를, 「장소 선호」는 예시 무대인 가게를 화제로 승격해 5번 문장 / 5·8번 문장의 실제 화제를 벗어난다."
+        },
+        {
+          "left": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              4,
+              7
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "relation": "「외부인 이동 감소」와 「남과 비슷한 관점」은 각각 도시가 사람을 끌어들인다는 6번 문장, 같은 가게를 두고도 다르게 경험한다는 7번 문장과 반대다."
+        }
+      ],
+      "shared_conditions": [
+        "오답이 지문의 부차적 대상(인용 · 예시 무대)을 주제처럼 다룬다",
+        "주제 문장이 빈칸 앞뒤에 있어 한 문장씩 대조하면 지워진다"
+      ],
+      "limitation": "두 배제 규칙(승격 / 방향 반대)이 모두 대응하지만, 정답을 고르는 단서는 다르다. 한쪽은 사람 간 접촉량, 다른 쪽은 4번 문장이 풀어 쓴 「특유의 파악」이다."
+    },
+    {
+      "pair_id": "2023#32~M2309#34",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2023#32",
+        "units_hash": "fed4c98c84661cc5",
+        "inquiry_hash": "780fa51655dc4a25"
+      },
+      "right": {
+        "id": "M2309#34",
+        "units_hash": "de994af72256eff1",
+        "inquiry_hash": "32eb89bc3d5c94a4"
+      },
+      "focus": "지문의 비유 · 직유를 문자 그대로의 대상으로 읽은 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              4,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              3
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "「속어 사용자 사이의 문화 갈등」은 확산 방식을 질병에 견준 직유(4번 문장)를, 「아동 소설 장르」는 문학을 황야에 견준 비유(1번 문장)를 실제 내용으로 읽은 선지다."
+        }
+      ],
+      "shared_conditions": [
+        "지문이 비유나 직유로 설명한 대상이 있다",
+        "선지가 그 비유의 매개를 실제 주제로 취급한다"
+      ],
+      "limitation": "비유를 문자 그대로 읽은 선지를 지운다는 점만 대응한다. 두 문항의 정답은 서로 다른 근거(사람 간 노출 / 황야 쪽으로 나섬)로 정해진다."
+    },
+    {
+      "pair_id": "2024#34~M2006#33",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2024#34",
+        "units_hash": "265f1a148367e820",
+        "inquiry_hash": "5af7fa7b3d553991"
+      },
+      "right": {
+        "id": "M2006#33",
+        "units_hash": "b09416db58f85d23",
+        "inquiry_hash": "50438d410bfe2fdf"
+      },
+      "focus": "지문이 정한 결합 관계를 단절 또는 충돌로 뒤집은 선지와 반대 방향의 선지를 지운다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "「거리와 무관하게 생긴다」와 「소프트웨어가 하드웨어와 충돌한다」는 지문이 근거와 함께 정한 결합 관계(이동 방식이 전문가 자처의 근거 / 소프트가 하드에 스며듦)를 단절·충돌로 뒤집는다."
+        },
+        {
+          "left": {
+            "sentences": [
+              6,
+              8
+            ],
+            "choices": [
+              2
+            ]
+          },
+          "right": {
+            "sentences": [
+              9,
+              10
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "「정책에 따라 갱신된다」와 「하드웨어가 소프트웨어보다 오래 간다」는 개인 사정이 논쟁을 좌우하는 흐름 / 하드웨어가 소프트웨어처럼 군다는 흐름과 방향이 반대다."
+        }
+      ],
+      "shared_conditions": [
+        "선지가 지문이 정한 관계의 방향이나 결합 여부를 반대로 단언한다",
+        "반대임이 빈칸 앞뒤의 서술 문장으로 확인된다"
+      ],
+      "limitation": "관계를 뒤집은 선지를 지운다는 점만 대응한다. 한쪽은 사람과 거리의 관계, 다른 쪽은 물질과 소프트웨어의 관계라 소재가 다르다."
+    },
+    {
+      "pair_id": "2024#34~M2306#32",
+      "status": "not_applicable",
+      "reason": "한쪽은 형식주의 독자가 취하는 쪽(안 / 밖)을 가르는 문제이고 다른 쪽은 시각이 무엇을 따라가는지 고르는 문제라 오답 배제의 단서가 대응하지 않는다."
+    },
+    {
+      "pair_id": "2021#34~2024#34",
+      "status": "not_applicable",
+      "reason": "조건절의 극성 문제와 관점의 근거 문제로 배제 단서가 서로 달라 대응이 성립하지 않는다."
+    }
+  ]
+}

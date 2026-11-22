@@ -1,0 +1,111 @@
+{
+ "reviewer": "rv-v3p-70-20261122",
+ "criteria": "pair-v1.0",
+ "verdicts": [
+  {
+   "pair_id": "2014A#45~2016#45",
+   "verdict": "pass",
+   "content_hash": "2b6b4ab99113c094",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2014A#45~2022#45",
+   "verdict": "pass",
+   "content_hash": "2c2114e3f5c81ffa",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2014A#45~M2509#45",
+   "verdict": "pass",
+   "content_hash": "c3b0ca26c3eb9220",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2014B#45~2015#45",
+   "verdict": "pass",
+   "content_hash": "415a30a58be1bb6a",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2015#45~M2509#45",
+   "verdict": "pass",
+   "content_hash": "f2bcabe56ee8dfe9",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2015#45~2017#45",
+   "verdict": "pass",
+   "content_hash": "198355ef126fa1c7",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2015#45~2018#45",
+   "verdict": "pass",
+   "content_hash": "113377c67225f78d",
+   "codes": [],
+   "why": "대응 문장·선지 번호가 원문과 맞고 두 오답이 같은 규칙으로 지워져 kind·조건·limitation 이 성립한다"
+  },
+  {
+   "pair_id": "2018#45~2021#45",
+   "verdict": "pass",
+   "content_hash": "1209d0b045089058",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2019#45~2021#45",
+   "verdict": "pass",
+   "content_hash": "9bb0f439fa891bb8",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2019#45~2023#45",
+   "verdict": "pass",
+   "content_hash": "8fdaa30ce352a13d",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2016#45~2023#45",
+   "verdict": "pass",
+   "content_hash": "156800b3acbfcccd",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2022#45~2023#45",
+   "verdict": "pass",
+   "content_hash": "664c6eacceddb48e",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2014B#45~2023#45",
+   "verdict": "pass",
+   "content_hash": "bf27895c1a021a45",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2022#45~2024#45",
+   "verdict": "pass",
+   "content_hash": "1414795898eaab0f",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  },
+  {
+   "pair_id": "2020#45~2024#45",
+   "verdict": "pass",
+   "content_hash": "6e40254374fc9f27",
+   "codes": [],
+   "why": "두 정답의 판정 단서가 실제로 다른 종류라 대응이 성립하지 않는다는 이유가 원문과 맞는다"
+  }
+ ]
+}

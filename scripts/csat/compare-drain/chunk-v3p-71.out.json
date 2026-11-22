@@ -1,0 +1,436 @@
+{
+ "chunk": "v3p-71",
+ "writer_run": "wr-v3p-71-20261122",
+ "pairs": [
+  {
+   "pair_id": "2016#45~2024#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2016#45",
+    "units_hash": "9dffb550d31cb53c",
+    "inquiry_hash": "d932065a2a414ba2"
+   },
+   "right": {
+    "id": "2024#45",
+    "units_hash": "7ac82772b89e7f5b",
+    "inquiry_hash": "69c7834b6721dfc3"
+   }
+  },
+  {
+   "pair_id": "2018#45~2024#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2018#45",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "c744895237937123"
+   },
+   "right": {
+    "id": "2024#45",
+    "units_hash": "7ac82772b89e7f5b",
+    "inquiry_hash": "69c7834b6721dfc3"
+   },
+   "focus": "지문에 직접 서술된 행위·결과를 선지가 반대 행위로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       19,
+       20
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       16
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "지문에서 직접 알린 일을 선지는 숨겼다로, 지문에서 포기한 꿈을 선지는 메달을 땄다로 각각 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문에 명시된 행위·결과의 정반대를 말한다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 행위(알림→숨김)의 반대, 오른쪽은 한 문장 안의 꿈의 포기를 성취로 바꾼 것이라는 표지 차이가 있다. 같은 규칙으로 지워지는 두 오답이라는 점만 비교한다."
+  },
+  {
+   "pair_id": "2018#45~2025#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2018#45",
+    "units_hash": "651687f4c389ea1e",
+    "inquiry_hash": "c744895237937123"
+   },
+   "right": {
+    "id": "2025#45",
+    "units_hash": "a3446a7209f89f29",
+    "inquiry_hash": "17c75aafc3b120f0"
+   }
+  },
+  {
+   "pair_id": "2014B#45~2025#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2014B#45",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "cacd256ead2d3787"
+   },
+   "right": {
+    "id": "2025#45",
+    "units_hash": "a3446a7209f89f29",
+    "inquiry_hash": "17c75aafc3b120f0"
+   }
+  },
+  {
+   "pair_id": "2019#45~2025#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2019#45",
+    "units_hash": "09add15228dfc301",
+    "inquiry_hash": "f05a1863f00c9fd7"
+   },
+   "right": {
+    "id": "2025#45",
+    "units_hash": "a3446a7209f89f29",
+    "inquiry_hash": "17c75aafc3b120f0"
+   }
+  },
+  {
+   "pair_id": "2019#45~M1809#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2019#45",
+    "units_hash": "09add15228dfc301",
+    "inquiry_hash": "f05a1863f00c9fd7"
+   },
+   "right": {
+    "id": "M1809#45",
+    "units_hash": "a50e19f5b359a030",
+    "inquiry_hash": "284cc8d70c597723"
+   },
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       14,
+       30
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 애벌레를 채웠다는 일을 선지는 잡지 않았다로, 아버지가 자랑스러워했다는 일을 선지는 자랑스러워하지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 긍정 서술을 not 형 부정문으로 바꿨다",
+    "나머지 선지는 지문 문장과 그대로 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "두 문항 모두 부정어 삽입이라는 같은 표지로 지워진다. 인물·장면은 서로 다르며 이 비교는 부정 삽입 여부만 다룬다."
+  },
+  {
+   "pair_id": "M1809#45~M2509#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M1809#45",
+    "units_hash": "a50e19f5b359a030",
+    "inquiry_hash": "284cc8d70c597723"
+   },
+   "right": {
+    "id": "M2509#45",
+    "units_hash": "8fe5b84688a1a6ac",
+    "inquiry_hash": "b636d822fb221a34"
+   },
+   "focus": "지문 서술의 극성을 선지가 부정 삽입 또는 부정 제거로 뒤집어 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문의 자랑스러워함을 선지는 자랑스러워하지 않았다로, 지문의 not an expert 를 선지는 전문가라고 말했다로 극성을 뒤집는다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 극성을 반대로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 부정을 넣고 오른쪽은 부정을 빼서 방향이 다르다. 두 오답이 같은 규칙(극성 반대)으로 지워진다는 점만 비교한다."
+  },
+  {
+   "pair_id": "2022#45~M1809#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   },
+   "right": {
+    "id": "M1809#45",
+    "units_hash": "a50e19f5b359a030",
+    "inquiry_hash": "284cc8d70c597723"
+   },
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 자랑스러워했다는 일을 선지는 자랑스러워하지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 감정·반응 서술을 not 형 부정으로 바꿨다",
+    "나머지 선지는 지문 문장과 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "두 문항 모두 감정 서술에 부정어를 삽입한 형태다. 이 비교는 극성 반대만 다루며 이야기 상황은 비교하지 않는다."
+  },
+  {
+   "pair_id": "2014B#45~M1809#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2014B#45",
+    "units_hash": "ef0c6e3578282e6f",
+    "inquiry_hash": "cacd256ead2d3787"
+   },
+   "right": {
+    "id": "M1809#45",
+    "units_hash": "a50e19f5b359a030",
+    "inquiry_hash": "284cc8d70c597723"
+   },
+   "focus": "지문의 긍정 서술을 선지가 부정문으로 바꿔 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       25,
+       28
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       8
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 변화를 알아차렸다는 일을 선지는 알아차리지 못했다로, 자랑스러워했다는 일을 선지는 자랑스러워하지 않았다로 부정한다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문의 긍정 서술을 부정으로 바꿨다",
+    "나머지 선지는 지문과 일치한다"
+   ],
+   "decisive_differences": [],
+   "limitation": "부정어 삽입이라는 같은 표지다. 주어(grandpa 를 포함한 인물들과 Ricky)와 상황은 다르며 이 비교는 극성 반대만 다룬다."
+  },
+  {
+   "pair_id": "2017#45~M2006#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2017#45",
+    "units_hash": "21eacc446f42d377",
+    "inquiry_hash": "d125ef3210efb143"
+   },
+   "right": {
+    "id": "M2006#45",
+    "units_hash": "586083e43dffd4a5",
+    "inquiry_hash": "f95a7caad5d440bf"
+   }
+  },
+  {
+   "pair_id": "2020#45~M2006#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2020#45",
+    "units_hash": "09d18116577c2306",
+    "inquiry_hash": "dbe087fa21f3b291"
+   },
+   "right": {
+    "id": "M2006#45",
+    "units_hash": "586083e43dffd4a5",
+    "inquiry_hash": "f95a7caad5d440bf"
+   }
+  },
+  {
+   "pair_id": "2016#45~M2006#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2016#45",
+    "units_hash": "9dffb550d31cb53c",
+    "inquiry_hash": "d932065a2a414ba2"
+   },
+   "right": {
+    "id": "M2006#45",
+    "units_hash": "586083e43dffd4a5",
+    "inquiry_hash": "f95a7caad5d440bf"
+   }
+  },
+  {
+   "pair_id": "2026#45~M2006#45",
+   "status": "not_applicable",
+   "reason": "두 문항의 정답이 서로 다른 종류의 단서(한정절의 바람, 인원 수, 동행 여부, 화자 교체 등)로 가려져, 같은 판단 구조로 묶을 대응이 없다",
+   "left": {
+    "id": "2026#45",
+    "units_hash": "ac4a9343a8650153",
+    "inquiry_hash": "9bf87919d5014797"
+   },
+   "right": {
+    "id": "M2006#45",
+    "units_hash": "586083e43dffd4a5",
+    "inquiry_hash": "f95a7caad5d440bf"
+   }
+  },
+  {
+   "pair_id": "M2106#45~M2509#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "M2106#45",
+    "units_hash": "c43f7b90bd4a845f",
+    "inquiry_hash": "0bf755024799783d"
+   },
+   "right": {
+    "id": "M2509#45",
+    "units_hash": "8fe5b84688a1a6ac",
+    "inquiry_hash": "b636d822fb221a34"
+   },
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       15
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       30
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "지문의 가볍고 즐거운 발걸음을 선지는 무거웠다로, 지문의 not an expert 를 선지는 전문가라고 말했다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 반의어 교체, 오른쪽은 부정어 제거라는 표지 차이가 있다. 두 오답이 같은 규칙(극성 반대)으로 지워진다는 점만 비교한다."
+  },
+  {
+   "pair_id": "2022#45~M2106#45",
+   "status": "ok",
+   "kind": "same_structure",
+   "left": {
+    "id": "2022#45",
+    "units_hash": "9fed3adacfc39d43",
+    "inquiry_hash": "0ca921b95b2802f6"
+   },
+   "right": {
+    "id": "M2106#45",
+    "units_hash": "c43f7b90bd4a845f",
+    "inquiry_hash": "0bf755024799783d"
+   },
+   "focus": "지문 서술의 극성을 선지가 반대로 뒤집어 불일치가 되는 구조",
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       15
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "지문에서 놀랐다는 일을 선지는 놀라지 않았다로, 가볍고 즐거운 발걸음을 선지는 무거웠다로 반대로 바꾼다"
+    }
+   ],
+   "shared_conditions": [
+    "선지가 지문 서술의 정반대를 말한다",
+    "나머지 선지는 지문과 맞는다"
+   ],
+   "decisive_differences": [],
+   "limitation": "왼쪽은 부정어 삽입, 오른쪽은 반의어 교체라는 표지 차이가 있다. 두 오답이 같은 규칙으로 지워진다는 점만 비교한다."
+  }
+ ]
+}
