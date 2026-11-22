@@ -7,7 +7,7 @@
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { lessonsOf } from '@/lib/csat/map/v5/bank'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
-import { plain } from '@/lib/csat/map/v5/plain-words'
+import { plain, plainText } from '@/lib/csat/map/v5/plain-words'
 import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 
 const cellName = (cell: CellId) => { const p = parseCell(cell)!; return `${taskOf(p.task).name} · 난도 ${p.level}단계` }
@@ -17,7 +17,7 @@ const btn = 'inline-flex min-h-[44px] items-center rounded-md border border-[var
 export function reasonOf(view: GoalReachView, cell: CellId): string {
   const g = view.guidance.find((x) => x.cell === cell)
   if (!g) return `${plain('필요 칸')}라서 계획에 넣었어요.`
-  return g.lacking || g.facts.length === 0 ? `아직 판단할 자료가 부족해요 — ${g.accumulate}` : g.facts[0]
+  return plainText(g.lacking || g.facts.length === 0 ? `아직 판단할 자료가 부족해요 — ${g.accumulate}` : g.facts[0])
 }
 
 export interface PlanWeeksV2Props { view: GoalReachView; bank: BankView | null; onChange?: (cell: CellId) => void }

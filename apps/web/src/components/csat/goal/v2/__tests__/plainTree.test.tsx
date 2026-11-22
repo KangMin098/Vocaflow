@@ -34,3 +34,12 @@ describe('GoalReachScreen 옛 컴포넌트 글자', () => {
     expect(plan).not.toMatch(/이 칸에 맞는 교재/)
   })
 })
+
+describe('기준 고르기 · 짧은 확인 · 다른 기준 지도', () => {
+  it('켜짐 — 기준 고르기 화면에 「응답지」 가 없다', () => {
+    const on = renderScreen(GoalReachScreen as never, { screenV2: true, basis: { current: null, suggested: null, tracks: [] } })
+    const off = renderScreen(GoalReachScreen as never, { basis: { current: null, suggested: null, tracks: [] } })
+    expect(text(on)).not.toMatch(/응답지|(?<!빈)칸/)
+    expect(text(off)).not.toBe(text(on))
+  })
+})
