@@ -1,6 +1,6 @@
 {
   "made_by": "scripts/source-genre/writing-band-fit.mjs",
-  "at": "2026-11-22T12:47:38.410Z",
+  "at": "2026-11-22T14:47:39.602Z",
   "judge_ref": {
     "hak1": {
       "abstraction": 1.666,
@@ -393,7 +393,41 @@
           "judge_syntax",
           "judge_inference"
         ],
-        "group": "expository"
+        "group": "expository",
+        "w_rounds": [
+          {
+            "round": "012809c6",
+            "n": 20,
+            "hit_rate": 1,
+            "judged": {
+              "hak1": 20
+            }
+          },
+          {
+            "round": "012809c6-r2",
+            "n": 18,
+            "hit_rate": 0,
+            "judged": {
+              "below": 18
+            }
+          },
+          {
+            "round": "012809c6-r3",
+            "n": 5,
+            "hit_rate": 1,
+            "judged": {
+              "hak1": 5
+            }
+          },
+          {
+            "round": "012809c6-r4",
+            "n": 15,
+            "hit_rate": 1,
+            "judged": {
+              "hak1": 15
+            }
+          }
+        ]
       },
       "hak2": {
         "n": 112,
@@ -405,10 +439,6 @@
         },
         "exam_src": "기출 넣기 70편",
         "targets": {
-          "sent_mean": [
-            19.031,
-            22.929
-          ],
           "vl_avg": [
             2.889,
             3.567
@@ -434,14 +464,38 @@
             5.857
           ]
         },
-        "raise": [
-          "sent_mean"
-        ],
+        "raise": [],
         "lower": [
           "judge_abstraction",
           "judge_inference"
         ],
-        "group": "expository"
+        "group": "expository",
+        "w_rounds": [
+          {
+            "round": "12f85ea3",
+            "n": 30,
+            "hit_rate": 0.833,
+            "judged": {
+              "hak2": 25,
+              "hak1": 3,
+              "top": 2
+            }
+          }
+        ],
+        "w_dropped": [
+          {
+            "axis": "sent_mean",
+            "was": "raise",
+            "ok_median": 17,
+            "target": [
+              19.031,
+              22.929
+            ],
+            "ok_rounds": [
+              "12f85ea3"
+            ]
+          }
+        ]
       },
       "top": {
         "n": 100,
@@ -489,7 +543,18 @@
         "lower": [
           "judge_abstraction"
         ],
-        "group": "expository"
+        "group": "expository",
+        "w_rounds": [
+          {
+            "round": "eec0690e",
+            "n": 30,
+            "hit_rate": 0.6,
+            "judged": {
+              "top": 18,
+              "hak2": 12
+            }
+          }
+        ]
       }
     },
     "long_reference": {
@@ -606,10 +671,6 @@
             13.652,
             23.045
           ],
-          "vl_avg": [
-            2.548,
-            3.269
-          ],
           "hard_ratio": [
             0.11,
             0.205
@@ -635,10 +696,49 @@
           "judge_abstraction",
           "judge_vocab"
         ],
-        "lower": [
-          "vl_avg"
+        "lower": [],
+        "group": "narrative",
+        "w_rounds": [
+          {
+            "round": "db8344a7",
+            "n": 13,
+            "hit_rate": 0,
+            "judged": {
+              "hak2": 13
+            }
+          },
+          {
+            "round": "db8344a7-r2",
+            "n": 16,
+            "hit_rate": 1,
+            "judged": {
+              "top": 16
+            }
+          },
+          {
+            "round": "db8344a7-r3",
+            "n": 6,
+            "hit_rate": 1,
+            "judged": {
+              "top": 6
+            }
+          }
         ],
-        "group": "narrative"
+        "w_dropped": [
+          {
+            "axis": "vl_avg",
+            "was": "lower",
+            "ok_median": 3.922,
+            "target": [
+              2.548,
+              3.269
+            ],
+            "ok_rounds": [
+              "db8344a7-r2",
+              "db8344a7-r3"
+            ]
+          }
+        ]
       }
     },
     "main_point": {
@@ -889,21 +989,9 @@
         },
         "exam_src": "기출 심경 33편",
         "targets": {
-          "sent_mean": [
-            10.364,
-            12.846
-          ],
-          "vl_avg": [
-            2.188,
-            2.788
-          ],
           "hard_ratio": [
             0.063,
             0.154
-          ],
-          "clauses_per_sent": [
-            0.176,
-            0.4
           ],
           "passive_per_sent": [
             0,
@@ -912,10 +1000,6 @@
           "abstract_ratio": [
             0.042,
             0.167
-          ],
-          "concepts_per_sent": [
-            2.077,
-            3
           ]
         },
         "raise": [
@@ -924,13 +1008,106 @@
           "judge_vocab",
           "judge_inference"
         ],
-        "lower": [
-          "sent_mean",
-          "vl_avg",
-          "clauses_per_sent",
-          "concepts_per_sent"
+        "lower": [],
+        "group": "narrative",
+        "w_rounds": [
+          {
+            "round": "6f297431",
+            "n": 20,
+            "hit_rate": 0.3,
+            "judged": {
+              "top": 6,
+              "hak2": 6,
+              "hak1": 8
+            }
+          },
+          {
+            "round": "6f297431-r2",
+            "n": 18,
+            "hit_rate": 0,
+            "judged": {
+              "hak1": 11,
+              "hak2": 7
+            }
+          },
+          {
+            "round": "6f297431-r3",
+            "n": 15,
+            "hit_rate": 0.267,
+            "judged": {
+              "hak2": 10,
+              "top": 4,
+              "hak1": 1
+            }
+          },
+          {
+            "round": "6f297431-r4",
+            "n": 4,
+            "hit_rate": 1,
+            "judged": {
+              "top": 4
+            }
+          },
+          {
+            "round": "6f297431-r5",
+            "n": 13,
+            "hit_rate": 0.385,
+            "judged": {
+              "top": 5,
+              "hak2": 8
+            }
+          }
         ],
-        "group": "narrative"
+        "w_dropped": [
+          {
+            "axis": "sent_mean",
+            "was": "lower",
+            "ok_median": 20.625,
+            "target": [
+              10.364,
+              12.846
+            ],
+            "ok_rounds": [
+              "6f297431-r4"
+            ]
+          },
+          {
+            "axis": "vl_avg",
+            "was": "lower",
+            "ok_median": 4.282,
+            "target": [
+              2.188,
+              2.788
+            ],
+            "ok_rounds": [
+              "6f297431-r4"
+            ]
+          },
+          {
+            "axis": "clauses_per_sent",
+            "was": "lower",
+            "ok_median": 1.125,
+            "target": [
+              0.176,
+              0.4
+            ],
+            "ok_rounds": [
+              "6f297431-r4"
+            ]
+          },
+          {
+            "axis": "concepts_per_sent",
+            "was": "lower",
+            "ok_median": 5.375,
+            "target": [
+              2.077,
+              3
+            ],
+            "ok_rounds": [
+              "6f297431-r4"
+            ]
+          }
+        ]
       }
     },
     "order_choice": {
@@ -947,14 +1124,6 @@
           "sent_mean": [
             15.528,
             19.446
-          ],
-          "vl_avg": [
-            2.533,
-            3.142
-          ],
-          "hard_ratio": [
-            0.082,
-            0.182
           ],
           "clauses_per_sent": [
             0.382,
@@ -973,16 +1142,70 @@
             4.953
           ]
         },
-        "raise": [
-          "vl_avg",
-          "hard_ratio"
-        ],
+        "raise": [],
         "lower": [
           "judge_abstraction",
           "judge_syntax",
           "judge_inference"
         ],
-        "group": "expository"
+        "group": "expository",
+        "w_rounds": [
+          {
+            "round": "956b63f6",
+            "n": 15,
+            "hit_rate": 0.8,
+            "judged": {
+              "hak1": 12,
+              "hak2": 3
+            }
+          },
+          {
+            "round": "956b63f6-r2",
+            "n": 4,
+            "hit_rate": 1,
+            "judged": {
+              "hak1": 4
+            }
+          },
+          {
+            "round": "956b63f6-r3",
+            "n": 16,
+            "hit_rate": 1,
+            "judged": {
+              "hak1": 16
+            }
+          }
+        ],
+        "w_dropped": [
+          {
+            "axis": "vl_avg",
+            "was": "raise",
+            "ok_median": 2.426,
+            "target": [
+              2.533,
+              3.142
+            ],
+            "ok_rounds": [
+              "956b63f6",
+              "956b63f6-r2",
+              "956b63f6-r3"
+            ]
+          },
+          {
+            "axis": "hard_ratio",
+            "was": "raise",
+            "ok_median": 0.064,
+            "target": [
+              0.082,
+              0.182
+            ],
+            "ok_rounds": [
+              "956b63f6",
+              "956b63f6-r2",
+              "956b63f6-r3"
+            ]
+          }
+        ]
       },
       "hak2": {
         "n": 128,
@@ -1028,7 +1251,18 @@
           "judge_abstraction",
           "judge_inference"
         ],
-        "group": "expository"
+        "group": "expository",
+        "w_rounds": [
+          {
+            "round": "91954af1",
+            "n": 15,
+            "hit_rate": 0.8,
+            "judged": {
+              "hak2": 12,
+              "hak1": 3
+            }
+          }
+        ]
       },
       "top": {
         "n": 118,
@@ -1185,33 +1419,13 @@
         },
         "exam_src": "기출 목적 34편",
         "targets": {
-          "sent_mean": [
-            13.332,
-            18
-          ],
           "vl_avg": [
             2.461,
             3.105
           ],
-          "hard_ratio": [
-            0.098,
-            0.154
-          ],
-          "clauses_per_sent": [
-            0.286,
-            0.5
-          ],
-          "passive_per_sent": [
-            0,
-            0.143
-          ],
           "abstract_ratio": [
             0.177,
             0.315
-          ],
-          "concepts_per_sent": [
-            3.438,
-            5.107
           ]
         },
         "raise": [
@@ -1220,14 +1434,98 @@
           "judge_vocab",
           "judge_inference"
         ],
-        "lower": [
-          "sent_mean",
-          "hard_ratio",
-          "clauses_per_sent",
-          "passive_per_sent",
-          "concepts_per_sent"
+        "lower": [],
+        "group": "practical",
+        "w_rounds": [
+          {
+            "round": "74925ffb",
+            "n": 20,
+            "hit_rate": 0,
+            "judged": {
+              "hak2": 18,
+              "hak1": 2
+            }
+          },
+          {
+            "round": "74925ffb-r2",
+            "n": 17,
+            "hit_rate": 0.059,
+            "judged": {
+              "hak2": 16,
+              "top": 1
+            }
+          },
+          {
+            "round": "74925ffb-r3",
+            "n": 19,
+            "hit_rate": 1,
+            "judged": {
+              "top": 19
+            }
+          }
         ],
-        "group": "practical"
+        "w_dropped": [
+          {
+            "axis": "sent_mean",
+            "was": "lower",
+            "ok_median": 23.714,
+            "target": [
+              13.332,
+              18
+            ],
+            "ok_rounds": [
+              "74925ffb-r3"
+            ]
+          },
+          {
+            "axis": "hard_ratio",
+            "was": "lower",
+            "ok_median": 0.278,
+            "target": [
+              0.098,
+              0.154
+            ],
+            "ok_rounds": [
+              "74925ffb-r3"
+            ]
+          },
+          {
+            "axis": "clauses_per_sent",
+            "was": "lower",
+            "ok_median": 0.857,
+            "target": [
+              0.286,
+              0.5
+            ],
+            "ok_rounds": [
+              "74925ffb-r3"
+            ]
+          },
+          {
+            "axis": "passive_per_sent",
+            "was": "lower",
+            "ok_median": 0.429,
+            "target": [
+              0,
+              0.143
+            ],
+            "ok_rounds": [
+              "74925ffb-r3"
+            ]
+          },
+          {
+            "axis": "concepts_per_sent",
+            "was": "lower",
+            "ok_median": 5.571,
+            "target": [
+              3.438,
+              5.107
+            ],
+            "ok_rounds": [
+              "74925ffb-r3"
+            ]
+          }
+        ]
       }
     },
     "summary": {

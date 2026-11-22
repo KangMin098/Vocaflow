@@ -1,0 +1,13 @@
+{
+  "$comment": "W 집필 주문 → 목표 띠(writing-band-fit.mjs 의 W 실측 보정 입력). 근거 = vocaflow-csat-redesign-20261114 의 _now/NOW_W.md · STATUS_W.md. 목표 띠를 기록에서 확인하지 못한 주문(0e44ac4f · 18212b86 · a1ec98db · a7e897c1 · b1af7335 · db63b375)은 넣지 않는다.",
+  "orders": {
+    "6f297431": { "band": "top", "note": "고3 R5-D1 심경" },
+    "74925ffb": { "band": "top", "note": "고3 R5-D1 목적" },
+    "db8344a7": { "band": "top", "note": "고3 R1-D1 지칭(장문)" },
+    "eec0690e": { "band": "top", "note": "고3 넣기" },
+    "12f85ea3": { "band": "hak2", "note": "고2 넣기" },
+    "91954af1": { "band": "hak2", "note": "고2 순서" },
+    "956b63f6": { "band": "hak1", "note": "고1 R2 순서" },
+    "012809c6": { "band": "hak1", "note": "고1 R2 넣기" }
+  }
+}

@@ -29,9 +29,15 @@ for (const g of groups) for (const c of nd(path.join(EB, `candidates-${g}.ndjson
 const judged = new Map()
 for (const f of fs.readdirSync(EB).filter((n) => /^v21-judge-.*\.ndjson$/.test(n))) for (const j of nd(path.join(EB, f))) if (!judged.has(j.key)) judged.set(j.key, j)
 
-const db = await serviceDb()
-const ids = [...new Set(cands.map((c) => c.article_id))]
-const specs = new Map((await selectIn(db, 'library_articles', 'id, source_id, composed_spec', 'id', ids)).map((r) => [r.id, r]))
+// --no-db: DB 를 읽지 않고 지난 실행의 칸(work/writing-band-fit/writing-band-fit.json cells)을 그대로 쓰고 W 실측 보정만 다시 얹는다(DB 조회가 막힌 때).
+const NO_DB = process.argv.includes('--no-db')
+const PRIOR_FILE = path.join(ROOT, 'scripts/source-genre/work/writing-band-fit/writing-band-fit.json')
+let specs = new Map()
+if (!NO_DB) {
+  const db = await serviceDb()
+  const ids = [...new Set(cands.map((c) => c.article_id))]
+  specs = new Map((await selectIn(db, 'library_articles', 'id, source_id, composed_spec', 'id', ids)).map((r) => [r.id, r]))
+}
 
 // 목표 유형 · 띠 이름 맞추기(작업 E 의 target_type · P4R 의 item_type → 공장 유형 이름)
 const TYPE = { insertion: 'insert', insert: 'insert', order: 'order_choice', order_choice: 'order_choice', blank: 'blank', purpose: 'purpose', mood: 'mood', emotion: 'mood', implication: 'implication', irrelevant: 'irrelevant', topic: 'topic', main_point: 'main_point', claim: 'claim', title: 'title', summary: 'summary', reference: 'long_reference', long_reference: 'long_reference', content_match: 'content_match', gist: 'main_point' }
@@ -90,6 +96,31 @@ for (const cell of [...cells.values()].sort((a, b) => a.type.localeCompare(b.typ
   }
   out.push(row)
 }
+if (NO_DB) out.splice(0, out.length, ...JSON.parse(fs.readFileSync(PRIOR_FILE, 'utf8')).cells)
+
+// ── W 실측 보정(지시판 23:44) ── W 의 집필 주문 라운드(_f/W_order-<주문>[-rN]-ids.json)마다 G 의 측정 · 띠 판정으로 적중을 센다(DB 없음).
+// 목표 띠는 주문마다 W 기록(NOW_W · STATUS_W)에서 옮긴 writing-band-fit.orders.json — 거기 없는 주문은 세지 않는다.
+// 적중 80% 이상 · 4편 이상인 라운드(성공 라운드)의 축 중앙이 표의 지시와 반대쪽 기출 범위 밖이면(내리라는데 성공 글은 위 · 올리라는데 성공 글은 아래)
+// 그 지시를 뗀다 — 그 축을 따르면 실제로 맞은 글에서 멀어진다. 뗀 축은 칸의 w_dropped 에 근거와 함께 남긴다.
+const W_DIR = process.env.W_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_f'
+const ORDERS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/source-genre/writing-band-fit.orders.json'), 'utf8')).orders
+const W_TYPE = { mood: 'mood', purpose: 'purpose', insert: 'insert', order: 'order_choice', reference: 'long_reference', refer: 'long_reference', long_reference: 'long_reference' }
+const wRounds = []
+for (const f of fs.existsSync(W_DIR) ? fs.readdirSync(W_DIR).filter((n) => /^W_order-.+-ids\.json$/.test(n)).sort() : []) {
+  const name = f.slice('W_order-'.length, -'-ids.json'.length)
+  const band = ORDERS[name.split('-')[0]]?.band
+  if (!band) continue
+  const group = `newtext-order-${name}`
+  const idsj = JSON.parse(fs.readFileSync(path.join(W_DIR, f), 'utf8'))
+  const type = W_TYPE[idsj.rows?.[0]?.bank_type] ?? idsj.rows?.[0]?.bank_type
+  const cf = path.join(EB, `candidates-${group}.ndjson`)
+  if (!fs.existsSync(cf)) continue
+  const rows = nd(cf).map((c) => ({ c, j: judged.get(`${group}|${c.article_id}|${c.span_index}`) })).filter((x) => x.j)
+  if (!rows.length) continue
+  const dist = {}
+  for (const x of rows) dist[x.j.band] = (dist[x.j.band] ?? 0) + 1
+  wRounds.push({ round: name, type, band, n: rows.length, judged: dist, hit_rate: r3((dist[band] ?? 0) / rows.length), medians: Object.fromEntries(TABLE_AXES.map((k) => [k, r3(med(rows.map((x) => x.c[k])))])) })
+}
 
 // ── 유형 × 띠 집필 맞춤 표(_seed-rewrite bandGuidance 가 읽는다) ── 표본 10편 이상인 목표 띠 칸만 · 목표 범위 = 기출 IQR
 // 적중 80% 이상 칸은 판정 축 지시를 붙이지 않는다 — 이미 띠에 맞는데 판정 평균 차이만으로 흔들면 적중을 잃는다(수치 축만 기출 IQR 로 다듬음).
@@ -103,6 +134,43 @@ for (const r of out.filter((x) => x.exam && x.n >= 10)) {
     raise: [...r.axis_drift.filter((d) => d.dir === 'up').map((d) => d.axis), ...(r.hit_rate >= HIT_OK ? [] : r.judge_drift).filter((d) => d.dir === 'up').map((d) => `judge_${d.axis}`)],
     lower: [...r.axis_drift.filter((d) => d.dir === 'down').map((d) => d.axis), ...(r.hit_rate >= HIT_OK ? [] : r.judge_drift).filter((d) => d.dir === 'down').map((d) => `judge_${d.axis}`)],
     group: GROUP[r.type] ?? 'expository',
+  }
+}
+const W_OK = { hit: 0.8, n: 4 }
+for (const [type, bs] of Object.entries(table)) for (const [band, c] of Object.entries(bs)) {
+  const rounds = wRounds.filter((w) => w.type === type && w.band === band)
+  if (!rounds.length) continue
+  c.w_rounds = rounds.map((w) => ({ round: w.round, n: w.n, hit_rate: w.hit_rate, judged: w.judged }))
+  const ok = rounds.filter((w) => w.hit_rate >= W_OK.hit && w.n >= W_OK.n)
+  if (!ok.length) continue
+  const dropped = []
+  const against = (axis, dir) => {
+    const t = c.targets[axis]
+    if (!t) return null
+    const meds = ok.map((w) => w.medians[axis]).filter((v) => v != null)
+    const m = med(meds)
+    if (m == null) return null
+    return (dir === 'down' && m > t[1]) || (dir === 'up' && m < t[0]) ? m : null
+  }
+  // 빗나간 라운드가 그 지시 방향 쪽으로 빗나갔으면(올리라는 칸에서 띠 아래로 떨어진 라운드가 있으면) 지시를 그대로 둔다 — 떼면 그쪽으로 다시 떨어진다.
+  const RANK = { below: 0, hak1: 1, hak2: 2, top: 3, above: 4 }
+  const side = (w) => Object.entries(w.judged).reduce((s, [b, n]) => s + Math.sign((RANK[b] ?? RANK[band]) - RANK[band]) * n, 0)
+  const missed = rounds.filter((w) => w.hit_rate < W_OK.hit)
+  const missedUnder = missed.some((w) => side(w) < 0)
+  const missedOver = missed.some((w) => side(w) > 0)
+  for (const [list, dir] of [['raise', 'up'], ['lower', 'down']]) {
+    if ((dir === 'up' && missedUnder) || (dir === 'down' && missedOver)) continue
+    c[list] = c[list].filter((axis) => {
+      const m = axis.startsWith('judge_') ? null : against(axis, dir)
+      if (m == null) return true
+      dropped.push({ axis, was: list, ok_median: m, target: c.targets[axis], ok_rounds: ok.map((w) => w.round) })
+      return false
+    })
+  }
+  if (dropped.length) {
+    c.w_dropped = dropped
+    // 뗀 축은 기출 범위를 집필 목표로 내보내지 않는다(그 범위로 쓰면 맞은 글에서 멀어진다) — 범위는 w_dropped.target 에 남김
+    for (const d of dropped) delete c.targets[d.axis]
   }
 }
 const tableFile = path.join(ROOT, 'scripts/source-genre/writing-band-fit.table.json')
@@ -138,6 +206,16 @@ for (const [type, bs] of Object.entries(table).sort()) for (const band of ['hak1
   const rng = (k) => (c.targets[k] ? `${f2(c.targets[k][0])}–${f2(c.targets[k][1])}` : '·')
   md.push(`| ${TYPE_KO[type] ?? type} | ${BAND_KO[band]} | ${c.n} | ${Math.round(c.hit_rate * 100)}% | ${Object.entries(c.judged).map(([b, n]) => `${b} ${n}`).join(' · ')} | ${c.raise.map(axisName).join(' · ') || '·'} | ${c.lower.map(axisName).join(' · ') || '·'} | ${rng('sent_mean')} | ${rng('vl_avg')} | ${rng('hard_ratio')} | ${rng('clauses_per_sent')} | ${rng('abstract_ratio')} | ${c.exam_src} |`)
 }
+md.push('', '## W 실측 보정 — 집필 주문 라운드별 적중', '')
+md.push(`W 집필 주문(목표 띠는 \`writing-band-fit.orders.json\`)의 라운드마다 G 띠 판정으로 센 적중. 적중 ${W_OK.hit * 100}% 이상 · ${W_OK.n}편 이상 라운드가 표의 올림 · 내림과 반대쪽으로 기출 범위를 벗어나면 그 지시를 뗐다(맞은 글에서 멀어지는 지시). 판정 축 지시는 그대로 둔다.`, '')
+md.push('| 유형 | 목표 띠 | 라운드(편 · 적중) | 뗀 지시(성공 라운드 중앙 · 기출 범위) |', '|---|---|---|---|')
+for (const [type, bs] of Object.entries(table).sort()) for (const band of ['hak1', 'hak2', 'top']) {
+  const c = bs[band]
+  if (!c?.w_rounds) continue
+  const dr = (c.w_dropped ?? []).map((d) => `${axisName(d.axis)} ${d.was === 'lower' ? '내림' : '올림'} 뗌(${f2(d.ok_median)} · ${f2(d.target[0])}–${f2(d.target[1])})`).join(' · ') || '·'
+  md.push(`| ${TYPE_KO[type] ?? type} | ${BAND_KO[band]} | ${c.w_rounds.map((w) => `${w.round} ${w.n}편 ${Math.round(w.hit_rate * 100)}%`).join(' · ')} | ${dr} |`)
+}
+md.push('', '- 읽기: 고3 목적 · 심경 · 장문은 **기출보다 긴 문장 · 높은 낱말 · 많은 절**로 쓴 라운드(목적 r3 · 심경 r4 · 지칭 r2 · r3)가 top 에 맞았다. 표의 옛 「내림」(앞 라운드가 아래로 쏠린 칸의 기출 중앙 맞춤)은 그 방향과 반대라 뗐다. 고3 목적 · 심경 출제 통과(R5-D1 1권 25/26 · 2권 11/13)는 출제 K1 결과로, 띠 표와 별개다.')
 md.push('', '## 집필 지시 줄', '')
 md.push('`bandGuidance(band, type)` 가 칸의 올릴 · 내릴 축마다 아래 줄 하나를 붙인다(맨 앞에 갈래 줄 하나). 줄 글은 `_seed-rewrite.mjs` 의 `AXIS_LINES` · `GROUP_LINES`.', '')
 md.push('- 갈래: 설명 · 논증 = 풍부한 낱말 · 평이한 논리 / 서사 = 한 장면 · 한 인물 · 행동과 지각으로 드러낸 마음 / 실용 = 정해진 받는 이 · 격식 어투 · 요청 하나.')
