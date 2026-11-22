@@ -1,0 +1,41 @@
+{
+  "reviewer": "rv-v3p-fix4-20261122",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "M1809#26~M2006#28",
+      "verdict": "pass",
+      "content_hash": "03ec20d0695e8146",
+      "codes": [],
+      "why": "두 선지 모두 원문 표지(No cash · No Entry Fee)와 반대 내용이라 거짓이고 같은 규칙으로 판정된다. 발문 극성 차이를 limitation 에 밝혀 same_structure 가 맞다"
+    },
+    {
+      "pair_id": "M1809#26~M2406#28",
+      "verdict": "pass",
+      "content_hash": "2de6200256e54a17",
+      "codes": [],
+      "why": "현금 기부(No cash)·정원 무제한(Only 10 kids) 모두 원문 제한 표지를 뒤집은 거짓 진술로 같은 규칙이다. 발문 극성 차이는 limitation 에 있다"
+    },
+    {
+      "pair_id": "2018#24~2019#25",
+      "verdict": "pass",
+      "content_hash": "ab50102aa036a7c2",
+      "codes": [],
+      "why": "1,064→1,572 는 약 1.48배로 두 배 진술이 거짓, 1,079,000>858,000 으로 세 배 초과 진술이 참 — 같은 배수 진술 단서가 판정을 실제로 갈라 contrast 가 맞다"
+    },
+    {
+      "pair_id": "2022#29~M2706#29",
+      "verdict": "pass",
+      "content_hash": "73fe46740104333e",
+      "codes": [],
+      "why": "producing(3번 문장 when 절 뒤 분사구문)·Allowed(7번 문장 주절 주어 수동) 모두 의미상 주어와의 능동·수동 관계로 맞는 형태라 같은 판정 규칙이다"
+    },
+    {
+      "pair_id": "M2106#26~M2409#26",
+      "verdict": "pass",
+      "content_hash": "d095866dc3a310d7",
+      "codes": [],
+      "why": "poorly received(7번)·continued to perform(9번)을 각각 반대로 바꾼 거짓 진술로 같은 규칙이다. 오른쪽 덧붙임은 limitation 에 밝혔다"
+    }
+  ]
+}

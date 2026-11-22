@@ -1,0 +1,128 @@
+{
+  "reviewer": "rv-v3p-57",
+  "criteria": "pair-v1.0",
+  "verdicts": [
+    {
+      "pair_id": "2015#30~2025#30",
+      "verdict": "pass",
+      "content_hash": "8393a2f53e198d4c",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2025#30~M2206#30",
+      "verdict": "revise",
+      "content_hash": "b703b59b416bcd2d",
+      "codes": [
+        "P3"
+      ],
+      "why": "limitation 이 「왼쪽은 밑줄 친 낱말 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다」고 적었으나 두 문항의 선지 구성은 같다 — 쌍에 맞지 않는 틀 문장이다. 수정: 구성이 같다고 적거나 그 구절을 지운다"
+    },
+    {
+      "pair_id": "2025#30~M2106#30",
+      "verdict": "revise",
+      "content_hash": "06d29b43b5d43271",
+      "codes": [
+        "P3"
+      ],
+      "why": "limitation 이 「왼쪽은 밑줄 친 낱말 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다」고 적었으나 두 문항의 선지 구성은 같다 — 쌍에 맞지 않는 틀 문장이다. 수정: 구성이 같다고 적거나 그 구절을 지운다"
+    },
+    {
+      "pair_id": "2026#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "7d44257c344c97ec",
+      "codes": [
+        "P1"
+      ],
+      "why": "M2406#30 1번 선지의 protective 는 independent 의 반의어가 아니다(사전 지식을 「보호하는」이라는 다른 뜻의 낱말). 「한 낱말을 반의어로 치환」이라는 공통 조건과 relation 이 이 선지에 맞지 않고, 설명도 protective 가 왜 6번 문장과 어긋나는지(1번 문장: 사전 지식 의존=자율성 결여 → 경험 뒤엔 사전 지식에서 independent)를 말하지 않는다. 수정: 오른쪽을 「independent 자리에 의미가 다른 protective 를 넣어 1·6번 문장의 자율성 방향과 맞지 않는다」로 고치고 shared_conditions 의 「반의어 치환」을 「문맥 방향과 맞지 않는 낱말로 바꿈」으로 바꾸거나, 반의어 치환 쌍을 유지하려면 이 선지를 빼라"
+    },
+    {
+      "pair_id": "2015#30~2026#30",
+      "verdict": "pass",
+      "content_hash": "c6aeda7cf0eeead5",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2026#30~M1809#29",
+      "verdict": "pass",
+      "content_hash": "3ef976bcdc42d84e",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2018#29~2026#30",
+      "verdict": "revise",
+      "content_hash": "8f3ce9224ec82100",
+      "codes": [
+        "P3"
+      ],
+      "why": "limitation 이 「왼쪽은 밑줄 친 낱말 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다」고 적었으나 두 문항의 선지 구성은 같다 — 쌍에 맞지 않는 틀 문장이다. 수정: 구성이 같다고 적거나 그 구절을 지운다"
+    },
+    {
+      "pair_id": "M1809#29~M2406#30",
+      "verdict": "revise",
+      "content_hash": "e51e0722f5fa075b",
+      "codes": [
+        "P1",
+        "P3"
+      ],
+      "why": "M2406#30 1번 선지의 protective 는 independent 의 반의어가 아니다(사전 지식을 「보호하는」이라는 다른 뜻의 낱말). 「한 낱말을 반의어로 치환」이라는 공통 조건과 relation 이 이 선지에 맞지 않고, 설명도 protective 가 왜 6번 문장과 어긋나는지(1번 문장: 사전 지식 의존=자율성 결여 → 경험 뒤엔 사전 지식에서 independent)를 말하지 않는다. 수정: 오른쪽을 「independent 자리에 의미가 다른 protective 를 넣어 1·6번 문장의 자율성 방향과 맞지 않는다」로 고치고 shared_conditions 의 「반의어 치환」을 「문맥 방향과 맞지 않는 낱말로 바꿈」으로 바꾸거나, 반의어 치환 쌍을 유지하려면 이 선지를 빼라 / limitation 이 「왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다」고 적었으나 두 문항의 선지 구성은 같다 — 쌍에 맞지 않는 틀 문장이다. 수정: 구성이 같다고 적거나 그 구절을 지운다"
+    },
+    {
+      "pair_id": "2015#30~M1809#29",
+      "verdict": "revise",
+      "content_hash": "c647a3d300eab888",
+      "codes": [
+        "P3"
+      ],
+      "why": "limitation 이 「왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다」고 적었으나 두 문항의 선지 구성은 같다 — 쌍에 맞지 않는 틀 문장이다. 수정: 구성이 같다고 적거나 그 구절을 지운다"
+    },
+    {
+      "pair_id": "2018#29~M1809#29",
+      "verdict": "pass",
+      "content_hash": "a99ef8bc364aa356",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2025#30~M1809#29",
+      "verdict": "pass",
+      "content_hash": "e1d8bb75a3650eaf",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2015#30~M2006#30",
+      "verdict": "pass",
+      "content_hash": "f4022c76a623fbe1",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "M2006#30~M2406#30",
+      "verdict": "revise",
+      "content_hash": "b07dba9dbae6ac2d",
+      "codes": [
+        "P1"
+      ],
+      "why": "M2406#30 1번 선지의 protective 는 independent 의 반의어가 아니다(사전 지식을 「보호하는」이라는 다른 뜻의 낱말). 「한 낱말을 반의어로 치환」이라는 공통 조건과 relation 이 이 선지에 맞지 않고, 설명도 protective 가 왜 6번 문장과 어긋나는지(1번 문장: 사전 지식 의존=자율성 결여 → 경험 뒤엔 사전 지식에서 independent)를 말하지 않는다. 수정: 오른쪽을 「independent 자리에 의미가 다른 protective 를 넣어 1·6번 문장의 자율성 방향과 맞지 않는다」로 고치고 shared_conditions 의 「반의어 치환」을 「문맥 방향과 맞지 않는 낱말로 바꿈」으로 바꾸거나, 반의어 치환 쌍을 유지하려면 이 선지를 빼라"
+    },
+    {
+      "pair_id": "2016#29~M2006#30",
+      "verdict": "pass",
+      "content_hash": "32ceaae8ee1c0420",
+      "codes": [],
+      "why": "두 선지 모두 지워지는 낱말이 근거 문장이 정한 방향과 실제로 반대(문맥상 부적절)이고 각 선지 번호·문장 번호가 입력 v3 decisive 와 맞아 같은 판정 규칙이다. limitation 도 쌍에 맞다"
+    },
+    {
+      "pair_id": "2018#29~M2006#30",
+      "verdict": "revise",
+      "content_hash": "27f5a005e58cf711",
+      "codes": [
+        "P3"
+      ],
+      "why": "limitation 이 「왼쪽은 밑줄 친 낱말 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다」고 적었으나 두 문항의 선지 구성은 같다 — 쌍에 맞지 않는 틀 문장이다. 수정: 구성이 같다고 적거나 그 구절을 지운다"
+    }
+  ]
+}

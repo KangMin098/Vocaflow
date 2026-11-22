@@ -1,0 +1,679 @@
+{
+  "chunk": "v3p-54",
+  "writer_run": "wr-v3p-54",
+  "pairs": [
+    {
+      "pair_id": "2014A#28~M2406#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#28",
+        "units_hash": "ad7eb2d65babc701",
+        "inquiry_hash": "561b7397cabab073"
+      },
+      "right": {
+        "id": "M2406#30",
+        "units_hash": "753c31a704dfa0e3",
+        "inquiry_hash": "5e5eb9d9d92959ac"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              2,
+              3
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽은 1번 선지는 (A) frequently 한 칸만 어긋난다 — 3번 문장의 regularly interrupted 가 조용한 시간을 드물게 만든다. 오른쪽은 1번 선지는 (C) protective 한 칸만 어긋난다 — 충분한 경험 뒤에는 사전 지식에서 벗어난다는 6번 문장과 1번 문장의 자율성 방향이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 앞뒤 문장의 상황, 오른쪽이 After 시간 표지로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2014A#28~2015#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#28",
+        "units_hash": "ad7eb2d65babc701",
+        "inquiry_hash": "561b7397cabab073"
+      },
+      "right": {
+        "id": "2015#30",
+        "units_hash": "ca079b16b02493bc",
+        "inquiry_hash": "252be7aff9484e9d"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽은 5번 선지는 (C) decrease 한 칸만 어긋난다 — 7번 문장 as will the quality 와 8번 문장의 만족이 상승 방향을 정한다. 오른쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 as will 동조 표지, 오른쪽이 관계절 앞 문장로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2014A#28~M2309#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#28",
+        "units_hash": "ad7eb2d65babc701",
+        "inquiry_hash": "561b7397cabab073"
+      },
+      "right": {
+        "id": "M2309#30",
+        "units_hash": "163ecc36f6484bff",
+        "inquiry_hash": "98b6d0c10d5075a5"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              2,
+              3
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽은 1번 선지는 (A) frequently 한 칸만 어긋난다 — 3번 문장의 regularly interrupted 가 조용한 시간을 드물게 만든다. 오른쪽은 6번 문장 ⑤의 diminished(줄어든다)는 대중이 둘에게 같은 신뢰를 주는 사실이 5번 문장의 좌절을 키운다는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 앞뒤 문장의 상황, 오른쪽이 by the fact that 이유로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2014A#28~M1809#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014A#28",
+        "units_hash": "ad7eb2d65babc701",
+        "inquiry_hash": "561b7397cabab073"
+      },
+      "right": {
+        "id": "M1809#29",
+        "units_hash": "602f5b60339197a2",
+        "inquiry_hash": "d5f2991e2e940198"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              7,
+              8
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              8
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽은 5번 선지는 (C) decrease 한 칸만 어긋난다 — 7번 문장 as will the quality 와 8번 문장의 만족이 상승 방향을 정한다. 오른쪽은 3번 선지는 (C) inseparable 한 칸만 어긋난다 — 8번 문장의 entangled 와 대조되어 free from 이 와야 한다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 as will 동조 표지, 오른쪽이 대조 표현로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#28~2015#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#28",
+        "units_hash": "ec80fe8fc802aa07",
+        "inquiry_hash": "f8170abfc2e27cbb"
+      },
+      "right": {
+        "id": "2015#30",
+        "units_hash": "ca079b16b02493bc",
+        "inquiry_hash": "252be7aff9484e9d"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽은 6번 문장 ④의 evade(책임을 피한다)는 두꺼운 껍질이 불필요해진 까닭, 곧 농부가 보관을 맡는다는 방향과 반대다. 오른쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 인과 접속(as), 오른쪽이 관계절 앞 문장로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#28~M2406#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#28",
+        "units_hash": "ec80fe8fc802aa07",
+        "inquiry_hash": "f8170abfc2e27cbb"
+      },
+      "right": {
+        "id": "M2406#30",
+        "units_hash": "753c31a704dfa0e3",
+        "inquiry_hash": "5e5eb9d9d92959ac"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽은 6번 문장 ④의 evade(책임을 피한다)는 두꺼운 껍질이 불필요해진 까닭, 곧 농부가 보관을 맡는다는 방향과 반대다. 오른쪽은 1번 선지는 (C) protective 한 칸만 어긋난다 — 충분한 경험 뒤에는 사전 지식에서 벗어난다는 6번 문장과 1번 문장의 자율성 방향이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 인과 접속(as), 오른쪽이 After 시간 표지로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#28~2017#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#28",
+        "units_hash": "ec80fe8fc802aa07",
+        "inquiry_hash": "f8170abfc2e27cbb"
+      },
+      "right": {
+        "id": "2017#29",
+        "units_hash": "2f22304f38e15b1b",
+        "inquiry_hash": "684f969de106b5b7"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              3
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽은 6번 문장 ④의 evade(책임을 피한다)는 두꺼운 껍질이 불필요해진 까닭, 곧 농부가 보관을 맡는다는 방향과 반대다. 오른쪽은 5번 선지는 (B) forbids 한 칸만 어긋난다 — 3번 문장 In the absence of 와 겹쳐 벤치마킹을 허용하는 절차가 없다는 뜻(allows)이어야 한다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 인과 접속(as), 오른쪽이 In the absence of 부재 표지로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2014B#28~M2106#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2014B#28",
+        "units_hash": "ec80fe8fc802aa07",
+        "inquiry_hash": "f8170abfc2e27cbb"
+      },
+      "right": {
+        "id": "M2106#30",
+        "units_hash": "3f6d24c7207f3e6e",
+        "inquiry_hash": "2f0032c6bb97433b"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              4
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽은 6번 문장 ④의 evade(책임을 피한다)는 두꺼운 껍질이 불필요해진 까닭, 곧 농부가 보관을 맡는다는 방향과 반대다. 오른쪽은 4번 문장 ③의 improbable(있을 법하지 않은)은 과정을 기억하기에 이 암보가 가능해진다는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 인과 접속(as), 오른쪽이 수단-결과 관계로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2015#30~2016#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2015#30",
+        "units_hash": "ca079b16b02493bc",
+        "inquiry_hash": "252be7aff9484e9d"
+      },
+      "right": {
+        "id": "2016#29",
+        "units_hash": "4c2d61ffffc97af9",
+        "inquiry_hash": "f48fa9bc20bc5f36"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              3,
+              4
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 1번 선지는 (A) accommodation 한 칸만 어긋난다 — 4번 문장 This 가 받는 3번 문장의 갈대밭 벌채는 destruction 이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 지시어 This로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2016#29~M2406#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#29",
+        "units_hash": "4c2d61ffffc97af9",
+        "inquiry_hash": "f48fa9bc20bc5f36"
+      },
+      "right": {
+        "id": "M2406#30",
+        "units_hash": "753c31a704dfa0e3",
+        "inquiry_hash": "5e5eb9d9d92959ac"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              9,
+              10
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽은 5번 선지는 (C) cooperating 한 칸만 어긋난다 — 9·10번 문장의 배스는 grebe 와 먹이를 두고 다투므로 competing 이다. 오른쪽은 1번 선지는 (C) protective 한 칸만 어긋난다 — 충분한 경험 뒤에는 사전 지식에서 벗어난다는 6번 문장과 1번 문장의 자율성 방향이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 thus 분사구문, 오른쪽이 After 시간 표지로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2016#29~2019#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#29",
+        "units_hash": "4c2d61ffffc97af9",
+        "inquiry_hash": "f48fa9bc20bc5f36"
+      },
+      "right": {
+        "id": "2019#30",
+        "units_hash": "f247841278afcebc",
+        "inquiry_hash": "651adec9bcfd90f1"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              3,
+              4
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              4,
+              6
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽은 1번 선지는 (A) accommodation 한 칸만 어긋난다 — 4번 문장 This 가 받는 3번 문장의 갈대밭 벌채는 destruction 이다. 오른쪽은 6번 문장 ⑤의 laboriously(힘들게)는 4번 문장의 느린 순록을 far easier 로 잇는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 지시어 This, 오른쪽이 앞 문장 상황과 비교 표현로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2016#29~2023#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2016#29",
+        "units_hash": "4c2d61ffffc97af9",
+        "inquiry_hash": "f48fa9bc20bc5f36"
+      },
+      "right": {
+        "id": "2023#30",
+        "units_hash": "f3f8098d88bbcaf8",
+        "inquiry_hash": "eb013273bf5cc114"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              9,
+              10
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "right": {
+            "sentences": [
+              3,
+              11
+            ],
+            "choices": [
+              5
+            ]
+          },
+          "relation": "왼쪽은 5번 선지는 (C) cooperating 한 칸만 어긋난다 — 9·10번 문장의 배스는 grebe 와 먹이를 두고 다투므로 competing 이다. 오른쪽은 11번 문장 ⑤의 maintain(유지한다)은 착각을 믿는 동안 삶과의 융합이 늦어진다는 비례 구조와 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 thus 분사구문, 오른쪽이 the longer ~ the longer 구조로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2017#29~M2406#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2017#29",
+        "units_hash": "2f22304f38e15b1b",
+        "inquiry_hash": "684f969de106b5b7"
+      },
+      "right": {
+        "id": "M2406#30",
+        "units_hash": "753c31a704dfa0e3",
+        "inquiry_hash": "5e5eb9d9d92959ac"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              1,
+              6
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "relation": "왼쪽은 3번 선지는 (C) mostly 한 칸만 어긋난다 — 6번 문장 Rather 뒤에 불평만 했다는 진술은 모임이 떠오른 적이 없다는 never 와 이어진다. 오른쪽은 1번 선지는 (C) protective 한 칸만 어긋난다 — 충분한 경험 뒤에는 사전 지식에서 벗어난다는 6번 문장과 1번 문장의 자율성 방향이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 Rather 대조, 오른쪽이 After 시간 표지로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2015#30~2017#29",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2015#30",
+        "units_hash": "ca079b16b02493bc",
+        "inquiry_hash": "252be7aff9484e9d"
+      },
+      "right": {
+        "id": "2017#29",
+        "units_hash": "2f22304f38e15b1b",
+        "inquiry_hash": "684f969de106b5b7"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              8,
+              9
+            ],
+            "choices": [
+              1
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 3번 선지는 (C) mostly 한 칸만 어긋난다 — 6번 문장 Rather 뒤에 불평만 했다는 진술은 모임이 떠오른 적이 없다는 never 와 이어진다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 Rather 대조로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    },
+    {
+      "pair_id": "2017#29~M2409#30",
+      "status": "ok",
+      "kind": "same_structure",
+      "left": {
+        "id": "2017#29",
+        "units_hash": "2f22304f38e15b1b",
+        "inquiry_hash": "684f969de106b5b7"
+      },
+      "right": {
+        "id": "M2409#30",
+        "units_hash": "6e20653ff6af6f61",
+        "inquiry_hash": "66c4b305f35f2bdd"
+      },
+      "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+      "mappings": [
+        {
+          "left": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              3
+            ]
+          },
+          "right": {
+            "sentences": [
+              5,
+              6
+            ],
+            "choices": [
+              4
+            ]
+          },
+          "relation": "왼쪽은 3번 선지는 (C) mostly 한 칸만 어긋난다 — 6번 문장 Rather 뒤에 불평만 했다는 진술은 모임이 떠오른 적이 없다는 never 와 이어진다. 오른쪽은 6번 문장 ④의 countered(맞섰다)는 This 가 받는 5번 문장의 단절이 낳은 결과라는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+        }
+      ],
+      "shared_conditions": [
+        "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+        "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+      ],
+      "decisive_differences": [],
+      "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 Rather 대조, 오른쪽이 지시어 This로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다."
+    }
+  ]
+}

@@ -297,7 +297,7 @@
     },
     {
       "pair_id": "M1809#26~M2006#28",
-      "status": "not_applicable",
+      "status": "ok",
       "kind": "same_structure",
       "left": {
         "id": "M1809#26",
@@ -309,7 +309,7 @@
         "units_hash": "8a13cfe6a1f799e4",
         "inquiry_hash": "0b4a17a80f7cd767"
       },
-      "focus": "원문이 no 로 밝힌 항목을 선지가 긍정으로 말하면 틀리고, 방법·편집 조건을 그대로 옮긴 선지는 맞는다.",
+      "focus": "원문이 No 로 밝힌 항목을 선지가 긍정으로 말하면 그 줄로 지워진다.",
       "mappings": [
         {
           "left": {
@@ -329,37 +329,17 @@
             ]
           },
           "relation": "왼쪽 「현금을 기부받는다」는 No cash donations will be accepted 와, 오른쪽 「참가비가 있다」는 No Entry Fee 와 반대다"
-        },
-        {
-          "left": {
-            "sentences": [
-              3
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "right": {
-            "sentences": [
-              3
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "relation": "왼쪽 모든 물품을 상자에 넣기와 오른쪽 사진 편집 불가는 원문 줄의 방향이 그대로 같다"
         }
       ],
       "shared_conditions": [
         "원문의 No 표지를 긍정으로 뒤집은 선지는 그 줄로 지워진다"
       ],
       "decisive_differences": [],
-      "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 부정 뒤집기 선지가 정답이고 오른쪽 선지는 오답이다.",
-      "reason": "입력 v3 문장 번호 오류(M1809#26 의 상자에 넣기 문장 번호가 원문과 어긋남)"
+      "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 부정 뒤집기 선지가 정답이고 오른쪽 선지는 오답이다. 원문 그대로 옮긴 선지끼리의 대응은 다루지 않는다."
     },
     {
       "pair_id": "M1809#26~M2406#28",
-      "status": "not_applicable",
+      "status": "ok",
       "kind": "same_structure",
       "left": {
         "id": "M1809#26",
@@ -371,7 +351,7 @@
         "units_hash": "2e012a5d52180d3f",
         "inquiry_hash": "d80020380bdc2ead"
       },
-      "focus": "원문의 No·Only 같은 제한 표지를 선지가 풀거나 뒤집으면 틀리고, 줄 그대로의 선지는 맞는다.",
+      "focus": "원문의 No·Only 같은 제한 표지를 선지가 풀거나 뒤집으면 그 줄로 지워진다.",
       "mappings": [
         {
           "left": {
@@ -391,33 +371,13 @@
             ]
           },
           "relation": "왼쪽 「현금을 기부받는다」는 No cash 를, 오른쪽 「제한이 없다」는 Only 10 kids 를 반대로 말해 원문의 제한 표지와 어긋난다"
-        },
-        {
-          "left": {
-            "sentences": [
-              3
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "right": {
-            "sentences": [
-              4
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "relation": "왼쪽 상자에 넣기와 오른쪽 월 수강료에 간식 포함은 원문 줄을 그대로 옮긴 선지다"
         }
       ],
       "shared_conditions": [
         "제한·부정 표지(No · Only)를 풀어 말한 선지는 그 줄로 지워진다"
       ],
       "decisive_differences": [],
-      "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 어긋난 선지가 정답이고 오른쪽은 오답이다.",
-      "reason": "입력 v3 문장 번호 오류(M1809#26 의 상자에 넣기 문장 번호가 원문과 어긋남)"
+      "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 어긋난 선지가 정답이고 오른쪽은 오답이다. 원문 그대로 옮긴 선지끼리의 대응은 다루지 않는다."
     },
     {
       "pair_id": "M1809#27~M2006#27",

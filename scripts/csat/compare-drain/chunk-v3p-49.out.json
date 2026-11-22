@@ -330,47 +330,8 @@
     },
     {
       "pair_id": "2021#45~M2406#45",
-      "status": "ok",
-      "kind": "same_structure",
-      "left": {
-        "id": "2021#45",
-        "units_hash": "483ba8d92d2f0e78",
-        "inquiry_hash": "c9812c63ab531a47"
-      },
-      "right": {
-        "id": "M2406#45",
-        "units_hash": "8bbe418c3baa52c0",
-        "inquiry_hash": "492694ec5602d19e"
-      },
-      "focus": "원문의 한 요소(활동·품목)를 다른 요소로 바꾼 선지는 해당 문장을 대 보면 두 문항에서 같은 방식으로 지워진다.",
-      "mappings": [
-        {
-          "left": {
-            "sentences": [
-              24,
-              28
-            ],
-            "choices": [
-              4
-            ]
-          },
-          "right": {
-            "sentences": [
-              7,
-              8
-            ],
-            "choices": [
-              2
-            ]
-          },
-          "relation": "왼쪽 「게임」은 영상으로 공부하던 모습(24·28번)을, 오른쪽 「요거트 스무디를 팔지 않았다」는 품절된 딸기 스무디(7번)를 요거트로 바꾼 것이다. 둘 다 원문의 한 요소를 다른 요소로 치환했다"
-        }
-      ],
-      "shared_conditions": [
-        "원문 문장의 한 요소를 다른 것으로 바꾼 선지는 해당 문장과 대 보면 지워진다"
-      ],
-      "decisive_differences": [],
-      "limitation": "왼쪽은 지문에 없는 활동을 끼운 것이고 오른쪽은 지문에 있는 다른 품목의 상태를 옮겨 붙인 것이라 바뀐 요소의 출처가 다르다."
+      "status": "not_applicable",
+      "reason": "왼쪽 ④ 「게임을 하고 있었다」는 지문에 없는 활동을 끼운 선지이고 오른쪽 ② 「요거트 스무디를 팔지 않았다」는 지문에 있는 품절 상태를 다른 품목으로 옮겨 붙인 선지라 변형 방식이 다르다. 유형 이름만 같은 묶음이다."
     },
     {
       "pair_id": "2014A#32~2022#25",
@@ -541,7 +502,7 @@
         "units_hash": "c61daa82dd64f799",
         "inquiry_hash": "067ef68d7275e4ad"
       },
-      "focus": "분사구문은 주절의 주어와의 능동·수동 관계로 판정하며 두 문항에서 같은 방식으로 맞다.",
+      "focus": "분사구문은 의미상 주어와의 능동·수동 관계로 판정하며 두 문항에서 같은 방식으로 맞다.",
       "mappings": [
         {
           "left": {
@@ -560,11 +521,11 @@
               4
             ]
           },
-          "relation": "왼쪽 producing 과 오른쪽 Allowed 는 주절의 주어(어미 세포, 사치스러운 양식)와의 능동·수동 관계에 맞는 분사구문이다"
+          "relation": "왼쪽 producing 의 의미상 주어는 앞 when 절의 mother cell 이고 오른쪽 Allowed 의 의미상 주어는 주절의 styles and decorations 라, 각각 그 주어와의 능동·수동 관계에 맞는 분사구문이다"
         }
       ],
       "shared_conditions": [
-        "분사구문은 주절 주어와의 능동·수동 관계로 판정한다"
+        "분사구문은 의미상 주어(왼쪽은 앞 절의 mother cell, 오른쪽은 주절의 styles and decorations)와의 능동·수동 관계로 판정한다"
       ],
       "decisive_differences": [],
       "limitation": "정상 형태 선지끼리의 대응이다. 두 정답(what 오류)은 틀린 조건이 달라 이 비교가 다루지 않는다."

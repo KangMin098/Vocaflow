@@ -116,53 +116,8 @@
     },
     {
       "pair_id": "2018#27~2020#27",
-      "status": "ok",
-      "kind": "contrast",
-      "left": {
-        "id": "2018#27",
-        "units_hash": "c30cbf9c6b2d9235",
-        "inquiry_hash": "4c01a149560a217d"
-      },
-      "right": {
-        "id": "2020#27",
-        "units_hash": "d08efc3bb375ddfc",
-        "inquiry_hash": "e8488ea10043798c"
-      },
-      "focus": "「오직(only)」으로 한정한 원문 조건을 넘어서는 선지는 틀리고 같은 폭으로 옮긴 선지는 맞는다.",
-      "mappings": [
-        {
-          "left": {
-            "sentences": [
-              2
-            ],
-            "choices": [
-              3
-            ]
-          },
-          "right": {
-            "sentences": [
-              3
-            ],
-            "choices": [
-              2
-            ]
-          },
-          "relation": "왼쪽 「두 개의 코스」는 only one 의 한도를 넘어 틀리고, 오른쪽 「주민들만」은 residents only 와 같은 폭이라 맞는다"
-        }
-      ],
-      "shared_conditions": [],
-      "decisive_differences": [
-        {
-          "text": "선지가 「오직」 조건의 한도를 넘는지 같은 폭인지가 판정을 가른다",
-          "left_sentences": [
-            2
-          ],
-          "right_sentences": [
-            3
-          ]
-        }
-      ],
-      "limitation": "왼쪽은 일치를, 오른쪽은 불일치를 고르는 발문이라 정답 방향이 반대다. 이 비교는 only 로 한정한 조건에 한정된다."
+      "status": "not_applicable",
+      "reason": "왼쪽 ③ 「두 개의 코스」는 수량 값을 바꾼 치환이고 오른쪽 ② 「주민들만」은 원문 표현을 그대로 옮긴 참 선지다. 원문 쪽 표지(only)만 같을 뿐 선지의 변형 방식이 달라 contrast 가 성립하지 않고, 값 치환끼리(수량 대 수단)도 종류가 다르다."
     },
     {
       "pair_id": "2021#27~M2609#28",

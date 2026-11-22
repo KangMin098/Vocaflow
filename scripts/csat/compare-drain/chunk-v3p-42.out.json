@@ -382,53 +382,8 @@
     },
     {
       "pair_id": "2015#27~M2006#28",
-      "status": "ok",
-      "kind": "contrast",
-      "left": {
-        "id": "2015#27",
-        "units_hash": "0b8df97d47d8c568",
-        "inquiry_hash": "4ba8d6167e8163c2"
-      },
-      "right": {
-        "id": "M2006#28",
-        "units_hash": "8a13cfe6a1f799e4",
-        "inquiry_hash": "0b4a17a80f7cd767"
-      },
-      "focus": "원문 표지를 그대로 옮긴 선지는 맞고 그 표지를 뒤집은 선지는 틀린다.",
-      "mappings": [
-        {
-          "left": {
-            "sentences": [
-              2
-            ],
-            "choices": [
-              1
-            ]
-          },
-          "right": {
-            "sentences": [
-              2
-            ],
-            "choices": [
-              1
-            ]
-          },
-          "relation": "왼쪽 「무료 프로그램」은 FREE program 을 그대로 옮겨 맞고, 오른쪽 「참가비가 있다」는 No Entry Fee 를 뒤집어 틀린다"
-        }
-      ],
-      "shared_conditions": [],
-      "decisive_differences": [
-        {
-          "text": "원문의 무료 표지를 그대로 옮겼는지 뒤집었는지가 판정을 가른다",
-          "left_sentences": [
-            2
-          ],
-          "right_sentences": [
-            2
-          ]
-        }
-      ],
-      "limitation": "왼쪽은 불일치를 묻는 발문이라 이 선지가 오답이고 오른쪽은 일치를 묻는 발문이라 이 선지도 오답이다. 이 비교는 무료·참가비 표지 하나에 한정된다."
+      "status": "not_applicable",
+      "reason": "왼쪽 ① 「무료 프로그램」은 원문을 그대로 옮긴 참 선지이고 오른쪽 ① 「참가비가 있다」는 극성을 뒤집은 선지라 같은 방식의 변형이 아니다. 왼쪽의 변형 선지 ④(수단 치환)에 대응하는 수단 치환이 오른쪽에 없다."
     },
     {
       "pair_id": "2016#27~M2106#28",
