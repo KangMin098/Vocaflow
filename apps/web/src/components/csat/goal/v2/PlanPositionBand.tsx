@@ -20,7 +20,7 @@ export function PlanPositionBand({ all, lessonId, finished }: { all: readonly Le
   const open = all.filter((r) => !r.closed)
   const kind = open.find((r) => r.lessonId === lessonId)?.itemType
   return (
-    <nav aria-label="내 계획에서 이 꼭지의 자리" className="mb-5 rounded-md border border-[var(--bd)] p-3" data-testid="plan-position" data-index={p.index} data-total={p.total} data-done={p.done}>
+    <nav aria-label="내 계획에서 이 꼭지의 자리" className="sticky top-0 z-20 mb-5 rounded-md border border-[var(--bd)] bg-[var(--bg)] p-3" data-testid="plan-position" data-index={p.index} data-total={p.total} data-done={p.done}>
       <p className="text-sm"><span className="text-[var(--t2)]">내 계획</span> · {kind ? `${typeLabel(kind)} 교재` : '교재'} · <strong>{p.total}꼭지 중 {p.index}번째</strong> · 마친 꼭지 {p.done}</p>
       <ol className="mt-2 flex gap-1" aria-hidden="true">
         {open.map((r) => {

@@ -31,6 +31,8 @@ export function changeSays(points: readonly ResultPoint[]): string | null {
 export const MANY_CELLS = 5
 export function leftSays(current: number | null, target: number | null, cellsLeft: number): string | null {
   const steps = current !== null && target !== null ? current - target : null
+  // 등급은 목표에 닿았는데 채울 칸이 남았으면 그 사실을 먼저 말한다(엔진의 도달 판정은 그대로 · 칸까지 채워야 도달)
+  if (steps !== null && steps <= 0 && cellsLeft > 0) return `등급은 목표에 닿았어요 — 남은 ${plain('칸')} ${cellsLeft}개를 채우면 도달로 봐요`
   if (!((steps !== null && steps >= 3) || cellsLeft >= MANY_CELLS)) return null
   return `목표까지 남은 것: ${plain('채울 칸')} ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
 }

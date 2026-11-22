@@ -16,6 +16,7 @@ describe('PlanPositionBand', () => {
   })
   it('띠와 채운 것 화면', () => {
     const h = renderToStaticMarkup(<PlanPositionBand all={all} lessonId="2" finished={false} />)
+    expect(h).toMatch(/class="sticky top-0 z-20[^"]*bg-\[var\(--bg\)\]/)
     expect(h).toContain('3꼭지 중 2번째')
     expect(h.match(/data-state="here"/g)?.length).toBe(1)
     const f = renderToStaticMarkup(<LessonFilledV2 all={all} lessonId="2" score={{ total: 4, correct: 3 }} />)
