@@ -93,10 +93,10 @@ export function J07DecisionClient({ rows, statusError, unregistered, denied = nu
           <p className="text-[12px] text-[var(--t2)]">AI 검수는 사람 결정을 대신하지 않아요 — 위 문구를 직접 보고 권리를 결정하세요.</p>
         </div>
       )}
-      {denied && <p role="alert" data-testid="j07-denied" data-reason={denied} className="break-keep text-[13px] text-[#9C3A30]">{DENIED_TEXT[denied] ?? DENIED_TEXT.dev_account_email}</p>}
-      {statusError && <p role="alert" className="break-keep text-[13px] text-[#9C3A30]">{ERROR_TEXT[statusError] ?? statusError}</p>}
+      {denied && <p role="alert" data-testid="j07-denied" data-reason={denied} className="break-keep text-[13px] text-[var(--error-ink)]">{DENIED_TEXT[denied] ?? DENIED_TEXT.dev_account_email}</p>}
+      {statusError && <p role="alert" className="break-keep text-[13px] text-[var(--error-ink)]">{ERROR_TEXT[statusError] ?? statusError}</p>}
       {unregistered.length > 0 && (
-        <p role="alert" className="break-keep text-[13px] text-[#9C3A30]">등록 단계가 끝나지 않은 문항이 있어요: {unregistered.join(', ')}</p>
+        <p role="alert" className="break-keep text-[13px] text-[var(--error-ink)]">등록 단계가 끝나지 않은 문항이 있어요: {unregistered.join(', ')}</p>
       )}
       <table className="w-full border-collapse text-left text-[12px]">
         <thead>
