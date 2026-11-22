@@ -11,7 +11,7 @@ import Link from 'next/link'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import { lessonsOf, type CellOffer } from '@/lib/csat/map/v5/bank'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
-import { plain, plainText } from '@/lib/csat/map/v5/plain-words'
+import { bookTitle, plain, plainText } from '@/lib/csat/map/v5/plain-words'
 import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 import { LESSONS_PER_WEEK, type PlanChoice, type WeekSlot } from '@/lib/csat/map/v5/plan'
 
@@ -95,13 +95,13 @@ export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick }: Plan
           return (
             <li key={cell} className="rounded-md border border-[var(--bd)] p-3" data-testid="plan-v2-card" data-cell={cell}>
               <h3 className="font-semibold break-keep">{cellName(cell)}</h3>
-              <p className="mt-1 break-keep" data-testid="plan-v2-book">{pick ? `교재 「${pick.title}」 · 이번 주 ${pick.lessonsPerWeek}꼭지${offer ? ` (전체 ${lessonsOf(offer)}꼭지)` : ''}` : `앱 밖에서 기출로 · 주 ${line?.itemsPerWeek ?? 0}문항`}</p>
+              <p className="mt-1 break-keep" data-testid="plan-v2-book">{pick ? `교재 「${bookTitle(pick.title)}」 · 이번 주 ${pick.lessonsPerWeek}꼭지${offer ? ` (전체 ${lessonsOf(offer)}꼭지)` : ''}` : `앱 밖에서 기출로 · 주 ${line?.itemsPerWeek ?? 0}문항`}</p>
               <p className="mt-1 break-keep text-[var(--t2)]" data-testid="plan-v2-reason">{reasonOf(view, cell)}</p>
               {pick && (() => { const n = nextLessonOf(bank, pick.id); return n ? <Link href={n.href} className={`${btnMain} mt-2`} data-testid="plan-v2-lesson-open" aria-label={`${cellName(cell)} ${n.label}`}>풀기</Link> : null })()}
               {first && onPick && (
                 <div className="mt-2 border-t border-[var(--bd)] pt-2" data-testid="plan-v2-offer" data-product={first.id}>
-                  <p className="break-keep">앱에서 풀 수 있는 교재: 「{first.title}」 · {lessonsOf(first)}꼭지</p>
-                  <button type="button" className={`${btnMain} mt-2`} disabled={busy} onClick={() => onPick(cell, first)} aria-label={`${cellName(cell)}에 교재 「${first.title}」 넣기`} data-testid={`plan-v2-add-${cell}`}>이 교재 넣기</button>
+                  <p className="break-keep">앱에서 풀 수 있는 교재: 「{bookTitle(first.title)}」 · {lessonsOf(first)}꼭지</p>
+                  <button type="button" className={`${btnMain} mt-2`} disabled={busy} onClick={() => onPick(cell, first)} aria-label={`${cellName(cell)}에 교재 「${bookTitle(first.title)}」 넣기`} data-testid={`plan-v2-add-${cell}`}>이 교재 넣기</button>
                 </div>)}
               {onChange && !(first && onPick) && <button type="button" className={`${btn} mt-2`} onClick={() => onChange(cell)} aria-label={`${cellName(cell)} 교재 바꾸기`} data-testid="plan-v2-change">바꾸기</button>}
             </li>)
@@ -117,7 +117,7 @@ export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick }: Plan
             const at = view.alloc!.weeks.find((w) => now !== null && w.week > now && w.cells.includes(l.cell))?.week ?? null
             return (
               <li key={l.cell} className="flex flex-wrap items-center gap-2 rounded-md border border-[var(--bd)] p-3 break-keep" data-testid="plan-v2-later-book" data-cell={l.cell}>
-                <span>{cellName(l.cell)} — 교재 「{l.product!.title}」{at !== null ? ` · ${at}주차 계획` : ''} · 지금 먼저 풀어도 돼요</span>
+                <span>{cellName(l.cell)} — 교재 「{bookTitle(l.product!.title)}」{at !== null ? ` · ${at}주차 계획` : ''} · 지금 먼저 풀어도 돼요</span>
                 {n && <Link href={n.href} className={btnMain} data-testid="plan-v2-lesson-open" aria-label={`${cellName(l.cell)} ${n.label}`}>풀기</Link>}
               </li>)
           })}</ul>)
