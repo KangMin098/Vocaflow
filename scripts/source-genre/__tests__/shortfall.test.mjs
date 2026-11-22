@@ -1,7 +1,7 @@
 // scripts/source-genre/__tests__/shortfall.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { baselineRatios, bundleConfusion, BUNDLES, bundleOf, haveByBundle, ledgerBundle, shortByBundle, shortfallMarkdown, slotShortfall } from '../_shortfall.mjs'
+import { baselineRatios, bundleConfusion, BUNDLES, bundleOf, haveByBundle, ledgerBundle, registerBundle, shortByBundle, shortfallMarkdown, slotShortfall } from '../_shortfall.mjs'
 import { LEDGER_GENRES } from '../_ledger-map.mjs'
 
 test('묶음 규칙 — 학술/에세이는 register 로 가름', () => {
@@ -58,6 +58,13 @@ test('모자람 = 올림(필요 × 비율) − 보유 · 음수 없음 · 미정
   assert.equal(by.essay.short, 0)
   assert.equal(slotShortfall({ needed: null, ratio: {}, have: {} })[0].short, null)
   assert.equal(shortByBundle([{ rows }]).academic, 20)
+})
+
+test('register 다시 붙이기 묶음', () => {
+  assert.equal(registerBundle('expository', 'essay'), 'essay')
+  assert.equal(registerBundle('research_report', 'news'), 'news')
+  assert.equal(registerBundle('biography', 'academic'), 'biography')
+  assert.equal(registerBundle('other', 'academic'), 'academic')
 })
 
 test('md 조각', () => {
