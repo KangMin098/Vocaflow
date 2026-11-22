@@ -23,7 +23,7 @@ import {
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
 } from '@/lib/factory/source-slots/view'
 import { genreBaseline, genreTotals, sharesText, type GenreRow } from '@/lib/factory/source-slots/genre'
-import { DEMAND_SLACK, demandGrid, demandTerm, EDITIONS_DEFAULT, PLAN_STATUS_LABEL, planStatus, type RoutePassRow } from '@/lib/factory/source-slots/demand-tab'
+import { DEMAND_SLACK, demandGrid, demandTerm, EDITIONS_DEFAULT, isMissingRpc, PLAN_STATUS_LABEL, planStatus, type RoutePassRow, type RouteTypedRow } from '@/lib/factory/source-slots/demand-tab'
 import { countsText, originKinds, originLabel, type OriginKindRow } from '@/lib/factory/source-slots/origins'
 import { baselineRatios, BUNDLE_CONFUSION_SAMPLE, BUNDLE_LABEL, genreCell, genreCountsBySlot, type GenreCell } from '@/lib/factory/source-slots/genre-shortfall'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -181,8 +181,12 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
 /** 수요 — 수요원 × 띠 × 유형 필요 지문(설계 §1-3 계산식 그대로) · 수요원마다 제안/확정 · 근거 한 줄. */
 async function DemandTab({ db, sources, plans, reuse, planView }: { db: Db; sources: readonly DemandSource[]; plans: readonly DemandPlanRow[]; reuse: ReuseMode; planView: PlanView }) {
   // 길별 통과율 — 주문 결과만. 못 읽으면 오류를 보이고 모든 자리를 「아직 모름」으로(어림값으로 메우지 않는다).
-  const routes = await call<RoutePassRow>(db, 'admin_source_route_pass_rates')
-  const g = demandGrid(sources, { reuse, routes: routes.error ? [] : routes.data })
+  const [routes, typed] = await Promise.all([
+    call<RoutePassRow>(db, 'admin_source_route_pass_rates'),
+    call<RouteTypedRow>(db, 'admin_source_route_typed'),
+  ])
+  // 유형 붙음(typed=n/m)은 덧붙이는 정보 — 못 읽으면 셈에서 그 표시만 뺀다(0 으로 메우지 않는다). 함수가 아직 없으면(적용 전) 조용히, 그 밖의 오류는 보인다.
+  const g = demandGrid(sources, { reuse, routes: routes.error ? [] : routes.data, typed: typed.error ? [] : typed.data })
   const byKey = new Map(g.cells.map((c) => [`${c.band}:${c.type}`, c]))
   const rowsWithNeed = SLOT_TYPES.filter((t) => SLOT_BANDS.some((b) => (byKey.get(`${b}:${t}`)?.sum ?? 0) > 0))
   return (
@@ -193,6 +197,7 @@ async function DemandTab({ db, sources, plans, reuse, planView }: { db: Db; sour
         <span className={s.flags}> (판 {EDITIONS_DEFAULT}: 판 값 없음 · 유형 몫: 값 없어 고르게 나눔 · 길별 통과율: 주문 결과 표에서 · 표본 20 미만은 어림 · 결과 없는 길은 아직 모름)</span>
       </p>
       {routes.error ? <ErrorBox msg={`${routes.error} — 길별 통과율을 못 읽어 필요 지문을 셈하지 않았습니다`} /> : null}
+      {typed.error && !isMissingRpc(typed.error, 'admin_source_route_typed') ? <ErrorBox msg={`${typed.error} — 유형 붙음(typed) 수를 못 읽어 셈 줄에서 뺐습니다`} /> : null}
       <table className={s.list}>
         <caption className={s.srOnly}>수요원 계획 상태와 근거</caption>
         <thead><tr><th scope="col">수요원</th><th scope="col">상태</th><th scope="col">고1 주제 한 자리 셈(예)</th><th scope="col">근거</th></tr></thead>
