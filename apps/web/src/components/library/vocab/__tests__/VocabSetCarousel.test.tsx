@@ -17,6 +17,7 @@ import { VocabSetCarousel } from '../VocabSetCarousel'
 // 캐러셀은 상세 시트에서 표본 단어를 받으려고 브라우저 클라이언트를 만든다.
 // SSR 단언에는 필요 없고, 없으면 모듈 로드가 죽는다.
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({}) }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {}, replace: () => {}, prefetch: () => {}, back: () => {} }) }))
 
 const LOCKUP = coverLockupOf({
   family: 'structure',
