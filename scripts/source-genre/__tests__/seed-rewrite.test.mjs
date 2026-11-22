@@ -1,0 +1,43 @@
+// scripts/source-genre/__tests__/seed-rewrite.test.mjs
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+
+import { chunkItem, draftProblem, holdingRow, htmlToText, sourceIdOf, specRules } from '../_seed-rewrite.mjs'
+
+const spec = { demand_source: 'learning_map', band: 'top', item_type: 'blank', length_window: { min: 20, max: 60 }, structure_req: ['general_statement_slot'] }
+const card = { id: '11111111-1111-1111-1111-111111111111', origin_ref: '22222222-2222-2222-2222-222222222222', rights_bundle: 'B', topic: 't', key_terms: ['a'], thesis_skeleton: [{ role: 'claim', kind: 'x' }], mode: null, register: null, field: 'social' }
+const body = 'Rules shape how groups act. People follow them without thinking. Yet rules change when needs change. A rule that once helped may later block. Groups that notice this adjust early and keep working well together.'
+
+test('specRules — 길이 창 없으면 null', () => {
+  assert.equal(specRules({ ...spec, length_window: null }), null)
+  assert.deepEqual(specRules(spec).words, [20, 60])
+})
+
+test('chunkItem — 원천 주소 · 원문 칸 없음', () => {
+  const it = chunkItem({ ...card, source_url: 'https://x.org' }, spec)
+  assert.equal('source_url' in it, false)
+  assert.equal(it.source_id, sourceIdOf(card.id, spec))
+})
+
+test('draftProblem — 꼴 검사', () => {
+  const rules = specRules(spec)
+  const ids = new Set([card.id])
+  assert.equal(draftProblem({ card_id: card.id, title: 'T', content: body }, rules, ids), null)
+  assert.equal(draftProblem({ card_id: 'x', title: 'T', content: body }, rules, ids), 'unknown_card')
+  assert.equal(draftProblem({ card_id: card.id, title: 'T', content: 'Too short. Really.' }, rules, ids), 'words_out_of_window')
+  assert.equal(draftProblem({ card_id: card.id, title: '', content: body }, rules, ids), 'bad_title')
+})
+
+test('htmlToText — 스크립트 · 태그 제거', () => {
+  assert.equal(htmlToText('<p>Hi <b>there</b></p><script>x()</script>&amp; you'), 'Hi there & you')
+})
+
+test('holdingRow — original · seed_card_id · 원문 없음', () => {
+  const sim = { verdict: 'pass', reasons: [], longestRun: 0, covered: 0, newWords: 40, structure: { share: 0 } }
+  const row = holdingRow({ draft: { card_id: card.id, title: 'T', content: body }, card, spec, rules: specRules(spec), sim, batchId: 'b', run: 'r', checkedAt: 'now' })
+  assert.equal(row.source, 'original')
+  assert.equal(row.composed_spec.seed_card_id, card.id)
+  assert.equal(row.composed_spec.route, 'P4R')
+  assert.equal(row.source_url, '')
+  assert.equal(row.content_hash.length, 64)
+})
