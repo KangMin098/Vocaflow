@@ -2,7 +2,7 @@
 //
 // B6 내 오답 패턴의 서버 조회 — 시험 기록 보고서 · 처음 판단 기록 · 원인 짚기의 근거 문장 미니 문항 · 문항 유형을 읽어
 // buildWrongPatterns 에 넘긴다(기존 테이블 조회만 · 본인 행만).
-// A5 패턴 재료(pattern-material.json · 정답 포함)는 이 서버 전용 모듈에서만 읽는다 — 화면 탐구 판본(csat_items.analysis_version)과
+// A5 패턴 재료(pattern-material.json · 정답 포함)는 이 서버 전용 모듈에서만 읽는다 — 화면 탐구 판본(csat_item_analyses published 최신 version)과
 // 같고 보류(embargo) 관문을 통과한 문항만 넘기며, 반환값에는 집계 숫자 · 링크만 남는다.
 
 import 'server-only'
@@ -18,6 +18,7 @@ import { loadExamReport } from '../diagnosis/report'
 import { embargoedItemIds } from '../embargo-gate'
 import { OPERATION_LABEL } from '../inquiry/labels'
 import material from '../pattern-material.json'
+import { publishedAnalysisVersions } from './analysis-versions'
 import { buildWrongPatterns, type PatternMaterialItem, type SentenceProbe, type WrongPatterns } from './wrong-patterns'
 
 interface RawMaterialItem { analysis_version: number; evidence: number[]; wrong: Record<string, string | null> }
@@ -63,10 +64,11 @@ export async function loadWrongPatterns(db: SupabaseClient, userId: string, base
   const raw = (material as { items: Record<string, RawMaterialItem> }).items
   const refs = [...new Set([...practice.map((a) => a.itemRef), ...report.wrongAll.flatMap((w) => (w.itemId ? [w.itemId] : []))])]
   const items = refs.length
-    ? await selectByChunks<{ id: string; type_id: string | null; analysis_version: number | null }>(refs, 200, (chunk) => db.from('csat_items').select('id, type_id, analysis_version').in('id', chunk), 'csat_items')
+    ? await selectByChunks<{ id: string; type_id: string | null }>(refs, 200, (chunk) => db.from('csat_items').select('id, type_id').in('id', chunk), 'csat_items')
     : []
   const typeOf = new Map(items.map((i) => [i.id, i.type_id]))
-  const versions = new Map(items.filter((i) => raw[i.id]).map((i) => [i.id, i.analysis_version] as const))
+  const published = await publishedAnalysisVersions(db, refs.filter((id) => raw[id]))
+  const versions = new Map(items.filter((i) => raw[i.id]).map((i) => [i.id, published.get(i.id) ?? null] as const))
   const held = versions.size ? await embargoedItemIds([...versions.keys()]) : new Set<string>()
   const mat = usableMaterial(versions, held, raw)
   const typeName = (t: string) => typeNames[t] ?? t
