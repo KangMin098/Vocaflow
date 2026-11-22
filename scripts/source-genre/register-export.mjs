@@ -7,7 +7,7 @@
 // 재실행 안전: 이미 source_span_register 에 같은 해시로 있는 구간 · 같은 run 폴더에 이미 낸 구간은 다시 내지 않는다. 번호는 이어 붙인다. 읽기만 한다.
 //
 // 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/register-export.mjs --run register-01 [--limit 400] [--seed register-1] [--dry-run]
+//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/register-export.mjs --run register-01 [--limit 400] [--seed register-1] [--exclude-runs register-05] [--dry-run]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -45,6 +45,13 @@ const done = new Map((await selectIn(db, 'source_span_register', 'span_id, span_
 const exported = new Set()
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^chunk-\d+\.json$/.test(f)).sort() : []
 for (const f of files) for (const it of readJson(path.join(dir, f)).items) exported.add(it.item_id)
+// --exclude-runs a,b — 다른 run 폴더에 이미 낸(아직 적재 전) 구간도 뺀다(같은 구간을 두 번 판정에 보내지 않음).
+const pending = new Set()
+for (const other of (arg('exclude-runs') ?? '').split(',').map((x) => x.trim()).filter(Boolean)) {
+  const od = path.join(ROOT, 'scripts/source-genre/work', other)
+  if (!fs.existsSync(od)) throw new Error(`--exclude-runs 폴더 없음: ${od}`)
+  for (const f of fs.readdirSync(od).filter((x) => /^chunk-\d+\.json$/.test(x))) for (const it of readJson(path.join(od, f)).items) pending.add(it.item_id)
+}
 
 const drop = {}
 const no = (k) => void (drop[k] = (drop[k] ?? 0) + 1)
@@ -62,6 +69,7 @@ for (const b of bands) {
 const todo = pop.filter((s) => {
   if (done.get(s.id) === s.span_content_sha256) { no('already_judged'); return false }
   if (exported.has(s.id)) { no('already_exported'); return false }
+  if (pending.has(s.id)) { no('pending_other_run'); return false }
   return true
 }).sort((a, b) => rankOf(seed, a.id).localeCompare(rankOf(seed, b.id)))
 const pick = todo.slice(0, limit)
