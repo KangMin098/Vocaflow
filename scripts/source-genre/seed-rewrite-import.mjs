@@ -1,0 +1,130 @@
+// scripts/source-genre/seed-rewrite-import.mjs
+//
+// 재작업 길(P4R) ③ 들여오기 — work/<run>/chunk-NN.out.json { passages:[{ card_id, title, content, structure_notes }] }
+//   → 꼴 검사(길이 창 · 문장 수) → 표현 유사도 검사 → 통과분만 보유(library_articles · source='original' · composed_spec.seed_card_id).
+// 유사도: apps/web checkSimilarity(8낱말 연속 · 5% 덮기 · 구조 20%)를 그대로 쓴다. 원문은 저장하지 않으므로 검사 순간에만
+//   카드의 source_url 을 정당한 주소(urlBlock 통과 — 비공식 사본 호스트는 열지 않음)로 읽어 메모리에 둔다. 원문은 파일 · DB · 로그 · 예외에 넣지 않는다.
+//   원문을 못 읽으면(주소 없음 · 막힘 · PDF · 너무 짧음 · 오류) 검사를 못 했으므로 넣지 않는다(source_unread).
+// 넣지 않는 것은 이유별 수를 찍는다. 재실행 안전: source_id(original:seed-<카드>-<띠>-<유형>) 가 이미 있으면 건너뛴다 · 덮지 않는다.
+// 기본은 미리보기 — 넣으려면 --commit(배치 한 행 article_compose_batches + 글 행들 · status ready · 발행은 사람 판단).
+//
+// 실행(cwd = D:/workspace/Vocaflow-main-serving):
+//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/seed-rewrite-import.mjs --run seed-rewrite-01 [--commit]
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { flag, readJson, requireRunId, selectIn, serviceDb } from '../textbook/_bank.mjs'
+import { urlBlock } from './_seed.mjs'
+import { draftProblem, holdingRow, htmlToText, similaritySummary, sourceIdOf, wordCount } from './_seed-rewrite.mjs'
+import { checkSimilarity } from '../../apps/web/src/lib/factory/source-slots/similarity.ts'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const run = requireRunId()
+const COMMIT = flag('commit')
+const dir = path.join(ROOT, 'scripts/source-genre/work', run)
+if (!fs.existsSync(dir)) { console.error(`폴더 없음: ${dir}`); process.exit(2) }
+const MIN_SOURCE_WORDS = 150
+const UA = { 'User-Agent': 'seed-rewrite-check/1.0 (similarity check)' }
+
+/** 원문 읽기 — 메모리 안 문자열만 돌려준다. 실패는 이유 코드만(원문 · 응답 본문을 담지 않음). */
+async function readSource(url) {
+  const b = urlBlock(url)
+  if (b.missing) return { problem: 'source_no_url' }
+  if (b.blocked) return { problem: 'source_blocked' }
+  try {
+    const u = new URL(url)
+    if (/(^|\.)wikipedia\.org$/.test(u.hostname) && u.pathname.startsWith('/wiki/')) {
+      const api = new URL(`${u.protocol}//${u.hostname}/w/api.php`)
+      for (const [k, v] of Object.entries({ action: 'query', prop: 'extracts', explaintext: '1', redirects: '1', titles: decodeURIComponent(u.pathname.slice(6)).replace(/_/g, ' '), format: 'json', formatversion: '2' })) api.searchParams.set(k, v)
+      const res = await fetch(api, { headers: UA })
+      if (!res.ok) return { problem: 'source_http' }
+      const text = (await res.json())?.query?.pages?.[0]?.extract ?? ''
+      return wordCount(text) >= MIN_SOURCE_WORDS ? { text } : { problem: 'source_too_short' }
+    }
+    const res = await fetch(url, { headers: UA, redirect: 'follow' })
+    if (!res.ok) return { problem: 'source_http' }
+    const type = res.headers.get('content-type') ?? ''
+    if (/pdf/i.test(type) || /\.pdf($|[?#])/i.test(url)) return { problem: 'source_pdf' }
+    if (!/html|text/i.test(type)) return { problem: 'source_type' }
+    const text = htmlToText(await res.text())
+    return wordCount(text) >= MIN_SOURCE_WORDS ? { text } : { problem: 'source_too_short' }
+  } catch {
+    return { problem: 'source_fetch_error' }
+  }
+}
+
+const db = await serviceDb()
+const skipped = {}
+const skip = (k) => { skipped[k] = (skipped[k] ?? 0) + 1 }
+const passed = []
+const reasons = {}
+let chunkSpec = null
+let drafts = 0
+
+const chunkFiles = fs.readdirSync(dir).filter((x) => /^chunk-\d+\.json$/.test(x)).sort()
+const allCardIds = chunkFiles.flatMap((f) => readJson(path.join(dir, f)).items.map((i) => i.card_id))
+const cards = new Map((await selectIn(db, 'source_seed_card', 'id, origin_ref, rights_bundle, source_url', 'id', allCardIds)).map((c) => [c.id, c]))
+const origins = new Map((await selectIn(db, 'source_seed_origin', 'id, source_url', 'id', [...new Set([...cards.values()].map((c) => c.origin_ref))])).map((o) => [o.id, o]))
+const sourceCache = new Map() // 같은 실행 안 같은 주소 — 메모리만 · 끝나면 사라짐
+
+for (const f of chunkFiles) {
+  const chunk = readJson(path.join(dir, f))
+  const outFile = path.join(dir, f.replace(/\.json$/, '.out.json'))
+  if (!fs.existsSync(outFile)) { skip('no_out_file'); continue }
+  const spec = { demand_source: chunk.spec_ref.demand_source, band: chunk.spec_ref.band, item_type: chunk.spec_ref.item_type }
+  chunkSpec = spec
+  const rules = chunk.slot
+  const allowed = new Set(chunk.items.map((i) => i.card_id))
+  const seen = new Set()
+  for (const p of readJson(outFile).passages ?? []) {
+    drafts++
+    const prob = draftProblem(p, rules, allowed)
+    if (prob) { skip(prob); continue }
+    if (seen.has(p.card_id)) { skip('duplicate_card'); continue }
+    seen.add(p.card_id)
+    const card = cards.get(p.card_id)
+    if (!card) { skip('card_missing_in_db'); continue }
+    const url = card.source_url ?? origins.get(card.origin_ref)?.source_url ?? null
+    if (!sourceCache.has(url)) sourceCache.set(url, await readSource(url))
+    const src = sourceCache.get(url)
+    if (src.problem) { skip(src.problem); continue }
+    const sim = checkSimilarity(src.text, String(p.content))
+    if (sim.verdict !== 'pass') { skip('similarity'); for (const r of sim.reasons) reasons[r] = (reasons[r] ?? 0) + 1; continue }
+    passed.push({ draft: p, card, spec, rules, sim })
+  }
+}
+sourceCache.clear()
+
+const existing = new Set()
+const ids = passed.map((x) => sourceIdOf(x.card.id, x.spec))
+for (let i = 0; i < ids.length; i += 100) {
+  const { data, error } = await db.from('library_articles').select('source_id').eq('source', 'original').in('source_id', ids.slice(i, i + 100))
+  if (error) throw error
+  for (const r of data ?? []) existing.add(r.source_id)
+}
+const fresh = passed.filter((x) => !existing.has(sourceIdOf(x.card.id, x.spec)))
+if (passed.length > fresh.length) skipped.already_held = passed.length - fresh.length
+
+let inserted = null
+let batchId = null
+if (COMMIT && fresh.length) {
+  const { data: batch, error: be } = await db.from('article_compose_batches')
+    .insert({ topic: `씨앗 재작업 P4R ${run} — ${chunkSpec ? `${chunkSpec.band}.${chunkSpec.item_type}` : ''} ${fresh.length}편`, status: 'done' }).select('id').single()
+  if (be) throw new Error(`배치 생성 실패: ${be.message}`)
+  batchId = batch.id
+  const checkedAt = new Date().toISOString()
+  inserted = 0
+  for (const x of fresh) {
+    const { error } = await db.from('library_articles').insert(holdingRow({ ...x, batchId, run, checkedAt }))
+    if (error) skip(`insert_error:${error.code ?? 'x'}`)
+    else inserted++
+  }
+}
+const sims = fresh.map((x) => similaritySummary(x.sim))
+console.log(JSON.stringify({
+  run, commit: COMMIT, drafts, passed: passed.length, to_insert: fresh.length, inserted, batch: batchId, skipped, similarity_reasons: reasons,
+  max_longest_run: sims.reduce((a, s) => Math.max(a, s.longest_run), 0), max_covered: sims.reduce((a, s) => Math.max(a, s.covered), 0),
+}))
+if (COMMIT && fresh.length) console.log('이어서: scripts/acp/reprocess.mjs --missing-vocab --commit (어휘 · 밴드) → 원장 · 띠 적재 길로 보유 셈에 넣는다.')
