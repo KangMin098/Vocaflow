@@ -77,7 +77,7 @@ export const TBP_HELP: HelpRegistry = {
           ],
           procedure: [
             { title: '① 읽기 주문 시작', detail: 'order-run.mjs --start --kind read (--id <주문> | --next) [--round N] --commit — 그 원천에서 원장 판정이 없는 글(권리 사용 가능 · 비보관 · 본문 있음)을 편수만큼 id 차례로 골라 scripts/source-order/work/order-<id 8자>-r<N>/READ_REQUEST.json 을 쓰고 주문을 running 으로 바꿉니다. 재실행 안전(같은 DB → 같은 목록 · 다음 라운드는 앞 라운드 글을 뺌).' },
-            { title: '② 읽기 — 손으로 잇기(census)', detail: '저장소 밖 _g/census/tools/census-export1_1.mjs 의 NEW_GROUPS 에 한 줄을 더합니다: \'order-xxxxxxxx-r1\': { ids_file: \'<READ_REQUEST.json 의 경로>\', keep: () => true, expected: <count> }. 그다음 기존 순서 그대로 — census-export1_1 --group <무리> → 깊은 읽기(1.1) 실행 → census-ledger-export --group <무리> --db token → source-ledger-load.mjs --dir <out/ledger/<무리>> --dry-run → --commit --batch 50(500행은 statement timeout) → 띠 판정(v21) → _f/long-a/band-rows-any.mjs <무리> → ledger-band-load.mjs --file <그 줄> --judged-at <판정 파일 시각> --commit. 적재 도구는 모두 이미 있는 것만 건너뜁니다(재실행 안전).' },
+            { title: '② 읽기 — 손으로 잇기(census)', detail: '저장소 밖 _g/census/tools/census-export1_1.mjs 의 NEW_GROUPS 에 한 줄을 더합니다: \'order-xxxxxxxx-r1\': { ids_file: \'<READ_REQUEST.json 의 경로>\', keep: () => true, expected: <count> }. 그다음 기존 순서 그대로 — census-export1_1 --group <무리> → 깊은 읽기(1.1) 실행 → census-ledger-export --group <무리> --db token → source-ledger-load.mjs --dir <out/ledger/<무리>> --dry-run → --commit --batch 50(500행은 statement timeout) → 띠 판정(v21: census-band-group.mjs --group <무리> → census-band-judge21.mjs --mode judge --set <무리> --groups <무리>) → _f/long-a/band-rows-any.mjs <무리> → ledger-band-load.mjs --file <그 줄> --judged-at <판정 파일 시각> --commit. 적재 도구는 모두 이미 있는 것만 건너뜁니다(재실행 안전).' },
             { title: '③ 집필 주문 시작 · 손으로 잇기(e8)', detail: 'order-run.mjs --start --next --commit → work/order-<id 8자>/WRITE_REQUEST.json(level H1|H2|H3 · target_type · count). 저장소 밖 _h/write/tools 의 e8-orders-r*(씨앗 · --level --count) → e8-continue(계획 · 집필 · 되읽기)를 그 값으로 부릅니다. 결과는 _h/write/out/<무리>/E8_RESULT.json. **주문 하나에 무리 하나** — E8_RESULT 에 유형별 통과 수가 없어 섞이면 진행이 많게 셉니다. 새 글은 newtext-articles.mjs 로 글 행을 넣고 ② 의 원장 길을 타야 자리표 보유에 들어옵니다.' },
             { title: '④ 결과 되돌리기', detail: 'order-run.mjs --import --id <주문> --group <무리,…> --commit — 읽기는 그 무리 글의 지문 구간 중 주문 띠(in/edge · 해시 일치) 비율을, 집필은 통과/계획을 라운드 pass_rate 로 넣고 done 을 누계합니다. 이미 넣은 무리 · 아직 적재 전인 무리는 건너뜁니다(재실행 안전). 멈춤 규칙은 DB 함수가 강제합니다.' },
           ],
@@ -85,6 +85,7 @@ export const TBP_HELP: HelpRegistry = {
           recovery: [
             '「멈춤」이면 그 원천 · 띠의 수율이 멈춤 기준 아래라는 뜻입니다 — 같은 주문을 다시 돌리지 말고 다른 원천이나 집필 주문으로 바꿉니다. 기준이 원천에 비해 높았다면 새 주문을 낮은 멈춤 기준으로 넣습니다.',
             '적재가 statement timeout 이면 source-ledger-load 를 --batch 50 으로 다시 돌립니다 — 앞 묶음까지 들어간 것은 건너뜁니다.',
+            '띠 판정(census-band-judge21 --mode judge)에 --groups <무리> 가 없으면 새 무리 구간을 못 찾아 0건(found 0 · judged 0)으로 끝납니다 — 오류 없이 exit 0 이므로 run.json 의 found 를 보고, 0 이면 --groups 를 붙여 다시 돌립니다(이미 판정된 열쇠는 건너뜀).',
           ],
         },
       },
