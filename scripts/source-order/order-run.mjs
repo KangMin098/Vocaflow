@@ -11,6 +11,8 @@
 //               target_count 만큼 id 차례로 골라 work/<무리>/READ_REQUEST.json(= census-export1_1 의 ids_file 꼴 { batch, count, rows:[{id, source_id}] })을 쓴다.
 //               판정(작업 G census 1.1 깊은 읽기 → census-ledger-export → source-ledger-load → 띠 v21 → band-rows-any → ledger-band-load)은 에이전트 몫.
 //               --round N(running 주문의 다음 라운드)은 앞 라운드에서 고른 글을 빼고 고른다(판정 전이어도 겹치지 않게).
+//               --ids <ORDER_DRAFT.json>(source-order/paper-filter.mjs 의 거름 초안)이면 id 차례 대신 초안 글을 초안 차례로 고르고(같은 관문),
+//               rows[] 에 후보 문단 번호 candidate_paras [[from, to, words]…](census sections() 문단 번호)를 싣는다.
 //   ②' --import --id <uuid> --group <무리,…> : 무리 글들의 원장 · 구간 · 띠를 세어 라운드 { planned, judged, passage_spans, passed(그 band in/edge 구간), typed, pass_rate = passed/passage_spans } 로 넣는다.
 //               done = passed 누계(그 띠 안 구간 수). 아직 하나도 적재 안 된 무리는 건너뛴다.
 // 기본은 미리보기(--dry-run) — 쓰려면 --commit. 재실행 안전: 요청 파일은 같은 주문 → 같은 내용 · 이미 넣은 무리는 다시 세지 않는다.
@@ -25,7 +27,7 @@ import { fileURLToPath } from 'node:url'
 
 import { arg, flag, readJson, selectIn, serviceDb, writeJson } from '../textbook/_bank.mjs'
 import { AS_TYPE_TO_FIT } from '../source-fit/_fit.mjs'
-import { buildReadRequest, buildWriteRequest, mergeRounds, nextStatus, pickOrder, readGroup, readRound, selectReadCandidates } from './_order.mjs'
+import { buildReadRequest, buildWriteRequest, mergeRounds, nextStatus, pickOrder, readGroup, readRound, selectReadCandidates, selectReadFromDraft } from './_order.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const E_OUT = arg('e-out') ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_h/write/out'
@@ -119,8 +121,13 @@ async function startRead(order, round) {
     const f = path.join(ROOT, 'scripts/source-order/work', readGroup(order, r), 'READ_REQUEST.json')
     if (fs.existsSync(f)) for (const x of readJson(f).rows) judged.add(x.id)
   }
-  const { picked, dropped } = selectReadCandidates(rows, judged, { source: order.source, count: order.target_count })
-  const req = buildReadRequest(order, picked, round)
+  // --ids <ORDER_DRAFT.json>(paper-filter 거름 초안): 초안 글만 초안 차례로 · 같은 관문 · 후보 문단 번호를 요청에 싣는다.
+  const draftFile = arg('ids')
+  const draft = draftFile ? readJson(path.resolve(draftFile)) : null
+  const { picked, dropped } = draft
+    ? selectReadFromDraft(rows, judged, draft.articles ?? [], { source: order.source, count: order.target_count })
+    : selectReadCandidates(rows, judged, { source: order.source, count: order.target_count })
+  const req = { ...buildReadRequest(order, picked, round), ...(draft ? { draft_file: path.relative(ROOT, path.resolve(draftFile)).split(path.sep).join('/'), draft_rule: draft.rule_rev ?? null } : {}) }
   const file = path.join(ROOT, 'scripts/source-order/work', req.batch, 'READ_REQUEST.json')
   console.log(JSON.stringify({ mode, kind: 'read', commit: COMMIT, order_id: order.id, group: req.batch, source: order.source, population: rows.length, picked: picked.length, dropped, file: path.relative(ROOT, file) }, null, 2))
   if (!picked.length) { console.log('고를 글 없음 — 판정이 없는 글이 남지 않았다'); return }
