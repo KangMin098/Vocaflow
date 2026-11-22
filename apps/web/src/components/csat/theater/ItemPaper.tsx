@@ -84,6 +84,8 @@ export interface PaperTones {
   lure: TextRange[]
   flash: TextRange[]
   flashKey: number
+  /** 판단에서 내가 짚은 문장 — 대조에서는 옅은 테만(근거 · 끌린 구절과 겹치면 그쪽이 이긴다) */
+  mine?: TextRange[]
 }
 
 const inRanges = (rs: readonly TextRange[], a: number, b: number) => rs.some((r) => r.start <= a && r.end >= b)
@@ -94,10 +96,15 @@ export function toneParts(text: string, start: number, end: number, tones: Paper
   const answer = ok(tones.answer)
   const lure = ok(tones.lure)
   const flash = ok(tones.flash)
-  const cuts = [...new Set([start, end, ...[...answer, ...lure, ...flash].flatMap((r) => [Math.max(start, r.start), Math.min(end, r.end)])])].sort((x, y) => x - y)
+  const mine = ok(tones.mine ?? [])
+  const cuts = [...new Set([start, end, ...[...answer, ...lure, ...flash, ...mine].flatMap((r) => [Math.max(start, r.start), Math.min(end, r.end)])])].sort((x, y) => x - y)
   return cuts.slice(0, -1).map((at, i) => {
     const to = cuts[i + 1]
-    return { start: at, text: text.slice(at, to), answer: inRanges(answer, at, to), lure: inRanges(lure, at, to), flash: inRanges(flash, at, to) }
+    // 한 자리에 표시 하나 — 근거 초록 > 끌린 빨강 > 내 짚음 옅은 테
+    const isAnswer = inRanges(answer, at, to)
+    const isLure = !isAnswer && inRanges(lure, at, to)
+    const isMine = !isAnswer && !isLure && inRanges(mine, at, to)
+    return { start: at, text: text.slice(at, to), answer: isAnswer, lure: isLure, flash: inRanges(flash, at, to), mine: isMine }
   })
 }
 
@@ -219,8 +226,8 @@ export function ItemPaper({ catalog, examId, no, onPassageChange, highlight = nu
   const sentenceSpans = splitSentences(item.passage)
   const isSelected = (span: TextRange) => selectedRanges.some(r => r.start < span.end && r.end > span.start)
   const renderText = (start: number, end: number) => tones
-    ? toneParts(item.passage, start, end, tones).map((part, i, all) => part.answer || part.lure || part.flash
-      ? <mark key={part.flash ? `${part.start}:${tones.flashKey}` : part.start} ref={part.flash && !all.slice(0, i).some((x) => x.flash) ? flashRef : undefined} className={toneStyles.tone} data-answer={part.answer || undefined} data-lure={part.lure || undefined} data-flash={part.flash || undefined} data-testid="paper-tone">{part.text}</mark>
+    ? toneParts(item.passage, start, end, tones).map((part, i, all) => part.answer || part.lure || part.flash || part.mine
+      ? <mark key={part.flash ? `${part.start}:${tones.flashKey}` : part.start} ref={part.flash && !all.slice(0, i).some((x) => x.flash) ? flashRef : undefined} className={toneStyles.tone} data-answer={part.answer || undefined} data-lure={part.lure || undefined} data-flash={part.flash || undefined} data-mine={part.mine || undefined} data-testid="paper-tone">{part.text}</mark>
       : <Fragment key={part.start}>{part.text}</Fragment>)
     : highlightParts(item.passage, start, end, selectedRanges).map((part, i) => part.marked
     ? <mark key={part.start} ref={i === 0 || part.start === selectedRanges[0]?.start ? markRef : undefined} className={styles.paperMark} data-testid="paper-highlight">{part.text}</mark>

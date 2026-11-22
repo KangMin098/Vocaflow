@@ -34,16 +34,20 @@ export interface LoopSummaryInput {
   temptingLine: string | null
   /** 정답 근거 문장 번호(0부터) */
   answerSentences: number[]
-  /** 기준 한 줄(criterion.statement) — 없으면 null */
+  /** 기준 한 줄 — 담았으면 내 말로 고친 문장, 아니면 이 문항의 기준 문장(criterion.statement) · 자료가 없으면 null */
   criterion: string | null
+  /** 기준을 담았는가 — 생략하면 담은 것으로 본다(기준 문장만 넘기던 호출부) */
+  criterionKept?: boolean
   now: Date
 }
 
 export interface LoopSummary {
   /** null = 아직 없음 */
-  why: { choice: number; correct: boolean; line: string | null } | null
+  /** line = 끌린 까닭 전체 · short = 한 문장 요약(「①을 고른 까닭: …」) */
+  why: { choice: number; correct: boolean; line: string | null; short: string | null } | null
   where: string | null
   criterion: string | null
+  criterionKept: boolean
   recheck: { days: 1 | 3 | 7; date: string } | null
 }
 
@@ -52,13 +56,35 @@ const trimLine = (t: string) => {
   return s
 }
 
+const SHORT_MAX = 70
+const CUT_WINDOW = 100
+
+/** 끌린 까닭 한 문장 — 첫 문장, 길면 앞쪽의 자연스러운 이음 끝(「…서,」 「…고,」 · 쉼표)에서 끊는다. 끊을 곳이 없으면 첫 문장 그대로 */
+export function temptingShort(line: string): string {
+  const s = trimLine(line).replace(/\s+/g, ' ')
+  const m = s.match(/^.+?[.!?](?=\s|$)/)
+  const first = (m ? m[0] : s).trim()
+  if (first.length <= SHORT_MAX) return first
+  const head = first.slice(0, CUT_WINDOW)
+  const joins = [...head.matchAll(/(?:서|고|며|면|니|지만|는데),\s/g)]
+  const cut = joins.length ? joins[joins.length - 1]! : null
+  if (cut && cut.index != null && cut.index >= 12) return head.slice(0, cut.index + cut[0].length - 2).trim()
+  const comma = head.lastIndexOf(', ')
+  if (comma >= 20) return head.slice(0, comma).trim()
+  return first
+}
+
 export function loopSummary(i: LoopSummaryInput): LoopSummary {
   const o = i.outcome
   const where = i.answerSentences.length ? `${[...i.answerSentences].sort((a, b) => a - b).map((n) => n + 1).join(' · ')}번째 문장` : null
   return {
-    why: o ? { choice: o.choice, correct: o.isCorrect, line: !o.isCorrect && i.temptingLine?.trim() ? trimLine(i.temptingLine) : null } : null,
+    why: o ? (() => {
+      const line = !o.isCorrect && i.temptingLine?.trim() ? trimLine(i.temptingLine) : null
+      return { choice: o.choice, correct: o.isCorrect, line, short: line ? temptingShort(line) : null }
+    })() : null,
     where,
     criterion: i.criterion?.trim() ? i.criterion.trim() : null,
+    criterionKept: i.criterion?.trim() ? i.criterionKept ?? true : false,
     recheck: o ? { days: recheckIntervalDays(o), date: formatRecheckDay(recheckDate(o, i.now)) } : null,
   }
 }

@@ -60,7 +60,7 @@ describe('toneParts(⑦)', () => {
     expect(parts.map((p) => [p.text, p.answer, p.lure, p.flash])).toEqual([
       ['ab', false, false, false],
       ['cd', true, false, true],
-      ['e', true, true, true],
+      ['e', true, false, true], // 겹치면 근거 초록만(한 자리에 표시 하나)
       ['fg', false, true, false],
       ['hij', false, false, false],
     ])
