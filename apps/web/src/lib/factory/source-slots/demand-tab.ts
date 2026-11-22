@@ -1,7 +1,8 @@
 // apps/web/src/lib/factory/source-slots/demand-tab.ts
 //
 // admin 「수요」 탭(W1 · SOURCE_DESIGN_demand-first §1-3) — 순수 함수.
-//   필요 지문 = Σ수요원 (권 × 판 × 권당 지문 × 유형 몫) ÷ 겹쳐 쓰기 ÷ 통과율 × 여유 계수
+//   필요 지문 = 필요 문항(Σ수요원 권 × 판 × 권당 지문 × 유형 몫 ÷ 겹쳐 쓰기) ÷ 길별 통과율 × 여유 계수
+//   - 길별 통과율: 주문 결과(admin_source_route_pass_rates)만 쓴다 — 결과 없는 길 · 유형은 「아직 모름」(neededPassRate 어림으로 메우지 않음 · 19:45).
 //   - 판(editions): 계획 값이 아직 없어 1 로 둔다(EDITIONS_DEFAULT · 화면에 「판 1(값 없음)」).
 //   - 유형 몫: 수요원별 유형 몫 값이 없어 「고르게 나눔」 = 1 ÷ (띠 수 × 유형 수) — demand.ts 와 같은 어림.
 //   - 학습지도(map): 권 × 권당 지문 = 그 자리 칸 수 × 2권 × 16(유형 몫 1).
@@ -9,7 +10,7 @@
 //   - 여유 계수 DEMAND_SLACK(기본 1.2 · 설계 §9 사용자가 정할 값). 자리표 탭의 필요량(demand.ts)에는 곱하지 않는다.
 //   계획 미정(권 · 권당 지문 · 유형 하나라도 없음) = null — 0 으로 세지 않는다.
 
-import { cellsForSlot, neededPassRate, SLOT_BANDS, SLOT_TYPES, BOOKS_PER_SLOT, ITEMS_PER_BOOK, type SlotBand, type SlotType } from './definition'
+import { cellsForSlot, SLOT_BANDS, SLOT_TYPES, BOOKS_PER_SLOT, ITEMS_PER_BOOK, WRITE_TYPES, type SlotBand, type SlotType } from './definition'
 import type { ReuseMode } from './demand'
 import type { DemandSource } from './demand-sources'
 
@@ -50,46 +51,69 @@ export function demandTerm(source: DemandSource, band: SlotBand, type: SlotType,
   }
 }
 
+/** 길별 통과율 한 줄(RPC admin_source_route_pass_rates · 주문 결과 표). 표본 20 미만은 rough(「어림」). */
+export interface RoutePassRow { route: string; item_type: string; inserted: number | null; passed: number | null; pass_rate: number | string | null; rough: boolean | null }
+/** 조달 길 고르는 차례(설계 §4-2): 만들어 쓰는 · 구조 유형은 P4 만 · 그 밖은 P1 → P2 → P3 → P5 → P4 가운데 결과가 있는 첫 길. */
+export const ROUTE_ORDER = ['P1', 'P2', 'P3', 'P5', 'P4'] as const
+export const ROUTE_LABEL: Record<string, string> = { P1: 'P1 다시 분류', P2: 'P2 골라 읽기', P3: 'P3 각색', P4: 'P4 집필', P5: 'P5 새 원천', P6: 'P6 허락' }
+
+export interface RoutePass { route: string; rate: number; rough: boolean; sample: number }
+/** 그 유형에 쓸 길과 통과율 · 결과가 있는 길이 없으면 null(「아직 모름」 — 숫자를 짓지 않는다). 통과 0 인 길도 그대로 돌려준다. */
+export function routePassFor(type: SlotType, rows: readonly RoutePassRow[]): RoutePass | null {
+  const order: readonly string[] = WRITE_TYPES.has(type) ? ['P4'] : ROUTE_ORDER
+  for (const route of order) {
+    const r = rows.find((x) => x.route === route && x.item_type === type)
+    const inserted = Number(r?.inserted ?? 0)
+    if (!r || !(inserted > 0) || r.pass_rate == null) continue
+    return { route, rate: Number(r.pass_rate), rough: r.rough ?? inserted < 20, sample: inserted }
+  }
+  return null
+}
+
 export interface DemandCell {
   band: SlotBand
   type: SlotType
   terms: { id: string; term: DemandTerm }[]
-  /** Σ(또는 shared 면 최댓값) 항 · 계획 미정 항은 빼고 */
+  /** 필요 문항: Σ(또는 shared 면 최댓값) 항 · 계획 미정 항은 빼고 */
   sum: number
-  /** 통과율 · 그 표본 · 어림 여부 */
-  pass: { rate: number; estimated: boolean; sample: number }
-  /** 필요 지문(올림) = sum ÷ 통과율 × 여유 · sum 0 이면 0 */
-  needed: number
+  /** 쓴 길 · 통과율 · 표본 · 어림 — 결과 없으면 null */
+  pass: RoutePass | null
+  /** 필요 지문(올림) = sum ÷ 길 통과율 × 여유 · sum 0 이면 0 · 통과율을 모르거나 0 이면 null */
+  needed: number | null
   /** 계획 미정이라 셈에서 빠진 수요원 */
   unset: string[]
   formula: string
 }
 
-/** 수요원 × 띠 × 유형 격자의 한 자리 — 계산식을 화면에 그대로. */
+/** 수요원 × 띠 × 유형 격자의 한 자리 — 계산식을 화면에 그대로(어느 길 통과율인지 함께). */
 export function demandCell(
   sources: readonly DemandSource[], band: SlotBand, type: SlotType,
-  opts: { reuse?: ReuseMode; slack?: number; mix?: Parameters<typeof cellsForSlot>[2] } = {},
+  opts: { reuse?: ReuseMode; slack?: number; mix?: Parameters<typeof cellsForSlot>[2]; routes?: readonly RoutePassRow[] } = {},
 ): DemandCell {
   const reuse = opts.reuse ?? 'one_open_book'
   const slack = opts.slack ?? DEMAND_SLACK
   const terms = sources.map((s) => ({ id: s.id, term: demandTerm(s, band, type, opts.mix) }))
   const known = terms.map((t) => t.term.base).filter((v): v is number => v != null)
   const sum = reuse === 'shared' ? Math.max(0, ...known) : known.reduce((a, b) => a + b, 0)
-  const p = neededPassRate(type)
-  const needed = sum > 0 ? Math.ceil((sum / p.rate) * slack) : 0
   const unset = terms.filter((t) => t.term.base == null).map((t) => t.id)
-  const head = reuse === 'shared' ? `max(${round1(sum)})` : `Σ ${round1(sum)}`
-  const formula = sum > 0
-    ? `${head} ÷ 겹쳐 쓰기 1 ÷ 통과율 ${Math.round(p.rate * 100)}%${p.estimated ? '(어림)' : ''} × 여유 ${slack} = ${needed.toLocaleString()}`
-    : '필요 없음'
-  return { band, type, terms, sum, pass: { rate: p.rate, estimated: p.estimated, sample: p.sample }, needed, unset, formula }
+  const p = routePassFor(type, opts.routes ?? [])
+  const head = `필요 문항 ${reuse === 'shared' ? 'max' : 'Σ'} ${round1(sum)}`
+  if (sum <= 0) return { band, type, terms, sum, pass: p, needed: 0, unset, formula: '필요 없음' }
+  if (!p) {
+    const want = WRITE_TYPES.has(type) ? 'P4 집필' : 'P1 · P2 · P3 · P5 · P4'
+    return { band, type, terms, sum, pass: null, needed: null, unset, formula: `${head} ÷ 길 통과율 아직 모름(${want} 결과 없음) — 필요 지문 셈 못 함` }
+  }
+  const rateText = `${ROUTE_LABEL[p.route] ?? p.route} 통과율 ${Math.round(p.rate * 100)}%(표본 ${p.sample}${p.rough ? ' · 어림' : ''})`
+  if (p.rate <= 0) return { band, type, terms, sum, pass: p, needed: null, unset, formula: `${head} ÷ ${rateText} — 통과 0, 이 길로는 셈 못 함` }
+  const needed = Math.ceil((sum / p.rate) * slack)
+  return { band, type, terms, sum, pass: p, needed, unset, formula: `${head} ÷ ${rateText} × 여유 ${slack} = ${needed.toLocaleString()}` }
 }
 
-/** 격자 전체(띠 × 유형) + 합. */
-export function demandGrid(sources: readonly DemandSource[], opts: Parameters<typeof demandCell>[3] = {}): { cells: DemandCell[]; total: number } {
+/** 격자 전체(띠 × 유형) + 합(셈된 자리만) · 통과율을 몰라 못 센 자리 수. */
+export function demandGrid(sources: readonly DemandSource[], opts: Parameters<typeof demandCell>[3] = {}): { cells: DemandCell[]; total: number; unknown: number } {
   const cells: DemandCell[] = []
   for (const b of SLOT_BANDS) for (const t of SLOT_TYPES) cells.push(demandCell(sources, b, t, opts))
-  return { cells, total: cells.reduce((a, c) => a + c.needed, 0) }
+  return { cells, total: cells.reduce((a, c) => a + (c.needed ?? 0), 0), unknown: cells.filter((c) => c.needed == null).length }
 }
 
 /** 수요원 상태 — 학습지도는 코드 규칙이라 확정 · DB 계획이 있으면 그 상태 · 없으면 코드 값으로 셈이 되면 확정, 안 되면 미정. */
