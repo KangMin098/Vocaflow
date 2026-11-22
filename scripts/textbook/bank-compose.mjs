@@ -18,7 +18,7 @@
 // 명세 예(_f/work-a/slot-ga.json):
 //   { "run": "pilot-1", "slot": "ga", "title": "…", "basis": "kice3", "map_task": "R3",
 //     "unit_types": ["topic","main_point"], "lessons_per_unit": 4, "items_per_lesson": 2,
-//     "revision": 1, "exclude_slots": ["na"] }
+//     "revision": 1, "exclude_slots": ["na"], "exclude_articles": ["<글 id>"] }
 // 실행: pnpm dlx tsx scripts/textbook/bank-compose.mjs --spec <파일> [--commit] [--open]
 
 import { arg, flag, gate, readJson, selectIn, serviceDb } from './_bank.mjs'
@@ -48,6 +48,8 @@ if (mine.length) {
 const exclude = new Set()
 for (const p of (existing ?? []).filter((p) => (spec.exclude_slots ?? []).includes(p.spec?.slot)))
   for (const a of p.spec?.article_ids ?? []) exclude.add(a)
+// `exclude_articles`(글 id 목록): 원문 결함 등으로 이 판에 싣지 않을 글 — 문항 상태는 바꾸지 않는다(DB 쓰기 없음)
+for (const a of spec.exclude_articles ?? []) exclude.add(String(a))
 
 const POOL_RUNS = Array.isArray(spec.pool_runs) && spec.pool_runs.length ? spec.pool_runs.map(String) : [spec.run]
 const { data: bankAll, error } = await db.from('bank_item').select('item_id, source_article_id, maker_batch, review_summary').in('run_id', POOL_RUNS).eq('state', 'admitted')
