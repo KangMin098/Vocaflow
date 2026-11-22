@@ -44,7 +44,7 @@ import styles from '../space/space.module.css'
 export type BrowseEntry = BrowseParams
 
 const isEmpty = (f: BrowseFilter) =>
-  f.kind === 'all' && (f.grade ?? 'all') === 'all' && f.year === 'all' && f.type === 'all' && f.status === 'all' && f.query.trim() === '' && (f.exam ?? 'all') === 'all' && (f.from ?? 'all') === 'all'
+  f.kind === 'all' && (f.grade ?? 'all') === 'all' && f.year === 'all' && f.type === 'all' && f.status === 'all' && f.query.trim() === '' && (f.exam ?? 'all') === 'all' && (f.from ?? 'all') === 'all' && (f.level ?? 'all') === 'all'
 
 export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog; exams: RailExam[]; entry: BrowseEntry }) {
   const rec = useCsatRecord()
@@ -126,8 +126,10 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
   }
 
   // 도구줄의 상세 조건 요약 — 팝업에서 고친 유형 · 회차 · 학년도 · 학년. × 로 바로 해제
-  const detail: { key: 'type' | 'exam' | 'year' | 'grade'; label: string; clear: () => void }[] = [
+  const detail: { key: 'type' | 'level' | 'exam' | 'year' | 'grade'; label: string; clear: () => void }[] = [
     ...(type !== 'all' ? [{ key: 'type' as const, label: `유형 ${typeName.get(type) ?? type}`, clear: () => set('type', 'all') }] : []),
+    // 난도 단계 — 학습지도의 교재 0권 자리에서 온 길(`?level=`). 걸린 것을 말하고 한 번에 푼다
+    ...((filter.level ?? 'all') !== 'all' ? [{ key: 'level' as const, label: `난도 ${filter.level} 만 보는 중 · 모두 보기`, clear: () => set('level', 'all') }] : []),
     ...(exam !== 'all' ? [{ key: 'exam' as const, label: `회차 ${examLabel.get(exam) ?? exam}`, clear: () => set('exam', 'all') }] : []),
     ...(filter.year !== 'all' ? [{ key: 'year' as const, label: `${filter.year}학년도`, clear: () => set('year', 'all') }] : []),
     ...(kind === 'hakpyeong' && grade !== 'all' ? [{ key: 'grade' as const, label: `고${grade}`, clear: () => set('grade', 'all') }] : []),

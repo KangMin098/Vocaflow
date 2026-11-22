@@ -23,8 +23,21 @@ describe('noBookNext', () => {
     const mix = cellTypeMix('kice3', 'R2-D2')
     const n = mix.reduce((a, m) => a + m.n, 0)
     const nb = noBookNext('kice3', 'R2-D2', [])
-    expect(nb).toMatchObject({ kind: 'past', items: n, href: `/csat/browse?type=${mix[0].type}` })
+    expect(nb).toMatchObject({ kind: 'past', items: n, href: `/csat/browse?type=${mix[0].type}&level=2` })
     expect(nb.says).toBe(`교재 준비 중 · 지금은 기출 ${n}문항으로`)
+  })
+  it('고1 · 고2 기준은 같은 학평 학년만 · 난도 붙음', () => {
+    const nb = noBookNext('g1', 'R2-D2', [])
+    expect(nb.kind === 'past' && nb.href).toMatch(/^\/csat\/browse\?type=[^&]+&level=2&kind=hakpyeong&grade=1$/)
+  })
+  it('그 난도 기출이 0이면 같은 과제의 유형 전체(난도 없이)', () => {
+    const empty = (['g1', 'g2', 'kice3'] as const).flatMap((b) => [1, 2, 3, 4].map((l) => [b, `R5-D${l}`] as const)).find(([b, c]) => cellTypeMix(b, c as never).length === 0 && [1, 2, 3, 4].some((l) => cellTypeMix(b, `R5-D${l}` as never).length > 0))
+    expect(empty).toBeDefined()
+    if (!empty) return
+    const nb = noBookNext(empty[0], empty[1] as never, [])
+    expect(nb.kind).toBe('past')
+    expect(nb.kind === 'past' && nb.href).not.toContain('level=')
+    expect(nb.says).toContain('이 난도 기출은 없어요')
   })
   it('noExactBook — 없음 · 이웃만이면 참', () => {
     expect(noExactBook([])).toBe(true)
