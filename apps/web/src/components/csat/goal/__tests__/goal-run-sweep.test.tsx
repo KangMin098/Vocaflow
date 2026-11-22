@@ -85,4 +85,12 @@ describe('꼭지 화면 — 처음 연 학습자', () => {
     expect(html).toMatch(/<a[^>]*data-testid="bank-lesson-back" href="\/csat\/goal">← 학습지도로 돌아가기/)
     expect(html).toContain('data-testid="bank-lesson-how">한 문항씩 답을 고르고 「제출」 해요. 문항을 다 풀어야 마친 꼭지로 세요')
   })
+  it('새 화면(screenV2) — 교재 안내 문장을 쉬운 말로 · 꺼짐은 그대로', async () => {
+    const { renderToStaticMarkup } = await import('react-dom/server')
+    const { BankLessonRunner } = await import('../BankLessonRunner')
+    const off = renderToStaticMarkup(<BankLessonRunner lesson={{ ...lesson(1, false), productId: P } as never} items={[]} dropped={0} />)
+    const on = renderToStaticMarkup(<BankLessonRunner lesson={{ ...lesson(1, false), productId: P } as never} items={[]} dropped={0} screenV2 />)
+    expect(off).toContain('AI 검수만 거쳤어요')
+    expect(on).not.toMatch(/AI 검수만 거쳤어요|유형의 평균 난도|이 칸에/)
+  })
 })

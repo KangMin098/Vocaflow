@@ -2,7 +2,7 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { nextLessonOf, pickChoices, PlanWeeksV2 } from '../PlanWeeksV2'
+import { nextLessonOf, pickChoices, PlanWeeksV2, weekCounts } from '../PlanWeeksV2'
 import { viewOf } from './fixture'
 
 const bank = { offers: { 'R3-D2': [{ id: 'p1', title: '빈칸 연습 1', units: 2, lessonsPerUnit: 4 }] }, week: null, lessons: {} } as never
@@ -73,5 +73,16 @@ describe('카드에서 교재 넣기(물음 5)', () => {
     expect(c[1].product).toMatchObject({ id: 'p2', lessonsPerWeek: 4 })
     expect(c[0].product?.id).toBe('p1')
     expect(c.map((x) => x.priority)).toEqual([0, 1])
+  })
+})
+
+describe('주 띠 숫자 셋(검수 15:45 가)', () => {
+  it('자리 수 · 교재 꼭지 · 분 — 자리 이름은 누르기 전엔 없다', () => {
+    const v = viewOf()
+    expect(weekCounts(v, v.alloc!.weeks[1])).toEqual({ cells: 2, lessons: 4, minutes: 90 })
+    const html = renderToString(<PlanWeeksV2 view={v} bank={null} />).replace(/<!-- -->/g, '')
+    expect(html).toContain('자리 2개 · 교재 4꼭지 · 약 90분')
+    expect(html).toContain('aria-expanded="false" data-testid="plan-v2-week-toggle"')
+    expect(html).not.toContain('plan-v2-week-cells')
   })
 })

@@ -2,6 +2,7 @@
 // 새 화면(screenV2)에서 옛 컴포넌트 글자를 쉬운 말로 — 꺼짐이면 글자 그대로
 import { describe, expect, it } from 'vitest'
 
+import { offerOf, offersForCell } from '@/lib/csat/map/v5/bank'
 import { plainText } from '@/lib/csat/map/v5/plain-words'
 
 import { GoalReachScreen } from '../../GoalReachScreen'
@@ -57,5 +58,33 @@ describe('물음 5 — 긴 목록 접기', () => {
     const off = renderScreen(GoalReachScreen as never)
     expect(off).not.toContain('gap-details')
     expect(off).not.toContain('plan-details')
+  })
+})
+
+describe('검수 15:45 — 계획 표 안 주 문단 · 교재 줄', () => {
+  const on = renderScreen(GoalReachScreen as never, { screenV2: true })
+  const off = renderScreen(GoalReachScreen as never)
+  it('켜짐 — 주 문단(data-testid="week") 대신 띠 · 교재는 한 줄 + 자세히 접힘', () => {
+    expect(on).not.toContain('data-testid="week"')
+    if (on.includes('data-testid="bank-offer"')) {
+      expect(on).toContain('data-testid="bank-offer-line"')
+      expect(on).toMatch(/<details[^>]*data-testid="bank-offer-more"/)
+    }
+  })
+  it('꺼짐 — 주 문단 · 교재 설명 그대로', () => {
+    expect(off).toContain('data-testid="week"')
+    expect(off).not.toContain('bank-offer-line')
+  })
+})
+
+describe('검수 15:45 나 — 교재 줄(교재가 있을 때)', () => {
+  const o = offerOf({ id: '11111111-2222-4333-8444-000000000901', title: '순서 연습 A', basis: 'kice3', map_task: 'R2', item_types: ['order', 'insert'], units: 2, lessons_per_unit: 4, items_per_lesson: 2, lesson_minutes: 9, passage_band: 'in', passage_vl_avg: 3, edition: 1 })!
+  const bank = { offers: { 'R2-D2': offersForCell([o], 'kice3', 'R2-D2') }, week: null, lessons: {} }
+  it('켜짐 — 한 줄 + 자세히 · 꺼짐 — 옛 설명', () => {
+    const on = renderScreen(GoalReachScreen as never, { screenV2: true, bank }).replace(/<!-- -->/g, '')
+    const off = renderScreen(GoalReachScreen as never, { bank })
+    expect(on).toMatch(/data-testid="bank-offer-line">순서 연습 A · 8꼭지 · 주 4꼭지면 약 \d+주/)
+    expect(on).toMatch(/<details[^>]*data-testid="bank-offer-more"/)
+    expect(off).not.toContain('bank-offer-more')
   })
 })

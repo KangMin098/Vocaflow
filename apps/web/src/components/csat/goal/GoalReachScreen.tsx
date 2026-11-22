@@ -7,7 +7,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 
 import { track } from '@/lib/analytics/client'
 import { toItemSlug } from '@/lib/csat/item-slug'
@@ -31,7 +31,7 @@ import { nextStepOf, type NextStep } from '@/lib/csat/map/v5/next-step'
 import { CheckpointsV2 } from './v2/CheckpointsV2'
 import { DiagnosisMapV2 } from './v2/DiagnosisMapV2'
 import { GoalHeroV2 } from './v2/GoalHeroV2'
-import { pickChoices, PlanWeeksV2 } from './v2/PlanWeeksV2'
+import { pickChoices, PlanWeeksV2, WeekStrip } from './v2/PlanWeeksV2'
 import { ProgressToGoalV2 } from './v2/ProgressToGoalV2'
 import { StartStepsV2 } from './v2/StartStepsV2'
 import { PlainContext, withPlain } from './v2/plainTree'
@@ -61,9 +61,13 @@ const btnMain = `${btnBase} bg-[var(--p)] text-[var(--on-p,#fff)]`
 const field = 'min-h-[44px] rounded-md border border-[var(--bd)] bg-[var(--bg)] px-3 text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 const linkBox = 'inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 
+export const POST_TIMEOUT_MS = 30_000
+export const POST_TIMEOUT_SAYS = '응답이 너무 늦어 기다리기를 멈췄어요. 저장됐을 수도 있어요 — 화면을 다시 열어 확인하거나 다시 눌러 주세요'
 export async function post(body: Record<string, unknown>, url = '/api/csat/goal-reach', method = 'POST'): Promise<Record<string, unknown>> {
   // 서버에 닿지 못하면(연결 끊김) 브라우저의 영어 메시지 대신 우리말로(S53)
-  const res = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch(() => { throw new Error(OFFLINE_SAYS) })
+  // 응답이 오지 않으면 한도에서 끊는다 — busy 가 풀리지 않아 단추가 흐린 채 멈추지 않게(N 15:45 (나)). 늦게 저장됐을 수 있어 말에 그 사실을 함께 둔다
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), POST_TIMEOUT_MS)
+  const res = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ac.signal }).catch(() => { throw new Error(ac.signal.aborted ? POST_TIMEOUT_SAYS : OFFLINE_SAYS) }).finally(() => clearTimeout(timer))
   const json = (await res.json().catch(() => ({}))) as Record<string, unknown>
   if (!res.ok) throw new Error(typeof json.error === 'string' ? json.error : '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요')
   return json
@@ -244,6 +248,8 @@ export function GoalReachScreen(props: Props) {
 
   const savePlan = (choices: PlanChoice[], dailyBasics: boolean) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
               for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })
+  // 처음 온 학습자(V2) — 지금 걸음 하나만 펼치고 기준 · 다른 입력 · 시험 기록은 접는다(검수 15:45 ②). 다 넣었으면 null(전처럼 모두 펼침)
+  const setupNow = props.screenV2 && props.basis.current !== null ? firstSetupStep({ hasGoal: props.goal?.targetGrade != null, hasDate: Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes), hasSheet: props.sessions.length > 0 }) : null
   return (
     <PlainContext.Provider value={props.screenV2 === true}>
     <main className="mx-auto max-w-5xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="goal-reach">
@@ -272,8 +278,8 @@ export function GoalReachScreen(props: Props) {
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
       {props.basis.current === null ? <PBasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
-        <PBasisBar plainOn={props.screenV2 === true} info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} />
-        <PGoalForm plainOn={props.screenV2 === true} goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
+        <FirstFold on={setupNow !== null} title="지도의 기준 — 시험 종류 · 주의할 점" testid="fold-basis"><PBasisBar plainOn={props.screenV2 === true} info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} /></FirstFold>
+        <FirstFold on={setupNow === 'sheet'} title="목표 — 정한 등급 · 기간 고치기" testid="fold-goal"><PGoalForm plainOn={props.screenV2 === true} goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
           // 고3 · 수능 기준의 목표는 기존 목표 API 그대로 · 고1 · 고2 기준의 목표는 그 기준의 등급으로 따로 저장한다(다른 기준으로 옮기지 않는다)
           if (view.basis === 'kice3') { await post({ target: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1], grade: g.grade, exam: 'suneung', date: g.date, budget: { weeklyMinutes: g.minutes }, expectedGoalVersion: props.goal?.versionId ?? null, clientKey: uuid() }, '/api/csat/diagnosis/map/goal', 'PUT'); track({ name: 'csat_map_goal_set', props: { goal: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1] } }) }
           else {
@@ -281,13 +287,13 @@ export function GoalReachScreen(props: Props) {
             track({ name: 'csat_goal_target_set', props: { basis: view.basis, weeks_left: Math.max(0, Math.round((Date.parse(`${g.date}T00:00:00+09:00`) - Date.parse(view.asOf)) / (7 * 86_400_000))), weekly_hours: Math.round((g.minutes / 60) * 10) / 10 } })
           }
           reload('goal-h')
-        })} />
+        })} /></FirstFold>
       </>)}
       {props.held.sheets > 0 && (
         <p role="status" className={`${box} mt-6`} data-testid="held-note" data-failed={String(props.held.failed)}>{props.held.failed
           ? `넣어 둔 응답지 ${props.held.sheets}개를 지금 보여 줄 수 있는지 확인하지 못해 잠시 가려 두었어요. 저장된 기록은 그대로예요 — 잠시 뒤 다시 열어 주세요. 아래 지도와 채울 칸은 그 응답지 없이 계산한 것이에요.`
           : `넣어 둔 응답지 ${props.held.sheets}개는 아직 공개 전인 시험이라 지금은 지도에 넣지 않았어요. 저장된 기록은 그대로이고, 시험이 공개되면 지도에 들어가요.`}</p>)}
-      {props.basis.current !== null && <PRecords plainOn={props.screenV2 === true} view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} />}
+      {props.basis.current !== null && <FirstFold on={setupNow !== null && setupNow !== 'sheet'} title="시험 기록 — 넣은 시험 결과 · 점수" testid="fold-records"><PRecords plainOn={props.screenV2 === true} view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} /></FirstFold>}
 
       {props.basis.current !== null && view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하고 응답지를 넣으면 채울 칸이 나와요.</p>}
       {view.stage === 'need_record' && (
@@ -412,6 +418,20 @@ function BasisPicker({ info, busy, first, onChoose }: { info: BasisInfo; busy: b
 }
 
 /** 지금의 기준과 그 한계 — 늘 화면 위에 둔다. 가장 최근 응답지가 다른 시험이면 그 기준을 제안만 한다(바꾸는 것은 학습자) */
+/** 처음 온 학습자의 지금 걸음 — 시작 세 걸음 띠(StartStepsV2)와 같은 차례: 목표 → 기간 → 시험 결과. 다 넣었으면 null */
+export function firstSetupStep(d: { hasGoal: boolean; hasDate: boolean; hasSheet: boolean }): 'goal' | 'date' | 'sheet' | null {
+  return !d.hasGoal ? 'goal' : !d.hasDate ? 'date' : !d.hasSheet ? 'sheet' : null
+}
+/** on 이면 <details> 로 접는다(제목 한 줄 · 44px · 초점 표시) — 아니면 그대로 */
+export function FirstFold({ on, title, testid, children }: { on: boolean; title: string; testid: string; children: ReactNode }) {
+  if (!on) return <>{children}</>
+  return (
+    <details className="mt-6 rounded-md border border-[var(--bd)] px-4" data-testid={testid}>
+      <summary className="flex min-h-[44px] cursor-pointer items-center break-keep font-semibold text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{title}</summary>
+      <div className="pb-4">{children}</div>
+    </details>
+  )
+}
 function BasisBar({ info, basis, busy, onChoose, kice3Only = false }: { info: BasisInfo; basis: Basis; busy: boolean; onChoose: (b: Basis, fromSuggestion?: boolean) => void; kice3Only?: boolean }) {
   const [open, setOpen] = useState(false)
   return (
@@ -917,6 +937,7 @@ function GapList({ view, bank, checksAvailable, busy, onStart, onSkip }: { view:
 }
 
 function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDone, onRebuild, onKeep }: { view: GoalReachView; hasPlan: boolean; busy: boolean; basicsMethods: BasicsMethod[]; bank: BankView | null; onSave: (choices: PlanChoice[], dailyBasics: boolean) => void; onDone: (cell: CellId, done: boolean) => void; onRebuild: () => void; onKeep: () => void }) {
+  const v2 = useContext(PlainContext)
   const hasPlan = hadPlan || view.planFrozen
   // 굳은 계획에서 주기가 끝난 줄은 지난 주의 기록으로만 남는다 — 고치는 표에는 열려 있는 줄만 둔다
   const lines = view.lines.filter((l) => !l.closed)
@@ -983,7 +1004,9 @@ function Plan({ view, hasPlan: hadPlan, busy, basicsMethods, bank, onSave, onDon
               <li>계획에 넣은 칸 줄이기 — 위 표에서 칸을 빼거나 주당 문항 수를 줄이기</li>
             </ul>
           </div>)}
-        {a.weeks.length > 0 && (
+        {/* 새 화면: 주 문단 대신 주 띠(숫자 셋 · 누르면 자리 이름) — 굳은 계획이면 위 「주마다 할 것」 띠와 겹쳐 여기서는 숨긴다 */}
+        {a.weeks.length > 0 && v2 && !view.planFrozen && <WeekStrip view={view} weeks={a.weeks.filter((w) => w.cells.length > 0)} now={view.progress?.week ?? null} />}
+        {a.weeks.length > 0 && !v2 && (
           <ol className="mt-2 grid grid-cols-1 gap-1 md:grid-cols-2">{a.weeks.filter((w) => w.cells.length > 0).map((w) => (
             <li key={w.week} data-testid="week" data-week={w.week} data-cells={w.cells.join(' ')} className="border-b border-[var(--bd)] py-1">{w.week}주차({monthDay(w.startsOn)}부터){view.progress && w.week < view.progress.week ? ' · 지난 주' : ''}: {w.cells.map(cellName).join(', ')} <span className="text-[var(--t2)]">· {w.minutes}분{w.checkDue.length ? ` · 점검 ${w.checkDue.length}칸` : ''}</span></li>))}</ol>)}
         {hasPlan && view.progress && view.progress.cells.length > 0 && (
@@ -1019,6 +1042,7 @@ const FIT_SHORT: Record<Fit, string> = { exact: '이 칸에 맞춘 것으로 추
 /** 교재 맞춤의 유형 평균표(v5-canon-1.15 · S48) — 서버가 기준별 표를 썼다고 알리면(bank.byBasis) 같은 표로 말한다. 아니면 null(평가원 평균 · 지금 그대로) */
 const ruleOf = (view: GoalReachView, bank: BankView | null): TypeRule | null => (bank?.byBasis ? { basis: view.basis, byBasis: true } : null)
 function Material({ cell, offers, pick, onPick, itemsPerWeek = BASELINE.itemsPerWeek, basis, rule = null }: { cell: CellId; offers: CellOffer[]; pick: ProductPick | null; onPick: (p: ProductPick | null) => void; itemsPerWeek?: number; basis?: Basis; rule?: TypeRule | null }) {
+  const v2 = useContext(PlainContext)
   const edition = basis ? newEditionSays(basis, cell, offers.filter((o) => o.fit === 'exact' || o.finished)) : null
   const [all, setAll] = useState(false)
   const shown = all ? offers : offers.slice(0, OFFERS_SHOWN)
@@ -1031,8 +1055,16 @@ function Material({ cell, offers, pick, onPick, itemsPerWeek = BASELINE.itemsPer
       </>)}
       {shown.map((o) => (
         <div key={o.id} className="mt-2" data-testid="bank-offer" data-product={o.id} data-fit={o.fit} data-finished={String(o.finished)} data-next={String(o.next)}>
+          {v2 ? (<>
+            <p data-testid="bank-offer-line">{o.title}{o.finished ? ' · 다 풀었어요' : ''} · {lessonsOf(o)}꼭지 · 주 4꼭지면 약 {weeksAtBase(o)}주</p>
+            <details className="text-[var(--t2)]" data-testid="bank-offer-more"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">자세히</summary>
+              <p>{offerFacts(o)}</p>
+              <p data-testid="bank-fit-says">{fitSays(o, cell, rule)}</p>
+            </details>
+          </>) : (<>
           <p className="text-[var(--t2)]">{o.title}{o.finished ? ' · 다 풀었어요' : ''} — {offerFacts(o)}</p>
           <p className="text-[var(--t2)]" data-testid="bank-fit-says">{fitSays(o, cell, rule)}</p>
+          </>)}
           {pick?.id === o.id
             ? <button type="button" className={`${btn} mt-1`} onClick={() => onPick(null)} aria-label={`${cellName(cell)}에서 교재 「${o.title}」 빼기`} data-testid={`plan-product-remove-${cell}`}>교재 빼기</button>
             : <button type="button" className={`${btn} mt-1`} onClick={() => onPick({ id: o.id, title: o.title, lessonsPerWeek: LESSONS_PER_WEEK.base, fit: o.fit })} aria-label={`${cellName(cell)}에 교재 「${o.title}」 넣기`} data-testid={`plan-product-add-${cell}`}>{pick ? '이 교재로 바꾸기' : '이 교재 넣기'}</button>}
