@@ -4,7 +4,7 @@
 // 순수 함수다(DB · 시계 없음). 모르는 띠·유형 행은 버리지 않고 세어 화면에 알린다.
 
 import {
-  isSlotBand, isSlotType, judgeTable, NEIGHBOR_TYPES, SLOT_BANDS, SLOT_TYPES, slotTypeLabel,
+  isSlotBand, isSlotType, judgeTable, NEIGHBOR_TYPES, SLOT_BAND_LABEL, SLOT_BANDS, SLOT_TYPES, slotTypeLabel,
   type SlotBand, type SlotResult, type SlotType,
 } from './definition'
 import { demandNeeded, REUSE_MODES, totalNeeded, withPlan, type PlanOverride, type ReuseMode } from './demand'
@@ -315,6 +315,43 @@ export function summarizeOrders(rows: readonly SlotOrderRow[]): { byStatus: Reco
 /** 읽기 주문 원천 후보 — 미판정 큰 순(최대 n). */
 export const readOrderSources = (rows: readonly { source: string; unjudged: number | null }[], n = 8) =>
   summarizeUnjudged(rows).items.slice(0, n)
+
+/** 원천별 띠 분포 — RPC admin_source_band_mix 행(source · exam_band · band_fit · n) → 원천마다 { sample(판정된 구간 전체) · fit(띠별 in·edge 수) }. */
+export interface SourceBandMix { sample: number; fit: Partial<Record<SlotBand, number>> }
+export function bandMixBySource(rows: readonly { source: string | null; exam_band: string | null; band_fit: string | null; n: number | null }[]): Map<string, SourceBandMix> {
+  const m = new Map<string, SourceBandMix>()
+  for (const r of rows) {
+    if (!r.source) continue
+    const n = Number(r.n) || 0
+    const x = m.get(r.source) ?? { sample: 0, fit: {} }
+    x.sample += n
+    if ((r.band_fit === 'in' || r.band_fit === 'edge') && isSlotBand(r.exam_band)) x.fit[r.exam_band] = (x.fit[r.exam_band] ?? 0) + n
+    m.set(r.source, x)
+  }
+  return m
+}
+
+export interface ReadSourceChoice { source: string; unjudged: number; sample: number; share: number | null; mixText: string }
+/** 그 띠의 맞는 구간 비율 · 표본 · 「띠 모름」(판정 구간 0). */
+export function bandShare(mix: SourceBandMix | undefined, band: SlotBand): number | null {
+  return mix && mix.sample > 0 ? (mix.fit[band] ?? 0) / mix.sample : null
+}
+const pct = (v: number) => `${Math.round(v * 100)}%`
+/**
+ * 읽기 주문 원천 후보 — 미판정이 남은 원천을 「그 자리 띠에 맞는 비율」 큰 순으로(같으면 미판정 큰 순), 띠 모름은 맨 뒤.
+ * 미판정이 많다고 그 띠 원천이 아니다(voa 100 → 띠 밑 83 · 통과 0) — 그래서 비율이 먼저다.
+ */
+export function rankReadSources(yieldRows: readonly { source: string; unjudged: number | null }[], mix: Map<string, SourceBandMix>, band: SlotBand, n = 8): ReadSourceChoice[] {
+  const items = summarizeUnjudged(yieldRows).items.map((it) => {
+    const m = mix.get(it.source)
+    const share = bandShare(m, band)
+    const mixText = !m || m.sample === 0 ? '띠 모름'
+      : `${(['hak1', 'hak2', 'top'] as const).map((b) => `${SLOT_BAND_LABEL[b]} ${pct((m.fit[b] ?? 0) / m.sample)}`).join(' · ')} · 표본 ${m.sample.toLocaleString()}`
+    return { source: it.source, unjudged: it.unjudged, sample: m?.sample ?? 0, share, mixText }
+  })
+  items.sort((a, b) => (a.share == null ? 1 : 0) - (b.share == null ? 1 : 0) || (b.share ?? 0) - (a.share ?? 0) || b.unjudged - a.unjudged)
+  return items.slice(0, n)
+}
 
 export type OrderFormResult =
   | { ok: true; value: { kind: OrderKind; band: SlotBand; type: SlotType; source: string | null; targetCount: number; note: string | null; stopRule: StopRule | null } }
