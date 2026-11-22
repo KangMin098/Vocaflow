@@ -46,7 +46,7 @@ describe('DiagnosisMapV2', () => {
   })
   it('교재 없는 칸은 앱 밖 안내', () => {
     const html = renderToString(<DiagnosisMapV2 view={viewOf()} bank={null} targetGrade={null} defaultCell="R2-D3" />)
-    expect(html).toContain('맞는 교재는 아직 없어요')
+    expect(html.replace(/<!-- -->/g, '')).toMatch(/교재 준비 중 · 지금은 기출 \d+문항으로/)
     expect(html).not.toContain('map-v2-wrong')
   })
 })

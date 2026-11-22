@@ -14,6 +14,8 @@ import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import { bookTitle, plain } from '@/lib/csat/map/v5/plain-words'
 import { marginCells, MIN_ITEMS, parseCell, STABLE_MIN_ITEMS, taskOf, tasksOf, type CellId, type Grade, type Level } from '@/lib/csat/map/v5/definition'
 
+import { noBookNext } from './noBook'
+
 export type MapTone = 'weak' | 'collecting' | 'stable' | 'none'
 export const TONE: Record<MapTone, { label: string; mark: string; color: string }> = {
   weak: { label: '약함', mark: '▲', color: '#9C3A30' },
@@ -102,7 +104,16 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
             <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="map-v2-detail" data-cell={open}>
               <h3 className="font-semibold">{cellName(open)}{need.has(open) ? ` · ${plain('필요 칸')}` : ''}</h3>
               <p className="mt-1 break-keep" data-testid="map-v2-why">{cellWhy(st)}</p>
-              <p className="mt-1 break-keep" data-testid="map-v2-book">{bank?.failed ? '교재를 지금 불러오지 못했어요.' : book ? `교재: ${bookTitle(book.title)}` : '이 자리에 맞는 교재는 아직 없어요 — 앱 밖에서 기출로 연습해요.'}</p>
+              {(() => {
+                if (bank?.failed) return <p className="mt-1 break-keep" data-testid="map-v2-book">교재를 지금 불러오지 못했어요.</p>
+                if (book && book.tier !== 'neighbor') return <p className="mt-1 break-keep" data-testid="map-v2-book">{`교재: ${bookTitle(book.title)}`}</p>
+                const nb = noBookNext(view.basis, open, bank?.offers[open] ?? [])
+                return (<>
+                  <p className="mt-1 break-keep" data-testid="map-v2-book" data-kind={nb.kind}>{nb.says}</p>
+                  {nb.kind === 'past' && <Link className={`${linkBox} mt-2 font-semibold`} href={nb.href} data-testid="map-v2-past" data-items={nb.items}>{nb.cta}</Link>}
+                  {nb.kind === 'neighbor' && <a className={`${linkBox} mt-2 font-semibold`} href={view.planFrozen ? "#plan-v2-h" : "#plan-h"} data-testid="map-v2-neighbor">계획에서 이 교재 넣기</a>}
+                </>)
+              })()}
               {wrong.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2" data-testid="map-v2-wrong">{wrong.map((e) => (
                   <li key={`${e.dxSession}-${e.itemRef}`}><Link className={linkBox} href={`/csat/item/${toItemSlug(e.itemRef)}?dx=${e.dxSession}`} data-testid="map-v2-wrong-item">내 오답 {e.no}번 보기</Link></li>))}</ul>)}
