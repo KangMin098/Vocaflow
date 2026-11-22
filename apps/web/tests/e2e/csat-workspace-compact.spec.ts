@@ -142,7 +142,7 @@ test('원문 폭 — 오래된 큰 저장 값은 줄여 보이고, 레일을 접
   await passJudge(page, 'judgment')
   await expect(page.getByTestId('inquiry-dock')).toBeVisible({ timeout: 120_000 })
   await setRail(page, true)
-  await expect(page.getByTestId('paper-clamped')).toBeVisible()
+  await expect(page.locator('[data-testid="workspace-paper"] [role="separator"][data-clamped="true"]')).toHaveCount(1)
   await page.waitForTimeout(800) // 레일 전환이 끝난 뒤의 폭
   const wide = async () => page.evaluate(() => ({ paper: document.querySelector('[data-testid="workspace-paper"]')!.getBoundingClientRect().width, dockRight: document.querySelector('[data-testid="inquiry-dock"]')!.getBoundingClientRect().right, vw: window.innerWidth, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }))
   const a = await wide()
