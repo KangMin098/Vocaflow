@@ -179,14 +179,16 @@ const uuidOf = (v: unknown, what: string): string => {
 }
 
 /** 꼭지 화면 — 그 품목의 꼭지인지 확인하고 문항 2개(정답 · 해설 없음)를 연습 화면이 그리는 꼴로 */
-export async function loadLesson(db: SupabaseClient, productId: string, lessonId: string): Promise<{ lesson: LessonRow; items: DcpItem[]; dropped: number } | null> {
+export async function loadLesson(db: SupabaseClient, productId: string, lessonId: string): Promise<{ lesson: LessonRow; items: DcpItem[]; dropped: number; all: LessonRow[] } | null> {
   uuidOf(productId, '교재 번호'); uuidOf(lessonId, '꼭지 번호')
-  const lesson = (await productLessons(db, productId)).find((r) => r.lessonId === lessonId)
+  // all = 이 교재의 꼭지 전부(M5 「내 계획의 어디」 띠 — 몇째 꼭지 · 마친 수)
+  const all = await productLessons(db, productId)
+  const lesson = all.find((r) => r.lessonId === lessonId)
   // 닫힌 판의 꼭지(S49)는 은행 함수가 문항을 내주지 않는다 — 빈 꼭지를 그리지 않고 없는 꼭지로 다룬다
   if (!lesson || lesson.closed) return null
   const raw = rows(await db.rpc('bank_lesson_items', { p_lesson_id: lessonId }), '꼭지 문항')
   const items = raw.map(parseBankItem).filter((x): x is DcpItem => x !== null)
-  return { lesson, items, dropped: raw.length - items.length }
+  return { lesson, items, dropped: raw.length - items.length, all }
 }
 
 /** 꼭지 시작 · 끝 · 채점 — API 의 세 동작 */

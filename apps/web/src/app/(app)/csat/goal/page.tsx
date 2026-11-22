@@ -49,7 +49,7 @@ export default async function GoalReachPage() {
         이 화면은 밖에서 푼 시험의 응답지로 칸을 채우는 지도예요. 문항을 풀며 쌓는 학습 지도는{' '}
         <Link href="/csat" className="inline-flex min-h-[44px] items-center font-semibold text-[var(--t1)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">기출 홈</Link>에 그대로 있어요.
       </p>
-      <GoalReachScreen initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
+      <GoalReachScreen screenV2={process.env.CSAT_MAP_SCREEN_V2 === '1'} initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
     </>)
   } catch (e) {
     console.error('[csat-goal]', e)

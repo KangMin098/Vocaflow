@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { track } from '@/lib/analytics/client'
+import { LessonFilledV2, PlanPositionBand } from './v2/PlanPositionBand'
 import { BANK_NOTE, typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 
@@ -39,11 +40,13 @@ export function NextLessonLink({ next }: { next: NextLesson }) {
   return <Link href={`/csat/goal/lesson/${next.productId}/${next.lessonId}`} className="mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-next">다음 꼭지 풀기 — {next.unitNo}단원 {next.lessonNo}꼭지</Link>
 }
 
-export function BankLessonRunner({ lesson, items, dropped, productId }: { lesson: LessonRow; items: DcpItem[]; dropped: number; productId?: string }) {
+export function BankLessonRunner({ lesson, items, dropped, productId, all = [], screenV2 = false }: { lesson: LessonRow; items: DcpItem[]; dropped: number; productId?: string; all?: LessonRow[]; screenV2?: boolean }) {
+  const [score, setScore] = useState<{ total: number; correct: number } | null>(null)
   const [started, setStarted] = useState<Started>('starting')
   const [finish, setFinish] = useState<'none' | 'saving' | 'saved' | 'failed'>('none')
   const [next, setNext] = useState<NextLesson>(undefined)
   const graded = useRef(new Set<string>())
+  const rightIds = useRef(new Set<string>())
   const sawExplanation = useRef(false)
 
   const start = useCallback(async () => {
@@ -87,6 +90,8 @@ export function BankLessonRunner({ lesson, items, dropped, productId }: { lesson
 
   const onGraded = useCallback((item: DcpItem, res: { correct: boolean; answerKey: Record<string, unknown> | null }) => {
     graded.current.add(item.id)
+    if (res.correct) rightIds.current.add(item.id)
+    if (graded.current.size >= items.length) setScore({ total: items.length, correct: rightIds.current.size })
     // 틀리면 해설이 함께 펼쳐진다(DcpPlayer) — 그 꼭지에서 해설을 본 것으로 적는다
     if (!res.correct && res.answerKey) sawExplanation.current = true
     if (graded.current.size >= items.length) void saveFinish()
@@ -99,6 +104,7 @@ export function BankLessonRunner({ lesson, items, dropped, productId }: { lesson
 
   return (
     <main className="mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="bank-lesson" data-lesson={lesson.lessonId}>
+      {screenV2 && all.length > 0 && <PlanPositionBand all={all} lessonId={lesson.lessonId} finished={finish === 'saved'} />}
       <header className="mb-4">
         {/* 풀다가도 돌아갈 길(작업 F B-W11) — 중간에 나가면 마친 꼭지로 세지 않는다. 다 풀면 마친 화면의 돌아가기 하나만 남긴다(F 18:40 R8) */}
         {finish === 'none' && <Link href="/csat/goal" className="mb-2 inline-flex min-h-[44px] items-center text-[var(--t2)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-back">← 학습지도로 돌아가기</Link>}
@@ -119,7 +125,9 @@ export function BankLessonRunner({ lesson, items, dropped, productId }: { lesson
       )}
       {finish === 'saving' && <p role="status" className="mt-3" data-testid="bank-lesson-finishing">마친 것으로 저장하는 중이에요…</p>}
       {finish === 'saved' && <p role="status" className="mt-3" data-testid="bank-lesson-finished">마친 것으로 저장했어요. 학습지도의 이번 주 꼭지 수에 들어가요.</p>}
+      {finish === 'saved' && screenV2 && all.length > 0 && <LessonFilledV2 all={all} lessonId={lesson.lessonId} score={score} />}
       {finish === 'saved' && <NextLessonLink next={next} />}
+      {finish === 'saved' && screenV2 && <Link href="/csat/goal" className="ml-3 mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-to-map">학습지도로 돌아가기</Link>}
       {finish === 'failed' && (
         <div role="alert" className="mt-3" data-testid="bank-lesson-finish-failed">
           <p>마친 것으로 저장하지 못했어요. 푼 답은 저장돼 있어요.</p>

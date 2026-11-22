@@ -28,6 +28,7 @@ import { offersShortCheck, toolsForCell, type CheckToolId } from '@/lib/csat/map
 import type { CheckResultView, LiveTool, ShortChecksView, ToolView } from '@/lib/csat/map/v5/check-view'
 import type { BasicsImpact } from '@/lib/csat/map/v5/server'
 import { nextStepOf } from '@/lib/csat/map/v5/next-step'
+import { GoalHeroV2 } from './v2/GoalHeroV2'
 import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, reachedCellsLeftSays, reachSkippedSays, scoreMetCellsLeftSays, unjudgeableSays } from '@/lib/csat/map/v5/outlook-says'
 import { DONT_KNOW, evidenceLimit, evidenceText, UNVERIFIED_NOTE, type BasicsMethod } from '@/lib/csat/map/v5/vocab-check'
 
@@ -123,6 +124,8 @@ export function focusAfterBank(from: BankRetryFrom, doc: Pick<Document, 'querySe
 interface ExamOption { id: string; label: string; kind: ExamKind; year: number }
 interface Props {
   initial: GoalReachView
+  /** 새 화면(CSAT_MAP_SCREEN_V2 · 기본 끔) — 「목표까지」 머리 · 진단 지도 · 계획 띠 · 점검 카드 */
+  screenV2?: boolean
   goal: GoalView | null
   sessions: SessionView[]
   scoreRecords: ScoreRecordView[]
@@ -236,7 +239,8 @@ export function GoalReachScreen(props: Props) {
         <p className="mt-1 text-[var(--t2)]" data-testid="term-cell">칸은 문제 유형 하나와 난도 한 단계가 만나는 자리예요. 채울 칸은 목표 등급에 필요한데 아직 안정이 아닌 칸이에요.</p>
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
-      {props.basis.current !== null && (() => {
+      {props.screenV2 && props.basis.current !== null && <GoalHeroV2 view={view} goal={props.goal} next={nextStepOf(view, bank?.week ?? null)} />}
+      {!props.screenV2 && props.basis.current !== null && (() => {
         const n = nextStepOf(view, bank?.week ?? null)
         const line = <><strong>다음에 할 것</strong> — {n.says} <a href={n.href} className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="next-step-link">{n.cta}</a></>
         // 교재 실패 중이면 같은 상자 안에 이유와 다시 불러오기(S54 · B-W21) — 아니면 전과 같은 한 줄
