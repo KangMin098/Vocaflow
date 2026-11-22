@@ -267,6 +267,10 @@ export function assessOrder(chunk, articlesById, judge) {
         if (Number(j.level_gap) > 1) reasons.push('수준 차 2 이상')
         if (j.judgment?.order_unique === false) reasons.push('되읽기: 순서가 하나로 정해지지 않음')
         if (j.judgment?.insert_unique === false) reasons.push('되읽기: 넣을 자리가 하나로 정해지지 않음')
+        if (j.judgment?.purpose_unique === false) reasons.push('되읽기: 목적이 하나로 정해지지 않음')
+        if (slot.target_type === 'purpose' && j.judgment?.chosen_purpose && j.judgment.chosen_purpose !== a.purpose_plan?.purpose) reasons.push(`되읽기: 다른 목적(${j.judgment.chosen_purpose})으로 읽음`)
+        if (j.judgment?.mood_unique === false) reasons.push('되읽기: 심경이 하나로 정해지지 않음')
+        if (slot.target_type === 'mood' && j.judgment?.chosen_after && j.judgment.chosen_after !== a.mood_plan?.after && j.judgment.mood_match === false) reasons.push(`되읽기: 다른 심경(${j.judgment.chosen_before}→${j.judgment.chosen_after})으로 읽음`)
         if (slot.target_type === 'insertion' && j.judgment?.chosen_gap != null && j.judgment.chosen_gap !== slot.assigned_answer) reasons.push(`되읽기: 다른 자리(${j.judgment.chosen_gap})를 고름`)
       }
       if (a.review_flags?.some((f) => f?.action === 'Direct reviewer must resolve before use')) reasons.push('직접 검토 깃발')
