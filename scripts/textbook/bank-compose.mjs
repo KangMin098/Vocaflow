@@ -125,7 +125,8 @@ const minutes = gate.BANK_MINUTES_PER_ITEM * spec.items_per_lesson
 const { data: prod, error: ep } = await db
   .from('bank_product')
   .insert({
-    title: spec.title,
+    // 학습자가 보는 이름에는 만든 사람용 꼬리 「(설계 글)」 「(원장 …)」 를 붙이지 않는다 — 원래 이름은 spec.title(아래 spec 열)에 남는다
+    title: spec.title.replace(/\s*\((?:원장[^)]*|설계 글)\)/g, '').trim(),
     basis: spec.basis,
     map_task: spec.map_task,
     item_types: spec.unit_types,

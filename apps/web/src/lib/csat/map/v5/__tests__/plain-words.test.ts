@@ -36,5 +36,6 @@ describe('N 15:45 물음 8 남은 말', () => {
     expect(plainText('무관한 문장 2주 · 2권째(원장 토막) — 무관한 문장')).toBe('무관한 문장 2주 · 2권째 — 무관한 문장')
     expect(bookTitle('무관한 문장 2주(원장 구간)')).toBe('무관한 문장 2주')
     expect(bookTitle('빈칸 연습 1')).toBe('빈칸 연습 1')
+    expect(bookTitle('고2 · 상황 · 의도 — 심경 2주(설계 글)')).toBe('고2 · 상황 · 의도 — 심경 2주')
   })
 })
