@@ -13,6 +13,15 @@ import { expect, test, type Page } from '@playwright/test'
 import { passJudge, reachLoopNav } from './utils/judge-first'
 import { loginFresh } from './utils/fresh-account'
 
+/** v2 — 바로 해설은 단계식 대조로 선다 · 장면(문항 성립 · 기출 비교)은 한 바퀴 끝 「더 깊이」 안(B d14a0e389). 이미 보이면 그대로 */
+async function viaDeeper(page: Page, testId: string, scene: string): Promise<void> {
+  if (await page.getByTestId(testId).isVisible().catch(() => false)) return
+  await reachLoopNav(page)
+  const toggle = page.getByTestId('deeper-toggle').filter({ visible: true }).first()
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') await toggle.click()
+  await page.locator(`[data-testid="deeper-scene"][data-scene="${scene}"]`).filter({ visible: true }).first().click()
+}
+
 const SHOTS = path.resolve('test-results-csat-learner/m5-explore')
 
 test.describe.configure({ mode: 'serial' })
@@ -68,6 +77,8 @@ for (const width of [1280, 1440]) {
     for (const slug of ['2026-36', '2026-29', '2026-25']) {
       await page.goto(`/csat/item/${slug}?scene=judgment`, { waitUntil: 'domcontentloaded' })
       await passJudge(page, 'judgment')
+      // v2 — 바로 해설은 단계식 대조로 선다 · 문항 성립은 한 바퀴 끝 「더 깊이」 안(B d14a0e389)
+      await viaDeeper(page, 'v3-judgment', 'judgment')
       await expect(page.getByTestId('v3-judgment')).toBeVisible({ timeout: 60_000 })
       await noOverflow(page, slug)
     }
@@ -145,6 +156,7 @@ for (const width of [1280, 1440]) {
     await page.waitForURL(/back=2026-38/, { waitUntil: 'commit', timeout: 90_000 })
     // 상대 문항도 판단 먼저 문항이다(새 계정 · 처음 여는 문항) — 판단 칸을 건너뛰고 기출 비교 장면으로 돌아온다
     await passJudge(page, 'compare')
+    await viaDeeper(page, 'v3-pair', 'compare')
     await expect(page.getByTestId('v3-pair')).toBeVisible({ timeout: 60_000 })
     expect(new URL(page.url()).searchParams.get('pair')).toBe(pairId)
     // 「학습 지도로」 링크는 v2 한 바퀴에서 「얻은 것」 에만 선다 — 복귀 맥락(from=map)이 주소에 남는지로 본다
