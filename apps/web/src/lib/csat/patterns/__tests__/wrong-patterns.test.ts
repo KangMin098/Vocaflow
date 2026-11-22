@@ -53,7 +53,7 @@ describe('buildWrongPatterns', () => {
     expect(q.evidence).toMatchObject({ judged: 2, missed: 1, unpicked: 1 })
     expect(buildWrongPatterns([], j, '/b').evidence).toMatchObject({ judged: 0, unpicked: 3, rate: null })
   })
-  it('A5 재료 — 근거 번호 대조 · 재료 문항은 옛 대체 경로를 쓰지 않음', () => {
+  it('A5 재료 문항 — 근거는 서버 판정(evidenceMatch) · 원인 짚기로 대체하지 않음', () => {
     const mat = new Map<string, PatternMaterialItem>([
       ['m#1', { evidence: [2, 3], wrong: { 1: 'polarity', 2: 'polarity', 3: null, 4: 'scope' } }],
       ['m#2', { evidence: [5], wrong: { 1: 'polarity' } }],
@@ -64,7 +64,7 @@ describe('buildWrongPatterns', () => {
       { itemRef: 'm#3', typeId: 'X', isCorrect: false, evidenceMatch: false, choice: 2, evidenceSentence: 1 },
     ]
     const q = buildWrongPatterns([], j, '/b', undefined, undefined, [], mat)
-    // m#1: 7 ∉ [2,3] → 못 짚음(서버 evidenceMatch=true 무시) · m#2: 짚음 · m#3: 재료 없음 → evidenceMatch=false
+    // 판단의 근거 번호는 지도 막대(0부터)라 재료 번호(1부터)와 직접 견주지 않는다 — m#1 짚음 · m#2 못 짚음 · m#3 못 짚음
     expect(q.evidence).toMatchObject({ judged: 3, missed: 2 })
     // 재료 문항인데 근거 문장을 안 골랐으면 원인 짚기로 대체하지 않고 unpicked
     const r = buildWrongPatterns([], [{ itemRef: 'm#1', typeId: 'X', isCorrect: false, evidenceMatch: null, choice: 3, evidenceSentence: null }], '/b', undefined, undefined, [{ itemRef: 'm#1', found: true }], mat)

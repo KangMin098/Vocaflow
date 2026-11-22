@@ -4,7 +4,7 @@
 //   ① 유형별 오답 수 — 시험 기록 오답 + 앱에서 처음 판단해 틀린 문항(같은 문항은 한 번)
 //   ② 근거 문장을 못 짚은 비율 — 처음 판단 가운데 서버가 근거 일치를 판정한 것(evidenceMatch 가 참/거짓)만 분모
 //   ③ 같은 계열 오답을 다시 고른 횟수 — 검수된 함정 계열이 붙은 오답만. 계열 자료가 하나도 없으면 null(「자료 준비 중」)
-// A5 패턴 재료(서버가 판본 일치 · 보류 아님을 확인해 넘긴 문항만)가 있으면 ②는 고른 근거 문장 번호를 재료 근거와 대조하고,
+// A5 패턴 재료(서버가 판본 일치 · 보류 아님을 확인해 넘긴 문항만)가 있으면 ②는 서버의 evidenceMatch 만 쓰고(근거 번호 좌표가 달라 재료 번호와 직접 견주지 않는다),
 // ③은 고른 선지의 재료 오답 계열(null 계열 제외)로 센다. 옛 대체 경로(evidenceMatch · 원인 짚기 · 시험 기록 계열)는 재료가 없는 문항에만.
 // 재료는 이 함수 안에서만 쓰고 반환값에는 집계 숫자 · 링크만 남긴다(근거 번호 · 정답 없음).
 // 비율의 분모가 0 이면 null 이다(0% 가 아니다). 숫자와 글을 함께 낸다(색만으로 말하지 않는다).
@@ -119,7 +119,9 @@ export function buildWrongPatterns(examWrongs: readonly PatternExamWrong[], judg
   for (const j of firstJudgment.values()) {
     const mat = material.get(j.itemRef)
     const v = mat
-      ? (j.evidenceSentence != null ? mat.evidence.includes(j.evidenceSentence) : null)
+      // 판단의 근거 번호는 지문 지도 막대(0부터) — 재료의 문장 번호(1부터 · 분석 문장 나눔)와 좌표가 달라 직접 견주지 않는다.
+      // 서버가 같은 좌표로 판정한 evidenceMatch 를 쓴다(재료 문항은 원인 짚기로 대체하지 않음).
+      ? j.evidenceMatch
       : j.evidenceMatch !== null ? j.evidenceMatch : probeOf.get(j.itemRef) ?? null
     if (v === null) unpicked++
     else verdicts.push({ itemRef: j.itemRef, missed: !v })
