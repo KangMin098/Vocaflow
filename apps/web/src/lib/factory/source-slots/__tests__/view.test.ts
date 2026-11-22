@@ -267,3 +267,16 @@ describe('17:03 검수', () => {
     ])).toEqual({ read: 6, write: 6, neighbor: 3 })
   })
 })
+
+describe('써서 채움 진행', () => {
+  it('끝난 write 주문만 · result.passed → result.done → progress.done', async () => {
+    const { writtenBySlot } = await import('../view')
+    const o = (p: Record<string, unknown>) => ({ id: 'x', kind: 'write', band: 'hak2', type: 'order_choice', source: null, target_count: 5, status: 'done', stop_rule: null, progress: null, result: null, note: null, created_at: null, updated_at: null, ...p })
+    const m = writtenBySlot([
+      o({ result: { passed: 4, done: 5 } }), o({ result: { done: 5 } }), o({ progress: { done: 2 } }),
+      o({ status: 'running', progress: { done: 9 } }), o({ kind: 'read', result: { done: 7 } }), o({ type: 'nope', result: { done: 1 } }),
+    ])
+    expect(m.get(slotKey('hak2', 'order_choice'))).toBe(11)
+    expect(m.size).toBe(1)
+  })
+})
