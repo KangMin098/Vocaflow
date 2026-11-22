@@ -6,7 +6,7 @@
 //   계획 값(권수 · 권당 지문)이 하나라도 없으면 null — 0 으로 세지 않는다(「계획 미정」).
 //   전체 = 수요원별 합(null 은 빼고, 빠진 수요원 수를 같이 낸다). 같은 글의 겹쳐 쓰기(reuseWithOthers)는 아직 합에 반영하지 않는다.
 
-import { cellsForSlot, neededPassages, passRateOf, SLOT_BANDS, SLOT_TYPES, type SlotBand, type SlotType } from './definition'
+import { cellsForSlot, neededPassages, neededPassRate, SLOT_BANDS, SLOT_TYPES, type SlotBand, type SlotType } from './definition'
 import type { DemandSource } from './demand-sources'
 
 export type PlanOverride = Partial<Pick<DemandSource, 'books' | 'passagesPerBook' | 'itemsPerBook'>>
@@ -26,7 +26,7 @@ export function demandNeeded(source: DemandSource, band: SlotBand, type: SlotTyp
   const types = typesOf(source)
   if (!source.bands.includes(band)) return 0
   if (types && !types.includes(type)) return 0
-  const pass = passRateOf(type)
+  const pass = neededPassRate(type)
   if (source.kind === 'map') return neededPassages(cellsForSlot(band, type, mix), pass)
   if (source.books == null || source.passagesPerBook == null || !types) return null
   const slots = source.bands.length * types.length

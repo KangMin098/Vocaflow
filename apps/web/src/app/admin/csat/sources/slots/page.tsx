@@ -218,8 +218,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
         {gaps.error ? <ErrorBox msg={gaps.error} /> : gapSum.total === 0 ? <span className={s.flags}> 적재 빠짐 없음</span> : null}
         {shorts ? (
           <p className={s.note}>
-            모자람 — 읽어서 채울 수 있는 {shorts.read.toLocaleString()} · 써야 하는 {shorts.write.toLocaleString()}
-            {shorts.neighbor ? ` · 이웃으로 ${shorts.neighbor.toLocaleString()}` : ''}
+            모자람 — 읽어서 {shorts.read.toLocaleString()} · 써서 {shorts.write.toLocaleString()} · 함께 씀 {shorts.neighbor.toLocaleString()}
             {planView === 'proposed' ? ' (제안 포함)' : ' (확정 기준)'}
           </p>
         ) : null}
@@ -261,6 +260,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                       const why = neighborReason(r)
                       const fit = grid.fits.get(k)
                       const flags = [
+                        `표본 ${r.passSample}${r.passKind === 'designed' ? '(설계 글)' : ''}`,
                         r.passEstimated ? '어림' : null, r.typeUnconfirmed ? '유형 미확인' : null,
                         fit && fit.marked > 0 ? `표시 ${fit.yes}/${fit.marked}` : null,
                       ].filter(Boolean).join(' · ')
@@ -295,7 +295,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
             {selResult && grid ? (
               <p className={s.note}>
                 {SLOT_VERDICT_LABEL[selResult.verdict]} — 보유 {selResult.have} / 필요 {selResult.needed} · 칸 {selResult.cells} ·
-                통과율 {Math.round(selResult.passRate * 100)}%{selResult.passEstimated ? '(어림)' : ''} · 이미 씀 {grid.used.get(slotKey(sel.band, sel.type)) ?? 0}
+                통과율 {Math.round(selResult.passRate * 100)}%({selResult.passKind === 'designed' ? '설계 글' : '일반 글'} · 표본 {selResult.passSample}{selResult.passEstimated ? ' · 어림' : ''}) · 이미 씀 {grid.used.get(slotKey(sel.band, sel.type)) ?? 0}
               </p>
             ) : null}
             {orders.error ? <ErrorBox msg={orders.error} /> : null}
