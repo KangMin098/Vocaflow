@@ -19,6 +19,9 @@ import { chunkList, GENRE_RUBRIC, GENRE_VALUES, JUDGED_COLUMNS } from './_genre.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const L = await import(pathToFileURL(path.join(ROOT, 'packages/library-pipeline/src/textbook/ledger-line.ts')).href)
 const run = requireRunId()
+// 판정 열 = 갈래 네 열 + self_contained(원장과 같은 닫힌 값 — 구간이 앞뒤 없이 서는가)
+const NEED = [...JUDGED_COLUMNS, 'self_contained']
+const VALUES = { ...GENRE_VALUES, self_contained: ['yes', 'needs_trim', 'no'] }
 const sources = String(arg('sources') ?? '').split(',').map((s) => s.trim()).filter((s) => /^[a-z_]+$/.test(s))
 if (!sources.length) throw new Error('--sources a,b,c 필요')
 const dir = path.join(ROOT, 'scripts/source-genre/work', run)
@@ -40,7 +43,7 @@ for (let last = null; ;) {
 const artById = new Map(ledgers.map((l) => [l.article_id, l.library_articles]))
 const arts = [...artById.values()]
 const ledById = new Map(ledgers.map((l) => [l.id, l]))
-const spans = await selectIn(db, 'source_ledger_span', 'id, ledger_id, span_index, passage, genre, domain, structure, para_from, para_to, sentence_from, sentence_to, span_content_sha256', 'ledger_id', [...ledById.keys()], 'id')
+const spans = await selectIn(db, 'source_ledger_span', 'id, ledger_id, span_index, passage, genre, domain, structure, self_contained, para_from, para_to, sentence_from, sentence_to, span_content_sha256', 'ledger_id', [...ledById.keys()], 'id')
 const bands = new Map((await selectIn(db, 'source_ledger_span_band', 'span_id, exam_band, band_fit, span_content_sha256, ruler_version', 'span_id', spans.map((s) => s.id), 'span_id'))
   .filter((b) => b.ruler_version === 'exam-band-2.1').map((b) => [b.span_id, b]))
 const content = new Map((await selectIn(db, 'library_articles', 'id, content', 'id', [...new Set(ledgers.map((l) => l.article_id))])).map((a) => [a.id, a.content]))
@@ -55,12 +58,12 @@ for (const s of spans.sort((a, b) => a.id.localeCompare(b.id))) {
     item_id: s.id, source: a.source, article_id: a.id, span_index: s.span_index, passage_flag: s.passage, decision: l.decision,
     band: b && b.span_content_sha256 === s.span_content_sha256 ? b.exam_band : null, band_fit: b && b.span_content_sha256 === s.span_content_sha256 ? b.band_fit : null,
     rights: { display_only: a.display_only, copyright_safe_in_kr: a.copyright_safe_in_kr, license_class: a.license_class },
-    current: { genre: s.genre, domain: s.domain, structure: s.structure }, passage: text, need: JUDGED_COLUMNS,
+    current: { genre: s.genre, domain: s.domain, structure: s.structure, self_contained: s.self_contained }, passage: text, need: NEED,
   })
-  judge.push({ item_id: s.id, passage: text, need: JUDGED_COLUMNS })
+  judge.push({ item_id: s.id, passage: text, need: NEED })
 }
 fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(blind, { recursive: true })
-chunkList(full).forEach((part, i) => writeJson(path.join(dir, `chunk-${String(i + 1).padStart(2, '0')}.json`), { run, rubric: GENRE_RUBRIC, values: GENRE_VALUES, kind: 'ledger', items: part }))
-chunkList(judge).forEach((part, i) => writeJson(path.join(blind, `chunk-${String(i + 1).padStart(2, '0')}.json`), { run: `${run}-blind`, rubric: GENRE_RUBRIC, values: GENRE_VALUES, items: part }))
+chunkList(full).forEach((part, i) => writeJson(path.join(dir, `chunk-${String(i + 1).padStart(2, '0')}.json`), { run, rubric: GENRE_RUBRIC, values: VALUES, kind: 'ledger', items: part }))
+chunkList(judge).forEach((part, i) => writeJson(path.join(blind, `chunk-${String(i + 1).padStart(2, '0')}.json`), { run: `${run}-blind`, rubric: GENRE_RUBRIC, values: VALUES, items: part }))
 const by = (k) => full.reduce((m, x) => ((m[x[k] ?? 'null'] = (m[x[k] ?? 'null'] ?? 0) + 1), m), {})
 console.log(JSON.stringify({ run, sources, articles: arts.length, ledgers: ledgers.length, spans: spans.length, written: full.length, text_missing: missing, chunks: Math.ceil(full.length / 20), by_source: by('source'), by_band: by('band'), dir, blind }))
