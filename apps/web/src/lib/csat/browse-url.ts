@@ -25,6 +25,8 @@ export interface BrowseParams {
   year?: number
   grade?: 1 | 2 | 3
   purpose?: BrowsePurpose
+  /** 난도 단계 1~4(학습지도 자리의 난도) */
+  level?: 1 | 2 | 3 | 4
 }
 
 const KINDS: ExamKind[] = ['suneung', 'mock', 'hakpyeong']
@@ -39,6 +41,7 @@ export function parseBrowseParams(query: Record<string, string | undefined>): Br
   const grade = Number(query.grade)
   const purpose = BROWSE_PURPOSES.find((p) => p === query.purpose)
   const kind = KINDS.find((k) => k === query.kind)
+  const level = Number(query.level)
   return {
     type: idOk(query.type),
     exam: idOk(query.exam),
@@ -49,6 +52,7 @@ export function parseBrowseParams(query: Record<string, string | undefined>): Br
     year: yearOk(year) ? year : undefined,
     grade: kind === 'hakpyeong' && (grade === 1 || grade === 2 || grade === 3) ? grade : undefined,
     purpose,
+    level: level === 1 || level === 2 || level === 3 || level === 4 ? level : undefined,
   }
 }
 
@@ -57,6 +61,7 @@ export function browseHref(f: BrowseFilter, purpose: BrowsePurpose | null): stri
   const q = new URLSearchParams()
   if (purpose) q.set('purpose', purpose)
   if (f.type !== 'all') q.set('type', f.type)
+  if ((f.level ?? 'all') !== 'all') q.set('level', String(f.level))
   if ((f.exam ?? 'all') !== 'all') q.set('exam', String(f.exam))
   if (f.status !== 'all') q.set('status', f.status)
   if ((f.from ?? 'all') !== 'all') q.set('from', String(f.from))

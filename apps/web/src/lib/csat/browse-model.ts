@@ -25,6 +25,8 @@ export interface BrowseItem {
   sec: number
   /** 지문 지도가 선다(골격 + 정답 근거 앵커) */
   map: boolean
+  /** 난도 단계 1~4 — 학습지도 자리의 난도와 같은 값(문항 대응표 `csat_skeleton_item_map.level` · 응답 통계 오답률). 없으면 null */
+  level?: 1 | 2 | 3 | 4 | null
 }
 
 export interface BrowseExam {
@@ -92,6 +94,8 @@ export interface BrowseFilter {
   exam?: string
   /** 이 학년도 이후만(목적별 「최근 기출부터」). 'all' 이면 거르지 않는다 */
   from?: number | 'all'
+  /** 난도 단계만(학습지도 0권 자리에서 온 길 · `?level=`). 'all' 이면 거르지 않는다 */
+  level?: 1 | 2 | 3 | 4 | 'all'
 }
 
 export const EMPTY_FILTER: BrowseFilter = { kind: 'all', grade: 'all', year: 'all', type: 'all', status: 'all', query: '', exam: 'all', from: 'all' }
@@ -114,6 +118,7 @@ export function filterBrowse(catalog: BrowseCatalog, filter: BrowseFilter): Brow
     if (filter.exam && filter.exam !== 'all' && exam.id !== filter.exam) return false
     if (filter.from && filter.from !== 'all' && exam.year < filter.from) return false
     if (filter.type !== 'all' && i.type_id !== filter.type) return false
+    if (filter.level && filter.level !== 'all' && i.level !== filter.level) return false
     if (filter.status === 'lecture' && !i.lecture) return false
     if (filter.status === 'map' && !i.map) return false
     return matchesQuery(parsed, i, exam, names.get(i.type_id) ?? i.type_id)

@@ -43,6 +43,7 @@ export function selectionFromParams(entry: BrowseParams, catalog?: Pick<BrowseCa
     kind: entry.kind ?? 'all',
     year: entry.year ?? 'all',
     grade: entry.grade ?? 'all',
+    ...(entry.level ? { level: entry.level } : {}),
   }
   // 옛 목적 링크(?purpose=evidence · recent)는 조건으로 펼친다 — 주소의 status · from 보다 목적이 우선(서가의 기존 동작)
   if (entry.purpose === 'evidence') filter.status = 'map'

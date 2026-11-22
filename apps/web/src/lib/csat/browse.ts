@@ -31,6 +31,8 @@ import { ATLAS_TYPES } from './trap-atlas'
 import { PAGE_SIZE } from '@/lib/supabase/paged-select'
 import { createClient } from '@/lib/supabase/server'
 
+import { createCsatClient } from './client'
+
 export type { BrowseCatalog, BrowseExam, BrowseItem, BrowseType, ExamKind } from './browse-model'
 
 /**
@@ -54,6 +56,46 @@ interface Row {
   no: number
   type_id: string | null
   points: number | null
+}
+
+/** 대응표 한 행 → 난도 단계(1~4 만) */
+const levelOk = (v: unknown): 1 | 2 | 3 | 4 | null => (v === 1 || v === 2 || v === 3 || v === 4 ? v : null)
+/** 문항 대응표의 판 하나 · 문항 하나 — 같은 문항의 여러 판 가운데 마지막(created_at) 것을 쓴다(학습지도 loadItemCells 와 같은 규칙) */
+export interface LevelRow { item_id: string; codebook_rev: string; level: number | null; created_at: string }
+export function latestLevels(rows: readonly LevelRow[]): Map<string, 1 | 2 | 3 | 4> {
+  const at = new Map<string, string>(), out = new Map<string, 1 | 2 | 3 | 4>()
+  for (const r of rows) {
+    if ((at.get(r.item_id) ?? '') > r.created_at) continue
+    at.set(r.item_id, r.created_at)
+    const lv = levelOk(r.level)
+    if (lv) out.set(r.item_id, lv)
+    else out.delete(r.item_id)
+  }
+  return out
+}
+/**
+ * 문항 난도 단계(`?level=` 거르기) — 대응표는 학습자 역할에 열려 있지 않다(REVOKE authenticated) → 서버의 csat 클라이언트로 숫자 단계만 읽는다.
+ * 고유 키(item_id, codebook_rev) 커서로 끝까지. 읽지 못하면 빈 표(난도 거르기만 0문항이 된다 · 나머지 서가는 그대로).
+ */
+async function readItemLevels(): Promise<Map<string, 1 | 2 | 3 | 4>> {
+  try {
+    const db = createCsatClient()
+    const rows: LevelRow[] = []
+    let after: LevelRow | null = null
+    for (let i = 0; i < 100; i++) {
+      let q = db.from('csat_skeleton_item_map').select('item_id, codebook_rev, level, created_at')
+      if (after) q = q.or(`item_id.gt."${after.item_id}",and(item_id.eq."${after.item_id}",codebook_rev.gt."${after.codebook_rev}")`)
+      const { data, error } = await q.order('item_id').order('codebook_rev').limit(PAGE_SIZE)
+      if (error) throw new Error(error.message)
+      const page = (data ?? []) as LevelRow[]
+      rows.push(...page)
+      if (page.length < PAGE_SIZE) break
+      after = page[page.length - 1]
+    }
+    return latestLevels(rows)
+  } catch {
+    return new Map()
+  }
 }
 
 async function readBrowseCatalog(client?: SupabaseClient): Promise<BrowseCatalog> {
@@ -85,6 +127,8 @@ async function readBrowseCatalog(client?: SupabaseClient): Promise<BrowseCatalog
     error = e instanceof Error ? e.message : '문항 목록을 읽지 못했어요'
   }
 
+  // 주입된 클라이언트(회귀 · 관리자)로는 대응표를 읽지 않는다 — 학습자 서가에서만
+  const levels = client ? new Map<string, 1 | 2 | 3 | 4>() : await readItemLevels()
   const items: BrowseItem[] = []
   const examCount = new Map<string, number>()
   const typeCount = new Map<string, number>()
@@ -101,6 +145,7 @@ async function readBrowseCatalog(client?: SupabaseClient): Promise<BrowseCatalog
       lecture: lecture != null,
       sec: lecture?.sec ?? 0,
       map: Boolean(skeleton?.anchors.some((a) => a.id === 'answer' && a.sentences.length > 0)),
+      level: levels.get(row.id) ?? null,
     })
     examCount.set(row.exam_id, (examCount.get(row.exam_id) ?? 0) + 1)
     typeCount.set(row.type_id, (typeCount.get(row.type_id) ?? 0) + 1)
