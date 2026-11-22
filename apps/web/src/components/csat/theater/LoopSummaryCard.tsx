@@ -1,50 +1,72 @@
 // apps/web/src/components/csat/theater/LoopSummaryCard.tsx
 //
-// 「이 문항에서 얻은 것」 한 장(B1 · CSAT_ANALYSIS_V2) — 대조 · 기준 뒤 끝에 선다.
-// ① 내가 왜 골랐나 ② 정답 근거 위치 ③ 기준 한 줄 ④ 다음 재확인 날. 자료가 없는 줄은 「아직 없음」.
-// 재료는 순수 함수 `loopSummary`(lib/csat/attempts/loop-summary.ts)가 만든다 — 이 컴포넌트는 보여 주기만 한다.
+// 「이 문항에서 얻은 것」(B1 · CSAT_ANALYSIS_V2) — 한 바퀴의 보상 화면. 대조 · 기준 · 적용 뒤 끝에 선다.
+// 기준 한 줄을 가장 크게(카드 하나) → 내가 끌린 까닭 한 문장 → 정답 근거 위치 · 다음 재확인 날 표지 → 다음 행동 단추 하나.
+// 재료는 순수 함수 `loopSummary`(lib/csat/attempts/loop-summary.ts)가 만든다 — 정답 여부는 제출 응답(judged)에서만 온다.
+import Link from 'next/link'
+
 import type { LoopSummary } from '@/lib/csat/attempts/loop-summary'
 import { CIRCLED } from '@/lib/csat/theater'
 
-import styles from './theater.module.css'
+import styles from './loop-summary.module.css'
 
 const EMPTY = '아직 없음'
 
-/** criterionEmpty = 기준 줄이 비었을 때 「아직 없음」 대신 둘 것(까닭 한 줄 + 보조 행동 · LoopEmpty) */
-export function LoopSummaryCard({ summary, criterionEmpty }: { summary: LoopSummary; criterionEmpty?: React.ReactNode }) {
+export interface LoopSummaryNext {
+  href: string
+  label: string
+  /** pair = 같은 설계 짝 · type = 같은 유형 · wrong = 오답 목록 다음 · home = 기출 홈 */
+  kind: 'pair' | 'type' | 'wrong' | 'home'
+}
+
+/** 다음 행동 하나 — 같은 설계(또는 유형)의 다른 문항 → 오답 목록 다음 문항 → 기출 홈 */
+export function pickLoopNext(o: { apply: { href: string; kind: 'pair' | 'type' } | null; wrongNextHref?: string | null }): LoopSummaryNext {
+  if (o.apply) return { href: o.apply.href, kind: o.apply.kind, label: o.apply.kind === 'pair' ? '같은 설계의 다른 문항으로 →' : '같은 유형의 다른 문항으로 →' }
+  if (o.wrongNextHref) return { href: o.wrongNextHref, kind: 'wrong', label: '오답 목록의 다음 문항으로 →' }
+  return { href: '/csat', kind: 'home', label: '기출 홈으로 →' }
+}
+
+/** criterionEmpty = 기준 줄이 비었을 때 「아직 없음」 대신 둘 것(까닭 한 줄 + 보조 행동 · LoopEmpty) · next = 검정 단추 하나 · children = 그 아래 옅은 길 */
+export function LoopSummaryCard({ summary, criterionEmpty, next, children }: {
+  summary: LoopSummary
+  criterionEmpty?: React.ReactNode
+  next?: LoopSummaryNext | null
+  children?: React.ReactNode
+}) {
   const { why, where, criterion, recheck } = summary
-  const rows: { key: string; label: string; value: React.ReactNode; empty: boolean }[] = [
-    {
-      key: 'why',
-      label: '내가 왜 골랐나',
-      empty: !why,
-      value: why ? (
-        <>
-          <b>{CIRCLED[why.choice]}</b> {why.correct ? '— 정답이었어요' : '— 오답이었어요'}
-          {why.line ? <span className={styles.summaryLine}>끌린 까닭 · {why.line}</span> : null}
-        </>
-      ) : EMPTY,
-    },
-    { key: 'where', label: '정답 근거 위치', empty: !where, value: where ?? EMPTY },
-    { key: 'criterion', label: '기준 한 줄', empty: !criterion, value: criterion ?? criterionEmpty ?? EMPTY },
-    {
-      key: 'recheck',
-      label: '다음 재확인',
-      empty: !recheck,
-      value: recheck ? `${recheck.date} · ${recheck.days}일 뒤` : EMPTY,
-    },
-  ]
   return (
-    <section className={styles.summaryCard} aria-labelledby="loop-summary-title" data-testid="loop-summary">
-      <h3 id="loop-summary-title" className={`${styles.summaryTitle} break-keep`} tabIndex={-1} data-loop-head>이 문항에서 얻은 것</h3>
-      <dl className={styles.summaryList}>
-        {rows.map((r, i) => (
-          <div key={r.key} data-testid={`loop-summary-${r.key}`} data-empty={r.empty}>
-            <dt className="break-keep"><span aria-hidden>{i + 1}</span> {r.label}</dt>
-            <dd className="break-keep">{r.value}</dd>
-          </div>
-        ))}
-      </dl>
+    <section className={styles.card} aria-labelledby="loop-summary-title" data-testid="loop-summary">
+      <h3 id="loop-summary-title" className={`${styles.title} break-keep`} tabIndex={-1} data-loop-head>이 문항에서 얻은 것</h3>
+
+      <div className={styles.criterion} data-testid="loop-summary-criterion" data-empty={!criterion}>
+        <span className={`${styles.criterionLabel} break-keep`}>기준 한 줄</span>
+        {criterion ? <p className={`${styles.criterionText} break-keep`}>{criterion}</p> : <div className="break-keep">{criterionEmpty ?? EMPTY}</div>}
+      </div>
+
+      <p className={`${styles.why} break-keep`} data-testid="loop-summary-why" data-empty={!why}>
+        <span className={styles.whyLabel}>{why && !why.correct ? '내가 끌린 까닭' : '내가 고른 답'}</span>
+        {why ? (
+          <>
+            <b>{CIRCLED[why.choice]}</b> {why.correct ? '— 정답이었어요' : '— 오답이었어요'}
+            {why.line ? <> · {why.line}</> : null}
+          </>
+        ) : EMPTY}
+      </p>
+
+      <ul className={styles.facts} aria-label="근거와 다음 재확인">
+        <li className={`${styles.fact} break-keep`} data-testid="loop-summary-where" data-empty={!where}>
+          <span className={styles.evidenceMark} aria-hidden />
+          정답 근거 — {where ?? EMPTY}
+        </li>
+        <li className={`${styles.fact} break-keep`} data-testid="loop-summary-recheck" data-empty={!recheck}>
+          다음 재확인 {recheck ? <><b>{recheck.date}</b> <span className={styles.dateMark}>· {recheck.days}일 뒤</span></> : EMPTY}
+        </li>
+      </ul>
+
+      {next ? (
+        <Link className={styles.next} href={next.href} data-testid="loop-summary-next" data-kind={next.kind}>{next.label}</Link>
+      ) : null}
+      {children ? <div className={styles.after} data-testid="loop-summary-after">{children}</div> : null}
     </section>
   )
 }

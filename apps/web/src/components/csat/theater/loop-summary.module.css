@@ -1,0 +1,25 @@
+/* apps/web/src/components/csat/theater/loop-summary.module.css — 「이 문항에서 얻은 것」 보상 화면 */
+.card { display: grid; gap: var(--s-4); margin-top: var(--s-3); }
+.title { font-size: 0.875rem; font-weight: 600; color: var(--t2); }
+.criterion { padding: var(--s-5); border: 1px solid var(--t1); border-radius: var(--r-4xl); background: var(--bg); }
+.criterionLabel { display: block; margin-bottom: var(--s-2); font-size: 0.75rem; color: var(--t2); }
+.criterionText { margin: 0; font-size: 1.375rem; line-height: 1.55; font-weight: 600; color: var(--t1); }
+.criterion[data-empty='true'] { border-color: var(--bd); background: var(--bg2); }
+.why { margin: 0; font-size: 0.9375rem; line-height: 1.75; color: var(--t1); }
+.why b { font-weight: 600; }
+.whyLabel { display: block; font-size: 0.75rem; color: var(--t2); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.fact { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--bd); border-radius: 999px; font-size: 0.8125rem; color: var(--t1); background: var(--bg); }
+.fact[data-empty='true'] { color: var(--t3); }
+/* 지문의 정답 근거 밑줄(paper-tones .tone[data-answer] · --success-ink)과 같은 초록 표지 */
+.evidenceMark { display: inline-block; width: 18px; height: 0; border-bottom: 2px solid var(--success-ink); }
+.dateMark { color: var(--t2); }
+.next { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--t1); border-radius: 8px; background: var(--t1); color: var(--bg); font-size: 0.9375rem; font-weight: 600; text-decoration: none; word-break: keep-all; }
+.next:focus-visible { outline: 2px solid var(--t1); outline-offset: 3px; }
+.after { opacity: 0.72; font-size: 0.8125rem; }
+.after:focus-within, .after:hover { opacity: 1; }
+/* 끝남의 움직임 한 번 — 기준 카드가 살짝 떠오른다. 움직임 줄이기는 페이드만 */
+@keyframes doneRise { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes doneFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .criterion { animation: doneRise var(--dur-slow) var(--ease-out) both; } }
+@media (prefers-reduced-motion: reduce) { .criterion { animation: doneFade var(--dur-normal) var(--ease) both; } }

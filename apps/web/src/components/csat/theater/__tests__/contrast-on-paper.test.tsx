@@ -37,12 +37,20 @@ describe('ContrastPanel v2 한 줄 먼저(⑧)', () => {
     expect(html).toMatch(/aria-expanded="false"[^>]*data-testid="gist-more-tempting"/)
     expect(html).toMatch(/hidden="">3번 문장이 그 예다\./)
   })
-  it('지문 위 대조면 자리 띠를 빼고 단추는 「지문에서 이 자리 보기」', () => {
+  it('지문 위 대조면 자리 띠를 빼고, 비추기 단추 대신 카드 머리가 지문의 그 자리를 비춘다(4차 ②)', () => {
     expect(render(false)).toContain('data-testid="contrast-strip"')
     const html = render(true)
     expect(html).not.toContain('data-testid="contrast-strip"')
-    expect(html).toContain('지문에서 이 자리 보기')
-    expect(html).not.toContain('왼쪽에서')
+    expect(html).not.toContain('왼쪽에')
+    expect(html).not.toContain('>지문에서 이 자리 보기<')
+    expect(html).toMatch(/data-testid="contrast-pick-3" aria-label="정답 선지 ③ — 지문에서 이 자리 보기"/)
+    expect(html).toContain('빨간 점선 · 끌린 자리')
+    expect(html).toContain('초록 밑줄 · 근거')
+  })
+  it('정답 카드는 「정답인 까닭 보기」 줄로 접힌다(좁은 화면 · 4차 ⑤)', () => {
+    const html = render(true)
+    expect(html).toMatch(/aria-expanded="false"[^>]*data-testid="contrast-answer-unfold"[^>]*>정답인 까닭 보기/)
+    expect(html).toMatch(/data-role="answer"[^>]*data-folded="true"/)
   })
 })
 
