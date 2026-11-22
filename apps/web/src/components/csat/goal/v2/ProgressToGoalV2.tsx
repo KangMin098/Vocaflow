@@ -6,6 +6,7 @@
 
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import { plain } from '@/lib/csat/map/v5/plain-words'
+import { gradeMetSays, REACHED_NEXT_SAYS, REACHED_SAYS, scorePendingSays } from './GoalHeroV2'
 import { gradeOfScore } from '@/lib/csat/map/v5/definition'
 import type { ScoreRecordView, SessionView } from '@/lib/csat/map/v5/load'
 
@@ -29,10 +30,10 @@ export function changeSays(points: readonly ResultPoint[]): string | null {
 
 /** 약한 학습자에게 남은 것 한 줄 — 등급이 목표보다 3단계 이상 낮거나 채울 칸이 많을 때만(많음 = 5칸 이상) */
 export const MANY_CELLS = 5
-export function leftSays(current: number | null, target: number | null, cellsLeft: number): string | null {
+export function leftSays(current: number | null, target: number | null, cellsLeft: number, scorePending: string | null = null): string | null {
   const steps = current !== null && target !== null ? current - target : null
   // 등급은 목표에 닿았는데 채울 칸이 남았으면 그 사실을 먼저 말한다(엔진의 도달 판정은 그대로 · 칸까지 채워야 도달)
-  if (steps !== null && steps <= 0 && cellsLeft > 0) return `등급은 목표에 닿았어요 — 남은 ${plain('칸')} ${cellsLeft}개를 채우면 도달로 봐요`
+  if (steps !== null && steps <= 0) return gradeMetSays(cellsLeft, scorePending)
   if (!((steps !== null && steps >= 3) || cellsLeft >= MANY_CELLS)) return null
   return `목표까지 남은 것: ${plain('채울 칸')} ${cellsLeft}개${steps !== null && steps > 0 ? ` · 등급 ${steps}단계` : ''}`
 }
@@ -50,15 +51,15 @@ export function ProgressToGoalV2({ view, scoreRecords, sessions = [] }: Progress
   const current = points.length ? points[points.length - 1].grade : null
   const reached = view.reached.cellsMet && view.reached.scoreMet === true
   const change = changeSays(points)
-  const left = reached ? null : leftSays(current, target, cellsLeft)
+  const left = reached ? null : leftSays(current, target, cellsLeft, scorePendingSays(view.reached))
   const xOf = (i: number) => (points.length < 2 ? (L + W - R) / 2 : L + (i / (points.length - 1)) * (W - L - R))
   return (
     <section className="mt-6 rounded-md border border-[var(--bd)] p-4 break-keep" aria-labelledby="progress-v2-h" data-testid="progress-to-goal-v2">
       <h2 id="progress-v2-h" className="text-lg font-semibold text-[var(--t1)]">시험 결과로 본 걸음</h2>
       {reached && (
         <div className="mt-2 rounded-md border-2 p-3" style={{ borderColor: '#2E7D5A' }} role="status" data-testid="progress-v2-reached">
-          <p className="font-semibold" style={{ color: '#2E7D5A' }}><span aria-hidden="true">● </span>목표에 닿았어요</p>
-          <p className="text-[var(--t2)]">시험 결과도 {target}등급 안에 들고, 채울 자리도 다 채웠어요{view.reached.confirm === 'tentative' ? ' — 한 번 더 시험으로 확인해요' : ''}.</p>
+          <p className="font-semibold" style={{ color: '#2E7D5A' }}><span aria-hidden="true">● </span>{REACHED_SAYS}</p>
+          <p className="text-[var(--t2)]">시험 결과도 {target}등급 안에 들고, 채울 자리도 다 채웠어요. {REACHED_NEXT_SAYS}</p>
         </div>)}
       {points.length === 0 ? <p className="mt-2 text-[var(--t2)]" data-testid="progress-v2-empty">아직 등급이 나온 시험 결과가 없어요. 시험 결과를 넣으면 여기에 점으로 쌓여요. <a href="#rec-h" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="progress-v2-empty-cta">시험 결과 넣기</a></p> : (<>
         {change && <p className="mt-2 text-[var(--t1)]" data-testid="progress-v2-change">{change}</p>}

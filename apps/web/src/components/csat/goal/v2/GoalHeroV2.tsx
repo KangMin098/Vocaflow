@@ -20,12 +20,26 @@ export function daysLeft(targetDate: string | null, asOf: string): number | null
   return Math.max(0, Math.ceil((end - now) / 86_400_000))
 }
 
+/** 도달 표시 말(머리 · 진행 그래프가 같은 말을 쓴다) */
+export const REACHED_SAYS = '목표에 닿았어요'
+export const REACHED_NEXT_SAYS = '다음 시험 결과로 한 번 더 확인해요.'
+/** 점수 조건이 아직인 까닭 — 규칙이 「두 번 · 세 번 연속」 이면 그 말, 아니면 null */
+export function scorePendingSays(r: Pick<GoalReachView['reached'], 'scoreMet' | 'scoreRule'>): string | null {
+  if (r.scoreMet !== false) return null
+  return r.scoreRule === 'three_in_row' ? '시험 결과 세 번 연속 목표 등급' : r.scoreRule === 'two_in_row' ? '시험 결과 두 번 연속 목표 등급' : '시험 결과 목표 등급'
+}
+/** 등급은 목표에 닿았는데 도달 전 — 남은 것을 한 줄로(채울 자리 · 점수 조건). 남은 것이 없으면 null */
+export function gradeMetSays(cellsLeft: number, scorePending: string | null): string | null {
+  const left = [cellsLeft > 0 ? `채울 자리 ${cellsLeft}개` : null, scorePending].filter((x): x is string => x !== null)
+  return left.length ? `등급은 닿았지만 아직 안정 전이에요 — 남은 것: ${left.join(' · ')}` : null
+}
+
 /** 남은 거리 한 줄 — 등급 단계 · 채울 칸 수 */
-export function distanceSays(current: number | null, target: number | null, cellsLeft: number): string {
+export function distanceSays(current: number | null, target: number | null, cellsLeft: number, scorePending: string | null = null): string {
   if (target === null) return '목표 등급을 정하면 남은 거리가 보여요.'
   if (current === null) return cellsLeft > 0 ? `채울 자리 ${cellsLeft}개 남음 · 지금 등급은 시험 결과를 넣으면 보여요.` : '지금 등급은 시험 결과를 넣으면 보여요.'
   const steps = current - target
-  if (steps <= 0) return cellsLeft > 0 ? `등급은 목표에 닿았어요 — 남은 자리 ${cellsLeft}개를 채우면 도달로 봐요` : '목표 등급에 닿았어요.'
+  if (steps <= 0) return gradeMetSays(cellsLeft, scorePending) ?? '목표 등급에 닿았어요.'
   return `${steps}등급 더 올라가면 돼요${cellsLeft > 0 ? ` · 채울 자리 ${cellsLeft}개` : ''}`
 }
 
@@ -47,6 +61,11 @@ export function GoalHeroV2({ view, goal, next, onStartPlan, busy = false }: { vi
         <div><p className="text-sm text-[var(--t2)]">목표</p><p className="text-3xl font-semibold" data-testid="hero-target">{target ? `${target}등급` : '—'}</p></div>
         <div className="ml-auto min-w-0 text-right"><p className="text-sm text-[var(--t2)]">목표일까지</p><p className="text-3xl font-semibold" data-testid="hero-days">{days === null ? '—' : `${days}일`}</p></div>
       </div>
+      {reached && (
+        <div className="mt-4 rounded-md border-2 p-3" style={{ borderColor: '#2E7D5A' }} role="status" data-testid="hero-reached" data-confirm={view.reached.confirm ?? ''}>
+          <p className="text-xl font-semibold" style={{ color: '#2E7D5A' }}><span aria-hidden="true">● </span>{REACHED_SAYS}</p>
+          <p className="break-keep text-[var(--t2)]">{REACHED_NEXT_SAYS}</p>
+        </div>)}
       {/* 등급 계단 — 9 → 1 을 왼쪽에서 오른쪽으로. 지금(●) · 목표(◎) · 사이(채울 길)를 모양 + 글자로(색만으로 말하지 않는다) */}
       <ol className="mt-4 grid grid-cols-9 gap-1" aria-label={`등급 계단: 지금 ${current ?? '없음'} · 목표 ${target ?? '없음'}`} data-testid="hero-stairs">
         {[...GRADES].reverse().map((g, i) => {
@@ -62,11 +81,11 @@ export function GoalHeroV2({ view, goal, next, onStartPlan, busy = false }: { vi
             </li>)
         })}
       </ol>
-      <p className="mt-3 font-semibold" data-testid="hero-distance">{reached ? '목표에 닿았어요 — 다음 시험 결과로 한 번 더 확인해요.' : distanceSays(current, target, cellsLeft)}</p>
+      <p className="mt-3 break-keep font-semibold" data-testid="hero-distance">{reached ? `${REACHED_SAYS} — ${REACHED_NEXT_SAYS}` : distanceSays(current, target, cellsLeft, view.stage === 'ready' ? scorePendingSays(view.reached) : null)}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--bd)] pt-4">
-        <p className="min-w-0 flex-1"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{startHere ? START_PLAN_SAYS : plainText(next.says)}</span></p>
-        {startHere ? <button type="button" onClick={onStartPlan} disabled={busy} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50">이 계획으로 시작</button>
-          : <a href={next.href} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">{next.cta}</a>}
+        <p className="min-w-0 flex-1 basis-[16rem] break-keep"><span className="text-sm text-[var(--t2)]">오늘 할 일</span><br /><span data-testid="hero-today">{startHere ? START_PLAN_SAYS : plainText(next.says)}</span></p>
+        {startHere ? <button type="button" onClick={onStartPlan} disabled={busy} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] shrink-0 items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] disabled:opacity-50">이 계획으로 시작</button>
+          : <a href={next.href} data-testid="hero-cta" data-key={next.key} className="inline-flex min-h-[52px] shrink-0 items-center rounded-md bg-[var(--t1)] px-6 text-lg font-semibold text-[var(--bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">{next.cta}</a>}
       </div>
     </section>
   )
