@@ -12,6 +12,7 @@ test('조각 — 자리 count 개 · 정답 돌림 · 수준 낱말 수', () => 
   assert.deepEqual(c.slots.map((s) => s.assigned_answer), ['A-C-B', 'B-A-C', 'B-C-A'])
   assert.deepEqual(c.rules.words, [150, 190])
   assert.throws(() => buildWriteChunk({ ...req, target_type: 'implication' }), /규칙이 없다/)
+  assert.deepEqual(buildWriteChunk({ ...req, target_type: 'insert' }).slots.map((s) => s.assigned_answer), [3, 5, 2])
   assert.throws(() => buildWriteChunk({ ...req, count: 0 }))
 })
 
@@ -66,4 +67,15 @@ test('단서는 블록 첫 문장 안이면 된다(문장 중간 for instance �
   assert.ok(!articleErrors(mid, slot).some((e) => e.startsWith('단서')))
   const gone = { ...a, order_plan: { ...a.order_plan, cues: a.order_plan.cues.map((c) => (c.segment === 1 ? { ...c, word: 'for instance' } : c)) } }
   assert.ok(articleErrors(gone, slot).some((e) => e.startsWith('단서')))
+})
+
+test('넣기 꼴 검사 — 정답 자리 · 단서 위치', async () => {
+  const { insertPlanErrors } = await import('../_order-write.mjs')
+  const sents = Array.from({ length: 10 }, (_, i) => `Sentence ${i + 1} plain words here.`)
+  sents[5] = 'Because of this shift, sentence six moves on.'
+  sents[6] = 'Yet sentence seven follows.'
+  const plan = { answer: 3, given_sentence: 6, gaps: [3, 5, 7, 9, 11], cue: { word: 'this shift', refers_to: 5 }, forward: { word: 'Yet' } }
+  assert.deepEqual(insertPlanErrors(plan, 3, sents), [])
+  assert.ok(insertPlanErrors({ ...plan, gaps: [3, 4, 5, 7, 9] }, 3, sents).some((x) => x.includes('정답 자리')))
+  assert.ok(insertPlanErrors({ ...plan, cue: { word: 'nowhere', refers_to: 5 } }, 3, sents).some((x) => x.includes('단서')))
 })

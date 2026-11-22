@@ -15,12 +15,31 @@ export const LINKS = Object.freeze(['cause', 'contrast', 'time', 'general_specif
 const DEMONSTRATIVE = /^(this|these|that|those|such|it|they|the same)(\s|$)/i
 
 /** 공장 유형 → 옛 e8 target_type. 다리가 규칙을 가진 유형만. */
-export const WRITE_KIND = Object.freeze({ order_choice: 'order' })
+export const WRITE_KIND = Object.freeze({ order_choice: 'order', insert: 'insertion' })
+/** 넣기 정답(①..⑤)을 자리마다 돌린다. */
+export const INSERT_ANSWERS = Object.freeze([3, 5, 2, 4, 1])
 
 export const sha256 = (s) => crypto.createHash('sha256').update(String(s)).digest('hex')
 
 export function typeRules(kind, level) {
   const [lo, hi] = LEVEL_WORDS[level] ?? []
+  if (kind === 'insertion') return {
+    kind,
+    words: [lo, hi],
+    sentences: 10,
+    shape: 'one sentence k (3..10) is lifted out as the given sentence · five gaps sit before original sentences (11 = end) · the true gap = before k+1',
+    requirement: [
+      `Write one original paragraph of ${lo}-${hi} words and exactly 10 sentences, in true order.`,
+      'One sentence k (3 to 10) will be lifted out as the given sentence; record insert_plan.given_sentence = k.',
+      'insert_plan.gaps = five ascending original sentence numbers (each 3..11, 11 = after the last sentence, never k itself) where the circled gaps sit before sentence n; the true gap is k+1 and must be gap number assigned_answer (1-based); insert_plan.answer = assigned_answer.',
+      'The given sentence must contain exactly one backward cue (a referring word or connector; record insert_plan.cue.word) whose referent is in sentence k-1 only (insert_plan.cue.refers_to = k-1), and sentence k+1 must contain a forward link that needs the given sentence (insert_plan.forward.word inside sentence k+1; if k = 10 use an empty string).',
+      'Without the given sentence there must be a visible break between k-1 and k+1 (a jump in logic or a reference with no antecedent); at every other gap the text must flow so the sentence cannot fit there.',
+      'Do not echo a noun from sentence k-1 as a X then that X in the given sentence (surface-repetition giveaway); the pronoun or demonstrative of the given sentence must have only ONE possible antecedent in the whole text.',
+      'No real people, names, numbers, invented research, news or quotations. Unnamed roles only. Original prose only.',
+      'Cite the cue, its referent and the forward link in target_evidence (sentence number + exact quote + role).',
+    ].join(' '),
+    links: LINKS,
+  }
   if (kind !== 'order') throw new Error(`유형 규칙 없음: ${kind}`)
   return {
     kind,
@@ -51,7 +70,7 @@ export function buildWriteChunk(req, { example = null } = {}) {
     slot_id: `${req.group}-${String(i + 1).padStart(2, '0')}`,
     level: req.level,
     target_type: kind,
-    assigned_answer: ORDER_ANSWERS[i % ORDER_ANSWERS.length],
+    assigned_answer: kind === 'insertion' ? INSERT_ANSWERS[i % INSERT_ANSWERS.length] : ORDER_ANSWERS[i % ORDER_ANSWERS.length],
     bounds: { words: rules.words, sentences: rules.sentences },
   }))
   return {
@@ -60,12 +79,14 @@ export function buildWriteChunk(req, { example = null } = {}) {
     example: example ? { id: example.id, target_requirement: example.target_requirement, order_plan: example.order_plan } : null,
     article_schema: {
       file: 'articles/<slot_id>.article.json',
-      shape: { article: { slot_id: '', title: '', text: '', thesis_en: '', thesis_ko: '', structure: '', target_type: kind, target_evidence: [{ sentence: 1, quote: '', role: '' }], key_vocab: [{ word: '', meaning_ko: '' }], self_check: { no_fabricated_facts: { ok: true, note: '' }, no_real_people: { ok: true, note: '' }, no_copied_sentences: { ok: true, note: '' } }, order_plan: { answer: '', intro: [1], segments: [[2, 3, 4], [5, 6, 7], [8, 9, 10]], labels: ['', '', ''], cues: [{ segment: 1, sentence: 2, word: '', link: '', points_back_to: '' }] }, review_flags: [] }, provenance: { writer: '', at: '' } },
+      shape: { article: { slot_id: '', title: '', text: '', thesis_en: '', thesis_ko: '', structure: '', target_type: kind, target_evidence: [{ sentence: 1, quote: '', role: '' }], key_vocab: [{ word: '', meaning_ko: '' }], self_check: { no_fabricated_facts: { ok: true, note: '' }, no_real_people: { ok: true, note: '' }, no_copied_sentences: { ok: true, note: '' } }, ...(kind === 'insertion'
+        ? { insert_plan: { answer: 0, given_sentence: 0, gaps: [0, 0, 0, 0, 0], cue: { word: '', refers_to: 0 }, forward: { word: '' } } }
+        : { order_plan: { answer: '', intro: [1], segments: [[2, 3, 4], [5, 6, 7], [8, 9, 10]], labels: ['', '', ''], cues: [{ segment: 1, sentence: 2, word: '', link: '', points_back_to: '' }] } }), review_flags: [] }, provenance: { writer: '', at: '' } },
     },
     judge_schema: {
       file: 'JUDGE.json',
       note: 'blinded separate reader (not the writer). text_sha256 = sha256(article.text).',
-      shape: { group: req.group, mode: 'blinded separate AI call', results: [{ slot_id: '', text_sha256: '', target_level: req.level, judged_level: '', level_gap: 0, judgment: { level: '', decision: 'use | fix | drop', order_unique: true, reason_ko: '' } }] },
+      shape: { group: req.group, mode: 'blinded separate AI call', results: [{ slot_id: '', text_sha256: '', target_level: req.level, judged_level: '', level_gap: 0, judgment: { level: '', decision: 'use | fix | drop', order_unique: true, insert_unique: true, chosen_gap: null, reason_ko: '' } }] },
     },
   }
 }
@@ -97,6 +118,33 @@ export function orderPlanErrors(plan, answer) {
   return e
 }
 
+/** 넣기 설계 검사 — 주어진 문장 k · 다섯 자리 · 정답 자리 = k+1 · 뒤 단서는 k 에 · 앞 연결은 k+1 에. */
+export function insertPlanErrors(plan, answer, sents) {
+  const e = []
+  if (!plan) return ['insert_plan 없음']
+  const k = plan.given_sentence
+  if (!Number.isInteger(k) || k < 3 || k > 10) e.push('given_sentence 는 3..10')
+  const gaps = plan.gaps
+  if (!Array.isArray(gaps) || gaps.length !== 5 || gaps.some((g) => !Number.isInteger(g) || g < 3 || g > 11) || gaps.some((g, i) => i && g <= gaps[i - 1])) e.push('gaps 는 3..11 오름차순 다섯')
+  else {
+    if (gaps.includes(k)) e.push('주어진 문장 자리(k)는 자리로 쓰지 않는다')
+    const at = gaps.indexOf(k + 1)
+    if (at < 0) e.push('정답 자리(k+1)가 gaps 에 없다')
+    else if (at + 1 !== answer) e.push(`정답 자리 ${at + 1} ≠ 배정 ${answer}`)
+  }
+  if (plan.answer !== answer) e.push(`answer ${plan.answer} ≠ 배정 ${answer}`)
+  const cue = String(plan.cue?.word ?? '').trim()
+  if (!cue) e.push('뒤 단서 없음')
+  else if (sents[k - 1] && !sents[k - 1].toLowerCase().includes(cue.toLowerCase())) e.push(`단서 「${cue}」 가 ${k}번 문장에 없다`)
+  if (plan.cue?.refers_to !== k - 1) e.push('단서가 가리키는 문장은 k-1')
+  const fw = String(plan.forward?.word ?? '').trim()
+  if (k < 10) {
+    if (!fw) e.push('앞 연결(k+1) 없음')
+    else if (sents[k] && !sents[k].toLowerCase().includes(fw.toLowerCase())) e.push(`앞 연결 「${fw}」 가 ${k + 1}번 문장에 없다`)
+  }
+  return e
+}
+
 /** 한 편의 주문 꼴 검사 — 낱말 수 · 문장 수 · 단서가 블록 첫 문장 안에 있는가(옛 e8 규칙 · 첫머리일 필요 없음) · 순서 설계. */
 export function articleErrors(article, slot) {
   const e = []
@@ -107,6 +155,7 @@ export function articleErrors(article, slot) {
   if (w < lo || w > hi) e.push(`낱말 ${w} — ${lo}..${hi} 밖`)
   const sents = splitSentences(article.text)
   if (sents.length !== slot.bounds.sentences) e.push(`문장 ${sents.length} — ${slot.bounds.sentences} 이어야`)
+  if (slot.target_type === 'insertion') e.push(...insertPlanErrors(article.insert_plan, slot.assigned_answer, sents))
   if (slot.target_type === 'order') {
     e.push(...orderPlanErrors(article.order_plan, slot.assigned_answer))
     for (const c of article.order_plan?.cues ?? []) {
@@ -150,6 +199,8 @@ export function assessOrder(chunk, articlesById, judge) {
         if (j.judgment?.decision !== 'use') reasons.push(`되읽기 ${j.judgment?.decision}: ${j.judgment?.reason_ko ?? ''}`)
         if (Number(j.level_gap) > 1) reasons.push('수준 차 2 이상')
         if (j.judgment?.order_unique === false) reasons.push('되읽기: 순서가 하나로 정해지지 않음')
+        if (j.judgment?.insert_unique === false) reasons.push('되읽기: 넣을 자리가 하나로 정해지지 않음')
+        if (slot.target_type === 'insertion' && j.judgment?.chosen_gap != null && j.judgment.chosen_gap !== slot.assigned_answer) reasons.push(`되읽기: 다른 자리(${j.judgment.chosen_gap})를 고름`)
       }
       if (a.review_flags?.some((f) => f?.action === 'Direct reviewer must resolve before use')) reasons.push('직접 검토 깃발')
       if (dup.has(slot.slot_id)) reasons.push('본문 겹침')
@@ -167,7 +218,9 @@ export function buildJudgeChunk(chunk) {
   return {
     group: chunk.group, level: chunk.level, factory_type: chunk.factory_type, target_type: chunk.target_type,
     slots: chunk.slots.map((s) => ({ slot_id: s.slot_id, level: s.level, text_sha256: null })),
-    instruction: 'Read each article text only (articles/<slot_id>.article.json → article.text). Do not open write-chunk.json or any design/evidence fields of the article. Decide level, use|fix|drop, and whether exactly one block order (after the intro) reads coherently.',
+    instruction: chunk.target_type === 'insertion'
+      ? 'Read only article.text and article.insert_plan.given_sentence / gaps (to build the item: lift out the given sentence, mark the five gaps 1..5). Do not open write-chunk.json, insert_plan.answer/cue/forward, target_evidence or other design fields. Without knowing the answer, decide level, use|fix|drop, chosen_gap (1..5) and insert_unique = whether the given sentence fits exactly one gap.'
+      : 'Read each article text only (articles/<slot_id>.article.json → article.text). Do not open write-chunk.json or any design/evidence fields of the article. Decide level, use|fix|drop, and whether exactly one block order (after the intro) reads coherently.',
     judge_schema: chunk.judge_schema,
   }
 }
