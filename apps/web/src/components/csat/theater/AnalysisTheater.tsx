@@ -107,7 +107,7 @@ import { LoopSummaryCard } from './LoopSummaryCard'
 import { CriterionCard } from './CriterionCard'
 import { RecheckFlow } from './RecheckFlow'
 import { withRecheckResult, type RecheckFlow as RecheckFlowData } from '@/lib/csat/recheck/flow'
-import { LoopNextBar, type LoopStep } from './LoopNextBar'
+import { focusLoopHead, LoopEmpty, LoopNextBar, type LoopStep } from './LoopNextBar'
 import nextBarStyles from './loop-next-bar.module.css'
 import { criteriaForItem, keepCriterion, type CriterionView } from '@/lib/csat/criteria/my-criteria'
 import { skeletonSentenceForRange } from './judge-paper-pick'
@@ -1635,7 +1635,8 @@ export function AnalysisTheater({
   const goLoopStep = (s: LoopStep) => {
     setLoopStep(s)
     if (s === 'summary') setLoopDone(true)
-    requestAnimationFrame(() => contrastRef.current?.scrollTo?.({ top: 0 }))
+    // 새 단계의 머리로 포커스를 옮긴다(이미 머리에 있으면 그대로) — 화면 읽기 · 키보드가 새 카드에서 이어 간다
+    requestAnimationFrame(() => { contrastRef.current?.scrollTo?.({ top: 0 }); focusLoopHead(contrastRef.current) })
   }
   const selectEnvironment = (next: boolean, how: 'push' | 'replace' = 'push') => {
     setOverview(next)
@@ -2160,13 +2161,25 @@ export function AnalysisTheater({
                   ) : null}
                   {v2 ? (
                     <>
+                      {/* 단계가 바뀌면 key 가 바뀌어 새 카드가 짧게 페이드 + 작은 위 이동으로 들어온다(움직임 줄이기 = 페이드만) */}
+                      <div key={loopStep} className={nextBarStyles.stepIn} data-testid="loop-step-view" data-step={loopStep}>
                       {loopStep === 'criterion' && criterion ? <CriterionCard criterion={criterion} kept={principleSaved} onKeep={(text) => savePrinciple(text)} /> : null}
                       {loopStep === 'apply' ? (
                         <div data-testid="loop-apply">
+                          <h3 className="sr-only" tabIndex={-1} data-loop-head>같은 설계의 문항에 적용</h3>
                           <ApplyNextLink phase={judge?.phase ?? 'practice'} next={applyNext} selfSlug={toItemSlug(itemId)} srcSlug={judge?.src ?? null} carry={carry} />
-                          {!applyNext && (judge?.phase ?? 'practice') === 'practice' ? (
-                            <p className={`${nextBarStyles.empty} break-keep`} data-testid="loop-apply-empty">이 문항과 같은 설계로 짝지은 문항이 아직 없어요.</p>
-                          ) : null}
+                          {(() => {
+                            const phase = judge?.phase ?? 'practice'
+                            const reason = phase === 'practice' ? (applyNext ? null : 'no-pair') : judge?.src ? null : 'no-source'
+                            if (!reason) return null
+                            // 대신 할 수 있는 것 — 기출 찾기로 같은 유형의 다른 문항을 직접 고른다(찾기가 없으면 얻은 것으로 넘어간다)
+                            return (
+                              <LoopEmpty
+                                reason={reason}
+                                action={finder ? { label: '같은 유형의 다른 기출 직접 고르기', onClick: () => openFinder('compare'), dialog: true } : { label: '이 문항에서 얻은 것 먼저 보기', onClick: () => goLoopStep('summary') }}
+                              />
+                            )
+                          })()}
                         </div>
                       ) : null}
                       {loopStep === 'summary' ? (
@@ -2179,6 +2192,11 @@ export function AnalysisTheater({
                             criterion: principleSaved ? criterion?.statement ?? null : null,
                             now: summaryNow,
                           })}
+                          criterionEmpty={
+                            criterion
+                              ? <LoopEmpty reason="not-kept" action={{ label: '기준 한 줄 다시 보고 담기', onClick: () => goLoopStep('criterion') }} />
+                              : <LoopEmpty reason="no-criterion" action={{ label: '내가 담은 기준 모아 보기', href: '/csat/criteria' }} />
+                          }
                         />
                       ) : null}
                       {loopStep === 'summary' ? (
@@ -2196,6 +2214,7 @@ export function AnalysisTheater({
                           onLecture={lec && steps.length ? () => { setContrast(false); setTab('script'); focusContrastBack() } : null}
                         />
                       ) : null}
+                      </div>
                       <LoopNextBar step={loopStep} hasCriterion={Boolean(criterion)} criterionKept={principleSaved} onNext={goLoopStep} />
                     </>
                   ) : (
