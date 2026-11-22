@@ -10,7 +10,7 @@ import { useState } from 'react'
 import { keepAllOf, type GoalReachView } from '@/lib/csat/map/v5/compose'
 import { parseCell, taskOf, type CellId } from '@/lib/csat/map/v5/definition'
 import type { LessonRow } from '@/lib/csat/map/v5/bank'
-import { plain } from '@/lib/csat/map/v5/plain-words'
+import { plain, plainText } from '@/lib/csat/map/v5/plain-words'
 import { methodOf, type MethodId } from '@/lib/csat/map/v5/plan'
 
 export type CheckKind = 'filled' | 'other_method' | 'lower_level' | 'keep_basic' | 'more_items'
@@ -38,11 +38,14 @@ export function summaryOf(cards: readonly Card[]): { filled: number; more: numbe
   return { filled: n('filled'), more: n('not_filled'), collecting: n('collecting') + n('insufficient') }
 }
 
-/** 카드 한 줄 — 계획대로 했나 · 시험 결과로 본 것 */
-export function cardLine(c: Card): string {
-  const did = c.execution.weeks > 0 ? `계획한 ${c.execution.weeks}주 중 ${c.execution.done}주 했어요` : '이번 주기에 계획한 주가 없었어요'
-  return `${did} · 시험 결과로 본 것: ${c.result.message}`
+/** 카드 두 문장 — ① 지난 2주에 한 것 ② 시험 결과로 본 것(그 뒤 넣은 결과가 없으면 무엇을 하면 알 수 있는지) */
+export function cardLines(c: Card): [string, string] {
+  const did = c.execution.weeks > 0 ? `지난 ${c.execution.weeks}주: ${c.execution.done}주 연습했어요.` : `지난 ${c.execution.weeks || 2}주: 계획한 주가 없었어요.`
+  const n = c.result.newItems?.[1]
+  const seen = n === 0 ? '시험 결과를 넣으면 이 자리가 채워졌는지 알 수 있어요.' : plainText(c.result.message)
+  return [did, seen]
 }
+export const cardLine = (c: Card): string => cardLines(c).join(' ')
 
 const cellName = (cell: CellId) => { const p = parseCell(cell); return p ? `${taskOf(p.task).name} · 난도 ${p.level}단계` : cell }
 const monthDay = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`
@@ -92,17 +95,18 @@ export function CheckpointsV2({ view, lessons, busy, onChoose, onKeepAll }: Chec
             </button>
             {shown && (
               <div className="px-3 pb-3" data-testid="checkpoint-v2-body">
-                <p className="text-[var(--t1)]" data-testid="checkpoint-v2-line" data-weeks={c.execution.weeks} data-done={c.execution.done}>{cardLine(c)}</p>
-                <p className="mt-1 text-[var(--t2)]">{methodOf(c.method).label} · 점검일 {monthDay(c.dueOn)}{rows.length > 0 ? ` · 교재 ${rows.length}꼭지 중 ${rows.filter((r) => r.done).length}꼭지 마침` : ''}</p>
+                <p className="text-[var(--t1)]" data-testid="checkpoint-v2-line" data-weeks={c.execution.weeks} data-done={c.execution.done}>{cardLines(c)[0]}</p>
+                <p className="mt-1 text-[var(--t1)]" data-testid="checkpoint-v2-seen">{cardLines(c)[1]}</p>
+                <p className="mt-1 text-[var(--t2)]">{plainText(methodOf(c.method).label)} · 점검일 {monthDay(c.dueOn)}{rows.length > 0 ? ` · 교재 ${rows.length}꼭지 중 ${rows.filter((r) => r.done).length}꼭지 마침` : ''}</p>
                 <div className="mt-2">
                   {c.result.outcome === 'filled'
                     ? <button type="button" className={btnMain} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, 'filled')} data-testid={`ack-${c.cell}`}>확인했어요</button>
-                    : main && <button type="button" className={btnMain} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, main.kind, main.method)} data-testid={`propose-${c.cell}-${main.kind}-${main.method ?? 'none'}`}>{main.label}</button>}
+                    : main && <button type="button" className={btnMain} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, main.kind, main.method)} data-testid={`propose-${c.cell}-${main.kind}-${main.method ?? 'none'}`}>{plainText(main.label)}</button>}
                 </div>
                 {rest.length > 0 && (
                   <details className="mt-2" data-testid="checkpoint-v2-more">
                     <summary className={`min-h-[44px] cursor-pointer py-2 text-[var(--t2)] ${ring}`}>{`다른 방법 ${rest.length}가지`}</summary>
-                    <div className="mt-1 flex flex-wrap gap-2">{rest.map((p) => <button key={`${p.kind}-${p.method ?? ''}`} type="button" className={btn} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, p.kind, p.method)} data-testid={`propose-${c.cell}-${p.kind}-${p.method ?? 'none'}`}>{p.label}</button>)}</div>
+                    <div className="mt-1 flex flex-wrap gap-2">{rest.map((p) => <button key={`${p.kind}-${p.method ?? ''}`} type="button" className={btn} disabled={busy} onClick={() => onChoose(c.cell, c.dueOn, p.kind, p.method)} data-testid={`propose-${c.cell}-${p.kind}-${p.method ?? 'none'}`}>{plainText(p.label)}</button>)}</div>
                   </details>)}
               </div>)}
           </li>)
