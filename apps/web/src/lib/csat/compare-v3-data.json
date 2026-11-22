@@ -1,7 +1,7 @@
 {
  "note": "v3 비교 쌍 — scripts/csat/compare-v3-build.mjs 가 생성. 손으로 고치지 말 것.",
  "criteria": "pair-v1.0",
- "count": 853,
+ "count": 927,
  "pairs": {
   "2014A#23~M2609#18": {
    "kind": "same_structure",
@@ -635,6 +635,110 @@
      "units_hash": "dbc07d56843f5405",
      "inquiry_hash": "6d3df8fbff96a033",
      "analysis_version": 3
+    }
+   }
+  },
+  "2014A#28~M2209#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2014A#28",
+   "right": "M2209#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 decrease 를 넣은 선지. 단서는 7번 as will the quality 와 8번 문장의 만족이 정하는 상승 방향. 오른쪽: ④ 자리를 seized 로 바꾼 선지. 단서는 5번 since 절의 공급 초과와 4번 문장의 되살릴 수 없는 좌석(기회를 잃음). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ad7eb2d65babc701",
+     "inquiry_hash": "561b7397cabab073",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "fbaa5a4c2a6fa062",
+     "inquiry_hash": "81722d0b0d157c1c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014A#28~M2309#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2014A#28",
+   "right": "M2309#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       2,
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (A) frequently 한 칸만 어긋난다 — 3번 문장의 regularly interrupted 가 조용한 시간을 드물게 만든다. 오른쪽은 6번 문장 ⑤의 diminished(줄어든다)는 대중이 둘에게 같은 신뢰를 주는 사실이 5번 문장의 좌절을 키운다는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 앞뒤 문장의 상황, 오른쪽이 by the fact that 이유로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ad7eb2d65babc701",
+     "inquiry_hash": "561b7397cabab073",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "163ecc36f6484bff",
+     "inquiry_hash": "98b6d0c10d5075a5",
+     "analysis_version": 4
     }
    }
   },
@@ -2608,6 +2712,161 @@
     }
    }
   },
+  "2014B#28~2015#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2014B#28",
+   "right": "2015#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽은 6번 문장 ④의 evade(책임을 피한다)는 두꺼운 껍질이 불필요해진 까닭, 곧 농부가 보관을 맡는다는 방향과 반대다. 오른쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 인과 접속(as), 오른쪽이 관계절 앞 문장로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ec80fe8fc802aa07",
+     "inquiry_hash": "f8170abfc2e27cbb",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2014B#28~2017#29": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2014B#28",
+   "right": "2017#29",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 6번 문장 ④의 evade(책임을 피한다)는 두꺼운 껍질이 불필요해진 까닭, 곧 농부가 보관을 맡는다는 방향과 반대다. 오른쪽은 5번 선지는 (B) forbids 한 칸만 어긋난다 — 3번 문장 In the absence of 와 겹쳐 벤치마킹을 허용하는 절차가 없다는 뜻(allows)이어야 한다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 인과 접속(as), 오른쪽이 In the absence of 부재 표지로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ec80fe8fc802aa07",
+     "inquiry_hash": "f8170abfc2e27cbb",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "2f22304f38e15b1b",
+     "inquiry_hash": "684f969de106b5b7",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2014B#28~M2206#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2014B#28",
+   "right": "M2206#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 evade 로 바꾼 선지. 단서는 6번 as 절에서 농부가 저장 책임을 맡는다는 쪽(두꺼운 껍질이 불필요해지는 이유). 오른쪽: ④ 자리를 increase 로 바꾼 선지. 단서는 5번 문장이 정한 부정적 영향 구간과 7번 As a result 가 잇는 효율 저하. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ec80fe8fc802aa07",
+     "inquiry_hash": "f8170abfc2e27cbb",
+     "analysis_version": 6
+    },
+    "right": {
+     "units_hash": "a32fe5b3abec33af",
+     "inquiry_hash": "db0c772075bff617",
+     "analysis_version": 3
+    }
+   }
+  },
   "2014B#29~2021#25": {
    "kind": "same_structure",
    "focus": "최대 진술과 순위 진술은 비교 대상 전체의 값과 대어 보면 맞는지 가려진다.",
@@ -3070,6 +3329,58 @@
      "units_hash": "6100e36d6653eda5",
      "inquiry_hash": "514df2bf29b90bbd",
      "analysis_version": 4
+    }
+   }
+  },
+  "2014B#34~2017#34": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2014B#34",
+   "right": "2017#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「위험을 간과한다」를 넣은 선지. 단서는 3·4번 문장에서 조기 경보로 즉시 회피하게 한다는 진술. 오른쪽: 빈칸에 「의미를 없애기 위해 바꾼다」를 넣은 선지. 단서는 3번 문장에서 건물의 의미가 경험으로 확립된다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "17803d3d13c78136",
+     "inquiry_hash": "c62f0a1210baa175",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "720d38065f602903",
+     "inquiry_hash": "c5109c20396ea180",
+     "analysis_version": 5
     }
    }
   },
@@ -5913,6 +6224,785 @@
     }
    }
   },
+  "2015#30~2018#29": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2018#29",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 4번 문장 ②의 found(발견된다)는 6개월로는 부족하다는 5번 문장 반박과 맞물리려면 지식이 사라진다는 방향이어야 해 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 On the contrary 반박로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "6ebf7739e5d166e0",
+     "inquiry_hash": "2c1b16b928542107",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2015#30~2019#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2019#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 6번 문장 ⑤의 laboriously(힘들게)는 4번 문장의 느린 순록을 far easier 로 잇는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 앞 문장 상황과 비교 표현로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "f247841278afcebc",
+     "inquiry_hash": "651adec9bcfd90f1",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2015#30~2020#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2020#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 6번 문장 ④의 denying(부정한다)은 남은 설명을 정답으로 받아들이기 전에 다른 선택지를 따져 보라는 흐름과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 Before 시간 표지로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "cad68568619b2bbe",
+     "inquiry_hash": "b80254d54d95e390",
+     "analysis_version": 9
+    }
+   }
+  },
+  "2015#30~2021#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2021#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       10,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 11번 문장 ⑤의 lacked(부족했다)는 실측값을 그대로 보고했다는 행위와 어긋나 용기 있는 쪽이어야 해 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 행위 동사와 결과로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "3c62b49df2241103",
+     "inquiry_hash": "9a796f4638f2f8d5",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2015#30~2022#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2022#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 4번 문장 ③의 benefits(이점)는 In addition 으로 이어지는 유기농의 단점 나열과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 In addition 첨가 표지로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "c2959c79d8edfb90",
+     "inquiry_hash": "8979f0ad9840d564",
+     "analysis_version": 6
+    }
+   }
+  },
+  "2015#30~2023#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2023#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 11번 문장 ⑤의 maintain(유지한다)은 착각을 믿는 동안 삶과의 융합이 늦어진다는 비례 구조와 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 the longer ~ the longer 구조로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "f3f8098d88bbcaf8",
+     "inquiry_hash": "eb013273bf5cc114",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2015#30~2024#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2024#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 6번 문장 ④의 low(낮은)는 구매자가 필수품으로 보지 않으니 판매자가 피할 값이 높은 가격이라는 because 절과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 because 이유절로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "eb2625c844dd145e",
+     "inquiry_hash": "80d2d2de3708b386",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2015#30~2025#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2025#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 6번 문장 ④의 stronger(더 강한)는 7번 문장이 이 감정 상태의 결과로 말하는 lower task motivation 과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 뒤 문장의 결과 요약로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "b249de47a9c92f1f",
+     "inquiry_hash": "4d5badbe868fc5f9",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2015#30~2026#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "2026#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 8번 문장 ⑤의 abandon(버린다)은 7번 문장의 승리 목표가 요구하는 경쟁 이점을 얻는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 목적 표현(to 부정사)로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "0081ae79d542e531",
+     "inquiry_hash": "b77fcb6b933b5316",
+     "analysis_version": 9
+    }
+   }
+  },
+  "2015#30~M2006#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2015#30",
+   "right": "M2006#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 1번 선지는 (C) undermines 한 칸만 어긋난다 — 8번 문장 underlying order 와 이어져 진동이 만물의 밑바탕이 된다는 방향이다. 오른쪽은 3번 문장 ②의 forbid(막는다)는 불신이 자기 성찰의 계기가 되어 제 몫을 하게 된다는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 관계절 앞 문장, 오른쪽이 앞 문장 incentive로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "0476874bec9c70a4",
+     "inquiry_hash": "4bf5a0f5424c2946",
+     "analysis_version": 7
+    }
+   }
+  },
+  "2015#30~M2106#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2106#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ③ 자리를 improbable 로 바꾼 선지. 단서는 1번 문장(덩어리 처리가 필수)과 4번 문장(과정 기억이라는 수단)이 가리키는 가능 쪽 방향. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "3f6d24c7207f3e6e",
+     "inquiry_hash": "2f0032c6bb97433b",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#30~M2109#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2109#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ④ 자리를 inappropriate 로 바꾼 선지. 단서는 8번 문장에서 의도와 어긋난 생각을 대체하는 쪽(적절한 생각). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "b67a6d6756df04f8",
+     "inquiry_hash": "f569013c29498e17",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2015#30~M2206#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2206#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ④ 자리를 increase 로 바꾼 선지. 단서는 5번 문장이 정한 부정적 영향 구간과 7번 As a result 가 잇는 효율 저하. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "a32fe5b3abec33af",
+     "inquiry_hash": "db0c772075bff617",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2015#30~M2209#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2209#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ④ 자리를 seized 로 바꾼 선지. 단서는 5번 since 절의 공급 초과와 4번 문장의 되살릴 수 없는 좌석(기회를 잃음). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "fbaa5a4c2a6fa062",
+     "inquiry_hash": "81722d0b0d157c1c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#30~M2309#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2309#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ⑤ 자리를 diminished 로 바꾼 선지. 단서는 6번 by the fact that 뒤 같은 신뢰도 부여가 좌절을 키우는 방향. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "163ecc36f6484bff",
+     "inquiry_hash": "98b6d0c10d5075a5",
+     "analysis_version": 4
+    }
+   }
+  },
   "2015#30~M2406#30": {
    "kind": "boundary",
    "focus": "두 오답 모두 한 칸의 짝 낱말을 잘못 골랐지만, 왼쪽 ①의 (C) undermines 는 앞 8번 문장의 underlying order 와 맞대야 지워지고 오른쪽 ③의 (A) prepare 는 같은 문장의 목적어(partial or incorrect)와 결합만으로 지워진다.",
@@ -5995,6 +7085,318 @@
      "units_hash": "753c31a704dfa0e3",
      "inquiry_hash": "5e5eb9d9d92959ac",
      "analysis_version": 4
+    }
+   }
+  },
+  "2015#30~M2409#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2409#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ④ 자리를 countered 로 바꾼 선지. 단서는 6번 주어 This 가 받는 5번 문장의 단절 상황(원인이 되어 낳은 쪽). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "6e20653ff6af6f61",
+     "inquiry_hash": "66c4b305f35f2bdd",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2015#30~M2506#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2506#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ④ 자리를 drives 로 바꾼 선지. 단서는 5번 문장의 외적 통제에 따른 의존과 이를 요약하는 7번 문장(자기 책임을 방해함). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "407c8701ba807679",
+     "inquiry_hash": "43f8fcce95d2e2f6",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2015#30~M2509#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2509#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ⑤ 자리를 rationality 로 바꾼 선지. 단서는 3번 predictably irrational 이 가리키는 붙박인 비합리성. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "1e99e8e7d8872730",
+     "inquiry_hash": "9f65277779d3a0a9",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#30~M2606#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2606#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ⑤ 자리를 temporary 로 바꾼 선지. 단서는 2번 memorable 과 같은 방향으로 7번 문장의 인상이 오래 남는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "add35f01198d6892",
+     "inquiry_hash": "6b510b8d60dd0cfc",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#30~M2609#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2609#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ⑤ 자리를 insignificant 로 바꾼 선지. 단서는 10번 문장에서 연성 공학이 변동을 ecologically important 로 전제하는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "017b0001c2ec65a4",
+     "inquiry_hash": "5184e2783010e325",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2015#30~M2706#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2015#30",
+   "right": "M2706#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 undermines 를 넣은 선지. 단서는 8번 문장 underlying order 와 이어지는 진동의 역할(밑바탕을 이룸). 오른쪽: ④ 자리를 thick 으로 바꾼 선지. 단서는 4번 문장에서 비중이 줄어든 대사와 5번 문장에서 남는 대본의 얇은 분량. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "ca079b16b02493bc",
+     "inquiry_hash": "252be7aff9484e9d",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "68e80dd15a9bcabb",
+     "inquiry_hash": "037e4eefc3fcdc26",
+     "analysis_version": 5
     }
    }
   },
@@ -8869,6 +10271,214 @@
     }
    }
   },
+  "2016#29~2018#29": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2016#29",
+   "right": "2018#29",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 5번 선지는 (C) cooperating 한 칸만 어긋난다 — 9·10번 문장의 배스는 grebe 와 먹이를 두고 다투므로 competing 이다. 오른쪽은 4번 문장 ②의 found(발견된다)는 6개월로는 부족하다는 5번 문장 반박과 맞물리려면 지식이 사라진다는 방향이어야 해 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 thus 분사구문, 오른쪽이 On the contrary 반박로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "4c2d61ffffc97af9",
+     "inquiry_hash": "f48fa9bc20bc5f36",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "6ebf7739e5d166e0",
+     "inquiry_hash": "2c1b16b928542107",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2016#29~2023#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2016#29",
+   "right": "2023#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 5번 선지는 (C) cooperating 한 칸만 어긋난다 — 9·10번 문장의 배스는 grebe 와 먹이를 두고 다투므로 competing 이다. 오른쪽은 11번 문장 ⑤의 maintain(유지한다)은 착각을 믿는 동안 삶과의 융합이 늦어진다는 비례 구조와 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 thus 분사구문, 오른쪽이 the longer ~ the longer 구조로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "4c2d61ffffc97af9",
+     "inquiry_hash": "f48fa9bc20bc5f36",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "f3f8098d88bbcaf8",
+     "inquiry_hash": "eb013273bf5cc114",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2016#29~M2006#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2016#29",
+   "right": "M2006#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 5번 선지는 (C) cooperating 한 칸만 어긋난다 — 9·10번 문장의 배스는 grebe 와 먹이를 두고 다투므로 competing 이다. 오른쪽은 3번 문장 ②의 forbid(막는다)는 불신이 자기 성찰의 계기가 되어 제 몫을 하게 된다는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 thus 분사구문, 오른쪽이 앞 문장 incentive로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "4c2d61ffffc97af9",
+     "inquiry_hash": "f48fa9bc20bc5f36",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "0476874bec9c70a4",
+     "inquiry_hash": "4bf5a0f5424c2946",
+     "analysis_version": 7
+    }
+   }
+  },
+  "2016#29~M2109#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2016#29",
+   "right": "M2109#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: (C) 자리에 cooperating 을 넣은 선지. 단서는 9·10번 문장에서 배스가 먹이를 가로채고 새끼까지 삼키는 경쟁 관계. 오른쪽: ④ 자리를 inappropriate 로 바꾼 선지. 단서는 8번 문장에서 의도와 어긋난 생각을 대체하는 쪽(적절한 생각). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "4c2d61ffffc97af9",
+     "inquiry_hash": "f48fa9bc20bc5f36",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "b67a6d6756df04f8",
+     "inquiry_hash": "f569013c29498e17",
+     "analysis_version": 5
+    }
+   }
+  },
   "2016#31~M2706#31": {
    "kind": "same_structure",
    "focus": "두 빈칸 오답(observation, natural)은 빈칸 낱말이 글의 구체 예시(미터법, 악기·그림)를 포괄하지 못해 지워진다.",
@@ -8942,6 +10552,58 @@
      "units_hash": "4f25c722f3935a09",
      "inquiry_hash": "d588225b110e4a7c",
      "analysis_version": 4
+    }
+   }
+  },
+  "2016#32~2017#34": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2016#32",
+   "right": "2017#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「영구적 정서 조정」을 넣은 선지. 단서는 8번 문장에서 안도감이 오래가지 않는다는 진술. 오른쪽: 빈칸에 「의미를 없애기 위해 바꾼다」를 넣은 선지. 단서는 3번 문장에서 건물의 의미가 경험으로 확립된다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "ec8790071144284f",
+     "inquiry_hash": "23d66f0d04c3868d",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "720d38065f602903",
+     "inquiry_hash": "c5109c20396ea180",
+     "analysis_version": 5
     }
    }
   },
@@ -11349,6 +13011,265 @@
     }
    }
   },
+  "2017#29~2018#29": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2017#29",
+   "right": "2018#29",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽은 3번 선지는 (C) mostly 한 칸만 어긋난다 — 6번 문장 Rather 뒤에 불평만 했다는 진술은 모임이 떠오른 적이 없다는 never 와 이어진다. 오른쪽은 4번 문장 ②의 found(발견된다)는 6개월로는 부족하다는 5번 문장 반박과 맞물리려면 지식이 사라진다는 방향이어야 해 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 Rather 대조, 오른쪽이 On the contrary 반박로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "2f22304f38e15b1b",
+     "inquiry_hash": "684f969de106b5b7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "6ebf7739e5d166e0",
+     "inquiry_hash": "2c1b16b928542107",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2017#29~2026#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2017#29",
+   "right": "2026#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽은 3번 선지는 (C) mostly 한 칸만 어긋난다 — 6번 문장 Rather 뒤에 불평만 했다는 진술은 모임이 떠오른 적이 없다는 never 와 이어진다. 오른쪽은 8번 문장 ⑤의 abandon(버린다)은 7번 문장의 승리 목표가 요구하는 경쟁 이점을 얻는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 Rather 대조, 오른쪽이 목적 표현(to 부정사)로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "2f22304f38e15b1b",
+     "inquiry_hash": "684f969de106b5b7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "0081ae79d542e531",
+     "inquiry_hash": "b77fcb6b933b5316",
+     "analysis_version": 9
+    }
+   }
+  },
+  "2017#29~M2409#30": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2017#29",
+   "right": "M2409#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽은 3번 선지는 (C) mostly 한 칸만 어긋난다 — 6번 문장 Rather 뒤에 불평만 했다는 진술은 모임이 떠오른 적이 없다는 never 와 이어진다. 오른쪽은 6번 문장 ④의 countered(맞섰다)는 This 가 받는 5번 문장의 단절이 낳은 결과라는 방향과 반대다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 Rather 대조, 오른쪽이 지시어 This로 다르고, 왼쪽은 (A)(B)(C) 칸 조합 선지, 오른쪽은 밑줄 친 낱말 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "2f22304f38e15b1b",
+     "inquiry_hash": "684f969de106b5b7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "6e20653ff6af6f61",
+     "inquiry_hash": "66c4b305f35f2bdd",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2017#31~M2306#33": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2017#31",
+   "right": "M2306#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「그 자체로 흥미」를 넣은 선지. 단서는 7번 문장에서 이런 놀잇감이 인지적 흥미를 잃게 한다는 진술. 오른쪽: 빈칸에 「기업도 가치를 인정」을 넣은 선지. 단서는 4번 문장에서 기업이 선도 사용자의 해결책을 관심 없는 이상치로 기각한다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "a9316e40b71de025",
+     "inquiry_hash": "e64d372faae0d81f",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "5bffc77899545107",
+     "inquiry_hash": "f65d36d0447d6aea",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2017#31~M2606#33": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2017#31",
+   "right": "M2606#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       7
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「그 자체로 수수께끼」를 넣은 선지. 단서는 7·8번 문장에서 결론이 정해진 놀잇감이 경이감을 잃게 한다는 상태. 오른쪽: 빈칸에 「자극이 많아 흩어진다」를 넣은 선지. 단서는 4·7번 문장에서 방해를 잘라내 한 경로에 갇힌다는 상태. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "a9316e40b71de025",
+     "inquiry_hash": "e64d372faae0d81f",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "3e6c2b327167f8cd",
+     "inquiry_hash": "afb79222f9fe5043",
+     "analysis_version": 5
+    }
+   }
+  },
   "2017#32~M2706#31": {
    "kind": "boundary",
    "focus": "반대 방향 빈칸 오답이 왼쪽(가능한 한 높게)은 앞의 However 문장이 있어야 지워지고, 오른쪽(unstable)은 빈칸 문장 안의 prolong 목적어 제약만으로 지워진다.",
@@ -11490,6 +13411,108 @@
     "right": {
      "units_hash": "4f25c722f3935a09",
      "inquiry_hash": "d588225b110e4a7c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2017#34~M1809#33": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2017#34",
+   "right": "M1809#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「의미를 없애기 위해 바꾼다」를 넣은 선지. 단서는 3번 문장에서 건물의 의미가 경험으로 확립된다는 진술. 오른쪽: 빈칸에 「새 이야기와 거리를 둔다」를 넣은 선지. 단서는 7번 문장에서 새 이야기와의 연결을 유지하도록 돕는다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "720d38065f602903",
+     "inquiry_hash": "c5109c20396ea180",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "7a28303ffa6fefbd",
+     "inquiry_hash": "7dfc83315a9ae054",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2017#34~M2109#33": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2017#34",
+   "right": "M2109#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「의미를 없애기 위해 바꾼다」를 넣은 선지. 단서는 3번 문장에서 건물의 의미가 경험으로 확립된다는 진술. 오른쪽: 빈칸에 「관련된 차이를 거부한다」를 넣은 선지. 단서는 7번 문장에서 관련된 차이를 충분히 인정한다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "720d38065f602903",
+     "inquiry_hash": "c5109c20396ea180",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "82a3eb5ab5bdfb29",
+     "inquiry_hash": "32de9e7d5365a8d3",
      "analysis_version": 4
     }
    }
@@ -13052,6 +15075,65 @@
     }
    }
   },
+  "2018#24~2019#25": {
+   "kind": "contrast",
+   "focus": "배수를 말하는 진술은 표·도표 값으로 계산해 진술한 배수에 이르는지로 참과 거짓이 갈린다.",
+   "left": "2018#24",
+   "right": "2019#25",
+   "types": {
+    "left": "R-CHART",
+    "right": "R-CHART"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「두 배」는 1,064에서 1,572로 약 1.48배라 거짓이고, 오른쪽 「세 배 넘음」은 1,079,000이 286,000의 세 배(858,000)를 넘어 참이다"
+    }
+   ],
+   "shared_conditions": [
+    "배수 진술은 값을 나눠 진술한 배수와 대 본다"
+   ],
+   "decisive_differences": [
+    {
+     "text": "계산한 배수가 진술한 배수에 이르는지가 갈린다(약 1.48배 대 두 배, 3배 초과)",
+     "left_sentences": [
+      5
+     ],
+     "right_sentences": [
+      3
+     ]
+    }
+   ],
+   "principle": null,
+   "limitation": "배수 진술끼리의 대응이며 순위·목록 포함 진술은 다루지 않는다. 두 문항 범위의 비교다.",
+   "binding": {
+    "left": {
+     "units_hash": "182fbbc08980487a",
+     "inquiry_hash": "0d6997d34d39fa2a",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "c8952c724f54e7df",
+     "inquiry_hash": "58cb8b9de6857634",
+     "analysis_version": 6
+    }
+   }
+  },
   "2018#24~2021#25": {
    "kind": "same_structure",
    "focus": "두 시점에 걸친 진술은 시점마다 값을 따로 대 보아 모두 맞아야 일치하고, 그렇게 확인하면 두 문항에서 같은 방식으로 성립한다.",
@@ -13613,6 +15695,162 @@
     }
    }
   },
+  "2018#29~M1809#29": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2018#29",
+   "right": "M1809#29",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽은 4번 문장 ②의 found(발견된다)는 6개월로는 부족하다는 5번 문장 반박과 맞물리려면 지식이 사라진다는 방향이어야 해 반대다. 오른쪽은 1번 선지는 (A) disappointed 한 칸만 어긋난다 — 3번 문장의 얕은 관찰 습관은 4번 문장의 의미 파악에 만족하는 쪽을 가리킨다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 On the contrary 반박, 오른쪽이 앞 문장의 습관로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "6ebf7739e5d166e0",
+     "inquiry_hash": "2c1b16b928542107",
+     "analysis_version": 8
+    },
+    "right": {
+     "units_hash": "602f5b60339197a2",
+     "inquiry_hash": "d5f2991e2e940198",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#29~M2209#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2018#29",
+   "right": "M2209#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ② 자리를 found 로 바꾼 선지. 단서는 6개월로는 부족하다는 5번 문장의 반박이 가리키는 4번 주장(지식이 사라지지 않음). 오른쪽: ④ 자리를 seized 로 바꾼 선지. 단서는 5번 since 절의 공급 초과와 4번 문장의 되살릴 수 없는 좌석(기회를 잃음). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "6ebf7739e5d166e0",
+     "inquiry_hash": "2c1b16b928542107",
+     "analysis_version": 8
+    },
+    "right": {
+     "units_hash": "fbaa5a4c2a6fa062",
+     "inquiry_hash": "81722d0b0d157c1c",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#29~M2706#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2018#29",
+   "right": "M2706#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ② 자리를 found 로 바꾼 선지. 단서는 6개월로는 부족하다는 5번 문장의 반박이 가리키는 4번 주장(지식이 사라지지 않음). 오른쪽: ④ 자리를 thick 으로 바꾼 선지. 단서는 4번 문장에서 비중이 줄어든 대사와 5번 문장에서 남는 대본의 얇은 분량. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "6ebf7739e5d166e0",
+     "inquiry_hash": "2c1b16b928542107",
+     "analysis_version": 8
+    },
+    "right": {
+     "units_hash": "68e80dd15a9bcabb",
+     "inquiry_hash": "037e4eefc3fcdc26",
+     "analysis_version": 5
+    }
+   }
+  },
   "2018#31~M2706#31": {
    "kind": "same_structure",
    "focus": "두 빈칸 오답(심리적 여정의 생생한 극화, isolated)은 지문의 대조 축에서 빈칸이 서야 할 쪽에 속하지 않아(양쪽 공통, 반대쪽 몫) 지워진다.",
@@ -13686,6 +15924,417 @@
      "units_hash": "4f25c722f3935a09",
      "inquiry_hash": "d588225b110e4a7c",
      "analysis_version": 4
+    }
+   }
+  },
+  "2018#32~M1809#31": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#32",
+   "right": "M1809#31",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10,
+       13
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       4
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「경쟁자가 충분하지 않다」를 넣은 선지. 단서는 10번 문장에서 많은 기억이 경쟁한다는 수량 관계. 오른쪽: 빈칸에 「천재의 우월성」을 넣은 선지. 단서는 4번 문장에서 천재가 더 높은 성공률을 갖지 않는다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "76779cc9a97a18b2",
+     "inquiry_hash": "ca727fd1b22607cc",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "a9b2a588542aa858",
+     "inquiry_hash": "414197bea006e993",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#32~M1809#33": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#32",
+   "right": "M1809#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「들어갈 통로가 없다」를 넣은 선지. 단서는 9번 문장에서 기억이 이미 다른 점심들과 함께 저장되어 있다는 진술. 오른쪽: 빈칸에 「새 이야기와 거리를 둔다」를 넣은 선지. 단서는 7번 문장에서 새 이야기와의 연결을 유지하도록 돕는다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "76779cc9a97a18b2",
+     "inquiry_hash": "ca727fd1b22607cc",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "7a28303ffa6fefbd",
+     "inquiry_hash": "7dfc83315a9ae054",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2018#32~M2606#33": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#32",
+   "right": "M2606#33",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10,
+       13
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「경쟁자가 충분하지 않다」를 넣은 선지. 단서는 10번 문장에서 많은 기억이 경쟁한다는 수량 관계. 오른쪽: 빈칸에 「과제를 무작위로 바꾼다」를 넣은 선지. 단서는 7번 문장에서 한 경로에 갇힌다는 상태. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "76779cc9a97a18b2",
+     "inquiry_hash": "ca727fd1b22607cc",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "3e6c2b327167f8cd",
+     "inquiry_hash": "afb79222f9fe5043",
+     "analysis_version": 5
+    }
+   }
+  },
+  "2018#32~M2609#34": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#32",
+   "right": "M2609#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10,
+       13
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「경쟁자가 충분하지 않다」를 넣은 선지. 단서는 10번 문장에서 많은 기억이 경쟁한다는 수량 관계. 오른쪽: 빈칸에 「결정론적 체계가 필요하다」를 넣은 선지. 단서는 2번 문장의 no deterministic way 와 5번 문장의 동점 처리. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "76779cc9a97a18b2",
+     "inquiry_hash": "ca727fd1b22607cc",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "4dc7823a3306f5f0",
+     "inquiry_hash": "58d5f41a37ac30c4",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#33~M1809#32": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#33",
+   "right": "M1809#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       7
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「수출 작물 관여가 줄었다」를 넣은 선지. 단서는 4번 문장에서 수출 작물 재배를 권장받는다는 진술. 오른쪽: 빈칸에 「남과 비슷한 관점」을 넣은 선지. 단서는 7번 문장에서 같은 가게를 두고도 아주 다른 경험을 한다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "f0bb6aacc2e76262",
+     "inquiry_hash": "1e61e8f916c30fc7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "f1680dd938523364",
+     "inquiry_hash": "6712bcd6092906bb",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#33~M2209#32": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#33",
+   "right": "M2209#32",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「수출 작물 관여가 줄었다」를 넣은 선지. 단서는 4번 문장에서 수출 작물 재배를 권장받는다는 진술. 오른쪽: 빈칸에 「다시 집중한다」를 넣은 선지. 단서는 5번 문장에서 주의 분산이 불편을 덜어 준다는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "f0bb6aacc2e76262",
+     "inquiry_hash": "1e61e8f916c30fc7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "f580817f172214b5",
+     "inquiry_hash": "d6705bd51ad9ed5d",
+     "analysis_version": 3
+    }
+   }
+  },
+  "2018#33~M2609#34": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#33",
+   "right": "M2609#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       5
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「수출 작물 관여가 줄었다」를 넣은 선지. 단서는 4번 문장에서 수출 작물 재배를 권장받는다는 진술. 오른쪽: 빈칸에 「결정론적 체계가 필요하다」를 넣은 선지. 단서는 2번 문장의 no deterministic way 와 5번 문장의 동점 처리. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "f0bb6aacc2e76262",
+     "inquiry_hash": "1e61e8f916c30fc7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "4dc7823a3306f5f0",
+     "inquiry_hash": "58d5f41a37ac30c4",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2018#33~M2706#34": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 빈칸에 넣은 선지가 지문 진술과 반대 방향을 말해, 해당 문장과 대 보면 지워진다.",
+   "left": "2018#33",
+   "right": "M2706#34",
+   "types": {
+    "left": "R-BLANK",
+    "right": "R-BLANK"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: 빈칸에 「수출 작물 관여가 줄었다」를 넣은 선지. 단서는 4번 문장에서 수출 작물 재배를 권장받는다는 진술. 오른쪽: 빈칸에 「가치가 흔들리지 않는다」를 넣은 선지. 단서는 5번 문장에서 현재 평가가 밀려날 것이라는 진술. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "선지가 말하는 방향을 지문 해당 문장의 진술과 직접 대 본다",
+    "선지가 그 진술과 정반대 방향이면 지문과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항의 반대 방향 진술이 놓인 문장과 말하는 내용이 다르다. 이 비교는 「지문 진술과 반대로 쓴 선지는 지워진다」는 판정 규칙만 다루며, 같은 빈칸 유형의 다른 오답 구성은 말하지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "f0bb6aacc2e76262",
+     "inquiry_hash": "1e61e8f916c30fc7",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "ab99088c3289863d",
+     "inquiry_hash": "d94386b3a1bd8236",
+     "analysis_version": 5
     }
    }
   },
@@ -16089,6 +18738,110 @@
      "units_hash": "0cfc9699e99b3560",
      "inquiry_hash": "a672e82147ef6108",
      "analysis_version": 4
+    }
+   }
+  },
+  "2019#30~M2309#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2019#30",
+   "right": "M2309#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ⑤ 자리를 laboriously 로 바꾼 선지. 단서는 4번 문장의 느린 순록과 6번 far easier 가 가리키는 쉬운 쪽. 오른쪽: ⑤ 자리를 diminished 로 바꾼 선지. 단서는 6번 by the fact that 뒤 같은 신뢰도 부여가 좌절을 키우는 방향. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "f247841278afcebc",
+     "inquiry_hash": "651adec9bcfd90f1",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "163ecc36f6484bff",
+     "inquiry_hash": "98b6d0c10d5075a5",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2019#30~M2409#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2019#30",
+   "right": "M2409#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       4,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ⑤ 자리를 laboriously 로 바꾼 선지. 단서는 4번 문장의 느린 순록과 6번 far easier 가 가리키는 쉬운 쪽. 오른쪽: ④ 자리를 countered 로 바꾼 선지. 단서는 6번 주어 This 가 받는 5번 문장의 단절 상황(원인이 되어 낳은 쪽). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "f247841278afcebc",
+     "inquiry_hash": "651adec9bcfd90f1",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "6e20653ff6af6f61",
+     "inquiry_hash": "66c4b305f35f2bdd",
+     "analysis_version": 3
     }
    }
   },
@@ -19033,6 +21786,58 @@
     }
    }
   },
+  "2020#30~M2509#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2020#30",
+   "right": "M2509#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 denying 으로 바꾼 선지. 단서는 6번 문장에서 남은 설명을 정답으로 받아들이기 전에 점검한다는 흐름. 오른쪽: ⑤ 자리를 rationality 로 바꾼 선지. 단서는 3번 predictably irrational 이 가리키는 붙박인 비합리성. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "cad68568619b2bbe",
+     "inquiry_hash": "b80254d54d95e390",
+     "analysis_version": 9
+    },
+    "right": {
+     "units_hash": "1e99e8e7d8872730",
+     "inquiry_hash": "9f65277779d3a0a9",
+     "analysis_version": 4
+    }
+   }
+  },
   "2020#31~M2706#31": {
    "kind": "same_structure",
    "focus": "두 빈칸 오답(bias / unstable) 모두 빈칸 문장 안의 다른 말(merely subjective, therefore / prolong)과 뜻이 부딪쳐 그 문장 안에서 지워진다.",
@@ -21824,6 +24629,110 @@
     }
    }
   },
+  "2021#30~M2506#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2021#30",
+   "right": "M2506#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ⑤ 자리를 lacked 로 바꾼 선지. 단서는 11번 문장에서 실측값을 보고해 패턴을 바꾼 사람(용기가 있음). 오른쪽: ④ 자리를 drives 로 바꾼 선지. 단서는 5번 문장의 외적 통제에 따른 의존과 이를 요약하는 7번 문장(자기 책임을 방해함). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "3c62b49df2241103",
+     "inquiry_hash": "9a796f4638f2f8d5",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "407c8701ba807679",
+     "inquiry_hash": "43f8fcce95d2e2f6",
+     "analysis_version": 8
+    }
+   }
+  },
+  "2021#30~M2606#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2021#30",
+   "right": "M2606#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       10,
+       11
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ⑤ 자리를 lacked 로 바꾼 선지. 단서는 11번 문장에서 실측값을 보고해 패턴을 바꾼 사람(용기가 있음). 오른쪽: ⑤ 자리를 temporary 로 바꾼 선지. 단서는 2번 memorable 과 같은 방향으로 7번 문장의 인상이 오래 남는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "3c62b49df2241103",
+     "inquiry_hash": "9a796f4638f2f8d5",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "add35f01198d6892",
+     "inquiry_hash": "6b510b8d60dd0cfc",
+     "analysis_version": 4
+    }
+   }
+  },
   "2021#31~M2706#31": {
    "kind": "same_structure",
    "focus": "눈에 띄는 낱말(temple · ecosystem)이 끌어오는 배경지식 선지는 지문 스스로의 규정이나 예시 목록에 대 보면 지워진다.",
@@ -24435,6 +27344,55 @@
     "right": {
      "units_hash": "c420dc02a9fc239b",
      "inquiry_hash": "6e4ad0b883994435",
+     "analysis_version": 6
+    }
+   }
+  },
+  "2022#29~M2706#29": {
+   "kind": "same_structure",
+   "focus": "분사구문은 의미상 주어와의 능동·수동 관계로 판정하며 두 문항에서 같은 방식으로 맞다.",
+   "left": "2022#29",
+   "right": "M2706#29",
+   "types": {
+    "left": "R-GRAMMAR",
+    "right": "R-GRAMMAR"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "right": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽 producing 의 의미상 주어는 앞 when 절의 mother cell 이고 오른쪽 Allowed 의 의미상 주어는 주절의 styles and decorations 라, 각각 그 주어와의 능동·수동 관계에 맞는 분사구문이다"
+    }
+   ],
+   "shared_conditions": [
+    "분사구문은 의미상 주어(왼쪽은 앞 절의 mother cell, 오른쪽은 주절의 styles and decorations)와의 능동·수동 관계로 판정한다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "정상 형태 선지끼리의 대응이다. 두 정답(what 오류)은 틀린 조건이 달라 이 비교가 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "381535ffbbdddb1a",
+     "inquiry_hash": "e81f22d1d9805ba2",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "c61daa82dd64f799",
+     "inquiry_hash": "067ef68d7275e4ad",
      "analysis_version": 6
     }
    }
@@ -27851,6 +30809,57 @@
     }
    }
   },
+  "2024#30~M2609#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2024#30",
+   "right": "M2609#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 low 로 바꾼 선지. 단서는 6번 because 절(필수품으로 보지 않으므로 피할 것은 아주 높은 가격). 오른쪽: ⑤ 자리를 insignificant 로 바꾼 선지. 단서는 10번 문장에서 연성 공학이 변동을 ecologically important 로 전제하는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "eb2625c844dd145e",
+     "inquiry_hash": "80d2d2de3708b386",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "017b0001c2ec65a4",
+     "inquiry_hash": "5184e2783010e325",
+     "analysis_version": 4
+    }
+   }
+  },
   "2024#31~M2706#31": {
    "kind": "same_structure",
    "focus": "두 빈칸 오답은 소재(그림책 · 복원)가 떠올리게 하는 상식(상상 놀이 · 자연 상태)으로 빈칸을 채우지만 지문 문장이 그 상식을 받치지 않아 지워진다.",
@@ -29582,6 +32591,109 @@
      "units_hash": "c4acee8684f7d019",
      "inquiry_hash": "583c1f6c294cc80c",
      "analysis_version": 4
+    }
+   }
+  },
+  "2025#30~M1809#29": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2025#30",
+   "right": "M1809#29",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       8
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "relation": "왼쪽은 6번 문장 ④의 stronger(더 강한)는 7번 문장이 이 감정 상태의 결과로 말하는 lower task motivation 과 반대다. 오른쪽은 3번 선지는 (C) inseparable 한 칸만 어긋난다 — 8번 문장의 entangled 와 대조되어 free from 이 와야 한다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 뒤 문장의 결과 요약, 오른쪽이 대조 표현로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "b249de47a9c92f1f",
+     "inquiry_hash": "4d5badbe868fc5f9",
+     "analysis_version": 8
+    },
+    "right": {
+     "units_hash": "602f5b60339197a2",
+     "inquiry_hash": "d5f2991e2e940198",
+     "analysis_version": 4
+    }
+   }
+  },
+  "2025#30~M2706#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "2025#30",
+   "right": "M2706#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       6,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 stronger 로 바꾼 선지. 단서는 7번 문장이 이 감정의 결과로 말하는 낮은 동기(6번 문장 죄책감). 오른쪽: ④ 자리를 thick 으로 바꾼 선지. 단서는 4번 문장에서 비중이 줄어든 대사와 5번 문장에서 남는 대본의 얇은 분량. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "b249de47a9c92f1f",
+     "inquiry_hash": "4d5badbe868fc5f9",
+     "analysis_version": 8
+    },
+    "right": {
+     "units_hash": "68e80dd15a9bcabb",
+     "inquiry_hash": "037e4eefc3fcdc26",
+     "analysis_version": 5
     }
    }
   },
@@ -31802,6 +34914,58 @@
     }
    }
   },
+  "2026#30~M1809#29": {
+   "kind": "same_structure",
+   "focus": "한 낱말을 문맥이 정한 방향의 반의어로 바꾼 선지는, 그 낱말이 놓인 문장과 근거 문장의 방향을 대 보면 가려진다.",
+   "left": "2026#30",
+   "right": "M1809#29",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       4
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽은 8번 문장 ⑤의 abandon(버린다)은 7번 문장의 승리 목표가 요구하는 경쟁 이점을 얻는 방향과 반대다. 오른쪽은 1번 선지는 (A) disappointed 한 칸만 어긋난다 — 3번 문장의 얕은 관찰 습관은 4번 문장의 의미 파악에 만족하는 쪽을 가리킨다. 두 선지 모두 한 낱말을 반의어로 바꿔 근거 문장의 방향과 어긋나게 한 것이다."
+    }
+   ],
+   "shared_conditions": [
+    "선지의 어긋난 낱말 하나가 같은 방식(반의어로의 치환)으로 바뀌어 있다",
+    "그 방향은 접속·지시 표지와 앞뒤 문장이 정해 주어, 낱말을 그 방향과 대 보면 가려진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 선지가 같은 방식(낱말의 반의어 치환)으로 가려진다는 점만 비교한다. 방향을 정하는 표지는 왼쪽이 목적 표현(to 부정사), 오른쪽이 앞 문장의 습관로 다르고, 왼쪽은 밑줄 친 낱말 선지, 오른쪽은 (A)(B)(C) 칸 조합 선지라 문항 구성도 다르다. 다른 오답 선지의 규칙은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "0081ae79d542e531",
+     "inquiry_hash": "b77fcb6b933b5316",
+     "analysis_version": 9
+    },
+    "right": {
+     "units_hash": "602f5b60339197a2",
+     "inquiry_hash": "d5f2991e2e940198",
+     "analysis_version": 4
+    }
+   }
+  },
   "2026#31~M2706#31": {
    "kind": "same_structure",
    "focus": "두 빈칸 오답 모두 상식으로는 그럴듯하지만(곡물 회사의 혁신 / 보전의 자연 상태) 지문이 정한 내용과 맞지 않아, 다른 문장을 대 보면 지워진다.",
@@ -33425,6 +36589,104 @@
      "units_hash": "47eb1a88eeac6845",
      "inquiry_hash": "6718c71180aaffb5",
      "analysis_version": 5
+    }
+   }
+  },
+  "M1809#26~M2006#28": {
+   "kind": "same_structure",
+   "focus": "원문이 No 로 밝힌 항목을 선지가 긍정으로 말하면 그 줄로 지워진다.",
+   "left": "M1809#26",
+   "right": "M2006#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       2
+      ],
+      "choices": [
+       1
+      ]
+     },
+     "relation": "왼쪽 「현금을 기부받는다」는 No cash donations will be accepted 와, 오른쪽 「참가비가 있다」는 No Entry Fee 와 반대다"
+    }
+   ],
+   "shared_conditions": [
+    "원문의 No 표지를 긍정으로 뒤집은 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 부정 뒤집기 선지가 정답이고 오른쪽 선지는 오답이다. 원문 그대로 옮긴 선지끼리의 대응은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "70623518be6b7100",
+     "inquiry_hash": "ffc0aabb08e49de6",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "8a13cfe6a1f799e4",
+     "inquiry_hash": "0b4a17a80f7cd767",
+     "analysis_version": 5
+    }
+   }
+  },
+  "M1809#26~M2406#28": {
+   "kind": "same_structure",
+   "focus": "원문의 No·Only 같은 제한 표지를 선지가 풀거나 뒤집으면 그 줄로 지워진다.",
+   "left": "M1809#26",
+   "right": "M2406#28",
+   "types": {
+    "left": "R-NOTICE",
+    "right": "R-NOTICE"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       3
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       5
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「현금을 기부받는다」는 No cash 를, 오른쪽 「제한이 없다」는 Only 10 kids 를 반대로 말해 원문의 제한 표지와 어긋난다"
+    }
+   ],
+   "shared_conditions": [
+    "제한·부정 표지(No · Only)를 풀어 말한 선지는 그 줄로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "왼쪽은 불일치를, 오른쪽은 일치를 고르는 발문이라 왼쪽 어긋난 선지가 정답이고 오른쪽은 오답이다. 원문 그대로 옮긴 선지끼리의 대응은 다루지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "70623518be6b7100",
+     "inquiry_hash": "ffc0aabb08e49de6",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "2e012a5d52180d3f",
+     "inquiry_hash": "d80020380bdc2ead",
+     "analysis_version": 3
     }
    }
   },
@@ -35926,6 +39188,110 @@
     }
    }
   },
+  "M2006#30~M2506#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2006#30",
+   "right": "M2506#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ② 자리를 forbid 로 바꾼 선지. 단서는 1번 incentive 방향과 3번 might then 이 잇는 제 몫을 하게 되는 결과. 오른쪽: ④ 자리를 drives 로 바꾼 선지. 단서는 5번 문장의 외적 통제에 따른 의존과 이를 요약하는 7번 문장(자기 책임을 방해함). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "0476874bec9c70a4",
+     "inquiry_hash": "4bf5a0f5424c2946",
+     "analysis_version": 7
+    },
+    "right": {
+     "units_hash": "407c8701ba807679",
+     "inquiry_hash": "43f8fcce95d2e2f6",
+     "analysis_version": 8
+    }
+   }
+  },
+  "M2006#30~M2509#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2006#30",
+   "right": "M2509#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       3
+      ],
+      "choices": [
+       2
+      ]
+     },
+     "right": {
+      "sentences": [
+       3,
+       8
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ② 자리를 forbid 로 바꾼 선지. 단서는 1번 incentive 방향과 3번 might then 이 잇는 제 몫을 하게 되는 결과. 오른쪽: ⑤ 자리를 rationality 로 바꾼 선지. 단서는 3번 predictably irrational 이 가리키는 붙박인 비합리성. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "0476874bec9c70a4",
+     "inquiry_hash": "4bf5a0f5424c2946",
+     "analysis_version": 7
+    },
+    "right": {
+     "units_hash": "1e99e8e7d8872730",
+     "inquiry_hash": "9f65277779d3a0a9",
+     "analysis_version": 4
+    }
+   }
+  },
   "M2006#32~M2706#31": {
    "kind": "same_structure",
    "focus": "두 빈칸 문항의 오답은 그럴듯한 내용을 엉뚱한 출처·주체(다른 분야 자료·보존주의자 진영)에서 가져와, 그 출처를 밝힌 문장으로 지워진다.",
@@ -38247,6 +41613,55 @@
     }
    }
   },
+  "M2106#26~M2409#26": {
+   "kind": "same_structure",
+   "focus": "원문 서술어를 반의어로 치환해 해당 문장과 극성이 어긋나게 만든 선지가 두 문항에서 같은 규칙으로 지워진다.",
+   "left": "M2106#26",
+   "right": "M2409#26",
+   "types": {
+    "left": "R-FACT",
+    "right": "R-FACT"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       7
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       9
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽 「매우 인정받았다」는 poorly received 의 반의 치환, 오른쪽 「피아니스트 활동을 중단」은 continued to perform 의 반의 치환이라 각각 해당 문장과 평가·지속 방향이 반대다"
+    }
+   ],
+   "shared_conditions": [
+    "원문 서술어를 반의어로 바꾼 선지는 같은 대상을 다루는 문장의 극성과 어긋나 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "오른쪽 선지에는 글쓰기에 매진했다는 덧붙임이 있으나 판정은 활동 중단 여부로 갈린다. 두 문항 범위의 대응이며 다른 문항으로 넓히지 않는다.",
+   "binding": {
+    "left": {
+     "units_hash": "7e89805aad28ddcd",
+     "inquiry_hash": "6f25bbbce2a43046",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "0a4a92c236c236c2",
+     "inquiry_hash": "4d01767738f7ab41",
+     "analysis_version": 4
+    }
+   }
+  },
   "M2106#27~M2406#28": {
    "kind": "same_structure",
    "focus": "원문에서 짝지어진 항목(부위·동작, 강좌·요일)의 짝을 서로 바꿔 말하면 틀리고, 목록 항목을 그대로 옮긴 선지는 맞는다.",
@@ -38516,6 +41931,110 @@
     "right": {
      "units_hash": "b90af64f5a73a45d",
      "inquiry_hash": "97183c7724aa0704",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2106#30~M2109#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2106#30",
+   "right": "M2109#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ③ 자리를 improbable 로 바꾼 선지. 단서는 1번 문장(덩어리 처리가 필수)과 4번 문장(과정 기억이라는 수단)이 가리키는 가능 쪽 방향. 오른쪽: ④ 자리를 inappropriate 로 바꾼 선지. 단서는 8번 문장에서 의도와 어긋난 생각을 대체하는 쪽(적절한 생각). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "3f6d24c7207f3e6e",
+     "inquiry_hash": "2f0032c6bb97433b",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "b67a6d6756df04f8",
+     "inquiry_hash": "f569013c29498e17",
+     "analysis_version": 5
+    }
+   }
+  },
+  "M2106#30~M2209#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2106#30",
+   "right": "M2209#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       1,
+       4
+      ],
+      "choices": [
+       3
+      ]
+     },
+     "right": {
+      "sentences": [
+       4,
+       5
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ③ 자리를 improbable 로 바꾼 선지. 단서는 1번 문장(덩어리 처리가 필수)과 4번 문장(과정 기억이라는 수단)이 가리키는 가능 쪽 방향. 오른쪽: ④ 자리를 seized 로 바꾼 선지. 단서는 5번 since 절의 공급 초과와 4번 문장의 되살릴 수 없는 좌석(기회를 잃음). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "3f6d24c7207f3e6e",
+     "inquiry_hash": "2f0032c6bb97433b",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "fbaa5a4c2a6fa062",
+     "inquiry_hash": "81722d0b0d157c1c",
      "analysis_version": 4
     }
    }
@@ -41259,6 +44778,58 @@
     }
    }
   },
+  "M2109#30~M2409#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2109#30",
+   "right": "M2409#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       8,
+       9
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 inappropriate 로 바꾼 선지. 단서는 8번 문장에서 의도와 어긋난 생각을 대체하는 쪽(적절한 생각). 오른쪽: ④ 자리를 countered 로 바꾼 선지. 단서는 6번 주어 This 가 받는 5번 문장의 단절 상황(원인이 되어 낳은 쪽). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "b67a6d6756df04f8",
+     "inquiry_hash": "f569013c29498e17",
+     "analysis_version": 5
+    },
+    "right": {
+     "units_hash": "6e20653ff6af6f61",
+     "inquiry_hash": "66c4b305f35f2bdd",
+     "analysis_version": 3
+    }
+   }
+  },
   "M2109#31~M2706#32": {
    "kind": "same_structure",
    "focus": "두 빈칸 모두 빈칸을 풀어 쓰거나 이유가 되는 문장(5~7번의 해석 부재 · No wonder 가 받는 비밀 누설)이 빈칸을 정해, 그 문장과 맞지 않는 오답이 같은 확인으로 지워진다.",
@@ -43102,6 +46673,110 @@
     "right": {
      "units_hash": "b90af64f5a73a45d",
      "inquiry_hash": "97183c7724aa0704",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2206#30~M2409#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2206#30",
+   "right": "M2409#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 increase 로 바꾼 선지. 단서는 5번 문장이 정한 부정적 영향 구간과 7번 As a result 가 잇는 효율 저하. 오른쪽: ④ 자리를 countered 로 바꾼 선지. 단서는 6번 주어 This 가 받는 5번 문장의 단절 상황(원인이 되어 낳은 쪽). 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "a32fe5b3abec33af",
+     "inquiry_hash": "db0c772075bff617",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "6e20653ff6af6f61",
+     "inquiry_hash": "66c4b305f35f2bdd",
+     "analysis_version": 3
+    }
+   }
+  },
+  "M2206#30~M2606#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2206#30",
+   "right": "M2606#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       2,
+       7
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 increase 로 바꾼 선지. 단서는 5번 문장이 정한 부정적 영향 구간과 7번 As a result 가 잇는 효율 저하. 오른쪽: ⑤ 자리를 temporary 로 바꾼 선지. 단서는 2번 memorable 과 같은 방향으로 7번 문장의 인상이 오래 남는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "a32fe5b3abec33af",
+     "inquiry_hash": "db0c772075bff617",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "add35f01198d6892",
+     "inquiry_hash": "6b510b8d60dd0cfc",
      "analysis_version": 4
     }
    }
@@ -49468,6 +53143,58 @@
     }
    }
   },
+  "M2309#30~M2609#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2309#30",
+   "right": "M2609#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ⑤ 자리를 diminished 로 바꾼 선지. 단서는 6번 by the fact that 뒤 같은 신뢰도 부여가 좌절을 키우는 방향. 오른쪽: ⑤ 자리를 insignificant 로 바꾼 선지. 단서는 10번 문장에서 연성 공학이 변동을 ecologically important 로 전제하는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "163ecc36f6484bff",
+     "inquiry_hash": "98b6d0c10d5075a5",
+     "analysis_version": 4
+    },
+    "right": {
+     "units_hash": "017b0001c2ec65a4",
+     "inquiry_hash": "5184e2783010e325",
+     "analysis_version": 4
+    }
+   }
+  },
   "M2309#31~M2706#31": {
    "kind": "same_structure",
    "focus": "빈칸 주변 문장이 빈칸이 가리키는 영역(영역 안의 기능 분할 · 인공물까지 포함한 복원 대상)을 정해 두어, 그 밖에 있는 상식 연상(이웃 · 자연 상태)이 두 문항에서 같은 이유로 지워진다.",
@@ -52639,6 +56366,58 @@
     }
    }
   },
+  "M2409#30~M2609#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2409#30",
+   "right": "M2609#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       6
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 countered 로 바꾼 선지. 단서는 6번 주어 This 가 받는 5번 문장의 단절 상황(원인이 되어 낳은 쪽). 오른쪽: ⑤ 자리를 insignificant 로 바꾼 선지. 단서는 10번 문장에서 연성 공학이 변동을 ecologically important 로 전제하는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "6e20653ff6af6f61",
+     "inquiry_hash": "66c4b305f35f2bdd",
+     "analysis_version": 3
+    },
+    "right": {
+     "units_hash": "017b0001c2ec65a4",
+     "inquiry_hash": "5184e2783010e325",
+     "analysis_version": 4
+    }
+   }
+  },
   "M2409#31~M2706#31": {
    "kind": "same_structure",
    "focus": "지문 속 한 주어에 붙은 서술(대중교통의 쇠퇴 · 보존주의자의 떼어 두기)을 빈칸의 다른 주어(여가 · 보전주의자)에 옮겨 붙인 선지가 지워진다.",
@@ -54956,6 +58735,58 @@
     "right": {
      "units_hash": "b90af64f5a73a45d",
      "inquiry_hash": "97183c7724aa0704",
+     "analysis_version": 4
+    }
+   }
+  },
+  "M2506#30~M2609#30": {
+   "kind": "same_structure",
+   "focus": "두 문항 모두 문맥 단서가 요구하는 낱말을 반대 방향 낱말로 바꾼 선지가, 단서 문장과 대 보면 지워진다.",
+   "left": "M2506#30",
+   "right": "M2609#30",
+   "types": {
+    "left": "R-VOCAB",
+    "right": "R-VOCAB"
+   },
+   "mappings": [
+    {
+     "left": {
+      "sentences": [
+       5,
+       7
+      ],
+      "choices": [
+       4
+      ]
+     },
+     "right": {
+      "sentences": [
+       9,
+       10
+      ],
+      "choices": [
+       5
+      ]
+     },
+     "relation": "왼쪽: ④ 자리를 drives 로 바꾼 선지. 단서는 5번 문장의 외적 통제에 따른 의존과 이를 요약하는 7번 문장(자기 책임을 방해함). 오른쪽: ⑤ 자리를 insignificant 로 바꾼 선지. 단서는 10번 문장에서 연성 공학이 변동을 ecologically important 로 전제하는 쪽. 두 선지 모두 단서가 요구하는 방향과 반대로 놓여 불일치로 지워진다."
+    }
+   ],
+   "shared_conditions": [
+    "문맥 단서 문장이 요구하는 방향을 먼저 정하고 낱말이 그 방향과 같은지 본다",
+    "해당 낱말만 반대 방향이고 나머지 자리는 문맥과 맞아, 그 하나의 방향 불일치로 지워진다"
+   ],
+   "decisive_differences": [],
+   "principle": null,
+   "limitation": "두 문항에서 반대 방향을 알려 주는 단서의 모양(접속 표지·지시어·대조 문장)이 서로 다르다. 이 비교는 단서와 반대 방향 낱말이 지워진다는 판정 규칙만 다루며, 낱말 뜻이 같다는 말은 아니다.",
+   "binding": {
+    "left": {
+     "units_hash": "407c8701ba807679",
+     "inquiry_hash": "43f8fcce95d2e2f6",
+     "analysis_version": 8
+    },
+    "right": {
+     "units_hash": "017b0001c2ec65a4",
+     "inquiry_hash": "5184e2783010e325",
      "analysis_version": 4
     }
    }
@@ -63048,6 +66879,22 @@
   "M2306#29": [
    "2014A#27~M2306#29"
   ],
+  "2014A#28": [
+   "2014A#28~M2209#30",
+   "2014A#28~M2309#30"
+  ],
+  "M2209#30": [
+   "2014A#28~M2209#30",
+   "2015#30~M2209#30",
+   "2018#29~M2209#30",
+   "M2106#30~M2209#30"
+  ],
+  "M2309#30": [
+   "2014A#28~M2309#30",
+   "2015#30~M2309#30",
+   "2019#30~M2309#30",
+   "M2309#30~M2609#30"
+  ],
   "2014A#29": [
    "2014A#29~2016#26",
    "2014A#29~M2106#28"
@@ -63491,6 +67338,48 @@
    "2014B#27~M2509#29",
    "2021#29~M2509#29"
   ],
+  "2014B#28": [
+   "2014B#28~2015#30",
+   "2014B#28~2017#29",
+   "2014B#28~M2206#30"
+  ],
+  "2015#30": [
+   "2014B#28~2015#30",
+   "2015#30~2018#29",
+   "2015#30~2019#30",
+   "2015#30~2020#30",
+   "2015#30~2021#30",
+   "2015#30~2022#30",
+   "2015#30~2023#30",
+   "2015#30~2024#30",
+   "2015#30~2025#30",
+   "2015#30~2026#30",
+   "2015#30~M2006#30",
+   "2015#30~M2106#30",
+   "2015#30~M2109#30",
+   "2015#30~M2206#30",
+   "2015#30~M2209#30",
+   "2015#30~M2309#30",
+   "2015#30~M2406#30",
+   "2015#30~M2409#30",
+   "2015#30~M2506#30",
+   "2015#30~M2509#30",
+   "2015#30~M2606#30",
+   "2015#30~M2609#30",
+   "2015#30~M2706#30"
+  ],
+  "2017#29": [
+   "2014B#28~2017#29",
+   "2017#29~2018#29",
+   "2017#29~2026#30",
+   "2017#29~M2409#30"
+  ],
+  "M2206#30": [
+   "2014B#28~M2206#30",
+   "2015#30~M2206#30",
+   "M2206#30~M2409#30",
+   "M2206#30~M2606#30"
+  ],
   "2014B#29": [
    "2014B#29~2021#25",
    "2014B#29~M2306#25"
@@ -63517,8 +67406,15 @@
    "2014B#33~M2706#32"
   ],
   "2014B#34": [
+   "2014B#34~2017#34",
    "2014B#34~M2706#31",
    "2014B#34~M2706#32"
+  ],
+  "2017#34": [
+   "2014B#34~2017#34",
+   "2016#32~2017#34",
+   "2017#34~M1809#33",
+   "2017#34~M2109#33"
   ],
   "2014B#35": [
    "2014B#35~M2706#31",
@@ -63810,11 +67706,104 @@
   "M2209#29": [
    "2015#28~M2209#29"
   ],
-  "2015#30": [
-   "2015#30~M2406#30"
+  "2018#29": [
+   "2015#30~2018#29",
+   "2016#29~2018#29",
+   "2017#29~2018#29",
+   "2018#29~M1809#29",
+   "2018#29~M2209#30",
+   "2018#29~M2706#30"
+  ],
+  "2019#30": [
+   "2015#30~2019#30",
+   "2019#30~M2309#30",
+   "2019#30~M2409#30"
+  ],
+  "2020#30": [
+   "2015#30~2020#30",
+   "2020#30~M2509#30"
+  ],
+  "2021#30": [
+   "2015#30~2021#30",
+   "2021#30~M2506#30",
+   "2021#30~M2606#30"
+  ],
+  "2022#30": [
+   "2015#30~2022#30"
+  ],
+  "2023#30": [
+   "2015#30~2023#30",
+   "2016#29~2023#30"
+  ],
+  "2024#30": [
+   "2015#30~2024#30",
+   "2024#30~M2609#30"
+  ],
+  "2025#30": [
+   "2015#30~2025#30",
+   "2025#30~M1809#29",
+   "2025#30~M2706#30"
+  ],
+  "2026#30": [
+   "2015#30~2026#30",
+   "2017#29~2026#30",
+   "2026#30~M1809#29"
+  ],
+  "M2006#30": [
+   "2015#30~M2006#30",
+   "2016#29~M2006#30",
+   "M2006#30~M2506#30",
+   "M2006#30~M2509#30"
+  ],
+  "M2106#30": [
+   "2015#30~M2106#30",
+   "M2106#30~M2109#30",
+   "M2106#30~M2209#30"
+  ],
+  "M2109#30": [
+   "2015#30~M2109#30",
+   "2016#29~M2109#30",
+   "M2106#30~M2109#30",
+   "M2109#30~M2409#30"
   ],
   "M2406#30": [
    "2015#30~M2406#30"
+  ],
+  "M2409#30": [
+   "2015#30~M2409#30",
+   "2017#29~M2409#30",
+   "2019#30~M2409#30",
+   "M2109#30~M2409#30",
+   "M2206#30~M2409#30",
+   "M2409#30~M2609#30"
+  ],
+  "M2506#30": [
+   "2015#30~M2506#30",
+   "2021#30~M2506#30",
+   "M2006#30~M2506#30",
+   "M2506#30~M2609#30"
+  ],
+  "M2509#30": [
+   "2015#30~M2509#30",
+   "2020#30~M2509#30",
+   "M2006#30~M2509#30"
+  ],
+  "M2606#30": [
+   "2015#30~M2606#30",
+   "2021#30~M2606#30",
+   "M2206#30~M2606#30"
+  ],
+  "M2609#30": [
+   "2015#30~M2609#30",
+   "2024#30~M2609#30",
+   "M2309#30~M2609#30",
+   "M2409#30~M2609#30",
+   "M2506#30~M2609#30"
+  ],
+  "M2706#30": [
+   "2015#30~M2706#30",
+   "2018#29~M2706#30",
+   "2025#30~M2706#30"
   ],
   "2015#31": [
    "2015#31~M2706#31"
@@ -64013,7 +68002,8 @@
   ],
   "M2106#26": [
    "2016#25~M2106#26",
-   "2023#26~M2106#26"
+   "2023#26~M2106#26",
+   "M2106#26~M2409#26"
   ],
   "M2309#26": [
    "2016#25~M2309#26",
@@ -64044,10 +68034,17 @@
    "2016#28~M2606#29",
    "2019#29~M2606#29"
   ],
+  "2016#29": [
+   "2016#29~2018#29",
+   "2016#29~2023#30",
+   "2016#29~M2006#30",
+   "2016#29~M2109#30"
+  ],
   "2016#31": [
    "2016#31~M2706#31"
   ],
   "2016#32": [
+   "2016#32~2017#34",
    "2016#32~M2706#31"
   ],
   "2016#33": [
@@ -64148,11 +68145,34 @@
    "2017#28~M2309#29",
    "2022#29~M2309#29"
   ],
+  "2017#31": [
+   "2017#31~M2306#33",
+   "2017#31~M2606#33"
+  ],
+  "M2306#33": [
+   "2017#31~M2306#33",
+   "M2306#33~M2706#31"
+  ],
+  "M2606#33": [
+   "2017#31~M2606#33",
+   "2018#32~M2606#33",
+   "M2606#33~M2706#31"
+  ],
   "2017#32": [
    "2017#32~M2706#31"
   ],
   "2017#33": [
    "2017#33~M2706#31"
+  ],
+  "M1809#33": [
+   "2017#34~M1809#33",
+   "2018#32~M1809#33",
+   "M1809#33~M2706#31"
+  ],
+  "M2109#33": [
+   "2017#34~M2109#33",
+   "M2109#33~M2706#31",
+   "M2109#33~M2706#32"
   ],
   "2017#35": [
    "2017#35~M2606#35",
@@ -64215,8 +68235,13 @@
    "2018#23~M2706#24"
   ],
   "2018#24": [
+   "2018#24~2019#25",
    "2018#24~2021#25",
    "2018#24~2023#25"
+  ],
+  "2019#25": [
+   "2018#24~2019#25",
+   "2019#25~M2506#25"
   ],
   "2023#25": [
    "2018#24~2023#25"
@@ -64262,8 +68287,46 @@
   "2025#29": [
    "2018#28~2025#29"
   ],
+  "M1809#29": [
+   "2018#29~M1809#29",
+   "2025#30~M1809#29",
+   "2026#30~M1809#29"
+  ],
   "2018#31": [
    "2018#31~M2706#31"
+  ],
+  "2018#32": [
+   "2018#32~M1809#31",
+   "2018#32~M1809#33",
+   "2018#32~M2606#33",
+   "2018#32~M2609#34"
+  ],
+  "M1809#31": [
+   "2018#32~M1809#31",
+   "M1809#31~M2706#31"
+  ],
+  "M2609#34": [
+   "2018#32~M2609#34",
+   "2018#33~M2609#34",
+   "M2609#34~M2706#32"
+  ],
+  "2018#33": [
+   "2018#33~M1809#32",
+   "2018#33~M2209#32",
+   "2018#33~M2609#34",
+   "2018#33~M2706#34"
+  ],
+  "M1809#32": [
+   "2018#33~M1809#32",
+   "M1809#32~M2706#31"
+  ],
+  "M2209#32": [
+   "2018#33~M2209#32",
+   "M2209#32~M2706#31"
+  ],
+  "M2706#34": [
+   "2018#33~M2706#34",
+   "M2609#31~M2706#34"
   ],
   "2018#35": [
    "2018#35~M2706#35"
@@ -64355,9 +68418,6 @@
    "2019#24~M2609#24",
    "2019#24~M2706#24"
   ],
-  "2019#25": [
-   "2019#25~M2506#25"
-  ],
   "M2506#25": [
    "2019#25~M2506#25",
    "2020#25~M2506#25"
@@ -64367,6 +68427,7 @@
   ],
   "M2409#26": [
    "2019#26~M2409#26",
+   "M2106#26~M2409#26",
    "M2309#26~M2409#26"
   ],
   "2019#28": [
@@ -64645,12 +68706,17 @@
   "M2006#28": [
    "2022#28~M2006#28",
    "2023#27~M2006#28",
+   "M1809#26~M2006#28",
    "M2006#28~M2406#27",
    "M2006#28~M2609#28",
    "M2006#28~M2706#28"
   ],
   "2022#29": [
-   "2022#29~M2309#29"
+   "2022#29~M2309#29",
+   "2022#29~M2706#29"
+  ],
+  "M2706#29": [
+   "2022#29~M2706#29"
   ],
   "2022#31": [
    "2022#31~M2706#32"
@@ -64930,18 +68996,19 @@
   "M2506#26": [
    "M1809#25~M2506#26"
   ],
+  "M1809#26": [
+   "M1809#26~M2006#28",
+   "M1809#26~M2406#28"
+  ],
+  "M2406#28": [
+   "M1809#26~M2406#28",
+   "M2106#27~M2406#28",
+   "M2306#27~M2406#28",
+   "M2406#28~M2609#28"
+  ],
   "M2206#28": [
    "M1809#27~M2206#28",
    "M2206#28~M2706#28"
-  ],
-  "M1809#31": [
-   "M1809#31~M2706#31"
-  ],
-  "M1809#32": [
-   "M1809#32~M2706#31"
-  ],
-  "M1809#33": [
-   "M1809#33~M2706#31"
   ],
   "M1809#34": [
    "M1809#34~M2706#31"
@@ -65060,11 +69127,6 @@
    "M2106#24~M2609#24",
    "M2106#24~M2706#24"
   ],
-  "M2406#28": [
-   "M2106#27~M2406#28",
-   "M2306#27~M2406#28",
-   "M2406#28~M2609#28"
-  ],
   "M2109#27": [
    "M2106#28~M2109#27",
    "M2109#27~M2309#28"
@@ -65145,10 +69207,6 @@
   ],
   "M2109#31": [
    "M2109#31~M2706#32"
-  ],
-  "M2109#33": [
-   "M2109#33~M2706#31",
-   "M2109#33~M2706#32"
   ],
   "M2109#34": [
    "M2109#34~M2706#31",
@@ -65268,9 +69326,6 @@
    "M2209#31~M2706#31",
    "M2209#31~M2706#32"
   ],
-  "M2209#32": [
-   "M2209#32~M2706#31"
-  ],
   "M2209#33": [
    "M2209#33~M2706#31"
   ],
@@ -65336,9 +69391,6 @@
   ],
   "M2306#32": [
    "M2306#32~M2706#31"
-  ],
-  "M2306#33": [
-   "M2306#33~M2706#31"
   ],
   "M2306#34": [
    "M2306#34~M2706#32"
@@ -65707,26 +69759,17 @@
   "M2606#32": [
    "M2606#32~M2706#31"
   ],
-  "M2606#33": [
-   "M2606#33~M2706#31"
-  ],
   "M2606#34": [
    "M2606#34~M2706#31"
   ],
   "M2606#40": [
    "M2606#40~M2706#40"
   ],
-  "M2706#34": [
-   "M2609#31~M2706#34"
-  ],
   "M2609#32": [
    "M2609#32~M2706#33"
   ],
   "M2706#33": [
    "M2609#32~M2706#33"
-  ],
-  "M2609#34": [
-   "M2609#34~M2706#32"
   ]
  }
 }
