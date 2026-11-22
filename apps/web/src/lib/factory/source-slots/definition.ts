@@ -114,6 +114,8 @@ export interface SlotResult {
   band: SlotBand; type: SlotType; cells: number
   passRate: number; passEstimated: boolean
   needed: number; have: number; typeUnconfirmed: boolean
+  /** 이웃 유형(NEIGHBOR_TYPES) 보유 합 — 이웃이 없는 유형은 0 */
+  neighborHave: number
   verdict: SlotVerdict
 }
 
@@ -127,6 +129,7 @@ export function judgeSlot(input: SlotInput): SlotResult {
     band: input.band, type: input.type, cells: input.cells,
     passRate: pass.rate, passEstimated: pass.estimated, needed, have,
     typeUnconfirmed: !anyPassage && !input.hasFitMarks,
+    neighborHave: NEIGHBOR_TYPES[input.type] ? input.neighborSpans ?? 0 : 0,
   }
   let verdict: SlotVerdict
   if (input.band === 'below' || input.cells <= 1) verdict = 'out'

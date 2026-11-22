@@ -15,7 +15,7 @@ import type { ReuseMode } from '@/lib/factory/source-slots/demand'
 import { DEMAND_SOURCES, type DemandSource } from '@/lib/factory/source-slots/demand-sources'
 import { sourcePolicyOf } from '@/lib/factory/source-slots/policy'
 import {
-  applyPlans, buildSlotGrid, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
+  applyPlans, buildSlotGrid, neighborReason, plainLedgerHeadline, demandPlanUnset, parseDemand, parsePlanView, parseReuseRule, parseSlotSelection, planStatusOf,
   defaultOrderCount, openOrdersBySlot, orderDone, orderKindFor, orderResultText, ORDER_STATUS_LABEL, READ_ORDER_STOP_RULE, readOrderSources,
   slotKey, summarizeGaps, summarizeOrders, summarizeUnjudged, type PlanView, type SlotOrderRow,
   type DemandPlanRow, type DemandSelection, type LedgerGapRow, type SlotCountRow, type SlotFitRow,
@@ -88,6 +88,7 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
     call<{ key: string; value: unknown; updated_at: string | null }>(db, 'admin_source_slot_settings'),
   ])
   const sources = applyPlans(DEMAND_SOURCES, plans.data, planView)
+  const unsetNames = sources.filter((d) => planUnset(d)).map((d) => d.name)
   const reuse = parseReuseRule(settings.data.find((r) => r.key === 'reuse_rule')?.value)
   const reuseError = first(searchParams.reuseError)
   const chosen = demand === 'all' ? null : sources.find((d) => d.id === demand) ?? null
@@ -140,6 +141,11 @@ export default async function SourceSlotsPage({ searchParams = {} }: { searchPar
       {settings.error ? <ErrorBox msg={`${settings.error} — 기본(한 권) 규칙으로 셈`} /> : null}
       {reuseError ? <p role="alert" className={s.error}>{reuseError}</p> : null}
       {plans.error ? <ErrorBox msg={plans.error} /> : null}
+      {unsetNames.length ? (
+        <p className={s.note}>
+          계획 미정 {unsetNames.length} — {unsetNames.join(' · ')}: 필요량에 넣지 않았습니다({planView === 'confirmed' ? '확정된 계획 없음' : '제안 · 확정 계획 없음'}).
+        </p>
+      ) : null}
       {chosen && chosen.kind !== 'map' ? (
         <form action={saveDemandPlanAction} className={s.planForm} aria-label={`${chosen.name} 계획 값`}>
           <input type="hidden" name="demandId" value={chosen.id} />
@@ -186,6 +192,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   // 적합 표시를 못 읽으면 표시 없이(as_type 셈) 판정하고 오류를 알린다 — 0 으로 삼키지 않는다.
   const grid = counts.error ? null : buildSlotGrid(counts.data, { demand, sources, fits: fitCounts.data, reuse })
   const gapSum = summarizeGaps(gaps.data)
+  const headline = plainLedgerHeadline(gaps.data)
   const selResult = grid && sel ? grid.cells.get(slotKey(sel.band, sel.type)) : undefined
   const openOrders = openOrdersBySlot(orders.data)
   const orderKind = selResult ? orderKindFor(selResult.verdict) : null
@@ -198,13 +205,18 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
   return (
     <>
       <section className={s.gapLine} aria-label="적재 빠짐">
-        <strong>적재 빠짐</strong>{' '}
-        {gaps.error ? <ErrorBox msg={gaps.error} /> : gapSum.total === 0 ? <span>없음 — 원장이 기대한 만큼 실렸습니다.</span> : (
-          <span>
-            {gapSum.total.toLocaleString()}건 빠짐 · {gapSum.items.slice(0, 5).map((g) => `${g.label} ${g.missing}/${g.expected}`).join(' · ')}
-            {gapSum.items.length > 5 ? ` 외 ${gapSum.items.length - 5}` : ''}
-          </span>
-        )}
+        {gaps.error ? <ErrorBox msg={gaps.error} /> : headline ? (
+          <strong>
+            원글 {headline.total.toLocaleString()}편 가운데 판정 끝 {headline.judged.toLocaleString()} · 아직 안 읽음 {headline.unread.toLocaleString()}
+            <span className={s.flags}> (원천별은 <Link href={slotsHref({ tab: 'sources' })}>원천 탭</Link>)</span>
+          </strong>
+        ) : gapSum.total === 0 ? <span>적재 빠짐 없음 — 원장이 기대한 만큼 실렸습니다.</span> : null}
+        {!gaps.error && gapSum.total > 0 ? (
+          <details className={s.flags}>
+            <summary>빠짐 줄별로 보기({gapSum.items.length}줄)</summary>
+            {gapSum.items.map((g) => `${g.label} ${g.missing.toLocaleString()}/${g.expected.toLocaleString()}`).join(' · ')}
+          </details>
+        ) : null}
       </section>
 
       {counts.error || !grid ? <ErrorBox msg={counts.error ?? '자리 수를 읽지 못했습니다'} /> : (
@@ -234,7 +246,7 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                       const k = slotKey(b, t)
                       const openN = openOrders.get(k) ?? 0
                       const unsetHere = grid.planUnset.has(k)
-                      const missing = (grid.unsetSources.get(k) ?? []).map((id) => sources.find((d) => d.id === id)?.name ?? id)
+                      const why = neighborReason(r)
                       const fit = grid.fits.get(k)
                       const flags = [
                         r.passEstimated ? '어림' : null, r.typeUnconfirmed ? '유형 미확인' : null,
@@ -246,11 +258,11 @@ async function SlotsTab({ db, sp, demand, sources, reuse, planView }: {
                         <td key={b}>
                           <Link href={`${slotsHref({ demand, plan: planView, band: b, type: t })}#detail`} scroll={false}
                             className={`${s.cell} ${unsetHere ? s.vOut : VERDICT_CLASS[r.verdict]}`} aria-current={active ? 'true' : undefined}
-                            aria-label={`${SLOT_BAND_LABEL[b]} ${slotTypeLabel(t)} — ${verdictText}, ${unsetHere ? numsText : `보유 ${r.have} / 필요 ${r.needed}`}${flags ? `, ${flags}` : ''}${missing.length ? `, 계획 미정 ${missing.length}: ${missing.join(' · ')}` : ''}`}>
+                            aria-label={`${SLOT_BAND_LABEL[b]} ${slotTypeLabel(t)} — ${verdictText}, ${unsetHere ? numsText : `보유 ${r.have} / 필요 ${r.needed}`}${flags ? `, ${flags}` : ''}${why ? `, ${why}` : ''}`}>
                             <span className={s.verdict}>{verdictText}</span>
                             <span className={s.nums}>{numsText}</span>
                             {flags ? <span className={s.flags}>{flags}</span> : null}
-                            {missing.length ? <span className={s.flags} title={missing.join(' · ')}>계획 미정 {missing.length} · {missing.join(' · ')}</span> : null}
+                            {why ? <span className={s.flags}>{why}</span> : null}
                             {openN ? <span className={s.flags}>열린 주문 {openN}</span> : null}
                           </Link>
                         </td>

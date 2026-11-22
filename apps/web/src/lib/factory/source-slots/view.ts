@@ -4,7 +4,7 @@
 // 순수 함수다(DB · 시계 없음). 모르는 띠·유형 행은 버리지 않고 세어 화면에 알린다.
 
 import {
-  isSlotBand, isSlotType, judgeTable, SLOT_BANDS, SLOT_TYPES,
+  isSlotBand, isSlotType, judgeTable, NEIGHBOR_TYPES, SLOT_BANDS, SLOT_TYPES, slotTypeLabel,
   type SlotBand, type SlotResult, type SlotType,
 } from './definition'
 import { demandNeeded, REUSE_MODES, totalNeeded, withPlan, type PlanOverride, type ReuseMode } from './demand'
@@ -108,6 +108,21 @@ export function parseSlotSelection(band: unknown, type: unknown): { band: SlotBa
 }
 
 export interface LedgerGapRow { label: string; expected: number | null; loaded: number | null; missing: number | null }
+
+/** 적재 빠짐 머리 한 줄(쉬운 말) — 「전체 원장」 줄에서 원글 · 판정 끝 · 아직 안 읽음. 그 줄이 없으면 null. */
+export function plainLedgerHeadline(rows: readonly LedgerGapRow[]): { total: number; judged: number; unread: number } | null {
+  const r = rows.find((x) => x.label.startsWith('전체 원장'))
+  if (!r) return null
+  return { total: num(r.expected), judged: num(r.loaded), unread: num(r.missing) }
+}
+
+/** 이웃 품목 칸의 까닭 한 줄 — 「주제 · 요지 구간 함께 씀 +n」. 이웃 판정이 아니면 null. */
+export function neighborReason(r: { type: SlotType; verdict: string; neighborHave: number }): string | null {
+  if (r.verdict !== 'neighbor') return null
+  const ns = NEIGHBOR_TYPES[r.type]
+  if (!ns?.length) return null
+  return `${ns.map((t) => slotTypeLabel(t)).join(' · ')} 구간 함께 씀 +${r.neighborHave.toLocaleString()}`
+}
 /** 적재 빠짐 요약 — 빠진 것이 있는 줄만, 많은 순. */
 export function summarizeGaps(rows: readonly LedgerGapRow[]): { total: number; items: { label: string; missing: number; expected: number }[] } {
   const items = rows
