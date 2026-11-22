@@ -79,3 +79,15 @@ test('넣기 꼴 검사 — 정답 자리 · 단서 위치', async () => {
   assert.ok(insertPlanErrors({ ...plan, gaps: [3, 4, 5, 7, 9] }, 3, sents).some((x) => x.includes('정답 자리')))
   assert.ok(insertPlanErrors({ ...plan, cue: { word: 'nowhere', refers_to: 5 } }, 3, sents).some((x) => x.includes('단서')))
 })
+
+test('심경 · 목적 꼴 검사', async () => {
+  const { moodPlanErrors, purposePlanErrors, buildWriteChunk: b } = await import('../_order-write.mjs')
+  const c = b({ ...req, target_type: 'mood' })
+  assert.deepEqual(c.slots[0].bounds.sentences, [8, 12])
+  assert.equal(c.slots[0].assigned_answer, null)
+  const plan = { before: 'nervous', after: 'relieved', turn_sentence: 5, before_evidence: [2, 3], after_evidence: [7, 9] }
+  assert.deepEqual(moodPlanErrors(plan, 'My hands shook.', 10), [])
+  assert.ok(moodPlanErrors(plan, 'I was so nervous.', 10).some((x) => x.includes('감정어')))
+  assert.deepEqual(purposePlanErrors({ purpose: 'request', purpose_sentence: 6, background_sentences: [2, 3] }, 9), [])
+  assert.ok(purposePlanErrors({ purpose: 'request', purpose_sentence: 9, background_sentences: [2] }, 9).length > 0)
+})

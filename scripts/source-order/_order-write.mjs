@@ -15,7 +15,9 @@ export const LINKS = Object.freeze(['cause', 'contrast', 'time', 'general_specif
 const DEMONSTRATIVE = /^(this|these|that|those|such|it|they|the same)(\s|$)/i
 
 /** 공장 유형 → 옛 e8 target_type. 다리가 규칙을 가진 유형만. */
-export const WRITE_KIND = Object.freeze({ order_choice: 'order', insert: 'insertion' })
+export const WRITE_KIND = Object.freeze({ order_choice: 'order', insert: 'insertion', mood: 'mood', purpose: 'purpose' })
+/** 심경 · 목적 — 정답 표시(선지는 출제 몫)는 돌리지 않는다. 문장 수는 범위. */
+export const FREE_SENTENCES = Object.freeze({ mood: [8, 12], purpose: [7, 11] })
 /** 넣기 정답(①..⑤)을 자리마다 돌린다. */
 export const INSERT_ANSWERS = Object.freeze([3, 5, 2, 4, 1])
 
@@ -39,6 +41,36 @@ export function typeRules(kind, level) {
       'Cite the cue, its referent and the forward link in target_evidence (sentence number + exact quote + role).',
     ].join(' '),
     links: LINKS,
+  }
+  if (kind === 'mood') return {
+    kind,
+    words: [lo, hi],
+    sentences: FREE_SENTENCES.mood,
+    shape: 'one-scene first- or third-person story · one emotional shift from feeling A to feeling B',
+    requirement: [
+      `Write one original one-scene story of ${lo}-${hi} words and ${FREE_SENTENCES.mood[0]}-${FREE_SENTENCES.mood[1]} sentences about one unnamed character (I/she/he).`,
+      'The character feels A at first and B at the end (a clear turn caused by one event in the scene). Record mood_plan = { before: one English emotion adjective, after: one English emotion adjective, turn_sentence: n, before_evidence: [sentence numbers], after_evidence: [sentence numbers] }.',
+      'Show feelings through actions, body reactions and thoughts; do NOT name the emotion words A or B (or their synonyms) in the text.',
+      'Each side needs at least two evidence sentences that point to ONE emotion only: a near-synonym pair (e.g. nervous vs anxious) must not both fit — the K1 failure was that two option emotions looked right.',
+      'No real people, names, numbers, quotations, news. Original prose.',
+      'Cite evidence in target_evidence (sentence number + exact quote + role before|turn|after).',
+    ].join(' '),
+    links: [],
+  }
+  if (kind === 'purpose') return {
+    kind,
+    words: [lo, hi],
+    sentences: FREE_SENTENCES.purpose,
+    shape: 'a letter, email or notice from an unnamed writer to an unnamed reader or group · one purpose (request, apology, notice, complaint, suggestion, thanks, invitation …)',
+    requirement: [
+      `Write one original letter/email/notice of ${lo}-${hi} words and ${FREE_SENTENCES.purpose[0]}-${FREE_SENTENCES.purpose[1]} sentences (greeting "Dear ..." line and sign-off like "Sincerely, ..." are inside text as sentences only if they end with punctuation — prefer putting them as part of the first/last sentence).`,
+      'Record purpose_plan = { purpose: one closed verb (request | apology | notice | complaint | suggestion | thanks | invitation | inquiry | confirmation | encouragement), purpose_sentence: n, background_sentences: [n…] }.',
+      'The purpose sentence must NOT be the last sentence and must not paraphrase the purpose word literally (the K1 failure was the purpose exposed at the end and matched on surface). Build up background first; one or two sentences after the purpose sentence give details.',
+      'Avoid content that would make a second purpose equally plausible (e.g. both thanking and requesting strongly).',
+      'Use unnamed roles only (a club leader, the residents, a librarian); no real organisations, names, phone numbers, dates or prices.',
+      'Cite the purpose sentence and background in target_evidence.',
+    ].join(' '),
+    links: [],
   }
   if (kind !== 'order') throw new Error(`유형 규칙 없음: ${kind}`)
   return {
@@ -70,7 +102,7 @@ export function buildWriteChunk(req, { example = null } = {}) {
     slot_id: `${req.group}-${String(i + 1).padStart(2, '0')}`,
     level: req.level,
     target_type: kind,
-    assigned_answer: kind === 'insertion' ? INSERT_ANSWERS[i % INSERT_ANSWERS.length] : ORDER_ANSWERS[i % ORDER_ANSWERS.length],
+    assigned_answer: kind === 'insertion' ? INSERT_ANSWERS[i % INSERT_ANSWERS.length] : kind === 'order' ? ORDER_ANSWERS[i % ORDER_ANSWERS.length] : null,
     bounds: { words: rules.words, sentences: rules.sentences },
   }))
   return {
@@ -81,6 +113,8 @@ export function buildWriteChunk(req, { example = null } = {}) {
       file: 'articles/<slot_id>.article.json',
       shape: { article: { slot_id: '', title: '', text: '', thesis_en: '', thesis_ko: '', structure: '', target_type: kind, target_evidence: [{ sentence: 1, quote: '', role: '' }], key_vocab: [{ word: '', meaning_ko: '' }], self_check: { no_fabricated_facts: { ok: true, note: '' }, no_real_people: { ok: true, note: '' }, no_copied_sentences: { ok: true, note: '' } }, ...(kind === 'insertion'
         ? { insert_plan: { answer: 0, given_sentence: 0, gaps: [0, 0, 0, 0, 0], cue: { word: '', refers_to: 0 }, forward: { word: '' } } }
+        : kind === 'mood' ? { mood_plan: { before: '', after: '', turn_sentence: 0, before_evidence: [0], after_evidence: [0] } }
+        : kind === 'purpose' ? { purpose_plan: { purpose: '', purpose_sentence: 0, background_sentences: [0] } }
         : { order_plan: { answer: '', intro: [1], segments: [[2, 3, 4], [5, 6, 7], [8, 9, 10]], labels: ['', '', ''], cues: [{ segment: 1, sentence: 2, word: '', link: '', points_back_to: '' }] } }), review_flags: [] }, provenance: { writer: '', at: '' } },
     },
     judge_schema: {
@@ -145,6 +179,36 @@ export function insertPlanErrors(plan, answer, sents) {
   return e
 }
 
+/** 심경 설계 — 앞뒤 감정 · 전환 문장 · 양쪽 근거 둘 이상 · 감정어를 본문에 쓰지 않음. */
+export function moodPlanErrors(plan, text, n) {
+  const e = []
+  if (!plan) return ['mood_plan 없음']
+  const before = String(plan.before ?? '').trim().toLowerCase()
+  const after = String(plan.after ?? '').trim().toLowerCase()
+  if (!before || !after || before === after) e.push('앞뒤 감정이 달라야 한다')
+  const words = new Set((String(text).toLowerCase().match(/[a-z]+/g) ?? []))
+  for (const w of [before, after]) if (w && words.has(w)) e.push(`감정어 「${w}」 가 본문에 그대로 나온다`)
+  const t = plan.turn_sentence
+  if (!Number.isInteger(t) || t < 2 || t > n - 1) e.push('전환 문장은 2..n-1')
+  const ok = (a) => Array.isArray(a) && a.length >= 2 && a.every((x) => Number.isInteger(x) && x >= 1 && x <= n)
+  if (!ok(plan.before_evidence) || !ok(plan.after_evidence)) e.push('앞 · 뒤 근거 문장 둘 이상씩')
+  else if (Number.isInteger(t) && (plan.before_evidence.some((x) => x > t) || plan.after_evidence.some((x) => x < t))) e.push('근거 문장이 전환 앞뒤에 맞지 않는다')
+  return e
+}
+
+export const PURPOSES = Object.freeze(['request', 'apology', 'notice', 'complaint', 'suggestion', 'thanks', 'invitation', 'inquiry', 'confirmation', 'encouragement'])
+/** 목적 설계 — 닫힌 목적 · 목적 문장은 끝이 아님 · 배경 문장이 목적 문장보다 앞. */
+export function purposePlanErrors(plan, n) {
+  const e = []
+  if (!plan) return ['purpose_plan 없음']
+  if (!PURPOSES.includes(plan.purpose)) e.push('목적이 닫힌 값 밖')
+  const p = plan.purpose_sentence
+  if (!Number.isInteger(p) || p < 2 || p >= n) e.push('목적 문장은 2..n-1(끝 문장 금지)')
+  const b = plan.background_sentences
+  if (!Array.isArray(b) || !b.length || b.some((x) => !Number.isInteger(x) || x >= p)) e.push('배경 문장은 목적 문장 앞에')
+  return e
+}
+
 /** 한 편의 주문 꼴 검사 — 낱말 수 · 문장 수 · 단서가 블록 첫 문장 안에 있는가(옛 e8 규칙 · 첫머리일 필요 없음) · 순서 설계. */
 export function articleErrors(article, slot) {
   const e = []
@@ -154,7 +218,10 @@ export function articleErrors(article, slot) {
   const [lo, hi] = slot.bounds.words
   if (w < lo || w > hi) e.push(`낱말 ${w} — ${lo}..${hi} 밖`)
   const sents = splitSentences(article.text)
-  if (sents.length !== slot.bounds.sentences) e.push(`문장 ${sents.length} — ${slot.bounds.sentences} 이어야`)
+  const sb = slot.bounds.sentences
+  if (Array.isArray(sb) ? sents.length < sb[0] || sents.length > sb[1] : sents.length !== sb) e.push(`문장 ${sents.length} — ${Array.isArray(sb) ? sb.join('..') : sb} 이어야`)
+  if (slot.target_type === 'mood') e.push(...moodPlanErrors(article.mood_plan, article.text, sents.length))
+  if (slot.target_type === 'purpose') e.push(...purposePlanErrors(article.purpose_plan, sents.length))
   if (slot.target_type === 'insertion') e.push(...insertPlanErrors(article.insert_plan, slot.assigned_answer, sents))
   if (slot.target_type === 'order') {
     e.push(...orderPlanErrors(article.order_plan, slot.assigned_answer))
