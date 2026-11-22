@@ -76,7 +76,7 @@ export function ContrastPanel({
   sentenceCount = 0,
   onPaper = false,
 }: {
-  /** 지문이 열려 있어 정답 근거 · 끌린 구절을 지문 위에 그린다(3차 ⑦) — 자리 띠를 빼고, 선지를 누르면 지문의 그 자리가 깜빡인다 */
+  /** 지문 위에 정답 근거 · 끌린 구절을 그린다(3차 ⑦) — 자리 띠를 빼고, 카드를 누르면 지문의 그 자리가 깜빡인다 */
   onPaper?: boolean
   /** CSAT_ANALYSIS_V2 — 내 선택 ↔ 정답 한눈 견줌 · 많이 고른 선지도 접음 · 근거 자리 띠 */
   v2?: boolean
@@ -94,6 +94,8 @@ export function ContrastPanel({
   foldedOpen: boolean
   onFoldedOpen: (open: boolean) => void
 }) {
+  // 4차 ⑤ — 좁은 화면에서 정답 카드는 「정답인 까닭 보기」 한 줄로 접힌다(넓은 화면은 CSS 가 늘 편다)
+  const [answerOpen, setAnswerOpen] = useState(false)
   const answerNo = order.open.find((b) => b.kind === 'answer' || b.kind === 'evidence')?.n ?? null
   const blockOf = (n: number) => blocks.find((x) => x.key === (n === answerNo ? 'analysis:answer' : `analysis:reject:${n}`)) ?? null
   const sentencesOf = (n: number) => placements.find((p) => p.id === (n === answerNo ? 'answer' : `reject:${n}`))?.sentences ?? []
@@ -174,12 +176,27 @@ export function ContrastPanel({
     const side = (n: number, role: 'mine' | 'answer') => {
       const can = sentencesOf(n).length > 0
       const on = picked === n
+      // 4차 ② — 카드 자체가 지문의 그 자리를 비춘다(따로 단추 없음). 머리 단추가 키보드 진입점, 카드 빈 곳 클릭도 같은 동작.
+      //   안쪽 「자세히」 등 단추를 누른 것은 비추기로 치지 않는다
+      const show = () => { if (can) onPick(n) }
+      const folded = role === 'answer' && mine != null && !answerOpen
       return (
-        <article className={styles.versusSide} data-role={role} data-live={on} data-testid={`contrast-${role}-${n}`}>
+        <article className={styles.versusSide} data-role={role} data-live={on} data-can={can} data-folded={folded || undefined} data-testid={`contrast-${role}-${n}`}
+          onClick={(e) => { if (!(e.target as HTMLElement).closest('button, a')) show() }}>
           <h3 className={styles.contrastHead}>
-            <span>{role === 'mine' ? '내가 고른 선지' : '정답 선지'}</span>
-            <b>{CIRCLED[n]}</b>
+            <button type="button" className={gistStyles.cardHead} disabled={!can} aria-pressed={on} onClick={show} data-testid={`contrast-pick-${n}`}
+              aria-label={`${role === 'mine' ? '내가 고른 선지' : '정답 선지'} ${CIRCLED[n]} — ${can ? '지문에서 이 자리 보기' : '지문에서 자리를 찾지 못한 선지'}`}>
+              <span>{role === 'mine' ? '내가 고른 선지' : '정답 선지'}</span>
+              <b>{CIRCLED[n]}</b>
+              <span className={gistStyles.cardTag} aria-hidden>{role === 'mine' ? '빨간 점선 · 끌린 자리' : '초록 밑줄 · 근거'}</span>
+            </button>
           </h3>
+          {role === 'answer' && mine != null ? (
+            <button type="button" className={gistStyles.unfold} aria-expanded={answerOpen} onClick={() => setAnswerOpen(!answerOpen)} data-testid="contrast-answer-unfold">
+              {answerOpen ? '정답인 까닭 접기' : '정답인 까닭 보기'}
+            </button>
+          ) : null}
+          <div className={gistStyles.sideBody}>
           {role === 'mine' ? (
             <>
               {/* ⑮ 끌린 까닭이 없는 유형(어휘 · 어법 등)이나 자료가 빠진 칸은 빈 칸을 보이지 않는다 */}
@@ -189,20 +206,13 @@ export function ContrastPanel({
           ) : (
             <Gist label="정답인 까닭" text={answerText ? plain(answerText) : '이 문항은 정답 근거 설명이 아직 없어요.'} part="answer" />
           )}
-          {onPaper ? (
-            <button type="button" className={styles.contrastPick} disabled={!can} onClick={() => onPick(n)} data-testid={`contrast-pick-${n}`}>
-              {!can ? '지문에서 자리를 찾지 못한 선지예요' : '지문에서 이 자리 보기'}
-            </button>
-          ) : (
-            <button type="button" className={styles.contrastPick} aria-pressed={on} disabled={!can} onClick={() => onPick(on ? null : n)} data-testid={`contrast-pick-${n}`}>
-              {!can ? '지문에서 자리를 찾지 못한 선지예요' : on ? '왼쪽에 비추는 중 — 끄기' : '왼쪽에서 이 선지의 자리 보기'}
-            </button>
-          )}
+          </div>
+          {!can ? <p className={styles.contrastWhere}>지문에서 자리를 찾지 못한 선지예요</p> : null}
         </article>
       )
     }
     return (
-      <div className={styles.contrast} data-testid="contrast-panel" data-v2="true" data-case={outcome ? (outcome.isCorrect ? 'correct' : 'wrong') : 'skipped'}>
+      <div className={`${styles.contrast} ${gistStyles.roomForNext}`} data-testid="contrast-panel" data-v2="true" data-case={outcome ? (outcome.isCorrect ? 'correct' : 'wrong') : 'skipped'}>
         {sentenceCount > 0 && !onPaper ? (
           <figure className={styles.evidenceStrip} data-testid="contrast-strip">
             <ol aria-label="지문의 문장 자리">

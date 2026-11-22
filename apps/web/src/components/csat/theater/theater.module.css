@@ -734,6 +734,7 @@
 .itemActions { padding: 8px 12px 10px; border-top: 1px solid var(--bd); background: var(--bg2); }
 .itemActions .resumeNote { padding: 0 0 6px; }
 .itemActionRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.itemActionRow[hidden], .frameHead[hidden], .frameCrumb[hidden], .toolBtn[hidden] { display: none; }
 .itemActionRow :is(button, a, span) {
   display: inline-flex; align-items: center; min-height: var(--csat-workspace-target); padding: 0 12px;
   border: 1px solid var(--bd); border-radius: 8px; background: var(--bg); font-size: 12px; color: var(--t1);

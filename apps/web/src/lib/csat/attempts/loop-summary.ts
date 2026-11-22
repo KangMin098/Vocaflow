@@ -49,7 +49,7 @@ export interface LoopSummary {
 
 const trimLine = (t: string) => {
   const s = t.replace(/\*\*(.+?)\*\*/g, '$1').trim()
-  return s.length > 90 ? `${s.slice(0, 89)}…` : s
+  return s
 }
 
 export function loopSummary(i: LoopSummaryInput): LoopSummary {

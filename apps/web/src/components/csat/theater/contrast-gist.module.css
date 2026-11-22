@@ -6,3 +6,19 @@
 .more:hover { color: var(--t1); }
 .more:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; border-radius: var(--r-lg); }
 .rest { margin: 0; color: var(--t2); }
+/* 4차 ② — 카드 머리 단추 = 지문의 그 자리 비추기(카드 테 색 = 지문 밑줄 색) */
+.cardHead { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cardHead:disabled { cursor: default; }
+.cardHead:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; border-radius: var(--r-lg); }
+.cardTag { font-size: 0.75rem; font-weight: 400; color: var(--t2); text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+[data-role='mine'] .cardTag { text-decoration-style: dotted; text-decoration-color: var(--error-ink); }
+[data-role='answer'] .cardTag { text-decoration-style: solid; text-decoration-color: var(--success-ink); }
+/* 4차 ⑤ — 넓은 화면에서는 접기 줄이 없다 */
+.unfold { display: none; }
+@media (max-width: 640px) {
+  .unfold { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-1); font-size: 0.8125rem; color: var(--t1); text-decoration: underline; text-underline-offset: 3px; }
+  .unfold:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; border-radius: var(--r-lg); }
+  [data-folded] > .sideBody { display: none; }
+  /* 화면 아래 붙박이 「다음」 줄이 마지막 카드를 가리지 않게 */
+  .roomForNext { padding-bottom: calc(44px + var(--s-10)); }
+}
