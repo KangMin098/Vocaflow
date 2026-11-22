@@ -112,11 +112,7 @@ export function PaperResizer({ bodyRef }: { bodyRef: RefObject<HTMLDivElement | 
           choose(to, true)
         }}
       />
-      {clamped ? (
-        <p className={styles.paperClamp} role="status" data-testid="paper-clamped">
-          창 폭에 맞춰 원문 열을 줄여 보여요 · 넓히면 고른 폭으로 돌아가요
-        </p>
-      ) : null}
+      {/* 줄여 보임은 손잡이의 aria-valuetext · data-clamped 로만 알린다 — 화면 띠 문구는 내부 설명이라 뺐다(2차 ⑤) */}
     </>
   )
 }

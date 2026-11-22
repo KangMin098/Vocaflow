@@ -828,7 +828,6 @@
 .noteEvidence .back { align-self: flex-start; }
 
 @media (prefers-reduced-motion: reduce) { .dockTip { transition: none; } }
-.paperClamp { padding: 6px 16px; border-bottom: 1px solid var(--bd); background: var(--p-light); font-size: 11.5px; color: var(--t2); }
 /* 작업공간 조작 영역 보강 — 링크 · 원문 다시 놓기 · 문제지 링크 · 폭 손잡이(시각 선은 2px, 잡는 자리는 44px) */
 .crumbs .back { min-width: var(--csat-workspace-target); justify-content: center; }
 .paperAgain { min-height: var(--csat-workspace-target); }
@@ -1052,4 +1051,20 @@
 .loopRail li[data-state='now'] { animation: b7Fade var(--dur-normal) var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   .done, .feedback[data-correct='true'], .feedback[data-correct='false'] { animation: b7Fade var(--dur-normal) var(--ease) both; }
+}
+
+/* ── 2차 ①④(CSAT_ANALYSIS_V2) — 한 바퀴 뒤 머리 탭 · 390 폭 순서(단계 먼저 · 지문 접기 · 도구는 「더 보기」) ── */
+.afterLoopNav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bd); }
+.moreBtn, .paperFold { display: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--bd); border-radius: 9px; background: var(--bg); font-size: 12.5px; color: var(--t1); word-break: keep-all; }
+.moreBtn:focus-visible, .paperFold:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .workspace[data-v2='on'] .bar { flex-wrap: wrap; }
+  .workspace[data-v2='on'] .moreBtn { display: inline-flex; margin-left: auto; }
+  .workspace[data-v2='on'] .barRight { flex-basis: 100%; margin-left: 0; }
+  .workspace[data-v2='on'] .barRight[data-more='closed'] { display: none; }
+  .workspace[data-v2='on'] .body { display: flex; flex-direction: column; }
+  .workspace[data-v2='on'] .main { order: -1; }
+  .workspace[data-v2='on'] .paperFold { display: inline-flex; margin: 8px 16px; align-self: flex-start; }
+  .workspace[data-v2='on'][data-paper='closed'] .stream,
+  .workspace[data-v2='on'][data-paper='closed'] .itemActions { display: none; }
 }
