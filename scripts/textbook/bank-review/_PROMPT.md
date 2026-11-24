@@ -8,9 +8,19 @@
 | 역할 | 맡는 쪽(문항을 claude 가 만들었을 때) | 파일 |
 |---|---|---|
 | `setter` 출제자 | **codex** — 만든 쪽과 다른 모델 | 1걸음 `blind/chunk-NN.setter.blind.json`(가림판만 든 폴더) → 2걸음 `chunk-NN.setter.json` |
-| `analyst` 오답 분석가 | claude — **문항을 만든 세션이 아닌 새 세션** | `chunk-NN.analyst.json` |
+| `analyst` 오답 분석가 | 청크 model 배정 — **문항을 만든 세션이 아닌 새 세션** | `chunk-NN.analyst.json` |
 | `tutor` 강사 | codex — setter 와 **다른 세션** | `chunk-NN.tutor.json` |
 문항을 codex 가 만들었으면 둘을 바꾼다. 청크 머리의 `model` 이 맡을 모델이다 — 적재가 다르면 넣지 않는다.
+
+2026-11-23 사용자 승인에 따른 Codex 인계 회차는 `bank-review-export.mjs --codex-review`로 세 역할을 Codex에 배정한다. 각 역할은 `bank-codex-review.mjs --persona setter|analyst|tutor`가 띄우는 별도 프로세스가 실제로 읽고 판정한다. 제작·수정 세션은 검수하지 않고, 세 역할의 세션도 모두 다르다. setter의 가림 답과 공개 검수는 잠긴 같은 세션 식별자를 유지한다. 같은 Codex 제작·검수는 `codex-runs.jsonl`의 blind/open·analyst·tutor 네 성공 호출과 현재 입출력 파일 SHA-256이 모두 맞아야 한다. 검증된 증거는 문항의 현재 digest와 함께 review_summary에 남긴다. 기존 회차의 배정과 검수 기록은 변경하지 않는다. 모델은 실제 사용한 `codex`로 기록하며 `claude`로 바꿔 적지 않는다.
+
+## 단건 stdin transport (2026-11-23)
+
+`bank-codex-review.mjs --transport stdin-readonly`는 기존 K1 단건 입력을 runner가 읽어 stdin으로 고정하고, 별도 `codex exec --sandbox read-only --json -`를 호출한다. 모델은 파일·셸·MCP·웹 도구를 쓰지 않고 JSON 하나를 최종 응답으로 반환한다. blind에는 가림판만 전달하고 공개 역할에는 이 명세와 자기 역할 입력만 전달한다. 모델·인증·보호 설정은 바꾸지 않는다. 기본 file transport와 기존 회차는 유지한다.
+
+runner는 현재 manifest/digest·maker/reviser 배제·역할별 세션·잠긴 blind 답을 확인하고, 실제 native 세션/완료 이벤트와 변경 불가 필드·한국어 판정·입력 SHA를 검증한 뒤에만 canonical `.out.json`을 새로 쓴다. exit0이어도 결과가 없거나 도구를 호출하거나 판이 바뀌면 실패다. `native-stdin/<역할-단계-UUID>/`에 prompt·stdout·stderr·receipt를 보존하고 실제 입출력/영수증 SHA를 `codex-runs.jsonl`에 기록한다. 테스트용 fixture는 실제 K1 증거가 아니다.
+
+실행은 기존 승인 조율이 맡는다. blind 성공 → `bank-review-reveal.mjs` → 같은 잠긴 논리 세션의 setter open, 서로 다른 analyst/tutor의 총 네 성공 호출을 유지한다. 실패 자료를 덮거나 재출제하지 않는다. 검수 import/sync 전에는 admitted·권수에 산입하지 않는다. 실제 read-only CLI 성공은 별도 실행 증거로만 확인한다.
 
 ## 출제자 — 두 걸음
 1. **가림판**: 지문 · 발문 · 선지만 있다. 풀어서 문항마다 `blind_answer`(1~5)를 적고, 파일 머리에 `reviewer_model` · `reviewer_session` 을 적어 `blind/chunk-NN.setter.blind.out.json` 으로 저장한다. 이 걸음은 `blind/` 폴더 안에서만 일한다 — 그 폴더 밖의 파일을 열지 않는다.
@@ -81,7 +91,7 @@
 
 ## 적재가 거르는 것(넣지 않고 사유를 찍는다)
 정의 밖 역할 · 판정 / 모델 · 세션이 빔 / 만든 세션 · 문항을 고친 세션 / 맡을 모델과 다른 모델 / checked 없는 pass / 지적문 · 확인 기록에 한글 0자 / 판이 내보낸 판과 다름 /
-출제자: 가림 답 없음 · 만든 쪽과 같은 모델 · 잠긴 가림 답 · 세션과 다름 / 한 문항에서 두 역할의 세션이 같음.
+출제자: 가림 답 없음 · 만든 쪽과 같은 모델(위 Codex 실행 증거 예외 외) · 잠긴 가림 답 · 세션과 다름 / 한 문항에서 두 역할의 세션이 같음.
 
 ## 그다음
 `bank-review-import.mjs --run <id> --commit` → `bank-item-sync.mjs --run <id> --commit`(상태 판정 · 선지만 풀이는 진단 기록) → `bank-compose.mjs`.

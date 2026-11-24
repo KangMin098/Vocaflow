@@ -20,22 +20,24 @@
 // 실행: pnpm dlx tsx scripts/textbook/bank-codex-review.mjs --run <id> --chunk 01 --persona setter|tutor|passage [--step blind|open] [--session <이름>] [--execute]
 //   setter 는 두 걸음: --step blind(blind/chunk-NN.setter.blind.json → .out.json) → bank-review-reveal.mjs → --step open(→ chunk-NN.setter.out.json)
 //   codex 실행 파일: 환경 변수 CODEX_BIN(없으면 PATH 의 `codex` — Windows 의 npm 전역 설치는 .cmd 라 실제 codex.exe 경로를 준다).
-//   stdin 은 닫아 둔다(대기 멈춤 방지).
+//   기본 file transport는 stdin을 닫는다. --transport stdin-readonly는 단건 입력/명세를 stdin으로 넘기고 runner만 결과를 저장한다.
 
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { createHash } from 'node:crypto'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { arg, brokenReviewItems, flag, readJson, requireRunId } from './_bank.mjs'
+import { executeStdinReview, preflightStdin, stdinPrompt } from './_codex-stdin.mjs'
 
 const RUN = requireRunId()
 const CHUNK = String(arg('chunk') ?? '').padStart(2, '0')
 const PERSONA = arg('persona')
 const STEP = arg('step') ?? 'blind'
-if (!/^\d{2}$/.test(CHUNK) || !['setter', 'tutor', 'passage'].includes(PERSONA)) {
-  console.error('--chunk NN · --persona setter|tutor|passage 가 필요하다(analyst 는 claude 쪽)')
+if (!/^\d{2}$/.test(CHUNK) || !['setter', 'analyst', 'tutor', 'passage'].includes(PERSONA)) {
+  console.error('--chunk NN · --persona setter|analyst|tutor|passage 가 필요하다')
   process.exit(2)
 }
 const PASSAGE = PERSONA === 'passage'
@@ -47,15 +49,39 @@ const input = PASSAGE
   ? path.join(DIR, 'blind', `chunk-${CHUNK}.setter.blind.json`)
   : path.join(DIR, PERSONA === 'setter' ? `chunk-${CHUNK}.setter.json` : `chunk-${CHUNK}.${PERSONA}.json`)
 const output = input.replace(/\.json$/, '.out.json')
+const transport = arg('transport') ?? 'file'
+if (!['file', 'stdin-readonly'].includes(transport) || (transport === 'stdin-readonly' && PASSAGE)) {
+  console.error('--transport file|stdin-readonly (stdin은 단건 은행 K1 전용)')
+  process.exit(2)
+}
 if (!fs.existsSync(input)) {
   console.error(`청크가 없다: ${path.relative(process.cwd(), input)}`)
   process.exit(1)
+}
+if (PERSONA === 'analyst' && readJson(input).model !== 'codex') {
+  console.error('analyst 가 Codex에 배정된 청크만 실행한다(--codex-review 로 새로 내보낸 회차).')
+  process.exit(2)
 }
 if (fs.existsSync(output)) {
   console.error(`이미 채워졌다: ${path.relative(process.cwd(), output)} — 덮지 않는다`)
   process.exit(1)
 }
 const session = arg('session') ?? `codex-${PERSONA}-${CHUNK}-${randomUUID().slice(0, 8)}` // 출제자 2걸음은 1걸음의 세션 이름을 --session 으로 넘긴다
+if (transport === 'stdin-readonly') {
+  const specification = BLIND ? '' : fs.readFileSync(new URL('./bank-review/_PROMPT.md', import.meta.url), 'utf8')
+  const options = { run: RUN, chunk: CHUNK, persona: PERSONA, step: PERSONA === 'setter' ? STEP : null, session, specification }
+  const data = readJson(input)
+  preflightStdin({ input: data, manifest: readJson(path.join(DIR, 'manifest.json')), ...options })
+  if (!flag('execute')) {
+    console.log(`stdin-readonly 미리보기 · ${RUN}/${CHUNK}/${PERSONA} · 세션 ${session} · 실제 호출 0`)
+    console.log(stdinPrompt(data, options))
+    process.exit(0)
+  }
+  const result = executeStdinReview({ bin: process.env.CODEX_BIN || 'codex', dir: DIR, inputFile: input, outputFile: output, ...options })
+  console.log(`stdin-readonly 종료 ${result.exit} · native 세션 ${result.nativeSession ?? '없음'} · 출력 SHA ${result.outputHash ?? '없음'} · 영수증 ${result.receipt}`)
+  if (result.error) console.error(result.error)
+  process.exit(result.exit)
+}
 // 가림 걸음은 blind/ 가 작업 폴더다 — 파일 이름만 말한다. 그 밖의 걸음은 저장소 루트에서 돈다.
 const cwd = BLIND ? path.dirname(input) : process.cwd()
 const rel = (p) => path.relative(cwd, p)
@@ -96,9 +122,14 @@ if (!flag('execute')) {
   process.exit(0)
 }
 const t0 = Date.now()
+const inputSha256 = createHash('sha256').update(fs.readFileSync(input)).digest('hex')
 const r = spawnSync(cmd[0], cmd.slice(1), { stdio: ['ignore', 'inherit', 'inherit'], cwd })
 let broken = []
 let exit = r.status ?? 1
+if (exit === 0 && !fs.existsSync(output)) {
+  console.error('CLI exit0이지만 출력이 없다 — 실패로 기록한다.')
+  exit = 3
+}
 if (exit === 0 && (!BLIND || PASSAGE) && fs.existsSync(output)) {
   try {
     // 지문 관문: 확인 기록에 한글이 한 자도 없으면 깨진 출력이다(지적문 규칙과 같다).
@@ -116,7 +147,7 @@ if (exit === 0 && (!BLIND || PASSAGE) && fs.existsSync(output)) {
 }
 fs.appendFileSync(
   path.join(DIR, 'codex-runs.jsonl'),
-  JSON.stringify({ at: new Date().toISOString(), run: RUN, chunk: CHUNK, persona: PERSONA, step: PERSONA === 'setter' ? STEP : null, ...(PASSAGE ? { gate: 'passage' } : {}), session, exit, seconds: Math.round((Date.now() - t0) / 1000), broken: broken.length }) + '\n',
+  JSON.stringify({ at: new Date().toISOString(), run: RUN, chunk: CHUNK, persona: PERSONA, step: PERSONA === 'setter' ? STEP : null, ...(PASSAGE ? { gate: 'passage' } : {}), session, exit, input_sha256: inputSha256, output_sha256: fs.existsSync(output) ? createHash('sha256').update(fs.readFileSync(output)).digest('hex') : null, seconds: Math.round((Date.now() - t0) / 1000), broken: broken.length }) + '\n',
 )
 console.log(`codex 종료 ${exit} · 출력 ${fs.existsSync(output) ? '있음' : '없음'}`)
 process.exit(exit)

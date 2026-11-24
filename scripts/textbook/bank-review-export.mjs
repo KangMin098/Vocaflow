@@ -18,7 +18,7 @@
 //   --changed-only: **지금 판의 판정이 하나도 없는 문항만**(고친 문항 · 아직 안 본 문항). 고치지 못해 held 로 남은 문항을 또 검수받지 않게(revise 는 한 번).
 // 재실행 안전: 읽기만 한다. 앞 회차의 파일은 지우지 않고 `round-NN/` 으로 옮긴다 · 실행 기록(codex-runs.jsonl)은 폴더에 그대로 남는다.
 //
-// 실행: pnpm dlx tsx scripts/textbook/bank-review-export.mjs --run <id> [--size 8] [--changed-only] [--only-articles <글 id JSON>] [--states <상태,…>] [--dir <폴더>]
+// 실행: pnpm dlx tsx scripts/textbook/bank-review-export.mjs --run <id> [--codex-review] [--size 8] [--changed-only] [--only-articles <글 id JSON>] [--states <상태,…>] [--dir <폴더>]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -56,6 +56,8 @@ if (CHANGED_ONLY) {
   }
 }
 
+// 명시적 Codex 인계 모드만 전 역할 Codex에 배정한다. 기존 manifest·회차의 배정은 바꾸지 않는다.
+const CODEX_REVIEW = flag('codex-review')
 const other = (m) => (String(m).toLowerCase() === 'claude' ? 'codex' : 'claude')
 const tasks = []
 let already = 0
@@ -79,7 +81,7 @@ for (const b of bank) {
     reviewed_digest: reviewDigest(r.payload, r.answer_key),
     maker,
     revisers: (b.review_summary?.revisions ?? []).map((v) => v.session).filter(Boolean),
-    assign: { setter: other(maker.model), analyst: maker.model, tutor: other(maker.model) },
+    assign: CODEX_REVIEW ? { setter: 'codex', analyst: 'codex', tutor: 'codex' } : { setter: other(maker.model), analyst: maker.model, tutor: other(maker.model) },
     payload: r.payload,
     answer_key: r.answer_key,
   })
