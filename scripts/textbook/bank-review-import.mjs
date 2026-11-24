@@ -15,6 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { arg, flag, gate, readJson, requireRunId, serviceDb } from './_bank.mjs'
+import { codexExecutionProof } from './_codex-execution.mjs'
 
 const RUN = requireRunId()
 const DIR = path.resolve(arg('dir') ?? `scripts/textbook/bank-review/${RUN}`)
@@ -57,7 +58,7 @@ for (const f of fs.readdirSync(DIR).filter((f) => /^chunk-\d+\.(setter|analyst|t
       blind_answer: persona === 'setter' ? Number(it.blind_answer) : null,
       reviewed_digest: it.reviewed_digest ?? null,
     }
-    const why = gate.rejectBankReviewRow(row, meta.maker)
+    const why = gate.rejectBankReviewRow(row, meta.maker, String(meta.maker.model).toLowerCase() === 'codex' ? codexExecutionProof(DIR, RUN, it.id, meta.reviewed_digest) : null)
     if (why) {
       skipped.push(`${it.id}/${persona}: ${why}`)
       continue

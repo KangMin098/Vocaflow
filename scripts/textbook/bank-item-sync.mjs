@@ -22,6 +22,7 @@ import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { arg, flag, gate, readJson, requireRunId, reviewDigest, selectIn, serviceDb } from './_bank.mjs'
+import { codexExecutionProof } from './_codex-execution.mjs'
 
 const LEDGER = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '../../packages/library-pipeline/src/textbook/ledger-line.ts')).href)
 
@@ -84,6 +85,7 @@ for (const b of bank) {
   }
   const answerNo = Number(['insert', 'vocab_choice', 'grammar_choice', 'irrelevant'].includes(itemTypes.get(b.item_id)) ? it.answer_key?.position : it.answer_key?.answer) || null
   const digestNow = reviewDigest(it.payload, it.answer_key)
+  const codexExecution = String(b.maker_model).toLowerCase() === 'codex' ? codexExecutionProof(DIR, RUN, b.item_id, digestNow) ?? b.review_summary?.codex_execution ?? null : null
   // 앞서 쌓인 기록 + 파일 기록(같은 차례 · 판 · 세션은 파일 쪽이 덮는다)
   const ooKey = (r) => `${r.pass}|${r.digest}|${r.reviewer_session}`
   const ooMerged = new Map([...(b.review_summary?.options_only ?? []), ...(ooFiles.get(b.item_id) ?? [])].map((r) => [ooKey(r), r]))
@@ -101,6 +103,7 @@ for (const b of bank) {
     // 가림 답과 견줄 정답: 선지형은 answer, 문장 넣기 · 어휘(S47)는 position(1~5).
     answer: answerNo,
     currentDigest: digestNow,
+    codexExecution,
     reviews: reviews.filter((r) => r.item_id === b.item_id),
   })
   tally[j.state] = (tally[j.state] ?? 0) + 1
@@ -109,6 +112,7 @@ for (const b of bank) {
     conditions: j.conditions,
     reasons: j.reasons,
     source_check: sourceCheck,
+    ...(codexExecution ? { codex_execution: codexExecution } : {}),
     ...(ooRecords.length ? { options_only: ooRecords, options_only_judgement: oo } : {}),
     reviews: reviews.filter((r) => r.item_id === b.item_id).map((r) => ({ id: r.id, persona: r.persona, verdict: r.verdict, model: r.reviewer_model, session: r.reviewer_session, blind_answer: r.blind_answer })),
   }

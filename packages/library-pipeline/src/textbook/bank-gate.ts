@@ -5,7 +5,7 @@
 //
 // K1 — 한 문항이 은행에 들어가는 조건 일곱(F1 §3 K1):
 //   ① 원글 원천 적격 ② 원글이 자체 작성 ③ 형식 관문(checkDrainItem) ④ 만든 쪽(모델 · 세션) 기록
-//   ⑤ 세 역할 통과 · 지금 판 ⑥ 출제자는 만든 쪽과 다른 모델 · 가림 답 = 정답 ⑦ 세 역할이 서로 다른 세션
+//   ⑤ 세 역할 통과 · 지금 판 ⑥ 다른 모델(또는 2026-11-23 승인 Codex 독립 세션) · 가림 답 = 정답 ⑦ 세 역할이 서로 다른 세션
 //   (그리고 만든 세션은 검수하지 않는다 — ⑦ 에 함께 묶는다.)
 // K2 — 품목 엮기: admitted 문항에서 단원 × 꼭지 × 문항을 결정론으로 · 한 품목 안에 같은 글 두 번 없음.
 
@@ -40,6 +40,7 @@ export interface BankJudgeInput {
   /** 지금 문항의 검수 판(reviewDigest(payload, answer_key)). */
   currentDigest: string
   reviews: readonly BankReviewRow[]
+  codexExecution?: CodexExecutionProof | null
   /** K1 선지만 풀이 관문. 없으면 보지 않는다(면제 유형). required 면 두 차례 기록이 다 있어야 admitted. */
   optionsOnly?: { solved: boolean; complete: boolean; required: boolean } | null
 }
@@ -52,6 +53,26 @@ export interface BankJudgement {
 }
 
 const norm = (s: unknown) => String(s ?? '').trim().toLowerCase()
+
+export interface CodexExecutionProof {
+  digest: string
+  sessions: Record<BankPersona, string>
+  outputs: Record<BankPersona | 'blind', string>
+}
+
+export function codexExecutionMatches(proof: CodexExecutionProof | null | undefined, digest: string, reviews: readonly BankReviewRow[]): boolean {
+  return !!proof && proof.digest === digest &&
+    ['blind', ...BANK_PERSONAS].every(p => /^[0-9a-f]{64}$/.test(proof.outputs?.[p as keyof CodexExecutionProof['outputs']] ?? '')) &&
+    BANK_PERSONAS.every(p => !!norm(proof.sessions?.[p]) && reviews.some(r => r.persona === p && norm(r.reviewer_model) === 'codex' && r.reviewed_digest === digest && r.reviewer_session === proof.sessions[p])) &&
+    new Set(BANK_PERSONAS.map(p => norm(proof.sessions[p]))).size === 3
+}
+
+/** 2026-11-23 사용자 승인: Codex 제작·검수는 별도 프로세스/세션으로 한다. 다른 모델의 기존 계약은 유지한다. */
+function independentSetterModel(model: unknown, makerModel: unknown, codexExecution = false): boolean {
+  const reviewer = norm(model)
+  const maker = norm(makerModel)
+  return Boolean(reviewer && maker) && (reviewer !== maker || (maker === 'codex' && codexExecution))
+}
 
 /**
  * 검수 기록을 은행 상태로 옮긴다.
@@ -84,7 +105,8 @@ export function judgeBankItem(input: BankJudgeInput): BankJudgement {
       return r.verdict === 'pass' && Array.isArray(r.checked) && r.checked.some((x) => String(x).trim())
     })
   const blindOk = setter != null && input.answer != null && Number(setter.blind_answer) === Number(input.answer)
-  const c6 = setter != null && Boolean(norm(setter.reviewer_model)) && norm(setter.reviewer_model) !== makerModel && blindOk
+  const executionVerified = codexExecutionMatches(input.codexExecution, input.currentDigest, current)
+  const c6 = setter != null && independentSetterModel(setter.reviewer_model, makerModel, executionVerified) && blindOk
   const sessions = BANK_PERSONAS.map((p) => norm(byPersona.get(p)?.reviewer_session))
   const models = BANK_PERSONAS.map((p) => norm(byPersona.get(p)?.reviewer_model))
   const c7 =
@@ -101,7 +123,7 @@ export function judgeBankItem(input: BankJudgeInput): BankJudgement {
   if (!allThree) reasons.push(`reviews_missing:${BANK_PERSONAS.filter((p) => !byPersona.has(p)).join(',')}`)
   else if (!c5) reasons.push('reviews_not_all_pass')
   if (setter && !blindOk) reasons.push('blind_answer_mismatch')
-  if (setter && norm(setter.reviewer_model) === makerModel) reasons.push('setter_same_model_as_maker')
+  if (setter && !independentSetterModel(setter.reviewer_model, makerModel, executionVerified)) reasons.push('setter_same_model_as_maker')
   if (allThree && !c7) reasons.push('reviewer_sessions_not_independent')
   const stale = input.reviews.length - current.length
   if (stale > 0) reasons.push(`stale_or_unknown_reviews:${stale}`)
@@ -131,7 +153,7 @@ export function reviewTextBroken(row: Pick<BankReviewRow, 'checked' | 'findings'
 }
 
 /** 적재 때 한 판정 행을 거른다(빈 값을 넣지 않는다). 거르면 사유, 받으면 null. */
-export function rejectBankReviewRow(row: BankReviewRow, maker: { model?: string | null; session?: string | null }): string | null {
+export function rejectBankReviewRow(row: BankReviewRow, maker: { model?: string | null; session?: string | null }, codexExecution?: CodexExecutionProof | null): string | null {
   if (!(BANK_PERSONAS as readonly string[]).includes(row.persona)) return `persona_unknown:${row.persona || '빈 값'}`
   if (!(BANK_VERDICTS as readonly string[]).includes(row.verdict)) return `verdict_unknown:${row.verdict || '빈 값'}`
   if (!norm(row.reviewer_model)) return 'reviewer_model_missing'
@@ -141,7 +163,9 @@ export function rejectBankReviewRow(row: BankReviewRow, maker: { model?: string 
     return 'pass_without_checked'
   if (reviewTextBroken(row)) return 'review_text_not_korean'
   if (row.persona === 'setter') {
-    if (norm(row.reviewer_model) === norm(maker.model)) return 'setter_same_model_as_maker'
+    const proven = codexExecution?.digest === row.reviewed_digest && codexExecution?.sessions?.setter === row.reviewer_session &&
+      /^[0-9a-f]{64}$/.test(codexExecution?.outputs?.blind ?? '') && /^[0-9a-f]{64}$/.test(codexExecution?.outputs?.setter ?? '')
+    if (!independentSetterModel(row.reviewer_model, maker.model, proven)) return 'setter_same_model_as_maker'
     const b = Number(row.blind_answer)
     if (!Number.isInteger(b) || b < 1 || b > 5) return 'setter_blind_answer_missing'
   }

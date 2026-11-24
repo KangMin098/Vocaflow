@@ -79,6 +79,22 @@ describe('judgeBankItem — 일곱 조건', () => {
     const maker = judgeBankItem(base({ reviews: [review('setter'), review('analyst', { reviewer_session: 's-make' }), review('tutor')] }))
     expect(maker.conditions[7]).toBe(false)
   })
+  it('승인된 Codex 제작은 독립 세션 셋·가림 답·현재 판을 모두 확인한다', () => {
+    const input = base({ maker: { model: 'codex', session: 's-make' }, reviews: ['setter', 'analyst', 'tutor'].map(p => review(p, { reviewer_model: 'codex' })), codexExecution: { digest: D, sessions: { setter: 's-setter', analyst: 's-analyst', tutor: 's-tutor' }, outputs: { blind: D, setter: D, analyst: D, tutor: D } } })
+    expect(judgeBankItem(input).state).toBe('admitted')
+    expect(rejectBankReviewRow(input.reviews[0], input.maker, input.codexExecution)).toBeNull()
+    expect(judgeBankItem({ ...input, codexExecution: null }).state).toBe('held')
+    expect(rejectBankReviewRow(input.reviews[0], input.maker)).toBe('setter_same_model_as_maker')
+    expect(judgeBankItem({ ...input, codexExecution: { ...input.codexExecution!, digest: D2 } }).state).toBe('held')
+    for (const persona of ['setter', 'analyst', 'tutor']) {
+      const reviews = input.reviews.map(r => r.persona === persona ? { ...r, reviewer_session: 's-make' } : r)
+      expect(judgeBankItem({ ...input, reviews }).state).toBe('held')
+      expect(rejectBankReviewRow(reviews.find(r => r.persona === persona)!, input.maker)).toBe('reviewer_is_maker_session')
+    }
+    expect(judgeBankItem({ ...input, reviews: input.reviews.map(r => ({ ...r, reviewer_session: 'same' })) }).state).toBe('held')
+    expect(judgeBankItem({ ...input, answer: 2 }).state).toBe('rejected')
+    expect(judgeBankItem({ ...input, currentDigest: D2 }).state).toBe('in_review')
+  })
   it('문항이 바뀌면(판이 다르면) 옛 판정은 세지 않는다 → in_review', () => {
     const j = judgeBankItem(base({ currentDigest: D2 }))
     expect(j.state).toBe('in_review')
