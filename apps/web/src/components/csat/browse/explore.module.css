@@ -14,7 +14,10 @@
 .intro { padding: 28px 24px; justify-content: space-between; border-bottom: 1px solid var(--bd); }
 .smallLabel { font-size: 11px; color: var(--t2, var(--csat-ink2)); }
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--t2, var(--csat-ink2)); }
-.flow li { display: inline-flex; align-items: center; gap: 12px; min-height: 24px; }
+.flow li { display: inline-flex; align-items: flex-start; gap: 6px; min-height: 24px; word-break: keep-all; }
+.flowNumber { font-variant-numeric: tabular-nums; color: var(--t3, var(--csat-muted)); }
+.flowLabel { display: flex; flex-direction: column; gap: 4px; }
+.flowLabel small { font-size: 10px; font-weight: 400; color: var(--t2, var(--csat-ink2)); }
 .flow li + li::before, .clueChain li + li::before { content: '→'; color: var(--t3, var(--csat-muted)); }
 .clue { padding: 20px; border: 1px solid var(--bd, var(--csat-line)); border-radius: 12px; background: var(--bg2, var(--csat-canvas)); word-break: keep-all; }
 .clueHeading { display: flex; flex-direction: column; gap: 5px; }

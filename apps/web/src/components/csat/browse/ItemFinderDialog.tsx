@@ -611,7 +611,7 @@ export function ItemFinderDialog({ origin, initial, initialItemId = null, initia
                       <dd>{picked.map ? '정답 근거 자리 표시 있음' : '없음'}</dd>
                     </div>
                   </dl>
-                  {tab === 'details' ? <><TypeClue typeId={picked.type_id} /><section className={f.flowSection}><h3>이 문항에서 이어갈 흐름</h3><ExploreFlow /><p>먼저 내 답과 근거를 고른 뒤 대조해요. 적용은 준비된 새 문항으로 이어져요.</p></section></> : null}
+                  {tab === 'details' ? <><TypeClue typeId={picked.type_id} /><section className={f.flowSection}><h3>이 문항에서 이어갈 흐름</h3><ExploreFlow /><p>문항·기록·자료 준비 상태에 따라 이용할 단계와 다음 행동이 달라져요.</p></section></> : null}
                   <details className={f.help}><summary><Info size={14} aria-hidden="true" />이용 안내</summary><p className={f.muted}>지문 · 선지는 이 기기의 공개 문제지에서 봐요. 여기서는 원문 · 정답 · 해설을 미리 보여 주지 않고, 여는 것만으로 학습 기록이 생기지 않아요.</p></details>
                   {blocked ? (
                     <div className={f.alert} role="alert" data-testid="item-finder-blocked" data-reason={blocked}>

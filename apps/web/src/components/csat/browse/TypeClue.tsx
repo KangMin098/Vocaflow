@@ -1,6 +1,7 @@
 // apps/web/src/components/csat/browse/TypeClue.tsx
 // 유형 교수 계약의 관계를 풀이 전 관찰 대상으로 번안한다. 문항별 정답·위치 단서는 갖지 않는다.
 import { teachingModelOf } from '@/lib/csat/teaching-contract'
+import { LOOP_STAGES } from '@/lib/csat/loop-stages'
 
 import s from './explore.module.css'
 
@@ -36,5 +37,8 @@ export function TypeClue({ typeId }: { typeId?: string | null }) {
 }
 
 export function ExploreFlow() {
-  return <ol className={s.flow} aria-label="기출 학습 흐름">{['먼저 풀기', '근거 선택', '오답과 정답 대조', '풀이 기준', '새 문항 적용'].map(label => <li key={label}>{label}</li>)}</ol>
+  return <ol className={s.flow} aria-label="기출 학습 7단계 미리보기">{LOOP_STAGES.map(({ id, label }, i) => <li key={id} data-step={id}>
+    <span className={s.flowNumber} aria-hidden="true">{i + 1}</span>
+    <span className={s.flowLabel}><span>{label}</span>{id === 'judge' ? <small>답·근거 선택</small> : null}</span>
+  </li>)}</ol>
 }

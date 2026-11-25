@@ -2,19 +2,9 @@
 //
 // 공통 7단계의 표시 모델. 채점 자격은 노출 조건이 아니며, 방문과 수행 완료를 구분한다.
 import styles from './theater.module.css'
+import { LOOP_STAGES, type LoopStage } from '@/lib/csat/loop-stages'
 
-export type LoopStage = 'judge' | 'miss' | 'contrast' | 'criterion' | 'apply' | 'recheck' | 'summary'
-
-export const LOOP_STAGES: ReadonlyArray<{ id: LoopStage; label: string }> = [
-  { id: 'judge', label: '먼저 풀기' },
-  { id: 'miss', label: '놓친 곳' },
-  { id: 'contrast', label: '오답 대조' },
-  { id: 'criterion', label: '풀이 기준' },
-  { id: 'apply', label: '새 문항 적용' },
-  { id: 'recheck', label: '재확인' },
-  // 한 바퀴의 마지막 화면(3차 ⑩) — 단계 띠 끝 뒤에 선다
-  { id: 'summary', label: '얻은 것' },
-]
+export { LOOP_STAGES, type LoopStage } from '@/lib/csat/loop-stages'
 
 export interface LoopStageInput {
   /** 판단 단계에 들어올 문항의 갈래 — practice(처음) · transfer(적용 문항) · delayed(재확인 문항) */

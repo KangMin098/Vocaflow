@@ -2,7 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 
-import { TypeClue, firstClue } from '../TypeClue'
+import { ExploreFlow, TypeClue, firstClue } from '../TypeClue'
 
 describe('풀이 전 유형별 관찰 대상', () => {
   it('중심 내용은 범위·관점, 순서는 선행 조건, 삽입은 양쪽 연결을 가르친다', () => {
@@ -21,5 +21,13 @@ describe('풀이 전 유형별 관찰 대상', () => {
   it('다른 유형은 기존 교수 계약의 관계를 사용하고, 없는 유형은 근거 추측 없이 일반 안내', () => {
     expect(firstClue('R-GRAMMAR').hint).toContain('구조')
     expect(firstClue(null).hint).toContain('발문이 요구하는 것')
+  })
+  it('진입 흐름은 본문과 같은 7단계를 안내하고 근거 선택은 먼저 풀기에 속한다', () => {
+    const html = renderToStaticMarkup(<ExploreFlow />)
+    const steps = [...html.matchAll(/<li[^>]*data-step="([^"]+)"[^>]*>(.*?)<\/li>/g)]
+    expect(steps.map(step => step[1])).toEqual(['judge', 'miss', 'contrast', 'criterion', 'apply', 'recheck', 'summary'])
+    expect(steps.map(step => step[2].replace(/<[^>]+>/g, ''))).toEqual(['1먼저 풀기답·근거 선택', '2놓친 곳', '3오답 대조', '4풀이 기준', '5새 문항 적용', '6재확인', '7얻은 것'])
+    expect(html).toContain('7단계 미리보기')
+    expect(html).not.toMatch(/aria-current|data-state="(?:now|done)"/)
   })
 })
