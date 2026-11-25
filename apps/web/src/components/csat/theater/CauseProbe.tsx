@@ -1,6 +1,5 @@
-'use client'
-
 // apps/web/src/components/csat/theater/CauseProbe.tsx
+'use client'
 //
 // **놓친 곳 따라가 보기**(S6 · S7). 틀린 판단(주로 시험 응답지에서 온 오답) 뒤, 정답을 받기 **전에** 선다 — 짧은 물음 몇 개 → 단서를 한 단계씩 받으며 선지를 다시 고른다.
 // 채점하는 시험이 아니라 분석의 사고 단계다: 점수 · 정답률 · 맞은 개수를 보이지 않는다.
@@ -14,6 +13,7 @@ import type { ProbeMiniView, ProbeView } from '@/lib/csat/cause-probe/availabili
 import { CIRCLED } from '@/lib/csat/theater'
 
 import styles from './theater.module.css'
+import learning from './analysis-learning.module.css'
 
 export interface ProbeCall {
   action: 'mini' | 'retry'
@@ -127,7 +127,7 @@ export function CauseProbe({
   const finish = () => onFinish({ skipped: miniDone === 0 && retries === 0, minis: miniDone, retries, solved: retryEnd === 'solved' })
 
   return (
-    <section className={`${styles.gate} ${styles.judgeFirst}`} aria-labelledby="cause-probe-title" data-testid="cause-probe" data-stage={mini ? 'mini' : allDone ? 'done' : 'retry'}>
+    <section className={`${styles.gate} ${styles.judgeFirst} ${learning.judge}`} aria-labelledby="cause-probe-title" data-testid="cause-probe" data-stage={mini ? 'mini' : allDone ? 'done' : 'retry'}>
       <p className={styles.gateEyebrow}>
         {fromExam ? '시험에서' : '방금'} 고른 {CIRCLED[wrongChoice]} 은 정답이 아니에요 · 대조 전에, 어디서 놓쳤는지 따라가 봐요
       </p>

@@ -65,3 +65,16 @@
 @media (prefers-reduced-motion: reduce) {
   .bar { transition: none; }
 }
+/* 기출 학습에 전용인 문항 작업면 — 기존 채점/기록은 그대로 사용한다. */
+.page { gap:20px; font-family:var(--font-admin-sans),system-ui,sans-serif; max-width:none; }
+.page :is(h1,h2,h3) { font-family:inherit; }
+.page > section { padding:20px 24px; border:1px solid var(--bd); border-radius:14px; background:var(--bg); }
+.page > section h2 { font-size:16px; margin-bottom:12px; }
+.page summary { display:flex; align-items:center; min-height:44px; font-size:13px; cursor:pointer; }
+.stageBar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:0; padding:12px; border:1px solid var(--bd); border-radius:14px; }
+.stageBar li { display:flex; align-items:center; gap:8px; font-size:11px; color:var(--t2); padding:8px; }
+.stageBar li > span { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--bd); border-radius:50%; flex:none; }
+.stageBar li[aria-current='step'] { color:var(--t1); font-weight:600; background:var(--bg2); border-radius:10px; }
+.stageBar li[aria-current='step'] > span { background:var(--t1); color:var(--bg); }
+@media(max-width:640px) { .page > section { padding:18px 16px; } .stageBar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.page > header h1 { font-size:clamp(22px,2vw,28px); font-weight:650; line-height:1.4; }

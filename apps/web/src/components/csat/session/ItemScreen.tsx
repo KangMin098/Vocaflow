@@ -9,6 +9,7 @@ import { segmentsOf } from '@/lib/csat/session/passage-model'
 import { buildDissectionPassage } from '@/lib/csat/dissection-passage'
 import { PlainPassage } from './ReflowPassage'
 import styles from './session.module.css'
+import { TypeClue } from '../browse/TypeClue'
 
 type Phase = 'scan' | 'predict1' | 'compare1' | 'predict2' | 'compare2' | 'predict3' | 'compare3' | 'blueprint' | 'formula'
 const CIRC = ['', '①', '②', '③', '④', '⑤']
@@ -70,6 +71,7 @@ function DissectionBody({ draft, onDraft, item, paper, crop, seed, seq, typeName
     <p>{paper.originalUnavailable ? '원본 문제 영역을 표시하지 못했어요. PDF를 직접 열어 확인하거나 다른 문제지를 놓아 주세요.' : paper.needsOriginal && !crop ? '밑줄·도표를 원본으로 확인하려면 문제지를 다시 놓아 주세요.' : '문장 위치를 확인하지 못했어요. 문제지 텍스트를 다시 읽어 주세요.'}</p><button className={styles.primary} onClick={onReadAgain}>문제지 다시 놓기</button>
   </section>
   return <article className={styles.item} data-testid="item-screen" data-phase={phase}>
+    <ol className={styles.stageBar} aria-label="기출 해부 단계">{(['지문 살피기','근거 예측 · 대조','오답 예측 · 대조','출제 의도','설계도','기준과 적용'] as const).map((label,i) => <li key={label} aria-current={(phase==='scan'?0:phase.endsWith('1')?1:phase.endsWith('2')?2:phase.endsWith('3')?3:phase==='blueprint'?4:5)===i ? 'step' : undefined}><span>{i+1}</span>{label}</li>)}</ol>
     {paper.needsOriginal && crop && <>
       <p className={styles.quiet}>밑줄의 전체 범위와 도표는 아래 원본에서 확인해 주세요.</p>
       {/* Local data URL; image optimization must not receive learner material. */}
@@ -83,6 +85,8 @@ function DissectionBody({ draft, onDraft, item, paper, crop, seed, seq, typeName
       <p className={styles.material} data-testid="source-context">{item.topic} <span> / </span> {item.format}</p>
     </header>
     {phase === 'scan' && <p className={styles.quiet}>훑기 · 약 30초, 서두르지 않아도 좋아요.</p>}
+    {(phase==='scan' || phase==='predict1') ? <TypeClue typeId={item.type_id}/> : null}
+    {phase==='predict1' && selection!==null ? <div className={styles.selectionRelation} role="status" data-testid="dissection-evidence-relation"><span>내 근거: {Number(selection)+1}번째 문장</span><span aria-hidden>→</span><span>이 문장이 정답 선지를 지지하는지 예측해요</span></div> : null}
     {phase !== 'blueprint' && phase !== 'formula' && <>
     <p className={styles.stem}>{paper.stem}</p>
     {phase === 'scan' ? <PlainPassage passage={paper.passage} /> : <div className={styles.passage} data-testid="passage" data-lecture-target="analysis:map">

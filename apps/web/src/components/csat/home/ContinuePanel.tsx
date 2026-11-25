@@ -6,6 +6,7 @@
 // 세 무리: 멈춘 세트 · 복습 일정 · 최근 연 문항. 모두 **한 번 누르면** 그 자리가 열린다.
 
 import Link from 'next/link'
+import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
 import { track } from '@/lib/analytics/client'
@@ -16,6 +17,7 @@ import { ATLAS_TYPES } from '@/lib/csat/trap-atlas'
 
 import type { CsatRecordState } from './useCsatRecord'
 import styles from './home.module.css'
+import system from './system-workspace.module.css'
 
 const itemLabel = (id: string) => id.replace('#', ' · ') + '번'
 const dayLabel = (t: number, now: number) => {
@@ -24,6 +26,7 @@ const dayLabel = (t: number, now: number) => {
 }
 
 export function ContinuePanel({ state, itemTypes }: { state: CsatRecordState | null; itemTypes: Record<string, string> }) {
+  const [view, setView] = useState<'resume' | 'review' | 'recent'>('resume')
   if (!state) return <p className={`${styles.section} ${styles.empty}`} aria-busy="true">기록을 확인하고 있어요…</p>
   const { record, now } = state
   const set = activeSet(record)
@@ -38,13 +41,18 @@ export function ContinuePanel({ state, itemTypes }: { state: CsatRecordState | n
 
   return (
     <div data-testid="continue-panel">
+      <div className={system.viewTabs} aria-label="이어보기 목록">
+        {([['resume','이어서'],['review','다시 볼 것'],['recent','최근 문항']] as const).map(([key,label]) => <button key={key} type="button" aria-pressed={view===key} onClick={() => setView(key)}>{label}</button>)}
+      </div>
+      {state.reason === 'server_unavailable' ? <p className={`${styles.section} ${styles.empty}`} role="status">저장된 기록을 불러오지 못해 이 기기의 기록만 보여요. <a className="underline inline-flex min-h-11 items-center" href="/csat?view=continue">다시 불러오기</a></p> : null}
+      <div hidden={view==='recent'}>
       <section className={styles.section} data-testid="continue-items">
         <h2 className={styles.sectionHead}>
-          하다 만 문항 <small>다시 볼 문항 {again.length}</small>
+          {view==='review' ? '다시 볼 문항' : '하다 만 문항'}
         </h2>
-        {halfway.length || again.length ? (
+        {(view==='review' ? again.length : halfway.length) ? (
           <ul className={styles.list}>
-            {again.map((s) => (
+            {(view==='review' ? again : []).map((s) => (
               <li key={`r-${s.id}`}>
                 <Link href={`/csat/item/${toItemSlug(s.item)}`} onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'review', from: 'home' } })}>
                   <span className={styles.grow}>
@@ -55,7 +63,7 @@ export function ContinuePanel({ state, itemTypes }: { state: CsatRecordState | n
                 </Link>
               </li>
             ))}
-            {halfway.map((s) => (
+            {(view==='resume' ? halfway : []).map((s) => (
               <li key={`h-${s.id}`}>
                 <Link href={`/csat/item/${toItemSlug(s.item)}`} onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'set', from: 'home' } })}>
                   <span className={styles.grow}>
@@ -68,9 +76,11 @@ export function ContinuePanel({ state, itemTypes }: { state: CsatRecordState | n
             ))}
           </ul>
         ) : (
-          <p className={styles.empty}>하다 만 문항이 없어요. 문항 해설을 끝까지 보면 「이 문항 마치기」가 나와요.</p>
+          <p className={styles.empty}>{view==='review' ? '다시 볼 때가 된 문항이 없어요.' : '하다 만 문항이 없어요. 문항 해설을 끝까지 보면 「이 문항 마치기」가 나와요.'}</p>
         )}
       </section>
+      </div>
+      <div hidden={view!=='resume'}>
       <section className={styles.section}>
         <h2 className={styles.sectionHead}>멈춘 세트</h2>
         {set ? (
@@ -91,7 +101,8 @@ export function ContinuePanel({ state, itemTypes }: { state: CsatRecordState | n
           <p className={styles.empty}>멈춘 세트가 없어요. 홈의 카드에서 새 3문항을 시작할 수 있어요.</p>
         )}
       </section>
-
+      </div>
+      <div hidden={view!=='review'}>
       <section className={styles.section}>
         <h2 className={styles.sectionHead}>
           복습 <small>오늘 {plan.today} · 내일 {plan.tomorrow} · 이번 주 {plan.week}</small>
@@ -119,7 +130,8 @@ export function ContinuePanel({ state, itemTypes }: { state: CsatRecordState | n
           <p className={styles.empty}>잡힌 복습이 없어요. 해부 끝에서 「헷갈려요」를 고르면 3일 뒤 다른 문항으로 다시 물어요.</p>
         )}
       </section>
-
+      </div>
+      <div hidden={view!=='recent'}>
       <section className={styles.section}>
         <h2 className={styles.sectionHead}>최근 연 문항</h2>
         {views.length ? (
@@ -140,6 +152,7 @@ export function ContinuePanel({ state, itemTypes }: { state: CsatRecordState | n
           <p className={styles.empty}>아직 연 문항이 없어요.</p>
         )}
       </section>
+      </div>
     </div>
   )
 }

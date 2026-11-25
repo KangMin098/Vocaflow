@@ -11,15 +11,16 @@ import type { Formula } from '@/lib/csat/dissect'
 import { loadSyncedDissectionRecord } from '@/lib/csat/session/store'
 
 import styles from './criteria.module.css'
+import { CriteriaTabs, JourneyHeader } from './JourneyHeader'
 
-export type CriteriaState = { status: 'loading' } | { status: 'ok'; formulas: Formula[] } | { status: 'error' }
+export type CriteriaState = { status: 'loading' } | { status: 'ok'; formulas: Formula[]; unavailable?: boolean } | { status: 'error' }
 
 export function CriteriaScreen({ typeNames }: { typeNames: Record<string, string> }) {
   const [state, setState] = useState<CriteriaState>({ status: 'loading' })
   useEffect(() => {
     let live = true
     loadSyncedDissectionRecord().then(
-      ({ record }) => { if (live) setState({ status: 'ok', formulas: record.formulas }) },
+      ({ record, reason }) => { if (live) setState({ status: 'ok', formulas: record.formulas, unavailable: reason === 'server_unavailable' }) },
       () => { if (live) setState({ status: 'error' }) },
     )
     return () => { live = false }
@@ -33,10 +34,13 @@ export function CriteriaBody({ state, typeNames }: { state: CriteriaState; typeN
   const max = groups.reduce((n, g) => Math.max(n, g.criteria.length), 0)
   return (
     <div className={styles.wrap} data-testid="criteria-screen" data-state={state.status}>
-      <h1 className={styles.heading}>내 기준{total ? <span className={styles.count} data-testid="criteria-total"> · {total}개</span> : null}</h1>
+      <JourneyHeader kind="criteria" title="담은 기준" description="내가 남긴 말과 원래 기준을 비교하고, 통하는 조건과 한계를 출처 문항에서 다시 확인해요."/>
+      <CriteriaTabs current="saved"/>
+      {total ? <p className={styles.count} data-testid="criteria-total">담은 기준 {total}개</p> : null}
       {state.status === 'loading' ? <p className={styles.lead} role="status">기록을 읽는 중이에요.</p> : null}
-      {state.status === 'error' ? <p className={`${styles.empty} break-keep`} role="alert">기록을 읽지 못했어요. 잠시 뒤 다시 열어 주세요.</p> : null}
-      {state.status === 'ok' && !groups.length ? (
+      {state.status === 'error' ? <p className={`${styles.empty} break-keep`} role="alert">기록을 읽지 못했어요. <a className={styles.link} href="/csat/criteria">다시 불러오기</a></p> : null}
+      {state.status === 'ok' && state.unavailable ? <p className={`${styles.empty} break-keep`} role="status">저장된 기준을 불러오지 못해 이 기기의 기록만 보여요. <a className={styles.link} href="/csat/criteria">다시 불러오기</a></p> : null}
+      {state.status === 'ok' && !state.unavailable && !groups.length ? (
         <div className={`${styles.empty} break-keep`} data-testid="criteria-empty">
           <p>한 바퀴의 기준 단계에서 담으면 여기 쌓여요.</p>
           <Link className={styles.link} href="/csat#csat-today">첫 문항 풀러 가기</Link>

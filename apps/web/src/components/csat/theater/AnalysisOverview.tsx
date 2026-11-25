@@ -17,6 +17,8 @@ import type { SceneId } from '@/lib/csat/inquiry/scenes'
 import type { LearnerCatalog } from '@/lib/csat/session/catalog'
 import { ItemPaper, type PaperPassage } from './ItemPaper'
 import styles from './overview.module.css'
+import { JourneyDialog } from '../home/JourneyDialog'
+import system from '../home/system-workspace.module.css'
 
 type Camera = { x: number; y: number; scale: number }
 const memory = new Map<string, { camera: Camera; selected: string | null }>()
@@ -46,6 +48,9 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
   const [comparing, setComparing] = useState(false)
   const [full, setFull] = useState(false)
   const [list, setList] = useState(false)
+  const [detailOpen, setDetailOpen] = useState(false)
+  const [detailTab, setDetailTab] = useState<'meaning' | 'connections'>('meaning')
+  useEffect(() => { if (window.matchMedia('(max-width: 760px)').matches) setList(true) }, [])
   const [activeSentence, setActiveSentence] = useState<{ start: number; end: number } | null>(null)
   const drag = useRef<{ pointer: number; x: number; y: number; camera: Camera } | null>(null)
   const graph = useMemo(() => buildOverview({ disclosed, inquiry, support, blocks, pairs, currentSlug, carry }), [disclosed, inquiry, support, blocks, pairs, currentSlug, carry])
@@ -99,7 +104,7 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live?.id, liveSource, lec?.index, lec?.following])
   const pick = (node: OverviewNode) => {
-    manual(); setActiveSentence(null)
+    manual(); setActiveSentence(null); setDetailOpen(true)
     if (comparing && chosen?.kind === 'option' && node.kind === 'option' && chosen.id !== node.id) { setSecond(node.id); setComparing(false); event('compare', 'option') }
     else { setSelected(node.id); setSecond(null); setComparing(false); event('select', node.kind) }
   }
@@ -154,8 +159,32 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
     {node.sentences.length ? <p className={styles.reference}>참조 문장 · {node.sentences.join(', ')}</p> : null}
   </>
 
+
+  const detailContent = chosen ? <div className={styles.detailContent}>          {comparing ? <p role="status">비교할 다른 선지를 골라 주세요.</p> : null}
+          <div hidden={detailTab!=='meaning'} className={compared ? styles.compareColumns : undefined}>
+            <article>{nodeDetails(chosen)}</article>{compared ? <article>{nodeDetails(compared)}</article> : null}
+          </div>
+          {ranges.length && passage ? <blockquote lang="en">{ranges.map(r => passage.slice(r.start, r.end)).join(' ')}</blockquote> : chosen.sentences.length ? <p className={styles.reference}>원문 대조가 가능한 문장만 강조합니다.</p> : null}
+          <div hidden={detailTab!=='connections'}><h3>지문 · 선지의 연결</h3>
+          {graph.edges.some(e => e.from === chosen.id || e.to === chosen.id) ? <nav className={styles.related} aria-label="선택 자료와 연결된 근거">
+            {graph.edges.filter(e => e.from === chosen.id || e.to === chosen.id).map(e => {
+              const other = graph.nodes.find(n => n.id === (e.from === chosen.id ? e.to : e.from))!
+              return <button key={e.id} type="button" onClick={() => pick(other)}><small>{e.label}</small><span>{other.label}</span><ArrowRight size={14} /></button>
+            })}
+          </nav> : null}
+
+          </div></div> : null
+  const detailActions = chosen ? <>          <div className={styles.detailActions}>
+            {chosen.kind === 'option' ? <button type="button" onClick={() => { manual(); setComparing(v => !v); setSecond(null); setDetailOpen(false) }} aria-pressed={comparing}>다른 선지와 비교</button> : null}
+            {lec && chosen.target && steps.some(s => s.targetKey === chosen.target) ? <button type="button" onClick={playHere}><Headphones size={15} /> 여기부터 듣기</button> : null}
+            <button type="button" onClick={() => { event('detail', chosen.kind); onDetail(chosen.scene) }}>상세 분석 열기<ArrowRight size={15} /></button>
+            {chosen.href ? <Link href={chosen.href}>비교 문항 열기</Link> : null}
+            {chosen.kind === 'comparison' && returnTo ? <Link href={returnTo.href} data-testid="overview-compare-return">← {returnTo.label}로 돌아가기</Link> : null}
+          </div></> : null
+  const detailTabs = <div className={system.viewTabs} aria-label="분석 자료 보기">{([['meaning','내용과 원문'],['connections','연결된 근거']] as const).map(([key,label]) => <button key={key} type="button" aria-pressed={detailTab===key} onClick={() => setDetailTab(key)}>{label}</button>)}</div>
+
   return (
-    <div ref={frame} tabIndex={-1} className={`${styles.frame} ${full ? styles.full : ''}`} data-testid="analysis-overview" role={full ? 'dialog' : undefined} aria-modal={full || undefined} aria-label={full ? '한눈에 분석 전체화면' : undefined} onKeyDown={e => {
+    <div ref={frame} tabIndex={-1} data-list={list} className={`${styles.frame} ${full ? styles.full : ''}`} data-testid="analysis-overview" role={full ? 'dialog' : undefined} aria-modal={full || undefined} aria-label={full ? '한눈에 분석 전체화면' : undefined} onKeyDown={e => {
       if (e.key === 'Escape' && full) { e.stopPropagation(); setFull(false); requestAnimationFrame(() => expandButton.current?.focus()) }
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.stopPropagation()
     }}>
@@ -177,6 +206,7 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
           {lec ? <button type="button" onClick={playHere}><Play size={15} fill="currentColor" /> 설명 따라가기</button> : <p>준비된 분석 자료를 직접 살펴보세요.</p>}
         </div>
       </aside>
+<JourneyDialog open={detailOpen && !!chosen} onClose={() => setDetailOpen(false)} title={chosen?.label ?? '분석 자료'} tabs={detailTabs} footer={detailActions}>{detailContent}</JourneyDialog>
       <section className={styles.canvasArea} aria-label="원문과 분석 캔버스">
         <div ref={viewport} className={styles.viewport} data-testid="overview-viewport" tabIndex={0} role="region" aria-label="분석 캔버스 · 빈 곳을 드래그해 이동" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }} onKeyDown={e => {
           if (e.target !== e.currentTarget) return
@@ -217,26 +247,11 @@ export function AnalysisOverview({ itemId, version, title, typeName, disclosed, 
           {list && disclosed ? <div className={styles.list} data-canvas-panel aria-label="분석 자료 목록">{graph.nodes.map(node => <button key={node.id} type="button" aria-pressed={chosen?.id === node.id} onClick={() => pick(node)}><small>{node.category}</small><b>{node.label}</b></button>)}</div> : null}
         </div>
         <button ref={expandButton} type="button" className={styles.expand} aria-label={full ? '전체화면 닫기' : '한눈에 분석 전체화면'} onClick={toggleFull}>{full ? <Minimize2 size={18} /> : <Maximize2 size={18} />}</button>
-        {chosen ? <section ref={detailPanel} className={styles.detail} aria-label="선택한 분석 자료" data-testid="overview-detail">
-          <h2 ref={detail} tabIndex={-1} className={styles.detailTitle}>선택한 자료</h2>
-          {comparing ? <p role="status">비교할 다른 선지를 골라 주세요.</p> : null}
-          <div className={compared ? styles.compareColumns : undefined}>
-            <article>{nodeDetails(chosen)}</article>{compared ? <article>{nodeDetails(compared)}</article> : null}
-          </div>
-          {ranges.length && passage ? <blockquote lang="en">{ranges.map(r => passage.slice(r.start, r.end)).join(' ')}</blockquote> : chosen.sentences.length ? <p className={styles.reference}>원문 대조가 가능한 문장만 강조합니다.</p> : null}
-          {graph.edges.some(e => e.from === chosen.id || e.to === chosen.id) ? <nav className={styles.related} aria-label="선택 자료와 연결된 근거">
-            {graph.edges.filter(e => e.from === chosen.id || e.to === chosen.id).map(e => {
-              const other = graph.nodes.find(n => n.id === (e.from === chosen.id ? e.to : e.from))!
-              return <button key={e.id} type="button" onClick={() => pick(other)}><small>{e.label}</small><span>{other.label}</span><ArrowRight size={14} /></button>
-            })}
-          </nav> : null}
-          <div className={styles.detailActions}>
-            {chosen.kind === 'option' ? <button type="button" onClick={() => { manual(); setComparing(v => !v); setSecond(null) }} aria-pressed={comparing}>다른 선지와 비교</button> : null}
-            {lec && chosen.target && steps.some(s => s.targetKey === chosen.target) ? <button type="button" onClick={playHere}><Headphones size={15} /> 여기부터 듣기</button> : null}
-            <button type="button" onClick={() => { event('detail', chosen.kind); onDetail(chosen.scene) }}>상세 분석 열기<ArrowRight size={15} /></button>
-            {chosen.href ? <Link href={chosen.href}>비교 문항 열기</Link> : null}
-            {chosen.kind === 'comparison' && returnTo ? <Link href={returnTo.href} data-testid="overview-compare-return">← {returnTo.label}로 돌아가기</Link> : null}
-          </div>
+        {chosen && !detailOpen ? <section ref={detailPanel} className={styles.detail} aria-label="선택한 분석 자료" data-testid="overview-detail">
+          <div className={styles.detailHeading}><h2 ref={detail} tabIndex={-1} className={styles.detailTitle}>선택한 자료</h2><button type="button" onClick={() => setDetailOpen(true)} aria-label="선택한 분석 자료 펼치기"><Maximize2 size={17} aria-hidden/></button></div>
+          {detailTabs}
+          {detailContent}
+          {detailActions}
         </section> : null}
         <div className={styles.zoom} role="group" aria-label="캔버스 확대 조절"><button type="button" aria-label="캔버스 축소" disabled={camera.scale <= .5} onClick={() => zoom(-.1)}><Minus size={17} /></button><output>{Math.round(camera.scale * 100)}%</output><button type="button" aria-label="캔버스 확대" disabled={camera.scale >= 1.5} onClick={() => zoom(.1)}><Plus size={17} /></button><button type="button" onClick={fit}>맞춤</button></div>
         <footer className={styles.lecture} aria-label="강의와 화면 연결" data-testid="overview-lecture">

@@ -30,3 +30,13 @@
 .back { flex: none; display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; color: var(--t1); text-decoration: underline; text-underline-offset: 3px; }
 .more { margin: 0; }
 .moreSum { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--t2); cursor: pointer; }
+.wrap { max-width:none; padding:0 0 32px; }
+.wrap > :is(.lead,.count,.empty,.dist,.group) { margin-left:24px; margin-right:24px; }
+.wrap > .count { margin-top:20px; font-size:13px; }
+.group { border:1px solid var(--bd); border-radius:14px; overflow:hidden; }
+.groupHead { padding:16px 20px; margin:0; background:var(--bg2); }
+.list { border-top:1px solid var(--bd); }
+.item { padding:18px 20px; }
+.item:last-child { border-bottom:0; }
+.moreSum { min-height:44px; display:flex; align-items:center; }
+@media (max-width:640px) { .wrap > :is(.lead,.count,.empty,.dist,.group) { margin-left:16px; margin-right:16px; } .item { padding:16px; } }

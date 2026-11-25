@@ -11,6 +11,7 @@ import { ArrowUpRight, BookMarked, CloudOff } from 'lucide-react'
 
 import { activeSet, coverage, dueNow, studyDays, upcoming } from '@/lib/csat/continuity'
 import { ATLAS_TYPES } from '@/lib/csat/trap-atlas'
+import { toItemSlug } from '@/lib/csat/item-slug'
 import type { RailExam } from '@/lib/csat/rail-data'
 
 import { ContinueCard } from './ContinueCard'
@@ -18,6 +19,8 @@ import { CsatRail } from './CsatRail'
 import { useCsatRecord } from './useCsatRecord'
 import home from './home.module.css'
 import styles from '../space/space.module.css'
+import { JourneyHeader } from './JourneyHeader'
+import system from './system-workspace.module.css'
 
 const pct = (a: number, b: number) => (b > 0 ? Math.round((100 * a) / b) : 0)
 
@@ -29,7 +32,7 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
   const totalTypes = ATLAS_TYPES.length
 
   return (
-    <div className={styles.root} data-testid="csat-record">
+    <div className={`${styles.root} ${system.system}`} data-testid="csat-record">
       <CsatRail place="record" exams={exams} dueCount={rec ? dueNow(rec.record, rec.now).length + (activeSet(rec.record) ? 1 : 0) : null} />
       <div className="min-w-0">
         <header className={styles.topbar}>
@@ -46,10 +49,11 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
         </header>
 
         <div className={styles.canvas}>
-          <div className={styles.band} style={{ height: 'clamp(180px, 15vw, 210px)' }}>
+          <JourneyHeader kind="record" title="내 기록" description="열어 본 문항, 담은 기준, 학습한 날을 모아 봐요. 열람의 넓이는 숙달 판정과 구분해요." />
+          <div className={`${styles.band} ${system.continueBand}`}>
             <ContinueCard state={rec} from="record" />
           </div>
-          <div className={styles.panel}>
+          <div className={`${styles.panel} ${system.panel}`}>
             <section className={home.section}>
               <h2 className={home.sectionHead}>덮은 넓이</h2>
               {cov ? (
@@ -85,7 +89,7 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
               <h2 className={home.sectionHead}>
                 학습한 날 <small>최근 14일</small>
               </h2>
-              <div className={home.days} role="img" aria-label={`최근 14일 중 ${days.filter(Boolean).length}일 학습`}>
+              <div className={home.days} aria-busy={!rec} role="img" aria-label={rec ? `최근 14일 중 ${days.filter(Boolean).length}일 학습` : '학습 기록 확인 중'}>
                 {days.map((on, i) => (
                   <span key={i} data-on={on} />
                 ))}
@@ -107,14 +111,14 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
 
             <section className={home.section}>
               <h2 className={home.sectionHead}>
-                내 기준 <small>{rec?.record.formulas.length ?? 0}</small>
+                내 기준 <small>{rec ? rec.record.formulas.length : '확인 중'}</small>
               </h2>
               {rec && rec.record.formulas.length ? (
                 <ul className={home.list}>
                   {rec.record.formulas.slice(0, 10).map((f) => (
                     <li key={f.tag}>
-                      <Link href={`/csat/dissect?formula=${encodeURIComponent(f.tag)}`}>
-                        <span className={home.grow}>{f.text}</span>
+                      <Link href={f.from==='theater' ? (f.sources[0] ? `/csat/item/${toItemSlug(f.sources[0])}` : '/csat/criteria') : `/csat/dissect?formula=${encodeURIComponent(f.tag)}`}>
+                        <span className={home.grow}>{f.mine || f.text}</span>
                         <small>문항 {f.sources.length}</small>
                         <ArrowUpRight size={13} aria-hidden="true" />
                       </Link>
@@ -122,7 +126,7 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
                   ))}
                 </ul>
               ) : (
-                <p className={home.empty}>해부 끝이나 문항 대조에서 「내 기준에 담기」를 고르면 여기에 쌓여요.</p>
+                <p className={home.empty}>{!rec ? '기록을 확인하고 있어요…' : rec.reason==='server_unavailable' ? '이 기기에 담은 기준이 없어요. 저장된 기준은 지금 확인하지 못했어요.' : '해부 끝이나 문항 대조에서 「내 기준에 담기」를 고르면 여기에 쌓여요.'}</p>
               )}
               <p className={home.daysLegend}>
                 <Link href="/csat/formulas" className="underline underline-offset-4">

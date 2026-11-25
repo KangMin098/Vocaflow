@@ -21,6 +21,8 @@ import { TYPE_LABEL, pickNext, type HelpLevel, type PoolKind, type PracticeFeedb
 import type { CapabilityJudgement } from '@/lib/knowledge/protocol'
 
 import styles from './practice.module.css'
+import { JourneyHeader } from '../csat/home/JourneyHeader'
+import learning from '../csat/theater/analysis-learning.module.css'
 
 interface PoolView {
   itemId: string
@@ -275,7 +277,7 @@ export function ClaimPractice(props: {
     if (next) choose(next.itemId)
   }
 
-  const step = feedback ? 4 : claim === null ? 1 : option === null || confidence === null || (needsRelation && relation === null) ? 3 : 4
+  const step = feedback ? 4 : claim === null ? 1 : support.length === 0 && option === null ? 2 : option === null || confidence === null || (needsRelation && relation === null) ? 3 : 4
   const groups: { label: string; items: PoolView[] }[] = [
     { label: '연습(주장 · 요지)', items: pool.filter((p) => p.phase === 'practice') },
     { label: '다른 유형에 옮겨 보기(주제 · 제목)', items: pool.filter((p) => p.phase === 'transfer') },
@@ -289,14 +291,8 @@ export function ClaimPractice(props: {
         </p>
       )}
 
-      <header className={styles.head}>
-        <p className={styles.eyebrow}>주장과 근거</p>
-        <h1>주장 문장 먼저 찾기</h1>
-        <p className={styles.why}>
-          글 속 문장들이 주장과 어떤 관계인지 — 이유를 대며 떠받치는지, 같은 말을 다시 하는지, 필자가 반박하는 생각인지 — 가려 보면 주장이
-          어디 있는지 분명해져요. 문제지를 펴고 문장 번호로 직접 가려 봐요.
-        </p>
-      </header>
+      <JourneyHeader kind="practice" title="주장과 근거 연습" description="내 문제지의 주장과 근거 문장을 골라 연결하고, 그 관계가 고른 선지를 뒷받침하는지 대조해요."/>
+      <ol className={styles.stageBar} aria-label="주장과 근거 학습 단계">{PROCEDURE.map((p,i) => <li key={p.title} aria-current={step===i+1?'step':undefined}><span>{i+1}</span>{p.title}</li>)}</ol>
 
       <section className={styles.state} aria-labelledby="cap-state">
         <h2 id="cap-state">지금 내 상태</h2>
@@ -358,7 +354,7 @@ export function ClaimPractice(props: {
       )}
 
       <section aria-labelledby="how">
-        <h2 id="how">이렇게 해요</h2>
+        <details><summary id="how">학습 순서와 안내</summary>
         <ol className={styles.steps}>
           {PROCEDURE.map((s, i) => (
             <li key={i} aria-current={i + 1 === step ? 'step' : undefined} data-emphasis={props.focus && ['claim', 'support', 'relation'][i] === FOCUS_GUIDE[props.focus].emphasis ? 'true' : undefined}>
@@ -370,6 +366,7 @@ export function ClaimPractice(props: {
             </li>
           ))}
         </ol>
+        </details>
       </section>
 
       <section className={styles.picker} aria-labelledby="pick">
@@ -420,6 +417,7 @@ export function ClaimPractice(props: {
               )}
             </p>
           )}
+          {claim !== null ? <figure className={learning.relation} data-testid="practice-evidence-relation" data-connected={support.length>0}><figcaption>내가 고른 연결 · 채점 전에는 내 판단만 표시해요</figcaption><div className={learning.relationNodes}><div className={learning.relationNode} data-picked="true"><small>주장</small><b>문장 {claim+1}</b></div><svg viewBox="0 0 54 24" aria-hidden><path d="M0 12h48m-7-6 7 6-7 6" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg><div className={learning.relationNode} data-picked={support.length>0}><small>받치는 근거</small><b>{support.length ? support.map(i=>`문장 ${i+1}`).join(' · ') : '아직 고르지 않음'}</b></div></div><p>{relation ? `문장 관계: ${RELATION_LABEL[relation]} · ` : ''}{option===null ? '선지를 고르면 이 연결과 함께 대조해요.' : `내 답: ${option==='unknown' ? '아직 안 고름' : `${option}번`}`}</p></figure> : null}
           <ol className={styles.bars}>
             {bars.map((c, i) => {
               const mine = claim === i

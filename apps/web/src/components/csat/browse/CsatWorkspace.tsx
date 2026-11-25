@@ -41,6 +41,7 @@ import { ItemFinderDialog } from './ItemFinderDialog'
 import { EvidenceArt, ExploreFlow, firstClue } from './TypeClue'
 import explore from './explore.module.css'
 import styles from '../space/space.module.css'
+import system from '../home/system-workspace.module.css'
 
 export type BrowseEntry = BrowseParams
 
@@ -161,7 +162,7 @@ export function CsatWorkspace({ browse, exams, entry, mapContext = null }: { bro
               : '기출 탐구 — 전체'
 
   return (
-    <div className={`${styles.root} ${explore.browse}`} data-csat-browse data-testid="csat-workspace">
+    <div className={`${styles.root} ${explore.browse} ${system.system}`} data-csat-browse data-testid="csat-workspace">
       <CsatRail place={place} current={current} exams={exams} dueCount={rec ? dueNow(rec.record, rec.now).length + (activeSet(rec.record) ? 1 : 0) : null} />
 
       <div className="min-w-0">
@@ -218,7 +219,8 @@ export function CsatWorkspace({ browse, exams, entry, mapContext = null }: { bro
               <Link className={home.chip} href="/csat/dissect" onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'purpose', need: 'start' } })} data-purpose="start">
                 <Sparkles size={13} aria-hidden="true" /> 처음 시작하기
               </Link>
-              <Link className={home.chip} href="/csat?tab=trap" onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'purpose', need: 'trap' } })} data-purpose="trap">
+              <Link className={home.chip} href={`/csat?tab=type${carry.fromMap ? `&from=map${mapCtxQuery}` : ''}`} onClick={() => track({ name:'csat_path_chosen', props:{axis:'type',need:'none'} })}>유형별 풀이 단서</Link>
+              <Link className={home.chip} href={`/csat?tab=trap${carry.fromMap ? `&from=map${mapCtxQuery}` : ''}`} onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'purpose', need: 'trap' } })} data-purpose="trap">
                 <Crosshair size={13} aria-hidden="true" /> 오답 설계 표
               </Link>
             </div>

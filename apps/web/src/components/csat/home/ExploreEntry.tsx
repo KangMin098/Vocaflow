@@ -16,7 +16,7 @@ export function ExploreEntry() {
   return <>
     <section className={s.entry} aria-label="기출 탐구" data-testid="home-explore-entry">
       <EvidenceArt compact />
-      <div className={s.entryText}><h2>한 문항에서, 다음 문항으로</h2><p>내가 고른 근거에서 출발해 풀이 기준을 찾아보세요.</p><ExploreFlow /></div>
+      <div className={s.entryText}><h2>한 문항에서, 다음 문항으로</h2><p>처음이라면 문항 하나를 골라, 내가 고른 근거에서 풀이 기준을 찾아보세요.</p><ExploreFlow /></div>
       <div className={s.entryActions}>
         <button type="button" className={s.primary} aria-haspopup="dialog" onClick={() => { track({name:'csat_path_chosen',props:{axis:'finder',need:'none',origin:'home',action:'open'}}); setOpen(true) }}><Search size={15} aria-hidden />기출 찾기</button>
         <Link className={s.secondary} href="/csat/browse">전체 기출<ArrowRight size={14} aria-hidden /></Link>

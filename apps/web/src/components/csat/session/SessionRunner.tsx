@@ -143,6 +143,7 @@ export function SessionRunner({ catalog, initial, formulaTag, explore, resume }:
   const transferSource = record.queue.find(q => q.due <= Date.now() && q.tag === current.formulaTag && q.source !== current.id)
   const transferFormula = transferSource ? catalog.items.find(i => i.id === transferSource.source)?.formula : slots[0].formula
   return <>
+    <div className={styles.sessionTop} data-testid="dissection-progress"><div><span className={styles.eyebrow}>{explore ? '문항 살펴보기' : `기출 해부 · ${index+1}/${slots.length}문항`}</span><h2>{reading ? '분석 읽고 듣기' : '예측에서 기준으로'}</h2><p className={styles.quiet}>문장을 고르고 풀이와 대조한 뒤, 다른 지문에 남길 기준을 찾아요.</p></div><Link className={styles.textButton} href={`/csat/item/${toItemSlug(current.id)}`}>이 문항 먼저 풀기</Link></div>
     <nav className={styles.contextNav} aria-label="기출 학습 위치">
       <Link className={styles.textButton} href="/csat">학습 허브</Link>
       <span>{catalog.types.find(t => t.id === current.type_id)?.name} · {current.exam_id} {current.no}번</span>

@@ -95,3 +95,20 @@
 @keyframes reveal { from { opacity: .4; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .note, .reveal { animation-duration: var(--dur-fast); } }
 @media (min-width: 768px) { .sentence { font-size: 19px; } }
+/* 전용 학습 단계: 현재 판단과 선택의 관계가 같은 작업면에서 바뀐다. */
+.sessionTop { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:24px; background:var(--bg2); border:1px solid var(--bd); border-radius:16px; }
+.sessionTop h2 { font-size:22px; font-weight:600; margin:4px 0 8px; }
+.sessionTop .eyebrow { font-size:11px; margin:0; }
+.stageBar { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; margin:20px 0; padding:12px; border:1px solid var(--bd); border-radius:14px; }
+.stageBar li { padding:8px; display:flex; flex-direction:column; align-items:center; gap:6px; color:var(--t2); font-size:11px; text-align:center; }
+.stageBar li > span { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--bd); border-radius:50%; }
+.stageBar li[aria-current='step'] { color:var(--t1); font-weight:600; background:var(--bg2); border-radius:8px; }
+.stageBar li[aria-current='step'] > span { color:var(--bg); background:var(--t1); }
+.item { padding:0 24px 24px; border:1px solid var(--bd); border-radius:16px; background:var(--bg); }
+.itemHeader h1 { font-family:inherit; font-weight:600; font-size:23px; }
+.contextNav { margin:12px 0; padding:8px 12px; background:var(--bg); border:1px solid var(--bd); border-radius:12px; }
+.selectionRelation { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:16px; border:1px solid var(--t1); border-radius:12px; background:var(--bg2); font-size:13px; line-height:1.7; margin:16px 0; }
+.empty, .pair, .finish { padding:24px; border:1px solid var(--bd); border-radius:16px; background:var(--bg); }
+.pair h1, .finish h1, .empty h1 { font-size:24px; line-height:1.6; }
+.reading { padding:0 24px 24px; border:1px solid var(--bd); border-radius:16px; background:var(--bg); }
+@media(max-width:640px) { .sessionTop { align-items:start; flex-direction:column; padding:18px 16px; } .item,.reading { padding:0 16px 20px; } .stageBar { grid-template-columns:repeat(3,minmax(0,1fr)); } .itemHeader h1 { font-size:20px; } }
