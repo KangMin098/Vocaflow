@@ -19,6 +19,7 @@ import { nextLessonOf } from './PlanWeeksV2'
 import { noBookNext } from './noBook'
 import s from './goal-journey.module.css'
 import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
+import { withMapReturn } from '@/lib/csat/map-return'
 
 export function GoalBookDialogV2({
   cell,
@@ -30,6 +31,7 @@ export function GoalBookDialogV2({
   onPick,
   draftPick,
   planOnly = false,
+  initialPick,
 }: {
   cell: CellId
   view: GoalReachView
@@ -40,6 +42,7 @@ export function GoalBookDialogV2({
   onPick: (cell: CellId, offer: CellOffer) => Promise<void>
   draftPick?: ProductPick | null
   planOnly?: boolean
+  initialPick?: string | null
 }) {
   const id = useId()
   const router = useRouter()
@@ -54,12 +57,13 @@ export function GoalBookDialogV2({
   }
   const offers = bank?.offers[cell] ?? []
   const saved = planOnly ? draftPick : view.lines.find((l) => l.cell === cell && !l.closed)?.product
-  const [pick, setPick] = useState(saved?.id ?? offers.find((o) => !o.finished)?.id ?? '')
+  const [pick, setPick] = useState(initialPick && offers.some(o => o.id === initialPick) ? initialPick : saved?.id ?? offers.find((o) => !o.finished)?.id ?? '')
   const [tab, setTab] = useState(0)
   const panel = useRef<HTMLDivElement>(null)
   const chosen = offers.find((o) => o.id === pick)
   const next = saved ? nextLessonOf(bank, saved.id) : null
   const wrongs = view.guidance.find((g) => g.cell === cell)?.itemExplanations?.filter((e) => e.itemRef) ?? []
+  const wrongHref = (itemRef: string, session: string | null) => withMapReturn(`/csat/item/${toItemSlug(itemRef)}${session ? `?dx=${encodeURIComponent(session)}` : ''}`, { mapOrigin: 'goal', goalCell: cell, goalBook: chosen?.id ?? saved?.id })
   const selectTab = (n: number) => {
     setTab(n)
     panel.current?.parentElement?.scrollTo(0, 0)
@@ -154,6 +158,7 @@ export function GoalBookDialogV2({
           tabIndex={0}
         >
           {error && <p role="alert">{error}</p>}
+          {initialPick && !offers.some(o => o.id === initialPick) && <p role="status" data-testid="goal-return-book-missing">전에 보던 교재를 지금 이 자리에서 찾지 못했어요. 아래에는 현재 고를 수 있는 교재를 보여 드려요.</p>}
           {tab === 0 ? (
             <>
               <section className={s.section}>
@@ -167,8 +172,8 @@ export function GoalBookDialogV2({
                   <Link
                     key={`${e.dxSession}-${e.itemRef}`}
                     className={`${s.button} mr-2 mt-3`}
-                    href={`/csat/item/${toItemSlug(e.itemRef!)}?dx=${e.dxSession}`}
-                    onClick={event => follow(event, `/csat/item/${toItemSlug(e.itemRef!)}?dx=${e.dxSession}`)}
+                    href={wrongHref(e.itemRef!, e.dxSession)}
+                    onClick={event => follow(event, wrongHref(e.itemRef!, e.dxSession))}
                   >
                     내 오답 {e.no}번 보기
                   </Link>

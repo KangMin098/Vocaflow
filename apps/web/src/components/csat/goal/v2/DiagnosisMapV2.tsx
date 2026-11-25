@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { toItemSlug } from '@/lib/csat/item-slug'
+import { withMapReturn } from '@/lib/csat/map-return'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import type { CellState, CellStatus } from '@/lib/csat/map/v5/cells'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
@@ -117,7 +118,7 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null, on
               })()}
               {wrong.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2" data-testid="map-v2-wrong">{wrong.map((e) => (
-                  <li key={`${e.dxSession}-${e.itemRef}`}><Link className={linkBox} href={`/csat/item/${toItemSlug(e.itemRef)}?dx=${e.dxSession}`} data-testid="map-v2-wrong-item">내 오답 {e.no}번 보기</Link></li>))}</ul>)}
+                  <li key={`${e.dxSession}-${e.itemRef}`}><Link className={linkBox} href={withMapReturn(`/csat/item/${toItemSlug(e.itemRef)}${e.dxSession ? `?dx=${encodeURIComponent(e.dxSession)}` : ''}`, {mapOrigin:'goal',goalCell:open,goalBook:view.lines.find(l=>l.cell===open&&!l.closed)?.product?.id??book?.id})} data-testid="map-v2-wrong-item">내 오답 {e.no}번 보기</Link></li>))}</ul>)}
             </div>)
         })()}
       </div>

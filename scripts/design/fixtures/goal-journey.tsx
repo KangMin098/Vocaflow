@@ -11,6 +11,7 @@ import type { SessionView } from '../../../apps/web/src/lib/csat/map/v5/load'
 import { weekTasksOf } from '../../../apps/web/src/lib/csat/map/v5/bank'
 import type { DcpItem } from '../../../apps/web/src/lib/learner/dcp'
 import { GoalDiagnosisFixture } from './goal-diagnosis'
+import { itemMapReturnHref, parseMapReturn, returnQueryOf } from '../../../apps/web/src/lib/csat/map-return'
 
 const now = '2026-11-25T03:00:00Z'
 const goal = {
@@ -118,7 +119,12 @@ const sessions: SessionView[] = [
     wrong: [],
   },
 ]
-const scenario = new URLSearchParams(location.search).get('case') ?? 'ready'
+const scenario = new URLSearchParams(location.search).get('case') ?? sessionStorage.getItem('goal-return-case') ?? 'ready'
+if (scenario === 'wrong-return') {
+  const cell = 'R2-D2', first = bank.offers[cell]![0]
+  bank.offers[cell]!.push({...first,id:'00000000-0000-4000-8000-000000000099',title:'앞뒤 단서를 다시 대조하는 삽입'})
+  Object.assign(view.guidance.find(g=>g.cell===cell)!, {itemExplanations:[{itemRef:'2026#38',dxSession:'11111111-1111-4111-8111-111111111111',no:38,says:[]}]})
+}
 if (scenario === 'basis' || scenario === 'goal') view = composeGoalReach({ ...input, goal: null, records: [], scores: [] })
 if (scenario === 'record') view = composeGoalReach({ ...input, records: [], scores: [] })
 if (scenario === 'score-only') view = composeGoalReach({ ...input, records: [] })
@@ -183,6 +189,11 @@ const remember = () => sessionStorage.setItem(`goal-fixture-${scenario}`, JSON.s
 }
 bank.week = view.planFrozen ? weekTasksOf(view.lines, view.progress, bank.lessons) : null
 function Fixture() {
+  if (location.pathname.startsWith('/csat/item/')) {
+    const q = Object.fromEntries(new URLSearchParams(location.search))
+    const href = itemMapReturnHref(parseMapReturn(returnQueryOf(q)), location.pathname.split('/').at(-1)!)
+    return <main style={{padding:24}} data-testid="goal-return-item-fixture"><h1>오답 문항 복귀 링크 합성 검수</h1><p>이 지면은 복귀 주소만 검증해요. 정답·채점·실제 문항 수용 증거가 아니에요.</p><a data-testid="item-back-map" style={{minHeight:44,display:'inline-flex',alignItems:'center'}} href={href}>학습 지도로</a></main>
+  }
   if (!location.pathname.startsWith('/csat/goal')) return <GoalDiagnosisFixture />
   const parts = location.pathname.split('/')
   if (parts[3] === 'lesson') {

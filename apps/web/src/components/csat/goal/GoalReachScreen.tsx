@@ -11,6 +11,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type For
 
 import { track } from '@/lib/analytics/client'
 import { toItemSlug } from '@/lib/csat/item-slug'
+import { parseMapReturn, returnQueryOf, withMapReturn } from '@/lib/csat/map-return'
 import { MEMORY_LABEL } from '@/lib/framework/memory-labels'
 import type { CellMap, CellState, CellStatus, LumpStatus } from '@/lib/csat/map/v5/cells'
 import { keepAllOf, type GoalReachView, type GradeTrackView } from '@/lib/csat/map/v5/compose'
@@ -191,8 +192,25 @@ export function GoalReachScreen(props: Props) {
   const [activeTab, setActiveTab] = useState<GoalTab>(props.initial.stage === 'ready' ? 'today' : 'inputs')
   const selectTab = useCallback((tab: GoalTab) => { setActiveTab(tab) }, [])
   const [bookCell, setBookCell] = useState<CellId | null>(null)
-  const closeBook = useCallback(() => setBookCell(null), [])
-  const openBook = (cell: CellId) => { setError(null); setBookCell(cell) }
+  const [bookPick, setBookPick] = useState<string | null>(null)
+  const [restoredCell, setRestoredCell] = useState<CellId | null>(null)
+  const closeBook = useCallback(() => {
+    setBookCell(null); setBookPick(null)
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('map_origin') === 'goal') {
+      for (const key of ['map_origin', 'goal_cell', 'goal_book']) url.searchParams.delete(key)
+      window.history.replaceState(window.history.state, '', url.href)
+      if (restoredCell) requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-testid="map-v2-cell"][data-cell="${restoredCell}"]`)?.focus())
+    }
+  }, [restoredCell])
+  const openBook = (cell: CellId) => { setError(null); setBookPick(null); setBookCell(cell) }
+  useEffect(() => {
+    if (!screenV2) return
+    const ctx = parseMapReturn(returnQueryOf(Object.fromEntries(new URLSearchParams(window.location.search))))
+    if (ctx.mapOrigin !== 'goal' || !ctx.goalCell) return
+    if (!props.initial.map.cells[ctx.goalCell]) { setNotice('돌아온 약점을 지금 기준에서 찾지 못했어요. 현재 지도를 확인해 주세요.'); return }
+    setActiveTab('map'); setRestoredCell(ctx.goalCell); setBookCell(ctx.goalCell); setBookPick(ctx.goalBook)
+  }, [screenV2, props.initial.map.cells])
   const reload = useCallback((to?: string) => { const at = screenV2 && (to === 'rec-h' || to === 'goal-h' || to === 'basis-h') ? 'goal-hero' : to; if (at) rememberFocus(at); window.location.reload() }, [screenV2])
   useEffect(() => { restoreFocus() }, [])
   useEffect(() => {
@@ -358,7 +376,7 @@ export function GoalReachScreen(props: Props) {
         <>
           <GoalAreaV2 tabs={['review']}>{props.screenV2 && <section id="chk-h" className={box} data-testid="review-next"><h2 className="text-lg font-semibold">연습과 새 시험 결과를 나눠 확인해요</h2><p className="mt-2">{view.checkDue ? '2주가 지난 자리의 실행과 새 응답지를 아래에서 비교해요.' : view.planFrozen ? '계획의 자리마다 2주 뒤에 점검해요. 그 사이 새로 푼 시험 결과가 필요해요.' : '계획을 저장하면 2주 점검이 시작돼요. 새 응답지를 넣어 실력을 확인해요.'}</p><a className={`${linkBox} mt-3`} href="#rec-h">새 시험 결과 넣기</a></section>}<PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
           {props.screenV2 && <ProgressToGoalV2 view={view} scoreRecords={props.scoreRecords} sessions={props.sessions} />}</GoalAreaV2>
-          <GoalAreaV2 tabs={['map']}>{props.screenV2 ? <DiagnosisMapV2 view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} onOpenBook={openBook} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}</GoalAreaV2>
+          <GoalAreaV2 tabs={['map']}>{props.screenV2 ? <DiagnosisMapV2 key={restoredCell ?? 'current-map'} defaultCell={restoredCell ?? undefined} view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} onOpenBook={openBook} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['today', 'plan']}>{props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onOpenBook={openBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['today', 'plan']}>{bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}</GoalAreaV2>
           <GoalAreaV2 tabs={['map']}>{(() => { const el = <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />; return props.screenV2 && view.gap ? <details className={`${box} mt-6`} data-testid="gap-details"><summary className="min-h-[44px] cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">채울 자리 {view.gap.order.length}개 — 자세히 보기</summary>{el}</details> : el })()}</GoalAreaV2>
@@ -399,7 +417,7 @@ export function GoalReachScreen(props: Props) {
       )}
       <GoalAreaV2 tabs={['map']}>{view.tracks.map((t) => <POtherBasis key={t.track} t={t} />)}</GoalAreaV2>
       </GoalWorkspaceBodyV2>
-      {screenV2 && bookCell && <GoalBookDialogV2 key={bookCell} cell={bookCell} view={view} bank={bank} busy={busy} error={error?.at === 'top' ? error.says : null} onClose={closeBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} />}
+      {screenV2 && bookCell && <GoalBookDialogV2 key={bookCell} cell={bookCell} initialPick={bookPick} view={view} bank={bank} busy={busy} error={error?.at === 'top' ? error.says : null} onClose={closeBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} />}
     </main>
     </GoalWorkspaceContext.Provider>
     </PlainContext.Provider>
@@ -563,7 +581,7 @@ function Records({ view, sessions, scoreRecords, exams, busy, run, reload, error
           <p className="mt-1 text-[var(--t2)]">기출분석에서 한 문항씩 살펴볼 수 있어요. 그곳은 문제를 푸는 곳이 아니라 분석하는 곳이라, 거기서 한 것은 지도에 넣지 않아요.</p>
           <ul className="mt-2 flex flex-wrap gap-2">{lastSheet.wrong.map((w) => (
             <li key={w.itemId} data-testid="analyze-item">{w.hasItemPage
-              ? <Link className={linkBox} href={`/csat/item/${toItemSlug(w.itemId)}?dx=${lastSheet.id}`}>{w.no}번{w.mark === 'guess' ? ' · 찍음' : w.mark === 'timeout' ? ' · 시간이 없어 못 풂' : ''}</Link>
+              ? <Link className={linkBox} href={v2 ? withMapReturn(`/csat/item/${toItemSlug(w.itemId)}?dx=${encodeURIComponent(lastSheet.id)}`, {mapOrigin:'goal',goalCell:w.cell,goalBook:view.lines.find(l=>l.cell===w.cell&&!l.closed)?.product?.id}) : `/csat/item/${toItemSlug(w.itemId)}?dx=${lastSheet.id}`}>{w.no}번{w.mark === 'guess' ? ' · 찍음' : w.mark === 'timeout' ? ' · 시간이 없어 못 풂' : ''}</Link>
               : <span className={`${linkBox} text-[var(--t2)]`} data-testid="analyze-item-none" data-reason={w.noPage ?? 'not_ready'}>{w.no}번 · {NO_PAGE_TEXT[w.noPage ?? 'not_ready']}</span>}</li>))}</ul>
         </div>
       )}

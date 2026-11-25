@@ -30,7 +30,7 @@ describe('DiagnosisMapV2', () => {
     expect(html).toContain(cellWhy({ n: 6, correct: 2, state: 'empty' }))
     expect(html).toContain('6문항 중 2개 맞힘')
     expect(html).toContain('교재: 빈칸 연습 1')
-    expect(html).toMatch(/href="\/csat\/item\/[^"]+\?dx=dx-1"/)
+    expect(html).toMatch(/href="\/csat\/item\/[^"]+\?dx=dx-1&amp;from=map&amp;map_origin=goal&amp;goal_cell=R3-D2"/)
   })
   it('누르기 — 펴고 접고 옮긴다', () => {
     expect(nextOpen(null, 'R3-D2')).toBe('R3-D2')

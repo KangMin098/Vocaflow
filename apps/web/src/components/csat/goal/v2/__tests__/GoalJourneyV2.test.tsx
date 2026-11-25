@@ -7,10 +7,25 @@ import { JudgmentRouteV2 } from '../JudgmentRouteV2'
 import { GoalBookDialogV2 } from '../GoalBookDialogV2'
 import { GoalHeroV2 } from '../GoalHeroV2'
 import { judgmentRoute } from '../judgment-routes'
-import { FACTORY_TYPE } from '@/lib/csat/map/v5/bank'
+import { FACTORY_TYPE, offerOf, offersForCell } from '@/lib/csat/map/v5/bank'
 import { viewOf } from './fixture'
 
 describe('학습지도 여정의 기록 경계', () => {
+  const book1='11111111-1111-4111-8111-111111111111', book2='22222222-2222-4222-8222-222222222222'
+  const offers=offersForCell([book1,book2].map((id,i)=>offerOf({id,title:`연습 ${i+1}`,basis:'kice3',map_task:'R3',item_types:['topic'],units:2,lessons_per_unit:4,items_per_lesson:2,lesson_minutes:9,passage_band:'in',passage_vl_avg:3,edition:1})!), 'kice3','R3-D2')
+  it('오답 링크에 선택한 교재와 약점만 싣고 돌아온 미저장 선택을 복원한다',()=>{
+    const h=renderToStaticMarkup(<GoalBookDialogV2 cell="R3-D2" view={viewOf()} bank={{offers:{'R3-D2':offers},lessons:{},week:null}} initialPick={book2} busy={false} onClose={()=>{}} onPick={async()=>{}} />)
+    expect(h.match(new RegExp(`<input[^>]*value="${book2}"[^>]*>`))?.[0]).toContain('checked=""')
+    expect(h).toContain(`dx=dx-1&amp;from=map&amp;map_origin=goal&amp;goal_cell=R3-D2&amp;goal_book=${book2}`)
+    expect(h).not.toContain('check=1')
+  })
+  it('복귀 URL 교재가 현재 약점의 목록에 없으면 조회·선택하지 않고 부재를 알린다',()=>{
+    const other='33333333-3333-4333-8333-333333333333'
+    const h=renderToStaticMarkup(<GoalBookDialogV2 cell="R3-D2" view={viewOf({lines:[]})} bank={{offers:{'R3-D2':offers},lessons:{},week:null}} initialPick={other} busy={false} onClose={()=>{}} onPick={async()=>{}} />)
+    expect(h).toContain('data-testid="goal-return-book-missing"')
+    expect(h).not.toContain(other)
+    expect(h.match(new RegExp(`<input[^>]*value="${book1}"[^>]*>`))?.[0]).toContain('checked=""')
+  })
   it('목표에 닿은 뒤에는 빈 계획 생성 대신 새 시험 결과로 이어진다', () => {
     const view = viewOf({ asOf: '2026-11-25T03:00:00Z', current: {grade:2,score:82}, reached: { cellsMet: true, scoreMet: true }, checkpoints: [], planFrozen: false })
     const html = renderToStaticMarkup(<GoalHeroV2 view={view} goal={null} next={{key:'save_plan',says:'계획 시작',href:'#plan-h',cta:'시작'}} onStartPlan={()=>{}} />)
