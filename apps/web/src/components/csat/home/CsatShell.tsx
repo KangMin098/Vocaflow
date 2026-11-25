@@ -19,6 +19,7 @@ import type { RailExam } from '@/lib/csat/rail-data'
 import { CsatRail, type RailPlace } from './CsatRail'
 import { useCsatRecord } from './useCsatRecord'
 import styles from '../space/space.module.css'
+import system from './system-workspace.module.css'
 
 export function CsatShell({
   place,
@@ -39,7 +40,7 @@ export function CsatShell({
   // 읽기 전용 — 셸 아래 화면이 기록을 쓴다. 셸이 압축본을 늦게 저장하면 그 쓰기를 덮는다
   const rec = useCsatRecord({ readOnly: true })
   return (
-    <div className={styles.root} data-testid={testId}>
+    <div className={`${styles.root} ${system.system}`} data-testid={testId}>
       <a
         href="#csat-main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:flex focus:min-h-11 focus:items-center focus:rounded-[var(--r-md)] focus:bg-[var(--p)] focus:px-4 focus:text-[13px] focus:font-bold focus:text-[var(--on-p)]"

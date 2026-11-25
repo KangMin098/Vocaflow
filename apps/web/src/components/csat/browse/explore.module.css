@@ -1,0 +1,71 @@
+/* apps/web/src/components/csat/browse/explore.module.css — 기출 탐색 전용. 공통 셸·스킨은 소유하지 않는다. */
+.entry, .intro { display: flex; align-items: center; gap: 24px; color: var(--t1); word-break: keep-all; }
+.entry { margin: 16px 0; padding: 20px 24px; border: 1px solid var(--bd); border-radius: 16px; background: var(--bg); }
+.entryText { flex: 1; min-width: 0; }
+.entry h2, .intro h1 { margin: 0 0 6px; font-size: 22px; font-weight: 650; letter-spacing: -.04em; }
+.entry p, .intro p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--t2); }
+.entryActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+.primary { background: var(--t1); color: var(--bg); border: 1px solid var(--t1); }
+.secondary { border: 1px solid var(--bd); color: var(--t1); background: var(--bg); }
+.entry :is(button,a):focus-visible { outline: 2px solid var(--p); outline-offset: 3px; }
+.art { flex: none; width: 184px; color: var(--csat-ink, #18181b); }
+.artCompact { flex: none; width: 118px; color: var(--csat-ink, #18181b); }
+.intro { padding: 28px 24px; justify-content: space-between; border-bottom: 1px solid var(--bd); }
+.smallLabel { font-size: 11px; color: var(--t2, var(--csat-ink2)); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--t2, var(--csat-ink2)); }
+.flow li { display: inline-flex; align-items: flex-start; gap: 6px; min-height: 24px; word-break: keep-all; }
+.flowNumber { font-variant-numeric: tabular-nums; color: var(--t3, var(--csat-muted)); }
+.flowLabel { display: flex; flex-direction: column; gap: 4px; }
+.flowLabel small { font-size: 10px; font-weight: 400; color: var(--t2, var(--csat-ink2)); }
+.flow li + li::before, .clueChain li + li::before { content: '→'; color: var(--t3, var(--csat-muted)); }
+.clue { padding: 20px; border: 1px solid var(--bd, var(--csat-line)); border-radius: 12px; background: var(--bg2, var(--csat-canvas)); word-break: keep-all; }
+.clueHeading { display: flex; flex-direction: column; gap: 5px; }
+.clue h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.clue p { margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: var(--t2, var(--csat-ink2)); }
+.clueChain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
+.clueChain li { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; }
+.exam { border-bottom: 1px solid var(--bd); }
+.examHead { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px 8px; }
+.examHead h2 { margin: 0; font-size: 13px; font-weight: 600; }
+.examHead p { margin: 0; font-size: 12px; color: var(--t2); }
+.columns, .resultRow { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(160px, 1fr) 130px 108px 44px; gap: 16px; align-items: center; }
+.columns { padding: 10px 24px; color: var(--t2); font-size: 11px; border-bottom: 1px solid var(--bd); }
+.resultList { padding: 0; margin: 0; list-style: none; }
+.resultRow { min-height: 72px; padding: 8px 24px; border-bottom: 1px solid var(--bd); font-size: 12px; }
+.resultRow:last-child { border-bottom: 0; }
+.resultRow:hover, .resultRow[data-selected='true'] { background: var(--bg2); }
+.itemLink { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--t1); }
+.itemTile { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--csat-ref-sky-200, #e9eef3); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.itemName { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+.itemName small { font-size: 11px; color: var(--t2); font-weight: 400; }
+.clueCell { color: var(--t2); line-height: 1.6; }
+.assets { display: flex; gap: 8px; color: var(--t2); align-items: center; flex-wrap: wrap; }
+.assets span { display: inline-flex; gap: 4px; align-items: center; }
+.seen { color: var(--t2); display: inline-flex; align-items: center; gap: 6px; }
+.detailButton { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--t2); }
+.detailButton:hover { background: var(--bg3); color: var(--t1); }
+@media (max-width: 1100px) {
+  .columns, .resultRow { grid-template-columns: minmax(160px, 1fr) minmax(140px, 1fr) 100px 44px; gap: 12px; }
+  .seen { display: none; }
+}
+@media (max-width: 640px) {
+  .browse > div > header { flex-wrap: wrap; justify-content: flex-start; gap: 4px; }
+  .browse > div > header > span { margin-inline: 0; max-width: 100%; }
+  .entry { flex-wrap: wrap; gap: 16px; padding: 18px; }
+  .entry .artCompact { width: 88px; }
+  .entryText { flex-basis: calc(100% - 110px); }
+  .entryActions { width: 100%; }
+  .intro { padding: 20px 16px; gap: 12px; }
+  .intro .art { width: 96px; }
+  .intro h1 { font-size: 20px; }
+  .flow { gap: 3px 8px; font-size: 11px; }
+  .columns { display: none; }
+  .resultRow { grid-template-columns: minmax(0, 1fr) 44px; padding: 10px 16px; gap: 0 8px; }
+  .itemLink { grid-column: 1; }
+  .clueCell { grid-column: 1; margin: 4px 0 0 48px; font-size: 11px; }
+  .assets { grid-column: 1; margin: 5px 0 0 48px; font-size: 11px; }
+  .detailButton { grid-column: 2; grid-row: 1 / 4; }
+  .examHead { padding: 16px; }
+  .clue { padding: 16px; }
+}

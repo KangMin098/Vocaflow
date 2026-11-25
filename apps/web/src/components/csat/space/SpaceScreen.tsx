@@ -16,7 +16,7 @@
 //     안 되는 것을 되는 것처럼 그리지 않는다(누르면 아무 일도 없는 상자가 가장 나쁜 복제다).
 //   · 참조 표의 행은 workflow 다. 우리 행은 유형 26 · 함정 32 이고, 수치는 전부
 //     구운 코퍼스(`trap-atlas.json`)에서 온다 — 손으로 적은 수가 없다(AGENTS I5).
-//   · 참조 상세 화면(바닥 색 카드 넷)은 별도 라우트가 아니라 **줄을 펼치면** 나온다.
+//   · 상세는 목록을 남기는 탭 팝업이다. 유형 단서·풀이 순서·실제 문항 진입을 구분한다.
 
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
@@ -30,22 +30,26 @@ import {
   Star,
 } from 'lucide-react'
 
-import { PatternBand } from './PatternBand'
+import { JourneyHeader } from '../home/JourneyHeader'
+import { JourneyDialog } from '../home/JourneyDialog'
+import { TypeClue } from '../browse/TypeClue'
+import system from '../home/system-workspace.module.css'
 import styles from './space.module.css'
 import home from '../home/home.module.css'
-import { ContinueCard } from '../home/ContinueCard'
-import { DiagnosisHomeCard, type HomeDiagnosis } from '../diagnosis/DiagnosisHomeCard'
+import type { HomeDiagnosis } from '../diagnosis/DiagnosisHomeCard'
 import { ContinuePanel } from '../home/ContinuePanel'
 import { CsatRail, type NeedId } from '../home/CsatRail'
 import { useCsatRecord } from '../home/useCsatRecord'
 import { track } from '@/lib/analytics/client'
 import { activeSet, coverage, dueBucket, dueNow, gapBucket, gapDays, visitState } from '@/lib/csat/continuity'
 import { ATLAS_TYPES } from '@/lib/csat/trap-atlas'
+import { EMPTY_SELECTION, finderBrowseHref, finderItemHref, type FinderReturnContext } from '@/lib/csat/item-finder'
+import { fromItemSlug } from '@/lib/csat/item-slug'
+import { MAP_HOME_HREF, mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 import {
   EMPTY_SPACE_FILTER,
   filterRows,
   killerTypeIds,
-  patternShapes,
   spaceHeadline,
   stepsFor,
   trapRows,
@@ -74,9 +78,6 @@ export interface SpaceExam {
   items: number
 }
 
-/** 씨는 탭마다 다르다 — 참조도 화면마다 다른 무늬를 쓴다. 값 자체에 뜻은 없다(결정론만 필요). */
-const SEED: Record<SpaceTab, number> = { type: 7, trap: 23 }
-
 const TAB_LABEL: Record<SpaceTab, string> = { type: '유형', trap: '함정' }
 
 export function SpaceScreen({
@@ -85,7 +86,6 @@ export function SpaceScreen({
   initialTab = 'type',
   need = null,
   view = 'home',
-  diagnosis,
   trapExamples,
 }: {
   exams: SpaceExam[]
@@ -126,6 +126,36 @@ export function SpaceScreen({
   }, [rec])
   const [draft, setDraft] = useState('')
   const [openKey, setOpenKey] = useState<string | null>(null)
+  const [selectedKey, setSelectedKey] = useState<string | null>(null)
+  const [restored, setRestored] = useState(false)
+  const [mapContext, setMapContext] = useState<FinderReturnContext>({})
+  const returnKey = `csat-type-return:${view}:${need ?? initialTab}`
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    setMapContext({fromMap:q.get('from')==='map',mapCtxQuery:mapReturnQuery(parseMapReturn(returnQueryOf(Object.fromEntries(q))))})
+    let y = 0
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(returnKey) ?? 'null')
+      if (saved && (saved.tab==='type' || saved.tab==='trap') && typeof saved.filter?.query==='string' && typeof saved.filter.withExample==='boolean' && typeof saved.filter.recentOnly==='boolean') {
+        setTab(saved.tab)
+        setFilter({ query:saved.filter.query.slice(0,200), withExample:saved.filter.withExample, recentOnly:saved.filter.recentOnly, ...(Array.isArray(saved.filter.keys) ? {keys:saved.filter.keys.filter((k: unknown): k is string => typeof k==='string')} : {}) })
+        setDraft(typeof saved.draft==='string' ? saved.draft.slice(0,200) : saved.filter.query)
+        setSelectedKey(typeof saved.selected==='string' ? saved.selected : null)
+        y = Number.isFinite(saved.y) ? saved.y : 0
+      }
+    } catch { /* 기기 저장을 못 쓰면 현재 주소의 기본 조건을 유지한다. */ }
+    setRestored(true)
+    const frame = requestAnimationFrame(() => window.scrollTo(0,y))
+    return () => cancelAnimationFrame(frame)
+  }, [returnKey])
+  useEffect(() => {
+    if (!restored) return
+    const save = () => { try { sessionStorage.setItem(returnKey,JSON.stringify({tab,filter,draft,selected:selectedKey,y:window.scrollY})) } catch { /* 저장 실패는 탐구를 막지 않는다. */ } }
+    save()
+    window.addEventListener('scroll',save,{passive:true})
+    window.addEventListener('pagehide',save)
+    return () => { window.removeEventListener('scroll',save); window.removeEventListener('pagehide',save) }
+  }, [restored,returnKey,tab,filter,draft,selectedKey])
   const listId = useId()
   const firstRow = useRef<HTMLButtonElement>(null)
   const openedCount = useRef(0)
@@ -135,8 +165,6 @@ export function SpaceScreen({
     () => ({ type: filterRows(all.type, filter).length, trap: filterRows(all.trap, filter).length }),
     [all, filter],
   )
-  // 무늬는 **지금 표에 있는 것**을 그린다. 28개까지만 — 그 아래는 점이 되어 보이지 않는다.
-  const shapes = useMemo(() => patternShapes(rows.slice(0, 28).map((r) => r.weight), SEED[tab]), [rows, tab])
 
   /**
    * 범위를 바꾸는 **유일한 통로**. 탭·칩·찾기·회차가 전부 여기를 지난다 —
@@ -183,6 +211,7 @@ export function SpaceScreen({
         return
       }
       setOpenKey(row.key)
+      setSelectedKey(row.key)
       openedCount.current += 1
       track({
         name: 'csat_space_opened',
@@ -200,7 +229,7 @@ export function SpaceScreen({
 
 
   return (
-    <div className={styles.root} data-csat-space>
+    <div className={`${styles.root} ${system.system}`} data-csat-space>
       {/* ── ① 좌측 레일 ─────────────────────────────────────────────────── */}
       <CsatRail
         place={view === 'continue' ? 'continue' : need ? 'need' : 'type'}
@@ -224,21 +253,15 @@ export function SpaceScreen({
             <Search size={14} aria-hidden="true" />
             전체 서가
           </Link>
+          {mapContext.fromMap ? <Link className={styles.topLink} href={`${MAP_HOME_HREF}${mapContext.mapCtxQuery ?? ''}`}>학습 지도로</Link> : null}
         </header>
 
         <div className={styles.canvas}>
           {/* ── ② 무늬 띠 + 명령 상자 ─────────────────────────────────── */}
-          <div className={styles.band}>
-            <PatternBand shapes={shapes} className={styles.bandArt} variant="grid" />
-            <div className={styles.bandVeil} aria-hidden="true" />
-            <ContinueCard state={rec} />
-          </div>
-
-          {diagnosis && view === 'home' ? <DiagnosisHomeCard state={diagnosis} /> : null}
-
+          <JourneyHeader kind={view === 'continue' ? 'review' : 'explore'} title={view === 'continue' ? '이어서 · 복습' : tab === 'trap' ? '오답이 만들어지는 방식' : '유형에서 풀이 기준 찾기'} description={view === 'continue' ? '멈춘 문항과 다시 볼 문항을 구분해, 하던 자리에서 이어가세요.' : '유형과 오답 설계를 비교하고, 연결된 기출에서 근거를 직접 확인하세요.'} />
           {/* ── ③ 판 ─────────────────────────────────────────────────── */}
-          <div className={styles.panel}>
-            <div className={styles.tabs} role="tablist" aria-label="보는 것">
+          <div className={`${styles.panel} ${system.panel}`}>
+            <div className={styles.tabs} role="tablist" aria-label="보는 것" hidden={view === 'continue'}>
               {(['type', 'trap'] as SpaceTab[]).map((key) => (
                 <button
                   key={key}
@@ -259,6 +282,7 @@ export function SpaceScreen({
 
             <form
               className={home.tools}
+              hidden={view === 'continue'}
               onSubmit={(event) => {
                 event.preventDefault()
                 submit()
@@ -335,6 +359,8 @@ export function SpaceScreen({
                     seen={row.kind === 'type' ? cov?.byType.get(row.key) ?? 0 : null}
                     index={i}
                     open={openKey === row.key}
+                    selected={selectedKey === row.key}
+                    mapContext={mapContext}
                     onToggle={() => openRow(row, i)}
                     buttonRef={i === 0 ? firstRow : undefined}
                   />
@@ -366,6 +392,8 @@ function Row({
   seen,
   index,
   open,
+  selected,
+  mapContext,
   onToggle,
   buttonRef,
 }: {
@@ -374,13 +402,18 @@ function Row({
   seen: number | null
   index: number
   open: boolean
+  selected: boolean
+  mapContext: FinderReturnContext
   onToggle: () => void
   buttonRef?: React.RefObject<HTMLButtonElement>
 }) {
   const steps = useMemo(() => stepsFor(row), [row])
+  const browseHref = finderBrowseHref({...EMPTY_SELECTION,filter:{...EMPTY_SELECTION.filter,...(row.kind==='type'?{type:row.key}:{})}},mapContext)
+  const hrefFor = (href: string) => href.startsWith('/csat/item/') ? finderItemHref(fromItemSlug(href.slice('/csat/item/'.length)),mapContext) : href.startsWith('/csat/browse') ? browseHref : href
+  const [detailTab, setDetailTab] = useState<'clue' | 'steps' | 'source'>('clue')
   return (
     <>
-      <button ref={buttonRef} type="button" className={styles.row} aria-expanded={open} onClick={onToggle}>
+      <button ref={buttonRef} type="button" className={styles.row} data-selected={selected} aria-haspopup="dialog" aria-expanded={open} onClick={onToggle}>
         <span className={styles.rowName}>
           <span className={`${styles.tile} ${TONE_CLASS[row.tone]}`} aria-hidden="true">
             {String(index + 1).padStart(2, '0')}
@@ -421,27 +454,23 @@ function Row({
         </span>
       </button>
 
-      {open ? (
-        <div className={styles.drawer}>
-          {steps.map((step, i) => (
-            <div key={step.title} className={`${styles.step} ${TONE_CLASS[step.tone]}`}>
-              <span className={styles.stepHead}>
-                <span className={styles.stepNum} aria-hidden="true">
-                  {i + 1}
-                </span>
-                {step.title}
-              </span>
-              <span className={styles.stepBody}>{step.body}</span>
+      <JourneyDialog open={open} onClose={onToggle} title={row.name} tabs={<div className={system.viewTabs} aria-label="유형 상세 보기">{([['clue','먼저 볼 단서'],['steps','풀이 순서'],['source','예시와 탐구']] as const).map(([key,label]) => <button key={key} type="button" aria-pressed={detailTab===key} onClick={() => setDetailTab(key)}>{label}</button>)}</div>} footer={<><button type="button" className={system.secondary} onClick={onToggle}>목록으로 돌아가기</button><Link className={system.primary} href={browseHref}>기출에서 확인하기<ArrowUpRight size={15} aria-hidden/></Link></>}>
+        <div hidden={detailTab!=='clue'}><h3>이 유형에서 판단을 시작하는 곳</h3>{row.kind==='type' ? <TypeClue typeId={row.key}/> : <p>{row.reach}. 먼저 지문의 범위와 고른 선지가 주장하는 범위를 나란히 확인해요.</p>}<p>{row.liveLabel} · {row.recent}</p></div>
+        <div hidden={detailTab!=='steps'}><ol>
+          {steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3><p>{step.body}</p>
               {step.href ? (
-                <Link className={styles.stepLink} href={step.href}>
+                <Link className={styles.stepLink} href={hrefFor(step.href)}>
                   {step.hrefLabel}
                   <ArrowUpRight size={12} aria-hidden="true" />
                 </Link>
               ) : null}
-            </div>
+            </li>
           ))}
-        </div>
-      ) : null}
+        </ol></div>
+        <div hidden={detailTab!=='source'}><h3>실제 문항으로 관계 확인하기</h3><p>먼저 풀고 근거를 고르면, 내가 고른 문장과 선지의 연결을 대조할 수 있어요. 열람만으로 숙달이 기록되지는 않아요.</p>{row.example ? <Link className={system.secondary} href={hrefFor(`/csat/item/${row.example.slug}`)}>{row.example.label} {row.example.no}번 열기</Link> : <p>지금 표시할 예시가 없어요. 기출 탐구에서 열 수 있는 문항을 찾아보세요.</p>}</div>
+      </JourneyDialog>
     </>
   )
 }

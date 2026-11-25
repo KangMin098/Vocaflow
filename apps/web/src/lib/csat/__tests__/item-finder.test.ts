@@ -14,6 +14,7 @@ import {
   FINDER_ITEM_KEYS,
   FINDER_TYPE_KEYS,
   finderExams,
+  finderBrowseHref,
   finderItemHref,
   finderItems,
   finderOriginFor,
@@ -229,6 +230,34 @@ describe('응답 모양 — allowlist · 보류 제외 · 개수 다시 세기',
 })
 
 describe('이동 주소 — 기본 장면 + 검증된 복귀 문맥만', () => {
+  it('전체 서가를 거쳐 새 문항을 골라도 지도 복귀와 검색을 보존한다', () => {
+    const sel = { ...EMPTY_SELECTION, filter: { ...EMPTY_FILTER, query: '2026 22' } }
+    const href = finderBrowseHref(sel, { fromMap: true, mapCtxQuery: '&map_task=r.central_meaning&ws=ws.central-meaning&step=evidence&map_plan=3&map_attempt=9' })
+    const browse = new URL(href, 'http://x')
+    expect(browse.searchParams.get('q')).toBe('2026 22')
+    expect(browse.searchParams.get('map_task')).toBe('r.central_meaning')
+    expect(browse.searchParams.has('map_attempt')).toBe(false)
+    expect(finderBrowseHref(sel)).toBe(selectionHref(sel))
+    const item = new URL(finderItemHref('2026#22', {ret:href,fromMap:true,mapCtxQuery:'&map_task=r.central_meaning&ws=ws.central-meaning'}),'http://x')
+    expect(item.searchParams.get('ret')).toBe(href)
+    expect(item.searchParams.get('map_task')).toBe('r.central_meaning')
+  })
+  it('찾기 왕복은 지도 선택·계획을 유지하고 다른 문항에 수행 결과를 붙이지 않는다', () => {
+    const uuid = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
+    const carry = `&map_task=r.central_meaning&ws=ws.central-meaning&step=evidence&map_ws=${uuid}&map_plan=3&map_goal=9&map_item=old-item&map_attempt=18&map_av=2`
+    const next = new URL(finderItemHref('2026#22', { fromMap: true, mapCtxQuery: carry }), 'http://x')
+    expect(next.searchParams.get('map_task')).toBe('r.central_meaning')
+    expect(next.searchParams.get('map_ws')).toBe(uuid)
+    expect(next.searchParams.get('map_plan')).toBe('3')
+    expect(next.searchParams.get('map_goal')).toBe('9')
+    for (const key of ['map_item', 'map_attempt', 'map_av']) expect(next.searchParams.has(key)).toBe(false)
+    const original = new URL(safeItemReturn(`/csat/item/2026-34?from=map${carry}`)!, 'http://x')
+    expect(original.searchParams.get('map_task')).toBe('r.central_meaning')
+    expect(original.searchParams.get('map_ws')).toBe(uuid)
+    expect(original.searchParams.get('map_attempt')).toBe('18')
+    const invalid = new URL(finderItemHref('2026#22', { fromMap: true, mapCtxQuery: '&map_task=https://bad&map_ws=invalid&map_goal=-1&check=1' }), 'http://x')
+    for (const key of ['map_task', 'map_ws', 'map_goal', 'check']) expect(invalid.searchParams.has(key)).toBe(false)
+  })
   it('pair · back · meaning · rel · check 는 넘기지 않고 ret · from=map · task 만', () => {
     const href = finderItemHref('M2609#34', { ret: '/csat/browse?type=T-BLANK&purpose=killer', fromMap: true, mapCtxQuery: '&task=t.abc&ws=ws.read&step=evidence' })
     const u = new URL(href, 'http://x')

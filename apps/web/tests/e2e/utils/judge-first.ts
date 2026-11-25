@@ -114,11 +114,13 @@ export async function passJudge(page: Page, scene?: string): Promise<boolean> {
 }
 
 /**
- * 한 바퀴 중(CSAT_ANALYSIS_V2 2차 ④)에는 머리 탭(학습 지도로 · 이 유형 목록 · 서가 · 기출 찾기)이 머리에 없고
- * 「이 문항에서 얻은 것」(loop summary) 의 after-loop-nav 에만 선다. 판단을 지나 대조 → 「다음」 단추로 얻은 것까지 간다.
- * 머리 탭이 이미 보이면(판단 도구 없음 · v2 꺼짐) 그대로 돌아온다.
+ * 최신 공통 셸의 머리 탐색은 채점 자격·단계와 독립이다. 옛 화면에서만 얻은 것까지 이동한다.
  */
 export async function reachLoopNav(page: Page): Promise<void> {
+  if (await page.getByTestId('item-head-nav').isVisible().catch(() => false)) {
+    await expect(page.getByTestId('analysis-theater')).not.toHaveAttribute('data-record','loading', {timeout:60_000})
+    return
+  }
   await passJudge(page)
   // 「바로 해설 보기」 가 장면으로 섰으면(대조 없음) 「해설 다시 보기」 문으로 대조를 연다
   const reopen = page.getByTestId('judge-skipped-open').or(page.getByTestId('judge-prior-open')).filter({ visible: true }).first()

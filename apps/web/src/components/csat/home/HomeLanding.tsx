@@ -10,7 +10,7 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AlertTriangle, ArrowRight, ClipboardCheck, ListChecks, CornerUpLeft, Library, Compass } from 'lucide-react'
 
 import { track } from '@/lib/analytics/client'
@@ -30,6 +30,9 @@ import { CsatRail } from './CsatRail'
 import home from './home.module.css'
 import l from './home-landing.module.css'
 import { useCsatRecord } from './useCsatRecord'
+import { ExploreEntry } from './ExploreEntry'
+import system from './system-workspace.module.css'
+import { JourneyHeader } from './JourneyHeader'
 
 /** 지도 화면의 기록 · 상세 주소는 진단 화면 그대로(UX §7 — root 에서 MapScreen 을 재사용할 때 base 유지) */
 
@@ -62,7 +65,6 @@ export function HomeLanding({
   progress?: MapProgress | null
 }) {
   const router = useRouter()
-  const bannerId = useId()
   const returnTask = restore?.task ?? null
   const rec = useCsatRecord()
   // T-0456 — 서버 사본을 못 읽었다(reason=server_unavailable). 기기 기록이 비어 있어도 「기록 없음 · 처음 시작」이 아니라 「못 읽음」이다.
@@ -114,7 +116,7 @@ export function HomeLanding({
   }, [rec, suggest])
 
   return (
-    <div className={styles.root} data-csat-space data-testid="csat-home" data-suggest={rec ? suggest : 'loading'} data-record={rec ? (recordUnavailable ? 'unavailable' : 'ok') : 'loading'}>
+    <div className={`${styles.root} ${system.system}`} data-csat-space data-testid="csat-home" data-suggest={rec ? suggest : 'loading'} data-record={rec ? (recordUnavailable ? 'unavailable' : 'ok') : 'loading'}>
       {/* 서버 사본을 못 읽었으면 수를 확정하지 않는다(null) — 기기 기록만의 수를 「이어서 · 복습할 것」으로 팔지 않는다 */}
       <CsatRail place="home" exams={exams} dueCount={rec && !recordUnavailable ? (due ?? 0) + (set ? 1 : 0) : null} />
 
@@ -127,16 +129,10 @@ export function HomeLanding({
           </Link>
         </header>
 
+        <JourneyHeader kind="explore" title="기출분석공간" description="문항에서 고른 근거를 풀이 기준으로 바꾸고, 새 문항에 적용해 봐요."/>
         <div className={`${styles.canvas} ${l.canvas}`}>
           {/* ① 첫 제안 — 지도 초점이 맡는 경우에는 짧은 안내만 두고 지도 카드로 보낸다 */}
           <section className={l.suggest} aria-label="먼저 할 일" data-testid="home-suggest" data-kind={suggest}>
-            <svg className={l.bannerArt} aria-hidden="true" data-testid="home-banner-art">
-              <defs><pattern id={bannerId} width="192" height="192" patternUnits="userSpaceOnUse"><rect width="192" height="192" fill="var(--csat-ref-surface-secondary, #f6f6f5)" /><path d="M0 0h96a48 48 0 0 1-96 0M96 96h96a48 48 0 0 1-96 0" fill="var(--csat-ref-gray-200, #ececeb)" /><circle cx="48" cy="144" r="48" fill="var(--csat-ref-gray-200, #f0f0ee)" /><circle cx="144" cy="48" r="48" fill="var(--csat-ref-surface-hover, #f9f9f8)" /></pattern></defs>
-              <rect width="100%" height="100%" fill={`url(#${bannerId})`} />
-              <path d="M0 0h96v48a48 48 0 0 0 48 48h48v96h-48a48 48 0 0 1-48-48A48 48 0 0 0 48 96 48 48 0 0 1 0 48Z" fill="var(--csat-ref-teal-600, #00aaa4)" />
-              <circle cx="48" cy="144" r="48" fill="var(--csat-ref-green-600, #00a676)" /><circle cx="144" cy="144" r="48" fill="var(--csat-ref-green-600, #00a676)" /><circle cx="48" cy="240" r="48" fill="var(--csat-ref-pink-600, #eb4ca5)" /><circle cx="144" cy="240" r="48" fill="var(--csat-ref-teal-600, #00aaa4)" /><circle cx="240" cy="240" r="48" fill="var(--csat-ref-green-600, #00a676)" />
-              <svg x="100%" y="100%" width="1" height="1" overflow="visible"><circle cx="-48" cy="0" r="48" fill="var(--csat-ref-green-600, #00a676)" /><circle cx="-144" cy="0" r="48" fill="var(--csat-ref-teal-600, #00aaa4)" /><circle cx="-240" cy="0" r="48" fill="var(--csat-ref-green-400, #c9e6d5)" /><circle cx="-336" cy="0" r="48" fill="var(--csat-ref-green-600, #00a676)" /></svg>
-            </svg>
             <div className={l.suggestCard}>
             <div className={l.suggestHeading}><Compass size={15} aria-hidden="true" /><span>지금 이어갈 학습</span><span className={l.suggestBadge}>내 학습 공간</span></div>
             {recordUnavailable && !continueCardShown && (
@@ -275,6 +271,7 @@ export function HomeLanding({
             </div>
           </section>
 
+          <div id={!todaySlot ? 'csat-today' : undefined}><ExploreEntry /></div>
           {todaySlot}
 
           {/* ② 핵심 학습 지도 */}

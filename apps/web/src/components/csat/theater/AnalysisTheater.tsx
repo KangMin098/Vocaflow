@@ -104,7 +104,7 @@ import { EvidenceQuote } from './EvidenceQuote'
 import { GateDiff } from './PredictGate'
 import { ApplyNextLink, ContrastPanel, CriterionLine, DeeperMenu, type ApplyNextView } from './ContrastPanel'
 import { CauseProbe, type ProbeCall, type ProbeReply } from './CauseProbe'
-import { LoopRail, loopStage } from './LoopRail'
+import { LOOP_STAGES, LoopRail, loopProgress, loopStage, type LoopStage } from './LoopRail'
 import { LoopSummaryCard, pickLoopNext } from './LoopSummaryCard'
 import { CriterionCard } from './CriterionCard'
 import { RecheckFlow } from './RecheckFlow'
@@ -143,8 +143,9 @@ import { alignPassage } from '@/lib/csat/meaning-support/align'
 import { bridgeOf, buildItemUrl, parseMeaningParams, relationSentences, relationsOfUnit, sentencesOf, unitsForSentence } from '@/lib/csat/meaning-support/model'
 import { ItemFinderDialog, type FinderOrigin } from '@/components/csat/browse/ItemFinderDialog'
 import finderStyles from '@/components/csat/browse/item-finder.module.css'
+import learningStyles from './analysis-learning.module.css'
 import { EMPTY_FILTER } from '@/lib/csat/browse-model'
-import { EMPTY_SELECTION, finderItemHref, finderOriginFor, selectionFromBrowseHref, type FinderSelection } from '@/lib/csat/item-finder'
+import { EMPTY_SELECTION, finderBrowseHref, finderItemHref, finderOriginFor, selectionFromBrowseHref, type FinderSelection } from '@/lib/csat/item-finder'
 import styles from './theater.module.css'
 
 /** 「정답 보기」 요청 실패 — 사유(상태 코드로 가른 닫힌 값)를 실어 catch 에서 문구로 바꾼다 */
@@ -332,6 +333,7 @@ export function AnalysisTheater({
   lectureDisclosure = null,
   initialOverview = false,
   judge = null,
+  judgeUnavailableReason = null,
   availableScenes,
   v2 = false,
 }: {
@@ -342,6 +344,8 @@ export function AnalysisTheater({
   initialOverview?: boolean
   /** 판단 먼저(2026-11-14) — 서버가 채점할 수 있다고 확인한 문항에만 온다. examChoice · dx = 본인 시험 기록에서 읽은 답과 그 회차. 정답은 없다 */
   judge?: { examChoice: number | null; examMark?: ExamMark | null; dx: string | null; phase: JudgePhase; src: string | null; prior?: { choice: number; evidenceSentence: number | null } | null; recheckFlow?: RecheckFlowData | null } | null
+  /** 표시 안내만. 채점 자격·승인 플래그·정답 공개 판단을 변경하지 않는다. */
+  judgeUnavailableReason?: 'scope' | 'tool' | 'not-gradable' | null
   title: string
   typeName: string | null
   points: number | null
@@ -457,6 +461,11 @@ export function AnalysisTheater({
   // 대조 뒤 한 바퀴 화면 단계(3차 ⑨ · v2) — 대조 → 기준 → 적용 → 얻은 것. 마지막 화면에 한 번 닿으면 loopDone(같은 유형 다음 · 마치기가 그때 드러난다)
   const [loopStep, setLoopStep] = useState<LoopStep>('contrast')
   const [loopDone, setLoopDone] = useState(false)
+  // 공통 단계 표시는 실제 열린 본문과 확인된 사실만 사용한다(학습 기록으로 저장하지 않음).
+  const [journeySelected, setJourneySelected] = useState<LoopStage | null>(null)
+  const [journeyVisited, setJourneyVisited] = useState<LoopStage[]>([])
+  const [probeResult, setProbeResult] = useState<'done' | 'skipped' | null>(null)
+  const [answerRecordedHere, setAnswerRecordedHere] = useState(false)
   // 지금 왼쪽(문장 지도 · 원문의 선지 표시)에 비추는 선지
   const [contrastPick, setContrastPick] = useState<number | null>(null)
   const [contrastFolded, setContrastFolded] = useState(false)
@@ -534,7 +543,10 @@ export function AnalysisTheater({
     track({ name: 'csat_path_chosen', props: { axis: 'finder', need: 'none', origin: o, action: 'open' } })
     setFinderOpen(o)
   }
-  const finderRet = backTo === 'browse' ? backHref : null
+  const shelfHref = finderBrowseHref(EMPTY_SELECTION, finder ?? {})
+  const typeDestination = typeHref ? finderBrowseHref(selectionFromBrowseHref(typeHref) ?? EMPTY_SELECTION, finder ?? {}) : null
+  const backDestination = backTo === 'browse' && finder?.fromMap ? finderBrowseHref(selectionFromBrowseHref(backHref) ?? EMPTY_SELECTION, finder) : backHref
+  const finderRet = backTo === 'browse' ? backDestination : null
   const finderInitial: FinderSelection =
     finderOpen === 'compare' && typeId
       ? { filter: { ...EMPTY_FILTER, type: typeId }, purpose: null }
@@ -722,6 +734,7 @@ export function AnalysisTheater({
         return
       }
       judgeClosed.current = true
+      setAnswerRecordedHere(body.stored === true)
       track({ name: 'csat_judge_submitted', props: { phase: judge?.phase ?? 'practice', origin: judge?.dx ? 'exam' : 'app', correct: body.isCorrect === true, evidence_picked: c.evidenceSentence != null, stored: body.stored === true, sec: m.sec } })
       if (!body.reveal && body.probe) {
         // 틀렸고 확인 문항이 열린 문항 — 정답은 아직 오지 않았다. 확인을 마치거나 건너뛸 때 받는다
@@ -775,7 +788,7 @@ export function AnalysisTheater({
     return body
   }
   // 확인을 마쳤거나 건너뛴다 — 이때 처음으로 정답 · 해설을 받는다
-  const finishProbe = async () => {
+  const finishProbe = async (skipped = true) => {
     const id = session?.id
     if (!probing || !id || probeFinishing) return
     setProbeFinishing(true)
@@ -787,6 +800,7 @@ export function AnalysisTheater({
         return
       }
       await applyJudged(body, id)
+      setProbeResult(skipped ? 'skipped' : 'done')
     } catch {
       setProbeFinishError('연결이 끊겨 해설을 열지 못했어요. 다시 눌러 주세요')
     } finally {
@@ -1258,7 +1272,7 @@ export function AnalysisTheater({
         session={session}
         result={committed && !isSkipPrediction(committed) && mine && !withheld && revealed ? grade(mine, gate) : null}
         next={nextLive}
-        typeHref={typeHref}
+        typeHref={typeDestination}
         now={Date.now()}
         reviewDays={doneReviewDays}
         onReview={review}
@@ -1317,6 +1331,11 @@ export function AnalysisTheater({
     skipJudge('button')
     void requestReveal('judgment_scene').then((ok) => {
       if (!ok) return
+      if (overview) selectEnvironment(false,'replace')
+      setTab('analysis')
+      setJourneySelected(null)
+      setLoopStep('contrast')
+      setDeeperOpen(false)
       setContrastFolded(false)
       setContrast(true)
     })
@@ -1326,6 +1345,11 @@ export function AnalysisTheater({
   const reopenContrast = () => {
     void requestReveal('judgment_scene').then((ok) => {
       if (!ok) return
+      if (overview) selectEnvironment(false,'replace')
+      setTab('analysis')
+      setJourneySelected(null)
+      setLoopStep('contrast')
+      setDeeperOpen(false)
       setContrastPick(priorAnswer?.choice ?? null)
       setContrastFolded(false)
       setContrast(true)
@@ -1618,6 +1642,8 @@ export function AnalysisTheater({
   const flowRanges = paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), flowSentences)
   // 3차 ⑦ — 지문이 열려 있으면 대조를 지문 위에서: 정답 근거 초록 밑줄 · 내가 끌린 구절 빨간 점선 · 고른 선지 자리 깜빡. 공개 자료(제출 응답)가 온 뒤에만
   const contrastOnPaper = contrastOnPaperFor({ v2, contrastOn, paperShown: paperVisible(paperOpen, narrow), paperReady: paperStatus === 'ready', mapSentences: map?.sentences.length ?? 0 })
+  // 기준·적용·정리는 그 본문을 우선한다. 원본 이미지 유형도 지도 칸이 본문을 밀어내지 않는다.
+  const loopMapHidden = contrastOnPaper || (v2 && contrastOn && loopStep !== 'contrast')
   const toneRanges = (id: string | null) => (id ? paperSentenceRanges(currentPassage, (map?.sentences ?? []).map((x) => x.chars), map?.placements.find((x) => x.id === id)?.sentences ?? []) : [])
   // 정답 근거 = 문장 초록 밑줄 · 끌린 구절 = 끌린 까닭이 인용한 구절 자리만 빨간 점선(못 찾으면 그 문장) · 내가 짚은 문장 = 옅은 테
   const paperTones = (() => {
@@ -1669,9 +1695,26 @@ export function AnalysisTheater({
   }
   const toolTabs = TABS.filter((t) => t.id !== 'analysis')
   // 한 바퀴(판단 ~ 대조) 동안은 지금 단계의 주 행동 하나만 — 강의 · 읽기 · 진행 · 같은 유형 · 속도는 「더 깊이」 를 연 뒤(또는 대조를 나간 뒤)에만 낸다(2차 ②)
-  const loopFocus = v2 && Boolean(judge) && !deeperOpen && tab === 'analysis' && (judging || probing != null || contrastOn)
-  // 한 바퀴 중(2차 ④) — 머리 탭(분석 환경 · 목록 · 기출 찾기)은 「이 문항에서 얻은 것」 뒤로 옮긴다
-  const loopNavLater = v2 && Boolean(judge)
+  const loopFocus = v2 && !deeperOpen && tab === 'analysis' && (judging || probing != null || contrastOn)
+  const journeyStage = loopStage({
+    phase:judge?.phase ?? 'practice', judging, probing:probing != null, contrastOn, criterionKept:principleSaved, step:loopStep,
+    visible:!overview && tab === 'analysis' && !withheld,
+    hasCriterion:Boolean(criterion),
+    contentStage:!contrastOn && revealed && scene === 'principle' && criterion ? 'criterion' : null,
+  })
+  useEffect(() => {
+    if (journeyStage) setJourneyVisited(old => old.includes(journeyStage) ? old : [...old,journeyStage])
+  }, [journeyStage])
+  const journeyProgress = loopProgress({
+    active:journeyStage, judgeAvailable:Boolean(judge),
+    judgeReason:judgeUnavailableReason === 'scope' ? '이 회차는 현재 먼저 풀기 채점이 열려 있지 않아요. 원문과 분석은 살펴볼 수 있어요.' : judgeUnavailableReason === 'tool' ? '이 문항은 전용 판단 도구를 사용하는 자료예요. 장면 분석의 문항 성립에서 준비된 도구를 이용하세요.' : undefined,
+    recordedAnswer:Boolean(priorAnswer || judged?.stored || answerRecordedHere), practicedAnswer:Boolean(judged && !judged.stored),
+    viewedFirst:skippedBefore || Boolean(session && session.stage !== 'open' && session.help === 'viewed_first'),
+    revealed:Boolean(revealed), withheld, criterionAvailable:Boolean(criterion), criterionSaved:principleSaved,
+    phase:judge?.phase ?? 'practice', probeResult, visited:journeyVisited,
+  })
+  const journeyMode = overview ? '한눈에 분석' : tab !== 'analysis' ? TABS.find(t => t.id===tab)?.label ?? '분석' : !journeyStage ? `장면 분석 · ${sceneDef?.label ?? '평가 과제'}` : null
+  const noticeStage = journeySelected ?? (!journeyStage ? 'judge' : null)
   const loopHoldsNav = loopHoldsNavFor({ v2, hasLoop: Boolean(judge), finished, contrastOn, step: loopStep, loopDone })
   const goLoopStep = (s: LoopStep) => {
     setLoopStep(s)
@@ -1681,6 +1724,7 @@ export function AnalysisTheater({
   }
   const selectEnvironment = (next: boolean, how: 'push' | 'replace' = 'push') => {
     setOverview(next)
+    setJourneySelected(null)
     setTab('analysis')
     const url = new URL(window.location.href)
     if (next) url.searchParams.set('view', 'overview')
@@ -1696,7 +1740,7 @@ export function AnalysisTheater({
   const headNav = (
     <>
         <div className={styles.environmentTabs} role="group" aria-label="분석 환경">
-          <button type="button" aria-pressed={!overview} onClick={() => selectEnvironment(false)}>기존 분석</button>
+          <button type="button" aria-pressed={!overview} onClick={() => selectEnvironment(false)} data-testid="scene-mode-open">장면 분석</button>
           <button type="button" aria-pressed={overview} onClick={() => selectEnvironment(true)} data-testid="overview-open">한눈에 분석</button>
         </div>
         <nav className={styles.crumbs} aria-label="목록으로">
@@ -1710,12 +1754,12 @@ export function AnalysisTheater({
               학습 지도로
             </Link>
           ) : null}
-          {typeHref ? (
-            <Link className={styles.back} href={typeHref} onClick={back('type')} data-testid="item-back-type">
+          {typeDestination ? (
+            <Link className={styles.back} href={typeDestination} onClick={back('type')} data-testid="item-back-type">
               이 유형 목록
             </Link>
           ) : null}
-          <Link className={styles.back} href="/csat/browse" onClick={back('browse')} data-testid="item-back-browse">
+          <Link className={styles.back} href={shelfHref} onClick={back('browse')} data-testid="item-back-browse">
             서가
           </Link>
         </nav>
@@ -1729,20 +1773,16 @@ export function AnalysisTheater({
   )
 
   return (
-    <div className={styles.workspace} data-csat-theater data-testid="analysis-theater" data-v2={v2 ? 'on' : undefined} data-paper={v2 ? (paperOpen ? 'open' : 'closed') : undefined} ref={theaterRef} tabIndex={-1}>
+    <div className={`${styles.workspace} ${v2 ? learningStyles.workspace : ''}`} data-csat-theater data-testid="analysis-theater" data-v2={v2 ? 'on' : undefined} data-record={session === undefined ? 'loading' : session === null ? 'blocked' : 'ready'} data-paper={v2 ? (paperOpen ? 'open' : 'closed') : undefined} ref={theaterRef} tabIndex={-1}>
       {/* ── 문항 머리: ← · 회차/번호/유형 · 학습 지도/목록 복귀 · 강의 도구 ─────────────── */}
       <header className={styles.bar}>
-        <Link className={styles.backIcon} href={backHref} onClick={back(backTo)} data-testid="item-back-home" data-back={backTo} aria-label={backTo === 'browse' ? '기출 탐구 — 고른 조건으로' : '내 학습 지도'}>
+        <Link className={styles.backIcon} href={backDestination} onClick={back(backTo)} data-testid="item-back-home" data-back={backTo} aria-label={backTo === 'browse' ? '기출 탐구 — 고른 조건으로' : '내 학습 지도'}>
           <ChevronLeft size={16} aria-hidden />
         </Link>
         <h1 className={styles.docTitle}>{title}</h1>
         {typeName ? <span className={styles.tag}>{typeName}</span> : null}
         {points ? <span className={styles.tag}>{points}점</span> : null}
-        {loopNavLater ? null : headNav}
-        {/* 한 바퀴 동안 머리 탭은 접혀도, 지도에서 온 문항은 돌아갈 길 하나를 머리에 남긴다(얻은 것 화면에서는 headNav 안에 있다) */}
-        {loopNavLater && mapReturn && loopStep !== 'summary' ? (
-          <Link className={styles.back} href={mapReturn} data-testid="item-back-map">학습 지도로</Link>
-        ) : null}
+        <div className={learningStyles.headNav} data-testid="item-head-nav">{headNav}</div>
         {v2 ? (
           <button type="button" className={styles.moreBtn} aria-expanded={moreOpen} aria-controls="item-lecture-tools" onClick={() => setMoreOpen((o) => !o)} data-testid="item-more">
             <MoreHorizontal size={15} aria-hidden /> 더 보기
@@ -1781,6 +1821,22 @@ export function AnalysisTheater({
           ) : null}
         </div>
       </header>
+      {v2 ? <section className={learningStyles.journey} aria-label="문항 학습 단계" data-testid="item-journey">
+        <LoopRail stage={journeyStage} progress={journeyProgress} selected={journeySelected} onSelect={setJourneySelected}/>
+        {noticeStage ? <div id="loop-stage-notice" className={learningStyles.journeyNotice} data-testid="loop-stage-notice" data-for={noticeStage}>
+          <div><p><b>{journeyMode ?? LOOP_STAGES.find(s=>s.id===noticeStage)?.label}</b><span>{journeyProgress[noticeStage].label}</span></p><p>{session === undefined ? '학습 기록을 확인하고 있어요.' : journeyProgress[noticeStage].reason}</p></div>
+          <div className={learningStyles.journeyActions}>
+            {(noticeStage==='judge' || noticeStage==='contrast') && !judging && !probing ? <button type="button" onClick={reopenContrast} disabled={revealState==='pending' || session === undefined} data-testid="journey-open-contrast">{priorAnswer ? '내 판단과 대조 열기' : '정답·해설 열고 대조'}</button> : null}
+            {(noticeStage==='contrast' || noticeStage==='criterion' || noticeStage==='apply' || noticeStage==='summary') && judging ? <button type="button" onClick={skipToContrast} disabled={judgePending}>해설 먼저 열고 대조</button> : null}
+            {(noticeStage==='criterion' || noticeStage==='apply' || noticeStage==='summary') && !judging && !probing && revealed && !withheld && (noticeStage!=='criterion' || criterion) ? <button type="button" onClick={() => { selectEnvironment(false,'replace'); setContrast(true); goLoopStep(noticeStage) }} data-testid={`journey-open-${noticeStage}`}>{noticeStage==='criterion' ? '풀이 기준 본문 열기' : noticeStage==='apply' ? '새 문항 적용 보기' : '이 문항에서 얻은 것 보기'}</button> : null}
+            {(noticeStage==='criterion' || noticeStage==='apply' || noticeStage==='summary') && (!revealed || withheld) && !judging && !probing ? <button type="button" onClick={reopenContrast} disabled={revealState==='pending'}>정답·해설 열고 대조</button> : null}
+            {noticeStage==='recheck' ? <Link href="/csat?view=continue">이어서 · 복습</Link> : null}
+            {noticeStage==='judge' && judgeUnavailableReason==='tool' ? <button type="button" onClick={() => { selectEnvironment(false,'replace'); setContrast(false); pickScene('judgment') }}>문항 성립 도구 보기</button> : null}
+            {noticeStage==='judge' && finder && judge?.src ? <Link href={finderItemHref(fromItemSlug(judge.src),{ret:finderRet,fromMap:finder.fromMap,mapCtxQuery:finder.mapCtxQuery})}>출발 문항 기록 보기</Link> : null}
+            {journeySelected ? <button type="button" onClick={() => setJourneySelected(null)} aria-label="단계 안내 닫기">안내 닫기</button> : null}
+          </div>
+        </div> : <div id="loop-stage-notice" hidden/>}
+      </section> : null}
       {chooser && lec ? (
         <section
           className={styles.lectureChooser}
@@ -1964,7 +2020,7 @@ export function AnalysisTheater({
                   {nextLive.revisit ? `이 유형을 다 봤어요 · ${nextLive.label} 다시 보기` : '같은 유형 다음 문항'}
                 </Link>
               ) : (
-                <Link href={typeHref ?? '/csat/browse'}>이 유형 목록</Link>
+                <Link href={typeDestination ?? shelfHref}>이 유형 목록</Link>
               )}
             </div>
           </div>
@@ -1972,10 +2028,9 @@ export function AnalysisTheater({
 
         {/* ── 메인 작업 프레임 ─────────────────────────────── */}
         <section className={styles.main} data-testid="workspace-frame" data-scene={scene} data-group={group.id} data-judging={judging || probing != null}>
-          {v2 && judge ? <LoopRail stage={loopStage({ phase: judge.phase, judging, probing: probing != null, contrastOn, criterionKept: principleSaved, step: loopStep })} /> : null}
           {probing ? (
             <div className={styles.judgeFirstPane}>
-              <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={() => void finishProbe()} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
+              <CauseProbe probe={probing.probe} wrongChoice={probing.choice} fromExam={judge?.dx != null} send={sendProbe} onFinish={how => void finishProbe(how.skipped)} finishing={probeFinishing} finishError={probeFinishError} onSentence={setJudgeSentence} />
             </div>
           ) : null}
           {judging && recheckCriteria.length ? (
@@ -1988,6 +2043,7 @@ export function AnalysisTheater({
           {judging ? (
             <div className={styles.judgeFirstPane}>
               <JudgeFirst
+                typeId={typeId}
                 sentences={(map?.sentences ?? []).map((x) => x.chars)}
                 examChoice={judge?.examChoice ?? null}
                 examMark={judge?.examMark ?? null}
@@ -2084,10 +2140,10 @@ export function AnalysisTheater({
               <TypeJudgment key={`${judgmentItem.id}@${judgmentItem.version.analysisVersion}:${judgmentItem.version.unitsHash}`} item={judgmentItem} reveal={judgmentReveal} stages={['first']} />
             </section>
           ) : null}
-          <div className={styles.panes} data-collapsed={evidenceCollapsed || contrastOnPaper} ref={panesRef}>
-            {!evidenceCollapsed && !contrastOnPaper ? <EvidenceResizer panesRef={panesRef} /> : null}
+          <div className={styles.panes} data-collapsed={evidenceCollapsed || loopMapHidden} ref={panesRef}>
+            {!evidenceCollapsed && !loopMapHidden ? <EvidenceResizer panesRef={panesRef} /> : null}
             {/* ── 근거·관계 판: 선택한 근거의 위치 · 관계 · 대조를 지문 위에서 할 때는 빠진다(3차 ⑦) ── */}
-            {!evidenceCollapsed && !contrastOnPaper ? (
+            {!evidenceCollapsed && !loopMapHidden ? (
               <section className={styles.pane} aria-label="근거·관계" data-testid="pane-evidence" data-view={showRelation ? 'relation' : 'map'}>
                 <div className={styles.paneHead}>
                   <Code2 size={13} aria-hidden />
@@ -2242,9 +2298,6 @@ export function AnalysisTheater({
                           onKeepCriterion={() => savePrinciple()}
                           next={pickLoopNext({ apply: (judge?.phase ?? 'practice') === 'practice' && applyNext ? { href: `/csat/item/${applyNext.slug}?phase=transfer&src=${toItemSlug(itemId)}${carry}`, kind: applyNext.kind } : null })}
                         >
-                        <div className={styles.afterLoopNav} role="group" aria-label="이 문항 다음에 볼 곳" data-testid="after-loop-nav">
-                          {headNav}
-                        </div>
                         <DeeperMenu
                           open={deeperOpen}
                           onOpen={setDeeperOpen}
@@ -2654,6 +2707,7 @@ export function AnalysisTheater({
       {finder && finderOpen ? (
         <ItemFinderDialog
           origin={finderOpen}
+          browseContext={{ fromMap: finder.fromMap, mapCtxQuery: finder.mapCtxQuery }}
           initial={finderInitial}
           currentItemId={itemId}
           // 다른 문항은 기본 장면에서 · 검증된 복귀 문맥(서가 ret · 지도 from/task/ws/step)만 — 비교 pair/back · 원문 이해 · check 는 넘기지 않는다

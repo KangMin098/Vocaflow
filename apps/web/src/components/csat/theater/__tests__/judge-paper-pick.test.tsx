@@ -52,9 +52,11 @@ describe('judge-paper-pick', () => {
     expect(h).toContain('문제지를 열면 문장을 직접 고를 수 있어요.')
   })
 
-  it('정답 · 근거 번호를 담지 않는다', () => {
+  it('정답과 정답 근거의 특정 번호를 미리 담지 않는다', () => {
     const h = html({ paperStatus: 'ready' })
-    expect(h).not.toMatch(/answer|정답/)
+    // 「확정한 뒤 정답 근거와 견주기」 같은 일반 안내는 정답 공개가 아니다.
+    expect(h).not.toMatch(/data-(?:answer|correct|solution)=|answerChoice|answerNo/)
+    expect(h).not.toMatch(/정답(?:은|[:：])\s*[①②③④⑤1-5]|정답\s*근거\s*\d+(?:번째|번)/)
   })
 })
 

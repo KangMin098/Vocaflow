@@ -10,16 +10,20 @@
 // 일곱 장면을 사이트 메뉴로 올리지 않는다. 옛 목적별 · 유형별 · 회차별 주소(`/csat?need=` · `?tab=trap` · `/csat/browse?type=` · `?exam=`)는
 // 그대로 열린다(옛 URL 전용) — 레일에서만 내려온다. 어느 메뉴를 골랐는지는 `csat_path_chosen{axis:'menu'}` 가 센다.
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { BookMarked, Crosshair, FlaskConical, History, Home, Library, Map as MapIcon, Microscope, NotebookPen, Search, Sparkles, Stethoscope, Target, Timer } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { BookMarked, Crosshair, FlaskConical, History, Home, Library, Map as MapIcon, Menu, Microscope, NotebookPen, Search, Sparkles, Stethoscope, Target, Timer, X } from 'lucide-react'
 
 import { track } from '@/lib/analytics/client'
 import { RECENT_FROM } from '@/lib/csat/trap-atlas'
 import { EMPTY_SELECTION, finderItemHref } from '@/lib/csat/item-finder'
+import { mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
+import { useFocusTrap } from '@/lib/ui/use-focus-trap'
+import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 import { ItemFinderDialog } from '../browse/ItemFinderDialog'
 import { GoalEntryRailLink } from './GoalEntry'
 
 import styles from '../space/space.module.css'
+import system from './system-workspace.module.css'
 
 export type RailPlace = 'home' | 'continue' | 'record' | 'diagnosis' | 'browse' | 'need' | 'type' | 'exam' | 'item' | 'practice' | 'formulas' | 'dissect'
 export type NeedId = 'start' | 'killer' | 'trap' | 'evidence' | 'recent'
@@ -63,6 +67,28 @@ export function CsatRail({
   // 왼쪽 위 표지로 전환하고 이 기기에 선택을 남긴다.
   const [collapsed, setCollapsed] = useState(false)
   const [finderOpen, setFinderOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const menuRef = useRef<HTMLElement>(null)
+  const afterUnwindRef = useRef<(() => void) | null>(null)
+  useCloseOnBack(mobileOpen, () => setMobileOpen(false), { afterUnwindRef })
+  useFocusTrap(mobileOpen, menuRef)
+  useEffect(() => {
+    if (!mobileOpen) return
+    const old = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setMobileOpen(false) } }
+    document.addEventListener('keydown', escape)
+    return () => { document.body.style.overflow = old; document.removeEventListener('keydown', escape) }
+  }, [mobileOpen])
+  const openFinder = () => {
+    if (mobileOpen) { afterUnwindRef.current = () => setFinderOpen(true); setMobileOpen(false) }
+    else setFinderOpen(true)
+    track({ name: 'csat_path_chosen', props: { axis: 'finder', need: 'none', origin: place === 'home' ? 'home' : 'browse', action: 'open' } })
+  }
+  const finderContext = () => {
+    const q = typeof window === 'undefined' ? new URLSearchParams() : new URLSearchParams(window.location.search)
+    return { fromMap: q.get('from') === 'map' || place === 'home' || place === 'diagnosis', mapCtxQuery: mapReturnQuery(parseMapReturn(returnQueryOf(Object.fromEntries(q)))) }
+  }
   useEffect(() => {
     try {
       if (localStorage.getItem(RAIL_KEY) === 'open') setCollapsed(false)
@@ -84,13 +110,26 @@ export function CsatRail({
   }
 
   return (<>
-    <nav className={styles.rail} aria-label="기출분석공간 메뉴" data-testid="csat-rail" data-collapsed={collapsed ? 'true' : 'false'}>
+    <div className={system.mobileBar} data-testid="csat-mobile-bar"><Link className={system.mobileBrand} href="/csat"><Microscope size={18} aria-hidden />기출분석공간</Link><button type="button" onClick={openFinder} aria-label="기출 찾기" aria-haspopup="dialog"><Search size={17} aria-hidden /></button><button type="button" onClick={() => setMobileOpen(true)} aria-label="학습 메뉴 열기" aria-expanded={mobileOpen} data-testid="csat-mobile-menu"><Menu size={19} aria-hidden /></button></div>
+    {mobileOpen ? <div className={system.mobileBackdrop} onMouseDown={() => setMobileOpen(false)} /> : null}
+    <nav ref={menuRef} className={`${styles.rail} ${system.nav}`} aria-label="기출분석공간 메뉴" data-testid="csat-rail" data-collapsed={collapsed ? 'true' : 'false'} data-mobile-open={mobileOpen} onClickCapture={e => {
+      if (!mobileOpen) return
+      const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]')
+      if (!link || link.dataset.testid === 'rail-toggle' || !link.getAttribute('href')?.startsWith('/csat')) return
+      e.preventDefault()
+      e.stopPropagation()
+      // 오버레이 이력을 걷은 뒤 기존 Next Link가 이동을 맡는다. 메뉴 선택 이벤트도 한 번만 나간다.
+      afterUnwindRef.current = () => { if (link.isConnected) link.click() }
+      setMobileOpen(false)
+    }}>
+      <button type="button" className={system.mobileClose} aria-label="학습 메뉴 닫기" onClick={() => setMobileOpen(false)}><X size={19} aria-hidden /></button>
       <Link
         className={styles.mark}
         href="/csat"
         onClick={(e) => {
           e.preventDefault()
-          toggle()
+          if (mobileOpen) setMobileOpen(false)
+          else toggle()
         }}
         aria-expanded={!collapsed}
         aria-label={collapsed ? '기출분석공간 메뉴 펼치기' : '기출분석공간 메뉴 접기'}
@@ -104,6 +143,7 @@ export function CsatRail({
       </Link>
 
       <div className={styles.group}>
+        <span className={system.sectionLabel}>학습 작업 공간</span>
         <Link
           className={styles.railItem}
           href="/csat"
@@ -125,8 +165,9 @@ export function CsatRail({
           기출 탐구
         </Link>
       </div>
-      <div className={styles.railShortcuts}>
-        <div className={styles.railPersonal} role="group" aria-label="내 자료" data-testid="home-mine">
+      <div className={`${styles.railShortcuts} ${system.shortcuts}`}>
+        <div className={`${styles.railPersonal} ${system.personal}`} role="group" aria-label="내 자료" data-testid="home-mine">
+          <span className={system.sectionLabel}>이어갈 학습과 내 자료</span>
           {PERSONAL_LINKS.map(item => <Link key={item.place} href={item.href} className={styles.railItem} aria-current={cur(place === item.place)} data-menu={item.place} data-testid={item.place === 'continue' ? 'home-continue' : undefined} onClick={() => track({ name: 'csat_path_chosen', props: { axis: 'menu', need: 'none', menu: item.place } })}>
             <item.Icon size={15} aria-hidden="true" />{item.label}
             {item.place === 'continue' && dueCount ? <span className={styles.railCount} title="이어서 · 복습할 것">{n(dueCount)}</span> : null}
@@ -134,12 +175,12 @@ export function CsatRail({
           {/* 학습지도 v5 「목표까지」 — 엔진 스위치가 켜졌을 때만(꺼지면 null · S45) */}
           <GoalEntryRailLink />
         </div>
-        <div className={styles.railFooter}>
+        <div className={`${styles.railFooter} ${system.footer}`}>
           <Link className={styles.railStart} href="/csat#csat-today" data-testid="home-start" onClick={() => track({ name: 'csat_resume_clicked', props: { kind: 'start', from: place === 'home' ? 'home' : 'rail' } })}><Sparkles size={14} aria-hidden="true" />처음이라면 여기서 시작</Link>
-          <button type="button" className={styles.railSearch} data-testid="home-finder-open" aria-haspopup="dialog" onClick={() => { track({ name: 'csat_path_chosen', props: { axis: 'finder', need: 'none', origin: place === 'home' ? 'home' : 'browse', action: 'open' } }); setFinderOpen(true) }}><Search size={14} aria-hidden="true" />기출 찾기</button>
+          <button type="button" className={styles.railSearch} data-testid="home-finder-open" aria-haspopup="dialog" onClick={openFinder}><Search size={14} aria-hidden="true" />기출 찾기</button>
         </div>
       </div>
     </nav>
-    {finderOpen && <ItemFinderDialog origin={place === 'home' ? 'home' : 'browse'} initial={EMPTY_SELECTION} hrefFor={id => finderItemHref(id, { fromMap: place === 'home' || place === 'diagnosis' })} onClose={() => setFinderOpen(false)} />}
+    {finderOpen && <ItemFinderDialog origin={place === 'home' ? 'home' : place === 'item' ? 'item' : 'browse'} initial={EMPTY_SELECTION} browseContext={finderContext()} hrefFor={id => finderItemHref(id, finderContext())} onClose={() => setFinderOpen(false)} />}
   </>)
 }

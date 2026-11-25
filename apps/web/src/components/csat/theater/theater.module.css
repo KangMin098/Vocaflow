@@ -1090,3 +1090,9 @@
 .applyCriterion p { margin: 6px 0 0; font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--t1); }
 .applyNextPrimary a { background: var(--t1); color: var(--bg); border-color: var(--t1); font-size: 14.5px; font-weight: 600; }
 .applyNextPrimary a:hover { border-color: var(--t1); opacity: .92; }
+/* 공통 단계의 클릭은 안내만 고른다. 현재 본문과 수행 상태는 별도로 표시한다. */
+.loopStageButton { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; width:100%; min-width:44px; min-height:64px; padding:6px 4px; border-radius:10px; text-align:center; }
+.loopStageButton small { font-size:10px; font-weight:400; line-height:1.4; }
+.loopStageButton[aria-pressed='true'] { outline:1px solid var(--bd); outline-offset:-1px; }
+.loopRail li[data-state='skipped'] .loopDot { border-style:dashed; background:transparent; color:var(--t2); }
+.loopRail li[data-state='unavailable'] .loopDot { border-style:dotted; background:transparent; color:var(--t2); }

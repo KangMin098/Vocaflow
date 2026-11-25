@@ -1035,3 +1035,4 @@
   .railStart,
   .railSearch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; white-space: nowrap; }
 }
+.row[data-selected='true'] { box-shadow:inset 3px 0 var(--t1); background:var(--bg2); }

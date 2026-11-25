@@ -9,6 +9,7 @@ import { CsatWorkspace, type BrowseEntry } from '@/components/csat/browse/CsatWo
 import { loadBrowseCatalog } from '@/lib/csat/browse'
 import { parseBrowseParams } from '@/lib/csat/browse-url'
 import { railExams } from '@/lib/csat/rail-data'
+import { parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 
 export const metadata: Metadata = { title: '전체 서가 — 기출분석공간', description: '수능·모의평가 기출을 유형·회차·목적으로 골라 근거와 오답 설계를 봅니다.' }
 export const dynamic = 'force-dynamic'
@@ -20,5 +21,6 @@ export default async function CsatBrowsePage({ searchParams }: { searchParams: P
   // 기출 탐구 조건(v3 M1) — 목적 · 유형 · 회차 · 상태 · 학년도 · 출처 · 학년 · 검색어. 닫힌 값만(browse-url)
   const entry: BrowseEntry = parseBrowseParams(Object.fromEntries(Object.entries(params).map(([k, v]) => [k, one(v)])))
   // 쿼리가 바뀌면 다시 세운다 — 메뉴의 유형 · 회차 · 목적 링크는 같은 경로 안의 이동이다
-  return <CsatWorkspace key={JSON.stringify(entry)} browse={browse} exams={await railExams()} entry={entry} />
+  const mapContext = one(params.from) === 'map' ? parseMapReturn(returnQueryOf(params)) : null
+  return <CsatWorkspace key={JSON.stringify([entry, mapContext])} browse={browse} exams={await railExams()} entry={entry} mapContext={mapContext} />
 }

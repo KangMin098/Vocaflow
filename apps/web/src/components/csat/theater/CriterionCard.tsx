@@ -22,6 +22,7 @@ export interface CriterionCardProps {
 
 export function CriterionCard({ criterion, kept, onKeep }: CriterionCardProps) {
   const [text, setText] = useState(criterion.statement)
+  const [boundary, setBoundary] = useState<'when' | 'limit'>(criterion.when.length ? 'when' : 'limit')
   const id = useId()
   const empty = !text.trim()
   // ⑮ 유형 공통 기준은 옅은 한 줄 — 문항별 기준(카드)과 모양을 가른다. 고쳐 쓰기 없이 그대로 담는다
@@ -43,20 +44,26 @@ export function CriterionCard({ criterion, kept, onKeep }: CriterionCardProps) {
       <h3 id={`${id}-label`} className={styles.label} tabIndex={-1} data-loop-head>{criterion.label}</h3>
       <p className={`${styles.text} break-keep`}>{criterion.statement}</p>
       {criterion.when.length || criterion.whenNot.length ? (
+        <div className={styles.boundary} data-testid="criterion-boundary" data-boundary={boundary}>
+          <div className={styles.boundaryTabs} aria-label="기준의 적용 범위">
+            {criterion.when.length ? <button type="button" aria-pressed={boundary==='when'} onClick={() => setBoundary('when')}>통하는 조건</button> : null}
+            {criterion.whenNot.length ? <button type="button" aria-pressed={boundary==='limit'} onClick={() => setBoundary('limit')}>안 통하는 조건</button> : null}
+          </div>
         <dl className={styles.when}>
           {criterion.when.length ? (
-            <div>
+            <div hidden={boundary!=='when'}>
               <dt>통하는 조건</dt>
               <dd className="break-keep">{criterion.when.join(' · ')}</dd>
             </div>
           ) : null}
           {criterion.whenNot.length ? (
-            <div>
+            <div hidden={boundary!=='limit'}>
               <dt>안 통하는 조건</dt>
               <dd className="break-keep">{criterion.whenNot.join(' · ')}</dd>
             </div>
           ) : null}
         </dl>
+        </div>
       ) : null}
       <div className={styles.edit}>
         {kept ? null : (

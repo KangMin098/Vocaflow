@@ -17,6 +17,7 @@ import { CIRCLED, type TheaterBlock } from '@/lib/csat/theater'
 
 import styles from './theater.module.css'
 import gistStyles from './contrast-gist.module.css'
+import learningStyles from './analysis-learning.module.css'
 
 export interface ContrastOutcome {
   isCorrect: boolean
@@ -212,7 +213,7 @@ export function ContrastPanel({
       )
     }
     return (
-      <div className={`${styles.contrast} ${gistStyles.roomForNext}`} data-testid="contrast-panel" data-v2="true" data-case={outcome ? (outcome.isCorrect ? 'correct' : 'wrong') : 'skipped'}>
+      <div className={`${styles.contrast} ${gistStyles.roomForNext} ${learningStyles.contrast}`} data-testid="contrast-panel" data-v2="true" data-case={outcome ? (outcome.isCorrect ? 'correct' : 'wrong') : 'skipped'}>
         {sentenceCount > 0 && !onPaper ? (
           <figure className={styles.evidenceStrip} data-testid="contrast-strip">
             <ol aria-label="지문의 문장 자리">

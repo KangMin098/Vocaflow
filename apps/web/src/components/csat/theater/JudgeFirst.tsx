@@ -17,6 +17,8 @@ import { CIRCLED } from '@/lib/csat/theater'
 
 import { judgePickMode } from './judge-paper-pick'
 import styles from './theater.module.css'
+import learning from './analysis-learning.module.css'
+import { TypeClue } from '../browse/TypeClue'
 
 export interface JudgeCommit {
   /** dx 채움이면 null — 서버가 시험 기록에서 읽는다 */
@@ -64,7 +66,9 @@ export function JudgeFirst({
   v2 = false,
   paperStatus = null,
   selectedSentence,
+  typeId,
 }: {
+  typeId?: string | null
   /** 2차 ③ — 문제지 상태(v2 에서만 씀). ready 면 문장은 문제지 위에서 고르고 막대를 내보이지 않는다 · loading 이면 기다림 표시 */
   paperStatus?: 'loading' | 'missing' | 'unreadable' | 'ready' | null
   /** 문제지 위에서 고른 문장(0부터) — 화면이 내려 준다. undefined 면 이 칸이 스스로 들고 있다 */
@@ -94,7 +98,7 @@ export function JudgeFirst({
   onSentence?: (n: number | null) => void
 }) {
   const [choice, setChoice] = useState<number | null>(null)
-  const [sentence, setSentence] = useState<number | null>(null)
+  const [sentence, setSentence] = useState<number | null>(selectedSentence ?? null)
   const [confidence, setConfidence] = useState<JudgeConfidence | null>(null)
   // 판단 소요 시간 — 이 칸이 화면에 선 때부터 확정까지
   const startedAt = useRef<number | null>(null)
@@ -122,8 +126,9 @@ export function JudgeFirst({
   }
 
   return (
-    <section className={`${styles.gate} ${styles.judgeFirst}`} aria-labelledby="judge-first-title" data-testid="judge-first" data-phase={phase} data-origin={fromExam ? 'exam' : 'app'}>
+    <section className={`${styles.gate} ${styles.judgeFirst} ${v2 ? learning.judge : ''}`} aria-labelledby="judge-first-title" data-testid="judge-first" data-phase={phase} data-origin={fromExam ? 'exam' : 'app'}>
       <h2 id="judge-first-title" className="break-keep">{HEADING[phase]}</h2>
+      {v2 ? <TypeClue typeId={typeId} /> : null}
 
       <fieldset className={styles.gateField}>
         <legend>{fromExam ? '시험에서 고른 답' : '답'}</legend>
@@ -209,6 +214,16 @@ export function JudgeFirst({
           </div>
         </fieldset>
       ) : null}
+
+      {v2 ? <figure className={learning.relation} data-testid="judge-evidence-relation" data-connected={picked != null && sentence != null}>
+        <figcaption>내가 연결한 근거</figcaption>
+        <div className={learning.relationNodes}>
+          <span className={learning.relationNode} data-picked={sentence != null}><small>지문</small><b>{sentence == null ? '근거 선택 전' : `${sentence + 1}번째 문장`}</b></span>
+          <svg viewBox="0 0 54 24" aria-hidden="true"><path d="M2 12h46m-7-7 7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray={picked != null && sentence != null ? undefined : '3 3'} /></svg>
+          <span className={learning.relationNode} data-picked={picked != null}><small>{fromExam ? '시험에서 고른 답' : '내가 고른 답'}</small><b>{picked == null ? '선지 선택 전' : `${CIRCLED[picked]} 선지`}</b></span>
+        </div>
+        <p>내가 고른 연결이에요. 확정한 뒤 정답 근거와 견주어 봐요.</p>
+      </figure> : null}
 
       {!fromExam && phase === 'practice' ? (
         <fieldset className={styles.gateField}>

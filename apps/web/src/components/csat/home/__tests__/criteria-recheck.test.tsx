@@ -39,10 +39,16 @@ describe('CriteriaBody', () => {
     const html = renderToStaticMarkup(<CriteriaBody state={{ status: 'ok', formulas: [{ tag: 't', text: '원문', type: 'A', sources: ['2026#31'], from: 'theater', mine: '내 말' }] }} typeNames={{ A: '빈칸' }} />)
     expect(html).toContain('빈칸 · 1')
     expect(html).toContain('data-testid="criteria-dist"')
-    expect(html).toContain('· 1개')
+    expect(html).toContain('담은 기준 1개')
     expect(html).toContain('내 말')
     expect(html).toContain('원문: 원문')
     expect(html).toContain('href="/csat/item/2026-31"')
+  })
+  it('서버 사본을 못 읽은 빈 기기 기록을 기준 없음으로 확정하지 않는다', () => {
+    const html = renderToStaticMarkup(<CriteriaBody state={{ status: 'ok', formulas: [], unavailable: true }} typeNames={{}} />)
+    expect(html).not.toContain('data-testid="criteria-empty"')
+    expect(html).toContain('이 기기의 기록만 보여요')
+    expect(html).toContain('href="/csat/criteria"')
   })
 })
 

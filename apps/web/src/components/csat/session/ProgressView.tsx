@@ -15,6 +15,7 @@ import { predictionStats, type DissectionCatalog, type DissectionRecord } from '
 import { loadSyncedDissectionRecord, type DissectionSyncReason } from '@/lib/csat/session/store'
 import { toItemSlug } from '@/lib/csat/item-slug'
 import home from '../home/home.module.css'
+import { CriteriaTabs, JourneyHeader } from '../home/JourneyHeader'
 
 export type ProgressViewState =
   | { status: 'loading' }
@@ -34,7 +35,7 @@ export function ProgressView({ catalog }: { catalog: DissectionCatalog }) {
     )
     return () => { alive = false }
   }, [])
-  return <ProgressViewBody catalog={catalog} state={state} />
+  return <><JourneyHeader kind="criteria" title="유형과 기준의 연결" description="담은 기준을 유형과 출처로 살펴보고, 그 기준을 얻은 문항이나 새 해부로 돌아가요."/><CriteriaTabs current="connections"/><ProgressViewBody catalog={catalog} state={state} /></>
 }
 
 /** 순수 판면 — 상태를 받아 그린다(테스트는 이것을 SSR 로 확인한다) */
