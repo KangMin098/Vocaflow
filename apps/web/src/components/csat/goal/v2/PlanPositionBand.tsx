@@ -5,6 +5,7 @@
 'use client'
 
 import { typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
+import s from './goal-journey.module.css'
 
 /** 이 꼭지가 교재에서 몇째인지 · 마친 꼭지 수(지금 꼭지를 마쳤으면 더한다) */
 export function positionOf(all: readonly LessonRow[], lessonId: string, finished = false): { index: number; total: number; done: number } {
@@ -43,6 +44,7 @@ export function LessonFilledV2({ all, lessonId, score }: { all: readonly LessonR
         <div><dt className="text-sm text-[var(--t2)]">이 교재 마친 꼭지</dt><dd className="text-2xl font-semibold" data-testid="filled-done">{p.done} / {p.total}</dd></div>
       </dl>
       <p className="mt-2 text-sm text-[var(--t2)]">이번 주 계획의 꼭지 수에 들어가요. 지도의 자리 색은 다음 시험 결과를 넣을 때 바뀌어요.</p>
+      <div className={`${s.comparison} mt-4`}><div><strong>교재 연습 · 완료</strong><p className="mt-2 text-sm">이번 꼭지를 마친 기록이에요. 같은 문항을 다시 맞힌 것도 여기에 남아요.</p></div><div><strong>새 문항의 실력 · 별도 확인</strong><p className="mt-2 text-sm">다음 시험을 푼 뒤 시험 결과를 넣어요. 새 문항의 결과로 지도를 다시 살펴봐요.</p><a href="/csat/goal#rec-h" className={`${s.button} mt-3`}>지도로 돌아가 재점검</a></div></div>
     </section>
   )
 }

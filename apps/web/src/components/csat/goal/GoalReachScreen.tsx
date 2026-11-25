@@ -34,6 +34,9 @@ import { GoalHeroV2 } from './v2/GoalHeroV2'
 import { pickChoices, PlanWeeksV2, WeekStrip } from './v2/PlanWeeksV2'
 import { ProgressToGoalV2 } from './v2/ProgressToGoalV2'
 import { StartStepsV2 } from './v2/StartStepsV2'
+import { GoalFocusV2, GoalJourneyV2 } from './v2/GoalFocusV2'
+import { GoalBookDialogV2 } from './v2/GoalBookDialogV2'
+import journey from './v2/goal-journey.module.css'
 import { noBookNext, noExactBook } from './v2/noBook'
 import { PlainContext, withPlain } from './v2/plainTree'
 import { V2_GLOSS_LINE, V2_INTRO } from '@/lib/csat/map/v5/plain-words'
@@ -183,8 +186,24 @@ export function GoalReachScreen(props: Props) {
   // 저장 뒤 다시 읽어도 초점이 문서 처음으로 가지 않게(B-W19) — 저장한 구역의 제목을 적어 두고 다시 연 뒤 그 제목으로
   // 새 화면: 시험 결과 · 목표를 넣은 뒤에는 바뀐 「목표까지」 머리로 돌아온다(물음 3 · N 15:23) — 넣은 상자가 아니라 결과가 보이게
   const screenV2 = props.screenV2 === true
+  const [bookCell, setBookCell] = useState<CellId | null>(null)
+  const closeBook = useCallback(() => setBookCell(null), [])
+  const openBook = (cell: CellId) => { setError(null); setBookCell(cell) }
   const reload = useCallback((to?: string) => { const at = screenV2 && (to === 'rec-h' || to === 'goal-h' || to === 'basis-h') ? 'goal-hero' : to; if (at) rememberFocus(at); window.location.reload() }, [screenV2])
   useEffect(() => { restoreFocus() }, [])
+  useEffect(() => {
+    if (!screenV2) return
+    const reveal = () => {
+      const id = window.location.hash.slice(1)
+      if (!['rec-h', 'goal-h', 'plan-h', 'chk-h', 'week-tasks-h'].includes(id)) return
+      const el = document.getElementById(id)
+      for (let node = el?.parentElement; node; node = node.parentElement) if (node instanceof HTMLDetailsElement) node.open = true
+      if (el) focusSection(id)
+    }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => window.removeEventListener('hashchange', reveal)
+  }, [screenV2])
   // 교재만 다시 읽는다(S51) — 목표 · 계획 · 기록은 그대로 두고 화면의 교재 부분만 바꾼다. 다시 실패하면 교재 자리의 말이 그대로 남는다
   const [bankRetry, setBankRetry] = useState<'idle' | 'loading' | 'again'>('idle')
   // 진행 중에는 다시 보내지 않는다(S57) — 단추는 disabled 대신 aria-disabled 라 눌려도 여기서 막는다
@@ -248,24 +267,32 @@ export function GoalReachScreen(props: Props) {
   useEffect(() => { track({ name: 'csat_map_viewed', props: { goal: props.goal?.targetScore ?? 0 } }) }, [props.goal?.targetScore])
 
   const savePlan = (choices: PlanChoice[], dailyBasics: boolean) => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), choices, dailyBasics }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null)
-              for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); window.requestAnimationFrame(() => { focusSection('plan-h') }) })
+              for (const c of choices) if (c.product && !view.lines.some((l) => l.cell === c.cell && l.product?.id === c.product!.id)) track({ name: 'csat_goal_bank_product_added', props: { basis: view.basis, lessons_per_week: c.product.lessonsPerWeek } }); planSaved(out.view as GoalReachView, view.planFrozen ? 'edit' : 'first', dailyBasics); setNotice(view.planFrozen ? `고친 계획을 저장했어요. ${planDiffSays(view, out.view as GoalReachView)}` : '계획을 저장했어요. 고른 대로 계획해요.'); window.requestAnimationFrame(() => { if (!bookCell) focusSection('plan-h') }) })
   // 처음 온 학습자(V2) — 지금 걸음 하나만 펼치고 기준 · 다른 입력 · 시험 기록은 접는다(검수 15:45 ②). 다 넣었으면 null(전처럼 모두 펼침)
   const setupNow = props.screenV2 && props.basis.current !== null ? firstSetupStep({ hasGoal: props.goal?.targetGrade != null, hasDate: Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes), hasSheet: props.sessions.length > 0 }) : null
   return (
     <PlainContext.Provider value={props.screenV2 === true}>
-    <main className="mx-auto max-w-5xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="goal-reach">
+    <main className={screenV2 ? journey.screen + ' mx-auto max-w-5xl break-keep px-4 py-6 sm:px-6 sm:py-8 text-[var(--t1)]' : 'mx-auto max-w-5xl break-keep px-6 py-8 text-[var(--t1)]'} data-testid="goal-reach" onClickCapture={(e) => {
+      if (!screenV2 || !(e.target instanceof Element)) return
+      const href = e.target.closest('a')?.getAttribute('href')
+      if (!href?.startsWith('#')) return
+      const target = document.getElementById(href.slice(1))
+      for (let node = target?.parentElement; node; node = node.parentElement) if (node instanceof HTMLDetailsElement) node.open = true
+    }}>
       <header className="mb-6">
         <h1 className="text-2xl font-semibold">목표까지</h1>
         {props.screenV2 ? (<>
-        <p className="mt-2 text-[var(--t2)]" data-testid="intro-v2">{V2_INTRO}</p>
-        <details className="mt-1 text-[var(--t2)]" data-testid="term-cell-more"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">자리가 뭐예요?</summary><p data-testid="term-cell">{V2_GLOSS_LINE}</p></details>
+        <p className="mt-2 text-sm text-[var(--t2)]" data-testid="intro-v2">시험 결과에서 약점을 찾고, 오늘 연습할 꼭지로 이어 가요.</p>
+        <details className="text-sm text-[var(--t2)]" data-testid="term-cell-more"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">지도를 읽는 방법</summary><p>{V2_INTRO}</p><p data-testid="term-cell">{V2_GLOSS_LINE}</p></details>
         </>) : (<>
         <p className="mt-2 text-[var(--t2)]">여기서는 문제를 풀지 않아요. 밖에서 푼 수능 · 모의평가 · 학력평가의 응답지(내가 고른 답 45개)를 넣으면 지금 채워진 칸을 보여 주고, 목표 등급에 필요한 칸을 채울 계획을 세워요. 무엇을 할지는 내가 정해요.</p>
         <p className="mt-1 text-[var(--t2)]" data-testid="term-cell">칸은 문제 유형 하나와 난도 한 단계가 만나는 자리예요. 채울 칸은 목표 등급에 필요한데 아직 안정이 아닌 칸이에요.</p>
         </>)}
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
-      {props.screenV2 && <GoalHeroV2 view={view} goal={props.goal} busy={busy} onStartPlan={() => { (document.querySelector('[data-testid="plan-save"]') as HTMLButtonElement | null)?.click() }} next={props.basis.current === null ? BASIS_FIRST_STEP : nextStepOf(view, bank?.week ?? null)} />}
+      {props.screenV2 && <GoalJourneyV2 view={view} />}
+      {props.screenV2 && <GoalHeroV2 view={view} goal={props.goal} busy={busy} onChooseBook={view.gap?.order[0] && bank?.offers[view.gap.order[0].cell]?.length ? () => openBook(view.gap!.order[0].cell) : undefined} onStartPlan={() => { (document.querySelector('[data-testid="plan-save"]') as HTMLButtonElement | null)?.click() }} next={props.basis.current === null ? BASIS_FIRST_STEP : nextStepOf(view, bank?.week ?? null)} />}
+      {props.screenV2 && props.basis.current !== null && view.stage === 'ready' && <GoalFocusV2 view={view} onOpen={openBook} />}
       {props.screenV2 && props.basis.current !== null && <StartStepsV2 stage={view.stage} hasGoal={props.goal?.targetGrade != null} hasSheet={props.sessions.length > 0} hasDate={Boolean(props.goal?.targetDate && props.goal?.weeklyMinutes)} />}
       {!props.screenV2 && props.basis.current !== null && (() => {
         const n = nextStepOf(view, bank?.week ?? null)
@@ -279,8 +306,8 @@ export function GoalReachScreen(props: Props) {
       {notice && <p role="status" className={`${box} mb-4`} data-testid="goal-notice">{notice}</p>}
 
       {props.basis.current === null ? <PBasisPicker info={props.basis} busy={busy} first onChoose={chooseBasis} /> : (<>
-        <FirstFold on={setupNow !== null} title="지도의 기준 — 시험 종류 · 주의할 점" testid="fold-basis"><PBasisBar plainOn={props.screenV2 === true} info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} /></FirstFold>
-        <FirstFold on={setupNow === 'sheet'} title="목표 — 정한 등급 · 기간 고치기" testid="fold-goal"><PGoalForm plainOn={props.screenV2 === true} goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
+        <FirstFold on={setupNow !== null || (screenV2 && view.stage === 'ready')} title="지도의 기준 — 시험 종류 · 주의할 점" testid="fold-basis"><PBasisBar plainOn={props.screenV2 === true} info={props.basis} basis={view.basis} busy={busy} onChoose={chooseBasis} kice3Only={props.kice3Only === true} /></FirstFold>
+        <FirstFold on={setupNow === 'sheet' || (screenV2 && view.stage === 'ready')} title="목표 — 정한 등급 · 기간 고치기" testid="fold-goal"><PGoalForm plainOn={props.screenV2 === true} goal={props.goal} basis={view.basis} busy={busy} onSave={(g) => run(async () => {
           // 고3 · 수능 기준의 목표는 기존 목표 API 그대로 · 고1 · 고2 기준의 목표는 그 기준의 등급으로 따로 저장한다(다른 기준으로 옮기지 않는다)
           if (view.basis === 'kice3') { await post({ target: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1], grade: g.grade, exam: 'suneung', date: g.date, budget: { weeklyMinutes: g.minutes }, expectedGoalVersion: props.goal?.versionId ?? null, clientKey: uuid() }, '/api/csat/diagnosis/map/goal', 'PUT'); track({ name: 'csat_map_goal_set', props: { goal: [90, 80, 70, 60, 50, 40, 30, 20, 0][g.grade - 1] } }) }
           else {
@@ -294,7 +321,7 @@ export function GoalReachScreen(props: Props) {
         <p role="status" className={`${box} mt-6`} data-testid="held-note" data-failed={String(props.held.failed)}>{props.held.failed
           ? `넣어 둔 응답지 ${props.held.sheets}개를 지금 보여 줄 수 있는지 확인하지 못해 잠시 가려 두었어요. 저장된 기록은 그대로예요 — 잠시 뒤 다시 열어 주세요. 아래 지도와 채울 칸은 그 응답지 없이 계산한 것이에요.`
           : `넣어 둔 응답지 ${props.held.sheets}개는 아직 공개 전인 시험이라 지금은 지도에 넣지 않았어요. 저장된 기록은 그대로이고, 시험이 공개되면 지도에 들어가요.`}</p>)}
-      {props.basis.current !== null && <FirstFold on={setupNow !== null && setupNow !== 'sheet'} title="시험 기록 — 넣은 시험 결과 · 점수" testid="fold-records"><PRecords plainOn={props.screenV2 === true} view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} /></FirstFold>}
+      {props.basis.current !== null && <FirstFold on={(setupNow !== null && setupNow !== 'sheet') || (screenV2 && view.stage === 'ready')} title="시험 기록 — 넣은 시험 결과 · 점수" testid="fold-records"><PRecords plainOn={props.screenV2 === true} view={view} sessions={props.sessions} scoreRecords={props.scoreRecords} exams={props.exams} busy={busy} run={run} reload={reload} error={error && error.at !== 'top' ? error : null} /></FirstFold>}
 
       {props.basis.current !== null && view.stage === 'need_goal' && <p className={`${box} mt-6`} data-testid="stage-need-goal">목표 등급 · 목표일 · 주간 시간을 정하고 응답지를 넣으면 채울 칸이 나와요.</p>}
       {view.stage === 'need_record' && (
@@ -317,8 +344,8 @@ export function GoalReachScreen(props: Props) {
         <>
           <PCurrent plainOn={props.screenV2 === true} view={view} goal={props.goal} />
           {props.screenV2 && <ProgressToGoalV2 view={view} scoreRecords={props.scoreRecords} sessions={props.sessions} />}
-          {props.screenV2 ? <DiagnosisMapV2 view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}
-          {props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}
+          {props.screenV2 ? <DiagnosisMapV2 view={view} bank={bank} targetGrade={view.gap?.targetGrade ?? null} onOpenBook={openBook} /> : <MapTable view={view} sessions={props.sessions} exams={props.exams} />}
+          {props.screenV2 && <PlanWeeksV2 view={view} bank={bank} busy={busy} onOpenBook={openBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} onChange={(cell) => { const d = document.querySelector<HTMLDetailsElement>('[data-testid="plan-details"]'); if (d) d.open = true; document.querySelector(`[data-testid="plan-material-${cell}"]`)?.scrollIntoView({ block: 'center' }) }} />}
           {bank?.failed && <BankFailed retry={bankRetry} onRetry={() => { void reloadBank('box') }} />}
           {(() => { const el = <PGapList plainOn={props.screenV2 === true} view={view} bank={bank} checksAvailable={checks.available} busy={busy} onStart={startCheck} onSkip={(cell) => skipCheck(null, cell)} />; return props.screenV2 && view.gap ? <details className={`${box} mt-6`} data-testid="gap-details"><summary className="min-h-[44px] cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">채울 자리 {view.gap.order.length}개 — 자세히 보기</summary>{el}</details> : el })()}
           {(['vocab_check', 'speed_check'] as LiveTool[]).map((tool) => (
@@ -328,7 +355,7 @@ export function GoalReachScreen(props: Props) {
             bank={bank}
             onSave={savePlan}
             onDone={(cell, done) => run(async () => { const out = await post({ action: 'done', cell, done }); setView(out.view as GoalReachView) })}
-            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice(`바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요. ${planDiffSays(view, out.view as GoalReachView)}`); window.requestAnimationFrame(() => { focusSection('plan-h') }) })}
+            onRebuild={() => run(async () => { const out = await post({ action: 'plan', clientKey: uuid(), rebuild: true }); setView(out.view as GoalReachView); if ('bank' in out) setBank((out.bank ?? null) as BankView | null); planSaved(out.view as GoalReachView, 'rebuild', checks.basicsMethods.length > 0); setNotice(`바뀐 채울 칸에 맞춰 이번 주부터 계획을 고쳤어요. 지난 주의 계획과 한 것 표시는 그대로예요. ${planDiffSays(view, out.view as GoalReachView)}`); window.requestAnimationFrame(() => { if (!bookCell) focusSection('plan-h') }) })}
             onKeep={() => run(async () => { const out = await post({ action: 'keep_plan' }); setView(out.view as GoalReachView); track({ name: 'csat_goal_plan_kept', props: { basis: view.basis } }); setNotice('지금 계획 그대로 둘게요.') })} />; return props.screenV2 && view.planFrozen ? <details className={`${box} mt-6`} data-testid="plan-details"><summary className="min-h-[44px] cursor-pointer py-2 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">계획 표 — 자세히 보기 · 고치기</summary>{el}</details> : el })()}
           {(() => {
             const onChoose: ChooseCheck = (cell, dueOn, kind, method) => run(async () => {
@@ -357,6 +384,7 @@ export function GoalReachScreen(props: Props) {
         </>
       )}
       {view.tracks.map((t) => <POtherBasis key={t.track} t={t} />)}
+      {screenV2 && bookCell && <GoalBookDialogV2 key={bookCell} cell={bookCell} view={view} bank={bank} busy={busy} error={error?.at === 'top' ? error.says : null} onClose={closeBook} onPick={(cell, offer) => savePlan(pickChoices(view, cell, offer), (view.alloc?.basicsMinutes ?? 0) > 0)} />}
     </main>
     </PlainContext.Provider>
   )

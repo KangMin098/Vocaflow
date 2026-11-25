@@ -13,6 +13,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { DcpPlayer } from '@/components/practice/DcpPlayer'
 import { track } from '@/lib/analytics/client'
 import { LessonFilledV2, PlanPositionBand } from './v2/PlanPositionBand'
+import { JudgmentRouteV2 } from './v2/JudgmentRouteV2'
+import journey from './v2/goal-journey.module.css'
 import { plainText } from '@/lib/csat/map/v5/plain-words'
 import { plainTree } from './v2/plainTree'
 import { BANK_NOTE, typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
@@ -111,7 +113,7 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
   }, [screenV2])
 
   return <>{plainTree((
-    <main className="mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]" data-testid="bank-lesson" data-lesson={lesson.lessonId}>
+    <main className={`${screenV2 ? journey.screen + ' ' : ''}mx-auto max-w-3xl break-keep px-6 py-8 text-[var(--t1)]`} data-testid="bank-lesson" data-lesson={lesson.lessonId}>
       {screenV2 && all.length > 0 && <PlanPositionBand all={all} lessonId={lesson.lessonId} finished={finish === 'saved'} />}
       <header className="mb-4">
         {/* 풀다가도 돌아갈 길(작업 F B-W11) — 중간에 나가면 마친 꼭지로 세지 않는다. 다 풀면 마친 화면의 돌아가기 하나만 남긴다(F 18:40 R8) */}
@@ -122,6 +124,7 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
         {lesson.done && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-again">이미 마친 꼭지예요. 다시 풀면 풀이 기록은 더해지지만 마친 수는 그대로예요.</p>}
         {dropped > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-dropped">이 꼭지의 문항 {dropped}개는 화면이 그릴 수 없어 뺐어요.</p>}
       </header>
+      {screenV2 && finish === 'none' && ['long_reference', 'insert'].includes(lesson.itemType) && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{lesson.itemType === 'long_reference' ? '장문 지칭 — 인물 → 말·행동 → 지칭 대상' : '문장 삽입 — 주어진 문장 → 앞 연결 → 뒤 연결'}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} /></details>}
       {started === 'starting' && <p role="status" data-testid="bank-lesson-starting">꼭지를 여는 중이에요…</p>}
       {started === 'failed' && (
         <div role="alert" data-testid="bank-lesson-start-failed">

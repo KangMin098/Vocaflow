@@ -74,9 +74,9 @@ export function WeekStrip({ view, weeks, now }: { view: GoalReachView; weeks: re
   )
 }
 
-export interface PlanWeeksV2Props { view: GoalReachView; bank: BankView | null; busy?: boolean; onChange?: (cell: CellId) => void; onPick?: (cell: CellId, offer: CellOffer) => void }
+export interface PlanWeeksV2Props { view: GoalReachView; bank: BankView | null; busy?: boolean; onChange?: (cell: CellId) => void; onPick?: (cell: CellId, offer: CellOffer) => void; onOpenBook?: (cell: CellId) => void }
 
-export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick }: PlanWeeksV2Props) {
+export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick, onOpenBook }: PlanWeeksV2Props) {
   if (!view.planFrozen || !view.alloc) {
     return <p className="mt-6 break-keep" data-testid="plan-v2-none">아직 세운 계획이 없어요. <a href="#plan-h" className="inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="plan-v2-none-cta">아래 계획을 확인하고 시작</a></p>
   }
@@ -102,6 +102,7 @@ export function PlanWeeksV2({ view, bank, busy = false, onChange, onPick }: Plan
               <h3 className="font-semibold break-keep">{cellName(cell)}</h3>
               <p className="mt-1 break-keep" data-testid="plan-v2-book">{pick ? `교재 「${bookTitle(offer?.title ?? pick.title)}」 · 이번 주 ${pick.lessonsPerWeek}꼭지${offer ? ` (전체 ${lessonsOf(offer)}꼭지)` : ''}` : nb ? nb.says : `앱 밖에서 기출로 · 주 ${line?.itemsPerWeek ?? 0}문항`}</p>
               <p className="mt-1 break-keep text-[var(--t2)]" data-testid="plan-v2-reason">{reasonOf(view, cell)}</p>
+              {onOpenBook && <button type="button" className={`${btn} mt-2 mr-2`} onClick={() => onOpenBook(cell)}>교재·판단 순서 보기</button>}
               {pick && (() => { const n = nextLessonOf(bank, pick.id); return n ? <Link href={n.href} className={`${btnMain} mt-2`} data-testid="plan-v2-lesson-open" aria-label={`${cellName(cell)} ${n.label}`}>풀기</Link> : null })()}
               {first && onPick && (
                 <div className="mt-2 border-t border-[var(--bd)] pt-2" data-testid="plan-v2-offer" data-product={first.id}>
