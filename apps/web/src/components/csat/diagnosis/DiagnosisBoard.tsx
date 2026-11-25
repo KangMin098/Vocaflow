@@ -16,6 +16,7 @@ import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
 import s from './board.module.css'
 import { Bars, Donut, Radar, Sparkline, seriesColor } from './charts'
 import { RecordsList } from './RecordsList'
+import { GoalEntryMapNote } from '@/components/csat/home/GoalEntry'
 
 export type BoardTab = 'overview' | 'records' | 'map'
 /** 화면 기능 — 학습 지도는 학습자 화면에만 있다(Admin 학습자 보기에는 없다) */
@@ -72,7 +73,8 @@ export function BoardFrame({
   children: React.ReactNode
 }) {
   return (
-    <div className={s.board}>
+    <div className={`${s.board}${base.startsWith('/csat') ? ` ${s.learnerBoard}` : ''}`}>
+      {base.startsWith('/csat') && <header className={s.journeyHead}><div><span className={s.eyebrow}>기록에서 다음 연습으로</span><h1>내 진단</h1><p>시험 결과를 비교하고, 내 오답의 근거를 찾아 학습지도로 이어 가요.</p></div>{features.map && tab === 'map' && <GoalEntryMapNote />}</header>}
       <div className={s.tabbar}>
         <nav className={s.tabs} aria-label="내 진단">
           {TABS.filter(({ key }) => key !== 'map' || features.map).map(({ key, label, Icon }) => (

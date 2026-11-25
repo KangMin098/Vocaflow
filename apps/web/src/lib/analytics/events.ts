@@ -326,7 +326,8 @@ export type PublicEvent =
   | {
       name: 'csat_path_chosen'
       props: {
-        axis: 'need' | 'type' | 'exam' | 'menu' | 'purpose' | 'finder' | 'map_detail' | 'workspace_view' | 'home_panel'
+        axis: 'need' | 'type' | 'exam' | 'menu' | 'purpose' | 'finder' | 'map_detail' | 'workspace_view' | 'home_panel' | 'goal_workspace'
+        goal_tab?: 'today' | 'inputs' | 'map' | 'plan' | 'review'
         need: 'start' | 'killer' | 'trap' | 'evidence' | 'recent' | 'none'
         /** axis=menu 일 때만 — 어느 상시 메뉴 */
         menu?: 'map' | 'browse' | 'continue' | 'record' | 'diagnosis' | 'formulas' | 'practice' | 'dissect'

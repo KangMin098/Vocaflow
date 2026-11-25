@@ -4,3 +4,16 @@
 .planSelect{display:flex;flex-direction:column;gap:8px;font-size:max(var(--csat-fs-min),calc(13px * var(--csat-fs-scale)));max-width:500px;margin:24px 0}.planSelect select{min-height:44px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--t1)}.savePlan{display:inline-flex;align-items:center;gap:8px;margin:18px 0}.savePlan:disabled{opacity:.5;cursor:not-allowed}
 
 .planRoot{padding:28px 32px}@media(max-width:760px){.planRoot{padding:20px}}
+.managedDialog{font-family:var(--font-admin-sans),'IBM Plex Sans KR',sans-serif;color:var(--m-ink)}
+.detailTabs{display:flex;gap:6px;margin-left:auto}
+.detailTabs button{min-height:44px;border:0;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.detailTabs button[aria-selected=true]{background:var(--m-ink);color:var(--m-bg)}
+.detailContent{padding:4px 0 12px;word-break:keep-all}
+.detailContent [hidden]{display:none}
+.detailContent h3{font-size:max(var(--csat-fs-min),calc(18px * var(--csat-fs-scale)));font-weight:600;margin:16px 0 10px}
+.detailContent p{font-size:max(var(--csat-fs-min),calc(14px * var(--csat-fs-scale)));line-height:1.9}
+.detailContent details{margin-top:16px;border-top:1px solid var(--m-line);padding-top:8px}
+.detailContent summary{min-height:44px;padding:10px 0;cursor:pointer}
+.detailContent blockquote{border-left:2px solid var(--m-ink);padding:16px;margin:12px 0;background:var(--m-bg2)}
+.managedDialog :is(button,a,summary):focus-visible{outline:2px solid var(--m-ink);outline-offset:3px}
+@media(max-width:640px){.detailTabs{margin-left:0;gap:0}.detailTabs button{font-size:max(var(--csat-fs-min),calc(12px * var(--csat-fs-scale)));padding:6px 8px}.root .toolbar nav{flex-wrap:wrap}.root .search{width:100%}.root .search input{width:100%;min-width:0}.root .canvas{display:grid;grid-template-columns:1fr;gap:8px}.root .domain{max-width:none;min-width:0}.planRoot{padding:16px}.planRoot .materials li{padding:8px 0}}

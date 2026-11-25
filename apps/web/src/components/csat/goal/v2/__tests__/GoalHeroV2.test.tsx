@@ -33,11 +33,11 @@ describe('GoalHeroV2', () => {
     expect(h.match(/data-role="road"/g)?.length).toBe(2)
     expect(h).toMatch(/href="#plan-h" data-testid="hero-cta"/)
   })
-  it('17:27 ② 도달이면 계단 위 도달 블록 + 다음 행동 단추 그대로', () => {
+  it('도달이면 계단 위 도달 블록과 다음 시험 결과로 재확인', () => {
     const h = renderToStaticMarkup(<GoalHeroV2 view={view({ reached: { cellsMet: true, scoreMet: true } })} goal={null} next={{ key: 'sheet', says: 'x', href: '#rec-h', cta: '시험 결과 넣기' }} />)
     expect(h).toMatch(/data-testid="hero-reached"[^>]*>.*목표에 닿았어요.*다음 시험 결과로 한 번 더 확인해요/)
     expect(h.indexOf('hero-reached')).toBeLessThan(h.indexOf('hero-stairs'))
-    expect(h).toContain('>시험 결과 넣기</a>')
+    expect(h).toContain('>다음 시험 결과 넣기</a>')
   })
   it('17:27 ② 등급은 닿았는데 도달 전이면 남은 것 한 줄(자리 · 점수 조건) · 도달 블록 없음', () => {
     const h = renderToStaticMarkup(<GoalHeroV2 view={view({ gap: { targetGrade: 3, currentGrade: 3, order: [{ cell: 'R3-D2' }, { cell: 'R2-D2' }] } as never, reached: { cellsMet: false, scoreMet: false, scoreRule: 'two_in_row' } })} goal={null} next={{ key: 'lesson', says: 'x', href: '#', cta: 'y' }} />)

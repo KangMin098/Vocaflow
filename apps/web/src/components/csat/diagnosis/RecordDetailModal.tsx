@@ -17,6 +17,8 @@ import { itemDxHref } from '@/lib/csat/diagnosis/item-link'
 import type { EntryRow } from '@/lib/csat/patterns/entry-order'
 
 import s from './board.module.css'
+import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
+import { useDiagnosisDialogChrome } from './useDiagnosisDialogChrome'
 import { useModalFocus } from './useModalFocus'
 import { AreaBars, ResultGridSection } from './ResultParts'
 import { areaTint, familyTint, gradeTint } from './tints'
@@ -62,10 +64,12 @@ export function RecordDetailModal({
   const router = useRouter()
   const dialogRef = useModalFocus<HTMLDivElement>()
   const [tab, setTab] = useState<'summary' | 'sheet' | 'wrong'>('summary')
+  const { bodyRef, onTabKey } = useDiagnosisDialogChrome(tab)
   const [q, setQ] = useState('')
   const [confirm, setConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  useCloseOnBack(true, () => router.push(closeHref), { returnHref: closeHref, canClose: !busy })
   const name = (id: string) => typeNames[id] ?? id
 
   useEffect(() => {
@@ -107,7 +111,7 @@ export function RecordDetailModal({
     .join('\n')
 
   return (
-    <div className={s.overlay} role="dialog" aria-modal="true" aria-labelledby="dx-detail-title">
+    <div className={s.overlay} onMouseDown={e => { if (!busy && e.target === e.currentTarget) router.push(closeHref) }} role="dialog" aria-modal="true" aria-labelledby="dx-detail-title">
       <div className={s.modal} ref={dialogRef}>
         <div className={s.modalHead}>
           <span className={s.modalTitle}>
@@ -117,21 +121,21 @@ export function RecordDetailModal({
               <span className={s.modalSub}>{record.takenAt} · {record.raw}점 · {record.grade ?? '—'}등급</span>
             </span>
           </span>
-          <nav className={s.modalTabs} aria-label="기록 보기">
-            <button type="button" className={s.tab} aria-current={tab === 'summary' ? 'page' : undefined} onClick={() => setTab('summary')}>
+          <nav className={s.modalTabs} role="tablist" aria-label="기록 보기" onKeyDown={onTabKey}>
+            <button type="button" role="tab" id="dx-detail-tab-summary" aria-selected={tab === 'summary'} aria-controls="dx-detail-panel" tabIndex={tab === 'summary' ? 0 : -1} className={s.tab} aria-current={tab === 'summary' ? 'page' : undefined} onClick={() => setTab('summary')}>
               <SlidersHorizontal size={14} aria-hidden="true" />요약
             </button>
-            <button type="button" className={s.tab} aria-current={tab === 'sheet' ? 'page' : undefined} onClick={() => setTab('sheet')}>
+            <button type="button" role="tab" id="dx-detail-tab-sheet" aria-selected={tab === 'sheet'} aria-controls="dx-detail-panel" tabIndex={tab === 'sheet' ? 0 : -1} className={s.tab} aria-current={tab === 'sheet' ? 'page' : undefined} onClick={() => setTab('sheet')}>
               <FileText size={14} aria-hidden="true" />답안
             </button>
-            <button type="button" className={s.tab} aria-current={tab === 'wrong' ? 'page' : undefined} onClick={() => setTab('wrong')}>
+            <button type="button" role="tab" id="dx-detail-tab-wrong" aria-selected={tab === 'wrong'} aria-controls="dx-detail-panel" tabIndex={tab === 'wrong' ? 0 : -1} className={s.tab} aria-current={tab === 'wrong' ? 'page' : undefined} onClick={() => setTab('wrong')}>
               <Crosshair size={14} aria-hidden="true" />틀린 문항<span className={s.tabCount}>{wrongs.length}</span>
             </button>
           </nav>
-          <Link href={closeHref} className={s.modalClose} aria-label="닫기"><X size={18} aria-hidden="true" /></Link>
+          <Link href={closeHref} onClick={e => { if (busy) e.preventDefault() }} aria-disabled={busy} className={s.modalClose} aria-label="닫기"><X size={18} aria-hidden="true" /></Link>
         </div>
 
-        <div className={s.modalBody}>
+        <div ref={bodyRef} className={s.modalBody} data-testid="dx-detail-body" id="dx-detail-panel" role="tabpanel" aria-labelledby={`dx-detail-tab-${tab}`}>
           {tab === 'summary' && (
             <>
               <section className={s.linkCard}>

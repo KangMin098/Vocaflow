@@ -149,9 +149,9 @@ describe('링크 그래프 라쳇', () => {
     const uses = (src.match(/\{GOAL_HREF\}/g) ?? []).length
     expect(uses).toBeGreaterThan(0)
     expect((src.match(/if \(!useGoalEntry\(\)\) return null/g) ?? []).length).toBe(uses)
-    // 기본값은 꺼짐(공급자 없음 = false) · 켜짐 값을 넣는 곳은 서버 레이아웃의 isV5() 하나뿐
+    // 기본 꺼짐. 서버 레이아웃에서 엔진과 V2 화면 스위치를 함께 확인한다(기존 M2 계약).
     expect(src).toContain('createContext(false)')
-    expect(readFileSync(join(ROOT, GOAL_ENTRY_LAYOUT), 'utf8')).toMatch(/<GoalEntryProvider on=\{isV5\(\)\}>/)
+    expect(readFileSync(join(ROOT, GOAL_ENTRY_LAYOUT), 'utf8')).toMatch(/<GoalEntryProvider on=\{isV5\(\) && process\.env\.CSAT_MAP_SCREEN_V2 === '1'\}>/)
     const providers = execFileSync('git', ['grep', '--untracked', '-l', '<GoalEntryProvider', '--', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => p && !p.includes('/__tests__/'))
     expect(providers).toEqual([GOAL_ENTRY_LAYOUT])
   })

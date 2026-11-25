@@ -6,6 +6,8 @@
 // 점수 · 숙달 산입 없음. 선지 층은 BLOCKED_EVIDENCE(공식 선지 없음) — 지어내지 않는다.
 'use client'
 
+import Link from 'next/link'
+import surface from '@/components/csat/goal/v2/learning-surface.module.css'
 import { Check, CircleSlash, Link2, ShieldAlert, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -86,6 +88,7 @@ function Highlighted({ u, fx, show }: { u: ListeningUtterance; fx: ListeningTrac
 }
 
 export interface ListeningTracerProps {
+  returnHref?: string
   fixtures: readonly ListeningTraceFixture[]
   initialKey?: string | null
   /** 제출 뒤 분석 열기(서버 액션). 없거나 실패하면 L4 이상은 닫힌 채다 */
@@ -97,7 +100,7 @@ export interface ListeningTracerProps {
   initialSnapshot?: TracerSnapshot
 }
 
-export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAnalysis, audioFactory, initialSnapshot }: ListeningTracerProps) {
+export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAnalysis, audioFactory, initialSnapshot, returnHref = '/csat/diagnosis?tab=map&view=full' }: ListeningTracerProps) {
   const fallbackKey = fixtures.some((f) => f.key === initialKey) ? (initialKey as string) : fixtures[0].key
   const [snap, setSnap] = useState<TracerSnapshot>(initialSnapshot ?? { selectedKey: fallbackKey, byItem: {} })
   const [analysis, setAnalysis] = useState<Record<string, { scope: string; value: AnalysisState }>>(() =>
@@ -244,7 +247,8 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
   const synthetic = fx.candidatesSource === 'synthetic-reconstruction'
 
   return (
-    <div className="mx-auto flex max-w-[1240px] flex-col gap-4 text-[var(--t1)]" data-testid="listening-tracer">
+    <div className={`${surface.surface} mx-auto flex max-w-[1240px] flex-col gap-4 text-[var(--t1)]`} data-testid="listening-tracer">
+      <Link className={surface.return} href={returnHref}>← 학습지도로 돌아가기</Link>
       {/* 문항 고르기 + 표지 */}
       <header className="flex flex-col gap-3">
         <div role="group" aria-label="문항 고르기" className="flex flex-wrap gap-2">
@@ -308,7 +312,7 @@ export function ListeningTracer({ fixtures, initialKey, loadAnalysis, initialAna
         {!view.transcript ? <p className="text-[length:max(var(--csat-fs-min),calc(14px*var(--csat-fs-scale)))] text-[var(--t2)] break-keep">L0 음성만 — 원음이 없어 들을 것이 없다. L1 로 올리면 대본으로 판단할 수 있다.</p> : null}
       </section>
 
-      <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" data-testid="listening-columns">
         {/* 발화 목록 */}
         <section aria-labelledby="utt-h" className="flex flex-col gap-2 rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--bg2)] p-3">
           <h2 id="utt-h" className="text-[length:max(var(--csat-fs-min),calc(13px*var(--csat-fs-scale)))] font-bold break-keep">

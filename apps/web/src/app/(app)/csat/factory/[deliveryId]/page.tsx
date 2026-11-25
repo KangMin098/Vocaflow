@@ -22,6 +22,7 @@ import { railExams } from '@/lib/csat/rail-data'
 import type { DcpItem } from '@/lib/learner/dcp'
 
 import styles from '@/components/knowledge/practice.module.css'
+import surface from '@/components/csat/goal/v2/learning-surface.module.css'
 
 export const metadata: Metadata = { title: '글의 중심 잡기 연습 — 기출' }
 export const dynamic = 'force-dynamic'
@@ -56,7 +57,7 @@ export default async function FactoryDcpPage({ params, searchParams }: { params:
       : '잠시 뒤 Workspace 에서 다시 열어 주세요. 앞서 푼 결과는 기록에 그대로 남아 있어요.'
     return (
       <CsatShell place="practice" exams={await railExams()} pill={pill} bare>
-        <div className={styles.page} data-testid="factory-dcp-unavailable" data-code={r.code}>
+        <div className={`${styles.page} ${surface.surface}`} data-testid="factory-dcp-unavailable" data-code={r.code}>
           <header className={styles.head}>
             <h1 className="break-keep">{title}</h1>
             <p className={`${styles.why} break-keep`}>{why}</p>
@@ -82,7 +83,7 @@ export default async function FactoryDcpPage({ params, searchParams }: { params:
   } : undefined
   return (
     <CsatShell place="practice" exams={await railExams()} pill={pill} bare>
-      <div className={styles.page} data-testid="factory-dcp-page">
+      <div className={`${styles.page} ${surface.surface}`} data-testid="factory-dcp-page">
         <header className={styles.head}>
           <h1 className="break-keep">글의 중심 잡기 · 안내 연습</h1>
           <p className={`${styles.why} break-keep`}>글을 읽고 중심 내용을 고르세요. 답을 내기 전에는 정답과 해설이 보이지 않아요.</p>
