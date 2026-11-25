@@ -12,17 +12,18 @@ import { ListeningTracer } from '@/components/csat/listening/ListeningTracer'
 import { TRACE_FIXTURES, redactForClient } from '@/lib/csat/listening/fixtures'
 import { railExams } from '@/lib/csat/rail-data'
 
+import { mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 import { revealListeningAnalysis } from './actions'
 
 export const metadata: Metadata = { title: '듣기 근거 추적 — 기출' }
 export const dynamic = 'force-dynamic'
 
-export default async function ListeningTracePage({ searchParams }: { searchParams?: { item?: string } }) {
+export default async function ListeningTracePage({ searchParams }: { searchParams?: { item?: string } & Record<string, string | string[] | undefined> }) {
   const exams = await railExams()
   const item = typeof searchParams?.item === 'string' ? searchParams.item : null
   return (
     <CsatShell place="practice" exams={exams} pill={<><Headphones size={13} aria-hidden="true" />듣기 근거 추적</>}>
-      <ListeningTracer fixtures={TRACE_FIXTURES.map(redactForClient)} initialKey={item} loadAnalysis={revealListeningAnalysis} />
+      <ListeningTracer fixtures={TRACE_FIXTURES.map(redactForClient)} initialKey={item} returnHref={`/csat/diagnosis?tab=map&view=full${mapReturnQuery(parseMapReturn(returnQueryOf(searchParams ?? {})))}`} loadAnalysis={revealListeningAnalysis} />
     </CsatShell>
   )
 }

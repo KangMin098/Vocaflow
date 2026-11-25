@@ -18,6 +18,8 @@ import { track } from '@/lib/analytics/client'
 import type { PickerExam } from '@/lib/csat/diagnosis/report'
 
 import s from './board.module.css'
+import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
+import { useDiagnosisDialogChrome } from './useDiagnosisDialogChrome'
 import { useModalFocus } from './useModalFocus'
 import { AreaBars, ResultGridSection } from './ResultParts'
 import { GROUP_TINT, areaTint, gradeTint } from './tints'
@@ -50,6 +52,7 @@ export function RecordModal({
   const router = useRouter()
   const dialogRef = useModalFocus<HTMLDivElement>()
   const [tab, setTab] = useState<'exam' | 'sheet'>('exam')
+  const { bodyRef, onTabKey } = useDiagnosisDialogChrome(tab)
   const [group, setGroup] = useState<Group>(first ? groupOf(first) : 'hakpyeong')
   const [grade, setGrade] = useState(first && groupOf(first) === 'hakpyeong' ? first.grade ?? 1 : 1)
   const [examId, setExamId] = useState(first?.id ?? '')
@@ -58,6 +61,7 @@ export function RecordModal({
   const [choices, setChoices] = useState<Record<number, number | null>>({})
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  useCloseOnBack(true, () => router.push(closeHref), { returnHref: closeHref, canClose: !saving })
   const [result, setResult] = useState<{ sessionId: string; raw: number; grade: number | null; wrong: number[] } | null>(null)
   const clientKey = useRef<string>(crypto.randomUUID())
   /** 지금 초안의 세대 — 저장 응답은 보낼 때의 세대와 같을 때만 반영한다 */
@@ -169,7 +173,7 @@ export function RecordModal({
   }
 
   return (
-    <div className={s.overlay} role="dialog" aria-modal="true" aria-labelledby="dx-modal-title">
+    <div className={s.overlay} onMouseDown={e => { if (!saving && e.target === e.currentTarget) router.push(closeHref) }} role="dialog" aria-modal="true" aria-labelledby="dx-modal-title">
       <div className={s.modal} ref={dialogRef}>
         <div className={s.modalHead}>
           <span className={s.modalTitle}>
@@ -182,17 +186,17 @@ export function RecordModal({
             </span>
           </span>
           {result ? <span aria-hidden="true" /> : (
-            <nav className={s.modalTabs} aria-label="기록 단계">
-              <button type="button" className={s.tab} aria-current={tab === 'exam' ? 'page' : undefined} onClick={() => !saving && setTab('exam')} disabled={saving}><SlidersHorizontal size={14} aria-hidden="true" />시험</button>
-              <button type="button" className={s.tab} aria-current={tab === 'sheet' ? 'page' : undefined} onClick={() => exam && setTab('sheet')} disabled={!exam}>
+            <nav className={s.modalTabs} role="tablist" aria-label="기록 단계" onKeyDown={onTabKey}>
+              <button type="button" role="tab" id="dx-input-tab-exam" aria-selected={tab === 'exam'} aria-controls="dx-input-panel" tabIndex={tab === 'exam' ? 0 : -1} className={s.tab} aria-current={tab === 'exam' ? 'page' : undefined} onClick={() => !saving && setTab('exam')} disabled={saving}><SlidersHorizontal size={14} aria-hidden="true" />시험</button>
+              <button type="button" role="tab" id="dx-input-tab-sheet" aria-selected={tab === 'sheet'} aria-controls="dx-input-panel" tabIndex={tab === 'sheet' ? 0 : -1} className={s.tab} aria-current={tab === 'sheet' ? 'page' : undefined} onClick={() => exam && setTab('sheet')} disabled={saving || !exam}>
                 <FileText size={14} aria-hidden="true" />답안{answered ? <span className={s.tabCount}>{answered}</span> : null}
               </button>
             </nav>
           )}
-          <Link href={closeHref} className={s.modalClose} aria-label="닫기"><X size={18} aria-hidden="true" /></Link>
+          <Link href={closeHref} onClick={e => { if (saving) e.preventDefault() }} aria-disabled={saving} className={s.modalClose} aria-label="닫기"><X size={18} aria-hidden="true" /></Link>
         </div>
 
-        <div className={s.modalBody}>
+        <div ref={bodyRef} className={s.modalBody} data-testid="dx-input-body" id="dx-input-panel" role="tabpanel" aria-labelledby={`dx-input-tab-${tab}`}>
           {result && exam ? (
             <ResultView result={result} diagnosisHref={`${diagnosisBase}?focus=${result.sessionId}`} />
           ) : tab === 'exam' ? (

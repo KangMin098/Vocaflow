@@ -10,6 +10,7 @@ import type { BankView } from '../../../apps/web/src/lib/csat/map/v5/bank-server
 import type { SessionView } from '../../../apps/web/src/lib/csat/map/v5/load'
 import { weekTasksOf } from '../../../apps/web/src/lib/csat/map/v5/bank'
 import type { DcpItem } from '../../../apps/web/src/lib/learner/dcp'
+import { GoalDiagnosisFixture } from './goal-diagnosis'
 
 const now = '2026-11-25T03:00:00Z'
 const goal = {
@@ -117,13 +118,34 @@ const sessions: SessionView[] = [
     wrong: [],
   },
 ]
-const saved = JSON.parse(sessionStorage.getItem('goal-fixture') || 'null')
+const scenario = new URLSearchParams(location.search).get('case') ?? 'ready'
+if (scenario === 'basis' || scenario === 'goal') view = composeGoalReach({ ...input, goal: null, records: [], scores: [] })
+if (scenario === 'record') view = composeGoalReach({ ...input, records: [], scores: [] })
+if (scenario === 'score-only') view = composeGoalReach({ ...input, records: [] })
+if (scenario === 'planned' || scenario === 'checks') {
+  const asOf = scenario === 'checks' ? '2026-11-01T03:00:00Z' : now
+  const before = { ...input.records[0], takenAt: '2026-10-30T03:00:00Z' }
+  const base = { ...input, asOf, records: [before] }
+  const draft = composeGoalReach(base)
+  view = composeGoalReach({ ...base, asOf: now, records: scenario === 'checks' ? [before, input.records[0]] : [before], planAsOf: asOf, frozen: { savedAt: asOf, goalVersionId: 1, lines: draft.lines, alloc: draft.alloc! } })
+}
+if (scenario === 'reached') view = composeGoalReach({ ...input, records: input.records.map(r => ({ ...r, items: r.items.map(i => ({ ...i, correct: true })) })), scores: [{ takenAt: now, total: 82, grade: 2, source: 'sheet' }] })
+if (scenario === 'bank-failed') bank.failed = true
+let fixtureGoal = scenario === 'basis' || scenario === 'goal' ? null : goal
+let fixtureBasis: 'kice3' | null = scenario === 'basis' ? null : 'kice3'
+const saved = JSON.parse(sessionStorage.getItem(`goal-fixture-${scenario}`) || 'null')
 if (saved) {
+  fixtureGoal = saved.goal ?? fixtureGoal
+  fixtureBasis = saved.basis ?? fixtureBasis
   view = saved.view
   Object.assign(bank.lessons, saved.lessons)
 }
-const remember = () => sessionStorage.setItem('goal-fixture', JSON.stringify({ view, lessons: bank.lessons }))
+const remember = () => sessionStorage.setItem(`goal-fixture-${scenario}`, JSON.stringify({ view, lessons: bank.lessons, goal: fixtureGoal, basis: fixtureBasis }))
 ;(window as unknown as { goalFixture: (body: Record<string, unknown>) => unknown }).goalFixture = (body) => {
+  if (body.action === 'basis') { fixtureBasis = 'kice3'; remember(); return { ok:true } }
+  if (body.action === 'basis_goal') { fixtureGoal = {...goal,targetGrade:Number(body.grade) as 3,targetDate:String(body.date),weeklyMinutes:Number(body.weeklyMinutes)}; view=composeGoalReach({...input,goal:fixtureGoal,records:[],scores:[]}); remember(); return {ok:true} }
+  if (body.action === 'sheet_precheck') return {ok:true,existing:[]}
+  if (body.action === 'record_meta' || body.action === 'score_record') return {ok:true}
   if (body.action === 'plan') {
     const fresh = composeGoalReach({
       ...input,
@@ -161,6 +183,7 @@ const remember = () => sessionStorage.setItem('goal-fixture', JSON.stringify({ v
 }
 bank.week = view.planFrozen ? weekTasksOf(view.lines, view.progress, bank.lessons) : null
 function Fixture() {
+  if (!location.pathname.startsWith('/csat/goal')) return <GoalDiagnosisFixture />
   const parts = location.pathname.split('/')
   if (parts[3] === 'lesson') {
     const [productId, lessonId] = parts.slice(4)
@@ -198,14 +221,14 @@ function Fixture() {
     <GoalReachScreen
       screenV2
       initial={view}
-      goal={goal}
-      sessions={sessions}
+      goal={fixtureGoal}
+      sessions={['basis', 'goal', 'record', 'score-only'].includes(scenario) ? [] : sessions}
       scoreRecords={[]}
-      exams={[]}
+      exams={[{ id: '2026', label: '합성 검수 회차', kind: 'suneung', year: 2026 }]}
       hasPlan={view.planFrozen}
       checks={shortChecksView([], now, { vocab_check: [], speed_check: [] })}
       basicsImpact={null}
-      basis={{ current: 'kice3', chosen: true, suggested: null, past: [] }}
+      basis={{ current: fixtureBasis, chosen: fixtureBasis !== null, suggested: null, past: [] }}
       held={{ sheets: 0, failed: false }}
       bank={bank}
     />

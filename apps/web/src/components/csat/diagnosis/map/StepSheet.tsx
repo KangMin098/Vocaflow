@@ -26,6 +26,7 @@ import type { PracticeResult } from '@/lib/csat/map/practice-results'
 import { STAGE_ORDER, stageOf } from '@/lib/csat/map/prescription'
 
 import { useModalFocus } from '../useModalFocus'
+import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 
 import { STEP_ICON } from './icons'
 import { LifecycleStrip, PRACTICE_HREF, SkillPrescription, SkillStatusLine, StepReadiness } from './SkillPrescription'
@@ -37,12 +38,15 @@ import type { useTaskDone } from './useTaskDone'
 
 export function StepSheet({ data, step, tasks, onClose, startAt, embedded = false }: { data: MapPageData; step: StepView; tasks: ReturnType<typeof useTaskDone>; onClose: () => void; startAt?: 'check'; embedded?: boolean }) {
   const ref = useModalFocus<HTMLDivElement>()
+  useCloseOnBack(!embedded, onClose)
   const [more, setMore] = useState(false)
   useEffect(() => {
     if (embedded) return
+    const before = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = before }
   }, [onClose, embedded])
   useEffect(() => {
     if (startAt === 'check') document.getElementById('step-check')?.scrollIntoView({ block: 'start' })

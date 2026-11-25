@@ -19,7 +19,7 @@ export function focusReason(view: GoalReachView, cell: CellId): string {
   return `${gap.step}등급에 필요한데 아직 안정 전이에요. 오답이 모인 자리를 먼저 연습해요.`
 }
 export function GoalJourneyV2({ view }: { view: GoalReachView }) {
-  const current = view.stage !== 'ready' ? 0 : view.checkpoints.length ? 3 : view.planFrozen ? 2 : 1
+  const current = view.stage !== 'ready' ? 0 : view.checkpoints.length || view.reached.cellsMet ? 3 : view.planFrozen ? 2 : 1
   return (
     <ol className={s.journey} aria-label="학습지도 흐름" data-testid="goal-journey">
       {['목표·시험 결과', '내 오답과 약점', '교재·꼭지 풀이', '지도 복귀·재점검'].map((label, i) => (

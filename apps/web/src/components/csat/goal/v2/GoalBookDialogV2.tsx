@@ -1,14 +1,16 @@
 // apps/web/src/components/csat/goal/v2/GoalBookDialogV2.tsx
 'use client'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { BookOpen } from 'lucide-react'
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { MapDialog } from '@/components/csat/diagnosis/map/MapDialog'
 import map from '@/components/csat/diagnosis/map/map.module.css'
 import { fitSays, lessonsOf, type CellOffer } from '@/lib/csat/map/v5/bank'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
 import type { CellId } from '@/lib/csat/map/v5/definition'
+import type { ProductPick } from '@/lib/csat/map/v5/plan'
 import { bookTitle } from '@/lib/csat/map/v5/plain-words'
 import { toItemSlug } from '@/lib/csat/item-slug'
 import { focusReason, goalCellName } from './GoalFocusV2'
@@ -16,6 +18,7 @@ import { JudgmentRouteV2 } from './JudgmentRouteV2'
 import { nextLessonOf } from './PlanWeeksV2'
 import { noBookNext } from './noBook'
 import s from './goal-journey.module.css'
+import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 
 export function GoalBookDialogV2({
   cell,
@@ -25,6 +28,8 @@ export function GoalBookDialogV2({
   error,
   onClose,
   onPick,
+  draftPick,
+  planOnly = false,
 }: {
   cell: CellId
   view: GoalReachView
@@ -33,10 +38,22 @@ export function GoalBookDialogV2({
   error?: string | null
   onClose: () => void
   onPick: (cell: CellId, offer: CellOffer) => Promise<void>
+  draftPick?: ProductPick | null
+  planOnly?: boolean
 }) {
   const id = useId()
+  const router = useRouter()
+  const afterNavigation = useRef<(() => void) | null>(null)
+  useCloseOnBack(true, onClose, { canClose: !busy, afterUnwindRef: afterNavigation })
+  const follow = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    e.preventDefault()
+    if (busy) return
+    afterNavigation.current = () => router.push(href)
+    onClose()
+  }
   const offers = bank?.offers[cell] ?? []
-  const saved = view.lines.find((l) => l.cell === cell && !l.closed)?.product
+  const saved = planOnly ? draftPick : view.lines.find((l) => l.cell === cell && !l.closed)?.product
   const [pick, setPick] = useState(saved?.id ?? offers.find((o) => !o.finished)?.id ?? '')
   const [tab, setTab] = useState(0)
   const panel = useRef<HTMLDivElement>(null)
@@ -70,7 +87,7 @@ export function GoalBookDialogV2({
         wide
         labelledBy={`${id}-title`}
         testId="goal-book-dialog"
-        onClose={onClose}
+        onClose={() => { if (!busy) onClose() }}
         head={
           <>
             <div className={s.identity}>
@@ -104,23 +121,25 @@ export function GoalBookDialogV2({
         foot={
           <>
             <span className={s.muted}>
-              {saved ? '현재 계획의 교재를 확인해요' : '선택 후 기존 계획에 저장해요'}
+            {planOnly ? '계획을 저장할 때 함께 반영돼요' : saved ? '현재 계획의 교재를 확인해요' : '선택 후 기존 계획에 저장해요'}
             </span>
-            {saved?.id === pick && next ? (
-              <Link className={s.primary} href={next.href} data-testid="goal-book-start">
+          {!bank?.failed && !planOnly && saved?.id === pick && !next ? (
+              <Link className={s.primary} href="/csat/goal#chk-h" onClick={e => follow(e, '/csat/goal#chk-h')}>지도에서 재점검</Link>
+          ) : !bank?.failed && !planOnly && saved?.id === pick && next ? (
+              <Link className={s.primary} href={next.href} onClick={e => follow(e, next.href)} data-testid="goal-book-start">
                 {next.label}
               </Link>
             ) : (
               <button
                 type="button"
                 className={s.primary}
-                disabled={busy || !chosen || chosen.id === saved?.id}
+                disabled={busy || bank?.failed || !chosen || chosen.id === saved?.id}
                 onClick={() => {
                   if (chosen) void onPick(cell, chosen)
                 }}
                 data-testid="goal-book-save"
               >
-                {busy ? '저장 중…' : '이 교재로 계획하기'}
+              {busy ? '저장 중…' : planOnly ? '이 교재 선택' : '이 교재로 계획하기'}
               </button>
             )}
           </>
@@ -149,6 +168,7 @@ export function GoalBookDialogV2({
                     key={`${e.dxSession}-${e.itemRef}`}
                     className={`${s.button} mr-2 mt-3`}
                     href={`/csat/item/${toItemSlug(e.itemRef!)}?dx=${e.dxSession}`}
+                    onClick={event => follow(event, `/csat/item/${toItemSlug(e.itemRef!)}?dx=${e.dxSession}`)}
                   >
                     내 오답 {e.no}번 보기
                   </Link>
@@ -162,7 +182,7 @@ export function GoalBookDialogV2({
                   <>
                     <p>{nb.says}</p>
                     {nb.kind === 'past' && (
-                      <Link className={`${s.button} mt-3`} href={nb.href}>
+                      <Link className={`${s.button} mt-3`} href={nb.href} onClick={e => follow(e, nb.href)}>
                         {nb.cta}
                       </Link>
                     )}

@@ -1,12 +1,31 @@
 // apps/web/src/components/csat/goal/v2/__tests__/GoalJourneyV2.test.tsx
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+vi.mock('next/navigation', () => ({useRouter:()=>({push:vi.fn()})}))
 import { focusReason, GoalJourneyV2 } from '../GoalFocusV2'
 import { JudgmentRouteV2 } from '../JudgmentRouteV2'
 import { GoalBookDialogV2 } from '../GoalBookDialogV2'
+import { GoalHeroV2 } from '../GoalHeroV2'
+import { judgmentRoute } from '../judgment-routes'
+import { FACTORY_TYPE } from '@/lib/csat/map/v5/bank'
 import { viewOf } from './fixture'
 
 describe('학습지도 여정의 기록 경계', () => {
+  it('목표에 닿은 뒤에는 빈 계획 생성 대신 새 시험 결과로 이어진다', () => {
+    const view = viewOf({ asOf: '2026-11-25T03:00:00Z', current: {grade:2,score:82}, reached: { cellsMet: true, scoreMet: true }, checkpoints: [], planFrozen: false })
+    const html = renderToStaticMarkup(<GoalHeroV2 view={view} goal={null} next={{key:'save_plan',says:'계획 시작',href:'#plan-h',cta:'시작'}} onStartPlan={()=>{}} />)
+    expect(html).toContain('href="#rec-h"')
+    expect(html).toContain('다음 시험 결과 넣기')
+    expect(html).not.toContain('이 계획으로 시작')
+  })
+  it.each([false, null])('자리 조건을 채우고 점수 조건이 %s이면 빈 계획 대신 등급을 확인한다', scoreMet => {
+    const view = viewOf({ asOf: '2026-11-25T03:00:00Z', current: {grade:null,score:null}, reached: {cellsMet:true,scoreMet}, checkpoints:[],planFrozen:false })
+    const html = renderToStaticMarkup(<GoalHeroV2 view={view} goal={null} next={{key:'save_plan',says:'계획 시작',href:'#plan-h',cta:'시작'}} onStartPlan={()=>{}} />)
+    expect(html).toContain('href="#rec-h"')
+    expect(html).toContain('시험 결과로 등급 확인')
+    expect(html).not.toContain('이 계획으로 시작')
+    expect(html).not.toContain('data-testid="hero-reached"')
+  })
   it('자료 부족과 실제 오답의 이유를 구분하고 기존 순서를 바꾸지 않는다', () => {
     const view = viewOf({
       gap: {
@@ -24,7 +43,7 @@ describe('학습지도 여정의 기록 경계', () => {
   })
   it('계획 수행과 재점검의 현재 위치는 기존 상태에서만 온다', () => {
     const html = (over: Record<string, unknown>) =>
-      renderToStaticMarkup(<GoalJourneyV2 view={viewOf({ checkpoints: [], ...over })} />)
+      renderToStaticMarkup(<GoalJourneyV2 view={viewOf({ reached: {cellsMet:false,scoreMet:false}, checkpoints: [], ...over })} />)
     expect(html({ planFrozen: false })).toMatch(/aria-current="step"[^>]*>.*내 오답과 약점/)
     expect(html({ checkpoints: [{}] })).toMatch(/aria-current="step"[^>]*>.*지도 복귀·재점검/)
   })
@@ -38,7 +57,8 @@ describe('학습지도 여정의 기록 경계', () => {
       expect(h).toContain('풀이·실력 확인으로 세지 않아요')
       expect(h).not.toContain('정답')
     }
-    expect(renderToStaticMarkup(<JudgmentRouteV2 itemTypes={['blank']} />)).toBe('')
+    expect(renderToStaticMarkup(<JudgmentRouteV2 itemTypes={['unknown']} />)).toBe('')
+    for (const type of Object.keys(FACTORY_TYPE)) expect(judgmentRoute(type), type).not.toBeNull()
   })
   it('교재 조회 실패는 완료/빈 목록 대신 실패로 설명하고 저장을 막는다', () => {
     const h = renderToStaticMarkup(

@@ -21,6 +21,7 @@ import type { TeachStep } from '@/lib/knowledge/authored/authored-items'
 import { AUTHORED_ROLE_LABEL } from '@/lib/knowledge/authored/labels'
 
 import styles from '@/components/knowledge/practice.module.css'
+import surface from '@/components/csat/goal/v2/learning-surface.module.css'
 import local from './authored.module.css'
 import { ReasoningNoteForm } from '@/components/csat/theater/ReasoningNoteForm'
 import { attemptIdOf, bindingFeedback } from '@/lib/csat/authored/binding-feedback'
@@ -290,7 +291,7 @@ export function AuthoredRunner(p: AuthoredRunnerProps) {
   }
 
   return (
-    <div className={styles.page} data-testid="authored-runner" data-format={p.format}>
+    <div className={`${styles.page} ${surface.surface}`} data-testid="authored-runner" data-format={p.format}>
       <header className={styles.head}>
         <span className={styles.eyebrow}>{p.taskLabel ?? '학습'} · {ROLE_LABEL[p.role]}</span>
         <h1>{p.stem}</h1>

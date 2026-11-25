@@ -12,7 +12,8 @@ const { build } = createRequire(req.resolve('vitest/package.json'))('esbuild')
 const { chromium } = req('@playwright/test')
 const AxeBuilder = req('@axe-core/playwright').default
 const phase = process.env.GOAL_CAPTURE_PHASE || 'after'
-const out = path.join(root, 'docs/design/shots/goal-redesign', process.env.GOAL_CAPTURE_PHASE || 'after')
+const baselineRef = process.env.GOAL_BASE_REF || '698bd1bbc7fa02ce690d125943f64ba87d936aec'
+const out = path.join(root, 'docs/design/shots', process.env.GOAL_SYSTEM === '1' ? 'goal-system-20261125' : 'goal-redesign', process.env.GOAL_CAPTURE_PHASE || 'after')
 fs.mkdirSync(out, { recursive: true })
 const cssFile = path.join(root, 'tmp/goal-journey-app.css')
 execFileSync(process.execPath, ['src/test/compile-app-css.mjs', cssFile], {
@@ -34,16 +35,19 @@ const bundle = await build({
     {
       name: 'no-server',
       setup(b) {
+        b.onResolve({filter:/^(server-only|@\/lib\/csat\/map\/v4\/compose)$/},a=>({path:a.path,namespace:'legacy'}))
+        b.onLoad({filter:/.*/,namespace:'legacy'},a=>({loader:'js',contents:a.path==='server-only'?'': 'export function composeV4(){return globalThis.legacyView} export function confirmLinksOf(){return {}} export function savedTransferOf(){return {}}'}))
         if (phase === 'before')
-          b.onLoad({ filter: /components[\\/]csat[\\/]goal[\\/].*\.tsx$/ }, (a) => ({
+          b.onLoad({ filter: /components[\\/]csat[\\/](goal|diagnosis|authored|factory|listening)[\\/].*\.(tsx|css)$/ }, (a) => ({
             contents: execFileSync(
               'git',
-              ['show', `HEAD:${path.relative(root, a.path).replaceAll('\\', '/')}`],
+              ['show', `${baselineRef}:${path.relative(root, a.path).replaceAll('\\', '/')}`],
               { encoding: 'utf8' }
             ),
-            loader: 'tsx',
+            loader: a.path.endsWith('.css') ? 'local-css' : 'tsx',
             resolveDir: path.dirname(a.path),
           }))
+        b.onResolve({filter:/\/use-story-auth-guard$/},a=>({path:a.path,namespace:'fixture'}))
         b.onResolve({ filter: /^next\/(link|navigation)$/ }, (a) => ({ path: a.path, namespace: 'fixture' }))
         b.onResolve({ filter: /^@\/lib\/analytics\/client$/ }, (a) => ({
           path: a.path,
@@ -57,10 +61,10 @@ const bundle = await build({
           loader: 'jsx',
           resolveDir: path.join(root, 'apps/web'),
           contents:
-            a.path === 'next/link'
+            a.path.endsWith('use-story-auth-guard') ? 'export function useStoryAuthGuard(){return {status:"same",guard:{status:"same",subscribe(){return ()=>{}},token(){return 1},isCurrent(){return true}}}}' : a.path === 'next/link'
               ? 'import React from "react"; export default function Link(p){return <a {...p}/>}'
               : a.path === 'next/navigation'
-                ? 'export function useRouter(){return {push(){},replace(){},refresh(){}}} export function useSearchParams(){return new URLSearchParams(location.search)} export function usePathname(){return location.pathname}'
+                ? 'export function useRouter(){return {push(href){location.assign(href)},replace(href){location.replace(href)},refresh(){}}} export function useSearchParams(){return new URLSearchParams(location.search)} export function usePathname(){return location.pathname}'
                 : a.path.endsWith('dcp-actions')
                   ? 'export function gradeDcpItem(){throw Error("Unexpected default grading")} export function recordDcpErrorCause(){throw Error("Unexpected shared recording")}'
                   : 'export function track(){}',
@@ -105,6 +109,105 @@ await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await chromium.launch()
 const verified = []
+async function closePopup(page) {
+  await page.keyboard.press('Escape')
+  await page.getByRole('dialog').waitFor({state:'detached'})
+  await page.waitForFunction(()=>!history.state?.vocaflowOverlayId)
+}
+async function checkSystemForms(page, origin, out, width, actions, fail, phase) {
+  for (const [label, route] of [
+    ['diagnosis','/csat/diagnosis'],['diagnosis-empty','/csat/diagnosis?empty=1'],
+    ['diagnosis-records','/csat/diagnosis?tab=records'],['diagnosis-input','/csat/diagnosis?tab=records&modal=new'],
+    ['diagnosis-detail','/csat/diagnosis?tab=records&record=synthetic-record'],
+    ['managed-map','/csat/diagnosis?tab=map'],['managed-unavailable','/csat/diagnosis?tab=map&failed=1'],
+    ['managed-plan','/csat/map-plan'],['authored','/csat/learn/synthetic-material'],
+    ['factory','/csat/factory/synthetic'],['listening','/csat/listening']
+  ]) {
+    await page.goto(origin+route); await page.evaluate(()=>document.fonts.ready)
+    await page.screenshot({path:`${out}/${label}-${width}.png`})
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${label} overflow ${width}`)
+  }
+  if (phase==='before') return
+  await page.goto(origin+'/csat/diagnosis?tab=map')
+  const task = page.locator('[aria-label="영역별 학습 항목"] section button').first()
+  await task.click(); const detail=page.getByTestId('managed-task-dialog');await detail.waitFor()
+  await page.screenshot({path:`${out}/managed-detail-${width}.png`})
+  await detail.getByRole('tab').first().focus();await page.keyboard.press('ArrowRight')
+  assert.equal(await detail.getByRole('tab').last().getAttribute('aria-selected'),'true')
+  await page.screenshot({path:`${out}/managed-materials-${width}.png`})
+  await page.goBack();await detail.waitFor({state:'detached'})
+  assert.equal(await task.evaluate(el=>el===document.activeElement),true)
+  assert.equal(new URL(page.url()).searchParams.get('tab'),'map')
+  await page.getByLabel('학습 항목 찾기').fill('없는 합성 검색어')
+  assert.ok(await page.getByRole('status').getByText('검색한 학습 항목이 없어요.',{exact:false}).isVisible())
+  await page.screenshot({path:`${out}/managed-empty-search-${width}.png`})
+  await page.goto(origin+'/csat/diagnosis?tab=records&modal=new')
+  await page.getByRole('dialog').getByRole('combobox').last().selectOption('synthetic-exam')
+  await page.getByRole('tab',{name:'답안',exact:true}).click()
+  const body=page.getByTestId('dx-input-body'),head=page.getByRole('tablist',{name:'기록 단계'})
+  const y=(await head.boundingBox()).y
+  assert.ok(await body.evaluate(el=>{el.scrollTop=el.scrollHeight;return el.scrollTop>0}))
+  assert.equal((await head.boundingBox()).y,y)
+  await page.screenshot({path:`${out}/diagnosis-input-scroll-${width}.png`})
+  await closePopup(page)
+  assert.equal(new URL(page.url()).searchParams.get('tab'),'records')
+  await page.goto(origin+'/csat/goal?case=record')
+  await page.getByTestId('open-score').click()
+  await page.getByTestId('score-label').fill('합성 시험')
+  await page.getByTestId('score-date').fill('2026-11-24')
+  await page.getByTestId('score-total').fill('64')
+  await closePopup(page)
+  await page.getByTestId('open-score').click()
+  assert.equal(await page.getByTestId('score-total').inputValue(),'64','Closed score draft retained')
+  fail('score_record');await page.getByTestId('score-save').click()
+  await page.getByTestId('score-error').waitFor()
+  assert.equal(await page.getByTestId('score-total').inputValue(),'64')
+  await page.screenshot({path:`${out}/score-save-failed-${width}.png`})
+  await page.getByTestId('score-save').click();await page.waitForURL(url=>url.pathname==='/csat/goal');await page.getByRole('dialog').waitFor({state:'detached'});await page.waitForFunction(()=>!history.state?.vocaflowOverlayId)
+  await page.getByTestId('open-sheet').click()
+  await page.getByTestId('sheet-exam').selectOption('2026')
+  await page.getByTestId('sheet-date').fill('2026-11-24')
+  await page.getByTestId('sheet-finished-yes').check()
+  await page.screenshot({path:`${out}/sheet-exam-${width}.png`})
+  await page.getByTestId('sheet-part-answers').click()
+  await page.getByTestId('sheet-bulk').fill(Array.from({length:45},(_,i)=>i%5+1).join(''))
+  await page.getByTestId('sheet-bulk-fill').click()
+  await page.screenshot({path:`${out}/sheet-answers-${width}.png`})
+  const sentBefore=actions.length
+  await page.getByTestId('sheet-save').click()
+  assert.equal(actions.length,sentBefore,'Review step precedes persistence')
+  assert.equal(await page.getByTestId('sheet-part-review').getAttribute('aria-current'),'step')
+  await page.screenshot({path:`${out}/sheet-review-${width}.png`})
+  fail('sheet_precheck');await page.getByTestId('sheet-save').click();await page.getByTestId('sheet-error').waitFor()
+  await page.screenshot({path:`${out}/sheet-save-failed-${width}.png`})
+  await closePopup(page)
+  await page.getByTestId('open-sheet').click();await page.getByTestId('sheet-restored').waitFor()
+  await page.getByTestId('sheet-restored-clear').click();await closePopup(page)
+  await page.goto(origin+'/csat/goal')
+  await page.getByTestId('goal-tab-plan').click()
+  await page.getByTestId('plan-book-choose-R2-D2').click()
+  const prior=actions.length;await page.getByTestId('goal-book-save').click();await page.getByRole('dialog').waitFor({state:'detached'})
+  assert.equal(actions.length,prior,'Choosing a draft book does not save')
+  await page.getByTestId('goal-tab-map').click();await page.getByTestId('goal-tab-plan').click()
+  assert.ok((await page.getByTestId('plan-material-R2-D2').textContent()).includes('문장 앞뒤'))
+  fail('plan');await page.getByTestId('plan-save').click();await page.getByTestId('plan-error').waitFor()
+  await page.getByTestId('plan-error').scrollIntoViewIfNeeded()
+  await page.screenshot({path:`${out}/plan-save-failed-${width}.png`})
+  assert.ok((await page.getByTestId('plan-material-R2-D2').textContent()).includes('문장 앞뒤'))
+  await page.evaluate(()=>sessionStorage.clear())
+  await page.goto(origin+'/csat/goal?case=basis')
+  await page.getByTestId('basis-kice3').check();await page.getByTestId('basis-save').click()
+  await page.getByTestId('goal-grade').selectOption('3')
+  await page.getByTestId('goal-date').fill('2026-12-30')
+  await page.getByTestId('goal-hours').fill('3')
+  await page.getByTestId('goal-save').click()
+  await page.getByTestId('open-sheet').waitFor()
+  await page.getByTestId('goal-tab-map').click();await page.getByTestId('workspace-needs-input').waitFor()
+  await page.getByTestId('workspace-needs-input').getByRole('link').click()
+  assert.equal(await page.getByTestId('goal-tab-inputs').getAttribute('aria-selected'),'true')
+  await page.evaluate(()=>sessionStorage.clear())
+  console.log(`PASS input/review, retained drafts, failed-save retry, managed dialog Back/return ${width}`)
+}
 try {
   if (process.env.GOAL_LIVE_URL) {
     req('dotenv').config({ path: 'D:/workspace/Vocaflow-main-serving/apps/web/.env.local', quiet: true })
@@ -172,13 +275,51 @@ try {
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     const actions = []
+    let failAction = null
     await page.route('**/api/**', async (route) => {
+      if (route.request().url() === origin + '/api/csat/diagnosis/sessions') return route.fulfill({json:{ok:true,ready:true,sessionId:'synthetic-new-sheet'}})
       if (route.request().url() !== origin + '/api/csat/goal-reach') return route.abort()
       const body = route.request().postDataJSON()
       actions.push(body.action)
+      if (failAction === body.action) {failAction=null;return route.fulfill({status:503,json:{error:'합성 검수: 저장 연결 실패'}})}
       const result = await page.evaluate((body) => window.goalFixture(body), body)
       return route.fulfill({ json: result })
     })
+    if (process.env.GOAL_LEGACY_ONLY==='1') {
+      await page.goto(origin+'/csat/diagnosis?legacy=1')
+      await page.getByTestId('unified-map').waitFor()
+      await page.screenshot({path:`${out}/legacy-map-${width}.png`})
+      await page.locator('[data-node="r.central_meaning"]').click()
+      await page.getByTestId('task-detail').waitFor()
+      await page.screenshot({path:`${out}/legacy-task-${width}.png`})
+      await page.getByTestId('task-detail').getByRole('tab').first().focus();await page.keyboard.press('ArrowRight')
+      await page.screenshot({path:`${out}/legacy-evidence-${width}.png`})
+      await closePopup(page)
+      for (const popup of ['goal','step']) {
+        await page.getByTestId(`legacy-${popup}`).click();await page.getByRole('dialog').waitFor()
+        await page.screenshot({path:`${out}/legacy-${popup}-${width}.png`})
+        await closePopup(page)
+        assert.equal(await page.getByTestId(`legacy-${popup}`).evaluate(el=>el===document.activeElement),true)
+      }
+      assert.deepEqual(errors,[])
+      verified.push({width,legacy:true,closeAndReturn:true})
+      console.log(`PASS legacy TASK evidence, goal/step close and return ${width}`)
+      await context.close();continue
+    }
+    if (process.env.GOAL_SYSTEM === '1') {
+      for (const scenario of ['basis', 'goal', 'record', 'score-only', 'ready', 'planned', 'checks', 'reached', 'bank-failed']) {
+        await page.goto(`${origin}/csat/goal?case=${scenario}`)
+        await page.getByTestId('goal-reach').waitFor()
+        await page.evaluate(() => document.fonts.ready)
+        if (phase !== 'before' && ['planned','checks','reached'].includes(scenario)) await page.getByTestId(`goal-tab-${scenario==='planned'?'plan':'review'}`).click()
+        await page.screenshot({ path: `${out}/${scenario}-${width}.png` })
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Overflow ${scenario} ${width}`)
+      }
+      console.log(`PASS system state captures ${width}`)
+      await checkSystemForms(page, origin, out, width, actions, value=>{failAction=value}, phase)
+      actions.length=0
+      if (phase === 'before') { await context.close(); continue }
+    }
     await page.goto(origin + '/csat/goal')
     await page.getByTestId('goal-reach').waitFor()
     await page.evaluate(() => document.fonts.ready)
@@ -188,6 +329,10 @@ try {
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth))
       throw new Error(`Overflow at ${width}`)
     console.log(`PASS initial ${width}`)
+    if (phase !== 'before') {
+      const axe=await new AxeBuilder({page}).include('[data-testid="goal-reach"]').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
+      assert.deepEqual(axe.violations.map(v=>`${v.id}: ${v.nodes.length}`),[],'Goal first-screen accessibility')
+    }
     if (phase !== 'before') {
       for (const [cell, kind] of [
         ['R2-D2', 'insert'],
@@ -240,7 +385,7 @@ try {
       await page.getByTestId('goal-focus-open-R2-D2').click()
       await page.getByTestId('goal-book-save').click()
       const start = page.getByTestId('goal-book-start')
-      await start.waitFor()
+      await start.waitFor().catch(async error => { await page.screenshot({ path: `${out}/save-failure-${width}.png` }); console.log('Synthetic save diagnostics', actions, await page.getByRole('alert').allTextContents()); throw error })
       await page.screenshot({ path: `${out}/book-saved-${width}.png` })
       await start.click()
       await page.getByTestId('dcp-item-start').waitFor()
@@ -253,7 +398,8 @@ try {
       await page.screenshot({ path: `${out}/lesson-finished-${width}.png`, fullPage: true })
       await page.getByRole('link', { name: '지도로 돌아가 재점검' }).click()
       await page.getByTestId('goal-reach').waitFor()
-      assert.equal(await page.getByTestId('fold-records').getAttribute('open'), '')
+      assert.equal(await page.getByTestId('goal-tab-inputs').getAttribute('aria-selected'), 'true')
+      assert.equal(await page.getByTestId('records').isVisible(), true)
       const mapAfter = await page
         .getByTestId('map-v2-cell')
         .evaluateAll((nodes) => nodes.map((n) => [n.dataset.cell, n.dataset.tone, n.textContent]))
@@ -266,7 +412,7 @@ try {
     await context.close()
     verified.push({ width, height: width === 390 ? 844 : 900, initial: true, popupAndJourney: phase !== 'before', axe: phase !== 'before' })
   }
-  fs.writeFileSync(path.join(out, 'verification.json'), JSON.stringify({ scope: 'Actual React components, fixed synthetic records, mocked API; no shared DB grading or login acceptance', phase, verified, golden: null, portfolio: null, correction: 'Scoped CSAT neutral tokens for mobile goal, dialog and lesson', reference: '../reference', baseline: '../before' }, null, 2))
+  fs.writeFileSync(path.join(out, process.env.GOAL_LEGACY_ONLY==='1'?'legacy-verification.json':'verification.json'), JSON.stringify({ scope: 'Actual React components, fixed synthetic records, mocked API; no shared DB grading or login acceptance', phase, baselineRef, verified, golden: null, portfolio: null, correction: 'Compact mobile goal summary; single-column listening; dedicated learning surfaces', reference: '../../goal-redesign/reference', baseline: '../before' }, null, 2))
 } finally {
   await browser.close()
   server.close()
