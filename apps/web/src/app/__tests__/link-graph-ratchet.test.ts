@@ -58,6 +58,8 @@ const GOAL_AREA = ['apps/web/src/app/(app)/csat/goal/', 'apps/web/src/components
  */
 const GOAL_ENTRY = 'apps/web/src/components/csat/home/GoalEntry.tsx'
 const GOAL_ENTRY_LAYOUT = 'apps/web/src/app/(app)/csat/layout.tsx'
+/** v5에서 나간 오답의 복귀만 만든다. map_origin=goal 파싱 뒤의 고정 주소이며 새 상시 입구가 아니다. */
+const GOAL_RETURN = 'apps/web/src/lib/csat/map-return.ts'
 
 /**
  * 앱이 부르지 않는 것이 정상인 API — 손으로/외부에서 부른다.
@@ -125,14 +127,19 @@ describe('링크 그래프 라쳇', () => {
     expect(stale).toEqual([])
   })
 
-  it('/csat/goal 로 가는 링크는 학습지도 v5 안과 스위치에 묶인 입구(GoalEntry)에만 있다 — 그 밖 화면은 이 주소를 걸지 않는다', () => {
+  it('/csat/goal 링크는 v5·스위치 입구·검증된 v5 오답 복귀에만 있다', () => {
     // 아직 커밋 전인 새 파일도 본다(--others) — 새 화면이 커밋 전까지 이 검사를 비켜 가지 않게
     const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => /\.(tsx?|mjs)$/.test(p) && existsSync(join(ROOT, p)))
     // 시험 파일은 주소를 문자열로 다룰 뿐 링크가 아니다 — 화면 · 라이브러리 소스만 본다
     const outside = files
-      .filter((p) => !GOAL_AREA.some((dir) => p.startsWith(dir)) && p !== GOAL_ENTRY && !p.includes('/__tests__/'))
+      .filter((p) => !GOAL_AREA.some((dir) => p.startsWith(dir)) && p !== GOAL_ENTRY && p !== GOAL_RETURN && !p.includes('/__tests__/'))
       .filter((p) => /["'`]\/csat\/goal(["'`/?#]|\$\{)/.test(readFileSync(join(ROOT, p), 'utf8')))
     expect(outside).toEqual([])
+  })
+  it('v5 오답 복귀는 파싱한 goal 지면에서만 고정 경로로 분기한다', () => {
+    const src = readFileSync(join(ROOT, GOAL_RETURN), 'utf8')
+    expect(src).toMatch(/function itemMapReturnHref[\s\S]*const c = parseCtx\(ctx\)[\s\S]*if \(c.mapOrigin === 'goal'\)/)
+    expect(src.match(/["'`]\/csat\/goal(["'`/?#]|\$\{)/g)).toHaveLength(1)
   })
 
   it('스위치 밖 입구(GoalEntry)는 주소를 한 번만 적고, 그 주소를 쓰는 조각은 모두 스위치가 꺼지면 아무것도 그리지 않는다', () => {
@@ -142,9 +149,9 @@ describe('링크 그래프 라쳇', () => {
     const uses = (src.match(/\{GOAL_HREF\}/g) ?? []).length
     expect(uses).toBeGreaterThan(0)
     expect((src.match(/if \(!useGoalEntry\(\)\) return null/g) ?? []).length).toBe(uses)
-    // 기본값은 꺼짐(공급자 없음 = false) · 켜짐 값을 넣는 곳은 서버 레이아웃의 isV5() 하나뿐
+    // 기본 꺼짐. 서버 레이아웃에서 엔진과 V2 화면 스위치를 함께 확인한다(기존 M2 계약).
     expect(src).toContain('createContext(false)')
-    expect(readFileSync(join(ROOT, GOAL_ENTRY_LAYOUT), 'utf8')).toMatch(/<GoalEntryProvider on=\{isV5\(\)\}>/)
+    expect(readFileSync(join(ROOT, GOAL_ENTRY_LAYOUT), 'utf8')).toMatch(/<GoalEntryProvider on=\{isV5\(\) && process\.env\.CSAT_MAP_SCREEN_V2 === '1'\}>/)
     const providers = execFileSync('git', ['grep', '--untracked', '-l', '<GoalEntryProvider', '--', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => p && !p.includes('/__tests__/'))
     expect(providers).toEqual([GOAL_ENTRY_LAYOUT])
   })

@@ -144,6 +144,8 @@ describe('작업 F — 링크 까닭 · 학평 듣기 문구 · 빈 듣기 칸',
     expect(html).toContain('data-reason="listening">3번 · 듣기 문항은 아직 기출분석에 없어요')
     expect(html).toContain('data-reason="chart">25번 · 도표 문항은 분석을 준비 중이에요')
     expect(html).toContain('href="/csat/item/2025-31?dx=s1"')
+    const revised = render({ screenV2:true,sessions:[session({wrong})],exams:[{id:'2025',label:'2025학년도 수능',kind:'suneung',year:2025}] })
+    expect(revised).toContain('href="/csat/item/2025-31?dx=s1&amp;from=map&amp;map_origin=goal&amp;goal_cell=R4-D3"')
     expect(html).toContain('data-reason="not_ready">40번 · 이 문항은 분석을 준비 중이에요')
     expect(html).not.toContain('분석 자료 없음')
   })

@@ -23,6 +23,7 @@ import { railExams } from '@/lib/csat/rail-data'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 import styles from '@/components/knowledge/practice.module.css'
+import surface from '@/components/csat/goal/v2/learning-surface.module.css'
 import { learnReturnHref, learnSelfHref } from '@/lib/csat/authored/learn-return'
 
 export const metadata: Metadata = { title: '글의 중심 잡기 — 기출' }
@@ -51,7 +52,7 @@ export default async function LearnPage({ params, searchParams }: { params: { id
   if (opened.status === 'choose') {
     return (
       <CsatShell place="practice" exams={await railExams()} pill={pill} bare>
-        <div className={styles.page} data-testid="authored-choose">
+        <div className={`${styles.page} ${surface.surface}`} data-testid="authored-choose">
           <header className={styles.head}>
             <h1>어느 학습 묶음에서 풀까요?</h1>
             <p className={styles.why}>이 자료는 여러 학습 묶음에서 받았어요. 고른 묶음의 계획에 결과가 반영돼요.</p>
@@ -70,7 +71,7 @@ export default async function LearnPage({ params, searchParams }: { params: { id
   if (opened.status !== 'ok') {
     return (
       <CsatShell place="practice" exams={await railExams()} pill={pill} bare>
-        <div className={styles.page}>
+        <div className={`${styles.page} ${surface.surface}`}>
           <header className={styles.head}>
             <h1>{opened.status === 'not_installed' ? '자료 공급을 준비하고 있어요' : opened.status === 'revoked' ? '지금은 열 수 없는 자료예요' : '아직 받지 않은 자료예요'}</h1>
             <p className={styles.why}>
@@ -97,7 +98,7 @@ export default async function LearnPage({ params, searchParams }: { params: { id
   if (!v.done && !opened2) {
     return (
       <CsatShell place="practice" exams={await railExams()} pill={pill} bare>
-        <div className={styles.page} data-testid="authored-open-unavailable">
+        <div className={`${styles.page} ${surface.surface}`} data-testid="authored-open-unavailable">
           <header className={styles.head}>
             <h1>자료를 열지 못했어요</h1>
             <p className={styles.why}>열기 기록을 남기지 못해 본문을 보여 드리지 않았어요. 잠시 뒤 학습 지도에서 다시 열어 주세요 — 다시 열면 처음 보는 것으로 기록돼요.</p>

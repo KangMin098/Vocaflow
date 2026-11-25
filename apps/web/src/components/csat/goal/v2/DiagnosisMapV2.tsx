@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { toItemSlug } from '@/lib/csat/item-slug'
+import { withMapReturn } from '@/lib/csat/map-return'
 import type { BankView } from '@/lib/csat/map/v5/bank-server'
 import type { CellState, CellStatus } from '@/lib/csat/map/v5/cells'
 import type { GoalReachView } from '@/lib/csat/map/v5/compose'
@@ -51,9 +52,9 @@ const cellName = (cell: CellId) => { const p = parseCell(cell)!; return `${taskO
 const emptyOf = (cell: CellId): CellStatus => ({ cell, ...parseCell(cell)!, n: 0, correct: 0, rate: null, state: 'insufficient', guessed: 0, guessedCorrect: 0, timedOut: 0, marksUnknown: 0, records: 0 })
 const linkBox = 'inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]'
 
-export interface DiagnosisMapV2Props { view: GoalReachView; bank: BankView | null; targetGrade: Grade | null; defaultCell?: CellId | null }
+export interface DiagnosisMapV2Props { view: GoalReachView; bank: BankView | null; targetGrade: Grade | null; defaultCell?: CellId | null; onOpenBook?: (cell: CellId) => void }
 
-export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: DiagnosisMapV2Props) {
+export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null, onOpenBook }: DiagnosisMapV2Props) {
   const [open, setOpen] = useState<CellId | null>(defaultCell)
   const need = new Set<CellId>(targetGrade ? marginCells(targetGrade, view.basis) : (view.gap?.order.map((g) => g.cell) ?? []))
   const statusOf = (cell: CellId) => view.map.cells[cell] ?? emptyOf(cell)
@@ -104,6 +105,7 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
             <div className="mt-3 border-t border-[var(--bd)] pt-3" data-testid="map-v2-detail" data-cell={open}>
               <h3 className="font-semibold">{cellName(open)}{need.has(open) ? ` · ${plain('필요 칸')}` : ''}</h3>
               <p className="mt-1 break-keep" data-testid="map-v2-why">{cellWhy(st)}</p>
+              {onOpenBook && <button type="button" className={`${linkBox} mt-2`} onClick={() => onOpenBook(open)} data-testid="map-v2-open-book">이 자리의 이유·교재 보기</button>}
               {(() => {
                 if (bank?.failed) return <p className="mt-1 break-keep" data-testid="map-v2-book">교재를 지금 불러오지 못했어요.</p>
                 if (book && book.tier !== 'neighbor') return <p className="mt-1 break-keep" data-testid="map-v2-book">{`교재: ${bookTitle(book.title)}`}</p>
@@ -116,7 +118,7 @@ export function DiagnosisMapV2({ view, bank, targetGrade, defaultCell = null }: 
               })()}
               {wrong.length > 0 && (
                 <ul className="mt-2 flex flex-wrap gap-2" data-testid="map-v2-wrong">{wrong.map((e) => (
-                  <li key={`${e.dxSession}-${e.itemRef}`}><Link className={linkBox} href={`/csat/item/${toItemSlug(e.itemRef)}?dx=${e.dxSession}`} data-testid="map-v2-wrong-item">내 오답 {e.no}번 보기</Link></li>))}</ul>)}
+                  <li key={`${e.dxSession}-${e.itemRef}`}><Link className={linkBox} href={withMapReturn(`/csat/item/${toItemSlug(e.itemRef)}${e.dxSession ? `?dx=${encodeURIComponent(e.dxSession)}` : ''}`, {mapOrigin:'goal',goalCell:open,goalBook:view.lines.find(l=>l.cell===open&&!l.closed)?.product?.id??book?.id})} data-testid="map-v2-wrong-item">내 오답 {e.no}번 보기</Link></li>))}</ul>)}
             </div>)
         })()}
       </div>

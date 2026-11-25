@@ -43,7 +43,7 @@ import { loadItemPrinciple } from '@/lib/knowledge/product-server'
 import { theaterMinutes } from '@/lib/csat/theater'
 import { parseScene } from '@/lib/csat/inquiry/scenes'
 import { browseReturn } from '@/lib/csat/browse-url'
-import { itemHrefWithCarry, mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
+import { itemHrefWithCarry, itemMapReturnHref, mapReturnQuery, parseMapReturn, returnQueryOf } from '@/lib/csat/map-return'
 import { parseMeaningParams, relationsOfUnit } from '@/lib/csat/meaning-support/model'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -71,7 +71,7 @@ export default async function CsatItemTheaterPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>
-  searchParams: Promise<{ view?: string | string[]; scene?: string | string[]; judgmentView?: string | string[]; check?: string; from?: string; dx?: string | string[]; phase?: string | string[]; src?: string | string[]; pair?: string | string[]; back?: string | string[]; meaning?: string | string[]; depth?: string | string[]; rel?: string | string[]; bridge?: string | string[]; ret?: string | string[]; task?: string | string[]; ws?: string | string[]; step?: string | string[]; map_task?: string | string[]; map_ws?: string | string[]; map_plan?: string | string[]; map_goal?: string | string[] }>
+  searchParams: Promise<{ view?: string | string[]; scene?: string | string[]; judgmentView?: string | string[]; check?: string; from?: string; dx?: string | string[]; phase?: string | string[]; src?: string | string[]; pair?: string | string[]; back?: string | string[]; meaning?: string | string[]; depth?: string | string[]; rel?: string | string[]; bridge?: string | string[]; ret?: string | string[]; task?: string | string[]; ws?: string | string[]; step?: string | string[]; map_task?: string | string[]; map_ws?: string | string[]; map_plan?: string | string[]; map_goal?: string | string[]; map_origin?: string | string[]; goal_cell?: string | string[]; goal_book?: string | string[] }>
 }) {
   const { slug } = await params
   const sp = await searchParams
@@ -246,7 +246,7 @@ export default async function CsatItemTheaterPage({
       backHref={browseReturn(first(sp.ret)) ?? '/csat'}
       backTo={browseReturn(first(sp.ret)) ? 'browse' : 'home'}
       // 「학습 지도로」 — 지도 홈(/csat)에 복귀 문맥(이 문항)을 싣는다. 홈의 첫 제안이 「탐구에서 돌아왔어요」 를 보인다
-      mapReturn={fromMap ? `/csat?from=item&item=${toItemSlug(item.id)}${mapCtxQ}` : null}
+      mapReturn={fromMap ? itemMapReturnHref(parseMapReturn(returnQueryOf(sp)),toItemSlug(item.id)) : null}
       typeHref={item.type_id ? `/csat/browse?type=${encodeURIComponent(item.type_id)}` : null}
       // 같은 유형 다음 문항도 기출 탐구 조건(ret)을 이어 간다 — 「뒤로」 가 처음 고른 서가 조건으로 돌아가게
       // 지도에서 왔으면 지도 복귀 문맥(from=map · task · ws · step)도 이어 간다 — 다음 문항에서 「학습 지도로」 가 사라지지 않게

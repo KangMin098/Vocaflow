@@ -19,7 +19,7 @@ const web = path.resolve(here, '../../../../..')
 const req = createRequire(path.join(web, 'package.json'))
 const { chromium } = req('@playwright/test') as typeof import('@playwright/test')
 // esbuild 는 vite 를 거쳐 온다(web 직접 의존 아님) — 쓰는 함수 하나만 타입으로 적는다
-const esbuild = createRequire(req.resolve('vite'))('esbuild') as { build: (o: Record<string, unknown>) => Promise<unknown> }
+const esbuild = createRequire(createRequire(req.resolve('vitest/package.json')).resolve('vite'))('esbuild') as { build: (o: Record<string, unknown>) => Promise<unknown> }
 
 const EXAMS = [
   { id: 'H1-A', label: '2025 고1 3월 학평', organizer: 'edu_office', kind: 'hakpyeong', grade: 1, year: 2025, month: 3 },

@@ -15,6 +15,7 @@ import { track } from '@/lib/analytics/client'
 import type { LessonStep, SavedReflection } from '@/lib/csat/map/v62/factory-bridge/source-lesson'
 import type { DcpGradeResult, DcpItem } from '@/lib/learner/dcp'
 
+import surface from '@/components/csat/goal/v2/learning-surface.module.css'
 import { SourceLessonPanel } from './SourceLessonPanel'
 
 const FAIL_COPY: Record<string, string> = {
@@ -119,7 +120,7 @@ export function FactoryDcpRunner({ deliveryId, item, returnHref, attempts, lesso
   const onBack = useCallback(() => track({ name: 'csat_factory_dcp_returned', props: { finished: finished.current } }), [])
 
   return (
-    <div className="flex flex-col gap-4" data-testid="factory-dcp-runner" data-delivery={deliveryId}>
+    <div className={`${surface.surface} flex flex-col gap-4`} data-testid="factory-dcp-runner" data-delivery={deliveryId}>
       <p className="break-keep rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--bg)] p-3 font-body text-[12.5px] leading-relaxed text-[var(--t2)]" data-testid="factory-dcp-note">
         안내 연습이에요. 여기서 맞힌 결과는 연습 기록으로만 남고, 혼자 확인한 결과(지도 근거)로 세지 않아요.
         {attempts > 0 && ` 이 자료를 ${attempts}번 풀었어요.`}
