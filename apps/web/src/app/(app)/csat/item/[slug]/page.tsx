@@ -50,7 +50,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { loadBoundJudgmentItem } from '@/app/api/csat/item/[slug]/judgment/bound-item'
 import { judgeFirstEligible, loadDxChoice, loadOwnFirstAnswer } from '@/lib/csat/attempts/answer-server'
 import { examConfidence } from '@/lib/csat/cause-probe/server'
-import { parseJudgeEntry } from '@/lib/csat/attempts/entry'
+import { judgeFirstInScope, parseJudgeEntry } from '@/lib/csat/attempts/entry'
 import { loadItemAnswers } from '@/lib/csat/attempts/item-answer'
 import { recheckFlowOf } from '@/lib/csat/recheck/flow'
 import { createClient } from '@/lib/supabase/server'
@@ -196,7 +196,9 @@ export default async function CsatItemTheaterPage({
 
   const theater = (
     <AnalysisTheater
+      key={`${item.id}@${item.analysis_version ?? 'none'}`}
       judge={judge}
+      judgeUnavailableReason={judgeable ? null : judgmentBound.item ? 'tool' : !judgeFirstInScope(examId) ? 'scope' : 'not-gradable'}
       v2={process.env.CSAT_ANALYSIS_V2 === '1'}
       availableScenes={loaded.scenes}
       title={`${item.exam_label} ${item.no}번`}
