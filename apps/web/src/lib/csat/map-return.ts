@@ -11,8 +11,13 @@
 
 import { parseHomeTask } from './home-suggestion'
 import type { StepKey } from './map/learner-path'
+import { parseCell, type CellId } from './map/v5/definition'
 
 export interface MapReturnCtx {
+  /** v5 복귀 지면과 표시 문맥만. 조회·채점·권한 또는 확인 모드를 정하지 않는다. */
+  mapOrigin?: 'goal' | null
+  goalCell?: CellId | null
+  goalBook?: string | null
   task?: string | null
   mapTask?: string | null
   ws?: string | null
@@ -63,11 +68,16 @@ export function parseMapVersion(v: string | undefined | null): string | null {
   return v && /^[1-9][0-9]{0,8}$/.test(v) ? v : null
 }
 
-type ReturnQuery = { task?: string; ws?: string; step?: string; map_task?: string; map_ws?: string; map_plan?: string; map_goal?: string; map_item?: string; map_attempt?: string; map_av?: string }
+type ReturnQuery = { task?: string; ws?: string; step?: string; map_task?: string; map_ws?: string; map_plan?: string; map_goal?: string; map_item?: string; map_attempt?: string; map_av?: string; map_origin?: string; goal_cell?: string; goal_book?: string }
 
 /** 검증한 문맥만 남긴다 */
 export function parseMapReturn(q: ReturnQuery): Required<MapReturnCtx> {
+  const goalOrigin = q.map_origin === 'goal'
+  const goalCell = goalOrigin && q.goal_cell && parseCell(q.goal_cell) ? q.goal_cell as CellId : null
   return {
+    mapOrigin: goalOrigin ? 'goal' : null,
+    goalCell,
+    goalBook: goalCell ? parseMapUuid(q.goal_book) : null,
     task: parseHomeTask(q.task),
     mapTask: parseMapTask(q.map_task),
     ws: parseMapWs(q.ws),
@@ -81,8 +91,11 @@ export function parseMapReturn(q: ReturnQuery): Required<MapReturnCtx> {
   }
 }
 
-const KEYS = [['task', 'task'], ['mapTask', 'map_task'], ['ws', 'ws'], ['step', 'step'], ['mapWs', 'map_ws'], ['mapPlan', 'map_plan'], ['mapGoal', 'map_goal'], ['mapItem', 'map_item'], ['mapAttempt', 'map_attempt'], ['mapAv', 'map_av']] as const
+const KEYS = [['task', 'task'], ['mapTask', 'map_task'], ['ws', 'ws'], ['step', 'step'], ['mapWs', 'map_ws'], ['mapPlan', 'map_plan'], ['mapGoal', 'map_goal'], ['mapItem', 'map_item'], ['mapAttempt', 'map_attempt'], ['mapAv', 'map_av'], ['mapOrigin', 'map_origin'], ['goalCell', 'goal_cell'], ['goalBook', 'goal_book']] as const
 const parseCtx = (ctx: MapReturnCtx) => parseMapReturn({
+  map_origin: ctx.mapOrigin ?? undefined,
+  goal_cell: ctx.goalCell ?? undefined,
+  goal_book: ctx.goalBook ?? undefined,
   task: ctx.task ?? undefined,
   map_task: ctx.mapTask ?? undefined,
   ws: ctx.ws ?? undefined,
@@ -107,6 +120,16 @@ export function mapReturnQuery(ctx: MapReturnCtx): string {
   return KEYS.map(([k, q]) => (c[k] ? `&${q}=${encodeURIComponent(c[k]!)}` : '')).join('')
 }
 
+/** 문항의 명시적 지도 복귀. 자유 return URL 대신 검증된 지면 열거형과 표시 키만 받는다. */
+export function itemMapReturnHref(ctx: MapReturnCtx, itemSlug: string): string {
+  const c = parseCtx(ctx)
+  if (c.mapOrigin === 'goal') {
+    const query = mapReturnQuery({ mapOrigin: 'goal', goalCell: c.goalCell, goalBook: c.goalBook })
+    return `/csat/goal?${query.slice(1)}`
+  }
+  return `/csat?from=item&item=${encodeURIComponent(itemSlug)}${mapReturnQuery(c)}`
+}
+
 /**
  * 문항 화면 사이 이동 링크 — 이미 검증해 만든 이어 갈 문맥 조각(`&ret=…&from=map&task=…`)을 쿼리로 붙인다.
  * 조각이 비면 맨 경로. 조각은 `&` 로 시작해야 하며 아니면 붙이지 않는다(임의 문자열 거부).
@@ -127,6 +150,7 @@ export function withMapReturn(href: string, ctx: MapReturnCtx): string {
   const u = new URL(hashAt < 0 ? href : href.slice(0, hashAt), 'http://x')
   u.searchParams.set('from', 'map')
   const c = parseCtx(ctx)
+  for (const key of ['map_origin', 'goal_cell', 'goal_book']) u.searchParams.delete(key)
   for (const [k, q] of KEYS) {
     if (c[k]) u.searchParams.set(q, c[k]!)
   }
@@ -151,7 +175,7 @@ export function vocabMapReturnHref(sp: Record<string, string | string[] | undefi
   const from = Array.isArray(sp.from) ? sp.from[0] : sp.from
   if (from !== 'map') return null
   const q = returnQueryOf(sp)
-  return MAP_HOME_HREF + mapReturnQuery(parseMapReturn({ ...q, map_item: undefined, map_attempt: undefined, map_av: undefined }))
+  return MAP_HOME_HREF + mapReturnQuery(parseMapReturn({ ...q, map_item: undefined, map_attempt: undefined, map_av: undefined, map_origin: undefined, goal_cell: undefined, goal_book: undefined }))
 }
 
 /**
@@ -161,6 +185,6 @@ export function vocabMapReturnHref(sp: Record<string, string | string[] | undefi
 export function vocabMapLink(path: (typeof VOCAB_PATHS)[number], mapBack: string | null | undefined): string {
   if (!mapBack) return path
   const u = new URL(mapBack, 'http://x')
-  const ctx = parseMapReturn({ ...returnQueryOf(Object.fromEntries(u.searchParams)), map_item: undefined, map_attempt: undefined, map_av: undefined })
+  const ctx = parseMapReturn({ ...returnQueryOf(Object.fromEntries(u.searchParams)), map_item: undefined, map_attempt: undefined, map_av: undefined, map_origin: undefined, goal_cell: undefined, goal_book: undefined })
   return withMapReturn(path, ctx)
 }
