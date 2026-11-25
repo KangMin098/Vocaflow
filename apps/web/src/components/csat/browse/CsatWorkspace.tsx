@@ -1,6 +1,5 @@
-'use client'
-
 // apps/web/src/components/csat/browse/CsatWorkspace.tsx
+'use client'
 //
 // **전체 기출 서가 — 기출분석공간의 하위 화면.** (ia-design §1-2)
 //
@@ -21,24 +20,26 @@
 // ⚠️ 수치는 전부 카탈로그에서 센 값이다(AGENTS I5).
 
 import Link from 'next/link'
-import { Crosshair, Dices, Library, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import { ArrowUpRight, Check, Crosshair, Dices, Headphones, Library, Map as MapIcon, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 
 import { CsatRail, type NeedId, type RailPlace } from '@/components/csat/home/CsatRail'
 import { useCsatRecord } from '@/components/csat/home/useCsatRecord'
 import { track } from '@/lib/analytics/client'
 import { activeSet, dueNow, touchedItems } from '@/lib/csat/continuity'
-import { browseHref, type BrowseParams, type BrowsePurpose } from '@/lib/csat/browse-url'
+import { type BrowseParams, type BrowsePurpose } from '@/lib/csat/browse-url'
 import { RECENT_FROM } from '@/lib/csat/trap-atlas'
 import { EMPTY_FILTER, groupByExam, type BrowseCatalog, type BrowseFilter, type ExamKind } from '@/lib/csat/browse-model'
-import { applySelection, finderItemHref, sameSelection, selectionFromParams, selectionHref, type FinderSelection } from '@/lib/csat/item-finder'
-import { toItemSlug } from '@/lib/csat/item-slug'
+import { applySelection, finderBrowseHref, finderItemHref, sameSelection, selectionFromParams, type FinderSelection } from '@/lib/csat/item-finder'
+import { MAP_HOME_HREF, mapReturnQuery, type MapReturnCtx } from '@/lib/csat/map-return'
 import type { RailExam } from '@/lib/csat/rail-data'
 
 import home from '../home/home.module.css'
 import bc from './browse-conditions.module.css'
 import fs from './item-finder.module.css'
 import { ItemFinderDialog } from './ItemFinderDialog'
+import { EvidenceArt, ExploreFlow, firstClue } from './TypeClue'
+import explore from './explore.module.css'
 import styles from '../space/space.module.css'
 
 export type BrowseEntry = BrowseParams
@@ -46,7 +47,7 @@ export type BrowseEntry = BrowseParams
 const isEmpty = (f: BrowseFilter) =>
   f.kind === 'all' && (f.grade ?? 'all') === 'all' && f.year === 'all' && f.type === 'all' && f.status === 'all' && f.query.trim() === '' && (f.exam ?? 'all') === 'all' && (f.from ?? 'all') === 'all' && (f.level ?? 'all') === 'all'
 
-export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog; exams: RailExam[]; entry: BrowseEntry }) {
+export function CsatWorkspace({ browse, exams, entry, mapContext = null }: { browse: BrowseCatalog; exams: RailExam[]; entry: BrowseEntry; mapContext?: MapReturnCtx | null }) {
   const rec = useCsatRecord()
   // 첫 조건 — 주소 → 선택(필터 + 목적). 기출 찾기 팝업과 같은 변환(item-finder.selectionFromParams):
   //   killer 만 필터 밖 별도 상태(유형 묶음), 옛 목적 링크(?purpose=evidence · recent)는 status · from 조건으로 펼친다
@@ -54,6 +55,8 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
   const [filter, setFilter] = useState<BrowseFilter>(start.filter)
   const [killer, setKiller] = useState(start.purpose === 'killer')
   const [finderOpen, setFinderOpen] = useState(false)
+  const [detailItem, setDetailItem] = useState<string | null>(null)
+  const [lastItem, setLastItem] = useState<string | null>(null)
   const set = <K extends keyof BrowseFilter>(key: K, value: BrowseFilter[K]) => setFilter((f) => ({ ...f, [key]: value }))
 
   const typeName = useMemo(() => new Map(browse.types.map((t) => [t.id, t.name])), [browse.types])
@@ -75,7 +78,10 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
     setKiller(false)
   }
   // 지금 조건의 주소 — 새로 고침 · 뒤로가기 · 문항에서 돌아올 자리(history 를 쌓지 않는다)
-  const here = browseHref(filter, purpose)
+  const mapCtxQuery = mapContext ? mapReturnQuery(mapContext) : ''
+  const carry = { fromMap: mapContext !== null, mapCtxQuery }
+  const here = finderBrowseHref(selection, carry)
+  const itemHref = (id: string, ret = here) => finderItemHref(id, { ...carry, ret })
   useEffect(() => {
     // 팝업이 열린 동안에는 오버레이 이력 칸이 맨 위다 — 그 칸의 주소를 바꾸지 않는다(서가에 적용은 닫힌 뒤에 온다)
     if (finderOpen) return
@@ -85,9 +91,10 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
   // 스크롤 위치 복귀(v3 M1) — 문항 칩을 누를 때 지금 조건 주소를 열쇠로 위치를 남기고, 같은 조건으로 돌아오면 그 자리로.
   //   sessionStorage(탭 단위 · 조건 주소별)라 다른 조건 · 다른 탭에는 남지 않는다. 저장소를 못 쓰면 맨 위에서 시작한다.
   const scrollKey = (href: string) => `csat-browse-scroll:${href}`
-  const keepScroll = () => {
+  const keepScroll = (itemId?: string) => {
     try {
       sessionStorage.setItem(scrollKey(here), String(Math.round(window.scrollY)))
+      if (itemId) sessionStorage.setItem(`csat-browse-selected:${here}`, itemId)
     } catch {
       // 저장 실패 — 돌아오면 맨 위부터
     }
@@ -95,6 +102,7 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
   useEffect(() => {
     let y: number | null = null
     try {
+      setLastItem(sessionStorage.getItem(`csat-browse-selected:${here}`))
       const raw = sessionStorage.getItem(scrollKey(`${window.location.pathname}${window.location.search}`))
       if (raw !== null) y = Number(raw)
       if (raw !== null) sessionStorage.removeItem(scrollKey(`${window.location.pathname}${window.location.search}`))
@@ -153,7 +161,7 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
               : '기출 탐구 — 전체'
 
   return (
-    <div className={styles.root} data-csat-browse data-testid="csat-workspace">
+    <div className={`${styles.root} ${explore.browse}`} data-csat-browse data-testid="csat-workspace">
       <CsatRail place={place} current={current} exams={exams} dueCount={rec ? dueNow(rec.record, rec.now).length + (activeSet(rec.record) ? 1 : 0) : null} />
 
       <div className="min-w-0">
@@ -163,15 +171,20 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
             서가 <b>{browse.items.length.toLocaleString('ko-KR')}</b>문항 · <b>{browse.exams.length}</b>회차 · <b>{browse.types.length}</b>유형
           </span>
           {random ? (
-            <Link className={styles.topLink} href={`/csat/item/${toItemSlug(random.id)}?ret=${encodeURIComponent(here)}`} onClick={keepScroll} data-testid="browse-random">
+            <Link className={styles.topLink} href={itemHref(random.id)} onClick={() => keepScroll(random.id)} data-testid="browse-random">
               <Dices size={14} aria-hidden="true" />
               아무거나 한 문항
             </Link>
           ) : null}
+          {mapContext ? <Link className={styles.topLink} href={`${MAP_HOME_HREF}${mapCtxQuery}`} data-testid="browse-back-map">학습 지도로</Link> : null}
         </header>
 
         <div className={styles.canvas}>
           <div className={styles.panel} style={{ marginTop: 0, borderRadius: 0, borderTop: 0 }}>
+            <div className={explore.intro}>
+              <div><h1>기출 탐구</h1><p>문항을 고르고, 내 판단과 정답의 근거를 연결해 보세요.</p><ExploreFlow /></div>
+              <EvidenceArt />
+            </div>
             <div className={styles.tabs}>
               <span className={styles.tab} aria-current="page" style={{ cursor: 'default' }}>
                 <Library size={14} aria-hidden="true" />
@@ -269,27 +282,32 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
                 </div>
               ) : (
                 grouped.map(({ exam: e, items: rows }) => (
-                  <section key={e.id} className={home.exam}>
-                    <div className={home.examHead}>
-                      <h3>{e.label}</h3>
+                  <section key={e.id} className={explore.exam}>
+                    <div className={explore.examHead}>
+                      <h2>{e.label}</h2>
                       <p>
                         {rows.length}문항{rows.length !== e.items ? ` / ${e.items}` : ''}
                       </p>
                     </div>
-                    <ul className={home.numbers}>
+                    <div className={explore.columns} aria-hidden="true"><span>문항 · 유형</span><span>먼저 볼 단서</span><span>분석 자료</span><span className={explore.seen}>열람 상태</span><span>상세</span></div>
+                    <ul className={explore.resultList}>
                       {rows.map((i) => (
-                        <li key={i.id}>
+                        <li key={i.id} className={explore.resultRow} data-selected={lastItem === i.id} data-testid="browse-result">
                           <Link
-                            href={`/csat/item/${toItemSlug(i.id)}?ret=${encodeURIComponent(here)}`}
-                            onClick={keepScroll}
+                            className={explore.itemLink}
+                            href={itemHref(i.id)}
+                            onClick={() => keepScroll(i.id)}
                             data-lecture={i.lecture}
                             data-seen={seen.has(i.id)}
                             aria-label={`${e.label} ${i.no}번 · ${typeName.get(i.type_id) ?? i.type_id}${i.points ? ` · ${i.points}점` : ''}${i.lecture ? ' · 강의 있음' : ' · 강의 없음'}${seen.has(i.id) ? ' · 연 문항' : ''}`}
                           >
-                            <b>{i.no}</b>
-                            <span>{typeName.get(i.type_id) ?? i.type_id}</span>
-                            {i.points === 3 ? <i aria-hidden>3점</i> : null}
+                            <span className={explore.itemTile}>{i.no}</span>
+                            <span className={explore.itemName}>{typeName.get(i.type_id) ?? i.type_id}<small>{i.points ? `${i.points}점 · ` : ''}먼저 풀기</small></span>
                           </Link>
+                          <span className={explore.clueCell}>{firstClue(i.type_id).title}</span>
+                          <span className={explore.assets}>{i.map ? <span><MapIcon size={13} aria-hidden />근거</span> : null}{i.lecture ? <span><Headphones size={13} aria-hidden />강의</span> : null}{!i.map && !i.lecture ? '자료 준비 중' : null}</span>
+                          <span className={explore.seen}>{!rec ? '기록 확인 중' : rec.reason === 'server_unavailable' ? '기록 확인 불가' : seen.has(i.id) ? <><Check size={13} aria-hidden />열어 본 문항</> : '아직 열지 않음'}</span>
+                          <button type="button" className={explore.detailButton} aria-haspopup="dialog" aria-label={`${e.label} ${i.no}번 문항 정보`} onClick={() => { setLastItem(i.id); setDetailItem(i.id); track({ name: 'csat_path_chosen', props: { axis: 'finder', need: 'none', origin: 'browse', action: 'open' } }); setFinderOpen(true) }} data-testid="browse-item-detail"><ArrowUpRight size={16} aria-hidden /></button>
                         </li>
                       ))}
                     </ul>
@@ -301,8 +319,7 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
 
           <div className={styles.foot}>
             <p>
-              점선 칸은 해설 강의가 아직 없는 문항, 옅은 칸은 이미 연 문항이에요. 지문·선지는 평가원·교육청 저작물이라 서버에 싣지 않아요 — 받은 문제지 PDF 를 놓으면 이 기기에서만 보여요. 문항을 열면 근거
-              자리와 오답 설계를 차례로 봅니다.
+              열어 본 문항은 열람 상태예요. 풀이의 정확도나 숙달을 뜻하지 않아요. 지문·선지는 받은 문제지 PDF에서 이 기기로만 읽어요.
             </p>
           </div>
         </div>
@@ -312,13 +329,15 @@ export function CsatWorkspace({ browse, exams, entry }: { browse: BrowseCatalog;
         <ItemFinderDialog
           origin="browse"
           initial={selection}
+          initialItemId={detailItem}
+          initialTab={detailItem ? 'details' : 'find'}
           // 서가에서 고른 문항 — 팝업의 확정 조건 주소를 ret 로(목적 포함). 기본 장면에서 시작한다
-          hrefFor={(id, sel) => finderItemHref(id, { ret: selectionHref(sel) })}
-          onClose={() => setFinderOpen(false)}
+          hrefFor={(id, sel) => itemHref(id, finderBrowseHref(sel, carry))}
+          onClose={() => { setFinderOpen(false); setDetailItem(null) }}
           onApply={applyFinder}
           // 조건이 지금 서가와 같을 때만 스크롤을 남긴다 — 다른 조건으로 돌아오면 처음 위치에서 시작한다
-          onBeforeLeave={(sel) => {
-            if (sameSelection(sel, selection)) keepScroll()
+          onBeforeLeave={(sel, id) => {
+            if (sameSelection(sel, selection)) keepScroll(id)
           }}
         />
       ) : null}

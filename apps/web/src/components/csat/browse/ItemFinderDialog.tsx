@@ -1,6 +1,5 @@
-'use client'
-
 // apps/web/src/components/csat/browse/ItemFinderDialog.tsx
+'use client'
 //
 // **기출 찾기 팝업** — 지금 문항 · 장면을 떠나지 않고 다른 기출을 찾아 확인한 뒤 탐구로 간다. (기출 찾기 FND2 · FND3)
 //
@@ -31,6 +30,7 @@ import {
   FINDER_QUERY_MAX,
   finderExams,
   finderItems,
+  finderBrowseHref,
   reconcilePick,
   rememberFinderOrigin,
   sameSelection,
@@ -41,12 +41,14 @@ import {
   type FinderCatalog,
   type FinderSelection,
   type FinderVerify,
+  type FinderReturnContext,
 } from '@/lib/csat/item-finder'
 import { RECENT_FROM } from '@/lib/csat/trap-atlas'
 import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 
 import f from './item-finder.module.css'
+import { EvidenceArt, ExploreFlow, TypeClue } from './TypeClue'
 
 /** 어디서 열었나 — 계측의 닫힌 값이기도 하다 */
 export type FinderOrigin = 'item' | 'compare' | 'browse' | 'home'
@@ -55,6 +57,9 @@ export interface ItemFinderDialogProps {
   origin: FinderOrigin
   /** 시작 조건(서가 조건 · 문항의 ret · 비교 장면의 지금 유형) */
   initial: FinderSelection
+  initialItemId?: string | null
+  initialTab?: 'find' | 'details'
+  browseContext?: FinderReturnContext
   /** 지금 보는 문항 — 고르면 팝업만 닫는다 */
   currentItemId?: string | null
   /** 고른 문항의 주소(검증된 복귀 문맥만 싣는다 — finderItemHref) */
@@ -66,7 +71,7 @@ export interface ItemFinderDialogProps {
   /** 서가에서 열었을 때만 — 조건 확정(오버레이 이력을 걷어낸 뒤 부른다) */
   onApply?: (sel: FinderSelection) => void
   /** 다른 문항으로 떠나기 직전(강의 멈춤 · 서가 스크롤 남기기) */
-  onBeforeLeave?: (sel: FinderSelection) => void
+  onBeforeLeave?: (sel: FinderSelection, itemId: string) => void
 }
 
 type ListState = { kind: 'loading' } | { kind: 'ready'; catalog: FinderCatalog } | { kind: 'error'; reason: 'auth' | 'gate' | 'list' | 'network' }
@@ -79,6 +84,8 @@ interface Memory {
   itemId: string | null
   extra: boolean
   scroll: [number, number, number]
+  tab: 'find' | 'details'
+  bodyScroll: { find: number; details: number }
 }
 const memory = new Map<string, Memory>()
 
@@ -96,24 +103,36 @@ const LIST_TEXT: Record<'auth' | 'gate' | 'list' | 'network', string> = {
   network: '연결이 끊겨 목록을 받지 못했어요.',
 }
 
-export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFor, originHref = null, onClose, onApply, onBeforeLeave }: ItemFinderDialogProps) {
+export function ItemFinderDialog({ origin, initial, initialItemId = null, initialTab = 'find', browseContext, currentItemId = null, hrefFor, originHref = null, onClose, onApply, onBeforeLeave }: ItemFinderDialogProps) {
   const router = useRouter()
   const panelRef = useRef<HTMLDivElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const colRefs = [useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null), useRef<HTMLDivElement>(null)] as const
   const titleId = useId()
   const hintId = useId()
-  const memoKey = `${origin}|${currentItemId ?? ''}|${selectionHref(initial)}`
+  const memoKey = `${origin}|${currentItemId ?? ''}|${selectionHref(initial)}|${initialItemId ?? ''}`
   const remembered = memory.get(memoKey)
+  const tabScroll = useRef(remembered?.bodyScroll ?? { find: 0, details: 0 })
 
   // 회차 조건은 회차 열의 선택으로 꺼낸다(확정할 때 다시 싣는다 · withExam)
   const [start] = useState(() => splitExam(initial))
   const [sel, setSel] = useState<FinderSelection>(remembered?.sel ?? start.sel)
   const [examId, setExamId] = useState<string | null>(remembered ? remembered.examId : start.examId)
-  const [itemId, setItemId] = useState<string | null>(remembered?.itemId ?? null)
+  const [itemId, setItemId] = useState<string | null>(remembered?.itemId ?? initialItemId)
+  const [tab, setTab] = useState<'find' | 'details'>(remembered?.tab ?? initialTab)
   const [extra, setExtra] = useState(remembered?.extra ?? false)
   const [list, setList] = useState<ListState>({ kind: 'loading' })
   const [verify, setVerify] = useState<VerifyState>({ kind: 'idle' })
+  const changeTab = (next: 'find' | 'details') => {
+    if (bodyRef.current) tabScroll.current[tab] = bodyRef.current.scrollTop
+    setTab(next)
+  }
+  useEffect(() => {
+    if (list.kind !== 'ready') return
+    const frame = requestAnimationFrame(() => { if (bodyRef.current) bodyRef.current.scrollTop = tabScroll.current[tab] })
+    return () => cancelAnimationFrame(frame)
+  }, [tab, list.kind])
 
   // ── 닫기 · 이동의 한 길 ────────────────────────────────────────────────
   const afterUnwindRef = useRef<(() => void) | null>(null)
@@ -219,12 +238,15 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
   }, [itemId])
 
   // 재열기 복원 — 닫힐 때 지금 상태 · 열 스크롤을 남긴다
-  const live = useRef({ sel, examId, itemId, extra })
-  live.current = { sel, examId, itemId, extra }
+  const live = useRef({ sel, examId, itemId, extra, tab })
+  live.current = { sel, examId, itemId, extra, tab }
   useEffect(() => {
     const cols = colRefs.map((r) => r.current)
+    const body = bodyRef.current
+    const bodyPositions = tabScroll.current
     return () => {
-      memory.set(memoKey, { ...live.current, scroll: cols.map((c) => c?.scrollTop ?? 0) as [number, number, number] })
+      bodyPositions[live.current.tab] = body?.scrollTop ?? 0
+      memory.set(memoKey, { ...live.current, bodyScroll: { ...bodyPositions }, scroll: cols.map((c) => c?.scrollTop ?? 0) as [number, number, number] })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 열린 동안 한 번(닫힐 때 저장)
   }, [])
@@ -275,7 +297,7 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
     if (result !== 'open') return setVerify({ kind: 'blocked', itemId: id, reason: result })
     const eff = withExam(sel, examId)
     const href = hrefFor(id, eff)
-    onBeforeLeave?.(eff)
+    onBeforeLeave?.(eff, id)
     if (originHref) rememberFinderOrigin(originHref, id)
     exit('go', () => router.push(href))
   }
@@ -284,7 +306,7 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
     exit('apply', () => onApply?.(s))
   }
   const toShelf = () => {
-    const href = selectionHref(withExam(sel, examId))
+    const href = finderBrowseHref(withExam(sel, examId), browseContext)
     exit('browse', () => router.push(href))
   }
 
@@ -373,17 +395,21 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
       >
         {/* 머리 48 */}
         <div className={f.head} data-part="head">
-          <Search size={14} aria-hidden className={f.headIcon} />
+          <span className={f.headTile}><Search size={16} aria-hidden /></span>
           <h2 id={titleId} className={f.title}>
             기출 찾기
           </h2>
+          <div className={f.headTabs} role="group" aria-label="기출 찾기 보기">
+            <button type="button" aria-pressed={tab === 'find'} onClick={() => changeTab('find')} data-testid="finder-tab-find">찾기</button>
+            <button type="button" aria-pressed={tab === 'details'} onClick={() => changeTab('details')} data-testid="finder-tab-details">문항 정보</button>
+          </div>
           <button type="button" className={f.close} onClick={() => exit('cancel')} aria-label="닫기" data-testid="item-finder-close">
             <X size={15} aria-hidden />
           </button>
         </div>
 
         {/* 검색 줄 48 */}
-        <div className={f.searchRow}>
+        <div className={f.searchRow} hidden={tab !== 'find'}>
           <label className={f.searchLabel} htmlFor={`${titleId}-q`}>
             찾기
           </label>
@@ -408,7 +434,7 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
         </div>
 
         {/* 네 구획 */}
-        <div className={f.body}>
+        <div ref={bodyRef} className={f.body} data-tab={tab} data-picked={Boolean(picked)}>
           {/* ① 조건 */}
           <section className={f.col} aria-labelledby={`${titleId}-c1`}>
             <h3 id={`${titleId}-c1`} className={f.colHead}>
@@ -560,6 +586,7 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
                 </p>
               ) : (
                 <>
+                  {tab === 'details' ? <div className={f.detailArt}><EvidenceArt compact /><p>내 판단에서 시작하는<br />한 문항 분석</p></div> : null}
                   <p className={f.sumExam}>{examById.get(picked.exam_id)?.label ?? picked.exam_id}</p>
                   <p className={f.sumTitle}>
                     {picked.no}번 · {typeName.get(picked.type_id) ?? picked.type_id}
@@ -584,6 +611,7 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
                       <dd>{picked.map ? '정답 근거 자리 표시 있음' : '없음'}</dd>
                     </div>
                   </dl>
+                  {tab === 'details' ? <><TypeClue typeId={picked.type_id} /><section className={f.flowSection}><h3>이 문항에서 이어갈 흐름</h3><ExploreFlow /><p>먼저 내 답과 근거를 고른 뒤 대조해요. 적용은 준비된 새 문항으로 이어져요.</p></section></> : null}
                   <details className={f.help}><summary><Info size={14} aria-hidden="true" />이용 안내</summary><p className={f.muted}>지문 · 선지는 이 기기의 공개 문제지에서 봐요. 여기서는 원문 · 정답 · 해설을 미리 보여 주지 않고, 여는 것만으로 학습 기록이 생기지 않아요.</p></details>
                   {blocked ? (
                     <div className={f.alert} role="alert" data-testid="item-finder-blocked" data-reason={blocked}>
@@ -635,7 +663,7 @@ export function ItemFinderDialog({ origin, initial, currentItemId = null, hrefFo
             aria-describedby={!picked ? hintId : undefined}
             data-testid="item-finder-open"
           >
-            {verify.kind === 'checking' ? '확인 중…' : '탐구 열기'}
+            {verify.kind === 'checking' ? '확인 중…' : isCurrent ? '현재 문항으로' : '먼저 풀기'}
           </button>
         </div>
       </div>

@@ -30,6 +30,7 @@ import { CsatRail } from './CsatRail'
 import home from './home.module.css'
 import l from './home-landing.module.css'
 import { useCsatRecord } from './useCsatRecord'
+import { ExploreEntry } from './ExploreEntry'
 
 /** 지도 화면의 기록 · 상세 주소는 진단 화면 그대로(UX §7 — root 에서 MapScreen 을 재사용할 때 base 유지) */
 
@@ -275,6 +276,7 @@ export function HomeLanding({
             </div>
           </section>
 
+          <ExploreEntry />
           {todaySlot}
 
           {/* ② 핵심 학습 지도 */}

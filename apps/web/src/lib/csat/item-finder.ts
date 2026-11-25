@@ -17,6 +17,7 @@ import { browseHref, browseReturn, parseBrowseParams, type BrowseParams, type Br
 import { fromItemSlug, toItemSlug } from './item-slug'
 import { killerTypeIds } from './space-model'
 import { RECENT_FROM } from './trap-atlas'
+import { mapReturnQuery, parseMapReturn, returnQueryOf } from './map-return'
 
 export interface FinderSelection {
   filter: BrowseFilter
@@ -187,13 +188,29 @@ export function parseFinderItemId(raw: string | null | undefined): string | null
  * 비교 `pair` · `back`, 원문 이해 `meaning` · `rel` · `depth` · `bridge`, 독립 확인 `check` 는 넘기지 않는다
  * (다른 문항을 원래 확인 과제의 수행으로 세지 않는다).
  */
-export function finderItemHref(itemId: string, ctx: { ret?: string | null; fromMap?: boolean; mapCtxQuery?: string }): string {
+export interface FinderReturnContext { ret?: string | null; fromMap?: boolean; mapCtxQuery?: string }
+
+function finderMapTail(ctx: FinderReturnContext): string {
+  const mapParams = new URLSearchParams(ctx.mapCtxQuery?.startsWith('&') ? ctx.mapCtxQuery.slice(1) : '')
+  return ctx.fromMap ? mapReturnQuery({
+    ...parseMapReturn(returnQueryOf(Object.fromEntries(mapParams))),
+    // 다른 문항에 이전 자료의 수행·판본을 붙이지 않는다. 지도 선택·계획 문맥만 이어 간다.
+    mapItem: null, mapAttempt: null, mapAv: null,
+  }) : ''
+}
+
+/** 전체 서가로 우회해도 학습지도 복귀 선택을 유지한다. */
+export function finderBrowseHref(sel: FinderSelection, ctx: FinderReturnContext = {}): string {
+  const base = selectionHref(sel)
+  return ctx.fromMap ? `${base}${base.includes('?') ? '&' : '?'}from=map${finderMapTail(ctx)}` : base
+}
+
+export function finderItemHref(itemId: string, ctx: FinderReturnContext): string {
   const q = ['scene=task']
   const ret = browseReturn(ctx.ret)
   if (ret) q.push(`ret=${encodeURIComponent(ret)}`)
   if (ctx.fromMap) q.push('from=map')
-  const tail = ctx.fromMap && ctx.mapCtxQuery && /^(&(task|ws|step)=[^&#]*)*$/.test(ctx.mapCtxQuery) ? ctx.mapCtxQuery : ''
-  return `/csat/item/${toItemSlug(itemId)}?${q.join('&')}${tail}`
+  return `/csat/item/${toItemSlug(itemId)}?${q.join('&')}${finderMapTail(ctx)}`
 }
 
 /** 원래 문항 주소에 남겨도 되는 쿼리 키(상태 복원용) — check 는 없다 */
@@ -228,6 +245,10 @@ export function safeItemReturn(raw: string | null | undefined): string | null {
     if (/%[0-9a-f]{2}/i.test(v)) return null
     out.set(k, v)
   }
+  const mapTail = mapReturnQuery(parseMapReturn(returnQueryOf(Object.fromEntries(u.searchParams))))
+  // task/ws/step은 기존 루프에 이미 실렸다. 확장 지도 키만 중복 없이 추가한다.
+  const mapParams = new URLSearchParams(mapTail.slice(1))
+  for (const [k, v] of mapParams) if (!out.has(k)) out.set(k, v)
   const s = out.toString()
   return `${u.pathname}${s ? `?${s}` : ''}`
 }

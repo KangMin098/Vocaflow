@@ -12,6 +12,17 @@ const html = (p: Partial<Parameters<typeof JudgeFirst>[0]> = {}) =>
 const tag = (h: string, testid: string) => h.match(new RegExp(`<button[^>]*data-testid="${testid}"[^>]*>`))?.[0] ?? ''
 
 describe('JudgeFirst', () => {
+  it('V2 연결도는 학습자의 문장·선지 선택을 표시하고 정답으로 판정하지 않는다', () => {
+    const h = html({ v2: true, typeId: 'R-INSERT', examChoice: 4, selectedSentence: 1 })
+    expect(h).toContain('data-testid="judge-evidence-relation" data-connected="true"')
+    expect(h).toContain('2번째 문장')
+    expect(h).toContain('④ 선지')
+    expect(h).toContain('내가 고른 연결이에요')
+    expect(h).toContain('삽입문 앞과 뒤의 연결')
+    expect(h).not.toMatch(/맞혔어요|틀렸어요|정답은/)
+    expect(html({v2: true})).toContain('data-testid="judge-evidence-relation" data-connected="false"')
+    expect(html()).not.toContain('judge-evidence-relation')
+  })
   it('답 다섯 · 문장 막대 · 확정(잠김) · 바로 해설 보기(열림)', () => {
     const h = html()
     for (const n of [1, 2, 3, 4, 5]) expect(h).toContain(`data-testid="judge-choice-${n}"`)

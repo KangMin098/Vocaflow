@@ -7,11 +7,11 @@ import styles from './theater.module.css'
 export type LoopStage = 'judge' | 'miss' | 'contrast' | 'criterion' | 'apply' | 'recheck' | 'summary'
 
 export const LOOP_STAGES: ReadonlyArray<{ id: LoopStage; label: string }> = [
-  { id: 'judge', label: '판단' },
+  { id: 'judge', label: '먼저 풀기' },
   { id: 'miss', label: '놓친 곳' },
-  { id: 'contrast', label: '대조' },
-  { id: 'criterion', label: '기준' },
-  { id: 'apply', label: '적용' },
+  { id: 'contrast', label: '오답 대조' },
+  { id: 'criterion', label: '풀이 기준' },
+  { id: 'apply', label: '새 문항 적용' },
   { id: 'recheck', label: '재확인' },
   // 한 바퀴의 마지막 화면(3차 ⑩) — 단계 띠 끝 뒤에 선다
   { id: 'summary', label: '얻은 것' },

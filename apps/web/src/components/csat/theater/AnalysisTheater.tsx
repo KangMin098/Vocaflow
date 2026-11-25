@@ -143,8 +143,9 @@ import { alignPassage } from '@/lib/csat/meaning-support/align'
 import { bridgeOf, buildItemUrl, parseMeaningParams, relationSentences, relationsOfUnit, sentencesOf, unitsForSentence } from '@/lib/csat/meaning-support/model'
 import { ItemFinderDialog, type FinderOrigin } from '@/components/csat/browse/ItemFinderDialog'
 import finderStyles from '@/components/csat/browse/item-finder.module.css'
+import learningStyles from './analysis-learning.module.css'
 import { EMPTY_FILTER } from '@/lib/csat/browse-model'
-import { EMPTY_SELECTION, finderItemHref, finderOriginFor, selectionFromBrowseHref, type FinderSelection } from '@/lib/csat/item-finder'
+import { EMPTY_SELECTION, finderBrowseHref, finderItemHref, finderOriginFor, selectionFromBrowseHref, type FinderSelection } from '@/lib/csat/item-finder'
 import styles from './theater.module.css'
 
 /** 「정답 보기」 요청 실패 — 사유(상태 코드로 가른 닫힌 값)를 실어 catch 에서 문구로 바꾼다 */
@@ -534,7 +535,10 @@ export function AnalysisTheater({
     track({ name: 'csat_path_chosen', props: { axis: 'finder', need: 'none', origin: o, action: 'open' } })
     setFinderOpen(o)
   }
-  const finderRet = backTo === 'browse' ? backHref : null
+  const shelfHref = finderBrowseHref(EMPTY_SELECTION, finder ?? {})
+  const typeDestination = typeHref ? finderBrowseHref(selectionFromBrowseHref(typeHref) ?? EMPTY_SELECTION, finder ?? {}) : null
+  const backDestination = backTo === 'browse' && finder?.fromMap ? finderBrowseHref(selectionFromBrowseHref(backHref) ?? EMPTY_SELECTION, finder) : backHref
+  const finderRet = backTo === 'browse' ? backDestination : null
   const finderInitial: FinderSelection =
     finderOpen === 'compare' && typeId
       ? { filter: { ...EMPTY_FILTER, type: typeId }, purpose: null }
@@ -1258,7 +1262,7 @@ export function AnalysisTheater({
         session={session}
         result={committed && !isSkipPrediction(committed) && mine && !withheld && revealed ? grade(mine, gate) : null}
         next={nextLive}
-        typeHref={typeHref}
+        typeHref={typeDestination}
         now={Date.now()}
         reviewDays={doneReviewDays}
         onReview={review}
@@ -1710,12 +1714,12 @@ export function AnalysisTheater({
               학습 지도로
             </Link>
           ) : null}
-          {typeHref ? (
-            <Link className={styles.back} href={typeHref} onClick={back('type')} data-testid="item-back-type">
+          {typeDestination ? (
+            <Link className={styles.back} href={typeDestination} onClick={back('type')} data-testid="item-back-type">
               이 유형 목록
             </Link>
           ) : null}
-          <Link className={styles.back} href="/csat/browse" onClick={back('browse')} data-testid="item-back-browse">
+          <Link className={styles.back} href={shelfHref} onClick={back('browse')} data-testid="item-back-browse">
             서가
           </Link>
         </nav>
@@ -1729,10 +1733,10 @@ export function AnalysisTheater({
   )
 
   return (
-    <div className={styles.workspace} data-csat-theater data-testid="analysis-theater" data-v2={v2 ? 'on' : undefined} data-paper={v2 ? (paperOpen ? 'open' : 'closed') : undefined} ref={theaterRef} tabIndex={-1}>
+    <div className={`${styles.workspace} ${v2 ? learningStyles.workspace : ''}`} data-csat-theater data-testid="analysis-theater" data-v2={v2 ? 'on' : undefined} data-paper={v2 ? (paperOpen ? 'open' : 'closed') : undefined} ref={theaterRef} tabIndex={-1}>
       {/* ── 문항 머리: ← · 회차/번호/유형 · 학습 지도/목록 복귀 · 강의 도구 ─────────────── */}
       <header className={styles.bar}>
-        <Link className={styles.backIcon} href={backHref} onClick={back(backTo)} data-testid="item-back-home" data-back={backTo} aria-label={backTo === 'browse' ? '기출 탐구 — 고른 조건으로' : '내 학습 지도'}>
+        <Link className={styles.backIcon} href={backDestination} onClick={back(backTo)} data-testid="item-back-home" data-back={backTo} aria-label={backTo === 'browse' ? '기출 탐구 — 고른 조건으로' : '내 학습 지도'}>
           <ChevronLeft size={16} aria-hidden />
         </Link>
         <h1 className={styles.docTitle}>{title}</h1>
@@ -1964,7 +1968,7 @@ export function AnalysisTheater({
                   {nextLive.revisit ? `이 유형을 다 봤어요 · ${nextLive.label} 다시 보기` : '같은 유형 다음 문항'}
                 </Link>
               ) : (
-                <Link href={typeHref ?? '/csat/browse'}>이 유형 목록</Link>
+                <Link href={typeDestination ?? shelfHref}>이 유형 목록</Link>
               )}
             </div>
           </div>
@@ -1988,6 +1992,7 @@ export function AnalysisTheater({
           {judging ? (
             <div className={styles.judgeFirstPane}>
               <JudgeFirst
+                typeId={typeId}
                 sentences={(map?.sentences ?? []).map((x) => x.chars)}
                 examChoice={judge?.examChoice ?? null}
                 examMark={judge?.examMark ?? null}
@@ -2654,6 +2659,7 @@ export function AnalysisTheater({
       {finder && finderOpen ? (
         <ItemFinderDialog
           origin={finderOpen}
+          browseContext={{ fromMap: finder.fromMap, mapCtxQuery: finder.mapCtxQuery }}
           initial={finderInitial}
           currentItemId={itemId}
           // 다른 문항은 기본 장면에서 · 검증된 복귀 문맥(서가 ret · 지도 from/task/ws/step)만 — 비교 pair/back · 원문 이해 · check 는 넘기지 않는다
