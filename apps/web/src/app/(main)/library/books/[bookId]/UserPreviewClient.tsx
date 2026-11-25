@@ -51,6 +51,7 @@ interface Props {
   /** 서버가 가려낸 챕터 세트 담기 부분 성공(구독 행은 있는데 단어 미적재) — BookDetailClient 가 「다시 담기」로 보인다 */
   importPendingIds?: string[];
   isLoggedIn: boolean;
+  readingSceneOptIn?: boolean;
   /**
    * T-0408 — 서버가 이 계정의 학습 기록(이어 읽기 위치)을 읽지 못했다. 미등록이 아니다.
    * 이때 등록 CTA 를 숨긴다 — 멱등 enroll 이 1장으로 보내 이어 읽기 위치를 잃게 하지 않는다. 다시 확인은 사용자가 눌러야만(자동 재시도 없음).
@@ -86,6 +87,7 @@ export function UserPreviewClient({
   subscribedIds,
   importPendingIds = [],
   isLoggedIn,
+  readingSceneOptIn = false,
   resumeUnavailable = false,
   resumeTextId = null,
   resumeOwnerId = null,
@@ -165,6 +167,7 @@ export function UserPreviewClient({
       <BookSupportVocabPanel bookId={bookId} />
 
       <BookContentReader
+        readingSceneOptIn={readingSceneOptIn}
         libraryBookId={bookId}
         bookTitle={title}
         bookAuthor={author}

@@ -19,6 +19,8 @@ import { createClient } from '@/lib/supabase/client'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, List } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import dynamic from 'next/dynamic'
+const BookReadingScene = dynamic(() => import('@/components/book-reading-scenes/BookReadingScene'), { ssr: false })
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChapterContentView } from './ChapterContent'
 import { ChapterSidebar } from './ChapterSidebar'
@@ -79,6 +81,10 @@ interface BookContentReaderProps {
    * `content_chunks` 의 RLS 가 `auth.role() = 'authenticated'` 라, 비로그인에게는
    * 목차만 오고 본문은 0행이다. 그 상태를 "본문 없음" 으로 적으면 거짓말이 된다.
    */
+  /** Development-only fixture supplied by the server; disable DB-backed reader tools. */
+  localFixture?: boolean
+  /** Explicit server opt-in; defaults off for every existing reader/admin caller. */
+  readingSceneOptIn?: boolean
   isLoggedIn?: boolean
 }
 
@@ -104,7 +110,10 @@ export function BookContentReader({
   sourceId,
   initialContent,
   isLoggedIn,
+  localFixture = false,
+  readingSceneOptIn = false,
 }: BookContentReaderProps) {
+  const readingSceneEnabled = process.env.NODE_ENV === 'development' && readingSceneOptIn && mode === 'user-preview'
   const [activeIdx, setActiveIdx] = useState(1)
   // 서버가 준 1장이 있으면 그것으로 시작한다 — 초기 HTML 에 본문이 들어가고 fetch 도 한 번 준다.
   const [contentCache, setContentCache] = useState<Record<number, ChapterContent>>(() =>
@@ -164,7 +173,7 @@ export function BookContentReader({
   // chapter 변경 시 fetch (캐시된 것은 skip)
   useEffect(() => {
     // 이전 장 요청이 버려진 뒤(장 이동) 잠긴 · 캐시된 장으로 오면 그 대기 표시도 거둔다
-    if (isLockedChapter || contentCache[activeIdx]) {
+    if (localFixture || isLockedChapter || contentCache[activeIdx]) {
       retryInFlight.current = false
       setLoading(false)
       return
@@ -203,7 +212,7 @@ export function BookContentReader({
     return () => {
       cancelled = true
     }
-  }, [activeIdx, libraryBookId, contentCache, isLockedChapter, retryNonce])
+  }, [activeIdx, libraryBookId, contentCache, isLockedChapter, retryNonce, localFixture])
 
   // sample words lazy fetch (admin-review + 토글 ON 시)
   useEffect(() => {
@@ -295,12 +304,12 @@ export function BookContentReader({
 
         {/* 토글 — 내 레벨(양 모드) + admin 검수 토글 */}
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <ToggleButton
+          {!localFixture && <ToggleButton
             active={showLevelWords}
             onToggle={() => setShowLevelWords((v) => !v)}
             label="익힐 단어"
             ariaLabel="이 챕터에서 익힐 단어 보기"
-          />
+          />}
           {mode === 'admin-review' && (
             <>
               <ToggleButton
@@ -428,15 +437,16 @@ export function BookContentReader({
               <ContentLoading />
             ) : activeContent ? (
               <>
+                {readingSceneEnabled && <BookReadingScene enabled bookId={libraryBookId} chapter={activeIdx} content={activeContent.content} sourceRoot={contentRef} />}
                 <ChapterContentView
                   content={activeContent}
                   // 학습자 미리보기에서만 장 표식 줄을 출처 링크로 바꿔 보인다 — 관리자 검수는 원본 그대로
                   hideChapterMarker={mode === 'user-preview'}
                   showParagraphMarkers={showParagraphMarkers}
                   sampleWords={showSampleWords ? activeSamples : []}
-                  onWordClick={(word, rect) => setLookup({ word, rect })}
+                  onWordClick={localFixture ? undefined : (word, rect) => setLookup({ word, rect })}
                 />
-                {showLevelWords && (
+                {!localFixture && showLevelWords && (
                   <ChapterLevelWords libraryBookId={libraryBookId} chapterIdx={activeIdx} />
                 )}
               </>

@@ -13,10 +13,11 @@ import { fetchChapterImportPendingSetIds } from '@/lib/library/books/import-pend
 import { fetchUserSubscriptions } from '@/lib/library/vocab/queries';
 import type { ChapterSet } from '@/components/library/books/BookDetailClient';
 import { UserPreviewClient } from './UserPreviewClient';
+import { isAliceFixtureRequest } from '@/components/book-reading-scenes/dev-fixture';
 
 interface PageProps {
   params: { bookId: string };
-  searchParams: { preview?: string };
+  searchParams: { preview?: string; readingScene?: string; readerFixture?: string };
 }
 
 /**
@@ -29,7 +30,10 @@ interface PageProps {
  * 조회는 본문과 따로 한다 — 필요한 필드가 2개뿐이라 본문 쿼리를 공유하려고
  * 캐시 계층을 만드는 것보다 가볍다.
  */
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+  if (isAliceFixtureRequest(params.bookId, searchParams, process.env.NODE_ENV)) {
+    return { title: 'Alice’s Adventures in Wonderland · 로컬 fixture', robots: { index: false, follow: false } };
+  }
   const client = (await createClient()) as unknown as SupabaseClient;
   const { data } = await client
     .from('library_books')
@@ -54,6 +58,10 @@ export default async function LibraryBookPreviewPage({
   params,
   searchParams,
 }: PageProps) {
+  if (isAliceFixtureRequest(params.bookId, searchParams, process.env.NODE_ENV)) {
+    const { default: AliceFixturePreview } = await import('@/components/book-reading-scenes/AliceFixturePreview');
+    return <AliceFixturePreview query={searchParams} />;
+  }
   const client = (await createClient()) as unknown as SupabaseClient;
 
   // 읽기 오류 · 거부는 「없는 책」이 아니다(T-0411 과 같은 경계) — 404 대신 읽기 실패 화면을 그리고,
@@ -174,6 +182,7 @@ export default async function LibraryBookPreviewPage({
         }}
       />
       <UserPreviewClient
+        readingSceneOptIn={process.env.NODE_ENV === 'development' && searchParams?.readingScene === '1'}
         bookId={b.id}
         title={b.title}
         author={b.author}

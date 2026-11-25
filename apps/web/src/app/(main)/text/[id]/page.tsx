@@ -4,6 +4,8 @@
 'use client'
 
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
+const BookReadingScene = dynamic(() => import('@/components/book-reading-scenes/BookReadingScene'), { ssr: false })
 import { readerScopeQuery, readerWordsHref } from '@/lib/wordvault/source-filter'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -658,6 +660,8 @@ export default function WorkspacePage({ params }: PageProps) {
           echoHref={`/text/${text.id}/echo`}
         />
       )}
+
+      {process.env.NODE_ENV === 'development' && searchParams.get('readingScene') === '1' && currentMode === 'read' && <BookReadingScene enabled bookId={ctx.libraryBookId} chapter={ctx.chapterIdx} content={scriptContent} sourceRoot={sourceReaderRef} onSource={phrase => { const matches = chapterSentences.filter(sentence => sentence.text.includes(phrase)); if (matches.length === 1) sourceSentenceAction(matches[0]!.text)?.() }} />}
 
       {/* 작업 L — 라인아트: 스펙 있는 장만 펼침으로 감싼다(불러오는 동안은 본문 그대로). 끔이면 화면은 지금과 같다. */}
       {ctx?.lineArt ? (

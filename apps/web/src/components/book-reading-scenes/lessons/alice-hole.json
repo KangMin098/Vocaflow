@@ -1,0 +1,29 @@
+{
+  "source": "a02",
+  "preset": "descent",
+  "title": "토끼 굴 아래로",
+  "question": "누가 어디로 내려갔을까요?",
+  "anchor": "the Rabbit actually",
+  "anchorCue": "its",
+  "motion": {
+    "start": 480,
+    "opening": 654
+  },
+  "moments": [
+    "굴 앞",
+    "굴로 내려가다",
+    "굴 안으로"
+  ],
+  "cues": [
+    {
+      "phrase": "pop down",
+      "label": "아래로 쏙",
+      "explanation": "pop down은 흰 토끼가 산울타리 아래의 굴 안으로 재빨리 내려가는 움직임이에요. 굴 입구와 아래 방향 화살표를 확인하세요."
+    },
+    {
+      "phrase": "see it",
+      "label": "it은 누구?",
+      "explanation": "see it의 it은 흰 토끼예요. 앨리스가 보는 인물은 앞에 나온 the Rabbit입니다."
+    }
+  ]
+}

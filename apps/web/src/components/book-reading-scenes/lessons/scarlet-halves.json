@@ -1,0 +1,24 @@
+{
+  "source": "s30",
+  "preset": "sharing",
+  "title": "방과 비용을 나누자는 제안",
+  "question": "두 사람이 이미 방값을 나눠 냈을까요?",
+  "anchor": "share the rooms and the expense",
+  "anchorCue": "out",
+  "moments": [
+    "제안 단계"
+  ],
+  "cues": [
+    {
+      "phrase": "go halves",
+      "label": "무엇을 반씩 나누나?",
+      "explanation": "방을 함께 쓰고 비용을 나누자는 뜻이에요. 왓슨이 이어서 말한 share the rooms and the expense가 그 내용을 풀어줍니다."
+    },
+    {
+      "phrase": "if he really wants",
+      "label": "이미 일어난 일인가?",
+      "target": "scarlet:person-01",
+      "explanation": "if는 왓슨이 조건을 붙여 응답한다는 단서예요. 이 문단에서 방값을 실제로 나눠 냈다는 사실은 확인되지 않습니다."
+    }
+  ]
+}

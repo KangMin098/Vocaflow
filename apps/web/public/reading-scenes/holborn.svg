@@ -1,0 +1,21 @@
+<!-- 01-svg/dist/assets/holborn.svg — original hand-drawn sample, no external asset. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#5e574a" stroke-width=".45" opacity=".32"/></pattern><pattern id="floor" width="50" height="18" patternUnits="userSpaceOnUse"><path d="M0 18H50M25 0v18" fill="none" stroke="#958977" stroke-width=".6"/></pattern></defs>
+<path fill="#f4f0e6" d="M0 0h960v480H0z"/>
+<g fill="none" stroke="#514d43" stroke-width="1.2">
+<path d="M0 298h960M0 305h960M0 420h960M0 425h960"/>
+<path d="M95 298V147Q175 63 255 147V298M102 298V149Q175 75 248 149V298M306 298V147Q400 42 494 147V298M314 298V150Q400 58 486 150V298M546 298V147Q625 63 705 147V298"/>
+<path d="M325 294V158Q400 77 475 158V294Z" fill="#e1e5dd"/>
+<path d="M400 116v178M326 201h148M337 164h125"/>
+<path d="M343 186l35-37m50 106 28-31" stroke="#fff" stroke-width="4"/>
+<path d="M0 308h960v111H0z" fill="url(#h)"/>
+<path d="M30 315h120v95H30zm140 0h120v95H170zm140 0h120v95H310zm140 0h120v95H450zm140 0h120v95H590zm140 0h120v95H730z"/>
+<path d="M0 426h960v54H0z" fill="url(#floor)"/>
+<path d="M400 90V37m-22 56q22-29 44 0l-4 12h-36z" fill="#f2dfac"/>
+<path d="M340 395q60-13 120 0v7H340z" fill="#faf8f0"/>
+<path d="M348 403v32m104-32v32m-55-30v33m-18 0h42"/>
+<ellipse cx="370" cy="394" rx="15" ry="3"/><ellipse cx="430" cy="394" rx="15" ry="3"/>
+<path d="M385 392v-15m-6-9q6 15 12 0zM415 392v-15m-6-9q6 15 12 0z"/>
+<path d="M292 418v-48q15-10 30 0v48m-26-26h23m-25 26v20m27-20v20M493 418v-48q15-10 30 0v48m-26-26h23m-25 26v20m27-20v20"/>
+</g><g fill="#514d43" font-family="Georgia,serif" text-anchor="middle"><text x="400" y="270" font-size="13" letter-spacing="4">HOLBORN</text><text x="400" y="286" font-size="7" letter-spacing="2">DINING ROOM</text></g>
+</svg>
