@@ -1,0 +1,15 @@
+/* apps/web/src/components/csat/goal/v2/insert-training.module.css */
+.panel { border:1px solid var(--bd);border-radius:16px;padding:clamp(12px,3vw,24px);color:var(--t1);background:var(--bg);word-break:keep-all; }
+.head { margin-bottom:16px; }.head h2 { font-size:1.15rem;font-weight:700; }.head p,.note { color:var(--t2);font-size:.875rem;line-height:1.7;margin-top:8px; }
+.inserted { border:1px solid var(--bd);border-left:4px solid var(--p);border-radius:10px;padding:14px;line-height:1.8;background:var(--p-light,var(--bg));overflow-wrap:anywhere; }
+.inserted small,.evidence small { display:block;font-size:.75rem;color:var(--t2);margin-bottom:6px; }
+.passage { margin:20px 0;line-height:1.85; }.passage p { padding:10px;border-radius:8px;overflow-wrap:anywhere; }.passage p[data-active=true] { background:var(--p-light);outline:2px solid var(--p); }
+.slot,.control,.primary,.evidence { min-height:44px;border-radius:10px;padding:10px 14px;border:1px solid var(--bd); }
+.slot { width:100%;border-style:dashed;color:var(--t2);margin:5px 0; }.slot[aria-pressed=true],.control[aria-pressed=true],.evidence[aria-pressed=true] { border:2px solid var(--t1);color:var(--t1); }
+.primary { background:var(--t1);color:var(--bg);font-weight:650;margin-top:16px; }.primary:disabled { opacity:.5; }.choices { display:flex;flex-wrap:wrap;gap:8px;margin:12px 0; }
+.context { margin:20px 0;border:1px solid var(--bd);border-radius:14px;padding:14px; }.context figcaption { font-weight:650;margin-bottom:14px; }.evidence { display:block;width:100%;text-align:left;overflow-wrap:anywhere;line-height:1.8;background:var(--bg); }
+.seam { height:28px;width:100%; }.seam path { stroke:var(--bd);stroke-width:2;stroke-dasharray:4 4;transition:stroke var(--dur-normal) var(--ease-out); }.seam path[data-selected=true] { stroke:var(--t1);stroke-width:3;stroke-dasharray:none; }
+.feedback { margin-top:18px;border-top:1px solid var(--bd);padding-top:16px; }.feedback h3 { font-weight:700; }.error { color:var(--error,#9C3A30);margin-top:12px; }
+.panel button:focus-visible { outline:2px solid var(--p);outline-offset:3px; }
+.candidates { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px; }.candidates .context { margin:12px 0; }.candidates .control { margin-top:12px; }.candidates button:disabled { opacity:.5; }.candidates [aria-pressed=true] { background:var(--p-light,var(--bg)); }
+@media(prefers-reduced-motion:reduce) { .seam path { transition:stroke var(--dur-fast) linear; } }

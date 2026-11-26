@@ -16,6 +16,8 @@ import { LessonFilledV2, PlanPositionBand } from './v2/PlanPositionBand'
 import { JudgmentRouteV2 } from './v2/JudgmentRouteV2'
 import journey from './v2/goal-journey.module.css'
 import { judgmentRoute } from './v2/judgment-routes'
+import { InsertLessonTraining } from './v2/InsertLessonTraining'
+import { OUTCOME_COPY, trainingItemHref, trainingMapHref, trainingRecheckHref, type InsertTraining } from '@/lib/csat/map/v5/reading-training'
 import { plainText } from '@/lib/csat/map/v5/plain-words'
 import { plainTree } from './v2/plainTree'
 import { BANK_NOTE, typeLabel, type LessonRow } from '@/lib/csat/map/v5/bank'
@@ -50,7 +52,8 @@ export function NextLessonLink({ next }: { next: NextLesson }) {
   return <Link href={`/csat/goal/lesson/${next.productId}/${next.lessonId}`} className="mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-next">다음 꼭지 풀기 — {next.unitNo}단원 {next.lessonNo}꼭지</Link>
 }
 
-export function BankLessonRunner({ lesson, items, dropped, productId, all = [], screenV2 = false }: { lesson: LessonRow; items: DcpItem[]; dropped: number; productId?: string; all?: LessonRow[]; screenV2?: boolean }) {
+export function BankLessonRunner({ lesson, items, dropped, productId, all = [], screenV2 = false, training }: { lesson: LessonRow; items: DcpItem[]; dropped: number; productId?: string; all?: LessonRow[]; screenV2?: boolean; training?:InsertTraining|null }) {
+  const backHref = trainingMapHref(training, productId)
   const [score, setScore] = useState<{ total: number; correct: number } | null>(null)
   const [started, setStarted] = useState<Started>('starting')
   const [finish, setFinish] = useState<'none' | 'saving' | 'saved' | 'failed'>('none')
@@ -118,14 +121,14 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
       {screenV2 && all.length > 0 && <PlanPositionBand all={all} lessonId={lesson.lessonId} finished={finish === 'saved'} />}
       <header className="mb-4">
         {/* 풀다가도 돌아갈 길(작업 F B-W11) — 중간에 나가면 마친 꼭지로 세지 않는다. 다 풀면 마친 화면의 돌아가기 하나만 남긴다(F 18:40 R8) */}
-        {finish === 'none' && <Link href="/csat/goal" className="mb-2 inline-flex min-h-[44px] items-center text-[var(--t2)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-back">← 학습지도로 돌아가기</Link>}
+        {finish === 'none' && <Link href={backHref} className="mb-2 inline-flex min-h-[44px] items-center text-[var(--t2)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-back">← 학습지도로 돌아가기</Link>}
         <h1 className="text-xl font-semibold"><span className="sr-only">교재 꼭지 — </span>{lesson.unitNo}단원 {lesson.lessonNo}꼭지 — {typeLabel(lesson.itemType)} {items.length}문항</h1>
         <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-note">약 {lesson.estMinutes}분 · {BANK_NOTE}</p>
         <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-how">한 문항씩 답을 고르고 「제출」 해요. 문항을 다 풀어야 마친 꼭지로 세요 — 중간에 나가면 다음에 처음부터 풀어요.</p>
         {lesson.done && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-again">이미 마친 꼭지예요. 다시 풀면 풀이 기록은 더해지지만 마친 수는 그대로예요.</p>}
         {dropped > 0 && <p className="mt-1 text-[var(--t2)]" data-testid="bank-lesson-dropped">이 꼭지의 문항 {dropped}개는 화면이 그릴 수 없어 뺐어요.</p>}
       </header>
-      {screenV2 && finish === 'none' && judgmentRoute(lesson.itemType) && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{judgmentRoute(lesson.itemType)!.name} — {judgmentRoute(lesson.itemType)!.steps.join(' → ')}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} /></details>}
+      {screenV2 && lesson.itemType!=='insert' && finish === 'none' && judgmentRoute(lesson.itemType) && <details className="mb-4 rounded-xl border border-[var(--bd)] p-3"><summary className="min-h-[44px] cursor-pointer py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{judgmentRoute(lesson.itemType)!.name} — {judgmentRoute(lesson.itemType)!.steps.join(' → ')}</summary><JudgmentRouteV2 itemTypes={[lesson.itemType]} /></details>}
       {started === 'starting' && <p role="status" data-testid="bank-lesson-starting">꼭지를 여는 중이에요…</p>}
       {started === 'failed' && (
         <div role="alert" data-testid="bank-lesson-start-failed">
@@ -133,13 +136,15 @@ export function BankLessonRunner({ lesson, items, dropped, productId, all = [], 
           <button type="button" onClick={() => void start()} className="mt-2 min-h-[44px] rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">다시 시도</button>
         </div>)}
       {started === 'started' && (
-        <DcpPlayer regionLabel="교재 꼭지" items={items} grade={grade} onGraded={onGraded} backHref="/csat/goal" backCta="학습지도로 돌아가기" backFresh feedbackFocus doneCopy={doneCopy} />
+        screenV2 && lesson.itemType==='insert' && items.every(i=>i.type==='insert') ? <InsertLessonTraining key={lesson.lessonId} items={items} grade={grade} onGraded={onGraded} onExplanation={()=>{sawExplanation.current=true}} /> : <DcpPlayer regionLabel="교재 꼭지" items={items} grade={grade} onGraded={onGraded} backHref={backHref} backCta="학습지도로 돌아가기" backFresh feedbackFocus doneCopy={doneCopy} />
       )}
       {finish === 'saving' && <p role="status" className="mt-3" data-testid="bank-lesson-finishing">마친 것으로 저장하는 중이에요…</p>}
-      {finish === 'saved' && <p role="status" className="mt-3" data-testid="bank-lesson-finished">마친 것으로 저장했어요. 학습지도의 이번 주 꼭지 수에 들어가요.</p>}
+      {finish === 'saved' && <p role="status" className="mt-3" data-testid="bank-lesson-finished">마친 꼭지 기록에 저장했어요. 이번 주 계획에 배치됐는지와 실력 판정은 지도에서 따로 확인해요.</p>}
+      {finish==='saved'&&training&&<section className="mt-4 rounded-xl border border-[var(--bd)] p-4" data-testid="lesson-independent-next"><h2 className="font-semibold">다음에는 기출에서 혼자 확인해요</h2><p>기존 노출 기록과 원래 오답의 지문을 대조한 후보예요. 교재 소재와의 차이는 아직 확인 전이에요.</p><p>{OUTCOME_COPY[training.outcome].body}</p>{trainingItemHref(training,'independent')?<Link href={trainingItemHref(training,'independent')!} className={`${journey.primary} mt-3 inline-flex min-h-[44px] items-center`}>힌트 없는 기출 · 첫 답과 근거</Link>:<p>{training.unavailable??'기존 적용 기록과 다음 시험 응답지로 다시 확인해요.'}</p>}{trainingRecheckHref(training)&&<Link href={trainingRecheckHref(training)!} className={`${journey.primary} mt-3 inline-flex min-h-[44px] items-center`} data-testid="lesson-recheck-next">바꾼 연습 뒤 적격 재확인</Link>}<Link href="/csat/goal#rec-h" className={`${journey.button} mt-3 inline-flex min-h-[44px] items-center`} data-testid="lesson-next-sheet">다음 시험 응답지 입력·확인</Link></section>}
+      {finish==='saved'&&screenV2&&lesson.itemType==='insert'&&!training&&<p className="mt-3" role="status">이 꼭지와 연결된 새 기출의 미노출·근거 자료를 지금 확인하지 못했어요. 지도에서 오답 근거와 다음 시험 응답지로 확인해요.</p>}
       {finish === 'saved' && screenV2 && all.length > 0 && <LessonFilledV2 all={all} lessonId={lesson.lessonId} score={score} />}
       {finish === 'saved' && <NextLessonLink next={next} />}
-      {finish === 'saved' && screenV2 && <Link href="/csat/goal" className="ml-3 mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-to-map">학습지도로 돌아가기</Link>}
+      {finish === 'saved' && screenV2 && <Link href={backHref} className="ml-3 mt-2 inline-flex min-h-[44px] items-center rounded-md border border-[var(--bd)] px-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="bank-lesson-to-map">학습지도로 돌아가기</Link>}
       {finish === 'failed' && (
         <div role="alert" className="mt-3" data-testid="bank-lesson-finish-failed">
           <p>마친 것으로 저장하지 못했어요. 푼 답은 저장돼 있어요.</p>

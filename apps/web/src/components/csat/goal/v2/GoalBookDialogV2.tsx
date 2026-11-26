@@ -19,6 +19,7 @@ import { nextLessonOf } from './PlanWeeksV2'
 import { noBookNext } from './noBook'
 import s from './goal-journey.module.css'
 import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
+import { insertBookReason } from '@/lib/csat/map/v5/reading-training'
 import { withMapReturn } from '@/lib/csat/map-return'
 
 export function GoalBookDialogV2({
@@ -224,6 +225,7 @@ export function GoalBookDialogV2({
                     {fitSays(chosen, cell, bank?.byBasis ? { basis: view.basis, byBasis: true } : null)}
                   </p>
                 )}
+                {chosen && insertBookReason(chosen,(bank?.lessons[chosen.id]??[]).find(l=>!l.closed&&!l.done)) && <p data-testid="goal-book-training">{insertBookReason(chosen,(bank?.lessons[chosen.id]??[]).find(l=>!l.closed&&!l.done))}</p>}
               </section>
             </>
           ) : (

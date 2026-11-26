@@ -41,7 +41,7 @@ function rows({ data, error }: RpcOut, what: string): Row[] {
 }
 
 /** 한 교재의 꼭지 — 차례(bank_product_outline) + 내 진행(bank_progress) */
-async function productLessons(db: SupabaseClient, productId: string): Promise<LessonRow[]> {
+export async function productLessons(db: SupabaseClient, productId: string): Promise<LessonRow[]> {
   const [outline, progress] = await Promise.all([db.rpc('bank_product_outline', { p_product_id: productId }), db.rpc('bank_progress', { p_product_id: productId })])
   return lessonRowsOf(rows(outline, '교재 차례'), rows(progress, '교재 진행'))
 }

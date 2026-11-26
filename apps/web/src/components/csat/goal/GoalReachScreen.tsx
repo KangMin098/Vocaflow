@@ -41,6 +41,8 @@ import { GoalAreaV2, GoalInputPartV2, GoalRecordScrollV2, GoalWorkspaceBodyV2, G
 import { GoalFormDialogV2 } from './v2/GoalFormDialogV2'
 import journey from './v2/goal-journey.module.css'
 import { noBookNext, noExactBook } from './v2/noBook'
+import { InsertTrainingV2 } from './v2/InsertTrainingV2'
+import type { InsertTraining } from '@/lib/csat/map/v5/reading-training'
 import { PlainContext, withPlain } from './v2/plainTree'
 import { V2_GLOSS_LINE, V2_INTRO, bookTitle } from '@/lib/csat/map/v5/plain-words'
 import { aboveTargetSays, outlookSays, PERIOD_SHORT_SAYS, periodTooShort, reachedCellsLeftSays, reachSkippedSays, scoreMetCellsLeftSays, unjudgeableSays } from '@/lib/csat/map/v5/outlook-says'
@@ -141,6 +143,8 @@ export function focusAfterBank(from: BankRetryFrom, doc: Pick<Document, 'querySe
 
 interface ExamOption { id: string; label: string; kind: ExamKind; year: number }
 interface Props {
+  training?: InsertTraining | null
+  trainingUnavailable?: boolean
   initial: GoalReachView
   /** 새 화면(CSAT_MAP_SCREEN_V2 · 기본 끔) — 「목표까지」 머리 · 진단 지도 · 계획 띠 · 점검 카드 */
   screenV2?: boolean
@@ -317,7 +321,8 @@ export function GoalReachScreen(props: Props) {
       </header>
       {/* 「다음에 할 것」 한 줄(LONG_B 4단계) — 화면이 길어 다음 일이 아래에 묻히지 않게 맨 위에 하나만 */}
       {props.screenV2 && <GoalJourneyV2 view={view} />}
-      {props.screenV2 && <GoalHeroV2 view={view} goal={props.goal} busy={busy} onChooseBook={view.gap?.order[0] && bank?.offers[view.gap.order[0].cell]?.length ? () => openBook(view.gap!.order[0].cell) : undefined} onStartPlan={() => { (document.querySelector('[data-testid="plan-save"]') as HTMLButtonElement | null)?.click() }} next={props.basis.current === null ? BASIS_FIRST_STEP : nextStepOf(view, bank?.week ?? null)} />}
+        {props.trainingUnavailable&&<p role="alert" className={box}>오답과 훈련 자료의 연결을 지금 읽지 못했어요. 기존 지도와 기록은 그대로예요. 목표·시험 기록 또는 교재 목록에서 확인하고 잠시 뒤 다시 열어 주세요.</p>}
+        {props.screenV2 && (props.training ? <InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}} /> : <GoalHeroV2 view={view} goal={props.goal} busy={busy} onChooseBook={view.gap?.order[0] && bank?.offers[view.gap.order[0].cell]?.length ? () => openBook(view.gap!.order[0].cell) : undefined} onStartPlan={() => { (document.querySelector('[data-testid="plan-save"]') as HTMLButtonElement | null)?.click() }} next={props.basis.current === null ? BASIS_FIRST_STEP : nextStepOf(view, bank?.week ?? null)} />)}
       {screenV2 && <GoalWorkspaceNavV2 view={view}/>}
       <GoalWorkspaceBodyV2>
       {screenV2 && (props.basis.current === null || view.stage !== 'ready') && <GoalAreaV2 tabs={['today', 'map', 'plan', 'review']}><section className={box} data-testid="workspace-needs-input"><h2 className="text-lg font-semibold">먼저 목표와 시험 결과를 준비해요</h2><p className="mt-2">지도의 기준·목표·시험 결과가 갖춰지면 내 오답, 계획과 점검이 연결돼요. 입력한 내용은 작업면을 옮겨도 그대로예요.</p><a className={`${linkBox} mt-3`} href={props.basis.current === null ? '#basis-first' : props.goal ? '#rec-h' : '#goal-h'}>목표·시험 기록으로 가기</a></section></GoalAreaV2>}

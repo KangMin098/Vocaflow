@@ -10,7 +10,11 @@ import { redirect } from 'next/navigation'
 
 import { BankLessonRunner } from '@/components/csat/goal/BankLessonRunner'
 import { learnerSession } from '@/lib/csat/diagnosis/learner'
-import { bankClient, loadLesson } from '@/lib/csat/map/v5/bank-server'
+import { bankClient, loadLesson, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
+import { loadGoalReachView, goalNow } from '@/lib/csat/map/v5/server'
+import { loadInsertTraining } from '@/lib/csat/map/v5/reading-training-server'
+import { createAdminClient } from '@/lib/supabase/admin'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { isV5 } from '@/lib/csat/map/v5/engine'
 
 export const metadata: Metadata = { title: '교재 꼭지 — 학습지도' }
@@ -46,5 +50,14 @@ export default async function BankLessonPage({ params }: { params: Promise<{ pro
   }
   if (!got) return <Notice title="이 꼭지를 찾지 못했어요" body="교재가 닫혔거나 이 교재의 꼭지가 아니에요. 학습지도의 「이번 주에 할 것」 에서 다시 열어 주세요." />
   if (got.items.length === 0) return <Notice title="이 꼭지의 문항을 지금 풀 수 없어요" body="문항이 은행에서 빠졌거나 화면이 그릴 수 없는 꼴이에요. 학습지도로 돌아가 다른 꼭지를 풀어 주세요." />
-  return <BankLessonRunner lesson={got.lesson} items={got.items} dropped={got.dropped} productId={productId} all={got.all} screenV2={process.env.CSAT_MAP_SCREEN_V2 === '1'} />
+  const screenV2 = process.env.CSAT_MAP_SCREEN_V2 === '1'
+  const training = screenV2 && got.lesson.itemType==='insert' ? await (async()=>{
+    const admin=createAdminClient() as unknown as SupabaseClient
+    const now=goalNow()
+    const {view,data}=await loadGoalReachView(admin,userId,now,undefined,undefined,db)
+    const bank=await loadBankViewSafe(db,data.basis.current??'kice3',view)
+    const next=await loadInsertTraining(admin,db,userId,view,data,bank,now)
+    return next?.book?.id===productId||next?.repair?.bookId===productId?next:null
+  })().catch(()=>null) : null
+  return <BankLessonRunner training={training} lesson={got.lesson} items={got.items} dropped={got.dropped} productId={productId} all={got.all} screenV2={screenV2} />
 }
