@@ -135,7 +135,7 @@ export function AppHeader() {
       {/* 2026-10-19 재참조(tines.com 1440 실캡처): 막대는 공개 화면 `SiteHeader` 와 같은 틀 —
           1360 · 좌우 40 · 높이 72 · **로고 바로 옆 왼쪽 글자 메뉴**(가운데 알약 묶음 · 네모 「V」 는 참조에 없다) ·
           오른쪽 끝 진한 모노 대문자 알약 + 검색 원 · 아래 가는 선은 틀 폭 안에서만. */}
-      <div className="mx-auto flex h-[72px] w-full max-w-[1360px] items-center gap-6 border-b border-[color-mix(in_srgb,var(--ju)_16%,transparent)] px-4 lg:px-10">
+      <div data-app-nav-row className="mx-auto flex h-[72px] w-full max-w-[1360px] items-center gap-6 border-b border-[color-mix(in_srgb,var(--ju)_16%,transparent)] px-4 lg:px-10">
         <Link
           href="/hub"
           aria-label="Vocaflow 홈"

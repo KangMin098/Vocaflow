@@ -26,8 +26,12 @@ export interface TTSState {
   mode: PlayMode;
   currentParagraphId: string | null;
   currentSentenceIdx: number | null;
+  /** Position within the playback queue; sentence IDs may start mid-chapter. */
+  currentQueueIdx: number | null;
   totalSentences: number;
   rate: number;
+  volume: number;
+  muted: boolean;
   /** Phase 11.15 — 사용자 선택 voice URI (null = 브라우저 default) */
   selectedVoiceURI: string | null;
   /** Phase 11.17 — 현재 미리듣기 중인 voice URI (null = 미리듣기 없음) */
@@ -49,8 +53,11 @@ const INITIAL: TTSState = {
   mode: 'all',
   currentParagraphId: null,
   currentSentenceIdx: null,
+  currentQueueIdx: null,
   totalSentences: 0,
   rate: 1.0,
+  volume: 1,
+  muted: false,
   selectedVoiceURI: null,
   previewingVoiceURI: null,
   repeatCountdown: null,
@@ -60,7 +67,7 @@ const INITIAL: TTSState = {
 
 const VOICE_LS_KEY = 'vocaflow:tts:voice-uri';
 
-class TTSController {
+export class TTSController {
   private state: TTSState = { ...INITIAL };
   private listeners: Set<() => void> = new Set();
   private queue: SentenceItem[] = [];
@@ -71,6 +78,7 @@ class TTSController {
   private voicesCache: SpeechSynthesisVoice[] = [];
   // Phase 11.17 — preview utterance ref (cancel/state 추적)
   private previewUtter: SpeechSynthesisUtterance | null = null;
+  private heldForMute = false;
 
   constructor() {
     if (typeof window !== 'undefined' && window.speechSynthesis) {
@@ -137,6 +145,7 @@ class TTSController {
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = voice.lang || 'en-US';
     utter.rate = 1.0; // preview는 표준 속도 (메인 rate와 분리)
+    utter.volume = this.state.muted ? 0 : this.state.volume;
     utter.voice = voice;
 
     utter.onend = () => {
@@ -158,6 +167,7 @@ class TTSController {
     this.state = { ...this.state, previewingVoiceURI: voice.voiceURI };
     this.notify();
 
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
     window.speechSynthesis.speak(utter);
   }
 
@@ -233,6 +243,7 @@ class TTSController {
       mode,
       currentParagraphId: start.paragraphId,
       currentSentenceIdx: start.sentenceIdx,
+      currentQueueIdx: this.currentIdx,
       totalSentences: this.queue.length,
     };
     this.notify();
@@ -281,6 +292,7 @@ class TTSController {
       state: 'playing',
       currentParagraphId: item.paragraphId,
       currentSentenceIdx: item.sentenceIdx,
+      currentQueueIdx: this.currentIdx,
       currentText: item.text,
       repeatCountdown: null,
       repeatTotalSec: 0,
@@ -290,6 +302,8 @@ class TTSController {
     const utter = new SpeechSynthesisUtterance(item.text);
     utter.lang = 'en-US';
     utter.rate = this.state.rate;
+    // Web Speech fixes utterance settings at speak(); volume changes apply next sentence.
+    utter.volume = this.state.volume;
     const selectedVoice = this.getSelectedVoice();
     if (selectedVoice) utter.voice = selectedVoice;
     utter.onend = () => {
@@ -330,6 +344,9 @@ class TTSController {
       this.playNext();
     };
     utter.onerror = () => this.finish();
+    this.heldForMute = this.state.muted;
+    if (this.heldForMute) window.speechSynthesis.pause();
+    else if (window.speechSynthesis.paused) window.speechSynthesis.resume();
     window.speechSynthesis.speak(utter);
   }
 
@@ -367,10 +384,13 @@ class TTSController {
 
   private finish(): void {
     this.clearRepeatTimer();
+    this.heldForMute = false;
     this.state = {
       ...INITIAL,
       mode: this.state.mode,
       rate: this.state.rate,
+      volume: this.state.volume,
+      muted: this.state.muted,
       selectedVoiceURI: this.state.selectedVoiceURI,
     };
     this.notify();
@@ -505,7 +525,7 @@ class TTSController {
 
   resume(): void {
     if (!this.hasSynth() || this.state.state !== 'paused') return;
-    window.speechSynthesis.resume();
+    if (!this.heldForMute) window.speechSynthesis.resume();
     this.state = { ...this.state, state: 'playing' };
     this.notify();
   }
@@ -514,6 +534,7 @@ class TTSController {
     if (!this.hasSynth()) return;
     this.clearRepeatTimer();
     this.cancelled = true;
+    this.heldForMute = false;
     window.speechSynthesis.cancel();
     this.queue = [];
     this.currentIdx = 0;
@@ -522,6 +543,8 @@ class TTSController {
       ...INITIAL,
       mode: this.state.mode,
       rate: this.state.rate,
+      volume: this.state.volume,
+      muted: this.state.muted,
       selectedVoiceURI: this.state.selectedVoiceURI,
     };
     this.notify();
@@ -529,6 +552,30 @@ class TTSController {
 
   setRate(rate: number): void {
     this.state = { ...this.state, rate };
+    this.notify();
+  }
+
+  setVolume(volume: number): void {
+    if (!Number.isFinite(volume)) return;
+    const next = Math.max(0, Math.min(1, volume));
+    this.state = { ...this.state, volume: next };
+    this.setMuted(next === 0);
+  }
+
+  setMuted(muted: boolean): void {
+    this.state = { ...this.state, muted };
+    if (this.hasSynth()) {
+      // Hold a live utterance in place: changing its volume after speak() is undefined.
+      // Unmuting continues at the same word, unless the learner explicitly paused.
+      if (muted && (this.state.state === 'playing' || this.state.state === 'paused') && !this.heldForMute) {
+        window.speechSynthesis.pause();
+        this.heldForMute = true;
+      } else if (!muted && this.heldForMute) {
+        if (this.state.state === 'playing') window.speechSynthesis.resume();
+        this.heldForMute = false;
+      }
+      if (muted && this.previewUtter) this.cancelPreview();
+    }
     this.notify();
   }
 }
@@ -554,6 +601,8 @@ export function useTTS() {
     resume: controller.resume.bind(controller),
     stop: controller.stop.bind(controller),
     setRate: controller.setRate.bind(controller),
+    setVolume: controller.setVolume.bind(controller),
+    setMuted: controller.setMuted.bind(controller),
     setVoice: controller.setVoice.bind(controller),
     getEnglishVoices: controller.getEnglishVoices.bind(controller),
     classifyVoice: controller.classifyVoice.bind(controller),

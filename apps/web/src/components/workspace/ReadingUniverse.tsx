@@ -250,7 +250,7 @@ export function ReadingUniverse({
   const sourceHref =
     paragraphs[0]?.chapterMarker?.sourceHref ?? publicSourceHref(articleSourceHref)
   return (
-    <article className={compactPage ? 'relative mx-auto w-full px-6 pb-6 pt-0 lg:px-8 xl:px-10' : 'relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6'}>
+    <article className={compactPage ? 'relative mx-auto w-full max-w-[680px] px-6 pb-6 pt-0 lg:px-8' : 'relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6'}>
       {/* Chapter Meta — kicker line */}
       {chapterMeta && !compactPage && (
         <header

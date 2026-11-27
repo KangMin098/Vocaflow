@@ -121,7 +121,7 @@ export function CompassRibbon({ data }: CompassRibbonProps) {
   return (
     // 2026-10-19 재참조(tines.com /customers · /library · /university 1440): 막대 아래 둘째 줄은
     // **왼쪽 옅은 라벤더 알약 하나(지금 위치) + 오른쪽 굵은 글자 링크** 뿐이다. 진한 채움 버튼 · 회색 눈썹 · 아래 괘선은 참조에 없다.
-    <div className="bg-[var(--bg)]">
+    <div data-compass-ribbon className="bg-[var(--bg)]">
       <div
         aria-label="오늘 상태"
         data-compass-row

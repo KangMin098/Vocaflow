@@ -22,6 +22,7 @@ import {
   List,
   Maximize,
   Minimize,
+  SlidersHorizontal,
   Type,
 } from 'lucide-react'
 
@@ -106,6 +107,28 @@ export function UnifiedHeader({
     applyReaderTypePrefs(readReaderTypePrefs(illustratedFocus ? ILLUSTRATED_READER_TYPE_DEFAULT : undefined))
   }, [illustratedFocus])
   const [navOpen, setNavOpen] = useState(false)
+  const [toolsOpen, setToolsOpen] = useState(false)
+  const toolsId = useId()
+  useEffect(() => {
+    if (!toolsOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      const panel = document.getElementById(toolsId)
+      if (panel?.contains(document.activeElement)) {
+        document.querySelector<HTMLButtonElement>(`[aria-controls="${toolsId}"]`)?.focus()
+      }
+      setToolsOpen(false)
+    }
+    const onDown = (event: PointerEvent) => {
+      if (!(event.target as Element).closest('[data-reader-tools]')) setToolsOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [toolsOpen, toolsId])
 
   const hasChapterContext = book != null && currentChapterIdx != null
   const isUserBookGroup = hasChapterContext && !text.bookId && Boolean(text.userBookGroupId)
@@ -124,19 +147,36 @@ export function UnifiedHeader({
   const filledDots = Math.floor(text.progressPercent / 10)
   const partialDot = text.progressPercent % 10 >= 5
 
-  if (fullscreen?.active && illustratedPageNumber !== undefined) {
+  if (illustratedPageNumber !== undefined) {
     return (
-      <header role="banner" data-reader-focus-header className="relative z-30 flex h-12 shrink-0 items-center justify-between gap-4 border-b border-[var(--bd)] bg-[var(--reading-bg)] px-4">
+      <header role="banner" data-reader-focus-header={fullscreen?.active ? '' : undefined} data-reader-book-header className="relative z-30 shrink-0 border-b border-[var(--bd)] bg-[var(--reading-bg)]">
+        <div className="mx-auto flex h-12 max-w-[1200px] items-center justify-between gap-2 px-2 sm:px-4">
+        {!fullscreen?.active && <Link href={text.bookId ? `/library/books/${text.bookId}?preview=1` : '/text'} aria-label="책으로 돌아가기" className="grid size-11 shrink-0 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"><ArrowLeft size={16} aria-hidden /></Link>}
         <h1 className="min-w-0 truncate font-english text-sm font-semibold text-[var(--t1)]">{book?.title ?? text.title}<span className="ml-3 text-xs font-normal text-[var(--t2)]">{currentChapterIdx}장</span></h1>
         <div className="flex shrink-0 items-center gap-1">
+          {!fullscreen?.active && <div className="relative" data-reader-tools>
+            <button type="button" onClick={() => setToolsOpen(value => !value)} aria-label="학습 도구" title="학습 도구" aria-expanded={toolsOpen} aria-controls={toolsId} className="grid size-11 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"><SlidersHorizontal size={16} aria-hidden /></button>
+            {toolsOpen && <div id={toolsId} className="absolute right-0 top-full z-40 w-[min(600px,calc(100vw-24px))] rounded-[var(--r-md)] border border-[var(--bd)] bg-[var(--reading-bg)] p-3 shadow-[var(--sh-md)]">
+              <ModePills textId={currentTextId} currentMode={currentMode} illustratedPageNumber={illustratedPageNumber} modeStatus={modeStatus} isFocusMode={false} wordsHref={wordsHref} flashcardHref={flashcardHref} quizHref={quizHref} wordblitzHref={wordblitzHref} arcadeHref={arcadeHref} />
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <button type="button" onClick={onToggleBookmark} aria-pressed={isBookmarked} className="min-h-11 rounded-full px-3 text-xs text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{isBookmarked ? '북마크 해제' : '북마크 추가'}</button>
+                <button type="button" onClick={onToggleFocus} aria-pressed={isFocusMode} className="min-h-11 rounded-full px-3 text-xs text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">집중 모드</button>
+                {bookWordSetStats && <button type="button" onClick={onToggleInsight} className="min-h-11 rounded-full px-3 text-xs text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">학습 인사이트</button>}
+                {hasChapterContext && <CompleteChapterButton textId={currentTextId} currentStatus={currentChapterStatus} completionHref={isUserBookGroup ? '/text?view=scripts' : '/my/books'} completionLabel={isUserBookGroup ? '내 글 목록으로' : 'BookVault로'} followUps={{ quizHref, reviewHref: flashcardHref }} />}
+              </div>
+            </div>}
+          </div>}
+          {!fullscreen?.active && hasChapterContext && <button type="button" onClick={() => setNavOpen(value => !value)} aria-label="목차" aria-expanded={navOpen} aria-controls="chapter-nav-popover" className="grid size-11 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"><List size={16} aria-hidden /></button>}
           <div className="relative">
             <button type="button" onClick={() => setIsTypeOpen(o => !o)} aria-label="타이포 설정" aria-haspopup="dialog" aria-expanded={isTypeOpen} aria-controls={isTypeOpen ? typePopoverId : undefined}
               className="grid size-11 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"><Type size={16} aria-hidden /></button>
-            {isTypeOpen && <TypePopover id={typePopoverId} defaultPrefs={ILLUSTRATED_READER_TYPE_DEFAULT} onClose={() => setIsTypeOpen(false)} />}
+            {isTypeOpen && <TypePopover id={typePopoverId} defaultPrefs={illustratedFocus ? ILLUSTRATED_READER_TYPE_DEFAULT : undefined} onClose={() => setIsTypeOpen(false)} />}
           </div>
-          <button type="button" onClick={fullscreen.toggle} aria-label="전체 화면 종료" aria-pressed="true"
-            className="grid size-11 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"><Minimize size={16} aria-hidden /></button>
+          {fullscreen && <button type="button" onClick={fullscreen.toggle} aria-label={fullscreen.active ? '전체 화면 종료' : '전체 화면'} aria-pressed={fullscreen.active}
+            className="grid size-11 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">{fullscreen.active ? <Minimize size={16} aria-hidden /> : <Maximize size={16} aria-hidden />}</button>}
         </div>
+        </div>
+        {hasChapterContext && navOpen && <WorkspaceChapterNav bookTitle={book.title} bookAuthor={book.author} chapters={chapters.map<BookContextChapter>(chapter => ({ textId: chapter.textId, chapterIdx: chapter.chapterIdx, chapterTitle: chapter.chapterTitle, status: chapter.status as ChapterStatus }))} currentChapterIdx={currentChapterIdx!} onClose={() => setNavOpen(false)} />}
       </header>
     )
   }

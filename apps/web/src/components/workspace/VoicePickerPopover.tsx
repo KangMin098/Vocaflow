@@ -7,7 +7,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Pause, Play, Volume2 } from 'lucide-react'
+import { ChevronDown, Mic, Pause, Play } from 'lucide-react'
 import { POPOVER_MENU } from '@/components/ui/tines-kit'
 
 import { useTTS, type VoiceQuality } from '@/lib/workspace/tts-controller'
@@ -23,7 +23,7 @@ const QUALITY_COLOR: Record<VoiceQuality, string> = {
   standard: 'bg-[var(--bg3)] text-[var(--t2)]',
 }
 
-export function VoicePickerPopover() {
+export function VoicePickerPopover({ compact = false }: { compact?: boolean }) {
   const tts = useTTS()
   const [open, setOpen] = useState(false)
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
@@ -78,12 +78,13 @@ export function VoicePickerPopover() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="음성 선택"
-        className="group -my-2.5 inline-flex min-h-11 items-center rounded-[var(--r-full)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]"
+        title={`음성 선택 · ${label}`}
+        className={`group -my-2.5 inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--r-full)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)] ${compact ? 'size-11' : ''}`}
       >
         <span className="inline-flex items-center gap-2 rounded-[var(--r-full)] bg-[var(--bg2)] px-3 py-1 font-display text-[11px] font-[600] text-[var(--t1)] transition-colors group-hover:bg-[var(--bg3)]">
-          <Volume2 size={11} aria-hidden />
-          <span className="hidden sm:inline">{label}</span>
-          <ChevronDown size={11} aria-hidden className={open ? 'rotate-180 transition-transform' : 'transition-transform'} />
+          <Mic size={compact ? 16 : 11} aria-hidden />
+          {!compact && <><span className="hidden sm:inline">{label}</span>
+          <ChevronDown size={11} aria-hidden className={open ? 'rotate-180 transition-transform' : 'transition-transform'} /></>}
         </span>
       </button>
 

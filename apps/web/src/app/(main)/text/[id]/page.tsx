@@ -637,7 +637,7 @@ export default function WorkspacePage({ params }: PageProps) {
       paragraphs={readingParagraphs}
       illustrations={illustratedPage ? null : ctx.illustrations}
       showDropCap={!illustratedPage}
-      compactPage={Boolean(isFullscreen && illustratedPage)}
+      compactPage={Boolean(illustratedPage)}
       isFocusMode={isFocusMode}
       onWordHover={handleWordHover}
       onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}

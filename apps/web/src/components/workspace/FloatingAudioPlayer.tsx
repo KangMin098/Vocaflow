@@ -30,9 +30,10 @@ import {
   SkipForward,
   StepForward,
   Volume2,
+  VolumeX,
   X,
 } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 
 import { useTTS, type PlayMode, type SentenceItem } from '@/lib/workspace/tts-controller'
 import {
@@ -42,6 +43,8 @@ import {
 } from '@/lib/workspace/chapter-audio'
 
 import { VoicePickerPopover } from './VoicePickerPopover'
+import { POPOVER_MENU } from '@/components/ui/tines-kit'
+import { usePopoverFocus } from '@/lib/ui/use-popover-focus'
 
 export type AudioSource = 'browser' | 'librivox'
 
@@ -114,6 +117,11 @@ export function FloatingAudioPlayer({
     setPartIdx(0)
   }, [chapterKey])
   const currentPart = parts[partIdx] ?? parts[0] ?? null
+  useEffect(() => {
+    if (!audioRef.current) return
+    audioRef.current.volume = tts.state.volume
+    audioRef.current.muted = tts.state.muted
+  }, [tts.state.volume, tts.state.muted, chapterKey])
 
   // 소스 전환 부수효과 — 상호 배타 재생.
   useEffect(() => {
@@ -292,7 +300,7 @@ function BrowserBody({
   const isStepMode = mode === 'step'
   const isStepActive = isStepMode && !isIdle
 
-  const currentIdx = tts.state.currentSentenceIdx ?? 0
+  const currentIdx = tts.state.currentQueueIdx ?? 0
   const total = tts.state.totalSentences || sentences.length
 
   function handlePlayPause() {
@@ -305,8 +313,7 @@ function BrowserBody({
       return
     }
     if (sentences.length > 0) {
-      const m = mode === 'step' ? 'step' : 'all'
-      tts.playFromMode(m, sentences, 0)
+      tts.playFromMode(mode, sentences, 0)
     }
   }
 
@@ -422,7 +429,7 @@ function BrowserBody({
                 aria-hidden
               />
             </div>
-            <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-[var(--t2)]">
+            <span data-player-position className="shrink-0 font-mono text-[10.5px] tabular-nums text-[var(--t2)]">
               <span className="text-[var(--t1)]">{currentIdx + 1}</span>
               <span className="mx-0.5 text-[var(--t2)]">/</span>
               {total}
@@ -433,7 +440,8 @@ function BrowserBody({
         {/* 우측 — 속도 · voice · 닫기 */}
         <div className="ml-auto flex items-center gap-2">
           <SpeedButton rate={tts.state.rate} onClick={handleSpeedChange} />
-          <VoicePickerPopover />
+          <VolumeControl browserVoice />
+          <VoicePickerPopover compact />
           {!hideClose && <CloseButton onClose={onClose} />}
         </div>
       </div>
@@ -480,6 +488,60 @@ function SpeedButton({ rate, onClick }: { rate: number; onClick: () => void }) {
       {rate}x
     </button>
   )
+}
+
+function VolumeControl({ browserVoice = false }: { browserVoice?: boolean }) {
+  const tts = useTTS()
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const id = useId()
+  const silent = tts.state.muted || tts.state.volume === 0
+  useEffect(() => {
+    if (!open) return
+    const outside = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation()
+        setOpen(false)
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    root.current?.addEventListener('keydown', escape)
+    const element = root.current
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      element?.removeEventListener('keydown', escape)
+    }
+  }, [open])
+  return <div ref={root} className="relative">
+    <button type="button" aria-label="볼륨 조절" title={silent ? '음소거됨 · 볼륨 조절' : `볼륨 ${Math.round(tts.state.volume * 100)}%`} aria-expanded={open} aria-controls={open ? id : undefined}
+      onClick={() => setOpen(value => !value)} className={`-my-0.5 grid size-11 shrink-0 place-items-center rounded-full text-[var(--t2)] hover:bg-[var(--bg2)] ${RING}`}>
+      {silent ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
+    </button>
+    {open && <VolumePanel id={id} browserVoice={browserVoice} silent={silent} />}
+  </div>
+}
+
+function VolumePanel({ id, browserVoice, silent }: { id: string; browserVoice: boolean; silent: boolean }) {
+  const tts = useTTS()
+  const panel = useRef<HTMLDivElement>(null)
+  usePopoverFocus(panel)
+  const percent = silent ? 0 : Math.round(tts.state.volume * 100)
+  return <div ref={panel} id={id} role="group" aria-label="음량 설정" className={`${POPOVER_MENU} absolute bottom-[calc(100%+8px)] right-0 z-[80] w-60 p-2`}>
+    <div className="flex items-center gap-2">
+      <button type="button" aria-label={silent ? '음소거 해제' : '음소거'} aria-pressed={silent} onClick={() => {
+        if (silent && tts.state.volume === 0) tts.setVolume(1)
+        else tts.setMuted(!tts.state.muted)
+      }} className={`grid size-11 shrink-0 place-items-center rounded-full text-[var(--t1)] hover:bg-[var(--bg2)] ${RING}`}>
+        {silent ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
+      </button>
+      <input type="range" min={0} max={100} step={5} value={percent} onChange={event => tts.setVolume(Number(event.target.value) / 100)} aria-label="볼륨" aria-valuetext={`${percent}%`} className={`audio-seek h-11 min-w-0 flex-1 cursor-pointer accent-[var(--p)] ${RING}`} />
+      <output className="w-9 shrink-0 text-right font-mono text-[11px] text-[var(--t2)]">{percent}%</output>
+    </div>
+    {browserVoice && <p className="break-keep px-2 pb-1 text-[10px] text-[var(--t2)]">음량 변경은 다음 문장부터 적용</p>}
+  </div>
 }
 
 // ─── Step Hero — 문장 텍스트 hero 카드 ──────────────────
@@ -800,6 +862,7 @@ function LibriVoxBody({
 
       {/* 속도 + LibriVox 출처 (아이콘만 — 최소화) */}
       <SpeedButton rate={rate} onClick={cycleRate} />
+      <VolumeControl />
       {audio.librivoxUrl && (
         <a
           href={audio.librivoxUrl}

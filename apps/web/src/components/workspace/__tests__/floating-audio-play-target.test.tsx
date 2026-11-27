@@ -31,13 +31,14 @@ const esbuild = createRequire(vitestRequire.resolve('vite'))('esbuild') as {
 }
 
 const TTS_STUB = `import { useSyncExternalStore } from 'react'
-let state = { state: 'idle', mode: 'all', rate: 1, currentSentenceIdx: 0, totalSentences: 2, currentText: '', repeatCountdown: 0, repeatTotalSec: 0, selectedVoiceURI: null, previewingVoiceURI: null }
+let state = { state: 'idle', mode: 'all', rate: 1, volume: 1, muted: false, currentQueueIdx: 0, currentSentenceIdx: 0, totalSentences: 2, currentText: '', repeatCountdown: 0, repeatTotalSec: 0, selectedVoiceURI: null, previewingVoiceURI: null }
 const subs = new Set()
 function set(p) { state = { ...state, ...p }; window.__ttsLog.push(p.state ?? 'other'); subs.forEach((f) => f()) }
 window.__setTts = set
 const api = {
-  playFromMode: () => set({ state: 'playing' }), pause: () => set({ state: 'paused' }), resume: () => set({ state: 'playing' }),
+  playFromMode: (mode) => set({ state: 'playing', mode }), pause: () => set({ state: 'paused' }), resume: () => set({ state: 'playing' }),
   stop: () => set({ state: 'idle' }), setRate: (r) => set({ rate: r }), setMode: (m) => set({ mode: m }),
+  setVolume: (volume) => set({ volume, muted: volume === 0 }), setMuted: (muted) => set({ muted }),
   nextSentence() {}, prevSentence() {}, stepAdvance() {}, stepReplay() {}, setVoice() {}, previewVoice() {}, cancelPreview() {}, getEnglishVoices: () => [], classifyVoice: () => 'standard',
 }
 export function useTTS() {
@@ -218,6 +219,47 @@ describe.runIf(!!CSS)('재생 단추 누름 영역 44 — 실제 앱 CSS', () =>
     expect(await page.locator('button[aria-label="일시정지"]:visible').count()).toBe(1)
     expect(await page.evaluate(() => (window as unknown as { __ttsLog: string[] }).__ttsLog.filter((s) => s === 'playing'))).toEqual(['playing'])
     expect(pageErrors).toEqual([])
+  })
+
+  it('opens volume without resizing the player, applies audio volume/mute, and restores keyboard focus', async () => {
+    for (const src of ['browser', 'librivox'] as const) {
+      await open(src)
+      const player = page.getByRole('region', { name: '오디오 플레이어' })
+      const before = await player.boundingBox()
+      const button = player.getByRole('button', { name: '볼륨 조절', exact: true }).filter({ visible: true })
+      await button.focus()
+      await page.keyboard.press('Enter')
+      const panel = page.getByRole('group', { name: '음량 설정' })
+      const slider = panel.getByRole('slider', { name: '볼륨', exact: true })
+      await slider.fill('35')
+      expect(await slider.getAttribute('aria-valuetext')).toBe('35%')
+      if (src === 'librivox') expect(await page.locator('audio').evaluate(el => (el as HTMLAudioElement).volume)).toBe(.35)
+      await panel.getByRole('button', { name: '음소거', exact: true }).click()
+      expect(await slider.inputValue()).toBe('0')
+      if (src === 'librivox') expect(await page.locator('audio').evaluate(el => (el as HTMLAudioElement).muted)).toBe(true)
+      await panel.getByRole('button', { name: '음소거 해제', exact: true }).click()
+      expect(await slider.inputValue()).toBe('35')
+      if (src === 'librivox') expect(await page.locator('audio').evaluate(el => (el as HTMLAudioElement).muted)).toBe(false)
+      expect(await player.boundingBox()).toEqual(before)
+      await page.keyboard.press('Escape')
+      expect(await panel.count()).toBe(0)
+      expect(await button.evaluate(el => el === document.activeElement)).toBe(true)
+      expect(pageErrors).toEqual([])
+    }
+  })
+
+  it('honors the selected sentence mode when playback starts', async () => {
+    await open('browser')
+    await page.getByRole('tab', { name: '문장', exact: true }).click()
+    await playBtn().click()
+    expect(await page.getByRole('tab', { name: '문장', exact: true }).getAttribute('aria-selected')).toBe('true')
+    expect(await page.locator('button[aria-label="일시정지"]:visible').count()).toBe(1)
+  })
+
+  it('shows queue position rather than the chapter sentence ID', async () => {
+    await open('browser')
+    await page.evaluate(() => (window as unknown as { __setTts: (p: object) => void }).__setTts({ currentSentenceIdx: 89, currentQueueIdx: 12, totalSentences: 37, state: 'playing' }))
+    expect(await page.locator('[data-player-position]:visible').innerText()).toBe('13/37')
   })
 
   for (const width of [1280, 1440]) {

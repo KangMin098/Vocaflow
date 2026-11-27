@@ -21,6 +21,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The illustrated reader owns its book tools; keep the global way out compact. */
+body:has([data-illustrated-book]) [data-app-nav-row] {
+  height: 48px;
+  max-width: 1200px;
+  padding-inline: 16px;
+}
+body:has([data-illustrated-book]) [data-compass-ribbon] {
+  display: none;
+}
+
 /* ══════════════════════════════════════════════════════════════
    App-specific tokens (v6) — 학습 도메인 전용
    SSoT 패키지에는 두지 않는 앱 레벨 확장 토큰.
