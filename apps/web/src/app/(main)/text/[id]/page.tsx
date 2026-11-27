@@ -636,6 +636,7 @@ export default function WorkspacePage({ params }: PageProps) {
     <ReadingUniverse
       paragraphs={readingParagraphs}
       illustrations={illustratedPage ? null : ctx.illustrations}
+      sceneMotionOff={searchParams.get('sceneMotion') === 'off'}
       showDropCap={!illustratedPage}
       compactPage={Boolean(illustratedPage)}
       isFocusMode={isFocusMode}

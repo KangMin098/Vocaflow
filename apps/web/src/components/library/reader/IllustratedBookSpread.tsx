@@ -2,10 +2,12 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Eye, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { illustratedPageHref, illustratedSceneFocusBox, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPage } from '@/lib/reader/illustrated-pages'
 import styles from './IllustratedBookSpread.module.css'
+import { IllustrationMotion } from './IllustrationMotion'
+import { SCARLET_LAB_MOTION } from '@/lib/reader/scene-motion'
 
 const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:text-[var(--p)]'
 
@@ -42,10 +44,9 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect,
   )
 }
 
-function SceneFocus({ page, motionOff, fit }: { page: IllustratedPage; motionOff: boolean; fit: 'cover' | 'contain' }) {
+function SceneFocus({ page, motionOff, fit, imageRef }: { page: IllustratedPage; motionOff: boolean; fit: 'cover' | 'contain'; imageRef: React.RefObject<HTMLImageElement> }) {
   const root = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<ReturnType<typeof illustratedSceneFocusBox>>(null)
-  const [reveal, setReveal] = useState({ count: 0, animate: false })
   useEffect(() => {
     const element = root.current
     if (!element) return
@@ -53,35 +54,14 @@ function SceneFocus({ page, motionOff, fit }: { page: IllustratedPage; motionOff
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(element)
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const settle = () => {
-      if (reducedMotion.matches) setReveal(previous => previous.animate ? { ...previous, animate: false } : previous)
-    }
-    reducedMotion.addEventListener('change', settle)
     return () => {
       observer.disconnect()
-      reducedMotion.removeEventListener('change', settle)
     }
   }, [page, fit])
   return (
-    <div ref={root} className={`pointer-events-none absolute inset-0 ${reveal.animate && !motionOff ? styles.reveal : ''}`} data-scene-focus>
-      {reveal.count > 0 && box && <span key={reveal.count} aria-hidden="true" data-scene-cue
-        style={box} className={styles.cue}>
-        <span className={styles.halo} />
-        <span className={styles.glass}>
-          {Array.from({ length: 7 }, (_, index) => <span key={index} data-scene-glint className={styles.glint} />)}
-        </span>
-      </span>}
-      <div className="absolute left-3 right-3 top-3 flex flex-wrap items-start gap-2">
-        <button type="button" aria-label={reveal.count > 0 ? '시험관 다시 보기' : '시험관 보기'}
-          onClick={event => setReveal(previous => ({ count: previous.count + 1,
-          animate: event.detail > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches }))}
-          className="pointer-events-auto inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-[var(--bd)] bg-[var(--reading-bg)] px-3 py-1 text-xs font-semibold text-[var(--t1)] shadow-[var(--sh-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
-          {reveal.count > 0 ? <RotateCcw size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
-          <span className="break-keep leading-4">{reveal.count > 0 ? '시험관 다시 보기' : '시험관 보기'}</span>
-        </button>
-      </div>
-      <span role="status" className="sr-only">{reveal.count > 0 ? '홈스가 손에 든 시험관을 그림에서 강조했어요.' : ''}</span>
+    <div ref={root} className="pointer-events-none absolute inset-0" data-scene-focus>
+      <IllustrationMotion imageRef={imageRef} spec={SCARLET_LAB_MOTION} fit={fit} position={fit === 'contain' ? 'center' : page.imagePosition} motionOff={motionOff}
+        stillCue={box && <span aria-hidden="true" data-scene-cue style={box} className={styles.cue}><span className={styles.halo} /><span className={styles.glass} /></span>} />
     </div>
   )
 }
@@ -93,6 +73,7 @@ export function IllustratedBookSpread({ page, children, fullscreen = false, onFi
   onFindScene: () => void
   sceneMotionOff?: boolean
 }) {
+  const imageRef = useRef<HTMLImageElement>(null)
   return (
     <div data-illustrated-book className={fullscreen ? `${styles.fullscreen} min-h-0 min-w-0 flex-1 p-2 lg:px-4` : 'mx-auto max-w-[1200px] px-4 pb-8 md:px-6'}>
       <div className={`${styles.spread} mx-auto grid w-full max-w-[1200px] overflow-hidden rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--t1)_14%,transparent)] bg-[var(--reading-bg)] ${
@@ -101,11 +82,11 @@ export function IllustratedBookSpread({ page, children, fullscreen = false, onFi
         <figure className={`relative m-0 overflow-hidden bg-[var(--bg2)] ${fullscreen ? 'min-h-0' : 'aspect-[2/3] lg:aspect-auto lg:min-h-0'}`}>
           {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
+          <img ref={imageRef} src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
             sizes={fullscreen ? '(min-width: 1280px) 545px, (min-width: 1024px) 45vw, 50vw' : '(min-width: 1200px) 576px, (min-width: 1024px) calc(50vw - 24px), calc(100vw - 32px)'}
             alt={page.alt} width={480} height={720} style={{ objectPosition: fullscreen ? 'center' : page.imagePosition }}
             className={`absolute inset-0 size-full ${fullscreen ? 'object-contain' : 'object-cover'}`} />
-          {page.sceneFocus && <SceneFocus key={page.imageBase} page={page} motionOff={sceneMotionOff} fit={fullscreen ? 'contain' : 'cover'} />}
+          {page.sceneFocus && <SceneFocus key={page.imageBase} imageRef={imageRef} page={page} motionOff={sceneMotionOff} fit={fullscreen ? 'contain' : 'cover'} />}
         </figure>
         <div key={page.number} role="region" aria-label="삽화 본문" tabIndex={0} data-reader-text-scroll data-illustration={page.number}
           className={`min-h-0 min-w-0 overscroll-y-contain border-[color-mix(in_srgb,var(--t1)_14%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] ${fullscreen ? 'overflow-y-auto border-l shadow-[inset_10px_0_20px_-20px_rgba(0,0,0,0.4)]' : 'border-t lg:overflow-y-auto lg:border-l lg:border-t-0'}`}>

@@ -11,6 +11,8 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { ZoomableImage } from '@/components/ui/ZoomableImage'
 import { publicSourceHref } from '@/lib/reader/public-source-href'
 import { scrollReaderSentence } from '@/lib/reader/scroll-sentence'
+import { motionForArtwork, validMotionSpec, type ReaderIllustration } from '@/lib/reader/scene-motion'
+import { MotionIllustrationFrame } from '@/components/library/reader/MotionIllustrationFrame'
 
 import { LOOKUP_TOKEN_SOURCE, ReaderWordPicker, collectLookupSurfaces } from './ReaderWordPicker'
 
@@ -64,7 +66,8 @@ interface ChapterMeta {
 interface ReadingUniverseProps {
   paragraphs: ParagraphData[]
   /** v06.53 — 그림책 페이지별 삽화 (StoryWeaver 등). idx = 문단 인덱스, 해당 문단 위에 렌더. */
-  illustrations?: Array<{ idx: number; url: string; alt?: string }> | null
+  illustrations?: ReaderIllustration[] | null
+  sceneMotionOff?: boolean
   isFocusMode: boolean
   /** illustrationUrl — 그림책 단어면 그 페이지 삽화 url (Dual Coding 시각 단서) */
   onWordHover: (word: Word, anchorRect: DOMRect, illustrationUrl?: string) => void
@@ -129,6 +132,7 @@ function renderLookupTokens(text: string): React.ReactNode[] {
 export function ReadingUniverse({
   paragraphs,
   illustrations,
+  sceneMotionOff = false,
   showDropCap = true,
   compactPage = false,
   isFocusMode,
@@ -235,10 +239,11 @@ export function ReadingUniverse({
   }
 
   // v06.53 — 그림책 삽화 idx→url 맵 (해당 문단 위에 렌더). StoryWeaver 등.
-  const illusByIdx = new Map<number, { url: string; alt?: string }>()
+  const illusByIdx = new Map<number, Omit<ReaderIllustration, 'idx'>>()
   for (const it of illustrations ?? []) {
     if (it && typeof it.idx === 'number' && typeof it.url === 'string') {
-      illusByIdx.set(it.idx, { url: it.url, ...(it.alt ? { alt: it.alt } : {}) })
+      const motion = it.motion === undefined ? motionForArtwork(it.url) : validMotionSpec(it.motion) ? it.motion : undefined
+      illusByIdx.set(it.idx, { url: it.url, ...(it.alt ? { alt: it.alt } : {}), ...(motion ? { motion } : {}) })
     }
   }
 
@@ -297,6 +302,7 @@ export function ReadingUniverse({
       >
         {paragraphs.map((p, pIdx) => {
           const illus = illusByIdx.get(pIdx)
+          const illustration = illus && <ZoomableImage src={illus.url} alt={illus.alt ?? ''} className="mx-auto block h-auto w-full max-w-[560px] object-contain" />
           return (
           <Fragment key={p.id}>
           {illus && (
@@ -305,11 +311,7 @@ export function ReadingUniverse({
                 isFocusMode ? 'opacity-40' : 'opacity-100'
               }`}
             >
-              <ZoomableImage
-                src={illus.url}
-                alt={illus.alt ?? ''}
-                className="mx-auto block h-auto w-full max-w-[560px] object-contain"
-              />
+              {illus.motion ? <MotionIllustrationFrame spec={illus.motion} motionOff={sceneMotionOff}>{illustration}</MotionIllustrationFrame> : illustration}
             </figure>
           )}
           <p

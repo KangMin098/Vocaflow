@@ -39,6 +39,7 @@ import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
 import { resolveScarletIllustratedPages, SCARLET_BOOK_ID } from '@/lib/reader/illustrated-pages'
 import { collectLookupSurfaces } from '../ReaderWordPicker'
 import type { Word } from '@/types/library'
+import { TREASURE_SEA_MOTION, type IllustrationMotionSpec } from '@/lib/reader/scene-motion'
 
 const tracked = { id: 'w1', text: 'lantern', meaning: '', pronunciation: '', pos: 'noun', status: 'new', exampleSentence: '' } as Word
 const ctx = (paragraphs: TextContentData['paragraphs']): TextContentData => ({
@@ -86,6 +87,25 @@ describe('Reader 페이지 — 키보드 낱말 고르기 배선', () => {
 })
 
 describe('Reader workspace — illustrated pages', () => {
+  it('ordinary illustrated books consume reviewed motion metadata through the same renderer', () => {
+    const html = render([{ id: 0, sentences: [{ id: 88, parts: [{ text: 'The waves moved across the sea.' }] }] }], {
+      illustrations: [{ idx: 0, url: '/reader-fixture/sea.webp', alt: 'Sea illustration', motion: TREASURE_SEA_MOTION }],
+    })
+    expect(html).toContain('data-illustration-motion="treasure-sea"')
+    expect(html).toContain('aria-label="물결 보기"')
+    expect(html).toContain('Sea illustration 확대')
+    expect(html).toContain('data-motion-playing="false"')
+    expect(db.writes).toEqual([])
+  })
+
+  it('invalid motion metadata preserves the static image and zoom without an animation control', () => {
+    const html = render([{ id: 0, sentences: [{ id: 88, parts: [{ text: 'The sea was still.' }] }] }], {
+      illustrations: [{ idx: 0, url: '/images/catalog-artwork/treasure-island-20261111.webp', alt: 'Static illustration', motion: { id: 'broken' } as IllustrationMotionSpec }],
+    })
+    expect(html).not.toContain('data-illustration-motion')
+    expect(html).toContain('Static illustration 확대')
+    expect(db.writes).toEqual([])
+  })
   it('keeps the motion comparison identical and limits the observation button to Scarlet 16', () => {
     const paragraphs = buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets)
     const illustratedPages = resolveScarletIllustratedPages(scarlet.content, scarlet.content_hash, paragraphs)
@@ -93,7 +113,7 @@ describe('Reader workspace — illustrated pages', () => {
       for (const page of illustratedPages) {
         location.query = `mode=read&illustration=${page.number}`
         const normal = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })
-        expect(normal.includes('시험관 보기')).toBe(page.number === 16)
+        expect(normal.includes('실험실 보기')).toBe(page.number === 16)
         expect(normal).not.toContain('홈스는 뭘 찾았을까?')
         expect(normal).not.toContain('data-scene-source')
         expect(normal).not.toContain('data-scene-quote')
