@@ -4,6 +4,7 @@
 import { adminTextInk } from '@/lib/admin/text-ink'
 
 import { AdminScreenHelp } from '@/components/admin/AdminScreenHelp'
+import { BookIllustrationProduction } from '@/components/admin/curation/BookIllustrationProduction'
 import { adminCurationReturn } from '@/lib/admin/curation-view'
 import { BookContentReader } from '@/components/library/reader/BookContentReader'
 import {
@@ -14,6 +15,7 @@ import {
   type BookStatus,
 } from '@/lib/library/admin-queries'
 import type { ChapterListItem } from '@/lib/library/reader-queries'
+import { illustrationEligibility, type IllustrationBook } from '@/lib/library/illustration-production'
 import { createClient } from '@/lib/supabase/client'
 import { AlertCircle, Archive, ArrowLeft, Ban, CheckCircle2, Loader2, RefreshCw } from 'lucide-react'
 import Link from 'next/link'
@@ -33,6 +35,7 @@ interface Props {
   /** v06.34 — chapter list 옆 원본 소스 외부링크 */
   source?: string | null
   sourceId?: string | null
+  illustrationBook?: IllustrationBook
   returnTo?: string
 }
 
@@ -48,6 +51,7 @@ export function AdminReviewClient({
   chapters,
   source,
   sourceId,
+  illustrationBook,
   returnTo,
 }: Props) {
   const router = useRouter()
@@ -57,6 +61,7 @@ export function AdminReviewClient({
   const statusInfo = classifyStatus(status as BookStatus)
   const publishGate = computePublishGate(status, copyrightSafeInKr)
   const returnHref = adminCurationReturn(returnTo)
+  const illustrationReason = illustrationBook ? illustrationEligibility(illustrationBook) : null
 
   async function runAction(label: string, fn: () => Promise<void>) {
     setPending(label)
@@ -104,6 +109,9 @@ export function AdminReviewClient({
             pending={pending === 'publish'}
             onPublish={() => runAction('publish', () => forcePublishBook(createClient(), bookId))}
           />
+          {illustrationBook && !illustrationReason && chapters.length > 0 && (
+            <a href="#illustration-production" className="inline-flex min-h-11 items-center rounded-[var(--r-sm)] border border-[var(--bd)] px-3 text-xs font-semibold text-[var(--t1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">삽화 제작으로 이동</a>
+          )}
         </div>
       </div>
 
@@ -121,6 +129,9 @@ export function AdminReviewClient({
         mode="admin-review"
         source={source}
         sourceId={sourceId}
+        renderAdminChapterTools={illustrationBook && !illustrationReason ? (chapter) => (
+          <BookIllustrationProduction key={`${illustrationBook.id}:${chapter.chapter_idx}:${chapter.content_hash}`} book={illustrationBook} chapter={chapter} />
+        ) : undefined}
         footerSlot={
           <div className="flex flex-wrap items-center justify-between gap-3">
             {error ? (
@@ -156,6 +167,7 @@ export function AdminReviewClient({
           </div>
         }
       />
+      {illustrationReason && <p className="break-keep text-xs text-[var(--t2)]">{illustrationReason}</p>}
     </>
   )
 }

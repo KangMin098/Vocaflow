@@ -39,7 +39,7 @@ export default async function AdminPreviewPage({ params, searchParams }: PagePro
   const { data: book, error } = await client
     .from('library_books')
     .select(
-      'id, title, author, cefr_level, cefr_confidence, word_count, chapter_count, status, copyright_safe_in_kr, book_v_level, source, source_id, librivox_audio, illustrations, cover_image_url, source_url'
+      'id, title, author, cefr_level, cefr_confidence, word_count, chapter_count, status, copyright_safe_in_kr, book_v_level, source, source_id, librivox_audio, illustrations, cover_image_url, source_url, language, license, is_picture_book, category_tags, curation_metadata'
     )
     .eq('id', params.bookId)
     .maybeSingle()
@@ -64,6 +64,11 @@ export default async function AdminPreviewPage({ params, searchParams }: PagePro
     illustrations: BookIllustration[] | null
     cover_image_url: string | null
     source_url: string | null
+    language: string | null
+    license: string | null
+    is_picture_book: boolean
+    category_tags: string[] | null
+    curation_metadata: { genre_norm?: unknown } | null
     librivox_audio: {
       mode?: string | null
       mapped_chapters?: number | null
@@ -140,6 +145,21 @@ export default async function AdminPreviewPage({ params, searchParams }: PagePro
         chapters={chapters}
         source={b.source}
         sourceId={b.source_id}
+        illustrationBook={{
+          id: b.id,
+          title: b.title,
+          status: b.status,
+          copyrightSafe: b.copyright_safe_in_kr,
+          license: b.license,
+          source: b.source,
+          sourceId: b.source_id,
+          sourceUrl: b.source_url,
+          pictureBook: b.is_picture_book === true,
+          language: b.language,
+          level: b.book_v_level,
+          genre: typeof b.curation_metadata?.genre_norm === 'string' ? b.curation_metadata.genre_norm : null,
+          tags: b.category_tags,
+        }}
         returnTo={adminCurationReturn(searchParams?.returnTo)}
       />
 

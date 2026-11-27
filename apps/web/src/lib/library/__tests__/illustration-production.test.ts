@@ -1,0 +1,160 @@
+// apps/web/src/lib/library/__tests__/illustration-production.test.ts
+import { describe, expect, it } from 'vitest'
+import {
+  blankIllustrationCheckpoint,
+  createIllustrationBatch,
+  illustrationEligibility,
+  illustrationPageKey,
+  illustrationProfile,
+  parseIllustrationCheckpoint,
+  printedIllustrationPage,
+  saveIllustrationCharacter,
+  savePrintedIllustrationPage,
+  savedPrintedIllustrationPages,
+  typesetIllustrationPages,
+  type IllustrationBook,
+} from '../illustration-production'
+import type { ChapterContent } from '../reader-queries'
+
+const book: IllustrationBook = {
+  id: 'scarlet',
+  title: 'A Study in Scarlet',
+  status: 'published',
+  copyrightSafe: true,
+  license: 'PD-US',
+  source: 'standard_ebooks',
+  sourceId: 'scarlet',
+  sourceUrl: null,
+  pictureBook: false,
+  language: 'en',
+  level: 8,
+  genre: '추리',
+  tags: ['detective'],
+}
+const cast = { id: 'watson', name: '왓슨', traits: '긴 얼굴, 콧수염', wardrobe: '1장 갈색 코트와 크라바트', reference: 'assets/cast/watson.webp' }
+const block = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${prefix}${i}`).join(' ') + '.'
+function chapterFrom(parts: string[]): ChapterContent {
+  let next = 0
+  return {
+    chapter_idx: 1,
+    chapter_title: 'An introduction',
+    content: parts.join('\n\n'),
+    word_count: 0,
+    content_hash: 'a'.repeat(64),
+    paragraph_offsets: parts.map((part) => {
+      const offset = next
+      next += part.length + 2
+      return offset
+    }),
+    sentence_offsets: [],
+  }
+}
+const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
+
+describe('도서 삽화 제작', () => {
+  it('발행·검토 대기 영어 도서를 받되 동화·우화·그림책과 권리 미확인을 제외한다', () => {
+    expect(illustrationEligibility(book)).toBeNull()
+    expect(illustrationEligibility({ ...book, status: 'ready' })).toBeNull()
+    for (const changes of [
+      { pictureBook: true },
+      { source: 'storyweaver' },
+      { genre: '환상 동화' },
+      { tags: ['fable'] },
+      { genre: '우화' },
+      { tags: ['fairy-tale'] },
+    ]) expect(illustrationEligibility({ ...book, ...changes })).toContain('제외')
+    expect(illustrationEligibility({ ...book, copyrightSafe: false })).toContain('권리')
+    expect(illustrationEligibility({ ...book, level: null })).toContain('V-Level')
+    expect(illustrationEligibility({ ...book, license: null })).toContain('권리')
+    expect(illustrationEligibility({ ...book, status: 'archived' })).toContain('권리')
+  })
+
+  it('수준별 목표량과 장르별 삽화 방식이 독립적으로 적용된다', () => {
+    expect([3, 5, 8, 9].map((level) => illustrationProfile(level, '수필').target)).toEqual([220, 380, 580, 630])
+    expect(illustrationProfile(8, '추리').diagram).toBe(false)
+    expect(illustrationProfile(8, '사회학 교과서')).toMatchObject({ target: 580, diagram: true })
+    expect(illustrationProfile(8, '운문').preserveLines).toBe(true)
+  })
+
+  it('인쇄 쪽을 수준 기준으로 줄이지 않고 원문 구간을 그대로 돌려준다', () => {
+    const body = `Opening phrase ${block('word', 700)} final printed phrase.`
+    const chapter = chapterFrom(['An earlier paragraph.', body, 'And the following page.'])
+    const page = printedIllustrationPage(chapter, '1891 · 14쪽', 'Opening phrase', 'final printed phrase.')
+    expect(page.text).toBe(body)
+    expect(page.words).toBeGreaterThan(illustrationProfile(8, '추리').max)
+    expect(chapter.content.slice(page.start, page.end)).toBe(body)
+  })
+
+  it('겹치는 앵커·원문에 없는 앵커·붙임표나 아포스트로피 안의 경계를 거절한다', () => {
+    const chapter = chapterFrom(["He wasn't crossing the well-lit courtyard. Closing phrase. Closing phrase."])
+    expect(() => printedIllustrationPage(chapter, '3쪽', 'was not crossing', 'Closing phrase.')).toThrow('한 번씩')
+    expect(() => printedIllustrationPage(chapter, '3쪽', 'crossing the', 'Closing phrase.')).toThrow('한 번씩')
+    expect(() => printedIllustrationPage(chapter, '3쪽', 'lit courtyard', 'lit courtyard.')).toThrow('잘리지')
+    expect(() => printedIllustrationPage(chapter, '3쪽', "t crossing", 'well-lit courtyard.')).toThrow('잘리지')
+  })
+
+  it('조판은 장 표식만 빼고 문단·문장 경계에서 이어지며 원문 낱말을 잃지 않는다', () => {
+    const first = block('a', 300)
+    const second = block('b', 287)
+    const third = block('c', 525)
+    const fourth = block('d', 242)
+    const marker = 'CHAPTER 1. Original\u001ehttps://example.org/book'
+    const chapter = chapterFrom([marker, first, second, third + ' ' + fourth])
+    chapter.sentence_offsets = [chapter.content.indexOf(fourth)]
+    const pages = typesetIllustrationPages(chapter, illustrationProfile(8, '추리'))
+    expect(pages.map((page) => page.words)).toEqual([587, 525, 242])
+    expect(normalized(pages.map((page) => page.text).join(' '))).toBe(normalized([first, second, third, fourth].join(' ')))
+    expect(pages.every((page) => page.text === chapter.content.slice(page.start, page.end))).toBe(true)
+  })
+
+  it('운문은 문장 수가 많아도 한 연을 자르지 않는다', () => {
+    const body = block('verse', 400) + '\n' + block('verseEnd', 300)
+    const chapter = chapterFrom([body])
+    chapter.sentence_offsets = [body.indexOf('\n') + 1]
+    expect(typesetIllustrationPages(chapter, illustrationProfile(8, '운문'))).toMatchObject([{ text: body, words: 700 }])
+  })
+
+  it('인쇄 쪽은 다른 버전에서 복원하지 않고 한 판 안의 겹치는 쪽을 거절한다', () => {
+    const chapter = chapterFrom(['Opening phrase continues along the corridor. Closing phrase after the corridor.'])
+    const page = printedIllustrationPage(chapter, '14쪽', 'Opening phrase', 'along the corridor.')
+    const saved = savePrintedIllustrationPage(blankIllustrationCheckpoint(book.id), chapter, page)
+    expect(savedPrintedIllustrationPages(saved, chapter)).toEqual([page])
+    expect(savedPrintedIllustrationPages(saved, { ...chapter, content_hash: 'b'.repeat(64) })).toEqual([])
+    expect(() => savePrintedIllustrationPage(saved, chapter, { ...page, label: '15쪽' })).toThrow('겹칩니다')
+  })
+
+  it('작업 기록은 도서에 묶이고 기준 경로와 필요한 필드만 복원한다', () => {
+    const saved = saveIllustrationCharacter(blankIllustrationCheckpoint(book.id), cast)
+    const json = JSON.stringify({ ...saved, cast: [{ ...cast, sourceText: 'discard this' }] })
+    expect(parseIllustrationCheckpoint(json, book.id)).toEqual(saved)
+    expect(() => parseIllustrationCheckpoint(json, 'different')).toThrow('일치하지 않습니다')
+    expect(() => saveIllustrationCharacter(saved, { ...cast, reference: '../.env.local.png' })).toThrow('경로')
+    expect(saveIllustrationCharacter(saved, cast)).toBe(saved)
+    expect(saveIllustrationCharacter(saved, { ...cast, wardrobe: '2장 긴 코트' }).castVersion).toBe(saved.castVersion + 1)
+  })
+
+  it('완료 쪽은 건너뛰고 원문·인물 기준이 바뀌면 다시 작업 대상으로 둔다', () => {
+    const chapter = chapterFrom(['The first page finishes here.', 'The next page finishes here.'])
+    const first = printedIllustrationPage(chapter, '1쪽', 'The first page', 'first page finishes here.')
+    const next = printedIllustrationPage(chapter, '2쪽', 'The next page', 'next page finishes here.')
+    const saved = saveIllustrationCharacter(blankIllustrationCheckpoint(book.id), cast)
+    const reviewed = { ...saved, reviewed: [{ key: illustrationPageKey(chapter, first, saved.castVersion), asset: 'assets/first.webp' }] }
+    const batch = createIllustrationBatch(book, chapter, [first, next], reviewed, false)
+    expect(batch.cast).toEqual([cast])
+    expect(batch.jobs).toMatchObject([{ page: '2쪽', sourceText: next.text }])
+    expect(batch.layout).toEqual({ left: 'full-page-illustration', right: 'unchanged-source-text' })
+    const revised = saveIllustrationCharacter(reviewed, { ...cast, wardrobe: '새로운 복장' })
+    expect(createIllustrationBatch(book, chapter, [first], revised, false).jobs).toHaveLength(1)
+    expect(createIllustrationBatch(book, { ...chapter, content_hash: 'b'.repeat(64) }, [first], reviewed, false).jobs).toHaveLength(1)
+  })
+
+  it('내보내기는 최대 6쪽이며 참조가 필요한 소설에서 기준 없는 실행을 막는다', () => {
+    const chapter = chapterFrom(['Opening words followed by closing words.'])
+    const page = printedIllustrationPage(chapter, '1쪽', 'Opening words', 'closing words.')
+    const empty = blankIllustrationCheckpoint(book.id)
+    expect(() => createIllustrationBatch(book, chapter, [page], empty, false)).toThrow('반복 인물')
+    expect(() => createIllustrationBatch(book, chapter, Array.from({ length: 7 }, () => page), empty, true)).toThrow('1–6')
+    expect(createIllustrationBatch({ ...book, genre: '교과서' }, chapter, [page], empty, false).output.tool).toBe('SVG')
+    expect(() => createIllustrationBatch({ ...book, genre: '동화' }, chapter, [page], empty, true)).toThrow('제외')
+  })
+})

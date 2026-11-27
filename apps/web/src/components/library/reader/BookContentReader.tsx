@@ -60,6 +60,7 @@ interface BookContentReaderProps {
   mode: ReaderMode
   /** 좌측 상단 footer slot — 모드별 액션 영역 (admin: 액션 버튼, user: enroll CTA) */
   footerSlot?: React.ReactNode
+  renderAdminChapterTools?: (content: ChapterContent) => React.ReactNode
   /** v06.34 — admin 모드에서 chapter list 옆에 원본 소스 외부링크 표시 */
   source?: string | null
   sourceId?: string | null
@@ -106,6 +107,7 @@ export function BookContentReader({
   chapters,
   mode,
   footerSlot,
+  renderAdminChapterTools,
   source,
   sourceId,
   initialContent,
@@ -468,6 +470,8 @@ export function BookContentReader({
         </footer>
       )}
     </article>
+
+    {mode === 'admin-review' && !loading && !error && activeContent && renderAdminChapterTools?.(activeContent)}
 
     {lookup && (
       <WordLookupPopover

@@ -28,6 +28,7 @@ export interface ChapterContent {
   chapter_idx: number
   chapter_title: string | null
   content: string
+  content_hash?: string
   word_count: number
   paragraph_offsets: number[]
   sentence_offsets: number[]
@@ -270,6 +271,7 @@ export async function getChapterContent(
     chapter_idx: m.chapter_idx,
     chapter_title: m.chapter_title,
     content: (chunk as { content: string }).content,
+    content_hash: m.content_hash,
     word_count: m.word_count,
     paragraph_offsets: m.paragraph_offsets,
     sentence_offsets: m.sentence_offsets,
