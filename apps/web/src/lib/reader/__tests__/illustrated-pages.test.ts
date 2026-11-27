@@ -27,6 +27,15 @@ describe('Illustrated reader pages for A Study in Scarlet', () => {
     expect(box.top + box.height / 2).toBeCloseTo(y)
   })
 
+  it.each([
+    [576, 690, 247.52, 231.15], // full portrait with horizontal margins
+    [187, 700, 77.044, 303.7175], // full portrait with vertical margins
+  ])('places the fullscreen cue inside the uncropped image at %s × %s', (width, height, x, y) => {
+    const box = illustratedSceneFocusBox(pages[3]!, width, height, 'contain')!
+    expect(box.left + box.width / 2).toBeCloseTo(x)
+    expect(box.top + box.height / 2).toBeCloseTo(y)
+  })
+
   it('covers the entire first chapter across six print pages with the original sentence IDs', () => {
     expect(pages.map((page) => page.number)).toEqual([13, 14, 15, 16, 17, 18])
     const sourceSpans = [[222, 2109], [2110, 5015], [5016, 7900], [7902, 10818], [10819, 13688], [13689, 15553]] as const

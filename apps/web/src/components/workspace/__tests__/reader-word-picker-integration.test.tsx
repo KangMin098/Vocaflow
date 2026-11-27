@@ -115,6 +115,8 @@ describe('Reader workspace — illustrated pages', () => {
       })
       expect(html).toContain('data-reader-focus-header')
       expect(html).toContain('data-reader-text-scroll')
+      expect(html).toContain('object-contain')
+      expect(html).not.toContain('object-cover')
       expect(html).toContain('aria-label="전체 화면 종료"')
       expect(html).toContain('aria-label="타이포 설정"')
       expect(html).toContain('aria-label="오디오 플레이어"')

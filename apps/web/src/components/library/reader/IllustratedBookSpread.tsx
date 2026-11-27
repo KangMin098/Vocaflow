@@ -42,14 +42,14 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect,
   )
 }
 
-function SceneFocus({ page, motionOff }: { page: IllustratedPage; motionOff: boolean }) {
+function SceneFocus({ page, motionOff, fit }: { page: IllustratedPage; motionOff: boolean; fit: 'cover' | 'contain' }) {
   const root = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<ReturnType<typeof illustratedSceneFocusBox>>(null)
   const [reveal, setReveal] = useState({ count: 0, animate: false })
   useEffect(() => {
     const element = root.current
     if (!element) return
-    const measure = () => setBox(illustratedSceneFocusBox(page, element.clientWidth, element.clientHeight))
+    const measure = () => setBox(illustratedSceneFocusBox(page, element.clientWidth, element.clientHeight, fit))
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(element)
@@ -62,7 +62,7 @@ function SceneFocus({ page, motionOff }: { page: IllustratedPage; motionOff: boo
       observer.disconnect()
       reducedMotion.removeEventListener('change', settle)
     }
-  }, [page])
+  }, [page, fit])
   return (
     <div ref={root} className={`pointer-events-none absolute inset-0 ${reveal.animate && !motionOff ? styles.reveal : ''}`} data-scene-focus>
       {reveal.count > 0 && box && <span key={reveal.count} aria-hidden="true" data-scene-cue
@@ -103,9 +103,9 @@ export function IllustratedBookSpread({ page, children, fullscreen = false, onFi
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
             sizes={fullscreen ? '50vw' : '(min-width: 1200px) 576px, (min-width: 1024px) calc(50vw - 24px), calc(100vw - 32px)'}
-            alt={page.alt} width={480} height={720} style={{ objectPosition: page.imagePosition }}
-            className="absolute inset-0 size-full object-cover" />
-          {page.sceneFocus && <SceneFocus key={page.imageBase} page={page} motionOff={sceneMotionOff} />}
+            alt={page.alt} width={480} height={720} style={{ objectPosition: fullscreen ? 'center' : page.imagePosition }}
+            className={`absolute inset-0 size-full ${fullscreen ? 'object-contain' : 'object-cover'}`} />
+          {page.sceneFocus && <SceneFocus key={page.imageBase} page={page} motionOff={sceneMotionOff} fit={fullscreen ? 'contain' : 'cover'} />}
         </figure>
         <div key={page.number} role="region" aria-label="삽화 본문" tabIndex={0} data-reader-text-scroll data-illustration={page.number}
           className={`min-h-0 min-w-0 overscroll-y-contain border-[var(--bd)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] ${fullscreen ? 'overflow-y-auto border-l shadow-[inset_10px_0_20px_-20px_rgba(0,0,0,0.4)]' : 'border-t lg:overflow-y-auto lg:border-l lg:border-t-0'}`}>

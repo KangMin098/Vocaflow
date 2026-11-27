@@ -29,16 +29,16 @@ export interface IllustratedPage {
   lastSentence: { id: number; offset: number }
 }
 
-// The 480/720 variants share a 2:3 canvas. Match object-cover's crop and object-position.
-export function illustratedSceneFocusBox(page: IllustratedPage, width: number, height: number) {
+// The 480/720 variants share a 2:3 canvas. Match the image's fit and positioning.
+export function illustratedSceneFocusBox(page: IllustratedPage, width: number, height: number, fit: 'cover' | 'contain' = 'cover') {
   if (!page.sceneFocus || width <= 0 || height <= 0) return null
   const { x, y, radiusX, radiusY, positionY } = page.sceneFocus
-  const scale = Math.max(width / 480, height / 720)
+  const scale = (fit === 'contain' ? Math.min : Math.max)(width / 480, height / 720)
   const imageWidth = 480 * scale
   const imageHeight = 720 * scale
   return {
     left: (width - imageWidth) / 2 + imageWidth * (x - radiusX),
-    top: (height - imageHeight) * positionY + imageHeight * (y - radiusY),
+    top: (height - imageHeight) * (fit === 'contain' ? 0.5 : positionY) + imageHeight * (y - radiusY),
     width: imageWidth * radiusX * 2,
     height: imageHeight * radiusY * 2,
   }
