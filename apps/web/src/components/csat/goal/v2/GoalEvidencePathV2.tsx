@@ -1,0 +1,60 @@
+// apps/web/src/components/csat/goal/v2/GoalEvidencePathV2.tsx
+'use client'
+import { useEffect, useRef, useState } from 'react'
+import { track } from '@/lib/analytics/client'
+import type { GoalReachView } from '@/lib/csat/map/v5/compose'
+import type { GoalView } from '@/lib/csat/map/v5/load'
+import type { BankView } from '@/lib/csat/map/v5/bank-server'
+import type { CellId } from '@/lib/csat/map/v5/definition'
+import { STABLE_MIN_ITEMS, STABLE_RATE } from '@/lib/csat/map/v5/definition'
+import { parseCell, taskOf } from '@/lib/csat/map/v5/definition'
+import { statusOf } from '@/lib/csat/map/v5/cells'
+import { goalEvidenceOf, type EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'
+import { GoalEvidenceGraph } from './GoalEvidenceGraph'
+import { GoalHeroV2 } from './GoalHeroV2'
+import { nextStepOf } from '@/lib/csat/map/v5/next-step'
+import s from './goal-evidence.module.css'
+
+export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalReachView;goal:GoalView|null;bank:BankView|null;sheets?:EvidenceSheet[];onBook:(cell:CellId)=>void}){
+  const [selected,setSelected]=useState<CellId|null>(null)
+  const viewed=useRef(false)
+  useEffect(()=>{if(!viewed.current){viewed.current=true;track({name:'csat_path_chosen',props:{axis:'goal_workspace',need:'evidence',action:'open'}})}},[])
+  const m=goalEvidenceOf(view,goal,bank,sheets,selected)
+  const inputHref=view.stage==='need_goal'?'#goal-h':'#rec-h'
+  const target=m.targetCell
+  const open=()=>{if(target){if(m.route==='next')setSelected(target);onBook(target)}}
+  const ready=view.stage==='ready'&&m.focus!==null
+  const latest=m.matches?m.focusSheets.at(-1):null
+  const previous=m.matches&&m.focusSheets.length>1?m.focusSheets.at(-2):null
+  if(view.stage==='ready'&&view.reached.cellsMet&&view.reached.scoreMet===true)return <section className={s.board} data-testid="goal-evidence-path" data-route="reached"><GoalHeroV2 view={view} goal={goal} next={nextStepOf(view,bank?.week??null)}/><p>이번 자료에서 시험 등급과 기존 필수 능력 조건을 충족했어요. 추가 약점을 필수 과제로 다시 배정하지 않고, 다음 시험의 응답지로 유지되는지 확인해요.</p><a className={s.primary} href="#rec-h">다음 시험 응답지로 유지 확인</a></section>
+  return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} aria-labelledby="evidence-path-h">
+    <header className={s.header}><div><p className={s.eyebrow}>내 목표로 이어지는 학습 경로</p><h2 id="evidence-path-h">{view.current.score===null?'시험 점수 확인 전':`${view.current.score}점 · ${view.current.grade??'등급 확인 전'}${view.current.grade===null?'':'등급'}`} <span aria-hidden="true">→</span> {goal?.targetGrade?`목표 ${goal.targetGrade}등급`:'목표를 정해요'}</h2></div><p>{goal?.targetDate?`목표일 ${goal.targetDate}`:'목표 기간을 입력해요'}</p></header>
+    {ready&&<div className={s.picker}><p>근거를 볼 능력</p><div className={s.choices} aria-label="부족하거나 확인할 능력">{m.missing.map(c=><button type="button" key={c.id} aria-pressed={m.focus?.cell===c.id} onClick={()=>{setSelected(c.id);track({name:'csat_path_chosen',props:{axis:'goal_workspace',need:'evidence',action:'go'}})}}>{c.name} <span>{c.status.correct}/{c.status.n}{c.status.n===0?' · 자료 없음':''}</span></button>)}</div></div>}
+    <div className={`${s.graph} ${s.desktopGraph}`}><GoalEvidenceGraph key={`${view.asOf}-${m.focus?.cell}-${m.route}`} model={m} liveMotion/></div>
+    <div className={`${s.graph} ${s.mobileGraph}`}><GoalEvidenceGraph key={`${view.asOf}-${m.focus?.cell}-${m.route}`} model={m} compact liveMotion/></div>
+    <div className={s.columns}>
+      <section><h3>학습자 분석</h3><p>{view.basis==='kice3'?'고3·수능':view.basis==='g2'?'고2 학력평가':'고1 학력평가'} 기준 · {view.map.window.records}회 응답지</p>
+        {view.current.takenAt&&<p className={s.muted}>성적 기록 {view.current.takenAt.slice(0,10)}</p>}
+        {m.focus&&<p className={s.metric} data-testid="evidence-focus-count">{m.name} {m.focus.status.correct}/{m.focus.status.n}</p>}
+        {previous&&latest&&<p data-testid="evidence-recent">이전 {previous.correct}/{previous.n} → 최근 {latest.correct}/{latest.n}{latest.correct/latest.n>previous.correct/previous.n?' · 최근 기록은 개선됐어요.':' · 최근 기록도 함께 살펴요.'}</p>}
+        {!m.matches&&<p className={s.muted}>회차별 정오는 아직 연결하지 못했어요. 합계는 현재 지도 판정값이에요.</p>}
+        <details><summary>분석에 사용한 근거</summary><p>{view.map.window.from?`${view.map.window.from.slice(0,10)}부터 ${view.asOf.slice(0,10)}까지, ${view.map.window.rule==='exams'?'회차':'기간'} 기준 창을 사용했어요.`:'판정할 응답지가 없어요.'}</p>{m.focusSheets.map((r,i)=><p key={`${r.at}-${i}`}>{r.date} · {r.correct}/{r.n}</p>)}<p>안정은 {STABLE_MIN_ITEMS}문항 이상·정답 비율 {STABLE_RATE*100}% 이상이에요. 이미 본 문항은 빼고, 찍음·시간 초과는 정답으로 세지 않아요.</p></details>
+      </section>
+      <section><h3>나의 분석 결과</h3><p className={s.metric} data-testid="evidence-required">{ready?`필수 능력 안정 ${m.stable.length}/${m.required.length}`:'필수 능력 판정 대기'}</p><p>{ready?m.missing.length?`아직 안정이 아닌 필수 능력 ${m.missing.length}개`:'필수 능력 자료를 확인해요':'점수만으로 부족한 능력을 정하지 않아요. 기준·목표·응답지를 먼저 연결해요.'}</p>
+        {ready&&m.stable.length>0&&<details><summary>안정으로 확인한 능력</summary>{m.stable.map(id=>{const p=parseCell(id)!,st=statusOf(view.map,id);return <p key={id}>{taskOf(p.task).name} · 난도 {p.level} · {st.correct}/{st.n}</p>})}</details>}
+        <p><strong>{m.focus?.cell===m.priority?.cell?'이번에 먼저':'살펴보는 능력'} · {m.name??'입력부터 준비해요'}</strong></p>{m.focus&&<p>{m.focus.step}등급 준비 단계에서 먼저 볼 능력이에요. 같은 단계의 유형 평균 배점 {m.focus.pointsPerExam}점을 순서에 반영했어요.</p>}<details><summary>순서와 배점의 상세 근거</summary><p data-testid="evidence-priority-reason">{m.reason}</p></details>
+      </section>
+      <section><h3>나의 목표 경로</h3>
+        <p className={s.metric}>{m.route==='next'?`다음 · ${m.targetName??'필수 능력 확인'}`:m.book?.title??'추가 근거부터 확인해요'}</p>
+        {m.lesson&&<p>{m.lesson.unitNo}단원 {m.lesson.lessonNo}꼭지 · 실제 {m.lesson.items}문항</p>}
+        <p data-testid="evidence-reading-action">{m.waiting?'자료가 부족해 어떤 판단이 막혔는지 아직 정하지 않아요. 적격 응답지에서 답과 근거를 더 확인해요.':m.action}</p>
+        {ready&&m.book&&!m.waiting&&m.route!=='next'?<button className={s.primary} type="button" onClick={open} data-testid="evidence-book-open">이 판단을 연습할 교재·꼭지 확인</button>:m.route==='next'&&target?<button className={s.primary} type="button" onClick={open} data-testid="evidence-next-open">다음 약점의 근거·교재 확인</button>:<a className={s.primary} href={inputHref}>목표·응답지 준비</a>}
+        <p>{m.expectation}</p><details><summary>추천과 확인의 근거·한계</summary><p>어떤 선지 때문에 틀렸는지는 아직 확인 전이에요. 이 행동은 읽기 훈련의 제안이며 오답 원인 확정이 아니에요.</p>{m.offers.length>1&&<p>동등 후보 {m.offers.length}권 · 교재별 효과의 우열은 확인되지 않았어요.</p>}<p>교재 완료와 설명 열람은 연습 기록이에요. 독립 과제의 첫 답·근거, 다음 응답지의 유지, 목표 도달은 따로 확인해요.</p></details>
+      </section>
+    </div>
+    <footer className={s.next} data-testid="evidence-decision"><div><strong>{m.nextLabel}</strong><p>{m.check?`가중 응답지 점검 · ${m.fresh.n?`이번 주기 새 문항 ${m.fresh.correct}/${m.fresh.n}`:'새 응답지 없음'} · ${m.check.result.message}`:'다음 응답지가 들어오면 같은 능력을 다시 계산해요.'}</p></div>
+      {m.route==='adjust'?<a href="#chk-h">근거부터 짚는 방법으로 계획 검토</a>:m.route==='next'?<a href="#chk-h">가중 점검 결과 확인</a>:<a href="#rec-h" data-testid="evidence-add-sheet">다음 시험 응답지 입력·확인</a>}
+    </footer>
+    <p className={s.boundary}>최종 목표 조건 · 시험 등급 {view.reached.scoreMet===true?'충족':'아직 충족 전'} · 필수 능력 {view.reached.cellsMet?'충족':'아직 충족 전'}. 가중 점검 통과를 전체 시험 도달로 바꾸지 않아요.</p>
+  </section>
+}

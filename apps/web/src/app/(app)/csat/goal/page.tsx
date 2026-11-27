@@ -16,6 +16,7 @@ import { EXAM_KIND_LABEL, examKind, examYear } from '@/lib/csat/map/v5/input-onl
 import { basicsImpactOf, goalNow, loadGoalReachView } from '@/lib/csat/map/v5/server'
 import { railExams } from '@/lib/csat/rail-data'
 import { loadInsertTraining } from '@/lib/csat/map/v5/reading-training-server'
+import { evidenceSheetsOf } from '@/lib/csat/map/v5/goal-evidence'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
@@ -56,7 +57,7 @@ export default async function GoalReachPage() {
         <Link href="/csat" className="inline-flex min-h-[44px] items-center font-semibold text-[var(--t1)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">기출 홈</Link>에 그대로 있어요.
       </p></>}
 
-      <GoalReachScreen trainingUnavailable={trainingUnavailable} training={training} screenV2={screenV2} initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
+      <GoalReachScreen evidenceSheets={screenV2?evidenceSheetsOf(data.records,view):undefined} trainingUnavailable={trainingUnavailable} training={training} screenV2={screenV2} initial={view} goal={data.goal} sessions={data.sessions} scoreRecords={data.scoreRecords} exams={exams} hasPlan={data.plan !== null} checks={checks} basicsImpact={basicsImpactOf(data, now)} basis={data.basis} held={data.held} bank={bank} kice3Only={kice3Only()} />
       {screenV2 && <>{/* 두 지도를 둘 다 둔다(SWITCH_PLAN §5 #2 ㉠ · S45) — 이 화면이 어느 지도인지 한 줄. 이 페이지는 스위치가 켜졌을 때만 열린다 */}
       <p className="mx-auto max-w-5xl break-keep px-6 pt-6 text-sm text-[var(--t2)]" data-testid="goal-two-maps">
         이 화면은 밖에서 푼 시험의 응답지로 칸을 채우는 지도예요. 문항을 풀며 쌓는 학습 지도는{' '}

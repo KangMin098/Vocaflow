@@ -1,0 +1,263 @@
+{
+  "provenance": {
+    "base": "2d489bab7bf70bd7fc26272fd374593f952c9f25",
+    "source": "Previously approved kice3 registered-bank snapshot; metadata only, not a current live DB check"
+  },
+  "rows": [
+    {
+      "product": {
+        "id": "0393ee91-a932-4b88-8290-d7ec7b909a38",
+        "title": "고3 · 수능 중심 의미 — 주제 · 요지 2주 · 2권째(원장 토막)",
+        "basis": "kice3",
+        "map_task": "R3",
+        "item_types": [
+          "topic",
+          "main_point"
+        ],
+        "units": 2,
+        "lessons_per_unit": 4,
+        "items_per_lesson": 2,
+        "lesson_minutes": 8,
+        "passage_band": "in",
+        "passage_vl_avg": 3.237,
+        "edition": 1
+      },
+      "outline": [
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "22b15364-6ee1-49df-aade-2402086ffb1f",
+          "lesson_no": 2,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "29079874-d96c-440f-87d7-3097cdd7b792",
+          "lesson_no": 3,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "topic",
+          "lesson_id": "482041ef-3702-4019-a9e2-fe146040dd06",
+          "lesson_no": 4,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "topic",
+          "lesson_id": "8c099034-9245-408a-b597-50a142afaedd",
+          "lesson_no": 3,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "topic",
+          "lesson_id": "c76541b1-d0ac-4571-b7e2-22aaf9904051",
+          "lesson_no": 1,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "d2f3e27e-20d3-4508-a8b9-479962917fdb",
+          "lesson_no": 1,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "topic",
+          "lesson_id": "de981d26-dc81-400f-bdc7-17dbc854ff06",
+          "lesson_no": 2,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "e75bd418-0e73-4fef-972f-84004ea8f99e",
+          "lesson_no": 4,
+          "est_minutes": 8,
+          "item_count": 2
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "33f3c328-b243-4bbe-a059-902033e011b5",
+        "title": "고3 · 수능 중심 의미 — 필자의 주장 · 요지 2주(원장 구간)",
+        "basis": "kice3",
+        "map_task": "R3",
+        "item_types": [
+          "claim",
+          "main_point"
+        ],
+        "units": 2,
+        "lessons_per_unit": 4,
+        "items_per_lesson": 2,
+        "lesson_minutes": 8,
+        "passage_band": "in",
+        "passage_vl_avg": 3.028,
+        "edition": 1
+      },
+      "outline": [
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "04043c6c-60b7-49ff-a5ce-339233e9b1b9",
+          "lesson_no": 1,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "2255097c-5aeb-4d52-a7c8-534dee5a87e1",
+          "lesson_no": 3,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "63474d0f-d3da-4563-9f88-e0fa0a7a50e5",
+          "lesson_no": 2,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "claim",
+          "lesson_id": "71a5ef29-f900-4c12-b958-92cdc7f8a77f",
+          "lesson_no": 4,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "claim",
+          "lesson_id": "87ce0fd2-1a9b-4400-9fa5-d905137d59b0",
+          "lesson_no": 2,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "claim",
+          "lesson_id": "a189639f-a3d2-4e21-a9d5-a66322e559b3",
+          "lesson_no": 3,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "main_point",
+          "lesson_id": "a72c9cf6-b7a3-448d-94e6-91f2ab9f2078",
+          "lesson_no": 4,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "claim",
+          "lesson_id": "ecf6d654-0f49-457d-9fba-3cb7a487571c",
+          "lesson_no": 1,
+          "est_minutes": 8,
+          "item_count": 2
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "843d530b-f950-43f3-b4b2-1950e5a1acc8",
+        "title": "고3 · 수능 문맥 속 낱말 — 어휘 2주 · 2권째(원장 구간)",
+        "basis": "kice3",
+        "map_task": "V2",
+        "item_types": [
+          "vocab_choice",
+          "vocab_choice"
+        ],
+        "units": 2,
+        "lessons_per_unit": 4,
+        "items_per_lesson": 2,
+        "lesson_minutes": 8,
+        "passage_band": "in",
+        "passage_vl_avg": 3.615,
+        "edition": 1
+      },
+      "outline": [
+        {
+          "unit_no": 2,
+          "item_type": "vocab_choice",
+          "lesson_id": "1fbd5556-fef7-45a3-9f2b-bd55193566dd",
+          "lesson_no": 4,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "vocab_choice",
+          "lesson_id": "4c17f353-e94e-4ddf-b97f-155a27faeb88",
+          "lesson_no": 3,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "vocab_choice",
+          "lesson_id": "6a541b0d-05f9-4c0f-97db-8989fc34eb5e",
+          "lesson_no": 2,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "vocab_choice",
+          "lesson_id": "936ba362-4da8-4fcf-bd0a-af2caba4a9d2",
+          "lesson_no": 3,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "vocab_choice",
+          "lesson_id": "a4935e52-9283-4e17-a3e8-a5ac004a8351",
+          "lesson_no": 1,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "vocab_choice",
+          "lesson_id": "a9cd7ebe-4dba-4b45-b39f-50aaed907b86",
+          "lesson_no": 4,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 1,
+          "item_type": "vocab_choice",
+          "lesson_id": "c849642d-6408-45ff-a791-0cce7e6870cf",
+          "lesson_no": 1,
+          "est_minutes": 8,
+          "item_count": 2
+        },
+        {
+          "unit_no": 2,
+          "item_type": "vocab_choice",
+          "lesson_id": "de6e2d13-0e0a-4e37-806e-4de25125e737",
+          "lesson_no": 2,
+          "est_minutes": 8,
+          "item_count": 2
+        }
+      ]
+    }
+  ]
+}
