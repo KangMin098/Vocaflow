@@ -155,6 +155,10 @@ export default function WorkspacePage({ params }: PageProps) {
   const illustratedPage = readingMode && !visibleChapterAnchor
     ? ctx.illustratedPages?.find((page) => String(page.number) === illustrationParam)
     : undefined
+  const [illustrationClue, setIllustrationClue] = useState<{ textId: string; page: number } | null>(null)
+  const visibleIllustrationClue = illustrationClue?.textId === ctx.textId && illustrationClue.page === illustratedPage?.number
+    ? illustrationClue
+    : null
   const illustrationChapterTextId = ctx.libraryBookId === SCARLET_BOOK_ID && readingMode
     ? ctx.chapterIdx === SCARLET_ILLUSTRATED_CHAPTER
       ? ctx.illustratedPages?.length ? ctx.textId : undefined
@@ -166,15 +170,15 @@ export default function WorkspacePage({ params }: PageProps) {
   )
   // Explicit requests may revisit the same sentence. Keep Quiz's once-only anchor movement unchanged.
   useEffect(() => {
-    if (!visibleChapterAnchor) return
+    if (!visibleChapterAnchor && !visibleIllustrationClue) return
     const request = requestAnimationFrame(() => {
-      if (sourceContextRef.current !== visibleChapterAnchor.context) return
+      if (visibleChapterAnchor && sourceContextRef.current !== visibleChapterAnchor.context) return
       const target = sourceReaderRef.current?.querySelector<HTMLElement>('[data-evidence-anchor]')
       target?.scrollIntoView({ block: 'center' })
       target?.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(request)
-  }, [visibleChapterAnchor])
+  }, [visibleChapterAnchor, visibleIllustrationClue])
 
   // Chapter 내 학습 단어 카운트 (참고 풋터용)
   const wordsOnPage = useMemo(() => {
@@ -435,6 +439,7 @@ export default function WorkspacePage({ params }: PageProps) {
   useEffect(() => {
     if (previousIllustration.current === illustratedPage?.number) return
     previousIllustration.current = illustratedPage?.number
+    setIllustrationClue(null)
     stopTts()
     handleLookupClose()
     handleRecallClose()
@@ -642,8 +647,10 @@ export default function WorkspacePage({ params }: PageProps) {
       playingSentenceId={playingSentenceId}
       chapterMeta={illustratedPage ? { label: `Chapter 1 · ${illustratedPage.number}쪽` } : chapterMeta}
       articleSourceHref={ctx?.articleSourceHref ?? null}
-      anchorSentenceId={visibleChapterAnchor?.sentenceId ?? anchorSentenceId}
-      anchorAutoMove={visibleChapterAnchor ? false : anchorAutoMove}
+      anchorSentenceId={illustratedPage
+        ? visibleIllustrationClue ? illustratedPage.clueSentenceId : null
+        : visibleChapterAnchor?.sentenceId ?? anchorSentenceId}
+      anchorAutoMove={!illustratedPage && !visibleChapterAnchor && anchorAutoMove}
       onAnchorMoved={onAnchorMoved}
       onSupportTap={handleSupportTap}
       onWordLookup={handleWordLookup}
@@ -712,7 +719,13 @@ export default function WorkspacePage({ params }: PageProps) {
 
         {/* 작업 L — 라인아트: 스펙 있는 장만 펼침으로 감싼다(불러오는 동안은 본문 그대로). 끔이면 화면은 지금과 같다. */}
         {illustratedPage ? (
-          <IllustratedBookSpread page={illustratedPage} fullscreen={isFullscreen}>{universe}</IllustratedBookSpread>
+          <IllustratedBookSpread
+            page={illustratedPage}
+            fullscreen={isFullscreen}
+            onFindScene={() => setIllustrationClue({ textId: ctx.textId, page: illustratedPage.number })}
+          >
+            {universe}
+          </IllustratedBookSpread>
         ) : ctx.lineArt ? (
           <Suspense fallback={universe}>
             <LineArtSpread textId={text.id} sentenceId={playingSentenceId} playing={lineArtPlaying}>

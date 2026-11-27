@@ -9,6 +9,7 @@ import {
   illustrationAssetPath,
   illustrationPageKey,
   illustrationProfile,
+  illustrationTypesetLayout,
   ILLUSTRATION_BATCH_LIMIT,
   parseIllustrationCheckpoint,
   printedIllustrationPage,
@@ -16,7 +17,6 @@ import {
   saveIllustrationCharacter,
   savePrintedIllustrationPage,
   savedPrintedIllustrationPages,
-  typesetIllustrationPages,
   type IllustrationBook,
   type IllustrationCharacter,
   type IllustrationCheckpoint,
@@ -72,10 +72,10 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
   const [reviewAsset, setReviewAsset] = useState('')
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null)
 
-  const profile = useMemo(() => illustrationProfile(book.level!, book.genre!, book.tags ?? []), [book])
+  const typesetLayout = useMemo(() => basis === 'typeset' ? illustrationTypesetLayout(book, chapter, checkpoint) : null, [basis, book, chapter, checkpoint])
+  const profile = typesetLayout?.profile ?? illustrationProfile(book.level!, book.genre!, book.tags ?? [])
   const printPages = useMemo(() => savedPrintedIllustrationPages(checkpoint, chapter), [checkpoint, chapter])
-  const typesetPages = useMemo(() => basis === 'typeset' ? typesetIllustrationPages(chapter, profile) : [], [basis, chapter, profile])
-  const pages = basis === 'print' ? printPages : typesetPages
+  const pages = basis === 'print' ? printPages : typesetLayout?.pages ?? []
   const scope = `${chapter.content_hash}:${chapter.chapter_idx}:${basis}:${checkpoint.castVersion}`
   const reviewed = new Map(checkpoint.reviewed.map(({ key, asset }) => [key, asset]))
   const entries = pages.map((page) => ({ page, key: illustrationPageKey(chapter, page, checkpoint.castVersion) }))
@@ -204,6 +204,7 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
         <p className="break-keep text-[var(--t2)]">{basis === 'print'
           ? '판본의 처음·끝 구절로 쪽을 고정합니다.'
           : `${profile.label} · 목표 ${profile.target}단어 · 편집 범위 ${profile.min}–${profile.max}단어. 실제 글의 문단·문장이나 운문 단위를 우선합니다.`}</p>
+        {typesetLayout?.preserved && <p role="status" className="break-keep text-[var(--t2)]">이 원문 버전에서 검수한 쪽이 있어 이전 조판을 이어갑니다.</p>}
         {basis === 'print' && (
           <form onSubmit={addPrintPage} className="grid items-end gap-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
             {([{ field: 'label', label: '판본·쪽', hint: '1891 Ward, Lock · 14쪽', limit: 160 }, { field: 'first', label: '첫 원문 구절', hint: '본문에서 복사', limit: 400 }, { field: 'last', label: '끝 원문 구절', hint: '본문에서 복사', limit: 400 }] as const).map(({ field, label, hint, limit }) => (

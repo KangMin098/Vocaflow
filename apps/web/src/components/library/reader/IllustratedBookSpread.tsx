@@ -1,7 +1,7 @@
 // apps/web/src/components/library/reader/IllustratedBookSpread.tsx
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { illustratedPageHref, type IllustratedPage } from '@/lib/reader/illustrated-pages'
+import { illustratedPageHref, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPage } from '@/lib/reader/illustrated-pages'
 
 const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:text-[var(--p)]'
 
@@ -27,7 +27,7 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect 
         </Link>
       ))}
       {pages.length === 0 && (
-        <Link href={illustratedPageHref(textId, 14, mode)} prefetch={false} className={linkClass}>
+        <Link href={illustratedPageHref(textId, SCARLET_FIRST_ILLUSTRATED_PAGE, mode)} prefetch={false} className={linkClass}>
           1장 삽화 보기
         </Link>
       )}
@@ -35,7 +35,12 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect 
   )
 }
 
-export function IllustratedBookSpread({ page, children, fullscreen = false }: { page: IllustratedPage; children: ReactNode; fullscreen?: boolean }) {
+export function IllustratedBookSpread({ page, children, fullscreen = false, onFindScene }: {
+  page: IllustratedPage
+  children: ReactNode
+  fullscreen?: boolean
+  onFindScene: () => void
+}) {
   return (
     <div className="mx-auto max-w-[1200px] px-4 pb-8 md:px-6">
       <div className={`grid overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--reading-bg)] lg:grid-cols-2 ${
@@ -51,6 +56,12 @@ export function IllustratedBookSpread({ page, children, fullscreen = false }: { 
         </figure>
         <div key={page.number} role="region" aria-label={`${page.number}쪽 본문`} tabIndex={0}
           className="min-w-0 border-t border-[var(--bd)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] lg:min-h-0 lg:overflow-y-auto lg:border-l lg:border-t-0">
+          <div className="px-6 pt-2 md:px-8">
+            <button type="button" onClick={onFindScene}
+              className={`${linkClass} -ml-4 text-[var(--p)]`}>
+              그림 속 장면을 원문에서 찾기
+            </button>
+          </div>
           {children}
         </div>
       </div>

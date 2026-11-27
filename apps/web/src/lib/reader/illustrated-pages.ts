@@ -8,15 +8,20 @@ const SCARLET_SOURCE_HASH = 'a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26
 
 // Print page boundaries in the matching Vocaflow source. End offsets are exclusive.
 const SCARLET_PAGES = [
-  { number: 14, start: 2110, end: 5015, alt: '호텔 식당에서 왼쪽의 왓슨과 오른쪽의 스탬퍼드가 함께 지낼 동거인에 대해 이야기한다.', imagePosition: 'center' },
-  { number: 15, start: 5016, end: 7900, alt: '병원으로 가는 길에 왼쪽의 스탬퍼드가 오른쪽의 왓슨에게 셜록 홈스를 설명한다.', imagePosition: 'center 30%' },
+  { number: 13, start: 222, end: 2109, alt: '페샤와르 병원 베란다에 앉은 왓슨이 햇볕을 쬐며 회복 중이다.', imagePosition: 'center 36%', clue: 'bask a little upon the verandah' },
+  { number: 14, start: 2110, end: 5015, alt: '홀번 식당에서 왼쪽의 왓슨과 오른쪽의 스탬퍼드가 함께 지낼 동거인에 대해 이야기한다.', imagePosition: 'center', clue: 'looked rather strangely at me over his wineglass' },
+  { number: 15, start: 5016, end: 7900, alt: '병원으로 가는 길에 왼쪽의 스탬퍼드가 오른쪽의 왓슨에게 셜록 홈스를 설명한다.', imagePosition: 'center 30%', clue: 'made our way to the hospital after leaving the Holborn' },
+  { number: 16, start: 7902, end: 10818, alt: '병원 실험실에서 홈스가 시험관을 들고 왼쪽의 스탬퍼드와 오른쪽의 왓슨에게 달려온다.', imagePosition: 'center 33%', clue: 'running towards us with a test-tube in his hand' },
 ] as const
+
+export const SCARLET_FIRST_ILLUSTRATED_PAGE = SCARLET_PAGES[0].number
 
 export interface IllustratedPage {
   number: number
   alt: string
   imageBase: string
   imagePosition: string
+  clueSentenceId: number
   firstSentence: { id: number; offset: number }
   lastSentence: { id: number; offset: number }
 }
@@ -28,15 +33,20 @@ export function illustratedPageHref(textId: string, number?: number, mode: 'read
 export function resolveScarletIllustratedPages(content: string, sourceHash: string, paragraphs: TextParagraph[]): IllustratedPage[] {
   if (sourceHash !== SCARLET_SOURCE_HASH) return []
   const spans = locateReaderSentences(content, paragraphs)
-  return SCARLET_PAGES.flatMap(({ number, start, end, alt, imagePosition }) => {
+  return SCARLET_PAGES.flatMap(({ number, start, end, alt, imagePosition, clue }) => {
     const first = spans.find((span) => span.start <= start && span.end > start)
     const last = spans.find((span) => span.start < end && span.end >= end)
-    if (!first || !last) return []
+    const clueMatches = spans.filter((span) => {
+      if (span.end <= start || span.start >= end) return false
+      return content.slice(Math.max(start, span.start), Math.min(end, span.end)).includes(clue)
+    })
+    if (!first || !last || clueMatches.length !== 1) return []
     const page: IllustratedPage = {
       number,
       alt,
       imageBase: `/reading-illustrations/scarlet/p${number}-v2`,
       imagePosition,
+      clueSentenceId: clueMatches[0]!.id,
       firstSentence: { id: first.id, offset: start - first.start },
       lastSentence: { id: last.id, offset: end - last.start },
     }

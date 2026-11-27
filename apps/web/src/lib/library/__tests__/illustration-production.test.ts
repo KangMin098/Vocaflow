@@ -6,6 +6,7 @@ import {
   illustrationEligibility,
   illustrationPageKey,
   illustrationProfile,
+  illustrationTypesetLayout,
   parseIllustrationCheckpoint,
   printedIllustrationPage,
   saveIllustrationCharacter,
@@ -70,9 +71,9 @@ describe('도서 삽화 제작', () => {
   })
 
   it('수준별 목표량과 장르별 삽화 방식이 독립적으로 적용된다', () => {
-    expect([3, 5, 8, 9].map((level) => illustrationProfile(level, '수필').target)).toEqual([220, 380, 580, 630])
+    expect([3, 5, 8, 9].map((level) => illustrationProfile(level, '수필').target)).toEqual([240, 410, 620, 680])
     expect(illustrationProfile(8, '추리').diagram).toBe(false)
-    expect(illustrationProfile(8, '사회학 교과서')).toMatchObject({ target: 580, diagram: true })
+    expect(illustrationProfile(8, '사회학 교과서')).toMatchObject({ target: 620, diagram: true })
     expect(illustrationProfile(8, '운문').preserveLines).toBe(true)
   })
 
@@ -112,6 +113,30 @@ describe('도서 삽화 제작', () => {
     const chapter = chapterFrom([body])
     chapter.sentence_offsets = [body.indexOf('\n') + 1]
     expect(typesetIllustrationPages(chapter, illustrationProfile(8, '운문'))).toMatchObject([{ text: body, words: 700 }])
+  })
+
+  it('동일 원문에서 검수한 이전 조판을 재사용하고 표시·내보내기 범위를 맞춘다', () => {
+    const chapter = chapterFrom([block('a', 330), block('b', 330), block('c', 330), block('d', 330)])
+    const empty = blankIllustrationCheckpoint(book.id)
+    const original = typesetIllustrationPages(chapter, illustrationProfile(8, '추리', [], 'original'))
+    const current = illustrationTypesetLayout(book, chapter, empty)
+    expect(current).toMatchObject({ preserved: false, profile: { target: 620 } })
+    expect(current.pages.map(({ words }) => words)).toEqual([660, 660])
+    expect(original.map(({ words }) => words)).toEqual([330, 330, 330, 330])
+    const checkpoint = { ...empty, reviewed: [{ key: illustrationPageKey(chapter, original[0]!, 0), asset: 'assets/first.webp' }] }
+    const restored = parseIllustrationCheckpoint(JSON.stringify(checkpoint), book.id)
+    const layout = illustrationTypesetLayout(book, chapter, restored)
+    expect(layout).toMatchObject({ preserved: true, profile: { target: 580 }, pages: original })
+    const batch = createIllustrationBatch(book, chapter, layout.pages, restored, true)
+    expect(batch.profile).toEqual(layout.profile)
+    expect(batch.jobs.map(({ start, end, sourceText, words }) => ({ start, end, text: sourceText, words })))
+      .toEqual(layout.pages.slice(1).map(({ start, end, text, words }) => ({ start, end, text, words })))
+    expect(illustrationTypesetLayout(book, { ...chapter, content_hash: 'b'.repeat(64) }, restored).preserved).toBe(false)
+    expect(illustrationTypesetLayout(book, { ...chapter, chapter_idx: 2 }, restored).preserved).toBe(false)
+    const printReview = { ...empty, reviewed: [{ key: illustrationPageKey(chapter, { ...original[0]!, kind: 'print' }, 0), asset: 'assets/print.webp' }] }
+    expect(illustrationTypesetLayout(book, chapter, printReview).preserved).toBe(false)
+    const currentReview = { ...empty, reviewed: [{ key: illustrationPageKey(chapter, current.pages[0]!, 0), asset: 'assets/current.webp' }] }
+    expect(illustrationTypesetLayout(book, chapter, currentReview).preserved).toBe(false)
   })
 
   it('인쇄 쪽은 다른 버전에서 복원하지 않고 한 판 안의 겹치는 쪽을 거절한다', () => {
@@ -167,5 +192,9 @@ describe('도서 삽화 제작', () => {
     expect(batch.instructions.join(' ')).toContain('복식·건축·소품·생활상')
     expect(batch.instructions.join(' ')).toContain('시각 초점')
     expect(batch.instructions.join(' ')).toContain('매체·팔레트·형태')
+    expect(batch.instructions.join(' ')).toContain('근거 문장 하나')
+    expect(batch.instructions.join(' ')).toContain('짧은 장면 지시')
+    expect(batch.instructions.join(' ')).toContain('기본 한 번 생성')
+    expect(batch.output).toMatchObject({ assetsPerPage: 1, width: 720, targetKiB: 100, smallWidth: 480, smallTargetKiB: 52 })
   })
 })

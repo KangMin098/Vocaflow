@@ -11,24 +11,38 @@ const chapter = buildParagraphsFromContent(content, offsets)
 const pages = resolveScarletIllustratedPages(content, hash, chapter)
 
 describe('Illustrated reader pages for A Study in Scarlet', () => {
-  it('uses the actual two print-page ranges and keeps the original sentence IDs', () => {
-    expect(pages.map((page) => page.number)).toEqual([14, 15])
-    const sourceSpans = [[2110, 5015], [5016, 7900]] as const
+  it('starts at the first sentence and covers four consecutive print pages with the original sentence IDs', () => {
+    expect(pages.map((page) => page.number)).toEqual([13, 14, 15, 16])
+    const sourceSpans = [[222, 2109], [2110, 5015], [5016, 7900], [7902, 10818]] as const
     const pageText = pages.map((page, index) => {
       const pageParagraphs = sliceIllustratedParagraphs(chapter, page)
       expect(pageParagraphs[0]?.chapterMarker?.sourceHref).toBe(chapter[0]?.chapterMarker?.sourceHref)
       const sentences = pageParagraphs.flatMap((paragraph) => paragraph.sentences)
       expect(sentences[0]?.id).toBe(page.firstSentence.id)
       expect(sentences.at(-1)?.id).toBe(page.lastSentence.id)
+      expect(sentences.every(({ id }) => chapter.some((paragraph) => paragraph.sentences.some((sentence) => sentence.id === id)))).toBe(true)
       const copy = sentences.map((sentence) => sentence.parts.map((part) => part.text).join('')).join(' ')
       expect(copy.replace(/\s+/g, ' ')).toBe(content.slice(...sourceSpans[index]!).replace(/\s+/g, ' '))
       return copy
     })
-    expect(pageText.map((copy) => copy.match(/[\p{L}\p{N}]+(?:['’‑-][\p{L}\p{N}]+)*/gu)?.length)).toEqual([524, 527])
+    expect(pageText[0]).toMatch(/^In the year 1878/)
+    expect(pageText.map((copy) => copy.match(/[\p{L}\p{N}]+(?:['’‑-][\p{L}\p{N}]+)*/gu)?.length)).toEqual([342, 524, 527, 521])
+    sourceSpans.slice(1).forEach(([start], index) => {
+      expect(content.slice(sourceSpans[index]![1], start)).toMatch(/^\s*$/)
+    })
+    expect(pageText.join(' ').replace(/\s+/g, ' ')).toBe(content.slice(222, 10818).replace(/\s+/g, ' '))
+  })
+
+  it('resolves each scene clue to a sentence visible on that page', () => {
+    const clues = ['bask a little upon the verandah', 'looked rather strangely at me over his wineglass', 'made our way to the hospital after leaving the Holborn', 'running towards us with a test-tube in his hand']
+    pages.forEach((page, index) => {
+      const clue = sliceIllustratedParagraphs(chapter, page).flatMap((paragraph) => paragraph.sentences).find(({ id }) => id === page.clueSentenceId)
+      expect(clue?.parts.map((part) => part.text).join('')).toContain(clues[index])
+    })
   })
 
   it('keeps intact word parts when a page starts in the middle of a sentence', () => {
-    const page = pages[0]!
+    const page = pages[1]!
     const before = { text: 'I was ' }
     const wordPart = { text: 'dispatched' }
     const source = [{ id: 1, sentences: [{ id: page.firstSentence.id, parts: [before, wordPart] }] }]
