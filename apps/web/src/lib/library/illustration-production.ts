@@ -44,6 +44,20 @@ const EXPANDED_PAGE_WORDS = {
   'V9–11': { min: 610, target: 680, max: 760 },
 }
 
+function illustrationGenreFocus(genre: string, diagram: boolean, tags: readonly string[]) {
+  const subject = [genre, ...tags].join(' ')
+  if (diagram) {
+    if (/역사|전기|history|biography/i.test(subject)) return { label: '사건·시간 관계', direction: '원문에 있는 사건의 선후·인과를 구분한다. 연도나 인과를 추정해 추가하지 않는다.' }
+    if (/과학|교과서|science|textbook/i.test(subject)) return { label: '구조·과정', direction: '관찰 대상의 구조·작동 과정·조건을 보여준다. 원문에 없는 수치·실험 결과는 넣지 않는다.' }
+    return { label: '개념·근거 비교', direction: '개념의 관계와 주장·근거·대조를 보여준다. 설명용 비유를 사실처럼 그리지 않는다.' }
+  }
+  if (/추리|미스터리|detective|mystery/i.test(subject)) return { label: '단서·반응', direction: '시선·손동작·소품 중 한 단서와 인물의 반응을 연결한다. 이후의 해결이나 범인을 암시하지 않는다.' }
+  if (/모험|adventure|전쟁|war/i.test(subject)) return { label: '행동·공간', direction: '이동 방향·거리·장애물과 인물의 선택이 읽히게 한다. 해당 쪽 밖의 사건을 합치지 않는다.' }
+  if (/희곡|drama/i.test(subject)) return { label: '인물·동선', direction: '원문에 명시된 인물의 위치·몸짓·대화 관계로 장면을 구성한다. 대사를 그림에 쓰지 않는다.' }
+  if (/운문|시집|서사시|poetry/i.test(subject)) return { label: '이미지·대조', direction: '해당 연에 직접 나온 감각 이미지나 대조 하나를 보여준다. 해석을 유일한 정답처럼 고정하지 않는다.' }
+  return { label: '관계·정서 변화', direction: '인물 사이의 거리·표정·행동 변화 하나로 해당 쪽의 관계를 보여준다. 원문에 없는 감정·인물은 추가하지 않는다.' }
+}
+
 export function illustrationProfile(level: number, genre: string, tags: readonly string[] = [], length: 'expanded' | 'original' = 'expanded') {
   const band = level <= 4
     ? { label: 'V0–4' as const, min: 160, target: 220, max: 280, style: '큰 실루엣과 여백, 중립색과 핵심 단서 한 색. 인물과 사물을 멀리서도 구분한다.', diagramDetail: '명확한 이름과 큰 도형으로 한 가지 대응을 보여준다.' }
@@ -57,6 +71,8 @@ export function illustrationProfile(level: number, genre: string, tags: readonly
     ...band,
     ...(length === 'expanded' ? EXPANDED_PAGE_WORDS[band.label] : undefined),
     diagram,
+    rendering: { motion: 'static' as const, engine: diagram ? 'code-native-svg' as const : 'builtin-imagegen' as const, assetsPerPage: 1 as const },
+    genreFocus: illustrationGenreFocus(genre, diagram, tags),
     preserveLines: LINES.test(genre) || tags.some((tag) => LINES.test(tag)),
     style: diagram ? `절제된 색과 명시적 레이블을 쓴 SVG 도표. ${band.diagramDetail}` : band.style,
   }
@@ -349,7 +365,7 @@ export function createIllustrationBatch(
       : { tool: 'Codex built-in imagegen', aspect: '2:3', assetsPerPage: 1, deliver: 'WebP', width: 720, targetKiB: 100, smallWidth: 480, smallTargetKiB: 52 },
     castVersion: checkpoint.castVersion,
     cast: withoutRecurringCast ? [] : checkpoint.cast,
-    instructions: profile.diagram ? ILLUSTRATION_INSTRUCTIONS : [...ILLUSTRATION_INSTRUCTIONS, ...PAINTING_INSTRUCTIONS],
+    instructions: [...ILLUSTRATION_INSTRUCTIONS, profile.genreFocus.direction, ...(profile.diagram ? [] : PAINTING_INSTRUCTIONS)],
     jobs,
   }
 }

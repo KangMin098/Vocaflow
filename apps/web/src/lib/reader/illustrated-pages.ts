@@ -12,6 +12,8 @@ const SCARLET_PAGES = [
   { number: 14, start: 2110, end: 5015, alt: '홀번 식당에서 왼쪽의 왓슨과 오른쪽의 스탬퍼드가 함께 지낼 동거인에 대해 이야기한다.', imagePosition: 'center', clue: 'looked rather strangely at me over his wineglass' },
   { number: 15, start: 5016, end: 7900, alt: '병원으로 가는 길에 왼쪽의 스탬퍼드가 오른쪽의 왓슨에게 셜록 홈스를 설명한다.', imagePosition: 'center 30%', clue: 'made our way to the hospital after leaving the Holborn' },
   { number: 16, start: 7902, end: 10818, alt: '병원 실험실에서 홈스가 시험관을 들고 왼쪽의 스탬퍼드와 오른쪽의 왓슨에게 달려온다.', imagePosition: 'center 33%', clue: 'running towards us with a test-tube in his hand' },
+  { number: 17, start: 10819, end: 13688, alt: '홈스가 반창고와 화학약품 얼룩이 있는 손을 내보이자 왓슨이 관심 있게 바라본다.', imagePosition: 'center 50%', clue: 'He held out his hand as he spoke' },
+  { number: 18, start: 13689, end: 15553, alt: '실험실에서 홈스와 왓슨이 함께 살 방을 보러 가기로 약속하며 악수하고 스탬퍼드가 지켜본다.', imagePosition: 'center 48%', clue: 'said I, shaking his hand' },
 ] as const
 
 export const SCARLET_FIRST_ILLUSTRATED_PAGE = SCARLET_PAGES[0].number

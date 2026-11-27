@@ -5,9 +5,13 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
-const { db, location } = vi.hoisted(() => ({
+const { db, location, screen } = vi.hoisted(() => ({
   db: { rpc: [] as string[], writes: [] as string[] },
   location: { query: 'mode=read' },
+  screen: { fullscreen: false },
+}))
+vi.mock('@/hooks/useReaderFullscreen', () => ({
+  useReaderFullscreen: () => ({ isFullscreen: screen.fullscreen, isViewportFullscreen: screen.fullscreen, exitFullscreen: vi.fn(), toggleFullscreen: vi.fn() }),
 }))
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }),
@@ -82,6 +86,31 @@ describe('Reader 페이지 — 키보드 낱말 고르기 배선', () => {
 })
 
 describe('Reader workspace — illustrated pages', () => {
+  it('keeps the book and bottom controls in a focus screen with a compact header', () => {
+    const paragraphs = buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets)
+    const illustratedPages = resolveScarletIllustratedPages(scarlet.content, scarlet.content_hash, paragraphs)
+    screen.fullscreen = true
+    location.query = 'mode=read&illustration=13'
+    try {
+      const html = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages,
+        chapters: Array.from({ length: 14 }, (_, i) => ({ textId: `CH${i + 1}`, chapterIdx: i + 1, chapterTitle: null, status: 'not_started' })),
+      })
+      expect(html).toContain('data-reader-focus-header')
+      expect(html).toContain('data-reader-text-scroll')
+      expect(html).toContain('aria-label="전체 화면 종료"')
+      expect(html).toContain('aria-label="타이포 설정"')
+      expect(html).toContain('aria-label="오디오 플레이어"')
+      expect(html.indexOf('aria-label="삽화 쪽 선택"')).toBeGreaterThan(html.indexOf('data-illustrated-book'))
+      expect(html).not.toContain('오늘도 좋은 페이스예요')
+      expect(html).not.toContain('aria-label="북마크 추가"')
+      expect(html).toContain('aria-label="장 이동"')
+      expect(html).toContain('aria-label="Chapter 14"')
+    } finally {
+      screen.fullscreen = false
+      location.query = 'mode=read'
+    }
+  })
+
   it('renders the selected page and keeps its listening and dictionary controls', () => {
     const paragraphs = buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets)
     const illustratedPages = resolveScarletIllustratedPages(scarlet.content, scarlet.content_hash, paragraphs)

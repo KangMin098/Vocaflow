@@ -53,6 +53,7 @@ interface Props {
   /** 항상 보임 여부 */
   isVisible: boolean
   docked?: boolean
+  dismissible?: boolean
   /** 현재 챕터의 LibriVox 보이스 — null 이면 브라우저 전용 */
   chapterAudio?: ChapterAudio | null
   /** 활성 소스 (page.tsx 보유) */
@@ -84,6 +85,7 @@ export function FloatingAudioPlayer({
   onClose,
   isVisible,
   docked = false,
+  dismissible = true,
   chapterAudio,
   source,
   onSourceChange,
@@ -159,7 +161,7 @@ export function FloatingAudioPlayer({
       <div className="mx-auto flex w-full max-w-[920px] flex-col gap-1 px-3 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-2">
         {/* 소스 토글 (보이스 연결된 챕터만) */}
         {hasVoice && (
-          <SourceToggleRow source={source} onSourceChange={onSourceChange} onClose={onClose} optionSlot={optionSlot} />
+          <SourceToggleRow source={source} onSourceChange={onSourceChange} onClose={dismissible ? onClose : undefined} optionSlot={optionSlot} />
         )}
 
         {/* 영구 오디오 엘리먼트 */}
@@ -169,7 +171,7 @@ export function FloatingAudioPlayer({
 
         {/* 브라우저 음성 body */}
         <div className={source === 'browser' || !hasVoice ? '' : 'hidden'}>
-          <BrowserBody sentences={sentences} onClose={onClose} hideClose={hasVoice} />
+          <BrowserBody sentences={sentences} onClose={onClose} hideClose={hasVoice || !dismissible} />
         </div>
 
         {/* 원어민 보이스 body */}
@@ -245,7 +247,7 @@ function SourceToggleRow({
 }: {
   source: AudioSource
   onSourceChange: (s: AudioSource) => void
-  onClose: () => void
+  onClose?: () => void
   optionSlot?: ReactNode
 }) {
   const segmented = (
@@ -270,7 +272,7 @@ function SourceToggleRow({
           {optionSlot}
         </div>
       )}
-      <CloseButton onClose={onClose} />
+      {onClose && <CloseButton onClose={onClose} />}
     </div>
   )
 }

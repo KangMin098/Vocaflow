@@ -14,9 +14,10 @@ import type { ChapterNavItem } from '@/app/(main)/text/[id]/text-content-context
 interface ChapterBottomNavProps {
   chapters: ChapterNavItem[]
   currentChapterIdx: number
+  compact?: boolean
 }
 
-export function ChapterBottomNav({ chapters, currentChapterIdx }: ChapterBottomNavProps) {
+export function ChapterBottomNav({ chapters, currentChapterIdx, compact = false }: ChapterBottomNavProps) {
   const router = useRouter()
   const sorted = [...chapters].sort((a, b) => a.chapterIdx - b.chapterIdx)
   const total = sorted.length
@@ -56,6 +57,23 @@ export function ChapterBottomNav({ chapters, currentChapterIdx }: ChapterBottomN
 
   function go(item: ChapterNavItem) {
     router.push(`/text/${item.textId}?mode=read`)
+  }
+
+  if (compact) {
+    return (
+      <nav aria-label="장 이동" className="flex shrink-0 items-center justify-center gap-1 overflow-x-auto border-t border-[var(--bd)] bg-[var(--reading-bg)] px-3 py-1">
+        <span className="mr-2 shrink-0 break-keep text-xs text-[var(--t2)]">장</span>
+        {sorted.map(chapter => (
+          <button key={chapter.chapterIdx} type="button" onClick={() => go(chapter)}
+            aria-current={chapter.chapterIdx === currentChapterIdx ? 'page' : undefined}
+            aria-label={chapter.chapterTitle ? `Chapter ${chapter.chapterIdx} — ${chapter.chapterTitle}` : `Chapter ${chapter.chapterIdx}`}
+            title={chapter.chapterTitle ?? `Chapter ${chapter.chapterIdx}`}
+            className="grid size-11 shrink-0 place-items-center rounded-full text-sm tabular-nums text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:font-semibold aria-[current=page]:text-[var(--p)]">
+            {chapter.chapterIdx}
+          </button>
+        ))}
+      </nav>
+    )
   }
 
   return (

@@ -10,6 +10,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 
 import { ZoomableImage } from '@/components/ui/ZoomableImage'
 import { publicSourceHref } from '@/lib/reader/public-source-href'
+import { scrollReaderSentence } from '@/lib/reader/scroll-sentence'
 
 import { LOOKUP_TOKEN_SOURCE, ReaderWordPicker, collectLookupSurfaces } from './ReaderWordPicker'
 
@@ -83,6 +84,7 @@ interface ReadingUniverseProps {
   showSupport?: boolean
   /** A printed leaf can start mid-sentence. */
   showDropCap?: boolean
+  compactPage?: boolean
   /** 기사 글의 공개 원문 주소 — 장 표식 출처가 있으면 그쪽이 우선(중복 표시 없음) */
   articleSourceHref?: string | null
   /**
@@ -128,6 +130,7 @@ export function ReadingUniverse({
   paragraphs,
   illustrations,
   showDropCap = true,
+  compactPage = false,
   isFocusMode,
   onWordHover,
   onSentencePlay,
@@ -152,14 +155,8 @@ export function ReadingUniverse({
     if (playingSentenceId == null) return
     const el = playingRef.current
     if (!el) return
-    const rect = el.getBoundingClientRect()
-    const vh = window.innerHeight || document.documentElement.clientHeight
-    // 편안한 독서 밴드(16%~80%) 밖일 때만 스크롤 — 문장마다 흔들림 방지
-    if (rect.top < vh * 0.16 || rect.bottom > vh * 0.8) {
-      // 줄인 움직임이면 부드러운 스크롤 대신 바로 옮긴다(추적은 유지)
-      const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-    }
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    scrollReaderSentence(el, reduce ? 'auto' : 'smooth', true)
   }, [playingSentenceId])
 
   // T-0209 — 근거 문장으로 한 번만(같은 id 재렌더에서는 다시 옮기지 않는다)
@@ -170,7 +167,7 @@ export function ReadingUniverse({
     const el = anchorRef.current
     if (!el) return
     anchorMovedFor.current = anchorSentenceId
-    el.scrollIntoView?.({ block: 'center' })
+    scrollReaderSentence(el)
     el.focus({ preventScroll: true })
     onAnchorMoved?.()
     // 콜백 정체가 바뀌어도 다시 옮기지 않는다 — id · 허용 여부만 본다
@@ -253,9 +250,9 @@ export function ReadingUniverse({
   const sourceHref =
     paragraphs[0]?.chapterMarker?.sourceHref ?? publicSourceHref(articleSourceHref)
   return (
-    <article className="relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6">
+    <article className={compactPage ? 'relative mx-auto w-full px-6 pb-6 pt-0 lg:px-8 xl:px-10' : 'relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6'}>
       {/* Chapter Meta — kicker line */}
-      {chapterMeta && (
+      {chapterMeta && !compactPage && (
         <header
           className={`mb-10 flex items-center gap-3 transition-opacity duration-[var(--dur-slower)] ${
             isFocusMode ? 'opacity-30' : 'opacity-100'
@@ -274,7 +271,7 @@ export function ReadingUniverse({
         </header>
       )}
       {/* 장 머리가 없는 화면에서도 출처는 남긴다 */}
-      {!chapterMeta && sourceHref && (
+      {!chapterMeta && !compactPage && sourceHref && (
         <p className="mb-6 text-right">
           <SourceLink href={sourceHref} />
         </p>
@@ -455,6 +452,7 @@ export function ReadingUniverse({
           )
         })}
       </div>
+      {compactPage && sourceHref && <p className="mt-4 text-right"><SourceLink href={sourceHref} /></p>}
     </article>
   )
 }

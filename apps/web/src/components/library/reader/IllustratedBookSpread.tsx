@@ -5,15 +5,18 @@ import { illustratedPageHref, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPa
 
 const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:text-[var(--p)]'
 
-export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect }: {
+export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect, compact = false }: {
   textId: string
   pages: IllustratedPage[]
   currentPage?: IllustratedPage
   mode: 'read' | 'listen'
   onSelect: () => void
+  compact?: boolean
 }) {
   return (
-    <nav aria-label="삽화 쪽 선택" className="mx-auto flex max-w-[1200px] flex-wrap gap-2 px-4 pb-2 pt-3 md:px-6">
+    <nav aria-label="삽화 쪽 선택" className={compact
+      ? 'flex shrink-0 items-center justify-center gap-1 overflow-x-auto border-t border-[var(--bd)] bg-[var(--reading-bg)] px-3 py-1'
+      : 'mx-auto flex max-w-[1200px] flex-wrap gap-2 px-4 pb-2 pt-3 md:px-6'}>
       {pages.length > 0 && (
         <Link href={illustratedPageHref(textId, undefined, mode)} scroll={false} prefetch={false} onClick={onSelect}
           aria-current={currentPage ? undefined : 'page'} className={linkClass}>
@@ -23,7 +26,7 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect 
       {pages.map((page) => (
         <Link key={page.number} href={illustratedPageHref(textId, page.number, mode)} scroll={false} prefetch={false}
           onClick={onSelect} aria-current={page.number === currentPage?.number ? 'page' : undefined} className={linkClass}>
-          삽화 {page.number}쪽
+          {compact ? `${page.number}쪽` : `삽화 ${page.number}쪽`}
         </Link>
       ))}
       {pages.length === 0 && (
@@ -42,20 +45,20 @@ export function IllustratedBookSpread({ page, children, fullscreen = false, onFi
   onFindScene: () => void
 }) {
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pb-8 md:px-6">
+    <div data-illustrated-book className={fullscreen ? 'min-h-0 min-w-0 flex-1 p-2 lg:px-4' : 'mx-auto max-w-[1200px] px-4 pb-8 md:px-6'}>
       <div className={`grid overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--reading-bg)] lg:grid-cols-2 ${
-        fullscreen ? 'lg:h-[clamp(420px,calc(100dvh-260px),800px)]' : 'lg:h-[clamp(560px,calc(100dvh-210px),800px)]'
+        fullscreen ? 'h-full grid-cols-2 shadow-[var(--sh-sm)]' : 'lg:h-[clamp(560px,calc(100dvh-210px),800px)]'
       }`}>
-        <figure className="relative m-0 aspect-[2/3] overflow-hidden bg-[var(--bg2)] lg:aspect-auto lg:min-h-0">
+        <figure className={`relative m-0 overflow-hidden bg-[var(--bg2)] ${fullscreen ? 'min-h-0' : 'aspect-[2/3] lg:aspect-auto lg:min-h-0'}`}>
           {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
-            sizes="(min-width: 1200px) 576px, (min-width: 1024px) calc(50vw - 24px), calc(100vw - 32px)"
+            sizes={fullscreen ? '50vw' : '(min-width: 1200px) 576px, (min-width: 1024px) calc(50vw - 24px), calc(100vw - 32px)'}
             alt={page.alt} width={480} height={720} style={{ objectPosition: page.imagePosition }}
             className="absolute inset-0 size-full object-cover" />
         </figure>
-        <div key={page.number} role="region" aria-label={`${page.number}쪽 본문`} tabIndex={0}
-          className="min-w-0 border-t border-[var(--bd)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] lg:min-h-0 lg:overflow-y-auto lg:border-l lg:border-t-0">
+        <div key={page.number} role="region" aria-label={`${page.number}쪽 본문`} tabIndex={0} data-reader-text-scroll
+          className={`min-h-0 min-w-0 overscroll-y-contain border-[var(--bd)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] ${fullscreen ? 'overflow-y-auto border-l shadow-[inset_10px_0_20px_-20px_rgba(0,0,0,0.4)]' : 'border-t lg:overflow-y-auto lg:border-l lg:border-t-0'}`}>
           <div className="px-6 pt-2 md:px-8">
             <button type="button" onClick={onFindScene}
               className={`${linkClass} -ml-4 text-[var(--p)]`}>

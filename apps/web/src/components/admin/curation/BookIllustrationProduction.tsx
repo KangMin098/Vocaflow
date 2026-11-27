@@ -169,6 +169,7 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1">
           <p className="font-semibold">{chapter.chapter_idx}장 · {book.genre} · V{book.level}</p>
+          <p className="break-keep text-[var(--t2)]">정적 {profile.diagram ? 'SVG 도표' : '회화 삽화'} · {profile.genreFocus.label} · 쪽당 한 그림</p>
           <p className="break-keep text-[var(--t2)]">왼쪽 전면 삽화 · 오른쪽 원문. {profile.style}</p>
         </div>
         <div className="flex flex-wrap gap-2">

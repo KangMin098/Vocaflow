@@ -29,7 +29,7 @@ import { CEFRBadge } from '@/components/library/CEFRBadge'
 import type { LibraryText, CEFRLevel, ModeKey, ModeStatus } from '@/types/library'
 import { ModePills } from './ModePills'
 import { TypePopover } from './TypePopover'
-import { applyReaderTypePrefs, readReaderTypePrefs } from '@/lib/reader/type-prefs'
+import { applyReaderTypePrefs, readReaderTypePrefs, ILLUSTRATED_READER_TYPE_DEFAULT } from '@/lib/reader/type-prefs'
 import { WorkspaceChapterNav } from './WorkspaceChapterNav'
 import {
   CompleteChapterButton,
@@ -100,10 +100,11 @@ export function UnifiedHeader({
 }: UnifiedHeaderProps) {
   const [isTypeOpen, setIsTypeOpen] = useState(false)
   const typePopoverId = useId()
+  const illustratedFocus = Boolean(fullscreen?.active && illustratedPageNumber !== undefined)
   // 지난번 고른 글자 크기 · 줄 간격을 읽기 화면이 열릴 때 적용한다(타이포 팝오버가 저장 — lib/reader/type-prefs)
   useEffect(() => {
-    applyReaderTypePrefs(readReaderTypePrefs())
-  }, [])
+    applyReaderTypePrefs(readReaderTypePrefs(illustratedFocus ? ILLUSTRATED_READER_TYPE_DEFAULT : undefined))
+  }, [illustratedFocus])
   const [navOpen, setNavOpen] = useState(false)
 
   const hasChapterContext = book != null && currentChapterIdx != null
@@ -122,6 +123,23 @@ export function UnifiedHeader({
 
   const filledDots = Math.floor(text.progressPercent / 10)
   const partialDot = text.progressPercent % 10 >= 5
+
+  if (fullscreen?.active && illustratedPageNumber !== undefined) {
+    return (
+      <header role="banner" data-reader-focus-header className="relative z-30 flex h-12 shrink-0 items-center justify-between gap-4 border-b border-[var(--bd)] bg-[var(--reading-bg)] px-4">
+        <h1 className="min-w-0 truncate font-english text-sm font-semibold text-[var(--t1)]">{book?.title ?? text.title}<span className="ml-3 text-xs font-normal text-[var(--t2)]">{currentChapterIdx}장 · {illustratedPageNumber}쪽</span></h1>
+        <div className="flex shrink-0 items-center gap-1">
+          <div className="relative">
+            <button type="button" onClick={() => setIsTypeOpen(o => !o)} aria-label="타이포 설정" aria-haspopup="dialog" aria-expanded={isTypeOpen} aria-controls={isTypeOpen ? typePopoverId : undefined}
+              className="grid size-11 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"><Type size={16} aria-hidden /></button>
+            {isTypeOpen && <TypePopover id={typePopoverId} defaultPrefs={ILLUSTRATED_READER_TYPE_DEFAULT} onClose={() => setIsTypeOpen(false)} />}
+          </div>
+          <button type="button" onClick={fullscreen.toggle} aria-label="전체 화면 종료" aria-pressed="true"
+            className="grid size-11 place-items-center rounded-[var(--r-sm)] text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"><Minimize size={16} aria-hidden /></button>
+        </div>
+      </header>
+    )
+  }
 
   return (
     <header

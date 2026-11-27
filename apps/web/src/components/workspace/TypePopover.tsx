@@ -20,6 +20,7 @@ import {
 interface TypePopoverProps {
   id?: string
   onClose: () => void
+  defaultPrefs?: ReaderTypePrefs
 }
 
 /** 첫 칸 = 기본값(15px). 「A」 글자 크기는 칸이 무엇을 바꾸는지 보이는 표시다. */
@@ -37,8 +38,8 @@ const LINE_HEIGHTS = [
   { value: 1.85, label: '넓게', gap: '6px' },
 ]
 
-export function TypePopover({ id, onClose }: TypePopoverProps) {
-  const [prefs, setPrefs] = useState<ReaderTypePrefs>(readReaderTypePrefs)
+export function TypePopover({ id, onClose, defaultPrefs }: TypePopoverProps) {
+  const [prefs, setPrefs] = useState<ReaderTypePrefs>(() => readReaderTypePrefs(defaultPrefs))
   const ref = useRef<HTMLDivElement>(null)
   usePopoverFocus(ref)
 

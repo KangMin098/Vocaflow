@@ -11,9 +11,9 @@ const chapter = buildParagraphsFromContent(content, offsets)
 const pages = resolveScarletIllustratedPages(content, hash, chapter)
 
 describe('Illustrated reader pages for A Study in Scarlet', () => {
-  it('starts at the first sentence and covers four consecutive print pages with the original sentence IDs', () => {
-    expect(pages.map((page) => page.number)).toEqual([13, 14, 15, 16])
-    const sourceSpans = [[222, 2109], [2110, 5015], [5016, 7900], [7902, 10818]] as const
+  it('covers the entire first chapter across six print pages with the original sentence IDs', () => {
+    expect(pages.map((page) => page.number)).toEqual([13, 14, 15, 16, 17, 18])
+    const sourceSpans = [[222, 2109], [2110, 5015], [5016, 7900], [7902, 10818], [10819, 13688], [13689, 15553]] as const
     const pageText = pages.map((page, index) => {
       const pageParagraphs = sliceIllustratedParagraphs(chapter, page)
       expect(pageParagraphs[0]?.chapterMarker?.sourceHref).toBe(chapter[0]?.chapterMarker?.sourceHref)
@@ -26,15 +26,15 @@ describe('Illustrated reader pages for A Study in Scarlet', () => {
       return copy
     })
     expect(pageText[0]).toMatch(/^In the year 1878/)
-    expect(pageText.map((copy) => copy.match(/[\p{L}\p{N}]+(?:['’‑-][\p{L}\p{N}]+)*/gu)?.length)).toEqual([342, 524, 527, 521])
+    expect(pageText.map((copy) => copy.match(/[\p{L}\p{N}]+(?:['’‑-][\p{L}\p{N}]+)*/gu)?.length)).toEqual([342, 524, 527, 521, 514, 337])
     sourceSpans.slice(1).forEach(([start], index) => {
       expect(content.slice(sourceSpans[index]![1], start)).toMatch(/^\s*$/)
     })
-    expect(pageText.join(' ').replace(/\s+/g, ' ')).toBe(content.slice(222, 10818).replace(/\s+/g, ' '))
+    expect(pageText.join(' ').replace(/\s+/g, ' ')).toBe(content.slice(222).replace(/\s+/g, ' '))
   })
 
   it('resolves each scene clue to a sentence visible on that page', () => {
-    const clues = ['bask a little upon the verandah', 'looked rather strangely at me over his wineglass', 'made our way to the hospital after leaving the Holborn', 'running towards us with a test-tube in his hand']
+    const clues = ['bask a little upon the verandah', 'looked rather strangely at me over his wineglass', 'made our way to the hospital after leaving the Holborn', 'running towards us with a test-tube in his hand', 'He held out his hand as he spoke', 'said I, shaking his hand']
     pages.forEach((page, index) => {
       const clue = sliceIllustratedParagraphs(chapter, page).flatMap((paragraph) => paragraph.sentences).find(({ id }) => id === page.clueSentenceId)
       expect(clue?.parts.map((part) => part.text).join('')).toContain(clues[index])

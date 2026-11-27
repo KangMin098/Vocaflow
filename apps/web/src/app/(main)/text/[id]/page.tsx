@@ -28,6 +28,7 @@ import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
 import { RecallCard } from '@/components/workspace/RecallCard'
 import { ShadowReadAlong } from '@/components/workspace/ShadowReadAlong'
 import { IllustratedBookNav, IllustratedBookSpread } from '@/components/library/reader/IllustratedBookSpread'
+import { scrollReaderSentence } from '@/lib/reader/scroll-sentence'
 import { SupportGloss } from '@/components/workspace/SupportGloss'
 import { WordLookupPopover, type WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
 import { UnifiedHeader } from '@/components/workspace/UnifiedHeader'
@@ -174,7 +175,7 @@ export default function WorkspacePage({ params }: PageProps) {
     const request = requestAnimationFrame(() => {
       if (visibleChapterAnchor && sourceContextRef.current !== visibleChapterAnchor.context) return
       const target = sourceReaderRef.current?.querySelector<HTMLElement>('[data-evidence-anchor]')
-      target?.scrollIntoView({ block: 'center' })
+      if (target) scrollReaderSentence(target)
       target?.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(request)
@@ -641,6 +642,7 @@ export default function WorkspacePage({ params }: PageProps) {
       paragraphs={readingParagraphs}
       illustrations={illustratedPage ? null : ctx.illustrations}
       showDropCap={!illustratedPage}
+      compactPage={Boolean(isFullscreen && illustratedPage)}
       isFocusMode={isFocusMode}
       onWordHover={handleWordHover}
       onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}
@@ -671,7 +673,7 @@ export default function WorkspacePage({ params }: PageProps) {
         ? 'fixed inset-0 z-[65] flex min-w-0 flex-col overflow-hidden bg-[var(--reading-bg)] [--sidebar-w:0px] [--tabbar-h:0px]'
         : 'min-h-screen bg-[var(--reading-bg)]'}
     >
-      <div className={isFullscreen ? 'min-h-0 flex-1 overflow-y-auto overscroll-y-contain scroll-pt-32' : 'contents'}>
+      <div className={isFullscreen ? illustratedPage ? 'flex min-h-0 flex-1 flex-col overflow-hidden' : 'min-h-0 flex-1 overflow-y-auto overscroll-y-contain scroll-pt-32' : 'contents'}>
         <UnifiedHeader
           text={text}
           book={ctx?.book ?? null}
@@ -695,11 +697,11 @@ export default function WorkspacePage({ params }: PageProps) {
           wordblitzHref={wordblitzHref}
           arcadeHref={arcadeHref}
         />
-        {illustrationChapterTextId && readingMode && (
+        {illustrationChapterTextId && readingMode && !(isFullscreen && illustratedPage) && (
           <IllustratedBookNav textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
             currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
         )}
-        {bookmark.state === 'unavailable' && (
+        {bookmark.state === 'unavailable' && !(isFullscreen && illustratedPage) && (
           <p role="status" className="mx-auto m-0 max-w-3xl break-keep px-4 pt-2 font-body text-[12.5px] text-[var(--t2)]" data-testid="bookmark-unavailable">
             북마크 상태를 불러오지 못했어요. 표시된 별이 저장된 값과 다를 수 있어요.
           </p>
@@ -737,10 +739,10 @@ export default function WorkspacePage({ params }: PageProps) {
         )}
 
         {/* R0 — 이 기사의 발췌 연습: 있음 → 링크 · 없음 → 없음 · 조회 실패 → 안내 + 연습 페이지 링크(T-0204) */}
-        <ArticlePracticeEntry practice={ctx?.articlePractice} />
+        {!(isFullscreen && illustratedPage) && <ArticlePracticeEntry practice={ctx?.articlePractice} />}
 
         {/* Chapter bottom nav — 책 chapter context 만 (사용자 직접 입력 텍스트는 Pagination) */}
-        {ctx?.libraryBookId && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
+        {!(isFullscreen && illustratedPage) && ctx?.libraryBookId && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
           <div
             className={`mx-auto max-w-[680px] px-6 pb-10 md:px-8 ${
               isFocusMode ? 'opacity-30' : 'opacity-100'
@@ -758,7 +760,7 @@ export default function WorkspacePage({ params }: PageProps) {
         )}
 
         {/* Chapter Footer — 실 단어 수 + 격려 (Empathetic Feedback + Implicit Progress) */}
-        <footer
+        {!(isFullscreen && illustratedPage) && <footer
           className={`mx-auto max-w-[680px] px-6 pb-16 pt-8 text-center md:px-8 ${
             isFocusMode ? 'opacity-30' : 'opacity-100'
           } transition-opacity duration-[var(--dur-slower)]`}
@@ -774,8 +776,16 @@ export default function WorkspacePage({ params }: PageProps) {
           <p className="mt-1.5 font-body text-[12px] italic tracking-[0.01em] text-[var(--t2)]">
             오늘도 좋은 페이스예요 · 잠깐 쉬어도 좋아요
           </p>
-        </footer>
+        </footer>}
       </div>
+
+      {isFullscreen && illustratedPage && illustrationChapterTextId && readingMode && (
+        <IllustratedBookNav compact textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
+          currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
+      )}
+      {isFullscreen && illustratedPage && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
+        <ChapterBottomNav compact chapters={ctx.chapters} currentChapterIdx={ctx.chapterIdx} />
+      )}
 
       {/* Floating Components */}
       <RecallCard
@@ -804,8 +814,9 @@ export default function WorkspacePage({ params }: PageProps) {
       {/* 따라읽기 중엔 듣기 player 숨김 — speechSynthesis 자원 충돌 차단 */}
       {!isShadow && (
         <FloatingAudioPlayer
-          isVisible={audioVisible}
+          isVisible={audioVisible || (isFullscreen && Boolean(illustratedPage))}
           docked={isFullscreen}
+          dismissible={!(isFullscreen && illustratedPage)}
           sentences={sentenceItems}
           onClose={handleAudioClose}
           chapterAudio={chapterAudio}
@@ -821,11 +832,11 @@ export default function WorkspacePage({ params }: PageProps) {
         />
       )}
 
-      <FloatingSparkle
+      {!(isFullscreen && illustratedPage) && <FloatingSparkle
         message={recommendation.label}
         ctaLabel="시작하기"
         ctaHref={recommendationHref}
-      />
+      />}
 
       <InsightPanel
         isOpen={isInsightOpen}
@@ -839,7 +850,7 @@ export default function WorkspacePage({ params }: PageProps) {
         sourceSentenceAction={sourceSentenceAction}
       />
 
-      <KeyboardHints />
+      {!(isFullscreen && illustratedPage) && <KeyboardHints />}
     </div>
   )
 }

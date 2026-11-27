@@ -77,6 +77,18 @@ describe('도서 삽화 제작', () => {
     expect(illustrationProfile(8, '운문').preserveLines).toBe(true)
   })
 
+  it('수준의 정보량과 장르의 표현 초점을 분리하고 정적 제작 도구를 고정한다', () => {
+    const mystery = illustrationProfile(8, '추리')
+    expect(mystery).toMatchObject({ genreFocus: { label: '단서·반응' }, rendering: { motion: 'static', engine: 'builtin-imagegen', assetsPerPage: 1 } })
+    expect(illustrationProfile(3, '추리').genreFocus).toEqual(mystery.genreFocus)
+    expect(illustrationProfile(3, '추리').style).not.toBe(mystery.style)
+    expect(illustrationProfile(8, '과학기술', ['science-tech'])).toMatchObject({ genreFocus: { label: '구조·과정' }, rendering: { engine: 'code-native-svg' } })
+    expect(illustrationProfile(8, '역사')).toMatchObject({ genreFocus: { label: '사건·시간 관계' } })
+    expect(illustrationProfile(8, '희곡').genreFocus.label).toBe('인물·동선')
+    expect(illustrationProfile(8, '운문').genreFocus.label).toBe('이미지·대조')
+    expect(illustrationProfile(8, '모험').genreFocus.label).toBe('행동·공간')
+  })
+
   it('인쇄 쪽을 수준 기준으로 줄이지 않고 원문 구간을 그대로 돌려준다', () => {
     const body = `Opening phrase ${block('word', 700)} final printed phrase.`
     const chapter = chapterFrom(['An earlier paragraph.', body, 'And the following page.'])

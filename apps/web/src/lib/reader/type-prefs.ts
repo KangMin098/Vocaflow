@@ -12,20 +12,22 @@ export interface ReaderTypePrefs {
 }
 
 export const READER_TYPE_DEFAULT: ReaderTypePrefs = { fontSize: 15, lineHeight: 1.55 }
+// The full-screen book uses its wider page; a saved reader choice still takes priority.
+export const ILLUSTRATED_READER_TYPE_DEFAULT: ReaderTypePrefs = { fontSize: 19, lineHeight: 1.55 }
 
 const KEY = 'vocaflow-reader-type'
 
 /** 저장값 → 없거나 깨졌으면 기본값. 저장소 접근이 막힌 환경(사생활 모드 등)에서도 던지지 않는다. */
-export function readReaderTypePrefs(): ReaderTypePrefs {
+export function readReaderTypePrefs(fallback: ReaderTypePrefs = READER_TYPE_DEFAULT): ReaderTypePrefs {
   try {
     const raw = typeof window !== 'undefined' ? window.localStorage.getItem(KEY) : null
-    if (!raw) return READER_TYPE_DEFAULT
+    if (!raw) return fallback
     const v = JSON.parse(raw) as Partial<ReaderTypePrefs>
-    const fontSize = typeof v.fontSize === 'number' && v.fontSize >= 12 && v.fontSize <= 32 ? v.fontSize : READER_TYPE_DEFAULT.fontSize
-    const lineHeight = typeof v.lineHeight === 'number' && v.lineHeight >= 1.2 && v.lineHeight <= 2.6 ? v.lineHeight : READER_TYPE_DEFAULT.lineHeight
+    const fontSize = typeof v.fontSize === 'number' && v.fontSize >= 12 && v.fontSize <= 32 ? v.fontSize : fallback.fontSize
+    const lineHeight = typeof v.lineHeight === 'number' && v.lineHeight >= 1.2 && v.lineHeight <= 2.6 ? v.lineHeight : fallback.lineHeight
     return { fontSize, lineHeight }
   } catch {
-    return READER_TYPE_DEFAULT
+    return fallback
   }
 }
 
