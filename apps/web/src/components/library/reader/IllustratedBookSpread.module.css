@@ -2,19 +2,77 @@
 .cue {
   position: absolute;
   pointer-events: none;
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  opacity: .32;
+  background: radial-gradient(ellipse, rgba(255, 244, 213, .9) 0%, rgba(255, 225, 154, .6) 30%, rgba(255, 225, 154, 0) 72%);
+}
+
+/* Fixed to the painted tube; only the opacity of its three reflections changes. */
+.glass {
+  position: absolute;
+  left: 44%;
+  top: 15%;
+  width: 13%;
+  height: 69%;
+  border-radius: 45%;
+  transform: rotate(-4deg);
+  background: linear-gradient(90deg, transparent 15%, rgba(255, 248, 220, .55) 50%, transparent 85%);
+}
+
+.glint {
+  position: absolute;
+  left: -45%;
+  width: 190%;
+  height: 44%;
+  opacity: 0;
+  background: radial-gradient(ellipse, rgba(255, 255, 246, 1) 0%, rgba(255, 249, 213, .95) 24%, rgba(255, 222, 151, .65) 45%, rgba(255, 222, 151, 0) 72%);
+}
+
+.glint:nth-child(1) { top: -5%; }
+.glint:nth-child(2) { top: 28%; }
+.glint:nth-child(3) { top: 61%; }
+
+.caption {
   opacity: 1;
-  background: radial-gradient(ellipse, rgba(255, 233, 181, .48) 0%, rgba(255, 233, 181, .28) 34%, rgba(255, 233, 181, 0) 72%);
 }
 
-.reveal {
-  animation: reveal var(--dur-slow) var(--ease-out) 1 both;
+.reveal .halo {
+  animation: focus-light calc(var(--dur-slow) * 3) var(--ease-out) 1 both;
 }
 
-@keyframes reveal {
+.reveal .glint {
+  animation: glass-light calc(var(--dur-slow) * 2) var(--ease-out) 1 both;
+}
+
+.reveal .glint:nth-child(2) { animation-delay: calc(var(--dur-slow) / 2); }
+.reveal .glint:nth-child(3) { animation-delay: var(--dur-slow); }
+
+.reveal .caption {
+  animation: discovery var(--dur-slow) var(--ease-out) calc(var(--dur-slow) * 2) 1 both;
+}
+
+@keyframes focus-light {
+  0% { opacity: .32; }
+  25%, 55% { opacity: .85; }
+  100% { opacity: .32; }
+}
+
+@keyframes glass-light {
+  0%, 100% { opacity: 0; }
+  25%, 55% { opacity: 1; }
+}
+
+@keyframes discovery {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { animation: none; }
+  .reveal .halo,
+  .reveal .glint,
+  .reveal .caption { animation: none; }
 }

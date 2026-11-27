@@ -2,7 +2,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Eye } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Eye, RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { illustratedPageHref, illustratedSceneFocusBox, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPage } from '@/lib/reader/illustrated-pages'
 import styles from './IllustratedBookSpread.module.css'
@@ -56,13 +56,27 @@ function SceneFocus({ page, motionOff }: { page: IllustratedPage; motionOff: boo
     return () => observer.disconnect()
   }, [page])
   return (
-    <div ref={root} className="pointer-events-none absolute inset-0" data-scene-focus>
+    <div ref={root} className={`pointer-events-none absolute inset-0 ${reveal.animate && !motionOff ? styles.reveal : ''}`} data-scene-focus>
       {reveal.count > 0 && box && <span key={reveal.count} aria-hidden="true" data-scene-cue
-        style={box} className={`${styles.cue} ${reveal.animate && !motionOff ? styles.reveal : ''}`} />}
-      <button type="button" onClick={event => setReveal(previous => ({ count: previous.count + 1, animate: event.detail > 0 }))}
-        className="pointer-events-auto absolute left-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--bd)] bg-[var(--reading-bg)] px-4 text-xs font-semibold text-[var(--t1)] shadow-[var(--sh-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
-        <Eye size={14} aria-hidden="true" /><span className="break-keep">시험관 보기</span>
-      </button>
+        style={box} className={styles.cue}>
+        <span className={styles.halo} />
+        <span className={styles.glass}>
+          <span data-scene-glint className={styles.glint} />
+          <span data-scene-glint className={styles.glint} />
+          <span data-scene-glint className={styles.glint} />
+        </span>
+      </span>}
+      <div className="absolute left-3 right-3 top-3 flex flex-wrap items-start gap-2">
+        <button type="button" onClick={event => setReveal(previous => ({ count: previous.count + 1, animate: event.detail > 0 }))}
+          className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--bd)] bg-[var(--reading-bg)] px-4 text-xs font-semibold text-[var(--t1)] shadow-[var(--sh-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
+          {reveal.count > 0 ? <RotateCcw size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
+          <span className="break-keep">{reveal.count > 0 ? '시험관 다시 보기' : '시험관 보기'}</span>
+        </button>
+        {reveal.count > 0 && <span key={reveal.count} aria-hidden="true" data-scene-quote
+          className={`${styles.caption} inline-flex min-h-11 items-center rounded-full bg-[var(--reading-bg)] px-3 font-editorial text-sm italic text-[var(--t1)] shadow-[var(--sh-sm)]`}>
+          {"“I've found it!”"}
+        </span>}
+      </div>
       <span role="status" className="sr-only">{reveal.count > 0 ? '홈스가 손에 든 시험관을 그림에서 강조했어요.' : ''}</span>
     </div>
   )
