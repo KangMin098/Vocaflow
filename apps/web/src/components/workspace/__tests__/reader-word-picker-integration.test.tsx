@@ -86,6 +86,21 @@ describe('Reader 페이지 — 키보드 낱말 고르기 배선', () => {
 })
 
 describe('Reader workspace — illustrated pages', () => {
+  it('keeps the motion comparison identical and limits the observation button to Scarlet 16', () => {
+    const paragraphs = buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets)
+    const illustratedPages = resolveScarletIllustratedPages(scarlet.content, scarlet.content_hash, paragraphs)
+    try {
+      for (const page of illustratedPages) {
+        location.query = `mode=read&illustration=${page.number}`
+        const normal = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })
+        expect(normal.includes('시험관 보기')).toBe(page.number === 16)
+        expect(normal).not.toContain('data-scene-cue') // never animate or reveal on entry
+        location.query += '&sceneMotion=off'
+        expect(render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })).toBe(normal)
+      }
+    } finally { location.query = 'mode=read' }
+  })
+
   it('keeps the book and bottom controls in a focus screen with a compact header', () => {
     const paragraphs = buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets)
     const illustratedPages = resolveScarletIllustratedPages(scarlet.content, scarlet.content_hash, paragraphs)

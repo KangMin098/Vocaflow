@@ -1,8 +1,11 @@
 // apps/web/src/components/library/reader/IllustratedBookSpread.tsx
+'use client'
+
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import type { ReactNode } from 'react'
-import { illustratedPageHref, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPage } from '@/lib/reader/illustrated-pages'
+import { ArrowLeft, ArrowRight, Eye } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { illustratedPageHref, illustratedSceneFocusBox, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPage } from '@/lib/reader/illustrated-pages'
+import styles from './IllustratedBookSpread.module.css'
 
 const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:text-[var(--p)]'
 
@@ -39,11 +42,38 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect,
   )
 }
 
-export function IllustratedBookSpread({ page, children, fullscreen = false, onFindScene }: {
+function SceneFocus({ page, motionOff }: { page: IllustratedPage; motionOff: boolean }) {
+  const root = useRef<HTMLDivElement>(null)
+  const [box, setBox] = useState<ReturnType<typeof illustratedSceneFocusBox>>(null)
+  const [reveal, setReveal] = useState({ count: 0, animate: false })
+  useEffect(() => {
+    const element = root.current
+    if (!element) return
+    const measure = () => setBox(illustratedSceneFocusBox(page, element.clientWidth, element.clientHeight))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [page])
+  return (
+    <div ref={root} className="pointer-events-none absolute inset-0" data-scene-focus>
+      {reveal.count > 0 && box && <span key={reveal.count} aria-hidden="true" data-scene-cue
+        style={box} className={`${styles.cue} ${reveal.animate && !motionOff ? styles.reveal : ''}`} />}
+      <button type="button" onClick={event => setReveal(previous => ({ count: previous.count + 1, animate: event.detail > 0 }))}
+        className="pointer-events-auto absolute left-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--bd)] bg-[var(--reading-bg)] px-4 text-xs font-semibold text-[var(--t1)] shadow-[var(--sh-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)]">
+        <Eye size={14} aria-hidden="true" /><span className="break-keep">시험관 보기</span>
+      </button>
+      <span role="status" className="sr-only">{reveal.count > 0 ? '홈스가 손에 든 시험관을 그림에서 강조했어요.' : ''}</span>
+    </div>
+  )
+}
+
+export function IllustratedBookSpread({ page, children, fullscreen = false, onFindScene, sceneMotionOff = false }: {
   page: IllustratedPage
   children: ReactNode
   fullscreen?: boolean
   onFindScene: () => void
+  sceneMotionOff?: boolean
 }) {
   return (
     <div data-illustrated-book className={fullscreen ? 'min-h-0 min-w-0 flex-1 p-2 lg:px-4' : 'mx-auto max-w-[1200px] px-4 pb-8 md:px-6'}>
@@ -57,6 +87,7 @@ export function IllustratedBookSpread({ page, children, fullscreen = false, onFi
             sizes={fullscreen ? '50vw' : '(min-width: 1200px) 576px, (min-width: 1024px) calc(50vw - 24px), calc(100vw - 32px)'}
             alt={page.alt} width={480} height={720} style={{ objectPosition: page.imagePosition }}
             className="absolute inset-0 size-full object-cover" />
+          {page.sceneFocus && <SceneFocus key={page.imageBase} page={page} motionOff={sceneMotionOff} />}
         </figure>
         <div key={page.number} role="region" aria-label="삽화 본문" tabIndex={0} data-reader-text-scroll data-illustration={page.number}
           className={`min-h-0 min-w-0 overscroll-y-contain border-[var(--bd)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] ${fullscreen ? 'overflow-y-auto border-l shadow-[inset_10px_0_20px_-20px_rgba(0,0,0,0.4)]' : 'border-t lg:overflow-y-auto lg:border-l lg:border-t-0'}`}>

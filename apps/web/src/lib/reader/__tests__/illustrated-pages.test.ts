@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
-import { illustratedPageHref, resolveScarletIllustratedPages, sliceIllustratedParagraphs } from '../illustrated-pages'
+import { illustratedPageHref, illustratedSceneFocusBox, resolveScarletIllustratedPages, sliceIllustratedParagraphs } from '../illustrated-pages'
 
 const { content, paragraph_offsets: offsets } = scarlet
 const hash = createHash('sha256').update(content).digest('hex')
@@ -11,6 +11,22 @@ const chapter = buildParagraphsFromContent(content, offsets)
 const pages = resolveScarletIllustratedPages(content, hash, chapter)
 
 describe('Illustrated reader pages for A Study in Scarlet', () => {
+  it('offers a test-tube cue only on the matching Scarlet 16 artwork', () => {
+    expect(pages.filter(page => page.sceneFocus).map(page => [page.number, page.imageBase])).toEqual([[16, '/reading-illustrations/scarlet/p16-v2']])
+    expect(illustratedSceneFocusBox(pages[0]!, 576, 690)).toBeNull()
+    expect(illustratedSceneFocusBox(pages[3]!, 0, 690)).toBeNull()
+  })
+
+  it.each([
+    [320, 480, 131.84, 160.8], // uncropped mobile illustration
+    [576, 690, 237.312, 232.02], // wide PC: vertical crop at 33%
+    [187, 700, 52.4333333333, 234.5], // narrow fullscreen: horizontal crop
+  ])('keeps the cue on the same source point at %s × %s', (width, height, x, y) => {
+    const box = illustratedSceneFocusBox(pages[3]!, width, height)!
+    expect(box.left + box.width / 2).toBeCloseTo(x)
+    expect(box.top + box.height / 2).toBeCloseTo(y)
+  })
+
   it('covers the entire first chapter across six print pages with the original sentence IDs', () => {
     expect(pages.map((page) => page.number)).toEqual([13, 14, 15, 16, 17, 18])
     const sourceSpans = [[222, 2109], [2110, 5015], [5016, 7900], [7902, 10818], [10819, 13688], [13689, 15553]] as const

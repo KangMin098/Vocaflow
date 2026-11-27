@@ -23,9 +23,25 @@ export interface IllustratedPage {
   alt: string
   imageBase: string
   imagePosition: string
+  sceneFocus?: { x: number; y: number; radiusX: number; radiusY: number; positionY: number }
   clueSentenceId: number
   firstSentence: { id: number; offset: number }
   lastSentence: { id: number; offset: number }
+}
+
+// The 480/720 variants share a 2:3 canvas. Match object-cover's crop and object-position.
+export function illustratedSceneFocusBox(page: IllustratedPage, width: number, height: number) {
+  if (!page.sceneFocus || width <= 0 || height <= 0) return null
+  const { x, y, radiusX, radiusY, positionY } = page.sceneFocus
+  const scale = Math.max(width / 480, height / 720)
+  const imageWidth = 480 * scale
+  const imageHeight = 720 * scale
+  return {
+    left: (width - imageWidth) / 2 + imageWidth * (x - radiusX),
+    top: (height - imageHeight) * positionY + imageHeight * (y - radiusY),
+    width: imageWidth * radiusX * 2,
+    height: imageHeight * radiusY * 2,
+  }
 }
 
 export function illustratedPageHref(textId: string, number?: number, mode: 'read' | 'listen' = 'read') {
@@ -48,6 +64,8 @@ export function resolveScarletIllustratedPages(content: string, sourceHash: stri
       alt,
       imageBase: `/reading-illustrations/scarlet/p${number}-v2`,
       imagePosition,
+      // Reviewed against p16-v2: Holmes's test-tube, not his face or the ceiling lamp.
+      ...(number === 16 ? { sceneFocus: { x: 0.412, y: 0.335, radiusX: 0.075, radiusY: 0.06, positionY: 0.33 } } : {}),
       clueSentenceId: clueMatches[0]!.id,
       firstSentence: { id: first.id, offset: start - first.start },
       lastSentence: { id: last.id, offset: end - last.start },

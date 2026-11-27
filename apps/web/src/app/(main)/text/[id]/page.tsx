@@ -714,6 +714,7 @@ export default function WorkspacePage({ params }: PageProps) {
           <IllustratedBookSpread
             page={illustratedPage}
             fullscreen={isFullscreen}
+            sceneMotionOff={searchParams.get('sceneMotion') === 'off'}
             onFindScene={() => setIllustrationClue({ textId: ctx.textId, page: illustratedPage.number })}
           >
             {universe}
