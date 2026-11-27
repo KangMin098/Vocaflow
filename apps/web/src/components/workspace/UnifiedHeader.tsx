@@ -127,7 +127,7 @@ export function UnifiedHeader({
   if (fullscreen?.active && illustratedPageNumber !== undefined) {
     return (
       <header role="banner" data-reader-focus-header className="relative z-30 flex h-12 shrink-0 items-center justify-between gap-4 border-b border-[var(--bd)] bg-[var(--reading-bg)] px-4">
-        <h1 className="min-w-0 truncate font-english text-sm font-semibold text-[var(--t1)]">{book?.title ?? text.title}<span className="ml-3 text-xs font-normal text-[var(--t2)]">{currentChapterIdx}장 · {illustratedPageNumber}쪽</span></h1>
+        <h1 className="min-w-0 truncate font-english text-sm font-semibold text-[var(--t1)]">{book?.title ?? text.title}<span className="ml-3 text-xs font-normal text-[var(--t2)]">{currentChapterIdx}장</span></h1>
         <div className="flex shrink-0 items-center gap-1">
           <div className="relative">
             <button type="button" onClick={() => setIsTypeOpen(o => !o)} aria-label="타이포 설정" aria-haspopup="dialog" aria-expanded={isTypeOpen} aria-controls={isTypeOpen ? typePopoverId : undefined}

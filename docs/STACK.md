@@ -201,12 +201,9 @@ Word Learning Pipeline.
 `@vocaflow/design-tokens` 를 그대로 import 한다 — 영상과 제품이 같은 색·서체를 쓴다.
 상세: [VIDEO_FACTORY.md](./VIDEO_FACTORY.md)
 
-### `@vocaflow/lineart` (2026-11-21 · 작업 L)
+### 정적 도서 삽화 (2026-11-27)
 
-읽기 화면 「라인아트 보기」 무대 — 순수 TS + SVG, 이미지 · 영상 파일 없이 장면 스펙 JSON 으로 그린다.
-`src/lib/*` 는 [line-art-animation](https://github.com/JDhruv14/line-art-animation)(MIT © JDhruv14) 이식 — `LICENSE` · `NOTICE` 유지.
-입구 `.`(무대 · 계획 · 이름 목록, zod 없음 — 켬일 때만 동적 로드) · `./schema`(zod 검증 `validateSpec`, 서버 전용) · `./spec.schema.json`(JSON Schema 2020-12 계약).
-의존성 `zod` ^3.23.8 하나. 시드 SQL 생성 `node packages/lineart/scripts/seed-sql.mjs <spec> <book> <chapter>`.
+도서 읽기는 원문에 연결한 정적 WebP 삽화 또는 코드 SVG 도표를 사용한다. 기존 `@vocaflow/lineart` 애니메이션 패키지·Next 전처리 등록·스펙 API는 영구 제거했다. 제작은 수준·장르별 `illustrationProfile`, 읽기는 `lib/reader/illustrated-pages.ts`를 사용한다. 남아 있는 별도 정적 참조 자산의 MIT 저작권 고지는 해당 자산 폴더에 유지한다.
 
 ---
 

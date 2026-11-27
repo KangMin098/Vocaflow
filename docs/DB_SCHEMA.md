@@ -2319,6 +2319,6 @@ await supabase.rpc(rpcName, { p_result_id: ... })   // ← 리터럴 grep 에 �
 ## 라인아트 장면 스펙 — `book_lineart_specs` ([20261121160000](../supabase/migrations/20261121160000_book_lineart_specs.sql) · 작업 L · 2026-11-21 개발 DB 적용)
 - 열: `id` uuid PK · `book_id` → `library_books(id)` on delete cascade · `chapter_idx` int ≥1 · `version` int ≥1 · `status` draft|published|archived · `spec` jsonb(CHECK: object · `version`='1' · `lines` 배열) · `created_at`. UNIQUE `(book_id, chapter_idx, version)` · 부분 고유 인덱스 `book_lineart_specs_one_published`(장마다 발행본 하나).
 - RLS: `book_lineart_specs_read_published` — anon · authenticated 는 `status='published'` 행만 SELECT. 쓰기 정책 없음(service_role 만 · 시드는 MCP).
-- spec 계약: `packages/lineart/spec.schema.json` + `validateSpec`(장면에 없는 배우 · 알 수 없는 세트/동사/자세 거부 · `lines[].sentence` 증가). `lines[].sentence` = `library_chapters_master.sentence_offsets` 순번(DB 문장), `content_hash` = 장 본문 sha256 — 본문이 바뀌면 화면이 토글을 숨기고 API 는 409.
-- 시드(2026-11-21): A Study in Scarlet(`b7706416-…c310c`) 1장 v1 published — 10장면 · 30줄(DB 문장 2–31). 원본 `packages/lineart/specs/a-study-in-scarlet.ch1.json`.
+- 2026-11-27: 라인아트 애니메이션은 영구 폐기했고 앱의 조회·스펙 API·검증 패키지를 제거했다. 이 테이블은 기존 스키마 이력으로 남으며 이번 코드 전환에서 DB 데이터·구조는 변경하지 않았다. 현재 정적 삽화는 이 테이블을 읽지 않는다.
+- 이전 spec의 `lines[].sentence`는 `library_chapters_master.sentence_offsets` 순번, `content_hash`는 원문 sha256이었다. 과거 시드와 검증 코드는 Git 이력에서만 참조하며 현재 제작 계약으로 사용하지 않는다.
 - 되돌리기: `_rollback_20261121160000_book_lineart_specs.sql`(drop table).

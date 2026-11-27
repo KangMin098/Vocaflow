@@ -1,6 +1,6 @@
 // apps/web/src/lib/reader/illustrated-pages.ts
 import type { TextParagraph } from '@/app/(main)/text/[id]/text-content-helpers'
-import { locateReaderSentences } from '@/lib/lineart/resolve'
+import { locateReaderSentences } from './sentence-spans'
 
 export const SCARLET_BOOK_ID = 'b7706416-107f-4758-9402-f90603c7310c'
 export const SCARLET_ILLUSTRATED_CHAPTER = 1

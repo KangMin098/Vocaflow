@@ -61,10 +61,9 @@ interface Props {
   /** 소스 토글 (사용자 명시 선택 — LS 저장) */
   onSourceChange: (s: AudioSource) => void
   /**
-   * 작업 L — 옵션 줄에 붙는 추가 칩(라인아트). 보이스 장은 「브라우저 음성/원어민 성우」 옆, 아니면 플레이어 바로 위 오른쪽.
-   * 없으면(undefined) 플레이어는 지금과 똑같이 그려진다.
+   * Book navigation shares the playback surface instead of adding a separate footer.
    */
-  optionSlot?: ReactNode
+  navigation?: ReactNode
 }
 
 const MODE_OPTIONS: { mode: PlayMode; label: string; tooltip: string }[] = [
@@ -89,7 +88,7 @@ export function FloatingAudioPlayer({
   chapterAudio,
   source,
   onSourceChange,
-  optionSlot,
+  navigation,
 }: Props) {
   const tts = useTTS()
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -149,19 +148,12 @@ export function FloatingAudioPlayer({
         WebkitBackdropFilter: 'blur(24px) saturate(1.6)',
       }}
     >
-      {/* 작업 L — 보이스 없는 장의 옵션 칩: 플레이어 위 오른쪽(플레이어가 숨으면 같이 숨는다) */}
-      {optionSlot !== undefined && !hasVoice && isVisible && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-full mb-2">
-          <div className="mx-auto flex w-full max-w-[920px] justify-start px-3 sm:justify-end sm:px-5">
-            <div className="pointer-events-auto">{optionSlot}</div>
-          </div>
-        </div>
-      )}
       {/* 하단 고정 바 — 가장자리 flush · 상단 hairline + 위로 향한 soft shadow · 콘텐츠는 중앙 정렬 · 최소 높이 */}
-      <div className="mx-auto flex w-full max-w-[920px] flex-col gap-1 px-3 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-2">
+      <div className={`mx-auto flex w-full flex-col gap-1 px-3 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-2 ${navigation ? 'max-w-[1120px]' : 'max-w-[920px]'}`}>
+        {navigation && <div data-player-navigation className="border-b border-[color-mix(in_srgb,var(--bd)_55%,transparent)] pb-1">{navigation}</div>}
         {/* 소스 토글 (보이스 연결된 챕터만) */}
         {hasVoice && (
-          <SourceToggleRow source={source} onSourceChange={onSourceChange} onClose={dismissible ? onClose : undefined} optionSlot={optionSlot} />
+          <SourceToggleRow source={source} onSourceChange={onSourceChange} onClose={dismissible ? onClose : undefined} />
         )}
 
         {/* 영구 오디오 엘리먼트 */}
@@ -243,12 +235,10 @@ function SourceToggleRow({
   source,
   onSourceChange,
   onClose,
-  optionSlot,
 }: {
   source: AudioSource
   onSourceChange: (s: AudioSource) => void
   onClose?: () => void
-  optionSlot?: ReactNode
 }) {
   const segmented = (
     <Segmented<AudioSource>
@@ -264,14 +254,7 @@ function SourceToggleRow({
   )
   return (
     <div className="flex items-center justify-between gap-2">
-      {optionSlot === undefined ? (
-        segmented
-      ) : (
-        <div className="flex items-center gap-2">
-          {segmented}
-          {optionSlot}
-        </div>
-      )}
+      {segmented}
       {onClose && <CloseButton onClose={onClose} />}
     </div>
   )

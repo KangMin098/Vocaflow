@@ -61,14 +61,14 @@ export function ChapterBottomNav({ chapters, currentChapterIdx, compact = false 
 
   if (compact) {
     return (
-      <nav aria-label="장 이동" className="flex shrink-0 items-center justify-center gap-1 overflow-x-auto border-t border-[var(--bd)] bg-[var(--reading-bg)] px-3 py-1">
+      <nav aria-label="장 이동" className="flex min-w-0 items-center gap-0.5 overflow-x-auto">
         <span className="mr-2 shrink-0 break-keep text-xs text-[var(--t2)]">장</span>
         {sorted.map(chapter => (
           <button key={chapter.chapterIdx} type="button" onClick={() => go(chapter)}
             aria-current={chapter.chapterIdx === currentChapterIdx ? 'page' : undefined}
             aria-label={chapter.chapterTitle ? `Chapter ${chapter.chapterIdx} — ${chapter.chapterTitle}` : `Chapter ${chapter.chapterIdx}`}
             title={chapter.chapterTitle ?? `Chapter ${chapter.chapterIdx}`}
-            className="grid size-11 shrink-0 place-items-center rounded-full text-sm tabular-nums text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:font-semibold aria-[current=page]:text-[var(--p)]">
+            className="relative grid size-11 shrink-0 place-items-center rounded-[var(--r-sm)] text-xs tabular-nums text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] aria-[current=page]:font-bold aria-[current=page]:text-[var(--p)] after:absolute after:bottom-1 after:left-1/2 after:h-0.5 after:w-3 after:-translate-x-1/2 after:rounded-full after:bg-transparent aria-[current=page]:after:bg-[var(--p)]">
             {chapter.chapterIdx}
           </button>
         ))}

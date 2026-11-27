@@ -18,7 +18,7 @@ import type {
 } from '@/components/workspace/WorkspaceBookContext';
 import type { CEFRLevel, LibraryText } from '@/types/library';
 import { TextContentProvider, type TextContentData } from './text-content-context';
-import { lineArtAvailable, sha256Hex } from '@/lib/lineart/server';
+import { createHash } from 'node:crypto';
 import { resolveScarletIllustratedPages, SCARLET_BOOK_ID, SCARLET_ILLUSTRATED_CHAPTER } from '@/lib/reader/illustrated-pages';
 import { TextLayoutReadFailure } from './layout-read-failure';
 import { ReaderViewerGate } from './reader-viewer-gate';
@@ -155,8 +155,6 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
   let articleSourceHref: string | null = null;
   // v06.53 — 그림책 페이지별 삽화 (StoryWeaver 등) — 현재 챕터에 노출
   let illustrations: BookIllustration[] | null = null;
-  // 작업 L — 라인아트 스펙 깃발
-  let lineArt = false;
   // 도서 · 형제 챕터 읽기 실패 — 본문은 읽혔으니 그대로 보이고, 도서 정보만 못 불러왔다고 알린다.
   //   예전에는 오류를 버려 챕터 목록 · 이전/다음 장 · 저자 · 낭독이 말없이 사라졌다(독립 글처럼 보였다).
   let bookContextUnavailable = false;
@@ -168,8 +166,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
     let bookRes: Res = { data: null, error: null };
     let siblingsRes: Res = { data: null, error: null };
     try {
-      let lineArtFlag = false;
-      [bookRes, siblingsRes, lineArtFlag] = (await Promise.all([
+      [bookRes, siblingsRes] = (await Promise.all([
       client
         .from('library_books')
         .select('id, title, author, cefr_level, chapter_count, librivox_audio, illustrations, audio_url')
@@ -181,10 +178,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
         .eq('user_id', text.user_id)
         .eq('library_book_id', text.library_book_id)
         .order('chapter_idx', { ascending: true }),
-      // 작업 L — 발행 라인아트 스펙 유무(해시 한 줄 · 실패는 false). 토글 표시에만 쓴다.
-      lineArtAvailable(client, text.library_book_id, text.chapter_idx, text.content ?? ''),
-      ])) as [Res, Res, boolean];
-      lineArt = lineArtFlag;
+      ])) as [Res, Res];
     } catch {
       bookRes = { data: null, error: 'threw' };
     }
@@ -510,7 +504,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
     };
     const paragraphs = buildParagraphsFromContent(content, paragraphOffsets, chapterWords);
     const illustratedPages = text.library_book_id === SCARLET_BOOK_ID && text.chapter_idx === SCARLET_ILLUSTRATED_CHAPTER
-      ? resolveScarletIllustratedPages(content, sha256Hex(content), paragraphs)
+      ? resolveScarletIllustratedPages(content, createHash('sha256').update(content, 'utf8').digest('hex'), paragraphs)
       : undefined;
 
     return {
@@ -542,7 +536,6 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       chapterAudio,
       illustrations,
       illustratedPages,
-      lineArt,
       text: partial,
       paragraphs,
       // T-0209 — 복기 근거 문장 결속용 해시 · 번호 표(본문 자체는 다시 싣지 않는다)

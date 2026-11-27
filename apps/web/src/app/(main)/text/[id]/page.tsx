@@ -4,11 +4,9 @@
 'use client'
 
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
-const BookReadingScene = dynamic(() => import('@/components/book-reading-scenes/BookReadingScene'), { ssr: false })
 import { readerScopeQuery, readerWordsHref } from '@/lib/wordvault/source-filter'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 import { SpellForge } from '@/components/spellforge/SpellForge'
@@ -56,9 +54,6 @@ import { annotateSupport } from './text-content-helpers'
 import { chapterProgressPercent } from './chapter-progress'
 import { ArticlePracticeEntry } from './article-practice-entry'
 
-// 작업 L — 「라인아트 보기」 붙이개. 발행 스펙이 있는 장(ctx.lineArt)에서만 받는다 — 없는 글은 이 청크를 받지 않는다.
-const LineArtSpread = lazy(() => import('@/components/lineart/LineArtControls').then((m) => ({ default: m.LineArtSpread })))
-const LineArtChip = lazy(() => import('@/components/lineart/LineArtControls').then((m) => ({ default: m.LineArtChip })))
 
 const MODE_STATUS: Record<ModeKey, ModeStatus> = {
   listen: 'done',
@@ -154,7 +149,7 @@ export default function WorkspacePage({ params }: PageProps) {
   const readingMode = currentMode === 'read' || currentMode === 'listen' ? currentMode : null
   const illustrationParam = searchParams.get('illustration')
   const illustratedPage = readingMode && !visibleChapterAnchor
-    ? ctx.illustratedPages?.find((page) => String(page.number) === illustrationParam)
+    ? ctx.illustratedPages?.find((page) => String(page.number) === illustrationParam) ?? (!illustrationParam ? ctx.illustratedPages?.[0] : undefined)
     : undefined
   const [illustrationClue, setIllustrationClue] = useState<{ textId: string; page: number } | null>(null)
   const visibleIllustrationClue = illustrationClue?.textId === ctx.textId && illustrationClue.page === illustratedPage?.number
@@ -647,7 +642,7 @@ export default function WorkspacePage({ params }: PageProps) {
       onWordHover={handleWordHover}
       onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}
       playingSentenceId={playingSentenceId}
-      chapterMeta={illustratedPage ? { label: `Chapter 1 · ${illustratedPage.number}쪽` } : chapterMeta}
+      chapterMeta={illustratedPage ? { label: 'Chapter 1' } : chapterMeta}
       articleSourceHref={ctx?.articleSourceHref ?? null}
       anchorSentenceId={illustratedPage
         ? visibleIllustrationClue ? illustratedPage.clueSentenceId : null
@@ -659,8 +654,6 @@ export default function WorkspacePage({ params }: PageProps) {
       lookupScope={ctx.textId ?? ''}
     />
   )
-  // 작업 L — 그림의 순차 애니메이션 · 장면 페이드는 음성이 실제로 재생 중일 때만(따라읽기 포함)
-  const lineArtPlaying = isShadow ? shadow.state.sentenceIdx !== null : effectiveSource === 'browser' && tts.state.state === 'playing'
 
   return (
     <div
@@ -697,7 +690,7 @@ export default function WorkspacePage({ params }: PageProps) {
           wordblitzHref={wordblitzHref}
           arcadeHref={arcadeHref}
         />
-        {illustrationChapterTextId && readingMode && !(isFullscreen && illustratedPage) && (
+        {illustrationChapterTextId && readingMode && !illustratedPage && (
           <IllustratedBookNav textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
             currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
         )}
@@ -717,9 +710,6 @@ export default function WorkspacePage({ params }: PageProps) {
           />
         )}
 
-        {!illustratedPage && process.env.NODE_ENV === 'development' && searchParams.get('readingScene') === '1' && currentMode === 'read' && <BookReadingScene enabled bookId={ctx.libraryBookId} chapter={ctx.chapterIdx} content={scriptContent} sourceRoot={sourceReaderRef} onSource={phrase => { const matches = chapterSentences.filter(sentence => sentence.text.includes(phrase)); if (matches.length === 1) sourceSentenceAction(matches[0]!.text)?.() }} />}
-
-        {/* 작업 L — 라인아트: 스펙 있는 장만 펼침으로 감싼다(불러오는 동안은 본문 그대로). 끔이면 화면은 지금과 같다. */}
         {illustratedPage ? (
           <IllustratedBookSpread
             page={illustratedPage}
@@ -728,12 +718,6 @@ export default function WorkspacePage({ params }: PageProps) {
           >
             {universe}
           </IllustratedBookSpread>
-        ) : ctx.lineArt ? (
-          <Suspense fallback={universe}>
-            <LineArtSpread textId={text.id} sentenceId={playingSentenceId} playing={lineArtPlaying}>
-              {universe}
-            </LineArtSpread>
-          </Suspense>
         ) : (
           universe
         )}
@@ -742,7 +726,7 @@ export default function WorkspacePage({ params }: PageProps) {
         {!(isFullscreen && illustratedPage) && <ArticlePracticeEntry practice={ctx?.articlePractice} />}
 
         {/* Chapter bottom nav — 책 chapter context 만 (사용자 직접 입력 텍스트는 Pagination) */}
-        {!(isFullscreen && illustratedPage) && ctx?.libraryBookId && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
+        {!illustratedPage && ctx?.libraryBookId && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
           <div
             className={`mx-auto max-w-[680px] px-6 pb-10 md:px-8 ${
               isFocusMode ? 'opacity-30' : 'opacity-100'
@@ -779,13 +763,6 @@ export default function WorkspacePage({ params }: PageProps) {
         </footer>}
       </div>
 
-      {isFullscreen && illustratedPage && illustrationChapterTextId && readingMode && (
-        <IllustratedBookNav compact textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
-          currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
-      )}
-      {isFullscreen && illustratedPage && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
-        <ChapterBottomNav compact chapters={ctx.chapters} currentChapterIdx={ctx.chapterIdx} />
-      )}
 
       {/* Floating Components */}
       <RecallCard
@@ -814,21 +791,21 @@ export default function WorkspacePage({ params }: PageProps) {
       {/* 따라읽기 중엔 듣기 player 숨김 — speechSynthesis 자원 충돌 차단 */}
       {!isShadow && (
         <FloatingAudioPlayer
-          isVisible={audioVisible || (isFullscreen && Boolean(illustratedPage))}
+          isVisible={audioVisible || Boolean(illustratedPage)}
           docked={isFullscreen}
-          dismissible={!(isFullscreen && illustratedPage)}
+          dismissible={!illustratedPage}
           sentences={sentenceItems}
           onClose={handleAudioClose}
           chapterAudio={chapterAudio}
           source={effectiveSource}
           onSourceChange={handleSourceChange}
-          optionSlot={
-            ctx.lineArt && !illustratedPage ? (
-              <Suspense fallback={null}>
-                <LineArtChip />
-              </Suspense>
-            ) : undefined
-          }
+          navigation={illustratedPage && illustrationChapterTextId && readingMode ? (
+            <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-6 gap-y-1 sm:justify-between">
+              <IllustratedBookNav compact textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
+                currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
+              {ctx.chapterIdx != null && ctx.chapters.length > 1 && <ChapterBottomNav compact chapters={ctx.chapters} currentChapterIdx={ctx.chapterIdx} />}
+            </div>
+          ) : undefined}
         />
       )}
 

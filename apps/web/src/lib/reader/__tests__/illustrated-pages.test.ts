@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
-import scarlet from '@/lib/lineart/__fixtures__/scarlet-ch1.json'
+import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
 import { illustratedPageHref, resolveScarletIllustratedPages, sliceIllustratedParagraphs } from '../illustrated-pages'
 
 const { content, paragraph_offsets: offsets } = scarlet

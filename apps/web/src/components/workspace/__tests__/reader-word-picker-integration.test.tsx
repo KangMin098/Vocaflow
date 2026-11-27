@@ -35,7 +35,7 @@ import WorkspacePage from '@/app/(main)/text/[id]/page'
 import { TextContentProvider, type TextContentData } from '@/app/(main)/text/[id]/text-content-context'
 import { ToastProvider } from '@/components/ui/Toast'
 import { annotateSupport, buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
-import scarlet from '@/lib/lineart/__fixtures__/scarlet-ch1.json'
+import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
 import { resolveScarletIllustratedPages, SCARLET_BOOK_ID } from '@/lib/reader/illustrated-pages'
 import { collectLookupSurfaces } from '../ReaderWordPicker'
 import type { Word } from '@/types/library'
@@ -100,7 +100,9 @@ describe('Reader workspace — illustrated pages', () => {
       expect(html).toContain('aria-label="전체 화면 종료"')
       expect(html).toContain('aria-label="타이포 설정"')
       expect(html).toContain('aria-label="오디오 플레이어"')
-      expect(html.indexOf('aria-label="삽화 쪽 선택"')).toBeGreaterThan(html.indexOf('data-illustrated-book'))
+      expect(html.indexOf('aria-label="그림 이동"')).toBeGreaterThan(html.indexOf('aria-label="오디오 플레이어"'))
+      expect(html.indexOf('aria-label="장 이동"')).toBeGreaterThan(html.indexOf('aria-label="오디오 플레이어"'))
+      expect(html).not.toContain('13쪽')
       expect(html).not.toContain('오늘도 좋은 페이스예요')
       expect(html).not.toContain('aria-label="북마크 추가"')
       expect(html).toContain('aria-label="장 이동"')
@@ -117,10 +119,9 @@ describe('Reader workspace — illustrated pages', () => {
     location.query = 'mode=listen&illustration=15'
     try {
       const html = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })
-      expect(html).toContain('aria-label="15쪽 본문"')
+      expect(html).toContain('aria-label="삽화 본문"')
       expect(html).toContain('/reading-illustrations/scarlet/p15-v2-720.webp')
       expect(html).toContain('mode=listen&amp;illustration=14')
-      expect(html).toContain('mode=listen&amp;illustration=13')
       expect(html).toContain('mode=listen&amp;illustration=16')
       expect(html).toContain('그림 속 장면을 원문에서 찾기')
       expect(html).toContain('aria-label="전체 화면"')
@@ -131,6 +132,16 @@ describe('Reader workspace — illustrated pages', () => {
     } finally {
       location.query = 'mode=read'
     }
+  })
+
+  it('opens the static first scene by default and ignores the retired animation flag', () => {
+    const paragraphs = buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets)
+    const illustratedPages = resolveScarletIllustratedPages(scarlet.content, scarlet.content_hash, paragraphs)
+    const html = render(paragraphs, Object.assign({ libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages }, { lineArt: true }))
+    expect(html).toContain('/reading-illustrations/scarlet/p13-v2-720.webp')
+    expect(html).toContain('data-illustration="13"')
+    expect(html).not.toContain('data-lineart')
+    expect(html).not.toContain('라인아트')
   })
 
   it('links chapter 10 to the reader’s own chapter 1', () => {

@@ -274,7 +274,6 @@ const nextConfig = {
   // - @vocaflow/design-tokens: CSS 변수
   // - @vocaflow/ui-shared: 공유 UI 로직
   // - @vocaflow/video-factory: 영상 id 규칙(공장과 앱의 단일 출처)
-  // - @vocaflow/lineart: 읽기 화면 라인아트 무대(작업 L · 토글이 켜질 때만 동적 로드)
   transpilePackages: [
     '@vocaflow/vcb-core',
     '@vocaflow/vcb-curate-core',
@@ -283,7 +282,6 @@ const nextConfig = {
     '@vocaflow/design-tokens',
     '@vocaflow/ui-shared',
     '@vocaflow/video-factory',
-    '@vocaflow/lineart',
   ],
   // 도서 원천 표지/삽화 이미지 (next/image 서버 캐시·webp·리사이즈). 핫링크 회피 + 최적화.
   //   - Project Gutenberg: pg{id}.cover.medium.jpg
