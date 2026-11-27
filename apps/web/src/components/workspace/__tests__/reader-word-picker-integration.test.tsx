@@ -94,8 +94,9 @@ describe('Reader workspace — illustrated pages', () => {
         location.query = `mode=read&illustration=${page.number}`
         const normal = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })
         expect(normal.includes('시험관 보기')).toBe(page.number === 16)
-        expect(normal.includes('홈스는 뭘 찾았을까?')).toBe(page.number === 16)
-        expect(normal).not.toContain('data-scene-source') // optional story follow-up appears after observation
+        expect(normal).not.toContain('홈스는 뭘 찾았을까?')
+        expect(normal).not.toContain('data-scene-source')
+        expect(normal).not.toContain('data-scene-quote')
         expect(normal).not.toContain('data-scene-cue') // never animate or reveal on entry
         location.query += '&sceneMotion=off'
         expect(render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })).toBe(normal)

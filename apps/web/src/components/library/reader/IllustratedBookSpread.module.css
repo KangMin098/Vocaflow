@@ -7,11 +7,11 @@
 .halo {
   position: absolute;
   inset: 0;
-  opacity: .32;
+  opacity: .2;
   background: radial-gradient(ellipse, rgba(255, 244, 213, .9) 0%, rgba(255, 225, 154, .6) 30%, rgba(255, 225, 154, 0) 72%);
 }
 
-/* Fixed to the painted tube; only the opacity of its three reflections changes. */
+/* Fixed to the painted tube; overlapping reflections create one continuous sweep. */
 .glass {
   position: absolute;
   left: 44%;
@@ -25,54 +25,48 @@
 
 .glint {
   position: absolute;
-  left: -45%;
-  width: 190%;
-  height: 44%;
+  left: -25%;
+  width: 150%;
+  height: 28%;
   opacity: 0;
-  background: radial-gradient(ellipse, rgba(255, 255, 246, 1) 0%, rgba(255, 249, 213, .95) 24%, rgba(255, 222, 151, .65) 45%, rgba(255, 222, 151, 0) 72%);
+  background: radial-gradient(ellipse, rgba(255, 255, 248, 1) 0%, rgba(255, 250, 226, .95) 30%, rgba(255, 236, 192, 0) 75%);
 }
 
-.glint:nth-child(1) { top: -5%; }
-.glint:nth-child(2) { top: 28%; }
-.glint:nth-child(3) { top: 61%; }
-
-.caption {
-  opacity: 1;
-}
+.glint:nth-child(1) { top: -7%; }
+.glint:nth-child(2) { top: 7%; }
+.glint:nth-child(3) { top: 21%; }
+.glint:nth-child(4) { top: 35%; }
+.glint:nth-child(5) { top: 49%; }
+.glint:nth-child(6) { top: 63%; }
+.glint:nth-child(7) { top: 77%; }
 
 .reveal .halo {
   animation: focus-light calc(var(--dur-slow) * 3) var(--ease-out) 1 both;
 }
 
 .reveal .glint {
-  animation: glass-light calc(var(--dur-slow) * 2) var(--ease-out) 1 both;
+  animation: glass-light var(--dur-slow) var(--ease-out) 1 both;
 }
 
-.reveal .glint:nth-child(2) { animation-delay: calc(var(--dur-slow) / 2); }
-.reveal .glint:nth-child(3) { animation-delay: var(--dur-slow); }
-
-.reveal .caption {
-  animation: discovery var(--dur-slow) var(--ease-out) calc(var(--dur-slow) * 2) 1 both;
-}
+.reveal .glint:nth-child(2) { animation-delay: calc(var(--dur-slow) / 3); }
+.reveal .glint:nth-child(3) { animation-delay: calc(var(--dur-slow) * 2 / 3); }
+.reveal .glint:nth-child(4) { animation-delay: var(--dur-slow); }
+.reveal .glint:nth-child(5) { animation-delay: calc(var(--dur-slow) * 4 / 3); }
+.reveal .glint:nth-child(6) { animation-delay: calc(var(--dur-slow) * 5 / 3); }
+.reveal .glint:nth-child(7) { animation-delay: calc(var(--dur-slow) * 2); }
 
 @keyframes focus-light {
-  0% { opacity: .32; }
-  25%, 55% { opacity: .85; }
-  100% { opacity: .32; }
+  0% { opacity: .2; }
+  25%, 55% { opacity: .6; }
+  100% { opacity: .2; }
 }
 
 @keyframes glass-light {
   0%, 100% { opacity: 0; }
-  25%, 55% { opacity: 1; }
-}
-
-@keyframes discovery {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  35% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal .halo,
-  .reveal .glint,
-  .reveal .caption { animation: none; }
+  .reveal .glint { animation: none; }
 }
