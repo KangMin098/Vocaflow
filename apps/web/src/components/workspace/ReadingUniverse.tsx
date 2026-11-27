@@ -81,6 +81,8 @@ interface ReadingUniverseProps {
   lookupScope?: string
   /** 지원 토큰 표시 여부 (레벨 적응형 — 기본 표시) */
   showSupport?: boolean
+  /** A printed leaf can start mid-sentence. */
+  showDropCap?: boolean
   /** 기사 글의 공개 원문 주소 — 장 표식 출처가 있으면 그쪽이 우선(중복 표시 없음) */
   articleSourceHref?: string | null
   /**
@@ -125,6 +127,7 @@ function renderLookupTokens(text: string): React.ReactNode[] {
 export function ReadingUniverse({
   paragraphs,
   illustrations,
+  showDropCap = true,
   isFocusMode,
   onWordHover,
   onSentencePlay,
@@ -316,7 +319,7 @@ export function ReadingUniverse({
             // 장 표식 문단은 문장이 비어 있다(출처는 위 장 머리 링크) — 자리만 남기고 그리지 않는다(문단 번호 유지)
             hidden={Boolean(p.chapterMarker)}
             className={`group/paragraph relative mb-4 whitespace-pre-line md:mb-5 ${
-              pIdx === firstTextIdx
+              showDropCap && pIdx === firstTextIdx
                 ? '[&::first-letter]:float-left [&::first-letter]:mr-2.5 [&::first-letter]:mt-1.5 [&::first-letter]:font-english [&::first-letter]:text-[3.2em] [&::first-letter]:font-[700] [&::first-letter]:leading-[0.9] [&::first-letter]:text-[var(--p)]'
                 : ''
             } `}

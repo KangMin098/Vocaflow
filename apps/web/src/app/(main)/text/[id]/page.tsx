@@ -27,6 +27,7 @@ import { Pagination } from '@/components/workspace/Pagination'
 import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
 import { RecallCard } from '@/components/workspace/RecallCard'
 import { ShadowReadAlong } from '@/components/workspace/ShadowReadAlong'
+import { IllustratedBookNav, IllustratedBookSpread } from '@/components/library/reader/IllustratedBookSpread'
 import { SupportGloss } from '@/components/workspace/SupportGloss'
 import { WordLookupPopover, type WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
 import { UnifiedHeader } from '@/components/workspace/UnifiedHeader'
@@ -47,6 +48,7 @@ import {
   type TextParagraph,
 } from './text-content-context'
 import { useTextBookmark, type BookmarkNotice } from '@/lib/text-viewer/bookmark'
+import { SCARLET_BOOK_ID, SCARLET_ILLUSTRATED_CHAPTER, sliceIllustratedParagraphs } from '@/lib/reader/illustrated-pages'
 import { useToast } from '@/components/ui/Toast'
 import { annotateSupport } from './text-content-helpers'
 import { chapterProgressPercent } from './chapter-progress'
@@ -146,6 +148,20 @@ export default function WorkspacePage({ params }: PageProps) {
   const [chapterAnchor, setChapterAnchor] = useState<{ context: string; sentenceId: number; quizGeneration: number } | null>(null)
   const chapterAnchorSentenceId = visibleChapterSourceAnchor(chapterAnchor, chapterSourceContext, quizGeneration)
   const visibleChapterAnchor = chapterAnchorSentenceId !== null ? chapterAnchor : null
+  const readingMode = currentMode === 'read' || currentMode === 'listen' ? currentMode : null
+  const illustrationParam = searchParams.get('illustration')
+  const illustratedPage = readingMode && !visibleChapterAnchor
+    ? ctx.illustratedPages?.find((page) => String(page.number) === illustrationParam)
+    : undefined
+  const illustrationChapterTextId = ctx.libraryBookId === SCARLET_BOOK_ID && readingMode
+    ? ctx.chapterIdx === SCARLET_ILLUSTRATED_CHAPTER
+      ? ctx.illustratedPages?.length ? ctx.textId : undefined
+      : ctx.chapters.find((chapter) => chapter.chapterIdx === SCARLET_ILLUSTRATED_CHAPTER)?.textId
+    : undefined
+  const readingParagraphs = useMemo(
+    () => illustratedPage ? sliceIllustratedParagraphs(paragraphs, illustratedPage) : paragraphs,
+    [paragraphs, illustratedPage],
+  )
   // Explicit requests may revisit the same sentence. Keep Quiz's once-only anchor movement unchanged.
   useEffect(() => {
     if (!visibleChapterAnchor) return
@@ -258,6 +274,7 @@ export default function WorkspacePage({ params }: PageProps) {
   const [lookupKeyboardScope, setLookupKeyboardScope] = useState<string | null>(null)
   const lookupOpenerRef = useRef<HTMLElement | null>(null)
   const tts = useTTS()
+  const { stop: stopTts } = tts
   // v06.32 — 듣기 player 항상 가시화 (사용자 명시 요청)
   const [audioVisible, setAudioVisible] = useState(true)
 
@@ -365,8 +382,8 @@ export default function WorkspacePage({ params }: PageProps) {
 
   // T-0331 — 지금 자료 범위 = 글 id + 지금 그린 문단 내용(새 DB 필드 없음). 키보드로 연 창은 이 범위가 같을 때만 그린다(렌더 중 판정 — effect 전에 낡은 창이 보이지 않는다).
   const lookupScope = useMemo(
-    () => JSON.stringify([ctx.textId, paragraphs.map((p) => p.sentences.map((s) => s.parts.map((part) => part.text)))]),
-    [ctx.textId, paragraphs],
+    () => JSON.stringify([ctx.textId, readingParagraphs.map((p) => p.sentences.map((s) => s.parts.map((part) => part.text)))]),
+    [ctx.textId, readingParagraphs],
   )
   const lookupScopeRef = useRef(lookupScope)
   lookupScopeRef.current = lookupScope
@@ -412,10 +429,20 @@ export default function WorkspacePage({ params }: PageProps) {
     if (lookupStale) handleLookupClose()
   }, [lookupStale, handleLookupClose])
 
+  const previousIllustration = useRef(illustratedPage?.number)
+  useEffect(() => {
+    if (previousIllustration.current === illustratedPage?.number) return
+    previousIllustration.current = illustratedPage?.number
+    stopTts()
+    handleLookupClose()
+    handleRecallClose()
+    handleSupportClose()
+  }, [illustratedPage?.number, stopTts, handleLookupClose, handleRecallClose, handleSupportClose])
+
   // v06.32 — paragraphs → SentenceItem[] (TTS controller queue)
   const sentenceItems: SentenceItem[] = useMemo(() => {
     const items: SentenceItem[] = []
-    paragraphs.forEach((p) => {
+    readingParagraphs.forEach((p) => {
       p.sentences.forEach((s) => {
         const text = s.parts.map((part) => part.text).join('')
         items.push({
@@ -426,7 +453,7 @@ export default function WorkspacePage({ params }: PageProps) {
       })
     })
     return items
-  }, [paragraphs])
+  }, [readingParagraphs])
 
   // v06.x — 따라읽기(shadow): 같은 페이지에서 문장 듣기 → 따라 말하기 연속 루프
   const shadow = useShadowSession(sentenceItems, tts.state.selectedVoiceURI)
@@ -603,13 +630,14 @@ export default function WorkspacePage({ params }: PageProps) {
 
   const universe = (
     <ReadingUniverse
-      paragraphs={paragraphs}
-      illustrations={ctx?.illustrations ?? null}
+      paragraphs={readingParagraphs}
+      illustrations={illustratedPage ? null : ctx.illustrations}
+      showDropCap={!illustratedPage}
       isFocusMode={isFocusMode}
       onWordHover={handleWordHover}
       onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}
       playingSentenceId={playingSentenceId}
-      chapterMeta={chapterMeta}
+      chapterMeta={illustratedPage ? { label: `Chapter 1 · ${illustratedPage.number}쪽` } : chapterMeta}
       articleSourceHref={ctx?.articleSourceHref ?? null}
       anchorSentenceId={visibleChapterAnchor?.sentenceId ?? anchorSentenceId}
       anchorAutoMove={visibleChapterAnchor ? false : anchorAutoMove}
@@ -638,6 +666,7 @@ export default function WorkspacePage({ params }: PageProps) {
         onToggleFocus={toggleFocus}
         isFocusMode={isFocusMode}
         currentMode={currentMode}
+        illustratedPageNumber={illustratedPage?.number}
         modeStatus={MODE_STATUS}
         wordsHref={wordsHref}
         flashcardHref={flashcardHref}
@@ -645,6 +674,10 @@ export default function WorkspacePage({ params }: PageProps) {
         wordblitzHref={wordblitzHref}
         arcadeHref={arcadeHref}
       />
+      {illustrationChapterTextId && readingMode && (
+        <IllustratedBookNav textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
+          currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
+      )}
       {bookmark.state === 'unavailable' && (
         <p role="status" className="mx-auto m-0 max-w-3xl break-keep px-4 pt-2 font-body text-[12.5px] text-[var(--t2)]" data-testid="bookmark-unavailable">
           북마크 상태를 불러오지 못했어요. 표시된 별이 저장된 값과 다를 수 있어요.
@@ -661,10 +694,12 @@ export default function WorkspacePage({ params }: PageProps) {
         />
       )}
 
-      {process.env.NODE_ENV === 'development' && searchParams.get('readingScene') === '1' && currentMode === 'read' && <BookReadingScene enabled bookId={ctx.libraryBookId} chapter={ctx.chapterIdx} content={scriptContent} sourceRoot={sourceReaderRef} onSource={phrase => { const matches = chapterSentences.filter(sentence => sentence.text.includes(phrase)); if (matches.length === 1) sourceSentenceAction(matches[0]!.text)?.() }} />}
+      {!illustratedPage && process.env.NODE_ENV === 'development' && searchParams.get('readingScene') === '1' && currentMode === 'read' && <BookReadingScene enabled bookId={ctx.libraryBookId} chapter={ctx.chapterIdx} content={scriptContent} sourceRoot={sourceReaderRef} onSource={phrase => { const matches = chapterSentences.filter(sentence => sentence.text.includes(phrase)); if (matches.length === 1) sourceSentenceAction(matches[0]!.text)?.() }} />}
 
       {/* 작업 L — 라인아트: 스펙 있는 장만 펼침으로 감싼다(불러오는 동안은 본문 그대로). 끔이면 화면은 지금과 같다. */}
-      {ctx?.lineArt ? (
+      {illustratedPage ? (
+        <IllustratedBookSpread page={illustratedPage}>{universe}</IllustratedBookSpread>
+      ) : ctx.lineArt ? (
         <Suspense fallback={universe}>
           <LineArtSpread textId={text.id} sentenceId={playingSentenceId} playing={lineArtPlaying}>
             {universe}
@@ -748,7 +783,7 @@ export default function WorkspacePage({ params }: PageProps) {
           source={effectiveSource}
           onSourceChange={handleSourceChange}
           optionSlot={
-            ctx?.lineArt ? (
+            ctx.lineArt && !illustratedPage ? (
               <Suspense fallback={null}>
                 <LineArtChip />
               </Suspense>

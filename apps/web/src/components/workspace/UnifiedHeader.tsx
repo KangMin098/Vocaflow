@@ -59,6 +59,7 @@ interface UnifiedHeaderProps {
   isFocusMode: boolean
   /** Phase 11.16.1 — ModePills 통합 (Row 3) */
   currentMode: ModeKey
+  illustratedPageNumber?: number
   modeStatus: Record<ModeKey, ModeStatus>
   /** "단어" 모드 클릭 시 이동할 단어장(WordVault) href — 자료별로 page.tsx 에서 계산 */
   wordsHref: string
@@ -85,6 +86,7 @@ export function UnifiedHeader({
   onToggleFocus,
   isFocusMode,
   currentMode,
+  illustratedPageNumber,
   modeStatus,
   wordsHref,
   flashcardHref,
@@ -332,6 +334,7 @@ export function UnifiedHeader({
       <ModePills
         textId={currentTextId}
         currentMode={currentMode}
+        illustratedPageNumber={illustratedPageNumber}
         modeStatus={modeStatus}
         isFocusMode={isFocusMode}
         wordsHref={wordsHref}

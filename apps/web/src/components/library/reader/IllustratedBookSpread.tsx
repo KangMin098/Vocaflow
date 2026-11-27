@@ -1,0 +1,57 @@
+// apps/web/src/components/library/reader/IllustratedBookSpread.tsx
+import Link from 'next/link'
+import type { ReactNode } from 'react'
+import { illustratedPageHref, type IllustratedPage } from '@/lib/reader/illustrated-pages'
+
+const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:text-[var(--p)]'
+
+export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect }: {
+  textId: string
+  pages: IllustratedPage[]
+  currentPage?: IllustratedPage
+  mode: 'read' | 'listen'
+  onSelect: () => void
+}) {
+  return (
+    <nav aria-label="삽화 쪽 선택" className="mx-auto flex max-w-[1200px] flex-wrap gap-2 px-4 pb-2 pt-3 md:px-6">
+      {pages.length > 0 && (
+        <Link href={illustratedPageHref(textId, undefined, mode)} scroll={false} prefetch={false} onClick={onSelect}
+          aria-current={currentPage ? undefined : 'page'} className={linkClass}>
+          1장 전체
+        </Link>
+      )}
+      {pages.map((page) => (
+        <Link key={page.number} href={illustratedPageHref(textId, page.number, mode)} scroll={false} prefetch={false}
+          onClick={onSelect} aria-current={page.number === currentPage?.number ? 'page' : undefined} className={linkClass}>
+          삽화 {page.number}쪽
+        </Link>
+      ))}
+      {pages.length === 0 && (
+        <Link href={illustratedPageHref(textId, 14, mode)} prefetch={false} className={linkClass}>
+          1장 삽화 보기
+        </Link>
+      )}
+    </nav>
+  )
+}
+
+export function IllustratedBookSpread({ page, children }: { page: IllustratedPage; children: ReactNode }) {
+  return (
+    <div className="mx-auto max-w-[1200px] px-4 pb-8 md:px-6">
+      <div className="grid overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--reading-bg)] lg:h-[clamp(560px,calc(100dvh-210px),800px)] lg:grid-cols-2">
+        <figure className="relative m-0 aspect-[2/3] overflow-hidden bg-[var(--bg2)] lg:aspect-auto lg:min-h-0">
+          {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
+            sizes="(min-width: 1200px) 576px, (min-width: 1024px) calc(50vw - 24px), calc(100vw - 32px)"
+            alt={page.alt} width={480} height={720} style={{ objectPosition: page.imagePosition }}
+            className="absolute inset-0 size-full object-cover" />
+        </figure>
+        <div key={page.number} role="region" aria-label={`${page.number}쪽 본문`} tabIndex={0}
+          className="min-w-0 border-t border-[var(--bd)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] lg:min-h-0 lg:overflow-y-auto lg:border-l lg:border-t-0">
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}

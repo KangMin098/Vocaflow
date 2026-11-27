@@ -11,6 +11,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import type { LibraryText } from '@/types/library';
 import type { ChapterAudio } from '@/lib/workspace/chapter-audio';
 import type { TextParagraph } from './text-content-helpers';
+import type { IllustratedPage } from '@/lib/reader/illustrated-pages';
 
 export type {
   TextParagraph,
@@ -67,6 +68,7 @@ export interface TextContentData {
   chapterAudio: ChapterAudio | null;
   /** v06.53 — 그림책 페이지별 삽화 (StoryWeaver 등). 본문 문단 idx 정합. */
   illustrations: Array<{ idx: number; url: string; alt?: string }> | null;
+  illustratedPages?: IllustratedPage[];
   /** 작업 L — 이 장에 발행된 라인아트 스펙이 있고 지금 본문과 맞는가(스펙 본문은 싣지 않는다 · 켜면 /api/lineart/spec 로 받는다) */
   lineArt?: boolean;
   text: Partial<LibraryText>;

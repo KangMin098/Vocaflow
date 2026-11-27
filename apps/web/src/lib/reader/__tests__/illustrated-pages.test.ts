@@ -1,0 +1,51 @@
+// apps/web/src/lib/reader/__tests__/illustrated-pages.test.ts
+import { createHash } from 'node:crypto'
+import { describe, expect, it } from 'vitest'
+import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
+import scarlet from '@/lib/lineart/__fixtures__/scarlet-ch1.json'
+import { illustratedPageHref, resolveScarletIllustratedPages, sliceIllustratedParagraphs } from '../illustrated-pages'
+
+const { content, paragraph_offsets: offsets } = scarlet
+const hash = createHash('sha256').update(content).digest('hex')
+const chapter = buildParagraphsFromContent(content, offsets)
+const pages = resolveScarletIllustratedPages(content, hash, chapter)
+
+describe('Illustrated reader pages for A Study in Scarlet', () => {
+  it('uses the actual two print-page ranges and keeps the original sentence IDs', () => {
+    expect(pages.map((page) => page.number)).toEqual([14, 15])
+    const sourceSpans = [[2110, 5015], [5016, 7900]] as const
+    const pageText = pages.map((page, index) => {
+      const pageParagraphs = sliceIllustratedParagraphs(chapter, page)
+      expect(pageParagraphs[0]?.chapterMarker?.sourceHref).toBe(chapter[0]?.chapterMarker?.sourceHref)
+      const sentences = pageParagraphs.flatMap((paragraph) => paragraph.sentences)
+      expect(sentences[0]?.id).toBe(page.firstSentence.id)
+      expect(sentences.at(-1)?.id).toBe(page.lastSentence.id)
+      const copy = sentences.map((sentence) => sentence.parts.map((part) => part.text).join('')).join(' ')
+      expect(copy.replace(/\s+/g, ' ')).toBe(content.slice(...sourceSpans[index]!).replace(/\s+/g, ' '))
+      return copy
+    })
+    expect(pageText.map((copy) => copy.match(/[\p{L}\p{N}]+(?:['’‑-][\p{L}\p{N}]+)*/gu)?.length)).toEqual([524, 527])
+  })
+
+  it('keeps intact word parts when a page starts in the middle of a sentence', () => {
+    const page = pages[0]!
+    const before = { text: 'I was ' }
+    const wordPart = { text: 'dispatched' }
+    const source = [{ id: 1, sentences: [{ id: page.firstSentence.id, parts: [before, wordPart] }] }]
+    const first = sliceIllustratedParagraphs(source, page)[0]?.sentences[0]?.parts
+    expect(first).toEqual([wordPart])
+    expect(first?.[0]).toBe(wordPart)
+    expect(source[0]?.sentences[0]?.parts).toEqual([before, wordPart])
+  })
+
+  it('falls back to ordinary reading when the source version or reading offsets do not match', () => {
+    expect(resolveScarletIllustratedPages(content, 'other source', chapter)).toEqual([])
+    expect(resolveScarletIllustratedPages(content, hash, [])).toEqual([])
+  })
+
+  it('can deep-link to the same print page in reading and listening', () => {
+    expect(illustratedPageHref('chapter-one', 14)).toBe('/text/chapter-one?mode=read&illustration=14')
+    expect(illustratedPageHref('chapter-one', 15, 'listen')).toBe('/text/chapter-one?mode=listen&illustration=15')
+    expect(illustratedPageHref('chapter-one')).toBe('/text/chapter-one?mode=read')
+  })
+})

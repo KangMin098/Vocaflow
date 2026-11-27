@@ -18,7 +18,8 @@ import type {
 } from '@/components/workspace/WorkspaceBookContext';
 import type { CEFRLevel, LibraryText } from '@/types/library';
 import { TextContentProvider, type TextContentData } from './text-content-context';
-import { lineArtAvailable } from '@/lib/lineart/server';
+import { lineArtAvailable, sha256Hex } from '@/lib/lineart/server';
+import { resolveScarletIllustratedPages, SCARLET_BOOK_ID, SCARLET_ILLUSTRATED_CHAPTER } from '@/lib/reader/illustrated-pages';
 import { TextLayoutReadFailure } from './layout-read-failure';
 import { ReaderViewerGate } from './reader-viewer-gate';
 import { ReadingOpenMarker } from './reading-open-marker';
@@ -508,6 +509,9 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       totalPages: 1,
     };
     const paragraphs = buildParagraphsFromContent(content, paragraphOffsets, chapterWords);
+    const illustratedPages = text.library_book_id === SCARLET_BOOK_ID && text.chapter_idx === SCARLET_ILLUSTRATED_CHAPTER
+      ? resolveScarletIllustratedPages(content, sha256Hex(content), paragraphs)
+      : undefined;
 
     return {
       textId: text.id,
@@ -537,6 +541,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       allChapterWordSets,
       chapterAudio,
       illustrations,
+      illustratedPages,
       lineArt,
       text: partial,
       paragraphs,

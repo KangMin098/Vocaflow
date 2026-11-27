@@ -20,6 +20,7 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { POPOVER_MENU } from '@/components/ui/tines-kit'
+import { illustratedPageHref } from '@/lib/reader/illustrated-pages'
 import { useEscapeKey } from '@/lib/ui/use-escape-key'
 import type { ModeKey, ModeStatus } from '@/types/library'
 
@@ -70,6 +71,7 @@ const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outli
 interface ModePillsProps {
   textId: string
   currentMode: ModeKey
+  illustratedPageNumber?: number
   modeStatus: Record<ModeKey, ModeStatus>
   isFocusMode: boolean
   /** "단어" 목적지 — 본문 모드가 아니라 해당 자료의 단어장(WordVault) 으로 이동 */
@@ -104,6 +106,7 @@ function StatusDot({ color, active, done }: { color: string; active: boolean; do
 export function ModePills({
   textId,
   currentMode,
+  illustratedPageNumber,
   modeStatus,
   isFocusMode,
   wordsHref,
@@ -121,7 +124,11 @@ export function ModePills({
   const fromParam = `from=${encodeURIComponent(`/text/${textId}`)}`
   const withReturn = (href: string): string => `${href}${href.includes('?') ? '&' : '?'}${fromParam}`
 
-  const hrefFor = (key: ModeKey): string =>
+  const hrefFor = (key: ModeKey): string => {
+    if (illustratedPageNumber !== undefined && (key === 'read' || key === 'listen')) {
+      return illustratedPageHref(textId, illustratedPageNumber, key)
+    }
+    return (
     key === 'comic'
       ? `/text/${textId}/comic`
       : key === 'shadow'
@@ -139,6 +146,8 @@ export function ModePills({
                   : TEXT_SCOPED_ROUTES[key]
                   ? withReturn(TEXT_SCOPED_ROUTES[key]!(textId))
                   : (MODULE_ROUTES[key] ?? `/text/${textId}?mode=${key}`)
+    )
+  }
 
   // 바깥을 누르면 닫는다 · Esc 는 닫고 연 단추로 포커스를 돌려준다
   useEffect(() => {

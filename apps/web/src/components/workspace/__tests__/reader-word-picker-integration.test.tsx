@@ -5,10 +5,13 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 
-const db = vi.hoisted(() => ({ rpc: [] as string[], writes: [] as string[] }))
+const { db, location } = vi.hoisted(() => ({
+  db: { rpc: [] as string[], writes: [] as string[] },
+  location: { query: 'mode=read' },
+}))
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn(), prefetch: vi.fn() }),
-  useSearchParams: () => new URLSearchParams('mode=read'),
+  useSearchParams: () => new URLSearchParams(location.query),
   usePathname: () => '/text/T1',
 }))
 vi.mock('@/lib/supabase/client', () => {
@@ -27,7 +30,9 @@ vi.mock('@/lib/supabase/client', () => {
 import WorkspacePage from '@/app/(main)/text/[id]/page'
 import { TextContentProvider, type TextContentData } from '@/app/(main)/text/[id]/text-content-context'
 import { ToastProvider } from '@/components/ui/Toast'
-import { annotateSupport } from '@/app/(main)/text/[id]/text-content-helpers'
+import { annotateSupport, buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
+import scarlet from '@/lib/lineart/__fixtures__/scarlet-ch1.json'
+import { resolveScarletIllustratedPages, SCARLET_BOOK_ID } from '@/lib/reader/illustrated-pages'
 import { collectLookupSurfaces } from '../ReaderWordPicker'
 import type { Word } from '@/types/library'
 
@@ -49,10 +54,10 @@ const ctx = (paragraphs: TextContentData['paragraphs']): TextContentData => ({
   paragraphs,
   evidenceAnchor: null,
 })
-const render = (paragraphs: TextContentData['paragraphs']) =>
+const render = (paragraphs: TextContentData['paragraphs'], overrides: Partial<TextContentData> = {}) =>
   renderToString(
     <ToastProvider>
-      <TextContentProvider value={ctx(paragraphs)}>
+      <TextContentProvider value={{ ...ctx(paragraphs), ...overrides }}>
         <WorkspacePage params={{ id: 'T1' }} />
       </TextContentProvider>
     </ToastProvider>,
@@ -73,5 +78,34 @@ describe('Reader 페이지 — 키보드 낱말 고르기 배선', () => {
   })
   it('학습 대상만 있는 글이면 빈 고르기 단추를 그리지 않는다', () => {
     expect(render([{ id: 0, sentences: [{ id: 0, parts: [{ text: 'lantern', word: tracked }] }] }])).not.toContain('data-reader-word-picker')
+  })
+})
+
+describe('Reader workspace — illustrated pages', () => {
+  it('renders the selected page and keeps its listening and dictionary controls', () => {
+    const paragraphs = buildParagraphsFromContent(scarlet.content, scarlet.paragraph_offsets)
+    const illustratedPages = resolveScarletIllustratedPages(scarlet.content, scarlet.content_hash, paragraphs)
+    location.query = 'mode=listen&illustration=15'
+    try {
+      const html = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })
+      expect(html).toContain('aria-label="15쪽 본문"')
+      expect(html).toContain('/reading-illustrations/scarlet/p15-720.webp')
+      expect(html).toContain('mode=listen&amp;illustration=14')
+      expect(html).toContain('data-reader-word-picker')
+      expect(html).toContain(`aria-label="문장 ${illustratedPages[1]!.firstSentence.id + 1} 듣기"`)
+      expect(html).not.toContain('aria-label="문장 1 듣기"')
+    } finally {
+      location.query = 'mode=read'
+    }
+  })
+
+  it('links chapter 10 to the reader’s own chapter 1', () => {
+    const html = render([], {
+      libraryBookId: SCARLET_BOOK_ID,
+      chapterIdx: 10,
+      chapters: [{ textId: 'OWN-CHAPTER-ONE', chapterIdx: 1, chapterTitle: 'Mr. Sherlock Holmes', status: 'not_started' }],
+    })
+    expect(html).toContain('/text/OWN-CHAPTER-ONE?mode=read&amp;illustration=14')
+    expect(html).toContain('1장 삽화 보기')
   })
 })
