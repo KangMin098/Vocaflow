@@ -52,6 +52,7 @@ interface Props {
   onClose: () => void
   /** 항상 보임 여부 */
   isVisible: boolean
+  docked?: boolean
   /** 현재 챕터의 LibriVox 보이스 — null 이면 브라우저 전용 */
   chapterAudio?: ChapterAudio | null
   /** 활성 소스 (page.tsx 보유) */
@@ -82,6 +83,7 @@ export function FloatingAudioPlayer({
   sentences,
   onClose,
   isVisible,
+  docked = false,
   chapterAudio,
   source,
   onSourceChange,
@@ -132,8 +134,12 @@ export function FloatingAudioPlayer({
       // 그 위에 얹는다. md 이상은 `--tabbar-h: 0px` 라 종전대로 가장자리 flush.
       // 숨김 상태에서 `pointer-events-none` 은 필수다 — bottom 이 0 이 아니게 되면서
       // translate 로 내려간 자리가 **탭 바 위**가 되어, 없는 플레이어가 탭 터치를 먹는다.
-      className={`fixed bottom-[var(--tabbar-h)] left-0 right-0 z-[70] border-t border-[var(--bd)] text-[var(--t1)] shadow-[0_-8px_32px_-12px_rgba(0,0,0,0.28)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-ios-spring)] md:left-[var(--sidebar-w,240px)] ${
-        isVisible ? 'translate-y-0' : 'pointer-events-none translate-y-full'
+      className={`z-[70] border-t border-[var(--bd)] text-[var(--t1)] shadow-[0_-8px_32px_-12px_rgba(0,0,0,0.28)] ${
+        docked
+          ? `relative shrink-0 ${isVisible ? '' : 'hidden'}`
+          : `fixed bottom-[var(--tabbar-h)] left-0 right-0 transition-transform duration-[var(--dur-slow)] ease-[var(--ease-ios-spring)] md:left-[var(--sidebar-w,240px)] ${
+              isVisible ? 'translate-y-0' : 'pointer-events-none translate-y-full'
+            }`
       }`}
       style={{
         background: 'var(--mat-glass-bg-thick)',

@@ -43,7 +43,7 @@ export function illustrationProfile(level: number, genre: string, tags: readonly
     : level <= 6
       ? { label: 'V5–6', min: 300, target: 380, max: 460, style: '제한색 출판 삽화. 행동과 반응이 보이는 구도, 선명한 인물·소품 윤곽.', diagramDetail: '한 번에 핵심 과정이나 두 대상을 보여주고 각 부분을 짧게 표시한다.' }
       : level <= 8
-        ? { label: 'V7–8', min: 520, target: 580, max: 650, style: '먹선과 절제된 색의 문학 삽화. 인물의 관계·표정과 시대 배경을 원문 근거 안에서 표현한다.', diagramDetail: '조건과 결과, 또는 비교 대상을 같은 기준의 행과 열에 놓는다.' }
+        ? { label: 'V7–8', min: 520, target: 580, max: 650, style: '현대 문학 출판 삽화. 인물의 관계와 표정에 선명한 초점을 주고, 장면의 분위기는 정제된 채색과 여백으로 만든다.', diagramDetail: '조건과 결과, 또는 비교 대상을 같은 기준의 행과 열에 놓는다.' }
         : { label: 'V9–11', min: 570, target: 630, max: 710, style: '차분한 편집 삽화. 복잡한 장면도 초점은 하나로 두고, 해석과 고증의 근거를 확인한다.', diagramDetail: '주장·근거·해석 또는 시간 순서를 분리하고 원문에 나온 범위까지 표시한다.' }
   const diagram = STRUCTURED.test(genre) || tags.some((tag) => /^(nonfiction|science-tech|textbook|reference|biography|history)$/.test(tag))
   return {
@@ -284,6 +284,11 @@ const ILLUSTRATION_INSTRUCTIONS = [
   '인물·시간·장소·행동·오해 가능성을 원문과 비교한 후에만 채택한다. 승인 컷당 시도, 실작업 시간, WebP 바이트를 기록한다.',
 ]
 
+const PAINTING_INSTRUCTIONS = [
+  '시대 고증은 복식·건축·소품·생활상에 적용한다. 그림은 오늘날 문학 출판물에 실릴 수 있도록 한 가지 시각 초점, 의도적인 색 대비와 여백, 절제된 붓질을 갖춘 현대 회화로 제작한다. 낡은 종이·일괄 세피아·판화 필터로 시대를 표현하지 않는다.',
+  '도서 첫 컷에서 매체·팔레트·형태를 정하고 다음 컷에 같은 기준을 재사용한다. 데스크톱 잘림과 좁은 화면에서도 인물 얼굴과 원문의 핵심 행동이 선명한지 확인한다.',
+]
+
 export function createIllustrationBatch(
   book: IllustrationBook,
   chapter: ChapterContent,
@@ -315,7 +320,7 @@ export function createIllustrationBatch(
     output: profile.diagram ? { tool: 'SVG', aspect: '2:3' } : { tool: 'Codex built-in imagegen', aspect: '2:3', deliver: 'WebP', width: 720, targetKiB: 100 },
     castVersion: checkpoint.castVersion,
     cast: withoutRecurringCast ? [] : checkpoint.cast,
-    instructions: ILLUSTRATION_INSTRUCTIONS,
+    instructions: profile.diagram ? ILLUSTRATION_INSTRUCTIONS : [...ILLUSTRATION_INSTRUCTIONS, ...PAINTING_INSTRUCTIONS],
     jobs,
   }
 }

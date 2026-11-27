@@ -89,8 +89,10 @@ describe('Reader workspace — illustrated pages', () => {
     try {
       const html = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })
       expect(html).toContain('aria-label="15쪽 본문"')
-      expect(html).toContain('/reading-illustrations/scarlet/p15-720.webp')
+      expect(html).toContain('/reading-illustrations/scarlet/p15-v2-720.webp')
       expect(html).toContain('mode=listen&amp;illustration=14')
+      expect(html).toContain('aria-label="전체 화면"')
+      expect(html).toContain('aria-label="오디오 플레이어"')
       expect(html).toContain('data-reader-word-picker')
       expect(html).toContain(`aria-label="문장 ${illustratedPages[1]!.firstSentence.id + 1} 듣기"`)
       expect(html).not.toContain('aria-label="문장 1 듣기"')

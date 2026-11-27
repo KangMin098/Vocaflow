@@ -20,6 +20,8 @@ import {
   Focus,
   Layers,
   List,
+  Maximize,
+  Minimize,
   Type,
 } from 'lucide-react'
 
@@ -57,6 +59,7 @@ interface UnifiedHeaderProps {
   onToggleInsight: () => void
   onToggleFocus: () => void
   isFocusMode: boolean
+  fullscreen?: { active: boolean; toggle: () => void }
   /** Phase 11.16.1 — ModePills 통합 (Row 3) */
   currentMode: ModeKey
   illustratedPageNumber?: number
@@ -85,6 +88,7 @@ export function UnifiedHeader({
   onToggleInsight,
   onToggleFocus,
   isFocusMode,
+  fullscreen,
   currentMode,
   illustratedPageNumber,
   modeStatus,
@@ -132,7 +136,9 @@ export function UnifiedHeader({
           breadcrumb 제거 → 책제목/챕터 중복 해소(제목 1회·Ch.N/total 1회), back 은 화살표로,
           insight·더보기 중복 아이콘 제거(단어장 칩이 insight 트리거). */}
       <div
-        className={`mx-auto flex w-full max-w-[1080px] items-center gap-3 px-5 transition-[padding] duration-[var(--dur-slower)] sm:px-8 ${
+        className={`mx-auto flex w-full max-w-[1080px] items-center gap-x-3 gap-y-1 px-5 transition-[padding] duration-[var(--dur-slower)] sm:px-8 ${
+          fullscreen ? 'flex-wrap sm:flex-nowrap' : ''
+        } ${
           isFocusMode ? 'py-1' : 'py-2'
         }`}
       >
@@ -164,7 +170,7 @@ export function UnifiedHeader({
         {/* Identity — 제목 + 인라인 메타 (단일 행) */}
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <h1
-            className={`max-w-[45%] shrink-0 truncate font-english font-[600] leading-tight text-[var(--t1)] ${
+            className={`min-w-0 truncate font-english font-[600] leading-tight text-[var(--t1)] sm:max-w-[45%] sm:shrink-0 ${
               isFocusMode ? 'text-[14px]' : 'text-[15px]'
             }`}
           >
@@ -248,7 +254,9 @@ export function UnifiedHeader({
         )}
 
         {/* Actions toolbar — 북마크 · 타이포 · 집중 (insight·더보기 중복 제거) */}
-        <div role="toolbar" aria-label="액션" className="flex shrink-0 items-center gap-1">
+        <div role="toolbar" aria-label="액션" className={`flex shrink-0 items-center gap-1 ${
+          fullscreen ? 'basis-full flex-wrap justify-end sm:basis-auto sm:flex-nowrap' : ''
+        }`}>
           {/* Bookmark */}
           <button
             type="button"
@@ -299,6 +307,19 @@ export function UnifiedHeader({
           >
             <Focus size={16} strokeWidth={1.75} aria-hidden />
           </button>
+
+          {fullscreen && (
+            <button
+              type="button"
+              onClick={fullscreen.toggle}
+              aria-pressed={fullscreen.active}
+              aria-label={fullscreen.active ? '전체 화면 종료' : '전체 화면'}
+              title={fullscreen.active ? '전체 화면 종료' : '전체 화면'}
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--r-md)] border border-transparent text-[var(--t2)] hover:border-[var(--bd)] hover:bg-[var(--bg)] hover:text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-pressed:bg-[var(--p-light)] aria-pressed:text-[var(--p)]"
+            >
+              {fullscreen.active ? <Minimize size={16} aria-hidden /> : <Maximize size={16} aria-hidden />}
+            </button>
+          )}
 
           {/* Chapter nav + 완료 — chapter context only */}
           {hasChapterContext && (

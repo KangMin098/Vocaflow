@@ -35,10 +35,12 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect 
   )
 }
 
-export function IllustratedBookSpread({ page, children }: { page: IllustratedPage; children: ReactNode }) {
+export function IllustratedBookSpread({ page, children, fullscreen = false }: { page: IllustratedPage; children: ReactNode; fullscreen?: boolean }) {
   return (
     <div className="mx-auto max-w-[1200px] px-4 pb-8 md:px-6">
-      <div className="grid overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--reading-bg)] lg:h-[clamp(560px,calc(100dvh-210px),800px)] lg:grid-cols-2">
+      <div className={`grid overflow-hidden rounded-[var(--r-lg)] border border-[var(--bd)] bg-[var(--reading-bg)] lg:grid-cols-2 ${
+        fullscreen ? 'lg:h-[clamp(420px,calc(100dvh-260px),800px)]' : 'lg:h-[clamp(560px,calc(100dvh-210px),800px)]'
+      }`}>
         <figure className="relative m-0 aspect-[2/3] overflow-hidden bg-[var(--bg2)] lg:aspect-auto lg:min-h-0">
           {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}

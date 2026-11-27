@@ -35,6 +35,7 @@ import type { ChapterDisplayStatus } from '@/components/workspace/CompleteChapte
 
 import { useFocusMode } from '@/hooks/useFocusMode'
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts'
+import { useReaderFullscreen } from '@/hooks/useReaderFullscreen'
 
 import { actionToHref } from '@/lib/recommend/next-action.mock'
 import { useNextAction } from '@/lib/recommend/use-next-action'
@@ -145,6 +146,7 @@ export default function WorkspacePage({ params }: PageProps) {
   const sourceContextRef = useRef(chapterSourceContext)
   sourceContextRef.current = chapterSourceContext
   const sourceReaderRef = useRef<HTMLDivElement>(null)
+  const { isFullscreen, isViewportFullscreen, exitFullscreen, toggleFullscreen } = useReaderFullscreen(sourceReaderRef)
   const [chapterAnchor, setChapterAnchor] = useState<{ context: string; sentenceId: number; quizGeneration: number } | null>(null)
   const chapterAnchorSentenceId = visibleChapterSourceAnchor(chapterAnchor, chapterSourceContext, quizGeneration)
   const visibleChapterAnchor = chapterAnchorSentenceId !== null ? chapterAnchor : null
@@ -552,6 +554,7 @@ export default function WorkspacePage({ params }: PageProps) {
     onInsight: () => setIsInsightOpen((o) => !o),
     onFocusMode: toggleFocus,
     onEscape: () => {
+      if (isFullscreen && !isInsightOpen && !recallWord && !supportToken && !lookupSurface) exitFullscreen()
       setIsInsightOpen(false)
       handleRecallClose()
       handleSupportClose()
@@ -651,103 +654,115 @@ export default function WorkspacePage({ params }: PageProps) {
   const lineArtPlaying = isShadow ? shadow.state.sentenceIdx !== null : effectiveSource === 'browser' && tts.state.state === 'playing'
 
   return (
-    <div ref={sourceReaderRef} className="min-h-screen bg-[var(--reading-bg)]">
-      <UnifiedHeader
-        text={text}
-        book={ctx?.book ?? null}
-        chapters={ctx?.chapters ?? []}
-        currentChapterIdx={ctx?.chapterIdx ?? null}
-        currentTextId={text.id}
-        currentChapterStatus={(ctx?.currentChapterStatus ?? 'not_started') as ChapterDisplayStatus}
-        bookWordSetStats={ctx?.bookWordSetStats ?? null}
-        isBookmarked={isBookmarked}
-        onToggleBookmark={handleBookmarkToggle}
-        onToggleInsight={() => setIsInsightOpen((o) => !o)}
-        onToggleFocus={toggleFocus}
-        isFocusMode={isFocusMode}
-        currentMode={currentMode}
-        illustratedPageNumber={illustratedPage?.number}
-        modeStatus={MODE_STATUS}
-        wordsHref={wordsHref}
-        flashcardHref={flashcardHref}
-        quizHref={quizHref}
-        wordblitzHref={wordblitzHref}
-        arcadeHref={arcadeHref}
-      />
-      {illustrationChapterTextId && readingMode && (
-        <IllustratedBookNav textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
-          currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
-      )}
-      {bookmark.state === 'unavailable' && (
-        <p role="status" className="mx-auto m-0 max-w-3xl break-keep px-4 pt-2 font-body text-[12.5px] text-[var(--t2)]" data-testid="bookmark-unavailable">
-          북마크 상태를 불러오지 못했어요. 표시된 별이 저장된 값과 다를 수 있어요.
-        </p>
-      )}
-
-      {isShadow && (
-        <ShadowReadAlong
-          sentences={sentenceItems}
-          state={shadow.state}
-          controls={shadow.controls}
-          onExit={() => router.push(`/text/${text.id}?mode=read`)}
-          echoHref={`/text/${text.id}/echo`}
+    <div
+      ref={sourceReaderRef}
+      role={isViewportFullscreen ? 'dialog' : undefined}
+      aria-modal={isViewportFullscreen ? true : undefined}
+      aria-label={isViewportFullscreen ? '본문 전체 화면' : undefined}
+      data-reader-fullscreen={isFullscreen ? '' : undefined}
+      className={isFullscreen
+        ? 'fixed inset-0 z-[65] flex min-w-0 flex-col overflow-hidden bg-[var(--reading-bg)] [--sidebar-w:0px] [--tabbar-h:0px]'
+        : 'min-h-screen bg-[var(--reading-bg)]'}
+    >
+      <div className={isFullscreen ? 'min-h-0 flex-1 overflow-y-auto overscroll-y-contain scroll-pt-32' : 'contents'}>
+        <UnifiedHeader
+          text={text}
+          book={ctx?.book ?? null}
+          chapters={ctx?.chapters ?? []}
+          currentChapterIdx={ctx?.chapterIdx ?? null}
+          currentTextId={text.id}
+          currentChapterStatus={(ctx?.currentChapterStatus ?? 'not_started') as ChapterDisplayStatus}
+          bookWordSetStats={ctx?.bookWordSetStats ?? null}
+          isBookmarked={isBookmarked}
+          onToggleBookmark={handleBookmarkToggle}
+          onToggleInsight={() => setIsInsightOpen((o) => !o)}
+          onToggleFocus={toggleFocus}
+          isFocusMode={isFocusMode}
+          fullscreen={isFullscreen || readingMode ? { active: isFullscreen, toggle: toggleFullscreen } : undefined}
+          currentMode={currentMode}
+          illustratedPageNumber={illustratedPage?.number}
+          modeStatus={MODE_STATUS}
+          wordsHref={wordsHref}
+          flashcardHref={flashcardHref}
+          quizHref={quizHref}
+          wordblitzHref={wordblitzHref}
+          arcadeHref={arcadeHref}
         />
-      )}
+        {illustrationChapterTextId && readingMode && (
+          <IllustratedBookNav textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
+            currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
+        )}
+        {bookmark.state === 'unavailable' && (
+          <p role="status" className="mx-auto m-0 max-w-3xl break-keep px-4 pt-2 font-body text-[12.5px] text-[var(--t2)]" data-testid="bookmark-unavailable">
+            북마크 상태를 불러오지 못했어요. 표시된 별이 저장된 값과 다를 수 있어요.
+          </p>
+        )}
 
-      {!illustratedPage && process.env.NODE_ENV === 'development' && searchParams.get('readingScene') === '1' && currentMode === 'read' && <BookReadingScene enabled bookId={ctx.libraryBookId} chapter={ctx.chapterIdx} content={scriptContent} sourceRoot={sourceReaderRef} onSource={phrase => { const matches = chapterSentences.filter(sentence => sentence.text.includes(phrase)); if (matches.length === 1) sourceSentenceAction(matches[0]!.text)?.() }} />}
+        {isShadow && (
+          <ShadowReadAlong
+            sentences={sentenceItems}
+            state={shadow.state}
+            controls={shadow.controls}
+            onExit={() => router.push(`/text/${text.id}?mode=read`)}
+            echoHref={`/text/${text.id}/echo`}
+          />
+        )}
 
-      {/* 작업 L — 라인아트: 스펙 있는 장만 펼침으로 감싼다(불러오는 동안은 본문 그대로). 끔이면 화면은 지금과 같다. */}
-      {illustratedPage ? (
-        <IllustratedBookSpread page={illustratedPage}>{universe}</IllustratedBookSpread>
-      ) : ctx.lineArt ? (
-        <Suspense fallback={universe}>
-          <LineArtSpread textId={text.id} sentenceId={playingSentenceId} playing={lineArtPlaying}>
-            {universe}
-          </LineArtSpread>
-        </Suspense>
-      ) : (
-        universe
-      )}
+        {!illustratedPage && process.env.NODE_ENV === 'development' && searchParams.get('readingScene') === '1' && currentMode === 'read' && <BookReadingScene enabled bookId={ctx.libraryBookId} chapter={ctx.chapterIdx} content={scriptContent} sourceRoot={sourceReaderRef} onSource={phrase => { const matches = chapterSentences.filter(sentence => sentence.text.includes(phrase)); if (matches.length === 1) sourceSentenceAction(matches[0]!.text)?.() }} />}
 
-      {/* R0 — 이 기사의 발췌 연습: 있음 → 링크 · 없음 → 없음 · 조회 실패 → 안내 + 연습 페이지 링크(T-0204) */}
-      <ArticlePracticeEntry practice={ctx?.articlePractice} />
+        {/* 작업 L — 라인아트: 스펙 있는 장만 펼침으로 감싼다(불러오는 동안은 본문 그대로). 끔이면 화면은 지금과 같다. */}
+        {illustratedPage ? (
+          <IllustratedBookSpread page={illustratedPage} fullscreen={isFullscreen}>{universe}</IllustratedBookSpread>
+        ) : ctx.lineArt ? (
+          <Suspense fallback={universe}>
+            <LineArtSpread textId={text.id} sentenceId={playingSentenceId} playing={lineArtPlaying}>
+              {universe}
+            </LineArtSpread>
+          </Suspense>
+        ) : (
+          universe
+        )}
 
-      {/* Chapter bottom nav — 책 chapter context 만 (사용자 직접 입력 텍스트는 Pagination) */}
-      {ctx?.libraryBookId && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
-        <div
-          className={`mx-auto max-w-[680px] px-6 pb-10 md:px-8 ${
+        {/* R0 — 이 기사의 발췌 연습: 있음 → 링크 · 없음 → 없음 · 조회 실패 → 안내 + 연습 페이지 링크(T-0204) */}
+        <ArticlePracticeEntry practice={ctx?.articlePractice} />
+
+        {/* Chapter bottom nav — 책 chapter context 만 (사용자 직접 입력 텍스트는 Pagination) */}
+        {ctx?.libraryBookId && ctx.chapterIdx != null && ctx.chapters.length > 1 && (
+          <div
+            className={`mx-auto max-w-[680px] px-6 pb-10 md:px-8 ${
+              isFocusMode ? 'opacity-30' : 'opacity-100'
+            } transition-opacity duration-[var(--dur-slower)]`}
+          >
+            <ChapterBottomNav chapters={ctx.chapters} currentChapterIdx={ctx.chapterIdx} />
+          </div>
+        )}
+
+        {/* Pagination — 사용자 직접 입력 텍스트의 다중 page 일 때만 */}
+        {!ctx?.libraryBookId && text.totalPages > 1 && (
+          <div className="mx-auto max-w-[680px] px-6 pb-10 md:px-8">
+            <Pagination textId={text.id} currentPage={currentPage} totalPages={text.totalPages} />
+          </div>
+        )}
+
+        {/* Chapter Footer — 실 단어 수 + 격려 (Empathetic Feedback + Implicit Progress) */}
+        <footer
+          className={`mx-auto max-w-[680px] px-6 pb-16 pt-8 text-center md:px-8 ${
             isFocusMode ? 'opacity-30' : 'opacity-100'
           } transition-opacity duration-[var(--dur-slower)]`}
         >
-          <ChapterBottomNav chapters={ctx.chapters} currentChapterIdx={ctx.chapterIdx} />
-        </div>
-      )}
-
-      {/* Pagination — 사용자 직접 입력 텍스트의 다중 page 일 때만 */}
-      {!ctx?.libraryBookId && text.totalPages > 1 && (
-        <div className="mx-auto max-w-[680px] px-6 pb-10 md:px-8">
-          <Pagination textId={text.id} currentPage={currentPage} totalPages={text.totalPages} />
-        </div>
-      )}
-
-      {/* Chapter Footer — 실 단어 수 + 격려 (Empathetic Feedback + Implicit Progress) */}
-      <footer
-        className={`mx-auto max-w-[680px] px-6 pb-16 pt-8 text-center md:px-8 ${
-          isFocusMode ? 'opacity-30' : 'opacity-100'
-        } transition-opacity duration-[var(--dur-slower)]`}
-      >
-        <span className="mx-auto mb-4 block h-px w-10 bg-[var(--bd)]" aria-hidden="true" />
-        {wordsOnPage > 0 && (
-          <p className="font-body text-[12.5px] text-[var(--t2)]">
-            이 chapter 에서{' '}
-            <strong className="font-display font-[700] text-[var(--t1)]">{wordsOnPage}</strong>개의
-            학습 단어를 만났어요
+          <span className="mx-auto mb-4 block h-px w-10 bg-[var(--bd)]" aria-hidden="true" />
+          {wordsOnPage > 0 && (
+            <p className="font-body text-[12.5px] text-[var(--t2)]">
+              이 chapter 에서{' '}
+              <strong className="font-display font-[700] text-[var(--t1)]">{wordsOnPage}</strong>개의
+              학습 단어를 만났어요
+            </p>
+          )}
+          <p className="mt-1.5 font-body text-[12px] italic tracking-[0.01em] text-[var(--t2)]">
+            오늘도 좋은 페이스예요 · 잠깐 쉬어도 좋아요
           </p>
-        )}
-        <p className="mt-1.5 font-body text-[12px] italic tracking-[0.01em] text-[var(--t2)]">
-          오늘도 좋은 페이스예요 · 잠깐 쉬어도 좋아요
-        </p>
-      </footer>
+        </footer>
+      </div>
 
       {/* Floating Components */}
       <RecallCard
@@ -777,6 +792,7 @@ export default function WorkspacePage({ params }: PageProps) {
       {!isShadow && (
         <FloatingAudioPlayer
           isVisible={audioVisible}
+          docked={isFullscreen}
           sentences={sentenceItems}
           onClose={handleAudioClose}
           chapterAudio={chapterAudio}

@@ -35,7 +35,7 @@ export function resolveScarletIllustratedPages(content: string, sourceHash: stri
     const page: IllustratedPage = {
       number,
       alt,
-      imageBase: `/reading-illustrations/scarlet/p${number}`,
+      imageBase: `/reading-illustrations/scarlet/p${number}-v2`,
       imagePosition,
       firstSentence: { id: first.id, offset: start - first.start },
       lastSentence: { id: last.id, offset: end - last.start },
