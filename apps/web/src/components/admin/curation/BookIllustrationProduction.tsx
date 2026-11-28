@@ -6,15 +6,16 @@ import Image from 'next/image'
 import {
   blankIllustrationCheckpoint,
   createIllustrationBatch,
-  illustrationAssetPath,
   illustrationPageKey,
   illustrationProfile,
   illustrationTypesetLayout,
   ILLUSTRATION_BATCH_LIMIT,
+  ILLUSTRATION_QUALITY_STANDARD,
   parseIllustrationCheckpoint,
   printedIllustrationPage,
   removeIllustrationCharacter,
   saveIllustrationCharacter,
+  saveIllustrationReview,
   savePrintedIllustrationPage,
   savedPrintedIllustrationPages,
   type IllustrationBook,
@@ -70,6 +71,7 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
   const [selection, setSelection] = useState<{ scope: string; keys: string[] } | null>(null)
   const [preview, setPreview] = useState('')
   const [reviewAsset, setReviewAsset] = useState('')
+  const [readerValue, setReaderValue] = useState('')
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null)
 
   const typesetLayout = useMemo(() => basis === 'typeset' ? illustrationTypesetLayout(book, chapter, checkpoint) : null, [basis, book, chapter, checkpoint])
@@ -77,7 +79,7 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
   const printPages = useMemo(() => savedPrintedIllustrationPages(checkpoint, chapter), [checkpoint, chapter])
   const pages = basis === 'print' ? printPages : typesetLayout?.pages ?? []
   const scope = `${chapter.content_hash}:${chapter.chapter_idx}:${basis}:${checkpoint.castVersion}`
-  const reviewed = new Map(checkpoint.reviewed.map(({ key, asset }) => [key, asset]))
+  const reviewed = new Map(checkpoint.reviewed.map(record => [record.key, record]))
   const entries = pages.map((page) => ({ page, key: illustrationPageKey(chapter, page, checkpoint.castVersion) }))
   const pending = entries.filter(({ key }) => !reviewed.has(key))
   const viewed = entries.find(({ key }) => key === preview) ?? pending[0] ?? entries[0]
@@ -85,7 +87,7 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
     ? pending.filter(({ key }) => selection.keys.includes(key))
     : pending.slice(0, ILLUSTRATION_BATCH_LIMIT)
 
-  useEffect(() => setReviewAsset(''), [viewed?.key])
+  useEffect(() => { setReviewAsset(''); setReaderValue('') }, [viewed?.key])
 
   useEffect(() => {
     try {
@@ -148,18 +150,14 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
 
   function recordReview(event: React.FormEvent) {
     event.preventDefault()
-    const asset = reviewAsset.trim()
-    if (!viewed || !illustrationAssetPath(asset)) {
-      report(new Error('검수한 이미지의 작업 폴더 기준 경로를 입력하세요.'))
-      return
+    try {
+      if (!viewed) return
+      save(saveIllustrationReview(checkpoint, chapter, viewed.page, reviewAsset, readerValue), `${viewed.page.label}의 검수를 기록했습니다.`)
+      setReviewAsset('')
+      setReaderValue('')
+    } catch (error) {
+      report(error)
     }
-    const records = checkpoint.reviewed.filter(({ key }) => key !== viewed.key)
-    if (records.length >= 5000) {
-      report(new Error('저장할 수 있는 검수 기록 수를 초과했습니다.'))
-      return
-    }
-    save({ ...checkpoint, reviewed: [...records, { key: viewed.key, asset }] }, `${viewed.page.label}의 검수를 기록했습니다.`)
-    setReviewAsset('')
   }
 
   if (!loaded) return <p className="px-4 pb-4 text-sm text-[var(--t2)]">작업 기록 확인 중</p>
@@ -195,6 +193,18 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
           </label>
         </div>
       </div>
+
+      <details className="rounded-[var(--r-md)] border border-[var(--bd)] p-3">
+        <summary className="min-h-11 cursor-pointer py-2 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">삽화 생성·검수 기준</summary>
+        <p className="break-keep text-[var(--t2)]">{ILLUSTRATION_QUALITY_STANDARD.goal}</p>
+        <dl className="mt-3 space-y-3">
+          {ILLUSTRATION_QUALITY_STANDARD.criteria.map(criterion => (
+            <div key={criterion.id}><dt className="font-semibold">{criterion.title}</dt><dd className="break-keep text-[var(--t2)]">{criterion.direction}</dd></div>
+          ))}
+        </dl>
+        <p className="mt-3 break-keep text-[var(--t2)]">{ILLUSTRATION_QUALITY_STANDARD.sourceRecovery}</p>
+        <p className="mt-2 break-keep text-[var(--t2)]">{ILLUSTRATION_QUALITY_STANDARD.workflow}</p>
+      </details>
 
       <fieldset className="space-y-2">
         <legend className="mb-2 font-semibold">페이지 기준</legend>
@@ -281,15 +291,21 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
               </div>
               {reviewed.has(viewed.key) ? (
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="break-all text-[var(--t2)]">{reviewed.get(viewed.key)}</span>
+                  <span className="break-all text-[var(--t2)]">{reviewed.get(viewed.key)?.asset}</span>
+                  {reviewed.get(viewed.key)?.review && <p className="w-full break-keep text-[var(--t2)]">책에 더하는 매력·재미: {reviewed.get(viewed.key)?.review?.readerValue}</p>}
                   <button type="button" className={buttonClass} onClick={() => save({ ...checkpoint, reviewed: checkpoint.reviewed.filter(({ key }) => key !== viewed.key) }, '미검수로 되돌렸습니다.')}>검수 취소</button>
                 </div>
               ) : (
-                <form onSubmit={recordReview} className="flex flex-wrap items-end gap-2">
-                  <label className="min-w-0 flex-1 space-y-1">검수한 삽화 경로
-                    <input className={inputClass} placeholder="assets/scenes/ch1-p14.webp" value={reviewAsset} onChange={(event) => setReviewAsset(event.target.value)} maxLength={240} required />
+                <form onSubmit={recordReview} className="space-y-2">
+                  <label className="block space-y-1">책에 더하는 매력·재미
+                    <textarea className={inputClass} value={readerValue} onChange={event => setReaderValue(event.target.value)} maxLength={400} rows={2} placeholder="인물의 시선·관계, 긴장이나 유머 등 그림에서 보이는 요소를 한 문장으로" required />
                   </label>
-                  <button type="submit" className={buttonClass}>검수 완료 기록</button>
+                  <div className="flex flex-wrap items-end gap-2">
+                    <label className="min-w-0 flex-1 space-y-1">검수한 삽화 경로
+                      <input className={inputClass} placeholder="assets/scenes/ch1-p14.webp" value={reviewAsset} onChange={(event) => setReviewAsset(event.target.value)} maxLength={240} required />
+                    </label>
+                    <button type="submit" className={buttonClass}>검수 완료 기록</button>
+                  </div>
                 </form>
               )}
             </section>

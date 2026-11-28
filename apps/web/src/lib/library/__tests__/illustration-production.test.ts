@@ -7,9 +7,11 @@ import {
   illustrationPageKey,
   illustrationProfile,
   illustrationTypesetLayout,
+  ILLUSTRATION_QUALITY_STANDARD,
   parseIllustrationCheckpoint,
   printedIllustrationPage,
   saveIllustrationCharacter,
+  saveIllustrationReview,
   savePrintedIllustrationPage,
   savedPrintedIllustrationPages,
   typesetIllustrationPages,
@@ -219,5 +221,48 @@ describe('도서 삽화 제작', () => {
     expect(batch.instructions.join(' ')).toContain('짧은 장면 지시')
     expect(batch.instructions.join(' ')).toContain('기본 한 번 생성')
     expect(batch.output).toMatchObject({ assetsPerPage: 1, width: 720, targetKiB: 100, smallWidth: 480, smallTargetKiB: 52 })
+  })
+
+  it('생성 파일에 매력·인물·원문·핵심 보정 기준과 원문 GET 복구 지시를 함께 전달한다', () => {
+    const chapter = chapterFrom(['Opening words followed by closing words.'])
+    const page = printedIllustrationPage(chapter, '1쪽', 'Opening words', 'closing words.')
+    for (const genre of ['추리', '과학기술']) {
+      const batch = createIllustrationBatch({ ...book, genre }, chapter, [page], blankIllustrationCheckpoint(book.id), true)
+      expect(batch.qualityStandard.criteria.map(criterion => criterion.id)).toEqual(['reader-value', 'character-continuity', 'source-and-scene', 'material-revision'])
+      expect(batch.qualityStandard.goal).toContain('매력과 재미')
+      expect(batch.instructions).toContain(batch.qualityStandard.sourceRecovery)
+      expect(batch.instructions).toContain(batch.qualityStandard.workflow)
+      expect(batch.jobs[0]!.sourceText).toBe(page.text)
+      expect(batch.book.id).toBe(book.id)
+    }
+  })
+
+  it('새 검수는 그림의 독자 가치가 있어야 저장되며 기준 버전과 함께 백업에서 복원된다', () => {
+    const chapter = chapterFrom(['Opening words followed by closing words.'])
+    const page = printedIllustrationPage(chapter, '1쪽', 'Opening words', 'closing words.')
+    const checkpoint = saveIllustrationCharacter(blankIllustrationCheckpoint(book.id), cast)
+    expect(() => saveIllustrationReview(checkpoint, chapter, page, 'assets/scene.webp', '  ')).toThrow('매력·재미')
+    expect(() => saveIllustrationReview(checkpoint, chapter, page, '../scene.webp', '둘의 엇갈린 시선이 대화의 속뜻을 궁금하게 한다.')).toThrow('경로')
+    const note = '둘의 엇갈린 시선이 대화의 속뜻을 궁금하게 한다.'
+    const reviewed = saveIllustrationReview(checkpoint, chapter, page, ' assets/scene.webp ', ` ${note} `)
+    expect(reviewed.reviewed).toEqual([{ key: illustrationPageKey(chapter, page, checkpoint.castVersion), asset: 'assets/scene.webp', review: { criteriaVersion: ILLUSTRATION_QUALITY_STANDARD.version, readerValue: note } }])
+    expect(parseIllustrationCheckpoint(JSON.stringify(reviewed), book.id)).toEqual(reviewed)
+    const updated = saveIllustrationReview(reviewed, chapter, page, 'assets/scene-final.webp', note)
+    expect(updated.reviewed).toHaveLength(1)
+    expect(updated.reviewed[0]!.asset).toBe('assets/scene-final.webp')
+  })
+
+  it('새 기준을 추가해도 메모 없는 기존 완료 쪽을 다시 생성하지 않고 다른 책 기록을 거절한다', () => {
+    const chapter = chapterFrom(['The first page finishes here.', 'The next page finishes here.'])
+    const first = printedIllustrationPage(chapter, '1쪽', 'The first page', 'first page finishes here.')
+    const next = printedIllustrationPage(chapter, '2쪽', 'The next page', 'next page finishes here.')
+    const legacy = { ...blankIllustrationCheckpoint(book.id), reviewed: [{ key: illustrationPageKey(chapter, first, 0), asset: 'assets/first.webp' }] }
+    const checkpoint = parseIllustrationCheckpoint(JSON.stringify(legacy), book.id)
+    expect(checkpoint).toEqual(legacy)
+    expect(createIllustrationBatch(book, chapter, [first, next], checkpoint, true).jobs.map(job => job.page)).toEqual(['2쪽'])
+    expect(() => createIllustrationBatch({ ...book, id: 'another-book' }, chapter, [next], checkpoint, true)).toThrow('다른 책')
+    for (const review of [{ criteriaVersion: '', readerValue: '장면의 대조' }, { criteriaVersion: ILLUSTRATION_QUALITY_STANDARD.version, readerValue: 'x'.repeat(401) }]) {
+      expect(() => parseIllustrationCheckpoint(JSON.stringify({ ...legacy, reviewed: [{ ...legacy.reviewed[0], review }] }), book.id)).toThrow('형식')
+    }
   })
 })

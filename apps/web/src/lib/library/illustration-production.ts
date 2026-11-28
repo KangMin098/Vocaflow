@@ -24,6 +24,19 @@ const LINES = /운문|시집|서사시|희곡|poetry|drama/i
 
 export const ILLUSTRATION_BATCH_LIMIT = 6
 
+export const ILLUSTRATION_QUALITY_STANDARD = {
+  version: 'vocaflow/illustration-quality@1',
+  goal: '원문 이해는 기본이다. 삽화는 도서에 매력과 재미를 더해 독자가 인물과 장면에 끌리고 계속 읽고 싶게 만든다.',
+  criteria: [
+    { id: 'reader-value', title: '책에 더하는 매력·재미', direction: '인물의 매력, 관계의 미묘함, 긴장·놀라움·유머, 기억에 남는 분위기·구도 중 해당 장면에 맞는 가치를 표현한다. 단순한 본문 재현을 넘어 무엇이 흥미로운지가 보여야 한다. 모든 장면에 같은 감정이나 극적 연출을 강요하지 않는다.' },
+    { id: 'character-continuity', title: '같은 인물로 알아보기', direction: '캐릭터 일관성을 최우선 기본 조건으로 둔다. 해당 도서의 실제 기준 이미지를 생성 도구에 참조로 전달하고 결과를 비교한다. 이름·외형 설명만 반복하거나 다른 책의 얼굴을 재사용하지 않는다. 시기·복장·나이 변화는 원문에 근거하며 독자가 같은 인물로 알아볼 수 있어야 한다.' },
+    { id: 'source-and-scene', title: '원문·핵심 장면', direction: '현재 원문 구간의 근거 문장과 핵심 행동·감정·관계를 확인한다. 없는 사건이나 이후의 해결을 넣지 않는다. 작은 화면과 전체 화면에서도 핵심 장면이 읽혀야 한다.' },
+    { id: 'material-revision', title: '가치에 영향을 주는 보정만', direction: '다른 인물로 보이는 변화, 원문 불일치, 읽히지 않는 핵심 행동·감정, 독서를 방해하는 명백한 결함, 매력 전달의 중요한 부족만 보정한다. 작은 색·주름·소품 위치 차이는 수용하고 미세한 완벽함을 위한 반복 생성은 하지 않는다. 완료한 컷 전체를 다시 열지 않는다.' },
+  ],
+  sourceRecovery: '원문에 문제가 있으면 어드민의 기존 Standard Ebooks 소스 GET 수집기로 공식 원문을 다시 받아 판본·장·해시·구간을 대조하고 복구 방법을 찾아 진행한다. 다른 판본을 기존 원문처럼 위장하지 않는다. 기존 권리·DB 승인 절차와 학습기록을 보호하며, 소스로 되돌리기(삭제)로 해결하지 않는다.',
+  workflow: '도서별 세션은 배정된 한 책의 원문·인물 참조·삽화·검수만 담당한다. 기존 그림과 완료 기록을 재사용하며, 묶음 완료 후 매력·인물 일관성·핵심 개선점만 짧게 평가하고 다음 미완료 구간으로 진행한다. 실제 독자 반응이나 학습 효과는 검증 없이 입증됐다고 하지 않는다.',
+} as const
+
 export function illustrationEligibility(book: IllustrationBook): string | null {
   if (book.pictureBook || book.source === 'storyweaver' || [book.genre, ...(book.tags ?? [])].some((tag) => tag && FAIRY_TALE.test(tag))) {
     return '동화·우화·그림책은 이 삽화 제작 대상에서 제외됩니다.'
@@ -214,7 +227,7 @@ export interface IllustrationCheckpoint {
   castVersion: number
   cast: IllustrationCharacter[]
   printPages: { chapter: number; sourceHash: string; label: string; start: number; end: number }[]
-  reviewed: { key: string; asset: string }[]
+  reviewed: { key: string; asset: string; review?: { criteriaVersion: string; readerValue: string } }[]
 }
 
 const ID = /^[a-z0-9][a-z0-9-]{0,39}$/
@@ -257,7 +270,8 @@ export function parseIllustrationCheckpoint(raw: string, bookId: string): Illust
       Number.isSafeInteger(entry.start) && Number.isSafeInteger(entry.end) && entry.start >= 0 && entry.start < entry.end) ||
     !Array.isArray(v.reviewed) || v.reviewed.length > 5000 || !v.reviewed.every((entry) =>
       entry && typeof entry.key === 'string' && REVIEW_KEY.test(entry.key) &&
-      typeof entry.asset === 'string' && illustrationAssetPath(entry.asset)) ||
+      typeof entry.asset === 'string' && illustrationAssetPath(entry.asset) &&
+      (entry.review === undefined || (entry.review && meaningful(entry.review.criteriaVersion, 80) && meaningful(entry.review.readerValue, 400)))) ||
     new Set(v.reviewed.map((entry) => entry.key)).size !== v.reviewed.length) {
     throw new Error('이 도서의 인물·검수 작업 기록 형식과 일치하지 않습니다.')
   }
@@ -267,7 +281,7 @@ export function parseIllustrationCheckpoint(raw: string, bookId: string): Illust
     castVersion: v.castVersion,
     cast: v.cast.map(({ id, name, traits, wardrobe, reference }) => ({ id, name, traits, wardrobe, reference })),
     printPages: v.printPages.map(({ chapter, sourceHash, label, start, end }) => ({ chapter, sourceHash, label, start, end })),
-    reviewed: v.reviewed.map(({ key, asset }) => ({ key, asset })),
+    reviewed: v.reviewed.map(({ key, asset, review }) => ({ key, asset, ...(review ? { review: { criteriaVersion: review.criteriaVersion, readerValue: review.readerValue } } : {}) })),
   }
 }
 
@@ -296,6 +310,16 @@ export function illustrationPageKey(chapter: ChapterContent, page: IllustrationP
   return `${chapter.chapter_idx}:${chapter.content_hash}:${page.kind}:${page.start}:${page.end}:${castVersion}`
 }
 
+export function saveIllustrationReview(checkpoint: IllustrationCheckpoint, chapter: ChapterContent, page: IllustrationPage, asset: string, readerValue: string): IllustrationCheckpoint {
+  const cleanAsset = asset.trim(), cleanValue = readerValue.trim()
+  if (!illustrationAssetPath(cleanAsset)) throw new Error('검수한 이미지의 작업 폴더 기준 경로를 입력하세요.')
+  if (!meaningful(cleanValue, 400)) throw new Error('이 그림이 책에 더하는 매력·재미를 한 문장으로 기록하세요. (400자 이내)')
+  const key = illustrationPageKey(chapter, page, checkpoint.castVersion)
+  const records = checkpoint.reviewed.filter(record => record.key !== key)
+  if (records.length >= 5000) throw new Error('저장할 수 있는 검수 기록 수를 초과했습니다.')
+  return { ...checkpoint, reviewed: [...records, { key, asset: cleanAsset, review: { criteriaVersion: ILLUSTRATION_QUALITY_STANDARD.version, readerValue: cleanValue } }] }
+}
+
 export function savePrintedIllustrationPage(checkpoint: IllustrationCheckpoint, chapter: ChapterContent, page: IllustrationPage): IllustrationCheckpoint {
   illustrationPageKey(chapter, page, checkpoint.castVersion)
   const sourceHash = chapter.content_hash!
@@ -322,7 +346,7 @@ const ILLUSTRATION_INSTRUCTIONS = [
   '장면마다 인물 ID·위치·복장·행동을 먼저 정한다. 참조를 고정한 뒤 구도만 바꾸고, 등장 전 인물이나 나중 사건은 그리지 않는다.',
   '쪽마다 원문에서 확인할 수 있는 행동·반응·관계·변화 중 중심 단서 하나와 그 근거 문장 하나를 정한다. 독자가 눈길이나 동작을 따라 원문을 다시 읽고 싶어지는 장면을 고른다. 삽화에 해설·대사·정답을 넣지 않는다.',
   '미검수 쪽의 sourceText만 한 번 읽고, 이미지 생성에는 시대·장소·중심 행동·필요한 인물 ID만 담은 짧은 장면 지시를 쓴다. 책 전체나 쪽 전체를 이미지 프롬프트에 복사하지 않는다. 해당 인물 참조와 도서 스타일을 재사용한다.',
-  '각 쪽에서 적합한 기존 컷을 먼저 확인하고, 새 컷은 기본 한 번 생성한다. 원문 불일치나 읽기 단서가 가려질 때만 해당 컷을 보정한다. 승인 컷당 생성 시도·실작업 시간·용량을 남긴다.',
+  'qualityStandard의 목표·기준을 장면 설계와 검수에 적용한다. 각 쪽에서 적합한 기존 컷을 먼저 확인하고, 새 컷은 기본 한 번 생성한다. 미세 보정을 생략하고 독자가 느낄 매력·재미와 핵심 전달에 영향을 주는 문제만 보정한다. 승인 컷당 생성 시도·실작업 시간·용량을 남긴다.',
 ]
 
 const PAINTING_INSTRUCTIONS = [
@@ -365,7 +389,8 @@ export function createIllustrationBatch(
       : { tool: 'Codex built-in imagegen', aspect: '2:3', assetsPerPage: 1, deliver: 'WebP', width: 720, targetKiB: 100, smallWidth: 480, smallTargetKiB: 52 },
     castVersion: checkpoint.castVersion,
     cast: withoutRecurringCast ? [] : checkpoint.cast,
-    instructions: [...ILLUSTRATION_INSTRUCTIONS, profile.genreFocus.direction, ...(profile.diagram ? [] : PAINTING_INSTRUCTIONS)],
+    qualityStandard: ILLUSTRATION_QUALITY_STANDARD,
+    instructions: [...ILLUSTRATION_INSTRUCTIONS, ILLUSTRATION_QUALITY_STANDARD.sourceRecovery, ILLUSTRATION_QUALITY_STANDARD.workflow, profile.genreFocus.direction, ...(profile.diagram ? [] : PAINTING_INSTRUCTIONS)],
     jobs,
   }
 }
