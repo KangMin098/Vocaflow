@@ -1,0 +1,49 @@
+// apps/web/src/lib/reader/__tests__/reviewed-book-illustrations.test.ts
+import { createHash } from 'node:crypto'
+import { readFileSync, statSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
+import { resolveReviewedBookIllustrations } from '../reviewed-book-illustrations'
+import { sliceIllustratedParagraphs } from '../illustrated-pages'
+import cranford from '../books/cranford.json'
+import twenty from '../books/twenty-years-after.json'
+
+const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
+const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }]
+
+describe('reviewed illustrations bind only the accepted book, chapter and source version', () => {
+  for (const { slug, book } of cases) for (const definition of book.chapters) {
+    it(`${slug} chapter ${definition.chapter}: preserves source and live sentence IDs with both image variants`, () => {
+      const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch${definition.chapter}.json`), 'utf8'))
+      const hash = createHash('sha256').update(source.content, 'utf8').digest('hex')
+      expect(hash).toBe(definition.sourceHash)
+      const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+      const pages = resolveReviewedBookIllustrations(book.bookId, definition.chapter, source.content, hash, paragraphs)
+      expect(pages).toHaveLength(definition.pages.length)
+      const text = pages.map((page, index) => {
+        expect(page.sceneFocus).toBeUndefined()
+        expect(paragraphs.flatMap(p => p.sentences).some(sentence => sentence.id === page.clueSentenceId)).toBe(true)
+        expect(source.content.slice(definition.pages[index]!.start, definition.pages[index]!.end)).toContain(definition.pages[index]!.clue)
+        for (const width of [480, 720]) {
+          const file = resolve(`public${page.imageBase}-${width}.webp`)
+          expect(readFileSync(file).toString('ascii', 0, 4)).toBe('RIFF')
+          expect(statSync(file).size).toBeGreaterThan(1000)
+        }
+        return sliceIllustratedParagraphs(paragraphs, page).flatMap(p => p.sentences.map(s => s.parts.map(part => part.text).join(''))).join(' ')
+      }).join(' ')
+      expect(normalized(text)).toBe(normalized(source.content.slice(definition.pages[0]!.start, definition.pages.at(-1)!.end)))
+      expect(resolveReviewedBookIllustrations('different-book', definition.chapter, source.content, hash, paragraphs)).toEqual([])
+      expect(resolveReviewedBookIllustrations(book.bookId, 999, source.content, hash, paragraphs)).toEqual([])
+      expect(resolveReviewedBookIllustrations(book.bookId, definition.chapter, source.content, '0'.repeat(64), paragraphs)).toEqual([])
+    })
+  }
+  it('Twenty Years After keeps the original TOC and offsets but displays only its reviewed narrative', () => {
+    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/twenty-years-after-ch1.json'), 'utf8'))
+    const definition = twenty.chapters[0]!
+    expect(source.content.startsWith('Chapter I. The Shade of Cardinal Richelieu.')).toBe(true)
+    expect(definition.displayRange).toEqual({ start: 4142, end: source.content.length })
+    expect(definition.pages[0]!.start).toBe(4142)
+    expect(source.content.slice(4142).startsWith('In a splendid chamber')).toBe(true)
+  })
+})

@@ -1,0 +1,552 @@
+{
+  "bookId": "cc1086b0-6a2d-425b-8e73-bb2706484e97",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "d14f1654bc5071121b6d2b72c0a065926b69f9d4969cea8d3277f8e13a2e7c67",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 100,
+          "end": 3750,
+          "alt": "작은 노부인이 커다란 붉은 비단 우산을 힘겹게 들고 교회로 간다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch1-s1-v1",
+          "castVersion": 9,
+          "castIds": [],
+          "clue": "I can testify to a magnificent family red silk umbrella, under which a gentle little spinster, left alone of many brothers and sisters, used to patter to church on rainy days."
+        },
+        {
+          "number": 2,
+          "start": 3752,
+          "end": 6609,
+          "alt": "하녀가 소파 밑 찻쟁반을 꺼내는 동안 손님들은 대화를 이어간다.",
+          "imagePosition": "center 80%",
+          "imageBase": "/reading-illustrations/cranford/ch1-s2-v1",
+          "castVersion": 9,
+          "castIds": [
+            "mrs-forrester"
+          ],
+          "clue": "When Mrs. Forrester, for instance, gave a party in her baby-house of a dwelling, and the little maiden disturbed the ladies on the sofa by a request that she might get the tea-tray out from underneath, everyone took this novel proceeding as the most natural thing in the world, and talked on about household forms and ceremonies as if we all believed that our hostess had a regular servants' hall, second table, with housekeeper and steward, instead of the one little charity-school maiden, whose short ruddy arms could never have been strong enough to carry the tray upstairs, if she had not been assisted in private by her mistress, who now sat in state, pretending not to know what cakes were sent up, though she knew, and we knew, and she knew that we knew, and we knew that she knew that we knew, she had been busy all the morning making tea-bread and sponge-cakes."
+        },
+        {
+          "number": 3,
+          "start": 6611,
+          "end": 9953,
+          "alt": "브라운 대위가 거리에서 집을 향해 손짓하며 말하자 두 여성이 놀란다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch1-s3-v1",
+          "castVersion": 9,
+          "castIds": [
+            "captain-brown"
+          ],
+          "clue": "I never shall forget the dismay felt when a certain Captain Brown came to live at Cranford, and openly spoke about his being poor⁠--not in a whisper to an intimate friend, the doors and windows being previously closed, but in the public street! in a loud military voice! alleging his poverty as a reason for not taking a particular house."
+        },
+        {
+          "number": 4,
+          "start": 9955,
+          "end": 13238,
+          "alt": "회색 플란넬 옷을 입은 소가 목초지로 가고 마을 사람들이 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch1-s4-v1",
+          "castVersion": 9,
+          "castIds": [],
+          "clue": "Miss Betsy Barker dried her eyes, and thanked the Captain heartily; she set to work, and by-and-by all the town turned out to see the Alderney meekly going to her pasture, clad in dark grey flannel."
+        },
+        {
+          "number": 5,
+          "start": 13240,
+          "end": 14192,
+          "alt": "교회 앞에서 대위가 우산과 기도서를 들고 맏딸이 치맛자락을 들 때까지 기다린다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch1-s5-v1",
+          "castVersion": 9,
+          "castIds": [
+            "captain-brown",
+            "miss-brown",
+            "jessie-brown"
+          ],
+          "clue": "He nodded and smiled to his acquaintances; but he shook hands with none until he had helped Miss Brown to unfurl her umbrella, had relieved her of her prayerbook, and had waited patiently till she, with trembling nervous hands, had taken up her gown to walk through the wet roads."
+        },
+        {
+          "number": 6,
+          "start": 14194,
+          "end": 17180,
+          "alt": "찻잔을 건네는 대위가 벽난로 옆에 지친 맏딸 쪽으로 고개를 돌린다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch1-s6-v1",
+          "castVersion": 9,
+          "castIds": [
+            "captain-brown",
+            "miss-brown"
+          ],
+          "clue": "He played for threepenny points with as grave an interest as if they had been pounds; and yet, in all his attention to strangers, he had an eye on his suffering daughter⁠--for suffering I was sure she was, though to many eyes she might only appear to be irritable."
+        },
+        {
+          "number": 7,
+          "start": 17182,
+          "end": 20656,
+          "alt": "책을 든 데버러 젱킨스 앞에서 브라운 대위가 입술을 다물고 탁자를 두드린다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch1-s7-v1",
+          "castVersion": 9,
+          "castIds": [
+            "captain-brown",
+            "deborah-jenkyns"
+          ],
+          "clue": "The Captain screwed his lips up, and drummed on the table, but he did not speak."
+        },
+        {
+          "number": 8,
+          "start": 20658,
+          "end": 22047,
+          "alt": "브라운 대위가 안락의자 옆에서 말을 건네지만 데버러는 꼿꼿하게 앉아 있다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch1-s8-v1",
+          "castVersion": 9,
+          "castIds": [
+            "captain-brown",
+            "deborah-jenkyns"
+          ],
+          "clue": "If he did, he was penitent afterwards, as he showed by going to stand near Miss Jenkyns' armchair, and endeavouring to beguile her into conversation on some more pleasing subject."
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "593d1eb725783e88f50a46132420ff0469960285081740a410f57853b77ec48d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 100,
+          "end": 3909,
+          "alt": "브라운 대위가 젖은 길에서 노부인 대신 구운 고기와 감자가 담긴 그릇을 들고 함께 걷는다.",
+          "imagePosition": "center 15%",
+          "imageBase": "/reading-illustrations/cranford/ch2-s1-v1",
+          "castVersion": 10,
+          "castIds": [
+            "captain-brown"
+          ],
+          "clue": "He had met her returning from the bakehouse as he came from church, and noticed her precarious footing; and, with the grave dignity with which he did everything, he relieved her of her burden, and steered along the street by her side, carrying her baked mutton and potatoes safely home."
+        },
+        {
+          "number": 2,
+          "start": 3911,
+          "end": 6344,
+          "alt": "대위가 직접 만든 나무 부삽을 건네고 데버러는 격식을 지켜 받는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch2-s2-v1",
+          "castVersion": 10,
+          "castIds": [
+            "captain-brown",
+            "deborah-jenkyns"
+          ],
+          "clue": "He endeavoured to make peace with Miss Jenkyns soon after the memorable dispute I have named, by a present of a wooden fire-shovel (his own making), having heard her say how much the grating of an iron one annoyed her."
+        },
+        {
+          "number": 3,
+          "start": 6346,
+          "end": 9978,
+          "alt": "마티 젱킨스가 카펫에 비치는 햇빛을 따라 신문지를 옮겨 덮는다.",
+          "imagePosition": "center 60%",
+          "imageBase": "/reading-illustrations/cranford/ch2-s3-v1",
+          "castVersion": 10,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "Oh, the busy work Miss Matty and I had in chasing the sunbeams, as they fell in an afternoon right down on this carpet through the blindless window!"
+        },
+        {
+          "number": 4,
+          "start": 9980,
+          "end": 13468,
+          "alt": "제시가 이웃들이 남긴 작은 음식 그릇과 채소 곁에서 피로와 눈물을 누르며 미소 짓는다.",
+          "imagePosition": "center 15%",
+          "imageBase": "/reading-illustrations/cranford/ch2-s4-v1",
+          "castVersion": 10,
+          "castIds": [
+            "jessie-brown"
+          ],
+          "clue": "She looked faded and pinched; and her lips began to quiver, as if she was very weak, when she spoke of her sister."
+        },
+        {
+          "number": 5,
+          "start": 13470,
+          "end": 17083,
+          "alt": "데버러가 맏딸 브라운의 방에 둘 사과에 정향을 하나씩 꽂는다.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/cranford/ch2-s5-v1",
+          "castVersion": 10,
+          "castIds": [
+            "deborah-jenkyns"
+          ],
+          "clue": "Miss Jenkyns stuck an apple full of cloves, to be heated and smell pleasantly in Miss Brown's room; and as she put in each clove she uttered a Johnsonian sentence."
+        },
+        {
+          "number": 6,
+          "start": 17085,
+          "end": 20535,
+          "alt": "장례에서 검은 보닛을 쓴 데버러가 우는 제시의 팔을 단단하고 다정하게 받친다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch2-s6-v1",
+          "castVersion": 10,
+          "castIds": [
+            "deborah-jenkyns",
+            "jessie-brown"
+          ],
+          "clue": "I was full of sorrow, but, by one of those whimsical thoughts which come unbidden into our heads, in times of deepest grief, I no sooner saw the bonnet than I was reminded of a helmet; and in that hybrid bonnet, half helmet, half jockey-cap, did Miss Jenkyns attend Captain Brown's funeral, and, I believe, supported Miss Jessie with a tender, indulgent firmness which was invaluable, allowing her to weep her passionate fill before they left."
+        },
+        {
+          "number": 7,
+          "start": 20537,
+          "end": 23992,
+          "alt": "제시가 병상의 언니 마리 가까이 무릎을 꿇고 마지막 속삭임을 듣는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch2-s7-v1",
+          "castVersion": 12,
+          "castIds": [
+            "miss-brown",
+            "jessie-brown"
+          ],
+          "clue": "We stood a little behind the curtain: Miss Jessie knelt with her face near her sister's, in order to catch the last soft awful whispers."
+        },
+        {
+          "number": 8,
+          "start": 23994,
+          "end": 26656,
+          "alt": "데버러가 제시 위에 엄격하게 서서 애로루트 죽을 다 먹도록 지켜본다.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/cranford/ch2-s8-v1",
+          "castVersion": 12,
+          "castIds": [
+            "deborah-jenkyns",
+            "jessie-brown"
+          ],
+          "clue": "Miss Jenkyns declared, in an angry voice, that she should do no such thing; and talked to herself about \"some people having no idea of their rank as a captain's daughter,\" nearly an hour afterwards, when she brought Miss Jessie up a basin of delicately-made arrowroot, and stood over her like a dragoon until the last spoonful was finished: then she disappeared."
+        },
+        {
+          "number": 9,
+          "start": 26658,
+          "end": 29974,
+          "alt": "새로 찾아온 고든 소령이 제시와 악수하지만 제시는 시선을 바닥에 둔다.",
+          "imagePosition": "center 15%",
+          "imageBase": "/reading-illustrations/cranford/ch2-s9-v1",
+          "castVersion": 12,
+          "castIds": [
+            "major-gordon",
+            "jessie-brown"
+          ],
+          "clue": "He shook hands with Miss Jessie; but he could not see her eyes, she kept them so fixed on the ground."
+        },
+        {
+          "number": 10,
+          "start": 29976,
+          "end": 30742,
+          "alt": "세월이 흐른 뒤 데버러가 소파에서 이야기하는 동안 플로라는 다른 책에 몰두한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch2-s10-v1",
+          "castVersion": 12,
+          "castIds": [
+            "deborah-jenkyns",
+            "flora-gordon"
+          ],
+          "clue": "She babbled on long enough for Flora to get a good long spell at the Christmas Carol, which Miss Matty had left on the table."
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "29d680d34013f8fc7240d20c1545901a1b6f6eae425b8a04c4dce3fa88cf42c1",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 114,
+          "end": 3413,
+          "alt": "마티가 손수건을 내리고 젖은 눈으로 방문객의 손을 잡는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch3-s1-v1",
+          "castVersion": 17,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "Miss Matty began to cry as soon as she saw me."
+        },
+        {
+          "number": 2,
+          "start": 3415,
+          "end": 6151,
+          "alt": "마티가 손님 방의 약한 불을 다시 헤집으며 걱정스럽게 돌아본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch3-s2-v1",
+          "castVersion": 17,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "Many a time, while I was unpacking, did she come backwards and forwards to stir the fire which burned all the worse for being so frequently poked."
+        },
+        {
+          "number": 3,
+          "start": 6153,
+          "end": 9769,
+          "alt": "마티가 오렌지를 꼭 쥐고 따뜻한 식당에서 혼자 나가려 한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch3-s3-v1",
+          "castVersion": 17,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "I held up a screen, and did not look, and, as she said, she tried not to make the noise very offensive; but now that she was left alone, she seemed quite horrified when I begged her to remain with me in the warm dining-parlour, and enjoy her orange as she liked best."
+        },
+        {
+          "number": 4,
+          "start": 9771,
+          "end": 12596,
+          "alt": "감자를 든 마사가 젱킨스 소령을 살짝 팔꿈치로 재촉한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch3-s4-v1",
+          "castVersion": 17,
+          "castIds": [
+            "martha",
+            "major-jenkyns"
+          ],
+          "clue": "We felt very uncomfortable and shocked at this speech of Martha's, yet I don't think she meant any harm; and, on the whole, she attended very well to our directions, except that she \"nudged\" the Major when he did not help himself as soon as she expected to the potatoes, while she was handing them round."
+        },
+        {
+          "number": 5,
+          "start": 12598,
+          "end": 16275,
+          "alt": "마사가 흰 터번을 쓴 방문 수행원을 바라보는 동안 그는 차분히 음식을 나른다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch3-s5-v1",
+          "castVersion": 17,
+          "castIds": [
+            "martha",
+            "major-jenkyns-attendant"
+          ],
+          "clue": "Martha, to be sure, had never ended her staring at the East Indian's white turban and brown complexion, and I saw that Miss Matilda shrunk away from him a little as he waited at dinner."
+        },
+        {
+          "number": 6,
+          "start": 16277,
+          "end": 18809,
+          "alt": "홀브룩이 옷감 가게에서 놀라 앉은 마티의 손을 반갑게 잡는다.",
+          "imagePosition": "center 15%",
+          "imageBase": "/reading-illustrations/cranford/ch3-s6-v1",
+          "castVersion": 17,
+          "castIds": [
+            "thomas-holbrook",
+            "matty-jenkyns"
+          ],
+          "clue": "He kept shaking her hand in a way which proved the warmth of his friendship; but he repeated so often, as if to himself, \"I should not have known you!\" that any sentimental romance which I might be inclined to build was quite done away with by his manner."
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "951453005b863330ad2835b0e1103f093f38fe1816648a378cb66f2ee0aa2b8d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 115,
+          "end": 3695,
+          "alt": "우들리의 열린 문 앞에서 홀브룩이 손을 비비며 반기고 마티는 조심스럽게 바라본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch4-s1-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns",
+            "thomas-holbrook"
+          ],
+          "clue": "\"I think it is very pretty,\" said Miss Matty, with a soft plaintiveness in her voice, and almost in a whisper, for just then Mr. Holbrook appeared at the door, rubbing his hands in very effervescence of hospitality."
+        },
+        {
+          "number": 2,
+          "start": 3697,
+          "end": 7239,
+          "alt": "마티는 두 갈래 포크 끝에 완두콩 하나를 올리고 홀브룩은 둥근 칼로 완두콩을 떠 먹는다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch4-s2-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns",
+            "thomas-holbrook"
+          ],
+          "clue": "When the ducks and green peas came, we looked at each other in dismay; we had only two-pronged, black-handled forks."
+        },
+        {
+          "number": 3,
+          "start": 7241,
+          "end": 10376,
+          "alt": "마티가 홀브룩이 내민 흰 점토 파이프에 조심스럽게 담배를 채운다.",
+          "imagePosition": "center 15%",
+          "imageBase": "/reading-illustrations/cranford/ch4-s3-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns",
+            "thomas-holbrook"
+          ],
+          "clue": "But if it was a shock to her refinement, it was also a gratification to her feelings to be thus selected; so she daintily stuffed the strong tobacco into the pipe, and then we withdrew."
+        },
+        {
+          "number": 4,
+          "start": 10378,
+          "end": 13848,
+          "alt": "홀브룩이 시를 읽는 동안 마티는 잠들고 폴 양은 뜨개 코를 센다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch4-s4-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns",
+            "thomas-holbrook",
+            "miss-pole"
+          ],
+          "clue": "When we came back, nothing would serve him but he must read us the poems he had been speaking of; and Miss Pole encouraged him in his proposal, I thought, because she wished me to hear his beautiful reading, of which she had boasted; but she afterwards said it was because she had got to a difficult part of her crochet, and wanted to count her stitches without having to talk."
+        },
+        {
+          "number": 5,
+          "start": 13850,
+          "end": 17396,
+          "alt": "떠나려던 홀브룩이 마티에게 작은 시집 꾸러미를 건넨다.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/cranford/ch4-s5-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns",
+            "thomas-holbrook"
+          ],
+          "clue": "But he had given her a book, and he had called her Matty, just as he used to do thirty years to."
+        },
+        {
+          "number": 6,
+          "start": 17398,
+          "end": 20724,
+          "alt": "홀브룩의 부고를 전하는 폴 양 앞에서 마티가 손을 꼭 모은 채 말을 잇지 못한다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch4-s6-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns",
+            "miss-pole"
+          ],
+          "clue": "I saw Miss Matty could not speak, she was trembling so nervously; so I said what I really felt; and after a call of some duration⁠--all the time of which I have no doubt Miss Pole thought Miss Matty received the news very calmly⁠--our visitor took her leave."
+        },
+        {
+          "number": 7,
+          "start": 20726,
+          "end": 22697,
+          "alt": "기도를 마친 저녁, 마티가 조심스럽게 허락의 손짓을 하자 마사는 반가운 기색으로 다가선다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/cranford/ch4-s7-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns",
+            "martha"
+          ],
+          "clue": "Though Miss Matty was startled, she submitted to Fate and Love."
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "956a6e49645c9f86143fa83ef5df1afe77b8b30070c5f30a30ab73d44787fd4d",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 100,
+          "end": 3589,
+          "alt": "마티가 뜨개질을 하며 거의 같은 길이의 두 초 중 타고 있는 하나를 살핀다.",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/cranford/ch5-s1-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "The candles took it in turns; and, whatever we might be talking about or doing, Miss Matty's eyes were habitually fixed upon the candle, ready to jump up and extinguish it and to light the other before they had become too uneven in length to be restored to equality in the course of the evening."
+        },
+        {
+          "number": 2,
+          "start": 3591,
+          "end": 6519,
+          "alt": "오래된 편지를 읽던 마티가 눈물에 젖은 안경을 내려 닦는다.",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/cranford/ch5-s2-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "I saw the tears stealing down the well-worn furrows of Miss Matty's cheeks, and her spectacles often wanted wiping."
+        },
+        {
+          "number": 3,
+          "start": 6521,
+          "end": 10298,
+          "alt": "마티가 편지를 한 장씩 난로 불 속에 놓고 불꽃을 지켜본다.",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/cranford/ch5-s3-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "And one by one she dropped them into the middle of the fire, watching each blaze up, die out, and rise away, in faint, white, ghostly semblance, up the chimney, before she gave another to the same fate."
+        },
+        {
+          "number": 4,
+          "start": 10300,
+          "end": 13818,
+          "alt": "어린 마티를 향한 어머니의 바람을 들으며 마티가 작게 웃고 한숨을 쉰다.",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/cranford/ch5-s4-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "I was reading this aloud to Miss Matty, who smiled and sighed a little at the hope, so fondly expressed, that \"little Matty might not be vain, even if she were a bewty.\""
+        },
+        {
+          "number": 5,
+          "start": 13820,
+          "end": 16551,
+          "alt": "마티가 두 번째 초까지 켜고 데버러의 편지를 소리 내어 읽는다.",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/cranford/ch5-s5-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "She took them from me, and even lighted the second candle in order to read them aloud with a proper emphasis, and without stumbling over the big words."
+        },
+        {
+          "number": 6,
+          "start": 16553,
+          "end": 19922,
+          "alt": "마티가 안경 너머로 네모난 편지를 들여다보며 어려운 표현에 당황한다.",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/cranford/ch5-s6-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "Poor Miss Matty got sadly puzzled with this, for the words gathered size like snowballs, and towards the end of her letter Miss Jenkyns used to become quite sesquipedalian."
+        },
+        {
+          "number": 7,
+          "start": 19924,
+          "end": 22806,
+          "alt": "마티가 피터의 작은 편지를 조심스럽게 들고 자기 방으로 향한다.",
+          "imagePosition": "center 15%",
+          "imageBase": "/reading-illustrations/cranford/ch5-s7-v1",
+          "castVersion": 18,
+          "castIds": [
+            "matty-jenkyns"
+          ],
+          "clue": "She gave it to me in silence, and then got up and took it to her sacred recesses in her own room, for fear, by any chance, it might get burnt."
+        }
+      ]
+    }
+  ]
+}
