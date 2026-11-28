@@ -434,5 +434,91 @@
         "imageBase": "/reading-illustrations/scarlet/ch8-s6-v1"
       }
     ]
+  },
+  {
+    "chapter": 9,
+    "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+    "basis": "typeset",
+    "castVersion": 14,
+    "pages": [
+      {
+        "number": 1,
+        "title": "실하게 자란 농장",
+        "start": 146,
+        "end": 3741,
+        "clue": "Ferrier built himself a substantial log-house",
+        "alt": "회복하고 나이 든 페리어가 통나무 농가와 황금빛 밀밭을 바라본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch9-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "도시로 달리는 루시",
+        "start": 3743,
+        "end": 7318,
+        "clue": "her long chestnut hair floating out behind her",
+        "alt": "성장한 루시가 긴 밤색 머리를 휘날리며 아버지의 머스탱을 타고 달린다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch9-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "고삐를 잡은 손",
+        "start": 7320,
+        "end": 10864,
+        "clue": "a sinewy brown hand caught the frightened horse by the curb",
+        "alt": "젊은 호프가 루시의 놀란 머스탱 고삐를 잡아 소 떼에서 이끌어낸다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch9-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "문간의 약속",
+        "start": 10866,
+        "end": 14489,
+        "clue": "taking her two hands in his",
+        "alt": "농장 문간에서 호프가 루시의 두 손을 잡고 돌아올 약속을 나눈다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch9-s4-v1"
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "sourceHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+    "basis": "typeset",
+    "castVersion": 15,
+    "pages": [
+      {
+        "number": 1,
+        "title": "말하지 못하는 이웃",
+        "start": 164,
+        "end": 3945,
+        "clue": "Hence every man feared his neighbour",
+        "alt": "페리어가 대문 곁에 서 있고 길을 지나는 두 이웃은 눈길을 피한다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch10-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "무릎 위의 승마 채찍",
+        "start": 3947,
+        "end": 7445,
+        "clue": "he played nervously with his riding-whip",
+        "alt": "영이 엄하게 바라보는 앞에서 페리어가 무릎 위의 승마 채찍을 만지작거린다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch10-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "밤색 머리를 쓰다듬는 손",
+        "start": 7447,
+        "end": 10278,
+        "clue": "passing his broad, rough hand caressingly over her chestnut hair",
+        "alt": "페리어가 두려워하는 루시의 밤색 머리를 쓰다듬고 손을 잡아 위로한다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch10-s3-v1"
+      }
+    ]
   }
 ]

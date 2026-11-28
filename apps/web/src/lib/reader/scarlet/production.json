@@ -1,7 +1,7 @@
 {
   "bookId": "b7706416-107f-4758-9402-f90603c7310c",
   "scope": "Entire 14-chapter original, not an adapted Story",
-  "castVersion": 11,
+  "castVersion": 15,
   "cast": [
     {
       "id": "holmes",
@@ -69,30 +69,30 @@
     {
       "id": "hope",
       "name": "Jefferson Hope",
-      "traits": "Actual ch7-s5 right and ch7-s6 seated: tall powerfully built man about43, thick neck, broad square sunburned ruddy face, strong wide jaw, fierce dark-brown eyes, thick dark brows, broad straight nose, short coarse dark hair slightly grey at temples, faint rough stubble without moustache or full beard. Preserve exact face; the younger hunter is the same person and requires an age version.",
-      "wardrobe": "London cabman: long plain worn brown coat, grey work waistcoat, faded ivory shirt and dark muted neckcloth; frontier clothing only in the earlier source timeline.",
-      "reference": "reading-illustrations/scarlet/ch7-s5-v1-720.webp"
+      "traits": "Same identity as older London cabman ch7-s5, about18 years younger. Actual ch9-s3: broad square sunburned brown face/wide jaw/thick brows/fierce dark-brown eyes/broad straight nose, coarse short dark hair without grey, faint stubble and no moustache/full beard, powerful tall frame, younger smoother skin. Facial bones remain the London man's.",
+      "wardrobe": "Young frontier hunter: rough brown coat, ivory linen shirt, dark muted neckcloth, broad sombrero and safely slung period rifle; roan horse.",
+      "reference": "reading-illustrations/scarlet/ch9-s3-v1-720.webp"
     },
     {
       "id": "ferrier",
       "name": "John Ferrier",
-      "traits": "Actual ch8-s1 and ch8-s2-v3: tall massive-boned but starved thin man, age ambiguous40–60, gaunt angular parchment-brown face, projecting cheekbones/broad bony jaw, long straight nose, sunken dark-brown eyes, long coarse brown hair and long brown beard streaked white. Preserve exact bones and eyes in later recovered/older versions.",
-      "wardrobe": "1847 desert: worn loose brown velveteen frontier tunic, faded ivory shirt, dusty trousers and scuffed boots.",
-      "reference": "reading-illustrations/scarlet/ch8-s1-v1-720.webp"
+      "traits": "Same identity as ch8-s1, now twelve years later, recovered and prosperous. Actual ch9-s1: same broad angular jaw/projecting cheekbones/long straight nose/deep dark-brown eyes and brown sunburned skin, healthier filled cheeks, still wiry strong large-boned, long brown-grey-white beard and hair with more grey. Exact age remains illustrative within source's ambiguous initial age; preserve actual face.",
+      "wardrobe": "Later Utah farmer: clean brown wool farm coat, ivory shirt, dark waistcoat/trousers and plain brown farm hat.",
+      "reference": "reading-illustrations/scarlet/ch9-s1-v1-720.webp"
     },
     {
       "id": "lucy",
       "name": "Lucy Ferrier",
-      "traits": "Actual ch8-s2-v3 child: age5, rounded fair pale face, small rounded nose, dimples and full cheeks, bright DARK BROWN eyes, tousled golden curls, slight small body with healthy child limbs. Same individual must grow naturally; original says long chestnut hair twelve years later.",
-      "wardrobe": "Child1847: smart travel-worn pink frock, little ivory linen apron, white socks and buckle shoes.",
-      "reference": "reading-illustrations/scarlet/ch8-s2-v3-720.webp"
+      "traits": "Same child identity as ch8-s2-v3 twelve years later, age17 from age5 plus twelve. Actual ch9-s2 and ch9-s3: same warm DARK BROWN eyes/eye spacing/small rounded nose/dimples/cheek pattern, naturally lengthened adolescent oval face with less baby fat, fair skin flushed by exercise, long CHESTNUT wavy hair per explicit source, former golden curls darkened. Preserve actual face; no new actress.",
+      "wardrobe": "Modest dusty-rose high-neck blouse with ivory collar, long navy riding skirt and plain boots; add source-supported travel shawl in night escape.",
+      "reference": "reading-illustrations/scarlet/ch9-s2-v1-720.webp"
     },
     {
       "id": "young",
       "name": "Brigham Young (novel portrayal)",
-      "traits": "Actual ch8-s6: novel describes leader as appearing no more than30, massive broad head, resolute stern expression, strong broad forehead, firm straight nose, pale-grey eyes, fair skin, medium-brown side-parted wavy hair, clean-shaven. This follows the novel's depiction, not an asserted historical portrait.",
-      "wardrobe": "Plain dark homespun frock coat, charcoal waistcoat, ivory high collar, simple black necktie.",
-      "reference": "reading-illustrations/scarlet/ch8-s6-v1-720.webp"
+      "traits": "Same actual broad-headed leader as ch8-s6, now twelve years later. Actual ch10-s2: stout middle-aged build, massive broad face, strong forehead/firm nose/pale-grey eyes/light lashes, clean-shaven, wavy sandy/light-brown hair with slight grey, stern expression. Keep the original face; this follows the fictional novel description, not a claim of historical portrait accuracy.",
+      "wardrobe": "Dark fine wool frock coat, charcoal waistcoat, ivory high collar and black tie.",
+      "reference": "reading-illustrations/scarlet/ch10-s2-v1-720.webp"
     }
   ],
   "sourceComparison": [
@@ -489,7 +489,7 @@
     {
       "chapter": 9,
       "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 4,
       "ranges": [
         {
@@ -521,7 +521,7 @@
     {
       "chapter": 10,
       "sourceHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 3,
       "ranges": [
         {
@@ -2214,10 +2214,265 @@
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
       "evidence": "output/codex/scarlet-full/ch8-comparison.jpg"
+    },
+    {
+      "chapter": 9,
+      "page": 1,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+      "start": {
+        "current_time": "2026-11-28 02:07:15 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 02:07:52 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "originals/ch8-s1-v1.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch9-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch9-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 52622,
+          "quality": 56
+        },
+        {
+          "file": "ch9-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 101638,
+          "quality": 48
+        }
+      ],
+      "observedGenerationWindowSeconds": 37,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch9-comparison.jpg"
+    },
+    {
+      "chapter": 9,
+      "page": 2,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-d29ba363-f335-4243-ad7c-27dcab498647.png",
+      "start": {
+        "current_time": "2026-11-28 02:16:28 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 02:18:18 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "originals/ch8-s2-v3.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch9-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch9-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 52754,
+          "quality": 56
+        },
+        {
+          "file": "ch9-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 102162,
+          "quality": 52
+        }
+      ],
+      "observedGenerationWindowSeconds": 110,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch9-comparison.jpg"
+    },
+    {
+      "chapter": 9,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png",
+      "start": {
+        "current_time": "2026-11-28 02:30:17 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 02:31:57 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "originals/ch7-s5-v1.png",
+        "originals/ch9-s2-v1.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch9-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch9-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 52794,
+          "quality": 57
+        },
+        {
+          "file": "ch9-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 102076,
+          "quality": 54
+        }
+      ],
+      "observedGenerationWindowSeconds": 100,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch9-comparison.jpg"
+    },
+    {
+      "chapter": 9,
+      "page": 4,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-bf88bfcf-edd3-40e0-99d8-e3eeffb8f4cc.png",
+      "start": {
+        "current_time": "2026-11-28 02:43:38 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 02:45:17 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "originals/ch9-s3-v1.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch9-s4-v1.png",
+      "sizes": [
+        {
+          "file": "ch9-s4-v1-480.webp",
+          "width": 480,
+          "bytes": 52074,
+          "quality": 57
+        },
+        {
+          "file": "ch9-s4-v1-720.webp",
+          "width": 720,
+          "bytes": 102124,
+          "quality": 54
+        }
+      ],
+      "observedGenerationWindowSeconds": 99,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch9-comparison.jpg"
+    },
+    {
+      "chapter": 10,
+      "page": 1,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-fa63fbc3-1a5a-425a-ba51-d4327a761304.png",
+      "start": {
+        "current_time": "2026-11-28 02:47:31 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 02:48:55 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "originals/ch9-s1-v1.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch10-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch10-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 52444,
+          "quality": 56
+        },
+        {
+          "file": "ch10-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 99294,
+          "quality": 48
+        }
+      ],
+      "observedGenerationWindowSeconds": 84,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch10-comparison.jpg"
+    },
+    {
+      "chapter": 10,
+      "page": 2,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-8974ab99-8010-482c-8d95-8417108b6eee.png",
+      "start": {
+        "current_time": "2026-11-28 02:47:31 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 02:48:18 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "originals/ch9-s1-v1.png",
+        "originals/ch8-s6-v1.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch10-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch10-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 51954,
+          "quality": 77
+        },
+        {
+          "file": "ch10-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 99860,
+          "quality": 75
+        }
+      ],
+      "observedGenerationWindowSeconds": 47,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch10-comparison.jpg"
+    },
+    {
+      "chapter": 10,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-981c5f88-7659-4bd7-a1d4-2aa062cbad59.png",
+      "start": {
+        "current_time": "2026-11-28 02:47:31 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 02:50:44 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "originals/ch9-s1-v1.png",
+        "originals/ch9-s2-v1.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch10-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch10-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 51516,
+          "quality": 77
+        },
+        {
+          "file": "ch10-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 97682,
+          "quality": 75
+        }
+      ],
+      "observedGenerationWindowSeconds": 193,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch10-comparison.jpg"
     }
   ],
   "educationEffect": "UNVERIFIED",
-  "next": 9,
+  "next": 11,
   "castHistory": [
     {
       "chapter": 8,
@@ -2262,6 +2517,103 @@
         "traits": "Actual ch8-s6: novel describes leader as appearing no more than30, massive broad head, resolute stern expression, strong broad forehead, firm straight nose, pale-grey eyes, fair skin, medium-brown side-parted wavy hair, clean-shaven. This follows the novel's depiction, not an asserted historical portrait.",
         "wardrobe": "Plain dark homespun frock coat, charcoal waistcoat, ivory high collar, simple black necktie.",
         "reference": "reading-illustrations/scarlet/ch8-s6-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "castVersion": 12,
+      "id": "ferrier",
+      "evidence": [
+        "His iron constitution enabled him to work morning and evening",
+        "in twelve there were not half a dozen men in the whole of Salt Lake City who could compare with him"
+      ],
+      "previous": {
+        "id": "ferrier",
+        "name": "John Ferrier",
+        "traits": "Actual ch8-s1 and ch8-s2-v3: tall massive-boned but starved thin man, age ambiguous40–60, gaunt angular parchment-brown face, projecting cheekbones/broad bony jaw, long straight nose, sunken dark-brown eyes, long coarse brown hair and long brown beard streaked white. Preserve exact bones and eyes in later recovered/older versions.",
+        "wardrobe": "1847 desert: worn loose brown velveteen frontier tunic, faded ivory shirt, dusty trousers and scuffed boots.",
+        "reference": "reading-illustrations/scarlet/ch8-s1-v1-720.webp"
+      },
+      "current": {
+        "id": "ferrier",
+        "name": "John Ferrier",
+        "traits": "Same identity as ch8-s1, now twelve years later, recovered and prosperous. Actual ch9-s1: same broad angular jaw/projecting cheekbones/long straight nose/deep dark-brown eyes and brown sunburned skin, healthier filled cheeks, still wiry strong large-boned, long brown-grey-white beard and hair with more grey. Exact age remains illustrative within source's ambiguous initial age; preserve actual face.",
+        "wardrobe": "Later Utah farmer: clean brown wool farm coat, ivory shirt, dark waistcoat/trousers and plain brown farm hat.",
+        "reference": "reading-illustrations/scarlet/ch9-s1-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "castVersion": 13,
+      "id": "lucy",
+      "evidence": [
+        "As year succeeded to year she grew taller and stronger",
+        "her long chestnut hair floating out behind her",
+        "during the last twelve years"
+      ],
+      "previous": {
+        "id": "lucy",
+        "name": "Lucy Ferrier",
+        "traits": "Actual ch8-s2-v3 child: age5, rounded fair pale face, small rounded nose, dimples and full cheeks, bright DARK BROWN eyes, tousled golden curls, slight small body with healthy child limbs. Same individual must grow naturally; original says long chestnut hair twelve years later.",
+        "wardrobe": "Child1847: smart travel-worn pink frock, little ivory linen apron, white socks and buckle shoes.",
+        "reference": "reading-illustrations/scarlet/ch8-s2-v3-720.webp"
+      },
+      "current": {
+        "id": "lucy",
+        "name": "Lucy Ferrier",
+        "traits": "Same child identity as ch8-s2-v3 twelve years later, age17 from age5 plus twelve. Actual ch9-s2 and ch9-s3: same warm DARK BROWN eyes/eye spacing/small rounded nose/dimples/cheek pattern, naturally lengthened adolescent oval face with less baby fat, fair skin flushed by exercise, long CHESTNUT wavy hair per explicit source, former golden curls darkened. Preserve actual face; no new actress.",
+        "wardrobe": "Modest dusty-rose high-neck blouse with ivory collar, long navy riding skirt and plain boots; add source-supported travel shawl in night escape.",
+        "reference": "reading-illustrations/scarlet/ch9-s2-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "castVersion": 14,
+      "id": "hope",
+      "evidence": [
+        "a tall, savage-looking young fellow",
+        "She looked up at his dark, fierce face"
+      ],
+      "previous": {
+        "id": "hope",
+        "name": "Jefferson Hope",
+        "traits": "Actual ch7-s5 right and ch7-s6 seated: tall powerfully built man about43, thick neck, broad square sunburned ruddy face, strong wide jaw, fierce dark-brown eyes, thick dark brows, broad straight nose, short coarse dark hair slightly grey at temples, faint rough stubble without moustache or full beard. Preserve exact face; the younger hunter is the same person and requires an age version.",
+        "wardrobe": "London cabman: long plain worn brown coat, grey work waistcoat, faded ivory shirt and dark muted neckcloth; frontier clothing only in the earlier source timeline.",
+        "reference": "reading-illustrations/scarlet/ch7-s5-v1-720.webp"
+      },
+      "current": {
+        "id": "hope",
+        "name": "Jefferson Hope",
+        "traits": "Same identity as older London cabman ch7-s5, about18 years younger. Actual ch9-s3: broad square sunburned brown face/wide jaw/thick brows/fierce dark-brown eyes/broad straight nose, coarse short dark hair without grey, faint stubble and no moustache/full beard, powerful tall frame, younger smoother skin. Facial bones remain the London man's.",
+        "wardrobe": "Young frontier hunter: rough brown coat, ivory linen shirt, dark muted neckcloth, broad sombrero and safely slung period rifle; roan horse.",
+        "reference": "reading-illustrations/scarlet/ch9-s3-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+      "castVersion": 15,
+      "id": "young",
+      "evidence": [
+        "a stout, sandy-haired, middle-aged man",
+        "eying the farmer keenly from under his light-coloured eyelashes"
+      ],
+      "previous": {
+        "id": "young",
+        "name": "Brigham Young (novel portrayal)",
+        "traits": "Actual ch8-s6: novel describes leader as appearing no more than30, massive broad head, resolute stern expression, strong broad forehead, firm straight nose, pale-grey eyes, fair skin, medium-brown side-parted wavy hair, clean-shaven. This follows the novel's depiction, not an asserted historical portrait.",
+        "wardrobe": "Plain dark homespun frock coat, charcoal waistcoat, ivory high collar, simple black necktie.",
+        "reference": "reading-illustrations/scarlet/ch8-s6-v1-720.webp"
+      },
+      "current": {
+        "id": "young",
+        "name": "Brigham Young (novel portrayal)",
+        "traits": "Same actual broad-headed leader as ch8-s6, now twelve years later. Actual ch10-s2: stout middle-aged build, massive broad face, strong forehead/firm nose/pale-grey eyes/light lashes, clean-shaven, wavy sandy/light-brown hair with slight grey, stern expression. Keep the original face; this follows the fictional novel description, not a claim of historical portrait accuracy.",
+        "wardrobe": "Dark fine wool frock coat, charcoal waistcoat, ivory high collar and black tie.",
+        "reference": "reading-illustrations/scarlet/ch10-s2-v1-720.webp"
       }
     }
   ]
