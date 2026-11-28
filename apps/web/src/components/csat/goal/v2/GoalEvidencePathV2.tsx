@@ -11,7 +11,7 @@ import { parseCell, taskOf } from '@/lib/csat/map/v5/definition'
 import { statusOf } from '@/lib/csat/map/v5/cells'
 import { goalEvidenceOf, type EvidenceSheet } from '@/lib/csat/map/v5/goal-evidence'
 import { GoalEvidenceGraph } from './GoalEvidenceGraph'
-import { RemainingCellsV2 } from './RemainingCellsV2'
+import { GuideSceneV2 } from './GuideSceneV2'
 import { GoalHeroV2 } from './GoalHeroV2'
 import { nextStepOf } from '@/lib/csat/map/v5/next-step'
 import s from './goal-evidence.module.css'
@@ -30,7 +30,7 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
   if(view.stage==='ready'&&view.reached.cellsMet&&view.reached.scoreMet===true)return <section className={s.board} data-testid="goal-evidence-path" data-route="reached"><GoalHeroV2 view={view} goal={goal} next={nextStepOf(view,bank?.week??null)}/><p>이번 자료에서 시험 등급과 기존 필수 능력 조건을 충족했어요. 추가 약점을 필수 과제로 다시 배정하지 않고, 다음 시험의 응답지로 유지되는지 확인해요.</p><a className={s.primary} href="#rec-h">다음 시험 응답지로 유지 확인</a></section>
   return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} aria-labelledby="evidence-path-h">
     <header className={s.header}><div><p className={s.eyebrow}>내 목표로 이어지는 학습 경로</p><h2 id="evidence-path-h">{view.current.score===null?'시험 점수 확인 전':`${view.current.score}점 · ${view.current.grade??'등급 확인 전'}${view.current.grade===null?'':'등급'}`} <span aria-hidden="true">→</span> {goal?.targetGrade?`목표 ${goal.targetGrade}등급`:'목표를 정해요'}</h2></div><p>{goal?.targetDate?`목표일 ${goal.targetDate}`:'목표 기간을 입력해요'}</p></header>
-    {ready&&m.matches?<RemainingCellsV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>:<>
+    {ready&&m.matches?<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>:<>
     {ready&&<div className={s.picker}><p>근거를 볼 능력</p><div className={s.choices} aria-label="부족하거나 확인할 능력">{m.missing.map(c=><button type="button" key={c.id} aria-pressed={m.focus?.cell===c.id} onClick={()=>{setSelected(c.id);track({name:'csat_path_chosen',props:{axis:'goal_workspace',need:'evidence',action:'go'}})}}>{c.name} <span>{c.status.correct}/{c.status.n}{c.status.n===0?' · 자료 없음':''}</span></button>)}</div></div>}
     <div className={`${s.graph} ${s.desktopGraph}`}><GoalEvidenceGraph key={`${view.asOf}-${m.focus?.cell}-${m.route}`} model={m} liveMotion/></div>
     <div className={`${s.graph} ${s.mobileGraph}`}><GoalEvidenceGraph key={`${view.asOf}-${m.focus?.cell}-${m.route}`} model={m} compact liveMotion/></div>

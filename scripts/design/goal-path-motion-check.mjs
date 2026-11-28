@@ -94,4 +94,4 @@ const server = http.createServer((request, response) => {
 })
 await new Promise((resolve) => server.listen(Number(process.env.PORT||3210), '127.0.0.1', resolve))
 const origin = `http://127.0.0.1:${server.address().port}`
-const {run}=await import('./goal-path-motion-cases.mjs');await run({origin,out,chromium,server,assert});
+if(process.env.SERVE){console.log('serving '+origin)}else{const {run}=await import(process.env.CASES||'./goal-path-motion-cases.mjs');await run({origin,out,chromium,server,assert});}

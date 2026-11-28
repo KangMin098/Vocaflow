@@ -1,0 +1,20 @@
+/* apps/web/src/components/csat/goal/v2/guide-scene.module.css */
+/* 흰 바탕 · 검정 글자. 장면이 주인공 — 글은 한 문장과 단추뿐. 그림자 · 틴트 카드 · 호버 확대 없음. */
+.scene{--ink:#151412;--soft:#5b5852;color:var(--ink);background:#fff;margin:10px 0 8px;word-break:keep-all}
+.sentence{font-size:1rem;font-weight:600;margin:0 0 12px;line-height:1.5;color:var(--ink)}
+.canvas{position:relative;width:100%}
+.hit{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;border-radius:8px;min-height:44px}
+.hit:focus-visible,.steps button:focus-visible,.primary:focus-visible,.why summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.steps{display:flex;align-items:center;gap:6px}
+.steps button{min-height:44px;padding:0 6px;background:none;border:0;color:var(--soft);font-size:.9rem;cursor:pointer}
+.steps button[aria-current=step]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.steps button:disabled{cursor:default;opacity:.45}
+.stepLine{width:20px;height:1px;background:var(--ink)}
+.primary{min-height:44px;padding:10px 18px;border-radius:8px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;transition:transform 140ms cubic-bezier(.22,1,.36,1)}
+.primary:active{transform:scale(.97)}
+.why{margin-top:8px;font-size:.85rem;color:var(--soft)}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink);font-weight:600}
+.why p{margin:0 0 6px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.primary{transition:none}.primary:active{transform:none}}
