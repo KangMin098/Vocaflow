@@ -55,8 +55,59 @@ export function illustratedSceneFocusBox(page: IllustratedPage, width: number, h
   }
 }
 
-export function illustratedPageHref(textId: string, number?: number, mode: 'read' | 'listen' = 'read') {
-  return `/text/${textId}?mode=${mode}${number === undefined ? '' : `&illustration=${number}`}`
+export interface IllustratedReaderOptions {
+  fullscreen?: boolean
+  sceneMotionOff?: boolean
+}
+
+export function illustratedPageHref(textId: string, number?: number, mode: 'read' | 'listen' = 'read', options: IllustratedReaderOptions = {}) {
+  const query = new URLSearchParams({ mode })
+  if (number !== undefined) query.set('illustration', String(number))
+  if (options.fullscreen) query.set('readerFullscreen', '1')
+  if (options.sceneMotionOff) query.set('sceneMotion', 'off')
+  return `/text/${textId}?${query}`
+}
+
+export interface IllustratedChapterEdge {
+  chapterIdx: number
+  first: number
+  last: number
+}
+
+export function scarletChapterEdges(): IllustratedChapterEdge[] {
+  return [
+    { chapterIdx: 1, first: SCARLET_PAGES[0].number, last: SCARLET_PAGES[SCARLET_PAGES.length - 1]!.number },
+    ...scarletChapters.map(({ chapter, pages }) => ({ chapterIdx: chapter, first: pages[0]!.number, last: pages.at(-1)!.number })),
+  ]
+}
+
+export interface IllustratedSceneTarget {
+  textId: string
+  number: number
+}
+
+export function illustratedSceneNavigation(
+  textId: string,
+  chapterIdx: number | null,
+  booksChapters: readonly { textId: string; chapterIdx: number }[],
+  edges: readonly IllustratedChapterEdge[],
+  pages: readonly IllustratedPage[],
+  number: number | undefined,
+) {
+  const position = pages.findIndex(page => page.number === number)
+  const sortChapters = [...booksChapters].sort((left, right) => left.chapterIdx - right.chapterIdx)
+  const chapterPosition = sortChapters.findIndex(chapter => chapter.chapterIdx === chapterIdx)
+  const chapterTarget = (direction: -1 | 1): IllustratedSceneTarget | undefined => {
+    const adjacent = chapterPosition >= 0 ? sortChapters[chapterPosition + direction] : undefined
+    const edge = adjacent && edges.find(item => item.chapterIdx === adjacent.chapterIdx)
+    return adjacent && edge ? { textId: adjacent.textId, number: direction === 1 ? edge.first : edge.last } : undefined
+  }
+  const pageTarget = (direction: -1 | 1) => {
+    if (position < 0) return undefined
+    const page = pages[position + direction]
+    return page ? { textId, number: page.number } : chapterTarget(direction)
+  }
+  return { position: position + 1, previous: pageTarget(-1), next: pageTarget(1), nextChapter: chapterTarget(1) }
 }
 
 export function resolveScarletIllustratedPages(content: string, sourceHash: string, paragraphs: TextParagraph[]): IllustratedPage[] {

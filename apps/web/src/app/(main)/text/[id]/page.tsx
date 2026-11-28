@@ -25,7 +25,7 @@ import { Pagination } from '@/components/workspace/Pagination'
 import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
 import { RecallCard } from '@/components/workspace/RecallCard'
 import { ShadowReadAlong } from '@/components/workspace/ShadowReadAlong'
-import { IllustratedBookNav, IllustratedBookSpread } from '@/components/library/reader/IllustratedBookSpread'
+import { IllustratedBookNav, IllustratedBookPlayerNav, IllustratedBookSpread } from '@/components/library/reader/IllustratedBookSpread'
 import { scrollReaderSentence } from '@/lib/reader/scroll-sentence'
 import { SupportGloss } from '@/components/workspace/SupportGloss'
 import { WordLookupPopover, type WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
@@ -48,7 +48,7 @@ import {
   type TextParagraph,
 } from './text-content-context'
 import { useTextBookmark, type BookmarkNotice } from '@/lib/text-viewer/bookmark'
-import { SCARLET_BOOK_ID, SCARLET_ILLUSTRATED_CHAPTER, sliceIllustratedParagraphs } from '@/lib/reader/illustrated-pages'
+import { illustratedPageHref, illustratedSceneNavigation, scarletChapterEdges, SCARLET_BOOK_ID, SCARLET_ILLUSTRATED_CHAPTER, sliceIllustratedParagraphs, type IllustratedSceneTarget } from '@/lib/reader/illustrated-pages'
 import { useToast } from '@/components/ui/Toast'
 import { annotateSupport } from './text-content-helpers'
 import { chapterProgressPercent } from './chapter-progress'
@@ -74,6 +74,10 @@ const MODE_STATUS: Record<ModeKey, ModeStatus> = {
 interface PageProps {
   params: { id: string }
 }
+
+// A natural end can hand off playback to one exact destination in this tab, even across page remounts.
+let illustratedPlaybackHandoff: { target: IllustratedSceneTarget; source: 'browser' | 'librivox' } | null = null
+let activeIllustratedReader: object | null = null
 
 export default function WorkspacePage({ params }: PageProps) {
   const router = useRouter()
@@ -142,7 +146,6 @@ export default function WorkspacePage({ params }: PageProps) {
   const sourceContextRef = useRef(chapterSourceContext)
   sourceContextRef.current = chapterSourceContext
   const sourceReaderRef = useRef<HTMLDivElement>(null)
-  const { isFullscreen, isViewportFullscreen, exitFullscreen, toggleFullscreen } = useReaderFullscreen(sourceReaderRef)
   const [chapterAnchor, setChapterAnchor] = useState<{ context: string; sentenceId: number; quizGeneration: number } | null>(null)
   const chapterAnchorSentenceId = visibleChapterSourceAnchor(chapterAnchor, chapterSourceContext, quizGeneration)
   const visibleChapterAnchor = chapterAnchorSentenceId !== null ? chapterAnchor : null
@@ -151,6 +154,26 @@ export default function WorkspacePage({ params }: PageProps) {
   const illustratedPage = readingMode && !visibleChapterAnchor
     ? ctx.illustratedPages?.find((page) => String(page.number) === illustrationParam) ?? (!illustrationParam ? ctx.illustratedPages?.[0] : undefined)
     : undefined
+  const isScarlet = ctx.libraryBookId === SCARLET_BOOK_ID
+  const sceneMotionOff = searchParams.get('sceneMotion') === 'off'
+  const persistentFullscreen = searchParams.get('readerFullscreen') === '1'
+  const changeIllustratedFullscreen = useCallback((active: boolean) => {
+    if (!readingMode) return
+    router.replace(illustratedPageHref(ctx.textId, illustratedPage?.number, readingMode, { fullscreen: active, sceneMotionOff }), { scroll: false })
+  }, [router, ctx.textId, illustratedPage?.number, readingMode, sceneMotionOff])
+  const fullscreenControl = useMemo(() => readingMode && (illustratedPage || persistentFullscreen)
+    ? { active: persistentFullscreen, change: changeIllustratedFullscreen }
+    : undefined, [readingMode, illustratedPage, persistentFullscreen, changeIllustratedFullscreen])
+  const { isFullscreen, isViewportFullscreen, exitFullscreen, toggleFullscreen } = useReaderFullscreen(sourceReaderRef, fullscreenControl)
+  const chapterChoices = useMemo(
+    () => [...ctx.chapters].sort((left, right) => left.chapterIdx - right.chapterIdx),
+    [ctx.chapters],
+  )
+  const sceneNav = useMemo(() => illustratedSceneNavigation(
+    ctx.textId, ctx.chapterIdx, chapterChoices, ctx.illustratedChapterEdges ?? (isScarlet ? scarletChapterEdges() : []),
+    ctx.illustratedPages ?? [], illustratedPage?.number,
+  ), [ctx.textId, ctx.chapterIdx, ctx.illustratedChapterEdges, ctx.illustratedPages, chapterChoices, isScarlet, illustratedPage?.number])
+  const sceneHref = (target: IllustratedSceneTarget) => illustratedPageHref(target.textId, target.number, readingMode ?? 'read', { fullscreen: isFullscreen, sceneMotionOff })
   const [illustrationClue, setIllustrationClue] = useState<{ textId: string; page: number } | null>(null)
   const visibleIllustrationClue = illustrationClue?.textId === ctx.textId && illustrationClue.page === illustratedPage?.number
     ? illustrationClue
@@ -276,7 +299,7 @@ export default function WorkspacePage({ params }: PageProps) {
   const [lookupKeyboardScope, setLookupKeyboardScope] = useState<string | null>(null)
   const lookupOpenerRef = useRef<HTMLElement | null>(null)
   const tts = useTTS()
-  const { stop: stopTts } = tts
+  const { playFromMode, stop: stopTts } = tts
   // v06.32 — 듣기 player 항상 가시화 (사용자 명시 요청)
   const [audioVisible, setAudioVisible] = useState(true)
 
@@ -305,6 +328,7 @@ export default function WorkspacePage({ params }: PageProps) {
   }, [])
   // 연결된 보이스가 없으면 항상 브라우저 (LibriVox 선택 무효화)
   const effectiveSource: 'browser' | 'librivox' = chapterAudio ? audioSource : 'browser'
+  const [autoPlayNativeAt, setAutoPlayNativeAt] = useState<IllustratedSceneTarget | null>(null)
 
   // 🚨 워크스페이스 진입 즉시 + 매번 body 상태 강제 reset (다른 페이지 stale 누적 차단)
   // — sidebar / ModePills 클릭 결함 안전망. v06.34 — 진단 출력 추가.
@@ -431,16 +455,33 @@ export default function WorkspacePage({ params }: PageProps) {
     if (lookupStale) handleLookupClose()
   }, [lookupStale, handleLookupClose])
 
-  const previousIllustration = useRef(illustratedPage?.number)
+  const sceneNumber = illustratedPage?.number
+  const sceneKey = sceneNumber === undefined ? null : `${ctx.textId}:${sceneNumber}`
+  const previousIllustration = useRef(sceneKey)
+  const illustratedReader = useRef({})
   useEffect(() => {
-    if (previousIllustration.current === illustratedPage?.number) return
-    previousIllustration.current = illustratedPage?.number
+    if (previousIllustration.current === sceneKey) return
+    previousIllustration.current = sceneKey
     setIllustrationClue(null)
     stopTts()
     handleLookupClose()
     handleRecallClose()
     handleSupportClose()
-  }, [illustratedPage?.number, stopTts, handleLookupClose, handleRecallClose, handleSupportClose])
+  }, [sceneKey, stopTts, handleLookupClose, handleRecallClose, handleSupportClose])
+  useEffect(() => {
+    if (!sceneKey) return
+    const reader = illustratedReader.current
+    const element = sourceReaderRef.current
+    if (activeIllustratedReader && activeIllustratedReader !== reader) stopTts()
+    activeIllustratedReader = reader
+    return () => {
+      queueMicrotask(() => {
+        if (element?.isConnected || activeIllustratedReader !== reader) return
+        activeIllustratedReader = null
+        stopTts()
+      })
+    }
+  }, [sceneKey, stopTts])
 
   // v06.32 — paragraphs → SentenceItem[] (TTS controller queue)
   const sentenceItems: SentenceItem[] = useMemo(() => {
@@ -458,6 +499,27 @@ export default function WorkspacePage({ params }: PageProps) {
     return items
   }, [readingParagraphs])
 
+  function prepareManualNavigation() {
+    illustratedPlaybackHandoff = null
+    setAutoPlayNativeAt(null)
+    setChapterAnchor(null)
+    stopTts()
+  }
+
+  const queueEndRef = useRef<(source: 'browser' | 'librivox') => void>(() => {})
+  queueEndRef.current = (source) => {
+    const target = source === 'browser' ? sceneNav.next : sceneNav.nextChapter
+    if (!target || !illustratedPage || !readingMode) return
+    const handoff = { target, source }
+    illustratedPlaybackHandoff = handoff
+    window.setTimeout(() => {
+      if (illustratedPlaybackHandoff === handoff) illustratedPlaybackHandoff = null
+    }, 20000)
+    router.push(sceneHref(target), { scroll: false })
+  }
+  const handleBrowserQueueEnd = useCallback(() => queueEndRef.current('browser'), [])
+  const handleNativeChapterEnd = useCallback(() => queueEndRef.current('librivox'), [])
+
   // v06.x — 따라읽기(shadow): 같은 페이지에서 문장 듣기 → 따라 말하기 연속 루프
   const shadow = useShadowSession(sentenceItems, tts.state.selectedVoiceURI)
   const isShadow = currentMode === 'shadow'
@@ -472,6 +534,20 @@ export default function WorkspacePage({ params }: PageProps) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isShadow])
+
+  // Shadow cleanup also cancels browser speech on entry. Resume only after that effect.
+  useEffect(() => {
+    const handoff = illustratedPlaybackHandoff
+    if (!handoff || handoff.target.textId !== ctx.textId || handoff.target.number !== sceneNumber) return
+    illustratedPlaybackHandoff = null
+    if (handoff.source === 'librivox' && chapterAudio) {
+      setAudioSource('librivox')
+      setAutoPlayNativeAt(handoff.target)
+    } else {
+      setAudioSource('browser')
+      playFromMode('all', sentenceItems, 0, handleBrowserQueueEnd)
+    }
+  }, [ctx.textId, sceneNumber, chapterAudio, sentenceItems, playFromMode, handleBrowserQueueEnd])
 
   // Sentence playback — controller playFromMode 호출
   const handleSentencePlay = useCallback(
@@ -547,7 +623,7 @@ export default function WorkspacePage({ params }: PageProps) {
       if (tts.state.state === 'playing') tts.pause()
       else if (tts.state.state === 'paused') tts.resume()
       else if (sentenceItems.length > 0) {
-        tts.playFromMode(tts.state.mode, sentenceItems, 0)
+        tts.playFromMode(tts.state.mode, sentenceItems, 0, illustratedPage ? handleBrowserQueueEnd : undefined)
         setAudioVisible(true)
       }
     },
@@ -636,14 +712,15 @@ export default function WorkspacePage({ params }: PageProps) {
     <ReadingUniverse
       paragraphs={readingParagraphs}
       illustrations={illustratedPage ? null : ctx.illustrations}
-      sceneMotionOff={searchParams.get('sceneMotion') === 'off'}
+      sceneMotionOff={sceneMotionOff}
       showDropCap={!illustratedPage}
       compactPage={Boolean(illustratedPage)}
+      wordPickerAtEnd={isScarlet && Boolean(illustratedPage)}
       isFocusMode={isFocusMode}
       onWordHover={handleWordHover}
       onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}
       playingSentenceId={playingSentenceId}
-      chapterMeta={illustratedPage ? { label: 'Chapter 1' } : chapterMeta}
+      chapterMeta={illustratedPage && chapterMeta ? { label: chapterMeta.label } : chapterMeta}
       articleSourceHref={ctx?.articleSourceHref ?? null}
       anchorSentenceId={illustratedPage
         ? visibleIllustrationClue ? illustratedPage.clueSentenceId : null
@@ -715,8 +792,8 @@ export default function WorkspacePage({ params }: PageProps) {
           <IllustratedBookSpread
             page={illustratedPage}
             fullscreen={isFullscreen}
-            sceneMotionOff={searchParams.get('sceneMotion') === 'off'}
-            onFindScene={() => setIllustrationClue({ textId: ctx.textId, page: illustratedPage.number })}
+            sceneMotionOff={sceneMotionOff}
+            onFindScene={isScarlet ? undefined : () => setIllustrationClue({ textId: ctx.textId, page: illustratedPage.number })}
           >
             {universe}
           </IllustratedBookSpread>
@@ -793,6 +870,7 @@ export default function WorkspacePage({ params }: PageProps) {
       {/* 따라읽기 중엔 듣기 player 숨김 — speechSynthesis 자원 충돌 차단 */}
       {!isShadow && (
         <FloatingAudioPlayer
+          key={ctx.textId}
           isVisible={audioVisible || Boolean(illustratedPage)}
           docked={isFullscreen}
           dismissible={!illustratedPage}
@@ -801,12 +879,19 @@ export default function WorkspacePage({ params }: PageProps) {
           chapterAudio={chapterAudio}
           source={effectiveSource}
           onSourceChange={handleSourceChange}
+          onBrowserQueueEnd={illustratedPage ? handleBrowserQueueEnd : undefined}
+          onChapterAudioEnd={illustratedPage ? handleNativeChapterEnd : undefined}
+          autoPlayChapter={autoPlayNativeAt?.textId === ctx.textId && autoPlayNativeAt?.number === sceneNumber}
           navigation={illustratedPage && illustrationChapterTextId && readingMode ? (
-            <div className="flex min-w-0 flex-wrap items-center justify-center gap-x-6 gap-y-1 sm:justify-between">
-              <IllustratedBookNav compact textId={illustrationChapterTextId} pages={ctx.illustratedPages ?? []}
-                currentPage={illustratedPage} mode={readingMode} onSelect={() => setChapterAnchor(null)} />
-              {ctx.chapterIdx != null && ctx.chapters.length > 1 && <ChapterBottomNav compact chapters={ctx.chapters} currentChapterIdx={ctx.chapterIdx} />}
-            </div>
+            <IllustratedBookPlayerNav chapters={chapterChoices} chapterIdx={ctx.chapterIdx}
+              position={sceneNav.position} count={ctx.illustratedPages?.length ?? 0}
+              previous={sceneNav.previous ? sceneHref(sceneNav.previous) : undefined}
+              next={sceneNav.next ? sceneHref(sceneNav.next) : undefined}
+              onScene={prepareManualNavigation} onChapter={textId => {
+                if (!textId || textId === ctx.textId) return
+                prepareManualNavigation()
+                router.push(illustratedPageHref(textId, undefined, readingMode, { fullscreen: isFullscreen, sceneMotionOff }), { scroll: false })
+              }} />
           ) : undefined}
         />
       )}

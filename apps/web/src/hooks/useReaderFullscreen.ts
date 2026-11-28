@@ -4,9 +4,10 @@
 import { useCallback, useEffect, useState, type RefObject } from 'react'
 import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 
-export function useReaderFullscreen(readerRef: RefObject<HTMLDivElement>) {
-  const [isFullscreen, setFullscreen] = useState(false)
-  const isViewportFullscreen = isFullscreen && typeof document !== 'undefined' && document.fullscreenElement !== readerRef.current
+export function useReaderFullscreen(readerRef: RefObject<HTMLDivElement>, persistent?: { active: boolean; change: (active: boolean) => void }) {
+  const [localFullscreen, setFullscreen] = useState(false)
+  const isFullscreen = persistent?.active ?? localFullscreen
+  const isViewportFullscreen = isFullscreen && (Boolean(persistent) || (typeof document !== 'undefined' && document.fullscreenElement !== readerRef.current))
   useFocusTrap(isViewportFullscreen, readerRef)
 
   useEffect(() => {
@@ -16,14 +17,22 @@ export function useReaderFullscreen(readerRef: RefObject<HTMLDivElement>) {
   }, [readerRef])
 
   const exitFullscreen = useCallback(() => {
+    if (persistent) {
+      persistent.change(false)
+      return
+    }
     if (document.fullscreenElement && document.fullscreenElement === readerRef.current) {
       void document.exitFullscreen().catch(() => {})
     } else {
       setFullscreen(false)
     }
-  }, [readerRef])
+  }, [persistent, readerRef])
 
   const toggleFullscreen = useCallback(async () => {
+    if (persistent) {
+      persistent.change(!isFullscreen)
+      return
+    }
     const reader = readerRef.current
     if (!reader) return
     if (isFullscreen) {
@@ -39,7 +48,7 @@ export function useReaderFullscreen(readerRef: RefObject<HTMLDivElement>) {
       }
     }
     if (reader.isConnected) setFullscreen(true)
-  }, [exitFullscreen, isFullscreen, readerRef])
+  }, [exitFullscreen, isFullscreen, persistent, readerRef])
 
   return { isFullscreen, isViewportFullscreen, exitFullscreen, toggleFullscreen }
 }

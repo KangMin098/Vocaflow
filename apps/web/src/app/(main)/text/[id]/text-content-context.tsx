@@ -11,7 +11,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import type { LibraryText } from '@/types/library';
 import type { ChapterAudio } from '@/lib/workspace/chapter-audio';
 import type { TextParagraph } from './text-content-helpers';
-import type { IllustratedPage } from '@/lib/reader/illustrated-pages';
+import type { IllustratedChapterEdge, IllustratedPage } from '@/lib/reader/illustrated-pages';
 import type { ReaderIllustration } from '@/lib/reader/scene-motion';
 
 export type {
@@ -70,6 +70,7 @@ export interface TextContentData {
   /** v06.53 — 그림책 페이지별 삽화 (StoryWeaver 등). 본문 문단 idx 정합. */
   illustrations: ReaderIllustration[] | null;
   illustratedPages?: IllustratedPage[];
+  illustratedChapterEdges?: IllustratedChapterEdge[];
   text: Partial<LibraryText>;
   paragraphs: TextParagraph[];
   /**

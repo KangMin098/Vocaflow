@@ -19,7 +19,7 @@ import type {
 import type { CEFRLevel, LibraryText } from '@/types/library';
 import { TextContentProvider, type TextContentData } from './text-content-context';
 import { createHash } from 'node:crypto';
-import { resolveReviewedBookIllustrations } from '@/lib/reader/reviewed-book-illustrations';
+import { resolveReviewedBookIllustrations, reviewedIllustratedChapterEdges } from '@/lib/reader/reviewed-book-illustrations';
 import { TextLayoutReadFailure } from './layout-read-failure';
 import { ReaderViewerGate } from './reader-viewer-gate';
 import { ReadingOpenMarker } from './reading-open-marker';
@@ -536,6 +536,9 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       chapterAudio,
       illustrations,
       illustratedPages,
+      illustratedChapterEdges: illustratedPages?.length && text.library_book_id
+        ? reviewedIllustratedChapterEdges(text.library_book_id)
+        : undefined,
       text: partial,
       paragraphs,
       // T-0209 — 복기 근거 문장 결속용 해시 · 번호 표(본문 자체는 다시 싣지 않는다)

@@ -134,7 +134,8 @@ describe('Reader workspace — illustrated pages', () => {
         expect(normal).not.toContain('data-scene-quote')
         expect(normal).not.toContain('data-scene-cue') // never animate or reveal on entry
         location.query += '&sceneMotion=off'
-        expect(render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })).toBe(normal)
+        const staticVersion = render(paragraphs, { libraryBookId: SCARLET_BOOK_ID, chapterIdx: 1, illustratedPages })
+        expect(staticVersion.replaceAll('&amp;sceneMotion=off', '')).toBe(normal)
       }
     } finally { location.query = 'mode=read' }
   })
@@ -155,13 +156,12 @@ describe('Reader workspace — illustrated pages', () => {
       expect(html).toContain('aria-label="전체 화면 종료"')
       expect(html).toContain('aria-label="타이포 설정"')
       expect(html).toContain('aria-label="오디오 플레이어"')
-      expect(html.indexOf('aria-label="그림 이동"')).toBeGreaterThan(html.indexOf('aria-label="오디오 플레이어"'))
-      expect(html.indexOf('aria-label="장 이동"')).toBeGreaterThan(html.indexOf('aria-label="오디오 플레이어"'))
+      expect(html.indexOf('aria-label="장과 장면 이동"')).toBeGreaterThan(html.indexOf('aria-label="오디오 플레이어"'))
       expect(html).not.toContain('13쪽')
       expect(html).not.toContain('오늘도 좋은 페이스예요')
       expect(html).not.toContain('aria-label="북마크 추가"')
-      expect(html).toContain('aria-label="장 이동"')
-      expect(html).toContain('aria-label="Chapter 14"')
+      expect(html).toContain('aria-label="장 선택"')
+      expect(html).toContain('<option value="CH14">14장</option>')
     } finally {
       screen.fullscreen = false
       location.query = 'mode=read'
@@ -178,10 +178,11 @@ describe('Reader workspace — illustrated pages', () => {
       expect(html).toContain('/reading-illustrations/scarlet/p15-v2-720.webp')
       expect(html).toContain('mode=listen&amp;illustration=14')
       expect(html).toContain('mode=listen&amp;illustration=16')
-      expect(html).toContain('그림 속 장면을 원문에서 찾기')
+      expect(html).not.toContain('그림 속 장면을 원문에서 찾기')
       expect(html).toContain('aria-label="전체 화면"')
       expect(html).toContain('aria-label="오디오 플레이어"')
       expect(html).toContain('data-reader-word-picker')
+      expect(html.indexOf('data-reader-word-picker')).toBeGreaterThan(html.indexOf('reading-prose'))
       expect(html).toContain(`aria-label="문장 ${illustratedPages[2]!.firstSentence.id + 1} 듣기"`)
       expect(html).not.toContain('aria-label="문장 1 듣기"')
     } finally {

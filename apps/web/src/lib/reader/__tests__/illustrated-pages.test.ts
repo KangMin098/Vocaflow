@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
 import illustratedChapters from '@/lib/reader/scarlet/chapters.json'
-import { illustratedPageHref, illustratedSceneFocusBox, resolveScarletIllustratedPages, sliceIllustratedParagraphs } from '../illustrated-pages'
+import { illustratedPageHref, illustratedSceneFocusBox, illustratedSceneNavigation, resolveScarletIllustratedPages, scarletChapterEdges, sliceIllustratedParagraphs } from '../illustrated-pages'
 
 const { content, paragraph_offsets: offsets } = scarlet
 const hash = createHash('sha256').update(content).digest('hex')
@@ -112,5 +112,18 @@ describe('Illustrated reader pages for A Study in Scarlet', () => {
     expect(illustratedPageHref('chapter-one', 14)).toBe('/text/chapter-one?mode=read&illustration=14')
     expect(illustratedPageHref('chapter-one', 15, 'listen')).toBe('/text/chapter-one?mode=listen&illustration=15')
     expect(illustratedPageHref('chapter-one')).toBe('/text/chapter-one?mode=read')
+    expect(illustratedPageHref('chapter-two', 1, 'listen', { fullscreen: true, sceneMotionOff: true }))
+      .toBe('/text/chapter-two?mode=listen&illustration=1&readerFullscreen=1&sceneMotion=off')
+  })
+
+  it('moves between the correct scene edges even when the next or previous chapter uses different page numbering', () => {
+    const chapters = [{ chapterIdx: 2, textId: 'two' }, { chapterIdx: 1, textId: 'one' }]
+    const edges = scarletChapterEdges()
+    expect(illustratedSceneNavigation('one', 1, chapters, edges, pages, 13)).toMatchObject({ position: 1, previous: undefined, next: { textId: 'one', number: 14 } })
+    expect(illustratedSceneNavigation('one', 1, chapters, edges, pages, 18).next).toEqual({ textId: 'two', number: 1 })
+    const second = [{ ...pages[0]!, number: 1 }, { ...pages[1]!, number: 2 }]
+    expect(illustratedSceneNavigation('two', 2, chapters, edges, second, 1).previous).toEqual({ textId: 'one', number: 18 })
+    expect(illustratedSceneNavigation('two', 2, chapters, edges, second, 2).next).toBeUndefined()
+    expect(illustratedSceneNavigation('one', 1, chapters, edges.slice(0, 1), pages, 18).next).toBeUndefined()
   })
 })

@@ -88,6 +88,7 @@ interface ReadingUniverseProps {
   /** A printed leaf can start mid-sentence. */
   showDropCap?: boolean
   compactPage?: boolean
+  wordPickerAtEnd?: boolean
   /** 기사 글의 공개 원문 주소 — 장 표식 출처가 있으면 그쪽이 우선(중복 표시 없음) */
   articleSourceHref?: string | null
   /**
@@ -135,6 +136,7 @@ export function ReadingUniverse({
   sceneMotionOff = false,
   showDropCap = true,
   compactPage = false,
+  wordPickerAtEnd = false,
   isFocusMode,
   onWordHover,
   onSentencePlay,
@@ -255,7 +257,7 @@ export function ReadingUniverse({
   const sourceHref =
     paragraphs[0]?.chapterMarker?.sourceHref ?? publicSourceHref(articleSourceHref)
   return (
-    <article className={compactPage ? 'relative mx-auto w-full max-w-[680px] px-6 pb-6 pt-0 lg:px-8' : 'relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6'}>
+    <article className={compactPage ? `relative mx-auto w-full max-w-[680px] px-6 pb-6 lg:px-8 ${wordPickerAtEnd ? 'pt-5' : 'pt-0'}` : 'relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6'}>
       {/* Chapter Meta — kicker line */}
       {chapterMeta && !compactPage && (
         <header
@@ -282,7 +284,7 @@ export function ReadingUniverse({
         </p>
       )}
 
-      {onWordLookup && lookupSurfaces.length > 0 && (
+      {!wordPickerAtEnd && onWordLookup && lookupSurfaces.length > 0 && (
         <ReaderWordPicker key={scopeKey} surfaces={lookupSurfaces} onLookup={pickerLookup} />
       )}
 
@@ -454,6 +456,9 @@ export function ReadingUniverse({
           )
         })}
       </div>
+      {wordPickerAtEnd && onWordLookup && lookupSurfaces.length > 0 && (
+        <div className="mt-4"><ReaderWordPicker key={scopeKey} surfaces={lookupSurfaces} onLookup={pickerLookup} /></div>
+      )}
       {compactPage && sourceHref && <p className="mt-4 text-right"><SourceLink href={sourceHref} /></p>}
     </article>
   )

@@ -67,6 +67,9 @@ interface Props {
    * Book navigation shares the playback surface instead of adding a separate footer.
    */
   navigation?: ReactNode
+  onBrowserQueueEnd?: () => void
+  onChapterAudioEnd?: () => void
+  autoPlayChapter?: boolean
 }
 
 const MODE_OPTIONS: { mode: PlayMode; label: string; tooltip: string }[] = [
@@ -92,6 +95,9 @@ export function FloatingAudioPlayer({
   source,
   onSourceChange,
   navigation,
+  onBrowserQueueEnd,
+  onChapterAudioEnd,
+  autoPlayChapter = false,
 }: Props) {
   const tts = useTTS()
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -171,7 +177,7 @@ export function FloatingAudioPlayer({
 
         {/* 브라우저 음성 body */}
         <div className={source === 'browser' || !hasVoice ? '' : 'hidden'}>
-          <BrowserBody sentences={sentences} onClose={onClose} hideClose={hasVoice || !dismissible} />
+          <BrowserBody sentences={sentences} onClose={onClose} hideClose={hasVoice || !dismissible} onQueueEnd={onBrowserQueueEnd} />
         </div>
 
         {/* 원어민 보이스 body */}
@@ -184,6 +190,8 @@ export function FloatingAudioPlayer({
               partIdx={partIdx}
               setPartIdx={setPartIdx}
               active={source === 'librivox'}
+              onChapterEnd={onChapterAudioEnd}
+              autoPlayChapter={autoPlayChapter}
             />
           </div>
         )}
@@ -286,10 +294,12 @@ function BrowserBody({
   sentences,
   onClose,
   hideClose,
+  onQueueEnd,
 }: {
   sentences: SentenceItem[]
   onClose: () => void
   hideClose: boolean
+  onQueueEnd?: () => void
 }) {
   const tts = useTTS()
   const { state, mode } = { state: tts.state.state, mode: tts.state.mode }
@@ -313,7 +323,8 @@ function BrowserBody({
       return
     }
     if (sentences.length > 0) {
-      tts.playFromMode(mode, sentences, 0)
+      if (onQueueEnd) tts.playFromMode(mode, sentences, 0, onQueueEnd)
+      else tts.playFromMode(mode, sentences, 0)
     }
   }
 
@@ -363,7 +374,7 @@ function BrowserBody({
           size="sm"
           value={mode}
           onChange={(m) => tts.setMode(m)}
-          options={MODE_OPTIONS.map((o) => ({ key: o.mode, label: o.label, tooltip: o.tooltip }))}
+          options={MODE_OPTIONS.map((o) => ({ key: o.mode, label: o.label, tooltip: onQueueEnd && o.mode === 'all' ? '다음 장면까지 이어 듣기' : o.tooltip }))}
         />
 
         {/* 트랜스포트 — 문장 단위 (단락은 모드로, 정지는 닫기/일시정지로) */}
@@ -602,6 +613,8 @@ function LibriVoxBody({
   partIdx,
   setPartIdx,
   active,
+  onChapterEnd,
+  autoPlayChapter,
 }: {
   audio: ChapterAudio
   audioRef: React.RefObject<HTMLAudioElement>
@@ -610,6 +623,8 @@ function LibriVoxBody({
   setPartIdx: (i: number) => void
   /** 지금 원어민 보이스가 활성 소스인가 — 아니면 늦게 온 재생 실패를 보이지 않는다 */
   active: boolean
+  onChapterEnd?: () => void
+  autoPlayChapter: boolean
 }) {
   const [playing, setPlaying] = useState(false)
   /** 재생 실패(T-0341) — 그 실패가 난 소스 URL 에 묶는다. 지금 소스와 같을 때만 보인다(자동 재시도 없음) */
@@ -628,6 +643,7 @@ function LibriVoxBody({
   const rateRef = useRef(rate)
   rateRef.current = rate
   const autoPlayNextRef = useRef(false)
+  const didAutoPlayChapter = useRef(false)
   const srcRef = useRef(currentPart?.url ?? null)
   srcRef.current = currentPart?.url ?? null
   const activeRef = useRef(active)
@@ -690,6 +706,7 @@ function LibriVoxBody({
       } else {
         setPlaying(false)
         setCur(0)
+        onChapterEnd?.()
       }
     }
     el.addEventListener('timeupdate', onTime)
@@ -709,7 +726,15 @@ function LibriVoxBody({
       el.removeEventListener('ended', onEnded)
       el.removeEventListener('error', onError)
     }
-  }, [audioRef, setPartIdx])
+  }, [audioRef, setPartIdx, onChapterEnd])
+
+  useEffect(() => {
+    if (!active || !autoPlayChapter || didAutoPlayChapter.current || !audioRef.current) return
+    didAutoPlayChapter.current = true
+    attemptPlay(audioRef.current)
+    // Keep a single attempt for this chapter even after a media error.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, autoPlayChapter, audioRef])
 
   useEffect(() => {
     setCur(0)

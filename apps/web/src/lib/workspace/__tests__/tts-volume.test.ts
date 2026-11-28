@@ -103,4 +103,29 @@ describe('reader speech volume', () => {
     expect(controller.getSnapshot().previewingVoiceURI).toBeNull()
     expect(synth.cancel).toHaveBeenCalledTimes(2)
   })
+
+  it('continues an illustrated queue only on natural completion of the whole scene', () => {
+    const onEnd = vi.fn()
+    const end = new Event('end') as SpeechSynthesisEvent
+    controller.playFromMode('all', sentences, 0, onEnd)
+    spoken[0]!.onend?.(end)
+    expect(onEnd).not.toHaveBeenCalled()
+    const last = spoken[1]!
+    last.onend?.(end)
+    last.onend?.(end)
+    expect(onEnd).toHaveBeenCalledOnce()
+
+    for (const mode of ['sentence', 'paragraph', 'step'] as const) {
+      controller.playFromMode(mode, sentences, 1, onEnd)
+      spoken.at(-1)!.onend?.(end)
+    }
+    controller.playFromMode('all', sentences, 1, onEnd)
+    const stopped = spoken.at(-1)!
+    controller.stop()
+    controller.playFromMode('all', sentences, 0, onEnd)
+    stopped.onend?.(end)
+    expect(controller.getSnapshot().currentSentenceIdx).toBe(0)
+    spoken.at(-1)!.onerror?.(new Event('error') as SpeechSynthesisErrorEvent)
+    expect(onEnd).toHaveBeenCalledOnce()
+  })
 })

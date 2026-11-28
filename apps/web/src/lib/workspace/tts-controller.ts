@@ -78,6 +78,9 @@ export class TTSController {
   private voicesCache: SpeechSynthesisVoice[] = [];
   // Phase 11.17 — preview utterance ref (cancel/state 추적)
   private previewUtter: SpeechSynthesisUtterance | null = null;
+  private activeUtterance: SpeechSynthesisUtterance | null = null;
+  private onQueueEnd: (() => void) | undefined;
+  private playbackGeneration = 0;
   private heldForMute = false;
 
   constructor() {
@@ -228,12 +231,13 @@ export class TTSController {
   }
 
   /** 통합 진입 — 모드 + 큐 + 시작 인덱스. */
-  playFromMode(mode: PlayMode, sentences: SentenceItem[], startIdx = 0): void {
+  playFromMode(mode: PlayMode, sentences: SentenceItem[], startIdx = 0, onQueueEnd?: () => void): void {
     if (!this.hasSynth() || sentences.length === 0) return;
     this.stop();
     this.cancelled = false;
     this.queue = sentences.filter((s) => s.text.trim().length > 0);
     if (this.queue.length === 0) return;
+    this.onQueueEnd = onQueueEnd;
     this.currentIdx = Math.max(0, Math.min(startIdx, this.queue.length - 1));
     const start = this.queue[this.currentIdx]!;
     this.modeStartParagraphId = start.paragraphId;
@@ -258,14 +262,21 @@ export class TTSController {
       this.notify();
       return;
     }
-    this.cancelled = true;
-    if (this.hasSynth()) window.speechSynthesis.cancel();
     this.modeStartParagraphId = this.queue[this.currentIdx]?.paragraphId ?? null;
     this.state = { ...this.state, mode };
     this.notify();
+    this.restartSpeech(() => this.playNext());
+  }
+
+  private restartSpeech(restart: () => void): void {
+    this.cancelled = true;
+    this.activeUtterance = null;
+    const generation = ++this.playbackGeneration;
+    if (this.hasSynth()) window.speechSynthesis.cancel();
     setTimeout(() => {
+      if (generation !== this.playbackGeneration) return;
       this.cancelled = false;
-      this.playNext();
+      restart();
     }, 50);
   }
 
@@ -306,8 +317,10 @@ export class TTSController {
     utter.volume = this.state.volume;
     const selectedVoice = this.getSelectedVoice();
     if (selectedVoice) utter.voice = selectedVoice;
+    this.activeUtterance = utter;
     utter.onend = () => {
-      if (this.cancelled) return;
+      if (this.cancelled || this.activeUtterance !== utter) return;
+      this.activeUtterance = null;
       const mode = this.state.mode;
 
       // v06.35 — step mode: 문장 종료 후 따라하기 카운트다운 시작.
@@ -332,7 +345,9 @@ export class TTSController {
       }
       const nextIdx = this.currentIdx + 1;
       if (nextIdx >= this.queue.length) {
+        const onQueueEnd = mode === 'all' ? this.onQueueEnd : undefined;
         this.finish();
+        onQueueEnd?.();
         return;
       }
       const nextItem = this.queue[nextIdx]!;
@@ -343,7 +358,9 @@ export class TTSController {
       this.currentIdx = nextIdx;
       this.playNext();
     };
-    utter.onerror = () => this.finish();
+    utter.onerror = () => {
+      if (this.activeUtterance === utter) this.finish();
+    };
     this.heldForMute = this.state.muted;
     if (this.heldForMute) window.speechSynthesis.pause();
     else if (window.speechSynthesis.paused) window.speechSynthesis.resume();
@@ -384,6 +401,8 @@ export class TTSController {
 
   private finish(): void {
     this.clearRepeatTimer();
+    this.activeUtterance = null;
+    this.onQueueEnd = undefined;
     this.heldForMute = false;
     this.state = {
       ...INITIAL,
@@ -416,12 +435,7 @@ export class TTSController {
   stepReplay(): void {
     if (this.state.mode !== 'step' || this.queue.length === 0) return;
     this.clearRepeatTimer();
-    this.cancelled = true;
-    if (this.hasSynth()) window.speechSynthesis.cancel();
-    setTimeout(() => {
-      this.cancelled = false;
-      this.playNext();
-    }, 50);
+    this.restartSpeech(() => this.playNext());
   }
 
   /** sentence 단위 — 다음 문장. */
@@ -431,27 +445,21 @@ export class TTSController {
       this.stop();
       return;
     }
-    this.cancelled = true;
-    window.speechSynthesis.cancel();
-    setTimeout(() => {
-      this.cancelled = false;
+    this.restartSpeech(() => {
       this.currentIdx += 1;
       this.modeStartParagraphId = this.queue[this.currentIdx]!.paragraphId;
       this.playNext();
-    }, 50);
+    });
   }
 
   /** sentence 단위 — 이전 문장. */
   prevSentence(): void {
     if (!this.hasSynth() || this.queue.length === 0) return;
-    this.cancelled = true;
-    window.speechSynthesis.cancel();
-    setTimeout(() => {
-      this.cancelled = false;
+    this.restartSpeech(() => {
       if (this.currentIdx > 0) this.currentIdx -= 1;
       this.modeStartParagraphId = this.queue[this.currentIdx]!.paragraphId;
       this.playNext();
-    }, 50);
+    });
   }
 
   /** paragraph 단위 — 다음 단락 첫 문장. */
@@ -465,14 +473,11 @@ export class TTSController {
       this.stop();
       return;
     }
-    this.cancelled = true;
-    window.speechSynthesis.cancel();
-    setTimeout(() => {
-      this.cancelled = false;
+    this.restartSpeech(() => {
       this.currentIdx = nextIdx;
       this.modeStartParagraphId = this.queue[this.currentIdx]!.paragraphId;
       this.playNext();
-    }, 50);
+    });
   }
 
   /** paragraph 단위 — 이전 단락 첫 문장 (또는 현재 단락 처음). */
@@ -506,14 +511,11 @@ export class TTSController {
       targetIdx = prevParaIdx >= 0 ? prevParaIdx : 0;
     }
 
-    this.cancelled = true;
-    window.speechSynthesis.cancel();
-    setTimeout(() => {
-      this.cancelled = false;
+    this.restartSpeech(() => {
       this.currentIdx = targetIdx;
       this.modeStartParagraphId = this.queue[this.currentIdx]!.paragraphId;
       this.playNext();
-    }, 50);
+    });
   }
 
   pause(): void {
@@ -534,6 +536,9 @@ export class TTSController {
     if (!this.hasSynth()) return;
     this.clearRepeatTimer();
     this.cancelled = true;
+    this.playbackGeneration++;
+    this.onQueueEnd = undefined;
+    this.activeUtterance = null;
     this.heldForMute = false;
     window.speechSynthesis.cancel();
     this.queue = [];
@@ -581,6 +586,8 @@ export class TTSController {
 }
 
 const controller = new TTSController();
+const playFromMode = controller.playFromMode.bind(controller);
+const stop = controller.stop.bind(controller);
 
 export function useTTS() {
   const state = useSyncExternalStore(
@@ -591,7 +598,7 @@ export function useTTS() {
 
   return {
     state,
-    playFromMode: controller.playFromMode.bind(controller),
+    playFromMode,
     setMode: controller.setMode.bind(controller),
     nextSentence: controller.nextSentence.bind(controller),
     prevSentence: controller.prevSentence.bind(controller),
@@ -599,7 +606,7 @@ export function useTTS() {
     prevParagraph: controller.prevParagraph.bind(controller),
     pause: controller.pause.bind(controller),
     resume: controller.resume.bind(controller),
-    stop: controller.stop.bind(controller),
+    stop,
     setRate: controller.setRate.bind(controller),
     setVolume: controller.setVolume.bind(controller),
     setMuted: controller.setMuted.bind(controller),
