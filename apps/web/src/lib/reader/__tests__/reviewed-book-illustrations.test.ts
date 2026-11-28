@@ -8,9 +8,10 @@ import { resolveReviewedBookIllustrations } from '../reviewed-book-illustrations
 import { sliceIllustratedParagraphs } from '../illustrated-pages'
 import cranford from '../books/cranford.json'
 import twenty from '../books/twenty-years-after.json'
+import blueCastle from '../books/the-blue-castle.json'
 
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
-const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }]
+const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }]
 
 describe('reviewed illustrations bind only the accepted book, chapter and source version', () => {
   for (const { slug, book } of cases) for (const definition of book.chapters) {
@@ -33,11 +34,21 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
         return sliceIllustratedParagraphs(paragraphs, page).flatMap(p => p.sentences.map(s => s.parts.map(part => part.text).join(''))).join(' ')
       }).join(' ')
       expect(normalized(text)).toBe(normalized(source.content.slice(definition.pages[0]!.start, definition.pages.at(-1)!.end)))
+      expect(source.content.slice(definition.pages.at(-1)!.end).trim()).toBe('')
       expect(resolveReviewedBookIllustrations('different-book', definition.chapter, source.content, hash, paragraphs)).toEqual([])
       expect(resolveReviewedBookIllustrations(book.bookId, 999, source.content, hash, paragraphs)).toEqual([])
       expect(resolveReviewedBookIllustrations(book.bookId, definition.chapter, source.content, '0'.repeat(64), paragraphs)).toEqual([])
     })
   }
+  it('Blue Castle opens on the narrative after its untitled source marker', () => {
+    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/the-blue-castle-ch1.json'), 'utf8'))
+    expect(source.content.startsWith('CHAPTER 1. \u001ehttps://standardebooks.org/')).toBe(true)
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    const pages = resolveReviewedBookIllustrations(blueCastle.bookId, 1, source.content, blueCastle.chapters[0]!.sourceHash, paragraphs)
+    const text = sliceIllustratedParagraphs(paragraphs, pages[0]!).flatMap(p => p.sentences.map(s => s.parts.map(part => part.text).join(''))).join(' ')
+    expect(text.startsWith('If it had not rained on a certain May morning')).toBe(true)
+    expect(text).not.toContain('https://standardebooks.org/')
+  })
   it('Twenty Years After keeps the original TOC and offsets but displays only its reviewed narrative', () => {
     const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/twenty-years-after-ch1.json'), 'utf8'))
     const definition = twenty.chapters[0]!
