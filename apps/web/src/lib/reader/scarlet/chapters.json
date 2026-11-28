@@ -240,5 +240,63 @@
         "imageBase": "/reading-illustrations/scarlet/ch5-s4-v1"
       }
     ]
+  },
+  {
+    "chapter": 6,
+    "sourceHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+    "basis": "typeset",
+    "castVersion": 7,
+    "pages": [
+      {
+        "number": 1,
+        "title": "아침 신문의 사건",
+        "start": 238,
+        "end": 4046,
+        "clue": "read these notices over together at breakfast",
+        "alt": "홈스와 왓슨이 아침 식탁에서 신문 보도를 읽고 서로 다른 반응을 보인다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch6-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "베이커가의 소년들",
+        "start": 4048,
+        "end": 7776,
+        "clue": "He handed each of them a shilling",
+        "alt": "홈스가 줄 선 여섯 거리 소년 중 위긴스에게 실링을 건네고 왓슨이 지켜본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch6-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "그렉슨의 표정",
+        "start": 7778,
+        "end": 11251,
+        "clue": "Gregson looked quite crestfallen",
+        "alt": "홈스의 한마디에 그렉슨이 잠시 풀이 죽고 왓슨이 이야기를 듣는다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch6-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "증언을 적는 연필",
+        "start": 11253,
+        "end": 14586,
+        "clue": "I made shorthand notes of all that she said",
+        "alt": "샤르팡티에 부인이 힘겹게 증언하고 그렉슨이 작은 수첩에 적는다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch6-s4-v1"
+      },
+      {
+        "number": 5,
+        "title": "모자를 만지작거리는 손",
+        "start": 14588,
+        "end": 18161,
+        "clue": "fumbling nervously with his hat",
+        "alt": "레스트레이드가 불안하게 모자를 만지작거리고 그렉슨·홈스·왓슨이 바라본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch6-s5-v1"
+      }
+    ]
   }
 ]
