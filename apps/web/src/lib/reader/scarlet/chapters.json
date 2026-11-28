@@ -353,7 +353,8 @@
         "clue": "Just give me a help with this buckle, cabman",
         "alt": "홈스가 가방의 버클을 채우려 하자 마부 제퍼슨 호프가 손을 내민다.",
         "imagePosition": "center",
-        "imageBase": "/reading-illustrations/scarlet/ch7-s5-v1"
+        "imageBase": "/reading-illustrations/scarlet/ch7-s5-v2",
+        "castVersion": 21
       },
       {
         "number": 6,
@@ -363,7 +364,8 @@
         "clue": "glittering handcuffs",
         "alt": "붙잡힌 호프가 수갑을 내려다보고 홈스와 레스트레이드가 숨을 고른다.",
         "imagePosition": "center",
-        "imageBase": "/reading-illustrations/scarlet/ch7-s6-v1"
+        "imageBase": "/reading-illustrations/scarlet/ch7-s6-v2",
+        "castVersion": 21
       }
     ]
   },
@@ -654,6 +656,84 @@
         "alt": "세월이 흘러 머리가 희끗해진 호프가 낡은 가방을 들고 비 내리는 런던 거리를 살핀다.",
         "imagePosition": "center",
         "imageBase": "/reading-illustrations/scarlet/ch12-s6-v1"
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+    "basis": "typeset",
+    "castVersion": 21,
+    "pages": [
+      {
+        "number": 1,
+        "title": "가슴에 댄 왓슨의 손",
+        "start": 185,
+        "end": 3701,
+        "clue": "Then put your hand here",
+        "alt": "왓슨이 수갑을 찬 호프의 가슴에 손을 대고 놀라 바라본다. 홈스가 뒤에서 지켜본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch13-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "조용히 시작한 고백",
+        "start": 3703,
+        "end": 7347,
+        "clue": "Jefferson Hope leaned back in his chair",
+        "alt": "호프가 의자에 기대 차분히 고백하고 레스트레이드가 기록한다. 공책에는 문자를 그리지 않았다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch13-s2-v2"
+      },
+      {
+        "number": 3,
+        "title": "유스턴 역의 갈림길",
+        "start": 7349,
+        "end": 9982,
+        "clue": "made his way out of the station",
+        "alt": "나이 든 스탠저슨이 만류하지만 드레버가 손을 내저으며 혼자 역을 나선다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch13-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "마차에 오른 드레버",
+        "start": 9984,
+        "end": 13312,
+        "clue": "he hailed me and jumped in",
+        "alt": "술에 취한 드레버가 마차 문턱에 발을 올리고 문틀을 잡는다. 마부석의 수염 기른 호프가 바라본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch13-s4-v2"
+      },
+      {
+        "number": 5,
+        "title": "촛불 아래 드러낸 얼굴",
+        "start": 13314,
+        "end": 16775,
+        "clue": "holding the light to my own face",
+        "alt": "텅 빈 브릭스턴 방에서 호프가 촛불로 자기 얼굴을 비추자 드레버가 공포에 뒤로 물러선다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch13-s5-v1"
+      },
+      {
+        "number": 6,
+        "title": "눈앞에 든 금반지",
+        "start": 16777,
+        "end": 20278,
+        "clue": "held Lucy's marriage ring in front of his eyes",
+        "alt": "호프가 루시의 금반지를 드레버 눈앞에 들고 있고 드레버는 고통에 몸을 움츠린다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch13-s6-v1"
+      },
+      {
+        "number": 7,
+        "title": "새벽 창문으로 이어진 사다리",
+        "start": 20280,
+        "end": 23489,
+        "clue": "made my way into his room in the grey of the dawn",
+        "alt": "호프가 새벽 호텔 뒷골목의 사다리를 올라 열린 창틀을 잡는다. 방 안의 폭력은 그리지 않았다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch13-s7-v1"
       }
     ]
   }

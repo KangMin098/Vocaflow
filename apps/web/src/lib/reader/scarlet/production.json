@@ -1,7 +1,7 @@
 {
   "bookId": "b7706416-107f-4758-9402-f90603c7310c",
   "scope": "Entire 14-chapter original, not an adapted Story",
-  "castVersion": 18,
+  "castVersion": 21,
   "cast": [
     {
       "id": "holmes",
@@ -69,9 +69,9 @@
     {
       "id": "hope",
       "name": "Jefferson Hope",
-      "traits": "Same actual Hope: square ruddy jaw, broad straight nose, thick brows, dark-brown eyes, coarse short hair and powerful build. Pages1-4 young (ch9-s3); page5 about30 after nearly five mine years (ch12-s5); page6 older with grizzled temples (ch12-s6), before later London beard disguise. Preserve bones/eye spacing through ages.",
-      "wardrobe": "Hunter brown coat/ivory shirt/neckcloth; mine rolled-sleeve work shirt/dark vest; London brown coat/grey vest/ivory shirt/neckcloth/leather bag.",
-      "reference": "reading-illustrations/scarlet/ch12-s6-v1-720.webp"
+      "traits": "Same older London face as ch7-s5/s6: square ruddy sunburned face, broad straight nose, dark-brown eyes, heavy brows, short coarse dark hair greying at temples, powerful thick neck/body. Source-required short rough dark beard with grey now shown in ch7-s5/s6-v2 and ch13. Preserve facial bones and eye spacing from clean-shaven youth.",
+      "wardrobe": "Worn brown cabman coat, grey work waistcoat, ivory shirt, dark neckcloth; handcuffs only in present police-station statement, not flashbacks.",
+      "reference": "reading-illustrations/scarlet/ch7-s5-v2-720.webp"
     },
     {
       "id": "ferrier",
@@ -97,16 +97,16 @@
     {
       "id": "stangerson",
       "name": "Joseph Stangerson",
-      "traits": "Actual ch11-s1 LEFT seated man, age24: long narrow pale face, long straight nose, grey-blue close-set eyes, straight dark-brown side-parted hair, clean-shaven, lean build. Distinct from Holmes and Drebber. Preserve these facial proportions through later age versions. Not the elder Stangerson.",
-      "wardrobe": "Navy wool frock coat, grey waistcoat, ivory high collar, black tie, dark trousers and boots.",
-      "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
+      "traits": "Same ch11-s1 LEFT seated young man about twenty years later. Actual ch13-s3 LEFT: long narrow sallow face, long straight nose, close grey-blue eyes, straight receding dark-brown side-parted hair, lean tall frame, clean-shaven weathered face. Keep exact bone structure and distinction from Holmes/Drebber.",
+      "wardrobe": "London secretary: charcoal wool overcoat, grey waistcoat, ivory collar, black tie, dark trousers and boots.",
+      "reference": "reading-illustrations/scarlet/ch13-s3-v1-720.webp"
     },
     {
       "id": "drebber",
       "name": "Enoch Drebber",
-      "traits": "Actual ch11-s1 RIGHT standing man, age23: stocky bull-necked body, broad coarse ruddy face, low forehead, blunt nose, forward jaw, tight short black curls, clean-shaven or very slight stubble, no moustache. Distinct from Hope and Stangerson. Preserve this face through the later London age version.",
-      "wardrobe": "Oxblood-brown frock coat, tan waistcoat, ivory shirt, dark-green tie, dark trousers.",
-      "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
+      "traits": "Same ch11-s1 RIGHT standing man about twenty years later. Actual ch13-s3 RIGHT: broad coarse ruddy bloated face, low forehead, blunt nose, forward jaw, bull neck/stocky body, crisp black curls now receding on top, short stubbly dark beard. Source-bound older London version, same face.",
+      "wardrobe": "Heavy dark broadcloth frock coat and waistcoat, light-grey trousers, ivory collar, dark tie and gold watch chain.",
+      "reference": "reading-illustrations/scarlet/ch13-s3-v1-720.webp"
     }
   ],
   "sourceComparison": [
@@ -649,7 +649,7 @@
     {
       "chapter": 13,
       "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 7,
       "ranges": [
         {
@@ -729,6 +729,194 @@
       ]
     }
   ],
+  "openingReuse": [
+    {
+      "chapter": 1,
+      "page": 13,
+      "version": 2,
+      "sourceHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "sourceRange": {
+        "start": 222,
+        "end": 2109
+      },
+      "basis": "1891 print",
+      "reused": true,
+      "attempts": null,
+      "priorGenerationTiming": "UNAVAILABLE_IN_HANDOFF",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "reviewMethod": "Existing approved six images reopened and visually compared at intake; no regeneration.",
+      "sizes": [
+        {
+          "file": "p13-v2-480.webp",
+          "width": 480,
+          "bytes": 51270,
+          "sha256": "aecb66a7be3f7ec0642196228f8439c4b8cf1399540e08b2003b24910863bedc"
+        },
+        {
+          "file": "p13-v2-720.webp",
+          "width": 720,
+          "bytes": 100008,
+          "sha256": "099eb2089fd5a36f05ae53e6933b8028c2bbc139988e9c004ce2b79d894354b7"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "page": 14,
+      "version": 2,
+      "sourceHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "sourceRange": {
+        "start": 2110,
+        "end": 5015
+      },
+      "basis": "1891 print",
+      "reused": true,
+      "attempts": null,
+      "priorGenerationTiming": "UNAVAILABLE_IN_HANDOFF",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "reviewMethod": "Existing approved six images reopened and visually compared at intake; no regeneration.",
+      "sizes": [
+        {
+          "file": "p14-v2-480.webp",
+          "width": 480,
+          "bytes": 50642,
+          "sha256": "9ca21a92cb5e183cd419f2813aefe0ab79bc3d8e589e79fd0a9a7ac032647e29"
+        },
+        {
+          "file": "p14-v2-720.webp",
+          "width": 720,
+          "bytes": 102380,
+          "sha256": "ad1cdcc1622cbeb95a06a4428f67d69e4ddceee5dd8b7ab839124b2dd0f652a4"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "page": 15,
+      "version": 2,
+      "sourceHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "sourceRange": {
+        "start": 5016,
+        "end": 7900
+      },
+      "basis": "1891 print",
+      "reused": true,
+      "attempts": null,
+      "priorGenerationTiming": "UNAVAILABLE_IN_HANDOFF",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "reviewMethod": "Existing approved six images reopened and visually compared at intake; no regeneration.",
+      "sizes": [
+        {
+          "file": "p15-v2-480.webp",
+          "width": 480,
+          "bytes": 50834,
+          "sha256": "8982b79975bd70f9208185d7f304203664c0c876b371d50f0d0ea795762c043c"
+        },
+        {
+          "file": "p15-v2-720.webp",
+          "width": 720,
+          "bytes": 96940,
+          "sha256": "f39facd7fc81404308fa73998187c43921793f05020c1b98f60a9daa3051c85b"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "page": 16,
+      "version": 2,
+      "sourceHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "sourceRange": {
+        "start": 7902,
+        "end": 10818
+      },
+      "basis": "1891 print",
+      "reused": true,
+      "attempts": null,
+      "priorGenerationTiming": "UNAVAILABLE_IN_HANDOFF",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "reviewMethod": "Existing approved six images reopened and visually compared at intake; no regeneration.",
+      "sizes": [
+        {
+          "file": "p16-v2-480.webp",
+          "width": 480,
+          "bytes": 52702,
+          "sha256": "bd64b428fdb4a96d6d3f549440eb4f5f0d58c12dcc2c5c2df4ffdbbb0ac9bf82"
+        },
+        {
+          "file": "p16-v2-720.webp",
+          "width": 720,
+          "bytes": 101222,
+          "sha256": "fbda9a074e561c7714eaafa0c33fffc1653aabea8d37fcad505f84175160ab38"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "page": 17,
+      "version": 2,
+      "sourceHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "sourceRange": {
+        "start": 10819,
+        "end": 13688
+      },
+      "basis": "1891 print",
+      "reused": true,
+      "attempts": null,
+      "priorGenerationTiming": "UNAVAILABLE_IN_HANDOFF",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "reviewMethod": "Existing approved six images reopened and visually compared at intake; no regeneration.",
+      "sizes": [
+        {
+          "file": "p17-v2-480.webp",
+          "width": 480,
+          "bytes": 52530,
+          "sha256": "c56410bc7d59a353bec28b4ef8298eb343c67d1d3487c84acc19d713a7c7b33a"
+        },
+        {
+          "file": "p17-v2-720.webp",
+          "width": 720,
+          "bytes": 98992,
+          "sha256": "2e7de218e3b690eca67391f9dfe589297065486ecccc3de2c672cadb5efd687d"
+        }
+      ]
+    },
+    {
+      "chapter": 1,
+      "page": 18,
+      "version": 2,
+      "sourceHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "sourceRange": {
+        "start": 13689,
+        "end": 15553
+      },
+      "basis": "1891 print",
+      "reused": true,
+      "attempts": null,
+      "priorGenerationTiming": "UNAVAILABLE_IN_HANDOFF",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "reviewMethod": "Existing approved six images reopened and visually compared at intake; no regeneration.",
+      "sizes": [
+        {
+          "file": "p18-v2-480.webp",
+          "width": 480,
+          "bytes": 52996,
+          "sha256": "0947067742cf3cfea6dddcfb1b28fad5bfeab66b6a73d9a45aa1c009e4239396"
+        },
+        {
+          "file": "p18-v2-720.webp",
+          "width": 720,
+          "bytes": 99208,
+          "sha256": "ae15d26a9d5af80b387cbec0000797087b6f85655f7e4c889a9cc7e2d931ea1d"
+        }
+      ]
+    }
+  ],
   "approved": [
     {
       "chapter": 2,
@@ -751,15 +939,25 @@
           "file": "ch2-s1-v1-480.webp",
           "width": 480,
           "bytes": 52636,
-          "quality": 73
+          "quality": 73,
+          "sha256": "d08578f76efe4f0760fdcd63542fbdc0784d4e501a596417b5bf0f99a00dd69c"
         },
         {
           "file": "ch2-s1-v1-720.webp",
           "width": 720,
           "bytes": 99230,
-          "quality": 71
+          "quality": 71,
+          "sha256": "11f77569e05b006421f6b20cd546a16bba2dd901bb2bd62afe07c9ea4b747aa1"
         }
       ],
+      "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "sourceRange": {
+        "start": 227,
+        "end": 4233
+      },
+      "clue": "manipulating his fragile philosophical instruments",
+      "castVersion": 1,
+      "originalSha256": "1f924d0ae7ae6c000dd7c2ca1e0a2732e2de816dc95659fba0d3f64eee848ff9",
       "observedGenerationWindowSeconds": 297,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -787,15 +985,25 @@
           "file": "ch2-s2-v1-480.webp",
           "width": 480,
           "bytes": 52830,
-          "quality": 80
+          "quality": 80,
+          "sha256": "6c047471c4c250afb4c13caa87da635b4b69c38fd374dff39a4ebfa5caaad6ba"
         },
         {
           "file": "ch2-s2-v1-720.webp",
           "width": 720,
           "bytes": 100266,
-          "quality": 80
+          "quality": 80,
+          "sha256": "cbe09f4780ffe8a5c29f03545a9072a1d9648addeddb8deb32a7524710f69b70"
         }
       ],
+      "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "sourceRange": {
+        "start": 4235,
+        "end": 7870
+      },
+      "clue": "I threw it into the fire in despair",
+      "castVersion": 1,
+      "originalSha256": "d9d47114758dfcd713f02a7b3e7695f6738b4c2ed25017253467ea263408c898",
       "observedGenerationWindowSeconds": 177,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -823,15 +1031,25 @@
           "file": "ch2-s3-v1-480.webp",
           "width": 480,
           "bytes": 51438,
-          "quality": 79
+          "quality": 79,
+          "sha256": "ed582f83786696306b8b0ae4a84e9872d4c1b0019346ebfabf1dde7bcefbbb76"
         },
         {
           "file": "ch2-s3-v1-720.webp",
           "width": 720,
           "bytes": 97310,
-          "quality": 78
+          "quality": 78,
+          "sha256": "e7f3300235047d1459cb8bd7906c3ef8c8eeaa182ef9b54039c94dd7ad064818"
         }
       ],
+      "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "sourceRange": {
+        "start": 7872,
+        "end": 10983
+      },
+      "clue": "the fiddle which was thrown across his knee",
+      "castVersion": 1,
+      "originalSha256": "4f520baf5fa82bef81285dec5568093cab616458a8738213526e6a6463e7159a",
       "observedGenerationWindowSeconds": 177,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -859,15 +1077,25 @@
           "file": "ch2-s4-v1-480.webp",
           "width": 480,
           "bytes": 52266,
-          "quality": 73
+          "quality": 73,
+          "sha256": "13c984e030cffd8ee68120a203c6030d265b4fe47becd5d79308c878fe424892"
         },
         {
           "file": "ch2-s4-v1-720.webp",
           "width": 720,
           "bytes": 101504,
-          "quality": 69
+          "quality": 69,
+          "sha256": "53ce79c21c350fb20dbf43f6cbc83fdd670de05f4343756efc86518f4df1e164"
         }
       ],
+      "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "sourceRange": {
+        "start": 10985,
+        "end": 14170
+      },
+      "clue": "pointing at it with my egg spoon",
+      "castVersion": 1,
+      "originalSha256": "e318cef0b8fa2303be1532fdda4d2edf82162918497ede6a26cf62c53e0097fe",
       "observedGenerationWindowSeconds": 142,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -895,15 +1123,25 @@
           "file": "ch2-s5-v1-480.webp",
           "width": 480,
           "bytes": 51900,
-          "quality": 79
+          "quality": 79,
+          "sha256": "ce46c7044072d5fc23f28db51e13a2bfdf93a4071bbb39fac4adc28b5d0eaadb"
         },
         {
           "file": "ch2-s5-v1-720.webp",
           "width": 720,
           "bytes": 98722,
-          "quality": 78
+          "quality": 78,
+          "sha256": "d67dea336ee8dcd2ef8c61bdba7f423980c4ee65563bf26966952d4af34947eb"
         }
       ],
+      "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "sourceRange": {
+        "start": 14172,
+        "end": 17549
+      },
+      "clue": "Sherlock Holmes rose and lit his pipe",
+      "castVersion": 1,
+      "originalSha256": "ace828f98f1100d54c26fb88f2afc9c3e41ac8c38f6d8012930a45b8072a8aa4",
       "observedGenerationWindowSeconds": 177,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -931,15 +1169,25 @@
           "file": "ch2-s6-v1-480.webp",
           "width": 480,
           "bytes": 51814,
-          "quality": 71
+          "quality": 71,
+          "sha256": "ff6230be72e0ddb932ad31908ea4d5bbc0531fd6d8565caaa441e22ecbc7b0b2"
         },
         {
           "file": "ch2-s6-v1-720.webp",
           "width": 720,
           "bytes": 100152,
-          "quality": 69
+          "quality": 69,
+          "sha256": "417cabdcdc091a704e2d4b83426d2c04321aaad4e5753bdef051c19fcc5a3f7f"
         }
       ],
+      "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "sourceRange": {
+        "start": 17551,
+        "end": 20069
+      },
+      "clue": "He had a large blue envelope in his hand",
+      "castVersion": 1,
+      "originalSha256": "c62e096957b7a0567c440f46e39df9dcb68773ddb67ff78431c87f197759209f",
       "observedGenerationWindowSeconds": 177,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -989,15 +1237,25 @@
           "file": "ch3-s1-v2-480.webp",
           "width": 480,
           "bytes": 52178,
-          "quality": 76
+          "quality": 76,
+          "sha256": "57d4450902e21e80ecd36845b6105ea8a30d28e51e634216892320c48a1246de"
         },
         {
           "file": "ch3-s1-v2-720.webp",
           "width": 720,
           "bytes": 102106,
-          "quality": 75
+          "quality": 75,
+          "sha256": "c564d42d90135722a4cbf27d5515b5115c75afa627c21f9c9e599941ed5f9601"
         }
       ],
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "sourceRange": {
+        "start": 232,
+        "end": 3761
+      },
+      "clue": "as I cast my eye over it",
+      "castVersion": 2,
+      "originalSha256": "1e7c29ec7720ac4cec70baaef726dd8327b5f6e3376de6ca49e3cd82ae2d1efd",
       "observedGenerationWindowSeconds": 115,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1026,15 +1284,25 @@
           "file": "ch3-s2-v1-480.webp",
           "width": 480,
           "bytes": 52954,
-          "quality": 59
+          "quality": 59,
+          "sha256": "7e476ed70d050616cdb4eaef53844187c7338b064abad4c734b258fe382eaa85"
         },
         {
           "file": "ch3-s2-v1-720.webp",
           "width": 720,
           "bytes": 102046,
-          "quality": 53
+          "quality": 53,
+          "sha256": "61bc72cc6a6f9c953209efe4b19bb0bba38bd56e33365a90eb74a1a89b157d70"
         }
       ],
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "sourceRange": {
+        "start": 3763,
+        "end": 6923
+      },
+      "clue": "we finished our journey upon foot",
+      "castVersion": 2,
+      "originalSha256": "827a6071e1902b3f5d494814295983666b2381805f3a4300043e926e953c10ff",
       "observedGenerationWindowSeconds": 275,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1063,15 +1331,25 @@
           "file": "ch3-s3-v1-480.webp",
           "width": 480,
           "bytes": 53094,
-          "quality": 63
+          "quality": 63,
+          "sha256": "5b9b75fa5163c66e8b6f5015573cad3df07d2012eb2bbc422fff7d5db3758e31"
         },
         {
           "file": "ch3-s3-v1-720.webp",
           "width": 720,
           "bytes": 101192,
-          "quality": 56
+          "quality": 56,
+          "sha256": "c3741a54ce86e3bd5104804be45bf667f1b56358134647bd11375b07f236a328"
         }
       ],
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "sourceRange": {
+        "start": 6925,
+        "end": 10247
+      },
+      "clue": "down the fringe of grass which flanked the path",
+      "castVersion": 2,
+      "originalSha256": "d2c81d32da7c474ea31776bc8bfecb3fd46dfed89e3fc2517408373559ec8962",
       "observedGenerationWindowSeconds": 275,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1100,13 +1378,15 @@
           "file": "ch3-s4-v2-480.webp",
           "width": 480,
           "bytes": 52256,
-          "quality": 82
+          "quality": 82,
+          "sha256": "b980397437055337074a8d6be0ee56d62c9f2964df7d47ccf0fabcd70bec1b6f"
         },
         {
           "file": "ch3-s4-v2-720.webp",
           "width": 720,
           "bytes": 101126,
-          "quality": 81
+          "quality": 81,
+          "sha256": "cc36c78be99c4f758333176fda92825b909329b95ae5e1f706563053ba0f2440"
         }
       ],
       "priorAttempts": [
@@ -1123,6 +1403,14 @@
           "reason": "Furniture in an explicitly empty room."
         }
       ],
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "sourceRange": {
+        "start": 10249,
+        "end": 13782
+      },
+      "clue": "upon the palm of his hand",
+      "castVersion": 2,
+      "originalSha256": "6ebb5f6865d83e5d287469083e71c635ac318f8689f2ad253466846e62a86b48",
       "observedGenerationWindowSeconds": 62,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1151,13 +1439,15 @@
           "file": "ch3-s5-v2-480.webp",
           "width": 480,
           "bytes": 52678,
-          "quality": 80
+          "quality": 80,
+          "sha256": "3aab7173e94999ed66b31a64b9e5a3bb372cf631658f7254d3add373e5b84150"
         },
         {
           "file": "ch3-s5-v2-720.webp",
           "width": 720,
           "bytes": 98972,
-          "quality": 78
+          "quality": 78,
+          "sha256": "714ec6d328a333374aed3563b6508533240b18fd4ad1f64063eede80239103ad"
         }
       ],
       "priorAttempts": [
@@ -1174,6 +1464,14 @@
           "reason": "Possessions on a table instead of the bottom stair."
         }
       ],
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "sourceRange": {
+        "start": 13784,
+        "end": 17604
+      },
+      "clue": "objects upon one of the bottom steps of the stairs",
+      "castVersion": 2,
+      "originalSha256": "908e7408172d973a0cf2ff96341b726495e2b05ff7f511b8524579fa64c60411",
       "observedGenerationWindowSeconds": 62,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1223,15 +1521,25 @@
           "file": "ch3-s6-v2-480.webp",
           "width": 480,
           "bytes": 51062,
-          "quality": 82
+          "quality": 82,
+          "sha256": "9bfeedffcd0cad4ee712ffd339a328c05f5b09fe7a629420acabd8516e6c88c4"
         },
         {
           "file": "ch3-s6-v2-720.webp",
           "width": 720,
           "bytes": 99646,
-          "quality": 81
+          "quality": 81,
+          "sha256": "f927c7a5684f7fc4daca5b87598ec45a1002f60b93ab37aeee1d1ffafd8ebf8e"
         }
       ],
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "sourceRange": {
+        "start": 17606,
+        "end": 21135
+      },
+      "clue": "a little pile of grey dust from the floor",
+      "castVersion": 2,
+      "originalSha256": "8a4210f9cedc87e731f54e3462948d836daf44218b28d75f4758ac54cf9c3777",
       "observedGenerationWindowSeconds": 115,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1260,15 +1568,25 @@
           "file": "ch3-s7-v1-480.webp",
           "width": 480,
           "bytes": 52132,
-          "quality": 80
+          "quality": 80,
+          "sha256": "63acf727ce0799f7f3c313cbf1e3acba4f208308146bc215830d9ae93f6571e7"
         },
         {
           "file": "ch3-s7-v1-720.webp",
           "width": 720,
           "bytes": 99502,
-          "quality": 79
+          "quality": 79,
+          "sha256": "ee9f99f7c9ee49e7fa15c7f6c0b3125d286b358215a000b20571070c53551d41"
         }
       ],
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "sourceRange": {
+        "start": 21137,
+        "end": 21569
+      },
+      "clue": "turning round at the door",
+      "castVersion": 2,
+      "originalSha256": "b0d7d40f12829024e14245ef3bd8bb6baa5172cc6830e0edf158f748782ff636",
       "observedGenerationWindowSeconds": 34,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1297,15 +1615,25 @@
           "file": "ch4-s1-v1-480.webp",
           "width": 480,
           "bytes": 50786,
-          "quality": 80
+          "quality": 80,
+          "sha256": "a4b10f7990ccaa4d1700265c178299780df0837aaebbdb73ace8d71ad5f5d418"
         },
         {
           "file": "ch4-s1-v1-720.webp",
           "width": 720,
           "bytes": 96902,
-          "quality": 78
+          "quality": 78,
+          "sha256": "fd8550cc0a7b0385ddc30cc337361bd37b351bef6cf9defa891720b592b6dde9"
         }
       ],
+      "sourceHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+      "sourceRange": {
+        "start": 230,
+        "end": 3485
+      },
+      "clue": "\"There's no room for a mistake,\" he answered.",
+      "castVersion": 3,
+      "originalSha256": "9382219a072de62b38b3224bcf8a3aa16e463806db1e8f9a413ee52e507b75f6",
       "observedGenerationWindowSeconds": 110,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1334,15 +1662,25 @@
           "file": "ch4-s2-v1-480.webp",
           "width": 480,
           "bytes": 51742,
-          "quality": 76
+          "quality": 76,
+          "sha256": "e97a33a8b21639236faa9d174d67f5ab85f516fa1cd8129ccd58df2c66a37d74"
         },
         {
           "file": "ch4-s2-v1-720.webp",
           "width": 720,
           "bytes": 101940,
-          "quality": 73
+          "quality": 73,
+          "sha256": "0d7c1f741c1eee8634b79d41ba2e9963c224fbed71efe2e10e75dc5482a75e43"
         }
       ],
+      "sourceHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+      "sourceRange": {
+        "start": 3487,
+        "end": 7017
+      },
+      "clue": "We picked our way among groups of dirty children",
+      "castVersion": 3,
+      "originalSha256": "0e04c82909244e8d29a853c5b99a293505ce5c89f1ac19d79421276eb7a30ea6",
       "observedGenerationWindowSeconds": 75,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1371,15 +1709,25 @@
           "file": "ch4-s3-v1-480.webp",
           "width": 480,
           "bytes": 52138,
-          "quality": 80
+          "quality": 80,
+          "sha256": "bd7fe2302d903c01fd0813a40373fea1f1fd8edb34f1d70c6c4203ce1ce0a821"
         },
         {
           "file": "ch4-s3-v1-720.webp",
           "width": 720,
           "bytes": 100602,
-          "quality": 79
+          "quality": 79,
+          "sha256": "5bff1861ce0a498d0cfe369804d99feae76f21f10576031243e84a46ac8f934e"
         }
       ],
+      "sourceHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+      "sourceRange": {
+        "start": 7019,
+        "end": 10405
+      },
+      "clue": "with his eyes upon the little golden disk",
+      "castVersion": 3,
+      "originalSha256": "dbbb17e0399497adf1c6957a15264f770a2b33a6f8cec5977f70e71c356f5053",
       "observedGenerationWindowSeconds": 37,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1408,15 +1756,25 @@
           "file": "ch4-s4-v1-480.webp",
           "width": 480,
           "bytes": 52550,
-          "quality": 83
+          "quality": 83,
+          "sha256": "b18f3cd18d079da938129570bd4049b10a0d8eea908c4760a632be8fe3c1ee3b"
         },
         {
           "file": "ch4-s4-v1-720.webp",
           "width": 720,
           "bytes": 98386,
-          "quality": 81
+          "quality": 81,
+          "sha256": "9c17fb246246e634c12ece9e62055994529b5e422c5bfe4cebe7e023347c9230"
         }
       ],
+      "sourceHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+      "sourceRange": {
+        "start": 10407,
+        "end": 13768
+      },
+      "clue": "this amateur bloodhound carolled away like a lark",
+      "castVersion": 3,
+      "originalSha256": "1383d3ae02e661e8da43e370848f6517039c9cc071f7835b9253cf83122742dd",
       "observedGenerationWindowSeconds": 142,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1445,15 +1803,25 @@
           "file": "ch5-s1-v1-480.webp",
           "width": 480,
           "bytes": 52378,
-          "quality": 77
+          "quality": 77,
+          "sha256": "0f69b4d4394dd6fc192e68d907b5453051944f8bc1ce2e780e2a493e870ca823"
         },
         {
           "file": "ch5-s1-v1-720.webp",
           "width": 720,
           "bytes": 100464,
-          "quality": 76
+          "quality": 76,
+          "sha256": "9a0ab357bb289620afa852a82b7f38ba45dbedd1981e8921b11a97fc1d395e16"
         }
       ],
+      "sourceHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+      "sourceRange": {
+        "start": 237,
+        "end": 3753
+      },
+      "clue": "I lay down upon the sofa",
+      "castVersion": 4,
+      "originalSha256": "40e13add80a54a3513ae52f0235654ae3b5e0f4d3ac99a73afda8c8a8a60754e",
       "observedGenerationWindowSeconds": 306,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1482,15 +1850,25 @@
           "file": "ch5-s2-v1-480.webp",
           "width": 480,
           "bytes": 52394,
-          "quality": 80
+          "quality": 80,
+          "sha256": "2ad43209ed86102191f0421d38a791c230124093a821dc9f703c760718d33073"
         },
         {
           "file": "ch5-s2-v1-720.webp",
           "width": 720,
           "bytes": 99694,
-          "quality": 79
+          "quality": 79,
+          "sha256": "a1ce15ddda851761de333beda697b6ee01d8b523075df85fab60b11c2346a056"
         }
       ],
+      "sourceHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+      "sourceRange": {
+        "start": 3755,
+        "end": 7229
+      },
+      "clue": "said he, handing me one",
+      "castVersion": 4,
+      "originalSha256": "0e1b250688eefc81332fc1b71500f8d19ebfde2b091e8389f9b22896374d7993",
       "observedGenerationWindowSeconds": 180,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1519,15 +1897,25 @@
           "file": "ch5-s3-v1-480.webp",
           "width": 480,
           "bytes": 51406,
-          "quality": 75
+          "quality": 75,
+          "sha256": "d650f98e79c1a0c51f638a302ae40b0d32fe1933a4dbe46f2547432a7270bb34"
         },
         {
           "file": "ch5-s3-v1-720.webp",
           "width": 720,
           "bytes": 100412,
-          "quality": 75
+          "quality": 75,
+          "sha256": "c9bac3500dbe0de91ca4cc01fa919c370a26628cf168e39490c5427a68303da4"
         }
       ],
+      "sourceHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+      "sourceRange": {
+        "start": 7231,
+        "end": 10525
+      },
+      "clue": "pointed at our advertisement",
+      "castVersion": 4,
+      "originalSha256": "b402a6ae1f0eff001e11b5cb07125384c4903270307f811c32c7c833b4417185",
       "observedGenerationWindowSeconds": 273,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1556,15 +1944,25 @@
           "file": "ch5-s4-v1-480.webp",
           "width": 480,
           "bytes": 50438,
-          "quality": 79
+          "quality": 79,
+          "sha256": "e26e2c0fddd77d93b860bc1e42cec53011b3c7dff0ddc4e4d7fe0e12a4923d66"
         },
         {
           "file": "ch5-s4-v1-720.webp",
           "width": 720,
           "bytes": 100950,
-          "quality": 79
+          "quality": 79,
+          "sha256": "67c08e369f36c92a1d95dcbbec5c5012b117be114d57a97ee121a02e9ef3ca8d"
         }
       ],
+      "sourceHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+      "sourceRange": {
+        "start": 10527,
+        "end": 13821
+      },
+      "clue": "he burst into a hearty laugh",
+      "castVersion": 4,
+      "originalSha256": "ea29ed91400ae5484be94bf581e04369aac073197a3cc5b24c6e46bc143e3fea",
       "observedGenerationWindowSeconds": 305,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1592,15 +1990,25 @@
           "file": "ch6-s1-v1-480.webp",
           "width": 480,
           "bytes": 52764,
-          "quality": 73
+          "quality": 73,
+          "sha256": "5a9ec8c2cacef4222ff6d0bfc085e82054d5245d613d2724feedee95cfd7ee09"
         },
         {
           "file": "ch6-s1-v1-720.webp",
           "width": 720,
           "bytes": 101356,
-          "quality": 70
+          "quality": 70,
+          "sha256": "58799bf9c2692dcf5654bed5a340ba2ceda59c8f667d4a9ee492454b48f0b176"
         }
       ],
+      "sourceHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "sourceRange": {
+        "start": 238,
+        "end": 4046
+      },
+      "clue": "read these notices over together at breakfast",
+      "castVersion": 7,
+      "originalSha256": "ae0199e0859dcb2d43885e32bafe8806e0b5e098c12cb621ed57a912953c8b0d",
       "observedGenerationWindowSeconds": 126,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1628,15 +2036,25 @@
           "file": "ch6-s2-v1-480.webp",
           "width": 480,
           "bytes": 51948,
-          "quality": 63
+          "quality": 63,
+          "sha256": "d473bebd0c42ff3d4abcd093b3173a8ddd7bda50fe89ba23294fdb4fee29c6a0"
         },
         {
           "file": "ch6-s2-v1-720.webp",
           "width": 720,
           "bytes": 101818,
-          "quality": 62
+          "quality": 62,
+          "sha256": "961838cb96c0f20836b58a2d07876da9a1a5ce82e94230419aea0a4a92a957c7"
         }
       ],
+      "sourceHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "sourceRange": {
+        "start": 4048,
+        "end": 7776
+      },
+      "clue": "He handed each of them a shilling",
+      "castVersion": 7,
+      "originalSha256": "3b3d72454483cc932f967c3d4516a0bb65b4ca956abc4e82a67f661a0713b1ed",
       "observedGenerationWindowSeconds": 165,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1664,15 +2082,25 @@
           "file": "ch6-s3-v1-480.webp",
           "width": 480,
           "bytes": 51740,
-          "quality": 75
+          "quality": 75,
+          "sha256": "1e1b9efb4647493ddd093256f64c4b546a44a304d3c94c3aace5574a95bcdb3a"
         },
         {
           "file": "ch6-s3-v1-720.webp",
           "width": 720,
           "bytes": 101832,
-          "quality": 72
+          "quality": 72,
+          "sha256": "8c94e1163781e0990011dbf24e8e317c919ef41ef6ffe5bfbbcb35c3e3d57d0f"
         }
       ],
+      "sourceHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "sourceRange": {
+        "start": 7778,
+        "end": 11251
+      },
+      "clue": "Gregson looked quite crestfallen",
+      "castVersion": 7,
+      "originalSha256": "1af3a76babf2056ba923f63f44fdb7ac7f2cd8c2469cd10e29d4989333e2ef27",
       "observedGenerationWindowSeconds": 89,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1700,15 +2128,25 @@
           "file": "ch6-s4-v1-480.webp",
           "width": 480,
           "bytes": 51466,
-          "quality": 77
+          "quality": 77,
+          "sha256": "033747747c197f3c7cc748191f8bae7a851791ba0e31c950deb7b07e538ee5be"
         },
         {
           "file": "ch6-s4-v1-720.webp",
           "width": 720,
           "bytes": 101800,
-          "quality": 76
+          "quality": 76,
+          "sha256": "41f8f0e9672c305ad857271aea92e34edc5de413bbd9e599422cd4dc641dd8ed"
         }
       ],
+      "sourceHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "sourceRange": {
+        "start": 11253,
+        "end": 14586
+      },
+      "clue": "I made shorthand notes of all that she said",
+      "castVersion": 7,
+      "originalSha256": "154de2ba39c9f476409f4980550ee394b6d947134c4b3549b6916c0ba7eb0db3",
       "observedGenerationWindowSeconds": 72,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1738,15 +2176,25 @@
           "file": "ch6-s5-v1-480.webp",
           "width": 480,
           "bytes": 53170,
-          "quality": 75
+          "quality": 75,
+          "sha256": "c3397229315de4659c9d7825d67b8a470ddc242904625413904ca77502c0c9da"
         },
         {
           "file": "ch6-s5-v1-720.webp",
           "width": 720,
           "bytes": 100346,
-          "quality": 70
+          "quality": 70,
+          "sha256": "18b40ff2f65ec6054db599fe9f1e78b147e35115509c4002f6f97e68decf34d6"
         }
       ],
+      "sourceHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "sourceRange": {
+        "start": 14588,
+        "end": 18161
+      },
+      "clue": "fumbling nervously with his hat",
+      "castVersion": 7,
+      "originalSha256": "b7a31613353bae79d46489f88d8ab26ca282d46bdfd169074de55344c09616e5",
       "observedGenerationWindowSeconds": 39,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1776,15 +2224,25 @@
           "file": "ch7-s1-v1-480.webp",
           "width": 480,
           "bytes": 52242,
-          "quality": 73
+          "quality": 73,
+          "sha256": "f540fc0ea5d873d6567463617220e3829e584d8eff131dd57326e529410d4a76"
         },
         {
           "file": "ch7-s1-v1-720.webp",
           "width": 720,
           "bytes": 101784,
-          "quality": 69
+          "quality": 69,
+          "sha256": "3a144698c2aee8af2a82455b1ac91bef7235a642148d59802733977dd71bf948"
         }
       ],
+      "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "sourceRange": {
+        "start": 224,
+        "end": 4022
+      },
+      "clue": "upset the remainder of his whiskey and water",
+      "castVersion": 8,
+      "originalSha256": "d219dc6f71366acf7bb8b03f4f49f54a97c068a81414f38e2c89119ec04ed764",
       "observedGenerationWindowSeconds": 110,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1814,15 +2272,25 @@
           "file": "ch7-s2-v1-480.webp",
           "width": 480,
           "bytes": 52190,
-          "quality": 75
+          "quality": 75,
+          "sha256": "93affeb275eaaf4f1f003a0f9654456f74b4d68125a17cc8298ef00a15cbeea3"
         },
         {
           "file": "ch7-s2-v1-720.webp",
           "width": 720,
           "bytes": 101686,
-          "quality": 73
+          "quality": 73,
+          "sha256": "4e40250365b104982902269e25a3802eb524502303819f54b5e9c9e5693f764c"
         }
       ],
+      "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "sourceRange": {
+        "start": 4024,
+        "end": 7410
+      },
+      "clue": "producing a small white box",
+      "castVersion": 8,
+      "originalSha256": "6e36523dcea8c5d97cc85bfff80fc175504b5586f4e750f994fa08070567dbc3",
       "observedGenerationWindowSeconds": 74,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1852,15 +2320,25 @@
           "file": "ch7-s3-v1-480.webp",
           "width": 480,
           "bytes": 52548,
-          "quality": 80
+          "quality": 80,
+          "sha256": "aaa9c008507daf4799636a0bb5876456d1914577790612449cf9fee94fb88dd7"
         },
         {
           "file": "ch7-s3-v1-720.webp",
           "width": 720,
           "bytes": 97976,
-          "quality": 79
+          "quality": 79,
+          "sha256": "54b71b46f85da470b70ce8bf8f5bf25343f546f5831cd3b2bd936af03f790eeb"
         }
       ],
+      "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "sourceRange": {
+        "start": 7412,
+        "end": 11140
+      },
+      "clue": "almost transparent against the light",
+      "castVersion": 8,
+      "originalSha256": "83368268d96fc45dd6473ce40ba205c6bef135bb9aebafc74730ceb227290eb8",
       "observedGenerationWindowSeconds": 143,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1890,15 +2368,25 @@
           "file": "ch7-s4-v1-480.webp",
           "width": 480,
           "bytes": 52264,
-          "quality": 72
+          "quality": 72,
+          "sha256": "22284318bd93ca29bba74c705786b6a38aa87cd2954a4589a77448b692e0b1e1"
         },
         {
           "file": "ch7-s4-v1-720.webp",
           "width": 720,
           "bytes": 101654,
-          "quality": 67
+          "quality": 67,
+          "sha256": "7ac196c72b8144fc90e9a6c161d0c41b74112280f8402840e84d045cc130a8c8"
         }
       ],
+      "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "sourceRange": {
+        "start": 11142,
+        "end": 13867
+      },
+      "clue": "with his head sunk on his chest",
+      "castVersion": 8,
+      "originalSha256": "1cb342915b0b7b057836cbbf37ae7af28bf613d7f6a2de244d6f0014f0391786",
       "observedGenerationWindowSeconds": 37,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -1908,34 +2396,70 @@
     {
       "chapter": 7,
       "page": 5,
-      "version": 1,
-      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-916ab4ae-76d2-4f37-8341-ed4a921470cf.png",
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-cfa6a541-de25-4a7e-8329-1ab554bcc816.png",
       "start": {
-        "current_time": "2026-11-28 01:55:30 UTC"
+        "current_time": "2026-11-28 03:50:39 UTC"
       },
       "end": {
-        "current_time": "2026-11-28 01:56:04 UTC"
+        "current_time": "2026-11-28 03:53:08 UTC"
       },
-      "attempts": 1,
+      "attempts": 2,
       "references": [
-        "p17-v2-720.webp"
+        "D:/workspace/Vocaflow-main-serving/output/codex/scarlet-full/originals/ch7-s5-v1.png"
       ],
-      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch7-s5-v1.png",
-      "sizes": [
+      "reviewNotes": "Only source-required grown beard added. Actual face/bone structure, other people, props and composition retained; inspected original and correction. Original ch13 explicitly says 'I had grown my beard' about same London timeline.",
+      "correctionEvidence": {
+        "sourceChapter": 13,
+        "quote": "I had grown my beard",
+        "appliesTo": "Same London cabman at capture; beard-only correction, no new person."
+      },
+      "priorAttempts": [
         {
-          "file": "ch7-s5-v1-480.webp",
-          "width": 480,
-          "bytes": 52412,
-          "quality": 79
-        },
-        {
-          "file": "ch7-s5-v1-720.webp",
-          "width": 720,
-          "bytes": 97742,
-          "quality": 77
+          "chapter": 7,
+          "page": 5,
+          "version": 1,
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-916ab4ae-76d2-4f37-8341-ed4a921470cf.png",
+          "start": {
+            "current_time": "2026-11-28 01:55:30 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 01:56:04 UTC"
+          },
+          "attempts": 1,
+          "references": [
+            "p17-v2-720.webp"
+          ],
+          "status": "HOLD",
+          "reason": "Source mismatch corrected; character identities preserved."
         }
       ],
-      "observedGenerationWindowSeconds": 34,
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch7-s5-v2.png",
+      "sizes": [
+        {
+          "file": "ch7-s5-v2-480.webp",
+          "width": 480,
+          "bytes": 51040,
+          "quality": 81,
+          "sha256": "206c45892b9736dce043ffcbd849bdadeacfbd67ab391e23cbcc82b16f9eb348"
+        },
+        {
+          "file": "ch7-s5-v2-720.webp",
+          "width": 720,
+          "bytes": 100386,
+          "quality": 81,
+          "sha256": "8e40232b3556043cecbf6ce9162a6efad6c958dd145147b98a95c081b1a46713"
+        }
+      ],
+      "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "sourceRange": {
+        "start": 13869,
+        "end": 16860
+      },
+      "clue": "Just give me a help with this buckle, cabman",
+      "castVersion": 21,
+      "originalSha256": "277748380d4ed7e3ad447b8945518d07f4bbdb4854e0a17c21eecadb84fc4d2c",
+      "observedGenerationWindowSeconds": 149,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
@@ -1944,36 +2468,72 @@
     {
       "chapter": 7,
       "page": 6,
-      "version": 1,
-      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-eac10c54-ec6a-474a-95c6-634c87f9089e.png",
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-c1e77f11-4e72-4941-b637-d660f4bbdb88.png",
       "start": {
-        "current_time": "2026-11-28 01:59:26 UTC"
+        "current_time": "2026-11-28 03:50:39 UTC"
       },
       "end": {
-        "current_time": "2026-11-28 02:00:02 UTC"
+        "current_time": "2026-11-28 03:52:22 UTC"
       },
-      "attempts": 1,
+      "attempts": 2,
       "references": [
-        "p17-v2-720.webp",
-        "originals/ch7-s5-v1.png",
-        "ch3-s4-v2-720.webp"
+        "D:/workspace/Vocaflow-main-serving/output/codex/scarlet-full/originals/ch7-s6-v1.png"
       ],
-      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch7-s6-v1.png",
-      "sizes": [
+      "reviewNotes": "Only source-required grown beard added. Actual face/bone structure, other people, props and composition retained; inspected original and correction. Original ch13 explicitly says 'I had grown my beard' about same London timeline.",
+      "correctionEvidence": {
+        "sourceChapter": 13,
+        "quote": "I had grown my beard",
+        "appliesTo": "Same London cabman at capture; beard-only correction, no new person."
+      },
+      "priorAttempts": [
         {
-          "file": "ch7-s6-v1-480.webp",
-          "width": 480,
-          "bytes": 50232,
-          "quality": 78
-        },
-        {
-          "file": "ch7-s6-v1-720.webp",
-          "width": 720,
-          "bytes": 98840,
-          "quality": 76
+          "chapter": 7,
+          "page": 6,
+          "version": 1,
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-eac10c54-ec6a-474a-95c6-634c87f9089e.png",
+          "start": {
+            "current_time": "2026-11-28 01:59:26 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 02:00:02 UTC"
+          },
+          "attempts": 1,
+          "references": [
+            "p17-v2-720.webp",
+            "originals/ch7-s5-v1.png",
+            "ch3-s4-v2-720.webp"
+          ],
+          "status": "HOLD",
+          "reason": "Source mismatch corrected; character identities preserved."
         }
       ],
-      "observedGenerationWindowSeconds": 36,
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch7-s6-v2.png",
+      "sizes": [
+        {
+          "file": "ch7-s6-v2-480.webp",
+          "width": 480,
+          "bytes": 51042,
+          "quality": 79,
+          "sha256": "0f452cefe67beb2b8a2d785201b2559c962acae8ca449c033bbfc0507bb9fb3f"
+        },
+        {
+          "file": "ch7-s6-v2-720.webp",
+          "width": 720,
+          "bytes": 100638,
+          "quality": 79,
+          "sha256": "ca4ce7a381b8b5d539b415d733c02fc1b81a5a0c2cae393127cfd45b96e232b8"
+        }
+      ],
+      "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "sourceRange": {
+        "start": 16862,
+        "end": 18516
+      },
+      "clue": "glittering handcuffs",
+      "castVersion": 21,
+      "originalSha256": "8e7c5775000fb10e981da02c4fe55caf6cb2f7f218b7e1f360db26ed74ea0f21",
+      "observedGenerationWindowSeconds": 103,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
@@ -2001,15 +2561,25 @@
           "file": "ch8-s1-v1-480.webp",
           "width": 480,
           "bytes": 51222,
-          "quality": 76
+          "quality": 76,
+          "sha256": "8d60d3248a093a005612a49e001b6088ad7f49f11c63a6913cc309201b7743d2"
         },
         {
           "file": "ch8-s1-v1-720.webp",
           "width": 720,
           "bytes": 99738,
-          "quality": 75
+          "quality": 75,
+          "sha256": "159a52a22c24494c4636233a8e95658191dc10546f66b93c60a9d782869a6a4f"
         }
       ],
+      "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "sourceRange": {
+        "start": 153,
+        "end": 3948
+      },
+      "clue": "he leaned upon his weapon for support",
+      "castVersion": 11,
+      "originalSha256": "17ead4a5481a7f64f6a730ce70116c92182392e6025167fd3b4981b9ce4af170",
       "observedGenerationWindowSeconds": 63,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2064,15 +2634,25 @@
           "file": "ch8-s2-v3-480.webp",
           "width": 480,
           "bytes": 52466,
-          "quality": 66
+          "quality": 66,
+          "sha256": "c61124637b1aa74cced7d74c01618d3f464928a5a33dc1a8ed4ebd42640ab5a1"
         },
         {
           "file": "ch8-s2-v3-720.webp",
           "width": 720,
           "bytes": 100680,
-          "quality": 67
+          "quality": 67,
+          "sha256": "49f79b0c575f7f8360761541a9c43952e71ce6e6eec624d50ec2900ca5f3b104"
         }
       ],
+      "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "sourceRange": {
+        "start": 3950,
+        "end": 7632
+      },
+      "clue": "holding up two glittering fragments of mica",
+      "castVersion": 11,
+      "originalSha256": "4189cb0155652b673f7e9df572032398274d871dfdd34f47034260f523db0b5e",
       "observedGenerationWindowSeconds": 69,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2102,15 +2682,25 @@
           "file": "ch8-s3-v1-480.webp",
           "width": 480,
           "bytes": 53184,
-          "quality": 60
+          "quality": 60,
+          "sha256": "abaf6c23c4741533b48148a0a6c3922d6748f288221ef876d5605640dd594eff"
         },
         {
           "file": "ch8-s3-v1-720.webp",
           "width": 720,
           "bytes": 101292,
-          "quality": 57
+          "quality": 57,
+          "sha256": "97e882b5b2e26940ee4ef0dfccc7fa4a9748125afa6c50a1cee4f8767ad770c9"
         }
       ],
+      "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "sourceRange": {
+        "start": 7634,
+        "end": 10938
+      },
+      "clue": "Side by side on the narrow shawl knelt the two wanderers",
+      "castVersion": 11,
+      "originalSha256": "ce88cb9dbe1e84cbf849038283915d31567e3fad4cf2f296742960cb16ef0bc1",
       "observedGenerationWindowSeconds": 243,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2139,15 +2729,25 @@
           "file": "ch8-s4-v1-480.webp",
           "width": 480,
           "bytes": 52458,
-          "quality": 68
+          "quality": 68,
+          "sha256": "d5d0bed26e05c5f8415a21088ababcbf23cd60d91569b1f0b3002a20a6968502"
         },
         {
           "file": "ch8-s4-v1-720.webp",
           "width": 720,
           "bytes": 100078,
-          "quality": 60
+          "quality": 60,
+          "sha256": "6ae536637c6f9e584a0f214ec5cefe26039571b05f72022d20951d5708f0d767"
         }
       ],
+      "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "sourceRange": {
+        "start": 10940,
+        "end": 14766
+      },
+      "clue": "canvas-covered tilts of wagons",
+      "castVersion": 11,
+      "originalSha256": "5bbad76c04c9da7f9b3fca39915e5ba596b0eb151ad9a99507aef29037349bee",
       "observedGenerationWindowSeconds": 42,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2177,15 +2777,25 @@
           "file": "ch8-s5-v1-480.webp",
           "width": 480,
           "bytes": 52136,
-          "quality": 50
+          "quality": 50,
+          "sha256": "2cc267b318c716e209673c2f34f216ce620ab5147dedffc779f7cdba25608cc5"
         },
         {
           "file": "ch8-s5-v1-720.webp",
           "width": 720,
           "bytes": 99430,
-          "quality": 45
+          "quality": 45,
+          "sha256": "226658227c1e5eaa1557f94763ae606bc0681494f162a50095f8db992e446415"
         }
       ],
+      "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "sourceRange": {
+        "start": 14768,
+        "end": 18070
+      },
+      "clue": "two others supported her gaunt companion",
+      "castVersion": 11,
+      "originalSha256": "990bf3fb5d87a81c69315865be9fb9fca5c115d57fe9130c5351500697f18fc1",
       "observedGenerationWindowSeconds": 170,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2214,15 +2824,25 @@
           "file": "ch8-s6-v1-480.webp",
           "width": 480,
           "bytes": 52140,
-          "quality": 75
+          "quality": 75,
+          "sha256": "359dd65ff818a13ec9fa5559bbc878473801dc5202ece3a8213b0ae0fe426e39"
         },
         {
           "file": "ch8-s6-v1-720.webp",
           "width": 720,
           "bytes": 100818,
-          "quality": 70
+          "quality": 70,
+          "sha256": "97d8cc6df66ff16cf362221061c710927c3e2a5b3f847475963739d2a90c6c19"
         }
       ],
+      "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "sourceRange": {
+        "start": 18072,
+        "end": 20506
+      },
+      "clue": "he laid it aside, and listened attentively",
+      "castVersion": 11,
+      "originalSha256": "dae64985882d1918dff07199a2c264596c8dcc4d2849fde83a3d41a7be4f0dd4",
       "observedGenerationWindowSeconds": 77,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2250,15 +2870,25 @@
           "file": "ch9-s1-v1-480.webp",
           "width": 480,
           "bytes": 52622,
-          "quality": 56
+          "quality": 56,
+          "sha256": "fa532f522b455fd54a319551864d4a13c6dd9f52d631299ff6c26a2dc43231ab"
         },
         {
           "file": "ch9-s1-v1-720.webp",
           "width": 720,
           "bytes": 101638,
-          "quality": 48
+          "quality": 48,
+          "sha256": "5700cb9f115210e5f481c9f74196153c01cc4d87e240d9ca411a3083084046c2"
         }
       ],
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "sourceRange": {
+        "start": 146,
+        "end": 3741
+      },
+      "clue": "Ferrier built himself a substantial log-house",
+      "castVersion": 14,
+      "originalSha256": "a189db597193ba211387a7d0c799e40135640fc7fcf22397d4bc7bbc1e0240d3",
       "observedGenerationWindowSeconds": 37,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2286,15 +2916,25 @@
           "file": "ch9-s2-v1-480.webp",
           "width": 480,
           "bytes": 52754,
-          "quality": 56
+          "quality": 56,
+          "sha256": "d59b11a2a30d4af8e6894a880eecf5b3a353a3aa1afa5ac320abe5ce44b864dc"
         },
         {
           "file": "ch9-s2-v1-720.webp",
           "width": 720,
           "bytes": 102162,
-          "quality": 52
+          "quality": 52,
+          "sha256": "da4baa0112e79072c206e2fa654932da07a398578b371ddc727b7a5d6d9ec7c5"
         }
       ],
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "sourceRange": {
+        "start": 3743,
+        "end": 7318
+      },
+      "clue": "her long chestnut hair floating out behind her",
+      "castVersion": 14,
+      "originalSha256": "1af8cf945071d5b50dd0dde7d216bc3640fb81480b62720f2d5daed9ab7dd112",
       "observedGenerationWindowSeconds": 110,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2323,15 +2963,25 @@
           "file": "ch9-s3-v1-480.webp",
           "width": 480,
           "bytes": 52794,
-          "quality": 57
+          "quality": 57,
+          "sha256": "a0a7b83fad88022d202bf75adcafa594be1513486439f59badaf8db60907884e"
         },
         {
           "file": "ch9-s3-v1-720.webp",
           "width": 720,
           "bytes": 102076,
-          "quality": 54
+          "quality": 54,
+          "sha256": "8174b88e76f2e64fc6af7192d468f101768b6baddb5261e982187a33027919ff"
         }
       ],
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "sourceRange": {
+        "start": 7320,
+        "end": 10864
+      },
+      "clue": "a sinewy brown hand caught the frightened horse by the curb",
+      "castVersion": 14,
+      "originalSha256": "0ae74fbb038e367393f7808a85e2b9ffc85714fbdaef38b9336684cca24ec810",
       "observedGenerationWindowSeconds": 100,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2359,15 +3009,25 @@
           "file": "ch9-s4-v1-480.webp",
           "width": 480,
           "bytes": 52074,
-          "quality": 57
+          "quality": 57,
+          "sha256": "d399a0e926b5104e1e9d0f54800d07d27752271711432f4a24636f701810558e"
         },
         {
           "file": "ch9-s4-v1-720.webp",
           "width": 720,
           "bytes": 102124,
-          "quality": 54
+          "quality": 54,
+          "sha256": "bf4da8be780f43dabb69c2af9092b618e25b8fe5f27cf2aa8a70947703dd936c"
         }
       ],
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "sourceRange": {
+        "start": 10866,
+        "end": 14489
+      },
+      "clue": "taking her two hands in his",
+      "castVersion": 14,
+      "originalSha256": "8014ee02f9f197374628269d482534a3bbb6aef57e54fbefcd916ffcdd820b0d",
       "observedGenerationWindowSeconds": 99,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2395,15 +3055,25 @@
           "file": "ch10-s1-v1-480.webp",
           "width": 480,
           "bytes": 52444,
-          "quality": 56
+          "quality": 56,
+          "sha256": "a584226e3a00722e9618191eb6702caa321d1ec8e462cc617a35e8a8efdbc2c0"
         },
         {
           "file": "ch10-s1-v1-720.webp",
           "width": 720,
           "bytes": 99294,
-          "quality": 48
+          "quality": 48,
+          "sha256": "0aff941b79a831c651e294f3b175828082de6fe0c3d3d132f693b382af8a3a90"
         }
       ],
+      "sourceHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+      "sourceRange": {
+        "start": 164,
+        "end": 3945
+      },
+      "clue": "Hence every man feared his neighbour",
+      "castVersion": 15,
+      "originalSha256": "889350a60459e4c442bb2e034c5ce34c6c8140077def809c27366bdddb5b273b",
       "observedGenerationWindowSeconds": 84,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2432,15 +3102,25 @@
           "file": "ch10-s2-v1-480.webp",
           "width": 480,
           "bytes": 51954,
-          "quality": 77
+          "quality": 77,
+          "sha256": "6f19fa336a93ca682f674f27da521ebf995490017fd5068e8d0da43f822657db"
         },
         {
           "file": "ch10-s2-v1-720.webp",
           "width": 720,
           "bytes": 99860,
-          "quality": 75
+          "quality": 75,
+          "sha256": "dab80bc9e44f959fec51323c8d92c9572bca66409e157b31c56b4a754bd01020"
         }
       ],
+      "sourceHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+      "sourceRange": {
+        "start": 3947,
+        "end": 7445
+      },
+      "clue": "he played nervously with his riding-whip",
+      "castVersion": 15,
+      "originalSha256": "e7303e712fadab0cd394a9e0279c14065d651c470fccac688748e6108a4ceedd",
       "observedGenerationWindowSeconds": 47,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2469,15 +3149,25 @@
           "file": "ch10-s3-v1-480.webp",
           "width": 480,
           "bytes": 51516,
-          "quality": 77
+          "quality": 77,
+          "sha256": "650852905c67b34f1c5c28d4feb9062ca24c071a6392fd3ca7bc3ccd2fc9da4e"
         },
         {
           "file": "ch10-s3-v1-720.webp",
           "width": 720,
           "bytes": 97682,
-          "quality": 75
+          "quality": 75,
+          "sha256": "33b630c8a704abd07b3465c467e6798e1fcd132955a546730bf3f4960231e984"
         }
       ],
+      "sourceHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+      "sourceRange": {
+        "start": 7447,
+        "end": 10278
+      },
+      "clue": "passing his broad, rough hand caressingly over her chestnut hair",
+      "castVersion": 15,
+      "originalSha256": "d9c028c5a09d5dc2149ee24138fa38019e4fa8d732bf446d47fe7383b9bf3d5a",
       "observedGenerationWindowSeconds": 193,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2505,15 +3195,25 @@
           "file": "ch11-s1-v1-480.webp",
           "width": 480,
           "bytes": 52988,
-          "quality": 72
+          "quality": 72,
+          "sha256": "3e81c534a2457860daac6ebc1024f3256846c66df34e2c070d2aa322ca54a8d6"
         },
         {
           "file": "ch11-s1-v1-720.webp",
           "width": 720,
           "bytes": 100426,
-          "quality": 65
+          "quality": 65,
+          "sha256": "9b827ab2f5e79cb170d0b959acc83e3c96815699667a06917214fb90b5b95b38"
         }
       ],
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "sourceRange": {
+        "start": 146,
+        "end": 3749
+      },
+      "clue": "with his feet cocked up upon the stove",
+      "castVersion": 17,
+      "originalSha256": "3c9f40522a92217eb12a5f07836eb41b8fa6b43a4e1e0feef0e80891bd614919",
       "observedGenerationWindowSeconds": 95,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2541,15 +3241,25 @@
           "file": "ch11-s2-v1-480.webp",
           "width": 480,
           "bytes": 53080,
-          "quality": 78
+          "quality": 78,
+          "sha256": "f644f4f29539cd1df4db52c7c36b6830a8d5a1deb862345075a6ecef473a1139"
         },
         {
           "file": "ch11-s2-v1-720.webp",
           "width": 720,
           "bytes": 101892,
-          "quality": 76
+          "quality": 76,
+          "sha256": "f6afd8a36eb875bbd7fb3d608421595611d2365c63733d3ff29c84584f28b2da"
         }
       ],
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "sourceRange": {
+        "start": 3751,
+        "end": 7241
+      },
+      "clue": "a small square of paper pinned on to the coverlet",
+      "castVersion": 17,
+      "originalSha256": "619c149daf5f4f61483699d94a3d72084c9e1e92a9a7b9a037562e9b9fa6bb27",
       "observedGenerationWindowSeconds": 233,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2578,15 +3288,25 @@
           "file": "ch11-s3-v1-480.webp",
           "width": 480,
           "bytes": 52580,
-          "quality": 77
+          "quality": 77,
+          "sha256": "d3795bc5b5c27354936274aca9358588dd74e4878fec10ac48f63e2d9904f3c5"
         },
         {
           "file": "ch11-s3-v1-720.webp",
           "width": 720,
           "bytes": 97680,
-          "quality": 75
+          "quality": 75,
+          "sha256": "b6cddc4257857b5f4a101691339fd81fa43694b1bdda196658bdeabfa8c87418"
         }
       ],
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "sourceRange": {
+        "start": 7243,
+        "end": 10825
+      },
+      "clue": "revealed to the astonished farmer the fierce face",
+      "castVersion": 17,
+      "originalSha256": "7b7ba0b62e549ddea52b10c6b8961918d162e887bd4256bfc90178ecb04d369a",
       "observedGenerationWindowSeconds": 194,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2615,15 +3335,25 @@
           "file": "ch11-s4-v1-480.webp",
           "width": 480,
           "bytes": 53100,
-          "quality": 70
+          "quality": 70,
+          "sha256": "c851444f608ee83fa5e235f59623ed4c69899d3338566744a60991a238f44053"
         },
         {
           "file": "ch11-s4-v1-720.webp",
           "width": 720,
           "bytes": 99922,
-          "quality": 65
+          "quality": 65,
+          "sha256": "e395a77a30353c3230f2d05a928b2605ed02bd316f53322cd4dd0f9fba8bd7ad"
         }
       ],
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "sourceRange": {
+        "start": 10827,
+        "end": 14577
+      },
+      "clue": "dragged them down into the shadow",
+      "castVersion": 17,
+      "originalSha256": "0d612f7a37f26756977f1cb5415e6f6f9209f5f2cc919b04bcacb35343e7da80",
       "observedGenerationWindowSeconds": 227,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2652,15 +3382,25 @@
           "file": "ch11-s5-v1-480.webp",
           "width": 480,
           "bytes": 53146,
-          "quality": 67
+          "quality": 67,
+          "sha256": "28ef81662b1ebebd4d73392d6ed5c907a36c2d60dc620dbe1bc580d43be9c8d0"
         },
         {
           "file": "ch11-s5-v1-720.webp",
           "width": 720,
           "bytes": 101854,
-          "quality": 63
+          "quality": 63,
+          "sha256": "98ea58597aa7323b0b4f76d7be6d51c319d3f1cced254e9fa5812369d508540e"
         }
       ],
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "sourceRange": {
+        "start": 14579,
+        "end": 18124
+      },
+      "clue": "the girl gave a startled cry, and pointed upwards",
+      "castVersion": 17,
+      "originalSha256": "dbc6f2579c17a72073b2f4e39ccf7ed65f7e75096e1d94db920a0db345961690",
       "observedGenerationWindowSeconds": 342,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2689,15 +3429,25 @@
           "file": "ch11-s6-v1-480.webp",
           "width": 480,
           "bytes": 53180,
-          "quality": 62
+          "quality": 62,
+          "sha256": "99ad38dde9e24687b5cbe8abe6b2b6e795e1178a4f24cca7be609ccaa6c80d18"
         },
         {
           "file": "ch11-s6-v1-720.webp",
           "width": 720,
           "bytes": 101432,
-          "quality": 56
+          "quality": 56,
+          "sha256": "83fa68ba8df36aafcc7848ca6ee2a6a0cef0a3fa73f7927e1925bd650c655679"
         }
       ],
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "sourceRange": {
+        "start": 18126,
+        "end": 18774
+      },
+      "clue": "the solitary watcher leaning upon his gun",
+      "castVersion": 17,
+      "originalSha256": "306a2779a55595e787b623d1bddbcca9ec7b0a466df187ef847d0efd30832b39",
       "observedGenerationWindowSeconds": 105,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2727,15 +3477,25 @@
           "file": "ch12-s1-v1-480.webp",
           "width": 480,
           "bytes": 52172,
-          "quality": 38
+          "quality": 38,
+          "sha256": "35dea8f23d3f24a624a6113f1043f46a568413af9bcdca2b04aa20b5de1d7cff"
         },
         {
           "file": "ch12-s1-v1-720.webp",
           "width": 720,
           "bytes": 100226,
-          "quality": 35
+          "quality": 35,
+          "sha256": "b98cf9b5e8f25a702c526b807b4868c5df4fdb8000ceea003382c2101ae012e0"
         }
       ],
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "sourceRange": {
+        "start": 148,
+        "end": 3262
+      },
+      "clue": "the old man and the young girl crouching over the blazing fire",
+      "castVersion": 18,
+      "originalSha256": "a497b4d9f2d659d29860850742b685e2ca6b1ce0dbbd6a1cfce0f2db83181750",
       "observedGenerationWindowSeconds": 260,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2765,15 +3525,25 @@
           "file": "ch12-s2-v1-480.webp",
           "width": 480,
           "bytes": 51886,
-          "quality": 83
+          "quality": 83,
+          "sha256": "5b4ce42cbf490ed28418af23fa67ce87f78da064138710cfe235a767e8106810"
         },
         {
           "file": "ch12-s2-v1-720.webp",
           "width": 720,
           "bytes": 99396,
-          "quality": 81
+          "quality": 81,
+          "sha256": "ee565cd0c2dd96b3dc126dd948864945f07359fb8b61e361232abf6ebb653dfa"
         }
       ],
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "sourceRange": {
+        "start": 3264,
+        "end": 7062
+      },
+      "clue": "There was still a glowing pile of wood ashes there",
+      "castVersion": 18,
+      "originalSha256": "5413ed4aa6d7a815f03b87e8c079f3c1e29efec680105e41b4e745889f6875b4",
       "observedGenerationWindowSeconds": 260,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2803,15 +3573,25 @@
           "file": "ch12-s3-v1-480.webp",
           "width": 480,
           "bytes": 52026,
-          "quality": 76
+          "quality": 76,
+          "sha256": "7577634f59e155beaf542ed83e3306daaa722a821a552d3cc27128f7dd0bbd5d"
         },
         {
           "file": "ch12-s3-v1-720.webp",
           "width": 720,
           "bytes": 102226,
-          "quality": 75
+          "quality": 75,
+          "sha256": "8bd9f47f9676ea2f8e51ad188f96ad164273be14bc632a6300996bdeca7d8a93"
         }
       ],
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "sourceRange": {
+        "start": 7064,
+        "end": 10798
+      },
+      "clue": "a low-lying heap of reddish soil",
+      "castVersion": 18,
+      "originalSha256": "90178ba92e4e51ab5bc7c08329160541ba4dea256a180db8198876bf7a3930b0",
       "observedGenerationWindowSeconds": 260,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2840,15 +3620,25 @@
           "file": "ch12-s4-v1-480.webp",
           "width": 480,
           "bytes": 53014,
-          "quality": 80
+          "quality": 80,
+          "sha256": "fad95fa2d4b1df6b51d66bf3f5161dd00362d5dfc0637c4d1a9fe36aa70dfb12"
         },
         {
           "file": "ch12-s4-v1-720.webp",
           "width": 720,
           "bytes": 98542,
-          "quality": 78
+          "quality": 78,
+          "sha256": "2a4ddae53886ddf9c80f9f10b1e223efec3c6e2b0a3219db3b83e9d2bb8ac8df"
         }
       ],
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "sourceRange": {
+        "start": 10800,
+        "end": 14465
+      },
+      "clue": "he took the wedding-ring from her finger",
+      "castVersion": 18,
+      "originalSha256": "fb42ea7f9cf74028ad2da97e53ffc9fde133e9ee9432bffc920ea3da8832d1be",
       "observedGenerationWindowSeconds": 260,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2878,15 +3668,25 @@
           "file": "ch12-s5-v1-480.webp",
           "width": 480,
           "bytes": 52240,
-          "quality": 56
+          "quality": 56,
+          "sha256": "c601f06a523123f924a43fa6589726c94e2ed766cdfac39c543643fa9bfe05c1"
         },
         {
           "file": "ch12-s5-v1-720.webp",
           "width": 720,
           "bytes": 102324,
-          "quality": 53
+          "quality": 53,
+          "sha256": "a4b8cc1decbcba1618ffa08e9ad5e137b1cead597d067ba7e9a81dbed5fce7cf"
         }
       ],
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "sourceRange": {
+        "start": 14467,
+        "end": 17488
+      },
+      "clue": "he reluctantly returned to the old Nevada mines",
+      "castVersion": 18,
+      "originalSha256": "c3c1a706c909d3c05f1c829d85dab9709273b8a8639bf7389f86737bfe7040a5",
       "observedGenerationWindowSeconds": 152,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
@@ -2916,24 +3716,412 @@
           "file": "ch12-s6-v1-480.webp",
           "width": 480,
           "bytes": 51920,
-          "quality": 77
+          "quality": 77,
+          "sha256": "8ab9355c17ccb9774b47d255a13956d4b3a158c2f3d61f61d674ce9e771ee3b6"
         },
         {
           "file": "ch12-s6-v1-720.webp",
           "width": 720,
           "bytes": 100750,
-          "quality": 75
+          "quality": 75,
+          "sha256": "556e84d8cc8a3099c82c4fe234f76bd819a44c2dd3648dc6d75995ff6c7fdab8"
         }
       ],
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "sourceRange": {
+        "start": 17490,
+        "end": 19758
+      },
+      "clue": "his black hair turned grizzled",
+      "castVersion": 18,
+      "originalSha256": "2ba7cd7afbfae645f4952868171896de84ab3ddb7f8ee0e0db5b504657cc800b",
       "observedGenerationWindowSeconds": 42,
       "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
       "evidence": "output/codex/scarlet-full/ch12-comparison.jpg"
+    },
+    {
+      "chapter": 13,
+      "page": 1,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-f2b85f30-fa3c-499a-a3e6-0655d8b127dc.png",
+      "start": {
+        "current_time": "2026-11-28 03:56:09 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:56:51 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-c1e77f11-4e72-4941-b637-d660f4bbdb88.png",
+        "D:/workspace/Vocaflow-main-serving/apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp"
+      ],
+      "reviewNotes": "Watson/Holmes/older Hope retain actual faces; clothed chest contact and manacled wrists correct, police chamber not lab.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch13-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch13-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 52350,
+          "quality": 79,
+          "sha256": "cef0656533f07758cd72aa888ebf3a8ad24ff5f7ed2ef1041c01de197a90e3ca"
+        },
+        {
+          "file": "ch13-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 99746,
+          "quality": 77,
+          "sha256": "39d74f6da6b4c1606d03cbeb6fcd5e60a758b698b651d85a1fa39453db2faf9c"
+        }
+      ],
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "sourceRange": {
+        "start": 185,
+        "end": 3701
+      },
+      "clue": "Then put your hand here",
+      "castVersion": 21,
+      "originalSha256": "cc6db31bbe3d51a2e5af01e58186e5847149610d366e990beff36828e57f21e6",
+      "observedGenerationWindowSeconds": 42,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch13-comparison.jpg"
+    },
+    {
+      "chapter": 13,
+      "page": 2,
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-b2bad786-80c0-4fcd-8002-828f84304431.png",
+      "start": {
+        "current_time": "2026-11-28 04:05:45 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 04:06:16 UTC"
+      },
+      "attempts": 2,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-155b141d-38a4-46e9-97ea-09236ae367d9.png"
+      ],
+      "reviewNotes": "All four faces compared to actual references. Notebook marks removed in v2, hands and faces preserved.",
+      "identityReferences": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-c1e77f11-4e72-4941-b637-d660f4bbdb88.png",
+        "D:/workspace/Vocaflow-main-serving/apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp",
+        "D:/workspace/Vocaflow-main-serving/apps/web/public/reading-illustrations/scarlet/ch3-s4-v2-720.webp"
+      ],
+      "priorAttempts": [
+        {
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-155b141d-38a4-46e9-97ea-09236ae367d9.png",
+          "start": {
+            "current_time": "2026-11-28 03:56:09 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 03:58:23 UTC"
+          },
+          "references": [
+            "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-c1e77f11-4e72-4941-b637-d660f4bbdb88.png",
+            "D:/workspace/Vocaflow-main-serving/apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp",
+            "D:/workspace/Vocaflow-main-serving/apps/web/public/reading-illustrations/scarlet/ch3-s4-v2-720.webp"
+          ],
+          "status": "HOLD",
+          "reason": "Notebook contained letter-like scribbles; removed only paper marks.",
+          "original": "output/codex/scarlet-full/originals/ch13-s2-v1-HOLD.png"
+        }
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch13-s2-v2.png",
+      "sizes": [
+        {
+          "file": "ch13-s2-v2-480.webp",
+          "width": 480,
+          "bytes": 51048,
+          "quality": 82,
+          "sha256": "ac88961390eef07f1e7e9afa3eb2330a6459095431f85371ade6c268869c6e69"
+        },
+        {
+          "file": "ch13-s2-v2-720.webp",
+          "width": 720,
+          "bytes": 101386,
+          "quality": 83,
+          "sha256": "34ff00f0441ae9c5dd67ac7d9285cd951e2571a36119c64fe1b675a2e0b75369"
+        }
+      ],
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "sourceRange": {
+        "start": 3703,
+        "end": 7347
+      },
+      "clue": "Jefferson Hope leaned back in his chair",
+      "castVersion": 21,
+      "originalSha256": "850133f8ab1418cc24263b9c43a3e94204afd87db9c108823d981913d6b5eca7",
+      "observedGenerationWindowSeconds": 31,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch13-comparison.jpg"
+    },
+    {
+      "chapter": 13,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-412c3dc0-4bc8-411b-bb18-0f20ca4b0203.png",
+      "start": {
+        "current_time": "2026-11-28 03:51:31 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:53:08 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-fa979edd-6f53-4f5f-8d04-8f522703e2d4.png"
+      ],
+      "reviewNotes": "Stangerson left and Drebber right aged about twenty years from actual ch11-s1. Distinct bones/hair/build retained; original station separation visible.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch13-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch13-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 53010,
+          "quality": 77,
+          "sha256": "f31244e6fb70e8189c74d0481b47df1da1019a49e130a21d89f4db337c476629"
+        },
+        {
+          "file": "ch13-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 101070,
+          "quality": 75,
+          "sha256": "bdcf11fe765fc880b02c94a76108c95d5dc5fd213e976e94d470e1431ffd2dd4"
+        }
+      ],
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "sourceRange": {
+        "start": 7349,
+        "end": 9982
+      },
+      "clue": "made his way out of the station",
+      "castVersion": 21,
+      "originalSha256": "bc539890cbcf23b763145050e60525c733fc1c164e9eb1be68f814e64dcc6532",
+      "observedGenerationWindowSeconds": 97,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch13-comparison.jpg"
+    },
+    {
+      "chapter": 13,
+      "page": 4,
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-8f6b3306-0d1c-444e-9138-06b8dc41267c.png",
+      "start": {
+        "current_time": "2026-11-28 04:10:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 04:11:09 UTC"
+      },
+      "attempts": 2,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-ff6532f0-96ce-42c4-9be3-3fda8d54fd6c.png"
+      ],
+      "reviewNotes": "Drebber face and entering action retained. v2 corrects horse/front-shafts placement to match driver's reins; horse mostly cropped at front left.",
+      "identityReferences": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-cfa6a541-de25-4a7e-8329-1ab554bcc816.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-412c3dc0-4bc8-411b-bb18-0f20ca4b0203.png"
+      ],
+      "priorAttempts": [
+        {
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-ff6532f0-96ce-42c4-9be3-3fda8d54fd6c.png",
+          "start": {
+            "current_time": "2026-11-28 03:59:34 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 04:01:18 UTC"
+          },
+          "references": [
+            "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-cfa6a541-de25-4a7e-8329-1ab554bcc816.png",
+            "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-412c3dc0-4bc8-411b-bb18-0f20ca4b0203.png"
+          ],
+          "status": "HOLD",
+          "reason": "Horse at passenger side contradicted driver/reins/front shaft geometry; moved to front left without face changes.",
+          "original": "output/codex/scarlet-full/originals/ch13-s4-v1-HOLD.png"
+        }
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch13-s4-v2.png",
+      "sizes": [
+        {
+          "file": "ch13-s4-v2-480.webp",
+          "width": 480,
+          "bytes": 53050,
+          "quality": 74,
+          "sha256": "e87c943485cc72a173a6471666e6cce0213de40051514d0206c81cda32b96120"
+        },
+        {
+          "file": "ch13-s4-v2-720.webp",
+          "width": 720,
+          "bytes": 100206,
+          "quality": 68,
+          "sha256": "5c8c5363531e7b61ca046b90fa9264cf48c24cc147ed9da1558dd73d403e0f59"
+        }
+      ],
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "sourceRange": {
+        "start": 9984,
+        "end": 13312
+      },
+      "clue": "he hailed me and jumped in",
+      "castVersion": 21,
+      "originalSha256": "f8687b21b29295f9bd3840ca09e81848cb2ab3a1aff6bd919acc2dadc69e326e",
+      "observedGenerationWindowSeconds": 35,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch13-comparison.jpg"
+    },
+    {
+      "chapter": 13,
+      "page": 5,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-e598b9d0-6df0-4152-8aa2-e359b4000f64.png",
+      "start": {
+        "current_time": "2026-11-28 03:59:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 04:03:03 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-cfa6a541-de25-4a7e-8329-1ab554bcc816.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-412c3dc0-4bc8-411b-bb18-0f20ca4b0203.png"
+      ],
+      "reviewNotes": "Same bearded Hope and older Drebber; candle reveals face in empty unfurnished room, no pills/ring yet.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch13-s5-v1.png",
+      "sizes": [
+        {
+          "file": "ch13-s5-v1-480.webp",
+          "width": 480,
+          "bytes": 51088,
+          "quality": 84,
+          "sha256": "b82cdb0369165e0774904816931abe2d5c45187c1a032303736c9c054acfe04f"
+        },
+        {
+          "file": "ch13-s5-v1-720.webp",
+          "width": 720,
+          "bytes": 101228,
+          "quality": 83,
+          "sha256": "a1d794cdce7e04a2ce9299cdafb434d592af1672a9b404204f0379988a0a9bd6"
+        }
+      ],
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "sourceRange": {
+        "start": 13314,
+        "end": 16775
+      },
+      "clue": "holding the light to my own face",
+      "castVersion": 21,
+      "originalSha256": "355399abc463b3666ea69a08a9325292fe6f5d9276a8c881a7c1099934652289",
+      "observedGenerationWindowSeconds": 209,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch13-comparison.jpg"
+    },
+    {
+      "chapter": 13,
+      "page": 6,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-6c1543ea-93df-43bd-b284-f486dffb1740.png",
+      "start": {
+        "current_time": "2026-11-28 03:59:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 04:05:17 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-cfa6a541-de25-4a7e-8329-1ab554bcc816.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-412c3dc0-4bc8-411b-bb18-0f20ca4b0203.png"
+      ],
+      "reviewNotes": "Same faces; plain ring clearly shown before Drebber's eyes, no furniture, lettering or gore.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch13-s6-v1.png",
+      "sizes": [
+        {
+          "file": "ch13-s6-v1-480.webp",
+          "width": 480,
+          "bytes": 51700,
+          "quality": 85,
+          "sha256": "18e64d318cd5778c7ea65f0d3e915a4cb17b3fa336cb615480e82d60d322493f"
+        },
+        {
+          "file": "ch13-s6-v1-720.webp",
+          "width": 720,
+          "bytes": 99480,
+          "quality": 84,
+          "sha256": "12823c72a353e743c60d43df7e6fed9286e46e9d4fe670d02ad651b85d4df256"
+        }
+      ],
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "sourceRange": {
+        "start": 16777,
+        "end": 20278
+      },
+      "clue": "held Lucy's marriage ring in front of his eyes",
+      "castVersion": 21,
+      "originalSha256": "fa89cedf767f669a0d5a34d27fe130851664b1525cd256ca1477c4c9dd02e6c3",
+      "observedGenerationWindowSeconds": 343,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch13-comparison.jpg"
+    },
+    {
+      "chapter": 13,
+      "page": 7,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-f968fa34-c708-481f-bb87-e54d59ff47aa.png",
+      "start": {
+        "current_time": "2026-11-28 04:10:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 04:11:42 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-cfa6a541-de25-4a7e-8329-1ab554bcc816.png"
+      ],
+      "reviewNotes": "Same older bearded Hope; ladder rungs, body support and window entry anatomically readable at dawn, no unseen violence.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch13-s7-v1.png",
+      "sizes": [
+        {
+          "file": "ch13-s7-v1-480.webp",
+          "width": 480,
+          "bytes": 53162,
+          "quality": 79,
+          "sha256": "3b2641b8d69a6ff5f266b52d2c7d568b78361811ce12311f590ca0e4c89bd19d"
+        },
+        {
+          "file": "ch13-s7-v1-720.webp",
+          "width": 720,
+          "bytes": 101514,
+          "quality": 78,
+          "sha256": "0907f7b4ba86c251d200aa32b4dc8ea747cbe60d9d8b79c37d68bed40a84d47e"
+        }
+      ],
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "sourceRange": {
+        "start": 20280,
+        "end": 23489
+      },
+      "clue": "made my way into his room in the grey of the dawn",
+      "castVersion": 21,
+      "originalSha256": "27d7a65ee79b49e86a12af3fa61f470a8c06b8fd92e7a2f680ab38c9ec296fc5",
+      "observedGenerationWindowSeconds": 68,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch13-comparison.jpg"
     }
   ],
   "educationEffect": "UNVERIFIED",
-  "next": 13,
+  "next": 14,
   "castHistory": [
     {
       "chapter": 8,
@@ -3162,6 +4350,104 @@
             "stage": "Years later, grizzled, arrives London before beard disguise"
           }
         ]
+      }
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "castVersion": 19,
+      "id": "hope",
+      "evidence": [
+        "I had grown my beard",
+        "That girl that I spoke of was to have married me twenty years ago"
+      ],
+      "previous": {
+        "id": "hope",
+        "name": "Jefferson Hope",
+        "traits": "Same actual Hope: square ruddy jaw, broad straight nose, thick brows, dark-brown eyes, coarse short hair and powerful build. Pages1-4 young (ch9-s3); page5 about30 after nearly five mine years (ch12-s5); page6 older with grizzled temples (ch12-s6), before later London beard disguise. Preserve bones/eye spacing through ages.",
+        "wardrobe": "Hunter brown coat/ivory shirt/neckcloth; mine rolled-sleeve work shirt/dark vest; London brown coat/grey vest/ivory shirt/neckcloth/leather bag.",
+        "reference": "reading-illustrations/scarlet/ch12-s6-v1-720.webp"
+      },
+      "current": {
+        "id": "hope",
+        "name": "Jefferson Hope",
+        "traits": "Same older London face as ch7-s5/s6: square ruddy sunburned face, broad straight nose, dark-brown eyes, heavy brows, short coarse dark hair greying at temples, powerful thick neck/body. Source-required short rough dark beard with grey now shown in ch7-s5/s6-v2 and ch13. Preserve facial bones and eye spacing from clean-shaven youth.",
+        "wardrobe": "Worn brown cabman coat, grey work waistcoat, ivory shirt, dark neckcloth; handcuffs only in present police-station statement, not flashbacks.",
+        "reference": "reading-illustrations/scarlet/ch7-s5-v2-720.webp",
+        "appearanceEvidence": {
+          "sourceChapter": 13,
+          "quote": "I had grown my beard",
+          "appliesTo": [
+            {
+              "chapter": 7,
+              "pages": [
+                5,
+                6
+              ],
+              "version": 2
+            },
+            {
+              "chapter": 13,
+              "pages": [
+                1,
+                2,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          ],
+          "change": "Beard-only correction to existing London appearance. No new face; earlier ch12 arrival precedes disguise."
+        }
+      }
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "castVersion": 20,
+      "id": "stangerson",
+      "evidence": [
+        "Stangerson was not to be caught napping",
+        "Drebber and Stangerson followed it"
+      ],
+      "previous": {
+        "id": "stangerson",
+        "name": "Joseph Stangerson",
+        "traits": "Actual ch11-s1 LEFT seated man, age24: long narrow pale face, long straight nose, grey-blue close-set eyes, straight dark-brown side-parted hair, clean-shaven, lean build. Distinct from Holmes and Drebber. Preserve these facial proportions through later age versions. Not the elder Stangerson.",
+        "wardrobe": "Navy wool frock coat, grey waistcoat, ivory high collar, black tie, dark trousers and boots.",
+        "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
+      },
+      "current": {
+        "id": "stangerson",
+        "name": "Joseph Stangerson",
+        "traits": "Same ch11-s1 LEFT seated young man about twenty years later. Actual ch13-s3 LEFT: long narrow sallow face, long straight nose, close grey-blue eyes, straight receding dark-brown side-parted hair, lean tall frame, clean-shaven weathered face. Keep exact bone structure and distinction from Holmes/Drebber.",
+        "wardrobe": "London secretary: charcoal wool overcoat, grey waistcoat, ivory collar, black tie, dark trousers and boots.",
+        "reference": "reading-illustrations/scarlet/ch13-s3-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "castVersion": 21,
+      "id": "drebber",
+      "evidence": [
+        "Drebber himself was drunk half the time",
+        "Drebber answered that the matter was a delicate one"
+      ],
+      "previous": {
+        "id": "drebber",
+        "name": "Enoch Drebber",
+        "traits": "Actual ch11-s1 RIGHT standing man, age23: stocky bull-necked body, broad coarse ruddy face, low forehead, blunt nose, forward jaw, tight short black curls, clean-shaven or very slight stubble, no moustache. Distinct from Hope and Stangerson. Preserve this face through the later London age version.",
+        "wardrobe": "Oxblood-brown frock coat, tan waistcoat, ivory shirt, dark-green tie, dark trousers.",
+        "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
+      },
+      "current": {
+        "id": "drebber",
+        "name": "Enoch Drebber",
+        "traits": "Same ch11-s1 RIGHT standing man about twenty years later. Actual ch13-s3 RIGHT: broad coarse ruddy bloated face, low forehead, blunt nose, forward jaw, bull neck/stocky body, crisp black curls now receding on top, short stubbly dark beard. Source-bound older London version, same face.",
+        "wardrobe": "Heavy dark broadcloth frock coat and waistcoat, light-grey trousers, ivory collar, dark tie and gold watch chain.",
+        "reference": "reading-illustrations/scarlet/ch13-s3-v1-720.webp"
       }
     }
   ]
