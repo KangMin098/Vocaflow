@@ -21,11 +21,12 @@ import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 import { useCloseOnBack } from '@/lib/ui/use-close-on-back'
 import { ItemFinderDialog } from '../browse/ItemFinderDialog'
 import { GoalEntryRailLink } from './GoalEntry'
+import { RailMenus, useNavV3 } from '../nav/CsatNav'
 
 import styles from '../space/space.module.css'
 import system from './system-workspace.module.css'
 
-export type RailPlace = 'home' | 'continue' | 'record' | 'diagnosis' | 'browse' | 'need' | 'type' | 'exam' | 'item' | 'practice' | 'formulas' | 'dissect'
+export type RailPlace = 'home' | 'continue' | 'record' | 'diagnosis' | 'browse' | 'need' | 'type' | 'exam' | 'item' | 'practice' | 'formulas' | 'dissect' | 'goal'
 export type NeedId = 'start' | 'killer' | 'trap' | 'evidence' | 'recent'
 
 export const NEEDS: { id: NeedId; label: string; href: string; Icon: typeof Home }[] = [
@@ -63,6 +64,7 @@ export function CsatRail({
   dueCount: number | null
 }) {
   const cur = (on: boolean) => (on ? ('page' as const) : undefined)
+  const navV3 = useNavV3()
   // 모든 CSAT 화면은 같은 펼친 메뉴로 시작하고, 저장한 접힘 선택은 함께 따른다.
   // 왼쪽 위 표지로 전환하고 이 기기에 선택을 남긴다.
   const [collapsed, setCollapsed] = useState(false)
@@ -142,6 +144,11 @@ export function CsatRail({
         기출분석공간
       </Link>
 
+      {navV3 ? <>
+        {/* 메뉴 v3 — 레일 위 「기출 찾기」(같은 찾기 팝업) + 메뉴 넷 */}
+        <button type="button" className={styles.railSearch} data-testid="home-finder-open" aria-haspopup="dialog" onClick={openFinder}><Search size={14} aria-hidden="true" />기출 찾기</button>
+        <RailMenus dueCount={dueCount} />
+      </> : <>
       <div className={styles.group}>
         <span className={system.sectionLabel}>학습 작업 공간</span>
         <Link
@@ -180,6 +187,7 @@ export function CsatRail({
           <button type="button" className={styles.railSearch} data-testid="home-finder-open" aria-haspopup="dialog" onClick={openFinder}><Search size={14} aria-hidden="true" />기출 찾기</button>
         </div>
       </div>
+      </>}
     </nav>
     {finderOpen && <ItemFinderDialog origin={place === 'home' ? 'home' : place === 'item' ? 'item' : 'browse'} initial={EMPTY_SELECTION} browseContext={finderContext()} hrefFor={id => finderItemHref(id, finderContext())} onClose={() => setFinderOpen(false)} />}
   </>)

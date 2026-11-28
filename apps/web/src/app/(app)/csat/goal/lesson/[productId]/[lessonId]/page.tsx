@@ -16,6 +16,8 @@ import { loadInsertTraining } from '@/lib/csat/map/v5/reading-training-server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { isV5 } from '@/lib/csat/map/v5/engine'
+import { CsatNavFrame } from '@/components/csat/nav/CsatNavFrame'
+import { railExams } from '@/lib/csat/rail-data'
 
 export const metadata: Metadata = { title: '교재 꼭지 — 학습지도' }
 export const dynamic = 'force-dynamic'
@@ -59,5 +61,5 @@ export default async function BankLessonPage({ params }: { params: Promise<{ pro
     const next=await loadInsertTraining(admin,db,userId,view,data,bank,now)
     return next?.book?.id===productId||next?.repair?.bookId===productId?next:null
   })().catch(()=>null) : null
-  return <BankLessonRunner training={training} lesson={got.lesson} items={got.items} dropped={got.dropped} productId={productId} all={got.all} screenV2={screenV2} />
+  return <CsatNavFrame exams={await railExams()}><BankLessonRunner training={training} lesson={got.lesson} items={got.items} dropped={got.dropped} productId={productId} all={got.all} screenV2={screenV2} /></CsatNavFrame>
 }

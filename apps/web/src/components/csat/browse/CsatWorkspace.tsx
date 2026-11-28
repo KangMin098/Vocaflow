@@ -42,6 +42,8 @@ import { EvidenceArt, ExploreFlow, firstClue } from './TypeClue'
 import explore from './explore.module.css'
 import styles from '../space/space.module.css'
 import system from '../home/system-workspace.module.css'
+import { CsatTabs, useNavV3 } from '../nav/CsatNav'
+import { FlowGate } from '../flows/FlowGate'
 
 export type BrowseEntry = BrowseParams
 
@@ -161,11 +163,13 @@ export function CsatWorkspace({ browse, exams, entry, mapContext = null }: { bro
               ? '킬러 유형'
               : '기출 탐구 — 전체'
 
+  const navV3 = useNavV3()
   return (
     <div className={`${styles.root} ${explore.browse} ${system.system}`} data-csat-browse data-testid="csat-workspace">
       <CsatRail place={place} current={current} exams={exams} dueCount={rec ? dueNow(rec.record, rec.now).length + (activeSet(rec.record) ? 1 : 0) : null} />
 
       <div className="min-w-0">
+        <CsatTabs />
         <header className={styles.topbar}>
           <span className={styles.topPill}>
             <Library size={13} aria-hidden="true" />
@@ -181,6 +185,7 @@ export function CsatWorkspace({ browse, exams, entry, mapContext = null }: { bro
         </header>
 
         <div className={styles.canvas}>
+          {navV3 && place === 'browse' ? <FlowGate kind="kice" /> : null}
           <div className={styles.panel} style={{ marginTop: 0, borderRadius: 0, borderTop: 0 }}>
             <div className={explore.intro}>
               <div><h1>기출 탐구</h1><p>문항을 고르고, 내 판단과 정답의 근거를 연결해 보세요.</p><ExploreFlow /></div>

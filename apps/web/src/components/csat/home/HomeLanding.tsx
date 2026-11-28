@@ -33,6 +33,8 @@ import { useCsatRecord } from './useCsatRecord'
 import { ExploreEntry } from './ExploreEntry'
 import system from './system-workspace.module.css'
 import { JourneyHeader } from './JourneyHeader'
+import { TodayTopV3 } from './TodayTopV3'
+import { useNavV3 } from '../nav/CsatNav'
 
 /** 지도 화면의 기록 · 상세 주소는 진단 화면 그대로(UX §7 — root 에서 MapScreen 을 재사용할 때 base 유지) */
 
@@ -71,6 +73,7 @@ export function HomeLanding({
   //   ContinueCard · RecordScreen 은 이미 가르는데 홈 레일 · 첫 제안은 같게 그렸다 — 레일 수는 확정하지 않고(null) 첫 제안에는 안내 한 줄을 둔다
   const recordUnavailable = rec?.reason === 'server_unavailable'
   const due = rec ? dueNow(rec.record, rec.now).length : null
+  const navV3 = useNavV3()
   const set = rec ? activeSet(rec.record) !== null : null
   // 이어서 = 진행 중 세트 또는 오늘 할 복습(기기 기록의 실제 과제) — 둘 다 ContinueCard 가 행동을 맡는다
   // 해설 극장 세션(G0) — 다시 볼 때가 된 문항 · 하다 만 문항. 세트 · 복습이 없을 때 이것으로 이어 간다
@@ -131,6 +134,7 @@ export function HomeLanding({
 
         <JourneyHeader kind="explore" title="기출분석공간" description="문항에서 고른 근거를 풀이 기준으로 바꾸고, 새 문항에 적용해 봐요."/>
         <div className={`${styles.canvas} ${l.canvas}`}>
+          {navV3 ? <TodayTopV3 due={recordUnavailable ? null : due} itemResume={itemResume ?? null} /> : null}
           {/* ① 첫 제안 — 지도 초점이 맡는 경우에는 짧은 안내만 두고 지도 카드로 보낸다 */}
           <section className={l.suggest} aria-label="먼저 할 일" data-testid="home-suggest" data-kind={suggest}>
             <div className={l.suggestCard}>

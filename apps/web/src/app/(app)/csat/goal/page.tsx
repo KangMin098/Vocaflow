@@ -15,6 +15,7 @@ import { bankClient, loadBankViewSafe } from '@/lib/csat/map/v5/bank-server'
 import { EXAM_KIND_LABEL, examKind, examYear } from '@/lib/csat/map/v5/input-only'
 import { basicsImpactOf, goalNow, loadGoalReachView } from '@/lib/csat/map/v5/server'
 import { railExams } from '@/lib/csat/rail-data'
+import { CsatNavFrame } from '@/components/csat/nav/CsatNavFrame'
 import { loadInsertTraining } from '@/lib/csat/map/v5/reading-training-server'
 import { evidenceSheetsOf } from '@/lib/csat/map/v5/goal-evidence'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -31,7 +32,8 @@ export default async function GoalReachPage() {
   if (!userId) redirect('/login?next=/csat/goal')
   const db = createAdminClient() as unknown as SupabaseClient
   try {
-    const labels = new Map((await railExams()).map((e) => [e.exam_id, e.label]))
+    const railList = await railExams()
+    const labels = new Map(railList.map((e) => [e.exam_id, e.label]))
     const now = goalNow()
     const bankDb = await bankClient()
     const { view, data } = await loadGoalReachView(db, userId, now, undefined, labels, bankDb)
@@ -50,7 +52,7 @@ export default async function GoalReachPage() {
     let trainingUnavailable = false
     if(screenV2)try{training=await loadInsertTraining(db,bankDb,userId,view,data,bank,now)}catch{trainingUnavailable=true}
     // 새 화면에서는 두 지도 안내를 맨 아래로 — 맨 위는 「목표까지」 머리 하나(물음 1)
-    return (<>
+    return (<CsatNavFrame exams={railList}>
       {!screenV2 && <>{/* 두 지도를 둘 다 둔다(SWITCH_PLAN §5 #2 ㉠ · S45) — 이 화면이 어느 지도인지 한 줄. 이 페이지는 스위치가 켜졌을 때만 열린다 */}
       <p className="mx-auto max-w-5xl break-keep px-6 pt-6 text-sm text-[var(--t2)]" data-testid="goal-two-maps">
         이 화면은 밖에서 푼 시험의 응답지로 칸을 채우는 지도예요. 문항을 풀며 쌓는 학습 지도는{' '}
@@ -63,7 +65,7 @@ export default async function GoalReachPage() {
         이 화면은 밖에서 푼 시험의 응답지로 칸을 채우는 지도예요. 문항을 풀며 쌓는 학습 지도는{' '}
         <Link href="/csat" className="inline-flex min-h-[44px] items-center font-semibold text-[var(--t1)] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">기출 홈</Link>에 그대로 있어요.
       </p></>}
-    </>)
+    </CsatNavFrame>)
   } catch (e) {
     console.error('[csat-goal]', e)
     return <main className="break-keep p-6" role="alert"><h1>기록을 불러오지 못했어요</h1><p className="mt-3">저장된 기록은 그대로예요. 잠시 뒤 다시 열어 주세요.</p><a href="/csat/goal" className="mt-3 inline-flex min-h-[44px] items-center font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]" data-testid="goal-reload">다시 불러오기</a></main>

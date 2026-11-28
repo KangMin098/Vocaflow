@@ -1,0 +1,11 @@
+/* apps/web/src/components/csat/nav/csat-nav.module.css — 메뉴 v3 탭 줄 */
+.tabs { position: sticky; top: 0; z-index: 20; background: var(--bg, #fff); border-bottom: 1px solid var(--bd, #DCDFE4); word-break: keep-all; }
+.row, .subs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 0 16px; }
+.row::-webkit-scrollbar, .subs::-webkit-scrollbar { display: none; }
+.menu { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--t2); margin-right: 8px; white-space: nowrap; }
+.tab, .sub { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; white-space: nowrap; color: var(--t2); text-decoration: none; font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; }
+.tab[aria-current='page'] { color: var(--t1); border-bottom-color: var(--csat-accent, var(--t1)); }
+.subs { border-top: 1px solid var(--bd, #DCDFE4); }
+.sub { font-size: 13px; font-weight: 500; min-height: 44px; }
+.sub[aria-current='page'] { color: var(--t1); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.tab:focus-visible, .sub:focus-visible { outline: 2px solid var(--csat-accent, var(--t1)); outline-offset: -2px; }

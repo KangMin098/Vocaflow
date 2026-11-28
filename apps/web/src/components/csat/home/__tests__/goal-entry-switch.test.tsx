@@ -5,7 +5,7 @@
 //   · 켜짐(v5): 레일 「목표까지」 · 홈 지도 곁 두 지도 안내 + 링크가 모두 /csat/goal 로 간다
 // 실제 서버 레이아웃(`app/(app)/csat/layout.tsx`)을 그대로 거쳐 그린다 — 켜짐 값이 서버 env 에서만 온다는 것까지 본다.
 import { renderToStaticMarkup } from 'react-dom/server'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => undefined }) }))
 
@@ -15,6 +15,8 @@ import { CsatRail } from '../CsatRail'
 import { HomeLanding } from '../HomeLanding'
 
 const exams = [{ exam_id: '2026', label: '2026학년도 수능', items: 28 }]
+// 이 시험은 옛 메뉴(CSAT_NAV_V3=0)의 「목표까지」 입구 계약이다 — 메뉴 v3 는 nav-v3.test.ts
+beforeEach(() => { vi.stubEnv('CSAT_NAV_V3', '0') })
 const home = () => renderToStaticMarkup(<CsatLayout><HomeLanding exams={exams} map="ok" mapData={null} focusKind="step" returned={null} /></CsatLayout>)
 const rail = () => renderToStaticMarkup(<CsatLayout><CsatRail place="browse" exams={exams} dueCount={null} /></CsatLayout>)
 const goalHrefs = (html: string) => [...html.matchAll(/href="(\/csat\/goal[^"]*)"/g)].map((m) => m[1])
