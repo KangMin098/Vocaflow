@@ -366,5 +366,73 @@
         "imageBase": "/reading-illustrations/scarlet/ch7-s6-v1"
       }
     ]
+  },
+  {
+    "chapter": 8,
+    "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+    "basis": "typeset",
+    "castVersion": 11,
+    "pages": [
+      {
+        "number": 1,
+        "title": "알칼리 평원의 여행자",
+        "start": 153,
+        "end": 3948,
+        "clue": "he leaned upon his weapon for support",
+        "alt": "갈증에 지친 페리어가 긴 총에 몸을 기대고 황량한 소금 평원을 바라본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch8-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "빛나는 운모 조각",
+        "start": 3950,
+        "end": 7632,
+        "clue": "holding up two glittering fragments of mica",
+        "alt": "어린 루시가 운모 조각 두 개를 들어 보이고 페리어가 지친 얼굴로 바라본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch8-s2-v3"
+      },
+      {
+        "number": 3,
+        "title": "회색 숄 위의 기도",
+        "start": 7634,
+        "end": 10938,
+        "clue": "Side by side on the narrow shawl knelt the two wanderers",
+        "alt": "페리어와 루시가 바위 곁 회색 숄 위에 나란히 무릎 꿇고 기도한다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch8-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "먼지 속 마차 행렬",
+        "start": 10940,
+        "end": 14766,
+        "clue": "canvas-covered tilts of wagons",
+        "alt": "거대한 마차 행렬이 먼지 속에서 드러나고 기마 정찰자가 바위 쪽을 가리킨다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch8-s4-v1"
+      },
+      {
+        "number": 5,
+        "title": "바위 언덕의 구조",
+        "start": 14768,
+        "end": 18070,
+        "clue": "two others supported her gaunt companion",
+        "alt": "구조대가 페리어를 부축하고 같은 어린 루시를 어깨에 태워 마차로 데려간다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch8-s5-v1"
+      },
+      {
+        "number": 6,
+        "title": "갈색 책을 내려놓은 지도자",
+        "start": 18072,
+        "end": 20506,
+        "clue": "he laid it aside, and listened attentively",
+        "alt": "브리검 영이 큰 마차 위에서 갈색 책을 내려놓고 방문자 이야기에 귀를 기울인다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch8-s6-v1"
+      }
+    ]
   }
 ]
