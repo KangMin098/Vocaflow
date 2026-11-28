@@ -17,7 +17,7 @@ const RS = String.fromCharCode(0x1e)
 export interface ChapterMarker {
   /** 표식의 장 번호 표기(「1」「IV」 등) */
   number: string
-  /** 장 제목 */
+  /** 장 제목. 원천에 제목이 없는 번호 장은 빈 문자열이다. */
   title: string
   /** 묶음(Part/Book 등) — US 뒤 필드, 없을 수 있다 */
   group?: string
@@ -26,7 +26,7 @@ export interface ChapterMarker {
 }
 
 // 한 줄 전체가 표식이어야 한다(앞뒤에 다른 글자 없음). URL 은 공백 없는 http(s).
-const MARKER_RE = new RegExp(`^CHAPTER ([0-9IVXLC]+)\\.? (.+?)${RS}(https?:\\/\\/\\S+)$`)
+const MARKER_RE = new RegExp(`^CHAPTER ([0-9IVXLC]+)\\.? (.*?)${RS}(https?:\\/\\/\\S+)$`)
 
 /**
  * 덩어리(문장 · 문단)의 **첫 줄**이 장 표식이면 그 줄을 뗀 나머지와 표식을 돌려준다(표식이 아니면 그대로).
@@ -48,10 +48,9 @@ export function parseChapterMarker(paragraph: string): ChapterMarker | null {
   const m = MARKER_RE.exec(text)
   if (!m) return null
   const [, number, titleAndGroup, sourceHref] = m
-  if (!number || !titleAndGroup || !sourceHref) return null
+  if (!number || titleAndGroup === undefined || !sourceHref) return null
   // 제목 · 묶음 안에 RS 가 또 있으면 형식이 아니다
   if (titleAndGroup.includes(RS)) return null
   const [title, group] = titleAndGroup.split(US)
-  if (!title || !title.trim()) return null
-  return { number, title: title.trim(), group: group?.trim() || undefined, sourceHref }
+  return { number, title: title?.trim() ?? '', group: group?.trim() || undefined, sourceHref }
 }

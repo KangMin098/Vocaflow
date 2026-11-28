@@ -49,6 +49,16 @@ describe('buildParagraphsFromContent — 장 표식', () => {
     expect(ps[0]!.chapterMarker?.sourceHref).toBe(HREF)
     expect(ps[0]!.sentences).toEqual([])
   })
+  it('빈 제목 장도 문단 번호를 유지하며 URL 대신 실제 첫 문장을 읽는다', () => {
+    const content = `CHAPTER 1. ${RS}${HREF}\n\nValancy opened the window.\n\nRain fell on the garden.`
+    const ps = buildParagraphsFromContent(content, offsets(content))
+    expect(ps.map(p => p.id)).toEqual([0, 1, 2])
+    expect(ps[0]!.chapterMarker).toEqual({ number: '1', title: '', group: undefined, sourceHref: HREF })
+    expect(ps[0]!.sentences).toEqual([])
+    expect(ps.flatMap(p => p.sentences).map(s => ({ id: s.id, text: s.parts.map(p => p.text).join('') }))).toEqual([
+      { id: 0, text: 'Valancy opened the window.' }, { id: 1, text: 'Rain fell on the garden.' },
+    ])
+  })
 })
 
 describe('buildParagraphsFromContent — 정상 첫 줄은 숨기지 않는다', () => {

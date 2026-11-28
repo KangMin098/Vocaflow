@@ -28,6 +28,14 @@ describe('parseChapterMarker — 표식으로 알아보는 것', () => {
   it('앞뒤 공백은 무시한다', () => {
     expect(parseChapterMarker(`  CHAPTER 1. Title${RS}${HREF}\n`)?.title).toBe('Title')
   })
+  it('제목 없는 번호 장도 RS와 출처가 있는 실제 표식이면 인식한다', () => {
+    expect(parseChapterMarker(`CHAPTER 1. ${RS}${HREF}`)).toEqual({
+      number: '1', title: '', group: undefined, sourceHref: HREF,
+    })
+    expect(parseChapterMarker(`CHAPTER II. ${US}Part I${RS}${HREF}`)).toEqual({
+      number: 'II', title: '', group: 'Part I', sourceHref: HREF,
+    })
+  })
 })
 
 describe('parseChapterMarker — 정상 본문은 그대로 둔다', () => {
@@ -52,8 +60,9 @@ describe('parseChapterMarker — 정상 본문은 그대로 둔다', () => {
   it('CHAPTER 로 시작하지 않는다', () => {
     expect(parseChapterMarker(`Prologue${RS}${HREF}`)).toBeNull()
   })
-  it('제목이 비어 있다', () => {
-    expect(parseChapterMarker(`CHAPTER 1. ${RS}${HREF}`)).toBeNull()
+  it('제목 없는 일반 장 번호는 RS와 출처가 없으면 보존한다', () => {
+    expect(parseChapterMarker('CHAPTER 1. ')).toBeNull()
+    expect(parseChapterMarker(`CHAPTER 1. ${RS}not a url`)).toBeNull()
   })
   it('RS 가 둘', () => {
     expect(parseChapterMarker(`CHAPTER 1. A${RS}B${RS}${HREF}`)).toBeNull()
@@ -74,5 +83,12 @@ describe('stripLeadingChapterMarker — 첫 줄만 걷어낸다(Echo 첫 문장)
   it('표식이 아닌 첫 줄은 그대로', () => {
     const t = 'CHAPTER 1. Title\nMarley was dead.'
     expect(stripLeadingChapterMarker(t)).toEqual({ text: t, marker: null })
+  })
+  it('푸른 성의 빈 제목 표식만 떼고 첫 본문·출처를 보존한다', () => {
+    const href = 'https://standardebooks.org/ebooks/l-m-montgomery/the-blue-castle/text/chapter-1'
+    const body = "If it had not rained on a certain May morning Valancy Stirling's whole life would have been entirely different."
+    expect(stripLeadingChapterMarker(`CHAPTER 1. ${RSx}${href}\n\n${body}`)).toEqual({
+      text: body, marker: { number: '1', title: '', group: undefined, sourceHref: href },
+    })
   })
 })

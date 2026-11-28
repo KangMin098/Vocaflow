@@ -53,6 +53,17 @@ function chapterFrom(parts: string[]): ChapterContent {
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 describe('도서 삽화 제작', () => {
+  it('제목 없는 SE 장도 첫 그림을 표식 뒤 실제 본문부터 조판한다', () => {
+    const marker = 'CHAPTER 1. \u001ehttps://standardebooks.org/ebooks/l-m-montgomery/the-blue-castle/text/chapter-1'
+    const body = block('valancy', 590)
+    const chapter = chapterFrom([marker, body, block('breakfast', 120)])
+    const pages = typesetIllustrationPages(chapter, illustrationProfile(8, '로맨스'))
+    expect(pages[0]!.start).toBe(chapter.content.indexOf(body))
+    expect(pages[0]!.text.startsWith('valancy0')).toBe(true)
+    expect(pages.map(page => page.text).join(' ')).not.toContain('standardebooks.org')
+    expect(normalized(pages.map(page => page.text).join(' '))).toBe(normalized(chapter.content.slice(pages[0]!.start)))
+    expect(chapter.content.startsWith(marker)).toBe(true)
+  })
   it('발행·검토 대기 영어 도서를 받되 동화·우화·그림책과 권리 미확인을 제외한다', () => {
     expect(illustrationEligibility(book)).toBeNull()
     expect(illustrationEligibility({ ...book, status: 'ready' })).toBeNull()
