@@ -1,7 +1,7 @@
 {
   "bookId": "b7706416-107f-4758-9402-f90603c7310c",
   "scope": "Entire 14-chapter original, not an adapted Story",
-  "castVersion": 1,
+  "castVersion": 3,
   "cast": [
     {
       "id": "holmes",
@@ -23,6 +23,20 @@
       "traits": "Existing p14 RIGHT and p16 LEFT: clean-shaven youthful oval face, straight side-parted light brown hair, softer narrow nose and jaw, fair skin, shorter build than Holmes. Not Watson or Holmes.",
       "wardrobe": "Olive/brown wool three-piece suit, white high collar, black tie, gold watch chain.",
       "reference": "reading-illustrations/scarlet/p14-v2-720.webp"
+    },
+    {
+      "id": "lestrade",
+      "name": "Inspector Lestrade",
+      "traits": "Actual centre face in ch3-s4-v2: shorter thin wiry man, sallow long narrow face, dark close-set eyes, short receding dark hair, narrow moustache, thin angular nose and chin; visibly distinct from Holmes and Watson.",
+      "wardrobe": "Dark brown Victorian wool suit and black necktie, watch chain.",
+      "reference": "reading-illustrations/scarlet/ch3-s4-v2-720.webp"
+    },
+    {
+      "id": "rance",
+      "name": "John Rance",
+      "traits": "Actual centre face ch4-s3-v1: sturdy adult, broad square weathered fair face, short tousled sandy hair, light stubble, small blue-grey eyes, heavy brows. Awakened and irritated, different from the inspectors.",
+      "wardrobe": "Off-duty rumpled ivory shirt, dark trousers; police uniform only in an explicit on-duty scene.",
+      "reference": "reading-illustrations/scarlet/ch4-s3-v1-720.webp"
     }
   ],
   "sourceComparison": [
@@ -179,7 +193,7 @@
     {
       "chapter": 3,
       "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 7,
       "ranges": [
         {
@@ -229,7 +243,7 @@
     {
       "chapter": 4,
       "sourceHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 4,
       "ranges": [
         {
@@ -861,8 +875,485 @@
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
       "evidence": "output/codex/scarlet-full/ch2-comparison.jpg"
+    },
+    {
+      "chapter": 3,
+      "page": 1,
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-4a292563-fdaf-4678-a6f6-c060a14d01fb.png",
+      "start": {
+        "current_time": "2026-11-28 01:36:04 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:37:59 UTC"
+      },
+      "attempts": 2,
+      "references": [
+        "output/codex/scarlet-full/originals/ch3-s1-v1-HOLD.png",
+        "apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp"
+      ],
+      "priorAttempts": [
+        {
+          "chapter": 3,
+          "page": 1,
+          "version": 1,
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-c013747d-2658-4a2c-860c-cb1bd7477a9f.png",
+          "start": {
+            "current_time": "2026-11-28 01:27:07 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 01:31:42 UTC"
+          },
+          "attempts": 1,
+          "references": [
+            "p17-v2-720.webp",
+            "p18-v2-720.webp"
+          ],
+          "status": "HOLD",
+          "reason": "Source mismatch corrected; character identities preserved."
+        }
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch3-s1-v2.png",
+      "sizes": [
+        {
+          "file": "ch3-s1-v2-480.webp",
+          "width": 480,
+          "bytes": 52178,
+          "quality": 76
+        },
+        {
+          "file": "ch3-s1-v2-720.webp",
+          "width": 720,
+          "bytes": 102106,
+          "quality": 75
+        }
+      ],
+      "observedGenerationWindowSeconds": 115,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch3-comparison.jpg"
+    },
+    {
+      "chapter": 3,
+      "page": 2,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-0ba231fa-49d1-45c6-879c-078cc90a5f5e.png",
+      "start": {
+        "current_time": "2026-11-28 01:27:07 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:31:42 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch3-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch3-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 52954,
+          "quality": 59
+        },
+        {
+          "file": "ch3-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 102046,
+          "quality": 53
+        }
+      ],
+      "observedGenerationWindowSeconds": 275,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch3-comparison.jpg"
+    },
+    {
+      "chapter": 3,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-753e61f0-4da5-423a-b43f-503a9ef10e5c.png",
+      "start": {
+        "current_time": "2026-11-28 01:27:07 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:31:42 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch3-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch3-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 53094,
+          "quality": 63
+        },
+        {
+          "file": "ch3-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 101192,
+          "quality": 56
+        }
+      ],
+      "observedGenerationWindowSeconds": 275,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch3-comparison.jpg"
+    },
+    {
+      "chapter": 3,
+      "page": 4,
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-e2405e8e-299f-4652-bcb1-b7ada9b1aec3.png",
+      "start": {
+        "current_time": "2026-11-28 01:32:07 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:33:09 UTC"
+      },
+      "attempts": 2,
+      "references": [
+        "output/codex/scarlet-full/originals/ch3-s4-v1-HOLD.png",
+        "apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch3-s4-v2.png",
+      "sizes": [
+        {
+          "file": "ch3-s4-v2-480.webp",
+          "width": 480,
+          "bytes": 52256,
+          "quality": 82
+        },
+        {
+          "file": "ch3-s4-v2-720.webp",
+          "width": 720,
+          "bytes": 101126,
+          "quality": 81
+        }
+      ],
+      "priorAttempts": [
+        {
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-b6636f22-1b85-4ec5-a027-5c908932923f.png",
+          "start": {
+            "current_time": "2026-11-28 01:27:07 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 01:30:29 UTC"
+          },
+          "original": "output/codex/scarlet-full/originals/ch3-s4-v1-HOLD.png",
+          "status": "HOLD",
+          "reason": "Furniture in an explicitly empty room."
+        }
+      ],
+      "observedGenerationWindowSeconds": 62,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch3-comparison.jpg"
+    },
+    {
+      "chapter": 3,
+      "page": 5,
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-b4e760aa-073c-4443-9b52-fdfad4ad5c24.png",
+      "start": {
+        "current_time": "2026-11-28 01:32:07 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:33:09 UTC"
+      },
+      "attempts": 2,
+      "references": [
+        "output/codex/scarlet-full/originals/ch3-s5-v1-HOLD.png",
+        "apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch3-s5-v2.png",
+      "sizes": [
+        {
+          "file": "ch3-s5-v2-480.webp",
+          "width": 480,
+          "bytes": 52678,
+          "quality": 80
+        },
+        {
+          "file": "ch3-s5-v2-720.webp",
+          "width": 720,
+          "bytes": 98972,
+          "quality": 78
+        }
+      ],
+      "priorAttempts": [
+        {
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-8aec7678-662d-46f2-9382-c262809b9be4.png",
+          "start": {
+            "current_time": "2026-11-28 01:27:07 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 01:31:05 UTC"
+          },
+          "original": "output/codex/scarlet-full/originals/ch3-s5-v1-HOLD.png",
+          "status": "HOLD",
+          "reason": "Possessions on a table instead of the bottom stair."
+        }
+      ],
+      "observedGenerationWindowSeconds": 62,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch3-comparison.jpg"
+    },
+    {
+      "chapter": 3,
+      "page": 6,
+      "version": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-648802ef-e3c5-4abd-b492-e35deac02a26.png",
+      "start": {
+        "current_time": "2026-11-28 01:36:04 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:37:59 UTC"
+      },
+      "attempts": 2,
+      "references": [
+        "output/codex/scarlet-full/originals/ch3-s6-v1-HOLD.png",
+        "apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp"
+      ],
+      "priorAttempts": [
+        {
+          "chapter": 3,
+          "page": 6,
+          "version": 1,
+          "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-58ce0378-8187-4737-8139-545b819151f0.png",
+          "start": {
+            "current_time": "2026-11-28 01:27:07 UTC"
+          },
+          "end": {
+            "current_time": "2026-11-28 01:31:42 UTC"
+          },
+          "attempts": 1,
+          "references": [
+            "p17-v2-720.webp",
+            "p18-v2-720.webp"
+          ],
+          "status": "HOLD",
+          "reason": "Source mismatch corrected; character identities preserved."
+        }
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch3-s6-v2.png",
+      "sizes": [
+        {
+          "file": "ch3-s6-v2-480.webp",
+          "width": 480,
+          "bytes": 51062,
+          "quality": 82
+        },
+        {
+          "file": "ch3-s6-v2-720.webp",
+          "width": 720,
+          "bytes": 99646,
+          "quality": 81
+        }
+      ],
+      "observedGenerationWindowSeconds": 115,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch3-comparison.jpg"
+    },
+    {
+      "chapter": 3,
+      "page": 7,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-9a5fc237-f8f1-4056-be57-b6c9dcc26b65.png",
+      "start": {
+        "current_time": "2026-11-28 01:33:45 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:34:19 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "apps/web/public/reading-illustrations/scarlet/p17-v2-720.webp",
+        "apps/web/public/reading-illustrations/scarlet/ch3-s4-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch3-s7-v1.png",
+      "sizes": [
+        {
+          "file": "ch3-s7-v1-480.webp",
+          "width": 480,
+          "bytes": 52132,
+          "quality": 80
+        },
+        {
+          "file": "ch3-s7-v1-720.webp",
+          "width": 720,
+          "bytes": 99502,
+          "quality": 79
+        }
+      ],
+      "observedGenerationWindowSeconds": 34,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch3-comparison.jpg"
+    },
+    {
+      "chapter": 4,
+      "page": 1,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-c3a08345-8fba-473f-acd4-7708d72f7970.png",
+      "start": {
+        "current_time": "2026-11-28 01:37:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:39:49 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch3-s4-v2.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch4-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch4-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 50786,
+          "quality": 80
+        },
+        {
+          "file": "ch4-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 96902,
+          "quality": 78
+        }
+      ],
+      "observedGenerationWindowSeconds": 110,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch4-comparison.jpg"
+    },
+    {
+      "chapter": 4,
+      "page": 2,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-4e273fd0-5ba6-4ae3-b9fa-337fee33b955.png",
+      "start": {
+        "current_time": "2026-11-28 01:37:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:39:14 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch3-s4-v2.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch4-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch4-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 51742,
+          "quality": 76
+        },
+        {
+          "file": "ch4-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 101940,
+          "quality": 73
+        }
+      ],
+      "observedGenerationWindowSeconds": 75,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch4-comparison.jpg"
+    },
+    {
+      "chapter": 4,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-152c9aac-b3a6-4403-a19d-960e0adf67c2.png",
+      "start": {
+        "current_time": "2026-11-28 01:37:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:38:36 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch3-s4-v2.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch4-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch4-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 52138,
+          "quality": 80
+        },
+        {
+          "file": "ch4-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 100602,
+          "quality": 79
+        }
+      ],
+      "observedGenerationWindowSeconds": 37,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch4-comparison.jpg"
+    },
+    {
+      "chapter": 4,
+      "page": 4,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-116d8922-5957-42f4-9bf8-444312713e87.png",
+      "start": {
+        "current_time": "2026-11-28 01:37:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:40:21 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch3-s4-v2.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch4-s4-v1.png",
+      "sizes": [
+        {
+          "file": "ch4-s4-v1-480.webp",
+          "width": 480,
+          "bytes": 52550,
+          "quality": 83
+        },
+        {
+          "file": "ch4-s4-v1-720.webp",
+          "width": 720,
+          "bytes": 98386,
+          "quality": 81
+        }
+      ],
+      "observedGenerationWindowSeconds": 142,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch4-comparison.jpg"
     }
   ],
   "educationEffect": "UNVERIFIED",
-  "next": 3
+  "next": 5
 }

@@ -66,5 +66,131 @@
         "imageBase": "/reading-illustrations/scarlet/ch2-s6-v1"
       }
     ]
+  },
+  {
+    "chapter": 3,
+    "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+    "basis": "typeset",
+    "castVersion": 2,
+    "pages": [
+      {
+        "number": 1,
+        "title": "편지를 읽는 왓슨",
+        "start": 232,
+        "end": 3761,
+        "clue": "as I cast my eye over it",
+        "alt": "왓슨이 의뢰 편지를 읽고 홈스가 활기를 되찾아 이야기를 듣는다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch3-s1-v2"
+      },
+      {
+        "number": 2,
+        "title": "로리스턴 가든으로",
+        "start": 3763,
+        "end": 6923,
+        "clue": "we finished our journey upon foot",
+        "alt": "홈스와 왓슨이 마차에서 내려 음산한 로리스턴 가든의 집으로 걸어간다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch3-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "발자국 옆의 풀밭",
+        "start": 6925,
+        "end": 10247,
+        "clue": "down the fringe of grass which flanked the path",
+        "alt": "홈스가 진흙길의 발자국을 피하며 가장자리 풀밭에서 흔적을 살핀다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch3-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "손바닥의 금반지",
+        "start": 10249,
+        "end": 13782,
+        "clue": "upon the palm of his hand",
+        "alt": "레스트레이드가 손바닥의 금 결혼반지를 내보이고 홈스와 왓슨이 살핀다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch3-s4-v2"
+      },
+      {
+        "number": 5,
+        "title": "계단에 놓인 소지품",
+        "start": 13784,
+        "end": 17604,
+        "clue": "objects upon one of the bottom steps of the stairs",
+        "alt": "홈스와 왓슨이 계단 맨 아래 칸에 놓인 시계와 소지품을 살핀다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch3-s5-v2"
+      },
+      {
+        "number": 6,
+        "title": "작은 재 더미",
+        "start": 17606,
+        "end": 21135,
+        "clue": "a little pile of grey dust from the floor",
+        "alt": "홈스가 확대경으로 회색 재를 살피며 작은 봉투에 모으고 왓슨이 지켜본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch3-s6-v2"
+      },
+      {
+        "number": 7,
+        "title": "문간의 마지막 한마디",
+        "start": 21137,
+        "end": 21569,
+        "clue": "turning round at the door",
+        "alt": "홈스가 문을 나서며 뒤를 돌아보고 왓슨이 함께 떠난다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch3-s7-v1"
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "sourceHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+    "basis": "typeset",
+    "castVersion": 3,
+    "pages": [
+      {
+        "number": 1,
+        "title": "마차 안의 설명",
+        "start": 230,
+        "end": 3485,
+        "clue": "\"There's no room for a mistake,\" he answered.",
+        "alt": "마차 안에서 홈스가 관찰의 근거를 설명하고 왓슨이 질문을 던진다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch4-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "오들리 코트의 골목",
+        "start": 3487,
+        "end": 7017,
+        "clue": "We picked our way among groups of dirty children",
+        "alt": "홈스와 왓슨이 빨래가 걸린 좁은 골목을 지나 랜스의 집을 찾아간다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch4-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "작은 금화와 랜스",
+        "start": 7019,
+        "end": 10405,
+        "clue": "with his eyes upon the little golden disk",
+        "alt": "홈스가 작은 금화를 들고 질문하자 잠에서 깬 랜스가 눈길을 준다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch4-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "돌아오는 길의 노래",
+        "start": 10407,
+        "end": 13768,
+        "clue": "this amateur bloodhound carolled away like a lark",
+        "alt": "귀갓길 마차에서 홈스가 노래를 흥얼거리고 왓슨이 생각에 잠긴다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch4-s4-v1"
+      }
+    ]
   }
 ]
