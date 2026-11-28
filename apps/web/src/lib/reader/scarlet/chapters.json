@@ -298,5 +298,73 @@
         "imageBase": "/reading-illustrations/scarlet/ch6-s5-v1"
       }
     ]
+  },
+  {
+    "chapter": 7,
+    "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+    "basis": "typeset",
+    "castVersion": 8,
+    "pages": [
+      {
+        "number": 1,
+        "title": "엎질러진 잔",
+        "start": 224,
+        "end": 4022,
+        "clue": "upset the remainder of his whiskey and water",
+        "alt": "새 소식을 들은 그렉슨이 잔을 엎지르고 홈스·왓슨·레스트레이드가 긴장한다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch7-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "작은 흰 상자",
+        "start": 4024,
+        "end": 7410,
+        "clue": "producing a small white box",
+        "alt": "레스트레이드가 흰 알약 상자를 내보이자 홈스가 갑자기 활기를 띤다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch7-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "빛에 비친 알약",
+        "start": 7412,
+        "end": 11140,
+        "clue": "almost transparent against the light",
+        "alt": "왓슨이 작고 반투명한 회색 알약을 빛에 비추고 홈스가 지켜본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch7-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "생각에 잠긴 걸음",
+        "start": 11142,
+        "end": 13867,
+        "clue": "with his head sunk on his chest",
+        "alt": "홈스가 고개를 숙인 채 거실을 걸으며 생각하고 나머지 세 사람이 답을 기다린다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch7-s4-v1"
+      },
+      {
+        "number": 5,
+        "title": "가방의 버클",
+        "start": 13869,
+        "end": 16860,
+        "clue": "Just give me a help with this buckle, cabman",
+        "alt": "홈스가 가방의 버클을 채우려 하자 마부 제퍼슨 호프가 손을 내민다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch7-s5-v1"
+      },
+      {
+        "number": 6,
+        "title": "빛나는 수갑",
+        "start": 16862,
+        "end": 18516,
+        "clue": "glittering handcuffs",
+        "alt": "붙잡힌 호프가 수갑을 내려다보고 홈스와 레스트레이드가 숨을 고른다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch7-s6-v1"
+      }
+    ]
   }
 ]
