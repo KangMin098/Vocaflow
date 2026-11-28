@@ -715,7 +715,7 @@ export default function WorkspacePage({ params }: PageProps) {
       sceneMotionOff={sceneMotionOff}
       showDropCap={!illustratedPage}
       compactPage={Boolean(illustratedPage)}
-      wordPickerAtEnd={isScarlet && Boolean(illustratedPage)}
+      wordPickerOnFocus={isScarlet && Boolean(illustratedPage)}
       isFocusMode={isFocusMode}
       onWordHover={handleWordHover}
       onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}

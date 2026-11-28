@@ -7,7 +7,7 @@ import { ReadingUniverse } from '../ReadingUniverse'
 const noop = () => {}
 const textParas = [{ id: 0, sentences: [{ id: 0, parts: [{ text: 'A calm sentence.' }] }] }]
 
-function render(props: { articleSourceHref?: string | null; withChapter?: boolean }) {
+function render(props: { articleSourceHref?: string | null; withChapter?: boolean; compactPage?: boolean }) {
   const paragraphs = props.withChapter
     ? [
         {
@@ -26,6 +26,7 @@ function render(props: { articleSourceHref?: string | null; withChapter?: boolea
       onSentencePlay={noop}
       playingSentenceId={null}
       articleSourceHref={props.articleSourceHref}
+      compactPage={props.compactPage}
     />,
   )
 }
@@ -51,5 +52,12 @@ describe('ReadingUniverse 기사 원문 출처', () => {
     expect(html.match(/원문 출처 ·/g)?.length).toBe(1)
     expect(html).toContain('gutenberg.org')
     expect(html).not.toContain('bbc.com')
+  })
+  it('모든 도서의 삽화 본문은 출처 링크 없이 마지막 문장에서 끝난다', () => {
+    const html = render({ compactPage: true, withChapter: true, articleSourceHref: 'https://standardebooks.org/ebooks' })
+    expect(html).toContain('A calm sentence.')
+    expect(html).not.toContain('원문 출처')
+    expect(html).not.toContain('gutenberg.org')
+    expect(html).not.toContain('standardebooks.org')
   })
 })

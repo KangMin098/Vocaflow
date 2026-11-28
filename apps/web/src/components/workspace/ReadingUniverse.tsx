@@ -88,7 +88,8 @@ interface ReadingUniverseProps {
   /** A printed leaf can start mid-sentence. */
   showDropCap?: boolean
   compactPage?: boolean
-  wordPickerAtEnd?: boolean
+  /** Keep the keyboard picker reachable without adding chrome to the prose. */
+  wordPickerOnFocus?: boolean
   /** 기사 글의 공개 원문 주소 — 장 표식 출처가 있으면 그쪽이 우선(중복 표시 없음) */
   articleSourceHref?: string | null
   /**
@@ -136,7 +137,7 @@ export function ReadingUniverse({
   sceneMotionOff = false,
   showDropCap = true,
   compactPage = false,
-  wordPickerAtEnd = false,
+  wordPickerOnFocus = false,
   isFocusMode,
   onWordHover,
   onSentencePlay,
@@ -256,8 +257,11 @@ export function ReadingUniverse({
   // 장 표식 출처가 없으면 기사 원문 주소(공개 http(s) 만 — 한 번 더 확인)
   const sourceHref =
     paragraphs[0]?.chapterMarker?.sourceHref ?? publicSourceHref(articleSourceHref)
+  const wordPicker = onWordLookup && lookupSurfaces.length > 0
+    ? <ReaderWordPicker key={scopeKey} surfaces={lookupSurfaces} onLookup={pickerLookup} />
+    : null
   return (
-    <article className={compactPage ? `relative mx-auto w-full max-w-[680px] px-6 pb-6 lg:px-8 ${wordPickerAtEnd ? 'pt-5' : 'pt-0'}` : 'relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6'}>
+    <article className={compactPage ? `relative mx-auto w-full max-w-[680px] px-6 pb-6 lg:px-8 ${wordPickerOnFocus ? 'pt-5' : 'pt-0'}` : 'relative mx-auto max-w-[680px] px-6 py-4 md:px-8 md:py-6'}>
       {/* Chapter Meta — kicker line */}
       {chapterMeta && !compactPage && (
         <header
@@ -284,9 +288,9 @@ export function ReadingUniverse({
         </p>
       )}
 
-      {!wordPickerAtEnd && onWordLookup && lookupSurfaces.length > 0 && (
-        <ReaderWordPicker key={scopeKey} surfaces={lookupSurfaces} onLookup={pickerLookup} />
-      )}
+      {wordPickerOnFocus && wordPicker
+        ? <div className="sr-only focus-within:not-sr-only">{wordPicker}</div>
+        : wordPicker}
 
       {/* Reading Text */}
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */}
@@ -456,10 +460,6 @@ export function ReadingUniverse({
           )
         })}
       </div>
-      {wordPickerAtEnd && onWordLookup && lookupSurfaces.length > 0 && (
-        <div className="mt-4"><ReaderWordPicker key={scopeKey} surfaces={lookupSurfaces} onLookup={pickerLookup} /></div>
-      )}
-      {compactPage && sourceHref && <p className="mt-4 text-right"><SourceLink href={sourceHref} /></p>}
     </article>
   )
 }
