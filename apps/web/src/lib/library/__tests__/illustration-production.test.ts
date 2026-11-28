@@ -210,6 +210,25 @@ describe('도서 삽화 제작', () => {
     expect(() => createIllustrationBatch({ ...book, genre: '동화' }, chapter, [page], empty, true)).toThrow('제외')
   })
 
+  it('같은 인물의 시점별 참조를 백업과 신규 작업에 전달하고 기존 검수를 보존한다', () => {
+    const chapter = chapterFrom(['The first page finishes here.', 'The next page finishes here.'])
+    const first = printedIllustrationPage(chapter, '1쪽', 'The first page', 'first page finishes here.')
+    const next = printedIllustrationPage(chapter, '2쪽', 'The next page', 'next page finishes here.')
+    const saved = saveIllustrationCharacter(blankIllustrationCheckpoint(book.id), cast)
+    const existing = { ...saved, reviewed: [{ key: illustrationPageKey(chapter, first, saved.castVersion), asset: 'assets/first.webp', review: { criteriaVersion: 'vocaflow/illustration-quality@1', readerValue: '표정으로 긴장을 전달한다.' } }] }
+    const variant = { stage: '어린 시절 · 10대', sourceBasis: '1장 어린 시절 회상, 나이 추정', reference: 'assets/childhood.webp' }
+    const updated = saveIllustrationCharacter(existing, { ...cast, ageReferences: [variant] })
+    expect(updated.castVersion).toBe(existing.castVersion)
+    expect(updated.reviewed).toEqual(existing.reviewed)
+    expect(saveIllustrationCharacter(updated, updated.cast[0]!)).toBe(updated)
+    const restored = parseIllustrationCheckpoint(JSON.stringify(updated), book.id)
+    const batch = createIllustrationBatch(book, chapter, [first, next], restored, false)
+    expect(batch.cast).toEqual([{ ...cast, ageReferences: [variant] }])
+    expect(batch.jobs.map(({ page }) => page)).toEqual(['2쪽'])
+    expect(() => saveIllustrationCharacter(saved, { ...cast, ageReferences: [variant, variant] })).toThrow('중복되지 않는')
+    expect(() => saveIllustrationCharacter(saved, { ...cast, ageReferences: [{ ...variant, reference: '../childhood.webp' }] })).toThrow('이미지 경로')
+  })
+
   it('회화 작업 파일에 독립적인 시대 고증·미감 기준과 도서 내 스타일 일관성을 전달한다', () => {
     const chapter = chapterFrom(['Opening words followed by closing words.'])
     const page = printedIllustrationPage(chapter, '1쪽', 'Opening words', 'closing words.')
@@ -228,8 +247,10 @@ describe('도서 삽화 제작', () => {
     const page = printedIllustrationPage(chapter, '1쪽', 'Opening words', 'closing words.')
     for (const genre of ['추리', '과학기술']) {
       const batch = createIllustrationBatch({ ...book, genre }, chapter, [page], blankIllustrationCheckpoint(book.id), true)
-      expect(batch.qualityStandard.criteria.map(criterion => criterion.id)).toEqual(['reader-value', 'character-continuity', 'source-and-scene', 'material-revision'])
+      expect(batch.qualityStandard.criteria.map(criterion => criterion.id)).toEqual(['reader-value', 'character-continuity', 'book-era', 'source-and-scene', 'material-revision'])
       expect(batch.qualityStandard.goal).toContain('매력과 재미')
+      expect(batch.qualityStandard.criteria.find(criterion => criterion.id === 'character-continuity')?.direction).toContain('나이대별 참조')
+      expect(batch.qualityStandard.criteria.find(criterion => criterion.id === 'book-era')?.direction).toContain('원문 전권')
       expect(batch.instructions).toContain(batch.qualityStandard.sourceRecovery)
       expect(batch.instructions).toContain(batch.qualityStandard.workflow)
       expect(batch.jobs[0]!.sourceText).toBe(page.text)

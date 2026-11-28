@@ -9,6 +9,7 @@ import {
   illustrationPageKey,
   illustrationProfile,
   illustrationTypesetLayout,
+  ILLUSTRATION_AGE_REFERENCE_LIMIT,
   ILLUSTRATION_BATCH_LIMIT,
   ILLUSTRATION_QUALITY_STANDARD,
   parseIllustrationCheckpoint,
@@ -31,9 +32,15 @@ const emptyCast: IllustrationCharacter = { id: '', name: '', traits: '', wardrob
 const castFields = [
   { field: 'id', label: '인물 ID', hint: 'watson', limit: 40 },
   { field: 'name', label: '이름', hint: '왓슨', limit: 80 },
-  { field: 'traits', label: '고정할 외형', hint: '긴 얼굴, 짙은 콧수염, 물결 머리', limit: 420 },
+  { field: 'traits', label: '기본 나이대·식별 특징', hint: '30대 초반, 긴 얼굴, 짙은 콧수염, 물결 머리', limit: 420 },
   { field: 'wardrobe', label: '복장·시기', hint: '1장, 갈색 재킷과 와인색 크라바트', limit: 200 },
   { field: 'reference', label: '기준 이미지 경로', hint: 'assets/cast/watson-v1.webp', limit: 240 },
+] as const
+
+const ageReferenceFields = [
+  { field: 'stage', label: '원문 시점과 나이대', hint: '어린 시절 회상 · 10대', limit: 80 },
+  { field: 'sourceBasis', label: '원문 근거', hint: '2장 회상. 나이는 원문에 명시되지 않아 추정.', limit: 240 },
+  { field: 'reference', label: '시점별 이미지 경로', hint: 'assets/cast/childhood.webp', limit: 240 },
 ] as const
 
 function downloadJson(name: string, value: unknown) {
@@ -65,6 +72,7 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
   const [loaded, setLoaded] = useState(false)
   const [basis, setBasis] = useState<'typeset' | 'print'>('print')
   const [castDraft, setCastDraft] = useState(emptyCast)
+  const ageReferences = castDraft.ageReferences ?? []
   const [editing, setEditing] = useState<string | null>(null)
   const [withoutCast, setWithoutCast] = useState(false)
   const [printDraft, setPrintDraft] = useState({ label: '', first: '', last: '' })
@@ -232,7 +240,10 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
           <ul className="mb-3 divide-y divide-[var(--bd)]">
             {checkpoint.cast.map((entry) => (
               <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <div className="min-w-0"><p className="font-semibold">{entry.name} · {entry.id}</p><p className="break-all text-[var(--t2)]">{entry.reference}</p></div>
+                <div className="min-w-0">
+                  <p className="font-semibold">{entry.name} · {entry.id}</p><p className="break-all text-[var(--t2)]">{entry.reference}</p>
+                  {!!entry.ageReferences?.length && <p className="break-keep text-[var(--t2)]">{entry.ageReferences.map(({ stage }) => stage).join(' · ')}</p>}
+                </div>
                 <div className="flex gap-2">
                   <button className={buttonClass} type="button" onClick={() => { setCastDraft(entry); setEditing(entry.id) }} aria-label={`${entry.name} 기준 수정`}>수정</button>
                   <button className={buttonClass} type="button" onClick={() => {
@@ -251,6 +262,25 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
                 placeholder={hint} maxLength={limit} required readOnly={field === 'id' && editing != null} />
             </label>
           ))}
+          <details className="md:col-span-2">
+            <summary className="min-h-11 cursor-pointer py-2 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--p)]">나이대별 참조 · {ageReferences.length}개</summary>
+            <div className="space-y-2">
+              <p className="break-keep text-[var(--t2)]">회상이나 성장으로 나이가 뚜렷이 달라질 때 같은 인물에 시점별 이미지를 연결합니다.</p>
+              {ageReferences.map((variant, index) => (
+                <div key={index} className="grid items-end gap-2 rounded-[var(--r-sm)] border border-[var(--bd)] p-2 sm:grid-cols-[1fr_2fr_2fr_auto]">
+                  {ageReferenceFields.map(({ field, label, hint, limit }) => (
+                    <label key={field} className="space-y-1">{label}
+                      <input className={inputClass} value={variant[field]} onChange={(event) => setCastDraft({ ...castDraft, ageReferences: ageReferences.map((item, position) => position === index ? { ...item, [field]: event.target.value } : item) })}
+                        placeholder={hint} maxLength={limit} />
+                    </label>
+                  ))}
+                  <button type="button" className={buttonClass} aria-label={`나이대 참조 ${index + 1} 제외`} onClick={() => setCastDraft({ ...castDraft, ageReferences: ageReferences.filter((_, position) => index !== position) })}>제외</button>
+                </div>
+              ))}
+              <button type="button" className={buttonClass} disabled={ageReferences.length >= ILLUSTRATION_AGE_REFERENCE_LIMIT}
+                onClick={() => setCastDraft({ ...castDraft, ageReferences: [...ageReferences, { stage: '', sourceBasis: '', reference: '' }] })}>시점 추가</button>
+            </div>
+          </details>
           <div className="flex gap-2">
             <button type="submit" className={buttonClass}>{editing ? '인물 기준 갱신' : '인물 기준 저장'}</button>
             {editing && <button type="button" className={buttonClass} onClick={() => { setCastDraft(emptyCast); setEditing(null) }}>취소</button>}
