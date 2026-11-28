@@ -520,5 +520,73 @@
         "imageBase": "/reading-illustrations/scarlet/ch10-s3-v1"
       }
     ]
+  },
+  {
+    "chapter": 11,
+    "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+    "basis": "typeset",
+    "castVersion": 17,
+    "pages": [
+      {
+        "number": 1,
+        "title": "난로에 장화를 올린 손님",
+        "start": 146,
+        "end": 3749,
+        "clue": "with his feet cocked up upon the stove",
+        "alt": "왼쪽 스탠저슨이 난로 위에 장화를 올리고 앉아 있고 오른쪽 드레버가 창가에 서 있다. 문을 연 페리어가 이들을 바라본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch11-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "이불에 꽂힌 종이",
+        "start": 3751,
+        "end": 7241,
+        "clue": "a small square of paper pinned on to the coverlet",
+        "alt": "페리어가 이불에 핀으로 고정된 작은 종이를 발견한다. 종이에는 읽을 수 있는 문자를 그리지 않았다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch11-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "문틈에서 드러난 얼굴",
+        "start": 7243,
+        "end": 10825,
+        "clue": "revealed to the astonished farmer the fierce face",
+        "alt": "밤중에 문을 기어 들어온 젊은 호프가 몸을 일으키자 페리어가 놀라 바라본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch11-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "생울타리 아래의 세 사람",
+        "start": 10827,
+        "end": 14577,
+        "clue": "dragged them down into the shadow",
+        "alt": "호프가 페리어와 루시를 생울타리 그늘로 끌어 내려 숨긴다. 여행 보따리와 물단지가 곁에 놓였다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch11-s4-v1"
+      },
+      {
+        "number": 5,
+        "title": "벼랑 위의 감시자",
+        "start": 14579,
+        "end": 18124,
+        "clue": "the girl gave a startled cry, and pointed upwards",
+        "alt": "노새를 탄 루시가 벼랑 위 감시자를 가리킨다. 호프는 말을 끌고 걷고 페리어는 말에 타고 있다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch11-s5-v1"
+      },
+      {
+        "number": 6,
+        "title": "멀어지는 마지막 감시자",
+        "start": 18126,
+        "end": 18774,
+        "clue": "the solitary watcher leaning upon his gun",
+        "alt": "말 두 마리와 노새에 올라탄 세 사람이 마지막 감시자를 뒤돌아보며 밤길을 빠져나간다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch11-s6-v1"
+      }
+    ]
   }
 ]

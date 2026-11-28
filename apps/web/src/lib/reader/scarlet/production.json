@@ -1,7 +1,7 @@
 {
   "bookId": "b7706416-107f-4758-9402-f90603c7310c",
   "scope": "Entire 14-chapter original, not an adapted Story",
-  "castVersion": 15,
+  "castVersion": 17,
   "cast": [
     {
       "id": "holmes",
@@ -93,6 +93,20 @@
       "traits": "Same actual broad-headed leader as ch8-s6, now twelve years later. Actual ch10-s2: stout middle-aged build, massive broad face, strong forehead/firm nose/pale-grey eyes/light lashes, clean-shaven, wavy sandy/light-brown hair with slight grey, stern expression. Keep the original face; this follows the fictional novel description, not a claim of historical portrait accuracy.",
       "wardrobe": "Dark fine wool frock coat, charcoal waistcoat, ivory high collar and black tie.",
       "reference": "reading-illustrations/scarlet/ch10-s2-v1-720.webp"
+    },
+    {
+      "id": "stangerson",
+      "name": "Joseph Stangerson",
+      "traits": "Actual ch11-s1 LEFT seated man, age24: long narrow pale face, long straight nose, grey-blue close-set eyes, straight dark-brown side-parted hair, clean-shaven, lean build. Distinct from Holmes and Drebber. Preserve these facial proportions through later age versions. Not the elder Stangerson.",
+      "wardrobe": "Navy wool frock coat, grey waistcoat, ivory high collar, black tie, dark trousers and boots.",
+      "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
+    },
+    {
+      "id": "drebber",
+      "name": "Enoch Drebber",
+      "traits": "Actual ch11-s1 RIGHT standing man, age23: stocky bull-necked body, broad coarse ruddy face, low forehead, blunt nose, forward jaw, tight short black curls, clean-shaven or very slight stubble, no moustache. Distinct from Hope and Stangerson. Preserve this face through the later London age version.",
+      "wardrobe": "Oxblood-brown frock coat, tan waistcoat, ivory shirt, dark-green tie, dark trousers.",
+      "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
     }
   ],
   "sourceComparison": [
@@ -547,7 +561,7 @@
     {
       "chapter": 11,
       "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 6,
       "ranges": [
         {
@@ -2469,10 +2483,230 @@
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
       "evidence": "output/codex/scarlet-full/ch10-comparison.jpg"
+    },
+    {
+      "chapter": 11,
+      "page": 1,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-fa979edd-6f53-4f5f-8d04-8f522703e2d4.png",
+      "start": {
+        "current_time": "2026-11-28 03:00:31 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:02:06 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch11-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch11-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 52988,
+          "quality": 72
+        },
+        {
+          "file": "ch11-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 100426,
+          "quality": 65
+        }
+      ],
+      "observedGenerationWindowSeconds": 95,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch11-comparison.jpg"
+    },
+    {
+      "chapter": 11,
+      "page": 2,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-6883c344-4d56-4782-a423-2de881fe80c6.png",
+      "start": {
+        "current_time": "2026-11-28 03:00:31 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:04:24 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch11-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch11-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 53080,
+          "quality": 78
+        },
+        {
+          "file": "ch11-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 101892,
+          "quality": 76
+        }
+      ],
+      "observedGenerationWindowSeconds": 233,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch11-comparison.jpg"
+    },
+    {
+      "chapter": 11,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-c0acd1f0-7731-4380-9698-85ef7bb5b4a2.png",
+      "start": {
+        "current_time": "2026-11-28 03:00:31 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:03:45 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch11-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch11-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 52580,
+          "quality": 77
+        },
+        {
+          "file": "ch11-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 97680,
+          "quality": 75
+        }
+      ],
+      "observedGenerationWindowSeconds": 194,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch11-comparison.jpg"
+    },
+    {
+      "chapter": 11,
+      "page": 4,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-10ecf0b1-95d6-47ca-aa43-0fc0260ad224.png",
+      "start": {
+        "current_time": "2026-11-28 03:05:29 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:09:16 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch11-s4-v1.png",
+      "sizes": [
+        {
+          "file": "ch11-s4-v1-480.webp",
+          "width": 480,
+          "bytes": 53100,
+          "quality": 70
+        },
+        {
+          "file": "ch11-s4-v1-720.webp",
+          "width": 720,
+          "bytes": 99922,
+          "quality": 65
+        }
+      ],
+      "observedGenerationWindowSeconds": 227,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch11-comparison.jpg"
+    },
+    {
+      "chapter": 11,
+      "page": 5,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-7d7c1110-dab4-487c-aa58-1822531b065b.png",
+      "start": {
+        "current_time": "2026-11-28 03:05:29 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:11:11 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch11-s5-v1.png",
+      "sizes": [
+        {
+          "file": "ch11-s5-v1-480.webp",
+          "width": 480,
+          "bytes": 53146,
+          "quality": 67
+        },
+        {
+          "file": "ch11-s5-v1-720.webp",
+          "width": 720,
+          "bytes": 101854,
+          "quality": 63
+        }
+      ],
+      "observedGenerationWindowSeconds": 342,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch11-comparison.jpg"
+    },
+    {
+      "chapter": 11,
+      "page": 6,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-3bfea1df-9148-4afb-983e-b9b8c01d506d.png",
+      "start": {
+        "current_time": "2026-11-28 03:05:29 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:07:14 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch11-s6-v1.png",
+      "sizes": [
+        {
+          "file": "ch11-s6-v1-480.webp",
+          "width": 480,
+          "bytes": 53180,
+          "quality": 62
+        },
+        {
+          "file": "ch11-s6-v1-720.webp",
+          "width": 720,
+          "bytes": 101432,
+          "quality": 56
+        }
+      ],
+      "observedGenerationWindowSeconds": 105,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch11-comparison.jpg"
     }
   ],
   "educationEffect": "UNVERIFIED",
-  "next": 11,
+  "next": 12,
   "castHistory": [
     {
       "chapter": 8,
@@ -2614,6 +2848,42 @@
         "traits": "Same actual broad-headed leader as ch8-s6, now twelve years later. Actual ch10-s2: stout middle-aged build, massive broad face, strong forehead/firm nose/pale-grey eyes/light lashes, clean-shaven, wavy sandy/light-brown hair with slight grey, stern expression. Keep the original face; this follows the fictional novel description, not a claim of historical portrait accuracy.",
         "wardrobe": "Dark fine wool frock coat, charcoal waistcoat, ivory high collar and black tie.",
         "reference": "reading-illustrations/scarlet/ch10-s2-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "castVersion": 16,
+      "id": "stangerson",
+      "evidence": [
+        "One, with a long pale face",
+        "was leaning back in the rocking-chair, with his feet cocked up upon the stove"
+      ],
+      "previous": null,
+      "current": {
+        "id": "stangerson",
+        "name": "Joseph Stangerson",
+        "traits": "Actual ch11-s1 LEFT seated man, age24: long narrow pale face, long straight nose, grey-blue close-set eyes, straight dark-brown side-parted hair, clean-shaven, lean build. Distinct from Holmes and Drebber. Preserve these facial proportions through later age versions. Not the elder Stangerson.",
+        "wardrobe": "Navy wool frock coat, grey waistcoat, ivory high collar, black tie, dark trousers and boots.",
+        "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "castVersion": 17,
+      "id": "drebber",
+      "evidence": [
+        "a bull-necked youth with coarse bloated features",
+        "was standing in front of the window with his hands in his pocket"
+      ],
+      "previous": null,
+      "current": {
+        "id": "drebber",
+        "name": "Enoch Drebber",
+        "traits": "Actual ch11-s1 RIGHT standing man, age23: stocky bull-necked body, broad coarse ruddy face, low forehead, blunt nose, forward jaw, tight short black curls, clean-shaven or very slight stubble, no moustache. Distinct from Hope and Stangerson. Preserve this face through the later London age version.",
+        "wardrobe": "Oxblood-brown frock coat, tan waistcoat, ivory shirt, dark-green tie, dark trousers.",
+        "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
       }
     }
   ]
