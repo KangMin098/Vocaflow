@@ -1,0 +1,19 @@
+/* apps/web/src/components/csat/goal/flow/goal-flow.module.css — 정답 장면(motion-ref/flow.html)의 막대 · 단추 값 그대로 */
+.flow { --ink: #14161B; --sec: #666C77; --line: #DCDFE4; --acc: #5A33C8; display: flex; flex-direction: column; height: max(520px, 75svh); background: #fff; color: var(--ink); }
+.stage { flex: 1; min-height: 0; position: relative; cursor: pointer; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bar { height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-top: 1px solid var(--line); }
+.bar button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.play { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.play:hover { background: #F1F2F4; }
+.steps { flex: 1; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.steps button { flex: 1; height: 44px; padding: 0; display: flex; align-items: center; min-width: 0; }
+.steps i { display: block; width: 100%; height: 3px; border-radius: 2px; background: var(--line); position: relative; overflow: hidden; }
+.steps b { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+.acts { display: flex; gap: 4px; flex: none; }
+.acts button { min-height: 44px; padding: 0 10px; font-size: 14px; font-weight: 500; color: var(--ink); border-radius: 8px; white-space: nowrap; word-break: keep-all; }
+.acts button:hover { background: #F1F2F4; }
+.cap { font-size: 14px; font-weight: 500; color: var(--sec); min-width: 8.5em; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 520px) { .cap { display: none; } .bar { padding: 0 12px; gap: 10px; } .acts button { padding: 0 6px; font-size: 13px; } }

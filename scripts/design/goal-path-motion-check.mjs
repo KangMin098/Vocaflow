@@ -18,7 +18,7 @@ execFileSync(process.execPath, ['src/test/compile-app-css.mjs', cssFile], {
   stdio: 'pipe',
 })
 const bundle = await build({
-  entryPoints: ['scripts/design/fixtures/goal-path-motion-page.tsx'],
+  entryPoints: [process.env.ENTRY||'scripts/design/fixtures/goal-path-motion-page.tsx'],
   bundle: true,
   write: false,
   outdir: 'tmp/goal-path-motion-bundle',
@@ -71,6 +71,7 @@ const css =
   fonts +
   ':root{--font-admin-sans:"IBM Plex Sans KR";--font-body-ko:"IBM Plex Sans KR";--font-display-ko:"IBM Plex Sans KR";--font-body-en:"IBM Plex Sans KR";--font-display-en:"IBM Plex Sans KR"} body{font-family:"IBM Plex Sans KR",sans-serif}'
 const server = http.createServer((request, response) => {
+  if (process.env.REF && request.url === '/ref') { response.setHeader('Content-Type','text/html; charset=utf-8'); response.end(fs.readFileSync(process.env.REF)); return }
   if (/^\/fonts\/[\w.-]+\.woff2?$/.test(request.url)) {
     response.setHeader('Content-Type', 'font/woff2')
     response.end(fs.readFileSync(path.join(fontRoot, 'files', path.basename(request.url))))

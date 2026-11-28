@@ -7,16 +7,16 @@ import type { GoalView } from './load'
 import type { BankView } from './bank-server'
 import { methodsForCell } from './plan'
 
-export interface EvidenceSheet { date:string; at:string; cells:Partial<Record<CellId,boolean[]>> }
+export interface EvidenceSheet { date:string; at:string; cells:Partial<Record<CellId,boolean[]>>; /** 응답지 문항 순서대로 그 문항의 능력 칸(정오는 cells 의 같은 칸 순서) */ seq?:CellId[] }
 /** Send only per-cell outcomes, not item text, account data or answer choices. */
 export function evidenceSheetsOf(records: LearnerRecord[], view:GoalReachView):EvidenceSheet[] {
   const from=view.map.window.from
   if(!from)return []
   return recordsForBasis(records,view.basis).filter(r=>r.kind==='exam'&&Date.parse(r.takenAt)>=Date.parse(from)&&Date.parse(r.takenAt)<=Date.parse(view.asOf))
     .sort((a,b)=>a.takenAt.localeCompare(b.takenAt)).map(r=>{
-      const cells:EvidenceSheet['cells']={}
-      for(const i of r.items)if(i.task&&i.level&&!i.seenBefore){const id=`${i.task}-D${i.level}` as CellId;(cells[id]??=[]).push(i.correct&&i.mark==='none')}
-      return {date:r.takenAt.slice(0,10),at:r.takenAt,cells}
+      const cells:EvidenceSheet['cells']={},seq:CellId[]=[]
+      for(const i of r.items)if(i.task&&i.level&&!i.seenBefore){const id=`${i.task}-D${i.level}` as CellId;(cells[id]??=[]).push(i.correct&&i.mark==='none');seq.push(id)}
+      return {date:r.takenAt.slice(0,10),at:r.takenAt,cells,seq}
     })
 }
 
