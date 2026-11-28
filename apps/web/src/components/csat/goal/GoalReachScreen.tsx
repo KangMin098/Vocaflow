@@ -7,6 +7,9 @@
 'use client'
 
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { useNavV3 } from '@/components/csat/nav/CsatNav'
+import { FlowGate } from '@/components/csat/flows/FlowGate'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 
 import { track } from '@/lib/analytics/client'
@@ -59,6 +62,8 @@ const OUTLOOK_LABEL = { on_track: '순조', caution: '주의', risk: '손볼 때
 const OUTLOOK_CHECK_FIRST = '확인할 때'
 /** 계획을 저장하기 전 — 따라갈 진행이 없으니 「순조」 라 하지 않는다(작업 F B-W7) */
 const OUTLOOK_NOT_STARTED = '시작 전'
+/** 메뉴 v3 탭 → 이 화면의 구역(길 · 기록 · 교재·계획 · 점검·평가 · 넣기) */
+const V3_TAB: Record<string, GoalTab> = { '': 'today', record: 'map', plan: 'plan', check: 'review', inputs: 'inputs' }
 const cellName = (cell: CellId) => { const p = parseCell(cell)!; return `${taskOf(p.task).name} · 난도 ${p.level}단계` }
 const isListening = (cell: CellId) => taskOf(parseCell(cell)!.task).section === 'listening'
 const countText = (s: Pick<CellStatus, 'n' | 'correct'>) => (s.n === 0 ? '넣은 문항 없음' : `${s.n}문항 중 ${s.correct}개 맞힘`)
@@ -198,6 +203,10 @@ export function GoalReachScreen(props: Props) {
   const screenV2 = props.screenV2 === true
   const [activeTab, setActiveTab] = useState<GoalTab>(props.initial.stage === 'ready' ? 'today' : 'inputs')
   const selectTab = useCallback((tab: GoalTab) => { setActiveTab(tab) }, [])
+  // 메뉴 v3 — 위 탭 줄(주소의 ?tab=)이 이 화면의 구역을 고른다. 안의 옛 탭 줄은 그리지 않는다
+  const navV3 = useNavV3() && screenV2
+  const v3Tab = useSearchParams()?.get('tab') ?? null
+  useEffect(() => { if (navV3) setActiveTab(V3_TAB[v3Tab ?? ''] ?? 'today') }, [navV3, v3Tab])
   const [bookCell, setBookCell] = useState<CellId | null>(null)
   const [bookPick, setBookPick] = useState<string | null>(null)
   const [restoredCell, setRestoredCell] = useState<CellId | null>(null)
@@ -312,6 +321,7 @@ export function GoalReachScreen(props: Props) {
       const tab = tabForAnchor(href.slice(1)); if (tab) setActiveTab(tab)
       for (let node = target?.parentElement; node; node = node.parentElement) if (node instanceof HTMLDetailsElement) node.open = true
     }}>
+      {navV3 && activeTab === 'today' && <FlowGate kind="map" cta={view.stage === 'ready' ? { label: '오늘 꼭지 열기', href: '/csat/goal' } : { label: '목표와 시험 결과 넣기', href: '/csat/goal?tab=inputs' }} />}
       <header className="mb-6">
         <h1 className="text-2xl font-semibold">{props.screenV2 ? '내 학습지도' : '목표까지'}</h1>
         {props.screenV2 ? (<>
@@ -327,7 +337,7 @@ export function GoalReachScreen(props: Props) {
         {props.trainingUnavailable&&<p role="alert" className={box}>오답과 훈련 자료의 연결을 지금 읽지 못했어요. 기존 지도와 기록은 그대로예요. 목표·시험 기록 또는 교재 목록에서 확인하고 잠시 뒤 다시 열어 주세요.</p>}
       {screenV2&&(props.basis.current!==null?<GoalEvidencePathV2 view={view} goal={props.goal} bank={bank} sheets={props.evidenceSheets} onBook={openBook}/>:<GoalHeroV2 view={view} goal={props.goal} busy={busy} next={BASIS_FIRST_STEP}/>)}
       {screenV2&&props.training&&<GoalAreaV2 tabs={['today']}><details className={box}><summary className="min-h-[44px] cursor-pointer py-3 focus-visible:outline focus-visible:outline-2">문장 삽입 · 내 오답에서 이어서 훈련</summary><InsertTrainingV2 training={props.training} onBook={openBook} summary={{current:view.current.grade,target:props.goal?.targetGrade??null,date:props.goal?.targetDate??null}}/></details></GoalAreaV2>}
-      {screenV2 && <GoalWorkspaceNavV2 view={view}/>}
+      {screenV2 && !navV3 && <GoalWorkspaceNavV2 view={view}/>}
       <GoalWorkspaceBodyV2>
       {screenV2 && (props.basis.current === null || view.stage !== 'ready') && <GoalAreaV2 tabs={['today', 'map', 'plan', 'review']}><section className={box} data-testid="workspace-needs-input"><h2 className="text-lg font-semibold">먼저 목표와 시험 결과를 준비해요</h2><p className="mt-2">지도의 기준·목표·시험 결과가 갖춰지면 내 오답, 계획과 점검이 연결돼요. 입력한 내용은 작업면을 옮겨도 그대로예요.</p><a className={`${linkBox} mt-3`} href={props.basis.current === null ? '#basis-first' : props.goal ? '#rec-h' : '#goal-h'}>목표·시험 기록으로 가기</a></section></GoalAreaV2>}
       <GoalAreaV2 tabs={['today']}>{props.screenV2 && props.basis.current !== null && view.stage === 'ready' && <GoalFocusV2 view={view} onOpen={openBook} />}</GoalAreaV2>

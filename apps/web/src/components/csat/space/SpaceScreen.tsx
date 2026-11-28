@@ -39,6 +39,7 @@ import home from '../home/home.module.css'
 import type { HomeDiagnosis } from '../diagnosis/DiagnosisHomeCard'
 import { ContinuePanel } from '../home/ContinuePanel'
 import { CsatRail, type NeedId } from '../home/CsatRail'
+import { CsatTabs } from '../nav/CsatNav'
 import { useCsatRecord } from '../home/useCsatRecord'
 import { track } from '@/lib/analytics/client'
 import { activeSet, coverage, dueBucket, dueNow, gapBucket, gapDays, visitState } from '@/lib/csat/continuity'
@@ -239,6 +240,7 @@ export function SpaceScreen({
       />
 
       <div className="min-w-0">
+        <CsatTabs />
         {/* ── 상단 줄 ───────────────────────────────────────────────────── */}
         <header className={styles.topbar}>
           <span className={styles.topPill}>

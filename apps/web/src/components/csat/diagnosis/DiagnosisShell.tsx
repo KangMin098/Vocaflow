@@ -8,6 +8,7 @@ import { Stethoscope } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 
 import { CsatRail } from '@/components/csat/home/CsatRail'
+import { CsatTabs } from '@/components/csat/nav/CsatNav'
 import { useCsatRecord } from '@/components/csat/home/useCsatRecord'
 import styles from '@/components/csat/space/space.module.css'
 import { track } from '@/lib/analytics/client'
@@ -30,6 +31,7 @@ export function DiagnosisShell({ exams, screen, children }: { exams: RailExam[];
     <div className={styles.root} data-testid={`csat-dx-${screen}`}>
       <CsatRail place="diagnosis" exams={exams} dueCount={rec ? dueNow(rec.record, rec.now).length + (activeSet(rec.record) ? 1 : 0) : null} />
       <div className="min-w-0">
+        <CsatTabs />
         <header className={styles.topbar}>
           <span className={styles.topPill}>
             <Stethoscope size={13} aria-hidden="true" />내 진단

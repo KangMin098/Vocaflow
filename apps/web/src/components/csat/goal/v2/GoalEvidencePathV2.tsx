@@ -13,12 +13,15 @@ import { goalEvidenceOf, type EvidenceSheet } from '@/lib/csat/map/v5/goal-evide
 import { GoalEvidenceGraph } from './GoalEvidenceGraph'
 import { GuideSceneV2 } from './GuideSceneV2'
 import { GoalFlow } from '../flow/GoalFlow'
+import { useNavV3 } from '../../nav/CsatNav'
 import { goalFlowDataOf } from '../flow/flow-data'
 import { GoalHeroV2 } from './GoalHeroV2'
 import { nextStepOf } from '@/lib/csat/map/v5/next-step'
 import s from './goal-evidence.module.css'
 
 export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalReachView;goal:GoalView|null;bank:BankView|null;sheets?:EvidenceSheet[];onBook:(cell:CellId)=>void}){
+  // 메뉴 v3 에서는 대문(map.html)이 「길」 맨 위에 있다 — 3차의 GoalFlow 는 v3 가 꺼졌을 때만
+  const navV3=useNavV3()
   const [selected,setSelected]=useState<CellId|null>(null)
   const viewed=useRef(false)
   useEffect(()=>{if(!viewed.current){viewed.current=true;track({name:'csat_path_chosen',props:{axis:'goal_workspace',need:'evidence',action:'open'}})}},[])
@@ -34,7 +37,7 @@ export function GoalEvidencePathV2({view,goal,bank,sheets=[],onBook}:{view:GoalR
   if(view.stage==='ready'&&view.reached.cellsMet&&view.reached.scoreMet===true)return <section className={s.board} data-testid="goal-evidence-path" data-route="reached"><GoalHeroV2 view={view} goal={goal} next={nextStepOf(view,bank?.week??null)}/><p>이번 자료에서 시험 등급과 기존 필수 능력 조건을 충족했어요. 추가 약점을 필수 과제로 다시 배정하지 않고, 다음 시험의 응답지로 유지되는지 확인해요.</p><a className={s.primary} href="#rec-h">다음 시험 응답지로 유지 확인</a></section>
   return <section className={s.board} data-testid="goal-evidence-path" data-route={m.route} aria-labelledby="evidence-path-h">
     <header className={s.header}><div><p className={s.eyebrow}>내 목표로 이어지는 학습 경로</p><h2 id="evidence-path-h">{view.current.score===null?'시험 점수 확인 전':`${view.current.score}점 · ${view.current.grade??'등급 확인 전'}${view.current.grade===null?'':'등급'}`} <span aria-hidden="true">→</span> {goal?.targetGrade?`목표 ${goal.targetGrade}등급`:'목표를 정해요'}</h2></div><p>{goal?.targetDate?`목표일 ${goal.targetDate}`:'목표 기간을 입력해요'}</p></header>
-    {ready&&m.matches&&flow?<><GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>
+    {ready&&m.matches&&flow&&!navV3?<><GoalFlow data={flow} evidenceOpen={why} onEvidence={()=>setWhy(v=>!v)} onOpenLesson={flow.book?()=>onBook(flow.cells[flow.first].id as CellId):undefined}/>
       {why&&(()=>{const f=goalEvidenceOf(view,goal,bank,sheets,flow.cells[flow.first].id as CellId);return <div className={s.flowWhy} data-testid="goal-flow-evidence"><p>{f.reason}</p>{f.focusSheets.map((r,i)=><p key={`${r.at}-${i}`}>{i+1}회 · {r.date} · {r.correct}/{r.n}</p>)}<p>안정은 {STABLE_MIN_ITEMS}문항 이상·정답 비율 {STABLE_RATE*100}% 이상이에요.</p></div>})()}</>
     :ready&&m.matches?<GuideSceneV2 view={view} goal={goal} bank={bank} sheets={sheets} onBook={onBook} onSelect={setSelected}/>:<>
     {ready&&<div className={s.picker}><p>근거를 볼 능력</p><div className={s.choices} aria-label="부족하거나 확인할 능력">{m.missing.map(c=><button type="button" key={c.id} aria-pressed={m.focus?.cell===c.id} onClick={()=>{setSelected(c.id);track({name:'csat_path_chosen',props:{axis:'goal_workspace',need:'evidence',action:'go'}})}}>{c.name} <span>{c.status.correct}/{c.status.n}{c.status.n===0?' · 자료 없음':''}</span></button>)}</div></div>}

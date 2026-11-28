@@ -47,7 +47,8 @@ const SCRIPT = join(ROOT, 'scripts', 'audit', 'learner-linkgraph.mjs')
  *                    2026-11-18(S45) §5 #1 을 ㉡ 으로 구현 — 기출 홈 · 레일의 「목표까지」 링크를 **스위치에 묶어** 단다(꺼지면 그리지 않는다).
  *                    그 링크는 `GoalEntry.tsx` 한 파일에만 둘 수 있고, 아래 두 검사가 「그 밖 파일 0 · 그 파일은 스위치에 묶임」 을 지킨다.
  */
-const ALLOWED_ORPHAN_PAGES = ['/csat/listening', '/join/[code]']
+// /csat/listening 은 메뉴 v3 「기출 익히기 › 해부 · 듣기」 탭에 붙었다(2026-11-29)
+const ALLOWED_ORPHAN_PAGES = ['/join/[code]']
 /** 학습지도 v5 의 파일 — 이 안에서만 `/csat/goal` 로 가는 링크를 둔다(SWITCH_PLAN §5-1 ㉠) */
 // learner-routes.ts 는 화면 목록(라우트 등록부)이지 링크가 아니다 — 2026-11-15 부터 있던 등록 줄
 const GOAL_AREA = ['apps/web/src/app/(app)/csat/goal/', 'apps/web/src/components/csat/goal/', 'apps/web/src/lib/csat/map/v5/', 'apps/web/src/lib/framework/learner-routes.ts']
@@ -60,6 +61,8 @@ const GOAL_ENTRY = 'apps/web/src/components/csat/home/GoalEntry.tsx'
 const GOAL_ENTRY_LAYOUT = 'apps/web/src/app/(app)/csat/layout.tsx'
 /** v5에서 나간 오답의 복귀만 만든다. map_origin=goal 파싱 뒤의 고정 주소이며 새 상시 입구가 아니다. */
 const GOAL_RETURN = 'apps/web/src/lib/csat/map-return.ts'
+/** 메뉴 v3(2026-11-29 사용자 설계 「메뉴 넷」) — 학습지도가 레일 메뉴가 됐다. 메뉴 모델 · 대문 · 「오늘」 의 넣기 길만 이 주소를 건다. CSAT_NAV_V3=0 이면 옛 메뉴 */
+const NAV_V3 = ['apps/web/src/lib/csat/nav-v3.ts', 'apps/web/src/components/csat/flows/FlowGate.tsx', 'apps/web/src/components/csat/home/TodayTopV3.tsx']
 
 /**
  * 앱이 부르지 않는 것이 정상인 API — 손으로/외부에서 부른다.
@@ -132,7 +135,7 @@ describe('링크 그래프 라쳇', () => {
     const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', 'apps/web/src'], { cwd: ROOT, encoding: 'utf8' }).split(/\r?\n/).filter((p) => /\.(tsx?|mjs)$/.test(p) && existsSync(join(ROOT, p)))
     // 시험 파일은 주소를 문자열로 다룰 뿐 링크가 아니다 — 화면 · 라이브러리 소스만 본다
     const outside = files
-      .filter((p) => !GOAL_AREA.some((dir) => p.startsWith(dir)) && p !== GOAL_ENTRY && p !== GOAL_RETURN && !p.includes('/__tests__/'))
+      .filter((p) => !GOAL_AREA.some((dir) => p.startsWith(dir)) && p !== GOAL_ENTRY && p !== GOAL_RETURN && !NAV_V3.includes(p) && !p.includes('/__tests__/'))
       .filter((p) => /["'`]\/csat\/goal(["'`/?#]|\$\{)/.test(readFileSync(join(ROOT, p), 'utf8')))
     expect(outside).toEqual([])
   })

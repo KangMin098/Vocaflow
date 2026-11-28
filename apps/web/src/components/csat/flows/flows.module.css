@@ -1,0 +1,26 @@
+/* apps/web/src/components/csat/flows/flows.module.css — 두 대문의 틀 · 띠 · 다시 보기 팝업 */
+.flow { position: relative; height: clamp(520px, 78svh, 820px); background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--bd, #DCDFE4); }
+.full { height: 100%; border: 0; border-radius: 0; }
+.host { display: block; height: 100%; outline: none; }
+.example { position: absolute; top: 10px; right: 14px; font-size: 12px; color: #666C77; background: rgba(255, 255, 255, .85); padding: 2px 8px; border-radius: 6px; pointer-events: none; }
+.acts { position: absolute; right: 14px; bottom: 72px; display: flex; gap: 8px; }
+.skip, .cta, .bandBtn, .close { min-height: 44px; padding: 0 16px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; text-decoration: none; }
+.skip { background: rgba(255, 255, 255, .92); color: #14161B; border: 1px solid #DCDFE4; }
+.cta { background: var(--csat-accent, #4A2BC2); color: #fff; border: 0; }
+.skip:focus-visible, .cta:focus-visible, .bandBtn:focus-visible, .close:focus-visible { outline: 2px solid var(--csat-accent, #4A2BC2); outline-offset: 2px; }
+.band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border: 1px solid var(--bd, #DCDFE4); border-radius: 12px; background: var(--bg, #fff); margin-bottom: 16px; word-break: keep-all; }
+.bandTitle { font-size: 14px; font-weight: 600; color: var(--t1); }
+.bandBtn { background: transparent; color: var(--t1); border: 1px solid var(--bd, #DCDFE4); }
+.bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.bands .band { margin: 0; }
+.backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(20, 22, 27, .55); }
+.dialog { position: fixed; inset: 24px; z-index: 91; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; outline: none; }
+.dialogHead { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 16px; border-bottom: 1px solid #DCDFE4; }
+.dialogHead h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.close { background: transparent; border: 0; color: #14161B; }
+.dialogBody { flex: 1; min-height: 0; }
+@media (max-width: 640px) {
+  .flow { height: clamp(560px, 82svh, 760px); }
+  .dialog { inset: auto 0 0 0; height: 94svh; border-radius: 16px 16px 0 0; }
+  .acts { bottom: 68px; right: 10px; }
+}

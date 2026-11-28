@@ -17,6 +17,7 @@ import { activeSet, dueNow } from '@/lib/csat/continuity'
 import type { RailExam } from '@/lib/csat/rail-data'
 
 import { CsatRail, type RailPlace } from './CsatRail'
+import { CsatTabs } from '../nav/CsatNav'
 import { useCsatRecord } from './useCsatRecord'
 import styles from '../space/space.module.css'
 import system from './system-workspace.module.css'
@@ -49,6 +50,7 @@ export function CsatShell({
       </a>
       <CsatRail place={place} exams={exams} dueCount={rec ? dueNow(rec.record, rec.now).length + (activeSet(rec.record) ? 1 : 0) : null} />
       <div className="min-w-0">
+        <CsatTabs />
         <header className={styles.topbar}>
           <span className={styles.topPill}>{pill}</span>
         </header>

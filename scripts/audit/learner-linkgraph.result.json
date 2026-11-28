@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-10-21T06:09:46.426Z",
+  "generatedAt": "2026-11-28T17:23:12.488Z",
   "totals": {
-    "pageRoutes": 201,
-    "learnerPages": 103,
-    "apiRoutes": 102,
-    "linkedLearnerPages": 71
+    "pageRoutes": 240,
+    "learnerPages": 114,
+    "apiRoutes": 126,
+    "linkedLearnerPages": 81
   },
   "deadLinks": [],
   "orphanLearnerPages": [
@@ -15,13 +15,16 @@
     "/csat/diagnosis/attempts/new",
     "/csat/space",
     "/csat/practice",
-    "/library",
     "/my",
     "/my/texts",
     "/my/words"
   ],
   "orphanApiRoutes": [
     "/api/acp/dev-enqueue",
+    "/api/admin/csat/authored-ai-review",
+    "/api/admin/csat/dcp-admission",
+    "/api/admin/csat/factory-order-draft",
+    "/api/admin/csat/product-order-lineage",
     "/api/admin/library/backfill-covers",
     "/api/csat/session/reveal",
     "/api/lcp/dev-enqueue-book",

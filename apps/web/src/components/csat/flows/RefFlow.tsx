@@ -1,0 +1,107 @@
+// apps/web/src/components/csat/flows/RefFlow.tsx
+'use client'
+// 두 대문(학습지도 · 기출분석) — 승인 정답(motion-ref/map.html · kice.html)의 코드를 거의 그대로 shadow DOM 안에서 돌린다.
+// 정답의 CSS · 마크업 · 스크립트는 생성물(ref/*.generated.ts)이고, 여기서는 문서 · 창 · 타이머를 이 상자에 묶어
+// 페이지와 섞이지 않게 하고 떠날 때 모두 멈춘다. 값은 정답의 예시 값이다(실제 자료 연결은 다음 차수 — README).
+// 접근성: 장면 설명 aria-live(정답의 #live) · canvas aria-hidden · 진짜 button · 동작 줄이기면 자동 재생 없이 장면만 바뀐다(정답 그대로).
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
+
+import * as MAP from './ref/map.generated'
+import * as KICE from './ref/kice.generated'
+import s from './flows.module.css'
+
+export type FlowKind = 'map' | 'kice'
+const SRC = { map: MAP, kice: KICE } as const
+
+export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
+  kind: FlowKind
+  /** 닫는 장면의 주 행동 하나 */
+  cta: { label: string; href: string }
+  /** 마지막 장면에 닿았을 때 한 번 */
+  onEnd?: () => void
+  /** 「건너뛰기」 — 없으면 단추를 그리지 않는다 */
+  onSkip?: () => void
+  full?: boolean
+}) {
+  const host = useRef<HTMLDivElement>(null)
+  const [ended, setEnded] = useState(false)
+  const endRef = useRef(onEnd)
+  endRef.current = onEnd
+
+  useEffect(() => {
+    const el = host.current
+    if (!el) return
+    const root = el.shadowRoot ?? el.attachShadow({ mode: 'open' })
+    const src = SRC[kind]
+    root.innerHTML = `<style>${src.CSS}</style>${src.HTML}`
+    el.style.setProperty('--vf-flow-sans', getComputedStyle(el).fontFamily || 'system-ui, sans-serif')
+    const family = getComputedStyle(el).fontFamily || 'system-ui, sans-serif'
+
+    let dead = false
+    const timers = new Set<number>()
+    const listeners: [string, EventListener][] = []
+    const observers: ResizeObserver[] = []
+    const stash: Record<string | symbol, unknown> = {}
+
+    // 캔버스 글꼴의 "PV" 를 서비스 글꼴로 — 정답 스크립트는 고치지 않는다
+    const cv = root.querySelector('canvas')
+    const ctx = cv?.getContext('2d')
+    if (ctx) {
+      const desc = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font')
+      if (desc?.set && desc.get) Object.defineProperty(ctx, 'font', { configurable: true, get() { return desc.get!.call(this) }, set(v: string) { desc.set!.call(this, String(v).replace(/"PV"/g, family)) } })
+    }
+    const doc = {
+      querySelector: (q: string) => root.querySelector(q),
+      querySelectorAll: (q: string) => root.querySelectorAll(q),
+      documentElement: el,
+      body: root.querySelector('#wrap') ?? el,
+      fonts: document.fonts,
+      createElement: document.createElement.bind(document),
+    }
+    class RO extends ResizeObserver { constructor(cb: ResizeObserverCallback) { super((e, o) => { if (!dead) cb(e, o) }); observers.push(this) } }
+    const win = new Proxy(window, {
+      get(t, k) { if (k in stash) return stash[k]; if (k === 'ResizeObserver') return RO; const v = Reflect.get(t, k); return typeof v === 'function' ? v.bind(t) : v },
+      set(_t, k, v) { stash[k] = v; return true },
+    })
+    const add = (type: string, fn: EventListener) => {
+      // 좌우 화살표는 이 상자에 초점이 있을 때만(페이지의 다른 화살표를 빼앗지 않는다)
+      const wrapped: EventListener = type === 'keydown' ? (e) => { if (!dead && (document.activeElement === el || el.contains(document.activeElement))) fn(e) } : (e) => { if (!dead) fn(e) }
+      window.addEventListener(type, wrapped)
+      listeners.push([type, wrapped])
+    }
+    const raf = (cb: FrameRequestCallback) => (dead ? 0 : requestAnimationFrame((t) => { if (!dead) cb(t) }))
+    const st = (cb: () => void, ms?: number) => { const id = window.setTimeout(() => { timers.delete(id); if (!dead) cb() }, ms); timers.add(id); return id }
+    const ct = (id: number) => { window.clearTimeout(id); timers.delete(id) }
+
+    const cap = root.querySelector('#cap')
+    const mo = new MutationObserver(() => {
+      const m = /(\d+)\s*\/\s*(\d+)/.exec(cap?.textContent ?? '')
+      const last = !!m && m[1] === m[2]
+      setEnded(last)
+      if (last) endRef.current?.()
+    })
+    if (cap) mo.observe(cap, { childList: true, characterData: true, subtree: true })
+
+    src.run(doc, win, add, raf, st, ct)
+    return () => {
+      dead = true
+      mo.disconnect()
+      observers.forEach((o) => o.disconnect())
+      timers.forEach((id) => window.clearTimeout(id))
+      listeners.forEach(([t, f]) => window.removeEventListener(t, f))
+      root.innerHTML = ''
+    }
+  }, [kind])
+
+  return (
+    <div className={full ? `${s.flow} ${s.full}` : s.flow} data-testid={`flow-${kind}`}>
+      <div ref={host} className={s.host} tabIndex={-1} />
+      <span className={s.example}>예시로 보여 드려요</span>
+      <div className={s.acts}>
+        {onSkip && !ended ? <button type="button" className={s.skip} onClick={onSkip} data-testid={`flow-${kind}-skip`}>건너뛰기</button> : null}
+        {ended ? <Link href={cta.href} className={s.cta} data-testid={`flow-${kind}-cta`}>{cta.label}</Link> : null}
+      </div>
+    </div>
+  )
+}

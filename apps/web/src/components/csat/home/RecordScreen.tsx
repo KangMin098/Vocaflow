@@ -21,6 +21,7 @@ import home from './home.module.css'
 import styles from '../space/space.module.css'
 import { JourneyHeader } from './JourneyHeader'
 import system from './system-workspace.module.css'
+import { CsatTabs } from '../nav/CsatNav'
 
 const pct = (a: number, b: number) => (b > 0 ? Math.round((100 * a) / b) : 0)
 
@@ -35,6 +36,7 @@ export function RecordScreen({ exams, itemTypes }: { exams: RailExam[]; itemType
     <div className={`${styles.root} ${system.system}`} data-testid="csat-record">
       <CsatRail place="record" exams={exams} dueCount={rec ? dueNow(rec.record, rec.now).length + (activeSet(rec.record) ? 1 : 0) : null} />
       <div className="min-w-0">
+        <CsatTabs />
         <header className={styles.topbar}>
           <span className={styles.topPill}>
             <BookMarked size={13} aria-hidden="true" />내 기록
