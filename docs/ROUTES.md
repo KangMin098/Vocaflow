@@ -3,7 +3,7 @@
 Story 독서 서가 개정(2026-11-16): `/library/stories`는 시리즈→작품→쉬운 판/현대화 판으로 구성한다. `/library/stories/[releaseKey]?unit=0`은 미철회·권리 확인된 첫 회차를 익명에게 공개한다. `unit>=1`은 기존 인증 경로이며 로그인 복귀 주소에 해당 회차를 보존한다. `/api/admin/library/story/operations?kind=series|measurement&version=<uuid>` GET은 쿠키 active curator/admin만 시리즈·계측 보고를 읽는다(no-store). 기존 `/admin/curation?line=story`에서 현황·계측·편성·일괄 등록을 제공한다. [Story 계약](./LCP_STORY.md).
 2026-11-27: 라인아트 애니메이션과 `GET /api/lineart/spec` 라우트는 영구 제거했다. 도서 읽기는 정적 삽화를 기본으로 사용하며, 2026-11-28부터 검수한 마스크 메타데이터가 있는 그림에만 선택형 부분 모션을 제공한다.
 
-개발용 삽화 모션 비교(2026-11-28): `/dev/reader-motion?scene=treasure-sea|jungle-leaves|scarlet-laboratory`는 기존 그림으로 공통 재생기를 비교한다. `sceneMotion=off`는 정지 비교다. 인증·진도·DB 쓰기 없이 동작하며 프로덕션에서는 404다. 보물섬·정글북은 표지 시험 자료이고 주홍색 연구는 실제 리더 장면이다.
+개발용 삽화 모션 비교(2026-11-28): `/dev/reader-motion?scene=treasure-sea|jungle-leaves|scarlet-laboratory&tech=canvas|gpu|rive|lottie|video`에서 같은 그림·조작으로 비교한다. `sceneMotion=off`는 정지 비교다. GPU는 Three.js 셰이더, Lottie는 실제 JSON·원화 레이어의 실시간 재생이다. Rive는 공식 CLI 이미지 메시의 MP4 렌더 미리보기이며 웹 런타임 `.riv` 연결은 미완료다(최신 CLI 내보내기에 로그인 필요). video는 GPU 모션을 로컬에서 미리 렌더한 무음 MP4로 AI 생성 영상이 아니다. 미디어·엔진은 보기 조작 때만 요청한다. 인증·진도·DB 쓰기 없이 동작하며 프로덕션에서는 404다. 보물섬·정글북은 표지 시험 자료이고 주홍색 연구는 실제 리더 장면이다. 새 기술들은 이 비교 화면에만 연결한다.
 
 AI 검수 창작 등록 API(2026-10-21, 단계 2A): `POST /api/admin/csat/authored-ai-review`는 `{action:preview|register,set_bytes,receipt,evidence}`만 받는다. evidence는 Claude·Codex 각각의 원본 input/result/session이며 입력·출력 해시, 명시적 exited 상태와 request_id를 대조한다. preview는 읽기·검증만(미등록/미출시), register는 admin 본인 세션으로 등록→AI 결정→자격→승인한다(curator 쓰기403). 전체 Origin·JSON·400000 UTF-8바이트 제한, no-store, 형식400·검수불일치422·저장실패503. 공유 DB SQL 미적용 상태에서는 등록하지 못한다. 사람 검토 진술·외부 권리 부여는 생성하지 않는다.
 

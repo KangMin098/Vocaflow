@@ -14,9 +14,11 @@ interface Props {
   motionOff?: boolean
   stillCue?: ReactNode
   onMetrics?: (metrics: MotionPlaybackMetrics) => void
+  /** Development comparisons may supply a lazy backend; readers keep Canvas/GSAP. */
+  loadPlayback?: () => Promise<{ playSceneMotion: typeof import('@/lib/reader/scene-motion-renderer').playSceneMotion }>
 }
 
-export function IllustrationMotion({ imageRef, spec, fit, position = 'center', motionOff = false, stillCue, onMetrics }: Props) {
+export function IllustrationMotion({ imageRef, spec, fit, position = 'center', motionOff = false, stillCue, onMetrics, loadPlayback }: Props) {
   const root = useRef<HTMLDivElement>(null), output = useRef<HTMLCanvasElement>(null)
   const cancel = useRef<(() => void) | null>(null)
   const generation = useRef(0), metricsRef = useRef(onMetrics)
@@ -66,12 +68,13 @@ export function IllustrationMotion({ imageRef, spec, fit, position = 'center', m
     setPlaying(true)
     try {
       await image.decode()
-      const { playSceneMotion } = await import('@/lib/reader/scene-motion-renderer')
+      const { playSceneMotion } = await (loadPlayback ? loadPlayback() : import('@/lib/reader/scene-motion-renderer'))
       if (current !== generation.current || document.hidden) return
       cancel.current = playSceneMotion(image, canvas, spec, metrics => {
         if (current !== generation.current) return
         cancel.current = null
         setPlaying(false)
+        setFailed(metrics.frames === 0)
         metricsRef.current?.(metrics)
       })
     } catch {

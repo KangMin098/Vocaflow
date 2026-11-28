@@ -4,7 +4,7 @@ import { SceneMotionShowcase } from '@/components/library/reader/SceneMotionShow
 
 export const dynamic = 'force-dynamic'
 
-export default function Page({ searchParams }: { searchParams: { scene?: string; sceneMotion?: string } }) {
+export default function Page({ searchParams }: { searchParams: { scene?: string; sceneMotion?: string; tech?: string } }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  return <SceneMotionShowcase initialScene={searchParams.scene} initialOff={searchParams.sceneMotion === 'off'} />
+  return <SceneMotionShowcase initialScene={searchParams.scene} initialOff={searchParams.sceneMotion === 'off'} initialTechnology={searchParams.tech} />
 }

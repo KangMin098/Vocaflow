@@ -17,17 +17,24 @@ interface MotionTestAPI {
   play: () => void
   cancel: () => void
   done?: { frames: number; canvasBytes: number }
+  painted: () => number
 }
 const ENTRY = `import { createSceneMotionRenderer, playSceneMotion } from '@/lib/reader/scene-motion-renderer'
+import { createGpuMotionRenderer } from '@/lib/reader/scene-motion-gpu'
+import { playTechnology } from '@/lib/reader/scene-motion-media'
 import { MOTION_ARTWORK_SAMPLES } from '@/lib/reader/scene-motion'
 const sample = MOTION_ARTWORK_SAMPLES[Number(new URLSearchParams(location.search).get('scene') ?? 0)]
 const image = document.querySelector('img'), canvas = document.querySelector('canvas')
 let renderer, cancel
+const gpu = new URLSearchParams(location.search).get('tech') === 'gpu'
+const lottie = new URLSearchParams(location.search).get('tech') === 'lottie'
 const api = {
   draw(progress) {
-    renderer ??= createSceneMotionRenderer(image, canvas, sample.spec)
+    renderer ??= (gpu ? createGpuMotionRenderer : createSceneMotionRenderer)(image, canvas, sample.spec)
     renderer.draw(progress)
-    const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
+    const copy = document.createElement('canvas'); copy.width = canvas.width; copy.height = canvas.height
+    copy.getContext('2d').drawImage(canvas, 0, 0)
+    const pixels = copy.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data
     const base = document.createElement('canvas'); base.width = canvas.width; base.height = canvas.height
     base.getContext('2d').drawImage(image, 0, 0, base.width, base.height)
     const original = base.getContext('2d').getImageData(0, 0, base.width, base.height).data
@@ -39,7 +46,8 @@ const api = {
     }
     return { painted, changed, leaks, width: canvas.width, height: canvas.height }
   },
-  play() { renderer?.dispose(); renderer = null; api.done = undefined; cancel = playSceneMotion(image, canvas, { ...sample.spec, durationMs: 300 }, metrics => { api.done = metrics }) },
+  play() { renderer?.dispose(); renderer = null; api.done = undefined; cancel = lottie ? playTechnology('lottie', image, canvas, { ...sample.spec, durationMs: 1000 }, metrics => { api.done = metrics }) : playSceneMotion(image, canvas, { ...sample.spec, durationMs: 300 }, metrics => { api.done = metrics }) },
+  painted() { const pixels = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data; let n=0; for(let i=3;i<pixels.length;i+=4)if(pixels[i]>10)n++; return n },
   cancel() { cancel?.() },
 }
 window.__sceneMotionTest = api
@@ -58,6 +66,9 @@ describe('shared scene renderer — actual painting pixels in Chromium', () => {
       if (MOTION_ARTWORK_SAMPLES.some(sample => sample.source === pathname)) {
         response.writeHead(200, { 'content-type': 'image/webp' }); response.end(fs.readFileSync(join(WEB, 'public', pathname))); return
       }
+      if (pathname.startsWith('/dev-motion/treasure-sea/')) {
+        response.writeHead(200, { 'content-type': pathname.endsWith('.json') ? 'application/json' : 'image/png' }); response.end(fs.readFileSync(join(WEB, 'public', pathname))); return
+      }
       response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' })
       response.end('<!doctype html><img style="width:320px;height:480px"><canvas width="1" height="1" style="position:absolute;left:0;top:0;width:320px;height:480px"></canvas><script src="/test.js"></script>')
     })
@@ -66,15 +77,27 @@ describe('shared scene renderer — actual painting pixels in Chromium', () => {
     browser = await chromium.launch()
   }, 60_000)
   afterAll(async () => { await browser?.close(); server?.close(); expect(errors).toEqual([]); expect(blocked).toEqual([]) })
-  async function open(index: number): Promise<Page> {
+  async function open(index: number, technology: 'canvas' | 'gpu' | 'lottie' = 'canvas'): Promise<Page> {
     const page = await browser.newPage({ viewport: { width: 600, height: 600 } })
     page.on('pageerror', error => errors.push(error.message))
     await page.route('**/*', route => { if (route.request().url().startsWith(origin) && route.request().method() === 'GET') return route.continue(); blocked.push(route.request().url()); return route.abort() })
-    await page.goto(`${origin}/?scene=${index}`)
+    await page.goto(`${origin}/?scene=${index}&tech=${technology}`)
     await page.waitForFunction(() => (window as unknown as { __motionReady: boolean }).__motionReady)
     return page
   }
   for (let index = 0; index < MOTION_ARTWORK_SAMPLES.length; index++) {
+    it(`${MOTION_ARTWORK_SAMPLES[index]!.title}: GPU changes source pixels with zero paint on protected lettering/faces`, async () => {
+      const page = await open(index, 'gpu')
+      const result = await page.evaluate(() => {
+        const api = (window as unknown as { __sceneMotionTest: MotionTestAPI }).__sceneMotionTest
+        return { start: api.draw(0), middle: api.draw(.43), end: api.draw(1) }
+      })
+      expect(result.start.painted).toBe(0)
+      expect(result.middle.changed).toBeGreaterThan(100)
+      expect(result.middle.leaks).toBe(0)
+      expect(result.end.painted).toBe(0)
+      await page.close()
+    })
     it(`${MOTION_ARTWORK_SAMPLES[index]!.title}: changes painting pixels while protecting faces and lettering`, async () => {
       const page = await open(index)
       const result = await page.evaluate(() => {
@@ -90,6 +113,14 @@ describe('shared scene renderer — actual painting pixels in Chromium', () => {
       await page.close()
     })
   }
+  it('Lottie paints into the supplied canvas, rather than an invisible generated canvas', async () => {
+    const page = await open(0, 'lottie')
+    await page.evaluate(() => (window as unknown as { __sceneMotionTest: MotionTestAPI }).__sceneMotionTest.play())
+    await page.waitForFunction(() => (window as unknown as { __sceneMotionTest: MotionTestAPI }).__sceneMotionTest.painted() > 100)
+    await page.evaluate(() => (window as unknown as { __sceneMotionTest: MotionTestAPI }).__sceneMotionTest.cancel())
+    expect(await page.locator('canvas').evaluate(canvas => (canvas as HTMLCanvasElement).width)).toBe(1)
+    await page.close()
+  })
   it('finishes one cycle and releases its output buffer', async () => {
     const page = await open(0)
     await page.evaluate(() => (window as unknown as { __sceneMotionTest: MotionTestAPI }).__sceneMotionTest.play())
