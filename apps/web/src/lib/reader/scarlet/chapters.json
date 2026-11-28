@@ -588,5 +588,73 @@
         "imageBase": "/reading-illustrations/scarlet/ch11-s6-v1"
       }
     ]
+  },
+  {
+    "chapter": 12,
+    "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+    "basis": "typeset",
+    "castVersion": 18,
+    "pages": [
+      {
+        "number": 1,
+        "title": "바위 그늘에 남겨 둔 불",
+        "start": 148,
+        "end": 3262,
+        "clue": "the old man and the young girl crouching over the blazing fire",
+        "alt": "호프가 사냥을 떠나며 페리어와 루시를 돌아본다. 두 사람은 불을 쬐고 말 두 마리와 노새가 뒤에 매여 있다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch12-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "아무도 없는 잿불",
+        "start": 3264,
+        "end": 7062,
+        "clue": "There was still a glowing pile of wood ashes there",
+        "alt": "돌아온 호프가 아무도 없는 잿불을 내려다본다. 급히 떨어뜨린 식량 보따리가 발치에 있다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch12-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "붉은 흙더미",
+        "start": 7064,
+        "end": 10798,
+        "clue": "a low-lying heap of reddish soil",
+        "alt": "호프가 타는 나뭇가지를 들고 새로 생긴 단 하나의 붉은 흙무덤 앞에 무릎을 꿇는다. 갈라진 막대의 종이에는 문자를 그리지 않았다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch12-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "반지와 마지막 작별",
+        "start": 10800,
+        "end": 14465,
+        "clue": "he took the wedding-ring from her finger",
+        "alt": "호프가 수의로 덮인 루시의 손가락에서 금반지를 빼낸다. 두 여인이 뒤에서 조용히 지켜본다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch12-s4-v1"
+      },
+      {
+        "number": 5,
+        "title": "네바다 광산의 세월",
+        "start": 14467,
+        "end": 17488,
+        "clue": "he reluctantly returned to the old Nevada mines",
+        "alt": "몇 년 나이 든 호프가 네바다 광산에서 광석 바구니를 수레에 쏟아 붓는다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch12-s5-v1"
+      },
+      {
+        "number": 6,
+        "title": "희끗해진 머리와 런던",
+        "start": 17490,
+        "end": 19758,
+        "clue": "his black hair turned grizzled",
+        "alt": "세월이 흘러 머리가 희끗해진 호프가 낡은 가방을 들고 비 내리는 런던 거리를 살핀다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch12-s6-v1"
+      }
+    ]
   }
 ]

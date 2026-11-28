@@ -1,7 +1,7 @@
 {
   "bookId": "b7706416-107f-4758-9402-f90603c7310c",
   "scope": "Entire 14-chapter original, not an adapted Story",
-  "castVersion": 17,
+  "castVersion": 18,
   "cast": [
     {
       "id": "holmes",
@@ -69,9 +69,9 @@
     {
       "id": "hope",
       "name": "Jefferson Hope",
-      "traits": "Same identity as older London cabman ch7-s5, about18 years younger. Actual ch9-s3: broad square sunburned brown face/wide jaw/thick brows/fierce dark-brown eyes/broad straight nose, coarse short dark hair without grey, faint stubble and no moustache/full beard, powerful tall frame, younger smoother skin. Facial bones remain the London man's.",
-      "wardrobe": "Young frontier hunter: rough brown coat, ivory linen shirt, dark muted neckcloth, broad sombrero and safely slung period rifle; roan horse.",
-      "reference": "reading-illustrations/scarlet/ch9-s3-v1-720.webp"
+      "traits": "Same actual Hope: square ruddy jaw, broad straight nose, thick brows, dark-brown eyes, coarse short hair and powerful build. Pages1-4 young (ch9-s3); page5 about30 after nearly five mine years (ch12-s5); page6 older with grizzled temples (ch12-s6), before later London beard disguise. Preserve bones/eye spacing through ages.",
+      "wardrobe": "Hunter brown coat/ivory shirt/neckcloth; mine rolled-sleeve work shirt/dark vest; London brown coat/grey vest/ivory shirt/neckcloth/leather bag.",
+      "reference": "reading-illustrations/scarlet/ch12-s6-v1-720.webp"
     },
     {
       "id": "ferrier",
@@ -605,7 +605,7 @@
     {
       "chapter": 12,
       "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 6,
       "ranges": [
         {
@@ -2703,10 +2703,237 @@
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
       "evidence": "output/codex/scarlet-full/ch11-comparison.jpg"
+    },
+    {
+      "chapter": 12,
+      "page": 1,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-5a954a43-8c17-4f47-a566-fd041049d8e7.png",
+      "start": {
+        "current_time": "2026-11-28 03:41:39 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:45:59 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "reviewNotes": "Three recurring faces match; two horses plus long-eared mule; cold second-day fire, no later loss shown.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch12-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch12-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 52172,
+          "quality": 38
+        },
+        {
+          "file": "ch12-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 100226,
+          "quality": 35
+        }
+      ],
+      "observedGenerationWindowSeconds": 260,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch12-comparison.jpg"
+    },
+    {
+      "chapter": 12,
+      "page": 2,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-5d3a9ccb-fb70-41e6-95e4-db512055a9cb.png",
+      "start": {
+        "current_time": "2026-11-28 03:41:39 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:45:59 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "reviewNotes": "Same young Hope alone; empty embers and dropped provisions; no premature grave/moon.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch12-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch12-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 51886,
+          "quality": 83
+        },
+        {
+          "file": "ch12-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 99396,
+          "quality": 81
+        }
+      ],
+      "observedGenerationWindowSeconds": 260,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch12-comparison.jpg"
+    },
+    {
+      "chapter": 12,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-9dac039b-3db9-4757-b535-3b938c244540.png",
+      "start": {
+        "current_time": "2026-11-28 03:41:39 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:45:59 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-574af071-5f2c-4c27-b40e-8ffb14f23186.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "reviewNotes": "Same Hope and a single reddish grave; forked stick and firebrand visible, no image lettering.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch12-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch12-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 52026,
+          "quality": 76
+        },
+        {
+          "file": "ch12-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 102226,
+          "quality": 75
+        }
+      ],
+      "observedGenerationWindowSeconds": 260,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch12-comparison.jpg"
+    },
+    {
+      "chapter": 12,
+      "page": 4,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-bd4a5d45-01ea-41d1-8c60-c37c5f2a20e4.png",
+      "start": {
+        "current_time": "2026-11-28 03:41:39 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:45:59 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "reviewNotes": "Lucy and Hope retain actual faces; respectful covered bier and plain gold ring removal, no gore.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch12-s4-v1.png",
+      "sizes": [
+        {
+          "file": "ch12-s4-v1-480.webp",
+          "width": 480,
+          "bytes": 53014,
+          "quality": 80
+        },
+        {
+          "file": "ch12-s4-v1-720.webp",
+          "width": 720,
+          "bytes": 98542,
+          "quality": 78
+        }
+      ],
+      "observedGenerationWindowSeconds": 260,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch12-comparison.jpg"
+    },
+    {
+      "chapter": 12,
+      "page": 5,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-332fd0e8-11a9-4a47-a5ea-c1e9918daef3.png",
+      "start": {
+        "current_time": "2026-11-28 03:46:46 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:49:18 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-916ab4ae-76d2-4f37-8341-ed4a921470cf.png"
+      ],
+      "reviewNotes": "Same Hope about five years older; period hand mining, body effort and tools readable.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch12-s5-v1.png",
+      "sizes": [
+        {
+          "file": "ch12-s5-v1-480.webp",
+          "width": 480,
+          "bytes": 52240,
+          "quality": 56
+        },
+        {
+          "file": "ch12-s5-v1-720.webp",
+          "width": 720,
+          "bytes": 102324,
+          "quality": 53
+        }
+      ],
+      "observedGenerationWindowSeconds": 152,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch12-comparison.jpg"
+    },
+    {
+      "chapter": 12,
+      "page": 6,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-456b6aa0-9c7d-46e3-b34c-956970e30ca7.png",
+      "start": {
+        "current_time": "2026-11-28 03:46:46 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 03:47:28 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-916ab4ae-76d2-4f37-8341-ed4a921470cf.png",
+        "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a0541383-bca7-4695-aed4-42026cf070bb.png"
+      ],
+      "reviewNotes": "Same older Hope before his later beard disguise; greying hair and London arrival, years of pursuit readable.",
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch12-s6-v1.png",
+      "sizes": [
+        {
+          "file": "ch12-s6-v1-480.webp",
+          "width": 480,
+          "bytes": 51920,
+          "quality": 77
+        },
+        {
+          "file": "ch12-s6-v1-720.webp",
+          "width": 720,
+          "bytes": 100750,
+          "quality": 75
+        }
+      ],
+      "observedGenerationWindowSeconds": 42,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch12-comparison.jpg"
     }
   ],
   "educationEffect": "UNVERIFIED",
-  "next": 12,
+  "next": 13,
   "castHistory": [
     {
       "chapter": 8,
@@ -2884,6 +3111,57 @@
         "traits": "Actual ch11-s1 RIGHT standing man, age23: stocky bull-necked body, broad coarse ruddy face, low forehead, blunt nose, forward jaw, tight short black curls, clean-shaven or very slight stubble, no moustache. Distinct from Hope and Stangerson. Preserve this face through the later London age version.",
         "wardrobe": "Oxblood-brown frock coat, tan waistcoat, ivory shirt, dark-green tie, dark trousers.",
         "reference": "reading-illustrations/scarlet/ch11-s1-v1-720.webp"
+      }
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "castVersion": 18,
+      "id": "hope",
+      "evidence": [
+        "His intention had been to be absent a year at the most",
+        "prevented his leaving the mines for nearly five",
+        "Year passed into year, his black hair turned grizzled"
+      ],
+      "previous": {
+        "id": "hope",
+        "name": "Jefferson Hope",
+        "traits": "Same identity as older London cabman ch7-s5, about18 years younger. Actual ch9-s3: broad square sunburned brown face/wide jaw/thick brows/fierce dark-brown eyes/broad straight nose, coarse short dark hair without grey, faint stubble and no moustache/full beard, powerful tall frame, younger smoother skin. Facial bones remain the London man's.",
+        "wardrobe": "Young frontier hunter: rough brown coat, ivory linen shirt, dark muted neckcloth, broad sombrero and safely slung period rifle; roan horse.",
+        "reference": "reading-illustrations/scarlet/ch9-s3-v1-720.webp"
+      },
+      "current": {
+        "id": "hope",
+        "name": "Jefferson Hope",
+        "traits": "Same actual Hope: square ruddy jaw, broad straight nose, thick brows, dark-brown eyes, coarse short hair and powerful build. Pages1-4 young (ch9-s3); page5 about30 after nearly five mine years (ch12-s5); page6 older with grizzled temples (ch12-s6), before later London beard disguise. Preserve bones/eye spacing through ages.",
+        "wardrobe": "Hunter brown coat/ivory shirt/neckcloth; mine rolled-sleeve work shirt/dark vest; London brown coat/grey vest/ivory shirt/neckcloth/leather bag.",
+        "reference": "reading-illustrations/scarlet/ch12-s6-v1-720.webp",
+        "ageVersions": [
+          {
+            "pages": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "reference": "reading-illustrations/scarlet/ch9-s3-v1-720.webp",
+            "stage": "Young hunter"
+          },
+          {
+            "pages": [
+              5
+            ],
+            "reference": "reading-illustrations/scarlet/ch12-s5-v1-720.webp",
+            "stage": "About five years later, Nevada mines"
+          },
+          {
+            "pages": [
+              6
+            ],
+            "reference": "reading-illustrations/scarlet/ch12-s6-v1-720.webp",
+            "stage": "Years later, grizzled, arrives London before beard disguise"
+          }
+        ]
       }
     }
   ]
