@@ -9,9 +9,13 @@ import { sliceIllustratedParagraphs } from '../illustrated-pages'
 import cranford from '../books/cranford.json'
 import twenty from '../books/twenty-years-after.json'
 import blueCastle from '../books/the-blue-castle.json'
+import pride from '../books/pride-and-prejudice.json'
 
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
-const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }]
+const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }]
+
+// The restored 1894 edition has standalone captions from its original plates between reviewed ranges.
+const legacyCaption = /\[Illustration(?:\s*:[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*)?\]/gi
 
 describe('reviewed illustrations bind only the accepted book, chapter and source version', () => {
   for (const { slug, book } of cases) for (const definition of book.chapters) {
@@ -33,8 +37,15 @@ describe('reviewed illustrations bind only the accepted book, chapter and source
         }
         return sliceIllustratedParagraphs(paragraphs, page).flatMap(p => p.sentences.map(s => s.parts.map(part => part.text).join(''))).join(' ')
       }).join(' ')
-      expect(normalized(text)).toBe(normalized(source.content.slice(definition.pages[0]!.start, definition.pages.at(-1)!.end)))
-      expect(source.content.slice(definition.pages.at(-1)!.end).trim()).toBe('')
+      const sourceText = definition.pages.map(({ start, end }) => source.content.slice(start, end)).join(' ')
+      expect(normalized(text)).toBe(normalized(sourceText))
+      definition.pages.forEach(({ end }, index) => {
+        const nextStart = definition.pages[index + 1]?.start ?? source.content.length
+        expect(end).toBeLessThanOrEqual(nextStart)
+        const gap = source.content.slice(end, nextStart)
+        const prose = slug === 'pride-and-prejudice' ? gap.replace(legacyCaption, '').trim().replace(/^[-–—]+$/, '') : gap.trim()
+        expect(prose).toBe('')
+      })
       expect(resolveReviewedBookIllustrations('different-book', definition.chapter, source.content, hash, paragraphs)).toEqual([])
       expect(resolveReviewedBookIllustrations(book.bookId, 999, source.content, hash, paragraphs)).toEqual([])
       expect(resolveReviewedBookIllustrations(book.bookId, definition.chapter, source.content, '0'.repeat(64), paragraphs)).toEqual([])

@@ -524,6 +524,716 @@
           "clue": "\"My dear landlady,\" said D'Artagnan, \"I beg to introduce to you your\r\nbrother, who is arrived from Flanders and whom I am going to take into\r\nmy service.\""
         }
       ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "dea3655f1d3536b969181364d0d1ac4523f3f6808f63533e8644578d8eccaf98",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3743,
+          "alt": "교회지기의 옷자락을 붙든 달타냥과 놀라 내려다보는 바쟁",
+          "clue": "D'Artagnan knelt as well as the rest, received",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch7-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3747,
+          "end": 7284,
+          "alt": "금화가 놓인 손 앞에서 단호하게 거절하는 바쟁의 손바닥",
+          "clue": "\"Well, Bazin,\" said D'Artagnan, \"since you do not know where your\r\nmaster lives, let us speak of it no more; let us part good friends.\r\nAccept this half-pistole to drink to my health.\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch7-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7288,
+          "end": 10903,
+          "alt": "아직 건네지 않은 금화를 향해 반짝이는 프리케의 눈",
+          "clue": "\"No, on the honor of an officer; there is the half-pistole;\" and he\r\nshowed him the seductive coin, but did not give it him.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch7-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10907,
+          "end": 12252,
+          "alt": "대답보다 먼저 금화를 주머니에 넣는 프리케와 기다리는 달타냥",
+          "clue": "The child put the piece of money into his pocket.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch7-s4-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "da987b0a1bc5f100e1b6e7981d979bf8aa9d43f73ee7a81367a5b24298ca66b0",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3855,
+          "alt": "변장한 두 사람이 서로 다른 말로 파리의 목책 관문을 나서는 순간",
+          "clue": "and about two o'clock he had his two horses saddled, and\r\nfollowed by Planchet he quitted Paris by the Barrière de la Villete.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch8-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3859,
+          "end": 7922,
+          "alt": "말을 나란히 세우고 어둠 속의 기마 그림자를 살피는 두 시선",
+          "clue": "\"Stop, sir, look yonder,\" he whispered; \"don't you see in the darkness\r\nsomething pass by, like shadows?",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch8-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7926,
+          "end": 11633,
+          "alt": "말 뒤에서 검으로 경고하는 달타냥을 에워싼 기마병들",
+          "clue": "There came a sound like a whirlwind, at the same time two troops of\r\nhorsemen, each composed of ten men, sallied forth from each of the\r\nlanes which encompassed the house and surrounded D'Artagnan and\r\nPlanchet.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch8-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 11637,
+          "end": 14215,
+          "alt": "플랑셰의 말에 함께 올라탄 낯익은 인물을 돌아보는 달타냥",
+          "clue": "Planchet had just done the same when an\r\nunexpected weight fell upon the back of the horse, which sank down.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch8-s4-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "0c5fb796d4d43dbd93fe03bb0eabb1a82305e3b0f21c74efa21506cc713e1d6e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3595,
+          "alt": "창턱에 능숙하게 오른 아라미스와 조심스레 밧줄사다리를 오르는 달타냥",
+          "clue": "D'Artagnan followed, but less nimbly, showing plainly that this mode of\r\nascent was not one to which he was accustomed.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3599,
+          "end": 7155,
+          "alt": "방문객을 알아보고 문에서 멈춘 바쟁의 놀란 얼굴",
+          "clue": "The door opened and Bazin entered; on perceiving the musketeer he\r\nuttered an exclamation that was almost a cry of despair.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7159,
+          "end": 10784,
+          "alt": "두 병을 든 채 성호를 긋는 바쟁과 이를 지켜보는 친구들",
+          "clue": "But I give you\r\nwarning that if in polishing your chapel utensils you forget how to\r\nbrighten up my sword, I will make a great fire of your blessed images\r\nand will see that you are roasted on it.\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10788,
+          "end": 14247,
+          "alt": "창문에서 한 줄에 묶여 내려오는 빵·닭·포도주와 기다리는 플랑셰",
+          "clue": "Bazin obeyed, fastened to the end of a cord the three articles\r\ndesignated and let them down to Planchet, who then went satisfied to\r\nhis shed.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14251,
+          "end": 17803,
+          "alt": "고개를 숙인 달타냥을 곁눈질하는 아라미스의 조심스러운 시선",
+          "clue": "Aramis\r\nseemed to await a comfortable digestion; D'Artagnan, to be preparing\r\nhis exordium.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s5-v1"
+        },
+        {
+          "number": 6,
+          "start": 17807,
+          "end": 21350,
+          "alt": "검들 앞에서 안락의자에 느긋하게 기대는 아라미스",
+          "clue": "\"To meddle in politics,\" he exclaimed, in a languid voice, leaning back\r\nin his easy-chair.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s6-v1"
+        },
+        {
+          "number": 7,
+          "start": 21354,
+          "end": 25239,
+          "alt": "친구의 논리에 귀 뒤를 긁으며 생각하는 달타냥",
+          "clue": "He was forced to confess to himself that\r\nthis reasoning was not only comprehensive, but just.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s7-v1"
+        },
+        {
+          "number": 8,
+          "start": 25243,
+          "end": 28828,
+          "alt": "밧줄 대신 튼튼한 나무 사다리로 내려가는 달타냥",
+          "clue": "Aramis's searching look seemed to seek his friend's thought even at the\r\nbottom of his heart, but D'Artagnan sustained the inquisition with an\r\nair of admirable simplicity.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s8-v1"
+        },
+        {
+          "number": 9,
+          "start": 28832,
+          "end": 32479,
+          "alt": "울타리 뒤 관찰자와 얼굴을 감춘 기사 복장의 방문자",
+          "clue": "He reached the hedge and hid himself behind",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s9-v1"
+        },
+        {
+          "number": 10,
+          "start": 32483,
+          "end": 33420,
+          "alt": "모자가 사라진 순간 달빛에 드러난 파란 눈과 금발",
+          "clue": "At that instant, the\r\nmoon, inquisitive, perhaps, like D'Artagnan, came from behind a cloud\r\nand by her light D'Artagnan recognized the large blue eyes, the golden\r\nhair and the classic head of the Duchess de Longueville.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch9-s10-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "63fc9aa96f0345facb1411ace86b182161f049461635fb1092384c8dd577b5a7",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3794,
+          "alt": "출발 준비를 하는 주인 곁에서 남은 아침을 즐겁게 먹는 플랑셰",
+          "clue": "It need not be said\r\nthat Planchet in resuming his former functions resumed also his former\r\nhumility and was not ashamed to make his breakfast on what was left by\r\nD'Artagnan.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch10-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3798,
+          "end": 7521,
+          "alt": "금빛 안개와 어린 잎 사이를 나란히 지나는 익숙한 두 기수",
+          "clue": "The morning was beautiful, and in this early springtime the birds sang\r\non the trees and the sunbeams shone through the misty glades, like\r\ncurtains of golden gauze.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch10-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7525,
+          "end": 11557,
+          "alt": "눈물과 웃음으로 서로를 껴안는 두 옛 하인",
+          "clue": "\"So far so well,\" answered Planchet, alighting, and extending his arms\r\nto Mousqueton, the two servants embraced with an emotion which touched\r\nthose who were present",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch10-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 11561,
+          "end": 11777,
+          "alt": "평화롭고 풍요로운 저택을 뒤로한 두 사람의 상반된 표정",
+          "clue": "\"If the reality corresponds with\r\nappearances I am lost; for a man so well off will never change his\r\nhappy condition, and I shall fail with him, as I have already done with\r\nAramis.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch10-s4-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "857c95d4f3aa0ca2468ac5b48b07f4ec8d345dc905f4b81127f562627569e4c7",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3589,
+          "alt": "키 큰 친구를 다시 끌어안는 달타냥과 눈물을 닦는 무스케통",
+          "clue": "He ran to Porthos and threw himself into his arms; the whole body of\r\nservants, arranged in a semi-circle at a respectful distance, looked on\r\nwith humble curiosity.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch11-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3593,
+          "end": 7180,
+          "alt": "작위 제안에 벌떡 반응한 거인과 바닥의 포도주 병을 수습하는 시종",
+          "clue": "Porthos gave a start that shook the room; two or three bottles fell and\r\nwere broken.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch11-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7184,
+          "end": 10766,
+          "alt": "거대한 주먹을 자랑하는 포르토스와 능청스럽게 웃는 달타냥",
+          "clue": "\"Ah! my fist is strong enough I swear,\" cried Porthos, extending a hand\r\nlike a shoulder of mutton.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch11-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10770,
+          "end": 14571,
+          "alt": "작위라는 말에 기대가 차오른 큰 눈과 이를 읽는 친구의 시선",
+          "clue": "\"Ah! ah! ah!\" said Porthos, opening his eyes at that last word.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch11-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14575,
+          "end": 15163,
+          "alt": "약속을 나눈 뒤 따뜻한 저택 문을 향해 보폭을 맞추는 두 친구",
+          "clue": "On this promise being given, Porthos, who had never doubted his\r\nfriend's assurance, turned back with him toward the castle.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch11-s5-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "34ce1ff2cc4fd3412eee0960d4186a6682aa1e2b89d5d889455c05b621388f67",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3435,
+          "alt": "새 호칭에 가슴에 손을 얹고 기뻐하는 무스통과 달타냥의 복잡한 미소",
+          "clue": "\"Oh!\" cried Mousqueton, reddening with joy; \"if you do me, sir, such\r\nhonor, I shall be grateful all my life; it is too much to ask.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch12-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3439,
+          "end": 7072,
+          "alt": "콧수염을 만지며 출정을 말하는 주인과 문에서 굳어 가는 시종",
+          "clue": "\"We are going to return to the service, Mouston,\" replied Porthos,\r\nstill trying to restore his mustache to the military curl it had long\r\nlost.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch12-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7076,
+          "end": 10141,
+          "alt": "문을 열어 둔 채 돌아보며 떠나는 무스통과 이를 보는 달타냥",
+          "clue": "Mousqueton trembled; even his\r\nfat, smooth cheeks shook as he spoke, and he looked at D'Artagnan with\r\nan air of reproach; he staggered, and his voice was almost choked.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch12-s3-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "7464fa6448a8a48ec6d326f5e3e3870b74044a444238eae31f76d0d8d85b4efc",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3611,
+          "alt": "노을에 붉어진 성벽 앞에서 나란히 이야기하는 두 기수",
+          "clue": "Without courting\r\ndanger he never shrank from an encounter; in short, he had been a\r\nsoldier and arms ennoble a man; it was, therefore, on the footing of\r\nfriends that D'Artagnan and Planchet arrived in the neighborhood of\r\nBlois.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch13-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3615,
+          "end": 7281,
+          "alt": "닫힌 철문에서 종줄을 잡은 플랑셰와 꼿꼿한 노년의 문지기",
+          "clue": "Planchet, leading his horse by the bridle, drew near to the gate and\r\nrang the bell, and immediately a servant-man with white hair and of\r\nerect stature, notwithstanding his age, presented himself.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch13-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7285,
+          "end": 11045,
+          "alt": "뜻밖에 건강한 옛 친구를 조용히 끌어안는 눈물 어린 재회",
+          "clue": "At these words a visible emotion was expressed on the beautiful\r\ncountenance and calm features of Athos.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch13-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 11049,
+          "end": 13776,
+          "alt": "다친 일곱 살 아이를 안전한 마차 좌석으로 조심스럽게 옮기는 열다섯 살 소년",
+          "clue": "He again took in his strong arms the little\r\ngirl, whose pretty golden head and smiling face rested on his shoulder,\r\nand placed her gently in the carriage;",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch13-s4-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "941c978947f4461c584cf441b5ad1dfcbff21d9abf8abf0f837cfe52af062a69",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3718,
+          "alt": "수수한 저녁 정원에서 친구의 팔을 끼고 걷는 아토스",
+          "clue": "Athos, who had been observing him and guessing his thoughts, took his\r\narm and led him into the garden.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch14-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3722,
+          "end": 7504,
+          "alt": "속내를 짚는 차분한 시선과 모자 가장자리로 내려간 달타냥의 눈",
+          "clue": "\"Why, it is a veritable pilgrimage, my dear friend,\r\nthat you are making to the Temple of Friendship, as the poets would\r\nsay.\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch14-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7508,
+          "end": 11199,
+          "alt": "검을 건네는 부조가 새겨진 오래된 은제 주전자를 들여다보는 두 친구",
+          "clue": "\"That of Marignan, just at the point where one of my forefathers is\r\noffering his sword to Francis I., who has broken his.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch14-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 11203,
+          "end": 12174,
+          "alt": "옛 무용담을 듣는 소년의 빛나는 눈과 서로를 칭찬하는 두 친구",
+          "clue": "\"I killed one man, if I recollect rightly,\" replied D'Artagnan, with a\r\nlook of inquiry directed to Athos; \"another I disarmed or wounded, I\r\ndon't remember which.\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch14-s4-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "sourceHash": "b88eb3c94a412d8582b3ad68e0412ac873a42edcbe8ba225ca3e9d86c3b5c419",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3676,
+          "alt": "고요한 침실에서 위층의 발소리에 귀를 기울이는 달타냥",
+          "clue": "At last a nightingale, lost in a thicket of shrubs, in the\r\nmidst of its most melodious cadences had fluted low and lower into\r\nstillness and fallen asleep.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch15-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3680,
+          "end": 7193,
+          "alt": "새벽 창가의 달타냥 아래 몰래 말을 준비하는 붉은 옷의 라울",
+          "clue": "He then, with\r\nnoiseless haste, took out the",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch15-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7197,
+          "end": 10242,
+          "alt": "친절하지만 피할 수 없는 아토스의 시선과 말끝을 흐리는 달타냥",
+          "clue": "\"Come, D'Artagnan, don't let us play a sidelong",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch15-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10246,
+          "end": 14056,
+          "alt": "두 통의 편지를 읽는 아토스와 호기심을 감추지 못하고 일어서는 달타냥",
+          "clue": "After breakfast two letters arrived for Athos, who",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch15-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14060,
+          "end": 17432,
+          "alt": "라울의 어깨에 손을 올린 아토스와 갑작스러운 파리행에 놀란 소년",
+          "clue": "The count followed them with his eyes, his hands resting on the\r\nshoulders of the youth, whose height was almost equal to his own; but\r\nas soon as they were out of sight he said:",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch15-s5-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "9bd51696cb9bcefe418dcde225167d81b99be00b835efd5f3070cbfd1ecd4a2b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3618,
+          "alt": "문틈으로 경비병의 예언 이야기를 엿듣는 마자랭",
+          "clue": "One evening, when Mazarin, according to custom, went",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch16-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3622,
+          "end": 7329,
+          "alt": "침대에서 근심하는 마자랭 앞에 호탕하게 웃는 라 라메",
+          "clue": "He opened at once\r\nhis little eyes and",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch16-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7333,
+          "end": 10507,
+          "alt": "불안한 왕비 앞에서 미소로 조치를 약속하는 마자랭",
+          "clue": "The queen, who was scarcely less afraid of Monsieur de Beaufort\r\nthan the cardinal himself, and who was almost as superstitious as he\r\nwas, made him repeat word for word all La Ramee's praises of his\r\ndeputy.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch16-s3-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "610e27acebf0507dc6e02516cff219fc750a5371196bdb09087a722952ffcd09",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3681,
+          "alt": "숯으로 마자랭의 옆모습을 그리는 보포르의 짓궂은 미소",
+          "clue": "He\r\ndrew portraits, with a piece of coal,",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch17-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3685,
+          "end": 7285,
+          "alt": "흰 바닥 선 위에서 막대를 잡고 재주를 부리는 피스타슈",
+          "clue": "The party assembled, the room was lighted with",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch17-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7289,
+          "end": 10668,
+          "alt": "낮게 내린 지팡이를 외면하고 등을 돌린 피스타슈와 짐짓 태연한 공작",
+          "clue": "\"Now, then,\" said the duke, and as he spoke, lowered the cane almost\r\nlevel with the ground; \"Pistache, my friend, jump for the 'Illustrious\r\nCoxcomb, Mazarin de Piscina.'\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch17-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10672,
+          "end": 14323,
+          "alt": "과장되게 허리를 숙이는 공작과 차가운 예의를 지키는 총독",
+          "clue": "\"For myself, on the other hand, my lord,\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch17-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14327,
+          "end": 16009,
+          "alt": "성벽 위에서 해자 건너 가족을 바라보는 라 라메",
+          "clue": "La Ramee adored his wife and children, whom now he could only\r\ncatch a glimpse of from the top of the wall, when in order to please\r\nhim they used to walk on the opposite side of the moat.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch17-s5-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "sourceHash": "447e5cc2ff04d783ada6bb29f82e56e43df43456e4bee706310ebe844ec3c303",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3868,
+          "alt": "과묵한 그리모를 자신만만하게 살펴보는 총독",
+          "clue": "Now Monsieur de Chavigny piqued himself on his",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch18-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3872,
+          "end": 7622,
+          "alt": "붉은 가재를 가리키는 그리모와 농담의 뜻을 뒤늦게 깨닫는 라 라메",
+          "clue": "\"Hung by order of his Highness the Duc de Beaufort!\" cried the\r\nprisoner, laughing violently, \"and by Master Jacques Chrysostom La\r\nRamee, the king's commissioner.\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch18-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7626,
+          "end": 11234,
+          "alt": "공작의 손이 어깨에 걸린 순간 미소와 침묵의 몸짓을 보이는 그리모",
+          "clue": "At the same time he felt the duke's\r\narms on his shoulders like two iron claws; but instead either of\r\ncalling out or defending himself, he placed his forefinger on his lips\r\nand said in a low tone:",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch18-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 11238,
+          "end": 14821,
+          "alt": "다시 등을 돌려 누운 공작과 만족스러워하는 간수, 공손히 물러나는 그리모",
+          "clue": "La Ramee cast an\r\ninquiring look around him and observing the same signs of antipathy\r\nbetween the prisoner and his guardian he smiled in token of his inward\r\nsatisfaction.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch18-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14825,
+          "end": 18336,
+          "alt": "짧은 혼자만의 시간에 편지를 다시 펼쳐 보는 보포르",
+          "clue": "But during these five minutes the duke had had time to read again the\r\nnote from Madame de Montbazon, which proved to the prisoner that his\r\nfriends were concerting plans for his deliverance, but in what way he\r\nknew not.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch18-s5-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "sourceHash": "0ffacee329b89d4d590843685a9b63e1549adc52e374ec7a634b6b2c6880d53c",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3505,
+          "alt": "공을 감추는 보포르와 해자 건너 정원사로 나타난 로슈포르",
+          "clue": "One, however, fell at the duke's feet,\r\nand seeing that it was intended for him, he put it into his pocket.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch19-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3509,
+          "end": 7137,
+          "alt": "만찬을 허락할 묘책을 떠올려 얼굴이 밝아진 라 라메와 이를 살피는 공작",
+          "clue": "But presently the\r\nexempt's face suddenly brightened.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch19-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7141,
+          "end": 10726,
+          "alt": "탈출 전 이틀이 견디기 어렵게 길어진 보포르의 잠 못 드는 밤",
+          "clue": "The duke waited\r\nuntil midnight, turning on his mattress like St. Laurence on his\r\ngridiron.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch19-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10730,
+          "end": 14281,
+          "alt": "라 라메에게 낮게 속삭여 공작의 들뜬 기색을 가리는 그리모",
+          "clue": "at\r\nthat moment, as if he had listened at the door and comprehended the\r\nurgent need of diverting La Ramee's ideas, Grimaud entered and made a\r\nsign to La Ramee that he had something to say to him.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch19-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14285,
+          "end": 16095,
+          "alt": "접은 쪽지를 테니스공 속에 넣고 꿰매는 그리모와 지켜보는 공작",
+          "clue": "\"Well, my lord, I sew up the paper in the ball and you, in your game of\r\ntennis, will send the ball into the ditch.\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch19-s5-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "80a2177e5723a046b8129eb579e005c9cdff9aba9bb266789028d1d9f9770879",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 0,
+          "end": 3465,
+          "alt": "파리 방문을 앞두고 단정히 차려입은 라울을 흐뭇하게 살피는 아토스",
+          "clue": "Gloves of gray kid, matching the hat, well displayed the form\r\nof a slender and elegant hand; whilst his boots, similar in color to\r\nthe hat and gloves, confined feet small as those of a boy twelve years\r\nold.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch20-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3469,
+          "end": 7069,
+          "alt": "보라색 정장의 아토스를 맞아 몸을 일으키며 자리를 권하는 슈브뢰즈 부인",
+          "clue": "In his whole person he bore such an impress of high degree, that Madame\r\nde Chevreuse half rose from her seat when she saw him and made him a\r\nsign to sit down near her.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch20-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7073,
+          "end": 11146,
+          "alt": "낯익은 이름을 되짚으려 이마에 손을 올린 슈브뢰즈 부인",
+          "clue": "And she placed her hands on her brow, as if to force the fugitive ideas\r\nit contained to concentration in a moment.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch20-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 11150,
+          "end": 14901,
+          "alt": "아토스의 말을 한마디도 놓치지 않으려 몸을 기울이는 슈브뢰즈 부인",
+          "clue": "It could be seen\r\nthat she had wished to speak, but she had remained silent through fear\r\nof losing one of her companion's words.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch20-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14905,
+          "end": 18441,
+          "alt": "문 너머 소년의 존재를 깨달은 부인의 환희와 목소리를 낮추는 아토스",
+          "clue": "\"Take care, madame,\" said Athos, \"for he knows neither his father nor\r\nhis mother.\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch20-s5-v1"
+        },
+        {
+          "number": 6,
+          "start": 18445,
+          "end": 21912,
+          "alt": "자신의 비밀을 모르는 라울을 다정하게 바라보는 부인과 이를 지켜보는 아토스",
+          "clue": "\"No, vicomte,\" said Madame de Chevreuse, taking his hand and making him\r\nsit near her, while she looked at him with eyes sparkling with\r\npleasure; \"no, unhappily, I am not the queen.",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch20-s6-v1"
+        },
+        {
+          "number": 7,
+          "start": 21916,
+          "end": 22717,
+          "alt": "오래된 인연을 알게 된 뒤 정중하게 손에 입맞추며 떠나는 아토스",
+          "clue": "\"Ah,\" murmured Athos, kissing her hand, \"had I only sooner known that\r\nMarie Michon was so charming a creature!\"",
+          "imagePosition": "center top",
+          "imageBase": "/reading-illustrations/twenty-years-after/ch20-s7-v1"
+        }
+      ]
     }
   ]
 }
