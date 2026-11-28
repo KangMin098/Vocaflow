@@ -1,7 +1,7 @@
 {
   "bookId": "b7706416-107f-4758-9402-f90603c7310c",
   "scope": "Entire 14-chapter original, not an adapted Story",
-  "castVersion": 3,
+  "castVersion": 4,
   "cast": [
     {
       "id": "holmes",
@@ -37,6 +37,13 @@
       "traits": "Actual centre face ch4-s3-v1: sturdy adult, broad square weathered fair face, short tousled sandy hair, light stubble, small blue-grey eyes, heavy brows. Awakened and irritated, different from the inspectors.",
       "wardrobe": "Off-duty rumpled ivory shirt, dark trousers; police uniform only in an explicit on-duty scene.",
       "reference": "reading-illustrations/scarlet/ch4-s3-v1-720.webp"
+    },
+    {
+      "id": "sawyer-disguise",
+      "name": "Mrs Sawyer (apparent elderly visitor)",
+      "traits": "Actual ch5-s3 centre: very old pale wrinkled face, tiny red-rimmed bleary eyes, narrow hooked nose, wispy grey hair, stooped thin body. Keep this apparent identity; no young face or named accomplice inferred.",
+      "wardrobe": "Plain dark bonnet, worn brown shawl and muted brown Victorian dress.",
+      "reference": "reading-illustrations/scarlet/ch5-s3-v1-720.webp"
     }
   ],
   "sourceComparison": [
@@ -275,7 +282,7 @@
     {
       "chapter": 5,
       "sourceHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
-      "status": "PENDING",
+      "status": "REVIEWED_CONNECTED",
       "pages": 4,
       "ranges": [
         {
@@ -1352,8 +1359,156 @@
       "review": "AI_REVIEWED",
       "reviewer": "Codex",
       "evidence": "output/codex/scarlet-full/ch4-comparison.jpg"
+    },
+    {
+      "chapter": 5,
+      "page": 1,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-964da5dd-8d40-45c5-b1dd-48b46a6c043c.png",
+      "start": {
+        "current_time": "2026-11-28 01:42:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:48:05 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch2-s1-v1-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch5-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch5-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 52378,
+          "quality": 77
+        },
+        {
+          "file": "ch5-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 100464,
+          "quality": 76
+        }
+      ],
+      "observedGenerationWindowSeconds": 306,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch5-comparison.jpg"
+    },
+    {
+      "chapter": 5,
+      "page": 2,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-f437a415-dde2-45ed-a0e3-cb170163bd6b.png",
+      "start": {
+        "current_time": "2026-11-28 01:42:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:45:59 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch2-s1-v1-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch5-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch5-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 52394,
+          "quality": 80
+        },
+        {
+          "file": "ch5-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 99694,
+          "quality": 79
+        }
+      ],
+      "observedGenerationWindowSeconds": 180,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch5-comparison.jpg"
+    },
+    {
+      "chapter": 5,
+      "page": 3,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-24c4773d-8149-4ee1-aa4c-dac7716bbbd0.png",
+      "start": {
+        "current_time": "2026-11-28 01:42:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:47:32 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch2-s1-v1-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch5-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch5-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 51406,
+          "quality": 75
+        },
+        {
+          "file": "ch5-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 100412,
+          "quality": 75
+        }
+      ],
+      "observedGenerationWindowSeconds": 273,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch5-comparison.jpg"
+    },
+    {
+      "chapter": 5,
+      "page": 4,
+      "version": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-a82feda9-e67a-4400-826b-97f5e7f2c4cd.png",
+      "start": {
+        "current_time": "2026-11-28 01:42:59 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:48:04 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "ch2-s1-v1-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch5-s4-v1.png",
+      "sizes": [
+        {
+          "file": "ch5-s4-v1-480.webp",
+          "width": 480,
+          "bytes": 50438,
+          "quality": 79
+        },
+        {
+          "file": "ch5-s4-v1-720.webp",
+          "width": 720,
+          "bytes": 100950,
+          "quality": 79
+        }
+      ],
+      "observedGenerationWindowSeconds": 305,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch5-comparison.jpg"
     }
   ],
   "educationEffect": "UNVERIFIED",
-  "next": 5
+  "next": 6
 }

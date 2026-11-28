@@ -192,5 +192,53 @@
         "imageBase": "/reading-illustrations/scarlet/ch4-s4-v1"
       }
     ]
+  },
+  {
+    "chapter": 5,
+    "sourceHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+    "basis": "typeset",
+    "castVersion": 4,
+    "pages": [
+      {
+        "number": 1,
+        "title": "잠들지 못하는 오후",
+        "start": 237,
+        "end": 3753,
+        "clue": "I lay down upon the sofa",
+        "alt": "왓슨이 사건 뒤 소파에서 쉬지만 피로와 생각 때문에 잠들지 못한다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch5-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "또 하나의 반지",
+        "start": 3755,
+        "end": 7229,
+        "clue": "said he, handing me one",
+        "alt": "홈스가 왓슨의 손에 금반지를 건네며 방문자를 기다릴 준비를 한다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch5-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "예상 밖의 방문자",
+        "start": 7231,
+        "end": 10525,
+        "clue": "pointed at our advertisement",
+        "alt": "늙은 소여 부인이 신문을 가리키며 왓슨의 손에 있는 반지를 찾는다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch5-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "추적이 끝난 뒤",
+        "start": 10527,
+        "end": 13821,
+        "clue": "he burst into a hearty laugh",
+        "alt": "추적에서 돌아온 홈스가 크게 웃고 왓슨이 놀라며 이야기를 듣는다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch5-s4-v1"
+      }
+    ]
   }
 ]
