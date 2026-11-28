@@ -156,8 +156,8 @@ export default function WorkspacePage({ params }: PageProps) {
     ? illustrationClue
     : null
   const illustrationChapterTextId = ctx.libraryBookId === SCARLET_BOOK_ID && readingMode
-    ? ctx.chapterIdx === SCARLET_ILLUSTRATED_CHAPTER
-      ? ctx.illustratedPages?.length ? ctx.textId : undefined
+    ? ctx.illustratedPages?.length
+      ? ctx.textId
       : ctx.chapters.find((chapter) => chapter.chapterIdx === SCARLET_ILLUSTRATED_CHAPTER)?.textId
     : undefined
   const readingParagraphs = useMemo(

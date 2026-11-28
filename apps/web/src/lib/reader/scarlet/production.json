@@ -1,0 +1,868 @@
+{
+  "bookId": "b7706416-107f-4758-9402-f90603c7310c",
+  "scope": "Entire 14-chapter original, not an adapted Story",
+  "castVersion": 1,
+  "cast": [
+    {
+      "id": "holmes",
+      "name": "Sherlock Holmes",
+      "traits": "Existing p17 LEFT and p16 CENTRE: narrow long clean-shaven face, angular cheekbones, strong straight nose, dark brows, deep-set eyes, wavy nearly black side-swept hair, lean tall build, young adult, light olive-fair skin. Preserve actual face proportions.",
+      "wardrobe": "Ivory standing-collar shirt, dark tie, ink/navy waistcoat, dark trousers. Scene-specific outerwear only when supported.",
+      "reference": "reading-illustrations/scarlet/p17-v2-720.webp"
+    },
+    {
+      "id": "watson",
+      "name": "John Watson",
+      "traits": "Existing p17 RIGHT and p14 LEFT: oval/angular face, warm fair skin, prominent brown moustache, thick curly chestnut hair, strong brows and nose, young adult, sturdy but recovering from illness. Preserve actual face proportions.",
+      "wardrobe": "Brown three-piece wool suit, ivory collar, burgundy necktie, gold watch chain. Sling only in recovery scene p13.",
+      "reference": "reading-illustrations/scarlet/p17-v2-720.webp"
+    },
+    {
+      "id": "stamford",
+      "name": "Stamford",
+      "traits": "Existing p14 RIGHT and p16 LEFT: clean-shaven youthful oval face, straight side-parted light brown hair, softer narrow nose and jaw, fair skin, shorter build than Holmes. Not Watson or Holmes.",
+      "wardrobe": "Olive/brown wool three-piece suit, white high collar, black tie, gold watch chain.",
+      "reference": "reading-illustrations/scarlet/p14-v2-720.webp"
+    }
+  ],
+  "sourceComparison": [
+    {
+      "chapter": 1,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-1",
+      "storedHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "officialHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "match": true
+    },
+    {
+      "chapter": 2,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-2",
+      "storedHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "officialHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "match": true
+    },
+    {
+      "chapter": 3,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-3",
+      "storedHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "officialHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "match": true
+    },
+    {
+      "chapter": 4,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-4",
+      "storedHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+      "officialHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+      "match": true
+    },
+    {
+      "chapter": 5,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-5",
+      "storedHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+      "officialHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+      "match": true
+    },
+    {
+      "chapter": 6,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-6",
+      "storedHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "officialHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "match": true
+    },
+    {
+      "chapter": 7,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-7",
+      "storedHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "officialHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "match": true
+    },
+    {
+      "chapter": 8,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-2-1",
+      "storedHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "officialHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "match": true
+    },
+    {
+      "chapter": 9,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-2-2",
+      "storedHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "officialHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "match": true
+    },
+    {
+      "chapter": 10,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-2-3",
+      "storedHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+      "officialHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+      "match": true
+    },
+    {
+      "chapter": 11,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-2-4",
+      "storedHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "officialHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "match": true
+    },
+    {
+      "chapter": 12,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-2-5",
+      "storedHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "officialHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "match": true
+    },
+    {
+      "chapter": 13,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-2-6",
+      "storedHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "officialHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "match": true
+    },
+    {
+      "chapter": 14,
+      "sourceHref": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-2-7",
+      "storedHash": "1630be2a1f74d65e36d63a0434884cd5a772b2957e21eab89c939536410644c3",
+      "officialHash": "1630be2a1f74d65e36d63a0434884cd5a772b2957e21eab89c939536410644c3",
+      "match": true
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "a582bfdddbbcad9f906a28332edde1c9ee4a1fa6e4deecbae26b1150f4f585b0",
+      "status": "REUSED_REVIEWED",
+      "pages": 6
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+      "status": "REVIEWED_CONNECTED",
+      "pages": 6,
+      "ranges": [
+        {
+          "start": 227,
+          "end": 4233,
+          "words": 694,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 4235,
+          "end": 7870,
+          "words": 656,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7872,
+          "end": 10983,
+          "words": 556,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10985,
+          "end": 14170,
+          "words": 566,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 14172,
+          "end": 17549,
+          "words": 622,
+          "label": "조판 5쪽"
+        },
+        {
+          "start": 17551,
+          "end": 20069,
+          "words": 453,
+          "label": "조판 6쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "2a7327c5a7df30fc2895b047aad9c9a737d44e26da2b65f841fa824fb21f2c2d",
+      "status": "PENDING",
+      "pages": 7,
+      "ranges": [
+        {
+          "start": 232,
+          "end": 3761,
+          "words": 654,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3763,
+          "end": 6923,
+          "words": 584,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 6925,
+          "end": 10247,
+          "words": 591,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10249,
+          "end": 13782,
+          "words": 605,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 13784,
+          "end": 17604,
+          "words": 687,
+          "label": "조판 5쪽"
+        },
+        {
+          "start": 17606,
+          "end": 21135,
+          "words": 633,
+          "label": "조판 6쪽"
+        },
+        {
+          "start": 21137,
+          "end": 21569,
+          "words": 71,
+          "label": "조판 7쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "d02a1ef002925a1fb3a460f0c80fadb0097bd31b9b72ecee0bf10f1beb87a6a4",
+      "status": "PENDING",
+      "pages": 4,
+      "ranges": [
+        {
+          "start": 230,
+          "end": 3485,
+          "words": 619,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3487,
+          "end": 7017,
+          "words": 655,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7019,
+          "end": 10405,
+          "words": 657,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10407,
+          "end": 13768,
+          "words": 620,
+          "label": "조판 4쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "e61693479451566b6f81f1fdc0bc6e201939ef127c2e177d39235fa075d7692b",
+      "status": "PENDING",
+      "pages": 4,
+      "ranges": [
+        {
+          "start": 237,
+          "end": 3753,
+          "words": 631,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3755,
+          "end": 7229,
+          "words": 656,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7231,
+          "end": 10525,
+          "words": 604,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10527,
+          "end": 13821,
+          "words": 630,
+          "label": "조판 4쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "c167bc9ca55933546f46e3cd56b2b140490b459d777bd06b765d22cfbfda1b3b",
+      "status": "PENDING",
+      "pages": 5,
+      "ranges": [
+        {
+          "start": 238,
+          "end": 4046,
+          "words": 647,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 4048,
+          "end": 7776,
+          "words": 667,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7778,
+          "end": 11251,
+          "words": 623,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 11253,
+          "end": 14586,
+          "words": 635,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 14588,
+          "end": 18161,
+          "words": 628,
+          "label": "조판 5쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "cdf75a7e18d905e34758364477a8a06a5acf6d3a37deda0b83009f3c733c6ed3",
+      "status": "PENDING",
+      "pages": 6,
+      "ranges": [
+        {
+          "start": 224,
+          "end": 4022,
+          "words": 689,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 4024,
+          "end": 7410,
+          "words": 625,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7412,
+          "end": 11140,
+          "words": 672,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 11142,
+          "end": 13867,
+          "words": 491,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 13869,
+          "end": 16860,
+          "words": 549,
+          "label": "조판 5쪽"
+        },
+        {
+          "start": 16862,
+          "end": 18516,
+          "words": 301,
+          "label": "조판 6쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "b6df7d521a2d596c0cad89216bb659897ecfe171487e9d051cf3c3cc69ee7d73",
+      "status": "PENDING",
+      "pages": 6,
+      "ranges": [
+        {
+          "start": 153,
+          "end": 3948,
+          "words": 657,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3950,
+          "end": 7632,
+          "words": 664,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7634,
+          "end": 10938,
+          "words": 597,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10940,
+          "end": 14766,
+          "words": 669,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 14768,
+          "end": 18070,
+          "words": 584,
+          "label": "조판 5쪽"
+        },
+        {
+          "start": 18072,
+          "end": 20506,
+          "words": 441,
+          "label": "조판 6쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "85076033f29e757c1b34f37c0d7269047eca68a42b08839cf4ae980af2f4b2b8",
+      "status": "PENDING",
+      "pages": 4,
+      "ranges": [
+        {
+          "start": 146,
+          "end": 3741,
+          "words": 627,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3743,
+          "end": 7318,
+          "words": 632,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7320,
+          "end": 10864,
+          "words": 644,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10866,
+          "end": 14489,
+          "words": 671,
+          "label": "조판 4쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "8790c7ef6db8c9975350076196d8a4041edbc364339f49a90c40c618cfa9cb18",
+      "status": "PENDING",
+      "pages": 3,
+      "ranges": [
+        {
+          "start": 164,
+          "end": 3945,
+          "words": 657,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3947,
+          "end": 7445,
+          "words": 644,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7447,
+          "end": 10278,
+          "words": 525,
+          "label": "조판 3쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "183d53ec728801f3bed0ac83258856c42fdfc458aed0832b56ec4c8bdde0576e",
+      "status": "PENDING",
+      "pages": 6,
+      "ranges": [
+        {
+          "start": 146,
+          "end": 3749,
+          "words": 661,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3751,
+          "end": 7241,
+          "words": 635,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7243,
+          "end": 10825,
+          "words": 658,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10827,
+          "end": 14577,
+          "words": 688,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 14579,
+          "end": 18124,
+          "words": 620,
+          "label": "조판 5쪽"
+        },
+        {
+          "start": 18126,
+          "end": 18774,
+          "words": 110,
+          "label": "조판 6쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "7bf0de31a4c9b73632aa9fb48e0d19411d463c1dd502426585ff2825bafaae51",
+      "status": "PENDING",
+      "pages": 6,
+      "ranges": [
+        {
+          "start": 148,
+          "end": 3262,
+          "words": 557,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3264,
+          "end": 7062,
+          "words": 698,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7064,
+          "end": 10798,
+          "words": 677,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 10800,
+          "end": 14465,
+          "words": 662,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 14467,
+          "end": 17488,
+          "words": 533,
+          "label": "조판 5쪽"
+        },
+        {
+          "start": 17490,
+          "end": 19758,
+          "words": 404,
+          "label": "조판 6쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "3b03f01bd2c8afbb27a4baea8046e02923e7ff390f872e39414e528db2ca19af",
+      "status": "PENDING",
+      "pages": 7,
+      "ranges": [
+        {
+          "start": 185,
+          "end": 3701,
+          "words": 647,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3703,
+          "end": 7347,
+          "words": 699,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 7349,
+          "end": 9982,
+          "words": 506,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 9984,
+          "end": 13312,
+          "words": 653,
+          "label": "조판 4쪽"
+        },
+        {
+          "start": 13314,
+          "end": 16775,
+          "words": 679,
+          "label": "조판 5쪽"
+        },
+        {
+          "start": 16777,
+          "end": 20278,
+          "words": 689,
+          "label": "조판 6쪽"
+        },
+        {
+          "start": 20280,
+          "end": 23489,
+          "words": 620,
+          "label": "조판 7쪽"
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "1630be2a1f74d65e36d63a0434884cd5a772b2957e21eab89c939536410644c3",
+      "status": "PENDING",
+      "pages": 4,
+      "ranges": [
+        {
+          "start": 143,
+          "end": 3417,
+          "words": 595,
+          "label": "조판 1쪽"
+        },
+        {
+          "start": 3419,
+          "end": 6591,
+          "words": 581,
+          "label": "조판 2쪽"
+        },
+        {
+          "start": 6593,
+          "end": 9970,
+          "words": 617,
+          "label": "조판 3쪽"
+        },
+        {
+          "start": 9972,
+          "end": 11760,
+          "words": 321,
+          "label": "조판 4쪽"
+        }
+      ]
+    }
+  ],
+  "approved": [
+    {
+      "chapter": 2,
+      "page": 1,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-0aaf9fb2-cc64-4851-a27d-46baa0462ba6.png",
+      "start": {
+        "current_time": "2026-11-28 01:20:04 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:25:01 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch2-s1-v1.png",
+      "sizes": [
+        {
+          "file": "ch2-s1-v1-480.webp",
+          "width": 480,
+          "bytes": 52636,
+          "quality": 73
+        },
+        {
+          "file": "ch2-s1-v1-720.webp",
+          "width": 720,
+          "bytes": 99230,
+          "quality": 71
+        }
+      ],
+      "observedGenerationWindowSeconds": 297,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch2-comparison.jpg"
+    },
+    {
+      "chapter": 2,
+      "page": 2,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-f7b15198-d1d4-486c-9b1e-112e618ba1bb.png",
+      "start": {
+        "current_time": "2026-11-28 01:22:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:25:31 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch2-s2-v1.png",
+      "sizes": [
+        {
+          "file": "ch2-s2-v1-480.webp",
+          "width": 480,
+          "bytes": 52830,
+          "quality": 80
+        },
+        {
+          "file": "ch2-s2-v1-720.webp",
+          "width": 720,
+          "bytes": 100266,
+          "quality": 80
+        }
+      ],
+      "observedGenerationWindowSeconds": 177,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch2-comparison.jpg"
+    },
+    {
+      "chapter": 2,
+      "page": 3,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-1d39b78e-d5cc-4bf6-85ad-109608ad8faf.png",
+      "start": {
+        "current_time": "2026-11-28 01:22:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:25:31 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch2-s3-v1.png",
+      "sizes": [
+        {
+          "file": "ch2-s3-v1-480.webp",
+          "width": 480,
+          "bytes": 51438,
+          "quality": 79
+        },
+        {
+          "file": "ch2-s3-v1-720.webp",
+          "width": 720,
+          "bytes": 97310,
+          "quality": 78
+        }
+      ],
+      "observedGenerationWindowSeconds": 177,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch2-comparison.jpg"
+    },
+    {
+      "chapter": 2,
+      "page": 4,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-27d262fd-d7c7-4d35-9563-4e60fea3fb78.png",
+      "start": {
+        "current_time": "2026-11-28 01:22:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:24:56 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch2-s4-v1.png",
+      "sizes": [
+        {
+          "file": "ch2-s4-v1-480.webp",
+          "width": 480,
+          "bytes": 52266,
+          "quality": 73
+        },
+        {
+          "file": "ch2-s4-v1-720.webp",
+          "width": 720,
+          "bytes": 101504,
+          "quality": 69
+        }
+      ],
+      "observedGenerationWindowSeconds": 142,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch2-comparison.jpg"
+    },
+    {
+      "chapter": 2,
+      "page": 5,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-6e83a3e3-5329-4f0b-9ff3-f952801d60e5.png",
+      "start": {
+        "current_time": "2026-11-28 01:22:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:25:31 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch2-s5-v1.png",
+      "sizes": [
+        {
+          "file": "ch2-s5-v1-480.webp",
+          "width": 480,
+          "bytes": 51900,
+          "quality": 79
+        },
+        {
+          "file": "ch2-s5-v1-720.webp",
+          "width": 720,
+          "bytes": 98722,
+          "quality": 78
+        }
+      ],
+      "observedGenerationWindowSeconds": 177,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch2-comparison.jpg"
+    },
+    {
+      "chapter": 2,
+      "page": 6,
+      "source": "D:/cx/generated_images/01a21fbb-2fc5-7780-95e9-4e05007c541f/exec-52c2e623-ef7f-4efa-a9fb-851fe314ed63.png",
+      "start": {
+        "current_time": "2026-11-28 01:22:34 UTC"
+      },
+      "end": {
+        "current_time": "2026-11-28 01:25:31 UTC"
+      },
+      "attempts": 1,
+      "references": [
+        "p17-v2-720.webp",
+        "p18-v2-720.webp"
+      ],
+      "original": "D:\\workspace\\Vocaflow-main-serving\\output\\codex\\scarlet-full\\originals\\ch2-s6-v1.png",
+      "sizes": [
+        {
+          "file": "ch2-s6-v1-480.webp",
+          "width": 480,
+          "bytes": 51814,
+          "quality": 71
+        },
+        {
+          "file": "ch2-s6-v1-720.webp",
+          "width": 720,
+          "bytes": 100152,
+          "quality": 69
+        }
+      ],
+      "observedGenerationWindowSeconds": 177,
+      "timingNote": "Observed tool-call window, includes tool delivery; not an API-reported generation duration.",
+      "review": "AI_REVIEWED",
+      "reviewer": "Codex",
+      "evidence": "output/codex/scarlet-full/ch2-comparison.jpg"
+    }
+  ],
+  "educationEffect": "UNVERIFIED",
+  "next": 3
+}

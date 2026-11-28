@@ -19,7 +19,7 @@ import type {
 import type { CEFRLevel, LibraryText } from '@/types/library';
 import { TextContentProvider, type TextContentData } from './text-content-context';
 import { createHash } from 'node:crypto';
-import { resolveScarletIllustratedPages, SCARLET_BOOK_ID, SCARLET_ILLUSTRATED_CHAPTER } from '@/lib/reader/illustrated-pages';
+import { resolveScarletIllustratedPages, SCARLET_BOOK_ID } from '@/lib/reader/illustrated-pages';
 import { TextLayoutReadFailure } from './layout-read-failure';
 import { ReaderViewerGate } from './reader-viewer-gate';
 import { ReadingOpenMarker } from './reading-open-marker';
@@ -503,7 +503,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       totalPages: 1,
     };
     const paragraphs = buildParagraphsFromContent(content, paragraphOffsets, chapterWords);
-    const illustratedPages = text.library_book_id === SCARLET_BOOK_ID && text.chapter_idx === SCARLET_ILLUSTRATED_CHAPTER
+    const illustratedPages = text.library_book_id === SCARLET_BOOK_ID
       ? resolveScarletIllustratedPages(content, createHash('sha256').update(content, 'utf8').digest('hex'), paragraphs)
       : undefined;
 

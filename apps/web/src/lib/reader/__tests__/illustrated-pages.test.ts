@@ -1,8 +1,11 @@
 // apps/web/src/lib/reader/__tests__/illustrated-pages.test.ts
 import { createHash } from 'node:crypto'
+import { readFileSync, statSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
+import illustratedChapters from '@/lib/reader/scarlet/chapters.json'
 import { illustratedPageHref, illustratedSceneFocusBox, resolveScarletIllustratedPages, sliceIllustratedParagraphs } from '../illustrated-pages'
 
 const { content, paragraph_offsets: offsets } = scarlet
@@ -11,6 +14,29 @@ const chapter = buildParagraphsFromContent(content, offsets)
 const pages = resolveScarletIllustratedPages(content, hash, chapter)
 
 describe('Illustrated reader pages for A Study in Scarlet', () => {
+  it.each(illustratedChapters)('preserves all original text and live assets in reviewed chapter $chapter', (entry) => {
+    const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/scarlet-ch${entry.chapter}.json`), 'utf8'))
+    const sourceHash = createHash('sha256').update(source.content).digest('hex')
+    expect(sourceHash).toBe(entry.sourceHash)
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    const resolved = resolveScarletIllustratedPages(source.content, sourceHash, paragraphs)
+    expect(resolved).toHaveLength(entry.pages.length)
+    const copies = resolved.map((page, i) => {
+      const sentences = sliceIllustratedParagraphs(paragraphs, page).flatMap(p => p.sentences)
+      expect(sentences.find(s => s.id === page.clueSentenceId)?.parts.map(p => p.text).join('')).toContain(entry.pages[i]!.clue)
+      expect(page.sceneFocus).toBeUndefined()
+      for (const [width, budget] of [[480, 52 * 1024], [720, 100 * 1024]]) {
+        const file = resolve(`public${page.imageBase}-${width}.webp`)
+        expect(statSync(file).size).toBeLessThanOrEqual(budget!)
+      }
+      if (i > 0) expect(source.content.slice(entry.pages[i - 1]!.end, entry.pages[i]!.start)).toMatch(/^\s*$/)
+      const copy = sentences.map(s => s.parts.map(p => p.text).join('')).join(' ')
+      expect(copy.replace(/\s+/g, ' ')).toBe(source.content.slice(entry.pages[i]!.start, entry.pages[i]!.end).replace(/\s+/g, ' '))
+      return copy
+    })
+    expect(copies.join(' ').replace(/\s+/g, ' ')).toBe(source.content.slice(entry.pages[0]!.start).replace(/\s+/g, ' '))
+    expect(resolveScarletIllustratedPages(source.content, 'changed-source', paragraphs)).toEqual([])
+  })
   it('offers a test-tube cue only on the matching Scarlet 16 artwork', () => {
     expect(pages.filter(page => page.sceneFocus).map(page => [page.number, page.imageBase])).toEqual([[16, '/reading-illustrations/scarlet/p16-v2']])
     expect(illustratedSceneFocusBox(pages[0]!, 576, 690)).toBeNull()

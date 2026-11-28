@@ -36,6 +36,7 @@ import { TextContentProvider, type TextContentData } from '@/app/(main)/text/[id
 import { ToastProvider } from '@/components/ui/Toast'
 import { annotateSupport, buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
 import scarlet from '@/lib/reader/__fixtures__/scarlet-ch1.json'
+import scarletTwo from '@/lib/reader/__fixtures__/scarlet-ch2.json'
 import { resolveScarletIllustratedPages, SCARLET_BOOK_ID } from '@/lib/reader/illustrated-pages'
 import { collectLookupSurfaces } from '../ReaderWordPicker'
 import type { Word } from '@/types/library'
@@ -87,6 +88,20 @@ describe('Reader 페이지 — 키보드 낱말 고르기 배선', () => {
 })
 
 describe('Reader workspace — illustrated pages', () => {
+  it('keeps chapter two scene navigation on its own text instead of returning to chapter one', () => {
+    const paragraphs = buildParagraphsFromContent(scarletTwo.content, scarletTwo.paragraph_offsets)
+    const illustratedPages = resolveScarletIllustratedPages(scarletTwo.content, scarletTwo.content_hash, paragraphs)
+    try {
+      location.query = 'mode=read&illustration=1'
+      const html = render(paragraphs, { textId: 'T2', libraryBookId: SCARLET_BOOK_ID, chapterIdx: 2, illustratedPages,
+        chapters: [{ textId: 'T1', chapterIdx: 1, chapterTitle: 'Opening', status: 'not_started' }, { textId: 'T2', chapterIdx: 2, chapterTitle: 'Deduction', status: 'not_started' }] })
+      expect(html).toContain('/text/T2?mode=read&amp;illustration=2')
+      expect(html).toContain('ch2-s1-v1-720.webp')
+      expect(html).not.toContain('/text/T1?mode=read&amp;illustration=2')
+      expect(html).not.toContain('data-illustration-motion')
+      expect(db.writes).toEqual([])
+    } finally { location.query = 'mode=read' }
+  })
   it('ordinary illustrated books consume reviewed motion metadata through the same renderer', () => {
     const html = render([{ id: 0, sentences: [{ id: 88, parts: [{ text: 'The waves moved across the sea.' }] }] }], {
       illustrations: [{ idx: 0, url: '/reader-fixture/sea.webp', alt: 'Sea illustration', motion: TREASURE_SEA_MOTION }],

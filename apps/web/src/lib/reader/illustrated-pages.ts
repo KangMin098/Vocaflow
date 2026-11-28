@@ -1,6 +1,7 @@
 // apps/web/src/lib/reader/illustrated-pages.ts
 import type { TextParagraph } from '@/app/(main)/text/[id]/text-content-helpers'
 import { locateReaderSentences } from './sentence-spans'
+import scarletChapters from './scarlet/chapters.json'
 
 export const SCARLET_BOOK_ID = 'b7706416-107f-4758-9402-f90603c7310c'
 export const SCARLET_ILLUSTRATED_CHAPTER = 1
@@ -49,9 +50,14 @@ export function illustratedPageHref(textId: string, number?: number, mode: 'read
 }
 
 export function resolveScarletIllustratedPages(content: string, sourceHash: string, paragraphs: TextParagraph[]): IllustratedPage[] {
-  if (sourceHash !== SCARLET_SOURCE_HASH) return []
+  const opening = sourceHash === SCARLET_SOURCE_HASH
+  const chapter = scarletChapters.find((entry) => entry.sourceHash === sourceHash)
+  if (!opening && !chapter) return []
+  const definitions = opening
+    ? SCARLET_PAGES.map((page) => ({ ...page, imageBase: `/reading-illustrations/scarlet/p${page.number}-v2` }))
+    : chapter!.pages
   const spans = locateReaderSentences(content, paragraphs)
-  return SCARLET_PAGES.flatMap(({ number, start, end, alt, imagePosition, clue }) => {
+  return definitions.flatMap(({ number, start, end, alt, imagePosition, clue, imageBase }) => {
     const first = spans.find((span) => span.start <= start && span.end > start)
     const last = spans.find((span) => span.start < end && span.end >= end)
     const clueMatches = spans.filter((span) => {
@@ -62,10 +68,10 @@ export function resolveScarletIllustratedPages(content: string, sourceHash: stri
     const page: IllustratedPage = {
       number,
       alt,
-      imageBase: `/reading-illustrations/scarlet/p${number}-v2`,
+      imageBase,
       imagePosition,
       // Reviewed against p16-v2: Holmes's test-tube, not his face or the ceiling lamp.
-      ...(number === 16 ? { sceneFocus: { x: 0.412, y: 0.335, radiusX: 0.075, radiusY: 0.06, positionY: 0.33 } } : {}),
+      ...(opening && number === 16 ? { sceneFocus: { x: 0.412, y: 0.335, radiusX: 0.075, radiusY: 0.06, positionY: 0.33 } } : {}),
       clueSentenceId: clueMatches[0]!.id,
       firstSentence: { id: first.id, offset: start - first.start },
       lastSentence: { id: last.id, offset: end - last.start },

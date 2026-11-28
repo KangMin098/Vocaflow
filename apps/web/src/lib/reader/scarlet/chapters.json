@@ -1,0 +1,70 @@
+[
+  {
+    "chapter": 2,
+    "sourceHash": "4cd476cd62944cf822e005303d62d83642a7fa10a8fd981fb6b4e80a67970a2b",
+    "basis": "typeset",
+    "castVersion": 1,
+    "pages": [
+      {
+        "number": 1,
+        "title": "베이커가의 새 방",
+        "start": 227,
+        "end": 4233,
+        "alt": "베이커가의 새 거실에서 홈스가 섬세한 실험 기구를 다루고 왓슨이 짐을 풀며 지켜본다.",
+        "clue": "manipulating his fragile philosophical instruments",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch2-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "설명되지 않는 목록",
+        "start": 4235,
+        "end": 7870,
+        "alt": "왓슨이 홈스의 능력을 적은 종이를 벽난로 불에 던지고 홈스가 곁에서 바라본다.",
+        "clue": "I threw it into the fire in despair",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch2-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "저녁의 바이올린",
+        "start": 7872,
+        "end": 10983,
+        "alt": "저녁 거실에서 홈스가 눈을 감고 무릎에 놓인 바이올린을 켜고 왓슨이 듣는다.",
+        "clue": "the fiddle which was thrown across his knee",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch2-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "그 글을 쓴 사람",
+        "start": 10985,
+        "end": 14170,
+        "alt": "아침 식탁에서 왓슨이 달걀 숟가락으로 잡지를 가리키고 홈스가 침착하게 답한다.",
+        "clue": "pointing at it with my egg spoon",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch2-s4-v1"
+      },
+      {
+        "number": 5,
+        "title": "탐정의 설명",
+        "start": 14172,
+        "end": 17549,
+        "alt": "홈스가 자리에서 일어나 파이프에 불을 붙이고 왓슨이 설명을 듣는다.",
+        "clue": "Sherlock Holmes rose and lit his pipe",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch2-s5-v1"
+      },
+      {
+        "number": 6,
+        "title": "푸른 봉투를 든 남자",
+        "start": 17551,
+        "end": 20069,
+        "alt": "창가의 왓슨과 홈스가 길 건너에서 푸른 봉투를 들고 집을 찾는 남자를 살핀다.",
+        "clue": "He had a large blue envelope in his hand",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch2-s6-v1"
+      }
+    ]
+  }
+]
