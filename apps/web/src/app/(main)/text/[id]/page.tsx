@@ -25,7 +25,7 @@ import { Pagination } from '@/components/workspace/Pagination'
 import { ReadingUniverse } from '@/components/workspace/ReadingUniverse'
 import { RecallCard } from '@/components/workspace/RecallCard'
 import { ShadowReadAlong } from '@/components/workspace/ShadowReadAlong'
-import { IllustratedBookNav, IllustratedBookPlayerNav, IllustratedBookSpread } from '@/components/library/reader/IllustratedBookSpread'
+import { IllustratedBookNav, IllustratedBookPlayerNav, IllustratedBookSpread, prepareIllustratedPageTurn } from '@/components/library/reader/IllustratedBookSpread'
 import { scrollReaderSentence } from '@/lib/reader/scroll-sentence'
 import { SupportGloss } from '@/components/workspace/SupportGloss'
 import { WordLookupPopover, type WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
@@ -515,6 +515,7 @@ export default function WorkspacePage({ params }: PageProps) {
     window.setTimeout(() => {
       if (illustratedPlaybackHandoff === handoff) illustratedPlaybackHandoff = null
     }, 20000)
+    prepareIllustratedPageTurn(target.textId, target.number, 'next')
     router.push(sceneHref(target), { scroll: false })
   }
   const handleBrowserQueueEnd = useCallback(() => queueEndRef.current('browser'), [])
@@ -739,6 +740,7 @@ export default function WorkspacePage({ params }: PageProps) {
       role={isViewportFullscreen ? 'dialog' : undefined}
       aria-modal={isViewportFullscreen ? true : undefined}
       aria-label={isViewportFullscreen ? '본문 전체 화면' : undefined}
+      data-reader-workspace
       data-reader-fullscreen={isFullscreen ? '' : undefined}
       className={isFullscreen
         ? 'fixed inset-0 z-[65] flex min-w-0 flex-col overflow-hidden bg-[var(--reading-bg)] [--sidebar-w:0px] [--tabbar-h:0px]'
@@ -790,6 +792,7 @@ export default function WorkspacePage({ params }: PageProps) {
 
         {illustratedPage ? (
           <IllustratedBookSpread
+            textId={ctx.textId}
             page={illustratedPage}
             fullscreen={isFullscreen}
             sceneMotionOff={sceneMotionOff}
@@ -823,7 +826,7 @@ export default function WorkspacePage({ params }: PageProps) {
         )}
 
         {/* Chapter Footer — 실 단어 수 + 격려 (Empathetic Feedback + Implicit Progress) */}
-        {!(isFullscreen && illustratedPage) && <footer
+        {!illustratedPage && <footer
           className={`mx-auto max-w-[680px] px-6 pb-16 pt-8 text-center md:px-8 ${
             isFocusMode ? 'opacity-30' : 'opacity-100'
           } transition-opacity duration-[var(--dur-slower)]`}
@@ -840,6 +843,7 @@ export default function WorkspacePage({ params }: PageProps) {
             오늘도 좋은 페이스예요 · 잠깐 쉬어도 좋아요
           </p>
         </footer>}
+        {illustratedPage && !isFullscreen && <div aria-hidden className="h-[var(--illustrated-player-height,100px)]" />}
       </div>
 
 
@@ -887,16 +891,22 @@ export default function WorkspacePage({ params }: PageProps) {
               position={sceneNav.position} count={ctx.illustratedPages?.length ?? 0}
               previous={sceneNav.previous ? sceneHref(sceneNav.previous) : undefined}
               next={sceneNav.next ? sceneHref(sceneNav.next) : undefined}
-              onScene={prepareManualNavigation} onChapter={textId => {
+              onScene={direction => {
+                prepareManualNavigation()
+                const target = direction === 'previous' ? sceneNav.previous : sceneNav.next
+                if (target) prepareIllustratedPageTurn(target.textId, target.number, direction)
+              }} onChapter={textId => {
                 if (!textId || textId === ctx.textId) return
                 prepareManualNavigation()
+                const chapter = chapterChoices.find(item => item.textId === textId)
+                if (chapter && ctx.chapterIdx != null) prepareIllustratedPageTurn(textId, undefined, chapter.chapterIdx < ctx.chapterIdx ? 'previous' : 'next')
                 router.push(illustratedPageHref(textId, undefined, readingMode, { fullscreen: isFullscreen, sceneMotionOff }), { scroll: false })
               }} />
           ) : undefined}
         />
       )}
 
-      {!(isFullscreen && illustratedPage) && <FloatingSparkle
+      {!illustratedPage && <FloatingSparkle
         message={recommendation.label}
         ctaLabel="시작하기"
         ctaHref={recommendationHref}

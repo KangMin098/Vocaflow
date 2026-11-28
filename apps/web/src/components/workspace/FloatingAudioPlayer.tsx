@@ -19,6 +19,7 @@
 'use client'
 
 import {
+  ChevronDown,
   ChevronsLeft,
   ChevronsRight,
   ExternalLink,
@@ -144,6 +145,7 @@ export function FloatingAudioPlayer({
     <div
       role="region"
       aria-label="오디오 플레이어"
+      data-reader-audio-player
       // bottom = 하단 탭 높이(모바일). z-70 이라 탭을 덮을 수는 있지만, 글래스 배경이라
       // 탭이 비쳐 보이면서 탭 자리를 먹는다 — 앱 프레임을 페이지가 조용히 가리는 셈이다.
       // 그 위에 얹는다. md 이상은 `--tabbar-h: 0px` 라 종전대로 가장자리 flush.
@@ -163,10 +165,14 @@ export function FloatingAudioPlayer({
       }}
     >
       {/* 하단 고정 바 — 가장자리 flush · 상단 hairline + 위로 향한 soft shadow · 콘텐츠는 중앙 정렬 · 최소 높이 */}
-      <div className={`mx-auto flex w-full flex-col gap-1 px-3 pt-1 pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:px-5 sm:pt-2 ${navigation ? 'max-w-[1120px]' : 'max-w-[920px]'}`}>
-        {navigation && <div data-player-navigation className="border-b border-[color-mix(in_srgb,var(--bd)_55%,transparent)] pb-1">{navigation}</div>}
+      <div className={`mx-auto flex w-full flex-col px-3 pb-[max(0.25rem,env(safe-area-inset-bottom))] sm:px-5 ${navigation ? 'max-w-[1120px] gap-0.5 pt-0.5' : 'max-w-[920px] gap-1 pt-1 sm:pt-2'}`}>
+        {navigation && <div data-player-navigation className="flex min-w-0 items-center gap-1 border-b border-[color-mix(in_srgb,var(--bd)_55%,transparent)] sm:gap-3">
+          <div className="min-w-0 flex-1">{navigation}</div>
+          {hasVoice && <CompactSelect ariaLabel="듣기 소스" value={source} onChange={onSourceChange} options={SOURCE_OPTIONS}
+            icon={source === 'librivox' ? <Mic size={14} aria-hidden /> : <Volume2 size={14} aria-hidden />} />}
+        </div>}
         {/* 소스 토글 (보이스 연결된 챕터만) */}
-        {hasVoice && (
+        {hasVoice && !navigation && (
           <SourceToggleRow source={source} onSourceChange={onSourceChange} onClose={dismissible ? onClose : undefined} />
         )}
 
@@ -177,7 +183,7 @@ export function FloatingAudioPlayer({
 
         {/* 브라우저 음성 body */}
         <div className={source === 'browser' || !hasVoice ? '' : 'hidden'}>
-          <BrowserBody sentences={sentences} onClose={onClose} hideClose={hasVoice || !dismissible} onQueueEnd={onBrowserQueueEnd} />
+          <BrowserBody sentences={sentences} onClose={onClose} hideClose={hasVoice || !dismissible} onQueueEnd={onBrowserQueueEnd} compact={Boolean(navigation)} />
         </div>
 
         {/* 원어민 보이스 body */}
@@ -197,6 +203,30 @@ export function FloatingAudioPlayer({
         )}
       </div>
     </div>
+  )
+}
+
+const SOURCE_OPTIONS = [
+  { key: 'browser', label: '브라우저 음성', icon: <Volume2 size={11} aria-hidden /> },
+  { key: 'librivox', label: '원어민 성우', icon: <Mic size={11} aria-hidden /> },
+] satisfies { key: AudioSource; label: string; icon: ReactNode }[]
+
+function CompactSelect<T extends string>({ ariaLabel, value, options, onChange, icon }: {
+  ariaLabel: string
+  value: T
+  options: readonly { key: T; label: string }[]
+  onChange: (value: T) => void
+  icon?: ReactNode
+}) {
+  return (
+    <label className="relative flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-[var(--r-md)] px-1.5 text-xs font-semibold text-[var(--t1)] focus-within:ring-2 focus-within:ring-[var(--p)]">
+      {icon}
+      <span aria-hidden className={icon ? 'hidden sm:inline' : 'whitespace-nowrap'}>{options.find(option => option.key === value)?.label}</span>
+      <ChevronDown aria-hidden size={12} />
+      <select aria-label={ariaLabel} value={value} onChange={event => onChange(event.target.value as T)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+        {options.map(option => <option key={option.key} value={option.key}>{option.label}</option>)}
+      </select>
+    </label>
   )
 }
 
@@ -262,10 +292,7 @@ function SourceToggleRow({
       size="sm"
       value={source}
       onChange={onSourceChange}
-      options={[
-        { key: 'browser', label: '브라우저 음성', icon: <Volume2 size={11} aria-hidden /> },
-        { key: 'librivox', label: '원어민 성우', icon: <Mic size={11} aria-hidden /> },
-      ]}
+      options={SOURCE_OPTIONS}
     />
   )
   return (
@@ -295,11 +322,13 @@ function BrowserBody({
   onClose,
   hideClose,
   onQueueEnd,
+  compact,
 }: {
   sentences: SentenceItem[]
   onClose: () => void
   hideClose: boolean
   onQueueEnd?: () => void
+  compact: boolean
 }) {
   const tts = useTTS()
   const { state, mode } = { state: tts.state.state, mode: tts.state.mode }
@@ -367,15 +396,18 @@ function BrowserBody({
       )}
 
       {/* ── 단일 컨트롤 행 (최소 높이) ── */}
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        {/* 모드 (compact) */}
-        <Segmented<PlayMode>
-          ariaLabel="듣기 모드"
-          size="sm"
-          value={mode}
-          onChange={(m) => tts.setMode(m)}
-          options={MODE_OPTIONS.map((o) => ({ key: o.mode, label: o.label, tooltip: onQueueEnd && o.mode === 'all' ? '다음 장면까지 이어 듣기' : o.tooltip }))}
-        />
+      <div className={`flex flex-wrap items-center gap-y-1 ${compact ? 'min-h-11 gap-x-1 sm:gap-x-2' : 'gap-x-2'}`}>
+        {compact && <div className="sm:hidden"><CompactSelect ariaLabel="듣기 모드" value={mode} onChange={value => tts.setMode(value)}
+          options={MODE_OPTIONS.map(option => ({ key: option.mode, label: option.label }))} /></div>}
+        <div className={compact ? 'hidden sm:block' : undefined}>
+          <Segmented<PlayMode>
+            ariaLabel="듣기 모드"
+            size="sm"
+            value={mode}
+            onChange={(m) => tts.setMode(m)}
+            options={MODE_OPTIONS.map((o) => ({ key: o.mode, label: o.label, tooltip: onQueueEnd && o.mode === 'all' ? '다음 장면까지 이어 듣기' : o.tooltip }))}
+          />
+        </div>
 
         {/* 트랜스포트 — 문장 단위 (단락은 모드로, 정지는 닫기/일시정지로) */}
         {isStepActive ? (

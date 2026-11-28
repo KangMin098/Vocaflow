@@ -12,6 +12,17 @@ import type { ChapterNavItem } from '@/app/(main)/text/[id]/text-content-context
 
 const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:text-[var(--p)]'
 
+type PageTurnDirection = 'previous' | 'next'
+let pendingPageTurn: { textId: string; number?: number; direction: PageTurnDirection } | null = null
+
+export function prepareIllustratedPageTurn(textId: string, number: number | undefined, direction: PageTurnDirection) {
+  const request = { textId, number, direction }
+  pendingPageTurn = request
+  window.setTimeout(() => {
+    if (pendingPageTurn === request) pendingPageTurn = null
+  }, 5000)
+}
+
 export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect, compact = false }: {
   textId: string
   pages: IllustratedPage[]
@@ -53,7 +64,7 @@ export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count
   previous?: string
   next?: string
   onChapter: (textId: string) => void
-  onScene: () => void
+  onScene: (direction: PageTurnDirection) => void
 }) {
   return (
     <nav aria-label="장과 장면 이동" className="grid min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3">
@@ -61,7 +72,7 @@ export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count
         const className = `inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[var(--r-md)] px-2 text-xs font-semibold text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] sm:px-3 ${index === 0 ? 'col-start-1 row-start-1 justify-self-start' : 'col-start-3 row-start-1 flex-row-reverse justify-self-end'}`
         return href ? (
           <Link key={label} href={href} scroll={false} prefetch={false} onClick={event => {
-            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onScene()
+            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onScene(index === 0 ? 'previous' : 'next')
           }} className={`${className} bg-[var(--bg2)] hover:text-[var(--p)]`}>
             <Icon size={16} aria-hidden /><span className="break-keep">{label}</span>
           </Link>
@@ -86,29 +97,30 @@ export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count
   )
 }
 
-function SceneFocus({ page, motionOff, fit, imageRef }: { page: IllustratedPage; motionOff: boolean; fit: 'cover' | 'contain'; imageRef: React.RefObject<HTMLImageElement> }) {
+function SceneFocus({ page, motionOff, imageRef }: { page: IllustratedPage; motionOff: boolean; imageRef: React.RefObject<HTMLImageElement> }) {
   const root = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<ReturnType<typeof illustratedSceneFocusBox>>(null)
   useEffect(() => {
     const element = root.current
     if (!element) return
-    const measure = () => setBox(illustratedSceneFocusBox(page, element.clientWidth, element.clientHeight, fit))
+    const measure = () => setBox(illustratedSceneFocusBox(page, element.clientWidth, element.clientHeight, 'contain'))
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(element)
     return () => {
       observer.disconnect()
     }
-  }, [page, fit])
+  }, [page])
   return (
     <div ref={root} className="pointer-events-none absolute inset-0" data-scene-focus>
-      <IllustrationMotion imageRef={imageRef} spec={SCARLET_LAB_MOTION} fit={fit} position={fit === 'contain' ? 'center' : page.imagePosition} motionOff={motionOff}
+      <IllustrationMotion imageRef={imageRef} spec={SCARLET_LAB_MOTION} fit="contain" position="center" motionOff={motionOff}
         stillCue={box && <span aria-hidden="true" data-scene-cue style={box} className={styles.cue}><span className={styles.halo} /><span className={styles.glass} /></span>} />
     </div>
   )
 }
 
-export function IllustratedBookSpread({ page, children, fullscreen = false, onFindScene, sceneMotionOff = false }: {
+export function IllustratedBookSpread({ textId, page, children, fullscreen = false, onFindScene, sceneMotionOff = false }: {
+  textId: string
   page: IllustratedPage
   children: ReactNode
   fullscreen?: boolean
@@ -116,19 +128,77 @@ export function IllustratedBookSpread({ page, children, fullscreen = false, onFi
   sceneMotionOff?: boolean
 }) {
   const imageRef = useRef<HTMLImageElement>(null)
+  const paintingRef = useRef<HTMLDivElement>(null)
+  const spreadRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const request = pendingPageTurn
+    const painting = paintingRef.current
+    const image = imageRef.current
+    if (!request || request.textId !== textId || (request.number !== undefined && request.number !== page.number)) return
+    if (!painting || !image || sceneMotionOff) {
+      pendingPageTurn = null
+      return
+    }
+    let frame = 0
+    const turn = () => {
+      frame = requestAnimationFrame(() => {
+        if (pendingPageTurn !== request) return
+        pendingPageTurn = null
+        painting.dataset.pageTurn = request.direction
+      })
+    }
+    const clear = (event: AnimationEvent) => {
+      if (event.target === painting && !event.pseudoElement) delete painting.dataset.pageTurn
+    }
+    painting.addEventListener('animationend', clear)
+    if (image.complete && image.naturalWidth) turn()
+    else image.addEventListener('load', turn, { once: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      image.removeEventListener('load', turn)
+      painting.removeEventListener('animationend', clear)
+      delete painting.dataset.pageTurn
+    }
+  }, [page.number, sceneMotionOff, textId])
+  useEffect(() => {
+    const spread = spreadRef.current
+    if (fullscreen || !spread) return
+    const workspace = spread.closest<HTMLElement>('[data-reader-workspace]')
+    const player = workspace?.querySelector<HTMLElement>('[data-reader-audio-player]')
+    const header = workspace?.querySelector('header')
+    const measure = () => {
+      const top = spread.getBoundingClientRect().top + window.scrollY
+      const playerHeight = player?.offsetHeight ?? 0
+      const dockInset = player ? Number.parseFloat(getComputedStyle(player).bottom) || 0 : 0
+      const height = window.innerHeight - top - playerHeight - dockInset - 8
+      spread.style.setProperty('--spread-available-height', `${height}px`)
+      workspace?.style.setProperty('--illustrated-player-height', `${playerHeight}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    if (header) observer.observe(header)
+    if (player) observer.observe(player)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      workspace?.style.removeProperty('--illustrated-player-height')
+    }
+  }, [fullscreen])
   return (
-    <div data-illustrated-book className={fullscreen ? `${styles.fullscreen} min-h-0 min-w-0 flex-1 p-2 lg:px-4` : 'mx-auto max-w-[1200px] px-4 pb-8 md:px-6'}>
+    <div ref={spreadRef} data-illustrated-book className={fullscreen ? `${styles.fullscreen} min-h-0 min-w-0 flex-1 p-2 lg:px-4` : `${styles.regular} mx-auto max-w-[1200px] px-4 md:px-6`}>
       <div className={`${styles.spread} mx-auto grid w-full max-w-[1200px] overflow-hidden rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--t1)_14%,transparent)] bg-[var(--reading-bg)] ${
-        fullscreen ? 'h-full grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] shadow-[var(--sh-sm)]' : 'lg:grid-cols-2 lg:h-[clamp(480px,calc(100dvh-220px),900px)]'
+        fullscreen ? 'h-full grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] shadow-[var(--sh-sm)]' : ''
       }`}>
-        <figure className={`relative m-0 overflow-hidden bg-[var(--bg2)] ${fullscreen ? 'min-h-0' : 'aspect-[2/3] lg:aspect-auto lg:min-h-0'}`}>
-          {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={imageRef} src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
-            sizes={fullscreen ? '(min-width: 1280px) 545px, (min-width: 1024px) 45vw, 50vw' : '(min-width: 1200px) 576px, (min-width: 1024px) calc(50vw - 24px), calc(100vw - 32px)'}
-            alt={page.alt} width={480} height={720} style={{ objectPosition: fullscreen ? 'center' : page.imagePosition }}
-            className={`absolute inset-0 size-full ${fullscreen ? 'object-contain' : 'object-cover'}`} />
-          {page.sceneFocus && <SceneFocus key={page.imageBase} imageRef={imageRef} page={page} motionOff={sceneMotionOff} fit={fullscreen ? 'contain' : 'cover'} />}
+        <figure className={`${styles.figure} relative m-0 overflow-hidden bg-[var(--bg2)] ${fullscreen ? 'min-h-0' : 'aspect-[2/3] lg:aspect-auto lg:min-h-0'}`}>
+          <div key={page.imageBase} ref={paintingRef} className={`${styles.painting} absolute inset-0`}>
+            {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img ref={imageRef} src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
+              sizes={fullscreen ? '(min-width: 1280px) 545px, (min-width: 1024px) 45vw, 50vw' : '(min-width: 1024px) min(50vw, calc(66.67dvh - 100px), 576px), calc(100vw - 32px)'}
+              alt={page.alt} width={480} height={720} className="absolute inset-0 size-full object-contain" />
+            {page.sceneFocus && <SceneFocus imageRef={imageRef} page={page} motionOff={sceneMotionOff} />}
+          </div>
         </figure>
         <div key={page.number} role="region" aria-label="삽화 본문" tabIndex={0} data-reader-text-scroll data-illustration={page.number}
           className={`min-h-0 min-w-0 overscroll-y-contain border-[color-mix(in_srgb,var(--t1)_14%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] ${fullscreen ? 'overflow-y-auto border-l shadow-[inset_10px_0_20px_-20px_rgba(0,0,0,0.4)]' : 'border-t lg:overflow-y-auto lg:border-l lg:border-t-0'}`}>
