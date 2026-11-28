@@ -736,5 +736,53 @@
         "imageBase": "/reading-illustrations/scarlet/ch13-s7-v1"
       }
     ]
+  },
+  {
+    "chapter": 14,
+    "sourceHash": "1630be2a1f74d65e36d63a0434884cd5a772b2957e21eab89c939536410644c3",
+    "basis": "typeset",
+    "castVersion": 21,
+    "pages": [
+      {
+        "number": 1,
+        "title": "결과에서 거꾸로",
+        "start": 143,
+        "end": 3417,
+        "clue": "the grand thing is to be able to reason backwards",
+        "alt": "홈스가 손짓으로 거꾸로 추리하는 방식을 설명하고 왓슨이 의문을 담아 귀를 기울인다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch14-s1-v1"
+      },
+      {
+        "number": 2,
+        "title": "진흙에 남은 두 보폭",
+        "start": 3419,
+        "end": 6591,
+        "clue": "the track of the two men who had first passed through the garden",
+        "alt": "회상 속 홈스가 진흙길의 서로 다른 발자국을 살피고 왓슨이 지켜본다. 3장의 검수된 같은 사건 그림을 재사용했다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch14-s2-v1"
+      },
+      {
+        "number": 3,
+        "title": "건네받은 신문",
+        "start": 6593,
+        "end": 9970,
+        "clue": "handing a paper over to me",
+        "alt": "홈스가 신문 한 부분을 가리키며 왓슨에게 건넨다. 기사 내용은 그림에 문자로 그리지 않았다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch14-s3-v1"
+      },
+      {
+        "number": 4,
+        "title": "왓슨의 기록과 홈스의 웃음",
+        "start": 9972,
+        "end": 11760,
+        "clue": "I have all the facts in my journal",
+        "alt": "왓슨이 빈 일지 위에 펜을 들고 진실을 기록할 뜻을 밝히자 홈스가 웃는다.",
+        "imagePosition": "center",
+        "imageBase": "/reading-illustrations/scarlet/ch14-s4-v1"
+      }
+    ]
   }
 ]
