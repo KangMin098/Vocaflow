@@ -4,21 +4,88 @@ import { readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildParagraphsFromContent } from '@/app/(main)/text/[id]/text-content-helpers'
-import { resolveReviewedBookIllustrations } from '../reviewed-book-illustrations'
-import { sliceIllustratedParagraphs } from '../illustrated-pages'
+import { resolveReviewedBookIllustrations, reviewedIllustratedChapterEdges, reviewedIllustrationStyles } from '../reviewed-book-illustrations'
+import { illustratedSceneNavigation, sliceIllustratedParagraphs } from '../illustrated-pages'
 import cranford from '../books/cranford.json'
 import twenty from '../books/twenty-years-after.json'
 import blueCastle from '../books/the-blue-castle.json'
 import pride from '../books/pride-and-prejudice.json'
 import anne from '../books/anne-of-green-gables.json'
+import callOfTheWild from '../books/the-call-of-the-wild.json'
+import christmasCarol from '../books/a-christmas-carol.json'
+import peterAndWendy from '../books/peter-and-wendy-film-2023.json'
+import tomSawyer from '../books/the-adventures-of-tom-sawyer.json'
+import tomSawyerFilm from '../books/the-adventures-of-tom-sawyer-film-2014.json'
+import greatExpectations from '../books/great-expectations.json'
+import huckleberryFinn from '../books/the-adventures-of-huckleberry-finn.json'
+import odyssey from '../books/the-odyssey.json'
+import treasureIsland from '../books/treasure-island.json'
+import lostIllusions from '../books/lost-illusions-film-2021.json'
+import greatExpectationsFilm from '../books/great-expectations-film-2016.json'
+import huckleberryFinnFilm from '../books/the-adventures-of-huckleberry-finn-film-2012.json'
+import odysseyFilm from '../books/the-odyssey-film-2026.json'
+import prideFilm from '../books/pride-and-prejudice-film-2019.json'
+import twentyFilm from '../books/twenty-years-after-film-1989.json'
 
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
-const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }, { slug: 'anne-of-green-gables', book: anne }]
+const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }, { slug: 'anne-of-green-gables', book: anne }, { slug: 'the-call-of-the-wild', book: callOfTheWild }, { slug: 'a-christmas-carol', book: christmasCarol }, { slug: 'peter-and-wendy-film-2023', book: peterAndWendy }, { slug: 'great-expectations', book: greatExpectations }, { slug: 'the-adventures-of-huckleberry-finn', book: huckleberryFinn }, { slug: 'the-odyssey', book: odyssey }, { slug: 'treasure-island', book: treasureIsland }, { slug: 'lost-illusions-film-2021', book: lostIllusions }]
 
 // The restored 1894 edition has standalone captions from its original plates between reviewed ranges.
 const legacyCaption = /\[Illustration(?:\s*:[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*)?\]/gi
 
+describe('reviewed illustration styles', () => {
+  for (const [slug, film] of [['pride-and-prejudice', prideFilm], ['twenty-years-after', twentyFilm], ['great-expectations', greatExpectationsFilm], ['the-adventures-of-huckleberry-finn', huckleberryFinnFilm], ['the-odyssey', odysseyFilm]] as const) {
+    for (const chapter of film.chapters) {
+      it(`${slug} film chapter ${chapter.chapter}: resolves its exact source and both widths`, () => {
+        const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch${chapter.chapter}.json`), 'utf8'))
+        expect(createHash('sha256').update(source.content, 'utf8').digest('hex')).toBe(chapter.sourceHash)
+        const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+        const pages = resolveReviewedBookIllustrations(film.bookId, chapter.chapter, source.content, chapter.sourceHash, paragraphs, 'film')
+        expect(pages.map(page => page.imageBase)).toEqual(chapter.pages.map(page => page.imageBase))
+        for (const page of pages) for (const width of [480, 720]) {
+          expect(readFileSync(resolve(`public${page.imageBase}-${width}.webp`)).toString('ascii', 0, 4)).toBe('RIFF')
+        }
+      })
+    }
+  }
+  it('shows text without borrowing basic art when a film chapter is unavailable', () => {
+    expect(reviewedIllustratedChapterEdges(pride.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 33 }))
+    expect(reviewedIllustratedChapterEdges(pride.bookId)).toContainEqual(expect.objectContaining({ chapterIdx: 33 }))
+  })
+
+  it('uses only the selected edition for the current chapter and next-scene edges', () => {
+    const source = JSON.parse(readFileSync(resolve('src/lib/reader/__fixtures__/illustrated-books/the-adventures-of-tom-sawyer-ch1.json'), 'utf8'))
+    const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+    const hash = createHash('sha256').update(source.content, 'utf8').digest('hex')
+    const args = [tomSawyer.bookId, 1, source.content, hash, paragraphs] as const
+    const base = resolveReviewedBookIllustrations(...args)
+    const film = resolveReviewedBookIllustrations(...args, 'film')
+    expect(base.map(page => page.imageBase)).toEqual(tomSawyer.chapters[0]!.pages.map(page => page.imageBase))
+    expect(film.map(page => page.imageBase)).toEqual(tomSawyerFilm.chapters[0]!.pages.map(page => page.imageBase))
+    expect(reviewedIllustrationStyles(tomSawyer.bookId)).toEqual([
+      { style: 'base', chapters: 21, pages: 78 }, { style: 'film', chapters: 35, pages: 123 },
+    ])
+    expect(reviewedIllustratedChapterEdges(tomSawyer.bookId)).toHaveLength(21)
+    expect(reviewedIllustratedChapterEdges(tomSawyer.bookId, 'film')).toHaveLength(35)
+    expect(resolveReviewedBookIllustrations(tomSawyer.bookId, 1, source.content, '0'.repeat(64), paragraphs, 'film')).toEqual([])
+    expect(reviewedIllustrationStyles(anne.bookId)).toBeNull()
+  })
+})
+
 describe('reviewed illustrations bind only the accepted book, chapter and source version', () => {
+  it('continues from the last Call of the Wild page into the next illustrated chapter', () => {
+    const edges = reviewedIllustratedChapterEdges(callOfTheWild.bookId)
+    expect(edges.map(edge => edge.chapterIdx)).toEqual([1, 2, 3, 4, 5, 6, 7])
+    for (const chapter of callOfTheWild.chapters.slice(0, -1)) {
+      const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/the-call-of-the-wild-ch${chapter.chapter}.json`), 'utf8'))
+      const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
+      const pages = resolveReviewedBookIllustrations(callOfTheWild.bookId, chapter.chapter, source.content, chapter.sourceHash, paragraphs)
+      const navigation = illustratedSceneNavigation(`text-${chapter.chapter}`, chapter.chapter,
+        callOfTheWild.chapters.map(item => ({ textId: `text-${item.chapter}`, chapterIdx: item.chapter })),
+        edges, pages, pages.at(-1)!.number)
+      expect(navigation.next).toEqual({ textId: `text-${chapter.chapter + 1}`, number: 1 })
+    }
+  })
   for (const { slug, book } of cases) for (const definition of book.chapters) {
     it(`${slug} chapter ${definition.chapter}: preserves source and live sentence IDs with both image variants`, () => {
       const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch${definition.chapter}.json`), 'utf8'))

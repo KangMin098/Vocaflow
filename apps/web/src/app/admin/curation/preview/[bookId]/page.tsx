@@ -10,6 +10,10 @@ import {
   ChapterWordSetsAdminSection,
   type AdminChapterSetRow,
 } from '@/components/admin/curation/ChapterWordSetsAdminSection'
+import type { Json } from '@vocaflow/types'
+import { reviewedIllustrationStyles } from '@/lib/reader/reviewed-book-illustrations'
+import { illustrationStyle } from '@/lib/reader/illustration-preference'
+import { BookIllustrationStyle } from '@/components/admin/curation/BookIllustrationStyle'
 import { BookExtractionPanel } from '@/components/admin/curation/BookExtractionPanel'
 import { LibriVoxAudioPanel } from '@/components/admin/curation/LibriVoxAudioPanel'
 import {
@@ -68,7 +72,7 @@ export default async function AdminPreviewPage({ params, searchParams }: PagePro
     license: string | null
     is_picture_book: boolean
     category_tags: string[] | null
-    curation_metadata: { genre_norm?: unknown } | null
+    curation_metadata: ({ genre_norm?: Json } & Record<string, Json | undefined>) | null
     librivox_audio: {
       mode?: string | null
       mapped_chapters?: number | null
@@ -124,6 +128,7 @@ export default async function AdminPreviewPage({ params, searchParams }: PagePro
     savedMappedChapters = savedChapters.length
   }
 
+  const illustrationStyles = reviewedIllustrationStyles(b.id)
   const chapters = await listChapters(client, b.id)
   const chapterSets: AdminChapterSetRow[] = await fetchBookChapterSets(
     client as unknown as Parameters<typeof fetchBookChapterSets>[0],
@@ -162,6 +167,10 @@ export default async function AdminPreviewPage({ params, searchParams }: PagePro
         }}
         returnTo={adminCurationReturn(searchParams?.returnTo)}
       />
+
+      {illustrationStyles && (
+        <BookIllustrationStyle key={b.id} bookId={b.id} current={illustrationStyle(b.curation_metadata)} choices={illustrationStyles} />
+      )}
 
       {/* 그림책 삽화 검수 — 표지 + 페이지별 삽화+본문 (StoryWeaver 등). 학습자 뷰와 동일 idx 정합. */}
       <BookIllustrationsPanel

@@ -20,6 +20,19 @@ const bookCasts = new Map<string, BookCast>([
       ['gilbert-blythe', '길버트 블라이스', 'Gilbert Blythe', '장난기 많고 공부를 잘하는 학교 친구.'],
     ],
   }],
+  ['c4394931-79a4-416f-b083-68a2cef5ded8', {
+    slug: 'the-call-of-the-wild',
+    characters: [
+      ['buck', '벅', 'Buck', '캘리포니아의 넓은 집에서 자란 힘센 개. 낯선 환경을 눈과 코와 몸으로 배운다.'],
+      ['spitz', '스피츠', 'Spitz', '눈과 썰매 생활에 익숙한 북방 개. 집단 안에서 자신의 위치를 지킨다.'],
+      ['curly', '컬리', 'Curly', '사람과 개에게 다가가기 좋아하는 다정한 뉴펀들랜드 암컷.'],
+      ['dave', '데이브', 'Dave', '혼자 쉬기를 좋아하지만 썰매 일에는 능숙한 개.'],
+      ['sol-leks', '솔렉스', 'Sol-leks', '한쪽 눈을 잃은 나이 든 썰매개. 조용한 거리를 원한다.'],
+      ['perrault', '페로', 'Perrault', '캐나다 정부의 우편을 나르는 작은 체구의 프랑스계 캐나다인.'],
+      ['francois', '프랑수아', 'François', '페로와 함께 썰매개를 돌보고 팀을 이끄는 남성 개썰매꾼.'],
+      ['john-thornton', '존 손턴', 'John Thornton', '북방에서 생활하는 경험 많은 남자.'],
+    ],
+  }],
   ['b7706416-107f-4758-9402-f90603c7310c', {
     slug: 'scarlet',
     characters: [

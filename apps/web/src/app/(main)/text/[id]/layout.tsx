@@ -19,6 +19,8 @@ import type {
 import type { CEFRLevel, LibraryText } from '@/types/library';
 import { TextContentProvider, type TextContentData } from './text-content-context';
 import { createHash } from 'node:crypto';
+import type { Json } from '@vocaflow/types';
+import { illustrationStyle } from '@/lib/reader/illustration-preference';
 import { resolveReviewedBookIllustrations, reviewedIllustratedChapterEdges } from '@/lib/reader/reviewed-book-illustrations';
 import { TextLayoutReadFailure } from './layout-read-failure';
 import { ReaderViewerGate } from './reader-viewer-gate';
@@ -62,6 +64,7 @@ interface BookRow {
   cefr_level: string | null;
   chapter_count: number | null;
   librivox_audio: unknown;
+  curation_metadata?: Json;
   /** v06.53 — 그림책 페이지별 삽화 (StoryWeaver 등). [{idx,url,alt}] */
   illustrations: BookIllustration[] | null;
   /** v06.53 — 단일 스트림 낭독 오디오 (StoryWeaver readalong). */
@@ -169,7 +172,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       [bookRes, siblingsRes] = (await Promise.all([
       client
         .from('library_books')
-        .select('id, title, author, cefr_level, chapter_count, librivox_audio, illustrations, audio_url')
+        .select('id, title, author, cefr_level, chapter_count, librivox_audio, illustrations, audio_url, curation_metadata')
         .eq('id', text.library_book_id)
         .maybeSingle(),
       client
@@ -503,8 +506,9 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       totalPages: 1,
     };
     const paragraphs = buildParagraphsFromContent(content, paragraphOffsets, chapterWords);
+    const style = illustrationStyle(bookContext?.book.curation_metadata);
     const illustratedPages = text.library_book_id
-      ? resolveReviewedBookIllustrations(text.library_book_id, text.chapter_idx ?? 0, content, createHash('sha256').update(content, 'utf8').digest('hex'), paragraphs)
+      ? resolveReviewedBookIllustrations(text.library_book_id, text.chapter_idx ?? 0, content, createHash('sha256').update(content, 'utf8').digest('hex'), paragraphs, style)
       : undefined;
 
     return {
@@ -537,7 +541,7 @@ export default async function TextWorkspaceLayout({ children, params }: LayoutPr
       illustrations,
       illustratedPages,
       illustratedChapterEdges: illustratedPages?.length && text.library_book_id
-        ? reviewedIllustratedChapterEdges(text.library_book_id)
+        ? reviewedIllustratedChapterEdges(text.library_book_id, style)
         : undefined,
       text: partial,
       paragraphs,
