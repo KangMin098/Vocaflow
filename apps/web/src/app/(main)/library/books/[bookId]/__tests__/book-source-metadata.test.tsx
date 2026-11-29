@@ -93,6 +93,18 @@ describe('book detail metadata reaches the reader', () => {
     expect(html).toContain('curious')
   })
 
+  it('opens Call of the Wild with its dogs and the novel’s male François', async () => {
+    h.bookId = 'c4394931-79a4-416f-b083-68a2cef5ded8'
+    const html = await render()
+    expect(html).toContain('주요 등장인물')
+    expect(html).toContain('Buck')
+    expect(html).toContain('François')
+    expect(html).toContain('남성 개썰매꾼')
+    expect(html).toContain('John Thornton')
+    expect(html.match(/src="\/reading-illustrations\/cast\/the-call-of-the-wild\//g)).toHaveLength(8)
+    expect(html).toContain('curious')
+  })
+
   it.each(['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', '//example.org/book', 'not a URL'])('rejects unsafe or nonabsolute source %s', async (source) => {
     h.sourceUrl = source
     expect(await render()).not.toContain(REGION)
