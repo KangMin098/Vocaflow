@@ -9,6 +9,17 @@ interface BookCast {
 
 // 각 판본의 삽화 제작에 쓰인 인물 기준 그림과 스포일러 없는 역할 소개.
 const bookCasts = new Map<string, BookCast>([
+  ['294e13f7-85c1-4281-aa54-2fbc35c1de42', {
+    slug: 'anne-of-green-gables',
+    characters: [
+      ['anne-shirley', '앤 셜리', 'Anne Shirley', '상상력이 풍부한 11세 소녀.'],
+      ['matthew-cuthbert', '매슈 커스버트', 'Matthew Cuthbert', '말수가 적고 다정한 농부.'],
+      ['marilla-cuthbert', '마릴라 커스버트', 'Marilla Cuthbert', '원칙을 중시하는 매슈의 누이.'],
+      ['rachel-lynde', '레이철 린드', 'Mrs. Rachel Lynde', '마을 일에 관심이 많은 이웃.'],
+      ['diana-barry', '다이애나 배리', 'Diana Barry', '앤 또래의 밝고 다정한 소녀.'],
+      ['gilbert-blythe', '길버트 블라이스', 'Gilbert Blythe', '장난기 많고 공부를 잘하는 학교 친구.'],
+    ],
+  }],
   ['b7706416-107f-4758-9402-f90603c7310c', {
     slug: 'scarlet',
     characters: [

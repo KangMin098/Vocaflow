@@ -1,0 +1,64 @@
+{
+  "method": "Official Standard Ebooks GET only; same edition; no alternative edition substituted",
+  "responses": [
+    {
+      "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables/text/chapter-7",
+      "status": 200,
+      "content_type": "application/xhtml+xml",
+      "sha256": "39459196fd1afb4cf114499f0bf25d21dff6c32d8181bde9d04fce2923c572c8",
+      "bytes": 9061,
+      "fetched_at": "2026-11-29T03:36:36.112060+00:00"
+    },
+    {
+      "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables/text/chapter-17",
+      "status": 200,
+      "content_type": "application/xhtml+xml",
+      "sha256": "b9d263299e72bb32b04e52e6b29673d469e9a226ab61fff9c307e9684f9fcb67",
+      "bytes": 14969,
+      "fetched_at": "2026-11-29T03:36:36.915869+00:00"
+    },
+    {
+      "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables/text/chapter-32",
+      "status": 200,
+      "content_type": "application/xhtml+xml",
+      "sha256": "fc44998371e72e3a1be4fe5138eba82acf4e02dc031afaa0b9aec4bedc3fb58a",
+      "bytes": 17550,
+      "fetched_at": "2026-11-29T03:36:38.098230+00:00"
+    },
+    {
+      "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables/text/single-page",
+      "status": 200,
+      "content_type": "application/xhtml+xml",
+      "sha256": "4657f29335150dcc2d0b22c462936bba3bd54cb23b2d52e932b006163f1abeb9",
+      "bytes": 712552,
+      "fetched_at": "2026-11-29T03:36:42.216534+00:00"
+    }
+  ],
+  "checks": [
+    {
+      "chapter": 7,
+      "chapter_vs_single_page_section_text_equal": true,
+      "semantic_footers": 1,
+      "footer_text": [
+        "“Yours respectfully, Anne Shirley.”"
+      ]
+    },
+    {
+      "chapter": 17,
+      "chapter_vs_single_page_section_text_equal": true,
+      "semantic_footers": 2,
+      "footer_text": [
+        "“Your true friend, “Diana Barry.”",
+        "“Yours until death us do part, “Anne or Cordelia Shirley. “P.S. I shall sleep with your letter under my pillow tonight. “A. or C. S.”"
+      ]
+    },
+    {
+      "chapter": 32,
+      "chapter_vs_single_page_section_text_equal": true,
+      "semantic_footers": 1,
+      "footer_text": [
+        "“Yours devotedly, “Anne.”"
+      ]
+    }
+  ]
+}

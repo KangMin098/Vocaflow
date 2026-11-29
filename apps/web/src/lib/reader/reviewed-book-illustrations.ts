@@ -6,6 +6,7 @@ import cranford from './books/cranford.json'
 import twentyYearsAfter from './books/twenty-years-after.json'
 import blueCastle from './books/the-blue-castle.json'
 import prideAndPrejudice from './books/pride-and-prejudice.json'
+import anneOfGreenGables from './books/anne-of-green-gables.json'
 
 interface ReviewedBook {
   bookId: string
@@ -13,7 +14,7 @@ interface ReviewedBook {
 }
 
 // Server-only metadata: clients receive only the current chapter's resolved pages.
-const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice]
+const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, anneOfGreenGables]
 
 export function reviewedIllustratedChapterEdges(bookId: string): IllustratedChapterEdge[] {
   if (bookId === SCARLET_BOOK_ID) return scarletChapterEdges()

@@ -1,0 +1,66 @@
+{
+  "schema": "vocaflow/visual-direction@1",
+  "title": "Anne Shirley",
+  "medium": "2025 TV animation, one 24-episode series adapting three novels",
+  "original_release": "2025-04-05, NHK E-TV",
+  "release_evidence": "https://www.fujicreative.co.jp/news/2690/",
+  "later_broadcast": "2026 Fuji TV broadcast is a later airing of the 2025 production; not a new adaptation. User supplied, not re-verified independently here.",
+  "characters_url": "https://anime-ann-e.jp/en/characters/",
+  "copyright_notice": "Official reference media credited to Anne Shirley Production Committee. References retained for provenance, not used as finished illustrations.",
+  "scope": "Only Anne of Green Gables events; no sequel-only cast or later-series events.",
+  "user_style_correction": {
+    "request": "아니 조사한 애니메이션과 동일하게",
+    "effect": "Replace prior gouache direction with close matching of 2025 animation linework, cel coloring, face simplification and painted-background style. Prior gouache assets are inactive, retained as history.",
+    "styleId": "anne-shirley-2025-cel@1",
+    "matching": "AI visual review of supplied official references; no pixel-identity claim."
+  },
+  "observations": {
+    "palette": "clear sky cyan/blue, saturated but soft layered meadow greens, warm pink-white blossom, red earth, muted mauve costumes",
+    "lighting": "broad soft natural summer daylight; shaded station green/cool planes contrast warm sunlit faces; blossom light filters across carriage",
+    "composition": "legible silhouettes, purposeful eye-lines, room between people, expressive profile and three-quarter faces; near blossom framing and open sky/hills",
+    "costume": "late-19th-century modest dresses, straw hats, braids, jackets, shirt collars and dark felt hats. Original text controls each chapter: arrival Anne has yellowish-grey wincey and old carpetbag, not the animation's purple dress and suitcase.",
+    "rendering": "thin clean colored outline, flat smooth skin, restrained cel shadow, crisp costume silhouettes, detailed softly painted pastoral backgrounds"
+  },
+  "media": [
+    {
+      "kind": "key_visual",
+      "url": "https://anime-ann-e.jp/en/",
+      "asset_url": "https://anime-ann-e.jp/wp-content/themes/anime_anne_official/assets/images/kv_01.png",
+      "first_publication": "2025-02-05 official post; FCC announcement 2025-02-07",
+      "scope_note": "Shows older Anne/Gilbert/Diana. Used for landscape, color and light; never used as the arrival-age face.",
+      "sha256": "c79e4eca16e52ca66d3321c25ca78b868b51adfd7ace1111ba7129670e330d0c",
+      "visual_review": "Viewed actual official image, not only metadata."
+    },
+    {
+      "kind": "episode_1_still",
+      "url": "https://anime-ann-e.jp/en/story/01/",
+      "asset_url": "https://anime-ann-e.jp/wp-content/uploads/2025/03/01_2-1024x576.jpg",
+      "first_publication": "Exact day not established; hosted under official 2025/03 path, episode premiered 2025-04-05",
+      "sha256": "03a34a34b2826739561dbb3c58bcab65b447eb07b71f17054cc5abf0e29ff669",
+      "visual_review": "Viewed actual official image, not only metadata."
+    },
+    {
+      "kind": "episode_1_still",
+      "url": "https://anime-ann-e.jp/en/story/01/",
+      "asset_url": "https://anime-ann-e.jp/wp-content/uploads/2025/03/01_1-1024x576.jpg",
+      "first_publication": "Exact day not established; hosted under official 2025/03 path, episode premiered 2025-04-05",
+      "sha256": "cd5b2f8d4e86aed758e9bc8074155b4c4be27e5c3b354687308e58a8e2e70b61",
+      "visual_review": "Viewed actual official image, not only metadata."
+    },
+    {
+      "kind": "episode_1_still",
+      "url": "https://anime-ann-e.jp/en/story/01/",
+      "asset_url": "https://anime-ann-e.jp/wp-content/uploads/2025/03/01_3-1024x576.jpg",
+      "first_publication": "Exact day not established; hosted under official 2025/03 path, episode premiered 2025-04-05",
+      "sha256": "625c41c00374163710e77bc30c7e1de12899c63e073c2bd5444cfde83dcf20e0",
+      "visual_review": "Viewed actual official image, not only metadata."
+    },
+    {
+      "kind": "teaser",
+      "url": "https://www.youtube.com/watch?v=HH3w4ms_Xes",
+      "official_listing": "https://anime-ann-e.jp/en/movie/",
+      "first_publication": "Released alongside key visual; linked FCC announcement 2025-02-07; precise YouTube upload day not separately established",
+      "visual_review": "Official embedded 15-second teaser played; thumbnail and 0:02 church excerpt inspected. Full video not continuously frame-reviewed. Blossom-carriage thumbnail: two seated characters with separate eye-lines, sky-blue negative space and white/pink framing blossoms. 0:02 church: warm lamplight, side-profile silhouettes, staggered interpersonal distance, plain Victorian dress."
+    }
+  ]
+}

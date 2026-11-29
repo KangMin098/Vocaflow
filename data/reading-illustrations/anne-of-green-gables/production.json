@@ -1,0 +1,1178 @@
+{
+  "schema": "vocaflow/anne-integrated-production@1",
+  "bookId": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+  "quality_standard_commit": "4e921b008",
+  "style": "anne-shirley-2025-cel@1",
+  "user_direction": "조사한 애니메이션과 동일하게",
+  "sourceEdition": {
+    "id": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+    "title": "Anne of Green Gables",
+    "author": "L. M. Montgomery",
+    "source": "standard_ebooks",
+    "source_id": "l-m-montgomery/anne-of-green-gables",
+    "source_url": null,
+    "status": "published",
+    "book_v_level": 8,
+    "license": "PD-US"
+  },
+  "reader_chapters": [
+    1,
+    2
+  ],
+  "ready_scenes": 14,
+  "staged_recovered_chapters": [
+    {
+      "chapter": 7,
+      "sourceHash": "ddc20735cc1737a1fd6dbf83566c9d165630cb8c698ac59f2b51a66b2f57e231",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 119,
+          "end": 3410,
+          "alt": "첫 기도 앞에서 진지한 앤과 당황한 마릴라의 거리.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch07-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ],
+          "clue": "Anne knelt at Marilla's knee and looked up gravely."
+        },
+        {
+          "number": 2,
+          "start": 3412,
+          "end": 6639,
+          "alt": "편지처럼 끝낸 첫 기도와 잠자리에 드는 앤을 보살피는 마릴라.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch07-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ],
+          "clue": "Yours respectfully,\n\nAnne Shirley."
+        }
+      ]
+    }
+  ],
+  "staged_scenes": 2,
+  "complete_book": false,
+  "cast": [
+    {
+      "id": "anne-shirley",
+      "nameKo": "앤 셜리",
+      "nameOriginal": "Anne Shirley",
+      "roleKo": "상상력이 풍부한 11세 소녀.",
+      "ageReference": 11,
+      "firstChapter": 2,
+      "features": "Small pale thin freckled face, pointed chin, grey-green eyes, thick copper-red braids; brown sailor hat and yellowish-grey wincey at arrival.",
+      "referenceId": "anime-anne-shirley-11-v1",
+      "portraits": [
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/anne-shirley.webp",
+          "sha256": "b4b6ace99061b74cabd3109381f7c03e4f3f6d170c0c2a062fad92fc2c149abd",
+          "width": 480,
+          "height": 720,
+          "bytes": 50822,
+          "quality": 82,
+          "within_target": true
+        },
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/anne-shirley-720.webp",
+          "sha256": "083ab66008dbb8fe96a309bd4dd3df0833836e361c35c54101718ef91a743ced",
+          "width": 720,
+          "height": 1080,
+          "bytes": 94620,
+          "quality": 85,
+          "within_target": true
+        }
+      ],
+      "review": "AI_REVIEWED",
+      "ageReferences": [
+        {
+          "stage": "first appearance",
+          "asset": "anime-anne-shirley-11-v1",
+          "state": "GENERATED_REVIEWED"
+        },
+        {
+          "stage": "later growth",
+          "asset": null,
+          "state": "NOT_GENERATED",
+          "rule": "Before portraying a later age, edit the SAME character reference, verify against its original, and bind to the relevant chapter. Do not use opening-age reference for later growth."
+        }
+      ]
+    },
+    {
+      "id": "matthew-cuthbert",
+      "nameKo": "매슈 커스버트",
+      "nameOriginal": "Matthew Cuthbert",
+      "roleKo": "말수가 적고 다정한 농부.",
+      "ageReference": 60,
+      "firstChapter": 1,
+      "features": "Long iron-grey head hair, full soft BROWN beard, narrow long face and nose, shy gentle expression, spare stooped figure.",
+      "referenceId": "anime-matthew-cuthbert-60-v1",
+      "portraits": [
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/matthew-cuthbert.webp",
+          "sha256": "2c41df786ac07cf3269b0c89ce6a842fda0d082f05eab9882d6b9755d6db0ccc",
+          "width": 480,
+          "height": 720,
+          "bytes": 48226,
+          "quality": 88,
+          "within_target": true
+        },
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/matthew-cuthbert-720.webp",
+          "sha256": "1a5dc5d33a407b65c9f2bac7a267a3cbd35bd02ff8a1f61a6e0617d6c2935143",
+          "width": 720,
+          "height": 1080,
+          "bytes": 82236,
+          "quality": 88,
+          "within_target": true
+        }
+      ],
+      "review": "AI_REVIEWED",
+      "ageReferences": [
+        {
+          "stage": "first appearance",
+          "asset": "anime-matthew-cuthbert-60-v1",
+          "state": "GENERATED_REVIEWED"
+        },
+        {
+          "stage": "later growth",
+          "asset": null,
+          "state": "NOT_GENERATED",
+          "rule": "Before portraying a later age, edit the SAME character reference, verify against its original, and bind to the relevant chapter. Do not use opening-age reference for later growth."
+        }
+      ]
+    },
+    {
+      "id": "marilla-cuthbert",
+      "nameKo": "마릴라 커스버트",
+      "nameOriginal": "Marilla Cuthbert",
+      "roleKo": "원칙을 중시하는 매슈의 누이.",
+      "ageReference": "middle-aged; appearance around 50 is art estimate",
+      "firstChapter": 1,
+      "features": "Tall thin angular face, dark hair streaked grey, hard small bun with two wire pins; firm mouth with trace of humor.",
+      "referenceId": "anime-marilla-cuthbert-adult-v1",
+      "portraits": [
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/marilla-cuthbert.webp",
+          "sha256": "4cc14382677f24c5fbc874ae38ebf4fb0f3e1ee75461dd4ff1927200a32bcffa",
+          "width": 480,
+          "height": 720,
+          "bytes": 50648,
+          "quality": 88,
+          "within_target": true
+        },
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/marilla-cuthbert-720.webp",
+          "sha256": "0a62c790749ddd609ec564599e7fce31feb633d9dbc4fbd0f989af91f9f7c4d4",
+          "width": 720,
+          "height": 1080,
+          "bytes": 83632,
+          "quality": 88,
+          "within_target": true
+        }
+      ],
+      "review": "AI_REVIEWED",
+      "ageReferences": [
+        {
+          "stage": "first appearance",
+          "asset": "anime-marilla-cuthbert-adult-v1",
+          "state": "GENERATED_REVIEWED"
+        },
+        {
+          "stage": "later growth",
+          "asset": null,
+          "state": "NOT_GENERATED",
+          "rule": "Before portraying a later age, edit the SAME character reference, verify against its original, and bind to the relevant chapter. Do not use opening-age reference for later growth."
+        }
+      ]
+    },
+    {
+      "id": "rachel-lynde",
+      "nameKo": "레이철 린드",
+      "nameOriginal": "Mrs. Rachel Lynde",
+      "roleKo": "마을 일에 관심이 많은 이웃.",
+      "ageReference": "middle-aged; appearance around 50 is art estimate",
+      "firstChapter": 1,
+      "features": "Substantial build, round cheeks, observant eyes, greying brown bun, practical plum dress and cream apron.",
+      "referenceId": "anime-rachel-lynde-adult-v1",
+      "portraits": [
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/rachel-lynde.webp",
+          "sha256": "5b402639ead609f0c18d05444df21d2c20f290cc9e1d2f5810cdbda0ba73d17c",
+          "width": 480,
+          "height": 720,
+          "bytes": 50366,
+          "quality": 85,
+          "within_target": true
+        },
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/rachel-lynde-720.webp",
+          "sha256": "c0c31d713253e380a2a7fd8eb0091c99a53f1f1f290695bc99588e4fad674a2f",
+          "width": 720,
+          "height": 1080,
+          "bytes": 99656,
+          "quality": 88,
+          "within_target": true
+        }
+      ],
+      "review": "AI_REVIEWED",
+      "ageReferences": [
+        {
+          "stage": "first appearance",
+          "asset": "anime-rachel-lynde-adult-v1",
+          "state": "GENERATED_REVIEWED"
+        },
+        {
+          "stage": "later growth",
+          "asset": null,
+          "state": "NOT_GENERATED",
+          "rule": "Before portraying a later age, edit the SAME character reference, verify against its original, and bind to the relevant chapter. Do not use opening-age reference for later growth."
+        }
+      ]
+    },
+    {
+      "id": "diana-barry",
+      "nameKo": "다이애나 배리",
+      "nameOriginal": "Diana Barry",
+      "roleKo": "앤 또래의 밝고 다정한 소녀.",
+      "ageReference": "about Anne's age; 11 is art estimate",
+      "firstChapter": 12,
+      "features": "Black hair and eyes, rosy round cheeks, merriness; plumper and slightly shorter than Anne.",
+      "referenceId": "anime-diana-barry-11-v1",
+      "portraits": [
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/diana-barry.webp",
+          "sha256": "f0f74142db5335d7b41c5bb29441c0d24ad78a01f4364af0defd4d49ec602d9a",
+          "width": 480,
+          "height": 720,
+          "bytes": 49498,
+          "quality": 85,
+          "within_target": true
+        },
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/diana-barry-720.webp",
+          "sha256": "5312f7a82d283d61ba3404f2bbf90944f01ca0177329f219cd58aa89572f469f",
+          "width": 720,
+          "height": 1080,
+          "bytes": 96500,
+          "quality": 88,
+          "within_target": true
+        }
+      ],
+      "review": "AI_REVIEWED",
+      "ageReferences": [
+        {
+          "stage": "first appearance",
+          "asset": "anime-diana-barry-11-v1",
+          "state": "GENERATED_REVIEWED"
+        },
+        {
+          "stage": "later growth",
+          "asset": null,
+          "state": "NOT_GENERATED",
+          "rule": "Before portraying a later age, edit the SAME character reference, verify against its original, and bind to the relevant chapter. Do not use opening-age reference for later growth."
+        }
+      ]
+    },
+    {
+      "id": "gilbert-blythe",
+      "nameKo": "길버트 블라이스",
+      "nameOriginal": "Gilbert Blythe",
+      "roleKo": "장난기 많고 공부를 잘하는 학교 친구.",
+      "ageReference": "nearly fourteen in chapter 15; 13",
+      "firstChapter": 15,
+      "features": "Curly brown hair, roguish hazel eyes and teasing smile, tall schoolboy.",
+      "referenceId": "anime-gilbert-blythe-13-v1",
+      "portraits": [
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/gilbert-blythe.webp",
+          "sha256": "55951ca928db032029a6ae4fb115ec950427b33b00639d682e98ed796b55c5e3",
+          "width": 480,
+          "height": 720,
+          "bytes": 51558,
+          "quality": 85,
+          "within_target": true
+        },
+        {
+          "path": "/reading-illustrations/cast/anne-of-green-gables/gilbert-blythe-720.webp",
+          "sha256": "328baa97f2af041c48f105f00b3965e5bad01beaa3d1819a8d35b4e4ba723502",
+          "width": 720,
+          "height": 1080,
+          "bytes": 87632,
+          "quality": 85,
+          "within_target": true
+        }
+      ],
+      "review": "AI_REVIEWED",
+      "ageReferences": [
+        {
+          "stage": "first appearance",
+          "asset": "anime-gilbert-blythe-13-v1",
+          "state": "GENERATED_REVIEWED"
+        },
+        {
+          "stage": "later growth",
+          "asset": null,
+          "state": "NOT_GENERATED",
+          "rule": "Before portraying a later age, edit the SAME character reference, verify against its original, and bind to the relevant chapter. Do not use opening-age reference for later growth."
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p01-v2-480.webp",
+      "sha256": "cbcf4d3eebde2014ac0d66bb68a0610dcadc2e6a4acd42f0457ace7ae941b8eb",
+      "bytes": 51446,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p01-v2-720.webp",
+      "sha256": "d3952ef757e13ca818c165efc2f464af3e76ae7b2df11f43c0a36b66921d1085",
+      "bytes": 99954,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p02-480.webp",
+      "sha256": "6fd984695e7a7dae4f143b2d415c99a89d519660b7d934fb0d390186e9ba15af",
+      "bytes": 52976,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p02-720.webp",
+      "sha256": "1d3ce7df1ea054dbcce0585a0e680fc03223aa06a1ff9d0dfe72cc66b1ce29a8",
+      "bytes": 102010,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p03-480.webp",
+      "sha256": "cb0d4f21d3581b0396d11787416687e92e8c5680fbe63938cb3c15db760871a1",
+      "bytes": 52596,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p03-720.webp",
+      "sha256": "f60d9c3e4effca7bbc4f7fffee6dada3562078e8d0ad462071582606438186b6",
+      "bytes": 93722,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p04-480.webp",
+      "sha256": "573d0484a369ab50bf3d67588ef04ee41b896f1c5bf6d7e6362a36a23858ab90",
+      "bytes": 49256,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p04-720.webp",
+      "sha256": "b02392b94168ce7f7b09eb56274580e9db74069b8d56ba9960d55f17b052b772",
+      "bytes": 95704,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p05-480.webp",
+      "sha256": "91ab2c027bdb7a2b942a7f67ee7ebf1c843c8cc8043158490e70e3a4b855945b",
+      "bytes": 53104,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch01-p05-720.webp",
+      "sha256": "e35bd2407ebccd7719e0744ec33d907edc43b058ee21b3a93314e83d84e9d399",
+      "bytes": 101570,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p01-480.webp",
+      "sha256": "a2f7b7684d437a013dbc092eba2012adf771570d8dbb2fd5da285b4443dd3c93",
+      "bytes": 47000,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p01-720.webp",
+      "sha256": "857d609708916644a2df9bf3528666a876d5a581a23cc253f82643e0d9e73f3a",
+      "bytes": 96282,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p02-480.webp",
+      "sha256": "87498c5619eb31c20eb5281c1a79dee11cef6c69130b89965576c24945b5b19e",
+      "bytes": 52250,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p02-720.webp",
+      "sha256": "c3064f523533e05878c53c3a7eab29cf06f624934cc216b90a3c1ea4a9bc0346",
+      "bytes": 100356,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p03-480.webp",
+      "sha256": "29834c5e02216f13e743c0e4668cb6a20cb707081ff86ddb02ab323c249c7a9f",
+      "bytes": 52308,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p03-720.webp",
+      "sha256": "86cd0442bb9e5d677e6a561490bb73e7ab0c46ddd32320d5db5339d3fe211b5f",
+      "bytes": 97226,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p04-480.webp",
+      "sha256": "7d5ec757a933801d015789748b92149b6470bcd293993b856733f66c319eeda4",
+      "bytes": 50110,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p04-720.webp",
+      "sha256": "97a65645d2fabfff4f2d209c43eb0e4f6afb3c2b83fa11527e2c198e053ee046",
+      "bytes": 96836,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p05-480.webp",
+      "sha256": "d57c555780575528354d3c98310ffd6cb26ef9d8b99df5e3fb39cfa2b2f3a0d8",
+      "bytes": 49212,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p05-720.webp",
+      "sha256": "6509cd25780b6eb211ea58582c9f91a21903d50c7e7924d773e6f021a7620c0f",
+      "bytes": 93420,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p06-480.webp",
+      "sha256": "79a40080edc56bb46d071604ad89b32f0e8473b3b54f43bd44a8a458361cee4f",
+      "bytes": 52910,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p06-720.webp",
+      "sha256": "d9473ede4b22e46232a10d8ecb0acf255e71803294c187c3dc1f44b1f3a99515",
+      "bytes": 99900,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p07-480.webp",
+      "sha256": "734a8a00bbc60bdb513cff7b0a870b77dfa0af5c0d9bbe8303c8b61e7d116989",
+      "bytes": 52304,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p07-720.webp",
+      "sha256": "474c5370deee6b96d8542a64c710938d1784a151befa43be77649e781763883c",
+      "bytes": 102260,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p08-480.webp",
+      "sha256": "93dc96975b60318276d50149d80ee4c5c5adb6a3a24c36e7ed007515a7704c3c",
+      "bytes": 49550,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p08-720.webp",
+      "sha256": "a0b95e3209e658382027a174f69d0f51fbae504c3d4f23a4a8ff29ae8b5798ab",
+      "bytes": 99712,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p09-480.webp",
+      "sha256": "efcaf6a24db0f5450ffeb90f4fd363b97e57c6e1d0f5664b00059ea940325e07",
+      "bytes": 48918,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch02-p09-720.webp",
+      "sha256": "f39d2764fe402f7b14829df9b3bd248569e140e50eb4d07f7051325576739cca",
+      "bytes": 99738,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch07-p01-480.webp",
+      "sha256": "668db4ca22660c794f7e7c56035b067b1175ea5c28886b9c93a6be6a0accf306",
+      "bytes": 51104,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch07-p01-720.webp",
+      "sha256": "140d1785920a0413f1ebc247a9b417f0befb35ca53c862565594de72fd88139a",
+      "bytes": 94564,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch07-p02-480.webp",
+      "sha256": "a34ba43703dd489b379681f17d449ce12ffa9296dff5e9ff4aad3b201c831fad",
+      "bytes": 45436,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/anne-of-green-gables/anime-ch07-p02-720.webp",
+      "sha256": "d974cadd9dd73beec1528584c46119ce8945ca69e727a3a7c3b0503afe16f8f0",
+      "bytes": 92934,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/anne-shirley.webp",
+      "sha256": "b4b6ace99061b74cabd3109381f7c03e4f3f6d170c0c2a062fad92fc2c149abd",
+      "bytes": 50822,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/anne-shirley-720.webp",
+      "sha256": "083ab66008dbb8fe96a309bd4dd3df0833836e361c35c54101718ef91a743ced",
+      "bytes": 94620,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/matthew-cuthbert.webp",
+      "sha256": "2c41df786ac07cf3269b0c89ce6a842fda0d082f05eab9882d6b9755d6db0ccc",
+      "bytes": 48226,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/matthew-cuthbert-720.webp",
+      "sha256": "1a5dc5d33a407b65c9f2bac7a267a3cbd35bd02ff8a1f61a6e0617d6c2935143",
+      "bytes": 82236,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/marilla-cuthbert.webp",
+      "sha256": "4cc14382677f24c5fbc874ae38ebf4fb0f3e1ee75461dd4ff1927200a32bcffa",
+      "bytes": 50648,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/marilla-cuthbert-720.webp",
+      "sha256": "0a62c790749ddd609ec564599e7fce31feb633d9dbc4fbd0f989af91f9f7c4d4",
+      "bytes": 83632,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/rachel-lynde.webp",
+      "sha256": "5b402639ead609f0c18d05444df21d2c20f290cc9e1d2f5810cdbda0ba73d17c",
+      "bytes": 50366,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/rachel-lynde-720.webp",
+      "sha256": "c0c31d713253e380a2a7fd8eb0091c99a53f1f1f290695bc99588e4fad674a2f",
+      "bytes": 99656,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/diana-barry.webp",
+      "sha256": "f0f74142db5335d7b41c5bb29441c0d24ad78a01f4364af0defd4d49ec602d9a",
+      "bytes": 49498,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/diana-barry-720.webp",
+      "sha256": "5312f7a82d283d61ba3404f2bbf90944f01ca0177329f219cd58aa89572f469f",
+      "bytes": 96500,
+      "width": 720,
+      "height": 1080
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/gilbert-blythe.webp",
+      "sha256": "55951ca928db032029a6ae4fb115ec950427b33b00639d682e98ed796b55c5e3",
+      "bytes": 51558,
+      "width": 480,
+      "height": 720
+    },
+    {
+      "file": "apps/web/public/reading-illustrations/cast/anne-of-green-gables/gilbert-blythe-720.webp",
+      "sha256": "328baa97f2af041c48f105f00b3965e5bad01beaa3d1819a8d35b4e4ba723502",
+      "bytes": 87632,
+      "width": 720,
+      "height": 1080
+    }
+  ],
+  "review": "AI_REVIEWED",
+  "reviewer": "Codex producing session, not independent/human",
+  "export_review_widths": [
+    480,
+    720
+  ],
+  "source_binding": {
+    "checked_at": "2026-11-29T09:11:41.295371+00:00",
+    "method": "read-only REST GET SELECT",
+    "bookId": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+    "chapters": [
+      {
+        "chapter_idx": 1,
+        "chapter_title": "Mrs. Rachel Lynde Is Surprised",
+        "content_hash": "de43f2050f34fec38c1e35e0c5573b8a1f1676ce2f3637c8a6834c8b3ac2ab33"
+      },
+      {
+        "chapter_idx": 2,
+        "chapter_title": "Matthew Cuthbert Is Surprised",
+        "content_hash": "3c5cf80ffc72a3ddce6177a17f047be22886152b2338092b90d15f1b981b9f98"
+      },
+      {
+        "chapter_idx": 3,
+        "chapter_title": "Marilla Cuthbert Is Surprised",
+        "content_hash": "ac89f8033a62da986e762e5023d6a90152623fd991450fb7ec09dd5c9428db0f"
+      },
+      {
+        "chapter_idx": 4,
+        "chapter_title": "Morning at Green Gables",
+        "content_hash": "f2dc377066fae1d0cd0ed19cb06fe653f3ddfd54870e1c1f67bc7b23c42bc1d4"
+      },
+      {
+        "chapter_idx": 5,
+        "chapter_title": "Anne's History",
+        "content_hash": "946289cc20f31c1bb8629efe5293f5ebec3df99f16e6e0d62d1df99afc0bb5fc"
+      },
+      {
+        "chapter_idx": 6,
+        "chapter_title": "Marilla Makes Up Her Mind",
+        "content_hash": "0fbf3778ae15c7d3ff97461ee0b4626bc6c8e2f7c47f235ef3de727ba934d0a3"
+      },
+      {
+        "chapter_idx": 7,
+        "chapter_title": "Anne Says Her Prayers",
+        "content_hash": "494b80052c2d7f84193daeb01fdc7a19476ea6e8af8a2070d127e2d75520a372"
+      },
+      {
+        "chapter_idx": 8,
+        "chapter_title": "Anne's Bringing-Up Is Begun",
+        "content_hash": "f4d2af4ccbfd8a9a35dd454ca1141aaa65d29c331ad5c5ebaaa8ca5141c26a2e"
+      },
+      {
+        "chapter_idx": 9,
+        "chapter_title": "Mrs. Rachel Lynde Is Properly Horrified",
+        "content_hash": "0b4b1f57f34a5f90b955f9b47bc14e98909156a6eabe2044e927d2c5845778c0"
+      },
+      {
+        "chapter_idx": 10,
+        "chapter_title": "Anne's Apology",
+        "content_hash": "08d9738279e09bd26b0e587fedeeea7851950e88311d1339ada82b3a73495f2b"
+      },
+      {
+        "chapter_idx": 11,
+        "chapter_title": "Anne's Impressions of Sunday-School",
+        "content_hash": "528f537f25e221f24d341b19f61828ee1e56b641eae5d3cfe71fde50d17accc0"
+      },
+      {
+        "chapter_idx": 12,
+        "chapter_title": "A Solemn Vow and Promise",
+        "content_hash": "427eb558f7ffd4c3f8e41c87a469ae4526fb37cc1e2b925d2365d8031b3429e9"
+      },
+      {
+        "chapter_idx": 13,
+        "chapter_title": "The Delights of Anticipation",
+        "content_hash": "6ff101647c33cabef87c90015cabcc8a3b118bbdd78c694bc633ebb82a6729ab"
+      },
+      {
+        "chapter_idx": 14,
+        "chapter_title": "Anne's Confession",
+        "content_hash": "598d5d27843a71c228b0d84cd67b8d534aa380ac6a7c8a264bc8d40ba522570e"
+      },
+      {
+        "chapter_idx": 15,
+        "chapter_title": "A Tempest in the School Teapot",
+        "content_hash": "04b7e7b87c36477a4b856e2c930502e703065f9ceef99161febacea86316ddef"
+      },
+      {
+        "chapter_idx": 16,
+        "chapter_title": "Diana Is Invited to Tea with Tragic Results",
+        "content_hash": "3c322d1be09d66c2bf92e888f88f537fc09b5a699cf4063431e9cdeb20ac39e2"
+      },
+      {
+        "chapter_idx": 17,
+        "chapter_title": "A New Interest in Life",
+        "content_hash": "14111ccdc5198b767156222787c8698d061b29d33e8ff56a82690124e22031e8"
+      },
+      {
+        "chapter_idx": 18,
+        "chapter_title": "Anne to the Rescue",
+        "content_hash": "843b5cdfde4a8147b86cec1765698244c999f3fbac5aa4636adfd38e2593856b"
+      },
+      {
+        "chapter_idx": 19,
+        "chapter_title": "A Concert, a Catastrophe, and a Confession",
+        "content_hash": "111891a65bdbae2ef38505749401e235ab70ebdcbaf6a1b600a368c48eb31c43"
+      },
+      {
+        "chapter_idx": 20,
+        "chapter_title": "A Good Imagination Gone Wrong",
+        "content_hash": "85dd19765682301e9b004fe6f17c9110165f2a54fafb8bf219ad954d3225e350"
+      },
+      {
+        "chapter_idx": 21,
+        "chapter_title": "A New Departure in Flavourings",
+        "content_hash": "a902effd83b79bda69ab83a3f33e67b9da60dec63015d8d46e8cfc306f088ca4"
+      },
+      {
+        "chapter_idx": 22,
+        "chapter_title": "Anne Is Invited Out to Tea",
+        "content_hash": "60ccae7dbd5945e4f3168ec83fc76e610ebb61fed9f79cb81a4c861dfd78be9c"
+      },
+      {
+        "chapter_idx": 23,
+        "chapter_title": "Anne Comes to Grief in an Affair of Honour",
+        "content_hash": "ef77aaa17bde3d1bcba4d9259033f9bc5f1ca22025ed478180a1f6d23112a605"
+      },
+      {
+        "chapter_idx": 24,
+        "chapter_title": "Miss Stacy and Her Pupils Get Up a Concert",
+        "content_hash": "eb0df0ff2d96e2e37740a02a3dfd11a33ff10a10e4cdc94233a72466f6c88ace"
+      },
+      {
+        "chapter_idx": 25,
+        "chapter_title": "Matthew Insists on Puffed Sleeves",
+        "content_hash": "1e209dd0d87eb81233675a6bb15d4336b8acd471b501998794e0fc0418aa0d15"
+      },
+      {
+        "chapter_idx": 26,
+        "chapter_title": "The Story Club Is Formed",
+        "content_hash": "bdf0342afed0b58208dd9b0d3945f3d7038a821e7a9405176ecc667ecf0c17dd"
+      },
+      {
+        "chapter_idx": 27,
+        "chapter_title": "Vanity and Vexation of Spirit",
+        "content_hash": "92dcd0808b49ae7c8003e8c452b3ddda368ba652db79900752f2c1403fe6f719"
+      },
+      {
+        "chapter_idx": 28,
+        "chapter_title": "An Unfortunate Lily Maid",
+        "content_hash": "b564b3c904d6d0d6bd42aca3fd84bbbcb8c285965c98835c2a7ed31f86d5aaff"
+      },
+      {
+        "chapter_idx": 29,
+        "chapter_title": "An Epoch in Anne's Life",
+        "content_hash": "6018d2fb7566ccf21a57f9c547cb6e497542016ea02eaa413c09ed6cca6abbe6"
+      },
+      {
+        "chapter_idx": 30,
+        "chapter_title": "The Queen's Class Is Organized",
+        "content_hash": "ec8544cfbed7f9e47229cbdd59ba19a857665f47746249dc98c6f1ff70892157"
+      },
+      {
+        "chapter_idx": 31,
+        "chapter_title": "Where the Brook and River Meet",
+        "content_hash": "85e749a4595e22f16362f9da02fb16adc9168330222f533d4e37654c377e22d3"
+      },
+      {
+        "chapter_idx": 32,
+        "chapter_title": "The Pass List Is Out",
+        "content_hash": "3cf60fe107d2d04de9f5e98a7779bed014cf2c3a3b6f8636c14c3f9abab89725"
+      },
+      {
+        "chapter_idx": 33,
+        "chapter_title": "The Hotel Concert",
+        "content_hash": "2cc1d3577f99eeb5a7b756d22e1455519dc84bd2946e0634ae0cf1cb59fe111f"
+      },
+      {
+        "chapter_idx": 34,
+        "chapter_title": "A Queen's Girl",
+        "content_hash": "731a9f51aa9b69bc5ad9211a4582e48e6c7bac1940ef4f47bc5c15b00538da74"
+      },
+      {
+        "chapter_idx": 35,
+        "chapter_title": "The Winter at Queen's",
+        "content_hash": "3750d85932dfaa21d6fe972d1540583a0b501f0aa4d4d74e9fc98791650d55b5"
+      },
+      {
+        "chapter_idx": 36,
+        "chapter_title": "The Glory and the Dream",
+        "content_hash": "f4dea58cdef79b84b3b4d28a362d4f0edf73986c49ae77e67e92c26a00d085bd"
+      },
+      {
+        "chapter_idx": 37,
+        "chapter_title": "The Reaper Whose Name Is Death",
+        "content_hash": "8f9cac79a915191b67eccdcd4f8e94758982ed51b99b6d0d393c1b45a7100083"
+      },
+      {
+        "chapter_idx": 38,
+        "chapter_title": "The Bend in the Road",
+        "content_hash": "10225bac4fa64ae78d35b34a946e335681e98e2cdf0b623b9da95f388ea84973"
+      }
+    ],
+    "ready_chapters": [
+      1,
+      2
+    ],
+    "unapplied_recovered_chapters": [
+      7,
+      17,
+      32
+    ]
+  },
+  "generated_output_count": 35,
+  "failed_calls": 2,
+  "next": {
+    "chapter": 3,
+    "page": "조판 1쪽",
+    "remaining_planned_pages": 165,
+    "instruction": "Continue current anime style and same identity images using production-pages.json and explicit production source bindings."
+  },
+  "db_applied": false,
+  "production_only_recovery": "Semantic footers preserved from same official edition; Reader registration excludes recovered chapter 7 until source hash is present in DB.",
+  "generations": [
+    {
+      "id": "rachel-lynde-adult-v1",
+      "active": false,
+      "prompt": "Use case: illustration-story. Asset type: individual character reference portrait for Anne of Green Gables, stable ID rachel-lynde-adult-v1. Create ONE portrait, vertical 2:3, waist-up. Original contemporary literary gouache painting with fine colored-pencil accents, matte painted shapes, luminous natural June daylight, sage green and warm cream backdrop, rust-red subtle accents, no antique-paper filter. Rachel Lynde is a substantial middle-aged rural Prince Edward Island woman, full round cheeks, clear assessing grey-brown eyes, softly squared nose, thin arched eyebrows, dark brown hair with a few grey strands neatly drawn back in a low bun. Not elderly; apparent 50s is an art-direction estimate, no exact canonical age. Practical late-19th-century high-neck muted plum-brown dress, modest small collar, cream apron. Her lively, skeptical, inquisitive expression is warm and human, mouth just poised to ask a question. Natural adult proportions, hands below crop, readable face. This is an independent invented face, no actor likeness, no anime or known adaptation character design. No text, no labels, no collage, no border, no other people. This portrait sets the face and painting style for subsequent scenes.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "3c5f59522f7b8b935ef6ab2757da6f0cec8b7b7d43ae30ed670566a9a92fdd37",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "matthew-cuthbert-60-v1",
+      "active": false,
+      "prompt": "Use case: illustration-story. ONE original individual portrait, vertical 2:3, Matthew Cuthbert stable ID matthew-cuthbert-60-v1, for Anne of Green Gables. Match the contemporary literary gouache and delicate colored-pencil texture, natural green-and-cream June light of the supplied Rachel portrait, but depict a DIFFERENT person. Matthew is 60, a tall spare stooping farm man with a long narrow face, mild deep-set brown eyes, long nose, shaggy iron-grey hair reaching his collar and a full soft iron-grey beard; his gentle shy smile is hesitant. Waist-up, gaze slightly aside, dark brown late-Victorian best jacket, simple white shirt collar, dark vest, worn dark felt hat. Relaxed shoulders, hands below crop. Pale green outdoor farm backdrop with June blossom out of focus. Book-era rural Prince Edward Island. Invent an independent face, no actor likeness or anime design. No text, no labels, no other people.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "c458a34fe6dc2e1a0f22997099996d58f70bdecb7e6ed6d55ea946d82bc83d73",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "ch01-p01",
+      "active": false,
+      "prompt": "Use case: illustration-story. Asset: finished vertical 2:3 full-page literary illustration, Anne of Green Gables chapter 1 typeset page 1. Input 1 is Rachel's FACE ID reference; input 2 is Matthew's FACE ID reference. Keep their separate faces and age impressions, in the same luminous contemporary gouache and fine colored-pencil medium. Early June, 3:30 afternoon, rural Prince Edward Island in the late 19th century. From inside Rachel Lynde's kitchen, view her seated in THREE-QUARTER PROFILE at an open window in the left foreground, her two hands pausing over cotton knitting in her lap, head turned to watch the road. Full cheeks, dark pinned bun, muted plum dress and cream apron, curious lifted eyebrow. Beyond the window, a clear small side-view silhouette of shy 60-year-old bearded Matthew, in best dark suit and visible white collar, sits alone in a buggy drawn by one sorrel mare traveling up the red hill to the right. Horse, reins, buggy wheels and Matthew are coherently connected and grounded on the road. Warm daylight, soft orchard pink-white blossoms below the window, fresh green hill with a glimpse of the little brook. Visual focus is Rachel's questioning eye-line to Matthew's unusual excursion; gentle observational humor, inviting summer air. Keep the distant traveler modest in scale, the window as a quiet framing device. No Anne, no children, no later scene, no train, no orphanage. Natural anatomy and clear knitting hand positions; no duplicate limbs. No text, border, watermark, split panels, anime features, sepia, or actor likeness.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "09fdbc62f13ef63adc5696b9417ea2e49e8047b9be34eb426539cce72728ef9a",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "marilla-cuthbert-adult-v1",
+      "active": false,
+      "prompt": "Use case: illustration-story. ONE individual portrait vertical 2:3, stable ID marilla-cuthbert-adult-v1, original Anne of Green Gables literary gouache. Input portrait is only a MEDIUM/PALETTE reference, not her identity. Marilla is a tall thin angular middle-aged woman, apparent early 50s an art estimate, lean long face, pronounced cheekbones, narrow grey eyes, dark hair with visible grey streaks pulled tightly into a hard small bun with two plain wire hairpins. Firm upright posture and rigid conscience, a restrained trace of humor at the corner of her thin mouth. No scowl or villainy. Waist-up, sober charcoal-blue high-neck late-19th-century rural Canadian dress and plain small collar. Soft east-window green reflected daylight, cream kitchen background. Original distinct face, clearly DIFFERENT from round-cheeked Rachel in the input. Contemporary gouache with pencil accents, fresh sage/cream/rust palette, no antique paper filter, no anime, no actor likeness, no text or labels; hands below crop.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "95de027c74fa9e62dc271dc7322491835ec7e51b9da8e204d4fa5959b683411b",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anne-shirley-11-v1",
+      "active": false,
+      "prompt": "Use case: illustration-story. ONE original individual portrait vertical 2:3, stable ID anne-shirley-11-v1, Anne of Green Gables at FIRST ARRIVAL, AGE ELEVEN. Input image is only a gouache style/palette reference and NOT a face reference. A plainly eleven-year-old thin, small, freckled girl with a narrow pale face, broad forehead, very pointed pronounced chin, large expressive grey-green eyes of natural proportions, wide mobile sweet-lipped mouth, thick copper-red hair parted in the middle and two long heavy braids down her back. No anime bangs. She wears a faded brown sailor hat and a plain tight yellowish-grey wincey dress with short unpuffed sleeves. Scrawny young child shoulders and flat child torso, no makeup, no teen/adult glamour. Look of vivid imagination mixed with vulnerable hopeful anticipation. Waist-up, slightly averted gaze. Outdoor pale orchard-green and sky-blue background, warm natural summer daylight. Match the luminous painted gouache and fine colored-pencil medium of the reference. Distinct original face, no actress or known anime design, no text, no labels, no other people, hands below crop.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "3cd996a723f9cc0d139d76bf1d711bad94726c82c0f0fe78b19f29a9e2eeaeb1",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "diana-barry-11-v1",
+      "active": false,
+      "prompt": "Use case: illustration-story. ONE individual portrait. Diana Barry stable ID diana-barry-11-v1. A cheerful eleven-year-old girl, clearly a young child, plumper and a little shorter than Anne, round rosy cheeks, bright black-brown eyes, glossy black hair center-parted and tied back neatly, child face with merry easy smile, natural eye proportions. Modest blue-green cotton dress with a small white collar, sleeves ordinary and unpuffed. No makeup or adult glamour. Match only the original literary gouache/pencil medium and natural June daylight palette of the attached Rachel portrait, NOT her face or age. Vertical 2:3, one waist-up subject with hands below crop. Late-19th-century rural Prince Edward Island, soft pale green orchard backdrop. Original invented face, no actor or anime likeness, no labels or text, no antique paper filter.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "954796498cd8b7e95a97a16115fa3599fbe8e6512a88dfcb28903aeeadb3526b",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "gilbert-blythe-13-v1",
+      "active": false,
+      "prompt": "Use case: illustration-story. ONE individual portrait. Gilbert Blythe stable ID gilbert-blythe-13-v1. A tall thirteen-year-old schoolboy, early adolescent BOY, curly chestnut brown hair, roguish hazel eyes, mouth twisted into a teasing confident smile. Slender young shoulders, boyish smooth face, no beard. Plain cream collared shirt, brown tweed vest and muted dark jacket of a rural late-Victorian schoolchild. No adult glamour. Match only the original literary gouache/pencil medium and natural June daylight palette of the attached Rachel portrait, NOT her face or age. Vertical 2:3, one waist-up subject with hands below crop. Late-19th-century rural Prince Edward Island, soft pale green orchard backdrop. Original invented face, no actor or anime likeness, no labels or text, no antique paper filter.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "1bd66264f8e0ffd7fac9807ec077ff754572fa24be69152c9bc194d21cd0fac1",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "matthew-cuthbert-60-v2",
+      "active": false,
+      "prompt": "Use case: identity-preserve. Edit this Matthew Cuthbert reference portrait with ONE material canonical correction: his full soft beard must be predominantly medium warm BROWN, with only sparse fine grey strands, as stated in chapter 2. Preserve the exact same sixty-year-old face, eyes, nose, mouth, iron-grey long HEAD HAIR, hat, jacket, posture, composition, painting style, colors elsewhere and 2:3 format. Only recolor the beard and moustache hair to medium warm brown; do not darken the face or make him younger. No other changes.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "9c5e60249f6a7641a0172c36bfff8f641cf28e83d4ae97c35b3bcf7e3fae32fc",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "ch01-p02",
+      "active": false,
+      "prompt": "Use case: illustration-story. Finished vertical 2:3 original contemporary literary gouache/pencil painting, same established medium and faces as supplied identity references. Rural Prince Edward Island, late 19th century, early June, natural warm light, fresh greens and cream with red-earth accents. Clear single narrative focus and attractive emotional detail. No text, panels, labels, watermark, anime features, extra limbs, or later events. Inputs 1 Rachel, 2 Marilla. Chapter 1 typeset page 2: Rachel, full-cheeked middle-aged woman in muted plum dress and cream apron, has just entered Green Gables kitchen; in the left middle ground she pauses just inside the open rear door, one hand resting naturally on the door jamb. Her lifted eyebrow and sidelong gaze are aimed at EXACTLY THREE ordinary plates laid on the supper table in the lower-right foreground. Simple small cake and a little crabapple preserves, no feast. At the far east window Marilla, tall thin angular woman with tight grey-streaked bun and plain charcoal-blue high-neck dress, sits knitting quietly, lit with cooler green vine reflections. The empty third place is the visual clue. Mellow west sun crosses the clean wooden table; two plates on the long sides and one at the end are distinct and fully on the tabletop. No other dishes that could be counted as plates; simple cups okay. No child, no Matthew, no indication who the guest will be. Camera a high-enough corner view to read all three plates and Rachel's puzzled face.",
+      "attempts": 1,
+      "generation_seconds": 80.391,
+      "master_sha256": "eefdac4d0662ee823e9b15c721778958f3ef721921012111b3165c7be87c4005",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "ch01-p03",
+      "active": false,
+      "prompt": "Use case: illustration-story. ONE finished vertical 2:3 full-page original literary gouache painting with colored-pencil accents, fresh natural June sunlight, muted sage, cream and plum, late-19th-century rural Prince Edward Island. Input1 Rachel's exact face ID: full round cheeks, middle-aged, dark greying bun, plum-brown dress and cream apron. Input2 Marilla's exact face ID: lean angular face, dark grey-streaked tight bun with two hairpins, charcoal-blue dress. Maintain established adult ages and distinct faces. No text or dialogue, no Anne, no child or Matthew, no flashback, no panels or watermark. Chapter 1 typeset page 3: A lively two-person medium view in Green Gables' very clean kitchen. Seated Marilla on the right calmly explains they are getting a boy from an orphan asylum, with the slightest dry twitch at the corner of her mouth. Her knitting rests in her lap. Rachel on the left is caught in five seconds of astonished silence, eyes widened and mouth open a little, her hands resting on her chair arms. Visual narrative is the contrast of quiet composure and genuine surprise, affectionate observational humor without caricature. Bodies fully supported by simple chairs with plausible seat and back geometry, hands natural. A strip of golden west-window light crosses the clean floor, vine-green east-window light behind Marilla. Frame both faces large enough to read at 480px, no enormous foreground objects.",
+      "attempts": 1,
+      "generation_seconds": 78.873,
+      "master_sha256": "f62b65ad941313cebe6da3514afc8abf0a983a4d7c88e4de57b592d6be2d866d",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "ch01-p04",
+      "active": false,
+      "prompt": "Use case: illustration-story. ONE finished vertical 2:3 full-page original literary gouache painting with colored-pencil accents, fresh natural June sunlight, muted sage, cream and plum, late-19th-century rural Prince Edward Island. Input1 Rachel's exact face ID: full round cheeks, middle-aged, dark greying bun, plum-brown dress and cream apron. Input2 Marilla's exact face ID: lean angular face, dark grey-streaked tight bun with two hairpins, charcoal-blue dress. Maintain established adult ages and distinct faces. No text or dialogue, no Anne, no child or Matthew, no flashback, no panels or watermark. Chapter 1 typeset page 4: Close three-quarter view dominated by Marilla on the right, calmly and steadily knitting while explaining why she yielded to Matthew's wish. Her eyes turn gently toward Rachel, a trace of inward understanding softens the firm mouth. BOTH hands visibly hold separate slender wooden knitting needles and a modest cream piece of knitting, clearly resting above her lap; no floating hands, no fused tools. Rachel's familiar round face is seen in a smaller left profile listening doubtfully, her two hands folded still on her own lap. The focus is Marilla's steady hands and expression versus Rachel's concern, rather than a dramatic argument. Sunlight falls across the working hands, uncluttered kitchen backdrop with green vines and wood. No written letter or telegram, no dream image.",
+      "attempts": 1,
+      "generation_seconds": 36.839,
+      "master_sha256": "1839646a4244c7d10ba912e0cf66e1f5bd091fc93b95d06904674248fdb67493",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "ch01-p05",
+      "active": false,
+      "prompt": "Use case: illustration-story. Finished vertical 2:3 original contemporary literary gouache/pencil painting, same established medium and faces as supplied identity references. Rural Prince Edward Island, late 19th century, early June, natural warm light, fresh greens and cream with red-earth accents. Clear single narrative focus and attractive emotional detail. No text, panels, labels, watermark, anime features, extra limbs, or later events. Input 1 is Rachel's identity reference, retain exactly her face and substantial middle-aged build. Chapter 1 typeset page 5, after the conversation: Rachel walking alone along the grassy rutted lane away from Green Gables after tea, wild rose bushes beside her. Three-quarter full-length view, her face turned slightly sideways in incredulous thought, lips just parted, brows raised, a sympathetic troubled look rather than anger. Muted plum-brown long practical dress with cream apron, adult proportions, two arms naturally at her sides, feet on the uneven lane. The distant white clapboard farmhouse with green gables is half hidden by orchard and willows behind her; bright June late-afternoon sun. Immersive vertical lane perspective, airy foliage, small pink wild roses, a storybook feeling of a neighbor carrying unexpected news. No other people, no Anne or child anywhere, no train station, no visualization of her imagined catastrophes.",
+      "attempts": 1,
+      "generation_seconds": 40.011,
+      "master_sha256": "9fe3bfaa49e4cd0757f7f65e4a06ab1adc65138e265a0402e08e875d7f591252",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch01-p01",
+      "active": false,
+      "prompt": "Use case: style-transfer. Transform image 3 (the kitchen/window scene) into the SAME ANIMATION ART STYLE as the official 2025 Anne Shirley animation stills in images 1 and 2. Images 1–2 are STYLE REFERENCES ONLY: match their exact visual language: smooth flat cel-colored characters, thin clean colored outlines, simplified expressive anime facial features and eye shapes, one crisp soft-edged cel shadow, bright clean palette, detailed softly painted green-and-blue countryside background, luminous summer sunlight. Image 3 is the SCENE/COMPOSITION target: keep Rachel Lynde, the substantial middle-aged woman at the kitchen window, watching Matthew alone in his one-horse buggy going up the red hill in early June. Her hands pause over knitting. Keep her plum practical dress and cream apron, brown hair in bun, adult age and curious face. Matthew has iron-grey head hair, a soft BROWN beard, dark best suit and white collar. Preserve the scene's 2:3 vertical layout, warm daylight, orchard blossom, eye-line, chair support and grounded horse/buggy. No Anne and no child in this chapter-1 scene. The result should look like a newly drawn frame from the SAME 2025 animation production, adapted to a vertical page. Entirely RE-DRAW character faces and hands in the reference's cel animation rendering. Remove ALL realistic skin detail, canvas grain, gouache brushwork from characters, paper texture, oil paint and colored-pencil hatching. Do not reuse the anime stills' scene or add their characters. No text, logo, border or watermark.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "d1207839a3004bccb05105f9c58883e502172d75edc89a8e2162d9c75a7d7c64",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-rachel-lynde-adult-v1",
+      "active": true,
+      "prompt": "Use case: style-transfer. Produce ONE vertical 2:3 individual character reference portrait. Image 1 is the exact ART STYLE reference: official 2025 Anne Shirley TV animation. Image 2 is the IDENTITY/AGE/OUTFIT target portrait to redraw. Match the SAME visual language as image1: clean fine colored contour lines, simplified expressive anime features with natural adult/child age distinctions, smooth flat skin without grain, cel-colored hair and clothes with one clean shadow, bright luminous colors, softly hand-painted verdant background. The result should look like a portrait from that same 2025 animation production, with the target's original face identity translated coherently. Preserve target hair, clothes and actual age. No photographic skin texture, no gouache brush texture on faces, no oil canvas, no hatch lines. No text, labels, logos or border. Rachel Lynde, substantial MIDDLE-AGED adult approximately 50 as an art estimate, full round cheeks, dark bun with grey strands, small natural smile and sharp observant eyes, plum-brown practical dress and cream apron. Keep visible adult maturity with understated eye-corner and mouth lines; not a youthful heroine.",
+      "attempts": 1,
+      "generation_seconds": 31.289,
+      "master_sha256": "6b1436c26b5b56873275102b07c043d872b52eee550de5aba9e3edfd3e0ad57d",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-marilla-cuthbert-adult-v1",
+      "active": true,
+      "prompt": "Use case: style-transfer. Produce ONE vertical 2:3 individual character reference portrait. Image 1 is the exact ART STYLE reference: official 2025 Anne Shirley TV animation. Image 2 is the IDENTITY/AGE/OUTFIT target portrait to redraw. Match the SAME visual language as image1: clean fine colored contour lines, simplified expressive anime features with natural adult/child age distinctions, smooth flat skin without grain, cel-colored hair and clothes with one clean shadow, bright luminous colors, softly hand-painted verdant background. The result should look like a portrait from that same 2025 animation production, with the target's original face identity translated coherently. Preserve target hair, clothes and actual age. No photographic skin texture, no gouache brush texture on faces, no oil canvas, no hatch lines. No text, labels, logos or border. Marilla Cuthbert, tall lean angular MIDDLE-AGED adult around50 as art estimate, long angular face, dark hair with distinct grey streaks in tight bun and TWO plain wire pins. Restrained grey eyes, firm mouth with faint humor, charcoal-blue plain high-neck dress. A few subtle maturity lines. Clearly different from round-cheeked Rachel.",
+      "attempts": 1,
+      "generation_seconds": 61.368,
+      "master_sha256": "ec39667964cd3612b5528fd16ae7e655896c3dbefeee20c8f870b10dc08f684b",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-matthew-cuthbert-60-v1",
+      "active": true,
+      "prompt": "Use case: style-transfer. Produce ONE vertical 2:3 individual character reference portrait. Image 1 is the exact ART STYLE reference: official 2025 Anne Shirley TV animation. Image 2 is the IDENTITY/AGE/OUTFIT target portrait to redraw. Match the SAME visual language as image1: clean fine colored contour lines, simplified expressive anime features with natural adult/child age distinctions, smooth flat skin without grain, cel-colored hair and clothes with one clean shadow, bright luminous colors, softly hand-painted verdant background. The result should look like a portrait from that same 2025 animation production, with the target's original face identity translated coherently. Preserve target hair, clothes and actual age. No photographic skin texture, no gouache brush texture on faces, no oil canvas, no hatch lines. No text, labels, logos or border. Matthew Cuthbert is SIXTY, narrow gentle weathered face and long nose, shaggy iron-grey HEAD hair to collar, soft medium BROWN beard and moustache with sparse grey. Shy mild gaze, stooped shoulders, worn dark hat, dark-brown best jacket and white collar. Do not turn him into a young adult.",
+      "attempts": 1,
+      "generation_seconds": 78.949,
+      "master_sha256": "304ea69d45662106c3bfd441c342b286acb1337f3b2b8b952c8f851aa054ab58",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-anne-shirley-11-v1",
+      "active": true,
+      "prompt": "Use case: style-transfer. ONE vertical 2:3 waist-up child character portrait. Image1 is the official 2025 Anne Shirley animation STYLE reference. Image2 is the portrait to REDRAW: preserve that child's original distinctive face proportions, hair, clothing, exact age and expression, translated into the SAME visual language as image1. Clean fine colored line art, simple expressive anime face, big lively but natural age-appropriate eyes, smooth flat skin, crisp restrained cel shadows on character, fresh clear colors, softly painted sunny green orchard background. Do not retain photographic skin pores, pencil hatching, paint impasto, canvas or paper grain. No labels/text/logos, no adult glamour. Anne Shirley FIRST ARRIVAL AGE ELEVEN, thin child, small pale freckled face, broad forehead, pointed chin, large grey-green eyes, wide expressive mouth, two thick copper-red braids, faded brown sailor hat, plain tight yellowish-grey wincey dress with no puffed sleeves. Preserve the target's outfit and copper hair; do not copy the official reference's purple costume or bright scarlet hair.",
+      "attempts": 1,
+      "generation_seconds": 22.279,
+      "master_sha256": "24fb6c0927e37b37a884e0db2f80dcac6a5ec0e5df02fe9562b868f61b6b2f74",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-diana-barry-11-v1",
+      "active": true,
+      "prompt": "Use case: style-transfer. ONE vertical 2:3 waist-up child character portrait. Image1 is the official 2025 Anne Shirley animation STYLE reference. Image2 is the portrait to REDRAW: preserve that child's original distinctive face proportions, hair, clothing, exact age and expression, translated into the SAME visual language as image1. Clean fine colored line art, simple expressive anime face, big lively but natural age-appropriate eyes, smooth flat skin, crisp restrained cel shadows on character, fresh clear colors, softly painted sunny green orchard background. Do not retain photographic skin pores, pencil hatching, paint impasto, canvas or paper grain. No labels/text/logos, no adult glamour. Diana Barry AGE ELEVEN, round rosy child cheeks, bright nearly-black eyes and glossy black hair, plumper than Anne. Merry friendly expression. Center-parted black hair tied back with dark blue ribbon, modest teal-blue dress and small white collar. Clearly distinct from Anne.",
+      "attempts": 1,
+      "generation_seconds": 41.989,
+      "master_sha256": "627fad7b6466140cc9c779c4613fb3e6588632f6b03c6d20289b26cc8f6abf3b",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-gilbert-blythe-13-v1",
+      "active": true,
+      "prompt": "Use case: style-transfer. ONE vertical 2:3 waist-up child character portrait. Image1 is the official 2025 Anne Shirley animation STYLE reference. Image2 is the portrait to REDRAW: preserve that child's original distinctive face proportions, hair, clothing, exact age and expression, translated into the SAME visual language as image1. Clean fine colored line art, simple expressive anime face, big lively but natural age-appropriate eyes, smooth flat skin, crisp restrained cel shadows on character, fresh clear colors, softly painted sunny green orchard background. Do not retain photographic skin pores, pencil hatching, paint impasto, canvas or paper grain. No labels/text/logos, no adult glamour. Gilbert Blythe AGE THIRTEEN, slender early adolescent schoolboy, curly chestnut brown hair, roguish hazel eyes, boyish smooth face, teasing smile, cream collared shirt, brown tweed vest, modest dark jacket. Keep him a thirteen-year-old BOY, neither a small child nor an adult.",
+      "attempts": 1,
+      "generation_seconds": 71.039,
+      "master_sha256": "a9bd3cb59fbd7daab396415d8f50d4b07f89e1d1efba42d57cdcfe6e18683881",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch01-p01-v2",
+      "active": true,
+      "prompt": "Use case: identity-preserve. Image1 is the scene target. Image2 is Rachel's approved identity-and-age reference. Change ONLY Rachel's age/face details in image1 to match image2: she is a substantial MIDDLE-AGED woman around50, with subtle eye-corner and mouth maturity lines and distinct grey strands in the brown bun. Preserve her curious side profile and eye-line to the buggy. Keep the SAME established 2025 Anne Shirley cel-animation style, clean line art, all colors, position, knitting hands, costume, composition, window, horse, Matthew, countryside and 2:3 framing. Do not change the background or pose. No text.",
+      "attempts": 1,
+      "generation_seconds": 30.155,
+      "master_sha256": "75daae3af73b71227dc8750f1f79c711b27e462fdc29c8fae3a7f6b0f91b955c",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch01-p02",
+      "active": true,
+      "prompt": "Use case: style-transfer. ONE vertical 2:3 finished illustration. Image1 is official 2025 Anne Shirley exact animation STYLE reference; image2 is Rachel's approved FACE AND AGE reference; image3 is Marilla's approved FACE AND AGE reference; image4 is the SCENE target. Completely redraw image4 in the SAME 2025 animation style: thin clean colored line art, smooth flat cel-colored characters with crisp simple shadows, simplified expressive faces, luminous detailed softly painted countryside/kitchen background. Preserve scene: Rachel at left just entering Green Gables kitchen notices EXACTLY THREE ordinary supper plates on the wooden table, one empty third place prompting curiosity. Marilla sits knitting in the background at east window. Keep the two clearly MIDDLE-AGED faces and dark grey-streaked buns exactly consistent with refs2/3, Rachel round and plum-dressed with apron, Marilla lean and charcoal-blue-dressed. Natural plausible hands/chair support. Mellow June west sunlight and green vine-reflected east light. No child or Matthew, no extra people, no later-event hints, no photographic skin or canvas/oil/pencil texture. No text, labels or logos.",
+      "attempts": 1,
+      "generation_seconds": 148.724,
+      "master_sha256": "951b8a7d26825433031877b615a86575b61f67d9ab9efa974d340f28137cc3a4",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch01-p05",
+      "active": true,
+      "prompt": "Use case: style-transfer. ONE vertical 2:3 finished illustration. Image1 is official 2025 Anne Shirley animation STYLE reference. Image2 is Rachel's approved FACE/AGE reference. Image3 is the composition target to redraw. Same 2025 animation cel style: fine clean contour, smooth flat skin, crisp simple shadows, vivid fresh natural June colors, detailed softly painted green countryside. Match Rachel's round middle-aged face around50, brown bun with grey strands, plum-brown practical long dress and cream apron in ref2. Keep the scene in target3: she walks ALONE out along the grassy rutted wild-rose-bordered lane, Green Gables half hidden behind orchard, with incredulous concern and sympathy in her expression. Clear grounded steps and arms. Maintain her mature age and substantial body. No other person, no Anne, no child, no future scene. No realistic skin pores, paper/canvas texture, oil strokes, text, labels or logo.",
+      "attempts": 1,
+      "generation_seconds": 67.953,
+      "master_sha256": "3706e41db6364b00c737244387b63f668cf501fcecd72fae07f3e2cbacbd4010",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch01-p03",
+      "active": true,
+      "prompt": "Use case: style-transfer. ONE vertical 2:3 full-page literary scene. Redraw image4 in exactly the SAME 2025 Anne Shirley TV animation art style shown in image1. Image2 is Rachel's APPROVED ANIME FACE/AGE, image3 Marilla's APPROVED ANIME FACE/AGE. Use those exact mature faces rather than inventing younger faces. Fine clean colored line art, smoothly flat cel-colored characters, simple crisp shadows, expressive anime features, rich softly painted background, fresh bright natural June light and green reflections. No photographic skin, gouache grain, oil paint, pencil hatching, text, labels, logos or watermark. Preserve the target's two distinct characters, their clothes, supported body positions and appropriate scene. Late-19th-century Green Gables kitchen. No Anne, child, Matthew, imagined event or future event. The visual focus: Rachel on the left is struck dumb with astonishment for five seconds, eyebrows lifted and mouth slightly open; seated Marilla on the right calmly tells her about getting a boy from the asylum. Subtle dry humor at Marilla's mouth. Rachel's hands rest on chair arms; Marilla's knitting is in her lap. Keep both faces large and readable at480px.",
+      "attempts": 1,
+      "generation_seconds": 36.766,
+      "master_sha256": "893d2486b7a97a1b90f3a1f5db5898f7dc0bda23af94f5a4990647909875ea61",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch01-p04",
+      "active": true,
+      "prompt": "Use case: style-transfer. ONE vertical 2:3 full-page literary scene. Redraw image4 in exactly the SAME 2025 Anne Shirley TV animation art style shown in image1. Image2 is Rachel's APPROVED ANIME FACE/AGE, image3 Marilla's APPROVED ANIME FACE/AGE. Use those exact mature faces rather than inventing younger faces. Fine clean colored line art, smoothly flat cel-colored characters, simple crisp shadows, expressive anime features, rich softly painted background, fresh bright natural June light and green reflections. No photographic skin, gouache grain, oil paint, pencil hatching, text, labels, logos or watermark. Preserve the target's two distinct characters, their clothes, supported body positions and appropriate scene. Late-19th-century Green Gables kitchen. No Anne, child, Matthew, imagined event or future event. The visual focus: Marilla calmly knits while discussing Matthew's wish. Her expression is steady and slightly softened, her two anatomically clear hands holding separate slender needles over a modest cream knitted piece and supported lap. Rachel in smaller left profile listens doubtfully with hands resting together. Preserve exact face difference: Marilla lean/long/angular, Rachel round/full-cheeked. Warm sunlight across hands.",
+      "attempts": 1,
+      "generation_seconds": 72.655,
+      "master_sha256": "827712d7f395f826069071e262cca9bcc395c7c0a3d0a780a8064b907d0a61a9",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p01",
+      "active": true,
+      "prompt": "Use case: illustration-story. ONE new vertical 2:3 full-page scene, exactly the established official 2025 Anne Shirley cel animation STYLE in image1: fine clean colored outline, flat smooth characters with restrained crisp cel shadows, simplified expressive anime faces, luminous softly painted green summer landscape and blue sky. Input2 is Matthew's approved EXACT FACE/AGE reference, input3 Anne's approved EXACT FACE/AGE reference. Keep them consistent. Matthew: sixty, long iron-grey head hair, BROWN soft beard, gentle long nose, dark best suit, dark felt hat and white collar. Anne: ELEVEN, thin small freckled face with pointed chin, copper-red braids, faded brown sailor hat, plain tight yellowish-grey wincey dress, young child proportions. Late19th-century rural Prince Edward Island Bright River station, June late-afternoon. No text, signage letters, labels, logos, anime screenshot collage, paint/canvas grain or photographic skin. Chapter2 typeset page1 ONLY. Matthew stands awkwardly beside the small station ticket-office door, asking a brisk middle-aged stationmaster about the train. Medium side view showing Matthew's hesitant face and stooped posture, stationmaster in a simple dark railway coat with cap and short neat dark moustache turns toward him holding one ordinary door key. Their hands are natural and separated, no touching. The train has already gone; tracks and empty long wooden platform recede behind them. At the extreme far end, a SMALL distant young girl in the approved brown hat and yellowish-grey dress sits rigidly waiting on a STACK OF SHINGLES, her worn brown carpetbag beside her on the stack. Her silhouette is enough; do not place her in foreground or show greeting yet. The central contrast is Matthew's confusion and the stationmaster's matter-of-factness. Inviting green countryside glimpsed beyond platform. No visible train, no horse or buggy on platform, no other passengers.",
+      "attempts": 1,
+      "generation_seconds": 36.447,
+      "master_sha256": "225ea58b86fac2b2aadaaf7966693a5e81ac67e0290f8a383484ece744ca22fb",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p02",
+      "active": true,
+      "prompt": "Use case: illustration-story. ONE new vertical 2:3 full-page scene, exactly the established official 2025 Anne Shirley cel animation STYLE in image1: fine clean colored outline, flat smooth characters with restrained crisp cel shadows, simplified expressive anime faces, luminous softly painted green summer landscape and blue sky. Input2 is Matthew's approved EXACT FACE/AGE reference, input3 Anne's approved EXACT FACE/AGE reference. Keep them consistent. Matthew: sixty, long iron-grey head hair, BROWN soft beard, gentle long nose, dark best suit, dark felt hat and white collar. Anne: ELEVEN, thin small freckled face with pointed chin, copper-red braids, faded brown sailor hat, plain tight yellowish-grey wincey dress, young child proportions. Late19th-century rural Prince Edward Island Bright River station, June late-afternoon. No text, signage letters, labels, logos, anime screenshot collage, paint/canvas grain or photographic skin. Chapter2 typeset page2 ONLY. The first shy handshake at the far end of Bright River's wooden platform: a full-body two-shot, eleven-year-old Anne left and sixty-year-old Matthew right, their RIGHT HANDS gently meeting once at the center with anatomically clear wrist/forearm connection, five fingers each naturally overlapping in an ordinary handshake. Anne has stood up from a modest stacked pile of wooden shingles behind her; her LEFT hand holds the worn old-fashioned BROWN FABRIC CARPETBAG by its short handle, bag hanging near her left knee. Not a suitcase. Matthew leans slightly toward her with a gentle surprised half-smile, his LEFT arm relaxed by his own side. Anne looks up hopefully and talks brightly, distinctly small and thin beside him, child's flat torso and no makeup. Both pairs of feet rest on the same platform plane, contact shadows clear. Quiet green station building and distant blooming wild cherry at the track bend, warm natural June light. No stationmaster, no train, no additional people, no later journey or events.",
+      "attempts": 1,
+      "generation_seconds": 126.125,
+      "master_sha256": "3788c078d27b84fc4585fd1339e5b7361b95c237aba43d2d93299e5902bb8ad5",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p03",
+      "active": true,
+      "prompt": "Use case: illustration-story. A new single vertical 2:3 full-page illustration for Anne of Green Gables. Match EXACTLY the 2025 Anne Shirley TV animation STYLE of image1: fine clean colored contours, smooth flat cel-painted characters with restrained crisp shadows, simplified expressive anime features and lush softly painted countryside. Input2 is Matthew's approved exact identity/age (sixty, iron-grey head hair, soft BROWN beard, gentle long-nosed face, dark felt hat, brown best suit and white collar). Input3 is Anne's approved exact identity/age (ELEVEN, small thin freckled child, pointed chin, grey-green eyes, copper-red braids, brown sailor hat, plain yellowish-grey wincey dress). Preserve faces, ages, hats and costumes. Early June in late19th-century Prince Edward Island. The single open buggy has ONE bench, Anne at viewer-left, Matthew at viewer-right with clearly connected reins in his hands. Child is visibly smaller than adult. No text/logos, split panels, realistic skin, paper grain or oil texture. No future event or literal visualization of imagined fantasies. Chapter2 typeset page3. They have left the village and are driving through a road cutting with banks several feet above their heads. A blooming wild-plum branch brushes the side of the buggy: Anne reaches outward/up with ONE hand and breaks off a small white-flowered twig, looking delighted at it. Her other hand is supported on her lap. Matthew listens gently while driving, both hands low with reins extending coherently forward. White birch trunks and white blossom above the banks, warm late-afternoon air. Camera at passenger-side medium distance, clear view of Anne's face and the reaching hand; both seated with visible bench/back support. The horse can be outside the crop; no disconnected horse parts. Do not put them walking beside the buggy or standing.",
+      "attempts": 1,
+      "generation_seconds": 69.201,
+      "master_sha256": "9beb18315b9775f13130e060fb17a466b6001239464808d8a3314fafd218c38a",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p04",
+      "active": true,
+      "prompt": "Use case: illustration-story. A new single vertical 2:3 full-page illustration for Anne of Green Gables. Match EXACTLY the 2025 Anne Shirley TV animation STYLE of image1: fine clean colored contours, smooth flat cel-painted characters with restrained crisp shadows, simplified expressive anime features and lush softly painted countryside. Input2 is Matthew's approved exact identity/age (sixty, iron-grey head hair, soft BROWN beard, gentle long-nosed face, dark felt hat, brown best suit and white collar). Input3 is Anne's approved exact identity/age (ELEVEN, small thin freckled child, pointed chin, grey-green eyes, copper-red braids, brown sailor hat, plain yellowish-grey wincey dress). Preserve faces, ages, hats and costumes. Early June in late19th-century Prince Edward Island. The single open buggy has ONE bench, Anne at viewer-left, Matthew at viewer-right with clearly connected reins in his hands. Child is visibly smaller than adult. No text/logos, split panels, realistic skin, paper grain or oil texture. No future event or literal visualization of imagined fantasies. Chapter2 typeset page4. Anne talks eagerly about the unfamiliar red roads and asks questions; Matthew listens quietly from the same bench. A medium three-quarter frontal view includes Anne making ONE small open-handed questioning gesture above her lap while the other hand holds the small plum blossom twig near her lap; her lively hopeful face looks toward Matthew. Matthew has a mild shy listening expression, hands firmly holding reins low. The red-earth lane curves away through green meadows and flowering orchards; warm clear late-afternoon light. One uncomplicated readable focus is her unstoppable curiosity and his patient attention. No fancy imagined dress, no flashback ship or orphanage, no drawn speech or writing.",
+      "attempts": 1,
+      "generation_seconds": 105.683,
+      "master_sha256": "6eb8033cbf8f843ddecf30ca405e300291ffc91e76c31d8e8f3c42b9876f88d2",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p05",
+      "active": true,
+      "prompt": "Use case: illustration-story. A new single vertical 2:3 full-page illustration for Anne of Green Gables. Match EXACTLY the 2025 Anne Shirley TV animation STYLE of image1: fine clean colored contours, smooth flat cel-painted characters with restrained crisp shadows, simplified expressive anime features and lush softly painted countryside. Input2 is Matthew's approved exact identity/age (sixty, iron-grey head hair, soft BROWN beard, gentle long-nosed face, dark felt hat, brown best suit and white collar). Input3 is Anne's approved exact identity/age (ELEVEN, small thin freckled child, pointed chin, grey-green eyes, copper-red braids, brown sailor hat, plain yellowish-grey wincey dress). Preserve faces, ages, hats and costumes. Early June in late19th-century Prince Edward Island. The single open buggy has ONE bench, Anne at viewer-left, Matthew at viewer-right with clearly connected reins in his hands. Child is visibly smaller than adult. No text/logos, split panels, realistic skin, paper grain or oil texture. No future event or literal visualization of imagined fantasies. Chapter2 typeset page5. Anne twitches one thick copper-red braid over her shoulder and holds its END up before Matthew's eyes to ask its color. Close medium two-shot: Anne on viewer-left holds her OWN braid in one visible hand, face vulnerable and questioning; her other hand rests in her lap. Matthew on viewer-right turns his mild eyes to the braid with gently uncertain expression, retaining both hands on the reins below chest level. Both sit securely on the same buggy bench. Soft afternoon greenery and a small brook in background, no grand blossom tunnel yet. Natural arms, the braid visibly attached to her own scalp, no pulling, no body contact, no extra hands. Emotion is a child's insecurity meeting an honest kind listener.",
+      "attempts": 1,
+      "generation_seconds": 34.166,
+      "master_sha256": "e5fd35aab5fca1bc472f4833818a58418a5e2340a91ccbb312d6f0718c78d28a",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p06",
+      "active": true,
+      "prompt": "Use case: illustration-story. ONE new vertical 2:3 full-page scene for Anne of Green Gables, same exact 2025 Anne Shirley TV animation STYLE as image1: fine colored line art, smooth flat cel-painted characters, restrained crisp shadows, expressive anime faces and lush softly painted backgrounds. Input2 is approved Matthew face and age SIXTY (iron-grey head hair, soft BROWN beard, brown best suit, dark hat, white collar). Input3 is approved Anne face and age ELEVEN (small thin freckled face, pointed chin, grey-green eyes, thick copper-red braids, faded brown sailor hat and plain yellowish-grey wincey dress). Keep those exact separate identities and young-child/adult proportions. Both sit securely on ONE bench of a single open buggy, Anne viewer-left, Matthew viewer-right with clearly connected reins. Late19th-century Prince Edward Island, early June, light progressing toward sunset. No text/logos/panels, realistic skin texture, oil/paper grain, extra people or later events. Chapter2 typeset page6: The first astonished silence in the Avenue. Towering wide-spreading APPLE trees arch over the road into a long cathedral-like canopy of snowy white blossom. Under branches the air has PURPLE TWILIGHT; far ahead a glimpse of painted rose sunset sky glows like a small rose window. Anne leans back on the buggy bench with both thin hands CLASPED before her on her lap and face lifted in rapture toward blossom, mouth gently parted, utterly silent. Matthew glances toward her with kind uncertainty while driving. Compose the pair in the lower third with a readable three-quarter profile of Anne and the soaring blossom canopy taking upper two-thirds, deliberate depth and fresh luminous colors. No church architecture or religious imagery, only the literal avenue. Do not show Anne reaching/grabbing blossoms on this page.",
+      "attempts": 1,
+      "generation_seconds": 120.559,
+      "master_sha256": "cbf54f1e94ad1096eafa1fcfdf426b100f12a7384d48f54790238202fb62611a",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p07",
+      "active": true,
+      "prompt": "Use case: illustration-story. ONE new vertical 2:3 full-page scene for Anne of Green Gables, same exact 2025 Anne Shirley TV animation STYLE as image1: fine colored line art, smooth flat cel-painted characters, restrained crisp shadows, expressive anime faces and lush softly painted backgrounds. Input2 is approved Matthew face and age SIXTY (iron-grey head hair, soft BROWN beard, brown best suit, dark hat, white collar). Input3 is approved Anne face and age ELEVEN (small thin freckled face, pointed chin, grey-green eyes, thick copper-red braids, faded brown sailor hat and plain yellowish-grey wincey dress). Keep those exact separate identities and young-child/adult proportions. Both sit securely on ONE bench of a single open buggy, Anne viewer-left, Matthew viewer-right with clearly connected reins. Late19th-century Prince Edward Island, early June, light progressing toward sunset. No text/logos/panels, realistic skin texture, oil/paper grain, extra people or later events. Chapter2 typeset page7: At the crest of a hill they see Barry's pond for the first time. An inviting broad prospect in vertical format: buggy and seated pair in the lower-left foreground, Anne's lively small face and a modest hand gesture toward the luminous pond, Matthew attentively driving. Below lies a LONG WINDING POND spanned midway by a small real bridge; below bridge water glows crocus/rose/ethereal green in the sunset, distant amber sandhills and dark blue gulf beyond. Above bridge fir/maple shadow makes the pond darkly translucent. Small grey house half behind a white apple orchard on the slope beyond with ONE lit window; no visible Green Gables yet, screened by a bush. Keep their buggy on the crest lane, not on the bridge. This is naming the Lake of Shining Waters, not a fantasy map; no labels or written words.",
+      "attempts": 1,
+      "generation_seconds": 77.115,
+      "master_sha256": "61e3bb6ed3268a5cb9a53b5567816aaa7de6777ca9a7abbd3ab6a792090ee57d",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p08",
+      "active": true,
+      "prompt": "Use case: illustration-story. ONE new vertical 2:3 full-page scene for Anne of Green Gables, same exact 2025 Anne Shirley TV animation STYLE as image1: fine colored line art, smooth flat cel-painted characters, restrained crisp shadows, expressive anime faces and lush softly painted backgrounds. Input2 is approved Matthew face and age SIXTY (iron-grey head hair, soft BROWN beard, brown best suit, dark hat, white collar). Input3 is approved Anne face and age ELEVEN (small thin freckled face, pointed chin, grey-green eyes, thick copper-red braids, faded brown sailor hat and plain yellowish-grey wincey dress). Keep those exact separate identities and young-child/adult proportions. Both sit securely on ONE bench of a single open buggy, Anne viewer-left, Matthew viewer-right with clearly connected reins. Late19th-century Prince Edward Island, early June, light progressing toward sunset. No text/logos/panels, realistic skin texture, oil/paper grain, extra people or later events. Chapter2 typeset page8, ending: After crossing the bridge and climbing the further hill, Anne has just correctly guessed which distant house is Green Gables. The SUN HAS SET, clear mellow afterlight, marigold sky behind a distant dark church spire to the west. Small valley below and gently rising slope with a few farmsteads. Far LEFT, far back from the road, a white farmhouse half-hidden by blossoming trees in surrounding woods; ONE bright white star hangs above it in the southwest sky. Medium side-front view of Anne in the foreground seated in buggy, ONE hand pointing toward that distant house, her wistful hopeful face illuminated by afterglow. Matthew beside her turns a pleased look toward her, hands low on reins; no dramatic whipping. Preserve safe seated positions, child smaller than him. No house arrival yet, no Marilla or Rachel, no approaching disappointment.",
+      "attempts": 1,
+      "generation_seconds": 36.441,
+      "master_sha256": "82ac8072cbfb9c0cd7fe57ed7efbd080345bb4e161affd2937d210c8228a62fa",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch02-p09",
+      "active": true,
+      "prompt": "Use case: illustration-story. One vertical 2:3 new scene in exactly the 2025 Anne Shirley TV animation style: fine clean colored linework, flat smooth cel-painted characters, restrained crisp shadows and soft painted background. Reference1 official animation STYLE. Reference2 Matthew's exact identity SIXTY, iron-grey head hair, BROWN beard, dark hat, brown best suit/white collar. Reference3 Anne's exact identity ELEVEN, thin freckled child, grey-green eyes, copper braids, brown sailor hat, plain yellowish-grey wincey dress. Chapter2 last page: almost dark in Green Gables yard, poplars rustle overhead. Anne has her feet securely on the ground and follows Matthew toward the farmhouse doorway, holding her battered brown floral FABRIC CARPETBAG in both hands near her waist; she looks up toward the trees with hopeful wonder. Matthew at the stone threshold glances back with quiet worried tenderness, one hand near the door latch. Cool deep-blue twilight and a little warm window light, no midday sun. Both remain naturally grounded. No Marilla/Rachel, no revelation or argument yet, no carrying/levitation pose, no text, lettering, logos, oil/canvas/paper grain or realistic skin detail. Gentle anticipation is the focus.",
+      "attempts": 2,
+      "generation_seconds": null,
+      "master_sha256": "030eb40a65e09ee49b9e093ec0f8aabf09b85e6805cc200fbb6230514673a523",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch07-p01",
+      "active": true,
+      "prompt": "Use case: illustration-story. ONE vertical 2:3 original scene drawn in exactly the 2025 Anne Shirley TV animation style of image1: fine clean colored contour lines, smooth flat cel-painted characters with simple crisp shadows, expressive anime faces and softly painted backgrounds. Image2 is the exact mature Marilla identity (long lean angular face, grey eyes, grey-streaked dark tight bun with two wire pins, charcoal-blue high-neck plain dress). Image3 is the exact Anne identity at ELEVEN (small thin freckled child with pointed chin, grey-green eyes, copper-red braids). Chapter7 typeset page1: in the plain upstairs east-gable bedroom at night, Marilla sits properly in a simple wooden chair beside the bed. Anne kneels ON THE FLOOR at Marilla's knee, resting on her own heels, looking gravely UP into Marilla's embarrassed puzzled face. Anne wears a fully modest long-sleeved off-white cotton NIGHTDRESS; no hat, her same two braids. Anne's two hands rest on her own lap. Marilla's two hands rest on her own knees. Natural supported postures, chair feet and child's knees/feet clearly on the wooden floor. This is the gentle awkward conversation before Anne's first prayer; no scolding violence. Safe candle in a holder on a stable bedside table, soft warm candlelight, cool blue night outside the window, simple pale walls and white bed cover. No other people, written prayer, lettering, logos, halo, religious figures, imagined outdoors, photographic skin or canvas/paper grain.",
+      "attempts": 2,
+      "generation_seconds": null,
+      "master_sha256": "5c4812a32065f17b50a4cee872df4dcb129a0e6c7e03d663eaed5037a5e24873",
+      "review": "AI_REVIEWED"
+    },
+    {
+      "id": "anime-ch07-p02",
+      "active": true,
+      "prompt": "Use case: illustration-story. ONE vertical 2:3 scene in EXACT SAME 2025 Anne Shirley animation art style as image1: fine clean colored contours, smooth flat cel-painted characters, crisp restrained shadows, expressive anime faces and softly painted background. Input2 exact Marilla's MIDDLE-AGED angular face, grey-streaked dark tight bun with two wire pins, plain charcoal-blue high-neck dress. Input3 exact Anne's ELEVEN-year-old small thin freckled face, pointed chin, large grey-green eyes and two thick copper-red braids. Chapter7 page2 AFTER Anne's unconventional first prayer: Anne is tucked into the simple upstairs bed, head on a real white pillow, plain modest off-white long-sleeved nightdress beneath a light cream quilt. Awake, she looks eagerly toward Marilla to ask whether she should have said Amen rather than ending like a letter. Marilla stands at bedside, one hand lightly tucking the quilt edge and the other hand resting on the bed frame, her firm mouth betraying the smallest reluctant amused softness. Anne's hands are visibly resting atop the quilt near her chest, natural proportion, no extra arms. Warm candle in a safe holder on the bedside table, cool blue night at simple east window, quiet intimate reassurance without sentimentality. No words, written letter, prayer lettering, religious symbols, halos, hats, other people or future scenes; no photographic skin or paper grain.",
+      "attempts": 1,
+      "generation_seconds": null,
+      "master_sha256": "0f506d9c5cc1fdb3c749cfb652389e88326cfcad682874477a224b03b08d1bce",
+      "review": "AI_REVIEWED"
+    }
+  ],
+  "visual_references": "data/reading-illustrations/anne-of-green-gables/visual-references.json"
+}
