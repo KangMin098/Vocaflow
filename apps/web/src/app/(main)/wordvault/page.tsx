@@ -23,6 +23,7 @@
 import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 
+import { FlowGate } from '@/components/csat/flows/FlowGate'
 import { WordVaultHub } from '@/components/wordvault/hub/WordVaultHub'
 import { WordVaultHubChrome } from '@/components/wordvault/hub/WordVaultHubChrome'
 import { WordVaultHubSkeleton } from '@/components/wordvault/hub/WordVaultHubSkeleton'
@@ -69,6 +70,7 @@ export default async function WordVaultPage({ searchParams }: PageProps) {
     <WordVaultHubChrome activeView="hub">
       {/* 메인은 셸이 칠해진 **뒤에** 흘러 들어온다 — 아래 주석 참조 */}
       <main className="flex-1 overflow-y-auto bg-[var(--canvas,var(--bg2))] pb-12">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6"><FlowGate kind="wordvault" /></div>
         <Suspense fallback={<WordVaultHubSkeleton />}>
           <HubSection />
         </Suspense>

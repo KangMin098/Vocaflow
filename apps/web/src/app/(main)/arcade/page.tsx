@@ -35,6 +35,7 @@ import '@/components/game/arcade-reference.css';
 import type { CSSProperties } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
+import { FlowGate } from '@/components/csat/flows/FlowGate';
 import ArcadeMetaStrip from '@/components/game/ArcadeMetaStrip';
 import CourseBoard, { COURSE_CSS } from '@/components/game/CourseBoard';
 import BriefButton from '@/components/game/brief/BriefButton';
@@ -277,6 +278,7 @@ export default async function ArcadePage({
           <Image src="/illustrations/tines/scene-arcade-lab-v1.webp" alt="" width={1536} height={1024} sizes="(min-width: 1024px) 440px, 50vw" className="reference-scene hidden lg:block" />
         </header>
 
+        <FlowGate kind="arcade" />
         <ArcadeMetaStrip />
 
         {/* Lab Index — 19종이 한 화면에 깔리므로 목차가 필요하다.

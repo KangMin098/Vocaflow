@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { AreaHero } from '@/components/layout/AreaHero';
+import { FlowGate } from '@/components/csat/flows/FlowGate';
 import { MATERIAL_TONE } from '@/lib/design/tone';
 import { Screen } from '@/components/ui/ios';
 import { createClient } from '@/lib/supabase/server';
@@ -471,6 +472,7 @@ export default async function LibraryBooksPage({
   return (
     <Screen width="shelf" background="bg2" padX="md">
       <div data-shelf-wide className="books-reference-page flex flex-col gap-5 py-6 md:py-8">
+        <FlowGate kind="library" />
         {/* 「아직 없다」와 「못 읽었다」를 가른다 — 조회가 실패했을 때 빈 서가를 보여 주면
             학습자는 재고가 없다고 읽고 돌아오지 않는다(`ComicsBrowser` 와 같은 규칙). */}
         {catalogFailed ? (

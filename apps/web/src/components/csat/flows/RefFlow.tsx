@@ -9,10 +9,13 @@ import { useEffect, useRef, useState } from 'react'
 
 import * as MAP from './ref/map.generated'
 import * as KICE from './ref/kice.generated'
+import * as LIBRARY from './platform/library'
+import * as WORDVAULT from './platform/wordvault'
+import * as ARCADE from './platform/arcade'
 import s from './flows.module.css'
 
-export type FlowKind = 'map' | 'kice'
-const SRC = { map: MAP, kice: KICE } as const
+export type FlowKind = 'map' | 'kice' | 'library' | 'wordvault' | 'arcade'
+const SRC = { map: MAP, kice: KICE, library: LIBRARY, wordvault: WORDVAULT, arcade: ARCADE } as const
 
 export function RefFlow({ kind, cta, onEnd, onSkip, full = false }: {
   kind: FlowKind

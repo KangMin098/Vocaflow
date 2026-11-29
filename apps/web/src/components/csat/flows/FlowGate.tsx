@@ -11,11 +11,17 @@ import { useFocusTrap } from '@/lib/ui/use-focus-trap'
 import { RefFlow, type FlowKind } from './RefFlow'
 import s from './flows.module.css'
 
-export const FLOW_TITLE: Record<FlowKind, string> = { map: '학습지도는 어떻게 데려가나', kice: '기출분석은 무엇을 남기나' }
+export const FLOW_TITLE: Record<FlowKind, string> = {
+  map: '학습지도는 어떻게 데려가나', kice: '기출분석은 무엇을 남기나',
+  library: '책 한 권이 내 영어가 되기까지', wordvault: '외운 단어가 시험장에서 떠오르게', arcade: '게임 한 판이 복습 한 바퀴',
+}
 export const FLOW_CTA: Record<FlowKind, { label: string; href: string }> = {
   // 오늘 꼭지가 있으면 「길」 이 그 꼭지를 맨 위에 둔다 — 대문은 그 자리로 보낸다(실제 꼭지 연결은 다음 차수)
   map: { label: '오늘 꼭지 열기', href: '/csat/goal' },
   kice: { label: '첫 문항 열기', href: '/csat/dissect' },
+  library: { label: '내 수준 책 고르기', href: '/library/books' },
+  wordvault: { label: '오늘의 단어 시작', href: '/wordvault/study' },
+  arcade: { label: '오늘의 한 판', href: '/arcade#bay-today' },
 }
 const KEY = (k: FlowKind) => `csat-flow-${k}`
 const read = (k: FlowKind) => { try { return localStorage.getItem(KEY(k)) === 'folded' } catch { return false } }
