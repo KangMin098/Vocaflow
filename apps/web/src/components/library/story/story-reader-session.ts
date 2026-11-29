@@ -399,6 +399,7 @@ export class StoryReaderSession {
       { completedUnitCount: counts.completedUnitCount, unitCount: this.opts.unitCount, completed: counts.completed },
       this.opts.completionLabel,
       this.opts.coverage,
+      this.opts.kind,
     )
     const label = unitLabel(input.unitIndex, this.opts.unitTitles[input.unitIndex] ?? null)
     const message = wording ? `${label} — 읽음으로 표시했어요 · ${wording.text}` : `${label} — 읽음으로 표시했어요`

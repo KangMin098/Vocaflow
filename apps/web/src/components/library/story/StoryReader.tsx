@@ -68,6 +68,7 @@ import {
 import {
   COVERAGE_LABEL,
   KIND_LABEL,
+  KIND_NAME_KO,
   READING_HELP_LINE,
   afterCompletionWording,
   boundContextNoteCount,
@@ -541,7 +542,8 @@ function ReadyReader({
             <>
               <StoryUnitText
                 key={`${releaseKey}:${unit.unitIndex}`}
-                text={unit.text}
+                  text={unit.text}
+                  media={unit.media}
                 tracing={sourceOpen && selectedAnchor !== null}
                 lookup={wordLookup}
                 tools={notesEntry}
@@ -783,7 +785,7 @@ function deriveView(state: ReadyState, snap: StoryReaderSnapshot): ReaderView {
     fullyCompleted: isFullyMarked(counts),
     lastUnitIndex,
     hasRecord,
-    wording: hasRecord ? completionWording(counts, context.completionLabel, context.coverage) : null,
+    wording: hasRecord ? completionWording(counts, context.completionLabel, context.coverage, context.kind) : null,
     next: nextActionFor({ unitIndex: unit?.unitIndex ?? null, unitCount, completedUnits: completed, lastUnitIndex }),
   }
 }
@@ -1174,10 +1176,10 @@ function PreviewReader({ state, emit, lookup }: { state: Extract<StoryReaderPage
     <header className={styles.head}>
       <Link href={CATALOG_HREF} className={styles.crumb}>← Stories</Link>
       <h1 className={styles.title} lang="en">{state.unit.unitTitle ?? state.release.title}</h1>
-      <p className={styles.meta}>첫 회차 · {state.release.kind === 'easy_reader' ? '쉬운 판' : '현대화 판'}</p>
+      <p className={styles.meta}>첫 회차 · {KIND_NAME_KO[state.release.kind]}</p>
       <StoryGuidance view={state.guidance} />
     </header>
-    <StoryUnitText text={state.unit.text} tracing={false} lookup={lookup} />
+    <StoryUnitText text={state.unit.text} media={state.unit.media} tracing={false} lookup={lookup} />
     <StoryReadingSupports view={state.readingSupports} releaseKey={state.release.releaseKey} unitIndex={0} />
     <p className={styles.statusText}>{state.unit.unitCount > 1 ? '다음 회차도 읽어 보세요. 로그인하면 읽은 위치와 단어를 저장할 수 있어요.' : '이야기를 읽었어요. 로그인하면 읽음 표시와 단어를 저장할 수 있어요.'}</p>
     <Link className={styles.cta} href={state.loginHref}>{state.unit.unitCount > 1 ? '로그인하고 2회차 읽기' : '로그인하고 기록 남기기'}</Link>

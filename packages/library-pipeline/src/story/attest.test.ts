@@ -117,7 +117,7 @@ describe('정상 판 — DB 가 다시 계산할 결속 그대로 증명한다',
     if (!r.ok) throw new Error(JSON.stringify(r))
     const rv = review(e, 'story-b1', storyResult)
     expect(r.attestation.schema).toBe('lcp-story/validation-attestation@1')
-    expect(r.attestation.validator).toEqual({ name: 'lcp-story-s2', contract: 'lcp-story/s2@1' })
+    expect(r.attestation.validator).toEqual({ name: 'lcp-story-s2', contract: 'lcp-story/s2@2' })
     expect(r.attestation.checks).toEqual({ snapshot: 'valid', policy: 'valid', edition: 'valid', reviews: 'valid' })
     expect(r.attestation.binding).toEqual({
       source_sha256: e.source.sha256,

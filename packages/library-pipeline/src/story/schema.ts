@@ -60,10 +60,10 @@ const Text = z
   .refine((s) => s.trim().length > 0, { message: '비어 있다' })
   .refine((s) => !PLACEHOLDER_RE.test(s), { message: '채우지 않은 표시(TODO·TBD·{{ 등)가 있다' })
 
-export const EDITION_KINDS = ['story_edition', 'easy_reader'] as const
+export const EDITION_KINDS = ['story_edition', 'easy_reader', 'source_reader'] as const
 export const ACTIVITY_KINDS = ['original_bridge', 'deep_reading'] as const
 /** 변환 유형 셋을 구분해 기록한다. renarration(재서사)은 초기 제작에서 거부한다(validate.ts). */
-export const TRANSFORMATION_TYPES = ['language_modernization', 'level_adaptation', 'renarration'] as const
+export const TRANSFORMATION_TYPES = ['language_modernization', 'level_adaptation', 'source_preservation', 'renarration'] as const
 /** 변경 기록 유형 = 변환 유형 + 본문 서사를 바꾸지 않는 학습자 주석(gloss · context_note). */
 export const CHANGE_TYPES = [...TRANSFORMATION_TYPES, 'editorial_note'] as const
 export const REVIEW_CHECKS = [
@@ -229,6 +229,20 @@ export const ProductionItemSchema = z
   })
   .strict()
 
+/** Source clock is evidence in the immutable policy, separate from the original text snapshot. */
+export const SourceCaptionsSchema = z.object({
+  format: z.literal('ebu_stl'),
+  fps: z.literal(25),
+  raw_sha256: Sha256,
+  attribution: Text,
+  cues: z.array(z.object({
+    cue: z.number().int().positive(),
+    paragraph: z.number().int().nonnegative(),
+    timecode_in: z.string().regex(/^\d{2}:[0-5]\d:[0-5]\d:(?:[01]\d|2[0-4])$/),
+    timecode_out: z.string().regex(/^\d{2}:[0-5]\d:[0-5]\d:(?:[01]\d|2[0-4])$/),
+  }).strict()).min(1),
+}).strict()
+
 export const EditorialPolicySchema = z
   .object({
     schema: z.literal('lcp-story/editorial-policy@1'),
@@ -236,6 +250,7 @@ export const EditorialPolicySchema = z
     policy_version: z.number().int().positive(),
     work_key: Slug,
     source_sha256: Sha256,
+    source_captions: SourceCaptionsSchema.optional(),
     reason_to_read: Text,
     preserve: z
       .object({
@@ -377,6 +392,18 @@ const AssetDeclSchema = z
     rights_status: z.enum(['confirmed', 'unverified', 'hold']),
     rights_evidence_ref: z.string().min(1).nullable(),
     alignment: z.enum(['verified', 'unverified']),
+    illustration: z.object({
+      url: z.string().regex(/^\/reading-illustrations\/[0-9a-f]{64}\.webp$/),
+      sha256: Sha256,
+      alt_ko: z.string().min(1).max(600),
+      width: z.number().int().min(256).max(4096),
+      height: z.number().int().min(256).max(4096),
+      role: z.enum(['cover', 'character_reference', 'scene']),
+      /** Unit-local paragraph index; -1 means before the first paragraph. */
+      after_paragraph: z.number().int().min(-1),
+      character_ids: z.array(Slug),
+      stage: z.string().min(1).max(80),
+    }).strict().optional(),
   })
   .strict()
 

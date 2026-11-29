@@ -330,6 +330,47 @@ function reader(f: Fake, unitParam: string | string[] | undefined = undefined, r
   return loadStoryReaderPage({ client: f.client }, { releaseKey, unitParam, returnPath })
 }
 
+describe('source caption reader media boundary', () => {
+  const captionText = '[man] Who was there?\n\n[thunder rumbling]'
+  const original = { kind: 'source_reader', coverage: 'excerpt', completion_label: 'adapted_partial', counts_as_work_completion: false }
+  function media(unitIndex = 1) {
+    return { release_key: RK, unit_index: unitIndex, format: 'timed_captions', fps: 25, attribution: 'Netflix Open Content · CC BY 4.0',
+      cues: [{ cue: 38, timecode_in: '00:01:54:18', timecode_out: '00:01:55:19', text: '[man] Who was there?' },
+        { cue: 39, timecode_in: '00:01:55:20', timecode_out: '00:01:59:23', text: '[thunder rumbling]' }], illustrations: [] }
+  }
+  function sourceRpc(): FakeOptions['rpc'] {
+    return { story_discovery: () => ok([{ ...catalogRow(RK), ...original }]),
+      story_reader_context: (args) => ok(contextData(Number(args?.p_unit_index), original)),
+      story_read_unit: (args) => ok(unitRow(Number(args?.p_unit_index), { unit_text: captionText })),
+      story_unit_media: (args) => ok(media(Number(args?.p_unit_index))),
+      story_preview_unit: () => ok({ context: contextData(0, { ...original, progress: null, toc: contextData().toc.map((u: Json) => ({ ...u, completed: false })) }), body: unitRow(0, { unit_text: captionText }) }) }
+  }
+
+  it('loads immutable source cue clocks after an authorized body, without progress writes', async () => {
+    const f = fake({ rpc: sourceRpc() })
+    expect(await reader(f, '1')).toMatchObject({ status: 'ready', unit: { text: captionText, media: { fps: 25, cues: [{ cue: 38 }, { cue: 39 }] } } })
+    expect(f.rpcCalls.find(c => c.fn === 'story_unit_media')?.args).toEqual({ p_release_key: RK, p_unit_index: 1 })
+    expect(rpcNames(f).filter(n => WRITE_RPCS.includes(n))).toEqual([])
+  })
+
+  it('loads only the anonymous preview unit and fails closed if source media is absent or malformed', async () => {
+    const f = fake({ user: null, rpc: sourceRpc() })
+    expect(await reader(f, '0')).toMatchObject({ status: 'preview', unit: { media: { unitIndex: 0, format: 'timed_captions' } } })
+    expect(rpcNames(f)).not.toContain('story_read_unit')
+    for (const response of [ok(null), ok({ ...media(), unit_index: 5 }), dbError('function does not exist', '42883')]) {
+      const broken = fake({ rpc: { ...sourceRpc(), story_unit_media: () => response } })
+      expect(await reader(broken, '1')).toMatchObject({ status: 'unavailable' })
+    }
+  })
+
+  it('a media access denial hides even previously fetched text; legacy missing media remains readable', async () => {
+    const denied = fake({ rpc: { ...sourceRpc(), story_unit_media: () => dbError('story:release_unavailable') } })
+    expect(await reader(denied, '1')).toMatchObject({ status: 'unavailable', failure: { code: 'release_unavailable' } })
+    const legacy = fake({ rpc: { story_unit_media: () => dbError('function does not exist', '42883') } })
+    expect(await reader(legacy, '1')).toMatchObject({ status: 'ready', unit: { text: BODY } })
+  })
+})
+
 const UID_B = '77777777-7777-4777-8777-777777777777'
 const POS = { releaseKey: RK, unitIndex: 1, reason: 'navigate' as const, expectedViewerId: UID }
 const DONE = { releaseKey: RK, unitIndex: 1, expectedViewerId: UID }
@@ -490,7 +531,7 @@ describe('loadStoryReaderPage', () => {
   it('?unit=1: 문맥 · 본문 모두 같은 발행 키 · 단위 · 본문은 저장값 그대로', async () => {
     const f = fake()
     const s = await reader(f, '1')
-    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_read_unit', 'story_unit_context_notes', 'story_unit_reading_supports', 'story_discovery', 'story_release_extras', 'story_release_extras'])
+    expect(rpcNames(f)).toEqual(['story_reader_context', 'story_read_unit', 'story_unit_media', 'story_unit_context_notes', 'story_unit_reading_supports', 'story_discovery', 'story_release_extras', 'story_release_extras'])
     expect(f.rpcCalls[0].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
     expect(f.rpcCalls[1].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
     expect(f.rpcCalls[2].args).toEqual({ p_release_key: RK, p_unit_index: 1 })
@@ -1304,7 +1345,7 @@ describe('맥락 설명 — 단위 화면 · 본문 뒤 · 실패는 「설명 �
   it('?unit=N: 본문 RPC 뒤에 같은 발행 키 · 단위로 한 번 · 결과는 저장값 그대로 · 입구에서는 부르지 않는다(null)', async () => {
     const f = fake({ rpc: { story_unit_context_notes: (args) => ok(notesData(Number(args?.p_unit_index))) } })
     const s = await reader(f, '2')
-    expect(rpcNames(f).indexOf('story_unit_context_notes')).toBe(rpcNames(f).indexOf('story_read_unit') + 1)
+    expect(rpcNames(f).indexOf('story_unit_context_notes')).toBe(rpcNames(f).indexOf('story_unit_media') + 1)
     expect(f.rpcCalls.find((c) => c.fn === 'story_unit_context_notes')?.args).toEqual({ p_release_key: RK, p_unit_index: 2 })
     expect(s).toMatchObject({ status: 'ready', contextNotes: { status: 'ready', releaseKey: RK, unitIndex: 2, notes: NOTES } })
     const e = fake()

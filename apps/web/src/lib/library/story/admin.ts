@@ -412,8 +412,8 @@ export function evaluateCandidate(json: UploadJson, now: Date): CandidateEvaluat
           plan_status: decision.status,
           plan_reasons: decision.reasons.map((x) => ({ code: x.code, blocks: x.blocks, message: x.message })),
         }
-        if (r.value.edition.assets.length > 0) {
-          const issue = { code: 'assets_not_supported', path: 'edition.assets', message: '지금은 글 판본만 받는다 — 자산 선언이 있는 판본은 발행할 수 없다' }
+        if (r.value.edition.assets.some((asset) => asset.kind !== 'illustration' || asset.origin !== 'newly_produced' || !asset.illustration)) {
+          const issue = { code: 'assets_not_supported', path: 'edition.assets', message: '검증된 새 삽화만 지원한다 — 오디오·퀴즈·상속 자산은 발행할 수 없다' }
           issues.push(issue)
           block('assets_not_supported', 'edition', [issue])
         }
@@ -570,7 +570,7 @@ export async function listStorySlots(deps: StoryDeps): Promise<StoryResult<{ slo
       !isUuid(raw.slot_id) ||
       !str(raw.work_key) ||
       !str(raw.edition_key) ||
-      (raw.kind !== 'story_edition' && raw.kind !== 'easy_reader') ||
+      (raw.kind !== 'story_edition' && raw.kind !== 'easy_reader' && raw.kind !== 'source_reader') ||
       (raw.coverage !== 'complete_work' && raw.coverage !== 'episode' && raw.coverage !== 'excerpt') ||
       !isUuid(raw.source_id) ||
       !isUuid(raw.policy_id) ||

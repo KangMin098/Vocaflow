@@ -566,7 +566,7 @@ export type PublicEvent =
         action: 'start' | 'resume' | 'navigate' | 'unit_complete' | 'source_open' | 'edition_switch' | 'preview_start' | 'next_story_start'
         work?: 'blue_carbuncle' | 'red_headed_league' | 'speckled_band' | 'scandal_bohemia' | 'monkeys_paw' | 'red_chief' | 'open_window' | 'other'
         edition?: 'easy-b1' | 'story-b2' | 'other'
-        kind: 'story_edition' | 'easy_reader'
+        kind: 'story_edition' | 'easy_reader' | 'source_reader'
         coverage: 'complete_work' | 'episode' | 'excerpt'
         unit_index: number
         completed: boolean

@@ -25,6 +25,7 @@ import styles from './story.module.css'
 import {
   COVERAGE_LABEL,
   KIND_LABEL,
+  KIND_NAME_KO,
   catalogViewedEvent,
   completionWording,
   countWorksAndEditions,
@@ -229,7 +230,7 @@ function WorkRow({
         {work.editions.map((group) => (
           <section key={`${group.kind}:${group.targetCefr ?? ''}`} className={styles.editionGroup} data-story-edition-group>
             <h3 className={styles.groupHead}>
-              <span>{group.kind === 'easy_reader' ? '쉬운 판' : '현대화 판'}</span>
+              <span>{KIND_NAME_KO[group.kind]}</span>
             </h3>
             <ul className={styles.editionList}>
               {group.entries.map((entry) => (
@@ -272,7 +273,7 @@ function EditionRow({
 }) {
   const { release, progress } = entry
   const kind = KIND_LABEL[release.kind]
-  const wording = progress ? completionWording(rowCounts(progress), release.completionLabel, release.coverage) : null
+  const wording = progress ? completionWording(rowCounts(progress), release.completionLabel, release.coverage, release.kind) : null
   // 로그인 전: 공용 로그인 복귀 도우미(loginUrlWithReturn — 내부 경로만 허용)로 **고른 판본 입구**에 돌아온다(D4-UX01).
   // 진도 · 계정 정보는 주소에 싣지 않는다. 돌아온 뒤 판본 입구의 서버 판정(로그인 · 계정 · 발행 · 권리)이 다시 확인한다.
   const href = readerHref(release.releaseKey, signedIn && progress ? progress.lastUnitIndex : 0)

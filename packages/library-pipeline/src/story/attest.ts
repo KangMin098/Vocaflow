@@ -25,7 +25,7 @@ import {
 } from './validate'
 
 export const ATTESTATION_SCHEMA = 'lcp-story/validation-attestation@1' as const
-export const ATTESTATION_VALIDATOR = { name: 'lcp-story-s2', contract: 'lcp-story/s2@1' } as const
+export const ATTESTATION_VALIDATOR = { name: 'lcp-story-s2', contract: 'lcp-story/s2@2' } as const
 
 /** DB 가 story_admin_publish · story_service_attest_validation 에서 다시 계산하는 결속(LCP_STORY §15). */
 export interface AttestationBinding {

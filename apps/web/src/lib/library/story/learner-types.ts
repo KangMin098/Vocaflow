@@ -11,7 +11,7 @@
 //   이벤트 속성 · URL · 로그에는 싣지 않는다(D3). 서버는 클라이언트가 보낸 uid 를 권한 근거로 받지 않는다.
 // - 진도는 발행본(release_key)별이다. 위치(last/furthest)는 이동 기록이고 완료가 아니다. 각색 완독(adapted_full_work)은 원문 완독이 아니다.
 
-export type StoryKind = 'story_edition' | 'easy_reader'
+export type StoryKind = 'story_edition' | 'easy_reader' | 'source_reader'
 /** 판본 범위 — 발행본 기준. */
 export type StoryCoverage = 'complete_work' | 'episode' | 'excerpt'
 /** 원천 스냅숏 범위. */
@@ -181,6 +181,37 @@ export interface StoryUnitBody {
   unitCount: number
   unitTitle: string | null
   text: string
+  /** Published unit-bound media only. Timed source readers require this payload. */
+  media?: StoryUnitMedia | null
+}
+
+export interface StoryCaptionCue {
+  cue: number
+  timecodeIn: string
+  timecodeOut: string
+  text: string
+}
+
+export interface StoryIllustration {
+  assetId: string
+  url: string
+  sha256: string
+  altKo: string
+  width: number
+  height: number
+  role: 'cover' | 'character_reference' | 'scene'
+  /** Zero-based paragraph in this unit; -1 means before its body. */
+  afterParagraph: number
+}
+
+export interface StoryUnitMedia {
+  releaseKey: string
+  unitIndex: number
+  format: 'timed_captions' | null
+  fps: 25 | null
+  attribution: string | null
+  cues: StoryCaptionCue[]
+  illustrations: StoryIllustration[]
 }
 
 /** `story_record_position` 결과(이동만 — 완료를 만들지 않는다). */

@@ -29,6 +29,11 @@ import type {
 export const KIND_LABEL: Record<StoryKind, { name: string; gist: string }> = {
   story_edition: { name: 'Story Edition', gist: '서사를 그대로 두고 현대 영어로 다듬은 판본' },
   easy_reader: { name: 'Easy Reader', gist: '핵심 사건은 지키고 언어 부담을 낮춘 판본' },
+  source_reader: { name: 'Original Captions', gist: '원문의 캡션 순서와 화자·효과음 표지, 시간코드를 보존한 읽기 자료' },
+}
+
+export const KIND_NAME_KO: Record<StoryKind, string> = {
+  story_edition: '현대화 판', easy_reader: '쉬운 판', source_reader: '원문 CC',
 }
 
 /** 판본 범위 — 발행본 기준. 원문 전문을 읽는다는 뜻이 아니다. */
@@ -151,7 +156,7 @@ export interface CatalogGrouping {
   orphanHistory: StoryProgressRow[]
 }
 
-const KIND_ORDER: Record<StoryKind, number> = { story_edition: 1, easy_reader: 0 }
+const KIND_ORDER: Record<StoryKind, number> = { story_edition: 1, easy_reader: 0, source_reader: 2 }
 
 /** 발행본을 작품(workKey)별로, 그 안에서 편집 목표별로 묶는다. 처음 나온 순서를 지킨다. */
 export function groupCatalogByWork(
@@ -252,10 +257,11 @@ export function completionWording(
   progress: ProgressCounts | null,
   completionLabel: StoryCompletionLabel,
   coverage: StoryCoverage,
+  kind?: StoryKind,
 ): { done: boolean; text: string } | null {
   if (!progress) return null
   if (isFullyMarked(progress)) {
-    const full = completionLabel === 'adapted_full_work' && coverage === 'complete_work'
+    const full = kind !== 'source_reader' && completionLabel === 'adapted_full_work' && coverage === 'complete_work'
     return { done: true, text: full ? '각색 완독' : '이 부분 읽기 완료' }
   }
   return { done: false, text: `완료 표시 ${Math.min(progress.completedUnitCount, progress.unitCount)}/${progress.unitCount}` }

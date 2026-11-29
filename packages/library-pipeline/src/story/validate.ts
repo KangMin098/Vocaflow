@@ -239,12 +239,14 @@ function checkAnchors(anchors: readonly SourceAnchor[], path: string, source: So
 const KIND_TRANSFORMATION: Record<EditionKind, TransformationTypeId> = {
   story_edition: 'language_modernization',
   easy_reader: 'level_adaptation',
+  source_reader: 'source_preservation',
 }
 
 /** 판본별로 변경 기록에 쓸 수 있는 유형. 재서사는 어디에도 없다(초기 제작 정책). */
 export const ALLOWED_CHANGE_TYPES: Record<EditionKind, readonly ChangeTypeId[]> = {
   story_edition: ['language_modernization', 'editorial_note'],
   easy_reader: ['language_modernization', 'level_adaptation', 'editorial_note'],
+  source_reader: ['editorial_note'],
 }
 
 const NOTE_OPERATIONS: ReadonlySet<string> = new Set(['gloss', 'context_note'])
@@ -289,6 +291,23 @@ export function validatePolicy(input: unknown, source: SourceContext): Checked<P
   })
   checkAnchors(policy.entry_scene.anchors, 'policy.entry_scene.anchors', source, errors)
 
+  if (policy.source_captions) {
+    const captions = policy.source_captions
+    if (captions.raw_sha256 !== source.snapshot.edition.revision || source.snapshot.edition.source_kind !== 'external_file') {
+      errors.push({ code: 'caption_revision_mismatch', path: 'policy.source_captions.raw_sha256', message: '캡션 시간표는 정확한 원본 파일 revision에 결속해야 한다' })
+    }
+    if (captions.cues.length !== source.paragraphs.length) {
+      errors.push({ code: 'caption_coverage_gap', path: 'policy.source_captions.cues', message: '시간표는 원문 문단을 순서대로 빠짐없이 한 번씩 포함해야 한다' })
+    }
+    const frame = (tc: string) => tc.split(':').map(Number).reduce((value, part, i) => value * (i === 3 ? 25 : 60) + part, 0)
+    captions.cues.forEach((cue, i) => {
+      if (cue.cue !== i + 1 || cue.paragraph !== i || frame(cue.timecode_out) < frame(cue.timecode_in) ||
+        (i > 0 && frame(cue.timecode_in) < frame(captions.cues[i - 1]!.timecode_in))) {
+        errors.push({ code: 'caption_clock_invalid', path: `policy.source_captions.cues[${i}]`, message: '원본 큐 번호·문단 순서·25fps 시각 범위가 맞지 않는다' })
+      }
+    })
+  }
+
   const items = new Map<string, { item: ProductionItem; target_sha256: string }>()
   const lastParagraph = source.paragraphs.length - 1
   policy.production.forEach((item, i) => {
@@ -304,6 +323,12 @@ export function validatePolicy(input: unknown, source: SourceContext): Checked<P
         path: `${p}.transformation`,
         message: `${item.kind} 는 ${KIND_TRANSFORMATION[item.kind]} 로 만든다`,
       })
+    }
+    if (item.kind === 'source_reader' && !policy.source_captions) {
+      errors.push({ code: 'caption_source_missing', path: p, message: '원문 CC 판본에는 원본 파일에 결속된 시간표가 필요하다' })
+    }
+    if (item.kind === 'source_reader' && item.coverage !== 'excerpt') {
+      errors.push({ code: 'caption_coverage_claim_invalid', path: p, message: '원문 CC 파일을 보존한 읽기는 영상 작품 전체 완료로 세지 않는다' })
     }
     const { first_paragraph: first, last_paragraph: last } = item.scope
     if (first > last || last > lastParagraph) {
@@ -445,7 +470,7 @@ export function validateEdition(input: unknown, ctx: EditionContext): Checked<Ed
     checkBodyText(u.text, `${p}.text`, errors)
     const key = compactText(u.text)
     const twin = texts.get(key)
-    if (key.length > 0 && twin) {
+    if (ed.kind !== 'source_reader' && key.length > 0 && twin) {
       errors.push({ code: 'unit_duplicate_text', path: `${p}.text`, message: `단위 ${twin} 와 본문이 같다` })
     }
     texts.set(key, u.unit_id)
@@ -461,6 +486,20 @@ export function validateEdition(input: unknown, ctx: EditionContext): Checked<Ed
       }
     }
   })
+
+  if (ed.kind === 'source_reader') {
+    const supplied = ed.units.flatMap((u) => u.source_anchors)
+    const expectedParagraphs = source.paragraphs.slice(scopeFirst, scopeLast + 1)
+    if (supplied.length !== expectedParagraphs.length || supplied.some((a, i) => {
+      const paragraph = expectedParagraphs[i]
+      return !paragraph || a.paragraph !== paragraph.index || a.start !== paragraph.start || a.end !== paragraph.end
+    }) || ed.units.some((u) => u.text !== u.source_anchors.map((a) => a.quote).join('\n\n'))) {
+      errors.push({ code: 'source_reader_text_changed', path: 'edition.units', message: '원문 CC는 문단·반복·효과음·순서·본문을 빠짐없이 그대로 보존해야 한다' })
+    }
+    if (ed.change_log.some((entry) => entry.type !== 'editorial_note' || !['gloss', 'context_note'].includes(entry.operation))) {
+      errors.push({ code: 'source_reader_rewrite', path: 'edition.change_log', message: '원문 CC에는 원문과 분리한 풀이·맥락 설명만 추가할 수 있다' })
+    }
+  }
 
   // 정렬 누락 — 범위 안 모든 문단은 단위가 가리키거나 omit 변경으로 기록돼야 한다.
   const touched = new Set<number>()
@@ -629,7 +668,13 @@ export function validateEdition(input: unknown, ctx: EditionContext): Checked<Ed
     assetIds.add(a.asset_id)
     a.unit_ids.forEach((id, j) => {
       if (!units.has(id)) errors.push({ code: 'asset_unit_missing', path: `${p}.unit_ids[${j}]`, message: `없는 단위 ${id}` })
+      const count = units.get(id)?.text.split('\n\n').length ?? 0
+      if (a.illustration && a.illustration.after_paragraph >= count) errors.push({ code: 'asset_position_invalid', path: `${p}.illustration.after_paragraph`, message: '그림의 위치가 연결된 단위 문단 밖이다' })
     })
+    if (a.kind === 'illustration' && (!a.illustration || a.illustration.url !== `/reading-illustrations/${a.illustration.sha256}.webp`)) {
+      errors.push({ code: 'asset_render_missing', path: p, message: '삽화에는 파일 해시와 일치하는 경로·대체 텍스트·크기·배치가 필요하다' })
+    }
+    if (a.kind !== 'illustration' && a.illustration) errors.push({ code: 'asset_kind_mismatch', path: p, message: '삽화 전달 정보는 삽화 자산에만 붙인다' })
   })
 
   if (errors.length > 0) return done<EditionResult>(null, errors, warnings)

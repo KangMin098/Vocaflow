@@ -54,7 +54,7 @@ export type StoryResult<T> = { ok: true; viewer: StoryViewer; data: T } | StoryF
 /** Server Action 기본 본문 한도(1 MB) 안에서 쓰는 업로드 총량 한도. 전역 Next 설정은 바꾸지 않는다. */
 export const STORY_UPLOAD_MAX_BYTES = 900_000
 
-export type StoryEditionKind = 'story_edition' | 'easy_reader'
+export type StoryEditionKind = 'story_edition' | 'easy_reader' | 'source_reader'
 export type StoryCoverage = 'complete_work' | 'episode' | 'excerpt'
 export type StoryPlanStatus = 'candidate' | 'fixture_only' | 'hold' | 'pending'
 export type StoryReviewVerdict = 'approve' | 'changes_requested' | 'hold' | 'reject'

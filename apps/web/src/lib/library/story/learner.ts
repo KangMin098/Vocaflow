@@ -54,6 +54,9 @@ import type {
   StorySourceAnchor,
   StorySourceCoverage,
   StoryUnitBody,
+  StoryUnitMedia,
+  StoryCaptionCue,
+  StoryIllustration,
   StoryUnitCompletionResult,
   StoryReleaseExtras,
 } from './learner-types'
@@ -93,6 +96,7 @@ export type StoryLearnerRpcName =
   | 'story_preview_unit'
   | 'story_release_extras'
   | 'story_reading_totals'
+  | 'story_unit_media'
 
 /** 쿠키 세션 클라이언트(anon 키 + 사용자 JWT · 비로그인이면 anon). */
 export interface StoryLearnerClient {
@@ -183,7 +187,7 @@ function isUnitCount(v: unknown): v is number {
   return isCount(v) && v > 0 && v <= STORY_MAX_UNIT_INDEX + 1
 }
 
-const KINDS: readonly StoryKind[] = ['story_edition', 'easy_reader']
+const KINDS: readonly StoryKind[] = ['story_edition', 'easy_reader', 'source_reader']
 const COVERAGES: readonly StoryCoverage[] = ['complete_work', 'episode', 'excerpt']
 const SOURCE_COVERAGES: readonly StorySourceCoverage[] = ['complete_work', 'excerpt']
 const COMPLETION_LABELS: readonly StoryCompletionLabel[] = ['adapted_full_work', 'adapted_partial']
@@ -225,6 +229,7 @@ const MAY_BE_MISSING: readonly StoryLearnerRpcName[] = [
   'story_release_guidance',
   'story_unit_context_notes',
   'story_unit_reading_supports',
+  'story_unit_media',
   // T-0228 — 근거 선택 활동(사용자 승인 전 · 미적용일 수 있다)
   'story_unit_activity',
 ]
@@ -324,6 +329,7 @@ function parseCatalogRow(raw: unknown): StoryCatalogRelease | null {
     !oneOf(KINDS, kind) ||
     !oneOf(COVERAGES, coverage) ||
     !oneOf(COMPLETION_LABELS, completion_label) ||
+    (kind === 'source_reader' && completion_label !== 'adapted_partial') ||
     !nonEmpty(title) ||
     typeof hook_text !== 'string' ||
     !isUnitCount(unit_count) ||
@@ -658,6 +664,7 @@ export function parseStoryReaderContext(data: unknown, expected: { releaseKey: s
     typeof counts_as_work_completion !== 'boolean' ||
     counts_as_work_completion !== (completion_label === 'adapted_full_work') ||
     counts_as_original_text_completion !== false ||
+    (kind === 'source_reader' && counts_as_work_completion !== false) ||
     !nonEmpty(title) ||
     !isUnitCount(unit_count)
   ) {
@@ -759,6 +766,65 @@ export function parseStoryUnitBody(data: unknown): StoryUnitBody | null {
     return null
   }
   return { releaseKey: release_key, unitIndex: unit_index, unitCount: unit_count, unitTitle: unit_title, text: unit_text }
+}
+
+const CAPTION_TIMECODE = /^(\d{2}):([0-5]\d):([0-5]\d):([01]\d|2[0-4])$/
+function captionFrame(value: unknown): number | null {
+  if (typeof value !== 'string') return null
+  const parts = CAPTION_TIMECODE.exec(value)
+  return parts ? ((Number(parts[1]) * 60 + Number(parts[2])) * 60 + Number(parts[3])) * 25 + Number(parts[4]) : null
+}
+
+/** Media is bound to the already-authorized body, including exact caption text and local paragraph placement. */
+export function parseStoryUnitMedia(data: unknown, body: StoryUnitBody, kind: StoryKind): StoryUnitMedia | null {
+  if (!isRecord(data) || data.release_key !== body.releaseKey || data.unit_index !== body.unitIndex ||
+      !Array.isArray(data.cues) || !Array.isArray(data.illustrations) || !strOrNull(data.attribution)) return null
+  const paragraphs = body.text.split('\n\n')
+  const timed = data.format === 'timed_captions'
+  if ((!timed && data.format !== null) || (timed ? data.fps !== 25 : data.fps !== null) ||
+      (kind === 'source_reader' && (!timed || !nonEmpty(data.attribution) || data.attribution.trim().length === 0))) return null
+  if ((timed && data.cues.length !== paragraphs.length) || (!timed && data.cues.length !== 0)) return null
+  const cues: StoryCaptionCue[] = []
+  let previousCue = 0
+  let previousStart = -1
+  for (let i = 0; i < data.cues.length; i++) {
+    const cue = data.cues[i]
+    if (!isRecord(cue) || !isCount(cue.cue) || cue.cue < 1 ||
+        (previousCue > 0 && cue.cue !== previousCue + 1) || cue.text !== paragraphs[i]) return null
+    const start = captionFrame(cue.timecode_in), end = captionFrame(cue.timecode_out)
+    if (start === null || end === null || end < start || start < previousStart) return null
+    previousCue = cue.cue
+    previousStart = start
+    cues.push({ cue: cue.cue, timecodeIn: cue.timecode_in as string, timecodeOut: cue.timecode_out as string, text: cue.text as string })
+  }
+  const illustrations: StoryIllustration[] = []
+  const ids = new Set<string>()
+  for (const image of data.illustrations) {
+    if (!isRecord(image) || !nonEmpty(image.asset_id) || ids.has(image.asset_id) ||
+        typeof image.sha256 !== 'string' || !SHA256_RE.test(image.sha256) ||
+        image.url !== `/reading-illustrations/${image.sha256}.webp` || !nonEmpty(image.alt_ko) || image.alt_ko.trim().length === 0 ||
+        !isCount(image.width) || image.width < 1 || image.width > 8192 ||
+        !isCount(image.height) || image.height < 1 || image.height > 8192 ||
+        !oneOf(['cover', 'character_reference', 'scene'] as const, image.role) ||
+        typeof image.after_paragraph !== 'number' || !Number.isSafeInteger(image.after_paragraph) ||
+        image.after_paragraph < -1 || image.after_paragraph >= paragraphs.length) return null
+    ids.add(image.asset_id)
+    illustrations.push({ assetId: image.asset_id, url: image.url as string, sha256: image.sha256, altKo: image.alt_ko,
+      width: image.width, height: image.height, role: image.role, afterParagraph: image.after_paragraph })
+  }
+  return { releaseKey: body.releaseKey, unitIndex: body.unitIndex, format: timed ? 'timed_captions' : null,
+    fps: timed ? 25 : null, attribution: data.attribution, cues, illustrations }
+}
+
+async function loadUnitMedia(client: StoryLearnerClient, body: StoryUnitBody, kind: StoryKind): Promise<StoryLearnerResult<StoryUnitBody>> {
+  const result = await callRpc(client, 'story_unit_media', { p_release_key: body.releaseKey, p_unit_index: body.unitIndex })
+  // Legacy deployments can keep reading their existing text. A source reader cannot lose its original cue clock silently.
+  if (!result.ok) return kind === 'source_reader' || ['release_unavailable', 'auth_required', 'account_blocked', 'reader_data_invalid'].includes(result.code)
+    ? result : { ok: true, data: body }
+  const media = parseStoryUnitMedia(result.data, body, kind)
+  if (!media) return kind === 'source_reader' || result.data !== null
+    ? fail('reader_data_invalid') : { ok: true, data: body }
+  return { ok: true, data: { ...body, media } }
 }
 
 /** `story_record_position` 응답. */
@@ -997,7 +1063,9 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
       if (!body || !context || !release || body.releaseKey !== releaseKey || body.unitIndex !== 0 || body.unitCount !== context.unitCount || !catalogMatchesContext(release, context)) {
         return { status: 'unavailable', failure: fail('reader_data_invalid') }
       }
-      return { status: 'preview', release, unit: body, loginHref: loginUrlWithReturn(`${readerHrefForPreview(releaseKey)}?unit=${body.unitCount > 1 ? 1 : 0}`), guidance: await guidanceForRelease(client, rows!, releaseKey), readingSupports: await loadReadingSupports(client, releaseKey, 0) }
+      const withMedia = await loadUnitMedia(client, body, context.kind)
+      if (!withMedia.ok) return { status: 'unavailable', failure: withMedia }
+      return { status: 'preview', release, unit: withMedia.data, loginHref: loginUrlWithReturn(`${readerHrefForPreview(releaseKey)}?unit=${body.unitCount > 1 ? 1 : 0}`), guidance: await guidanceForRelease(client, rows!, releaseKey), readingSupports: await loadReadingSupports(client, releaseKey, 0) }
     }
     if (!learner.ok) return readerFailureState(client, learner, ctxReq)
 
@@ -1020,7 +1088,9 @@ export async function loadStoryReaderPage(deps: StoryLearnerDeps, req: StoryRead
       ) {
         return { status: 'unavailable', failure: fail('reader_data_invalid') }
       }
-      body = parsed
+      const withMedia = await loadUnitMedia(client, parsed, context.kind)
+      if (!withMedia.ok) return readerFailureState(client, withMedia, ctxReq)
+      body = withMedia.data
     }
     // 맥락 설명은 본문을 받은 단위 화면에서만 · 본문 뒤에 부른다. 실패해도 본문 · 진도 판정은 그대로다(unavailable 로만 남는다).
     const contextNotes = body === null ? null : await loadContextNotes(client, releaseKey, body.unitIndex)

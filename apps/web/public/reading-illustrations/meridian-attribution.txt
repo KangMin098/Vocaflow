@@ -1,0 +1,9 @@
+Meridian — official English closed captions. Netflix Open Content / Netflix (caption writer not named). CC BY 4.0.
+Official source: https://sites.google.com/netflix.com/opencontent
+Exact English caption file: https://s3.amazonaws.com/download.opencontent.netflix.com/Meridian/subtitles/STL/Meridian_en_CC.stl
+Meridian package licence: https://s3.amazonaws.com/download.opencontent.netflix.com/Meridian/creative-commons-attribution-4-intl-public-license.txt
+Licence: https://creativecommons.org/licenses/by/4.0/legalcode.en
+Raw SHA-256: b54c229f973b4ad38d7406cb0d5e9c965114239d9729995f7a10dcdf0a6db2b0
+Source bytes unchanged. The staged STL was separately decoded/normalized to English text. Original cue order, bracketed sound/speaker labels and 25fps source timecodes are retained in the cue sidecar. Normalized text SHA-256: d72f3b20fb3d5e756e83571269ae98a65a0f57cd6eb1a09869f78e516f0e3208.
+Changes for this learner package: added Korean scene titles, learning annotations, formative activities and newly generated AI illustrations, separate from source text. No dialogue paraphrase, omitted cue, invented speaker label or reordering. The supplied file is not a screenplay. No synchronization claim for any other video master.
+New illustrations generated with OpenAI ImageGen, 2026-11-29. They are editorial interpretations, not film stills or verified character portraits. Research references were exact files in the Meridian Open Content TIFF package; manifest in evidence/official-reference-manifest.json. The illustration direction does not reproduce actor likenesses intentionally. No exclusive copyright, endorsement or blanket rights over all Netflix programmes asserted. Source CC BY 4.0 does not itself license trademarks, personal likeness or unrelated third-party music/translation. No video, performance or soundtrack distributed here.

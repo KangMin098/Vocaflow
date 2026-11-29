@@ -17,10 +17,12 @@
 
 'use client'
 
-import { useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type ReactNode } from 'react'
+import Image from 'next/image'
 
 import { WordLookupPopover, type WordLookupCloseReason } from '@/components/library/reader/WordLookupPopover'
 import type { WordLookup } from '@/lib/library/reader-queries'
+import type { StoryIllustration, StoryUnitMedia } from '@/lib/library/story/learner-types'
 
 import styles from './story.module.css'
 import { StoryWordSave, type StoryWordSaveCall } from './StoryWordSave'
@@ -39,6 +41,7 @@ export interface StoryWordLookupProps {
 
 export interface StoryUnitTextProps {
   text: string
+  media?: StoryUnitMedia | null
   /** 원문 대응 인용을 고른 동안 본문 옆 대응 표시. */
   tracing: boolean
   /** 사전 툴팁 주입(기본 WordLookupPopover) — 시험 · 하네스용. */
@@ -59,7 +62,7 @@ export interface StoryUnitTextProps {
 
 type Opener = 'word' | 'picker'
 
-export function StoryUnitText({ text, tracing, lookup: Lookup = WordLookupPopover, defaultWordMode = false, tools, save, returnWordIndex = null, revisit = null, onRevisitReturn }: StoryUnitTextProps) {
+export function StoryUnitText({ text, media, tracing, lookup: Lookup = WordLookupPopover, defaultWordMode = false, tools, save, returnWordIndex = null, revisit = null, onRevisitReturn }: StoryUnitTextProps) {
   const [wordMode, setWordMode] = useState(defaultWordMode)
   const [active, setActive] = useState(0)
   const [open, setOpen] = useState<{ surface: string; rect: DOMRect; index: number; opener: Opener } | null>(null)
@@ -136,6 +139,9 @@ export function StoryUnitText({ text, tracing, lookup: Lookup = WordLookupPopove
 
   return (
     <>
+      {media?.format === 'timed_captions' ? (
+        <p className={styles.captionNotice}>원문 CC · 25fps 시간코드 · 종료 프레임 포함. 다른 영상 마스터와의 동기화는 확인하지 않았어요.</p>
+      ) : null}
       {count > 0 || tools ? (
         <div className={styles.wordTools} data-story-tools>
           {count > 0 ? (
@@ -178,9 +184,11 @@ export function StoryUnitText({ text, tracing, lookup: Lookup = WordLookupPopove
         className={styles.unitBody}
         lang="en"
         data-story-body
+        data-story-captions={media?.format === 'timed_captions' ? 'true' : undefined}
         data-tracing={tracing ? 'true' : 'false'}
         onKeyDown={onKeyDown}
       >
+        {media?.illustrations.filter((image) => image.afterParagraph === -1).map((image) => <IllustrationFigure key={image.assetId} image={image} />)}
         {paragraphs.map((pieces, p) => {
           const render = (part: StoryTextPiece[], offset: number) =>
             wordMode
@@ -208,9 +216,16 @@ export function StoryUnitText({ text, tracing, lookup: Lookup = WordLookupPopove
                 })
               : part.map((piece) => piece.text).join('')
           const range = markIndex === null ? null : sentenceRange(pieces, markIndex)
-          if (!range) return <p key={p}>{render(pieces, 0)}</p>
+          const cue = media?.cues[p]
+          const clock = cue ? (
+            <div className={styles.captionClock} lang="ko" data-story-caption={cue.cue}>
+              <span>캡션 {cue.cue}</span> <code>{cue.timecodeIn} → {cue.timecodeOut}</code>
+            </div>
+          ) : null
+          const images = media?.illustrations.filter((image) => image.afterParagraph === p).map((image) => <IllustrationFigure key={image.assetId} image={image} />)
+          if (!range) return <Fragment key={p}>{clock}<p>{render(pieces, 0)}</p>{images}</Fragment>
           return (
-            <p key={p}>
+            <Fragment key={p}>{clock}<p>
               {render(pieces.slice(0, range.start), 0)}
               <span ref={returnRef} tabIndex={-1} className={styles.returnSentence} data-story-return-sentence>
                 {render(pieces.slice(range.start, range.end), range.start)}
@@ -224,10 +239,11 @@ export function StoryUnitText({ text, tracing, lookup: Lookup = WordLookupPopove
                 </>
               ) : null}
               {render(pieces.slice(range.end), range.end)}
-            </p>
+            </p>{images}</Fragment>
           )
         })}
       </div>
+      {media?.attribution ? <p className={styles.mediaAttribution} lang="ko">{media.attribution}</p> : null}
       {open ? (
         <Lookup
           key={`${open.index}:${open.opener}`}
@@ -244,5 +260,17 @@ export function StoryUnitText({ text, tracing, lookup: Lookup = WordLookupPopove
         />
       ) : null}
     </>
+  )
+}
+
+function IllustrationFigure({ image }: { image: StoryIllustration }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <figure className={image.role === 'cover' ? styles.illustrationCover : styles.illustration} lang="ko" data-story-illustration={image.assetId}>
+      {failed ? <p role="status" className={styles.mediaAttribution}>삽화를 불러오지 못했어요. {image.altKo}</p> : (
+        <Image src={image.url} alt={image.altKo} width={image.width} height={image.height} unoptimized onError={() => setFailed(true)} />
+      )}
+      <figcaption>{image.role === 'character_reference' ? '인물 기준화 · ' : '새로 제작한 삽화 · '}{image.altKo}</figcaption>
+    </figure>
   )
 }

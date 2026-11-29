@@ -402,6 +402,58 @@
   overflow-wrap: break-word;
 }
 
+.unitBody[data-story-captions='true'] > p {
+  white-space: pre-wrap;
+}
+
+.captionNotice,
+.mediaAttribution {
+  color: var(--t2);
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.captionClock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--t2);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 18px 0 5px;
+}
+
+.illustration,
+.illustrationCover {
+  margin: 28px 0;
+  max-width: 100%;
+}
+
+.illustrationCover {
+  max-width: min(100%, 360px);
+}
+
+.illustration img,
+.illustrationCover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.illustration figcaption,
+.illustrationCover figcaption {
+  margin-top: 10px;
+  color: var(--t2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
 .entryPublic {
   display: flex;
   flex-direction: column;

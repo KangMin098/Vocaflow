@@ -844,7 +844,7 @@ describe('DB 오류 → 이해 가능한 안내', () => {
     ['story:rights_unconfirmed', '권리'],
     ['story:validation_attestation_missing', '검증 실행'],
     ['story:live_release_exists', '철회'],
-    ['story:assets_not_supported', '글 판본'],
+    ['story:assets_not_supported', '새 삽화'],
     ['story:read_committed_required', '다시'],
   ])('%s', async (code, phrase) => {
     const client = cookieClient([], { rpc: { story_admin_publish: () => dbError(code) } })
