@@ -487,6 +487,7 @@ POST `{ id, action: "revalidate" }`: 원문을 보존하고 한 행의 판정 �
 | `POST /api/admin/library/preview-wikisource` | Wikisource 사전 검사 |
 | `POST /api/admin/library/preview-wikibooks` | Wikibooks 사전 검사 |
 | `POST /api/admin/library/preview-librivox` | LibriVox 사전 검사 |
+| `POST /api/admin/library/illustration-style` | 두 삽화 판본이 연결된 도서의 독서 화면 표시 판본 저장 |
 | `POST /api/admin/library/save-librivox-audio` | LibriVox 보이스 매핑 저장 (chapter_parts / flat / 자동 폴백) |
 | `POST /api/admin/library/convert-to-se` | Standard Ebooks 변환 |
 | `POST /api/admin/library/delete-seed-catalog` | seed catalog 정리 |
