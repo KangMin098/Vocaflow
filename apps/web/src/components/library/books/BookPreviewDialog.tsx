@@ -4,9 +4,9 @@
 import { useEffect, useState } from 'react'
 import { Dialog } from '@/components/ui/Dialog'
 import { BTN } from '@/components/ui/tines-kit'
-import { BookContentReader } from '@/components/library/reader/BookContentReader'
-import { createClient } from '@/lib/supabase/client'
-import { getChapterContent, listChapters, type ChapterContent, type ChapterListItem } from '@/lib/library/reader-queries'
+import { IllustratedBookPreview } from '@/components/library/reader/IllustratedBookPreview'
+import type { IllustratedPage } from '@/lib/reader/illustrated-pages'
+import { type ChapterContent, type ChapterListItem } from '@/lib/library/reader-queries'
 
 interface Props {
   bookId: string
@@ -19,9 +19,9 @@ interface Props {
 
 type PreviewState =
   | { status: 'loading' | 'error' }
-  | { status: 'ready'; chapters: ChapterListItem[]; content: ChapterContent | null; isLoggedIn: boolean }
+  | { status: 'ready'; chapters: ChapterListItem[]; content: ChapterContent | null; pages: IllustratedPage[]; edition?: string }
 
-export function BookPreviewDialog({ bookId, title, author, cefrLevel, wordCount, onClose }: Props) {
+export function BookPreviewDialog({ bookId, title, onClose }: Props) {
   const [state, setState] = useState<PreviewState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
 
@@ -30,13 +30,10 @@ export function BookPreviewDialog({ bookId, title, author, cefrLevel, wordCount,
     setState({ status: 'loading' })
     async function load() {
       try {
-        const client = createClient()
-        const [chapters, content, auth] = await Promise.all([
-          listChapters(client, bookId),
-          getChapterContent(client, bookId, 1),
-          client.auth.getUser(),
-        ])
-        if (!cancelled) setState({ status: 'ready', chapters, content, isLoggedIn: !!auth.data.user })
+        const response = await fetch(`/api/library/books/${encodeURIComponent(bookId)}/preview`, { cache: 'no-store' })
+        if (!response.ok) throw new Error('preview unavailable')
+        const { chapters, content, pages, edition } = await response.json() as { chapters: ChapterListItem[]; content: ChapterContent | null; pages: IllustratedPage[]; edition?: string }
+        if (!cancelled) setState({ status: 'ready', chapters, content, pages, edition })
       } catch {
         if (!cancelled) setState({ status: 'error' })
       }
@@ -55,11 +52,12 @@ export function BookPreviewDialog({ bookId, title, author, cefrLevel, wordCount,
           <button type="button" className={BTN.secondary} onClick={() => setAttempt(value => value + 1)}>다시 불러오기</button>
         </div>
       )}
-      {state.status === 'ready' && (
-        <BookContentReader libraryBookId={bookId} bookTitle={title} bookAuthor={author ?? null}
-          cefrLevel={cefrLevel ?? null} totalWordCount={wordCount ?? 0} chapters={state.chapters}
-          initialContent={state.content} isLoggedIn={state.isLoggedIn} mode="user-preview" />
-      )}
+      {state.status === 'ready' && (state.content ? (
+        <>
+          {state.edition === 'public-sample' && <p className="mb-3 break-keep text-xs text-[var(--t2)]">검수된 공개 샘플판 · <a href="https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet/text/chapter-1-1" target="_blank" rel="noopener noreferrer" className="underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">원문 출처</a></p>}
+          <IllustratedBookPreview bookId={bookId} content={state.content} pages={state.pages} />
+        </>
+      ) : <p role="status" className="break-keep text-[var(--t2)]">이 도서의 공개 본문을 지금 불러올 수 없어요. 도서 상세에서 읽기 가능 여부를 확인해 주세요.</p>)}
     </Dialog>
   )
 }

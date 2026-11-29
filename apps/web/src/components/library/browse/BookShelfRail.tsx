@@ -5,6 +5,8 @@
 
 'use client'
 
+import { useRef } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { BookGridCard } from './BookGridCard'
 import type { PublishedBook } from '@/lib/library/published-book'
 
@@ -31,11 +33,12 @@ export function BookShelfRail({
   reasonsByBook,
   onOpen,
 }: Props) {
+  const rail = useRef<HTMLDivElement>(null)
   if (books.length === 0) return null
 
   return (
     <section className="flex flex-col gap-3" aria-label={title}>
-      <div className="flex items-baseline gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <h2 className="inline-flex items-center gap-2 font-display text-[15px] font-[700] text-[var(--t1)]">
           {icon && (
             <span style={{ color: accent }} aria-hidden>
@@ -44,10 +47,18 @@ export function BookShelfRail({
           )}
           {title}
         </h2>
-        {hint && <span className="font-body text-[11.5px] text-[var(--t2)]">{hint}</span>}
+        {hint && <span className="break-keep font-body text-[11.5px] text-[var(--t2)]">{hint}</span>}
+        <div className="ml-auto flex gap-1">
+          {([-1, 1] as const).map(direction => <button key={direction} type="button"
+            aria-label={`${title} ${direction === -1 ? '이전' : '다음'} 도서 보기`}
+            onClick={() => rail.current?.scrollBy({ left: direction * rail.current.clientWidth * .85, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--bd)] text-[var(--t1)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
+            {direction === -1 ? <ChevronLeft size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}
+          </button>)}
+        </div>
       </div>
 
-      <div
+      <div ref={rail}
         className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]"
         role="list"
       >
@@ -55,7 +66,7 @@ export function BookShelfRail({
           <div
             key={book.id}
             role="listitem"
-            className="w-[136px] shrink-0 snap-start sm:w-[150px]"
+            className="w-[156px] shrink-0 snap-start sm:w-[180px]"
           >
             <BookGridCard
               book={book}

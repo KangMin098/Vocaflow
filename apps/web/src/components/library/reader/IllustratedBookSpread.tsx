@@ -2,24 +2,26 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, ChevronDown, Volume2, VolumeX } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { illustratedPageHref, illustratedSceneFocusBox, SCARLET_FIRST_ILLUSTRATED_PAGE, type IllustratedPage } from '@/lib/reader/illustrated-pages'
 import styles from './IllustratedBookSpread.module.css'
+import { pageTurnTiming, playPaperSound, reducedPageMotion, type PageTurnDirection } from '@/lib/reader/page-turn'
 import { IllustrationMotion } from './IllustrationMotion'
 import { SCARLET_LAB_MOTION } from '@/lib/reader/scene-motion'
 import type { ChapterNavItem } from '@/app/(main)/text/[id]/text-content-context'
 
 const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-[var(--t2)] hover:bg-[var(--bg2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--p)] aria-[current=page]:bg-[var(--p-light)] aria-[current=page]:text-[var(--p)]'
 
-type PageTurnDirection = 'previous' | 'next'
 let pendingPageTurn: { textId: string; number?: number; direction: PageTurnDirection } | null = null
+type SpreadSnapshot = { key: string; number: number; painting: HTMLElement; prose: HTMLElement }
+let departingSpread: SpreadSnapshot | undefined
 
 export function prepareIllustratedPageTurn(textId: string, number: number | undefined, direction: PageTurnDirection) {
   const request = { textId, number, direction }
   pendingPageTurn = request
   window.setTimeout(() => {
-    if (pendingPageTurn === request) pendingPageTurn = null
+    if (pendingPageTurn === request) { pendingPageTurn = null; departingSpread = undefined }
   }, 5000)
 }
 
@@ -56,7 +58,7 @@ export function IllustratedBookNav({ textId, pages, currentPage, mode, onSelect,
   )
 }
 
-export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count, previous, next, onChapter, onScene }: {
+export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count, previous, next, onChapter, onScene, pages, currentPage, onPage }: {
   chapters: readonly ChapterNavItem[]
   chapterIdx: number | null
   position: number
@@ -65,14 +67,17 @@ export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count
   next?: string
   onChapter: (textId: string) => void
   onScene: (direction: PageTurnDirection) => void
+  pages?: IllustratedPage[]
+  currentPage?: number
+  onPage?: (number: number) => void
 }) {
   return (
-    <nav aria-label="장과 장면 이동" className="grid min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3">
+    <div><nav aria-label="장과 장면 이동" className="grid min-w-0 grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-3">
       {[{ href: previous, label: '이전 장면', Icon: ArrowLeft }, { href: next, label: '다음 장면', Icon: ArrowRight }].map(({ href, label, Icon }, index) => {
         const className = `inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[var(--r-md)] px-2 text-xs font-semibold text-[var(--t1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)] sm:px-3 ${index === 0 ? 'col-start-1 row-start-1 justify-self-start' : 'col-start-3 row-start-1 flex-row-reverse justify-self-end'}`
         return href ? (
           <Link key={label} href={href} scroll={false} prefetch={false} onClick={event => {
-            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) onScene(index === 0 ? 'previous' : 'next')
+            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onScene(index === 0 ? 'previous' : 'next') }
           }} className={`${className} bg-[var(--bg2)] hover:text-[var(--p)]`}>
             <Icon size={16} aria-hidden /><span className="break-keep">{label}</span>
           </Link>
@@ -94,6 +99,16 @@ export function IllustratedBookPlayerNav({ chapters, chapterIdx, position, count
         ) : <span className="text-xs tabular-nums text-[var(--t2)]">장면 {position}/{count}</span>}
       </div>
     </nav>
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        {pages && pages.length > 1 && onPage && <label className="flex min-h-11 items-center gap-2 text-xs text-[var(--t2)]">장면 선택
+          <select aria-label="장면 선택" value={currentPage} onChange={event => onPage(Number(event.target.value))}
+            className="min-h-11 rounded-full border border-[var(--bd)] bg-[var(--bg)] px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">
+            {pages.map((page, i) => <option key={page.number} value={page.number}>{i + 1} / {pages.length}</option>)}
+          </select>
+        </label>}
+        <PaperSoundToggle />
+      </div>
+    </div>
   )
 }
 
@@ -119,47 +134,98 @@ function SceneFocus({ page, motionOff, imageRef }: { page: IllustratedPage; moti
   )
 }
 
-export function IllustratedBookSpread({ textId, page, children, fullscreen = false, onFindScene, sceneMotionOff = false }: {
+export function PaperSoundToggle() {
+  const [muted, setMuted] = useState(false)
+  useEffect(() => {
+    try { setMuted(localStorage.getItem('vocaflow:paper-muted') === '1') } catch { /* device storage optional */ }
+  }, [])
+  return <button type="button" aria-label="종이 넘김 소리" aria-pressed={!muted}
+    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-xs text-[var(--t2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
+    onClick={() => { const next = !muted; setMuted(next); try { localStorage.setItem('vocaflow:paper-muted', next ? '1' : '0') } catch { /* optional */ } }}>
+    {muted ? <VolumeX size={15} aria-hidden /> : <Volume2 size={15} aria-hidden />}<span className="break-keep">종이 소리 {muted ? '끔' : '켬'}</span>
+  </button>
+}
+
+function leafCopy(element: HTMLElement) {
+  const copy = element.cloneNode(true) as HTMLElement
+  copy.removeAttribute('id')
+  copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'))
+  copy.style.cssText = 'width:100%;height:100%;margin:0;overflow:hidden;position:relative;'
+  return copy
+}
+
+export function IllustratedBookSpread({ textId, page, children, fullscreen = false, sceneMotionOff = false }: {
   textId: string
   page: IllustratedPage
   children: ReactNode
   fullscreen?: boolean
-  onFindScene?: () => void
   sceneMotionOff?: boolean
 }) {
   const imageRef = useRef<HTMLImageElement>(null)
   const paintingRef = useRef<HTMLDivElement>(null)
   const spreadRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
+  const leafHost = useRef<HTMLDivElement>(null)
+  const snapshot = useRef<SpreadSnapshot>()
+  const cancelTurn = useRef<() => void>(() => {})
+  useLayoutEffect(() => {
+    const book = spreadRef.current?.querySelector<HTMLElement>('[data-book-spread]')
+    const prose = book?.querySelector<HTMLElement>('[data-reader-text-scroll]')
+    const painting = paintingRef.current?.parentElement
+    const host = leafHost.current
+    if (!book || !prose || !painting || !host) return
+    const key = `${textId}:${page.number}`
+    // TTS, lookup and toolbar updates on the same page must not copy the full DOM again.
+    if (snapshot.current?.key === key) return
     const request = pendingPageTurn
-    const painting = paintingRef.current
-    const image = imageRef.current
-    if (!request || request.textId !== textId || (request.number !== undefined && request.number !== page.number)) return
-    if (!painting || !image || sceneMotionOff) {
-      pendingPageTurn = null
-      return
+    const matches = request?.textId === textId && (request.number === undefined || request.number === page.number)
+    const old = snapshot.current ?? (matches ? departingSpread : undefined)
+    if (matches) { pendingPageTurn = null; departingSpread = undefined }
+    snapshot.current = { key, number: page.number, painting: leafCopy(painting), prose: leafCopy(prose) }
+    if (!old || old.key === key) return
+    cancelTurn.current()
+    const oldScroll = prose.scrollTop
+    prose.scrollTop = 0
+    if (prose.contains(document.activeElement)) prose.focus({ preventScroll: true })
+    const direction = matches ? request.direction : page.number < old.number ? 'previous' : 'next'
+    const reduced = sceneMotionOff || reducedPageMotion()
+    const { leaves, duration } = pageTurnTiming(Math.abs(page.number - old.number), reduced)
+    const mobile = window.matchMedia('(max-width: 1023px)').matches
+    const leaf = document.createElement('div')
+    leaf.className = styles.leaf
+    leaf.dataset.direction = direction
+    leaf.dataset.reduced = String(reduced)
+    leaf.setAttribute('aria-hidden', 'true')
+    leaf.setAttribute('inert', '')
+    leaf.style.setProperty('--paper-turn-duration', `${duration}ms`)
+    const rect = (mobile ? painting : direction === 'next' ? prose : painting).getBoundingClientRect()
+    const rootRect = book.getBoundingClientRect()
+    Object.assign(leaf.style, { left: `${rect.left - rootRect.left}px`, top: `${rect.top - rootRect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` })
+    const front = document.createElement('div'), back = document.createElement('div')
+    front.className = styles.leafFront; back.className = styles.leafBack
+    front.append(mobile ? old.painting : direction === 'next' ? old.prose : old.painting)
+    back.append(mobile ? leafCopy(painting) : direction === 'next' ? leafCopy(painting) : leafCopy(prose))
+    leaf.append(front, back); host.append(leaf)
+    if (!mobile && direction === 'next') (front.firstElementChild as HTMLElement).scrollTop = oldScroll
+    let muted = false
+    try { muted = localStorage.getItem('vocaflow:paper-muted') === '1' } catch { /* optional */ }
+    if (!reduced) playPaperSound(muted)
+    let completed = 0, timer: ReturnType<typeof setTimeout>
+    const finish = () => { clearTimeout(timer); leaf.remove(); delete book.dataset.turning }
+    const run = () => {
+      book.dataset.turning = direction
+      leaf.dataset.leaf = String(++completed)
+      leaf.style.animation = 'none'
+      void leaf.offsetWidth
+      leaf.style.animation = ''
+      timer = setTimeout(() => { if (completed < leaves) run(); else finish() }, duration)
     }
-    let frame = 0
-    const turn = () => {
-      frame = requestAnimationFrame(() => {
-        if (pendingPageTurn !== request) return
-        pendingPageTurn = null
-        painting.dataset.pageTurn = request.direction
-      })
-    }
-    const clear = (event: AnimationEvent) => {
-      if (event.target === painting && !event.pseudoElement) delete painting.dataset.pageTurn
-    }
-    painting.addEventListener('animationend', clear)
-    if (image.complete && image.naturalWidth) turn()
-    else image.addEventListener('load', turn, { once: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      image.removeEventListener('load', turn)
-      painting.removeEventListener('animationend', clear)
-      delete painting.dataset.pageTurn
-    }
-  }, [page.number, sceneMotionOff, textId])
+    run()
+    cancelTurn.current = finish
+  })
+  useLayoutEffect(() => () => {
+    if (pendingPageTurn && snapshot.current) departingSpread = snapshot.current
+    cancelTurn.current()
+  }, [])
   useEffect(() => {
     const spread = spreadRef.current
     if (fullscreen || !spread) return
@@ -170,7 +236,16 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
       const top = spread.getBoundingClientRect().top + window.scrollY
       const playerHeight = player?.offsetHeight ?? 0
       const dockInset = player ? Number.parseFloat(getComputedStyle(player).bottom) || 0 : 0
-      const height = window.innerHeight - top - playerHeight - dockInset - 8
+      let height = window.innerHeight - top - playerHeight - dockInset - 8
+      if (workspace?.hasAttribute('data-public-book-preview')) {
+        const dialogBody = workspace.closest<HTMLElement>('[aria-label="대화상자 본문"]')
+        const nativeFull = document.fullscreenElement?.contains(spread)
+        const bottom = !nativeFull && dialogBody
+          ? dialogBody.getBoundingClientRect().bottom - Number.parseFloat(getComputedStyle(dialogBody).paddingBottom)
+          : window.innerHeight
+        const nav = workspace.querySelector<HTMLElement>('nav[aria-label="미리보기 페이지"]')
+        height = bottom - spread.getBoundingClientRect().top - (nav?.offsetHeight ?? 0) - 8
+      }
       spread.style.setProperty('--spread-available-height', `${height}px`)
       workspace?.style.setProperty('--illustrated-player-height', `${playerHeight}px`)
     }
@@ -178,6 +253,8 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
     const observer = new ResizeObserver(measure)
     if (header) observer.observe(header)
     if (player) observer.observe(player)
+    const previewNav = workspace?.querySelector('nav[aria-label="미리보기 페이지"]')
+    if (previewNav) observer.observe(previewNav)
     window.addEventListener('resize', measure)
     return () => {
       observer.disconnect()
@@ -187,11 +264,11 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
   }, [fullscreen])
   return (
     <div ref={spreadRef} data-illustrated-book className={fullscreen ? `${styles.fullscreen} min-h-0 min-w-0 flex-1 p-2 lg:px-4` : `${styles.regular} mx-auto max-w-[1200px] px-4 md:px-6`}>
-      <div className={`${styles.spread} mx-auto grid w-full max-w-[1200px] overflow-hidden rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--t1)_14%,transparent)] bg-[var(--reading-bg)] ${
+      <div data-book-spread className={`${styles.spread} mx-auto grid w-full max-w-[1200px] overflow-hidden rounded-[var(--r-lg)] border border-[color-mix(in_srgb,var(--t1)_14%,transparent)] bg-[var(--reading-bg)] ${
         fullscreen ? 'h-full grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] shadow-[var(--sh-sm)]' : ''
       }`}>
         <figure className={`${styles.figure} relative m-0 overflow-hidden bg-[var(--bg2)] ${fullscreen ? 'min-h-0' : 'aspect-[2/3] lg:aspect-auto lg:min-h-0'}`}>
-          <div key={page.imageBase} ref={paintingRef} className={`${styles.painting} absolute inset-0`}>
+          <div ref={paintingRef} className={`${styles.painting} absolute inset-0`}>
             {/* Pre-encoded WebP variants are served directly so the browser fetches just one asset. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img ref={imageRef} src={`${page.imageBase}-480.webp`} srcSet={`${page.imageBase}-480.webp 480w, ${page.imageBase}-720.webp 720w`}
@@ -200,16 +277,11 @@ export function IllustratedBookSpread({ textId, page, children, fullscreen = fal
             {page.sceneFocus && <SceneFocus imageRef={imageRef} page={page} motionOff={sceneMotionOff} />}
           </div>
         </figure>
-        <div key={page.number} role="region" aria-label="삽화 본문" tabIndex={0} data-reader-text-scroll data-illustration={page.number}
+        <div role="region" aria-label="삽화 본문" tabIndex={0} data-reader-text-scroll data-illustration={page.number}
           className={`min-h-0 min-w-0 overscroll-y-contain border-[color-mix(in_srgb,var(--t1)_14%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--p)] ${fullscreen ? 'overflow-y-auto border-l shadow-[inset_10px_0_20px_-20px_rgba(0,0,0,0.4)]' : 'border-t lg:overflow-y-auto lg:border-l lg:border-t-0'}`}>
-          {onFindScene && <div className="px-6 pt-2 md:px-8">
-            <button type="button" onClick={onFindScene}
-              className={`${linkClass} -ml-4 text-[var(--p)]`}>
-              그림 속 장면을 원문에서 찾기
-            </button>
-          </div>}
           {children}
         </div>
+        <div ref={leafHost} className={styles.leafHost} aria-hidden="true" />
       </div>
     </div>
   )

@@ -13,6 +13,7 @@ import { createClient } from '@/lib/supabase/client';
 import { enrollBook } from '@/lib/library/enroll';
 import { currentReturnPath } from '@/lib/auth/account-gate';
 import { AccountGateNotice } from '@/components/auth/AccountGateNotice';
+import { BookPreviewDialog } from '@/components/library/books/BookPreviewDialog';
 import { BookContentReader } from '@/components/library/reader/BookContentReader';
 import { BookCast } from '@/components/library/books/BookCast';
 import {
@@ -95,6 +96,7 @@ export function UserPreviewClient({
 }: Props) {
   const router = useRouter();
   const [rechecking, startRecheck] = useTransition();
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [enrolling, setEnrolling] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // J02 — 비로그인은 이동 대신 그 자리에서 「무엇이 저장되는지」를 보여 준다. 복귀 주소는 지금 위치(장·앵커 포함).
@@ -150,6 +152,8 @@ export function UserPreviewClient({
         lemmaCoveragePct={lemmaCoveragePct}
       />
 
+      <button type="button" onClick={() => setPreviewOpen(true)} className="inline-flex min-h-11 w-fit items-center rounded-full border border-[var(--bd)] px-5 text-sm font-semibold text-[var(--p)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]">본문 미리보기</button>
+      {previewOpen && <BookPreviewDialog bookId={bookId} title={title} author={author} cefrLevel={cefrLevel} wordCount={totalWordCount} onClose={() => setPreviewOpen(false)} />}
       <BookCast bookId={bookId} />
 
       {/* v06.31 — 챕터 단어장 grid (도서 컨텍스트 안 · 도서 매핑 원칙) */}

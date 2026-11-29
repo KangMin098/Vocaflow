@@ -122,79 +122,6 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
         <div aria-hidden className="book-spine3d" />
         <div aria-hidden className="book-foreedge" />
 
-        {/* 우상단 CEFR + V */}
-        <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
-          {(book.cefr_band ?? book.cefr_level) && (
-            <span className="inline-flex items-center rounded-[3px] bg-[var(--chip-cover-bg)] px-2 py-1 font-mono text-[9.5px] font-[700] tracking-tight text-[var(--chip-cover-ink)] shadow-[0_2px_4px_rgba(0,0,0,0.18)]">
-              {book.cefr_band ?? book.cefr_level}
-            </span>
-          )}
-          {book.book_v_level != null && (
-            <span className="inline-flex items-center rounded-[3px] bg-black/60 px-2 py-1 font-mono text-[9.5px] font-[700] tracking-tight text-white backdrop-blur-sm">
-              V{book.book_v_level}
-            </span>
-          )}
-          {readable != null && readable.count > 0 && (
-            <span
-              className="inline-flex items-center rounded-[3px] bg-[var(--chip-cover-bg)] px-2 py-1 font-mono text-[9.5px] font-[700] tracking-tight text-[var(--chip-cover-ink)] shadow-[0_2px_4px_rgba(0,0,0,0.18)]"
-              title={`내 수준(V${readable.effectiveUserVLevel})에서 지금 읽을 수 있는 장 ${readable.count}개 — 책 전체 라벨과 다를 수 있어요`}
-            >
-              읽을 장 {readable.count}
-            </span>
-          )}
-        </div>
-
-        {/* 좌상단 enrollment + 단어장 */}
-        <div className="absolute left-2 top-2 flex flex-col gap-1">
-          {state === 'completed' && (
-            <span
-              // --success 는 다크에서 밝은 초록(#5BA47D)이라 흰 글자와 2.9:1 이었다(2026-08-09 axe).
-              // --memory-stable(#2E7D5A)은 양 테마 동일값이라 흰 글자로 5.0:1 확보.
-              className="inline-flex items-center gap-1 rounded-[var(--r-full)] px-2 py-1 font-display text-[9px] font-[700] text-white shadow-[0_2px_6px_rgba(0,0,0,0.25)]"
-              style={{ background: 'var(--memory-stable)' }}
-              title="완독한 도서"
-            >
-              <Check size={9} strokeWidth={2.5} aria-hidden /> 완독
-            </span>
-          )}
-          {state === 'in_progress' && (
-            <span
-              className="inline-flex items-center gap-1 rounded-[var(--r-full)] bg-[var(--p)] px-2 py-1 font-display text-[9px] font-[700] text-[var(--on-p)] shadow-[0_2px_6px_rgba(0,0,0,0.25)]"
-              title={`학습 중 · ${book.progress_pct ?? 0}%`}
-            >
-              ● {book.progress_pct ?? 0}%
-            </span>
-          )}
-          {state === 'enrolled' && (
-            <span
-              className="inline-flex items-center gap-1 rounded-[var(--r-full)] bg-[var(--chip-cover-bg)] px-2 py-1 font-display text-[9px] font-[700] text-[var(--chip-cover-brand)] shadow-[0_2px_6px_rgba(0,0,0,0.18)]"
-              title="내 학습에 추가됨"
-            >
-              <Check size={9} strokeWidth={2.5} aria-hidden /> 내 학습
-            </span>
-          )}
-          {book.has_audio && (
-            <span
-              aria-hidden
-              className="inline-flex w-fit items-center justify-center rounded-full bg-black/45 p-1 text-white/95 backdrop-blur-sm"
-              title="원어민 음성"
-            >
-              <Volume2 size={9} />
-            </span>
-          )}
-          {/* 포맷 — 만화로도 볼 수 있는 도서 (CCP) */}
-          {book.has_comic && <ComicBadge variant="tile" />}
-        </div>
-
-        {/* in_progress 진행 바 */}
-        {state === 'in_progress' && (
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-black/30">
-            <div
-              className="h-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]"
-              style={{ width: `${book.progress_pct ?? 0}%` }}
-            />
-          </div>
-        )}
       </div>
 
       {/*
@@ -206,6 +133,7 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
           저자 1줄 = 11px × 1.45 ≈ 16px
       */}
       <div className="flex flex-col gap-1 px-1">
+
         {/* `data-design-title` — 계측이 재는 **메타데이터 제목**. 표지 아트의 제목
             (`GradientBookCover`, line-clamp-4/5)은 그림이지 표의 칸이 아니라서 제외된다. */}
         <h3
@@ -217,6 +145,17 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
         {/* 저자가 없어도 행은 남긴다 — 있는 카드와 없는 카드의 높이가 갈리지 않게 */}
         <p className="line-clamp-1 min-h-[16px] font-body text-[11px] text-[var(--t2)]">
           {book.author ?? ' '}
+        </p>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 break-keep text-xs text-[var(--t2)]" data-book-card-metadata>
+          {(book.cefr_band ?? book.cefr_level) && <span>{book.cefr_band ?? book.cefr_level}</span>}
+          {book.book_v_level != null && <span className="font-mono">V{book.book_v_level}</span>}
+          {book.genre_norm && <span>{book.genre_norm}</span>}
+          {book.has_audio && <span className="inline-flex items-center gap-1"><Volume2 size={12} aria-hidden />오디오</span>}
+          {book.has_comic && <ComicBadge variant="tile" />}
+          {state === 'completed' && <span className="inline-flex items-center gap-1"><Check size={12} aria-hidden />완독</span>}
+          {state === 'in_progress' && <span>학습 중 {book.progress_pct ?? 0}%</span>}
+          {state === 'enrolled' && <span>내 학습</span>}
+          {readable != null && readable.count > 0 && <span>읽을 장 {readable.count}</span>}
         </p>
 
         {/*

@@ -335,7 +335,7 @@ function CoverFrame({ variant }: { variant: DetailVariant }) {
       )}
 
       {/* 좌상단 종류 — 표지만 보고도 무엇인지 알게 */}
-      <span className="absolute left-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 font-display text-[10px] font-[700] uppercase tracking-wider text-white backdrop-blur-md">
+      <span className={`${variant.type === 'book' ? 'hidden' : ''} absolute left-3 top-3 z-[2] inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 font-display text-[10px] font-[700] uppercase tracking-wider text-white backdrop-blur-md`}>
         {variant.type === 'vocab' ? <Layers size={11} aria-hidden /> : <BookOpen size={11} aria-hidden />}
         {variant.type === 'book' ? '도서' : variant.type === 'script' ? variant.category : variant.categoryLabel}
       </span>

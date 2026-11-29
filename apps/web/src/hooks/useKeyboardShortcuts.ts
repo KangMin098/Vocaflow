@@ -17,6 +17,9 @@ interface KeyboardShortcuts {
 export function useKeyboardShortcuts(handlers: KeyboardShortcuts) {
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.repeat) return
+      // Native controls and nested widgets own their keys.
+      if ((e.target as HTMLElement).closest('select,[role="dialog"],[role="listbox"],[role="slider"],[role="menu"],[role="tablist"]')) return
       // 입력 필드에서는 비활성
       const target = e.target as HTMLElement
       if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) {
@@ -46,12 +49,12 @@ export function useKeyboardShortcuts(handlers: KeyboardShortcuts) {
       }
 
       // ← / →
-      if (e.key === 'ArrowLeft' && !isCmd) {
+      if (e.key === 'ArrowLeft' && !isCmd && !e.altKey && !e.shiftKey) {
         e.preventDefault()
         handlers.onArrowLeft?.()
         return
       }
-      if (e.key === 'ArrowRight' && !isCmd) {
+      if (e.key === 'ArrowRight' && !isCmd && !e.altKey && !e.shiftKey) {
         e.preventDefault()
         handlers.onArrowRight?.()
         return

@@ -1,5 +1,7 @@
 # Routes Map
 
+도서 팝업 미리보기(2026-11-30): `GET /api/library/books/[bookId]/preview`는 호출자 RLS로 `published`·`copyright_safe_in_kr=true`를 확인한 도서의 목차·첫 장·본문 해시에 결속된 삽화만 반환한다(`private, no-store`). 개인 text ID·장 지정은 받지 않고 등록·진도·단어 쓰기를 실행하지 않는다. RLS에 본문이 가려지면 명시적으로 배포한 《주홍색 연구》 첫 장 공개 샘플판만 `edition=public-sample`로 제공하며 화면에 판본·원문 출처를 표시한다. 그 밖의 책은 본문 준비 불가를 안내한다. 숨겨진 DB 본문을 권한 상승으로 조회하지 않는다. 목록/상세의 ‘본문 미리보기’에서 열며 닫으면 원래 상세와 초점으로 돌아온다.
+
 Story 독서 서가 개정(2026-11-16): `/library/stories`는 시리즈→작품→쉬운 판/현대화 판으로 구성한다. `/library/stories/[releaseKey]?unit=0`은 미철회·권리 확인된 첫 회차를 익명에게 공개한다. `unit>=1`은 기존 인증 경로이며 로그인 복귀 주소에 해당 회차를 보존한다. `/api/admin/library/story/operations?kind=series|measurement&version=<uuid>` GET은 쿠키 active curator/admin만 시리즈·계측 보고를 읽는다(no-store). 기존 `/admin/curation?line=story`에서 현황·계측·편성·일괄 등록을 제공한다. [Story 계약](./LCP_STORY.md).
 2026-11-27: 라인아트 애니메이션과 `GET /api/lineart/spec` 라우트는 영구 제거했다. 도서 읽기는 정적 삽화를 기본으로 사용하며, 2026-11-28부터 검수한 마스크 메타데이터가 있는 그림에만 선택형 부분 모션을 제공한다.
 

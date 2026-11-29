@@ -90,6 +90,8 @@ interface ReadingUniverseProps {
   compactPage?: boolean
   /** Keep the keyboard picker reachable without adding chrome to the prose. */
   wordPickerOnFocus?: boolean
+  /** Printed pages use direct keyboard word selection in the prose. */
+  hideWordPicker?: boolean
   /** 기사 글의 공개 원문 주소 — 장 표식 출처가 있으면 그쪽이 우선(중복 표시 없음) */
   articleSourceHref?: string | null
   /**
@@ -138,6 +140,7 @@ export function ReadingUniverse({
   showDropCap = true,
   compactPage = false,
   wordPickerOnFocus = false,
+  hideWordPicker = false,
   isFocusMode,
   onWordHover,
   onSentencePlay,
@@ -257,7 +260,7 @@ export function ReadingUniverse({
   // 장 표식 출처가 없으면 기사 원문 주소(공개 http(s) 만 — 한 번 더 확인)
   const sourceHref =
     paragraphs[0]?.chapterMarker?.sourceHref ?? publicSourceHref(articleSourceHref)
-  const wordPicker = onWordLookup && lookupSurfaces.length > 0
+  const wordPicker = !hideWordPicker && onWordLookup && lookupSurfaces.length > 0
     ? <ReaderWordPicker key={scopeKey} surfaces={lookupSurfaces} onLookup={pickerLookup} />
     : null
   return (
@@ -295,7 +298,24 @@ export function ReadingUniverse({
       {/* Reading Text */}
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events */}
       <div
-        className="reading-prose font-english text-[var(--reading-text)]"
+        className="reading-prose font-english text-[var(--reading-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--p)]"
+        tabIndex={hideWordPicker && onWordLookup ? 0 : undefined}
+        data-keyboard-words={hideWordPicker || undefined}
+        aria-label={hideWordPicker ? '본문 — Enter로 낱말 선택, 좌우 화살표로 이동, Enter로 뜻 보기' : undefined}
+        onKeyDown={hideWordPicker && onWordLookup ? event => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+          const words = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[data-lookup]'))
+          const target = event.target as HTMLElement
+          const position = words.indexOf(target)
+          if ((event.key === 'Enter' || event.key === ' ') && position >= 0) {
+            event.preventDefault(); event.stopPropagation()
+            onWordLookup(target.dataset.lookup!, target.getBoundingClientRect(), target)
+          } else if (event.key === 'Enter' || event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault(); event.stopPropagation()
+            const next = words[Math.max(0, Math.min(words.length - 1, position + (event.key === 'ArrowLeft' ? -1 : 1)))]
+            if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' }) }
+          }
+        } : undefined}
         onClick={onWordLookup ? handleLookupClick : undefined}
         style={{
           fontSize: 'var(--reader-font-size)',

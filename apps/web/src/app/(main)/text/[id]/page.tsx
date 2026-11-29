@@ -173,7 +173,7 @@ export default function WorkspacePage({ params }: PageProps) {
     ctx.textId, ctx.chapterIdx, chapterChoices, ctx.illustratedChapterEdges ?? (isScarlet ? scarletChapterEdges() : []),
     ctx.illustratedPages ?? [], illustratedPage?.number,
   ), [ctx.textId, ctx.chapterIdx, ctx.illustratedChapterEdges, ctx.illustratedPages, chapterChoices, isScarlet, illustratedPage?.number])
-  const sceneHref = (target: IllustratedSceneTarget) => illustratedPageHref(target.textId, target.number, readingMode ?? 'read', { fullscreen: isFullscreen, sceneMotionOff })
+  const sceneHref = (target: { textId: string; number?: number }) => illustratedPageHref(target.textId, target.number, readingMode ?? 'read', { fullscreen: isFullscreen, sceneMotionOff })
   const [illustrationClue, setIllustrationClue] = useState<{ textId: string; page: number } | null>(null)
   const visibleIllustrationClue = illustrationClue?.textId === ctx.textId && illustrationClue.page === illustratedPage?.number
     ? illustrationClue
@@ -506,6 +506,33 @@ export default function WorkspacePage({ params }: PageProps) {
     stopTts()
   }
 
+  const queuedScene = useRef<{ target: { textId: string; number?: number }; direction: 'previous' | 'next' } | null>(null)
+  const sceneTimer = useRef<ReturnType<typeof setTimeout>>()
+  useEffect(() => () => clearTimeout(sceneTimer.current), [ctx.textId])
+  function queueSceneTarget(target: { textId: string; number?: number }, direction: 'previous' | 'next') {
+    queuedScene.current = { target, direction }
+    clearTimeout(sceneTimer.current)
+    sceneTimer.current = setTimeout(() => {
+      const request = queuedScene.current
+      queuedScene.current = null
+      if (!request || (request.target.textId === ctx.textId && request.target.number === illustratedPage?.number)) return
+      prepareManualNavigation()
+      prepareIllustratedPageTurn(request.target.textId, request.target.number, request.direction)
+      router.push(sceneHref(request.target), { scroll: false })
+    }, 100)
+  }
+  function navigateScene(direction: 'previous' | 'next') {
+    const pending = queuedScene.current
+    if (pending && pending.target.textId !== ctx.textId) {
+      if (pending.direction !== direction && illustratedPage) queueSceneTarget({ textId: ctx.textId, number: illustratedPage.number }, direction)
+      return
+    }
+    const nav = pending ? illustratedSceneNavigation(ctx.textId, ctx.chapterIdx, chapterChoices,
+      ctx.illustratedChapterEdges ?? (isScarlet ? scarletChapterEdges() : []), ctx.illustratedPages ?? [], pending.target.number) : sceneNav
+    const target = direction === 'previous' ? nav.previous : nav.next
+    if (target) queueSceneTarget(target, direction)
+  }
+
   const queueEndRef = useRef<(source: 'browser' | 'librivox') => void>(() => {})
   queueEndRef.current = (source) => {
     const target = source === 'browser' ? sceneNav.next : sceneNav.nextChapter
@@ -616,8 +643,8 @@ export default function WorkspacePage({ params }: PageProps) {
 
   // Keyboard shortcuts
   useKeyboardShortcuts({
-    onArrowLeft: () => goToPage(currentPage - 1),
-    onArrowRight: () => goToPage(currentPage + 1),
+    onArrowLeft: () => illustratedPage ? navigateScene('previous') : goToPage(currentPage - 1),
+    onArrowRight: () => illustratedPage ? navigateScene('next') : goToPage(currentPage + 1),
     onSpace: () => {
       // LibriVox 활성 시 Space 는 브라우저 TTS 를 가로채지 않음 (player 의 재생 버튼 사용)
       if (effectiveSource === 'librivox') return
@@ -716,7 +743,7 @@ export default function WorkspacePage({ params }: PageProps) {
       sceneMotionOff={sceneMotionOff}
       showDropCap={!illustratedPage}
       compactPage={Boolean(illustratedPage)}
-      wordPickerOnFocus={isScarlet && Boolean(illustratedPage)}
+      hideWordPicker={Boolean(illustratedPage)}
       isFocusMode={isFocusMode}
       onWordHover={handleWordHover}
       onSentencePlay={isShadow ? shadow.controls.jumpTo : handleSentencePlay}
@@ -796,7 +823,6 @@ export default function WorkspacePage({ params }: PageProps) {
             page={illustratedPage}
             fullscreen={isFullscreen}
             sceneMotionOff={sceneMotionOff}
-            onFindScene={isScarlet ? undefined : () => setIllustrationClue({ textId: ctx.textId, page: illustratedPage.number })}
           >
             {universe}
           </IllustratedBookSpread>
@@ -891,16 +917,12 @@ export default function WorkspacePage({ params }: PageProps) {
               position={sceneNav.position} count={ctx.illustratedPages?.length ?? 0}
               previous={sceneNav.previous ? sceneHref(sceneNav.previous) : undefined}
               next={sceneNav.next ? sceneHref(sceneNav.next) : undefined}
-              onScene={direction => {
-                prepareManualNavigation()
-                const target = direction === 'previous' ? sceneNav.previous : sceneNav.next
-                if (target) prepareIllustratedPageTurn(target.textId, target.number, direction)
-              }} onChapter={textId => {
+              pages={ctx.illustratedPages} currentPage={illustratedPage.number}
+              onPage={number => queueSceneTarget({ textId: ctx.textId, number }, number < illustratedPage.number ? 'previous' : 'next')}
+              onScene={navigateScene} onChapter={textId => {
                 if (!textId || textId === ctx.textId) return
-                prepareManualNavigation()
                 const chapter = chapterChoices.find(item => item.textId === textId)
-                if (chapter && ctx.chapterIdx != null) prepareIllustratedPageTurn(textId, undefined, chapter.chapterIdx < ctx.chapterIdx ? 'previous' : 'next')
-                router.push(illustratedPageHref(textId, undefined, readingMode, { fullscreen: isFullscreen, sceneMotionOff }), { scroll: false })
+                queueSceneTarget({ textId, number: undefined }, chapter && ctx.chapterIdx != null && chapter.chapterIdx < ctx.chapterIdx ? 'previous' : 'next')
               }} />
           ) : undefined}
         />

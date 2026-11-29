@@ -70,7 +70,6 @@ import {
   type EnrollFilter,
 } from './BookFilterBar'
 import { BookQuickPicks } from './BookQuickPicks'
-import { FeaturedBookCard } from './FeaturedBookCard'
 import { LibraryTabs } from '@/components/library/LibraryTabs'
 
 const SPOTLIGHT_N = 10
@@ -474,12 +473,10 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
       <section aria-label="오늘의 추천" className="lg:hidden">
         <LibraryGrid books={spotlight} userVLevel={userVLevel} />
       </section>
-      <section aria-label="추천 도서" className="books-reference__section hidden lg:block">
-        <h2 className="flex items-center gap-3"><BookOpen aria-hidden size={26} strokeWidth={1.4} />추천 도서</h2>
-        <div className="books-reference__grid">
-          {spotlight.map((book) => <FeaturedBookCard key={book.id} book={book} onOpen={openDetail} />)}
-        </div>
-      </section>
+      <div className="books-reference__section hidden lg:block">
+        <BookShelfRail title="추천 도서" icon={<BookOpen aria-hidden size={22} />} books={spotlight}
+          userVLevel={userVLevel} reasonsByBook={reasonsByBook} onOpen={openDetail} />
+      </div>
 
       {/* ② Rails */}
       <BookShelfRail

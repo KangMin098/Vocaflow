@@ -181,9 +181,9 @@ describe('Reader workspace — illustrated pages', () => {
       expect(html).not.toContain('그림 속 장면을 원문에서 찾기')
       expect(html).toContain('aria-label="전체 화면"')
       expect(html).toContain('aria-label="오디오 플레이어"')
-      expect(html).toContain('data-reader-word-picker')
-      expect(html).toContain('class="sr-only focus-within:not-sr-only"')
-      expect(html.indexOf('data-reader-word-picker')).toBeLessThan(html.indexOf('reading-prose'))
+      expect(html).not.toContain('data-reader-word-picker')
+      expect(html).toContain('data-keyboard-words="true"')
+      expect(html).toContain('Enter로 낱말 선택')
       expect(html).toContain(`aria-label="문장 ${illustratedPages[2]!.firstSentence.id + 1} 듣기"`)
       expect(html).not.toContain('aria-label="문장 1 듣기"')
     } finally {

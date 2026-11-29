@@ -13,7 +13,7 @@
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { bookCover } from '@/lib/library/book-cover'
@@ -303,6 +303,11 @@ export function LibraryGrid({ books, userVLevel = 0, loadError = false }: Librar
           <p className="font-body text-[13px] text-[var(--t2)]">{activeBook.author}</p>
         )}
         <div className="mt-1 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px] text-[var(--t2)]">
+          {activeBook.genre_norm && <span>{activeBook.genre_norm}</span>}
+          {activeBook.has_audio && <span>오디오</span>}
+          {activeBook.enrollment_state === 'completed' && <span>완독</span>}
+          {activeBook.enrollment_state === 'in_progress' && <span>학습 중 {activeBook.progress_pct ?? 0}%</span>}
+          {activeBook.enrollment_state === 'enrolled' && <span>내 학습</span>}
           {(activeBook.cefr_band ?? activeBook.cefr_level) && (
             <span className="rounded-[var(--r-sm)] bg-[var(--bg3)] px-2 py-1 font-display text-[10px] font-[700] text-[var(--t2)]">
               {activeBook.cefr_band ?? activeBook.cefr_level}
@@ -515,74 +520,7 @@ function CarouselBook({
       <div aria-hidden className="book-spine3d" />
       <div aria-hidden className="book-foreedge" />
 
-      {/* CEFR + V-Level 상단 우측 */}
-      <div className="absolute right-3.5 top-3.5 flex flex-col items-end gap-1">
-        {(book.cefr_band ?? book.cefr_level) && (
-          <span className="inline-flex items-center rounded-[3px] bg-[var(--chip-cover-bg)] px-2 py-1 font-mono text-[10.5px] font-[700] tracking-tight text-[var(--chip-cover-ink)] shadow-[0_2px_4px_rgba(0,0,0,0.18)]">
-            {book.cefr_band ?? book.cefr_level}
-          </span>
-        )}
-        {book.book_v_level != null && (
-          <span className="inline-flex items-center rounded-[3px] bg-black/60 px-2 py-1 font-mono text-[10.5px] font-[700] tracking-tight text-white backdrop-blur-sm">
-            V{book.book_v_level}
-          </span>
-        )}
-      </div>
 
-      {/* v06.34 — 좌상단: enrollment + 단어장 indicator 스택 (위→아래) */}
-      <div className="absolute left-3 top-3 flex flex-col gap-2">
-        {/* 학습 상태 배지 — 가장 가시성 높은 위치 */}
-        {book.enrollment_state === 'completed' && (
-          <span
-            className="inline-flex items-center gap-1 rounded-[var(--r-full)] bg-[var(--success)] px-2 py-1 font-display text-[10px] font-[700] text-[var(--on-p)]"
-            title="완독한 도서"
-            aria-label="완독한 도서"
-          >
-            <Check size={10} strokeWidth={2.5} aria-hidden /> 완독
-          </span>
-        )}
-        {book.enrollment_state === 'in_progress' && (
-          <span
-            className="inline-flex items-center gap-1 rounded-[var(--r-full)] bg-[var(--p)] px-2 py-1 font-display text-[10px] font-[700] text-white shadow-[0_2px_6px_rgba(0,0,0,0.25)]"
-            title={`학습 중 · ${book.progress_pct ?? 0}% 진행`}
-            aria-label={`학습 중 ${book.progress_pct ?? 0}퍼센트 진행`}
-          >
-            ● 학습 중 {book.progress_pct != null && <span className="font-mono opacity-80">{book.progress_pct}%</span>}
-          </span>
-        )}
-        {book.enrollment_state === 'enrolled' && (
-          <span
-            className="inline-flex items-center gap-1 rounded-[var(--r-full)] bg-[var(--chip-cover-bg)] px-2 py-1 font-display text-[10px] font-[700] text-[var(--chip-cover-brand)] shadow-[0_2px_6px_rgba(0,0,0,0.18)]"
-            title="라이브러리에 추가됨 — 학습 시작 대기"
-            aria-label="라이브러리에 추가됨"
-          >
-            <Check size={10} strokeWidth={2.5} aria-hidden /> 내 학습
-          </span>
-        )}
-        {/* 챕터 단어장 indicator (기존) */}
-        {book.word_set_count != null && book.word_set_count > 0 && (
-          <span
-            aria-hidden
-            className="inline-flex items-center justify-center rounded-full bg-white/20 p-1 text-white/95 backdrop-blur-sm"
-            title="챕터 단어장 포함"
-          >
-            <Gwonjeom size={10} />
-          </span>
-        )}
-      </div>
-
-      {/* v06.34 — in_progress 책 하단 진행 바 (1.5px slim) */}
-      {book.enrollment_state === 'in_progress' && (
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[2px] bg-black/30"
-        >
-          <div
-            className="h-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]"
-            style={{ width: `${book.progress_pct ?? 0}%` }}
-          />
-        </div>
-      )}
     </div>
   )
 
