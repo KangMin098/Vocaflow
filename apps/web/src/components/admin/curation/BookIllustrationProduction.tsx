@@ -6,6 +6,7 @@ import Image from 'next/image'
 import {
   blankIllustrationCheckpoint,
   createIllustrationBatch,
+  illustrationFilmDirection,
   illustrationPageKey,
   illustrationProfile,
   illustrationTypesetLayout,
@@ -210,6 +211,9 @@ function ProductionFields({ book, chapter }: { book: IllustrationBook; chapter: 
             <div key={criterion.id}><dt className="font-semibold">{criterion.title}</dt><dd className="break-keep text-[var(--t2)]">{criterion.direction}</dd></div>
           ))}
         </dl>
+        {!profile.diagram && (
+          <p className="mt-3 break-keep text-[var(--t2)]">{illustrationFilmDirection(checkpoint)}</p>
+        )}
         <p className="mt-3 break-keep text-[var(--t2)]">{ILLUSTRATION_QUALITY_STANDARD.sourceRecovery}</p>
         <p className="mt-2 break-keep text-[var(--t2)]">{ILLUSTRATION_QUALITY_STANDARD.workflow}</p>
       </details>

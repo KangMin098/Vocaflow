@@ -23,9 +23,31 @@ const STRUCTURED = /철학|역사$|교과서|논설|정치|경제|과학기술|s
 const LINES = /운문|시집|서사시|희곡|poetry|drama/i
 
 export const ILLUSTRATION_BATCH_LIMIT = 6
+const LATEST_RELEASED_FILM = 'latest-released' as const
+
+// These books already have illustration production outside the browser at rollout.
+const FILM_POLICY_LEGACY_BOOKS = new Set([
+  '081c63b7-c6f4-4c77-bf4f-fd55b08a734e', // The Odyssey
+  '3ad17074-9702-47dc-9271-2c07508a429c', // The Adventures of Tom Sawyer
+  '4e5376a7-16e6-4591-ab7f-763b70b862ad', // Great Expectations
+  '0aa30fe1-f1b3-4f48-8777-e431b130f920', // The Adventures of Huckleberry Finn
+  '9124af41-6254-4b6e-b921-3c7a74cc4b97', // Twenty Years After
+  'ac506006-6147-4d23-8dba-72698eb7e9ae', // Pride and Prejudice
+  'e086d401-26c7-4625-8164-f1b72bde59ba', // The Blue Castle
+  'cc1086b0-6a2d-425b-8e73-bb2706484e97', // Cranford
+  'b7706416-107f-4758-9402-f90603c7310c', // A Study in Scarlet
+  '66b084a0-72a1-414a-98ea-3c27308772fc', // A Christmas Carol
+  '2ee87d41-2fd1-4017-9156-d5c861d17b1b', // Les Misérables
+  '84a04c2d-d9aa-411c-af6f-a627fc94c20f', // The Three Musketeers
+  '79dd722e-ed1b-4b8b-a977-cbb4ecc058ee', // Peter and Wendy
+  '1caae460-89ae-428a-a53f-20a1f4b50e79', // Lost Illusions
+  'c4394931-79a4-416f-b083-68a2cef5ded8', // The Call of the Wild
+])
+const EXISTING_PAINTING_DIRECTION = '기존 도서 작업은 정해 둔 화풍·인물 ID·기준 얼굴을 이어 사용한다.'
 
 export const ILLUSTRATION_QUALITY_STANDARD = {
   version: 'vocaflow/illustration-quality@2',
+  filmDirection: '새 도서의 회화 제작을 시작할 때 같은 원작을 직접 각색한 극장 영화와 OTT 영화·시리즈 등에서 최근 40년 이내에 처음 공개된 가장 최근 작품을 확인한다. 구작의 플랫폼 재등록·재방영, 무대 공연 실황, 미공개작과 원작 인물만 빌린 파생작은 제외한다. 시리즈는 최신 공개 시즌을 확인하고 원문의 각 장면을 다룬 시즌에서 연출과 배역을 확인한다. 공식 배급사·플랫폼 등의 최초 공개일, 작품명·매체·시즌·출처 URL, 팔레트·조명·구도·복식과 인물 ID별 배역을 작업 기록에 남긴다. 실제 포스터·스틸·장면을 보고 배역의 나이·외형·복식을 참고해 독창적인 얼굴을 만든다. 원문의 시점별 인물 참조와 사건에 맞춰 일관되게 이어 가고 도서마다 화풍을 구분한다. 해당 작품이 없으면 원문을 기준으로 화풍과 인물을 정한다.',
   goal: '원문 이해는 기본이다. 삽화는 도서에 매력과 재미를 더해 독자가 인물과 장면에 끌리고 계속 읽고 싶게 만든다.',
   criteria: [
     { id: 'reader-value', title: '책에 더하는 매력·재미', direction: '인물의 매력, 관계의 미묘함, 긴장·놀라움·유머, 기억에 남는 분위기·구도 중 해당 장면에 맞는 가치를 표현한다. 단순한 본문 재현을 넘어 무엇이 흥미로운지가 보여야 한다. 모든 장면에 같은 감정이나 극적 연출을 강요하지 않는다.' },
@@ -234,6 +256,7 @@ export interface IllustrationCharacter {
 export interface IllustrationCheckpoint {
   schema: 'vocaflow/illustration-checkpoint@1'
   bookId: string
+  filmReference?: typeof LATEST_RELEASED_FILM
   castVersion: number
   cast: IllustrationCharacter[]
   printPages: { chapter: number; sourceHash: string; label: string; start: number; end: number }[]
@@ -272,7 +295,17 @@ function character(value: unknown): value is IllustrationCharacter {
 }
 
 export function blankIllustrationCheckpoint(bookId: string): IllustrationCheckpoint {
-  return { schema: 'vocaflow/illustration-checkpoint@1', bookId, castVersion: 0, cast: [], printPages: [], reviewed: [] }
+  return {
+    schema: 'vocaflow/illustration-checkpoint@1', bookId,
+    ...(!FILM_POLICY_LEGACY_BOOKS.has(bookId) ? { filmReference: LATEST_RELEASED_FILM } : {}),
+    castVersion: 0, cast: [], printPages: [], reviewed: [],
+  }
+}
+
+export function illustrationFilmDirection(checkpoint: IllustrationCheckpoint): string {
+  return checkpoint.filmReference === LATEST_RELEASED_FILM && !FILM_POLICY_LEGACY_BOOKS.has(checkpoint.bookId)
+    ? ILLUSTRATION_QUALITY_STANDARD.filmDirection
+    : EXISTING_PAINTING_DIRECTION
 }
 
 export function parseIllustrationCheckpoint(raw: string, bookId: string): IllustrationCheckpoint {
@@ -281,6 +314,7 @@ export function parseIllustrationCheckpoint(raw: string, bookId: string): Illust
   if (!value || typeof value !== 'object') throw new Error('올바른 작업 기록 파일이 아닙니다.')
   const v = value as Partial<IllustrationCheckpoint>
   if (v.schema !== 'vocaflow/illustration-checkpoint@1' || v.bookId !== bookId ||
+    (v.filmReference !== undefined && v.filmReference !== LATEST_RELEASED_FILM) ||
     typeof v.castVersion !== 'number' || !Number.isSafeInteger(v.castVersion) || v.castVersion < 0 || v.castVersion > 999_999_999 ||
     !Array.isArray(v.cast) || v.cast.length > 40 || !v.cast.every(character) ||
     new Set(v.cast.map((entry) => entry.id)).size !== v.cast.length ||
@@ -298,6 +332,7 @@ export function parseIllustrationCheckpoint(raw: string, bookId: string): Illust
   return {
     schema: v.schema,
     bookId: v.bookId,
+    ...(v.filmReference && !FILM_POLICY_LEGACY_BOOKS.has(bookId) ? { filmReference: v.filmReference } : {}),
     castVersion: v.castVersion,
     cast: v.cast.map(({ id, name, traits, wardrobe, reference, ageReferences }) => ({
       id, name, traits, wardrobe, reference,
@@ -410,6 +445,8 @@ export function createIllustrationBatch(
   if (jobs.length === 0 || jobs.length > ILLUSTRATION_BATCH_LIMIT) {
     throw new Error(`미검수 페이지를 1–${ILLUSTRATION_BATCH_LIMIT}쪽 선택하세요.`)
   }
+  const { filmDirection, ...qualityStandard } = ILLUSTRATION_QUALITY_STANDARD
+  const paintingDirection = illustrationFilmDirection(checkpoint)
   return {
     schema: 'vocaflow/illustration-work@1',
     book: { id: book.id, title: book.title, level: book.level, genre: book.genre, license: book.license, edition: { source: book.source, sourceId: book.sourceId, url: book.sourceUrl } },
@@ -421,8 +458,17 @@ export function createIllustrationBatch(
       : { tool: 'Codex built-in imagegen', aspect: '2:3', assetsPerPage: 1, deliver: 'WebP', width: 720, targetKiB: 100, smallWidth: 480, smallTargetKiB: 52 },
     castVersion: checkpoint.castVersion,
     cast: withoutRecurringCast ? [] : checkpoint.cast,
-    qualityStandard: ILLUSTRATION_QUALITY_STANDARD,
-    instructions: [...ILLUSTRATION_INSTRUCTIONS, ILLUSTRATION_QUALITY_STANDARD.sourceRecovery, ILLUSTRATION_QUALITY_STANDARD.workflow, profile.genreFocus.direction, ...(profile.diagram ? [] : PAINTING_INSTRUCTIONS)],
+    qualityStandard: {
+      ...qualityStandard,
+      ...(!profile.diagram && paintingDirection === filmDirection ? { filmDirection } : {}),
+    },
+    instructions: [
+      ...ILLUSTRATION_INSTRUCTIONS,
+      ILLUSTRATION_QUALITY_STANDARD.sourceRecovery,
+      ILLUSTRATION_QUALITY_STANDARD.workflow,
+      profile.genreFocus.direction,
+      ...(profile.diagram ? [] : [...PAINTING_INSTRUCTIONS, paintingDirection]),
+    ],
     jobs,
   }
 }

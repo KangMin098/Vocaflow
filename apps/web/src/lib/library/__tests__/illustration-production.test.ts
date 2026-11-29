@@ -4,6 +4,7 @@ import {
   blankIllustrationCheckpoint,
   createIllustrationBatch,
   illustrationEligibility,
+  illustrationFilmDirection,
   illustrationPageKey,
   illustrationProfile,
   illustrationTypesetLayout,
@@ -240,6 +241,38 @@ describe('도서 삽화 제작', () => {
     expect(batch.instructions.join(' ')).toContain('짧은 장면 지시')
     expect(batch.instructions.join(' ')).toContain('기본 한 번 생성')
     expect(batch.output).toMatchObject({ assetsPerPage: 1, width: 720, targetKiB: 100, smallWidth: 480, smallTargetKiB: 52 })
+  })
+
+  it('새 회화 작업은 최초 공개일 기준으로 OTT를 포함하고 기존 판본과 도표는 각 제작 기준을 사용한다', () => {
+    const chapter = chapterFrom(['Opening words followed by closing words.'])
+    const page = printedIllustrationPage(chapter, '1쪽', 'Opening words', 'closing words.')
+    const fresh = blankIllustrationCheckpoint(book.id)
+    const restored = parseIllustrationCheckpoint(JSON.stringify(fresh), book.id)
+    const freshBatch = createIllustrationBatch(book, chapter, [page], restored, true)
+    const direction = illustrationFilmDirection(restored)
+    expect(direction).toContain('극장 영화와 OTT 영화·시리즈')
+    expect(direction).toContain('최근 40년 이내에 처음 공개된 가장 최근 작품')
+    expect(direction).toContain('플랫폼 재등록·재방영')
+    expect(freshBatch.qualityStandard.filmDirection).toBe(direction)
+    expect(freshBatch.instructions).toContain(direction)
+    expect(() => parseIllustrationCheckpoint(JSON.stringify({ ...fresh, filmReference: 'unknown' }), book.id)).toThrow('작업 기록 형식')
+
+    const prior = { ...fresh }
+    delete prior.filmReference
+    const old = parseIllustrationCheckpoint(JSON.stringify(prior), book.id)
+    const oldBatch = createIllustrationBatch(book, chapter, [page], old, true)
+    expect(oldBatch.qualityStandard).not.toHaveProperty('filmDirection')
+    expect(oldBatch.instructions).toContain(illustrationFilmDirection(old))
+    expect(illustrationFilmDirection(old)).toContain('기준 얼굴을 이어 사용')
+
+    const existingId = '84a04c2d-d9aa-411c-af6f-a627fc94c20f'
+    expect(blankIllustrationCheckpoint(existingId)).not.toHaveProperty('filmReference')
+    const imported = parseIllustrationCheckpoint(JSON.stringify({ ...fresh, bookId: existingId }), existingId)
+    expect(illustrationFilmDirection(imported)).toBe(illustrationFilmDirection(old))
+
+    const diagram = createIllustrationBatch({ ...book, genre: '교과서' }, chapter, [page], fresh, true)
+    expect(diagram.qualityStandard).not.toHaveProperty('filmDirection')
+    expect(diagram.instructions).not.toContain(direction)
   })
 
   it('생성 파일에 매력·인물·원문·핵심 보정 기준과 원문 GET 복구 지시를 함께 전달한다', () => {
