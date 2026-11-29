@@ -16,17 +16,25 @@ import christmasCarol from '../books/a-christmas-carol.json'
 import peterAndWendy from '../books/peter-and-wendy-film-2023.json'
 import tomSawyer from '../books/the-adventures-of-tom-sawyer.json'
 import tomSawyerFilm from '../books/the-adventures-of-tom-sawyer-film-2014.json'
+import greatExpectations from '../books/great-expectations.json'
+import huckleberryFinn from '../books/the-adventures-of-huckleberry-finn.json'
+import odyssey from '../books/the-odyssey.json'
+import treasureIsland from '../books/treasure-island.json'
+import lostIllusions from '../books/lost-illusions-film-2021.json'
+import greatExpectationsFilm from '../books/great-expectations-film-2016.json'
+import huckleberryFinnFilm from '../books/the-adventures-of-huckleberry-finn-film-2012.json'
+import odysseyFilm from '../books/the-odyssey-film-2026.json'
 import prideFilm from '../books/pride-and-prejudice-film-2019.json'
 import twentyFilm from '../books/twenty-years-after-film-1989.json'
 
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
-const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }, { slug: 'anne-of-green-gables', book: anne }, { slug: 'the-call-of-the-wild', book: callOfTheWild }, { slug: 'a-christmas-carol', book: christmasCarol }, { slug: 'peter-and-wendy-film-2023', book: peterAndWendy }]
+const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }, { slug: 'anne-of-green-gables', book: anne }, { slug: 'the-call-of-the-wild', book: callOfTheWild }, { slug: 'a-christmas-carol', book: christmasCarol }, { slug: 'peter-and-wendy-film-2023', book: peterAndWendy }, { slug: 'great-expectations', book: greatExpectations }, { slug: 'the-adventures-of-huckleberry-finn', book: huckleberryFinn }, { slug: 'the-odyssey', book: odyssey }, { slug: 'treasure-island', book: treasureIsland }, { slug: 'lost-illusions-film-2021', book: lostIllusions }]
 
 // The restored 1894 edition has standalone captions from its original plates between reviewed ranges.
 const legacyCaption = /\[Illustration(?:\s*:[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*)?\]/gi
 
 describe('reviewed illustration styles', () => {
-  for (const [slug, film] of [['pride-and-prejudice', prideFilm], ['twenty-years-after', twentyFilm]] as const) {
+  for (const [slug, film] of [['pride-and-prejudice', prideFilm], ['twenty-years-after', twentyFilm], ['great-expectations', greatExpectationsFilm], ['the-adventures-of-huckleberry-finn', huckleberryFinnFilm], ['the-odyssey', odysseyFilm]] as const) {
     for (const chapter of film.chapters) {
       it(`${slug} film chapter ${chapter.chapter}: resolves its exact source and both widths`, () => {
         const source = JSON.parse(readFileSync(resolve(`src/lib/reader/__fixtures__/illustrated-books/${slug}-ch${chapter.chapter}.json`), 'utf8'))

@@ -12,6 +12,14 @@ import christmasCarol from './books/a-christmas-carol.json'
 import peterAndWendy from './books/peter-and-wendy-film-2023.json'
 import tomSawyer from './books/the-adventures-of-tom-sawyer.json'
 import tomSawyerFilm from './books/the-adventures-of-tom-sawyer-film-2014.json'
+import greatExpectations from './books/great-expectations.json'
+import huckleberryFinn from './books/the-adventures-of-huckleberry-finn.json'
+import odyssey from './books/the-odyssey.json'
+import treasureIsland from './books/treasure-island.json'
+import lostIllusions from './books/lost-illusions-film-2021.json'
+import greatExpectationsFilm from './books/great-expectations-film-2016.json'
+import huckleberryFinnFilm from './books/the-adventures-of-huckleberry-finn-film-2012.json'
+import odysseyFilm from './books/the-odyssey-film-2026.json'
 import prideAndPrejudiceFilm from './books/pride-and-prejudice-film-2019.json'
 import twentyYearsAfterFilm from './books/twenty-years-after-film-1989.json'
 import type { IllustrationStyle } from './illustration-preference'
@@ -22,8 +30,8 @@ interface ReviewedBook {
 }
 
 // Server-only metadata: clients receive only the current chapter's resolved pages.
-const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, anneOfGreenGables, callOfTheWild, christmasCarol, peterAndWendy, tomSawyer]
-const filmBooks: readonly ReviewedBook[] = [tomSawyerFilm, prideAndPrejudiceFilm, twentyYearsAfterFilm]
+const books: readonly ReviewedBook[] = [cranford, twentyYearsAfter, blueCastle, prideAndPrejudice, anneOfGreenGables, callOfTheWild, christmasCarol, peterAndWendy, tomSawyer, greatExpectations, huckleberryFinn, odyssey, treasureIsland, lostIllusions]
+const filmBooks: readonly ReviewedBook[] = [tomSawyerFilm, prideAndPrejudiceFilm, twentyYearsAfterFilm, greatExpectationsFilm, huckleberryFinnFilm, odysseyFilm]
 
 function findBook(bookId: string, style: IllustrationStyle) {
   const base = books.find(book => book.bookId === bookId)
