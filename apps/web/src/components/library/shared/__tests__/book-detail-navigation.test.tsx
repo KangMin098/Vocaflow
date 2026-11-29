@@ -35,7 +35,8 @@ window.addEventListener('popstate', () => clearTimeout(pending))
 function App() {
   const [open, setOpen] = useState(false)
   const enrolled = !location.search.includes('catalog')
-  const variant = toBookDetailVariant({ id: 'book-one', title: 'Test book',
+  const bookId = new URLSearchParams(location.search).has('cast') ? 'b7706416-107f-4758-9402-f90603c7310c' : 'book-one'
+  const variant = toBookDetailVariant({ id: bookId, title: 'Test book',
     enrollment_state: enrolled ? 'in_progress' : 'not_enrolled',
     cta_href: enrolled ? '/text/chapter-two?mode=read' : '/library/books/book-one',
     cta_label: enrolled ? '이어서 학습' : '미리보고 내 학습에 추가',
@@ -104,6 +105,20 @@ async function expectDestination(href: string) {
   expect(await page.evaluate(() => (window as unknown as { calls: unknown[] }).calls))
     .toEqual([{ href, overlay: false }])
 }
+it('shows the curated cast in a book introduction and omits it for books without one', async () => {
+  await open()
+  const castName = '주요 등장인물'
+  const intro = page.getByRole('dialog', { name: 'Test book', exact: true })
+  await browserExpect(intro.getByRole('region', { name: castName })).toHaveCount(0)
+
+  await page.goto(`${origin}/library/books?catalog=1&cast=1`)
+  await open()
+  const cast = intro.getByRole('region', { name: castName })
+  await browserExpect(cast.getByRole('listitem')).toHaveCount(4)
+  await browserExpect(cast.getByRole('heading', { name: '셜록 홈스' })).toBeVisible()
+  await browserExpect(cast.getByText('Sherlock Holmes', { exact: true })).toBeVisible()
+  await browserExpect(cast.getByText(/관찰과 추론으로 사건을 푸는 탐정/)).toBeVisible()
+})
 it('continue waits for popup Back before routing to the saved learning chapter', async () => {
   await open()
   await page.getByRole('link', { name: '이어서 학습', exact: true }).click()

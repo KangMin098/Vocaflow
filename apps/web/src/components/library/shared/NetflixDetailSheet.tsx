@@ -25,6 +25,7 @@ import { Dialog, DialogColumns, DialogSection } from '@/components/ui/Dialog'
 import { BTN, DIALOG } from '@/components/ui/tines-kit'
 import { VocabSpreadSheet } from '@/components/library/vocab/VocabSpreadSheet'
 import { BookPreviewDialog } from '@/components/library/books/BookPreviewDialog'
+import { BookCast } from '@/components/library/books/BookCast'
 import { bookCover } from '@/lib/library/book-cover'
 import { judgeIPlusOne } from '@/lib/library/i-plus-one'
 import { formatReadingTime } from '@/lib/library/reading-time'
@@ -461,6 +462,8 @@ function BookBody({ v }: { v: BookVariant }) {
           </p>
         </Section>
       )}
+
+      <BookCast bookId={v.id} />
 
       {v.learningValue && (
         <Section title="학습자에게 주는 가치">

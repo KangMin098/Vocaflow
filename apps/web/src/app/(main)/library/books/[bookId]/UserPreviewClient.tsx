@@ -14,6 +14,7 @@ import { enrollBook } from '@/lib/library/enroll';
 import { currentReturnPath } from '@/lib/auth/account-gate';
 import { AccountGateNotice } from '@/components/auth/AccountGateNotice';
 import { BookContentReader } from '@/components/library/reader/BookContentReader';
+import { BookCast } from '@/components/library/books/BookCast';
 import {
   BookDetailClient,
   type ChapterSet,
@@ -148,6 +149,8 @@ export function UserPreviewClient({
         fleschReadingEase={fleschReadingEase}
         lemmaCoveragePct={lemmaCoveragePct}
       />
+
+      <BookCast bookId={bookId} />
 
       {/* v06.31 — 챕터 단어장 grid (도서 컨텍스트 안 · 도서 매핑 원칙) */}
       {chapterSets.length > 0 && (

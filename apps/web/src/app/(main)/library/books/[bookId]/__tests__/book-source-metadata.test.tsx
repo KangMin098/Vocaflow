@@ -9,7 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import tailwindConfig from '../../../../../../../tailwind.config'
 
-const h = vi.hoisted(() => ({ sourceUrl: null as string | null, license: null as string | null }))
+const h = vi.hoisted(() => ({ bookId: 'b1', sourceUrl: null as string | null, license: null as string | null }))
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push() {}, refresh() {} }),
@@ -29,7 +29,7 @@ vi.mock('@/lib/supabase/server', () => ({
         eq: () => q,
         maybeSingle: async () => {
           const book = {
-            id: 'b1', title: 'Fixture Book', author: 'Fixture Author', source_url: h.sourceUrl, license: h.license,
+            id: h.bookId, title: 'Fixture Book', author: 'Fixture Author', source_url: h.sourceUrl, license: h.license,
             cefr_level: null, cefr_band: null, book_v_level: null, v_level_centroid_precise: null,
             cefrj_level: null, cefrj_confidence: null, flesch_kincaid_grade: null, flesch_reading_ease: null,
             word_count: 20, chapter_count: 1, reading_minutes: 1, vrl_components: null,
@@ -61,10 +61,10 @@ const WEB = resolve(__dirname, '../../../../../../..')
 const REGION = '도서 출처와 라이선스'
 
 async function render() {
-  return renderToStaticMarkup(await LibraryBookPreviewPage({ params: { bookId: 'b1' }, searchParams: {} }))
+  return renderToStaticMarkup(await LibraryBookPreviewPage({ params: { bookId: h.bookId }, searchParams: {} }))
 }
 
-beforeEach(() => { h.sourceUrl = null; h.license = null })
+beforeEach(() => { h.bookId = 'b1'; h.sourceUrl = null; h.license = null })
 
 describe('book detail metadata reaches the reader', () => {
   it('shows the stored source and known license once, preserving the existing author and body', async () => {
@@ -81,6 +81,16 @@ describe('book detail metadata reaches the reader', () => {
 
   it('omits the metadata region when both fields are absent', async () => {
     expect(await render()).not.toContain(REGION)
+  })
+
+  it('renders the same cast and local portraits when the book is opened directly', async () => {
+    expect(await render()).not.toContain('주요 등장인물')
+    h.bookId = 'b7706416-107f-4758-9402-f90603c7310c'
+    const html = await render()
+    expect(html).toContain('주요 등장인물')
+    expect(html).toContain('Sherlock Holmes')
+    expect(html).toContain('/reading-illustrations/cast/scarlet/sherlock-holmes.webp')
+    expect(html).toContain('curious')
   })
 
   it.each(['javascript:alert(1)', 'data:text/html,<script>alert(1)</script>', '//example.org/book', 'not a URL'])('rejects unsafe or nonabsolute source %s', async (source) => {
