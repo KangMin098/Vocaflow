@@ -10,9 +10,10 @@ import cranford from '../books/cranford.json'
 import twenty from '../books/twenty-years-after.json'
 import blueCastle from '../books/the-blue-castle.json'
 import pride from '../books/pride-and-prejudice.json'
+import anne from '../books/anne-of-green-gables.json'
 
 const normalized = (text: string) => text.replace(/\s+/g, ' ').trim()
-const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }]
+const cases = [{ slug: 'cranford', book: cranford }, { slug: 'twenty-years-after', book: twenty }, { slug: 'the-blue-castle', book: blueCastle }, { slug: 'pride-and-prejudice', book: pride }, { slug: 'anne-of-green-gables', book: anne }]
 
 // The restored 1894 edition has standalone captions from its original plates between reviewed ranges.
 const legacyCaption = /\[Illustration(?:\s*:[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*)?\]/gi

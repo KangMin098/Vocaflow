@@ -407,6 +407,8 @@ AdminShell 레이아웃의 requireAdmin · middleware · page.tsx RSC 로딩 · 
 
 반복 인물 ID·기본 나이대·외형·복장·기준 이미지 경로, 인쇄 쪽, 검수 경로는 이 브라우저의 도서별 작업 기록에 보관한다. 나이대별 참조의 시점·원문 근거·상대 경로는 같은 인물 ID에 연결되며 백업과 새 작업 JSON에 포함된다. 기본 인물 기준이 같으면 참조 시점 추가·수정으로 기존 검수가 바뀌지 않는다. 다른 브라우저에서는 백업 JSON을 불러온다. 원문·범위·인물 버전이 같은 검수 완료 쪽은 내보내기에서 건너뛴다. 회당 최대 6쪽의 작업 파일에만 원문을 담는다. 결과 이미지는 로컬 파일로 열어 대조하며, 작업 준비와 검수 기록은 도서 발행이나 자산 업로드를 실행하지 않는다.
 
+《빨간 머리 앤》은 `lib/reader/books/anne-of-green-gables.json`에 저장 원문 해시가 확인된 1·2장 14쪽을 연결하고 주요 인물 6명의 초상을 소개한다. 사용자가 지정한 2025 《Anne Shirley》의 작화를 참조하며, 첫 장은 레이철이 매슈의 외출을 관찰하는 장면으로 시작한다. 7장 2쪽과 7·17·32장의 본문 서명·추신 복원 자료는 `data/reading-illustrations/anne-of-green-gables`에 별도로 보존한다. 복원 장은 새 원문 해시가 DB에 반영되기 전에는 Reader 장 목록에 등록하지 않는다. 제작·검수 완료와 DB 적용·Reader 연결을 구분한다.
+
 #### LibriVoxAudioPanel (v06.34)
 
 `chapter_parts` + `flat` 두 모드 모두 connected 인식. legacy `mode === null + aligned === true` 도 flat 으로 자동 격상.

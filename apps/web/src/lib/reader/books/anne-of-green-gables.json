@@ -1,0 +1,215 @@
+{
+  "bookId": "294e13f7-85c1-4281-aa54-2fbc35c1de42",
+  "chapters": [
+    {
+      "chapter": 1,
+      "sourceHash": "de43f2050f34fec38c1e35e0c5573b8a1f1676ce2f3637c8a6834c8b3ac2ab33",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 128,
+          "end": 3836,
+          "alt": "창가의 레이철이 매슈의 이례적인 외출을 지켜본다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch01-p01-v2",
+          "castVersion": 1,
+          "castIds": [
+            "rachel-lynde",
+            "matthew-cuthbert"
+          ],
+          "clue": "he wore a white collar and his best suit of clothes"
+        },
+        {
+          "number": 2,
+          "start": 3838,
+          "end": 7546,
+          "alt": "레이철의 시선과 식탁의 세 자리가 궁금증을 만든다.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch01-p02",
+          "castVersion": 1,
+          "castIds": [
+            "rachel-lynde",
+            "marilla-cuthbert"
+          ],
+          "clue": "There were three plates laid"
+        },
+        {
+          "number": 3,
+          "start": 7548,
+          "end": 9939,
+          "alt": "놀라 말문이 막힌 레이철과 침착한 마릴라의 대비.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch01-p03",
+          "castVersion": 1,
+          "castIds": [
+            "rachel-lynde",
+            "marilla-cuthbert"
+          ],
+          "clue": "She was actually stricken dumb for five seconds."
+        },
+        {
+          "number": 4,
+          "start": 9941,
+          "end": 13545,
+          "alt": "흔들림 없는 뜨개질과 마릴라의 절제된 이해.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch01-p04",
+          "castVersion": 1,
+          "castIds": [
+            "rachel-lynde",
+            "marilla-cuthbert"
+          ],
+          "clue": "She knitted steadily on."
+        },
+        {
+          "number": 5,
+          "start": 13547,
+          "end": 15729,
+          "alt": "염려를 안고 들장미 오솔길을 떠나는 레이철.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch01-p05",
+          "castVersion": 1,
+          "castIds": [
+            "rachel-lynde"
+          ],
+          "clue": "So she took herself away"
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "sourceHash": "3c5cf80ffc72a3ddce6177a17f047be22886152b2338092b90d15f1b981b9f98",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 127,
+          "end": 3821,
+          "alt": "역장에게 묻는 매슈와 멀리 지붕널 위에서 기다리는 소녀.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p01",
+          "castVersion": 1,
+          "castIds": [
+            "matthew-cuthbert",
+            "anne-shirley",
+            "stationmaster"
+          ],
+          "clue": "Matthew encountered the stationmaster locking up the ticket office"
+        },
+        {
+          "number": 2,
+          "start": 3823,
+          "end": 6378,
+          "alt": "작은 손을 내민 앤과 수줍게 받아 주는 매슈의 첫 인사.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "Matthew had taken the scrawny little hand awkwardly in his"
+        },
+        {
+          "number": 3,
+          "start": 6380,
+          "end": 8729,
+          "alt": "꽃가지를 향해 뻗는 손과 앤의 첫 설렘.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "The child put out her hand and broke off a branch of wild plum"
+        },
+        {
+          "number": 4,
+          "start": 8731,
+          "end": 11973,
+          "alt": "빨간 길을 두고 이어지는 앤의 질문과 매슈의 경청.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "And what does make the roads red?"
+        },
+        {
+          "number": 5,
+          "start": 11975,
+          "end": 15049,
+          "alt": "붉은 머리의 고민을 드러내는 앤과 다정하게 바라보는 매슈.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "She twitched one of her long glossy braids over her thin shoulder"
+        },
+        {
+          "number": 6,
+          "start": 15051,
+          "end": 18606,
+          "alt": "사과꽃 천장을 바라보며 처음 말문이 막힌 앤의 경이.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "She leaned back in the buggy, her thin hands clasped before her"
+        },
+        {
+          "number": 7,
+          "start": 18608,
+          "end": 22080,
+          "alt": "노을에 빛나는 연못을 새 이름으로 부르는 상상력.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p07",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "I shall call it⁠--let me see⁠--the Lake of Shining Waters."
+        },
+        {
+          "number": 8,
+          "start": 22082,
+          "end": 25252,
+          "alt": "별 아래 그린 게이블스를 집이라고 알아보는 희망.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p08",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "That's it, isn't it?"
+        },
+        {
+          "number": 9,
+          "start": 25254,
+          "end": 26574,
+          "alt": "잠든 나무와 집을 향한 앤의 기대, 매슈의 조용한 염려.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch02-p09",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ],
+          "clue": "Then, holding tightly to the carpetbag"
+        }
+      ]
+    }
+  ]
+}
