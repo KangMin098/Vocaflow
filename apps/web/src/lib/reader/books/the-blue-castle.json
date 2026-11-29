@@ -12,7 +12,7 @@
           "end": 2729,
           "alt": "어두운 새벽, 밸런시가 침대에 누워 가슴에 손을 얹고 비 내리는 창을 바라본다.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-blue-castle/ch1-s1-v1",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch1-s1-v2",
           "castVersion": 21,
           "castIds": [
             "valancy-stirling"
@@ -841,7 +841,7 @@
           "alt": "Close sustained eye contact across the rough gate",
           "clue": "She suddenly straightened up and looked into his face.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-blue-castle/ch18-s1-v1"
+          "imageBase": "/reading-illustrations/the-blue-castle/ch18-s1-v2"
         },
         {
           "number": 2,
@@ -1192,7 +1192,7 @@
           "alt": "A plain wedding band and crimson roses unsettle the overdressed cousin",
           "clue": "Valancy flaunted her wedding-ring in Olive's stricken face.",
           "imagePosition": "center",
-          "imageBase": "/reading-illustrations/the-blue-castle/ch27-s3-v1"
+          "imageBase": "/reading-illustrations/the-blue-castle/ch27-s3-v2"
         },
         {
           "number": 4,
@@ -1278,6 +1278,495 @@
           "clue": "She ran down to the landing rock to greet him⁠--to nestle herself into his eager arms⁠--they did seem eager.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/the-blue-castle/ch29-s2-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 30,
+      "sourceHash": "9def293b9e63c7c6dd495b0cc6b7264ef3b58b9081caf60feec1e44109638467",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 6785
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3459,
+          "alt": "A tiny ripe strawberry hangs uncrushed from its rosy stalk",
+          "clue": "They lifted them by the stalk and ate them from it, uncrushed and virgin, tasting each berry by itself with all its wild fragrance ensphered therein.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch30-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3461,
+          "end": 6785,
+          "alt": "The tremendous sand cone crowned with a tiny Union Jack",
+          "clue": "One day Valancy had heaped up the sand in the little island cove in a tremendous cone and stuck a gay little Union Jack on top of it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch30-s2-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 31,
+      "sourceHash": "f5fc7ddf373d49adc14988fed65bf4821c164a89cfb0963a097ab5f5965e17d5",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 12246
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 4289,
+          "alt": "Barney's open book beside the lamplit hearth",
+          "clue": "When the night wind rose higher Barney would shut the door and light a lamp and read to her⁠--poetry and essays and gorgeous, dim chronicles of ancient wars.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch31-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 4291,
+          "end": 7815,
+          "alt": "Untouched snowy birch avenue beyond their stopped snowshoes",
+          "clue": "Once they stood in a hesitation of ecstasy at the entrance of a narrow path between ranks of birches.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch31-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7817,
+          "end": 11409,
+          "alt": "Joined mittened hands above their period ice-skate blades",
+          "clue": "Tonight they flew down Mistawis before the wind, in an exhilaration that crimsoned Valancy's cheeks under her white tam.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch31-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 11411,
+          "end": 12246,
+          "alt": "Milky pearl loop lifted in her two hands",
+          "clue": "Valancy had wanted a string of milky pearl beads⁠--like congealed moonshine⁠--all her life.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch31-s4-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 32,
+      "sourceHash": "00878a5b232222583b7e2796d85a9315f0e3b8953ea1db628439ba089ee5d8c8",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 8232
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3064,
+          "alt": "Abel's moving fiddle bow and Banjo's disgruntled retreat",
+          "clue": "He generally brought his fiddle and played for them, to the delight of all except Banjo, who would go temporarily insane and retreat under Valancy's bed.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch32-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3066,
+          "end": 6012,
+          "alt": "Pine boughs touching the pane beside the bed",
+          "clue": "Valancy, lying there, could look out of the window, through the big pine boughs that actually touched it, away up Mistawis, white and lustrous as a pavement of pearl, or dark and terrible in the storm.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch32-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 6014,
+          "end": 8232,
+          "alt": "Her two hands enclosing her face beneath his rueful returning smile",
+          "clue": "Barney found her there, her head buried in her hands.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch32-s3-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 33,
+      "sourceHash": "76054868b175ad3955860a3f59a771f37d01b15527ae38c42544d84485977fbf",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 4039
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 4039,
+          "alt": "Scarlet coat collar framing her laughing eyes as Benjamin passes",
+          "clue": "Valancy, prowling about Deerwood shops, met Uncle Benjamin",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch33-s1-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 34,
+      "sourceHash": "b246b50201226a7ab453e2fa60eadd9179501f0f743549f821cf4163ccb16616",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 6257
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3670,
+          "alt": "Sunlit over-shoulder glance beneath a thin linnaea vine fillet",
+          "clue": "A shaft of pale spring sunlight fell through a great pine athwart her bare black head and her slanted eyes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch34-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3672,
+          "end": 6257,
+          "alt": "One quietly joined hand pair between two seated bodies",
+          "clue": "They didn't talk much, but Valancy had a curious sense of oneness.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch34-s2-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 35,
+      "sourceHash": "1cfffbb8e25c7de551fc6717e6fda17716e293d70ba92c5c3f8fb6da3ea2106e",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 7303
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3690,
+          "alt": "Pocketknife cuts the lace above a heel trapped in the switch",
+          "clue": "He snatched a knife from his pocket and slashed at it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch35-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3692,
+          "end": 7303,
+          "alt": "His buried face beside her vacant stare, separated by an empty gap",
+          "clue": "Valancy sat, staring straight ahead of her with unseeing eyes at the great pine woods, the stumps of the clearing, the long, gleaming rails.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch35-s2-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 36,
+      "sourceHash": "f32e60879ee85ccfe5c974c406942aa4d893c43798aadb8269d585b58d2a020c",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 2960
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 2960,
+          "alt": "One little metal key entering the dark pine hollow",
+          "clue": "Then she put on her hat and coat, locked the door and hid the key in the hollow of the old pine and crossed to the mainland in the motor boat.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch36-s1-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 37,
+      "sourceHash": "e084591c2ef53cc67799d0f24abe20adac62453deb62e4d5a5439635f58c231e",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 5773
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3739,
+          "alt": "Unfolded letter held between his alarm and her still disbelief",
+          "clue": "Dr. Trent halted before her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch37-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3741,
+          "end": 5773,
+          "alt": "Her hopeless eyes at a doorway flooded with living sunlight",
+          "clue": "When he told her she was fit as a fiddle and would probably live to be a hundred, she got up and went away silently.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch37-s2-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 38,
+      "sourceHash": "2f5c983524ca6651d3c0ba7e94436019047efdef893c1107c999faa74ef6fd6a",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 18334
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3657,
+          "alt": "A plump diamond-ringed hand before a screaming purple car",
+          "clue": "His tie was a brilliant green of lighter shade; on the plump hand he outstretched to intercept Valancy an enormous diamond winked at her.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch38-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3659,
+          "end": 7267,
+          "alt": "Yellow silk against the newly bare bald forehead",
+          "clue": "Dr. Redfern took out a yellow silk handkerchief, removed his hat and mopped his brow.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch38-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7269,
+          "end": 10784,
+          "alt": "Small brown Good Luck rubs his knee while large gray Banjo watches",
+          "clue": "Cats love me.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch38-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10786,
+          "end": 14172,
+          "alt": "A hatpin moves through the red-rose hat in her lap",
+          "clue": "Valancy had taken off her hat and was absently thrusting a pin in and out of it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch38-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14174,
+          "end": 18069,
+          "alt": "The familiar milky pearls pinched during an incongruous laugh",
+          "clue": "She was wearing fifteen thousand dollars around her neck.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch38-s5-v1"
+        },
+        {
+          "number": 6,
+          "start": 18071,
+          "end": 18334,
+          "alt": "Cold white ash where their welcoming fire had burned",
+          "clue": "She stood briefly like a faded flower bitten by frost, by the hearth, looking down on the white ashes of the last fire that had blazed in the Blue Castle.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch38-s6-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 40,
+      "sourceHash": "4942ca5388a566fd4ba52d7aa1789b4072cbd009aa61a20322210fc965dfc5f1",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 11481
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3910,
+          "alt": "Hesitant raised knuckles at the old prim door",
+          "clue": "Her rosebush, she idly noticed, was loaded with buds.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch40-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3912,
+          "end": 7425,
+          "alt": "Benjamin's silencing palm amid the women's sudden interest",
+          "clue": "Mrs. Frederick and Cousin Stickles both tried to speak, but Uncle Benjamin waved a hand at them and frowned portentously.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch40-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7427,
+          "end": 10965,
+          "alt": "Benjamin rubs his two hands in pleased self-congratulation",
+          "clue": "Nodded and smiled mysteriously round the room.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch40-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10967,
+          "end": 11481,
+          "alt": "An offered tea cup stopped by a quiet declining palm",
+          "clue": "When supper was ready she went up and asked Valancy if she wouldn't like a cup of tea.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch40-s4-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 41,
+      "sourceHash": "ae37d0b5cc191b61515fb2b543510a479b9968299b68712c18273625176a4fca",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 3693
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3693,
+          "alt": "One bare stepping foot beside the empty bed and old yellow chair",
+          "clue": "Would morning never come to end this hideous night?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch41-s1-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 42,
+      "sourceHash": "7d4d4158eae047facfed1e2837a78a61b1e6de8199db391c632626ab57d917bb",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 16180
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3624,
+          "alt": "Barney's finger still pressing the bell at the opening door",
+          "clue": "The ringer was demanding entrance, not asking it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch42-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3626,
+          "end": 7201,
+          "alt": "His open explaining hand across the gap between chairs",
+          "clue": "Barney threw himself into a chair before Valancy.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch42-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 7203,
+          "end": 10498,
+          "alt": "Her newly raised indignant eyes above his clenched hands",
+          "clue": "Valancy's dull eyes flamed with indignation.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch42-s3-v2"
+        },
+        {
+          "number": 4,
+          "start": 10500,
+          "end": 13637,
+          "alt": "His open palm at his own chest while she still hesitates",
+          "clue": "But now, it's all right, isn't it, darling?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch42-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 13639,
+          "end": 16180,
+          "alt": "Their laughing faces meet above four connected embracing arms",
+          "clue": "Then he caught her in his arms with the little low laugh of the triumphant lover.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch42-s5-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 43,
+      "sourceHash": "1d02db209de11ed13ff7f1d1c73851ea17b1300879b320d715ae1221afac5789",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 2646
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 2646,
+          "alt": "Her solemn single raised finger meets his mischievous open palm",
+          "clue": "\"Will you promise me one thing?\" asked Valancy solemnly.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch43-s1-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 44,
+      "sourceHash": "ef69c579f8c968175b09cad935a6fee885478ada99dc2419b242b85f281488b9",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 1858
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 1858,
+          "alt": "Olive's pursed full mouth above her paused pen",
+          "clue": "Well, I think I'll run away, too, and disgrace myself.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch44-s1-v2"
+        }
+      ]
+    },
+    {
+      "chapter": 45,
+      "sourceHash": "bed8b124452594c2a4c1d551daf37d4ec8d986b85a4a026c2f91c485217feed5",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 95,
+        "end": 1209
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 1209,
+          "alt": "Valancy's tearful smile in Barney's reassuring embrace",
+          "clue": "Valancy smiled through her tears.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch45-s1-v1"
         }
       ]
     }
