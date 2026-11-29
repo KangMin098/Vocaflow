@@ -16,6 +16,8 @@ import { EXAM_KIND_LABEL, examKind, examYear } from '@/lib/csat/map/v5/input-onl
 import { basicsImpactOf, goalNow, loadGoalReachView } from '@/lib/csat/map/v5/server'
 import { railExams } from '@/lib/csat/rail-data'
 import { CsatNavFrame } from '@/components/csat/nav/CsatNavFrame'
+import { GoalEngineOff } from '@/components/csat/nav/GoalEngineOff'
+import { navV3On } from '@/lib/csat/nav-v3'
 import { loadInsertTraining } from '@/lib/csat/map/v5/reading-training-server'
 import { evidenceSheetsOf } from '@/lib/csat/map/v5/goal-evidence'
 import { createAdminClient } from '@/lib/supabase/admin'
@@ -26,7 +28,12 @@ export const dynamic = 'force-dynamic'
 
 export default async function GoalReachPage() {
   // 엔진 꺼짐: V2 는 첫 화면의 「오답 — 무엇부터」 칸(WrongEntryPanel)으로 바로 — 시험 기록 표는 오답까지 한 번 더 눌러야 했다(F 2026-11-22)
-  if (!isV5()) redirect(process.env.CSAT_ANALYSIS_V2 === '1' ? '/csat#wrong-entry-head' : '/csat')
+  if (!isV5()) {
+    const fallback = process.env.CSAT_ANALYSIS_V2 === '1' ? '/csat#wrong-entry-head' : '/csat'
+    // 메뉴 v3: 「학습지도」 메뉴 자리를 지킨다(대문 + 지금 학습 지도로 가는 길) · 옛 메뉴는 전처럼 돌려보낸다
+    if (navV3On(process.env.CSAT_NAV_V3)) return <GoalEngineOff exams={await railExams()} href={fallback} />
+    redirect(fallback)
+  }
   const { userId, identity } = await learnerSession()
   if (identity === 'unavailable') return <main className="break-keep p-6" role="alert"><h1>로그인 정보를 지금 확인하지 못했어요</h1><p className="mt-3">잠시 뒤 이 주소를 다시 열어 주세요.</p></main>
   if (!userId) redirect('/login?next=/csat/goal')
