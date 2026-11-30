@@ -314,6 +314,307 @@
           "imagePosition": "center"
         }
       ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "90ca6290140d130a44ff087927168720e1cfaefe3ae2c5f1f5ef0da355bf904c",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 89,
+          "end": 3796,
+          "alt": "위나의 다급한 손길을 뒤로한 채 여행자는 어두운 수직 통로로 내려간다.",
+          "clue": "Then I had to look down at the unstable hooks to which I clung.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch06-p01"
+        },
+        {
+          "number": 2,
+          "start": 3798,
+          "end": 6916,
+          "alt": "작은 성냥불이 어두운 통로의 흰 주민들을 물러나게 한다.",
+          "clue": "The view I had of it was as much as one could see in the burning of a match.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch06-p02"
+        },
+        {
+          "number": 3,
+          "start": 6918,
+          "end": 10163,
+          "alt": "성냥 한 개가 거대한 지하 장치와 설명할 수 없는 식탁을 잠깐 비춘다.",
+          "clue": "Great shapes like big machines rose out of the dimness, and cast grotesque black shadows, in which dim spectral Morlocks sheltered from the glare.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch06-p03"
+        },
+        {
+          "number": 4,
+          "start": 10165,
+          "end": 11885,
+          "alt": "눈부신 지상에서 쓰러진 여행자 곁을 위나가 지킨다.",
+          "clue": "Then I remember Weena kissing my hands and ears, and the voices of others among the Eloi.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch06-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "sourceHash": "536c41d9a75e4b4db100e46fe77c282f86cd18d72ee784ba212a310310a49a0e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 89,
+          "end": 3716,
+          "alt": "빈 성냥갑과 기우는 달이 다가올 어둠을 걱정하게 한다.",
+          "clue": "\"Now, indeed, I seemed in a worse case than before.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch07-p01"
+        },
+        {
+          "number": 2,
+          "start": 3718,
+          "end": 7262,
+          "alt": "위나가 주머니에 꽂아 주는 꽃은 길고 불안한 여정에 작은 온기를 더한다.",
+          "clue": "\"I wandered during the afternoon along the valley of the Thames, but found nothing that commended itself to my mind as inaccessible.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch07-p02"
+        },
+        {
+          "number": 3,
+          "start": 7264,
+          "end": 11028,
+          "alt": "별빛 아래 잠든 위나를 지키며 여행자는 먼 미래의 시간을 헤아린다.",
+          "clue": "\"From the brow of the next hill I saw a thick wood spreading wide and black before me.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch07-p03"
+        },
+        {
+          "number": 4,
+          "start": 11030,
+          "end": 13849,
+          "alt": "아침 숲의 즐거움과 여행자의 걱정이 서로 다른 미래를 비춘다.",
+          "clue": "\"I awakened Weena, and we went down into the wood, now green and pleasant instead of black and forbidding.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch07-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "d33f3f8c5b7f567d9556fbad3d1925be617c52150b266ebb28f9de92551ba261",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 89,
+          "end": 3294,
+          "alt": "인류가 남긴 거대한 뼈와 먼지 속에서 두 사람은 조용히 손을 맞잡는다.",
+          "clue": "\"I found the Palace of Green Porcelain, when we approached it about noon, deserted and falling into ruin.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch08-p01"
+        },
+        {
+          "number": 2,
+          "start": 3296,
+          "end": 6888,
+          "alt": "기계를 살피던 시선이 위나의 불안한 표정과 어두운 통로로 옮겨 간다.",
+          "clue": "And then down in the remote blackness of the gallery I heard a peculiar pattering, and the same odd noises I had heard down the well.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch08-p02"
+        },
+        {
+          "number": 3,
+          "start": 6890,
+          "end": 9653,
+          "alt": "다시 불을 만들 수 있게 된 기쁨이 먼지 쌓인 박물관에 짧은 춤을 만든다.",
+          "clue": "\"I took Weena's hand.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch08-p03"
+        },
+        {
+          "number": 4,
+          "start": 9655,
+          "end": 12599,
+          "alt": "쓸 수 있는 물건을 찾아내는 작은 발견이 탈출의 가능성을 키운다.",
+          "clue": "\"Now, I still think that for this box of matches to have escaped the wear of time for immemorial years was a most strange, as for me it was a most fortunate thing.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch08-p04"
+        },
+        {
+          "number": 5,
+          "start": 12601,
+          "end": 13633,
+          "alt": "짧은 휴식과 과일, 주머니의 성냥이 다시 길을 나설 자신감을 준다.",
+          "clue": "\"It was after that, I think, that we came to a little open court within the palace.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch08-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "8ff93fdfb5223e6a5af3b484151f009fce10ee309e2b2473b37fa850047e532f",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 89,
+          "end": 3528,
+          "alt": "작은 불에 다가가려는 위나를 막으며 여행자는 어둠 속 기척을 경계한다.",
+          "clue": "Upon my left arm I carried my little one, in my right hand I had my iron bar.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch09-p01"
+        },
+        {
+          "number": 2,
+          "start": 3530,
+          "end": 6697,
+          "alt": "쓰러진 위나 곁에서 여행자의 급박함이 불빛과 어둠 사이에 드러난다.",
+          "clue": "I could not even satisfy myself whether or not she breathed.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch09-p02"
+        },
+        {
+          "number": 3,
+          "start": 6699,
+          "end": 9934,
+          "alt": "등 뒤에서 번지는 붉은 빛이 숲의 위협을 바꾼다.",
+          "clue": "\"Now, the smoke of the fire beat over towards me, and it must have made me heavy of a sudden.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch09-p03"
+        },
+        {
+          "number": 4,
+          "start": 9936,
+          "end": 12518,
+          "alt": "불빛에 눈먼 몰록들을 보며 공포는 잠시 연민으로 바뀐다.",
+          "clue": "Upon the hillside were some thirty or forty Morlocks, dazzled by the light and heat, and blundering hither and thither against each other in their bewilderment.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch09-p04"
+        },
+        {
+          "number": 5,
+          "start": 12520,
+          "end": 14047,
+          "alt": "불탄 숲에서 찾아낸 몇 개의 성냥이 마지막 탈출의 가능성을 남긴다.",
+          "clue": "\"I searched again for traces of Weena, but there were none.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch09-p05"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "5976fa2abf819828ce23a0add0adb4bae28736ee4a3b11c8bdf99d949558ff92",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 91,
+          "end": 3670,
+          "alt": "같은 아름다운 풍경과 빈 벤치가 처음 도착했을 때의 자신감을 뒤집는다.",
+          "clue": "\"About eight or nine in the morning I came to the same seat of yellow metal from which I had viewed the world upon the evening of my arrival.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch10-p01"
+        },
+        {
+          "number": 2,
+          "start": 3672,
+          "end": 6029,
+          "alt": "열린 청동 문 안에 놓인 머신 앞에서 여행자가 잠시 멈춘다.",
+          "clue": "As I approached the pedestal of the sphinx I found the bronze valves were open.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch10-p02"
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "82fe114cf3bcf3ca0d2db704f4d2d19e8efedbdd931c517a85ebb5286bc9e93e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 91,
+          "end": 3311,
+          "alt": "붉게 멈춘 태양 아래, 머신을 붙잡은 여행자는 더 먼 미래를 바라본다.",
+          "clue": "At last, some time before I stopped, the sun, red and very large, halted motionless upon the horizon, a vast dome glowing with a dull heat, and now and then suffering a momentary extinction.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch11-p01"
+        },
+        {
+          "number": 2,
+          "start": 3313,
+          "end": 6528,
+          "alt": "뺨에 닿은 가느다란 감각이 거대한 해변 생물의 접근을 알린다.",
+          "clue": "\"The machine was standing on a sloping beach.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch11-p02"
+        },
+        {
+          "number": 3,
+          "start": 6530,
+          "end": 9640,
+          "alt": "눈과 얼음이 남은 해변에서 태양의 가장자리가 어둠에 먹혀 들어간다.",
+          "clue": "The sky was absolutely black.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch11-p03"
+        },
+        {
+          "number": 4,
+          "start": 9642,
+          "end": 10488,
+          "alt": "희미한 생명의 움직임을 뒤로하고 여행자가 다시 안장에 오르려 한다.",
+          "clue": "But a terrible dread of lying helpless in that remote and awful twilight sustained me while I clambered upon the saddle.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch11-p04"
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "46dce9b71f9b869f1c39f1db2532845f183e96cb5a8820a50c6e70ed1351ff95",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 91,
+          "end": 3337,
+          "alt": "익숙한 실험실로 돌아와도 떨리는 몸과 손상된 머신은 꿈처럼 지워지지 않는다.",
+          "clue": "\"So I came back.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch12-p01"
+        },
+        {
+          "number": 2,
+          "start": 3339,
+          "end": 6734,
+          "alt": "흉터와 마른 두 송이 꽃을 바라보는 시선들이 이야기의 진위를 되묻는다.",
+          "clue": "His eye fell with a mute inquiry upon the withered white flowers upon the little table.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch12-p02"
+        },
+        {
+          "number": 3,
+          "start": 6736,
+          "end": 10175,
+          "alt": "먼지가 가라앉는 빈 실험실에서 화자는 사라진 여행자를 기다리기 시작한다.",
+          "clue": "And, as everybody knows now, he has never returned.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch12-p03"
+        },
+        {
+          "number": 4,
+          "start": 10177,
+          "end": 11720,
+          "alt": "남겨진 두 송이 꽃이 알 수 없는 미래 속에서도 감사와 다정함을 증언한다.",
+          "clue": "And I have by me, for my comfort, two strange white flowers⁠--shrivelled now, and brown and flat and brittle⁠--to witness that even when mind and strength had gone, gratitude and a mutual tenderness still lived on in the heart of man.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-time-machine/ch12-p04"
+        }
+      ]
     }
   ]
 }

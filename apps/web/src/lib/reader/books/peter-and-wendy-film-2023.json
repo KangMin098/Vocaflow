@@ -1084,6 +1084,85 @@
           "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch16-p07"
         }
       ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "2818671c5af194d79a9a75f8c95717737455655d723cc806fc4ec29d1c5ce1d0",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 109,
+          "end": 2382,
+          "alt": "벗어 든 모자와 열린 두 팔이 새 집을 바라는 아이들의 마음을 읽게 한다.",
+          "clue": "their eyes asked her to have them",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p01"
+        },
+        {
+          "number": 2,
+          "start": 2384,
+          "end": 4564,
+          "alt": "열린 창 안팎의 몸짓이 함께 있고 싶은 마음과 성장 거부를 대비한다.",
+          "clue": "Keep back, lady",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p02"
+        },
+        {
+          "number": 3,
+          "start": 4566,
+          "end": 6931,
+          "alt": "새 옷과 조금 자란 웬디, 창에 남은 마이클이 시간의 흐름을 보여 준다.",
+          "clue": "frock she had woven from leaves and berries",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p03"
+        },
+        {
+          "number": 4,
+          "start": 6933,
+          "end": 9432,
+          "alt": "높은 나뭇가지 위 집과 달라진 두 표정이 기억의 차이를 궁금하게 한다.",
+          "clue": "little house on the tree tops",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p04"
+        },
+        {
+          "number": 5,
+          "start": 9434,
+          "end": 11635,
+          "alt": "이불 아래 속삭이는 두 얼굴이 이야기가 전해지는 친밀함을 보여 준다.",
+          "clue": "thus making a tent",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p05"
+        },
+        {
+          "number": 6,
+          "start": 11637,
+          "end": 13808,
+          "alt": "여전히 같은 아이로 들어온 피터와 성인 웬디의 놀람이 시간의 간극을 읽게 한다.",
+          "clue": "all his first teeth",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p06"
+        },
+        {
+          "number": 7,
+          "start": 13810,
+          "end": 16032,
+          "alt": "밝아진 성인의 얼굴과 뒤로 물러나는 소년이 서로 다른 시간을 드러낸다.",
+          "clue": "She let her hands play in the hair",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p07"
+        },
+        {
+          "number": 8,
+          "start": 16034,
+          "end": 18341,
+          "alt": "처음 만난 두 아이가 서로 고개를 숙이는 모습이 이야기의 시작을 되비추며 뒤의 선택을 궁금하게 한다.",
+          "clue": "Peter rose and bowed to her",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/peter-and-wendy-film-2023/ch17-p08"
+        }
+      ]
     }
   ]
 }
