@@ -94,6 +94,35 @@
       ]
     },
     {
+      "chapter": 4,
+      "sourceHash": "4d7c3e1bcb4769f095d3c2ccc7a8bd77375e427d19d27641644363efb34c692c",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 35,
+        "end": 6076
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 35,
+          "end": 3653,
+          "alt": "Jane’s modest pleased smile meets Elizabeth’s knowing raised brow.",
+          "clue": "When Jane and Elizabeth were alone, the former, who had been cautious in\r\nher praise of Mr. Bingley before, expressed to her sister how very much\r\nshe admired him",
+          "imagePosition": "center 35%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch4-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3657,
+          "end": 6076,
+          "alt": "Bingley leans forward openly while Darcy sits composed and reserved.",
+          "clue": "Between him and Darcy there was a very steady friendship, in spite of a\r\ngreat opposition of character",
+          "imagePosition": "center 35%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch4-s2-v1"
+        }
+      ]
+    },
+    {
       "chapter": 5,
       "sourceHash": "9a2698d8aaf263c757da8ca15974ff91b4723e833434e97340dfbc4a50864c1a",
       "basis": "typeset",
@@ -499,6 +528,71 @@
           "clue": "As they walked home, Elizabeth related to Jane what she had seen pass\r\nbetween the two gentlemen; but though Jane would have defended either or\r\nboth, had they appeared to be wrong, she could no more explain such\r\nbehaviour than her sister",
           "imagePosition": "center 20%",
           "imageBase": "/reading-illustrations/pride-and-prejudice/ch15-s3-v1"
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "3e96a942e7ecad294126200c94cbfd0ea8be6b9d69b34017c3e61a78c95429ec",
+      "basis": "typeset",
+      "displayRange": {
+        "start": 36,
+        "end": 19566
+      },
+      "pages": [
+        {
+          "number": 1,
+          "start": 36,
+          "end": 3656,
+          "alt": "Wickham’s easy conversational hand meets Elizabeth’s pleased attentive smile.",
+          "clue": "Mr. Wickham was the happy man towards whom almost every female eye was\r\nturned, and Elizabeth was the happy woman by whom he finally seated\r\nhimself",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch16-s1-v1"
+        },
+        {
+          "number": 2,
+          "start": 3660,
+          "end": 6918,
+          "alt": "Lydia concentrates on the tabletop tickets while Wickham turns to speak to Elizabeth.",
+          "clue": "but being likewise extremely fond of lottery tickets,\r\nshe soon grew too much interested in the game, too eager in making bets\r\nand exclaiming after prizes, to have attention for anyone in particular",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch16-s2-v1"
+        },
+        {
+          "number": 3,
+          "start": 6922,
+          "end": 10391,
+          "alt": "Elizabeth listens closely to Wickham’s restrained, serious account.",
+          "clue": "Elizabeth found the interest of the subject increase, and listened with\r\nall her heart; but the delicacy of it prevented further inquiry",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch16-s3-v1"
+        },
+        {
+          "number": 4,
+          "start": 10395,
+          "end": 14160,
+          "alt": "Elizabeth’s absorbed, concerned gaze holds on Wickham as the conversation pauses.",
+          "clue": "Elizabeth was again deep in thought, and after a time exclaimed",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch16-s4-v1"
+        },
+        {
+          "number": 5,
+          "start": 14164,
+          "end": 17914,
+          "alt": "Elizabeth’s small pleased smile responds to Wickham’s quiet conversation.",
+          "clue": "This information made Elizabeth smile, as she thought of poor Miss\r\nBingley",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch16-s5-v1"
+        },
+        {
+          "number": 6,
+          "start": 17918,
+          "end": 19566,
+          "alt": "Elizabeth sits quietly thoughtful while Lydia continues an animated story beside her in the carriage.",
+          "clue": "Elizabeth went away with her head full of him",
+          "imagePosition": "center 20%",
+          "imageBase": "/reading-illustrations/pride-and-prejudice/ch16-s6-v1"
         }
       ]
     },

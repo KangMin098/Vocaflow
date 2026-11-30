@@ -1588,6 +1588,39 @@
       ]
     },
     {
+      "chapter": 39,
+      "sourceHash": "cc7c65d86f6f3f158b41f84a4fb4422edb7ecb1748c2c0abfda683e1f593d851",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 95,
+          "end": 3673,
+          "alt": "밸런시가 책과 원고가 쌓인 책상에 앉아 바니에게 보낼 편지를 쓴다.",
+          "clue": "She took up Barney's pen⁠--and a vile one it was⁠--pulled a sheet of paper to her and began to write.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch39-s1-v1",
+          "castVersion": 48,
+          "castIds": [
+            "valancy-stirling"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3675,
+          "end": 5807,
+          "alt": "밸런시가 책상 위 봉투에 진주 목걸이를 얹는다.",
+          "clue": "She put the letter in an envelope, wrote \"Barney\" across it, and left it on the desk.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/the-blue-castle/ch39-s2-v1",
+          "castVersion": 48,
+          "castIds": [
+            "valancy-stirling"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 40,
       "sourceHash": "4942ca5388a566fd4ba52d7aa1789b4072cbd009aa61a20322210fc965dfc5f1",
       "basis": "typeset",
