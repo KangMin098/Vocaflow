@@ -60,6 +60,7 @@ import {
   type UserMastery,
 } from '@/lib/library/recommend-books'
 import type { PublishedBook } from '@/lib/library/published-book'
+import type { BookShowcaseImage } from '@/lib/reader/reviewed-book-illustrations'
 
 import { BookGridCard } from './BookGridCard'
 import { BookShelfRail } from './BookShelfRail'
@@ -140,6 +141,7 @@ function readFilters(searchParams: ReturnType<typeof useShelfUrlState>['searchPa
 
 interface Props {
   books: PublishedBook[]
+  showcase?: BookShowcaseImage[]
   userVLevel: number
   userMastery: UserMastery
   /** `?show=all` 로 들어왔는가 — 그러면 전체 탐색 그리드를 처음부터 전량 그린다. */
@@ -163,7 +165,7 @@ function compareIllustratedPopularity(a: PublishedBook, b: PublishedBook) {
   return illustrated || nullsLast(a.popularity_rank, b.popularity_rank, 1)
 }
 
-export function BooksExplorer({ books, userVLevel, userMastery, showAll = false, header, feature }: Props) {
+export function BooksExplorer({ books, showcase = [], userVLevel, userMastery, showAll = false, header, feature }: Props) {
   const router = useRouter()
   const diagnosed = userVLevel >= 1
   const ctx = useMemo(() => ({ userVLevel, userMastery }), [userVLevel, userMastery])
@@ -443,7 +445,7 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
     <div className="books-reference" data-filtering={filtering}>
       <div className="books-reference__body flex min-w-0 flex-col gap-8 lg:gap-0">
       <div className="books-reference__hero">{header}</div>
-      {!filtering && spotlight[0] && <BookSpotlight book={spotlight[0]} onOpen={openDetail} />}
+      {!filtering && spotlight[0] && <BookSpotlight books={books} recommended={spotlight[0]} artwork={showcase} onOpen={openDetail} />}
       {feature && <div className="books-reference__comic">{feature}</div>}
       <div className="books-reference__recommendations flex flex-col gap-8">
       {/* 미진단 cold-start 배너 */}

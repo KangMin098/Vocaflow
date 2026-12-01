@@ -28,7 +28,7 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
   const state = book.enrollment_state ?? 'not_enrolled'
 
   return (
-    <article className="book-title-card">
+    <article className={`book-title-card${book.is_picture_book ? ' book-title-card--landscape' : ''}`}>
       {/* Ordinary click opens the sheet. Modified click preserves the public detail URL. */}
       <Link href={`/library/books/${book.id}`} className="book-title-card__main"
         aria-label={`${book.title}${book.author ? ` · ${book.author}` : ''} 상세 보기`}
@@ -39,9 +39,9 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
         }}>
         <div className={`book-title-card__art${coverImageUrl ? ' book-title-card__art--image' : ''}`} style={{ '--book-cover-from': cover.from, '--book-cover-to': cover.to } as CSSProperties}>
           {coverImageUrl ? <>
-            <Image src={coverImageUrl} alt="" fill sizes="(max-width: 700px) 65vw, 300px" className="book-title-card__backdrop" aria-hidden />
+            <Image src={coverImageUrl} alt="" fill sizes="(max-width: 700px) 280px, 340px" className="book-title-card__backdrop" aria-hidden />
             <div className="book-title-card__cover">
-              <Image src={coverImageUrl} alt={`${book.title} 표지`} fill sizes="(max-width: 700px) 48vw, 220px" />
+              <Image src={coverImageUrl} alt={`${book.title} 표지`} fill sizes="(max-width: 700px) 280px, 340px" />
             </div>
           </> : <div className="book-title-card__fallback">
             <GradientBookCover title={book.title} author={book.author} textTone={cover.textTone} compact />

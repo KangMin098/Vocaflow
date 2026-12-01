@@ -41,6 +41,24 @@ function findBook(bookId: string, style: IllustrationStyle) {
   return style === 'film' ? filmBooks.find(book => book.bookId === bookId) ?? base : base
 }
 
+export interface BookShowcaseImage {
+  bookId: string
+  src: string
+  position: string
+}
+
+/** Lightweight discovery artwork from published book IDs; chapter text and hashes stay on the server. */
+export function reviewedBookShowcase(bookIds: readonly string[]): BookShowcaseImage[] {
+  const published = new Set(bookIds)
+  return books.filter(book => published.has(book.bookId)).slice(0, 12).flatMap(book =>
+    book.chapters.slice(0, 2).flatMap(chapter => chapter.pages.slice(0, 1).map(page => ({
+      bookId: book.bookId,
+      src: `${page.imageBase}-720.webp`,
+      position: page.imagePosition,
+    }))),
+  )
+}
+
 export function reviewedIllustrationStyles(bookId: string) {
   const base = findBook(bookId, 'base')
   const film = filmBooks.find(book => book.bookId === bookId)
