@@ -52,8 +52,8 @@ describe('reviewed illustration styles', () => {
     }
   }
   it('shows text without borrowing basic art when a film chapter is unavailable', () => {
-    expect(reviewedIllustratedChapterEdges(pride.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 33 }))
-    expect(reviewedIllustratedChapterEdges(pride.bookId)).toContainEqual(expect.objectContaining({ chapterIdx: 33 }))
+    expect(reviewedIllustratedChapterEdges(twenty.bookId, 'film')).not.toContainEqual(expect.objectContaining({ chapterIdx: 11 }))
+    expect(reviewedIllustratedChapterEdges(twenty.bookId)).toContainEqual(expect.objectContaining({ chapterIdx: 11 }))
   })
 
   it('uses only the selected edition for the current chapter and next-scene edges', () => {

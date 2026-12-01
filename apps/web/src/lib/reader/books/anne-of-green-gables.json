@@ -210,6 +210,2425 @@
           "clue": "Then, holding tightly to the carpetbag"
         }
       ]
+    },
+    {
+      "chapter": 3,
+      "sourceHash": "ac89f8033a62da986e762e5023d6a90152623fd991450fb7ec09dd5c9428db0f",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 127,
+          "end": 3908,
+          "alt": "머물 곳을 잃을까 두려워 얼굴을 든 앤과 어찌할 줄 모르는 남매.",
+          "clue": "The child raised her head quickly, revealing a tear-stained face and trembling lips.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch03-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3910,
+          "end": 7272,
+          "alt": "거의 손대지 못한 빵과 사과잼, 기대가 무너진 앤의 식사.",
+          "clue": "But Anne could not eat.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch03-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7274,
+          "end": 10819,
+          "alt": "이불 위로 얼굴을 내민 앤과 어색하게 인사하는 마릴라.",
+          "clue": "Anne's white face and big eyes appeared over the bedclothes",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch03-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10821,
+          "end": 12023,
+          "alt": "아이에게 도움이 될 수 있다는 매슈의 뜻밖의 말과 마릴라의 망설임.",
+          "clue": "We might be some good to her,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch03-p04",
+          "castVersion": 1,
+          "castIds": [
+            "matthew-cuthbert",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "sourceHash": "f2dc377066fae1d0cd0ed19cb06fe653f3ddfd54870e1c1f67bc7b23c42bc1d4",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 121,
+          "end": 3032,
+          "alt": "꽃핀 창밖으로 마음이 열리는 앤의 첫 아침.",
+          "clue": "Anne dropped on her knees and gazed out into the June morning",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch04-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3034,
+          "end": 6443,
+          "alt": "말없이 하늘을 바라보는 앤과 고요한 아침 식탁.",
+          "clue": "with her big eyes fixed unswervingly and unseeingly on the sky outside the window",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch04-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6445,
+          "end": 9849,
+          "alt": "떠나야 할까 두려워 아름다운 정원 앞에서 멈춘 발걸음.",
+          "clue": "On the very threshold she stopped short",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch04-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 9851,
+          "end": 12454,
+          "alt": "떠나는 마차와 대문에 기대어 바라보는 매슈의 아쉬움.",
+          "clue": "Matthew leaning over the gate, looking wistfully after them.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch04-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "matthew-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "sourceHash": "946289cc20f31c1bb8629efe5293f5ebec3df99f16e6e0d62d1df99afc0bb5fc",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 112,
+          "end": 3161,
+          "alt": "작은 들장미를 찾아내며 현재의 드라이브를 즐기려는 앤.",
+          "clue": "Oh, look, there's one little early wild rose out!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch05-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3163,
+          "end": 6516,
+          "alt": "한 번도 불러보지 못한 어머니를 이야기하는 앤의 그리움.",
+          "clue": "I do wish she'd lived long enough for me to remember calling her Mother.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch05-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6518,
+          "end": 10122,
+          "alt": "부끄러움 속에서도 양육자들을 두둔하는 앤과 연민이 싹트는 마릴라.",
+          "clue": "Her sensitive little face suddenly flushed scarlet and embarrassment sat on her brow.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch05-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10124,
+          "end": 11226,
+          "alt": "빛나는 바다와 갈매기에 잠시 마음을 빼앗긴 앤.",
+          "clue": "Aren't those gulls splendid?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch05-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "sourceHash": "0fbf3778ae15c7d3ff97461ee0b4626bc6c8e2f7c47f235ef3de727ba934d0a3",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 123,
+          "end": 3781,
+          "alt": "어두운 초록 블라인드 아래 기다리는 앤과 결정을 망설이는 마릴라.",
+          "clue": "Anne, you sit here on the ottoman and don't wriggle.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch06-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3783,
+          "end": 7165,
+          "alt": "조심스러운 가능성을 확인하려 마릴라에게 다가온 앤의 희망.",
+          "clue": "Oh, Miss Cuthbert, did you really say that perhaps you would let me stay at Green Gables?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch06-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7167,
+          "end": 10553,
+          "alt": "아이를 머물게 하기로 결정한 뒤 실무로 돌아가는 마릴라와 기쁜 매슈.",
+          "clue": "Matthew's shy face was a glow of delight.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch06-p03",
+          "castVersion": 1,
+          "castIds": [
+            "matthew-cuthbert",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "sourceHash": "f4d2af4ccbfd8a9a35dd454ca1141aaa65d29c331ad5c5ebaaa8ca5141c26a2e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 125,
+          "end": 3496,
+          "alt": "머물 수 있게 된 기쁨이 눈물로 나와 스스로 놀라는 앤.",
+          "clue": "I'm glad as glad can be.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch08-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3498,
+          "end": 6979,
+          "alt": "그림 속 외로운 아이에게 마음을 포개며 멈춰 선 앤.",
+          "clue": "She found Anne standing motionless before a picture hanging on the wall between the two windows",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch08-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6981,
+          "end": 9963,
+          "alt": "꽃병에 세운 기도문과 턱을 괸 앤의 집중, 친구에 대한 기대.",
+          "clue": "propped her chin on her hands, and fell to studying it intently",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch08-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 9965,
+          "end": 13277,
+          "alt": "꽃에서 나온 벌에게 곧장 마음이 향하는 앤의 재치와 호기심.",
+          "clue": "here's a big bee just tumbled out of an apple blossom.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch08-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 13279,
+          "end": 15915,
+          "alt": "자신의 집이 된 그린 게이블스의 나무들에게 보내는 인사.",
+          "clue": "Anne blew a couple of airy kisses from her fingertips past the cherry blossoms",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch08-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "sourceHash": "0b4b1f57f34a5f90b955f9b47bc14e98909156a6eabe2044e927d2c5845778c0",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 137,
+          "end": 3897,
+          "alt": "집 주변을 익힌 앤이 저녁 과수원을 제 마음대로 거니는 평온함.",
+          "clue": "wandering at her own sweet will through the lush, tremulous grasses splashed with ruddy evening sunshine",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch09-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3899,
+          "end": 7444,
+          "alt": "외모를 놀림받고 분노한 앤과 놀란 레이철, 당황한 마릴라.",
+          "clue": "head up, eyes blazing, hands clenched",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch09-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "rachel-lynde"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7446,
+          "end": 11048,
+          "alt": "울음이 남은 얼굴과 굳은 자세, 흙 묻은 신발이 드러내는 앤의 상처.",
+          "clue": "sat rigidly on a chair beside it, her face swollen and tear-stained",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch09-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11050,
+          "end": 13529,
+          "alt": "꾸중 뒤에도 뜻밖의 웃음이 올라와 마음이 복잡한 마릴라.",
+          "clue": "her lips twitched with amusement and she felt a most reprehensible desire to laugh.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch09-p04",
+          "castVersion": 1,
+          "castIds": [
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "sourceHash": "08d9738279e09bd26b0e587fedeeea7851950e88311d1339ada82b3a73495f2b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 114,
+          "end": 3419,
+          "alt": "외로운 앤을 찾아와 조심스레 사과를 권하는 매슈.",
+          "clue": "Anne was sitting on the yellow chair by the window, gazing mournfully out into the garden.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch10-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3421,
+          "end": 6372,
+          "alt": "사과할 말을 상상하며 다시 발걸음이 가벼워지는 앤.",
+          "clue": "She lifted her head and stepped lightly along, her eyes fixed on the sunset sky",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch10-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6374,
+          "end": 9261,
+          "alt": "진심 어린 사과를 끝낸 앤과 마음이 풀리는 레이철.",
+          "clue": "Anne clasped her hands together, bowed her head, and waited for the word of judgment.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch10-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "rachel-lynde"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 9263,
+          "end": 12702,
+          "alt": "집으로 돌아가는 기쁨을 손을 잡는 행동으로 전하는 앤.",
+          "clue": "Anne suddenly came close to Marilla and slipped her hand into the older woman's hard palm.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch10-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 12704,
+          "end": 13780,
+          "alt": "맞잡은 작은 손의 온기와 조용해진 밤길, 마음이 움직이는 마릴라.",
+          "clue": "Something warm and pleasant welled up in Marilla's heart at touch of that thin little hand in her own",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch10-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "sourceHash": "528f537f25e221f24d341b19f61828ee1e56b641eae5d3cfe71fde50d17accc0",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 135,
+          "end": 3480,
+          "alt": "실용적인 새 옷 세 벌과 예쁜 퍼프 소매를 바라던 앤의 아쉬움.",
+          "clue": "looking solemnly at three new dresses spread out on the bed.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch11-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3482,
+          "end": 7359,
+          "alt": "새 모자에 들장미와 미나리아재비를 달아 만족스러운 앤.",
+          "clue": "Anne promptly and liberally garlanded her hat with a heavy wreath of them.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch11-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7361,
+          "end": 10082,
+          "alt": "주일학교를 솔직히 이야기하는 앤과 마음속 공감을 감추려는 마릴라.",
+          "clue": "those secret, unuttered, critical thoughts had suddenly taken visible and accusing shape",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch11-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "sourceHash": "427eb558f7ffd4c3f8e41c87a469ae4526fb37cc1e2b925d2365d8031b3429e9",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 124,
+          "end": 3535,
+          "alt": "친구가 될 아이를 만날 생각에 바느질하던 수건도 잊은 앤.",
+          "clue": "the dish towel she had been hemming slipped unheeded to the floor.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch12-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3537,
+          "end": 7234,
+          "alt": "호랑나리 너머로 서로를 바라보는 앤과 다이애나의 첫 만남.",
+          "clue": "gazing bashfully at one another over a clump of gorgeous tiger lilies.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch12-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7236,
+          "end": 10615,
+          "alt": "물을 상상한 마른 정원 길 위에서 손을 맞잡는 두 친구.",
+          "clue": "We must join hands",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch12-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10617,
+          "end": 11168,
+          "alt": "앤이 없는 집을 상상할 수 없게 된 마릴라와 미소 짓는 매슈.",
+          "clue": "I'm perfectly willing to own up that I'm glad I consented to keep the child and that I'm getting fond of her",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch12-p04",
+          "castVersion": 1,
+          "castIds": [
+            "marilla-cuthbert",
+            "matthew-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "sourceHash": "6ff101647c33cabef87c90015cabcc8a3b118bbdd78c694bc633ebb82a6729ab",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 128,
+          "end": 3661,
+          "alt": "소풍 허락에 처음 자발적으로 볼에 입 맞추는 앤과 놀란 마릴라.",
+          "clue": "Anne cast herself into Marilla's arms and rapturously kissed her sallow cheek.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch13-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3663,
+          "end": 7080,
+          "alt": "붉고 흰 조각천 바느질 중에도 소풍 이야기에 빠져드는 앤.",
+          "clue": "sitting down before a little heap of red and white diamonds with a sigh.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch13-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7082,
+          "end": 10088,
+          "alt": "마릴라의 추억이 담긴 자수정 브로치와 이를 바라보는 앤의 경탄.",
+          "clue": "an old-fashioned oval, containing a braid of her mother's hair, surrounded by a border of very fine amethysts.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch13-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "sourceHash": "598d5d27843a71c228b0d84cd67b8d534aa380ac6a7c8a264bc8d40ba522570e",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 117,
+          "end": 3305,
+          "alt": "완두콩을 까던 평온함이 브로치에 대한 의심으로 바뀌는 순간.",
+          "clue": "who was shelling peas by the spotless table",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch14-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3307,
+          "end": 6615,
+          "alt": "다가올 소풍을 놓칠까 두려운 앤과 문을 닫고 나가는 마릴라.",
+          "clue": "But the picnic is tomorrow, Marilla,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch14-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6617,
+          "end": 10278,
+          "alt": "외워 둔 고백을 말하려는 앤의 결연함과 이를 듣는 마릴라.",
+          "clue": "sitting primly on her bed, pale and resolute, with tight-shut lips and gleaming eyes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch14-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10280,
+          "end": 14147,
+          "alt": "검은 레이스 숄의 실에 걸린 브로치를 발견하며 드러나는 진실.",
+          "clue": "It was the amethyst brooch, hanging to a thread of the lace by its catch!",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch14-p04",
+          "castVersion": 1,
+          "castIds": [
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14149,
+          "end": 16630,
+          "alt": "소풍에서 처음 아이스크림을 맛보는 앤의 경이와 기쁨.",
+          "clue": "And we had the ice cream.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch14-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "sourceHash": "04b7e7b87c36477a4b856e2c930502e703065f9ceef99161febacea86316ddef",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 130,
+          "end": 3179,
+          "alt": "햇빛 좋은 등굣길과 함께 나눌 세 개의 산딸기 타르트.",
+          "clue": "peeping into her dinner basket",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3181,
+          "end": 6067,
+          "alt": "처음 다니게 된 에이번리 학교의 넓은 창과 낮은 처마.",
+          "clue": "The Avonlea school was a whitewashed building, low in the eaves and wide in the windows",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6069,
+          "end": 9534,
+          "alt": "학교 친구 이야기를 주고받으며 자작나무 길을 걷는 두 아이.",
+          "clue": "But I do think that writing take-notices up on the wall about the boys and girls is the silliest ever.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 9536,
+          "end": 13131,
+          "alt": "호수를 바라보는 앤과 관심을 끌려 애쓰는 길버트의 첫 교실 장면.",
+          "clue": "With her chin propped on her hands and her eyes fixed on the blue glimpse of the Lake of Shining Waters",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "gilbert-blythe"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 13133,
+          "end": 16686,
+          "alt": "이름에서 e까지 빠진 칠판 앞에 선 앤의 굴욕과 분노.",
+          "clue": "Ann Shirley must learn to control her temper,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "gilbert-blythe"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 16688,
+          "end": 20300,
+          "alt": "길버트 옆자리에서 얼굴을 묻은 앤과 이를 지켜보는 다이애나.",
+          "clue": "sat down beside Gilbert Blythe, and buried her face in her arms on the desk.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "gilbert-blythe"
+          ]
+        },
+        {
+          "number": 7,
+          "start": 20302,
+          "end": 23769,
+          "alt": "학교로 돌아오지 않겠다며 모든 책을 챙긴 앤과 놀란 다이애나.",
+          "clue": "piled them neatly on her cracked slate.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p07",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 8,
+          "start": 23771,
+          "end": 27494,
+          "alt": "학교 문제를 어떻게 풀지 레이철에게 의논하는 마릴라.",
+          "clue": "What would you advise, Rachel?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p08",
+          "castVersion": 1,
+          "castIds": [
+            "marilla-cuthbert",
+            "rachel-lynde"
+          ]
+        },
+        {
+          "number": 9,
+          "start": 27496,
+          "end": 28966,
+          "alt": "아직 일어나지 않은 이별을 슬퍼하는 앤과 뜻밖에 크게 웃는 마릴라.",
+          "clue": "she collapsed on the nearest chair and burst into such a hearty and unusual peal of laughter",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch15-p09",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "sourceHash": "3c322d1be09d66c2bf92e888f88f537fc09b5a699cf4063431e9cdeb20ac39e2",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 143,
+          "end": 3659,
+          "alt": "10월의 색을 방에 들이고 싶은 앤과 한아름의 단풍 가지.",
+          "clue": "coming dancing in with her arms full of gorgeous boughs",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3661,
+          "end": 7351,
+          "alt": "손님과 주인 흉내를 내며 근엄하게 악수하는 두 친구.",
+          "clue": "both little girls shook hands as gravely as if they had never met before.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7353,
+          "end": 8695,
+          "alt": "정성스럽게 대접하려는 앤과 빨간 음료를 맛보는 다이애나.",
+          "clue": "Diana poured herself out a tumblerful, looked at its bright red hue admiringly, and then sipped it daintily.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 8697,
+          "end": 12290,
+          "alt": "요리 실수담을 말하던 앤이 친구의 달라진 상태를 알아차리는 장면.",
+          "clue": "Why, Diana, what is the matter?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 12292,
+          "end": 15684,
+          "alt": "어지러워 돌아가려는 다이애나와 모자를 챙긴 걱정스러운 앤.",
+          "clue": "I'm awful dizzy,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 15686,
+          "end": 19117,
+          "alt": "마릴라가 병을 들고 음료가 바뀐 원인을 알려 주는 순간.",
+          "clue": "You went and gave Diana currant wine instead of raspberry cordial.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 7,
+          "start": 19119,
+          "end": 21664,
+          "alt": "울다 잠든 앤을 안쓰럽게 바라보며 볼에 입 맞추는 마릴라.",
+          "clue": "Then she bent down and kissed the flushed cheek on the pillow.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p07",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "sourceHash": "843b5cdfde4a8147b86cec1765698244c999f3fbac5aa4636adfd38e2593856b",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 118,
+          "end": 3679,
+          "alt": "서리 낀 겨울밤, 새 책의 유혹을 참으며 공부하는 앤과 매슈.",
+          "clue": "blue-white frost crystals were shining on the windowpanes.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch18-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3681,
+          "end": 7083,
+          "alt": "동생이 아프다며 달려온 다이애나와 곧 움직이는 매슈.",
+          "clue": "in rushed Diana Barry, white-faced and breathless, with a shawl wrapped hastily around her head.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch18-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7085,
+          "end": 10387,
+          "alt": "긴 밤을 보낸 뒤 잠든 세 살 미니 메이와 두 아이의 안도.",
+          "clue": "Minnie May was much better and was sleeping soundly.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch18-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "minnie-may-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10389,
+          "end": 13959,
+          "alt": "하얀 서리 아래 잠이 쏟아져도 세상을 경탄하며 돌아오는 앤과 매슈.",
+          "clue": "Anne had gone home in the wonderful, white-frosted winter morning",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch18-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 13961,
+          "end": 17559,
+          "alt": "화해 뒤 가장 좋은 찻잔으로 손님 대접을 받는 앤과 다이애나.",
+          "clue": "the very best china set out",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch18-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 17561,
+          "end": 18515,
+          "alt": "서툰 태피 만들기와 고양이 발자국까지 함께 웃는 두 친구.",
+          "clue": "But the making of it was splendid fun.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch18-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "sourceHash": "111891a65bdbae2ef38505749401e235ab70ebdcbaf6a1b600a368c48eb31c43",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 142,
+          "end": 3739,
+          "alt": "친구의 일 년에 한 번뿐인 생일을 이유로 간절하게 부탁하는 앤.",
+          "clue": "Diana has only one birthday in a year.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch19-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3741,
+          "end": 7612,
+          "alt": "허락을 얻은 기쁨에 젖은 행주도 잊은 앤과 이를 이해하는 매슈.",
+          "clue": "Anne flew out of the pantry, dripping dishcloth in hand.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch19-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7614,
+          "end": 11168,
+          "alt": "눈 덮인 언덕과 바다의 노을을 함께 바라보는 두 친구의 설렘.",
+          "clue": "squeezing Diana's mittened hand under the fur robe",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch19-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 11170,
+          "end": 14348,
+          "alt": "잠자리 소동 뒤 놀란 앤과 웃음을 참는 다이애나.",
+          "clue": "tiptoeing shiveringly upstairs.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch19-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14350,
+          "end": 17922,
+          "alt": "엄격한 고모 앞에서도 친구를 위해 고백할 용기를 내는 앤.",
+          "clue": "Miss Josephine Barry, thin, prim, and rigid, was knitting fiercely by the fire",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch19-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "josephine-barry"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 17924,
+          "end": 21199,
+          "alt": "상대의 처지를 상상하며 오해를 웃음으로 바꾸는 앤과 고모.",
+          "clue": "Miss Barry actually laughed",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch19-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "josephine-barry"
+          ]
+        },
+        {
+          "number": 7,
+          "start": 21201,
+          "end": 22149,
+          "alt": "무서웠던 고모가 다정한 친구가 되어 작별하는 변화.",
+          "clue": "When Miss Barry went away she said:",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch19-p07",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "josephine-barry"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "sourceHash": "85dd19765682301e9b004fe6f17c9110165f2a54fafb8bf219ad954d3225e350",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 129,
+          "end": 3538,
+          "alt": "꽃 화관과 노래로 평범한 귀갓길을 축제로 만드는 두 친구.",
+          "clue": "we marched in procession down the road, two by two",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch20-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3540,
+          "end": 6936,
+          "alt": "초록 지붕 집에서 보낸 일 년과 서로에게 소중해진 마음.",
+          "clue": "Are you sorry you kept me, Marilla?",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch20-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6938,
+          "end": 10675,
+          "alt": "자신이 만든 숲 이야기에 겁먹은 앤과 현실을 보게 하는 마릴라.",
+          "clue": "She marched the shrinking ghost-seer down to the spring",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch20-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10677,
+          "end": 12365,
+          "alt": "평범한 나무껍질도 무섭게 느껴지는 앤의 상상과 두려움.",
+          "clue": "A white strip of birch bark blowing up from the hollow",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch20-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "sourceHash": "a902effd83b79bda69ab83a3f33e67b9da60dec63015d8d46e8cfc306f088ca4",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 130,
+          "end": 3491,
+          "alt": "헤어짐에 함께 울었던 하루를 젖은 손수건과 학용품으로 전한다.",
+          "clue": "wiping her red eyes with a very damp handkerchief.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch21-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3493,
+          "end": 7149,
+          "alt": "새 목사 부부의 젊고 다정한 첫인상을 보여준다.",
+          "clue": "The new minister and his wife were a young, pleasant-faced couple",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch21-p02",
+          "castVersion": 1,
+          "castIds": [
+            "mr-allan",
+            "mrs-allan"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7151,
+          "end": 10245,
+          "alt": "질문을 반기는 선생님 앞에서 호기심을 펼치는 앤.",
+          "clue": "She said we could ask her any question we liked",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch21-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "mrs-allan"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10247,
+          "end": 13849,
+          "alt": "손님을 기쁘게 하고 싶어 정성껏 쌓는 케이크.",
+          "clue": "Anne, flushed with delight, clapped it together with layers of ruby jelly",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch21-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 13851,
+          "end": 17345,
+          "alt": "아름다운 찻상에서 발견된 실수와 서로 다른 세 사람의 표정.",
+          "clue": "Marilla took it, uncorked it, smelled it.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch21-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "mrs-allan"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 17347,
+          "end": 20125,
+          "alt": "실수보다 다정한 마음을 알아주는 앨런 부인의 위로.",
+          "clue": "Why, it's all just a funny mistake that anybody might make.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch21-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "mrs-allan"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "sourceHash": "60ccae7dbd5945e4f3168ec83fc76e610ebb61fed9f79cb81a4c861dfd78be9c",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 126,
+          "end": 3697,
+          "alt": "처음 정중한 이름으로 받은 초대장이 앤에게 주는 벅찬 기쁨.",
+          "clue": "That is the first time I was ever called 'Miss.'",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch22-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3699,
+          "end": 4865,
+          "alt": "별과 반딧불이 뜨는 저녁, 마릴라에게 기대어 방문 이야기를 나누는 앤.",
+          "clue": "her tired curly head in Marilla's gingham lap.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch22-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 4867,
+          "end": 8166,
+          "alt": "자신의 고민까지 털어놓을 수 있는 다정한 대화 상대를 찾은 앤.",
+          "clue": "After she had gone",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch22-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "mrs-allan"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "sourceHash": "ef77aaa17bde3d1bcba4d9259033f9bc5f1ca22025ed478180a1f6d23112a605",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 142,
+          "end": 3805,
+          "alt": "자존심 때문에 무리하려는 앤과 위험을 알아차리고 말리는 다이애나.",
+          "clue": "Don't you do it, Anne",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch23-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3807,
+          "end": 7308,
+          "alt": "다친 앤이 말을 하자 두려움 속에서 안도하는 친구.",
+          "clue": "Anne sat dizzily up and answered uncertainly:",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch23-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7310,
+          "end": 9704,
+          "alt": "잘못을 탓하는 마음 뒤에서도 식사를 챙겨 주는 마릴라의 돌봄.",
+          "clue": "Here now, try and eat some supper.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch23-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 9706,
+          "end": 12794,
+          "alt": "일곱 주 만에 걸음을 떼며 자신에게 많은 친구가 있음을 깨닫는 앤.",
+          "clue": "on the day when she could first limp across the floor.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch23-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 24,
+      "sourceHash": "eb0df0ff2d96e2e37740a02a3dfd11a33ff10a10e4cdc94233a72466f6c88ace",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 142,
+          "end": 3004,
+          "alt": "믿어 주는 새 선생님과 친구들 앞에서 마음을 담아 낭송하는 앤.",
+          "clue": "We had recitations this afternoon.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch24-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "muriel-stacy"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3006,
+          "end": 5253,
+          "alt": "공연 준비가 즐거운 앤과 공부 시간을 걱정하는 마릴라의 시각 차이.",
+          "clue": "It's just filling your heads up with nonsense",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch24-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 5255,
+          "end": 8493,
+          "alt": "추운 저녁에도 앤의 열정에 귀 기울여 주는 매슈.",
+          "clue": "Anne perched herself on a block and talked the concert over with him",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch24-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 25,
+      "sourceHash": "1e209dd0d87eb81233675a6bb15d4336b8acd471b501998794e0fc0418aa0d15",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 133,
+          "end": 3645,
+          "alt": "친구들 사이에서 앤의 수수한 소매를 알아차리는 매슈.",
+          "clue": "Anne stood among them, bright-eyed and animated as they",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch25-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3647,
+          "end": 7312,
+          "alt": "옷을 사려다 갈퀴와 설탕을 사게 된 매슈의 수줍음.",
+          "clue": "While Miss Harris was counting out his change",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch25-p02",
+          "castVersion": 1,
+          "castIds": [
+            "matthew-cuthbert",
+            "lucilla-harris"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7314,
+          "end": 10328,
+          "alt": "앤이 원하는 소매를 위해 린드 부인에게 조심스럽게 부탁하는 매슈.",
+          "clue": "I'd like them made in the new way.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch25-p03",
+          "castVersion": 1,
+          "castIds": [
+            "matthew-cuthbert",
+            "rachel-lynde"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10330,
+          "end": 14241,
+          "alt": "자신의 소망을 알아준 선물에 말문이 막히고 눈물이 나는 앤.",
+          "clue": "Anne laid the dress over a chair and clasped her hands.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch25-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14243,
+          "end": 17925,
+          "alt": "마음을 담은 새 옷에서 용기를 얻어 무대에 서는 앤.",
+          "clue": "Then I thought of my lovely puffed sleeves and took courage.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch25-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 17927,
+          "end": 19322,
+          "alt": "앤의 성장을 자랑스러워하며 더 넓은 배움을 생각하는 두 보호자.",
+          "clue": "Anyhow, I was proud of Anne tonight",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch25-p06",
+          "castVersion": 1,
+          "castIds": [
+            "matthew-cuthbert",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 26,
+      "sourceHash": "bdf0342afed0b58208dd9b0d3945f3d7038a821e7a9405176ecc667ecf0c17dd",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 124,
+          "end": 3585,
+          "alt": "열세 살이 된 날, 익숙한 길을 새로운 마음으로 걷는 두 친구.",
+          "clue": "I'm thirteen years old today",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch26-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3587,
+          "end": 7069,
+          "alt": "작문을 위해 숲의 작은 생명과 풍경을 관찰하는 두 친구.",
+          "clue": "Oh, Diana, look, there's a rabbit.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch26-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7071,
+          "end": 10473,
+          "alt": "자신의 재능을 친구와 나누며 상상력을 기르자는 제안.",
+          "clue": "Let you and I have a story club all our own",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch26-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10475,
+          "end": 13284,
+          "alt": "서로의 이야기를 읽고 듣고 함께 토론하는 창작 모임.",
+          "clue": "Each girl has to read her story out loud and then we talk it over.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch26-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "jane-andrews",
+            "ruby-gillis"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 13286,
+          "end": 14520,
+          "alt": "즐거운 수다와 눈앞의 일을 마치는 책임 사이의 균형.",
+          "clue": "Learn to work first and talk afterwards.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch26-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 27,
+      "sourceHash": "92dcd0808b49ae7c8003e8c452b3ddda368ba652db79900752f2c1403fe6f719",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 129,
+          "end": 3783,
+          "alt": "앤을 기다리며 걱정과 짜증이 섞이는 마릴라와 섣불리 판단하지 않는 매슈.",
+          "clue": "found the fire black out, with no sign of Anne anywhere",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch27-p01",
+          "castVersion": 1,
+          "castIds": [
+            "marilla-cuthbert",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3785,
+          "end": 7516,
+          "alt": "염색 결과를 발견하는 마릴라와 절망한 앤의 대조.",
+          "clue": "Marilla lifted her candle and looked scrutinizingly at Anne's hair",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch27-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7518,
+          "end": 10756,
+          "alt": "씻어도 돌아오지 않는 머리색과 자신의 선택을 후회하는 앤.",
+          "clue": "scrubbing it vigourously with soap and water",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch27-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10758,
+          "end": 13688,
+          "alt": "머리를 짧게 자른 뒤에도 마릴라 곁에서 마음을 나누는 앤.",
+          "clue": "As for your chatter, I don't know that I mind it",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch27-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 28,
+      "sourceHash": "b564b3c904d6d0d6bd42aca3fd84bbbcb8c285965c98835c2a7ed31f86d5aaff",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 124,
+          "end": 3706,
+          "alt": "친구의 머리색 변화를 반기며 시 속 장면을 연극으로 옮기려는 네 아이.",
+          "clue": "short, silky curls that clustered over Anne's head",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch28-p01-summer-v2",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "ruby-gillis",
+            "jane-andrews"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3708,
+          "end": 6908,
+          "alt": "낭만적인 놀이가 현실의 위기로 바뀌는 순간에도 침착함을 찾는 앤.",
+          "clue": "The flat began to leak.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch28-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6910,
+          "end": 10482,
+          "alt": "구조되어 안도하면서도 오랜 원한 때문에 길버트를 차갑게 대하는 앤.",
+          "clue": "she sat, drabbled and furious, in the stern",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch28-p03-support-v2",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "gilbert-blythe"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10484,
+          "end": 14030,
+          "alt": "친구를 잃었다고 생각한 두려움이 재회의 안도로 바뀐다.",
+          "clue": "weeping with relief and delight",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch28-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "jane-andrews"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14032,
+          "end": 15800,
+          "alt": "실수를 통해 배우되 상상하는 마음을 조금은 간직하라는 매슈의 지지.",
+          "clue": "Don't give up all your romance, Anne",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch28-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 29,
+      "sourceHash": "6018d2fb7566ccf21a57f9c547cb6e497542016ea02eaa413c09ed6cca6abbe6",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 123,
+          "end": 3599,
+          "alt": "익숙한 소몰이 길에서 뜻밖의 초대 소식을 듣는 설렘.",
+          "clue": "lean up against a maple tree for support",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch29-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3601,
+          "end": 7272,
+          "alt": "새 옷을 입고 수확이 끝난 들판과 바다 풍경을 지나 도시로 향하는 두 친구.",
+          "clue": "rattle along over the moist roads in the early red sunlight",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch29-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7274,
+          "end": 8798,
+          "alt": "상상하던 호화로움을 만났지만 편안하지만은 않은 두 시골 소녀.",
+          "clue": "Velvet carpet",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch29-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 8800,
+          "end": 12085,
+          "alt": "다양한 볼거리 속에서 다른 친구의 수상도 기쁘게 바라보는 앤.",
+          "clue": "Josie Pye took first prize for knitted lace.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch29-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "josephine-barry"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 12087,
+          "end": 15369,
+          "alt": "도시에서 보낸 특별한 밤의 즐거움을 함께 나누는 세 사람.",
+          "clue": "The ice cream was delicious",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch29-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "josephine-barry"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 15371,
+          "end": 17183,
+          "alt": "여행의 기쁨 끝에 따뜻한 식사와 익숙한 가족이 기다리는 집으로 돌아온다.",
+          "clue": "where a hot supper was waiting on the table.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch29-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 30,
+      "sourceHash": "ec8544cfbed7f9e47229cbdd59ba19a857665f47746249dc98c6f1ff70892157",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 130,
+          "end": 2296,
+          "alt": "난롯가의 앤을 바라보는 마릴라의 따뜻한 눈길이 가족의 변화를 드러낸다.",
+          "clue": "Anne was curled up Turk-fashion on the hearthrug",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 2298,
+          "end": 4929,
+          "alt": "성장을 앞둔 두 친구가 냇가에서 스테이시 선생님의 이야기에 귀를 기울인다.",
+          "clue": "It's such a solemn thing to be almost fourteen",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "muriel-stacy"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 4931,
+          "end": 8191,
+          "alt": "역사책 아래 소설을 숨긴 앤과 조용히 타이르는 선생님의 눈길.",
+          "clue": "I spread the history open on my desk lid",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "muriel-stacy"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 8193,
+          "end": 11039,
+          "alt": "교사의 꿈을 응원해 준 마릴라를 꼭 껴안는 앤.",
+          "clue": "Anne flung her arms about Marilla's waist",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 11041,
+          "end": 14489,
+          "alt": "친구와 다른 진로를 향해 첫발을 내딛으며 책 뒤에 눈물을 숨긴다.",
+          "clue": "she hastily retired behind the pages of her uplifted Latin grammar",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 14491,
+          "end": 18173,
+          "alt": "초여름 창밖으로 마음이 향하는 앤에게 방학이 다가온다.",
+          "clue": "Studies palled just a wee bit then",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "muriel-stacy"
+          ]
+        },
+        {
+          "number": 7,
+          "start": 18175,
+          "end": 21581,
+          "alt": "방학을 맞아 교과서를 다락의 낡은 궤짝에 넣으며 여름을 기대한다.",
+          "clue": "she stacked all her textbooks away in an old trunk in the attic",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p07",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 8,
+          "start": 21583,
+          "end": 23260,
+          "alt": "석양의 오솔길에서 두 이웃이 앤의 성장을 인정한다.",
+          "clue": "she's real steady and reliable now",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch30-p08",
+          "castVersion": 1,
+          "castIds": [
+            "marilla-cuthbert",
+            "rachel-lynde"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 31,
+      "sourceHash": "85e749a4595e22f16362f9da02fb16adc9168330222f533d4e37654c377e22d3",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 130,
+          "end": 3643,
+          "alt": "즐거운 여름을 보낸 앤이 오랜 친구 같은 교과서들을 다시 꺼낸다.",
+          "clue": "as she brought her books down from the attic",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch31-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3645,
+          "end": 7220,
+          "alt": "새 옷의 프릴을 기뻐하는 앤에게 마릴라가 다정하게 공감한다.",
+          "clue": "That dark green one is so pretty",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch31-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7222,
+          "end": 10265,
+          "alt": "아이의 성장을 대견해하면서도 아쉬워하는 마릴라를 매슈가 위로한다.",
+          "clue": "Marilla sat alone in the wintry twilight",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch31-p03",
+          "castVersion": 1,
+          "castIds": [
+            "marilla-cuthbert",
+            "matthew-cuthbert"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10267,
+          "end": 12478,
+          "alt": "봄날의 유혹과 시험 걱정 사이에서 앤이 다시 책으로 돌아간다.",
+          "clue": "buried herself resolutely in her book",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch31-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 33,
+      "sourceHash": "2cc1d3577f99eeb5a7b756d22e1455519dc84bd2946e0634ae0cf1cb59fe111f",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 117,
+          "end": 3669,
+          "alt": "화려한 무대에 앞서 다이애나가 앤에게 어울리는 옷을 골라 준다.",
+          "clue": "Put on your white organdy",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch33-p01-hands-dusk-v2",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3671,
+          "end": 7033,
+          "alt": "작은 흰 장미와 진주 목걸이에 친구와 가족의 정성이 담긴다.",
+          "clue": "I shall fasten this little white house rose just behind your ear",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch33-p02-dusk-v2",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7035,
+          "end": 10886,
+          "alt": "화려한 호텔 무대에서 낯설고 초라하게 느끼는 앤의 긴장.",
+          "clue": "She was wedged in between a stout lady in pink silk",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch33-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10888,
+          "end": 14574,
+          "alt": "두려움을 딛고 고개를 든 앤이 또렷하게 낭송을 시작한다.",
+          "clue": "she began her recitation",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch33-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 14576,
+          "end": 18361,
+          "alt": "성공적인 공연 뒤 세 친구가 달빛과 바다의 고요함을 함께 누린다.",
+          "clue": "the three girls came merrily out into the calm, white moonshine radiance",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch33-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry",
+            "jane-andrews"
+          ]
+        },
+        {
+          "number": 6,
+          "start": 18363,
+          "end": 18756,
+          "alt": "매슈의 사랑이 담긴 진주 목걸이와 함께 자기 자신으로 살아갈 기쁨을 느낀다.",
+          "clue": "with my string of pearl beads",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch33-p06",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 34,
+      "sourceHash": "731a9f51aa9b69bc5ad9211a4582e48e6c7bac1940ef4f47bc5c15b00538da74",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 114,
+          "end": 3627,
+          "alt": "마릴라가 마련해 준 연녹색 드레스를 입은 앤이 감사의 입맞춤을 전한다.",
+          "clue": "stooping over Marilla's chair",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch34-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3629,
+          "end": 7329,
+          "alt": "낯선 교실에서 익숙한 경쟁자의 존재가 앤에게 작은 힘이 된다.",
+          "clue": "the tall, brown-haired boy across the room",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch34-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "gilbert-blythe"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7331,
+          "end": 10989,
+          "alt": "낯선 하숙방의 적막 속에서 앤이 집을 그리워한다.",
+          "clue": "a horrible choke came into her throat",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch34-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10991,
+          "end": 13913,
+          "alt": "새 장학금의 가능성을 알게 된 앤이 더 큰 목표를 품는다.",
+          "clue": "Anne went to bed that night with tingling cheeks",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch34-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 35,
+      "sourceHash": "3750d85932dfaa21d6fe972d1540583a0b501f0aa4d4d74e9fc98791650d55b5",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 121,
+          "end": 3593,
+          "alt": "금요일 저녁의 귀갓길에서 고향과 친구들이 주는 기쁨을 되찾는다.",
+          "clue": "those Friday evening gipsyings over the autumnal hills",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch35-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3595,
+          "end": 7407,
+          "alt": "일요일 식탁에서 앤과 조세핀 할머니의 친밀함이 깊어진다.",
+          "clue": "generally ate her Sunday dinners there",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch35-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "josephine-barry"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7409,
+          "end": 9274,
+          "alt": "시험 걱정 너머 석양을 바라보며 스스로의 가능성을 생각한다.",
+          "clue": "her elbows on the window sill",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch35-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 36,
+      "sourceHash": "f4dea58cdef79b84b3b4d28a362d4f0edf73986c49ae77e67e92c26a00d085bd",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 123,
+          "end": 3940,
+          "alt": "졸업식에서 글을 읽는 앤을 가족이 자랑스럽게 바라본다.",
+          "clue": "a tall girl in pale green",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch36-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3942,
+          "end": 7680,
+          "alt": "돌아온 앤이 지친 마릴라의 얼굴을 감싸며 돌봄을 약속한다.",
+          "clue": "took Marilla's face in her hands",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch36-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7682,
+          "end": 10530,
+          "alt": "석양의 목장 문에서 매슈가 앤의 소중함과 자부심을 전한다.",
+          "clue": "said Matthew patting her hand",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch36-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 37,
+      "sourceHash": "8f9cac79a915191b67eccdcd4f8e94758982ed51b99b6d0d393c1b45a7100083",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 130,
+          "end": 3663,
+          "alt": "다이애나의 다정한 제안 앞에서 앤이 슬픔을 홀로 받아들일 시간을 청한다.",
+          "clue": "I want to be quite silent and quiet",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch37-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3665,
+          "end": 7143,
+          "alt": "눈물이 터진 밤, 앤과 마릴라가 서로의 슬픔을 보듬는다.",
+          "clue": "keep your arm round me",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch37-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7145,
+          "end": 10315,
+          "alt": "앨런 부인이 슬픔 속에서도 일상의 아름다움을 받아들여도 된다고 다독인다.",
+          "clue": "we should not shut our hearts against the healing influences that nature offers us",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch37-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "mrs-allan"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10317,
+          "end": 12674,
+          "alt": "마릴라가 지난 후회를 털어놓고 앤은 새로운 눈으로 그녀를 이해한다.",
+          "clue": "I've always kind of wished I'd forgiven him",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch37-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 38,
+      "sourceHash": "10225bac4fa64ae78d35b34a946e335681e98e2cdf0b623b9da95f388ea84973",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 120,
+          "end": 3158,
+          "alt": "검진을 마치고 지쳐 돌아온 마릴라에게 앤이 차를 건넨다.",
+          "clue": "If you'll get me a cup of tea",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch38-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3160,
+          "end": 6090,
+          "alt": "집에 남아 가르치겠다는 구체적인 계획으로 마릴라를 안심시킨다.",
+          "clue": "I'll be with you",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch38-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6092,
+          "end": 9545,
+          "alt": "집에서도 배움을 이어가겠다는 앤의 말에 레이철이 놀라며 손을 든다.",
+          "clue": "lifted her hands in holy horror",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch38-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert",
+            "rachel-lynde"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 9547,
+          "end": 12915,
+          "alt": "저녁 언덕에서 앤이 세상의 아름다움과 살아 있음에 감사한다.",
+          "clue": "Dear old world",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch38-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 12917,
+          "end": 15544,
+          "alt": "앤이 먼저 내민 손을 길버트가 받아들이며 새로운 우정이 시작된다.",
+          "clue": "Gilbert took the offered hand eagerly",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch38-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "gilbert-blythe"
+          ]
+        }
+      ]
     }
   ]
 }

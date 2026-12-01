@@ -12,14 +12,19 @@ const data = (name: string) => JSON.parse(readFileSync(resolve('../..', root, na
 const digest = (value: string | Buffer) => createHash('sha256').update(value).digest('hex')
 
 describe('Anne source recovery remains separate from the registered Reader source', () => {
-  it('keeps the first chapter on Rachel and registers only the two current-hash chapters', () => {
-    expect(anne.chapters.map(chapter => chapter.chapter)).toEqual([1, 2])
+  it('keeps the first chapter on Rachel and registers all current-hash chapters', () => {
+    const verifiedChapters = Array.from({ length: 38 }, (_, index) => index + 1)
+      .filter(chapter => ![7, 17, 32].includes(chapter))
+    expect(anne.chapters.map(chapter => chapter.chapter)).toEqual(verifiedChapters)
     expect(anne.chapters[0]!.pages[0]!.castIds).toEqual(['rachel-lynde', 'matthew-cuthbert'])
     expect(anne.chapters[0]!.pages[0]!.alt).toContain('레이철')
-    expect(reviewedIllustratedChapterEdges(anne.bookId)).toEqual([
+    const edges = reviewedIllustratedChapterEdges(anne.bookId)
+    expect(edges.map(edge => edge.chapterIdx)).toEqual(verifiedChapters)
+    expect(edges.slice(0, 2)).toEqual([
       { chapterIdx: 1, first: 1, last: 5 },
       { chapterIdx: 2, first: 1, last: 9 },
     ])
+    expect(edges.at(-1)).toEqual({ chapterIdx: 38, first: 1, last: 5 })
   })
 
   it.each([7, 17, 32])('preserves chapter %i recovery with a new hash, without exposing it as current DB text', chapter => {
@@ -43,7 +48,7 @@ describe('Anne source recovery remains separate from the registered Reader sourc
     expect(data('recovered-sources/chapter-32.json').content).toContain('Yours devotedly,')
   })
 
-  it('ships exactly the reviewed 480/720 assets and six named portraits', () => {
+  it('preserves the opening 480/720 assets and six named portraits', () => {
     const production = data('production.json')
     expect(production.assets).toHaveLength(44)
     for (const asset of production.assets) {
