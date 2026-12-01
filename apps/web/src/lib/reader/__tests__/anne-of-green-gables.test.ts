@@ -48,9 +48,14 @@ describe('Anne source recovery remains separate from the registered Reader sourc
     expect(data('recovered-sources/chapter-32.json').content).toContain('Yours devotedly,')
   })
 
-  it('preserves the opening 480/720 assets and six named portraits', () => {
+  it('preserves all accepted assets, cast introductions and recovered-source holds', () => {
     const production = data('production.json')
-    expect(production.assets).toHaveLength(44)
+    expect(production.assets).toHaveLength(424)
+    expect(production.complete_book).toBe(true)
+    expect(production.reader_complete).toBe(false)
+    expect(production.ready_scenes).toBe(170)
+    expect(production.staged_scenes).toBe(11)
+    expect(production.reader_chapters).toEqual(anne.chapters.map(chapter => chapter.chapter))
     for (const asset of production.assets) {
       const file = readFileSync(resolve('../..', asset.file))
       expect(digest(file)).toBe(asset.sha256)
@@ -60,7 +65,7 @@ describe('Anne source recovery remains separate from the registered Reader sourc
       expect(file.length).toBeLessThanOrEqual((asset.width === 480 ? 52 : 100) * 1024)
     }
     const cast = getBookCast(anne.bookId)!
-    expect(cast.characters.map(([id]) => id)).toEqual(['anne-shirley', 'matthew-cuthbert', 'marilla-cuthbert', 'rachel-lynde', 'diana-barry', 'gilbert-blythe'])
+    expect(cast.characters.map(([id]) => id)).toEqual(['anne-shirley', 'matthew-cuthbert', 'marilla-cuthbert', 'rachel-lynde', 'diana-barry', 'gilbert-blythe', 'josephine-barry', 'mrs-allan', 'mr-allan', 'muriel-stacy', 'lucilla-harris', 'ruby-gillis', 'jane-andrews'])
     for (const [id, name, originalName, role] of cast.characters) {
       expect(name && originalName && role).toBeTruthy()
       expect(readFileSync(resolve(`public/reading-illustrations/cast/${cast.slug}/${id}.webp`)).length).toBeGreaterThan(1000)

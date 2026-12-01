@@ -18,6 +18,13 @@ const bookCasts = new Map<string, BookCast>([
       ['rachel-lynde', '레이철 린드', 'Mrs. Rachel Lynde', '마을 일에 관심이 많은 이웃.'],
       ['diana-barry', '다이애나 배리', 'Diana Barry', '앤 또래의 밝고 다정한 소녀.'],
       ['gilbert-blythe', '길버트 블라이스', 'Gilbert Blythe', '장난기 많고 공부를 잘하는 학교 친구.'],
+      ['josephine-barry', '조세핀 배리', 'Miss Josephine Barry', '다이애나의 엄격하고 재치 있는 고모할머니.'],
+      ['mrs-allan', '앨런 부인', 'Mrs. Allan', '다정한 새 목사 부인으로, 앤의 이야기를 귀 기울여 듣는다.'],
+      ['mr-allan', '앨런 목사', 'Mr. Allan', '마을에 새로 온 쾌활하고 이상적인 젊은 목사.'],
+      ['muriel-stacy', '뮤리얼 스테이시', 'Miss Muriel Stacy', '질문과 관찰로 아이들의 성장을 돕는 새 교사.'],
+      ['lucilla-harris', '루실라 해리스', 'Miss Lucilla Harris', '매슈가 옷을 사러 들른 가게의 활달한 점원.'],
+      ['ruby-gillis', '루비 길리스', 'Ruby Gillis', '감정이 풍부하고 이야기 모임을 함께하는 학교 친구.'],
+      ['jane-andrews', '제인 앤드루스', 'Jane Andrews', '차분하고 실용적인 이야기 모임 친구.'],
     ],
   }],
   ['c4394931-79a4-416f-b083-68a2cef5ded8', {
