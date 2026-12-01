@@ -54,7 +54,7 @@
         6015
       ],
       "source_file": "source/recovered/chapter-07.json",
-      "database_applied": false
+      "database_applied": true
     },
     {
       "chapter": 17,
@@ -122,7 +122,7 @@
         10682
       ],
       "source_file": "source/recovered/chapter-17.json",
-      "database_applied": false
+      "database_applied": true
     },
     {
       "chapter": 32,
@@ -193,13 +193,16 @@
         14068
       ],
       "source_file": "source/recovered/chapter-32.json",
-      "database_applied": false
+      "database_applied": true
     }
   ],
   "complete_local_chapters": 38,
-  "db_still_incomplete_chapters": [
+  "db_still_incomplete_chapters": [],
+  "db_applied_chapters": [
     7,
     17,
     32
-  ]
+  ],
+  "approved_sql_sha256": "069235bf445ef78acc0e5776a63a7dfa01b6e418c4b72bcaba484f5d1bb91b88",
+  "db_verified_on": "2026-12-02"
 }

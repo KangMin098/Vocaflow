@@ -22,6 +22,7 @@
     4,
     5,
     6,
+    7,
     8,
     9,
     10,
@@ -31,6 +32,7 @@
     14,
     15,
     16,
+    17,
     18,
     19,
     20,
@@ -45,6 +47,7 @@
     29,
     30,
     31,
+    32,
     33,
     34,
     35,
@@ -52,8 +55,8 @@
     37,
     38
   ],
-  "ready_scenes": 170,
-  "staged_recovered_chapters": [
+  "ready_scenes": 181,
+  "recovered_chapters": [
     {
       "chapter": 7,
       "sourceHash": "ddc20735cc1737a1fd6dbf83566c9d165630cb8c698ac59f2b51a66b2f57e231",
@@ -113,11 +116,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-07.json",
-            "dbSnapshotHash": "494b80052c2d7f84193daeb01fdc7a19476ea6e8af8a2070d127e2d75520a372",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "ddc20735cc1737a1fd6dbf83566c9d165630cb8c698ac59f2b51a66b2f57e231",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -175,11 +178,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-07.json",
-            "dbSnapshotHash": "494b80052c2d7f84193daeb01fdc7a19476ea6e8af8a2070d127e2d75520a372",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "ddc20735cc1737a1fd6dbf83566c9d165630cb8c698ac59f2b51a66b2f57e231",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         }
       ]
@@ -243,11 +246,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-17.json",
-            "dbSnapshotHash": "14111ccdc5198b767156222787c8698d061b29d33e8ff56a82690124e22031e8",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "780ff2cdb0c04a48cf074fa947239ecfaae008b2ac1a18ef0800f29c7fa170a5",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -304,11 +307,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-17.json",
-            "dbSnapshotHash": "14111ccdc5198b767156222787c8698d061b29d33e8ff56a82690124e22031e8",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "780ff2cdb0c04a48cf074fa947239ecfaae008b2ac1a18ef0800f29c7fa170a5",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -366,11 +369,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-17.json",
-            "dbSnapshotHash": "14111ccdc5198b767156222787c8698d061b29d33e8ff56a82690124e22031e8",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "780ff2cdb0c04a48cf074fa947239ecfaae008b2ac1a18ef0800f29c7fa170a5",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -428,11 +431,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-17.json",
-            "dbSnapshotHash": "14111ccdc5198b767156222787c8698d061b29d33e8ff56a82690124e22031e8",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "780ff2cdb0c04a48cf074fa947239ecfaae008b2ac1a18ef0800f29c7fa170a5",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         }
       ]
@@ -496,11 +499,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-32.json",
-            "dbSnapshotHash": "3cf60fe107d2d04de9f5e98a7779bed014cf2c3a3b6f8636c14c3f9abab89725",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "0c801305457b6151226c97947055cba62ea102fd5544611acfbdf00865ad26e4",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -557,11 +560,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-32.json",
-            "dbSnapshotHash": "3cf60fe107d2d04de9f5e98a7779bed014cf2c3a3b6f8636c14c3f9abab89725",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "0c801305457b6151226c97947055cba62ea102fd5544611acfbdf00865ad26e4",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -619,11 +622,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-32.json",
-            "dbSnapshotHash": "3cf60fe107d2d04de9f5e98a7779bed014cf2c3a3b6f8636c14c3f9abab89725",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "0c801305457b6151226c97947055cba62ea102fd5544611acfbdf00865ad26e4",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -681,11 +684,11 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-32.json",
-            "dbSnapshotHash": "3cf60fe107d2d04de9f5e98a7779bed014cf2c3a3b6f8636c14c3f9abab89725",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "0c801305457b6151226c97947055cba62ea102fd5544611acfbdf00865ad26e4",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         },
         {
@@ -743,17 +746,17 @@
             "reader_effect": "UNVERIFIED"
           },
           "sourceBinding": {
-            "kind": "RECOVERED_LOCAL_NOT_APPLIED_TO_DB",
+            "kind": "RECOVERED_DB_VERIFIED",
             "file": "source/recovered/chapter-32.json",
-            "dbSnapshotHash": "3cf60fe107d2d04de9f5e98a7779bed014cf2c3a3b6f8636c14c3f9abab89725",
-            "dbHashMatchesSnapshot": false,
-            "readerGate": "RECOVERED_SOURCE_NOT_APPLIED_TO_DB"
+            "dbSnapshotHash": "0c801305457b6151226c97947055cba62ea102fd5544611acfbdf00865ad26e4",
+            "dbHashMatchesSnapshot": true,
+            "readerGate": "VERIFIED_CURRENT_DB_HASH"
           }
         }
       ]
     }
   ],
-  "staged_scenes": 11,
+  "staged_scenes": 0,
   "complete_book": true,
   "cast": [
     {
@@ -4817,7 +4820,7 @@
       },
       {
         "chapter_idx": 7,
-        "content_hash": "494b80052c2d7f84193daeb01fdc7a19476ea6e8af8a2070d127e2d75520a372"
+        "content_hash": "ddc20735cc1737a1fd6dbf83566c9d165630cb8c698ac59f2b51a66b2f57e231"
       },
       {
         "chapter_idx": 8,
@@ -4857,7 +4860,7 @@
       },
       {
         "chapter_idx": 17,
-        "content_hash": "14111ccdc5198b767156222787c8698d061b29d33e8ff56a82690124e22031e8"
+        "content_hash": "780ff2cdb0c04a48cf074fa947239ecfaae008b2ac1a18ef0800f29c7fa170a5"
       },
       {
         "chapter_idx": 18,
@@ -4917,7 +4920,7 @@
       },
       {
         "chapter_idx": 32,
-        "content_hash": "3cf60fe107d2d04de9f5e98a7779bed014cf2c3a3b6f8636c14c3f9abab89725"
+        "content_hash": "0c801305457b6151226c97947055cba62ea102fd5544611acfbdf00865ad26e4"
       },
       {
         "chapter_idx": 33,
@@ -4951,6 +4954,7 @@
       4,
       5,
       6,
+      7,
       8,
       9,
       10,
@@ -4960,6 +4964,7 @@
       14,
       15,
       16,
+      17,
       18,
       19,
       20,
@@ -4974,6 +4979,7 @@
       29,
       30,
       31,
+      32,
       33,
       34,
       35,
@@ -4981,17 +4987,22 @@
       37,
       38
     ],
-    "unapplied_recovered_chapters": [
-      7,
-      17,
-      32
-    ]
+    "unapplied_recovered_chapters": [],
+    "recovery_verification": {
+      "date": "2026-12-02",
+      "method": "Supabase SQL chapter and content hash verification",
+      "chapters": [
+        7,
+        17,
+        32
+      ],
+      "approved_sql_sha256": "069235bf445ef78acc0e5776a63a7dfa01b6e418c4b72bcaba484f5d1bb91b88"
+    }
   },
   "generated_output_count": 234,
   "failed_calls": 5,
   "next": null,
-  "db_applied": false,
-  "production_only_recovery": "All 181 artwork scenes are stored locally; recovered 7/17/32 (11 scenes) remain unregistered until the same verified source hashes are approved and applied to DB.",
+  "db_applied": true,
   "generations": [
     {
       "id": "rachel-lynde-adult-v1",
@@ -7335,7 +7346,7 @@
     }
   ],
   "visual_references": "data/reading-illustrations/anne-of-green-gables/visual-references.json",
-  "completion_scope": "Artwork only; Reader has 35 current-hash chapters. Recovered 7/17/32 remain unregistered until approved DB source repair.",
-  "reader_complete": false,
+  "completion_scope": "Reader source and reviewed artwork are connected for all 38 chapters and 181 pages.",
+  "reader_complete": true,
   "fixed_acceptance_manifest_sha256": "907d5f894a2c4be2fb58856db6b8d958bf112d8616128740817799f3f1201708"
 }

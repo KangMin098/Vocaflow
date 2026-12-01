@@ -11,10 +11,9 @@ const root = 'data/reading-illustrations/anne-of-green-gables'
 const data = (name: string) => JSON.parse(readFileSync(resolve('../..', root, name), 'utf8'))
 const digest = (value: string | Buffer) => createHash('sha256').update(value).digest('hex')
 
-describe('Anne source recovery remains separate from the registered Reader source', () => {
-  it('keeps the first chapter on Rachel and registers all current-hash chapters', () => {
+describe('Anne illustrations follow the verified Reader source', () => {
+  it('keeps the first chapter on Rachel and registers all 38 chapters', () => {
     const verifiedChapters = Array.from({ length: 38 }, (_, index) => index + 1)
-      .filter(chapter => ![7, 17, 32].includes(chapter))
     expect(anne.chapters.map(chapter => chapter.chapter)).toEqual(verifiedChapters)
     expect(anne.chapters[0]!.pages[0]!.castIds).toEqual(['rachel-lynde', 'matthew-cuthbert'])
     expect(anne.chapters[0]!.pages[0]!.alt).toContain('레이철')
@@ -27,19 +26,19 @@ describe('Anne source recovery remains separate from the registered Reader sourc
     expect(edges.at(-1)).toEqual({ chapterIdx: 38, first: 1, last: 5 })
   })
 
-  it.each([7, 17, 32])('preserves chapter %i recovery with a new hash, without exposing it as current DB text', chapter => {
+  it.each([[7, 2], [17, 4], [32, 5]])('binds recovered chapter %i to its applied DB hash', (chapter, pages) => {
     const source = data(`recovered-sources/chapter-${String(chapter).padStart(2, '0')}.json`)
     const recovery = data('source-recovery.json').checks.find((item: { chapter: number }) => item.chapter === chapter)
     expect(digest(source.content)).toBe(recovery.recovered_local_sha256)
     expect(recovery.old_db_sha256).not.toBe(recovery.recovered_local_sha256)
-    expect(source.source_binding.database_applied).toBe(false)
+    expect(source.source_binding.database_applied).toBe(true)
+    expect(recovery.database_applied).toBe(true)
     expect(recovery.original_ingester_replays_stored_bytes).toBe(true)
     expect(recovery.reverse_without_footers_matches_old_sha).toBe(true)
     expect(recovery.independent_official_body_equal).toBe(true)
     const paragraphs = buildParagraphsFromContent(source.content, source.paragraph_offsets)
-    for (const hash of [recovery.old_db_sha256, recovery.recovered_local_sha256]) {
-      expect(resolveReviewedBookIllustrations(anne.bookId, chapter, source.content, hash, paragraphs)).toEqual([])
-    }
+    expect(resolveReviewedBookIllustrations(anne.bookId, chapter, source.content, recovery.old_db_sha256, paragraphs)).toEqual([])
+    expect(resolveReviewedBookIllustrations(anne.bookId, chapter, source.content, recovery.recovered_local_sha256, paragraphs)).toHaveLength(pages)
   })
 
   it('retains the recovered prayer closing and letter postscript', () => {
@@ -48,13 +47,14 @@ describe('Anne source recovery remains separate from the registered Reader sourc
     expect(data('recovered-sources/chapter-32.json').content).toContain('Yours devotedly,')
   })
 
-  it('preserves all accepted assets, cast introductions and recovered-source holds', () => {
+  it('preserves all accepted assets and cast introductions after source recovery', () => {
     const production = data('production.json')
     expect(production.assets).toHaveLength(424)
     expect(production.complete_book).toBe(true)
-    expect(production.reader_complete).toBe(false)
-    expect(production.ready_scenes).toBe(170)
-    expect(production.staged_scenes).toBe(11)
+    expect(production.reader_complete).toBe(true)
+    expect(production.ready_scenes).toBe(181)
+    expect(production.staged_scenes).toBe(0)
+    expect(production.source_binding.unapplied_recovered_chapters).toEqual([])
     expect(production.reader_chapters).toEqual(anne.chapters.map(chapter => chapter.chapter))
     for (const asset of production.assets) {
       const file = readFileSync(resolve('../..', asset.file))

@@ -453,6 +453,41 @@
       ]
     },
     {
+      "chapter": 7,
+      "sourceHash": "ddc20735cc1737a1fd6dbf83566c9d165630cb8c698ac59f2b51a66b2f57e231",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 119,
+          "end": 3410,
+          "alt": "첫 기도 앞에서 진지한 앤과 당황한 마릴라의 거리.",
+          "clue": "Anne knelt at Marilla's knee and looked up gravely.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch07-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3412,
+          "end": 6639,
+          "alt": "편지처럼 끝낸 첫 기도와 잠자리에 드는 앤을 보살피는 마릴라.",
+          "clue": "Yours respectfully,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch07-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
       "chapter": 8,
       "sourceHash": "f4d2af4ccbfd8a9a35dd454ca1141aaa65d29c331ad5c5ebaaa8ca5141c26a2e",
       "basis": "typeset",
@@ -1136,6 +1171,68 @@
           "clue": "Then she bent down and kissed the flushed cheek on the pillow.",
           "imagePosition": "center",
           "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch16-p07",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "marilla-cuthbert"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "sourceHash": "780ff2cdb0c04a48cf074fa947239ecfaae008b2ac1a18ef0800f29c7fa170a5",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 122,
+          "end": 3559,
+          "alt": "헤어질 시간에도 사랑한다고 말하는 다이애나와 이를 처음 확인한 앤.",
+          "clue": "I love you devotedly, Anne,",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch17-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3561,
+          "end": 7051,
+          "alt": "돌아온 교실의 선물 속에서도 길버트의 사과를 거부하는 앤.",
+          "clue": "Anne dropped the apple as if it were a red-hot coal",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch17-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 7053,
+          "end": 10680,
+          "alt": "직접 말할 수 없는 친구의 편지와 붉은 종이 책갈피에 전하는 마음.",
+          "clue": "Anne read the note, kissed the bookmark",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch17-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 10682,
+          "end": 11296,
+          "alt": "기하 공부에 애를 먹지만 흥미로운 세상에서 배움을 이어가는 앤.",
+          "clue": "There is no scope for imagination in it at all.",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch17-p04",
           "castVersion": 1,
           "castIds": [
             "anne-shirley",
@@ -2238,6 +2335,82 @@
           "castVersion": 1,
           "castIds": [
             "anne-shirley"
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 32,
+      "sourceHash": "0c801305457b6151226c97947055cba62ea102fd5544611acfbdf00865ad26e4",
+      "basis": "typeset",
+      "pages": [
+        {
+          "number": 1,
+          "start": 120,
+          "end": 3349,
+          "alt": "졸업의 아쉬움에 눈물이 마르지 않는 두 친구가 학교를 돌아본다.",
+          "clue": "Diana looked back at the schoolhouse",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch32-p01",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 2,
+          "start": 3351,
+          "end": 6586,
+          "alt": "떨리는 손으로 첫 시험지를 받아 든 앤이 익숙한 문제를 알아본다.",
+          "clue": "as I picked it up",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch32-p02",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley"
+          ]
+        },
+        {
+          "number": 3,
+          "start": 6588,
+          "end": 9985,
+          "alt": "시험을 마치고 돌아온 앤이 다이애나와 반갑게 재회한다.",
+          "clue": "they met as if they had been parted for years",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch32-p03",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 4,
+          "start": 9987,
+          "end": 13339,
+          "alt": "신문의 합격자 명단을 마주한 앤과 숨을 고르는 다이애나.",
+          "clue": "Then she snatched up the paper",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch32-p04",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "diana-barry"
+          ]
+        },
+        {
+          "number": 5,
+          "start": 13341,
+          "end": 14521,
+          "alt": "건초밭의 매슈에게 기쁜 소식을 전하며 노력의 결실을 나눈다.",
+          "clue": "gazing at the pass list delightedly",
+          "imagePosition": "center",
+          "imageBase": "/reading-illustrations/anne-of-green-gables/anime-ch32-p05",
+          "castVersion": 1,
+          "castIds": [
+            "anne-shirley",
+            "matthew-cuthbert"
           ]
         }
       ]
