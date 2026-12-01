@@ -194,6 +194,7 @@ export function NetflixDetailSheet({ variant, onClose }: Props) {
       onClose={onClose}
       afterUnwindRef={afterUnwindRef}
       size="xl"
+      className={variant.type === 'book' ? 'book-detail-cinematic' : undefined}
       crumbs={crumbsOf(variant)}
       title={
         <span className={variant.type === 'book' ? 'font-english' : undefined}>{variant.title}</span>

@@ -18,7 +18,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Check, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, CirclePlay, Info, Volume2 } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { ComicBadge } from '@/components/comic/ComicBadge'
@@ -56,6 +56,7 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
   const state = book.enrollment_state ?? 'not_enrolled'
 
   return (
+    <article className="book-title-card group/card relative flex min-w-0 flex-col">
     <Link
       href={`/library/books/${book.id}`}
       onClick={(e) => {
@@ -69,7 +70,7 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
       // 카드가 제목 길이만큼만 넓어져, 표지(w-full)가 그 폭을 그대로 따라 제각각이 됐다 —
       // 실측 2026-08-15: 같은 행에서 63px(`Fables`) ~ 150px. 서가가 어수선해 보이던 진짜
       // 원인이고, 비율(3:4)은 내내 정확했다. 폭이 흔들리고 있었을 뿐이다.
-      className="focus-visible:ring-[color-mix(in_srgb,var(--p)_40%,transparent)] group flex w-full flex-col gap-2 rounded-[var(--r-2xl)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+      className="book-title-card__main focus-visible:ring-[color-mix(in_srgb,var(--p)_40%,transparent)] group flex w-full flex-col gap-2 rounded-[var(--r-2xl)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
     >
       {/* 표지 */}
       <div
@@ -195,5 +196,22 @@ export function BookGridCard({ book, userVLevel, reasons = [], onOpen }: Props) 
         </div>
       </div>
     </Link>
+    <div className="book-title-card__actions" aria-label={`${book.title} 빠른 작업`}>
+      <Link
+        href={book.cta_href ?? `/library/books/${book.id}`}
+        className="book-title-card__primary"
+        aria-label={`${book.title} ${book.cta_label ?? '읽기 시작'}`}
+      >
+        <CirclePlay size={17} aria-hidden />
+        <span>{book.cta_label ?? '읽기 시작'}</span>
+      </Link>
+      <button type="button" onClick={() => onOpen(book)} aria-label={`${book.title} 상세 정보`}>
+        <Info size={17} aria-hidden />
+      </button>
+      <Link href={`/library/books/${book.id}`} aria-label={`${book.title} 페이지 열기`}>
+        <ArrowRight size={17} aria-hidden />
+      </Link>
+    </div>
+    </article>
   )
 }

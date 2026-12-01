@@ -23,6 +23,7 @@ import { BookOpen, Compass, PlayCircle, TrendingUp } from 'lucide-react'
 import { Gwonjeom } from '@/components/ui/press/Gwonjeom'
 
 import { LibraryGrid } from '@/components/library/LibraryGrid'
+import { Dialog } from '@/components/ui/Dialog'
 import {
   NetflixDetailSheet,
   type DetailVariant,
@@ -62,6 +63,7 @@ import type { PublishedBook } from '@/lib/library/published-book'
 
 import { BookGridCard } from './BookGridCard'
 import { BookShelfRail } from './BookShelfRail'
+import { BookSpotlight } from './BookSpotlight'
 import {
   BookFilterBar,
   EMPTY_FILTERS,
@@ -176,6 +178,8 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
   )
   const [detail, setDetail] = useState<DetailVariant | null>(null)
   const [unenrollPending, startUnenroll] = useTransition()
+  const [unenrollConfirm, setUnenrollConfirm] = useState<PublishedBook | null>(null)
+  const [unenrollError, setUnenrollError] = useState<string | null>(null)
   /**
    * 전체 탐색 그리드에 지금 그려 둔 장수 (GRID_PAGE 주석 참조).
    *
@@ -403,23 +407,20 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
   }, [books, ctx, filters, sort, userVLevel])
 
   function handleUnenroll(book: PublishedBook) {
-    if (
-      !window.confirm(
-        `"${book.title}" 을(를) 내 학습에서 제외할까요?\n` +
-          '· 챕터 진도와 챕터 단어장 구독이 해제됩니다.\n' +
-          '· 사용자가 직접 추가/수정한 단어는 보존됩니다.\n' +
-          '· 언제든 다시 추가할 수 있어요.',
-      )
-    ) {
-      return
-    }
+    setUnenrollError(null)
+    setUnenrollConfirm(book)
+  }
+
+  function confirmUnenroll() {
+    if (!unenrollConfirm) return
     startUnenroll(async () => {
       try {
-        await unenrollBook(createClient(), book.id)
+        await unenrollBook(createClient(), unenrollConfirm.id)
+        setUnenrollConfirm(null)
         setDetail(null)
         router.refresh()
       } catch (e) {
-        window.alert(`제외 실패: ${e instanceof Error ? e.message : 'unknown'}`)
+        setUnenrollError(`제외하지 못했어요. ${e instanceof Error ? e.message : '잠시 후 다시 시도해 주세요.'}`)
       }
     })
   }
@@ -448,6 +449,7 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
       </aside>
       <div className="books-reference__body flex min-w-0 flex-col gap-8 lg:gap-0">
       <div className="books-reference__hero">{header}</div>
+      {spotlight[0] && <BookSpotlight book={spotlight[0]} onOpen={openDetail} />}
       {feature && <div className="books-reference__comic">{feature}</div>}
       <div className="books-reference__recommendations flex flex-col gap-8">
       {/* 미진단 cold-start 배너 */}
@@ -623,6 +625,29 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
 
       {/* rail/그리드 공용 상세 sheet (spotlight 은 LibraryGrid 자체 sheet) */}
       <NetflixDetailSheet variant={detail} onClose={() => setDetail(null)} />
+      {unenrollConfirm && (
+        <Dialog
+          title="내 학습에서 제외할까요?"
+          byline={unenrollConfirm.title}
+          size="sm"
+          className="book-preview-cinematic"
+          closeDisabled={unenrollPending}
+          onClose={() => { setUnenrollConfirm(null); setUnenrollError(null) }}
+          footer={
+            <>
+              <button type="button" disabled={unenrollPending} onClick={() => { setUnenrollConfirm(null); setUnenrollError(null) }} className="min-h-11 rounded px-4 text-sm text-white hover:bg-white/10 disabled:opacity-50">취소</button>
+              <button type="button" disabled={unenrollPending} onClick={confirmUnenroll} className="ml-auto min-h-11 rounded bg-[#e50914] px-5 text-sm font-bold text-white hover:bg-[#b20710] disabled:opacity-50">
+                {unenrollPending ? '제외 중…' : '제외하기'}
+              </button>
+            </>
+          }
+        >
+          <div className="flex flex-col gap-3">
+            <p className="break-keep text-sm leading-relaxed text-[var(--t2)]">챕터 진도와 챕터 단어장 구독이 해제돼요. 직접 추가하거나 수정한 단어는 보관함에 남고, 이 책은 언제든 다시 추가할 수 있어요.</p>
+            {unenrollError && <p role="alert" className="break-keep text-sm text-red-300">{unenrollError}</p>}
+          </div>
+        </Dialog>
+      )}
       </div>
     </div>
   )
