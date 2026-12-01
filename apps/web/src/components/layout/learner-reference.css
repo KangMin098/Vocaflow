@@ -33,6 +33,18 @@
     --ju: #f5f5f1;
     --on-ju: #141414;
     --canvas: #181818;
+    --tint-lavender: #2b2b2b;
+    --tint-lavender-ink: #ededed;
+    --tint-green: #202820;
+    --tint-green-ink: #cce6d0;
+    --tint-peach: #30251f;
+    --tint-peach-ink: #f0d3c5;
+    --tint-yellow: #302b1d;
+    --tint-yellow-ink: #f0e3b9;
+    --tint-pink: #302329;
+    --tint-pink-ink: #f0d1dd;
+    --tint-teal: #1c2929;
+    --tint-teal-ink: #c6e0dc;
     overflow: hidden;
     border: 1px solid #444;
     background: #181818;
@@ -41,12 +53,28 @@
   }
   .book-detail-cinematic > header,
   .book-preview-cinematic > header { border-color: #333; background: #181818; color: #f5f5f1; }
-  .book-detail-cinematic [data-dialog-title],
-  .book-preview-cinematic [data-dialog-title] { color: #fff; }
-  .book-detail-cinematic [data-learner-popup-surface="dialog"] > div[role="region"],
-  .book-preview-cinematic [data-learner-popup-surface="dialog"] > div[role="region"] { background: #181818; color: #f5f5f1; }
+  .book-detail-cinematic > header *,
+  .book-preview-cinematic > header * { color: #c5c5c0; }
+  .book-detail-cinematic > header [data-dialog-title],
+  .book-preview-cinematic > header [data-dialog-title] { color: #fff !important; }
+  .book-detail-cinematic > header .text-\[var\(--t2\)\],
+  .book-preview-cinematic > header .text-\[var\(--t2\)\] { color: #c5c5c0; }
+  .book-detail-cinematic > [role="region"],
+  .book-preview-cinematic > [role="region"] { background: #181818 !important; color: #f5f5f1; }
+  .book-detail-cinematic > [role="region"] *,
+  .book-preview-cinematic > [role="region"] * { color: #c5c5c0; }
+  .book-detail-cinematic > [role="region"] h2,
+  .book-detail-cinematic > [role="region"] h3,
+  .book-preview-cinematic > [role="region"] h2,
+  .book-preview-cinematic > [role="region"] h3 { color: #f5f5f1; }
+  .book-detail-cinematic > [role="region"] [class*="text-[var(--p)]"],
+  .book-preview-cinematic > [role="region"] [class*="text-[var(--p)]"] { color: #e50914; }
   .book-detail-cinematic > footer,
   .book-preview-cinematic > footer { border-color: #333; background: #181818; }
+  .book-detail-cinematic > footer .bg-\[var\(--tint-lavender\)\],
+  .book-preview-cinematic > footer .bg-\[var\(--tint-lavender\)\] { background: #2b2b2b; color: #f5f5f1; }
+  .book-detail-cinematic > footer .border-\[var\(--p\)\],
+  .book-preview-cinematic > footer .border-\[var\(--p\)\] { border-color: #555; }
   .book-detail-cinematic figure { aspect-ratio: 16 / 9 !important; max-height: 280px; border-color: #444; border-radius: 6px; }
   .book-detail-cinematic figure img { object-fit: contain; }
   .book-detail-cinematic figure img:first-child:not(:only-child) { object-fit: cover; }
@@ -62,7 +90,28 @@
   .book-detail-cinematic .tone-peach,
   .book-detail-cinematic .tone-yellow,
   .book-detail-cinematic .tone-pink,
-  .book-detail-cinematic .tone-teal { background: #242424; color: #f5f5f1; }
+  .book-detail-cinematic .tone-teal,
+  .book-preview-cinematic .tone-lavender,
+  .book-preview-cinematic .tone-green,
+  .book-preview-cinematic .tone-peach,
+  .book-preview-cinematic .tone-yellow,
+  .book-preview-cinematic .tone-pink,
+  .book-preview-cinematic .tone-teal {
+    --t1: #f5f5f1;
+    --t2: #c5c5c0;
+    --t3: #999;
+    --bd: #444;
+    --p: #e50914;
+    --p-light: #421a1c;
+    --on-p-tint: #fff;
+    --on-ju: #fff;
+    color: #f5f5f1;
+    background: #242424;
+  }
+  .book-detail-cinematic > footer a,
+  .book-detail-cinematic > footer button,
+  .book-preview-cinematic > footer a,
+  .book-preview-cinematic > footer button { border-radius: 999px; }
 }
 @media (min-width: 1024px) {
   /* My Library owns its heading. Remove the duplicate tinted strip and glossy tile on PC. */
