@@ -82,7 +82,7 @@ const SORT_OPTIONS: { key: BookSort; label: string }[] = [
   { key: 'easy', label: '쉬운 순' },
   { key: 'hard', label: '어려운 순' },
   { key: 'short', label: '짧은 순' },
-  { key: 'popular', label: '인기순' },
+  { key: 'popular', label: '삽화·인기순' },
   { key: 'new', label: '신규순' },
 ]
 

@@ -156,6 +156,12 @@ function nullsLast(a: number | null | undefined, b: number | null | undefined, d
   return (av - bv) * dir
 }
 
+/** 삽화가 확인된 그림책을 먼저 두고, 같은 묶음 안에서는 작은 popularity_rank 를 앞세운다. */
+function compareIllustratedPopularity(a: PublishedBook, b: PublishedBook) {
+  const illustrated = Number(b.is_picture_book === true) - Number(a.is_picture_book === true)
+  return illustrated || nullsLast(a.popularity_rank, b.popularity_rank, 1)
+}
+
 export function BooksExplorer({ books, userVLevel, userMastery, showAll = false, header, feature }: Props) {
   const router = useRouter()
   const diagnosed = userVLevel >= 1
@@ -166,7 +172,7 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
 
   const [filters, setFiltersState] = useState<BookFilters>(() => readFilters(searchParams))
   const [sort, setSortState] = useState<BookSort>(
-    () => readEnumParam<BookSort>(searchParams, 'sort', SORT_KEYS) ?? 'recommended',
+    () => readEnumParam<BookSort>(searchParams, 'sort', SORT_KEYS) ?? 'popular',
   )
   const [detail, setDetail] = useState<DetailVariant | null>(null)
   const [unenrollPending, startUnenroll] = useTransition()
@@ -201,7 +207,7 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
         audio: f.audioOnly,
         comic: f.comicOnly,
         readable: f.readableChaptersOnly,
-        sort: s === 'recommended' ? null : s,
+        sort: s === 'popular' ? null : s,
         n: null,
       })
     },
@@ -289,7 +295,7 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
   const popular = useMemo(
     () =>
       [...books]
-        .sort((a, b) => nullsLast(a.popularity_rank, b.popularity_rank, 1))
+        .sort(compareIllustratedPopularity)
         .slice(0, RAIL_N),
     [books],
   )
@@ -387,7 +393,7 @@ export function BooksExplorer({ books, userVLevel, userMastery, showAll = false,
         arr.sort((a, b) => nullsLast(a.reading_minutes, b.reading_minutes, 1))
         break
       case 'popular':
-        arr.sort((a, b) => nullsLast(a.popularity_rank, b.popularity_rank, 1))
+        arr.sort(compareIllustratedPopularity)
         break
       case 'new':
         arr.sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''))
